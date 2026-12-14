@@ -1214,6 +1214,11 @@ function parseStudioHeader(ctx: Context, where: string, value: unknown): StudioH
     if (typeof v.collapse !== "boolean") c.fail(where, "whether the header collapses must be true or false.");
     else if (v.collapse === false) header.collapse = false;
   }
+  // 267 The premium title's own face: its family and weight only.
+  if (v.font !== undefined && v.font !== null) {
+    const font = parseStudioFont(v.font, (what) => c.fail(where, what));
+    if (font?.family) header.font = { family: font.family, ...(font.weight ? { weight: font.weight } : {}) };
+  }
   // ——— end 130.20 premium chrome ———
   // 208 The page its menu button opens.
   if (v.menu_page !== undefined && v.menu_page !== null && v.menu_page !== "") {

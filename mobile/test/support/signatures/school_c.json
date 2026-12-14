@@ -1,0 +1,2726 @@
+{
+ "screens": {
+  "sign_in": {
+   "style": "premium",
+   "image_url": "http://localhost:3000/demo-screens/nakhla-school.jpg",
+   "title": {
+    "en": "Every school day, in one place",
+    "ar": "كل يوم دراسي في مكان واحد",
+    "tr": "Her okul günü tek bir yerde"
+   },
+   "subtitle": {
+    "en": "Lessons, homework, grades and fees for students, parents and teachers.",
+    "ar": "الحصص والواجبات والدرجات والرسوم للطلاب وأولياء الأمور والمعلمين.",
+    "tr": "Öğrenciler, veliler ve öğretmenler için dersler, ödevler, notlar ve ücretler."
+   },
+   "show_logo": true
+  },
+  "account_menu": {
+   "header": "cover",
+   "accent": "#C6A15B",
+   "items": [
+    {
+     "key": "notifications",
+     "hidden": false,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "chat",
+     "hidden": false,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "settings",
+     "hidden": false,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "help",
+     "hidden": false,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "privacy",
+     "hidden": false,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "terms",
+     "hidden": false,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "orders",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "points",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "certificates",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "memberships",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "quiz_results",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "live_classes",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "learning_paths",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "achievements",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "wishlist",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "downloads",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "my_courses",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "restaurant",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "teachers",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "teacher",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "teach",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "shipments",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "food_orders",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "rides",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "edit_profile",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "password",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "devices",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "language",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "appearance",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    }
+   ]
+  },
+  "system": {
+   "look": "large",
+   "font": {
+    "family": "Playfair Display",
+    "weight": 600
+   }
+  }
+ },
+ "layout": {
+  "appearance": {
+   "template": "classic",
+   "theme_mode": "system",
+   "user_can_change_mode": true,
+   "font": "Manrope",
+   "corners": "round",
+   "cards": "elevated",
+   "secondary_color": "#C6A15B",
+   "light_background": "#F6F2EA",
+   "light_surface": "#FFFFFF",
+   "dark_background": "#0A1411",
+   "dark_surface": "#121E19",
+   "page_fonts": [
+    {
+     "family": "Playfair Display",
+     "files": [
+      {
+       "url": "http://localhost:3000/api/v1/fonts/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf",
+       "weight": null
+      }
+     ]
+    }
+   ]
+  },
+  "languages": {
+   "default": "en",
+   "available": [
+    "en"
+   ]
+  },
+  "tabs": [
+   {
+    "id": "home",
+    "label": "Home",
+    "icon": "home",
+    "target": {
+     "type": "page",
+     "page_slug": "home"
+    },
+    "translations": {
+     "ar": {
+      "label": "الرئيسية"
+     },
+     "tr": {
+      "label": "Ana sayfa"
+     }
+    }
+   },
+   {
+    "id": "school",
+    "label": "School",
+    "icon": "school",
+    "target": {
+     "type": "page",
+     "page_slug": "school"
+    },
+    "translations": {
+     "ar": {
+      "label": "المدرسة"
+     },
+     "tr": {
+      "label": "Okul"
+     }
+    }
+   },
+   {
+    "id": "family",
+    "label": "Parent",
+    "icon": "family_restroom",
+    "target": {
+     "type": "page",
+     "page_slug": "parent"
+    },
+    "translations": {
+     "ar": {
+      "label": "وليّ الأمر"
+     },
+     "tr": {
+      "label": "Veli"
+     }
+    }
+   },
+   {
+    "id": "account",
+    "label": "Account",
+    "icon": "person",
+    "target": {
+     "type": "page",
+     "page_slug": "account"
+    },
+    "translations": {
+     "ar": {
+      "label": "حسابي"
+     },
+     "tr": {
+      "label": "Hesabım"
+     }
+    }
+   }
+  ],
+  "pages": [
+   {
+    "slug": "home",
+    "title": "Home",
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": [],
+    "studio": {
+     "header": {
+      "type": "transparent",
+      "buttons": [
+       "notifications"
+      ]
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411",
+     "body": {
+      "id": "sig-1",
+      "type": "column",
+      "padding": {
+       "bottom": 28
+      },
+      "children": [
+       {
+        "id": "sig-2",
+        "type": "photo_hero",
+        "name": "Nakhla School",
+        "image_url": "http://localhost:3000/demo-screens/nakhla-school.jpg",
+        "ken_burns": true,
+        "height": 452,
+        "background": "#0B1E17",
+        "scrim": {
+         "color": "#0B1E17",
+         "from": 0.6,
+         "middle": 0.12,
+         "at": 36,
+         "to": 0.96
+        },
+        "corners": {
+         "bottom_start": 32,
+         "bottom_end": 32
+        },
+        "align": "between",
+        "padding": {
+         "top": 92,
+         "end": 22,
+         "bottom": 28,
+         "start": 22
+        },
+        "children": [
+         {
+          "id": "sig-3",
+          "type": "row",
+          "height": 1,
+          "children": []
+         },
+         {
+          "id": "sig-4",
+          "type": "column",
+          "gap": 16,
+          "children": [
+           {
+            "id": "sig-5",
+            "type": "greeting",
+            "color": "#FFFFFF",
+            "font": {
+             "family": "Playfair Display",
+             "size": 31,
+             "weight": 600,
+             "line_height": 1.1,
+             "letter_spacing": -0.3
+            },
+            "motion": {
+             "enter": "slide_up",
+             "duration_ms": 560,
+             "delay_ms": 80
+            }
+           },
+           {
+            "id": "sig-6",
+            "type": "school",
+            "school": {
+             "section": "children"
+            },
+            "visibility": "signed_in",
+            "self_align": "start",
+            "color": "#FFFFFF",
+            "motion": {
+             "enter": "slide_up",
+             "duration_ms": 560,
+             "delay_ms": 200
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "sig-7",
+        "type": "row",
+        "name": "Today at school",
+        "cross": "end",
+        "padding": {
+         "top": 26,
+         "end": 20,
+         "bottom": 12,
+         "start": 20
+        },
+        "children": [
+         {
+          "id": "sig-8",
+          "type": "text",
+          "text": "Today at school",
+          "width": "fill",
+          "color": "#14251E",
+          "dark_color": "#EEF2ED",
+          "font": {
+           "family": "Playfair Display",
+           "size": 23,
+           "weight": 600,
+           "letter_spacing": -0.2
+          },
+          "translations": {
+           "ar": {
+            "text": "اليوم في المدرسة"
+           },
+           "tr": {
+            "text": "Bugün okulda"
+           }
+          }
+         },
+         {
+          "id": "sig-9",
+          "type": "text",
+          "text": "Timetable",
+          "color": "#83652A",
+          "dark_color": "#D9B878",
+          "font": {
+           "size": 13,
+           "weight": 700
+          },
+          "action": {
+           "type": "screen",
+           "screen": "school"
+          },
+          "translations": {
+           "ar": {
+            "text": "الجدول"
+           },
+           "tr": {
+            "text": "Ders programı"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "id": "sig-10",
+        "type": "school",
+        "school": {
+         "section": "today"
+        },
+        "visibility": "signed_in",
+        "radius": 24,
+        "background": "#FFFFFF",
+        "dark_background": "#121E19",
+        "border_color": "#E6DFD1",
+        "dark_border_color": "#22322A",
+        "border_width": 1,
+        "shadow": "light",
+        "color": "#14251E",
+        "dark_color": "#EEF2ED",
+        "margin": {
+         "top": 0,
+         "end": 16,
+         "bottom": 0,
+         "start": 16
+        },
+        "motion": {
+         "enter": "slide_up",
+         "duration_ms": 560,
+         "delay_ms": 120
+        }
+       },
+       {
+        "id": "sig-11",
+        "type": "row",
+        "name": "School bus",
+        "cross": "center",
+        "gap": 14,
+        "radius": 24,
+        "padding": {
+         "top": 18,
+         "end": 18,
+         "bottom": 18,
+         "start": 18
+        },
+        "margin": {
+         "top": 14,
+         "end": 16,
+         "bottom": 0,
+         "start": 16
+        },
+        "background": "#173B2F",
+        "dark_background": "#18302A",
+        "action": {
+         "type": "page",
+         "page_slug": "school-bus"
+        },
+        "motion": {
+         "enter": "slide_up",
+         "duration_ms": 560,
+         "delay_ms": 180,
+         "press": "shrink"
+        },
+        "children": [
+         {
+          "id": "sig-12",
+          "type": "row",
+          "width": 52,
+          "height": 52,
+          "radius": 16,
+          "align": "center",
+          "cross": "center",
+          "self_align": "center",
+          "background": "#C6A15B",
+          "children": [
+           {
+            "id": "sig-13",
+            "type": "icon",
+            "icon": "directions_bus",
+            "icon_size": 26,
+            "color": "#0B1E17"
+           }
+          ]
+         },
+         {
+          "id": "sig-14",
+          "type": "column",
+          "width": "fill",
+          "gap": 4,
+          "children": [
+           {
+            "id": "sig-15",
+            "type": "row",
+            "cross": "center",
+            "gap": 6,
+            "children": [
+             {
+              "id": "sig-16",
+              "type": "row",
+              "width": 6,
+              "height": 6,
+              "radius": 3,
+              "background": "#7FD3A8",
+              "self_align": "center",
+              "motion": {
+               "loop": "pulse"
+              },
+              "children": []
+             },
+             {
+              "id": "sig-17",
+              "type": "text",
+              "text": "Live",
+              "color": "#B9D9C6",
+              "font": {
+               "size": 11,
+               "weight": 800,
+               "letter_spacing": 2.2,
+               "uppercase": true
+              },
+              "translations": {
+               "ar": {
+                "text": "مباشر"
+               },
+               "tr": {
+                "text": "Canlı"
+               }
+              }
+             }
+            ]
+           },
+           {
+            "id": "sig-18",
+            "type": "text",
+            "text": "School bus",
+            "color": "#FFFFFF",
+            "font": {
+             "family": "Playfair Display",
+             "size": 20,
+             "weight": 600
+            },
+            "translations": {
+             "ar": {
+              "text": "حافلة المدرسة"
+             },
+             "tr": {
+              "text": "Okul servisi"
+             }
+            }
+           },
+           {
+            "id": "sig-19",
+            "type": "text",
+            "text": "Every stop on the way home, as the bus goes.",
+            "color": "#D3DED7",
+            "max_lines": 2,
+            "font": {
+             "size": 13,
+             "line_height": 1.4
+            },
+            "translations": {
+             "ar": {
+              "text": "كل محطة في طريق العودة، أولًا بأول."
+             },
+             "tr": {
+              "text": "Eve dönüş yolundaki her durak, servis ilerledikçe."
+             }
+            }
+           }
+          ]
+         },
+         {
+          "id": "sig-20",
+          "type": "icon",
+          "icon": "arrow_forward",
+          "icon_size": 22,
+          "color": "#E3C88E",
+          "self_align": "center"
+         }
+        ]
+       },
+       {
+        "id": "sig-21",
+        "type": "photo_hero",
+        "name": "At school this week",
+        "visibility": "signed_out",
+        "image_url": "http://localhost:3000/stories/school/school-graduation-1.jpg",
+        "height": 200,
+        "radius": 26,
+        "background": "#0B1E17",
+        "scrim": {
+         "color": "#0B1E17",
+         "from": 0.05,
+         "middle": 0.2,
+         "at": 40,
+         "to": 0.9
+        },
+        "align": "end",
+        "gap": 8,
+        "padding": {
+         "top": 20,
+         "end": 20,
+         "bottom": 20,
+         "start": 20
+        },
+        "margin": {
+         "top": 18,
+         "end": 16,
+         "bottom": 0,
+         "start": 16
+        },
+        "action": {
+         "type": "screen",
+         "screen": "school"
+        },
+        "motion": {
+         "enter": "slide_up",
+         "duration_ms": 560,
+         "delay_ms": 0
+        },
+        "children": [
+         {
+          "id": "sig-22",
+          "type": "text",
+          "text": "School news",
+          "color": "#E3C88E",
+          "font": {
+           "size": 11,
+           "weight": 800,
+           "letter_spacing": 2.2,
+           "uppercase": true
+          },
+          "translations": {
+           "ar": {
+            "text": "أخبار المدرسة"
+           },
+           "tr": {
+            "text": "Okul haberleri"
+           }
+          }
+         },
+         {
+          "id": "sig-23",
+          "type": "text",
+          "text": "At school this week",
+          "color": "#FFFFFF",
+          "font": {
+           "family": "Playfair Display",
+           "size": 22,
+           "weight": 600
+          },
+          "translations": {
+           "ar": {
+            "text": "في المدرسة هذا الأسبوع"
+           },
+           "tr": {
+            "text": "Bu hafta okulda"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "id": "sig-24",
+        "type": "row",
+        "gap": 6,
+        "padding": {
+         "top": 22,
+         "end": 14,
+         "bottom": 0,
+         "start": 14
+        },
+        "children": [
+         {
+          "id": "sig-25",
+          "type": "column",
+          "name": "Homework",
+          "width": "fill",
+          "cross": "center",
+          "gap": 8,
+          "action": {
+           "type": "page",
+           "page_slug": "school-homework"
+          },
+          "motion": {
+           "enter": "slide_up",
+           "duration_ms": 520,
+           "delay_ms": 0,
+           "press": "shrink"
+          },
+          "children": [
+           {
+            "id": "sig-26",
+            "type": "row",
+            "width": 60,
+            "height": 60,
+            "radius": 20,
+            "align": "center",
+            "cross": "center",
+            "background": "#EFE8DA",
+            "dark_background": "#1B2A23",
+            "border_color": "#E6DFD1",
+            "dark_border_color": "#22322A",
+            "border_width": 1,
+            "children": [
+             {
+              "id": "sig-27",
+              "type": "icon",
+              "icon": "edit_note",
+              "icon_size": 26,
+              "color": "#173B2F",
+              "dark_color": "#D9B878"
+             }
+            ]
+           },
+           {
+            "id": "sig-28",
+            "type": "text",
+            "text": "Homework",
+            "color": "#14251E",
+            "dark_color": "#EEF2ED",
+            "text_align": "center",
+            "max_lines": 1,
+            "font": {
+             "size": 12.5,
+             "weight": 700
+            },
+            "translations": {
+             "ar": {
+              "text": "الواجبات"
+             },
+             "tr": {
+              "text": "Ödevler"
+             }
+            }
+           }
+          ]
+         },
+         {
+          "id": "sig-29",
+          "type": "column",
+          "name": "Fees",
+          "width": "fill",
+          "cross": "center",
+          "gap": 8,
+          "action": {
+           "type": "page",
+           "page_slug": "school-fees"
+          },
+          "motion": {
+           "enter": "slide_up",
+           "duration_ms": 520,
+           "delay_ms": 60,
+           "press": "shrink"
+          },
+          "children": [
+           {
+            "id": "sig-30",
+            "type": "row",
+            "width": 60,
+            "height": 60,
+            "radius": 20,
+            "align": "center",
+            "cross": "center",
+            "background": "#EFE8DA",
+            "dark_background": "#1B2A23",
+            "border_color": "#E6DFD1",
+            "dark_border_color": "#22322A",
+            "border_width": 1,
+            "children": [
+             {
+              "id": "sig-31",
+              "type": "icon",
+              "icon": "payments",
+              "icon_size": 26,
+              "color": "#173B2F",
+              "dark_color": "#D9B878"
+             }
+            ]
+           },
+           {
+            "id": "sig-32",
+            "type": "text",
+            "text": "Fees",
+            "color": "#14251E",
+            "dark_color": "#EEF2ED",
+            "text_align": "center",
+            "max_lines": 1,
+            "font": {
+             "size": 12.5,
+             "weight": 700
+            },
+            "translations": {
+             "ar": {
+              "text": "الرسوم"
+             },
+             "tr": {
+              "text": "Ücretler"
+             }
+            }
+           }
+          ]
+         },
+         {
+          "id": "sig-33",
+          "type": "column",
+          "name": "Pick-up",
+          "width": "fill",
+          "cross": "center",
+          "gap": 8,
+          "action": {
+           "type": "page",
+           "page_slug": "parent-pickup"
+          },
+          "motion": {
+           "enter": "slide_up",
+           "duration_ms": 520,
+           "delay_ms": 120,
+           "press": "shrink"
+          },
+          "children": [
+           {
+            "id": "sig-34",
+            "type": "row",
+            "width": 60,
+            "height": 60,
+            "radius": 20,
+            "align": "center",
+            "cross": "center",
+            "background": "#EFE8DA",
+            "dark_background": "#1B2A23",
+            "border_color": "#E6DFD1",
+            "dark_border_color": "#22322A",
+            "border_width": 1,
+            "children": [
+             {
+              "id": "sig-35",
+              "type": "icon",
+              "icon": "waving_hand",
+              "icon_size": 26,
+              "color": "#173B2F",
+              "dark_color": "#D9B878"
+             }
+            ]
+           },
+           {
+            "id": "sig-36",
+            "type": "text",
+            "text": "Pick-up",
+            "color": "#14251E",
+            "dark_color": "#EEF2ED",
+            "text_align": "center",
+            "max_lines": 1,
+            "font": {
+             "size": 12.5,
+             "weight": 700
+            },
+            "translations": {
+             "ar": {
+              "text": "الاستلام"
+             },
+             "tr": {
+              "text": "Okuldan alma"
+             }
+            }
+           }
+          ]
+         },
+         {
+          "id": "sig-37",
+          "type": "column",
+          "name": "Library",
+          "width": "fill",
+          "cross": "center",
+          "gap": 8,
+          "action": {
+           "type": "page",
+           "page_slug": "school-library"
+          },
+          "motion": {
+           "enter": "slide_up",
+           "duration_ms": 520,
+           "delay_ms": 180,
+           "press": "shrink"
+          },
+          "children": [
+           {
+            "id": "sig-38",
+            "type": "row",
+            "width": 60,
+            "height": 60,
+            "radius": 20,
+            "align": "center",
+            "cross": "center",
+            "background": "#EFE8DA",
+            "dark_background": "#1B2A23",
+            "border_color": "#E6DFD1",
+            "dark_border_color": "#22322A",
+            "border_width": 1,
+            "children": [
+             {
+              "id": "sig-39",
+              "type": "icon",
+              "icon": "menu_book",
+              "icon_size": 26,
+              "color": "#173B2F",
+              "dark_color": "#D9B878"
+             }
+            ]
+           },
+           {
+            "id": "sig-40",
+            "type": "text",
+            "text": "Library",
+            "color": "#14251E",
+            "dark_color": "#EEF2ED",
+            "text_align": "center",
+            "max_lines": 1,
+            "font": {
+             "size": 12.5,
+             "weight": 700
+            },
+            "translations": {
+             "ar": {
+              "text": "المكتبة"
+             },
+             "tr": {
+              "text": "Kütüphane"
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "sig-41",
+        "type": "row",
+        "name": "From the school",
+        "cross": "end",
+        "padding": {
+         "top": 26,
+         "end": 20,
+         "bottom": 12,
+         "start": 20
+        },
+        "children": [
+         {
+          "id": "sig-42",
+          "type": "text",
+          "text": "From the school",
+          "width": "fill",
+          "color": "#14251E",
+          "dark_color": "#EEF2ED",
+          "font": {
+           "family": "Playfair Display",
+           "size": 23,
+           "weight": 600,
+           "letter_spacing": -0.2
+          },
+          "translations": {
+           "ar": {
+            "text": "من المدرسة"
+           },
+           "tr": {
+            "text": "Okuldan"
+           }
+          }
+         },
+         {
+          "id": "sig-43",
+          "type": "text",
+          "text": "All news",
+          "color": "#83652A",
+          "dark_color": "#D9B878",
+          "font": {
+           "size": 13,
+           "weight": 700
+          },
+          "action": {
+           "type": "page",
+           "page_slug": "school-news"
+          },
+          "translations": {
+           "ar": {
+            "text": "كل الأخبار"
+           },
+           "tr": {
+            "text": "Tüm haberler"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "id": "sig-44",
+        "type": "items",
+        "name": "From the school",
+        "source": "school_news",
+        "layout": "list",
+        "gap": 10,
+        "padding": {
+         "top": 0,
+         "end": 16,
+         "bottom": 0,
+         "start": 16
+        },
+        "query": {
+         "limit": 2,
+         "category_id": null,
+         "featured": false,
+         "sort": "newest",
+         "ids": []
+        },
+        "motion": {
+         "enter": "slide_up",
+         "duration_ms": 560,
+         "delay_ms": 0
+        },
+        "card": {
+         "id": "sig-45",
+         "type": "column",
+         "gap": 6,
+         "padding": {
+          "top": 16,
+          "end": 18,
+          "bottom": 16,
+          "start": 18
+         },
+         "radius": 22,
+         "background": "#FFFFFF",
+         "dark_background": "#121E19",
+         "border_color": "#E6DFD1",
+         "dark_border_color": "#22322A",
+         "border_width": 1,
+         "children": [
+          {
+           "id": "sig-46",
+           "type": "row",
+           "width": 24,
+           "height": 1.5,
+           "background": "#C6A15B",
+           "children": [],
+           "margin": {
+            "top": 0,
+            "end": 0,
+            "bottom": 4,
+            "start": 0
+           }
+          },
+          {
+           "id": "sig-47",
+           "type": "text",
+           "bind": "title",
+           "max_lines": 2,
+           "color": "#14251E",
+           "dark_color": "#EEF2ED",
+           "font": {
+            "family": "Playfair Display",
+            "size": 18,
+            "weight": 600,
+            "line_height": 1.25
+           }
+          },
+          {
+           "id": "sig-48",
+           "type": "text",
+           "bind": "subtitle",
+           "max_lines": 2,
+           "color": "#5C6A62",
+           "dark_color": "#A3B2A9",
+           "font": {
+            "size": 13,
+            "line_height": 1.45
+           }
+          }
+         ]
+        }
+       },
+       {
+        "id": "sig-49",
+        "type": "cta_bar",
+        "name": "Forms to sign\nTrips and permission slips from the school",
+        "title": "Forms to sign\nTrips and permission slips from the school",
+        "text": "Sign",
+        "cta": {
+         "style": "card",
+         "lead": "signature"
+        },
+        "visibility": "signed_in",
+        "background": "#FFFFFF",
+        "dark_background": "#121E19",
+        "color": "#14251E",
+        "dark_color": "#EEF2ED",
+        "margin": {
+         "top": 14,
+         "end": 16,
+         "bottom": 0,
+         "start": 16
+        },
+        "action": {
+         "type": "screen",
+         "screen": "school"
+        },
+        "motion": {
+         "enter": "slide_up",
+         "duration_ms": 560,
+         "delay_ms": 0
+        },
+        "translations": {
+         "ar": {
+          "text": "وقّع",
+          "title": "نماذج للتوقيع\nالرحلات وأذونات المدرسة"
+         },
+         "tr": {
+          "text": "İmzala",
+          "title": "İmzalanacak formlar\nOkuldan gezi ve izin formları"
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "slug": "school",
+    "title": "School",
+    "translations": {
+     "ar": {
+      "title": "المدرسة"
+     },
+     "tr": {
+      "title": "Okul"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-53",
+      "type": "column",
+      "children": []
+     },
+     "screen": "school",
+     "header": {
+      "type": "title",
+      "title": "School",
+      "buttons": [
+       "notifications"
+      ],
+      "translations": {
+       "ar": {
+        "title": "المدرسة"
+       },
+       "tr": {
+        "title": "Okul"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "photo",
+      "image_url": "http://localhost:3000/stories/school/school-teacher.jpg"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "account",
+    "title": "Account",
+    "translations": {
+     "ar": {
+      "title": "حسابي"
+     },
+     "tr": {
+      "title": "Hesabım"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-55",
+      "type": "column",
+      "children": [
+       {
+        "id": "sig-54",
+        "type": "button",
+        "name": "Sign out",
+        "text": "Sign out",
+        "translations": {
+         "ar": {
+          "text": "تسجيل الخروج"
+         },
+         "tr": {
+          "text": "Çıkış yap"
+         }
+        },
+        "action": {
+         "type": "sign_out"
+        },
+        "visibility": "signed_in",
+        "width": "fill",
+        "height": 48,
+        "radius": 14,
+        "border_color": "#B42318",
+        "dark_border_color": "#F0907F",
+        "border_width": 1.5,
+        "color": "#B42318",
+        "dark_color": "#F0907F",
+        "font": {
+         "size": 15,
+         "weight": 700
+        },
+        "text_align": "center",
+        "margin": {
+         "top": 16,
+         "end": 16,
+         "bottom": 16,
+         "start": 16
+        }
+       }
+      ]
+     },
+     "screen": "account"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "settings",
+    "title": "Settings",
+    "translations": {
+     "ar": {
+      "title": "الإعدادات"
+     },
+     "tr": {
+      "title": "Ayarlar"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-56",
+      "type": "column",
+      "children": []
+     },
+     "screen": "settings",
+     "header": {
+      "type": "title",
+      "title": "Settings",
+      "translations": {
+       "ar": {
+        "title": "الإعدادات"
+       },
+       "tr": {
+        "title": "Ayarlar"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "large"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "notifications",
+    "title": "Notifications",
+    "translations": {
+     "ar": {
+      "title": "الإشعارات"
+     },
+     "tr": {
+      "title": "Bildirimler"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-57",
+      "type": "column",
+      "children": []
+     },
+     "screen": "notifications",
+     "header": {
+      "type": "title",
+      "title": "Notifications",
+      "translations": {
+       "ar": {
+        "title": "الإشعارات"
+       },
+       "tr": {
+        "title": "Bildirimler"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "large"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "edit-profile",
+    "title": "Edit profile",
+    "translations": {
+     "ar": {
+      "title": "تعديل الملف الشخصي"
+     },
+     "tr": {
+      "title": "Profili düzenle"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-58",
+      "type": "column",
+      "children": []
+     },
+     "screen": "edit_profile",
+     "header": {
+      "type": "title",
+      "title": "Edit profile",
+      "translations": {
+       "ar": {
+        "title": "تعديل الملف الشخصي"
+       },
+       "tr": {
+        "title": "Profili düzenle"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "large"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "devices",
+    "title": "Devices",
+    "translations": {
+     "ar": {
+      "title": "الأجهزة"
+     },
+     "tr": {
+      "title": "Cihazlar"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-59",
+      "type": "column",
+      "children": []
+     },
+     "screen": "devices",
+     "header": {
+      "type": "title",
+      "title": "Devices",
+      "translations": {
+       "ar": {
+        "title": "الأجهزة"
+       },
+       "tr": {
+        "title": "Cihazlar"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "large"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "change-password",
+    "title": "Change password",
+    "studio": {
+     "body": {
+      "id": "sig-60",
+      "type": "column",
+      "children": []
+     },
+     "screen": "change_password"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "chat-conversation",
+    "title": "A conversation",
+    "studio": {
+     "body": {
+      "id": "sig-61",
+      "type": "column",
+      "children": []
+     },
+     "screen": "chat_conversation"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "parent",
+    "title": "Parent",
+    "studio": {
+     "body": {
+      "id": "sig-62",
+      "type": "column",
+      "children": []
+     },
+     "screen": "parent",
+     "header": {
+      "type": "title",
+      "title": "Parent",
+      "translations": {
+       "ar": {
+        "title": "وليّ الأمر"
+       },
+       "tr": {
+        "title": "Veli"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "large"
+     }
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "parent-slips",
+    "title": "Permission slips",
+    "translations": {
+     "ar": {
+      "title": "أذونات الخروج"
+     },
+     "tr": {
+      "title": "İzin formları"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-63",
+      "type": "column",
+      "children": []
+     },
+     "screen": "parent_slips",
+     "header": {
+      "type": "title",
+      "title": "Permission slips",
+      "translations": {
+       "ar": {
+        "title": "أذونات الخروج"
+       },
+       "tr": {
+        "title": "İzin formları"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "large"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "parent-excuses",
+    "title": "Absence notes",
+    "translations": {
+     "ar": {
+      "title": "أعذار الغياب"
+     },
+     "tr": {
+      "title": "Devamsızlık mazeretleri"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-64",
+      "type": "column",
+      "children": []
+     },
+     "screen": "parent_excuses",
+     "header": {
+      "type": "title",
+      "title": "Absence notes",
+      "translations": {
+       "ar": {
+        "title": "أعذار الغياب"
+       },
+       "tr": {
+        "title": "Devamsızlık mazeretleri"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "large"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "parent-excuse-new",
+    "title": "New absence note",
+    "translations": {
+     "ar": {
+      "title": "عذر غياب جديد"
+     },
+     "tr": {
+      "title": "Yeni mazeret"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-65",
+      "type": "column",
+      "children": []
+     },
+     "screen": "parent_excuse_new",
+     "header": {
+      "type": "title",
+      "title": "New absence note",
+      "translations": {
+       "ar": {
+        "title": "عذر غياب جديد"
+       },
+       "tr": {
+        "title": "Yeni mazeret"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "large"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "parent-pickup",
+    "title": "Pickup",
+    "translations": {
+     "ar": {
+      "title": "الاستلام من المدرسة"
+     },
+     "tr": {
+      "title": "Okuldan alma"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-66",
+      "type": "column",
+      "children": []
+     },
+     "screen": "parent_pickup",
+     "header": {
+      "type": "title",
+      "title": "Pickup",
+      "translations": {
+       "ar": {
+        "title": "الاستلام من المدرسة"
+       },
+       "tr": {
+        "title": "Okuldan alma"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "large"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "school-checkin",
+    "title": "Check-in",
+    "translations": {
+     "ar": {
+      "title": "تسجيل الحضور"
+     },
+     "tr": {
+      "title": "Giriş kaydı"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-67",
+      "type": "column",
+      "children": []
+     },
+     "screen": "school_checkin",
+     "header": {
+      "type": "title",
+      "title": "Check-in",
+      "translations": {
+       "ar": {
+        "title": "تسجيل الحضور"
+       },
+       "tr": {
+        "title": "Giriş kaydı"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "large"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "school-timetable",
+    "title": "Timetable",
+    "translations": {
+     "ar": {
+      "title": "الجدول"
+     },
+     "tr": {
+      "title": "Ders programı"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-68",
+      "type": "column",
+      "children": []
+     },
+     "screen": "school_timetable",
+     "header": {
+      "type": "title",
+      "title": "Timetable",
+      "translations": {
+       "ar": {
+        "title": "الجدول"
+       },
+       "tr": {
+        "title": "Ders programı"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "large"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "school-homework",
+    "title": "Homework",
+    "translations": {
+     "ar": {
+      "title": "الواجبات"
+     },
+     "tr": {
+      "title": "Ödevler"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-69",
+      "type": "column",
+      "children": []
+     },
+     "screen": "school_homework",
+     "header": {
+      "type": "title",
+      "title": "Homework",
+      "translations": {
+       "ar": {
+        "title": "الواجبات"
+       },
+       "tr": {
+        "title": "Ödevler"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "photo",
+      "image_url": "http://localhost:3000/toys-photos/crayons-pastel.jpg"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "school-grades",
+    "title": "Grades",
+    "translations": {
+     "ar": {
+      "title": "الدرجات"
+     },
+     "tr": {
+      "title": "Notlar"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-70",
+      "type": "column",
+      "children": []
+     },
+     "screen": "school_grades",
+     "header": {
+      "type": "title",
+      "title": "Grades",
+      "translations": {
+       "ar": {
+        "title": "الدرجات"
+       },
+       "tr": {
+        "title": "Notlar"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "large"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "school-attendance",
+    "title": "Attendance",
+    "translations": {
+     "ar": {
+      "title": "الحضور"
+     },
+     "tr": {
+      "title": "Devam"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-71",
+      "type": "column",
+      "children": []
+     },
+     "screen": "school_attendance",
+     "header": {
+      "type": "title",
+      "title": "Attendance",
+      "translations": {
+       "ar": {
+        "title": "الحضور"
+       },
+       "tr": {
+        "title": "Devam"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "large"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "school-fees",
+    "title": "Fees",
+    "translations": {
+     "ar": {
+      "title": "المصروفات"
+     },
+     "tr": {
+      "title": "Ücretler"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-72",
+      "type": "column",
+      "children": []
+     },
+     "screen": "school_fees",
+     "header": {
+      "type": "title",
+      "title": "Fees",
+      "translations": {
+       "ar": {
+        "title": "المصروفات"
+       },
+       "tr": {
+        "title": "Ücretler"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "large"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "school-news",
+    "title": "News",
+    "translations": {
+     "ar": {
+      "title": "الأخبار"
+     },
+     "tr": {
+      "title": "Haberler"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-73",
+      "type": "column",
+      "children": []
+     },
+     "screen": "school_news",
+     "header": {
+      "type": "title",
+      "title": "News",
+      "translations": {
+       "ar": {
+        "title": "الأخبار"
+       },
+       "tr": {
+        "title": "Haberler"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "photo",
+      "image_url": "http://localhost:3000/stories/school/school-graduation-1.jpg"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "school-report-card",
+    "title": "Report card",
+    "translations": {
+     "ar": {
+      "title": "الشهادة"
+     },
+     "tr": {
+      "title": "Karne"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-74",
+      "type": "column",
+      "children": []
+     },
+     "screen": "school_report_card",
+     "header": {
+      "type": "title",
+      "title": "Report card",
+      "translations": {
+       "ar": {
+        "title": "الشهادة"
+       },
+       "tr": {
+        "title": "Karne"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "large"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "school-messages",
+    "title": "Messages",
+    "translations": {
+     "ar": {
+      "title": "الرسائل"
+     },
+     "tr": {
+      "title": "Mesajlar"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-75",
+      "type": "column",
+      "children": []
+     },
+     "screen": "school_messages",
+     "header": {
+      "type": "title",
+      "title": "Messages",
+      "translations": {
+       "ar": {
+        "title": "الرسائل"
+       },
+       "tr": {
+        "title": "Mesajlar"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "large"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "school-bus",
+    "title": "School bus",
+    "translations": {
+     "ar": {
+      "title": "باص المدرسة"
+     },
+     "tr": {
+      "title": "Okul servisi"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-76",
+      "type": "column",
+      "children": []
+     },
+     "screen": "school_bus",
+     "header": {
+      "type": "title",
+      "title": "School bus",
+      "translations": {
+       "ar": {
+        "title": "باص المدرسة"
+       },
+       "tr": {
+        "title": "Okul servisi"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "large"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "school-library",
+    "title": "Library",
+    "translations": {
+     "ar": {
+      "title": "المكتبة"
+     },
+     "tr": {
+      "title": "Kütüphane"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-77",
+      "type": "column",
+      "children": []
+     },
+     "screen": "school_library",
+     "header": {
+      "type": "title",
+      "title": "Library",
+      "translations": {
+       "ar": {
+        "title": "المكتبة"
+       },
+       "tr": {
+        "title": "Kütüphane"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "photo",
+      "image_url": "http://localhost:3000/demo-screens/rawaq-library.jpg"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "school-library-loans",
+    "title": "My loans",
+    "translations": {
+     "ar": {
+      "title": "كتبي المستعارة"
+     },
+     "tr": {
+      "title": "Ödünç aldıklarım"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-78",
+      "type": "column",
+      "children": []
+     },
+     "screen": "school_library_loans",
+     "header": {
+      "type": "title",
+      "title": "My loans",
+      "translations": {
+       "ar": {
+        "title": "كتبي المستعارة"
+       },
+       "tr": {
+        "title": "Ödünç aldıklarım"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "large"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "school-library-book",
+    "title": "A library book",
+    "studio": {
+     "body": {
+      "id": "sig-79",
+      "type": "column",
+      "children": []
+     },
+     "screen": "school_library_book"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "school-calendar",
+    "title": "Calendar",
+    "translations": {
+     "ar": {
+      "title": "التقويم"
+     },
+     "tr": {
+      "title": "Takvim"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-80",
+      "type": "column",
+      "children": []
+     },
+     "screen": "school_calendar",
+     "header": {
+      "type": "title",
+      "title": "Calendar",
+      "translations": {
+       "ar": {
+        "title": "التقويم"
+       },
+       "tr": {
+        "title": "Takvim"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "large"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "school-exams",
+    "title": "Exams",
+    "translations": {
+     "ar": {
+      "title": "الامتحانات"
+     },
+     "tr": {
+      "title": "Sınavlar"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-81",
+      "type": "column",
+      "children": []
+     },
+     "screen": "school_exams",
+     "header": {
+      "type": "title",
+      "title": "Exams",
+      "translations": {
+       "ar": {
+        "title": "الامتحانات"
+       },
+       "tr": {
+        "title": "Sınavlar"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "large"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "school-behaviour",
+    "title": "Behaviour",
+    "translations": {
+     "ar": {
+      "title": "السلوك"
+     },
+     "tr": {
+      "title": "Davranış"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-82",
+      "type": "column",
+      "children": []
+     },
+     "screen": "school_behaviour",
+     "header": {
+      "type": "title",
+      "title": "Behaviour",
+      "translations": {
+       "ar": {
+        "title": "السلوك"
+       },
+       "tr": {
+        "title": "Davranış"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "large"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "school-reports",
+    "title": "Reports",
+    "translations": {
+     "ar": {
+      "title": "التقارير"
+     },
+     "tr": {
+      "title": "Raporlar"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-83",
+      "type": "column",
+      "children": []
+     },
+     "screen": "school_reports",
+     "header": {
+      "type": "title",
+      "title": "Reports",
+      "translations": {
+       "ar": {
+        "title": "التقارير"
+       },
+       "tr": {
+        "title": "Raporlar"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "large"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "uni-registration",
+    "title": "Registration",
+    "translations": {
+     "ar": {
+      "title": "تسجيل المقررات"
+     },
+     "tr": {
+      "title": "Ders kaydı"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-84",
+      "type": "column",
+      "children": []
+     },
+     "screen": "uni_registration",
+     "header": {
+      "type": "title",
+      "title": "Registration",
+      "translations": {
+       "ar": {
+        "title": "تسجيل المقررات"
+       },
+       "tr": {
+        "title": "Ders kaydı"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "large"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "uni-timetable",
+    "title": "Timetable",
+    "translations": {
+     "ar": {
+      "title": "الجدول"
+     },
+     "tr": {
+      "title": "Ders programı"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-85",
+      "type": "column",
+      "children": []
+     },
+     "screen": "uni_timetable",
+     "header": {
+      "type": "title",
+      "title": "Timetable",
+      "translations": {
+       "ar": {
+        "title": "الجدول"
+       },
+       "tr": {
+        "title": "Ders programı"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "large"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "uni-results",
+    "title": "Results",
+    "translations": {
+     "ar": {
+      "title": "النتائج"
+     },
+     "tr": {
+      "title": "Sonuçlar"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-86",
+      "type": "column",
+      "children": []
+     },
+     "screen": "uni_results",
+     "header": {
+      "type": "title",
+      "title": "Results",
+      "translations": {
+       "ar": {
+        "title": "النتائج"
+       },
+       "tr": {
+        "title": "Sonuçlar"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "large"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "uni-transcript",
+    "title": "Transcript",
+    "translations": {
+     "ar": {
+      "title": "كشف الدرجات"
+     },
+     "tr": {
+      "title": "Transkript"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-87",
+      "type": "column",
+      "children": []
+     },
+     "screen": "uni_transcript",
+     "header": {
+      "type": "title",
+      "title": "Transcript",
+      "translations": {
+       "ar": {
+        "title": "كشف الدرجات"
+       },
+       "tr": {
+        "title": "Transkript"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "large"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "uni-plan",
+    "title": "Study plan",
+    "translations": {
+     "ar": {
+      "title": "الخطة الدراسية"
+     },
+     "tr": {
+      "title": "Ders planı"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sig-88",
+      "type": "column",
+      "children": []
+     },
+     "screen": "uni_plan",
+     "header": {
+      "type": "title",
+      "title": "Study plan",
+      "translations": {
+       "ar": {
+        "title": "الخطة الدراسية"
+       },
+       "tr": {
+        "title": "Ders planı"
+       }
+      },
+      "background": "#F6F2EA",
+      "color": "#14251E",
+      "dark_background": "#0A1411",
+      "dark_color": "#EEF2ED",
+      "font": {
+       "family": "Playfair Display",
+       "weight": 600
+      },
+      "style": "large"
+     },
+     "background": "#F6F2EA",
+     "dark_background": "#0A1411"
+    },
+    "show_title": false,
+    "updated_at": "2026-11-13T18:00:00.000Z",
+    "blocks": []
+   }
+  ],
+  "tab_bar": {
+   "design": "float",
+   "radius": 30,
+   "margin": 16,
+   "labels": "active",
+   "background": "#173B2F",
+   "dark_background": "#121E19",
+   "active": "#C6A15B",
+   "dark_active": "#C6A15B",
+   "inactive": "#B9C9BF",
+   "dark_inactive": "#A3B2A9"
+  }
+ }
+}

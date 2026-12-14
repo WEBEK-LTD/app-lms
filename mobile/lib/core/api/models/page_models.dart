@@ -2131,6 +2131,7 @@ class StudioHeader {
     this.menuPage,
     this.accent,
     this.darkAccent,
+    this.font,
   });
 
   /// Null for none, or a type this app doesn't know.
@@ -2160,8 +2161,13 @@ class StudioHeader {
       menuPage: optString(json, 'menu_page'),
       accent: optString(json, 'accent'),
       darkAccent: optString(json, 'dark_accent'),
+      font: StudioFont.tryParse(json['font']),
     );
   }
+
+  /// 267 The premium title's own face (its family and weight: look C's
+  /// serif); null, the app's.
+  final StudioFont? font;
 
   /// 258 The masthead's date, by day and by night; null, the page's muted
   /// text.

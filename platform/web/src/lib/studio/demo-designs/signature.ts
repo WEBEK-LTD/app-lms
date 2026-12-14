@@ -103,7 +103,9 @@ export function signatureProject(d: SignatureDesign): TemplateProject {
 
 /** The look's system screens' look, the `photo` look on its sign-in's photo. */
 export function signatureSystem(d: SignatureDesign, photo: string | null | undefined): SystemScreensLook {
-  return { look: d.chrome.system, ...(d.chrome.system === "photo" && photo ? { image_url: photo } : {}) };
+  // 267 And the titles in the look's own face, when its headers have one (the school's crest).
+  const font = d.look?.header.font;
+  return { look: d.chrome.system, ...(d.chrome.system === "photo" && photo ? { image_url: photo } : {}), ...(font?.family ? { font: { family: font.family, ...(font.weight ? { weight: font.weight } : {}) } } : {}) };
 }
 
 /** A project's `hostedSettings.studioScreens` in the look: its sign-in, account menu and premium system screens. */

@@ -10,6 +10,7 @@ import { applyWholeDesign, DESIGN_THEMES, designName, designsFor, keepContent, m
 import { PREMIUM_BARS, PREMIUM_COURSE_SCREENS, PREMIUM_PALETTES, type PremiumDesignId } from "@/lib/studio/premium-designs";
 import { BUILT_IN_APP_DEFAULTS, defaultLayout } from "@/lib/pages/defaults";
 import { parseLayoutContent } from "@/lib/pages/validate";
+import { innerScreensFor } from "@/lib/pages/inner-screens";
 import { TEMPLATES } from "@/lib/studio/sections";
 import { THEME_CHROME } from "@/lib/studio/demo-designs/chrome";
 import type { SectionWord } from "@/lib/studio/sections";
@@ -45,8 +46,8 @@ describe("108.7 whole designs", () => {
     for (const kind of KINDS) {
       const demo = studioDemoOf({ type: kind.engine, vertical: kind.vertical });
       const designs = designsFor({ type: kind.engine, vertical: kind.vertical });
-      // 130 The demo (its look A), then its Signature look B.
-      expect(designs.filter((d) => d.demo).map((d) => [d.demo, d.look ?? "a"]), kind.id).toEqual(demo ? [[demo, "a"], [demo, "b"]] : []);
+      // 130 The demo (its look A), then its Signature look B (267 the school's C between them).
+      expect(designs.filter((d) => d.demo).map((d) => [d.demo, d.look ?? "a"]), kind.id).toEqual(demo ? (demo === "school" ? ["a", "c", "b"] : ["a", "b"]).map((look) => [demo, look]) : []);
       if (!demo) continue;
       // The demo's design starts with the very page the demo shows, as it is.
       const ctx = { brand: "#1F4E5F", source: null, w: (word: SectionWord) => `[${word}]`, newId: (() => { let n = 0; return () => `n${++n}`; })() };
@@ -76,7 +77,10 @@ describe("108.7 whole designs", () => {
         // Checked as the editor saves them: their links to each other too.
         const ready = defaultLayout(app, BUILT_IN_APP_DEFAULTS, NOW);
         const slug = (s: string) => s.replaceAll("_", "-");
-        const layout = { ...ready, languages, pages: [...ready.pages.filter((p) => !file.pages.some((d) => slug(d.slug) === p.slug)), ...file.pages.map((p) => ({ slug: slug(p.slug), title: p.title, show_title: false, updated_at: NOW.toISOString(), blocks: [], studio: p.studio }))] };
+        // 267 A demo's design comes with the pages around the app's screens (the editor's demo tabs), which a look's home can open (the crest's school bus).
+        const linked = JSON.stringify(file.pages);
+        const around = design.demo ? innerScreensFor(app).map((s) => slug(s.id)).filter((s) => linked.includes(`"page_slug":"${s}"`) && !ready.pages.some((p) => p.slug === s) && !file.pages.some((d) => slug(d.slug) === s)) : [];
+        const layout = { ...ready, languages, pages: [...ready.pages.filter((p) => !file.pages.some((d) => slug(d.slug) === p.slug)), ...file.pages.map((p) => ({ slug: slug(p.slug), title: p.title, show_title: false, updated_at: NOW.toISOString(), blocks: [], studio: p.studio })), ...around.map((s) => ({ slug: s, title: s, show_title: false, updated_at: NOW.toISOString(), blocks: [] }))] };
         const checked = parseLayoutContent(layout, { app, now: NOW });
         expect(checked.ok ? [] : checked.errors, `${kind.id} › ${design.id}`).toEqual([]);
         for (const page of file.pages) {

@@ -51,10 +51,11 @@ function projectOf(id: string, lang: "en" | "ar" | "tr" = "en"): { app: App; lay
 }
 
 describe("130.13–130.18 the Signature looks of Nakhla School, Rawaq Academy and Ufuq Academy", () => {
-  it("has two looks for each, A and B", () => {
+  it("has two looks for each, A and B (267 the school a third, C, after its main look A)", () => {
     for (const demo of MINE) {
-      expect(signatureLooksOf(demo), demo).toEqual(["a", "b"]);
-      for (const look of ["a", "b"] as const) expect(idOf(signatureDesign(demo, look)!)).toBe(`${demo}_signature_${look}`);
+      const looks = demo === "school" ? (["a", "c", "b"] as const) : (["a", "b"] as const);
+      expect(signatureLooksOf(demo), demo).toEqual(looks);
+      for (const look of looks) expect(idOf(signatureDesign(demo, look)!)).toBe(`${demo}_signature_${look}`);
     }
   });
 
@@ -79,7 +80,9 @@ describe("130.13–130.18 the Signature looks of Nakhla School, Rawaq Academy an
     const home = layout.pages.find((p) => p.slug === "home")!.studio!;
     // The home's header over its cover and its greeting are the board's own; another one in the look's premium style.
     if (home.header && home.header.type !== "transparent" && home.header.type !== "greeting") expect(home.header.style).toBe(look.chrome.home ?? look.chrome.header);
-    for (const p of layout.pages.filter((x) => x.slug !== "home" && x.studio?.header)) expect(p.studio!.header!.style, p.slug).toBe(look.chrome.header);
+    // 267 Or the one the look gives that page itself (the crest's photo headers over the school's photos).
+    const own = (p: (typeof layout.pages)[number]) => (p.studio?.screen ? look.header?.(p.studio.screen, context(app, "en"))?.style : undefined);
+    for (const p of layout.pages.filter((x) => x.slug !== "home" && x.studio?.header)) expect(p.studio!.header!.style, p.slug).toBe(own(p) ?? look.chrome.header);
     // The pages after the home on the look's paper.
     const school = layout.pages.find((p) => p.studio?.screen && p.studio.header)!;
     expect(school.studio!.background).toBe(look.look!.background);

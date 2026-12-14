@@ -794,6 +794,8 @@ DemoApi nakhlaStudioApi({
   bool staffApp = false,
   // 130 A Signature look's project instead of the demo's.
   StudioDemo? look,
+  // 267 The look's own main colour (look C's palm green).
+  String primaryColor = '#1F4E79',
 }) {
   String day(int ago) => DateTime.now()
       .subtract(Duration(days: ago, hours: 2))
@@ -856,7 +858,7 @@ DemoApi nakhlaStudioApi({
   return (look ?? StudioDemo.nakhla).apply(
     api,
     appName: 'Nakhla School',
-    primaryColor: '#1F4E79',
+    primaryColor: primaryColor,
     items: {
       'school_news': [
         news(

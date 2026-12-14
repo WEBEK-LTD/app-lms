@@ -8,6 +8,7 @@ import '../../../../core/widgets/buttons.dart';
 import '../../../../core/widgets/common.dart' show endRoom;
 import '../../../../core/widgets/premium_chrome.dart';
 import '../../../../core/widgets/studio_screen_scope.dart';
+import '../../pages/premium/studio_premium_header.dart' show headerTitleFont;
 
 /// 130.21 The header style each system look draws its screens with.
 ChromeHeaderStyle chromeStyleOf(SystemLook look) => switch (look) {
@@ -26,6 +27,12 @@ String? systemPhotoOf(WidgetRef ref) {
   if (gate is! GateReady) return null;
   final screens = gate.config.screens;
   return screens?.system?.imageUrl ?? screens?.signIn?.imageUrl;
+}
+
+/// 267 The system screens' titles' own face; null, the app's.
+StudioFont? systemFontOf(WidgetRef ref) {
+  final gate = ref.watch(appGateProvider);
+  return gate is GateReady ? gate.config.screens?.system?.font : null;
 }
 
 /// 130.21 A pushed system screen in its premium look: the round glass back
@@ -78,9 +85,11 @@ class SystemScreenFrame extends ConsumerWidget {
     final hidden = StudioScreenScope.hidesTitleOf(context);
     final photo = systemPhotoOf(ref);
     final canPop = back && Navigator.of(context).canPop();
+    final titleFont = headerTitleFont(context, ref, systemFontOf(ref));
     ChromeHeaderBar bar(double fold) => ChromeHeaderBar(
       style: style,
       title: title,
+      titleFont: titleFont,
       top: top,
       fold: fold,
       imageUrl: petal ? null : photo,
