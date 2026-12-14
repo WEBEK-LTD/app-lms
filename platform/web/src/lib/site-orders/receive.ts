@@ -56,6 +56,8 @@ function text(value: unknown, max: number): string | null {
   if (typeof value !== "string") return null;
   const clean = value
     .replace(/<[^>]*>/g, "")
+    // Nested pieces ("<scr<script>ipt>") leave a tag behind: no angle brackets at all.
+    .replace(/[<>]/g, "")
     .replace(/\s+/g, " ")
     .trim();
   return clean ? clean.slice(0, max) : null;

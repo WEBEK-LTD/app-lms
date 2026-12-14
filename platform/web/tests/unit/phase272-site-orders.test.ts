@@ -83,6 +83,7 @@ describe("272 reading the plugin's orders", () => {
     const order = parseSiteOrder(wooOrder(7, { status: "wc-on-hold", customer: { name: "<b>Mona</b>", email: "mona@example.com" } }), "app-1", "shop.test", NOW)!;
     expect(order).toMatchObject({ wooId: 7, number: "1007", status: "on-hold", group: "processing", totalMinor: 125000, shippingMinor: 5000, customer: { name: "Mona", phone: null }, viaApp: false, backfill: false });
     expect(order.editUrl).toBe("https://shop.test/wp-admin/admin.php?page=wc-orders&action=edit&id=7");
+    expect(parseSiteOrder(wooOrder(7, { customer: { name: "<scr<script>ipt>Mona" } }), "app-1", "shop.test", NOW)!.customer!.name).toBe("iptMona");
     expect(order.lines).toEqual([
       { name: "Red roses", quantity: 2, totalMinor: 100000 },
       { name: "Card", quantity: 1, totalMinor: 20000 },

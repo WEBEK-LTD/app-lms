@@ -23,7 +23,7 @@ import { buildOnly, isInProgress } from "./view";
  * build config: the app's build config is checked key by key by mobile/'s
  * tool, and nothing in the app changes with the number itself.
  */
-export const CLIENT_APP_RELEASE = 19;
+export const CLIENT_APP_RELEASE = 20;
 /*
  * The releases:
  * 1  Builds before Phase 138.

@@ -79,11 +79,12 @@ bool runPageAction(BuildContext context, WidgetRef ref, PageAction? action) {
         openExternal(url!);
       } else {
         // 122 With the owner's choices the link isn't shown: no title.
+        // 271 Nor the site's address without them: only the close button.
         context.push(
           Paths.web,
           extra: WebPageArgs(
             url: url!,
-            title: action.web == null ? uri.host : '',
+            title: '',
             look: action.web,
             // 124.9 Signed in on the site; the camera and microphone if it asks.
             ownerPage: true,

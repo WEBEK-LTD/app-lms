@@ -5583,6 +5583,15 @@ The owner (14 December 2026): cache the slow pages. The public pages made per re
 | [x] | 270.2 A copy per Egypt-or-not (Netlify's own geolocation, `country=eg`: pounds and the Egyptian WhatsApp number in Egypt), per country header and per signed-in session (`yallapp_session`, `yallapp_manage`: an account's own country comes first). Checked on the live site first: a country header sent by the visitor doesn't change the prices (Netlify's geolocation wins) | `yallapp-prices.test.ts` |
 | [x] | 270.3 Accept-Language out of the key (it split the cache per browser language list): on Netlify an unknown country stays unknown instead of being read from the browser's language (`visitorCountry`) | `yallapp-prices.test.ts` |
 
+## Phase 271: The in-app browser without the site's address
+
+The owner (14 December 2026): a page opened from a link inside the app (a button's link, the mock exam's) showed the site's address above it ("australiandentalacademy.com"); hide it, keep the close button.
+
+| Done | What | Tests |
+| --- | --- | --- |
+| [x] | 271.1 A button's link with no page look of its own (`page_actions.dart`) and a site link opened from outside (`link_open_screen.dart`) open with no title: only the close button above the page, as a link with the owner's look already did | `flutter analyze`; widget tests (own site only, phase 48, phase 152, Stripe sheet) |
+| [x] | 271.2 Client apps release 20 (`CLIENT_APP_RELEASE`, the owner's go on 14 December 2026): every active client app is rebuilt and sent to Google Play and App Review with the changes since 19 (this one included), a few an hour | `publish-for-all`, `phase61`, `phase142-one-platform` unit tests |
+
 ## Phase 272: The website's WooCommerce orders in Yallapp Business and the dashboard
 
 The owner (14 December 2026): a WordPress shop's orders placed on its website (not only those paid in the app) in Yallapp Business and on the dashboard, with a "new order" push. Read-only for now: changing an order's status stays in WordPress.
