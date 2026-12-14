@@ -16,7 +16,7 @@ import { showroomPageItems } from "@/lib/showroom/page-items";
 import { makeShowroomSamples } from "@/lib/showroom/samples";
 import { en as appEn } from "@/lib/studio/app-words";
 import { TEMPLATES, type SectionContext, type SectionWord } from "@/lib/studio/sections";
-import { SHOWROOM_PREMIUM_IDS } from "@/lib/studio/showroom-premium";
+import { SHOWROOM_PREMIUM_IDS, SHOWROOM_SHOWCASE_NAMES } from "@/lib/studio/showroom-premium";
 import { SHOWROOM_TEMPLATE_IDS } from "@/lib/studio/showroom-templates";
 import { startLayout } from "@/lib/studio/start";
 import { STUDIO_SOLUTIONS, screenSrc, WEBP_SCREENS } from "@/lib/marketing";
@@ -56,7 +56,7 @@ function check(name: string, data: string): void {
   expect(readFileSync(file, "utf8"), `mobile/test/support/showroom/${name} is out of date`).toBe(data);
 }
 
-async function showroom(): Promise<{ store: MemoryStore; app: App }> {
+async function showroom(appName = "Diwan Motors"): Promise<{ store: MemoryStore; app: App }> {
   const { store } = await setupClient();
   const client = (await store.listClients({ filter: "all", now: NOW }))[0]!.client;
   const base = newApp(client.id, null, NOW, "car_showroom");
@@ -64,7 +64,7 @@ async function showroom(): Promise<{ store: MemoryStore; app: App }> {
     ...base,
     section: "studio",
     backend: "hosted",
-    appName: "Diwan Motors",
+    appName,
     websiteDoneAt: NOW,
     connector: { kind: "showroom" },
     hostedSettings: { ...DEFAULT_HOSTED_SETTINGS, ...base.hostedSettings, defaultCountryCode: "+20" },
@@ -132,9 +132,11 @@ describe("260.8 the car showroom's pictures for the website (mobile/test/support
     check("api.json", `${JSON.stringify(out, null, 1)}\n`);
   });
 
-  // 266 And the two premium templates, Majd and Raya (mobile/test/support/showroom/majd.json, raya.json).
+  // 266 And the two premium templates, Majd and Raya (mobile/test/support/showroom/majd.json, raya.json),
+  // each shown as its own showroom (its name in English, Arabic and Turkish, `app_name`), its lists in Arabic too (`lists_ar`).
   it.each([...SHOWROOM_TEMPLATE_IDS, ...SHOWROOM_PREMIUM_IDS])("%s: the project its template starts, its lists filled with the sample cars", async (id) => {
-    const { store, app } = await showroom();
+    const names = SHOWROOM_SHOWCASE_NAMES[id];
+    const { store, app } = await showroom(names.en);
     const template = TEMPLATES.find((t) => t.id === id)!;
     // The same ids each time, so the file stays the same until the template changes.
     let n = 0;
@@ -151,15 +153,18 @@ describe("260.8 the car showroom's pictures for the website (mobile/test/support
     const served = { ...layout, appearance: servedAppearance(layout.appearance, BASE, [], pageFontFamilies(layout.pages, layout.appearance)) };
     // Each list as the hosted API fills it, by the list's element.
     const lists: Record<string, unknown> = {};
+    const listsAr: Record<string, unknown> = {};
     for (const page of layout.pages) {
       for (const node of page.studio ? nodes(page.studio.body) : []) {
         if (node.type !== "items" || !node.query) continue;
         lists[node.id] = await showroomPageItems(app.id, node.query, { store, lang: "en", now: NOW, assetUrl: photoUrl });
+        listsAr[node.id] = await showroomPageItems(app.id, node.query, { store, lang: "ar", now: NOW, assetUrl: photoUrl });
       }
     }
     expect(Object.keys(lists).length, id).toBeGreaterThanOrEqual(2);
     const screens = template.project!.screens(BASE);
-    check(`${id.replace("showroom_", "")}.json`, `${JSON.stringify({ screens, layout: served, lists }, null, 1)}\n`);
+    expect(new Set(Object.values(SHOWROOM_SHOWCASE_NAMES).map((n) => n.en)).size).toBe(5);
+    check(`${id.replace("showroom_", "")}.json`, `${JSON.stringify({ app_name: names, screens, layout: served, lists, lists_ar: listsAr }, null, 1)}\n`);
   });
 });
 

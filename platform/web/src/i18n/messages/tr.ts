@@ -69,6 +69,8 @@ export const tr: Messages = {
     storyComputersText: "PC toplama, özelliğe göre filtre ve karşılaştırma",
     storyElectronics: "Elektronik mağazası uygulaması",
     storyElectronicsText: "Özellikler, karşılaştırma, garanti ve takas",
+    storyCarShowroom: "Otomobil galerisi uygulaması",
+    storyCarShowroomText: "Satılık araçlar, uygulamada ödenen kiralama ve test sürüşleri",
     studioDemo: "Studio demosu",
     studioDemoText: "Studio uygulamalarını telefonunda dene",
     // 106.13 Studio Market's public page, in the Studio menu and the footer.
@@ -348,6 +350,9 @@ export const tr: Messages = {
     contentFrom: "İçerik kaynakları:",
     everyTitle: "Her uygulama türünde aynı güvenceler",
     everyText: "Ne oluşturursanız oluşturun, bunlar da birlikte gelir.",
+    // 266 The /solutions page's Studio kinds.
+    studioKindsTitle: "Yallapp Studio'da yapılanlar",
+    studioKindsText: "Bu uygulama türleri Yallapp Studio projeleridir, her birinin kendi sayfası var. Otomobil galerisi yeni: satılık araçlar, uygulamada ödenen kiralama ve test sürüşleri.",
     great: "Harika bir {app} nasıl olur",
     inTheApp: "Uygulamada",
     forYou: "Sizin için",

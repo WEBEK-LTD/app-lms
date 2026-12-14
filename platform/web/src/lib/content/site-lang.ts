@@ -4,7 +4,7 @@ import { DOCS } from "@/content/docs";
 import type { PrefixedLang } from "@/i18n/config";
 import { faqFor, numberWordFor } from "../marketing-lang";
 import { ALL_SOLUTIONS, INTEGRATION_COUNTS, SOLUTIONS, STEPS } from "../marketing";
-import { HOME_STUDIO_KINDS } from "../studio/home-kinds";
+import { HOME_STUDIO_KIND_COUNT } from "../studio/home-kinds";
 import { faqMarkdown, type ContentPage } from "./site";
 
 /**
@@ -24,7 +24,7 @@ export function langContentKey(key: string, lang: PrefixedLang): string {
 function fillCounts(lang: PrefixedLang, text: string): string {
   const counts: Record<string, string> = {
     kinds: numberWordFor(lang, SOLUTIONS.length),
-    studioKinds: numberWordFor(lang, HOME_STUDIO_KINDS.length),
+    studioKinds: numberWordFor(lang, HOME_STUDIO_KIND_COUNT),
     allKinds: numberWordFor(lang, ALL_SOLUTIONS.length),
     steps: numberWordFor(lang, STEPS.length),
     plugins: String(INTEGRATION_COUNTS.plugins),

@@ -291,6 +291,20 @@ export const APP_SCREENS = [
   "showroom-rent",
   "showroom-mizan-home",
   "showroom-layan-home",
+  // 266 The car showroom, premium: Majd's and Raya's homes (whole, and in Arabic), their own cars' pages, Majd's cars for rent and renting one in Raya.
+  "showroom-majd-home",
+  "showroom-majd-home-2",
+  "showroom-majd-home-3",
+  "showroom-majd-home-4",
+  "showroom-majd-car",
+  "showroom-majd-rent-cars",
+  "showroom-majd-home-ar",
+  "showroom-raya-home",
+  "showroom-raya-home-2",
+  "showroom-raya-home-3",
+  "showroom-raya-car",
+  "showroom-raya-rent",
+  "showroom-raya-home-ar",
 ] as const;
 export type AppScreen = (typeof APP_SCREENS)[number];
 
@@ -299,7 +313,28 @@ export type AppScreen = (typeof APP_SCREENS)[number];
  * mobile/tool/showroom_screenshots.sh) instead of the 1080 × 2340 PNGs: the
  * frames show them at most 272 pixels wide.
  */
-export const WEBP_SCREENS: ReadonlySet<string> = new Set<AppScreen>(["showroom-diwan-home", "showroom-cars", "showroom-car", "showroom-rent", "showroom-mizan-home", "showroom-layan-home"]);
+export const WEBP_SCREENS: ReadonlySet<string> = new Set<AppScreen>([
+  "showroom-diwan-home",
+  "showroom-cars",
+  "showroom-car",
+  "showroom-rent",
+  "showroom-mizan-home",
+  "showroom-layan-home",
+  // 266 Majd's and Raya's.
+  "showroom-majd-home",
+  "showroom-majd-home-2",
+  "showroom-majd-home-3",
+  "showroom-majd-home-4",
+  "showroom-majd-car",
+  "showroom-majd-rent-cars",
+  "showroom-majd-home-ar",
+  "showroom-raya-home",
+  "showroom-raya-home-2",
+  "showroom-raya-home-3",
+  "showroom-raya-car",
+  "showroom-raya-rent",
+  "showroom-raya-home-ar",
+]);
 
 /** A screen's picture in public/screens. */
 export function screenSrc(screen: string): string {
@@ -556,6 +591,19 @@ export const SCREEN_ALT: Record<AppScreen | DashboardScreen, string> = {
   "showroom-rent": "Renting a car for three days: the rent and insurance, the deposit paid in the app and the rest at pick-up, and the refundable security deposit",
   "showroom-mizan-home": "The same showroom in its Mizan template, by night: new, used and for rent as three cells, and the featured car with its specs",
   "showroom-layan-home": "The same showroom in its Layan template: a greeting, new, used and for rent as pills, and a car chosen for you",
+  "showroom-majd-home": "Majd Motors, a car showroom's app in its Majd template, by night: a Porsche in the rain, the private showroom's headline and new, used and for rent",
+  "showroom-majd-home-2": "Majd's collection, the rarest cars first, each with its make, year and price, and the makes running by",
+  "showroom-majd-home-3": "Majd's newest cars as a list, and the cars for rent by the day with their daily price",
+  "showroom-majd-home-4": "The end of Majd's home: sell your car for an offer, and visit the showroom by appointment with a test drive",
+  "showroom-majd-car": "A 1955 Mercedes-Benz 300 SL Gullwing's page in Majd, by night: its photos, its price and Book a test drive",
+  "showroom-majd-rent-cars": "Majd's cars for rent: each with its photo, its daily price and its specs",
+  "showroom-majd-home-ar": "Majd Motors in Arabic, right to left, by night: the headline, Browse the cars and new, used and for rent",
+  "showroom-raya-home": "Raya Auto, a car showroom's app in its Raya template, by day: a bold headline, new, used and for rent, and the cars sliding by",
+  "showroom-raya-home-2": "Raya's newest cars as cards, and shop by make in six tiles",
+  "showroom-raya-home-3": "The end of Raya's home: an offer on your car within 24 hours, and book a test drive",
+  "showroom-raya-car": "A BMW M4's page in Raya: its photos, price and specs, Ask and Book a test drive",
+  "showroom-raya-rent": "Renting a Mercedes-Benz E 300 for three days in Raya: the rent and insurance, the deposit paid in the app and the rest at pick-up",
+  "showroom-raya-home-ar": "Raya Auto in Arabic, right to left: the headline, new, used and for rent, and the cars sliding by",
   "studio-editor": "The Yallapp Studio editor: elements on the left, the page on the phone, its settings on the right",
   "studio-home": "Yallapp Studio's home with the account's projects",
   "studio-project": "A Studio project's dashboard",

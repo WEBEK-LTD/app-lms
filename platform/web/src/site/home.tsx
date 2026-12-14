@@ -22,11 +22,12 @@ import { contentPage, titleWithWords } from "@/lib/content/site";
 import { translatedDefaults } from "@/lib/content/site-lang";
 import { DEMO_BRANDS } from "@/lib/demo/content";
 import { DEMO_SLUGS } from "@/lib/demo/constants";
-import { HOME_STUDIO_KINDS } from "@/lib/studio/home-kinds";
+import { HOME_STUDIO_KINDS, HOME_STUDIO_PAGES } from "@/lib/studio/home-kinds";
+import { storyCopyFor } from "@/content/stories";
 import { lookScreen } from "./look-shots";
 import { ar as startAr, en as startEn, tr as startTr } from "@/i18n/dashboard/start";
 import type { AppScreen } from "@/lib/marketing";
-import { allSolutionsFor, comparisonFor, featureGroupsFor, integrationGroupsFor, planFor, screenAltFor, solutionsFor, stepsFor } from "@/lib/marketing-lang";
+import { allSolutionsFor, comparisonFor, featureGroupsFor, integrationGroupsFor, planFor, screenAltFor, solutionFor, solutionsFor, stepsFor } from "@/lib/marketing-lang";
 import { DEFAULT_DESCRIPTION, organizationLd, siteMetadata, siteUrl, softwareLd, websiteLd } from "@/lib/seo";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { LANG_INFO } from "@/i18n/config";
@@ -104,6 +105,12 @@ export async function HomePage({ lang }: { lang: Lang }) {
     const words = cards[id];
     return light && words ? [{ id, light, dark: lookScreen(id, `${look}-dark`), ...words }] : [];
   });
+  // 266 Studio's kinds with no demo (the car showroom): each opens its story page.
+  const studioPages = HOME_STUDIO_PAGES.flatMap((page) => {
+    const solution = solutionFor(lang, page.solution);
+    return solution ? [{ ...page, name: solution.name, line: m.nav.storyCarShowroomText }] : [];
+  });
+  const readStory = storyCopyFor(lang).ui.readStory;
   const steps = stepsFor(lang);
   const features = featureGroupsFor(lang).flatMap((g) => g.features).slice(0, 6);
   /** The looks a client can pick, shown side by side. */
@@ -240,6 +247,31 @@ export async function HomePage({ lang }: { lang: Lang }) {
                 </span>
                 <span className="flex items-center gap-1.5 font-bold group-hover:underline">
                   {s.seeDemo}
+                  <Icon name="arrow_forward" size={20} />
+                </span>
+              </Link>
+            ))}
+            {studioPages.map((k) => (
+              <Link
+                key={k.id}
+                href={lp(k.story)}
+                data-studio-kind={k.id}
+                className="group flex flex-col gap-4 overflow-hidden rounded-2xl border border-line bg-white p-6 text-midnight no-underline transition-[border-color,box-shadow,translate] duration-200 hover:-translate-y-0.5 hover:border-midnight hover:text-midnight hover:shadow-[0_24px_40px_-28px_rgba(14,13,36,0.4)]"
+              >
+                <span className="flex items-center gap-2 self-start rounded-full bg-ember px-2.5 py-0.5 text-[11px] font-bold tracking-[0.5px] text-white uppercase">
+                  <Icon name="dashboard_customize" size={14} />
+                  Studio
+                </span>
+                <span className="flex flex-col gap-1.5">
+                  <span className="text-xl font-bold">{k.name}</span>
+                  <span className="text-[15px] leading-relaxed text-ink-4">{k.line}</span>
+                </span>
+                <span className="mt-auto self-center">
+                  <DeviceFrame screen={k.light} size="sm" alt={alt[k.light]} className="theme-light-only" />
+                  <DeviceFrame screen={k.dark} size="sm" alt={alt[k.dark]} className="theme-dark-only" />
+                </span>
+                <span className="flex items-center gap-1.5 font-bold group-hover:underline">
+                  {readStory}
                   <Icon name="arrow_forward" size={20} />
                 </span>
               </Link>

@@ -1,4 +1,9 @@
 {
+ "app_name": {
+  "en": "Majd Motors",
+  "ar": "مجد موتورز",
+  "tr": "Majd Motors"
+ },
  "screens": {
   "sign_in": {
    "style": "photo",
@@ -2435,6 +2440,267 @@
     "badge": "For rent",
     "tag": "Mercedes-Benz",
     "line": "2.0L turbo · 258 hp · Automatic",
+    "action": {
+     "type": "item",
+     "item": {
+      "source": "showroom_cars",
+      "id": "11"
+     }
+    }
+   }
+  ]
+ },
+ "lists_ar": {
+  "sr-33": [
+   {
+    "source": "showroom_cars",
+    "id": "8",
+    "title": "Mercedes-Benz 300 SL Gullwing",
+    "subtitle": "1955",
+    "image_url": "https://demo.yallapp.test/showroom-photos/gullwing.jpg",
+    "price_label": "‏1,670,000 US$",
+    "price": {
+     "amount": "1670000.00",
+     "currency": "USD",
+     "formatted": "‏1,670,000 US$"
+    },
+    "badge": "مستعملة",
+    "tag": "Mercedes-Benz",
+    "line": "3.0L inline-six · 215 حصان · عادي",
+    "action": {
+     "type": "item",
+     "item": {
+      "source": "showroom_cars",
+      "id": "8"
+     }
+    }
+   },
+   {
+    "source": "showroom_cars",
+    "id": "1",
+    "title": "Porsche 911 Carrera 2",
+    "subtitle": "1991 · 86,000 كم · 964",
+    "image_url": "https://demo.yallapp.test/showroom-photos/porsche-964.jpg",
+    "price_label": "‏138,000 US$",
+    "price": {
+     "amount": "138000.00",
+     "currency": "USD",
+     "formatted": "‏138,000 US$"
+    },
+    "badge": "مستعملة",
+    "tag": "Porsche",
+    "line": "3.6L flat-six · 250 حصان · عادي",
+    "action": {
+     "type": "item",
+     "item": {
+      "source": "showroom_cars",
+      "id": "1"
+     }
+    }
+   },
+   {
+    "source": "showroom_cars",
+    "id": "4",
+    "title": "Porsche 911 Carrera S",
+    "subtitle": "2019 · 38,400 كم · PDK",
+    "image_url": "https://demo.yallapp.test/showroom-photos/porsche-rain.jpg",
+    "price_label": "‏127,000 US$",
+    "price": {
+     "amount": "127000.00",
+     "currency": "USD",
+     "formatted": "‏127,000 US$"
+    },
+    "badge": "مستعملة",
+    "tag": "Porsche",
+    "line": "3.0L flat-six twin-turbo · 450 حصان · أوتوماتيك",
+    "action": {
+     "type": "item",
+     "item": {
+      "source": "showroom_cars",
+      "id": "4"
+     }
+    }
+   },
+   {
+    "source": "showroom_cars",
+    "id": "3",
+    "title": "Chevrolet Camaro ZL1",
+    "subtitle": "2024",
+    "image_url": "https://demo.yallapp.test/showroom-photos/camaro.jpg",
+    "price_label": "‏99,300 US$",
+    "price": {
+     "amount": "99300.00",
+     "currency": "USD",
+     "formatted": "‏99,300 US$"
+    },
+    "badge": "جديدة",
+    "tag": "Chevrolet",
+    "line": "6.2L V8 supercharged · 650 حصان · أوتوماتيك",
+    "action": {
+     "type": "item",
+     "item": {
+      "source": "showroom_cars",
+      "id": "3"
+     }
+    }
+   },
+   {
+    "source": "showroom_cars",
+    "id": "6",
+    "title": "BMW M4 Coupe",
+    "subtitle": "2021 · 24,000 كم · Competition",
+    "image_url": "https://demo.yallapp.test/showroom-photos/bmw-m4.jpg",
+    "price_label": "‏85,600 US$",
+    "price": {
+     "amount": "85600.00",
+     "currency": "USD",
+     "formatted": "‏85,600 US$"
+    },
+    "badge": "مستعملة",
+    "tag": "BMW",
+    "line": "3.0L inline-six twin-turbo · 503 حصان · أوتوماتيك",
+    "action": {
+     "type": "item",
+     "item": {
+      "source": "showroom_cars",
+      "id": "6"
+     }
+    }
+   },
+   {
+    "source": "showroom_cars",
+    "id": "9",
+    "title": "Mercedes-Benz 280 SE",
+    "subtitle": "1971 · W108",
+    "image_url": "https://demo.yallapp.test/showroom-photos/mercedes-w108.jpg",
+    "price_label": "‏72,600 US$",
+    "price": {
+     "amount": "72600.00",
+     "currency": "USD",
+     "formatted": "‏72,600 US$"
+    },
+    "badge": "مستعملة",
+    "tag": "Mercedes-Benz",
+    "line": "2.8L inline-six · 160 حصان · أوتوماتيك",
+    "action": {
+     "type": "item",
+     "item": {
+      "source": "showroom_cars",
+      "id": "9"
+     }
+    }
+   }
+  ],
+  "sr-52": [
+   {
+    "source": "showroom_cars",
+    "id": "1",
+    "title": "Porsche 911 Carrera 2",
+    "subtitle": "1991 · 86,000 كم · 964",
+    "image_url": "https://demo.yallapp.test/showroom-photos/porsche-964.jpg",
+    "price_label": "‏138,000 US$",
+    "price": {
+     "amount": "138000.00",
+     "currency": "USD",
+     "formatted": "‏138,000 US$"
+    },
+    "badge": "مستعملة",
+    "tag": "Porsche",
+    "line": "3.6L flat-six · 250 حصان · عادي",
+    "action": {
+     "type": "item",
+     "item": {
+      "source": "showroom_cars",
+      "id": "1"
+     }
+    }
+   },
+   {
+    "source": "showroom_cars",
+    "id": "2",
+    "title": "Mercedes-Benz CLS 400",
+    "subtitle": "2018 · 61,000 كم",
+    "image_url": "https://demo.yallapp.test/showroom-photos/mercedes-silhouette.jpg",
+    "price_label": "‏49,800 US$",
+    "price": {
+     "amount": "49800.00",
+     "currency": "USD",
+     "formatted": "‏49,800 US$"
+    },
+    "badge": "مستعملة",
+    "tag": "Mercedes-Benz",
+    "line": "3.0L V6 turbo · 333 حصان · أوتوماتيك",
+    "action": {
+     "type": "item",
+     "item": {
+      "source": "showroom_cars",
+      "id": "2"
+     }
+    }
+   },
+   {
+    "source": "showroom_cars",
+    "id": "3",
+    "title": "Chevrolet Camaro ZL1",
+    "subtitle": "2024",
+    "image_url": "https://demo.yallapp.test/showroom-photos/camaro.jpg",
+    "price_label": "‏99,300 US$",
+    "price": {
+     "amount": "99300.00",
+     "currency": "USD",
+     "formatted": "‏99,300 US$"
+    },
+    "badge": "جديدة",
+    "tag": "Chevrolet",
+    "line": "6.2L V8 supercharged · 650 حصان · أوتوماتيك",
+    "action": {
+     "type": "item",
+     "item": {
+      "source": "showroom_cars",
+      "id": "3"
+     }
+    }
+   }
+  ],
+  "sr-64": [
+   {
+    "source": "showroom_cars",
+    "id": "10",
+    "title": "Audi A4 allroad quattro",
+    "subtitle": "2024",
+    "image_url": "https://demo.yallapp.test/showroom-photos/audi-allroad.jpg",
+    "price_label": "‏155 US$ / يوم",
+    "price": {
+     "amount": "155.00",
+     "currency": "USD",
+     "formatted": "‏155 US$ / يوم"
+    },
+    "badge": "للإيجار",
+    "tag": "Audi",
+    "line": "2.0L TFSI · 265 حصان · أوتوماتيك",
+    "action": {
+     "type": "item",
+     "item": {
+      "source": "showroom_cars",
+      "id": "10"
+     }
+    }
+   },
+   {
+    "source": "showroom_cars",
+    "id": "11",
+    "title": "Mercedes-Benz E 300",
+    "subtitle": "2025",
+    "image_url": "https://demo.yallapp.test/showroom-photos/mercedes-e.jpg",
+    "price_label": "‏195 US$ / يوم",
+    "price": {
+     "amount": "195.00",
+     "currency": "USD",
+     "formatted": "‏195 US$ / يوم"
+    },
+    "badge": "للإيجار",
+    "tag": "Mercedes-Benz",
+    "line": "2.0L turbo · 258 حصان · أوتوماتيك",
     "action": {
      "type": "item",
      "item": {

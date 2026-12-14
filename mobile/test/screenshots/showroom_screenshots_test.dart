@@ -64,14 +64,17 @@ Shot _shot(
   String name,
   String template, {
   bool dark = false,
+  String language = 'en',
   String? location,
   Future<void> Function(WidgetTester tester, GoRouter router)? after,
 }) => Shot(
   name,
-  api: () => showroomStudioApi(template),
-  appName: 'Diwan Motors',
+  api: () => showroomStudioApi(template, language: language),
+  // 266 Each template as its own showroom.
+  appName: showroomName(template, language),
   appType: AppType.carShowroom,
   dark: dark,
+  language: language,
   location: location,
   prepare: (tester) => prepareShowroom(tester, template),
   overrides: showroomFontOverrides,
@@ -169,6 +172,9 @@ final _shots = <Shot>[
     after: (tester, router) async => router.go(ShowroomPaths.rent),
   ),
   _shot('showroom-raya-home', 'raya'),
+  // 266 And both homes in Arabic, right to left.
+  _shot('showroom-majd-home-ar', 'majd', dark: true, language: 'ar'),
+  _shot('showroom-raya-home-ar', 'raya', language: 'ar'),
   _shot(
     'showroom-raya-home-2',
     'raya',

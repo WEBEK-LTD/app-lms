@@ -2,7 +2,7 @@ import type { Action, StudioNode, StudioPage, StudioScrim, StudioSides } from ".
 import type { TemplateProject } from "./academy";
 import { translating } from "./demo-templates";
 import type { SectionContext, SectionWord, TemplateInfo } from "./sections";
-import { kit, MAKES, pageHeader, pageOn, pictured, showroomPhoto, showroomScreens, showroomTabs, type ShowroomInk, type ShowroomPhoto } from "./showroom-templates";
+import { kit, MAKES, pageHeader, pageOn, pictured, showroomPhoto, showroomScreens, showroomTabs, type ShowroomInk, type ShowroomPhoto, type ShowroomTemplateId } from "./showroom-templates";
 
 /**
  * 266 The car showroom, premium: two templates beside Diwan, Mizan and
@@ -45,6 +45,20 @@ export type ShowroomPremiumId = (typeof SHOWROOM_PREMIUM_IDS)[number];
 export const SHOWROOM_PREMIUM_MARKS: Record<ShowroomPremiumId, string> = {
   showroom_majd: "/showroom-photos/mark-majd.png",
   showroom_raya: "/showroom-photos/mark-raya.png",
+};
+
+/**
+ * 266 The showroom each template is shown as on the website (its pictures,
+ * mobile/test/support/showroom/<template>.json, and the story page), so the
+ * five do not all carry one name. Only the pictures use them: a customer's
+ * app always shows the customer's own showroom name.
+ */
+export const SHOWROOM_SHOWCASE_NAMES: Record<ShowroomTemplateId | ShowroomPremiumId, Record<"en" | "ar" | "tr", string>> = {
+  showroom_diwan: { en: "Diwan Motors", ar: "ديوان موتورز", tr: "Diwan Motors" },
+  showroom_mizan: { en: "Mizan Auto", ar: "ميزان أوتو", tr: "Mizan Oto" },
+  showroom_layan: { en: "Layan Cars", ar: "ليان كارز", tr: "Layan Cars" },
+  showroom_majd: { en: "Majd Motors", ar: "مجد موتورز", tr: "Majd Motors" },
+  showroom_raya: { en: "Raya Auto", ar: "راية أوتو", tr: "Raya Oto" },
 };
 
 /** Majd: bone and bronze by day; by night (as it opens) near black, bone and champagne. */

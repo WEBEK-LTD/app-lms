@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
+import { AccountLink } from "@/components/account-link";
 import { PhoneFrame } from "@/components/device-frame";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
@@ -70,7 +71,24 @@ const VEHICLE: Record<StoryId, "two_wheeler" | "local_taxi" | "directions_bus" |
   computers: "two_wheeler",
   // 211 Nor the electronics shop's.
   electronics: "two_wheeler",
+  // 266 Nor the car showroom's.
+  "car-showroom": "two_wheeler",
 };
+
+/** 266 A screen as the page shows it in its language: in Arabic, its Arabic picture where the story has one. */
+function shownScreen(shape: StoryShape, lang: Lang, screen: AppScreen): AppScreen {
+  return (lang === "ar" ? shape.arabic?.[screen] : undefined) ?? screen;
+}
+
+/** 266 A story without a demo app starts a project in Studio: sign-up for a visitor, Studio's new project for someone signed in. */
+function StartLink({ lang, ui, className }: { lang: Lang; ui: StoryUi; className: string }) {
+  return (
+    <AccountLink href={localePath(lang, "/sign-up")} signedInHref="/studio/new" signedIn={ui.startApp} className={className}>
+      <Icon name="dashboard_customize" size={20} />
+      {ui.startApp}
+    </AccountLink>
+  );
+}
 
 const primary =
   "inline-flex h-[52px] items-center gap-2.5 rounded-2xl bg-[var(--accent)] px-6 text-base font-bold text-[#0e0d24] no-underline shadow-[0_12px_30px_-12px_var(--accent)] transition-transform hover:-translate-y-0.5 hover:text-[#0e0d24]";
@@ -117,7 +135,7 @@ function PushCard({ push, icon, now, className = "" }: { push: PushText; icon: I
   );
 }
 
-function Hero({ shape, t, ui, lang, demoHref }: { shape: StoryShape; t: StoryText; ui: StoryUi; lang: Lang; demoHref: string }) {
+function Hero({ shape, t, ui, lang, demoHref }: { shape: StoryShape; t: StoryText; ui: StoryUi; lang: Lang; demoHref: string | null }) {
   const alt = screenAltFor(lang);
   const photo = photoOf(shape.id, shape.hero.photo);
   return (
@@ -137,27 +155,31 @@ function Hero({ shape, t, ui, lang, demoHref }: { shape: StoryShape; t: StoryTex
           </h1>
           <p className="m-0 max-w-[620px] text-lg leading-relaxed text-white/85 sm:text-xl">{t.intro}</p>
           <div className="flex flex-wrap gap-3 pt-1">
-            <Link href={demoHref} className={primary}>
-              <Icon name="smartphone" size={20} />
-              {ui.tryDemo}
-            </Link>
+            {demoHref ? (
+              <Link href={demoHref} className={primary}>
+                <Icon name="smartphone" size={20} />
+                {ui.tryDemo}
+              </Link>
+            ) : (
+              <StartLink lang={lang} ui={ui} className={primary} />
+            )}
             <a href="#plans" className={ghost}>
               {ui.seePlans}
               <Icon name="arrow_downward" size={20} />
             </a>
           </div>
           <p className="m-0 max-w-[600px] border-s-2 border-[var(--accent)] ps-4 text-[15px] leading-relaxed text-white/75">
-            <span className="mb-1 block text-xs font-bold tracking-[0.8px] text-[var(--accent)] uppercase">{ui.realScreen}</span>
+            <span className="mb-1 block text-xs font-bold tracking-[0.8px] text-[var(--accent)] uppercase">{demoHref ? ui.realScreen : ui.realScreenApp}</span>
             {t.cast}
           </p>
         </div>
         <div className="relative flex min-w-0 flex-[1_1_44%] justify-center md:justify-end" aria-hidden="false">
           <div className="relative h-[480px] w-[330px] sm:h-[560px] sm:w-[400px]">
             <div className="story-float absolute end-0 top-0 w-[200px] sm:w-[236px]" data-parallax="-0.05" style={{ translate: "0 var(--py, 0px)" }}>
-              <Phone screen={shape.hero.screens[1]} alt={alt[shape.hero.screens[1]]} className="w-full rotate-[4deg] opacity-95" />
+              <Phone screen={shownScreen(shape, lang, shape.hero.screens[1])} alt={alt[shownScreen(shape, lang, shape.hero.screens[1])]} className="w-full rotate-[4deg] opacity-95" />
             </div>
             <div className="absolute start-0 bottom-0 w-[220px] sm:w-[260px]" data-parallax="0.04" style={{ translate: "0 var(--py, 0px)" }}>
-              <Phone screen={shape.hero.screens[0]} alt={alt[shape.hero.screens[0]]} className="w-full -rotate-[3deg] drop-shadow-[0_40px_60px_rgba(0,0,0,0.6)]" priority />
+              <Phone screen={shownScreen(shape, lang, shape.hero.screens[0])} alt={alt[shownScreen(shape, lang, shape.hero.screens[0])]} className="w-full -rotate-[3deg] drop-shadow-[0_40px_60px_rgba(0,0,0,0.6)]" priority />
             </div>
           </div>
         </div>
@@ -306,6 +328,9 @@ function Systems({ shape, t, ui, lang }: { shape: StoryShape; t: StoryText; ui: 
                   </h3>
                   <p className="m-0 max-w-[640px] text-[17px] leading-relaxed text-ink-4">{words.text}</p>
                 </div>
+                {system.gallery ? (
+                  <Gallery screens={system.gallery} icons={system.features} words={words.features} lang={lang} />
+                ) : (
                 <ul className={`m-0 grid list-none gap-3 p-0 sm:grid-cols-2 ${system.screens.length ? "" : "lg:grid-cols-3"}`}>
                   {system.features.map((icon, fi) => {
                     const [title, text] = words.features[fi]!;
@@ -322,6 +347,7 @@ function Systems({ shape, t, ui, lang }: { shape: StoryShape; t: StoryText; ui: 
                     );
                   })}
                 </ul>
+                )}
               </div>
               {system.screens.length ? (
                 <div className="flex min-w-0 flex-wrap justify-center gap-4 lg:sticky lg:top-24 lg:flex-col lg:items-center lg:self-start">
@@ -335,6 +361,38 @@ function Systems({ shape, t, ui, lang }: { shape: StoryShape; t: StoryText; ui: 
         })}
       </div>
     </section>
+  );
+}
+
+/**
+ * 266 A system's screens side by side, each with its feature's words under
+ * it (the car showroom's five templates, the newest first): a row that
+ * slides on a phone, five across on a wide screen.
+ */
+function Gallery({ screens, icons, words, lang }: { screens: AppScreen[]; icons: IconName[]; words: [string, string][]; lang: Lang }) {
+  const alt = screenAltFor(lang);
+  return (
+    <ul className="-mx-4 m-0 flex list-none snap-x snap-mandatory gap-5 overflow-x-auto px-4 pt-2 pb-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:snap-none lg:grid-cols-5 lg:overflow-visible lg:px-0" data-gallery="">
+      {screens.map((screen, i) => {
+        const [name, text] = words[i]!;
+        return (
+          <li key={screen} className="flex w-[210px] flex-none snap-start flex-col gap-4 lg:w-auto" data-reveal="">
+            <span className="story-gallery-phone block transition-transform duration-500 ease-out hover:-translate-y-1.5">
+              <Phone screen={screen} alt={alt[screen]} className="w-full" />
+            </span>
+            <span className="flex flex-col gap-1.5">
+              <span className="flex items-center gap-2 text-[17px] font-extrabold">
+                <span className="flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-midnight text-ivory">
+                  <Icon name={icons[i]!} size={18} />
+                </span>
+                {name}
+              </span>
+              <span className="text-[14.5px] leading-relaxed text-ink-4">{text}</span>
+            </span>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -487,6 +545,22 @@ function Compare({ id, t, ui, lang, published }: { id: StoryId; t: StoryText; ui
 }
 
 function DemoBand({ shape, ui, lang }: { shape: StoryShape; ui: StoryUi; lang: Lang }) {
+  // 266 No demo app (the car showroom): the band starts a project in Studio instead.
+  if (!shape.demos.length) {
+    return (
+      <section className="on-dark relative overflow-hidden bg-[#0b0a1f] text-white" aria-labelledby="story-demo">
+        <div className="relative mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-8 border-t border-white/10 px-4 py-20 sm:px-6">
+          <div className="flex max-w-[640px] flex-col gap-3">
+            <h2 id="story-demo" className="m-0 text-[30px] leading-[1.1] font-extrabold tracking-[-0.8px] text-balance sm:text-[42px]">
+              {ui.startTitle}
+            </h2>
+            <p className="m-0 text-lg leading-relaxed text-white/80">{ui.startText}</p>
+          </div>
+          <StartLink lang={lang} ui={ui} className={primary} />
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="on-dark relative overflow-hidden bg-[#0b0a1f] text-white" aria-labelledby="story-demo">
       <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(60%_80%_at_80%_20%,color-mix(in_srgb,var(--accent)_35%,transparent),transparent)]" />
@@ -638,7 +712,7 @@ export async function StoryPage({ lang, id }: { lang: Lang; id: string }) {
   const [contact, { plans, view }] = await Promise.all([getVisitorContact(), studioPlans(lang)]);
   const published = plans.some((plan) => planPriceFor(lang, plan, view).period !== null);
   const studioName = messagesFor(lang).studio.metaTitle;
-  const demo = demoHref(lang, shape.demos[0]!);
+  const demo = shape.demos[0] ? demoHref(lang, shape.demos[0]) : null;
   return (
     <div className="bg-white" data-story={id} style={{ "--accent": shape.accent } as CSSProperties}>
       <JsonLdScript

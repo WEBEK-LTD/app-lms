@@ -141,7 +141,7 @@ test("the landing page has the plans, the steps and the full footer", async ({ p
   await expect(page.locator("[data-steps-timeline] > li")).toHaveCount(5);
   await expect(page.getByRole("heading", { level: 2, name: "One platform, nine kinds of Studio apps" })).toBeVisible();
   // Studio's kinds first, each in its own Studio look; the app editor's kinds in one quiet line below.
-  await expect(page.locator("[data-studio-kind]")).toHaveCount(9);
+  await expect(page.locator("[data-studio-kind]")).toHaveCount(10);
   await expect(page.locator('[data-studio-kind="clothes"] img').first()).toHaveAttribute("src", /clothes-sig-c-home/);
   await expect(page.locator("[data-classic-kinds] a")).toHaveCount(11);
 

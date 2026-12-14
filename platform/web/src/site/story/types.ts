@@ -6,7 +6,7 @@
  * (icons, screens, photos, numbers) is in ./stories.ts, item by item.
  */
 
-export const STORY_IDS = ["school", "rides", "delivery", "multi-vendor", "academy", "flowers", "clothes", "beauty", "kids", "toys", "decor", "crochet", "furniture", "electronics", "mobiles", "computers"] as const;
+export const STORY_IDS = ["school", "rides", "delivery", "multi-vendor", "academy", "flowers", "clothes", "beauty", "kids", "toys", "decor", "crochet", "furniture", "electronics", "mobiles", "computers", "car-showroom"] as const;
 export type StoryId = (typeof STORY_IDS)[number];
 
 export function isStoryId(value: string): value is StoryId {
@@ -117,6 +117,15 @@ export interface StoryUi {
   storyOfThis: string;
   /** A notification's time: "now". */
   now: string;
+  /**
+   * 266 A story with no demo app to try (the car showroom): the hero's
+   * button and its band start a project in Studio instead, and the hero
+   * says its screens are the app's own.
+   */
+  startApp: string;
+  startTitle: string;
+  startText: string;
+  realScreenApp: string;
   /** The words in the drawn pictures. */
   art: StoryArtText;
 }
@@ -158,6 +167,26 @@ export interface StoryArtText {
   codeApplied: string;
   feeTitle: string;
   feeParts: [string, string, string, string];
+  /**
+   * 266 The car showroom's drawn cards: a test drive's free times, a
+   * rental's price and deposit, a car offered with its photos and the
+   * showroom's offer, and a question answered.
+   */
+  driveTitle: string;
+  driveDay: string;
+  driveTaken: string;
+  driveNote: string;
+  /** The rental's lines: 3 days' rent, insurance, the total, the deposit paid in the app, at pick-up, the security deposit and due now. */
+  rentParts: [string, string, string, string, string, string, string];
+  rentHeld: string;
+  sellTitle: string;
+  sellCar: string;
+  sellPhotos: string;
+  sellOffer: string;
+  askKind: string;
+  askQuestion: string;
+  askReply: string;
+  askFrom: string;
 }
 
 export interface StoryCopy {

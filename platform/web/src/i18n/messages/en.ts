@@ -74,6 +74,8 @@ export const en = {
     storyComputersText: "Build your PC, filters by spec and compare",
     storyElectronics: "Electronics shop app",
     storyElectronicsText: "Specs, compare, warranty and trade-in",
+    storyCarShowroom: "Car showroom app",
+    storyCarShowroomText: "Cars for sale, rentals paid in the app and test drives",
     studioDemo: "Studio demo",
     studioDemoText: "Try Studio's apps on your phone",
     // 106.13 Studio Market's public page, in the Studio menu and the footer.
@@ -358,6 +360,9 @@ export const en = {
     contentFrom: "Content from:",
     everyTitle: "Every app type, the same promises",
     everyText: "Whatever you build, these come with it.",
+    // 266 The /solutions page's Studio kinds.
+    studioKindsTitle: "Made in Yallapp Studio",
+    studioKindsText: "These kinds of apps are Yallapp Studio projects, each with its own page. The car showroom is new: cars for sale, rentals paid in the app and test drives.",
     great: "What makes a great {app}",
     inTheApp: "In the app",
     forYou: "For you",

@@ -8,7 +8,7 @@ import { JsonLdScript } from "@/components/json-ld";
 import { CheckList, Comparison, MarketingPage, MoreLink, Section, SectionTitle } from "@/components/marketing";
 import { getSiteContent } from "@/lib/content/get";
 import { ALL_SOLUTIONS, STUDIO_SOLUTIONS } from "@/lib/marketing";
-import { comparisonFor, screenAltFor, solutionFor, solutionsFor } from "@/lib/marketing-lang";
+import { allSolutionsFor, comparisonFor, screenAltFor, solutionFor, solutionsFor } from "@/lib/marketing-lang";
 import { breadcrumbLd, faqLd, siteMetadata, siteUrl } from "@/lib/seo";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
@@ -27,6 +27,11 @@ export async function SolutionsPage({ lang }: { lang: Lang }) {
   const text = await getSiteContent("solutions", lang);
   const m = messagesFor(lang);
   const alt = screenAltFor(lang);
+  // 266 Studio's kinds, the car showroom first.
+  const classic = new Set(solutionsFor(lang).map((s) => s.id));
+  const studioKinds = allSolutionsFor(lang)
+    .filter((s) => !classic.has(s.id))
+    .sort((a, b) => Number(b.id === "car-showroom") - Number(a.id === "car-showroom"));
   return (
     <MarketingPage current="solutions" eyebrow={text.eyebrow} title={text.title!} intro={text.intro!} lang={lang}>
       {solutionsFor(lang).map((s, index) => (
@@ -57,6 +62,23 @@ export async function SolutionsPage({ lang }: { lang: Lang }) {
           </div>
         </Section>
       ))}
+      {/* 266 Yallapp Studio's kinds, each with its own page (the car showroom's newest), after the app editor's. */}
+      <Section id="studio-kinds">
+        <SectionTitle title={m.solutions.studioKindsTitle} text={m.solutions.studioKindsText} />
+        <ul className="m-0 flex list-none flex-wrap gap-3 p-0" data-studio-solutions="">
+          {studioKinds.map((s) => (
+            <li key={s.id}>
+              <Link
+                href={localePath(lang, `/solutions/${s.id}`)}
+                className={`flex h-12 items-center gap-2.5 rounded-xl border px-4 text-[15px] font-bold no-underline ${s.id === "car-showroom" ? "border-midnight bg-midnight text-white hover:bg-ink-3 hover:text-white" : "border-line bg-white text-midnight hover:border-midnight hover:text-midnight"}`}
+              >
+                <Icon name={s.icon} size={20} />
+                {s.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
       <Section>
         <SectionTitle title={m.solutions.everyTitle} text={m.solutions.everyText} />
         <Comparison rows={comparisonFor(lang)} lang={lang} />

@@ -6,7 +6,7 @@ import { storyCopyFor } from "@/content/stories";
 import { LANGS } from "@/i18n/config";
 import { isLocalizedPath, localePath } from "@/i18n/paths";
 import { MemoryStore } from "@/lib/data/memory";
-import { APP_SCREENS, SCREEN_ALT } from "@/lib/marketing";
+import { APP_SCREENS, SCREEN_ALT, screenSrc } from "@/lib/marketing";
 import { ALL_SOLUTIONS } from "@/lib/marketing";
 import { AGENCY, competitorsOf, YALLAPP } from "@/site/story/competitors";
 import { photosOf } from "@/site/story/photos";
@@ -85,7 +85,8 @@ describe("the Studio story pages", () => {
       for (const screen of storyScreens(shape)) {
         expect(APP_SCREENS, screen).toContain(screen);
         expect(SCREEN_ALT[screen], screen).toBeTruthy();
-        expect(existsSync(path.join(PUBLIC, "screens", `${screen}.png`)), screen).toBe(true);
+        // 266 A PNG, or a small WebP (the car showroom's, WEBP_SCREENS).
+        expect(existsSync(path.join(PUBLIC, screenSrc(screen))), screen).toBe(true);
       }
       const icons = [shape.icon, ...shape.chapters.map((c) => c.icon), ...shape.systems.flatMap((s) => [s.icon, ...s.features]), ...shape.bundle];
       for (const icon of icons) expect(ICON_NAMES, `${id} ${icon}`).toContain(icon);
@@ -139,7 +140,9 @@ describe("the Studio story pages", () => {
         for (const chapter of t.chapters) expect(html, `${id} ${chapter.time}`).toContain(escape(chapter.title));
         for (const screen of storyScreens(STORIES[id])) expect(html, `${id} ${screen}`).toContain(`data-screen="${screen}"`);
         expect(html).toContain('id="plans"');
-        expect(html).toContain(`${localePath(lang, "/demo/studio")}#`);
+        // 266 Its demo to try; the car showroom has none, and starts a project in Studio instead.
+        if (STORIES[id].demos.length) expect(html).toContain(`${localePath(lang, "/demo/studio")}#`);
+        else expect(html, id).not.toContain(`${localePath(lang, "/demo/studio")}#`);
         expect(html).toContain(escape(copy.ui.creditsTitle));
         // The words on the page (not the sources' addresses) say "multi-vendor", never "marketplace".
         const words = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
@@ -168,6 +171,46 @@ describe("131.40 the flower shop's story", () => {
       expect(html).toContain("13:00–16:00");
       for (const words of [art.cardMessage, art.cardTo, art.todayClosed, art.onlyLeft]) expect(html).toContain(escape(words));
       expect(html).toContain(`${localePath(lang, "/demo/studio")}#flowers`);
+    });
+  }
+});
+
+describe("266 the car showroom's story", () => {
+  it("is Majd's and Raya's: their real screens, the five templates newest first, its own photos and no demo", async () => {
+    const { storyOfSolution } = await import("@/site/story/links");
+    const shape = STORIES["car-showroom"];
+    expect(shape.demos).toEqual([]);
+    expect(storyOfSolution("car-showroom")).toBe("car-showroom");
+    expect(shape.hero.screens).toEqual(["showroom-majd-home", "showroom-raya-home"]);
+    expect(storyScreens(shape).every((s) => s.startsWith("showroom-"))).toBe(true);
+    const gallery = shape.systems.find((s) => s.gallery)!.gallery!;
+    expect(gallery).toEqual(["showroom-majd-home", "showroom-raya-home", "showroom-diwan-home", "showroom-mizan-home", "showroom-layan-home"]);
+    // Its Arabic pictures are there too.
+    for (const screen of Object.values(shape.arabic ?? {})) {
+      expect(APP_SCREENS).toContain(screen);
+      expect(existsSync(path.join(PUBLIC, screenSrc(screen!))), screen).toBe(true);
+    }
+    // Its photos are CC0, each a different one.
+    const photos = photosOf("car-showroom");
+    expect(photos.map((p) => p.slot).sort()).toEqual(photoSlots(shape).sort());
+    for (const p of photos) expect(p.credit.license, p.slot).toBe("CC0 1.0");
+    expect(new Set(photos.map((p) => p.credit.source)).size).toBe(photos.length);
+  });
+
+  for (const lang of LANGS) {
+    it(`${lang}: draws the test drive, the deposit, the car offered and the answer, starts in Studio, and shows Arabic screens in Arabic`, async () => {
+      const html = await render(lang, "car-showroom");
+      const copy = storyCopyFor(lang);
+      const art = copy.ui.art;
+      for (const words of [art.driveTitle, art.rentHeld, art.sellPhotos, art.askReply, copy.ui.startTitle, copy.ui.realScreenApp]) expect(html).toContain(escape(words));
+      expect(html).toContain("$548.80");
+      expect(html).toContain("$62,000");
+      expect(html).toContain('data-gallery=""');
+      expect(html).toContain(`href="${localePath(lang, "/sign-up")}"`);
+      for (const screen of ["showroom-majd-home-ar", "showroom-raya-home-ar"]) {
+        if (lang === "ar") expect(html).toContain(`data-screen="${screen}"`);
+        else expect(html).not.toContain(`data-screen="${screen}"`);
+      }
     });
   }
 });
