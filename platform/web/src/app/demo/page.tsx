@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { DemoPage, demoMetadata } from "@/site/demo";
 
-export const metadata: Metadata = demoMetadata("en");
+export async function generateMetadata(): Promise<Metadata> {
+  return demoMetadata("en");
+}
 /** Whether each download is ready comes from the admin. */
 export const dynamic = "force-dynamic";
 

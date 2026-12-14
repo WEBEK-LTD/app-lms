@@ -24,7 +24,7 @@ import { visitorPriceView } from "@/lib/billing/display";
 import { planFor, screenAltFor } from "@/lib/marketing-lang";
 import { comparisonRowsFor } from "@/lib/plan-rows";
 import { screenSrc, type AppScreen } from "@/lib/marketing";
-import { siteMetadata, siteUrl, softwareLd } from "@/lib/seo";
+import { siteUrl, softwareLd } from "@/lib/seo";
 import { formatMessage, formatNumber, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { richText } from "@/i18n/rich";
@@ -32,10 +32,11 @@ import { COMPARE_TEXT } from "@/lib/compare";
 import { periodHint, RegularPlanCards, StudioPlanCards } from "./pricing-cards";
 import { kindChips, KINDS_SHOWN, type KindChip } from "./pricing-kinds";
 import { OpenOnHash } from "./pricing-open";
+import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 
-export function pricingMetadata(lang: Lang): Metadata {
+export async function pricingMetadata(lang: Lang): Promise<Metadata> {
   const m = messagesFor(lang).meta;
-  return siteMetadata(lang, { title: m.pricingTitle, description: m.pricingDescription, path: "/pricing", image: "/pricing/opengraph-image" });
+  return seoPageMetadata(lang, { title: m.pricingTitle, description: m.pricingDescription, path: "/pricing", image: "/pricing/opengraph-image" });
 }
 
 function Cell({ value, plan, lang }: { value: ComparisonValue; plan: string; lang: Lang }) {

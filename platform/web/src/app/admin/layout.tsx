@@ -111,6 +111,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
               label: "Content",
               items: [
                 { href: "/admin/content", label: "Website content", icon: "web" },
+                // 269 The website's titles and descriptions, kept right by the SEO bot.
+                { href: "/admin/seo", label: "SEO", icon: "travel_explore" },
                 // The website's live activity card: its settings and the customers added by hand.
                 { href: "/admin/live-activity", label: "Live activity", icon: "bolt" },
                 // Real customers' reviews on the home page.

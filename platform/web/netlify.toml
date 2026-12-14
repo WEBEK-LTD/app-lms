@@ -27,6 +27,7 @@
 # (its `config`) and calls POST /api/internal/daily with INTERNAL_JOB_SECRET.
 # 49 and 61: api-webhooks.mts and frequent-jobs.mts run every 5 minutes the
 # same way (/api/internal/webhooks, /api/internal/frequent).
+# 269 seo-bot.mts asks /api/internal/seo every hour for the SEO bot's next step.
 # This is Netlify's default functions folder, named here so it's plain where
 # it lives.
 [functions]

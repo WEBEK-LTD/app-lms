@@ -15,7 +15,7 @@ import { localePath } from "@/i18n/paths";
 import { countryName } from "@/lib/account/country";
 import { getStore } from "@/lib/data";
 import { kindNameFor } from "@/lib/marketing-lang";
-import { breadcrumbLd, NO_INDEX, siteMetadata, siteUrl } from "@/lib/seo";
+import { breadcrumbLd, NO_INDEX, siteUrl } from "@/lib/seo";
 import { designerPath, designersBase } from "@/lib/studio-market/designer-page";
 import { designerProfileLd, publicDesigner } from "@/lib/studio-market/designer-public";
 import { MARKET_PATH, templatePath } from "@/lib/studio-market/public";
@@ -23,6 +23,7 @@ import { sampleEntries } from "@/lib/studio/sample-entries";
 import { designersText } from "./designers-text";
 import { templatesText } from "./templates-text";
 import { marketCatalogFor } from "./templates-words";
+import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 
 /**
  * 106.14 A designer's public page, /designers/<handle> (/ar/designers/<handle>
@@ -52,7 +53,7 @@ export async function designerMetadata(lang: Lang, slug: string): Promise<Metada
   if (!page) return { title: templatesText(lang).eyebrow, robots: NO_INDEX };
   const x = designersText(lang);
   const description = (page.bio ? fmt(lang, x.metaDescriptionBio, { bio: page.bio }) : fmt(lang, x.metaDescription, { name: page.designer.name, count: page.cards.length })).replace(/\s+/g, " ").slice(0, 300);
-  return siteMetadata(lang, { title: fmt(lang, x.metaTitle, { name: page.designer.name }), description, path: designerPath(page.designer.slug), ...(page.photoUrl ? { image: page.photoUrl } : {}) });
+  return seoPageMetadata(lang, { title: fmt(lang, x.metaTitle, { name: page.designer.name }), description, path: designerPath(page.designer.slug), ...(page.photoUrl ? { image: page.photoUrl } : {}) });
 }
 
 export async function DesignerPublicPage({ lang, slug }: { lang: Lang; slug: string }) {

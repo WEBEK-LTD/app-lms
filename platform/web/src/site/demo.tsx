@@ -15,14 +15,14 @@ import { staffAppNameOf } from "@/lib/school/staff-app";
 import { appUrl } from "@/lib/env";
 import { solution as solutionPage } from "@/lib/marketing";
 import { allSolutionsFor, demoGuideFor, kindNameFor, screenAltFor, solutionFor } from "@/lib/marketing-lang";
-import { siteMetadata } from "@/lib/seo";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { otherLookKeys, StudioLooks } from "./studio-looks";
+import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 
-export function demoMetadata(lang: Lang): Metadata {
+export async function demoMetadata(lang: Lang): Promise<Metadata> {
   const m = messagesFor(lang).meta;
-  return siteMetadata(lang, { title: m.demoTitle, description: m.demoDescription, path: "/demo" });
+  return seoPageMetadata(lang, { title: m.demoTitle, description: m.demoDescription, path: "/demo" });
 }
 
 async function downloads(): Promise<Partial<Record<DemoId, boolean>>> {

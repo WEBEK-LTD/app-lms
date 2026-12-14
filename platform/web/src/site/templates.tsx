@@ -18,7 +18,7 @@ import { localePath } from "@/i18n/paths";
 import { getBlobStore } from "@/lib/blobs";
 import { getStore } from "@/lib/data";
 import { kindNameFor } from "@/lib/marketing-lang";
-import { breadcrumbLd, NO_INDEX, siteMetadata, siteUrl } from "@/lib/seo";
+import { breadcrumbLd, NO_INDEX, siteUrl } from "@/lib/seo";
 import { automaticDiscounts, coverView, designerChip, filterCards, flashStrip, marketCatalog, readMarketQuery, type MarketQuery, type TemplateCard } from "@/lib/studio-market/catalog";
 import { marketPrice } from "@/lib/studio-market/discounts";
 import { templateKinds } from "@/lib/studio-market/kinds";
@@ -37,6 +37,7 @@ import { sampleEntries } from "@/lib/studio/sample-entries";
 import { templatesText } from "./templates-text";
 import { VisitorOnly } from "./templates-visitor";
 import { marketCatalogFor, marketT } from "./templates-words";
+import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 
 /**
  * 106.13 Studio Market on the website, for visitors who aren't signed in:
@@ -88,9 +89,9 @@ function Chrome({ lang, children }: { lang: Lang; children: ReactNode }) {
 
 // ——— The market ———
 
-export function templatesMetadata(lang: Lang, filtered = false): Metadata {
+export async function templatesMetadata(lang: Lang, filtered = false): Promise<Metadata> {
   const x = templatesText(lang);
-  const base = siteMetadata(lang, { title: x.metaTitle, description: x.metaDescription, path: MARKET_PATH, image: `${MARKET_PATH}/opengraph-image` });
+  const base = await seoPageMetadata(lang, { title: x.metaTitle, description: x.metaDescription, path: MARKET_PATH, image: `${MARKET_PATH}/opengraph-image` });
   // A search or a filter is the market again: its canonical is /templates, and it isn't indexed on its own.
   return filtered ? { ...base, robots: { index: false, follow: true } } : base;
 }
@@ -501,7 +502,7 @@ export async function templateMetadata(lang: Lang, slug: string): Promise<Metada
     tr: `${found.designer.name} imzalı ${text.title}, Yallapp Studio için ${kind ? `bir ${kind} uygulama şablonu` : "bir uygulama şablonu"}.`,
   }[lang];
   const description = own ? `${lead} ${own}` : `${lead} ${templatesText(lang).metaDescription}`;
-  return siteMetadata(lang, { title: `${text.title} · ${templatesText(lang).eyebrow}`, description, path: templatePath(found.template.slug), image: `${templatePath(found.template.slug)}/opengraph-image` });
+  return seoPageMetadata(lang, { title: `${text.title} · ${templatesText(lang).eyebrow}`, description, path: templatePath(found.template.slug), image: `${templatePath(found.template.slug)}/opengraph-image` });
 }
 
 export async function TemplatePublicPage({ lang, slug, demo }: { lang: Lang; slug: string; demo?: string | string[] }) {

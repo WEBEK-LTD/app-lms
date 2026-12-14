@@ -22,17 +22,18 @@ import { headingId } from "@/lib/content/markdown";
 import { parseGuide } from "@/lib/content/site";
 import { DASHBOARD_SCREENS, type AppScreen, type DashboardScreen } from "@/lib/marketing";
 import { screenAltFor } from "@/lib/marketing-lang";
-import { breadcrumbLd, siteMetadata, siteUrl } from "@/lib/seo";
+import { breadcrumbLd, siteUrl } from "@/lib/seo";
 import { SEARCH_MAX_QUERY, searchDocs } from "@/lib/docs/search";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { richText } from "@/i18n/rich";
+import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 
 /** 55 The documentation (index, articles) and the API reference, in any language. */
 
 export async function docsMetadata(lang: Lang): Promise<Metadata> {
   const text = await getSiteContent("docs", lang);
-  return siteMetadata(lang, { title: messagesFor(lang).meta.docsTitle, description: text.intro!, path: "/docs" });
+  return seoPageMetadata(lang, { title: messagesFor(lang).meta.docsTitle, description: text.intro!, path: "/docs" });
 }
 
 const SECTION_ICONS: Record<DocSection, IconName> = {
@@ -116,7 +117,7 @@ export async function DocsIndexPage({ lang }: { lang: Lang }) {
 
 /** 93.2 Search the documentation: every word of the query in the articles' text, in this language (with the team's edits). */
 export async function docsSearchMetadata(lang: Lang): Promise<Metadata> {
-  return siteMetadata(lang, { title: messagesFor(lang).docs.search, description: messagesFor(lang).docs.searchPrompt, path: "/docs/search" });
+  return seoPageMetadata(lang, { title: messagesFor(lang).docs.search, description: messagesFor(lang).docs.searchPrompt, path: "/docs/search" });
 }
 
 export async function DocsSearchPage({ lang, query }: { lang: Lang; query: string }) {
@@ -186,7 +187,7 @@ export async function docMetadata(lang: Lang, slug: string): Promise<Metadata> {
   // 268 A short summary gets what the page is, so it reads fully in a search result.
   const tail = { en: "A step-by-step Yallapp guide for your app on Android and iOS.", ar: "دليل Yallapp خطوة بخطوة لتطبيقك على أندرويد وiOS.", tr: "Android ve iOS uygulamanız için adım adım Yallapp rehberi." }[lang];
   const description = text.description!.length < 100 ? `${text.description!} ${tail}` : text.description!;
-  return siteMetadata(lang, { title: text.title!, description, path: `/docs/${article.slug}`, image: `/docs/${article.slug}/opengraph-image` });
+  return seoPageMetadata(lang, { title: text.title!, description, path: `/docs/${article.slug}`, image: `/docs/${article.slug}/opengraph-image` });
 }
 
 function Notice({ children }: { children: ReactNode }) {
@@ -381,7 +382,7 @@ const METHOD_STYLE: Record<string, string> = {
 
 export async function developersMetadata(lang: Lang): Promise<Metadata> {
   const text = await getSiteContent("developers", lang);
-  return siteMetadata(lang, { title: messagesFor(lang).meta.developersTitle, description: text.intro!, path: "/developers" });
+  return seoPageMetadata(lang, { title: messagesFor(lang).meta.developersTitle, description: text.intro!, path: "/developers" });
 }
 
 export async function DevelopersPage({ lang }: { lang: Lang }) {

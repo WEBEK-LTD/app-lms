@@ -16,7 +16,7 @@ import { getVisitorContact } from "@/lib/contact";
 import { DEMO_SLUGS, type StudioDemoId } from "@/lib/demo/constants";
 import { screenSrc, type AppScreen } from "@/lib/marketing";
 import { screenAltFor, solutionFor } from "@/lib/marketing-lang";
-import { breadcrumbLd, siteMetadata, siteUrl } from "@/lib/seo";
+import { breadcrumbLd, siteUrl } from "@/lib/seo";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { studioPlans } from "@/site/studio";
@@ -27,6 +27,7 @@ import { StoryEffects } from "./effects";
 import { photoOf, photosOf, type StoryPhoto } from "./photos";
 import { STORIES, type ChapterShape, type StoryShape } from "./stories";
 import { isStoryId, STORY_IDS, storyPath, type PushText, type StoryId, type StoryText, type StoryUi } from "./types";
+import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 
 /**
  * The Studio story pages, /yallapp-studio/<story> in every language: a day
@@ -34,10 +35,10 @@ import { isStoryId, STORY_IDS, storyPath, type PushText, type StoryId, type Stor
  * explained, how it compares, the Studio plans and the demo to try.
  */
 
-export function storyMetadata(lang: Lang, id: string): Metadata {
+export async function storyMetadata(lang: Lang, id: string): Promise<Metadata> {
   if (!isStoryId(id)) return {};
   const t = storyCopyFor(lang).stories[id];
-  return siteMetadata(lang, { title: t.metaTitle, description: t.metaDescription, path: storyPath(id), image: `${storyPath(id)}/opengraph-image` });
+  return seoPageMetadata(lang, { title: t.metaTitle, description: t.metaDescription, path: storyPath(id), image: `${storyPath(id)}/opengraph-image` });
 }
 
 /** The vehicle the story's map draws. */

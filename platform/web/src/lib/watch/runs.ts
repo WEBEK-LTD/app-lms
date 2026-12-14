@@ -66,6 +66,8 @@ export const JOB_EXPECTED_MS: Record<WatchedJob, number> = {
   pipeline: 8 * 3_600_000,
   // 79.2 Runs only when values need moving to the current key; never watched for being late.
   rekey: 365 * 86_400_000,
+  // 269 The SEO bot: asked every hour, a run a day.
+  seo: 30 * 3_600_000,
 };
 
 export const JOB_LABEL: Record<WatchedJob, string> = {
@@ -74,6 +76,7 @@ export const JOB_LABEL: Record<WatchedJob, string> = {
   webhooks: "API webhooks (every 5 minutes)",
   pipeline: "Build pipeline (asks for builds)",
   rekey: "Encryption keys (moving values to the current key)",
+  seo: "SEO bot (website titles and descriptions)",
 };
 
 /** Each job's last good run and whether it is late; a job with no run recorded yet isn't late (recording starts with Phase 78). */

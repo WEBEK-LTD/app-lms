@@ -60,6 +60,10 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   client_milestones: "account",
   product_days: "account",
   job_runs: "account",
+  // 269 The SEO bot's (Yallapp's own website).
+  seo_overrides: "account",
+  seo_changes: "account",
+  seo_runs: "account",
   team_alerts: "account",
   mail_campaigns: "account",
   mail_segments: "account",

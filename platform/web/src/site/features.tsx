@@ -8,18 +8,18 @@ import { integrationMark, TRADEMARK_NOTE } from "@/lib/brands";
 import { getSiteContent } from "@/lib/content/get";
 import { DASHBOARD_SCREENS, type AppScreen, type DashboardScreen } from "@/lib/marketing";
 import { comparisonFor, featureGroupsFor, integrationGroupsFor, numberWordFor, requirementsFor, screenAltFor, stepsFor } from "@/lib/marketing-lang";
-import { siteMetadata } from "@/lib/seo";
 import { APP_STORES } from "@/lib/stores";
 import { formatList, formatMessage, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
+import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 
 /** 55 The Features, Integrations and How it works pages, in any language. */
 
 const isDashboard = (screen: AppScreen | DashboardScreen): screen is DashboardScreen => (DASHBOARD_SCREENS as readonly string[]).includes(screen);
 
-export function featuresMetadata(lang: Lang): Metadata {
+export async function featuresMetadata(lang: Lang): Promise<Metadata> {
   const m = messagesFor(lang).meta;
-  return siteMetadata(lang, { title: m.featuresTitle, description: m.featuresDescription, path: "/features", image: "/features/opengraph-image" });
+  return seoPageMetadata(lang, { title: m.featuresTitle, description: m.featuresDescription, path: "/features", image: "/features/opengraph-image" });
 }
 
 export async function FeaturesPage({ lang }: { lang: Lang }) {
@@ -100,9 +100,9 @@ export async function FeaturesPage({ lang }: { lang: Lang }) {
   );
 }
 
-export function integrationsMetadata(lang: Lang): Metadata {
+export async function integrationsMetadata(lang: Lang): Promise<Metadata> {
   const m = messagesFor(lang).meta;
-  return siteMetadata(lang, { title: m.integrationsTitle, description: m.integrationsDescription, path: "/integrations" });
+  return seoPageMetadata(lang, { title: m.integrationsTitle, description: m.integrationsDescription, path: "/integrations" });
 }
 
 export async function IntegrationsPage({ lang }: { lang: Lang }) {
@@ -165,9 +165,9 @@ export async function IntegrationsPage({ lang }: { lang: Lang }) {
   );
 }
 
-export function howMetadata(lang: Lang): Metadata {
+export async function howMetadata(lang: Lang): Promise<Metadata> {
   const m = messagesFor(lang).meta;
-  return siteMetadata(lang, { title: m.howTitle, description: formatMessage(lang, m.howDescription, { count: numberWordFor(lang, stepsFor(lang).length) }), path: "/how-it-works" });
+  return seoPageMetadata(lang, { title: m.howTitle, description: formatMessage(lang, m.howDescription, { count: numberWordFor(lang, stepsFor(lang).length) }), path: "/how-it-works" });
 }
 
 export async function HowItWorksPage({ lang }: { lang: Lang }) {
