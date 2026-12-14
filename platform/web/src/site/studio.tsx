@@ -30,9 +30,16 @@ import { lookCaption, lookScreen, type LookShotKey } from "@/site/studio-looks";
 import { StudioPlansBand } from "@/site/studio-plans-band";
 import { templatesText } from "./templates-text";
 
+/** 268 The page's title in search results: what it is, not only its name. */
+const STUDIO_SEO_TITLE: Record<Lang, string> = {
+  en: "Yallapp Studio: design your own mobile app",
+  ar: "Yallapp Studio: صمّم تطبيق جوال خاصًا بك",
+  tr: "Yallapp Studio: kendi mobil uygulamanızı tasarlayın",
+};
+
 export function studioMetadata(lang: Lang): Metadata {
   const m = messagesFor(lang).studio;
-  return siteMetadata(lang, { title: m.metaTitle, description: m.metaDescription, path: "/yallapp-studio", image: "/yallapp-studio/opengraph-image" });
+  return siteMetadata(lang, { title: STUDIO_SEO_TITLE[lang], description: m.metaDescription, path: "/yallapp-studio", image: "/yallapp-studio/opengraph-image" });
 }
 
 export function studioDemoMetadata(lang: Lang): Metadata {

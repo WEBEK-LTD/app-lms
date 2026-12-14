@@ -63,7 +63,7 @@ export async function DocsShell({ current, children, lang = DEFAULT_LANG }: { cu
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-6">{children}</div>
       </main>
-      <SiteFooter lang={lang} />
+      <SiteFooter full lang={lang} />
     </div>
   );
 }

@@ -583,7 +583,7 @@ test("search engines get the sitemap, robots.txt, canonical addresses, link prev
 
   await page.goto("/pricing");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/pricing$/);
-  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Pricing · Yallapp");
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Pricing: Android and iOS app builder plans · Yallapp");
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", /\/pricing$/);
   await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute("content", "Yallapp");
   await expect(page.locator('meta[property="og:type"]')).toHaveAttribute("content", "website");

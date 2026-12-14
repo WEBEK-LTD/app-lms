@@ -492,7 +492,15 @@ export async function templateMetadata(lang: Lang, slug: string): Promise<Metada
   const found = await publicTemplate(await getStore(), slug);
   if (!found) return { title: templatesText(lang).eyebrow, robots: NO_INDEX };
   const text = templateText(found.template, lang);
-  const description = (text.short || text.description || templatesText(lang).metaDescription).replace(/\s+/g, " ").slice(0, 300);
+  const own = (text.short || text.description || "").replace(/\s+/g, " ").trim();
+  const kind = templateKinds(found.template).map((k) => kindNameFor(lang, k.name))[0];
+  // 268 Its own words after what it is, by whom: each template's description is its own (looks of one demo shared the same line).
+  const lead = {
+    en: `${text.title} by ${found.designer.name}, ${kind ? `${/^[aeiou]/i.test(kind) ? "an" : "a"} ${kind.toLowerCase()} app template` : "an app template"} for Yallapp Studio.`,
+    ar: `${text.title} من ${found.designer.name}، ${kind ? `قالب تطبيق ${kind}` : "قالب تطبيق"} لـ Yallapp Studio.`,
+    tr: `${found.designer.name} imzalı ${text.title}, Yallapp Studio için ${kind ? `bir ${kind} uygulama şablonu` : "bir uygulama şablonu"}.`,
+  }[lang];
+  const description = own ? `${lead} ${own}` : `${lead} ${templatesText(lang).metaDescription}`;
   return siteMetadata(lang, { title: `${text.title} · ${templatesText(lang).eyebrow}`, description, path: templatePath(found.template.slug), image: `${templatePath(found.template.slug)}/opengraph-image` });
 }
 
