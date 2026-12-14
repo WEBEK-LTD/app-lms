@@ -1023,7 +1023,7 @@ export const RAYA_PROJECT: TemplateProject = {
 
 const HOMES: Record<ShowroomPremiumId, { icon: string; project: TemplateProject; home: (ctx: SectionContext) => StudioPage }> = {
   showroom_majd: { icon: "diamond", project: MAJD_PROJECT, home: majdHome },
-  showroom_raya: { icon: "speed", project: RAYA_PROJECT, home: rayaHome },
+  showroom_raya: { icon: "flag", project: RAYA_PROJECT, home: rayaHome },
 };
 
 /**
