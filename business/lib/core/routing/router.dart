@@ -37,6 +37,7 @@ import '../../features/orders/kitchen_screen.dart';
 import '../../features/orders/order_screen.dart';
 import '../../features/orders/orders_screen.dart';
 import '../../features/orders/requests_screen.dart';
+import '../../features/orders/site_order_screen.dart';
 import '../../features/preview/preview_screen.dart';
 import '../../features/shell/home_shell.dart';
 import '../../features/stats/stats_screen.dart';
@@ -163,6 +164,14 @@ final routerProvider = Provider<GoRouter>((ref) {
             builder: (_, s) =>
                 OrdersScreen(initialStatus: s.uri.queryParameters['status']),
             routes: [
+              // 272 A website order, before an order's ID.
+              GoRoute(
+                path: 'website/:id',
+                parentNavigatorKey: rootNavigatorKey,
+                builder: (_, s) => SiteOrderScreen(
+                  orderId: int.tryParse(s.pathParameters['id']!) ?? 0,
+                ),
+              ),
               GoRoute(
                 path: ':id',
                 parentNavigatorKey: rootNavigatorKey,

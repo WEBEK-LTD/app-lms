@@ -58,6 +58,10 @@ export const en = {
   push: {
     newOrder: "New order {number}",
     newOrderBody: "{app}: {total}",
+    // 272 An order on the website (WooCommerce), or placed in the app through its checkout.
+    newSiteOrder: "New website order {number}",
+    newSiteOrderBody: "{app}: {total}, on your website",
+    newSiteOrderInAppBody: "{app}: {total}, placed in the app",
     returnRequested: "Return asked for order {number}",
     returnRequestedBody: "{app}: see it on Orders and answer the customer.",
     newBooking: "New appointment",
@@ -235,6 +239,9 @@ export const ar: Messages = {
   push: {
     newOrder: "طلب جديد {number}",
     newOrderBody: "{app}: {total}",
+    newSiteOrder: "طلب جديد من الموقع {number}",
+    newSiteOrderBody: "{app}: {total}، من موقعك",
+    newSiteOrderInAppBody: "{app}: {total}، من التطبيق",
     returnRequested: "طلب إرجاع للطلب {number}",
     returnRequestedBody: "{app}: اطّلع عليه في الطلبات وأجب العميل.",
     newBooking: "موعد جديد",
@@ -401,6 +408,9 @@ export const tr: Messages = {
   push: {
     newOrder: "Yeni sipariş {number}",
     newOrderBody: "{app}: {total}",
+    newSiteOrder: "Web sitesinden yeni sipariş {number}",
+    newSiteOrderBody: "{app}: {total}, web sitenizden",
+    newSiteOrderInAppBody: "{app}: {total}, uygulamadan verildi",
     returnRequested: "{number} numaralı sipariş için iade talebi",
     returnRequestedBody: "{app}: Siparişler sayfasında görün ve müşteriye yanıt verin.",
     newBooking: "Yeni randevu",

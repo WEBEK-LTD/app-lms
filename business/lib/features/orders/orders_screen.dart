@@ -17,9 +17,11 @@ import 'order_actions.dart';
 import 'order_stages.dart';
 import 'order_screen.dart' show deliveryWhen;
 import 'requests_screen.dart';
+import 'site_order_screen.dart' show WebsiteChip, websiteStatusLabel;
 
 /// 59 Orders by status, newest first; a restaurant's new orders can be
-/// accepted or declined right from the list.
+/// accepted or declined right from the list. 272 A WordPress shop's website
+/// orders with them, marked Website, read-only.
 class OrdersScreen extends ConsumerStatefulWidget {
   const OrdersScreen({super.key, this.initialStatus});
 
@@ -68,7 +70,8 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen>
     final api = ref.watch(apiProvider);
     // 207 A new order while the list is open shows at once.
     ref.listen(pushEventsProvider, (_, notice) {
-      if (notice?.data['kind'] == 'new_order' && mounted) {
+      final kind = notice?.data['kind'];
+      if ((kind == 'new_order' || kind == 'new_site_order') && mounted) {
         setState(() => _version++);
         // 210 A custom-order request comes as a new order too.
         ref.invalidate(requestsSummaryProvider);
@@ -112,7 +115,7 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen>
       body: Column(
         children: [
           // 210 The shop's custom-order requests, once it has one.
-          const RequestsCard(),
+          if (app.features.orders) const RequestsCard(),
           if (_searching)
             Padding(
               padding: const EdgeInsets.only(top: 10),
@@ -144,6 +147,7 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen>
                           : [status],
                       page: page,
                       query: _query,
+                      website: app.features.siteOrders,
                     ),
                     empty: EmptyState(
                       icon: _query != null ? AppIcons.search : AppIcons.orders,
@@ -154,6 +158,9 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen>
                           : l10n.noOrders,
                     ),
                     itemBuilder: (context, order) => OrderCard(
+                      key: ValueKey(
+                        '${order.isWebsite ? 'website' : 'order'}-${order.id}',
+                      ),
                       order: order,
                       onChanged: (_) => setState(() => _version++),
                     ),
@@ -191,7 +198,9 @@ class OrderCard extends ConsumerWidget {
     return Panel(
       // 207 Back from the order: the list shows what changed there.
       onTap: () async {
-        await context.push(Paths.order(order.id));
+        await context.push(
+          order.isWebsite ? Paths.siteOrder(order.id) : Paths.order(order.id),
+        );
         onChanged(order);
       },
       child: Column(
@@ -207,6 +216,8 @@ class OrderCard extends ConsumerWidget {
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Text(order.label, style: theme.textTheme.titleMedium),
+                    // 272 Placed on the website: WordPress has it.
+                    if (order.isWebsite) const WebsiteChip(),
                     // 132 Cancelled after a failed delivery, still to pay back.
                     if (order.needsRefund)
                       StatusChip(l10n.needsRefund, tone: Tone.warn),
@@ -221,6 +232,8 @@ class OrderCard extends ConsumerWidget {
                         orderStatusLabel(context, order),
                         tone: StatusChip.toneOf(orderTone(order)),
                       ),
+                    if (websiteStatusLabel(order) case final label?)
+                      StatusChip(isolate(label)),
                   ],
                 ),
               ),

@@ -76,6 +76,8 @@ export interface OwnerContext {
   licenses: License[];
   /** 132 Prime given as a gift to some of the client's apps. */
   primeGifts: PrimeGift[];
+  /** 272 The apps whose website runs WooCommerce, whose orders it lists (lib/site-orders/shops.ts). */
+  siteShops?: readonly string[];
   /** The whole account's state, as the dashboard has it. */
   state: AccountState;
   lang: Lang;

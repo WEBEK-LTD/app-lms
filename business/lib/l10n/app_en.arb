@@ -3097,6 +3097,26 @@
   "themePharaonicHelp": "Night and gold, with ancient Egyptian ornaments",
   "themeModeTitle": "Light or dark",
   "themeModeHelp": "Each theme has its own light and dark; both follow this setting.",
+  "websiteOrderBadge": "Website",
+  "websiteOrderTitle": "Website order {number}",
+  "@websiteOrderTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "websiteOrderHelp": "This order was placed on your website. Change it in WordPress.",
+  "websiteOrderInApp": "Placed in the app",
+  "websitePaymentMethod": "Paid with {method}",
+  "@websitePaymentMethod": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "openInWordPress": "Open in WordPress",
   "minutesAgo": "{count} min ago",
   "@minutesAgo": {
     "placeholders": {

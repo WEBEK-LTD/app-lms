@@ -64,14 +64,20 @@ abstract class OwnerApi {
 
   // Orders
   /// 207 [query]: the order's number or who ordered (name, phone, email).
+  /// 272 [website]: the website's WooCommerce orders too, newest first with
+  /// the app's own (`include=website`; `AppFeatures.siteOrders`).
   Future<Paged<Order>> orders(
     String appId, {
     List<String> statuses = const [],
     int page = 1,
     int perPage = 20,
     String? query,
+    bool website = false,
   });
   Future<Order> order(String appId, int orderId);
+
+  /// 272 One of the website's WooCommerce orders, read-only.
+  Future<Order> siteOrder(String appId, int orderId);
 
   /// 214 Pause the shop: whether it (or each of its places) takes new
   /// orders; pause for 15, 30 or 60 minutes or until reopened ([minutes]

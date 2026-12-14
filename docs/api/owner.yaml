@@ -865,6 +865,20 @@ paths:
           in: query
           description: '207 Search the latest 500 orders by number (with or without #) or by who ordered: name, email, or at least 4 digits of the phone. Arabic-Indic digits work too.'
           schema: { type: string, maxLength: 100, example: '1042' }
+        - name: include
+          in: query
+          description: |
+            272 `website`: the website's WooCommerce orders too (`source:
+            website`, read-only, with `website`), for an app with
+            `features.site_orders`, merged with the app's own orders newest
+            first (each list reaches 2,000 orders deep). The tabs' statuses
+            apply to them as their `status` says (`pending` asks for those
+            being handled too). Without it, only the app's own orders, as
+            before: Yallapp Business sends it from 272, so older versions,
+            which would open a website order as one of the app's own, never
+            see one. An app with only website orders answers 404
+            `not_available` without it.
+          schema: { type: string, enum: [website] }
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PerPage'
       responses:
@@ -900,6 +914,30 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/OrderDetail' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/site-orders/{order_id}:
+    get:
+      tags: [Orders]
+      operationId: getSiteOrder
+      summary: One of the website's WooCommerce orders (read-only)
+      description: |
+        272 An order of the app's WordPress site, as the Yallapp plugin sent it
+        (`source: website` in `GET /apps/{app_id}/orders?include=website`):
+        no next statuses, stages, shipping or refunds; the shop handles it in
+        WordPress (`website.edit_url`). For the people with Orders. Orders
+        waiting for their payment, failed and drafts are 404.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/OrderId'
+      responses:
+        '200':
+          description: The order
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/AccountNotActive' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -5065,6 +5103,7 @@ components:
       required: [orders, kitchen, appointments, events, check_in, donations, products, courses, articles, listings, inquiries, app_users, notifications, media, analytics, preview, builds]
       properties:
         orders: { type: boolean, description: "Catalog orders (shops, paid courses, memberships, tickets). 125: no longer true for delivery, food and ride apps, whose orders are `food_orders`, `shipments` and `rides` (their card payment links stay on the dashboard's Paid orders)." }
+        site_orders: { type: boolean, description: "272 The website's WooCommerce orders (a WordPress app whose site runs WooCommerce), for the people with Orders: listed with `include=website`. Missing on older servers." }
         kitchen: { type: boolean, description: A restaurant's orders move through the kitchen's steps. }
         appointments: { type: boolean }
         events: { type: boolean }
@@ -5144,7 +5183,10 @@ components:
         (`market_order_id`); `order_cancelled` a customer cancelled a food or
         marketplace order (`food_order_id` or `market_order_id`). Roadmap 210:
         a new custom-order request is a `new_order` with `store_request_id`
-        (and no `order_id`); it opens that request. A device that
+        (and no `order_id`); it opens that request. Roadmap 272: a new order on
+        the website (WooCommerce) carries `kind: new_site_order` and
+        `site_order_id` (`GET /apps/{app_id}/site-orders/{order_id}`); it is
+        sent under the `new_order` switch, with the orders' sound. A device that
         saved its ringtones (`PUT /me/push-sounds`) also gets `yb_group`,
         `yb_sound`, `yb_ring` and `yb_ring_minutes`; on Android it gets the push
         as data only, with `yb_title` and `yb_body`, and shows it itself.
@@ -5374,7 +5416,24 @@ components:
       type: object
       required: [id, number, status, total, refunded, lines, customer, created_at, paid_at, next_statuses]
       properties:
-        id: { type: integer }
+        id: { type: integer, description: "272 The website's orders have IDs of their own (`GET /apps/{app_id}/site-orders/{order_id}`)." }
+        source:
+          type: string
+          enum: [app, website]
+          description: |
+            272 `app`: the app's own order (Yallapp's checkout); `website`: an
+            order of the app's WordPress site (WooCommerce), placed there or in
+            the app through its checkout, read-only (`website`). Missing on
+            older servers: `app`.
+        website:
+          type: object
+          description: 272 A website order's details (`source` website); missing on the app's own orders.
+          required: [status, payment_method, via_app, edit_url]
+          properties:
+            status: { type: string, example: on-hold, description: "WooCommerce's status (`status` is the tab it is in; `status_label` its name on the site)." }
+            payment_method: { type: [string, 'null'], example: Cash on delivery }
+            via_app: { type: boolean, description: Placed in the app. }
+            edit_url: { type: [string, 'null'], format: uri, description: 'The order in WordPress''s admin ("Open in WordPress").' }
         number: { type: string, example: '1042' }
         status: { type: string, enum: [pending, processing, completed, cancelled, refunded], description: '`pending`: 96.2 waiting for a bank transfer or the owner''s own method (`pay_outside`).' }
         status_label: { type: string }

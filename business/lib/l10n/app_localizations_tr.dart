@@ -4752,6 +4752,29 @@ class AppLocalizationsTr extends AppLocalizations {
       'Her temanın kendi açık ve koyu hâli var; ikisi de bu ayarı izler.';
 
   @override
+  String get websiteOrderBadge => 'Web sitesi';
+
+  @override
+  String websiteOrderTitle(String number) {
+    return 'Web sitesi siparişi $number';
+  }
+
+  @override
+  String get websiteOrderHelp =>
+      'Bu sipariş web sitenizden verildi. Değişiklikleri WordPress\'te yapın.';
+
+  @override
+  String get websiteOrderInApp => 'Uygulamadan verildi';
+
+  @override
+  String websitePaymentMethod(String method) {
+    return 'Ödeme yöntemi: $method';
+  }
+
+  @override
+  String get openInWordPress => 'WordPress\'te aç';
+
+  @override
   String minutesAgo(int count) {
     return '$count dk önce';
   }

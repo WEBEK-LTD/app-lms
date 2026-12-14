@@ -22,6 +22,8 @@ abstract final class Paths {
   // Full screens.
   static const updates = '/updates';
   static String order(int id) => '/orders/$id';
+  // 272 One of the website's WooCommerce orders (read-only).
+  static String siteOrder(int id) => '/orders/website/$id';
   // 210 The shop's custom-order requests and one of them.
   static const requests = '/requests';
   static String request(String id) => '/requests/${Uri.encodeComponent(id)}';

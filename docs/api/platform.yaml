@@ -786,6 +786,110 @@ paths:
               schema: { $ref: '#/components/schemas/Error' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
 
+  /store/site-orders:
+    post:
+      tags: [Licenses]
+      operationId: sendSiteOrders
+      summary: Send the site's WooCommerce orders
+      description: |
+        Roadmap 272 (plugin 0.4.61 and later). The plugin sends the site's
+        WooCommerce orders when they are placed (on the website, or in the app
+        through the site's checkout) and when their status changes, from
+        WP-Cron a few seconds later and never during the checkout, at most 50
+        at a time; a delivery that fails is tried again later. Once, after the
+        plugin is updated or the license activated, it also sends the orders of
+        the last 30 days (at most 200) with `backfill: true`.
+
+        Yallapp keeps one order per app and WooCommerce `id`: sending one again
+        updates it, unless `modified_at` is older than what it has. The owner
+        and their team with Orders see them, read-only, in Yallapp Business and
+        on the dashboard's Orders, with a link to the order in WordPress
+        (`edit_url`, only on the site's own address). Orders waiting for their
+        payment (`pending`), `failed` and drafts are kept but not listed.
+
+        The first time an order is a real one (any other status), the owner's
+        phones hear "New order" (`new_site_order`), once; never for an order
+        from the backfill, nor for one Yallapp first hears of more than 2 days
+        after it was placed. Orders that can't be read are skipped and counted.
+        Only what is listed below passes to Yallapp: no payment details.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/SiteInfo'
+                - type: object
+                  required: [orders]
+                  properties:
+                    orders:
+                      type: array
+                      maxItems: 50
+                      items:
+                        type: object
+                        required: [id, status, currency, total, created_at]
+                        properties:
+                          id: { type: integer, minimum: 1, description: "WooCommerce's order ID." }
+                          number: { type: string, example: '1042', description: 'The number the shop shows (a plugin may change it); the ID when missing.' }
+                          status: { type: string, example: processing, description: 'Without `wc-`: pending, processing, on-hold, completed, cancelled, refunded, failed, or a plugin''s own.' }
+                          status_label: { type: string, example: Processing, description: "The status's name on the site, in its language." }
+                          currency: { type: string, example: TRY }
+                          total: { type: string, example: '1250.00' }
+                          subtotal: { type: string, example: '1200.00' }
+                          shipping_total: { type: string, example: '50.00' }
+                          discount_total: { type: string, example: '0.00' }
+                          tax_total: { type: string, example: '0.00' }
+                          refunded_total: { type: string, example: '0.00' }
+                          created_at: { type: string, format: date-time }
+                          paid_at: { type: [string, 'null'], format: date-time }
+                          modified_at: { type: string, format: date-time }
+                          lines:
+                            type: array
+                            maxItems: 50
+                            items:
+                              type: object
+                              required: [name, quantity, total]
+                              properties:
+                                name: { type: string, maxLength: 200 }
+                                quantity: { type: integer, minimum: 1 }
+                                total: { type: string, example: '600.00' }
+                          customer:
+                            type: object
+                            description: The billing name, phone and email.
+                            properties:
+                              name: { type: string }
+                              phone: { type: string }
+                              email: { type: string }
+                          shipping:
+                            type: object
+                            description: Where it goes (the shipping address, else the billing one).
+                            properties:
+                              city: { type: string }
+                              address: { type: string }
+                          payment_method: { type: string, example: Cash on delivery, description: "WooCommerce's payment method title." }
+                          via_app: { type: boolean, description: 'Placed in the app: through the checkout the app opens, or paid in the app (roadmap 134).' }
+                          edit_url: { type: string, format: uri, description: "The order's page in WordPress's admin." }
+                          backfill: { type: boolean, description: 'Sent with the orders of the last 30 days: never pushed as new.' }
+      responses:
+        '200':
+          description: Saved
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [saved, skipped]
+                properties:
+                  saved: { type: integer, minimum: 0 }
+                  skipped: { type: integer, minimum: 0, description: "Orders that couldn't be read (no ID, status, currency, total or date)." }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403':
+          description: The license isn't active on this site (`license_inactive`).
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
   /billing/catalog:
     post:
       tags: [Store billing]

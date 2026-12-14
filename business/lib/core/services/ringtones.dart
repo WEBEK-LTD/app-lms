@@ -89,6 +89,7 @@ SoundGroup soundGroupOf(Map<String, dynamic> data) {
   if (told != null) return told;
   return switch ('${data['kind'] ?? ''}') {
     'new_order' ||
+    'new_site_order' ||
     'new_food_order' ||
     'new_market_order' ||
     'shipment_waiting' => SoundGroup.orders,

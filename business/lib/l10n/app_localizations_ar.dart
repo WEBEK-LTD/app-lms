@@ -4722,6 +4722,28 @@ class AppLocalizationsAr extends AppLocalizations {
       'لكل سمة وضعها الفاتح والداكن، ويتبعان هذا الإعداد.';
 
   @override
+  String get websiteOrderBadge => 'الموقع';
+
+  @override
+  String websiteOrderTitle(String number) {
+    return 'طلب من الموقع $number';
+  }
+
+  @override
+  String get websiteOrderHelp => 'هذا الطلب من موقعك. غيّره من ووردبريس.';
+
+  @override
+  String get websiteOrderInApp => 'طُلب من التطبيق';
+
+  @override
+  String websitePaymentMethod(String method) {
+    return 'طريقة الدفع: $method';
+  }
+
+  @override
+  String get openInWordPress => 'افتح في ووردبريس';
+
+  @override
   String minutesAgo(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

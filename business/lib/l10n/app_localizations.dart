@@ -8440,6 +8440,42 @@ abstract class AppLocalizations {
   /// **'Each theme has its own light and dark; both follow this setting.'**
   String get themeModeHelp;
 
+  /// No description provided for @websiteOrderBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get websiteOrderBadge;
+
+  /// No description provided for @websiteOrderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Website order {number}'**
+  String websiteOrderTitle(String number);
+
+  /// No description provided for @websiteOrderHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'This order was placed on your website. Change it in WordPress.'**
+  String get websiteOrderHelp;
+
+  /// No description provided for @websiteOrderInApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Placed in the app'**
+  String get websiteOrderInApp;
+
+  /// No description provided for @websitePaymentMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid with {method}'**
+  String websitePaymentMethod(String method);
+
+  /// No description provided for @openInWordPress.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in WordPress'**
+  String get openInWordPress;
+
   /// No description provided for @minutesAgo.
   ///
   /// In en, this message translates to:

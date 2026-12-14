@@ -1,0 +1,200 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/api/models.dart';
+import '../../core/providers.dart';
+import '../../core/session.dart';
+import '../../core/theme/icons.dart';
+import '../../core/theme/theme.dart';
+import '../../core/widgets/contact.dart';
+import '../../core/widgets/l10n.dart';
+import '../../core/widgets/states.dart';
+import '../food/food_sheets.dart' show FootPanel;
+import '../studio/studio_widgets.dart' show IconLine;
+import 'order_screen.dart' show IconText, OrderLines, OrderPayment;
+import 'order_actions.dart' show orderStatusLabel, orderTone;
+
+final siteOrderProvider = FutureProvider.autoDispose.family<Order, int>(
+  (ref, id) => ref.watch(apiProvider).siteOrder(ref.watch(appIdProvider), id),
+);
+
+/// 272 One of the website's WooCommerce orders, read-only: its status as
+/// WordPress words it, who ordered and where it goes, the items and the
+/// payment; Open in WordPress to change it there.
+class SiteOrderScreen extends ConsumerStatefulWidget {
+  const SiteOrderScreen({super.key, required this.orderId});
+
+  final int orderId;
+
+  @override
+  ConsumerState<SiteOrderScreen> createState() => _SiteOrderScreenState();
+}
+
+class _SiteOrderScreenState extends ConsumerState<SiteOrderScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Opened: the new order's notification goes.
+    ref.read(ringNativeProvider).orderDone({
+      'site_order_id': '${widget.orderId}',
+      'kind': 'new_site_order',
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final order = ref.watch(siteOrderProvider(widget.orderId));
+    final loaded = order.value;
+    final editUrl = loaded?.website?.editUrl;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          loaded == null
+              ? l10n.order
+              : l10n.websiteOrderTitle(isolate(loaded.label)),
+        ),
+      ),
+      bottomNavigationBar: editUrl == null
+          ? null
+          : FootPanel(
+              child: FilledButton.icon(
+                key: const ValueKey('open-in-wordpress'),
+                style: FilledButton.styleFrom(minimumSize: const Size(64, 52)),
+                icon: const Icon(AppIcons.web),
+                label: Text(l10n.openInWordPress),
+                onPressed: () => openLink(context, ref, editUrl),
+              ),
+            ),
+      body: RefreshIndicator(
+        onRefresh: pullToRefresh(
+          context,
+          () => ref.refresh(siteOrderProvider(widget.orderId).future),
+        ),
+        child: AsyncBody(
+          value: order,
+          onRetry: () => ref.invalidate(siteOrderProvider(widget.orderId)),
+          builder: (order) => _SiteOrderBody(order: order),
+        ),
+      ),
+    );
+  }
+}
+
+class _SiteOrderBody extends StatelessWidget {
+  const _SiteOrderBody({required this.order});
+
+  final Order order;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final c = context.yb;
+    final customer = order.customer;
+    final site = order.website;
+    final address = [
+      customer?.address,
+      customer?.city,
+    ].whereType<String>().join(', ');
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+      children: [
+        Panel(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                children: [
+                  const WebsiteChip(),
+                  StatusChip(
+                    orderStatusLabel(context, order),
+                    tone: StatusChip.toneOf(orderTone(order)),
+                  ),
+                  if (websiteStatusLabel(order) case final label?)
+                    StatusChip(isolate(label)),
+                  if (site?.viaApp ?? false)
+                    StatusChip(l10n.websiteOrderInApp, tone: Tone.accent),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Text(
+                order.paidAt == null
+                    ? l10n.placedAt(context.dateTime(order.createdAt))
+                    : l10n.paidAt(context.dateTime(order.paidAt!)),
+                style: theme.textTheme.bodySmall,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                l10n.websiteOrderHelp,
+                style: theme.textTheme.bodySmall?.copyWith(color: c.ink2),
+              ),
+            ],
+          ),
+        ),
+        if (customer != null) ...[
+          SectionTitle(l10n.customer),
+          Panel(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                PersonCard(
+                  name: customer.name,
+                  phone: customer.phone,
+                  email: customer.email,
+                ),
+                if (address.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  IconLine(AppIcons.location, address),
+                ],
+              ],
+            ),
+          ),
+        ],
+        if (order.lines.isNotEmpty) ...[
+          SectionTitle(l10n.items),
+          Panel(child: OrderLines(order: order)),
+        ],
+        SectionTitle(l10n.paymentLabel),
+        Panel(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (site?.paymentMethod != null) ...[
+                IconText(
+                  AppIcons.sales,
+                  l10n.websitePaymentMethod(isolate(site!.paymentMethod!)),
+                ),
+                const SizedBox(height: 8),
+              ],
+              OrderPayment(order: order),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// 272 "Website": an order of the app's website, on its card and page.
+class WebsiteChip extends StatelessWidget {
+  const WebsiteChip({super.key});
+
+  @override
+  Widget build(BuildContext context) => StatusChip(
+    context.l10n.websiteOrderBadge,
+    key: const ValueKey('website-chip'),
+    tone: Tone.info,
+  );
+}
+
+/// 272 WooCommerce's own status when Yallapp's tabs don't name it (On hold,
+/// a shipping plugin's Shipped…), as the site words it; null otherwise.
+String? websiteStatusLabel(Order order) {
+  final site = order.website;
+  if (site == null || order.statusLabel == null) return null;
+  const named = {'processing', 'completed', 'cancelled', 'refunded'};
+  return named.contains(site.status) ? null : order.statusLabel;
+}

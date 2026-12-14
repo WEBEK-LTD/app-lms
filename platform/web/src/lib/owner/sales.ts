@@ -44,6 +44,7 @@ import { isPlan, planFamily } from "../plans";
 import { saleEvents, todayCompare } from "./prime";
 import { todayGoalJson } from "./prime-plus";
 import { recordAppointmentStatus, recordOrderStatus, recordRefund } from "../team/activity";
+import { orderSources, siteGroupsOf, siteOrderJson } from "./site-orders";
 
 /**
  * 58 One app of the signed-in client, and what sells or books in it:
@@ -272,6 +273,8 @@ function orderJson(ctx: OwnerContext, order: CatalogOrder, extras: OrderExtras) 
   const customer = orderCustomerJson(order, order.userId !== null ? extras.accounts.get(order.userId) : null);
   return {
     id: order.id,
+    // 272 The app's own order (Yallapp's checkout), not the website's.
+    source: "app" as const,
     number: orderNumber(order),
     status: order.status,
     status_label: ctx.k(ORDER_STATUS_LABELS[order.status]),
@@ -362,25 +365,48 @@ function orderMatches(order: { number: string; customer: { name?: string | null;
   return digits.length >= 4 && (c.phone ?? "").replace(/\D/g, "").includes(digits);
 }
 
+/** 272 How deep a list of the app's and the website's orders together goes (each source is read up to here, then merged). */
+const MERGED_LIMIT = 2000;
+
 export async function listOrders(ctx: OwnerContext, params: Record<string, string>): Promise<OwnerResult> {
-  const { app } = appScope(ctx, params.app_id, "orders");
+  // 272 `include=website`: the website's WooCommerce orders too (Yallapp Business from 272 asks for them; older versions never see them).
+  const sources = orderSources(ctx, params.app_id, (ctx.req.query.get("include") ?? "").split(",").includes("website"));
+  const { app } = sources;
   const page = paging(ctx.req.query);
   const wanted = (ctx.req.query.get("status") ?? "").split(",").filter(Boolean);
   if (wanted.some((s) => !PAID.includes(s as CatalogOrderStatus) && s !== "pending")) throw invalid({ status: "The request isn't valid." });
   // 96.2 "pending": the orders waiting for a bank transfer or the owner's own method (never an unpaid card checkout); listed by default too.
   const paid = wanted.filter((s) => s !== "pending") as CatalogOrderStatus[];
   const filter = { appId: app.id, statuses: wanted.length ? paid : PAID, awaitingManual: !wanted.length || wanted.includes("pending") };
+  const site = sources.site ? { appId: app.id, groups: siteGroupsOf(wanted) } : null;
   // 207 Search: the order's number, or who ordered (name, phone, email), in the latest orders (as the dashboard's list).
   const q = latinDigits((ctx.req.query.get("q") ?? "").trim()).toLowerCase().slice(0, 100);
   if (q) {
-    const recent = await ctx.deps.store.listCatalogOrders({ ...filter, offset: 0, limit: ORDER_SEARCH_LIMIT });
+    const recent = sources.own ? await ctx.deps.store.listCatalogOrders({ ...filter, offset: 0, limit: ORDER_SEARCH_LIMIT }) : { items: [], total: 0 };
     const extras = await orderExtras(ctx.deps.store, app.id, recent.items, ctx.lang);
-    const found = recent.items.map((o) => orderJson(ctx, o, extras)).filter((o) => orderMatches(o, q));
+    const siteRecent = site ? (await ctx.deps.store.listSiteOrders({ ...site, offset: 0, limit: ORDER_SEARCH_LIMIT })).items.map((o) => siteOrderJson(ctx, o)) : [];
+    const found = newestFirst([...recent.items.map((o) => orderJson(ctx, o, extras)), ...siteRecent]).filter((o) => orderMatches(o, q));
     return { status: 200, body: { ...pageJson(page, found.length), items: found.slice(page.offset, page.offset + page.perPage) } };
+  }
+  if (site) {
+    // 272 Both sources, newest first: each read up to the end of this page, merged, then this page taken.
+    const upTo = Math.min(page.offset + page.perPage, MERGED_LIMIT);
+    const [own, theirs] = await Promise.all([
+      sources.own ? ctx.deps.store.listCatalogOrders({ ...filter, offset: 0, limit: upTo }) : { items: [], total: 0 },
+      ctx.deps.store.listSiteOrders({ ...site, offset: 0, limit: upTo }),
+    ]);
+    const extras = await orderExtras(ctx.deps.store, app.id, own.items, ctx.lang);
+    const merged = newestFirst([...own.items.map((o) => orderJson(ctx, o, extras)), ...theirs.items.map((o) => siteOrderJson(ctx, o))]);
+    return { status: 200, body: { ...pageJson(page, own.total + theirs.total), items: merged.slice(page.offset, page.offset + page.perPage) } };
   }
   const { items, total } = await ctx.deps.store.listCatalogOrders({ ...filter, offset: page.offset, limit: page.perPage });
   const extras = await orderExtras(ctx.deps.store, app.id, items, ctx.lang);
   return { status: 200, body: { ...pageJson(page, total), items: items.map((o) => orderJson(ctx, o, extras)) } };
+}
+
+/** 272 Orders of both sources by when they were placed, the latest first. */
+function newestFirst<T extends { created_at: string }>(orders: T[]): T[] {
+  return orders.sort((a, b) => b.created_at.localeCompare(a.created_at));
 }
 
 export async function getOrder(ctx: OwnerContext, params: Record<string, string>): Promise<OwnerResult> {

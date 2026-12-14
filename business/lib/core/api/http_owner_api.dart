@@ -280,6 +280,7 @@ class HttpOwnerApi implements OwnerApi {
     int page = 1,
     int perPage = 20,
     String? query,
+    bool website = false,
   }) async => Paged.fromJson(
     await _get(
       '${_app(appId)}/orders',
@@ -288,6 +289,7 @@ class HttpOwnerApi implements OwnerApi {
         'q': _search(query),
         'page': page,
         'per_page': perPage,
+        'include': website ? 'website' : null,
       },
     ),
     Order.fromJson,
@@ -302,6 +304,10 @@ class HttpOwnerApi implements OwnerApi {
   @override
   Future<Order> order(String appId, int orderId) async =>
       Order.fromJson(await _get('${_app(appId)}/orders/$orderId'));
+
+  @override
+  Future<Order> siteOrder(String appId, int orderId) async =>
+      Order.fromJson(await _get('${_app(appId)}/site-orders/$orderId'));
 
   @override
   Future<ShopPauseState> shopPause(String appId) async =>

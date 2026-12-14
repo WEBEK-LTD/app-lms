@@ -4744,6 +4744,29 @@ class AppLocalizationsEn extends AppLocalizations {
       'Each theme has its own light and dark; both follow this setting.';
 
   @override
+  String get websiteOrderBadge => 'Website';
+
+  @override
+  String websiteOrderTitle(String number) {
+    return 'Website order $number';
+  }
+
+  @override
+  String get websiteOrderHelp =>
+      'This order was placed on your website. Change it in WordPress.';
+
+  @override
+  String get websiteOrderInApp => 'Placed in the app';
+
+  @override
+  String websitePaymentMethod(String method) {
+    return 'Paid with $method';
+  }
+
+  @override
+  String get openInWordPress => 'Open in WordPress';
+
+  @override
   String minutesAgo(int count) {
     return '$count min ago';
   }
