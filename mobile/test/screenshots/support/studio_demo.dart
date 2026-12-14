@@ -111,6 +111,18 @@ class StudioDemo {
   /// showroom's project, test/support/showroom).
   Map<String, dynamic>? get lists => _demo['lists'] as Map<String, dynamic>?;
 
+  /// 266 The lists in [language] where the platform filled them in it too
+  /// (`lists_ar`), else [lists].
+  Map<String, dynamic>? listsIn(String language) =>
+      _demo['lists_$language'] as Map<String, dynamic>? ?? lists;
+
+  /// 266 The showroom the project is shown as on the website, in
+  /// [language] (`app_name`), if the file names one.
+  String? appNameIn(String language) => switch (_demo['app_name']) {
+    final Map names => (names[language] ?? names['en']) as String?,
+    _ => null,
+  };
+
   /// The demo's look (its template, colour, font, corners and cards).
   Map<String, dynamic> get appearance =>
       _layout['appearance'] as Map<String, dynamic>;

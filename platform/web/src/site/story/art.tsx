@@ -399,6 +399,161 @@ function FeeCard({ t }: { t: StoryArtText }) {
   );
 }
 
+/**
+ * 266 The car showroom's cards, in its two newest templates' own colours:
+ * Raya's porcelain, ink and signal orange by day (a test drive's free
+ * times, a rental's price and deposit, with the real screen's amounts),
+ * Majd's night, bone and champagne (a car offered with its photos and the
+ * showroom's offer, a question answered).
+ */
+const RAYA = { page: "#F2F2EF", ink: "#0D0D0D", muted: "#66665F", line: "#E0E0DB", accent: "#FF5A1F" };
+const MAJD = { page: "#161411", ink: "#F1ECE3", muted: "#9A9286", line: "#2A2621", accent: "#C8A96A" };
+
+/** A test drive's times on Thursday: two already taken, 11:00 chosen. */
+function DriveCard({ t }: { t: StoryArtText }) {
+  const slots: { time: string; state: "taken" | "chosen" | "open" }[] = [
+    { time: "10:00", state: "taken" },
+    { time: "10:30", state: "open" },
+    { time: "11:00", state: "chosen" },
+    { time: "11:30", state: "open" },
+    { time: "12:00", state: "taken" },
+    { time: "12:30", state: "open" },
+  ];
+  return (
+    <div className="flex w-[260px] max-w-full flex-col gap-3 rounded-[22px] p-3.5 shadow-[0_30px_60px_-24px_rgba(0,0,0,0.6)] sm:w-[280px] sm:p-5" style={{ background: RAYA.page, color: RAYA.ink }} data-reveal="pop">
+      <span className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
+        <span className="flex items-center gap-2 text-[15px] font-extrabold whitespace-nowrap">
+          <Icon name="event_available" size={20} className="text-[#FF5A1F]" />
+          {t.driveTitle}
+        </span>
+        <span className="rounded-full px-2.5 py-1 text-[12px] font-bold" style={{ background: RAYA.ink, color: RAYA.page }}>
+          {t.driveDay}
+        </span>
+      </span>
+      <ul className="m-0 grid list-none grid-cols-3 gap-1.5 p-0">
+        {slots.map((slot, i) => (
+          <li
+            key={slot.time}
+            className={`story-stagger flex flex-col items-center gap-0.5 rounded-xl border py-2 ${slot.state === "taken" ? "opacity-55" : ""}`}
+            style={{ ["--i" as string]: i, borderColor: slot.state === "chosen" ? RAYA.accent : RAYA.line, background: slot.state === "chosen" ? RAYA.accent : "#FFFFFF", color: RAYA.ink }}
+          >
+            <span dir="ltr" className={`text-[14px] font-extrabold tabular-nums ${slot.state === "taken" ? "line-through" : ""}`}>
+              {slot.time}
+            </span>
+            {slot.state === "taken" ? <span className="text-[10.5px] font-semibold" style={{ color: RAYA.muted }}>{t.driveTaken}</span> : null}
+          </li>
+        ))}
+      </ul>
+      <span className="flex items-center gap-1.5 text-[12.5px] font-semibold" style={{ color: RAYA.muted }}>
+        <Icon name="schedule" size={16} className="flex-none" />
+        {t.driveNote}
+      </span>
+    </div>
+  );
+}
+
+/** Three days of the E 300 as the rental screen quotes them: what is paid in the app now, what at pick-up, and the security deposit. */
+function DepositCard({ t }: { t: StoryArtText }) {
+  const [rent, insurance, total, deposit, pickup, security, due] = t.rentParts;
+  const line = (label: string, amount: string, i: number, strong = false) => (
+    <li key={label} className={`story-stagger flex items-baseline justify-between gap-3 ${strong ? "font-extrabold" : ""}`} style={{ ["--i" as string]: i }}>
+      <span style={{ color: strong ? RAYA.ink : "#3D3D38" }}>{label}</span>
+      <span dir="ltr" className="font-semibold tabular-nums">
+        {amount}
+      </span>
+    </li>
+  );
+  return (
+    <div className="flex w-[200px] max-w-full flex-col gap-3 rounded-[22px] p-3 shadow-[0_30px_60px_-24px_rgba(0,0,0,0.6)] sm:w-[290px] sm:p-5" style={{ background: "#FFFFFF", color: RAYA.ink }} data-reveal="pop">
+      {/* The rent's lines from a tablet up; a phone shows what is paid when. */}
+      <ul className="m-0 hidden list-none flex-col gap-1.5 p-0 text-[13.5px] sm:flex">
+        {line(rent, "$465", 0)}
+        {line(insurance, "$54", 1)}
+        <li aria-hidden="true" className="my-0.5 border-t" style={{ borderColor: RAYA.line }} />
+        {line(total, "$519", 2, true)}
+      </ul>
+      <ul className="m-0 flex list-none flex-col gap-1.5 rounded-2xl p-3 text-[13.5px]" style={{ background: RAYA.page }}>
+        <li className="story-stagger flex items-baseline justify-between gap-3 font-bold" style={{ ["--i" as string]: 3 }}>
+          <span className="flex items-center gap-1.5">
+            <span aria-hidden="true" className="h-2 w-2 flex-none rounded-full" style={{ background: RAYA.accent }} />
+            {deposit}
+          </span>
+          <span dir="ltr" className="tabular-nums">
+            $103.80
+          </span>
+        </li>
+        {line(pickup, "$415.20", 4)}
+        {line(security, "$445", 5)}
+      </ul>
+      <span className="flex items-baseline justify-between gap-3">
+        <span className="text-[15px] font-extrabold">{due}</span>
+        <span dir="ltr" className="text-[24px] leading-none font-extrabold tabular-nums">
+          $548.80
+        </span>
+      </span>
+      <span className="hidden items-center gap-1.5 rounded-xl px-3 py-2 text-[12.5px] font-bold sm:flex" style={{ background: RAYA.ink, color: RAYA.page }}>
+        <Icon name="lock" size={16} className="flex-none text-[#FF5A1F]" />
+        {t.rentHeld}
+      </span>
+    </div>
+  );
+}
+
+/** A car offered to the showroom: seven of its twelve photos, and the offer back. */
+function PhotosCard({ t }: { t: StoryArtText }) {
+  return (
+    <div className="flex w-[200px] max-w-full flex-col gap-2.5 rounded-[22px] border p-3 shadow-[0_30px_60px_-24px_rgba(0,0,0,0.8)] sm:w-[280px] sm:gap-3 sm:p-5" style={{ background: MAJD.page, color: MAJD.ink, borderColor: MAJD.line }} data-reveal="pop">
+      <span className="flex items-center gap-2 text-[12px] font-bold tracking-[1.6px] uppercase" style={{ color: MAJD.accent }}>
+        <Icon name="photo_camera" size={18} />
+        {t.sellTitle}
+      </span>
+      <span className="hidden text-[14px] leading-snug font-semibold sm:block">{t.sellCar}</span>
+      <ul className="m-0 grid list-none grid-cols-6 gap-1 p-0 sm:grid-cols-4 sm:gap-1.5" aria-label={t.sellPhotos}>
+        {Array.from({ length: 12 }, (_, i) => (
+          <li
+            key={i}
+            className="story-stagger flex aspect-square items-center justify-center rounded-lg border"
+            style={{ ["--i" as string]: i, borderColor: i < 7 ? "transparent" : MAJD.line, borderStyle: i < 7 ? "solid" : "dashed", background: i < 7 ? ["#3A3128", "#2B2622", "#4A3C2C", "#332C25", "#2F2A24", "#40352A", "#383029"][i] : "transparent" }}
+          >
+            <Icon name={i < 7 ? "directions_car" : "add"} size={i < 7 ? 16 : 14} className={i < 7 ? "text-[#C8A96A]" : "text-[#9A9286]"} />
+          </li>
+        ))}
+      </ul>
+      <span className="text-[12.5px] font-semibold" style={{ color: MAJD.muted }}>
+        {t.sellPhotos}
+      </span>
+      <span className="flex items-center justify-between gap-3 rounded-2xl border px-3.5 py-3" style={{ borderColor: MAJD.accent }}>
+        <span className="text-[13px] font-bold">{t.sellOffer}</span>
+        <span dir="ltr" className="text-[19px] leading-none font-extrabold tabular-nums sm:text-[22px]" style={{ color: MAJD.accent }}>
+          $62,000
+        </span>
+      </span>
+    </div>
+  );
+}
+
+/** A question about the M4 from its page, and the showroom's answer from Studio. */
+function ReplyCard({ t }: { t: StoryArtText }) {
+  return (
+    <div className="flex w-[200px] max-w-full flex-col gap-2.5 rounded-[22px] border p-3 shadow-[0_30px_60px_-24px_rgba(0,0,0,0.8)] sm:w-[290px] sm:gap-3 sm:p-5" style={{ background: MAJD.page, color: MAJD.ink, borderColor: MAJD.line }} data-reveal="pop">
+      <span className="flex items-center gap-2 self-start rounded-full border px-2.5 py-1 text-[11.5px] font-bold tracking-[1px] uppercase" style={{ borderColor: MAJD.line, color: MAJD.muted }}>
+        <Icon name="forum" size={15} />
+        {t.askKind} · BMW M4
+      </span>
+      <p className="story-stagger m-0 max-w-[88%] self-start rounded-2xl rounded-ss-md px-3 py-2 text-[13px] leading-snug sm:px-3.5 sm:py-2.5 sm:text-[14px]" style={{ ["--i" as string]: 0, background: "#24201C" }}>
+        {t.askQuestion}
+      </p>
+      <p className="story-stagger m-0 max-w-[92%] self-end rounded-2xl rounded-se-md px-3 py-2 text-[13px] leading-snug font-semibold sm:px-3.5 sm:py-2.5 sm:text-[14px]" style={{ ["--i" as string]: 1, background: MAJD.accent, color: "#15120F" }}>
+        {t.askReply}
+      </p>
+      <span className="flex items-center gap-1.5 self-end text-[12px] font-semibold" style={{ color: MAJD.muted }}>
+        <Icon name="check_circle" size={15} className="text-[#C8A96A]" />
+        {t.askFrom}
+      </span>
+    </div>
+  );
+}
+
 /** The drawn picture a scene shows over its photo, if any. */
 export function ChapterArtView({ art, t, vehicle }: { art: ChapterArt; t: StoryArtText; vehicle: "two_wheeler" | "local_taxi" | "directions_bus" | "delivery_dining" }) {
   switch (art) {
@@ -424,6 +579,14 @@ export function ChapterArtView({ art, t, vehicle }: { art: ChapterArt; t: StoryA
       return <GiftCard t={t} />;
     case "fee":
       return <FeeCard t={t} />;
+    case "drive":
+      return <DriveCard t={t} />;
+    case "deposit":
+      return <DepositCard t={t} />;
+    case "photos":
+      return <PhotosCard t={t} />;
+    case "reply":
+      return <ReplyCard t={t} />;
     default:
       return null;
   }

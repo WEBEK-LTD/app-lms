@@ -69,6 +69,8 @@ export const ar: Messages = {
     storyComputersText: "ابنِ جهازك والتصفية بالمواصفات والمقارنة",
     storyElectronics: "تطبيق متجر الإلكترونيات",
     storyElectronicsText: "المواصفات والمقارنة والضمان والاستبدال",
+    storyCarShowroom: "تطبيق معرض سيارات",
+    storyCarShowroomText: "سيارات للبيع وإيجار يُدفع في التطبيق وتجارب قيادة",
     studioDemo: "عرض Studio",
     studioDemoText: "جرّب تطبيقات Studio على هاتفك",
     // 106.13 Studio Market's public page, in the Studio menu and the footer.
@@ -348,6 +350,9 @@ export const ar: Messages = {
     contentFrom: "مصادر المحتوى:",
     everyTitle: "كل أنواع التطبيقات، بالالتزامات نفسها",
     everyText: "أيًّا كان ما تبنيه، فهذه المزايا تأتي معه.",
+    // 266 The /solutions page's Studio kinds.
+    studioKindsTitle: "مصنوعة في Yallapp Studio",
+    studioKindsText: "هذه الأنواع من التطبيقات مشاريع في Yallapp Studio، ولكل منها صفحته. ومعرض السيارات جديد: سيارات للبيع، وإيجار يُدفع في التطبيق، وتجارب قيادة.",
     great: "ما الذي يميّز {app} الناجح",
     inTheApp: "داخل التطبيق",
     forYou: "لك أنت",

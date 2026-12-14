@@ -34,7 +34,7 @@ import { solutionsFor } from "@/lib/marketing-lang";
 import { LANGS } from "@/i18n/config";
 import { messagesFor } from "@/i18n";
 import { isLocalizedPath, localePath } from "@/i18n/paths";
-import { HOME_STUDIO_KINDS } from "@/lib/studio/home-kinds";
+import { HOME_STUDIO_KIND_COUNT } from "@/lib/studio/home-kinds";
 import nextConfig from "../../next.config";
 
 const BASE = "https://yallapp.test";
@@ -67,6 +67,8 @@ describe("32 the website's menu", () => {
       "/yallapp-studio/electronics",
       "/yallapp-studio/mobiles",
       "/yallapp-studio/computers",
+      // 266 The car showroom's story.
+      "/yallapp-studio/car-showroom",
       "/demo/studio",
       // 106.13 Studio Market's public page.
       "/templates",
@@ -134,8 +136,9 @@ describe("32 the home page's texts and counts", () => {
     const home = contentPage("home")!.defaults;
     expect(home.plansTitle).toBe("A plan for every app");
     // The home's kinds are Yallapp Studio's, counted from their list (lib/studio/home-kinds.ts); the app editor's follow in one line.
-    expect(home.solutionsTitle).toBe(`One platform, ${numberWord(HOME_STUDIO_KINDS.length)} kinds of Studio apps`);
-    expect(home.solutionsTitle).toBe("One platform, nine kinds of Studio apps");
+    expect(home.solutionsTitle).toBe(`One platform, ${numberWord(HOME_STUDIO_KIND_COUNT)} kinds of Studio apps`);
+    // 266 With the car showroom, which has its story page instead of a demo.
+    expect(home.solutionsTitle).toBe("One platform, ten kinds of Studio apps");
     // Every kind with a solutions page: the app editor's and Studio's.
     expect(home.badge).toBe("Android and iOS apps for 19 kinds of business");
     expect(home.stepsTitle).toBe(`From sign-up to the app stores in ${numberWord(STEPS.length)} steps`);

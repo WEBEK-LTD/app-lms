@@ -139,9 +139,9 @@ test("the landing page has the plans, the steps and the full footer", async ({ p
   for (const label of labels) expect(label.trim().length).toBeGreaterThan(1);
   expect(await strip.getByRole("img").count()).toBe(labels.length / 2);
   await expect(page.locator("[data-steps-timeline] > li")).toHaveCount(5);
-  await expect(page.getByRole("heading", { level: 2, name: "One platform, nine kinds of Studio apps" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "One platform, ten kinds of Studio apps" })).toBeVisible();
   // Studio's kinds first, each in its own Studio look; the app editor's kinds in one quiet line below.
-  await expect(page.locator("[data-studio-kind]")).toHaveCount(9);
+  await expect(page.locator("[data-studio-kind]")).toHaveCount(10);
   await expect(page.locator('[data-studio-kind="clothes"] img').first()).toHaveAttribute("src", /clothes-sig-c-home/);
   await expect(page.locator("[data-classic-kinds] a")).toHaveCount(11);
 
@@ -495,7 +495,9 @@ test("103R pricing keeps the regular plans and Studio's own plans apart, with th
   for (const [name, slug] of [["Cosmetics shop app", "beauty"], ["Kids' clothes shop app", "kids"], ["Toy shop app", "toys"], ["Home decor shop app", "decor"], ["Crochet shop app", "crochet"], ["Furniture shop app", "furniture"], ["Electronics shop app", "electronics"], ["Phone shop app", "mobiles"], ["Computers shop app", "computers"]]) {
     await expect(apps.getByRole("link", { name, exact: true })).toHaveAttribute("href", `/yallapp-studio/${slug}`);
   }
-  await expect(apps.getByRole("link")).toHaveCount(16);
+  // 266.6 And the car showroom's: seventeen.
+  await expect(apps.getByRole("link", { name: "Car showroom app", exact: true })).toHaveAttribute("href", "/yallapp-studio/car-showroom");
+  await expect(apps.getByRole("link")).toHaveCount(17);
 });
 
 test("the menu's lists open with the keyboard and close on Escape or a click outside", async ({ page }) => {

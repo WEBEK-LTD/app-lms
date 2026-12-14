@@ -1239,5 +1239,98 @@
         "title": "Guy Man"
       }
     }
+  ],
+  "car-showroom": [
+    {
+      "slot": "showroom-rain",
+      "src": "/stories/car-showroom/showroom-rain.jpg",
+      "width": 2200,
+      "height": 959,
+      "credit": {
+        "creator": "Gabriel Gurrola",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Porsche_911_on_a_rainy_evening_(Unsplash).jpg",
+        "title": "Porsche 911 on a rainy evening (Unsplash)"
+      }
+    },
+    {
+      "slot": "showroom-late",
+      "src": "/stories/car-showroom/showroom-late.jpg",
+      "width": 1600,
+      "height": 1000,
+      "credit": {
+        "creator": "Samuele Errico Piccarini",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Mercedes_minimal_silhouette_(Unsplash).jpg",
+        "title": "Mercedes minimal silhouette (Unsplash)"
+      }
+    },
+    {
+      "slot": "showroom-rental",
+      "src": "/stories/car-showroom/showroom-rental.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": {
+        "creator": "William Stitt",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Front_of_new_black_Mercedes-Benz_(Unsplash).jpg",
+        "title": "Front of new black Mercedes-Benz (Unsplash)"
+      }
+    },
+    {
+      "slot": "showroom-sell",
+      "src": "/stories/car-showroom/showroom-sell.jpg",
+      "width": 1600,
+      "height": 902,
+      "credit": {
+        "creator": "Julian Friedle",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Porsche_(Unsplash).jpg",
+        "title": "Porsche (Unsplash)"
+      }
+    },
+    {
+      "slot": "showroom-floor",
+      "src": "/stories/car-showroom/showroom-floor.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": {
+        "creator": "JG Photography",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Museum,_Stuttgart,_Germany_(Unsplash).jpg",
+        "title": "Mercedes-Benz Museum, Stuttgart, Germany (Unsplash)"
+      }
+    },
+    {
+      "slot": "showroom-interior",
+      "src": "/stories/car-showroom/showroom-interior.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": {
+        "creator": "Pietro De Grandi",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Car_interior_during_the_daytime_(Unsplash).jpg",
+        "title": "Car interior during the daytime (Unsplash)"
+      }
+    },
+    {
+      "slot": "showroom-drive",
+      "src": "/stories/car-showroom/showroom-drive.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": {
+        "creator": "Lance Anderson",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:White_BMW_by_the_sidewalk_(Unsplash).jpg",
+        "title": "White BMW by the sidewalk (Unsplash)"
+      }
+    }
   ]
 }

@@ -4,6 +4,7 @@ import type { StudioDemoId } from "../demo/constants";
 import { ACADEMY_PROJECT, academyHome, type TemplateProject } from "./academy";
 import { BEDO_PROJECT, BEDO_SITE, bedoHome } from "./bedo-pro";
 import { showroomTemplates } from "./showroom-templates";
+import { showroomPremiumTemplates } from "./showroom-premium";
 import { DEMO_HOME_TEMPLATES, DEMO_ICONS, demoTemplateId, studioDemoOf, studioNoteOf, translating } from "./demo-templates";
 import { newNodeId } from "./elements";
 import { SLIDER_SECTIONS, STORE_SECTIONS } from "./store-sections";
@@ -1422,6 +1423,8 @@ export const TEMPLATES: readonly TemplateInfo[] = [
   },
   // 260 The car showroom: Diwan the gazette, Mizan the telemetry, Layan the salon, each the whole project (lib/studio/showroom-templates.ts).
   ...showroomTemplates(),
+  // 266 The car showroom, premium: Majd the night gallery and Raya the bold day, after the three (lib/studio/showroom-premium.ts).
+  ...showroomPremiumTemplates(),
   typed("courses", "school", { types: ["lms"] }, ["hero", "stats", "products", "review"], { type: "logo_actions", buttons: ["menu", "notifications", "account"] }, { word: "ctaLearn", action: screen("courses") }),
   typed("services", "event_available", { types: ["booking"] }, ["hero", "features", "products", "review"], { type: "logo_center", buttons: ["menu", "notifications"] }, { word: "ctaBook", action: screen("services") }),
   typed("listings", "home_work", { types: ["real_estate"] }, ["search", "hero", "products", "contact"], { type: "logo_actions", buttons: ["menu", "notifications", "account"] }, { word: "ctaListings", action: screen("favorites") }),
