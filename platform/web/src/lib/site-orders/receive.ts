@@ -54,9 +54,14 @@ const record = (value: unknown): Record<string, unknown> => (value && typeof val
 /** One line of text, at most `max` characters; null when empty. */
 function text(value: unknown, max: number): string | null {
   if (typeof value !== "string") return null;
-  const clean = value
-    .replace(/<[^>]*>/g, "")
-    // Nested pieces ("<scr<script>ipt>") leave a tag behind: no angle brackets at all.
+  // Tags out until none is left (nested pieces like "<scr<script>ipt>" make a new one), then no angle brackets at all.
+  let stripped = value;
+  let previous;
+  do {
+    previous = stripped;
+    stripped = stripped.replace(/<[^>]*>/g, "");
+  } while (stripped !== previous);
+  const clean = stripped
     .replace(/[<>]/g, "")
     .replace(/\s+/g, " ")
     .trim();
