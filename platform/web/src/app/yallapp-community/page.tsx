@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CommunityPage, communityPageMetadata } from "@/site/community-page";
 
-export function generateMetadata(): Metadata {
+export async function generateMetadata(): Promise<Metadata> {
   return communityPageMetadata("en");
 }
 

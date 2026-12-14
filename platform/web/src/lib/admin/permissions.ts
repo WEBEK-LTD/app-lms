@@ -63,6 +63,8 @@ export const ADMIN_PERMISSIONS = [
   "contracts.manage",
   /** 255 Custom apps: add and edit them, and choose which clients' apps are built from them. */
   "custom_apps.manage",
+  /** 269 Admin › SEO: run the SEO bot, pause it, undo its changes, its competitors and settings, and connect Search Console. */
+  "seo.manage",
 ] as const;
 export type AdminPermission = (typeof ADMIN_PERMISSIONS)[number];
 
@@ -80,7 +82,7 @@ export const ROLE_LABELS: Record<AdminRole, string> = { owner: "Owner", admin: "
 export const ROLE_DESCRIPTIONS: Record<AdminRole, string> = {
   owner: "Everything, and manages the team.",
   admin: "Everything except the team, including moving and copying clients' apps and Studio Market's payouts to designers.",
-  support: "Sees everything; activates and extends licenses, changes clients' apps, publishes them for clients, works on add-on services, sends their emails, teaches the app-builder bot and reviews Studio Market templates. No prices, plans, payments, settings, releases, demo apps, custom apps or email campaigns.",
+  support: "Sees everything; activates and extends licenses, changes clients' apps, publishes them for clients, works on add-on services, sends their emails, teaches the app-builder bot and reviews Studio Market templates. No prices, plans, payments, settings, releases, demo apps, custom apps, email campaigns or the SEO bot.",
   viewer: "Sees everything, changes nothing.",
 };
 

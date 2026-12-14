@@ -49,12 +49,12 @@ export function studioOgImage(lang: Lang) {
 
 export function featuresOgImage(lang: Lang) {
   const m = messagesFor(lang);
-  return ogImage({ eyebrow: m.meta.featuresTitle, title: m.og.featuresTitle, text: m.og.featuresText, lang });
+  return ogImage({ eyebrow: m.nav.features, title: m.og.featuresTitle, text: m.og.featuresText, lang });
 }
 
 export function faqOgImage(lang: Lang) {
   const m = messagesFor(lang);
-  return ogImage({ eyebrow: m.meta.faqTitle, title: m.og.faqTitle, text: m.og.faqText, lang });
+  return ogImage({ eyebrow: m.nav.faq, title: m.og.faqTitle, text: m.og.faqText, lang });
 }
 
 /** The Studio story pages' share images: the story's title and its one line. */

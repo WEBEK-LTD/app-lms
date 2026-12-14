@@ -9,7 +9,9 @@ import { PricingPage, pricingMetadata } from "@/site/pricing";
  */
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = pricingMetadata("en");
+export async function generateMetadata(): Promise<Metadata> {
+  return pricingMetadata("en");
+}
 
 export default async function Page({ searchParams }: PageProps<"/pricing">) {
   // 133 The billing period the visitor chose (?period=6).

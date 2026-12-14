@@ -6,6 +6,7 @@ import { manageClientAction } from "@/app/actions/admin";
 import { licenseKeyForCopyAction, searchClientsAction, type PaletteClient } from "@/app/actions/admin-search";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
+import { matchShortcuts } from "./page-shortcuts";
 
 /**
  * The admin's search palette: opened from the search field in the admin's
@@ -272,6 +273,27 @@ function PaletteDialog({ onClose, canOpenAsClient, mac }: { onClose: () => void;
         </div>
 
         <div className="flex min-h-[300px] flex-col gap-0.5 overflow-y-auto px-3 py-2.5">
+          {/* 269 Admin pages found by name ("seo", "keywords"…). */}
+          {matchShortcuts(q).length ? (
+            <nav aria-label="Admin pages" className="flex flex-col gap-0.5 border-b border-line-soft pb-2">
+              <span className="px-2.5 py-2 text-[11.5px] font-bold tracking-[0.06em] text-muted uppercase">Pages</span>
+              {matchShortcuts(q).map((page) => (
+                <a
+                  key={page.href}
+                  href={page.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onClose();
+                    router.push(page.href);
+                  }}
+                  className="flex items-center gap-3 rounded-[14px] px-3 py-2 text-[14.5px] font-semibold text-midnight no-underline hover:bg-sand hover:text-midnight"
+                >
+                  <Icon name={page.icon} size={20} className="text-muted" />
+                  {page.label}
+                </a>
+              ))}
+            </nav>
+          ) : null}
           <div aria-live="polite" className="px-2.5 py-2 text-[11.5px] font-bold tracking-[0.06em] text-muted uppercase">
             {loaded ? heading : "Searching…"}
           </div>

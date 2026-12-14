@@ -18,7 +18,7 @@ import { localePath } from "@/i18n/paths";
 import { getBlobStore } from "@/lib/blobs";
 import { getStore } from "@/lib/data";
 import { kindNameFor } from "@/lib/marketing-lang";
-import { breadcrumbLd, NO_INDEX, siteMetadata, siteUrl } from "@/lib/seo";
+import { breadcrumbLd, NO_INDEX, siteUrl } from "@/lib/seo";
 import { automaticDiscounts, coverView, designerChip, filterCards, flashStrip, marketCatalog, readMarketQuery, type MarketQuery, type TemplateCard } from "@/lib/studio-market/catalog";
 import { marketPrice } from "@/lib/studio-market/discounts";
 import { templateKinds } from "@/lib/studio-market/kinds";
@@ -37,6 +37,7 @@ import { sampleEntries } from "@/lib/studio/sample-entries";
 import { templatesText } from "./templates-text";
 import { VisitorOnly } from "./templates-visitor";
 import { marketCatalogFor, marketT } from "./templates-words";
+import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 
 /**
  * 106.13 Studio Market on the website, for visitors who aren't signed in:
@@ -88,9 +89,9 @@ function Chrome({ lang, children }: { lang: Lang; children: ReactNode }) {
 
 // ——— The market ———
 
-export function templatesMetadata(lang: Lang, filtered = false): Metadata {
+export async function templatesMetadata(lang: Lang, filtered = false): Promise<Metadata> {
   const x = templatesText(lang);
-  const base = siteMetadata(lang, { title: x.metaTitle, description: x.metaDescription, path: MARKET_PATH, image: `${MARKET_PATH}/opengraph-image` });
+  const base = await seoPageMetadata(lang, { title: x.metaTitle, description: x.metaDescription, path: MARKET_PATH, image: `${MARKET_PATH}/opengraph-image` });
   // A search or a filter is the market again: its canonical is /templates, and it isn't indexed on its own.
   return filtered ? { ...base, robots: { index: false, follow: true } } : base;
 }
@@ -492,8 +493,16 @@ export async function templateMetadata(lang: Lang, slug: string): Promise<Metada
   const found = await publicTemplate(await getStore(), slug);
   if (!found) return { title: templatesText(lang).eyebrow, robots: NO_INDEX };
   const text = templateText(found.template, lang);
-  const description = (text.short || text.description || templatesText(lang).metaDescription).replace(/\s+/g, " ").slice(0, 300);
-  return siteMetadata(lang, { title: `${text.title} · ${templatesText(lang).eyebrow}`, description, path: templatePath(found.template.slug), image: `${templatePath(found.template.slug)}/opengraph-image` });
+  const own = (text.short || text.description || "").replace(/\s+/g, " ").trim();
+  const kind = templateKinds(found.template).map((k) => kindNameFor(lang, k.name))[0];
+  // 268 Its own words after what it is, by whom: each template's description is its own (looks of one demo shared the same line).
+  const lead = {
+    en: `${text.title} by ${found.designer.name}, ${kind ? `${/^[aeiou]/i.test(kind) ? "an" : "a"} ${kind.toLowerCase()} app template` : "an app template"} for Yallapp Studio.`,
+    ar: `${text.title} من ${found.designer.name}، ${kind ? `قالب تطبيق ${kind}` : "قالب تطبيق"} لـ Yallapp Studio.`,
+    tr: `${found.designer.name} imzalı ${text.title}, Yallapp Studio için ${kind ? `bir ${kind} uygulama şablonu` : "bir uygulama şablonu"}.`,
+  }[lang];
+  const description = own ? `${lead} ${own}` : `${lead} ${templatesText(lang).metaDescription}`;
+  return seoPageMetadata(lang, { title: `${text.title} · ${templatesText(lang).eyebrow}`, description, path: templatePath(found.template.slug), image: `${templatePath(found.template.slug)}/opengraph-image` });
 }
 
 export async function TemplatePublicPage({ lang, slug, demo }: { lang: Lang; slug: string; demo?: string | string[] }) {

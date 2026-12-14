@@ -9,7 +9,7 @@ import { CheckList, Comparison, MarketingPage, MoreLink, Section, SectionTitle }
 import { getSiteContent } from "@/lib/content/get";
 import { ALL_SOLUTIONS, STUDIO_SOLUTIONS } from "@/lib/marketing";
 import { allSolutionsFor, comparisonFor, screenAltFor, solutionFor, solutionsFor } from "@/lib/marketing-lang";
-import { breadcrumbLd, faqLd, siteMetadata, siteUrl } from "@/lib/seo";
+import { breadcrumbLd, faqLd, siteUrl } from "@/lib/seo";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { storyCopyFor } from "@/content/stories";
@@ -17,10 +17,11 @@ import { storyOfSolution } from "@/site/story/links";
 import { STORIES } from "@/site/story/stories";
 import { storyPath } from "@/site/story/types";
 import { StudioLooks, studioDemoOfSlug } from "@/site/studio-looks";
+import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 
-export function solutionsMetadata(lang: Lang): Metadata {
+export async function solutionsMetadata(lang: Lang): Promise<Metadata> {
   const m = messagesFor(lang).meta;
-  return siteMetadata(lang, { title: m.solutionsTitle, description: m.solutionsDescription, path: "/solutions" });
+  return seoPageMetadata(lang, { title: m.solutionsTitle, description: m.solutionsDescription, path: "/solutions" });
 }
 
 export async function SolutionsPage({ lang }: { lang: Lang }) {
@@ -95,7 +96,7 @@ export async function solutionMetadata(lang: Lang, id: string): Promise<Metadata
   const s = solutionFor(lang, id);
   if (!s) return {};
   const text = await getSiteContent(s.contentKey, lang);
-  return siteMetadata(lang, { title: s.appsTitle, description: text.intro!, path: `/solutions/${s.id}`, image: `/solutions/${s.id}/opengraph-image` });
+  return seoPageMetadata(lang, { title: s.appsTitle, description: text.intro!, path: `/solutions/${s.id}`, image: `/solutions/${s.id}/opengraph-image` });
 }
 
 export async function SolutionPage({ lang, id }: { lang: Lang; id: string }) {

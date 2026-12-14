@@ -28,7 +28,7 @@ import { lookScreen } from "./look-shots";
 import { ar as startAr, en as startEn, tr as startTr } from "@/i18n/dashboard/start";
 import type { AppScreen } from "@/lib/marketing";
 import { allSolutionsFor, comparisonFor, featureGroupsFor, integrationGroupsFor, planFor, screenAltFor, solutionFor, solutionsFor, stepsFor } from "@/lib/marketing-lang";
-import { DEFAULT_DESCRIPTION, organizationLd, siteMetadata, siteUrl, softwareLd, websiteLd } from "@/lib/seo";
+import { DEFAULT_DESCRIPTION, organizationLd, siteUrl, softwareLd, websiteLd } from "@/lib/seo";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { LANG_INFO } from "@/i18n/config";
 import { localePath } from "@/i18n/paths";
@@ -36,6 +36,7 @@ import { richText } from "@/i18n/rich";
 import { StoryEffects } from "./story/effects";
 import { HeroStage, RotatingWord, type HeroNotice } from "./home-motion";
 import { BusinessAppSection } from "./business-app";
+import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 
 /**
  * The hero's fan of real screens, from the start side to the end side: where
@@ -66,8 +67,8 @@ function heroNotices(lang: Lang): HeroNotice[] {
   ];
 }
 
-export function homeMetadata(lang: Lang): Metadata {
-  return siteMetadata(lang, { description: lang === "en" ? DEFAULT_DESCRIPTION : messagesFor(lang).meta.defaultDescription, path: "/" });
+export async function homeMetadata(lang: Lang): Promise<Metadata> {
+  return seoPageMetadata(lang, { description: lang === "en" ? DEFAULT_DESCRIPTION : messagesFor(lang).meta.defaultDescription, path: "/" });
 }
 
 /** The landing page (32, 41, 52, 54), in any language (55). */
@@ -233,7 +234,7 @@ export async function HomePage({ lang }: { lang: Lang }) {
                 data-studio-kind={k.id}
                 className="group flex flex-col gap-4 overflow-hidden rounded-2xl border border-line bg-white p-6 text-midnight no-underline transition-[border-color,box-shadow,translate] duration-200 hover:-translate-y-0.5 hover:border-midnight hover:text-midnight hover:shadow-[0_24px_40px_-28px_rgba(14,13,36,0.4)]"
               >
-                <span className="flex items-center gap-2 self-start rounded-full bg-ember px-2.5 py-0.5 text-[11px] font-bold tracking-[0.5px] text-white uppercase">
+                <span className="flex items-center gap-2 self-start rounded-full bg-ember px-2.5 py-0.5 text-[11px] font-bold tracking-[0.5px] text-midnight uppercase">
                   <Icon name="dashboard_customize" size={14} />
                   Studio
                 </span>
@@ -258,7 +259,7 @@ export async function HomePage({ lang }: { lang: Lang }) {
                 data-studio-kind={k.id}
                 className="group flex flex-col gap-4 overflow-hidden rounded-2xl border border-line bg-white p-6 text-midnight no-underline transition-[border-color,box-shadow,translate] duration-200 hover:-translate-y-0.5 hover:border-midnight hover:text-midnight hover:shadow-[0_24px_40px_-28px_rgba(14,13,36,0.4)]"
               >
-                <span className="flex items-center gap-2 self-start rounded-full bg-ember px-2.5 py-0.5 text-[11px] font-bold tracking-[0.5px] text-white uppercase">
+                <span className="flex items-center gap-2 self-start rounded-full bg-ember px-2.5 py-0.5 text-[11px] font-bold tracking-[0.5px] text-midnight uppercase">
                   <Icon name="dashboard_customize" size={14} />
                   Studio
                 </span>

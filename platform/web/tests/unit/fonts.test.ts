@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { GET as searchRoute } from "@/app/api/v1/fonts/route";
 import type { BlobStore } from "@/lib/blobs";
 import { FONTS_COMMIT, FREE_FONT_COUNT, fontFileAt, fontFiles, freeFont, googleFontsSource, isBundledFont, searchFonts } from "@/lib/fonts/catalog";
@@ -156,5 +156,31 @@ describe("GET /api/v1/fonts", () => {
     const body = (await res.json()) as { fonts: { family: string; arabic: boolean; bundled: boolean; preview_url: string }[] };
     expect(body.fonts[0]).toEqual({ family: "Tajawal", category: "sans", arabic: true, bundled: false, preview_url: "/api/v1/fonts/ofl/tajawal/Tajawal-Regular.ttf" });
     expect(searchRoute(new Request("https://yallapp.example/api/v1/fonts?category=comic")).status).toBe(400);
+  });
+});
+
+describe("268.1 a file store that hangs", () => {
+  const cairo = freeFont("Cairo")!;
+  const file = "Cairo[slnt,wght].ttf";
+
+  it("doesn't hold the font: it's fetched and served without the store", async () => {
+    const never = new Promise<never>(() => {});
+    const hung = { get: () => never, put: () => never, delete: () => never } as unknown as BlobStore;
+    const fetcher = (async () => new Response(new Uint8Array(TTF), { status: 200 })) as typeof fetch;
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const started = Date.now();
+    expect(await freeFontFile(cairo.dir, file, { blobs: hung, fetcher, storeTimeoutMs: 20 })).toEqual({ data: TTF, contentType: "font/ttf" });
+    expect(Date.now() - started).toBeLessThan(1000);
+    expect(warn.mock.calls.map((c) => String(c[0]))).toEqual([expect.stringContaining("read took over"), expect.stringContaining("write took over")]);
+    warn.mockRestore();
+  });
+
+  it("a store that fails is skipped the same way", async () => {
+    const broken = { get: async () => { throw new Error("store down"); }, put: async () => { throw new Error("store down"); }, delete: async () => {} } as unknown as BlobStore;
+    const fetcher = (async () => new Response(new Uint8Array(TTF), { status: 200 })) as typeof fetch;
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    expect(await freeFontFile(cairo.dir, file, { blobs: broken, fetcher })).toEqual({ data: TTF, contentType: "font/ttf" });
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("store down"));
+    warn.mockRestore();
   });
 });

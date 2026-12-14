@@ -102,7 +102,7 @@ export const STORIES_EN: StoryCopy = {
   stories: {
     school: {
       navName: "School app",
-      metaTitle: "A school app with apps for students, parents, teachers and staff",
+      metaTitle: "School app for students, parents and teachers",
       metaDescription: "A day at Nakhla School: the bus on the parent's map, homework handed in, attendance in seconds, salaries and payslips. A Yallapp Studio bundle.",
       summary: "The school's app for students and parents, its staff app, and Studio for the office.",
       eyebrow: "Yallapp Studio · The school bundle",
@@ -300,7 +300,7 @@ export const STORIES_EN: StoryCopy = {
     },
     rides: {
       navName: "Ride-hailing app",
-      metaTitle: "A ride-hailing and taxi app, with its drivers' app",
+      metaTitle: "Ride-hailing and taxi app with a drivers' app",
       metaDescription: "A night ride across Cairo: the map with the taxis around, fares before you ask, the driver coming second by second, and home safe. A Yallapp Studio bundle.",
       summary: "The riders' app, the drivers' app under your name, and Studio for your team.",
       eyebrow: "Yallapp Studio · The ride-hailing bundle",
@@ -456,7 +456,7 @@ export const STORIES_EN: StoryCopy = {
     },
     delivery: {
       navName: "Delivery app",
-      metaTitle: "A delivery and courier app, with a courier app under your name",
+      metaTitle: "Delivery app with your own courier app",
       metaDescription: "From a small shop's shelf to the customer's door: send a parcel, see the price, follow the courier live, cash or card. A Yallapp Studio bundle.",
       summary: "The customers' app, a courier app under your name, and Studio for dispatch.",
       eyebrow: "Yallapp Studio · The delivery bundle",
@@ -588,7 +588,7 @@ export const STORIES_EN: StoryCopy = {
     },
     "multi-vendor": {
       navName: "Multi-vendor app",
-      metaTitle: "A multi-vendor app for restaurants and supermarkets, like the big ones",
+      metaTitle: "Multi-vendor app for restaurants and markets",
       metaDescription: "Friday lunch in Cairo: a busy kitchen running late, a supermarket weighing apples, a courier on the map and a family at the table. A Yallapp Studio bundle.",
       summary: "The customers' app, the places' app and web panel, the couriers' app, and Studio for you.",
       eyebrow: "Yallapp Studio · The multi-vendor bundle",
@@ -740,7 +740,7 @@ export const STORIES_EN: StoryCopy = {
     },
     academy: {
       navName: "Academy app",
-      metaTitle: "An online academy app with live classes, designed in Yallapp Studio",
+      metaTitle: "Online academy app with live classes",
       metaDescription: "A day with Ufuq Academy: calligraphy at breakfast, two courses in one checkout, a live class at 19:30 and a 12-day streak. The premium academy template in Studio.",
       summary: "The academy's own app for its students, its courses in Yallapp or on WordPress, and every screen designed in Studio.",
       eyebrow: "Yallapp Studio · The premium academy",
@@ -927,7 +927,7 @@ export const STORIES_EN: StoryCopy = {
     },
     flowers: {
       navName: "Flower shop app",
-      metaTitle: "A flower shop app with delivery slots and a gift checkout, designed in Yallapp Studio",
+      metaTitle: "Flower shop app with delivery slots and gifts",
       metaDescription: "A day with Leqaa: a birthday remembered at 20:40, tomorrow's slot, the card's words and flowers at her door by two. The flower shop template in Studio.",
       summary: "Same-day and next-day delivery in time slots, a gift checkout, card messages by occasion and flash sales, on your products or your shop's platform.",
       eyebrow: "Yallapp Studio · The flower shop",
@@ -1149,7 +1149,7 @@ export const STORIES_EN: StoryCopy = {
     // 208 Lujain, the clothes shop: a wedding dress bought on a Monday evening, in its look A (LUJAIN); look B (NOUN) in its section.
     clothes: {
       navName: "Clothes shop app",
-      metaTitle: "A clothes shop app with sizes, a category menu and complete the look, designed in Yallapp Studio",
+      metaTitle: "Clothes shop app with sizes and complete the look",
       metaDescription: "A day with Lujain: a wedding on Thursday, the category menu, a dress in her size and colour, the size guide and the heels that complete the look.",
       summary: "Sizes and colours with the stock of each, a category menu of every row, a size chart, complete the look and exchanges, in four premium templates.",
       eyebrow: "Yallapp Studio · The clothes shop",
@@ -1397,7 +1397,7 @@ export const STORIES_EN: StoryCopy = {
     // 209 Velours, the cosmetics shop: the right foundation before a party, in its look A (VELOURS); look B (NAQA LAB) in its section.
     beauty: {
       navName: "Cosmetics shop app",
-      metaTitle: "A cosmetics shop app with shades, a skin quiz, routines and ingredients, designed in Yallapp Studio",
+      metaTitle: "Cosmetics shop app with shades and a skin quiz",
       metaDescription: "A day with Velours: a foundation that ran out, the shade finder, the skin quiz, a ready-made routine, and every product's ingredients and expiry.",
       summary: "Shades as swatches with the stock of each, a skin quiz, filters by skin type and brand, ingredients and how to use, genuine products with their expiry and ready-made routines, in four premium templates.",
       eyebrow: "Yallapp Studio · The cosmetics shop",
@@ -1566,7 +1566,7 @@ export const STORIES_EN: StoryCopy = {
     // 209 Toota, the kids' clothes shop: a newborn gift and a raincoat on a rainy Wednesday, in its look A (TOOTA); look B (MINIMO) in its section.
     kids: {
       navName: "Kids' clothes shop app",
-      metaTitle: "A kids' clothes shop app with sizes by age, newborn gifts and ready sets, designed in Yallapp Studio",
+      metaTitle: "Kids' clothes shop app with sizes by age",
       metaDescription: "A day with Toota: a new nephew, a gift box wrapped with a card, the size finder by age and a raincoat for a four-year-old.",
       summary: "Sizes by age from birth to 12, a size finder and chart, boys', girls' and baby categories, newborn gifts with wrapping and a card, and ready-made sets, in four premium templates.",
       eyebrow: "Yallapp Studio · The kids' clothes shop",
@@ -1815,7 +1815,7 @@ export const STORIES_EN: StoryCopy = {
     // 209 Toot, the toy shop: a fourth birthday on Saturday, in its look A (Toot); look B (Mukaab) in its section.
     toys: {
       navName: "Toy shop app",
-      metaTitle: "A toy shop app with shopping by age, safety and materials and birthday gifts with a card, designed in Yallapp Studio",
+      metaTitle: "Toy shop app: shop by age and birthday gifts",
       metaDescription: "A day with Toot: a fourth birthday on Saturday, the toys for 3 to 5 years, a bear's safety and materials, the gift finder, the wrapping and the card in her words.",
       summary: "Shopping by age and by type of toy, each toy's age, safety and materials, a gift finder, gift wrapping and a birthday card, gifts under a price, in four premium templates.",
       eyebrow: "Yallapp Studio · The toy shop",
@@ -2054,7 +2054,7 @@ export const STORIES_EN: StoryCopy = {
     // 210 Ghurza, the crochet shop: a blanket ordered in her mother's colours, the days it takes, the maker, yarn and a workshop, in its look A (GHURZA) by day and by night; look B (HABKA) in its section.
     crochet: {
       navName: "Crochet shop app",
-      metaTitle: "A crochet and handmade shop app with custom orders, days to make, yarn and workshops, designed in Yallapp Studio",
+      metaTitle: "Handmade and crochet shop app with custom orders",
       metaDescription: "A day with Ghurza: a blanket ordered in her mother's colours, the days it takes to make, the maker behind it, a starter kit and a seat at Saturday's workshop.",
       summary: "Custom orders with their own request page, the days each piece takes to make, the maker's story, yarn and tools, workshops and gift wrapping by hand, in four premium templates.",
       eyebrow: "Yallapp Studio · The crochet shop",
@@ -2208,7 +2208,7 @@ export const STORIES_EN: StoryCopy = {
     // 210 Sakan, the home decor shop.
     decor: {
       navName: "Home decor shop app",
-      metaTitle: "A home decor shop app with shop the look, rooms, styles and gifts with a card, designed in Yallapp Studio",
+      metaTitle: "Home decor shop app: shop the look by room",
       metaDescription: "A day with Sakan: a new flat, a styled dining corner bought piece by piece, a vase sent as a gift with a card, and the lanterns for Ramadan.",
       summary: "Shop the look on a styled room, shop by room and by style, sizes in cm, gifts wrapped with a card and the seasons' banners, in four premium templates.",
       eyebrow: "Yallapp Studio · The home decor shop",
@@ -2426,7 +2426,7 @@ export const STORIES_EN: StoryCopy = {
     },
     furniture: {
       navName: "Furniture shop app",
-      metaTitle: "A furniture shop app with rooms, sizes in cm, delivery and assembly on your day, designed in Yallapp Studio",
+      metaTitle: "Furniture shop app with delivery and assembly",
       metaDescription: "A week with Rukn: a first living room, a sofa in the right fabric, 220 cm on a 240 cm wall, delivery and assembly on Saturday, and a unit made to measure.",
       summary: "Rooms and their pieces, fabrics and colours with the stock of each, sizes in cm, delivery and assembly on the customer's day, made-to-measure requests, in four premium templates.",
       eyebrow: "Yallapp Studio · The furniture shop",
@@ -2580,7 +2580,7 @@ export const STORIES_EN: StoryCopy = {
     // 211 Madar, the electronics shop: a laptop for a new job and an old phone traded in, in its look A (MADAR); look B (NABD) in its section.
     electronics: {
       navName: "Electronics shop app",
-      metaTitle: "An electronics shop app with specs, compare, warranty and trade-in, designed in Yallapp Studio",
+      metaTitle: "Electronics shop app with specs and trade-in",
       metaDescription: "A week with Madar: a new job, a laptop chosen by its specs, two phones compared side by side, a year more of warranty and an old phone traded in.",
       summary: "Every product's specifications as a table, two or three compared side by side, colours and storages each with its price, the warranty and more cover, trade-in and installments coming soon, in four premium templates.",
       eyebrow: "Yallapp Studio · The electronics shop",
@@ -2735,7 +2735,7 @@ export const STORIES_EN: StoryCopy = {
     // 211 Nova, the mobiles shop: an old phone traded in for a new one, in its look A (NOVA); look B (emerald) in its section.
     mobiles: {
       navName: "Phone shop app",
-      metaTitle: "A phone shop app with trade-in, certified used, specs and compare, designed in Yallapp Studio",
+      metaTitle: "Phone shop app with trade-in and certified used",
       metaDescription: "A day with Nova: an old phone valued in a minute, a new one in its storage, colour and warranty, two phones compared, and the trade-in landing with the shop.",
       summary: "Storage and colour with a price for each, a local or an international warranty, specs in a table, two phones compared, certified used with grades and trade-in, in four premium templates.",
       eyebrow: "Yallapp Studio · The phone shop",
@@ -2893,7 +2893,7 @@ export const STORIES_EN: StoryCopy = {
     // 211 Nawah, computers and gaming: a gaming PC built part by part in Jeddah, in its look A (NAWAH); look B (SILICA) in its section.
     computers: {
       navName: "Computers shop app",
-      metaTitle: "A computers and gaming shop app with Build your PC, filters by spec and compare, designed in Yallapp Studio",
+      metaTitle: "Computer and gaming shop app with Build your PC",
       metaDescription: "A week with Nawah: a gaming PC built part by part, every part checked, a laptop found by its specs, and two laptops compared side by side.",
       summary: "Build your PC with its compatibility checks, filters by processor, memory, storage and graphics, specifications as a table, compare and configure, in four premium templates.",
       eyebrow: "Yallapp Studio · The computers shop",
@@ -3041,7 +3041,7 @@ export const STORIES_EN: StoryCopy = {
     // 266 The car showroom: a day with Majd Motors' app, Majd by night and Raya by day.
     "car-showroom": {
       navName: "Car showroom app",
-      metaTitle: "A car showroom app: cars for sale, rentals paid in the app and test drives",
+      metaTitle: "Car showroom app: sales, rentals and test drives",
       metaDescription: "A day at a car showroom: a buyer at midnight, a test drive booked, a rental paid in the app with its deposit, a car offered with photos. A Yallapp Studio bundle.",
       summary: "The showroom's own app to buy, rent and sell cars, and Studio for the team.",
       eyebrow: "Yallapp Studio · The car showroom bundle",

@@ -222,6 +222,15 @@ export const AUDIT_ACTIONS = {
   "firebase.project_edit": "Yallapp Firebase project changed",
   "firebase.project_create": "Yallapp Firebase project created by the platform",
   "firebase.check": "Yallapp's Firebase checked",
+  // 269 Admin › SEO: the bot's changes to the website's titles and descriptions, and the team's
+  "seo.bot_change": "SEO bot changed a page's text",
+  "seo.undo": "SEO change undone",
+  "seo.run": "SEO bot run started",
+  "seo.pause": "SEO bot paused or resumed",
+  "seo.settings": "SEO settings changed",
+  "seo.competitors": "SEO competitors changed",
+  "seo.gsc_connect": "Search Console connected",
+  "seo.gsc_disconnect": "Search Console disconnected",
 } as const;
 
 export type AuditAction = keyof typeof AUDIT_ACTIONS;
@@ -273,6 +282,9 @@ export const AUDIT_TARGETS = {
   // 252
   contract: "Contract",
   contract_template: "Contract template",
+  // 269
+  seo_page: "Website page (SEO)",
+  seo: "SEO bot",
 } as const;
 
 export type AuditTargetType = keyof typeof AUDIT_TARGETS;

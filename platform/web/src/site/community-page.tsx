@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
 import { MarketingPage, Section, SectionTitle } from "@/components/marketing";
-import { siteMetadata } from "@/lib/seo";
 import type { Lang } from "@/i18n";
+import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 
 /** Where the Community lives (src/proxy.ts maps it to /community/…). */
 const COMMUNITY_URL = "https://community.yallapp.com.tr";
@@ -127,9 +127,16 @@ const WORDS: Record<Lang, Words> = {
   },
 };
 
-export function communityPageMetadata(lang: Lang): Metadata {
+/** 268 The page's title in search results: what it is, not only its name. */
+const COMMUNITY_SEO_TITLE: Record<Lang, string> = {
+  en: "Yallapp Community: questions, tutorials and jobs",
+  ar: "مجتمع Yallapp: أسئلة ودروس ووظائف",
+  tr: "Yallapp Community: sorular, rehberler ve işler",
+};
+
+export async function communityPageMetadata(lang: Lang): Promise<Metadata> {
   const w = WORDS[lang];
-  return siteMetadata(lang, { title: w.title, description: w.description, path: "/yallapp-community" });
+  return seoPageMetadata(lang, { title: COMMUNITY_SEO_TITLE[lang], description: w.description, path: "/yallapp-community" });
 }
 
 /** Yallapp Community on the marketing site: what it is and the way in, beside its home page; what's in it; its own pages. */

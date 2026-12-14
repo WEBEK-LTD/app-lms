@@ -98,7 +98,7 @@ export const STORIES_TR: StoryCopy = {
   stories: {
     school: {
       navName: "Okul uygulaması",
-      metaTitle: "Öğrenciler, veliler, öğretmenler ve personel için uygulamalarıyla bir okul uygulaması",
+      metaTitle: "Öğrenci, veli ve öğretmenler için okul uygulaması",
       metaDescription: "Nakhla Okulu'nda bir gün: velinin haritasındaki servis, teslim edilen ödev, saniyeler içinde yoklama, maaşlar ve bordrolar. Bir Yallapp Studio paketi.",
       summary: "Öğrenci ve veliler için okulun uygulaması, personel uygulaması ve ofis için Studio.",
       eyebrow: "Yallapp Studio · Okul paketi",
@@ -296,7 +296,7 @@ export const STORIES_TR: StoryCopy = {
     },
     rides: {
       navName: "Yolcu taşıma uygulaması",
-      metaTitle: "Sürücü uygulamasıyla bir yolcu taşıma ve taksi uygulaması",
+      metaTitle: "Sürücü uygulamalı yolcu taşıma ve taksi uygulaması",
       metaDescription: "Kahire'de bir gece yolculuğu: etraftaki taksilerle harita, istemeden önce ücret, saniye saniye yaklaşan sürücü ve güvenle eve varış. Bir Yallapp Studio paketi.",
       summary: "Yolcu uygulaması, adınızla sürücü uygulaması ve ekibiniz için Studio.",
       eyebrow: "Yallapp Studio · Yolcu taşıma paketi",
@@ -452,7 +452,7 @@ export const STORIES_TR: StoryCopy = {
     },
     delivery: {
       navName: "Teslimat uygulaması",
-      metaTitle: "Adınızla kurye uygulamasıyla bir teslimat ve kurye uygulaması",
+      metaTitle: "Kendi kurye uygulamanızla teslimat uygulaması",
       metaDescription: "Küçük bir dükkânın rafından müşterinin kapısına: paket gönderin, fiyatı görün, kuryeyi canlı izleyin, nakit ya da kart. Bir Yallapp Studio paketi.",
       summary: "Müşteri uygulaması, adınızla kurye uygulaması ve sevk için Studio.",
       eyebrow: "Yallapp Studio · Teslimat paketi",
@@ -584,7 +584,7 @@ export const STORIES_TR: StoryCopy = {
     },
     "multi-vendor": {
       navName: "Çok satıcılı uygulama",
-      metaTitle: "Restoranlar ve marketler için, büyükler gibi bir çok satıcılı uygulama",
+      metaTitle: "Restoran ve marketler için çok satıcılı uygulama",
       metaDescription: "Kahire'de cuma öğle yemeği: gecikmeli çalışan yoğun bir mutfak, elma tartan bir market, haritada bir kurye ve sofrada bir aile. Bir Yallapp Studio paketi.",
       summary: "Müşteri uygulaması, işletmelerin uygulaması ve web paneli, kurye uygulaması ve sizin için Studio.",
       eyebrow: "Yallapp Studio · Çok satıcılı paket",
@@ -736,7 +736,7 @@ export const STORIES_TR: StoryCopy = {
     },
     academy: {
       navName: "Akademi uygulaması",
-      metaTitle: "Canlı dersleriyle bir çevrim içi akademi uygulaması, Yallapp Studio'da tasarlandı",
+      metaTitle: "Canlı dersli çevrim içi akademi uygulaması",
       metaDescription: "Ufuk Akademi ile bir gün: kahvaltıda hat sanatı, tek ödemede iki kurs, 19:30'da canlı ders ve 12 günlük seri. Yallapp Studio'daki premium akademi şablonu.",
       summary: "Öğrencileri için akademinin kendi uygulaması, kursları Yallapp'te veya WordPress'te, her ekranı Studio'da tasarlanmış.",
       eyebrow: "Yallapp Studio · Premium akademi",
@@ -923,7 +923,7 @@ export const STORIES_TR: StoryCopy = {
     },
     flowers: {
       navName: "Çiçekçi uygulaması",
-      metaTitle: "Teslimat saatleri ve hediye ödemesiyle bir çiçekçi uygulaması, Yallapp Studio'da tasarlandı",
+      metaTitle: "Teslimat saatli ve hediyeli çiçekçi uygulaması",
       metaDescription: "Leqaa ile bir gün: 20:40'ta hatırlanan bir doğum günü, yarının saat aralığı, kartın sözleri ve saat ikiden önce kapıda çiçekler. Studio'daki çiçekçi şablonu.",
       summary: "Saat aralıklarıyla aynı gün ve ertesi gün teslimat, hediye ödemesi, vesileye göre kart mesajları ve flaş indirimler; kendi ürünlerinizle ya da mağazanızın platformuyla.",
       eyebrow: "Yallapp Studio · Çiçekçi",
@@ -1145,7 +1145,7 @@ export const STORIES_TR: StoryCopy = {
     // 208 Lujain, the clothes shop: a wedding dress bought on a Monday evening, in its look A (LUJAIN); look B (NOUN) in its section.
     clothes: {
       navName: "Giyim mağazası uygulaması",
-      metaTitle: "Bedenler, kategori menüsü ve görünümü tamamla ile bir giyim mağazası uygulaması, Yallapp Studio'da tasarlandı",
+      metaTitle: "Bedenli ve görünümü tamamlayan giyim uygulaması",
       metaDescription: "Lujain ile bir gün: perşembe bir düğün, kategori menüsü, bedenine ve rengine göre bir elbise, beden rehberi ve görünümü tamamlayan topuklular.",
       summary: "Her birinin stoğuyla bedenler ve renkler, sıra sıra kategori menüsü, beden tablosu, görünümü tamamla ve değişim, dört premium şablonda.",
       eyebrow: "Yallapp Studio · Giyim mağazası",
@@ -1393,7 +1393,7 @@ export const STORIES_TR: StoryCopy = {
     // 209 Velours, kozmetik mağazası: bir partiden önce doğru fondöten, birinci görünümüyle (VELOURS); ikinci görünüm (NAQA LAB) kendi bölümünde.
     beauty: {
       navName: "Kozmetik mağazası uygulaması",
-      metaTitle: "Tonlar, cilt testi, rutinler ve içeriklerle bir kozmetik mağazası uygulaması, Yallapp Studio'da tasarlandı",
+      metaTitle: "Tonlu ve cilt testli kozmetik mağazası uygulaması",
       metaDescription: "Velours ile bir gün: biten bir fondöten, ton bulucu, cilt testi, hazır bir rutin ve her ürünün içeriği ile son kullanma tarihi.",
       summary: "Her birinin stoğuyla renk renk tonlar, cilt testi, cilt tipine ve markaya göre filtre, içerik ve kullanım, son kullanma tarihiyle orijinal ürünler ve hazır rutinler, dört premium şablonda.",
       eyebrow: "Yallapp Studio · Kozmetik mağazası",
@@ -1562,7 +1562,7 @@ export const STORIES_TR: StoryCopy = {
     // 209 Toota, the kids' clothes shop.
     kids: {
       navName: "Çocuk giyim mağazası uygulaması",
-      metaTitle: "Yaşa göre bedenler, yenidoğan hediyeleri ve hazır takımlarla bir çocuk giyim mağazası uygulaması, Yallapp Studio'da tasarlandı",
+      metaTitle: "Yaşa göre bedenli çocuk giyim uygulaması",
       metaDescription: "Toota ile bir gün: yeni doğan bir yeğen, kartıyla paketlenmiş bir hediye kutusu, yaşa göre beden bulucu ve dört yaşındaki için bir yağmurluk.",
       summary: "Doğumdan 12 yaşına yaşa göre bedenler, beden bulucu ve tablosu, kız, erkek ve bebek kategorileri, paket ve kartıyla yenidoğan hediyeleri ve hazır takımlar, dört premium şablonda.",
       eyebrow: "Yallapp Studio · Çocuk giyim mağazası",
@@ -1810,7 +1810,7 @@ export const STORIES_TR: StoryCopy = {
     // 209 Toys
     toys: {
       navName: "Oyuncak mağazası uygulaması",
-      metaTitle: "Yaşa göre alışveriş, güvenlik ve malzemeler ve kartlı doğum günü hediyeleriyle bir oyuncak mağazası uygulaması, Yallapp Studio'da tasarlandı",
+      metaTitle: "Yaşa göre alışverişli oyuncak mağazası uygulaması",
       metaDescription: "Toot ile bir gün: cumartesi dördüncü yaş günü, 3–5 yaş oyuncakları, bir ayıcığın güvenliği ve malzemeleri, hediye bulucu, paket ve onun sözleriyle bir kart.",
       summary: "Yaşa ve oyuncak türüne göre alışveriş, her oyuncağın yaşı, güvenliği ve malzemeleri, hediye bulucu, hediye paketi ve doğum günü kartı, fiyata göre hediyeler; dört premium şablonla.",
       eyebrow: "Yallapp Studio · Oyuncak mağazası",
@@ -2049,7 +2049,7 @@ export const STORIES_TR: StoryCopy = {
     // 210 Ghurza, the crochet shop.
     crochet: {
       navName: "Tığ işi mağazası uygulaması",
-      metaTitle: "Özel siparişler, yapım günleri, ipler ve atölyelerle bir tığ işi ve el yapımı mağaza uygulaması, Yallapp Studio'da tasarlandı",
+      metaTitle: "Özel siparişli el yapımı ve tığ işi uygulaması",
       metaDescription: "Ghurza ile bir gün: annesinin renklerinde sipariş edilen bir battaniye, kaç günde yapıldığı, onu ören usta, bir başlangıç seti ve cumartesi atölyesinde bir yer.",
       summary: "Kendi talep sayfasıyla özel siparişler, her parçanın kaç günde yapıldığı, ustanın hikâyesi, ipler ve aletler, atölyeler ve elle hediye paketi, dört premium şablonda.",
       eyebrow: "Yallapp Studio · Tığ işi mağazası",
@@ -2203,7 +2203,7 @@ export const STORIES_TR: StoryCopy = {
     // 210 Sakan, the home decor shop.
     decor: {
       navName: "Ev dekorasyonu mağazası uygulaması",
-      metaTitle: "Görünümü satın al, odalar, tarzlar ve kartlı hediyelerle bir ev dekorasyonu mağazası uygulaması, Yallapp Studio'da tasarlandı",
+      metaTitle: "Ev dekorasyonu uygulaması: odaya göre görünüm",
       metaDescription: "Sakan ile bir gün: yeni bir daire, parça parça alınan bir yemek köşesi, kartıyla hediye gönderilen bir vazo ve Ramazan fenerleri.",
       summary: "Düzenlenmiş bir odada görünümü satın al, odaya ve tarza göre alışveriş, santimetre ölçüler, kartlı hediye paketi ve mevsim afişleri, dört premium şablonda.",
       eyebrow: "Yallapp Studio · Ev dekorasyonu mağazası",
@@ -2421,7 +2421,7 @@ export const STORIES_TR: StoryCopy = {
     },
     furniture: {
       navName: "Mobilya mağazası uygulaması",
-      metaTitle: "Odalar, cm ölçüler, istediğiniz gün teslimat ve kurulumla bir mobilya mağazası uygulaması, Yallapp Studio'da tasarlandı",
+      metaTitle: "Teslimat ve kurulumlu mobilya mağazası uygulaması",
       metaDescription: "Rukn ile bir hafta: ilk oturma odası, doğru kumaşta bir kanepe, 240 cm'lik duvara 220 cm, cumartesi teslimat ve kurulum, ölçüye özel bir ünite.",
       summary: "Odalar ve parçaları, her birinin stokuyla kumaşlar ve renkler, cm ölçüler, müşterinin gününde teslimat ve kurulum, ölçüye özel talepler; dört premium şablonda.",
       eyebrow: "Yallapp Studio · Mobilya mağazası",
@@ -2575,7 +2575,7 @@ export const STORIES_TR: StoryCopy = {
     // 211 Madar, the electronics shop: a laptop for a new job and an old phone traded in, in its look A (MADAR); look B (NABD) in its section.
     electronics: {
       navName: "Elektronik mağazası uygulaması",
-      metaTitle: "Özellikler, karşılaştırma, garanti ve takas ile bir elektronik mağazası uygulaması, Yallapp Studio'da tasarlandı",
+      metaTitle: "Özellikli, takaslı elektronik mağazası uygulaması",
       metaDescription: "Madar ile bir hafta: yeni bir iş, özelliklerine göre seçilen bir dizüstü, yan yana karşılaştırılan iki telefon, bir yıl daha garanti ve takasa verilen eski bir telefon.",
       summary: "Her ürünün özellikleri tablo hâlinde, iki ya da üç ürün yan yana, her birinin kendi fiyatıyla renkler ve depolamalar, garanti ve ek koruma, takas ve taksit yakında, dört premium şablonda.",
       eyebrow: "Yallapp Studio · Elektronik mağazası",
@@ -2729,7 +2729,7 @@ export const STORIES_TR: StoryCopy = {
     },
     mobiles: {
       navName: "Telefon mağazası uygulaması",
-      metaTitle: "Takas, garantili ikinci el, özellikler ve karşılaştırmalı bir telefon mağazası uygulaması, Yallapp Studio'da tasarlandı",
+      metaTitle: "Takaslı ve garantili ikinci el telefon uygulaması",
       metaDescription: "Nova ile bir gün: bir dakikada eski telefonun değeri, depolaması, rengi ve garantisiyle yeni bir telefon, iki telefonun karşılaştırması ve mağazaya ulaşan takas.",
       summary: "Her birinin fiyatıyla depolama ve renk, yerel ya da uluslararası garanti, tabloda özellikler, iki telefonun karşılaştırması, sınıflarıyla garantili ikinci el ve takas, dört premium şablonda.",
       eyebrow: "Yallapp Studio · Telefon mağazası",
@@ -2887,7 +2887,7 @@ export const STORIES_TR: StoryCopy = {
     // 211 Nawah, bilgisayar ve oyun.
     computers: {
       navName: "Bilgisayar mağazası uygulaması",
-      metaTitle: "PC toplama, özelliğe göre filtre ve karşılaştırmalı bir bilgisayar ve oyun mağazası uygulaması, Yallapp Studio'da tasarlandı",
+      metaTitle: "Bilgisayar ve oyun mağazası uygulaması: PC topla",
       metaDescription: "Nawah'la bir hafta: parça parça, her parçası kontrol edilerek toplanan bir oyun bilgisayarı, özelliğiyle bulunan bir dizüstü ve yan yana bir karşılaştırma.",
       summary: "Uyum kontrolüyle PC toplama, işlemci, bellek, depolama ve ekran kartına göre filtreler, tablo halinde özellikler, karşılaştırma ve yapılandırma, dört premium şablonda.",
       eyebrow: "Yallapp Studio · Bilgisayar mağazası",
@@ -3035,7 +3035,7 @@ export const STORIES_TR: StoryCopy = {
     // 266 Otomobil galerisi: Majd Motors'un uygulamasıyla bir gün, gece Majd, gündüz Raya.
     "car-showroom": {
       navName: "Otomobil galerisi uygulaması",
-      metaTitle: "Bir otomobil galerisi uygulaması: satılık araçlar, uygulamada ödenen kiralama ve test sürüşleri",
+      metaTitle: "Otomobil galerisi: satış, kiralama ve test sürüşü",
       metaDescription: "Bir galeride bir gün: gece yarısı bir alıcı, ayrılan bir test sürüşü, kaporasıyla uygulamada ödenen kiralama, fotoğraflarıyla önerilen araç. Bir Yallapp Studio paketi.",
       summary: "Araç almak, kiralamak ve satmak için galerinin kendi uygulaması ve ekip için Studio.",
       eyebrow: "Yallapp Studio · Otomobil galerisi paketi",

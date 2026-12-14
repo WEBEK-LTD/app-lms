@@ -259,6 +259,8 @@ import type { OwnerDevice, OwnerDevicePatch } from "./types";
 import type { CourierAccount, CourierChallenge, CourierDevice, CourierDevicePatch } from "./types";
 // 114 Email campaigns
 import type { BotPhrase, BotUnmatched, BotUnmatchedStatus } from "../bot/types";
+import type { SeoChange, SeoField, SeoOverride, SeoRun, SeoRunListItem } from "../seo-bot/types";
+import type { Lang } from "../../i18n/config";
 import type { DemoVisit, LiveActivityEntry } from "../live-activity/types";
 import type { SiteReview } from "../reviews/types";
 import type { MatchedStep } from "../bot/intents";
@@ -10429,6 +10431,100 @@ export class MemoryStore implements DataStore {
       const row = this.stockAlerts.get(id);
       if (row && row.appId === appId) this.stockAlerts.set(id, { ...row, notifiedAt: new Date(now) });
     }
+  }
+
+  // 269 Admin › SEO
+  private seoOverrides = new Map<string, SeoOverride>();
+  private seoChanges = new Map<number, SeoChange>();
+  private seoChangeId = 0;
+  private seoRuns = new Map<string, SeoRun>();
+
+  async listSeoOverrides(): Promise<SeoOverride[]> {
+    return [...this.seoOverrides.values()].sort((a, b) => a.path.localeCompare(b.path) || a.lang.localeCompare(b.lang)).map(clone);
+  }
+
+  async getSeoOverride(path: string, lang: Lang): Promise<SeoOverride | null> {
+    const row = this.seoOverrides.get(`${lang}:${path}`);
+    return row ? clone(row) : null;
+  }
+
+  async saveSeoOverride(override: SeoOverride): Promise<void> {
+    this.seoOverrides.set(`${override.lang}:${override.path}`, clone(override));
+  }
+
+  async deleteSeoOverride(path: string, lang: Lang): Promise<boolean> {
+    return this.seoOverrides.delete(`${lang}:${path}`);
+  }
+
+  async addSeoChange(change: Omit<SeoChange, "id">): Promise<SeoChange> {
+    const row: SeoChange = { ...clone(change), id: ++this.seoChangeId };
+    this.seoChanges.set(row.id, row);
+    return clone(row);
+  }
+
+  async getSeoChange(id: number): Promise<SeoChange | null> {
+    const row = this.seoChanges.get(id);
+    return row ? clone(row) : null;
+  }
+
+  async listSeoChanges(filter: { path?: string; lang?: Lang; field?: SeoField; runId?: string; offset: number; limit: number }): Promise<{ items: SeoChange[]; total: number }> {
+    const all = [...this.seoChanges.values()]
+      .filter((c) => (filter.path === undefined || c.path === filter.path) && (filter.lang === undefined || c.lang === filter.lang) && (filter.field === undefined || c.field === filter.field) && (filter.runId === undefined || c.runId === filter.runId))
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime() || b.id - a.id);
+    return { items: all.slice(filter.offset, filter.offset + filter.limit).map(clone), total: all.length };
+  }
+
+  async markSeoChangeUndone(id: number, by: string, at: Date): Promise<boolean> {
+    const row = this.seoChanges.get(id);
+    if (!row || row.undoneAt) return false;
+    this.seoChanges.set(id, { ...row, undoneAt: new Date(at), undoneBy: by });
+    return true;
+  }
+
+  async saveSeoRun(run: SeoRun): Promise<void> {
+    this.seoRuns.set(run.id, clone(run));
+  }
+
+  async getSeoRun(id: string): Promise<SeoRun | null> {
+    const row = this.seoRuns.get(id);
+    return row ? clone(row) : null;
+  }
+
+  async listSeoRuns(limit: number): Promise<SeoRunListItem[]> {
+    return [...this.seoRuns.values()]
+      .sort((a, b) => b.startedAt.getTime() - a.startedAt.getTime() || b.id.localeCompare(a.id))
+      .slice(0, limit)
+      .map(({ facts: _f, audit: _a, keywords: _k, progress: _p, ...rest }) => {
+        void _f;
+        void _a;
+        void _k;
+        void _p;
+        return clone(rest);
+      });
+  }
+
+  async latestSeoRunWith(part: "audit" | "keywords" | "any"): Promise<SeoRun | null> {
+    const found = [...this.seoRuns.values()]
+      .filter((r) => part === "any" || r[part] !== null)
+      .sort((a, b) => b.startedAt.getTime() - a.startedAt.getTime() || b.id.localeCompare(a.id))[0];
+    return found ? clone(found) : null;
+  }
+
+  async deleteSeoRunsBefore(before: Date, keep: number): Promise<number> {
+    const kept = new Set(
+      [...this.seoRuns.values()]
+        .sort((a, b) => b.startedAt.getTime() - a.startedAt.getTime())
+        .slice(0, keep)
+        .map((r) => r.id),
+    );
+    let gone = 0;
+    for (const run of [...this.seoRuns.values()]) {
+      if (!kept.has(run.id) && run.startedAt.getTime() < before.getTime()) {
+        this.seoRuns.delete(run.id);
+        gone += 1;
+      }
+    }
+    return gone;
   }
 }
 
