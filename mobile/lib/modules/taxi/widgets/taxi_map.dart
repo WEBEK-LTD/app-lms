@@ -12,6 +12,7 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/app_look.dart';
+import '../../../core/theme/map_tint.dart';
 import '../../../core/theme/palette.dart';
 import '../../../core/widgets/common.dart';
 import '../data/taxi_providers.dart';
@@ -210,8 +211,13 @@ class _TaxiMapViewState extends ConsumerState<TaxiMapView> {
             ),
           ),
           children: [
-            // 112 No tiles: the places on the plain background.
-            _tiles ?? const SizedBox.shrink(key: ValueKey('taxi-plain')),
+            // 112 No tiles: the places on the plain background. 267.5 The
+            // tiles in the look's colours (by night too in its light ones,
+            // as the lines and pins on them).
+            if (_tiles case final tiles?)
+              tintedTiles(p, tiles)
+            else
+              const SizedBox.shrink(key: ValueKey('taxi-plain')),
             if (widget.route.length > 1 || widget.approach.length > 1)
               PolylineLayer(
                 key: const ValueKey('taxi-lines'),

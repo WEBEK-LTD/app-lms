@@ -7,6 +7,7 @@ import '../../../core/api/models/models.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/map_tint.dart';
 import '../../../core/theme/palette.dart';
 import '../../../core/widgets/buttons.dart';
 
@@ -67,7 +68,11 @@ class DeliveryMap extends ConsumerWidget {
             ),
           ),
           children: [
-            TileLayer(urlTemplate: tiles, userAgentPackageName: package),
+            // 267.5 The tiles in the look's colours.
+            tintedTiles(
+              p,
+              TileLayer(urlTemplate: tiles, userAgentPackageName: package),
+            ),
             MarkerLayer(
               markers: [
                 for (final pin in pins)
@@ -171,9 +176,12 @@ class _MapPickerScreenState extends ConsumerState<MapPickerScreen> {
               ),
             ),
             children: [
-              TileLayer(
-                urlTemplate: widget.config.tilesUrl!,
-                userAgentPackageName: package,
+              tintedTiles(
+                p,
+                TileLayer(
+                  urlTemplate: widget.config.tilesUrl!,
+                  userAgentPackageName: package,
+                ),
               ),
               if (widget.config.attribution != null)
                 SimpleAttributionWidget(

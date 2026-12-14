@@ -10,6 +10,7 @@ import '../../../core/api/models/models.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme/app_icons.dart';
+import '../../../core/theme/map_tint.dart';
 import '../../../core/theme/palette.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/common.dart';
@@ -348,7 +349,8 @@ class _DeliveryPinScreenState extends ConsumerState<DeliveryPinScreen> {
                 flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
               ),
             ),
-            children: [?_tiles],
+            // 267.5 The tiles in the look's colours.
+            children: [if (_tiles case final tiles?) tintedTiles(p, tiles)],
           ),
           // The map's credit, kept to one line.
           if (widget.shipping.mapAttribution != null)
