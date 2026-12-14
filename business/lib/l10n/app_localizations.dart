@@ -8473,7 +8473,7 @@ abstract class AppLocalizations {
   /// No description provided for @openInWordPress.
   ///
   /// In en, this message translates to:
-  /// **'Open in WordPress'**
+  /// **'Open in Website'**
   String get openInWordPress;
 
   /// No description provided for @minutesAgo.

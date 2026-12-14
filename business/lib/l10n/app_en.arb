@@ -3116,7 +3116,7 @@
       }
     }
   },
-  "openInWordPress": "Open in WordPress",
+  "openInWordPress": "Open in Website",
   "minutesAgo": "{count} min ago",
   "@minutesAgo": {
     "placeholders": {

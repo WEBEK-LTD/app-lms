@@ -1395,7 +1395,7 @@
   "websiteOrderHelp": "Bu sipariş web sitenizden verildi. Değişiklikleri WordPress'te yapın.",
   "websiteOrderInApp": "Uygulamadan verildi",
   "websitePaymentMethod": "Ödeme yöntemi: {method}",
-  "openInWordPress": "WordPress'te aç",
+  "openInWordPress": "Web sitesinde aç",
   "minutesAgo": "{count} dk önce",
   "hoursAgo": "{count} sa önce",
   "donorsCount": "{count} bağışçı",

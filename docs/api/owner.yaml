@@ -5433,7 +5433,7 @@ components:
             status: { type: string, example: on-hold, description: "WooCommerce's status (`status` is the tab it is in; `status_label` its name on the site)." }
             payment_method: { type: [string, 'null'], example: Cash on delivery }
             via_app: { type: boolean, description: Placed in the app. }
-            edit_url: { type: [string, 'null'], format: uri, description: 'The order in WordPress''s admin ("Open in WordPress").' }
+            edit_url: { type: [string, 'null'], format: uri, description: 'The order in WordPress''s admin ("Open in Website").' }
         number: { type: string, example: '1042' }
         status: { type: string, enum: [pending, processing, completed, cancelled, refunded], description: '`pending`: 96.2 waiting for a bank transfer or the owner''s own method (`pay_outside`).' }
         status_label: { type: string }

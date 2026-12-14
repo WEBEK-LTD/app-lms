@@ -4741,7 +4741,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get openInWordPress => 'افتح في ووردبريس';
+  String get openInWordPress => 'افتح في الموقع';
 
   @override
   String minutesAgo(int count) {

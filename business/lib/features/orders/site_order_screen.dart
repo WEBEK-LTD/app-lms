@@ -20,7 +20,7 @@ final siteOrderProvider = FutureProvider.autoDispose.family<Order, int>(
 
 /// 272 One of the website's WooCommerce orders, read-only: its status as
 /// WordPress words it, who ordered and where it goes, the items and the
-/// payment; Open in WordPress to change it there.
+/// payment; Open in Website to change it there.
 class SiteOrderScreen extends ConsumerStatefulWidget {
   const SiteOrderScreen({super.key, required this.orderId});
 

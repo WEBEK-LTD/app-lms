@@ -4764,7 +4764,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get openInWordPress => 'Open in WordPress';
+  String get openInWordPress => 'Open in Website';
 
   @override
   String minutesAgo(int count) {

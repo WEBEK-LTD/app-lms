@@ -108,7 +108,7 @@ void main() {
     expect(app.api.calls, contains('requests:new'));
   });
 
-  testWidgets('a website order opens read-only, with Open in WordPress', (
+  testWidgets('a website order opens read-only, with Open in Website', (
     tester,
   ) async {
     final app = TestApp(
@@ -157,7 +157,7 @@ void main() {
     await app.pump(tester);
     await push(tester, app, Paths.siteOrder(21));
     expect(find.text('الموقع'), findsOneWidget);
-    expect(find.text('افتح في ووردبريس'), findsOneWidget);
+    expect(find.text('افتح في الموقع'), findsOneWidget);
   });
 
   test('older apps\' requests stay without the website orders', () async {
