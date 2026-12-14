@@ -74,10 +74,13 @@ describe("130 the Signature looks: one registry, twenty looks", () => {
     for (const demo of STUDIO_DEMO_TYPES) {
       const looks = signatureLooksOf(demo);
       expect(looks, demo).toEqual(expect.arrayContaining(["a", "b"]));
-      expect(looks, demo).toEqual(SIGNATURE_LOOKS.filter((l) => looks.includes(l)));
-      if (looks.includes("c") || looks.includes("d")) expect(isStoreTemplateDemo(demo), demo).toBe(true);
+      // 267 Nakhla School's new look C after its look A, which stays the demo.
+      const order = SIGNATURE_LOOKS.filter((l) => looks.includes(l));
+      expect(looks, demo).toEqual(demo === "school" ? ["a", ...order.filter((l) => l !== "a")] : order);
+      if (looks.includes("c") || looks.includes("d")) expect(isStoreTemplateDemo(demo) || demo === "school", demo).toBe(true);
     }
-    expect(LOOKS).toHaveLength(40 + STUDIO_DEMO_TYPES.filter((d) => signatureLooksOf(d).includes("c")).length * 2);
+    expect(LOOKS).toHaveLength(40 + STUDIO_DEMO_TYPES.reduce((n, d) => n + signatureLooksOf(d).length - 2, 0));
+    expect(signatureLooksOf("school")).toEqual(["a", "c", "b"]);
     expect(signatureDesigns().map((d) => `${d.demo}_signature_${d.variant}`).sort()).toEqual(LOOKS.map(([demo, look]) => `${demo}_signature_${look}`).sort());
     for (const [demo, look] of LOOKS) {
       const id = `${demo}_signature_${look}`;
@@ -96,15 +99,18 @@ describe("130 the Signature looks: one registry, twenty looks", () => {
       // (The premium academy and 131.20 Leqaa are no kind's own demo: their looks are an academy's and a store's first templates instead.)
       // 208 Nor the shop types' demos (their looks are a store's templates too).
       const kindsOwn = demo !== "premium_academy" && !isStoreTemplateDemo(demo);
-      if (kindsOwn) expect(designs.slice(0, 2).map((d) => d.templates)).toEqual([[`demo_${demo}`], [`${demo}_signature_b`]]);
-      expect(designs.slice(kindsOwn ? 2 : 0).map((d) => d.id)).toEqual(["yallapp-warm", "yallapp-fresh", "yallapp-evening", "yallapp-ocean", "yallapp-classic", "yallapp-rose", "yallapp-mono"]);
+      // 267 Nakhla School's look C between its demo and its look B.
+      const others = signatureLooksOf(demo).filter((l) => l !== "a").map((l) => [`${demo}_signature_${l}`]);
+      if (kindsOwn) expect(designs.slice(0, 1 + others.length).map((d) => d.templates)).toEqual([[`demo_${demo}`], ...others]);
+      expect(designs.slice(kindsOwn ? 1 + others.length : 0).map((d) => d.id)).toEqual(["yallapp-warm", "yallapp-fresh", "yallapp-evening", "yallapp-ocean", "yallapp-classic", "yallapp-rose", "yallapp-mono"]);
     }
   });
 
   it("makes every demo's main look the demo (223: C where it has one, else A): its home, bar, screens and chrome", () => {
     for (const demo of STUDIO_DEMO_TYPES) {
       const main = mainLookOf(demo);
-      expect(main).toBe(signatureLooksOf(demo).includes("c") ? "c" : "a");
+      // 267 Nakhla School's demo stays its look A beside its new look C.
+      expect(main).toBe(signatureLooksOf(demo).includes("c") && demo !== "school" ? "c" : "a");
       expect(DEMO_HOME_TEMPLATES[demo]).toBe(`${demo}_signature_${main}`);
       expect(mainTemplateOf(demo)).toBe(`${demo}_signature_${main}`);
       expect(studioDemoDesign(demo)).toEqual(signatureDesign(demo, main));

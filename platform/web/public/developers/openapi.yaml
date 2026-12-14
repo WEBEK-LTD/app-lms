@@ -14270,6 +14270,14 @@ components:
                     code: { type: string, enum: [classic, large, glass, photo, brand, petal, band] }
                     states: { type: string, enum: [classic, large, glass, photo, brand, petal, band] }
                 image_url: { type: [string, 'null'], format: uri, description: "The `photo` look's photo." }
+                font:
+                  description: "267 The screens' titles in their own face (a free font named on the project's pages); null or missing, the app's. Never for Arabic."
+                  oneOf:
+                    - type: 'null'
+                    - type: object
+                      properties:
+                        family: { type: string, maxLength: 60 }
+                        weight: { type: integer, enum: [100, 200, 300, 400, 500, 600, 700, 800, 900] }
             checkout: { $ref: '#/components/schemas/CheckoutLook' }
             courses:
               type: object
@@ -18428,6 +18436,14 @@ components:
         subtitle: { type: [string, 'null'], maxLength: 80, description: "130.20 A line under the title (`large`, `photo`, `brand`, 131.21 `petal`), in the language asked for." }
         image_url: { type: [string, 'null'], format: uri, description: "130.20 The `photo` style's photo (131.21 and the `petal` style's); null, the main to second colour gradient." }
         collapse: { type: boolean, description: "130.20 False keeps `large`, `photo`, `search` and 131.21 `petal` open as the page scrolls. Missing, true." }
+        font:
+          description: "267 The premium title in its own face (`large`, `photo`, `search`, `glass`): a free font's family and its weight, downloaded as the pages' fonts are; null or missing, the app's. Never for Arabic."
+          oneOf:
+            - type: 'null'
+            - type: object
+              properties:
+                family: { type: string, maxLength: 60 }
+                weight: { type: integer, enum: [100, 200, 300, 400, 500, 600, 700, 800, 900] }
         menu_page: { type: [string, 'null'], maxLength: 40, description: "208 The page (its address) the `menu` button opens over the page, the category menu's; null or missing: the side menu, as before (and in apps before it)." }
         title: { type: [string, 'null'], maxLength: 80, description: "In the language asked for; null, the app's name." }
         logo_url: { type: [string, 'null'], format: uri, description: "Null, the app's logo." }

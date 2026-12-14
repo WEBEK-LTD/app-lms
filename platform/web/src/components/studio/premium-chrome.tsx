@@ -93,8 +93,10 @@ export function PremiumHeader(props: PremiumHeaderProps) {
       {buttons.map(glass)}
     </div>
   );
+  // 267 The title's own face (look C's serif), as the app draws it; Arabic titles keep the app's.
+  const face: CSSProperties = header.font?.family && !rtl ? { fontFamily: `'${header.font.family}', serif`, ...(header.font.weight ? { fontWeight: header.font.weight } : {}) } : {};
   const big = (size: number) => (
-    <span role="heading" aria-level={1} style={{ fontWeight: 800, fontSize: size, lineHeight: 1.12, letterSpacing: "-0.02em", color: ink }}>
+    <span role="heading" aria-level={1} style={{ fontWeight: 800, fontSize: size, lineHeight: 1.12, letterSpacing: "-0.02em", color: ink, ...face }}>
       {props.title}
     </span>
   );

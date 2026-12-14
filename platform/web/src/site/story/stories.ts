@@ -11,6 +11,8 @@ import type { StoryId } from "./types";
  * screen, never a broken picture. 130.49 The demos' screens are the demos
  * as they are now, in their Signature look A (Nakhla School's, Lamha
  * Taxi's, Masar Rides's and Sahm Express's), where the app has that screen.
+ * 267 Nakhla School's are its third look, The crest (school-sig-c-*,
+ * school-c-*); its look A's screens stay for the pages that show them.
  * 131.40 The flower shop's are Leqaa's own, in its look A (Rose hour) by
  * day and by night, and its look B (Botanical press) in its section.
  */
@@ -67,38 +69,38 @@ export const STORIES: Record<StoryId, StoryShape> = {
     accent: "#F2A93B",
     demos: ["school"],
     solutions: ["school", "university"],
-    hero: { photo: "school-dawn", screens: ["nakhla-parent", "school-bus"] },
+    hero: { photo: "school-dawn", screens: ["school-sig-c-home", "school-c-bus"] },
     chapters: [
-      { screen: "nakhla-parent", icon: "child_care" },
-      { photo: "school-bus", screen: "school-bus", icon: "directions_bus", art: "route" },
-      { photo: "school-gate", screen: "nakhla-home", icon: "qr_code_2", art: "gate" },
-      { photo: "school-teacher", screen: "nakhla-classroom", icon: "task_alt", art: "register" },
-      { photo: "school-homework", screen: "school-homework", icon: "assignment" },
-      { photo: "school-library", screen: "school-library", icon: "menu_book" },
-      { screen: "school-fees", icon: "payments" },
-      { photo: "school-office", screen: "school-payslip", icon: "receipt_long", art: "payslip" },
+      { screen: "school-c-parent", icon: "child_care" },
+      { photo: "school-bus", screen: "school-c-bus", icon: "directions_bus", art: "route" },
+      { photo: "school-gate", screen: "school-c-home", icon: "qr_code_2", art: "gate" },
+      { photo: "school-teacher", screen: "school-c-classroom", icon: "task_alt", art: "register" },
+      { photo: "school-homework", screen: "school-c-homework", icon: "assignment" },
+      { photo: "school-library", screen: "school-c-library", icon: "menu_book" },
+      { screen: "school-c-fees", icon: "payments" },
+      { photo: "school-office", screen: "school-c-payslip", icon: "receipt_long", art: "payslip" },
     ],
     interlude: { photo: "school-graduation-2" },
     stats: [{ value: 30, suffix: " s" }, { value: 2 }, { value: 4 }, { value: 0 }],
     systems: [
       {
         icon: "school",
-        screens: ["nakhla-home", "school-homework"],
+        screens: ["school-c-home", "school-c-homework"],
         features: ["calendar_month", "assignment", "quiz", "qr_code_2", "workspace_premium", "menu_book", "chat", "campaign", "emoji_events", "directions_bus"],
       },
       {
         icon: "groups",
-        screens: ["nakhla-classroom"],
+        screens: ["school-c-classroom"],
         features: ["event", "task_alt", "edit", "quiz", "emoji_events", "list_alt", "description", "forum", "directions_bus", "event_busy", "receipt_long"],
       },
       {
         icon: "child_care",
-        screens: ["nakhla-parent", "school-bus", "school-fees"],
+        screens: ["school-c-parent", "school-c-bus", "school-c-fees"],
         features: ["group", "qr_code_2", "monitoring", "payments", "directions_bus", "draw", "event_busy", "person", "menu_book", "description", "chat", "notifications"],
       },
       {
         icon: "apartment",
-        screens: ["school-payslip", "school-library"],
+        screens: ["school-c-payslip", "school-c-library"],
         features: ["smartphone", "qr_code_2", "receipt_long", "event_available", "description", "monitoring", "directions_bus", "menu_book", "campaign", "forum", "calendar_month", "payments", "upload"],
       },
       {
@@ -108,7 +110,7 @@ export const STORIES: Record<StoryId, StoryShape> = {
       },
     ],
     bundle: ["smartphone", "dashboard_customize", "phone_iphone"],
-    finale: { photo: "school-graduation-1", screen: "nakhla-home" },
+    finale: { photo: "school-graduation-1", screen: "school-sig-c-home" },
   },
   rides: {
     id: "rides",

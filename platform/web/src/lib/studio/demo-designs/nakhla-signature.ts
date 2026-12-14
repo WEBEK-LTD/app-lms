@@ -68,15 +68,15 @@ const NAVY = "#0E2238";
 const SCHOOL: Action = { type: "screen", screen: "school" };
 
 /** The Parent tab beside School (the family's own screen, the page the project has around it). */
-function nakhlaTabs(tabs: readonly LayoutTab[]): LayoutTab[] {
+export function nakhlaTabs(tabs: readonly LayoutTab[]): LayoutTab[] {
   const out = structuredClone([...tabs]);
   const at = out.findIndex((t) => t.id === "account");
   out.splice(at === -1 ? out.length : at, 0, { id: "family", label: "Parent", icon: "family_restroom", target: { type: "page", page_slug: "parent" } });
   return out;
 }
 
-/** The school's sign-in over its building, as the demo has it; the account menu with the family's entries first. */
-function nakhlaScreens(header: "cover" | "card"): (platform: string) => StudioScreens {
+/** The school's sign-in over its building, as the demo has it; the account menu with the family's entries first (267 in `accent`, look C's brass). */
+export function nakhlaScreens(header: "cover" | "card", accent: string = GOLD): (platform: string) => StudioScreens {
   return (platform) => ({
     sign_in: {
       style: "premium",
@@ -91,7 +91,7 @@ function nakhlaScreens(header: "cover" | "card"): (platform: string) => StudioSc
     },
     account_menu: {
       header,
-      accent: GOLD,
+      accent,
       items: [
         ...(["notifications", "chat", "settings", "help", "privacy", "terms"] as const).map((key) => ({ key, hidden: false, label: {}, icon: null })),
         ...ACCOUNT_ITEMS.filter((key) => !["notifications", "chat", "settings", "help", "privacy", "terms"].includes(key)).map((key) => ({ key, hidden: true, label: {}, icon: null })),

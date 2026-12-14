@@ -5516,3 +5516,14 @@ The owner (13 December 2026): the "Account" band over the top of Bedo Pro's acco
 | --- | --- | --- |
 | [x] | 265.1 `custom-apps/bedo-pro`: Account starts with the student's card, Settings and Notifications with their back button alone, no `TitleBlock` over any of them; the pages opened from Account (edit profile, certificates…) keep theirs | `custom-apps/bedo-pro/test/screens_test.dart` |
 | [ ] | 265.2 In the academy's hands: a new Bedo Pro build through the academy's Yallapp app | — |
+
+## Phase 267: The school, premium
+
+The owner (14 December 2026): Nakhla School's app should look truly premium, as the premium academy and Leqaa's looks do, with motion that stays tasteful; the school's story page shows it. Its looks A and B and their screenshots stay exactly as they are: the premium school is a third look beside them.
+
+| Done | What | Tests |
+| --- | --- | --- |
+| [x] | 267.1 Nakhla School's look C, The crest (`lib/studio/demo-designs/nakhla-crest-signature.ts`, template `school_signature_c`, new in Studio's lists): the school's green with brass and Playfair Display; the home as the family's greeting in the serif over the school's building with the children (slow Ken Burns, a shade, no gradient), Today at school in one elevated card, the live school bus on the green (a pulsing dot), shortcuts to homework, fees, pick-up and the library, and the school's news with a brass rule; each part rises into place as it first comes into view, a tap shrinks it a little. The pages after it in the large serif title, Homework, Library and News under the school's own photos (CC0 and public domain, already credited); the floating green bar with brass. Look A stays the school's main look (`KEPT_MAIN_LOOKS`), its order A, C, B | `signature-looks.test.ts`, `phase223-look-order.test.ts`, `studio-signature-learn.test.ts`, `studio-designs.test.ts` |
+| [x] | 267.2 A title's own face: `StudioHeader.font` (a free font's family and weight, downloaded as the pages' are), drawn by Studio's canvas and the app on the large, photo, search and glass titles, and the system screens' look's `font` (`Config.screens.system.font`) in the app (never for Arabic); a look's pages can give their own header (`DemoDesign.header`). Without them, every title as before | `signature-looks.test.ts`, `flutter analyze` |
+| [x] | 267.3 Its real screenshots (`school-sig-c-home(-dark)`, `school-c-home`, `-parent`, `-bus`, `-homework`, `-library`, `-fees`, `-news`, `-classroom`, `-payslip`, `mobile/test/screenshots`), named in the site's screens with their words in English, Arabic and Turkish; the school's story page (`/yallapp-studio/school`) shows them. The old screens and their ids stay | `story-pages.test.ts`, `site-content.test.ts`, `start-picker.test.ts` |
+| [ ] | 267.4 Reaches the clients' apps with the next app release (`CLIENT_APP_RELEASE`), when the owner says | |

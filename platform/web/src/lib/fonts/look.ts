@@ -91,7 +91,7 @@ interface Faced {
  * download for a heading to show in its face. A name that is neither a free
  * font nor one of `own` (the app's own fonts) is left out.
  */
-export function pageFontFamilies(pages: readonly { studio?: { body?: Faced | null; header?: unknown } | null }[], look: Pick<Appearance, "font_family" | "arabic_font">, own: readonly string[] = []): string[] {
+export function pageFontFamilies(pages: readonly { studio?: { body?: Faced | null; header?: Pick<Faced, "font"> | null } | null }[], look: Pick<Appearance, "font_family" | "arabic_font">, own: readonly string[] = []): string[] {
   const out: string[] = [];
   const add = (family: string | null | undefined) => {
     if (!family || out.length >= PAGE_FONTS_MAX) return;
@@ -105,7 +105,11 @@ export function pageFontFamilies(pages: readonly { studio?: { body?: Faced | nul
     for (const child of node.children ?? []) walk(child);
     walk(node.card);
   };
-  for (const page of pages) walk(page.studio?.body);
+  for (const page of pages) {
+    // 267 A premium header's own title face too.
+    add(page.studio?.header?.font?.family);
+    walk(page.studio?.body);
+  }
   return out;
 }
 
