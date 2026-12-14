@@ -155,6 +155,11 @@ class Site_Orders {
 	 * @return array<int, array{b: int, at: float}>
 	 */
 	private static function queued() {
+		// Read from the database, not this request's copy: an order queued by another request
+		// while a batch was being sent must not be written over.
+		if ( function_exists( 'wp_cache_delete' ) ) {
+			wp_cache_delete( self::QUEUE_OPTION, 'options' );
+		}
 		$queue = get_option( self::QUEUE_OPTION, array() );
 		return is_array( $queue ) ? $queue : array();
 	}
