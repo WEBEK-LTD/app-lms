@@ -17,7 +17,6 @@ import { effectivePlans } from "@/lib/entitlements";
 import { planFor, screenAltFor, solutionsFor } from "@/lib/marketing-lang";
 import type { AppScreen } from "@/lib/marketing";
 import { plansForSale } from "@/lib/plans";
-import { siteMetadata } from "@/lib/seo";
 import { messagesFor, type Lang } from "@/i18n";
 import { Notice } from "@/components/ui";
 import { STUDIO_DEMO_TYPES, type StudioDemoId } from "@/lib/demo/constants";
@@ -29,15 +28,16 @@ import { storyLinks } from "@/site/story/links";
 import { lookCaption, lookScreen, type LookShotKey } from "@/site/studio-looks";
 import { StudioPlansBand } from "@/site/studio-plans-band";
 import { templatesText } from "./templates-text";
+import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 
-export function studioMetadata(lang: Lang): Metadata {
+export async function studioMetadata(lang: Lang): Promise<Metadata> {
   const m = messagesFor(lang).studio;
-  return siteMetadata(lang, { title: m.metaTitle, description: m.metaDescription, path: "/yallapp-studio", image: "/yallapp-studio/opengraph-image" });
+  return seoPageMetadata(lang, { title: m.metaTitle, description: m.metaDescription, path: "/yallapp-studio", image: "/yallapp-studio/opengraph-image" });
 }
 
-export function studioDemoMetadata(lang: Lang): Metadata {
+export async function studioDemoMetadata(lang: Lang): Promise<Metadata> {
   const m = messagesFor(lang).studio;
-  return siteMetadata(lang, { title: m.demoMetaTitle, description: m.demoMetaDescription, path: "/demo/studio" });
+  return seoPageMetadata(lang, { title: m.demoMetaTitle, description: m.demoMetaDescription, path: "/demo/studio" });
 }
 
 const primary = "flex h-[50px] items-center gap-2.5 rounded-xl bg-midnight px-[22px] text-base font-bold text-white no-underline hover:bg-ink-3 hover:text-white";

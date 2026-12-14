@@ -140,6 +140,8 @@ import { firebaseAppOrder } from "../firebase/order";
 import type { CourierAccount, CourierChallenge, CourierDevice, CourierDevicePatch } from "./types";
 // 114 Email campaigns
 import type { BotPhrase, BotUnmatched, BotUnmatchedStatus } from "../bot/types";
+import type { SeoChange, SeoField, SeoOverride, SeoRun, SeoRunListItem } from "../seo-bot/types";
+import type { Lang } from "../../i18n/config";
 import type { DemoVisit, LiveActivityEntry } from "../live-activity/types";
 import type { SiteReview } from "../reviews/types";
 import type { MatchedStep } from "../bot/intents";
@@ -12861,6 +12863,100 @@ export class MysqlStore implements DataStore {
     if (ids.length === 0) return;
     const a = schema.stockAlerts;
     await this.run((db) => db.update(a).set({ notifiedAt: now }).where(and(eq(a.appId, appId), inArray(a.id, ids))));
+  }
+
+  // 269 Admin › SEO
+
+  async listSeoOverrides(): Promise<SeoOverride[]> {
+    const t = schema.seoOverrides;
+    return this.run((db) => db.select().from(t).orderBy(asc(t.path), asc(t.lang)));
+  }
+
+  async getSeoOverride(path: string, lang: Lang): Promise<SeoOverride | null> {
+    const t = schema.seoOverrides;
+    const [row] = await this.run((db) => db.select().from(t).where(and(eq(t.path, path), eq(t.lang, lang))).limit(1));
+    return row ?? null;
+  }
+
+  async saveSeoOverride(override: SeoOverride): Promise<void> {
+    const { path: _path, lang: _lang, ...rest } = override;
+    void _path;
+    void _lang;
+    await this.run((db) => db.insert(schema.seoOverrides).values(override).onDuplicateKeyUpdate({ set: rest }));
+  }
+
+  async deleteSeoOverride(path: string, lang: Lang): Promise<boolean> {
+    const t = schema.seoOverrides;
+    const [result] = await this.run((db) => db.delete(t).where(and(eq(t.path, path), eq(t.lang, lang))));
+    return result.affectedRows > 0;
+  }
+
+  async addSeoChange(change: Omit<SeoChange, "id">): Promise<SeoChange> {
+    const [result] = await this.run((db) => db.insert(schema.seoChanges).values(change));
+    return { ...change, id: Number(result.insertId) };
+  }
+
+  async getSeoChange(id: number): Promise<SeoChange | null> {
+    const [row] = await this.run((db) => db.select().from(schema.seoChanges).where(eq(schema.seoChanges.id, id)).limit(1));
+    return row ?? null;
+  }
+
+  async listSeoChanges(filter: { path?: string; lang?: Lang; field?: SeoField; runId?: string; offset: number; limit: number }): Promise<{ items: SeoChange[]; total: number }> {
+    const t = schema.seoChanges;
+    const where = and(
+      filter.path !== undefined ? eq(t.path, filter.path) : undefined,
+      filter.lang !== undefined ? eq(t.lang, filter.lang) : undefined,
+      filter.field !== undefined ? eq(t.field, filter.field) : undefined,
+      filter.runId !== undefined ? eq(t.runId, filter.runId) : undefined,
+    );
+    const [items, total] = await Promise.all([
+      this.run((db) => db.select().from(t).where(where).orderBy(desc(t.createdAt), desc(t.id)).limit(filter.limit).offset(filter.offset)),
+      this.run((db) => db.select({ n: count() }).from(t).where(where)),
+    ]);
+    return { items, total: Number(total[0]?.n ?? 0) };
+  }
+
+  async markSeoChangeUndone(id: number, by: string, at: Date): Promise<boolean> {
+    const t = schema.seoChanges;
+    const [result] = await this.run((db) => db.update(t).set({ undoneAt: at, undoneBy: by }).where(and(eq(t.id, id), isNull(t.undoneAt))));
+    return result.affectedRows === 1;
+  }
+
+  async saveSeoRun(run: SeoRun): Promise<void> {
+    const { id: _id, ...rest } = run;
+    void _id;
+    await this.run((db) => db.insert(schema.seoRuns).values(run).onDuplicateKeyUpdate({ set: rest }));
+  }
+
+  async getSeoRun(id: string): Promise<SeoRun | null> {
+    const [row] = await this.run((db) => db.select().from(schema.seoRuns).where(eq(schema.seoRuns.id, id)).limit(1));
+    return row ?? null;
+  }
+
+  async listSeoRuns(limit: number): Promise<SeoRunListItem[]> {
+    const t = schema.seoRuns;
+    return this.run((db) =>
+      db
+        .select({ id: t.id, trigger: t.trigger, startedBy: t.startedBy, startedAt: t.startedAt, finishedAt: t.finishedAt, status: t.status, stage: t.stage, summary: t.summary })
+        .from(t)
+        .orderBy(desc(t.startedAt), desc(t.id))
+        .limit(limit),
+    );
+  }
+
+  async latestSeoRunWith(part: "audit" | "keywords" | "any"): Promise<SeoRun | null> {
+    const t = schema.seoRuns;
+    const where = part === "audit" ? isNotNull(t.audit) : part === "keywords" ? isNotNull(t.keywords) : undefined;
+    const [row] = await this.run((db) => db.select().from(t).where(where).orderBy(desc(t.startedAt), desc(t.id)).limit(1));
+    return row ?? null;
+  }
+
+  async deleteSeoRunsBefore(before: Date, keep: number): Promise<number> {
+    const t = schema.seoRuns;
+    const kept = await this.run((db) => db.select({ id: t.id }).from(t).orderBy(desc(t.startedAt)).limit(keep));
+    const ids = kept.map((r) => r.id);
+    const [result] = await this.run((db) => db.delete(t).where(and(lt(t.startedAt, before), ids.length ? not(inArray(t.id, ids)) : undefined)));
+    return result.affectedRows;
   }
 }
 

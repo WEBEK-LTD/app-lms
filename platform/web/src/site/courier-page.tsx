@@ -7,10 +7,10 @@ import { MarketingPage, SectionTitle } from "@/components/marketing";
 import { PhoneFrame } from "@/components/device-frame";
 import { StoreMark } from "@/components/brand-marks";
 import { getStore } from "@/lib/data";
-import { siteMetadata } from "@/lib/seo";
 import { COURIER_PLAY_URL, courierHubSetting } from "@/lib/courier-hub/review";
 import { localePath } from "@/i18n/paths";
 import { messagesFor, type Lang } from "@/i18n";
+import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 
 /**
  * 104.8 Yallapp Courier on the website: Yallapp's own app for the couriers
@@ -167,9 +167,9 @@ const WORDS: Record<Lang, Words> = {
   },
 };
 
-export function courierPageMetadata(lang: Lang): Metadata {
+export async function courierPageMetadata(lang: Lang): Promise<Metadata> {
   const w = WORDS[lang];
-  return siteMetadata(lang, { title: w.title, description: w.description, path: "/yallapp-courier" });
+  return seoPageMetadata(lang, { title: w.title, description: w.description, path: "/yallapp-courier" });
 }
 
 type Links = { appStore: string | null; googlePlay: string | null };

@@ -17,7 +17,7 @@ import type { OccasionRecord } from "@/lib/data/types";
 import { effectivePlans } from "@/lib/entitlements";
 import { planFor, screenAltFor } from "@/lib/marketing-lang";
 import { hasFeature, planOffered, type PlanInfo, type PriceView, type SupportLevel } from "@/lib/plans";
-import { breadcrumbLd, faqLd, siteMetadata, siteUrl, type JsonLd } from "@/lib/seo";
+import { breadcrumbLd, faqLd, siteUrl, type JsonLd } from "@/lib/seo";
 import { yallappBilling } from "@/lib/settings/platform";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
@@ -29,6 +29,7 @@ import { NEW_YEAR_PATH, type NewYearText } from "./new-year-types";
 import { occasionView, percentText, type OccasionView } from "./offer";
 import { HERO_SCREENS } from "./shape";
 import "./new-year.css";
+import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 
 /**
  * 253 New Year's page, /new-year in every language: one bundle on Yallapp
@@ -71,7 +72,7 @@ export async function newYearMetadata(lang: Lang, now: Date = new Date()): Promi
   const view = occasionView(occasion, now);
   const t = newYearCopyFor(lang);
   const fill = filler(lang, occasion, planName);
-  return siteMetadata(lang, {
+  return seoPageMetadata(lang, {
     title: fill(view.on ? t.meta.title : t.meta.titleOver),
     description: fill(view.on ? t.meta.description : t.meta.descriptionOver),
     path: NEW_YEAR_PATH,

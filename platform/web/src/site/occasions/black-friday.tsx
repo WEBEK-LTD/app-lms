@@ -21,7 +21,7 @@ import { effectivePlans } from "@/lib/entitlements";
 import { ALL_SOLUTIONS, screenSrc, STUDIO_SOLUTIONS, type AppScreen } from "@/lib/marketing";
 import { allSolutionsFor, planFor, screenAltFor } from "@/lib/marketing-lang";
 import { hasFeature, plansForSale, type PlanInfo, type PriceView } from "@/lib/plans";
-import { breadcrumbLd, faqLd, siteMetadata, siteUrl, type JsonLd } from "@/lib/seo";
+import { breadcrumbLd, faqLd, siteUrl, type JsonLd } from "@/lib/seo";
 import { yallappBilling } from "@/lib/settings/platform";
 import { LANGS } from "@/i18n/config";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
@@ -32,6 +32,7 @@ import { occasionPlanPrice, occasionValues, occasionView, percentText, savedText
 import { FAQ_COUNT, HERO_SCREENS, INCLUDED_GROUPS, kindPagePath, RECEIPT_SCREEN, shelfShots, shopWindowKinds, STEP_ICONS, TERM_ICONS, type ShelfScreen, type ShelfShot } from "./shape";
 import { BLACK_FRIDAY_PATH, type OccasionText, type SceneText } from "./types";
 import "./black-friday.css";
+import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 
 /**
  * 124 Black Friday's page, /black-friday in every language, told as one
@@ -81,7 +82,7 @@ export async function blackFridayMetadata(lang: Lang, now: Date = new Date()): P
   const fill = filler(lang, view.occasion);
   const title = fill(view.on ? t.meta.title : t.meta.titleOver);
   const description = fill(view.state === "live" ? t.meta.description : view.state === "upcoming" ? t.meta.descriptionUpcoming : t.meta.descriptionOver);
-  return siteMetadata(lang, { title, description, path: BLACK_FRIDAY_PATH, image: `${BLACK_FRIDAY_PATH}/opengraph-image` });
+  return seoPageMetadata(lang, { title, description, path: BLACK_FRIDAY_PATH, image: `${BLACK_FRIDAY_PATH}/opengraph-image` });
 }
 
 /**

@@ -28,7 +28,7 @@ import { lookScreen } from "./look-shots";
 import { ar as startAr, en as startEn, tr as startTr } from "@/i18n/dashboard/start";
 import type { AppScreen } from "@/lib/marketing";
 import { allSolutionsFor, comparisonFor, featureGroupsFor, integrationGroupsFor, planFor, screenAltFor, solutionFor, solutionsFor, stepsFor } from "@/lib/marketing-lang";
-import { DEFAULT_DESCRIPTION, organizationLd, siteMetadata, siteUrl, softwareLd, websiteLd } from "@/lib/seo";
+import { DEFAULT_DESCRIPTION, organizationLd, siteUrl, softwareLd, websiteLd } from "@/lib/seo";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { LANG_INFO } from "@/i18n/config";
 import { localePath } from "@/i18n/paths";
@@ -36,6 +36,7 @@ import { richText } from "@/i18n/rich";
 import { StoryEffects } from "./story/effects";
 import { HeroStage, RotatingWord, type HeroNotice } from "./home-motion";
 import { BusinessAppSection } from "./business-app";
+import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 
 /**
  * The hero's fan of real screens, from the start side to the end side: where
@@ -66,8 +67,8 @@ function heroNotices(lang: Lang): HeroNotice[] {
   ];
 }
 
-export function homeMetadata(lang: Lang): Metadata {
-  return siteMetadata(lang, { description: lang === "en" ? DEFAULT_DESCRIPTION : messagesFor(lang).meta.defaultDescription, path: "/" });
+export async function homeMetadata(lang: Lang): Promise<Metadata> {
+  return seoPageMetadata(lang, { description: lang === "en" ? DEFAULT_DESCRIPTION : messagesFor(lang).meta.defaultDescription, path: "/" });
 }
 
 /** The landing page (32, 41, 52, 54), in any language (55). */

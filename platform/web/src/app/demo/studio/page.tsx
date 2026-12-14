@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { StudioDemoPage, studioDemoMetadata } from "@/site/studio";
 
-export const metadata: Metadata = studioDemoMetadata("en");
+export async function generateMetadata(): Promise<Metadata> {
+  return studioDemoMetadata("en");
+}
 /** The WhatsApp number follows the visitor's country. */
 export const dynamic = "force-dynamic";
 

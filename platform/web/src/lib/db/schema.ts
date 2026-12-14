@@ -99,6 +99,7 @@ import type { ApiWebhookData, OwnFontFile, StorePurchaseEventKind, StoreAccountS
 import type { AnnouncementAudience, AnnouncementKind, AnnouncementSeverity, CouponDiscount, CouponRedemption } from "../data/types";
 import type { CustomAppStatus } from "../data/types";
 import type { CustomAppKitChanges } from "../custom-apps/kit";
+import type { SeoAuditResult, SeoChangeReason, SeoField, SeoKeywordData, SeoPageFacts, SeoRun, SeoRunStage, SeoRunSummary } from "../seo-bot/types";
 import type { Plan, PlanFeature } from "../plans";
 // 133 Add-ons
 import type { AddonBilling, AddonKind, AddonLimit, AddonTaskStatus, AppAddonStatus, PaidAddon } from "../addons/types";
@@ -6705,3 +6706,63 @@ export const customAppLooks = mysqlTable("custom_app_looks", {
   updatedAt: time("updated_at").notNull(),
   updatedBy: varchar("updated_by", { length: 191 }).notNull(),
 });
+
+/** 269 Admin › SEO: a public page's own title and description in one language (lib/seo-bot), winning over the built-in text. */
+export const seoOverrides = mysqlTable(
+  "seo_overrides",
+  {
+    path: varchar("path", { length: 255 }).notNull(),
+    lang: varchar("lang", { length: 2 }).notNull().$type<"en" | "ar" | "tr">(),
+    title: varchar("title", { length: 255 }),
+    description: varchar("description", { length: 500 }),
+    ogTitle: varchar("og_title", { length: 255 }),
+    ogDescription: varchar("og_description", { length: 500 }),
+    source: varchar("source", { length: 8 }).notNull().$type<"bot" | "team">(),
+    updatedAt: time("updated_at").notNull(),
+    updatedBy: varchar("updated_by", { length: 191 }).notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.path, t.lang] })],
+);
+
+/** 269 Every change the SEO bot (or the team) made to a page's text, with the value before it, for undo. */
+export const seoChanges = mysqlTable(
+  "seo_changes",
+  {
+    id: autoId("id").primaryKey(),
+    runId: id("run_id"),
+    path: varchar("path", { length: 255 }).notNull(),
+    lang: varchar("lang", { length: 2 }).notNull().$type<"en" | "ar" | "tr">(),
+    field: varchar("field", { length: 12 }).notNull().$type<SeoField>(),
+    beforeValue: varchar("before_value", { length: 500 }),
+    afterValue: varchar("after_value", { length: 500 }),
+    beforeText: varchar("before_text", { length: 500 }).notNull(),
+    afterText: varchar("after_text", { length: 500 }).notNull(),
+    reason: varchar("reason", { length: 24 }).notNull().$type<SeoChangeReason>(),
+    keyword: varchar("keyword", { length: 120 }),
+    createdAt: time("created_at").notNull(),
+    createdBy: varchar("created_by", { length: 191 }).notNull(),
+    undoneAt: time("undone_at"),
+    undoneBy: varchar("undone_by", { length: 191 }),
+  },
+  (t) => [index("seo_changes_created_idx").on(t.createdAt), index("seo_changes_page_idx").on(t.path, t.lang, t.field)],
+);
+
+/** 269 The SEO bot's runs: the audit, the keywords and the changes, done in steps. */
+export const seoRuns = mysqlTable(
+  "seo_runs",
+  {
+    id: id("id").primaryKey(),
+    trigger: varchar("run_trigger", { length: 12 }).notNull().$type<SeoRun["trigger"]>(),
+    startedBy: varchar("started_by", { length: 191 }).notNull(),
+    startedAt: time("started_at").notNull(),
+    finishedAt: time("finished_at"),
+    status: varchar("status", { length: 12 }).notNull().$type<SeoRun["status"]>(),
+    stage: varchar("stage", { length: 12 }).notNull().$type<SeoRunStage>(),
+    summary: jsonText<SeoRunSummary>("summary").notNull(),
+    facts: jsonText<SeoPageFacts[]>("facts"),
+    audit: jsonText<SeoAuditResult>("audit"),
+    keywords: jsonText<SeoKeywordData>("keywords"),
+    progress: jsonText<NonNullable<SeoRun["progress"]>>("progress"),
+  },
+  (t) => [index("seo_runs_started_idx").on(t.startedAt)],
+);

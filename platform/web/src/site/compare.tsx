@@ -24,9 +24,9 @@ import {
   type CompetitorId,
 } from "@/lib/compare";
 import { ALL_SOLUTIONS, INTEGRATION_COUNTS } from "@/lib/marketing";
-import { siteMetadata } from "@/lib/seo";
 import { formatMessage, formatNumber, LANGS, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
+import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 
 /**
  * The comparison pages: /compare (every competitor, regular apps and
@@ -44,18 +44,18 @@ function checkedDate(lang: Lang): string {
 
 export async function compareMetadata(lang: Lang): Promise<Metadata> {
   const m = COMPARE_TEXT[lang];
-  return siteMetadata(lang, { title: m.metaTitle, description: m.metaDescription, path: "/compare" });
+  return seoPageMetadata(lang, { title: m.metaTitle, description: m.metaDescription, path: "/compare" });
 }
 
 export async function compareOneMetadata(lang: Lang, name: string): Promise<Metadata> {
   if (name === DUO_SLUG) {
     const d = DUO_TEXT[lang];
-    return siteMetadata(lang, { title: d.metaTitle, description: d.metaDescription, path: `/compare/${DUO_SLUG}` });
+    return seoPageMetadata(lang, { title: d.metaTitle, description: d.metaDescription, path: `/compare/${DUO_SLUG}` });
   }
   const c = competitor(name);
   if (!c) notFound();
   const m = COMPARE_TEXT[lang];
-  return siteMetadata(lang, { title: fill(lang, m.vsMetaTitle, { name: c.name }), description: fill(lang, m.vsMetaDescription, { name: c.name }), path: `/compare/${c.id}` });
+  return seoPageMetadata(lang, { title: fill(lang, m.vsMetaTitle, { name: c.name }), description: fill(lang, m.vsMetaDescription, { name: c.name }), path: `/compare/${c.id}` });
 }
 
 const MARK_LOOK: Record<Cell["mark"], { icon: IconName; tone: string }> = {

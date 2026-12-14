@@ -6908,7 +6908,7 @@ export interface ProductDay {
 }
 
 /** 78.3 The scheduled work Yallapp watches (lib/watch): its three jobs, and the build pipeline asking for builds. */
-export type WatchedJob = "daily" | "frequent" | "webhooks" | "pipeline" | "rekey";
+export type WatchedJob = "daily" | "frequent" | "webhooks" | "pipeline" | "rekey" | "seo";
 
 /** 78.3 One run of a scheduled job. */
 export interface JobRun {
@@ -8279,3 +8279,9 @@ export interface CustomAppAssignment {
 
 // 260 The car showroom
 export * from "./showroom-types";
+
+/** 269 Admin › SEO: the bot's switches and competitors, and Google Search Console's connection (its refresh token encrypted). */
+export interface PlatformSettingValues {
+  seoBot: import("../seo-bot/types").SeoBotSetting;
+  seoGsc: import("../seo-bot/types").SeoGscSetting;
+}

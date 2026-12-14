@@ -11,16 +11,17 @@ import { headingId } from "@/lib/content/markdown";
 import { parseFaq } from "@/lib/content/site";
 import { COMPANY, COMPANY_PLACE } from "@/lib/company";
 import { getContact, type Contact } from "@/lib/contact";
-import { blocksText, faqLd, siteMetadata } from "@/lib/seo";
+import { blocksText, faqLd } from "@/lib/seo";
 import { messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { richText } from "@/i18n/rich";
+import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 
 /** 55 The Contact and FAQ pages, in any language. */
 
-export function contactMetadata(lang: Lang): Metadata {
+export async function contactMetadata(lang: Lang): Promise<Metadata> {
   const m = messagesFor(lang).meta;
-  return siteMetadata(lang, { title: m.contactTitle, description: m.contactDescription, path: "/contact" });
+  return seoPageMetadata(lang, { title: m.contactTitle, description: m.contactDescription, path: "/contact" });
 }
 
 type Channel = { id: "whatsapp" | "email"; icon: IconName; title: string; text: string; links: { href: string; label: string; note?: string; region?: string }[] };
@@ -93,9 +94,9 @@ export async function ContactPage({ lang }: { lang: Lang }) {
   );
 }
 
-export function faqMetadata(lang: Lang): Metadata {
+export async function faqMetadata(lang: Lang): Promise<Metadata> {
   const m = messagesFor(lang).meta;
-  return siteMetadata(lang, { title: m.faqTitle, path: "/faq", description: m.faqDescription, image: "/faq/opengraph-image" });
+  return seoPageMetadata(lang, { title: m.faqTitle, path: "/faq", description: m.faqDescription, image: "/faq/opengraph-image" });
 }
 
 export async function FaqPage({ lang }: { lang: Lang }) {

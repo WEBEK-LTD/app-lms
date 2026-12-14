@@ -7,7 +7,7 @@ import { localePath } from "@/i18n/paths";
 import { richText } from "@/i18n/rich";
 import { DELETION_DAYS } from "@/lib/account/deletion";
 import { getContact } from "@/lib/contact";
-import { siteMetadata } from "@/lib/seo";
+import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 
 /**
  * 66 /delete-account (and /ar, /tr): how the people who run an app on
@@ -17,9 +17,9 @@ import { siteMetadata } from "@/lib/seo";
  * 104.8 Also for Yallapp Courier's couriers (#courier): deleting in the app, or by email.
  */
 
-export function deleteAccountMetadata(lang: Lang): Metadata {
+export async function deleteAccountMetadata(lang: Lang): Promise<Metadata> {
   const m = messagesFor(lang).meta;
-  return siteMetadata(lang, { title: m.deleteAccountTitle, description: m.deleteAccountDescription, path: "/delete-account" });
+  return seoPageMetadata(lang, { title: m.deleteAccountTitle, description: m.deleteAccountDescription, path: "/delete-account" });
 }
 
 export async function DeleteAccountPage({ lang }: { lang: Lang }) {

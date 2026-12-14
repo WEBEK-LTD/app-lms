@@ -296,6 +296,8 @@ import type { DemoVisit, LiveActivityEntry } from "../live-activity/types";
 import type { SiteReview } from "../reviews/types";
 // The app-builder bot
 import type { BotPhrase, BotUnmatched, BotUnmatchedStatus } from "../bot/types";
+import type { SeoChange, SeoField, SeoOverride, SeoRun, SeoRunListItem } from "../seo-bot/types";
+import type { Lang } from "../../i18n/config";
 import type { MatchedStep } from "../bot/intents";
 // 104.8.2 Yallapp Courier
 import type { CourierAccount, CourierChallenge, CourierDevice, CourierDevicePatch } from "./types";
@@ -2954,4 +2956,27 @@ export interface DataStore {
   listCustomAppLooks(customAppId: string): Promise<CustomAppLook[]>;
   saveCustomAppLook(look: CustomAppLook): Promise<void>;
   deleteCustomAppLook(appId: string): Promise<CustomAppLook | null>;
+  // 269 Admin › SEO (lib/seo-bot): the pages' own titles and descriptions, the bot's changes and its runs.
+  /** Every override (a few hundred at most), for the website's metadata and the bot. */
+  listSeoOverrides(): Promise<SeoOverride[]>;
+  getSeoOverride(path: string, lang: Lang): Promise<SeoOverride | null>;
+  /** Adds or replaces the page's override. */
+  saveSeoOverride(override: SeoOverride): Promise<void>;
+  /** False when there was none. */
+  deleteSeoOverride(path: string, lang: Lang): Promise<boolean>;
+  addSeoChange(change: Omit<SeoChange, "id">): Promise<SeoChange>;
+  getSeoChange(id: number): Promise<SeoChange | null>;
+  /** The latest first; one page's (and field's), or a run's, or all. */
+  listSeoChanges(filter: { path?: string; lang?: Lang; field?: SeoField; runId?: string; offset: number; limit: number }): Promise<{ items: SeoChange[]; total: number }>;
+  /** Marks it undone, once: false when it already was (or isn't there). */
+  markSeoChangeUndone(id: number, by: string, at: Date): Promise<boolean>;
+  /** Adds or replaces a run. */
+  saveSeoRun(run: SeoRun): Promise<void>;
+  getSeoRun(id: string): Promise<SeoRun | null>;
+  /** The latest first, without their large parts. */
+  listSeoRuns(limit: number): Promise<SeoRunListItem[]>;
+  /** The latest run that has this part (an audit, keywords), with every part. */
+  latestSeoRunWith(part: "audit" | "keywords" | "any"): Promise<SeoRun | null>;
+  /** Runs started before then go, except the latest `keep`. How many went. */
+  deleteSeoRunsBefore(before: Date, keep: number): Promise<number>;
 }
