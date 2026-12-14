@@ -1792,6 +1792,12 @@ export interface StudioHeader {
   /** 258 The masthead's date, by day and by night; missing, the page's muted text. 258 B The band's line under its title. */
   accent?: string | null;
   dark_accent?: string | null;
+  /**
+   * 267 The premium title's own face: its family (a free font, downloaded as the pages' are) and weight, on the
+   * large, photo, search and glass styles (Nakhla School's look C: its titles in Playfair Display). Missing, the
+   * app's font; apps before it and Arabic titles keep the app's.
+   */
+  font?: Pick<StudioFont, "family" | "weight"> | null;
   // ——— end 130.20 premium chrome ———
   /**
    * 208 The page its menu button opens (a page's address, the category menu's), full screen over

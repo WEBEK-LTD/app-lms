@@ -2279,6 +2279,7 @@ export const en = {
   },
   // ——— 130.13–130.18 The Signature looks of Nakhla School, Rawaq Academy and Ufuq Academy ———
   tpl_school_signature_a: "Morning edition",
+  tpl_school_signature_c: "The crest",
   tpl_school_signature_b: "Family passes",
   tpl_instructors_signature_a: "Faculty index",
   tpl_instructors_signature_b: "On air",
@@ -2303,6 +2304,7 @@ export const en = {
   lw_ringResume: "Resume lesson",
   tpl_premium_academy_signature_a: "Night cinema",
   tpl_premium_academy_signature_b: "Gold ring",
+  tplText_school_signature_c: "The whole app, new: the school's building under a palm-green shade with the greeting and the children, the chosen child's day, the school bus live, the family's shortcuts, the school's news and the forms to sign, each part rising into place; titles in a serif, every page and the bar in green and brass.",
   tplText_school_signature_a: "The whole app: the school gate's photo with the children and the family's greeting, the news ticker, today at school and the forms to sign; every page, the bar and the menus in navy and gold.",
   tplText_school_signature_b: "The whole app: the chosen child's day as a pass, the school bus, the forms to sign and the news side by side; every page, the frosted bar and the menus in cool blue.",
   tplText_instructors_signature_a: "The whole app: the library's photo with Real teachers. Real skills., the teachers as an index and the popular courses as photo cards; every page, the dark green bar and the menus in green and gold.",
@@ -4644,6 +4646,7 @@ export const ar: Messages = {
   },
   // ——— 130.13–130.18 The Signature looks of Nakhla School, Rawaq Academy and Ufuq Academy ———
   tpl_school_signature_a: "طبعة الصبح",
+  tpl_school_signature_c: "شعار المدرسة",
   tpl_school_signature_b: "كروت العيلة",
   tpl_instructors_signature_a: "دليل المدرسين",
   tpl_instructors_signature_b: "على الهوا",
@@ -4668,6 +4671,7 @@ export const ar: Messages = {
   lw_ringResume: "تابع الدرس",
   tpl_premium_academy_signature_a: "سينما بالليل",
   tpl_premium_academy_signature_b: "الحلقة الدهبي",
+  tplText_school_signature_c: "التطبيق كله، جديد: مبنى المدرسة تحت ضل أخضر مع التحية والأولاد، يوم الطفل، باص المدرسة مباشر، اختصارات العيلة، أخبار المدرسة والنماذج اللي محتاجة توقيع، كل جزء بيطلع مكانه بهدوء؛ العناوين بخط سيريف، وكل صفحة والشريط بالأخضر والنحاسي.",
   tplText_school_signature_a: "التطبيق كله: صورة باب المدرسة مع الأولاد وتحية العيلة، شريط الأخبار، النهارده في المدرسة والنماذج اللي محتاجة توقيع؛ كل صفحة والشريط والمنيوهات بالكحلي والدهبي.",
   tplText_school_signature_b: "التطبيق كله: يوم الطفل كأنه كارت، باص المدرسة، النماذج والأخبار جنب بعض؛ كل صفحة والشريط المتلج والمنيوهات بالأزرق الهادي.",
   tplText_instructors_signature_a: "التطبيق كله: صورة المكتبة مع مدرسين حقيقيين. مهارات حقيقية.، المدرسين في فهرس والكورسات المشهورة في كروت بصور؛ كل صفحة والشريط الأخضر الغامق والمنيوهات بالأخضر والدهبي.",
@@ -7005,6 +7009,7 @@ export const tr: Messages = {
   },
   // ——— 130.13–130.18 The Signature looks of Nakhla School, Rawaq Academy and Ufuq Academy ———
   tpl_school_signature_a: "Sabah baskısı",
+  tpl_school_signature_c: "Okul arması",
   tpl_school_signature_b: "Aile kartları",
   tpl_instructors_signature_a: "Öğretmen dizini",
   tpl_instructors_signature_b: "Yayında",
@@ -7029,6 +7034,7 @@ export const tr: Messages = {
   lw_ringResume: "Derse devam et",
   tpl_premium_academy_signature_a: "Gece sineması",
   tpl_premium_academy_signature_b: "Altın halka",
+  tplText_school_signature_c: "Uygulamanın tamamı, yeni: palmiye yeşili bir gölge altında okul binası, selam ve çocuklar, seçilen çocuğun günü, canlı okul servisi, ailenin kısayolları, okulun haberleri ve imzalanacak formlar, her bölüm yerine süzülerek; başlıklar serif yazıyla, her sayfa ve çubuk yeşil ve pirinç renginde.",
   tplText_school_signature_a: "Uygulamanın tamamı: çocuklar ve ailenin selamıyla okul kapısının fotoğrafı, haber bandı, bugün okulda ve imzalanacak formlar; her sayfa, çubuk ve menüler lacivert ve altın renginde.",
   tplText_school_signature_b: "Uygulamanın tamamı: seçilen çocuğun günü bir kart gibi, okul servisi, imzalanacak formlar ve haberler yan yana; her sayfa, buzlu çubuk ve menüler serin mavide.",
   tplText_instructors_signature_a: "Uygulamanın tamamı: Gerçek öğretmenler. Gerçek beceriler. yazılı kütüphane fotoğrafı, dizin halinde öğretmenler ve fotoğraflı popüler kurslar; her sayfa, koyu yeşil çubuk ve menüler yeşil ve altın renginde.",

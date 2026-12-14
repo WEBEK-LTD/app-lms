@@ -171,7 +171,7 @@ function StudioSection({ text, ids, adding }: { text: DashboardText; ids: readon
                   {second ? <Phone src={second.src} alt={second.alt} width={128} height={278} border={5} radius={20} frame={STUDIO.frame} className="absolute top-12 left-1/2 ml-[6px] rotate-[6deg] opacity-90 shadow-[0_18px_40px_rgba(0,0,0,0.35)]" style={{ zIndex: 0 }} /> : null}
                   {second ? (
                     <span className="absolute end-3.5 top-3.5 z-[2] flex h-[26px] items-center rounded-[13px] px-2.5 text-xs font-bold" style={{ border: `1px solid ${STUDIO.goldLine}`, color: STUDIO.gold, background: STUDIO.card }} data-looks={looks.map((l) => l.look).join(" ")}>
-                      {t("start.lookCount")}
+                      {looks.length > 2 ? t("start.lookCountMany", { count: looks.length }) : t("start.lookCount")}
                     </span>
                   ) : null}
                   {/* Above both phones, so the badge is never under them. */}

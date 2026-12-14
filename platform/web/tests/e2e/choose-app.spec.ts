@@ -325,7 +325,9 @@ test("in Arabic and dark, Studio's New project opens the same page with Studio c
 test("every Studio demo shows its two looks, and Masar Rides started in its look B is the horizon", async () => {
   await own.goto("/start?new=1&for=studio");
   // Each Studio card shows both looks.
-  for (const id of STUDIO) await expect(own.locator(`[data-section="studio"] a[data-demo="${id}"] [data-looks]`)).toHaveAttribute("data-looks", "a b");
+  // 267 The school has a third look, The crest, between its A and B.
+  for (const id of STUDIO) await expect(own.locator(`[data-section="studio"] a[data-demo="${id}"] [data-looks]`)).toHaveAttribute("data-looks", id === "school" ? "a c b" : "a b");
+  await expect(own.locator('[data-section="studio"] a[data-demo="school"] [data-looks]')).toHaveText("3 looks");
   await own.locator('[data-section="studio"] a[data-demo="rides"]').click();
   await expect(own.getByRole("heading", { level: 1, name: "Masar Rides" })).toBeVisible();
   // Look A (the demo) chosen, its picture and name; look B a tap away.

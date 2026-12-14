@@ -5,6 +5,7 @@ import 'dart:ui' show Color;
 import 'course_screens_models.dart';
 import 'json.dart';
 import 'launch_models.dart';
+import 'page_models.dart' show StudioFont;
 
 /// 118.3 `Config.screens`: a Yallapp Studio app's sign-in screen and
 /// account menu, as its owner designed them in Studio. Texts are per
@@ -507,6 +508,7 @@ class SystemScreensLook {
     required this.look,
     this.screens = const {},
     this.imageUrl,
+    this.font,
   });
 
   /// Null for none, or a look this app doesn't know.
@@ -526,6 +528,7 @@ class SystemScreensLook {
             if (raw[s.wire] == 'classic') s: null else s: ?pick(raw[s.wire]),
       },
       imageUrl: image is String && image.startsWith('http') ? image : null,
+      font: StudioFont.tryParse(value['font']),
     );
   }
 
@@ -534,6 +537,9 @@ class SystemScreensLook {
   /// A screen with its own look; null there, the screen's own (classic).
   final Map<SystemScreen, SystemLook?> screens;
   final String? imageUrl;
+
+  /// 267 The titles' own face (its family and weight); null, the app's.
+  final StudioFont? font;
 
   /// The look [screen] has; null, its own.
   SystemLook? lookFor(SystemScreen screen) =>

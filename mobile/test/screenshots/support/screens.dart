@@ -19,6 +19,7 @@ import 'premium_academy.dart';
 import 'studio_demo.dart';
 import 'demo_images.dart';
 import 'map_tiles.dart';
+import 'page_fonts.dart';
 import 'shot.dart';
 import 'zad.dart';
 
@@ -1160,6 +1161,43 @@ final websiteShots = <Shot>[
         overrides: _nakhlaMorning,
         shadows: true,
       ),
+  // 267 Nakhla School's look C, the crest (new beside A and B): its home
+  // by day and by night, and the website's school story in it: the Parent
+  // tab, the bus, the homework, the library, the fees, the news, a
+  // teacher's attendance and payslip (its titles in Playfair Display).
+  for (final dark in [false, true])
+    _crest('school-sig-c-home${dark ? '-dark' : ''}', dark: dark),
+  // The home further down: the bus live, the shortcuts and the news.
+  _crest(
+    'school-c-home',
+    after: (tester, router) async => _scrollDown(tester, 370),
+  ),
+  _crest(
+    'school-c-parent',
+    after: (tester, router) async => router.go('/parent'),
+  ),
+  _crest(
+    'school-c-bus',
+    map: true,
+    location: '/school/bus?student=11',
+    mapTiles: true,
+    mapCenter: (lat: 29.9641, lng: 31.2531),
+  ),
+  _crest('school-c-homework', location: '/school/homework'),
+  _crest('school-c-library', location: '/school/library'),
+  _crest('school-c-fees', location: '/school/fees?student=11'),
+  _crest('school-c-news', location: '/school/news'),
+  _crest(
+    'school-c-classroom',
+    staffApp: false,
+    location: '/classroom/class/2/attendance',
+  ),
+  _crest(
+    'school-c-payslip',
+    appName: 'Nakhla School Staff',
+    build: _staffApp,
+    location: '/staff/payslip/42',
+  ),
   for (final (name, look) in [
     ('teachers-sig-a', StudioDemo.signature('teachers', 'a')),
     ('teachers-sig-b', StudioDemo.signature('teachers', 'b')),
@@ -1290,6 +1328,59 @@ final websiteShots = <Shot>[
     after: (tester, router) async => router.go('/trips'),
   ),
 ];
+
+/// 267 The page scrolled [by] points, its parts' entrances played.
+Future<void> _scrollDown(WidgetTester tester, double by) async {
+  final list = find
+      .byWidgetPredicate(
+        (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+      )
+      .first;
+  final position = (tester.state(list) as ScrollableState).position;
+  position.jumpTo(by.clamp(0.0, position.maxScrollExtent));
+  for (var i = 0; i < 8; i++) {
+    await tester.pump(const Duration(milliseconds: 200));
+  }
+}
+
+/// 267 A shot of Nakhla School's look C (the crest), at 08:10 on a school
+/// day, its serif from the platform's copy kept with the tests.
+Shot _crest(
+  String name, {
+  bool dark = false,
+  bool map = false,
+  bool staffApp = true,
+  String appName = 'Nakhla School',
+  String? location,
+  bool mapTiles = false,
+  ({double lat, double lng})? mapCenter,
+  BuildConfigData Function(BuildConfigData build)? build,
+  Future<void> Function(WidgetTester tester, GoRouter router)? after,
+}) {
+  final look = StudioDemo.signature('school', 'c');
+  return Shot(
+    name,
+    dark: dark,
+    api: () => nakhlaStudioApi(
+      map: map,
+      staffApp: staffApp,
+      look: look,
+      primaryColor: '#173B2F',
+    ),
+    appName: appName,
+    build: build,
+    appType: AppType.school,
+    // Its homework's crayons too (public/toys-photos, CC0).
+    prepare: (tester) =>
+        look.prepare(tester, const ['/toys-photos/crayons-pastel.jpg']),
+    overrides: [..._nakhlaMorning, ...pageFontOverrides],
+    location: location,
+    mapTiles: mapTiles,
+    mapCenter: mapCenter,
+    shadows: true,
+    after: after,
+  );
+}
 
 /// 128 Nakhla School's approved home at 08:10 on a school day: Maths now,
 /// Arabic next.

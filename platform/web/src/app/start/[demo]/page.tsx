@@ -160,16 +160,19 @@ function studioLook(demo: DemoId, asked: string | string[] | undefined): Signatu
  */
 function LookChooser({ text, demo, chosen, adding }: { text: DashboardText; demo: DemoId; chosen: SignatureLook; adding: boolean }) {
   const { t } = text;
+  const shots = lookShots(text, demo);
+  // 267 A demo with more than two looks says how many.
+  const many = shots.length > 2;
   return (
     <section aria-labelledby="pk-looks" className="flex flex-col gap-2.5" data-looks="">
       <div className="flex flex-col gap-0.5">
         <h2 id="pk-looks" className="m-0 text-lg font-extrabold">
-          {t("start.looks")}
+          {many ? t("start.looksMany", { count: shots.length }) : t("start.looks")}
         </h2>
-        <p className="m-0 text-sm text-[var(--pk-ink2)]">{t("start.looksText")}</p>
+        <p className="m-0 text-sm text-[var(--pk-ink2)]">{many ? t("start.looksTextMany") : t("start.looksText")}</p>
       </div>
       <ul className="m-0 grid list-none grid-cols-2 gap-2.5 p-0">
-        {lookShots(text, demo).map((shot) => {
+        {shots.map((shot) => {
           const on = shot.look === chosen;
           const inner = (
             <>

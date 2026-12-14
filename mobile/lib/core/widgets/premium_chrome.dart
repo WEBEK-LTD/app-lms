@@ -484,7 +484,12 @@ class ChromeHeaderBar extends StatelessWidget {
     this.collapses = true,
     this.accent,
     this.name,
+    this.titleFont,
   });
+
+  /// 267 The title's own face (the header's `font`: its family and
+  /// weight), on the large, photo, search and glass styles; null, the app's.
+  final TextStyle? titleFont;
 
   /// 258 The masthead's date colour; null, the page's muted text.
   final Color? accent;
@@ -637,7 +642,11 @@ class ChromeHeaderBar extends StatelessWidget {
       title,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
-      style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: ink),
+      style: TextStyle(
+        fontSize: 17,
+        fontWeight: FontWeight.w800,
+        color: ink,
+      ).merge(titleFont),
     );
     final Widget middle = switch (style) {
       ChromeHeaderStyle.brand => Center(child: mark ?? compact),
@@ -736,7 +745,7 @@ class ChromeHeaderBar extends StatelessWidget {
                                 fontWeight: FontWeight.w800,
                                 letterSpacing: -0.6,
                                 color: ink,
-                              ),
+                              ).merge(titleFont),
                             ),
                             if (style == ChromeHeaderStyle.large && hasLine)
                               Text(
