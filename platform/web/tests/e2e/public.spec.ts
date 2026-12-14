@@ -583,7 +583,7 @@ test("search engines get the sitemap, robots.txt, canonical addresses, link prev
 
   await page.goto("/pricing");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/pricing$/);
-  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Pricing · Yallapp");
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Pricing: Android and iOS app builder plans · Yallapp");
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", /\/pricing$/);
   await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute("content", "Yallapp");
   await expect(page.locator('meta[property="og:type"]')).toHaveAttribute("content", "website");
@@ -756,7 +756,7 @@ test("93.2 the documentation's search finds words inside the articles, in every 
   // Enter searches every article's text.
   await menu.getByPlaceholder("Search the documentation").press("Enter");
   await expect(page).toHaveURL(/\/docs\/search\?q=loyalty\+points$/);
-  await expect(page.getByRole("status")).toContainText(/\d+ articles? mentions? “loyalty points”\./);
+  await expect(page.getByRole("status").filter({ hasText: /articles? mentions?/ })).toContainText(/\d+ articles? mentions? “loyalty points”\./);
   const first = page.locator("[data-doc-hit]").first();
   await expect(first).toHaveAttribute("data-doc-hit", "store-orders");
   await expect(first).toContainText("Loyalty points");
@@ -764,7 +764,7 @@ test("93.2 the documentation's search finds words inside the articles, in every 
   await expect(page).toHaveURL(/\/docs\/store-orders$/);
 
   await page.goto("/docs/search?q=zzqxv");
-  await expect(page.getByRole("status")).toHaveText("No article mentions “zzqxv”. Try other words.");
+  await expect(page.getByRole("status").filter({ hasText: "zzqxv" })).toHaveText("No article mentions “zzqxv”. Try other words.");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 
   await page.goto(`/ar/docs/search?q=${encodeURIComponent("نقاط الولاء")}`);

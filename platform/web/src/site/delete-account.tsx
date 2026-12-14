@@ -8,6 +8,8 @@ import { richText } from "@/i18n/rich";
 import { DELETION_DAYS } from "@/lib/account/deletion";
 import { getContact } from "@/lib/contact";
 import { seoPageMetadata } from "@/lib/seo-bot/overrides";
+import { JsonLdScript } from "@/components/json-ld";
+import { breadcrumbLd, siteUrl } from "@/lib/seo";
 
 /**
  * 66 /delete-account (and /ar, /tr): how the people who run an app on
@@ -42,6 +44,8 @@ export async function DeleteAccountPage({ lang }: { lang: Lang }) {
   const [courierBeforeEmail, courierAfterEmail] = m.courierEmail.split("{email}");
   return (
     <DocLayout groups={legalNav(lang)} current={localePath(lang, "/delete-account")} lang={lang}>
+      {/* 268 Its place below the home page for search results. */}
+      <JsonLdScript data={breadcrumbLd(siteUrl(), [{ name: m.title, path: "/delete-account" }], lang === "en" ? undefined : lang)} />
       <DocTitle>{m.title}</DocTitle>
       <p>{m.intro}</p>
       <p className="!m-0 flex gap-2.5 rounded-xl bg-peach px-4 py-3 text-[15px] text-ink-2">

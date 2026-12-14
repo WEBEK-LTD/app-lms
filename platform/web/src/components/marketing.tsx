@@ -16,6 +16,7 @@ import { breadcrumbLd, siteUrl } from "@/lib/seo";
 
 /** The marketing pages that are one step below the home page, by the header's `current`, and their address. */
 const TRAIL_PATHS: Partial<Record<SitePage, string>> = {
+  solutions: "/solutions",
   features: "/features",
   integrations: "/integrations",
   how: "/how-it-works",
@@ -34,13 +35,14 @@ function pageTrail(lang: Lang, current: SitePage | undefined, trail: { name: str
   if (!current || !path) return null;
   const nav = messagesFor(lang).nav;
   const names: Partial<Record<SitePage, string>> = {
+    solutions: nav.solutions,
     features: nav.features,
     integrations: nav.integrations,
     how: nav.how,
     studio: messagesFor(lang).studio.metaTitle,
     pricing: nav.pricing,
     demo: nav.demo,
-    faq: messagesFor(lang).meta.faqTitle,
+    faq: nav.faq,
     contact: nav.contact,
   };
   return [{ name: names[current]!, path }];

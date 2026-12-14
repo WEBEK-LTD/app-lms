@@ -30,9 +30,16 @@ import { StudioPlansBand } from "@/site/studio-plans-band";
 import { templatesText } from "./templates-text";
 import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 
+/** 268 The page's title in search results: what it is, not only its name. */
+const STUDIO_SEO_TITLE: Record<Lang, string> = {
+  en: "Yallapp Studio: design your own mobile app",
+  ar: "Yallapp Studio: صمّم تطبيق جوال خاصًا بك",
+  tr: "Yallapp Studio: kendi mobil uygulamanızı tasarlayın",
+};
+
 export async function studioMetadata(lang: Lang): Promise<Metadata> {
   const m = messagesFor(lang).studio;
-  return seoPageMetadata(lang, { title: m.metaTitle, description: m.metaDescription, path: "/yallapp-studio", image: "/yallapp-studio/opengraph-image" });
+  return seoPageMetadata(lang, { title: STUDIO_SEO_TITLE[lang], description: m.metaDescription, path: "/yallapp-studio", image: "/yallapp-studio/opengraph-image" });
 }
 
 export async function studioDemoMetadata(lang: Lang): Promise<Metadata> {

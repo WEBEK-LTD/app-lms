@@ -167,9 +167,16 @@ const WORDS: Record<Lang, Words> = {
   },
 };
 
+/** 268 The page's title in search results: what it is, not only its name. */
+const COURIER_SEO_TITLE: Record<Lang, string> = {
+  en: "Yallapp Courier: the app for delivery couriers",
+  ar: "Yallapp Courier: تطبيق المندوبين لشركات التوصيل",
+  tr: "Yallapp Courier: teslimat kuryeleri için uygulama",
+};
+
 export async function courierPageMetadata(lang: Lang): Promise<Metadata> {
   const w = WORDS[lang];
-  return seoPageMetadata(lang, { title: w.title, description: w.description, path: "/yallapp-courier" });
+  return seoPageMetadata(lang, { title: COURIER_SEO_TITLE[lang], description: w.description, path: "/yallapp-courier" });
 }
 
 type Links = { appStore: string | null; googlePlay: string | null };

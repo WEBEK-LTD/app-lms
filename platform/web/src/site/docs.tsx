@@ -58,6 +58,8 @@ export async function DocsIndexPage({ lang }: { lang: Lang }) {
   ] as const;
   return (
     <DocsShell current="/docs" lang={lang}>
+      {/* 268 Its place below the home page for search results. */}
+      <JsonLdScript data={breadcrumbLd(siteUrl(), [{ name: messagesFor(lang).nav.docs, path: "/docs" }], lang === "en" ? undefined : lang)} />
       <div className="flex flex-col gap-3">
         {text.eyebrow ? <span className="flex h-[30px] items-center self-start rounded-[15px] bg-peach px-3 text-[13px] font-bold">{text.eyebrow}</span> : null}
         <h1 className="m-0 text-[32px] leading-[1.1] font-extrabold tracking-[-0.5px] sm:text-[42px]">{text.title}</h1>
@@ -182,7 +184,10 @@ export async function docMetadata(lang: Lang, slug: string): Promise<Metadata> {
   const article = docBySlug(slug);
   if (!article) return {};
   const text = await getSiteContent(article.key, lang);
-  return seoPageMetadata(lang, { title: text.title!, description: text.description!, path: `/docs/${article.slug}`, image: `/docs/${article.slug}/opengraph-image` });
+  // 268 A short summary gets what the page is, so it reads fully in a search result.
+  const tail = { en: "A step-by-step Yallapp guide for your app on Android and iOS.", ar: "دليل Yallapp خطوة بخطوة لتطبيقك على أندرويد وiOS.", tr: "Android ve iOS uygulamanız için adım adım Yallapp rehberi." }[lang];
+  const description = text.description!.length < 100 ? `${text.description!} ${tail}` : text.description!;
+  return seoPageMetadata(lang, { title: text.title!, description, path: `/docs/${article.slug}`, image: `/docs/${article.slug}/opengraph-image` });
 }
 
 function Notice({ children }: { children: ReactNode }) {
@@ -394,6 +399,8 @@ export async function DevelopersPage({ lang }: { lang: Lang }) {
   };
   return (
     <DocsShell current="/developers" lang={lang}>
+      {/* 268 Its place below the home page for search results. */}
+      <JsonLdScript data={breadcrumbLd(siteUrl(), [{ name: m.nav.developers, path: "/developers" }], lang === "en" ? undefined : lang)} />
       <DocArticle>
         <nav aria-label={m.docs.breadcrumb} className="text-sm text-muted">
           <Link href={localePath(lang, "/docs")} className="text-muted">
