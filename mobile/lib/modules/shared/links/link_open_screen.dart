@@ -81,7 +81,8 @@ class _LinkOpenScreenState extends ConsumerState<LinkOpenScreen> {
     _lastToBrowser = (url: widget.url, at: DateTime.now());
     router.push(
       Paths.web,
-      extra: WebPageArgs(url: widget.url, title: uri.host),
+      // 271 The site's address isn't shown above the page: only the close button.
+      extra: WebPageArgs(url: widget.url, title: ''),
     );
   }
 

@@ -5572,3 +5572,11 @@ The owner (14 December 2026): an SEO tool and an automatic SEO bot for the publi
 | [x] | 269.5 The bot (`lib/seo-bot/bot.ts`, `POST /api/internal/seo`, `netlify/functions/seo-bot.mts` every hour, a run a day, in steps within a time budget, recorded in Admin › Watching): audit, keywords, changes (`seo_changes`, before and after, reason, keyword), pages rebuilt; pause switch; one-click undo (refused when a newer change replaced it) | `phase269-seo-bot.test.ts` |
 | [x] | 269.6 Admin › SEO (permission `seo.manage`, owner and admin): Overview, Audit, Keywords, Changes (undo, pause), Competitors (seeded from the compare pages), Settings (Search Console connect and disconnect, changes and pages a run, suggestions); in the admin menu and the search palette | `tests/e2e/phase269-seo.spec.ts` |
 | [ ] | 269.7 On the live site, when the owner says: `SEARCH_CONSOLE_CLIENT_ID` and `SEARCH_CONSOLE_CLIENT_SECRET` set, the redirect address added to the Google client, Search Console connected once in Admin › SEO › Settings | — |
+
+## Phase 271: The in-app browser without the site's address
+
+The owner (14 December 2026): a page opened from a link inside the app (a button's link, the mock exam's) showed the site's address above it ("australiandentalacademy.com"); hide it, keep the close button.
+
+| Done | What | Tests |
+| --- | --- | --- |
+| [x] | 271.1 A button's link with no page look of its own (`page_actions.dart`) and a site link opened from outside (`link_open_screen.dart`) open with no title: only the close button above the page, as a link with the owner's look already did | `flutter analyze`; widget tests (own site only, phase 48, phase 152, Stripe sheet) |
