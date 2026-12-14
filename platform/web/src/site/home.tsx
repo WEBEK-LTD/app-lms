@@ -233,7 +233,7 @@ export async function HomePage({ lang }: { lang: Lang }) {
                 data-studio-kind={k.id}
                 className="group flex flex-col gap-4 overflow-hidden rounded-2xl border border-line bg-white p-6 text-midnight no-underline transition-[border-color,box-shadow,translate] duration-200 hover:-translate-y-0.5 hover:border-midnight hover:text-midnight hover:shadow-[0_24px_40px_-28px_rgba(14,13,36,0.4)]"
               >
-                <span className="flex items-center gap-2 self-start rounded-full bg-ember px-2.5 py-0.5 text-[11px] font-bold tracking-[0.5px] text-white uppercase">
+                <span className="flex items-center gap-2 self-start rounded-full bg-ember px-2.5 py-0.5 text-[11px] font-bold tracking-[0.5px] text-midnight uppercase">
                   <Icon name="dashboard_customize" size={14} />
                   Studio
                 </span>
@@ -258,7 +258,7 @@ export async function HomePage({ lang }: { lang: Lang }) {
                 data-studio-kind={k.id}
                 className="group flex flex-col gap-4 overflow-hidden rounded-2xl border border-line bg-white p-6 text-midnight no-underline transition-[border-color,box-shadow,translate] duration-200 hover:-translate-y-0.5 hover:border-midnight hover:text-midnight hover:shadow-[0_24px_40px_-28px_rgba(14,13,36,0.4)]"
               >
-                <span className="flex items-center gap-2 self-start rounded-full bg-ember px-2.5 py-0.5 text-[11px] font-bold tracking-[0.5px] text-white uppercase">
+                <span className="flex items-center gap-2 self-start rounded-full bg-ember px-2.5 py-0.5 text-[11px] font-bold tracking-[0.5px] text-midnight uppercase">
                   <Icon name="dashboard_customize" size={14} />
                   Studio
                 </span>

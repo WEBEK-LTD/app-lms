@@ -7,6 +7,8 @@ import { fillValues } from "@/lib/content/markdown";
 import { DEFAULT_LANG, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { Icon } from "./icon";
+import { JsonLdScript } from "./json-ld";
+import { breadcrumbLd, siteUrl } from "@/lib/seo";
 
 /**
  * Terms, privacy and refund pages: their text from the admin (Website content), with the contact details filled in.
@@ -24,6 +26,8 @@ export async function LegalPage({ contentKey, path, lang = DEFAULT_LANG }: { con
   const m = messagesFor(lang).legal;
   return (
     <DocLayout groups={legalNav(lang)} current={localePath(lang, path)} lang={lang}>
+      {/* 268 Its place below the home page for search results. */}
+      <JsonLdScript data={breadcrumbLd(siteUrl(), [{ name: text.title!, path }], lang === "en" ? undefined : lang)} />
       <DocTitle>{text.title}</DocTitle>
       <LastUpdated date={text.updated!} lang={lang} />
       {lang !== "en" ? (

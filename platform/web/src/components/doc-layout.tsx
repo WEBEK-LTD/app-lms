@@ -57,7 +57,7 @@ export function DocLayout({
           {children}
         </article>
       </main>
-      <SiteFooter lang={lang} />
+      <SiteFooter full lang={lang} />
     </div>
   );
 }

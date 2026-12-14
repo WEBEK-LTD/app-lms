@@ -85,7 +85,7 @@ function MenuHeading({ children, wide }: { children: string; wide?: boolean }) {
 }
 
 function NewBadge({ children }: { children: string }) {
-  return <span className="rounded-full bg-ember px-1.5 py-px text-[11px] leading-4 font-bold text-white">{children}</span>;
+  return <span className="rounded-full bg-ember px-1.5 py-px text-[11px] leading-4 font-bold text-midnight">{children}</span>;
 }
 
 function MenuItems({ items, current, onPick, wide }: { items: SiteLink[]; current?: SitePage; onPick: () => void; wide?: boolean }) {
