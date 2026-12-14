@@ -15,9 +15,10 @@ import 'studio_demo.dart';
 /// (test/support/showroom/api.json), both written by
 /// platform/web/tests/unit/phase260-showroom-shots.test.ts.
 
-/// The three templates' projects, by their name.
+/// The three templates' projects and 266 the two premium ones (Majd,
+/// Raya), by their name.
 final showroomProjects = {
-  for (final name in const ['diwan', 'mizan', 'layan'])
+  for (final name in const ['diwan', 'mizan', 'layan', 'majd', 'raya'])
     name: StudioDemo.file('showroom/$name.json'),
 };
 
@@ -30,6 +31,9 @@ DemoApi showroomStudioApi(String template) {
     primaryColor: switch (template) {
       'mizan' => '#E1251B',
       'layan' => '#4A6378',
+      // 266 The premium two.
+      'majd' => '#8C6A32',
+      'raya' => '#0D0D0D',
       _ => '#16130F',
     },
     lists: {

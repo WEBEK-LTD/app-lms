@@ -16,6 +16,7 @@ import { showroomPageItems } from "@/lib/showroom/page-items";
 import { makeShowroomSamples } from "@/lib/showroom/samples";
 import { en as appEn } from "@/lib/studio/app-words";
 import { TEMPLATES, type SectionContext, type SectionWord } from "@/lib/studio/sections";
+import { SHOWROOM_PREMIUM_IDS } from "@/lib/studio/showroom-premium";
 import { SHOWROOM_TEMPLATE_IDS } from "@/lib/studio/showroom-templates";
 import { startLayout } from "@/lib/studio/start";
 import { STUDIO_SOLUTIONS, screenSrc, WEBP_SCREENS } from "@/lib/marketing";
@@ -131,7 +132,8 @@ describe("260.8 the car showroom's pictures for the website (mobile/test/support
     check("api.json", `${JSON.stringify(out, null, 1)}\n`);
   });
 
-  it.each(SHOWROOM_TEMPLATE_IDS)("%s: the project its template starts, its lists filled with the sample cars", async (id) => {
+  // 266 And the two premium templates, Majd and Raya (mobile/test/support/showroom/majd.json, raya.json).
+  it.each([...SHOWROOM_TEMPLATE_IDS, ...SHOWROOM_PREMIUM_IDS])("%s: the project its template starts, its lists filled with the sample cars", async (id) => {
     const { store, app } = await showroom();
     const template = TEMPLATES.find((t) => t.id === id)!;
     // The same ids each time, so the file stays the same until the template changes.

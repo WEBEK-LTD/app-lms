@@ -1648,6 +1648,10 @@ export const en = {
   tplText_showroom_mizan: "A car showroom as a spec sheet: graphite cells, the featured car with its specs, the makes, the arrivals, renting and selling, with one signal red.",
   tpl_showroom_layan: "Layan",
   tplText_showroom_layan: "A calm car showroom: the evening's greeting, a car chosen for you, the makes as pills, the arrivals across, in sand, espresso and slate blue with a floating bar.",
+  tpl_showroom_majd: "Majd",
+  tplText_showroom_majd: "A car showroom as a night gallery: a cover that grows under the night, New, Used and For rent hanging over it, the collection as tall photo cards, the makes running by, the cars by the day and the showroom by appointment, in bone and champagne.",
+  tpl_showroom_raya: "Raya",
+  tplText_showroom_raya: "A bold car showroom by day: a large headline, covers that turn by themselves, the test drive, renting and selling as tiles, the cars just arrived, renting on an ink band and selling on signal orange.",
   // 130.1–130.6 The Signature looks of Sofra Eats, Zad and Sahm Express, whole projects.
   tplText_food_signature_a: "The whole app as Sofra's editorial menu: tonight's dishes set huge on a photo slider, the order on its way, the restaurants, a price list and a glass bar.",
   tplText_food_signature_b: "The whole app as Sofra's bento table: the order in a gold ring, the cuisines as a photo bento, a running band of dishes and a dark floating bar.",
@@ -4019,6 +4023,10 @@ export const ar: Messages = {
   tplText_showroom_mizan: "معرض سيارات على هيئة ورقة مواصفات: خانات جرافيت، والعربية المميزة بمواصفاتها، والماركات، واللي وصل حديثاً، والإيجار والبيع، بأحمر واحد للإشارة.",
   tpl_showroom_layan: "ليان",
   tplText_showroom_layan: "معرض سيارات هادي: تحية المسا، وعربية مختارة ليك، والماركات كحبوب، واللي وصل حديثاً بالعرض، بالرملي والإسبريسو والأزرق الأردوازي وشريط عائم.",
+  tpl_showroom_majd: "مجد",
+  tplText_showroom_majd: "معرض سيارات على هيئة جاليري بالليل: غلاف بيكبر ببطء تحت الليل، وجديدة ومستعملة وللإيجار فوق طرفه، والمجموعة كروت صور طويلة، والماركات بتجري، والعربيات باليوم، والمعرض بموعد، بالعاجي والشمبانيا.",
+  tpl_showroom_raya: "راية",
+  tplText_showroom_raya: "معرض سيارات جريء بالنهار: عنوان كبير، وأغلفة بتتقلب لوحدها، وتجربة القيادة والإيجار والبيع كمربعات، واللي وصل حديثاً، والإيجار على شريط حبر والبيع على البرتقالي.",
   // 130.1–130.6 The Signature looks of Sofra Eats, Zad and Sahm Express, whole projects.
   tplText_food_signature_a: "التطبيق كله بمنيو سفرة على طريقة المجلات: أطباق الليلة بخط كبير على سلايدر صور، والطلب اللي في الطريق، والمطاعم، وقايمة أسعار، وشريط زجاجي.",
   tplText_food_signature_b: "التطبيق كله بسفرة بنتو: الطلب جوه دايرة دهبي، والمطابخ كبنتو صور، وشريط أطباق بيتحرك، وشريط عائم غامق.",
@@ -6380,6 +6388,10 @@ export const tr: Messages = {
   tplText_showroom_mizan: "Bir teknik föy gibi otomobil galerisi: grafit hücreler, özellikleriyle öne çıkan araç, markalar, yeni gelenler, kiralama ve satış; tek bir sinyal kırmızısıyla.",
   tpl_showroom_layan: "Layan",
   tplText_showroom_layan: "Sakin bir otomobil galerisi: akşam selamı, senin için seçilen araç, hap şeklinde markalar, yan yana yeni gelenler; kum, espresso ve arduvaz mavisi, yüzen bir çubukla.",
+  tpl_showroom_majd: "Majd",
+  tplText_showroom_majd: "Bir gece galerisi gibi otomobil galerisi: gecenin altında yavaşça büyüyen bir kapak, üzerinde Sıfır, İkinci el ve Kiralık; uzun fotoğraf kartlarıyla koleksiyon, akan markalar, günlük araçlar ve randevuyla galeri; kemik beyazı ve şampanya.",
+  tpl_showroom_raya: "Raya",
+  tplText_showroom_raya: "Gündüzün cesur otomobil galerisi: büyük bir başlık, kendiliğinden dönen kapaklar, kutucuk olarak test sürüşü, kiralama ve satış, yeni gelenler, mürekkep bir bantta kiralama ve sinyal turuncusunda satış.",
   // 130.1–130.6 The Signature looks of Sofra Eats, Zad and Sahm Express, whole projects.
   tplText_food_signature_a: "Uygulamanın tamamı Sofra'nın editoryal menüsüyle: fotoğraf kaydırıcısında iri yazılı bu akşamın yemekleri, yoldaki sipariş, restoranlar, fiyat listesi ve cam çubuk.",
   tplText_food_signature_b: "Uygulamanın tamamı Sofra'nın bento sofrasıyla: altın halkada sipariş, fotoğraf bentosu olarak mutfaklar, akan yemek bandı ve koyu yüzen çubuk.",

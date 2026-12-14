@@ -26,7 +26,7 @@ type Lang = "en" | "ar" | "tr";
 type Texts = Record<Lang, string>;
 
 /** A template's colours by day and by night. */
-interface ShowroomInk {
+export interface ShowroomInk {
   page: string;
   darkPage: string;
   /** A second ground (Diwan's paper, the cells' surface). */
@@ -128,7 +128,7 @@ export const SHOWROOM_MARKS: Record<ShowroomTemplateId, string> = {
 };
 
 /** The makes the templates offer as a way in (names, the same in every language). */
-const MAKES = ["Mercedes-Benz", "Porsche", "Lexus", "Range Rover", "Toyota", "BMW"] as const;
+export const MAKES = ["Mercedes-Benz", "Porsche", "Lexus", "Range Rover", "Toyota", "BMW"] as const;
 
 const sides = (top: number, end: number, bottom: number, start: number): StudioSides => ({ top, end, bottom, start });
 const pad = (v: number, h: number): StudioSides => sides(v, h, v, h);
@@ -143,16 +143,16 @@ export function showroomPhoto(ctx: SectionContext, name: ShowroomPhoto): string 
 }
 
 /** The photo's element, or none where there is no photo. */
-function pictured(url: string | null, make: (url: string) => StudioNode): StudioNode[] {
+export function pictured(url: string | null, make: (url: string) => StudioNode): StudioNode[] {
   return url ? [make(url)] : [];
 }
 
-function idOf(ctx: SectionContext): () => string {
+export function idOf(ctx: SectionContext): () => string {
   return () => (ctx.newId ?? newNodeId)();
 }
 
 /** Helpers bound to one template's colours. */
-function kit(ctx: SectionContext, k: ShowroomInk) {
+export function kit(ctx: SectionContext, k: ShowroomInk) {
   const id = idOf(ctx);
   const say = (word: SectionWord, font: StudioNode["font"], extra: Partial<StudioNode> = {}, muted = false): StudioNode => ({
     id: id(),
@@ -831,22 +831,23 @@ export function layanHome(ctx: SectionContext): StudioPage {
 // ——— The whole project ———
 
 /** The pages after the home on the template's ground, their header in its colours. */
-function pageOn(k: ShowroomInk): (slug: string, page: StudioPage) => StudioPage {
+export function pageOn(k: ShowroomInk): (slug: string, page: StudioPage) => StudioPage {
   return (_slug, page) => ({ ...page, background: k.page, dark_background: k.darkPage });
 }
 
-function pageHeader(k: ShowroomInk): Pick<StudioHeader, "background" | "color" | "dark_background" | "dark_color"> {
+export function pageHeader(k: ShowroomInk): Pick<StudioHeader, "background" | "color" | "dark_background" | "dark_color"> {
   return { background: k.page, color: k.ink, dark_background: k.darkPage, dark_color: k.darkInk };
 }
 
 /** The kind's tabs (Home, Cars, Saved, Bookings, Account) with the template's icons. */
-function showroomTabs(icons: Partial<Record<string, string>>): (tabs: readonly LayoutTab[]) => LayoutTab[] {
+export function showroomTabs(icons: Partial<Record<string, string>>): (tabs: readonly LayoutTab[]) => LayoutTab[] {
   return (tabs) => structuredClone([...tabs]).map((t) => (icons[t.id] ? { ...t, icon: icons[t.id]! } : t));
 }
 
 /** The sign-in and launch screens: the template's photo and words, its mark while the app has no icon of its own. */
-function showroomScreens(options: {
-  id: ShowroomTemplateId;
+export function showroomScreens(options: {
+  /** The template's mark (public/showroom-photos/mark-*.png), its launch screen's until the app has its own icon. */
+  mark: string;
   k: ShowroomInk;
   photo: ShowroomPhoto;
   style: "photo" | "card" | "minimal" | "premium";
@@ -865,7 +866,7 @@ function showroomScreens(options: {
         background_dark: options.launch.dark ? { type: "color", color: options.launch.dark, from: null, to: null, direction: "vertical", image_url: null, overlay: null, text_color: options.k.darkInk } : null,
         // The app's icon; until it has one, the template's mark.
         logo: "icon",
-        logo_url: `${base}${SHOWROOM_MARKS[options.id]}`,
+        logo_url: `${base}${options.mark}`,
         logo_size: "l",
         logo_shape: "rounded",
         title: {},
@@ -890,7 +891,7 @@ export const DIWAN_PROJECT: TemplateProject = {
   tabs: showroomTabs({ cars: "directions_car", saved: "bookmark", bookings: "event_available" }),
   tab_page: pageOn(DIWAN_INK),
   screens: showroomScreens({
-    id: "showroom_diwan",
+    mark: SHOWROOM_MARKS.showroom_diwan,
     k: DIWAN_INK,
     photo: "showroom-hall",
     style: "card",
@@ -912,7 +913,7 @@ export const MIZAN_PROJECT: TemplateProject = {
   tabs: showroomTabs({ home: "dashboard", cars: "directions_car", saved: "bookmark", bookings: "event_available" }),
   tab_page: pageOn(MIZAN_INK),
   screens: showroomScreens({
-    id: "showroom_mizan",
+    mark: SHOWROOM_MARKS.showroom_mizan,
     k: MIZAN_INK,
     photo: "camaro",
     style: "photo",
@@ -933,7 +934,7 @@ export const LAYAN_PROJECT: TemplateProject = {
   tabs: showroomTabs({ cars: "directions_car", saved: "favorite", bookings: "calendar_month" }),
   tab_page: pageOn(LAYAN_INK),
   screens: showroomScreens({
-    id: "showroom_layan",
+    mark: SHOWROOM_MARKS.showroom_layan,
     k: LAYAN_INK,
     photo: "porsche-964",
     style: "premium",
