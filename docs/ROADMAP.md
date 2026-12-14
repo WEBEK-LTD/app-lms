@@ -5590,3 +5590,4 @@ The owner (14 December 2026): a page opened from a link inside the app (a button
 | Done | What | Tests |
 | --- | --- | --- |
 | [x] | 271.1 A button's link with no page look of its own (`page_actions.dart`) and a site link opened from outside (`link_open_screen.dart`) open with no title: only the close button above the page, as a link with the owner's look already did | `flutter analyze`; widget tests (own site only, phase 48, phase 152, Stripe sheet) |
+| [x] | 271.2 Client apps release 20 (`CLIENT_APP_RELEASE`, the owner's go on 14 December 2026): every active client app is rebuilt and sent to Google Play and App Review with the changes since 19 (this one included), a few an hour | `publish-for-all`, `phase61`, `phase142-one-platform` unit tests |
