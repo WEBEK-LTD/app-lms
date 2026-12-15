@@ -26,9 +26,10 @@ use Yallapp\Plugin;
 class Gatekeeper {
 
 	/**
-	 * Routes that stay reachable (134 Yallapp's signed paid orders too: the customer has paid).
+	 * Routes that stay reachable (134 Yallapp's signed paid orders too: the customer has paid; 272
+	 * the owner's change of a website order's status, which is the website's, not the app's).
 	 */
-	const ALWAYS_OPEN = array( '/yallapp/v1/config', '/yallapp/v1/license/refresh', '/yallapp/v1/billing/access', '/yallapp/v1/store/paid-orders' );
+	const ALWAYS_OPEN = array( '/yallapp/v1/config', '/yallapp/v1/license/refresh', '/yallapp/v1/billing/access', '/yallapp/v1/store/paid-orders', '/yallapp/v1/store/site-orders/status' );
 
 	/**
 	 * 68 What a paused app still answers (its plan ended, or the owner's account is suspended):

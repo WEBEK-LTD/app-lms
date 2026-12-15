@@ -17,6 +17,7 @@ import { readerOf, itemWords } from "../updates-view";
 import { bellWords, dashboardTextFor } from "../dashboard-words";
 import { bodyObject, invalid, notFound, OwnerError, type OwnerContext, type OwnerResult } from "./http";
 import { allowedAreas, areasOf, teamCan } from "../team/permissions";
+import { changesSiteOrders, sellsOnSite } from "./site-orders";
 import { businessName } from "../team/service";
 import { isPrimeLicense, ownerAreas, primeGiftOf } from "./sales";
 import { primeGiftActive } from "../admin/prime-gift";
@@ -66,6 +67,10 @@ export function appSummaryJson(ctx: OwnerContext, app: App, plans: Record<Plan, 
     plan: planSummary(plans, license, ctx.deps.now),
     features: {
       orders: areas.orders,
+      // 272 The website's WooCommerce orders (a WordPress app), for the people with Orders.
+      site_orders: sellsOnSite(ctx, app) && teamCan(ctx.access, "orders", app.id),
+      // 272.8 …and their status changes from here (the site's plugin 0.4.61 or later).
+      site_orders_status: changesSiteOrders(ctx, app) && teamCan(ctx.access, "orders", app.id),
       kitchen: areas.kitchen,
       appointments: areas.appointments,
       events: areas.events,

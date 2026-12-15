@@ -36,7 +36,8 @@ NavTab? workTab(BuildContext context, AppSummary app) {
   if (f.appointments) {
     return NavTab(Paths.appointments, AppIcons.appointments, l10n.appointments);
   }
-  if (f.orders) return NavTab(Paths.orders, AppIcons.orders, l10n.orders);
+  // 272 A WordPress shop: its website's orders.
+  if (f.anyOrders) return NavTab(Paths.orders, AppIcons.orders, l10n.orders);
   if (f.donations) {
     return NavTab(Paths.donations, AppIcons.donations, l10n.donations);
   }

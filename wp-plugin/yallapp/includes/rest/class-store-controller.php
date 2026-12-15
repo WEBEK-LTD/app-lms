@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 use WP_REST_Request;
 use WP_REST_Server;
+use Yallapp\Commerce\Site_Order_Status;
+use Yallapp\Commerce\Site_Orders;
 use Yallapp\Store\Catalog;
 use Yallapp\Store\Paid_Order_Request;
 use Yallapp\Store\Paid_Orders;
@@ -18,7 +20,8 @@ use Yallapp\Store\Paid_Orders;
 /**
  * /store/home, /store/categories, /store/products, /store/products/{id}, its reviews,
  * /store/cart and /store/checkout-link, for Store apps on WooCommerce; 134 and Yallapp's
- * `POST /store/paid-orders` for orders paid inside the app.
+ * `POST /store/paid-orders` for orders paid inside the app; 272 Yallapp's
+ * `POST /store/site-orders/status` for the owner's change of a website order's status.
  */
 class Store_Controller extends Controller {
 
@@ -196,6 +199,16 @@ class Store_Controller extends Controller {
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
 				'callback'            => array( $this, 'paid_orders' ),
+				// The signature is the permission: checked in the callback so errors keep the contract's shape.
+				'permission_callback' => $open,
+			)
+		);
+		// 272 Yallapp moves one of the site's orders to another status, for the owner in Yallapp Business.
+		$this->route(
+			'/store/site-orders/status',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'site_order_status' ),
 				// The signature is the permission: checked in the callback so errors keep the contract's shape.
 				'permission_callback' => $open,
 			)
@@ -595,6 +608,51 @@ class Store_Controller extends Controller {
 		// Yallapp may hang up on a slow site; the order is still made, and kept by its reference.
 		ignore_user_abort( true );
 		return $this->result( ( new Paid_Orders() )->handle( $order ) );
+	}
+
+	/**
+	 * 272 POST /store/site-orders/status: Yallapp, signed with the license key, moves one of the
+	 * site's WooCommerce orders to processing, on hold, completed or cancelled for the owner (or a
+	 * team member with Orders) in Yallapp Business. Answers the order as Yallapp takes it.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return \WP_REST_Response
+	 */
+	public function site_order_status( WP_REST_Request $request ) {
+		$key = (string) $this->plugin->settings()->get( 'license_key' );
+		$raw = $request->get_body();
+		if ( ! Site_Order_Status::verify( $key, $request->get_header( 'yallapp_timestamp' ), $request->get_header( 'yallapp_signature' ), $raw, time() ) ) {
+			return self::error( 'invalid_signature', __( 'This request is not signed for this site.', 'yallapp' ), 401 );
+		}
+		$change = Site_Order_Status::parse( json_decode( (string) $raw, true ) );
+		if ( null === $change ) {
+			return self::error( 'invalid_request', __( 'The request is not a valid status change.', 'yallapp' ), 400 );
+		}
+		if ( ! function_exists( 'wc_get_order' ) ) {
+			return self::unavailable();
+		}
+		$order = wc_get_order( $change['order_id'] );
+		// A refund (`WC_Order_Refund`) or a deleted order: not one of the shop's orders.
+		if ( ! $order instanceof \WC_Order ) {
+			return self::error( 'order_not_found', __( 'This order is not on the site.', 'yallapp' ), 404 );
+		}
+		$done = Site_Order_Status::apply( $order, $change );
+		if ( 'invalid_status' === $done ) {
+			return self::error( 'invalid_status', __( 'This order can\'t move to that status.', 'yallapp' ), 409 );
+		}
+		if ( ! is_array( $done ) ) {
+			return self::error( 'not_changed', __( 'The order couldn\'t be changed. Try again.', 'yallapp' ), 500 );
+		}
+		$order    = wc_get_order( $change['order_id'] );
+		$decimals = function_exists( 'wc_get_price_decimals' ) ? (int) wc_get_price_decimals() : 2;
+		$record   = Site_Orders::record( Site_Orders::facts( $order ), false, $decimals );
+		return $this->ok(
+			array(
+				'status'  => $record['status'],
+				'changed' => $done['changed'],
+				'order'   => $record,
+			)
+		);
 	}
 
 	/**

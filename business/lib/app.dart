@@ -313,7 +313,7 @@ PushTarget widgetTarget(Me? me, String appId) {
       ? Paths.foodOrders
       : f.market
       ? Paths.marketTab('orders')
-      : f.orders
+      : f.anyOrders
       ? Paths.orders
       : f.shipments
       ? Paths.shipments

@@ -8,11 +8,22 @@ import '../../core/theme/icons.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
+import 'site_order_screen.dart' show websiteStatusLabel;
 
 /// 59 What an order's next-status buttons say. A restaurant's new order is
-/// accepted (to the kitchen) or declined.
+/// accepted (to the kitchen) or declined. 272.8 A website order's are
+/// WooCommerce's statuses.
 String orderActionLabel(BuildContext context, Order order, String status) {
   final l10n = context.l10n;
+  if (order.isWebsite) {
+    return switch (status) {
+      'processing' => l10n.markProcessing,
+      'on-hold' => l10n.putOnHold,
+      'completed' => l10n.markCompleted,
+      'cancelled' => l10n.cancelOrder,
+      _ => status,
+    };
+  }
   final kitchen = order.kitchen;
   final isNew = kitchen?.step == 'received';
   return switch (status) {
@@ -63,13 +74,19 @@ String orderTone(Order order) =>
 
 /// Moves the order on (asking first before cancelling); null when it
 /// didn't change. 175 Cancelling a paid order asks the owner, every time,
-/// to cancel and refund it or to cancel without a refund.
+/// to cancel and refund it or to cancel without a refund. 272.8 A website
+/// order is changed on the website. [sending]: once asked, as the change
+/// goes.
 Future<Order?> changeOrderStatus(
   BuildContext context,
   WidgetRef ref,
   Order order,
-  String status,
-) async {
+  String status, {
+  VoidCallback? sending,
+}) async {
+  if (order.isWebsite) {
+    return _changeSiteOrder(context, ref, order, status, sending: sending);
+  }
   final l10n = context.l10n;
   bool? refund;
   if (status == 'cancelled') {
@@ -88,6 +105,7 @@ Future<Order?> changeOrderStatus(
       if (!ok) return null;
     }
   }
+  sending?.call();
   try {
     final updated = await ref
         .read(apiProvider)
@@ -103,6 +121,53 @@ Future<Order?> changeOrderStatus(
       showMessage(
         context,
         l10n.orderUpdated(order.label, orderStatusLabel(context, updated)),
+      );
+    }
+    return updated;
+  } on Object catch (e) {
+    if (context.mounted) showError(context, e);
+    return null;
+  }
+}
+
+/// 272.8 A website order's status, changed on the website (WooCommerce
+/// does what it does in wp-admin); cancelling asks first. Refunds stay in
+/// WordPress. The site's answer when it can't (unreachable, an older plugin,
+/// the order gone) is shown as the server words it.
+Future<Order?> _changeSiteOrder(
+  BuildContext context,
+  WidgetRef ref,
+  Order order,
+  String status, {
+  VoidCallback? sending,
+}) async {
+  final l10n = context.l10n;
+  if (status == 'cancelled') {
+    final ok = await confirm(
+      context,
+      title: l10n.cancelOrderTitle(order.label),
+      text: l10n.websiteCancelText,
+      action: l10n.cancelOrder,
+      destructive: true,
+    );
+    if (!ok) return null;
+  }
+  sending?.call();
+  try {
+    final updated = await ref
+        .read(apiProvider)
+        .changeSiteOrderStatus(ref.read(appIdProvider), order.id, status);
+    orderAnswered(ref, {
+      'site_order_id': '${order.id}',
+      'kind': 'new_site_order',
+    });
+    if (context.mounted) {
+      showMessage(
+        context,
+        l10n.orderUpdated(
+          order.label,
+          websiteStatusLabel(updated) ?? orderStatusLabel(context, updated),
+        ),
       );
     }
     return updated;
@@ -197,6 +262,9 @@ class OrderActions extends ConsumerStatefulWidget {
 class _OrderActionsState extends ConsumerState<OrderActions> {
   bool _busy = false;
 
+  /// 272.8 The change being sent: its button shows it.
+  String? _sending;
+
   @override
   Widget build(BuildContext context) {
     final order = widget.order;
@@ -211,11 +279,41 @@ class _OrderActionsState extends ConsumerState<OrderActions> {
       if (_busy) return;
       setState(() => _busy = true);
       try {
-        final updated = await changeOrderStatus(context, ref, order, status);
+        final updated = await changeOrderStatus(
+          context,
+          ref,
+          order,
+          status,
+          sending: () {
+            if (mounted) setState(() => _sending = status);
+          },
+        );
         if (updated != null) widget.onChanged(updated);
       } finally {
-        if (mounted) setState(() => _busy = false);
+        if (mounted) {
+          setState(() {
+            _busy = false;
+            _sending = null;
+          });
+        }
       }
+    }
+
+    Widget label(String status) {
+      final text = Text(orderActionLabel(context, order, status));
+      if (_sending != status) return text;
+      return Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const SizedBox.square(
+            key: ValueKey('order-action-sending'),
+            dimension: 16,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          ),
+          const SizedBox(width: 8),
+          Flexible(child: text),
+        ],
+      );
     }
 
     return Wrap(
@@ -226,13 +324,13 @@ class _OrderActionsState extends ConsumerState<OrderActions> {
           OutlinedButton(
             style: OutlinedButton.styleFrom(minimumSize: size),
             onPressed: _busy ? null : () => run('cancelled'),
-            child: Text(orderActionLabel(context, order, 'cancelled')),
+            child: label('cancelled'),
           ),
         for (final status in forward)
           FilledButton(
             style: FilledButton.styleFrom(minimumSize: size),
             onPressed: _busy ? null : () => run(status),
-            child: Text(orderActionLabel(context, order, status)),
+            child: label(status),
           ),
       ],
     );

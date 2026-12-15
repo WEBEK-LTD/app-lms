@@ -24,6 +24,8 @@ import { encryptionKey, signingSecret } from "@/lib/env";
 import { orderReceiptUrl } from "@/lib/receipts/links";
 import { orderRefundOptions, refundedLine } from "@/lib/refunds/service";
 import { KitchenView } from "./kitchen";
+import { SiteOrdersView } from "./site-orders";
+import { siteShopApps } from "@/lib/site-orders/shops";
 import { ShippingForm } from "./shipping";
 import { StageForms } from "./stages";
 import { CARRIER_SUGGESTIONS, shippable, waybillLink } from "@/lib/catalog/shipping";
@@ -64,8 +66,12 @@ const PART = "flex flex-col gap-2.5 rounded-2xl bg-(--sp-soft) p-4";
 
 /** Paid orders from the app, for apps without a website. */
 export default async function OrdersPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
-  const { app } = await requireClient("orders");
+  const { app, licenses } = await requireClient("orders");
   const { t, k, lang, num } = await dashboardText();
+  // 272 A WordPress app's orders: its website's WooCommerce orders, read-only.
+  if (app?.backend === "wordpress" && (await siteShopApps(await getStore(), [app], licenses)).length) {
+    return <SiteOrdersView app={app} page={Math.max(1, Number.parseInt((await searchParams).page ?? "1", 10) || 1)} />;
+  }
   // 27 A gym's membership payments are orders too, and 28 paid tickets.
   if (!app || (app.connector?.kind !== "catalog" && app.connector?.kind !== "courses" && app.connector?.kind !== "bookings" && app.connector?.kind !== "events" && app.connector?.kind !== "deliveries" && app.connector?.kind !== "restaurants" && app.connector?.kind !== "rides")) {
     return (

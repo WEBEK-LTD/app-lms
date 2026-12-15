@@ -8285,3 +8285,6 @@ export interface PlatformSettingValues {
   seoBot: import("../seo-bot/types").SeoBotSetting;
   seoGsc: import("../seo-bot/types").SeoGscSetting;
 }
+
+// 272 The website's WooCommerce orders
+export * from "./site-order-types";

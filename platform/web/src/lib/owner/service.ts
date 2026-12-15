@@ -14,6 +14,7 @@ import * as community from "./community";
 import * as productReviews from "./product-reviews";
 import * as members from "./members";
 import * as sales from "./sales";
+import * as siteOrders from "./site-orders";
 import * as requests from "./requests";
 import * as team from "./team";
 import * as engines from "./engines";
@@ -69,6 +70,10 @@ export const ROUTES: Route[] = [
   route("GET", "apps/:app_id/today", sales.today),
   route("GET", "apps/:app_id/orders", sales.listOrders),
   route("GET", "apps/:app_id/orders/:order_id", sales.getOrder),
+  // 272 One of the website's WooCommerce orders (read-only).
+  route("GET", "apps/:app_id/site-orders/:order_id", siteOrders.getSiteOrder),
+  // 272.8 Its status changed on the website (processing, on hold, completed, cancelled).
+  route("POST", "apps/:app_id/site-orders/:order_id/status", siteOrders.changeSiteOrder),
   route("POST", "apps/:app_id/orders/:order_id/status", sales.changeOrder),
   route("PUT", "apps/:app_id/orders/:order_id/shipment", sales.shipOne),
   route("POST", "apps/:app_id/orders/:order_id/stage", sales.setStage),

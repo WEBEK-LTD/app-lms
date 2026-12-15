@@ -1,5 +1,5 @@
 import { fulfilmentOf } from "../catalog/fulfilment";
-import type { App } from "../data/types";
+import type { Activation, App } from "../data/types";
 
 /**
  * 58 What an app has in the dashboard, by its type and where its content
@@ -70,6 +70,15 @@ export const CATALOG_ORDER_KINDS: ReadonlySet<string> = new Set(["catalog", "cou
  */
 export function writesArticles(app: Pick<App, "connector" | "backend">): boolean {
   return app.connector?.kind === "articles" || app.backend === "wordpress" || app.backend === "setup_requested";
+}
+
+/**
+ * 272 Apps whose website's WooCommerce orders Yallapp lists (read-only, from
+ * the plugin: lib/site-orders): an app on a WordPress site whose plugin says
+ * the site runs WooCommerce (`Activation.store`), whatever it sells there.
+ */
+export function hasSiteOrders(app: Pick<App, "backend">, activation: Pick<Activation, "store"> | null | undefined): boolean {
+  return app.backend === "wordpress" && activation?.store === "woocommerce";
 }
 
 /** 242.9 Whether breaking news goes out from the dashboard: only the hosted API's own articles (a WordPress site sends its own). */

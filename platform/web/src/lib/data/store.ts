@@ -26,6 +26,7 @@ import type {
 } from "./types";
 // 106.12 Studio Market discounts
 import type { MarketDiscount, MarketDiscountKind } from "./types";
+import type { SiteOrder, SiteOrderGroup, SiteOrderInput } from "./site-order-types";
 import type { AppStory, GiftOccasion, StoreDelivery, StoreFlashSale, StorePlatformOrder, StorePlatformOrderStatus } from "./types";
 import type {
   Activation,
@@ -2979,4 +2980,16 @@ export interface DataStore {
   latestSeoRunWith(part: "audit" | "keywords" | "any"): Promise<SeoRun | null>;
   /** Runs started before then go, except the latest `keep`. How many went. */
   deleteSeoRunsBefore(before: Date, keep: number): Promise<number>;
+  // 272 The website's WooCommerce orders (lib/site-orders): one per app and WooCommerce order.
+  /**
+   * Adds the order, or updates the one with its WooCommerce ID, unless what is
+   * saved changed on the site later (`siteUpdatedAt`): then nothing changes.
+   * `created`: it is new; `changed`: it was saved.
+   */
+  saveSiteOrder(input: SiteOrderInput, now: Date): Promise<{ order: SiteOrder; created: boolean; changed: boolean }>;
+  getSiteOrder(appId: string, id: number): Promise<SiteOrder | null>;
+  /** Placed newest first; only those in these groups (never the ones without a group). */
+  listSiteOrders(filter: { appId: string; groups: SiteOrderGroup[]; offset: number; limit: number }): Promise<{ items: SiteOrder[]; total: number }>;
+  /** Marks its "new order" push as gone, once: false when it already was (or isn't there). */
+  markSiteOrderNotified(appId: string, id: number, now: Date): Promise<boolean>;
 }

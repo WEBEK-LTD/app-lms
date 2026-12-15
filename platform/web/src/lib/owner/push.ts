@@ -5,6 +5,8 @@ import { announcementText, audienceRecipients, isLive } from "../announcements";
 import { appLabel } from "../app/label";
 import { appAreas } from "../app/areas";
 import { formatCents } from "../catalog/money";
+import { currencyDecimals } from "../market/currency";
+import { siteMoneyText } from "../site-orders/money";
 import { orderNumber } from "../catalog/settings";
 import type { DataStore } from "../data/store";
 import type {
@@ -28,6 +30,7 @@ import type {
   SchoolLeave,
   SchoolPerson,
   Shipment,
+  SiteOrder,
   User,
 } from "../data/types";
 import { shipmentReference } from "../delivery/service";
@@ -233,6 +236,30 @@ export function pushNewOrder(deps: OwnerPushDeps, app: App, order: CatalogOrder)
     app,
     { appId: app.id, kind: "new_order", orderId: String(order.id), number: orderNumber(order), customer: order.customer?.name ?? "", total: (lang) => formatCents(order.totalCents, order.currency, lang), placedAt: order.createdAt ?? deps.now },
     title,
+  );
+}
+
+/**
+ * 272 A new order on the app's WordPress site (WooCommerce), placed on the
+ * website or in the app through its checkout (lib/site-orders): heard as a new
+ * order is (the "New orders" switch, its ringtone and ringing by value, the
+ * people with Orders), and `kind: new_site_order` with `site_order_id` opens it
+ * in Yallapp Business (versions before 272 open Today).
+ */
+export function pushNewSiteOrder(deps: OwnerPushDeps, app: App, order: SiteOrder): Promise<number> {
+  if (app.demo) return Promise.resolve(0);
+  const total = (lang: Lang) => siteMoneyText(order.totalMinor, order.currency, lang);
+  return pushToOwner(
+    deps,
+    app.clientId,
+    "new_order",
+    (w) => ({
+      title: w.t("owner.push.newSiteOrder", { number: order.number }),
+      body: w.t(order.viaApp ? "owner.push.newSiteOrderInAppBody" : "owner.push.newSiteOrderBody", { app: appName(app, w), total: total(w.lang) }),
+      data: { order_total: total(w.lang) },
+    }),
+    // `kind` here takes the place of the switch's (new_order) in what the phone reads.
+    { app_id: app.id, kind: "new_site_order", site_order_id: String(order.id), order_value: String(order.totalMinor / 10 ** currencyDecimals(order.currency)) },
   );
 }
 
