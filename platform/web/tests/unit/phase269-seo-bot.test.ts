@@ -125,6 +125,11 @@ describe("269 SEO bot: a run", () => {
     expect(run.keywords!.gsc).toEqual([{ query: "food ordering app", path: "/solutions/restaurant", lang: "en", clicks: 4, impressions: 180, ctr: 0.022, position: 8.4 }]);
     expect(run.keywords!.competitors.map((p) => p.phrase)).toContain("online ordering app");
     expect(run.keywords!.pagesSkipped).toEqual([{ url: "https://rival-two.test/private/plans", why: "robots.txt doesn't allow it" }]);
+    // 277 The pages read are kept for "us and competitors" by keyword.
+    expect(run.keywords!.pages?.map((p) => [p.site, p.url, p.title])).toEqual([
+      ["Rival One", "https://rival-one.test/", "Restaurant app builder"],
+      ["Rival Two", "https://rival-two.test/", "Restaurant app builder for cafes"],
+    ]);
     // robots.txt was read before each site's pages, and the disallowed page never asked for.
     expect(requests.indexOf("https://rival-one.test/robots.txt")).toBeLessThan(requests.indexOf("https://rival-one.test/"));
     expect(requests).not.toContain("https://rival-two.test/private/plans");
