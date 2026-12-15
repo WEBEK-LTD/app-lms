@@ -17,6 +17,10 @@ const nextConfig: NextConfig = {
   // Action"). Netlify sets DEPLOY_ID for each build; local builds have none.
   deploymentId: process.env.DEPLOY_ID || undefined,
   reactStrictMode: true,
+  // 277 The type check is CI's own step (npm run typecheck, before the build), and only green
+  // changes reach main. Running it again inside next build took over 4 GB, more than the build's
+  // heap on GitHub and Netlify, so the build stopped with "heap out of memory".
+  typescript: { ignoreBuildErrors: true },
   turbopack: {
     root: import.meta.dirname,
   },
