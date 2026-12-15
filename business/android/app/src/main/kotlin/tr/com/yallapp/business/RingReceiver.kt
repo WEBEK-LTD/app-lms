@@ -15,8 +15,8 @@ class RingReceiver : BroadcastReceiver() {
         when (intent.action) {
             "com.google.android.c2dm.intent.RECEIVE" -> {
                 val extras = intent.extras ?: return
-                // 214 A new order's push (any app version's): the home-screen widget counts it.
-                if (extras.getString("kind") in setOf("new_order", "new_food_order", "new_market_order", "shipment_waiting", "order_cancelled")) {
+                // 214 A new order's push (any app version's): the home-screen widgets count it (275 a website order too).
+                if (extras.getString("kind") in setOf("new_order", "new_food_order", "new_market_order", "shipment_waiting", "order_cancelled", "new_site_order")) {
                     runCatching { WidgetData.refreshAll(context) }
                 }
                 if (!extras.containsKey("yb_title")) return

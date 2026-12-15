@@ -68,6 +68,7 @@
 		A719C0C687E9229CBB775C78 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 3CD5478E326349514FE92CC4 /* InfoPlist.strings */; };
 		944918B3F45416A8E87FD22B /* ShopWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F747BCB691A4B68A562B21B4 /* ShopWidget.swift */; };
 		8F55F9649A24D1063226E592 /* OrderLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8085FDD2BF57C0CF0F81577A /* OrderLiveActivity.swift */; };
+		B275A0F1C0DE275A0F1C0DE1 /* MoreWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = B275A0F1C0DE275A0F1C0DE2 /* MoreWidgets.swift */; };
 		8354B4455A5508BD6667C0F4 /* WidgetShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA24E7DFD3E95369EBD94943 /* WidgetShared.swift */; };
 		A4BBFDAAAC5ED2125C24EFDC /* WidgetShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA24E7DFD3E95369EBD94943 /* WidgetShared.swift */; };
 		736085A5A1AAC55A7A052966 /* WidgetBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 901490D77471CB6799171EE0 /* WidgetBridge.swift */; };
@@ -191,6 +192,7 @@
 		4763D4AD5926CA13C9CCBA91 /* ShopWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ShopWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		F747BCB691A4B68A562B21B4 /* ShopWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShopWidget.swift; sourceTree = "<group>"; };
 		8085FDD2BF57C0CF0F81577A /* OrderLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderLiveActivity.swift; sourceTree = "<group>"; };
+		B275A0F1C0DE275A0F1C0DE2 /* MoreWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreWidgets.swift; sourceTree = "<group>"; };
 		DA24E7DFD3E95369EBD94943 /* WidgetShared.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetShared.swift; sourceTree = "<group>"; };
 		901490D77471CB6799171EE0 /* WidgetBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetBridge.swift; sourceTree = "<group>"; };
 		E8E4F584340062DCD9D483A5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -351,6 +353,7 @@
 			children = (
 				F747BCB691A4B68A562B21B4 /* ShopWidget.swift */,
 				8085FDD2BF57C0CF0F81577A /* OrderLiveActivity.swift */,
+				B275A0F1C0DE275A0F1C0DE2 /* MoreWidgets.swift */,
 				1B74D662E4819F7C69F27635 /* Localizable.strings */,
 				E8E4F584340062DCD9D483A5 /* Info.plist */,
 				060250FBA02C9B964E514358 /* ShopWidget.entitlements */,
@@ -608,6 +611,7 @@
 			files = (
 				944918B3F45416A8E87FD22B /* ShopWidget.swift in Sources */,
 				8F55F9649A24D1063226E592 /* OrderLiveActivity.swift in Sources */,
+				B275A0F1C0DE275A0F1C0DE1 /* MoreWidgets.swift in Sources */,
 				8354B4455A5508BD6667C0F4 /* WidgetShared.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

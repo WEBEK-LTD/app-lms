@@ -10,4 +10,18 @@
     <string name="widget_offline">Couldn\'t refresh. Tap to open.</string>
     <string name="widget_choose">Which shop?</string>
     <string name="widget_updated">Updated %1$s</string>
+    <!-- 275 The other widgets, and the website's orders. -->
+    <string name="widget_latest_name">Latest orders</string>
+    <string name="widget_latest_description">Your newest orders, from the app and your website</string>
+    <string name="widget_week_name">This week</string>
+    <string name="widget_week_description">Sales of the last 7 days</string>
+    <string name="widget_waiting_name">New orders waiting</string>
+    <string name="widget_waiting_description">How many new orders are waiting for you</string>
+    <string name="widget_week_total">Last 7 days</string>
+    <string name="widget_website">Website</string>
+    <string name="widget_kind_food">Food</string>
+    <string name="widget_kind_market">Marketplace</string>
+    <string name="widget_kind_delivery">Shipment</string>
+    <string name="widget_kind_ride">Ride</string>
+    <string name="widget_no_orders">No orders yet</string>
 </resources>

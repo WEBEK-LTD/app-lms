@@ -43,7 +43,7 @@ function filterOf<T extends string>(ctx: OwnerContext, allowed: readonly T[], fa
 
 // Food orders
 
-const FOOD_STATUS_KEY = (status: string) => `food.status_${status}` as DashKey;
+export const FOOD_STATUS_KEY = (status: string) => `food.status_${status}` as DashKey;
 const FOOD_FILTERS = {
   new: ["placed"],
   active: FOOD_ACTIVE,
@@ -227,7 +227,7 @@ export const endRestaurantDelay = (ctx: OwnerContext, params: Record<string, str
 
 // Shipments and couriers
 
-const SHIPMENT_STATUS_KEY = (status: string) => `delivery.status_${status}` as DashKey;
+export const SHIPMENT_STATUS_KEY = (status: string) => `delivery.status_${status}` as DashKey;
 const SHIPMENT_FILTERS = {
   waiting: ["pending"],
   active: ACTIVE_STATUSES,
@@ -388,7 +388,7 @@ export async function listCouriers(ctx: OwnerContext, params: Record<string, str
 
 // Rides and drivers
 
-const RIDE_STATUS_KEY = (status: string) => `rides.status_${status}` as DashKey;
+export const RIDE_STATUS_KEY = (status: string) => `rides.status_${status}` as DashKey;
 const RIDE_FILTERS = {
   now: RIDE_ACTIVE.filter((s) => s !== "scheduled"),
   scheduled: ["scheduled"],

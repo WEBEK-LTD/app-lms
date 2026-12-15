@@ -24,7 +24,7 @@ import { invalidStatus, recordStudio, stageJson } from "./studio";
  * its places. Amounts in the order's own currency and decimals.
  */
 
-const ORDER_STATUS_KEY = (status: string) => `market.st_${status}` as DashKey;
+export const ORDER_STATUS_KEY = (status: string) => `market.st_${status}` as DashKey;
 const COMPLAINT_STATUS_KEY = (status: string) => `market.cs_${status}` as DashKey;
 const OUTCOMES: ComplaintDecision["outcome"][] = ["refund", "partial_refund", "compensation", "no_refund"];
 const TARGETS = ["payment", "wallet", "coupon"] as const;
