@@ -14,6 +14,7 @@ import { businessOf, demoFacts, hasLookShot, LOOK_SHOTS, lookOf, lookShotName, r
 import { mainLookOf, signatureDesign, signatureLooksOf } from "@/lib/studio/demo-designs";
 import { firstStepsView, makeFromDemo, shortNameOf, startedFromDemo, type DemoMaker } from "@/lib/demo/start";
 import { readPngInfo } from "@/lib/png";
+import { screenSrc } from "@/lib/marketing";
 import type { TabBarStyle } from "@/lib/pages/types";
 import { getDashT } from "@/i18n/dashboard";
 import { countList, sampleTotal } from "@/lib/samples/lists";
@@ -38,6 +39,9 @@ function maker(_name: string, lang?: "en" | "ar" | "tr"): DemoMaker {
   return { clientId: "client-1", plan: null, ...(lang ? { lang } : {}) };
 }
 
+/** 278 The Studio demos with Signature looks: all but Majd Motors. */
+const LOOKED = STUDIO_DEMO_TYPES.filter((id) => id !== "car_showroom");
+
 describe("the demos the page shows", () => {
   const { editor, studio } = pickerSections();
 
@@ -52,7 +56,7 @@ describe("the demos the page shows", () => {
     for (const id of all) expect(productOf(id)).toBe(isStudioDemo(id) ? "studio" : "editor");
   });
 
-  it("are the ten App editor demos and the twenty Studio demos (131.20 Leqaa, then 208 Lujain, 209 Velours, Toota and Toot, 210 Sakan, Ghurza and Rukn, then 211 Madar, Nova and Nawah, last), by their names, in the approved order", () => {
+  it("are the ten App editor demos and the twenty-one Studio demos (131.20 Leqaa, then 208 Lujain, 209 Velours, Toota and Toot, 210 Sakan, Ghurza and Rukn, then 211 Madar, Nova and Nawah, last; 278 Majd Motors after Safra, as the kinds are), by their names, in the approved order", () => {
     expect(editor.map((id) => DEMO_BRANDS[id].appName)).toEqual([
       "Nour Academy",
       "Lale Flowers",
@@ -65,14 +69,15 @@ describe("the demos the page shows", () => {
       "Kuzey Culture Centre",
       "Bereket Food Bank",
     ]);
-    expect(studio.map((id) => DEMO_BRANDS[id].appName)).toEqual(["Ufuq Academy", "Rawaq Academy", "Sofra Eats", "Zad", "Sahm Express", "Masar Rides", "Lamha Taxi", "Nakhla School", "Safra", "Leqaa", "Lujain", "Velours", "Toota", "Toot", "Sakan", "Ghurza", "Rukn", "Madar", "Nova", "Nawah"]);
+    expect(studio.map((id) => DEMO_BRANDS[id].appName)).toEqual(["Ufuq Academy", "Rawaq Academy", "Sofra Eats", "Zad", "Sahm Express", "Masar Rides", "Lamha Taxi", "Nakhla School", "Safra", "Majd Motors", "Leqaa", "Lujain", "Velours", "Toota", "Toot", "Sakan", "Ghurza", "Rukn", "Madar", "Nova", "Nawah"]);
   });
 
   it("each have their own real screenshots, the first on their card", () => {
     for (const id of ALL_DEMO_TYPES) {
       const screens = screensOf(id);
       expect(screens.length, id).toBeGreaterThanOrEqual(2);
-      for (const s of screens) expect(existsSync(join(ROOT, "public/screens", `${s}.png`)), `${id} ${s}`).toBe(true);
+      // 278 As the page loads it (Majd Motors' are small WebP pictures).
+      for (const s of screens) expect(existsSync(join(ROOT, "public", screenSrc(s))), `${id} ${s}`).toBe(true);
     }
     expect(screensOf("lms")).toEqual(["academy-home", "academy-course", "academy-lesson"]);
     expect(screensOf("premium_academy")[0]).toBe("premium-home");
@@ -91,7 +96,7 @@ describe("the demos the page shows", () => {
 
   it("count them in each language", () => {
     expect(getDashT("en")("start.apps", { count: editor.length })).toBe("10 apps");
-    expect(getDashT("ar")("start.apps", { count: studio.length })).toBe("20 تطبيق");
+    expect(getDashT("ar")("start.apps", { count: studio.length })).toBe("21 تطبيق");
     expect(getDashT("tr")("start.apps", { count: 8 })).toBe("8 uygulama");
     expect(getDashT("en")("start.items.courses.count", { count: 6 })).toBe("6 courses with lessons");
     expect(getDashT("en")("start.comesPages", { count: 24 })).toBe("All 24 pages and tabs");
@@ -226,7 +231,9 @@ describe("starting from a demo", () => {
 
   // ——— 130 The Studio demos' two Signature looks ———
   it("offers every Studio demo's looks in Studio's order (223 C, D, A, B: the main look first), with their pictures, and none for the App editor's", () => {
-    for (const id of STUDIO_DEMO_TYPES) {
+    // 278 Majd Motors has none: it starts as its template Majd (phase278-showroom-demo.test.ts).
+    expect(startLooks("car_showroom")).toEqual([]);
+    for (const id of LOOKED) {
       expect(startLooks(id)).toEqual(signatureLooksOf(id));
       expect(startLooks(id)[0]).toBe(mainLookOf(id));
       expect(startLooks(id)).toEqual(expect.arrayContaining(["a", "b"]));
@@ -251,7 +258,7 @@ describe("starting from a demo", () => {
   /** A bar as the platform saves it: names always shown is the bar's own, so it is left out. */
   const savedBar = ({ labels, ...bar }: TabBarStyle): TabBarStyle => (labels && labels !== "always" ? { ...bar, labels } : bar);
 
-  it.each(STUDIO_DEMO_TYPES)("starts the %s demo in its look B: that look's whole app, bar, screens and premium chrome, kept as saved", async (id) => {
+  it.each(LOOKED)("starts the %s demo in its look B: that look's whole app, bar, screens and premium chrome, kept as saved", async (id) => {
     const store = new MemoryStore();
     const { app } = await makeFromDemo(store, maker("Selin's"), { demo: id, name: "Selin's", colour: "#B4235A", logoAssetId: null, iconAssetId: null, look: "b" }, NOW);
     const layout = (await store.getAppLayout(app.id))!.draft;

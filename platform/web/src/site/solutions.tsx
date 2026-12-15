@@ -236,7 +236,7 @@ export async function SolutionPage({ lang, id }: { lang: Lang; id: string }) {
         {studio ? null : <MoreLink href={lp("/integrations")}>{m.common.allIntegrations}</MoreLink>}
       </Section>
 
-      {/* 260.8 Only where there is a demo app to try (the car showroom shows its templates instead). */}
+      {/* 260.8 Only where there is a demo app to try (278 the car showroom's too: Majd Motors). */}
       {s.hasDemo ? (
         <Section>
           <div className="flex flex-wrap items-center justify-between gap-6 rounded-[20px] bg-peach-soft p-6 sm:p-8">

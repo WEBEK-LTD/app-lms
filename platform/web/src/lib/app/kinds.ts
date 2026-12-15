@@ -1071,7 +1071,8 @@ export const ENGINES: Record<AppType, EngineInfo> = {
       iphone: null,
       cardPayments: "Take car rentals by card, through your payment page.",
     },
-    demo: null,
+    // 278 Its demo (Majd Motors), on /demo/studio only.
+    demo: { slug: "car-showroom" },
   },
 };
 

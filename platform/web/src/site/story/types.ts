@@ -118,9 +118,10 @@ export interface StoryUi {
   /** A notification's time: "now". */
   now: string;
   /**
-   * 266 A story with no demo app to try (the car showroom): the hero's
-   * button and its band start a project in Studio instead, and the hero
-   * says its screens are the app's own.
+   * 266 A story with no demo app to try: the hero's button and its band
+   * start a project in Studio instead, and the hero says its screens are
+   * the app's own (278 also a story whose screens are several templates',
+   * the car showroom's, which now has its demo).
    */
   startApp: string;
   startTitle: string;

@@ -25,7 +25,7 @@ import { showroomSettingsOf } from "./settings";
 type Tri = Record<SampleLang, string>;
 const t3 = (en: string, ar: string, tr: string): Tri => ({ en, ar, tr });
 
-interface SampleCar {
+export interface SampleCar {
   car: Omit<ShowroomVehicleInput, "appId" | "photos" | "position" | "sample" | "description" | "colour" | "features" | "inspection" | "priceCents" | "dailyCents" | "weeklyCents">;
   /** In Saudi riyals (whole). */
   price?: number;
@@ -202,22 +202,8 @@ export async function makeShowroomSamples(options: { store: DataStore; app: App;
   for (const [i, s] of SHOWROOM_SAMPLE_CARS.entries()) {
     const photos: string[] = [];
     for (const name of s.photos) photos.push(await options.photo(name));
-    const inspection: ShowroomInspection | null = s.inspection ? { score: s.inspection.score, date: null, notes: null, parts: s.inspection.parts.map(([name, score]) => ({ name: name[lang], score })) } : null;
     await store.createShowroomVehicle(
-      {
-        ...s.car,
-        appId: app.id,
-        priceCents: money(s.price),
-        dailyCents: money(s.daily),
-        weeklyCents: money(s.weekly),
-        colour: s.colour[lang],
-        description: s.description[lang],
-        features: s.features.map((f) => f[lang]),
-        inspection,
-        photos,
-        position: i + 1,
-        sample: options.sample,
-      },
+      sampleCarInput(s, { appId: app.id, lang, position: i + 1, sample: options.sample, photos, money }),
       // Seconds apart, the first the newest.
       new Date(now.getTime() - i * 60_000),
     );
@@ -225,4 +211,31 @@ export async function makeShowroomSamples(options: { store: DataStore; app: App;
   }
   await store.saveShowroomSettings(app.id, sampleSettings(settings, !!saved), now);
   return made;
+}
+
+/**
+ * 278 One sample car as the showroom's car in `lang`, its prices moved by
+ * `money` (riyals to the showroom's currency): the samples' and Majd
+ * Motors' (the car showroom's demo, lib/demo/showroom.ts) the same.
+ */
+export function sampleCarInput(
+  s: SampleCar,
+  options: { appId: string; lang: SampleLang; position: number; sample: boolean; photos: string[]; money: (sar: number | undefined) => number | null },
+): ShowroomVehicleInput {
+  const { lang, money } = options;
+  const inspection: ShowroomInspection | null = s.inspection ? { score: s.inspection.score, date: null, notes: null, parts: s.inspection.parts.map(([name, score]) => ({ name: name[lang], score })) } : null;
+  return {
+    ...s.car,
+    appId: options.appId,
+    priceCents: money(s.price),
+    dailyCents: money(s.daily),
+    weeklyCents: money(s.weekly),
+    colour: s.colour[lang],
+    description: s.description[lang],
+    features: s.features.map((f) => f[lang]),
+    inspection,
+    photos: options.photos,
+    position: options.position,
+    sample: options.sample,
+  };
 }

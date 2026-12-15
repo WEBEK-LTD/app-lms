@@ -6672,7 +6672,24 @@ export class MemoryStore implements DataStore {
       teacherFollows: 0,
       teacherReviews: 0,
       travelBookings: 0,
+      showroom: 0,
     };
+    // 278 The car showroom demo's: visitors' rentals (its own sample rental stays), test drives, cars offered, inquiries and saved cars.
+    for (const [id, rental] of this.showroomRentals) {
+      if (rental.appId === appId && !rental.sample && old(rental.createdAt)) {
+        this.showroomRentals.delete(id);
+        counts.showroom++;
+      }
+    }
+    for (const rows of [this.showroomTestDrives, this.showroomSellRequests, this.showroomInquiries] as Map<number, { appId: string; createdAt: Date }>[]) {
+      for (const [id, row] of rows) {
+        if (row.appId === appId && old(row.createdAt)) {
+          rows.delete(id);
+          counts.showroom++;
+        }
+      }
+    }
+    for (const [key, saved] of this.showroomSaved) if (saved.appId === appId && old(saved.at)) this.showroomSaved.delete(key);
     // 126 Visitors' travel bookings, saved hotels and alerts (the company's own sample bookings stay).
     for (const [id, booking] of this.travelBookings) {
       if (booking.appId === appId && !booking.sample && old(booking.createdAt)) {

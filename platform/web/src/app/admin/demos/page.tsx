@@ -178,6 +178,11 @@ export default async function DemoAppsPage({ searchParams }: PageProps<"/admin/d
                       </form>
                     ) : null}
                   </div>
+                ) : may ? (
+                  // 278 A demo not made yet (Majd Motors after its deploy) is made on its own: the others keep what was changed on them.
+                  <div className="flex flex-wrap gap-2.5">
+                    <RefreshDemoButton demo={{ type, name: DEMO_BRANDS[type].appName }} create />
+                  </div>
                 ) : null}
 
                 {app ? (

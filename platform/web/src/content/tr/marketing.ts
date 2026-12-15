@@ -1973,6 +1973,16 @@ export const TR_MARKETING: MarketingTranslation = {
         "Eğitmen sekmesinde bir dersi olan bir kurs hazırlayın ve inceleme için akademiye gönderin",
       ],
     },
+    // 278 Majd Motors, the car showroom.
+    car_showroom: {
+      summary: "Riyad'da gece bir oto galerisi: sorup test sürüşüyle görebileceğiniz satılık sıfır ve ikinci el araçlar, uygulamada kaporayla ve iade edilen güvenceyle ödenen kiralık araçlar ve fotoğraflarıyla teklif ettiğiniz kendi aracınız. Fotoğrafları CC0.",
+      tryThis: [
+        "Koleksiyonu açın, en pahalısı önce, sonra bir araç: fotoğrafları, özellikleri, ikinci el aracın ekspertizi ve aylık taksit tahmini",
+        "Galerinin boş saatlerinden birinde test sürüşü ayırtın ya da bir aracı sorun ve galerinin yanıtını Rezervasyonlar'da görün",
+        "Audi'yi ya da E 300'ü birkaç günlüğüne kiralayın: sigortalı fiyatı görün, kaporayı ve güvenceyi kart istemeyen demo ödeme sayfasında ödeyin",
+        "Aracınızı Arabanı sat bölümünde fotoğraflarıyla teklif edin ve uygulamayı hesaptan Arapçaya ya da açık moda geçirin",
+      ],
+    },
     premium_academy: {
       summary: "Lacivert ve altın renkli premium akademi: ana sayfada öğrencinin kendi günü, fotoğrafıyla aldığı kurs, Keşfet, bir kurs ve notlu dersleri ve haftanın öğrenmesi.",
       tryThis: [
