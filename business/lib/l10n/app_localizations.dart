@@ -8440,6 +8440,66 @@ abstract class AppLocalizations {
   /// **'Each theme has its own light and dark; both follow this setting.'**
   String get themeModeHelp;
 
+  /// No description provided for @websiteOrderBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get websiteOrderBadge;
+
+  /// No description provided for @websiteOrderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Website order {number}'**
+  String websiteOrderTitle(String number);
+
+  /// No description provided for @websiteOrderHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'This order was placed on your website. Change it in WordPress.'**
+  String get websiteOrderHelp;
+
+  /// No description provided for @websiteOrderInApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Placed in the app'**
+  String get websiteOrderInApp;
+
+  /// No description provided for @websitePaymentMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid with {method}'**
+  String websitePaymentMethod(String method);
+
+  /// No description provided for @openInWordPress.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in Website'**
+  String get openInWordPress;
+
+  /// No description provided for @websiteOrderHelpStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'This order was placed on your website. Change its status here, and anything else in WordPress.'**
+  String get websiteOrderHelpStatus;
+
+  /// No description provided for @markProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark processing'**
+  String get markProcessing;
+
+  /// No description provided for @putOnHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Put on hold'**
+  String get putOnHold;
+
+  /// No description provided for @websiteCancelText.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s cancelled on your website too, as in WordPress, and its items go back in stock. Refunds are made in WordPress.'**
+  String get websiteCancelText;
+
   /// No description provided for @minutesAgo.
   ///
   /// In en, this message translates to:

@@ -865,6 +865,21 @@ paths:
           in: query
           description: '207 Search the latest 500 orders by number (with or without #) or by who ordered: name, email, or at least 4 digits of the phone. Arabic-Indic digits work too.'
           schema: { type: string, maxLength: 100, example: '1042' }
+        - name: include
+          in: query
+          description: |
+            272 `website`: the website's WooCommerce orders too (`source:
+            website`, with `website`; 272.8 their `next_statuses` for
+            `POST …/site-orders/{order_id}/status`), for an app with
+            `features.site_orders`, merged with the app's own orders newest
+            first (each list reaches 2,000 orders deep). The tabs' statuses
+            apply to them as their `status` says (`pending` asks for those
+            being handled too). Without it, only the app's own orders, as
+            before: Yallapp Business sends it from 272, so older versions,
+            which would open a website order as one of the app's own, never
+            see one. An app with only website orders answers 404
+            `not_available` without it.
+          schema: { type: string, enum: [website] }
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PerPage'
       responses:
@@ -903,6 +918,81 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/AccountNotActive' }
         '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/site-orders/{order_id}:
+    get:
+      tags: [Orders]
+      operationId: getSiteOrder
+      summary: One of the website's WooCommerce orders
+      description: |
+        272 An order of the app's WordPress site, as the Yallapp plugin sent it
+        (`source: website` in `GET /apps/{app_id}/orders?include=website`):
+        no stages, shipping or refunds; the shop handles the rest in
+        WordPress (`website.edit_url`). 272.8 Its `next_statuses` when the
+        site's plugin changes them (`features.site_orders_status`): processing,
+        on-hold, completed and cancelled but the one it has (none for a
+        refunded order). For the people with Orders. Orders waiting for their
+        payment, failed and drafts are 404.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/OrderId'
+      responses:
+        '200':
+          description: The order
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/site-orders/{order_id}/status:
+    post:
+      tags: [Orders]
+      operationId: changeSiteOrderStatus
+      summary: Change a website order's status on the website
+      description: |
+        272.8 One of the website order's `next_statuses` (WooCommerce's
+        statuses: `processing`, `on-hold`, `completed`, `cancelled`; never a
+        refund), for an app with `features.site_orders_status` and the people
+        with Orders, as `GET …/site-orders/{order_id}`. Yallapp asks the site's
+        plugin (openapi.yaml, setSiteOrderStatus, signed with the license key),
+        which moves it as wp-admin does: WooCommerce's hooks run and its emails
+        go to the customer as they would there, and its note says who changed
+        it. Then the order is saved here, kept on the dashboard's Team page,
+        and answered as it is now.
+
+        When the site doesn't change it, nothing changes here:
+        `site_unreachable` (502) the site couldn't be reached or didn't answer;
+        `site_error` (502) it answered with an error; `plugin_outdated` (409)
+        its plugin is older than 0.4.61; `order_not_found` (404) the order
+        isn't on the site any more; `invalid_status` (409) it can't move there
+        (not one of `next_statuses`, or the site refused). Each with a message
+        in the person's language.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/OrderId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: { type: string, enum: [processing, on-hold, completed, cancelled] }
+      responses:
+        '200':
+          description: The order as it is now
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '502': { $ref: '#/components/responses/SiteError' }
 
   /apps/{app_id}/orders/{order_id}/status:
     post:
@@ -4803,12 +4893,12 @@ components:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
     NotFound:
-      description: Not found, not one of the client's own (`not_found`), or not something this app has (`not_available`).
+      description: Not found, not one of the client's own (`not_found`), or not something this app has (`not_available`). 272.8 A website order that isn't on the website any more (`order_not_found`).
       content:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
     Conflict:
-      description: The action conflicts with the current state (`invalid_status`, `not_refundable`, `incomplete`, 61 `slot_taken`, `not_bookable`, `too_many_scheduled`, `already_sent`, 125 `changed` (it changed meanwhile, another phone or the dashboard moved it first; read it again)).
+      description: The action conflicts with the current state (`invalid_status`, 272.8 `plugin_outdated`, `not_refundable`, `incomplete`, 61 `slot_taken`, `not_bookable`, `too_many_scheduled`, `already_sent`, 125 `changed` (it changed meanwhile, another phone or the dashboard moved it first; read it again)).
       content:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
@@ -4819,6 +4909,11 @@ components:
           schema: { $ref: '#/components/schemas/Error' }
     ProviderError:
       description: The payment provider refused or didn't answer (`provider_error`); check its panel.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    SiteError:
+      description: 272.8 The app's WordPress site couldn't be reached (`site_unreachable`) or answered with an error (`site_error`); nothing changed.
       content:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
@@ -5065,6 +5160,8 @@ components:
       required: [orders, kitchen, appointments, events, check_in, donations, products, courses, articles, listings, inquiries, app_users, notifications, media, analytics, preview, builds]
       properties:
         orders: { type: boolean, description: "Catalog orders (shops, paid courses, memberships, tickets). 125: no longer true for delivery, food and ride apps, whose orders are `food_orders`, `shipments` and `rides` (their card payment links stay on the dashboard's Paid orders)." }
+        site_orders: { type: boolean, description: "272 The website's WooCommerce orders (a WordPress app whose site runs WooCommerce), for the people with Orders: listed with `include=website`. Missing on older servers." }
+        site_orders_status: { type: boolean, description: "272.8 The website's orders change status from here (`POST …/site-orders/{order_id}/status`): the site's plugin is 0.4.61 or later. Missing on older servers." }
         kitchen: { type: boolean, description: A restaurant's orders move through the kitchen's steps. }
         appointments: { type: boolean }
         events: { type: boolean }
@@ -5144,7 +5241,10 @@ components:
         (`market_order_id`); `order_cancelled` a customer cancelled a food or
         marketplace order (`food_order_id` or `market_order_id`). Roadmap 210:
         a new custom-order request is a `new_order` with `store_request_id`
-        (and no `order_id`); it opens that request. A device that
+        (and no `order_id`); it opens that request. Roadmap 272: a new order on
+        the website (WooCommerce) carries `kind: new_site_order` and
+        `site_order_id` (`GET /apps/{app_id}/site-orders/{order_id}`); it is
+        sent under the `new_order` switch, with the orders' sound. A device that
         saved its ringtones (`PUT /me/push-sounds`) also gets `yb_group`,
         `yb_sound`, `yb_ring` and `yb_ring_minutes`; on Android it gets the push
         as data only, with `yb_title` and `yb_body`, and shows it itself.
@@ -5374,7 +5474,26 @@ components:
       type: object
       required: [id, number, status, total, refunded, lines, customer, created_at, paid_at, next_statuses]
       properties:
-        id: { type: integer }
+        id: { type: integer, description: "272 The website's orders have IDs of their own (`GET /apps/{app_id}/site-orders/{order_id}`)." }
+        source:
+          type: string
+          enum: [app, website]
+          description: |
+            272 `app`: the app's own order (Yallapp's checkout); `website`: an
+            order of the app's WordPress site (WooCommerce), placed there or in
+            the app through its checkout (`website`); 272.8 its
+            `next_statuses` go to `POST …/site-orders/{order_id}/status`, never
+            to the app's own `POST …/orders/{order_id}/status`. Missing on
+            older servers: `app`.
+        website:
+          type: object
+          description: 272 A website order's details (`source` website); missing on the app's own orders.
+          required: [status, payment_method, via_app, edit_url]
+          properties:
+            status: { type: string, example: on-hold, description: "WooCommerce's status (`status` is the tab it is in; `status_label` its name on the site)." }
+            payment_method: { type: [string, 'null'], example: Cash on delivery }
+            via_app: { type: boolean, description: Placed in the app. }
+            edit_url: { type: [string, 'null'], format: uri, description: 'The order in WordPress''s admin ("Open in Website").' }
         number: { type: string, example: '1042' }
         status: { type: string, enum: [pending, processing, completed, cancelled, refunded], description: '`pending`: 96.2 waiting for a bank transfer or the owner''s own method (`pay_outside`).' }
         status_label: { type: string }
@@ -5558,7 +5677,7 @@ components:
         next_statuses:
           type: array
           items: { type: string }
-          description: What `POST …/status` accepts now.
+          description: What `POST …/status` accepts now. 272.8 A website order's are WooCommerce's (`processing`, `on-hold`, `completed`, `cancelled`), for `POST …/site-orders/{order_id}/status`.
         stage:
           oneOf:
             - $ref: '#/components/schemas/OrderStage'

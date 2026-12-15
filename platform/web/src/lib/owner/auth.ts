@@ -12,6 +12,7 @@ import { acceptedLang, ownerLang } from "./lang";
 import { businessesOf, businessFor, type Business } from "../team/service";
 import { scopedApps } from "../team/permissions";
 import { accessKey, createAccessToken, newRefreshToken, readAccessToken, refreshHash, readWidgetToken, widgetKey } from "./tokens";
+import { siteShops } from "../site-orders/shops";
 
 /**
  * 58 Signing in to Yallapp Business with the dashboard's account. Each
@@ -178,6 +179,8 @@ export async function contextFor(deps: OwnerDeps, req: OwnerRequest, user: User,
   const business = businesses.find((b) => b.client.id === client.id);
   if (!business) throw invalidToken();
   const lang = ownerLang(user.language, acceptedLang(req.acceptLanguage), device.language);
+  const apps = scopedApps(business.access, allApps);
+  const shops = await siteShops(deps.store, apps, licenses);
   return {
     deps,
     req,
@@ -187,9 +190,11 @@ export async function contextFor(deps: OwnerDeps, req: OwnerRequest, user: User,
     access: business.access,
     businesses,
     // 60 A member limited to some apps works on those only (another is 404, like another client's).
-    apps: scopedApps(business.access, allApps),
+    apps,
     licenses,
     primeGifts,
+    siteShops: shops.shops,
+    siteStatusShops: shops.statusShops,
     state: clientAccountState(client, licenses, deps.now),
     lang,
     t: getDashT(lang),

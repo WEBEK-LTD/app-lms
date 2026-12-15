@@ -260,6 +260,7 @@ import type { CourierAccount, CourierChallenge, CourierDevice, CourierDevicePatc
 // 114 Email campaigns
 import type { BotPhrase, BotUnmatched, BotUnmatchedStatus } from "../bot/types";
 import type { SeoChange, SeoField, SeoOverride, SeoRun, SeoRunListItem } from "../seo-bot/types";
+import type { SiteOrder, SiteOrderGroup, SiteOrderInput } from "./site-order-types";
 import type { Lang } from "../../i18n/config";
 import type { DemoVisit, LiveActivityEntry } from "../live-activity/types";
 import type { SiteReview } from "../reviews/types";
@@ -8201,6 +8202,7 @@ export class MemoryStore implements DataStore {
     "storePurchaseEvents", "ownerNotices", "crashIssues", "scheduledNotifications", "hostedCarts", "orderWatches", "loyaltyEntries",
     "notificationCampaigns", "campaignSends", "chatMembers", "chatConversations", "chatParticipants", "chatMessages", "chatReports", "chatBlocks",
     "chatSessions", "chatUploads", "appErrors", "uniStudents", "uniRegistrations", "uniEnrolments", "uniAttendance", "storeRequests",
+    "siteOrders",
   ] as const;
 
   async repointAppRows(fromAppId: string, toAppId: string, group: "plan" | "payments" | "builds" | "data", now: Date): Promise<void> {
@@ -10526,6 +10528,42 @@ export class MemoryStore implements DataStore {
     }
     return gone;
   }
+  // 272 The website's WooCommerce orders
+  private siteOrders = new Map<number, SiteOrder>();
+  private siteOrderId = 0;
+
+  async saveSiteOrder(input: SiteOrderInput, now: Date): Promise<{ order: SiteOrder; created: boolean; changed: boolean }> {
+    const found = [...this.siteOrders.values()].find((o) => o.appId === input.appId && o.wooId === input.wooId);
+    if (!found) {
+      const row: SiteOrder = { ...clone(input), id: ++this.siteOrderId, createdAt: new Date(now), updatedAt: new Date(now), notifiedAt: null };
+      this.siteOrders.set(row.id, row);
+      return { order: clone(row), created: true, changed: true };
+    }
+    if (found.siteUpdatedAt.getTime() > input.siteUpdatedAt.getTime()) return { order: clone(found), created: false, changed: false };
+    const row: SiteOrder = { ...found, ...clone(input), id: found.id, createdAt: found.createdAt, updatedAt: new Date(now), notifiedAt: found.notifiedAt };
+    this.siteOrders.set(row.id, row);
+    return { order: clone(row), created: false, changed: true };
+  }
+
+  async getSiteOrder(appId: string, id: number): Promise<SiteOrder | null> {
+    const row = this.siteOrders.get(id);
+    return row && row.appId === appId ? clone(row) : null;
+  }
+
+  async listSiteOrders(filter: { appId: string; groups: SiteOrderGroup[]; offset: number; limit: number }): Promise<{ items: SiteOrder[]; total: number }> {
+    const all = [...this.siteOrders.values()]
+      .filter((o) => o.appId === filter.appId && o.group !== null && filter.groups.includes(o.group))
+      .sort((a, b) => b.placedAt.getTime() - a.placedAt.getTime() || b.id - a.id);
+    return { items: all.slice(filter.offset, filter.offset + filter.limit).map(clone), total: all.length };
+  }
+
+  async markSiteOrderNotified(appId: string, id: number, now: Date): Promise<boolean> {
+    const row = this.siteOrders.get(id);
+    if (!row || row.appId !== appId || row.notifiedAt) return false;
+    this.siteOrders.set(id, { ...row, notifiedAt: new Date(now) });
+    return true;
+  }
+
 }
 
 /** 61 Whether `at` is in [from, to). */

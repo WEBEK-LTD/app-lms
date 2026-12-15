@@ -100,6 +100,8 @@ class Plugin {
 		( new Store\Shop_Features( $this ) )->register();
 		// 91.2 Order updates in the app (WooCommerce).
 		( new Commerce\Order_Updates( $this ) )->register();
+		// 272 The site's WooCommerce orders in Yallapp Business and the dashboard.
+		( new Commerce\Site_Orders( $this ) )->register();
 		( new Commerce\Delivery_Stages() )->register();
 		( new Commerce\Order_Returns( $this ) )->register();
 		// 100.4 Courses and memberships bought in the app: the catalog Yallapp sells, and the access.

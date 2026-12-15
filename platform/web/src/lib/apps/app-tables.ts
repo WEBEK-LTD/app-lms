@@ -296,6 +296,8 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   catalog_orders: "orders",
   store_deliveries: "orders",
   store_platform_orders: "orders",
+  // 272 The website's WooCommerce orders, as the plugin sends them.
+  site_orders: "orders",
   booking_appointments: "orders",
   class_sessions: "orders",
   class_bookings: "orders",

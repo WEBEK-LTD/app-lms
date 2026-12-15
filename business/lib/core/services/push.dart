@@ -91,6 +91,8 @@ PushTarget pushTarget(Map<String, dynamic> data) {
   final leave = value('leave_id');
   // 210 A custom-order request (kind new_order) opens itself.
   final storeRequest = value('store_request_id');
+  // 272 A website's WooCommerce order (kind new_site_order).
+  final siteOrder = id('site_order_id');
   final location = foodOrder != null
       ? Paths.foodOrder(foodOrder)
       : shipment != null
@@ -109,6 +111,8 @@ PushTarget pushTarget(Map<String, dynamic> data) {
       ? Paths.schoolReview('leave', leave)
       : storeRequest != null
       ? Paths.request(storeRequest)
+      : siteOrder != null
+      ? Paths.siteOrder(siteOrder)
       : order != null
       ? Paths.order(order)
       : appointment != null
@@ -130,7 +134,7 @@ PushTarget pushTarget(Map<String, dynamic> data) {
       : value('update_key') != null
       ? Paths.updates
       : switch (kind) {
-          'new_order' => Paths.orders,
+          'new_order' || 'new_site_order' => Paths.orders,
           'new_booking' => Paths.appointments,
           'new_message' || 'new_review' => Paths.inbox,
           'new_chat_message' => Paths.chat,

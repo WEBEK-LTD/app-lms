@@ -10694,6 +10694,73 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '409': { $ref: '#/components/responses/Conflict' }
         '503': { $ref: '#/components/responses/Unavailable' }
+  /store/site-orders/status:
+    post:
+      tags: [Platform]
+      operationId: setSiteOrderStatus
+      summary: Change a website order's status, for the owner in Yallapp Business
+      description: |
+        Roadmap 272.8 (plugin 0.4.61 and later). Sent by the Yallapp platform
+        when the owner, or a team member with Orders, changes one of the
+        site's WooCommerce orders in Yallapp Business (Owner API
+        `POST /apps/{app_id}/site-orders/{order_id}/status`). Only to
+        `processing`, `on-hold`, `completed` or `cancelled`; never refunds.
+
+        The order moves through WooCommerce's own `update_status()`, as in
+        wp-admin: its hooks run (stock goes back on cancelling, and is taken
+        again when reopened) and WooCommerce's emails go to the customer as
+        they would there. Its note says `Changed from Yallapp Business by
+        <name>`. The change is sent back to Yallapp as any change is
+        (`sendSiteOrders`, platform.yaml). The same status again changes
+        nothing (`changed: false`). A refunded order, a draft or one in the
+        trash never moves (`invalid_status`, 409); an ID that isn't one of the
+        shop's orders is `order_not_found` (404).
+
+        Signed as `POST /store/paid-orders` is, with the license key: the
+        headers `Yallapp-Timestamp` and `Yallapp-Signature`, the lowercase hex
+        HMAC-SHA256 of `yallapp-site-order-status:<timestamp>:<the raw body>`,
+        keyed with the license key in capitals, within 5 minutes
+        (`invalid_signature`, 401). Only sent to the https address of the site
+        the license is active on. Reachable during maintenance and while the
+        app API is paused: the order is the website's.
+      security: []
+      parameters:
+        - name: Yallapp-Timestamp
+          in: header
+          required: true
+          schema: { type: integer }
+        - name: Yallapp-Signature
+          in: header
+          required: true
+          schema: { type: string, pattern: '^[0-9a-f]{64}$' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [order_id, status]
+              properties:
+                order_id: { type: integer, minimum: 1, description: "WooCommerce's order ID." }
+                status: { type: string, enum: [processing, on-hold, completed, cancelled] }
+                by: { type: string, maxLength: 80, example: Leyla Kaya, description: "Who changed it, for the order's note." }
+      responses:
+        '200':
+          description: "The order as it is now, in `sendSiteOrders`'s shape (`backfill` false)."
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, changed, order]
+                properties:
+                  status: { type: string, example: completed }
+                  changed: { type: boolean, description: 'False: it already had that status.' }
+                  order: { type: object, description: "The order's record, as `POST /store/site-orders` (platform.yaml) takes it." }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '503': { $ref: '#/components/responses/Unavailable' }
   /license/refresh:
     post:
       tags: [Platform]
