@@ -12,7 +12,7 @@ import type { Lang } from "@/i18n/config";
  * texts, and 277 the share image, hidden from search (`noindex`) and left
  * out of the sitemap (`sitemap`).
  */
-export type SeoField = "title" | "description" | "image" | "noindex" | "sitemap";
+export type SeoField = "title" | "description" | "image" | "noindex" | "sitemap" | "focus";
 
 /** The fields the bot writes (the others are the team's). */
 export type SeoTextField = "title" | "description";
@@ -43,6 +43,8 @@ export interface SeoOverride {
   noindex: boolean;
   /** 277 Left out of the sitemap. */
   noSitemap: boolean;
+  /** 280 The words this page should be found for, in its language (the team's); the bot prefers them for this page. */
+  focusKeyword?: string | null;
 }
 
 /** Why the bot changed a text. */
@@ -58,7 +60,9 @@ export type SeoChangeReason =
   | "keyword_gsc"
   | "keyword_gap"
   /** 277 Set by the team in Admin › SEO › Pages. */
-  | "manual";
+  | "manual"
+  /** 280 The page's focus keyword, set by the team, brought into its title or description. */
+  | "keyword_focus";
 
 /** One change the bot (or the team) made to a page's text, with what it was before, so it can be undone. */
 export interface SeoChange {
@@ -472,4 +476,17 @@ export interface SeoWeeklyReport {
   emailedTo: string[];
   /** Every email the report needed has gone (or none was to go). */
   emailDone: boolean;
+}
+
+/**
+ * 280 One section of Admin › SEO › Settings as stored (lib/seo-bot/site-settings.ts
+ * reads and checks its value): the value, the one before its last save (for an
+ * undo), and who saved it when.
+ */
+export interface SeoSettingRow {
+  section: string;
+  value: unknown;
+  previous: unknown;
+  updatedAt: Date;
+  updatedBy: string;
 }

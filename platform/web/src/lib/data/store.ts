@@ -297,7 +297,7 @@ import type { DemoVisit, LiveActivityEntry } from "../live-activity/types";
 import type { SiteReview } from "../reviews/types";
 // The app-builder bot
 import type { BotPhrase, BotUnmatched, BotUnmatchedStatus } from "../bot/types";
-import type { SeoChange, SeoField, SeoOverride, SeoRankDay, SeoRedirect, SeoRun, SeoRunListItem, SeoSpeed, SeoWeeklyReport } from "../seo-bot/types";
+import type { SeoChange, SeoField, SeoOverride, SeoRankDay, SeoRedirect, SeoRun, SeoRunListItem, SeoSettingRow, SeoSpeed, SeoWeeklyReport } from "../seo-bot/types";
 import type { Lang } from "../../i18n/config";
 import type { MatchedStep } from "../bot/intents";
 // 104.8.2 Yallapp Courier
@@ -3006,6 +3006,11 @@ export interface DataStore {
   /** The latest first. */
   listSeoReports(limit: number): Promise<SeoWeeklyReport[]>;
   saveSeoReport(report: SeoWeeklyReport): Promise<void>;
+  // 280 Admin › SEO › Settings: the public website's SEO settings, a row a section.
+  /** Every saved section (a dozen at most). */
+  listSeoSettings(): Promise<SeoSettingRow[]>;
+  /** Adds or replaces a section. */
+  saveSeoSetting(row: SeoSettingRow): Promise<void>;
   // 272 The website's WooCommerce orders (lib/site-orders): one per app and WooCommerce order.
   /**
    * Adds the order, or updates the one with its WooCommerce ID, unless what is

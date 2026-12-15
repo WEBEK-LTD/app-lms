@@ -14,7 +14,7 @@ import { siteUrl } from "@/lib/seo";
 import { FIXABLE, ISSUE_LABEL } from "@/lib/seo-bot/audit";
 import { drawsOwnShareImage, FIELD_LABEL, hasOwnText } from "@/lib/seo-bot/fields";
 import { ORPHAN_MAX_INBOUND } from "@/lib/seo-bot/links";
-import { MAX_DESCRIPTION, MAX_IMAGE, MAX_TITLE } from "@/lib/seo-bot/manual";
+import { MAX_DESCRIPTION, MAX_FOCUS, MAX_IMAGE, MAX_TITLE } from "@/lib/seo-bot/manual";
 import { isBotPath, pageFacts, pageKind } from "@/lib/seo-bot/pages";
 import { rate, shownVitals, speedCheckable } from "@/lib/seo-bot/speed";
 import { DESC_MAX, DESC_MIN, TITLE_MAX, TITLE_MIN } from "@/lib/seo-bot/text";
@@ -208,7 +208,7 @@ export default async function SeoPageEditor({ searchParams }: PageProps<"/admin/
       <Card className="seo-rise p-4 sm:p-5">
         <div className="flex flex-col gap-5">
           <CardHead
-            title="Title, description and share image"
+            title="Title, description, share image and focus keyword"
             hint={locked ? "The page is locked: the bot never changes it. The team still can." : team ? "These are the team's texts: the bot leaves them as they are." : "The bot may improve these on its runs, unless they're saved here or the page is locked."}
           />
           <PageEditor
@@ -224,7 +224,10 @@ export default async function SeoPageEditor({ searchParams }: PageProps<"/admin/
             builtInTitle={built?.builtInTitle ?? ""}
             builtInDescription={built?.builtInDescription ?? ""}
             ownImage={drawsOwnShareImage(path)}
-            limits={{ titleMin: TITLE_MIN, titleMax: TITLE_MAX, descMin: DESC_MIN, descMax: DESC_MAX, maxTitle: MAX_TITLE, maxDescription: MAX_DESCRIPTION, maxImage: MAX_IMAGE }}
+            focus={override?.focusKeyword ?? ""}
+            {...(built && built.h1 !== undefined ? { h1: built.h1 } : {})}
+            {...(built ? { summary: built.summary } : {})}
+            limits={{ titleMin: TITLE_MIN, titleMax: TITLE_MAX, descMin: DESC_MIN, descMax: DESC_MAX, maxTitle: MAX_TITLE, maxDescription: MAX_DESCRIPTION, maxImage: MAX_IMAGE, maxFocus: MAX_FOCUS }}
           />
         </div>
       </Card>

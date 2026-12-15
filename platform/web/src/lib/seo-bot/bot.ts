@@ -12,6 +12,8 @@ import { markMissingLanguages } from "./languages";
 import { clearSeoOverrideCache } from "./overrides";
 import { blockKey, planChanges, withOverrides, type PlannedChange } from "./plan";
 import { gscSetting, saveGscSetting, seoBotSetting } from "./settings";
+import { automationAllows, runEveryMs } from "./site-apply";
+import { defaultSeoSiteSettings, settingsFromRows, type SeoAutomationSetting } from "./site-settings";
 import type { SpeedFetch } from "./speed";
 import { linksStep, rankingsStep, reportStep, speedStep } from "./stages";
 import { searchSuggestions } from "./suggest";
@@ -29,6 +31,15 @@ import type { SeoChange, SeoOverride, SeoPageFacts, SeoRun, SeoRunListItem, SeoR
  */
 
 export const BOT_ACTOR = "SEO bot";
+
+/** 280 The bot's automation settings (Admin › SEO › Settings), read now; null when the database didn't give them. */
+export async function readAutomation(store: DataStore): Promise<SeoAutomationSetting | null> {
+  try {
+    return settingsFromRows(await store.listSeoSettings()).automation;
+  } catch {
+    return null;
+  }
+}
 /** The schedule starts a new run when the last one is this old. */
 export const RUN_EVERY_MS = 20 * 3_600_000;
 /**
@@ -110,7 +121,7 @@ async function history(store: DataStore): Promise<{ blocked: Set<string>; keywor
   const keyworded = new Set<string>();
   for (const change of recent.items) {
     if (change.undoneAt || change.runId === null) blocked.add(blockKey(change.lang, change.path, change.field));
-    else if (change.reason === "keyword_gsc" || change.reason === "keyword_gap") keyworded.add(overrideKey(change.lang, change.path));
+    else if (change.reason === "keyword_gsc" || change.reason === "keyword_gap" || change.reason === "keyword_focus") keyworded.add(overrideKey(change.lang, change.path));
   }
   return { blocked, keyworded };
 }
@@ -130,6 +141,7 @@ export function changeSummary(change: Pick<SeoChange, "path" | "lang" | "field" 
     keyword_gsc: `given the searched words "${change.keyword ?? ""}"`,
     keyword_gap: `given the competitors' words "${change.keyword ?? ""}"`,
     manual: "set by the team",
+    keyword_focus: `given its focus keyword "${change.keyword ?? ""}"`,
   };
   return `${FIELD_LABEL[change.field]} of ${where} ${why[change.reason]}`;
 }
@@ -202,8 +214,10 @@ export async function stepSeoBot(deps: SeoBotDeps, options: { trigger: SeoRun["t
   let run = await store.latestSeoRunWith("any");
   const age = run ? now().getTime() - run.startedAt.getTime() : Infinity;
   const resumable = run && run.status === "running" && age < STALE_RUN_MS;
+  // 280 How often a run starts is Admin › SEO › Settings' (once a day unless set).
+  const automation = (await readAutomation(store)) ?? defaultSeoSiteSettings().automation;
   if (!resumable) {
-    if (options.trigger === "schedule" && run && age < RUN_EVERY_MS) return { run: listItem(run), more: false, idle: "ran_recently" };
+    if (options.trigger === "schedule" && run && run.status !== "running" && age < runEveryMs(automation)) return { run: listItem(run), more: false, idle: "ran_recently" };
     if (run && run.status === "running") {
       run.status = "failed";
       run.finishedAt = now();
@@ -239,9 +253,9 @@ export async function stepSeoBot(deps: SeoBotDeps, options: { trigger: SeoRun["t
         const done = await keywordStep(deps, current, setting, left, now());
         if (!done) break;
       } else if (current.stage === "apply") {
-        await applyStep(deps, current, setting, now());
+        await applyStep(deps, current, setting, automation, now());
       } else if (current.stage === "links") {
-        const done = await linksStep(deps, current, setting, left, now());
+        const done = await linksStep(deps, current, setting, left, now(), automation);
         if (!done) break;
       } else if (current.stage === "speed") {
         await speedStep(deps, current, setting, left, now());
@@ -379,7 +393,7 @@ async function keywordStep(deps: SeoBotDeps, run: SeoRun, setting: Awaited<Retur
 }
 
 /** (3) The changes (none while paused), then the audit again. */
-async function applyStep(deps: SeoBotDeps, run: SeoRun, setting: Awaited<ReturnType<typeof seoBotSetting>>, now: Date): Promise<void> {
+async function applyStep(deps: SeoBotDeps, run: SeoRun, setting: Awaited<ReturnType<typeof seoBotSetting>>, automation: SeoAutomationSetting, now: Date): Promise<void> {
   const { store } = deps;
   const overrides = new Map((await store.listSeoOverrides()).map((o) => [overrideKey(o.lang, o.path), o]));
   const facts = withOverrides(run.facts ?? [], overrides);
@@ -388,7 +402,8 @@ async function applyStep(deps: SeoBotDeps, run: SeoRun, setting: Awaited<ReturnT
     run.summary.notes.push("Paused: nothing was changed.");
   } else {
     const { blocked, keyworded } = await history(store);
-    const planned = planChanges({ facts, overrides, keywords: run.keywords, blocked, keyworded, maxChanges: setting.maxChanges });
+    // 280 Only what Admin › SEO › Settings › Automation lets it change on its own.
+    const planned = planChanges({ facts, overrides, keywords: run.keywords, blocked, keyworded, maxChanges: setting.maxChanges, allow: (change) => automationAllows(change, automation) });
     const written = await applyChanges(store, run, planned, now);
     run.summary.changes = written.length;
     if (written.length) {

@@ -6756,6 +6756,8 @@ export const seoOverrides = mysqlTable(
     locked: boolean("locked").notNull().default(false),
     noindex: boolean("noindex").notNull().default(false),
     noSitemap: boolean("no_sitemap").notNull().default(false),
+    // 280 The page's focus keyword in its language (Admin › SEO › Pages).
+    focusKeyword: varchar("focus_keyword", { length: 120 }),
   },
   (t) => [primaryKey({ columns: [t.path, t.lang] })],
 );
@@ -6872,4 +6874,18 @@ export const seoReports = mysqlTable("seo_reports", {
   data: jsonText<SeoWeeklyReportData>("data").notNull(),
   emailedTo: jsonText<string[]>("emailed_to").notNull(),
   emailDone: boolean("email_done").notNull().default(false),
+});
+
+/**
+ * 280 Admin › SEO › Settings: the public website's SEO settings, one row a
+ * section (titles, social, schema, verification, robots, sitemap, indexing,
+ * IndexNow, the bot's automation), each with the value before its last save
+ * for an undo (lib/seo-bot/site-settings.ts).
+ */
+export const seoSettings = mysqlTable("seo_settings", {
+  section: varchar("section", { length: 32 }).primaryKey(),
+  value: jsonText<unknown>("value").notNull(),
+  previous: jsonText<unknown>("previous"),
+  updatedAt: time("updated_at").notNull(),
+  updatedBy: varchar("updated_by", { length: 191 }).notNull(),
 });

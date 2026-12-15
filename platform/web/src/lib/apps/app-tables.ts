@@ -69,6 +69,8 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   seo_speed: "account",
   seo_rank_days: "account",
   seo_reports: "account",
+  // 280 The website's SEO settings, a row a section.
+  seo_settings: "account",
   team_alerts: "account",
   mail_campaigns: "account",
   mail_segments: "account",

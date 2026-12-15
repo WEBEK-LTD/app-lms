@@ -75,6 +75,20 @@ const PAGE_NOTES: Record<string, { tone: "success" | "warn" | "danger" | "info";
   report_off: { tone: "success", text: "You won't get the weekly SEO report by email." },
 };
 
+/** 280 What Admin › SEO › Settings' sections did (`why` says what was wrong). */
+const SITE_NOTES: Record<string, { tone: "success" | "warn" | "danger" | "info"; text: string }> = {
+  site_saved: { tone: "success", text: "Saved. The website's pages use it within a minute or two." },
+  site_unchanged: { tone: "info", text: "Nothing changed." },
+  site_invalid: { tone: "warn", text: "Nothing was saved: something isn't right." },
+  site_confirm: { tone: "warn", text: "Nothing was saved: it needs the confirmation ticked." },
+  site_undone: { tone: "success", text: "The section is as it was before its last change." },
+  site_no_undo: { tone: "info", text: "There's no earlier change to go back to." },
+  indexnow_key: { tone: "success", text: "A new IndexNow key is in use. The old key's file no longer answers." },
+  indexnow_off: { tone: "warn", text: "Switch IndexNow on first." },
+  indexnow_local: { tone: "warn", text: "IndexNow can only read a public https address; this server's address isn't one." },
+  indexnow_sent: { tone: "success", text: "Sending the sitemap's pages to IndexNow. The result shows below in a minute." },
+};
+
 /** What the last action did (`?note=`), in a line. */
 const NOTES: Record<string, { tone: "success" | "warn" | "danger" | "info"; text: string }> = {
   ran: { tone: "success", text: "The SEO bot ran. Its changes are on the Changes page." },
@@ -102,15 +116,20 @@ const NOTES: Record<string, { tone: "success" | "warn" | "danger" | "info"; text
   gsc_unset: { tone: "warn", text: "Search Console isn't set up on the server yet (see below)." },
   // 277 Pages, speed, redirects and the weekly report.
   ...PAGE_NOTES,
+  ...SITE_NOTES,
 };
 
 export function SeoNote() {
-  const note = useSearchParams().get("note");
+  const params = useSearchParams();
+  const note = params.get("note");
   const found = note ? NOTES[note] : undefined;
   if (!found) return null;
+  // 280 What a settings form got wrong, as the server said it.
+  const why = note?.startsWith("site_") ? params.get("why")?.slice(0, 300) : null;
   return (
     <Notice tone={found.tone} icon={found.tone === "success" ? "check_circle" : found.tone === "danger" ? "error" : "info"} role="status">
       {found.text}
+      {why ? <span className="mt-1 block">{why}</span> : null}
     </Notice>
   );
 }

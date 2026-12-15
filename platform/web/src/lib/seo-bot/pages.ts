@@ -18,6 +18,7 @@ import { templateText } from "../studio-market/templates";
 import { isStoryId } from "@/site/story/types";
 import { humanize } from "./humanize";
 import { withoutOverrides } from "./overrides";
+import { kindOfPath } from "./site-settings";
 import { shownTitle } from "./text";
 import type { SeoPageFacts } from "./types";
 
@@ -56,11 +57,7 @@ export async function sitemapPages(store: DataStore, base: string, now: Date): P
 
 /** The kind of page an address is. */
 export function pageKind(path: string): string {
-  if (path === "/") return "home";
-  const [first, second] = path.slice(1).split("/");
-  if (second) return { solutions: "solution", docs: "doc", templates: "template", designers: "designer", compare: "compare", "yallapp-studio": "story", demo: "demo" }[first!] ?? "page";
-  if (["terms", "privacy", "refund"].includes(first!)) return "legal";
-  return "page";
+  return kindOfPath(path);
 }
 
 /** Pages that carry structured data (JSON-LD) as they are built in src/site; the others don't. */

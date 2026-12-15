@@ -259,7 +259,7 @@ import type { OwnerDevice, OwnerDevicePatch } from "./types";
 import type { CourierAccount, CourierChallenge, CourierDevice, CourierDevicePatch } from "./types";
 // 114 Email campaigns
 import type { BotPhrase, BotUnmatched, BotUnmatchedStatus } from "../bot/types";
-import type { SeoChange, SeoField, SeoOverride, SeoRankDay, SeoRedirect, SeoRun, SeoRunListItem, SeoSpeed, SeoWeeklyReport } from "../seo-bot/types";
+import type { SeoChange, SeoField, SeoOverride, SeoRankDay, SeoRedirect, SeoRun, SeoRunListItem, SeoSettingRow, SeoSpeed, SeoWeeklyReport } from "../seo-bot/types";
 import type { SiteOrder, SiteOrderGroup, SiteOrderInput } from "./site-order-types";
 import type { Lang } from "../../i18n/config";
 import type { DemoVisit, LiveActivityEntry } from "../live-activity/types";
@@ -10644,6 +10644,17 @@ export class MemoryStore implements DataStore {
 
   async saveSeoReport(report: SeoWeeklyReport): Promise<void> {
     this.seoReports.set(report.week, clone(report));
+  }
+
+  // 280 Admin › SEO › Settings
+  private seoSettings = new Map<string, SeoSettingRow>();
+
+  async listSeoSettings(): Promise<SeoSettingRow[]> {
+    return [...this.seoSettings.values()].sort((a, b) => a.section.localeCompare(b.section)).map(clone);
+  }
+
+  async saveSeoSetting(row: SeoSettingRow): Promise<void> {
+    this.seoSettings.set(row.section, clone(row));
   }
   // 272 The website's WooCommerce orders
   private siteOrders = new Map<number, SiteOrder>();

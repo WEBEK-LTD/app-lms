@@ -28,6 +28,7 @@ const REASON_LABEL: Record<SeoChange["reason"], string> = {
   keyword_gsc: "Searched words (Search Console)",
   keyword_gap: "Competitors' words (the gap)",
   manual: "Set by the team",
+  keyword_focus: "The page's focus keyword",
 };
 
 /** 269 Admin › SEO › Changes: every change the bot (277: and the team) made, newest first, with what it replaced and an undo; and the switch that pauses the bot. */

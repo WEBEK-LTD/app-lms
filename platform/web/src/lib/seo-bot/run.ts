@@ -7,7 +7,9 @@ import type { DataStore } from "../data/store";
 import { sendTemplate } from "../email/send";
 import { appUrl, encryptionKey } from "../env";
 import { siteUrl } from "../seo";
-import { RUN_EVERY_MS, type SeoBotDeps } from "./bot";
+import { BOT_ACTOR, readAutomation, RUN_EVERY_MS, type SeoBotDeps } from "./bot";
+import { submitIndexNow } from "./indexnow";
+import { runEveryMs } from "./site-apply";
 import { pageFacts, sitemapPages } from "./pages";
 
 /** 277 The team members the weekly report is for: those who may manage SEO and have signed in (not only invited). */
@@ -30,6 +32,10 @@ export function seoBotDeps(store: DataStore): SeoBotDeps {
     revalidate: (paths) => {
       for (const path of paths) revalidatePath(path);
       revalidatePath("/admin/seo", "layout");
+      // 280 IndexNow told of the changed pages, after the answer (when it's switched on).
+      after(async () => {
+        await submitIndexNow({ store, base: siteUrl() }, paths, BOT_ACTOR).catch((error: unknown) => console.error("[seo] indexnow", error instanceof Error ? error.message : String(error)));
+      });
     },
     siteFetch: (url, init) => fetch(url, init),
     speedFetch: (url, init) => fetch(url, init),
@@ -48,5 +54,7 @@ export async function seoBotDue(store: DataStore, now: Date): Promise<boolean> {
   const run = last[0];
   if (!run) return true;
   if (run.status === "running") return true;
-  return now.getTime() - run.startedAt.getTime() >= RUN_EVERY_MS;
+  // 280 Once a day unless Admin › SEO › Settings says every two days or once a week.
+  const automation = await readAutomation(store);
+  return now.getTime() - run.startedAt.getTime() >= (automation ? runEveryMs(automation) : RUN_EVERY_MS);
 }

@@ -241,6 +241,12 @@ export const AUDIT_ACTIONS = {
   "seo.redirect_add": "Redirect added",
   "seo.redirect_edit": "Redirect changed",
   "seo.redirect_delete": "Redirect removed",
+  // 280 Admin › SEO › Settings: the public website's SEO settings
+  "seo.site_settings": "SEO site settings changed",
+  "seo.site_settings_undo": "SEO site settings change undone",
+  "seo.settings_import": "SEO settings imported",
+  "seo.indexnow": "IndexNow submit",
+  "seo.page_focus": "SEO page focus keyword set",
 } as const;
 
 export type AuditAction = keyof typeof AUDIT_ACTIONS;
