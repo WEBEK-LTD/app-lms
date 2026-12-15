@@ -94,12 +94,12 @@ function SaveButton({ dirty }: { dirty: boolean }) {
 const letters = (text: string) => [...text.replace(/\s+/g, " ").trim()].length;
 
 /**
- * The typed share image, only when it can be shown as a picture: an https
+ * The saved share image, only when it can be shown as a picture: an https
  * address or one of the site's own paths. Anything else (javascript:, data:,
  * //other-host) shows the placeholder instead.
  */
-function previewImage(typed: string): string | null {
-  const value = typed.trim();
+function previewImage(saved: string): string | null {
+  const value = saved.trim();
   if (value.startsWith("https://")) {
     try {
       const url = new URL(value);
@@ -143,7 +143,10 @@ export function PageEditor(props: EditorProps) {
   const descriptionWidth = measure(shownDescription.replace(/\s+/g, " ").trim(), limits.descriptionFont);
   const crumb = breadcrumbOf(props.url);
   const dirty = title !== props.title || description !== props.description || image !== props.image;
-  const imageShown = previewImage(image);
+  // The picture is the saved address's, never the text being typed: a typed one shows a note
+  // until it's saved.
+  const imageShown = previewImage(props.image);
+  const imageUnsaved = image.trim() !== props.image.trim();
   const field = "input w-full font-normal leading-relaxed";
 
   return (
@@ -291,13 +294,13 @@ export function PageEditor(props: EditorProps) {
         <h3 className="m-0 mt-2 text-sm font-bold">When shared</h3>
         <div className="overflow-hidden rounded-2xl border border-line bg-white sm:max-w-[520px]">
           <div className="relative flex aspect-[1200/630] items-center justify-center bg-ivory text-muted">
-            {imageShown && !props.ownImage ? (
+            {imageShown && !imageUnsaved && !props.ownImage ? (
               // eslint-disable-next-line @next/next/no-img-element -- any address the team types, shown as it is
               <img src={imageShown} alt="" className="absolute inset-0 size-full object-cover" />
             ) : (
               <span className="flex flex-col items-center gap-1 text-xs">
                 <Icon name="image" size={28} />
-                {props.ownImage ? "The page's own share image" : "The site's usual image"}
+                {props.ownImage ? "The page's own share image" : imageUnsaved && image.trim() ? "Save to see the new image" : "The site's usual image"}
               </span>
             )}
           </div>
