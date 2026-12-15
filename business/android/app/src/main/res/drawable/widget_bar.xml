@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 275 A day's bar on This week: its height is the image level (0 to
+     10000, ShopWidget.kt), grown from the bottom with its corners kept. -->
+<scale xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/widget_bar_shape"
+    android:scaleGravity="bottom|center_horizontal"
+    android:scaleHeight="100%" />

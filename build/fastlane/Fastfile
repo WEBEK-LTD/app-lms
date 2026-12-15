@@ -140,7 +140,8 @@ BUSINESS_ID = "tr.com.yallapp.business"
 # Yallapp Courier (mobile/, the client app's project: the push entitlement is written here).
 RELEASE_APPS = {
   # 214 extensions: the app's extension targets and their bundle IDs, signed with profiles of their own.
-  "business" => { id: BUSINESS_ID, name: "Yallapp Business", ipa: "YallappBusiness", keychain: "yallapp-business.keychain", entitlements: false, extensions: { "ShopWidget" => "#{BUSINESS_ID}.ShopWidget" } },
+  # 275 app_group: the App Group the app and its widgets share (business_ipa), once both App IDs have it.
+  "business" => { id: BUSINESS_ID, name: "Yallapp Business", ipa: "YallappBusiness", keychain: "yallapp-business.keychain", entitlements: false, extensions: { "ShopWidget" => "#{BUSINESS_ID}.ShopWidget" }, app_group: "group.#{BUSINESS_ID}" },
   "courier" => { id: "tr.com.yallapp.courier", name: "Yallapp Courier", ipa: "YallappCourier", keychain: "yallapp-courier.keychain", entitlements: true },
   # 231 Yallapp Community (community/): its push and Sign in with Apple entitlements are in the project.
   "community" => { id: "tr.com.yallapp.community", name: "Yallapp Community", ipa: "YallappCommunity", keychain: "yallapp-community.keychain", entitlements: false },
@@ -176,6 +177,18 @@ end
 def business_api_key(path)
   asc = JSON.parse(File.read(path)).fetch("app_store_connect")
   app_store_connect_api_key(key_id: asc.fetch("key_id"), issuer_id: asc.fetch("issuer_id"), key_content: asc.fetch("private_key"), duration: 1200, in_house: false)
+end
+
+# 275 Turns App Groups on for an App ID of Yallapp Business (the app and its widget) when it isn't.
+# Apple's API turns the capability on but can't put a group on it: the owner chooses the group
+# in the Apple developer account. Never stops the build.
+def business_app_groups(bundle, group)
+  return unless group
+  return if bundle.get_capabilities.any? { |c| c.capability_type == "APP_GROUPS" }
+  bundle.create_capability(Spaceship::ConnectAPI::BundleIdCapability::Type::APP_GROUPS)
+  UI.message("App Groups turned on for #{bundle.identifier}; choose #{group} for it in the Apple developer account.")
+rescue StandardError => e
+  UI.important("App Groups couldn't be turned on for #{bundle.identifier}: #{e.message}")
 end
 
 # Yallapp Business: when Apple's few distribution certificates are all in use, the oldest one
@@ -437,6 +450,7 @@ platform :ios do
     if bundle.get_capabilities.none? { |c| c.capability_type == "PUSH_NOTIFICATIONS" }
       bundle.create_capability(Spaceship::ConnectAPI::BundleIdCapability::Type::PUSH_NOTIFICATIONS)
     end
+    business_app_groups(bundle, app[:app_group])
     unless Spaceship::ConnectAPI::App.find(app_id)
       File.write(options[:status], "no_app")
       UI.user_error!("There is no app with the bundle ID #{app_id} in App Store Connect yet.")
@@ -539,9 +553,12 @@ platform :ios do
     # keychain item with the app (keychain-access-groups under the team's prefix, in every
     # profile): no capability to turn on, nothing Apple grants.
     profiles = { app_id => profile_name }
+    profile_files = { "Runner" => File.join(options[:out], "distribution.mobileprovision") }
     (app[:extensions] || {}).each do |target, extension_id|
-      Spaceship::ConnectAPI::BundleId.find(extension_id) ||
-        Spaceship::ConnectAPI::BundleId.create(name: "#{app[:name]} Widget", identifier: extension_id, platform: "IOS")
+      extension_bundle = Spaceship::ConnectAPI::BundleId.find(extension_id) ||
+                         Spaceship::ConnectAPI::BundleId.create(name: "#{app[:name]} Widget", identifier: extension_id, platform: "IOS")
+      business_app_groups(extension_bundle, app[:app_group])
+      profile_files[target] = File.join(options[:out], "#{target}.mobileprovision")
       get_provisioning_profile(api_key: api_key, app_identifier: extension_id, cert_id: cert_id, force: true, output_path: options[:out], filename: "#{target}.mobileprovision")
       extension_profile = lane_context[SharedValues::SIGH_NAME]
       update_code_signing_settings(
@@ -554,6 +571,30 @@ platform :ios do
         profile_name: extension_profile,
       )
       profiles[extension_id] = extension_profile
+    end
+    # 275 The App Group (`group.tr.com.yallapp.business`): the app keeps the widgets' latest figures
+    # there, so they show at once. Its entitlement goes into the app's and the widget's entitlements
+    # only when every profile made above carries the group, so a build never fails for want of it.
+    # Apple's API can't create a group nor put one on an App ID: the owner does that once in the
+    # Apple developer account (Identifiers: each App ID › App Groups › Configure › the group), and
+    # the next run's profiles carry it. Until then the widgets read for themselves, as in 214.
+    if app[:app_group]
+      group = app[:app_group]
+      carried = profile_files.all? do |_target, file|
+        groups = FastlaneCore::ProvisioningProfile.parse(file).dig("Entitlements", "com.apple.security.application-groups")
+        Array(groups).include?(group)
+      end
+      if carried
+        { "Runner" => File.join("Runner", "Runner.entitlements") }.merge((app[:extensions] || {}).keys.to_h { |t| [t, File.join(t, "#{t}.entitlements")] }).each_value do |relative|
+          path = File.join(ios_dir, relative)
+          text = File.read(path)
+          next if text.include?("com.apple.security.application-groups")
+          File.write(path, text.sub("</dict>", "\t<key>com.apple.security.application-groups</key>\n\t<array>\n\t\t<string>#{group}</string>\n\t</array>\n</dict>"))
+        end
+        UI.message("App Group #{group}: on for the app and its widget.")
+      else
+        UI.important("App Group #{group}: not in every profile yet (Apple developer account › Identifiers › #{([app_id] + (app[:extensions] || {}).values).join(' and ')} › App Groups › Configure › #{group}). Built without it: the widgets read for themselves.")
+      end
     end
     build_app(
       workspace: File.join(ios_dir, "Runner.xcworkspace"),
