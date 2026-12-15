@@ -193,13 +193,13 @@ describe("276 SEO bot: a long run carries on", () => {
     const stepped = { ...deps, clock: () => (tick += 1000) };
     const first = await stepSeoBot(stepped, { trigger: "schedule", actor: BOT_ACTOR, budgetMs: 4000 });
     expect(first.more).toBe(true);
-    const before = (await store.getSeoRun(first.run!.id))!.progress!.factsDone;
+    const before = (await store.getSeoRun(first.run!.id))!.progress?.factsDone ?? 0;
     later(5 * 3_600_000);
     const next = await stepSeoBot(stepped, { trigger: "schedule", actor: BOT_ACTOR, budgetMs: 4000 });
     expect(next.idle).toBeUndefined();
     expect(next.run!.id).toBe(first.run!.id);
     const after = (await store.getSeoRun(first.run!.id))!;
-    expect(after.stage !== "audit" || after.progress!.factsDone > before).toBe(true);
+    expect(after.stage !== "audit" || (after.progress?.factsDone ?? 0) > before).toBe(true);
   });
 
   it("a run still running after a day's gap is left, and a new one starts", async () => {
