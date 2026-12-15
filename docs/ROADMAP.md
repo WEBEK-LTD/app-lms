@@ -5686,3 +5686,12 @@ The owner (15 December 2026): more of Admin › SEO, for the public website only
 | [x] | 277.7 Keywords › Us and competitors: the bot keeps the competitor pages it reads; for a keyword, our page's title and description next to the competitor pages that say it, whether ours say it, and the words they use that our page doesn't (their names and the keyword's own words left out) | `phase277-seo-compare.test.ts`, `phase269-seo-bot.test.ts` |
 | [x] | 277.8 The weekly report (`seo_reports`, a new bot step): the first run each week (Monday, UTC) writes what the bot and the team changed, the score before and after, new and fixed issues, the keywords that moved most, the slowest pages and the links; shown in the Overview as "This week" and emailed once to each team member with `seo.manage` (template `seo_weekly_report`), unless switched off for the team or by the person in Settings. The Overview as a dashboard: a running run's progress (pages checked, x of y, read again every few seconds), the figures, the health score over time, issues by kind, the pages to look at, the last runs | `phase277-seo-report.test.ts`, `tests/e2e/phase277-seo.spec.ts` |
 | [ ] | 277.9 On the live site after the deploy: migration 0194 applied; the first runs' link check and speed checks in Admin › SEO (PageSpeed's free quota without a key; set `PAGESPEED_API_KEY` if checks say the quota is used up); Rankings once Search Console is connected (269.7) | — |
+
+## Phase 279: Admin's pages without the menu's 60 requests behind each one
+
+The admin felt heavy: Netlify's request log showed every admin page opened followed, within three seconds, by a request for each page in the menu (about 60, two rounds of them), each a server function run with its database queries, because Next.js loads a visible link's page ahead in production. The first ones after a deploy waited up to 23 seconds while all of them started cold at once.
+
+| Done | What | Tests |
+| --- | --- | --- |
+| [x] | 279.1 The admin menu's links aren't loaded ahead (`prefetch={false}`, `app/admin/nav.tsx`): a page is asked for when it's opened, once | — |
+| [ ] | 279.2 On the live site after the deploy: an admin page opened makes one request, not about 60 (Netlify's request log) | — |
