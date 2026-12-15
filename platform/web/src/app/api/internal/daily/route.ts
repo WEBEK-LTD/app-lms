@@ -40,7 +40,7 @@ import { getBlobStore } from "@/lib/blobs";
 import { appPlan } from "@/lib/entitlements";
 import { communityDeps } from "@/lib/community/deps";
 import { runCommunityTrustDaily } from "@/lib/community/trust/daily";
-import { DAILY_BUDGET_MS } from "@/lib/jobs/budget";
+import { DAILY_BUDGET_MS, isScheduledCall } from "@/lib/jobs/budget";
 import { finished, progressOn, runDailySteps, type DailyStep } from "@/lib/jobs/daily-steps";
 import { platformSetting } from "@/lib/settings/platform";
 
@@ -74,30 +74,78 @@ import { platformSetting } from "@/lib/settings/platform";
  * 274 In steps (lib/jobs/daily-steps.ts): each call works through the day's
  * steps not done yet for at most DAILY_BUDGET_MS and answers `more` while
  * some are left; the scheduled function calls every 5 minutes from 06:10 to
- * 06:55 UTC, and the calls after the day's last step answer at once (not
- * recorded as runs). A call while another works answers at once too.
+ * 06:55 UTC (with `x-yallapp-job: scheduled`), and its calls after the day's
+ * last step answer at once (not recorded as runs), as does one while another
+ * works. A call without that header (the team by hand, the tests) runs every
+ * step from the first, as before.
  */
 export async function POST(request: Request): Promise<Response> {
   if (!hasBearerToken(request, internalJobSecret())) {
     return errorResponse(401, "unauthorized", "A valid job token is required.", { "www-authenticate": 'Bearer realm="yallapp-internal"' });
   }
   const started = Date.now();
+  const scheduled = isScheduledCall(request);
   const store = await getStore();
   const now = new Date();
   const steps = dailySteps(store, now);
-  // 274 Nothing left today, or another call working: answered at once, not recorded as a run.
-  const progress = progressOn((await platformSetting(store, "dailyJob", { fresh: true }))?.value ?? null, now);
-  const left = steps.map((s) => s.name).filter((name) => !progress.done.includes(name));
-  if (left.length === 0) return json({ day: progress.day, ran: {}, failed: [], left: [], more: false });
-  if (progress.busyUntil && Date.parse(progress.busyUntil) > now.getTime()) return json({ day: progress.day, ran: {}, failed: [], left, more: true, busy: true });
+  if (scheduled) {
+    // 274 Nothing left today, or another call working: answered at once, not recorded as a run.
+    const progress = progressOn((await platformSetting(store, "dailyJob", { fresh: true }))?.value ?? null, now);
+    const left = steps.map((s) => s.name).filter((name) => !progress.done.includes(name));
+    if (left.length === 0) return json({ day: progress.day, more: false, left: [], failed: [] });
+    if (progress.busyUntil && Date.parse(progress.busyUntil) > now.getTime()) return json({ day: progress.day, more: true, left, failed: [], busy: true });
+  }
   // 78.3 Recorded as a run (lib/watch/runs.ts); a step that failed fails the run's record (the other steps went on).
+  // 274 A scheduled call works for DAILY_BUDGET_MS from the day's saved steps; any other call runs every step, from the first.
   return json(
     await recordJobRun(store, "daily", () => new Date(), async () => {
-      const report = await runDailySteps({ store, steps, now, budgetMs: DAILY_BUDGET_MS - (Date.now() - started) });
+      const report = await runDailySteps({ store, steps, now, budgetMs: scheduled ? DAILY_BUDGET_MS - (Date.now() - started) : Number.POSITIVE_INFINITY, fresh: !scheduled });
       if (report.failed.length) throw new Error(`Daily steps failed: ${report.failed.join(", ")} (the others went on; see the log).`);
-      return report;
+      return { day: report.day, more: report.more, left: report.left, failed: report.failed, ...dailyReport(report.ran) };
     }),
   );
+}
+
+/**
+ * 274 The answer as it was before the steps: the notices' counts at the top,
+ * then each part under its own name (only the steps this call ran).
+ */
+function dailyReport(ran: Record<string, unknown>): Record<string, unknown> {
+  const has = (name: string) => Object.prototype.hasOwnProperty.call(ran, name);
+  const out: Record<string, unknown> = { ...((ran["notices"] as Record<string, unknown> | null) ?? {}) };
+  const named: [string, string][] = [
+    ["rates", "rates"],
+    ["mail history", "mailHistory"],
+    ["marketplace", "marketplace"],
+    ["studio market", "studioMarket"],
+    ["media", "media"],
+    ["add-on reminders", "addonReminders"],
+    ["chat", "chat"],
+    ["milestones", "milestones"],
+    ["community badges", "community"],
+    ["product day", "productDay"],
+    ["owner devices", "ownerDevicesPurged"],
+    ["sessions", "sessionsPurged"],
+    ["contract checks", "contractChecks"],
+    ["build files", "buildFiles"],
+    ["job runs", "jobRunsPurged"],
+    ["app errors", "appErrorsPurged"],
+    ["bot phrases", "botUnmatchedPurged"],
+    ["demo visits", "demoVisitsPurged"],
+    ["watch", "watch"],
+  ];
+  for (const [step, key] of named) if (has(step)) out[key] = ran[step];
+  if (has("analytics") || has("analytics history") || has("weekly summaries")) {
+    out.analytics = {
+      ...((ran["analytics"] as Record<string, unknown> | null) ?? {}),
+      ...(has("analytics history") ? { history: ran["analytics history"] } : {}),
+      ...(has("weekly summaries") ? { weekly: ran["weekly summaries"] } : {}),
+    };
+  }
+  if (has("deleted apps") || has("deleted accounts") || has("contracts")) {
+    out.deleted = { apps: ran["deleted apps"], accounts: ran["deleted accounts"], contracts: ran["contracts"] };
+  }
+  return out;
 }
 
 /** 274 A step's work that may fail without stopping the day: logged, its report null. */

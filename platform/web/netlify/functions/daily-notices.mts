@@ -27,7 +27,8 @@ export default async function dailyNotices(): Promise<Response> {
   try {
     response = await fetch(`${base}/api/internal/daily`, {
       method: "POST",
-      headers: { authorization: `Bearer ${secret}`, "user-agent": "yallapp-daily-notices" },
+      // 274 A scheduled call: the site keeps to its budget (and the daily job carries on from its saved steps).
+      headers: { authorization: `Bearer ${secret}`, "user-agent": "yallapp-daily-notices", "x-yallapp-job": "scheduled" },
       signal: AbortSignal.timeout(13_000),
     });
   } catch (error) {

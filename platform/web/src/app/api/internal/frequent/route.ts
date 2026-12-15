@@ -17,7 +17,7 @@ import { contractDeps } from "@/lib/contracts/auto-env";
 import { communityDeps } from "@/lib/community/deps";
 import { runEventReminders } from "@/lib/community/engage/events";
 import { runRekey } from "@/lib/jobs/rekey";
-import { FREQUENT_BUDGET_MS, jobBudget, rotated } from "@/lib/jobs/budget";
+import { FREQUENT_BUDGET_MS, isScheduledCall, jobBudget, rotated } from "@/lib/jobs/budget";
 import { ownerPushDeps } from "@/lib/owner/push-env";
 import { recordJobRun } from "@/lib/watch/runs";
 import { alertFailedScheduledPushes, runWatch } from "@/lib/watch/watch";
@@ -38,16 +38,17 @@ import { poolParent, yallappFirebase } from "@/lib/firebase/env";
  * connections are checked again, each app once a day (lib/integrations/schedule.ts).
  * 80.3 And payments left pending are asked about at their provider (lib/payments/pending.ts).
  * 115 Then a few picture links from marketplace imports become products' photos (lib/market/photos.ts).
- * 274 Those last parts share what is left of the run's 10 seconds (lib/jobs/budget.ts):
- * one that no longer fits waits for the next run, and the log says so.
+ * 274 In a scheduled call (`x-yallapp-job: scheduled`) those last parts share what is left
+ * of the run's 10 seconds (lib/jobs/budget.ts): one that no longer fits waits for the
+ * next run, and the log says so.
  * Safe to call again, also at the same time.
  */
 export async function POST(request: Request): Promise<Response> {
   if (!hasBearerToken(request, internalJobSecret())) {
     return errorResponse(401, "unauthorized", "A valid job token is required.", { "www-authenticate": 'Bearer realm="yallapp-internal"' });
   }
-  // 274 The whole run within FREQUENT_BUDGET_MS (lib/jobs/budget.ts), counted from the start.
-  const budget = jobBudget("frequent", FREQUENT_BUDGET_MS);
+  // 274 A scheduled run within FREQUENT_BUDGET_MS (lib/jobs/budget.ts), counted from the start; a call by hand or a test does everything.
+  const budget = jobBudget("frequent", isScheduledCall(request) ? FREQUENT_BUDGET_MS : Number.POSITIVE_INFINITY);
   const store = await getStore();
   const now = new Date();
   // 78.3 Recorded as a run; then the watch: builds, the other jobs, crashes and failed pushes.

@@ -3,16 +3,19 @@ import { MemoryStore } from "@/lib/data/memory";
 import { DAILY_LEASE_MS } from "@/lib/jobs/daily-steps";
 
 /**
- * 274 The job routes within their time. The frequent job's last parts wait
- * for the next run when its budget is used (here: none at all), and say so;
- * the daily job's calls carry on from its saved steps, and a call with
- * nothing left, or while another works, answers at once without a run.
+ * 274 The job routes within their time, for the scheduled calls (marked
+ * `x-yallapp-job: scheduled`). The frequent job's last parts wait for the
+ * next run when its budget is used (here: none at all), and say so; the daily
+ * job's calls carry on from its saved steps, and a call with nothing left, or
+ * while another works, answers at once without a run. A call without the
+ * mark (the team by hand, the end-to-end tests) runs the whole job, as before.
  */
 
 vi.mock("@/lib/jobs/budget", async (original) => ({ ...(await original<typeof import("@/lib/jobs/budget")>()), FREQUENT_BUDGET_MS: 0 }));
 
 const SECRET = "j".repeat(40);
-const post = (path: string) => new Request(`https://yallapp.test/api/internal/${path}`, { method: "POST", headers: { authorization: `Bearer ${SECRET}` } });
+const post = (path: string, scheduled = true) =>
+  new Request(`https://yallapp.test/api/internal/${path}`, { method: "POST", headers: { authorization: `Bearer ${SECRET}`, ...(scheduled ? { "x-yallapp-job": "scheduled" } : {}) } });
 let store: MemoryStore;
 
 beforeEach(() => {
@@ -43,6 +46,13 @@ describe("274 the frequent job's budget", () => {
     expect(body.contracts).toBeNull();
     expect(log.mock.calls.some(([line]) => typeof line === "string" && line.startsWith("[frequent] time budget used; left for the next run: "))).toBe(true);
   }, 60_000);
+
+  it("a call without the scheduled mark runs every part", async () => {
+    vi.spyOn(console, "log").mockImplementation(() => undefined);
+    const { POST } = await import("@/app/api/internal/frequent/route");
+    const body = (await (await POST(post("frequent", false))).json()) as { later: string[] };
+    expect(body.later).toEqual([]);
+  }, 60_000);
 });
 
 describe("274 the daily job's calls", () => {
@@ -51,19 +61,35 @@ describe("274 the daily job's calls", () => {
     const { POST } = await import("@/app/api/internal/daily/route");
     const first = await POST(post("daily"));
     expect(first.status).toBe(200);
-    const report = (await first.json()) as { day: string; ran: Record<string, unknown>; left: string[]; more: boolean };
+    const report = (await first.json()) as { day: string; left: string[]; more: boolean; failed: string[] } & Record<string, unknown>;
     expect(report.more).toBe(false);
     expect(report.left).toEqual([]);
-    expect(Object.keys(report.ran)).toEqual(expect.arrayContaining(["rates", "notices", "analytics", "milestones", "build files", "watch"]));
+    expect(report.failed).toEqual([]);
+    // The answer as before the steps: each part under its own name.
+    expect(report).toMatchObject({ analytics: { history: expect.anything() }, deleted: { apps: expect.anything() }, milestones: { clients: 0 }, productDay: { day: report.day } });
+    expect(report).toHaveProperty("watch");
     expect(await store.listJobRuns({ job: "daily", limit: 10 })).toHaveLength(1);
     const saved = (await store.listPlatformSettings()).find((s) => s.key === "dailyJob")?.value as { day: string; done: string[]; busyUntil: string | null };
     expect(saved.day).toBe(report.day);
-    expect(saved.done).toEqual(Object.keys(report.ran));
+    expect(saved.done).toEqual(expect.arrayContaining(["rates", "notices", "analytics", "milestones", "build files", "watch"]));
     expect(saved.busyUntil).toBeNull();
 
     const again = await POST(post("daily"));
-    expect(await again.json()).toEqual({ day: report.day, ran: {}, failed: [], left: [], more: false });
+    expect(await again.json()).toEqual({ day: report.day, failed: [], left: [], more: false });
     expect(await store.listJobRuns({ job: "daily", limit: 10 })).toHaveLength(1);
+  }, 60_000);
+
+  it("a call without the scheduled mark runs every step again, even when the day's are done", async () => {
+    vi.spyOn(console, "log").mockImplementation(() => undefined);
+    const now = new Date();
+    await store.setPlatformSetting("dailyJob", { day: now.toISOString().slice(0, 10), done: ["rates", "notices", "product day"], cursors: {}, busyUntil: new Date(now.getTime() + DAILY_LEASE_MS).toISOString() }, "daily-job", now);
+    const { POST } = await import("@/app/api/internal/daily/route");
+    for (const run of [1, 2]) {
+      const body = (await (await POST(post("daily", false))).json()) as Record<string, unknown>;
+      expect(body).toMatchObject({ more: false, left: [], failed: [], productDay: { day: now.toISOString().slice(0, 10) } });
+      expect(body).toHaveProperty("rates");
+      expect(await store.listJobRuns({ job: "daily", limit: 10 })).toHaveLength(run);
+    }
   }, 60_000);
 
   it("while another call works, a call answers at once", async () => {

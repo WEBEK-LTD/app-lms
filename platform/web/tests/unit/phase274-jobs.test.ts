@@ -7,7 +7,7 @@ import { runAppReleaseBuilds } from "@/lib/builds/app-release";
 import { runBuildRetention } from "@/lib/builds/retention";
 import { MemoryStore } from "@/lib/data/memory";
 import type { App, Build } from "@/lib/data/types";
-import { jobBudget, rotated } from "@/lib/jobs/budget";
+import { isScheduledCall, jobBudget, rotated } from "@/lib/jobs/budget";
 import { DAILY_LEASE_MS, finished, runDailySteps, type DailyStep } from "@/lib/jobs/daily-steps";
 import { recordAllMilestones, recordMilestonesFrom } from "@/lib/milestones/record";
 import { runDailyNotices } from "@/lib/notices";
@@ -94,6 +94,16 @@ describe("274 the time budget", () => {
   });
 });
 
+describe("274 which calls keep to the budget", () => {
+  it("only the scheduled functions' calls, marked x-yallapp-job: scheduled", () => {
+    const call = (headers: Record<string, string>) => new Request("https://yallapp.test/api/internal/daily", { method: "POST", headers });
+    expect(isScheduledCall(call({ "x-yallapp-job": "scheduled" }))).toBe(true);
+    expect(isScheduledCall(call({ "x-yallapp-job": " Scheduled " }))).toBe(true);
+    expect(isScheduledCall(call({}))).toBe(false);
+    expect(isScheduledCall(call({ "x-yallapp-job": "manual" }))).toBe(false);
+  });
+});
+
 describe("274 the daily job in steps", () => {
   const step = (name: string, ms: number, clock: { t: number }, seen: string[], minMs?: number): DailyStep => ({
     name,
@@ -121,6 +131,10 @@ describe("274 the daily job in steps", () => {
     const third = await runDailySteps({ store, steps, now: new Date(NOW.getTime() + 600_000), budgetMs: 10_000, clock: () => clock.t });
     expect(third).toMatchObject({ ran: {}, left: [], more: false });
     expect(seen).toEqual(["a", "b", "c", "d"]);
+    // A whole run (a call by hand): every step again, from the first, with no budget.
+    const whole = await runDailySteps({ store, steps, now: new Date(NOW.getTime() + 900_000), budgetMs: Number.POSITIVE_INFINITY, clock: () => clock.t, fresh: true });
+    expect(whole).toMatchObject({ left: [], more: false, failed: [] });
+    expect(Object.keys(whole.ran)).toEqual(["a", "b", "c", "d"]);
   });
 
   it("a long step goes on from its cursor in the next call", async () => {

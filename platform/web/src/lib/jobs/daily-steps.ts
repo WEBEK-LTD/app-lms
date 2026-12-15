@@ -73,19 +73,21 @@ export async function runDailySteps(input: {
   now: Date;
   budgetMs: number;
   clock?: () => number;
+  /** A whole run from the first step (a call by hand or a test): the day's saved steps and another call's hold are passed over. */
+  fresh?: boolean;
 }): Promise<DailyCallReport> {
   const { store, steps, now } = input;
   const clock = input.clock ?? Date.now;
   const deadline = clock() + input.budgetMs;
   const saved = (await platformSetting(store, "dailyJob", { fresh: true }))?.value ?? null;
-  const progress = progressOn(saved, now);
+  const progress = progressOn(input.fresh ? null : saved, now);
   if (saved && saved.day !== progress.day) {
     const undone = steps.map((s) => s.name).filter((name) => !saved.done.includes(name));
     // Never dropped without a word: a day whose steps didn't all run is in the log.
     if (undone.length) console.error(`[daily] ${saved.day} ended with steps not done: ${undone.join(", ")}`);
   }
   const report: DailyCallReport = { day: progress.day, ran: {}, failed: [], left: [], more: false };
-  if (progress.busyUntil && Date.parse(progress.busyUntil) > now.getTime()) {
+  if (!input.fresh && progress.busyUntil && Date.parse(progress.busyUntil) > now.getTime()) {
     report.busy = true;
     report.left = steps.map((s) => s.name).filter((name) => !progress.done.includes(name));
     report.more = report.left.length > 0;

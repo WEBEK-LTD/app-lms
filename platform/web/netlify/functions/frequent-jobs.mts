@@ -22,7 +22,8 @@ export default async function frequentJobs(): Promise<Response> {
   try {
     response = await fetch(`${base}/api/internal/frequent`, {
       method: "POST",
-      headers: { authorization: `Bearer ${secret}`, "user-agent": "yallapp-frequent-jobs" },
+      // 274 A scheduled call: the site keeps to its budget (and the daily job carries on from its saved steps).
+      headers: { authorization: `Bearer ${secret}`, "user-agent": "yallapp-frequent-jobs", "x-yallapp-job": "scheduled" },
       signal: AbortSignal.timeout(13_000),
     });
   } catch (error) {

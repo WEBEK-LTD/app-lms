@@ -13,6 +13,18 @@ export const FREQUENT_BUDGET_MS = 10_000;
 /** One call of the daily job (POST /api/internal/daily): it works this long, then the next call carries on. */
 export const DAILY_BUDGET_MS = 10_000;
 
+/**
+ * The header Netlify's scheduled functions send (`x-yallapp-job: scheduled`).
+ * Only those calls keep to the budgets and, for the daily job, carry on from
+ * the day's saved steps; any other call with the job's token (a test, the
+ * team by hand) runs the whole job, as before 274.
+ */
+export const SCHEDULED_CALL_HEADER = "x-yallapp-job";
+
+export function isScheduledCall(request: Request): boolean {
+  return request.headers.get(SCHEDULED_CALL_HEADER)?.trim().toLowerCase() === "scheduled";
+}
+
 /** A part isn't started with less time than this left: it waits for the next run. */
 export const PART_MIN_MS = 1_000;
 
