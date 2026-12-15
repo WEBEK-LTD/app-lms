@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
 import { MarketingPage, Section } from "@/components/marketing";
@@ -27,6 +26,7 @@ import { ALL_SOLUTIONS, INTEGRATION_COUNTS } from "@/lib/marketing";
 import { formatMessage, formatNumber, LANGS, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { seoPageMetadata } from "@/lib/seo-bot/overrides";
+import { redirectOrNotFound } from "@/lib/seo-bot/redirects";
 
 /**
  * The comparison pages: /compare (every competitor, regular apps and
@@ -53,7 +53,8 @@ export async function compareOneMetadata(lang: Lang, name: string): Promise<Meta
     return seoPageMetadata(lang, { title: d.metaTitle, description: d.metaDescription, path: `/compare/${DUO_SLUG}` });
   }
   const c = competitor(name);
-  if (!c) notFound();
+  // 277 An old address: its redirect (Admin › SEO › Redirects), else not found.
+  if (!c) return redirectOrNotFound(lang, `/compare/${name}`);
   const m = COMPARE_TEXT[lang];
   return seoPageMetadata(lang, { title: fill(lang, m.vsMetaTitle, { name: c.name }), description: fill(lang, m.vsMetaDescription, { name: c.name }), path: `/compare/${c.id}` });
 }
@@ -292,7 +293,7 @@ function wins(c: Competitor): { label: Record<Lang, string>; id: string }[] {
 export async function CompareOnePage({ lang, name }: { lang: Lang; name: string }) {
   if (name === DUO_SLUG) return <DuoPage lang={lang} />;
   const c = competitor(name);
-  if (!c) notFound();
+  if (!c) return redirectOrNotFound(lang, `/compare/${name}`);
   const m = COMPARE_TEXT[lang];
   const lead = leadOver(c);
   const list = wins(c);

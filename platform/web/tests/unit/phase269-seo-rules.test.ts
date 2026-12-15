@@ -406,7 +406,7 @@ describe("269 SEO bot's plan", () => {
       seoPage({ path: "/d", title: long.replace("Shopify", "Ticimax") }),
       seoPage({ path: "/e", title: long.replace("Shopify", "Ikas") }),
     ];
-    const team: SeoOverride = { path: "/b", lang: "en", title: long, description: null, ogTitle: null, ogDescription: null, source: "team", updatedAt: NOW, updatedBy: "owner@yallapp.test" };
+    const team: SeoOverride = { path: "/b", lang: "en", title: long, description: null, ogTitle: null, ogDescription: null, source: "team", updatedAt: NOW, updatedBy: "owner@yallapp.test", ogImage: null, locked: false, noindex: false, noSitemap: false };
     const changes = plan(facts, { blocked: [blockKey("en", "/a", "title")], overrides: [team], maxChanges: 1 });
     expect(changes).toEqual([expect.objectContaining({ path: "/d", field: "title", reason: "title_long" })]);
     expect(plan(facts, { blocked: [blockKey("en", "/a", "title")], overrides: [team] }).map((c) => c.path)).toEqual(["/d", "/e"]);

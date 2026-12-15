@@ -38,6 +38,7 @@ import { templatesText } from "./templates-text";
 import { VisitorOnly } from "./templates-visitor";
 import { marketCatalogFor, marketT } from "./templates-words";
 import { seoPageMetadata } from "@/lib/seo-bot/overrides";
+import { redirectOrNotFound } from "@/lib/seo-bot/redirects";
 
 /**
  * 106.13 Studio Market on the website, for visitors who aren't signed in:
@@ -512,7 +513,8 @@ export async function TemplatePublicPage({ lang, slug, demo }: { lang: Lang; slu
   const store = await getStore();
   const now = new Date();
   const found = await publicTemplate(store, slug);
-  if (!found) notFound();
+  // 277 An old address: its redirect (Admin › SEO › Redirects), else not found.
+  if (!found) return redirectOrNotFound(lang, `/templates/${slug}`);
   const { template, designer, version } = found;
   const file = await versionDesign(getBlobStore(), version);
   if (!file) notFound();

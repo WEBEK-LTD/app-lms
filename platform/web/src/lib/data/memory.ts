@@ -259,7 +259,7 @@ import type { OwnerDevice, OwnerDevicePatch } from "./types";
 import type { CourierAccount, CourierChallenge, CourierDevice, CourierDevicePatch } from "./types";
 // 114 Email campaigns
 import type { BotPhrase, BotUnmatched, BotUnmatchedStatus } from "../bot/types";
-import type { SeoChange, SeoField, SeoOverride, SeoRun, SeoRunListItem } from "../seo-bot/types";
+import type { SeoChange, SeoField, SeoOverride, SeoRankDay, SeoRedirect, SeoRun, SeoRunListItem, SeoSpeed, SeoWeeklyReport } from "../seo-bot/types";
 import type { SiteOrder, SiteOrderGroup, SiteOrderInput } from "./site-order-types";
 import type { Lang } from "../../i18n/config";
 import type { DemoVisit, LiveActivityEntry } from "../live-activity/types";
@@ -10516,18 +10516,19 @@ export class MemoryStore implements DataStore {
     return [...this.seoRuns.values()]
       .sort((a, b) => b.startedAt.getTime() - a.startedAt.getTime() || b.id.localeCompare(a.id))
       .slice(0, limit)
-      .map(({ facts: _f, audit: _a, keywords: _k, progress: _p, ...rest }) => {
+      .map(({ facts: _f, audit: _a, keywords: _k, links: _l, progress: _p, ...rest }) => {
         void _f;
         void _a;
         void _k;
+        void _l;
         void _p;
         return clone(rest);
       });
   }
 
-  async latestSeoRunWith(part: "audit" | "keywords" | "any"): Promise<SeoRun | null> {
+  async latestSeoRunWith(part: "audit" | "keywords" | "links" | "any"): Promise<SeoRun | null> {
     const found = [...this.seoRuns.values()]
-      .filter((r) => part === "any" || r[part] !== null)
+      .filter((r) => part === "any" || (r[part] ?? null) !== null)
       .sort((a, b) => b.startedAt.getTime() - a.startedAt.getTime() || b.id.localeCompare(a.id))[0];
     return found ? clone(found) : null;
   }
@@ -10547,6 +10548,85 @@ export class MemoryStore implements DataStore {
       }
     }
     return gone;
+  }
+
+  // 277 Admin › SEO: redirects, speed, Search Console by day, the weekly report
+  private seoRedirects = new Map<number, SeoRedirect>();
+  private seoRedirectId = 0;
+  private seoSpeed = new Map<string, SeoSpeed>();
+  private seoRankDays = new Map<string, SeoRankDay>();
+  private seoReports = new Map<string, SeoWeeklyReport>();
+
+  async listSeoRedirects(): Promise<SeoRedirect[]> {
+    return [...this.seoRedirects.values()].sort((a, b) => a.id - b.id).map(clone);
+  }
+
+  async getSeoRedirect(id: number): Promise<SeoRedirect | null> {
+    const row = this.seoRedirects.get(id);
+    return row ? clone(row) : null;
+  }
+
+  async saveSeoRedirect(redirect: SeoRedirect): Promise<SeoRedirect | null> {
+    const taken = [...this.seoRedirects.values()].some((r) => r.id !== redirect.id && r.fromPath === redirect.fromPath && r.lang === redirect.lang);
+    if (taken) return null;
+    const row: SeoRedirect = { ...clone(redirect), id: redirect.id || ++this.seoRedirectId };
+    if (redirect.id && !this.seoRedirects.has(redirect.id)) return null;
+    this.seoRedirects.set(row.id, row);
+    return clone(row);
+  }
+
+  async deleteSeoRedirect(id: number): Promise<boolean> {
+    return this.seoRedirects.delete(id);
+  }
+
+  async addSeoRedirectHits(id: number, hits: number, at: Date): Promise<void> {
+    const row = this.seoRedirects.get(id);
+    if (row) this.seoRedirects.set(id, { ...row, hits: row.hits + hits, lastHitAt: new Date(at) });
+  }
+
+  async listSeoSpeed(): Promise<SeoSpeed[]> {
+    return [...this.seoSpeed.values()].sort((a, b) => a.path.localeCompare(b.path) || a.lang.localeCompare(b.lang) || a.strategy.localeCompare(b.strategy)).map(clone);
+  }
+
+  async saveSeoSpeed(speed: SeoSpeed): Promise<void> {
+    this.seoSpeed.set(`${speed.lang}:${speed.strategy}:${speed.path}`, clone(speed));
+  }
+
+  async saveSeoRankDays(rows: readonly SeoRankDay[]): Promise<void> {
+    for (const row of rows) this.seoRankDays.set(`${row.day}|${row.lang}|${row.path}|${row.query}`, clone(row));
+  }
+
+  async listSeoRankDays(filter: { from: string; to: string; totals?: boolean; query?: string; limit: number }): Promise<SeoRankDay[]> {
+    return [...this.seoRankDays.values()]
+      .filter((r) => r.day >= filter.from && r.day <= filter.to)
+      .filter((r) => (filter.totals ? r.query === "" && r.path === "" : r.query !== "" && (filter.query === undefined || r.query === filter.query)))
+      .sort((a, b) => b.day.localeCompare(a.day) || b.impressions - a.impressions || a.query.localeCompare(b.query) || a.path.localeCompare(b.path))
+      .slice(0, filter.limit)
+      .map(clone);
+  }
+
+  async deleteSeoRankDaysBefore(day: string): Promise<number> {
+    let gone = 0;
+    for (const [key, row] of [...this.seoRankDays.entries()]) {
+      if (row.day < day) {
+        this.seoRankDays.delete(key);
+        gone += 1;
+      }
+    }
+    return gone;
+  }
+
+  async getSeoReport(week: string): Promise<SeoWeeklyReport | null> {
+    const row = this.seoReports.get(week);
+    return row ? clone(row) : null;
+  }
+
+  async listSeoReports(limit: number): Promise<SeoWeeklyReport[]> {
+    return [...this.seoReports.values()].sort((a, b) => b.week.localeCompare(a.week)).slice(0, limit).map(clone);
+  }
+
+  async saveSeoReport(report: SeoWeeklyReport): Promise<void> {
+    this.seoReports.set(report.week, clone(report));
   }
   // 272 The website's WooCommerce orders
   private siteOrders = new Map<number, SiteOrder>();

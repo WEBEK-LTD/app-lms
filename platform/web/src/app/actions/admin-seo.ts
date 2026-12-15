@@ -10,6 +10,7 @@ import { decryptSetting } from "@/lib/settings/platform";
 import { changeSummary, pathsToRebuild, stepSeoBot, undoSeoChange } from "@/lib/seo-bot/bot";
 import { cleanCompetitorUrl, defaultCompetitors } from "@/lib/seo-bot/fetcher";
 import { revokeToken } from "@/lib/seo-bot/gsc";
+import { clearSeoOverrideCache } from "@/lib/seo-bot/overrides";
 import { seoBotDeps } from "@/lib/seo-bot/run";
 import { gscSetting, MAX_COMPETITORS, MAX_PAGE_BUDGET, saveGscSetting, saveSeoBotSetting, seoBotSetting } from "@/lib/seo-bot/settings";
 
@@ -24,8 +25,11 @@ function refresh() {
 /** Back to the page the form was on, with a note for it. */
 function back(formData: FormData, note: string): never {
   const from = field(formData, "from");
-  const page = /^\/admin\/seo(\/[a-z-]+)?$/.test(from) ? from : "/admin/seo";
-  redirect(`${page}?note=${encodeURIComponent(note)}`);
+  // 277 Nested pages and their filters too (a page's editor: /admin/seo/pages/edit?path=…).
+  const page = /^\/admin\/seo(\/[a-z-]+)*(\?[^#\s]*)?$/.test(from) ? from : "/admin/seo";
+  const url = new URL(page, "http://admin.local");
+  url.searchParams.set("note", note);
+  redirect(`${url.pathname}${url.search}`);
 }
 
 /** Run now: the bot's work for up to 20 seconds; a run that needs longer goes on within the hour, or with Run now again. */
@@ -80,6 +84,8 @@ export async function undoSeoChangeAction(formData: FormData): Promise<void> {
     after: { [change.field]: change.beforeValue ?? "(the page's own text)" },
   });
   for (const path of pathsToRebuild([change])) revalidatePath(path);
+  clearSeoOverrideCache();
+  if (change.field === "noindex" || change.field === "sitemap") revalidatePath("/sitemap.xml");
   refresh();
   back(formData, "undone");
 }

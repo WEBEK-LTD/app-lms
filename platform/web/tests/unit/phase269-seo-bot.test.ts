@@ -257,6 +257,10 @@ describe("269 SEO overrides on the website", () => {
     source: "bot",
     updatedAt: NOW,
     updatedBy: BOT_ACTOR,
+    ogImage: null,
+    locked: false,
+    noindex: false,
+    noSitemap: false,
     ...patch,
   });
 

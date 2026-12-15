@@ -110,7 +110,9 @@ export type EmailTemplateKey =
   | "contract_signed"
   | "contract_signed_team"
   // 253 New Year: a buyer is owed a website (to the team)
-  | "occasion_website_team";
+  | "occasion_website_team"
+  // 277 The SEO bot's weekly report (to the team with Admin › SEO)
+  | "seo_weekly_report";
 
 export interface EmailTemplateDefinition {
   key: EmailTemplateKey;
@@ -456,6 +458,21 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
       "It's exactly 75% of your sales: Yallapp's 25% covers taxes, the payment gateway's fees and the banks' fees, the intermediary banks' too. " +
       "It can take a few working days to reach your account. The receipt is attached, and in your designer area:\n{{money_url}}" +
       SIGNATURE,
+  },
+  {
+    key: "seo_weekly_report",
+    name: "SEO this week (team)",
+    description:
+      "277 Once a week to the team members who may manage Admin › SEO (and didn't switch it off in its Settings): what the SEO bot and the team changed, the health score, new issues, the keywords that moved, the slowest pages and the links.",
+    placeholders: [
+      { name: "week_from", description: "The week's first day", sample: "2026-12-07" },
+      { name: "week_to", description: "The week's last day", sample: "2026-12-14" },
+      { name: "score", description: "The health score, and how it moved", sample: "82 → 88" },
+      { name: "summary", description: "The week's summary, a few lines", sample: "Health score: 82 → 88/100 (591 pages checked).\nChanges: 12 by the bot, 2 by the team." },
+      { name: "report_url", description: "Admin › SEO", sample: "https://yallapp.com.tr/admin/seo" },
+    ],
+    subject: "SEO this week: {{score}}",
+    body: "The website's SEO from {{week_from}} to {{week_to}}.\n\n{{summary}}\n\nThe whole report: {{report_url}}\n\nYou get this email because you can manage Admin › SEO. Switch it off in Admin › SEO › Settings.",
   },
   {
     key: "occasion_website_team",

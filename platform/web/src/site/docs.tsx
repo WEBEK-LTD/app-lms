@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import reference from "@/content/api-reference.json";
 import referenceAr from "@/content/api-reference.i18n/ar.json";
@@ -28,6 +27,7 @@ import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { richText } from "@/i18n/rich";
 import { seoPageMetadata } from "@/lib/seo-bot/overrides";
+import { redirectOrNotFound } from "@/lib/seo-bot/redirects";
 
 /** 55 The documentation (index, articles) and the API reference, in any language. */
 
@@ -234,7 +234,8 @@ function BusinessAppDownload({ lang }: { lang: Lang }) {
 
 export async function DocPage({ lang, slug }: { lang: Lang; slug: string }) {
   const article = docBySlug(slug);
-  if (!article) notFound();
+  // 277 An old address: its redirect (Admin › SEO › Redirects), else not found.
+  if (!article) return redirectOrNotFound(lang, `/docs/${slug}`);
   const [text, groups, contact] = await Promise.all([getSiteContent(article.key, lang), docsNavGroups(lang), getContact()]);
   const m = messagesFor(lang).docs;
   const doc = parseGuide(text.body!);

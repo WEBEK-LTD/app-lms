@@ -64,9 +64,22 @@ export async function seoOverrides(options: { store?: () => Promise<DataStore>; 
   }
 }
 
-/** Metadata with a page's override applied: its title as the whole title, its description, and the share cards with them. */
-export function applySeoOverride(metadata: Metadata, override: Pick<SeoOverride, "title" | "description" | "ogTitle" | "ogDescription"> | null | undefined): Metadata {
-  if (!override || (!override.title && !override.description && !override.ogTitle && !override.ogDescription)) return metadata;
+/** The robots line of a page the team hid from search engines: not indexed, its links still followed. */
+export const HIDDEN_ROBOTS: Metadata["robots"] = { index: false, follow: true };
+
+/**
+ * Metadata with a page's override applied: its title as the whole title, its
+ * description, and the share cards with them; 277 its share image, and
+ * `noindex` when the team hid it from search engines.
+ */
+export function applySeoOverride(
+  metadata: Metadata,
+  override: (Pick<SeoOverride, "title" | "description" | "ogTitle" | "ogDescription"> & Partial<Pick<SeoOverride, "ogImage" | "noindex">>) | null | undefined,
+): Metadata {
+  if (!override) return metadata;
+  const hidden = override.noindex === true;
+  const image = override.ogImage?.trim() || null;
+  if (!override.title && !override.description && !override.ogTitle && !override.ogDescription && !image && !hidden) return metadata;
   const title = override.title?.trim() || null;
   const description = override.description?.trim() || null;
   const ogTitle = override.ogTitle?.trim() || title;
@@ -74,8 +87,10 @@ export function applySeoOverride(metadata: Metadata, override: Pick<SeoOverride,
   const out: Metadata = { ...metadata };
   if (title) out.title = { absolute: title };
   if (description) out.description = description;
-  if (metadata.openGraph) out.openGraph = { ...metadata.openGraph, ...(ogTitle ? { title: ogTitle } : {}), ...(ogDescription ? { description: ogDescription } : {}) };
-  if (metadata.twitter) out.twitter = { ...metadata.twitter, ...(ogTitle ? { title: ogTitle } : {}), ...(ogDescription ? { description: ogDescription } : {}) };
+  const images = image ? [{ url: image, ...(ogTitle ? { alt: ogTitle } : {}) }] : null;
+  if (metadata.openGraph) out.openGraph = { ...metadata.openGraph, ...(ogTitle ? { title: ogTitle } : {}), ...(ogDescription ? { description: ogDescription } : {}), ...(images ? { images } : {}) };
+  if (metadata.twitter) out.twitter = { ...metadata.twitter, ...(ogTitle ? { title: ogTitle } : {}), ...(ogDescription ? { description: ogDescription } : {}), ...(images ? { images } : {}) };
+  if (hidden) out.robots = HIDDEN_ROBOTS;
   return out;
 }
 
@@ -95,4 +110,19 @@ export async function seoPageMetadata(lang: Lang, page: Parameters<typeof siteMe
   if (builtInOnly.getStore()) return metadata;
   const overrides = await seoOverrides();
   return applySeoOverride(metadata, overrides?.get(keyOf(lang, page.path)));
+}
+
+/**
+ * 277 Whether a sitemap address is left out: the team hid its page from
+ * search engines or took it out of the sitemap. `url` is the full address
+ * (its language in its path).
+ */
+export function hiddenFromSitemap(overrides: ReadonlyMap<string, Pick<SeoOverride, "noindex" | "noSitemap">> | null, url: string, base: string): boolean {
+  if (!overrides?.size) return false;
+  const pathname = url.startsWith(base) ? url.slice(base.length) || "/" : url;
+  const first = pathname.split("/")[1] ?? "";
+  const lang = first === "ar" || first === "tr" ? first : "en";
+  const path = lang === "en" ? pathname : pathname.slice(lang.length + 1) || "/";
+  const override = overrides.get(keyOf(lang, path));
+  return Boolean(override && (override.noindex || override.noSitemap));
 }

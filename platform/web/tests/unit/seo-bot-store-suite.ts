@@ -17,6 +17,10 @@ export function seoBotStoreSuite(store: () => DataStore) {
     source: "bot",
     updatedAt: NOW,
     updatedBy: "SEO bot",
+    ogImage: null,
+    locked: false,
+    noindex: false,
+    noSitemap: false,
     ...patch,
   });
   const change = (patch: Partial<Omit<SeoChange, "id">> = {}): Omit<SeoChange, "id"> => ({
@@ -48,6 +52,7 @@ export function seoBotStoreSuite(store: () => DataStore) {
     facts: null,
     audit: null,
     keywords: null,
+    links: null,
     progress: { factsDone: 3 },
     ...patch,
   });

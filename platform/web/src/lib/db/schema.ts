@@ -100,7 +100,7 @@ import type { ApiWebhookData, OwnFontFile, StorePurchaseEventKind, StoreAccountS
 import type { AnnouncementAudience, AnnouncementKind, AnnouncementSeverity, CouponDiscount, CouponRedemption } from "../data/types";
 import type { CustomAppStatus } from "../data/types";
 import type { CustomAppKitChanges } from "../custom-apps/kit";
-import type { SeoAuditResult, SeoChangeReason, SeoField, SeoKeywordData, SeoPageFacts, SeoRun, SeoRunStage, SeoRunSummary } from "../seo-bot/types";
+import type { SeoAuditResult, SeoChangeReason, SeoField, SeoKeywordData, SeoLinkReport, SeoPageFacts, SeoRun, SeoRunStage, SeoRunSummary, SeoSpeed, SeoWeeklyReportData } from "../seo-bot/types";
 import type { Plan, PlanFeature } from "../plans";
 // 133 Add-ons
 import type { AddonBilling, AddonKind, AddonLimit, AddonTaskStatus, AppAddonStatus, PaidAddon } from "../addons/types";
@@ -6751,6 +6751,11 @@ export const seoOverrides = mysqlTable(
     source: varchar("source", { length: 8 }).notNull().$type<"bot" | "team">(),
     updatedAt: time("updated_at").notNull(),
     updatedBy: varchar("updated_by", { length: 191 }).notNull(),
+    // 277 The share image, the lock, hidden from search and out of the sitemap (Admin › SEO › Pages).
+    ogImage: varchar("og_image", { length: 500 }),
+    locked: boolean("locked").notNull().default(false),
+    noindex: boolean("noindex").notNull().default(false),
+    noSitemap: boolean("no_sitemap").notNull().default(false),
   },
   (t) => [primaryKey({ columns: [t.path, t.lang] })],
 );
@@ -6793,7 +6798,78 @@ export const seoRuns = mysqlTable(
     facts: jsonText<SeoPageFacts[]>("facts"),
     audit: jsonText<SeoAuditResult>("audit"),
     keywords: jsonText<SeoKeywordData>("keywords"),
+    // 277 The links step's result.
+    links: jsonText<SeoLinkReport>("links"),
     progress: jsonText<NonNullable<SeoRun["progress"]>>("progress"),
   },
   (t) => [index("seo_runs_started_idx").on(t.startedAt)],
 );
+
+/** 277 Redirects on the public website (Admin › SEO › Redirects), from an address the site doesn't have to one of its pages, with a hit counter. */
+export const seoRedirects = mysqlTable(
+  "seo_redirects",
+  {
+    id: autoId("id").primaryKey(),
+    fromPath: varchar("from_path", { length: 255 }).notNull(),
+    lang: varchar("lang", { length: 3 }).notNull().$type<"en" | "ar" | "tr" | "all">(),
+    toPath: varchar("to_path", { length: 255 }).notNull(),
+    code: int("code").notNull().$type<301 | 302>(),
+    hits: int("hits").notNull().default(0),
+    lastHitAt: time("last_hit_at"),
+    note: varchar("note", { length: 255 }),
+    createdAt: time("created_at").notNull(),
+    createdBy: varchar("created_by", { length: 191 }).notNull(),
+    updatedAt: time("updated_at").notNull(),
+    updatedBy: varchar("updated_by", { length: 191 }).notNull(),
+  },
+  (t) => [uniqueIndex("seo_redirects_from_unique").on(t.fromPath, t.lang)],
+);
+
+/** 277 Each page's latest speed check (Google PageSpeed Insights), on phones and on computers. */
+export const seoSpeed = mysqlTable(
+  "seo_speed",
+  {
+    path: varchar("path", { length: 255 }).notNull(),
+    lang: varchar("lang", { length: 2 }).notNull().$type<"en" | "ar" | "tr">(),
+    strategy: varchar("strategy", { length: 8 }).notNull().$type<SeoSpeed["strategy"]>(),
+    checkedAt: time("checked_at").notNull(),
+    score: int("score"),
+    labLcpMs: int("lab_lcp_ms"),
+    labCls: double("lab_cls"),
+    labTbtMs: int("lab_tbt_ms"),
+    labFcpMs: int("lab_fcp_ms"),
+    fieldLcpMs: int("field_lcp_ms"),
+    fieldCls: double("field_cls"),
+    fieldInpMs: int("field_inp_ms"),
+    fieldSource: varchar("field_source", { length: 8 }).$type<"page" | "origin">(),
+    error: varchar("error", { length: 300 }),
+  },
+  (t) => [primaryKey({ columns: [t.path, t.lang, t.strategy] })],
+);
+
+/** 277 Search Console by day: a query on a page (the site's whole day has an empty query and path), kept about 16 months. */
+export const seoRankDays = mysqlTable(
+  "seo_rank_days",
+  {
+    id: autoId("id").primaryKey(),
+    day: varchar("day", { length: 10 }).notNull(),
+    /** sha1 of language, path and query: one row a day for each. */
+    rowKey: varchar("row_key", { length: 40 }).notNull(),
+    query: varchar("query", { length: 200 }).notNull(),
+    path: varchar("path", { length: 255 }).notNull(),
+    lang: varchar("lang", { length: 2 }).notNull().$type<"en" | "ar" | "tr">(),
+    clicks: int("clicks").notNull(),
+    impressions: int("impressions").notNull(),
+    position: double("position").notNull(),
+  },
+  (t) => [uniqueIndex("seo_rank_days_unique").on(t.day, t.rowKey), index("seo_rank_days_query_idx").on(t.query, t.day)],
+);
+
+/** 277 The SEO bot's weekly report to the team, one a week, and to whom it was emailed. */
+export const seoReports = mysqlTable("seo_reports", {
+  week: varchar("week", { length: 10 }).primaryKey(),
+  createdAt: time("created_at").notNull(),
+  data: jsonText<SeoWeeklyReportData>("data").notNull(),
+  emailedTo: jsonText<string[]>("emailed_to").notNull(),
+  emailDone: boolean("email_done").notNull().default(false),
+});

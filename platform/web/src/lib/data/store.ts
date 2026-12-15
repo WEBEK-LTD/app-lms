@@ -297,7 +297,7 @@ import type { DemoVisit, LiveActivityEntry } from "../live-activity/types";
 import type { SiteReview } from "../reviews/types";
 // The app-builder bot
 import type { BotPhrase, BotUnmatched, BotUnmatchedStatus } from "../bot/types";
-import type { SeoChange, SeoField, SeoOverride, SeoRun, SeoRunListItem } from "../seo-bot/types";
+import type { SeoChange, SeoField, SeoOverride, SeoRankDay, SeoRedirect, SeoRun, SeoRunListItem, SeoSpeed, SeoWeeklyReport } from "../seo-bot/types";
 import type { Lang } from "../../i18n/config";
 import type { MatchedStep } from "../bot/intents";
 // 104.8.2 Yallapp Courier
@@ -2980,10 +2980,32 @@ export interface DataStore {
   getSeoRun(id: string): Promise<SeoRun | null>;
   /** The latest first, without their large parts. */
   listSeoRuns(limit: number): Promise<SeoRunListItem[]>;
-  /** The latest run that has this part (an audit, keywords), with every part. */
-  latestSeoRunWith(part: "audit" | "keywords" | "any"): Promise<SeoRun | null>;
+  /** The latest run that has this part (an audit, keywords, 277 links), with every part. */
+  latestSeoRunWith(part: "audit" | "keywords" | "links" | "any"): Promise<SeoRun | null>;
   /** Runs started before then go, except the latest `keep`. How many went. */
   deleteSeoRunsBefore(before: Date, keep: number): Promise<number>;
+  // 277 Admin › SEO: redirects, the pages' speed, Search Console by day and the weekly report.
+  /** Every redirect (a few hundred at most), oldest first. */
+  listSeoRedirects(): Promise<SeoRedirect[]>;
+  getSeoRedirect(id: number): Promise<SeoRedirect | null>;
+  /** Adds one (`id` 0) or changes it; null when another one is from the same address in the same language already. */
+  saveSeoRedirect(redirect: SeoRedirect): Promise<SeoRedirect | null>;
+  deleteSeoRedirect(id: number): Promise<boolean>;
+  /** Counts `hits` more visits, the last at `at`. */
+  addSeoRedirectHits(id: number, hits: number, at: Date): Promise<void>;
+  listSeoSpeed(): Promise<SeoSpeed[]>;
+  /** Adds or replaces a page's check for its strategy. */
+  saveSeoSpeed(speed: SeoSpeed): Promise<void>;
+  /** Adds or replaces each day's row (by day, language, path and query). */
+  saveSeoRankDays(rows: readonly SeoRankDay[]): Promise<void>;
+  /** The days from `from` to `to` (YYYY-MM-DD, both in); `totals`: the site's whole days only, else the queries' (one query's, when given). At most `limit` rows, the latest days first. */
+  listSeoRankDays(filter: { from: string; to: string; totals?: boolean; query?: string; limit: number }): Promise<SeoRankDay[]>;
+  /** The days before `day` go. How many rows went. */
+  deleteSeoRankDaysBefore(day: string): Promise<number>;
+  getSeoReport(week: string): Promise<SeoWeeklyReport | null>;
+  /** The latest first. */
+  listSeoReports(limit: number): Promise<SeoWeeklyReport[]>;
+  saveSeoReport(report: SeoWeeklyReport): Promise<void>;
   // 272 The website's WooCommerce orders (lib/site-orders): one per app and WooCommerce order.
   /**
    * Adds the order, or updates the one with its WooCommerce ID, unless what is

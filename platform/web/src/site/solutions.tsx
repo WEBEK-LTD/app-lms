@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { DeviceFrame } from "@/components/device-frame";
 import { Icon } from "@/components/icon";
 import { JsonLdScript } from "@/components/json-ld";
@@ -18,6 +17,7 @@ import { STORIES } from "@/site/story/stories";
 import { storyPath } from "@/site/story/types";
 import { StudioLooks, studioDemoOfSlug } from "@/site/studio-looks";
 import { seoPageMetadata } from "@/lib/seo-bot/overrides";
+import { redirectOrNotFound } from "@/lib/seo-bot/redirects";
 
 export async function solutionsMetadata(lang: Lang): Promise<Metadata> {
   const m = messagesFor(lang).meta;
@@ -101,7 +101,8 @@ export async function solutionMetadata(lang: Lang, id: string): Promise<Metadata
 
 export async function SolutionPage({ lang, id }: { lang: Lang; id: string }) {
   const s = solutionFor(lang, id);
-  if (!s) notFound();
+  // 277 An old address: its redirect (Admin › SEO › Redirects), else not found.
+  if (!s) return redirectOrNotFound(lang, `/solutions/${id}`);
   const text = await getSiteContent(s.contentKey, lang);
   const others = solutionsFor(lang).filter((o) => o.id !== s.id);
   const m = messagesFor(lang);
