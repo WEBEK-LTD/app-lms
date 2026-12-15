@@ -4,9 +4,11 @@ The current state of the project: what is released in the code, what still
 needs checking against real services, and what a deployment needs.
 `docs/ROADMAP.md` is the plan; this file is the current state.
 
-Last updated: 12 December 2026.
+Last updated: 15 December 2026.
 
 ## Current release
+
+Yallapp Business's home-screen widgets (roadmap 275): Today now counts a WooCommerce shop's website orders (in its own currency only, never converted), and Latest orders, This week and Waiting (also on the iPhone's Lock Screen) join it on Android and iPhone, all from one `GET /widget` (additive `website`, `recent`, `week`, `other_currencies`; the widget token stays read-only, for `/widget` alone). On iPhone the app keeps the latest figures in the App Group `group.tr.com.yallapp.business` so the widgets show them at once; the release build (`business_ipa`) turns App Groups on for `tr.com.yallapp.business` and `tr.com.yallapp.business.ShopWidget` and adds the entitlement only once both profiles carry the group, which the owner chooses for both App IDs in the Apple developer account (Identifiers › App Groups › Configure). Until then the widgets read for themselves as before.
 
 The website's WooCommerce orders (roadmap 272): with plugin 0.4.61 a WordPress shop's orders placed on its website reach Yallapp from WP-Cron (`POST /api/v1/store/site-orders`, signed in with the license key and the site, retried while Yallapp can't be reached; the last 30 days once, at most 200), are kept per app and WooCommerce order (migration 0193, `site_orders`) and show, with Open in WordPress, in Yallapp Business's Orders (`include=website`, `features.site_orders`; older versions see nothing new) and on the dashboard's Orders page; a new one rings as a "New order" with the owner's push settings. From Yallapp Business the owner and team members with Orders change a website order's status (processing, on hold, completed, cancelled; 272.8): Yallapp asks the plugin, signed with the license key as the app's paid orders are (`POST /store/site-orders/status`), WooCommerce moves it as wp-admin does, and nothing changes in Yallapp when the site can't (`features.site_orders_status`, plugin 0.4.61 or later).
 

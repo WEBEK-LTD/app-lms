@@ -2988,8 +2988,8 @@ export interface DataStore {
    */
   saveSiteOrder(input: SiteOrderInput, now: Date): Promise<{ order: SiteOrder; created: boolean; changed: boolean }>;
   getSiteOrder(appId: string, id: number): Promise<SiteOrder | null>;
-  /** Placed newest first; only those in these groups (never the ones without a group). */
-  listSiteOrders(filter: { appId: string; groups: SiteOrderGroup[]; offset: number; limit: number }): Promise<{ items: SiteOrder[]; total: number }>;
+  /** Placed newest first; only those in these groups (never the ones without a group); 275 placed from `placedFrom` and before `placedBefore` when given. */
+  listSiteOrders(filter: { appId: string; groups: SiteOrderGroup[]; placedFrom?: Date; placedBefore?: Date; offset: number; limit: number }): Promise<{ items: SiteOrder[]; total: number }>;
   /** Marks its "new order" push as gone, once: false when it already was (or isn't there). */
   markSiteOrderNotified(appId: string, id: number, now: Date): Promise<boolean>;
 }

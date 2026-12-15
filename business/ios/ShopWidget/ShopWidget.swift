@@ -10,76 +10,10 @@ import WidgetKit
 /// asks (a new order, an order accepted, the app opened).
 
 // MARK: - The data
-
-struct WidgetShop: Codable, Hashable {
-  var id: String
-  var name: String
-}
-
-struct WidgetDay: Codable {
-  struct Sales: Codable {
-    var amount_cents: Int
-    var currency: String
-    var formatted: String
-  }
-  struct App: Codable {
-    var id: String
-    var name: String
-    var date: String?
-    var sales: Sales?
-    var orders: Int
-    var waiting: Int
-  }
-  var apps: [WidgetShop]
-  var app: App?
-  var updated_at: String?
-}
-
-enum WidgetAPI {
-  private static let defaults = UserDefaults.standard
-
-  static func cached(_ appId: String?) -> WidgetDay? {
-    guard let data = defaults.data(forKey: "cache_\(appId ?? "default")") else { return nil }
-    return try? JSONDecoder().decode(WidgetDay.self, from: data)
-  }
-
-  static func clearCache() {
-    for key in defaults.dictionaryRepresentation().keys where key.hasPrefix("cache_") {
-      defaults.removeObject(forKey: key)
-    }
-  }
-
-  /// nil: signed out (no token, or the server said so) or offline.
-  static func fetch(_ appId: String?) async -> WidgetDay? {
-    guard let config = WidgetShared.read(), let token = config.token,
-      var c = URLComponents(string: config.api + "/widget")
-    else {
-      clearCache()
-      return nil
-    }
-    if let appId { c.queryItems = [URLQueryItem(name: "app_id", value: appId)] }
-    guard let url = c.url else { return nil }
-    var request = URLRequest(url: url, timeoutInterval: 10)
-    request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
-    request.setValue("application/json", forHTTPHeaderField: "Accept")
-    request.setValue(config.lang, forHTTPHeaderField: "Accept-Language")
-    do {
-      let (data, response) = try await URLSession.shared.data(for: request)
-      let status = (response as? HTTPURLResponse)?.statusCode ?? 0
-      if status == 401 {
-        clearCache()
-        return nil
-      }
-      guard status == 200, let day = try? JSONDecoder().decode(WidgetDay.self, from: data) else {
-        return nil
-      }
-      defaults.set(data, forKey: "cache_\(appId ?? "default")")
-      return day
-    } catch {
-      return nil
-    }
-  }
-}
+//
+// WidgetDay and WidgetAPI (`GET /widget`, its figures kept in the App Group
+// or the extension's own defaults) are in Shared/WidgetShared.swift: 275 the
+// app reads them too, for the widgets to show at once.
 
 // MARK: - Which shop (asked when the account has several)
 
@@ -116,7 +50,7 @@ struct ChooseShopIntent: WidgetConfigurationIntent {
   var shop: ShopEntity?
 }
 
-// MARK: - The timeline
+// MARK: - The timeline (every widget's: one read gives them all their figures)
 
 struct ShopEntry: TimelineEntry {
   var date: Date
@@ -131,13 +65,16 @@ struct ShopProvider: AppIntentTimelineProvider {
   private var lang: String { WidgetShared.read()?.lang ?? "en" }
 
   func placeholder(in context: Context) -> ShopEntry {
-    ShopEntry(
+    let days = (0..<7).map { WidgetDay.Week.Day(date: "", amount_cents: [3, 5, 4, 6, 2, 7, 5][$0] * 10000) }
+    return ShopEntry(
       date: .now,
       day: WidgetDay(
         apps: [],
         app: .init(
           id: "", name: "Yallapp Business", date: nil,
-          sales: .init(amount_cents: 0, currency: "TRY", formatted: "₺0.00"), orders: 0, waiting: 0),
+          sales: .init(amount_cents: 0, currency: "TRY", formatted: "₺0.00"), orders: 0, waiting: 0,
+          recent: [],
+          week: .init(currency: "TRY", total: .init(amount_cents: 320000, currency: "TRY", formatted: "₺3,200.00"), days: days)),
         updated_at: nil),
       signedIn: true, stale: false, lang: lang)
   }
@@ -155,97 +92,173 @@ struct ShopProvider: AppIntentTimelineProvider {
 
   private func entry(for configuration: ChooseShopIntent) async -> ShopEntry {
     let appId = configuration.shop?.id
-    let signedIn = WidgetShared.read()?.token != nil
+    // Signed in: the widget's token, or (275) the app said so in the App Group.
+    let signedIn = WidgetShared.read()?.token != nil || WidgetShared.signedInByApp
     let fresh = await WidgetAPI.fetch(appId)
     let shown = fresh ?? (signedIn ? WidgetAPI.cached(appId) : nil)
     return ShopEntry(
-      date: .now, day: shown, signedIn: WidgetShared.read()?.token != nil,
-      stale: fresh == nil && shown != nil, lang: lang)
+      date: shown?.updatedAt ?? .now, day: shown,
+      signedIn: WidgetShared.read()?.token != nil || WidgetShared.signedInByApp,
+      // The app's own recent figures (275, the App Group) aren't stale.
+      stale: fresh == nil && shown != nil && (shown?.updatedAt ?? .distantPast) < .now.addingTimeInterval(-20 * 60),
+      lang: lang)
   }
 }
 
-// MARK: - The views
+// MARK: - The look (Business's: Ivory and Midnight, the Ember accent; no gradients)
 
-struct ShopWidgetView: View {
-  @Environment(\.widgetFamily) private var family
-  var entry: ShopEntry
+enum Palette {
+  private static func rgb(_ hex: UInt32) -> Color {
+    Color(
+      red: Double((hex >> 16) & 0xFF) / 255, green: Double((hex >> 8) & 0xFF) / 255,
+      blue: Double(hex & 0xFF) / 255)
+  }
 
-  private func w(_ key: String) -> String { WidgetShared.word(key, entry.lang) }
+  static func background(_ s: ColorScheme) -> Color { s == .dark ? rgb(0x1B1A36) : rgb(0xFFFFFF) }
+  static func ink(_ s: ColorScheme) -> Color { s == .dark ? rgb(0xF4EFE6) : rgb(0x0E0D24) }
+  static func muted(_ s: ColorScheme) -> Color { s == .dark ? rgb(0xB9B6CC) : rgb(0x5C5A73) }
+  static func accent(_ s: ColorScheme) -> Color { s == .dark ? rgb(0xFF7A47) : rgb(0xE8572A) }
+  static func line(_ s: ColorScheme) -> Color { s == .dark ? rgb(0x34325A) : rgb(0xE6E2DA) }
+  static func bar(_ s: ColorScheme) -> Color { s == .dark ? rgb(0x4A4870) : rgb(0xC9C5D6) }
+}
 
-  private var link: URL {
-    var data = ["widget": "orders"]
-    if let id = entry.day?.app?.id { data["app_id"] = id }
+/// The widgets' frame: the app's language and direction, Western digits,
+/// the card's colour, and where a tap goes.
+struct WidgetFrame: ViewModifier {
+  @Environment(\.colorScheme) private var scheme
+  var lang: String
+  var link: URL
+  /// Lock Screen accessories keep the system's own background.
+  var card = true
+
+  func body(content: Content) -> some View {
+    content
+      .environment(\.layoutDirection, lang == "ar" ? .rightToLeft : .leftToRight)
+      .environment(\.locale, WidgetShared.locale(lang))
+      .widgetURL(link)
+      .containerBackground(for: .widget) {
+        if card { Palette.background(scheme) } else { Color.clear }
+      }
+  }
+}
+
+extension View {
+  func widgetFrame(_ lang: String, link: URL, card: Bool = true) -> some View {
+    modifier(WidgetFrame(lang: lang, link: link, card: card))
+  }
+}
+
+extension ShopEntry {
+  func word(_ key: String) -> String { WidgetShared.word(key, lang) }
+
+  /// The app opened on [widget]'s screen of this shop ("orders", 275 "today").
+  func link(_ widget: String = "orders") -> URL {
+    var data = ["widget": widget]
+    if let id = day?.app?.id { data["app_id"] = id }
     return WidgetShared.link(data)
   }
 
-  var body: some View {
-    content
-      .environment(\.layoutDirection, entry.lang == "ar" ? .rightToLeft : .leftToRight)
-      .environment(\.locale, WidgetShared.locale(entry.lang))
-      .widgetURL(link)
-      .containerBackground(for: .widget) { Color(uiColor: .systemBackground) }
+  /// "Updated 14:05", or that this read failed.
+  var footer: String {
+    stale ? word("widget.offline") : String(format: word("widget.updated"), Self.time.string(from: date))
   }
 
-  @ViewBuilder private var content: some View {
-    if let app = entry.day?.app {
-      VStack(alignment: .leading, spacing: 4) {
-        Text(app.name)
-          .font(.caption.weight(.semibold))
-          .foregroundStyle(.secondary)
-          .lineLimit(1)
-        Text(w("widget.sales"))
-          .font(.caption2)
-          .foregroundStyle(.secondary)
-        Text(app.sales?.formatted ?? "0")
-          .font(family == .systemSmall ? .title3.weight(.bold) : .title2.weight(.bold))
-          .minimumScaleFactor(0.6)
-          .lineLimit(1)
-        Spacer(minLength: 0)
-        HStack(spacing: 12) {
-          figure(w("widget.orders"), app.orders, accent: false)
-          figure(w("widget.waiting"), app.waiting, accent: app.waiting > 0)
-        }
-        footer
-      }
-      .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-    } else {
-      VStack(alignment: .leading, spacing: 6) {
-        Text("Yallapp Business").font(.caption.weight(.semibold))
-        Spacer(minLength: 0)
-        Text(w(entry.signedIn ? "widget.offline" : "widget.signIn"))
-          .font(.footnote)
-          .foregroundStyle(.secondary)
-      }
-      .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-    }
-  }
-
-  private func figure(_ label: String, _ value: Int, accent: Bool) -> some View {
-    VStack(alignment: .leading, spacing: 0) {
-      // Western digits in every language, as the app writes them.
-      Text(verbatim: String(value))
-        .font(.headline.weight(.bold))
-        .foregroundStyle(accent ? Color.orange : Color.primary)
-      Text(label).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
-    }
-  }
-
-  @ViewBuilder private var footer: some View {
-    if family != .systemSmall {
-      let time = Self.time.string(from: entry.date)
-      Text(entry.stale ? w("widget.offline") : String(format: w("widget.updated"), time))
-        .font(.caption2)
-        .foregroundStyle(.tertiary)
-        .lineLimit(1)
-    }
-  }
-
-  private static let time: DateFormatter = {
+  static let time: DateFormatter = {
     let f = DateFormatter()
     f.locale = Locale(identifier: "en_US_POSIX")
     f.dateFormat = "HH:mm"
     return f
   }()
+}
+
+/// Signed out, or nothing read yet.
+struct WidgetEmpty: View {
+  @Environment(\.colorScheme) private var scheme
+  var entry: ShopEntry
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 6) {
+      Text(verbatim: "Yallapp Business").font(.caption.weight(.semibold)).foregroundStyle(Palette.ink(scheme))
+      Spacer(minLength: 0)
+      Text(entry.word(entry.signedIn ? "widget.offline" : "widget.signIn"))
+        .font(.footnote)
+        .foregroundStyle(Palette.muted(scheme))
+    }
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+  }
+}
+
+// MARK: - Today (214; 275 the website's orders counted in by the server)
+
+struct ShopWidgetView: View {
+  @Environment(\.widgetFamily) private var family
+  @Environment(\.colorScheme) private var scheme
+  var entry: ShopEntry
+
+  var body: some View {
+    content.widgetFrame(entry.lang, link: entry.link())
+  }
+
+  @ViewBuilder private var content: some View {
+    if let app = entry.day?.app {
+      if family == .systemSmall { small(app) } else { medium(app) }
+    } else {
+      WidgetEmpty(entry: entry)
+    }
+  }
+
+  private func small(_ app: WidgetDay.App) -> some View {
+    VStack(alignment: .leading, spacing: 0) {
+      Text(app.name).font(.caption.weight(.medium)).foregroundStyle(Palette.muted(scheme)).lineLimit(1)
+      Spacer(minLength: 4)
+      Text(entry.word("widget.sales")).font(.caption2).foregroundStyle(Palette.muted(scheme)).lineLimit(1)
+      sales(app, .title3)
+      Spacer(minLength: 6)
+      HStack(alignment: .firstTextBaseline, spacing: 14) {
+        figure(entry.word("widget.orders"), app.orders, accent: false)
+        figure(entry.word("widget.waiting"), app.waiting, accent: app.waiting > 0)
+      }
+    }
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+  }
+
+  private func medium(_ app: WidgetDay.App) -> some View {
+    HStack(spacing: 16) {
+      VStack(alignment: .leading, spacing: 0) {
+        Text(app.name).font(.caption.weight(.medium)).foregroundStyle(Palette.muted(scheme)).lineLimit(1)
+        Spacer(minLength: 4)
+        Text(entry.word("widget.sales")).font(.caption2).foregroundStyle(Palette.muted(scheme)).lineLimit(1)
+        sales(app, .title)
+        Spacer(minLength: 4)
+        Text(entry.footer).font(.caption2).foregroundStyle(Palette.muted(scheme)).lineLimit(1)
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+      Rectangle().fill(Palette.line(scheme)).frame(width: 1)
+      VStack(alignment: .leading, spacing: 12) {
+        figure(entry.word("widget.orders"), app.orders, accent: false)
+        figure(entry.word("widget.waiting"), app.waiting, accent: app.waiting > 0)
+      }
+      .frame(maxWidth: .infinity, alignment: .leading)
+    }
+  }
+
+  private func sales(_ app: WidgetDay.App, _ font: Font) -> some View {
+    Text(verbatim: app.sales?.formatted ?? "0")
+      .font(font.weight(.semibold))
+      .foregroundStyle(Palette.ink(scheme))
+      .minimumScaleFactor(0.6)
+      .lineLimit(1)
+  }
+
+  private func figure(_ label: String, _ value: Int, accent: Bool) -> some View {
+    VStack(alignment: .leading, spacing: 1) {
+      // Western digits in every language, as the app writes them.
+      Text(verbatim: String(value))
+        .font(.headline.weight(.semibold))
+        .foregroundStyle(accent ? Palette.accent(scheme) : Palette.ink(scheme))
+      Text(label).font(.caption2).foregroundStyle(Palette.muted(scheme)).lineLimit(1)
+    }
+  }
 }
 
 struct ShopWidget: Widget {
@@ -263,6 +276,9 @@ struct ShopWidget: Widget {
 struct YallappWidgets: WidgetBundle {
   var body: some Widget {
     ShopWidget()
+    LatestOrdersWidget()
+    WeekWidget()
+    WaitingWidget()
     OrderLiveActivity()
   }
 }

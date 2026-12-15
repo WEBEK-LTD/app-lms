@@ -11,3 +11,13 @@
 "widget.updated" = "Güncellendi %@";
 "live.newOrder" = "Yeni sipariş %@";
 "live.waiting" = "bekliyor";
+/* 275 Diğer widget'lar ve web sitesi siparişleri. */
+"widget.latest.name" = "Son siparişler";
+"widget.latest.description" = "Uygulamadan ve web sitenizden en yeni siparişleriniz.";
+"widget.week.name" = "Bu hafta";
+"widget.week.description" = "Son 7 günün satışları.";
+"widget.week.total" = "Son 7 gün";
+"widget.waitingName" = "Bekleyen yeni siparişler";
+"widget.waitingDescription" = "Sizi bekleyen yeni sipariş sayısı.";
+"widget.website" = "Web sitesi";
+"widget.noOrders" = "Henüz sipariş yok";

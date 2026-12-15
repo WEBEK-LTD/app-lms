@@ -10550,9 +10550,10 @@ export class MemoryStore implements DataStore {
     return row && row.appId === appId ? clone(row) : null;
   }
 
-  async listSiteOrders(filter: { appId: string; groups: SiteOrderGroup[]; offset: number; limit: number }): Promise<{ items: SiteOrder[]; total: number }> {
+  async listSiteOrders(filter: { appId: string; groups: SiteOrderGroup[]; placedFrom?: Date; placedBefore?: Date; offset: number; limit: number }): Promise<{ items: SiteOrder[]; total: number }> {
     const all = [...this.siteOrders.values()]
       .filter((o) => o.appId === filter.appId && o.group !== null && filter.groups.includes(o.group))
+      .filter((o) => (!filter.placedFrom || o.placedAt.getTime() >= filter.placedFrom.getTime()) && (!filter.placedBefore || o.placedAt.getTime() < filter.placedBefore.getTime()))
       .sort((a, b) => b.placedAt.getTime() - a.placedAt.getTime() || b.id - a.id);
     return { items: all.slice(filter.offset, filter.offset + filter.limit).map(clone), total: all.length };
   }

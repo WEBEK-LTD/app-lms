@@ -9,4 +9,14 @@
     <string name="widget_offline">Yenilenemedi. Açmak için dokunun.</string>
     <string name="widget_choose">Hangi mağaza?</string>
     <string name="widget_updated">Güncellendi: %1$s</string>
+    <!-- 275 Diğer widget'lar ve web sitesi siparişleri. -->
+    <string name="widget_latest_name">Son siparişler</string>
+    <string name="widget_latest_description">Uygulamadan ve web sitenizden en yeni siparişleriniz</string>
+    <string name="widget_week_name">Bu hafta</string>
+    <string name="widget_week_description">Son 7 günün satışları</string>
+    <string name="widget_waiting_name">Bekleyen yeni siparişler</string>
+    <string name="widget_waiting_description">Sizi bekleyen yeni sipariş sayısı</string>
+    <string name="widget_week_total">Son 7 gün</string>
+    <string name="widget_website">Web sitesi</string>
+    <string name="widget_no_orders">Henüz sipariş yok</string>
 </resources>

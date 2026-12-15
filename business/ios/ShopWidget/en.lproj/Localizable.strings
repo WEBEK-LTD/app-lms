@@ -11,3 +11,13 @@
 "widget.updated" = "Updated %@";
 "live.newOrder" = "New order %@";
 "live.waiting" = "waiting";
+/* 275 The other widgets, and the website's orders. */
+"widget.latest.name" = "Latest orders";
+"widget.latest.description" = "Your newest orders, from the app and your website.";
+"widget.week.name" = "This week";
+"widget.week.description" = "Sales of the last 7 days.";
+"widget.week.total" = "Last 7 days";
+"widget.waitingName" = "New orders waiting";
+"widget.waitingDescription" = "How many new orders are waiting for you.";
+"widget.website" = "Website";
+"widget.noOrders" = "No orders yet";

@@ -7,4 +7,6 @@
     <color name="widget_ink">#F4EFE6</color>
     <color name="widget_muted">#B9B6CC</color>
     <color name="widget_accent">#FF7A47</color>
+    <color name="widget_line">#34325A</color>
+    <color name="widget_bar">#4A4870</color>
 </resources>

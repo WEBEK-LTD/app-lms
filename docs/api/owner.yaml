@@ -561,7 +561,7 @@ paths:
       tags: [Account]
       operationId: getWidgetToken
       summary: 214 A token for the home-screen widget
-      description: Read-only, for `GET /widget` only, for 30 days; it stops when this device is signed out. The app asks for a new one each time it opens and hands it to the widget (Android's own storage; on iOS a keychain item shared with the widget extension).
+      description: Read-only, for `GET /widget` only, for 30 days; it stops when this device is signed out. The app asks for a new one each time it opens and hands it to the widget (Android's own storage; on iOS a keychain item shared with the widget extension; 275 the app also keeps the latest figures in the App Group `group.tr.com.yallapp.business`, when the build has it, so the widgets show them at once).
       responses:
         '200':
           description: The token
@@ -618,8 +618,11 @@ paths:
     get:
       tags: [Today]
       operationId: getWidget
-      summary: 214 The home-screen widget's figures
-      description: "With the widget token (`Authorization: Bearer yw1.…`), not the access token. The apps the widget may show (those whose orders the person sees) and the chosen one's sales today (its main currency), orders today and new orders waiting; the first app when `app_id` is missing or not one of them."
+      summary: 214 The home-screen widgets' figures
+      description: |
+        With the widget token (`Authorization: Bearer yw1.…`), not the access token. The apps the widget may show (those whose orders the person sees; 275 a WooCommerce website's shop too) and the chosen one's sales today (its main currency), orders today and new orders waiting; the first app when `app_id` is missing or not one of them.
+
+        275 One call for every widget (Today, Latest orders, This week, Waiting). The website's WooCommerce orders (272) count in `orders`, `waiting` and `sales`: today's real ones (being handled, on hold, done or refunded in part; never waiting for their payment, failed, a draft or cancelled), and those being handled or on hold as waiting. Their amounts are added to `sales` and `week` only in the shop's currency, never converted (`other_currencies` says some were left out). `recent` is the latest orders of the Orders tab and the website's, newest first; `week` the last 7 days' sales, today last. The fields of 214 keep their meaning for the widgets already on phones.
       security: [{ bearerAuth: [] }]
       parameters:
         - name: app_id
@@ -662,6 +665,63 @@ paths:
                                   formatted: { type: string }
                           orders: { type: integer }
                           waiting: { type: integer }
+                          website:
+                            description: 275 The website's part of `orders` and `waiting`; null when the app has no WooCommerce website orders.
+                            oneOf:
+                              - type: 'null'
+                              - type: object
+                                required: [orders, waiting]
+                                properties:
+                                  orders: { type: integer }
+                                  waiting: { type: integer }
+                          other_currencies: { type: boolean, description: "275 Website orders in another currency than the shop's were counted, their amounts left out of `sales` and `week`." }
+                          recent:
+                            type: array
+                            maxItems: 6
+                            description: 275 The latest orders, the app's own (`source` app) and the website's (`source` website), newest first. Opened with `GET /apps/{app_id}/orders/{order_id}` or `GET /apps/{app_id}/site-orders/{order_id}`.
+                            items:
+                              type: object
+                              required: [id, source, number, customer, total, status, status_label, waiting, created_at]
+                              properties:
+                                id: { type: integer }
+                                source: { type: string, enum: [app, website] }
+                                number: { type: string, example: '1042' }
+                                customer: { type: [string, 'null'], description: "The customer's first name." }
+                                total:
+                                  type: object
+                                  required: [amount_cents, currency, formatted]
+                                  properties:
+                                    amount_cents: { type: integer }
+                                    currency: { type: string }
+                                    formatted: { type: string }
+                                status: { type: string, enum: [pending, processing, completed, cancelled, refunded] }
+                                status_label: { type: string }
+                                waiting: { type: boolean, description: Being handled (the In progress tab). }
+                                created_at: { type: string, format: date-time }
+                          week:
+                            type: object
+                            required: [currency, total, days]
+                            properties:
+                              currency: { type: [string, 'null'] }
+                              total:
+                                oneOf:
+                                  - type: 'null'
+                                  - type: object
+                                    required: [amount_cents, currency, formatted]
+                                    properties:
+                                      amount_cents: { type: integer }
+                                      currency: { type: string }
+                                      formatted: { type: string }
+                              days:
+                                type: array
+                                minItems: 7
+                                maxItems: 7
+                                items:
+                                  type: object
+                                  required: [date, amount_cents]
+                                  properties:
+                                    date: { type: string, example: '2026-12-15' }
+                                    amount_cents: { type: integer }
                   updated_at: { type: string, format: date-time }
         '401': { $ref: '#/components/responses/Unauthorized' }
 

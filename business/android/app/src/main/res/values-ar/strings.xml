@@ -9,4 +9,14 @@
     <string name="widget_offline">تعذّر التحديث. اضغط للفتح.</string>
     <string name="widget_choose">أي متجر؟</string>
     <string name="widget_updated">آخر تحديث %1$s</string>
+    <!-- 275 الأدوات الأخرى وطلبات الموقع. -->
+    <string name="widget_latest_name">أحدث الطلبات</string>
+    <string name="widget_latest_description">أحدث طلباتك من التطبيق ومن موقعك</string>
+    <string name="widget_week_name">هذا الأسبوع</string>
+    <string name="widget_week_description">مبيعات آخر 7 أيام</string>
+    <string name="widget_waiting_name">طلبات جديدة بانتظارك</string>
+    <string name="widget_waiting_description">عدد الطلبات الجديدة التي تنتظرك</string>
+    <string name="widget_week_total">آخر 7 أيام</string>
+    <string name="widget_website">الموقع</string>
+    <string name="widget_no_orders">لا طلبات بعد</string>
 </resources>
