@@ -2,6 +2,7 @@ import { DeviceFrame } from "@/components/device-frame";
 import { Icon } from "@/components/icon";
 import { DEMO_SLUGS, type StudioDemoId } from "@/lib/demo/constants";
 import { screenAltFor } from "@/lib/marketing-lang";
+import { signatureLooksOf } from "@/lib/studio/demo-designs";
 import { messagesFor, type Lang } from "@/i18n";
 import { LOOK_SHOT_KEYS, lookScreen, type LookShotKey } from "./look-shots";
 
@@ -22,7 +23,8 @@ export function StudioLooks({ id, lang, keys = LOOK_SHOT_KEYS, size = "sm", clas
     const screen = lookScreen(id, key);
     return screen ? [{ key, screen }] : [];
   });
-  if (!shots.length) return null;
+  // 278 A demo with no Signature looks (Majd Motors, its template Majd): no looks to show.
+  if (!shots.length || !signatureLooksOf(id).length) return null;
   return (
     <div
       className={`flex flex-wrap items-center gap-x-10 gap-y-7 rounded-[24px] border border-line bg-[linear-gradient(135deg,var(--color-white),var(--color-sand))] p-5 sm:p-8 ${className}`}

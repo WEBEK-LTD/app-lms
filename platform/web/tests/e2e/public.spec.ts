@@ -372,12 +372,13 @@ test("103R the Studio demo has its own page; the regular demo stays as it is", a
   // 130.49 Each Studio demo in its two looks, light and dark, in place of the café.
   await expect(page.getByRole("heading", { level: 2, name: "A café designed in Studio" })).toHaveCount(0);
   // 131.20 And Leqaa, the flower shop: ten; 208 and Lujain, the clothes shop: eleven; 209 210 211 and the nine other shop types: twenty.
+  // 278 Majd Motors has no looks of its own (its template Majd): still twenty.
   await expect(page.locator("[data-studio-looks]")).toHaveCount(20);
   await expect(page.getByRole("heading", { level: 3, name: "Two looks to start from" }).first()).toBeVisible();
   await expect(page.locator('[data-studio-looks="food-delivery"] figcaption')).toHaveText(["Look A · Dark", "Look B · Light", "Look B · Dark"]);
   // Studio's own project types as demo apps, signed in to with the shared demo number.
   await expect(page.getByTestId("demo-phone")).toHaveText("+1 202 555 0123");
-  for (const name of ["Sahm Express", "Sofra Eats", "Zad", "Masar Rides", "Lamha Taxi", "Nakhla School", "Rawaq Academy", "Leqaa", "Lujain", "Velours", "Toota", "Toot", "Sakan", "Ghurza", "Rukn", "Madar", "Nova", "Nawah"]) await expect(page.getByRole("heading", { level: 2, name, exact: true })).toBeVisible();
+  for (const name of ["Sahm Express", "Sofra Eats", "Zad", "Masar Rides", "Lamha Taxi", "Nakhla School", "Rawaq Academy", "Leqaa", "Lujain", "Velours", "Toota", "Toot", "Sakan", "Ghurza", "Rukn", "Madar", "Nova", "Nawah", "Majd Motors"]) await expect(page.getByRole("heading", { level: 2, name, exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "The editor behind them" })).toBeVisible();
   for (const screen of [
     "food-delivery-sig-a-home-dark",

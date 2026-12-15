@@ -27,7 +27,8 @@ const problems: string[] = [];
 /** The App editor's ten demos and Studio's ten, as the code has them (lib/demo/constants.ts). */
 const EDITOR = ["lms", "store", "restaurant", "booking", "clinic", "fitness", "real_estate", "news", "events", "donations"];
 // 131.20 Leqaa, the flower shop, last.
-const STUDIO = ["premium_academy", "instructors", "food", "marketplace", "delivery", "rides", "taxi", "school", "travel", "flowers"];
+// 278 Majd Motors, the car showroom, after Safra (the kinds' order).
+const STUDIO = ["premium_academy", "instructors", "food", "marketplace", "delivery", "rides", "taxi", "school", "travel", "car_showroom", "flowers"];
 // 208 Studio's shop types with a demo (Lujain, the clothes shop): a shop-type card under its section, after the big cards.
 // 209 210 211 Every type has its demo now, in page order (Fashion, Beauty, Home, Kids & toys, Shopping). Kids' clothes is a
 // card in Fashion and a shortcut (data-section-demo) in Kids & toys: each demo has exactly one a[data-demo].
@@ -108,7 +109,8 @@ test("a new account chooses Nour Academy and gets the whole demo in the app edit
   await expect(own.locator('[data-section="editor"]').getByText("10 apps")).toBeVisible();
   // 208 Studio's count is every demo it offers, each once: its ten, then the ten shop types (209, 210, 211).
   expect(new Set(SHOP_TYPES).size).toBe(SHOP_TYPES.length);
-  await expect(own.locator('[data-section="studio"]').getByText("20 apps")).toBeVisible();
+  // 278 And Majd Motors: twenty-one.
+  await expect(own.locator('[data-section="studio"]').getByText("21 apps")).toBeVisible();
   // Each card says its product, and shows the demo's own screenshot.
   for (const id of EDITOR) await expect(own.locator(`[data-section="editor"] a[data-demo="${id}"]`)).toContainText("App editor");
   for (const id of STUDIO) await expect(own.locator(`[data-section="studio"] a[data-demo="${id}"]`)).toContainText("STUDIO");
@@ -119,7 +121,8 @@ test("a new account chooses Nour Academy and gets the whole demo in the app edit
   for (const src of await own.locator("a[data-demo] img").evaluateAll((imgs) => imgs.map((i) => i.getAttribute("src")!))) {
     const shot = await own.request.get(src);
     expect(shot.status(), src).toBe(200);
-    expect(shot.headers()["content-type"], src).toContain("image/png");
+    // 278 Majd Motors' are small WebP pictures.
+    expect(shot.headers()["content-type"], src).toMatch(/image\/(png|webp)/);
   }
   // 128.9 Each card's phone plays the demo's short loop while in view, the screenshot its poster.
   expect(await own.locator("a[data-demo] video[data-loop]").count()).toBe(EDITOR.length + STUDIO.length);
@@ -326,7 +329,10 @@ test("every Studio demo shows its two looks, and Masar Rides started in its look
   await own.goto("/start?new=1&for=studio");
   // Each Studio card shows both looks.
   // 267 The school has a third look, The crest, between its A and B.
-  for (const id of STUDIO) await expect(own.locator(`[data-section="studio"] a[data-demo="${id}"] [data-looks]`)).toHaveAttribute("data-looks", id === "school" ? "a c b" : "a b");
+  // 278 But Majd Motors: no looks of its own (its template Majd), its car beside its home.
+  for (const id of STUDIO.filter((d) => d !== "car_showroom")) await expect(own.locator(`[data-section="studio"] a[data-demo="${id}"] [data-looks]`)).toHaveAttribute("data-looks", id === "school" ? "a c b" : "a b");
+  await expect(own.locator('[data-section="studio"] a[data-demo="car_showroom"] [data-looks]')).toHaveCount(0);
+  await expect(own.locator('[data-section="studio"] a[data-demo="car_showroom"] img').nth(1)).toHaveAttribute("src", "/screens/showroom-majd-car.webp");
   await expect(own.locator('[data-section="studio"] a[data-demo="school"] [data-looks]')).toHaveText("3 looks");
   await own.locator('[data-section="studio"] a[data-demo="rides"]').click();
   await expect(own.getByRole("heading", { level: 1, name: "Masar Rides" })).toBeVisible();
