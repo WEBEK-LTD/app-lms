@@ -376,6 +376,38 @@ export function createPool(config: DatabaseConfig): mysql.Pool {
 
 const RETRYABLE = new Set(["PROTOCOL_CONNECTION_LOST", "ECONNRESET", "EPIPE", "ETIMEDOUT", "ER_CON_COUNT_ERROR"]);
 
+/**
+ * 274 A pool whose queries are tried once more when the connection failed
+ * (one the server or a frozen function dropped, or a connect that timed
+ * out), as `MysqlStore.run` does for Yallapp's store. The Community's store
+ * (lib/community/store) talks to drizzle on this: without it one failed
+ * connect failed the page. Transactions (`getConnection`) are not retried.
+ */
+export function retryingPool(pool: mysql.Pool): mysql.Pool {
+  const again = (name: "query" | "execute") => {
+    const call = (pool[name] as (...args: unknown[]) => Promise<unknown>).bind(pool);
+    return async (...args: unknown[]) => {
+      try {
+        return await call(...args);
+      } catch (error) {
+        const code = errorCode(error);
+        if (code && RETRYABLE.has(code)) return call(...args);
+        throw error;
+      }
+    };
+  };
+  const query = again("query");
+  const execute = again("execute");
+  return new Proxy(pool, {
+    get(target, prop) {
+      if (prop === "query") return query;
+      if (prop === "execute") return execute;
+      const value: unknown = Reflect.get(target, prop, target);
+      return typeof value === "function" ? (value as (...args: unknown[]) => unknown).bind(target) : value;
+    },
+  });
+}
+
 function errorCode(error: unknown): string | undefined {
   let current: unknown = error;
   for (let depth = 0; current && depth < 4; depth += 1) {
@@ -482,6 +514,12 @@ export class MysqlStore implements DataStore {
     const rows = await this.run((db) => db.select().from(schema.clients).where(eq(schema.clients.id, id)).limit(1));
     return rows[0] ?? null;
   }
+  async listClientsByIds(ids: string[]): Promise<Client[]> {
+    const unique = [...new Set(ids)];
+    if (unique.length === 0) return [];
+    return this.run((db) => db.select().from(schema.clients).where(inArray(schema.clients.id, unique)));
+  }
+
 
   async getClientByUserId(userId: string): Promise<Client | null> {
     const rows = await this.run((db) =>
@@ -7726,6 +7764,18 @@ export class MysqlStore implements DataStore {
   async purgeApiWebhooks(before: Date): Promise<number> {
     const [result] = await this.run((db) => db.delete(schema.apiWebhooks).where(lt(schema.apiWebhooks.createdAt, before)));
     return result.affectedRows;
+  }
+
+  async crashSessionTotalsByApp(sinceDay: string): Promise<Map<string, { sessions: number; crashed: number }>> {
+    const r = schema.crashSessions;
+    const rows = await this.run((db) =>
+      db
+        .select({ appId: r.appId, sessions: sql<string | null>`sum(${r.sessions})`, crashed: sql<string | null>`sum(${r.crashed})` })
+        .from(r)
+        .where(gte(r.day, sinceDay))
+        .groupBy(r.appId),
+    );
+    return new Map(rows.map((row) => [row.appId, { sessions: Number(row.sessions ?? 0), crashed: Number(row.crashed ?? 0) }]));
   }
 
   async crashSessionTotals(appId: string, sinceDay: string): Promise<{ sessions: number; crashed: number }> {

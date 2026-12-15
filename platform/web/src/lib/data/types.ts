@@ -8285,3 +8285,19 @@ export interface PlatformSettingValues {
   seoBot: import("../seo-bot/types").SeoBotSetting;
   seoGsc: import("../seo-bot/types").SeoGscSetting;
 }
+
+/**
+ * 274 The daily job's progress on a day (UTC): the steps done, where a long
+ * step got to, and until when a call is working on it (another call waits).
+ */
+export interface DailyJobSetting {
+  day: string;
+  done: string[];
+  cursors: Record<string, string>;
+  /** ISO time; null when no call is working. */
+  busyUntil: string | null;
+}
+
+export interface PlatformSettingValues {
+  dailyJob: DailyJobSetting;
+}

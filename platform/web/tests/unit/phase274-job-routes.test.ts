@@ -1,0 +1,85 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { MemoryStore } from "@/lib/data/memory";
+import { DAILY_LEASE_MS } from "@/lib/jobs/daily-steps";
+
+/**
+ * 274 The job routes within their time. The frequent job's last parts wait
+ * for the next run when its budget is used (here: none at all), and say so;
+ * the daily job's calls carry on from its saved steps, and a call with
+ * nothing left, or while another works, answers at once without a run.
+ */
+
+vi.mock("@/lib/jobs/budget", async (original) => ({ ...(await original<typeof import("@/lib/jobs/budget")>()), FREQUENT_BUDGET_MS: 0 }));
+
+const SECRET = "j".repeat(40);
+const post = (path: string) => new Request(`https://yallapp.test/api/internal/${path}`, { method: "POST", headers: { authorization: `Bearer ${SECRET}` } });
+let store: MemoryStore;
+
+beforeEach(() => {
+  vi.stubEnv("INTERNAL_JOB_SECRET", SECRET);
+  // The exchange rates' source and anything else outside: unreachable here.
+  vi.stubGlobal("fetch", vi.fn(async () => new Response("{}", { status: 503 })));
+  vi.spyOn(console, "error").mockImplementation(() => undefined);
+  store = new MemoryStore();
+  (globalThis as unknown as { __yallappStore?: Promise<MemoryStore> }).__yallappStore = Promise.resolve(store);
+});
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+  delete (globalThis as unknown as { __yallappStore?: unknown }).__yallappStore;
+});
+
+describe("274 the frequent job's budget", () => {
+  it("leaves the parts that don't fit for the next run, in its answer and the log", async () => {
+    const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
+    const { POST } = await import("@/app/api/internal/frequent/route");
+    const response = await POST(post("frequent"));
+    expect(response.status).toBe(200);
+    const body = (await response.json()) as { later: string[]; rekey: unknown; contracts: unknown };
+    expect([...body.later].sort()).toEqual(["automatic contracts", "community event reminders", "integrations", "pending payments", "product photos", "rekey"].sort());
+    expect(body.rekey).toBeNull();
+    expect(body.contracts).toBeNull();
+    expect(log.mock.calls.some(([line]) => typeof line === "string" && line.startsWith("[frequent] time budget used; left for the next run: "))).toBe(true);
+  }, 60_000);
+});
+
+describe("274 the daily job's calls", () => {
+  it("a call works through the day's steps; the next answers at once and isn't recorded as a run", async () => {
+    vi.spyOn(console, "log").mockImplementation(() => undefined);
+    const { POST } = await import("@/app/api/internal/daily/route");
+    const first = await POST(post("daily"));
+    expect(first.status).toBe(200);
+    const report = (await first.json()) as { day: string; ran: Record<string, unknown>; left: string[]; more: boolean };
+    expect(report.more).toBe(false);
+    expect(report.left).toEqual([]);
+    expect(Object.keys(report.ran)).toEqual(expect.arrayContaining(["rates", "notices", "analytics", "milestones", "build files", "watch"]));
+    expect(await store.listJobRuns({ job: "daily", limit: 10 })).toHaveLength(1);
+    const saved = (await store.listPlatformSettings()).find((s) => s.key === "dailyJob")?.value as { day: string; done: string[]; busyUntil: string | null };
+    expect(saved.day).toBe(report.day);
+    expect(saved.done).toEqual(Object.keys(report.ran));
+    expect(saved.busyUntil).toBeNull();
+
+    const again = await POST(post("daily"));
+    expect(await again.json()).toEqual({ day: report.day, ran: {}, failed: [], left: [], more: false });
+    expect(await store.listJobRuns({ job: "daily", limit: 10 })).toHaveLength(1);
+  }, 60_000);
+
+  it("while another call works, a call answers at once", async () => {
+    const now = new Date();
+    await store.setPlatformSetting("dailyJob", { day: now.toISOString().slice(0, 10), done: ["rates"], cursors: {}, busyUntil: new Date(now.getTime() + DAILY_LEASE_MS).toISOString() }, "daily-job", now);
+    const { POST } = await import("@/app/api/internal/daily/route");
+    const body = (await (await POST(post("daily"))).json()) as { busy?: boolean; more: boolean; left: string[] };
+    expect(body.busy).toBe(true);
+    expect(body.more).toBe(true);
+    expect(body.left).not.toContain("rates");
+    expect(await store.listJobRuns({ job: "daily", limit: 10 })).toHaveLength(0);
+  }, 60_000);
+
+  it("refuses a call without the job's token", async () => {
+    const { POST } = await import("@/app/api/internal/daily/route");
+    const response = await POST(new Request("https://yallapp.test/api/internal/daily", { method: "POST" }));
+    expect(response.status).toBe(401);
+  });
+});

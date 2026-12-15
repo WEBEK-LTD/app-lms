@@ -24,7 +24,7 @@ import { runAppPurges } from "@/lib/apps/deletion";
 import { accountPurgeDeps, filesRemover, purgeDeps } from "@/lib/apps/purge-env";
 import { runBuildRetention } from "@/lib/builds/retention";
 import { runChatRetention } from "@/lib/chat/retention";
-import { recordAllMilestones } from "@/lib/milestones/record";
+import { recordMilestonesFrom } from "@/lib/milestones/record";
 import { recordProductDay } from "@/lib/admin/product-days";
 import { recordJobRun } from "@/lib/watch/runs";
 import { runWatch } from "@/lib/watch/watch";
@@ -40,6 +40,9 @@ import { getBlobStore } from "@/lib/blobs";
 import { appPlan } from "@/lib/entitlements";
 import { communityDeps } from "@/lib/community/deps";
 import { runCommunityTrustDaily } from "@/lib/community/trust/daily";
+import { DAILY_BUDGET_MS } from "@/lib/jobs/budget";
+import { finished, progressOn, runDailySteps, type DailyStep } from "@/lib/jobs/daily-steps";
+import { platformSetting } from "@/lib/settings/platform";
 
 /**
  * POST /api/internal/daily (roadmap 13.4): the daily job. Netlify's scheduled
@@ -67,141 +70,169 @@ import { runCommunityTrustDaily } from "@/lib/community/trust/daily";
  * activity card go after 7 days (lib/live-activity/demo.ts). 202 Old builds'
  * folders leave the files host (lib/builds/retention.ts). 135.6 First, the
  * day's exchange rates are read (lib/money/rates.ts). Safe to call again.
+ *
+ * 274 In steps (lib/jobs/daily-steps.ts): each call works through the day's
+ * steps not done yet for at most DAILY_BUDGET_MS and answers `more` while
+ * some are left; the scheduled function calls every 5 minutes from 06:10 to
+ * 06:55 UTC, and the calls after the day's last step answer at once (not
+ * recorded as runs). A call while another works answers at once too.
  */
 export async function POST(request: Request): Promise<Response> {
   if (!hasBearerToken(request, internalJobSecret())) {
     return errorResponse(401, "unauthorized", "A valid job token is required.", { "www-authenticate": 'Bearer realm="yallapp-internal"' });
   }
+  const started = Date.now();
   const store = await getStore();
   const now = new Date();
-  // 78.3 Recorded as a run (lib/watch/runs.ts).
-  return json(await recordJobRun(store, "daily", () => new Date(), () => runDaily(store, now)));
+  const steps = dailySteps(store, now);
+  // 274 Nothing left today, or another call working: answered at once, not recorded as a run.
+  const progress = progressOn((await platformSetting(store, "dailyJob", { fresh: true }))?.value ?? null, now);
+  const left = steps.map((s) => s.name).filter((name) => !progress.done.includes(name));
+  if (left.length === 0) return json({ day: progress.day, ran: {}, failed: [], left: [], more: false });
+  if (progress.busyUntil && Date.parse(progress.busyUntil) > now.getTime()) return json({ day: progress.day, ran: {}, failed: [], left, more: true, busy: true });
+  // 78.3 Recorded as a run (lib/watch/runs.ts); a step that failed fails the run's record (the other steps went on).
+  return json(
+    await recordJobRun(store, "daily", () => new Date(), async () => {
+      const report = await runDailySteps({ store, steps, now, budgetMs: DAILY_BUDGET_MS - (Date.now() - started) });
+      if (report.failed.length) throw new Error(`Daily steps failed: ${report.failed.join(", ")} (the others went on; see the log).`);
+      return report;
+    }),
+  );
 }
 
-async function runDaily(store: DataStore, now: Date) {
+/** 274 A step's work that may fail without stopping the day: logged, its report null. */
+function logged<T>(name: string, work: Promise<T>): Promise<T | null> {
+  return work.catch((e: unknown) => {
+    console.error(`[daily] ${name}: ${e instanceof Error ? e.message : String(e)}`);
+    return null;
+  });
+}
+
+/** 274 The daily job's steps, in their order (each was a part of the one long run before). */
+function dailySteps(store: DataStore, now: Date): DailyStep[] {
   const deps = { store, baseUrl: appUrl(), mail: sendTemplate, now };
-  // 135.6 The day's exchange rates, read once a day (the last good ones stay when it fails).
-  const rates = await refreshRates({ store, now }).catch((e: unknown) => {
-    console.error(`[daily] exchange rates: ${e instanceof Error ? e.message : String(e)}`);
-    return null;
-  });
-  const report = await runDailyNotices(deps);
-  // 47 Each app's days in its time zone.
-  const analytics = await runAnalyticsNightly(store, now, undefined, async (appId) => {
-    const app = await store.getAppById(appId);
-    return app ? appZone(store, app) : "UTC";
-  });
-  // 86.4 The weekly summaries due (Mondays, by each app's time zone), once the days before are counted.
-  const weekly = await runWeeklySummaries(deps).catch((e: unknown) => {
-    console.error(`[daily] weekly summaries: ${e instanceof Error ? e.message : String(e)}`);
-    return null;
-  });
-  // 72 Daily totals kept as long as each app's plan says.
-  const analyticsHistory = await purgeAnalyticsHistory(store, await effectivePlans(store), now);
-  const media = {
-    storageNotices: (await noticeEndedPacks(deps, await effectivePlans(store))).length,
-    uploadsCancelled: await cancelStaleUploads({ store, storage: getMediaStorage(), now }),
-    folders: await sweepMediaFolders({ store, storage: getMediaStorage(), now }).catch((e: unknown) => {
-      console.error(`[daily] media folders: ${e instanceof Error ? e.message : String(e)}`);
-      return null;
-    }),
-  };
-  // 133 Add-ons ending in 7 days: a notice and an email to renew them.
-  const addonReminders = await remindEndingAddons(deps).then((made) => made.length).catch((e: unknown) => {
-    console.error(`[daily] add-ons: ${e instanceof Error ? e.message : String(e)}`);
-    return null;
-  });
-  // 238 Yalla LMS & theme ending in 7 days (still renewing): an email to renew them.
-  await remindEndingYalla(deps).catch((e: unknown) => {
-    console.error(`[daily] Yalla LMS & theme: ${e instanceof Error ? e.message : String(e)}`);
-  });
-  // 77 Chat messages kept a year, with a notice 30 days before.
-  const chat = await runChatRetention({ ...deps, storage: getMediaStorage() }).catch((e: unknown) => {
-    console.error(`[daily] chat: ${e instanceof Error ? e.message : String(e)}`);
-    return null;
-  });
-  // 58 Yallapp Business devices whose refresh token ended are forgotten.
-  const ownerDevicesPurged = await store.purgeOwnerDevices(now);
-  // 70 Website sessions whose 14 days are over.
-  const sessionsPurged = await store.deleteExpiredUserSessions(now);
-  // 78 Milestones, from what the data shows, while deleted apps still have their builds.
-  const milestones = await recordAllMilestones(store, now).catch((e: unknown) => {
-    console.error(`[daily] milestones: ${e instanceof Error ? e.message : String(e)}`);
-    return null;
-  });
-  // 78.2 Who has a plan running today.
-  // 231 Yallapp Community: the automatic badges follow their rules (Blue, Green).
-  const community = await communityTrustDaily(now).catch((e: unknown) => {
-    console.error("[daily] community badges", e);
-    return null;
-  });
-  const productDay = await recordProductDay(store, now)
-    .then((d) => ({ day: d.day, clients: d.clients, withPlan: d.activeClientIds.length }))
-    .catch((e: unknown) => {
-      console.error(`[daily] product day: ${e instanceof Error ? e.message : String(e)}`);
-      return null;
-    });
-  // 73 Deleted apps past their 7 days, then accounts whose deletion is due.
-  const apps = await runAppPurges(purgeDeps(store, now));
-  const accounts = await runAccountDeletions(accountPurgeDeps(store, now));
-  // 254 Every automatic contract checked against its account's services (a plan that changed or ended, an add-on gone).
-  const contractChecks = await requestDailyContractChecks(contractDeps(store, now)).catch((e: unknown) => {
-    console.error(`[daily] contract checks: ${e instanceof Error ? e.message : String(e)}`);
-    return null;
-  });
-  // 252 Contracts of accounts deleted more than 90 days ago.
-  const contractsPurged = await purgeContractsOfDeletedAccounts(store, now).catch((e: unknown) => {
-    console.error(`[daily] contracts: ${e instanceof Error ? e.message : String(e)}`);
-    return null;
-  });
-  // 202 Old build files leave the files host: each app keeps its latest build's, until the store has it and the app is live there.
-  const buildFiles = await runBuildRetention({ store, now, removeBuildFolder: filesRemover() }).catch((e: unknown) => {
-    console.error(`[daily] build files: ${e instanceof Error ? e.message : String(e)}`);
-    return null;
-  });
-  // 78.3 Job runs kept 30 days; the frequent job checked (it checks the others).
-  const jobRunsPurged = await store.deleteJobRunsBefore(new Date(now.getTime() - 30 * 86_400_000));
-  // 78.4 Apps' errors not seen for 90 days.
-  const appErrorsPurged = await store.deleteAppErrorsBefore(new Date(now.getTime() - APP_ERROR_DAYS * 86_400_000));
-  // 114 Email campaigns' opens, clicks and per-person rows kept 12 months (the privacy policy).
-  const before = new Date(now);
-  before.setUTCMonth(before.getUTCMonth() - MAIL_HISTORY_MONTHS);
-  const mailHistory = await store.pruneMailHistory(before).catch((e: unknown) => {
-    console.error(`[daily] mail history: ${e instanceof Error ? e.message : String(e)}`);
-    return null;
-  });
-  // The app-builder bot: what it didn't understand, kept BOT_UNMATCHED_DAYS.
-  const botUnmatchedPurged = await store.deleteBotUnmatchedBefore(new Date(now.getTime() - BOT_UNMATCHED_DAYS * 86_400_000)).catch((e: unknown) => {
-    console.error(`[daily] bot phrases: ${e instanceof Error ? e.message : String(e)}`);
-    return null;
-  });
-  // The website's live activity card: demo sign-ins kept 7 days.
-  const demoVisitsPurged = await pruneDemoVisits(store, now).catch((e: unknown) => {
-    console.error(`[daily] demo visits: ${e instanceof Error ? e.message : String(e)}`);
-    return null;
-  });
-  // 115 Marketplaces: the club's memberships that ended or renew, the vendors' old web sign-ins, orders for later due.
-  const marketplace = await runMarketDaily(store, now).catch((e: unknown) => {
-    console.error(`[daily] marketplace: ${e instanceof Error ? e.message : String(e)}`);
-    return null;
-  });
-  // 106.2 Studio Market: reminders before a template's plan ends, and its end (lib/studio-market/daily.ts).
-  const studioMarket = await runStudioMarketDaily({
-    store,
-    blobs: getBlobStore(),
-    now,
-    baseUrl: appUrl(),
-    mail: (key, to, values, options) => sendTemplate(key, to, values, options),
-    planOf: async (clientId, appId) => appPlan(store, await store.getLicenseForApp(clientId, appId), now),
-    // 106.11 On the 1st, the team is told the month's payouts are ready to prepare.
-    alertMail: teamMail,
-    payoutNow: payoutNow(),
-  }).catch((e: unknown) => {
-    console.error(`[daily] studio market: ${e instanceof Error ? e.message : String(e)}`);
-    return null;
-  });
-  const watch = await runWatch({ store, now, mail: teamMail, jobs: ["frequent"], dispatch: dispatchSet() });
-  return { ...report, rates, mailHistory, marketplace, studioMarket, analytics: { ...analytics, history: analyticsHistory, weekly }, media, addonReminders, chat, milestones, community, productDay, ownerDevicesPurged, sessionsPurged, deleted: { apps, accounts, contracts: contractsPurged }, contractChecks, buildFiles, jobRunsPurged, appErrorsPurged, botUnmatchedPurged, demoVisitsPurged, watch };
+  return [
+    // 135.6 The day's exchange rates, read once a day (the last good ones stay when it fails); never more than 8 seconds of waiting.
+    {
+      name: "rates",
+      run: async ({ budgetMs }) =>
+        finished(await logged("exchange rates", refreshRates({ store, now, fetcher: (url, init) => fetch(url, { ...init, signal: AbortSignal.timeout(Math.max(1000, Math.min(8000, budgetMs - 500))) }) }))),
+    },
+    // 13.4 Downgrades due, the plan-ending reminders and the app users notices.
+    { name: "notices", minMs: 4000, run: async () => finished(await runDailyNotices(deps)) },
+    // 47 Each app's days in its time zone, within the time left; the rest in the next call.
+    {
+      name: "analytics",
+      run: async ({ budgetMs }) => {
+        const analytics = await runAnalyticsNightly(store, now, budgetMs, async (appId) => {
+          const app = await store.getAppById(appId);
+          return app ? appZone(store, app) : "UTC";
+        });
+        return { report: analytics, more: !analytics.finished };
+      },
+    },
+    // 86.4 The weekly summaries due (Mondays, by each app's time zone), once the days before are counted.
+    { name: "weekly summaries", run: async () => finished(await logged("weekly summaries", runWeeklySummaries(deps))) },
+    // 72 Daily totals kept as long as each app's plan says.
+    {
+      name: "analytics history",
+      run: async ({ budgetMs }) => {
+        const history = await purgeAnalyticsHistory(store, await effectivePlans(store), now, { budgetMs });
+        return { report: history, more: !history.finished };
+      },
+    },
+    {
+      name: "media",
+      run: async () =>
+        finished({
+          storageNotices: (await noticeEndedPacks(deps, await effectivePlans(store))).length,
+          uploadsCancelled: await cancelStaleUploads({ store, storage: getMediaStorage(), now }),
+          folders: await logged("media folders", sweepMediaFolders({ store, storage: getMediaStorage(), now })),
+        }),
+    },
+    // 133 Add-ons ending in 7 days: a notice and an email to renew them.
+    { name: "add-on reminders", run: async () => finished(await logged("add-ons", remindEndingAddons(deps).then((made) => made.length))) },
+    // 238 Yalla LMS & theme ending in 7 days (still renewing): an email to renew them.
+    { name: "Yalla reminders", run: async () => finished(await logged("Yalla LMS & theme", remindEndingYalla(deps))) },
+    // 77 Chat messages kept a year, with a notice 30 days before.
+    { name: "chat", run: async () => finished(await logged("chat", runChatRetention({ ...deps, storage: getMediaStorage() }))) },
+    // 58 Yallapp Business devices whose refresh token ended are forgotten.
+    { name: "owner devices", run: async () => finished(await store.purgeOwnerDevices(now)) },
+    // 70 Website sessions whose 14 days are over.
+    { name: "sessions", run: async () => finished(await store.deleteExpiredUserSessions(now)) },
+    // 78 Milestones, from what the data shows, while deleted apps still have their builds; account by account, carried on in the next call.
+    {
+      name: "milestones",
+      run: async ({ deadline, cursor }) => {
+        const m = await recordMilestonesFrom(store, now, { after: cursor, deadline });
+        return { report: { clients: m.clients, added: m.added }, more: m.next !== null, cursor: m.next };
+      },
+    },
+    // 231 Yallapp Community: the automatic badges follow their rules (Blue, Green).
+    { name: "community badges", run: async () => finished(await logged("community badges", communityTrustDaily(now))) },
+    // 78.2 Who has a plan running today.
+    {
+      name: "product day",
+      run: async () => finished(await logged("product day", recordProductDay(store, now).then((d) => ({ day: d.day, clients: d.clients, withPlan: d.activeClientIds.length })))),
+    },
+    // 73 Deleted apps past their 7 days, then accounts whose deletion is due.
+    { name: "deleted apps", run: async () => finished(await runAppPurges(purgeDeps(store, now))) },
+    { name: "deleted accounts", run: async () => finished(await runAccountDeletions(accountPurgeDeps(store, now))) },
+    // 254 Every automatic contract checked against its account's services (a plan that changed or ended, an add-on gone).
+    { name: "contract checks", run: async () => finished(await logged("contract checks", requestDailyContractChecks(contractDeps(store, now)))) },
+    // 252 Contracts of accounts deleted more than 90 days ago.
+    { name: "contracts", run: async () => finished(await logged("contracts", purgeContractsOfDeletedAccounts(store, now))) },
+    // 202 Old build files leave the files host: each app keeps its latest build's, until the store has it and the app is live there.
+    {
+      name: "build files",
+      run: async ({ deadline, cursor }) => {
+        const files = await logged("build files", runBuildRetention({ store, now, removeBuildFolder: filesRemover() }, undefined, { after: cursor, deadline }));
+        return { report: files, more: !!files?.next, cursor: files?.next ?? null };
+      },
+    },
+    // 78.3 Job runs kept 30 days.
+    { name: "job runs", run: async () => finished(await store.deleteJobRunsBefore(new Date(now.getTime() - 30 * 86_400_000))) },
+    // 78.4 Apps' errors not seen for 90 days.
+    { name: "app errors", run: async () => finished(await store.deleteAppErrorsBefore(new Date(now.getTime() - APP_ERROR_DAYS * 86_400_000))) },
+    // 114 Email campaigns' opens, clicks and per-person rows kept 12 months (the privacy policy).
+    {
+      name: "mail history",
+      run: async () => {
+        const before = new Date(now);
+        before.setUTCMonth(before.getUTCMonth() - MAIL_HISTORY_MONTHS);
+        return finished(await logged("mail history", store.pruneMailHistory(before)));
+      },
+    },
+    // The app-builder bot: what it didn't understand, kept BOT_UNMATCHED_DAYS.
+    { name: "bot phrases", run: async () => finished(await logged("bot phrases", store.deleteBotUnmatchedBefore(new Date(now.getTime() - BOT_UNMATCHED_DAYS * 86_400_000)))) },
+    // The website's live activity card: demo sign-ins kept 7 days.
+    { name: "demo visits", run: async () => finished(await logged("demo visits", pruneDemoVisits(store, now))) },
+    // 115 Marketplaces: the club's memberships that ended or renew, the vendors' old web sign-ins, orders for later due.
+    { name: "marketplace", run: async () => finished(await logged("marketplace", runMarketDaily(store, now))) },
+    // 106.2 Studio Market: reminders before a template's plan ends, and its end (lib/studio-market/daily.ts).
+    {
+      name: "studio market",
+      run: async () =>
+        finished(
+          await logged(
+            "studio market",
+            runStudioMarketDaily({
+              store,
+              blobs: getBlobStore(),
+              now,
+              baseUrl: appUrl(),
+              mail: (key, to, values, options) => sendTemplate(key, to, values, options),
+              planOf: async (clientId, appId) => appPlan(store, await store.getLicenseForApp(clientId, appId), now),
+              // 106.11 On the 1st, the team is told the month's payouts are ready to prepare.
+              alertMail: teamMail,
+              payoutNow: payoutNow(),
+            }),
+          ),
+        ),
+    },
+    // 78.3 The frequent job checked (it checks the others).
+    { name: "watch", run: async () => finished(await runWatch({ store, now, mail: teamMail, jobs: ["frequent"], dispatch: dispatchSet() })) },
+  ];
 }
 
 /** 231 The Community's daily trust run, on its own store. */

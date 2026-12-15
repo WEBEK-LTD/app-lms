@@ -17,6 +17,7 @@ import { contractDeps } from "@/lib/contracts/auto-env";
 import { communityDeps } from "@/lib/community/deps";
 import { runEventReminders } from "@/lib/community/engage/events";
 import { runRekey } from "@/lib/jobs/rekey";
+import { FREQUENT_BUDGET_MS, jobBudget, rotated } from "@/lib/jobs/budget";
 import { ownerPushDeps } from "@/lib/owner/push-env";
 import { recordJobRun } from "@/lib/watch/runs";
 import { alertFailedScheduledPushes, runWatch } from "@/lib/watch/watch";
@@ -37,12 +38,16 @@ import { poolParent, yallappFirebase } from "@/lib/firebase/env";
  * connections are checked again, each app once a day (lib/integrations/schedule.ts).
  * 80.3 And payments left pending are asked about at their provider (lib/payments/pending.ts).
  * 115 Then a few picture links from marketplace imports become products' photos (lib/market/photos.ts).
+ * 274 Those last parts share what is left of the run's 10 seconds (lib/jobs/budget.ts):
+ * one that no longer fits waits for the next run, and the log says so.
  * Safe to call again, also at the same time.
  */
 export async function POST(request: Request): Promise<Response> {
   if (!hasBearerToken(request, internalJobSecret())) {
     return errorResponse(401, "unauthorized", "A valid job token is required.", { "www-authenticate": 'Bearer realm="yallapp-internal"' });
   }
+  // 274 The whole run within FREQUENT_BUDGET_MS (lib/jobs/budget.ts), counted from the start.
+  const budget = jobBudget("frequent", FREQUENT_BUDGET_MS);
   const store = await getStore();
   const now = new Date();
   // 78.3 Recorded as a run; then the watch: builds, the other jobs, crashes and failed pushes.
@@ -74,39 +79,32 @@ export async function POST(request: Request): Promise<Response> {
     });
     await alertFailedScheduledPushes(store, jobs.notifications.failed, now, teamMail);
     const watch = await runWatch({ store, now, mail: teamMail, jobs: ["daily", "webhooks", "pipeline"], dispatch: dispatchSet(), crashes: true });
-    // 79.2 A few seconds of moving encrypted values to the current key, when there is any to move.
-    const rekey = await runRekey(store, encryptionKey(), { budgetMs: 5000 }).catch((error: unknown) => {
-      console.error("[rekey]", error instanceof Error ? error.message : String(error));
-      return null;
-    });
-    // 80.2 A few apps' connections checked again, once a day each.
-    const integrations = integrationChecksOn()
-      ? await runIntegrationChecks({ store, encryptionKey: encryptionKey(), now, baseUrl: appUrl(), mail: sendTemplate, teamMail, paymentUrls: paymentApiUrls(), budgetMs: 5000, limit: 10 }).catch((error: unknown) => {
-          console.error("[integrations]", error instanceof Error ? error.message : String(error));
-          return null;
-        })
-      : null;
-    // 80.3 Payments whose provider never called back, asked about.
-    const pendingPayments = await checkPendingPayments({ store, now, budgetMs: 5000, limit: 20 }).catch((error: unknown) => {
-      console.error("[payments] pending", error instanceof Error ? error.message : String(error));
-      return null;
-    });
-    // 115 Picture links from marketplace imports fetched into products' photos, a few each run.
-    const productPhotos = await fetchWaitingPhotos({ store, now: () => new Date(), fetcher: safeFetcher(), budgetMs: 5000, limit: 30 }).catch((error: unknown) => {
-      console.error("[photos]", error instanceof Error ? error.message : String(error));
-      return null;
-    });
-    // 234 Yallapp Community's events: the day-before and hour-before reminders to those going (push and email).
-    const communityEvents = await communityEventReminders(now).catch((error: unknown) => {
-      console.error("[community] event reminders", error instanceof Error ? error.message : String(error));
-      return null;
-    });
-    // 254 Automatic contracts due (their wait after a payment is over, or a failed one tried again).
-    const contracts = await runDueContractSyncs(contractDeps(store, now)).catch((error: unknown) => {
-      console.error("[contracts] automatic", error instanceof Error ? error.message : String(error));
-      return null;
-    });
-    return { ...jobs, watch, rekey: rekey && { moved: rekey.moved, failed: rekey.failed, done: rekey.done }, integrations, pendingPayments, productPhotos, communityEvents, contracts };
+    // 274 The parts below share what is left of the run's budget: one that no longer fits waits for the next run (logged).
+    // Each run starts with the next of them, so none waits behind the others for good.
+    const tail = {
+      // 79.2 A few seconds of moving encrypted values to the current key, when there is any to move.
+      rekey: () => budget.part("rekey", (budgetMs) => runRekey(store, encryptionKey(), { budgetMs }), { budgetMs: 5000 }),
+      // 80.2 A few apps' connections checked again, once a day each.
+      integrations: () =>
+        integrationChecksOn()
+          ? budget.part("integrations", (budgetMs) => runIntegrationChecks({ store, encryptionKey: encryptionKey(), now, baseUrl: appUrl(), mail: sendTemplate, teamMail, paymentUrls: paymentApiUrls(), budgetMs, limit: 10 }), { budgetMs: 5000 })
+          : Promise.resolve(null),
+      // 80.3 Payments whose provider never called back, asked about.
+      pendingPayments: () => budget.part("pending payments", (budgetMs) => checkPendingPayments({ store, now, budgetMs, limit: 20 }), { budgetMs: 5000 }),
+      // 115 Picture links from marketplace imports fetched into products' photos, a few each run.
+      productPhotos: () => budget.part("product photos", (budgetMs) => fetchWaitingPhotos({ store, now: () => new Date(), fetcher: safeFetcher(), budgetMs, limit: 30 }), { budgetMs: 5000 }),
+      // 234 Yallapp Community's events: the day-before and hour-before reminders to those going (push and email).
+      communityEvents: () => budget.part("community event reminders", () => communityEventReminders(now)),
+      // 254 Automatic contracts due (their wait after a payment is over, or a failed one tried again).
+      contracts: () => budget.part("automatic contracts", () => runDueContractSyncs(contractDeps(store, now))),
+    };
+    const done: { [K in keyof typeof tail]?: Awaited<ReturnType<(typeof tail)[K]>> } = {};
+    for (const name of rotated(Object.keys(tail) as (keyof typeof tail)[], Math.floor(now.getTime() / 300_000))) {
+      (done as Record<string, unknown>)[name] = await tail[name]();
+    }
+    const { rekey = null, integrations = null, pendingPayments = null, productPhotos = null, communityEvents = null, contracts = null } = done;
+    budget.report();
+    return { ...jobs, watch, rekey: rekey && { moved: rekey.moved, failed: rekey.failed, done: rekey.done }, integrations, pendingPayments, productPhotos, communityEvents, contracts, later: budget.later };
   });
   return json(report);
 }
