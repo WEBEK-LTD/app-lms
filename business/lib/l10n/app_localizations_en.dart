@@ -4767,6 +4767,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openInWordPress => 'Open in Website';
 
   @override
+  String get websiteOrderHelpStatus =>
+      'This order was placed on your website. Change its status here, and anything else in WordPress.';
+
+  @override
+  String get markProcessing => 'Mark processing';
+
+  @override
+  String get putOnHold => 'Put on hold';
+
+  @override
+  String get websiteCancelText =>
+      'It\'s cancelled on your website too, as in WordPress, and its items go back in stock. Refunds are made in WordPress.';
+
+  @override
   String minutesAgo(int count) {
     return '$count min ago';
   }

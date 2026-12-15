@@ -1503,12 +1503,13 @@ class Order {
     );
   }
 
-  /// 272 An order of the app's website (WooCommerce), read-only here: what
-  /// WordPress says of it, and its page there. Null for the app's own.
+  /// 272 An order of the app's website (WooCommerce): what WordPress says
+  /// of it, and its page there. Null for the app's own.
   final WebsiteOrder? website;
 
   /// 272 Placed on the website (or through its checkout): opened with
-  /// `siteOrder`, changed in WordPress.
+  /// `siteOrder`, changed in WordPress; 272.8 its status changed with
+  /// `changeSiteOrderStatus` (its `nextStatuses` are WooCommerce's).
   bool get isWebsite => website != null;
 
   /// 207 Something in it is shipped by a carrier (80.4): it can be marked
@@ -1592,6 +1593,7 @@ class Order {
     bool clearCancelRefund = false,
     OrderShipment? shipment,
     bool? shippable,
+    WebsiteOrder? website,
   }) => Order(
     id: id,
     number: number,
@@ -1620,7 +1622,7 @@ class Order {
     cancelRefund: clearCancelRefund
         ? null
         : (cancelRefund ?? this.cancelRefund),
-    website: website,
+    website: website ?? this.website,
   );
 }
 
@@ -1651,6 +1653,14 @@ class WebsiteOrder {
 
   /// The order's page in WordPress's admin; null when the site gave none.
   final String? editUrl;
+
+  /// The same, with WooCommerce's new status (the fake API's moves).
+  WebsiteOrder withStatus(String status) => WebsiteOrder(
+    status: status,
+    paymentMethod: paymentMethod,
+    viaApp: viaApp,
+    editUrl: editUrl,
+  );
 }
 
 /// 207 What marks an order shipped (`PUT …/orders/{id}/shipment`): the

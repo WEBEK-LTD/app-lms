@@ -310,6 +310,17 @@ class HttpOwnerApi implements OwnerApi {
       Order.fromJson(await _get('${_app(appId)}/site-orders/$orderId'));
 
   @override
+  Future<Order> changeSiteOrderStatus(
+    String appId,
+    int orderId,
+    String status,
+  ) async => Order.fromJson(
+    await _post('${_app(appId)}/site-orders/$orderId/status', {
+      'status': status,
+    }),
+  );
+
+  @override
   Future<ShopPauseState> shopPause(String appId) async =>
       ShopPauseState.fromJson(await _get('${_app(appId)}/pause'));
 

@@ -4775,6 +4775,20 @@ class AppLocalizationsTr extends AppLocalizations {
   String get openInWordPress => 'Web sitesinde aç';
 
   @override
+  String get websiteOrderHelpStatus =>
+      'Bu sipariş web sitenizden verildi. Durumunu buradan, diğer her şeyi WordPress\'te değiştirin.';
+
+  @override
+  String get markProcessing => 'Hazırlanıyor olarak işaretle';
+
+  @override
+  String get putOnHold => 'Beklemeye al';
+
+  @override
+  String get websiteCancelText =>
+      'Web sitenizde de WordPress\'teki gibi iptal edilir ve ürünleri stoğa geri döner. İadeler WordPress\'te yapılır.';
+
+  @override
   String minutesAgo(int count) {
     return '$count dk önce';
   }

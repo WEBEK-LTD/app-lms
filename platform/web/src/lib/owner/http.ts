@@ -9,6 +9,7 @@ import type { ProviderUrls } from "../payments/provider";
 import type { ChatDeps } from "../chat/service";
 import type { sendPush } from "../hosted/push";
 import type { RefundDeps } from "../refunds/service";
+import type { WooSiteDeps } from "../selling/woo-paid-orders";
 import type { TeamAccess, TeamPermission } from "../team/permissions";
 import type { Business } from "../team/service";
 
@@ -43,6 +44,8 @@ export interface OwnerDeps {
   chatPushes?: (store: DataStore, businessName: string) => NonNullable<ChatDeps["onMessage"]>;
   /** 77 WordPress sites read their license status again soon (Config.chat after a settings change). */
   refreshSites?: (appIds: string[]) => void;
+  /** 272.8 How the WordPress sites are reached (tests: a fake fetch, or LICENSE_REFRESH_TEST_URL's site). */
+  site?: WooSiteDeps["site"];
 }
 
 export interface OwnerRequest {
@@ -78,6 +81,8 @@ export interface OwnerContext {
   primeGifts: PrimeGift[];
   /** 272 The apps whose website runs WooCommerce, whose orders it lists (lib/site-orders/shops.ts). */
   siteShops?: readonly string[];
+  /** 272.8 Of those, the apps whose plugin also changes a website order's status (lib/site-orders/status.ts). */
+  siteStatusShops?: readonly string[];
   /** The whole account's state, as the dashboard has it. */
   state: AccountState;
   lang: Lang;

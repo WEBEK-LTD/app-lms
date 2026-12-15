@@ -314,7 +314,8 @@ class OrderCard extends ConsumerWidget {
                 label: Text(stageActionLabel(context, primaryStage(order))),
               ),
             ),
-          ] else if (order.nextStatuses.isNotEmpty) ...[
+            // 272.8 A website order's status changes on its page.
+          ] else if (order.nextStatuses.isNotEmpty && !order.isWebsite) ...[
             const SizedBox(height: 12),
             OrderActions(order: order, onChanged: onChanged),
           ],

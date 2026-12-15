@@ -8476,6 +8476,30 @@ abstract class AppLocalizations {
   /// **'Open in Website'**
   String get openInWordPress;
 
+  /// No description provided for @websiteOrderHelpStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'This order was placed on your website. Change its status here, and anything else in WordPress.'**
+  String get websiteOrderHelpStatus;
+
+  /// No description provided for @markProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark processing'**
+  String get markProcessing;
+
+  /// No description provided for @putOnHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Put on hold'**
+  String get putOnHold;
+
+  /// No description provided for @websiteCancelText.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s cancelled on your website too, as in WordPress, and its items go back in stock. Refunds are made in WordPress.'**
+  String get websiteCancelText;
+
   /// No description provided for @minutesAgo.
   ///
   /// In en, this message translates to:

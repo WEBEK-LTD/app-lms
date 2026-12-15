@@ -12,15 +12,17 @@ import '../../core/widgets/states.dart';
 import '../food/food_sheets.dart' show FootPanel;
 import '../studio/studio_widgets.dart' show IconLine;
 import 'order_screen.dart' show IconText, OrderLines, OrderPayment;
-import 'order_actions.dart' show orderStatusLabel, orderTone;
+import 'order_actions.dart' show OrderActions, orderStatusLabel, orderTone;
 
 final siteOrderProvider = FutureProvider.autoDispose.family<Order, int>(
   (ref, id) => ref.watch(apiProvider).siteOrder(ref.watch(appIdProvider), id),
 );
 
-/// 272 One of the website's WooCommerce orders, read-only: its status as
-/// WordPress words it, who ordered and where it goes, the items and the
-/// payment; Open in Website to change it there.
+/// 272 One of the website's WooCommerce orders: its status as WordPress
+/// words it, who ordered and where it goes, the items and the payment;
+/// Open in Website to change it there. 272.8 Its status changes here too
+/// (processing, on hold, completed, cancelled) when the site's plugin does
+/// it, with the app's own orders' buttons; refunds stay in WordPress.
 class SiteOrderScreen extends ConsumerStatefulWidget {
   const SiteOrderScreen({super.key, required this.orderId});
 
@@ -47,6 +49,7 @@ class _SiteOrderScreenState extends ConsumerState<SiteOrderScreen> {
     final order = ref.watch(siteOrderProvider(widget.orderId));
     final loaded = order.value;
     final editUrl = loaded?.website?.editUrl;
+    final next = loaded?.nextStatuses ?? const <String>[];
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -55,15 +58,45 @@ class _SiteOrderScreenState extends ConsumerState<SiteOrderScreen> {
               : l10n.websiteOrderTitle(isolate(loaded.label)),
         ),
       ),
-      bottomNavigationBar: editUrl == null
+      bottomNavigationBar: editUrl == null && next.isEmpty
           ? null
           : FootPanel(
-              child: FilledButton.icon(
-                key: const ValueKey('open-in-wordpress'),
-                style: FilledButton.styleFrom(minimumSize: const Size(64, 52)),
-                icon: const Icon(AppIcons.web),
-                label: Text(l10n.openInWordPress),
-                onPressed: () => openLink(context, ref, editUrl),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // 272.8 Its next statuses, as the app's own orders'; then
+                  // read again, the list too when going back.
+                  if (next.isNotEmpty)
+                    OrderActions(
+                      key: const ValueKey('site-order-actions'),
+                      order: loaded!,
+                      onChanged: (_) =>
+                          ref.invalidate(siteOrderProvider(widget.orderId)),
+                    ),
+                  if (next.isNotEmpty && editUrl != null)
+                    const SizedBox(height: 10),
+                  if (editUrl != null)
+                    next.isEmpty
+                        ? FilledButton.icon(
+                            key: const ValueKey('open-in-wordpress'),
+                            style: FilledButton.styleFrom(
+                              minimumSize: const Size(64, 52),
+                            ),
+                            icon: const Icon(AppIcons.web),
+                            label: Text(l10n.openInWordPress),
+                            onPressed: () => openLink(context, ref, editUrl),
+                          )
+                        : OutlinedButton.icon(
+                            key: const ValueKey('open-in-wordpress'),
+                            style: OutlinedButton.styleFrom(
+                              minimumSize: const Size(64, 48),
+                            ),
+                            icon: const Icon(AppIcons.web),
+                            label: Text(l10n.openInWordPress),
+                            onPressed: () => openLink(context, ref, editUrl),
+                          ),
+                ],
               ),
             ),
       body: RefreshIndicator(
@@ -128,7 +161,9 @@ class _SiteOrderBody extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                l10n.websiteOrderHelp,
+                order.nextStatuses.isEmpty
+                    ? l10n.websiteOrderHelp
+                    : l10n.websiteOrderHelpStatus,
                 style: theme.textTheme.bodySmall?.copyWith(color: c.ink2),
               ),
             ],

@@ -12,7 +12,7 @@ import { acceptedLang, ownerLang } from "./lang";
 import { businessesOf, businessFor, type Business } from "../team/service";
 import { scopedApps } from "../team/permissions";
 import { accessKey, createAccessToken, newRefreshToken, readAccessToken, refreshHash, readWidgetToken, widgetKey } from "./tokens";
-import { siteShopApps } from "../site-orders/shops";
+import { siteShops } from "../site-orders/shops";
 
 /**
  * 58 Signing in to Yallapp Business with the dashboard's account. Each
@@ -180,6 +180,7 @@ export async function contextFor(deps: OwnerDeps, req: OwnerRequest, user: User,
   if (!business) throw invalidToken();
   const lang = ownerLang(user.language, acceptedLang(req.acceptLanguage), device.language);
   const apps = scopedApps(business.access, allApps);
+  const shops = await siteShops(deps.store, apps, licenses);
   return {
     deps,
     req,
@@ -192,7 +193,8 @@ export async function contextFor(deps: OwnerDeps, req: OwnerRequest, user: User,
     apps,
     licenses,
     primeGifts,
-    siteShops: await siteShopApps(deps.store, apps, licenses),
+    siteShops: shops.shops,
+    siteStatusShops: shops.statusShops,
     state: clientAccountState(client, licenses, deps.now),
     lang,
     t: getDashT(lang),

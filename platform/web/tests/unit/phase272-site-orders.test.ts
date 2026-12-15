@@ -320,7 +320,8 @@ describe("272 the website's orders in Yallapp Business", () => {
       source: "website",
       status: "processing",
       status_label: "On hold",
-      next_statuses: [],
+      // 272.8 WooCommerce's statuses it may move to (phase272-site-order-status.test.ts).
+      next_statuses: ["processing", "completed", "cancelled"],
       next_stages: [],
       shippable: false,
       total: { amount_cents: 125000, currency: "TRY" },
@@ -363,7 +364,7 @@ describe("272 the website's orders in Yallapp Business", () => {
     expect((list.body.items as unknown as { source: string }[]).map((o) => o.source)).toEqual(["app"]);
   });
 
-  it("opens one read-only, and only for the people with Orders", async () => {
+  it("opens one, and only for the people with Orders", async () => {
     const token = await signIn("leyla@shop.test");
     const all = await call("GET", "/apps/{app_id}/orders", { token, params: { app_id: wp.id }, query: { include: "website" } });
     const id = (all.body.items as unknown as { id: number }[])[0]!.id;

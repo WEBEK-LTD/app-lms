@@ -802,9 +802,11 @@ paths:
 
         Yallapp keeps one order per app and WooCommerce `id`: sending one again
         updates it, unless `modified_at` is older than what it has. The owner
-        and their team with Orders see them, read-only, in Yallapp Business and
-        on the dashboard's Orders, with a link to the order in WordPress
-        (`edit_url`, only on the site's own address). Orders waiting for their
+        and their team with Orders see them in Yallapp Business and on the
+        dashboard's Orders, with a link to the order in WordPress (`edit_url`,
+        only on the site's own address); 272.8 from Yallapp Business they can
+        move one to processing, on hold, completed or cancelled (openapi.yaml,
+        setSiteOrderStatus). Orders waiting for their
         payment (`pending`), `failed` and drafts are kept but not listed.
 
         The first time an order is a real one (any other status), the owner's

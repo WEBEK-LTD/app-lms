@@ -158,6 +158,7 @@ under the Apache License 2.0, included as inline SVG.
 
 = 0.4.61 =
 * Your website's WooCommerce orders show in Yallapp Business and on your Yallapp dashboard: each new order rings on your phone, with its items, customer and status, and a button to open it in WordPress. The orders of the last 30 days are sent once after the update.
+* From Yallapp Business you, and your team with Orders, can mark a website order processing, on hold, completed or cancelled. WooCommerce changes it as it does in wp-admin (its emails to the customer too) and its note says who changed it. Refunds stay in WordPress.
 
 = 0.4.60 =
 * The sign-in screen's Create account button opens only a page on your own website, never one to buy, pay or order, and in the app's language when your site has a registration page in each.

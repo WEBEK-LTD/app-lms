@@ -4744,6 +4744,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get openInWordPress => 'افتح في الموقع';
 
   @override
+  String get websiteOrderHelpStatus =>
+      'هذا الطلب من موقعك. غيّر حالته من هنا، وأي تعديل آخر من ووردبريس.';
+
+  @override
+  String get markProcessing => 'تعليم كقيد التنفيذ';
+
+  @override
+  String get putOnHold => 'تعليق الطلب';
+
+  @override
+  String get websiteCancelText =>
+      'سيُلغى على موقعك أيضًا كما في ووردبريس، وترجع منتجاته إلى المخزون. الاسترداد يتم من ووردبريس.';
+
+  @override
   String minutesAgo(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

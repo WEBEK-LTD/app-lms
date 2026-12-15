@@ -108,11 +108,10 @@ void main() {
     expect(app.api.calls, contains('requests:new'));
   });
 
-  testWidgets('a website order opens read-only, with Open in Website', (
-    tester,
-  ) async {
+  testWidgets('with an older plugin, a website order opens read-only, with '
+      'Open in Website', (tester) async {
     final app = TestApp(
-      api: FakeOwnerApi()..addSiteShop(),
+      api: FakeOwnerApi()..addSiteShop(statusChanges: false),
       appId: FakeOwnerApi.siteShopId,
     );
     await app.pump(tester);
@@ -131,9 +130,10 @@ void main() {
     );
     expect(find.textContaining('Ayşe Kaya'), findsOneWidget);
     expect(find.textContaining('Cash on delivery'), findsOneWidget);
-    // Nothing to move it on with here.
+    // Nothing to move it on with here (272.8: its plugin is older).
     expect(find.widgetWithText(FilledButton, 'Ready'), findsNothing);
-    expect(find.widgetWithText(FilledButton, 'Complete'), findsNothing);
+    expect(find.widgetWithText(FilledButton, 'Mark completed'), findsNothing);
+    expect(find.byKey(const ValueKey('site-order-actions')), findsNothing);
     // Its notification goes once it's opened.
     expect(
       app.ringNative.done.where(

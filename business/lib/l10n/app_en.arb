@@ -3117,6 +3117,10 @@
     }
   },
   "openInWordPress": "Open in Website",
+  "websiteOrderHelpStatus": "This order was placed on your website. Change its status here, and anything else in WordPress.",
+  "markProcessing": "Mark processing",
+  "putOnHold": "Put on hold",
+  "websiteCancelText": "It's cancelled on your website too, as in WordPress, and its items go back in stock. Refunds are made in WordPress.",
   "minutesAgo": "{count} min ago",
   "@minutesAgo": {
     "placeholders": {

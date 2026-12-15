@@ -1771,9 +1771,63 @@ class FakeOwnerApi with _FakeStudio implements OwnerApi {
     return found.first;
   }
 
+  /// 272.8 WooCommerce's statuses a website order may move to from here.
+  static const siteTargets = [
+    'processing',
+    'on-hold',
+    'completed',
+    'cancelled',
+  ];
+
+  static List<String> _siteNext(String wooStatus) => wooStatus == 'refunded'
+      ? const []
+      : siteTargets.where((s) => s != wooStatus).toList();
+
+  @override
+  Future<Order> changeSiteOrderStatus(
+    String appId,
+    int orderId,
+    String status,
+  ) async {
+    await _call('changeSiteOrderStatus:$status');
+    _app(appId, (f) => f.siteOrders);
+    final list = _siteOrders[appId] ?? <Order>[];
+    final i = list.indexWhere((o) => o.id == orderId);
+    if (i < 0) {
+      throw const ApiException(code: ApiException.notFound, statusCode: 404);
+    }
+    final o = list[i];
+    if (!o.nextStatuses.contains(status)) {
+      throw const ApiException(
+        code: 'invalid_status',
+        message: "This order can't move to that status.",
+        statusCode: 409,
+      );
+    }
+    // As the server: WooCommerce's status in `website`, its tab in `status`.
+    final updated = o.copyWith(
+      status: switch (status) {
+        'completed' => 'completed',
+        'cancelled' => 'cancelled',
+        _ => 'processing',
+      },
+      statusLabel: switch (status) {
+        'on-hold' => 'On hold',
+        'completed' => 'Completed',
+        'cancelled' => 'Cancelled',
+        _ => 'Processing',
+      },
+      nextStatuses: _siteNext(status),
+      website: o.website?.withStatus(status),
+    );
+    list[i] = updated;
+    return updated;
+  }
+
   /// 272 Adds a WordPress shop whose website's WooCommerce orders Yallapp
   /// lists, with two of them ([ownOrders]: the app's own orders too).
-  void addSiteShop({bool ownOrders = false}) {
+  /// 272.8 [statusChanges] false: its plugin is older and changes nothing.
+  void addSiteShop({bool ownOrders = false, bool statusChanges = true}) {
     apps = [
       ...apps.where((a) => a.id != siteShopId),
       AppSummary(
@@ -1838,7 +1892,7 @@ class FakeOwnerApi with _FakeStudio implements OwnerApi {
       },
       'created_at': now.subtract(ago).toIso8601String(),
       'paid_at': null,
-      'next_statuses': <String>[],
+      'next_statuses': statusChanges ? _siteNext(wooStatus) : <String>[],
       'website': {
         'status': wooStatus,
         'payment_method': 'Cash on delivery',
