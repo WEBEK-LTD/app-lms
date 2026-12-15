@@ -132,6 +132,16 @@ export function recordOrderStatus(store: DataStore, input: { clientId: string; a
   );
 }
 
+/** 272.8 A website order (WooCommerce) moved from Yallapp Business: its number on the site, and the status. */
+export function recordSiteOrderStatus(store: DataStore, input: { clientId: string; appId: string; actor: TeamActor; orderId: number; number: string; to: string }, now: Date): Promise<void> {
+  const words: Record<string, string> = { processing: "Processing", "on-hold": "On hold", completed: "Completed", cancelled: "Cancelled" };
+  return recordTeamActivity(
+    store,
+    { clientId: input.clientId, appId: input.appId, actor: input.actor, action: "order.status", target: { type: "site_order", id: input.orderId }, summary: `Website order #${input.number.slice(0, 40)}: ${words[input.to] ?? input.to}` },
+    now,
+  );
+}
+
 /** A refund of an order or a donation, with its amount as written ("₺120.00"). */
 export function recordRefund(store: DataStore, input: { clientId: string; appId: string; actor: TeamActor; kind: "order" | "donation"; id: number; amount: string }, now: Date): Promise<void> {
   const what = input.kind === "order" ? `order ${orderNumber({ id: input.id })}` : `donation ${input.id}`;

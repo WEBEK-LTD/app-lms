@@ -8286,6 +8286,9 @@ export interface PlatformSettingValues {
   seoGsc: import("../seo-bot/types").SeoGscSetting;
 }
 
+// 272 The website's WooCommerce orders
+export * from "./site-order-types";
+
 /**
  * 274 The daily job's progress on a day (UTC): the steps done, where a long
  * step got to, and until when a call is working on it (another call waits).

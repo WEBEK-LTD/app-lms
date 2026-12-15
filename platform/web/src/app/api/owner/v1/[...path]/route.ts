@@ -1,7 +1,7 @@
 import { chatPushes } from "@/lib/chat/push-env";
 import { getStore } from "@/lib/data";
 import { sendAppMail, sendTemplate } from "@/lib/email/send";
-import { appUrl, encryptionKey, paymentApiUrls, signingSecret } from "@/lib/env";
+import { appUrl, encryptionKey, licenseRefreshTestUrl, paymentApiUrls, signingSecret } from "@/lib/env";
 import { errorResponse, ipFromHeaders, json, noContent } from "@/lib/http";
 import { refreshSitesSoon } from "@/lib/license/refresh-soon";
 import { getMediaStorage } from "@/lib/media/storage";
@@ -45,6 +45,7 @@ async function handle(request: Request, { params }: RouteContext<"/api/owner/v1/
       staffMail: (to, values) => sendTemplate("account_manager_call", to, values),
       chatPushes,
       refreshSites: refreshSitesSoon,
+      site: { testSiteUrl: licenseRefreshTestUrl() },
     },
     {
       method: request.method,

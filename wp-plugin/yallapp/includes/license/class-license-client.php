@@ -308,6 +308,33 @@ class License_Client {
 	}
 
 	/**
+	 * 272 Sends a batch of the site's WooCommerce orders (docs/api/platform.yaml, sendSiteOrders),
+	 * from WP-Cron (Commerce\Site_Orders). Signed in as the other site calls are: the license key
+	 * and the site.
+	 *
+	 * @param array $orders Site_Orders::record() each, at most 50.
+	 * @return int HTTP status, 0 when Yallapp couldn't be reached or there is no license key.
+	 */
+	public function send_site_orders( array $orders ) {
+		$key = (string) $this->settings->get( 'license_key' );
+		if ( '' === $key ) {
+			return 0;
+		}
+		$response = wp_remote_post(
+			self::base_url() . '/store/site-orders',
+			array(
+				'timeout' => 15,
+				'headers' => array(
+					'Accept'       => 'application/json',
+					'Content-Type' => 'application/json',
+				),
+				'body'    => wp_json_encode( array_merge( $this->site_info( $key ), array( 'orders' => array_values( $orders ) ) ) ),
+			)
+		);
+		return is_wp_error( $response ) ? 0 : (int) wp_remote_retrieve_response_code( $response );
+	}
+
+	/**
 	 * 77 Tells Yallapp a person's account is gone, so their chat goes too (docs/api/platform.yaml,
 	 * forgetChatMember). 206.1 A deletion never waits on Yallapp: the call is queued in WP-Cron
 	 * (`FORGET_HOOK`) and made from there, so deleting an account takes no time even when Yallapp

@@ -34,22 +34,42 @@ export interface WooSiteDeps {
 /** What the site answered: its JSON with a 2xx, or why not (`unreachable` when it couldn't be asked or didn't answer). */
 export type WooAnswer = { ok: true; body: Record<string, unknown> } | { ok: false; status: number | null; code: string; message: string; details?: unknown };
 
-/** Lowercase hex HMAC-SHA256 of `yallapp-store-order:<timestamp>:<raw body>`, keyed with the license key in capitals. */
-export function paidOrderSignature(licenseKey: string, timestamp: number, body: string): string {
-  return createHmac("sha256", normalizeLicenseKey(licenseKey)).update(`yallapp-store-order:${timestamp}:${body}`).digest("hex");
+/** What a paid order's request signs before the timestamp. */
+export const PAID_ORDER_PREFIX = "yallapp-store-order:";
+
+/**
+ * Lowercase hex HMAC-SHA256 of `yallapp-store-order:<timestamp>:<raw body>`,
+ * keyed with the license key in capitals. 272 Another request to the site
+ * signed the same way (the website order's status) signs its own `prefix`,
+ * so one request's signature is never another's.
+ */
+export function paidOrderSignature(licenseKey: string, timestamp: number, body: string, prefix = PAID_ORDER_PREFIX): string {
+  return createHmac("sha256", normalizeLicenseKey(licenseKey)).update(`${prefix}${timestamp}:${body}`).digest("hex");
 }
 
 const record = (value: unknown): Record<string, unknown> => (value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : {});
 
 /** Sends one signed request to the app's site; never throws. */
 export async function callPaidOrders(deps: WooSiteDeps, app: App, payload: Record<string, unknown>): Promise<WooAnswer> {
+  return callSignedSite(deps, app, PAID_ORDERS_PATH, PAID_ORDER_PREFIX, payload);
+}
+
+/**
+ * One request to the plugin signed as `POST /store/paid-orders` is (the
+ * license key, the headers `Yallapp-Timestamp` and `Yallapp-Signature`),
+ * over `<prefix><timestamp>:<raw body>`; only to the https address of the
+ * site the license is active on. Never throws: a site without the route (an
+ * older plugin: WordPress's `rest_no_route`, or a bare 404) is
+ * `plugin_outdated`.
+ */
+export async function callSignedSite(deps: WooSiteDeps, app: App, path: string, prefix: string, payload: Record<string, unknown>): Promise<WooAnswer> {
   const unreachable = (message: string): WooAnswer => ({ ok: false, status: null, code: "unreachable", message });
   const license = await deps.store.getLicenseForApp(app.clientId, app.id);
   const activation = license ? await deps.store.getActivation(license.id) : null;
   const testSite = deps.site?.testSiteUrl;
   const base = testSite ? testSite.replace(/\/+$/, "") : activation ? httpsSiteAddress(activation.siteUrlRaw) : null;
   if (!license || !activation || !base) return unreachable("The app's WordPress site isn't connected with its license.");
-  const url = pluginRouteUrl(base, PAID_ORDERS_PATH, app);
+  const url = pluginRouteUrl(base, path, app);
   if (!testSite) {
     const addresses = await (deps.site?.resolve ?? resolveHost)(new URL(url).hostname).catch(() => [] as string[]);
     if (addresses.length === 0 || addresses.some(isPrivateAddress)) return unreachable("The site's address can't be reached.");
@@ -67,7 +87,7 @@ export async function callPaidOrders(deps: WooSiteDeps, app: App, payload: Recor
         accept: "application/json",
         "content-type": "application/json",
         "yallapp-timestamp": String(timestamp),
-        "yallapp-signature": paidOrderSignature(revealLicenseKey(license, deps.key), timestamp, body),
+        "yallapp-signature": paidOrderSignature(revealLicenseKey(license, deps.key), timestamp, body, prefix),
       },
       body,
     });
@@ -76,7 +96,8 @@ export async function callPaidOrders(deps: WooSiteDeps, app: App, payload: Recor
   }
   const data = record(await response.json().catch(() => null));
   if (response.status >= 200 && response.status < 300) return { ok: true, body: data };
-  const code = typeof data.code === "string" && /^[a-z0-9_]{1,64}$/.test(data.code) ? data.code : response.status === 404 ? "plugin_outdated" : `http_${response.status}`;
+  const code =
+    typeof data.code === "string" && /^[a-z0-9_]{1,64}$/.test(data.code) && data.code !== "rest_no_route" ? data.code : response.status === 404 ? "plugin_outdated" : `http_${response.status}`;
   const message = typeof data.message === "string" && data.message.trim() ? data.message.trim().slice(0, 300) : `The site answered HTTP ${response.status}.`;
   return { ok: false, status: response.status, code, message, details: data.details };
 }

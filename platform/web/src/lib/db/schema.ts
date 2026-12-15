@@ -1,5 +1,6 @@
 import type { DownloadPageSettings, LiabilityAcceptance, ProductDimensions, ProductMakeDays, StoreRequestAnswer, StoreRequestCustomer, StoreRequestStatus, ProductSpec, TradeInGrade, TradeInStatus, ProductTranslations } from "../data/types";
 import type { OrderMoney } from "../market/money";
+import type { SiteOrder, SiteOrderGroup } from "../data/site-order-types";
 import type {
   AppAuthKey,
   // 136 Yallapp sets up notifications
@@ -1393,6 +1394,36 @@ export const storePlatformOrders = mysqlTable(
     updatedAt: time("updated_at").notNull(),
   },
   (t) => [uniqueIndex("store_platform_orders_order_unique").on(t.orderId), index("store_platform_orders_app_idx").on(t.appId, t.createdAt), index("store_platform_orders_status_idx").on(t.status, t.updatedAt)],
+);
+
+// 272 The website's WooCommerce orders, as the plugin sends them (read-only): one row per app and WooCommerce order.
+export const siteOrders = mysqlTable(
+  "site_orders",
+  {
+    id: autoId("id").primaryKey(),
+    appId: id("app_id")
+      .notNull()
+      .references(() => apps.id, { onDelete: "cascade" }),
+    wooId: bigint("woo_id", { mode: "number", unsigned: true }).notNull(),
+    number: varchar("number", { length: 40 }).notNull(),
+    status: varchar("status", { length: 40 }).notNull(),
+    statusLabel: varchar("status_label", { length: 80 }),
+    listGroup: varchar("list_group", { length: 12 }).$type<SiteOrderGroup>(),
+    currency: varchar("currency", { length: 3 }).notNull(),
+    totalMinor: bigint("total_minor", { mode: "number" }).notNull(),
+    // The subtotal, shipping, discount, tax and refunded amounts, the lines, the customer and the shipping address (JSON).
+    details: jsonText<Pick<SiteOrder, "subtotalMinor" | "shippingMinor" | "discountMinor" | "taxMinor" | "refundedMinor" | "lines" | "customer" | "shipping">>("details").notNull(),
+    paymentMethod: varchar("payment_method", { length: 120 }),
+    viaApp: boolean("via_app").notNull().default(false),
+    editUrl: varchar("edit_url", { length: 500 }),
+    placedAt: time("placed_at").notNull(),
+    paidAt: time("paid_at"),
+    siteUpdatedAt: time("site_updated_at").notNull(),
+    createdAt: time("created_at").notNull(),
+    updatedAt: time("updated_at").notNull(),
+    notifiedAt: time("notified_at"),
+  },
+  (t) => [uniqueIndex("site_orders_woo_unique").on(t.appId, t.wooId), index("site_orders_list_idx").on(t.appId, t.listGroup, t.placedAt)],
 );
 
 export const quizAttempts = mysqlTable(

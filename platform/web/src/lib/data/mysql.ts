@@ -141,6 +141,7 @@ import type { CourierAccount, CourierChallenge, CourierDevice, CourierDevicePatc
 // 114 Email campaigns
 import type { BotPhrase, BotUnmatched, BotUnmatchedStatus } from "../bot/types";
 import type { SeoChange, SeoField, SeoOverride, SeoRun, SeoRunListItem } from "../seo-bot/types";
+import type { SiteOrder, SiteOrderGroup, SiteOrderInput } from "./site-order-types";
 import type { Lang } from "../../i18n/config";
 import type { DemoVisit, LiveActivityEntry } from "../live-activity/types";
 import type { SiteReview } from "../reviews/types";
@@ -13008,6 +13009,57 @@ export class MysqlStore implements DataStore {
     const [result] = await this.run((db) => db.delete(t).where(and(lt(t.startedAt, before), ids.length ? not(inArray(t.id, ids)) : undefined)));
     return result.affectedRows;
   }
+  // 272 The website's WooCommerce orders
+
+  async saveSiteOrder(input: SiteOrderInput, now: Date): Promise<{ order: SiteOrder; created: boolean; changed: boolean }> {
+    const t = schema.siteOrders;
+    const find = async () => (await this.run((db) => db.select().from(t).where(and(eq(t.appId, input.appId), eq(t.wooId, input.wooId))).limit(1)))[0];
+    let found = await find();
+    if (!found) {
+      try {
+        const [result] = await this.run((db) => db.insert(t).values(siteOrderRow(input, now)));
+        return { order: { ...input, id: Number(result.insertId), createdAt: now, updatedAt: now, notifiedAt: null }, created: true, changed: true };
+      } catch (error) {
+        // Two deliveries of a new order at once: the other one added it.
+        if (errorCode(error) !== "ER_DUP_ENTRY") throw error;
+        found = await find();
+        if (!found) throw error;
+      }
+    }
+    if (found.siteUpdatedAt.getTime() > input.siteUpdatedAt.getTime()) return { order: siteOrderOf(found), created: false, changed: false };
+    const { createdAt: _created, notifiedAt: _notified, ...set } = siteOrderRow(input, now);
+    void _created;
+    void _notified;
+    const rowId = found.id;
+    // Unless a newer change was saved meanwhile.
+    const [result] = await this.run((db) => db.update(t).set(set).where(and(eq(t.id, rowId), lte(t.siteUpdatedAt, input.siteUpdatedAt))));
+    const saved = await find();
+    return { order: siteOrderOf(saved ?? found), created: false, changed: result.affectedRows > 0 };
+  }
+
+  async getSiteOrder(appId: string, id: number): Promise<SiteOrder | null> {
+    const t = schema.siteOrders;
+    const [row] = await this.run((db) => db.select().from(t).where(and(eq(t.appId, appId), eq(t.id, id))).limit(1));
+    return row ? siteOrderOf(row) : null;
+  }
+
+  async listSiteOrders(filter: { appId: string; groups: SiteOrderGroup[]; offset: number; limit: number }): Promise<{ items: SiteOrder[]; total: number }> {
+    if (filter.groups.length === 0) return { items: [], total: 0 };
+    const t = schema.siteOrders;
+    const where = and(eq(t.appId, filter.appId), inArray(t.listGroup, filter.groups));
+    const [items, total] = await Promise.all([
+      this.run((db) => db.select().from(t).where(where).orderBy(desc(t.placedAt), desc(t.id)).limit(filter.limit).offset(filter.offset)),
+      this.run((db) => db.select({ n: count() }).from(t).where(where)),
+    ]);
+    return { items: items.map(siteOrderOf), total: Number(total[0]?.n ?? 0) };
+  }
+
+  async markSiteOrderNotified(appId: string, id: number, now: Date): Promise<boolean> {
+    const t = schema.siteOrders;
+    const [result] = await this.run((db) => db.update(t).set({ notifiedAt: now }).where(and(eq(t.appId, appId), eq(t.id, id), isNull(t.notifiedAt))));
+    return result.affectedRows === 1;
+  }
+
 }
 
 /** 125 The time a call holds while it isn't cancelled (unique in the table); null frees it. */
@@ -13235,4 +13287,16 @@ function yallaCodeOf(row: typeof schema.yallaCodes.$inferSelect): YallaCode {
 
 function appAddonOf(row: typeof schema.appAddons.$inferSelect): AppAddon {
   return { ...row, amount: row.amount === null ? null : Number(row.amount) };
+}
+
+/** 272 A website order as its row. */
+function siteOrderRow(input: SiteOrderInput, now: Date): typeof schema.siteOrders.$inferInsert {
+  const { group, subtotalMinor, shippingMinor, discountMinor, taxMinor, refundedMinor, lines, customer, shipping, ...rest } = input;
+  return { ...rest, listGroup: group, details: { subtotalMinor, shippingMinor, discountMinor, taxMinor, refundedMinor, lines, customer, shipping }, createdAt: now, updatedAt: now, notifiedAt: null };
+}
+
+/** 272 A website order's row as the order. */
+function siteOrderOf(row: typeof schema.siteOrders.$inferSelect): SiteOrder {
+  const { listGroup, details, ...rest } = row;
+  return { ...rest, group: listGroup ?? null, ...details };
 }
