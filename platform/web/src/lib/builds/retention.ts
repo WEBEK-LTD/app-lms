@@ -118,10 +118,17 @@ export interface RetentionReport {
   appsFailed: number;
   /** False when the files host isn't set up here: nothing was looked at. */
   ran: boolean;
+  /** 274 Set when the time given ran out: the last app looked at (the next call starts after it). */
+  next?: string;
 }
 
 /** The daily job: removes the folders `buildsToClear` finds, app by app, at most `limit` per run. */
-export async function runBuildRetention(deps: RetentionDeps, limit = RETENTION_REMOVALS_PER_RUN): Promise<RetentionReport> {
+export async function runBuildRetention(
+  deps: RetentionDeps,
+  limit = RETENTION_REMOVALS_PER_RUN,
+  /** 274 The daily job in steps: the apps in the order of their ids, after `after`, until `deadline` (clock time; at least one app a call). */
+  options: { after?: string | null; deadline?: number; clock?: () => number } = {},
+): Promise<RetentionReport> {
   const report: RetentionReport = { removed: 0, failed: 0, appsFailed: 0, ran: false };
   const remove = deps.removeBuildFolder;
   if (!remove) {
@@ -130,8 +137,19 @@ export async function runBuildRetention(deps: RetentionDeps, limit = RETENTION_R
   }
   report.ran = true;
   const { store, now } = deps;
-  for (const app of await store.listApps()) {
+  const clock = options.clock ?? Date.now;
+  const apps = (await store.listApps())
+    .filter((app) => !options.after || app.id > options.after)
+    .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  let previous: string | null = null;
+  for (const app of apps) {
     if (report.removed + report.failed >= limit) break;
+    // 274 Time's up: the next call carries on after the last app done.
+    if (previous && options.deadline !== undefined && clock() >= options.deadline) {
+      report.next = previous;
+      break;
+    }
+    previous = app.id;
     try {
       const builds = await store.listBuildsByApp(app.id, 5000, "all");
       if (!builds.some((b) => b.artifacts.length > 0)) continue;

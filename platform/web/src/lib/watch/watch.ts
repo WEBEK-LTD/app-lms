@@ -178,16 +178,25 @@ async function watchJobs(deps: WatchDeps): Promise<WatchReport> {
   return { alerts, closed: await closeAlerts(deps.store, fine, deps.now) };
 }
 
-/** An app whose share of crashed sessions today jumped: one alert per app and day. */
+/**
+ * An app whose share of crashed sessions today jumped: one alert per app and day.
+ * 274 Today's totals of every app in one read (not a read per app every five
+ * minutes), and the week's only when an app crashed enough today.
+ */
 async function watchCrashes(deps: WatchDeps): Promise<WatchReport> {
   const { store, now } = deps;
   const today = dayOf(now);
   const weekAgo = dayOf(new Date(now.getTime() - 7 * 86_400_000));
   let alerts = 0;
-  for (const app of await store.listApps()) {
-    const day = await store.crashSessionTotals(app.id, today);
-    if (day.crashed < CRASH_SPIKE_MIN || day.sessions === 0) continue;
-    const week = await store.crashSessionTotals(app.id, weekAgo);
+  const todays = await store.crashSessionTotalsByApp(today);
+  const crashing = [...todays].filter(([, day]) => day.crashed >= CRASH_SPIKE_MIN && day.sessions > 0);
+  if (crashing.length === 0) return { alerts, closed: 0 };
+  const weeks = await store.crashSessionTotalsByApp(weekAgo);
+  const apps = new Map((await store.listApps()).map((app) => [app.id, app]));
+  for (const [appId, day] of crashing) {
+    const app = apps.get(appId);
+    if (!app) continue;
+    const week = weeks.get(appId) ?? day;
     const before = { sessions: week.sessions - day.sessions, crashed: week.crashed - day.crashed };
     const rate = day.crashed / day.sessions;
     const usual = before.sessions > 0 ? before.crashed / before.sessions : 0;

@@ -236,10 +236,15 @@ export async function runAppReleaseBuilds(deps: AppReleaseDeps): Promise<AppRele
   const report: AppReleaseReport = { queued: 0, waiting: 0, refused: 0 };
   let room = (deps.perHour ?? APP_RELEASE_BUILDS_PER_HOUR) - (await queuedLastHour(store, now));
   const plans = await effectivePlans(store);
-  for (const app of await store.listApps()) {
-    if (app.deletedAt || app.demo) continue;
-    const client = await store.getClientById(app.clientId);
-    const license = client ? await store.getLicenseForApp(client.id, app.id) : null;
+  // 274 Every app's account and license in two reads, not two reads per app every five minutes.
+  const apps = (await store.listApps()).filter((app) => !app.deletedAt && !app.demo);
+  const [clients, licenses] = await Promise.all([store.listClientsByIds(apps.map((app) => app.clientId)), apps.length ? store.listLicenses() : Promise.resolve([])]);
+  const clientOf = new Map(clients.map((client) => [client.id, client]));
+  const licenseOf = new Map<string, License>();
+  for (const license of licenses) if (license.appId && !licenseOf.has(`${license.clientId}:${license.appId}`)) licenseOf.set(`${license.clientId}:${license.appId}`, license);
+  for (const app of apps) {
+    const client = clientOf.get(app.clientId) ?? null;
+    const license = client ? (licenseOf.get(`${client.id}:${app.id}`) ?? null) : null;
     if (!client || !license || !appIsActive(license, client, now) || !plans[currentPlanId(license, now)]) continue;
     // One build at a time for the app, whichever of its apps.
     if (isInProgress((await store.listBuildsByApp(app.id, 1, "all"))[0] ?? null, now)) {

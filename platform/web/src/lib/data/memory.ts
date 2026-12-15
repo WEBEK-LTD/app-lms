@@ -452,6 +452,13 @@ export class MemoryStore implements DataStore {
     return client ? clone(client) : null;
   }
 
+  async listClientsByIds(ids: string[]): Promise<Client[]> {
+    return [...new Set(ids)].flatMap((id) => {
+      const client = this.clients.get(id);
+      return client ? [clone(client)] : [];
+    });
+  }
+
   async getClientByUserId(userId: string): Promise<Client | null> {
     for (const client of this.clients.values()) {
       if (client.userId === userId) return clone(client);
@@ -6602,6 +6609,19 @@ export class MemoryStore implements DataStore {
   async setCrashIssueStatus(id: string, status: CrashIssueStatus, now: Date): Promise<void> {
     const issue = this.crashIssues.get(id);
     if (issue) this.crashIssues.set(id, { ...issue, status, resolvedAt: status === "resolved" ? now : null });
+  }
+
+  async crashSessionTotalsByApp(sinceDay: string): Promise<Map<string, { sessions: number; crashed: number }>> {
+    const totals = new Map<string, { sessions: number; crashed: number }>();
+    for (const [key, day] of this.crashRuns) {
+      const [app = "", date = ""] = key.split(":");
+      if (date < sinceDay) continue;
+      const total = totals.get(app) ?? { sessions: 0, crashed: 0 };
+      total.sessions += day.sessions;
+      total.crashed += day.crashed;
+      totals.set(app, total);
+    }
+    return totals;
   }
 
   async crashSessionTotals(appId: string, sinceDay: string): Promise<{ sessions: number; crashed: number }> {
