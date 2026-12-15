@@ -231,6 +231,16 @@ export const AUDIT_ACTIONS = {
   "seo.competitors": "SEO competitors changed",
   "seo.gsc_connect": "Search Console connected",
   "seo.gsc_disconnect": "Search Console disconnected",
+  // 277 Admin › SEO › Pages and Redirects
+  "seo.page_edit": "SEO page text set by the team",
+  "seo.page_lock": "SEO page locked or unlocked",
+  "seo.page_index": "SEO page hidden from or shown to search engines",
+  "seo.page_sitemap": "SEO page taken out of or put back in the sitemap",
+  "seo.page_release": "SEO page given back to the bot",
+  "seo.speed_check": "SEO speed check started",
+  "seo.redirect_add": "Redirect added",
+  "seo.redirect_edit": "Redirect changed",
+  "seo.redirect_delete": "Redirect removed",
 } as const;
 
 export type AuditAction = keyof typeof AUDIT_ACTIONS;
@@ -285,6 +295,7 @@ export const AUDIT_TARGETS = {
   // 269
   seo_page: "Website page (SEO)",
   seo: "SEO bot",
+  seo_redirect: "Website redirect",
 } as const;
 
 export type AuditTargetType = keyof typeof AUDIT_TARGETS;

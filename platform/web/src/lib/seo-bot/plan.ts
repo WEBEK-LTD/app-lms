@@ -23,7 +23,7 @@ import {
   TITLE_MIN,
   uniqueTitle,
 } from "./text";
-import type { SeoChangeReason, SeoField, SeoGscRow, SeoKeywordData, SeoOverride, SeoPageFacts } from "./types";
+import type { SeoChangeReason, SeoField, SeoGscRow, SeoKeywordData, SeoOverride, SeoPageFacts, SeoTextField } from "./types";
 
 /**
  * 269 What the SEO bot changes, worked out from the pages' facts (with the
@@ -38,7 +38,7 @@ import type { SeoChangeReason, SeoField, SeoGscRow, SeoKeywordData, SeoOverride,
 export interface PlannedChange {
   path: string;
   lang: SeoPageFacts["lang"];
-  field: SeoField;
+  field: SeoTextField;
   value: string;
   before: string;
   reason: SeoChangeReason;
@@ -69,12 +69,13 @@ const ORDER: Record<SeoChangeReason, number> = {
   desc_short: 7,
   keyword_gsc: 8,
   keyword_gap: 9,
+  manual: 10,
 };
 
 export const blockKey = (lang: string, path: string, field: SeoField) => `${lang}:${path}:${field}`;
 
 /** A text the bot may write: not empty, within the maximum, no registration details. */
-function writable(field: SeoField, value: string | null | undefined): value is string {
+function writable(field: SeoTextField, value: string | null | undefined): value is string {
   if (!value || !squash(value)) return false;
   if (textLength(value) > (field === "title" ? TITLE_MAX : DESC_MAX)) return false;
   return !mentionsRegistration(value);
@@ -91,11 +92,13 @@ export function planChanges(input: PlanInput): PlannedChange[] {
   const changes: PlannedChange[] = [];
   // The texts as the bot leaves them, page by page.
   const work = new Map(input.facts.map((f) => [`${f.lang}:${f.path}`, { ...f }]));
-  const may = (page: SeoPageFacts, field: SeoField) => {
+  const may = (page: SeoPageFacts, field: SeoTextField) => {
     if (input.blocked.has(blockKey(page.lang, page.path, field))) return false;
-    return input.overrides.get(`${page.lang}:${page.path}`)?.source !== "team";
+    const override = input.overrides.get(`${page.lang}:${page.path}`);
+    // 277 A locked page is never changed, nor one whose texts are the team's.
+    return override?.source !== "team" && !override?.locked;
   };
-  const set = (page: SeoPageFacts, field: SeoField, value: string | null, reason: SeoChangeReason, keyword: string | null = null): boolean => {
+  const set = (page: SeoPageFacts, field: SeoTextField, value: string | null, reason: SeoChangeReason, keyword: string | null = null): boolean => {
     if (!writable(field, value) || !may(page, field)) return false;
     const current = work.get(`${page.lang}:${page.path}`)!;
     const before = field === "title" ? current.title : current.description;

@@ -10,8 +10,10 @@ import { decryptSetting } from "@/lib/settings/platform";
 import { changeSummary, pathsToRebuild, stepSeoBot, undoSeoChange } from "@/lib/seo-bot/bot";
 import { cleanCompetitorUrl, defaultCompetitors } from "@/lib/seo-bot/fetcher";
 import { revokeToken } from "@/lib/seo-bot/gsc";
+import { clearSeoOverrideCache } from "@/lib/seo-bot/overrides";
 import { seoBotDeps } from "@/lib/seo-bot/run";
-import { gscSetting, MAX_COMPETITORS, MAX_PAGE_BUDGET, saveGscSetting, saveSeoBotSetting, seoBotSetting } from "@/lib/seo-bot/settings";
+import { gscSetting, MAX_COMPETITORS, MAX_LINK_PAGES, MAX_PAGE_BUDGET, saveGscSetting, saveSeoBotSetting, seoBotSetting } from "@/lib/seo-bot/settings";
+import { MAX_SPEED_PAGES } from "@/lib/seo-bot/speed";
 
 /** 269 Admin › SEO: Run now, pause, undo, the competitors, the settings and Search Console. Every change is in the audit log. */
 
@@ -24,8 +26,11 @@ function refresh() {
 /** Back to the page the form was on, with a note for it. */
 function back(formData: FormData, note: string): never {
   const from = field(formData, "from");
-  const page = /^\/admin\/seo(\/[a-z-]+)?$/.test(from) ? from : "/admin/seo";
-  redirect(`${page}?note=${encodeURIComponent(note)}`);
+  // 277 Nested pages and their filters too (a page's editor: /admin/seo/pages/edit?path=…).
+  const page = /^\/admin\/seo(\/[a-z-]+)*(\?[^#\s]*)?$/.test(from) ? from : "/admin/seo";
+  const url = new URL(page, "http://admin.local");
+  url.searchParams.set("note", note);
+  redirect(`${url.pathname}${url.search}`);
 }
 
 /** Run now: the bot's work for up to 20 seconds; a run that needs longer goes on within the hour, or with Run now again. */
@@ -80,6 +85,8 @@ export async function undoSeoChangeAction(formData: FormData): Promise<void> {
     after: { [change.field]: change.beforeValue ?? "(the page's own text)" },
   });
   for (const path of pathsToRebuild([change])) revalidatePath(path);
+  clearSeoOverrideCache();
+  if (change.field === "noindex" || change.field === "sitemap") revalidatePath("/sitemap.xml");
   refresh();
   back(formData, "undone");
 }
@@ -135,26 +142,50 @@ export async function resetCompetitorsAction(formData: FormData): Promise<void> 
   back(formData, "competitor_reset");
 }
 
-/** How many changes a run may make, how many competitor pages it reads, and Google's suggestions on or off. */
+/**
+ * How many changes a run may make, how many competitor pages it reads, and
+ * Google's suggestions on or off; 277 how many of our pages the link check
+ * reads and how many pages' speed a run checks, and the weekly email.
+ */
 export async function saveSeoSettingsAction(formData: FormData): Promise<void> {
   const admin = await requireAdmin("seo.manage");
   const store = await getStore();
   const setting = await seoBotSetting(store);
-  const maxChanges = Math.round(Number(field(formData, "maxChanges")));
-  const pageBudget = Math.round(Number(field(formData, "pageBudget")));
-  if (!Number.isFinite(maxChanges) || maxChanges < 0 || maxChanges > 100 || !Number.isFinite(pageBudget) || pageBudget < 0 || pageBudget > MAX_PAGE_BUDGET) back(formData, "settings_invalid");
-  const next = { ...setting, maxChanges, pageBudget, suggestions: field(formData, "suggestions") === "1" };
+  const whole = (name: string, fallback: number) => (formData.has(name) ? Math.round(Number(field(formData, name))) : fallback);
+  const maxChanges = whole("maxChanges", setting.maxChanges);
+  const pageBudget = whole("pageBudget", setting.pageBudget);
+  const linkPages = whole("linkPages", setting.linkPages);
+  const speedPages = whole("speedPages", setting.speedPages);
+  const within = (n: number, max: number) => Number.isFinite(n) && n >= 0 && n <= max;
+  if (!within(maxChanges, 100) || !within(pageBudget, MAX_PAGE_BUDGET) || !within(linkPages, MAX_LINK_PAGES) || !within(speedPages, MAX_SPEED_PAGES)) back(formData, "settings_invalid");
+  const next = { ...setting, maxChanges, pageBudget, linkPages, speedPages, suggestions: field(formData, "suggestions") === "1", weeklyEmail: formData.has("weeklyEmailShown") ? field(formData, "weeklyEmail") === "1" : setting.weeklyEmail };
   await saveSeoBotSetting(store, next, admin.email, new Date());
+  const keys = ["maxChanges", "pageBudget", "linkPages", "speedPages", "suggestions", "weeklyEmail"] as const;
   await recordAudit({
     actor: admin,
     action: "seo.settings",
     target: { type: "seo", id: "settings" },
     summary: "SEO bot settings changed",
-    before: { maxChanges: setting.maxChanges, pageBudget: setting.pageBudget, suggestions: setting.suggestions },
-    after: { maxChanges, pageBudget, suggestions: next.suggestions },
+    before: Object.fromEntries(keys.map((k) => [k, setting[k]])),
+    after: Object.fromEntries(keys.map((k) => [k, next[k]])),
   });
   refresh();
   back(formData, "settings_saved");
+}
+
+/** 277 The weekly SEO report by email, for the signed-in team member: on or off. */
+export async function weeklyReportEmailAction(formData: FormData): Promise<void> {
+  const admin = await requireAdmin("seo.manage");
+  const store = await getStore();
+  const setting = await seoBotSetting(store);
+  const email = admin.email.toLowerCase();
+  const on = field(formData, "on") === "1";
+  const optOut = setting.reportOptOut.filter((e) => e.toLowerCase() !== email);
+  if (!on) optOut.push(email);
+  await saveSeoBotSetting(store, { ...setting, reportOptOut: optOut }, admin.email, new Date());
+  await recordAudit({ actor: admin, action: "seo.settings", target: { type: "seo", id: "settings" }, summary: on ? "Weekly SEO report email switched on for themselves" : "Weekly SEO report email switched off for themselves" });
+  refresh();
+  back(formData, on ? "report_on" : "report_off");
 }
 
 /** Disconnects Search Console: Google's access is revoked and the token removed. */

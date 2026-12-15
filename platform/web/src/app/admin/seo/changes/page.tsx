@@ -6,6 +6,7 @@ import { Badge, btn, formatDateTime } from "@/components/ui";
 import { can } from "@/lib/admin/permissions";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
+import { FIELD_LABEL } from "@/lib/seo-bot/fields";
 import { seoBotSetting } from "@/lib/seo-bot/settings";
 import type { SeoChange } from "@/lib/seo-bot/types";
 import { cell, PageLink, PauseButton, Said, Table } from "../shared";
@@ -26,9 +27,10 @@ const REASON_LABEL: Record<SeoChange["reason"], string> = {
   desc_duplicate: "Same description as another page",
   keyword_gsc: "Searched words (Search Console)",
   keyword_gap: "Competitors' words (the gap)",
+  manual: "Set by the team",
 };
 
-/** 269 Admin › SEO › Changes: every change the bot made, newest first, with what it replaced and an undo; and the switch that pauses the bot. */
+/** 269 Admin › SEO › Changes: every change the bot (277: and the team) made, newest first, with what it replaced and an undo; and the switch that pauses the bot. */
 export default async function SeoChangesPage({ searchParams }: PageProps<"/admin/seo/changes">) {
   const { adminRole } = await requireAdmin();
   const edit = can(adminRole, "seo.manage");
@@ -60,7 +62,7 @@ export default async function SeoChangesPage({ searchParams }: PageProps<"/admin
               <PageLink path={change.path} lang={change.lang} />
             </td>
             <td className={cell}>
-              <span className="mb-1 block text-xs font-bold text-muted uppercase">{change.field === "title" ? "Title" : "Description"}</span>
+              <span className="mb-1 block text-xs font-bold text-muted uppercase">{FIELD_LABEL[change.field]}</span>
               <span className="block text-[13px] text-muted line-through">
                 <Said text={change.beforeText} lang={change.lang} />
               </span>

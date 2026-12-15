@@ -7,8 +7,15 @@ import type { Lang } from "@/i18n/config";
  * legal pages); never the dashboard, sign-in, payment or noindex pages.
  */
 
-/** The text fields an override can set. */
-export type SeoField = "title" | "description";
+/**
+ * The fields an override can set, each logged in Changes with an undo: the
+ * texts, and 277 the share image, hidden from search (`noindex`) and left
+ * out of the sitemap (`sitemap`).
+ */
+export type SeoField = "title" | "description" | "image" | "noindex" | "sitemap";
+
+/** The fields the bot writes (the others are the team's). */
+export type SeoTextField = "title" | "description";
 
 /**
  * A page's own title and description in one language, set by the SEO bot (or
@@ -28,6 +35,14 @@ export interface SeoOverride {
   updatedAt: Date;
   /** "SEO bot", or the team member's email. */
   updatedBy: string;
+  /** 277 The share card's image (an https address, or a path of the site); null: the page's own. */
+  ogImage: string | null;
+  /** 277 Locked: the bot never changes this page. */
+  locked: boolean;
+  /** 277 Hidden from search engines (`noindex`); a hidden page is out of the sitemap too. */
+  noindex: boolean;
+  /** 277 Left out of the sitemap. */
+  noSitemap: boolean;
 }
 
 /** Why the bot changed a text. */
@@ -41,7 +56,9 @@ export type SeoChangeReason =
   | "desc_missing"
   | "desc_duplicate"
   | "keyword_gsc"
-  | "keyword_gap";
+  | "keyword_gap"
+  /** 277 Set by the team in Admin › SEO › Pages. */
+  | "manual";
 
 /** One change the bot (or the team) made to a page's text, with what it was before, so it can be undone. */
 export interface SeoChange {
@@ -178,13 +195,16 @@ export interface SeoKeywordData {
   mapped: SeoKeywordMap[];
   /** Google's suggestions for our words (only when switched on in Settings). */
   suggestions: string[];
+  /** 277 The competitor pages read, as read (for each keyword, our page next to theirs). */
+  pages?: SeoCompetitorPage[];
   /** Competitor pages read and skipped this run. */
   pagesRead: number;
   pagesSkipped: { url: string; why: string }[];
   gscError: string | null;
 }
 
-export type SeoRunStage = "audit" | "keywords" | "apply" | "done";
+/** 277 After the changes: the links, the pages' speed, Search Console by day and the week's report. */
+export type SeoRunStage = "audit" | "keywords" | "apply" | "links" | "speed" | "rankings" | "report" | "done";
 
 export interface SeoRunSummary {
   pages: number;
@@ -196,6 +216,13 @@ export interface SeoRunSummary {
   gscRows: number;
   paused: boolean;
   notes: string[];
+  /** 277 Where a running run is: its step, and how many of its pages it has done. */
+  progress?: { stage: SeoRunStage; done: number; total: number } | null;
+  /** 277 The links found broken and the pages few link to. */
+  brokenLinks?: number;
+  orphans?: number;
+  /** 277 Pages whose speed was checked. */
+  speedChecked?: number;
 }
 
 /** One run of the SEO bot: started by the schedule or Run now, done in steps that each fit a call. */
@@ -212,6 +239,8 @@ export interface SeoRun {
   facts: SeoPageFacts[] | null;
   audit: SeoAuditResult | null;
   keywords: SeoKeywordData | null;
+  /** 277 The links between our pages, broken and few. */
+  links: SeoLinkReport | null;
   /** Where a step that ran out of time stopped. */
   progress: SeoRunProgress | null;
 }
@@ -232,10 +261,14 @@ export interface SeoRunProgress {
   competitorsDone?: string[];
   pagesRead?: { site: string; url: string; read: SeoReadPage }[];
   pagesSkipped?: { url: string; why: string }[];
+  /** 277 How many pages the audit has. */
+  factsTotal?: number;
+  /** 277 The links step: how far, and what it found so far. */
+  links?: SeoLinkProgress;
 }
 
 /** A run without its large parts, for lists. */
-export type SeoRunListItem = Omit<SeoRun, "facts" | "audit" | "keywords" | "progress">;
+export type SeoRunListItem = Omit<SeoRun, "facts" | "audit" | "keywords" | "links" | "progress">;
 
 /** A competitor whose public pages the bot reads. */
 export interface SeoCompetitor {
@@ -255,6 +288,14 @@ export interface SeoBotSetting {
   maxChanges: number;
   /** Competitor pages read at most per run. */
   pageBudget: number;
+  /** 277 Our own pages read at most per run for the links check (0: no links check). */
+  linkPages: number;
+  /** 277 Pages whose speed is checked per run (Google PageSpeed Insights; 0: none). */
+  speedPages: number;
+  /** 277 The weekly report emailed to the team with `seo.manage`. */
+  weeklyEmail: boolean;
+  /** 277 Team members who don't want the weekly report by email (their emails, lower case). */
+  reportOptOut: string[];
 }
 
 /** Google Search Console, connected once with a Google sign-in. The refresh token is encrypted (context `platform:seoGsc`). */
@@ -265,4 +306,170 @@ export interface SeoGscSetting {
   connectedBy: string;
   connectedAt: string;
   lastError: string | null;
+}
+
+/** 277 A competitor page as the keywords step read it, kept for "us and them" by keyword. */
+export interface SeoCompetitorPage {
+  site: string;
+  url: string;
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Its h1 to h3, the first few. */
+  headings: string[];
+}
+
+/** 277 An internal link to an address that answers an error, with a few pages it is on. */
+export interface SeoBrokenLink {
+  /** The address linked to, like `/ar/docs/old` (as linked, with its language). */
+  target: string;
+  /** The HTTP status it answered (0: no answer). */
+  status: number;
+  /** Pages it's on (full addresses), a few. */
+  from: string[];
+  /** On how many pages. */
+  pages: number;
+}
+
+/** 277 A page few of our pages link to, and pages that could (they share its words). */
+export interface SeoOrphan {
+  path: string;
+  lang: Lang;
+  /** How many of our pages link to it. */
+  inbound: number;
+  suggestions: { path: string; lang: Lang; title: string; shared: string[] }[];
+}
+
+/** 277 An old address that answers 404, with the page it most likely means: a redirect the team can add with a click. */
+export interface SeoRedirectSuggestion {
+  fromPath: string;
+  lang: Lang;
+  toPath: string;
+  /** Why it's suggested, for people. */
+  why: string;
+  /** 0 to 1: how close the addresses are. */
+  score: number;
+}
+
+/** 277 The links step's result. */
+export interface SeoLinkReport {
+  at: string;
+  /** Our pages read for their links. */
+  pagesRead: number;
+  /** Pages of the sitemap that answered an error themselves. */
+  pagesFailed: { path: string; lang: Lang; status: number }[];
+  broken: SeoBrokenLink[];
+  orphans: SeoOrphan[];
+  /** How many of our pages link to each page (`lang:path`). */
+  inbound: Record<string, number>;
+  redirects: SeoRedirectSuggestion[];
+}
+
+/** 277 Where the links step got to: the pages read, and what they link to so far. */
+export interface SeoLinkProgress {
+  done: number;
+  total: number;
+  /** `lang:path` → how many of our pages link to it (once a page). */
+  inbound: Record<string, number>;
+  /** `lang:path` → a few of the pages linking to it (their `lang:path`). */
+  from: Record<string, string[]>;
+  /** Addresses outside the sitemap that pages link to, with a few pages each. */
+  others: Record<string, { from: string[]; pages: number }>;
+  failed: { path: string; lang: Lang; status: number }[];
+  /** Those outside the sitemap checked, with their status. */
+  checked?: Record<string, number>;
+}
+
+/** 277 A redirect on the public website, from an address the site doesn't have to one of its pages. */
+export interface SeoRedirect {
+  id: number;
+  /** The English address it's from, like `/old-page` (its language is `lang`). */
+  fromPath: string;
+  /** One language's address, or every language's (`/old`, `/ar/old`, `/tr/old`). */
+  lang: Lang | "all";
+  /** The English address it goes to, in the same language. */
+  toPath: string;
+  /** 301 (permanent) or 302 (temporary). */
+  code: 301 | 302;
+  hits: number;
+  lastHitAt: Date | null;
+  note: string | null;
+  createdAt: Date;
+  createdBy: string;
+  updatedAt: Date;
+  updatedBy: string;
+}
+
+export type SeoSpeedStrategy = "mobile" | "desktop";
+
+/** 277 A page's speed on phones or computers, from Google PageSpeed Insights, the latest check. */
+export interface SeoSpeed {
+  path: string;
+  lang: Lang;
+  strategy: SeoSpeedStrategy;
+  checkedAt: Date;
+  /** Lighthouse's performance score, 0 to 100; null when the check failed. */
+  score: number | null;
+  /** The lab test's Largest Contentful Paint, Cumulative Layout Shift, Total Blocking Time and First Contentful Paint. */
+  labLcpMs: number | null;
+  labCls: number | null;
+  labTbtMs: number | null;
+  labFcpMs: number | null;
+  /** Real visitors' (Chrome's 28 days, the 75th percentile): Core Web Vitals. */
+  fieldLcpMs: number | null;
+  fieldCls: number | null;
+  fieldInpMs: number | null;
+  /** Whose the real visitors' figures are: the page's, the whole site's, or none. */
+  fieldSource: "page" | "origin" | null;
+  error: string | null;
+}
+
+/** 277 One day of Search Console for a query on a page; the site's whole day has an empty query and path. */
+export interface SeoRankDay {
+  /** YYYY-MM-DD. */
+  day: string;
+  query: string;
+  path: string;
+  lang: Lang;
+  clicks: number;
+  impressions: number;
+  /** Average position, 1 is the top. */
+  position: number;
+}
+
+/** 277 How a keyword (on a page) moved between two weeks. */
+export interface SeoRankMove {
+  query: string;
+  path: string;
+  lang: Lang;
+  /** Average positions, last week and this week (lower is better). */
+  before: number;
+  after: number;
+  clicks: number;
+  impressions: number;
+}
+
+/** 277 The week's summary for the team. */
+export interface SeoWeeklyReportData {
+  /** The seven days it covers, YYYY-MM-DD. */
+  from: string;
+  to: string;
+  changes: { bot: number; team: number; undone: number; latest: { path: string; lang: Lang; field: SeoField; reason: SeoChangeReason; afterText: string }[] };
+  score: { before: number | null; after: number | null };
+  pages: number;
+  issues: { now: number; before: number | null; added: SeoIssue[]; fixed: number };
+  keywords: { connected: boolean; winners: SeoRankMove[]; losers: SeoRankMove[]; clicks: number | null; clicksBefore: number | null };
+  slowest: { path: string; lang: Lang; strategy: SeoSpeedStrategy; score: number | null; lcpMs: number | null }[];
+  links: { broken: number; orphans: number } | null;
+}
+
+/** 277 A week's report, kept, and to whom it was emailed. */
+export interface SeoWeeklyReport {
+  /** The Monday the report was made on (YYYY-MM-DD), one a week. */
+  week: string;
+  createdAt: Date;
+  data: SeoWeeklyReportData;
+  emailedTo: string[];
+  /** Every email the report needed has gone (or none was to go). */
+  emailDone: boolean;
 }

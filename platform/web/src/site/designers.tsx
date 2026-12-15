@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { DashboardI18n } from "@/components/dashboard-i18n";
 import { Icon } from "@/components/icon";
 import { JsonLdScript } from "@/components/json-ld";
@@ -24,6 +23,7 @@ import { designersText } from "./designers-text";
 import { templatesText } from "./templates-text";
 import { marketCatalogFor } from "./templates-words";
 import { seoPageMetadata } from "@/lib/seo-bot/overrides";
+import { redirectOrNotFound } from "@/lib/seo-bot/redirects";
 
 /**
  * 106.14 A designer's public page, /designers/<handle> (/ar/designers/<handle>
@@ -61,7 +61,8 @@ export async function DesignerPublicPage({ lang, slug }: { lang: Lang; slug: str
   const lp = (path: string) => localePath(lang, path);
   const now = new Date();
   const page = await publicDesigner(await getStore(), slug, lang, now);
-  if (!page) notFound();
+  // 277 An old address: its redirect (Admin › SEO › Redirects), else not found.
+  if (!page) return redirectOrNotFound(lang, `/designers/${slug}`);
   const { designer, chip, overall } = page;
   const cards = page.cards.map((card) => ({ ...card, kinds: card.kinds.map((kind) => ({ ...kind, name: kindNameFor(lang, kind.name) })) }));
   const base = siteUrl();

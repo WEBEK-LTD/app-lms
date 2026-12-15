@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { isPrefixedLang } from "@/i18n/config";
+import { redirectOrNotFound } from "@/lib/seo-bot/redirects";
 import { HomePage, homeMetadata } from "@/site/home";
 import { routeLang } from "@/site/lang";
 
@@ -6,9 +8,14 @@ import { routeLang } from "@/site/lang";
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
+  // 277 Any other first part, like /old-page: its redirect (Admin › SEO › Redirects), else not found.
+  const { lang } = await params;
+  if (!isPrefixedLang(lang)) return redirectOrNotFound("en", `/${lang}`);
   return homeMetadata(await routeLang(params));
 }
 
 export default async function LandingPage({ params }: PageProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!isPrefixedLang(lang)) return redirectOrNotFound("en", `/${lang}`);
   return <HomePage lang={await routeLang(params)} />;
 }

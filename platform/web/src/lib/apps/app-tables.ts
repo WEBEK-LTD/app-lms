@@ -64,6 +64,11 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   seo_overrides: "account",
   seo_changes: "account",
   seo_runs: "account",
+  // 277 Redirects, speed, Search Console by day and the weekly report.
+  seo_redirects: "account",
+  seo_speed: "account",
+  seo_rank_days: "account",
+  seo_reports: "account",
   team_alerts: "account",
   mail_campaigns: "account",
   mail_segments: "account",

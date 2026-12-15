@@ -73,7 +73,8 @@ function Tooltip({ x, title, rows }: { x: number; title: string; rows: { name: s
 }
 
 /** A line chart over days: up to two series (this period and the one before), one axis. */
-export function TrendChart({ label, days, series, format }: { label: string; days: string[]; series: TrendSeries[]; format?: (n: number) => string }) {
+/** 277 `invert`: the smallest value at the top (a search position, where 1 is best). */
+export function TrendChart({ label, days, series, format, invert = false }: { label: string; days: string[]; series: TrendSeries[]; format?: (n: number) => string; invert?: boolean }) {
   const t = useOptionalDashT();
   const lang = useDashLang();
   const show = format ?? ((n: number) => compactIn(lang, n));
@@ -84,7 +85,7 @@ export function TrendChart({ label, days, series, format }: { label: string; day
   const innerW = WIDTH - PAD.left - PAD.right;
   const innerH = HEIGHT - PAD.top - PAD.bottom;
   const x = (i: number) => PAD.left + (days.length <= 1 ? innerW / 2 : (i * innerW) / (days.length - 1));
-  const y = (v: number) => PAD.top + innerH - (v / max) * innerH;
+  const y = (v: number) => (invert ? PAD.top + (v / max) * innerH : PAD.top + innerH - (v / max) * innerH);
 
   const pick = (event: PointerEvent<SVGSVGElement>) => {
     const box = svg.current?.getBoundingClientRect();

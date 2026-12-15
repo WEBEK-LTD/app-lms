@@ -111,4 +111,13 @@ export function PauseButton({ paused, from, edit }: { paused: boolean; from: str
 
 export const TRIGGER_LABEL = { schedule: "Schedule", manual: "Run now" } as const;
 export const STATUS_LABEL = { running: "Running", done: "Done", failed: "Failed" } as const;
-export const STAGE_LABEL = { audit: "Checking pages", keywords: "Reading keywords", apply: "Changing texts", done: "Finished" } as const;
+export const STAGE_LABEL = {
+  audit: "Checking pages",
+  keywords: "Reading keywords",
+  apply: "Changing texts",
+  links: "Checking links",
+  speed: "Checking speed",
+  rankings: "Reading rankings",
+  report: "Weekly report",
+  done: "Finished",
+} as const;

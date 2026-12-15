@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { AccountLink } from "@/components/account-link";
 import { PhoneFrame } from "@/components/device-frame";
@@ -28,6 +27,7 @@ import { photoOf, photosOf, type StoryPhoto } from "./photos";
 import { STORIES, type ChapterShape, type StoryShape } from "./stories";
 import { isStoryId, STORY_IDS, storyPath, type PushText, type StoryId, type StoryText, type StoryUi } from "./types";
 import { seoPageMetadata } from "@/lib/seo-bot/overrides";
+import { redirectOrNotFound } from "@/lib/seo-bot/redirects";
 
 /**
  * The Studio story pages, /yallapp-studio/<story> in every language: a day
@@ -705,7 +705,8 @@ function Credits({ id, t, ui, lang }: { id: StoryId; t: StoryText; ui: StoryUi; 
 }
 
 export async function StoryPage({ lang, id }: { lang: Lang; id: string }) {
-  if (!isStoryId(id)) notFound();
+  // 277 An old address: its redirect (Admin › SEO › Redirects), else not found.
+  if (!isStoryId(id)) return redirectOrNotFound(lang, `/yallapp-studio/${id}`);
   const shape = STORIES[id];
   const copy = storyCopyFor(lang);
   const t = copy.stories[id];

@@ -28,6 +28,7 @@ import type {
 } from "./types";
 // 106.12 Studio Market discounts
 import type { MarketDiscount, MarketDiscountKind } from "./types";
+import { createHash } from "node:crypto";
 import { and, asc, count, desc, eq, getTableColumns, getTableName, gt, gte, inArray, is, isNotNull, isNull, like, lt, lte, ne, not, or, sql, type SQL } from "drizzle-orm";
 import { drizzle, type MySql2Database } from "drizzle-orm/mysql2";
 import { getTableConfig, MySqlTable as MySqlTableClass, type AnyMySqlColumn, type MySqlTable } from "drizzle-orm/mysql-core";
@@ -140,7 +141,7 @@ import { firebaseAppOrder } from "../firebase/order";
 import type { CourierAccount, CourierChallenge, CourierDevice, CourierDevicePatch } from "./types";
 // 114 Email campaigns
 import type { BotPhrase, BotUnmatched, BotUnmatchedStatus } from "../bot/types";
-import type { SeoChange, SeoField, SeoOverride, SeoRun, SeoRunListItem } from "../seo-bot/types";
+import type { SeoChange, SeoField, SeoOverride, SeoRankDay, SeoRedirect, SeoRun, SeoRunListItem, SeoSpeed, SeoWeeklyReport } from "../seo-bot/types";
 import type { SiteOrder, SiteOrderGroup, SiteOrderInput } from "./site-order-types";
 import type { Lang } from "../../i18n/config";
 import type { DemoVisit, LiveActivityEntry } from "../live-activity/types";
@@ -13004,9 +13005,9 @@ export class MysqlStore implements DataStore {
     );
   }
 
-  async latestSeoRunWith(part: "audit" | "keywords" | "any"): Promise<SeoRun | null> {
+  async latestSeoRunWith(part: "audit" | "keywords" | "links" | "any"): Promise<SeoRun | null> {
     const t = schema.seoRuns;
-    const where = part === "audit" ? isNotNull(t.audit) : part === "keywords" ? isNotNull(t.keywords) : undefined;
+    const where = part === "audit" ? isNotNull(t.audit) : part === "keywords" ? isNotNull(t.keywords) : part === "links" ? isNotNull(t.links) : undefined;
     const [row] = await this.run((db) => db.select().from(t).where(where).orderBy(desc(t.startedAt), desc(t.id)).limit(1));
     return row ?? null;
   }
@@ -13017,6 +13018,117 @@ export class MysqlStore implements DataStore {
     const ids = kept.map((r) => r.id);
     const [result] = await this.run((db) => db.delete(t).where(and(lt(t.startedAt, before), ids.length ? not(inArray(t.id, ids)) : undefined)));
     return result.affectedRows;
+  }
+
+  // 277 Admin › SEO: redirects, speed, Search Console by day, the weekly report
+
+  async listSeoRedirects(): Promise<SeoRedirect[]> {
+    const t = schema.seoRedirects;
+    return this.run((db) => db.select().from(t).orderBy(asc(t.id)));
+  }
+
+  async getSeoRedirect(id: number): Promise<SeoRedirect | null> {
+    const t = schema.seoRedirects;
+    const [row] = await this.run((db) => db.select().from(t).where(eq(t.id, id)).limit(1));
+    return row ?? null;
+  }
+
+  async saveSeoRedirect(redirect: SeoRedirect): Promise<SeoRedirect | null> {
+    const t = schema.seoRedirects;
+    const { id: _id, ...rest } = redirect;
+    void _id;
+    try {
+      if (!redirect.id) {
+        const [result] = await this.run((db) => db.insert(t).values(rest));
+        return { ...redirect, id: Number(result.insertId) };
+      }
+      const [result] = await this.run((db) => db.update(t).set(rest).where(eq(t.id, redirect.id)));
+      return result.affectedRows > 0 ? redirect : null;
+    } catch (error) {
+      // Another redirect is from the same address in the same language.
+      if (errorCode(error) === "ER_DUP_ENTRY") return null;
+      throw error;
+    }
+  }
+
+  async deleteSeoRedirect(id: number): Promise<boolean> {
+    const t = schema.seoRedirects;
+    const [result] = await this.run((db) => db.delete(t).where(eq(t.id, id)));
+    return result.affectedRows > 0;
+  }
+
+  async addSeoRedirectHits(id: number, hits: number, at: Date): Promise<void> {
+    const t = schema.seoRedirects;
+    await this.run((db) => db.update(t).set({ hits: sql`${t.hits} + ${hits}`, lastHitAt: at }).where(eq(t.id, id)));
+  }
+
+  async listSeoSpeed(): Promise<SeoSpeed[]> {
+    const t = schema.seoSpeed;
+    return this.run((db) => db.select().from(t).orderBy(asc(t.path), asc(t.lang), asc(t.strategy)));
+  }
+
+  async saveSeoSpeed(speed: SeoSpeed): Promise<void> {
+    const { path: _path, lang: _lang, strategy: _strategy, ...rest } = speed;
+    void _path;
+    void _lang;
+    void _strategy;
+    await this.run((db) => db.insert(schema.seoSpeed).values(speed).onDuplicateKeyUpdate({ set: rest }));
+  }
+
+  async saveSeoRankDays(rows: readonly SeoRankDay[]): Promise<void> {
+    const t = schema.seoRankDays;
+    const values = rows.map((row) => ({ ...row, query: row.query.slice(0, 200), rowKey: createHash("sha1").update(`${row.lang}|${row.path}|${row.query.slice(0, 200)}`).digest("hex") }));
+    // A few hundred rows a statement.
+    for (let i = 0; i < values.length; i += 400) {
+      const part = values.slice(i, i + 400);
+      await this.run((db) =>
+        db
+          .insert(t)
+          .values(part)
+          .onDuplicateKeyUpdate({ set: { clicks: sql`values(${t.clicks})`, impressions: sql`values(${t.impressions})`, position: sql`values(${t.position})` } }),
+      );
+    }
+  }
+
+  async listSeoRankDays(filter: { from: string; to: string; totals?: boolean; query?: string; limit: number }): Promise<SeoRankDay[]> {
+    const t = schema.seoRankDays;
+    const where = and(
+      gte(t.day, filter.from),
+      lte(t.day, filter.to),
+      filter.totals ? and(eq(t.query, ""), eq(t.path, "")) : ne(t.query, ""),
+      !filter.totals && filter.query !== undefined ? eq(t.query, filter.query) : undefined,
+    );
+    return this.run((db) =>
+      db
+        .select({ day: t.day, query: t.query, path: t.path, lang: t.lang, clicks: t.clicks, impressions: t.impressions, position: t.position })
+        .from(t)
+        .where(where)
+        .orderBy(desc(t.day), desc(t.impressions), asc(t.query), asc(t.path))
+        .limit(filter.limit),
+    );
+  }
+
+  async deleteSeoRankDaysBefore(day: string): Promise<number> {
+    const t = schema.seoRankDays;
+    const [result] = await this.run((db) => db.delete(t).where(lt(t.day, day)));
+    return result.affectedRows;
+  }
+
+  async getSeoReport(week: string): Promise<SeoWeeklyReport | null> {
+    const t = schema.seoReports;
+    const [row] = await this.run((db) => db.select().from(t).where(eq(t.week, week)).limit(1));
+    return row ?? null;
+  }
+
+  async listSeoReports(limit: number): Promise<SeoWeeklyReport[]> {
+    const t = schema.seoReports;
+    return this.run((db) => db.select().from(t).orderBy(desc(t.week)).limit(limit));
+  }
+
+  async saveSeoReport(report: SeoWeeklyReport): Promise<void> {
+    const { week: _week, ...rest } = report;
+    void _week;
+    await this.run((db) => db.insert(schema.seoReports).values(report).onDuplicateKeyUpdate({ set: rest }));
   }
   // 272 The website's WooCommerce orders
 

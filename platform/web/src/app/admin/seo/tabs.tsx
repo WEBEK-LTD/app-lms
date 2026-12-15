@@ -7,8 +7,13 @@ import { Notice } from "@/components/ui";
 /** 269 Admin › SEO's pages, as tabs under the title. */
 export const SEO_PAGES = [
   { href: "/admin/seo", label: "Overview" },
+  { href: "/admin/seo/pages", label: "Pages" },
   { href: "/admin/seo/audit", label: "Audit" },
+  { href: "/admin/seo/links", label: "Links" },
+  { href: "/admin/seo/speed", label: "Speed" },
+  { href: "/admin/seo/rankings", label: "Rankings" },
   { href: "/admin/seo/keywords", label: "Keywords" },
+  { href: "/admin/seo/redirects", label: "Redirects" },
   { href: "/admin/seo/changes", label: "Changes" },
   { href: "/admin/seo/competitors", label: "Competitors" },
   { href: "/admin/seo/settings", label: "Settings" },
@@ -19,7 +24,8 @@ export function SeoTabs() {
   return (
     <nav aria-label="SEO pages" className="flex flex-wrap gap-1.5">
       {SEO_PAGES.map((item) => {
-        const current = pathname === item.href;
+        // 277 A tab's own pages too (a page's editor is under Pages).
+        const current = pathname === item.href || (item.href !== "/admin/seo" && pathname.startsWith(`${item.href}/`));
         return (
           <Link
             key={item.href}
@@ -36,6 +42,38 @@ export function SeoTabs() {
     </nav>
   );
 }
+
+/** 277 What the Pages, Speed, Redirects and Settings actions did. */
+const PAGE_NOTES: Record<string, { tone: "success" | "warn" | "danger" | "info"; text: string }> = {
+  page_saved: { tone: "success", text: "Saved. The page shows it within a few minutes, and it's on the Changes page with an undo." },
+  page_unchanged: { tone: "info", text: "Nothing changed." },
+  page_missing: { tone: "warn", text: "That page isn't one of the website's pages the SEO bot looks after." },
+  page_too_long: { tone: "warn", text: "A title can be up to 255 characters and a description up to 500 (search engines show far less: see the preview)." },
+  page_registration: { tone: "warn", text: "Company registration or tax details don't go in a page's title or description." },
+  page_image: { tone: "warn", text: "The share image must be an https:// address or a path of the site, like /brand/og.png." },
+  page_home_confirm: { tone: "warn", text: "The home page wasn't hidden: confirm it first. Hiding it takes the whole site's main page out of search results." },
+  page_hidden: { tone: "success", text: "Hidden from search engines (noindex) and taken out of the sitemap." },
+  page_shown: { tone: "success", text: "Search engines may show the page again." },
+  page_unlisted: { tone: "success", text: "Taken out of the sitemap. Search engines can still find it through links." },
+  page_listed: { tone: "success", text: "Back in the sitemap." },
+  page_locked: { tone: "success", text: "Locked: the SEO bot never changes this page." },
+  page_unlocked: { tone: "success", text: "Unlocked: the SEO bot may fix this page again." },
+  page_released: { tone: "success", text: "The SEO bot may improve this page's texts again from its next run." },
+  speed_started: { tone: "info", text: "Speed check started. Google takes 10 to 30 seconds a page: the results show here in a minute." },
+  speed_local: { tone: "warn", text: "Google can only check a public https address; this server's address isn't one." },
+  speed_none: { tone: "info", text: "Every page was checked this week already." },
+  redirect_added: { tone: "success", text: "Redirect added. It works within a minute." },
+  redirect_saved: { tone: "success", text: "Redirect saved." },
+  redirect_removed: { tone: "success", text: "Redirect removed." },
+  redirect_fixed: { tone: "success", text: "The redirect now goes straight to the end of the chain." },
+  redirect_invalid: { tone: "warn", text: "Give both addresses as paths of the site, like /old-page and /pricing." },
+  redirect_self: { tone: "warn", text: "A redirect can't go to its own address." },
+  redirect_loop: { tone: "warn", text: "That would go round in a circle back to where it started. Nothing was saved." },
+  redirect_live: { tone: "warn", text: "That address is a live page of the site, so a redirect from it would never be used. Redirect an old or mistyped address." },
+  redirect_taken: { tone: "warn", text: "There's a redirect from that address for that language already." },
+  report_on: { tone: "success", text: "You'll get the weekly SEO report by email." },
+  report_off: { tone: "success", text: "You won't get the weekly SEO report by email." },
+};
 
 /** What the last action did (`?note=`), in a line. */
 const NOTES: Record<string, { tone: "success" | "warn" | "danger" | "info"; text: string }> = {
@@ -54,7 +92,7 @@ const NOTES: Record<string, { tone: "success" | "warn" | "danger" | "info"; text
   competitor_known: { tone: "warn", text: "That page is in the list already." },
   competitor_full: { tone: "warn", text: "The list is full: up to 15 competitors, 6 pages each." },
   settings_saved: { tone: "success", text: "Settings saved." },
-  settings_invalid: { tone: "warn", text: "Changes a run: 0 to 100. Competitor pages a run: 0 to 30." },
+  settings_invalid: { tone: "warn", text: "Changes a run: 0 to 100. Competitor pages a run: 0 to 30. Pages read for links: 0 to 2000. Pages checked for speed: 0 to 20." },
   gsc_connected: { tone: "success", text: "Search Console is connected. The next run reads its queries." },
   gsc_no_property: { tone: "warn", text: "Connected, but this Google account can't read the site's Search Console property. Connect with an account that can." },
   gsc_disconnected: { tone: "success", text: "Search Console is disconnected and Google's access was revoked." },
@@ -62,6 +100,8 @@ const NOTES: Record<string, { tone: "success" | "warn" | "danger" | "info"; text
   gsc_state: { tone: "warn", text: "That sign-in link was old or not yours. Press Connect again." },
   gsc_failed: { tone: "danger", text: "Google didn't complete the connection. Try again." },
   gsc_unset: { tone: "warn", text: "Search Console isn't set up on the server yet (see below)." },
+  // 277 Pages, speed, redirects and the weekly report.
+  ...PAGE_NOTES,
 };
 
 export function SeoNote() {

@@ -5,14 +5,17 @@ import type { DataStore } from "../data/store";
 import { decryptSetting } from "../settings/platform";
 import { runAudit } from "./audit";
 import { PoliteFetcher, type Fetcher } from "./fetcher";
+import { emptyOverride, FIELD_LABEL, fieldValue, isEmptyOverride, withFieldValue } from "./fields";
 import { accessToken, gscClient, searchAnalytics, type Fetch } from "./gsc";
-import { competitorPhrases, mapKeywords, readPage } from "./keywords";
+import { competitorPhrases, detectLang, mapKeywords, readPage } from "./keywords";
 import { markMissingLanguages } from "./languages";
 import { clearSeoOverrideCache } from "./overrides";
 import { blockKey, planChanges, withOverrides, type PlannedChange } from "./plan";
 import { gscSetting, saveGscSetting, seoBotSetting } from "./settings";
+import type { SpeedFetch } from "./speed";
+import { linksStep, rankingsStep, reportStep, speedStep } from "./stages";
 import { searchSuggestions } from "./suggest";
-import type { SeoChange, SeoField, SeoOverride, SeoPageFacts, SeoRun, SeoRunListItem, SeoRunProgress, SeoRunSummary } from "./types";
+import type { SeoChange, SeoOverride, SeoPageFacts, SeoRun, SeoRunListItem, SeoRunProgress, SeoRunSummary } from "./types";
 
 /**
  * 269 The SEO bot. A run goes in steps, each saved, so a call that runs out
@@ -60,6 +63,17 @@ export interface SeoBotDeps {
   sleep?: (ms: number) => Promise<void>;
   /** Milliseconds since some start, for the time budget. */
   clock?: () => number;
+  /** 277 Our own pages, for the links step (the plain fetch in the app); without it there's no links step. */
+  siteFetch?: Fetcher;
+  /** 277 Google PageSpeed Insights; without it there's no speed step. */
+  speedFetch?: SpeedFetch;
+  /** 277 Work that goes on after the call has answered (Next's `after` in the app); without it, it's done within the call. */
+  background?: (work: () => Promise<void>) => void;
+  /** 277 The team members the weekly report is emailed to (those with `seo.manage`), and how it's sent. */
+  recipients?: () => Promise<string[]>;
+  sendReport?: (to: string, values: Record<string, string>) => Promise<void>;
+  /** 277 The admin's address for the report's link (the site's by default). */
+  adminUrl?: string;
 }
 
 export interface SeoBotStep {
@@ -73,10 +87,11 @@ export interface SeoBotStep {
 const emptySummary = (): SeoRunSummary => ({ pages: 0, issues: 0, scoreBefore: null, scoreAfter: null, changes: 0, competitorPages: 0, gscRows: 0, paused: false, notes: [] });
 
 export function listItem(run: SeoRun): SeoRunListItem {
-  const { facts: _f, audit: _a, keywords: _k, progress: _p, ...rest } = run;
+  const { facts: _f, audit: _a, keywords: _k, links: _l, progress: _p, ...rest } = run;
   void _f;
   void _a;
   void _k;
+  void _l;
   void _p;
   return rest;
 }
@@ -100,8 +115,6 @@ async function history(store: DataStore): Promise<{ blocked: Set<string>; keywor
   return { blocked, keyworded };
 }
 
-const FIELD_LABEL: Record<SeoField, string> = { title: "Title", description: "Description" };
-
 /** One line for the change log and the audit log. */
 export function changeSummary(change: Pick<SeoChange, "path" | "lang" | "field" | "reason" | "keyword">): string {
   const where = `${change.path} (${LANG_INFO[change.lang].name})`;
@@ -116,6 +129,7 @@ export function changeSummary(change: Pick<SeoChange, "path" | "lang" | "field" 
     desc_duplicate: "made different from another page's",
     keyword_gsc: `given the searched words "${change.keyword ?? ""}"`,
     keyword_gap: `given the competitors' words "${change.keyword ?? ""}"`,
+    manual: "set by the team",
   };
   return `${FIELD_LABEL[change.field]} of ${where} ${why[change.reason]}`;
 }
@@ -125,15 +139,11 @@ async function applyChanges(store: DataStore, run: SeoRun, planned: readonly Pla
   const written: SeoChange[] = [];
   for (const plan of planned) {
     const current = await store.getSeoOverride(plan.path, plan.lang);
-    if (current?.source === "team") continue;
+    // 277 A page the team locked (or whose texts are the team's) is never changed.
+    if (current?.source === "team" || current?.locked) continue;
     const beforeValue = current?.[plan.field] ?? null;
     const next: SeoOverride = {
-      path: plan.path,
-      lang: plan.lang,
-      title: current?.title ?? null,
-      description: current?.description ?? null,
-      ogTitle: current?.ogTitle ?? null,
-      ogDescription: current?.ogDescription ?? null,
+      ...(current ?? emptyOverride(plan.path, plan.lang, BOT_ACTOR, now)),
       source: "bot",
       updatedAt: now,
       updatedBy: BOT_ACTOR,
@@ -212,6 +222,7 @@ export async function stepSeoBot(deps: SeoBotDeps, options: { trigger: SeoRun["t
       facts: [],
       audit: null,
       keywords: null,
+      links: null,
       progress: { factsDone: 0 },
     };
     await store.saveSeoRun(run);
@@ -229,6 +240,21 @@ export async function stepSeoBot(deps: SeoBotDeps, options: { trigger: SeoRun["t
         if (!done) break;
       } else if (current.stage === "apply") {
         await applyStep(deps, current, setting, now());
+      } else if (current.stage === "links") {
+        const done = await linksStep(deps, current, setting, left, now());
+        if (!done) break;
+      } else if (current.stage === "speed") {
+        await speedStep(deps, current, setting, left, now());
+      } else if (current.stage === "rankings") {
+        const done = await rankingsStep(deps, current, left, now());
+        if (!done) break;
+      } else if (current.stage === "report") {
+        const done = await reportStep(deps, current, setting, left, now());
+        if (!done) break;
+        current.stage = "done";
+        current.status = "done";
+        current.finishedAt = now();
+        current.summary.progress = null;
       }
       await store.saveSeoRun(current);
     }
@@ -254,7 +280,8 @@ async function auditStep(deps: SeoBotDeps, run: SeoRun, left: () => number, now:
     // At least one page a call, so a run always moves on.
     if (index > from && left() < SAVE_MARGIN_MS * 2) {
       run.facts = facts;
-      run.progress = { ...run.progress, factsDone: index };
+      run.progress = { ...run.progress, factsDone: index, factsTotal: pages.length };
+      run.summary.progress = { stage: "audit", done: index, total: pages.length };
       return false;
     }
     const fact = await deps.facts(deps.store, pages[index]!, now);
@@ -269,6 +296,7 @@ async function auditStep(deps: SeoBotDeps, run: SeoRun, left: () => number, now:
   run.summary.issues = run.audit.issues.length;
   run.summary.scoreBefore = run.audit.score;
   run.summary.scoreAfter = run.audit.score;
+  run.summary.progress = null;
   run.progress = { competitorsDone: [], pagesRead: [], pagesSkipped: [] };
   run.stage = "keywords";
   return true;
@@ -335,6 +363,7 @@ async function keywordStep(deps: SeoBotDeps, run: SeoRun, setting: Awaited<Retur
     at: now.toISOString(),
     gsc: (progress.gsc ?? []).slice(0, 500),
     competitors,
+    pages: read.slice(0, 60).map((p) => competitorPage(p.site, p.url, p.read)),
     gap: gap.slice(0, 200),
     mapped: mapped.slice(0, 800),
     suggestions,
@@ -375,9 +404,8 @@ async function applyStep(deps: SeoBotDeps, run: SeoRun, setting: Awaited<ReturnT
       run.summary.scoreAfter = run.audit.score;
     }
   }
-  run.stage = "done";
-  run.status = "done";
-  run.finishedAt = now;
+  // 277 Then the links, the speed, Search Console by day and the week's report.
+  run.stage = "links";
 }
 
 /**
@@ -391,23 +419,18 @@ export async function undoSeoChange(store: DataStore, id: number, by: string, no
   if (!change) return { ok: false, error: "That change isn't there." };
   if (change.undoneAt) return { ok: false, error: "That change was undone already." };
   const current = await store.getSeoOverride(change.path, change.lang);
-  const value = current?.[change.field] ?? null;
+  const value = fieldValue(current, change.field);
   if (value !== change.afterValue) return { ok: false, error: "The text changed again after this. Undo the newer change first." };
   if (!(await store.markSeoChangeUndone(id, by, now))) return { ok: false, error: "That change was undone already." };
-  const next: SeoOverride = {
-    path: change.path,
-    lang: change.lang,
-    title: current?.title ?? null,
-    description: current?.description ?? null,
-    ogTitle: current?.ogTitle ?? null,
-    ogDescription: current?.ogDescription ?? null,
-    source: current?.source ?? "bot",
-    updatedAt: now,
-    updatedBy: by,
-    [change.field]: change.beforeValue,
-  };
-  if (!next.title && !next.description && !next.ogTitle && !next.ogDescription) await store.deleteSeoOverride(change.path, change.lang);
+  const next: SeoOverride = withFieldValue({ ...(current ?? emptyOverride(change.path, change.lang, by, now)), updatedAt: now, updatedBy: by }, change.field, change.beforeValue);
+  if (isEmptyOverride(next)) await store.deleteSeoOverride(change.path, change.lang);
   else await store.saveSeoOverride(next);
   clearSeoOverrideCache();
   return { ok: true, change: { ...change, undoneAt: now, undoneBy: by } };
+}
+
+/** 277 A competitor page as kept for "us and them" by keyword: its texts, its language and a few headings. */
+function competitorPage(site: string, url: string, read: { title: string; description: string; headings: { level: 1 | 2 | 3; text: string }[] }) {
+  const headings = read.headings.slice(0, 8).map((h) => h.text.slice(0, 160));
+  return { site, url, lang: detectLang(`${read.title} ${read.description} ${headings.join(" ")}`), title: read.title.slice(0, 200), description: read.description.slice(0, 300), headings };
 }
