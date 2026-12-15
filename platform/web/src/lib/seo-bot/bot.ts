@@ -28,8 +28,13 @@ import type { SeoChange, SeoField, SeoOverride, SeoPageFacts, SeoRun, SeoRunList
 export const BOT_ACTOR = "SEO bot";
 /** The schedule starts a new run when the last one is this old. */
 export const RUN_EVERY_MS = 20 * 3_600_000;
-/** A run still "running" after this long is left, and a new one starts. */
-const STALE_RUN_MS = 3 * 3_600_000;
+/**
+ * A run still "running" after this long is left, and a new one starts.
+ * 276 As long as the schedule's gap: a run that needs more calls than a few
+ * hours give carries on until it's done, instead of staying "running" with
+ * nothing working on it until the next day's run.
+ */
+const STALE_RUN_MS = RUN_EVERY_MS;
 /** Time kept back for saving when a step stops for time. */
 const SAVE_MARGIN_MS = 1500;
 /** A competitor page isn't started with less time left than this (its timeout and the gap before it). */
