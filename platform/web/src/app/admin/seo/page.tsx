@@ -17,7 +17,7 @@ import type { SeoIssueType, SeoRunListItem, SeoWeeklyReport } from "@/lib/seo-bo
 import { pagesData } from "./data";
 import { Bar, CardHead, editHref, LangTag, ScoreChip, Stat } from "./kit";
 import { RefreshWhileRunning } from "./live";
-import { figureGrid, PauseButton, RunNowButton, STAGE_LABEL, STATUS_LABEL, TRIGGER_LABEL } from "./shared";
+import { PauseButton, RunNowButton, STAGE_LABEL, STATUS_LABEL, TRIGGER_LABEL } from "./shared";
 
 export const metadata: Metadata = { title: "SEO" };
 export const dynamic = "force-dynamic";
@@ -134,7 +134,7 @@ function ThisWeek({ report }: { report: SeoWeeklyReport | null }) {
                 ))}
               </ul>
             ) : (
-              <span className="text-sm text-muted">{d.issues.before === null ? "Compared from next week." : `None. ${d.issues.fixed} fixed.`}</span>
+              <span className="text-sm text-muted">{d.issues.before === null ? "The first report: next week's lists what's new since this one." : `None. ${d.issues.fixed} fixed.`}</span>
             )}
           </div>
           <div className="flex min-w-0 flex-col gap-2">
@@ -251,7 +251,8 @@ export default async function SeoOverviewPage() {
         </Card>
       ) : null}
 
-      <div className={figureGrid}>
+      {/* Six figures: two rows of three (three of two on a phone), never one left alone on a row. */}
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
         <Stat
           icon="monitoring"
           label="Health score"
@@ -275,13 +276,16 @@ export default async function SeoOverviewPage() {
       <ThisWeek report={reports[0] ?? null} />
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <Card className="seo-rise p-4 sm:p-5">
-          <div className="flex flex-col gap-4">
+        <Card className="seo-rise flex flex-col p-4 sm:p-5">
+          <div className="flex flex-1 flex-col gap-4">
             <CardHead title="Health score over time" hint="After each day's last run, out of 100." />
             {trend.days.length > 1 ? (
               <TrendChart label="Health score each day" days={trend.days} series={[{ name: "Health score", color: SERIES_COLORS.current, values: trend.values }]} />
             ) : (
-              <p className="m-0 text-sm text-muted">The trend shows after a second day of runs.</p>
+              <div className="flex min-h-40 flex-1 flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-line px-4 py-6 text-center">
+                <Icon name="monitoring" size={22} className="text-ink-4" />
+                <p className="m-0 text-sm text-muted">The trend shows after a second day of runs.</p>
+              </div>
             )}
           </div>
         </Card>
@@ -325,7 +329,7 @@ export default async function SeoOverviewPage() {
               }
             />
           </div>
-          <ul className="m-0 grid list-none p-0 md:grid-cols-2">
+          <ul className="m-0 grid list-none grid-cols-1 p-0 md:grid-cols-2">
             {worst.map((r) => (
               <li key={`${r.lang}:${r.path}`} className="border-t border-line-soft first:border-t-0 md:[&:nth-child(2)]:border-t-0 md:odd:border-e">
                 <Link href={editHref(r.path, r.lang)} className="flex items-center gap-3 px-4 py-3 text-midnight no-underline transition-colors hover:bg-sand hover:text-midnight sm:px-5">

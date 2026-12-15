@@ -29,7 +29,7 @@ test("Admin › SEO › Pages: a page's title with its preview, the lock, hidden
 
   // Find the Arabic pricing page.
   const search = page.getByRole("search", { name: "Find pages" });
-  await search.getByLabel("Search").fill("pricing");
+  await search.getByRole("searchbox", { name: "Search" }).fill("pricing");
   await search.getByLabel("Language").selectOption("ar");
   await search.getByRole("button", { name: "Show" }).click();
   const list = page.getByRole("list", { name: "Pages" });
@@ -125,11 +125,12 @@ test("Admin › SEO › Redirects: added, followed with its hits, a chain straig
   await page.getByRole("button", { name: "Go straight to /pricing" }).click();
   await expect(page.getByRole("status")).toContainText("goes straight to the end of the chain");
 
-  // Never from a live page, nor round in a circle.
+  // Never from a live page, nor twice from one address (each refusal has its own words, so
+  // the check waits for the answer to that click).
   await addOne("/pricing", "/features");
   await expect(page.getByRole("status")).toContainText("live page");
-  await addOne("/pricing", "/older-pricing-page");
-  await expect(page.getByRole("status")).toContainText(/live page|circle/);
+  await addOne("/older-pricing-page", "/features");
+  await expect(page.getByRole("status")).toContainText("already");
 
   // Removed, the address is "not found" again.
   const row = list.getByRole("listitem").filter({ hasText: "/older-pricing-page" }).first();
@@ -142,14 +143,14 @@ test("Admin › SEO › Redirects: added, followed with its hits, a chain straig
 test("Admin › SEO: Links, Speed, Rankings, Keywords, Settings and the Overview without Search Console or a public address", async ({ page }) => {
   await signIn(page);
   await page.goto("/admin/seo/links");
-  await expect(page.getByRole("heading", { name: /No link check yet|Broken links/ }).first()).toBeVisible();
+  await expect(page.getByText(/^(No link check yet|Broken links)$/).first()).toBeVisible();
 
   await page.goto("/admin/seo/speed");
   await expect(page.getByText("Google can only check a public https address")).toBeVisible();
   await expect(page.getByText("PAGESPEED_API_KEY")).toBeVisible();
 
   await page.goto("/admin/seo/rankings");
-  await expect(page.getByRole("heading", { name: "Rankings need Search Console" })).toBeVisible();
+  await expect(page.getByText("Rankings need Search Console", { exact: true })).toBeVisible();
   await expect(page.getByText(/SEARCH_CONSOLE_CLIENT_ID and SEARCH_CONSOLE_CLIENT_SECRET on Netlify/)).toBeVisible();
 
   // The weekly email, for oneself.

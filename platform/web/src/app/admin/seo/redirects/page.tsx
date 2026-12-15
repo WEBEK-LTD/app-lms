@@ -18,7 +18,7 @@ const shown = langAddress;
 
 function RedirectFields({ value }: { value?: SeoRedirect }) {
   return (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_150px_150px]">
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(170px,auto)_minmax(160px,auto)]">
       <label className="flex flex-col gap-1 text-sm font-semibold">
         From
         <input name="from" required defaultValue={value ? shown(value.lang, value.fromPath) : ""} placeholder="/old-page" dir="ltr" className="input font-normal" />
@@ -135,7 +135,7 @@ export default async function SeoRedirectsPage() {
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line-soft px-4 py-3 sm:px-5">
             <h2 className="m-0 text-base font-bold">Redirects</h2>
             <span className="text-sm text-muted tabular-nums">
-              {sorted.length} · {hits} {hits === 1 ? "visit" : "visits"} sent on
+              {sorted.length} {sorted.length === 1 ? "redirect" : "redirects"} · {hits} {hits === 1 ? "visit" : "visits"} sent on
             </span>
           </div>
           <ul aria-label="Redirects" className="m-0 flex list-none flex-col p-0">
@@ -157,7 +157,7 @@ export default async function SeoRedirectsPage() {
                         {r.note ? <span>{r.note}</span> : null}
                       </span>
                     </span>
-                    <span className="flex flex-col items-end text-end">
+                    <span className="flex items-baseline gap-2 sm:flex-col sm:items-end sm:gap-0.5 sm:text-end">
                       <span className="text-lg leading-none font-extrabold tabular-nums">{r.hits}</span>
                       <span className="text-[11px] text-muted">{r.lastHitAt ? `last ${formatDateTime(r.lastHitAt)}` : "no visits yet"}</span>
                     </span>

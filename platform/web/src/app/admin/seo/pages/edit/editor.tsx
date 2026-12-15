@@ -97,6 +97,15 @@ export function PageEditor(props: EditorProps) {
   const [title, setTitle] = useState(props.title);
   const [description, setDescription] = useState(props.description);
   const [image, setImage] = useState(props.image);
+  // A save, an undo or the bot changes what's saved: the fields follow it (the page stays mounted).
+  const saved = [props.path, props.lang, props.title, props.description, props.image].join("\u0000");
+  const [shown, setShown] = useState(saved);
+  if (shown !== saved) {
+    setShown(saved);
+    setTitle(props.title);
+    setDescription(props.description);
+    setImage(props.image);
+  }
   const [device, setDevice] = useState<SerpDevice>("desktop");
   const measure = useMeasure();
   const limits = SERP_LIMITS[device];

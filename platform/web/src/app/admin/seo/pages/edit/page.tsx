@@ -288,9 +288,9 @@ export default async function SeoPageEditor({ searchParams }: PageProps<"/admin/
             <SwitchRow
               icon="map"
               title="Sitemap"
-              on={!override?.noSitemap && !override?.noindex}
-              onText="Listed in the sitemap search engines read."
-              offText={override?.noindex ? "Left out, as the page is hidden from search." : "Left out of the sitemap. Search engines may still find the page through links."}
+              on={Boolean(override?.noSitemap || override?.noindex)}
+              onText={override?.noindex ? "Left out, as the page is hidden from search." : "Left out of the sitemap. Search engines may still find the page through links."}
+              offText="Listed in the sitemap search engines read."
             >
               {edit && !override?.noindex ? (
                 <form action={pageSwitchAction}>

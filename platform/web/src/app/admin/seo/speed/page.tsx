@@ -87,7 +87,7 @@ export default async function SeoSpeedPage({ searchParams }: PageProps<"/admin/s
       </div>
 
       <div className={figureGrid}>
-        <Stat icon="timer" label="Average score" value={average ?? "—"} hint={`Of ${scored.length} ${scored.length === 1 ? "page" : "pages"} checked; 90 and over is good`} tone={average === null ? null : average >= 90 ? "good" : average < 50 ? "bad" : null} />
+        <Stat icon="timer" label="Average score" value={average ?? "—"} hint={scored.length ? `Of ${scored.length} ${scored.length === 1 ? "page" : "pages"} checked; 90 and over is good` : "After the first checks; 90 and over is good"} tone={average === null ? null : average >= 90 ? "good" : average < 50 ? "bad" : null} />
         <Stat icon="hourglass_top" label="Slow to show" value={poorLcp} hint="LCP over 4 seconds" tone={poorLcp ? "bad" : scored.length ? "good" : null} />
         <Stat icon="devices" label="Jumpy layout" value={poorCls} hint="CLS over 0.25" tone={poorCls ? "bad" : scored.length ? "good" : null} />
         <Stat icon="schedule" label="Last check" value={latest ? formatDate(latest) : "—"} hint={`${setting.speedPages} pages a run, each again after a week`} />

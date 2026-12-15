@@ -16,7 +16,7 @@ import { figureGrid } from "../shared";
 export const metadata: Metadata = { title: "SEO links" };
 export const dynamic = "force-dynamic";
 
-const MORE = 40;
+const MORE = 15;
 const isLang = (v: unknown): v is Lang => typeof v === "string" && (LANGS as readonly string[]).includes(v);
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
 
