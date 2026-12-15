@@ -14,7 +14,14 @@ use Yallapp\Store\Checkout;
  * An order item with the getters Site_Orders reads.
  */
 class SiteOrders272Item {
-	public function __construct( private string $name, private int $quantity, private float $total ) {}
+	private $name;
+	private $quantity;
+	private $total;
+	public function __construct( $name, $quantity, $total ) {
+		$this->name     = $name;
+		$this->quantity = $quantity;
+		$this->total    = $total;
+	}
 	public function get_name() {
 		return $this->name;
 	}
