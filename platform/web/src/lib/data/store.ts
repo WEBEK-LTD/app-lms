@@ -452,6 +452,8 @@ export interface DataStore {
   /** 52 `country`: the request's, at sign-up (null when unknown). */
   createClient(input: { userId: string; whatsapp: string; siteUrl: string; country?: string | null; now: Date }): Promise<Client>;
   getClientById(id: string): Promise<Client | null>;
+  /** 274 The clients with these ids (any order; ids not found are left out): one read for a job that looks at many apps. */
+  listClientsByIds(ids: string[]): Promise<Client[]>;
   getClientByUserId(userId: string): Promise<Client | null>;
   updateClient(id: string, patch: ClientPatch, now: Date): Promise<void>;
   listClients(input: { filter: ClientFilter; query?: string; now: Date }): Promise<ClientRow[]>;
@@ -1916,6 +1918,8 @@ export interface DataStore {
   setCrashIssueStatus(id: string, status: CrashIssueStatus, now: Date): Promise<void>;
   /** The runs and the runs with a crash of an app since a day (YYYY-MM-DD, UTC), inclusive. */
   crashSessionTotals(appId: string, sinceDay: string): Promise<{ sessions: number; crashed: number }>;
+  /** 274 The same for every app with runs since that day, in one read (the frequent job's crash watch); apps without runs are left out. */
+  crashSessionTotalsByApp(sinceDay: string): Promise<Map<string, { sessions: number; crashed: number }>>;
 
   // 49 Signed notices to an app's own API
   createApiWebhook(webhook: ApiWebhook): Promise<void>;

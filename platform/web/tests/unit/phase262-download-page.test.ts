@@ -374,7 +374,8 @@ describe("262.5 sending the link", () => {
     // What the limits keep: hashes, never the address.
     const buckets = [...(store as unknown as { rateLimits: Map<string, unknown> }).rateLimits.keys()].join(" ");
     expect(buckets).not.toMatch(/example\.com|5446731942/);
-    expect(recipientKey("s", app.id, "ada@example.com")).not.toContain("ada");
+    // Past the app's ID (a random UUID can hold "ada" itself): no part of the address.
+    expect(recipientKey("s", app.id, "ada@example.com").replace(app.id, "")).not.toMatch(/ada|example/);
   });
 
   it("caps Yallapp's own WhatsApp sender per app per day", async () => {
