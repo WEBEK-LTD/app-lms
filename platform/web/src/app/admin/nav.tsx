@@ -50,6 +50,9 @@ export function AdminNav({ groups, footer }: { groups: AdminNavGroup[]; footer: 
                   <Link
                     key={item.href}
                     href={item.href}
+                    // 279 Not loaded ahead: the menu's 60 links each asked the server for their page on
+                    // every admin page opened, so a page opened with about 60 requests behind it.
+                    prefetch={false}
                     aria-current={current ? "page" : undefined}
                     // A page opened from the menu closes it on phones.
                     onClick={() => setOpen(false)}
