@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { disconnectGscAction, saveSeoSettingsAction } from "@/app/actions/admin-seo";
+import { disconnectGscAction, saveSeoSettingsAction, weeklyReportEmailAction } from "@/app/actions/admin-seo";
 import { Icon } from "@/components/icon";
 import { ReadOnly } from "@/components/read-only";
 import { Badge, btn, formatDateTime, Notice, Section } from "@/components/ui";
@@ -8,7 +8,8 @@ import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { appUrl } from "@/lib/env";
 import { gscClient, gscRedirectUri } from "@/lib/seo-bot/gsc";
-import { gscSetting, MAX_PAGE_BUDGET, seoBotSetting } from "@/lib/seo-bot/settings";
+import { gscSetting, MAX_LINK_PAGES, MAX_PAGE_BUDGET, seoBotSetting } from "@/lib/seo-bot/settings";
+import { MAX_SPEED_PAGES } from "@/lib/seo-bot/speed";
 import { DESC_MAX, DESC_MIN, TITLE_MAX, TITLE_MIN } from "@/lib/seo-bot/text";
 
 export const metadata: Metadata = { title: "SEO settings" };
@@ -18,11 +19,12 @@ const FROM = "/admin/seo/settings";
 
 /** 269 Admin › SEO › Settings: Search Console's connection, how much the bot does a run, Google's suggestions, and its rules. */
 export default async function SeoSettingsPage() {
-  const { adminRole } = await requireAdmin();
+  const { adminRole, email } = await requireAdmin();
   const edit = can(adminRole, "seo.manage");
   const store = await getStore();
   const [setting, gsc] = await Promise.all([seoBotSetting(store), gscSetting(store)]);
   const client = gscClient();
+  const mine = !setting.reportOptOut.some((e) => e.toLowerCase() === email.toLowerCase());
   return (
     <ReadOnly when={!edit} what="change the SEO settings">
       <Section
@@ -99,11 +101,31 @@ export default async function SeoSettingsPage() {
               <span className="font-normal text-muted">Up to {MAX_PAGE_BUDGET}.</span>
             </label>
           </div>
+          <div className="flex flex-wrap gap-4">
+            <label className="flex min-w-[220px] flex-1 flex-col gap-1 text-sm font-semibold">
+              Our pages read for links, a run
+              <input name="linkPages" type="number" min={0} max={MAX_LINK_PAGES} required defaultValue={setting.linkPages} className="input font-normal" />
+              <span className="font-normal text-muted">The link check reads them as visitors get them, six at a time. Every page (the default) finds pages few others link to; 0 switches it off.</span>
+            </label>
+            <label className="flex min-w-[220px] flex-1 flex-col gap-1 text-sm font-semibold">
+              Pages checked for speed, a run
+              <input name="speedPages" type="number" min={0} max={MAX_SPEED_PAGES} required defaultValue={setting.speedPages} className="input font-normal" />
+              <span className="font-normal text-muted">Up to {MAX_SPEED_PAGES}, on phones and computers, with Google PageSpeed Insights. 0 switches it off.</span>
+            </label>
+          </div>
           <label className="flex items-start gap-2.5 text-sm">
             <input type="checkbox" name="suggestions" value="1" defaultChecked={setting.suggestions} className="mt-1" />
             <span>
               <span className="block font-semibold">Use Google&apos;s search suggestions as keywords</span>
               <span className="block text-muted">Off unless switched on: a few requests a run to Google&apos;s suggestion service for our top words.</span>
+            </span>
+          </label>
+          <input type="hidden" name="weeklyEmailShown" value="1" />
+          <label className="flex items-start gap-2.5 text-sm">
+            <input type="checkbox" name="weeklyEmail" value="1" defaultChecked={setting.weeklyEmail} className="mt-1" />
+            <span>
+              <span className="block font-semibold">Email the weekly report to the team</span>
+              <span className="block text-muted">Once a week, to each team member who can manage SEO (each can switch it off for themselves below). The report is on the Overview either way.</span>
             </span>
           </label>
           <div>
@@ -113,6 +135,22 @@ export default async function SeoSettingsPage() {
           </div>
         </form>
       </Section>
+
+      {edit ? (
+        <Section titleId="seo-report" title="Your weekly report" description="What the bot changed, the health score, new issues, the keywords that moved most and the slowest pages, by email each week.">
+          <form action={weeklyReportEmailAction} className="flex flex-wrap items-center gap-3">
+            <input type="hidden" name="from" value={FROM} />
+            <input type="hidden" name="on" value={mine ? "0" : "1"} />
+            <span className="flex min-w-[220px] flex-1 items-center gap-2 text-sm">
+              <Icon name="mail" size={20} className="text-muted" />
+              {!setting.weeklyEmail ? "The weekly email is off for the whole team." : mine ? `It's emailed to you (${email}).` : "You don't get it by email."}
+            </span>
+            <button type="submit" className={`${btn.secondary} h-10`} aria-pressed={mine}>
+              {mine ? "Stop emailing it to me" : "Email it to me"}
+            </button>
+          </form>
+        </Section>
+      ) : null}
 
       <Section titleId="seo-rules" title="The bot's rules">
         <ul className="m-0 flex flex-col gap-1.5 ps-5 text-sm leading-relaxed">
@@ -125,6 +163,7 @@ export default async function SeoSettingsPage() {
           <li>A keyword a page ranks for without saying it, or one competitors use that none of our pages targets, goes into the title or description of the page that fits it best, when the lengths still hold.</li>
           <li>Never the dashboard, sign-in, payment or noindex pages; never company registration details; English, Arabic and Turkish each on their own.</li>
           <li>Every change is logged with an undo; a text the team undid is left alone from then on.</li>
+          <li>A page the team locked, or whose texts the team set in Pages, is never changed by the bot.</li>
         </ul>
       </Section>
     </ReadOnly>

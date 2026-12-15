@@ -1,7 +1,7 @@
 import "server-only";
 import { cache as perRequest } from "react";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
-import { after } from "next/server";
+import { after, connection } from "next/server";
 import type { Lang } from "@/i18n/config";
 import { getStore } from "../data";
 import type { DataStore } from "../data/store";
@@ -91,6 +91,8 @@ export async function redirectFor(lang: Lang, path: string): Promise<{ to: strin
  * language apart).
  */
 export async function redirectOrNotFound(lang: Lang, path: string): Promise<never> {
+  // The answer follows the redirects saved now: a missing address is never kept as a static page.
+  await connection();
   const found = await redirectFor(lang, path);
   if (!found) notFound();
   countHit(found.id);

@@ -92,7 +92,7 @@ const NOTES: Record<string, { tone: "success" | "warn" | "danger" | "info"; text
   competitor_known: { tone: "warn", text: "That page is in the list already." },
   competitor_full: { tone: "warn", text: "The list is full: up to 15 competitors, 6 pages each." },
   settings_saved: { tone: "success", text: "Settings saved." },
-  settings_invalid: { tone: "warn", text: "Changes a run: 0 to 100. Competitor pages a run: 0 to 30." },
+  settings_invalid: { tone: "warn", text: "Changes a run: 0 to 100. Competitor pages a run: 0 to 30. Pages read for links: 0 to 2000. Pages checked for speed: 0 to 20." },
   gsc_connected: { tone: "success", text: "Search Console is connected. The next run reads its queries." },
   gsc_no_property: { tone: "warn", text: "Connected, but this Google account can't read the site's Search Console property. Connect with an account that can." },
   gsc_disconnected: { tone: "success", text: "Search Console is disconnected and Google's access was revoked." },

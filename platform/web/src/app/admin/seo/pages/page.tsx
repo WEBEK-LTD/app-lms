@@ -227,7 +227,7 @@ export default async function SeoPagesPage({ searchParams }: PageProps<"/admin/s
                       <Icon name="smartphone" size={16} className="text-muted" />
                       <ScoreChip score={row.mobile?.score} label="Speed on phones" />
                     </span>
-                    <Icon name="chevron_right" size={20} className="text-muted transition-transform group-hover:translate-x-0.5 rtl:rotate-180" />
+                    <Icon name="chevron_right" size={20} className="text-muted transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </Link>
               </li>

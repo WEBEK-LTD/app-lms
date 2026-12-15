@@ -21,13 +21,15 @@ test("Admin › SEO: settings, competitors, pause, a run, its changes and an und
   await page.getByRole("link", { name: /^SEO/ }).first().click();
   await expect(page.getByRole("heading", { level: 1, name: "SEO" })).toBeVisible();
   const tabs = page.getByRole("navigation", { name: "SEO pages" });
-  await expect(tabs.getByRole("link")).toHaveText(["Overview", "Audit", "Keywords", "Changes", "Competitors", "Settings"]);
+  await expect(tabs.getByRole("link")).toHaveText(["Overview", "Pages", "Audit", "Links", "Speed", "Rankings", "Keywords", "Redirects", "Changes", "Competitors", "Settings"]);
 
   // Settings: Search Console isn't set up on this server; the bot reads no competitor pages in this test.
   await tabs.getByRole("link", { name: "Settings" }).click();
   await expect(page.getByText("Not set up on the server")).toBeVisible();
   await expect(page.getByText("SEARCH_CONSOLE_CLIENT_SECRET")).toBeVisible();
   await page.getByLabel("Competitor pages read a run, at most").fill("0");
+  // 277 Nor our own pages for links (the e2e server would be read page by page).
+  await page.getByLabel("Our pages read for links, a run").fill("0");
   await page.getByRole("button", { name: "Save" }).click();
   await expect(page.getByRole("status")).toContainText("Settings saved.");
   await expect(page.getByLabel("Competitor pages read a run, at most")).toHaveValue("0");
@@ -55,7 +57,7 @@ test("Admin › SEO: settings, competitors, pause, a run, its changes and an und
     await page.getByRole("button", { name: "Run now" }).click();
     await expect(page.getByRole("status")).toContainText(/The SEO bot (ran|started)/, { timeout: 60_000 });
   }
-  await expect(page.getByRole("region", { name: "Last runs" }).getByRole("row").nth(1)).toContainText("Done");
+  await expect(page.getByRole("list", { name: "Last runs" }).getByRole("listitem").first()).toContainText("Done");
   await tabs.getByRole("link", { name: "Changes" }).click();
   await expect(page.getByText("No changes yet.")).toBeVisible();
 
