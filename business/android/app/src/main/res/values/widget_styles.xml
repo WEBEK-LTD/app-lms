@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 275 The home-screen widgets' type: the system's sans serif, figures in
+     medium weight, quiet captions; colours from colors.xml (values-night:
+     dark). Text starts at the start: right to left in Arabic. -->
+<resources>
+    <style name="WidgetText">
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:gravity">start</item>
+    </style>
+
+    <style name="WidgetCaption" parent="WidgetText">
+        <item name="android:textColor">@color/widget_muted</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="WidgetFootnote" parent="WidgetText">
+        <item name="android:textColor">@color/widget_muted</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <style name="WidgetTitle" parent="WidgetText">
+        <item name="android:textColor">@color/widget_ink</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="WidgetFigure" parent="WidgetText">
+        <item name="android:textColor">@color/widget_ink</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <style name="WidgetCount" parent="WidgetText">
+        <item name="android:textColor">@color/widget_ink</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="WidgetRowText" parent="WidgetText">
+        <item name="android:textColor">@color/widget_ink</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+</resources>

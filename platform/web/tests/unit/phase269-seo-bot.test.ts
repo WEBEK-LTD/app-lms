@@ -185,6 +185,38 @@ describe("269 SEO bot: a run", () => {
   });
 });
 
+describe("276 SEO bot: a long run carries on", () => {
+  it("a run halfway after 5 hours carries on instead of staying running with nothing working on it", async () => {
+    const { store, deps, later } = setup();
+    await competitors(store, { competitors: [] });
+    let tick = 0;
+    const stepped = { ...deps, clock: () => (tick += 1000) };
+    const first = await stepSeoBot(stepped, { trigger: "schedule", actor: BOT_ACTOR, budgetMs: 4000 });
+    expect(first.more).toBe(true);
+    const before = (await store.getSeoRun(first.run!.id))!.progress?.factsDone ?? 0;
+    later(5 * 3_600_000);
+    const next = await stepSeoBot(stepped, { trigger: "schedule", actor: BOT_ACTOR, budgetMs: 4000 });
+    expect(next.idle).toBeUndefined();
+    expect(next.run!.id).toBe(first.run!.id);
+    const after = (await store.getSeoRun(first.run!.id))!;
+    expect(after.stage !== "audit" || (after.progress?.factsDone ?? 0) > before).toBe(true);
+  });
+
+  it("a run still running after a day's gap is left, and a new one starts", async () => {
+    const { store, deps, later } = setup();
+    await competitors(store, { competitors: [] });
+    let tick = 0;
+    const stepped = { ...deps, clock: () => (tick += 1000) };
+    const first = await stepSeoBot(stepped, { trigger: "schedule", actor: BOT_ACTOR, budgetMs: 4000 });
+    later(21 * 3_600_000);
+    const next = await stepSeoBot(stepped, { trigger: "schedule", actor: BOT_ACTOR, budgetMs: 4000 });
+    expect(next.run!.id).not.toBe(first.run!.id);
+    const old = (await store.getSeoRun(first.run!.id))!;
+    expect(old.status).toBe("failed");
+    expect(old.summary.notes).toContain("Left unfinished; a new run started.");
+  });
+});
+
 describe("269 SEO bot: pause and undo", () => {
   it("paused, it checks and reads keywords and changes nothing", async () => {
     const { store, deps } = setup();

@@ -40,7 +40,7 @@ export function SeoTabs() {
 /** What the last action did (`?note=`), in a line. */
 const NOTES: Record<string, { tone: "success" | "warn" | "danger" | "info"; text: string }> = {
   ran: { tone: "success", text: "The SEO bot ran. Its changes are on the Changes page." },
-  running: { tone: "info", text: "The SEO bot started and has more to do: it carries on within the hour, or press Run now again." },
+  running: { tone: "info", text: "The SEO bot started and has more to do: it carries on within 10 minutes, or press Run now again." },
   failed: { tone: "danger", text: "The SEO bot stopped with an error. Its run says why; try again later." },
   paused: { tone: "info", text: "The SEO bot is paused: it keeps checking and changes nothing." },
   resumed: { tone: "success", text: "The SEO bot works again." },

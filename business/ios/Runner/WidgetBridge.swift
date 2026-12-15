@@ -11,7 +11,10 @@ import ActivityKit
 ///
 /// - `tr.com.yallapp.business/widget` (lib/core/services/home_widget.dart):
 ///   `configure` keeps the API's address, the widget's token and the
-///   language in the shared keychain item; `refresh` reloads the widget.
+///   language in the shared keychain item; `refresh` reloads the widgets.
+///   275 With the App Group, both also read `GET /widget` here and keep the
+///   figures in the group (WidgetAPI.snapshot) before the widgets reload, so
+///   they show at once; signing out clears them.
 /// - `tr.com.yallapp.business/live` (lib/core/services/live_activity.dart):
 ///   `start` shows a new order while the app is open (the server's
 ///   push-to-start does it otherwise), `end` ends one, `tokens` gives the
@@ -30,11 +33,15 @@ enum WidgetBridge {
         case "configure":
           let api = args?["api"] as? String ?? WidgetShared.read()?.api ?? ""
           let lang = args?["lang"] as? String ?? WidgetShared.read()?.lang ?? "en"
-          WidgetShared.write(.init(api: api, token: args?["token"] as? String, lang: lang))
-          WidgetCenter.shared.reloadAllTimelines()
+          let config = WidgetShared.Config(api: api, token: args?["token"] as? String, lang: lang)
+          WidgetShared.write(config)
+          WidgetSnapshot.config = config.token == nil ? nil : config
+          // 275 Signed out: nothing of the shop stays in the App Group either.
+          if config.token == nil, WidgetShared.groupDefaults != nil { WidgetAPI.clearCache() }
+          WidgetSnapshot.reload()
           result(nil)
         case "refresh":
-          WidgetCenter.shared.reloadAllTimelines()
+          WidgetSnapshot.reload()
           result(nil)
         default:
           result(FlutterMethodNotImplemented)
@@ -74,6 +81,29 @@ enum WidgetBridge {
   }
 }
 
+/// 275 The app's side of the App Group: the latest figures read with the
+/// token the app just handed over, then every widget reloads. Without the
+/// group the widgets simply reload and read for themselves (214).
+enum WidgetSnapshot {
+  /// The settings the app handed over while it runs (also when the keychain
+  /// item can't be read back).
+  static var config: WidgetShared.Config?
+  private static var reading: Task<Void, Never>?
+
+  static func reload() {
+    guard WidgetShared.groupDefaults != nil, let config = config ?? WidgetShared.read(), config.token != nil else {
+      WidgetAPI.expire()
+      WidgetCenter.shared.reloadAllTimelines()
+      return
+    }
+    reading?.cancel()
+    reading = Task {
+      await WidgetAPI.snapshot(config)
+      WidgetCenter.shared.reloadAllTimelines()
+    }
+  }
+}
+
 /// 214 Reloads the widget when a push arrives in the background; the push
 /// goes on to the other plugins (Firebase) as before.
 final class WidgetPush: NSObject, FlutterPlugin {
@@ -86,6 +116,8 @@ final class WidgetPush: NSObject, FlutterPlugin {
     _ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable: Any],
     fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void
   ) -> Bool {
+    // 275 Read anew: the figures kept a moment ago are older than this order.
+    WidgetAPI.expire()
     WidgetCenter.shared.reloadAllTimelines()
     return false
   }
