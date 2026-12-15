@@ -170,7 +170,7 @@ function Hero({ shape, t, ui, lang, demoHref }: { shape: StoryShape; t: StoryTex
             </a>
           </div>
           <p className="m-0 max-w-[600px] border-s-2 border-[var(--accent)] ps-4 text-[15px] leading-relaxed text-white/75">
-            <span className="mb-1 block text-xs font-bold tracking-[0.8px] text-[var(--accent)] uppercase">{demoHref ? ui.realScreen : ui.realScreenApp}</span>
+            <span className="mb-1 block text-xs font-bold tracking-[0.8px] text-[var(--accent)] uppercase">{demoHref && !shape.appScreens ? ui.realScreen : ui.realScreenApp}</span>
             {t.cast}
           </p>
         </div>
@@ -546,7 +546,7 @@ function Compare({ id, t, ui, lang, published }: { id: StoryId; t: StoryText; ui
 }
 
 function DemoBand({ shape, ui, lang }: { shape: StoryShape; ui: StoryUi; lang: Lang }) {
-  // 266 No demo app (the car showroom): the band starts a project in Studio instead.
+  // 266 No demo app: the band starts a project in Studio instead (278 none such now; the car showroom has its demo).
   if (!shape.demos.length) {
     return (
       <section className="on-dark relative overflow-hidden bg-[#0b0a1f] text-white" aria-labelledby="story-demo">

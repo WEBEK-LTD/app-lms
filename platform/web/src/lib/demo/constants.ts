@@ -64,6 +64,16 @@ export const PREMIUM_ACADEMY_DEMO = "premium_academy" as const;
 export const PREMIUM_ACADEMY_TEMPLATE = "academy_premium";
 
 /**
+ * 278 The car showroom's demo (Majd Motors): the car showroom kind's own
+ * demo, on /demo/studio, the project its lead template Majd (266, the night
+ * gallery, lib/studio/showroom-premium.ts) starts, which the demo app keeps
+ * as its design, as the premium academy keeps its template.
+ */
+export const SHOWROOM_DEMO = "car_showroom" as const;
+/** 278 Majd, the template the showroom's demo app is and keeps as its design. */
+export const SHOWROOM_DEMO_TEMPLATE = "showroom_majd";
+
+/**
  * 131.20 Leqaa, the flower shop (lib/studio/demo-designs/leqaa-signature.ts):
  * a Studio demo of the store kind (the store engine, no vertical), as the
  * premium academy is of the academy's: a store needs nothing a flower shop
@@ -122,7 +132,7 @@ export const ELECTRONICS_DEMO = "electronics" as const satisfies ShopTypeDemo;
 export const MOBILES_DEMO = "mobiles" as const satisfies ShopTypeDemo;
 export const COMPUTERS_DEMO = "computers" as const satisfies ShopTypeDemo;
 
-export type StudioDemoId = Extract<AppType, "delivery" | "food" | "rides" | "school" | "travel"> | Extract<AppVertical, "taxi" | "instructors" | "marketplace"> | typeof PREMIUM_ACADEMY_DEMO | typeof FLOWER_SHOP_DEMO | ShopTypeDemo;
+export type StudioDemoId = Extract<AppType, "delivery" | "food" | "rides" | "school" | "travel" | "car_showroom"> | Extract<AppVertical, "taxi" | "instructors" | "marketplace"> | typeof PREMIUM_ACADEMY_DEMO | typeof FLOWER_SHOP_DEMO | ShopTypeDemo;
 
 /** 208 The Studio demos of a template rather than a kind (a store told apart by its look A, 223 or its main look C): Leqaa and the shop types', their look A by their id. */
 export const STORE_TEMPLATE_DEMOS: Readonly<Record<typeof FLOWER_SHOP_DEMO | ShopTypeDemo, string>> = { [FLOWER_SHOP_DEMO]: FLOWER_SHOP_TEMPLATE, ...SHOP_TYPE_DEMOS };
@@ -134,11 +144,11 @@ export const STORE_TEMPLATE_LABELS: Readonly<Record<typeof FLOWER_SHOP_DEMO | Sh
 export function isStoreTemplateDemo(id: string): id is typeof FLOWER_SHOP_DEMO | ShopTypeDemo {
   return Object.hasOwn(STORE_TEMPLATE_DEMOS, id);
 }
-// 235 The community engine has no demo app of its own yet (its demo is the Studio template's); 260 nor has the car showroom.
-export type DemoId = Exclude<AppType, StudioDemoId | "community" | "car_showroom"> | Extract<AppVertical, "clinic" | "restaurant" | "fitness"> | StudioDemoId;
+// 235 The community engine has no demo app of its own yet (its demo is the Studio template's). 278 The car showroom has (a Studio demo, its template Majd).
+export type DemoId = Exclude<AppType, StudioDemoId | "community"> | Extract<AppVertical, "clinic" | "restaurant" | "fitness"> | StudioDemoId;
 
 /** The kinds only Studio offers (lib/studio/section.ts STUDIO_ONLY_KINDS). */
-const STUDIO_DEMO_KINDS: readonly string[] = ["delivery", "food", "rides", "taxi", "school", "instructors", "marketplace", "travel", PREMIUM_ACADEMY_DEMO, FLOWER_SHOP_DEMO, ...Object.keys(SHOP_TYPE_DEMOS)];
+const STUDIO_DEMO_KINDS: readonly string[] = ["delivery", "food", "rides", "taxi", "school", "instructors", "marketplace", "travel", SHOWROOM_DEMO, PREMIUM_ACADEMY_DEMO, FLOWER_SHOP_DEMO, ...Object.keys(SHOP_TYPE_DEMOS)];
 
 export function isStudioDemo(id: DemoId): id is StudioDemoId {
   return STUDIO_DEMO_KINDS.includes(id);

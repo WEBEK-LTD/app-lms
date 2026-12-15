@@ -58,8 +58,10 @@ export interface StoryShape {
   icon: IconName;
   /** The page's own colour, on its dark scenes. */
   accent: string;
-  /** Its demos on /demo/studio, the first the main one; 266 none (the car showroom): it starts a project in Studio instead. */
+  /** Its demos on /demo/studio, the first the main one; 266 none: it starts a project in Studio instead (278 the car showroom now has its demo, Majd Motors). */
   demos: StudioDemoId[];
+  /** 278 Its screens are the app's in several templates, not only its demo's (the car showroom's Majd and Raya): the hero calls them the app's. */
+  appScreens?: boolean;
   /** 266 A screen shown in Arabic in its place on the Arabic page, where the site has it. */
   arabic?: Partial<Record<AppScreen, AppScreen>>;
   /** The solution pages it tells the story of, which link to it. */
@@ -651,13 +653,14 @@ export const STORIES: Record<StoryId, StoryShape> = {
     bundle: ["smartphone", "dashboard_customize", "web"],
     finale: { photo: "computers-desk", screen: "nawah-home" },
   },
-  // 266 The car showroom: a day with Majd Motors' app (Majd by night, Raya by day), no demo to try.
+  // 266 The car showroom: a day with Majd Motors' app (Majd by night, Raya by day). 278 Its demo, Majd Motors in Majd, to try.
   "car-showroom": {
     id: "car-showroom",
     icon: "directions_car",
     // Majd's champagne, on its night.
     accent: "#C8A96A",
-    demos: [],
+    demos: ["car_showroom"],
+    appScreens: true,
     solutions: ["car-showroom"],
     hero: { photo: "showroom-rain", screens: ["showroom-majd-home", "showroom-raya-home"] },
     arabic: { "showroom-majd-home": "showroom-majd-home-ar", "showroom-raya-home": "showroom-raya-home-ar" },

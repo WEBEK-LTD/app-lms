@@ -1,7 +1,7 @@
 import type { DataStore } from "../data/store";
 import type { App, DemoPurgeCounts, ListingInquiry } from "../data/types";
 import { listDemoApps } from "./apps";
-import { DEMO_RETENTION_HOURS, DEMO_SIGN_IN, DEMO_USER_NAME, BEAUTY_DEMO, CLOTHES_DEMO, KIDS_DEMO, TOYS_DEMO, MOBILES_DEMO, COMPUTERS_DEMO, ELECTRONICS_DEMO, demoIdOf, FLOWER_SHOP_DEMO } from "./constants";
+import { DEMO_RETENTION_HOURS, DEMO_SIGN_IN, DEMO_USER_NAME, BEAUTY_DEMO, CLOTHES_DEMO, KIDS_DEMO, TOYS_DEMO, MOBILES_DEMO, COMPUTERS_DEMO, ELECTRONICS_DEMO, demoIdOf, FLOWER_SHOP_DEMO, SHOWROOM_DEMO } from "./constants";
 import { refreshClothesSale } from "./clothes-entries";
 // 209 Cosmetics
 import { refreshBeautySale } from "./beauty-entries";
@@ -19,13 +19,15 @@ import { refreshMarketplaceDemo, savedZadPictures } from "./marketplace";
 import { refreshSchoolDay } from "./school";
 import { cleanDemoTeacher } from "./teachers";
 import { refreshTravelDemo } from "./travel";
+import { seedShowroomVisitor } from "./showroom";
 
 /**
  * Keeping the demo apps tidy (roadmap 16). Visitors share one account in
  * each demo app, so what they add (orders, bookings, messages, favorites,
  * enrolments, progress; 110.5 a teacher's courses, follows and teacher
  * reviews, what they wrote as the school's teacher; 115.15 the multi-vendor
- * demo's orders) is deleted a day later
+ * demo's orders; 278 the car showroom's rentals, test drives, cars offered
+ * and questions) is deleted a day later
  * by the daily job, and their phones are signed out after a day without use.
  */
 
@@ -73,6 +75,11 @@ export async function cleanDemoActivity(store: DataStore, now: Date): Promise<De
     if (id === ELECTRONICS_DEMO) await refreshElectronicsSale(store, app, now);
     // 126 Safra: the flights twelve weeks ahead, and the demo number's trip from today.
     if (id === "travel") report.deleted += await refreshTravelDemo(store, app, await store.getHostedUserByPhone(app.id, DEMO_SIGN_IN.e164), now);
+    // 278 Majd Motors: visitors' rentals, test drives, offered cars and questions after a day (the store's purge); the demo number's own from today.
+    if (id === SHOWROOM_DEMO) {
+      const visitor = await store.getHostedUserByPhone(app.id, DEMO_SIGN_IN.e164);
+      if (visitor) await seedShowroomVisitor(store, app, visitor, now);
+    }
     // The shared account goes back to its name, should anything have changed it.
     const user = await store.getHostedUserByPhone(app.id, DEMO_SIGN_IN.e164);
     if (user && (user.name !== DEMO_USER_NAME || user.email !== null || user.city !== null)) {

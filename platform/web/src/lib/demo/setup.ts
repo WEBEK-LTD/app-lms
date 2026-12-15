@@ -23,7 +23,7 @@ import { demoDesign, demoStudioContext } from "./look";
 import { DEMO_TAB_BARS, demoStudioScreens } from "./screens";
 import type { LayoutBlock, LayoutContent } from "../pages/types";
 import { clearPlatformSettingsCache, platformSetting } from "../settings/platform";
-import { ALL_DEMO_TYPES, BEAUTY_DEMO, CLOTHES_DEMO, KIDS_DEMO, TOYS_DEMO, MOBILES_DEMO, COMPUTERS_DEMO, ELECTRONICS_DEMO, DEMO_ACCOUNT, DEMO_LICENSE_UNTIL, DEMO_SIGN_IN, DEMO_USER_NAME, demoIdOf, demoKind, FLOWER_SHOP_DEMO, isStoreTemplateDemo, isStudioDemo, PREMIUM_ACADEMY_DEMO, PREMIUM_ACADEMY_TEMPLATE, type DemoId } from "./constants";
+import { ALL_DEMO_TYPES, BEAUTY_DEMO, CLOTHES_DEMO, KIDS_DEMO, TOYS_DEMO, MOBILES_DEMO, COMPUTERS_DEMO, ELECTRONICS_DEMO, DEMO_ACCOUNT, DEMO_LICENSE_UNTIL, DEMO_SIGN_IN, DEMO_USER_NAME, demoIdOf, demoKind, FLOWER_SHOP_DEMO, isStoreTemplateDemo, isStudioDemo, PREMIUM_ACADEMY_DEMO, PREMIUM_ACADEMY_TEMPLATE, SHOWROOM_DEMO, SHOWROOM_DEMO_TEMPLATE, type DemoId } from "./constants";
 import { CLOTHES_COMMERCE, CLOTHES_CURRENCY, CLOTHES_FREE_SHIPPING_OVER_CENTS, CLOTHES_SHIPPING_CENTS } from "./clothes";
 // 209 Kids' clothes
 import { KIDS_COMMERCE, KIDS_CURRENCY, KIDS_FREE_SHIPPING_OVER_CENTS, KIDS_SHIPPING_CENTS } from "./kids";
@@ -73,6 +73,8 @@ import { refreshSchoolDay, syncSchoolStructure } from "./school";
 import { ACADEMY_TEACHERS, syncAcademyTeachers, TEACHERS_CURRENCY } from "./teachers";
 import { staffAppKindOf } from "../school/staff-app";
 import { seedDemoTrip, syncTravelDemo } from "./travel";
+// 278 Majd Motors, the car showroom's demo.
+import { seedShowroomVisitor, SHOWROOM_DEMO_CURRENCY, syncShowroomDemo } from "./showroom";
 
 /**
  * Creates or refreshes the demo apps (roadmap 16, the admin's Demo apps
@@ -182,6 +184,8 @@ async function setupApp(deps: DemoSetupDeps, client: Client, id: DemoId): Promis
     ...(isStudioDemo(id) ? { section: "studio" as const } : {}),
     // 123 The premium academy keeps the template it started from, which tells it apart from the academy's own demo.
     ...(id === PREMIUM_ACADEMY_DEMO ? { design: PREMIUM_ACADEMY_TEMPLATE } : {}),
+    // 278 Majd Motors keeps the template it is, Majd (the car showroom's lead template), as a project started from it does.
+    ...(id === SHOWROOM_DEMO ? { design: SHOWROOM_DEMO_TEMPLATE } : {}),
     // 131.20 Leqaa keeps its look A, which tells it apart from the store's own demo; 208 so does each shop type's demo (223 its main look: C where it has one).
     ...(isStoreTemplateDemo(id) ? { design: mainTemplateOf(id) } : {}),
     appName: brand.appName,
@@ -219,6 +223,9 @@ async function setupApp(deps: DemoSetupDeps, client: Client, id: DemoId): Promis
   } else if (content === "travel") {
     // 126 Safra's bookings paid now, on the demo payment page.
     patch.catalogSettings = { currency: "USD", shippingCents: 0, freeShippingOverCents: null, payment: null };
+  } else if (content === "showroom") {
+    // 278 Majd Motors' rentals in riyals, paid on the demo payment page.
+    patch.catalogSettings = { currency: SHOWROOM_DEMO_CURRENCY, shippingCents: 0, freeShippingOverCents: null, payment: null };
   } else if (content === "school") {
     // 110.5 Nakhla School's fees, paid on the demo payment page.
     patch.catalogSettings = { currency: "EGP", shippingCents: 0, freeShippingOverCents: null, payment: null };
@@ -355,6 +362,8 @@ async function setupApp(deps: DemoSetupDeps, client: Client, id: DemoId): Promis
   if (content === "campaigns") await syncCampaigns(deps, client.id, saved);
   // 126 Safra: its hotels, rooms and twelve weeks of flights.
   if (content === "travel") await syncTravelDemo(deps, saved);
+  // 278 Majd Motors: its settings and its cars.
+  if (content === "showroom") await syncShowroomDemo(deps, client.id, saved);
   await publishPages(deps, client.id, saved);
 
   // The account every visitor signs in to.
@@ -365,6 +374,11 @@ async function setupApp(deps: DemoSetupDeps, client: Client, id: DemoId): Promis
   if (content === "travel") {
     const visitor = await store.getHostedUserByPhone(saved.id, DEMO_SIGN_IN.e164);
     if (visitor) await seedDemoTrip(store, saved, visitor, now);
+  }
+  // 278 The demo number's day at Majd Motors: its rental, test drive, question, offered car and saved cars.
+  if (content === "showroom") {
+    const visitor = await store.getHostedUserByPhone(saved.id, DEMO_SIGN_IN.e164);
+    if (visitor) await seedShowroomVisitor(store, saved, visitor, now);
   }
   return { app: saved, created: !existing };
 }
@@ -558,6 +572,8 @@ export async function demoLayout(deps: Pick<DemoSetupDeps, "assetUrl" | "now">, 
   const signIn = demoSignInBlock();
   // 123 The premium academy: the project its template starts, with how to sign in to the demo on its home (128 at its end).
   if (demoIdOf(app) === PREMIUM_ACADEMY_DEMO) return premiumAcademyLayout(deps, { ...app, appName: brand.appName }, base, signIn);
+  // 278 Majd Motors: the project Majd starts, the same way.
+  if (demoIdOf(app) === SHOWROOM_DEMO) return showroomLayout(deps, { ...app, appName: brand.appName }, base, signIn);
   const [home, ...rest] = designed.pages;
   // After the welcome banner, as before.
   const blocks = home!.blocks[0]?.id === "demo-banner" ? [home!.blocks[0], signIn, ...home!.blocks.slice(1)] : [signIn, ...home!.blocks];
@@ -608,6 +624,26 @@ function premiumAcademyLayout(deps: Pick<DemoSetupDeps, "now">, app: App, base: 
   return {
     ...started,
     appearance: { ...started.appearance, theme_mode: "system", user_can_change_mode: true },
+    languages: { default: "en", available: [...brand.languages] },
+    pages: started.pages.map((p) => (p.slug === "home" ? { ...p, blocks: [], studio: home } : p)),
+  };
+}
+
+/**
+ * 278 Majd Motors is the project its template, Majd, starts (lib/studio/
+ * start.ts): its tabs, floating bar, screens' pages and night look, with
+ * how to sign in to the demo at the end of its home, in the demo's
+ * languages. It opens at night, as Majd does, and the person may change it.
+ */
+function showroomLayout(deps: Pick<DemoSetupDeps, "now">, app: App, base: LayoutContent, signIn: LayoutBlock): LayoutContent {
+  const brand = DEMO_BRANDS[SHOWROOM_DEMO];
+  const template = TEMPLATES.find((t) => t.id === SHOWROOM_DEMO_TEMPLATE)!;
+  const ctx = demoStudioContext(SHOWROOM_DEMO, appUrl(), itemSourcesFor(app)[0] ?? null);
+  const started = startLayout(app, template, base, deps.now, ctx, null);
+  const home = demoStudioPage(SHOWROOM_DEMO, ctx, [signIn]);
+  return {
+    ...started,
+    appearance: { ...started.appearance, user_can_change_mode: true },
     languages: { default: "en", available: [...brand.languages] },
     pages: started.pages.map((p) => (p.slug === "home" ? { ...p, blocks: [], studio: home } : p)),
   };

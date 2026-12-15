@@ -123,21 +123,26 @@ export function RefreshAllDemos({ demos, label, doneText, confirm = false }: { d
   );
 }
 
-/** One demo's "Refresh", saying how it went. */
-export function RefreshDemoButton({ demo }: { demo: DemoToRefresh }) {
+/**
+ * One demo's "Refresh", saying how it went. 278 "Create" for a demo not
+ * made yet (Majd Motors after its deploy): only that one, the others left
+ * as they are, and nothing to lose, so not asked first.
+ */
+export function RefreshDemoButton({ demo, create = false }: { demo: DemoToRefresh; create?: boolean }) {
   const { steps, running, run } = useDemoRefresh([demo]);
   const step = steps[demo.type];
   return (
     <span className="flex flex-col gap-1">
-      <button type="button" onClick={() => window.confirm(REFRESH_DEMO_CONFIRM) && void run()} disabled={running} className={`${btn.secondary} h-10 px-4 text-sm`}>
+      <button type="button" onClick={() => (create || window.confirm(REFRESH_DEMO_CONFIRM)) && void run()} disabled={running} className={`${create ? btn.primary : btn.secondary} h-10 px-4 text-sm`}>
         {running ? (
           <>
             <Icon name="progress_activity" size={20} className="animate-spin" />
-            Refreshing…
+            {create ? "Creating…" : "Refreshing…"}
           </>
         ) : (
           <>
-            Refresh<span className="sr-only"> {demo.name}</span>
+            {create ? "Create" : "Refresh"}
+            <span className="sr-only"> {demo.name}</span>
           </>
         )}
       </button>

@@ -21,6 +21,7 @@ import { businessOf, hasLookShot, lookShotName, productOf, screensOf, startLooks
 import type { SignatureLook } from "@/lib/studio/demo-designs/signature";
 import { dashboardText, type DashboardText } from "@/lib/dashboard-lang";
 import { demoGuideFor, screenAltFor } from "@/lib/marketing-lang";
+import { WEBP_SCREENS } from "@/lib/marketing";
 import { DemoLoop } from "./demo-loop";
 
 /**
@@ -66,8 +67,9 @@ export function Phone({ src, alt, width, height, border, radius, frame = "#0E0D2
   );
 }
 
+/** A screen's picture in public/screens (278 Majd Motors' are small WebP pictures, lib/marketing.ts). */
 export function screenSrc(screen: string): string {
-  return `/screens/${screen}.png`;
+  return `/screens/${screen}.${WEBP_SCREENS.has(screen) ? "webp" : "png"}`;
 }
 
 /** The demo's screens with their descriptions in the dashboard's language. */

@@ -372,12 +372,13 @@ test("103R the Studio demo has its own page; the regular demo stays as it is", a
   // 130.49 Each Studio demo in its two looks, light and dark, in place of the café.
   await expect(page.getByRole("heading", { level: 2, name: "A café designed in Studio" })).toHaveCount(0);
   // 131.20 And Leqaa, the flower shop: ten; 208 and Lujain, the clothes shop: eleven; 209 210 211 and the nine other shop types: twenty.
+  // 278 Majd Motors has no looks of its own (its template Majd): still twenty.
   await expect(page.locator("[data-studio-looks]")).toHaveCount(20);
   await expect(page.getByRole("heading", { level: 3, name: "Two looks to start from" }).first()).toBeVisible();
   await expect(page.locator('[data-studio-looks="food-delivery"] figcaption')).toHaveText(["Look A · Dark", "Look B · Light", "Look B · Dark"]);
   // Studio's own project types as demo apps, signed in to with the shared demo number.
   await expect(page.getByTestId("demo-phone")).toHaveText("+1 202 555 0123");
-  for (const name of ["Sahm Express", "Sofra Eats", "Zad", "Masar Rides", "Lamha Taxi", "Nakhla School", "Rawaq Academy", "Leqaa", "Lujain", "Velours", "Toota", "Toot", "Sakan", "Ghurza", "Rukn", "Madar", "Nova", "Nawah"]) await expect(page.getByRole("heading", { level: 2, name, exact: true })).toBeVisible();
+  for (const name of ["Sahm Express", "Sofra Eats", "Zad", "Masar Rides", "Lamha Taxi", "Nakhla School", "Rawaq Academy", "Leqaa", "Lujain", "Velours", "Toota", "Toot", "Sakan", "Ghurza", "Rukn", "Madar", "Nova", "Nawah", "Majd Motors"]) await expect(page.getByRole("heading", { level: 2, name, exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "The editor behind them" })).toBeVisible();
   for (const screen of [
     "food-delivery-sig-a-home-dark",
@@ -450,14 +451,15 @@ test("130.49 a Studio kind's solution page shows its demo as it is now, in its t
   for (const screen of ["delivery-send", "school-today", "school-homework"]) await expect(page.locator(`main img[src*="${screen}.png"]`)).toHaveCount(0);
 });
 
-test("260.8 the car showroom's page shows the app's own screens, its photos and its three templates, in each language", async ({ page }) => {
+test("260.8 the car showroom's page shows the app's own screens, its photos, its three templates and (278) its demo, in each language", async ({ page }) => {
   await page.goto("/solutions/car-showroom");
   for (const screen of ["showroom-diwan-home", "showroom-cars", "showroom-car", "showroom-rent"]) await expect(page.locator(`main img[src*="${screen}.webp"]`).first()).toBeVisible();
   const templates = page.locator("#templates");
   await expect(templates.getByRole("heading", { level: 3 })).toHaveText(["Diwan", "Mizan", "Layan"]);
   for (const screen of ["showroom-diwan-home", "showroom-mizan-home", "showroom-layan-home"]) await expect(templates.locator(`img[src*="${screen}.webp"]`)).toHaveCount(1);
   await expect(page.locator('main img[src*="showroom-photos"]')).toHaveCount(3);
-  await expect(page.locator('main a[href*="/demo/studio#"]')).toHaveCount(0);
+  // 278 Its demo app now: the page's demo box leads to Majd Motors on Studio's demo page.
+  await expect(page.locator('main a[href="/demo/studio#car-showroom"]')).toHaveCount(1);
   await page.goto("/ar/solutions/car-showroom");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("معرضك مفتوح على هاتف كل عميل");
   await expect(page.locator("#templates").getByRole("heading", { level: 3 })).toHaveText(["ديوان", "ميزان", "ليان"]);

@@ -7796,7 +7796,7 @@ export class MysqlStore implements DataStore {
     const s = schema;
     // Each statement is limited to these apps (all the demo apps at once: one query per table); messages and refresh tokens cascade.
     const ids = typeof appId === "string" ? [appId] : [...new Set(appId)];
-    if (ids.length === 0) return { travelBookings: 0, teacherFollows: 0, teacherReviews: 0, shipments: 0, foodOrders: 0, rides: 0, questions: 0, reviews: 0, donations: 0, orders: 0, appointments: 0, inquiries: 0, favorites: 0, enrollments: 0, progress: 0, devices: 0, notifications: 0, classBookings: 0, memberships: 0, tickets: 0 };
+    if (ids.length === 0) return { showroom: 0, travelBookings: 0, teacherFollows: 0, teacherReviews: 0, shipments: 0, foodOrders: 0, rides: 0, questions: 0, reviews: 0, donations: 0, orders: 0, appointments: 0, inquiries: 0, favorites: 0, enrollments: 0, progress: 0, devices: 0, notifications: 0, classBookings: 0, memberships: 0, tickets: 0 };
     // 28 Tickets first: a ticket of a deleted order goes with it.
     const [tickets] = await this.run((db) => db.delete(s.eventTickets).where(and(inArray(s.eventTickets.appId, ids), lt(s.eventTickets.createdAt, before))));
     const [orders] = await this.run((db) => db.delete(s.catalogOrders).where(and(inArray(s.catalogOrders.appId, ids), lt(s.catalogOrders.createdAt, before))));
@@ -7863,7 +7863,16 @@ export class MysqlStore implements DataStore {
     await this.run((db) => db.delete(s.travelAlerts).where(and(inArray(s.travelAlerts.appId, ids), lt(s.travelAlerts.createdAt, before))));
     // 210 Visitors' custom-order requests.
     await this.run((db) => db.delete(s.storeRequests).where(and(inArray(s.storeRequests.appId, ids), lt(s.storeRequests.createdAt, before))));
+    // 278 The car showroom demo's: visitors' rentals (its own sample rental stays), test drives, cars offered, inquiries and saved cars.
+    const [showroomRentals] = await this.run((db) =>
+      db.delete(s.showroomRentals).where(and(inArray(s.showroomRentals.appId, ids), eq(s.showroomRentals.sample, false), lt(s.showroomRentals.createdAt, before))),
+    );
+    const [showroomDrives] = await this.run((db) => db.delete(s.showroomTestDrives).where(and(inArray(s.showroomTestDrives.appId, ids), lt(s.showroomTestDrives.createdAt, before))));
+    const [showroomOffered] = await this.run((db) => db.delete(s.showroomSellRequests).where(and(inArray(s.showroomSellRequests.appId, ids), lt(s.showroomSellRequests.createdAt, before))));
+    const [showroomInquiries] = await this.run((db) => db.delete(s.showroomInquiries).where(and(inArray(s.showroomInquiries.appId, ids), lt(s.showroomInquiries.createdAt, before))));
+    await this.run((db) => db.delete(s.showroomSaved).where(and(inArray(s.showroomSaved.appId, ids), lt(s.showroomSaved.createdAt, before))));
     return {
+      showroom: showroomRentals.affectedRows + showroomDrives.affectedRows + showroomOffered.affectedRows + showroomInquiries.affectedRows,
       travelBookings: travelBookings.affectedRows,
       teacherFollows: teacherFollows.affectedRows,
       teacherReviews: teacherReviews.affectedRows,

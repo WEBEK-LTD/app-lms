@@ -1093,6 +1093,14 @@ export const PICTURES = {
     to: "#C9A063",
     shapes: [c(116, 30, 16, "#FFFFFF", 0.7), r(-80, 74, 260, 30, 0, "#0E1424", 0.85), ...[0, 1, 2, 3].map((i) => r(-40 + i * 52, 84, 30, 2.5, 1.2, "#C9A063", 0.8)), ...plane("#0E1424", -26, -14)],
   },
+
+  // 278 Majd Motors, the car showroom's demo: a champagne car on a night floor, Majd's near black and bone.
+  "icon-showroom": { from: "#1C1915", to: "#0B0A09", shapes: [r(14, 76, 72, 2, 1, "#C8A96A", 0.6), ...car("#C8A96A", "#161411", 0, -2, 0.95)] },
+  "banner-showroom": {
+    from: "#2A2621",
+    to: "#0B0A09",
+    shapes: [r(-80, 80, 260, 24, 0, "#161411", 0.9), r(-40, 79, 240, 1.5, 0.75, "#C8A96A", 0.7), c(40, 30, 30, "#F1ECE3", 0.06), ...car("#F1ECE3", "#161411", 40, 8, 1.05)],
+  },
 } satisfies Record<string, Art>;
 
 /** 126 A plane seen from above, nose to the top right. */
