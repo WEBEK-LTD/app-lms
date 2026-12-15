@@ -93,6 +93,32 @@ function SaveButton({ dirty }: { dirty: boolean }) {
 
 const letters = (text: string) => [...text.replace(/\s+/g, " ").trim()].length;
 
+/**
+ * The typed share image, only when it can be shown as a picture: an https
+ * address or one of the site's own paths. Anything else (javascript:, data:,
+ * //other-host) shows the placeholder instead.
+ */
+function previewImage(typed: string): string | null {
+  const value = typed.trim();
+  if (value.startsWith("https://")) {
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" ? url.href : null;
+    } catch {
+      return null;
+    }
+  }
+  if (value.startsWith("/") && !value.startsWith("//") && !value.includes("\\")) {
+    try {
+      const url = new URL(value, "https://site.invalid");
+      return url.host === "site.invalid" ? `${url.pathname}${url.search}` : null;
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
 export function PageEditor(props: EditorProps) {
   const [title, setTitle] = useState(props.title);
   const [description, setDescription] = useState(props.description);
@@ -117,7 +143,7 @@ export function PageEditor(props: EditorProps) {
   const descriptionWidth = measure(shownDescription.replace(/\s+/g, " ").trim(), limits.descriptionFont);
   const crumb = breadcrumbOf(props.url);
   const dirty = title !== props.title || description !== props.description || image !== props.image;
-  const imageShown = image.trim() && /^(https:\/\/|\/(?!\/))/.test(image.trim()) ? image.trim() : null;
+  const imageShown = previewImage(image);
   const field = "input w-full font-normal leading-relaxed";
 
   return (
