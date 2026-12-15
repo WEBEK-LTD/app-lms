@@ -72,8 +72,8 @@ function demoApp(id: StudioDemoId): App {
 }
 
 describe("the bot makes a Studio project: the chosen demo, exactly", () => {
-  // 123 The premium academy's demo is no kind of its own: the bot makes an academy, and the premium academy is a Studio template; 131.20 Leqaa likewise (a shop, and its looks are a store's templates); 208 so is every shop type's demo (Lujain).
-  it.each(STUDIO_DEMO_TYPES.filter((id) => id !== "premium_academy" && !isStoreTemplateDemo(id)))("%s", async (id) => {
+  // 123 The premium academy's demo is no kind of its own: the bot makes an academy, and the premium academy is a Studio template; 131.20 Leqaa likewise (a shop, and its looks are a store's templates); 208 so is every shop type's demo (Lujain); 278 and Majd Motors (the car showroom's template Majd, one of its five).
+  it.each(STUDIO_DEMO_TYPES.filter((id) => id !== "premium_academy" && id !== "car_showroom" && !isStoreTemplateDemo(id)))("%s", async (id) => {
     const store = new MemoryStore();
     const kind = demoKind(id);
     const { app, open, layout } = await make(store, { kind: kind.id, name: DEMO_BRANDS[id].appName });

@@ -176,10 +176,11 @@ describe("131.40 the flower shop's story", () => {
 });
 
 describe("266 the car showroom's story", () => {
-  it("is Majd's and Raya's: their real screens, the five templates newest first, its own photos and no demo", async () => {
+  it("is Majd's and Raya's: their real screens, the five templates newest first, its own photos and (278) Majd Motors, its demo", async () => {
     const { storyOfSolution } = await import("@/site/story/links");
     const shape = STORIES["car-showroom"];
-    expect(shape.demos).toEqual([]);
+    expect(shape.demos).toEqual(["car_showroom"]);
+    expect(shape.appScreens).toBe(true);
     expect(storyOfSolution("car-showroom")).toBe("car-showroom");
     expect(shape.hero.screens).toEqual(["showroom-majd-home", "showroom-raya-home"]);
     expect(storyScreens(shape).every((s) => s.startsWith("showroom-"))).toBe(true);
@@ -198,11 +199,14 @@ describe("266 the car showroom's story", () => {
   });
 
   for (const lang of LANGS) {
-    it(`${lang}: draws the test drive, the deposit, the car offered and the answer, starts in Studio, and shows Arabic screens in Arabic`, async () => {
+    it(`${lang}: draws the test drive, the deposit, the car offered and the answer, opens Majd Motors' demo, and shows Arabic screens in Arabic`, async () => {
       const html = await render(lang, "car-showroom");
       const copy = storyCopyFor(lang);
       const art = copy.ui.art;
-      for (const words of [art.driveTitle, art.rentHeld, art.sellPhotos, art.askReply, copy.ui.startTitle, copy.ui.realScreenApp]) expect(html).toContain(escape(words));
+      // 278 Its "Try the demo" opens Majd Motors on /demo/studio, as the other stories open theirs; its hero's screens are still the app's own (Majd's and Raya's).
+      for (const words of [art.driveTitle, art.rentHeld, art.sellPhotos, art.askReply, copy.ui.demoTitle, copy.ui.tryDemo, copy.ui.realScreenApp]) expect(html).toContain(escape(words));
+      expect(html).not.toContain(escape(copy.ui.startTitle));
+      expect(html).toContain(`${localePath(lang, "/demo/studio")}#car-showroom`);
       expect(html).toContain("$548.80");
       expect(html).toContain("$62,000");
       expect(html).toContain('data-gallery=""');

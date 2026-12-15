@@ -235,6 +235,8 @@ const SIGNATURE_DESIGNS: Record<StudioDemoId, Partial<Record<SignatureLook, Sign
   // 211 Nawah, computers and gaming (a store): A NAWAH in white and one strong blue, B SILICA in deep green on stone.
   // 227 C the battle station, D the workstation.
   computers: { c: BATTLE_C, d: DESK_D, a: NAWAH_A, b: SILICA_B },
+  // 278 Majd Motors has no Signature looks: it is the car showroom's template Majd, its five templates the kind's own (lib/studio/showroom-templates.ts, showroom-premium.ts).
+  car_showroom: {},
 };
 
 /** A look with its demo's own tabs when it has none of its own. */

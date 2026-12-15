@@ -669,7 +669,7 @@ export interface Solution extends SolutionCopy {
   key: string;
   /** SEO: its demo's anchor on /demo or /demo/studio (the kind's demo, else the page's id). */
   demoSlug: string;
-  /** 260.8 Whether there is a demo app to try (the car showroom has none: its page shows its templates instead). */
+  /** 260.8 Whether there is a demo app to try (the car showroom had none: its page showed its templates instead; 278 it has, Majd Motors). */
   hasDemo: boolean;
   name: string;
   icon: IconName;

@@ -42,7 +42,9 @@ const NOW = new Date("2026-11-13T18:00:00Z");
 // Studio's own words (the looks' names).
 const WORDS = { en: studioEn, ar: studioAr, tr: studioTr };
 
-const LOOKS = STUDIO_DEMO_TYPES.flatMap((demo) => signatureLooksOf(demo).map((look) => [demo, look] as [StudioDemoId, SignatureLook]));
+/** 278 The Studio demos with Signature looks: all but Majd Motors, whose design is its template Majd (phase278-showroom-demo.test.ts). */
+const LOOKED_DEMOS = STUDIO_DEMO_TYPES.filter((demo) => demo !== "car_showroom");
+const LOOKS = LOOKED_DEMOS.flatMap((demo) => signatureLooksOf(demo).map((look) => [demo, look] as [StudioDemoId, SignatureLook]));
 
 function projectApp(id: StudioDemoId): App {
   const kind = demoKind(id);
@@ -70,8 +72,11 @@ describe("130 the Signature looks: one registry, twenty looks", () => {
     // 208 Lujain's two looks too.
     // 209 And Velours's, Toota's and Toot's; 210 Sakan's, Ghurza's and Rukn's; 211 Madar's, Nova's and Nawah's: twenty demos, forty looks.
     // 223 And a shop type's templates C and D, in Studio's order: C, D, A, B.
-    expect(STUDIO_DEMO_TYPES).toHaveLength(20);
-    for (const demo of STUDIO_DEMO_TYPES) {
+    // 278 Twenty-one Studio demos: Majd Motors has no Signature looks.
+    expect(STUDIO_DEMO_TYPES).toHaveLength(21);
+    expect(signatureLooksOf("car_showroom")).toEqual([]);
+    expect(LOOKED_DEMOS).toHaveLength(20);
+    for (const demo of LOOKED_DEMOS) {
       const looks = signatureLooksOf(demo);
       expect(looks, demo).toEqual(expect.arrayContaining(["a", "b"]));
       // 267 Nakhla School's new look C after its look A, which stays the demo.
@@ -79,7 +84,7 @@ describe("130 the Signature looks: one registry, twenty looks", () => {
       expect(looks, demo).toEqual(demo === "school" ? ["a", ...order.filter((l) => l !== "a")] : order);
       if (looks.includes("c") || looks.includes("d")) expect(isStoreTemplateDemo(demo) || demo === "school", demo).toBe(true);
     }
-    expect(LOOKS).toHaveLength(40 + STUDIO_DEMO_TYPES.reduce((n, d) => n + signatureLooksOf(d).length - 2, 0));
+    expect(LOOKS).toHaveLength(40 + LOOKED_DEMOS.reduce((n, d) => n + signatureLooksOf(d).length - 2, 0));
     expect(signatureLooksOf("school")).toEqual(["a", "c", "b"]);
     expect(signatureDesigns().map((d) => `${d.demo}_signature_${d.variant}`).sort()).toEqual(LOOKS.map(([demo, look]) => `${demo}_signature_${look}`).sort());
     for (const [demo, look] of LOOKS) {
@@ -107,7 +112,7 @@ describe("130 the Signature looks: one registry, twenty looks", () => {
   });
 
   it("makes every demo's main look the demo (223: C where it has one, else A): its home, bar, screens and chrome", () => {
-    for (const demo of STUDIO_DEMO_TYPES) {
+    for (const demo of LOOKED_DEMOS) {
       const main = mainLookOf(demo);
       // 267 Nakhla School's demo stays its look A beside its new look C.
       expect(main).toBe(signatureLooksOf(demo).includes("c") && demo !== "school" ? "c" : "a");

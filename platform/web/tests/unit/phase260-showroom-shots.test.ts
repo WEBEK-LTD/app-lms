@@ -171,10 +171,10 @@ describe("260.8 the car showroom's pictures for the website (mobile/test/support
 describe("260.8 the car showroom's page (/solutions/car-showroom) and its launch", () => {
   const web = process.cwd();
 
-  it("is a Studio kind's page in English, Arabic and Turkish, with its questions, and no demo to try", () => {
+  it("is a Studio kind's page in English, Arabic and Turkish, with its questions, and (278) its demo to try", () => {
     expect(STUDIO_SOLUTIONS.map((s) => s.id)).toContain("car-showroom");
     const en = solutionFor("en", "car-showroom")!;
-    expect(en).toMatchObject({ kind: "car_showroom", key: "car_showroom", contentKey: "solution-car-showroom", hasDemo: false, icon: "directions_car" });
+    expect(en).toMatchObject({ kind: "car_showroom", key: "car_showroom", contentKey: "solution-car-showroom", hasDemo: true, demoSlug: "car-showroom", icon: "directions_car" });
     for (const lang of ["en", "ar", "tr"] as const) {
       const s = solutionFor(lang, "car-showroom")!;
       expect(s.highlights).toHaveLength(en.highlights.length);
@@ -188,8 +188,8 @@ describe("260.8 the car showroom's page (/solutions/car-showroom) and its launch
       expect(text, lang).not.toMatch(/\bAI\b|artificial|yapay zek|ذكاء اصطناعي|gradient/i);
       expect(localePath(lang, `/solutions/${s.id}`)).toBe(lang === "en" ? "/solutions/car-showroom" : `/${lang}/solutions/car-showroom`);
     }
-    // The other Studio kinds keep their demos.
-    expect(STUDIO_SOLUTIONS.filter((s) => s.id !== "car-showroom").every((s) => s.hasDemo)).toBe(true);
+    // 278 Every Studio kind has its demo now, the car showroom's Majd Motors too.
+    expect(STUDIO_SOLUTIONS.every((s) => s.hasDemo)).toBe(true);
   });
 
   it("shows the real app's pictures, small WebP files, and the CC0 photos", () => {

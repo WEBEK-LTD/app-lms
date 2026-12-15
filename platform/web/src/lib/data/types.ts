@@ -4489,6 +4489,8 @@ export interface DemoPurgeCounts {
   teacherReviews: number;
   /** 126 Visitors' travel bookings, saved hotels and price alerts. */
   travelBookings: number;
+  /** 278 The car showroom's demo: visitors' rentals (the demo's own sample rental stays), test drives, cars offered and inquiries (saved cars go with them, uncounted). */
+  showroom: number;
 }
 
 // 23 News & blog apps: articles written in the dashboard

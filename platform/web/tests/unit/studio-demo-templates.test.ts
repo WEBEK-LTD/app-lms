@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { KINDS } from "@/lib/app/kinds";
 import { newApp } from "@/lib/app/setup";
 import { ar as appAr, en as appEn } from "@/lib/studio/app-words";
-import { demoKind, isStoreTemplateDemo, PREMIUM_ACADEMY_DEMO, STORE_TEMPLATE_DEMOS, PREMIUM_ACADEMY_TEMPLATE, STUDIO_DEMO_TYPES, type StudioDemoId } from "@/lib/demo/constants";
+import { demoKind, isStoreTemplateDemo, PREMIUM_ACADEMY_DEMO, SHOWROOM_DEMO, SHOWROOM_DEMO_TEMPLATE, STORE_TEMPLATE_DEMOS, PREMIUM_ACADEMY_TEMPLATE, STUDIO_DEMO_TYPES, type StudioDemoId } from "@/lib/demo/constants";
 import { DEMO_BRANDS } from "@/lib/demo/content";
 import { demoDesign, demoStudioContext } from "@/lib/demo/look";
 import { designLayout } from "@/lib/pages/layout";
@@ -28,6 +28,7 @@ import { demoStudioPage, TEMPLATES, templatesFor, type SectionContext, type Sect
 import { startLayout } from "@/lib/studio/start";
 import { allNodes } from "@/lib/studio/tree";
 import { ICON_NAMES } from "@/components/icon-names";
+import { MAKES } from "@/lib/studio/showroom-templates";
 
 /**
  * Templates = demos, for Yallapp Studio. A Studio demo is its kind's own
@@ -46,12 +47,16 @@ function demoApp(id: StudioDemoId): App {
   // 123 The premium academy's demo keeps the template it started from.
   // 131.20 And Leqaa's its look A.
   // 208 And each shop type's demo (Lujain) its look A.
-  const design = id === PREMIUM_ACADEMY_DEMO ? { design: PREMIUM_ACADEMY_TEMPLATE } : isStoreTemplateDemo(id) ? { design: STORE_TEMPLATE_DEMOS[id] } : {};
+  // 278 And Majd Motors its template Majd.
+  const design = id === PREMIUM_ACADEMY_DEMO ? { design: PREMIUM_ACADEMY_TEMPLATE } : id === SHOWROOM_DEMO ? { design: SHOWROOM_DEMO_TEMPLATE } : isStoreTemplateDemo(id) ? { design: STORE_TEMPLATE_DEMOS[id] } : {};
   return { ...newApp("demo-client", null, NOW, kind.engine, kind.vertical), demo: true, section: "studio", backend: "hosted", appName: DEMO_BRANDS[id].appName, primaryColor: DEMO_BRANDS[id].primaryColor, brandingDoneAt: NOW, ...design };
 }
 
-/** The demos that are their kind's own template; 123 the premium academy is a template's demo (below), 131.20 and Leqaa (leqaa-flowers.test.ts), 208 and Lujain (phase208-clothes.test.ts). */
-const KIND_DEMOS = STUDIO_DEMO_TYPES.filter((id) => id !== PREMIUM_ACADEMY_DEMO && !isStoreTemplateDemo(id));
+/** The demos that are their kind's own template; 123 the premium academy is a template's demo (below), 131.20 and Leqaa (leqaa-flowers.test.ts), 208 and Lujain (phase208-clothes.test.ts), 278 and Majd Motors (phase278-showroom-demo.test.ts). */
+const KIND_DEMOS = STUDIO_DEMO_TYPES.filter((id) => id !== PREMIUM_ACADEMY_DEMO && id !== SHOWROOM_DEMO && !isStoreTemplateDemo(id));
+
+/** 278 Car makes (Majd's row of them) are the same words in every language. */
+const makesOnly = (text: string | null | undefined): boolean => !!text && text.split("\n").every((m) => (MAKES as readonly string[]).includes(m));
 
 /** A client's new Studio project of the demo's kind, named as the demo so the two can be compared. */
 function projectApp(id: StudioDemoId): App {
@@ -492,7 +497,7 @@ describe("templates = demos: the demos' pages in Arabic and Turkish", () => {
       const ctx: SectionContext = { brand: "#123456", source: itemSourcesFor(app)[0] ?? null, app: "Nour", lang: "ar", w: (word) => String(appAr[word]).replaceAll("{app}", "Nour") };
       const page = demoStudioPage(id, ctx);
       // 128 The app's own name (Sofra Eats's over its photo, a wordmark, a name on a pill) is the same in every language; 128.8 a card's rating shows its own text only as the mark before the star ("·"), no words.
-      const written = allNodes(page).filter((n) => (n.text || n.title) && n.type !== "items" && n.text !== "Nour" && n.bind !== "rating");
+      const written = allNodes(page).filter((n) => (n.text || n.title) && n.type !== "items" && n.text !== "Nour" && n.bind !== "rating" && !makesOnly(n.text));
       expect(written.length, id).toBeGreaterThan(0);
       for (const n of written) {
         // Arabic on the Arabic page, with English and Turkish kept; 209 a range kept left to right by its marks ("0\u200e–\u200e6").
@@ -511,7 +516,7 @@ describe("templates = demos: the demos' pages in Arabic and Turkish", () => {
   it("gives the demo apps, made in English, their Arabic and Turkish too", () => {
     for (const id of STUDIO_DEMO_TYPES) {
       const page = demoStudioPage(id, demoStudioContext(id, appUrl(), itemSourcesFor(demoApp(id))[0] ?? null));
-      const titled = allNodes(page).filter((n) => (n.text && !/^[\dA-Z :·.,%+–-]+$/.test(n.text) && n.text !== DEMO_BRANDS[id].appName && n.bind !== "rating") || (n.type === "market" && n.title));
+      const titled = allNodes(page).filter((n) => (n.text && !/^[\dA-Z :·.,%+–-]+$/.test(n.text) && n.text !== DEMO_BRANDS[id].appName && n.bind !== "rating" && !makesOnly(n.text)) || (n.type === "market" && n.title));
       for (const n of titled) {
         expect(n.translations?.ar, `${id}: ${n.text ?? n.title}`).toBeTruthy();
         expect(Object.values(n.translations!.ar!).join(" "), `${id}: ${n.text ?? n.title}`).toMatch(/[؀-ۿ]/);
