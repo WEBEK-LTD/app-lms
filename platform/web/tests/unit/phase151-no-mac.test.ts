@@ -139,6 +139,7 @@ describe("151 what the client reads", () => {
       "Your Android app is ready, but the iOS app couldn't be built. Our team has been told and will look into it.",
       "Your iOS app is ready, but the upload to TestFlight didn't work.",
       "Your iOS app is on TestFlight, but its App Store listing didn't go through. Check the texts and screenshots in App Store Connect.",
+      "Your iOS app is on TestFlight. Another version of your app is with Apple's review right now, so this one is sent for review once Apple finishes with it.",
       "The iOS app couldn't be built.",
     ];
     // The scripts send exactly these words, so the dashboard knows them.

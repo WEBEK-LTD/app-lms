@@ -285,6 +285,8 @@ export const en = {
     testflightFailed: "Your iOS app is ready, but the upload to TestFlight didn't work.",
     testflightCreateApp: "Your iOS app is ready, but the upload to TestFlight didn't work. Create the app in App Store Connect with the bundle ID {bundleId} first (see the App Store guide), then start a new build.",
     iosListingFailed: "Your iOS app is on TestFlight, but its App Store listing didn't go through. Check the texts and screenshots in App Store Connect.",
+    // 273 The listing waits: another version of the app is already with Apple's review (Apple takes no change to it).
+    iosListingInReview: "Your iOS app is on TestFlight. Another version of your app is with Apple's review right now, so this one is sent for review once Apple finishes with it.",
     // 87.1 lib/builds/preflight.ts
     noIcon: "Your app has no icon yet. Upload one on the Branding step.",
     iconUnreadable: "Your app's icon can't be read. Upload it again on the Branding step.",
@@ -604,6 +606,7 @@ export const ar: Messages = {
     testflightFailed: "تطبيق iOS بتاعك جاهز، بس الرفع على TestFlight مانجحش.",
     testflightCreateApp: "تطبيق iOS بتاعك جاهز، بس الرفع على TestFlight مانجحش. اعمل التطبيق في App Store Connect بالـ bundle ID {bundleId} الأول (شوف شرح App Store)، وبعدين ابدأ إصدار جديد.",
     iosListingFailed: "تطبيق iOS بتاعك على TestFlight، بس صفحته على App Store متحدّثتش. راجع النصوص والصور في App Store Connect.",
+    iosListingInReview: "تطبيق iOS بتاعك على TestFlight. فيه نسخة تانية من تطبيقك عند Apple في المراجعة دلوقتي، فالنسخة دي هتتبعت للمراجعة أول ما Apple تخلص منها.",
     noIcon: "تطبيقك لسه مالوش أيقونة. ارفع واحدة في خطوة «الهوية».",
     iconUnreadable: "معرفناش نقرا أيقونة تطبيقك. ارفعها تاني في خطوة «الهوية».",
     iconSize: "أيقونة تطبيقك لازم تكون صورة PNG مقاس 1024 × 1024 من غير شفافية. ارفع أيقونة جديدة في خطوة «الهوية».",
@@ -918,6 +921,7 @@ export const tr: Messages = {
     testflightFailed: "iOS uygulamanız hazır, ancak TestFlight'a yükleme olmadı.",
     testflightCreateApp: "iOS uygulamanız hazır, ancak TestFlight'a yükleme olmadı. Önce App Store Connect'te {bundleId} bundle ID'siyle uygulamayı oluşturun (App Store rehberine bakın), ardından yeni bir derleme başlatın.",
     iosListingFailed: "iOS uygulamanız TestFlight'ta, ancak App Store sayfası güncellenemedi. App Store Connect'te metinleri ve ekran görüntülerini kontrol edin.",
+    iosListingInReview: "iOS uygulamanız TestFlight'ta. Uygulamanızın başka bir sürümü şu anda Apple'ın incelemesinde; bu sürüm, Apple o incelemeyi bitirince incelemeye gönderilecek.",
     noIcon: "Uygulamanızın henüz simgesi yok. Marka adımında bir tane yükleyin.",
     iconUnreadable: "Uygulamanızın simgesi okunamıyor. Marka adımında yeniden yükleyin.",
     iconSize: "Uygulamanızın simgesi saydamlık içermeyen 1024 × 1024 bir PNG olmalı. Marka adımında yenisini yükleyin.",

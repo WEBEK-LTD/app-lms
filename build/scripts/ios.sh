@@ -130,6 +130,10 @@ if [ "${AUTO_PUBLISH:-false}" = "true" ]; then
 			python3 "$SCRIPTS/store_listing.py" appstore "$WORK/store.json" "$WORK/appstore-listing" &&
 			(cd "$ROOT/build" && bundle exec fastlane ios appstore_listing secrets:"$WORK/secrets.json" bundle_id:"$BUNDLE_ID" listing:"$WORK/appstore-listing" phased:"${IOS_PHASED:-false}" review:"$REVIEW" version:"$VERSION_NAME"); then
 			:
+		elif grep -q "after the app version has been submitted for review" "$LOG"; then
+			# 273 Another version is with Apple's review: Apple takes no change to it, so the listing
+			# waits. Not the texts or the screenshots: the platform sends this build once Apple is done.
+			MESSAGE="Your iOS app is on TestFlight. Another version of your app is with Apple's review right now, so this one is sent for review once Apple finishes with it."
 		else
 			MESSAGE="Your iOS app is on TestFlight, but its App Store listing didn't go through. Check the texts and screenshots in App Store Connect."
 		fi
