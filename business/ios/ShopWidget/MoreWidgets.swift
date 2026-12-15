@@ -2,7 +2,8 @@ import SwiftUI
 import WidgetKit
 
 /// 275 The other widgets, from the same read of `GET /widget` as Today
-/// (ShopProvider): Latest orders (medium and large), This week (medium) and
+/// (ShopProvider): Latest orders (medium and large; 275.8 the Studio's orders
+/// too, each opening its own screen), This week (medium) and
 /// Waiting (small, and the Lock Screen's circular, rectangular and inline
 /// accessories). In the app's language, right to left in Arabic, Western
 /// digits, light and dark.
@@ -37,9 +38,11 @@ struct LatestOrdersView: View {
             .foregroundStyle(Palette.muted(scheme))
           Spacer(minLength: 0)
         } else {
+          // 275.8 Each kind marked when they're mixed (the website's always).
+          let mixed = Set((app.recent ?? []).map(\.source)).count > 1
           ForEach(Array(orders.enumerated()), id: \.offset) { index, order in
             if index > 0 { Rectangle().fill(Palette.line(scheme)).frame(height: 1) }
-            Link(destination: WidgetShared.link(order.link(app.id))) { row(order) }
+            Link(destination: WidgetShared.link(order.link(app.id))) { row(order, mixed: mixed) }
           }
           Spacer(minLength: 0)
           if entry.stale {
@@ -53,21 +56,21 @@ struct LatestOrdersView: View {
     }
   }
 
-  private func row(_ order: WidgetDay.Order) -> some View {
+  private func row(_ order: WidgetDay.Order, mixed: Bool) -> some View {
     HStack(alignment: .center, spacing: 10) {
       VStack(alignment: .leading, spacing: 2) {
         HStack(spacing: 6) {
           if order.waiting {
             Circle().fill(Palette.accent(scheme)).frame(width: 6, height: 6)
           }
-          Text(verbatim: "#\(order.number)").font(.footnote.weight(.semibold)).foregroundStyle(Palette.ink(scheme))
+          Text(verbatim: order.shownNumber).font(.footnote.weight(.semibold)).foregroundStyle(Palette.ink(scheme))
           if let name = order.customer, !name.isEmpty {
             Text(verbatim: name).font(.footnote).foregroundStyle(Palette.muted(scheme)).lineLimit(1)
           }
         }
         HStack(spacing: 6) {
           Text(verbatim: order.status_label).font(.caption2).foregroundStyle(Palette.muted(scheme)).lineLimit(1)
-          if order.isWebsite { WebsiteMark(lang: entry.lang) }
+          if let key = KindMark.wordKey(order.source), order.isWebsite || mixed { KindMark(key: key, lang: entry.lang) }
         }
       }
       Spacer(minLength: 6)
@@ -80,13 +83,26 @@ struct LatestOrdersView: View {
   }
 }
 
-/// The Website mark: a hairline outline, no fill.
-struct WebsiteMark: View {
+/// The Website mark (275.8 and Food, Marketplace, Shipment, Ride): a hairline outline, no fill.
+struct KindMark: View {
   @Environment(\.colorScheme) private var scheme
+  var key: String
   var lang: String
 
+  /// The word of an order's `source`; none for the app's own orders.
+  static func wordKey(_ source: String) -> String? {
+    switch source {
+    case "website": return "widget.website"
+    case "food": return "widget.kind.food"
+    case "market": return "widget.kind.market"
+    case "delivery": return "widget.kind.delivery"
+    case "ride": return "widget.kind.ride"
+    default: return nil
+    }
+  }
+
   var body: some View {
-    Text(WidgetShared.word("widget.website", lang))
+    Text(WidgetShared.word(key, lang))
       .font(.system(size: 10, weight: .medium))
       .foregroundStyle(Palette.muted(scheme))
       .padding(.horizontal, 5)
@@ -135,6 +151,8 @@ struct WeekView: View {
         Text(entry.stale ? entry.word("widget.offline") : entry.word("widget.week.total"))
           .font(.caption2)
           .foregroundStyle(Palette.muted(scheme))
+        // 275.9 Converted money in the total: the rates' source under it.
+        if let converted = app.converted, converted.week { RatesSource(text: converted.attribution) }
         // Oldest first, today last: on the left in Arabic, as the direction reads.
         HStack(alignment: .bottom, spacing: 0) {
           ForEach(Array(days.enumerated()), id: \.offset) { index, day in

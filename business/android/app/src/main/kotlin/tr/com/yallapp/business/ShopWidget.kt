@@ -32,7 +32,8 @@ import java.util.TimeZone
  * - [ShopWidget], Today (2 × 2, wider from 4 × 2): sales today, orders today
  *   and the new orders waiting, the website's WooCommerce orders counted in.
  * - [LatestOrdersWidget] (4 × 2 and taller): the newest orders of the app and
- *   its website, each opening itself in the app.
+ *   its website (275.8 and the Studio's: food, a marketplace's, shipments,
+ *   rides), each opening itself in the app.
  * - [WeekWidget] (4 × 2): the last 7 days' sales as bars, with their total.
  * - [WaitingWidget] (1 × 1 and wider): the new orders waiting.
  *
@@ -45,6 +46,11 @@ import java.util.TimeZone
  * figures stay meanwhile. Words are in the app's language (not only the
  * phone's), right to left in Arabic, with Western digits; colours follow the
  * phone's light or dark mode (values-night).
+ *
+ * 275.9 They ask for the website's orders in another currency converted at
+ * the platform's daily rates (`rates=1`): an amount with converted money
+ * reads "≈ ₺1,200", and the rates' source shows under it in its own words
+ * ("Rates By Exchange Rate API", as its terms ask).
  */
 object WidgetData {
     private const val PREFS = "yb_widget"
@@ -94,7 +100,7 @@ object WidgetData {
         val key = appId ?: "default"
         // 275 Another widget of this shop just read it.
         if ((System.currentTimeMillis() - p.getLong("cache_at_$key", 0L)) in 0L until FRESH_MS) cached(context, key)?.let { return it }
-        val query = if (appId != null) "?app_id=" + java.net.URLEncoder.encode(appId, "UTF-8") else ""
+        val query = "?rates=1" + if (appId != null) "&app_id=" + java.net.URLEncoder.encode(appId, "UTF-8") else ""
         return runCatching {
             val connection = URL("$api/widget$query").openConnection() as HttpURLConnection
             connection.connectTimeout = 10_000
@@ -207,8 +213,26 @@ object WidgetData {
     fun orderIntent(context: Context, widgetId: Int, slot: Int, appId: String, order: JSONObject): PendingIntent =
         openIntent(context, 2750000 + widgetId * 10 + slot, JSONObject().apply {
             put("app_id", appId)
-            put(if (order.optString("source") == "website") "site_order_id" else "order_id", order.optLong("id").toString())
+            put(idKey(order.optString("source")), order.optLong("id").toString())
         })
+
+    /** 275.8 The push data's key that opens an order of [source] on its own screen (as a push of it does). */
+    fun idKey(source: String): String = when (source) {
+        "website" -> "site_order_id"
+        "food" -> "food_order_id"
+        "market" -> "market_order_id"
+        "delivery" -> "shipment_id"
+        "ride" -> "ride_id"
+        else -> "order_id"
+    }
+
+    /** 275.9 The rates' source under an amount with converted money (its own words, left to right in every language). */
+    fun rates(views: RemoteViews, app: JSONObject?, part: String) {
+        val converted = app?.optJSONObject("converted")
+        val shown = converted != null && converted.optBoolean(part)
+        views.setViewVisibility(R.id.widget_rates, if (shown) View.VISIBLE else View.GONE)
+        if (shown) views.setTextViewText(R.id.widget_rates, converted!!.optString("attribution"))
+    }
 
     /** The widget's size now, in dp (portrait: its width and its height). */
     fun sizeDp(manager: AppWidgetManager, widgetId: Int): Pair<Int, Int> {
@@ -315,6 +339,7 @@ class ShopWidget : BaseShopWidget() {
         views.setTextViewText(R.id.widget_sales_label, words.getString(R.string.widget_sales))
         views.setTextViewText(R.id.widget_orders_label, words.getString(R.string.widget_orders))
         views.setTextViewText(R.id.widget_waiting_label, words.getString(R.string.widget_waiting))
+        WidgetData.rates(views, app, "sales")
         if (app == null) {
             views.setTextViewText(R.id.widget_shop, "Yallapp Business")
             views.setTextViewText(R.id.widget_sales, "—")
@@ -334,7 +359,7 @@ class ShopWidget : BaseShopWidget() {
     }
 }
 
-/** 275 Latest orders: the newest of the app and its website, as many as fit; each opens itself. */
+/** 275 Latest orders: the newest of the app and its website (275.8 and the Studio's), as many as fit; each opens itself. */
 class LatestOrdersWidget : BaseShopWidget() {
     override fun render(context: Context, manager: AppWidgetManager, widgetId: Int, json: JSONObject?, failed: Boolean): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.widget_latest)
@@ -356,9 +381,11 @@ class LatestOrdersWidget : BaseShopWidget() {
         val fit = if (height <= 0) 3 else ((height - 52) / 44).coerceIn(1, 6)
         val recent = app.optJSONArray("recent") ?: JSONArray()
         val shown = minOf(fit, recent.length())
+        // 275.8 Each kind marked when they're mixed (the website's always).
+        val sources = (0 until recent.length()).mapNotNull { recent.optJSONObject(it)?.optString("source") }.toSet()
         for (i in 0 until shown) {
             val order = recent.optJSONObject(i) ?: continue
-            views.addView(R.id.widget_rows, row(context, words, widgetId, i, app.optString("id"), order))
+            views.addView(R.id.widget_rows, row(context, words, widgetId, i, app.optString("id"), order, sources.size > 1))
         }
         if (shown == 0) {
             views.setViewVisibility(R.id.widget_message, View.VISIBLE)
@@ -369,18 +396,28 @@ class LatestOrdersWidget : BaseShopWidget() {
         return views
     }
 
-    private fun row(context: Context, words: Context, widgetId: Int, slot: Int, appId: String, order: JSONObject): RemoteViews {
+    private fun row(context: Context, words: Context, widgetId: Int, slot: Int, appId: String, order: JSONObject, mixed: Boolean): RemoteViews {
         val row = RemoteViews(context.packageName, R.layout.widget_order_row)
-        row.setTextViewText(R.id.row_number, "#" + order.optString("number"))
+        val source = order.optString("source")
+        // The shop's order numbers after "#"; the Studio's references as they are (F-1012).
+        val number = order.optString("number")
+        row.setTextViewText(R.id.row_number, if (source == "app" || source == "website") "#$number" else number)
         val customer = if (order.isNull("customer")) "" else order.optString("customer")
         row.setTextViewText(R.id.row_customer, customer)
         row.setViewVisibility(R.id.row_customer, if (customer.isEmpty()) View.GONE else View.VISIBLE)
         row.setTextViewText(R.id.row_status, order.optString("status_label"))
         row.setTextViewText(R.id.row_total, order.optJSONObject("total")?.optString("formatted") ?: "")
         row.setViewVisibility(R.id.row_dot, if (order.optBoolean("waiting")) View.VISIBLE else View.GONE)
-        val website = order.optString("source") == "website"
-        row.setViewVisibility(R.id.row_website, if (website) View.VISIBLE else View.GONE)
-        if (website) row.setTextViewText(R.id.row_website, words.getString(R.string.widget_website))
+        val mark = when (source) {
+            "website" -> R.string.widget_website
+            "food" -> R.string.widget_kind_food
+            "market" -> R.string.widget_kind_market
+            "delivery" -> R.string.widget_kind_delivery
+            "ride" -> R.string.widget_kind_ride
+            else -> null
+        }?.takeIf { source == "website" || mixed }
+        row.setViewVisibility(R.id.row_website, if (mark != null) View.VISIBLE else View.GONE)
+        if (mark != null) row.setTextViewText(R.id.row_website, words.getString(mark))
         row.setOnClickPendingIntent(R.id.row_root, WidgetData.orderIntent(context, widgetId, slot, appId, order))
         return row
     }
@@ -399,6 +436,7 @@ class WeekWidget : BaseShopWidget() {
         views.setOnClickPendingIntent(R.id.widget_root, WidgetData.todayIntent(context, widgetId, app?.optString("id") ?: WidgetData.appFor(context, widgetId)))
         views.setTextViewText(R.id.widget_title, words.getString(R.string.widget_week_name))
         views.setTextViewText(R.id.widget_sales_label, words.getString(R.string.widget_week_total))
+        WidgetData.rates(views, app, "week")
         val days = app?.optJSONObject("week")?.optJSONArray("days")
         val amounts = LongArray(7) { i -> days?.optJSONObject(i)?.optLong("amount_cents") ?: 0L }
         val max = amounts.maxOrNull() ?: 0L

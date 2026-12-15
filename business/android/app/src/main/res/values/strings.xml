@@ -19,5 +19,9 @@
     <string name="widget_waiting_description">How many new orders are waiting for you</string>
     <string name="widget_week_total">Last 7 days</string>
     <string name="widget_website">Website</string>
+    <string name="widget_kind_food">Food</string>
+    <string name="widget_kind_market">Marketplace</string>
+    <string name="widget_kind_delivery">Shipment</string>
+    <string name="widget_kind_ride">Ride</string>
     <string name="widget_no_orders">No orders yet</string>
 </resources>

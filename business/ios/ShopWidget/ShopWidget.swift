@@ -243,11 +243,15 @@ struct ShopWidgetView: View {
   }
 
   private func sales(_ app: WidgetDay.App, _ font: Font) -> some View {
-    Text(verbatim: app.sales?.formatted ?? "0")
-      .font(font.weight(.semibold))
-      .foregroundStyle(Palette.ink(scheme))
-      .minimumScaleFactor(0.6)
-      .lineLimit(1)
+    VStack(alignment: .leading, spacing: 1) {
+      Text(verbatim: app.sales?.formatted ?? "0")
+        .font(font.weight(.semibold))
+        .foregroundStyle(Palette.ink(scheme))
+        .minimumScaleFactor(0.6)
+        .lineLimit(1)
+      // 275.9 "≈ ₺1,200": converted at the day's rates, their source under it.
+      if let converted = app.converted, converted.sales { RatesSource(text: converted.attribution) }
+    }
   }
 
   private func figure(_ label: String, _ value: Int, accent: Bool) -> some View {
@@ -258,6 +262,21 @@ struct ShopWidgetView: View {
         .foregroundStyle(accent ? Palette.accent(scheme) : Palette.ink(scheme))
       Text(label).font(.caption2).foregroundStyle(Palette.muted(scheme)).lineLimit(1)
     }
+  }
+}
+
+/// 275.9 The rates' source under an amount with converted money, in its own
+/// words (English in every language, as its terms ask).
+struct RatesSource: View {
+  @Environment(\.colorScheme) private var scheme
+  var text: String
+
+  var body: some View {
+    Text(verbatim: text)
+      .font(.system(size: 9))
+      .foregroundStyle(Palette.muted(scheme))
+      .lineLimit(2)
+      .minimumScaleFactor(0.8)
   }
 }
 

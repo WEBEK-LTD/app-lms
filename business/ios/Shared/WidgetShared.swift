@@ -163,7 +163,8 @@ struct WidgetMoney: Codable, Hashable {
 }
 
 struct WidgetDay: Codable {
-  /// 275 One of the latest orders (the app's own or the website's).
+  /// 275 One of the latest orders (the app's own or the website's; 275.8 the
+  /// Studio's: `food`, `market`, `delivery`, `ride`).
   struct Order: Codable, Hashable {
     var id: Int
     var source: String
@@ -176,10 +177,21 @@ struct WidgetDay: Codable {
     var created_at: String
 
     var isWebsite: Bool { source == "website" }
+    /// The shop's order numbers read after "#"; the Studio's references as they are (F-1012).
+    var shownNumber: String { (source == "app" || isWebsite) ? "#\(number)" : number }
 
-    /// The push data that opens it in the app (as its "new order" push does).
+    /// The push data that opens it in the app on its own screen (as its "new order" push does).
     func link(_ appId: String) -> [String: String] {
-      ["app_id": appId, (isWebsite ? "site_order_id" : "order_id"): String(id)]
+      let key: String
+      switch source {
+      case "website": key = "site_order_id"
+      case "food": key = "food_order_id"
+      case "market": key = "market_order_id"
+      case "delivery": key = "shipment_id"
+      case "ride": key = "ride_id"
+      default: key = "order_id"
+      }
+      return ["app_id": appId, key: String(id)]
     }
   }
   /// 275 The last 7 days' sales, today last.
@@ -192,6 +204,14 @@ struct WidgetDay: Codable {
     var total: WidgetMoney?
     var days: [Day]
   }
+  /// 275.9 Website orders in another currency converted at the platform's
+  /// daily rates: which amounts have them, and the source's words to show.
+  struct Converted: Codable {
+    var sales: Bool
+    var week: Bool
+    var attribution: String
+    var rates_date: String?
+  }
   struct App: Codable {
     var id: String
     var name: String
@@ -202,6 +222,8 @@ struct WidgetDay: Codable {
     // 275 Missing from servers before 275.
     var recent: [Order]?
     var week: Week?
+    // 275.9 Asked with `rates=1`; null when nothing was converted.
+    var converted: Converted?
   }
   var apps: [WidgetShop]
   var app: App?
@@ -257,7 +279,8 @@ enum WidgetAPI {
       if !WidgetShared.signedInByApp { clearCache() }
       return nil
     }
-    if let appId { c.queryItems = [URLQueryItem(name: "app_id", value: appId)] }
+    // 275.9 The widgets show the rates' source under converted money: they may have it.
+    c.queryItems = [URLQueryItem(name: "rates", value: "1")] + (appId.map { [URLQueryItem(name: "app_id", value: $0)] } ?? [])
     guard let url = c.url else { return nil }
     var request = URLRequest(url: url, timeoutInterval: 10)
     request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")

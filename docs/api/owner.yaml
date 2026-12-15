@@ -622,12 +622,20 @@ paths:
       description: |
         With the widget token (`Authorization: Bearer yw1.…`), not the access token. The apps the widget may show (those whose orders the person sees; 275 a WooCommerce website's shop too) and the chosen one's sales today (its main currency), orders today and new orders waiting; the first app when `app_id` is missing or not one of them.
 
-        275 One call for every widget (Today, Latest orders, This week, Waiting). The website's WooCommerce orders (272) count in `orders`, `waiting` and `sales`: today's real ones (being handled, on hold, done or refunded in part; never waiting for their payment, failed, a draft or cancelled), and those being handled or on hold as waiting. Their amounts are added to `sales` and `week` only in the shop's currency, never converted (`other_currencies` says some were left out). `recent` is the latest orders of the Orders tab and the website's, newest first; `week` the last 7 days' sales, today last. The fields of 214 keep their meaning for the widgets already on phones.
+        275 One call for every widget (Today, Latest orders, This week, Waiting). The website's WooCommerce orders (272) count in `orders`, `waiting` and `sales`: today's real ones (being handled, on hold, done or refunded in part; never waiting for their payment, failed, a draft or cancelled), and those being handled or on hold as waiting. Their amounts are added to `sales` and `week` in the shop's currency (`other_currencies` says some were left out). `recent` is the latest orders of the Orders tab and the website's, newest first; `week` the last 7 days' sales, today last. The fields of 214 keep their meaning for the widgets already on phones.
+
+        275.8 `recent` also has the Studio's orders the person sees: food orders, a marketplace's orders, a delivery company's shipments and rides (never those waiting for their card payment, nor a food company's courier jobs: their food orders are there), each with its `source`.
+
+        275.9 With `rates=1` (a widget that shows the rates' source under converted money), a website order in another currency is converted into the shop's at the platform's daily exchange rates with the team's overrides; `sales.formatted` and `week.total.formatted` then start with "≈" and `converted` says which were and carries the words to show ("Rates By Exchange Rate API", as the source's terms ask). An order whose currency has no rate stays left out of the amounts (`other_currencies` true). Without `rates=1`, nothing is converted.
       security: [{ bearerAuth: [] }]
       parameters:
         - name: app_id
           in: query
           schema: { type: string }
+        - name: rates
+          in: query
+          description: 275.9 `1` converts the website's orders in another currency (the widget then shows `converted.attribution` under the converted amounts).
+          schema: { type: string, enum: ['1'] }
       responses:
         '200':
           description: The figures
@@ -674,18 +682,29 @@ paths:
                                 properties:
                                   orders: { type: integer }
                                   waiting: { type: integer }
-                          other_currencies: { type: boolean, description: "275 Website orders in another currency than the shop's were counted, their amounts left out of `sales` and `week`." }
+                          other_currencies: { type: boolean, description: "275 Website orders in another currency than the shop's were counted, their amounts left out of `sales` and `week` (275.9 not converted: without `rates=1`, or with no rate for their currency)." }
+                          converted:
+                            description: 275.9 With `rates=1`, when `sales` or `week.total` has website orders converted from another currency (their `formatted` starts with "≈"); null otherwise.
+                            oneOf:
+                              - type: 'null'
+                              - type: object
+                                required: [sales, week, attribution, rates_date]
+                                properties:
+                                  sales: { type: boolean, description: '`sales` has converted money.' }
+                                  week: { type: boolean, description: '`week` has converted money.' }
+                                  attribution: { type: string, description: "The rates' source, in its own words (English in every language), shown under the converted amounts.", example: Rates By Exchange Rate API }
+                                  rates_date: { type: [string, 'null'], description: "The rates' day.", example: '2026-12-15' }
                           recent:
                             type: array
                             maxItems: 6
-                            description: 275 The latest orders, the app's own (`source` app) and the website's (`source` website), newest first. Opened with `GET /apps/{app_id}/orders/{order_id}` or `GET /apps/{app_id}/site-orders/{order_id}`.
+                            description: 275 The latest orders, the app's own (`source` app) and the website's (`source` website), 275.8 food orders (`food`), a marketplace's orders (`market`), shipments (`delivery`) and rides (`ride`), newest first. Each opens with its own endpoint (`GET /apps/{app_id}/orders/{order_id}`, `/site-orders/{order_id}`, `/food-orders/{food_order_id}`, `/market/orders/{market_order_id}`, `/shipments/{shipment_id}`, `/rides/{ride_id}`).
                             items:
                               type: object
                               required: [id, source, number, customer, total, status, status_label, waiting, created_at]
                               properties:
                                 id: { type: integer }
-                                source: { type: string, enum: [app, website] }
-                                number: { type: string, example: '1042' }
+                                source: { type: string, enum: [app, website, food, market, delivery, ride] }
+                                number: { type: string, description: "The order's number (app, website: shown after #) or the Studio's reference (F-1012, M-1012, S-1012, R-2012).", example: '1042' }
                                 customer: { type: [string, 'null'], description: "The customer's first name." }
                                 total:
                                   type: object
@@ -694,9 +713,9 @@ paths:
                                     amount_cents: { type: integer }
                                     currency: { type: string }
                                     formatted: { type: string }
-                                status: { type: string, enum: [pending, processing, completed, cancelled, refunded] }
+                                status: { type: string, description: "The app's and the website's: pending, processing, completed, cancelled or refunded; 275.8 the Studio's: their own statuses (placed, pending, searching…).", example: processing }
                                 status_label: { type: string }
-                                waiting: { type: boolean, description: Being handled (the In progress tab). }
+                                waiting: { type: boolean, description: "Being handled (the In progress tab); 275.8 a new food order, a shipment waiting for a courier, a ride looking for a driver (as `waiting` counts them)." }
                                 created_at: { type: string, format: date-time }
                           week:
                             type: object

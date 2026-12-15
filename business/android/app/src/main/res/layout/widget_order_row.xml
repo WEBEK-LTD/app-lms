@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 275 One order on Latest orders: its number and the customer's first
-     name, its status (and the Website mark for the website's), its total at
-     the end; a dot when it waits. Tapped, the app opens it. -->
+     name, its status (and the Website mark for the website's; 275.8 its
+     kind's when the kinds are mixed: Food, Marketplace, Shipment, Ride), its
+     total at the end; a dot when it waits. Tapped, the app opens it. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/row_root"
     android:layout_width="match_parent"

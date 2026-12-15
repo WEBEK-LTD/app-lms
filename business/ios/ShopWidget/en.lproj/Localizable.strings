@@ -20,4 +20,8 @@
 "widget.waitingName" = "New orders waiting";
 "widget.waitingDescription" = "How many new orders are waiting for you.";
 "widget.website" = "Website";
+"widget.kind.food" = "Food";
+"widget.kind.market" = "Marketplace";
+"widget.kind.delivery" = "Shipment";
+"widget.kind.ride" = "Ride";
 "widget.noOrders" = "No orders yet";

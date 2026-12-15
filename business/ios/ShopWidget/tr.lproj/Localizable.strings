@@ -20,4 +20,8 @@
 "widget.waitingName" = "Bekleyen yeni siparişler";
 "widget.waitingDescription" = "Sizi bekleyen yeni sipariş sayısı.";
 "widget.website" = "Web sitesi";
+"widget.kind.food" = "Yemek";
+"widget.kind.market" = "Pazar yeri";
+"widget.kind.delivery" = "Gönderi";
+"widget.kind.ride" = "Yolculuk";
 "widget.noOrders" = "Henüz sipariş yok";

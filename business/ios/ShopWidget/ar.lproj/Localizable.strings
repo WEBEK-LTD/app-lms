@@ -20,4 +20,8 @@
 "widget.waitingName" = "طلبات جديدة بانتظارك";
 "widget.waitingDescription" = "عدد الطلبات الجديدة التي تنتظرك.";
 "widget.website" = "الموقع";
+"widget.kind.food" = "طعام";
+"widget.kind.market" = "السوق";
+"widget.kind.delivery" = "شحنة";
+"widget.kind.ride" = "رحلة";
 "widget.noOrders" = "لا طلبات بعد";

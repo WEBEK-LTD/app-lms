@@ -44,6 +44,18 @@
                 android:autoSizeMinTextSize="16sp"
                 android:autoSizeTextType="uniform"
                 android:textSize="28sp" />
+
+            <!-- 275.9 Under converted money: the rates' source in its own words. -->
+            <TextView
+                android:id="@+id/widget_rates"
+                style="@style/WidgetFootnote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:maxLines="2"
+                android:textDirection="ltr"
+                android:textSize="10sp"
+                android:visibility="gone" />
         </LinearLayout>
 
         <TextView

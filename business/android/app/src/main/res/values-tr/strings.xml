@@ -18,5 +18,9 @@
     <string name="widget_waiting_description">Sizi bekleyen yeni sipariş sayısı</string>
     <string name="widget_week_total">Son 7 gün</string>
     <string name="widget_website">Web sitesi</string>
+    <string name="widget_kind_food">Yemek</string>
+    <string name="widget_kind_market">Pazar yeri</string>
+    <string name="widget_kind_delivery">Gönderi</string>
+    <string name="widget_kind_ride">Yolculuk</string>
     <string name="widget_no_orders">Henüz sipariş yok</string>
 </resources>
