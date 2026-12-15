@@ -11,3 +11,17 @@
 "widget.updated" = "آخر تحديث %@";
 "live.newOrder" = "طلب جديد %@";
 "live.waiting" = "في الانتظار";
+/* 275 الأدوات الأخرى وطلبات الموقع. */
+"widget.latest.name" = "أحدث الطلبات";
+"widget.latest.description" = "أحدث طلباتك من التطبيق ومن موقعك.";
+"widget.week.name" = "هذا الأسبوع";
+"widget.week.description" = "مبيعات آخر 7 أيام.";
+"widget.week.total" = "آخر 7 أيام";
+"widget.waitingName" = "طلبات جديدة بانتظارك";
+"widget.waitingDescription" = "عدد الطلبات الجديدة التي تنتظرك.";
+"widget.website" = "الموقع";
+"widget.kind.food" = "طعام";
+"widget.kind.market" = "السوق";
+"widget.kind.delivery" = "شحنة";
+"widget.kind.ride" = "رحلة";
+"widget.noOrders" = "لا طلبات بعد";

@@ -13043,10 +13043,16 @@ export class MysqlStore implements DataStore {
     return row ? siteOrderOf(row) : null;
   }
 
-  async listSiteOrders(filter: { appId: string; groups: SiteOrderGroup[]; offset: number; limit: number }): Promise<{ items: SiteOrder[]; total: number }> {
+  async listSiteOrders(filter: { appId: string; groups: SiteOrderGroup[]; placedFrom?: Date; placedBefore?: Date; offset: number; limit: number }): Promise<{ items: SiteOrder[]; total: number }> {
     if (filter.groups.length === 0) return { items: [], total: 0 };
     const t = schema.siteOrders;
-    const where = and(eq(t.appId, filter.appId), inArray(t.listGroup, filter.groups));
+    // 275 The widget's day and week: by when they were placed (site_orders_list_idx).
+    const where = and(
+      eq(t.appId, filter.appId),
+      inArray(t.listGroup, filter.groups),
+      filter.placedFrom ? gte(t.placedAt, filter.placedFrom) : undefined,
+      filter.placedBefore ? lt(t.placedAt, filter.placedBefore) : undefined,
+    );
     const [items, total] = await Promise.all([
       this.run((db) => db.select().from(t).where(where).orderBy(desc(t.placedAt), desc(t.id)).limit(filter.limit).offset(filter.offset)),
       this.run((db) => db.select({ n: count() }).from(t).where(where)),

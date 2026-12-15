@@ -98,6 +98,8 @@
 	<true/>
 	<key>YBKeychainGroup</key>
 	<string>$(AppIdentifierPrefix)tr.com.yallapp.business.shared</string>
+	<key>YBAppGroup</key>
+	<string>group.tr.com.yallapp.business</string>
 	<key>FlutterDeepLinkingEnabled</key>
 	<false/>
 	<key>CFBundleURLTypes</key>
