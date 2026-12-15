@@ -5591,3 +5591,11 @@ The owner (14 December 2026): a page opened from a link inside the app (a button
 | --- | --- | --- |
 | [x] | 271.1 A button's link with no page look of its own (`page_actions.dart`) and a site link opened from outside (`link_open_screen.dart`) open with no title: only the close button above the page, as a link with the owner's look already did | `flutter analyze`; widget tests (own site only, phase 48, phase 152, Stripe sheet) |
 | [x] | 271.2 Client apps release 20 (`CLIENT_APP_RELEASE`, the owner's go on 14 December 2026): every active client app is rebuilt and sent to Google Play and App Review with the changes since 19 (this one included), a few an hour | `publish-for-all`, `phase61`, `phase142-one-platform` unit tests |
+
+## Phase 273: The App Store listing while another version is with Apple's review
+
+The owner (15 December 2026): a release build's App Store listing didn't go through for an app whose earlier version was already with Apple's review (Apple: "Cannot create localization after the app version has been submitted for review"), and the dashboard told the owner to check the texts and screenshots, which weren't the cause.
+
+| Done | What | Tests |
+| --- | --- | --- |
+| [x] | 273.1 The iOS job (`build/scripts/ios.sh`) tells that case apart from its log and says it as it is: the app is on TestFlight, another version is with Apple's review, and this one is sent for review once Apple finishes (the platform already waits for it, `app-review-submit.ts`); every other listing failure keeps its message. In English, Arabic and Turkish (`iosListingInReview`) | `phase151-no-mac.test.ts`, `dashboard-i18n.test.ts` |
