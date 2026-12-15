@@ -44,6 +44,12 @@ export function splitLang(path: string): { lang: Lang; path: string } {
   return { lang: "en", path };
 }
 
+/** A language's address of a path as typed in the browser: `/old` in Arabic is `/ar/old` (even when no page is there). */
+export function langAddress(lang: Lang | "all", path: string): string {
+  if (lang === "all" || lang === "en") return path;
+  return `/${lang}${path === "/" ? "" : path}`;
+}
+
 /** The redirect for an address in a language: one for that language first, else one for every language. */
 export function findRedirect(redirects: readonly SeoRedirect[], lang: Lang, path: string): SeoRedirect | null {
   return redirects.find((r) => r.fromPath === path && r.lang === lang) ?? redirects.find((r) => r.fromPath === path && r.lang === "all") ?? null;
@@ -85,7 +91,7 @@ export function followRedirect(redirects: readonly SeoRedirect[], redirect: Pick
       if (!more) break;
       next = more.toPath;
     }
-    const path: RedirectPath = { steps: steps.map((s) => localePath(lang, s)), loop, end: next };
+    const path: RedirectPath = { steps: steps.map((s) => langAddress(lang, s)), loop, end: next };
     if (!worst || (path.loop && !worst.loop) || path.steps.length > worst.steps.length) worst = path;
   }
   return worst!;
@@ -108,4 +114,47 @@ export function redirectProblem(redirects: readonly SeoRedirect[], redirect: Pic
  */
 export function clashes(redirects: readonly SeoRedirect[], candidate: Pick<SeoRedirect, "id" | "fromPath" | "lang">): SeoRedirect | null {
   return redirects.find((r) => r.id !== candidate.id && r.fromPath === candidate.fromPath && r.lang === candidate.lang) ?? null;
+}
+
+export type RedirectInput = { from: string; to: string; lang: string; code: string; note: string };
+export type RedirectFields = Pick<SeoRedirect, "fromPath" | "toPath" | "lang" | "code" | "note">;
+
+/**
+ * The form's fields as a redirect: both addresses as paths of the site (a
+ * language prefix typed on the "from" address picks that language), the
+ * target in its English form (each visitor goes to it in their language).
+ * Null when an address isn't one of the site's.
+ */
+export function redirectFromInput(input: RedirectInput, base?: string): RedirectFields | null {
+  const from = cleanSitePath(input.from, base);
+  const to = cleanSitePath(input.to, base);
+  if (!from || !to) return null;
+  const source = splitLang(from);
+  const target = splitLang(to);
+  const chosen = input.lang === "all" || (LANGS as readonly string[]).includes(input.lang) ? (input.lang as Lang | "all") : "all";
+  // "/ar/old" is the Arabic address; a plain "/old" takes the language chosen.
+  const lang = source.lang !== "en" ? source.lang : chosen;
+  return { fromPath: source.path, toPath: target.path, lang, code: input.code === "302" ? 302 : 301, note: input.note.trim().slice(0, 200) || null };
+}
+
+export type RedirectRefusal = "invalid" | "self" | "loop" | "live" | "taken";
+
+/**
+ * Why a redirect can't be saved, or null: an address the site doesn't serve
+ * publicly, one going to itself, one from a live page (it would never be
+ * used: redirects apply only where the site would answer "not found"), one
+ * already there for the same address and language, or one that loops.
+ */
+export function redirectRefusal(
+  redirects: readonly SeoRedirect[],
+  candidate: RedirectFields & { id: number },
+  check: { allowed: (path: string) => boolean; live: (lang: Lang, path: string) => boolean },
+): RedirectRefusal | null {
+  if (!check.allowed(candidate.fromPath) || !check.allowed(candidate.toPath) || candidate.fromPath === "/") return "invalid";
+  if (candidate.fromPath === candidate.toPath) return "self";
+  if (langsOf(candidate).some((lang) => check.live(lang, candidate.fromPath))) return "live";
+  if (clashes(redirects, candidate)) return "taken";
+  const problem = redirectProblem(redirects, candidate);
+  if (problem?.kind === "loop" || problem?.kind === "self") return "loop";
+  return null;
 }

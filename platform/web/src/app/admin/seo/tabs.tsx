@@ -9,7 +9,11 @@ export const SEO_PAGES = [
   { href: "/admin/seo", label: "Overview" },
   { href: "/admin/seo/pages", label: "Pages" },
   { href: "/admin/seo/audit", label: "Audit" },
+  { href: "/admin/seo/links", label: "Links" },
+  { href: "/admin/seo/speed", label: "Speed" },
+  { href: "/admin/seo/rankings", label: "Rankings" },
   { href: "/admin/seo/keywords", label: "Keywords" },
+  { href: "/admin/seo/redirects", label: "Redirects" },
   { href: "/admin/seo/changes", label: "Changes" },
   { href: "/admin/seo/competitors", label: "Competitors" },
   { href: "/admin/seo/settings", label: "Settings" },
@@ -20,7 +24,8 @@ export function SeoTabs() {
   return (
     <nav aria-label="SEO pages" className="flex flex-wrap gap-1.5">
       {SEO_PAGES.map((item) => {
-        const current = pathname === item.href;
+        // 277 A tab's own pages too (a page's editor is under Pages).
+        const current = pathname === item.href || (item.href !== "/admin/seo" && pathname.startsWith(`${item.href}/`));
         return (
           <Link
             key={item.href}
