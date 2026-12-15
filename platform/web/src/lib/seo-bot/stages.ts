@@ -70,7 +70,7 @@ export async function linksStep(deps: SeoBotDeps, run: SeoRun, setting: SeoBotSe
   }
   const pages = linkPagesOf(facts, setting.linkPages);
   const known = new Set(facts.map((f) => linkKey(f.lang, f.path)));
-  let progress: SeoLinkProgress = run.progress?.links ?? startLinks(pages.length);
+  const progress: SeoLinkProgress = run.progress?.links ?? startLinks(pages.length);
   if (!run.progress?.links) {
     // Addresses Search Console still shows that aren't in the sitemap: checked like a link to them.
     for (const row of run.keywords?.gsc ?? []) {

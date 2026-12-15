@@ -118,7 +118,7 @@ export default async function SeoLinksPage({ searchParams }: PageProps<"/admin/s
                   {suggestion ? (
                     <Link href="/admin/seo/redirects" className="inline-flex items-center gap-1 text-[13px] font-semibold">
                       Redirect to {localePath(suggestion.lang, suggestion.toPath)}
-                      <Icon name="arrow_forward" size={16} className="rtl:rotate-180" />
+                      <Icon name="arrow_forward" size={16} />
                     </Link>
                   ) : null}
                 </li>

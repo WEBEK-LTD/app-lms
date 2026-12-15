@@ -158,6 +158,8 @@ export default async function SeoKeywordsPage({ searchParams }: PageProps<"/admi
         </p>
       ) : null}
 
+      {data ? <UsAndThem data={data} facts={auditRun?.facts ?? []} pick={pick} /> : null}
+
       <div className="flex flex-col gap-2">
         <h2 className="m-0 text-lg font-bold">Our searches (Search Console, last 28 days)</h2>
         {!gscOn ? (

@@ -164,7 +164,7 @@ export default async function SeoPageEditor({ searchParams }: PageProps<"/admin/
     <>
       <div className="seo-rise flex flex-col gap-4">
         <Link href="/admin/seo/pages" className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-ink-3 no-underline hover:text-midnight">
-          <Icon name="arrow_back" size={18} className="rtl:rotate-180" />
+          <Icon name="arrow_back" size={18} />
           All pages
         </Link>
         <div className="flex flex-wrap items-start justify-between gap-4">

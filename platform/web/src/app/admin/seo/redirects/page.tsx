@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { addRedirectAction, deleteRedirectAction, saveRedirectAction, straightenRedirectAction } from "@/app/actions/admin-seo-redirects";
 import { Icon } from "@/components/icon";
 import { btn, Card, EmptyState, formatDate, formatDateTime } from "@/components/ui";
-import { LANG_INFO, LANGS, type Lang } from "@/i18n/config";
+import { LANG_INFO, LANGS } from "@/i18n/config";
 import { localePath } from "@/i18n/paths";
 import { can } from "@/lib/admin/permissions";
 import { requireAdmin } from "@/lib/auth/session";
