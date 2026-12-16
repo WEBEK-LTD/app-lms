@@ -841,3 +841,75 @@ textarea.yse-f {
     transition: none !important;
   }
 }
+
+/* 281 Part 2: new pages, page settings, the header's and footer's parts */
+.yse-btn.yse-danger {
+  background: var(--ye-bad);
+  border-color: var(--ye-bad);
+  color: #fff;
+}
+.yse-layouts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+.yse-layouts legend {
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ye-ink2);
+}
+.yse-layouts label {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--ye-line2);
+  border-radius: var(--ye-r);
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--ye-mut);
+}
+.yse-layouts label b {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ye-ink);
+}
+.yse-layouts label:has(input:checked) {
+  border-color: var(--ye-a);
+  background: var(--ye-a-s);
+  box-shadow: 0 0 0 1px var(--ye-a);
+}
+.yse-layouts input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.yse-layouts label:has(input:focus-visible) {
+  outline: 2px solid var(--ye-a);
+  outline-offset: 2px;
+}
+.yse-addr {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  direction: ltr;
+}
+.yse-addr span {
+  color: var(--ye-mut);
+  white-space: nowrap;
+}
+.yse-addr .yse-f {
+  flex: 1;
+  min-width: 0;
+}
+.yse-dlg-wide {
+  max-width: 560px;
+}
+.yse-layer-part button.yse-layer-name {
+  color: inherit;
+}

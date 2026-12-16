@@ -4,10 +4,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
+  createSitePageAction,
+  deleteSitePageAction,
   listSiteVersionsAction,
   publishSitePageAction,
   restoreSiteVersionAction,
   saveSiteDraftAction,
+  unpublishSitePageAction,
   uploadSiteImageAction,
   type SiteSaveResult,
   type SiteVersionRow,
@@ -19,6 +22,7 @@ import { CHANNEL, readToEditor, type ToCanvas, type ToEditor } from "@/lib/site-
 import { DEVICE_LABELS, DEVICES, type Device, type SiteDocument } from "@/lib/site-editor/types";
 import { widgetInfo } from "@/lib/site-editor/widgets";
 import { DEVICE_ICONS, LayersPane, SectionPane, WidgetsPane, type EditorDefaults, type PanelApi } from "./panel";
+import { NewPageDialog, PageSettingsDialog } from "./pages";
 
 export type { EditorDefaults } from "./panel";
 
@@ -35,7 +39,13 @@ interface PageChoice {
   label: string;
   path: string;
   editable: boolean;
+  /** 281 The site's own pages, the header and footer (shared by every page), and pages made from scratch. */
+  kind: "page" | "part" | "custom";
+  live?: boolean;
 }
+
+/** 281 The page picker's "+ New page" choice. */
+const NEW_PAGE = "+new";
 
 interface Saved {
   draftAt: string | null;
@@ -47,7 +57,17 @@ interface Saved {
 }
 
 type Status = { kind: "saved" | "dirty" | "saving" | "error"; text: string };
-type Modal = { kind: "publish" } | { kind: "versions" } | { kind: "conflict"; message: string; rev: number | undefined } | null;
+type Modal =
+  | { kind: "publish" }
+  | { kind: "versions" }
+  | { kind: "conflict"; message: string; rev: number | undefined }
+  // 281 Part 2
+  | { kind: "part"; part: "header" | "footer" }
+  | { kind: "new" }
+  | { kind: "settings" }
+  | { kind: "unpublish" }
+  | { kind: "delete" }
+  | null;
 
 /** The width each device's page is drawn at, scaled down when the stage is narrower. */
 const DEVICE_WIDTH: Record<Device, number> = { desktop: 1280, tablet: 768, phone: 390 };
@@ -63,10 +83,10 @@ const when = (iso: string) => {
   return today ? `today, ${clock(iso)}` : `${at.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}, ${clock(iso)}`;
 };
 
-function firstStatus(saved: Saved): Status {
+function firstStatus(saved: Saved, kind: PageChoice["kind"] = "page"): Status {
   if (saved.draftAt && (!saved.publishedAt || saved.draftAt > saved.publishedAt)) return { kind: "saved", text: `Draft saved ${when(saved.draftAt)}` };
   if (saved.live && saved.publishedAt) return { kind: "saved", text: `Published ${when(saved.publishedAt)}` };
-  return { kind: "saved", text: "The page as it is in code" };
+  return { kind: "saved", text: kind === "custom" ? "Not on the site" : kind === "part" ? "As it is in code" : "The page as it is in code" };
 }
 
 export function SiteEditor({ page, pages, doc: initial, rev: initialRev, saved, defaults, edit }: { page: string; pages: PageChoice[]; doc: SiteDocument; rev: number; saved: Saved; defaults: EditorDefaults; edit: boolean }) {
@@ -81,7 +101,9 @@ export function SiteEditor({ page, pages, doc: initial, rev: initialRev, saved, 
   const [etab, setEtab] = useState<"content" | "style" | "advanced">("content");
   const [preview, setPreview] = useState(false);
   const [panelOpen, setPanelOpen] = useState(false);
-  const [status, setStatus] = useState<Status>(() => firstStatus(saved));
+  const [status, setStatus] = useState<Status>(() => firstStatus(saved, pageInfo.kind));
+  const [live, setLive] = useState(saved.live);
+  const custom = pageInfo.kind === "custom";
   const [version, setVersion] = useState(saved.version);
   const [modal, setModal] = useState<Modal>(null);
   const [toastText, setToastText] = useState<string | null>(null);
@@ -285,6 +307,7 @@ export function SiteEditor({ page, pages, doc: initial, rev: initialRev, saved, 
       changes.current.saved = made;
       stopped.current = false;
       setVersion(result.version);
+      setLive(!(inCodeAt.current !== null && inCodeAt.current === made && !custom));
       setModal(null);
       setStatus(changes.current.made !== made ? { kind: "dirty", text: "Unsaved changes" } : { kind: "saved", text: `Published ${clock(result.at)}` });
       toast(`Published. Visitors see version ${result.version} now, in ${LANGS.map((l) => LANG_INFO[l].name).join(", ")}.`);
@@ -431,13 +454,14 @@ export function SiteEditor({ page, pages, doc: initial, rev: initialRev, saved, 
           keyRef.current(message.key, message.shift, message.mod);
           break;
         case "part":
-          toast(`The ${message.part} is shared by every page. It becomes editable in a later update; for now it stays as it is.`);
+          // 281 The header and footer are edited on their own: shared by every page.
+          if (page !== message.part) setModal({ kind: "part", part: message.part });
           break;
       }
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [change, dropAt, lang, postRender, postState, sectionAction, toast, uploadTo]);
+  }, [change, dropAt, lang, page, postRender, postState, sectionAction, toast, uploadTo]);
 
   // The editor's own keys; typing in a field keeps its own undo and delete.
   useEffect(() => {
@@ -475,10 +499,57 @@ export function SiteEditor({ page, pages, doc: initial, rev: initialRev, saved, 
     ready.current = false;
   }, [src]);
 
-  const api: PanelApi = useMemo(
-    () => ({ doc, page, pageLabel: pageInfo.label, lang, device, selected, edit, defaults, change, select, add, remove, dropAt, toast }),
-    [add, change, defaults, device, doc, dropAt, edit, lang, page, pageInfo.label, remove, select, selected, toast],
+  /** 281 Opens another page of the editor once the draft has what was changed (it saves by itself otherwise). */
+  const go = useCallback(
+    async (key: string) => {
+      if (changes.current.made !== changes.current.saved && edit && !(await save(true))) return;
+      changes.current.saved = changes.current.made;
+      router.push(`/admin/site-editor?page=${encodeURIComponent(key)}`);
+    },
+    [edit, router, save],
   );
+  const openPart = useCallback((part: "header" | "footer") => setModal({ kind: "part", part }), []);
+
+  const api: PanelApi = useMemo(
+    () => ({ doc, page, pageLabel: pageInfo.label, lang, device, selected, edit, defaults, change, select, add, remove, dropAt, toast, kind: pageInfo.kind, openPart }),
+    [add, change, defaults, device, doc, dropAt, edit, lang, openPart, page, pageInfo.kind, pageInfo.label, remove, select, selected, toast],
+  );
+
+  const unpublish = async () => {
+    if (!edit) return;
+    setBusy(true);
+    const made = changes.current.made;
+    const result = await unpublishSitePageAction({ page, doc: docRef.current, rev: rev.current }).catch(() => ({ ok: false as const, error: "The page couldn't be taken off the site. Try again." }));
+    setBusy(false);
+    if (result.ok) {
+      rev.current = result.rev;
+      changes.current.saved = made;
+      setVersion(result.version);
+      setLive(false);
+      setModal(null);
+      setStatus({ kind: "saved", text: `Taken off the site ${clock(result.at)}` });
+      toast(`${pageInfo.label} is off the site: its address answers "page not found". What it had is kept as the draft.`);
+      return;
+    }
+    if ("conflict" in result && result.conflict) setModal({ kind: "conflict", message: result.error, rev: result.rev });
+    else toast(result.error);
+  };
+
+  const removePage = async () => {
+    if (!edit) return;
+    setBusy(true);
+    const result = await deleteSitePageAction({ page, rev: rev.current }).catch(() => ({ ok: false as const, error: "The page couldn't be deleted. Try again." }));
+    setBusy(false);
+    if (result.ok) {
+      changes.current.saved = changes.current.made;
+      setModal(null);
+      toast(`${pageInfo.label} is deleted.`);
+      router.push("/admin/site-editor?page=home");
+      return;
+    }
+    if ("conflict" in result && result.conflict) setModal({ kind: "conflict", message: result.error, rev: result.rev });
+    else toast(result.error);
+  };
 
   const canUndo = edit && hist.at > 0;
   const canRedo = edit && hist.at < hist.list.length - 1;
@@ -503,18 +574,52 @@ export function SiteEditor({ page, pages, doc: initial, rev: initialRev, saved, 
           aria-label="Page"
           value={page}
           onChange={(e) => {
+            if (e.target.value === NEW_PAGE) {
+              if (edit) setModal({ kind: "new" });
+              else toast("Your role can't make pages.");
+              return;
+            }
             const choice = pages.find((p) => p.key === e.target.value);
-            if (choice?.editable) router.push(`/admin/site-editor?page=${choice.key}`);
+            if (choice?.editable) void go(choice.key);
             else toast(`${choice?.label ?? "That page"} comes next: for now the home page can be edited here.`);
           }}
         >
-          {pages.map((p) => (
-            <option key={p.key} value={p.key} disabled={!p.editable}>
-              {p.label}
-              {p.editable ? "" : " (coming next)"}
-            </option>
-          ))}
+          {pages
+            .filter((p) => p.kind === "page")
+            .map((p) => (
+              <option key={p.key} value={p.key} disabled={!p.editable}>
+                {p.label}
+                {p.editable ? "" : " (coming next)"}
+              </option>
+            ))}
+          <optgroup label="Every page">
+            {pages
+              .filter((p) => p.kind === "part")
+              .map((p) => (
+                <option key={p.key} value={p.key}>
+                  {p.label}
+                </option>
+              ))}
+          </optgroup>
+          {pages.some((p) => p.kind === "custom") ? (
+            <optgroup label="Made in the editor">
+              {pages
+                .filter((p) => p.kind === "custom")
+                .map((p) => (
+                  <option key={p.key} value={p.key}>
+                    {p.label}
+                    {p.live ? "" : " (not on the site)"}
+                  </option>
+                ))}
+            </optgroup>
+          ) : null}
+          <option value={NEW_PAGE}>+ New page</option>
         </select>
+        {custom ? (
+          <button type="button" className="yse-ib" title="Page settings" aria-label="Page settings" onClick={() => setModal({ kind: "settings" })}>
+            <Icon name="settings" size={18} />
+          </button>
+        ) : null}
         <div className="yse-grp" role="group" aria-label="Language">
           {LANGS.map((l) => (
             <button key={l} type="button" className="yse-ib" aria-pressed={lang === l} title={LANG_INFO[l].name} onClick={() => setLang(l)}>
@@ -600,8 +705,78 @@ export function SiteEditor({ page, pages, doc: initial, rev: initialRev, saved, 
           </div>
         </main>
       </div>
-      {modal?.kind === "publish" ? <PublishDialog page={pageInfo.label} busy={busy} onClose={() => setModal(null)} onPublish={publish} /> : null}
-      {modal?.kind === "versions" ? <VersionsDialog page={page} edit={edit} busy={busy} onClose={() => setModal(null)} onRestore={restore} /> : null}
+      {modal?.kind === "publish" ? <PublishDialog page={pageInfo.label} kind={pageInfo.kind} path={doc.meta ? `/${doc.meta.slug}` : pageInfo.path} busy={busy} onClose={() => setModal(null)} onPublish={publish} /> : null}
+      {modal?.kind === "versions" ? <VersionsDialog page={page} kind={pageInfo.kind} edit={edit} busy={busy} onClose={() => setModal(null)} onRestore={restore} /> : null}
+      {modal?.kind === "part" ? (
+        <Dialog title={`Edit the ${modal.part}?`} onClose={() => setModal(null)}>
+          <p>
+            The {modal.part} is the same on every page of the site, so it&apos;s edited once, on its own. Your changes to this page are kept as its draft.
+          </p>
+          <div className="yse-row yse-end">
+            <button type="button" className="yse-btn" onClick={() => setModal(null)}>
+              Stay here
+            </button>
+            <button type="button" className="yse-btn yse-pri" onClick={() => void go(modal.part)}>
+              Edit the {modal.part}
+            </button>
+          </div>
+        </Dialog>
+      ) : null}
+      {modal?.kind === "new" ? (
+        <NewPageDialog
+          onClose={() => setModal(null)}
+          onCreate={async (input) => {
+            const result = await createSitePageAction(input).catch(() => ({ ok: false as const, error: "The page couldn't be made. Try again.", field: undefined }));
+            if (result.ok) void go(result.key);
+            return result;
+          }}
+        />
+      ) : null}
+      {modal?.kind === "settings" && doc.meta ? (
+        <PageSettingsDialog
+          doc={doc}
+          lang={lang}
+          edit={edit}
+          live={live}
+          onChange={(next, key) => change(next, key)}
+          toast={toast}
+          onClose={() => setModal(null)}
+          onUnpublish={() => setModal({ kind: "unpublish" })}
+          onDelete={() => setModal({ kind: "delete" })}
+        />
+      ) : null}
+      {modal?.kind === "unpublish" ? (
+        <Dialog title="Take this page off the site?" onClose={() => setModal(null)}>
+          <p>
+            {pageInfo.label} leaves the site at once, in every language: its address answers &quot;page not found&quot;, and it leaves the sitemap. What it has stays here as the draft, to publish again
+            later.
+          </p>
+          <div className="yse-row yse-end">
+            <button type="button" className="yse-btn" onClick={() => setModal(null)}>
+              Cancel
+            </button>
+            <button type="button" className="yse-btn yse-pri" disabled={busy} onClick={() => void unpublish()}>
+              {busy ? "Taking it off…" : "Take it off the site"}
+            </button>
+          </div>
+        </Dialog>
+      ) : null}
+      {modal?.kind === "delete" ? (
+        <Dialog title="Delete this page?" onClose={() => setModal(null)}>
+          <p>
+            {pageInfo.label} is deleted{live ? " and leaves the site at once (its address answers \"page not found\")" : ""}. Its address is free for another page. Its published versions are kept for the record,
+            but the page can&apos;t be opened here again.
+          </p>
+          <div className="yse-row yse-end">
+            <button type="button" className="yse-btn" onClick={() => setModal(null)}>
+              Cancel
+            </button>
+            <button type="button" className="yse-btn yse-pri yse-danger" disabled={busy} onClick={() => void removePage()}>
+              {busy ? "Deleting…" : "Delete the page"}
+            </button>
+          </div>
+        </Dialog>
+      ) : null}
       {modal?.kind === "conflict" ? (
         <Dialog title="Someone else changed this page" onClose={() => setModal(null)}>
           <p>{modal.message}</p>
@@ -656,7 +831,7 @@ function Dialog({ title, onClose, children }: { title: string; onClose: () => vo
   );
 }
 
-function PublishDialog({ page, busy, onClose, onPublish }: { page: string; busy: boolean; onClose: () => void; onPublish: (note: string) => void }) {
+function PublishDialog({ page, kind, path, busy, onClose, onPublish }: { page: string; kind: PageChoice["kind"]; path: string; busy: boolean; onClose: () => void; onPublish: (note: string) => void }) {
   const [note, setNote] = useState("");
   return (
     <Dialog title="Publish this page?" onClose={onClose}>
@@ -667,7 +842,8 @@ function PublishDialog({ page, busy, onClose, onPublish }: { page: string; busy:
         }}
       >
         <p>
-          The {page} page goes live in {LANGS.map((l) => LANG_INFO[l].name).join(", ")}, and the site&apos;s cache is refreshed. The version before stays in Versions.
+          {kind === "part" ? `The ${page.toLowerCase()} goes live on every page of the site` : kind === "custom" ? `${page} goes live at ${path}` : `The ${page} page goes live`} in{" "}
+          {LANGS.map((l) => LANG_INFO[l].name).join(", ")}, and the site&apos;s cache is refreshed. The version before stays in Versions.
         </p>
         <div className="yse-fld">
           <label htmlFor="yse-note">What changed (for the team, optional)</label>
@@ -686,7 +862,7 @@ function PublishDialog({ page, busy, onClose, onPublish }: { page: string; busy:
   );
 }
 
-function VersionsDialog({ page, edit, busy, onClose, onRestore }: { page: string; edit: boolean; busy: boolean; onClose: () => void; onRestore: (row: SiteVersionRow | null) => void }) {
+function VersionsDialog({ page, kind, edit, busy, onClose, onRestore }: { page: string; kind: PageChoice["kind"]; edit: boolean; busy: boolean; onClose: () => void; onRestore: (row: SiteVersionRow | null) => void }) {
   const [rows, setRows] = useState<SiteVersionRow[] | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -710,20 +886,27 @@ function VersionsDialog({ page, edit, busy, onClose, onRestore }: { page: string
               <b>Version {row.version}</b> · {when(row.at)} by {row.by}
               {row.note ? <em>{row.note}</em> : null}
             </span>
-            <button type="button" className="yse-btn" disabled={!edit || busy} onClick={() => onRestore(row)}>
+            {/* 281 A page made from scratch: a version without a document is the page taken off the site. */}
+            {kind === "custom" && row.builtIn ? (
+              <em className="yse-faint">Off the site</em>
+            ) : (
+              <button type="button" className="yse-btn" disabled={!edit || busy} onClick={() => onRestore(row)}>
+                Use as draft
+              </button>
+            )}
+          </li>
+        ))}
+        {kind === "custom" ? null : (
+          <li>
+            <span>
+              <b>{kind === "part" ? "As it is in code" : "The page as it is in code"}</b>
+              <em>What the site shows with nothing published</em>
+            </span>
+            <button type="button" className="yse-btn" disabled={!edit || busy} onClick={() => onRestore(null)}>
               Use as draft
             </button>
           </li>
-        ))}
-        <li>
-          <span>
-            <b>The page as it is in code</b>
-            <em>What the site shows with nothing published</em>
-          </span>
-          <button type="button" className="yse-btn" disabled={!edit || busy} onClick={() => onRestore(null)}>
-            Use as draft
-          </button>
-        </li>
+        )}
       </ul>
       <div className="yse-row yse-end">
         <button type="button" className="yse-btn" onClick={onClose}>

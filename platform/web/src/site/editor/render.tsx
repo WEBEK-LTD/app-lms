@@ -5,6 +5,7 @@ import { DEVICES, type SiteDocument, type SiteSection } from "@/lib/site-editor/
 import { widgetInfo, type WidgetField } from "@/lib/site-editor/widgets";
 import { HOME_SECTION_COMPONENTS, homeWords } from "../home-sections";
 import { BASIC_WIDGETS, type TextOf } from "./basic";
+import { SECTION_WIDGETS, sectionWords } from "./sections";
 
 /**
  * 281 A page made in the site editor, section by section: the same widgets
@@ -84,6 +85,8 @@ function textOf(content: SiteSection["content"], lang: Lang, editing: boolean, p
 
 export async function SiteSections({ doc, lang, page, editing = false, now = new Date() }: SiteSectionsProps) {
   const words = page === "home" ? await homeWords(lang) : {};
+  // 281 The shared sections' texts in code where a page has none of its own (the contact band's).
+  const shared = doc.sections.some((s) => widgetInfo(s.type)?.group === "section") ? await sectionWords(lang) : {};
   return doc.sections.map((section) => {
     const info = widgetInfo(section.type);
     if (!info) return null;
@@ -95,14 +98,14 @@ export async function SiteSections({ doc, lang, page, editing = false, now = new
       const { v, w } = textOf(section.content, lang, editing, "", info.fields, words[section.type]);
       body = <Site lang={lang} w={w} v={v} editing={editing} />;
     } else {
-      const Basic = BASIC_WIDGETS[section.type];
+      const Basic = BASIC_WIDGETS[section.type] ?? SECTION_WIDGETS[section.type];
       if (!Basic) return null;
       body = (
         <Basic
           section={section}
           lang={lang}
           editing={editing}
-          text={textOf(section.content, lang, editing, "", info.fields)}
+          text={textOf(section.content, lang, editing, "", info.fields, shared[section.type])}
           item={(index) => textOf(section.items[index]?.content ?? {}, lang, editing, `items.${index}.`, info.items?.fields ?? [])}
         />
       );

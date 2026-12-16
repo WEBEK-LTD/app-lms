@@ -52,6 +52,10 @@ export interface PanelApi {
   remove: (id: string) => void;
   dropAt: (payload: string, index: number) => void;
   toast: (message: string) => void;
+  /** 281 The site's own page, the header or footer (shared by every page), or a page made from scratch. */
+  kind?: "page" | "part" | "custom";
+  /** 281 Asks to edit the header or the footer (from a page's Layers). */
+  openPart?: (part: "header" | "footer") => void;
 }
 
 /** A section's name in lists: its widget and the start of its title or text. */
@@ -103,8 +107,15 @@ export function WidgetsPane({ api }: { api: PanelApi }) {
       <input className="yse-search" type="search" placeholder="Search widgets" aria-label="Search widgets" value={query} onChange={(e) => setQuery(e.target.value)} autoComplete="off" />
       {group("Basic", all.filter((w) => w.group === "basic"))}
       {group(`${api.pageLabel} page sections`, all.filter((w) => w.group === "site"))}
+      {/* 281 Part 2: the site's sections for pages made from scratch, and the header's and footer's parts. */}
+      {group("Site sections", all.filter((w) => w.group === "section"))}
+      {group(`${api.pageLabel} parts`, all.filter((w) => w.group === "part"))}
       {all.length === 0 ? <p className="yse-hint">No widget has that name.</p> : null}
-      <p className="yse-hint">Drag a widget onto the page, or click it to add it under the section you selected last. The page&apos;s own sections can be on it once; delete one to add it somewhere else.</p>
+      {api.kind === "part" ? (
+        <p className="yse-hint">Click a part to add it after the one you selected last, then put it in its place in Layers. The {api.pageLabel.toLowerCase()} is the same on every page.</p>
+      ) : (
+        <p className="yse-hint">Drag a widget onto the page, or click it to add it under the section you selected last. The page&apos;s own sections can be on it once; delete one to add it somewhere else.</p>
+      )}
     </div>
   );
 }
@@ -123,17 +134,21 @@ export function LayersPane({ api }: { api: PanelApi }) {
     event.preventDefault();
     setOver(index);
   };
-  const part = (label: string) => (
-    <div className="yse-layer yse-layer-part" title="Shared by every page, editable in a later update">
-      <Icon name="lock" size={16} className="yse-faint" />
-      <span>{label}</span>
-      <em>Every page</em>
-    </div>
-  );
+  // 281 The header and footer: shared by every page, edited on their own (a click opens them).
+  const part = (label: string, key: "header" | "footer") =>
+    api.kind === "part" ? null : (
+      <div className="yse-layer yse-layer-part" title="Shared by every page: click to edit it on its own">
+        <Icon name="lock" size={16} className="yse-faint" />
+        <button type="button" className="yse-layer-name" onClick={() => api.openPart?.(key)}>
+          <span>{label}</span>
+        </button>
+        <em>Every page</em>
+      </div>
+    );
   return (
     <div className="yse-pane">
-      <h3 className="yse-h">{api.pageLabel} page, top to bottom</h3>
-      {part("Header")}
+      <h3 className="yse-h">{api.kind === "part" ? `The ${api.pageLabel.toLowerCase()}, in order` : `${api.pageLabel} page, top to bottom`}</h3>
+      {part("Header", "header")}
       <ol className="yse-layers" aria-label="Sections" onDragLeave={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setOver(null)}>
         {api.doc.sections.map((section, index) => {
           const info = widgetInfo(section.type);
@@ -171,8 +186,12 @@ export function LayersPane({ api }: { api: PanelApi }) {
         })}
         <li className={`yse-layer-end${over === api.doc.sections.length ? " is-over" : ""}`} onDragOver={(event) => dragOver(event, api.doc.sections.length)} onDrop={(event) => drop(event, api.doc.sections.length)} />
       </ol>
-      {part("Footer")}
-      <p className="yse-hint">Drag to reorder, or use the arrows on the page. The header and footer are shared by every page; they become editable in a later update.</p>
+      {part("Footer", "footer")}
+      <p className="yse-hint">
+        {api.kind === "part"
+          ? `Drag to reorder. The ${api.pageLabel.toLowerCase()} is the same on every page of the site.`
+          : "Drag to reorder, or use the arrows on the page. The header and footer are shared by every page: click one to edit it."}
+      </p>
     </div>
   );
 }
@@ -188,7 +207,15 @@ function Field({ field, value, placeholder, dir, onChange, edit }: { field: Widg
         {field.label}
         {url ? <Icon name="link" size={15} className="yse-faint" /> : null}
       </label>
-      {field.kind === "text" ? (
+      {field.kind === "choice" ? (
+        <select className="yse-f" id={id} value={value} disabled={!edit} onChange={(e) => onChange(e.target.value)}>
+          {(field.options ?? []).map(([option, name]) => (
+            <option key={option} value={option}>
+              {name}
+            </option>
+          ))}
+        </select>
+      ) : field.kind === "text" ? (
         <textarea className="yse-f" rows={3} dir={dir} {...common} onChange={(e) => onChange(e.target.value)} />
       ) : (
         <input className="yse-f" dir={url ? "ltr" : dir} inputMode={url ? "url" : undefined} autoComplete="off" {...common} onChange={(e) => onChange(e.target.value)} />
@@ -206,11 +233,11 @@ function Field({ field, value, placeholder, dir, onChange, edit }: { field: Widg
   );
 }
 
-function ImageField({ value, onChange, edit, toast }: { value: string; onChange: (v: string) => void; edit: boolean; toast: (m: string) => void }) {
+export function ImageField({ value, onChange, edit, toast, label = "Image" }: { value: string; onChange: (v: string) => void; edit: boolean; toast: (m: string) => void; label?: string }) {
   const [busy, setBusy] = useState(false);
   return (
     <div className="yse-fld">
-      <span className="yse-lbl">Image</span>
+      <span className="yse-lbl">{label}</span>
       {value ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img className="yse-thumb" src={value} alt="" />
@@ -288,6 +315,18 @@ function Space({ label, value, device, onChange, edit }: { label: string; value:
   );
 }
 
+/** 281 A new item's texts: its first field's words ("New link"), and a choice's first option (kept in English). */
+function newItemContent(info: WidgetInfo, lang: Lang): SiteSection["content"] {
+  const fields = info.items!.fields;
+  const first = fields.find((f) => f.kind === "line" || f.kind === "text") ?? fields[0]!;
+  const content: SiteSection["content"] = { [lang]: { [first.name]: `New ${info.items!.noun}` } };
+  for (const f of fields.filter((f) => f.kind === "choice")) {
+    const option = f.options?.find(([v]) => v)?.[0];
+    if (option) content.en = { ...(content.en ?? {}), [f.name]: option };
+  }
+  return content;
+}
+
 export function SectionPane({ api, section, tab, setTab }: { api: PanelApi; section: SiteSection; tab: "content" | "style" | "advanced"; setTab: (t: "content" | "style" | "advanced") => void }) {
   const info = widgetInfo(section.type)!;
   const { lang, edit, device } = api;
@@ -297,8 +336,10 @@ export function SectionPane({ api, section, tab, setTab }: { api: PanelApi; sect
   const style = (patch: Partial<SectionStyle>, key?: string) => api.change(updateSection(api.doc, section.id, (s) => ({ ...s, style: { ...s.style, ...patch } })), key);
   const advanced = (patch: Partial<SectionAdvanced>, key?: string) => api.change(updateSection(api.doc, section.id, (s) => ({ ...s, advanced: { ...s.advanced, ...patch } })), key);
   const text = (path: string, value: string) => api.change(setText(api.doc, section.id, path, lang, value), `text:${section.id}:${path}:${lang}`);
-  /** What an empty field shows: the built-in text (the site's own sections), else the English one. */
-  const placeholder = (content: SiteSection["content"], field: string) => (site ? (builtIn?.[lang]?.[field] ?? "") : lang === "en" ? "" : ownText(content, "en", field));
+  /** 281 A choice is the same in every language: kept in English. */
+  const choice = (path: string, value: string) => api.change(setText(api.doc, section.id, path, "en", value), `text:${section.id}:${path}:en`);
+  /** What an empty field shows: the built-in text (the site's own sections, the contact band), else the English one. */
+  const placeholder = (content: SiteSection["content"], field: string) => (site || builtIn ? (builtIn?.[lang]?.[field] ?? "") : lang === "en" ? "" : ownText(content, "en", field));
   const items = section.items;
   return (
     <>
@@ -312,6 +353,7 @@ export function SectionPane({ api, section, tab, setTab }: { api: PanelApi; sect
           <Icon name="delete" size={18} />
         </button>
       </div>
+      {info.plain ? null : (
       <div className="yse-etabs" role="tablist" aria-label="Settings">
         {(
           [
@@ -325,8 +367,9 @@ export function SectionPane({ api, section, tab, setTab }: { api: PanelApi; sect
           </button>
         ))}
       </div>
+      )}
       <div className="yse-pane" role="tabpanel">
-        {tab === "content" ? (
+        {tab === "content" || info.plain ? (
           <>
             {info.data ? (
               <div className="yse-lock">
@@ -342,8 +385,10 @@ export function SectionPane({ api, section, tab, setTab }: { api: PanelApi; sect
               </div>
             ) : null}
             {info.fields.map((field) =>
-              field.kind === "image" ? (
-                <ImageField key={field.name} value={shownText(section.content, lang, field.name).text} onChange={(v) => api.change(setImage(api.doc, section.id, lang, v, field.name))} edit={edit} toast={api.toast} />
+              field.kind === "choice" ? (
+                <Field key={field.name} field={field} value={ownText(section.content, "en", field.name)} placeholder="" dir={dir} onChange={(v) => choice(field.name, v)} edit={edit} />
+              ) : field.kind === "image" ? (
+                <ImageField key={field.name} label={field.label} value={shownText(section.content, lang, field.name).text} onChange={(v) => api.change(setImage(api.doc, section.id, lang, v, field.name))} edit={edit} toast={api.toast} />
               ) : (
                 <Field key={field.name} field={field} value={ownText(section.content, lang, field.name)} placeholder={placeholder(section.content, field.name)} dir={dir} onChange={(v) => text(field.name, v)} edit={edit} />
               ),
@@ -410,7 +455,7 @@ export function SectionPane({ api, section, tab, setTab }: { api: PanelApi; sect
                         <div className="yse-fld">
                           <span className="yse-lbl">Icon</span>
                           <div className="yse-icons" role="group" aria-label="Icon">
-                            {ITEM_ICONS.map((name) => (
+                            {(ITEM_ICONS.includes(item.icon as IconName) || !item.icon ? ITEM_ICONS : [item.icon as IconName, ...ITEM_ICONS]).map((name) => (
                               <button
                                 key={name}
                                 type="button"
@@ -429,11 +474,11 @@ export function SectionPane({ api, section, tab, setTab }: { api: PanelApi; sect
                       {info.items!.fields.map((field) => (
                         <Field
                           key={field.name}
-                          field={{ ...field, name: field.name }}
-                          value={ownText(item.content, lang, field.name)}
-                          placeholder={lang === "en" ? "" : ownText(item.content, "en", field.name)}
+                          field={{ ...field, name: `${field.name}-${index}` }}
+                          value={ownText(item.content, field.kind === "choice" ? "en" : lang, field.name)}
+                          placeholder={lang === "en" || field.kind === "choice" ? "" : ownText(item.content, "en", field.name)}
                           dir={dir}
-                          onChange={(v) => text(`items.${index}.${field.name}`, v)}
+                          onChange={(v) => (field.kind === "choice" ? choice : text)(`items.${index}.${field.name}`, v)}
                           edit={edit}
                         />
                       ))}
@@ -448,7 +493,7 @@ export function SectionPane({ api, section, tab, setTab }: { api: PanelApi; sect
                     api.change(
                       updateItems(api.doc, section.id, (list) => [
                         ...list,
-                        { id: newSectionId(), ...(info.items!.icons ? { icon: "star" } : {}), content: { [lang]: { [info.items!.fields[0]!.name]: `New ${info.items!.noun}` } } },
+                        { id: newSectionId(), ...(info.items!.icons ? { icon: "star" } : {}), content: newItemContent(info, lang) },
                       ]),
                     )
                   }

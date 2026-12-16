@@ -10725,6 +10725,15 @@ export class MemoryStore implements DataStore {
     const found = this.sitePageVersions.get(key)?.find((v) => v.version === version);
     return found ? clone(found) : null;
   }
+
+  async listSitePages(): Promise<SitePageRecord[]> {
+    return [...this.sitePages.values()].sort((a, b) => a.key.localeCompare(b.key)).map(clone);
+  }
+
+  async deleteSitePage(key: string, rev: number): Promise<boolean> {
+    if (this.sitePages.get(key)?.rev !== rev) return false;
+    return this.sitePages.delete(key);
+  }
   // 272 The website's WooCommerce orders
   private siteOrders = new Map<number, SiteOrder>();
   private siteOrderId = 0;

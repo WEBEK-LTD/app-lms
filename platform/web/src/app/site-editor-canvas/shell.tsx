@@ -70,7 +70,7 @@ function typed(field: HTMLElement): string {
   return field.hasAttribute("data-se-multi") ? text.replace(/\n$/, "") : text.replace(/\s*\n\s*/g, " ");
 }
 
-export function CanvasShell({ page, lang, children }: { page: string; lang: Lang; children: ReactNode }) {
+export function CanvasShell({ page, lang, children, part = false }: { page: string; lang: Lang; children: ReactNode; /** 281 The header or the footer: its entries anywhere in it, reordered in Layers (no drop lines). */ part?: boolean }) {
   const main = useRef<HTMLElement>(null);
   const [node, setNode] = useState<ReactNode | null>(null);
   const pending = useRef<ReactNode | null>(null);
@@ -78,16 +78,19 @@ export function CanvasShell({ page, lang, children }: { page: string; lang: Lang
   const view = useRef<View>({ selected: null, device: "desktop", preview: false, editable: false, langName: LANG_INFO[lang].nativeName });
   const [boxes, setBoxes] = useState<{ hover: Box | null; selected: Box | null; drop: number | null; empty: boolean; editable: boolean }>({ hover: null, selected: null, drop: null, empty: false, editable: false });
   const hoverId = useRef<string | null>(null);
+  /** 281 The header or footer under the pointer, on a page's canvas: shared by every page, edited on its own. */
+  const hoverPart = useRef<HTMLElement | null>(null);
   const dropIndex = useRef<number | null>(null);
   const frame = useRef(0);
 
-  const sections = useCallback(() => (main.current ? Array.from(main.current.querySelectorAll<HTMLElement>(":scope > [data-se-id]")) : []), []);
+  const sections = useCallback(() => (main.current ? Array.from(main.current.querySelectorAll<HTMLElement>(part ? "[data-se-id]" : ":scope > [data-se-id]")) : []), [part]);
 
   const boxOf = useCallback((el: HTMLElement | null | undefined): Box | null => {
     if (!el) return null;
     const r = el.getBoundingClientRect();
     const info = widgetInfo(el.dataset.seType ?? "");
-    return { id: el.dataset.seId!, label: info?.name ?? "Section", icon: info?.icon ?? "widgets", top: r.top, left: r.left, width: r.width, height: r.height };
+    const label = `${info?.name ?? "Section"}${info?.group === "part" ? " · every page" : ""}`;
+    return { id: el.dataset.seId!, label, icon: info?.icon ?? "widgets", top: r.top, left: r.left, width: r.width, height: r.height };
   }, []);
 
   /** Draws the outlines again (after a scroll, a render or a change of view), once a frame. */
@@ -103,8 +106,15 @@ export function CanvasShell({ page, lang, children }: { page: string; lang: Lang
         const last = list[list.length - 1];
         drop = at ? at.getBoundingClientRect().top : last ? last.getBoundingClientRect().bottom : (main.current?.getBoundingClientRect().top ?? 0) + 40;
       }
+      const partBox = (el: HTMLElement | null): Box | null => {
+        const shown = el?.firstElementChild;
+        if (!el || !shown) return null;
+        const r = shown.getBoundingClientRect();
+        const name = el.dataset.sePart === "header" ? "Header" : "Footer";
+        return { id: `part-${el.dataset.sePart}`, label: `${name} · every page`, icon: "lock", top: r.top, left: r.left, width: r.width, height: r.height };
+      };
       setBoxes({
-        hover: v.preview || hoverId.current === v.selected ? null : boxOf(find(hoverId.current)),
+        hover: v.preview ? null : hoverPart.current ? partBox(hoverPart.current) : hoverId.current === v.selected ? null : boxOf(find(hoverId.current)),
         selected: v.preview ? null : boxOf(find(v.selected)),
         drop,
         empty: list.length === 0 && !v.preview,
@@ -210,8 +220,10 @@ export function CanvasShell({ page, lang, children }: { page: string; lang: Lang
   useEffect(() => {
     const onMove = (event: PointerEvent) => {
       const id = sectionOf(event.target)?.dataset.seId ?? null;
-      if (id !== hoverId.current) {
+      const shared = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-se-part]") : null;
+      if (id !== hoverId.current || shared !== hoverPart.current) {
         hoverId.current = id;
+        hoverPart.current = shared;
         redraw();
       }
     };
@@ -307,7 +319,7 @@ export function CanvasShell({ page, lang, children }: { page: string; lang: Lang
       redraw();
     };
     const onOver = (event: DragEvent) => {
-      if (view.current.preview || !view.current.editable) return;
+      if (view.current.preview || !view.current.editable || part) return;
       if (imageTarget(event)) {
         event.preventDefault();
         event.dataTransfer!.dropEffect = "copy";
@@ -322,7 +334,7 @@ export function CanvasShell({ page, lang, children }: { page: string; lang: Lang
       }
     };
     const onDrop = (event: DragEvent) => {
-      if (view.current.preview || !view.current.editable) return;
+      if (view.current.preview || !view.current.editable || part) return;
       const image = imageTarget(event);
       const file = event.dataTransfer?.files?.[0];
       if (image && file) {
@@ -350,7 +362,7 @@ export function CanvasShell({ page, lang, children }: { page: string; lang: Lang
       document.removeEventListener("dragleave", onLeave);
       document.removeEventListener("dragend", clear);
     };
-  }, [redraw, sections]);
+  }, [part, redraw, sections]);
 
   const selected = boxes.selected;
   return (
@@ -358,7 +370,7 @@ export function CanvasShell({ page, lang, children }: { page: string; lang: Lang
       <main ref={main}>{node ?? children}</main>
       {boxes.empty ? (
         <p className="se-ov-empty" data-se-empty="">
-          Drag a widget here to start the page
+          {part ? "Add its parts from the panel's widgets" : "Drag a widget here to start the page"}
         </p>
       ) : null}
       <div className="se-ov" aria-hidden={!selected}>
