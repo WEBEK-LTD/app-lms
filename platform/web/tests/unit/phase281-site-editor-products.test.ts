@@ -430,3 +430,30 @@ describe("281 part 4: visitors never load the editor", () => {
     }
   });
 });
+
+describe("281.46 the product pages' sections, loaded only where drawn", () => {
+  it("each page's file draws exactly the widgets made for it, and no other section has their names", async () => {
+    const { PRODUCT_FILE, PRODUCT_SECTION_FILES } = await import("@/site/product-sections");
+    const { PRODUCT_WIDGETS } = await import("@/lib/site-editor/products");
+    const { HOME_SECTION_COMPONENTS } = await import("@/site/home-sections");
+    const { PAGE_SECTION_COMPONENTS } = await import("@/site/page-sections");
+    for (const [file, load] of Object.entries(PRODUCT_SECTION_FILES)) {
+      const drawn = Object.keys(await load()).sort();
+      const made = PRODUCT_WIDGETS.filter((w) => PRODUCT_FILE[w.pages![0] as keyof typeof PRODUCT_FILE] === file)
+        .map((w) => w.type)
+        .sort();
+      expect(drawn, file).toEqual(made);
+      for (const type of drawn) expect(HOME_SECTION_COMPONENTS[type] ?? PAGE_SECTION_COMPONENTS[type], type).toBeUndefined();
+    }
+  });
+
+  it("the section list every page reaches imports no product page's file", () => {
+    for (const file of ["src/site/product-sections.tsx", "src/site/page-sections.tsx"]) {
+      const imports = readFileSync(new URL(`../../${file}`, import.meta.url), "utf8")
+        .split("\n")
+        .filter((line) => /^import |^} from /.test(line))
+        .join("\n");
+      expect(imports, file).not.toMatch(/(studio|courier|community|demo|designers|developers|compare)-sections/);
+    }
+  });
+});
