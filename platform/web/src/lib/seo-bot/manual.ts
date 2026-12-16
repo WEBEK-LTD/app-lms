@@ -17,8 +17,11 @@ import type { SeoChange, SeoField, SeoOverride } from "./types";
 export const MAX_TITLE = 255;
 export const MAX_DESCRIPTION = 500;
 export const MAX_IMAGE = 500;
+/** 280 A focus keyword's most characters. */
+export const MAX_FOCUS = 120;
 
-export type PageTextInput = { title: string; description: string; image: string };
+/** 280 With the page's focus keyword (optional: a form without it leaves it as it is). */
+export type PageTextInput = { title: string; description: string; image: string; focus?: string };
 
 /** An image the share card may use: an https address, or a path of the site. */
 export function cleanImage(raw: string): string | null | "invalid" {
@@ -36,8 +39,8 @@ export function cleanImage(raw: string): string | null | "invalid" {
 
 /** What's wrong with the texts, or null: too long, or naming company registration details. */
 export function pageTextProblem(input: PageTextInput): "too_long" | "registration" | "image" | null {
-  if (input.title.length > MAX_TITLE || input.description.length > MAX_DESCRIPTION) return "too_long";
-  if (mentionsRegistration(input.title) || mentionsRegistration(input.description)) return "registration";
+  if (input.title.length > MAX_TITLE || input.description.length > MAX_DESCRIPTION || (input.focus ?? "").length > MAX_FOCUS) return "too_long";
+  if (mentionsRegistration(input.title) || mentionsRegistration(input.description) || mentionsRegistration(input.focus ?? "")) return "registration";
   if (cleanImage(input.image) === "invalid") return "image";
   return null;
 }
@@ -83,18 +86,21 @@ export async function setPageTexts(store: DataStore, who: Who, input: PageTextIn
   const current = await store.getSeoOverride(who.path, who.lang);
   let next: SeoOverride = { ...(current ?? emptyOverride(who.path, who.lang, who.by, who.now)) };
   const image = cleanImage(input.image);
-  const wanted: Record<"title" | "description" | "image", string | null> = {
+  const wanted: Record<"title" | "description" | "image" | "focus", string | null> = {
     title: squash(input.title) || null,
     description: squash(input.description) || null,
     image: image === "invalid" ? fieldValue(current, "image") : image,
+    // 280 The focus keyword: the team's, logged like the texts; it doesn't make the page's texts the team's.
+    focus: input.focus === undefined ? fieldValue(current, "focus") : squash(input.focus).slice(0, MAX_FOCUS) || null,
   };
   const changes: SeoChange[] = [];
-  for (const field of ["title", "description", "image"] as const) {
+  for (const field of ["title", "description", "image", "focus"] as const) {
     const before = fieldValue(current, field);
     const after = wanted[field];
     if (before === after) continue;
-    const beforeText = before ?? (field === "title" ? shown.title : field === "description" ? shown.description : shown.image ?? "(the page's own image)");
-    const afterText = after ?? (field === "image" ? "(the page's own image)" : field === "title" ? shown.title : shown.description);
+    const empty = { title: shown.title, description: shown.description, image: "(the page's own image)", focus: "(no focus keyword)" }[field];
+    const beforeText = before ?? (field === "image" ? (shown.image ?? empty) : empty);
+    const afterText = after ?? empty;
     next = withFieldValue(next, field, after);
     changes.push(await log(store, who, field, before, after, beforeText, afterText));
   }

@@ -141,7 +141,7 @@ import { firebaseAppOrder } from "../firebase/order";
 import type { CourierAccount, CourierChallenge, CourierDevice, CourierDevicePatch } from "./types";
 // 114 Email campaigns
 import type { BotPhrase, BotUnmatched, BotUnmatchedStatus } from "../bot/types";
-import type { SeoChange, SeoField, SeoOverride, SeoRankDay, SeoRedirect, SeoRun, SeoRunListItem, SeoSpeed, SeoWeeklyReport } from "../seo-bot/types";
+import type { SeoChange, SeoField, SeoOverride, SeoRankDay, SeoRedirect, SeoRun, SeoRunListItem, SeoSettingRow, SeoSpeed, SeoWeeklyReport } from "../seo-bot/types";
 import type { SiteOrder, SiteOrderGroup, SiteOrderInput } from "./site-order-types";
 import type { Lang } from "../../i18n/config";
 import type { DemoVisit, LiveActivityEntry } from "../live-activity/types";
@@ -13129,6 +13129,19 @@ export class MysqlStore implements DataStore {
     const { week: _week, ...rest } = report;
     void _week;
     await this.run((db) => db.insert(schema.seoReports).values(report).onDuplicateKeyUpdate({ set: rest }));
+  }
+
+  // 280 Admin › SEO › Settings
+
+  async listSeoSettings(): Promise<SeoSettingRow[]> {
+    const t = schema.seoSettings;
+    return this.run((db) => db.select().from(t).orderBy(asc(t.section)));
+  }
+
+  async saveSeoSetting(row: SeoSettingRow): Promise<void> {
+    const { section: _section, ...rest } = row;
+    void _section;
+    await this.run((db) => db.insert(schema.seoSettings).values(row).onDuplicateKeyUpdate({ set: rest }));
   }
   // 272 The website's WooCommerce orders
 

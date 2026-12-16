@@ -19,6 +19,15 @@ export const PAGE_SHORTCUTS: readonly PageShortcut[] = [
   { href: "/admin/seo/changes", label: "SEO › Changes", icon: "history", words: "seo changes undo pause bot log" },
   { href: "/admin/seo/competitors", label: "SEO › Competitors", icon: "travel_explore", words: "seo competitors rivals pages" },
   { href: "/admin/seo/settings", label: "SEO › Settings", icon: "settings", words: "seo settings search console google connect suggestions" },
+  // 280 Admin › SEO › Settings' sections.
+  { href: "/admin/seo/settings/titles", label: "SEO › Settings › Titles", icon: "title", words: "seo title template separator brand meta description home page" },
+  { href: "/admin/seo/settings/social", label: "SEO › Settings › Social sharing", icon: "share", words: "seo social share image open graph twitter x facebook profiles" },
+  { href: "/admin/seo/settings/schema", label: "SEO › Settings › Structured data", icon: "code", words: "seo schema structured data json-ld organization logo breadcrumbs faq" },
+  { href: "/admin/seo/settings/verification", label: "SEO › Settings › Verification", icon: "verified", words: "seo webmaster verification google bing yandex baidu pinterest meta tag" },
+  { href: "/admin/seo/settings/robots", label: "SEO › Settings › robots.txt", icon: "block", words: "seo robots.txt crawlers disallow allow block" },
+  { href: "/admin/seo/settings/sitemap", label: "SEO › Settings › Sitemap", icon: "map", words: "seo sitemap priority change frequency exclude" },
+  { href: "/admin/seo/settings/indexnow", label: "SEO › Settings › IndexNow", icon: "bolt", words: "seo indexnow bing yandex instant indexing key" },
+  { href: "/admin/seo/settings/transfer", label: "SEO › Settings › Export and import", icon: "download", words: "seo settings export import json backup" },
 ];
 
 /** The shortcuts every typed word (two letters or more) is found in, at most four. */

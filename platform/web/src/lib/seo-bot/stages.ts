@@ -8,7 +8,12 @@ import { addDays, dayOf, FIRST_DAYS, KEEP_DAYS, RECENT_DAYS, searchByDay } from 
 import { buildWeeklyReport, reportScoreLine, reportText, weekOf } from "./report";
 import { gscSetting } from "./settings";
 import { checkSpeedOf, speedCheckable, speedDue, SPEED_TIMEOUT_MS } from "./speed";
-import type { SeoBotSetting, SeoLinkProgress, SeoPageFacts, SeoRun } from "./types";
+import { langAddress, redirectRefusal } from "./redirect-rules";
+import { pathMatches, type SeoAutomationSetting } from "./site-settings";
+import type { SeoBotSetting, SeoLinkProgress, SeoPageFacts, SeoRedirect, SeoRun } from "./types";
+
+/** The bot's name in the logs (bot.ts BOT_ACTOR; not imported, as bot.ts imports this file). */
+const BOT_ACTOR_NAME = "SEO bot";
 
 /**
  * 277 The bot's steps after the changes: (4) the links between our pages,
@@ -62,7 +67,7 @@ function linkPagesOf(facts: readonly SeoPageFacts[], count: number): SeoPageFact
 }
 
 /** (4) The links. True when done. */
-export async function linksStep(deps: SeoBotDeps, run: SeoRun, setting: SeoBotSetting, left: () => number, now: Date): Promise<boolean> {
+export async function linksStep(deps: SeoBotDeps, run: SeoRun, setting: SeoBotSetting, left: () => number, now: Date, automation?: SeoAutomationSetting): Promise<boolean> {
   const facts = run.facts ?? [];
   if (!deps.siteFetch || setting.linkPages <= 0 || !facts.length) {
     run.stage = "speed";
@@ -119,12 +124,61 @@ export async function linksStep(deps: SeoBotDeps, run: SeoRun, setting: SeoBotSe
   const redirects = await deps.store.listSeoRedirects().catch(() => []);
   const read = new Set(pages.map((p) => linkKey(p.lang, p.path)));
   run.links = linkReport({ progress, facts, read, redirects, now });
+  // 280 Added by the bot when Admin › SEO › Settings › Automation says so (else only suggested, added with a click).
+  if (automation?.redirects === "auto") {
+    const added = await addSuggestedRedirects(deps, run, redirects, automation, now);
+    if (added) run.summary.notes.push(`${added} redirect${added === 1 ? "" : "s"} added from the link check.`);
+  }
   run.summary.brokenLinks = run.links.broken.length;
   run.summary.orphans = run.links.orphans.length;
   run.summary.progress = null;
   run.progress = { ...run.progress, links: undefined };
   run.stage = "speed";
   return true;
+}
+
+/** 280 How close a suggested redirect must be to be added without the team: closer than a suggestion. */
+export const AUTO_REDIRECT_MIN_SCORE = 0.75;
+/** At most this many redirects added a run. */
+export const AUTO_REDIRECTS_A_RUN = 10;
+
+/**
+ * 280 The link check's closest redirect suggestions, added by the bot: an old
+ * address answering 404 to the page it most likely means, never from a live
+ * page, a private area, a path the bot must never touch or one that would go
+ * round in a circle. Each one in the audit log, removable in Redirects.
+ */
+async function addSuggestedRedirects(deps: SeoBotDeps, run: SeoRun, existing: readonly SeoRedirect[], automation: SeoAutomationSetting, now: Date): Promise<number> {
+  const live = new Set((run.facts ?? []).map((f) => linkKey(f.lang, f.path)));
+  const list = [...existing];
+  let added = 0;
+  for (const s of run.links?.redirects ?? []) {
+    if (added >= AUTO_REDIRECTS_A_RUN) break;
+    if (s.score < AUTO_REDIRECT_MIN_SCORE || !automation.langs.includes(s.lang)) continue;
+    if (automation.neverPaths.some((rule) => pathMatches(rule, s.fromPath) || pathMatches(rule, s.toPath))) continue;
+    const candidate = { id: 0, fromPath: s.fromPath, toPath: s.toPath, lang: s.lang, code: 301 as const, note: "Added by the SEO bot from the link check" };
+    const refusal = redirectRefusal(list, candidate, { allowed: (path) => path.startsWith("/") && linkCheckable(path), live: (lang, path) => live.has(linkKey(lang, path)) });
+    if (refusal) continue;
+    const saved = await deps.store.saveSeoRedirect({ ...candidate, hits: 0, lastHitAt: null, createdAt: now, createdBy: BOT_ACTOR_NAME, updatedAt: now, updatedBy: BOT_ACTOR_NAME }).catch(() => null);
+    if (!saved) continue;
+    list.push(saved);
+    added += 1;
+    await deps.store
+      .createAuditEntry({
+        at: now,
+        actorId: null,
+        actorEmail: BOT_ACTOR_NAME,
+        action: "seo.redirect_add",
+        targetType: "seo_redirect",
+        targetId: String(saved.id),
+        clientId: null,
+        summary: `Redirect added by the SEO bot: ${langAddress(saved.lang, saved.fromPath)} → ${saved.toPath} (301)`.slice(0, 500),
+        changes: { before: null, after: { fromPath: saved.fromPath, toPath: saved.toPath, lang: saved.lang } },
+      })
+      .catch(() => undefined);
+  }
+  if (added) run.links!.redirects = run.links!.redirects.filter((s) => !list.some((r) => r.fromPath === s.fromPath && (r.lang === s.lang || r.lang === "all")));
+  return added;
 }
 
 /**

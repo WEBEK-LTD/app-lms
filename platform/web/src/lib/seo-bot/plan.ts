@@ -56,6 +56,8 @@ export interface PlanInput {
   keyworded?: ReadonlySet<string>;
   /** Search Console: least impressions for a query to count, and the positions worth working on. */
   minImpressions?: number;
+  /** 280 Whether the bot may make a change on its own (Admin › SEO › Settings › Automation); every change when not given. */
+  allow?: (change: Pick<PlannedChange, "path" | "lang" | "field" | "before" | "value">) => boolean;
 }
 
 const ORDER: Record<SeoChangeReason, number> = {
@@ -70,6 +72,7 @@ const ORDER: Record<SeoChangeReason, number> = {
   keyword_gsc: 8,
   keyword_gap: 9,
   manual: 10,
+  keyword_focus: 7.5,
 };
 
 export const blockKey = (lang: string, path: string, field: SeoField) => `${lang}:${path}:${field}`;
@@ -81,8 +84,9 @@ function writable(field: SeoTextField, value: string | null | undefined): value 
   return !mentionsRegistration(value);
 }
 
-/** The keyword a short title gets: the page's top Search Console query, else its own keyword, else what tells it apart. */
-function primaryKeyword(page: SeoPageFacts, gsc: readonly SeoGscRow[]): string | null {
+/** The keyword a short title gets: 280 the team's focus keyword for the page, else its top Search Console query, else its own keyword, else what tells it apart. */
+function primaryKeyword(page: SeoPageFacts, gsc: readonly SeoGscRow[], focus?: string | null): string | null {
+  if (focus?.trim()) return focus.trim();
   const top = gsc.filter((r) => r.path === page.path && r.lang === page.lang && !containsPhrase(BRAND, r.query, page.lang)).sort((a, b) => b.impressions - a.impressions)[0];
   return top?.query ?? page.primaryKeyword ?? page.distinguish[0] ?? null;
 }
@@ -90,6 +94,8 @@ function primaryKeyword(page: SeoPageFacts, gsc: readonly SeoGscRow[]): string |
 export function planChanges(input: PlanInput): PlannedChange[] {
   const gsc = input.keywords?.gsc ?? [];
   const changes: PlannedChange[] = [];
+  // 280 The team's focus keyword of a page, in its language.
+  const focusOf = (page: SeoPageFacts) => input.overrides.get(`${page.lang}:${page.path}`)?.focusKeyword?.trim() || null;
   // The texts as the bot leaves them, page by page.
   const work = new Map(input.facts.map((f) => [`${f.lang}:${f.path}`, { ...f }]));
   const may = (page: SeoPageFacts, field: SeoTextField) => {
@@ -105,6 +111,8 @@ export function planChanges(input: PlanInput): PlannedChange[] {
     if (squash(value) === squash(before)) return false;
     const existing = changes.findIndex((c) => c.path === page.path && c.lang === page.lang && c.field === field);
     const original = existing >= 0 ? changes[existing]!.before : before;
+    // 280 Only what the team lets the bot change on its own, never losing a protected word.
+    if (input.allow && !input.allow({ path: page.path, lang: page.lang, field, before: original, value: squash(value) })) return false;
     const change: PlannedChange = { path: page.path, lang: page.lang, field, value: squash(value), before: original, reason: existing >= 0 ? changes[existing]!.reason : reason, keyword: keyword ?? (existing >= 0 ? changes[existing]!.keyword : null) };
     if (existing >= 0) changes[existing] = change;
     else changes.push(change);
@@ -120,7 +128,10 @@ export function planChanges(input: PlanInput): PlannedChange[] {
       const name = page.h1?.trim() || page.primaryKeyword || page.distinguish[0];
       if (name) set(page, "title", fitTitle(joinTitle([name], true), page.lang), "title_missing");
     } else if (t > TITLE_MAX) set(page, "title", fitTitle(page.title, page.lang), "title_long");
-    else if (t < TITLE_MIN) set(page, "title", lengthenTitle(page.title, primaryKeyword(page, gsc), page.lang), "title_short", primaryKeyword(page, gsc));
+    else if (t < TITLE_MIN) {
+      const keyword = primaryKeyword(page, gsc, focusOf(page));
+      set(page, "title", lengthenTitle(page.title, keyword, page.lang), "title_short", keyword);
+    }
     const d = textLength(page.description.trim());
     if (!d) set(page, "description", descriptionFrom(page.summary, page.lang), "desc_missing");
     else if (d > DESC_MAX) set(page, "description", fitDescription(page.description, page.lang), "desc_long");
@@ -147,7 +158,8 @@ export function planChanges(input: PlanInput): PlannedChange[] {
   const minImpressions = input.minImpressions ?? 20;
   const tryKeyword = (page: SeoPageFacts, keyword: string, reason: SeoChangeReason): boolean => {
     const id = `${page.lang}:${page.path}`;
-    if (keyworded.has(id) || saysKeyword(page.title, keyword, page.lang) || saysKeyword(page.description, keyword, page.lang)) return false;
+    // 280 A focus keyword comes first: it goes in even when another keyword came before it.
+    if ((keyworded.has(id) && reason !== "keyword_focus") || saysKeyword(page.title, keyword, page.lang) || saysKeyword(page.description, keyword, page.lang)) return false;
     const title = titleWith(page.title, keyword, page.lang);
     if (title && textLength(title) >= TITLE_MIN && set(page, "title", title, reason, keyword)) {
       keyworded.add(id);
@@ -160,6 +172,14 @@ export function planChanges(input: PlanInput): PlannedChange[] {
     }
     return false;
   };
+  // 280 The team's focus keywords first: the page should be found for them.
+  for (const page of work.values()) {
+    const focus = focusOf(page);
+    if (!focus || textLength(focus) > 60) continue;
+    // A page that says its focus keyword already gets no other one.
+    if (saysKeyword(page.title, focus, page.lang) || saysKeyword(page.description, focus, page.lang)) keyworded.add(`${page.lang}:${page.path}`);
+    else tryKeyword(page, focus, "keyword_focus");
+  }
   const queries = gsc.filter((r) => r.impressions >= minImpressions && r.position >= 3 && r.position <= 30 && textLength(r.query) <= 40).sort((a, b) => b.impressions - a.impressions);
   for (const row of queries) {
     const page = work.get(`${row.lang}:${row.path}`);

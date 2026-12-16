@@ -99,6 +99,8 @@ const nextConfig: NextConfig = {
       // 136 The platform as an OpenID Connect issuer for Google's Workload Identity Federation (lib/google/platform-keys.ts).
       { source: "/oidc/.well-known/openid-configuration", destination: "/api/oidc/openid-configuration" },
       { source: "/oidc/jwks.json", destination: "/api/oidc/jwks" },
+      // 280 IndexNow's key file at the root, while it's switched on in Admin › SEO › Settings (app/api/indexnow/[key]).
+      { source: "/:key([a-f0-9]{32}).txt", destination: "/api/indexnow/:key" },
     ];
   },
   // The guides moved into the documentation (src/content/docs.ts); old links keep working.

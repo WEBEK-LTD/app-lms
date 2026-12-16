@@ -7,6 +7,7 @@ import { Icon } from "@/components/icon";
 import { btn } from "@/components/ui";
 import type { Lang } from "@/i18n/config";
 import { breadcrumbOf, estimateWidth, fitWidth, SERP_LIMITS, type Measure, type SerpDevice } from "@/lib/seo-bot/serp";
+import { focusChecks } from "@/lib/seo-bot/site-template";
 
 /**
  * 277 Admin › SEO › Pages › a page: its title, description and share image
@@ -31,8 +32,12 @@ export interface EditorProps {
   builtInDescription: string;
   /** The page draws its own share image, so one set here doesn't show. */
   ownImage: boolean;
+  /** 280 The page's focus keyword in this language, and what the checks read beyond the texts (undefined: not known). */
+  focus: string;
+  h1?: string | null;
+  summary?: string | null;
   /** The best lengths and the most the fields take (from the bot's rules, kept on the server). */
-  limits: { titleMin: number; titleMax: number; descMin: number; descMax: number; maxTitle: number; maxDescription: number; maxImage: number };
+  limits: { titleMin: number; titleMax: number; descMin: number; descMax: number; maxTitle: number; maxDescription: number; maxImage: number; maxFocus: number };
 }
 
 const subscribe = () => () => {};
@@ -123,14 +128,16 @@ export function PageEditor(props: EditorProps) {
   const [title, setTitle] = useState(props.title);
   const [description, setDescription] = useState(props.description);
   const [image, setImage] = useState(props.image);
+  const [focus, setFocus] = useState(props.focus);
   // A save, an undo or the bot changes what's saved: the fields follow it (the page stays mounted).
-  const saved = [props.path, props.lang, props.title, props.description, props.image].join("\u0000");
+  const saved = [props.path, props.lang, props.title, props.description, props.image, props.focus].join("\u0000");
   const [shown, setShown] = useState(saved);
   if (shown !== saved) {
     setShown(saved);
     setTitle(props.title);
     setDescription(props.description);
     setImage(props.image);
+    setFocus(props.focus);
   }
   const [device, setDevice] = useState<SerpDevice>("desktop");
   const measure = useMeasure();
@@ -142,7 +149,9 @@ export function PageEditor(props: EditorProps) {
   const titleWidth = measure(shownTitle.replace(/\s+/g, " ").trim(), limits.titleFont);
   const descriptionWidth = measure(shownDescription.replace(/\s+/g, " ").trim(), limits.descriptionFont);
   const crumb = breadcrumbOf(props.url);
-  const dirty = title !== props.title || description !== props.description || image !== props.image;
+  const dirty = title !== props.title || description !== props.description || image !== props.image || focus !== props.focus;
+  // 280 Where the page says its focus keyword, as it would show with these texts.
+  const checks = focusChecks(focus, { title: shownTitle, description: shownDescription, path: props.path, h1: props.h1, summary: props.summary }, props.lang);
   // The picture is the saved address's, never the text being typed: a typed one shows a note
   // until it's saved.
   const imageShown = previewImage(props.image);
@@ -212,6 +221,44 @@ export function PageEditor(props: EditorProps) {
           </span>
         </label>
 
+        <div className="flex flex-col gap-1.5">
+          <label className="flex flex-col gap-1.5 text-sm font-semibold">
+            Focus keyword
+            <input
+              name="focus"
+              value={focus}
+              onChange={(e) => setFocus(e.target.value)}
+              maxLength={props.limits.maxFocus}
+              placeholder="The words this page should be found for"
+              dir={props.dir}
+              lang={props.lang}
+              disabled={!props.edit}
+              aria-describedby="seo-focus-hint"
+              className={field}
+            />
+          </label>
+          <span id="seo-focus-hint" className="text-xs leading-relaxed text-muted">
+            In this language. The bot brings it into the page&apos;s title or description when it fits, before any other keyword (unless the texts are the team&apos;s or the page is locked).
+          </span>
+          {checks.length ? (
+            <ul className="m-0 mt-1 flex list-none flex-col gap-1 p-0" aria-label="Focus keyword checks" data-testid="focus-checks">
+              {checks.map((c) => (
+                <li key={c.id} className="flex items-start gap-2 text-[13px]" data-pass={c.pass === null ? "unknown" : String(c.pass)}>
+                  <Icon
+                    name={c.pass === null ? "help" : c.pass ? "check_circle" : "cancel"}
+                    size={18}
+                    className={c.pass === null ? "text-muted" : c.pass ? "text-success" : "text-danger"}
+                  />
+                  <span>
+                    <span className="font-semibold">{c.label}</span>
+                    <span className="text-muted"> · {c.pass === null ? c.hint : c.pass ? "Yes" : `No. ${c.hint}`}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+
         <p className="m-0 text-xs leading-relaxed text-muted">
           An empty field shows the page&apos;s own text. Saved texts are the team&apos;s: the bot leaves them as they are until they&apos;re given back to it.
         </p>
@@ -227,6 +274,7 @@ export function PageEditor(props: EditorProps) {
                   setTitle(props.title);
                   setDescription(props.description);
                   setImage(props.image);
+                  setFocus(props.focus);
                 }}
               >
                 Discard

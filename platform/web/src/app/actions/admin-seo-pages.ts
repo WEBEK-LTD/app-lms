@@ -10,6 +10,7 @@ import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { siteUrl } from "@/lib/seo";
 import { changeSummary } from "@/lib/seo-bot/bot";
+import { queueIndexNow } from "@/lib/seo-bot/indexnow-queue";
 import { pageTextProblem, releasePageTexts, setPageLock, setPageSwitch, setPageTexts } from "@/lib/seo-bot/manual";
 import { clearSeoOverrideCache } from "@/lib/seo-bot/overrides";
 import { isBotPath, pageFacts, sitemapPages } from "@/lib/seo-bot/pages";
@@ -42,11 +43,13 @@ function pageOf(formData: FormData): { path: string; lang: Lang } | null {
   return { path, lang };
 }
 
-function rebuilt(page: { path: string; lang: Lang }, sitemap = false) {
+function rebuilt(page: { path: string; lang: Lang }, sitemap = false, by?: string) {
   clearSeoOverrideCache();
   revalidatePath(localePath(page.lang, page.path));
   if (sitemap) revalidatePath("/sitemap.xml");
   revalidatePath("/admin/seo", "layout");
+  // 280 IndexNow told of the change, after the answer (when it's switched on).
+  if (by) queueIndexNow([localePath(page.lang, page.path)], by);
 }
 
 /** The page's own title, description and share image; an empty field goes back to the page's built-in text. */
@@ -54,7 +57,7 @@ export async function savePageTextsAction(formData: FormData): Promise<void> {
   const admin = await requireAdmin("seo.manage");
   const page = pageOf(formData);
   if (!page) back(formData, "page_missing");
-  const input = { title: field(formData, "title"), description: field(formData, "description"), image: field(formData, "image") };
+  const input = { title: field(formData, "title"), description: field(formData, "description"), image: field(formData, "image"), ...(formData.has("focus") ? { focus: field(formData, "focus") } : {}) };
   const problem = pageTextProblem(input);
   if (problem) back(formData, `page_${problem}`);
   const store = await getStore();
@@ -67,14 +70,15 @@ export async function savePageTextsAction(formData: FormData): Promise<void> {
   for (const change of changes) {
     await recordAudit({
       actor: admin,
-      action: "seo.page_edit",
+      action: change.field === "focus" ? "seo.page_focus" : "seo.page_edit",
       target: { type: "seo_page", id: `${page.lang}:${page.path}` },
       summary: changeSummary(change),
       before: { [change.field]: change.beforeText },
       after: { [change.field]: change.afterText },
     });
   }
-  rebuilt(page);
+  // A focus keyword alone changes nothing on the page: IndexNow only for the texts.
+  rebuilt(page, false, changes.some((c) => c.field !== "focus") ? admin.email : undefined);
   back(formData, "page_saved");
 }
 
@@ -99,7 +103,7 @@ export async function pageSwitchAction(formData: FormData): Promise<void> {
       after: { [which]: change.afterText },
     });
   }
-  rebuilt(page, true);
+  rebuilt(page, true, change ? admin.email : undefined);
   back(formData, which === "noindex" ? (on ? "page_hidden" : "page_shown") : on ? "page_unlisted" : "page_listed");
 }
 

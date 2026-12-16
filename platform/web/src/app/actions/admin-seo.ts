@@ -10,6 +10,7 @@ import { decryptSetting } from "@/lib/settings/platform";
 import { changeSummary, pathsToRebuild, stepSeoBot, undoSeoChange } from "@/lib/seo-bot/bot";
 import { cleanCompetitorUrl, defaultCompetitors } from "@/lib/seo-bot/fetcher";
 import { revokeToken } from "@/lib/seo-bot/gsc";
+import { queueIndexNow } from "@/lib/seo-bot/indexnow-queue";
 import { clearSeoOverrideCache } from "@/lib/seo-bot/overrides";
 import { seoBotDeps } from "@/lib/seo-bot/run";
 import { gscSetting, MAX_COMPETITORS, MAX_LINK_PAGES, MAX_PAGE_BUDGET, saveGscSetting, saveSeoBotSetting, seoBotSetting } from "@/lib/seo-bot/settings";
@@ -86,6 +87,8 @@ export async function undoSeoChangeAction(formData: FormData): Promise<void> {
   });
   for (const path of pathsToRebuild([change])) revalidatePath(path);
   clearSeoOverrideCache();
+  // 280 IndexNow told of the page's change, after the answer (when it's switched on).
+  if (change.field !== "focus") queueIndexNow(pathsToRebuild([change]), admin.email);
   if (change.field === "noindex" || change.field === "sitemap") revalidatePath("/sitemap.xml");
   refresh();
   back(formData, "undone");

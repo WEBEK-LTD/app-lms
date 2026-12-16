@@ -5,6 +5,8 @@ import type { Lang } from "@/i18n/config";
 import { getStore } from "../data";
 import type { DataStore } from "../data/store";
 import { siteMetadata } from "../seo";
+import { applySiteMetadata } from "./site-apply";
+import { seoSiteSettings } from "./site-cache";
 import type { SeoOverride } from "./types";
 
 /**
@@ -102,13 +104,14 @@ export function withoutOverrides<T>(work: () => Promise<T>): Promise<T> {
 }
 
 /**
- * A public page's metadata (lib/seo.ts `siteMetadata`) with its override.
+ * A public page's metadata (lib/seo.ts `siteMetadata`) with 280 the site's SEO settings and its override.
  * `path` is the page's English address; the override is the language's.
  */
 export async function seoPageMetadata(lang: Lang, page: Parameters<typeof siteMetadata>[1]): Promise<Metadata> {
-  const metadata = siteMetadata(lang, page);
+  // 280 With Admin › SEO › Settings (templates, share cards, verification, kinds hidden from search), from their own one-minute cache.
+  const [site, overrides] = await Promise.all([seoSiteSettings(), builtInOnly.getStore() ? null : seoOverrides()]);
+  const metadata = applySiteMetadata(siteMetadata(lang, page), lang, page, site);
   if (builtInOnly.getStore()) return metadata;
-  const overrides = await seoOverrides();
   return applySeoOverride(metadata, overrides?.get(keyOf(lang, page.path)));
 }
 

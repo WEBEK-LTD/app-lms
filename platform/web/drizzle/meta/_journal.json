@@ -1247,6 +1247,13 @@
       "when": 1797338569778,
       "tag": "0194_seo_advanced",
       "breakpoints": true
+    },
+    {
+      "idx": 179,
+      "version": "5",
+      "when": 1797376361762,
+      "tag": "0195_seo_settings",
+      "breakpoints": true
     }
   ]
 }

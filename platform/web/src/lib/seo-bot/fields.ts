@@ -13,11 +13,12 @@ export const FIELD_LABEL: Record<SeoField, string> = {
   image: "Share image",
   noindex: "Search engines",
   sitemap: "Sitemap",
+  focus: "Focus keyword",
 };
 
 /** An override that changes nothing, for a page that has none yet. */
 export function emptyOverride(path: string, lang: Lang, by: string, now: Date): SeoOverride {
-  return { path, lang, title: null, description: null, ogTitle: null, ogDescription: null, source: "bot", updatedAt: now, updatedBy: by, ogImage: null, locked: false, noindex: false, noSitemap: false };
+  return { path, lang, title: null, description: null, ogTitle: null, ogDescription: null, source: "bot", updatedAt: now, updatedBy: by, ogImage: null, locked: false, noindex: false, noSitemap: false, focusKeyword: null };
 }
 
 /** A field's value as logged: text, or "1" for a switch that is on. */
@@ -34,6 +35,8 @@ export function fieldValue(override: SeoOverride | null | undefined, field: SeoF
       return override.noindex ? "1" : null;
     case "sitemap":
       return override.noSitemap ? "1" : null;
+    case "focus":
+      return override.focusKeyword ?? null;
   }
 }
 
@@ -50,12 +53,14 @@ export function withFieldValue(override: SeoOverride, field: SeoField, value: st
       return { ...override, noindex: value === "1" };
     case "sitemap":
       return { ...override, noSitemap: value === "1" };
+    case "focus":
+      return { ...override, focusKeyword: value };
   }
 }
 
 /** Nothing left to keep: no text, no image, no switch on. */
 export function isEmptyOverride(override: SeoOverride): boolean {
-  return !override.title && !override.description && !override.ogTitle && !override.ogDescription && !override.ogImage && !override.locked && !override.noindex && !override.noSitemap;
+  return !override.title && !override.description && !override.ogTitle && !override.ogDescription && !override.ogImage && !override.locked && !override.noindex && !override.noSitemap && !override.focusKeyword;
 }
 
 /** Whether the override changes the page's texts (title, description, share card or image). */
