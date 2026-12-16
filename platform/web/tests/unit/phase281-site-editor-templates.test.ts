@@ -365,3 +365,26 @@ describe("281 part 5: visitors never load the editor", () => {
     }
   });
 });
+
+describe("281.46 the page templates' sections, loaded only where drawn", () => {
+  it("each kind's file draws exactly the widgets made for its pages", async () => {
+    const { TEMPLATE_KIND, TEMPLATE_SECTION_FILES } = await import("@/site/template-sections");
+    for (const [kind, load] of Object.entries(TEMPLATE_SECTION_FILES)) {
+      const drawn = Object.keys(await load()).sort();
+      const made = TEMPLATE_WIDGETS.filter((w) => TEMPLATE_KIND[w.pages![0] as TemplateEditorPage] === kind)
+        .map((w) => w.type)
+        .sort();
+      expect(drawn, kind).toEqual(made);
+    }
+  });
+
+  it("the section list every page reaches imports no kind's file", () => {
+    for (const file of ["src/site/template-sections.tsx", "src/site/page-sections.tsx", "src/site/editor/render.tsx"]) {
+      const imports = readFileSync(file, "utf8")
+        .split("\n")
+        .filter((line) => /^import |^} from /.test(line))
+        .join("\n");
+      expect(imports, file).not.toMatch(/solutions-sections|templates-sections|story-sections|docs-sections|occasion-sections/);
+    }
+  });
+});
