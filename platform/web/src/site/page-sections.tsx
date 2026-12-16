@@ -5,6 +5,8 @@ import { FEATURES_SECTION_COMPONENTS, featuresWords, howWords, integrationsWords
 import { HOME_SECTION_COMPONENTS, homeWords } from "./home-sections";
 import type { PageSection, PageSectionProps } from "./marketing-frame";
 import { PRICING_SECTION_COMPONENTS, pricingWords } from "./pricing-sections";
+import { isProductPage, PAGES_REUSABLE, type ProductPage } from "@/lib/site-editor/products";
+import { PRODUCT_SECTION_COMPONENTS, PRODUCT_WORDS } from "./product-sections";
 
 /**
  * 281 The site's own sections of every page in the site editor, by widget
@@ -18,6 +20,8 @@ export const PAGE_SECTION_COMPONENTS: Record<string, PageSection> = {
   ...PRICING_SECTION_COMPONENTS,
   ...FEATURES_SECTION_COMPONENTS,
   ...CONTACT_SECTION_COMPONENTS,
+  // 281 Part 4: the product pages.
+  ...PRODUCT_SECTION_COMPONENTS,
 };
 
 /** A section's component: the home page's or a marketing page's. */
@@ -40,6 +44,7 @@ const PAGE_WORDS: Record<MarketingPage, (lang: Lang) => Promise<Record<string, R
  * too, their closing band among them) and the page's own.
  */
 export async function sectionWords(page: string, lang: Lang): Promise<Record<string, Record<string, string>>> {
+  if (isProductPage(page)) return productPageWords(page, lang);
   if (!isMarketingPage(page)) return page === "home" ? homeWords(lang) : {};
   const [home, own] = await Promise.all([homeWords(lang), PAGE_WORDS[page](lang)]);
   return { ...home, ...own };
@@ -57,4 +62,11 @@ export function builtInSection(type: string, lang: Lang, words: Record<string, R
 export async function BuiltInSections({ page, lang, params }: { page: MarketingPage; lang: Lang; params?: PageSectionProps["params"] }) {
   const words = await sectionWords(page, lang);
   return PAGE_SECTIONS[page].map((type) => builtInSection(type, lang, words, params));
+}
+
+/** 281 Part 4: a product page's sections' built-in texts: the home page's and part 3's reusable ones, and the page's own. */
+async function productPageWords(page: ProductPage, lang: Lang): Promise<Record<string, Record<string, string>>> {
+  const [home, features, how, contact, own] = await Promise.all([homeWords(lang), featuresWords(lang), howWords(lang), contactWords(lang), PRODUCT_WORDS[page](lang)]);
+  const reused = { ...features, ...how, ...contact };
+  return { ...home, ...Object.fromEntries(PAGES_REUSABLE.map((type) => [type, reused[type] ?? {}])), ...own };
 }

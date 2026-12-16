@@ -103,7 +103,9 @@ export function WidgetsPane({ api }: { api: PanelApi }) {
       <input className="yse-search" type="search" placeholder="Search widgets" aria-label="Search widgets" value={query} onChange={(e) => setQuery(e.target.value)} autoComplete="off" />
       {group("Basic", all.filter((w) => w.group === "basic"))}
       {group(`${api.pageLabel} page sections`, all.filter((w) => w.group === "site" && w.pages?.[0] === api.page))}
-      {group("From the home page", all.filter((w) => w.group === "site" && w.pages?.[0] !== api.page))}
+      {group("From the home page", all.filter((w) => w.group === "site" && w.pages?.[0] === "home" && api.page !== "home"))}
+      {/* 281 Part 4: part 3's sections that the product pages can use too. */}
+      {group("From other pages", all.filter((w) => w.group === "site" && w.pages?.[0] !== api.page && w.pages?.[0] !== "home"))}
       {all.length === 0 ? <p className="yse-hint">No widget has that name.</p> : null}
       <p className="yse-hint">Drag a widget onto the page, or click it to add it under the section you selected last. The page&apos;s own sections can be on it once; delete one to add it somewhere else.</p>
     </div>

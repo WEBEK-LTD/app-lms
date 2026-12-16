@@ -56,7 +56,9 @@ function readInput(page: unknown, doc: unknown): { ok: true; page: SiteEditorPag
 /** The page on the site and in Netlify's cache made again, in every language. */
 function refreshSite(page: SiteEditorPage) {
   clearPublishedSitePages();
-  revalidatePath(page.path);
+  // 281 Part 4: a page drawn for many addresses (every designer's, /designers/[slug]) is made again at each of them.
+  if (page.path.includes("[")) revalidatePath(page.path, "page");
+  else revalidatePath(page.path);
   revalidatePath(page.path === "/" ? "/[lang]" : `/[lang]${page.path}`, "page");
   revalidatePath("/admin/content", "layout");
 }
