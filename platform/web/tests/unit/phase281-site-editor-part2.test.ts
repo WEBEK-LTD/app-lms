@@ -10,7 +10,7 @@ import { siteNavFor } from "@/lib/site-nav";
 import { checkSiteDocument, newSection } from "@/lib/site-editor/document";
 import { addressProblem, customPagePath, newPageDocument, PAGE_LAYOUTS, pageH1, RESERVED_SLUGS, slugify } from "@/lib/site-editor/custom-pages";
 import { isCustomPageKey, isPartKey } from "@/lib/site-editor/pages";
-import { builtInFooter, builtInHeader, headerButtonsFromDoc, navFromDoc } from "@/lib/site-editor/parts";
+import { builtInFooter, builtInHeader, headerButtonsFromDoc, navFromDoc, partHref } from "@/lib/site-editor/parts";
 import type { SiteDocument, SiteSection } from "@/lib/site-editor/types";
 import { usableOn, widgetInfo, widgetsFor, WIDGETS } from "@/lib/site-editor/widgets";
 
@@ -328,5 +328,16 @@ describe("281 a page made from scratch on the site", () => {
     expect((await sitemapPages(store, base, new Date())).some((p) => p.path === "/summer-offer")).toBe(false);
     await expect(customPageOrNotFound("en", "/summer-offer")).rejects.toThrow(/NEXT_HTTP_ERROR_FALLBACK;404/);
     expect(customPagePath("summer-offer", "tr")).toBe("/tr/summer-offer");
+  });
+});
+
+describe("281 a header or footer link as it is drawn", () => {
+  it("a page of the site in the visitor's language, an https address as it is, anything else goes home", () => {
+    expect(partHref("ar", "/pricing")).toBe("/ar/pricing");
+    expect(partHref("en", "https://www.instagram.com/yallapp")).toBe("https://www.instagram.com/yallapp");
+    for (const bad of ["javascript:alert(1)", "JAVASCRIPT:alert(1)", "data:text/html,x", "//evil.example", "http://evil.example", "https://user:pw@evil.example", ""]) {
+      expect(partHref("en", bad)).toBe("/");
+      expect(partHref("tr", bad)).toBe("/tr");
+    }
   });
 });

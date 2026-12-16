@@ -5,7 +5,7 @@ import { messagesFor } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import type { IconName } from "@/components/icon-names";
 import { ICON_NAMES } from "@/components/icon-names";
-import { isSitePath, newSection, ownText, shownText } from "./document";
+import { httpsUrl, isSitePath, newSection, ownText, shownText } from "./document";
 import type { LangText, SectionItem, SiteDocument, SiteSection } from "./types";
 
 /**
@@ -134,7 +134,9 @@ export const partValue = (content: LangText, lang: Lang, field: string) => ownTe
 
 /** A link of the site in the page's language (/pricing is /ar/pricing on an Arabic page); an https address as it is. */
 export function partHref(lang: Lang, link: string): string {
-  return isSitePath(link) ? localePath(lang, link) : link || localePath(lang, "/");
+  if (isSitePath(link)) return localePath(lang, link);
+  // Only an https address leaves the site: anything else (checked when saved, but never trusted here) goes home.
+  return link.startsWith("https://") && httpsUrl(link) ? link : localePath(lang, "/");
 }
 
 /** Every page's id in the menu by its English address, to mark the page the visitor is on. */

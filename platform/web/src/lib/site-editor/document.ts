@@ -49,7 +49,7 @@ export function isDay(value: string): boolean {
   return date.getUTCFullYear() === y && date.getUTCMonth() === mo - 1 && date.getUTCDate() === d && y >= 2000 && y <= 2100;
 }
 
-function httpsUrl(value: string): URL | null {
+export function httpsUrl(value: string): URL | null {
   try {
     const url = new URL(value);
     return url.protocol === "https:" && url.hostname.includes(".") && !url.username && !url.password ? url : null;
