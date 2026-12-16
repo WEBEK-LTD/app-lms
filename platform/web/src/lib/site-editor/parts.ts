@@ -134,7 +134,8 @@ export const partValue = (content: LangText, lang: Lang, field: string) => ownTe
 
 /** A link of the site in the page's language (/pricing is /ar/pricing on an Arabic page); an https address as it is. */
 export function partHref(lang: Lang, link: string): string {
-  if (isSitePath(link)) return localePath(lang, link);
+  // A page of the site, rebuilt behind a fixed "/" (isSitePath allows no "//"), so it can never start with a scheme.
+  if (isSitePath(link)) return localePath(lang, `/${link.slice(1)}`);
   // Only an https address leaves the site: anything else (checked when saved, but never trusted here) goes home.
   // Rebuilt behind a fixed "https://", so the address can never start with another scheme.
   return link.startsWith("https://") && httpsUrl(link) ? `https://${link.slice("https://".length)}` : localePath(lang, "/");
