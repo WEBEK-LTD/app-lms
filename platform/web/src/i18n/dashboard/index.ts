@@ -181,10 +181,30 @@ export function knownEnglish(): Record<string, string> {
   return Object.fromEntries(known("en"));
 }
 
-/** An English text from shared code in a language, when the catalogs know it; else as it is. */
+/**
+ * An English text from shared code in a language, when the catalogs know it; else as it is.
+ * 283 A text made of known texts one after the other (a build's message: the Android job's
+ * words, then the iOS job's) is translated text by text, when every one of them is known.
+ */
 export function knownTranslator(lang: Lang): (english: string) => string {
   if (lang === "en") return (english) => english;
   const source = known("en");
   const target = known(lang);
-  return (english) => translateFrom(lang, source, target, english, nestedValue(lang, source, target));
+  const one = (english: string) => translateFrom(lang, source, target, english, nestedValue(lang, source, target));
+  const joined = (english: string, depth: number): string | null => {
+    if (depth > 4) return null;
+    let best: string | null = null;
+    for (const [key, message] of source) {
+      if (message.length < english.length && english.startsWith(`${message} `) && target.has(key) && (!best || message.length > best.length)) best = message;
+    }
+    if (!best) return null;
+    const rest = english.slice(best.length + 1);
+    const restOne = one(rest);
+    const tail = restOne !== rest ? restOne : joined(rest, depth + 1);
+    return tail === null ? null : `${one(best)} ${tail}`;
+  };
+  return (english) => {
+    const out = one(english);
+    return out !== english ? out : (joined(english, 0) ?? english);
+  };
 }

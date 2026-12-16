@@ -2,6 +2,7 @@ import { FINGERPRINT, TEAM_ID } from "../links/well-known";
 import { z } from "zod";
 import type { DataStore } from "../data/store";
 import { rolloutAfterReport } from "../publishing/rollout";
+import { skippedForNoPlayKey, withNoPlayKeyMessage } from "./play-key";
 import { FAILURE_CODES, type Artifact, type Build, type BuildStages, type BuildStatus, type StageKey } from "../data/types";
 
 /** What the build pipeline may report: see docs/api/pipeline.yaml. */
@@ -103,11 +104,18 @@ export async function applyPipelineStatus(
     if (value) stages[key as StageKey] = value;
   }
   const artifacts: Artifact[] = update.artifacts ?? build.artifacts;
+  let message = update.message === undefined ? build.message : update.message;
+  // 283 Ready with the Android app, but Google Play skipped: the app publishes itself and has no Google Play key.
+  // The pipeline doesn't know who publishes the app; the platform says why, in the client's words.
+  if (status === "ready" && build.autoPublish && stages.android === "done" && stages.upload_play === "skipped") {
+    const app = await store.getAppById(build.appId);
+    if (app && skippedForNoPlayKey(build, stages, app)) message = withNoPlayKeyMessage(message);
+  }
   const patch = {
     status,
     stages,
     artifacts,
-    message: update.message === undefined ? build.message : update.message,
+    message,
     logUrl: update.log_url === undefined ? build.logUrl : update.log_url,
     failure: update.failure === undefined ? (build.failure ?? null) : update.failure,
     sourceCommit: update.source_commit ?? build.sourceCommit ?? null,
