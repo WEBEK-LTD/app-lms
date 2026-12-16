@@ -156,6 +156,9 @@ PLAY=skipped
 MESSAGE=""
 AUTO_PUBLISH=${AUTO_PUBLISH:-false}
 HAS_PLAY=$(python3 -c 'import json,sys; print("yes" if json.load(open(sys.argv[1]))["google_play"] else "no")' "$WORK/secrets.json")
+# 283 Without a Google Play key the upload is skipped. This job doesn't know who publishes the app: the
+# platform adds why to the build's message when the app publishes itself (lib/builds/play-key.ts), not
+# for "Publish it for me", where our team uploads through the client's invitation.
 if [ "$AUTO_PUBLISH" = "true" ] && [ "$HAS_PLAY" = "yes" ]; then
 	platform status "$BUILD_ID" '{"stages":{"android":"done","upload_play":"running"}}'
 	python3 -c 'import json,sys; open(sys.argv[2],"w").write(json.load(open(sys.argv[1]))["google_play"]["service_account_json"])' "$WORK/secrets.json" "$WORK/play.json"

@@ -42,6 +42,7 @@ import { initialFormState, type FormState } from "@/lib/forms";
 import type { Appearance, LayoutContent } from "@/lib/pages/types";
 import { richText } from "@/i18n/rich";
 import { DesignThumb } from "../pages/preview";
+import { PlayKeySteps } from "./play-key-steps";
 import { studioPathFor } from "@/lib/studio/section";
 
 /**
@@ -1945,7 +1946,7 @@ export function PublishingStep({
           <>
             <p className="m-0 text-[15px] leading-relaxed text-ink-4">{t("setup.keysText")}</p>
 
-            <fieldset className="m-0 flex flex-col gap-3.5 rounded-xl border border-line p-4">
+            <fieldset id="h-play-key" className="m-0 flex scroll-mt-20 flex-col gap-3.5 rounded-xl border border-line p-4">
               <legend className="px-1 text-[15px] font-bold">Google Play</legend>
               {saved.play ? <SavedKey title={t("setup.serviceAccount")} detail={saved.play.clientEmail ?? t("setup.jsonKey")} store="google-play" /> : null}
               <FileInput
@@ -1955,6 +1956,8 @@ export function PublishingStep({
                 hint={t("setup.serviceAccountHint")}
                 error={state.errors?.googlePlayFile}
               />
+              {/* 283 How to make the key, open until one is saved. */}
+              <PlayKeySteps open={!saved.play} />
             </fieldset>
 
             {ios ? <AppStoreKeyFields state={state} saved={saved.appStore} /> : null}
