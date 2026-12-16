@@ -8,6 +8,8 @@
  * and the editor lists them as coming next. Safe in server and client code.
  */
 
+import { PRODUCT_EDITOR_PAGES } from "./products";
+
 export interface SiteEditorPage {
   key: string;
   label: string;
@@ -23,12 +25,14 @@ export const SITE_EDITOR_PAGES: readonly SiteEditorPage[] = [
   { key: "pricing", label: "Pricing", path: "/pricing", editable: true },
   { key: "features", label: "Features", path: "/features", editable: true },
   { key: "solutions", label: "Solutions", path: "/solutions", editable: true },
-  { key: "yallapp-studio", label: "Yallapp Studio", path: "/yallapp-studio", editable: false },
+  { key: "yallapp-studio", label: "Yallapp Studio", path: "/yallapp-studio", editable: true },
   { key: "templates", label: "Templates", path: "/templates", editable: true },
   { key: "how-it-works", label: "How it works", path: "/how-it-works", editable: true },
   { key: "integrations", label: "Integrations", path: "/integrations", editable: true },
   { key: "contact", label: "Contact", path: "/contact", editable: true },
   { key: "faq", label: "FAQ", path: "/faq", editable: true },
+  // 281 Part 4: the product pages (lib/site-editor/products.ts).
+  ...PRODUCT_EDITOR_PAGES.map((p) => ({ ...p, editable: true })),
   // 281 part 5: the documentation's index, and the page templates (lib/site-editor/templates.ts).
   { key: "docs", label: "Docs", path: "/docs", editable: true },
   { key: "solution", label: "Solution page (template)", path: "/solutions", editable: true, template: "solution pages" },

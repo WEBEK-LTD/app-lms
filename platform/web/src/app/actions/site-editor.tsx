@@ -62,7 +62,9 @@ function refreshSite(page: SiteEditorPage) {
     // 281 part 5: a page template's every page at once, by its route (not one by one), in every language.
     for (const route of TEMPLATE_ROUTES[page.key]) revalidatePath(route, "page");
   } else {
-    revalidatePath(page.path);
+    // 281 Part 4: a page drawn for many addresses (every designer's, /designers/[slug]) is made again at each of them.
+    if (page.path.includes("[")) revalidatePath(page.path, "page");
+    else revalidatePath(page.path);
     revalidatePath(page.path === "/" ? "/[lang]" : `/[lang]${page.path}`, "page");
   }
   revalidatePath("/admin/content", "layout");

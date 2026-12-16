@@ -7,7 +7,9 @@ import { builtInDocument, checkSiteDocument } from "@/lib/site-editor/document";
 import { isMarketingPage, PAGE_FRAMES } from "@/lib/site-editor/marketing";
 import { editablePage } from "@/lib/site-editor/pages";
 import { isPageTemplate, isTemplateEditorPage, TEMPLATE_ITEM_NOUN } from "@/lib/site-editor/templates";
+import { isProductPage, PRODUCT_FRAMES } from "@/lib/site-editor/products";
 import { SiteSections } from "@/site/editor/render";
+import { ProductCanvasFrame } from "@/site/product-frame";
 import { StoryEffects } from "@/site/story/effects";
 import { templateCanvasMain, TemplateCanvasFrame } from "@/site/template-canvas";
 import { templateItems } from "@/site/template-items";
@@ -55,16 +57,18 @@ export default async function SiteEditorCanvasPage({ searchParams }: PageProps<"
     );
   }
   // 281 A marketing page's frame, as visitors get it (src/site/marketing-frame.tsx): its header and the class around its sections.
-  const frame = isMarketingPage(page) ? PAGE_FRAMES[page] : null;
-  const shell = (
+  // 281 Part 4: a product page's too (src/site/product-frame.tsx), and what its sections sit in.
+  const frame = isMarketingPage(page) ? PAGE_FRAMES[page] : isProductPage(page) ? PRODUCT_FRAMES[page] : null;
+  const canvas = (
     <CanvasShell page={page} lang={lang}>
       <SiteSections doc={doc} lang={lang} page={page} editing />
     </CanvasShell>
   );
+  const shell = isProductPage(page) ? <ProductCanvasFrame page={page} lang={lang}>{canvas}</ProductCanvasFrame> : canvas;
   return (
     <div className="bg-white" data-home="" data-se-canvas="">
       <div data-se-part="header">
-        <SiteHeader current={frame?.current ?? "home"} lang={lang} night={Boolean(frame?.night)} />
+        <SiteHeader current={frame ? frame.current : "home"} lang={lang} night={Boolean(frame?.night)} />
       </div>
       {frame?.className ? <div className={frame.className}>{shell}</div> : shell}
       <div data-se-part="footer">
