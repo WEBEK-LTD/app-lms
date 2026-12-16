@@ -49,7 +49,7 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
-      { source: "/:path((?!preview-app/|custom-apps/[^/]+/preview/).*)", headers: [...securityHeaders, { key: "X-Frame-Options", value: "DENY" }] },
+      { source: "/:path((?!preview-app/|custom-apps/[^/]+/preview/|site-editor-canvas$).*)", headers: [...securityHeaders, { key: "X-Frame-Options", value: "DENY" }] },
       // 155 No camera, microphone, location or payments anywhere, but the payment page lets Stripe's
       // frames use the Payment Request API, so Apple Pay and Google Pay can show in its card form
       // (lib/csp.ts). Kept apart so no page gets both.
@@ -61,7 +61,13 @@ const nextConfig: NextConfig = {
       // enforce on top of React's escaping. API routes and the media links set their own
       // (files and SVGs are sandboxed: src/app/api/v1/assets), so they're left out here. 69.12 The
       // signed-in pages and the sign-in forms get it with their scripts limited too (src/proxy.ts).
-      { source: "/:path((?!preview-app/|custom-apps/[^/]+/preview/|api/|media/|m/).*)", headers: [{ key: "Content-Security-Policy", value: PAGE_CSP }] },
+      { source: "/:path((?!preview-app/|custom-apps/[^/]+/preview/|api/|media/|m/|site-editor-canvas$).*)", headers: [{ key: "Content-Security-Policy", value: PAGE_CSP }] },
+      // 281 The site editor's canvas opens in a frame of the editor (app/admin/site-editor), on this origin only, never indexed.
+      // Its scripts are limited to the request's nonce like the admin's (src/proxy.ts), framed by this origin.
+      {
+        source: "/site-editor-canvas",
+        headers: [...securityHeaders, { key: "X-Frame-Options", value: "SAMEORIGIN" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
       // 257 A custom app's live preview (public/custom-apps/<slug>/preview, built from custom-apps/<slug>/) opens in a frame in Studio.
       {
         source: "/custom-apps/:slug/preview/:path*",

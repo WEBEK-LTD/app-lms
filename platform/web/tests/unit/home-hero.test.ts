@@ -33,8 +33,9 @@ describe("the home page's hero", () => {
   });
 
   it("keeps the title as the heading's text, and loads only the centre phone first", () => {
-    const home = read("src/site/home.tsx");
-    expect(home).toContain('<span className="sr-only">{text.title}</span>');
+    // 281 The home page's sections are in site/home-sections.tsx (the site editor's widgets draw them too).
+    const home = read("src/site/home-sections.tsx");
+    expect(home).toContain('<span className="sr-only">{title}</span>');
     expect(home).toContain('<span aria-hidden="true">');
     expect(home).toContain("priority={phone.x === 0}");
     for (const screen of ["lamha-home", "nakhla-home", "zad-home", "store-home", "academy-home"]) expect(home).toContain(`screen: "${screen}"`);

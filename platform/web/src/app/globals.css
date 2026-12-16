@@ -2733,6 +2733,7 @@ details[open] > .kit-fold-body,
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     [data-home] main > section:not([data-hero]) > div > :not([data-reveal-group]),
+    [data-home] main > .se-sec > section:not([data-hero]) > div > :not([data-reveal-group]),
     [data-home] [data-reveal-group] > * {
       animation: home-reveal linear;
       animation-timeline: view();
@@ -2830,3 +2831,293 @@ body:has([data-first-steps-pill]) [data-studio-layers-list] {
   padding-bottom: 64px;
 }
 
+
+/*
+ * 281 The site editor's sections (src/site/editor/render.tsx): a page made
+ * in Admin › Site editor is its sections, each in a box with the space,
+ * background, width and visibility the team chose, per device (phones
+ * under 640 px, tablets under 1024 px, desktops from 1024 px). The site's
+ * own sections keep their look inside; the space is added to their own.
+ */
+.se-sec {
+  position: relative;
+  padding-top: var(--se-pt-p, 0px);
+  padding-bottom: var(--se-pb-p, 0px);
+}
+@media (min-width: 640px) {
+  .se-sec {
+    padding-top: var(--se-pt-t, 0px);
+    padding-bottom: var(--se-pb-t, 0px);
+  }
+}
+@media (min-width: 1024px) {
+  .se-sec {
+    padding-top: var(--se-pt-d, 0px);
+    padding-bottom: var(--se-pb-d, 0px);
+  }
+}
+@media (max-width: 639.98px) {
+  .se-hide-phone {
+    display: none !important;
+  }
+}
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .se-hide-tablet {
+    display: none !important;
+  }
+}
+@media (min-width: 1024px) {
+  .se-hide-desktop {
+    display: none !important;
+  }
+}
+/* The site's own colours only; a section's own background gives way to the chosen one. */
+.se-bg-white {
+  background: var(--color-white);
+}
+.se-bg-ivory {
+  background: var(--color-ivory);
+}
+.se-bg-sand {
+  background: var(--color-sand);
+}
+.se-bg-peach {
+  background: var(--color-peach);
+}
+.se-bg-midnight {
+  background: var(--color-night-2);
+  color: #fff;
+}
+:is(.se-bg-white, .se-bg-ivory, .se-bg-sand, .se-bg-peach, .se-bg-midnight) > section {
+  background: transparent !important;
+}
+.se-wrap {
+  margin-inline: auto;
+  max-width: 1160px;
+  padding-inline: 16px;
+}
+@media (min-width: 640px) {
+  .se-wrap {
+    padding-inline: 24px;
+  }
+}
+.se-narrow .se-wrap {
+  max-width: 760px;
+}
+.se-full .se-wrap {
+  max-width: none;
+}
+.se-center {
+  text-align: center;
+}
+.se-center .se-row {
+  justify-content: center;
+}
+.se-center .se-txt {
+  margin-inline: auto;
+}
+.se-h {
+  margin: 0;
+  font-weight: 800;
+  text-wrap: balance;
+  line-height: 1.12;
+}
+.se-h1 {
+  font-size: clamp(34px, 5vw, 56px);
+  letter-spacing: -1px;
+  line-height: 1.05;
+}
+.se-h2 {
+  font-size: clamp(28px, 3.4vw, 38px);
+  letter-spacing: -0.6px;
+}
+.se-h3 {
+  font-size: clamp(20px, 2.2vw, 24px);
+}
+:lang(ar) .se-h {
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+.se-txt {
+  max-width: 46em;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--color-ink-4);
+}
+.se-txt p {
+  margin: 0 0 0.9em;
+}
+.se-txt p:last-child {
+  margin-bottom: 0;
+}
+.se-bg-midnight :is(.se-txt, .se-cap, .se-cols p) {
+  color: var(--color-night-text);
+}
+.se-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.se-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 50px;
+  padding-inline: 22px;
+  border-radius: 12px;
+  background: var(--color-midnight);
+  color: var(--color-ivory);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.se-btn:hover {
+  color: var(--color-ivory);
+  opacity: 0.92;
+}
+.se-bg-midnight .se-btn {
+  background: var(--color-ivory);
+  color: var(--color-midnight);
+}
+.se-media {
+  display: block;
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.se-media img,
+.se-media video,
+.se-media iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+.se-media iframe,
+.se-media video {
+  aspect-ratio: 16 / 9;
+  height: auto;
+  background: var(--color-midnight);
+}
+.se-cap {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--color-ink-4);
+}
+.se-empty {
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  aspect-ratio: 16 / 7;
+  border: 1.5px dashed var(--color-line-strong);
+  border-radius: 20px;
+  background: var(--color-sand);
+  color: var(--color-ink-4);
+  font-size: 14px;
+  text-align: center;
+}
+.se-cols {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+}
+.se-cols > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.se-center .se-cols > div {
+  align-items: center;
+}
+.se-cols h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+.se-cols p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--color-ink-4);
+}
+.se-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.se-center .se-list {
+  justify-content: center;
+}
+.se-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16.5px;
+}
+.se-list .se-ic {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--color-peach);
+  color: var(--color-accent);
+}
+.se-hr {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+}
+.se-space {
+  height: var(--se-h-p, 28px);
+}
+@media (min-width: 640px) {
+  .se-space {
+    height: var(--se-h-t, 40px);
+  }
+}
+@media (min-width: 1024px) {
+  .se-space {
+    height: var(--se-h-d, 48px);
+  }
+}
+/* Motion when a section comes into view, tied to the scroll (as the home page's own): never for visitors who ask for less motion, and nothing left hidden without it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .se-motion-rise,
+    .se-motion-fade,
+    .se-motion-grow {
+      animation-timeline: view();
+      animation-range: entry 0% entry 240px;
+      animation-timing-function: linear;
+    }
+    .se-motion-rise {
+      animation-name: se-rise;
+    }
+    .se-motion-fade {
+      animation-name: se-fade;
+    }
+    .se-motion-grow {
+      animation-name: se-grow;
+    }
+  }
+}
+@keyframes se-rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+@keyframes se-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes se-grow {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}

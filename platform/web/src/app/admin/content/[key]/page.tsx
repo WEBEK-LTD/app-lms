@@ -29,7 +29,13 @@ export default async function EditContentPage({ params, searchParams }: PageProp
   // 55 The English texts, or their Arabic or Turkish version.
   const lang = isPrefixedLang(query.lang) ? query.lang : null;
   const store = await getStore();
-  const [english, saved, contact] = await Promise.all([store.getSiteContent(page.key), lang ? store.getSiteContent(langContentKey(page.key, lang)) : null, getContact()]);
+  const [english, saved, contact, sitePage] = await Promise.all([
+    store.getSiteContent(page.key),
+    lang ? store.getSiteContent(langContentKey(page.key, lang)) : null,
+    getContact(),
+    // 281 The home page published from the site editor.
+    page.key === "home" ? store.getSitePage("home") : null,
+  ]);
   const edit = lang ? saved : english;
   const englishTexts = contentWith(page, english?.fields);
   // A translation's form starts from the team's edit in that language, else the built-in translation; empty fields show the English.
@@ -73,6 +79,16 @@ export default async function EditContentPage({ params, searchParams }: PageProp
         <Notice tone="info" icon="language">
           The {LANG_INFO[lang].name} version of this page, at <span className="font-mono text-[13px]">{path}</span>. A field you leave empty shows the built-in
           translation, or the English text where there is none. The English is shown in each empty field.
+        </Notice>
+      ) : null}
+      {sitePage?.published ? (
+        <Notice tone="info" icon="edit_square">
+          The home page is published from the{" "}
+          <Link href="/admin/site-editor" prefetch={false}>
+            Site editor
+          </Link>{" "}
+          (version {sitePage.version}). These texts still show in its sections wherever a text there is left empty; to change the page&apos;s sections, their order or
+          their look, use the Site editor.
         </Notice>
       ) : null}
       {done === "reset" ? (

@@ -19,6 +19,8 @@ export const PAGE_SHORTCUTS: readonly PageShortcut[] = [
   { href: "/admin/seo/changes", label: "SEO › Changes", icon: "history", words: "seo changes undo pause bot log" },
   { href: "/admin/seo/competitors", label: "SEO › Competitors", icon: "travel_explore", words: "seo competitors rivals pages" },
   { href: "/admin/seo/settings", label: "SEO › Settings", icon: "settings", words: "seo settings search console google connect suggestions" },
+  // 281 The site editor.
+  { href: "/admin/site-editor", label: "Site editor", icon: "edit_square", words: "site editor website page home builder drag drop sections widgets publish versions" },
   // 280 Admin › SEO › Settings' sections.
   { href: "/admin/seo/settings/titles", label: "SEO › Settings › Titles", icon: "title", words: "seo title template separator brand meta description home page" },
   { href: "/admin/seo/settings/social", label: "SEO › Settings › Social sharing", icon: "share", words: "seo social share image open graph twitter x facebook profiles" },
