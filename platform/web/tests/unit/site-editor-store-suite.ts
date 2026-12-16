@@ -111,4 +111,23 @@ export function siteEditorStoreSuite(store: () => DataStore) {
     await s.saveSitePageDraft({ key: page, document: doc, rev: 0, by: "ada@site.test", now: NOW });
     expect((await s.getSitePage(page))?.draft).toEqual(doc);
   });
+
+  it("lists the pages, and deletes one only from the version it was opened at, keeping its versions", async () => {
+    const s = store();
+    const page = key();
+    await s.saveSitePageDraft({ key: page, document: withHeading("Draft"), rev: 0, by: "ada@site.test", now: NOW });
+    await s.publishSitePage({ key: page, document: withHeading("Live"), rev: 1, by: "ada@site.test", note: "", now: at(1) });
+    const listed = await s.listSitePages();
+    expect(listed.find((p) => p.key === page)).toMatchObject({ key: page, rev: 2, version: 1 });
+    expect(listed.map((p) => p.key)).toEqual([...listed.map((p) => p.key)].sort());
+    expect(await s.deleteSitePage(page, 1)).toBe(false);
+    expect(await s.getSitePage(page)).not.toBeNull();
+    expect(await s.deleteSitePage(page, 2)).toBe(true);
+    expect(await s.getSitePage(page)).toBeNull();
+    expect((await s.listSitePages()).some((p) => p.key === page)).toBe(false);
+    expect((await s.listPublishedSitePages()).some((p) => p.key === page)).toBe(false);
+    expect(await s.deleteSitePage(page, 2)).toBe(false);
+    // Its published versions stay in the database.
+    expect((await s.getSitePageVersion(page, 1))?.document?.sections[0]?.content.en?.text).toBe("Live");
+  });
 }

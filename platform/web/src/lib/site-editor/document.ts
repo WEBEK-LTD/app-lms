@@ -15,10 +15,12 @@ import {
   type SiteDocument,
   type SiteSection,
 } from "./types";
+import { PAGE_SLUG, PAGE_SLUG_MAX } from "./addresses";
+import { isCustomPageKey } from "./pages";
 import { PAGE_SECTIONS, isMarketingPage } from "./marketing";
 import { TEMPLATE_PAGE_SECTIONS, isTemplateEditorPage } from "./templates";
 import { PRODUCT_SECTIONS, isProductPage } from "./products";
-import { HOME_SECTIONS, newSectionId, widgetInfo, type FieldKind, type WidgetField, type WidgetInfo } from "./widgets";
+import { HOME_SECTIONS, newSectionId, usableOn, widgetInfo, type FieldKind, type WidgetField, type WidgetInfo } from "./widgets";
 
 /**
  * 281 A page's document, checked strictly on the server before it's saved
@@ -50,7 +52,7 @@ export function isDay(value: string): boolean {
   return date.getUTCFullYear() === y && date.getUTCMonth() === mo - 1 && date.getUTCDate() === d && y >= 2000 && y <= 2100;
 }
 
-function httpsUrl(value: string): URL | null {
+export function httpsUrl(value: string): URL | null {
   try {
     const url = new URL(value);
     return url.protocol === "https:" && url.hostname.includes(".") && !url.username && !url.password ? url : null;
@@ -88,8 +90,9 @@ export function isVideoFile(value: string): boolean {
 }
 
 /** Why a field's value isn't allowed, or null when it is. Empty is always allowed. */
-export function fieldProblem(field: Pick<WidgetField, "kind" | "max" | "label">, value: string): string | null {
+export function fieldProblem(field: Pick<WidgetField, "kind" | "max" | "label"> & Pick<Partial<WidgetField>, "options">, value: string): string | null {
   if (value === "") return null;
+  if (field.kind === "choice") return field.options?.some(([option]) => option === value) ? null : `${field.label}: choose one of the list.`;
   if (value.length > field.max) return `${field.label}: at most ${field.max} characters.`;
   if (CONTROL.test(value)) return `${field.label}: has characters that can't be shown.`;
   const kind: FieldKind = field.kind;
@@ -142,7 +145,18 @@ const sectionSchema = z
   })
   .strict();
 
-const documentSchema = z.object({ version: z.literal(1), sections: z.array(sectionSchema).max(MAX_SECTIONS) }).strict();
+const metaSchema = z.object({ slug: z.string().max(80), text: langText, image: z.string().max(500) }).strict();
+
+const documentSchema = z.object({ version: z.literal(1), sections: z.array(sectionSchema).max(MAX_SECTIONS), meta: metaSchema.optional() }).strict();
+
+/** 281 A page made from scratch: its address's words (small letters, digits and single dashes), 2 to 60 characters. */
+export { PAGE_SLUG, PAGE_SLUG_MAX } from "./addresses";
+
+/** 281 A page's title and description, as the editor's page settings check them. */
+export const META_FIELDS: readonly WidgetField[] = [
+  { name: "title", label: "Title", kind: "line", max: 70 },
+  { name: "description", label: "Description", kind: "text", max: 300 },
+];
 
 export type DocumentCheck = { ok: true; doc: SiteDocument } | { ok: false; error: string };
 
@@ -179,7 +193,7 @@ export function checkSiteDocument(input: unknown, page: string): DocumentCheck {
   for (const [index, section] of doc.sections.entries()) {
     const info = widgetInfo(section.type);
     const where = `Section ${index + 1}`;
-    if (!info || (info.pages && !info.pages.includes(page))) return { ok: false, error: `${where}: this widget can't be used on this page.` };
+    if (!info || !usableOn(info, page)) return { ok: false, error: `${where}: this widget can't be used on this page.` };
     const name = `${where} (${info.name})`;
     if (ids.has(section.id)) return { ok: false, error: `${name}: two sections have the same id.` };
     ids.add(section.id);
@@ -211,7 +225,21 @@ export function checkSiteDocument(input: unknown, page: string): DocumentCheck {
     if (a.to && !isDay(a.to)) return { ok: false, error: `${name}: the last day isn't a date.` };
     if (a.from && a.to && a.from > a.to) return { ok: false, error: `${name}: the first day is after the last day.` };
   }
+  const meta = checkMeta(doc, page);
+  if (meta) return { ok: false, error: meta };
   return { ok: true, doc };
+}
+
+/** 281 A page made from scratch has its address, title and share image; the site's own pages have none. */
+function checkMeta(doc: SiteDocument, page: string): string | null {
+  const meta = doc.meta;
+  if (!isCustomPageKey(page)) return meta ? "This page's address and title are the site's own." : null;
+  if (!meta) return "The page has no address.";
+  if (meta.slug.length < 2 || meta.slug.length > PAGE_SLUG_MAX || !PAGE_SLUG.test(meta.slug)) return `The address: ${PAGE_SLUG_MAX} characters at most, small letters, digits and dashes between words.`;
+  if (!ownText(meta.text, "en", "title")) return "The page needs a title in English.";
+  const text = checkText(meta.text, [...META_FIELDS], "Page settings");
+  if (text) return text;
+  return fieldProblem({ kind: "image", max: 500, label: "Share image" }, meta.image) ? "Page settings: the share image is an uploaded image or an https address." : null;
 }
 
 const space = (desktop: number, tablet: number, phone: number): PerDevice => ({ desktop, tablet, phone });
@@ -284,7 +312,7 @@ export function shownText(content: LangText, lang: Lang, field: string, fallback
 export function untranslated(section: SiteSection, lang: Lang): boolean {
   if (lang === "en") return false;
   const info = widgetInfo(section.type);
-  if (!info || info.group !== "basic") return false;
+  if (!info || (info.group !== "basic" && info.group !== "section")) return false;
   const words = (f: WidgetField) => f.kind === "line" || f.kind === "text";
   if (info.fields.filter(words).some((f) => shownText(section.content, lang, f.name).english)) return true;
   return section.items.some((item) => (info.items?.fields ?? []).filter(words).some((f) => shownText(item.content, lang, f.name).english));

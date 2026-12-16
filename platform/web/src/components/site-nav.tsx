@@ -43,6 +43,18 @@ interface NavProps {
   nav: SiteNavEntry[];
   labels: SiteNavLabels;
   languages?: LanguageLabels;
+  account?: AccountButtons | null;
+}
+
+/**
+ * 281 The header's two buttons from the site editor's header document:
+ * their links (their words are `labels`), and in the editor's canvas the
+ * section they are. Null: the header has none.
+ */
+export interface AccountButtons {
+  signInHref: string;
+  getStartedHref: string;
+  seId?: string;
 }
 
 /**
@@ -168,6 +180,8 @@ function Dropdown({
     <li
       ref={wrapper}
       className="relative"
+      data-se-id={group.seId}
+      data-se-type={group.seType}
       onKeyDown={onKeyDown}
       onBlur={(event) => {
         // Tabbing out of the button and its list closes it.
@@ -204,7 +218,7 @@ function Dropdown({
 
 function DesktopNav({ current, nav, labels }: NavProps) {
   const [openId, setOpenId] = useState<string | null>(null);
-  const marked = activeEntry(current);
+  const marked = activeEntry(current, nav);
   return (
     <nav aria-label={labels.main} className="hidden lg:block">
       <ul className="m-0 flex list-none items-center gap-0.5 p-0 min-[1400px]:gap-1">
@@ -219,7 +233,7 @@ function DesktopNav({ current, nav, labels }: NavProps) {
               setOpen={(open) => setOpenId(open ? entry.id : null)}
             />
           ) : (
-            <li key={entry.id} className={entry.widestOnly ? "hidden 2xl:block" : entry.wideOnly ? "hidden xl:block" : undefined}>
+            <li key={entry.id} className={entry.widestOnly ? "hidden 2xl:block" : entry.wideOnly ? "hidden xl:block" : undefined} data-se-id={entry.seId} data-se-type={entry.seType}>
               <Link
                 href={entry.href}
                 aria-current={entry.id === current ? "page" : undefined}
@@ -237,7 +251,7 @@ function DesktopNav({ current, nav, labels }: NavProps) {
   );
 }
 
-function MobileMenu({ current, lang, nav, labels, languages }: NavProps) {
+function MobileMenu({ current, lang, nav, labels, languages, account }: NavProps) {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -288,7 +302,7 @@ function MobileMenu({ current, lang, nav, labels, languages }: NavProps) {
     }
   };
 
-  const marked = activeEntry(current);
+  const marked = activeEntry(current, nav);
   return (
     <>
       <button
@@ -360,9 +374,10 @@ function MobileMenu({ current, lang, nav, labels, languages }: NavProps) {
             {/* 55 The other languages, before the account buttons (the menu's last stops). */}
             {languages ? <LanguageList lang={lang} labels={languages} className="mt-4 border-t border-line-soft px-3 pt-4 text-[15px]" /> : null}
           </nav>
+          {account === null ? null : (
           <div className="grid auto-cols-fr grid-flow-col gap-3 border-t border-line bg-sand px-4 py-4 sm:px-6">
             <AccountLink
-              href={localePath(lang, "/sign-in")}
+              href={account?.signInHref ?? localePath(lang, "/sign-in")}
               signedIn={null}
               onClick={() => setOpen(false)}
               className="flex h-12 items-center justify-center rounded-xl border border-midnight bg-white text-base font-bold text-midnight no-underline hover:text-midnight"
@@ -370,7 +385,7 @@ function MobileMenu({ current, lang, nav, labels, languages }: NavProps) {
               {labels.signIn}
             </AccountLink>
             <AccountLink
-              href={localePath(lang, "/sign-up")}
+              href={account?.getStartedHref ?? localePath(lang, "/sign-up")}
               signedIn={
                 <>
                   <Icon name="dashboard" size={20} />
@@ -383,6 +398,7 @@ function MobileMenu({ current, lang, nav, labels, languages }: NavProps) {
               {labels.getStarted}
             </AccountLink>
           </div>
+          )}
         </div>
       ) : null}
     </>
@@ -401,18 +417,21 @@ export function SiteNav({
   nav = SITE_NAV,
   labels = ENGLISH_LABELS,
   languages,
+  account,
 }: {
   current?: SitePage;
   lang?: Lang;
   nav?: SiteNavEntry[];
   labels?: SiteNavLabels;
   languages?: LanguageLabels;
+  /** 281 The header's buttons from the site editor (their links); null: none. As in code when left out. */
+  account?: AccountButtons | null;
 }) {
-  const props: NavProps = { current, lang, nav, labels, languages };
+  const props: NavProps = { current, lang, nav, labels, languages, account };
   return (
     <>
       <DesktopNav {...props} />
-      <div className="ms-auto flex items-center gap-2">
+      <div className="ms-auto flex items-center gap-2" data-se-id={account?.seId} data-se-type={account?.seId ? "headerButtons" : undefined}>
         <ThemeSwitch label={labels.darkMode} className="h-[42px] w-[42px]" />
         {languages ? (
           <div className="hidden lg:block">
@@ -420,15 +439,17 @@ export function SiteNav({
           </div>
         ) : null}
         {/* Signed in on this browser: one "Dashboard" button instead of Sign in and Get started. */}
+        {account === null ? null : (
+        <>
         <AccountLink
-          href={localePath(lang, "/sign-in")}
+          href={account?.signInHref ?? localePath(lang, "/sign-in")}
           signedIn={null}
           className="hidden h-[42px] items-center rounded-[10px] px-2 text-[15px] font-semibold whitespace-nowrap text-midnight no-underline hover:text-midnight hover:underline lg:flex min-[1400px]:px-3"
         >
           {labels.signIn}
         </AccountLink>
         <AccountLink
-          href={localePath(lang, "/sign-up")}
+          href={account?.getStartedHref ?? localePath(lang, "/sign-up")}
           signedIn={
             <>
               <Icon name="dashboard" size={18} />
@@ -439,6 +460,8 @@ export function SiteNav({
         >
           {labels.getStarted}
         </AccountLink>
+        </>
+        )}
         <MobileMenu {...props} />
       </div>
     </>

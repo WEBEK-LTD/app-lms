@@ -252,6 +252,10 @@ export const AUDIT_ACTIONS = {
   "site.publish": "Website page published",
   "site.restore": "Website page version restored",
   "site.image": "Website image uploaded",
+  // 281 Part 2: pages made from scratch
+  "site.create": "Website page made",
+  "site.unpublish": "Website page taken off the site",
+  "site.delete": "Website page deleted",
 } as const;
 
 export type AuditAction = keyof typeof AUDIT_ACTIONS;

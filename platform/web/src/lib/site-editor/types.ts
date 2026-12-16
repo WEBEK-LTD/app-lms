@@ -98,6 +98,18 @@ export interface SiteSection {
 export interface SiteDocument {
   version: 1;
   sections: SiteSection[];
+  /** 281 A page made from scratch in the editor: its address, title, description and share image. The site's own pages have none. */
+  meta?: PageMeta;
+}
+
+/** 281 A page made from scratch (lib/site-editor/custom-pages.ts): where it is and what search engines and shared links show. */
+export interface PageMeta {
+  /** Its address under the site's root: "summer-offer" is /summer-offer, /ar/summer-offer and /tr/summer-offer. */
+  slug: string;
+  /** "title" and "description" per language; a language without its own shows the English one. */
+  text: LangText;
+  /** The picture a shared link shows: uploaded or https; empty for the site's own. */
+  image: string;
 }
 
 /** A page's record: its draft and what visitors see, with `rev` counting every save, publish and restore. */

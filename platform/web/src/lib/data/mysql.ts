@@ -13211,6 +13211,16 @@ export class MysqlStore implements DataStore {
     const rows = await this.run((db) => db.select().from(t).where(and(eq(t.key, key), eq(t.version, version))).limit(1));
     return rows[0] ?? null;
   }
+
+  async listSitePages(): Promise<SitePageRecord[]> {
+    return this.run((db) => db.select().from(schema.sitePages).orderBy(schema.sitePages.key));
+  }
+
+  async deleteSitePage(key: string, rev: number): Promise<boolean> {
+    const t = schema.sitePages;
+    const [result] = await this.run((db) => db.delete(t).where(and(eq(t.key, key), eq(t.rev, rev))));
+    return result.affectedRows === 1;
+  }
   // 272 The website's WooCommerce orders
 
   async saveSiteOrder(input: SiteOrderInput, now: Date): Promise<{ order: SiteOrder; created: boolean; changed: boolean }> {

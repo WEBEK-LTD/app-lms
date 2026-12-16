@@ -3,8 +3,10 @@ import { LANGS, type Lang } from "@/i18n/config";
 import { can } from "@/lib/admin/permissions";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
-import { builtInDocument, checkSiteDocument } from "@/lib/site-editor/document";
-import { editablePage, SITE_EDITOR_PAGES } from "@/lib/site-editor/pages";
+import { builtInDocument } from "@/lib/site-editor/document";
+import { SITE_EDITOR_PAGES, SITE_PARTS } from "@/lib/site-editor/pages";
+import { editorDocument, editorPage, listCustomPages } from "@/lib/site-editor/registry";
+import { sharedSectionWords } from "@/site/editor/sections";
 import { sectionWords } from "@/site/page-sections";
 import { isPageTemplate, TEMPLATE_ITEM_NOUN } from "@/lib/site-editor/templates";
 import { templateItems } from "@/site/template-items";
@@ -20,18 +22,20 @@ export const dynamic = "force-dynamic";
  * sections reordered, texts typed in place in English, Arabic and
  * Turkish, each section's style and advanced settings per device, a draft
  * saved as you go, and publish with every version kept. Part 1: the home
- * page. Team members without `site.edit` see it read-only.
+ * page; part 2: the header and footer shared by every page, and pages made
+ * from scratch. Team members without `site.edit` see it read-only.
  */
 export default async function SiteEditorPage({ searchParams }: PageProps<"/admin/site-editor">) {
   const { adminRole } = await requireAdmin();
   const edit = can(adminRole, "site.edit");
   const params = await searchParams;
-  const page = editablePage(params.page) ?? editablePage("home")!;
-  const record = await (await getStore()).getSitePage(page.key);
-  const working = checkSiteDocument(record?.draft ?? record?.published ?? null, page.key);
-  const doc = working.ok ? working.doc : builtInDocument(page.key);
+  const store = await getStore();
+  const page = (await editorPage(params.page, store)) ?? (await editorPage("home", store))!;
+  const [record, custom] = await Promise.all([store.getSitePage(page.key), listCustomPages(store)]);
+  const doc = editorDocument(page.key, record) ?? builtInDocument(page.key);
   // Every site section's built-in texts in each language: the fields' placeholders, and what an empty field shows.
-  const words = await Promise.all(LANGS.map(async (lang) => [lang, await sectionWords(page.key, lang)] as const));
+  // 281 The page's own sections' (and those it can use from other pages'), and part 2's sections for pages made from scratch.
+  const words = await Promise.all(LANGS.map(async (lang) => [lang, { ...(await sectionWords(page.key, lang)), ...(await sharedSectionWords(lang)) }] as const));
   const defaults: EditorDefaults = {};
   for (const [lang, byType] of words)
     for (const [type, fields] of Object.entries(byType)) {
@@ -47,7 +51,11 @@ export default async function SiteEditorPage({ searchParams }: PageProps<"/admin
     <SiteEditor
       key={page.key}
       page={page.key}
-      pages={SITE_EDITOR_PAGES.map((p) => ({ key: p.key, label: p.label, path: p.path, editable: p.editable, template: p.template }))}
+      pages={[
+        ...SITE_EDITOR_PAGES.map((p) => ({ key: p.key, label: p.label, path: p.path, editable: p.editable, kind: "page" as const, template: p.template })),
+        ...SITE_PARTS.map((p) => ({ key: p.key, label: p.label, path: p.path, editable: true, kind: "part" as const })),
+        ...custom.map((p) => ({ key: p.key, label: p.title, path: `/${p.slug}`, editable: true, kind: "custom" as const, live: p.live !== null })),
+      ]}
       doc={doc}
       rev={record?.rev ?? 0}
       saved={{

@@ -3031,6 +3031,10 @@ export interface DataStore {
   /** The latest first. */
   listSitePageVersions(key: string, limit: number): Promise<SitePageVersion[]>;
   getSitePageVersion(key: string, version: number): Promise<SitePageVersion | null>;
+  /** 281 Every page's record (the header, the footer, the pages made in the editor), by key. */
+  listSitePages(): Promise<SitePageRecord[]>;
+  /** 281 Removes a page's record (its draft and what visitors see) if its `rev` is still `rev`; its published versions are kept. */
+  deleteSitePage(key: string, rev: number): Promise<boolean>;
   // 272 The website's WooCommerce orders (lib/site-orders): one per app and WooCommerce order.
   /**
    * Adds the order, or updates the one with its WooCommerce ID, unless what is
