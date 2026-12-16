@@ -5715,6 +5715,16 @@ The owner (15 December 2026): settings for the public website's SEO at the level
 | [x] | 280.11 Export and import (`/admin/seo/settings/transfer`): the settings (and the bot's) as JSON; an import is checked and shows what changes before it's saved | `phase280-seo-settings.test.ts` |
 | [ ] | 280.12 On the live site after the deploy: migration 0195 applied; the public pages, robots.txt and sitemap unchanged with nothing saved; a verification code saved shows in the home page's head; IndexNow's key file answers once switched on | — |
 
+## Phase 282: The SEO link check reads our pages from Netlify itself
+
+Admin › SEO › Links showed 200 "Pages with errors": every sitemap page the link check read. Netlify's request log (15–16 December 2026) has none of the bot's requests (its User-Agent `YallappSEOBot`), while the same requests sent from outside reach Netlify and answer 200: the public address goes through a server in front of Netlify that never let the bot's requests from Netlify's servers through. The pages weren't broken; the check never reached them.
+
+| Done | What | Tests |
+| --- | --- | --- |
+| [x] | 282.1 Our own pages are read from this deploy's own Netlify address (`DEPLOY_URL`, else `DEPLOY_PRIME_URL`; `lib/seo-bot/own-fetch.ts`), the same pages visitors get; the report still names the public addresses. Elsewhere (local runs, tests) the public address as before | `phase282-seo-links-origin.test.ts` |
+| [x] | 282.2 A check that couldn't read any of our pages (no answer, or the same refusal for all) reports nothing that run, with a note in the run saying why, instead of every page as broken | `phase282-seo-links-origin.test.ts` |
+| [ ] | 282.3 On the live site after the deploy: the next run's link check in Admin › SEO › Links (pages read, and only real errors), and the bot's requests in Netlify's request log | — |
+
 ## Phase 281: The site editor (part 1: foundation, editor, Home)
 
 The owner (16 December 2026): a visual editor for the public website (yallapp.com.tr's own pages, never the dashboard), in the Yalla Editor's look, as the approved prototype showed it. A page is a document of sections (a widget, its texts in English, Arabic and Turkish, its list, its style and its advanced settings), kept as a draft while the team works and published as a version; every publish is kept. The public page and the editor's canvas draw the same widgets (`src/site/editor`), so what the editor shows is what visitors get. With nothing published the home page is exactly as before (a test compares its HTML, in all three languages, with the page before this phase). Migration 0196 (`site_pages`, `site_page_versions`), in memory and MariaDB. Part 1 makes the home page editable; the header and footer, shared by every page, stay as they are.

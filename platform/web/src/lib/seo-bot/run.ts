@@ -9,6 +9,7 @@ import { appUrl, encryptionKey } from "../env";
 import { siteUrl } from "../seo";
 import { BOT_ACTOR, readAutomation, RUN_EVERY_MS, type SeoBotDeps } from "./bot";
 import { submitIndexNow } from "./indexnow";
+import { ownReadBase, ownSiteFetch } from "./own-fetch";
 import { runEveryMs } from "./site-apply";
 import { pageFacts, sitemapPages } from "./pages";
 
@@ -37,7 +38,8 @@ export function seoBotDeps(store: DataStore): SeoBotDeps {
         await submitIndexNow({ store, base: siteUrl() }, paths, BOT_ACTOR).catch((error: unknown) => console.error("[seo] indexnow", error instanceof Error ? error.message : String(error)));
       });
     },
-    siteFetch: (url, init) => fetch(url, init),
+    // 282 Our own pages from this deploy's Netlify address, not through the server in front of the public one.
+    siteFetch: ownSiteFetch(siteUrl(), ownReadBase()),
     speedFetch: (url, init) => fetch(url, init),
     background: (work) => after(work),
     recipients: () => reportRecipients(store),
