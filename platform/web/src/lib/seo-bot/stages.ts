@@ -121,6 +121,16 @@ export async function linksStep(deps: SeoBotDeps, run: SeoRun, setting: SeoBotSe
     const statuses = await Promise.all(batch.map((linked) => readOwn(deps, `${deps.base}${linked === "/" ? "" : linked}`, timeout, false)));
     batch.forEach((linked, n) => (checked[linked] = statuses[n]!.status));
   }
+  // 282 Not one of our pages could be read: the check failed (the requests never reached the
+  // site, or all were refused alike), not every page broken. No report from it, and a note says why.
+  if (pages.length >= LINK_CONCURRENCY && progress.failed.length >= pages.length) {
+    const why = [...new Set(progress.failed.map((f) => (f.status === 0 ? "no answer" : `HTTP ${f.status}`)))].slice(0, 3).join(", ");
+    run.summary.notes.push(`The link check couldn't read any of our pages (${why}), so it reported nothing this run.`);
+    run.summary.progress = null;
+    run.progress = { ...run.progress, links: undefined };
+    run.stage = "speed";
+    return true;
+  }
   const redirects = await deps.store.listSeoRedirects().catch(() => []);
   const read = new Set(pages.map((p) => linkKey(p.lang, p.path)));
   run.links = linkReport({ progress, facts, read, redirects, now });
