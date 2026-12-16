@@ -9,7 +9,7 @@ import { ReviewsSection } from "./reviews-section";
  * is shown, the labelled sample cards if the team leaves them on. Without
  * either (or without the database, as during a build), no section at all.
  */
-export async function HomeReviews({ lang }: { lang: Lang }) {
+export async function HomeReviews({ lang, words }: { lang: Lang; words?: { eyebrow: string; title: string; text: string } }) {
   let view: ReviewsView;
   try {
     view = await homeReviews(await getStore(), lang);
@@ -17,5 +17,6 @@ export async function HomeReviews({ lang }: { lang: Lang }) {
     return null;
   }
   if (!view) return null;
-  return <ReviewsSection view={view} words={messagesFor(lang).reviews} lang={lang} />;
+  // 281 The label, title and text as the site editor has them.
+  return <ReviewsSection view={view} words={words ? { ...messagesFor(lang).reviews, ...words } : messagesFor(lang).reviews} lang={lang} />;
 }

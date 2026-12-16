@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { REVIEW_SOURCE_BRANDS, STORES, TRADEMARK_NOTE, WHATSAPP_MARK, WORKS_WITH_ROWS, type Brand, type BrandMark, type ReviewSource } from "@/lib/brands";
 import type { AppStore } from "@/lib/stores";
 import { DEFAULT_LANG, messagesFor, type Lang } from "@/i18n";
@@ -75,17 +75,27 @@ export function BrandChip({ brand }: { brand: Brand }) {
  * who prefer less motion). Not "partners": Yallapp has no agreement with
  * these companies, and the small print says so.
  */
-export function WorksWithStrip({ headingLevel = 2, lang = DEFAULT_LANG }: { headingLevel?: 2 | 3; lang?: Lang }) {
+export function WorksWithStrip({
+  headingLevel = 2,
+  lang = DEFAULT_LANG,
+  words,
+}: {
+  headingLevel?: 2 | 3;
+  lang?: Lang;
+  /** 281 The label and title as the site editor has them. */
+  words?: { eyebrow: ReactNode; title: ReactNode };
+}) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
   // 55 The strip's words in the page's language; the brands keep their names.
   const m = messagesFor(lang).worksWith;
+  const head = words ?? m;
   const rowLabel: Record<string, string> = { stores: m.storesRow, platforms: m.platformsRow };
   return (
     <div className="flex flex-col gap-7" data-works-with="">
       <div className="mx-auto flex max-w-[640px] flex-col items-center gap-2 px-4 text-center">
-        <span className="text-[13px] font-bold tracking-[1px] text-accent uppercase">{m.eyebrow}</span>
+        <span className="text-[13px] font-bold tracking-[1px] text-accent uppercase">{head.eyebrow}</span>
         <Heading id="works-with-title" className="m-0 text-[26px] leading-tight font-extrabold tracking-[-0.5px] text-balance sm:text-[32px]">
-          {m.title}
+          {head.title}
         </Heading>
       </div>
       <div className="flex flex-col gap-3">

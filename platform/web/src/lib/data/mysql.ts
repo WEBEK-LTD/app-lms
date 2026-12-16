@@ -142,6 +142,7 @@ import type { CourierAccount, CourierChallenge, CourierDevice, CourierDevicePatc
 // 114 Email campaigns
 import type { BotPhrase, BotUnmatched, BotUnmatchedStatus } from "../bot/types";
 import type { SeoChange, SeoField, SeoOverride, SeoRankDay, SeoRedirect, SeoRun, SeoRunListItem, SeoSettingRow, SeoSpeed, SeoWeeklyReport } from "../seo-bot/types";
+import type { SiteDocument, SitePageRecord, SitePageVersion, SitePageWrite } from "../site-editor/types";
 import type { SiteOrder, SiteOrderGroup, SiteOrderInput } from "./site-order-types";
 import type { Lang } from "../../i18n/config";
 import type { DemoVisit, LiveActivityEntry } from "../live-activity/types";
@@ -13142,6 +13143,73 @@ export class MysqlStore implements DataStore {
     const { section: _section, ...rest } = row;
     void _section;
     await this.run((db) => db.insert(schema.seoSettings).values(row).onDuplicateKeyUpdate({ set: rest }));
+  }
+
+  // 281 The site editor
+
+  async getSitePage(key: string): Promise<SitePageRecord | null> {
+    const rows = await this.run((db) => db.select().from(schema.sitePages).where(eq(schema.sitePages.key, key)).limit(1));
+    return rows[0] ?? null;
+  }
+
+  async listPublishedSitePages(): Promise<{ key: string; version: number; document: SiteDocument }[]> {
+    const t = schema.sitePages;
+    const rows = await this.run((db) => db.select({ key: t.key, version: t.version, document: t.published }).from(t).where(isNotNull(t.published)));
+    return rows.flatMap((r) => (r.document ? [{ key: r.key, version: r.version, document: r.document }] : []));
+  }
+
+  /**
+   * Writes the page in one statement that only matches while its `rev` is
+   * still `rev` (an insert for the first save): two saves started from the
+   * same `rev` can't both land.
+   */
+  private async writeSitePage(key: string, rev: number, set: Partial<typeof schema.sitePages.$inferInsert>, now: Date, tx?: Parameters<Parameters<Db["transaction"]>[0]>[0]): Promise<boolean> {
+    const t = schema.sitePages;
+    const db = tx ?? this.db;
+    if (rev === 0) {
+      const [result] = await db.insert(t).ignore().values({ key, version: 0, ...set, rev: 1, updatedAt: now });
+      return result.affectedRows === 1;
+    }
+    const [result] = await db
+      .update(t)
+      .set({ ...set, rev: rev + 1, updatedAt: now })
+      .where(and(eq(t.key, key), eq(t.rev, rev)));
+    return result.affectedRows === 1;
+  }
+
+  async saveSitePageDraft(input: { key: string; document: SiteDocument | null; rev: number; by: string; now: Date }): Promise<SitePageWrite> {
+    const set = { draft: input.document, draftAt: input.document ? input.now : null, draftBy: input.document ? input.by : null };
+    const ok = await this.run(() => this.writeSitePage(input.key, input.rev, set, input.now));
+    const page = await this.getSitePage(input.key);
+    return ok && page ? { ok: true, page } : { ok: false, page };
+  }
+
+  async publishSitePage(input: { key: string; document: SiteDocument | null; rev: number; by: string; note: string; now: Date }): Promise<SitePageWrite> {
+    const ok = await this.run((db) =>
+      db.transaction(async (tx) => {
+        const t = schema.sitePages;
+        const [row] = await tx.select({ version: t.version, rev: t.rev }).from(t).where(eq(t.key, input.key)).for("update");
+        if ((row?.rev ?? 0) !== input.rev) return false;
+        const version = (row?.version ?? 0) + 1;
+        const set = { draft: null, draftAt: null, draftBy: null, published: input.document, version, publishedAt: input.now, publishedBy: input.by };
+        if (!(await this.writeSitePage(input.key, input.rev, set, input.now, tx))) return false;
+        await tx.insert(schema.sitePageVersions).values({ key: input.key, version, document: input.document, note: input.note, publishedAt: input.now, publishedBy: input.by });
+        return true;
+      }),
+    );
+    const page = await this.getSitePage(input.key);
+    return ok && page ? { ok: true, page } : { ok: false, page };
+  }
+
+  async listSitePageVersions(key: string, limit: number): Promise<SitePageVersion[]> {
+    const t = schema.sitePageVersions;
+    return this.run((db) => db.select().from(t).where(eq(t.key, key)).orderBy(desc(t.version)).limit(limit));
+  }
+
+  async getSitePageVersion(key: string, version: number): Promise<SitePageVersion | null> {
+    const t = schema.sitePageVersions;
+    const rows = await this.run((db) => db.select().from(t).where(and(eq(t.key, key), eq(t.version, version))).limit(1));
+    return rows[0] ?? null;
   }
   // 272 The website's WooCommerce orders
 

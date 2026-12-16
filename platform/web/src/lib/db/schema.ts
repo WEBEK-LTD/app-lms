@@ -228,6 +228,7 @@ import type { SchoolExcuseStatus, SchoolPickupPerson, SchoolSlipAudience } from 
 import type { SchoolPayRecord, SchoolPayslipAttendance, SchoolPayslipLine, SchoolPayslipStatus, SchoolSalaryAllowance } from "../data/types";
 // 113.9 Universities
 import type { UniEnrolmentStatus, UniMeeting, UniPlanCourse, UniRegistrationStatus, UniSettings } from "../data/types";
+import type { SiteDocument } from "../site-editor/types";
 
 /**
  * MySQL schema (MySQL 8.0.13+ and MariaDB 10.3+, the usual cPanel servers).
@@ -6889,3 +6890,36 @@ export const seoSettings = mysqlTable("seo_settings", {
   updatedAt: time("updated_at").notNull(),
   updatedBy: varchar("updated_by", { length: 191 }).notNull(),
 });
+
+/**
+ * 281 The site editor (Admin › Site editor): a public page's document, its
+ * draft and what visitors see (lib/site-editor). `rev` goes up on every
+ * save, publish and restore, so a save that started from an older one is
+ * refused instead of overwriting someone else's work.
+ */
+export const sitePages = mysqlTable("site_pages", {
+  key: varchar("page_key", { length: 64 }).primaryKey(),
+  draft: jsonText<SiteDocument | null>("draft"),
+  draftAt: time("draft_at"),
+  draftBy: varchar("draft_by", { length: 191 }),
+  published: jsonText<SiteDocument | null>("published"),
+  version: int("version").notNull().default(0),
+  publishedAt: time("published_at"),
+  publishedBy: varchar("published_by", { length: 191 }),
+  rev: int("rev").notNull().default(0),
+  updatedAt: time("updated_at").notNull(),
+});
+
+/** 281 Every version of a page that was published, for Versions and "Restore". A null document: back to the page in code. */
+export const sitePageVersions = mysqlTable(
+  "site_page_versions",
+  {
+    key: varchar("page_key", { length: 64 }).notNull(),
+    version: int("version").notNull(),
+    document: jsonText<SiteDocument | null>("document"),
+    note: varchar("note", { length: 200 }).notNull(),
+    publishedAt: time("published_at").notNull(),
+    publishedBy: varchar("published_by", { length: 191 }).notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.key, t.version] })],
+);

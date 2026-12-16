@@ -42,7 +42,8 @@ describe("203 Yallapp Business on the App Store and Google Play", () => {
       expect(html, lang).toContain(`href="${BUSINESS_APP_STORE_URL}"`);
       expect(html, lang).toContain(`href="${BUSINESS_APP_PLAY_URL}"`);
     }
-    expect(read("src/site/home.tsx")).toContain("<BusinessAppSection lang={lang} />");
+    // 281 The home page's sections are in site/home-sections.tsx, their texts the site editor's when it has its own.
+    expect(read("src/site/home-sections.tsx")).toContain("<BusinessAppSection lang={lang} words={");
   });
 
   it("puts the links in the footer, the docs article, Your phones and Studio's account menu, from the one module", () => {

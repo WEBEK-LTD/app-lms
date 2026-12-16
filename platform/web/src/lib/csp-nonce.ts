@@ -23,3 +23,8 @@ export function newNonce(): string {
 export function noncePolicy(nonce: string, hash: string, dev = false): string {
   return `${PAGE_CSP}; script-src 'self' 'nonce-${nonce}' 'strict-dynamic' ${hash}${dev ? " 'unsafe-eval'" : ""}`;
 }
+
+/** 281 The same policy for a page framed by this origin only: the site editor's canvas (app/site-editor-canvas). */
+export function framedBySelf(policy: string): string {
+  return policy.replace("frame-ancestors 'none'", "frame-ancestors 'self'");
+}
