@@ -135,6 +135,18 @@ describe("281 the site editor's saves", () => {
     expect(await restoreSiteVersionAction({ page: "home", version: 9, rev: 3 })).toMatchObject({ ok: false, error: "That version isn't there any more." });
   });
 
+  it("publishes the page as it is in code as no document, so the site shows the page from its code again", async () => {
+    const one = await publishSitePageAction({ page: "home", doc: withHeading("Live"), rev: 0 });
+    const code = await restoreSiteVersionAction({ page: "home", version: 0, rev: one.ok ? one.rev : 0 });
+    const back = await publishSitePageAction({ page: "home", doc: code.ok ? code.doc : null, rev: code.ok ? code.rev : 0, note: "Back", inCode: true });
+    expect(back).toMatchObject({ ok: true, version: 2 });
+    expect((await state.store.getSitePage("home"))?.published).toBeNull();
+    expect(audit.mock.calls.at(-1)![0]).toMatchObject({ action: "site.publish", summary: expect.stringContaining("back as it is in code (version 2): Back") });
+    expect(await listSiteVersionsAction("home")).toMatchObject([{ version: 2, builtIn: true }, { version: 1, builtIn: false }]);
+    // Still checked like any document: a broken one is refused even with inCode.
+    expect(await publishSitePageAction({ page: "home", doc: { version: 1, sections: "x" }, rev: 3, inCode: true })).toMatchObject({ ok: false });
+  });
+
   it("takes PNG, JPEG or WebP images up to 5 MB, by their bytes, and serves them from the site", async () => {
     const added = await uploadSiteImageAction(form(PNG));
     expect(added.ok).toBe(true);

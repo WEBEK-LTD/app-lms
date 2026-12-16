@@ -91,6 +91,8 @@ export function SiteEditor({ page, pages, doc: initial, rev: initialRev, saved, 
   const rev = useRef(initialRev);
   /** Changes made and changes saved: the draft is behind while they differ. */
   const changes = useRef({ made: 0, saved: 0 });
+  // The page as it is in code, brought back from Versions: its change count then, to publish it as the code's page while unchanged.
+  const inCodeAt = useRef<number | null>(null);
   const last = useRef<{ key: string | null; at: number }>({ key: null, at: 0 });
   /** The document typing on the page made: the page already shows it. */
   const fromCanvas = useRef<SiteDocument | null>(null);
@@ -273,7 +275,7 @@ export function SiteEditor({ page, pages, doc: initial, rev: initialRev, saved, 
     const made = changes.current.made;
     let result: SiteSaveResult;
     try {
-      result = await publishSitePageAction({ page, doc: docRef.current, rev: rev.current, note });
+      result = await publishSitePageAction({ page, doc: docRef.current, rev: rev.current, note, inCode: inCodeAt.current !== null && inCodeAt.current === changes.current.made });
     } catch {
       result = { ok: false, error: "The page couldn't be published. Check the connection and try again." };
     }
@@ -311,6 +313,7 @@ export function SiteEditor({ page, pages, doc: initial, rev: initialRev, saved, 
       });
       changes.current.made++;
       changes.current.saved = changes.current.made;
+      inCodeAt.current = row ? null : changes.current.made;
       setSelectedId(null);
       setModal(null);
       setStatus({ kind: "saved", text: `Draft saved ${clock(result.at)}` });

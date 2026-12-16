@@ -90,17 +90,22 @@ export async function saveSiteDraftAction(input: { page: string; doc: unknown; r
   return { ok: true, rev: saved.page.rev, at: now.toISOString(), version: saved.page.version };
 }
 
-export async function publishSitePageAction(input: { page: string; doc: unknown; rev: number; note?: string }): Promise<SiteSaveResult> {
+/**
+ * `inCode`: the draft is the page as it is in code, brought back from Versions and not changed since. It's published
+ * as no document at all, so the site shows the page from its code again (and keeps up with later changes to it).
+ */
+export async function publishSitePageAction(input: { page: string; doc: unknown; rev: number; note?: string; inCode?: boolean }): Promise<SiteSaveResult> {
   const admin = await requireAdmin("site.edit");
   const read = readInput(input.page, input.doc);
   if (!read.ok) return read;
+  const inCode = input.inCode === true;
   const note = String(input.note ?? "")
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 200);
   const store = await getStore();
   const now = new Date();
-  const saved = await store.publishSitePage({ key: read.page.key, document: read.doc, rev: input.rev, by: admin.email, note, now });
+  const saved = await store.publishSitePage({ key: read.page.key, document: inCode ? null : read.doc, rev: input.rev, by: admin.email, note, now });
   if (!saved.ok) {
     const conflict = conflictOf(saved.page);
     return { ok: false, error: conflictMessage(conflict), conflict, rev: saved.page?.rev };
@@ -109,8 +114,10 @@ export async function publishSitePageAction(input: { page: string; doc: unknown;
     actor: admin,
     action: "site.publish",
     target: { type: "site_page", id: read.page.key },
-    summary: `Published the ${read.page.label} page from the site editor (version ${saved.page.version})${note ? `: ${note}` : ""}`,
-    after: { version: saved.page.version, sections: read.doc.sections.map((s) => s.type).join(", ") },
+    summary: inCode
+      ? `Put the ${read.page.label} page back as it is in code (version ${saved.page.version})${note ? `: ${note}` : ""}`
+      : `Published the ${read.page.label} page from the site editor (version ${saved.page.version})${note ? `: ${note}` : ""}`,
+    after: { version: saved.page.version, sections: inCode ? "as it is in code" : read.doc.sections.map((s) => s.type).join(", ") },
   });
   refreshSite(read.page);
   return { ok: true, rev: saved.page.rev, at: now.toISOString(), version: saved.page.version };

@@ -4,7 +4,8 @@ import { E2E } from "../../playwright.config";
 /**
  * 281 Admin › Site editor: the home page's hero title typed on the page,
  * a heading added from the widgets, moved above the hero in Layers,
- * published, and the public home page showing both, in that order.
+ * published, and the public home page showing both, in that order; then the
+ * page as it is in code published again, and the site's own home page back.
  */
 
 async function signIn(page: Page) {
@@ -70,5 +71,18 @@ test("Site editor: edit a heading on the page, add a widget, reorder, publish, a
   // The version is kept.
   await page.goto("/admin/site-editor");
   await page.getByRole("button", { name: "Versions" }).click();
-  await expect(page.getByRole("dialog", { name: "Versions" })).toContainText("A new heading on top");
+  const versions = page.getByRole("dialog", { name: "Versions" });
+  await expect(versions).toContainText("A new heading on top");
+
+  // Back to the page as it is in code, published: the site shows its own home page again (and the other checks expect it).
+  await versions.getByRole("listitem").filter({ hasText: "The page as it is in code" }).getByRole("button", { name: "Use as draft" }).click();
+  await expect(page.getByRole("dialog", { name: "Versions" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Publish", exact: true }).click();
+  const again = page.getByRole("dialog", { name: "Publish this page?" });
+  await again.getByLabel(/What changed/).fill("Back to the page in code");
+  await again.getByRole("button", { name: "Publish" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Published. Visitors see version 2" })).toBeVisible();
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1, name: "Your business, as your own mobile app." })).toBeVisible();
+  await expect(page.locator("main").getByText("Fresh from the site editor")).toHaveCount(0);
 });
