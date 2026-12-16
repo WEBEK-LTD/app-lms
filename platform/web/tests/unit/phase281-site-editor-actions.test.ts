@@ -184,3 +184,24 @@ describe("281 part 3: the marketing pages' saves", () => {
     expect(code.ok && code.doc).toEqual(builtInDocument("contact"));
   });
 });
+
+describe("281 part 4: the product pages' saves", () => {
+  it("publishes each product page and refreshes it in every language (every designer's page at once), and refuses another page's sections on it", async () => {
+    const pages = { "yallapp-studio": "/yallapp-studio", "yallapp-courier": "/yallapp-courier", "yallapp-community": "/yallapp-community", demo: "/demo", "demo-studio": "/demo/studio", developers: "/developers", compare: "/compare" };
+    for (const [page, path] of Object.entries(pages)) {
+      revalidatePath.mockClear();
+      const done = await publishSitePageAction({ page, doc: builtInDocument(page), rev: 0, note: "From the editor" });
+      expect(done, page).toMatchObject({ ok: true, version: 1 });
+      expect(revalidatePath).toHaveBeenCalledWith(path);
+      expect(revalidatePath).toHaveBeenCalledWith(`/[lang]${path}`, "page");
+      expect(audit.mock.calls.at(-1)![0]).toMatchObject({ action: "site.publish", target: { type: "site_page", id: page } });
+    }
+    revalidatePath.mockClear();
+    expect(await publishSitePageAction({ page: "designers", doc: builtInDocument("designers"), rev: 0 })).toMatchObject({ ok: true, version: 1 });
+    expect(revalidatePath).toHaveBeenCalledWith("/designers/[slug]", "page");
+    expect(revalidatePath).toHaveBeenCalledWith("/[lang]/designers/[slug]", "page");
+    expect(await saveSiteDraftAction({ page: "demo", doc: { version: 1, sections: [newSection("studioKinds")] }, rev: 1 })).toMatchObject({ ok: false, error: expect.stringMatching(/can't be used on this page/) });
+    const code = await restoreSiteVersionAction({ page: "compare", version: 0, rev: 1 });
+    expect(code.ok && code.doc).toEqual(builtInDocument("compare"));
+  });
+});
