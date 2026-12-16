@@ -16,6 +16,7 @@ import {
   type SiteSection,
 } from "./types";
 import { PAGE_SECTIONS, isMarketingPage } from "./marketing";
+import { TEMPLATE_PAGE_SECTIONS, isTemplateEditorPage } from "./templates";
 import { HOME_SECTIONS, newSectionId, widgetInfo, type FieldKind, type WidgetField, type WidgetInfo } from "./widgets";
 
 /**
@@ -239,9 +240,9 @@ export function newSection(type: string): SiteSection {
   return { id: newSectionId(), type, content: start.content, items: start.items ?? [], style: defaultStyle(info), advanced: defaultAdvanced(info) };
 }
 
-/** A page as it is in code (the home page, 281 part 3 the marketing pages): its sections in today's order, every text the built-in one. */
+/** A page as it is in code (the home page, 281 part 3 the marketing pages, part 5 the page templates and their index pages): its sections in today's order, every text the built-in one. */
 export function builtInDocument(page: string): SiteDocument {
-  const types = page === "home" ? HOME_SECTIONS : isMarketingPage(page) ? PAGE_SECTIONS[page] : [];
+  const types = page === "home" ? HOME_SECTIONS : isMarketingPage(page) ? PAGE_SECTIONS[page] : isTemplateEditorPage(page) ? TEMPLATE_PAGE_SECTIONS[page] : [];
   return { version: 1, sections: types.map((type) => ({ ...newSection(type), id: type.toLowerCase().slice(0, 24) })) };
 }
 

@@ -10,10 +10,12 @@ import { getStore } from "@/lib/data";
 import { isLang } from "@/lib/reviews/reviews";
 import { builtInDocument, checkSiteDocument } from "@/lib/site-editor/document";
 import { checkSiteImage, SITE_IMAGE_PREFIX } from "@/lib/site-editor/images";
-import { editablePage, type SiteEditorPage } from "@/lib/site-editor/pages";
+import { editablePage, pageNoun, type SiteEditorPage } from "@/lib/site-editor/pages";
+import { isPageTemplate, TEMPLATE_ROUTES } from "@/lib/site-editor/templates";
 import { clearPublishedSitePages } from "@/lib/site-editor/published";
 import type { SiteDocument, SitePageRecord } from "@/lib/site-editor/types";
 import { SiteSections } from "@/site/editor/render";
+import { ITEM_ID } from "@/site/template-items";
 
 /**
  * 281 The site editor's saves: the draft (by hand, or a few seconds after a
@@ -56,8 +58,13 @@ function readInput(page: unknown, doc: unknown): { ok: true; page: SiteEditorPag
 /** The page on the site and in Netlify's cache made again, in every language. */
 function refreshSite(page: SiteEditorPage) {
   clearPublishedSitePages();
-  revalidatePath(page.path);
-  revalidatePath(page.path === "/" ? "/[lang]" : `/[lang]${page.path}`, "page");
+  if (isPageTemplate(page.key)) {
+    // 281 part 5: a page template's every page at once, by its route (not one by one), in every language.
+    for (const route of TEMPLATE_ROUTES[page.key]) revalidatePath(route, "page");
+  } else {
+    revalidatePath(page.path);
+    revalidatePath(page.path === "/" ? "/[lang]" : `/[lang]${page.path}`, "page");
+  }
   revalidatePath("/admin/content", "layout");
 }
 
@@ -83,7 +90,7 @@ export async function saveSiteDraftAction(input: { page: string; doc: unknown; r
       actor: admin,
       action: "site.draft",
       target: { type: "site_page", id: read.page.key },
-      summary: `Saved a draft of the ${read.page.label} page in the site editor${input.auto ? " (saved by itself while editing)" : ""}`,
+      summary: `Saved a draft of ${pageNoun(read.page)} in the site editor${input.auto ? " (saved by itself while editing)" : ""}`,
       after: { sections: read.doc.sections.length },
     });
   }
@@ -115,8 +122,8 @@ export async function publishSitePageAction(input: { page: string; doc: unknown;
     action: "site.publish",
     target: { type: "site_page", id: read.page.key },
     summary: inCode
-      ? `Put the ${read.page.label} page back as it is in code (version ${saved.page.version})${note ? `: ${note}` : ""}`
-      : `Published the ${read.page.label} page from the site editor (version ${saved.page.version})${note ? `: ${note}` : ""}`,
+      ? `Put ${pageNoun(read.page)} back as it is in code (version ${saved.page.version})${note ? `: ${note}` : ""}`
+      : `Published ${pageNoun(read.page)} from the site editor (version ${saved.page.version})${note ? `: ${note}` : ""}`,
     after: { version: saved.page.version, sections: inCode ? "as it is in code" : read.doc.sections.map((s) => s.type).join(", ") },
   });
   refreshSite(read.page);
@@ -164,18 +171,20 @@ export async function restoreSiteVersionAction(input: { page: string; version: n
     actor: admin,
     action: "site.restore",
     target: { type: "site_page", id: known.key },
-    summary: input.version === 0 ? `Brought back the ${known.label} page as it is in code, as the draft` : `Brought back version ${input.version} of the ${known.label} page as the draft`,
+    summary: input.version === 0 ? `Brought back ${pageNoun(known)} as it is in code, as the draft` : `Brought back version ${input.version} of ${pageNoun(known)} as the draft`,
   });
   return { ok: true, rev: saved.page.rev, at: now.toISOString(), version: saved.page.version, doc: check.doc };
 }
 
 /** The canvas's page: the editor's working copy, drawn by the same widgets as the site, marked for editing. */
-export async function renderSiteCanvasAction(input: { page: string; doc: unknown; lang: string }): Promise<{ ok: true; node: ReactNode } | { ok: false; error: string }> {
+export async function renderSiteCanvasAction(input: { page: string; doc: unknown; lang: string; item?: string }): Promise<{ ok: true; node: ReactNode } | { ok: false; error: string }> {
   await requireAdmin();
   const read = readInput(input.page, input.doc);
   if (!read.ok) return read;
   if (!isLang(input.lang)) return { ok: false, error: "Unknown language." };
-  return { ok: true, node: <SiteSections doc={read.doc} lang={input.lang} page={read.page.key} editing /> };
+  // 281 part 5: a page template's sections show the item the canvas shows.
+  const item = isPageTemplate(read.page.key) && typeof input.item === "string" && ITEM_ID.test(input.item) ? input.item : undefined;
+  return { ok: true, node: <SiteSections doc={read.doc} lang={input.lang} page={read.page.key} item={item} editing /> };
 }
 
 export async function uploadSiteImageAction(formData: FormData): Promise<{ ok: true; src: string } | { ok: false; error: string }> {

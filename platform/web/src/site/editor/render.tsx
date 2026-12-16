@@ -25,6 +25,8 @@ export interface SiteSectionsProps {
   now?: Date;
   /** 281 The page's own request, for sections that read it (the pricing page's `?period=`). */
   params?: Readonly<Record<string, string>>;
+  /** 281 part 5: a page template's item, which its sections show. */
+  item?: string;
 }
 
 const px = (n: number) => `${n}px`;
@@ -84,7 +86,7 @@ function textOf(content: SiteSection["content"], lang: Lang, editing: boolean, p
   return { v, w };
 }
 
-export async function SiteSections({ doc, lang, page, editing = false, now = new Date(), params }: SiteSectionsProps) {
+export async function SiteSections({ doc, lang, page, editing = false, now = new Date(), params, item }: SiteSectionsProps) {
   const words = await sectionWords(page, lang);
   return doc.sections.map((section) => {
     const info = widgetInfo(section.type);
@@ -95,7 +97,7 @@ export async function SiteSections({ doc, lang, page, editing = false, now = new
     const Site = siteSectionComponent(section.type);
     if (info.group === "site" && Site) {
       const { v, w } = textOf(section.content, lang, editing, "", info.fields, words[section.type]);
-      body = <Site lang={lang} w={w} v={v} editing={editing} params={params} />;
+      body = <Site lang={lang} w={w} v={v} editing={editing} params={params} item={item} now={now} />;
     } else {
       const Basic = BASIC_WIDGETS[section.type];
       if (!Basic) return null;

@@ -39,6 +39,7 @@ export const DEVICE_ICONS: Record<Device, IconName> = { desktop: "computer", tab
 export interface PanelApi {
   doc: SiteDocument;
   page: string;
+  /** The page in words: "Pricing page", or a page template's "Solution page". */
   pageLabel: string;
   lang: Lang;
   device: Device;
@@ -102,7 +103,7 @@ export function WidgetsPane({ api }: { api: PanelApi }) {
     <div className="yse-pane">
       <input className="yse-search" type="search" placeholder="Search widgets" aria-label="Search widgets" value={query} onChange={(e) => setQuery(e.target.value)} autoComplete="off" />
       {group("Basic", all.filter((w) => w.group === "basic"))}
-      {group(`${api.pageLabel} page sections`, all.filter((w) => w.group === "site" && w.pages?.[0] === api.page))}
+      {group(`${api.pageLabel} sections`, all.filter((w) => w.group === "site" && w.pages?.[0] === api.page))}
       {group("From the home page", all.filter((w) => w.group === "site" && w.pages?.[0] !== api.page))}
       {all.length === 0 ? <p className="yse-hint">No widget has that name.</p> : null}
       <p className="yse-hint">Drag a widget onto the page, or click it to add it under the section you selected last. The page&apos;s own sections can be on it once; delete one to add it somewhere else.</p>
@@ -133,7 +134,7 @@ export function LayersPane({ api }: { api: PanelApi }) {
   );
   return (
     <div className="yse-pane">
-      <h3 className="yse-h">{api.pageLabel} page, top to bottom</h3>
+      <h3 className="yse-h">{api.pageLabel}, top to bottom</h3>
       {part("Header")}
       <ol className="yse-layers" aria-label="Sections" onDragLeave={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setOver(null)}>
         {api.doc.sections.map((section, index) => {

@@ -1,6 +1,7 @@
 import type { IconName } from "@/components/icon-names";
 import type { LangText, SectionItem } from "./types";
 import { MARKETING_WIDGETS, withReuse } from "./marketing";
+import { TEMPLATE_WIDGETS, withTemplateReuse } from "./templates";
 
 /**
  * 281 The site editor's widgets: the basic ones any page can use, and the
@@ -410,7 +411,7 @@ const SITE: WidgetInfo[] = [
   },
 ];
 
-export const WIDGETS: readonly WidgetInfo[] = [...BASIC, ...SITE.map(withReuse), ...MARKETING_WIDGETS];
+export const WIDGETS: readonly WidgetInfo[] = [...BASIC, ...SITE.map(withReuse).map(withTemplateReuse), ...MARKETING_WIDGETS, ...TEMPLATE_WIDGETS];
 
 const BY_TYPE = new Map(WIDGETS.map((w) => [w.type, w]));
 

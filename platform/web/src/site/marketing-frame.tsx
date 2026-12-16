@@ -16,7 +16,12 @@ import type { HomeSectionProps } from "./home-sections";
  */
 
 /** A section's props: a home section's, and the page's own request (the pricing page's `?period=`). */
-export type PageSectionProps = HomeSectionProps & { params?: Readonly<Record<string, string>> };
+export type PageSectionProps = HomeSectionProps & {
+  params?: Readonly<Record<string, string>>;
+  /** 281 part 5: a page template's item (the solution, template, story, article or occasion its page shows), and the page's time. */
+  item?: string;
+  now?: Date;
+};
 
 export type PageSection = (props: PageSectionProps) => ReactNode | Promise<ReactNode>;
 

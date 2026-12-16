@@ -2856,6 +2856,22 @@ body:has([data-first-steps-pill]) [data-studio-layers-list] {
     padding-bottom: var(--se-pb-d, 0px);
   }
 }
+/*
+ * 281 part 5: a page whose parts sit in a column with gaps between them
+ * (the documentation's): its sections keep the column's gap, between them
+ * and inside each (`.se-flow` on the site, `.se-flow-box` the canvas's).
+ */
+.se-flow {
+  display: contents;
+  gap: inherit;
+}
+.se-flow > .se-sec,
+.se-flow-box > .se-sec {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+  min-width: 0;
+}
 @media (max-width: 639.98px) {
   .se-hide-phone {
     display: none !important;
