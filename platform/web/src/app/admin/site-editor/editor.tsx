@@ -505,7 +505,7 @@ export function SiteEditor({ page, pages, doc: initial, rev: initialRev, saved, 
           onChange={(e) => {
             const choice = pages.find((p) => p.key === e.target.value);
             if (choice?.editable) router.push(`/admin/site-editor?page=${choice.key}`);
-            else toast(`${choice?.label ?? "That page"} comes next: for now the home page can be edited here.`);
+            else toast(`${choice?.label ?? "That page"} comes next: it can't be edited here yet.`);
           }}
         >
           {pages.map((p) => (

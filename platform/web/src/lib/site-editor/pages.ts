@@ -1,7 +1,8 @@
 /**
  * 281 The public pages the site editor knows. Part 1 makes the home page
- * editable; the others follow one at a time (docs/ROADMAP.md, Phase 281),
- * and the editor lists them as coming next. Safe in server and client code.
+ * editable, part 3 the marketing pages (pricing, features, how it works,
+ * integrations, contact, FAQ); the others follow one at a time
+ * (docs/ROADMAP.md, Phase 281), and the editor lists them as coming next. Safe in server and client code.
  */
 
 export interface SiteEditorPage {
@@ -14,15 +15,15 @@ export interface SiteEditorPage {
 
 export const SITE_EDITOR_PAGES: readonly SiteEditorPage[] = [
   { key: "home", label: "Home", path: "/", editable: true },
-  { key: "pricing", label: "Pricing", path: "/pricing", editable: false },
-  { key: "features", label: "Features", path: "/features", editable: false },
+  { key: "pricing", label: "Pricing", path: "/pricing", editable: true },
+  { key: "features", label: "Features", path: "/features", editable: true },
   { key: "solutions", label: "Solutions", path: "/solutions", editable: false },
   { key: "yallapp-studio", label: "Yallapp Studio", path: "/yallapp-studio", editable: false },
   { key: "templates", label: "Templates", path: "/templates", editable: false },
-  { key: "how-it-works", label: "How it works", path: "/how-it-works", editable: false },
-  { key: "integrations", label: "Integrations", path: "/integrations", editable: false },
-  { key: "contact", label: "Contact", path: "/contact", editable: false },
-  { key: "faq", label: "FAQ", path: "/faq", editable: false },
+  { key: "how-it-works", label: "How it works", path: "/how-it-works", editable: true },
+  { key: "integrations", label: "Integrations", path: "/integrations", editable: true },
+  { key: "contact", label: "Contact", path: "/contact", editable: true },
+  { key: "faq", label: "FAQ", path: "/faq", editable: true },
 ];
 
 export const PAGE_KEY = /^[a-z][a-z0-9-]{0,63}$/;

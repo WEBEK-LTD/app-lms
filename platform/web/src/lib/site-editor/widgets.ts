@@ -1,5 +1,6 @@
 import type { IconName } from "@/components/icon-names";
 import type { LangText, SectionItem } from "./types";
+import { MARKETING_WIDGETS, withReuse } from "./marketing";
 
 /**
  * 281 The site editor's widgets: the basic ones any page can use, and the
@@ -41,6 +42,8 @@ export interface WidgetInfo {
   styles: { align?: boolean; width?: boolean; level?: boolean; height?: boolean };
   /** A new section's texts and items (basic widgets; the site's own sections start empty: their built-in texts show). */
   start?: () => { content: LangText; items?: SectionItem[] };
+  /** Its built-in texts are Admin › Website content's (the editor says so). */
+  fromContent?: boolean;
 }
 
 const LINE = 160;
@@ -407,7 +410,7 @@ const SITE: WidgetInfo[] = [
   },
 ];
 
-export const WIDGETS: readonly WidgetInfo[] = [...BASIC, ...SITE];
+export const WIDGETS: readonly WidgetInfo[] = [...BASIC, ...SITE.map(withReuse), ...MARKETING_WIDGETS];
 
 const BY_TYPE = new Map(WIDGETS.map((w) => [w.type, w]));
 

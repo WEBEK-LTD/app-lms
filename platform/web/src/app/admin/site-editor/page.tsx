@@ -5,7 +5,7 @@ import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { builtInDocument, checkSiteDocument } from "@/lib/site-editor/document";
 import { editablePage, SITE_EDITOR_PAGES } from "@/lib/site-editor/pages";
-import { homeWords } from "@/site/home-sections";
+import { sectionWords } from "@/site/page-sections";
 import { SiteEditor, type EditorDefaults } from "./editor";
 import "./editor.css";
 
@@ -29,7 +29,7 @@ export default async function SiteEditorPage({ searchParams }: PageProps<"/admin
   const working = checkSiteDocument(record?.draft ?? record?.published ?? null, page.key);
   const doc = working.ok ? working.doc : builtInDocument(page.key);
   // Every site section's built-in texts in each language: the fields' placeholders, and what an empty field shows.
-  const words = await Promise.all(LANGS.map(async (lang) => [lang, await homeWords(lang)] as const));
+  const words = await Promise.all(LANGS.map(async (lang) => [lang, await sectionWords(page.key, lang)] as const));
   const defaults: EditorDefaults = {};
   for (const [lang, byType] of words)
     for (const [type, fields] of Object.entries(byType)) {
@@ -37,7 +37,9 @@ export default async function SiteEditorPage({ searchParams }: PageProps<"/admin
       defaults[type][lang as Lang] = fields;
     }
   return (
+    // 281 A page of its own each: switching pages in the picker starts the editor afresh on the new page's document.
     <SiteEditor
+      key={page.key}
       page={page.key}
       pages={SITE_EDITOR_PAGES.map((p) => ({ key: p.key, label: p.label, path: p.path, editable: p.editable }))}
       doc={doc}

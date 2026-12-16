@@ -79,7 +79,7 @@ describe("281 the site editor's saves", () => {
 
   it("never saves a document that doesn't pass the checks, or a page that can't be edited yet", async () => {
     expect(await saveSiteDraftAction({ page: "home", doc: withHeading("<script>x</script>"), rev: 0 })).toMatchObject({ ok: false, error: expect.stringMatching(/without HTML/) });
-    expect(await saveSiteDraftAction({ page: "pricing", doc: withHeading("x"), rev: 0 })).toMatchObject({ ok: false, error: "This page can't be edited yet." });
+    expect(await saveSiteDraftAction({ page: "terms", doc: withHeading("x"), rev: 0 })).toMatchObject({ ok: false, error: "This page can't be edited yet." });
     expect(await publishSitePageAction({ page: "home", doc: { version: 1, sections: "x" }, rev: 0 })).toMatchObject({ ok: false });
     expect(await saveSiteDraftAction({ page: "home", doc: withHeading("x"), rev: -1 })).toMatchObject({ ok: false });
     expect(await state.store.getSitePage("home")).toBeNull();
@@ -165,5 +165,22 @@ describe("281 the site editor's saves", () => {
     expect(await uploadSiteImageAction(form(Buffer.concat([PNG, Buffer.alloc(5 * 1024 * 1024)])))).toMatchObject({ ok: false, error: expect.stringMatching(/over 5 MB/) });
     expect(await uploadSiteImageAction(new FormData())).toMatchObject({ ok: false, error: "Choose an image." });
     expect(blobs.size).toBe(1);
+  });
+});
+
+describe("281 part 3: the marketing pages' saves", () => {
+  it("publishes each marketing page and refreshes it in every language, and refuses another page's sections on it", async () => {
+    const pages = { pricing: "/pricing", features: "/features", "how-it-works": "/how-it-works", integrations: "/integrations", contact: "/contact", faq: "/faq" };
+    for (const [page, path] of Object.entries(pages)) {
+      revalidatePath.mockClear();
+      const done = await publishSitePageAction({ page, doc: builtInDocument(page), rev: 0, note: "From the editor" });
+      expect(done, page).toMatchObject({ ok: true, version: 1 });
+      expect(revalidatePath).toHaveBeenCalledWith(path);
+      expect(revalidatePath).toHaveBeenCalledWith(`/[lang]${path}`, "page");
+      expect(audit.mock.calls.at(-1)![0]).toMatchObject({ action: "site.publish", target: { type: "site_page", id: page } });
+    }
+    expect(await saveSiteDraftAction({ page: "faq", doc: { version: 1, sections: [newSection("pricingPlans")] }, rev: 1 })).toMatchObject({ ok: false, error: expect.stringMatching(/can't be used on this page/) });
+    const code = await restoreSiteVersionAction({ page: "contact", version: 0, rev: 1 });
+    expect(code.ok && code.doc).toEqual(builtInDocument("contact"));
   });
 });

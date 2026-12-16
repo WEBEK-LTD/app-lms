@@ -28,7 +28,7 @@ const TRAIL_PATHS: Partial<Record<SitePage, string>> = {
 };
 
 /** The page's place below the home page for search results (BreadcrumbList): `trail`, else the one step from `current`. */
-function pageTrail(lang: Lang, current: SitePage | undefined, trail: { name: string; path: string }[] | false | undefined) {
+export function pageTrail(lang: Lang, current: SitePage | undefined, trail: { name: string; path: string }[] | false | undefined) {
   if (trail === false) return null;
   if (trail) return trail;
   const path = current ? TRAIL_PATHS[current] : undefined;
