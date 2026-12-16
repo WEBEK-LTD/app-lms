@@ -16,6 +16,8 @@ import { publicTemplate, publicTemplateSlugs, templatePath } from "../studio-mar
 import { designerPath } from "../studio-market/designer-page";
 import { templateText } from "../studio-market/templates";
 import { isStoryId } from "@/site/story/types";
+import { pageDescription, pageH1 } from "../site-editor/custom-pages";
+import { publishedCustomSlugs } from "../site-editor/registry";
 import { humanize } from "./humanize";
 import { withoutOverrides } from "./overrides";
 import { kindOfPath } from "./site-settings";
@@ -52,6 +54,8 @@ export async function sitemapPages(store: DataStore, base: string, now: Date): P
   const [templates, designers] = await Promise.all([publicTemplateSlugs(store).catch(() => []), publicDesignerSlugs(store, now).catch(() => [])]);
   paths.push(...templates.map((t) => ({ path: templatePath(t.slug), priority: 0.6 })));
   paths.push(...designers.map((d) => ({ path: designerPath(d.slug), priority: 0.5 })));
+  // 281 The pages made in the site editor that are on the site.
+  paths.push(...(await publishedCustomSlugs(store).catch(() => [])).map((slug) => ({ path: `/${slug}`, priority: 0.6 })));
   return paths.filter((p) => isBotPath(p.path)).flatMap(({ path, priority }) => LANGS.map((lang) => ({ lang, path, priority, url: `${base}${localePath(lang, path) === "/" ? "" : localePath(lang, path)}` })));
 }
 
@@ -145,7 +149,12 @@ async function builder(lang: Lang, path: string, now: Date): Promise<Built | nul
     case "delete-account":
       return async () => (await import("@/site/delete-account")).deleteAccountMetadata(lang);
     default:
-      return null;
+      // 281 A page made in the site editor at this address, when it's on the site.
+      return async () => {
+        const metadata = await (await import("@/site/custom-page")).customPageMetadataAt(lang, path);
+        if (!metadata) throw new Error(`No page at ${path}`);
+        return metadata;
+      };
   }
 }
 
@@ -157,6 +166,11 @@ async function extras(store: DataStore, lang: Lang, path: string): Promise<Extra
   // An address's words are English: they tell an English page apart only.
   const none: Extras = { summary: null, distinguish: second && lang === "en" ? [humanize(second)] : [], primaryKeyword: null };
   try {
+    // 281 A page made in the site editor: its description and its main heading.
+    if (first && !second && !CONTENT_KEYS[path]) {
+      const custom = await (await import("@/site/custom-page")).customPageAt(path, { request: false });
+      if (custom) return { summary: pageDescription(custom.doc, lang) || null, distinguish: [], primaryKeyword: null, h1: pageH1(custom.doc, lang) };
+    }
     const key = CONTENT_KEYS[path];
     if (key && contentPage(key)) {
       const text = await getSiteContent(key, lang);

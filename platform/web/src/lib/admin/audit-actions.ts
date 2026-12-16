@@ -247,6 +247,15 @@ export const AUDIT_ACTIONS = {
   "seo.settings_import": "SEO settings imported",
   "seo.indexnow": "IndexNow submit",
   "seo.page_focus": "SEO page focus keyword set",
+  // 281 The site editor: the public website's pages
+  "site.draft": "Website page draft saved",
+  "site.publish": "Website page published",
+  "site.restore": "Website page version restored",
+  "site.image": "Website image uploaded",
+  // 281 Part 2: pages made from scratch
+  "site.create": "Website page made",
+  "site.unpublish": "Website page taken off the site",
+  "site.delete": "Website page deleted",
 } as const;
 
 export type AuditAction = keyof typeof AUDIT_ACTIONS;
@@ -302,6 +311,8 @@ export const AUDIT_TARGETS = {
   seo_page: "Website page (SEO)",
   seo: "SEO bot",
   seo_redirect: "Website redirect",
+  // 281
+  site_page: "Website page (site editor)",
 } as const;
 
 export type AuditTargetType = keyof typeof AUDIT_TARGETS;

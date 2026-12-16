@@ -5,6 +5,7 @@ import type { DataStore } from "../data/store";
 import { siteSitemap } from "../sitemap";
 import { designerSitemapEntries, publicDesignerSlugs } from "../studio-market/designer-public";
 import { publicTemplateSlugs, templateSitemapEntries } from "../studio-market/public";
+import { customPageSitemapEntries, publishedCustomSlugs } from "../site-editor/registry";
 import { hiddenFromSitemap, type seoOverrides } from "./overrides";
 import { applySitemap } from "./site-apply";
 import type { SeoSiteSettings } from "./site-settings";
@@ -21,6 +22,8 @@ export async function buildSitemap(store: DataStore, base: string, overrides: Aw
   for (const key of ["terms", "privacy", "refund"] as const) updated[`/${key}`] = (await getSiteContent(key)).updated;
   const templates = await publicTemplateSlugs(store);
   const designers = await publicDesignerSlugs(store, now);
-  const all = [...siteSitemap(base, updated), ...templateSitemapEntries(base, templates), ...designerSitemapEntries(base, designers)].filter((entry) => !hiddenFromSitemap(overrides, entry.url, base));
+  // 281 The pages made in the site editor that are on the site.
+  const custom = await publishedCustomSlugs(store).catch(() => []);
+  const all = [...siteSitemap(base, updated), ...templateSitemapEntries(base, templates), ...designerSitemapEntries(base, designers), ...customPageSitemapEntries(base, custom)].filter((entry) => !hiddenFromSitemap(overrides, entry.url, base));
   return applySitemap(all, base, site);
 }

@@ -260,6 +260,7 @@ import type { CourierAccount, CourierChallenge, CourierDevice, CourierDevicePatc
 // 114 Email campaigns
 import type { BotPhrase, BotUnmatched, BotUnmatchedStatus } from "../bot/types";
 import type { SeoChange, SeoField, SeoOverride, SeoRankDay, SeoRedirect, SeoRun, SeoRunListItem, SeoSettingRow, SeoSpeed, SeoWeeklyReport } from "../seo-bot/types";
+import type { SiteDocument, SitePageRecord, SitePageVersion, SitePageWrite } from "../site-editor/types";
 import type { SiteOrder, SiteOrderGroup, SiteOrderInput } from "./site-order-types";
 import type { Lang } from "../../i18n/config";
 import type { DemoVisit, LiveActivityEntry } from "../live-activity/types";
@@ -10655,6 +10656,83 @@ export class MemoryStore implements DataStore {
 
   async saveSeoSetting(row: SeoSettingRow): Promise<void> {
     this.seoSettings.set(row.section, clone(row));
+  }
+
+  // 281 The site editor
+  private sitePages = new Map<string, SitePageRecord>();
+  private sitePageVersions = new Map<string, SitePageVersion[]>();
+
+  async getSitePage(key: string): Promise<SitePageRecord | null> {
+    const page = this.sitePages.get(key);
+    return page ? clone(page) : null;
+  }
+
+  async listPublishedSitePages(): Promise<{ key: string; version: number; document: SiteDocument }[]> {
+    return [...this.sitePages.values()].flatMap((p) => (p.published ? [{ key: p.key, version: p.version, document: clone(p.published) }] : []));
+  }
+
+  /** The page's record when `rev` is still its own (a new one for rev 0 and no record), else null. */
+  private sitePageAt(key: string, rev: number, now: Date): SitePageRecord | null {
+    const page = this.sitePages.get(key);
+    if (!page) return rev === 0 ? { key, draft: null, draftAt: null, draftBy: null, published: null, version: 0, publishedAt: null, publishedBy: null, rev: 0, updatedAt: now } : null;
+    return page.rev === rev ? page : null;
+  }
+
+  async saveSitePageDraft(input: { key: string; document: SiteDocument | null; rev: number; by: string; now: Date }): Promise<SitePageWrite> {
+    const page = this.sitePageAt(input.key, input.rev, input.now);
+    if (!page) return { ok: false, page: await this.getSitePage(input.key) };
+    const next: SitePageRecord = {
+      ...page,
+      draft: input.document ? clone(input.document) : null,
+      draftAt: input.document ? input.now : null,
+      draftBy: input.document ? input.by : null,
+      rev: page.rev + 1,
+      updatedAt: input.now,
+    };
+    this.sitePages.set(input.key, next);
+    return { ok: true, page: clone(next) };
+  }
+
+  async publishSitePage(input: { key: string; document: SiteDocument | null; rev: number; by: string; note: string; now: Date }): Promise<SitePageWrite> {
+    const page = this.sitePageAt(input.key, input.rev, input.now);
+    if (!page) return { ok: false, page: await this.getSitePage(input.key) };
+    const version = page.version + 1;
+    const document = input.document ? clone(input.document) : null;
+    const next: SitePageRecord = {
+      ...page,
+      draft: null,
+      draftAt: null,
+      draftBy: null,
+      published: document,
+      version,
+      publishedAt: input.now,
+      publishedBy: input.by,
+      rev: page.rev + 1,
+      updatedAt: input.now,
+    };
+    this.sitePages.set(input.key, next);
+    const versions = this.sitePageVersions.get(input.key) ?? [];
+    versions.push({ key: input.key, version, document: document ? clone(document) : null, note: input.note, publishedAt: input.now, publishedBy: input.by });
+    this.sitePageVersions.set(input.key, versions);
+    return { ok: true, page: clone(next) };
+  }
+
+  async listSitePageVersions(key: string, limit: number): Promise<SitePageVersion[]> {
+    return [...(this.sitePageVersions.get(key) ?? [])].reverse().slice(0, limit).map(clone);
+  }
+
+  async getSitePageVersion(key: string, version: number): Promise<SitePageVersion | null> {
+    const found = this.sitePageVersions.get(key)?.find((v) => v.version === version);
+    return found ? clone(found) : null;
+  }
+
+  async listSitePages(): Promise<SitePageRecord[]> {
+    return [...this.sitePages.values()].sort((a, b) => a.key.localeCompare(b.key)).map(clone);
+  }
+
+  async deleteSitePage(key: string, rev: number): Promise<boolean> {
+    if (this.sitePages.get(key)?.rev !== rev) return false;
+    return this.sitePages.delete(key);
   }
   // 272 The website's WooCommerce orders
   private siteOrders = new Map<number, SiteOrder>();

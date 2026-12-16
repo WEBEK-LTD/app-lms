@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import { DocPage, docMetadata, docParams } from "@/site/docs";
 
+/**
+ * 281 Made ahead of time, and again at most every 5 minutes once visited (as the pages
+ * made per request are in Netlify's cache): a page published in the site editor
+ * shows even after a deploy, and its sections' days take effect. A publish
+ * makes it again at once.
+ */
+export const revalidate = 300;
+
 // Unknown articles get notFound(). (dynamicParams = false would 404 every article once
 // the contact details change and the pages are rebuilt.)
 export function generateStaticParams() {

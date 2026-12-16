@@ -425,7 +425,7 @@ describe("67 Google: the favicon, and every public page indexed", () => {
       return e.name === "page.tsx" ? [{ route: route || "/", file: path.join(dir, e.name) }] : [];
     });
   /** Pages kept out of the sitemap: each one is noindex (checked below), or "page not found". */
-  const NOT_LISTED = /^(\/\[lang\])?\/(dashboard|studio|admin|pay|give|receipts|fee-receipts|shop|r|pending|start|team|a|docs\/search|sign-in|sign-up|forgot-password|reset-password|unsubscribe|partner|join|designer|link-community|connect|confirm-email|contracts|\[\.\.\.rest\])(\/|$)/;
+  const NOT_LISTED = /^(\/\[lang\])?\/(dashboard|studio|admin|pay|give|receipts|fee-receipts|shop|r|pending|start|team|a|docs\/search|sign-in|sign-up|forgot-password|reset-password|unsubscribe|partner|join|designer|link-community|connect|confirm-email|contracts|site-editor-canvas|\[\.\.\.rest\])(\/|$)/;
 
   it("links square PNG favicons of 48 px and more, /favicon.ico with 16, 32 and 48 px, the SVG and the Apple touch icon", () => {
     const pngs = SITE_ICONS.icon.filter((i) => i.type === "image/png");
@@ -557,11 +557,11 @@ describe("67 Google: the favicon, and every public page indexed", () => {
     }
     const robotsSources = async () =>
       (await nextConfig.headers!()).filter((rule) => rule.headers.some((h) => h.key.toLowerCase() === "x-robots-tag")).map((rule) => rule.source);
-    // Only the app previews (mobile/'s, and 257 each custom app's for Studio) stay out of search engines in production.
+    // Only the app previews (mobile/'s, and 257 each custom app's for Studio) and 281 the site editor's canvas (admin only) stay out of search engines in production.
     process.env.CONTEXT = "production";
-    expect(await robotsSources()).toEqual(["/custom-apps/:slug/preview/:path*", "/preview-app/:path*"]);
+    expect(await robotsSources()).toEqual(["/site-editor-canvas", "/custom-apps/:slug/preview/:path*", "/preview-app/:path*"]);
     process.env.CONTEXT = "deploy-preview";
-    expect(await robotsSources()).toEqual(["/custom-apps/:slug/preview/:path*", "/preview-app/:path*", "/:path*"]);
+    expect(await robotsSources()).toEqual(["/site-editor-canvas", "/custom-apps/:slug/preview/:path*", "/preview-app/:path*", "/:path*"]);
     // The root layout and the Arabic and Turkish one never say noindex.
     expect(readFileSync(path.join(APP, "layout.tsx"), "utf8")).not.toMatch(/robots/);
     expect(readFileSync(path.join(APP, "[lang]/layout.tsx"), "utf8")).not.toMatch(/robots/);

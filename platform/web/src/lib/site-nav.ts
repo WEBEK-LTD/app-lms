@@ -50,6 +50,9 @@ export interface SiteLink {
   widestOnly?: boolean;
   /** A small heading above this link in its list (Studio's "Apps made in Studio"). */
   heading?: string;
+  /** 281 In the site editor's canvas: the header document's section this entry is. */
+  seId?: string;
+  seType?: string;
 }
 
 export interface SiteGroup {
@@ -58,6 +61,9 @@ export interface SiteGroup {
   items: SiteLink[];
   /** A short word beside the list's name on the top bar ("New"). */
   badge?: string;
+  /** 281 In the site editor's canvas: the header document's section this list is. */
+  seId?: string;
+  seType?: string;
 }
 
 export type SiteNavEntry = ({ kind: "link" } & SiteLink) | ({ kind: "group" } & SiteGroup);
@@ -127,11 +133,11 @@ export const SITE_NAV: SiteNavEntry[] = [
 ];
 
 /** The menu entry to mark for a page: a link's own id, or the group the page is in. */
-export function activeEntry(current: SitePage | undefined): string | null {
+export function activeEntry(current: SitePage | undefined, nav: readonly SiteNavEntry[] = SITE_NAV): string | null {
   if (!current) return null;
   // A page with its own link on the bar marks that link, before the group it's also in.
-  if (SITE_NAV.some((entry) => entry.kind === "link" && entry.id === current)) return current;
-  return SITE_NAV.find((entry) => entry.kind === "group" && entry.items.some((item) => item.id === current))?.id ?? null;
+  if (nav.some((entry) => entry.kind === "link" && entry.id === current)) return current;
+  return nav.find((entry) => entry.kind === "group" && entry.items.some((item) => item.id === current))?.id ?? null;
 }
 
 /** 55 The menu in a language: its labels from the catalog (nav), its links to that language's pages. */

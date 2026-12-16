@@ -17,6 +17,11 @@ import { SiteNav } from "./site-nav";
 import { LiveActivity } from "./live-activity";
 import { blackFridayLink } from "@/site/occasions/load";
 import { newYearLink } from "@/site/occasions/new-year-load";
+import { publishedSitePage } from "@/lib/site-editor/published";
+import { headerButtonsFromDoc, navFromDoc, partHref, partText, partValue } from "@/lib/site-editor/parts";
+import { SOCIAL_NETWORKS } from "@/lib/site-editor/widgets";
+import { isSitePath } from "@/lib/site-editor/document";
+import type { SiteDocument, SiteSection } from "@/lib/site-editor/types";
 
 export type { SitePage };
 
@@ -36,16 +41,51 @@ function footerLegalLine(lang: Lang): string {
  * 32 Header of the public website: Product and Resources lists, the other pages, Sign in and Get started; `current` marks where the visitor is.
  * 55 In the page's language (`lang`), with the language switcher.
  */
-export function SiteHeader({ current, white = true, night = false, lang = DEFAULT_LANG, quietLogo = false }: { current?: SitePage; white?: boolean; night?: boolean; lang?: Lang; /** 249 #32 The logo not preloaded (the root's not-found). */ quietLogo?: boolean }) {
+export function SiteHeader({
+  current,
+  white = true,
+  night = false,
+  lang = DEFAULT_LANG,
+  quietLogo = false,
+  doc,
+}: {
+  current?: SitePage;
+  white?: boolean;
+  night?: boolean;
+  lang?: Lang;
+  /** 249 #32 The logo not preloaded (the root's not-found). */ quietLogo?: boolean;
+  /** 281 The site editor's canvas: this header document, marked for editing. */
+  doc?: SiteDocument;
+}) {
   const m = messagesFor(lang).nav;
   return (
     // 154 `night`: the header in the dark of a night hero below it (the pricing page), its words and buttons as in dark mode (globals.css `.site-head-night`).
     <header data-site-theme="" className={`relative z-30 border-b ${white ? "border-line bg-white" : "border-line-soft"} ${night ? "site-head-night" : ""}`}>
       <div className="mx-auto flex max-w-[1160px] items-center gap-4 px-4 py-3.5 sm:px-6 lg:gap-6">
         <LogoLink href={localePath(lang, "/")} adaptive alt={m.logoHome} quiet={quietLogo} />
-        <SiteNav current={current} lang={lang} nav={siteNavFor(lang, m)} labels={m} languages={languageLabels(lang)} />
+        {/* 281 The menu and buttons published in the site editor (Admin › Site editor › Header), else the ones in code; the logo is drawn first, as before. */}
+        <HeaderNav current={current} lang={lang} doc={doc} />
       </div>
     </header>
+  );
+}
+
+/** 281 The header's menu and buttons: from the header's document (the canvas's, else the published one), else as in code. */
+async function HeaderNav({ current, lang, doc }: { current?: SitePage; lang: Lang; doc?: SiteDocument }) {
+  const m = messagesFor(lang).nav;
+  const published = doc ?? (await publishedSitePage("header"));
+  if (!published) return <SiteNav current={current} lang={lang} nav={siteNavFor(lang, m)} labels={m} languages={languageLabels(lang)} />;
+  const editing = Boolean(doc);
+  const buttons = headerButtonsFromDoc(published, lang);
+  return (
+    <SiteNav
+      current={current}
+      lang={lang}
+      nav={navFromDoc(published, lang, editing)}
+      labels={buttons ? { ...m, signIn: buttons.signIn, getStarted: buttons.getStarted } : m}
+      languages={languageLabels(lang)}
+      account={buttons ? { signInHref: buttons.signInHref, getStartedHref: buttons.getStartedHref, ...(editing ? { seId: buttons.id } : {}) } : null}
+    />
   );
 }
 
@@ -73,7 +113,10 @@ function productLinks(lang: Lang, m: Messages): { id: string; href: string; labe
 }
 
 /** The dark footer. `full` (marketing pages) adds the WhatsApp button and a contact column, and the live activity card (outside the dark band, so it takes the page's light or dark colors). */
-export async function SiteFooter({ full = false, lang = DEFAULT_LANG }: { full?: boolean; lang?: Lang }) {
+export async function SiteFooter({ full = false, lang = DEFAULT_LANG, doc }: { full?: boolean; lang?: Lang; /** 281 The site editor's canvas: this footer document, marked for editing. */ doc?: SiteDocument }) {
+  // 281 The footer published in the site editor (Admin › Site editor › Footer), else the footer in code.
+  const published = doc ?? (await publishedSitePage("footer"));
+  if (published) return <FooterFromDoc doc={published} full={full} lang={lang} editing={Boolean(doc)} />;
   const [contact, blackFriday, newYear] = await Promise.all([getContact(), blackFridayLink(lang), newYearLink(lang)]);
   // 253 The offers on now or about to start: Black Friday's, New Year's.
   const offers = [blackFriday, newYear].filter((o): o is NonNullable<typeof o> => o !== null);
@@ -217,5 +260,149 @@ export async function MiniFooter({ lang = DEFAULT_LANG, languages = false }: { l
         <WhatsAppLink lines={contact.lines} className="text-muted">{f.support}</WhatsAppLink>
       </span>
     </footer>
+  );
+}
+
+/** 281 A footer link: an https address opens as it is; the account pages keep their signed-in words, as in code. */
+function FooterLink({ lang, link, label, signedIn }: { lang: Lang; link: string; label: string; signedIn: string }) {
+  const href = partHref(lang, link);
+  if (link === "/sign-in") return <AccountLink href={href} signedIn={signedIn} className={footerLink}>{label}</AccountLink>;
+  if (link === "/sign-up") return <AccountLink href={href} signedIn={null} className={footerLink}>{label}</AccountLink>;
+  if (!isSitePath(link)) return <a href={href} className={footerLink} rel="noopener">{label}</a>;
+  return <Link href={href} className={footerLink}>{label}</Link>;
+}
+
+/** 281 The footer from its site editor document: its columns in their order, with what is data-driven (the stores, the WhatsApp number, the offers, the company line) as in code. */
+async function FooterFromDoc({ doc, full, lang, editing }: { doc: SiteDocument; full: boolean; lang: Lang; editing: boolean }) {
+  const [contact, blackFriday, newYear] = await Promise.all([getContact(), blackFridayLink(lang), newYearLink(lang)]);
+  const offers = [blackFriday, newYear].filter((o): o is NonNullable<typeof o> => o !== null);
+  const m = messagesFor(lang);
+  const f = m.footer;
+  const b = m.businessApp;
+  const lp = (path: string) => localePath(lang, path);
+  const marks = (section: SiteSection) => (editing ? { "data-se-id": section.id, "data-se-type": section.type } : {});
+  const brand = doc.sections.find((s) => s.type === "footerBrand");
+  const text = (field: string, fallback: string) => (brand ? partText(brand.content, lang, field) : fallback);
+  const lines = doc.sections.filter((s) => s.type === "footerLine");
+  const column = (section: SiteSection) => {
+    const c = section.content;
+    const t = (field: string) => partText(c, lang, field);
+    switch (section.type) {
+      case "footerBrand":
+        return (
+          <div key={section.id} className="flex flex-[2_1_280px] flex-col gap-4" {...marks(section)}>
+            <div className="self-start">
+              <Logo height={36} reversed />
+            </div>
+            <p className="m-0 max-w-[340px] text-[15px] leading-relaxed">{t("about")}</p>
+            <StoreMarks stores={[...APP_STORES]} label={f.storesLabel} size={16} tone="dark" />
+            {full ? (
+              <WhatsAppLink
+                lines={contact.lines}
+                className="flex h-[46px] items-center gap-2 self-start rounded-[10px] bg-ivory px-[18px] text-[15px] font-bold text-midnight no-underline hover:bg-white hover:text-midnight"
+              >
+                <WhatsAppMark size={20} />
+                {t("whatsapp")}
+              </WhatsAppLink>
+            ) : null}
+            <div className="flex flex-col gap-2.5 pt-2" data-footer-business-app="">
+              <FooterHeading>{t("businessHeading")}</FooterHeading>
+              <span className="text-[14px]">{t("businessText")}</span>
+              <BusinessAppButtons labels={b} label={b.storesLabel} tone="night" size="sm" className="gap-2.5" />
+              <Link href={lp("/yallapp-courier")} className={`${footerLink} text-[14px] font-semibold`} data-footer-courier-app="">
+                {t("courier")}
+              </Link>
+            </div>
+          </div>
+        );
+      case "footerColumn":
+        return (
+          <nav key={section.id} aria-label={t("name") || t("heading")} className="flex flex-[1_1_140px] flex-col gap-3 text-[15px]" {...marks(section)}>
+            <FooterHeading>{t("heading")}</FooterHeading>
+            {partValue(c, "en", "offers") === "yes"
+              ? offers.map((offer) => (
+                  <Link key={offer.href} href={offer.href} className={`${footerLink} flex items-center gap-1.5 font-bold`} data-occasion-link="">
+                    <Icon name="local_offer" size={18} className="text-ember" />
+                    {offer.label}
+                  </Link>
+                ))
+              : null}
+            {section.items.map((item) => (
+              <FooterLink key={item.id} lang={lang} link={partValue(item.content, lang, "link")} label={partText(item.content, lang, "label")} signedIn={f.yourDashboard} />
+            ))}
+          </nav>
+        );
+      case "footerContact":
+        return full ? (
+          <div key={section.id} className="flex flex-[1_1_180px] flex-col gap-3 text-[15px]" {...marks(section)}>
+            <FooterHeading>{t("heading")}</FooterHeading>
+            {[contact.lines.egypt, contact.lines.international].map((line) => (
+              <a key={line.region} href={line.url} className={`${footerLink} flex items-start gap-2`} data-whatsapp={line.region}>
+                <WhatsAppMark size={18} className="mt-0.5" />
+                <span className="flex flex-col">
+                  <bdi dir="ltr">{line.display}</bdi>
+                  <span className="text-[13px] text-night-text/80">{line.region === "egypt" ? m.common.inEgypt : m.common.outsideEgypt}</span>
+                </span>
+              </a>
+            ))}
+            <a href={`mailto:${contact.email}`} className={`${footerLink} flex items-center gap-2`}>
+              <Icon name="mail" size={18} />
+              {contact.email}
+            </a>
+          </div>
+        ) : null;
+      case "footerSocial":
+        return (
+          <nav key={section.id} aria-label={t("heading")} className="flex flex-[1_1_140px] flex-col gap-3 text-[15px]" data-footer-social="" {...marks(section)}>
+            <FooterHeading>{t("heading")}</FooterHeading>
+            {section.items.map((item) => {
+              const network = partValue(item.content, "en", "network");
+              const name = SOCIAL_NETWORKS.find(([id]) => id === network)?.[1] ?? "";
+              const link = partValue(item.content, lang, "link");
+              if (!link) return null;
+              return (
+                <a key={item.id} href={partHref(lang, link)} className={`${footerLink} flex items-center gap-2`} rel="noopener me" target="_blank" data-social={network || undefined}>
+                  <Icon name="open_in_new" size={16} />
+                  {partText(item.content, lang, "label") || name}
+                </a>
+              );
+            })}
+          </nav>
+        );
+      default:
+        return null;
+    }
+  };
+  return (
+    <>
+    <footer className="on-dark bg-midnight text-night-text">
+      <div className={`mx-auto flex max-w-[1160px] flex-col px-4 sm:px-6 ${full ? "gap-12 pt-16 pb-8" : "gap-10 pt-14 pb-8"}`}>
+        <div className="flex flex-wrap gap-x-16 gap-y-10">{doc.sections.map(column)}</div>
+        {lines.length ? (
+          <div className="flex flex-col gap-2 text-[15px]">
+            {lines.map((line) => {
+              const link = partValue(line.content, lang, "link");
+              const words = partText(line.content, lang, "text");
+              return (
+                <p key={line.id} className="m-0" {...marks(line)}>
+                  {link ? <FooterLink lang={lang} link={link} label={words} signedIn={f.yourDashboard} /> : words}
+                </p>
+              );
+            })}
+          </div>
+        ) : null}
+        <LanguageList lang={lang} labels={languageLabels(lang)} tone="dark" className="text-[15px]" />
+        <div className="flex flex-wrap justify-between gap-3 border-t border-night-line pt-6 text-sm">
+          <span>{footerLegalLine(lang)}</span>
+          {full ? (
+            <span className="max-w-[640px]">{text("trademarks", f.trademarks)}</span>
+          ) : (
+            <WhatsAppLink lines={contact.lines} className="text-night-text no-underline hover:text-white hover:underline" text={text("whatsappLine", f.whatsappLine)} />
+          )}
+        </div>
+      </div>
+    </footer>
+    {full ? <LiveActivity lang={lang} /> : null}
+    </>
   );
 }

@@ -298,6 +298,7 @@ import type { SiteReview } from "../reviews/types";
 // The app-builder bot
 import type { BotPhrase, BotUnmatched, BotUnmatchedStatus } from "../bot/types";
 import type { SeoChange, SeoField, SeoOverride, SeoRankDay, SeoRedirect, SeoRun, SeoRunListItem, SeoSettingRow, SeoSpeed, SeoWeeklyReport } from "../seo-bot/types";
+import type { SiteDocument, SitePageRecord, SitePageVersion, SitePageWrite } from "../site-editor/types";
 import type { Lang } from "../../i18n/config";
 import type { MatchedStep } from "../bot/intents";
 // 104.8.2 Yallapp Courier
@@ -3011,6 +3012,29 @@ export interface DataStore {
   listSeoSettings(): Promise<SeoSettingRow[]>;
   /** Adds or replaces a section. */
   saveSeoSetting(row: SeoSettingRow): Promise<void>;
+  // 281 The site editor: a public page's document (its draft and what visitors see) and its published versions.
+  getSitePage(key: string): Promise<SitePageRecord | null>;
+  /** Every page with a published document (a few), for the public pages. */
+  listPublishedSitePages(): Promise<{ key: string; version: number; document: SiteDocument }[]>;
+  /**
+   * Saves the page's draft (null: none) if its `rev` is still `rev` (0 for a
+   * page with no record yet), `rev` then one more; else refused, with the
+   * page as it is now.
+   */
+  saveSitePageDraft(input: { key: string; document: SiteDocument | null; rev: number; by: string; now: Date }): Promise<SitePageWrite>;
+  /**
+   * Publishes `document` (null: back to the page in code) as the next
+   * version, kept in the page's versions, and clears the draft, if the
+   * page's `rev` is still `rev`; else refused, with the page as it is now.
+   */
+  publishSitePage(input: { key: string; document: SiteDocument | null; rev: number; by: string; note: string; now: Date }): Promise<SitePageWrite>;
+  /** The latest first. */
+  listSitePageVersions(key: string, limit: number): Promise<SitePageVersion[]>;
+  getSitePageVersion(key: string, version: number): Promise<SitePageVersion | null>;
+  /** 281 Every page's record (the header, the footer, the pages made in the editor), by key. */
+  listSitePages(): Promise<SitePageRecord[]>;
+  /** 281 Removes a page's record (its draft and what visitors see) if its `rev` is still `rev`; its published versions are kept. */
+  deleteSitePage(key: string, rev: number): Promise<boolean>;
   // 272 The website's WooCommerce orders (lib/site-orders): one per app and WooCommerce order.
   /**
    * Adds the order, or updates the one with its WooCommerce ID, unless what is

@@ -65,6 +65,8 @@ export const ADMIN_PERMISSIONS = [
   "custom_apps.manage",
   /** 269 Admin › SEO: run the SEO bot, pause it, undo its changes, its competitors and settings, and connect Search Console. */
   "seo.manage",
+  /** 281 The site editor: change the public website's pages, save drafts, publish them and restore an earlier version. */
+  "site.edit",
 ] as const;
 export type AdminPermission = (typeof ADMIN_PERMISSIONS)[number];
 
@@ -82,7 +84,7 @@ export const ROLE_LABELS: Record<AdminRole, string> = { owner: "Owner", admin: "
 export const ROLE_DESCRIPTIONS: Record<AdminRole, string> = {
   owner: "Everything, and manages the team.",
   admin: "Everything except the team, including moving and copying clients' apps and Studio Market's payouts to designers.",
-  support: "Sees everything; activates and extends licenses, changes clients' apps, publishes them for clients, works on add-on services, sends their emails, teaches the app-builder bot and reviews Studio Market templates. No prices, plans, payments, settings, releases, demo apps, custom apps, email campaigns or the SEO bot.",
+  support: "Sees everything; activates and extends licenses, changes clients' apps, publishes them for clients, works on add-on services, sends their emails, teaches the app-builder bot and reviews Studio Market templates. No prices, plans, payments, settings, releases, demo apps, custom apps, email campaigns, the SEO bot or the site editor.",
   viewer: "Sees everything, changes nothing.",
 };
 

@@ -47,32 +47,55 @@ export async function docsNavGroups(lang: Lang = DEFAULT_LANG): Promise<(DocsNav
 }
 
 /** The documentation's pages: the site header, the menu with its search, and the page. `current` is the English path. */
-export async function DocsShell({ current, children, lang = DEFAULT_LANG }: { current: string; children: ReactNode; lang?: Lang }) {
+export async function DocsShell({ current, children, lang = DEFAULT_LANG, canvas = false }: { current: string; children: ReactNode; lang?: Lang; canvas?: boolean }) {
   const groups = await docsNavGroups(lang);
   const m = messagesFor(lang).docs;
+  const menu = (
+    <div className="lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:w-[260px] lg:flex-none lg:overflow-y-auto lg:pb-6">
+      <DocsNav
+        groups={groups.map(({ title, links }) => ({ title, links }))}
+        current={localePath(lang, current)}
+        labels={{ menu: m.menu, browse: m.browse, search: m.search, noMatch: m.noMatch, searchAll: m.searchAll, searchHref: localePath(lang, "/docs/search") }}
+      />
+    </div>
+  );
+  // 281 part 5: in the site editor's canvas, its header and footer are the parts every page shares, and the page's column is the canvas's own (DOCS_COLUMN, DOC_ARTICLE).
+  if (canvas) {
+    return (
+      <div className="bg-ivory">
+        <div data-se-part="header">
+          <SiteHeader current={current === "/developers" ? "developers" : "docs"} lang={lang} />
+        </div>
+        <div className={DOCS_MAIN}>
+          {menu}
+          {children}
+        </div>
+        <div data-se-part="footer">
+          <SiteFooter full lang={lang} />
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="bg-ivory">
       <SiteHeader current={current === "/developers" ? "developers" : "docs"} lang={lang} />
-      <main className="mx-auto flex max-w-[1160px] flex-col gap-8 px-4 pt-8 pb-20 sm:px-6 lg:flex-row lg:items-start lg:gap-10 lg:pt-12">
-        <div className="lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:w-[260px] lg:flex-none lg:overflow-y-auto lg:pb-6">
-          <DocsNav
-            groups={groups.map(({ title, links }) => ({ title, links }))}
-            current={localePath(lang, current)}
-            labels={{ menu: m.menu, browse: m.browse, search: m.search, noMatch: m.noMatch, searchAll: m.searchAll, searchHref: localePath(lang, "/docs/search") }}
-          />
-        </div>
-        <div className="flex min-w-0 flex-1 flex-col gap-6">{children}</div>
+      <main className={DOCS_MAIN}>
+        {menu}
+        <div className={DOCS_COLUMN}>{children}</div>
       </main>
       <SiteFooter full lang={lang} />
     </div>
   );
 }
 
+const DOCS_MAIN = "mx-auto flex max-w-[1160px] flex-col gap-8 px-4 pt-8 pb-20 sm:px-6 lg:flex-row lg:items-start lg:gap-10 lg:pt-12";
+/** The column beside the menu. */
+export const DOCS_COLUMN = "flex min-w-0 flex-1 flex-col gap-6";
+/** The article card's look. */
+export const DOC_ARTICLE =
+  "flex min-w-0 flex-col gap-4 rounded-[20px] [overflow-wrap:anywhere] border border-line bg-white px-5 py-8 text-base leading-[1.7] text-ink-2 sm:p-10 [&_code]:rounded [&_code]:bg-sand [&_code]:px-1 [&_code]:py-px [&_code]:text-[0.92em] [&_h2]:m-0 [&_h2]:text-[22px] [&_h2]:leading-snug [&_h2]:font-bold [&_h2]:text-midnight [&_h3]:mt-2 [&_h3]:mb-0 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-midnight [&_li]:my-1 [&_ol]:m-0 [&_ol:not(.list-none)]:ps-5 [&_p]:m-0 [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-[13px] [&_ul]:m-0 [&_ul:not(.list-none)]:ps-5 [&_ul:not(.list-none)]:list-disc [&_ol:not(.list-none)]:list-decimal";
+
 /** The article card, with the styles Markdown content needs. */
 export function DocArticle({ children }: { children: ReactNode }) {
-  return (
-    <article className="flex min-w-0 flex-col gap-4 rounded-[20px] [overflow-wrap:anywhere] border border-line bg-white px-5 py-8 text-base leading-[1.7] text-ink-2 sm:p-10 [&_code]:rounded [&_code]:bg-sand [&_code]:px-1 [&_code]:py-px [&_code]:text-[0.92em] [&_h2]:m-0 [&_h2]:text-[22px] [&_h2]:leading-snug [&_h2]:font-bold [&_h2]:text-midnight [&_h3]:mt-2 [&_h3]:mb-0 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-midnight [&_li]:my-1 [&_ol]:m-0 [&_ol:not(.list-none)]:ps-5 [&_p]:m-0 [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-[13px] [&_ul]:m-0 [&_ul:not(.list-none)]:ps-5 [&_ul:not(.list-none)]:list-disc [&_ol:not(.list-none)]:list-decimal">
-      {children}
-    </article>
-  );
+  return <article className={DOC_ARTICLE}>{children}</article>;
 }

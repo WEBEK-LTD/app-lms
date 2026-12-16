@@ -1,4 +1,5 @@
 import { DEFAULT_LANG, isPrefixedLang, LANGS, type Lang } from "./config";
+import { isEditorPagePath } from "@/lib/site-editor/addresses";
 
 /**
  * 55 Addresses of the public website in each language. English pages keep
@@ -62,6 +63,8 @@ function splitSuffix(href: string): [string, string] {
 export function isLocalizedPath(path: string): boolean {
   const [pathname] = splitSuffix(path);
   if (EXACT_PAGES.has(pathname)) return true;
+  // 281 A page made from scratch in the site editor (/summer-offer) is in every language.
+  if (isEditorPagePath(pathname)) return true;
   return SECTIONS.some((section) => pathname.startsWith(section) && pathname.length > section.length && !pathname.slice(section.length).includes("/"));
 }
 
