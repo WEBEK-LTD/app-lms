@@ -102,7 +102,8 @@ export function WidgetsPane({ api }: { api: PanelApi }) {
     <div className="yse-pane">
       <input className="yse-search" type="search" placeholder="Search widgets" aria-label="Search widgets" value={query} onChange={(e) => setQuery(e.target.value)} autoComplete="off" />
       {group("Basic", all.filter((w) => w.group === "basic"))}
-      {group(`${api.pageLabel} page sections`, all.filter((w) => w.group === "site"))}
+      {group(`${api.pageLabel} page sections`, all.filter((w) => w.group === "site" && w.pages?.[0] === api.page))}
+      {group("From the home page", all.filter((w) => w.group === "site" && w.pages?.[0] !== api.page))}
       {all.length === 0 ? <p className="yse-hint">No widget has that name.</p> : null}
       <p className="yse-hint">Drag a widget onto the page, or click it to add it under the section you selected last. The page&apos;s own sections can be on it once; delete one to add it somewhere else.</p>
     </div>
@@ -334,7 +335,7 @@ export function SectionPane({ api, section, tab, setTab }: { api: PanelApi; sect
                 <span>{info.data}</span>
               </div>
             ) : null}
-            {site && info.fields.length ? <p className="yse-hint yse-hint-top">An empty field shows the site&apos;s own text{section.type === "homeHero" || section.type === "homeContact" ? " from Admin › Website content" : ""}, in {LANG_INFO[lang].name}.</p> : null}
+            {site && info.fields.length ? <p className="yse-hint yse-hint-top">An empty field shows the site&apos;s own text{info.fromContent || section.type === "homeHero" || section.type === "homeContact" ? " from Admin › Website content" : ""}, in {LANG_INFO[lang].name}.</p> : null}
             {untranslated(section, lang) ? (
               <div className="yse-tr">
                 <Icon name="translate" size={17} />

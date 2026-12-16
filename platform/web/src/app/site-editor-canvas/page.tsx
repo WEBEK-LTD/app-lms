@@ -4,6 +4,7 @@ import { isLang } from "@/lib/reviews/reviews";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { builtInDocument, checkSiteDocument } from "@/lib/site-editor/document";
+import { isMarketingPage, PAGE_FRAMES } from "@/lib/site-editor/marketing";
 import { editablePage } from "@/lib/site-editor/pages";
 import { SiteSections } from "@/site/editor/render";
 import { StoryEffects } from "@/site/story/effects";
@@ -30,14 +31,19 @@ export default async function SiteEditorCanvasPage({ searchParams }: PageProps<"
   const record = await (await getStore()).getSitePage(page);
   const saved = checkSiteDocument(record?.draft ?? record?.published ?? null, page);
   const doc = saved.ok ? saved.doc : builtInDocument(page);
+  // 281 A marketing page's frame, as visitors get it (src/site/marketing-frame.tsx): its header and the class around its sections.
+  const frame = isMarketingPage(page) ? PAGE_FRAMES[page] : null;
+  const shell = (
+    <CanvasShell page={page} lang={lang}>
+      <SiteSections doc={doc} lang={lang} page={page} editing />
+    </CanvasShell>
+  );
   return (
     <div className="bg-white" data-home="" data-se-canvas="">
       <div data-se-part="header">
-        <SiteHeader current="home" lang={lang} />
+        <SiteHeader current={frame?.current ?? "home"} lang={lang} night={Boolean(frame?.night)} />
       </div>
-      <CanvasShell page={page} lang={lang}>
-        <SiteSections doc={doc} lang={lang} page={page} editing />
-      </CanvasShell>
+      {frame?.className ? <div className={frame.className}>{shell}</div> : shell}
       <div data-se-part="footer">
         <SiteFooter full lang={lang} />
       </div>
