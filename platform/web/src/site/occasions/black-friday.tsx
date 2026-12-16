@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import { cache, type CSSProperties, type ReactNode } from "react";
 import { AccountLink } from "@/components/account-link";
 import { PhoneFrame } from "@/components/device-frame";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
-import { JsonLdScript } from "@/components/json-ld";
-import { ContactBand } from "@/components/marketing";
 import { currencyNote, periodUnitFor, planLimitLinesFor, planPriceFor, planStoresLineFor, storageText } from "@/components/plan-cards";
-import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import { blackFridayCopyFor } from "@/content/occasions";
 import { formatMoney } from "@/lib/billing/prices";
@@ -21,18 +18,20 @@ import { effectivePlans } from "@/lib/entitlements";
 import { ALL_SOLUTIONS, screenSrc, STUDIO_SOLUTIONS, type AppScreen } from "@/lib/marketing";
 import { allSolutionsFor, planFor, screenAltFor } from "@/lib/marketing-lang";
 import { hasFeature, plansForSale, type PlanInfo, type PriceView } from "@/lib/plans";
-import { breadcrumbLd, faqLd, siteUrl, type JsonLd } from "@/lib/seo";
+import type { JsonLd } from "@/lib/seo";
 import { yallappBilling } from "@/lib/settings/platform";
 import { LANGS } from "@/i18n/config";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
-import { BlackFridayMotion, Confetti, CouponTicket, Countdown, GoldDust, Shelf, Tabs } from "./client";
+import { Confetti, CouponTicket, Countdown, GoldDust, Shelf, Tabs } from "./client";
 import { blackFridayOccasion } from "./load";
 import { occasionPlanPrice, occasionValues, occasionView, percentText, savedText, type OccasionPlanPrice, type OccasionView } from "./offer";
 import { FAQ_COUNT, HERO_SCREENS, INCLUDED_GROUPS, kindPagePath, RECEIPT_SCREEN, shelfShots, shopWindowKinds, STEP_ICONS, TERM_ICONS, type ShelfScreen, type ShelfShot } from "./shape";
 import { BLACK_FRIDAY_PATH, type OccasionText, type SceneText } from "./types";
 import "./black-friday.css";
 import { seoPageMetadata } from "@/lib/seo-bot/overrides";
+import { OccasionFrame } from "@/site/occasion-sections";
+import { TemplateBody } from "@/site/page-templates";
 
 /**
  * 124 Black Friday's page, /black-friday in every language, told as one
@@ -303,7 +302,7 @@ function Tapes({ percent }: { percent: string }) {
   );
 }
 
-function Hero({ lang, t, view, fill, serverNow }: { lang: Lang; t: OccasionText; view: OccasionView; fill: Fill; serverNow: Date }) {
+export function Hero({ lang, t, view, fill, serverNow }: { lang: Lang; t: OccasionText; view: OccasionView; fill: Fill; serverNow: Date }) {
   const alt = screenAltFor(lang);
   const percent = percentText(lang, view.occasion.percent);
   const offWhat = view.occasion.plans === "regular" ? t.hero.offRegular : view.occasion.plans === "studio" ? t.hero.offStudio : t.hero.offAll;
@@ -575,7 +574,7 @@ function PlanList({ lang, t, plans, prices, on, family, percent }: { lang: Lang;
   );
 }
 
-function Plans({ lang, t, view, fill, regular, studio, prices, priceView, contact }: { lang: Lang; t: OccasionText; view: OccasionView; fill: Fill; regular: PlanInfo[]; studio: PlanInfo[]; prices: Map<string, OccasionPlanPrice | null>; priceView: PriceView; contact: Contact }) {
+export function Plans({ lang, t, view, fill, regular, studio, prices, priceView, contact }: { lang: Lang; t: OccasionText; view: OccasionView; fill: Fill; regular: PlanInfo[]; studio: PlanInfo[]; prices: Map<string, OccasionPlanPrice | null>; priceView: PriceView; contact: Contact }) {
   const plansOn = view.occasion.plans;
   // Studio first (the owner's rule for every page with prices): its tab, and its plan in the price drop.
   const families = (view.on ? (plansOn === "all" ? ["studio", "regular"] : [plansOn]) : ["studio", "regular"]) as ("regular" | "studio")[];
@@ -614,7 +613,7 @@ function capitalize(lang: Lang, text: string): string {
   return lang === "ar" ? text : text.charAt(0).toLocaleUpperCase(lang) + text.slice(1);
 }
 
-function Kinds({ lang, t, view }: { lang: Lang; t: OccasionText; view: OccasionView }) {
+export function Kinds({ lang, t, view }: { lang: Lang; t: OccasionText; view: OccasionView }) {
   const studioIds = new Set(STUDIO_SOLUTIONS.map((s) => s.id));
   const lp = (path: string) => localePath(lang, path);
   const solutions = shopWindowKinds(allSolutionsFor(lang), studioIds);
@@ -692,7 +691,7 @@ function Kinds({ lang, t, view }: { lang: Lang; t: OccasionText; view: OccasionV
   );
 }
 
-function Steps({ lang, t, view, fill }: { lang: Lang; t: OccasionText; view: OccasionView; fill: Fill }) {
+export function Steps({ lang, t, view, fill }: { lang: Lang; t: OccasionText; view: OccasionView; fill: Fill }) {
   const alt = screenAltFor(lang);
   return (
     <section className="bf-scene bf-steps" aria-labelledby="bf-steps" id="steps">
@@ -749,7 +748,7 @@ function Steps({ lang, t, view, fill }: { lang: Lang; t: OccasionText; view: Occ
   );
 }
 
-function Included({ lang, t }: { lang: Lang; t: OccasionText }) {
+export function Included({ lang, t }: { lang: Lang; t: OccasionText }) {
   return (
     <section className="bf-scene bf-included" aria-labelledby="bf-included" id="included">
       <div className="bf-wrap">
@@ -807,7 +806,7 @@ function Included({ lang, t }: { lang: Lang; t: OccasionText }) {
   );
 }
 
-function Terms({ lang, t, view, fill }: { lang: Lang; t: OccasionText; view: OccasionView; fill: Fill }) {
+export function Terms({ lang, t, view, fill }: { lang: Lang; t: OccasionText; view: OccasionView; fill: Fill }) {
   return (
     <section className="bf-scene bf-terms" aria-labelledby="bf-terms" id="terms">
       <div className="bf-wrap bf-wrap-narrow">
@@ -861,7 +860,7 @@ function Terms({ lang, t, view, fill }: { lang: Lang; t: OccasionText; view: Occ
   );
 }
 
-function Faq({ t, items }: { t: OccasionText; items: { q: string; a: string }[] }) {
+export function Faq({ t, items }: { t: OccasionText; items: { q: string; a: string }[] }) {
   return (
     <section className="bf-scene bf-faq" aria-labelledby="bf-faq" id="faq">
       <div className="bf-wrap">
@@ -888,7 +887,7 @@ function Faq({ t, items }: { t: OccasionText; items: { q: string; a: string }[] 
   );
 }
 
-function Final({ lang, t, view, fill }: { lang: Lang; t: OccasionText; view: OccasionView; fill: Fill }) {
+export function Final({ lang, t, view, fill }: { lang: Lang; t: OccasionText; view: OccasionView; fill: Fill }) {
   return (
     <section className="bf-scene bf-final" aria-labelledby="bf-final">
       {view.on ? <Confetti /> : null}
@@ -929,41 +928,19 @@ async function pageData(lang: Lang, now: Date) {
   return { occasion, regular, studio, priceView, prices, contact };
 }
 
+/** 281 part 5: what the page shows, read once per render (its sections and frame, src/site/occasion-sections.tsx). */
+export const blackFridayData = cache(async (lang: Lang, at: number) => {
+  const now = new Date(at);
+  const data = await pageData(lang, now);
+  const view = occasionView(data.occasion, now);
+  return { ...data, now, view, t: blackFridayCopyFor(lang), fill: filler(lang, data.occasion), faq: blackFridayFaq(lang, data.occasion, view.on) };
+});
+
 export async function BlackFridayPage({ lang, now = new Date() }: { lang: Lang; now?: Date }) {
-  const { occasion, regular, studio, priceView, prices, contact } = await pageData(lang, now);
-  const view = occasionView(occasion, now);
-  const t = blackFridayCopyFor(lang);
-  const fill = filler(lang, occasion);
-  const faq = blackFridayFaq(lang, occasion, view.on);
-  const base = siteUrl();
-  const inLang = lang === "en" ? undefined : lang;
-  const offerLd = blackFridayOfferLd(base, lang, view, [...prices.values()].filter((p): p is OccasionPlanPrice => p !== null));
+  // 281 part 5: the occasions' template (src/site/occasion-sections.tsx), as published in the site editor or as in code.
   return (
-    <div className="bf" data-occasion="black_friday" data-bf="">
-      <JsonLdScript
-        data={[
-          breadcrumbLd(base, [{ name: t.navName, path: BLACK_FRIDAY_PATH }], inLang),
-          faqLd(
-            faq.map((f) => ({ question: f.q, answer: f.a })),
-            inLang,
-          ),
-          ...offerLd,
-        ]}
-      />
-      <BlackFridayMotion />
-      <SiteHeader current="black-friday" lang={lang} white={false} />
-      <main className="bf-main">
-        <Hero lang={lang} t={t} view={view} fill={fill} serverNow={now} />
-        <Plans lang={lang} t={t} view={view} fill={fill} regular={regular} studio={studio} prices={prices} priceView={priceView} contact={contact} />
-        <Kinds lang={lang} t={t} view={view} />
-        <Steps lang={lang} t={t} view={view} fill={fill} />
-        <Included lang={lang} t={t} />
-        <Terms lang={lang} t={t} view={view} fill={fill} />
-        <Faq t={t} items={faq} />
-        <Final lang={lang} t={t} view={view} fill={fill} />
-        <ContactBand lang={lang} />
-      </main>
-      <SiteFooter full lang={lang} />
-    </div>
+    <OccasionFrame lang={lang} item="black-friday" now={now}>
+      <TemplateBody page="occasion" lang={lang} item="black-friday" now={now} />
+    </OccasionFrame>
   );
 }

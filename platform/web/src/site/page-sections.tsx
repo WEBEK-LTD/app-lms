@@ -5,8 +5,10 @@ import { FEATURES_SECTION_COMPONENTS, featuresWords, howWords, integrationsWords
 import { HOME_SECTION_COMPONENTS, homeWords } from "./home-sections";
 import type { PageSection, PageSectionProps } from "./marketing-frame";
 import { PRICING_SECTION_COMPONENTS, pricingWords } from "./pricing-sections";
+import { templateSectionComponent, templateWords } from "./template-sections";
+import { isTemplateEditorPage } from "@/lib/site-editor/templates";
 import { isProductPage, PAGES_REUSABLE, type ProductPage } from "@/lib/site-editor/products";
-import { PRODUCT_SECTION_COMPONENTS, PRODUCT_WORDS } from "./product-sections";
+import { PRODUCT_WORDS, productSectionComponent } from "./product-sections";
 
 /**
  * 281 The site's own sections of every page in the site editor, by widget
@@ -20,13 +22,12 @@ export const PAGE_SECTION_COMPONENTS: Record<string, PageSection> = {
   ...PRICING_SECTION_COMPONENTS,
   ...FEATURES_SECTION_COMPONENTS,
   ...CONTACT_SECTION_COMPONENTS,
-  // 281 Part 4: the product pages.
-  ...PRODUCT_SECTION_COMPONENTS,
 };
 
 /** A section's component: the home page's or a marketing page's. */
 export function siteSectionComponent(type: string): PageSection | undefined {
-  return HOME_SECTION_COMPONENTS[type] ?? PAGE_SECTION_COMPONENTS[type];
+  // 281 Part 4: the product pages', and part 5: the page templates', each loaded only where a page draws one (281.46).
+  return HOME_SECTION_COMPONENTS[type] ?? PAGE_SECTION_COMPONENTS[type] ?? productSectionComponent(type) ?? templateSectionComponent(type);
 }
 
 const PAGE_WORDS: Record<MarketingPage, (lang: Lang) => Promise<Record<string, Record<string, string>>>> = {
@@ -44,6 +45,7 @@ const PAGE_WORDS: Record<MarketingPage, (lang: Lang) => Promise<Record<string, R
  * too, their closing band among them) and the page's own.
  */
 export async function sectionWords(page: string, lang: Lang): Promise<Record<string, Record<string, string>>> {
+  if (isTemplateEditorPage(page)) return { ...(await homeWords(lang)), ...(await templateWords(page, lang)) };
   if (isProductPage(page)) return productPageWords(page, lang);
   if (!isMarketingPage(page)) return page === "home" ? homeWords(lang) : {};
   const [home, own] = await Promise.all([homeWords(lang), PAGE_WORDS[page](lang)]);
@@ -51,11 +53,11 @@ export async function sectionWords(page: string, lang: Lang): Promise<Record<str
 }
 
 /** A site section as the page in code shows it: its built-in texts. */
-export function builtInSection(type: string, lang: Lang, words: Record<string, Record<string, string>>, params?: PageSectionProps["params"]) {
+export function builtInSection(type: string, lang: Lang, words: Record<string, Record<string, string>>, params?: PageSectionProps["params"], page?: Pick<PageSectionProps, "item" | "now">) {
   const Section = siteSectionComponent(type);
   if (!Section) return null;
   const text = (field: string) => words[type]?.[field] ?? "";
-  return <Section key={type} lang={lang} w={text} v={text} params={params} />;
+  return <Section key={type} lang={lang} w={text} v={text} params={params} item={page?.item} now={page?.now} />;
 }
 
 /** A marketing page as it is in code: its sections in their order, each with its built-in texts. */

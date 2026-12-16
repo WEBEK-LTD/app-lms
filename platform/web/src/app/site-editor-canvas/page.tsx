@@ -6,10 +6,13 @@ import { getStore } from "@/lib/data";
 import { builtInDocument, checkSiteDocument } from "@/lib/site-editor/document";
 import { isMarketingPage, PAGE_FRAMES } from "@/lib/site-editor/marketing";
 import { editablePage } from "@/lib/site-editor/pages";
+import { isPageTemplate, isTemplateEditorPage, TEMPLATE_ITEM_NOUN } from "@/lib/site-editor/templates";
 import { isProductPage, PRODUCT_FRAMES } from "@/lib/site-editor/products";
 import { SiteSections } from "@/site/editor/render";
 import { ProductCanvasFrame } from "@/site/product-frame";
 import { StoryEffects } from "@/site/story/effects";
+import { templateCanvasMain, TemplateCanvasFrame } from "@/site/template-canvas";
+import { templateItems } from "@/site/template-items";
 import { CanvasShell } from "./shell";
 import "./canvas.css";
 
@@ -33,6 +36,26 @@ export default async function SiteEditorCanvasPage({ searchParams }: PageProps<"
   const record = await (await getStore()).getSitePage(page);
   const saved = checkSiteDocument(record?.draft ?? record?.published ?? null, page);
   const doc = saved.ok ? saved.doc : builtInDocument(page);
+  // 281 part 5: a page template in its own frame, showing the item the editor picked (else the first), or an index page of one.
+  if (isTemplateEditorPage(page)) {
+    const items = await templateItems(page);
+    const item = (items.find((i) => i.id === params.item) ?? items[0])?.id;
+    const now = new Date();
+    return (
+      <div data-se-canvas="">
+        {isPageTemplate(page) && !item ? (
+          <p className="m-0 bg-peach px-4 py-3 text-center text-[15px] font-semibold text-midnight" data-se-no-item="">
+            There is no {TEMPLATE_ITEM_NOUN[page]} to show this template with yet. Its sections show once there is one.
+          </p>
+        ) : null}
+        <TemplateCanvasFrame page={page} lang={lang} item={item} now={now}>
+          <CanvasShell page={page} lang={lang} item={item} className={templateCanvasMain(page, item)}>
+            <SiteSections doc={doc} lang={lang} page={page} item={item} now={now} editing />
+          </CanvasShell>
+        </TemplateCanvasFrame>
+      </div>
+    );
+  }
   // 281 A marketing page's frame, as visitors get it (src/site/marketing-frame.tsx): its header and the class around its sections.
   // 281 Part 4: a product page's too (src/site/product-frame.tsx), and what its sections sit in.
   const frame = isMarketingPage(page) ? PAGE_FRAMES[page] : isProductPage(page) ? PRODUCT_FRAMES[page] : null;

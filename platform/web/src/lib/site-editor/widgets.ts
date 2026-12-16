@@ -1,6 +1,7 @@
 import type { IconName } from "@/components/icon-names";
 import type { LangText, SectionItem } from "./types";
 import { MARKETING_WIDGETS, withReuse } from "./marketing";
+import { TEMPLATE_WIDGETS, withTemplateReuse } from "./templates";
 import { PRODUCT_WIDGETS, withProductReuse } from "./products";
 
 /**
@@ -411,8 +412,15 @@ const SITE: WidgetInfo[] = [
   },
 ];
 
-// 281 Part 4: the product pages' sections, and the sections they can use from the home page and part 3's pages.
-export const WIDGETS: readonly WidgetInfo[] = [...BASIC, ...SITE.map(withReuse).map(withProductReuse), ...MARKETING_WIDGETS.map(withProductReuse), ...PRODUCT_WIDGETS];
+// 281 Part 4: the product pages' sections, and the sections they can use from the home page and part 3's pages;
+// part 5: the page templates' and index pages' sections, and the home page's sections they can use.
+export const WIDGETS: readonly WidgetInfo[] = [
+  ...BASIC,
+  ...SITE.map(withReuse).map(withProductReuse).map(withTemplateReuse),
+  ...MARKETING_WIDGETS.map(withProductReuse),
+  ...PRODUCT_WIDGETS,
+  ...TEMPLATE_WIDGETS,
+];
 
 const BY_TYPE = new Map(WIDGETS.map((w) => [w.type, w]));
 

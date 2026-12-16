@@ -6,7 +6,9 @@ import { getStore } from "@/lib/data";
 import { builtInDocument, checkSiteDocument } from "@/lib/site-editor/document";
 import { editablePage, SITE_EDITOR_PAGES } from "@/lib/site-editor/pages";
 import { sectionWords } from "@/site/page-sections";
-import { SiteEditor, type EditorDefaults } from "./editor";
+import { isPageTemplate, TEMPLATE_ITEM_NOUN } from "@/lib/site-editor/templates";
+import { templateItems } from "@/site/template-items";
+import { SiteEditor, type EditorDefaults, type TemplateItems } from "./editor";
 import "./editor.css";
 
 export const metadata: Metadata = { title: "Site editor" };
@@ -36,12 +38,16 @@ export default async function SiteEditorPage({ searchParams }: PageProps<"/admin
       defaults[type] ??= {};
       defaults[type][lang as Lang] = fields;
     }
+  // 281 part 5: a page template's items, for the canvas's picker (`?item=` picks the one it starts with).
+  const items: TemplateItems | undefined = isPageTemplate(page.key)
+    ? { noun: TEMPLATE_ITEM_NOUN[page.key], list: await templateItems(page.key), first: typeof params.item === "string" ? params.item : undefined }
+    : undefined;
   return (
     // 281 A page of its own each: switching pages in the picker starts the editor afresh on the new page's document.
     <SiteEditor
       key={page.key}
       page={page.key}
-      pages={SITE_EDITOR_PAGES.map((p) => ({ key: p.key, label: p.label, path: p.path, editable: p.editable }))}
+      pages={SITE_EDITOR_PAGES.map((p) => ({ key: p.key, label: p.label, path: p.path, editable: p.editable, template: p.template }))}
       doc={doc}
       rev={record?.rev ?? 0}
       saved={{
@@ -54,6 +60,7 @@ export default async function SiteEditorPage({ searchParams }: PageProps<"/admin
       }}
       defaults={defaults}
       edit={edit}
+      items={items}
     />
   );
 }
