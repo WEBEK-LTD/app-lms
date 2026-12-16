@@ -173,8 +173,8 @@ export const SECTION_WIDGETS: Record<string, (props: BasicWidgetProps) => ReactN
   sectionContact: Contact,
 };
 
-/** The texts the sections show where the page has none of its own: the contact band's, from Admin › Website content. */
-export async function sectionWords(lang: Lang): Promise<Record<string, Record<string, string>>> {
+/** The texts the sections show where the page has none of its own: the contact band's, from Admin › Website content. (A page's own sections' words are src/site/page-sections.tsx `sectionWords`.) */
+export async function sharedSectionWords(lang: Lang): Promise<Record<string, Record<string, string>>> {
   const band = await getSiteContent("contact-band", lang);
   return { sectionContact: { title: band.title ?? "", text: band.text ?? "" } };
 }

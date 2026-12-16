@@ -70,7 +70,11 @@ function typed(field: HTMLElement): string {
   return field.hasAttribute("data-se-multi") ? text.replace(/\n$/, "") : text.replace(/\s*\n\s*/g, " ");
 }
 
-export function CanvasShell({ page, lang, children, part = false }: { page: string; lang: Lang; children: ReactNode; /** 281 The header or the footer: its entries anywhere in it, reordered in Layers (no drop lines). */ part?: boolean }) {
+/**
+ * 281 part 5: `item` is the page template's item the canvas shows, `className` the look of `<main>` where the page has its sections in a box of its own.
+ * Part 2: `part` is the header or the footer: its entries anywhere in it, reordered in Layers (no drop lines).
+ */
+export function CanvasShell({ page, lang, item, className, children, part = false }: { page: string; lang: Lang; item?: string; className?: string; children: ReactNode; part?: boolean }) {
   const main = useRef<HTMLElement>(null);
   const [node, setNode] = useState<ReactNode | null>(null);
   const pending = useRef<ReactNode | null>(null);
@@ -184,7 +188,7 @@ export function CanvasShell({ page, lang, children, part = false }: { page: stri
       }
       const seq = message.seq;
       latest.current = seq;
-      renderSiteCanvasAction({ page, doc: message.doc, lang })
+      renderSiteCanvasAction({ page, doc: message.doc, lang, item })
         .then((result) => {
           if (seq !== latest.current) return;
           if (!result.ok) {
@@ -200,7 +204,7 @@ export function CanvasShell({ page, lang, children, part = false }: { page: stri
     window.addEventListener("message", onMessage);
     send({ type: "ready" });
     return () => window.removeEventListener("message", onMessage);
-  }, [lang, mark, page, sections]);
+  }, [item, lang, mark, page, sections]);
 
   // Scrolling, resizing and the page's own changes move the outlines.
   useEffect(() => {
@@ -367,7 +371,9 @@ export function CanvasShell({ page, lang, children, part = false }: { page: stri
   const selected = boxes.selected;
   return (
     <>
-      <main ref={main}>{node ?? children}</main>
+      <main ref={main} className={className}>
+        {node ?? children}
+      </main>
       {boxes.empty ? (
         <p className="se-ov-empty" data-se-empty="">
           {part ? "Add its parts from the panel's widgets" : "Drag a widget here to start the page"}

@@ -42,6 +42,15 @@ interface PageChoice {
   /** 281 The site's own pages, the header and footer (shared by every page), and pages made from scratch. */
   kind: "page" | "part" | "custom";
   live?: boolean;
+  /** 281 part 5: a page template's pages, in words ("solution pages"). */
+  template?: string;
+}
+
+/** 281 part 5: the items a page template can show in the canvas, and what they're called. */
+export interface TemplateItems {
+  noun: string;
+  list: { id: string; label: string }[];
+  first?: string;
 }
 
 /** 281 The page picker's "+ New page" choice. */
@@ -89,9 +98,31 @@ function firstStatus(saved: Saved, kind: PageChoice["kind"] = "page"): Status {
   return { kind: "saved", text: kind === "custom" ? "Not on the site" : kind === "part" ? "As it is in code" : "The page as it is in code" };
 }
 
-export function SiteEditor({ page, pages, doc: initial, rev: initialRev, saved, defaults, edit }: { page: string; pages: PageChoice[]; doc: SiteDocument; rev: number; saved: Saved; defaults: EditorDefaults; edit: boolean }) {
+export function SiteEditor({
+  page,
+  pages,
+  doc: initial,
+  rev: initialRev,
+  saved,
+  defaults,
+  edit,
+  items,
+}: {
+  page: string;
+  pages: PageChoice[];
+  doc: SiteDocument;
+  rev: number;
+  saved: Saved;
+  defaults: EditorDefaults;
+  edit: boolean;
+  items?: TemplateItems;
+}) {
   const router = useRouter();
   const pageInfo = pages.find((p) => p.key === page)!;
+  // 281 part 5: a page template is "Solution page"; any other page "Pricing page"; part 2: the header and footer "Header", "Footer".
+  const pageName = pageInfo.template ? pageInfo.label.replace(/ \(template\)$/, "") : pageInfo.kind === "part" ? pageInfo.label : `${pageInfo.label} page`;
+  const [item, setItem] = useState(items?.list.find((i) => i.id === items.first)?.id ?? items?.list[0]?.id ?? "");
+  const itemLabel = items?.list.find((i) => i.id === item)?.label;
   const [hist, setHist] = useState<{ list: SiteDocument[]; at: number }>({ list: [initial], at: 0 });
   const doc = hist.list[hist.at]!;
   const [lang, setLang] = useState<Lang>("en");
@@ -494,7 +525,7 @@ export function SiteEditor({ page, pages, doc: initial, rev: initialRev, saved, 
   const frameHeight = room.height ? (room.height - (preview ? 0 : 24)) / scale : 800;
 
   // A new language loads the page again in it.
-  const src = `/site-editor-canvas?page=${encodeURIComponent(page)}&lang=${lang}`;
+  const src = `/site-editor-canvas?page=${encodeURIComponent(page)}&lang=${lang}${item ? `&item=${encodeURIComponent(item)}` : ""}`;
   useEffect(() => {
     ready.current = false;
   }, [src]);
@@ -511,8 +542,8 @@ export function SiteEditor({ page, pages, doc: initial, rev: initialRev, saved, 
   const openPart = useCallback((part: "header" | "footer") => setModal({ kind: "part", part }), []);
 
   const api: PanelApi = useMemo(
-    () => ({ doc, page, pageLabel: pageInfo.label, lang, device, selected, edit, defaults, change, select, add, remove, dropAt, toast, kind: pageInfo.kind, openPart }),
-    [add, change, defaults, device, doc, dropAt, edit, lang, openPart, page, pageInfo.kind, pageInfo.label, remove, select, selected, toast],
+    () => ({ doc, page, pageLabel: pageName, lang, device, selected, edit, defaults, change, select, add, remove, dropAt, toast, kind: pageInfo.kind, openPart }),
+    [add, change, defaults, device, doc, dropAt, edit, lang, openPart, page, pageInfo.kind, pageName, remove, select, selected, toast],
   );
 
   const unpublish = async () => {
@@ -581,7 +612,7 @@ export function SiteEditor({ page, pages, doc: initial, rev: initialRev, saved, 
             }
             const choice = pages.find((p) => p.key === e.target.value);
             if (choice?.editable) void go(choice.key);
-            else toast(`${choice?.label ?? "That page"} comes next: for now the home page can be edited here.`);
+            else toast(`${choice?.label ?? "That page"} comes next: it can't be edited here yet.`);
           }}
         >
           {pages
@@ -619,6 +650,16 @@ export function SiteEditor({ page, pages, doc: initial, rev: initialRev, saved, 
           <button type="button" className="yse-ib" title="Page settings" aria-label="Page settings" onClick={() => setModal({ kind: "settings" })}>
             <Icon name="settings" size={18} />
           </button>
+        ) : null}
+        {items?.list.length ? (
+          // 281 part 5: the item the template shows in the canvas; its sections and texts are the same on every one.
+          <select className="yse-page" aria-label={`Show the template with this ${items.noun}`} title={`Show the template with this ${items.noun}`} value={item} onChange={(e) => setItem(e.target.value)}>
+            {items.list.map((i) => (
+              <option key={i.id} value={i.id}>
+                {i.label}
+              </option>
+            ))}
+          </select>
         ) : null}
         <div className="yse-grp" role="group" aria-label="Language">
           {LANGS.map((l) => (
@@ -699,13 +740,15 @@ export function SiteEditor({ page, pages, doc: initial, rev: initialRev, saved, 
               key={src}
               ref={frame}
               src={src}
-              title={`${pageInfo.label} page, ${LANG_INFO[lang].name}, ${DEVICE_LABELS[device].toLowerCase()}`}
+              title={`${pageInfo.kind === "part" ? `${pageInfo.label} page` : pageName}${itemLabel ? ` (${itemLabel})` : ""}, ${LANG_INFO[lang].name}, ${DEVICE_LABELS[device].toLowerCase()}`}
               style={{ width: logical, height: frameHeight, transform: `scale(${scale})` }}
             />
           </div>
         </main>
       </div>
-      {modal?.kind === "publish" ? <PublishDialog page={pageInfo.label} kind={pageInfo.kind} path={doc.meta ? `/${doc.meta.slug}` : pageInfo.path} busy={busy} onClose={() => setModal(null)} onPublish={publish} /> : null}
+      {modal?.kind === "publish" ? (
+        <PublishDialog page={pageInfo.label} kind={pageInfo.kind} path={doc.meta ? `/${doc.meta.slug}` : pageInfo.path} template={pageInfo.template} busy={busy} onClose={() => setModal(null)} onPublish={publish} />
+      ) : null}
       {modal?.kind === "versions" ? <VersionsDialog page={page} kind={pageInfo.kind} edit={edit} busy={busy} onClose={() => setModal(null)} onRestore={restore} /> : null}
       {modal?.kind === "part" ? (
         <Dialog title={`Edit the ${modal.part}?`} onClose={() => setModal(null)}>
@@ -831,20 +874,43 @@ function Dialog({ title, onClose, children }: { title: string; onClose: () => vo
   );
 }
 
-function PublishDialog({ page, kind, path, busy, onClose, onPublish }: { page: string; kind: PageChoice["kind"]; path: string; busy: boolean; onClose: () => void; onPublish: (note: string) => void }) {
+function PublishDialog({
+  page,
+  kind,
+  path,
+  template,
+  busy,
+  onClose,
+  onPublish,
+}: {
+  page: string;
+  kind: PageChoice["kind"];
+  path: string;
+  template?: string;
+  busy: boolean;
+  onClose: () => void;
+  onPublish: (note: string) => void;
+}) {
   const [note, setNote] = useState("");
+  const langs = LANGS.map((l) => LANG_INFO[l].name).join(", ");
   return (
-    <Dialog title="Publish this page?" onClose={onClose}>
+    <Dialog title={template ? "Publish this template?" : "Publish this page?"} onClose={onClose}>
       <form
         onSubmit={(e) => {
           e.preventDefault();
           onPublish(note);
         }}
       >
-        <p>
-          {kind === "part" ? `The ${page.toLowerCase()} goes live on every page of the site` : kind === "custom" ? `${page} goes live at ${path}` : `The ${page} page goes live`} in{" "}
-          {LANGS.map((l) => LANG_INFO[l].name).join(", ")}, and the site&apos;s cache is refreshed. The version before stays in Versions.
-        </p>
+        {template ? (
+          <p>
+            Every one of the {template} gets it in {langs}, and the site&apos;s cache of them is refreshed. The version before stays in Versions.
+          </p>
+        ) : (
+          <p>
+            {kind === "part" ? `The ${page.toLowerCase()} goes live on every page of the site` : kind === "custom" ? `${page} goes live at ${path}` : `The ${page} page goes live`} in {langs}, and the
+            site&apos;s cache is refreshed. The version before stays in Versions.
+          </p>
+        )}
         <div className="yse-fld">
           <label htmlFor="yse-note">What changed (for the team, optional)</label>
           <input id="yse-note" className="yse-f" value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} autoComplete="off" />

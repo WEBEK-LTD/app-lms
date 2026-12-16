@@ -13,6 +13,7 @@ import { contentPage, contentWith } from "@/lib/content/site";
 import { langContentKey, translatedDefaults } from "@/lib/content/site-lang";
 import { BASE_FIELD, isLegalKey, legalDefault, legalHash, legalUpdateFor } from "@/lib/content/legal-updates";
 import { getStore } from "@/lib/data";
+import { editablePage } from "@/lib/site-editor/pages";
 import { isPrefixedLang, LANG_INFO, LANGS } from "@/i18n/config";
 import { localePath } from "@/i18n/paths";
 import { ContentForm } from "../forms";
@@ -29,12 +30,13 @@ export default async function EditContentPage({ params, searchParams }: PageProp
   // 55 The English texts, or their Arabic or Turkish version.
   const lang = isPrefixedLang(query.lang) ? query.lang : null;
   const store = await getStore();
+  const editorPage = editablePage(page.key);
   const [english, saved, contact, sitePage] = await Promise.all([
     store.getSiteContent(page.key),
     lang ? store.getSiteContent(langContentKey(page.key, lang)) : null,
     getContact(),
-    // 281 The home page published from the site editor.
-    page.key === "home" ? store.getSitePage("home") : null,
+    // 281 The page published from the site editor (the home page; part 3 the marketing pages, by the same key).
+    editorPage ? store.getSitePage(editorPage.key) : null,
   ]);
   const edit = lang ? saved : english;
   const englishTexts = contentWith(page, english?.fields);
@@ -81,10 +83,10 @@ export default async function EditContentPage({ params, searchParams }: PageProp
           translation, or the English text where there is none. The English is shown in each empty field.
         </Notice>
       ) : null}
-      {sitePage?.published ? (
+      {sitePage?.published && editorPage ? (
         <Notice tone="info" icon="edit_square">
-          The home page is published from the{" "}
-          <Link href="/admin/site-editor" prefetch={false}>
+          The {editorPage.key === "home" ? "home" : editorPage.label} page is published from the{" "}
+          <Link href={editorPage.key === "home" ? "/admin/site-editor" : `/admin/site-editor?page=${editorPage.key}`} prefetch={false}>
             Site editor
           </Link>{" "}
           (version {sitePage.version}). These texts still show in its sections wherever a text there is left empty; to change the page&apos;s sections, their order or

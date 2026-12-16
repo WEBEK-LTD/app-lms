@@ -4,9 +4,15 @@ import { isLang } from "@/lib/reviews/reviews";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { builtInDocument } from "@/lib/site-editor/document";
+import { isMarketingPage, PAGE_FRAMES } from "@/lib/site-editor/marketing";
 import { editorDocument, editorPage } from "@/lib/site-editor/registry";
+import { isPageTemplate, isTemplateEditorPage, TEMPLATE_ITEM_NOUN } from "@/lib/site-editor/templates";
+import { isProductPage, PRODUCT_FRAMES } from "@/lib/site-editor/products";
 import { SiteSections } from "@/site/editor/render";
+import { ProductCanvasFrame } from "@/site/product-frame";
 import { StoryEffects } from "@/site/story/effects";
+import { templateCanvasMain, TemplateCanvasFrame } from "@/site/template-canvas";
+import { templateItems } from "@/site/template-items";
 import { CanvasShell } from "./shell";
 import "./canvas.css";
 
@@ -70,14 +76,43 @@ export default async function SiteEditorCanvasPage({ searchParams }: PageProps<"
       </div>
     );
   }
+  const key = page.key;
+  // 281 part 5: a page template in its own frame, showing the item the editor picked (else the first), or an index page of one.
+  if (isTemplateEditorPage(key)) {
+    const items = await templateItems(key);
+    const item = (items.find((i) => i.id === params.item) ?? items[0])?.id;
+    const now = new Date();
+    return (
+      <div data-se-canvas="">
+        {isPageTemplate(key) && !item ? (
+          <p className="m-0 bg-peach px-4 py-3 text-center text-[15px] font-semibold text-midnight" data-se-no-item="">
+            There is no {TEMPLATE_ITEM_NOUN[key]} to show this template with yet. Its sections show once there is one.
+          </p>
+        ) : null}
+        <TemplateCanvasFrame page={key} lang={lang} item={item} now={now}>
+          <CanvasShell page={key} lang={lang} item={item} className={templateCanvasMain(key, item)}>
+            <SiteSections doc={doc} lang={lang} page={key} item={item} now={now} editing />
+          </CanvasShell>
+        </TemplateCanvasFrame>
+      </div>
+    );
+  }
+  // 281 A marketing page's frame, as visitors get it (src/site/marketing-frame.tsx): its header and the class around its sections.
+  // 281 Part 4: a product page's too (src/site/product-frame.tsx), and what its sections sit in.
+  const frame = isMarketingPage(key) ? PAGE_FRAMES[key] : isProductPage(key) ? PRODUCT_FRAMES[key] : null;
+  const canvas = (
+    <CanvasShell page={key} lang={lang}>
+      <SiteSections doc={doc} lang={lang} page={key} editing />
+    </CanvasShell>
+  );
+  const shell = isProductPage(key) ? <ProductCanvasFrame page={key} lang={lang}>{canvas}</ProductCanvasFrame> : canvas;
   return (
     <div className="bg-white" data-home="" data-se-canvas="">
       <div data-se-part="header">
-        <SiteHeader current={page.key === "home" ? "home" : undefined} lang={lang} />
+        {/* Part 2: a page made from scratch has no link of the menu marked. */}
+        <SiteHeader current={frame ? frame.current : key === "home" ? "home" : undefined} lang={lang} night={Boolean(frame?.night)} />
       </div>
-      <CanvasShell page={page.key} lang={lang}>
-        <SiteSections doc={doc} lang={lang} page={page.key} editing />
-      </CanvasShell>
+      {frame?.className ? <div className={frame.className}>{shell}</div> : shell}
       <div data-se-part="footer">
         <SiteFooter full lang={lang} />
       </div>

@@ -6,9 +6,11 @@ import { getStore } from "@/lib/data";
 import { builtInDocument } from "@/lib/site-editor/document";
 import { SITE_EDITOR_PAGES, SITE_PARTS } from "@/lib/site-editor/pages";
 import { editorDocument, editorPage, listCustomPages } from "@/lib/site-editor/registry";
-import { homeWords } from "@/site/home-sections";
-import { sectionWords } from "@/site/editor/sections";
-import { SiteEditor, type EditorDefaults } from "./editor";
+import { sharedSectionWords } from "@/site/editor/sections";
+import { sectionWords } from "@/site/page-sections";
+import { isPageTemplate, TEMPLATE_ITEM_NOUN } from "@/lib/site-editor/templates";
+import { templateItems } from "@/site/template-items";
+import { SiteEditor, type EditorDefaults, type TemplateItems } from "./editor";
 import "./editor.css";
 
 export const metadata: Metadata = { title: "Site editor" };
@@ -32,19 +34,25 @@ export default async function SiteEditorPage({ searchParams }: PageProps<"/admin
   const [record, custom] = await Promise.all([store.getSitePage(page.key), listCustomPages(store)]);
   const doc = editorDocument(page.key, record) ?? builtInDocument(page.key);
   // Every site section's built-in texts in each language: the fields' placeholders, and what an empty field shows.
-  const words = await Promise.all(LANGS.map(async (lang) => [lang, { ...(await homeWords(lang)), ...(await sectionWords(lang)) }] as const));
+  // 281 The page's own sections' (and those it can use from other pages'), and part 2's sections for pages made from scratch.
+  const words = await Promise.all(LANGS.map(async (lang) => [lang, { ...(await sectionWords(page.key, lang)), ...(await sharedSectionWords(lang)) }] as const));
   const defaults: EditorDefaults = {};
   for (const [lang, byType] of words)
     for (const [type, fields] of Object.entries(byType)) {
       defaults[type] ??= {};
       defaults[type][lang as Lang] = fields;
     }
+  // 281 part 5: a page template's items, for the canvas's picker (`?item=` picks the one it starts with).
+  const items: TemplateItems | undefined = isPageTemplate(page.key)
+    ? { noun: TEMPLATE_ITEM_NOUN[page.key], list: await templateItems(page.key), first: typeof params.item === "string" ? params.item : undefined }
+    : undefined;
   return (
+    // 281 A page of its own each: switching pages in the picker starts the editor afresh on the new page's document.
     <SiteEditor
       key={page.key}
       page={page.key}
       pages={[
-        ...SITE_EDITOR_PAGES.map((p) => ({ key: p.key, label: p.label, path: p.path, editable: p.editable, kind: "page" as const })),
+        ...SITE_EDITOR_PAGES.map((p) => ({ key: p.key, label: p.label, path: p.path, editable: p.editable, kind: "page" as const, template: p.template })),
         ...SITE_PARTS.map((p) => ({ key: p.key, label: p.label, path: p.path, editable: true, kind: "part" as const })),
         ...custom.map((p) => ({ key: p.key, label: p.title, path: `/${p.slug}`, editable: true, kind: "custom" as const, live: p.live !== null })),
       ]}
@@ -60,6 +68,7 @@ export default async function SiteEditorPage({ searchParams }: PageProps<"/admin
       }}
       defaults={defaults}
       edit={edit}
+      items={items}
     />
   );
 }

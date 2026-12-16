@@ -1,6 +1,9 @@
 import type { IconName } from "@/components/icon-names";
 import { isCustomPageKey, isPartKey } from "./pages";
 import type { LangText, SectionItem } from "./types";
+import { MARKETING_WIDGETS, withReuse } from "./marketing";
+import { TEMPLATE_WIDGETS, withTemplateReuse } from "./templates";
+import { PRODUCT_WIDGETS, withProductReuse } from "./products";
 
 /**
  * 281 The site editor's widgets: the basic ones any page can use, and the
@@ -49,6 +52,8 @@ export interface WidgetInfo {
   customPages?: boolean;
   /** 281 Texts and links only: no Style or Advanced (the header's and footer's parts). */
   plain?: boolean;
+  /** Its built-in texts are Admin › Website content's (the editor says so). */
+  fromContent?: boolean;
 }
 
 const LINE = 160;
@@ -762,7 +767,18 @@ const SECTIONS: WidgetInfo[] = [
   },
 ];
 
-export const WIDGETS: readonly WidgetInfo[] = [...BASIC, ...SITE, ...PARTS, ...SECTIONS];
+// 281 Part 4: the product pages' sections, and the sections they can use from the home page and part 3's pages;
+// part 5: the page templates' and index pages' sections, and the home page's sections they can use;
+// part 2: the header's and footer's parts, and the sections for pages made from scratch.
+export const WIDGETS: readonly WidgetInfo[] = [
+  ...BASIC,
+  ...SITE.map(withReuse).map(withProductReuse).map(withTemplateReuse),
+  ...MARKETING_WIDGETS.map(withProductReuse),
+  ...PRODUCT_WIDGETS,
+  ...TEMPLATE_WIDGETS,
+  ...PARTS,
+  ...SECTIONS,
+];
 
 const BY_TYPE = new Map(WIDGETS.map((w) => [w.type, w]));
 

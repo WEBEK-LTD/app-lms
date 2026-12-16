@@ -238,12 +238,12 @@ describe("281 what the editor and its canvas say to each other", () => {
 });
 
 describe("281 the pages and the permission", () => {
-  it("edits only the home page in part 1, and only with site.edit", () => {
+  it("edits the pages it knows (part 1 the home page), and only with site.edit", () => {
     expect(editablePage("home")?.path).toBe("/");
-    expect(editablePage("pricing")).toBeNull();
+    expect(editablePage("terms")).toBeNull();
     expect(editablePage("../home")).toBeNull();
-    expect(SITE_EDITOR_PAGES.filter((p) => p.editable).map((p) => p.key)).toEqual(["home"]);
-    expect(widgetsFor("pricing").some((w) => w.group === "site")).toBe(false);
+    expect(SITE_EDITOR_PAGES.filter((p) => p.editable).map((p) => p.key)).toContain("home");
+    expect(widgetsFor("terms").some((w) => w.group === "site")).toBe(false);
     expect(can("owner", "site.edit")).toBe(true);
     expect(can("viewer", "site.edit")).toBe(false);
   });

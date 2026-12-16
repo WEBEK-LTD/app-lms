@@ -24,6 +24,8 @@ export interface EditorPage {
   /** Its English address (the header's and footer's: the home page, where the canvas shows them). */
   path: string;
   kind: EditorPageKind;
+  /** 281 part 5: a page template's pages, in words ("solution pages"). */
+  template?: string;
 }
 
 /** A page made from scratch, for the editor's list and the checks of addresses. */
@@ -66,7 +68,7 @@ export async function addressCheck(store: DataStore): Promise<AddressCheck> {
 /** The page the editor opens by its key, or null when there's none. */
 export async function editorPage(key: unknown, store?: DataStore): Promise<EditorPage | null> {
   const own = editablePage(key);
-  if (own) return { key: own.key, label: own.label, path: own.path, kind: "page" };
+  if (own) return { key: own.key, label: own.label, path: own.path, kind: "page", ...(own.template ? { template: own.template } : {}) };
   if (isPartKey(key)) {
     const part = SITE_PARTS.find((p) => p.key === key)!;
     return { key: part.key, label: part.label, path: part.path, kind: "part" };

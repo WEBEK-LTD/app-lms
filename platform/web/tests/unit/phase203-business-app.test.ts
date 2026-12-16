@@ -48,10 +48,11 @@ describe("203 Yallapp Business on the App Store and Google Play", () => {
 
   it("puts the links in the footer, the docs article, Your phones and Studio's account menu, from the one module", () => {
     expect(read("src/components/site-chrome.tsx")).toContain('<BusinessAppButtons labels={b} label={b.storesLabel} tone="night"');
-    expect(read("src/site/docs.tsx")).toContain('article.slug === "yallapp-business" ? <BusinessAppDownload');
+    // 281 part 5: the article's sections are in src/site/docs-sections.tsx.
+    expect(read("src/site/docs-sections.tsx")).toContain('article.slug === "yallapp-business" ? <BusinessAppDownload');
     expect(read("src/app/dashboard/phones/page.tsx")).toContain("<BusinessAppButtons labels={storeLabels}");
     expect(read("src/app/studio/account-menu.tsx")).toContain("BUSINESS_APP_LINKS.map");
-    for (const file of ["src/components/site-chrome.tsx", "src/site/business-app.tsx", "src/app/dashboard/phones/page.tsx", "src/app/studio/account-menu.tsx", "src/site/docs.tsx"]) {
+    for (const file of ["src/components/site-chrome.tsx", "src/site/business-app.tsx", "src/app/dashboard/phones/page.tsx", "src/app/studio/account-menu.tsx", "src/site/docs.tsx", "src/site/docs-sections.tsx"]) {
       expect(read(file), file).not.toContain("apps.apple.com");
       expect(read(file), file).not.toContain("play.google.com");
     }
