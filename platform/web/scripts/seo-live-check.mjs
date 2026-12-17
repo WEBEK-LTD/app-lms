@@ -50,15 +50,14 @@ const ISSUES = {
 
 const len = (s) => Array.from(s).length;
 const squash = (s) => s.replace(/\s+/g, " ").trim();
+// One pass, so "&amp;lt;" stays "&lt;" instead of turning into "<".
+const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
 const decode = (s) =>
-  s
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#x27;|&#39;/g, "'")
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
+  s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (whole, name) => {
+    if (name[0] !== "#") return ENTITIES[name.toLowerCase()] ?? whole;
+    const code = name[1] === "x" || name[1] === "X" ? parseInt(name.slice(2), 16) : Number(name.slice(1));
+    return Number.isFinite(code) && code <= 0x10ffff ? String.fromCodePoint(code) : whole;
+  });
 const attr = (tag, name) => {
   const m = tag.match(new RegExp(`\\s${name}\\s*=\\s*("([^"]*)"|'([^']*)')`, "i"));
   return m ? decode(m[2] ?? m[3] ?? "") : null;
@@ -151,12 +150,28 @@ async function checkPage(url) {
     }
   }
 
-  const body = html.replace(/<script[\s\S]*?<\/script>/gi, "");
-  const h1s = (body.match(/<h1\b/gi) ?? []).length;
+  // Walk the tags in order and skip whatever sits inside <script>, so a
+  // heading written inside a script isn't counted. Nothing is rewritten.
+  let h1s = 0;
+  let imgs = 0;
+  let noAlt = 0;
+  let inScript = false;
+  for (const m of html.matchAll(/<(\/?)([a-z][a-z0-9]*)\b[^>]*>/gi)) {
+    const closing = m[1] === "/";
+    const name = m[2].toLowerCase();
+    if (name === "script") {
+      inScript = !closing;
+      continue;
+    }
+    if (inScript || closing) continue;
+    if (name === "h1") h1s++;
+    if (name === "img") {
+      imgs++;
+      if (attr(m[0], "alt") === null) noAlt++;
+    }
+  }
   if (h1s !== 1) add("h1", `${h1s}`);
-  const imgs = [...body.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
-  const noAlt = imgs.filter((t) => attr(t, "alt") === null).length;
-  if (noAlt) add("img_alt", `${noAlt} of ${imgs.length}`);
+  if (noAlt) add("img_alt", `${noAlt} of ${imgs}`);
   return page;
 }
 
