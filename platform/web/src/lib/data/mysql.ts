@@ -356,7 +356,9 @@ class ClassFullError extends Error {}
  * request for up to 30 seconds (each new connection costs its TCP, TLS and
  * sign-in round trips, often more than the request's queries), with TCP
  * keep-alive; a connection the server or a frozen function dropped is
- * opened again (`run`'s retry). Up to 1000 queries wait for that connection (195)
+ * opened again (`run`'s retry). 284 A connect gives up after 4 seconds and
+ * is tried again (up to three tries): a new function instance's first
+ * connect sometimes hangs, and waiting 10 seconds twice held the page for 20. Up to 1000 queries wait for that connection (195)
  * (DATABASE_QUEUE_LIMIT changes it; the e2e suites on MariaDB, one `next
  * start` for every request, lift it).
  */
@@ -367,7 +369,7 @@ export function createPool(config: DatabaseConfig): mysql.Pool {
     maxIdle: 1,
     idleTimeout: 30_000,
     queueLimit: config.queueLimit ?? 50,
-    connectTimeout: 10_000,
+    connectTimeout: CONNECT_TIMEOUT_MS,
     enableKeepAlive: true,
     keepAliveInitialDelay: 10_000,
     timezone: "Z",
@@ -377,7 +379,37 @@ export function createPool(config: DatabaseConfig): mysql.Pool {
   });
 }
 
+/** 284 How long one try to connect to the database waits. */
+export const CONNECT_TIMEOUT_MS = 4_000;
+/** 284 Tries for a query whose connect failed (it never reached the database, so trying again is safe). */
+export const CONNECT_TRIES = 3;
+
 const RETRYABLE = new Set(["PROTOCOL_CONNECTION_LOST", "ECONNRESET", "EPIPE", "ETIMEDOUT", "ER_CON_COUNT_ERROR"]);
+
+/**
+ * Runs a query, trying it once more when its connection failed (as before),
+ * and 284 up to CONNECT_TRIES in all when the connect itself failed: a
+ * connect that timed out or a server with no connection free, where the
+ * query was never sent.
+ */
+export async function withRetry<T>(call: () => Promise<T>): Promise<T> {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await call();
+    } catch (error) {
+      const code = errorCode(error);
+      if (!code || !RETRYABLE.has(code)) throw error;
+      if (attempt >= (connectFailed(error) ? CONNECT_TRIES : 2)) throw error;
+    }
+  }
+}
+
+/** 284 The connect failed: it timed out (mysql2's connectTimeout, syscall "connect") or the server had no connection free. */
+function connectFailed(error: unknown): boolean {
+  const code = errorCode(error);
+  if (code === "ER_CON_COUNT_ERROR") return true;
+  return code === "ETIMEDOUT" && errorField(error, "syscall") === "connect";
+}
 
 /**
  * 274 A pool whose queries are tried once more when the connection failed
@@ -389,15 +421,7 @@ const RETRYABLE = new Set(["PROTOCOL_CONNECTION_LOST", "ECONNRESET", "EPIPE", "E
 export function retryingPool(pool: mysql.Pool): mysql.Pool {
   const again = (name: "query" | "execute") => {
     const call = (pool[name] as (...args: unknown[]) => Promise<unknown>).bind(pool);
-    return async (...args: unknown[]) => {
-      try {
-        return await call(...args);
-      } catch (error) {
-        const code = errorCode(error);
-        if (code && RETRYABLE.has(code)) return call(...args);
-        throw error;
-      }
-    };
+    return (...args: unknown[]) => withRetry(() => call(...args));
   };
   const query = again("query");
   const execute = again("execute");
@@ -412,10 +436,15 @@ export function retryingPool(pool: mysql.Pool): mysql.Pool {
 }
 
 function errorCode(error: unknown): string | undefined {
+  return errorField(error, "code");
+}
+
+/** A string field of the error or of its causes (drizzle wraps mysql2's error in `cause`). */
+function errorField(error: unknown, field: "code" | "syscall"): string | undefined {
   let current: unknown = error;
   for (let depth = 0; current && depth < 4; depth += 1) {
-    const code = (current as { code?: unknown }).code;
-    if (typeof code === "string") return code;
+    const value = (current as Record<string, unknown>)[field];
+    if (typeof value === "string") return value;
     current = (current as { cause?: unknown }).cause;
   }
   return undefined;
@@ -447,15 +476,9 @@ export class MysqlStore implements DataStore {
     this.db = drizzle({ client: pool, schema, mode: "default" });
   }
 
-  /** Retries once when a pooled connection was closed while the function was frozen. */
-  private async run<T>(operation: (db: Db) => Promise<T>): Promise<T> {
-    try {
-      return await operation(this.db);
-    } catch (error) {
-      const code = errorCode(error);
-      if (code && RETRYABLE.has(code)) return operation(this.db);
-      throw error;
-    }
+  /** Retries once when a pooled connection was closed while the function was frozen, and 284 a failed connect up to CONNECT_TRIES. */
+  private run<T>(operation: (db: Db) => Promise<T>): Promise<T> {
+    return withRetry(() => operation(this.db));
   }
 
   async createUser(input: { email: string; name: string; passwordHash: string | null; now: Date }): Promise<User> {

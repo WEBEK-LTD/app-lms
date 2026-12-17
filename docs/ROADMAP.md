@@ -5780,3 +5780,12 @@ The build logs showed no Google Play upload in any of the 43 Android builds sinc
 | [x] | 283.4 A message made of known texts one after the other (the Android job's words, then the iOS job's) is translated text by text in the client's language (`knownTranslator`) | `phase283-play-key.test.ts` |
 | [x] | 283.5 The checks before a build (Builds) warn "No Google Play key: builds won't reach Google Play" for an app that publishes itself without a key, linking to the field | `phase283-play-key.test.ts`, `builds-downloads.test.ts` |
 | [ ] | 283.6 On the live site after the deploy: the steps under the Google Play key's field on Setup › Publishing in each language, the warning on Builds for an app without a key, and the next build of such an app saying why it didn't reach Google Play | — |
+
+## Phase 284: The dashboard no longer waits 20 seconds for the database
+
+The customer dashboard hung now and then for 15 to 25 seconds. In Netlify's logs (7 days) every such request was the first on a new function instance. Its first connect to the database sometimes hangs, and mysql2 waited 10 seconds for it, then 10 more for the one retry. The failed ones end in "connect ETIMEDOUT" (syscall "connect") 20 seconds after the request. Warm instances answer the same pages in 0.1 to 1.5 seconds.
+
+| Done | What | Tests |
+| --- | --- | --- |
+| [x] | 284.1 A connect gives up after 4 seconds (`CONNECT_TIMEOUT_MS`, was 10) and a query whose connect failed (timed out, or the server had no connection free) is tried up to three times (`CONNECT_TRIES`). It was never sent, so trying again is safe. A query whose connection dropped mid-way is still tried only once more. One rule (`withRetry`) for Yallapp's store and the Community's pool | `phase284-db-connect.test.ts`, `phase274-community-pool.test.ts` |
+| [ ] | 284.2 On the live site after the deploy: the dashboard's slowest requests in Netlify's logs (p99, and requests ending in 499 or "connect ETIMEDOUT") compared with the 7 days before | — |
