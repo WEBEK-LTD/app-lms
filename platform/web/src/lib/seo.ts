@@ -5,6 +5,7 @@ import { languageAlternates, localePath } from "@/i18n/paths";
 import { COMPANY } from "./company";
 import { inlineText, type Block } from "./content/markdown";
 import { planShownPrice, POUNDS_VIEW, type PlanInfo, type PriceView } from "./plans";
+import { searchTitle } from "./search-titles";
 
 /**
  * 32 What search engines and link previews read: canonical addresses, Open
@@ -162,6 +163,8 @@ export function siteMetadata(
   { title, description, path, image }: { title?: string; description: string; path: string; image?: string },
 ): Metadata {
   description = fitDescription(description);
+  // 285 A page whose own title is too short for search results says more there (src/lib/search-titles.ts).
+  title = (title && searchTitle(lang, path)) || title;
   const base = pageMetadata({ title, description, path, image });
   if (lang === "en") return { ...base, alternates: { canonical: path, languages: languageAlternates(path) } };
   const m = messagesFor(lang).meta;

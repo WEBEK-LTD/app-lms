@@ -141,8 +141,9 @@ describe("280 SEO settings: sharing, verification and indexing in the metadata",
       s.social = { ...s.social, image: "https://cdn.yallapp.com.tr/og.png", twitterHandle: "@yallapp", twitterCard: "summary", facebookAppId: "123456789" };
     });
     const terms = applySiteMetadata(siteMetadata("en", PAGES[5].page), "en", PAGES[5].page, site);
-    expect(terms.openGraph?.images).toEqual([{ url: "https://cdn.yallapp.com.tr/og.png", alt: "Terms · Yallapp" }]);
-    expect(terms.twitter).toMatchObject({ card: "summary", site: "@yallapp", creator: "@yallapp", images: [{ url: "https://cdn.yallapp.com.tr/og.png", alt: "Terms · Yallapp" }] });
+    // 285 /terms says more in search results than its heading (src/lib/search-titles.ts).
+    expect(terms.openGraph?.images).toEqual([{ url: "https://cdn.yallapp.com.tr/og.png", alt: "Terms of service for the site, plugin and apps · Yallapp" }]);
+    expect(terms.twitter).toMatchObject({ card: "summary", site: "@yallapp", creator: "@yallapp", images: [{ url: "https://cdn.yallapp.com.tr/og.png", alt: "Terms of service for the site, plugin and apps · Yallapp" }] });
     expect(terms.facebook).toEqual({ appId: "123456789" });
     // Pricing names its own image: kept.
     const pricing = applySiteMetadata(siteMetadata("en", PAGES[2].page), "en", PAGES[2].page, site);

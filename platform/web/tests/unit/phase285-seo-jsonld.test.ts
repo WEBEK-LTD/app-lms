@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { MemoryStore } from "@/lib/data/memory";
-import { pageFacts } from "@/lib/seo-bot/pages";
+import { pageFacts, sitemapPages } from "@/lib/seo-bot/pages";
+import { textLength } from "@/lib/seo-bot/text";
+import { SEARCH_TITLES } from "@/lib/search-titles";
 import { runAudit } from "@/lib/seo-bot/audit";
 import { NOW } from "./helpers";
 
@@ -21,4 +23,34 @@ describe("285 Structured data in the SEO audit", () => {
       }
     }
   });
+});
+
+describe("285 Search titles long enough", () => {
+  it("are 20 to 50 characters before \" · Yallapp\", and no two the same in a language", () => {
+    const seen = new Map<string, string>();
+    for (const [path, byLang] of Object.entries(SEARCH_TITLES)) {
+      for (const [lang, title] of Object.entries(byLang)) {
+        expect(textLength(title!), `${lang}${path}`).toBeGreaterThanOrEqual(20);
+        expect(textLength(title!), `${lang}${path}`).toBeLessThanOrEqual(50);
+        const key = `${lang}:${title!.toLowerCase()}`;
+        expect(seen.get(key), `${lang}${path}`).toBeUndefined();
+        seen.set(key, path);
+      }
+    }
+  });
+
+  it("leave no page of the site with a title too short, and add no other title issue", async () => {
+    const store = new MemoryStore();
+    const facts = [];
+    for (const page of await sitemapPages(store, BASE, NOW)) {
+      const f = await pageFacts(store, page, NOW);
+      if (f) facts.push(f);
+    }
+    const issues = runAudit(facts, NOW).issues;
+    expect(issues.filter((i) => i.type === "title_short").map((i) => `${i.lang}${i.path}`)).toEqual([]);
+    expect(issues.filter((i) => i.type === "title_duplicate").map((i) => `${i.lang}${i.path}`)).toEqual([]);
+    // A search title is what the page's <title> says.
+    const team = facts.find((f) => f.lang === "ar" && f.path === "/docs/team")!;
+    expect(team.title).toBe("فريقك: دعوة زملائك وتحديد صلاحياتهم · Yallapp");
+  }, 300_000);
 });
