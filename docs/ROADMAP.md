@@ -5789,3 +5789,11 @@ The customer dashboard hung now and then for 15 to 25 seconds. In Netlify's logs
 | --- | --- | --- |
 | [x] | 284.1 A connect gives up after 4 seconds (`CONNECT_TIMEOUT_MS`, was 10) and a query whose connect failed (timed out, or the server had no connection free) is tried up to three times (`CONNECT_TRIES`). It was never sent, so trying again is safe. A query whose connection dropped mid-way is still tried only once more. One rule (`withRetry`) for Yallapp's store and the Community's pool | `phase284-db-connect.test.ts`, `phase274-community-pool.test.ts` |
 | [ ] | 284.2 On the live site after the deploy: the dashboard's slowest requests in Netlify's logs (p99, and requests ending in 499 or "connect ETIMEDOUT") compared with the 7 days before | — |
+
+## Phase 285: The SEO audit counts the structured data that is there
+
+Admin › SEO › Audit listed 21 pages as "Structured data (JSON-LD) missing": /solutions, /docs, /developers, /terms, /privacy, /refund and /delete-account in English, Arabic and Turkish. On the live site each of the 21 carries a breadcrumb (`BreadcrumbList`). The audit doesn't read the page; it went by a list of pages without structured data written before those pages got their breadcrumb, and the list was never updated.
+
+| Done | What | Tests |
+| --- | --- | --- |
+| [x] | 285.1 The list is gone: every page built in src/site counts as carrying structured data, so the audit no longer reports those 21 | `phase285-seo-jsonld.test.ts` |
