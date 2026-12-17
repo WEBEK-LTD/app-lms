@@ -34,8 +34,8 @@ export const PRICED_PAGES = ["/", "/pricing", "/yallapp-studio", "/black-friday"
  * a few minutes: the priced pages above and the rest, in every language. A
  * copy is served at once and made again in the background once it's
  * `CACHE_SECONDS` old, so a change in the admin shows within minutes. Each
- * copy is per Egypt-or-not, per signed-in session and per address (query
- * included). Patterns as next.config.ts's `headers()` reads them.
+ * copy is per Egypt-or-not, per signed-in session and per address (285 with
+ * the query parameters in `CACHE_VARY_QUERY`). Patterns as next.config.ts's `headers()` reads them.
  */
 export const CACHE_SECONDS = 300;
 
@@ -43,9 +43,20 @@ const CACHED_PATHS = ["", "/pricing", "/yallapp-studio", "/yallapp-studio/:story
 
 export const CACHED_PAGES: string[] = ["", "/ar", "/tr"].flatMap((lang) => CACHED_PATHS.map((path) => `${lang}${path}` || "/"));
 
-/** The cache key Netlify uses for those pages: the headers above, the session cookies, and Egypt or not by its own geolocation. */
+/**
+ * 285 The address parts those pages read: the market's search and filters
+ * (`q`, `kind`, `price`, `sort`, `designer`), the pricing page's `period`, a
+ * template's `demo` and the demo pages' `download`. Netlify's Next.js runtime
+ * keys its cache only on the query parameters it is told about, so without
+ * these a search was served the market's cached copy, and a cold cache kept a
+ * search's results (hidden from search engines) as the market's page for
+ * everyone. Others (utm_source, fbclid, gclid…) still share the one copy.
+ */
+export const CACHE_VARY_QUERY = ["q", "kind", "price", "sort", "designer", "period", "demo", "download"] as const;
+
+/** The cache key Netlify uses for those pages: the address parts above, the headers above, the session cookies, and Egypt or not by its own geolocation. */
 export function countryVaryHeaders(): { key: string; value: string }[] {
-  return [{ key: "Netlify-Vary", value: `header=${COUNTRY_VARY_HEADERS.join("|")},cookie=${SESSION_VARY_COOKIES.join("|")},country=eg` }];
+  return [{ key: "Netlify-Vary", value: `query=${CACHE_VARY_QUERY.join("|")},header=${COUNTRY_VARY_HEADERS.join("|")},cookie=${SESSION_VARY_COOKIES.join("|")},country=eg` }];
 }
 
 /** 268 The cached pages' headers: the cache key above and how long Netlify keeps a copy (browsers keep none). */
