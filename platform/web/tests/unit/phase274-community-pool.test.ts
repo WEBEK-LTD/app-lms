@@ -32,11 +32,11 @@ describe("274 retryingPool", () => {
     expect(query).toHaveBeenNthCalledWith(2, "select 1");
   });
 
-  it("gives up after the second failure, and never tries again a query the database refused", async () => {
+  it("gives up after the last try (284: a connect that timed out is tried three times), and never tries again a query the database refused", async () => {
     const query = vi.fn().mockRejectedValue(timedOut());
     const pool = retryingPool({ query, execute: vi.fn() } as unknown as mysql.Pool);
     await expect(pool.query("select 1")).rejects.toThrow("Failed query");
-    expect(query).toHaveBeenCalledTimes(2);
+    expect(query).toHaveBeenCalledTimes(3);
 
     const refused = Object.assign(new Error("Duplicate entry"), { code: "ER_DUP_ENTRY" });
     const execute = vi.fn().mockRejectedValue(refused);
