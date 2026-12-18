@@ -18,6 +18,7 @@ import { isPrefixedLang, LANG_INFO, LANGS } from "@/i18n/config";
 import { localePath } from "@/i18n/paths";
 import { ContentForm } from "../forms";
 import { AdminTitle } from "@/app/admin/title";
+import { tabClass, tabsBox } from "@/app/admin/kit";
 
 export const metadata: Metadata = { title: "Website content" };
 export const dynamic = "force-dynamic";
@@ -63,7 +64,7 @@ export default async function EditContentPage({ params, searchParams }: PageProp
         </span>
       </div>
       {/* 55 One tab per language of the website. */}
-      <nav aria-label="Languages" className="flex flex-wrap gap-2">
+      <nav aria-label="Languages" className={tabsBox}>
         {LANGS.map((l) => {
           const here = (lang ?? "en") === l;
           return (
@@ -71,7 +72,7 @@ export default async function EditContentPage({ params, searchParams }: PageProp
               key={l}
               href={`/admin/content/${page.key}${l === "en" ? "" : `?lang=${l}`}`}
               aria-current={here ? "page" : undefined}
-              className={`rounded-full border px-3.5 py-1.5 text-sm font-semibold no-underline ${here ? "border-midnight bg-midnight text-white hover:text-white" : "border-line bg-white text-midnight hover:border-midnight"}`}
+              className={tabClass(here)}
             >
               {LANG_INFO[l].name}
             </Link>

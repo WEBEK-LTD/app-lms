@@ -15,7 +15,7 @@ import { planName, planPriceOf, plansInList } from "@/lib/plans";
 import { getPlans, platformSetting } from "@/lib/settings/platform";
 import { BankTransferForm } from "./bank-transfer-form";
 import { AdminTitle } from "@/app/admin/title";
-import { EmptyRow } from "@/app/admin/kit";
+import { EmptyRow, tabClass, tabsBox } from "@/app/admin/kit";
 
 export const metadata: Metadata = { title: "Invoices" };
 export const dynamic = "force-dynamic";
@@ -150,13 +150,13 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/admin/i
           <h2 id="h-invoices" className="m-0 text-[19px] font-bold">
             All invoices
           </h2>
-          <nav aria-label="Show invoices" className="flex flex-wrap gap-1.5">
+          <nav aria-label="Show invoices" className={tabsBox}>
             {FILTERS.map((f) => (
               <Link
                 key={f.id}
                 href={f.id === "all" ? "/admin/invoices" : `/admin/invoices?method=${f.id}`}
                 aria-current={filter === f.id ? "page" : undefined}
-                className={`flex h-8 items-center rounded-full border px-3 text-sm no-underline ${filter === f.id ? "border-midnight bg-midnight font-bold text-white hover:text-white" : "border-line bg-white text-ink-3 hover:border-midnight"}`}
+                className={tabClass(filter === f.id)}
               >
                 {f.label}
               </Link>

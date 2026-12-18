@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { AdminTitle } from "@/app/admin/title";
+import { tabClass, tabsBox } from "@/app/admin/kit";
 
 /** The two pages of Admin › Bot dictionary: the dictionary, and what owners typed that the bot didn't understand. */
 export function BotHeader({ current, open }: { current: "dictionary" | "unmatched"; open: number }) {
@@ -46,18 +47,20 @@ export function TabLink({ href, on, children }: { href: string; on: boolean; chi
 /** Smaller links to narrow a page: a question, a language. */
 export function FilterLinks({ label, items }: { label: string; items: { href: string; label: string; on: boolean }[] }) {
   return (
-    <nav aria-label={label} className="flex flex-wrap items-center gap-1.5">
-      <span className="me-1 text-sm font-semibold">{label}:</span>
-      {items.map((item) => (
-        <Link
-          key={item.href}
-          href={item.href}
-          aria-current={item.on ? "page" : undefined}
-          className={`rounded-full border px-3 py-1 text-[13px] no-underline ${item.on ? "border-midnight bg-midnight font-bold text-white hover:text-white" : "border-line text-ink hover:border-midnight"}`}
-        >
-          {item.label}
-        </Link>
-      ))}
+    <nav aria-label={label} className="flex flex-wrap items-center gap-2">
+      <span className="text-sm font-semibold">{label}:</span>
+      <span className={tabsBox}>
+        {items.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            aria-current={item.on ? "page" : undefined}
+            className={tabClass(item.on)}
+          >
+            {item.label}
+          </Link>
+        ))}
+      </span>
     </nav>
   );
 }

@@ -6,6 +6,7 @@ import { getStore } from "@/lib/data";
 import { callRows } from "@/lib/admin/calls";
 import { CallList } from "./parts";
 import { AdminTitle } from "@/app/admin/title";
+import { EmptyRow } from "@/app/admin/kit";
 
 export const metadata: Metadata = { title: "Calls" };
 export const dynamic = "force-dynamic";
@@ -39,7 +40,11 @@ export default async function CallsPage({ searchParams }: PageProps<"/admin/call
         </Notice>
       ) : null}
       <section aria-label="Calls" className="rounded-2xl border border-line bg-white p-5">
-        <CallList rows={rows} back="/admin/calls" edit={can(admin.adminRole, "clients.edit")} showClient />
+        {rows.length ? (
+          <CallList rows={rows} back="/admin/calls" edit={can(admin.adminRole, "clients.edit")} showClient />
+        ) : (
+          <EmptyRow icon="call">No calls asked for.</EmptyRow>
+        )}
       </section>
     </>
   );

@@ -11,6 +11,7 @@ import { latestRelease } from "@/lib/license/service";
 import { PLUGIN_PRODUCTS, type PluginProduct } from "@/lib/data/types";
 import { ReleaseForm } from "../forms";
 import { AdminTitle } from "@/app/admin/title";
+import { tabClass, tabsBox } from "@/app/admin/kit";
 
 export const metadata: Metadata = { title: "App & plugin versions" };
 
@@ -57,14 +58,14 @@ export default async function ReleasesPage({ searchParams }: PageProps<"/admin/r
             <h2 id="h-releases" className="m-0 text-[19px] font-bold">
               Plugin releases
             </h2>
-            <nav aria-label="Releases of" className="flex flex-wrap gap-2">
+            <nav aria-label="Releases of" className={tabsBox}>
               {[null, ...PLUGIN_PRODUCTS].map((p) => (
                 <Link
                   key={p ?? "all"}
                   href={p ? `/admin/releases?product=${p}` : "/admin/releases"}
                   aria-current={only === p ? "page" : undefined}
                   data-release-filter={p ?? "all"}
-                  className={`rounded-full border px-3 py-1 text-[13px] font-semibold no-underline ${only === p ? "border-midnight bg-midnight text-white" : "border-line bg-white text-ink-2 hover:border-line-strong"}`}
+                  className={tabClass(only === p)}
                 >
                   {p ? PRODUCT_NAME[p] : "All"}
                 </Link>
