@@ -892,7 +892,7 @@ export const tr: Messages = {
     },
   },
   meta: {
-    defaultTitle: "Yallapp: mağazanız, okulunuz veya kurye şirketiniz için uygulama",
+    defaultTitle: "Yallapp: mağaza, okul ve kurye şirketleri için uygulama",
     defaultDescription: "Mağaza, okul, akademi, restoran, klinik, kurye ve taksi işletmeleri için markanızı taşıyan uygulama; Google Play, App Store, Galaxy Store ve AppGallery'de.",
     solutionsTitle: "Her işletme türü için uygulama çözümleri",
     solutionsDescription: "Yallapp uygulama oluşturucu: akademi, mağaza, restoran, klinik, spor salonu, emlak, haber, etkinlik ve yardım kuruluşları için markalı uygulamalar.",
