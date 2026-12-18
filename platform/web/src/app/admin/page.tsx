@@ -31,7 +31,7 @@ import type { CatalogCurrency, WatchedJob } from "@/lib/data/types";
 import { ACCOUNT_STATE_LABEL } from "@/lib/license/status";
 import { APP_TYPE_SWITCHES, switchGroups } from "@/lib/switches";
 import { JOB_LABEL, jobStates } from "@/lib/watch/runs";
-import { BarChart, Delta, KpiCard, Legend } from "./kit";
+import { BarChart, Delta, KpiCard, Legend, MiniStats } from "./kit";
 
 export const metadata: Metadata = { title: "Overview" };
 export const dynamic = "force-dynamic";
@@ -102,7 +102,7 @@ function Group({ id, title, children }: { id: string; title: string; children: R
 }
 
 /** Rows that fill: so many cards a row on wide screens, fewer on narrow ones. */
-const cols = { 3: "grid grid-cols-1 gap-3 sm:grid-cols-3", 4: "grid grid-cols-2 gap-3 lg:grid-cols-4", 5: "grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5", 6: "grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6" } as const;
+const cols = { 3: "grid grid-cols-1 gap-3 sm:grid-cols-3", 4: "grid grid-cols-2 gap-3 lg:grid-cols-4" } as const;
 
 type Tone = "neutral" | "warn" | "danger" | "success" | "info";
 const TONES: Record<Tone, string> = {
@@ -458,18 +458,15 @@ export default async function OverviewPage({ searchParams }: PageProps<"/admin">
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel id="h-builds" title="Builds in the last 7 days" description="Ready and failed builds each day of the last 14" link={{ href: "/admin/builds", label: "Build queue" }}>
-          <div className={cols[5]}>
-            <Stat label="Queued" value={buildsWeek.queued} href="/admin/builds?status=queued" icon="schedule" />
-            <Stat label="Building" value={buildsWeek.running} href="/admin/builds?status=building" icon="progress_activity" tone="info" />
-            <Stat label="Failed" value={buildsWeek.failed} href="/admin/builds?status=failed" icon="error" tone={buildsWeek.failed ? "danger" : "neutral"} />
-            <Stat label="Ready" value={buildsWeek.ready} href="/admin/builds?status=ready" icon="task_alt" tone="success" />
-            <Stat
-              label="Success rate"
-              icon="monitoring"
-              value={buildsWeek.successRate === null ? "–" : `${buildsWeek.successRate}%`}
-              hint={`${buildsWeek.total} ${buildsWeek.total === 1 ? "build" : "builds"} queued`}
-            />
-          </div>
+          <MiniStats
+            items={[
+              { label: "Queued", value: buildsWeek.queued, href: "/admin/builds?status=queued" },
+              { label: "Building", value: buildsWeek.running, href: "/admin/builds?status=building" },
+              { label: "Failed", value: buildsWeek.failed, href: "/admin/builds?status=failed", tone: buildsWeek.failed ? "danger" : "neutral" },
+              { label: "Ready", value: buildsWeek.ready, href: "/admin/builds?status=ready", tone: "success" },
+              { label: "Success rate", value: buildsWeek.successRate === null ? "–" : `${buildsWeek.successRate}%` },
+            ]}
+          />
           <BarChart
             label="Builds by day"
             height={110}
@@ -488,14 +485,16 @@ export default async function OverviewPage({ searchParams }: PageProps<"/admin">
         </Panel>
 
         <Panel id="h-clients" title="Clients" description="Sign-ups each week of the last 12" link={{ href: "/admin/clients", label: "Clients" }}>
-          <div className={cols[6].replace("xl:grid-cols-6", "xl:grid-cols-3")}>
-            <Stat label={ACCOUNT_STATE_LABEL.pending} value={states.pending} href="/admin/clients?filter=pending" icon="pending" tone={states.pending ? "warn" : "neutral"} />
-            <Stat label={ACCOUNT_STATE_LABEL.active} value={states.active} href="/admin/clients?filter=active" icon="check_circle" tone="success" />
-            <Stat label={ACCOUNT_STATE_LABEL.expired} value={states.expired} href="/admin/clients?filter=expired" icon="hourglass_top" />
-            <Stat label={ACCOUNT_STATE_LABEL.suspended} value={states.suspended} icon="block" tone={states.suspended ? "danger" : "neutral"} />
-            <Stat label="New in 7 days" value={signUpsSince(rows, now, 7)} icon="person" tone="info" />
-            <Stat label="New in 30 days" value={new30} icon="groups" tone="info" />
-          </div>
+          <MiniStats
+            items={[
+              { label: ACCOUNT_STATE_LABEL.pending, value: states.pending, href: "/admin/clients?filter=pending", tone: states.pending ? "warn" : "neutral" },
+              { label: ACCOUNT_STATE_LABEL.active, value: states.active, href: "/admin/clients?filter=active", tone: "success" },
+              { label: ACCOUNT_STATE_LABEL.expired, value: states.expired, href: "/admin/clients?filter=expired" },
+              { label: ACCOUNT_STATE_LABEL.suspended, value: states.suspended, tone: states.suspended ? "danger" : "neutral" },
+              { label: "New in 7 days", value: signUpsSince(rows, now, 7) },
+              { label: "New in 30 days", value: new30 },
+            ]}
+          />
           <BarChart
             label="Sign-ups by week"
             height={90}

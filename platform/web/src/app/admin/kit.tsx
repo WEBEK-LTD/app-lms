@@ -11,7 +11,7 @@ import type { IconName } from "@/components/icon-names";
 
 /** A change against the period before: green when it went the good way, red when the bad way. */
 export function Delta({ value, goodWhenUp = true, against }: { value: number | null; goodWhenUp?: boolean; against: string }) {
-  if (value === null) return <span className="text-[12px] text-muted">Nothing {against} to compare</span>;
+  if (value === null) return <span className="text-[12px] text-muted">Nothing earlier to compare with yet</span>;
   const up = value > 0;
   const flat = value === 0;
   const good = flat ? null : up === goodWhenUp;
@@ -30,7 +30,7 @@ export function Delta({ value, goodWhenUp = true, against }: { value: number | n
 
 /** A small line of the last values, for a headline number (decorative: the number and its change say it). */
 export function Sparkline({ values, className = "" }: { values: number[]; className?: string }) {
-  if (values.length < 2) return null;
+  if (values.length < 2 || values.every((v) => v === 0)) return null;
   const most = Math.max(1, ...values);
   const step = 100 / (values.length - 1);
   const points = values.map((v, i) => `${(i * step).toFixed(2)},${(30 - (v / most) * 26).toFixed(2)}`).join(" ");
@@ -151,6 +151,38 @@ export function Legend({ items }: { items: { label: string; tone: keyof typeof B
           {i.label}
         </li>
       ))}
+    </ul>
+  );
+}
+
+/** Small numbers side by side inside a panel, each a link to its list when it has one. */
+export function MiniStats({ items }: { items: { label: string; value: ReactNode; href?: string; tone?: "neutral" | "success" | "danger" | "warn" }[] }) {
+  const dot = { neutral: "bg-line-strong", success: "bg-success", danger: "bg-danger", warn: "bg-ember" } as const;
+  return (
+    <ul className="m-0 grid list-none grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line p-0 sm:grid-cols-3 xl:[grid-template-columns:repeat(auto-fit,minmax(110px,1fr))]">
+      {items.map((i) => {
+        const body = (
+          <>
+            <span className="flex items-center gap-1.5 text-[12px] font-semibold text-muted">
+              <span aria-hidden="true" className={`h-1.5 w-1.5 flex-none rounded-full ${dot[i.tone ?? "neutral"]}`} />
+              <span className="truncate">{i.label}</span>
+            </span>
+            <span className="text-[22px] leading-tight font-extrabold tabular-nums">{i.value}</span>
+          </>
+        );
+        const box = "flex h-full min-w-0 flex-col gap-1 bg-white px-3.5 py-3";
+        return (
+          <li key={i.label} className="min-w-0">
+            {i.href ? (
+              <Link href={i.href} className={`${box} text-midnight no-underline transition-colors hover:bg-sand hover:text-midnight`}>
+                {body}
+              </Link>
+            ) : (
+              <div className={box}>{body}</div>
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }
