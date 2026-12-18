@@ -43,7 +43,7 @@ test("the sign-in form and the admin run only scripts with the request's nonce",
   await page.getByLabel("Password", { exact: true }).fill(E2E.adminPassword);
   await page.getByRole("button", { name: "Sign in" }).click();
   await page.waitForURL((url) => url.pathname.startsWith("/admin"));
-  await page.getByRole("link", { name: /^Watching/ }).click();
+  await page.getByRole("navigation", { name: "Super admin" }).getByRole("link", { name: /^Watching/ }).click();
   // The health check reaches the real files host (FILES_BASE_URL) and waits up to 5 s for it:
   // the page can take that long on a runner where the host is slow.
   await expect(page.getByRole("heading", { level: 1, name: "Watching" })).toBeVisible({ timeout: 15_000 });
