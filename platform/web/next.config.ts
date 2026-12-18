@@ -35,6 +35,11 @@ const nextConfig: NextConfig = {
   // fails over 230 MB.
   outputFileTracingExcludes: { "/**": ["./public/**/*"] },
   experimental: {
+    // 284.3 A new server function loads only the route it answers. With Next.js's default it loaded
+    // every route's code first (about 4,900 files, 111 MB of JavaScript on a local build): 3 to 5
+    // seconds on a fast machine and 21 to 29 seconds for a cold start on Netlify, on every kind of
+    // page. A route's code now loads on its first request in that function instead.
+    preloadEntriesOnStart: false,
     // Turbopack's build cache stores a snapshot of the environment, secrets included.
     // Builds are fast enough without it, and no secret is ever written to disk.
     turbopackFileSystemCacheForBuild: false,
