@@ -256,8 +256,8 @@ describe("32 search engines", () => {
     expect(own.openGraph!.images).toEqual([{ url: "/docs/shopify/opengraph-image", width: 1200, height: 630, alt: "Connect Shopify · Yallapp" }]);
     expect(own.twitter!.images).toEqual(own.openGraph!.images);
     expect(pageMetadata({ description: "Home.", path: "/" })).toMatchObject({
-      title: { absolute: "Yallapp: make an app for your shop, school or delivery company" },
-      openGraph: { title: "Yallapp: make an app for your shop, school or delivery company" },
+      title: { absolute: "Yallapp: an app for your shop, school or delivery company" },
+      openGraph: { title: "Yallapp: an app for your shop, school or delivery company" },
     });
   });
 });

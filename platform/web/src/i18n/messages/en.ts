@@ -914,7 +914,7 @@ export const en = {
     },
   },
   meta: {
-    defaultTitle: "Yallapp: make an app for your shop, school or delivery company",
+    defaultTitle: "Yallapp: an app for your shop, school or delivery company",
     defaultDescription: "Branded apps for shops, schools, academies, restaurants, clinics, delivery and taxis, on Google Play, the App Store, Galaxy Store, AppGallery and GetApps.",
     solutionsTitle: "App builder solutions for every kind of business",
     solutionsDescription: "Yallapp app builder for academies, shops, restaurants, clinics, gyms, real estate, news, events and charities, with or without a website.",
