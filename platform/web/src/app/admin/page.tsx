@@ -271,7 +271,7 @@ export default async function OverviewPage({ searchParams }: PageProps<"/admin">
         </Notice>
       ) : null}
 
-      <section aria-label="Headline numbers" className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <section aria-label="Headline numbers" className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <KpiCard
           label={main ? `Revenue this month, ${main}` : "Revenue this month"}
           value={main ? money(monthTotal(11, main), main) : "–"}

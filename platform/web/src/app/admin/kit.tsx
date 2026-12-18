@@ -174,7 +174,7 @@ export function MiniStats({ items, columns = 3 }: { items: { label: string; valu
         );
         const box = "flex h-full min-w-0 flex-col gap-1 bg-white px-3.5 py-3";
         return (
-          <li key={i.label} className="min-w-0 border-e border-b border-line">
+          <li key={i.label} className="min-w-0 border-e border-b border-line max-sm:last:odd:col-span-2">
             {i.href ? (
               <Link href={i.href} className={`${box} text-midnight no-underline transition-colors hover:bg-sand hover:text-midnight`}>
                 {body}
@@ -191,10 +191,11 @@ export function MiniStats({ items, columns = 3 }: { items: { label: string; valu
 }
 
 /** A row of filters (Queued, Building, All…): one white box with the chosen one in Midnight. */
-export const tabsBox = "flex w-fit max-w-full flex-wrap gap-1 rounded-xl border border-line bg-white p-1";
+// One row that scrolls sideways on a phone; it wraps from the small breakpoint up.
+export const tabsBox = "flex w-fit max-w-full gap-1 overflow-x-auto rounded-xl border border-line bg-white p-1 [scrollbar-width:none] sm:flex-wrap";
 
 export function tabClass(current: boolean): string {
-  return `flex h-8 items-center gap-1.5 rounded-lg px-3 text-[13.5px] whitespace-nowrap no-underline transition-colors ${
+  return `flex h-8 flex-none items-center gap-1.5 rounded-lg px-3 text-[13.5px] whitespace-nowrap no-underline transition-colors ${
     current ? "bg-midnight font-semibold text-ivory hover:text-ivory" : "text-ink-3 hover:bg-sand hover:text-midnight"
   }`;
 }
@@ -208,5 +209,20 @@ export function EmptyRow({ children, icon = "inbox" }: { children: ReactNode; ic
       </span>
       <p className="m-0 max-w-[520px] text-[15px] text-muted">{children}</p>
     </div>
+  );
+}
+
+/** Filter links in the admin's tab box, the current one marked; `count` shows beside the name. The
+ *  admin's twin of the dashboard's chip links (same props), so a page can swap one for the other. */
+export function TabLinks({ label, items }: { label: string; items: { href: string; label: ReactNode; count?: number; current: boolean }[] }) {
+  return (
+    <nav aria-label={label} className={tabsBox}>
+      {items.map((item) => (
+        <Link key={item.href} href={item.href} aria-current={item.current ? "page" : undefined} className={tabClass(item.current)}>
+          {item.label}
+          {item.count !== undefined ? <span className="tabular-nums opacity-70">{item.count}</span> : null}
+        </Link>
+      ))}
+    </nav>
   );
 }

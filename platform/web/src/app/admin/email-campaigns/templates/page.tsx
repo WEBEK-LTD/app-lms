@@ -25,7 +25,7 @@ export default async function TemplatesPage() {
         description="Ready-made designs in Yallapp's look, and the designs your team saved from the builder (Save as template)."
         actions={
           editable ? (
-            <Link href="/admin/email-campaigns/new" className={`${btn.main} h-11`}>
+            <Link href="/admin/email-campaigns/new" className={`${btn.primary} h-11`}>
               <Icon name="add" size={20} />
               New campaign
             </Link>
