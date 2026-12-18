@@ -216,8 +216,9 @@ function usePixels(on: boolean): PublicPixels | null {
 
 /** In the root layout: the banner when the visitor hasn't chosen, and the pixels once allowed. */
 export function SitePixels() {
-  const pathname = usePathname();
-  const on = pixelsOnPath(pathname);
+  // Null outside the app's router (a page drawn on its own): then nothing runs.
+  const pathname = usePathname() ?? "";
+  const on = pathname !== "" && pixelsOnPath(pathname);
   const pixels = usePixels(on);
   const consent = useSyncExternalStore(onConsent, readConsent, () => "necessary" as Consent);
   const [reopened, setReopened] = useState(false);
@@ -296,8 +297,8 @@ export function SitePixels() {
 
 /** The footer's "Cookie settings": opens the banner again; shown only while a pixel is set. */
 export function CookieSettingsButton({ lang, className = "" }: { lang: Lang; className?: string }) {
-  const pathname = usePathname();
-  const pixels = usePixels(pixelsOnPath(pathname));
+  const pathname = usePathname() ?? "";
+  const pixels = usePixels(pathname !== "" && pixelsOnPath(pathname));
   if (!pixels || !hasPixels(pixels)) return null;
   return (
     <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN))} className={`cursor-pointer border-0 bg-transparent p-0 text-start ${className}`}>
