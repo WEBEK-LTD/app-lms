@@ -35,11 +35,10 @@ export function SettingsTabs({ attention = {} }: { attention?: Record<string, bo
         {current ? <span aria-hidden="true" className="absolute inset-y-2.5 start-0 hidden w-[3px] rounded-full bg-ember lg:block" /> : null}
         <span
           aria-hidden="true"
-          className={`hidden h-7 w-7 flex-none items-center justify-center rounded-lg transition-colors lg:flex ${current ? "bg-white text-ember shadow-[0_1px_2px_rgba(14,13,36,0.08)]" : "bg-sand text-ink-3 group-hover:bg-white group-hover:text-midnight"}`}
+          className={`flex h-6 w-6 flex-none items-center justify-center rounded-md transition-colors lg:h-7 lg:w-7 lg:rounded-lg ${current ? "bg-white text-ember shadow-[0_1px_2px_rgba(14,13,36,0.08)]" : "bg-sand text-ink-3 group-hover:bg-white group-hover:text-midnight"}`}
         >
           <Icon name={icon} size={17} />
         </span>
-        <Icon name={icon} size={17} className={`lg:hidden ${current ? "text-ember" : "text-muted"}`} />
         <span className="min-w-0 flex-1 truncate">{label}</span>
         {check ? (
           <span className="flex-none rounded-full bg-peach-soft px-1.5 py-0.5 text-[10.5px] font-bold text-ember">
@@ -57,7 +56,7 @@ export function SettingsTabs({ attention = {} }: { attention?: Record<string, bo
   return (
     <nav aria-label="Settings pages" className="lg:sticky lg:top-24">
       <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 lg:mx-0 lg:max-h-[calc(100vh-8rem)] lg:flex-col lg:gap-0 lg:overflow-y-auto lg:rounded-2xl lg:border lg:border-line lg:bg-white lg:p-2">
-        <label className="mb-2 hidden h-10 items-center gap-2 rounded-xl border border-line bg-sand px-3 text-muted transition-colors focus-within:border-midnight lg:flex">
+        <label className="mb-2 hidden h-10 flex-none items-center gap-2 rounded-xl border border-line bg-sand px-3 text-muted transition-colors focus-within:border-midnight lg:flex">
           <Icon name="search" size={18} />
           <span className="sr-only">Find a setting</span>
           <input
@@ -70,13 +69,13 @@ export function SettingsTabs({ attention = {} }: { attention?: Record<string, bo
         </label>
         {!words ? item("/admin/settings", "All settings", "settings", false) : null}
         {groups.map(({ group, pages }) => (
-          <div key={group} className="flex gap-1.5 lg:mt-1 lg:flex-col lg:gap-0.5 lg:border-t lg:border-line-soft lg:pt-2">
+          <div key={group} className="flex flex-none gap-1.5 lg:mt-1 lg:flex-col lg:gap-0.5 lg:border-t lg:border-line-soft lg:pt-2">
             <span className="hidden px-2 pt-0.5 pb-1 text-[11px] font-bold tracking-[0.08em] text-muted uppercase lg:block">{group}</span>
             {pages.map((p) => item(p.href, p.label, p.icon, Boolean(attention[p.href])))}
           </div>
         ))}
         {others.length ? (
-          <div className="hidden flex-col gap-0.5 lg:mt-1 lg:flex lg:border-t lg:border-line-soft lg:pt-2">
+          <div className="hidden flex-none flex-col gap-0.5 lg:mt-1 lg:flex lg:border-t lg:border-line-soft lg:pt-2">
             <span className="px-2 pt-0.5 pb-1 text-[11px] font-bold tracking-[0.08em] text-muted uppercase">On their own pages</span>
             {others.map((p) => item(p.href, p.label, p.icon, false, true))}
           </div>
