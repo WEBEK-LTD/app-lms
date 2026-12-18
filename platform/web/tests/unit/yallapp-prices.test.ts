@@ -249,7 +249,7 @@ describe("52 caches keep one copy per country", () => {
       const rule = rules.find((r) => r.source === page);
       expect(rule, page).toBeDefined();
       expect(rule!.headers).toEqual([
-        { key: "Netlify-Vary", value: "header=X-Yallapp-Client-Country|X-Country|CF-IPCountry,cookie=yallapp_session|yallapp_manage,country=eg" },
+        { key: "Netlify-Vary", value: "query=q|kind|price|sort|designer|period|demo|download,header=X-Yallapp-Client-Country|X-Country|CF-IPCountry,cookie=yallapp_session|yallapp_manage,country=eg" },
         { key: "Netlify-CDN-Cache-Control", value: `public, durable, s-maxage=${CACHE_SECONDS}, stale-while-revalidate=86400` },
       ]);
     }

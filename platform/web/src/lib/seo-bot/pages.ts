@@ -64,9 +64,6 @@ export function pageKind(path: string): string {
   return kindOfPath(path);
 }
 
-/** Pages that carry structured data (JSON-LD) as they are built in src/site; the others don't. */
-const WITHOUT_JSON_LD = new Set(["/solutions", "/docs", "/developers", "/terms", "/privacy", "/refund", "/delete-account"]);
-
 /** The editable content behind a page's heading and first paragraph (lib/content/site.ts). */
 const CONTENT_KEYS: Record<string, string> = {
   "/features": "features",
@@ -244,7 +241,8 @@ export async function pageFacts(store: DataStore, page: SeoPage, now: Date): Pro
     builtInDescription: description,
     canonical: Boolean(meta.alternates?.canonical),
     hreflang: LANGS.every((l) => Boolean(languages[l])) && Boolean(languages["x-default"]),
-    jsonLd: !WITHOUT_JSON_LD.has(page.path),
+    // 285 Every page built in src/site carries structured data now (a breadcrumb at least); the list of pages without it had gone stale.
+    jsonLd: true,
     ...(more.h1 !== undefined ? { h1: more.h1 } : {}),
     summary: more.summary ? more.summary.slice(0, 1000) : null,
     distinguish: more.distinguish.filter(Boolean).slice(0, 4),
