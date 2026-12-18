@@ -3137,3 +3137,40 @@ body:has([data-first-steps-pill]) [data-studio-layers-list] {
     transform: scale(0.95);
   }
 }
+/* Admin: a page's blocks fade in once, one after another (opacity only: a moving block would hold a
+   drawer or dialog inside it in place of the window); a chart's bars grow from their base; the New menu
+   opens with a short fade. */
+.admin-page > * {
+  animation: kit-fade-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.admin-page > :nth-child(2) {
+  animation-delay: 40ms;
+}
+.admin-page > :nth-child(3) {
+  animation-delay: 80ms;
+}
+.admin-page > :nth-child(4) {
+  animation-delay: 120ms;
+}
+.admin-page > :nth-child(n + 5) {
+  animation-delay: 160ms;
+}
+.admin-bar {
+  transform-origin: center bottom;
+  animation: admin-bar 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.admin-pop:not([hidden]) {
+  animation: kit-fade-in 0.14s ease-out both;
+}
+@keyframes admin-bar {
+  from {
+    transform: scaleY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-page > *,
+  .admin-bar,
+  .admin-pop:not([hidden]) {
+    animation: none;
+  }
+}

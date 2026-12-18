@@ -203,15 +203,6 @@ export default async function ClientsPage({ searchParams }: PageProps<"/admin/cl
     <>
       <div className="flex flex-wrap items-center gap-3">
         <div className="flex min-w-0 flex-col gap-1">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-[13px] font-semibold text-muted">
-            <Link href="/admin" className="text-muted no-underline hover:text-midnight">
-              Admin
-            </Link>
-            <Icon name="chevron_right" size={16} />
-            <span aria-current="page" className="text-midnight">
-              Clients
-            </span>
-          </nav>
           <h1 className="m-0 text-[28px] font-extrabold">Clients</h1>
         </div>
         {may("clients.edit") ? (
