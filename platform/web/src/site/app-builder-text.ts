@@ -23,6 +23,12 @@ export interface AppBuilderWords {
   intro: string;
   start: string;
   demo: string;
+  /** The hero's two notices: the app on the store, and its colours being chosen. */
+  stageLive: string;
+  stageLiveSub: string;
+  stageBrand: string;
+  stageBrandSub: string;
+  storesLabel: string;
   sourcesTitle: string;
   sourcesText: string;
   sources: { title: string; text: string }[];
@@ -60,6 +66,10 @@ export interface LifetimeWords {
   eyebrow: string;
   title: string;
   intro: string;
+  /** The hero's plan, year after year. */
+  stagePlan: string;
+  stagePaid: string;
+  stageNone: string;
   pricesTitle: string;
   pricesText: string;
   /** "Get {plan} for life". */
@@ -93,6 +103,11 @@ export const APP_BUILDER: Record<Lang, AppBuilderWords> = {
       "Make a real app for your business, with your name, logo and colours, from the website you already run, from your online store's platform or with no website at all. We publish it for you on Google Play, the App Store, Galaxy Store, AppGallery and GetApps.",
     start: "Start building your app",
     demo: "Try a demo app",
+    stageLive: "Published",
+    stageLiveSub: "Google Play and the App Store",
+    stageBrand: "Your colours",
+    stageBrandSub: "Your name and logo",
+    storesLabel: "The five app stores",
     sourcesTitle: "Build from what you already have",
     sourcesText: "Your app's content comes from where you keep it today, and stays up to date by itself.",
     sources: [
@@ -153,6 +168,11 @@ export const APP_BUILDER: Record<Lang, AppBuilderWords> = {
       "اصنع تطبيقًا حقيقيًا لنشاطك باسمك وشعارك وألوانك، من موقعك الحالي أو من منصة متجرك أو بدون موقع على الإطلاق. وننشره لك على Google Play وApp Store وGalaxy Store وAppGallery وGetApps.",
     start: "ابدأ بناء تطبيقك",
     demo: "جرّب تطبيقًا تجريبيًا",
+    stageLive: "تم النشر",
+    stageLiveSub: "Google Play وApp Store",
+    stageBrand: "ألوانك",
+    stageBrandSub: "اسمك وشعارك",
+    storesLabel: "متاجر التطبيقات الخمسة",
     sourcesTitle: "ابنِ من الذي عندك",
     sourcesText: "يأتي محتوى تطبيقك من المكان الذي تحفظه فيه اليوم، ويبقى محدّثًا وحده.",
     sources: [
@@ -213,6 +233,11 @@ export const APP_BUILDER: Record<Lang, AppBuilderWords> = {
       "İşletmen için adın, logon ve renklerinle gerçek bir uygulama yap: mevcut web sitenden, mağaza platformundan ya da hiç web sitesi olmadan. Google Play, App Store, Galaxy Store, AppGallery ve GetApps'te senin için yayınlarız.",
     start: "Uygulamanı oluşturmaya başla",
     demo: "Demo uygulamayı dene",
+    stageLive: "Yayında",
+    stageLiveSub: "Google Play ve App Store",
+    stageBrand: "Senin renklerin",
+    stageBrandSub: "Adın ve logon",
+    storesLabel: "Beş uygulama mağazası",
     sourcesTitle: "Elindekinden oluştur",
     sourcesText: "Uygulamanın içeriği bugün tuttuğun yerden gelir ve kendiliğinden güncel kalır.",
     sources: [
@@ -274,6 +299,9 @@ export const LIFETIME: Record<Lang, LifetimeWords> = {
     title: "The lifetime app builder: pay once, keep your plan",
     intro:
       "One payment and your Yallapp plan is yours, with nothing to renew, year after year. The same app builder for Android and iOS apps, on the app's plans and Yallapp Studio's alike.",
+    stagePlan: "Your plan",
+    stagePaid: "Paid once",
+    stageNone: "Nothing to renew",
     pricesTitle: "Lifetime prices",
     pricesText: "Each plan sold for life, at its one-time price.",
     choose: "Get {plan} for life",
@@ -309,6 +337,9 @@ export const LIFETIME: Record<Lang, LifetimeWords> = {
     title: "منشئ التطبيقات مدى الحياة: ادفع مرة واحدة، وباقتك لك",
     intro:
       "دفعة واحدة وتصبح باقة Yallapp لك، ولا شيء تجدّده عامًا بعد عام. منشئ تطبيقات أندرويد وiOS نفسه، على باقات التطبيق وباقات Yallapp Studio على حد سواء.",
+    stagePlan: "باقتك",
+    stagePaid: "دُفعت مرة واحدة",
+    stageNone: "لا شيء تجدّده",
     pricesTitle: "أسعار مدى الحياة",
     pricesText: "كل باقة تُباع مدى الحياة، بسعرها لمرة واحدة.",
     choose: "احصل على {plan} مدى الحياة",
@@ -344,6 +375,9 @@ export const LIFETIME: Record<Lang, LifetimeWords> = {
     title: "Ömür boyu uygulama oluşturucu: bir kez öde, paketin senin",
     intro:
       "Tek ödemeyle Yallapp paketin senin olur; yıllar boyunca yenilenecek bir şey yok. Android ve iOS için aynı uygulama oluşturucu, uygulamanın paketlerinde de Yallapp Studio'nunkilerde de.",
+    stagePlan: "Paketin",
+    stagePaid: "Bir kez ödendi",
+    stageNone: "Yenilenecek bir şey yok",
     pricesTitle: "Ömür boyu fiyatlar",
     pricesText: "Ömür boyu satılan her paket, tek seferlik fiyatıyla.",
     choose: "{plan} paketini ömür boyu al",

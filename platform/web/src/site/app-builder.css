@@ -1,0 +1,638 @@
+/*
+ * 288 /app-builder and /lifetime-app-builder (src/site/app-builder.tsx).
+ * The night hero and its stage of real screens, the marquee of apps, the
+ * cards' pictures and the motion: solid colours and lines only (no glow,
+ * no gradient). Everything moves only for people who don't ask for less
+ * motion, and the scroll reveals only where the browser ties animations
+ * to scrolling; elsewhere the page simply shows.
+ */
+
+.ab-night {
+  position: relative;
+  overflow: hidden;
+  background: #0e0d24;
+  color: #fff;
+}
+/* A fine grid of lines behind the hero: the builder's canvas. */
+.ab-night::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M56 0H0v56' fill='none' stroke='%23ffffff' stroke-opacity='.05'/%3E%3C/svg%3E");
+  background-size: 56px 56px;
+  pointer-events: none;
+}
+.ab-wrap {
+  position: relative;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+@media (min-width: 640px) {
+  .ab-wrap {
+    padding-inline: 24px;
+  }
+}
+.ab-hero {
+  display: grid;
+  gap: 48px;
+  align-items: center;
+  padding-block: 56px 72px;
+}
+@media (min-width: 1024px) {
+  .ab-hero {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    padding-block: 88px 104px;
+  }
+}
+.ab-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  height: 32px;
+  padding-inline: 14px;
+  border: 1px solid #2e2c4a;
+  border-radius: 999px;
+  background: #18172f;
+  color: #ffbb9c;
+  font-size: 13px;
+  font-weight: 700;
+}
+.ab-title {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.04;
+  font-weight: 800;
+  letter-spacing: -1.4px;
+  text-wrap: balance;
+}
+@media (min-width: 640px) {
+  .ab-title {
+    font-size: 58px;
+    letter-spacing: -2px;
+  }
+}
+/* The search's words in the title, underlined in ember. */
+.ab-title em {
+  font-style: normal;
+  color: #ff5a1f;
+}
+.ab-lead {
+  margin: 0;
+  max-width: 600px;
+  color: #c9c6dc;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.ab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 54px;
+  padding-inline: 24px;
+  border-radius: 14px;
+  background: #ff5a1f;
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+.ab-btn:hover {
+  background: #ff6f3c;
+  color: #fff;
+  transform: translateY(-2px);
+}
+.ab-btn-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 54px;
+  padding-inline: 22px;
+  border: 1px solid #3d3a5c;
+  border-radius: 14px;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+.ab-btn-line:hover {
+  border-color: #fff;
+  color: #fff;
+}
+
+/* The stage: three real screens, fanned, each floating on its own beat. */
+.ab-stage {
+  position: relative;
+  height: 440px;
+  max-width: 560px;
+  width: 100%;
+  margin-inline: auto;
+}
+@media (min-width: 640px) {
+  .ab-stage {
+    height: 520px;
+  }
+}
+.ab-ph {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 170px;
+  --x: -50%;
+  --r: 0deg;
+  transform: translate(var(--x), -50%) rotate(var(--r));
+}
+@media (min-width: 640px) {
+  .ab-ph {
+    width: 214px;
+  }
+}
+.ab-ph-1 {
+  --x: -118%;
+  --r: -7deg;
+  z-index: 1;
+}
+.ab-ph-2 {
+  z-index: 3;
+}
+.ab-ph-3 {
+  --x: 18%;
+  --r: 7deg;
+  z-index: 2;
+}
+.ab-ph-1,
+.ab-ph-3 {
+  top: 54%;
+}
+@media (max-width: 420px) {
+  .ab-ph-1 {
+    --x: -105%;
+  }
+  .ab-ph-3 {
+    --x: 5%;
+  }
+}
+/* A notice on the stage: a small white card. */
+.ab-note {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #fff;
+  color: #0e0d24;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
+  white-space: nowrap;
+}
+.ab-note small {
+  display: block;
+  color: #6e6a82;
+  font-size: 11px;
+  font-weight: 600;
+}
+.ab-note-a {
+  top: 9%;
+  inset-inline-start: 0;
+}
+.ab-note-b {
+  bottom: 8%;
+  inset-inline-end: 0;
+}
+.ab-note-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 10px;
+  background: #f4efe6;
+}
+.ab-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #1f8a5b;
+  color: #fff;
+}
+/* The brand's colours being chosen: each swatch takes its turn. */
+.ab-swatches {
+  display: flex;
+  gap: 6px;
+}
+.ab-swatches i {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+/* The marquee of apps: real screens with their kind under them. */
+.ab-apps .marquee-list {
+  gap: 20px;
+  padding-inline-end: 20px;
+}
+.ab-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 150px;
+  color: var(--color-midnight);
+  text-decoration: none;
+}
+.ab-app .phone {
+  transition: transform 0.3s ease;
+}
+.ab-app:hover .phone {
+  transform: translateY(-6px);
+}
+.ab-app span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding-inline: 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-white);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* A card's picture: a tinted panel above its words. */
+.ab-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 24px;
+  background: var(--color-white);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+.ab-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--color-midnight) 35%, transparent);
+}
+.ab-pic {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 176px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-ivory);
+}
+.ab-pic .brand-chip {
+  height: 44px;
+  padding-inline: 14px;
+}
+.ab-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+}
+/* The no-website card: the dashboard's real page editor, cropped. */
+.ab-shot {
+  position: absolute;
+  inset: 20px -30px -40px 24px;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-white);
+  box-shadow: 0 8px 24px rgb(14 13 36 / 0.08);
+}
+
+/* The editor and the app, side by side. */
+.ab-duo {
+  position: relative;
+  padding-bottom: 40px;
+}
+.ab-duo .ab-duo-phone {
+  position: absolute;
+  bottom: 0;
+  inset-inline-end: -8px;
+  width: 150px;
+}
+@media (min-width: 640px) {
+  .ab-duo .ab-duo-phone {
+    width: 190px;
+    inset-inline-end: -24px;
+  }
+}
+.ab-feat {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--color-line);
+}
+.ab-feat:last-child {
+  border-bottom: 0;
+}
+.ab-feat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 12px;
+  background: var(--color-ivory);
+  color: var(--color-midnight);
+}
+
+/* The steps, joined by a line that draws itself as the steps come into view. */
+.ab-steps {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 900px) {
+  .ab-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .ab-steps::before {
+    content: "";
+    position: absolute;
+    top: 33px;
+    inset-inline: 16% 16%;
+    height: 2px;
+    background: var(--color-line);
+  }
+  .ab-steps::after {
+    content: "";
+    position: absolute;
+    top: 33px;
+    inset-inline-start: 16%;
+    width: 68%;
+    height: 2px;
+    background: #ff5a1f;
+    transform-origin: left center;
+  }
+  .ab-steps:dir(rtl)::after {
+    transform-origin: right center;
+  }
+}
+.ab-num {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  height: 66px;
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  background: var(--color-white);
+  color: var(--color-midnight);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+/* The lifetime page's stage: the plan, year after year, paid once. */
+.ab-plan {
+  position: relative;
+  z-index: 2;
+  width: min(380px, 100%);
+  margin-inline: auto;
+  padding: 22px;
+  border-radius: 24px;
+  background: #fff;
+  color: #0e0d24;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.3);
+}
+.ab-plan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #ebe6dc;
+}
+.ab-year {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 12px;
+  border-bottom: 1px dashed #ebe6dc;
+  font-size: 15px;
+}
+.ab-year:last-child {
+  border-bottom: 0;
+}
+.ab-year b {
+  font-weight: 800;
+}
+.ab-year .is-paid {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #c2410c;
+  font-weight: 800;
+}
+.ab-year .is-none {
+  color: #8a8599;
+  font-weight: 600;
+}
+.ab-plan-phone {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  inset-inline-end: -10px;
+  width: 170px;
+  transform: translateY(-50%) rotate(6deg);
+  opacity: 0.95;
+}
+@media (max-width: 639px) {
+  .ab-plan-phone {
+    display: none;
+  }
+}
+
+/* Motion: only for people who don't ask for less. */
+@media (prefers-reduced-motion: no-preference) {
+  .ab-ph {
+    animation: ab-float 7s ease-in-out infinite;
+  }
+  .ab-ph-1 {
+    animation-delay: -2.3s;
+  }
+  .ab-ph-3 {
+    animation-delay: -4.6s;
+  }
+  .ab-note-a {
+    animation:
+      ab-pop 0.7s 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+      ab-bob 6s 1.2s ease-in-out infinite;
+  }
+  .ab-note-b {
+    animation:
+      ab-pop 0.7s 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+      ab-bob 6s 1.6s ease-in-out infinite reverse;
+  }
+  .ab-swatches i {
+    animation: ab-pick 6s ease-in-out infinite;
+  }
+  .ab-swatches i:nth-child(2) {
+    animation-delay: 1.5s;
+  }
+  .ab-swatches i:nth-child(3) {
+    animation-delay: 3s;
+  }
+  .ab-swatches i:nth-child(4) {
+    animation-delay: 4.5s;
+  }
+  .ab-hero-text > * {
+    animation: ab-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .ab-hero-text > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .ab-hero-text > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .ab-hero-text > :nth-child(4) {
+    animation-delay: 0.24s;
+  }
+  .ab-hero-text > :nth-child(5) {
+    animation-delay: 0.32s;
+  }
+  .ab-year {
+    animation: ab-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .ab-year:nth-child(1) {
+    animation-delay: 0.4s;
+  }
+  .ab-year:nth-child(2) {
+    animation-delay: 0.7s;
+  }
+  .ab-year:nth-child(3) {
+    animation-delay: 1s;
+  }
+  .ab-year:nth-child(4) {
+    animation-delay: 1.3s;
+  }
+  .ab-year:nth-child(5) {
+    animation-delay: 1.6s;
+  }
+  .ab-plan-phone {
+    animation: ab-float-plan 8s ease-in-out infinite;
+  }
+  /* The sections rise into view as they're scrolled to, where the browser ties animations to scrolling. */
+  @supports (animation-timeline: view()) {
+    .ab-rise {
+      animation: ab-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    @media (min-width: 900px) {
+      .ab-steps::after {
+        animation: ab-draw linear both;
+        animation-timeline: view();
+        animation-range: entry 40% cover 45%;
+      }
+    }
+  }
+}
+@keyframes ab-float {
+  0%,
+  100% {
+    transform: translate(var(--x), -50%) rotate(var(--r));
+  }
+  50% {
+    transform: translate(var(--x), calc(-50% - 12px)) rotate(var(--r));
+  }
+}
+@keyframes ab-float-plan {
+  0%,
+  100% {
+    transform: translateY(-50%) rotate(6deg);
+  }
+  50% {
+    transform: translateY(calc(-50% - 10px)) rotate(6deg);
+  }
+}
+@keyframes ab-pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ab-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -6px;
+  }
+}
+@keyframes ab-pick {
+  0%,
+  20%,
+  100% {
+    outline-color: transparent;
+    scale: 1;
+  }
+  6%,
+  14% {
+    outline-color: #0e0d24;
+    scale: 1.12;
+  }
+}
+@keyframes ab-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ab-rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ab-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
