@@ -3,6 +3,7 @@ import type { PlatformSetting, PlatformSettingKey } from "@/lib/data/types";
 import { appUrl, blobsMode, buildPipelineToken, dataMode, mediaBaseUrl, mediaMode, otpSenderConfig, smtpConfig, superAdminEmails } from "@/lib/env";
 import { isYallappProvider, PROVIDER_NAME } from "@/lib/payments/provider";
 import type { SettingsPageHref } from "./pages";
+import { pixelNames, publicPixels } from "@/lib/ads/pixels";
 
 /** 95.1 What the settings pages show without a saved setting, and each page's state on the first settings page. */
 
@@ -89,6 +90,11 @@ export function settingsSummary(settings: Map<PlatformSettingKey, PlatformSettin
     },
     "/admin/settings/store-platforms": { now: partners === 2 ? "Salla and Zid are set." : partners === 1 ? (get("sallaApp") ? "Salla is set, Zid isn't." : "Zid is set, Salla isn't.") : "Neither is set.", attention: false },
     "/admin/settings/app-defaults": { now: get("appDefaults") ? "Set here." : "The built-in defaults.", attention: false },
+    // 287 Off is fine: no pixel, no banner.
+    "/admin/settings/ads": (() => {
+      const names = pixelNames(publicPixels(get("adPixels")?.value));
+      return { now: names.length ? `${names.join(", ")}, behind the cookie banner.` : "No pixel: the website loads none and shows no cookie banner.", attention: false };
+    })(),
     "/admin/settings/maps": { now: get("maps") ? "Set: ride, delivery and food apps show the map." : "No map: ride, delivery and food apps draw the places without one.", attention: !get("maps") },
     // 135.6 The day's rates customers see prices with; a failed read keeps the last good ones.
     "/admin/settings/currencies": {

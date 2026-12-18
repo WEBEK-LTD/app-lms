@@ -57,6 +57,7 @@ import { savePlanAvailabilityAction } from "./admin-switches";
 import { checkMediaGate, gateRequest } from "@/lib/media/check";
 import { getMediaStorage, localMediaDisk } from "@/lib/media/storage";
 import { clearPlatformSettingsCache, encryptSetting, getPlans, platformSetting, resolvedOtpSenderConfig, yallappAccountFor } from "@/lib/settings/platform";
+import { hasPixels, parseAdPixels, publicPixels } from "@/lib/ads/pixels";
 
 const str = (formData: FormData, name: string) => String(formData.get(name) ?? "").trim();
 
@@ -77,6 +78,7 @@ const SETTING_LABELS: Partial<Record<PlatformSettingKey, string>> = {
   zidApp: "Zid partner app",
   storagePacks: "storage packs",
   maps: "the map for ride, delivery and food apps",
+  adPixels: "the website's ad pixels",
   courierHub: "Yallapp Courier",
   exchangeRates: "the day's exchange rates",
   rateOverrides: "the team's exchange rates",
@@ -126,6 +128,8 @@ export async function resetPlatformSettingAction(formData: FormData): Promise<vo
     await save(key, null, admin);
     revalidatePath("/admin/publishing");
   }
+  // 287 The map's "Remove the map" did nothing before; the pixels' "Remove every pixel" takes the banner off too.
+  if (key === "maps" || key === "adPixels") await save(key, null, admin);
   // 25 Without the partner app, stores can't connect (connected ones can't renew their tokens).
   if (key === "sallaApp" || key === "zidApp") {
     await save(key, null, admin);
@@ -941,6 +945,21 @@ export async function saveMapsSettingAction(_: FormState, formData: FormData): P
   return { ok: true, message: "Saved. Ride, delivery and food apps show the map the next time they open.", values };
 }
 
+
+/** 287 The website's ad pixels: Meta, Google (Ads or Analytics) and TikTok, each one empty for off; all empty removes the setting. */
+export async function saveAdPixelsAction(_: FormState, formData: FormData): Promise<FormState> {
+  const admin = await requireAdmin("settings.edit");
+  const values = { metaPixelId: str(formData, "metaPixelId"), googleTagId: str(formData, "googleTagId"), googleSignUpLabel: str(formData, "googleSignUpLabel"), tiktokPixelId: str(formData, "tiktokPixelId") };
+  const parsed = parseAdPixels(values);
+  if (!parsed.ok) return { errors: parsed.errors, values };
+  const any = hasPixels(publicPixels(parsed.value));
+  await save("adPixels", any ? parsed.value : null, admin);
+  return {
+    ok: true,
+    message: any ? "Saved. Visitors see the cookie banner within five minutes; the pixels load for those who allow them." : "Saved: no pixel is set, so the website shows no cookie banner and loads none.",
+    values,
+  };
+}
 
 // 135.6 Currencies: the day's rates (read now) and the team's own rates.
 

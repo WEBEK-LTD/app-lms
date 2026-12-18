@@ -2377,6 +2377,11 @@ details[open] > .kit-fold-body,
   }
 }
 
+/* 287 While the cookie banner shows (components/site-pixels.tsx), the live activity card steps aside. */
+html[data-consent-open] [data-live-activity] {
+  display: none;
+}
+
 /*
  * The home page's hero (src/site/home.tsx, home-motion.tsx): a stage in the site's theme (Ivory light, Midnight dark)
  * with a slow Ember glow, a fine grid and a little grain; the title's
