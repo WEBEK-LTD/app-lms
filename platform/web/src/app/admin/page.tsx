@@ -459,6 +459,7 @@ export default async function OverviewPage({ searchParams }: PageProps<"/admin">
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel id="h-builds" title="Builds in the last 7 days" description="Ready and failed builds each day of the last 14" link={{ href: "/admin/builds", label: "Build queue" }}>
           <MiniStats
+            columns={5}
             items={[
               { label: "Queued", value: buildsWeek.queued, href: "/admin/builds?status=queued" },
               { label: "Building", value: buildsWeek.running, href: "/admin/builds?status=building" },

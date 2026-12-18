@@ -156,23 +156,25 @@ export function Legend({ items }: { items: { label: string; tone: keyof typeof B
 }
 
 /** Small numbers side by side inside a panel, each a link to its list when it has one. */
-export function MiniStats({ items }: { items: { label: string; value: ReactNode; href?: string; tone?: "neutral" | "success" | "danger" | "warn" }[] }) {
+export function MiniStats({ items, columns = 3 }: { items: { label: string; value: ReactNode; href?: string; tone?: "neutral" | "success" | "danger" | "warn" }[]; columns?: 3 | 5 }) {
   const dot = { neutral: "bg-line-strong", success: "bg-success", danger: "bg-danger", warn: "bg-ember" } as const;
   return (
-    <ul className="m-0 grid list-none grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line p-0 sm:grid-cols-3 xl:[grid-template-columns:repeat(auto-fit,minmax(110px,1fr))]">
+    // Each cell draws its end and bottom lines; the grid reaches 1px past the box, which hides the outer ones.
+    <div className="overflow-hidden rounded-xl border border-line bg-white">
+    <ul className={`-me-px -mb-px grid list-none p-0 ${columns === 5 ? "grid-cols-2 sm:grid-cols-5" : "grid-cols-2 sm:grid-cols-3"}`}>
       {items.map((i) => {
         const body = (
           <>
             <span className="flex items-center gap-1.5 text-[12px] font-semibold text-muted">
               <span aria-hidden="true" className={`h-1.5 w-1.5 flex-none rounded-full ${dot[i.tone ?? "neutral"]}`} />
-              <span className="truncate">{i.label}</span>
+              <span className="min-w-0">{i.label}</span>
             </span>
             <span className="text-[22px] leading-tight font-extrabold tabular-nums">{i.value}</span>
           </>
         );
         const box = "flex h-full min-w-0 flex-col gap-1 bg-white px-3.5 py-3";
         return (
-          <li key={i.label} className="min-w-0">
+          <li key={i.label} className="min-w-0 border-e border-b border-line">
             {i.href ? (
               <Link href={i.href} className={`${box} text-midnight no-underline transition-colors hover:bg-sand hover:text-midnight`}>
                 {body}
@@ -184,5 +186,6 @@ export function MiniStats({ items }: { items: { label: string; value: ReactNode;
         );
       })}
     </ul>
+    </div>
   );
 }
