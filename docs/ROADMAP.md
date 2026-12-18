@@ -5788,7 +5788,8 @@ The customer dashboard hung now and then for 15 to 25 seconds. In Netlify's logs
 | Done | What | Tests |
 | --- | --- | --- |
 | [x] | 284.1 A connect gives up after 4 seconds (`CONNECT_TIMEOUT_MS`, was 10) and a query whose connect failed (timed out, or the server had no connection free) is tried up to three times (`CONNECT_TRIES`). It was never sent, so trying again is safe. A query whose connection dropped mid-way is still tried only once more. One rule (`withRetry`) for Yallapp's store and the Community's pool | `phase284-db-connect.test.ts`, `phase274-community-pool.test.ts` |
-| [ ] | 284.2 On the live site after the deploy: the dashboard's slowest requests in Netlify's logs (p99, and requests ending in 499 or "connect ETIMEDOUT") compared with the 7 days before | — |
+| [x] | 284.2 On the live site after the deploy: the dashboard's slowest requests in Netlify's logs (p99, and requests ending in 499 or "connect ETIMEDOUT") compared with the 7 days before. Measured 18 Dec, the 24 hours after the deploy against the 6 days the logs still hold before it: "connect ETIMEDOUT" none (many before), 500s 0 (32), 499s 128 = 0.23% of requests (1,670 = 0.80%), 504s 16 = 0.03% (156 = 0.08%). Not better: /dashboard p99 25.6 s over 12 requests (6.3 s over 52); its slowest are first answers after a cold start, which take 21 to 29 s before and after the deploy, on pages that use no database too | Netlify observability logs |
+| [ ] | 284.3 A cold start still takes 21 to 29 s before the first answer, on every kind of page (also /terms, /docs and the internal webhooks), with no database error in the log: find where the time goes after "Running next.config" | — |
 
 ## Phase 285: The SEO audit counts the structured data that is there, and short titles say more
 
