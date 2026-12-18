@@ -321,6 +321,36 @@
   box-shadow: 0 8px 24px rgb(14 13 36 / 0.08);
 }
 
+/* Studio's card: three of its Signature looks, fanned and cut by the panel's edge. */
+.ab-pic-fan .phone {
+  position: absolute;
+  top: 28px;
+  width: 136px;
+  transition: transform 0.4s ease;
+}
+.ab-fan-1 {
+  left: calc(50% - 190px);
+  transform: rotate(-8deg);
+}
+.ab-fan-2 {
+  z-index: 1;
+  left: calc(50% - 68px);
+  top: 18px !important;
+}
+.ab-fan-3 {
+  left: calc(50% + 54px);
+  transform: rotate(8deg);
+}
+.ab-card:hover .ab-fan-1 {
+  transform: rotate(-11deg) translateY(-6px);
+}
+.ab-card:hover .ab-fan-3 {
+  transform: rotate(11deg) translateY(-6px);
+}
+.ab-card:hover .ab-fan-2 {
+  transform: translateY(-8px);
+}
+
 /* The editor and the app, side by side. */
 .ab-duo {
   position: relative;

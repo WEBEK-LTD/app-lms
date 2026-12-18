@@ -297,10 +297,10 @@ export function AppBuilderPage({ lang }: { lang: Lang }) {
       <Section>
         <div className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr))]">
           <div className="ab-card ab-rise" data-builder-studio="">
-            <div className="ab-pic h-[220px]">
-              <div className="ab-shot">
-                <Image src="/screens/studio-editor.png" alt={screenAltFor(lang)["studio-editor"]} fill sizes="420px" className="object-cover object-left-top" />
-              </div>
+            <div className="ab-pic ab-pic-fan h-[240px]">
+              <Phone screen="food-delivery-sig-a-home-dark" lang={lang} className="ab-fan-1" sizes="150px" />
+              <Phone screen="lamha-home" lang={lang} className="ab-fan-2" sizes="150px" />
+              <Phone screen="clothes-sig-b-home" lang={lang} className="ab-fan-3" sizes="150px" />
             </div>
             <div className="flex flex-col gap-3 p-6 sm:p-8">
               <h2 className="m-0 text-[26px] leading-tight font-extrabold tracking-[-0.5px]">{w.studioTitle}</h2>
