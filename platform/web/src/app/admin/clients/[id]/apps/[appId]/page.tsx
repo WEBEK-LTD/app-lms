@@ -109,7 +109,7 @@ export default async function ClientAppPage({ params, searchParams }: PageProps<
   return (
     <section id={`app-${app.id}`} aria-labelledby="h-app" className="flex flex-col gap-5">
       <div className="flex flex-col gap-2">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-[13px] font-semibold text-muted">
+        <nav aria-label="Client and app" className="flex flex-wrap items-center gap-1 text-[13px] font-semibold text-muted">
           <Link href="/admin/clients" className="text-muted no-underline hover:text-midnight">
             Clients
           </Link>

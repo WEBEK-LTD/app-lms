@@ -17,6 +17,8 @@ import { editablePage } from "@/lib/site-editor/pages";
 import { isPrefixedLang, LANG_INFO, LANGS } from "@/i18n/config";
 import { localePath } from "@/i18n/paths";
 import { ContentForm } from "../forms";
+import { AdminTitle } from "@/app/admin/title";
+import { tabClass, tabsBox } from "@/app/admin/kit";
 
 export const metadata: Metadata = { title: "Website content" };
 export const dynamic = "force-dynamic";
@@ -55,14 +57,14 @@ export default async function EditContentPage({ params, searchParams }: PageProp
           <Icon name="arrow_back" size={18} />
           Website content
         </Link>
-        <h1 className="m-0 text-[28px] font-extrabold">{page.title}</h1>
+        <AdminTitle>{page.title}</AdminTitle>
         <span className="text-[15px] text-muted">
           {edit ? `Edited ${formatDateTime(edit.updatedAt)} by ${edit.updatedBy}.` : lang ? "Showing the built-in translation." : "Showing the default text."} Saving publishes the change on{" "}
           <span className="font-mono text-[13px]">{path}</span> at once.
         </span>
       </div>
       {/* 55 One tab per language of the website. */}
-      <nav aria-label="Languages" className="flex flex-wrap gap-2">
+      <nav aria-label="Languages" className={tabsBox}>
         {LANGS.map((l) => {
           const here = (lang ?? "en") === l;
           return (
@@ -70,7 +72,7 @@ export default async function EditContentPage({ params, searchParams }: PageProp
               key={l}
               href={`/admin/content/${page.key}${l === "en" ? "" : `?lang=${l}`}`}
               aria-current={here ? "page" : undefined}
-              className={`rounded-full border px-3.5 py-1.5 text-sm font-semibold no-underline ${here ? "border-midnight bg-midnight text-white hover:text-white" : "border-line bg-white text-midnight hover:border-midnight"}`}
+              className={tabClass(here)}
             >
               {LANG_INFO[l].name}
             </Link>

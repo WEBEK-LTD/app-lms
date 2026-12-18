@@ -18,6 +18,8 @@ import { ADDON_BILLINGS, BUILT_IN_ADDON_LIMITS, type AddonDef, type AppAddon } f
 import { cleanLimitDefs, isIncludedFeature, PLAN_FEATURES, plansInOrder, plansShown } from "@/lib/plans";
 import { getPlans, platformSetting } from "@/lib/settings/platform";
 import { AddonForm, TopPlansForm, type AddonFormValues } from "./forms";
+import { AdminTitle } from "@/app/admin/title";
+import { EmptyRow } from "@/app/admin/kit";
 
 export const metadata: Metadata = { title: "Add-ons" };
 export const dynamic = "force-dynamic";
@@ -75,7 +77,7 @@ export default async function AddonsAdminPage({ searchParams }: PageProps<"/admi
   return (
     <>
       <div className="flex flex-col gap-2">
-        <h1 className="m-0 text-[28px] font-extrabold">Add-ons</h1>
+        <AdminTitle>Add-ons</AdminTitle>
         <p className="m-0 max-w-[760px] text-[15px] text-muted">
           What clients can buy for an app on top of its plan, in Dashboard › Add-ons: a service our team does, more of a limit (pages, storage, team members…) or a
           feature. Each is paid like a plan, by card through Yallapp&apos;s plan gateway, once, for a period or for life, at the prices you set here.
@@ -178,37 +180,43 @@ export default async function AddonsAdminPage({ searchParams }: PageProps<"/admi
                   New add-on
                 </Link>
               </div>
-              <div className="overflow-x-auto rounded-2xl border border-line bg-white">
-                <table className="w-full min-w-[760px] border-collapse text-sm">
-                  <thead>
-                    <tr className="border-b border-line text-start text-muted">
-                      <th className="px-4 py-3 text-start font-semibold">Add-on</th>
-                      <th className="px-4 py-3 text-start font-semibold">Type</th>
-                      <th className="px-4 py-3 text-start font-semibold">Prices</th>
-                      <th className="px-4 py-3 text-start font-semibold">Who</th>
-                      <th className="px-4 py-3 text-start font-semibold">Offered</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {addons.map((a) => (
-                      <tr key={a.id} data-addon-row={a.id} className="border-b border-line-soft last:border-b-0">
-                        <td className="px-4 py-3">
-                          <Link href={`/admin/addons?addon=${a.id}`} className="flex items-center gap-2.5 font-semibold no-underline">
-                            <span className="flex h-9 w-9 flex-none items-center justify-center rounded-lg bg-peach text-accent">
-                              <Icon name={a.icon as IconName} size={20} />
-                            </span>
-                            {a.en.name}
-                          </Link>
-                        </td>
-                        <td className="px-4 py-3">{effectOf(a, limitDefs)}</td>
-                        <td className="px-4 py-3">{pricesOf(a, suggested(a))}</td>
-                        <td className="px-4 py-3">{ruleOf(a, plans)}</td>
-                        <td className="px-4 py-3">{a.active && !addonRetired(a) ? "Yes" : "No"}</td>
+              {addons.length === 0 ? (
+                <div className="rounded-2xl border border-line bg-white">
+                  <EmptyRow icon="widgets">No add-ons yet. Add the first with New add-on.</EmptyRow>
+                </div>
+              ) : (
+                <div className="overflow-x-auto rounded-2xl border border-line bg-white">
+                  <table className="w-full min-w-[760px] border-collapse text-sm">
+                    <thead>
+                      <tr className="border-b border-line text-start text-muted">
+                        <th className="px-4 py-3 text-start font-semibold">Add-on</th>
+                        <th className="px-4 py-3 text-start font-semibold">Type</th>
+                        <th className="px-4 py-3 text-start font-semibold">Prices</th>
+                        <th className="px-4 py-3 text-start font-semibold">Who</th>
+                        <th className="px-4 py-3 text-start font-semibold">Offered</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody>
+                      {addons.map((a) => (
+                        <tr key={a.id} data-addon-row={a.id} className="border-b border-line-soft last:border-b-0">
+                          <td className="px-4 py-3">
+                            <Link href={`/admin/addons?addon=${a.id}`} className="flex items-center gap-2.5 font-semibold no-underline">
+                              <span className="flex h-9 w-9 flex-none items-center justify-center rounded-lg bg-peach text-accent">
+                                <Icon name={a.icon as IconName} size={20} />
+                              </span>
+                              {a.en.name}
+                            </Link>
+                          </td>
+                          <td className="px-4 py-3">{effectOf(a, limitDefs)}</td>
+                          <td className="px-4 py-3">{pricesOf(a, suggested(a))}</td>
+                          <td className="px-4 py-3">{ruleOf(a, plans)}</td>
+                          <td className="px-4 py-3">{a.active && !addonRetired(a) ? "Yes" : "No"}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
             </section>
           )}
         </ReadOnly>

@@ -6,6 +6,8 @@ import { AUDIT_ACTIONS, AUDIT_TARGETS, auditActionLabel } from "@/lib/admin/audi
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import type { AuditEntry } from "@/lib/data/types";
+import { AdminTitle } from "@/app/admin/title";
+import { EmptyRow } from "@/app/admin/kit";
 
 export const metadata: Metadata = { title: "Audit log" };
 export const dynamic = "force-dynamic";
@@ -57,7 +59,7 @@ export default async function AuditPage({ searchParams }: PageProps<"/admin/audi
   return (
     <>
       <div className="flex flex-col gap-1.5">
-        <h1 className="m-0 text-[28px] font-extrabold">Audit log</h1>
+        <AdminTitle>Audit log</AdminTitle>
         <span className="text-[15px] text-muted">Every change made in the admin, newest first. Secret values are never logged.</span>
       </div>
 
@@ -118,7 +120,7 @@ export default async function AuditPage({ searchParams }: PageProps<"/admin/audi
 
       <section aria-label="Log entries" className="relative overflow-x-auto rounded-2xl border border-line bg-white">
         {items.length === 0 ? (
-          <p className="m-0 p-6 text-[15px] text-muted">No entries match.</p>
+          <EmptyRow>No entries match.</EmptyRow>
         ) : (
           <table className="w-full min-w-[760px] border-collapse text-sm">
             <thead>

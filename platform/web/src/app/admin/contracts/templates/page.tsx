@@ -8,6 +8,7 @@ import { ensureDefaultTemplates, newestTemplates } from "@/lib/contracts/service
 import { getStore } from "@/lib/data";
 import { TemplateForm } from "../forms";
 import { LANG_NAME } from "../labels";
+import { AdminTitle } from "@/app/admin/title";
 
 export const metadata: Metadata = { title: "Contract templates" };
 
@@ -31,7 +32,7 @@ export default async function ContractTemplatesPage({ searchParams }: PageProps<
         <Link href="/admin/contracts" className="w-fit text-sm font-semibold">
           Contracts
         </Link>
-        <h1 className="m-0 text-[28px] font-extrabold">Contract templates</h1>
+        <AdminTitle>Contract templates</AdminTitle>
         <span className="text-[15px] text-muted">
           One template per language. Saving makes a new version; contracts already made keep their words. The starting service agreement was reviewed by a lawyer; a new version saved here is a draft until it is marked reviewed again.
         </span>

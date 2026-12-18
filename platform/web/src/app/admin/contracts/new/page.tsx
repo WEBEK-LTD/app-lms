@@ -5,6 +5,7 @@ import { ensureDefaultTemplates, newestTemplates, partyReady, yallappParty } fro
 import { getStore } from "@/lib/data";
 import { NewContractForm } from "../forms";
 import { LANG_NAME } from "../labels";
+import { AdminTitle } from "@/app/admin/title";
 
 export const metadata: Metadata = { title: "New contract" };
 
@@ -22,7 +23,7 @@ export default async function NewContractPage({ searchParams }: PageProps<"/admi
         <Link href="/admin/contracts" className="w-fit text-sm font-semibold">
           Contracts
         </Link>
-        <h1 className="m-0 text-[28px] font-extrabold">New contract</h1>
+        <AdminTitle>New contract</AdminTitle>
         <span className="text-[15px] text-muted">The contract is in the template&apos;s language. It is saved as a draft: preview it, then send it from its page.</span>
       </div>
       {!partyReady(party) ? (

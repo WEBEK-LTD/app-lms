@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { setLicenceEndAction } from "@/app/actions/admin-market";
-import { MarketHeader } from "@/components/studio-market/header";
+import { PageHeader } from "@/app/admin/title";
 import { formatDateTime } from "@/components/ui";
 import { adminCan, requireAdmin } from "@/lib/auth/session";
 import { formatAmount } from "@/lib/billing/prices";
@@ -8,6 +8,8 @@ import { getStore } from "@/lib/data";
 import type { TemplateLicence } from "@/lib/data/types";
 import { formatUsd } from "@/lib/studio-market/plans";
 import { templateText } from "@/lib/studio-market/templates";
+import { EmptyRow } from "@/app/admin/kit";
+import "@/components/studio-market/market.css";
 
 export const metadata: Metadata = { title: "Studio Market sales" };
 export const dynamic = "force-dynamic";
@@ -48,10 +50,9 @@ export default async function MarketSalesPage({ searchParams }: PageProps<"/admi
 
   return (
     <div className="mk mk-page flex flex-col gap-6">
-      <MarketHeader
-        eyebrow="Studio Market"
+      <PageHeader
         title="Sales"
-        lead="Payments for templates, through Yallapp's own account. Each sale is split: 75% the designer's, 25% Yallapp's (taxes and the gateway's and transfers' fees included). The designers' 75% goes into their ledger, paid out monthly from Payouts."
+        description="Payments for templates, through Yallapp's own account. Each sale is split: 75% the designer's, 25% Yallapp's (taxes and the gateway's and transfers' fees included). The designers' 75% goes into their ledger, paid out monthly from Payouts."
       />
       {notice ? (
         <p role={params.error ? "alert" : "status"} className={`m-0 rounded-xl px-4 py-3 text-[15px] font-semibold ${params.error ? "bg-danger-bg text-danger" : "bg-success-bg text-success"}`}>
@@ -145,7 +146,9 @@ export default async function MarketSalesPage({ searchParams }: PageProps<"/admi
           </table>
         </section>
       ) : (
-        <div className="mk-panel px-5 py-10 text-center text-muted">No sales yet.</div>
+        <div className="mk-panel">
+          <EmptyRow icon="sell">No sales yet.</EmptyRow>
+        </div>
       )}
     </div>
   );

@@ -13,6 +13,7 @@ import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { getPlans } from "@/lib/settings/platform";
 import { AnnouncementForm } from "../forms";
+import { AdminTitle } from "@/app/admin/title";
 
 export const metadata: Metadata = { title: "Announcement" };
 export const dynamic = "force-dynamic";
@@ -43,7 +44,7 @@ export default async function AnnouncementPage({ params, searchParams }: PagePro
           <Icon name="arrow_back" size={18} />
           Announcements
         </Link>
-        <h1 className="m-0 text-[28px] font-extrabold">{announcement.title}</h1>
+        <AdminTitle>{announcement.title}</AdminTitle>
         <span className="text-[15px] text-muted">
           {describeAudience(announcement.audience, planNames)} ({recipients.length} {recipients.length === 1 ? "client" : "clients"} now) · created{" "}
           {formatDateTime(announcement.createdAt)} by {announcement.createdBy}

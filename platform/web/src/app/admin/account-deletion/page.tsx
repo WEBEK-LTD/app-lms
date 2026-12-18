@@ -8,6 +8,8 @@ import { adminCan, requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import type { AccountDeletionRequest, AccountDeletionStatus } from "@/lib/data/types";
 import { CloseDeletionForm } from "./forms";
+import { AdminTitle } from "@/app/admin/title";
+import { EmptyRow, tabClass, tabsBox } from "@/app/admin/kit";
 
 export const metadata: Metadata = { title: "Account deletion" };
 export const dynamic = "force-dynamic";
@@ -61,7 +63,7 @@ export default async function AccountDeletionPage({ searchParams }: PageProps<"/
   return (
     <>
       <div className="flex flex-col gap-1.5">
-        <h1 className="m-0 text-[28px] font-extrabold">Account deletion</h1>
+        <AdminTitle>Account deletion</AdminTitle>
         <span className="max-w-[860px] text-[15px] text-muted">
           Clients who asked to delete their Yallapp account from their dashboard (confirmed with their password), oldest first. We promise to delete within{" "}
           {DELETION_DAYS} days. The daily job deletes each account {DELETION_WAIT_DAYS} days after the request (the client can cancel until then), or press
@@ -91,21 +93,19 @@ export default async function AccountDeletionPage({ searchParams }: PageProps<"/
           The request was cancelled.
         </Notice>
       ) : null}
-      <nav aria-label="Show" className="flex flex-wrap gap-2.5">
+      <nav aria-label="Show" className={tabsBox}>
         {TABS.map((t) => (
           <Link
             key={t.id}
             href={`/admin/account-deletion?show=${t.id}`}
             aria-current={tab === t.id ? "page" : undefined}
-            className={`flex h-9 items-center rounded-[18px] px-3.5 text-sm no-underline ${
-              tab === t.id ? "bg-midnight font-semibold text-white hover:text-white" : "border border-line bg-white text-midnight hover:border-midnight hover:text-midnight"
-            }`}
+            className={tabClass(tab === t.id)}
           >
             {t.label}
           </Link>
         ))}
       </nav>
-      {rows.length === 0 ? <p className="m-0 rounded-2xl border border-line bg-white p-6 text-[15px] text-muted">No requests here.</p> : null}
+      {rows.length === 0 ? <div className="rounded-2xl border border-line bg-white"><EmptyRow>No requests here.</EmptyRow></div> : null}
       {rows.map(({ request, account, kept }) => {
         const due = request.requestedAt.getTime() + DELETION_DAYS * DAY;
         return (

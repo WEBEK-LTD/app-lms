@@ -1,12 +1,14 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { AdminTitle } from "@/app/admin/title";
+import { tabClass, tabsBox } from "@/app/admin/kit";
 
 /** The two pages of Admin › Bot dictionary: the dictionary, and what owners typed that the bot didn't understand. */
 export function BotHeader({ current, open }: { current: "dictionary" | "unmatched"; open: number }) {
   return (
     <>
       <div className="flex flex-col gap-1.5">
-        <h1 className="m-0 text-[28px] font-extrabold">{current === "dictionary" ? "Bot dictionary" : "Unmatched phrases"}</h1>
+        <AdminTitle>{current === "dictionary" ? "Bot dictionary" : "Unmatched phrases"}</AdminTitle>
         <span className="text-[15px] text-muted">
           {current === "dictionary"
             ? "The words the app-builder bot understands on each of its questions, in English, Turkish, Modern Standard Arabic and the Arabic dialects. Add your own, and switch off a built-in one that misleads it."
@@ -45,18 +47,20 @@ export function TabLink({ href, on, children }: { href: string; on: boolean; chi
 /** Smaller links to narrow a page: a question, a language. */
 export function FilterLinks({ label, items }: { label: string; items: { href: string; label: string; on: boolean }[] }) {
   return (
-    <nav aria-label={label} className="flex flex-wrap items-center gap-1.5">
-      <span className="me-1 text-sm font-semibold">{label}:</span>
-      {items.map((item) => (
-        <Link
-          key={item.href}
-          href={item.href}
-          aria-current={item.on ? "page" : undefined}
-          className={`rounded-full border px-3 py-1 text-[13px] no-underline ${item.on ? "border-midnight bg-midnight font-bold text-white hover:text-white" : "border-line text-ink hover:border-midnight"}`}
-        >
-          {item.label}
-        </Link>
-      ))}
+    <nav aria-label={label} className="flex flex-wrap items-center gap-2">
+      <span className="text-sm font-semibold">{label}:</span>
+      <span className={tabsBox}>
+        {items.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            aria-current={item.on ? "page" : undefined}
+            className={tabClass(item.on)}
+          >
+            {item.label}
+          </Link>
+        ))}
+      </span>
     </nav>
   );
 }

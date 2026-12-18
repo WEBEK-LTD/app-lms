@@ -15,6 +15,7 @@ import { emailTemplate, GLOBAL_PLACEHOLDERS, sampleValues } from "@/lib/email/te
 import { localizedDefault } from "@/lib/email/templates-lang";
 import { platformSetting } from "@/lib/settings/platform";
 import { TemplateForm, TestEmailForm } from "../forms";
+import { AdminTitle } from "@/app/admin/title";
 
 export const metadata: Metadata = { title: "Emails" };
 export const dynamic = "force-dynamic";
@@ -38,7 +39,7 @@ export default async function EditEmailPage({ params, searchParams }: PageProps<
           <Icon name="arrow_back" size={18} />
           Emails
         </Link>
-        <h1 className="m-0 text-[28px] font-extrabold">{template.name}</h1>
+        <AdminTitle>{template.name}</AdminTitle>
         <span className="text-[15px] text-muted">
           {template.description} {saved ? `Edited ${formatDateTime(saved.updatedAt)} by ${saved.updatedBy}.` : "Using the default text."}
         </span>

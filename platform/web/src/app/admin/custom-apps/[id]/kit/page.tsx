@@ -10,6 +10,7 @@ import { customAppKit } from "@/lib/custom-apps";
 import { KIT_ART, KIT_DRAFT_FIELDS, KIT_LANGS, KIT_MANUAL_FIELDS, KIT_SHOT_SIZES, KIT_TEXT_FIELDS, KIT_TEXT_LIMITS, KIT_URL_FIELDS, kitShots, type KitLang } from "@/lib/custom-apps/kit";
 import { getStore } from "@/lib/data";
 import { DownloadAll, KitImage, KitTextsForm, type KitGroup } from "./kit-forms";
+import { AdminTitle } from "@/app/admin/title";
 
 export const metadata: Metadata = { title: "Store kit · Custom apps" };
 export const dynamic = "force-dynamic";
@@ -79,9 +80,9 @@ export default async function CustomAppKitPage({ params }: PageProps<"/admin/cus
             <Icon name="arrow_back" size={16} />
             {t("customApps.title")}
           </Link>
-          <h1 className="m-0 text-[28px] font-extrabold">
+          <AdminTitle>
             {t("customApps.storeKit")} · {customApp.name}
-          </h1>
+          </AdminTitle>
           <span className="text-[15px] text-muted">{t("customApps.storeKitLine")}</span>
         </div>
         <DownloadAll files={allFiles} zipName={`${customApp.slug}-store-kit.zip`} text={{ downloadAll: t("customApps.downloadAll"), zipping: t("customApps.zipping") }} />

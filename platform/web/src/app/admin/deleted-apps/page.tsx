@@ -8,6 +8,8 @@ import { APP_RESTORE_DAYS } from "@/lib/apps/deletion";
 import { adminCan, requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import type { AppDeletionStatus } from "@/lib/data/types";
+import { AdminTitle } from "@/app/admin/title";
+import { EmptyRow, tabClass, tabsBox } from "@/app/admin/kit";
 
 export const metadata: Metadata = { title: "Deleted apps" };
 export const dynamic = "force-dynamic";
@@ -46,7 +48,7 @@ export default async function DeletedAppsPage({ searchParams }: PageProps<"/admi
   return (
     <>
       <div className="flex flex-col gap-1.5">
-        <h1 className="m-0 text-[28px] font-extrabold">Deleted apps</h1>
+        <AdminTitle>Deleted apps</AdminTitle>
         <span className="max-w-[860px] text-[15px] text-muted">
           Apps their owners deleted from the dashboard. A deleted app stops at once (its API answers not found, its WordPress license is refused) and is
           deleted for good {APP_RESTORE_DAYS} days later by the daily job: its rows, its Media files, its build folders on the files host and the images only it
@@ -59,21 +61,19 @@ export default async function DeletedAppsPage({ searchParams }: PageProps<"/admi
           {done.text}
         </Notice>
       ) : null}
-      <nav aria-label="Show" className="flex flex-wrap gap-2.5">
+      <nav aria-label="Show" className={tabsBox}>
         {TABS.map((t) => (
           <Link
             key={t.id}
             href={`/admin/deleted-apps?show=${t.id}`}
             aria-current={tab === t.id ? "page" : undefined}
-            className={`flex h-9 items-center rounded-[18px] px-3.5 text-sm no-underline ${
-              tab === t.id ? "bg-midnight font-semibold text-white hover:text-white" : "border border-line bg-white text-midnight hover:border-midnight hover:text-midnight"
-            }`}
+            className={tabClass(tab === t.id)}
           >
             {t.label}
           </Link>
         ))}
       </nav>
-      {deletions.length === 0 ? <p className="m-0 rounded-2xl border border-line bg-white p-6 text-[15px] text-muted">No apps here.</p> : null}
+      {deletions.length === 0 ? <div className="rounded-2xl border border-line bg-white"><EmptyRow>No apps here.</EmptyRow></div> : null}
       {deletions.map((d) => (
         <section key={d.id} id={`d-${d.id}`} aria-label={d.appName} data-deletion={d.id} className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-5 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-3">

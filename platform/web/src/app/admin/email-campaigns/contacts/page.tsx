@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { ContactsTable, ContactTools, type ContactRow } from "@/components/mailing/contacts";
 import { Icon } from "@/components/icon";
-import { ChipLinks, ListBar, Pager, SearchForm } from "@/components/page-kit-c";
-import { PageHeader, btn } from "@/components/ui";
+import { ListBar, Pager, SearchForm } from "@/components/page-kit-c";
+import { btn } from "@/components/ui";
+import { PageHeader } from "@/app/admin/title";
 import { countryOptions } from "@/lib/account/country";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { MailTabs } from "../shared";
+import { TabLinks } from "@/app/admin/kit";
 
 export const metadata: Metadata = { title: "Contacts" };
 export const dynamic = "force-dynamic";
@@ -74,7 +76,7 @@ export default async function ContactsPage({ searchParams }: PageProps<"/admin/e
         </ListBar>
         {tags.length ? (
           <div className="border-b border-line-soft px-5 py-3 sm:px-6">
-            <ChipLinks
+            <TabLinks
               label="Tags"
               items={[
                 { href: `/admin/email-campaigns/contacts${q ? `?${new URLSearchParams({ q })}` : ""}`, label: "All", current: !tag },

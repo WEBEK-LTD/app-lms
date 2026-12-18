@@ -8,6 +8,7 @@ import { getStore } from "@/lib/data";
 import { getPlans, platformSetting } from "@/lib/settings/platform";
 import { NEW_COUPON } from "@/lib/billing/coupons";
 import { CouponForm } from "../forms";
+import { AdminTitle } from "@/app/admin/title";
 
 export const metadata: Metadata = { title: "New coupon" };
 export const dynamic = "force-dynamic";
@@ -22,7 +23,7 @@ export default async function NewCouponPage() {
           <Icon name="arrow_back" size={18} />
           Coupons
         </Link>
-        <h1 className="m-0 text-[28px] font-extrabold">New coupon</h1>
+        <AdminTitle>New coupon</AdminTitle>
       </div>
       <section aria-label="Coupon" className="max-w-[760px] rounded-2xl border border-line bg-white p-5 sm:p-6">
         <CouponForm coupon={NEW_COUPON} planNames={planNamesOf(plans)} shown={plansInList((await platformSetting(await getStore(), "plans"))?.value)} addons={addonsOf((await platformSetting(await getStore(), "addons"))?.value).map((a) => ({ id: a.id, name: a.en.name }))} />

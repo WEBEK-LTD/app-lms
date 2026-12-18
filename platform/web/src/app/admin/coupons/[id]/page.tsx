@@ -16,6 +16,7 @@ import { getStore } from "@/lib/data";
 import { planName } from "@/lib/plans";
 import { getPlans, platformSetting } from "@/lib/settings/platform";
 import { CouponForm } from "../forms";
+import { EmptyRow } from "@/app/admin/kit";
 
 export const metadata: Metadata = { title: "Coupon" };
 export const dynamic = "force-dynamic";
@@ -80,7 +81,7 @@ export default async function CouponPage({ params, searchParams }: PageProps<"/a
       </div>
       <section aria-label="Uses" className="relative overflow-x-auto rounded-2xl border border-line bg-white">
         {uses.length === 0 ? (
-          <p className="m-0 p-6 text-[15px] text-muted">Not used yet.</p>
+          <EmptyRow>Not used yet.</EmptyRow>
         ) : (
           <table className="w-full min-w-[640px] border-collapse text-sm">
             <thead>

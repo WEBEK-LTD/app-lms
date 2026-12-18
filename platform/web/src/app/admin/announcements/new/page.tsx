@@ -7,6 +7,7 @@ import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { getPlans } from "@/lib/settings/platform";
 import { AnnouncementForm } from "../forms";
+import { AdminTitle } from "@/app/admin/title";
 
 export const metadata: Metadata = { title: "New announcement" };
 export const dynamic = "force-dynamic";
@@ -21,7 +22,7 @@ export default async function NewAnnouncementPage() {
           <Icon name="arrow_back" size={18} />
           Announcements
         </Link>
-        <h1 className="m-0 text-[28px] font-extrabold">New announcement</h1>
+        <AdminTitle>New announcement</AdminTitle>
       </div>
       <section aria-label="Announcement" className="max-w-[900px] rounded-2xl border border-line bg-white p-5 sm:p-6">
         <AnnouncementForm announcement={announcementFormValues(null)} {...audienceOptions(planNamesOf(plans))} />

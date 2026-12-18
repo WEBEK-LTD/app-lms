@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { preparePayoutsAction } from "@/app/actions/admin-market-money";
 import { Icon } from "@/components/icon";
-import { MarketHeader } from "@/components/studio-market/header";
+import { PageHeader } from "@/app/admin/title";
 import { formatDateTime } from "@/components/ui";
 import { countryName } from "@/lib/account/country";
 import { adminCan, requireAdmin } from "@/lib/auth/session";
@@ -15,6 +15,8 @@ import { lastSalesDayOf, nextPeriod, payoutDayOf } from "@/lib/studio-market/pay
 import { payoutNow } from "@/lib/studio-market/payout-clock";
 import { formatUsd } from "@/lib/studio-market/plans";
 import { CancelPayoutForm, MarkSentForm } from "./forms";
+import { EmptyRow } from "@/app/admin/kit";
+import "@/components/studio-market/market.css";
 
 export const metadata: Metadata = { title: "Studio Market payouts" };
 export const dynamic = "force-dynamic";
@@ -89,10 +91,9 @@ export default async function MarketPayoutsPage({ searchParams }: PageProps<"/ad
 
   return (
     <div className="mk mk-page flex flex-col gap-6">
-      <MarketHeader
-        eyebrow="Studio Market"
+      <PageHeader
         title="Payouts"
-        lead="On the 1st of every month, by SWIFT, in US dollars: the sales paid up to the end of the month before (midnight Istanbul time), from USD 250; below that the balance carries over to the next 1st. Designers get exactly 75% of each sale: Yallapp's 25% covers taxes, the gateway's fees and the SWIFT and intermediary banks' fees. Nothing is sent from here: the team sends the transfers from Yallapp's bank and records them."
+        description="On the 1st of every month, by SWIFT, in US dollars: the sales paid up to the end of the month before (midnight Istanbul time), from USD 250; below that the balance carries over to the next 1st. Designers get exactly 75% of each sale: Yallapp's 25% covers taxes, the gateway's fees and the SWIFT and intermediary banks' fees. Nothing is sent from here: the team sends the transfers from Yallapp's bank and records them."
         actions={
           <Link href="/admin/market/payouts/checks" className="mk-btn mk-btn-ghost mk-btn-sm">
             <Icon name="verified_user" size={18} />
@@ -172,7 +173,9 @@ export default async function MarketPayoutsPage({ searchParams }: PageProps<"/ad
             </table>
           </div>
         ) : (
-          <div className="mk-panel px-5 py-6 text-center text-muted">Nothing due on {day}.</div>
+          <div className="mk-panel">
+            <EmptyRow icon="event">Nothing due on {day}.</EmptyRow>
+          </div>
         )}
       </section>
 
@@ -229,7 +232,9 @@ export default async function MarketPayoutsPage({ searchParams }: PageProps<"/ad
             </table>
           </div>
         ) : (
-          <div className="mk-panel px-5 py-6 text-center text-muted">No payout waiting to be sent.</div>
+          <div className="mk-panel">
+            <EmptyRow icon="send">No payout waiting to be sent.</EmptyRow>
+          </div>
         )}
       </section>
 
@@ -306,7 +311,9 @@ export default async function MarketPayoutsPage({ searchParams }: PageProps<"/ad
             </table>
           </div>
         ) : (
-          <div className="mk-panel px-5 py-6 text-center text-muted">No payouts sent yet.</div>
+          <div className="mk-panel">
+            <EmptyRow icon="payments">No payouts sent yet.</EmptyRow>
+          </div>
         )}
       </section>
 

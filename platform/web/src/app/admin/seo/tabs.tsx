@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Notice } from "@/components/ui";
+import { tabClass, tabsBox } from "@/app/admin/kit";
 
 /** 269 Admin › SEO's pages, as tabs under the title. */
 export const SEO_PAGES = [
@@ -22,7 +23,7 @@ export const SEO_PAGES = [
 export function SeoTabs() {
   const pathname = usePathname();
   return (
-    <nav aria-label="SEO pages" className="flex flex-wrap gap-1.5">
+    <nav aria-label="SEO pages" className={tabsBox}>
       {SEO_PAGES.map((item) => {
         // 277 A tab's own pages too (a page's editor is under Pages).
         const current = pathname === item.href || (item.href !== "/admin/seo" && pathname.startsWith(`${item.href}/`));
@@ -31,9 +32,7 @@ export function SeoTabs() {
             key={item.href}
             href={item.href}
             aria-current={current ? "page" : undefined}
-            className={`flex h-9 items-center rounded-full border px-3.5 text-sm no-underline ${
-              current ? "border-midnight bg-midnight font-bold text-white hover:text-white" : "border-line bg-white text-ink-3 hover:border-midnight hover:text-midnight"
-            }`}
+            className={tabClass(current)}
           >
             {item.label}
           </Link>

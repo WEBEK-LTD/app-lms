@@ -3,15 +3,17 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CampaignActions, LiveRefresh } from "@/components/mailing/report-actions";
 import { kitTable } from "@/components/page-kit-b";
-import { ChipLinks, ListBar, Pager, SearchForm } from "@/components/page-kit-c";
+import { ListBar, Pager, SearchForm } from "@/components/page-kit-c";
 import { Stat, StatRow } from "@/components/page-kit";
-import { Badge, PageHeader, ProgressBar, formatDateTime } from "@/components/ui";
+import { Badge, ProgressBar, formatDateTime } from "@/components/ui";
+import { PageHeader } from "@/app/admin/title";
 import { can } from "@/lib/admin/permissions";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { MAIL_MIN_PER_MINUTE, MAIL_PACE_WINDOW_MS, runPerMinute } from "@/lib/mailing/campaigns";
 import type { MailRecipientStatus } from "@/lib/mailing/types";
 import { percent, StatusBadge } from "../../shared";
+import { TabLinks } from "@/app/admin/kit";
 
 export const metadata: Metadata = { title: "Campaign report" };
 export const dynamic = "force-dynamic";
@@ -170,7 +172,7 @@ export default async function ReportPage({ params, searchParams }: PageProps<"/a
           People
         </h2>
         <ListBar>
-          <ChipLinks label="Status" items={[{ href: href({ status: undefined }), label: "All", count: total, current: !status }, ...(Object.keys(RECIPIENT) as MailRecipientStatus[]).map((s) => ({ href: href({ status: s }), label: RECIPIENT[s].label, count: counts[s], current: status === s }))]} />
+          <TabLinks label="Status" items={[{ href: href({ status: undefined }), label: "All", count: total, current: !status }, ...(Object.keys(RECIPIENT) as MailRecipientStatus[]).map((s) => ({ href: href({ status: s }), label: RECIPIENT[s].label, count: counts[s], current: status === s }))]} />
           <SearchForm label="Find a person" placeholder="Email or name" defaultValue={q} keep={status ? { status } : {}} button="Find" />
         </ListBar>
         {list.items.length === 0 ? (
