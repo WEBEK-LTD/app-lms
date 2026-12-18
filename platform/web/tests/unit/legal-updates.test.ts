@@ -68,6 +68,23 @@ const OF28: Record<Lang, { community: string; wallets: string; locations: string
 /** 28 November's three changes: a paragraph in section 1, a sentence in a section 3 item, an item in section 3. */
 const OF28_CHANGES = 3;
 
+/** 287 What 18 December 2026 added (the ad pixels): a reason in section 4, a sentence in section 6, section 11's new heading, its changed paragraph and its two new ones. */
+const OF_DEC18: Record<Lang, { reason: string; shared: string; heading: string }> = {
+  en: { reason: "- To measure our ads on our website with Meta, Google and TikTok", shared: "Only if you allow it in our cookie banner, Meta, Google and TikTok", heading: "## 11. Cookies and ad measurement" },
+  ar: { reason: "- لقياس إعلاناتنا على موقعنا مع Meta وGoogle وTikTok", shared: "وفقط إن سمحت بذلك في شريط ملفات تعريف الارتباط، تتلقى Meta وGoogle وTikTok", heading: "## 11. ملفات تعريف الارتباط وقياس الإعلانات" },
+  tr: { reason: "- Web sitemizdeki reklamlarımızı Meta, Google ve TikTok ile ölçmek", shared: "Yalnızca çerez bandımızda izin verirseniz, Meta, Google ve TikTok", heading: "## 11. Çerezler ve reklam ölçümü" },
+};
+const DEC18_CHANGES = 6;
+/** Seen from a version before 23 November: section 6's paragraph has changed since anyway, so its new sentence is part of that change. */
+const DEC18_MORE = DEC18_CHANGES - 1;
+
+/** The privacy policy's default of 28 November 2026 (its three additions, before 18 December's ad pixels). */
+function of28(lang: Lang) {
+  const found = legalVersions("privacy", lang).find((v) => v.body.includes(OF28[lang].community) && !v.body.includes(OF_DEC18[lang].heading));
+  if (!found) throw new Error("no 28 November version");
+  return found;
+}
+
 /** The privacy policy's default before 18 November 2026. */
 function before18(lang: Lang) {
   const versions = legalVersions("privacy", lang);
@@ -122,7 +139,7 @@ describe("the diff", () => {
   });
 
   it.each(LANGS)("finds 28 November 2026's three changes: Yallapp Community's own policy, Apple Pay and Google Pay, live locations (%s)", (lang) => {
-    const changes = legalChanges(of23(lang).body, legalDefault("privacy", lang).body);
+    const changes = legalChanges(of23(lang).body, of28(lang).body);
     expect(changes.map((c) => [c.type, (c.section ?? "").slice(0, 5)])).toEqual([
       ["added", "## 1."],
       ["changed", "## 3."],
@@ -133,6 +150,24 @@ describe("the diff", () => {
     expect(wallets.type === "changed" && wallets.added.map((x) => x.text).join(" ")).toContain(OF28[lang].wallets);
     expect(wallets.type === "changed" && wallets.removed).toEqual([]);
     expect(locations.type === "added" && locations.text.startsWith(OF28[lang].locations)).toBe(true);
+  });
+
+  it.each(LANGS)("finds 18 December 2026's ad pixels: a reason, who receives the data, and section 11 rewritten (%s)", (lang) => {
+    const changes = legalChanges(of28(lang).body, legalDefault("privacy", lang).body);
+    expect(changes.map((c) => [c.type, (c.section ?? "").slice(0, 5)])).toEqual([
+      ["added", "## 4."],
+      ["changed", "## 6."],
+      ["changed", "## 11"],
+      ["changed", "## 11"],
+      ["added", "## 11"],
+      ["added", "## 11"],
+    ]);
+    expect(changes).toHaveLength(DEC18_CHANGES);
+    const [reason, shared, heading] = changes as [LegalChange, LegalChange, LegalChange];
+    expect(reason.type === "added" && reason.text.startsWith(OF_DEC18[lang].reason)).toBe(true);
+    expect(shared.type === "changed" && shared.added.map((x) => x.text).join(" ")).toContain(OF_DEC18[lang].shared);
+    expect(shared.type === "changed" && shared.removed).toEqual([]);
+    expect(heading.type === "changed" && heading.to).toBe(OF_DEC18[lang].heading);
   });
 
   it("splits a text into headings, list items and paragraphs, a wrapped line staying with its paragraph", () => {
@@ -161,11 +196,11 @@ describe("the notice's detection", () => {
     const old = before18(lang);
     const update = legalUpdateFor("privacy", lang, savedOn({ title: old.title, updated: old.updated, body: old.body }));
     expect(update).not.toBeNull();
-    expect(update!.updatedOn).toBe("28 November 2026");
+    expect(update!.updatedOn).toBe("18 December 2026");
     expect(update!.updated).toBe(legalDefault("privacy", lang).updated);
     expect(update!.baseUpdated).toBe(old.updated);
-    // 106.11's three and 106.14's two list items (its section 6 sentence is in the paragraph 106.11 changed), and 28 November's three.
-    expect(update!.changes.filter((c) => c.pending)).toHaveLength(5 + OF28_CHANGES);
+    // 106.11's three and 106.14's two list items (its section 6 sentence is in the paragraph 106.11 changed), and 28 November's three, and 18 December's five more.
+    expect(update!.changes.filter((c) => c.pending)).toHaveLength(5 + OF28_CHANGES + DEC18_MORE);
   });
 
   it.each(LANGS)("doesn't show when the saved version already has the three sentences (%s)", (lang) => {
@@ -185,7 +220,7 @@ describe("the notice's detection", () => {
     // Saved after 18 November with no base (before bases were recorded): still compared with the version before 18 November.
     const late = legalUpdateFor("privacy", "en", savedOn({ body: before18("en").body }, "2026-11-25T10:00:00Z"));
     expect(late!.baseUpdated).toBe("16 November 2026");
-    expect(late!.changes.filter((c) => c.pending)).toHaveLength(5 + OF28_CHANGES);
+    expect(late!.changes.filter((c) => c.pending)).toHaveLength(5 + OF28_CHANGES + DEC18_MORE);
   });
 
   it("shows when only one of the three sentences is missing, with the other two marked as already there", () => {
@@ -195,7 +230,7 @@ describe("the notice's detection", () => {
     expect(pending).toHaveLength(1);
     // Section 6's paragraph: the missing sentence, with 106.14's sentence the same paragraph gained.
     expect(pending[0]!.type === "changed" && pending[0]!.added.map((x) => x.text)).toContain(NEW_SENTENCES.en[1]);
-    expect(update!.changes).toHaveLength(5 + OF28_CHANGES);
+    expect(update!.changes).toHaveLength(5 + OF28_CHANGES + DEC18_MORE);
   });
 
   it("uses the recorded base: none for a version based on the current default, the changes since an older one", () => {
@@ -207,12 +242,12 @@ describe("the notice's detection", () => {
     const update = legalUpdateFor("privacy", "en", savedOn({ body: old.body, [BASE_FIELD]: older.hash }, "2026-11-19T00:00:00Z"));
     expect(update!.baseUpdated).toBe("4 November 2026");
     // What 16 November added is in the saved text (it is the 16 November text): only the three, 106.14's two and 28 November's three are pending.
-    expect(update!.changes.filter((c) => c.pending)).toHaveLength(5 + OF28_CHANGES);
-    expect(update!.changes.length).toBeGreaterThan(5 + OF28_CHANGES);
+    expect(update!.changes.filter((c) => c.pending)).toHaveLength(5 + OF28_CHANGES + DEC18_MORE);
+    expect(update!.changes.length).toBeGreaterThan(5 + OF28_CHANGES + DEC18_MORE);
     // Based on the 18 November version: only 106.14's changes and 28 November's.
     const since18 = legalUpdateFor("privacy", "en", savedOn({ body: of18("en").body, [BASE_FIELD]: of18("en").hash }, "2026-11-20T00:00:00Z"));
     expect(since18!.baseUpdated).toBe("18 November 2026");
-    expect(since18!.changes.filter((c) => c.pending)).toHaveLength(3 + OF28_CHANGES);
+    expect(since18!.changes.filter((c) => c.pending)).toHaveLength(3 + OF28_CHANGES + DEC18_MORE);
   });
 
   it("shows nothing for a page with no saved text, a translation saved without its text, the terms and the refund policy unchanged since", () => {
@@ -238,7 +273,7 @@ describe("Add the new text", () => {
   it.each(LANGS)("turns the old default into the new one exactly (%s)", (lang) => {
     const update = legalUpdateFor("privacy", lang, savedOn({ body: before18(lang).body }))!;
     const merged = mergeLegalChanges(before18(lang).body, update.changes);
-    expect(merged).toEqual({ text: legalDefault("privacy", lang).body, placed: 5 + OF28_CHANGES, unplaced: [] });
+    expect(merged).toEqual({ text: legalDefault("privacy", lang).body, placed: 5 + OF28_CHANGES + DEC18_MORE, unplaced: [] });
   });
 
   it("keeps the team's own wording and puts each sentence next to the one it follows", () => {
@@ -250,7 +285,7 @@ describe("Add the new text", () => {
     const update = legalUpdateFor("privacy", "en", savedOn({ body: own }))!;
     const merged = mergeLegalChanges(own, update.changes);
     expect(merged.unplaced).toEqual([]);
-    expect(merged.placed).toBe(5 + OF28_CHANGES);
+    expect(merged.placed).toBe(5 + OF28_CHANGES + DEC18_MORE);
     expect(merged.text).toContain(`Billing records are kept for 10 years. ${NEW_SENTENCES.en[2]} Signing keys`);
     expect(merged.text).toContain(`when the law requires it. ${NEW_SENTENCES.en[1]} ${PUBLIC_PAGE.en.shared} We never sell or rent personal data.`);
     // The new list item after the one before it in the default, though the team reworded the one before that.
@@ -265,7 +300,7 @@ describe("Add the new text", () => {
     const own = old.replace(section6, "Our providers are listed on request.");
     const update = legalUpdateFor("privacy", "en", savedOn({ body: own }))!;
     const merged = mergeLegalChanges(own, update.changes);
-    expect(merged.placed).toBe(4 + OF28_CHANGES);
+    expect(merged.placed).toBe(4 + OF28_CHANGES + DEC18_MORE);
     expect(merged.unplaced).toHaveLength(1);
     expect(merged.unplaced[0]).toContain(NEW_SENTENCES.en[1]);
     expect(merged.text).toMatch(new RegExp(`Our providers are listed on request\\.\\n\\n${UNPLACED_START.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\n\\n[^\\n]+\\n\\n${UNPLACED_END}\\n\\n## 7\\.`));

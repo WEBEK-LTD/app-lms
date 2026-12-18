@@ -20,7 +20,7 @@ export const PRIVACY: LegalDefault = {
   key: "privacy",
   path: "/privacy",
   title: "Privacy policy",
-  updated: "28 November 2026",
+  updated: "18 December 2026",
   body: `## 1. Who we are
 
 Yallapp is based in Cairo, Egypt, and is the data controller for the personal data described here. We work with businesses in many countries, so we follow the data protection laws that apply to the data we handle: Egypt's Personal Data Protection Law (Law No. 151 of 2020), and, where they apply, the EU General Data Protection Regulation (GDPR) and the Turkish Personal Data Protection Law No. 6698 (KVKK). Contact: [{{contact_email}}](mailto:{{contact_email}}).
@@ -61,6 +61,7 @@ In every case you are responsible for giving your app users your own privacy not
 - To keep accounting and tax records (legal obligation).
 - To send service emails about your account and builds (performance of a contract).
 - To email account owners news and offers about Yallapp, which you can stop at any time (legitimate interests, or your consent where the law requires it).
+- To measure our ads on our website with Meta, Google and TikTok, only if you allow it in our cookie banner (your consent).
 
 ## 5. Emails from Yallapp
 
@@ -73,7 +74,7 @@ Besides the emails about your account, we sometimes email news, tips and offers 
 
 ## 6. Who we share it with
 
-We share data only with providers that help us run Yallapp: hosting (webek.org) for the website, the database, apps without a website and build files, WhatsApp messaging (waabek.com) for sign-in codes, the build service that compiles your apps, and Apple or Google when we publish for you or check your app's in-app purchases. We may also share data with professional advisers or authorities when the law requires it. We send the transfer details to our bank only to pay out designers' earnings. A Studio Market designer's public page and the ratings and replies on Studio Market are public, and anyone can see them. We never sell personal data.
+We share data only with providers that help us run Yallapp: hosting (webek.org) for the website, the database, apps without a website and build files, WhatsApp messaging (waabek.com) for sign-in codes, the build service that compiles your apps, and Apple or Google when we publish for you or check your app's in-app purchases. Only if you allow it in our cookie banner, Meta, Google and TikTok receive what their ad tools collect on our website (see section 11). We may also share data with professional advisers or authorities when the law requires it. We send the transfer details to our bank only to pay out designers' earnings. A Studio Market designer's public page and the ratings and replies on Studio Market are public, and anyone can see them. We never sell personal data.
 
 ## 7. International transfers
 
@@ -91,9 +92,13 @@ All connections use HTTPS. Publishing credentials and signing keys are encrypted
 
 You can ask to access, correct or delete your data, restrict or object to how we use it, and receive a copy in a portable format. Where the GDPR or KVKK (Article 11) apply, they give you these rights, including the right to know who your data was shared with. We reply within one month. Email [{{contact_email}}](mailto:{{contact_email}}). To delete your Yallapp account and its apps' data, sign in and ask from your dashboard, or follow [Deleting your Yallapp account](/delete-account) if you can't sign in. You can also complain to the data protection authority of your country, such as the Turkish Personal Data Protection Authority (kvkk.gov.tr) or the authority in your EU country.
 
-## 11. Cookies
+## 11. Cookies and ad measurement
 
-We use only the cookies needed to keep you signed in, and one that remembers the site language you choose. We don’t use advertising or tracking cookies.
+We use the cookies needed to keep you signed in, one that remembers the site language you choose, and one that remembers your choice in our cookie banner, for 6 months.
+
+On our website's public pages, we may use the Meta Pixel, Google's tag (Google Ads) and the TikTok Pixel to measure our ads: to learn which ads bring people to Yallapp, and to show our ads to people who have visited us. They load only after you choose “Allow” in the cookie banner. If you choose “Only necessary”, or make no choice, nothing is sent to them. They never load in your dashboard, the payment pages or the apps we build.
+
+When they load, Meta, Google and TikTok set their own cookies and receive the pages you open on our website, the page you came from, your browser's details and your IP address, and, when you create an account, that an account was created. We don't send them your name, email address or phone number. They use this data under their own privacy policies, and some of them are in other countries, such as the United States (see section 7). You can change your choice at any time with “Cookie settings” at the bottom of our pages.
 
 ## 12. Changes and contact
 
