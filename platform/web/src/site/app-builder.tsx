@@ -16,13 +16,17 @@ import { periodPrices } from "@/lib/billing/period-prices";
 import { WORKS_WITH_BRANDS } from "@/lib/brands";
 import { COMPETITORS } from "@/lib/compare";
 import { screenSrc, type AppScreen } from "@/lib/marketing";
-import { allSolutionsFor, screenAltFor } from "@/lib/marketing-lang";
+import { screenAltFor } from "@/lib/marketing-lang";
+import { STORY_LINKS } from "@/lib/site-nav";
 import { lifetimeNoteOf, type PlanInfo } from "@/lib/plans";
 import { faqLd } from "@/lib/seo";
 import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 import { APP_STORES } from "@/lib/stores";
 import { APP_BUILDER, LIFETIME, type QA } from "./app-builder-text";
 import { pricingData } from "./pricing-sections";
+import { STORIES } from "./story/stories";
+import { STORY_IDS, storyPath } from "./story/types";
+import { storyCopyFor } from "@/content/stories";
 
 /**
  * 288 /app-builder and /lifetime-app-builder, in every language: the pages
@@ -107,14 +111,12 @@ function brands(ids: string[]) {
 const SWATCHES = ["#ff5a1f", "#1f4fb5", "#1f8a5b", "#0e0d24"];
 const FEATURE_ICONS: IconName[] = ["palette", "edit_note", "language", "notifications", "payments", "verified", "rocket_launch"];
 
-/** One screen per kind of app, the first not shown already (two kinds share the bookings app's screens). */
-function kindScreens(lang: Lang) {
-  const seen = new Set<string>();
-  return allSolutionsFor(lang).flatMap((k) => {
-    const screen = k.screens.find((s) => !seen.has(s));
-    if (!screen) return [];
-    seen.add(screen);
-    return [{ id: k.id, title: k.appsTitle, icon: k.icon, screen }];
+/** The apps made in Studio, as the site's Studio menu lists them: each story's name in the page's language, its icon and its first screen. */
+function studioApps(lang: Lang) {
+  const words = storyCopyFor(lang).stories;
+  return STORY_LINKS.map((link, i) => {
+    const id = STORY_IDS[i]!;
+    return { id, href: storyPath(id), title: words[id].navName, icon: link.icon ?? "widgets", screen: STORIES[id].hero.screens[0] };
   });
 }
 
@@ -122,7 +124,7 @@ function kindScreens(lang: Lang) {
 export function AppBuilderPage({ lang }: { lang: Lang }) {
   const w = APP_BUILDER[lang];
   const lp = (path: string) => localePath(lang, path);
-  const kinds = kindScreens(lang);
+  const kinds = studioApps(lang);
   const thisYear = new Date().getFullYear();
   const sourcePics: ReactNode[] = [
     <div key="wp" className="ab-chips">
@@ -136,7 +138,7 @@ export function AppBuilderPage({ lang }: { lang: Lang }) {
       ))}
     </div>,
     <div key="none" className="ab-shot">
-      <Image src="/screens/dashboard-pages.png" alt={screenAltFor(lang)["dashboard-pages"]} fill sizes="360px" className="object-cover object-left-top" />
+      <Image src="/screens/studio-editor.png" alt={screenAltFor(lang)["studio-editor"]} fill sizes="360px" className="object-cover object-top" />
     </div>,
   ];
   const hero = (
@@ -164,9 +166,9 @@ export function AppBuilderPage({ lang }: { lang: Lang }) {
       below={<StoreMarks stores={[...APP_STORES]} label={w.storesLabel} tone="dark" size={18} />}
       stage={
         <div className="ab-stage" data-builder-stage="">
-          <Phone screen="store-home" lang={lang} className="ab-ph ab-ph-1" />
-          <Phone screen="academy-home" lang={lang} className="ab-ph ab-ph-2" priority />
-          <Phone screen="restaurant-menu" lang={lang} className="ab-ph ab-ph-3" />
+          <Phone screen="lujain-home" lang={lang} className="ab-ph ab-ph-1" />
+          <Phone screen="premium-home" lang={lang} className="ab-ph ab-ph-2" priority />
+          <Phone screen="sofra-home" lang={lang} className="ab-ph ab-ph-3" />
           <div className="ab-note ab-note-a" aria-hidden="true">
             <span className="ab-note-icon">
               <StoreMark store="google_play" size={18} />
@@ -205,7 +207,7 @@ export function AppBuilderPage({ lang }: { lang: Lang }) {
               </h2>
               <p className="m-0 text-[17px] leading-relaxed text-ink-4 sm:text-lg">{w.kindsText}</p>
             </div>
-            <MoreLink href={lp("/solutions")}>{w.kindsMore}</MoreLink>
+            <MoreLink href={lp("/yallapp-studio")}>{w.kindsMore}</MoreLink>
           </div>
         </div>
         <div className="marquee ab-apps mt-10" style={{ "--marquee-duration": `${kinds.length * 5}s` } as CSSProperties} data-builder-kinds="">
@@ -214,7 +216,7 @@ export function AppBuilderPage({ lang }: { lang: Lang }) {
               <ul key={String(copy)} className="marquee-list" aria-hidden={copy ? "true" : undefined} aria-label={copy ? undefined : w.kindsTitle}>
                 {kinds.map((k) => (
                   <li key={k.id}>
-                    <Link href={lp(`/solutions/${k.id}`)} className="ab-app" tabIndex={copy ? -1 : undefined}>
+                    <Link href={lp(k.href)} className="ab-app" tabIndex={copy ? -1 : undefined}>
                       <Phone screen={k.screen} lang={lang} className="w-[150px]" sizes="150px" />
                       <span>
                         <Icon name={k.icon} size={15} />
@@ -255,10 +257,10 @@ export function AppBuilderPage({ lang }: { lang: Lang }) {
                 <i className="block h-2.5 w-2.5 rounded-full bg-line" />
               </div>
               <div className="relative aspect-[1920/1200]">
-                <Image src="/screens/dashboard-pages.png" alt={screenAltFor(lang)["dashboard-pages"]} fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover object-left-top" />
+                <Image src="/screens/studio-editor.png" alt={screenAltFor(lang)["studio-editor"]} fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover object-left-top" />
               </div>
             </div>
-            <Phone screen="academy-home" lang={lang} className="ab-duo-phone" sizes="190px" />
+            <Phone screen="rawaq-home" lang={lang} className="ab-duo-phone" sizes="190px" />
           </div>
           <div className="flex flex-col gap-6">
             <div className="ab-rise">
@@ -407,7 +409,7 @@ export async function LifetimePage({ lang }: { lang: Lang }) {
       }
       stage={
         <div className="relative py-6" data-lifetime-stage="">
-          <Phone screen="store-home" lang={lang} className="ab-plan-phone" priority />
+          <Phone screen="clothes-sig-c-home" lang={lang} className="ab-plan-phone" priority />
           <div className="ab-plan" aria-hidden="true">
             <div className="ab-plan-head">
               <span className="text-[17px] font-extrabold">{w.stagePlan}</span>
@@ -514,9 +516,9 @@ export async function LifetimePage({ lang }: { lang: Lang }) {
             <MoreLink href={lp(APP_BUILDER_PATH)}>{w.builderMore}</MoreLink>
           </div>
           <div className="flex items-end justify-center gap-3" aria-hidden="true">
-            <Phone screen="restaurant-menu" lang={lang} className="w-[120px] translate-y-4 sm:w-[140px]" sizes="140px" />
-            <Phone screen="academy-home" lang={lang} className="w-[140px] sm:w-[164px]" sizes="164px" />
-            <Phone screen="bookings-services" lang={lang} className="w-[120px] translate-y-4 sm:w-[140px]" sizes="140px" />
+            <Phone screen="sofra-menu" lang={lang} className="w-[120px] translate-y-4 sm:w-[140px]" sizes="140px" />
+            <Phone screen="premium-home" lang={lang} className="w-[140px] sm:w-[164px]" sizes="164px" />
+            <Phone screen="leqaa-home" lang={lang} className="w-[120px] translate-y-4 sm:w-[140px]" sizes="140px" />
           </div>
         </div>
       </Section>

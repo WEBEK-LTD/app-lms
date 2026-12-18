@@ -117,8 +117,8 @@ export const APP_BUILDER: Record<Lang, AppBuilderWords> = {
     ],
     sourcesMore: "See every integration",
     kindsTitle: "What you can build",
-    kindsText: "An app builder made for real businesses: each kind of app comes with the screens it needs.",
-    kindsMore: "See every solution",
+    kindsText: "Apps made in Yallapp Studio, each with the screens its business needs.",
+    kindsMore: "See the apps made in Studio",
     featuresTitle: "Everything an app builder should do",
     featuresText: "Every Yallapp app has these, on every plan's own terms.",
     features: [
@@ -182,8 +182,8 @@ export const APP_BUILDER: Record<Lang, AppBuilderWords> = {
     ],
     sourcesMore: "شاهد كل الربطات",
     kindsTitle: "ما الذي يمكنك بناؤه",
-    kindsText: "منشئ تطبيقات للأنشطة الحقيقية: كل نوع تطبيق يأتي بالشاشات التي يحتاجها.",
-    kindsMore: "شاهد كل الحلول",
+    kindsText: "تطبيقات صُنعت في Yallapp Studio، كل تطبيق بالشاشات التي يحتاجها نشاطه.",
+    kindsMore: "شاهد التطبيقات المصنوعة في Studio",
     featuresTitle: "كل ما يجب أن يفعله منشئ التطبيقات",
     featuresText: "في كل تطبيق من Yallapp، حسب ما تشمله كل باقة.",
     features: [
@@ -247,8 +247,8 @@ export const APP_BUILDER: Record<Lang, AppBuilderWords> = {
     ],
     sourcesMore: "Tüm entegrasyonları gör",
     kindsTitle: "Neler oluşturabilirsin",
-    kindsText: "Gerçek işletmeler için bir uygulama oluşturucu: her uygulama türü ihtiyaç duyduğu ekranlarla gelir.",
-    kindsMore: "Tüm çözümleri gör",
+    kindsText: "Yallapp Studio'da yapılan uygulamalar, her biri işinin ihtiyaç duyduğu ekranlarla.",
+    kindsMore: "Studio'da yapılan uygulamaları gör",
     featuresTitle: "Bir uygulama oluşturucunun yapması gereken her şey",
     featuresText: "Her Yallapp uygulamasında, her paketin kapsamına göre.",
     features: [
