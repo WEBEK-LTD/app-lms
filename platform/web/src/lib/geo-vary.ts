@@ -25,8 +25,8 @@ export const SESSION_VARY_COOKIES = ["yallapp_session", "yallapp_manage"] as con
  * The pages that show plan prices: the home page, the pricing page and (103R) Yallapp Studio's page
  * (the dashboard is private anyway), 55 also in Arabic and Turkish.
  */
-/** 124 And Black Friday's page, with each plan's price with the offer; 253 New Year's too. */
-export const PRICED_PAGES = ["/", "/pricing", "/yallapp-studio", "/black-friday", "/new-year", "/ar", "/ar/pricing", "/ar/yallapp-studio", "/ar/black-friday", "/ar/new-year", "/tr", "/tr/pricing", "/tr/yallapp-studio", "/tr/black-friday", "/tr/new-year"] as const;
+/** 124 And Black Friday's page, with each plan's price with the offer; 253 New Year's too; 288 and the lifetime app builder's. */
+export const PRICED_PAGES = ["/", "/pricing", "/yallapp-studio", "/black-friday", "/new-year", "/lifetime-app-builder", "/ar", "/ar/pricing", "/ar/yallapp-studio", "/ar/black-friday", "/ar/new-year", "/ar/lifetime-app-builder", "/tr", "/tr/pricing", "/tr/yallapp-studio", "/tr/black-friday", "/tr/new-year", "/tr/lifetime-app-builder"] as const;
 
 /**
  * 268 The public pages made per request (`force-dynamic`: plans, prices,
@@ -39,7 +39,7 @@ export const PRICED_PAGES = ["/", "/pricing", "/yallapp-studio", "/black-friday"
  */
 export const CACHE_SECONDS = 300;
 
-const CACHED_PATHS = ["", "/pricing", "/yallapp-studio", "/yallapp-studio/:story", "/yallapp-courier", "/templates", "/templates/:slug", "/designers/:slug", "/demo", "/demo/studio", "/black-friday", "/new-year"] as const;
+const CACHED_PATHS = ["", "/pricing", "/yallapp-studio", "/yallapp-studio/:story", "/yallapp-courier", "/templates", "/templates/:slug", "/designers/:slug", "/demo", "/demo/studio", "/black-friday", "/new-year", "/lifetime-app-builder"] as const;
 
 export const CACHED_PAGES: string[] = ["", "/ar", "/tr"].flatMap((lang) => CACHED_PATHS.map((path) => `${lang}${path}` || "/"));
 

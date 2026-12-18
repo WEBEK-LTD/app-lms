@@ -115,6 +115,10 @@ async function builder(lang: Lang, path: string, now: Date): Promise<Built | nul
       return async () => (await import("@/site/features")).howMetadata(lang);
     case "pricing":
       return async () => (await import("@/site/pricing")).pricingMetadata(lang);
+    case "app-builder":
+      return async () => (await import("@/site/app-builder")).appBuilderMetadata(lang);
+    case "lifetime-app-builder":
+      return async () => (await import("@/site/app-builder")).lifetimeMetadata(lang);
     case "yallapp-studio":
       return async () => (await import("@/site/studio")).studioMetadata(lang);
     case "black-friday":
@@ -163,6 +167,12 @@ async function extras(store: DataStore, lang: Lang, path: string): Promise<Extra
   // An address's words are English: they tell an English page apart only.
   const none: Extras = { summary: null, distinguish: second && lang === "en" ? [humanize(second)] : [], primaryKeyword: null };
   try {
+    // 288 The app builder's page and the lifetime app builder's: the search each is for.
+    if (path === "/app-builder" || path === "/lifetime-app-builder") {
+      const { APP_BUILDER, LIFETIME } = await import("@/site/app-builder-text");
+      const w = (path === "/app-builder" ? APP_BUILDER : LIFETIME)[lang];
+      return { summary: w.intro, distinguish: [], primaryKeyword: w.keyword, h1: w.title };
+    }
     // 281 A page made in the site editor: its description and its main heading.
     if (first && !second && !CONTENT_KEYS[path]) {
       const custom = await (await import("@/site/custom-page")).customPageAt(path, { request: false });
