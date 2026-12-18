@@ -63,6 +63,9 @@ export function sitemapEntries(base: string, updated: Record<string, string | un
     entry("/integrations", 0.8),
     entry("/how-it-works", 0.8),
     entry("/pricing", 0.9),
+    // 288 The app builder's page and the lifetime app builder's.
+    entry("/app-builder", 0.9),
+    entry("/lifetime-app-builder", 0.9),
     entry("/yallapp-studio", 0.9),
     // The Studio story pages, one per bundle.
     ...STORY_IDS.map((id) => entry(storyPath(id), 0.8)),

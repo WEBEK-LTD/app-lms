@@ -27,6 +27,9 @@ const EXACT_PAGES = new Set([
   // The comparison with other app builders (its pages are /compare/<name>, a section).
   "/compare",
   "/faq",
+  // 288 The app builder's page and the lifetime app builder's.
+  "/app-builder",
+  "/lifetime-app-builder",
   // 124 Black Friday's page (Admin › Occasions), every year at the same address.
   "/black-friday",
   // 253 New Year's page (Admin › Occasions).
