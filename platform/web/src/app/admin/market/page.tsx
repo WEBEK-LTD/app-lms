@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Fragment } from "react";
 import { Icon } from "@/components/icon";
-import { MarketHeader } from "@/components/studio-market/header";
+import { PageHeader } from "@/app/admin/title";
 import { PageThumb, MarketPhones } from "@/components/studio-market/phone";
 import { formatDateTime } from "@/components/ui";
 import { adminCan, requireAdmin } from "@/lib/auth/session";
@@ -17,6 +17,7 @@ import { templateText } from "@/lib/studio-market/templates";
 import { formatUsd, offeredPlans } from "@/lib/studio-market/plans";
 import { sampleEntries } from "@/lib/studio/sample-entries";
 import { DecisionForm, ReviewPreview } from "./forms";
+import "@/components/studio-market/market.css";
 
 export const metadata: Metadata = { title: "Studio Market review queue" };
 export const dynamic = "force-dynamic";
@@ -69,10 +70,9 @@ export default async function MarketReviewPage({ searchParams }: PageProps<"/adm
   const done = params.done === "approved" ? "Approved and published. The designer was emailed." : params.done === "changes" ? "Changes requested. The designer was emailed with your notes." : null;
 
   const header = (
-    <MarketHeader
-      eyebrow="Studio Market"
+    <PageHeader
       title="Review queue"
-      lead="Templates designers sent us for their first publish, oldest first. We answer within 2 working days; later updates go live without a review."
+      description="Templates designers sent us for their first publish, oldest first. We answer within 2 working days; later updates go live without a review."
       actions={
         <>
           <span className="inline-flex items-center gap-1 rounded-xl bg-warn-bg px-3 py-1.5 text-[13px] font-bold text-warn">

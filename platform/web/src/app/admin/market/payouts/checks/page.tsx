@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/icon";
-import { MarketHeader } from "@/components/studio-market/header";
+import { PageHeader } from "@/app/admin/title";
 import { formatDateTime } from "@/components/ui";
 import { countryName } from "@/lib/account/country";
 import { adminCan, requireAdmin } from "@/lib/auth/session";
@@ -14,6 +14,8 @@ import { payoutNow } from "@/lib/studio-market/payout-clock";
 import { detailsView } from "@/lib/studio-market/payout-details";
 import { formatUsd } from "@/lib/studio-market/plans";
 import { DetailsDecisionForm } from "../forms";
+import { EmptyRow } from "@/app/admin/kit";
+import "@/components/studio-market/market.css";
 
 export const metadata: Metadata = { title: "Studio Market payout checks" };
 export const dynamic = "force-dynamic";
@@ -59,10 +61,9 @@ export default async function PayoutChecksPage({ searchParams }: PageProps<"/adm
 
   return (
     <div className="mk mk-page flex flex-col gap-6">
-      <MarketHeader
-        eyebrow="Studio Market"
+      <PageHeader
         title="Payout checks"
-        lead="Each designer's ID, name and country and their bank for SWIFT, checked once before their first payout (never before publishing); a change comes back here. ID numbers and accounts are encrypted, shown in full only to the team with Studio Market payouts."
+        description="Each designer's ID, name and country and their bank for SWIFT, checked once before their first payout (never before publishing); a change comes back here. ID numbers and accounts are encrypted, shown in full only to the team with Studio Market payouts."
         actions={
           <>
             <span className="inline-flex items-center gap-1 rounded-xl bg-warn-bg px-3 py-1.5 text-[13px] font-bold text-warn">
@@ -173,7 +174,9 @@ export default async function PayoutChecksPage({ searchParams }: PageProps<"/adm
           ) : null}
         </div>
       ) : (
-        <div className="mk-panel px-5 py-10 text-center text-muted">No designer has sent their payout details yet.</div>
+        <div className="mk-panel">
+          <EmptyRow icon="verified">No designer has sent their payout details yet.</EmptyRow>
+        </div>
       )}
     </div>
   );

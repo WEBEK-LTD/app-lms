@@ -4,6 +4,7 @@ import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
 import { LANG_INFO, type Lang } from "@/i18n/config";
 import { rate, type Rating } from "@/lib/seo-bot/speed";
+import { tabClass, tabsBox } from "@/app/admin/kit";
 
 /** 277 Admin › SEO's newer pieces: language tags, score chips, filter pills, quiet stat rows and bars. */
 
@@ -48,21 +49,21 @@ export const msText = (ms: number | null) => (ms === null ? "—" : `${ms} ms`);
 /** A row of filter links as pills. */
 export function PillNav({ label, items }: { label: string; items: { href: string; label: ReactNode; on: boolean; count?: number }[] }) {
   return (
-    <nav aria-label={label} className="flex flex-wrap items-center gap-1.5">
-      <span className="me-1 text-sm font-semibold text-ink-4">{label}</span>
-      {items.map((item) => (
-        <Link
-          key={item.href}
-          href={item.href}
-          aria-current={item.on ? "page" : undefined}
-          className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[13px] no-underline transition-colors ${
-            item.on ? "border-midnight bg-midnight font-bold text-white hover:text-white" : "border-line bg-white text-ink hover:border-midnight hover:text-midnight"
-          }`}
-        >
-          {item.label}
-          {item.count !== undefined ? <span className={`tabular-nums ${item.on ? "text-white/70" : "text-muted"}`}>{item.count}</span> : null}
-        </Link>
-      ))}
+    <nav aria-label={label} className="flex flex-wrap items-center gap-2">
+      <span className="text-sm font-semibold text-ink-4">{label}</span>
+      <span className={tabsBox}>
+        {items.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            aria-current={item.on ? "page" : undefined}
+            className={tabClass(item.on)}
+          >
+            {item.label}
+            {item.count !== undefined ? <span className="tabular-nums opacity-70">{item.count}</span> : null}
+          </Link>
+        ))}
+      </span>
     </nav>
   );
 }

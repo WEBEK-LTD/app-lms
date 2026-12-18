@@ -3174,3 +3174,15 @@ body:has([data-first-steps-pill]) [data-studio-layers-list] {
     animation: none;
   }
 }
+
+/* 286: Studio Market's pages inside the admin wear the admin's cards (a hairline, no shadow, no glass or
+   glow in dark); the designer's own area keeps the market's look. */
+.admin-page .mk-panel {
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: var(--color-white);
+  box-shadow: none;
+}
+.admin-page .mk-page::before {
+  content: none;
+}

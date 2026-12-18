@@ -10,6 +10,7 @@ import { deepHealth } from "@/lib/watch/health";
 import { healthDeps } from "@/lib/watch/env";
 import { JOB_LABEL } from "@/lib/watch/runs";
 import { AdminTitle } from "@/app/admin/title";
+import { EmptyRow } from "@/app/admin/kit";
 
 export const metadata: Metadata = { title: "Watching" };
 export const dynamic = "force-dynamic";
@@ -32,7 +33,7 @@ function Section({ id, title, text, children }: { id: string; title: string; tex
 
 function Status({ ok }: { ok: boolean }) {
   return (
-    <span className={`inline-flex items-center gap-1 text-sm font-semibold ${ok ? "text-success" : "text-danger"}`}>
+    <span className={`inline-flex items-center gap-1 text-sm font-semibold whitespace-nowrap ${ok ? "text-success" : "text-danger"}`}>
       <Icon name={ok ? "check_circle" : "error"} size={18} />
       {ok ? "Fine" : "Look at it"}
     </span>
@@ -96,7 +97,9 @@ export default async function WatchingPage() {
 
       <Section id="h-alerts" title={open.length ? `Open alerts (${open.length})` : "Open alerts"}>
         {open.length === 0 ? (
-          <p className="m-0 rounded-2xl border border-line bg-white p-5 text-[15px] text-muted">Nothing to look at.</p>
+          <div className="rounded-2xl border border-line bg-white">
+            <EmptyRow icon="check_circle">Nothing to look at.</EmptyRow>
+          </div>
         ) : (
           <ul className="m-0 flex list-none flex-col gap-3 p-0">
             {open.map((a) => (
