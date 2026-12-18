@@ -25,6 +25,7 @@ import { signupSourceFrom } from "@/lib/milestones/source";
 // 106.1 Back to "Become a designer" after signing up or in from it.
 import { afterSignInFor, DESIGNER_JOIN_COOKIE } from "@/lib/studio-market/join";
 import { MARKET_NEXT_COOKIE, safeMarketNext } from "@/lib/studio-market/public";
+import { SIGNED_UP_COOKIE, SIGNED_UP_MAX_AGE } from "@/lib/ads/pixels";
 
 /**
  * 55 The sign-in pages in Arabic and Turkish send their language (a hidden
@@ -79,6 +80,8 @@ async function signUp(formData: FormData, lang: Lang): Promise<FormState> {
     await recordSignUp(store, client, signupSourceFrom(formData));
     await startSession(user);
     await rememberLang(lang, user);
+    // 287 The page it lands on reports the sign-up to the ad pixels, if the visitor allowed them.
+    (await cookies()).set(SIGNED_UP_COOKIE, "1", { maxAge: SIGNED_UP_MAX_AGE, path: "/", sameSite: "lax", secure: process.env.NODE_ENV === "production" });
   } catch (error) {
     if (error instanceof DuplicateEmailError) {
       return { errors: { email: "An account with this email already exists. Sign in instead." }, values };

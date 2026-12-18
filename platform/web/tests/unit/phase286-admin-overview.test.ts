@@ -93,7 +93,7 @@ describe("286 every setting in one place", () => {
       expect(ICON_NAMES).toContain(page.icon);
       expect(existsSync(path.join(process.cwd(), "src/app", page.href, "page.tsx"))).toBe(true);
     }
-    expect(SETTINGS_PAGES).toHaveLength(13);
+    expect(SETTINGS_PAGES).toHaveLength(14);
   });
 
   it("lists what is set on other pages of the admin, each a page that exists", () => {

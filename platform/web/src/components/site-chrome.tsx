@@ -15,6 +15,7 @@ import { WhatsAppLink } from "./whatsapp-link";
 import { LanguageList } from "./language-switcher";
 import { SiteNav } from "./site-nav";
 import { LiveActivity } from "./live-activity";
+import { CookieSettingsButton } from "./site-pixels";
 import { blackFridayLink } from "@/site/occasions/load";
 import { newYearLink } from "@/site/occasions/new-year-load";
 import { publishedSitePage } from "@/lib/site-editor/published";
@@ -232,7 +233,11 @@ export async function SiteFooter({ full = false, lang = DEFAULT_LANG, doc }: { f
         {/* 55 The same page in English, Arabic and Turkish. */}
         <LanguageList lang={lang} labels={languageLabels(lang)} tone="dark" className="text-[15px]" />
         <div className="flex flex-wrap justify-between gap-3 border-t border-night-line pt-6 text-sm">
-          <span>{footerLegalLine(lang)}</span>
+          <span>
+            {footerLegalLine(lang)}
+            {/* 287 Opens the cookie banner again, while a pixel is set (nothing in the page until then). */}
+            <CookieSettingsButton lang={lang} className="ms-4 text-sm text-night-text hover:text-white hover:underline" />
+          </span>
           {full ? (
             <span className="max-w-[640px]">{f.trademarks}</span>
           ) : (
@@ -252,7 +257,10 @@ export async function MiniFooter({ lang = DEFAULT_LANG, languages = false }: { l
   const f = messagesFor(lang).footer;
   return (
     <footer className="mx-auto flex w-full max-w-[1160px] flex-wrap justify-between gap-x-6 gap-y-3 px-4 py-5 text-sm text-muted sm:px-6">
-      <span>{footerLegalLine(lang)}</span>
+      <span>
+        {footerLegalLine(lang)}
+        <CookieSettingsButton lang={lang} className="ms-4 text-sm text-muted hover:text-midnight hover:underline" />
+      </span>
       {languages ? <LanguageList lang={lang} labels={languageLabels(lang)} /> : null}
       <span className="flex gap-5">
         <Link href={localePath(lang, "/terms")} className="text-muted">{f.termsShort}</Link>
@@ -393,7 +401,11 @@ async function FooterFromDoc({ doc, full, lang, editing }: { doc: SiteDocument; 
         ) : null}
         <LanguageList lang={lang} labels={languageLabels(lang)} tone="dark" className="text-[15px]" />
         <div className="flex flex-wrap justify-between gap-3 border-t border-night-line pt-6 text-sm">
-          <span>{footerLegalLine(lang)}</span>
+          <span>
+            {footerLegalLine(lang)}
+            {/* 287 Opens the cookie banner again, while a pixel is set (nothing in the page until then). */}
+            <CookieSettingsButton lang={lang} className="ms-4 text-sm text-night-text hover:text-white hover:underline" />
+          </span>
           {full ? (
             <span className="max-w-[640px]">{text("trademarks", f.trademarks)}</span>
           ) : (

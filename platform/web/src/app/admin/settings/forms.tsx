@@ -11,6 +11,7 @@ import {
   savePlanBillingAction,
   savePublishingSettingAction,
   saveMapsSettingAction,
+  saveAdPixelsAction,
   saveCourierHubSettingAction,
   saveOtpSettingAction,
   savePartnerAppAction,
@@ -573,6 +574,61 @@ export function CourierHubSettingForm({ current }: { current: { reviewPhone: str
           error={state.errors?.appStoreUrl}
         />
       </div>
+      <div className="flex justify-end">
+        <SubmitButton className="h-10" pendingText="Saving…">
+          Save
+        </SubmitButton>
+      </div>
+    </form>
+  );
+}
+
+/** 287 The website's ad pixels: each ID as its network shows it, empty for off. */
+export function AdPixelsForm({ current }: { current: { metaPixelId: string; googleTagId: string; googleSignUpLabel: string; tiktokPixelId: string } }) {
+  const [state, action] = useActionState(saveAdPixelsAction, initialFormState);
+  const v = (name: keyof typeof current) => state.values?.[name] ?? current[name];
+  return (
+    <form action={action} noValidate className="flex flex-col gap-4">
+      <FormMessage message={state.message} ok={state.ok} />
+      <Field
+        label="Meta pixel ID (optional)"
+        name="metaPixelId"
+        inputMode="numeric"
+        dir="ltr"
+        defaultValue={v("metaPixelId")}
+        placeholder="123456789012345"
+        hint="Meta Events Manager › Data sources › your pixel: the number under its name. Reports page views and sign-ups (CompleteRegistration)."
+        error={state.errors?.metaPixelId}
+      />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field
+          label="Google tag ID (optional)"
+          name="googleTagId"
+          dir="ltr"
+          defaultValue={v("googleTagId")}
+          placeholder="AW-123456789"
+          hint="Google Ads › Goals › Conversions › Tag setup (AW-…), or a Google Analytics measurement ID (G-…)."
+          error={state.errors?.googleTagId}
+        />
+        <Field
+          label="Google Ads sign-up conversion label (optional)"
+          name="googleSignUpLabel"
+          dir="ltr"
+          defaultValue={v("googleSignUpLabel")}
+          placeholder="AbC-D_efG-h12_34-567"
+          hint="The part after the slash in the conversion's send_to (AW-…/label). Counted when someone signs up."
+          error={state.errors?.googleSignUpLabel}
+        />
+      </div>
+      <Field
+        label="TikTok pixel ID (optional)"
+        name="tiktokPixelId"
+        dir="ltr"
+        defaultValue={v("tiktokPixelId")}
+        placeholder="C4ABCDEFGHIJKLMNOPQR"
+        hint="TikTok Ads Manager › Tools › Events › Web events: the pixel's ID. Reports page views and sign-ups (CompleteRegistration)."
+        error={state.errors?.tiktokPixelId}
+      />
       <div className="flex justify-end">
         <SubmitButton className="h-10" pendingText="Saving…">
           Save

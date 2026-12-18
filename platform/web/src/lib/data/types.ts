@@ -4354,6 +4354,20 @@ export interface PlatformSettingValues {
   maps: MapTilesSetting;
 }
 
+/** 287 The ad pixels of Yallapp's website (admin Settings › Ads & pixels); each one null when off. */
+export interface AdPixelsSetting {
+  metaPixelId: string | null;
+  /** AW-… (Google Ads) or G-… (Google Analytics), loaded through gtag. */
+  googleTagId: string | null;
+  /** The Google Ads conversion label reported for a sign-up. */
+  googleSignUpLabel: string | null;
+  tiktokPixelId: string | null;
+}
+
+export interface PlatformSettingValues {
+  adPixels: AdPixelsSetting;
+}
+
 /**
  * 71 What Yallapp's receipts say under its name (admin Settings › Invoices):
  * the lines the team writes, like a legal name, an address or a tax number.
