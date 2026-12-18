@@ -123,6 +123,7 @@ export function AppBuilderPage({ lang }: { lang: Lang }) {
   const w = APP_BUILDER[lang];
   const lp = (path: string) => localePath(lang, path);
   const kinds = kindScreens(lang);
+  const thisYear = new Date().getFullYear();
   const sourcePics: ReactNode[] = [
     <div key="wp" className="ab-chips">
       {brands(["wordpress", "woocommerce", "tutor-lms", "learndash"]).map((b) => (
@@ -156,7 +157,7 @@ export function AppBuilderPage({ lang }: { lang: Lang }) {
           </Link>
           <Link href={lp("/demo")} className="ab-btn-line">
             {w.demo}
-            <Icon name="arrow_forward" size={18} className="rtl:-scale-x-100" />
+            <Icon name="arrow_forward" size={18} />
           </Link>
         </>
       }
@@ -316,9 +317,17 @@ export function AppBuilderPage({ lang }: { lang: Lang }) {
               <h2 className="m-0 text-[30px] leading-tight font-extrabold tracking-[-0.6px]">{w.lifetimeTitle}</h2>
               <p className="m-0 max-w-[460px] text-[17px] leading-relaxed text-night-text">{w.lifetimeText}</p>
             </div>
+            <ol className="ab-years relative m-0 list-none p-0" aria-hidden="true">
+              {[0, 1, 2].map((n) => (
+                <li key={n} className={n === 0 ? "is-paid" : undefined}>
+                  <b dir="ltr">{thisYear + n}</b>
+                  <span>{n === 0 ? LIFETIME[lang].stagePaid : LIFETIME[lang].stageNone}</span>
+                </li>
+              ))}
+            </ol>
             <Link href={lp(LIFETIME_PATH)} className="ab-btn relative self-start">
               {w.lifetimeMore}
-              <Icon name="arrow_forward" size={18} className="rtl:-scale-x-100" />
+              <Icon name="arrow_forward" size={18} />
             </Link>
           </div>
         </div>
@@ -392,7 +401,7 @@ export async function LifetimePage({ lang }: { lang: Lang }) {
           </a>
           <Link href={lp(APP_BUILDER_PATH)} className="ab-btn-line">
             {w.builderMore}
-            <Icon name="arrow_forward" size={18} className="rtl:-scale-x-100" />
+            <Icon name="arrow_forward" size={18} />
           </Link>
         </>
       }

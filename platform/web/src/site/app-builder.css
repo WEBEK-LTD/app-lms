@@ -442,6 +442,35 @@
   font-weight: 800;
 }
 
+/* The builder page's lifetime card: three years, the first paid, the others nothing. */
+.ab-years {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.ab-years li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 16px;
+  color: #a9a5c2;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.ab-years b {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+}
+.ab-years li.is-paid {
+  border-color: #ff5a1f;
+  background: rgb(255 90 31 / 0.12);
+  color: #ffb796;
+}
+
 /* The lifetime page's stage: the plan, year after year, paid once. */
 .ab-plan {
   position: relative;
@@ -578,6 +607,18 @@
       animation: ab-rise linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
+    }
+    /* The lifetime card's years, one after another as the card comes in. */
+    .ab-years li {
+      animation: ab-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 20% entry 90%;
+    }
+    .ab-years li:nth-child(2) {
+      animation-range: entry 35% entry 100%;
+    }
+    .ab-years li:nth-child(3) {
+      animation-range: entry 50% cover 30%;
     }
     @media (min-width: 900px) {
       .ab-steps::after {
