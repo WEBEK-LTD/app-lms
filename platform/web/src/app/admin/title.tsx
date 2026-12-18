@@ -20,15 +20,16 @@ export function AdminTitle({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const place = placeOf(groups, pathname);
   const icon = place ? groups.flatMap((g) => g.items).find((i) => i.href === place.href)?.icon : undefined;
+  const heading = <h1 className="m-0 min-w-0 text-[26px] leading-tight font-extrabold tracking-[-0.5px] break-words sm:text-[30px]">{children}</h1>;
+  if (!icon) return heading;
+  // The icon sits beside the heading, not in it: the heading's text stays the page's name alone.
   return (
-    <h1 className="m-0 flex min-w-0 items-center gap-3 text-[26px] leading-tight font-extrabold tracking-[-0.5px] sm:text-[30px]">
-      {icon ? (
-        <span aria-hidden="true" className="flex h-10 w-10 flex-none items-center justify-center rounded-xl border border-line bg-white text-ember shadow-[0_1px_2px_rgba(14,13,36,0.05)] sm:h-11 sm:w-11">
-          <Icon name={icon} size={22} />
-        </span>
-      ) : null}
-      <span className="min-w-0 break-words">{children}</span>
-    </h1>
+    <div className="flex min-w-0 items-center gap-3">
+      <span aria-hidden="true" className="flex h-10 w-10 flex-none items-center justify-center rounded-xl border border-line bg-white text-ember shadow-[0_1px_2px_rgba(14,13,36,0.05)] sm:h-11 sm:w-11">
+        <Icon name={icon} size={22} />
+      </span>
+      {heading}
+    </div>
   );
 }
 
