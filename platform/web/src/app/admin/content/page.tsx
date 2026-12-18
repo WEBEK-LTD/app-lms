@@ -6,6 +6,7 @@ import { CONTENT_PAGES, type ContentGroup } from "@/lib/content/site";
 import { getStore } from "@/lib/data";
 import { legalUpdateFor } from "@/lib/content/legal-updates";
 import { LANG_INFO, LANGS, PREFIXED_LANGS } from "@/i18n/config";
+import { AdminTitle } from "@/app/admin/title";
 
 export const metadata: Metadata = { title: "Website content" };
 export const dynamic = "force-dynamic";
@@ -19,7 +20,7 @@ export default async function ContentPage() {
   return (
     <>
       <div className="flex flex-col gap-1.5">
-        <h1 className="m-0 text-[28px] font-extrabold">Website content</h1>
+        <AdminTitle>Website content</AdminTitle>
         <span className="text-[15px] text-muted">
           The texts of yallapp.com.tr. A saved change shows on the website at once; pages you haven&apos;t changed show the default text. Each page has an
           English, an Arabic and a Turkish version: open a page and pick the language.

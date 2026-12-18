@@ -7,6 +7,8 @@ import { appLabel } from "@/lib/app/label";
 import { adminCan, requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import type { CrashIssueStatus } from "@/lib/data/types";
+import { AdminTitle } from "@/app/admin/title";
+import { EmptyRow, tabClass, tabsBox } from "@/app/admin/kit";
 
 export const metadata: Metadata = { title: "Crashes" };
 
@@ -36,7 +38,7 @@ export default async function CrashesPage({ searchParams }: PageProps<"/admin/cr
   return (
     <>
       <div className="flex flex-col gap-1.5">
-        <h1 className="m-0 text-[28px] font-extrabold">Crashes</h1>
+        <AdminTitle>Crashes</AdminTitle>
         <span className="text-[15px] text-muted">
           What went wrong in the apps, grouped by the error and where it happened in our code. Reports carry no personal data: names, numbers, emails,
           tokens and query strings are removed on the phone and again here.
@@ -48,22 +50,20 @@ export default async function CrashesPage({ searchParams }: PageProps<"/admin/cr
           ) : null}
         </span>
       </div>
-      <nav aria-label="Crash status" className="flex flex-wrap gap-2.5">
+      <nav aria-label="Crash status" className={tabsBox}>
         {TABS.map((tab) => (
           <Link
             key={tab.id}
             href={`/admin/crashes?status=${tab.id}${appId ? `&app=${appId}` : ""}`}
             aria-current={status === tab.id ? "page" : undefined}
-            className={`flex h-9 items-center rounded-[18px] px-3.5 text-sm no-underline ${
-              status === tab.id ? "bg-midnight font-semibold text-white hover:text-white" : "border border-line bg-white text-midnight hover:border-midnight hover:text-midnight"
-            }`}
+            className={tabClass(status === tab.id)}
           >
             {tab.label}
           </Link>
         ))}
       </nav>
       {issues.length === 0 ? (
-        <p className="m-0 rounded-2xl border border-line bg-white p-6 text-[15px] text-muted">No crashes here.</p>
+        <div className="rounded-2xl border border-line bg-white"><EmptyRow>No crashes here.</EmptyRow></div>
       ) : (
         <ul aria-label="Crash groups" className="m-0 flex list-none flex-col gap-3 p-0">
           {issues.map((issue) => {

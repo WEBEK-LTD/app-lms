@@ -18,6 +18,8 @@ import { getStore } from "@/lib/data";
 import { planName } from "@/lib/plans";
 import { getPlans } from "@/lib/settings/platform";
 import { PAYMENT_STATUS, PAYMENT_TONE } from "./labels";
+import { AdminTitle } from "@/app/admin/title";
+import { EmptyRow } from "@/app/admin/kit";
 
 export const metadata: Metadata = { title: "Payments" };
 export const dynamic = "force-dynamic";
@@ -55,14 +57,14 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/admin/p
   return (
     <>
       <div className="flex flex-col gap-1.5">
-        <h1 className="m-0 text-[28px] font-extrabold">Payments</h1>
+        <AdminTitle>Payments</AdminTitle>
         <span className="text-[15px] text-muted">
           Plans paid by card into Yallapp&apos;s account (iyzico, Kashier, Fawaterk, Stripe or PayPal), each for one app. A paid one activates that app or extends its license at once.
         </span>
       </div>
       <section aria-label="Card payments" className="relative overflow-x-auto rounded-2xl border border-line bg-white">
         {payments.length === 0 ? (
-          <p className="m-0 p-6 text-[15px] text-muted">No card payments yet. Set Yallapp&apos;s Kashier account in Settings and a price in Plans.</p>
+          <EmptyRow>No card payments yet. Set Yallapp&apos;s Kashier account in Settings and a price in Plans.</EmptyRow>
         ) : (
           <table className="w-full min-w-[760px] border-collapse text-sm">
             <thead>
@@ -152,7 +154,7 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/admin/p
       ) : null}
       <section aria-label="Shop sales" className="relative overflow-x-auto rounded-2xl border border-line bg-white">
         {sales.length === 0 ? (
-          <p className="m-0 p-6 text-[15px] text-muted">No shop sales through Yallapp yet.</p>
+          <EmptyRow>No shop sales through Yallapp yet.</EmptyRow>
         ) : (
           <table className="w-full min-w-[720px] border-collapse text-sm">
             <thead>

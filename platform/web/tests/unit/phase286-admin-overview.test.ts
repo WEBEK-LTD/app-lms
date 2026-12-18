@@ -47,9 +47,9 @@ describe("286 the admin's Overview numbers", () => {
       [
         { status: "paid", amountCents: 5_000, currency: "TRY", paidAt: daysAgo(3) },
         { status: "paid", amountCents: 9_000, currency: "USD", paidAt: daysAgo(40) },
-        { status: "refunded", amountCents: 90_000, currency: "TRY", paidAt: daysAgo(3) },
+        { status: "failed", amountCents: 90_000, currency: "TRY", paidAt: daysAgo(3) },
       ],
-      [{ status: "paid", commissionCents: 2_000, currency: "TRY", paidAt: daysAgo(1) }],
+      [{ status: "completed", commissionCents: 2_000, currency: "TRY", paidAt: daysAgo(1) }],
       now,
     );
     expect(mainCurrency(money)).toBe("USD");

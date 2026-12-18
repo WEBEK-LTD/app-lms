@@ -18,6 +18,7 @@ import { ADDON_BILLINGS, BUILT_IN_ADDON_LIMITS, type AddonDef, type AppAddon } f
 import { cleanLimitDefs, isIncludedFeature, PLAN_FEATURES, plansInOrder, plansShown } from "@/lib/plans";
 import { getPlans, platformSetting } from "@/lib/settings/platform";
 import { AddonForm, TopPlansForm, type AddonFormValues } from "./forms";
+import { AdminTitle } from "@/app/admin/title";
 
 export const metadata: Metadata = { title: "Add-ons" };
 export const dynamic = "force-dynamic";
@@ -75,7 +76,7 @@ export default async function AddonsAdminPage({ searchParams }: PageProps<"/admi
   return (
     <>
       <div className="flex flex-col gap-2">
-        <h1 className="m-0 text-[28px] font-extrabold">Add-ons</h1>
+        <AdminTitle>Add-ons</AdminTitle>
         <p className="m-0 max-w-[760px] text-[15px] text-muted">
           What clients can buy for an app on top of its plan, in Dashboard › Add-ons: a service our team does, more of a limit (pages, storage, team members…) or a
           feature. Each is paid like a plan, by card through Yallapp&apos;s plan gateway, once, for a period or for life, at the prices you set here.

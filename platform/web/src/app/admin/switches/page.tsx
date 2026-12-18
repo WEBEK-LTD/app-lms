@@ -8,6 +8,7 @@ import { PLANS } from "@/lib/plans";
 import { getPlans } from "@/lib/settings/platform";
 import { getSwitches, isOn, isStudioSwitch, switchGroups, type SwitchKind } from "@/lib/switches";
 import { SwitchesForm } from "./forms";
+import { AdminTitle } from "@/app/admin/title";
 
 export const metadata: Metadata = { title: "Switches" };
 export const dynamic = "force-dynamic";
@@ -50,7 +51,7 @@ export default async function SwitchesPage({ searchParams }: PageProps<"/admin/s
   return (
     <>
       <div className="flex flex-col gap-1.5">
-        <h1 className="m-0 text-[28px] font-extrabold">Switches</h1>
+        <AdminTitle>Switches</AdminTitle>
         <span className="text-[15px] text-muted">
           Turn app types, websites and platforms, and features on or off for every client. What each plan offers is set on the{" "}
           <Link href="/admin/plans">Plans</Link> page.

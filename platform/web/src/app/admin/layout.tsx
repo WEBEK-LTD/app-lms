@@ -11,6 +11,7 @@ import { AdminCrumbs } from "./crumbs";
 import { AdminNav, type AdminNavGroup } from "./nav";
 import { NewMenu, type NewMenuItem } from "./new-menu";
 import { SearchPalette } from "./search-palette";
+import { AdminMenuProvider } from "./title";
 
 export const metadata: Metadata = { title: { default: "Super admin", template: "%s · Yallapp admin" }, robots: { index: false } };
 
@@ -191,7 +192,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           </a>
         </header>
         <main className="min-w-0 flex-1 px-4 pt-7 pb-12 sm:px-9 sm:pt-8">
-          <div className="admin-page mx-auto flex max-w-[1320px] flex-col gap-5">{children}</div>
+          <AdminMenuProvider groups={groups}>
+            <div className="admin-page mx-auto flex max-w-[1320px] flex-col gap-5">{children}</div>
+          </AdminMenuProvider>
         </main>
       </div>
     </div>

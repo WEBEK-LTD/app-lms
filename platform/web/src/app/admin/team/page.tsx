@@ -9,6 +9,7 @@ import { hasTwoStep } from "@/lib/auth/two-step";
 import { getStore } from "@/lib/data";
 import { InviteForm } from "./forms";
 import { ContactCards } from "./profiles";
+import { AdminTitle } from "@/app/admin/title";
 
 export const metadata: Metadata = { title: "Team" };
 export const dynamic = "force-dynamic";
@@ -41,7 +42,7 @@ export default async function TeamPage({ searchParams }: PageProps<"/admin/team"
   return (
     <>
       <div className="flex flex-col gap-1.5">
-        <h1 className="m-0 text-[28px] font-extrabold">Team</h1>
+        <AdminTitle>Team</AdminTitle>
         <span className="text-[15px] text-muted">
           Who can open the admin, and what they can change. Owners from the Netlify variables (SUPER_ADMIN_EMAILS) are always owners.
         </span>

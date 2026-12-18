@@ -5,7 +5,8 @@ import { CampaignActions, LiveRefresh } from "@/components/mailing/report-action
 import { kitTable } from "@/components/page-kit-b";
 import { ChipLinks, ListBar, Pager, SearchForm } from "@/components/page-kit-c";
 import { Stat, StatRow } from "@/components/page-kit";
-import { Badge, PageHeader, ProgressBar, formatDateTime } from "@/components/ui";
+import { Badge, ProgressBar, formatDateTime } from "@/components/ui";
+import { PageHeader } from "@/app/admin/title";
 import { can } from "@/lib/admin/permissions";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";

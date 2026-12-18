@@ -14,6 +14,7 @@ import { CONTRACT_STATUSES, type ContractStatus } from "@/lib/contracts/types";
 import { getStore } from "@/lib/data";
 import { ContractPartyForm } from "./forms";
 import { LANG_NAME, STATUS_LABEL, STATUS_TONE } from "./labels";
+import { AdminTitle } from "@/app/admin/title";
 
 export const metadata: Metadata = { title: "Contracts" };
 
@@ -60,7 +61,7 @@ export default async function ContractsPage({ searchParams }: PageProps<"/admin/
     <>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-1.5">
-          <h1 className="m-0 text-[28px] font-extrabold">Contracts</h1>
+          <AdminTitle>Contracts</AdminTitle>
           <span className="text-[15px] text-muted">Contracts between Yallapp and its clients: sent by email, confirmed with a code and signed online. A contract not signed blocks nothing.</span>
         </div>
         {manage ? (

@@ -12,6 +12,7 @@ import { getStore } from "@/lib/data";
 import type { CustomApp, CustomAppAssignment } from "@/lib/data/types";
 import { AssignForm, CustomAppForm, RemoveAssignmentButton, ResetLookButton, type CustomAppsText, type CustomAppValues } from "./forms";
 import { editorFields, editorOf, localized } from "@/lib/custom-apps/editor";
+import { AdminTitle } from "@/app/admin/title";
 
 export const metadata: Metadata = { title: "Custom apps" };
 export const dynamic = "force-dynamic";
@@ -94,7 +95,7 @@ export default async function CustomAppsPage({ searchParams }: PageProps<"/admin
     <>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex max-w-[760px] flex-col gap-1.5">
-          <h1 className="m-0 text-[28px] font-extrabold">{t("customApps.title")}</h1>
+          <AdminTitle>{t("customApps.title")}</AdminTitle>
           <span className="text-[15px] text-muted">{t("customApps.intro")}</span>
         </div>
         {editable && !adding ? (

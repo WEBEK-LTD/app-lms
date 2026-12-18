@@ -33,6 +33,8 @@ import { getPlans } from "@/lib/settings/platform";
 import { AddClientForm } from "../forms";
 import { AVATAR_TILE } from "../search-palette";
 import { ClientPanel } from "./panel";
+import { AdminTitle } from "@/app/admin/title";
+import { EmptyRow } from "@/app/admin/kit";
 
 export const metadata: Metadata = { title: "Clients" };
 export const dynamic = "force-dynamic";
@@ -203,7 +205,7 @@ export default async function ClientsPage({ searchParams }: PageProps<"/admin/cl
     <>
       <div className="flex flex-wrap items-center gap-3">
         <div className="flex min-w-0 flex-col gap-1">
-          <h1 className="m-0 text-[28px] font-extrabold">Clients</h1>
+          <AdminTitle>Clients</AdminTitle>
         </div>
         {may("clients.edit") ? (
           <Link href={here({ add: "1", client: undefined })} className="ms-auto inline-flex h-11 items-center gap-2 rounded-xl bg-midnight px-[18px] text-[14px] font-bold text-ivory no-underline hover:text-ivory">
@@ -423,7 +425,7 @@ export default async function ClientsPage({ searchParams }: PageProps<"/admin/cl
           </div>
 
           {groups.length === 0 ? (
-            <p className="m-0 p-6 text-[15px] text-muted">{q ? `No clients match “${q}”.` : filtered ? "No clients match these filters." : "No clients here yet."}</p>
+            <EmptyRow>{q ? `No clients match “${q}”.` : filtered ? "No clients match these filters." : "No clients here yet."}</EmptyRow>
           ) : (
             groups.map((g) => (
               <details key={g.id} open className="group/g border-t border-line first:border-t-0" data-group={g.id}>

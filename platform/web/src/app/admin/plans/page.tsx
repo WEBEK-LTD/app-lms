@@ -44,6 +44,7 @@ import { PlanForm, PlanLimitsForm, StoragePacksForm, StudioPlanForm } from "./fo
 import { yallaRuleWords } from "@/lib/yalla/rules";
 import { isYallaProduct } from "@/lib/yalla/types";
 import { packOffers } from "@/lib/media/packs";
+import { AdminTitle } from "@/app/admin/title";
 
 export const metadata: Metadata = { title: "Plans" };
 export const dynamic = "force-dynamic";
@@ -95,7 +96,7 @@ export default async function PlansPage({ searchParams }: PageProps<"/admin/plan
   return (
     <>
       <div className="flex flex-col gap-2">
-        <h1 className="m-0 text-[28px] font-extrabold">Plans</h1>
+        <AdminTitle>Plans</AdminTitle>
         <p className="m-0 max-w-[760px] text-[15px] text-muted">
           What each plan costs and includes. Changes show on the pricing page at once, and the platform, the builds, the hosted API, the plugin and
           the app hold to them.

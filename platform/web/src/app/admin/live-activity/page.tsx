@@ -15,6 +15,7 @@ import { PLANS } from "@/lib/plans";
 import { getPlans } from "@/lib/settings/platform";
 import { Card } from "../bot/shared";
 import { LiveEntryForm, LiveSettingForm } from "./forms";
+import { AdminTitle } from "@/app/admin/title";
 
 export const metadata: Metadata = { title: "Live activity" };
 export const dynamic = "force-dynamic";
@@ -42,7 +43,7 @@ export default async function LiveActivityPage() {
   return (
     <>
       <div className="flex flex-col gap-1.5">
-        <h1 className="m-0 text-[28px] font-extrabold">Live activity</h1>
+        <AdminTitle>Live activity</AdminTitle>
         <span className="max-w-[860px] text-[15px] text-muted">
           A small card in the bottom corner of the website&apos;s marketing pages (bottom left in English and Turkish, bottom right in Arabic) shows what really
           happened lately, one card at a time for {LIVE_SHOW_SECONDS} seconds: plans paid by clients who ticked &ldquo;Show my first name and plan on

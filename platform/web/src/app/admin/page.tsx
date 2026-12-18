@@ -32,6 +32,7 @@ import { ACCOUNT_STATE_LABEL } from "@/lib/license/status";
 import { APP_TYPE_SWITCHES, switchGroups } from "@/lib/switches";
 import { JOB_LABEL, jobStates } from "@/lib/watch/runs";
 import { BarChart, Delta, KpiCard, Legend, MiniStats } from "./kit";
+import { AdminTitle } from "./title";
 
 export const metadata: Metadata = { title: "Overview" };
 export const dynamic = "force-dynamic";
@@ -241,7 +242,7 @@ export default async function OverviewPage({ searchParams }: PageProps<"/admin">
           <span className="text-[13px] font-semibold text-muted">
             {now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
           </span>
-          <h1 className="m-0 text-[30px] leading-tight font-extrabold tracking-[-0.5px]">Overview</h1>
+          <AdminTitle>Overview</AdminTitle>
           <span className="text-[15px] text-muted">
             {greeting(now)}
             {firstName ? `, ${firstName}` : ""}. Counted from the data now; amounts are per currency, nothing is converted.

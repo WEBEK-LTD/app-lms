@@ -45,6 +45,8 @@ import {
 import { SmtpMissingNotice } from "../smtp-notice";
 import { TeamNotesForm, TrackForm } from "./forms";
 import { usesYallappFirebase } from "@/lib/firebase/mode";
+import { AdminTitle } from "@/app/admin/title";
+import { EmptyRow, tabClass, tabsBox } from "@/app/admin/kit";
 
 export const metadata: Metadata = { title: "Publishing" };
 export const dynamic = "force-dynamic";
@@ -117,7 +119,7 @@ export default async function PublishingQueuePage({ searchParams }: PageProps<"/
   return (
     <>
       <div className="flex flex-col gap-1.5">
-        <h1 className="m-0 text-[28px] font-extrabold">Publishing</h1>
+        <AdminTitle>Publishing</AdminTitle>
         <span className="text-[15px] text-muted">
           Apps we publish for clients, oldest request first. Clients invite their app&apos;s publishing account (Settings › Publishing accounts; without one, {teamEmail}) to their store accounts; a new status emails them.
         </span>
@@ -134,15 +136,13 @@ export default async function PublishingQueuePage({ searchParams }: PageProps<"/
         ))}
       </ul>
 
-      <nav aria-label="Show" className="flex flex-wrap gap-2.5">
+      <nav aria-label="Show" className={tabsBox}>
         {TABS.map((t) => (
           <Link
             key={t.id}
             href={href({ show: t.id })}
             aria-current={tab === t.id ? "page" : undefined}
-            className={`flex h-9 items-center rounded-[18px] px-3.5 text-sm no-underline ${
-              tab === t.id ? "bg-midnight font-semibold text-white hover:text-white" : "border border-line bg-white text-midnight hover:border-midnight hover:text-midnight"
-            }`}
+            className={tabClass(tab === t.id)}
           >
             {t.label} <span className="ml-1.5 opacity-70">{counts[t.id]}</span>
           </Link>
@@ -151,7 +151,7 @@ export default async function PublishingQueuePage({ searchParams }: PageProps<"/
 
       <section aria-label="Publishing requests" className="relative overflow-x-auto rounded-2xl border border-line bg-white">
         {rows.length === 0 ? (
-          <p className="m-0 p-6 text-[15px] text-muted">No apps here.</p>
+          <EmptyRow>No apps here.</EmptyRow>
         ) : (
           <table className="w-full min-w-[760px] border-collapse text-sm">
             <thead>

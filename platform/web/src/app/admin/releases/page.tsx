@@ -10,6 +10,7 @@ import Link from "next/link";
 import { latestRelease } from "@/lib/license/service";
 import { PLUGIN_PRODUCTS, type PluginProduct } from "@/lib/data/types";
 import { ReleaseForm } from "../forms";
+import { AdminTitle } from "@/app/admin/title";
 
 export const metadata: Metadata = { title: "App & plugin versions" };
 
@@ -32,7 +33,7 @@ export default async function ReleasesPage({ searchParams }: PageProps<"/admin/r
   return (
     <>
       <div className="flex flex-col gap-1.5">
-        <h1 className="m-0 text-[28px] font-extrabold">App &amp; plugin versions</h1>
+        <AdminTitle>App &amp; plugin versions</AdminTitle>
         <span className="text-[15px] text-muted">
           The newest published plugin version is what sites get from the update API and what clients download.
           {latest ? ` Now: ${latest.version}.` : " Nothing is published yet."}

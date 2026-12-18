@@ -9,6 +9,7 @@ import type { TeamAlert } from "@/lib/data/types";
 import { deepHealth } from "@/lib/watch/health";
 import { healthDeps } from "@/lib/watch/env";
 import { JOB_LABEL } from "@/lib/watch/runs";
+import { AdminTitle } from "@/app/admin/title";
 
 export const metadata: Metadata = { title: "Watching" };
 export const dynamic = "force-dynamic";
@@ -87,7 +88,7 @@ export default async function WatchingPage() {
   return (
     <>
       <div className="flex flex-col gap-1.5">
-        <h1 className="m-0 text-[28px] font-extrabold">Watching</h1>
+        <AdminTitle>Watching</AdminTitle>
         <span className="text-[15px] text-muted">
           The platform checks builds, its scheduled jobs, crashes and pushes every 5 minutes. A new problem is emailed to the team once; it closes by itself when it goes.
         </span>

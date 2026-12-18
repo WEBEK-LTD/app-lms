@@ -11,6 +11,7 @@ import { getStore } from "@/lib/data";
 import { DESIGNS } from "@/lib/pages/designs";
 import { designsSetting } from "@/lib/pages/designs/catalog";
 import { AddDesignForm, EditDesignForm } from "./forms";
+import { AdminTitle } from "@/app/admin/title";
 
 export const metadata: Metadata = { title: "Designs" };
 export const dynamic = "force-dynamic";
@@ -23,7 +24,7 @@ export default async function DesignsPage() {
   return (
     <>
       <div className="flex flex-col gap-1.5">
-        <h1 className="m-0 text-[28px] font-extrabold">Designs</h1>
+        <AdminTitle>Designs</AdminTitle>
         <span className="text-[15px] text-muted">
           The ready-made designs owners choose from in the Branding step and in Pages &amp; look. Add your own from an app&apos;s draft, and hide built-in ones. Apps that
           already use a design keep their pages.

@@ -1,12 +1,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { AdminTitle } from "@/app/admin/title";
 
 /** The two pages of Admin › Bot dictionary: the dictionary, and what owners typed that the bot didn't understand. */
 export function BotHeader({ current, open }: { current: "dictionary" | "unmatched"; open: number }) {
   return (
     <>
       <div className="flex flex-col gap-1.5">
-        <h1 className="m-0 text-[28px] font-extrabold">{current === "dictionary" ? "Bot dictionary" : "Unmatched phrases"}</h1>
+        <AdminTitle>{current === "dictionary" ? "Bot dictionary" : "Unmatched phrases"}</AdminTitle>
         <span className="text-[15px] text-muted">
           {current === "dictionary"
             ? "The words the app-builder bot understands on each of its questions, in English, Turkish, Modern Standard Arabic and the Arabic dialects. Add your own, and switch off a built-in one that misleads it."

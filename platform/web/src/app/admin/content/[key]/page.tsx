@@ -17,6 +17,7 @@ import { editablePage } from "@/lib/site-editor/pages";
 import { isPrefixedLang, LANG_INFO, LANGS } from "@/i18n/config";
 import { localePath } from "@/i18n/paths";
 import { ContentForm } from "../forms";
+import { AdminTitle } from "@/app/admin/title";
 
 export const metadata: Metadata = { title: "Website content" };
 export const dynamic = "force-dynamic";
@@ -55,7 +56,7 @@ export default async function EditContentPage({ params, searchParams }: PageProp
           <Icon name="arrow_back" size={18} />
           Website content
         </Link>
-        <h1 className="m-0 text-[28px] font-extrabold">{page.title}</h1>
+        <AdminTitle>{page.title}</AdminTitle>
         <span className="text-[15px] text-muted">
           {edit ? `Edited ${formatDateTime(edit.updatedAt)} by ${edit.updatedBy}.` : lang ? "Showing the built-in translation." : "Showing the default text."} Saving publishes the change on{" "}
           <span className="font-mono text-[13px]">{path}</span> at once.

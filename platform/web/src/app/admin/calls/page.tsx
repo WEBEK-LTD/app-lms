@@ -5,6 +5,7 @@ import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { callRows } from "@/lib/admin/calls";
 import { CallList } from "./parts";
+import { AdminTitle } from "@/app/admin/title";
 
 export const metadata: Metadata = { title: "Calls" };
 export const dynamic = "force-dynamic";
@@ -21,7 +22,7 @@ export default async function CallsPage({ searchParams }: PageProps<"/admin/call
   return (
     <>
       <div className="flex flex-col gap-1.5">
-        <h1 className="m-0 text-[28px] font-extrabold">Calls</h1>
+        <AdminTitle>Calls</AdminTitle>
         <span className="text-[15px] text-muted">
           Calls clients asked for with their account manager in Yallapp Business, at the manager&apos;s free times. Confirm each one, or move it and tell the client.
           {waiting ? ` ${waiting} waiting for an answer.` : ""}

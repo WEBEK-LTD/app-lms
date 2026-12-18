@@ -6,6 +6,8 @@ import { requireAdmin } from "@/lib/auth/session";
 import { couponStatus, describeDiscount } from "@/lib/billing/coupons";
 import { getStore } from "@/lib/data";
 import { getPlans } from "@/lib/settings/platform";
+import { AdminTitle } from "@/app/admin/title";
+import { EmptyRow } from "@/app/admin/kit";
 
 export const metadata: Metadata = { title: "Coupons" };
 export const dynamic = "force-dynamic";
@@ -23,7 +25,7 @@ export default async function CouponsPage() {
     <>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-1.5">
-          <h1 className="m-0 text-[28px] font-extrabold">Coupons</h1>
+          <AdminTitle>Coupons</AdminTitle>
           <span className="text-[15px] text-muted">
             Clients enter a coupon when they pay their plan by card. The price is worked out on our server; a coupon for the whole price
             activates the plan without a payment.
@@ -36,7 +38,7 @@ export default async function CouponsPage() {
       </div>
       <section aria-label="Coupons" className="relative overflow-x-auto rounded-2xl border border-line bg-white">
         {coupons.length === 0 ? (
-          <p className="m-0 p-6 text-[15px] text-muted">No coupons yet.</p>
+          <EmptyRow>No coupons yet.</EmptyRow>
         ) : (
           <table className="w-full min-w-[720px] border-collapse text-sm">
             <thead>

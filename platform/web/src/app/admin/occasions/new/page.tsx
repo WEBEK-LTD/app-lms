@@ -8,6 +8,7 @@ import { defaultOccasionYear } from "@/lib/occasions/admin";
 import { plansShown } from "@/lib/plans";
 import { getPlans, platformSetting } from "@/lib/settings/platform";
 import { OccasionForm } from "../forms";
+import { AdminTitle } from "@/app/admin/title";
 
 export const metadata: Metadata = { title: "New occasion" };
 export const dynamic = "force-dynamic";
@@ -32,7 +33,7 @@ export default async function NewOccasionPage() {
           <Icon name="arrow_back" size={18} />
           Occasions
         </Link>
-        <h1 className="m-0 text-[28px] font-extrabold">New occasion</h1>
+        <AdminTitle>New occasion</AdminTitle>
         <span className="text-[15px] text-muted">Creating it creates its coupon, or takes over the coupon with its code when no other occasion has it.</span>
       </div>
       <section aria-label="Occasion" className="max-w-[760px] rounded-2xl border border-line bg-white p-5 sm:p-6">
