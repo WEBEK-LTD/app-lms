@@ -35,6 +35,8 @@ export const PRIVATE_PATHS = [
   "/join/",
   // 106 Studio Market's designer area and its joining form.
   "/designer/",
+  // 92 An agency's own dashboard.
+  "/agency",
 ];
 
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
