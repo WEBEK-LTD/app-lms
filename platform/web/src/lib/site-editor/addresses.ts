@@ -24,6 +24,7 @@ export const RESERVED_SLUGS: ReadonlySet<string> = new Set([
   "a",
   "actions",
   "admin",
+  "agency",
   "api",
   "app-builder",
   "black-friday",
