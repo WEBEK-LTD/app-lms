@@ -207,6 +207,46 @@ test("92.6 the agency sets how its clients pay it: bank transfer details and its
   await expect(own.locator('[data-agency-extras] input[name="extra:yalla:bundle"]')).toHaveValue("");
 });
 
+test("92.7 the agency builds a template in its own account, starts its client's app from it, and copies a client's app back", async () => {
+  // A template: an app in the agency's own account.
+  await own.goto("/agency");
+  await own.getByRole("link", { name: "Your own apps" }).click();
+  await expect(own).toHaveURL(/\/start$/);
+  await own.goto((await own.locator('a[data-demo="store"]').getAttribute("href"))!);
+  await own.getByRole("link", { name: "Start with this app" }).first().click();
+  await own.getByLabel("Your app's name").fill("Cairo Menu");
+  await own.getByRole("button", { name: /Create my app/ }).click();
+  await own.waitForURL((url) => !url.pathname.startsWith("/start"));
+
+  await own.goto("/agency");
+  await own.getByRole("link", { name: "Templates" }).click();
+  await expect(own).toHaveURL(/\/agency\/templates$/);
+  await expect(own.locator("[data-agency-client-apps]")).toContainText("Your clients have no apps yet.");
+  const template = own.locator("[data-agency-templates] [data-agency-template]").filter({ hasText: "Cairo Menu" });
+  await template.getByRole("link", { name: "Use for a client" }).click();
+  const form = own.locator("[data-agency-copy]");
+  await expect(form).toContainText("Copy Cairo Menu");
+  await form.getByLabel("The copy's name").fill("Cairo Café app");
+  await form.getByLabel("Copy to").selectOption({ label: `${customer.name} (${customer.email})` });
+  await form.getByRole("button", { name: "Copy the app" }).click();
+  await expect(own).toHaveURL(/copied=/);
+  await expect(own.getByRole("main").getByRole("status")).toContainText(`Cairo Café app is ready in ${customer.name}'s account.`);
+  const clientApp = own.locator("[data-agency-client-apps] [data-agency-client-app]").filter({ hasText: "Cairo Café app" });
+  await expect(clientApp).toHaveCount(1);
+  // On the clients' list too, without a plan yet.
+  await own.goto("/agency/clients");
+  await expect(own.locator("[data-agency-clients]")).toContainText("Cairo Café app");
+
+  // A client's app kept as a template.
+  await own.locator("[data-agency-clients]").getByRole("link", { name: "Copy" }).first().click();
+  await expect(own.locator("[data-agency-copy]")).toContainText("Copy Cairo Café app");
+  await own.locator("[data-agency-copy]").getByLabel("The copy's name").fill("Café template");
+  await own.locator("[data-agency-copy]").getByLabel("Copy to").selectOption({ label: "Your templates (your own account)" });
+  await own.locator("[data-agency-copy]").getByRole("button", { name: "Copy the app" }).click();
+  await expect(own.getByRole("main").getByRole("status")).toContainText("Café template is in your templates now.");
+  await expect(own.locator("[data-agency-templates] [data-agency-template]")).toHaveCount(2);
+});
+
 test("our team ends the agency: its client is Yallapp's own and told by email", async () => {
   await admin.goto(agencyUrl);
   await expect(admin.locator("[data-admin-agency-clients]")).toContainText(customer.email);

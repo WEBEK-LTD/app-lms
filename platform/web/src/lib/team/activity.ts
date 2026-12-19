@@ -72,6 +72,8 @@ export const TEAM_ACTIONS = [
   // 92.6 How the agency sells to its clients (prices, transfer, gateway), and a client's transfer it confirmed.
   "agency.sales_saved",
   "agency.transfer_confirmed",
+  // 92.7 An app copied from one of the agency's clients (or its own account) to another, or kept as its template.
+  "agency.app_copied",
 ] as const;
 export type TeamAction = (typeof TEAM_ACTIONS)[number];
 

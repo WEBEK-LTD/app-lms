@@ -36,6 +36,7 @@ export default async function AgencyLayout({ children }: { children: React.React
         { href: "/agency/clients/new", label: t("agency.add"), icon: "person_add" },
         { href: "/agency/billing", label: t("agency.navBilling"), icon: "payments", exact: true },
         { href: "/agency/selling", label: t("agency.navSelling"), icon: "storefront", exact: true },
+        { href: "/agency/templates", label: t("agency.navTemplates"), icon: "dashboard_customize", exact: true },
       ],
     },
     {
