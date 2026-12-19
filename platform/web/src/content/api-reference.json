@@ -1037,7 +1037,7 @@
           "method": "GET",
           "path": "/store/vendors",
           "summary": "The store's boutiques",
-          "description": "Roadmap 289. The boutiques selling in a store whose products are kept in Yallapp (a clothes marketplace): those shown and not paused, in the owner's order, each with its products' count. Empty when the store has none (or its plan has no marketplaces). A boutique's products come with `GET /store/products?vendor={id}`.",
+          "description": "Roadmap 289. The boutiques selling in a store whose products are kept in Yallapp (a multi-vendor clothes shop): those shown and not paused, in the owner's order, each with its products' count. Empty when the store has none (or its plan has no multi-vendor stores). A boutique's products come with `GET /store/products?vendor={id}`.",
           "access": "optional"
         },
         {

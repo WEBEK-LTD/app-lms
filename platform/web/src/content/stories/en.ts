@@ -3186,7 +3186,7 @@ export const STORIES_EN: StoryCopy = {
     // 289 Maarad, the multi-boutique fashion app: many boutiques in one app, a dress for Thursday's wedding.
     "fashion-boutiques": {
       navName: "Multi-boutique fashion app",
-      metaTitle: "Multi-boutique fashion app: many boutiques, one bag, your name",
+      metaTitle: "Multi-boutique fashion app: one bag, your name",
       metaDescription: "A day in a fashion app of many boutiques: a wedding dress from a small atelier, a size back in stock, one bag from three boutiques, one checkout.",
       summary: "Your own fashion app of many boutiques: dozens of boutiques in one app with your name, each with its own panel, and you over all of them.",
       eyebrow: "Yallapp Studio · The multi-boutique fashion bundle",

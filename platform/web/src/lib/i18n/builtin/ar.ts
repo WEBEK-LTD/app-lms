@@ -862,6 +862,9 @@ export const SERVER_MESSAGES_AR: Record<string, string> = {
   "This form can't be sent this way.": "لا يمكن إرسال هذا النموذج بهذه الطريقة.",
   "This form isn't available anymore.": "هذا النموذج لم يعد متاحًا.",
   "Product not found.": "المنتج غير موجود.",
+  // 289 A store's boutiques.
+  "Boutique not found.": "البوتيك غير موجود.",
+  "Unknown boutique.": "بوتيك غير معروف.",
   "Reviews aren't available in this shop.": "التقييمات غير متاحة في هذا المتجر.",
   "Service not found.": "الخدمة غير موجودة.",
   "Something in your cart changed. Please check it and try again.": "تغيّر شيء في سلتك. يُرجى مراجعتها والمحاولة مرة أخرى.",

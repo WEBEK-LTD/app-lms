@@ -3180,7 +3180,7 @@ export const STORIES_TR: StoryCopy = {
     // 289 Maarad, the multi-boutique fashion app: many boutiques in one app, a dress for Thursday's wedding.
     "fashion-boutiques": {
       navName: "Moda pazaryeri uygulaması",
-      metaTitle: "Moda pazaryeri uygulaması: birçok butik, tek sepet, sizin adınız",
+      metaTitle: "Moda pazaryeri uygulaması: birçok butik, tek sepet",
       metaDescription: "Bir moda pazaryerinde bir gün: küçük bir atölyeden düğün için bir elbise, stoğa geri dönen bir beden, üç butikten tek sepet ve tek ödeme. Bir Yallapp Studio paketi.",
       summary: "Kendi moda pazaryeriniz: adınızı taşıyan tek uygulamada onlarca butik, her birinin kendi paneli, hepsinin üstünde siz.",
       eyebrow: "Yallapp Studio · Moda pazaryeri paketi",

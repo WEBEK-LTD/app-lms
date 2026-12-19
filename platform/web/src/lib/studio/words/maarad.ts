@@ -113,7 +113,7 @@ export const MAARAD_WORDS = typeWords({
     mrdStoryNew: "Yeni gelenler",
     mrdStoryEvening: "Gece",
     mrdStoryAbayas: "Abayalar",
-    mrdStoryDenim: "Denim",
+    mrdStoryDenim: "Kot",
     mrdStoryShoes: "Ayakkabılar",
     mrdStoryBags: "Çantalar",
     mrdHero1Kicker: "Yeni sezon",
