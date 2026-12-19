@@ -64,6 +64,9 @@ export const TEAM_ACTIONS = [
   "shop.currency",
   // 210 The shop's answer to a custom-order request.
   "shop.request",
+  // 92 An agency's person opened the client's account, or added a client from the agency's panel.
+  "agency.open",
+  "agency.client_add",
 ] as const;
 export type TeamAction = (typeof TEAM_ACTIONS)[number];
 

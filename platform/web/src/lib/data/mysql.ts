@@ -28,6 +28,7 @@ import type {
 } from "./types";
 // 106.12 Studio Market discounts
 import type { MarketDiscount, MarketDiscountKind } from "./types";
+import type { Agency, AgencyInput, AgencyPatch } from "./types";
 import { createHash } from "node:crypto";
 import { and, asc, count, desc, eq, getTableColumns, getTableName, gt, gte, inArray, is, isNotNull, isNull, like, lt, lte, ne, not, or, sql, type SQL } from "drizzle-orm";
 import { drizzle, type MySql2Database } from "drizzle-orm/mysql2";
@@ -556,6 +557,42 @@ export class MysqlStore implements DataStore {
 
   async updateClient(id: string, patch: ClientPatch, now: Date): Promise<void> {
     await this.run((db) => db.update(schema.clients).set({ ...patch, updatedAt: now }).where(eq(schema.clients.id, id)));
+  }
+
+  // 92 Agencies
+
+  async createAgency(input: AgencyInput, now: Date): Promise<Agency | null> {
+    const agency: Agency = { ...input, id: newId(), createdAt: now, updatedAt: now, endedAt: null };
+    try {
+      await this.run((db) => db.insert(schema.agencies).values(agency));
+    } catch (error) {
+      // One agency per account (agencies_client_unique).
+      if (errorCode(error) === "ER_DUP_ENTRY") return null;
+      throw error;
+    }
+    return agency;
+  }
+
+  async getAgency(id: string): Promise<Agency | null> {
+    const rows = await this.run((db) => db.select().from(schema.agencies).where(eq(schema.agencies.id, id)).limit(1));
+    return rows[0] ?? null;
+  }
+
+  async getAgencyByClient(clientId: string): Promise<Agency | null> {
+    const rows = await this.run((db) => db.select().from(schema.agencies).where(eq(schema.agencies.clientId, clientId)).limit(1));
+    return rows[0] ?? null;
+  }
+
+  async listAgencies(): Promise<Agency[]> {
+    return this.run((db) => db.select().from(schema.agencies).orderBy(asc(schema.agencies.name), asc(schema.agencies.id)));
+  }
+
+  async updateAgency(id: string, patch: AgencyPatch, now: Date): Promise<void> {
+    await this.run((db) => db.update(schema.agencies).set({ ...patch, updatedAt: now }).where(eq(schema.agencies.id, id)));
+  }
+
+  async listAgencyClients(agencyId: string): Promise<Client[]> {
+    return this.run((db) => db.select().from(schema.clients).where(eq(schema.clients.agencyId, agencyId)).orderBy(asc(schema.clients.createdAt), asc(schema.clients.id)));
   }
 
   async listSetupRequests(): Promise<SetupRequestRow[]> {

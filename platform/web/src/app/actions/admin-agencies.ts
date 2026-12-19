@@ -1,0 +1,158 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { recordAudit } from "@/lib/admin/audit";
+import { endAgency, setClientAgency } from "@/lib/agencies/service";
+import { loadAgencyTiers, parseOwnDiscount, parseTiersForm } from "@/lib/agencies/tiers";
+import { requireAdmin } from "@/lib/auth/session";
+import { clearPlatformSettingsCache } from "@/lib/settings/platform";
+import { getStore } from "@/lib/data";
+import type { AgencyStatus } from "@/lib/data/types";
+import { emailLangOf, sendTemplate } from "@/lib/email/send";
+import { appUrl } from "@/lib/env";
+import { localePath } from "@/i18n/paths";
+
+/**
+ * 92 Admin › Agencies: making an account an agency, its name, tier, own
+ * discount, status and "don't contact its clients", moving accounts under
+ * it or out of it, ending it (its clients become Yallapp's own and are told
+ * by email) and the tiers. Each change is in the audit log.
+ */
+
+const text = (formData: FormData, name: string, max: number) => String(formData.get(name) ?? "").trim().slice(0, max);
+const back = (id: string, query: Record<string, string>) => `/admin/agencies/${id}?${new URLSearchParams(query).toString()}`;
+
+/** An account (found by its owner's email) becomes an agency. */
+export async function makeAgencyAction(formData: FormData): Promise<void> {
+  const admin = await requireAdmin("agencies.manage");
+  const store = await getStore();
+  const now = new Date();
+  const email = text(formData, "email", 191).toLowerCase();
+  const name = text(formData, "name", 120);
+  const tiers = await loadAgencyTiers(store);
+  const tier = tiers.find((t) => t.key === formData.get("tier"))?.key ?? tiers[0]!.key;
+  if (!name) redirect(`/admin/agencies?${new URLSearchParams({ error: "name", email }).toString()}`);
+  const user = email ? await store.getUserByEmail(email) : null;
+  const client = user ? await store.getClientByUserId(user.id) : null;
+  if (!client) redirect(`/admin/agencies?${new URLSearchParams({ error: "no-account", email, name }).toString()}`);
+  if (client.agencyId) redirect(`/admin/agencies?${new URLSearchParams({ error: "is-client", email, name }).toString()}`);
+  const agency = await store.createAgency({ clientId: client.id, name, status: "active", tier, discountBp: null, noContact: false }, now);
+  if (!agency) redirect(`/admin/agencies?${new URLSearchParams({ error: "taken", email, name }).toString()}`);
+  await recordAudit({ actor: admin, action: "agency.make", target: { type: "agency", id: agency.id }, clientId: client.id, summary: `Made ${email} the agency ${name} (${tier})`, after: { name, tier } }, { store, now });
+  revalidatePath("/admin/agencies");
+  redirect(back(agency.id, { done: "made" }));
+}
+
+/** The agency's name, tier, own discount, status (active or paused) and "don't contact its clients". */
+export async function saveAgencyAction(formData: FormData): Promise<void> {
+  const admin = await requireAdmin("agencies.manage");
+  const store = await getStore();
+  const now = new Date();
+  const agency = await store.getAgency(text(formData, "id", 36));
+  if (!agency || agency.status === "ended") redirect("/admin/agencies");
+  const tiers = await loadAgencyTiers(store);
+  const name = text(formData, "name", 120);
+  if (!name) redirect(back(agency.id, { error: "name" }));
+  const discount = parseOwnDiscount(formData.get("discount"));
+  if (!discount.ok) redirect(back(agency.id, { error: "discount" }));
+  const status: AgencyStatus = formData.get("status") === "suspended" ? "suspended" : "active";
+  const patch = {
+    name,
+    tier: tiers.find((t) => t.key === formData.get("tier"))?.key ?? agency.tier,
+    discountBp: discount.discountBp,
+    status,
+    noContact: formData.get("noContact") === "on",
+  };
+  await store.updateAgency(agency.id, patch, now);
+  await recordAudit(
+    {
+      actor: admin,
+      action: "agency.edit",
+      target: { type: "agency", id: agency.id },
+      clientId: agency.clientId,
+      summary: `Changed the agency ${name}`,
+      before: { name: agency.name, tier: agency.tier, discountBp: agency.discountBp, status: agency.status, noContact: agency.noContact },
+      after: patch,
+    },
+    { store, now },
+  );
+  revalidatePath("/admin/agencies", "layout");
+  redirect(back(agency.id, { done: "saved" }));
+}
+
+/** An account (by its owner's email) moves under the agency. */
+export async function moveClientToAgencyAction(formData: FormData): Promise<void> {
+  const admin = await requireAdmin("agencies.manage");
+  const store = await getStore();
+  const now = new Date();
+  const agency = await store.getAgency(text(formData, "id", 36));
+  if (!agency) redirect("/admin/agencies");
+  const email = text(formData, "email", 191).toLowerCase();
+  const user = email ? await store.getUserByEmail(email) : null;
+  const client = user ? await store.getClientByUserId(user.id) : null;
+  if (!client) redirect(back(agency.id, { error: "no-account", email }));
+  if (await store.getAgencyByClient(client.id)) redirect(back(agency.id, { error: "is-agency", email }));
+  const result = await setClientAgency(store, client.id, agency.id, now);
+  if (result !== "ok") redirect(back(agency.id, { error: result, email }));
+  await recordAudit({ actor: admin, action: "agency.client_move", target: { type: "client", id: client.id }, clientId: client.id, summary: `Moved ${email} under ${agency.name}`, before: { agencyId: client.agencyId ?? null }, after: { agencyId: agency.id } }, { store, now });
+  revalidatePath("/admin/agencies", "layout");
+  redirect(back(agency.id, { done: "moved", email }));
+}
+
+/** An account leaves the agency: it is Yallapp's own client again. */
+export async function removeClientFromAgencyAction(formData: FormData): Promise<void> {
+  const admin = await requireAdmin("agencies.manage");
+  const store = await getStore();
+  const now = new Date();
+  const agency = await store.getAgency(text(formData, "id", 36));
+  if (!agency) redirect("/admin/agencies");
+  const client = await store.getClientById(text(formData, "clientId", 36));
+  if (!client || client.agencyId !== agency.id) redirect(back(agency.id, { error: "not_found" }));
+  await setClientAgency(store, client.id, null, now);
+  const user = await store.getUserById(client.userId);
+  await recordAudit({ actor: admin, action: "agency.client_remove", target: { type: "client", id: client.id }, clientId: client.id, summary: `Took ${user?.email ?? client.id} out of ${agency.name}`, before: { agencyId: agency.id }, after: { agencyId: null } }, { store, now });
+  revalidatePath("/admin/agencies", "layout");
+  redirect(back(agency.id, { done: "removed" }));
+}
+
+/**
+ * Ends the agency (the team types its name to confirm): its clients become
+ * Yallapp's own and pay us from their next renewal (the owner's decision of
+ * 19 December 2026); each one is told by email.
+ */
+export async function endAgencyAction(formData: FormData): Promise<void> {
+  const admin = await requireAdmin("agencies.manage");
+  const store = await getStore();
+  const now = new Date();
+  const agency = await store.getAgency(text(formData, "id", 36));
+  if (!agency || agency.status === "ended") redirect("/admin/agencies");
+  if (text(formData, "confirm", 120) !== agency.name) redirect(back(agency.id, { error: "confirm" }));
+  const clients = await endAgency(store, agency, now);
+  await recordAudit({ actor: admin, action: "agency.end", target: { type: "agency", id: agency.id }, clientId: agency.clientId, summary: `Ended the agency ${agency.name}: ${clients.length} clients moved to Yallapp`, before: { status: agency.status }, after: { status: "ended" } }, { store, now });
+  for (const client of clients) {
+    const user = await store.getUserById(client.userId);
+    if (!user) continue;
+    const lang = emailLangOf(user);
+    await sendTemplate("agency_ended", user.email, { name: user.name, agency: agency.name, dashboard_url: `${appUrl()}${localePath(lang, "/dashboard")}` }, { lang }).catch((error: unknown) =>
+      console.error("[mail] the agency-ended email failed", error instanceof Error ? error.message : String(error)),
+    );
+  }
+  revalidatePath("/admin/agencies", "layout");
+  redirect(back(agency.id, { done: "ended", count: String(clients.length) }));
+}
+
+/** The tiers: each one's name, discount and white label. */
+export async function saveAgencyTiersAction(formData: FormData): Promise<void> {
+  const admin = await requireAdmin("agencies.manage");
+  const store = await getStore();
+  const now = new Date();
+  const before = await loadAgencyTiers(store);
+  const parsed = parseTiersForm(Object.fromEntries(formData));
+  if (!parsed.ok) redirect(`/admin/agencies/tiers?${new URLSearchParams({ error: parsed.error }).toString()}`);
+  await store.setPlatformSetting("agencyTiers", { tiers: parsed.tiers }, admin.email, now);
+  clearPlatformSettingsCache();
+  await recordAudit({ actor: admin, action: "agency.tiers", target: { type: "setting", id: "agencyTiers" }, summary: `Agency tiers: ${parsed.tiers.map((t) => `${t.name} ${t.discountBp / 100}%`).join(", ")}`, before, after: parsed.tiers }, { store, now });
+  revalidatePath("/admin/agencies", "layout");
+  redirect("/admin/agencies/tiers?done=saved");
+}

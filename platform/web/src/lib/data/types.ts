@@ -105,6 +105,8 @@ export interface Client {
   accountManagerId?: string | null;
   /** The team's own note on the client, shown on their admin page only; null or missing: none. */
   teamNote?: string | null;
+  /** 92 The agency the client came through, whose people work on its account; null or missing: Yallapp's own client. */
+  agencyId?: string | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -8345,4 +8347,57 @@ export interface DailyJobSetting {
 
 export interface PlatformSettingValues {
   dailyJob: DailyJobSetting;
+}
+
+// 92 Agencies (resellers and white label)
+
+/** 92 Where an agency is: working, stopped by the team for a while, or ended (its clients moved to Yallapp). */
+export type AgencyStatus = "active" | "suspended" | "ended";
+
+/**
+ * 92 An agency: a client account the team marked as one. Its people (the
+ * account's owner and its managers) run its clients' accounts from the
+ * agency's panel; it buys their plans at a discount (its tier's, or its own).
+ */
+export interface Agency {
+  id: string;
+  /** The agency's own account (one agency per account). */
+  clientId: string;
+  /** The agency's name, as its clients and our team see it. */
+  name: string;
+  status: AgencyStatus;
+  /** One of the tiers' keys (Admin › Agencies › Tiers). */
+  tier: string;
+  /** Its own discount in basis points (2500 = 25%) instead of its tier's; null: its tier's. */
+  discountBp: number | null;
+  /** We don't send its clients our offers or marketing emails. */
+  noContact: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+  /** When it ended; null while it works. */
+  endedAt: Date | null;
+}
+
+export type AgencyInput = Omit<Agency, "id" | "createdAt" | "updatedAt" | "endedAt">;
+export type AgencyPatch = Partial<Pick<Agency, "name" | "status" | "tier" | "discountBp" | "noContact" | "endedAt">>;
+
+/** 92 White label in a tier: part of it, or paid for (it comes with the agency's own sign-in code sender). */
+export type AgencyWhiteLabel = "included" | "paid";
+
+/** 92 A tier of agencies: its name, the discount off the plans' prices and white label. */
+export interface AgencyTier {
+  key: string;
+  name: string;
+  /** Basis points off each plan's price (2000 = 20%). */
+  discountBp: number;
+  whiteLabel: AgencyWhiteLabel;
+}
+
+/** 92 The tiers the team set (Admin › Agencies › Tiers); unset: lib/agencies/tiers.ts DEFAULT_AGENCY_TIERS. */
+export interface AgencyTiersSetting {
+  tiers: AgencyTier[];
+}
+
+export interface PlatformSettingValues {
+  agencyTiers: AgencyTiersSetting;
 }

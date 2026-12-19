@@ -1,4 +1,5 @@
 // 106 Studio Market
+import type { Agency, AgencyInput, AgencyPatch } from "./types";
 import type {
   MarketRating,
   MarketRatingSummary,
@@ -368,7 +369,7 @@ export type HostedDevicePatch = Partial<Pick<HostedDevice, "platform" | "name" |
 export type ClaimResult = { ok: true; activation: Activation } | { ok: false; existing: Activation };
 
 export type UserPatch = Partial<Pick<User, "name" | "passwordHash" | "sessionVersion" | "lastSignInAt" | "language" | "emailVerifiedAt">>;
-export type ClientPatch = Partial<Pick<Client, "whatsapp" | "siteUrl" | "status" | "paymentNote" | "activatedAt" | "country" | "accountManagerId" | "teamNote">>;
+export type ClientPatch = Partial<Pick<Client, "whatsapp" | "siteUrl" | "status" | "paymentNote" | "activatedAt" | "country" | "accountManagerId" | "teamNote" | "agencyId">>;
 export type LicensePatch = Partial<Pick<License, "plan" | "expiresAt" | "keyHash" | "keyEncrypted" | "keyLast4" | "nextPlan" | "nextPlanAt">>;
 export type AppPatch = Partial<Omit<App, "id" | "clientId" | "createdAt" | SigningKeyColumn>>;
 
@@ -458,6 +459,18 @@ export interface DataStore {
   getClientByUserId(userId: string): Promise<Client | null>;
   updateClient(id: string, patch: ClientPatch, now: Date): Promise<void>;
   listClients(input: { filter: ClientFilter; query?: string; now: Date }): Promise<ClientRow[]>;
+
+  // 92 Agencies
+  /** Marks an account as an agency; null when it is one already. */
+  createAgency(input: AgencyInput, now: Date): Promise<Agency | null>;
+  getAgency(id: string): Promise<Agency | null>;
+  /** The agency an account is, if it is one. */
+  getAgencyByClient(clientId: string): Promise<Agency | null>;
+  /** Every agency, by name. */
+  listAgencies(): Promise<Agency[]>;
+  updateAgency(id: string, patch: AgencyPatch, now: Date): Promise<void>;
+  /** The accounts under an agency, oldest first. */
+  listAgencyClients(agencyId: string): Promise<Client[]>;
   countClients(now: Date): Promise<Record<ClientFilter, number>>;
   /** Open WordPress set-up requests, oldest first. */
   listSetupRequests(): Promise<SetupRequestRow[]>;

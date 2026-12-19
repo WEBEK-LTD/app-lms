@@ -26,6 +26,7 @@ import type {
 } from "./types";
 // 106.12 Studio Market discounts
 import type { ProductReview, ProductReviewInput, ProductReviewPatch, ShopWishlistItem, StockAlert } from "./types";
+import type { Agency, AgencyInput, AgencyPatch, Client as AgencyClient } from "./types";
 import type { MarketDiscount, MarketDiscountKind } from "./types";
 import type { YallaCode, YallaCodePatch, YallaCodeSite, YallaDownload, YallaEntitlement, YallaGrant, YallaProduct, YallaSiteBind } from "../yalla/types";
 import type { Contract, ContractCode, ContractEvent, ContractFilter, ContractSignature, ContractStatus, ContractSync, ContractTemplate, ContractTemplateReview, ContractVersion, ContractVersionStatus } from "../contracts/types";
@@ -470,6 +471,43 @@ export class MemoryStore implements DataStore {
   async updateClient(id: string, patch: ClientPatch, now: Date): Promise<void> {
     const client = this.clients.get(id);
     if (client) this.clients.set(id, clone({ ...client, ...patch, updatedAt: now }));
+  }
+
+  // 92 Agencies
+
+  private agencies = new Map<string, Agency>();
+
+  async createAgency(input: AgencyInput, now: Date): Promise<Agency | null> {
+    if ([...this.agencies.values()].some((a) => a.clientId === input.clientId) || !this.clients.has(input.clientId)) return null;
+    const agency: Agency = { ...input, id: newId(), createdAt: now, updatedAt: now, endedAt: null };
+    this.agencies.set(agency.id, clone(agency));
+    return clone(agency);
+  }
+
+  async getAgency(id: string): Promise<Agency | null> {
+    const agency = this.agencies.get(id);
+    return agency ? clone(agency) : null;
+  }
+
+  async getAgencyByClient(clientId: string): Promise<Agency | null> {
+    const agency = [...this.agencies.values()].find((a) => a.clientId === clientId);
+    return agency ? clone(agency) : null;
+  }
+
+  async listAgencies(): Promise<Agency[]> {
+    return [...this.agencies.values()].sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id)).map(clone);
+  }
+
+  async updateAgency(id: string, patch: AgencyPatch, now: Date): Promise<void> {
+    const agency = this.agencies.get(id);
+    if (agency) this.agencies.set(id, clone({ ...agency, ...patch, updatedAt: now }));
+  }
+
+  async listAgencyClients(agencyId: string): Promise<AgencyClient[]> {
+    return [...this.clients.values()]
+      .filter((c) => c.agencyId === agencyId)
+      .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime() || a.id.localeCompare(b.id))
+      .map(clone);
   }
 
   private appsOf(clientId: string): App[] {
@@ -8376,6 +8414,12 @@ export class MemoryStore implements DataStore {
       for (const table of this.tables()) table.remove((row) => row.clientId === clientId);
       for (const [id, move] of this.appMoves) if (move.fromClientId === clientId || move.toClientId === clientId) this.appMoves.delete(id);
       for (const dismissed of this.announcementDismissals.values()) dismissed.delete(clientId);
+      // 92 An agency goes with its account, and its clients become Yallapp's own, as `on delete cascade` and `set null` do.
+      for (const [id, agency] of this.agencies) {
+        if (agency.clientId !== clientId) continue;
+        this.agencies.delete(id);
+        for (const client of this.clients.values()) if (client.agencyId === id) client.agencyId = null;
+      }
       this.clients.delete(clientId);
     }
     // Their sessions, two-step sign-in, phones, reset links and team memberships elsewhere.

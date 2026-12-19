@@ -13,6 +13,7 @@ import { SignOutButton } from "@/components/sign-out";
 import { MovedAppNotice } from "@/components/moved-app";
 import { ShopPauseNotice } from "@/components/shop-pause";
 import { WorkingInAccount } from "@/components/working-in-account";
+import { WorkingAsAgency } from "@/components/working-as-agency";
 import { AppSwitcher } from "@/components/app-switcher";
 import { SectionSwitch } from "@/components/section-switch";
 import { BusinessSwitcher } from "@/components/business-switcher";
@@ -92,6 +93,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
   // 134 A store's Payments: how its customers pay, and the owner's gateway.
   const storePayments = app?.appType === "store" && contextCan(context, "settings") ? [{ href: "/dashboard/payments", label: t("gateways.page"), icon: "payments" as const }] : [];
   const problems = app && contextCan(context, "settings") ? await appProblems(app) : [];
+  // 92.3 The agency's panel, for its owner and managers in the agency's own account (and our team working in it).
+  const ownAgency = !context.agency && context.access.role !== "staff" ? await (await getStore()).getAgencyByClient(client.id) : null;
+  const agencyNav = ownAgency && ownAgency.status !== "ended" ? [{ label: t("agency.nav"), items: [{ href: "/dashboard/agency", label: t("agency.title"), icon: "business_center" as const }] }] : [];
   const groups: DashboardNavGroup[] = [
     {
       items: [
@@ -189,6 +193,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
       ],
     },
   ];
+  // 92.3 The agency's group right after the app's first one.
+  groups.splice(1, 0, ...agencyNav);
   // 60 Only what the signed-in person may open (lib/team/permissions.ts); a group left empty goes.
   const allowed = groups
     .map((group) => ({ ...group, items: group.items.filter((item) => item.external || contextCan(context, pathPermission(item.href))) }))
@@ -270,6 +276,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
               <PageHelp links={helpLinks(lang)} label={t("nav.pageHelp")} />
               {/* 132.110 Our team in a client's account: whose it is, and the way back. */}
               <WorkingInAccount context={context} text={text} />
+              {/* 92.3 An agency's person in a client's account: for whom, and the way back. */}
+              <WorkingAsAgency context={context} text={text} />
               {/* 132.112 An app that moved to another account stays to read. */}
               <MovedAppNotice app={app} text={text} />
               {/* 214 Paused from Yallapp Business, with Reopen now. */}

@@ -1,0 +1,128 @@
+import { readdir, readFile } from "node:fs/promises";
+import path from "node:path";
+import { expect, test, type Browser, type Page } from "@playwright/test";
+import { E2E } from "../../playwright.config";
+
+/**
+ * 92 Agencies: our team makes an account an agency; its owner adds a client
+ * from the agency's panel (the client gets an email to set a password),
+ * opens the client's dashboard as the agency and goes back; our team sees
+ * the client on the agency's page and ends the agency: the client becomes
+ * Yallapp's own and is told by email, and the panel is gone.
+ */
+test.describe.configure({ mode: "serial" });
+// Its own address, so the sign-up and sign-in limits per IP don't reach the other specs.
+const extraHTTPHeaders = { "x-forwarded-for": "203.0.113.192" };
+test.use({ extraHTTPHeaders });
+
+const suffix = Date.now().toString(36);
+const studio = { name: "Nour Hassan", agency: `Nile Studio ${suffix}`, email: `nour-${suffix}@studio.test`, password: "nour-strong-password-1" };
+const customer = { name: "Cairo Café", email: `cafe-${suffix}@cairo.test` };
+let own: Page;
+let admin: Page;
+let agencyUrl = "";
+
+interface SentMail {
+  to: string;
+  subject: string;
+  text: string;
+  sentAt: string;
+}
+
+/** The emails the server sent to this address, oldest first (YALLAPP_MAIL_DIR). */
+async function mailsTo(email: string): Promise<SentMail[]> {
+  const dir = path.resolve(E2E.mailDir);
+  const files = await readdir(dir).catch(() => [] as string[]);
+  const mails = await Promise.all(files.map(async (f) => JSON.parse(await readFile(path.join(dir, f), "utf8")) as SentMail));
+  return mails.filter((m) => m.to === email).sort((a, b) => a.sentAt.localeCompare(b.sentAt));
+}
+
+async function freshPage(browser: Browser): Promise<Page> {
+  return (await browser.newContext({ extraHTTPHeaders })).newPage();
+}
+
+test.beforeAll(async ({ browser }) => {
+  own = await freshPage(browser);
+  await own.goto("/sign-up");
+  await own.getByLabel("Full name").fill(studio.name);
+  await own.getByLabel("Email").fill(studio.email);
+  await own.getByLabel("WhatsApp number").fill("+20 100 000 01 92");
+  await own.getByLabel("Password", { exact: true }).fill(studio.password);
+  await own.getByRole("checkbox").check();
+  await own.getByRole("button", { name: "Create account" }).click();
+  await expect(own).toHaveURL(/\/start$/);
+
+  admin = await freshPage(browser);
+  await admin.goto("/sign-in");
+  await admin.getByLabel("Email").fill(E2E.agenciesAdminEmail);
+  await admin.getByLabel("Password", { exact: true }).fill(E2E.adminPassword);
+  await admin.getByRole("button", { name: "Sign in" }).click();
+  await admin.waitForURL((url) => url.pathname.startsWith("/admin"));
+});
+
+test.afterAll(async () => {
+  for (const page of [own, admin]) await page?.context().close();
+});
+
+test("our team makes the account an agency", async () => {
+  await admin.goto("/admin/agencies");
+  const form = admin.locator("[data-admin-make-agency]");
+  await form.getByLabel("The account's email").fill(studio.email);
+  await form.getByLabel("The agency's name").fill(studio.agency);
+  await form.getByLabel("Tier").selectOption({ label: "Gold · 30% off" });
+  await form.getByRole("button", { name: "Make it an agency" }).click();
+  await expect(admin.getByRole("status")).toContainText("It's an agency now");
+  await expect(admin.getByRole("heading", { level: 1 })).toHaveText(studio.agency);
+  agencyUrl = new URL(admin.url()).pathname;
+  expect(agencyUrl).toMatch(/^\/admin\/agencies\/[0-9a-f-]{36}$/);
+
+  // The same account can't be made an agency twice.
+  await admin.goto("/admin/agencies");
+  await form.getByLabel("The account's email").fill(studio.email);
+  await form.getByLabel("The agency's name").fill("Again");
+  await form.getByRole("button", { name: "Make it an agency" }).click();
+  await expect(admin.getByRole("alert")).toBeVisible();
+});
+
+test("the agency adds a client, opens its dashboard and goes back", async () => {
+  await own.goto("/dashboard/agency");
+  await expect(own.getByRole("heading", { name: "Your agency" })).toBeVisible();
+  await expect(own.getByText("Gold tier")).toBeVisible();
+  await expect(own.getByText("30% off every plan")).toBeVisible();
+
+  await own.getByRole("link", { name: "Add a client" }).first().click();
+  await expect(own).toHaveURL(/\/dashboard\/agency\/clients\/new$/);
+  await own.getByLabel("Their name").fill(customer.name);
+  await own.getByLabel("Email").fill(customer.email);
+  await own.getByLabel("WhatsApp number").fill("+20 100 000 02 92");
+  await own.getByRole("button", { name: "Add the client" }).click();
+  await expect(own).toHaveURL(/\/dashboard\/agency\/clients\?added=/);
+  await expect(own.getByText(`${customer.name} is added.`)).toBeVisible();
+  // The client got the email to set their password.
+  await expect.poll(async () => (await mailsTo(customer.email)).length).toBeGreaterThan(0);
+
+  await own.getByRole("button", { name: `Open ${customer.name}'s dashboard` }).click();
+  await expect(own).toHaveURL(/\/dashboard$/);
+  const banner = own.locator("[data-working-as-agency]");
+  await expect(banner).toContainText(`You're in ${customer.name}'s account for ${studio.agency}`);
+  await banner.getByRole("button", { name: "Back to your agency" }).click();
+  await expect(own).toHaveURL(/\/dashboard\/agency$/);
+  await expect(own.locator("[data-working-as-agency]")).toHaveCount(0);
+});
+
+test("our team ends the agency: its client is Yallapp's own and told by email", async () => {
+  await admin.goto(agencyUrl);
+  await expect(admin.locator("[data-admin-agency-clients]")).toContainText(customer.email);
+  const end = admin.locator("[data-admin-agency-end]");
+  await end.getByRole("textbox").fill("not the name");
+  await end.getByRole("button", { name: "End the agency" }).click();
+  await expect(admin.getByRole("alert")).toContainText("Type the agency's name exactly");
+  await end.getByRole("textbox").fill(studio.agency);
+  await end.getByRole("button", { name: "End the agency" }).click();
+  await expect(admin.getByRole("status")).toContainText("The agency ended. Its client is Yallapp's own now");
+  await expect.poll(async () => (await mailsTo(customer.email)).map((m) => m.subject)).toContain("Your apps are now with Yallapp directly");
+
+  // The agency's panel is gone.
+  await own.goto("/dashboard/agency");
+  await expect(own).toHaveURL(/\/dashboard$/);
+});

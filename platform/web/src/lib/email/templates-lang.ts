@@ -62,6 +62,7 @@ export type ClientEmailKey = Extract<
   | "contract_sent"
   | "contract_code"
   | "contract_signed"
+  | "agency_ended"
 >;
 
 const AR: Record<ClientEmailKey, TemplateText> = {
@@ -370,6 +371,14 @@ const AR: Record<ClientEmailKey, TemplateText> = {
       "Yallapp وحدها تستطيع تغيير العقد، وكل تغيير نسخة جديدة توقّعها من جديد." +
       SIGNATURE_AR,
   },
+  agency_ended: {
+    subject: "تطبيقاتك الآن مع Yallapp مباشرة",
+    body:
+      "مرحبًا {{name}}،\n\nلم تعد {{agency}} تدير تطبيقات على Yallapp، لذا أصبح حسابك الآن مع Yallapp مباشرة. تستمر تطبيقاتك في العمل كما هي حتى تنتهي باقاتها: لا يتغير فيها شيء.\n\n" +
+      "من تجديدك القادم، تجدد باقاتك مع Yallapp من لوحة التحكم:\n{{dashboard_url}}\n\n" +
+      "إن كان لديك سؤال، فردّ على هذه الرسالة أو راسلنا على واتساب." +
+      SIGNATURE_AR,
+  },
 };
 
 const TR: Record<ClientEmailKey, TemplateText> = {
@@ -676,6 +685,14 @@ const TR: Record<ClientEmailKey, TemplateText> = {
       "Merhaba {{company}},\n\n{{signer}}, {{number}} numaralı sözleşmenin {{version}}. sürümünü {{date}} tarihinde imzaladı. İmzalı PDF ektedir.\n\n" +
       "Buradan yeniden indirebilirsiniz:\n{{link}}\n\n" +
       "Sözleşmeyi yalnızca Yallapp değiştirebilir ve her değişiklik yeniden imzaladığınız yeni bir sürümdür." +
+      SIGNATURE_TR,
+  },
+  agency_ended: {
+    subject: "Uygulamalarınız artık doğrudan Yallapp'te",
+    body:
+      "Merhaba {{name}},\n\n{{agency}} artık Yallapp'te uygulama yönetmiyor; bu yüzden hesabınız artık doğrudan Yallapp'te. Uygulamalarınız paketleri bitene kadar olduğu gibi çalışmaya devam eder: hiçbir şey değişmez.\n\n" +
+      "Bir sonraki yenilemenizden itibaren paketlerinizi panelinizden Yallapp ile yenilersiniz:\n{{dashboard_url}}\n\n" +
+      "Sorunuz varsa bu e-postayı yanıtlayın veya bize WhatsApp'tan yazın." +
       SIGNATURE_TR,
   },
 };

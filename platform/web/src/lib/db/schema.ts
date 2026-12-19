@@ -319,10 +319,33 @@ export const clients = mysqlTable(
     accountManagerId: id("account_manager_id").references((): AnyMySqlColumn => users.id, { onDelete: "set null" }),
     // The team's own note on the client (Admin › Clients › a client), never shown to the client.
     teamNote: text("team_note"),
+    // 92 The agency the client came through; null: Yallapp's own client.
+    agencyId: id("agency_id").references((): AnyMySqlColumn => agencies.id, { onDelete: "set null" }),
     createdAt: time("created_at").notNull(),
     updatedAt: time("updated_at").notNull(),
   },
-  (t) => [uniqueIndex("clients_user_unique").on(t.userId), index("clients_status_idx").on(t.status)],
+  (t) => [uniqueIndex("clients_user_unique").on(t.userId), index("clients_status_idx").on(t.status), index("clients_agency_idx").on(t.agencyId)],
+);
+
+/** 92 Agencies: a client account the team marked as one, its tier and own discount (lib/agencies). */
+export const agencies = mysqlTable(
+  "agencies",
+  {
+    id: id("id").primaryKey(),
+    clientId: id("client_id")
+      .notNull()
+      .references((): AnyMySqlColumn => clients.id, { onDelete: "cascade" }),
+    name: varchar("name", { length: 120 }).notNull(),
+    status: varchar("status", { length: 16 }).notNull().$type<"active" | "suspended" | "ended">(),
+    tier: varchar("tier", { length: 32 }).notNull(),
+    // Basis points; null: the tier's.
+    discountBp: int("discount_bp"),
+    noContact: boolean("no_contact").notNull().default(false),
+    createdAt: time("created_at").notNull(),
+    updatedAt: time("updated_at").notNull(),
+    endedAt: time("ended_at"),
+  },
+  (t) => [uniqueIndex("agencies_client_unique").on(t.clientId), index("agencies_status_idx").on(t.status)],
 );
 
 /**

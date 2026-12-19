@@ -152,6 +152,8 @@ export const RATE_LIMITS = {
   ownerRefreshIp: { name: "owner-refresh:ip", limit: 60, windowSeconds: 10 * 60 },
   // 60 Team invitations: per client (new ones and resends) and per invited address, across every client.
   teamInviteClient: { name: "team-invite:client", limit: 20, windowSeconds: 60 * 60 },
+  // 92 Clients an agency adds from its panel, per agency.
+  agencyClientAdd: { name: "agency-client-add:agency", limit: 30, windowSeconds: 60 * 60 },
   teamInviteEmail: { name: "team-invite:email", limit: 5, windowSeconds: 24 * 60 * 60 },
   // Joining with a link: per IP, like a sign-in.
   teamJoinIp: { name: "team-join:ip", limit: 30, windowSeconds: 15 * 60 },

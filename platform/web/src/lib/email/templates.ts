@@ -109,6 +109,8 @@ export type EmailTemplateKey =
   | "contract_code"
   | "contract_signed"
   | "contract_signed_team"
+  // 92 An agency ended: its clients are Yallapp's own now
+  | "agency_ended"
   // 253 New Year: a buyer is owed a website (to the team)
   | "occasion_website_team"
   // 277 The SEO bot's weekly report (to the team with Admin › SEO)
@@ -1245,6 +1247,22 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     ],
     subject: "Signed: contract {{number}} with {{company}}",
     body: "{{signer}} ({{signer_email}}) signed contract {{number}}, version {{version}}, for {{company}} on {{date}}. The signed PDF is attached.\n\nThe contract:\n{{admin_url}}" + SIGNATURE,
+  },
+  {
+    key: "agency_ended",
+    name: "Your agency ended (to its clients)",
+    description: "92 To each client of an agency the team ended: their account is Yallapp's own now, and they pay Yallapp from their next renewal.",
+    placeholders: [
+      NAME,
+      { name: "agency", description: "The agency's name", sample: "Nile Digital" },
+      { name: "dashboard_url", description: "The dashboard", sample: "https://yallapp.com.tr/dashboard" },
+    ],
+    subject: "Your apps are now with Yallapp directly",
+    body:
+      "Hello {{name}},\n\n{{agency}} no longer manages apps on Yallapp, so your account is now with Yallapp directly. Your apps keep working as they are until their plans end: nothing changes in them.\n\n" +
+      "From your next renewal, you renew your plans with Yallapp from your dashboard:\n{{dashboard_url}}\n\n" +
+      "If you have a question, reply to this email or write to us on WhatsApp." +
+      SIGNATURE,
   },
 ];
 

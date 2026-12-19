@@ -110,6 +110,11 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
   // The team's plan settings, else the built-in ones: a setting that can't be read doesn't hide the client.
   const plans = await orElse("plans", client.id, () => getPlans(store), () => plansWith(null));
   const account = clientAccountState(client, licenses, now);
+  // 92 The agency it's under, or the agency it is (either can't be read: shown without).
+  const [underAgency, ownAgency] = await Promise.all([
+    client.agencyId ? store.getAgency(client.agencyId).catch(() => null) : null,
+    store.getAgencyByClient(client.id).catch(() => null),
+  ]);
   const licenseOf = (appId: string | null) => licenses.find((l) => l.appId === appId) ?? null;
   const unassigned = licenseOf(null);
   const done = typeof query.done === "string" ? DONE[query.done] : undefined;
@@ -739,6 +744,16 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
               </span>
             </div>
             <div className="mt-1.5 text-[13px] text-muted">{apps.length === 0 ? "No app yet" : apps.length === 1 ? "1 app" : `${apps.length} apps, each with its own plan and license`}</div>
+            {underAgency ? (
+              <div className="mt-1 text-[13px] text-muted" data-admin-client-agency="">
+                Under the agency <Link href={`/admin/agencies/${underAgency.id}`}>{underAgency.name}</Link>
+              </div>
+            ) : null}
+            {ownAgency ? (
+              <div className="mt-1 text-[13px] text-muted" data-admin-client-is-agency="">
+                {ownAgency.status === "ended" ? "Was the agency" : "This account is the agency"} <Link href={`/admin/agencies/${ownAgency.id}`}>{ownAgency.name}</Link>
+              </div>
+            ) : null}
           </div>
         </div>
         <div className="flex flex-col gap-2">

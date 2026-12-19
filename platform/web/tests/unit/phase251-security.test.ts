@@ -48,7 +48,7 @@ const SECRET = "test-signing-secret-0123456789abcdef0123456789";
 const BASE = "https://yallapp.test";
 
 function contextOf(client: Client, user: User, licenses: License[] = [], who: Partial<Pick<ClientContext, "member" | "staff">> = {}): ClientContext {
-  return { user, staff: who.staff ?? null, member: who.member ?? null, access: OWNER_ACCESS, businesses: [], client, apps: [], app: null, license: licenses[0] ?? null, state: "active", account: "active", licenses } as ClientContext;
+  return { user, staff: who.staff ?? null, member: who.member ?? null, access: OWNER_ACCESS, businesses: [], agency: null, client, apps: [], app: null, license: licenses[0] ?? null, state: "active", account: "active", licenses } as ClientContext;
 }
 
 async function buyer(item: "yalla_lms" | "bundle" = "bundle") {
