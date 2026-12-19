@@ -5,11 +5,11 @@ import { agencyBalance, creditTopUp, ledgerEntry, topUpPayment } from "@/lib/age
 import { addAgencyClient, endAgency } from "@/lib/agencies/service";
 import { newApp } from "@/lib/app/setup";
 import { newId, randomToken, sha256Hex } from "@/lib/crypto/tokens";
-import type { PlanPayment } from "@/lib/data/types";
+import type { AgencySale, PlanPayment } from "@/lib/data/types";
 import { createPool, MysqlStore } from "@/lib/data/mysql";
 
 /**
- * 92 Agencies on MySQL or MariaDB (migrations 0198 and 92.5's 0199): one agency per account,
+ * 92 Agencies on MySQL or MariaDB (migrations 0198, 92.5's 0199 and 92.6's 0200): one agency per account,
  * its clients, the patch and an agency that ends; deleting the agency's
  * account leaves its clients as Yallapp's own.
  * Runs only with YALLAPP_TEST_DATABASE_URL (a database with the migrations applied).
@@ -92,5 +92,49 @@ describe.skipIf(!url)("92 agencies on MySQL", () => {
     await pool.query("DELETE FROM clients WHERE id = ?", [own.id]);
     expect(await store.getAgency(agency.id)).toBeNull();
     expect((await store.getClientById(client.id))?.agencyId).toBeNull();
+  });
+
+  it("92.6 keeps clients' payments to their agency: paid once, started once by one payment, gone with the client", async () => {
+    const { client: own } = await account("Seller");
+    const agency = (await store.createAgency({ clientId: own.id, name: "Seller Studio", status: "active", tier: "tier_1", discountBp: null, noContact: false }, NOW))!;
+    await store.updateAgency(agency.id, { sales: { currency: "USD", prices: { pro: { "12": 25_000 } }, bank: "CIB", gateway: null } }, NOW);
+    expect((await store.getAgency(agency.id))?.sales).toEqual({ currency: "USD", prices: { pro: { "12": 25_000 } }, bank: "CIB", gateway: null });
+    const { client } = await addAgencyClient(store, agency, { name: "D", email: `d-${randomUUID()}@mysql.test`, whatsapp: "+201001234571", siteUrl: "" }, NOW);
+    const app = { ...newApp(client.id, null, NOW, "store"), appName: "D" };
+    await store.createApp(app);
+    const token = randomToken(24);
+    const sale: AgencySale = {
+      id: newId(),
+      agencyId: agency.id,
+      clientId: client.id,
+      appId: app.id,
+      plan: "pro",
+      period: "12",
+      amountCents: 25_000,
+      currency: "USD",
+      method: "stripe",
+      status: "pending",
+      tokenHash: sha256Hex(token),
+      providerRef: "cs_test_1",
+      paymentId: null,
+      confirmedBy: null,
+      planPaymentId: null,
+      createdAt: NOW,
+      paidAt: null,
+      startedAt: null,
+    };
+    await store.createAgencySale(sale);
+    expect(await store.getAgencySaleByToken(sha256Hex(token))).toEqual(sale);
+    expect(await store.listAgencySales({ agencyId: agency.id, limit: 5 })).toEqual([sale]);
+    expect(await store.startAgencySale(sale.id, "nope", NOW)).toBe(false);
+    expect(await store.settleAgencySale(sale.id, { status: "paid", paymentId: "pi_1" }, NOW)).toBe(true);
+    expect(await store.settleAgencySale(sale.id, { status: "cancelled" }, NOW)).toBe(false);
+    const { payment } = topUpPayment({ agency, amountCents: 100_000, provider: "kashier", now: NOW });
+    await store.createPlanPayment({ ...payment, purpose: "plan", clientId: client.id, appId: app.id, plan: "pro", months: 12, status: "paid", paidAt: NOW });
+    expect(await store.startAgencySale(sale.id, payment.id, NOW)).toBe(true);
+    expect(await store.startAgencySale(sale.id, payment.id, NOW)).toBe(false);
+    expect(await store.getAgencySale(sale.id)).toMatchObject({ status: "paid", paymentId: "pi_1", planPaymentId: payment.id, paidAt: NOW, startedAt: NOW });
+    await pool.query("DELETE FROM clients WHERE id = ?", [client.id]);
+    expect(await store.getAgencySale(sale.id)).toBeNull();
   });
 });

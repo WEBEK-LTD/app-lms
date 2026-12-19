@@ -69,6 +69,9 @@ export const TEAM_ACTIONS = [
   "agency.client_add",
   // 92.5 A client's plan paid from the agency's balance (on the agency's own account: the client never sees the amount).
   "agency.plan_paid",
+  // 92.6 How the agency sells to its clients (prices, transfer, gateway), and a client's transfer it confirmed.
+  "agency.sales_saved",
+  "agency.transfer_confirmed",
 ] as const;
 export type TeamAction = (typeof TEAM_ACTIONS)[number];
 

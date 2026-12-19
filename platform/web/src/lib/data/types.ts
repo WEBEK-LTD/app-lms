@@ -8383,10 +8383,60 @@ export interface Agency {
   updatedAt: Date;
   /** When it ended; null while it works. */
   endedAt: Date | null;
+  /** 92.6 How it sells to its clients: its prices and how they pay it; null: not set up (its clients ask it). */
+  sales?: AgencySales | null;
 }
 
-export type AgencyInput = Omit<Agency, "id" | "createdAt" | "updatedAt" | "endedAt">;
-export type AgencyPatch = Partial<Pick<Agency, "name" | "status" | "tier" | "discountBp" | "noContact" | "endedAt">>;
+export type AgencyInput = Omit<Agency, "id" | "createdAt" | "updatedAt" | "endedAt" | "sales">;
+export type AgencyPatch = Partial<Pick<Agency, "name" | "status" | "tier" | "discountBp" | "noContact" | "endedAt" | "sales">>;
+
+/**
+ * 92.6 What an agency charges its clients and how they pay it: its own
+ * price for each plan and period (in one currency it chooses), by bank
+ * transfer it confirms itself, or on its own gateway (Stripe, PayPal or
+ * Kashier), into its own account. Yallapp never holds this money.
+ */
+export interface AgencySales {
+  currency: CatalogCurrency;
+  /** Cents of `currency` by plan, then by period ("1", "12", "lifetime"…); a plan or period left out isn't offered. */
+  prices: Partial<Record<Plan, Record<string, number>>>;
+  /** What its clients read to pay by transfer (the bank, the account, the IBAN); null: not offered. */
+  bank: string | null;
+  /** Its own gateway, the keys encrypted (context `agency:payment:<agency id>`); null: none. */
+  gateway: OwnStripePayment | OwnPaypalPayment | OwnKashierPayment | null;
+}
+
+export type AgencySaleMethod = "bank" | "stripe" | "paypal" | "kashier";
+export type AgencySaleStatus = "pending" | "paid" | "cancelled" | "failed";
+
+/** 92.6 A client's plan paid to its agency, at the agency's price; the plan starts once the agency's part is paid to Yallapp. */
+export interface AgencySale {
+  id: string;
+  agencyId: string;
+  clientId: string;
+  /** The app whose plan it pays; null once the app is deleted. */
+  appId: string | null;
+  plan: Plan;
+  /** The period paid for ("1", "12", "lifetime"…). */
+  period: string;
+  amountCents: number;
+  currency: CatalogCurrency;
+  method: AgencySaleMethod;
+  status: AgencySaleStatus;
+  /** A card payment's link token (hashed); null for a transfer. */
+  tokenHash: string | null;
+  /** The gateway's reference, to read the payment back. */
+  providerRef: string | null;
+  /** The gateway's payment, or the transfer's reference the agency typed. */
+  paymentId: string | null;
+  /** Who confirmed a transfer (the agency's person, an email). */
+  confirmedBy: string | null;
+  /** Yallapp's payment of the agency's part, once the plan started; null while it waits for it. */
+  planPaymentId: string | null;
+  createdAt: Date;
+  paidAt: Date | null;
+  startedAt: Date | null;
+}
 
 /** 92 White label in a tier: part of it, or paid for (it comes with the agency's own sign-in code sender). */
 export type AgencyWhiteLabel = "included" | "paid";

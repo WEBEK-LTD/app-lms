@@ -168,6 +168,36 @@ test("92.5 our team turns the balance on and records a bank top-up; the agency r
   await expect(admin).toHaveURL(/done=billing/);
 });
 
+test("92.6 the agency sets how its clients pay it: bank transfer details and its own Stripe keys", async () => {
+  await own.goto("/agency");
+  await own.getByRole("link", { name: "Selling" }).click();
+  await expect(own).toHaveURL(/\/agency\/selling$/);
+  await expect(own.getByRole("main").getByRole("heading", { level: 1 })).toHaveText("Selling to your clients");
+  await expect(own.locator("[data-agency-sales]")).toContainText("No client has paid you yet.");
+
+  const bank = own.locator("[data-agency-bank-form]");
+  await bank.getByLabel("Transfer details").fill(`CIB · ${studio.agency} · EG12 0000 1111 2222`);
+  await bank.getByRole("button", { name: "Save" }).click();
+  await expect(own).toHaveURL(/saved=bank/);
+  await expect(own.getByRole("main").getByRole("status").first()).toContainText("The transfer details are saved.");
+  await expect(own.locator("[data-agency-bank-form]").getByLabel("Transfer details")).toHaveValue(`CIB · ${studio.agency} · EG12 0000 1111 2222`);
+
+  // Keys in the wrong shape are refused; the gateway's own keys are kept, never shown again.
+  const gateway = own.locator("[data-agency-gateway]");
+  await gateway.getByLabel("Gateway").selectOption("stripe");
+  await gateway.getByLabel(/Secret key/).fill("not-a-key");
+  await gateway.getByRole("button", { name: "Save card payments" }).click();
+  await expect(own).toHaveURL(/error=keys/);
+  await expect(own.getByRole("main").getByRole("alert")).toContainText("Check the keys");
+  await gateway.getByLabel("Gateway").selectOption("stripe");
+  await gateway.getByLabel(/Secret key/).fill("sk_test_51AgencyKeyForE2e000000");
+  await gateway.getByLabel(/Publishable key/).fill("pk_test_51AgencyKeyForE2e000000");
+  await gateway.getByRole("button", { name: "Save card payments" }).click();
+  await expect(own).toHaveURL(/saved=gateway/);
+  await expect(own.getByRole("main")).not.toContainText("sk_test_51AgencyKeyForE2e000000");
+  await expect(own.locator("[data-agency-gateway]").getByLabel(/Secret key/)).toHaveValue("");
+});
+
 test("our team ends the agency: its client is Yallapp's own and told by email", async () => {
   await admin.goto(agencyUrl);
   await expect(admin.locator("[data-admin-agency-clients]")).toContainText(customer.email);

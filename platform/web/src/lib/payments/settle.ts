@@ -26,6 +26,7 @@ import { refreshSitesSoon } from "../license/refresh-soon";
 import { donationReceiptPdf, receiptAttachment, sendOrderReceipt } from "../receipts/service";
 import { placePlatformOrder, platformOrderState } from "../selling/in-app-pay";
 import { inAppPayDeps } from "../selling/in-app-pay-env";
+import { linkAgencyPayment, settleAgencySale } from "../agencies/sales";
 
 /**
  * 37 What happens when a provider calls back: iyzico's callback (POST with
@@ -94,7 +95,11 @@ export async function settlePlanRecord(store: DataStore, payment: PlanPayment, t
   if (outcome.kind === "pending") return { status: "pending", path: `${page}?payment=pending` };
   // 92.5 What an agency paid reaches neither the client's email nor their phone: the agency bills them itself.
   if (payment.agencyId) {
-    if (outcome.kind === "paid") refreshSitesSoon([outcome.activation.app?.id ?? payment.appId]);
+    if (outcome.kind === "paid") {
+      // 92.6 A client's plan paid to the agency and waiting for its part starts with it.
+      await linkAgencyPayment(store, outcome.payment, new Date());
+      refreshSitesSoon([outcome.activation.app?.id ?? payment.appId]);
+    }
     return { status: outcome.kind === "already_paid" ? "already_paid" : "paid", path: `${page}?payment=paid`, paidApp: null };
   }
   // 58 Yallapp Business: the payment's receipt reaches the owner's phone too.
@@ -127,6 +132,30 @@ export async function settlePlanRecord(store: DataStore, payment: PlanPayment, t
   if (outcome.kind === "paid") refreshSitesSoon([paidApp]);
   // 51 A storage payment confirmed before (Kashier's and Fawaterk's webhook usually arrives first) also comes back to Media; 133 an add-on to Add-ons.
   return { status: outcome.kind === "already_paid" ? "already_paid" : "paid", path: payment.purpose === "storage" ? "/dashboard/media?payment=paid" : payment.purpose === "addon" ? "/dashboard/addons?payment=paid" : "/dashboard/license?payment=paid", paidApp };
+}
+
+/** 92.6 A client's plan paid to its agency, on the agency's own gateway; the client comes back to its plan page. */
+export async function settleAgencySalePayment(token: string, trigger: Trigger): Promise<Settled> {
+  const store = await getStore();
+  const sale = await store.getAgencySaleByToken(sha256Hex(token));
+  const page = "/dashboard/license";
+  if (!sale) return { status: "not_found", path: page };
+  const status = await settleAgencySale({
+    store,
+    sale,
+    provider: trigger.provider,
+    providerRef: trigger.providerRef,
+    verify: trigger.verify,
+    encryptionKey: encryptionKey(),
+    urls: paymentApiUrls(),
+    now: new Date(),
+  });
+  if (status === "paid" || status === "already_paid") {
+    if (status === "paid") refreshSitesSoon([sale.appId]);
+    return { status, path: `${page}?sale=paid`, paidApp: sale.appId };
+  }
+  if (status === "pending") return { status, path: `${page}?sale=pending`, paidApp: sale.appId };
+  return { status, path: `${page}?sale=failed`, paidApp: sale.appId };
 }
 
 /**

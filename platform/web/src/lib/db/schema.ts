@@ -1,4 +1,5 @@
 import type { DownloadPageSettings, LiabilityAcceptance, ProductDimensions, ProductMakeDays, StoreRequestAnswer, StoreRequestCustomer, StoreRequestStatus, ProductSpec, TradeInGrade, TradeInStatus, ProductTranslations } from "../data/types";
+import type { AgencySaleMethod, AgencySaleStatus, AgencySales } from "../data/types";
 import type { OrderMoney } from "../market/money";
 import type { SiteOrder, SiteOrderGroup } from "../data/site-order-types";
 import type {
@@ -344,6 +345,8 @@ export const agencies = mysqlTable(
     createdAt: time("created_at").notNull(),
     updatedAt: time("updated_at").notNull(),
     endedAt: time("ended_at"),
+    // 92.6 Its prices for its clients and how they pay it (the gateway's keys encrypted).
+    sales: jsonText<AgencySales>("sales"),
   },
   (t) => [uniqueIndex("agencies_client_unique").on(t.clientId), index("agencies_status_idx").on(t.status)],
 );
@@ -1125,6 +1128,45 @@ export const agencyLedger = mysqlTable(
     createdAt: time("created_at").notNull(),
   },
   (t) => [index("agency_ledger_agency_idx").on(t.agencyId, t.createdAt), uniqueIndex("agency_ledger_payment_unique").on(t.planPaymentId)],
+);
+
+/**
+ * 92.6 Clients' plans paid to their agency, at its price: by transfer it
+ * confirms, or on its own gateway. The plan starts once the agency's part
+ * is paid to Yallapp (`plan_payment_id`).
+ */
+export const agencySales = mysqlTable(
+  "agency_sales",
+  {
+    id: id("id").primaryKey(),
+    agencyId: id("agency_id")
+      .notNull()
+      .references(() => agencies.id, { onDelete: "cascade" }),
+    clientId: id("client_id")
+      .notNull()
+      .references(() => clients.id, { onDelete: "cascade" }),
+    appId: id("app_id").references(() => apps.id, { onDelete: "set null" }),
+    plan: varchar("plan", { length: 16 }).notNull().$type<Plan>(),
+    period: varchar("period", { length: 16 }).notNull(),
+    amountCents: bigint("amount_cents", { mode: "number", unsigned: true }).notNull(),
+    currency: varchar("currency", { length: 3 }).notNull().$type<CatalogCurrency>(),
+    method: varchar("method", { length: 16 }).notNull().$type<AgencySaleMethod>(),
+    status: varchar("status", { length: 16 }).notNull().$type<AgencySaleStatus>(),
+    tokenHash: varchar("token_hash", { length: 64 }),
+    providerRef: varchar("provider_ref", { length: 191 }),
+    paymentId: varchar("payment_id", { length: 100 }),
+    confirmedBy: varchar("confirmed_by", { length: 191 }),
+    planPaymentId: id("plan_payment_id").references(() => planPayments.id, { onDelete: "set null" }),
+    createdAt: time("created_at").notNull(),
+    paidAt: time("paid_at"),
+    startedAt: time("started_at"),
+  },
+  (t) => [
+    index("agency_sales_agency_idx").on(t.agencyId, t.createdAt),
+    index("agency_sales_client_idx").on(t.clientId, t.createdAt),
+    uniqueIndex("agency_sales_token_unique").on(t.tokenHash),
+    uniqueIndex("agency_sales_payment_unique").on(t.planPaymentId),
+  ],
 );
 
 /** Appointments of apps whose bookings are managed in the dashboard. */

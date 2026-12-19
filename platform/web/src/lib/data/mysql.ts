@@ -28,7 +28,7 @@ import type {
 } from "./types";
 // 106.12 Studio Market discounts
 import type { MarketDiscount, MarketDiscountKind } from "./types";
-import type { Agency, AgencyInput, AgencyLedgerEntry, AgencyPatch } from "./types";
+import type { Agency, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencySale } from "./types";
 import { createHash } from "node:crypto";
 import { and, asc, count, desc, eq, getTableColumns, getTableName, gt, gte, inArray, is, isNotNull, isNull, like, lt, lte, ne, not, or, sql, type SQL } from "drizzle-orm";
 import { drizzle, type MySql2Database } from "drizzle-orm/mysql2";
@@ -562,7 +562,7 @@ export class MysqlStore implements DataStore {
   // 92 Agencies
 
   async createAgency(input: AgencyInput, now: Date): Promise<Agency | null> {
-    const agency: Agency = { ...input, id: newId(), createdAt: now, updatedAt: now, endedAt: null };
+    const agency: Agency = { ...input, id: newId(), createdAt: now, updatedAt: now, endedAt: null, sales: null };
     try {
       await this.run((db) => db.insert(schema.agencies).values(agency));
     } catch (error) {
@@ -637,7 +637,68 @@ export class MysqlStore implements DataStore {
     );
   }
 
-  async listSetupRequests(): Promise<SetupRequestRow[]> {
+// 92.6 Clients' plans paid to their agency.
+
+  async createAgencySale(sale: AgencySale): Promise<void> {
+    await this.run((db) => db.insert(schema.agencySales).values(sale));
+  }
+
+  async getAgencySale(id: string): Promise<AgencySale | null> {
+    const rows = await this.run((db) => db.select().from(schema.agencySales).where(eq(schema.agencySales.id, id)).limit(1));
+    return rows[0] ?? null;
+  }
+
+  async getAgencySaleByToken(tokenHash: string): Promise<AgencySale | null> {
+    const rows = await this.run((db) => db.select().from(schema.agencySales).where(eq(schema.agencySales.tokenHash, tokenHash)).limit(1));
+    return rows[0] ?? null;
+  }
+
+  async listAgencySales(input: { agencyId?: string; clientId?: string; appId?: string; limit: number }): Promise<AgencySale[]> {
+    const t = schema.agencySales;
+    return this.run((db) =>
+      db
+        .select()
+        .from(t)
+        .where(and(input.agencyId ? eq(t.agencyId, input.agencyId) : undefined, input.clientId ? eq(t.clientId, input.clientId) : undefined, input.appId ? eq(t.appId, input.appId) : undefined))
+        .orderBy(desc(t.createdAt), desc(t.id))
+        .limit(input.limit),
+    );
+  }
+
+  async settleAgencySale(id: string, patch: { status: "paid" | "cancelled" | "failed"; paymentId?: string | null; confirmedBy?: string | null }, now: Date): Promise<boolean> {
+    const t = schema.agencySales;
+    const [result] = await this.run((db) =>
+      db
+        .update(t)
+        .set({
+          status: patch.status,
+          ...(patch.paymentId != null ? { paymentId: patch.paymentId } : {}),
+          ...(patch.confirmedBy != null ? { confirmedBy: patch.confirmedBy } : {}),
+          ...(patch.status === "paid" ? { paidAt: now } : {}),
+        })
+        .where(and(eq(t.id, id), eq(t.status, "pending"))),
+    );
+    return result.affectedRows === 1;
+  }
+
+  async startAgencySale(id: string, planPaymentId: string, now: Date): Promise<boolean> {
+    const t = schema.agencySales;
+    try {
+      const [result] = await this.run((db) =>
+        db
+          .update(t)
+          .set({ planPaymentId, startedAt: now })
+          .where(and(eq(t.id, id), eq(t.status, "paid"), isNull(t.planPaymentId))),
+      );
+      return result.affectedRows === 1;
+    } catch (error) {
+      // The payment started another sale's plan already (agency_sales_payment_unique).
+      if (errorCode(error) === "ER_DUP_ENTRY") return false;
+      throw error;
+    }
+  }
+
+    async listSetupRequests(): Promise<SetupRequestRow[]> {
     const rows = await this.run((db) =>
       db
         .select({ client: schema.clients, user: schema.users, app: schema.apps })

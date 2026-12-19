@@ -1282,6 +1282,13 @@
       "when": 1797705097130,
       "tag": "0199_agency_ledger",
       "breakpoints": true
+    },
+    {
+      "idx": 184,
+      "version": "5",
+      "when": 1797713476419,
+      "tag": "0200_agency_sales",
+      "breakpoints": true
     }
   ]
 }

@@ -1,5 +1,5 @@
 // 106 Studio Market
-import type { Agency, AgencyInput, AgencyLedgerEntry, AgencyPatch } from "./types";
+import type { Agency, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencySale } from "./types";
 import type {
   MarketRating,
   MarketRatingSummary,
@@ -484,6 +484,17 @@ export interface DataStore {
    * moment never take the balance below zero.
    */
   payFromAgencyBalance(entry: AgencyLedgerEntry, payment: PlanPayment): Promise<boolean>;
+  // 92.6 Clients' plans paid to their agency, at its price.
+  createAgencySale(sale: AgencySale): Promise<void>;
+  getAgencySale(id: string): Promise<AgencySale | null>;
+  /** A card payment's sale, by its link token's hash. */
+  getAgencySaleByToken(tokenHash: string): Promise<AgencySale | null>;
+  /** Newest first. */
+  listAgencySales(input: { agencyId?: string; clientId?: string; appId?: string; limit: number }): Promise<AgencySale[]>;
+  /** A pending sale turns paid, cancelled or failed once; false when it isn't pending any more. */
+  settleAgencySale(id: string, patch: { status: "paid" | "cancelled" | "failed"; paymentId?: string | null; confirmedBy?: string | null }, now: Date): Promise<boolean>;
+  /** A paid sale's plan started with the agency's part (`planPaymentId`), once; false when it isn't paid or started already. */
+  startAgencySale(id: string, planPaymentId: string, now: Date): Promise<boolean>;
   countClients(now: Date): Promise<Record<ClientFilter, number>>;
   /** Open WordPress set-up requests, oldest first. */
   listSetupRequests(): Promise<SetupRequestRow[]>;
