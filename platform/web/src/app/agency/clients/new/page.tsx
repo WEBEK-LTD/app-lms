@@ -12,11 +12,11 @@ export async function generateMetadata(): Promise<Metadata> {
 /** 92.3 Dashboard › Agency › Add a client. */
 export default async function AddAgencyClientPage() {
   const { mayAct } = await loadAgencyPage();
-  if (!mayAct) redirect("/dashboard/agency");
+  if (!mayAct) redirect("/agency");
   const { t } = await dashboardText();
   return (
     <KitPage>
-      <KitHeader title={t("agency.addTitle")} description={t("agency.addIntro")} back={{ href: "/dashboard/agency", label: t("agency.title") }} />
+      <KitHeader title={t("agency.addTitle")} description={t("agency.addIntro")} back={{ href: "/agency", label: t("agency.title") }} />
       <KitSection title={t("agency.addTitle")} titleId="agency-add">
         <AddAgencyClientForm />
       </KitSection>

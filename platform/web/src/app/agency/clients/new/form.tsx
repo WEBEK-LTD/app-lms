@@ -22,7 +22,7 @@ export function AddAgencyClientForm() {
       <Field label={t("agency.site")} name="siteUrl" type="url" dir="ltr" defaultValue={v("siteUrl")} hint={t("agency.siteHint")} error={state.errors?.siteUrl} />
       <div className="flex flex-wrap items-center gap-2">
         <SubmitButton>{t("agency.addButton")}</SubmitButton>
-        <Link href="/dashboard/agency" className={kit.ghost}>
+        <Link href="/agency" className={kit.ghost}>
           {t("agency.cancel")}
         </Link>
       </div>

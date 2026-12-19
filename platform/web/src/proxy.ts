@@ -90,7 +90,7 @@ export const config = {
   matcher: [
     {
       source:
-        "/((?:ar/|tr/)?(?:dashboard|studio|admin|sign-in|sign-up|reset-password|pending|start|team/join)(?:/.*)?|link-community|connect/yalla-(?:lms|exams)|contracts/sign/.*|site-editor-canvas)",
+        "/((?:ar/|tr/)?(?:dashboard|agency|studio|admin|sign-in|sign-up|reset-password|pending|start|team/join)(?:/.*)?|link-community|connect/yalla-(?:lms|exams)|contracts/sign/.*|site-editor-canvas)",
       missing: [
         { type: "header", key: "next-router-prefetch" },
         { type: "header", key: "purpose", value: "prefetch" },

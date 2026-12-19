@@ -93,9 +93,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
   // 134 A store's Payments: how its customers pay, and the owner's gateway.
   const storePayments = app?.appType === "store" && contextCan(context, "settings") ? [{ href: "/dashboard/payments", label: t("gateways.page"), icon: "payments" as const }] : [];
   const problems = app && contextCan(context, "settings") ? await appProblems(app) : [];
-  // 92.3 The agency's panel, for its owner and managers in the agency's own account (and our team working in it).
+  // 92.3 The way to the agency's own dashboard (apart from the editors), for its owner and managers in the agency's own account (and our team working in it).
   const ownAgency = !context.agency && context.access.role !== "staff" ? await (await getStore()).getAgencyByClient(client.id) : null;
-  const agencyNav = ownAgency && ownAgency.status !== "ended" ? [{ label: t("agency.nav"), items: [{ href: "/dashboard/agency", label: t("agency.title"), icon: "business_center" as const }] }] : [];
+  const agencyNav = ownAgency && ownAgency.status !== "ended" ? [{ label: t("agency.nav"), items: [{ href: "/agency", label: t("agency.frame"), icon: "business_center" as const }] }] : [];
   const groups: DashboardNavGroup[] = [
     {
       items: [

@@ -85,18 +85,22 @@ test("our team makes the account an agency", async () => {
 });
 
 test("the agency adds a client, opens its dashboard and goes back", async () => {
-  await own.goto("/dashboard/agency");
+  await own.goto("/agency");
   await expect(own.getByRole("main").getByRole("heading", { level: 1 })).toHaveText(studio.agency);
-  await expect(own.getByText("Gold tier")).toBeVisible();
-  await expect(own.getByText("30% off every plan")).toBeVisible();
+  await expect(own.getByRole("main").getByText("Gold tier")).toBeVisible();
+  await expect(own.getByRole("main").getByText("30% off every plan")).toBeVisible();
+  // The agency's own dashboard, apart from the app editors: no app setup and no switch to Studio.
+  await expect(own.locator("[data-agency-frame]")).toBeVisible();
+  await expect(own.getByRole("link", { name: "App setup" })).toHaveCount(0);
+  await expect(own.getByRole("link", { name: "Yallapp Studio" })).toHaveCount(0);
 
   await own.getByRole("link", { name: "Add a client" }).first().click();
-  await expect(own).toHaveURL(/\/dashboard\/agency\/clients\/new$/);
+  await expect(own).toHaveURL(/\/agency\/clients\/new$/);
   await own.getByLabel("Their name").fill(customer.name);
   await own.getByLabel("Email").fill(customer.email);
   await own.getByLabel("WhatsApp number").fill("+20 100 000 02 92");
   await own.getByRole("button", { name: "Add the client" }).click();
-  await expect(own).toHaveURL(/\/dashboard\/agency\/clients\?added=/);
+  await expect(own).toHaveURL(/\/agency\/clients\?added=/);
   await expect(own.getByText(`${customer.name} is added.`)).toBeVisible();
   // The client got the email to set their password.
   await expect.poll(async () => (await mailsTo(customer.email)).length).toBeGreaterThan(0);
@@ -106,8 +110,15 @@ test("the agency adds a client, opens its dashboard and goes back", async () => 
   const banner = own.locator("[data-working-as-agency]");
   await expect(banner).toContainText(`You're in ${customer.name}'s account for ${studio.agency}`);
   await banner.getByRole("button", { name: "Back to your agency" }).click();
-  await expect(own).toHaveURL(/\/dashboard\/agency$/);
+  await expect(own).toHaveURL(/\/agency$/);
   await expect(own.locator("[data-working-as-agency]")).toHaveCount(0);
+
+  // "Your own apps": the agency's own account in the regular dashboard.
+  await own.getByRole("link", { name: "Your own apps" }).click();
+  await expect(own).toHaveURL(/\/dashboard$/);
+  await expect(own.locator("[data-working-as-agency]")).toHaveCount(0);
+  await own.getByRole("link", { name: "Agency dashboard" }).click();
+  await expect(own).toHaveURL(/\/agency$/);
 });
 
 test("our team ends the agency: its client is Yallapp's own and told by email", async () => {
@@ -122,7 +133,7 @@ test("our team ends the agency: its client is Yallapp's own and told by email", 
   await expect(admin.getByRole("main").getByRole("status")).toContainText("The agency ended. Its client is Yallapp's own now");
   await expect.poll(async () => (await mailsTo(customer.email)).map((m) => m.subject)).toContain("Your apps are now with Yallapp directly");
 
-  // The agency's panel is gone.
-  await own.goto("/dashboard/agency");
-  await expect(own).toHaveURL(/\/dashboard$/);
+  // The agency's dashboard is gone: its account is a regular one (without apps yet, it starts at /start).
+  await own.goto("/agency");
+  await expect(own).toHaveURL(/\/(dashboard|start)$/);
 });

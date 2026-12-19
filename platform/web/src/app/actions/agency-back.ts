@@ -15,5 +15,5 @@ export async function backToAgencyAction(): Promise<void> {
   if (!user) redirect("/sign-in");
   const run = await agencyRunBy(await getStore(), user);
   if (run) await chooseBusiness(run.business.client.id);
-  redirect(run ? "/dashboard/agency" : "/dashboard");
+  redirect(run ? "/agency" : "/dashboard");
 }

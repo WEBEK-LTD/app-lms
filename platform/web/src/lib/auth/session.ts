@@ -11,7 +11,7 @@ import { adminRoleOf } from "../admin/team";
 import { ipFromHeaders } from "../http";
 import { appState, clientAccountState, type AccountState } from "../license/status";
 import { businessesOf, businessName } from "../team/service";
-import { agencyBusinessFor } from "../agencies/access";
+import { agencyBusinessFor, agencyRunBy } from "../agencies/access";
 import { OWNER_ACCESS, scopedApps, teamCan, type TeamAccess, type TeamPermission, type TeamRole } from "../team/permissions";
 import { randomToken, sha256Hex } from "../crypto/tokens";
 import { recordStaffAction } from "../admin/staff-trail";
@@ -397,6 +397,8 @@ export async function teamOutsideClientPath(): Promise<string> {
 export async function homeFor(user: User): Promise<string> {
   const store = await getStore();
   if (await adminRoleOf(store, user)) return "/admin";
+  // 92.3 Someone who runs an agency starts on the agency's own dashboard.
+  if (await agencyRunBy(store, user)) return "/agency";
   // 60 Their own client and the teams they joined: someone on several picks one first.
   const businesses = await businessesOf(store, user);
   if (businesses.length > 1) return "/dashboard/businesses";
