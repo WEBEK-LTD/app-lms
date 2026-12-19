@@ -22,7 +22,8 @@ import { dashboardMessages, knownEnglish } from "@/i18n/dashboard";
 import { appLabel, licensePageName, MAX_APPS_PER_CLIENT } from "@/lib/app/label";
 import { appTypeName, contentNavOf, kindOf, usersLabelOf } from "@/lib/app/kinds";
 import { chatSessionKind } from "@/lib/chat/access";
-import { contextCan, requireClient } from "@/lib/auth/session";
+import { contextCan, getClientContext, requireClient } from "@/lib/auth/session";
+import { clientBrand } from "@/lib/agencies/brand";
 import { needsYallappSignIn, storeBillingSource } from "@/lib/store-billing/access";
 import { pathPermission } from "@/lib/team/permissions";
 import type { DashKey } from "@/i18n/dashboard";
@@ -42,7 +43,10 @@ import { bellData, readerOf } from "@/lib/updates-view";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await dashboardText();
-  return { title: { default: t("nav.title"), template: "%s · Yallapp" }, robots: { index: false } };
+  // 92.8 A white-labelled agency's client: its agency's name on the tab.
+  const context = await getClientContext();
+  const brand = context ? await clientBrand(await getStore(), context.client) : null;
+  return { title: { default: t("nav.title"), template: `%s · ${brand?.name ?? "Yallapp"}` }, robots: { index: false } };
 }
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -56,6 +60,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
     const target = studioPathFor(path) ?? studioAccountPathFor(path);
     if (target) redirect(target);
   }
+  // 92.8 White label: the agency's logo or name, and its help, instead of Yallapp's.
+  const brand = await clientBrand(await getStore(), client);
   // 103R The regular apps only: Studio projects have their own home.
   const apps = context.apps.filter((a) => a.section !== "studio");
   // 60 The person signed in: a team member shows as themselves.
@@ -189,7 +195,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         { href: "/dashboard/phones", label: t("owner.nav"), icon: "smartphone" },
         // 66 Who is signed in, and deleting the Yallapp account.
         { href: "/dashboard/account", label: t("account.nav"), icon: "account_circle" },
-        { href: contact.whatsappUrl, label: t("nav.support"), icon: "support_agent", external: true },
+        { href: brand?.supportUrl ?? contact.whatsappUrl, label: t("nav.support"), icon: "support_agent", external: true },
       ],
     },
   ];
@@ -215,8 +221,17 @@ export default async function DashboardLayout({ children }: { children: React.Re
         </a>
         <DashboardSidebar
           logo={
-            <Link href="/dashboard" className="flex rounded-md">
-              <Logo height={28} adaptive alt={t("nav.logoAlt")} />
+            <Link href="/dashboard" className="flex rounded-md" data-brand={brand ? "agency" : "yallapp"}>
+              {brand?.logoUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element -- the agency's own picture, served by our assets route
+                <img src={brand.logoUrl} alt={brand.name} className="h-7 w-auto max-w-[160px] object-contain" />
+              ) : brand ? (
+                <span className="text-[19px] font-extrabold tracking-[-0.3px]" style={{ color: brand.colour }}>
+                  {brand.name}
+                </span>
+              ) : (
+                <Logo height={28} adaptive alt={t("nav.logoAlt")} />
+              )}
             </Link>
           }
           actions={<UpdatesBell initial={bell} />}

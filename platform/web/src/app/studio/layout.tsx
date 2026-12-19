@@ -4,6 +4,7 @@ import { DashboardI18n, DocumentLang } from "@/components/dashboard-i18n";
 import { dashboardMessages, knownEnglish } from "@/i18n/dashboard";
 import { WorkingInAccount } from "@/components/working-in-account";
 import { getClientContext } from "@/lib/auth/session";
+import { clientBrand } from "@/lib/agencies/brand";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { ShopSampleProvider } from "@/components/studio/shop-sample";
 import { getStore } from "@/lib/data";
@@ -33,7 +34,10 @@ const studioFont = `${cairoLatin.style.fontFamily}, ${cairoArabic.style.fontFami
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await dashboardText();
-  return { title: { default: t("studio.title"), template: "%s · Yallapp Studio" }, robots: { index: false } };
+  // 92.8 A white-labelled agency's client: its agency's name on the tab.
+  const context = await getClientContext();
+  const brand = context ? await clientBrand(await getStore(), context.client) : null;
+  return { title: { default: t("studio.title"), template: brand ? `%s · ${brand.name}` : "%s · Yallapp Studio" }, robots: { index: false } };
 }
 
 /**

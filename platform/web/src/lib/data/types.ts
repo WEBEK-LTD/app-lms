@@ -56,6 +56,8 @@ export const ASSET_KINDS = [
   "designer_id_document",
   // 106.14 A designer's photo on their public page (shown once the team approved it).
   "designer_photo",
+  // 92.8 An agency's logo, shown to its clients instead of Yallapp's.
+  "agency_logo",
 ] as const;
 export type AssetKind = (typeof ASSET_KINDS)[number];
 /** The kinds only their own pages open, never at the public asset address nor copied into a design: a driver's papers, a salary's receipt, 106.11 a designer's ID. */
@@ -8385,10 +8387,30 @@ export interface Agency {
   endedAt: Date | null;
   /** 92.6 How it sells to its clients: its prices and how they pay it; null: not set up (its clients ask it). */
   sales?: AgencySales | null;
+  /** 92.8 The brand its clients see instead of Yallapp's, once white label is on; null: not set. */
+  brand?: AgencyBrand | null;
+  /** 92.8 The team turned white label on for it (a tier where it's paid); a tier where it's included needs nothing. */
+  whiteLabelOn?: boolean;
 }
 
-export type AgencyInput = Omit<Agency, "id" | "createdAt" | "updatedAt" | "endedAt" | "sales">;
-export type AgencyPatch = Partial<Pick<Agency, "name" | "status" | "tier" | "discountBp" | "noContact" | "endedAt" | "sales">>;
+/**
+ * 92.8 White label: what the agency's clients see instead of Yallapp in
+ * their dashboard and the emails they get: its name, logo and colour, and
+ * where they ask for help.
+ */
+export interface AgencyBrand {
+  name: string;
+  /** A picture in the agency's own account (PNG or JPEG). */
+  logoAssetId: string | null;
+  /** "#RRGGBB". */
+  colour: string;
+  /** Digits with the country code ("201001234567"); null: none. */
+  supportWhatsapp: string | null;
+  supportEmail: string | null;
+}
+
+export type AgencyInput = Omit<Agency, "id" | "createdAt" | "updatedAt" | "endedAt" | "sales" | "brand" | "whiteLabelOn">;
+export type AgencyPatch = Partial<Pick<Agency, "name" | "status" | "tier" | "discountBp" | "noContact" | "endedAt" | "sales" | "brand" | "whiteLabelOn">>;
 
 /**
  * 92.6 What an agency charges its clients and how they pay it: its own

@@ -142,6 +142,12 @@ export default async function AgencyAdminPage({ params, searchParams }: PageProp
                 <input type="checkbox" name="noContact" defaultChecked={agency.noContact} />
                 Don&apos;t contact its clients: no offers or marketing emails from Yallapp to them
               </label>
+              <label className="flex items-center gap-2.5 text-sm sm:col-span-2">
+                <input type="checkbox" name="whiteLabelOn" defaultChecked={agency.whiteLabelOn === true} data-admin-white-label="" />
+                {tierOf(agency, tiers).whiteLabel === "included"
+                  ? "White label: included in its tier (its clients see its brand once it sets it)"
+                  : "White label is paid for: its clients see its name, logo and colour instead of Yallapp's"}
+              </label>
               <div className="sm:col-span-2">
                 <SubmitButton className="h-11">Save</SubmitButton>
               </div>

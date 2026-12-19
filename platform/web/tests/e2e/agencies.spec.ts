@@ -247,6 +247,40 @@ test("92.7 the agency builds a template in its own account, starts its client's 
   await expect(own.locator("[data-agency-templates] [data-agency-template]")).toHaveCount(2);
 });
 
+test("92.8 the agency sets its brand (white label is part of Gold), and its client's dashboard shows it", async () => {
+  await own.goto("/agency");
+  await own.getByRole("link", { name: "Your brand" }).click();
+  await expect(own).toHaveURL(/\/agency\/brand$/);
+  await expect(own.locator("[data-white-label]")).toHaveAttribute("data-white-label", "on");
+  await expect(own.getByRole("main").getByRole("status").first()).toContainText("White label is on. Save your brand");
+  const form = own.locator("[data-agency-brand-form]");
+  await form.getByLabel("Brand name").fill("Nile Apps");
+  await expect(own.locator("[data-agency-brand-preview]")).toContainText("Nile Apps");
+  // How the clients reach the agency: one way at least.
+  await form.getByLabel("Support WhatsApp").fill("");
+  await form.getByLabel("Support email").fill("");
+  await form.getByRole("button", { name: "Save the brand" }).click();
+  await expect(form).toContainText("Give your clients a WhatsApp number or an email to reach you.");
+  await form.getByLabel("Support WhatsApp").fill("+20 100 111 2222");
+  await form.getByRole("button", { name: "Save the brand" }).click();
+  await expect(form.getByRole("status")).toContainText("Your brand is saved.");
+
+  // The client's dashboard (as the client sees it): the agency's name and its help, not Yallapp's.
+  await own.goto("/agency/clients");
+  await own.getByRole("button", { name: `Open ${customer.name}'s dashboard` }).click();
+  await expect(own).toHaveURL(/\/dashboard$/);
+  const logo = own.locator('[data-brand="agency"]').first();
+  await expect(logo).toContainText("Nile Apps");
+  await expect(own.locator('a[href="https://wa.me/201001112222"]').first()).toBeAttached();
+  await expect(own).toHaveTitle("Overview · Nile Apps");
+  // A page under the dashboard: the layout's title.
+  await own.goto("/dashboard/setup");
+  await expect(own).toHaveURL(/\/dashboard\/setup/);
+  await expect(own).toHaveTitle(/· Nile Apps$/);
+  await own.locator("[data-working-as-agency]").getByRole("button", { name: "Back to your agency" }).click();
+  await expect(own).toHaveURL(/\/agency$/);
+});
+
 test("our team ends the agency: its client is Yallapp's own and told by email", async () => {
   await admin.goto(agencyUrl);
   await expect(admin.locator("[data-admin-agency-clients]")).toContainText(customer.email);

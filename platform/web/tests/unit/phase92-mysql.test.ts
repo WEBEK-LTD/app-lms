@@ -29,13 +29,17 @@ describe.skipIf(!url)("92 agencies on MySQL", () => {
   it("keeps one agency per account, its clients and its end", async () => {
     const { client: own } = await account("Studio");
     const agency = (await store.createAgency({ clientId: own.id, name: "Nile Studio", status: "active", tier: "tier_1", discountBp: null, noContact: false }, NOW))!;
-    expect(agency).toMatchObject({ clientId: own.id, status: "active", discountBp: null, noContact: false, endedAt: null });
+    expect(agency).toMatchObject({ clientId: own.id, status: "active", discountBp: null, noContact: false, endedAt: null, brand: null, whiteLabelOn: false });
     expect(await store.createAgency({ clientId: own.id, name: "Again", status: "active", tier: "tier_1", discountBp: null, noContact: false }, NOW)).toBeNull();
     expect(await store.getAgencyByClient(own.id)).toEqual(agency);
     expect((await store.listAgencies()).some((a) => a.id === agency.id)).toBe(true);
 
     await store.updateAgency(agency.id, { tier: "tier_3", discountBp: 2250, noContact: true }, NOW);
     expect(await store.getAgency(agency.id)).toMatchObject({ tier: "tier_3", discountBp: 2250, noContact: true });
+    // 92.8 The brand and white label.
+    const brand = { name: "Nile Apps", logoAssetId: null, colour: "#0A7C66", supportWhatsapp: "201001112222", supportEmail: "help@nile.test" };
+    await store.updateAgency(agency.id, { brand, whiteLabelOn: true }, NOW);
+    expect(await store.getAgency(agency.id)).toMatchObject({ brand, whiteLabelOn: true });
 
     const { client: a } = await addAgencyClient(store, agency, { name: "A", email: `a-${randomUUID()}@mysql.test`, whatsapp: "+201001234568", siteUrl: "" }, NOW);
     const { client: b } = await addAgencyClient(store, agency, { name: "B", email: `b-${randomUUID()}@mysql.test`, whatsapp: "+201001234569", siteUrl: "" }, NOW);

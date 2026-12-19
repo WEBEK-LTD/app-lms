@@ -65,6 +65,8 @@ export async function saveAgencyAction(formData: FormData): Promise<void> {
     discountBp: discount.discountBp,
     status,
     noContact: formData.get("noContact") === "on",
+    // 92.8 White label on a tier where it is paid for (included tiers have it anyway).
+    whiteLabelOn: formData.get("whiteLabelOn") === "on",
   };
   await store.updateAgency(agency.id, patch, now);
   await recordAudit(
@@ -74,7 +76,7 @@ export async function saveAgencyAction(formData: FormData): Promise<void> {
       target: { type: "agency", id: agency.id },
       clientId: agency.clientId,
       summary: `Changed the agency ${name}`,
-      before: { name: agency.name, tier: agency.tier, discountBp: agency.discountBp, status: agency.status, noContact: agency.noContact },
+      before: { name: agency.name, tier: agency.tier, discountBp: agency.discountBp, status: agency.status, noContact: agency.noContact, whiteLabelOn: agency.whiteLabelOn === true },
       after: patch,
     },
     { store, now },

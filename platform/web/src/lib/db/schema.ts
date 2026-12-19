@@ -1,5 +1,5 @@
 import type { DownloadPageSettings, LiabilityAcceptance, ProductDimensions, ProductMakeDays, StoreRequestAnswer, StoreRequestCustomer, StoreRequestStatus, ProductSpec, TradeInGrade, TradeInStatus, ProductTranslations } from "../data/types";
-import type { AgencySaleKind, AgencySaleMethod, AgencySaleStatus, AgencySales } from "../data/types";
+import type { AgencyBrand, AgencySaleKind, AgencySaleMethod, AgencySaleStatus, AgencySales } from "../data/types";
 import type { OrderMoney } from "../market/money";
 import type { SiteOrder, SiteOrderGroup } from "../data/site-order-types";
 import type {
@@ -347,6 +347,9 @@ export const agencies = mysqlTable(
     endedAt: time("ended_at"),
     // 92.6 Its prices for its clients and how they pay it (the gateway's keys encrypted).
     sales: jsonText<AgencySales>("sales"),
+    // 92.8 White label: its brand, and whether the team turned it on (a tier where it's paid).
+    brand: jsonText<AgencyBrand>("brand"),
+    whiteLabelOn: boolean("white_label_on").notNull().default(false),
   },
   (t) => [uniqueIndex("agencies_client_unique").on(t.clientId), index("agencies_status_idx").on(t.status)],
 );
