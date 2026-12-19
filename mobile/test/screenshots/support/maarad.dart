@@ -53,15 +53,18 @@ Object? _today(Object? json, String starts, String ends) {
 /// The marketplace's app in [language] ('en' or 'ar'), answering as the
 /// hosted API did.
 class MaaradApi extends FakeApi {
-  MaaradApi._(this.data) : super(config: data['config'] as Map<String, dynamic>);
+  MaaradApi._(this.data)
+    : super(config: data['config'] as Map<String, dynamic>);
 
   factory MaaradApi({String language = 'en'}) {
     final raw = _load(language);
     final flash = (raw['flash_sales'] as Map)['items'] as List;
     final sale = flash.first as Map<String, dynamic>;
-    final data =
-        _today(raw, sale['starts_at'] as String, sale['ends_at'] as String)
-            as Map<String, dynamic>;
+    final data = _today(
+      raw,
+      sale['starts_at'] as String,
+      sale['ends_at'] as String,
+    ) as Map<String, dynamic>;
     final api = MaaradApi._(data);
     api
       ..navigation = data['navigation'] as Map<String, dynamic>
@@ -92,9 +95,8 @@ class MaaradApi extends FakeApi {
       ((page as Map)['items'] as List).cast<Map<String, dynamic>>();
 
   @override
-  Future<List<ProductCategory>> listProductCategories() => super
-      .listProductCategories()
-      .then(
+  Future<List<ProductCategory>> listProductCategories() =>
+      super.listProductCategories().then(
         (_) => [
           for (final c in (data['categories'] as Map)['items'] as List)
             ProductCategory.fromJson(c as Map<String, dynamic>),
@@ -102,9 +104,8 @@ class MaaradApi extends FakeApi {
       );
 
   @override
-  Future<Paged<ProductSummary>> listProducts(ProductQuery query) => super
-      .listProducts(query)
-      .then((_) {
+  Future<Paged<ProductSummary>> listProducts(ProductQuery query) =>
+      super.listProducts(query).then((_) {
         final everything = _items(data['products']);
         final vendor = query.vendor;
         final List<Map<String, dynamic>> items;
@@ -155,8 +156,9 @@ final _images = <String, ui.Image>{};
 Future<void> prepareMaarad(WidgetTester tester) async {
   final files = [
     for (final dir in const ['clothes-photos', 'maarad'])
-      for (final f
-          in Directory('../platform/web/public/$dir').listSync().whereType<File>())
+      for (final f in Directory(
+        '../platform/web/public/$dir',
+      ).listSync().whereType<File>())
         if (f.path.endsWith('.jpg') || f.path.endsWith('.png'))
           '/$dir/${f.uri.pathSegments.last}',
   ];
