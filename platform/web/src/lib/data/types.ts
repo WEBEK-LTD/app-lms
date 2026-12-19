@@ -2816,10 +2816,17 @@ export interface PlanPayment {
   addon?: PaidAddon | null;
   /** 238 A Yalla LMS & theme payment (purpose "yalla"): the item, its list price and the plan discount. */
   yalla?: PaidYalla | null;
+  /**
+   * 92.5 The agency that paid it, at its own price: a client's plan the
+   * agency paid (by card, or "agency_balance" from its balance), or the
+   * agency's own balance top-up (purpose "topup", on the agency's account).
+   * The client never sees a payment its agency made. Null or missing: none.
+   */
+  agencyId?: string | null;
 }
 
 /** 95.2 "bank_transfer": the client paid into Yallapp's bank account and the team recorded it. */
-export type PlanPaymentMethod = "card" | "bank_transfer";
+export type PlanPaymentMethod = "card" | "bank_transfer" | "agency_balance";
 
 // Bookings managed in the dashboard (connector "bookings").
 
@@ -6151,7 +6158,7 @@ export type StoragePackPatch = Partial<Pick<StoragePack, "activeUntil" | "paymen
 
 /** 133 "addon": one of the app's add-ons (lib/addons). */
 /** 238 "yalla": Yalla LMS and/or the Yalla theme, bought for the account (no app, no plan). */
-export type PlanPaymentPurpose = "plan" | "storage" | "addon" | "yalla";
+export type PlanPaymentPurpose = "plan" | "storage" | "addon" | "yalla" | "topup";
 
 /** One storage pack a card payment pays for. */
 export interface PaidStoragePack {
@@ -8400,4 +8407,41 @@ export interface AgencyTiersSetting {
 
 export interface PlatformSettingValues {
   agencyTiers: AgencyTiersSetting;
+}
+
+/**
+ * 92.5 How agencies may pay for their clients' plans, as the team turned
+ * them on: each app by card, and from a balance they top up (by card, or by
+ * bank transfer the team records). Unset: neither.
+ */
+export interface AgencyBillingSetting {
+  perApp: boolean;
+  balance: boolean;
+}
+
+export interface PlatformSettingValues {
+  agencyBilling: AgencyBillingSetting;
+}
+
+/** 92.5 A line of an agency's balance: a top-up, a client's plan paid from it, money back, or the team's correction. */
+export type AgencyLedgerKind = "topup" | "charge" | "refund" | "adjust";
+
+/** 92.5 One line of an agency's balance, in one currency; the balance is their sum. */
+export interface AgencyLedgerEntry {
+  id: string;
+  agencyId: string;
+  kind: AgencyLedgerKind;
+  /** Signed: positive adds to the balance (a top-up, money back), negative takes from it (a plan paid). */
+  amountCents: number;
+  currency: CatalogCurrency;
+  /** The client and app a plan was paid for; null for a top-up or a correction. */
+  clientId: string | null;
+  appId: string | null;
+  /** The plan payment behind it (a card top-up, or the plan paid from the balance); one line per payment. */
+  planPaymentId: string | null;
+  /** What it is, as the agency reads it on its statement. */
+  note: string;
+  /** Who made it: the agency's person or our team's (an email); null for a card top-up confirmed by the gateway. */
+  createdBy: string | null;
+  createdAt: Date;
 }

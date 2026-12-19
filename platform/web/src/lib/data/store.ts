@@ -1,5 +1,5 @@
 // 106 Studio Market
-import type { Agency, AgencyInput, AgencyPatch } from "./types";
+import type { Agency, AgencyInput, AgencyLedgerEntry, AgencyPatch } from "./types";
 import type {
   MarketRating,
   MarketRatingSummary,
@@ -471,6 +471,19 @@ export interface DataStore {
   updateAgency(id: string, patch: AgencyPatch, now: Date): Promise<void>;
   /** The accounts under an agency, oldest first. */
   listAgencyClients(agencyId: string): Promise<Client[]>;
+  /** 92.5 An agency's balance, line by line, newest first. */
+  listAgencyLedger(agencyId: string, limit: number): Promise<AgencyLedgerEntry[]>;
+  /** 92.5 What an agency has, by currency (the sum of its lines). */
+  agencyBalances(agencyId: string): Promise<Record<string, number>>;
+  /** 92.5 Adds a line; false when its plan payment has one already (a card top-up confirmed twice counts once). */
+  addAgencyLedgerEntry(entry: AgencyLedgerEntry): Promise<boolean>;
+  /**
+   * 92.5 A client's plan paid from the agency's balance, at once: the paid
+   * payment and its line (negative), only while the balance in its currency
+   * covers it. False, and nothing saved, when it doesn't. Two at the same
+   * moment never take the balance below zero.
+   */
+  payFromAgencyBalance(entry: AgencyLedgerEntry, payment: PlanPayment): Promise<boolean>;
   countClients(now: Date): Promise<Record<ClientFilter, number>>;
   /** Open WordPress set-up requests, oldest first. */
   listSetupRequests(): Promise<SetupRequestRow[]>;
@@ -871,6 +884,8 @@ export interface DataStore {
     id?: string;
     /** 95.2 Only these: the invoices are the paid ones. */
     status?: PlanPaymentStatus;
+    /** 92.5 Only those this agency paid. */
+    agencyId?: string;
     limit: number;
   }): Promise<PlanPayment[]>;
   listPlatformSettings(): Promise<PlatformSetting[]>;

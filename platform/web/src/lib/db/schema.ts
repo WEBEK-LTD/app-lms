@@ -1089,14 +1089,42 @@ export const planPayments = mysqlTable(
     addon: jsonText<PaidAddon>("addon"),
     // 238 A Yalla LMS & theme payment: the item, its list price and the plan discount (null: anything else).
     yalla: jsonText<PaidYalla>("yalla"),
+    // 92.5 The agency that paid it (a client's plan, or its own top-up); null: none.
+    agencyId: id("agency_id").references((): AnyMySqlColumn => agencies.id, { onDelete: "set null" }),
   },
   (t) => [
     uniqueIndex("plan_payments_token_unique").on(t.tokenHash),
+    index("plan_payments_agency_idx").on(t.agencyId, t.createdAt),
     index("plan_payments_client_idx").on(t.clientId, t.createdAt),
     index("plan_payments_app_idx").on(t.appId, t.createdAt),
     // 80.3 Payments still pending, oldest first.
     index("plan_payments_pending_idx").on(t.status, t.createdAt),
   ],
+);
+
+/**
+ * 92.5 An agency's balance, line by line, in one currency each: top-ups,
+ * clients' plans paid from it, money back and the team's corrections. One
+ * line per plan payment, so a top-up confirmed twice is counted once.
+ */
+export const agencyLedger = mysqlTable(
+  "agency_ledger",
+  {
+    id: id("id").primaryKey(),
+    agencyId: id("agency_id")
+      .notNull()
+      .references(() => agencies.id, { onDelete: "cascade" }),
+    kind: varchar("kind", { length: 16 }).notNull().$type<"topup" | "charge" | "refund" | "adjust">(),
+    amountCents: bigint("amount_cents", { mode: "number" }).notNull(),
+    currency: varchar("currency", { length: 3 }).notNull().$type<CatalogCurrency>(),
+    clientId: id("client_id").references(() => clients.id, { onDelete: "set null" }),
+    appId: id("app_id").references(() => apps.id, { onDelete: "set null" }),
+    planPaymentId: id("plan_payment_id").references(() => planPayments.id, { onDelete: "set null" }),
+    note: varchar("note", { length: 300 }).notNull(),
+    createdBy: varchar("created_by", { length: 191 }),
+    createdAt: time("created_at").notNull(),
+  },
+  (t) => [index("agency_ledger_agency_idx").on(t.agencyId, t.createdAt), uniqueIndex("agency_ledger_payment_unique").on(t.planPaymentId)],
 );
 
 /** Appointments of apps whose bookings are managed in the dashboard. */

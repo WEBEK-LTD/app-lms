@@ -3121,13 +3121,14 @@ export class MysqlStore implements DataStore {
     );
   }
 
-  async listPlanPayments(input: { clientId?: string; appId?: string; id?: string; status?: PlanPaymentStatus; limit: number }): Promise<PlanPayment[]> {
+  async listPlanPayments(input: { clientId?: string; appId?: string; id?: string; status?: PlanPaymentStatus; agencyId?: string; limit: number }): Promise<PlanPayment[]> {
     return (await this.run((db) =>
       db
         .select()
         .from(schema.planPayments)
         .where(
           and(
+            input.agencyId ? eq(schema.planPayments.agencyId, input.agencyId) : undefined,
             input.clientId ? eq(schema.planPayments.clientId, input.clientId) : undefined,
             input.appId ? eq(schema.planPayments.appId, input.appId) : undefined,
             input.id ? eq(schema.planPayments.id, input.id) : undefined,

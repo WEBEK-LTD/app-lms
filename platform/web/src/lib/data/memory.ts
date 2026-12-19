@@ -2387,10 +2387,11 @@ export class MemoryStore implements DataStore {
     if (payment?.status === "pending") this.planPayments.set(id, { ...payment, status: "failed" });
   }
 
-  async listPlanPayments(input: { clientId?: string; appId?: string; id?: string; status?: PlanPaymentStatus; limit: number }): Promise<PlanPayment[]> {
+  async listPlanPayments(input: { clientId?: string; appId?: string; id?: string; status?: PlanPaymentStatus; agencyId?: string; limit: number }): Promise<PlanPayment[]> {
     return [...this.planPayments.values()]
       .filter(
         (p) =>
+          (!input.agencyId || p.agencyId === input.agencyId) &&
           (!input.clientId || p.clientId === input.clientId) &&
           (!input.appId || p.appId === input.appId) &&
           (!input.id || p.id === input.id) &&
