@@ -842,7 +842,7 @@ const SOLUTION_COPY: SolutionCopy[] = [
       "Customers pay straight into your own payment account",
     ],
     docs: [
-      { href: "/docs/restaurants", label: "Restaurants and cafés: menu, pickup, delivery and the kitchen" },
+      { href: "/docs/restaurants", label: "Restaurants and cafés: menu, delivery, kitchen" },
       { href: "/docs/card-payments", label: "Card payments with iyzico, Kashier, Fawaterk, Stripe or PayPal" },
     ],
   },
