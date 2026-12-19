@@ -10,7 +10,7 @@ const PAGES: { path: string; heading: RegExp; footer: boolean }[] = [
   { path: "/solutions/clinic", heading: /Your clinic, booked from your patients. phones/, footer: true },
   { path: "/docs/clinics", heading: /Clinics: doctors, visits and the intake form/, footer: true },
   { path: "/solutions/restaurant", heading: /Your menu, ordered from your customers. phones/, footer: true },
-  { path: "/docs/restaurants", heading: /Restaurants and cafés: menu, pickup, delivery and the kitchen/, footer: true },
+  { path: "/docs/restaurants", heading: /Restaurants and cafés: menu, delivery, kitchen/, footer: true },
   { path: "/solutions/fitness", heading: /Your classes, booked from your members. phones/, footer: true },
   { path: "/docs/fitness", heading: /Gyms and studios: timetable, classes and memberships/, footer: true },
   { path: "/solutions/real-estate", heading: /Your listings, with search, favorites and messages/, footer: true },
