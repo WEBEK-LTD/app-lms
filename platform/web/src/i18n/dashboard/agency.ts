@@ -6,6 +6,10 @@ import type { Strings } from "../types";
  * account they opened from it.
  */
 export const en = {
+  frame: "Agency dashboard",
+  navOverview: "Overview",
+  navAccount: "Your account",
+  ownApps: "Your own apps",
   nav: "Agency",
   title: "Your agency",
   intro: "Your clients and their apps in one place: what needs you, what renews soon, and each client's dashboard one click away.",
@@ -64,6 +68,10 @@ export const en = {
 type Messages = Strings<typeof en>;
 
 export const ar: Messages = {
+  frame: "لوحة الوكالة",
+  navOverview: "نظرة عامة",
+  navAccount: "حسابك",
+  ownApps: "تطبيقاتك أنت",
   nav: "الوكالة",
   title: "وكالتك",
   intro: "عملاؤك وتطبيقاتهم في مكان واحد: ما يحتاجك، وما يتجدد قريبًا، ولوحة كل عميل على بُعد نقرة.",
@@ -120,6 +128,10 @@ export const ar: Messages = {
 };
 
 export const tr: Messages = {
+  frame: "Ajans paneli",
+  navOverview: "Genel bakış",
+  navAccount: "Hesabınız",
+  ownApps: "Kendi uygulamalarınız",
   nav: "Ajans",
   title: "Ajansınız",
   intro: "Müşterileriniz ve uygulamaları tek yerde: sizi bekleyenler, yakında yenilenecekler ve her müşterinin paneli bir tık uzakta.",

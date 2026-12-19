@@ -22,7 +22,7 @@ const TONES = { active: "success", pending: "warn", expired: "danger", suspended
  * plan), the renewals of the next 60 days, and each client's dashboard
  * opened as the agency.
  */
-export default async function AgencyPage({ searchParams }: PageProps<"/dashboard/agency">) {
+export default async function AgencyPage({ searchParams }: PageProps<"/agency">) {
   const { agency, tierName, discount, mayAct } = await loadAgencyPage();
   const { t, k, date } = await dashboardText();
   const now = new Date();
@@ -52,7 +52,7 @@ export default async function AgencyPage({ searchParams }: PageProps<"/dashboard
         description={t("agency.intro")}
         actions={
           mayAct ? (
-            <Link href="/dashboard/agency/clients/new" className={kit.main}>
+            <Link href="/agency/clients/new" className={kit.main}>
               <Icon name="person_add" size={19} />
               {t("agency.add")}
             </Link>
@@ -81,7 +81,7 @@ export default async function AgencyPage({ searchParams }: PageProps<"/dashboard
         label={t("agency.title")}
         stats={
           <>
-            <KitStat label={t("agency.statClients")} value={overview.counts.clients} icon="groups" tone="accent" href="/dashboard/agency/clients" />
+            <KitStat label={t("agency.statClients")} value={overview.counts.clients} icon="groups" tone="accent" href="/agency/clients" />
             <KitStat label={t("agency.statApps")} value={overview.counts.apps} icon="apps" />
             <KitStat label={t("agency.statActive")} value={overview.counts.active} icon="check_circle" tone="success" />
             <KitStat label={t("agency.statAttention")} value={attention} icon="warning" tone={attention ? "warn" : "neutral"} hint={t("agency.statAttentionHint")} />
@@ -136,7 +136,7 @@ export default async function AgencyPage({ searchParams }: PageProps<"/dashboard
         description={t("agency.clientsHint")}
         flush
         actions={
-          <Link href="/dashboard/agency/clients" className={kit.quiet}>
+          <Link href="/agency/clients" className={kit.quiet}>
             {t("agency.allClients")}
             <Icon name="arrow_forward" size={17} className="rtl:-scale-x-100" />
           </Link>
@@ -150,7 +150,7 @@ export default async function AgencyPage({ searchParams }: PageProps<"/dashboard
                 data-agency-client={row.client.id}
                 media={<KitThumb src={row.apps[0] ? appIcon(row.apps[0]) : null} icon="storefront" size={40} />}
                 title={row.owner.name}
-                meta={`${row.apps.map(appName).join(", ") || t("agency.appsCount", { count: 0 })}`}
+                meta={row.owner.email}
                 aside={<span className="text-[13px] text-(--sp-muted)">{t("agency.appsCount", { count: row.apps.length })}</span>}
                 actions={openButton(row.client.id, row.owner.name)}
               />
@@ -162,7 +162,7 @@ export default async function AgencyPage({ searchParams }: PageProps<"/dashboard
             title={t("agency.clientsNone")}
             action={
               mayAct ? (
-                <Link href="/dashboard/agency/clients/new" className={kit.main}>
+                <Link href="/agency/clients/new" className={kit.main}>
                   <Icon name="person_add" size={19} />
                   {t("agency.add")}
                 </Link>

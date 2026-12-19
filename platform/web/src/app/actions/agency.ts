@@ -28,7 +28,7 @@ export async function openAgencyClientAction(formData: FormData): Promise<void> 
   const store = await getStore();
   const clientId = String(formData.get("clientId") ?? "");
   const business = await agencyBusinessFor(store, user, clientId);
-  if (!business) redirect("/dashboard/agency?error=not-yours");
+  if (!business) redirect("/agency?error=not-yours");
   await chooseBusiness(business.client.id);
   await recordTeamActivity(store, { clientId: business.client.id, appId: null, actor: user, action: "agency.open", target: { type: "agency", id: business.agency.id }, summary: `Opened as ${business.agency.name}` }, new Date());
   redirect("/dashboard");
@@ -64,6 +64,6 @@ export async function addAgencyClientAction(_: FormState, formData: FormData): P
     const link = `${appUrl()}${localePath(lang, `/reset-password?token=${encodeURIComponent(reset.token)}`)}`;
     await sendTemplate("password_set", reset.user.email, { name: reset.user.name, link }, { lang }).catch((error: unknown) => console.error("[mail] set-password email failed", error));
   }
-  revalidatePath("/dashboard/agency", "layout");
-  redirect(`/dashboard/agency/clients?${new URLSearchParams({ added: parsed.data.name }).toString()}`);
+  revalidatePath("/agency", "layout");
+  redirect(`/agency/clients?${new URLSearchParams({ added: parsed.data.name }).toString()}`);
 }

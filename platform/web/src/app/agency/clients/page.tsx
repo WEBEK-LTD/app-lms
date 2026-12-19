@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const TONES = { active: "success", pending: "warn", expired: "danger", suspended: "neutral" } as const;
 
 /** 92.3 Dashboard › Agency › Clients: every account under the agency, searched by name, email, WhatsApp or app, each one opened as the agency. */
-export default async function AgencyClientsPage({ searchParams }: PageProps<"/dashboard/agency/clients">) {
+export default async function AgencyClientsPage({ searchParams }: PageProps<"/agency/clients">) {
   const { agency, mayAct } = await loadAgencyPage();
   const { t, k, date } = await dashboardText();
   const params = await searchParams;
@@ -34,10 +34,10 @@ export default async function AgencyClientsPage({ searchParams }: PageProps<"/da
       <KitHeader
         title={t("agency.clients")}
         description={t("agency.clientsHint")}
-        back={{ href: "/dashboard/agency", label: agency.name }}
+        back={{ href: "/agency", label: agency.name }}
         actions={
           mayAct ? (
-            <Link href="/dashboard/agency/clients/new" className={kit.main}>
+            <Link href="/agency/clients/new" className={kit.main}>
               <Icon name="person_add" size={19} />
               {t("agency.add")}
             </Link>
@@ -49,7 +49,7 @@ export default async function AgencyClientsPage({ searchParams }: PageProps<"/da
           {t("agency.added", { name: added })}
         </KitCallout>
       ) : null}
-      <form role="search" action="/dashboard/agency/clients" className="flex flex-wrap items-center gap-2">
+      <form role="search" action="/agency/clients" className="flex flex-wrap items-center gap-2">
         <label htmlFor="agency-q" className="sr-only">
           {t("agency.search")}
         </label>
