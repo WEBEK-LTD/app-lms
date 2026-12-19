@@ -217,16 +217,4 @@ export function readAdjustment(text: string): number | null {
   return cents !== 0 && Math.abs(cents) <= MAX_TOPUP_CENTS ? cents : null;
 }
 
-/** A CSV field: quoted, and a text that a spreadsheet would read as a formula starts with an apostrophe. */
-function csvField(value: string): string {
-  const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
-  return `"${safe.replace(/"/g, '""')}"`;
-}
-
-/** The agency's statement as a CSV file: date, kind, what it is, amount, currency, oldest first. */
-export function ledgerCsv(lines: readonly AgencyLedgerEntry[]): string {
-  const rows = [...lines].sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
-  const head = ["Date", "Kind", "Description", "Amount", "Currency"].join(",");
-  const body = rows.map((l) => [l.createdAt.toISOString().slice(0, 10), l.kind, csvField(l.note), (l.amountCents / 100).toFixed(2), l.currency].join(","));
-  return [head, ...body].join("\r\n") + "\r\n";
-}
+export { ledgerCsv } from "./statement";
