@@ -2734,7 +2734,7 @@ In English, Arabic and Turkish, light and dark, right to left in Arabic. An app 
   doc({
     slug: "restaurants",
     section: "Selling and bookings",
-    title: "Restaurants and cafés: menu, pickup, delivery and the kitchen",
+    title: "Restaurants and cafés: menu, delivery, kitchen",
     description: "Run a Restaurant & café app without a website: dishes with options, opening hours, pickup and delivery, and the Kitchen page.",
     steps: false,
     body: `A Restaurant & café app is a store for food, in the words your customers expect: your dashboard shows **Menu** and **Kitchen**, and the app shows your **Menu**. Choose **Restaurant & café** on the first page of **App setup**, then **I don't have a website** on the Website step.
