@@ -102,6 +102,11 @@ export async function movePart(store: DataStore, appId: string, orderId: number,
   if (!order || !part) return { ok: false, error: "not_found" };
   if (order.status !== "processing" && order.status !== "completed") return { ok: false, error: "not_allowed" };
   if (!PART_STATUSES.includes(to) || !canMovePart(part.status, to)) return { ok: false, error: "not_allowed" };
+  // 289.6 Cancelling puts its lines back in stock, once; the money stays with the owner to refund by hand from the order.
+  if (to === "cancelled") {
+    const cancelled = await store.cancelCatalogVendorPart(appId, order.id, vendorId, now);
+    return cancelled ? { ok: true, order: cancelled } : { ok: false, error: "not_allowed" };
+  }
   const vendorParts = order.vendorParts!.map((p) => (p.vendorId === vendorId ? { ...p, status: to, updatedAt: now } : p));
   await store.updateCatalogOrder(appId, order.id, { vendorParts, updatedAt: now });
   return { ok: true, order: { ...order, vendorParts, updatedAt: now } };

@@ -25,6 +25,8 @@ import type {
   PayoutDetailsStatus,
 } from "./types";
 // 106.12 Studio Market discounts
+import type { CatalogOrderLine } from "./types";
+import { cancelledVendors } from "./vendor-parts";
 import type { ProductReview, ProductReviewInput, ProductReviewPatch, ShopWishlistItem, StockAlert } from "./types";
 import type { MarketDiscount, MarketDiscountKind } from "./types";
 import type { YallaCode, YallaCodePatch, YallaCodeSite, YallaDownload, YallaEntitlement, YallaGrant, YallaProduct, YallaSiteBind } from "../yalla/types";
@@ -1567,15 +1569,33 @@ export class MemoryStore implements DataStore {
     const order = this.catalogOrders.get(id);
     if (!order || order.appId !== appId || order.status !== "processing") return false;
     Object.assign(order, { status: "cancelled", updatedAt: now });
+    const gone = cancelledVendors(order);
     for (const line of order.lines) {
-      const product = this.catalogProducts.get(line.productId);
-      if (!product || product.appId !== appId) continue;
-      product.salesCount = Math.max(0, product.salesCount - line.quantity);
-      if (product.stock !== null) product.stock += line.quantity;
-      const variant = line.variantId !== undefined ? product.variants?.items.find((v) => v.id === line.variantId) : undefined;
-      if (variant && variant.stock !== null) variant.stock += line.quantity;
+      if (line.vendorId != null && gone.has(line.vendorId)) continue;
+      this.restockLine(appId, line);
     }
     return true;
+  }
+
+  async cancelCatalogVendorPart(appId: string, orderId: number, vendorId: number, now: Date): Promise<CatalogOrder | null> {
+    const order = this.catalogOrders.get(orderId);
+    if (!order || order.appId !== appId || !order.paidAt || (order.status !== "processing" && order.status !== "completed")) return null;
+    const part = order.vendorParts?.find((p) => p.vendorId === vendorId);
+    if (!part || (part.status !== "new" && part.status !== "preparing")) return null;
+    order.vendorParts = order.vendorParts!.map((p) => (p.vendorId === vendorId ? { ...p, status: "cancelled" as const, updatedAt: now } : p));
+    order.updatedAt = now;
+    for (const line of order.lines) if (line.vendorId === vendorId) this.restockLine(appId, line);
+    return clone(order);
+  }
+
+  /** A cancelled line's quantity back in stock (the product's and its variation's), and off its sales. */
+  private restockLine(appId: string, line: CatalogOrderLine): void {
+    const product = this.catalogProducts.get(line.productId);
+    if (!product || product.appId !== appId) return;
+    product.salesCount = Math.max(0, product.salesCount - line.quantity);
+    if (product.stock !== null) product.stock += line.quantity;
+    const variant = line.variantId !== undefined ? product.variants?.items.find((v) => v.id === line.variantId) : undefined;
+    if (variant && variant.stock !== null) variant.stock += line.quantity;
   }
 
   async listCatalogOrders(input: {

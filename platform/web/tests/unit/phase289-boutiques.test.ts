@@ -340,6 +340,24 @@ describe("289 boutiques in a store", () => {
       expect(await moveBoutiquePart(ctx, order.id, "nonsense", NOW)).toEqual({ ok: false, error: "not_allowed" });
     });
 
+    it("289.6 puts a cancelled part's lines back in stock once, and the whole order's cancel leaves them out", async () => {
+      await store.updateCatalogProduct(app.id, ids.dress, { stock: 5 }, NOW);
+      await store.updateCatalogProduct(app.id, ids.jeans, { stock: 5 }, NOW);
+      const stockOf = async (id: number) => (await store.getCatalogProduct(app.id, id))!.stock;
+      expect(await moveBoutiquePart(ctx, order.id, "cancelled", NOW)).toMatchObject({ ok: true, order: { vendorParts: expect.arrayContaining([expect.objectContaining({ vendorId: lina.id, status: "cancelled" })]) } });
+      expect(await stockOf(ids.dress)).toBe(6);
+      expect(await stockOf(ids.jeans)).toBe(5);
+      // Once: cancelled can't be cancelled again.
+      expect(await moveBoutiquePart(ctx, order.id, "cancelled", NOW)).toEqual({ ok: false, error: "not_allowed" });
+      expect(await stockOf(ids.dress)).toBe(6);
+      // The owner cancels the whole order: only the other boutique's line goes back now.
+      expect(await store.cancelCatalogOrder(app.id, order.id, NOW)).toBe(true);
+      expect(await stockOf(ids.dress)).toBe(6);
+      expect(await stockOf(ids.jeans)).toBe(6);
+      // The money isn't touched: refunds stay with the owner, by hand.
+      expect(await store.getCatalogOrder(app.id, order.id)).toMatchObject({ status: "cancelled", totalCents: order.totalCents });
+    });
+
     it("shows the owner's statement numbers", async () => {
       const from = new Date(Date.UTC(NOW.getUTCFullYear(), NOW.getUTCMonth(), 1));
       const to = new Date(Date.UTC(NOW.getUTCFullYear(), NOW.getUTCMonth() + 1, 1));
