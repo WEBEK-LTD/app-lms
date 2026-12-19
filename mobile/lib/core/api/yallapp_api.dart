@@ -839,7 +839,11 @@ abstract class YallappApi {
   Future<void> completeReviewUpload(String uploadId);
   Future<void> waitForStock(int productId, {int? variationId});
   Future<void> stopWaitingForStock(int productId, {int? variationId});
-  Future<ShopFilters> getShopFilters({int? category, String? search});
+  Future<ShopFilters> getShopFilters({
+    int? category,
+    String? search,
+    int? vendor,
+  });
 
   /// Prices the app's cart as the shop sees it now, with the coupon the
   /// customer typed (91.1).
@@ -2869,12 +2873,18 @@ class HttpYallappApi implements YallappApi {
   );
 
   @override
-  Future<ShopFilters> getShopFilters({int? category, String? search}) => _get(
+  Future<ShopFilters> getShopFilters({
+    int? category,
+    String? search,
+    int? vendor,
+  }) => _get(
     '/store/filters',
     _public,
     ShopFilters.fromJson,
     query: {
       'category': ?category,
+      // 289 One boutique's choices only.
+      'vendor': ?vendor,
       if (search != null && search.trim().isNotEmpty) 'search': search.trim(),
     },
   );

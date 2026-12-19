@@ -1295,18 +1295,21 @@ class FakeApi implements YallappApi {
   Map<String, dynamic>? shopFilters;
 
   @override
-  Future<ShopFilters> getShopFilters({int? category, String? search}) =>
-      _answer('getShopFilters', () {
-        final json = shopFilters;
-        if (json == null) {
-          throw const ApiException(
-            code: 'not_found',
-            message: 'Not found.',
-            statusCode: 404,
-          );
-        }
-        return ShopFilters.fromJson(json);
-      });
+  Future<ShopFilters> getShopFilters({
+    int? category,
+    String? search,
+    int? vendor,
+  }) => _answer('getShopFilters', () {
+    final json = shopFilters;
+    if (json == null) {
+      throw const ApiException(
+        code: 'not_found',
+        message: 'Not found.',
+        statusCode: 404,
+      );
+    }
+    return ShopFilters.fromJson(json);
+  });
 
   Map<String, dynamic> cartQuote = cartQuoteJson();
   List<CartLineInput>? lastCartLines;

@@ -161,9 +161,9 @@ class _BoutiqueScreenState extends ConsumerState<BoutiqueScreen> {
     final l10n = context.l10n;
     final state = ref.watch(productsProvider(_query));
     final controller = ref.read(productsProvider(_query).notifier);
-    // The shop's listing filters (none on an older server).
+    // 289 The boutique's own listing filters (none on an older server).
     final listing =
-        ref.watch(shopFiltersProvider((category: null, search: null))).value ??
+        ref.watch(boutiqueFiltersProvider(widget.vendorId)).value ??
         ShopFilters.none;
     const logo = 76.0;
     final cover = vendor.coverUrl != null ? 200.0 : 120.0;
