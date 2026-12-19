@@ -73,7 +73,8 @@ export async function settlePlanRecord(store: DataStore, payment: PlanPayment, t
   const client = await store.getClientById(payment.clientId);
   // 51 Storage packs come back to the Media page; 133 add-ons to the Add-ons page.
   // 238 Yalla LMS & theme back to their page, also for an account without a plan.
-  const page = payment.purpose === "yalla" ? YALLA_PAGE : client?.status !== "active" ? "/pending" : payment.purpose === "storage" ? "/dashboard/media" : payment.purpose === "addon" ? "/dashboard/addons" : "/dashboard/license";
+  // 92.5 An agency's payments come back to its own dashboard: a top-up to its balance, a client's plan to its clients.
+  const page = payment.agencyId ? (payment.purpose === "topup" ? "/agency/billing" : "/agency/clients") : payment.purpose === "yalla" ? YALLA_PAGE : client?.status !== "active" ? "/pending" : payment.purpose === "storage" ? "/dashboard/media" : payment.purpose === "addon" ? "/dashboard/addons" : "/dashboard/license";
   const failed: Settled = { status: "failed", path: `${page}?payment=failed` };
   if ((payment.paymentProvider ?? "iyzico") !== trigger.provider) return failed;
   const account = await yallappAccountFor(store, trigger.provider, encryptionKey());
@@ -91,6 +92,11 @@ export async function settlePlanRecord(store: DataStore, payment: PlanPayment, t
   });
   if (outcome.kind === "failed") return failed;
   if (outcome.kind === "pending") return { status: "pending", path: `${page}?payment=pending` };
+  // 92.5 What an agency paid reaches neither the client's email nor their phone: the agency bills them itself.
+  if (payment.agencyId) {
+    if (outcome.kind === "paid") refreshSitesSoon([outcome.activation.app?.id ?? payment.appId]);
+    return { status: outcome.kind === "already_paid" ? "already_paid" : "paid", path: `${page}?payment=paid`, paidApp: null };
+  }
   // 58 Yallapp Business: the payment's receipt reaches the owner's phone too.
   if (outcome.kind === "paid" || outcome.kind === "storage_paid") {
     const app = payment.appId ? await store.getAppById(payment.appId) : null;
@@ -120,7 +126,7 @@ export async function settlePlanRecord(store: DataStore, payment: PlanPayment, t
   // 31 A new plan's features reach the app's WordPress site at once.
   if (outcome.kind === "paid") refreshSitesSoon([paidApp]);
   // 51 A storage payment confirmed before (Kashier's and Fawaterk's webhook usually arrives first) also comes back to Media; 133 an add-on to Add-ons.
-  return { status: outcome.kind, path: payment.purpose === "storage" ? "/dashboard/media?payment=paid" : payment.purpose === "addon" ? "/dashboard/addons?payment=paid" : "/dashboard/license?payment=paid", paidApp };
+  return { status: outcome.kind === "already_paid" ? "already_paid" : "paid", path: payment.purpose === "storage" ? "/dashboard/media?payment=paid" : payment.purpose === "addon" ? "/dashboard/addons?payment=paid" : "/dashboard/license?payment=paid", paidApp };
 }
 
 /**

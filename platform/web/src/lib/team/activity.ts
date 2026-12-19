@@ -67,6 +67,8 @@ export const TEAM_ACTIONS = [
   // 92 An agency's person opened the client's account, or added a client from the agency's panel.
   "agency.open",
   "agency.client_add",
+  // 92.5 A client's plan paid from the agency's balance (on the agency's own account: the client never sees the amount).
+  "agency.plan_paid",
 ] as const;
 export type TeamAction = (typeof TEAM_ACTIONS)[number];
 

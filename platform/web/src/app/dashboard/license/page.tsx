@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { clientSeesPayment } from "@/lib/agencies/seen";
 import Link from "next/link";
 import { cancelScheduledPlanAction, scheduleDowngradeAction } from "@/app/actions/billing";
 import { releaseSiteAction } from "@/app/actions/dashboard";
@@ -137,7 +138,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   const extras = (await platformSetting(store, "planExtras"))?.value ?? null;
   const limitDefs = cleanLimitDefs(extras);
   // 52 This app's card payments, with their receipts (before the first app exists, the account's).
-  const paid = (await store.listPlanPayments({ clientId: client.id, limit: 50 })).filter((p) => p.status === "paid" && p.appId === (app?.id ?? null)).slice(0, 20);
+  const paid = (await store.listPlanPayments({ clientId: client.id, limit: 50 })).filter((p) => p.status === "paid" && clientSeesPayment(p) && p.appId === (app?.id ?? null)).slice(0, 20);
   // 13.3 What paying for each plan does: an upgrade starts today with the old days credited, a downgrade waits for the end of the period.
   // 133 For each period the plan offers (a lifetime one is "for life").
   const noteFor = (info: PlanInfo, months: number) => {

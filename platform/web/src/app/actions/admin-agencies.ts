@@ -3,7 +3,9 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { recordAudit } from "@/lib/admin/audit";
+import { agencyBalance, agencyBilling, BALANCE_CURRENCY, ledgerEntry, readAdjustment, readTopUp } from "@/lib/agencies/billing";
 import { endAgency, setClientAgency } from "@/lib/agencies/service";
+import { formatAmount } from "@/lib/billing/prices";
 import { loadAgencyTiers, parseOwnDiscount, parseTiersForm } from "@/lib/agencies/tiers";
 import { requireAdmin } from "@/lib/auth/session";
 import { clearPlatformSettingsCache } from "@/lib/settings/platform";
@@ -155,4 +157,58 @@ export async function saveAgencyTiersAction(formData: FormData): Promise<void> {
   await recordAudit({ actor: admin, action: "agency.tiers", target: { type: "setting", id: "agencyTiers" }, summary: `Agency tiers: ${parsed.tiers.map((t) => `${t.name} ${t.discountBp / 100}%`).join(", ")}`, before, after: parsed.tiers }, { store, now });
   revalidatePath("/admin/agencies", "layout");
   redirect("/admin/agencies/tiers?done=saved");
+}
+
+/**
+ * 92.5 How agencies may pay for their clients' plans: each app by card,
+ * and from a balance (the owner's decision: both built, the team chooses).
+ */
+export async function saveAgencyBillingAction(formData: FormData): Promise<void> {
+  const admin = await requireAdmin("agencies.manage");
+  const store = await getStore();
+  const now = new Date();
+  const before = await agencyBilling(store);
+  const after = { perApp: formData.get("perApp") === "on", balance: formData.get("balance") === "on" };
+  await store.setPlatformSetting("agencyBilling", after, admin.email, now);
+  clearPlatformSettingsCache();
+  await recordAudit({ actor: admin, action: "agency.billing", target: { type: "setting", id: "agencyBilling" }, summary: `Agencies pay: ${after.perApp ? "each app by card" : "not by card"}, ${after.balance ? "from a balance" : "no balance"}`, before, after }, { store, now });
+  revalidatePath("/admin/agencies", "layout");
+  redirect("/admin/agencies/tiers?done=billing");
+}
+
+/** 92.5 A bank transfer the agency made into Yallapp's account: its balance goes up. */
+export async function recordAgencyTopUpAction(formData: FormData): Promise<void> {
+  const admin = await requireAdmin("agencies.manage");
+  const store = await getStore();
+  const now = new Date();
+  const agency = await store.getAgency(text(formData, "id", 36));
+  if (!agency || agency.status === "ended") redirect("/admin/agencies");
+  const amount = readTopUp(text(formData, "amount", 20));
+  const reference = text(formData, "reference", 120);
+  if (amount === null) redirect(back(agency.id, { error: "topup" }));
+  if (!reference) redirect(back(agency.id, { error: "reference" }));
+  const entry = ledgerEntry({ agencyId: agency.id, kind: "topup", amountCents: amount, note: `Bank transfer ${reference}`, createdBy: admin.email, createdAt: now });
+  await store.addAgencyLedgerEntry(entry);
+  await recordAudit({ actor: admin, action: "agency.topup", target: { type: "agency", id: agency.id }, clientId: agency.clientId, summary: `Recorded a bank top-up of ${formatAmount(amount, BALANCE_CURRENCY)} for ${agency.name} (${reference})`, after: { amountCents: amount, reference } }, { store, now });
+  revalidatePath(`/admin/agencies/${agency.id}`);
+  redirect(back(agency.id, { done: "topup" }));
+}
+
+/** 92.5 The team corrects an agency's balance (up or down), with the reason the agency reads. Never below zero. */
+export async function adjustAgencyBalanceAction(formData: FormData): Promise<void> {
+  const admin = await requireAdmin("agencies.manage");
+  const store = await getStore();
+  const now = new Date();
+  const agency = await store.getAgency(text(formData, "id", 36));
+  if (!agency || agency.status === "ended") redirect("/admin/agencies");
+  const amount = readAdjustment(text(formData, "amount", 20));
+  const reason = text(formData, "reason", 200);
+  if (amount === null) redirect(back(agency.id, { error: "adjust" }));
+  if (!reason) redirect(back(agency.id, { error: "reason" }));
+  const balance = await agencyBalance(store, agency.id);
+  if (balance + amount < 0) redirect(back(agency.id, { error: "below" }));
+  await store.addAgencyLedgerEntry(ledgerEntry({ agencyId: agency.id, kind: "adjust", amountCents: amount, note: reason, createdBy: admin.email, createdAt: now }));
+  await recordAudit({ actor: admin, action: "agency.adjust", target: { type: "agency", id: agency.id }, clientId: agency.clientId, summary: `Changed ${agency.name}'s balance by ${formatAmount(amount, BALANCE_CURRENCY)}: ${reason}`, before: { balanceCents: balance }, after: { balanceCents: balance + amount } }, { store, now });
+  revalidatePath(`/admin/agencies/${agency.id}`);
+  redirect(back(agency.id, { done: "adjust" }));
 }

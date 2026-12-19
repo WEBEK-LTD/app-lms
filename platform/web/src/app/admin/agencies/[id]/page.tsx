@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { endAgencyAction, moveClientToAgencyAction, removeClientFromAgencyAction, saveAgencyAction } from "@/app/actions/admin-agencies";
+import { adjustAgencyBalanceAction, endAgencyAction, moveClientToAgencyAction, recordAgencyTopUpAction, removeClientFromAgencyAction, saveAgencyAction } from "@/app/actions/admin-agencies";
 import { AdminTitle } from "@/app/admin/title";
 import { SubmitButton } from "@/components/form";
 import { ReadOnly } from "@/components/read-only";
 import { Badge } from "@/components/ui";
 import { can } from "@/lib/admin/permissions";
+import { agencyBalance, BALANCE_CURRENCY } from "@/lib/agencies/billing";
 import { agencyOverview } from "@/lib/agencies/service";
+import { formatAmount } from "@/lib/billing/prices";
 import { agencyDiscountBp, loadAgencyTiers, percentOf, tierOf } from "@/lib/agencies/tiers";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
@@ -25,7 +27,14 @@ const ERRORS: Record<string, string> = {
   ended: "This agency ended: it takes no clients.",
   not_found: "That account isn't one of this agency's clients.",
   confirm: "Type the agency's name exactly to end it.",
+  topup: "Enter the amount transferred, from EGP 1,000.",
+  reference: "Enter the transfer's reference.",
+  adjust: "Enter the change as an amount, with a minus to take off (for example -250).",
+  reason: "Write the reason the agency will read.",
+  below: "That would take the balance below zero.",
 };
+
+const LEDGER_KIND: Record<string, string> = { topup: "Top-up", charge: "Plan paid", refund: "Money back", adjust: "Correction" };
 
 const DATE: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric" };
 
@@ -44,7 +53,13 @@ export default async function AgencyAdminPage({ params, searchParams }: PageProp
   const agency = await store.getAgency(id);
   if (!agency) notFound();
   const now = new Date();
-  const [tiers, overview, account] = await Promise.all([loadAgencyTiers(store), agencyOverview(store, agency, now), store.getClientById(agency.clientId)]);
+  const [tiers, overview, account, balance, ledger] = await Promise.all([
+    loadAgencyTiers(store),
+    agencyOverview(store, agency, now),
+    store.getClientById(agency.clientId),
+    agencyBalance(store, agency.id),
+    store.listAgencyLedger(agency.id, 20),
+  ]);
   const owner = account ? await store.getUserById(account.userId) : null;
   const ended = agency.status === "ended";
   const done =
@@ -56,7 +71,11 @@ export default async function AgencyAdminPage({ params, searchParams }: PageProp
           ? `${one("email")} is under this agency now.`
           : one("done") === "removed"
             ? "The account left the agency: it's Yallapp's own client again."
-            : one("done") === "ended"
+            : one("done") === "topup"
+              ? "The top-up is on the agency's balance."
+              : one("done") === "adjust"
+                ? "The balance is corrected."
+                : one("done") === "ended"
               ? `The agency ended. ${one("count") === "1" ? "Its client is" : `Its ${one("count") || "0"} clients are`} Yallapp's own now and told by email.`
               : null;
   const error = ERRORS[one("error")];
@@ -130,6 +149,78 @@ export default async function AgencyAdminPage({ params, searchParams }: PageProp
           </section>
         </ReadOnly>
       ) : null}
+
+      <section aria-labelledby="h-balance" className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-5 sm:p-6" data-admin-agency-balance="">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="h-balance" className="m-0 text-[19px] font-bold">
+            Balance
+          </h2>
+          <span className="text-[22px] font-bold tabular-nums" dir="ltr">
+            {formatAmount(balance, BALANCE_CURRENCY)}
+          </span>
+        </div>
+        {ledger.length ? (
+          <ul className="m-0 flex list-none flex-col p-0 text-sm">
+            {ledger.map((line) => (
+              <li key={line.id} className="flex flex-wrap items-center justify-between gap-2 border-t border-line py-2.5 first:border-t-0">
+                <span className="flex min-w-0 flex-col">
+                  <span className="font-semibold">
+                    {LEDGER_KIND[line.kind]} · {line.note}
+                  </span>
+                  <span className="text-[13px] text-muted">
+                    {line.createdAt.toLocaleDateString("en-GB", DATE)}
+                    {line.createdBy ? ` · ${line.createdBy}` : ""}
+                  </span>
+                </span>
+                <span className={`font-semibold tabular-nums ${line.amountCents < 0 ? "text-danger" : "text-success"}`} dir="ltr">
+                  {line.amountCents > 0 ? "+" : ""}
+                  {formatAmount(line.amountCents, line.currency)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="m-0 text-sm text-muted">Nothing on the balance yet.</p>
+        )}
+        {editable && !ended ? (
+          <div className="grid gap-4 border-t border-line pt-4 lg:grid-cols-2">
+            <form action={recordAgencyTopUpAction} className="flex flex-col gap-3" data-admin-agency-topup="">
+              <input type="hidden" name="id" value={agency.id} />
+              <span className="text-sm font-bold">Record a bank transfer</span>
+              <label className="flex flex-col gap-1.5 text-sm font-semibold">
+                Amount (EGP)
+                <input name="amount" inputMode="decimal" required className="input" dir="ltr" />
+              </label>
+              <label className="flex flex-col gap-1.5 text-sm font-semibold">
+                Reference
+                <input name="reference" required maxLength={120} className="input" dir="ltr" />
+              </label>
+              <div>
+                <SubmitButton variant="secondary" className="h-11">
+                  Add to the balance
+                </SubmitButton>
+              </div>
+            </form>
+            <form action={adjustAgencyBalanceAction} className="flex flex-col gap-3" data-admin-agency-adjust="">
+              <input type="hidden" name="id" value={agency.id} />
+              <span className="text-sm font-bold">Correct the balance</span>
+              <label className="flex flex-col gap-1.5 text-sm font-semibold">
+                Change (EGP, a minus to take off)
+                <input name="amount" inputMode="decimal" required className="input" dir="ltr" />
+              </label>
+              <label className="flex flex-col gap-1.5 text-sm font-semibold">
+                Reason (the agency reads it)
+                <input name="reason" required maxLength={200} className="input" />
+              </label>
+              <div>
+                <SubmitButton variant="secondary" className="h-11">
+                  Correct it
+                </SubmitButton>
+              </div>
+            </form>
+          </div>
+        ) : null}
+      </section>
 
       <section aria-labelledby="h-clients" className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-5 sm:p-6">
         <h2 id="h-clients" className="m-0 text-[19px] font-bold">

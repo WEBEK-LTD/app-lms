@@ -26,7 +26,7 @@ import type {
 } from "./types";
 // 106.12 Studio Market discounts
 import type { ProductReview, ProductReviewInput, ProductReviewPatch, ShopWishlistItem, StockAlert } from "./types";
-import type { Agency, AgencyInput, AgencyPatch, Client as AgencyClient } from "./types";
+import type { Agency, AgencyInput, AgencyLedgerEntry, AgencyPatch, Client as AgencyClient } from "./types";
 import type { MarketDiscount, MarketDiscountKind } from "./types";
 import type { YallaCode, YallaCodePatch, YallaCodeSite, YallaDownload, YallaEntitlement, YallaGrant, YallaProduct, YallaSiteBind } from "../yalla/types";
 import type { Contract, ContractCode, ContractEvent, ContractFilter, ContractSignature, ContractStatus, ContractSync, ContractTemplate, ContractTemplateReview, ContractVersion, ContractVersionStatus } from "../contracts/types";
@@ -508,6 +508,39 @@ export class MemoryStore implements DataStore {
       .filter((c) => c.agencyId === agencyId)
       .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime() || a.id.localeCompare(b.id))
       .map(clone);
+  }
+
+  // 92.5 An agency's balance, line by line.
+  private agencyLedger: AgencyLedgerEntry[] = [];
+
+  async listAgencyLedger(agencyId: string, limit: number): Promise<AgencyLedgerEntry[]> {
+    return this.agencyLedger
+      .filter((e) => e.agencyId === agencyId)
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime() || b.id.localeCompare(a.id))
+      .slice(0, limit)
+      .map(clone);
+  }
+
+  async agencyBalances(agencyId: string): Promise<Record<string, number>> {
+    const balances: Record<string, number> = {};
+    for (const e of this.agencyLedger) if (e.agencyId === agencyId) balances[e.currency] = (balances[e.currency] ?? 0) + e.amountCents;
+    return balances;
+  }
+
+  async addAgencyLedgerEntry(entry: AgencyLedgerEntry): Promise<boolean> {
+    if (!this.agencies.has(entry.agencyId)) return false;
+    if (entry.planPaymentId && this.agencyLedger.some((e) => e.planPaymentId === entry.planPaymentId)) return false;
+    this.agencyLedger.push(clone(entry));
+    return true;
+  }
+
+  async payFromAgencyBalance(entry: AgencyLedgerEntry, payment: PlanPayment): Promise<boolean> {
+    if (!this.agencies.has(entry.agencyId) || entry.amountCents >= 0) return false;
+    const balance = (await this.agencyBalances(entry.agencyId))[entry.currency] ?? 0;
+    if (balance + entry.amountCents < 0) return false;
+    this.planPayments.set(payment.id, clone(payment));
+    this.agencyLedger.push(clone({ ...entry, planPaymentId: payment.id }));
+    return true;
   }
 
   private appsOf(clientId: string): App[] {
@@ -8411,20 +8444,24 @@ export class MemoryStore implements DataStore {
       for (const [id, rating] of this.marketRatings) if (rating.clientId === clientId) this.marketRatings.delete(id);
       for (const app of [...this.apps.values(), ...this.deletedApps.values()]) if (app.clientId === clientId) this.cascadeApp(app.id);
       for (const license of this.licenses.values()) if (license.clientId === clientId) this.activations.delete(license.id);
-      // Their payments go with the client, as `on delete cascade` does: the caller keeps them first.
-      for (const table of this.tables()) table.remove((row) => row.clientId === clientId);
-      for (const [id, move] of this.appMoves) if (move.fromClientId === clientId || move.toClientId === clientId) this.appMoves.delete(id);
-      for (const dismissed of this.announcementDismissals.values()) dismissed.delete(clientId);
       // 92 An agency goes with its account, and its clients become Yallapp's own, as `on delete cascade` and `set null` do.
       for (const [id, agency] of this.agencies) {
         if (agency.clientId !== clientId) continue;
         this.agencies.delete(id);
         for (const client of this.clients.values()) if (client.agencyId === id) client.agencyId = null;
+        this.agencyLedger = this.agencyLedger.filter((e) => e.agencyId !== id);
       }
+      // 92.5 A line keeps its amount when the client it paid for goes, without the client or the payment (`set null`).
+      for (const e of this.agencyLedger) if (e.clientId === clientId) e.clientId = null;
+      // Their payments go with the client, as `on delete cascade` does: the caller keeps them first.
+      for (const table of this.tables()) table.remove((row) => row.clientId === clientId);
+      for (const [id, move] of this.appMoves) if (move.fromClientId === clientId || move.toClientId === clientId) this.appMoves.delete(id);
+      for (const dismissed of this.announcementDismissals.values()) dismissed.delete(clientId);
       this.clients.delete(clientId);
     }
     // Their sessions, two-step sign-in, phones, reset links and team memberships elsewhere.
     for (const table of this.tables()) table.remove((row) => row.userId === userId);
+    for (const e of this.agencyLedger) if (e.planPaymentId && !this.planPayments.has(e.planPaymentId)) e.planPaymentId = null;
     this.recoveryCodes.delete(userId);
     this.updateReads.delete(userId);
     this.users.delete(userId);
@@ -9027,7 +9064,7 @@ export class MemoryStore implements DataStore {
   /** Every table holding rows, but the records that outlive what they name (no foreign keys in MySQL). */
   private tables(): { rows(): Record<string, unknown>[]; remove(match: (row: Record<string, unknown>) => boolean): void }[] {
     // 106.11 The designers' ledger and payouts are kept like sales (no foreign key in MySQL either), whoever's account goes.
-    const kept = new Set<unknown>([this.appDeletions, this.keptBilling, this.accountDeletions, this.auditEntries, this.deletedApps, this.apps, this.platformSettings, this.designerLedger, this.designerPayouts]);
+    const kept = new Set<unknown>([this.appDeletions, this.keptBilling, this.accountDeletions, this.auditEntries, this.deletedApps, this.apps, this.platformSettings, this.designerLedger, this.designerPayouts, this.agencyLedger]);
     const tables: { rows(): Record<string, unknown>[]; remove(match: (row: Record<string, unknown>) => boolean): void }[] = [];
     const isRow = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !(value instanceof Map) && !(value instanceof Set);
     for (const key of Object.keys(this) as (keyof this)[]) {
@@ -9056,6 +9093,7 @@ export class MemoryStore implements DataStore {
   /** Deletes an app and its rows as `on delete cascade` does; its plan payments stay, without their app (`set null`). */
   private cascadeApp(appId: string): void {
     for (const [id, payment] of this.planPayments) if (payment.appId === appId) this.planPayments.set(id, { ...payment, appId: null });
+    for (const e of this.agencyLedger) if (e.appId === appId) e.appId = null;
     for (const license of this.licenses.values()) if (license.appId === appId) this.activations.delete(license.id);
     for (const table of this.tables()) table.remove((row) => row.appId === appId);
     this.apps.delete(appId);

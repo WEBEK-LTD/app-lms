@@ -135,6 +135,7 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   contract_events: "account",
   // 92 An agency is an account's, and so is the agency an account is under.
   agencies: "account",
+  agency_ledger: "account",
   contract_templates: "account",
   // 254 An account's automatic contract waiting to be made or brought up to date.
   contract_syncs: "account",

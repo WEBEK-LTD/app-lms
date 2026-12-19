@@ -1,11 +1,15 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, describe, expect, it } from "vitest";
 import { registerClient } from "@/lib/auth/accounts";
+import { agencyBalance, creditTopUp, ledgerEntry, topUpPayment } from "@/lib/agencies/billing";
 import { addAgencyClient, endAgency } from "@/lib/agencies/service";
+import { newApp } from "@/lib/app/setup";
+import { newId, randomToken, sha256Hex } from "@/lib/crypto/tokens";
+import type { PlanPayment } from "@/lib/data/types";
 import { createPool, MysqlStore } from "@/lib/data/mysql";
 
 /**
- * 92 Agencies on MySQL or MariaDB (migration 0198): one agency per account,
+ * 92 Agencies on MySQL or MariaDB (migrations 0198 and 92.5's 0199): one agency per account,
  * its clients, the patch and an agency that ends; deleting the agency's
  * account leaves its clients as Yallapp's own.
  * Runs only with YALLAPP_TEST_DATABASE_URL (a database with the migrations applied).
@@ -42,6 +46,43 @@ describe.skipIf(!url)("92 agencies on MySQL", () => {
     expect((await endAgency(store, agency, later)).map((c) => c.id).sort()).toEqual([a.id, b.id].sort());
     expect(await store.listAgencyClients(agency.id)).toEqual([]);
     expect(await store.getAgency(agency.id)).toMatchObject({ status: "ended", endedAt: later });
+  });
+
+  it("92.5 keeps the balance by its lines: a top-up counted once, plans paid only while it covers them, never below zero at once", async () => {
+    const { client: own } = await account("Ledger");
+    const agency = (await store.createAgency({ clientId: own.id, name: "Ledger Studio", status: "active", tier: "tier_2", discountBp: null, noContact: false }, NOW))!;
+    const { client } = await addAgencyClient(store, agency, { name: "D", email: `d-${randomUUID()}@mysql.test`, whatsapp: "+201001234571", siteUrl: "" }, NOW);
+    const app = { ...newApp(client.id, null, NOW, "store"), appName: "D Shop" };
+    await store.createApp(app);
+
+    const { payment: topUp } = topUpPayment({ agency, amountCents: 300_000, provider: "kashier", now: NOW });
+    await store.createPlanPayment(topUp);
+    expect(await creditTopUp(store, { ...topUp, status: "paid", paidAt: NOW }, NOW)).toBe(true);
+    expect(await creditTopUp(store, { ...topUp, status: "paid", paidAt: NOW }, NOW)).toBe(false);
+    expect(await agencyBalance(store, agency.id)).toBe(300_000);
+    expect((await store.listPlanPayments({ agencyId: agency.id, limit: 5 }))[0]).toMatchObject({ id: topUp.id, purpose: "topup", agencyId: agency.id });
+
+    const charge = (cents: number): [ReturnType<typeof ledgerEntry>, PlanPayment] => {
+      const payment: PlanPayment = { id: newId(), clientId: client.id, appId: app.id, plan: "pro", months: 12, amountCents: cents, currency: "EGP", status: "paid", tokenHash: sha256Hex(randomToken(24)), paymentId: null, createdAt: NOW, paidAt: NOW, purpose: "plan", method: "agency_balance", agencyId: agency.id };
+      return [ledgerEntry({ agencyId: agency.id, kind: "charge", amountCents: -cents, clientId: client.id, appId: app.id, note: "Pro for D Shop", createdBy: "boss@mysql.test", createdAt: NOW }), payment];
+    };
+    // Two plans of EGP 2,000 at once from EGP 3,000: one is paid, the other refused, nothing below zero.
+    const results = await Promise.all([store.payFromAgencyBalance(...charge(200_000)), store.payFromAgencyBalance(...charge(200_000))]);
+    expect(results.filter(Boolean)).toHaveLength(1);
+    expect(await agencyBalance(store, agency.id)).toBe(100_000);
+    expect(await store.listPlanPayments({ clientId: client.id, limit: 5 })).toHaveLength(1);
+    expect(await store.payFromAgencyBalance(...charge(100_001))).toBe(false);
+
+    const lines = await store.listAgencyLedger(agency.id, 10);
+    expect(lines.map((l) => l.kind).sort()).toEqual(["charge", "topup"]);
+    expect(await store.agencyBalances(agency.id)).toEqual({ EGP: 100_000 });
+
+    // The client leaves Yallapp: its line stays, without the client, its app or its payment.
+    await pool.query("DELETE FROM clients WHERE id = ?", [client.id]);
+    expect((await store.listAgencyLedger(agency.id, 10)).find((l) => l.kind === "charge")).toMatchObject({ clientId: null, appId: null, planPaymentId: null, amountCents: -200_000 });
+    // The agency's account goes: so does its balance.
+    await pool.query("DELETE FROM clients WHERE id = ?", [own.id]);
+    expect(await store.listAgencyLedger(agency.id, 10)).toEqual([]);
   });
 
   it("leaves the clients as Yallapp's own when the agency's account is deleted", async () => {

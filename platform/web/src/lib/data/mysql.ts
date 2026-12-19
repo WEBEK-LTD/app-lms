@@ -28,7 +28,7 @@ import type {
 } from "./types";
 // 106.12 Studio Market discounts
 import type { MarketDiscount, MarketDiscountKind } from "./types";
-import type { Agency, AgencyInput, AgencyPatch } from "./types";
+import type { Agency, AgencyInput, AgencyLedgerEntry, AgencyPatch } from "./types";
 import { createHash } from "node:crypto";
 import { and, asc, count, desc, eq, getTableColumns, getTableName, gt, gte, inArray, is, isNotNull, isNull, like, lt, lte, ne, not, or, sql, type SQL } from "drizzle-orm";
 import { drizzle, type MySql2Database } from "drizzle-orm/mysql2";
@@ -593,6 +593,48 @@ export class MysqlStore implements DataStore {
 
   async listAgencyClients(agencyId: string): Promise<Client[]> {
     return this.run((db) => db.select().from(schema.clients).where(eq(schema.clients.agencyId, agencyId)).orderBy(asc(schema.clients.createdAt), asc(schema.clients.id)));
+  }
+
+  async listAgencyLedger(agencyId: string, limit: number): Promise<AgencyLedgerEntry[]> {
+    const t = schema.agencyLedger;
+    return this.run((db) => db.select().from(t).where(eq(t.agencyId, agencyId)).orderBy(desc(t.createdAt), desc(t.id)).limit(limit));
+  }
+
+  async agencyBalances(agencyId: string): Promise<Record<string, number>> {
+    const t = schema.agencyLedger;
+    const rows = await this.run((db) => db.select({ currency: t.currency, sum: sql<string>`sum(${t.amountCents})` }).from(t).where(eq(t.agencyId, agencyId)).groupBy(t.currency));
+    return Object.fromEntries(rows.map((r) => [r.currency, Number(r.sum ?? 0)]));
+  }
+
+  async addAgencyLedgerEntry(entry: AgencyLedgerEntry): Promise<boolean> {
+    try {
+      await this.run((db) => db.insert(schema.agencyLedger).values(entry));
+      return true;
+    } catch (error) {
+      // A card top-up confirmed twice: its payment has its line already.
+      if (errorCode(error) === "ER_DUP_ENTRY" || errorCode(error) === "ER_NO_REFERENCED_ROW_2") return false;
+      throw error;
+    }
+  }
+
+  async payFromAgencyBalance(entry: AgencyLedgerEntry, payment: PlanPayment): Promise<boolean> {
+    if (entry.amountCents >= 0) return false;
+    const t = schema.agencyLedger;
+    return this.run((db) =>
+      db.transaction(async (tx) => {
+        // The agency's row is locked until the line is saved: two plans paid at once are counted one after the other.
+        const [agency] = await tx.select({ id: schema.agencies.id }).from(schema.agencies).where(eq(schema.agencies.id, entry.agencyId)).for("update");
+        if (!agency) return false;
+        const [row] = await tx
+          .select({ sum: sql<string | null>`sum(${t.amountCents})` })
+          .from(t)
+          .where(and(eq(t.agencyId, entry.agencyId), eq(t.currency, entry.currency)));
+        if (Number(row?.sum ?? 0) + entry.amountCents < 0) return false;
+        await tx.insert(schema.planPayments).values(payment);
+        await tx.insert(t).values({ ...entry, planPaymentId: payment.id });
+        return true;
+      }),
+    );
   }
 
   async listSetupRequests(): Promise<SetupRequestRow[]> {

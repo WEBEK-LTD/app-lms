@@ -263,6 +263,9 @@ export const AUDIT_ACTIONS = {
   "agency.client_remove": "Client taken out of an agency",
   "agency.end": "Agency ended",
   "agency.tiers": "Agency tiers changed",
+  "agency.billing": "How agencies pay changed",
+  "agency.topup": "Agency bank top-up recorded",
+  "agency.adjust": "Agency balance corrected",
 } as const;
 
 export type AuditAction = keyof typeof AUDIT_ACTIONS;

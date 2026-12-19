@@ -17,6 +17,8 @@ import { BUNDLE_ONE_USE_ERROR } from "../occasions";
 import { planChangeFor, type PlanChange } from "./plan-change";
 import type { StorageRenewal } from "../media/packs";
 import { chargedPrice, formatAmount, shownOf, sumOffers, type Money, type Offer } from "./prices";
+import { creditTopUp, topUpPayment } from "../agencies/billing";
+import type { Agency } from "../data/types";
 
 /**
  * Clients pay an app's Yallapp plan by card on the provider's page (37
@@ -95,6 +97,8 @@ export async function startPlanPayment(
     storagePacks?: StorageRenewal | null;
     /** The client ticked "Show my first name and plan on Yallapp's website" (off by default). */
     showOnSite?: boolean;
+    /** 92.5 Its agency pays it, at the agency's price (`offer`): `user` and `payer` are the agency's person and account. */
+    agency?: { id: string; payer: Client } | null;
   },
 ): Promise<string> {
   const { client, user, plan, coupon, account, offer } = deps;
@@ -125,8 +129,10 @@ export async function startPlanPayment(
     purpose: "plan",
     storagePacks: packs.length ? packs : null,
     // The website's live activity card: only with the client's consent.
-    showOnSite: deps.showOnSite === true ? true : null,
+    showOnSite: deps.showOnSite === true && !deps.agency ? true : null,
+    ...(deps.agency ? { agencyId: deps.agency.id } : {}),
   };
+  const payer = deps.agency?.payer ?? client;
   const name = `Yallapp ${plan.name} (${periodLabel(period).toLowerCase()})`;
   const planCents = offer.charged.cents;
   const { returnUrl, webhookUrl } = deps.callbackUrls(token);
@@ -144,10 +150,10 @@ export async function startPlanPayment(
         ...packs.map((p) => ({ id: `storage-${p.offer}`, name: `Yallapp storage +${p.gb} GB`, cents: p.cents, category: "Subscription", digital: true })),
       ].filter((line) => line.cents > 0),
       customer: {
-        id: `client-${client.id}`,
+        id: `client-${payer.id}`,
         name: user.name,
         email: user.email,
-        phone: client.whatsapp.startsWith("+") ? client.whatsapp : `+${client.whatsapp}`,
+        phone: payer.whatsapp.startsWith("+") ? payer.whatsapp : `+${payer.whatsapp}`,
         city: deps.billing.city,
         address: deps.billing.address,
         ip: deps.ip,
@@ -176,6 +182,8 @@ export type PlanPaymentOutcome =
   | { kind: "addon_paid"; payment: PlanPayment; addon: AppAddon }
   /** 238 Yalla LMS, the theme or both bought or renewed for the account. */
   | ({ kind: "yalla_paid"; payment: PlanPayment } & YallaApplied)
+  /** 92.5 An agency's balance topped up by card. */
+  | { kind: "topup_paid"; payment: PlanPayment }
   | { kind: "already_paid" }
   /** 37 Kashier or Fawaterk haven't confirmed it (yet): it stays pending, and their webhook may still confirm it. */
   | { kind: "pending" }
@@ -232,6 +240,11 @@ export async function completePlanPayment(
   // The payment's app: the one it was started for (or the account's first app, which took it).
   const license = await deps.store.getLicenseForApp(payment.clientId, payment.appId);
   const paid: PlanPayment = { ...payment, status: "paid", paymentId: result.paymentId, paidAt: deps.now };
+  // 92.5 An agency's top-up: its balance's line, once.
+  if (payment.purpose === "topup") {
+    await creditTopUp(deps.store, paid, deps.now);
+    return { kind: "topup_paid", payment: paid };
+  }
   if (payment.purpose === "storage") {
     // 51 Packs run until the plan's period ends (today, if the plan ended meanwhile: the team sees the payment).
     const packs = await applyPaidPacks(deps.store, paid, license?.expiresAt ?? deps.now, deps.now);
@@ -341,4 +354,52 @@ export async function activateWithFreeCoupon(deps: {
     now,
   );
   return { kind: "paid", activation, activeUntil: change.activeUntil, payment, change };
+}
+
+/**
+ * 92.5 An agency tops up its balance by card, on Yallapp's gateway (one
+ * that charges pounds): the pending payment on the agency's own account,
+ * and the gateway's page to send its person to.
+ */
+export async function startTopUpPayment(
+  deps: Deps & {
+    agency: Agency;
+    payer: Client;
+    user: User;
+    amountCents: number;
+    billing: BillingDetails;
+    ip: string;
+    callbackUrls: (token: string) => { returnUrl: string; webhookUrl: string | null };
+  },
+): Promise<string> {
+  const { account, payer, user } = deps;
+  if (!providerTakes(account.provider, "EGP")) throw new Error("This gateway doesn't charge pounds");
+  const { payment, token } = topUpPayment({ agency: deps.agency, amountCents: deps.amountCents, provider: account.provider, now: deps.now });
+  const name = "Yallapp agency balance";
+  const { returnUrl, webhookUrl } = deps.callbackUrls(token);
+  const started = await startCheckout(
+    account,
+    {
+      reference: `plan-${payment.id}`,
+      amountCents: payment.amountCents,
+      currency: payment.currency,
+      description: name,
+      lines: [{ id: "agency-topup", name, cents: payment.amountCents, category: "Subscription", digital: true }],
+      customer: {
+        id: `client-${payer.id}`,
+        name: user.name,
+        email: user.email,
+        phone: payer.whatsapp.startsWith("+") ? payer.whatsapp : `+${payer.whatsapp}`,
+        city: deps.billing.city,
+        address: deps.billing.address,
+        ip: deps.ip,
+      },
+      returnUrl,
+      webhookUrl,
+      iyzico: { conversationId: `plan-${payment.id}`, basketId: payment.id, shipping: false },
+    },
+    { fetcher: deps.fetcher, urls: deps.urls },
+  );
+  await deps.store.createPlanPayment({ ...payment, providerRef: started.providerRef.slice(0, 191) });
+  return started.url;
 }
