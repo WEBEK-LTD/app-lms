@@ -4,6 +4,7 @@ import {
   cancelAgencySaleAction,
   checkAgencySaleAction,
   confirmAgencyTransferAction,
+  payAgencyPartAction,
   saveAgencyBankAction,
   saveAgencyGatewayAction,
   saveAgencyPricesAction,
@@ -11,8 +12,10 @@ import {
 import { Field, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { KitCallout, KitEmpty, KitHeader, KitList, KitPage, KitRow, KitSection, KitStatus, kit } from "@/components/studio-page";
-import { discountFor } from "@/lib/agencies/billing";
-import { agencyGatewayInput, agencyPrice, AGENCY_GATEWAYS, saleState, salesOf, type SaleState } from "@/lib/agencies/sales";
+import { salePeriodText } from "@/app/dashboard/license/sale-period";
+import { addonText } from "@/lib/addons/catalog";
+import { agencyBilling, discountFor } from "@/lib/agencies/billing";
+import { agencyExtras, agencyGatewayInput, agencyPrice, AGENCY_GATEWAYS, saleState, salesOf, saleTitles, type AgencyExtra, type SaleState } from "@/lib/agencies/sales";
 import { wholesaleCents } from "@/lib/agencies/tiers";
 import { periodLabel, PERIOD_KEYS } from "@/lib/billing/periods";
 import { formatAmount, PRICE_CURRENCY } from "@/lib/billing/prices";
@@ -37,7 +40,10 @@ const ERROR_KEY = {
   gateway: "agency.errGatewayChoice",
   keys: "agency.errKeys",
   sale: "agency.errSale",
+  part: "agency.errPart",
 } as const;
+
+const KIND_KEY = { addon: "agency.kindAddon", storage: "agency.kindStorage", yalla: "agency.kindYalla" } as const;
 
 const SAVED_KEY = {
   prices: "agency.savedPrices",
@@ -74,7 +80,10 @@ export default async function AgencySellingPage({ searchParams }: PageProps<"/ag
   const store = await getStore();
   const params = await searchParams;
   const word = (name: string) => (typeof params[name] === "string" ? (params[name] as string) : "");
-  const [plans, discountBp, list] = await Promise.all([getPlans(store), discountFor(store, agency), store.listAgencySales({ agencyId: agency.id, limit: 200 })]);
+  const [plans, discountBp, list, billing] = await Promise.all([getPlans(store), discountFor(store, agency), store.listAgencySales({ agencyId: agency.id, limit: 200 }), agencyBilling(store)]);
+  const [extras, titles] = await Promise.all([agencyExtras(store, discountBp), saleTitles(store, list, lang)]);
+  const extraGroups = (["addon", "storage", "yalla"] as const).map((kind) => ({ kind, rows: extras.filter((e) => e.kind === kind) })).filter((g) => g.rows.length);
+  const extraName = (e: AgencyExtra) => (e.addon ? addonText(e.addon, lang).name : e.name);
   const sales = salesOf(agency);
   const currency = sales?.currency ?? "EGP";
   const saved = agencyGatewayInput(agency, encryptionKey());
@@ -109,7 +118,13 @@ export default async function AgencySellingPage({ searchParams }: PageProps<"/ag
         data-agency-sale={state}
         title={
           <span>
-            {who} · <bdi>{app?.appName?.trim() || k("Untitled app")}</bdi>
+            {who}
+            {sale.appId ? (
+              <>
+                {" · "}
+                <bdi>{app?.appName?.trim() || k("Untitled app")}</bdi>
+              </>
+            ) : null}
           </span>
         }
         badges={
@@ -117,7 +132,8 @@ export default async function AgencySellingPage({ searchParams }: PageProps<"/ag
         }
         meta={
           <span>
-            <bdi>{plans[sale.plan]?.name ?? sale.plan}</bdi> · {k(periodLabel(sale.period as (typeof PERIOD_KEYS)[number]))} · <span dir="ltr">{money(sale.amountCents, sale.currency)}</span> ·{" "}
+            {sale.kind !== "plan" ? <>{t(KIND_KEY[sale.kind])} · </> : null}
+            <bdi>{titles.get(sale.id)}</bdi> · {salePeriodText(sale.kind, sale.period, { t, k })} · <span dir="ltr">{money(sale.amountCents, sale.currency)}</span> ·{" "}
             {sale.method === "bank" ? t("agency.methodBank") : PROVIDER_NAME[sale.method]} · {date(sale.paidAt ?? sale.createdAt)}
           </span>
         }
@@ -152,6 +168,21 @@ export default async function AgencySellingPage({ searchParams }: PageProps<"/ag
                 </SubmitButton>
               </form>
             </div>
+          ) : state === "waiting" && (sale.kind !== "plan" || billing.balance) ? (
+            <div className="flex flex-wrap gap-2">
+              <form action={payAgencyPartAction}>
+                <input type="hidden" name="saleId" value={sale.id} />
+                <SubmitButton className="h-9 px-3 text-sm" disabled={!billing.balance}>
+                  <Icon name="payments" size={16} />
+                  {t("agency.payPartBalance")}
+                </SubmitButton>
+              </form>
+              {sale.kind === "plan" && sale.appId && billing.perApp ? (
+                <Link href={`/agency/pay?${new URLSearchParams({ app: sale.appId }).toString()}`} className={kit.ghost} data-agency-pay-part="">
+                  {t("agency.payPart")}
+                </Link>
+              ) : null}
+            </div>
           ) : state === "waiting" && sale.appId ? (
             <Link href={`/agency/pay?${new URLSearchParams({ app: sale.appId }).toString()}`} className={kit.main} data-agency-pay-part="">
               {t("agency.payPart")}
@@ -180,6 +211,11 @@ export default async function AgencySellingPage({ searchParams }: PageProps<"/ag
           {t("agency.cancelledDone")}
         </KitCallout>
       ) : null}
+      {word("part") === "started" ? (
+        <KitCallout icon="check_circle" tone="success" role="status">
+          {t("agency.partStarted")}
+        </KitCallout>
+      ) : null}
       {checked ? (
         <KitCallout icon={checked === "paid" || checked === "already_paid" ? "check_circle" : "schedule"} tone={checked === "paid" || checked === "already_paid" ? "success" : "warn"} role="status">
           {checked === "paid" || checked === "already_paid" ? t("agency.checkedPaid") : checked === "pending" ? t("agency.checkedPending") : t("agency.checkedFailed")}
@@ -187,7 +223,7 @@ export default async function AgencySellingPage({ searchParams }: PageProps<"/ag
       ) : null}
       {error ? (
         <KitCallout icon="error" tone="danger" role="alert">
-          {error}
+          {word("error") === "part" && word("reason") === "short" ? t("agency.errPartShort") : word("error") === "part" && word("reason") === "off" ? t("agency.errPartOff") : error}
         </KitCallout>
       ) : null}
 
@@ -228,6 +264,46 @@ export default async function AgencySellingPage({ searchParams }: PageProps<"/ag
               </div>
             ))}
           </div>
+          {extraGroups.length ? (
+            <div className="flex flex-col gap-4 border-t border-(--sp-line) pt-4" data-agency-extras="">
+              <div className="flex flex-col gap-1">
+                <h3 className="m-0 text-[16px] font-semibold">{t("agency.extrasTitle")}</h3>
+                <p className="m-0 text-[13.5px] text-(--sp-muted)">{t("agency.extrasHint")}</p>
+              </div>
+              {!billing.balance ? (
+                <KitCallout icon="info" role="status">
+                  {t("agency.extrasNeedBalance")}
+                </KitCallout>
+              ) : null}
+              {extraGroups.map((group) => (
+                <fieldset key={group.kind} className="m-0 flex flex-col gap-2.5 border-0 p-0">
+                  <legend className="mb-2 text-[13px] font-semibold text-(--sp-muted)">{t(KIND_KEY[group.kind])}</legend>
+                  <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                    {group.rows.map((row) => {
+                      const price = sales?.extras?.[row.key];
+                      return (
+                        <div key={row.key} className="flex flex-col gap-1 rounded-xl border border-(--sp-line) p-3">
+                          <Field
+                            label={`${extraName(row)} · ${row.kind === "storage" ? t("agency.perMonth") : salePeriodText(row.kind, row.period, { t, k })}`}
+                            name={`extra:${row.key}`}
+                            defaultValue={price ? priceInput(price, currency) : ""}
+                            inputMode="decimal"
+                            dir="ltr"
+                            disabled={!mayAct}
+                          />
+                          {row.cost !== null ? (
+                            <span className="text-[12.5px] text-(--sp-muted)" dir="auto">
+                              {t(row.kind === "storage" ? "agency.yourCostMonth" : row.kind === "yalla" ? "agency.yourCostYalla" : "agency.yourCost", { price: formatAmount(row.cost, PRICE_CURRENCY) })}
+                            </span>
+                          ) : null}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </fieldset>
+              ))}
+            </div>
+          ) : null}
           {mayAct ? (
             <div>
               <SubmitButton>{t("agency.savePrices")}</SubmitButton>

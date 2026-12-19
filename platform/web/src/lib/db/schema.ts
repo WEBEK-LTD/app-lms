@@ -1,5 +1,5 @@
 import type { DownloadPageSettings, LiabilityAcceptance, ProductDimensions, ProductMakeDays, StoreRequestAnswer, StoreRequestCustomer, StoreRequestStatus, ProductSpec, TradeInGrade, TradeInStatus, ProductTranslations } from "../data/types";
-import type { AgencySaleMethod, AgencySaleStatus, AgencySales } from "../data/types";
+import type { AgencySaleKind, AgencySaleMethod, AgencySaleStatus, AgencySales } from "../data/types";
 import type { OrderMoney } from "../market/money";
 import type { SiteOrder, SiteOrderGroup } from "../data/site-order-types";
 import type {
@@ -1146,8 +1146,11 @@ export const agencySales = mysqlTable(
       .notNull()
       .references(() => clients.id, { onDelete: "cascade" }),
     appId: id("app_id").references(() => apps.id, { onDelete: "set null" }),
-    plan: varchar("plan", { length: 16 }).notNull().$type<Plan>(),
+    kind: varchar("kind", { length: 16 }).notNull().default("plan").$type<AgencySaleKind>(),
+    plan: varchar("plan", { length: 16 }).$type<Plan>(),
+    item: varchar("item", { length: 64 }),
     period: varchar("period", { length: 16 }).notNull(),
+    renews: varchar("renews", { length: 36 }),
     amountCents: bigint("amount_cents", { mode: "number", unsigned: true }).notNull(),
     currency: varchar("currency", { length: 3 }).notNull().$type<CatalogCurrency>(),
     method: varchar("method", { length: 16 }).notNull().$type<AgencySaleMethod>(),

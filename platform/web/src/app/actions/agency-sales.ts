@@ -3,16 +3,20 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { agencyRunBy } from "@/lib/agencies/access";
+import { discountFor } from "@/lib/agencies/billing";
 import {
+  agencyExtras,
   agencyGatewayInput,
   cancelAgencySale,
   confirmAgencyTransfer,
   isAgencyGateway,
   isSalesCurrency,
   readAgencyPrices,
+  saleState,
   salesOf,
   sealAgencyGateway,
   settleAgencySale,
+  startAgencyPart,
   startAgencySale,
 } from "@/lib/agencies/sales";
 import { clientFor, getCurrentUser, requestIp } from "@/lib/auth/session";
@@ -56,11 +60,12 @@ export async function saveAgencyPricesAction(formData: FormData): Promise<void> 
   const { user, store, run } = await agencyPerson();
   const currency = text(formData, "currency", 3).toUpperCase();
   if (!isSalesCurrency(currency)) back({ error: "currency" });
-  const read = readAgencyPrices((name) => String(formData.get(name) ?? ""), await getPlans(store), currency);
+  const extras = await agencyExtras(store, await discountFor(store, run.agency));
+  const read = readAgencyPrices((name) => String(formData.get(name) ?? ""), await getPlans(store), extras, currency);
   if (!read.ok) back({ error: "prices", field: Object.keys(read.errors)[0] ?? "" });
   const was = salesOf(run.agency);
   // A gateway that can't take the new currency stays saved; the client's card button waits until they match.
-  const sales: AgencySales = { currency, prices: read.ok ? read.prices : {}, bank: was?.bank ?? null, gateway: was?.gateway ?? null };
+  const sales: AgencySales = { currency, prices: read.ok ? read.prices : {}, extras: read.ok ? read.extras : {}, bank: was?.bank ?? null, gateway: was?.gateway ?? null };
   const now = new Date();
   await store.updateAgency(run.agency.id, { sales }, now);
   await recordTeamActivity(store, { clientId: run.business.client.id, appId: null, actor: user, action: "agency.sales_saved", target: { type: "client", id: run.business.client.id }, summary: "Saved the prices for clients" }, now);
@@ -73,7 +78,7 @@ export async function saveAgencyBankAction(formData: FormData): Promise<void> {
   const { user, store, run } = await agencyPerson();
   const bank = text(formData, "bank", 1000);
   const was = salesOf(run.agency);
-  const sales: AgencySales = { currency: was?.currency ?? "EGP", prices: was?.prices ?? {}, bank: bank || null, gateway: was?.gateway ?? null };
+  const sales: AgencySales = { currency: was?.currency ?? "EGP", prices: was?.prices ?? {}, extras: was?.extras ?? {}, bank: bank || null, gateway: was?.gateway ?? null };
   const now = new Date();
   await store.updateAgency(run.agency.id, { sales }, now);
   await recordTeamActivity(store, { clientId: run.business.client.id, appId: null, actor: user, action: "agency.sales_saved", target: { type: "client", id: run.business.client.id }, summary: bank ? "Saved the bank transfer details" : "Turned bank transfers off" }, now);
@@ -86,7 +91,7 @@ export async function saveAgencyGatewayAction(formData: FormData): Promise<void>
   const { user, store, run } = await agencyPerson();
   const provider = text(formData, "provider", 16);
   const was = salesOf(run.agency);
-  const base: AgencySales = { currency: was?.currency ?? "EGP", prices: was?.prices ?? {}, bank: was?.bank ?? null, gateway: null };
+  const base: AgencySales = { currency: was?.currency ?? "EGP", prices: was?.prices ?? {}, extras: was?.extras ?? {}, bank: was?.bank ?? null, gateway: null };
   const now = new Date();
   if (provider === "none") {
     await store.updateAgency(run.agency.id, { sales: base }, now);
@@ -119,6 +124,16 @@ export async function confirmAgencyTransferAction(formData: FormData): Promise<v
   back({ confirmed: result.ok && result.part.started ? "started" : "waiting" });
 }
 
+/** 92.6b A paid sale waiting for the agency's part: paid now from its balance. */
+export async function payAgencyPartAction(formData: FormData): Promise<void> {
+  const { user, store, run } = await agencyPerson();
+  const sale = await store.getAgencySale(text(formData, "saleId", 36));
+  if (!sale || sale.agencyId !== run.agency.id || saleState(sale) !== "waiting") back({ error: "sale" });
+  const part = await startAgencyPart({ store, sale: sale!, actor: user.email, encryptionKey: encryptionKey(), now: new Date() });
+  revalidatePath("/agency", "layout");
+  back(part.started ? { part: "started" } : { error: "part", reason: part.refusal });
+}
+
 /** The agency cancels a client's pending payment (a transfer that never came). */
 export async function cancelAgencySaleAction(formData: FormData): Promise<void> {
   const { store, run } = await agencyPerson();
@@ -138,7 +153,7 @@ export async function checkAgencySaleAction(formData: FormData): Promise<void> {
   back({ checked: status });
 }
 
-/** The client pays its agency for the current app's plan: by transfer, or on the agency's gateway. */
+/** The client pays its agency for the current app's plan or an extra: by transfer, or on the agency's gateway. */
 export async function payAgencySaleAction(formData: FormData): Promise<void> {
   const context = await clientFor("billing");
   if (!context) redirect("/sign-in");
@@ -150,7 +165,6 @@ export async function payAgencySaleAction(formData: FormData): Promise<void> {
   const store = await getStore();
   const now = new Date();
   if (!(await hitRateLimit(store, RATE_LIMITS.planPayment, context.client.id, now)).allowed) fail("busy");
-  const [plan = "", period = ""] = text(formData, "choice", 60).split(":");
   const agency = context.client.agencyId ? await store.getAgency(context.client.agencyId) : null;
   let started;
   try {
@@ -160,8 +174,7 @@ export async function payAgencySaleAction(formData: FormData): Promise<void> {
       client: context.client,
       app: context.app,
       user: context.user,
-      plan,
-      period,
+      choice: text(formData, "choice", 160),
       method: formData.get("method") === "card" ? "card" : "bank",
       ip: await requestIp(),
       callbackUrls: (token) => callbackUrls(appUrl(), "agency", agency && isAgencyGateway(agency.sales?.gateway?.provider) ? agency.sales!.gateway!.provider : "stripe", token),

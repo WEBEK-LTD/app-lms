@@ -2,18 +2,24 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { clientSeesPayment, ledgerEntry, payPlanFromBalance } from "@/lib/agencies/billing";
 import {
   agencyAccount,
-  agencyOffers,
+  agencyExtras,
+  agencyOffersFor,
+  agencyPlanOffers,
   agencyPrice,
   cancelAgencySale,
   confirmAgencyTransfer,
   linkAgencyPayment,
+  payExtraFromBalance,
   readAgencyPrices,
   saleMethods,
   saleState,
   sealAgencyGateway,
   settleAgencySale,
+  startAgencyPart,
   startAgencySale,
 } from "@/lib/agencies/sales";
+import { cleanAddon } from "@/lib/addons/catalog";
+import { monthsLeft } from "@/lib/media/packs";
 import { addAgencyClient } from "@/lib/agencies/service";
 import { wholesaleCents } from "@/lib/agencies/tiers";
 import { newApp } from "@/lib/app/setup";
@@ -35,10 +41,15 @@ describe("92.6 an agency's prices", () => {
   it("reads one price per plan and period, empty ones left out", () => {
     const plans = { ...PLAN_INFO };
     const form: Record<string, string> = { "price:pro:12": "6,000", "price:pro:1": "", "price:starter:12": "1500.50" };
-    const read = readAgencyPrices((name) => form[name] ?? "", plans, "USD");
-    expect(read).toEqual({ ok: true, prices: { pro: { "12": 600_000 }, starter: { "12": 150_050 } } });
-    expect(readAgencyPrices((name) => (name === "price:pro:12" ? "0" : ""), plans, "USD")).toEqual({ ok: false, errors: { "price:pro:12": expect.any(String) } });
-    expect(readAgencyPrices((name) => (name === "price:pro:12" ? "abc" : ""), plans, "USD").ok).toBe(false);
+    const read = readAgencyPrices((name) => form[name] ?? "", plans, [], "USD");
+    expect(read).toEqual({ ok: true, prices: { pro: { "12": 600_000 }, starter: { "12": 150_050 } }, extras: {} });
+    expect(readAgencyPrices((name) => (name === "price:pro:12" ? "0" : ""), plans, [], "USD")).toEqual({ ok: false, errors: { "price:pro:12": expect.any(String) } });
+    expect(readAgencyPrices((name) => (name === "price:pro:12" ? "abc" : ""), plans, [], "USD").ok).toBe(false);
+    // 92.6b The extras the form shows, one field each; one it doesn't show is never read.
+    const extras = [{ key: "addon:setup:12" }, { key: "storage:plus25" }];
+    const more: Record<string, string> = { "extra:addon:setup:12": "40", "extra:storage:plus25": "", "extra:yalla:bundle": "99" };
+    expect(readAgencyPrices((name) => more[name] ?? "", plans, extras, "USD")).toEqual({ ok: true, prices: {}, extras: { "addon:setup:12": 4_000 } });
+    expect(readAgencyPrices((name) => (name === "extra:storage:plus25" ? "-3" : ""), plans, extras, "USD")).toEqual({ ok: false, errors: { "extra:storage:plus25": expect.any(String) } });
   });
 
   it("offers a price only when set, and says how clients pay", () => {
@@ -99,8 +110,7 @@ describe("92.6 clients pay their agency", () => {
       client,
       app,
       user: owner,
-      plan: "pro",
-      period: "12",
+      choice: "plan:pro:12",
       method,
       ip: "203.0.113.7",
       callbackUrls: (token) => ({ returnUrl: `https://yallapp.test/api/pay/stripe/agency/${token}`, webhookUrl: null }),
@@ -118,10 +128,11 @@ describe("92.6 clients pay their agency", () => {
   });
 
   it("offers the client only the plans the agency priced", async () => {
-    const offers = agencyOffers(agency.sales!, await getPlans(store), app, null, NOW);
+    const offers = agencyPlanOffers(agency.sales!, await getPlans(store), app, null, NOW);
     expect(offers.map((o) => `${o.plan.id}:${o.period}:${o.cents}`)).toEqual(["pro:12:25000"]);
-    expect(await start("bank", { period: "1" })).toEqual({ ok: false, refusal: "no_price" });
-    expect(await start("bank", { plan: "nope" })).toEqual({ ok: false, refusal: "plan" });
+    expect((await agencyOffersFor(store, { agency, client, app, license: null, now: NOW })).map((o) => o.key)).toEqual(["plan:pro:12"]);
+    expect(await start("bank", { choice: "plan:pro:1" })).toEqual({ ok: false, refusal: "no_price" });
+    expect(await start("bank", { choice: "plan:nope:12" })).toEqual({ ok: false, refusal: "no_price" });
   });
 
   it("refuses a client not under the agency, an agency not set up, a paused one, and a way it doesn't offer", async () => {
@@ -138,7 +149,7 @@ describe("92.6 clients pay their agency", () => {
     const sent = await start("bank");
     expect(sent.ok && sent.kind).toBe("bank");
     const sale = sent.ok ? sent.sale : null!;
-    expect(sale).toMatchObject({ status: "pending", method: "bank", amountCents: 25_000, currency: "USD", tokenHash: null });
+    expect(sale).toMatchObject({ kind: "plan", plan: "pro", item: null, period: "12", renews: null, appId: app.id, status: "pending", method: "bank", amountCents: 25_000, currency: "USD", tokenHash: null });
     // One transfer at a time for the app.
     expect(await start("bank")).toEqual({ ok: false, refusal: "waiting" });
     expect(await start("card")).toEqual({ ok: false, refusal: "waiting" });
@@ -215,5 +226,119 @@ describe("92.6 clients pay their agency", () => {
     expect(await store.listAgencySales({ agencyId: agency.id, limit: 10 })).toHaveLength(1);
     await store.deleteUserAccount(owner.id);
     expect(await store.listAgencySales({ agencyId: agency.id, limit: 10 })).toEqual([]);
+  });
+
+  describe("92.6b add-ons, storage and Yalla LMS", () => {
+    const SETUP = cleanAddon({
+      id: "setup",
+      kind: "service",
+      icon: "support_agent",
+      en: { name: "We set up your store", description: "Our team sets up your store." },
+      prices: { "12": { on: true, egpCents: 100_000, usdCents: null }, once: { on: true, egpCents: 200_000, usdCents: null } },
+      rule: { family: "both", belowTop: false, plans: null },
+      repeatable: false,
+      active: true,
+      order: 1,
+    })!;
+
+    async function withExtras() {
+      await store.setPlatformSetting("addons", { addons: [SETUP] } as never, "t", NOW);
+      await store.setPlatformSetting("storagePacks", { offers: [{ id: "plus25", gb: 25, price: { egpCents: 10_000, usdCents: null } }] } as never, "t", NOW);
+      await store.setPlatformSetting("yallaProducts", { prices: { yalla_lms: { usdCents: 30_000, egpCents: 900_000 }, yalla_theme: { usdCents: 30_000, egpCents: 900_000 }, yalla_exams: { usdCents: 30_000, egpCents: null }, bundle: { usdCents: 40_000, egpCents: 1_200_000 } } } as never, "t", NOW);
+      await store.createRelease({ id: "t1", product: "yalla_theme", version: "1.3.2", changelog: "- Theme", requiresWp: "6.0", requiresPhp: "7.4", testedWp: "6.8", blobKey: "plugin/yalla-1.3.2.zip", size: 10, sha256: "x".repeat(64), published: true, createdAt: NOW });
+      const extras = { "addon:setup:12": 3_000, "addon:setup:once": 5_000, "storage:plus25": 500, "yalla:yalla_theme": 7_000 };
+      await store.updateAgency(agency.id, { sales: { ...agency.sales!, extras } }, NOW);
+      clearPlatformSettingsCache();
+      agency = (await store.getAgency(agency.id))!;
+    }
+
+    async function withPlan() {
+      await balanceOn(wholesale + 2_000_000);
+      const paid = await payPlanFromBalance({ store, agency, client, app, plan: (await getPlans(store)).pro, period: "12", actor: boss.email, encryptionKey: KEY, now: NOW });
+      expect(paid.ok).toBe(true);
+      return (await store.getLicenseForApp(client.id, app.id))!;
+    }
+
+    it("lists every extra Yallapp sells, with the agency's cost", async () => {
+      await withExtras();
+      const list = await agencyExtras(store, 3000);
+      expect(list.map((e) => [e.key, e.cost])).toEqual([
+        ["addon:setup:once", wholesaleCents(200_000, 3000)],
+        ["addon:setup:12", wholesaleCents(100_000, 3000)],
+        ["storage:plus25", wholesaleCents(10_000, 3000)],
+        ["yalla:yalla_lms", wholesaleCents(900_000, 3000)],
+        ["yalla:yalla_theme", wholesaleCents(900_000, 3000)],
+        ["yalla:bundle", wholesaleCents(1_200_000, 3000)],
+      ]);
+    });
+
+    it("offers what the agency priced and the app can have: add-ons and storage with a plan, Yalla LMS for the account", async () => {
+      await withExtras();
+      // No plan yet: only Yalla LMS (the account's).
+      expect((await agencyOffersFor(store, { agency, client, app, license: null, now: NOW })).map((o) => o.key)).toEqual(["plan:pro:12", "yalla:yalla_theme"]);
+      const license = await withPlan();
+      const months = monthsLeft(license.expiresAt, NOW);
+      const offers = await agencyOffersFor(store, { agency, client, app, license, now: NOW });
+      expect(offers.map((o) => `${o.key}:${o.period}:${o.cents}`)).toEqual(["plan:pro:12:12:25000", "addon:setup:once:once:5000", "addon:setup:12:12:3000", `storage:plus25:${months}:${500 * months}`, "yalla:yalla_theme:year:7000"]);
+    });
+
+    it("sells an add-on: the client pays the agency, the agency's part comes from its balance, the add-on starts", async () => {
+      await withExtras();
+      const license = await withPlan();
+      const sent = await start("bank", { choice: "addon:setup:12" });
+      const sale = sent.ok ? sent.sale : null!;
+      expect(sale).toMatchObject({ kind: "addon", plan: null, item: "setup", period: "12", renews: null, appId: app.id, amountCents: 3_000 });
+      const before = (await store.agencyBalances(agency.id)).EGP ?? 0;
+      const confirmed = await confirmAgencyTransfer({ store, agency, saleId: sale.id, reference: "", actor: boss.email, encryptionKey: KEY, now: NOW });
+      expect(confirmed.ok && confirmed.part.started).toBe(true);
+      const addons = await store.listAppAddons({ appId: app.id });
+      expect(addons.map((a) => [a.addonId, a.billing])).toEqual([["setup", "12"]]);
+      expect((await store.agencyBalances(agency.id)).EGP).toBe(before - wholesaleCents(100_000, 3000));
+      const payment = (await store.listPlanPayments({ agencyId: agency.id, limit: 10 })).find((p) => p.purpose === "addon")!;
+      expect(payment).toMatchObject({ method: "agency_balance", amountCents: wholesaleCents(100_000, 3000), appId: app.id, plan: license.plan });
+      expect(clientSeesPayment(payment)).toBe(false);
+      expect(saleState((await store.getAgencySale(sale.id))!)).toBe("started");
+      // Owned now: offered as a renewal of that add-on, for its periods only.
+      const again = await agencyOffersFor(store, { agency, client, app, license, now: NOW });
+      expect(again.filter((o) => o.kind === "addon").map((o) => [o.key, o.renews])).toEqual([["addon:setup:12", addons[0]!.id]]);
+    });
+
+    it("sells storage for the months left in the plan, and Yalla LMS to the account", async () => {
+      await withExtras();
+      const license = await withPlan();
+      const storage = await start("bank", { choice: "storage:plus25" });
+      const sale = storage.ok ? storage.sale : null!;
+      const months = monthsLeft(license.expiresAt, NOW);
+      expect(sale).toMatchObject({ kind: "storage", item: "plus25", period: String(months), amountCents: 500 * months });
+      await confirmAgencyTransfer({ store, agency, saleId: sale.id, reference: "", actor: boss.email, encryptionKey: KEY, now: NOW });
+      const packs = await store.listStoragePacks(app.id);
+      expect(packs.map((p) => [p.gb, p.activeUntil.getTime()])).toEqual([[25, license.expiresAt.getTime()]]);
+      expect((await store.listAgencyLedger(agency.id, 10)).find((l) => l.note.startsWith("Storage"))?.amountCents).toBe(-wholesaleCents(10_000 * months, 3000));
+
+      const yalla = await start("bank", { choice: "yalla:yalla_theme" });
+      const ysale = yalla.ok ? yalla.sale : null!;
+      expect(ysale).toMatchObject({ kind: "yalla", item: "yalla_theme", period: "year", appId: null, amountCents: 7_000 });
+      const done = await confirmAgencyTransfer({ store, agency, saleId: ysale.id, reference: "", actor: boss.email, encryptionKey: KEY, now: NOW });
+      expect(done.ok && done.part.started).toBe(true);
+      expect((await store.listYallaEntitlements({ clientId: client.id })).map((e) => e.product)).toEqual(["yalla_theme"]);
+    });
+
+    it("waits when the balance is off or short, and pays the part once", async () => {
+      await withExtras();
+      const sent = await start("bank", { choice: "yalla:yalla_theme" });
+      const sale = sent.ok ? sent.sale : null!;
+      const confirmed = await confirmAgencyTransfer({ store, agency, saleId: sale.id, reference: "", actor: boss.email, encryptionKey: KEY, now: NOW });
+      expect(confirmed).toEqual({ ok: true, part: { started: false, refusal: "off" } });
+      await balanceOn(100);
+      const paid = (await store.getAgencySale(sale.id))!;
+      expect(await startAgencyPart({ store, sale: paid, actor: boss.email, encryptionKey: KEY, now: NOW })).toEqual({ started: false, refusal: "short" });
+      await store.addAgencyLedgerEntry(ledgerEntry({ agencyId: agency.id, kind: "topup", amountCents: 1_000_000, note: "Bank transfer", createdBy: "admin@yallapp.test", createdAt: NOW }));
+      expect((await startAgencyPart({ store, sale: paid, actor: boss.email, encryptionKey: KEY, now: NOW })).started).toBe(true);
+      // Once: the sale is started, nothing more is charged.
+      expect(await startAgencyPart({ store, sale: (await store.getAgencySale(sale.id))!, actor: boss.email, encryptionKey: KEY, now: NOW })).toEqual({ started: true, payment: null });
+      expect((await store.listAgencyLedger(agency.id, 10)).filter((l) => l.kind === "charge")).toHaveLength(1);
+      // Not the agency's client: refused.
+      expect(await payExtraFromBalance({ store, agency, client: { ...client, agencyId: null }, app: null, sale: paid, actor: boss.email, encryptionKey: KEY, now: NOW })).toEqual({ ok: false, refusal: "not_theirs" });
+    });
   });
 });

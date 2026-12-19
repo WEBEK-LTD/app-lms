@@ -377,7 +377,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
         />
       ) : null}
 
-      {viaAgency ? <AgencyPay store={store} agency={viaAgency} app={app} license={license} text={text} sale={typeof saleParam === "string" ? saleParam : undefined} reason={typeof saleReason === "string" ? saleReason : undefined} /> : null}
+      {viaAgency ? <AgencyPay store={store} agency={viaAgency} client={client} app={app} license={license} text={text} sale={typeof saleParam === "string" ? saleParam : undefined} reason={typeof saleReason === "string" ? saleReason : undefined} /> : null}
 
       {viaAgency ? null : (
         <KitSection

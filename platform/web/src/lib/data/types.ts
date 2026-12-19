@@ -8404,7 +8404,16 @@ export interface AgencySales {
   bank: string | null;
   /** Its own gateway, the keys encrypted (context `agency:payment:<agency id>`); null: none. */
   gateway: OwnStripePayment | OwnPaypalPayment | OwnKashierPayment | null;
+  /**
+   * Its prices for the extras, in cents of `currency`, by what they are:
+   * `addon:<id>:<billing>`, `storage:<offer id>` (a month) and
+   * `yalla:<item>`; one left out isn't offered.
+   */
+  extras?: Record<string, number>;
 }
+
+/** 92.6 What a client buys from its agency: a plan, an add-on, a storage pack, or Yalla LMS & theme. */
+export type AgencySaleKind = "plan" | "addon" | "storage" | "yalla";
 
 export type AgencySaleMethod = "bank" | "stripe" | "paypal" | "kashier";
 export type AgencySaleStatus = "pending" | "paid" | "cancelled" | "failed";
@@ -8414,11 +8423,17 @@ export interface AgencySale {
   id: string;
   agencyId: string;
   clientId: string;
-  /** The app whose plan it pays; null once the app is deleted. */
+  /** The app it is for; null once the app is deleted, and for Yalla LMS & theme (the account's). */
   appId: string | null;
-  plan: Plan;
-  /** The period paid for ("1", "12", "lifetime"…). */
+  kind: AgencySaleKind;
+  /** A plan's; null for the extras. */
+  plan: Plan | null;
+  /** The add-on's id, the storage pack's offer, or the Yalla item; null for a plan. */
+  item: string | null;
+  /** A plan's period ("1", "12", "lifetime"…), an add-on's billing ("once"…), a storage pack's months ("3"), or a Yalla item's billing ("year"). */
   period: string;
+  /** An add-on it renews (the app's add-on); null: a new one. */
+  renews: string | null;
   amountCents: number;
   currency: CatalogCurrency;
   method: AgencySaleMethod;

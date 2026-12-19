@@ -97,8 +97,9 @@ describe.skipIf(!url)("92 agencies on MySQL", () => {
   it("92.6 keeps clients' payments to their agency: paid once, started once by one payment, gone with the client", async () => {
     const { client: own } = await account("Seller");
     const agency = (await store.createAgency({ clientId: own.id, name: "Seller Studio", status: "active", tier: "tier_1", discountBp: null, noContact: false }, NOW))!;
-    await store.updateAgency(agency.id, { sales: { currency: "USD", prices: { pro: { "12": 25_000 } }, bank: "CIB", gateway: null } }, NOW);
-    expect((await store.getAgency(agency.id))?.sales).toEqual({ currency: "USD", prices: { pro: { "12": 25_000 } }, bank: "CIB", gateway: null });
+    const sales = { currency: "USD", prices: { pro: { "12": 25_000 } }, extras: { "addon:setup:12": 3_000, "yalla:bundle": 9_000 }, bank: "CIB", gateway: null };
+    await store.updateAgency(agency.id, { sales }, NOW);
+    expect((await store.getAgency(agency.id))?.sales).toEqual(sales);
     const { client } = await addAgencyClient(store, agency, { name: "D", email: `d-${randomUUID()}@mysql.test`, whatsapp: "+201001234571", siteUrl: "" }, NOW);
     const app = { ...newApp(client.id, null, NOW, "store"), appName: "D" };
     await store.createApp(app);
@@ -108,8 +109,11 @@ describe.skipIf(!url)("92 agencies on MySQL", () => {
       agencyId: agency.id,
       clientId: client.id,
       appId: app.id,
+      kind: "plan",
       plan: "pro",
+      item: null,
       period: "12",
+      renews: null,
       amountCents: 25_000,
       currency: "USD",
       method: "stripe",
@@ -134,7 +138,13 @@ describe.skipIf(!url)("92 agencies on MySQL", () => {
     expect(await store.startAgencySale(sale.id, payment.id, NOW)).toBe(true);
     expect(await store.startAgencySale(sale.id, payment.id, NOW)).toBe(false);
     expect(await store.getAgencySale(sale.id)).toMatchObject({ status: "paid", paymentId: "pi_1", planPaymentId: payment.id, paidAt: NOW, startedAt: NOW });
+    // 92.6b Yalla LMS is the account's: no app, no plan.
+    const yalla: AgencySale = { ...sale, id: newId(), appId: null, kind: "yalla", plan: null, item: "bundle", period: "year", tokenHash: null, providerRef: null, method: "bank" };
+    await store.createAgencySale(yalla);
+    expect(await store.getAgencySale(yalla.id)).toEqual(yalla);
+    expect((await store.listAgencySales({ clientId: client.id, limit: 5 })).map((s) => s.kind).sort()).toEqual(["plan", "yalla"]);
     await pool.query("DELETE FROM clients WHERE id = ?", [client.id]);
     expect(await store.getAgencySale(sale.id)).toBeNull();
+    expect(await store.getAgencySale(yalla.id)).toBeNull();
   });
 });

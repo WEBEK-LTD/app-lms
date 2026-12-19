@@ -196,6 +196,15 @@ test("92.6 the agency sets how its clients pay it: bank transfer details and its
   await expect(own).toHaveURL(/saved=gateway/);
   await expect(own.getByRole("main")).not.toContainText("sk_test_51AgencyKeyForE2e000000");
   await expect(own.locator("[data-agency-gateway]").getByLabel(/Secret key/)).toHaveValue("");
+
+  // 92.6b Its own prices for Yalla LMS, beside what it costs it; empty ones aren't sold.
+  const extras = own.locator("[data-agency-extras]");
+  await expect(extras).toContainText("Add-ons, storage and Yalla LMS");
+  await extras.locator('input[name="extra:yalla:yalla_lms"]').fill("1500");
+  await own.locator("[data-agency-prices]").getByRole("button", { name: "Save prices" }).click();
+  await expect(own).toHaveURL(/saved=prices/);
+  await expect(own.locator('[data-agency-extras] input[name="extra:yalla:yalla_lms"]')).toHaveValue(/^1,?500(\.00)?$/);
+  await expect(own.locator('[data-agency-extras] input[name="extra:yalla:bundle"]')).toHaveValue("");
 });
 
 test("our team ends the agency: its client is Yallapp's own and told by email", async () => {

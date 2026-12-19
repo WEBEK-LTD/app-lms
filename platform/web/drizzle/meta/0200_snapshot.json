@@ -1,7 +1,7 @@
 {
   "version": "5",
   "dialect": "mysql",
-  "id": "8b24d5b6-537c-4963-9888-43bf651e98da",
+  "id": "bdd2bb93-a424-4282-bc3a-69e4895c750c",
   "prevId": "a908e8fb-3548-4726-ac14-be8cfbeaa2f8",
   "tables": {
     "account_deletion_requests": {
@@ -913,11 +913,26 @@
           "notNull": false,
           "autoincrement": false
         },
+        "kind": {
+          "name": "kind",
+          "type": "varchar(16)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'plan'"
+        },
         "plan": {
           "name": "plan",
           "type": "varchar(16)",
           "primaryKey": false,
-          "notNull": true,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "item": {
+          "name": "item",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": false,
           "autoincrement": false
         },
         "period": {
@@ -925,6 +940,13 @@
           "type": "varchar(16)",
           "primaryKey": false,
           "notNull": true,
+          "autoincrement": false
+        },
+        "renews": {
+          "name": "renews",
+          "type": "varchar(36)",
+          "primaryKey": false,
+          "notNull": false,
           "autoincrement": false
         },
         "amount_cents": {

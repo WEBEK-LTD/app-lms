@@ -2,14 +2,14 @@ import { cancelMyTransferAction, payAgencySaleAction } from "@/app/actions/agenc
 import { SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { KitCallout, KitSection } from "@/components/studio-page";
-import { agencyOffers, saleMethods, saleState, salesOf } from "@/lib/agencies/sales";
-import { periodLabel } from "@/lib/billing/periods";
+import { addonText } from "@/lib/addons/catalog";
+import { agencyOffersFor, saleMethods, saleState, salesOf, saleTitles } from "@/lib/agencies/sales";
 import { formatCents } from "@/lib/catalog/money";
 import type { DashboardText } from "@/lib/dashboard-lang";
 import type { DataStore } from "@/lib/data/store";
-import type { Agency, App, License } from "@/lib/data/types";
+import type { Agency, App, Client, License } from "@/lib/data/types";
 import { PROVIDER_NAME, providerTakes } from "@/lib/payments/provider";
-import { getPlans } from "@/lib/settings/platform";
+import { salePeriodText } from "./sale-period";
 
 const REASON_KEY = {
   waiting: "agency.clientErrWaiting",
@@ -20,15 +20,18 @@ const REASON_KEY = {
   lifetime: "agency.errLifetime",
 } as const;
 
+const KIND_KEY = { addon: "agency.kindAddon", storage: "agency.kindStorage", yalla: "agency.kindYalla" } as const;
+
 /**
  * 92.6 The plan page of a client under an agency: the agency's own prices
- * for this app, and how to pay the agency (its bank details, or its own
+ * for this app (92.6b and the add-ons, storage and Yalla LMS it sells), and how to pay the agency (its bank details, or its own
  * gateway); a transfer waiting for the agency, or a payment waiting for its
  * part. Yallapp's prices and card payment aren't shown to them.
  */
 export async function AgencyPay({
   store,
   agency,
+  client,
   app,
   license,
   text,
@@ -37,22 +40,27 @@ export async function AgencyPay({
 }: {
   store: DataStore;
   agency: Agency;
+  client: Client;
   app: App | null;
   license: License | null;
   text: DashboardText;
   sale?: string;
   reason?: string;
 }) {
-  const { t, k, lang } = text;
+  const { t, lang } = text;
   const now = new Date();
   const sales = salesOf(agency);
-  const plans = await getPlans(store);
-  const offers = agencyOffers(sales, plans, app, license, now);
+  const offers = await agencyOffersFor(store, { agency, client, app, license, now });
   const methods = saleMethods(sales);
   const card = methods.card && sales && providerTakes(methods.card, sales.currency) ? methods.card : null;
-  const recent = app ? (await store.listAgencySales({ appId: app.id, limit: 10 })).filter((s) => s.agencyId === agency.id) : [];
-  const transfer = recent.find((s) => s.method === "bank" && s.status === "pending") ?? null;
+  // This app's, and the account's Yalla LMS.
+  const mine = (await store.listAgencySales({ clientId: client.id, limit: 30 })).filter((s) => s.agencyId === agency.id);
+  const recent = mine.filter((s) => s.appId === null || s.appId === app?.id);
+  // One transfer at a time for the whole account (whichever app it was for).
+  const transfer = mine.find((s) => s.method === "bank" && s.status === "pending") ?? null;
   const waiting = recent.find((s) => saleState(s) === "waiting") ?? null;
+  const titles = await saleTitles(store, transfer ? [transfer] : [], lang);
+  const offerName = (offer: (typeof offers)[number]) => (offer.addon ? addonText(offer.addon, lang).name : offer.name);
   const money = (cents: number, currency: string) => formatCents(cents, currency, lang, { exact: true });
   const name = agency.name;
   const error = saleParam === "error" ? (reason && reason in REASON_KEY ? t(REASON_KEY[reason as keyof typeof REASON_KEY], { agency: name }) : t("agency.clientErr", { agency: name })) : "";
@@ -90,7 +98,7 @@ export async function AgencyPay({
       {transfer ? (
         <div className="flex flex-col gap-3 rounded-2xl bg-(--sp-soft) p-4" data-agency-transfer="">
           <p className="m-0 text-[15px]">
-            {t("agency.clientWaitingTransfer", { amount: money(transfer.amountCents, transfer.currency), plan: plans[transfer.plan]?.name ?? transfer.plan, agency: name })}
+            {t("agency.clientWaitingTransfer", { amount: money(transfer.amountCents, transfer.currency), plan: `${titles.get(transfer.id) ?? ""} · ${salePeriodText(transfer.kind, transfer.period, text)}`, agency: name })}
           </p>
           {sales?.bank ? <p className="m-0 text-[14px] whitespace-pre-line text-(--sp-muted)">{sales.bank}</p> : null}
           <form action={cancelMyTransferAction}>
@@ -107,13 +115,14 @@ export async function AgencyPay({
             <legend className="sr-only">{t("agency.choosePlan")}</legend>
             {offers.map((offer, i) => (
               <label
-                key={`${offer.plan.id}:${offer.period}`}
+                key={offer.key}
                 className="flex cursor-pointer items-start gap-3 rounded-xl border border-(--sp-line) p-4 transition-colors has-[:checked]:border-accent has-[:checked]:bg-(--sp-surface)"
               >
-                <input type="radio" name="choice" value={`${offer.plan.id}:${offer.period}`} defaultChecked={i === 0} required className="mt-1" />
+                <input type="radio" name="choice" value={offer.key} defaultChecked={i === 0} required className="mt-1" />
                 <span className="flex min-w-0 flex-col gap-0.5">
+                  {offer.kind !== "plan" ? <span className="text-[12.5px] font-semibold text-(--sp-muted)">{t(KIND_KEY[offer.kind])}</span> : null}
                   <span className="font-semibold">
-                    <bdi>{offer.plan.name}</bdi> · {k(periodLabel(offer.period))}
+                    <bdi>{offerName(offer)}</bdi> · {salePeriodText(offer.kind, offer.period, text)}
                   </span>
                   <span className="text-[18px] font-bold tabular-nums" dir="ltr">
                     {money(offer.cents, sales!.currency)}

@@ -1,6 +1,7 @@
 import { plansIn } from "@/lib/marketing-lang";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import { deleteMediaAction, setMediaPublicAction } from "@/app/actions/media";
 import { CopyButton } from "@/components/copy-button";
 import { SubmitButton } from "@/components/form";
@@ -11,6 +12,7 @@ import { KitCallout, KitEmpty, KitFold, KitHeader, KitHero, KitMore, KitNext, Ki
 import { KitInspectorBody, KitInspectorFacts, KitInspectorHead, KitInspectorPart } from "@/components/studio-page/parts";
 import { KitTable, type KitTableRow } from "@/components/studio-page/table";
 import { appLabel } from "@/lib/app/label";
+import { licensePath } from "@/lib/studio/section";
 import { contextCan, requireClient } from "@/lib/auth/session";
 import { OwnerOnly } from "@/components/owner-only";
 import { dashboardText } from "@/lib/dashboard-lang";
@@ -91,6 +93,8 @@ export default async function MediaPage({ searchParams }: PageProps<"/dashboard/
     priceView(store, client),
   ]);
   const offers = cardOffers(packOffers(packsSetting?.value), account?.provider ?? null, view);
+  // 92.6b A client under an active agency buys storage from its agency, at its prices (its plan page), never from Yallapp.
+  const viaAgency = client.agencyId ? await store.getAgency(client.agencyId).then((a) => (a?.status === "active" ? a : null)) : null;
   const buyBlocked = cannotBuy(license, now);
   const limit = usage.limitBytes;
   const share = limit === null ? 0 : Math.min(1, usage.share);
@@ -357,7 +361,14 @@ export default async function MediaPage({ searchParams }: PageProps<"/dashboard/
               {t("media.biggerText")}
             </UpgradeHint>
           ) : null}
-          {buyBlocked ? (
+          {viaAgency ? (
+            <p className="m-0 flex flex-wrap items-center gap-3 text-[15px] text-(--sp-muted)" data-storage-agency="">
+              {t("agency.clientExtrasThrough", { agency: viaAgency.name })}
+              <Link href={`${licensePath(app)}#agency-pay`} className={kit.quiet}>
+                {t("agency.clientBuyThrough", { agency: viaAgency.name })}
+              </Link>
+            </p>
+          ) : buyBlocked ? (
             <p className="m-0 text-[15px] text-(--sp-muted)">{k(buyBlocked)}</p>
           ) : offers.length && account && license ? (
             <KitFold icon="add_circle" summary={t("media.choosePack")} open={usage.over || payment === "failed" ? true : undefined} data-buy-storage="">
