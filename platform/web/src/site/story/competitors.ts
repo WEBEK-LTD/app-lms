@@ -328,6 +328,8 @@ const BY_STORY: Record<StoryId, (keyof typeof COLUMNS)[]> = {
   computers: ["tapcart", "appmysite", "mobiloud"],
   // 266 The car showroom: the same app builders, which make an app from a shop's or a dealer's website.
   "car-showroom": ["tapcart", "appmysite", "mobiloud"],
+  // 289 The fashion marketplace: the companies that sell multi-vendor marketplace software.
+  "fashion-marketplace": ["yelo", "deonde", "sixammart"],
 };
 
 export function competitorsOf(story: StoryId): CompareColumn[] {
@@ -475,6 +477,14 @@ export const YALLAPP: Record<StoryId, Pick<CompareColumn, "kind" | "apps" | "own
     ownName: { en: "Yes: your name, your icon, your store accounts", ar: "نعم: اسمك وأيقونتك وحساباتك في المتاجر", tr: "Evet: adınız, simgeniz, mağaza hesaplarınız" },
     pricing: { en: "A Studio plan; rentals paid to your own account, no share of them", ar: "باقة Studio؛ والإيجارات تُدفع في حسابك، بلا نسبة منها", tr: "Bir Studio paketi; kiralamalar kendi hesabınıza, onlardan pay yok" },
     arabic: { en: "Yes: Arabic, right to left, in the app and in Studio", ar: "نعم: العربية من اليمين لليسار، في التطبيق وفي Studio", tr: "Evet: Arapça, sağdan sola, uygulamada ve Studio'da" },
+  },
+  // 289 The fashion marketplace: a Studio bundle on the store engine.
+  "fashion-marketplace": {
+    kind: { en: "A Yallapp Studio bundle", ar: "باقة من Yallapp Studio", tr: "Bir Yallapp Studio paketi" },
+    apps: { en: "The customers' app, the boutiques' web panel, and your dashboard and Yallapp Business", ar: "تطبيق العملاء، ولوحة البوتيكات على الويب، ولوحتك وYallapp Business", tr: "Müşteri uygulaması, butiklerin web paneli, sizin paneliniz ve Yallapp Business" },
+    ownName: { en: "Yes: your name, your icon, your store accounts", ar: "نعم: اسمك وأيقونتك وحساباتك في المتاجر", tr: "Evet: adınız, simgeniz, mağaza hesaplarınız" },
+    pricing: { en: "A Studio plan; payments to your own account, no share of your sales", ar: "باقة Studio؛ والمدفوعات في حسابك، بلا نسبة من مبيعاتك", tr: "Bir Studio paketi; ödemeler kendi hesabınıza, satışlarınızdan pay yok" },
+    arabic: { en: "Yes: Arabic, right to left, in the app, the panels and Studio", ar: "نعم: العربية من اليمين لليسار، في التطبيق واللوحات وStudio", tr: "Evet: Arapça, sağdan sola, uygulamada, panellerde ve Studio'da" },
   },
 };
 

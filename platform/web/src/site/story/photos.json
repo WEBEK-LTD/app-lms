@@ -1332,5 +1332,98 @@
         "title": "White BMW by the sidewalk (Unsplash)"
       }
     }
+  ],
+  "fashion-marketplace": [
+    {
+      "slot": "fashion-hero",
+      "src": "/stories/fashion-marketplace/fashion-hero.jpg",
+      "width": 900,
+      "height": 600,
+      "credit": {
+        "creator": "The Lazy Artist Gallery",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://stocksnap.io/photo/fashion-woman-1CXI0CSPE5",
+        "title": "Fashion Woman"
+      }
+    },
+    {
+      "slot": "fashion-street",
+      "src": "/stories/fashion-marketplace/fashion-street.jpg",
+      "width": 720,
+      "height": 900,
+      "credit": {
+        "creator": "Dana Tentis",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://stocksnap.io/photo/stylish-street-VCGZBOCSLN",
+        "title": "Stylish Street"
+      }
+    },
+    {
+      "slot": "fashion-rack",
+      "src": "/stories/fashion-marketplace/fashion-rack.jpg",
+      "width": 900,
+      "height": 600,
+      "credit": {
+        "creator": "Charisse Kenion",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://stocksnap.io/photo/dress-white-0TGREM1T78",
+        "title": "Dress White"
+      }
+    },
+    {
+      "slot": "fashion-dress",
+      "src": "/stories/fashion-marketplace/fashion-dress.jpg",
+      "width": 720,
+      "height": 900,
+      "credit": {
+        "creator": "Daria Shevtsova",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://stocksnap.io/photo/woman-jumping-2NQCKGAMDR",
+        "title": "Woman Jumping"
+      }
+    },
+    {
+      "slot": "fashion-bags",
+      "src": "/stories/fashion-marketplace/fashion-bags.jpg",
+      "width": 900,
+      "height": 562,
+      "credit": {
+        "creator": "Zeny Rosalina",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://stocksnap.io/photo/people-woman-D85KN9KIDN",
+        "title": "People Woman"
+      }
+    },
+    {
+      "slot": "fashion-evening",
+      "src": "/stories/fashion-marketplace/fashion-evening.jpg",
+      "width": 720,
+      "height": 900,
+      "credit": {
+        "creator": "Bruce Mars",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://stocksnap.io/photo/elegant-woman-AZOZVX9EEH",
+        "title": "Elegant Woman"
+      }
+    },
+    {
+      "slot": "fashion-wedding",
+      "src": "/stories/fashion-marketplace/fashion-wedding.jpg",
+      "width": 720,
+      "height": 900,
+      "credit": {
+        "creator": "The Lazy Artist Gallery",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://stocksnap.io/photo/woman-red-BXQV774BOY",
+        "title": "Woman Red"
+      }
+    }
   ]
 }

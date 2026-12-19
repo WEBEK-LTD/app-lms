@@ -71,6 +71,8 @@ export const ar: Messages = {
     storyElectronicsText: "المواصفات والمقارنة والضمان والاستبدال",
     storyCarShowroom: "تطبيق معرض سيارات",
     storyCarShowroomText: "سيارات للبيع وإيجار يُدفع في التطبيق وتجارب قيادة",
+    storyFashionMarketplace: "تطبيق سوق أزياء",
+    storyFashionMarketplaceText: "بوتيكات كثيرة وسلة واحدة ولوحة لكل بوتيك",
     studioDemo: "عرض Studio",
     studioDemoText: "جرّب تطبيقات Studio على هاتفك",
     // 106.13 Studio Market's public page, in the Studio menu and the footer.

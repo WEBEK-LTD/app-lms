@@ -77,7 +77,7 @@ export const PRODUCT_LINKS: SiteLink[] = [
   { id: "how", href: "/how-it-works", label: "How it works", description: "From sign-up to the app stores", icon: "task_alt" },
 ];
 
-const STORY_ICONS: Record<StoryId, IconName> = { school: "school", rides: "local_taxi", delivery: "local_shipping", "multi-vendor": "storefront", academy: "workspace_premium", flowers: "local_florist", clothes: "checkroom", kids: "child_care", toys: "toys", decor: "chair", crochet: "spa", furniture: "living", electronics: "devices", mobiles: "smartphone", computers: "computer", beauty: "spa", "car-showroom": "directions_car" };
+const STORY_ICONS: Record<StoryId, IconName> = { school: "school", rides: "local_taxi", delivery: "local_shipping", "multi-vendor": "storefront", academy: "workspace_premium", flowers: "local_florist", clothes: "checkroom", kids: "child_care", toys: "toys", decor: "chair", crochet: "spa", furniture: "living", electronics: "devices", mobiles: "smartphone", computers: "computer", beauty: "spa", "car-showroom": "directions_car", "fashion-marketplace": "checkroom" };
 const STORY_LABELS: Record<StoryId, [string, string]> = {
   school: ["School app", "Students, parents, teachers and staff"],
   rides: ["Ride-hailing app", "Riders, drivers and the live map"],
@@ -99,6 +99,8 @@ const STORY_LABELS: Record<StoryId, [string, string]> = {
   electronics: ["Electronics shop app", "Specs, compare, warranty and trade-in"],
   // 266
   "car-showroom": ["Car showroom app", "Cars for sale, rentals paid in the app and test drives"],
+  // 289
+  "fashion-marketplace": ["Fashion marketplace app", "Many boutiques, one bag and a panel for each boutique"],
 };
 
 /** The Studio story pages, for the Studio menu and the footer. */
@@ -167,6 +169,7 @@ export function siteNavFor(lang: Lang, m: Messages["nav"]): SiteNavEntry[] {
     "story-computers": [m.storyComputers, m.storyComputersText],
     "story-electronics": [m.storyElectronics, m.storyElectronicsText],
     "story-car-showroom": [m.storyCarShowroom, m.storyCarShowroomText],
+    "story-fashion-marketplace": [m.storyFashionMarketplace, m.storyFashionMarketplaceText],
     pricing: [m.pricing],
     demo: [m.demo],
     resources: [m.resources],
@@ -195,6 +198,6 @@ export function siteNavFor(lang: Lang, m: Messages["nav"]): SiteNavEntry[] {
 
 /** The footer's Studio column in a language: the apps made in Studio. */
 export function storyLinksFor(lang: Lang, m: Messages["nav"]): { id: string; href: string; label: string }[] {
-  const label: Record<StoryId, string> = { school: m.storySchool, rides: m.storyRides, delivery: m.storyDelivery, "multi-vendor": m.storyMultiVendor, academy: m.storyAcademy, flowers: m.storyFlowers, clothes: m.storyClothes, kids: m.storyKids, toys: m.storyToys, decor: m.storyDecor, crochet: m.storyCrochet, furniture: m.storyFurniture, electronics: m.storyElectronics, mobiles: m.storyMobiles, computers: m.storyComputers, beauty: m.storyBeauty, "car-showroom": m.storyCarShowroom };
+  const label: Record<StoryId, string> = { school: m.storySchool, rides: m.storyRides, delivery: m.storyDelivery, "multi-vendor": m.storyMultiVendor, academy: m.storyAcademy, flowers: m.storyFlowers, clothes: m.storyClothes, kids: m.storyKids, toys: m.storyToys, decor: m.storyDecor, crochet: m.storyCrochet, furniture: m.storyFurniture, electronics: m.storyElectronics, mobiles: m.storyMobiles, computers: m.storyComputers, beauty: m.storyBeauty, "car-showroom": m.storyCarShowroom, "fashion-marketplace": m.storyFashionMarketplace };
   return STORY_IDS.map((id) => ({ id: `story-${id}`, href: localePath(lang, storyPath(id)), label: label[id] }));
 }
