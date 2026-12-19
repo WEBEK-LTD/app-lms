@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { agencyRunBy } from "@/lib/agencies/service";
+import { agencyRunBy } from "@/lib/agencies/access";
 import { agencyDiscountBp, loadAgencyTiers, percentOf, tierOf } from "@/lib/agencies/tiers";
 import { requireClient, type ClientContext } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";

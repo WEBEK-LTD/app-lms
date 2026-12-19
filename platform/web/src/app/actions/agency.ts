@@ -34,15 +34,6 @@ export async function openAgencyClientAction(formData: FormData): Promise<void> 
   redirect("/dashboard");
 }
 
-/** Back to the agency's own account and its panel. */
-export async function backToAgencyAction(): Promise<void> {
-  const user = await getCurrentUser();
-  if (!user) redirect("/sign-in");
-  const run = await agencyRunBy(await getStore(), user);
-  if (run) await chooseBusiness(run.business.client.id);
-  redirect(run ? "/dashboard/agency" : "/dashboard");
-}
-
 /** Adds a client under the agency and sends them the email to set their password. */
 export async function addAgencyClientAction(_: FormState, formData: FormData): Promise<FormState> {
   const user = await getCurrentUser();

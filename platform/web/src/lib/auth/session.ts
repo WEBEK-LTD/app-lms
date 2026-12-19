@@ -11,7 +11,7 @@ import { adminRoleOf } from "../admin/team";
 import { ipFromHeaders } from "../http";
 import { appState, clientAccountState, type AccountState } from "../license/status";
 import { businessesOf, businessName } from "../team/service";
-import { agencyBusinessFor } from "../agencies/service";
+import { agencyBusinessFor } from "../agencies/access";
 import { OWNER_ACCESS, scopedApps, teamCan, type TeamAccess, type TeamPermission, type TeamRole } from "../team/permissions";
 import { randomToken, sha256Hex } from "../crypto/tokens";
 import { recordStaffAction } from "../admin/staff-trail";
