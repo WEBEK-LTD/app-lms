@@ -13,6 +13,7 @@ import '../shared/account/profile_screen.dart';
 import '../shared/shared_routes.dart';
 import 'data/cart_controller.dart';
 import 'screens/bouquet_builder_screen.dart';
+import 'screens/boutiques_screen.dart';
 import 'screens/cart_screen.dart';
 import 'screens/compare_screen.dart';
 import 'screens/pc_builder_screen.dart';
@@ -176,6 +177,23 @@ List<RouteBase> _pushedRoutes() => [
   GoRoute(
     path: Paths.wishlist,
     pageBuilder: (context, state) => appPage(state, const WishlistScreen()),
+  ),
+  // 289 The store's boutiques, and a boutique with its products.
+  GoRoute(
+    path: Paths.boutiques,
+    pageBuilder: (context, state) => appPage(state, const BoutiquesScreen()),
+    routes: [
+      GoRoute(
+        path: ':id',
+        pageBuilder: (context, state) {
+          final id = intParam(state, 'id');
+          return appPage(
+            state,
+            id == null ? const NotFoundScreen() : BoutiqueScreen(vendorId: id),
+          );
+        },
+      ),
+    ],
   ),
   // 162 Build your bouquet.
   GoRoute(

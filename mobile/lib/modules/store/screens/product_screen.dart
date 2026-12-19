@@ -24,6 +24,7 @@ import '../data/cart_controller.dart';
 import '../data/store_providers.dart';
 import '../../../core/widgets/sale_widgets.dart';
 import '../widgets/addon_widgets.dart';
+import '../widgets/boutique_widgets.dart';
 import '../widgets/gift_checkout.dart' show ownedTitle;
 import '../widgets/option_sheet.dart';
 import '../widgets/product_widgets.dart';
@@ -690,6 +691,11 @@ class _ProductViewState extends ConsumerState<_ProductView> {
                     ),
                   ),
                 ),
+                // 289 The boutique it is from, opening the boutique.
+                if (product.summary.vendor case final vendor?) ...[
+                  const SizedBox(height: 10),
+                  ProductBoutiqueChip(vendor: vendor),
+                ],
                 const SizedBox(height: 8),
                 ProductPriceLabel(price, size: 20),
                 // 131 Its sale: the share off, the countdown to its end and

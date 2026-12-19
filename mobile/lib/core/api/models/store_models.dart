@@ -1,4 +1,5 @@
 import 'addon_models.dart';
+import 'boutique_models.dart';
 import 'bouquet_models.dart';
 import 'commerce_models.dart';
 import 'config_models.dart';
@@ -501,6 +502,7 @@ class ProductSummary {
     this.addon = false,
     this.specLine,
     this.specs = const [],
+    this.vendor,
   });
 
   factory ProductSummary.fromJson(Json json) => ProductSummary(
@@ -522,7 +524,12 @@ class ProductSummary {
     addon: boolOr(json, 'addon', false),
     specLine: optString(json, 'spec_line'),
     specs: ProductSpec.listFrom(json['specs']),
+    vendor: ProductVendor.tryParse(json['vendor']),
   );
+
+  /// 289 The boutique it is from; null for the store's own (and from
+  /// apps without boutiques and older servers).
+  final ProductVendor? vendor;
 
   /// 211 Its key specs in a line ("256 GB · 6.7″ OLED · 5G"); null: none.
   final String? specLine;
@@ -993,6 +1000,7 @@ class CartQuote {
     this.deliveryProblem,
     this.display,
     this.charge,
+    this.vendors = const [],
   });
 
   factory CartQuote.fromJson(Json json) => CartQuote(
@@ -1028,7 +1036,12 @@ class CartQuote {
         : null,
     display: DisplayMoney.tryParse(json['display']),
     charge: CartCharge.tryParse(json['charge']),
+    vendors: CartVendor.listFrom(json['vendors']),
   );
+
+  /// 289 The boutiques of its lines, in the order they first appear; empty
+  /// when every line is the store's own (and from older servers).
+  final List<CartVendor> vendors;
 
   /// 135.5 The subtotal and total in the customer's currency; null when none.
   /// 161 And the discount, shipping, taxes and the slot's fee.
@@ -1131,6 +1144,7 @@ class CartQuoteLine {
     this.addon = false,
     this.addonOf,
     this.bouquet,
+    this.vendorId,
   });
 
   factory CartQuoteLine.fromJson(Json json) => CartQuoteLine(
@@ -1152,7 +1166,11 @@ class CartQuoteLine {
     addon: boolOr(json, 'addon', false),
     addonOf: optInt(json, 'addon_of'),
     bouquet: BouquetPart.tryParse(json['bouquet']),
+    vendorId: cartLineVendorId(json),
   );
+
+  /// 289 The boutique it is from; null: the store's own.
+  final int? vendorId;
 
   /// 131 A gift add-on's line, and the product of the line it goes with.
   final bool addon;

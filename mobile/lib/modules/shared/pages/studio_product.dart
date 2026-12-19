@@ -19,6 +19,7 @@ import '../../../core/widgets/sale_widgets.dart';
 import '../../lms/courses/community_widgets.dart' show StarRow;
 import '../../lms/lesson/content/html_content.dart';
 import '../../store/data/cart_controller.dart';
+import '../../store/widgets/boutique_widgets.dart';
 import '../../store/widgets/option_sheet.dart';
 import '../../store/widgets/product_details.dart';
 import '../../store/widgets/product_widgets.dart';
@@ -584,6 +585,11 @@ class _Title extends ConsumerWidget {
             ).merge(style),
           ),
         ),
+        // 289 The boutique it is from, opening the boutique.
+        if (summary.vendor case final vendor?) ...[
+          const SizedBox(height: 8),
+          ProductBoutiqueChip(vendor: vendor),
+        ],
         if (rated) ...[
           const SizedBox(height: 6),
           GestureDetector(

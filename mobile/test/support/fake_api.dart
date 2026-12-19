@@ -1090,6 +1090,27 @@ class FakeApi implements YallappApi {
     );
   }
 
+  /// 289 The store's boutiques (`GET /store/vendors`); empty: none.
+  List<Map<String, dynamic>> storeVendors = [];
+
+  @override
+  Future<List<StoreVendor>> listStoreVendors() =>
+      _answer('listStoreVendors', () => StoreVendor.listFrom(storeVendors));
+
+  @override
+  Future<StoreVendor> getStoreVendor(int vendorId) =>
+      _answer('getStoreVendor', () {
+        final json = storeVendors.where((v) => v['id'] == vendorId).firstOrNull;
+        if (json == null) {
+          throw const ApiException(
+            code: 'not_found',
+            message: 'Boutique not found.',
+            statusCode: 404,
+          );
+        }
+        return StoreVendor.tryParse(json)!;
+      });
+
   /// 211 The last trade-in request sent.
   Map<String, String>? lastTradeIn;
 

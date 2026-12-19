@@ -14494,4 +14494,53 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get showroomNotFound => 'لم نعثر على هذا. ربما أُزيل.';
+
+  @override
+  String get boutiquesTitle => 'البوتيكات';
+
+  @override
+  String get boutiquesLoading => 'جارٍ تحميل البوتيكات';
+
+  @override
+  String get boutiquesEmptyTitle => 'لا بوتيكات بعد';
+
+  @override
+  String get boutiquesEmptyMessage => 'ستظهر هنا بوتيكات المتجر.';
+
+  @override
+  String boutiqueProductCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count منتج',
+      many: '$count منتجًا',
+      few: '$count منتجات',
+      two: 'منتجان',
+      one: 'منتج واحد',
+      zero: 'لا منتجات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boutiqueFrom(String name) {
+    return 'من $name';
+  }
+
+  @override
+  String boutiqueOpen(String name) {
+    return 'افتح $name';
+  }
+
+  @override
+  String get boutiqueNoProductsTitle => 'لا منتجات هنا بعد';
+
+  @override
+  String get boutiqueNoProductsMessage =>
+      'لم يُضف هذا البوتيك منتجات بعد. عُد قريبًا.';
+
+  @override
+  String boutiqueSubtotal(String name, String amount) {
+    return '$name: $amount';
+  }
 }

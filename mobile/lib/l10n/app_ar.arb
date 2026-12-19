@@ -3757,5 +3757,15 @@
   "showroomNoSavedMessage": "اضغط على القلب في أي سيارة لتحفظها هنا.",
   "showroomBrowseCars": "تصفّح السيارات",
   "noNotificationsMessageShowroom": "ستظهر هنا أخبار إيجاراتك وتجارب القيادة والعروض.",
-  "showroomNotFound": "لم نعثر على هذا. ربما أُزيل."
+  "showroomNotFound": "لم نعثر على هذا. ربما أُزيل.",
+  "boutiquesTitle": "البوتيكات",
+  "boutiquesLoading": "جارٍ تحميل البوتيكات",
+  "boutiquesEmptyTitle": "لا بوتيكات بعد",
+  "boutiquesEmptyMessage": "ستظهر هنا بوتيكات المتجر.",
+  "boutiqueProductCount": "{count, plural, =0{لا منتجات} =1{منتج واحد} =2{منتجان} few{{count} منتجات} many{{count} منتجًا} other{{count} منتج}}",
+  "boutiqueFrom": "من {name}",
+  "boutiqueOpen": "افتح {name}",
+  "boutiqueNoProductsTitle": "لا منتجات هنا بعد",
+  "boutiqueNoProductsMessage": "لم يُضف هذا البوتيك منتجات بعد. عُد قريبًا.",
+  "boutiqueSubtotal": "{name}: {amount}"
 }

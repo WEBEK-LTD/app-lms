@@ -268,6 +268,10 @@ abstract final class Paths {
 
   /// 212 A store's wishlist.
   static const wishlist = '/wishlist';
+
+  /// 289 A store's boutiques, and one boutique with its products.
+  static const boutiques = '/boutiques';
+  static String boutique(int id) => '/boutiques/$id';
   static String service(int id) => '/service/$id';
   static String appointment(int id) => '/appointment/$id';
   static String listing(int id) => '/listing/$id';
