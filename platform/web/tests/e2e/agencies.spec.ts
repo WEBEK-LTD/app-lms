@@ -113,11 +113,11 @@ test("the agency adds a client, opens its dashboard and goes back", async () => 
   await expect(own).toHaveURL(/\/agency$/);
   await expect(own.locator("[data-working-as-agency]")).toHaveCount(0);
 
-  // "Your own apps": the agency's own account in the regular dashboard.
+  // "Your own apps": the agency's own account, in the regular dashboard (its start, without apps of its own yet), with the way back.
   await own.getByRole("link", { name: "Your own apps" }).click();
-  await expect(own).toHaveURL(/\/dashboard$/);
+  await expect(own).toHaveURL(/\/start$/);
   await expect(own.locator("[data-working-as-agency]")).toHaveCount(0);
-  await own.getByRole("link", { name: "Agency dashboard" }).click();
+  await own.locator("[data-start-agency]").click();
   await expect(own).toHaveURL(/\/agency$/);
 });
 
