@@ -12,6 +12,9 @@ import { boardData } from "@/lib/market/panel-board";
 import { fill, PANEL_WORDS, panelLang, type PanelLang, type PanelWords } from "@/lib/market/panel-words";
 import { addDaysOffAction, addStaffAction, bulkPhotosAction, removeDaysOffAction, saveHoursAction, createOfferAction, fetchLinksAction, importAction, offerStateAction, removePhotoAction, requestPanelCode, uploadPhotoAction, saveDeliveryAction, saveStockAction, signOutOfPanel, toggleStaffAction, verifyPanelCode } from "./actions";
 import { vendorDelivery } from "@/lib/market/delivery";
+import { listBoutiques } from "@/lib/catalog/boutiques";
+import { boutiquePanelContext } from "@/lib/catalog/boutique-panel";
+import { BoutiquePanelPage } from "./boutique-page";
 import { listVendorCoupons, vendorCatalogChoices, vendorCouponRules } from "@/lib/market/vendor-coupons";
 
 export const dynamic = "force-dynamic";
@@ -25,9 +28,21 @@ export default async function PartnerPanel(props: PageProps<"/partner/[appId]">)
   const w = PANEL_WORDS[lang];
   const store = await getStore();
   const app = await store.getAppById(appId);
-  if (!app || app.connector?.kind !== "restaurants") notFound();
+  // 289 A store app's boutiques have this panel too (lib/catalog/boutique-panel.ts).
+  const boutiques = app?.connector?.kind === "catalog";
+  if (!app || (app.connector?.kind !== "restaurants" && !boutiques) || (boutiques && (await listBoutiques(store, app.id)).length === 0)) notFound();
   const jar = await cookies();
+  const signIn = () => {
+    const pending = (jar.get(`${panelCookie(appId)}_pending`)?.value ?? "").split("|")[1] ?? "";
+    const step = search.step === "code" && pending ? "code" : "email";
+    const error = typeof search.error === "string" ? search.error : null;
+    return <SignIn appName={app.appName ?? ""} lang={lang} w={w} step={step} email={pending} error={error} request={requestPanelCode.bind(null, appId, lang)} verify={verifyPanelCode.bind(null, appId, lang)} />;
+  };
   const staff = await panelStaff(store, app, jar.get(panelCookie(appId))?.value, new Date());
+  if (boutiques) {
+    const bctx = staff ? await boutiquePanelContext(store, app, staff) : null;
+    return bctx ? <BoutiquePanelPage ctx={bctx} appId={appId} lang={lang} w={w} search={search} /> : signIn();
+  }
   const ctx = staff ? await panelContext(store, app, staff) : null;
   if (staff && ctx) {
     const tabs = tabsFor(staff.role);
@@ -152,10 +167,7 @@ export default async function PartnerPanel(props: PageProps<"/partner/[appId]">)
       </PartnerFrame>
     );
   }
-  const pending = (jar.get(`${panelCookie(appId)}_pending`)?.value ?? "").split("|")[1] ?? "";
-  const step = search.step === "code" && pending ? "code" : "email";
-  const error = typeof search.error === "string" ? search.error : null;
-  return <SignIn appName={app.appName ?? ""} lang={lang} w={w} step={step} email={pending} error={error} request={requestPanelCode.bind(null, appId, lang)} verify={verifyPanelCode.bind(null, appId, lang)} />;
+  return signIn();
 }
 
 function SignIn({ appName, lang, w, step, email, error, request, verify }: { appName: string; lang: PanelLang; w: PanelWords; step: "email" | "code"; email: string; error: string | null; request: (f: FormData) => Promise<void>; verify: (f: FormData) => Promise<void> }) {

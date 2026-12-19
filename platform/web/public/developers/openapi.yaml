@@ -3990,6 +3990,10 @@ paths:
           in: query
           description: "212 In stock now only."
           schema: { type: boolean, default: false }
+        - name: vendor
+          in: query
+          description: "289 One boutique's products (`StoreVendor.id`), with the other filters, sorts and paging. Yallapp's own catalog only; `invalid_request` (400) for a value that isn't an ID."
+          schema: { type: integer, minimum: 1 }
       responses:
         '200':
           description: Products
@@ -4093,6 +4097,10 @@ paths:
         - name: search
           in: query
           schema: { type: string }
+        - name: vendor
+          in: query
+          description: "289 Of one boutique's products, as `GET /store/products`."
+          schema: { type: integer, minimum: 1 }
       responses:
         '200':
           description: The filters
@@ -4386,6 +4394,55 @@ paths:
                         name: { type: string }
                         created_at: { type: string, format: date-time }
         '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /store/vendors:
+    get:
+      tags: [Store]
+      operationId: listStoreVendors
+      summary: The store's boutiques
+      description: |
+        Roadmap 289. The boutiques selling in a store whose products are kept
+        in Yallapp (a multi-vendor clothes shop): those shown and not paused,
+        in the owner's order, each with its products' count. Empty when the
+        store has none (or its plan has no multi-vendor stores). A boutique's products
+        come with `GET /store/products?vendor={id}`.
+      security: [{}, { bearerAuth: [] }]
+      responses:
+        '200':
+          description: The boutiques
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [vendors]
+                properties:
+                  vendors:
+                    type: array
+                    items: { $ref: '#/components/schemas/StoreVendor' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
+  /store/vendors/{vendor_id}:
+    get:
+      tags: [Store]
+      operationId: getStoreVendor
+      summary: One boutique
+      description: Roadmap 289. Not found (404) when it isn't one of the store's boutiques, or is hidden or paused.
+      security: [{}, { bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/VendorId'
+      responses:
+        '200':
+          description: The boutique
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [vendor]
+                properties:
+                  vendor: { $ref: '#/components/schemas/StoreVendor' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '503': { $ref: '#/components/responses/Unavailable' }
 
   /store/cart:
     post:
@@ -17444,6 +17501,28 @@ components:
           type: array
           description: "211 Only in a list asked `with_specs`, and in `ProductDetail`: its specifications, in the shop's order."
           items: { $ref: '#/components/schemas/ProductSpec' }
+        vendor:
+          type: [object, 'null']
+          description: "289 The boutique that sells it; null: the store's own. Missing: the store has no boutiques (or isn't Yallapp's own catalog)."
+          required: [id, name, logo]
+          properties:
+            id: { type: integer }
+            name: { type: string }
+            logo: { type: [string, 'null'], format: uri }
+    StoreVendor:
+      type: object
+      description: "Roadmap 289. A boutique selling in a store (`GET /store/vendors`)."
+      required: [id, name, description, logo, cover, area, rating, ratingCount, productCount]
+      properties:
+        id: { type: integer }
+        name: { type: string, maxLength: 80 }
+        description: { type: [string, 'null'], maxLength: 500 }
+        logo: { type: [string, 'null'], format: uri }
+        cover: { type: [string, 'null'], format: uri }
+        area: { type: [string, 'null'], maxLength: 80, description: Its district or city. }
+        rating: { type: [number, 'null'], minimum: 0, maximum: 5, description: "The average of its ratings, one decimal; null: none yet." }
+        ratingCount: { type: integer }
+        productCount: { type: integer, description: Its products listed now. }
     ProductSpec:
       type: object
       required: [key, label, value]
@@ -17731,6 +17810,7 @@ components:
               digital: { type: boolean }
               addon: { type: boolean, description: "131 A gift add-on's line. Missing: false." }
               addon_of: { type: [integer, 'null'], description: "131 The product of the line this add-on goes with, as sent." }
+              vendorId: { type: [integer, 'null'], description: "289 The boutique that sells it (`StoreVendor.id`); null: the store's own. Missing: the store has no boutiques." }
               bouquet: { $ref: '#/components/schemas/BouquetPart' }
               options:
                 type: array
@@ -17743,6 +17823,20 @@ components:
                     name: { type: string, example: Large }
                     group: { type: string, example: Size }
         item_count: { type: integer }
+        vendors:
+          type: array
+          description: "289 The cart's lines by boutique (in the order each boutique's first line comes), each with its lines' subtotal; the store's own lines are in none. Missing: no line is a boutique's. Still one order, one payment and one shipping fee."
+          items:
+            type: object
+            required: [id, name, logo, subtotal]
+            properties:
+              id: { type: integer }
+              name: { type: string }
+              logo: { type: [string, 'null'], format: uri }
+              subtotal: { type: string, description: "Formatted, as the cart's `subtotal`.", example: ₺450.00 }
+              subtotal_amount: { type: string, example: '450.00' }
+              currency: { type: string, example: TRY }
+              display: { $ref: '#/components/schemas/DisplayMoney' }
         subtotal: { type: string, description: "Formatted, before shipping, taxes and coupons.", example: ₺900.00 }
         subtotal_amount: { type: string, example: '900.00' }
         currency: { type: string, example: TRY }
@@ -18603,7 +18697,7 @@ components:
         id: { type: string, maxLength: 64 }
         type:
           type: string
-          enum: [row, column, stack, grid, slider, spacer, accordion, tabs, text, image, button, icon, items, categories, video, form, map, ratings, search, divider, countdown, bullets, coupon, market, learning, live_status, school, photo_hero, map_header, tracking, greeting, stories, marquee, video_hero, parallax_banner, gallery, before_after, segments, testimonials, pricing, stats, progress, timeline, profile_card, bento, badge_text, cta_bar, flash_sale, size_chart, size_finder, swatches, quiz, delivery_slots, spec_table, compare, spec_filter, trade_in, pc_builder, listing_filters, product_gallery, product_title, product_price, product_variants, product_quantity, product_buy, product_description, product_specs, product_reviews, product_related, product_delivery]
+          enum: [row, column, stack, grid, slider, spacer, accordion, tabs, text, image, button, icon, items, categories, video, form, map, ratings, search, divider, countdown, bullets, coupon, market, learning, live_status, school, photo_hero, map_header, tracking, greeting, stories, marquee, video_hero, parallax_banner, gallery, before_after, segments, testimonials, pricing, stats, progress, timeline, profile_card, bento, badge_text, cta_bar, flash_sale, size_chart, size_finder, swatches, quiz, delivery_slots, spec_table, compare, spec_filter, trade_in, pc_builder, boutiques, listing_filters, product_gallery, product_title, product_price, product_variants, product_quantity, product_buy, product_description, product_specs, product_reviews, product_related, product_delivery]
         name: { type: [string, 'null'], maxLength: 80, description: "The owner's name for it in the editor's layers; not shown in the app. 159 What a screen reader says for an element that opens something without words of its own (a round search or bag); without it, what it opens, in the app's language." }
         children:
           type: array
@@ -18930,6 +19024,22 @@ components:
             countdown: { type: boolean, default: true }
             stock_bar: { type: boolean, default: true }
             accent: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$' }
+        boutiques:
+          type: [object, 'null']
+          description: |
+            289 For `boutiques`: the store's boutiques (`GET /store/vendors`),
+            each opening its page (its products), "See all" opening their
+            list. `style`: `rail` cards (cover, logo, name, area and rating)
+            in a row that slides, `grid` the cards two or more across, `logos`
+            their round logos with the name under them. `count` the most it
+            shows. Its title is the element's `text`, else `title`, else the
+            app's "Boutiques". The app reads the boutiques itself and hides the
+            element while the store has none (an app without boutiques, an
+            older server); apps before it skip it. Only in a store.
+          properties:
+            style: { type: string, enum: [rail, grid, logos], default: rail }
+            count: { type: integer, minimum: 1, maximum: 20, default: 8 }
+            title: { type: [string, 'null'], maxLength: 120 }
         flash:
           type: [object, 'null']
           description: "131 Filled by the servers for `flash_sale`: the sale shown (null `id` for the source's own sales)."

@@ -1261,6 +1261,13 @@
       "when": 1797406831329,
       "tag": "0196_site_editor",
       "breakpoints": true
+    },
+    {
+      "idx": 181,
+      "version": "5",
+      "when": 1797644260403,
+      "tag": "0197_boutiques",
+      "breakpoints": true
     }
   ]
 }

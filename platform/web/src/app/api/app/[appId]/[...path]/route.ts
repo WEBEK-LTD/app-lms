@@ -48,7 +48,7 @@ import { storageLimitBytes } from "@/lib/media/quota";
 import { MEDIA_CHUNK_BYTES } from "@/lib/media/signing";
 import { noteAppError } from "@/lib/watch/app-errors";
 import { isTaxiApp, taxiOn } from "@/lib/taxi/settings";
-import { foodRoutesOn, marketplaceOn } from "@/lib/market/plan";
+import { boutiquesOn, foodRoutesOn, marketplaceOn } from "@/lib/market/plan";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -209,6 +209,8 @@ async function answer(request: Request, { params }: RouteContext<"/api/app/[appI
         travel: hasFeature(plan, "travel") || app.demo === true,
         // 260 Car showrooms.
         showroom: hasFeature(plan, "car_showroom") || app.demo === true,
+        // 289 A store's boutiques, on a plan with marketplaces.
+        boutiques: boutiquesOn(app, plan),
         // 45 Lessons saved for offline viewing: offline mode in the plan and the owner's choice.
         downloads: hostedDownloadsOn(app, plan),
         // 51 Lesson videos from the Media library, signed for each request.

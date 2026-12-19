@@ -71,6 +71,8 @@ const VEHICLE: Record<StoryId, "two_wheeler" | "local_taxi" | "directions_bus" |
   electronics: "two_wheeler",
   // 266 Nor the car showroom's.
   "car-showroom": "two_wheeler",
+  // 289 Nor the fashion marketplace's.
+  "fashion-boutiques": "two_wheeler",
 };
 
 /** 266 A screen as the page shows it in its language: in Arabic, its Arabic picture where the story has one. */

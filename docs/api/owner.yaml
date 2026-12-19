@@ -226,6 +226,16 @@ tags:
       decide: full refund, part refund, compensation or no refund, as
       Dashboard › Complaints) and its places (`features.market`; Orders &
       kitchen).
+  - name: Boutiques
+    description: |
+      Roadmap 289. A store's boutiques (`features.products`; stores whose
+      products are kept in Yallapp): other shops selling in the app, each a
+      vendor with its own products, staff (who sign in to the partner panel
+      on Yallapp's site) and the owner's commission (a percentage and a
+      fixed amount per order, never more than the boutique's part of the
+      order). Listed, added and edited with Dashboard › Store › Boutiques'
+      rules, and each one's monthly statement. Adding one needs a plan with
+      marketplaces (else 403 `feature_disabled`).
   - name: School
     description: |
       Roadmap 125. A school's day (the gate's board, buses, pick-ups,
@@ -4071,6 +4081,99 @@ paths:
         '403': { $ref: '#/components/responses/AccountNotActive' }
         '404': { $ref: '#/components/responses/NotFound' }
 
+  /apps/{app_id}/boutiques:
+    get:
+      tags: [Boutiques]
+      operationId: listBoutiques
+      summary: The store's boutiques
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+      responses:
+        '200':
+          description: The boutiques, in the dashboard's order
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Boutique' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    post:
+      tags: [Boutiques]
+      operationId: createBoutique
+      summary: Add a boutique
+      description: "`name` is required; the rest as `BoutiqueInput` says. 403 `feature_disabled`: the app's plan has no marketplaces."
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BoutiqueInput' }
+      responses:
+        '201':
+          description: The boutique added
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Boutique' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/boutiques/{vendor_id}:
+    patch:
+      tags: [Boutiques]
+      operationId: updateBoutique
+      summary: Change a boutique
+      description: Only the fields sent change. `active` false hides it and its products and ends its staff's partner panel sessions; `paused` true stops selling its products.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/VendorId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BoutiqueInput' }
+      responses:
+        '200':
+          description: The boutique as it is now
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Boutique' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /apps/{app_id}/boutiques/{vendor_id}/statement:
+    get:
+      tags: [Boutiques]
+      operationId: getBoutiqueStatement
+      summary: A boutique's monthly statement
+      description: Its parts of the orders paid in the month (UTC), the order not cancelled nor refunded and the part not cancelled. `net` is what the owner owes the boutique (sales less the commission); settling is outside the app. The boutique's partner panel shows the same numbers.
+      parameters:
+        - $ref: '#/components/parameters/AppId'
+        - $ref: '#/components/parameters/VendorId'
+        - name: month
+          in: query
+          description: "\"2026-12\"; missing or invalid: this month."
+          schema: { type: string, pattern: '^\d{4}-(0[1-9]|1[0-2])$' }
+      responses:
+        '200':
+          description: The statement
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BoutiqueStatement' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountNotActive' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
   /apps/{app_id}/school/today:
     get:
       tags: [School]
@@ -4803,6 +4906,12 @@ components:
       required: true
       description: One of the signed-in client's apps (`Me.apps`).
       schema: { type: string, format: uuid }
+    VendorId:
+      name: vendor_id
+      in: path
+      required: true
+      description: 289 One of the store's boutiques.
+      schema: { type: integer }
     ConversationId:
       name: conversation_id
       in: path
@@ -5083,6 +5192,59 @@ components:
       required: [url]
       properties:
         url: { type: string, format: uri }
+
+    Boutique:
+      type: object
+      description: Roadmap 289. A boutique selling in the store.
+      required: [id, name, description, phone, area, logo_url, cover_url, commission_percent, commission_fixed, active, paused, position, products, staff]
+      properties:
+        id: { type: integer }
+        name: { type: string, maxLength: 80 }
+        description: { type: [string, 'null'], maxLength: 500 }
+        phone: { type: [string, 'null'] }
+        area: { type: [string, 'null'], maxLength: 80 }
+        logo_url: { type: [string, 'null'], format: uri }
+        cover_url: { type: [string, 'null'], format: uri }
+        commission_percent: { type: number, minimum: 0, maximum: 50, example: 12.5 }
+        commission_fixed: { oneOf: [{ $ref: '#/components/schemas/Money' }, { type: 'null' }], description: "Added to the percentage on each order's part; null: none." }
+        active: { type: boolean, description: Shown in the app. }
+        paused: { type: boolean, description: Its products aren't sold meanwhile. }
+        position: { type: integer }
+        products: { type: integer, description: Its products in the store. }
+        staff: { type: integer, description: Its staff (partner panel sign-ins). }
+    BoutiqueInput:
+      type: object
+      properties:
+        name: { type: string, maxLength: 80 }
+        description: { type: [string, 'null'], maxLength: 500 }
+        phone: { type: [string, 'null'] }
+        area: { type: [string, 'null'], maxLength: 80 }
+        commission_percent: { type: [number, string], description: "0 to 50." }
+        commission_fixed: { type: [string, number, 'null'], description: "In the store's currency, as typed (\"10.50\"); empty or null: none." }
+        active: { type: boolean }
+        paused: { type: boolean }
+        position: { type: [integer, 'null'], minimum: 0 }
+    BoutiqueStatement:
+      type: object
+      required: [boutique_id, month, orders, sales, commission, net, items]
+      properties:
+        boutique_id: { type: integer }
+        month: { type: string, example: '2026-12' }
+        orders: { type: integer }
+        sales: { $ref: '#/components/schemas/Money' }
+        commission: { $ref: '#/components/schemas/Money' }
+        net: { $ref: '#/components/schemas/Money' }
+        items:
+          type: array
+          items:
+            type: object
+            required: [order_id, paid_at, sales, commission, net]
+            properties:
+              order_id: { type: integer }
+              paid_at: { type: string, format: date-time }
+              sales: { $ref: '#/components/schemas/Money' }
+              commission: { $ref: '#/components/schemas/Money' }
+              net: { $ref: '#/components/schemas/Money' }
 
     Money:
       type: object

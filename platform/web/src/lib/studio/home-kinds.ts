@@ -25,8 +25,10 @@ export const HOME_STUDIO_KINDS: readonly { id: StudioDemoId; look: "a" | "c" }[]
  * story page and its main templates' pictures (light, and dark when the
  * site is). The car showroom, in Raya by day and Majd by night.
  */
-export const HOME_STUDIO_PAGES: readonly { id: "car_showroom"; solution: string; story: string; light: AppScreen; dark: AppScreen }[] = [
-  { id: "car_showroom", solution: "car-showroom", story: "/yallapp-studio/car-showroom", light: "showroom-raya-home", dark: "showroom-majd-home" },
+export const HOME_STUDIO_PAGES: readonly { id: "car_showroom" | "fashion_boutiques"; solution?: string; nav: "storyCarShowroom" | "storyFashionBoutiques"; story: string; light: AppScreen; dark: AppScreen }[] = [
+  // 289 The multi-boutique fashion app first, the newest: Maarad by day and by night (no solution page: its name is the menu's).
+  { id: "fashion_boutiques", nav: "storyFashionBoutiques", story: "/yallapp-studio/fashion-boutiques", light: "maarad-home", dark: "maarad-home-dark" },
+  { id: "car_showroom", solution: "car-showroom", nav: "storyCarShowroom", story: "/yallapp-studio/car-showroom", light: "showroom-raya-home", dark: "showroom-majd-home" },
 ];
 
 /** How many kinds the home shows: the heading's count. */

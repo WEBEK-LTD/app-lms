@@ -2461,6 +2461,16 @@
    "summary": "Bir aracı kaydetmeyi bırak",
    "description": null,
    "source": "4cb32688"
+  },
+  "listStoreVendors": {
+   "summary": "Mağazanın butikleri",
+   "description": "Roadmap 289. Ürünleri Yallapp'ta tutulan bir mağazada (çok satıcılı bir giyim mağazası) satış yapan butikler: gösterilen ve duraklatılmamış olanlar, sahibin sırasıyla, her biri ürün sayısıyla. Mağazanın butiği yoksa (ya da paketi çok satıcılı mağazaları kapsamıyorsa) boştur. Bir butiğin ürünleri `GET /store/products?vendor={id}` ile gelir.",
+   "source": "9f6c33a8"
+  },
+  "getStoreVendor": {
+   "summary": "Tek bir butik",
+   "description": "Roadmap 289. Mağazanın butiklerinden biri değilse ya da gizli veya duraklatılmışsa bulunamaz (404).",
+   "source": "dd2bc77e"
   }
  }
 }

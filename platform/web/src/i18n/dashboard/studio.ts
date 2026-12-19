@@ -193,6 +193,16 @@ export const en = {
   techTradeOff: "Shows in the app once the shop takes trade-ins (Store › Delivery & offers › Electronics).",
   techBuildOff: "Shows in the app once Build your PC is set up (Store › Delivery & offers › Electronics).",
   el_listing_filters: "Listing filters",
+  // 289 A store's boutiques (the element and its options).
+  el_boutiques: "Boutiques",
+  boutiquesTitle: "Title",
+  boutiquesTitleHint: "Boutiques",
+  boutiquesStyle: "Show them as",
+  boutiquesStyle_rail: "Cards in a row",
+  boutiquesStyle_grid: "A grid of cards",
+  boutiquesStyle_logos: "Logos",
+  boutiquesUnit: "boutiques",
+  boutiquesHint: "The store's boutiques open now, in your order (Store › Boutiques). Hidden in the app while the store has none.",
   // 228 The product page's elements.
   groupProduct: "Product page",
   el_product_gallery: "Product photos",
@@ -1652,6 +1662,9 @@ export const en = {
   tplText_showroom_majd: "A car showroom as a night gallery: a cover that grows under the night, New, Used and For rent hanging over it, the collection as tall photo cards, the makes running by, the cars by the day and the showroom by appointment, in bone and champagne.",
   tpl_showroom_raya: "Raya",
   tplText_showroom_raya: "A bold car showroom by day: a large headline, covers that turn by themselves, the test drive, renting and selling as tiles, the cars just arrived, renting on an ink band and selling on signal orange.",
+  // 289 Maarad, the multi-vendor clothes store.
+  tpl_clothes_maarad: "Maarad",
+  tplText_clothes_maarad: "A multi-vendor clothes store on a light editorial page: the offers running by, the search, the stories, the categories, the boutiques as cards and as logos, the flash sale with its countdown, the codes, new in, the best sellers, a campaign and each category's pieces, its sections numbered between hairlines; ink on paper with one red, and a dark mode.",
   // 130.1–130.6 The Signature looks of Sofra Eats, Zad and Sahm Express, whole projects.
   tplText_food_signature_a: "The whole app as Sofra's editorial menu: tonight's dishes set huge on a photo slider, the order on its way, the restaurants, a price list and a glass bar.",
   tplText_food_signature_b: "The whole app as Sofra's bento table: the order in a gold ring, the cuisines as a photo bento, a running band of dishes and a dark floating bar.",
@@ -2595,6 +2608,16 @@ export const ar: Messages = {
   techTradeOff: "هيظهر في التطبيق لما المحل يبدأ يستبدل الأجهزة (المتجر › التوصيل والعروض › الإلكترونيات).",
   techBuildOff: "هيظهر في التطبيق لما تجهّز «جمّع جهازك» (المتجر › التوصيل والعروض › الإلكترونيات).",
   el_listing_filters: "فلاتر المنتجات",
+  // 289 A store's boutiques (the element and its options).
+  el_boutiques: "البوتيكات",
+  boutiquesTitle: "العنوان",
+  boutiquesTitleHint: "البوتيكات",
+  boutiquesStyle: "تظهر إزاي",
+  boutiquesStyle_rail: "كروت في صف",
+  boutiquesStyle_grid: "شبكة كروت",
+  boutiquesStyle_logos: "لوجوهات",
+  boutiquesUnit: "بوتيك",
+  boutiquesHint: "بوتيكات المتجر المفتوحة دلوقتي، بترتيبك (المتجر › البوتيكات). مش بتظهر في التطبيق لو المتجر مالوش بوتيكات.",
   // 228 The product page's elements.
   groupProduct: "صفحة المنتج",
   el_product_gallery: "صور المنتج",
@@ -4029,6 +4052,9 @@ export const ar: Messages = {
   tplText_showroom_majd: "معرض سيارات على هيئة جاليري بالليل: غلاف بيكبر ببطء تحت الليل، وجديدة ومستعملة وللإيجار فوق طرفه، والمجموعة كروت صور طويلة، والماركات بتجري، والعربيات باليوم، والمعرض بموعد، بالعاجي والشمبانيا.",
   tpl_showroom_raya: "راية",
   tplText_showroom_raya: "معرض سيارات جريء بالنهار: عنوان كبير، وأغلفة بتتقلب لوحدها، وتجربة القيادة والإيجار والبيع كمربعات، واللي وصل حديثاً، والإيجار على شريط حبر والبيع على البرتقالي.",
+  // 289 Maarad, the multi-vendor clothes store.
+  tpl_clothes_maarad: "مَعرض",
+  tplText_clothes_maarad: "متجر هدوم متعدد البوتيكات على صفحة فاتحة بشكل مجلة: العروض بتجري، والبحث، والستوريز، والأقسام، والبوتيكات كروت ولوجوهات، والفلاش سيل بعدّاده، والأكواد، والجديد، والأكثر مبيعاً، وحملة، وقطع كل قسم، وكل جزء برقمه بين خطوط رفيعة؛ حبر على ورق بلون أحمر واحد، ووضع داكن.",
   // 130.1–130.6 The Signature looks of Sofra Eats, Zad and Sahm Express, whole projects.
   tplText_food_signature_a: "التطبيق كله بمنيو سفرة على طريقة المجلات: أطباق الليلة بخط كبير على سلايدر صور، والطلب اللي في الطريق، والمطاعم، وقايمة أسعار، وشريط زجاجي.",
   tplText_food_signature_b: "التطبيق كله بسفرة بنتو: الطلب جوه دايرة دهبي، والمطابخ كبنتو صور، وشريط أطباق بيتحرك، وشريط عائم غامق.",
@@ -4964,6 +4990,16 @@ export const tr: Messages = {
   techTradeOff: "Mağaza takas almaya başladığında uygulamada görünür (Mağaza › Teslimat ve teklifler › Elektronik).",
   techBuildOff: "Bilgisayarını topla kurulduğunda uygulamada görünür (Mağaza › Teslimat ve teklifler › Elektronik).",
   el_listing_filters: "Ürün filtreleri",
+  // 289 A store's boutiques (the element and its options).
+  el_boutiques: "Butikler",
+  boutiquesTitle: "Başlık",
+  boutiquesTitleHint: "Butikler",
+  boutiquesStyle: "Gösterim",
+  boutiquesStyle_rail: "Yan yana kartlar",
+  boutiquesStyle_grid: "Kart ızgarası",
+  boutiquesStyle_logos: "Logolar",
+  boutiquesUnit: "butik",
+  boutiquesHint: "Mağazanın şu an açık butikleri, sizin sıranızla (Mağaza › Butikler). Mağazanın butiği yokken uygulamada görünmez.",
   // 228 The product page's elements.
   groupProduct: "Ürün sayfası",
   el_product_gallery: "Ürün fotoğrafları",
@@ -6396,6 +6432,9 @@ export const tr: Messages = {
   tplText_showroom_majd: "Bir gece galerisi gibi otomobil galerisi: gecenin altında yavaşça büyüyen bir kapak, üzerinde Sıfır, İkinci el ve Kiralık; uzun fotoğraf kartlarıyla koleksiyon, akan markalar, günlük araçlar ve randevuyla galeri; kemik beyazı ve şampanya.",
   tpl_showroom_raya: "Raya",
   tplText_showroom_raya: "Gündüzün cesur otomobil galerisi: büyük bir başlık, kendiliğinden dönen kapaklar, kutucuk olarak test sürüşü, kiralama ve satış, yeni gelenler, mürekkep bir bantta kiralama ve sinyal turuncusunda satış.",
+  // 289 Maarad, the multi-vendor clothes store.
+  tpl_clothes_maarad: "Maarad",
+  tplText_clothes_maarad: "Açık, dergi gibi bir sayfada çok satıcılı giyim mağazası: akan kampanyalar, arama, hikâyeler, kategoriler, kart ve logo olarak butikler, geri sayımıyla flaş indirim, kodlar, yeni gelenler, çok satanlar, bir kampanya ve her kategorinin parçaları; ince çizgiler arasında numaralı bölümler, kâğıt üzerine mürekkep ve tek bir kırmızı, karanlık modla.",
   // 130.1–130.6 The Signature looks of Sofra Eats, Zad and Sahm Express, whole projects.
   tplText_food_signature_a: "Uygulamanın tamamı Sofra'nın editoryal menüsüyle: fotoğraf kaydırıcısında iri yazılı bu akşamın yemekleri, yoldaki sipariş, restoranlar, fiyat listesi ve cam çubuk.",
   tplText_food_signature_b: "Uygulamanın tamamı Sofra'nın bento sofrasıyla: altın halkada sipariş, fotoğraf bentosu olarak mutfaklar, akan yemek bandı ve koyu yüzen çubuk.",

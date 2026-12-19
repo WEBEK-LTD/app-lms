@@ -39,6 +39,8 @@ export interface ProductRowData {
   optionGroups: number;
   /** A sample entry's badge ("Sample", or the demo it came from). */
   sample: { label: string; demo: string | null } | null;
+  /** 289 The boutique that sells it; null or missing: the store's own. */
+  vendorId?: number | null;
 }
 
 const SORT_WORDS: Record<Sort, DashKey> = {
@@ -76,13 +78,13 @@ function Picture({ src, icon, tint, className }: { src: string | null; icon: "re
  * price, category, stock and SKU, "Show in the app" and "Featured", and
  * "Edit product".
  */
-export function ProductsBrowser({ products, categories, restaurant, initial }: { products: ProductRowData[]; categories: { id: number; name: string }[]; restaurant: boolean; initial: ProductFilters }) {
+export function ProductsBrowser({ products, categories, restaurant, initial, boutiques = [] }: { products: ProductRowData[]; categories: { id: number; name: string }[]; restaurant: boolean; initial: ProductFilters; boutiques?: { id: number; name: string }[] }) {
   const t = useDashT();
   const kind = restaurant ? "restaurant" : "shop";
   const [f, setF] = useState<ProductFilters>(initial);
   const [view, setView] = useViewChoice("products");
   // 132.131 The filters (and the sort) behind one button, open when the address asks for one.
-  const [filtersOpen, setFiltersOpen] = useState(initial.category !== "all" || initial.status !== "all" || initial.sale || initial.out || initial.addon || initial.sort !== "newest");
+  const [filtersOpen, setFiltersOpen] = useState(initial.category !== "all" || (initial.boutique ?? "all") !== "all" || initial.status !== "all" || initial.sale || initial.out || initial.addon || initial.sort !== "newest");
   const [selected, setSelected] = useState<Set<number>>(new Set());
   const [inspected, setInspected] = useState<number | null>(null);
   const [state, dispatch, pending] = useActionState(bulkProductsAction, initialFormState);
@@ -118,6 +120,8 @@ export function ProductsBrowser({ products, categories, restaurant, initial }: {
     const put = (key: string, value: string | null) => (value ? params.set(key, value) : params.delete(key));
     put("q", f.q.trim() || null);
     put("category", f.category === "all" ? null : f.category);
+    // 289 Who sells it.
+    put("boutique", (f.boutique ?? "all") === "all" ? null : f.boutique!);
     put("status", f.status === "all" ? null : f.status);
     put("sale", f.sale ? "1" : null);
     put("out", f.out ? "1" : null);
@@ -132,6 +136,9 @@ export function ProductsBrowser({ products, categories, restaurant, initial }: {
   const shown = products
     .filter((p) => {
       if (f.category === "none" ? p.categoryIds.length > 0 : f.category !== "all" && !p.categoryIds.includes(Number(f.category))) return false;
+      // 289 The store's own products, or one boutique's.
+      const boutique = f.boutique ?? "all";
+      if (boutique === "own" ? p.vendorId != null : boutique !== "all" && p.vendorId !== Number(boutique)) return false;
       if (f.status === "shown" && !p.active) return false;
       if (f.status === "hidden" && p.active) return false;
       if (f.sale && p.was === null) return false;
@@ -158,7 +165,7 @@ export function ProductsBrowser({ products, categories, restaurant, initial }: {
           return b.created - a.created || b.id - a.id;
       }
     });
-  const filtered = f.q.trim() !== "" || f.category !== "all" || f.status !== "all" || f.sale || f.out || f.addon;
+  const filtered = f.q.trim() !== "" || f.category !== "all" || (f.boutique ?? "all") !== "all" || f.status !== "all" || f.sale || f.out || f.addon;
   const counts = { sale: products.filter((p) => p.was !== null).length, out: products.filter((p) => p.stock === 0).length, addon: products.filter((p) => p.addon).length };
   const allShownSelected = shown.length > 0 && shown.every((p) => selected.has(p.id));
   const toggle = (id: number) =>
@@ -219,7 +226,7 @@ export function ProductsBrowser({ products, categories, restaurant, initial }: {
     <input type="checkbox" checked={selected.has(p.id)} onChange={() => toggle(p.id)} aria-label={t("manage.selectItem", { name: p.name })} className="kit-check kit-tr-top" />
   );
   const clear = () => setF({ ...initialFilters, sort: f.sort });
-  const activeFilters = [f.category !== "all", f.status !== "all", f.sale, f.out, f.addon].filter(Boolean).length;
+  const activeFilters = [f.category !== "all", (f.boutique ?? "all") !== "all", f.status !== "all", f.sale, f.out, f.addon].filter(Boolean).length;
 
   return (
     // 132.152 One table: the toolbar, the column heads, the rows; a product's details in the inspector.
@@ -259,6 +266,18 @@ export function ProductsBrowser({ products, categories, restaurant, initial }: {
               </option>
             ))}
             <option value="none">{t("manage.noCategory")}</option>
+          </select>
+        ) : null}
+        {/* 289 Who sells it: the store itself or one of its boutiques. */}
+        {boutiques.length ? (
+          <select value={f.boutique ?? "all"} onChange={(e) => setF({ ...f, boutique: e.target.value })} aria-label={t("boutiques.filter")} className={`${kit.field} flex-[0_1_200px]`}>
+            <option value="all">{t("boutiques.filterAll")}</option>
+            <option value="own">{t("boutiques.storeOwn")}</option>
+            {boutiques.map((b) => (
+              <option key={b.id} value={String(b.id)}>
+                {b.name}
+              </option>
+            ))}
           </select>
         ) : null}
         <select value={f.status} onChange={(e) => setF({ ...f, status: e.target.value as ProductFilters["status"] })} aria-label={t("manage.filterStatus")} className={`${kit.field} flex-[0_1_180px]`}>
@@ -566,7 +585,7 @@ function ProductInspector({
   );
 }
 
-const initialFilters: ProductFilters = { q: "", category: "all", status: "all", sale: false, out: false, addon: false, sort: "newest" };
+const initialFilters: ProductFilters = { q: "", category: "all", boutique: "all", status: "all", sale: false, out: false, addon: false, sort: "newest" };
 
 function BarButton({ icon, onClick, disabled, children }: { icon: "visibility" | "visibility_off" | "delete"; onClick: () => void; disabled: boolean; children: React.ReactNode }) {
   return (

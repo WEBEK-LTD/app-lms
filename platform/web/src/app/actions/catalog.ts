@@ -28,6 +28,7 @@ import { LOYALTY_LIMITS } from "@/lib/catalog/loyalty";
 import { awaitingManualPayment, manualChoices, readManualPayments } from "@/lib/catalog/manual";
 import { TAX_RATE_MAX_BPS } from "@/lib/catalog/tax";
 import { parseVariants } from "@/lib/catalog/variants";
+import { getBoutique } from "@/lib/catalog/boutiques";
 import { parseDetailsForm } from "@/lib/catalog/details";
 import { readProductNumbers } from "@/lib/catalog/product-fields";
 import { readProductTranslations } from "@/lib/catalog/product-langs";
@@ -244,6 +245,14 @@ export async function saveProductAction(_: FormState, formData: FormData): Promi
     ? parseAddonRule({ offerWith: str(formData, "addonOfferWith"), categoryIds: formData.getAll("addonCategoryIds").map(String), productIds: formData.getAll("addonProductIds").map(String) })
     : null;
   if (addonFor && !addonFor.ok) Object.assign(errors, addonFor.errors);
+  // 289 The boutique that sells it (the field shows once the store has boutiques); empty: the store's own.
+  let vendorId = existing?.vendorId ?? null;
+  if (formData.has("vendorId")) {
+    values.vendorId = str(formData, "vendorId");
+    const chosen = values.vendorId ? await getBoutique(store, app.id, Number(values.vendorId)) : null;
+    if (values.vendorId && !chosen) errors.vendorId = "Choose one of your boutiques.";
+    vendorId = chosen?.id ?? null;
+  }
   if (Object.keys(errors).length > 0) return { errors, values };
 
   const imageAssetIds = [...kept];
@@ -292,6 +301,7 @@ export async function saveProductAction(_: FormState, formData: FormData): Promi
     sample: false,
     brand: values.brand || null,
     translations: readProductTranslations((field) => String(formData.get(field) ?? ""), langWords(formData)),
+    vendorId,
   };
   if (existing) await store.updateCatalogProduct(app.id, existing.id, input, now);
   else await store.createCatalogProduct(input, now);

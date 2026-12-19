@@ -254,6 +254,7 @@ export function ProductEditor({
   restaurant,
   products,
   share,
+  boutiques = [],
 }: {
   product: ProductFormValues;
   categories: { id: number; name: string }[];
@@ -263,6 +264,8 @@ export function ProductEditor({
   products: { id: number; name: string }[];
   /** The product's own page, once it's saved and shown. */
   share: string | null;
+  /** 289 The store's boutiques (none: no seller to choose). */
+  boutiques?: { id: number; name: string }[];
 }) {
   const t = useDashT();
   const lang = useDashLang();
@@ -489,6 +492,27 @@ export function ProductEditor({
               </p>
             ) : null}
           </section>
+
+          {/* 289 Who sells it: the store itself or one of its boutiques. */}
+          {boutiques.length ? (
+            <section aria-labelledby="p-boutique-title" className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-5">
+              <h2 id="p-boutique-title" className="m-0 text-[17px] font-extrabold">
+                {t("boutiques.productBoutique")}
+              </h2>
+              <select name="vendorId" defaultValue={product.vendorId != null ? String(product.vendorId) : ""} aria-label={t("boutiques.productBoutique")} aria-describedby="p-boutique-hint" className="input">
+                <option value="">{t("boutiques.storeOwn")}</option>
+                {boutiques.map((b) => (
+                  <option key={b.id} value={String(b.id)}>
+                    {b.name}
+                  </option>
+                ))}
+              </select>
+              <span id="p-boutique-hint" className="text-[13px] text-muted">
+                {t("boutiques.productBoutiqueHint")}
+              </span>
+              <FieldError id="p-boutique-error" error={errors.vendorId} />
+            </section>
+          ) : null}
 
           <section aria-labelledby="p-categories-title" className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-5">
             <h2 id="p-categories-title" className="m-0 text-[17px] font-extrabold">

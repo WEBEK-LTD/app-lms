@@ -666,6 +666,20 @@ final shopFiltersProvider = FutureProvider.autoDispose
       }
     });
 
+/// 289 What one boutique's listing can be filtered by: its own sizes,
+/// colours and brands (the shop's whole list on an older server, none when
+/// it has no filters).
+final boutiqueFiltersProvider = FutureProvider.autoDispose
+    .family<ShopFilters, int>((ref, vendor) async {
+      try {
+        return await ref
+            .watch(yallappApiProvider)
+            .getShopFilters(vendor: vendor);
+      } on ApiException {
+        return ShopFilters.none;
+      }
+    });
+
 /// The listing filters as a sheet: the sizes, colours and other choices,
 /// the price range and the brands; the filters chosen (their query
 /// parameters), or null when closed without Show results.

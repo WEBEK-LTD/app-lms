@@ -169,6 +169,8 @@ export const STUDIO_CONTENT_TYPES = [
   // 211 An electronics shop's parts (`StudioTech`): a product's specs as a table, two or three products compared,
   // the shop filtered by a spec, the trade-in estimator and Build your PC.
   ...STUDIO_TECH_TYPES,
+  // 289 A store's boutiques (its vendors): cards in a rail or a grid, or their logos, each opening the boutique.
+  "boutiques",
   // 212 The listing filters: the shop's sizes (or colours) as chips opening the shop filtered, and its Filters.
   "listing_filters",
   // 228 The product page's elements, bound to the product it is opened on.
@@ -1520,6 +1522,20 @@ export interface StudioFlashSale {
   /** The badges', the timer's and the bar's colour; missing, the app's main colour. */
   accent?: string | null;
 }
+/**
+ * 289 How a `boutiques` element draws the store's boutiques: `rail` cards
+ * (cover, logo, name, area, rating) in a row that slides, `grid` the cards
+ * two or more across, `logos` their round logos with the name under them.
+ */
+export const STUDIO_BOUTIQUE_STYLES = ["rail", "grid", "logos"] as const;
+/** 289 How many boutiques the element shows at most (`StudioBoutiques.count`). */
+export const STUDIO_BOUTIQUE_COUNT = { min: 1, max: 20, default: 8 } as const;
+/** 289 For `boutiques`: its style, how many and its own title (missing: the element's `text`, else the app's "Boutiques"). */
+export interface StudioBoutiques {
+  style?: (typeof STUDIO_BOUTIQUE_STYLES)[number];
+  count?: number;
+  title?: string | null;
+}
 /** 131 What the servers fill in a flash sale element (`StudioNode.flash`): the sale it shows; its products are its `items`. */
 export interface StudioFlashServed {
   id: number | null;
@@ -1694,6 +1710,8 @@ export interface StudioNode {
   /** 131 For `flash_sale`: its look and what it shows; the servers fill `flash` and `items`, and leave it out when no sale is on. */
   flash_sale?: StudioFlashSale | null;
   flash?: StudioFlashServed | null;
+  /** 289 For `boutiques`: its style, count and title; the app reads the store's boutiques (`GET /store/vendors`) and hides it without any. */
+  boutiques?: StudioBoutiques | null;
   /** 131 For `items` of products: how the built-in cards show a sale. */
   sale_badge?: StudioSaleBadge | null;
   // ——— end 131 ———

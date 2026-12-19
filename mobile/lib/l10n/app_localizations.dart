@@ -22657,6 +22657,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We couldn\'t find this. It may have been removed.'**
   String get showroomNotFound;
+
+  /// 289 A store's boutiques (a clothes marketplace): their list, a boutique's screen, the product page's chip and the cart's groups.
+  ///
+  /// In en, this message translates to:
+  /// **'Boutiques'**
+  String get boutiquesTitle;
+
+  /// 289 A store's boutiques (a clothes marketplace): their list, a boutique's screen, the product page's chip and the cart's groups.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading boutiques'**
+  String get boutiquesLoading;
+
+  /// 289 A store's boutiques (a clothes marketplace): their list, a boutique's screen, the product page's chip and the cart's groups.
+  ///
+  /// In en, this message translates to:
+  /// **'No boutiques yet'**
+  String get boutiquesEmptyTitle;
+
+  /// 289 A store's boutiques (a clothes marketplace): their list, a boutique's screen, the product page's chip and the cart's groups.
+  ///
+  /// In en, this message translates to:
+  /// **'The store\'s boutiques will show here.'**
+  String get boutiquesEmptyMessage;
+
+  /// 289 A store's boutiques (a clothes marketplace): their list, a boutique's screen, the product page's chip and the cart's groups.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No products} =1{1 product} other{{count} products}}'**
+  String boutiqueProductCount(int count);
+
+  /// 289 A store's boutiques (a clothes marketplace): their list, a boutique's screen, the product page's chip and the cart's groups.
+  ///
+  /// In en, this message translates to:
+  /// **'From {name}'**
+  String boutiqueFrom(String name);
+
+  /// 289 A store's boutiques (a clothes marketplace): their list, a boutique's screen, the product page's chip and the cart's groups.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {name}'**
+  String boutiqueOpen(String name);
+
+  /// 289 A store's boutiques (a clothes marketplace): their list, a boutique's screen, the product page's chip and the cart's groups.
+  ///
+  /// In en, this message translates to:
+  /// **'No products here yet'**
+  String get boutiqueNoProductsTitle;
+
+  /// 289 A store's boutiques (a clothes marketplace): their list, a boutique's screen, the product page's chip and the cart's groups.
+  ///
+  /// In en, this message translates to:
+  /// **'This boutique hasn\'t added products yet. Check back soon.'**
+  String get boutiqueNoProductsMessage;
+
+  /// 289 A store's boutiques (a clothes marketplace): their list, a boutique's screen, the product page's chip and the cart's groups.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {amount}'**
+  String boutiqueSubtotal(String name, String amount);
 }
 
 class _AppLocalizationsDelegate

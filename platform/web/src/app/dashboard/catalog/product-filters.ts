@@ -7,6 +7,8 @@ export interface ProductFilters {
   out: boolean;
   addon: boolean;
   sort: Sort;
+  /** 289 Who sells it: "all", "own" (the store itself) or a boutique's ID; missing: all. */
+  boutique?: string;
 }
 
 export const SORTS = ["newest", "oldest", "name", "priceLow", "priceHigh", "stock", "sales"] as const;

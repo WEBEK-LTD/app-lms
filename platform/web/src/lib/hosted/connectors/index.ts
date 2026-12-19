@@ -93,6 +93,8 @@ export function connectorFor(
     travel?: boolean;
     /** 260 Car showrooms are in the app's plan. */
     showroom?: boolean;
+    /** 289 A store's boutiques are in the app's plan (lib/market/plan.ts `boutiquesOn`). */
+    boutiques?: boolean;
     /** 91.3 A customer asked to return an order. */
     onReturnRequested?: CatalogDeps["onReturnRequested"];
     /** 45 Lessons of courses managed in Yallapp may be saved for offline viewing (lib/courses/downloads.ts). */
