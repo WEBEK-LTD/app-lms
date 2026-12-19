@@ -3177,8 +3177,8 @@ export const STORIES_TR: StoryCopy = {
         "showroom-drive": "Tuğla bir binanın yanında park edilmiş beyaz bir kupe",
       },
     },
-    // 289 Maarad, the fashion marketplace: many boutiques in one app, a dress for Thursday's wedding.
-    "fashion-marketplace": {
+    // 289 Maarad, the multi-boutique fashion app: many boutiques in one app, a dress for Thursday's wedding.
+    "fashion-boutiques": {
       navName: "Moda pazaryeri uygulaması",
       metaTitle: "Moda pazaryeri uygulaması: birçok butik, tek sepet, sizin adınız",
       metaDescription: "Bir moda pazaryerinde bir gün: küçük bir atölyeden düğün için bir elbise, stoğa geri dönen bir beden, üç butikten tek sepet ve tek ödeme. Bir Yallapp Studio paketi.",

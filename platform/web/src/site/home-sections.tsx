@@ -256,8 +256,10 @@ export function HomeSolutions(props: HomeSectionProps) {
   });
   // 266 Studio's kinds with no demo (the car showroom): each opens its story page.
   const studioPages = HOME_STUDIO_PAGES.flatMap((page) => {
-    const solution = solutionFor(lang, page.solution);
-    return solution ? [{ ...page, name: solution.name, line: m.nav.storyCarShowroomText }] : [];
+    // 289 A kind with no solution page is named as the menu names it.
+    const solution = page.solution ? solutionFor(lang, page.solution) : undefined;
+    if (page.solution && !solution) return [];
+    return [{ ...page, name: solution?.name ?? m.nav[page.nav], line: m.nav[`${page.nav}Text`] }];
   });
   const readStory = storyCopyFor(lang).ui.readStory;
   return (

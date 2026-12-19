@@ -3177,8 +3177,8 @@ export const STORIES_AR: StoryCopy = {
         "showroom-drive": "سيارة كوبيه بيضاء بجانب مبنى من الطوب",
       },
     },
-    // 289 Maarad, the fashion marketplace: many boutiques in one app, a dress for Thursday's wedding.
-    "fashion-marketplace": {
+    // 289 Maarad, the multi-boutique fashion app: many boutiques in one app, a dress for Thursday's wedding.
+    "fashion-boutiques": {
       navName: "تطبيق سوق أزياء",
       metaTitle: "تطبيق سوق أزياء: بوتيكات كثيرة وسلة واحدة باسمك",
       metaDescription: "يوم في سوق أزياء: فستان لحفل زفاف من أتيليه صغير، ومقاس يعود إلى المخزون، وسلة واحدة من ثلاثة بوتيكات تُدفع مرة واحدة. باقة من Yallapp Studio.",

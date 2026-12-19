@@ -69,6 +69,7 @@ describe("32 the website's menu", () => {
       "/yallapp-studio/computers",
       // 266 The car showroom's story.
       "/yallapp-studio/car-showroom",
+      "/yallapp-studio/fashion-boutiques",
       "/demo/studio",
       // 106.13 Studio Market's public page.
       "/templates",

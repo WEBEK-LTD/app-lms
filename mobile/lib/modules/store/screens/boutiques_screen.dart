@@ -259,7 +259,10 @@ class _BoutiqueScreenState extends ConsumerState<BoutiqueScreen> {
                                   runSpacing: 4,
                                   crossAxisAlignment: WrapCrossAlignment.center,
                                   children: [
-                                    BoutiqueRating(vendor: vendor),
+                                    // 289 No gap before the count without a rating.
+                                    if (vendor.rating != null &&
+                                        vendor.ratingCount > 0)
+                                      BoutiqueRating(vendor: vendor),
                                     Text(
                                       l10n.boutiqueProductCount(
                                         vendor.productCount,

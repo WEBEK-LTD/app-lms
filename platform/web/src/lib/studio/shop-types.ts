@@ -41,10 +41,12 @@ export interface ShopType {
   liability: LiabilityKind;
   /** "Installments coming soon" on its looks and its product pages; never active. */
   installmentsSoon?: boolean;
+  /** 289 Its templates for the whole project besides its looks (lib/studio/maarad.ts Maarad, the clothes marketplace). */
+  templates?: readonly string[];
 }
 
 export const SHOP_TYPES: readonly ShopType[] = [
-  { id: "clothes", sections: ["fashion"], icon: "checkroom", demo: CLOTHES_DEMO, liability: "general" },
+  { id: "clothes", sections: ["fashion"], icon: "checkroom", demo: CLOTHES_DEMO, liability: "general", templates: ["clothes_maarad"] },
   { id: "kids_clothes", sections: ["fashion", "kids"], icon: "child_care", demo: KIDS_DEMO, liability: "kids" },
   { id: "cosmetics", sections: ["beauty"], icon: "spa", demo: BEAUTY_DEMO, liability: "cosmetics" },
   { id: "furniture", sections: ["home"], icon: "chair", demo: FURNITURE_DEMO, liability: "warranty", installmentsSoon: true },
@@ -97,8 +99,8 @@ export function shopTypeTemplate(t: ShopType, look?: SignatureLook): string | nu
  */
 export function shopTypeOfDesign(design: string | null | undefined): ShopType | null {
   if (!design) return null;
-  // 223 Any of its looks: C, D, A or B.
-  return SHOP_TYPES.find((t) => t.demo && SIGNATURE_LOOKS.some((look) => design === `${t.demo}_signature_${look}`)) ?? null;
+  // 223 Any of its looks: C, D, A or B; 289 or one of its own templates (Maarad).
+  return SHOP_TYPES.find((t) => (t.demo && SIGNATURE_LOOKS.some((look) => design === `${t.demo}_signature_${look}`)) || t.templates?.includes(design)) ?? null;
 }
 
 /**

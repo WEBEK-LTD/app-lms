@@ -695,33 +695,34 @@ export const STORIES: Record<StoryId, StoryShape> = {
     bundle: ["smartphone", "dashboard_customize", "credit_card"],
     finale: { photo: "showroom-drive", screen: "showroom-majd-home" },
   },
-  // 289 Maarad, the fashion marketplace: a dress for Thursday's wedding from a small atelier among forty boutiques.
-  "fashion-marketplace": {
-    id: "fashion-marketplace",
+  // 289 Maarad, the multi-boutique fashion app: a dress for Thursday's wedding from a small atelier among forty boutiques.
+  "fashion-boutiques": {
+    id: "fashion-boutiques",
     icon: "checkroom",
     // Maarad's red, as its night writes it.
     accent: "#FF5A3C",
     demos: [],
     appScreens: true,
     solutions: [],
-    hero: { photo: "fashion-hero", screens: ["lujain-home", "lujain-product"] },
+    hero: { photo: "fashion-hero", screens: ["maarad-home", "maarad-product"] },
+    arabic: { "maarad-home": "maarad-home-ar" },
     chapters: [
-      { photo: "fashion-street", screen: "lujain-home", icon: "storefront" },
-      { photo: "fashion-rack", screen: "lujain-home", icon: "bolt" },
-      { photo: "fashion-dress", screen: "lujain-product", icon: "straighten" },
-      { screen: "lujain-menu", icon: "inventory_2" },
-      { photo: "fashion-bags", screen: "lujain-home", icon: "shopping_bag" },
-      { screen: "lujain-menu", icon: "dashboard_customize" },
+      { photo: "fashion-street", screen: "maarad-home", icon: "storefront" },
+      { photo: "fashion-rack", screen: "maarad-home-2", icon: "bolt" },
+      { photo: "fashion-dress", screen: "maarad-product", icon: "straighten" },
+      { screen: "maarad-boutique", icon: "inventory_2" },
+      { photo: "fashion-bags", screen: "maarad-cart", icon: "shopping_bag" },
+      { screen: "maarad-home-dark", icon: "dashboard_customize" },
     ],
     interlude: { photo: "fashion-evening" },
     stats: [{ value: 1 }, { value: 4 }, { value: 3 }, { value: 0, suffix: "%" }],
     systems: [
-      { icon: "smartphone", screens: ["lujain-home", "lujain-product"], features: ["storefront", "auto_stories", "bolt", "palette", "straighten", "notifications", "favorite", "star", "shopping_bag", "confirmation_number", "credit_card", "smartphone"] },
+      { icon: "smartphone", screens: ["maarad-boutiques", "maarad-cart"], features: ["storefront", "auto_stories", "bolt", "palette", "straighten", "notifications", "favorite", "star", "shopping_bag", "confirmation_number", "credit_card", "smartphone"] },
       { icon: "storefront", screens: [], features: ["inventory_2", "palette", "receipt_long", "local_shipping", "payments", "group"] },
       { icon: "dashboard_customize", screens: [], features: ["storefront", "percent", "pause_circle", "checkroom", "receipt_long", "description", "payments", "translate"] },
     ],
     bundle: ["smartphone", "storefront", "dashboard_customize"],
-    finale: { photo: "fashion-wedding", screen: "lujain-home" },
+    finale: { photo: "fashion-wedding", screen: "maarad-home" },
   },
 };
 

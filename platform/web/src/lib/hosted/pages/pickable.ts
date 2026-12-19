@@ -3,6 +3,9 @@ import { fashionOf, sizeChartJson } from "../../selling/fashion";
 // 211 An electronics shop's trade-in and Build your PC.
 import { techOf, tradeInJson } from "../../selling/tech";
 import { facetsJson } from "../../selling/filters";
+// 289 A store's boutiques.
+import { boutiqueOpen, listBoutiques, vendorJson } from "../../catalog/boutiques";
+import { assetUrl } from "../../assets";
 
 /** 212 The listing filters' first choice, as the editor's canvas draws it. */
 function firstFilter(f: ReturnType<typeof facetsJson>) {
@@ -77,6 +80,8 @@ export interface PickableCommerce {
   pcBuilder?: { parts: string[] } | null;
   /** 212 The first choice the `listing_filters` element shows (the shop's sizes, else colours), from its products. */
   listingFilter?: { name: string; values: { label: string; swatch: string | null }[] } | null;
+  /** 289 The store's boutiques open now, in the owner's order, as the `boutiques` element draws them. */
+  boutiques?: { id: number; name: string; logo: string | null; cover: string | null; area: string | null; rating: number | null }[];
 }
 
 /** Entries and categories the page editor offers to pick from. */
@@ -181,6 +186,8 @@ export async function pickableCommerce(store: DataStore, app: App, now: Date): P
     pcBuilder: techOf(app)?.pcBuilder ? { parts: techOf(app)!.pcBuilder!.steps.map((s) => s.part) } : null,
     // 212 What the listing filters show, for Yallapp's own products.
     listingFilter: app.connector?.kind === "catalog" ? firstFilter(facetsJson((await store.listCatalogProducts(app.id)).filter((p) => p.active && !p.addon), currency as CatalogCurrency, null)) : null,
+    // 289 What the boutiques element shows, for Yallapp's own catalog.
+    boutiques: app.connector?.kind === "catalog" ? (await listBoutiques(store, app.id)).filter(boutiqueOpen).map((v) => vendorJson(v, 0, assetUrl)).map(({ id, name, logo, cover, area, rating }) => ({ id, name, logo, cover, area, rating })) : [],
   };
 }
 

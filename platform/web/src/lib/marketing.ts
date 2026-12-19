@@ -317,6 +317,15 @@ export const APP_SCREENS = [
   "showroom-raya-car",
   "showroom-raya-rent",
   "showroom-raya-home-ar",
+  // 289 Maarad, the multi-vendor clothes store: its home (whole, by night and in Arabic), a boutique, a piece, a cart from three boutiques and the boutiques.
+  "maarad-home",
+  "maarad-home-2",
+  "maarad-home-dark",
+  "maarad-home-ar",
+  "maarad-boutique",
+  "maarad-product",
+  "maarad-cart",
+  "maarad-boutiques",
 ] as const;
 export type AppScreen = (typeof APP_SCREENS)[number];
 
@@ -346,6 +355,15 @@ export const WEBP_SCREENS: ReadonlySet<string> = new Set<AppScreen>([
   "showroom-raya-car",
   "showroom-raya-rent",
   "showroom-raya-home-ar",
+  // 289 Maarad's.
+  "maarad-home",
+  "maarad-home-2",
+  "maarad-home-dark",
+  "maarad-home-ar",
+  "maarad-boutique",
+  "maarad-product",
+  "maarad-cart",
+  "maarad-boutiques",
 ]);
 
 /** A screen's picture in public/screens. */
@@ -627,6 +645,15 @@ export const SCREEN_ALT: Record<AppScreen | DashboardScreen, string> = {
   "showroom-raya-car": "A BMW M4's page in Raya: its photos, price and specs, Ask and Book a test drive",
   "showroom-raya-rent": "Renting a Mercedes-Benz E 300 for three days in Raya: the rent and insurance, the deposit paid in the app and the rest at pick-up",
   "showroom-raya-home-ar": "Raya Auto in Arabic, right to left: the headline, new, used and for rent, and the cars sliding by",
+  // 289 Maarad.
+  "maarad-home": "A multi-vendor clothes app on the Maarad template: the offers running by on an ink band, the search, stories and the new season's covers",
+  "maarad-home-2": "Further down Maarad's home: a numbered flash sale with its countdown and the stock going, then a 20% code to copy",
+  "maarad-home-dark": "Maarad by night: an ivory band of offers, the search, stories and the season's covers on near-black",
+  "maarad-home-ar": "Maarad in Arabic, right to left: the offers band, the search, stories and the new season's covers",
+  "maarad-boutique": "A boutique's page in Maarad: its cover, logo, city and line, then its pieces with a sale price and the time left",
+  "maarad-product": "A dress in Maarad: its photo, the boutique it comes from, its price and sizes, add to cart and buy now",
+  "maarad-cart": "A Maarad cart with pieces from three boutiques, each boutique with its own logo and subtotal",
+  "maarad-boutiques": "Maarad's boutiques: each with its cover, logo, city and number of pieces",
   "studio-editor": "The Yallapp Studio editor: elements on the left, the page on the phone, its settings on the right",
   "studio-home": "Yallapp Studio's home with the account's projects",
   "studio-project": "A Studio project's dashboard",

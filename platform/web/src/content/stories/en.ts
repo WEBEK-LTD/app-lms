@@ -3183,16 +3183,16 @@ export const STORIES_EN: StoryCopy = {
         "showroom-drive": "A white coupé parked by a brick building",
       },
     },
-    // 289 Maarad, the fashion marketplace: many boutiques in one app, a dress for Thursday's wedding.
-    "fashion-marketplace": {
-      navName: "Fashion marketplace app",
-      metaTitle: "Fashion marketplace app: many boutiques, one bag, your name",
-      metaDescription: "A day in a fashion marketplace: a dress for a wedding from a small atelier, a size back in stock, one bag from three boutiques and one checkout. A Yallapp Studio bundle.",
-      summary: "Your own fashion marketplace: dozens of boutiques in one app with your name, each with its own panel, and you over all of them.",
-      eyebrow: "Yallapp Studio · The fashion marketplace bundle",
+    // 289 Maarad, the multi-boutique fashion app: many boutiques in one app, a dress for Thursday's wedding.
+    "fashion-boutiques": {
+      navName: "Multi-boutique fashion app",
+      metaTitle: "Multi-boutique fashion app: many boutiques, one bag, your name",
+      metaDescription: "A day in a fashion app of many boutiques: a wedding dress from a small atelier, a size back in stock, one bag from three boutiques, one checkout.",
+      summary: "Your own fashion app of many boutiques: dozens of boutiques in one app with your name, each with its own panel, and you over all of them.",
+      eyebrow: "Yallapp Studio · The multi-boutique fashion bundle",
       title: "Every boutique has a story. Give them one home.",
       intro: "In a city of a thousand small boutiques, the best dresses hide in ateliers nobody can find, sold through messages that get lost by midnight. Today, one app with one name brings forty of them under one roof. Between a morning on the metro and a wedding on Thursday, it will find Salma her dress, bring Hend's atelier a new customer, and let Omar watch a market he built grow without a single phone call.",
-      cast: "Salma needs a dress for her cousin's wedding. Hend makes dresses with two women in a small atelier called Nawar. Omar runs Maarad, the marketplace that brings Nawar and thirty-nine other boutiques into one app. The names are the sample's; the screens are the real app's, with its sample boutiques.",
+      cast: "Salma needs a dress for her cousin's wedding. Hend makes dresses with two women in a small atelier called Nawar. Omar runs Maarad, the app that brings Nawar and thirty-nine other boutiques into one app. The names are the sample's; the screens are the real app's, with its sample boutiques.",
       chapters: [
         {
           time: "07:40",
@@ -3234,7 +3234,7 @@ export const STORIES_EN: StoryCopy = {
       ],
       interlude: {
         quote: "A small atelier shouldn't need its own app to be found. It needs a home.",
-        text: "Each boutique keeps its name, its logo, its prices and its stock. The marketplace gives it the street, the customers and the checkout.",
+        text: "Each boutique keeps its name, its logo, its prices and its stock. Maarad gives it the street, the customers and the checkout.",
       },
       statsTitle: "Built for many, paid once",
       stats: [
@@ -3279,7 +3279,7 @@ export const STORIES_EN: StoryCopy = {
           ],
         },
         {
-          name: "You, the marketplace",
+          name: "You, over every boutique",
           title: "Every boutique, every order, every month",
           text: "You run the market from your Yallapp dashboard on the web and from Yallapp Business on your phone.",
           features: [
@@ -3309,7 +3309,7 @@ export const STORIES_EN: StoryCopy = {
         "Each month's statement is written for every boutique",
       ],
       compareTitle: "How it compares",
-      compareText: "Companies that sell multi-vendor marketplace software, as their own sites describe it, next to Yallapp and next to having an agency build the app for you.",
+      compareText: "Companies that sell multi-vendor shopping software, as their own sites describe it, next to Yallapp and next to having an agency build the app for you.",
       finale: {
         title: "Thursday, 22:00",
         text: "Between two songs, a stranger asks Salma where her dress is from. \"A small atelier called Nawar,\" she says, and opens the app to show her. The next morning, Hend has two new orders. She doesn't know why. Omar does.",

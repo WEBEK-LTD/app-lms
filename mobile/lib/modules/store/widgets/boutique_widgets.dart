@@ -178,7 +178,9 @@ class BoutiqueCard extends StatelessWidget {
                   runSpacing: 4,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    BoutiqueRating(vendor: vendor, color: color),
+                    // 289 No gap before the count when there is no rating yet.
+                    if (vendor.rating != null && vendor.ratingCount > 0)
+                      BoutiqueRating(vendor: vendor, color: color),
                     Text(
                       l10n.boutiqueProductCount(vendor.productCount),
                       style: TextStyle(fontSize: 12, color: p.textSecondary),

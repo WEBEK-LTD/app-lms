@@ -5,6 +5,7 @@ import type { DataStore } from "../data/store";
 import type { App } from "../data/types";
 import { deliverySettingsOf } from "../delivery/settings";
 import { sampleListsOf, type SampleList } from "./lists";
+import { removeMaaradSamples } from "./maarad";
 
 /**
  * 110.2 "Remove all samples": a list's sample entries go, with the sample
@@ -79,7 +80,9 @@ const REMOVERS: Record<SampleList, (deps: RemoveDeps, app: App) => Promise<Remov
     for (const p of samples) await store.deleteCatalogProduct(app.id, p.id);
     const used = new Set(products.filter((p) => !p.sample).flatMap((p) => p.categoryIds));
     for (const c of await store.listCatalogCategories(app.id)) if (c.sample && !used.has(c.id)) await store.deleteCatalogCategory(app.id, c.id, now);
-    return { removed: samples.length, assets: samples.flatMap((p) => p.imageAssetIds) };
+    // 289 And Maarad's sample boutiques, its sample flash sale and its unused code.
+    const market = await removeMaaradSamples(store, app, new Set(samples.map((p) => p.id)));
+    return { removed: samples.length + market.removed, assets: [...samples.flatMap((p) => p.imageAssetIds), ...market.assets] };
   },
 
   async services({ store, now }, app) {

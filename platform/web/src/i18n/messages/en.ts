@@ -76,8 +76,8 @@ export const en = {
     storyElectronicsText: "Specs, compare, warranty and trade-in",
     storyCarShowroom: "Car showroom app",
     storyCarShowroomText: "Cars for sale, rentals paid in the app and test drives",
-    storyFashionMarketplace: "Fashion marketplace app",
-    storyFashionMarketplaceText: "Many boutiques, one bag and a panel for each boutique",
+    storyFashionBoutiques: "Multi-boutique fashion app",
+    storyFashionBoutiquesText: "Many boutiques, one bag and a panel for each boutique",
     studioDemo: "Studio demo",
     studioDemoText: "Try Studio's apps on your phone",
     // 106.13 Studio Market's public page, in the Studio menu and the footer.

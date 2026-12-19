@@ -1333,10 +1333,10 @@
       }
     }
   ],
-  "fashion-marketplace": [
+  "fashion-boutiques": [
     {
       "slot": "fashion-hero",
-      "src": "/stories/fashion-marketplace/fashion-hero.jpg",
+      "src": "/stories/fashion-boutiques/fashion-hero.jpg",
       "width": 900,
       "height": 600,
       "credit": {
@@ -1349,7 +1349,7 @@
     },
     {
       "slot": "fashion-street",
-      "src": "/stories/fashion-marketplace/fashion-street.jpg",
+      "src": "/stories/fashion-boutiques/fashion-street.jpg",
       "width": 720,
       "height": 900,
       "credit": {
@@ -1362,7 +1362,7 @@
     },
     {
       "slot": "fashion-rack",
-      "src": "/stories/fashion-marketplace/fashion-rack.jpg",
+      "src": "/stories/fashion-boutiques/fashion-rack.jpg",
       "width": 900,
       "height": 600,
       "credit": {
@@ -1375,7 +1375,7 @@
     },
     {
       "slot": "fashion-dress",
-      "src": "/stories/fashion-marketplace/fashion-dress.jpg",
+      "src": "/stories/fashion-boutiques/fashion-dress.jpg",
       "width": 720,
       "height": 900,
       "credit": {
@@ -1388,7 +1388,7 @@
     },
     {
       "slot": "fashion-bags",
-      "src": "/stories/fashion-marketplace/fashion-bags.jpg",
+      "src": "/stories/fashion-boutiques/fashion-bags.jpg",
       "width": 900,
       "height": 562,
       "credit": {
@@ -1401,7 +1401,7 @@
     },
     {
       "slot": "fashion-evening",
-      "src": "/stories/fashion-marketplace/fashion-evening.jpg",
+      "src": "/stories/fashion-boutiques/fashion-evening.jpg",
       "width": 720,
       "height": 900,
       "credit": {
@@ -1414,7 +1414,7 @@
     },
     {
       "slot": "fashion-wedding",
-      "src": "/stories/fashion-marketplace/fashion-wedding.jpg",
+      "src": "/stories/fashion-boutiques/fashion-wedding.jpg",
       "width": 720,
       "height": 900,
       "credit": {

@@ -32,6 +32,8 @@ const PICTURES: Record<string, string> = {
   academy_premium: "/screens/premium-home.png",
   // 258 Bedo Pro's home as the app draws it (mobile/test/screenshots/bedo_pro_screenshots_test.dart).
   bedo_pro: "/screens/bedo-pro-home.png",
+  // 289 Maarad's home as the app draws it (mobile/test/screenshots/maarad_screenshots_test.dart).
+  clothes_maarad: "/screens/maarad-home.webp",
 };
 
 /** 130 A Signature look's picture: `<demo's address>-sig-<look>-home.png` (lib/demo/picker.ts LOOK_SHOTS), the eighteen alike. */

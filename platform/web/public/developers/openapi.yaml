@@ -18696,7 +18696,7 @@ components:
         id: { type: string, maxLength: 64 }
         type:
           type: string
-          enum: [row, column, stack, grid, slider, spacer, accordion, tabs, text, image, button, icon, items, categories, video, form, map, ratings, search, divider, countdown, bullets, coupon, market, learning, live_status, school, photo_hero, map_header, tracking, greeting, stories, marquee, video_hero, parallax_banner, gallery, before_after, segments, testimonials, pricing, stats, progress, timeline, profile_card, bento, badge_text, cta_bar, flash_sale, size_chart, size_finder, swatches, quiz, delivery_slots, spec_table, compare, spec_filter, trade_in, pc_builder, listing_filters, product_gallery, product_title, product_price, product_variants, product_quantity, product_buy, product_description, product_specs, product_reviews, product_related, product_delivery]
+          enum: [row, column, stack, grid, slider, spacer, accordion, tabs, text, image, button, icon, items, categories, video, form, map, ratings, search, divider, countdown, bullets, coupon, market, learning, live_status, school, photo_hero, map_header, tracking, greeting, stories, marquee, video_hero, parallax_banner, gallery, before_after, segments, testimonials, pricing, stats, progress, timeline, profile_card, bento, badge_text, cta_bar, flash_sale, size_chart, size_finder, swatches, quiz, delivery_slots, spec_table, compare, spec_filter, trade_in, pc_builder, boutiques, listing_filters, product_gallery, product_title, product_price, product_variants, product_quantity, product_buy, product_description, product_specs, product_reviews, product_related, product_delivery]
         name: { type: [string, 'null'], maxLength: 80, description: "The owner's name for it in the editor's layers; not shown in the app. 159 What a screen reader says for an element that opens something without words of its own (a round search or bag); without it, what it opens, in the app's language." }
         children:
           type: array
@@ -19023,6 +19023,22 @@ components:
             countdown: { type: boolean, default: true }
             stock_bar: { type: boolean, default: true }
             accent: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$' }
+        boutiques:
+          type: [object, 'null']
+          description: |
+            289 For `boutiques`: the store's boutiques (`GET /store/vendors`),
+            each opening its page (its products), "See all" opening their
+            list. `style`: `rail` cards (cover, logo, name, area and rating)
+            in a row that slides, `grid` the cards two or more across, `logos`
+            their round logos with the name under them. `count` the most it
+            shows. Its title is the element's `text`, else `title`, else the
+            app's "Boutiques". The app reads the boutiques itself and hides the
+            element while the store has none (an app without boutiques, an
+            older server); apps before it skip it. Only in a store.
+          properties:
+            style: { type: string, enum: [rail, grid, logos], default: rail }
+            count: { type: integer, minimum: 1, maximum: 20, default: 8 }
+            title: { type: [string, 'null'], maxLength: 120 }
         flash:
           type: [object, 'null']
           description: "131 Filled by the servers for `flash_sale`: the sale shown (null `id` for the source's own sales)."
