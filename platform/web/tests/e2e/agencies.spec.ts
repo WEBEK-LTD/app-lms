@@ -71,7 +71,7 @@ test("our team makes the account an agency", async () => {
   await form.getByLabel("The agency's name").fill(studio.agency);
   await form.getByLabel("Tier").selectOption({ label: "Gold · 30% off" });
   await form.getByRole("button", { name: "Make it an agency" }).click();
-  await expect(admin.getByRole("status")).toContainText("It's an agency now");
+  await expect(admin.getByRole("main").getByRole("status")).toContainText("It's an agency now");
   await expect(admin.getByRole("heading", { level: 1 })).toHaveText(studio.agency);
   agencyUrl = new URL(admin.url()).pathname;
   expect(agencyUrl).toMatch(/^\/admin\/agencies\/[0-9a-f-]{36}$/);
@@ -81,12 +81,12 @@ test("our team makes the account an agency", async () => {
   await form.getByLabel("The account's email").fill(studio.email);
   await form.getByLabel("The agency's name").fill("Again");
   await form.getByRole("button", { name: "Make it an agency" }).click();
-  await expect(admin.getByRole("alert")).toBeVisible();
+  await expect(admin.getByRole("main").getByRole("alert")).toBeVisible();
 });
 
 test("the agency adds a client, opens its dashboard and goes back", async () => {
   await own.goto("/dashboard/agency");
-  await expect(own.getByRole("heading", { name: "Your agency" })).toBeVisible();
+  await expect(own.getByRole("main").getByRole("heading", { level: 1 })).toHaveText(studio.agency);
   await expect(own.getByText("Gold tier")).toBeVisible();
   await expect(own.getByText("30% off every plan")).toBeVisible();
 
@@ -116,10 +116,10 @@ test("our team ends the agency: its client is Yallapp's own and told by email", 
   const end = admin.locator("[data-admin-agency-end]");
   await end.getByRole("textbox").fill("not the name");
   await end.getByRole("button", { name: "End the agency" }).click();
-  await expect(admin.getByRole("alert")).toContainText("Type the agency's name exactly");
+  await expect(admin.getByRole("main").getByRole("alert")).toContainText("Type the agency's name exactly");
   await end.getByRole("textbox").fill(studio.agency);
   await end.getByRole("button", { name: "End the agency" }).click();
-  await expect(admin.getByRole("status")).toContainText("The agency ended. Its client is Yallapp's own now");
+  await expect(admin.getByRole("main").getByRole("status")).toContainText("The agency ended. Its client is Yallapp's own now");
   await expect.poll(async () => (await mailsTo(customer.email)).map((m) => m.subject)).toContain("Your apps are now with Yallapp directly");
 
   // The agency's panel is gone.
