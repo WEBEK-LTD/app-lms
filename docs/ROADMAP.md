@@ -2097,7 +2097,7 @@ The owner's decisions (2026-12-19):
 | [x] | 92.2 Admin › Agencies: make an account an agency, its tier, own discount, status and option; its clients; move a client under it or out; the tiers | `agencies.spec.ts` |
 | [x] | 92.3 The agency's panel: its clients and every app's state, plan, renewal and alerts on one page; add a client; open a client's dashboard as the agency (its owner and managers) | `agencies.spec.ts`, `phase92-agencies.test.ts` |
 | [x] | 92.4 An agency that leaves or is ended: its clients become Yallapp's, told by email, and pay us from their next renewal | `agencies.spec.ts`, `phase92-agencies.test.ts` |
-| [ ] | 92.5 Wholesale: the plans' prices less the agency's discount; the agency pays per app or from its balance (top-ups by card or bank transfer), one statement a month | Tests |
+| [x] | 92.5 Wholesale: the plans' prices less the agency's discount; the agency pays per app or from its balance (top-ups by card or bank transfer), one statement a month. The team turns each way on (Admin › Agencies › Tiers), records bank top-ups and corrects a balance; the client never sees what its agency paid | tests/unit/phase92-billing.test.ts, phase92-mysql.test.ts, tests/e2e/agencies.spec.ts |
 | [ ] | 92.6 The agency's own prices and payments for its clients: bank transfer it marks paid, or its own Stripe, PayPal or Kashier keys; a client's plan starts when the agency's part is paid | Tests |
 | [ ] | 92.7 Copy an app, save an app as a template, for the agency's clients | e2e |
 | [ ] | 92.8 White label, the brand: the agency's name, logo, colours and icon on the dashboard, sign-in and emails; its support contact; the download page and app links without Yallapp | e2e |

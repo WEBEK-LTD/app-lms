@@ -129,8 +129,9 @@ export async function startPlanPayment(
     purpose: "plan",
     storagePacks: packs.length ? packs : null,
     // The website's live activity card: only with the client's consent.
-    showOnSite: deps.showOnSite === true && !deps.agency ? true : null,
-    ...(deps.agency ? { agencyId: deps.agency.id } : {}),
+    showOnSite: deps.showOnSite === true ? true : null,
+    // 92.5 Its agency's payment: never on the website's live activity card.
+    ...(deps.agency ? { agencyId: deps.agency.id, showOnSite: null } : {}),
   };
   const payer = deps.agency?.payer ?? client;
   const name = `Yallapp ${plan.name} (${periodLabel(period).toLowerCase()})`;

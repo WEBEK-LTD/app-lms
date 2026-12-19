@@ -113,12 +113,59 @@ test("the agency adds a client, opens its dashboard and goes back", async () => 
   await expect(own).toHaveURL(/\/agency$/);
   await expect(own.locator("[data-working-as-agency]")).toHaveCount(0);
 
-  // "Your own apps": the agency's own account in the regular dashboard.
+  // "Your own apps": the agency's own account, in the regular dashboard (its start, without apps of its own yet), with the way back.
   await own.getByRole("link", { name: "Your own apps" }).click();
-  await expect(own).toHaveURL(/\/dashboard$/);
+  await expect(own).toHaveURL(/\/start$/);
   await expect(own.locator("[data-working-as-agency]")).toHaveCount(0);
-  await own.getByRole("link", { name: "Agency dashboard" }).click();
+  await own.locator("[data-start-agency]").click();
   await expect(own).toHaveURL(/\/agency$/);
+});
+
+test("92.5 our team turns the balance on and records a bank top-up; the agency reads its balance and statement", async () => {
+  await admin.goto("/admin/agencies/tiers");
+  const billing = admin.locator("[data-admin-agency-billing]");
+  await billing.getByLabel(/From a balance/).check();
+  await billing.getByRole("button", { name: "Save" }).click();
+  await expect(admin).toHaveURL(/done=billing/);
+
+  await admin.goto(agencyUrl);
+  const topUp = admin.locator("[data-admin-agency-topup]");
+  await topUp.getByLabel("Amount (EGP)").fill("500");
+  await topUp.getByLabel("Reference").fill(`TR-${suffix}`);
+  await topUp.getByRole("button", { name: "Add to the balance" }).click();
+  await expect(admin.getByRole("main").getByRole("alert")).toContainText("from EGP 1,000");
+  await topUp.getByLabel("Amount (EGP)").fill("5,000");
+  await topUp.getByLabel("Reference").fill(`TR-${suffix}`);
+  await topUp.getByRole("button", { name: "Add to the balance" }).click();
+  await expect(admin.getByRole("main").getByRole("status")).toContainText("The top-up is on the agency's balance.");
+  const adjust = admin.locator("[data-admin-agency-adjust]");
+  await adjust.getByLabel(/Change/).fill("-9000");
+  await adjust.getByLabel(/Reason/).fill("Too much");
+  await adjust.getByRole("button", { name: "Correct it" }).click();
+  await expect(admin.getByRole("main").getByRole("alert")).toContainText("below zero");
+  await adjust.getByLabel(/Change/).fill("-250");
+  await adjust.getByLabel(/Reason/).fill("Bank fee");
+  await adjust.getByRole("button", { name: "Correct it" }).click();
+  await expect(admin.locator("[data-admin-agency-balance]")).toContainText("EGP 4,750");
+
+  await own.getByRole("link", { name: "Billing" }).click();
+  await expect(own).toHaveURL(/\/agency\/billing$/);
+  await expect(own.locator("[data-agency-balance]")).toContainText("EGP 4,750");
+  const statement = own.locator("[data-agency-statement]");
+  await expect(statement).toContainText(`Bank transfer TR-${suffix}`);
+  await expect(statement).toContainText("Bank fee");
+  const download = own.waitForEvent("download");
+  await own.getByRole("link", { name: "Download CSV" }).click();
+  const csv = await readFile((await (await download).path())!, "utf8");
+  expect(csv.split("\r\n")[0]).toBe("Date,Kind,Description,Amount,Currency");
+  expect(csv).toContain(`topup,"Bank transfer TR-${suffix}",5000.00,EGP`);
+  expect(csv).toContain(`adjust,"Bank fee",-250.00,EGP`);
+
+  // Back as it was for the other specs.
+  await admin.goto("/admin/agencies/tiers");
+  await billing.getByLabel(/From a balance/).uncheck();
+  await billing.getByRole("button", { name: "Save" }).click();
+  await expect(admin).toHaveURL(/done=billing/);
 });
 
 test("our team ends the agency: its client is Yallapp's own and told by email", async () => {
