@@ -73,7 +73,8 @@ export function marketConfigJson(
     currency,
     currency_decimals: decimals,
     timezone: marketTimezone(delivery),
-    kinds: input.kinds.length ? input.kinds : (["restaurant"] as VendorKind[]),
+    // 289 Never a store's boutique: a marketplace's places are restaurants, groceries and shops.
+    kinds: (input.kinds.length ? input.kinds : (["restaurant"] as VendorKind[])).filter((k): k is Exclude<VendorKind, "boutique"> => k !== "boutique"),
     categories: [
       ...cuisines.map((c) => ({ id: c.id, name: c.name, kind: "restaurant" as VendorKind, image_url: null })),
       ...input.departments.map((d) => ({ id: d.id, name: d.name, kind: d.kind, image_url: d.imageUrl })),

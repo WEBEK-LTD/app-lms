@@ -16,16 +16,19 @@ import { getStore } from "@/lib/data";
 import type { EditorGroup, EditorVariants, ProductFormValues } from "./forms";
 import { ProductEditor } from "./product-editor";
 import { dashboardText } from "@/lib/dashboard-lang";
+import { listBoutiques } from "@/lib/catalog/boutiques";
 
 /** Adding (id null) or editing a product; 132.11 in its own editor. */
 export async function ProductPage({ id }: { id: number | null }) {
   const { app } = await requireClient("catalog");
   if (!app || app.connector?.kind !== "catalog") notFound();
   const store = await getStore();
-  const [product, categories, all] = await Promise.all([
+  const [product, categories, all, boutiques] = await Promise.all([
     id !== null ? store.getCatalogProduct(app.id, id) : Promise.resolve(null),
     store.listCatalogCategories(app.id),
     store.listCatalogProducts(app.id),
+    // 289 The store's boutiques: who sells it.
+    listBoutiques(store, app.id),
   ]);
   if (id !== null && !product) notFound();
   const restaurant = app.vertical === "restaurant";
@@ -94,6 +97,7 @@ export async function ProductPage({ id }: { id: number | null }) {
         // 212 Its other languages and brand.
         translations: product.translations ?? null,
         brand: product.brand ?? "",
+        vendorId: product.vendorId ?? null,
       }
     : { id: null, name: "", description: "", price: "", salePrice: "", stock: "", sku: "", categoryIds: [], images: [], digital: false, featured: false, active: true, optionGroups, variants };
   // Its own page, while it's shown in the app.
@@ -122,6 +126,7 @@ export async function ProductPage({ id }: { id: number | null }) {
           restaurant={restaurant}
           products={all.filter((p) => !p.addon && p.id !== product?.id).map((p) => ({ id: p.id, name: p.name }))}
           share={shown}
+          boutiques={boutiques.map((b) => ({ id: b.id, name: b.name }))}
         />
       </section>
       {product ? (

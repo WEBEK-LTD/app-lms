@@ -67,6 +67,8 @@ export interface ProductFormValues {
   /** 212 Its words in the app's other languages, and its brand. */
   translations?: ProductTranslations | null;
   brand?: string;
+  /** 289 The boutique that sells it; null or missing: the store's own. */
+  vendorId?: number | null;
 }
 
 /** 91.5 Variations in the editor: attributes with their values typed as a list, and the combinations sold. */

@@ -41,3 +41,12 @@ export function foodRoutesOn(app: Pick<App, "vertical" | "connector" | "demo">, 
   if (!plan) return false;
   return hasFeature(plan, "food") || (isMarketplaceApp(app) && hasFeature(plan, "market"));
 }
+
+/**
+ * 289 A store (Yallapp's own catalog, connector `catalog`) may have
+ * boutiques, vendors selling in it, on a plan with marketplaces (the same
+ * `market` feature); Yallapp's own demo apps always (lib/catalog/boutiques.ts).
+ */
+export function boutiquesOn(app: Pick<App, "connector" | "demo">, plan: PlanInfo | null | undefined): boolean {
+  return app.connector?.kind === "catalog" && marketplaceInPlan(app, plan);
+}

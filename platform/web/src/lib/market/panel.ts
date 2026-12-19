@@ -26,11 +26,14 @@ export function normalEmail(text: string): string | null {
 
 /** A sign-in code for the staff member with this email, or null when nobody at the app's vendors has it (said the same way to the person). */
 export async function startPanelSignIn(store: DataStore, app: App, email: string, now: Date): Promise<{ token: string; code: string; staff: RestaurantStaff } | null> {
-  if (app.connector?.kind !== "restaurants") return null;
+  // 289 A store app's boutiques sign in here too (lib/catalog/boutique-panel.ts).
+  const kind = app.connector?.kind;
+  if (kind !== "restaurants" && kind !== "catalog") return null;
   const staff = await store.findRestaurantStaff(app.id, { phone: null, email });
   if (!staff?.active) return null;
   const vendor = await store.getRestaurant(app.id, staff.restaurantId);
   if (!vendor?.active) return null;
+  if (kind === "catalog" && vendor.kind !== "boutique") return null;
   const token = randomToken(24);
   const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
   await store.createVendorWebChallenge({ tokenHash: sha256Hex(token), appId: app.id, email, codeHash: sha256Hex(`${token}:${code}`), attempts: 0, expiresAt: new Date(now.getTime() + CODE_MINUTES * 60_000), createdAt: now });

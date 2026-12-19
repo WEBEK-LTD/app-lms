@@ -79,7 +79,7 @@ export function PartnerFrame({ name, kind, lang, w, tabs, signOut, children }: {
   );
 }
 
-function Card({ title, text, children, aside }: { title: string; text?: string; children: ReactNode; aside?: ReactNode }) {
+export function Card({ title, text, children, aside }: { title: string; text?: string; children: ReactNode; aside?: ReactNode }) {
   return (
     <section className="rounded-[24px] border border-line bg-white p-6 shadow-[0_24px_50px_-40px_rgba(14,13,36,0.6)] lg:p-8">
       <header className="mb-6 flex flex-wrap items-start justify-between gap-4">
@@ -94,9 +94,9 @@ function Card({ title, text, children, aside }: { title: string; text?: string; 
   );
 }
 
-const field = "h-11 rounded-xl border border-line bg-white px-3.5 text-[15px] text-ink";
-const primary = "inline-flex h-11 items-center justify-center gap-1.5 rounded-xl bg-midnight px-5 text-sm font-bold text-white hover:bg-ink-3";
-const quiet = "inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-line px-4 text-sm font-bold text-ink-2 hover:border-midnight";
+export const field = "h-11 rounded-xl border border-line bg-white px-3.5 text-[15px] text-ink";
+export const primary = "inline-flex h-11 items-center justify-center gap-1.5 rounded-xl bg-midnight px-5 text-sm font-bold text-white hover:bg-ink-3";
+export const quiet = "inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-line px-4 text-sm font-bold text-ink-2 hover:border-midnight";
 
 // Menu & stock
 

@@ -2109,6 +2109,8 @@ export interface CatalogProduct {
   translations?: import("./shop-features-types").ProductTranslations | null;
   /** 212 Its brand, for the shop's filters; null or missing: none. */
   brand?: string | null;
+  /** 289 The boutique (a `restaurants` row of kind "boutique") that sells it; null or missing: the store's own product. */
+  vendorId?: number | null;
   salesCount: number;
   createdAt: Date;
   updatedAt: Date;
@@ -2308,6 +2310,28 @@ export interface CatalogOrderLine {
   addonOf?: number;
   /** 162 Part of a bouquet the customer built: its flowers, wrap and card together. */
   bouquet?: BouquetPart;
+  /** 289 The boutique that sells it (from the product at checkout); null or missing: the store's own. */
+  vendorId?: number | null;
+}
+
+/** 289 Where a boutique's part of a store order is: it moves new → preparing → shipped → delivered, or is cancelled before it ships. */
+export type CatalogVendorPartStatus = "new" | "preparing" | "shipped" | "delivered" | "cancelled";
+
+/**
+ * 289 A boutique's part of a store order with boutique lines: its lines'
+ * subtotal, the app owner's commission on it (round(subtotal × commissionBp
+ * / 10000) + commissionFixed, at most the subtotal) and where the boutique
+ * is with it. One order and one payment (the owner's); the shipping stays
+ * the store's one fee.
+ */
+export interface CatalogVendorPart {
+  vendorId: number;
+  /** The boutique's name when ordered. */
+  name: string;
+  subtotalCents: number;
+  commissionCents: number;
+  status: CatalogVendorPartStatus;
+  updatedAt: Date;
 }
 
 /**
@@ -2414,6 +2438,8 @@ export interface CatalogOrder {
   stageLog?: OrderStageEntry[] | null;
   /** 132 Its money back after a failed delivery cancelled it: refunded, or needing the owner's refund; null or missing: none. */
   stageRefund?: OrderStageRefund | null;
+  /** 289 Each boutique's part (its lines' subtotal, the owner's commission, its status), in the cart's order; null or missing: no boutique lines. */
+  vendorParts?: CatalogVendorPart[] | null;
 }
 
 /**
@@ -2623,7 +2649,7 @@ export interface CatalogFulfilment {
 export type CatalogOrderPatch = Partial<
   Pick<
     CatalogOrder,
-    "status" | "customer" | "updatedAt" | "commissionCents" | "itemTransactionIds" | "payoutApprovedAt" | "fulfilmentStatus" | "paymentProvider" | "providerRef" | "shipment" | "returnRequest" | "points" | "manualPayment" | "delivery" | "deliveryDate" | "deliveryStage" | "stageLog" | "stageRefund" | "customerCurrency"
+    "status" | "customer" | "updatedAt" | "commissionCents" | "itemTransactionIds" | "payoutApprovedAt" | "fulfilmentStatus" | "paymentProvider" | "providerRef" | "shipment" | "returnRequest" | "points" | "manualPayment" | "delivery" | "deliveryDate" | "deliveryStage" | "stageLog" | "stageRefund" | "customerCurrency" | "vendorParts"
   >
 > &
   // 134 A connected store's payment, priced again by its platform for the address before it is paid.
@@ -5204,7 +5230,7 @@ export interface VendorEdit {
 export type VendorEditField = "hours" | "closed_dates" | "prep_minutes";
 
 /** 115.3 What a marketplace vendor sells: dishes (a menu), or products in departments and aisles. */
-export type VendorKind = "restaurant" | "grocery" | "shop";
+export type VendorKind = "restaurant" | "grocery" | "shop" | "boutique";
 
 /** 115.3 A vendor's delivery: by the app's couriers (the owner's prices) or by its own drivers (its prices). */
 export interface VendorDelivery {

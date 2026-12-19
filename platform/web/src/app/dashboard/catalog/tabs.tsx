@@ -3,6 +3,10 @@ import { getStore } from "@/lib/data";
 import { techOf } from "@/lib/selling/tech";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { AnchorRedirect, SectionTabs } from "@/components/manage-kit-client";
+import { getClientContext } from "@/lib/auth/session";
+import { listBoutiques } from "@/lib/catalog/boutiques";
+import { appPlan } from "@/lib/entitlements";
+import { boutiquesOn } from "@/lib/market/plan";
 
 /**
  * 132.10 Products (a restaurant's Menu), each job on its own page: the
@@ -17,6 +21,10 @@ export async function CatalogTabs({ app }: { app: App }) {
   const [products, categories, coupons, requests, tradeIns] = await Promise.all([store.listCatalogProducts(app.id), store.listCatalogCategories(app.id), store.listCatalogCoupons(app.id), restaurant ? Promise.resolve([]) : store.listStoreRequests(app.id, { statuses: ["new"] }), restaurant ? 0 : store.countNewTradeInRequests(app.id)]);
   // 211 Trade-in requests from the app, while the shop takes trade-ins (or has requests to answer).
   const tradeIn = !restaurant && (techOf(app)?.tradeIn != null || tradeIns > 0);
+  // 289 Boutiques: a store on a plan with marketplaces, or one that has some already.
+  const boutiques = restaurant ? [] : await listBoutiques(store, app.id);
+  const context = restaurant || boutiques.length ? null : await getClientContext();
+  const boutiqueTab = !restaurant && (boutiques.length > 0 || boutiquesOn(app, await appPlan(store, context?.app?.id === app.id ? context.license : null, new Date())));
   return (
     <SectionTabs
       label={t("shop.page", { kind })}
@@ -28,6 +36,7 @@ export async function CatalogTabs({ app }: { app: App }) {
         ...(restaurant ? [] : [{ href: "/dashboard/catalog/requests", label: t("shop.requests"), icon: "edit_note" as const, count: requests.length }]),
         ...(restaurant ? [{ href: "/dashboard/catalog/delivery", label: t("shop.pickupDelivery"), icon: "delivery_dining" as const }] : []),
         ...(tradeIn ? [{ href: "/dashboard/catalog/trade-in", label: t("tech.requests"), icon: "currency_exchange" as const, count: tradeIns }] : []),
+        ...(boutiqueTab ? [{ href: "/dashboard/catalog/boutiques", label: t("boutiques.tab"), icon: "storefront" as const, count: boutiques.length }] : []),
         // 132.120 The one Payments page, a tab away (it isn't a copy).
         { href: "/dashboard/payments", label: t("manage.payments"), icon: "payments" },
         { href: "/dashboard/catalog/settings", label: t("manage.settings"), icon: "settings" },

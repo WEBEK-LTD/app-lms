@@ -830,6 +830,8 @@ describe("79.3 one client never reaches another's data through the Owner API", (
       excuse_id: String(theirExcuse.id),
       school_report_id: String(theirReport.id),
       leave_id: String(leave.id),
+      // 289 Their place, as a boutique's ID on the caller's store (none of the caller's).
+      vendor_id: String(restaurant.id),
       // 132 A delivery slot of their shop's (Prime's quick actions).
       slot_id: "s1",
       // 132 Their food order's rating, for the reply under it.
