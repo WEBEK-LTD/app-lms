@@ -71,6 +71,8 @@ export const tr: Messages = {
     storyElectronicsText: "Özellikler, karşılaştırma, garanti ve takas",
     storyCarShowroom: "Otomobil galerisi uygulaması",
     storyCarShowroomText: "Satılık araçlar, uygulamada ödenen kiralama ve test sürüşleri",
+    storyFashionBoutiques: "Moda pazaryeri uygulaması",
+    storyFashionBoutiquesText: "Birçok butik, tek sepet ve her butiğe bir panel",
     studioDemo: "Studio demosu",
     studioDemoText: "Studio uygulamalarını telefonunda dene",
     // 106.13 Studio Market's public page, in the Studio menu and the footer.

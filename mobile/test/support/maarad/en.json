@@ -1,0 +1,6241 @@
+{
+ "app_name": "Maarad",
+ "config": {
+  "site": {
+   "name": "Maarad",
+   "url": "https://yallapp.test",
+   "terms_url": null,
+   "privacy_url": null,
+   "support_whatsapp": null,
+   "support_email": null
+  },
+  "branding": {
+   "logo_url": null,
+   "primary_color": "#111113"
+  },
+  "features": {
+   "lms": null,
+   "lms_version": "",
+   "pro": false,
+   "certificates": false,
+   "quizzes": false,
+   "wishlist": false,
+   "reviews": false,
+   "qna": false,
+   "push": false,
+   "orders": true,
+   "offline": false,
+   "downloads": false
+  },
+  "auth": {
+   "signup_allowed": true,
+   "signup_fields": [
+    "name"
+   ],
+   "default_country_code": "+966",
+   "methods": [
+    "phone"
+   ],
+   "preview_sign_in": true
+  },
+  "screens": {
+   "sign_in": {
+    "style": "photo",
+    "image_url": "https://demo.yallapp.test/clothes-photos/street-walk.jpg",
+    "title": {
+     "en": "Every boutique, one bag",
+     "ar": "كل البوتيكات في حقيبة واحدة",
+     "tr": "Tüm butikler tek çantada"
+    },
+    "subtitle": {
+     "en": "Sign in to follow your orders, your boutiques and your sizes.",
+     "ar": "سجّلي الدخول لتتابعي طلباتكِ وبوتيكاتكِ ومقاساتكِ.",
+     "tr": "Siparişlerinizi, butiklerinizi ve bedenlerinizi takip etmek için giriş yapın."
+    },
+    "show_logo": true
+   },
+   "account_menu": {
+    "header": "cover",
+    "items": [
+     {
+      "key": "orders",
+      "hidden": false,
+      "label": {},
+      "icon": null
+     },
+     {
+      "key": "notifications",
+      "hidden": false,
+      "label": {},
+      "icon": null
+     },
+     {
+      "key": "settings",
+      "hidden": false,
+      "label": {},
+      "icon": null
+     },
+     {
+      "key": "help",
+      "hidden": false,
+      "label": {},
+      "icon": null
+     },
+     {
+      "key": "privacy",
+      "hidden": false,
+      "label": {},
+      "icon": null
+     },
+     {
+      "key": "terms",
+      "hidden": false,
+      "label": {},
+      "icon": null
+     }
+    ]
+   },
+   "launch": {
+    "look": "editorial",
+    "background": {
+     "type": "color",
+     "color": "#F7F6F3",
+     "from": null,
+     "to": null,
+     "direction": "vertical",
+     "image_url": null,
+     "overlay": null,
+     "text_color": "#111113"
+    },
+    "background_dark": {
+     "type": "color",
+     "color": "#0E0E10",
+     "from": null,
+     "to": null,
+     "direction": "vertical",
+     "image_url": null,
+     "overlay": null,
+     "text_color": "#F2F0EC"
+    },
+    "logo": "icon",
+    "logo_url": "https://demo.yallapp.test/maarad/mark-maarad.png",
+    "logo_size": "l",
+    "logo_shape": "rounded",
+    "title": {},
+    "subtitle": {
+     "en": "Every boutique, one bag.",
+     "ar": "كل البوتيكات في حقيبة واحدة.",
+     "tr": "Tüm butikler tek çantada."
+    },
+    "loader": "bar",
+    "theme": "system",
+    "main_color": "#111113",
+    "second_color": "#C2311A"
+   },
+   "system": {
+    "look": "large"
+   }
+  },
+  "purchases": {
+   "enroll_button": false,
+   "free_enrollment": false
+  },
+  "content": {
+   "block_screen_capture": false,
+   "watermark": "off",
+   "embed_fullscreen_button": true,
+   "embed_height": "auto"
+  },
+  "app": {
+   "update_required": false,
+   "maintenance": false,
+   "maintenance_message": null,
+   "review_prompt": true,
+   "crash_reports": true,
+   "screen_protection": "off",
+   "hide_video_branding": false
+  },
+  "links": {
+   "share_base_url": "https://yallapp.test/a/c0ffee28-9000-4289-8289-000000000289"
+  },
+  "vertical": null,
+  "switches": {
+   "chat": true,
+   "side_menu": true,
+   "block_looks": true,
+   "own_icons": true
+  },
+  "customer_currency": {
+   "enabled": true,
+   "currencies": []
+  },
+  "store": {
+   "currency": "SAR",
+   "guest_checkout": true,
+   "checkout_opens_in": "in_app",
+   "ordering_open": true,
+   "reviews": false,
+   "checkout_mode": "standard",
+   "delivery_date": {
+    "enabled": false,
+    "required": false,
+    "min_days": 0,
+    "max_days": 0,
+    "closed_weekdays": []
+   },
+   "gift_message": {
+    "enabled": false,
+    "max_length": 500,
+    "starters": [],
+    "starters_by_language": null,
+    "recipient": false,
+    "anonymous": false
+   },
+   "titles": {
+    "addons": null,
+    "gift_card": null,
+    "delivery": null
+   },
+   "bouquet": null,
+   "returns": null,
+   "loyalty": null,
+   "size_chart": {
+    "headers": [
+     "Size",
+     "Bust",
+     "Waist",
+     "Hips",
+     "Length"
+    ],
+    "rows": [
+     [
+      "XS",
+      "80",
+      "62",
+      "86",
+      "116"
+     ],
+     [
+      "S",
+      "84",
+      "66",
+      "90",
+      "118"
+     ],
+     [
+      "M",
+      "88",
+      "70",
+      "94",
+      "120"
+     ],
+     [
+      "L",
+      "94",
+      "76",
+      "100",
+      "122"
+     ],
+     [
+      "XL",
+      "100",
+      "82",
+      "106",
+      "124"
+     ]
+    ],
+    "unit": "cm"
+   },
+   "installments_soon": false,
+   "trade_in": null,
+   "pc_builder": null
+  },
+  "appearance": {
+   "template": "minimal",
+   "theme_mode": "system",
+   "user_can_change_mode": true,
+   "secondary_color": "#C2311A",
+   "font": "DM Sans",
+   "font_family": "Readex Pro",
+   "corners": "round",
+   "cards": "flat",
+   "dark_background": "#0E0E10",
+   "dark_surface": "#18181B",
+   "light_background": "#F7F6F3",
+   "light_surface": "#FFFFFF",
+   "light_link": "#C2311A",
+   "page_fonts": [
+    {
+     "family": "Alexandria",
+     "files": [
+      {
+       "url": "https://yallapp.test/api/v1/fonts/ofl/alexandria/Alexandria%5Bwght%5D.ttf",
+       "weight": null
+      }
+     ]
+    }
+   ]
+  },
+  "languages": {
+   "default": "en",
+   "available": [
+    "en",
+    "ar",
+    "tr"
+   ],
+   "list": [
+    {
+     "code": "en",
+     "name": "English",
+     "native_name": "English",
+     "direction": "ltr",
+     "strings": null
+    },
+    {
+     "code": "ar",
+     "name": "Arabic",
+     "native_name": "العربية",
+     "direction": "rtl",
+     "strings": null
+    },
+    {
+     "code": "tr",
+     "name": "Turkish",
+     "native_name": "Türkçe",
+     "direction": "ltr",
+     "strings": null
+    }
+   ]
+  }
+ },
+ "appearance": {
+  "template": "minimal",
+  "theme_mode": "system",
+  "user_can_change_mode": true,
+  "font": "DM Sans",
+  "corners": "round",
+  "cards": "flat",
+  "secondary_color": "#C2311A",
+  "font_family": "Readex Pro",
+  "arabic_font": "Readex Pro",
+  "dark_background": "#0E0E10",
+  "dark_surface": "#18181B",
+  "light_background": "#F7F6F3",
+  "light_surface": "#FFFFFF",
+  "light_link": "#C2311A",
+  "page_fonts": [
+   {
+    "family": "Alexandria",
+    "files": [
+     {
+      "url": "https://demo.yallapp.test/api/v1/fonts/ofl/alexandria/Alexandria%5Bwght%5D.ttf",
+      "weight": null
+     }
+    ]
+   }
+  ]
+ },
+ "navigation": {
+  "version": "draft.d5cf8139e1c60e82~t2d3e197a.cfcc273fae1",
+  "tabs": [
+   {
+    "id": "home",
+    "label": "Home",
+    "icon": "home",
+    "target": {
+     "type": "page",
+     "page_slug": "home"
+    }
+   },
+   {
+    "id": "shop",
+    "label": "Shop",
+    "icon": "grid_view",
+    "target": {
+     "type": "screen",
+     "screen": "search"
+    }
+   },
+   {
+    "id": "cart",
+    "label": "Cart",
+    "icon": "shopping_bag",
+    "target": {
+     "type": "screen",
+     "screen": "cart"
+    }
+   },
+   {
+    "id": "orders",
+    "label": "Orders",
+    "icon": "package_2",
+    "target": {
+     "type": "screen",
+     "screen": "orders"
+    }
+   },
+   {
+    "id": "account",
+    "label": "Account",
+    "icon": "person",
+    "target": {
+     "type": "screen",
+     "screen": "account"
+    }
+   }
+  ],
+  "more": [],
+  "tab_bar": {
+   "design": "float",
+   "background": "#FFFFFF",
+   "dark_background": "#1F1F23",
+   "active": "#111113",
+   "inactive": "#6B6862",
+   "dark_active": "#F2F0EC",
+   "dark_inactive": "#A3A19C",
+   "radius": 30,
+   "margin": 14,
+   "labels": "active"
+  },
+  "menu": [],
+  "pages": [
+   {
+    "slug": "home",
+    "title": "Home",
+    "updated_at": "2027-03-01T08:00:00.000Z"
+   },
+   {
+    "slug": "shop",
+    "title": "Shop",
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "screen": "search"
+   },
+   {
+    "slug": "cart",
+    "title": "Cart",
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "screen": "cart"
+   },
+   {
+    "slug": "orders",
+    "title": "Orders",
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "screen": "orders"
+   },
+   {
+    "slug": "account",
+    "title": "Account",
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "screen": "account"
+   },
+   {
+    "slug": "settings",
+    "title": "Settings",
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "screen": "settings"
+   },
+   {
+    "slug": "notifications",
+    "title": "Notifications",
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "screen": "notifications"
+   },
+   {
+    "slug": "favorites",
+    "title": "Wishlist",
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "screen": "favorites"
+   },
+   {
+    "slug": "edit-profile",
+    "title": "Edit profile",
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "screen": "edit_profile"
+   },
+   {
+    "slug": "devices",
+    "title": "Devices",
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "screen": "devices"
+   },
+   {
+    "slug": "change-password",
+    "title": "Change password",
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "screen": "change_password"
+   },
+   {
+    "slug": "chat-conversation",
+    "title": "A conversation",
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "screen": "chat_conversation"
+   },
+   {
+    "slug": "product",
+    "title": "Product page",
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "screen": "product"
+   }
+  ]
+ },
+ "pages": {
+  "home": {
+   "slug": "home",
+   "title": "Home",
+   "updated_at": "2027-03-01T08:00:00.000Z",
+   "show_title": false,
+   "blocks": [],
+   "studio": {
+    "body": {
+     "id": "mr-1",
+     "type": "column",
+     "padding": {
+      "bottom": 110
+     },
+     "children": [
+      {
+       "id": "mr-2",
+       "type": "marquee",
+       "name": "New boutiques every week",
+       "padding": {
+        "top": 10,
+        "bottom": 10
+       },
+       "gap": 18,
+       "background": "#111113",
+       "color": "#F7F6F3",
+       "dark_background": "#F2F0EC",
+       "dark_color": "#111113",
+       "font": {
+        "weight": 600,
+        "size": 12.5,
+        "letter_spacing": 0.2
+       },
+       "text": "New boutiques every week\nReturns within 14 days\nCash on delivery\nNEW20: 20% off your first order",
+       "icon": "diamond",
+       "marquee": {
+        "speed": 28
+       },
+       "action": {
+        "type": "screen",
+        "screen": "search"
+       }
+      },
+      {
+       "id": "mr-3",
+       "type": "search",
+       "name": "A piece, a boutique or a colour…",
+       "height": 50,
+       "margin": {
+        "top": 14,
+        "end": 16,
+        "bottom": 4,
+        "start": 16
+       },
+       "background": "#FFFFFF",
+       "color": "#6B6862",
+       "dark_background": "#18181B",
+       "dark_color": "#A3A19C",
+       "border_color": "#E8E5DF",
+       "dark_border_color": "#2A2A2E",
+       "radius": 26,
+       "border_width": 1,
+       "text": "A piece, a boutique or a colour…",
+       "source": "products"
+      },
+      {
+       "id": "mr-4",
+       "type": "stories",
+       "name": "Boutique stories",
+       "stories_source": "dashboard",
+       "padding": {
+        "top": 10,
+        "end": 16,
+        "bottom": 6,
+        "start": 16
+       },
+       "color": "#111113",
+       "dark_color": "#F2F0EC",
+       "slides": [
+        {
+         "image_url": "https://demo.yallapp.test/clothes-photos/street-walk.jpg",
+         "heading": "New in",
+         "action": {
+          "type": "screen",
+          "screen": "search"
+         },
+         "ring": "highlight",
+         "ring_color": "#C2311A"
+        },
+        {
+         "image_url": "https://demo.yallapp.test/clothes-photos/red-dress.jpg",
+         "heading": "Evening",
+         "action": {
+          "type": "screen",
+          "screen": "search"
+         },
+         "ring": "highlight",
+         "ring_color": "#C2311A"
+        },
+        {
+         "image_url": "https://demo.yallapp.test/clothes-photos/abaya-sil.jpg",
+         "heading": "Abayas",
+         "action": {
+          "type": "screen",
+          "screen": "search",
+          "category_id": "5"
+         },
+         "ring": "highlight",
+         "ring_color": "#C2311A"
+        },
+        {
+         "image_url": "https://demo.yallapp.test/clothes-photos/fence-jeans.jpg",
+         "heading": "Denim",
+         "action": {
+          "type": "screen",
+          "screen": "search",
+          "category_id": "15"
+         },
+         "ring": "highlight",
+         "ring_color": "#C2311A"
+        },
+        {
+         "image_url": "https://demo.yallapp.test/clothes-photos/red-pumps.jpg",
+         "heading": "Shoes",
+         "action": {
+          "type": "screen",
+          "screen": "search",
+          "category_id": "17"
+         },
+         "ring": "highlight",
+         "ring_color": "#C2311A"
+        },
+        {
+         "image_url": "https://demo.yallapp.test/clothes-photos/floral-bag.jpg",
+         "heading": "Bags",
+         "action": {
+          "type": "screen",
+          "screen": "search",
+          "category_id": "20"
+         },
+         "ring": "highlight",
+         "ring_color": "#C2311A"
+        }
+       ],
+       "interval_ms": 5000,
+       "stories": {
+        "size": 66
+       }
+      },
+      {
+       "id": "mr-5",
+       "type": "slider",
+       "name": "Dressed for\nlong evenings",
+       "height": 300,
+       "padding": {
+        "end": 16,
+        "start": 16
+       },
+       "margin": {
+        "top": 8
+       },
+       "gap": 10,
+       "autoplay": true,
+       "interval_ms": 5200,
+       "per_view": 1.1,
+       "children": [
+        {
+         "id": "mr-6",
+         "type": "photo_hero",
+         "name": "Dressed for\nlong evenings",
+         "height": 300,
+         "padding": {
+          "top": 18,
+          "end": 18,
+          "bottom": 18,
+          "start": 18
+         },
+         "align": "end",
+         "background": "#111113",
+         "dark_background": "#111113",
+         "radius": 26,
+         "scrim": {
+          "color": "#111113",
+          "from": 0.05,
+          "to": 0.82,
+          "middle": 0.2,
+          "at": 45
+         },
+         "image_url": "https://demo.yallapp.test/clothes-photos/hero-trench.jpg",
+         "action": {
+          "type": "screen",
+          "screen": "search"
+         },
+         "children": [
+          {
+           "id": "mr-7",
+           "type": "text",
+           "padding": {
+            "top": 4,
+            "end": 8,
+            "bottom": 4,
+            "start": 8
+           },
+           "self_align": "start",
+           "background": "#FFFFFF",
+           "color": "#111113",
+           "dark_background": "#FFFFFF",
+           "dark_color": "#111113",
+           "radius": 6,
+           "font": {
+            "weight": 700,
+            "size": 11,
+            "letter_spacing": 0.4
+           },
+           "text": "The new season",
+           "max_lines": 1
+          },
+          {
+           "id": "mr-8",
+           "type": "text",
+           "margin": {
+            "top": 10
+           },
+           "color": "#FFFFFF",
+           "dark_color": "#FFFFFF",
+           "font": {
+            "family": "Alexandria",
+            "weight": 700,
+            "size": 28,
+            "line_height": 1.1,
+            "letter_spacing": -0.6
+           },
+           "text": "Dressed for\nlong evenings",
+           "max_lines": 3
+          },
+          {
+           "id": "mr-9",
+           "type": "button",
+           "name": "Shop now",
+           "width": "hug",
+           "height": 40,
+           "padding": {
+            "end": 16,
+            "start": 16
+           },
+           "margin": {
+            "top": 14
+           },
+           "self_align": "start",
+           "background": "#FFFFFF",
+           "color": "#111113",
+           "dark_background": "#FFFFFF",
+           "dark_color": "#111113",
+           "radius": 20,
+           "font": {
+            "weight": 700,
+            "size": 13.5
+           },
+           "text": "Shop now",
+           "icon": "arrow_forward",
+           "action": {
+            "type": "screen",
+            "screen": "search"
+           },
+           "motion": {
+            "press": "shrink"
+           }
+          }
+         ]
+        },
+        {
+         "id": "mr-10",
+         "type": "photo_hero",
+         "name": "Quiet cuts,\nmade to last",
+         "height": 300,
+         "padding": {
+          "top": 18,
+          "end": 18,
+          "bottom": 18,
+          "start": 18
+         },
+         "align": "end",
+         "background": "#111113",
+         "dark_background": "#111113",
+         "radius": 26,
+         "scrim": {
+          "color": "#111113",
+          "from": 0.05,
+          "to": 0.82,
+          "middle": 0.2,
+          "at": 45
+         },
+         "image_url": "https://demo.yallapp.test/clothes-photos/camel-jacket.jpg",
+         "action": {
+          "type": "screen",
+          "screen": "search"
+         },
+         "children": [
+          {
+           "id": "mr-11",
+           "type": "text",
+           "padding": {
+            "top": 4,
+            "end": 8,
+            "bottom": 4,
+            "start": 8
+           },
+           "self_align": "start",
+           "background": "#FFFFFF",
+           "color": "#111113",
+           "dark_background": "#FFFFFF",
+           "dark_color": "#111113",
+           "radius": 6,
+           "font": {
+            "weight": 700,
+            "size": 11,
+            "letter_spacing": 0.4
+           },
+           "text": "Boutique of the week",
+           "max_lines": 1
+          },
+          {
+           "id": "mr-12",
+           "type": "text",
+           "margin": {
+            "top": 10
+           },
+           "color": "#FFFFFF",
+           "dark_color": "#FFFFFF",
+           "font": {
+            "family": "Alexandria",
+            "weight": 700,
+            "size": 28,
+            "line_height": 1.1,
+            "letter_spacing": -0.6
+           },
+           "text": "Quiet cuts,\nmade to last",
+           "max_lines": 3
+          },
+          {
+           "id": "mr-13",
+           "type": "button",
+           "name": "Shop now",
+           "width": "hug",
+           "height": 40,
+           "padding": {
+            "end": 16,
+            "start": 16
+           },
+           "margin": {
+            "top": 14
+           },
+           "self_align": "start",
+           "background": "#FFFFFF",
+           "color": "#111113",
+           "dark_background": "#FFFFFF",
+           "dark_color": "#111113",
+           "radius": 20,
+           "font": {
+            "weight": 700,
+            "size": 13.5
+           },
+           "text": "Shop now",
+           "icon": "arrow_forward",
+           "action": {
+            "type": "screen",
+            "screen": "search"
+           },
+           "motion": {
+            "press": "shrink"
+           }
+          }
+         ]
+        },
+        {
+         "id": "mr-14",
+         "type": "photo_hero",
+         "name": "Up to 50% off,\nwhile it lasts",
+         "height": 300,
+         "padding": {
+          "top": 18,
+          "end": 18,
+          "bottom": 18,
+          "start": 18
+         },
+         "align": "end",
+         "background": "#111113",
+         "dark_background": "#111113",
+         "radius": 26,
+         "scrim": {
+          "color": "#111113",
+          "from": 0.05,
+          "to": 0.82,
+          "middle": 0.2,
+          "at": 45
+         },
+         "image_url": "https://demo.yallapp.test/clothes-photos/rust-2.jpg",
+         "action": {
+          "type": "screen",
+          "screen": "search"
+         },
+         "children": [
+          {
+           "id": "mr-15",
+           "type": "text",
+           "padding": {
+            "top": 4,
+            "end": 8,
+            "bottom": 4,
+            "start": 8
+           },
+           "self_align": "start",
+           "background": "#FFFFFF",
+           "color": "#111113",
+           "dark_background": "#FFFFFF",
+           "dark_color": "#111113",
+           "radius": 6,
+           "font": {
+            "weight": 700,
+            "size": 11,
+            "letter_spacing": 0.4
+           },
+           "text": "Flash sale",
+           "max_lines": 1
+          },
+          {
+           "id": "mr-16",
+           "type": "text",
+           "margin": {
+            "top": 10
+           },
+           "color": "#FFFFFF",
+           "dark_color": "#FFFFFF",
+           "font": {
+            "family": "Alexandria",
+            "weight": 700,
+            "size": 28,
+            "line_height": 1.1,
+            "letter_spacing": -0.6
+           },
+           "text": "Up to 50% off,\nwhile it lasts",
+           "max_lines": 3
+          },
+          {
+           "id": "mr-17",
+           "type": "button",
+           "name": "Shop now",
+           "width": "hug",
+           "height": 40,
+           "padding": {
+            "end": 16,
+            "start": 16
+           },
+           "margin": {
+            "top": 14
+           },
+           "self_align": "start",
+           "background": "#FFFFFF",
+           "color": "#111113",
+           "dark_background": "#FFFFFF",
+           "dark_color": "#111113",
+           "radius": 20,
+           "font": {
+            "weight": 700,
+            "size": 13.5
+           },
+           "text": "Shop now",
+           "icon": "arrow_forward",
+           "action": {
+            "type": "screen",
+            "screen": "search"
+           },
+           "motion": {
+            "press": "shrink"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "mr-26",
+       "type": "column",
+       "name": "Categories",
+       "padding": {
+        "top": 18,
+        "bottom": 18
+       },
+       "margin": {
+        "top": 12,
+        "end": 12,
+        "start": 12
+       },
+       "gap": 12,
+       "background": "#FFFFFF",
+       "dark_background": "#18181B",
+       "radius": 28,
+       "motion": {
+        "enter": "slide_up",
+        "duration_ms": 480
+       },
+       "children": [
+        {
+         "id": "mr-18",
+         "type": "row",
+         "name": "Shop by category",
+         "padding": {
+          "end": 16,
+          "start": 16
+         },
+         "gap": 8,
+         "cross": "center",
+         "children": [
+          {
+           "id": "mr-19",
+           "type": "text",
+           "color": "#C2311A",
+           "dark_color": "#FF5A3C",
+           "font": {
+            "family": "Readex Pro",
+            "weight": 700,
+            "size": 12,
+            "letter_spacing": 0.6
+           },
+           "text": "01",
+           "max_lines": 1
+          },
+          {
+           "id": "mr-20",
+           "type": "text",
+           "color": "#6B6862",
+           "dark_color": "#A3A19C",
+           "font": {
+            "weight": 500,
+            "size": 12,
+            "letter_spacing": 0.2
+           },
+           "text": "Shop by category",
+           "max_lines": 1
+          },
+          {
+           "id": "mr-21",
+           "type": "divider",
+           "width": "fill",
+           "color": "#E8E5DF",
+           "dark_color": "#2A2A2E"
+          },
+          {
+           "id": "mr-22",
+           "type": "row",
+           "name": "See all",
+           "height": 30,
+           "padding": {
+            "end": 12,
+            "start": 12
+           },
+           "align": "center",
+           "cross": "center",
+           "border_color": "#E8E5DF",
+           "dark_border_color": "#2A2A2E",
+           "radius": 15,
+           "border_width": 1,
+           "action": {
+            "type": "screen",
+            "screen": "search"
+           },
+           "motion": {
+            "press": "shrink"
+           },
+           "children": [
+            {
+             "id": "mr-23",
+             "type": "text",
+             "color": "#111113",
+             "dark_color": "#F2F0EC",
+             "font": {
+              "weight": 600,
+              "size": 12
+             },
+             "text": "See all",
+             "max_lines": 1
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "mr-24",
+         "type": "text",
+         "padding": {
+          "end": 16,
+          "start": 16
+         },
+         "color": "#111113",
+         "dark_color": "#F2F0EC",
+         "font": {
+          "family": "Alexandria",
+          "weight": 700,
+          "size": 24,
+          "line_height": 1.1,
+          "letter_spacing": -0.4
+         },
+         "text": "Categories",
+         "max_lines": 2
+        },
+        {
+         "id": "mr-25",
+         "type": "categories",
+         "name": "Categories",
+         "padding": {
+          "end": 8,
+          "start": 8
+         },
+         "color": "#111113",
+         "dark_color": "#F2F0EC",
+         "source": "products",
+         "style": "circles",
+         "categories": [
+          {
+           "id": 1,
+           "name": "Dresses",
+           "count": 10,
+           "image_url": "https://demo.yallapp.test/clothes-photos/blue-dot.jpg"
+          },
+          {
+           "id": 5,
+           "name": "Abayas",
+           "count": 3,
+           "image_url": "https://demo.yallapp.test/clothes-photos/long-floral.jpg"
+          },
+          {
+           "id": 8,
+           "name": "Coats & jackets",
+           "count": 8,
+           "image_url": "https://demo.yallapp.test/clothes-photos/olive-jacket.jpg"
+          },
+          {
+           "id": 12,
+           "name": "Tops & knitwear",
+           "count": 7,
+           "image_url": "https://demo.yallapp.test/clothes-photos/fleece.jpg"
+          },
+          {
+           "id": 15,
+           "name": "Denim",
+           "count": 2,
+           "image_url": "https://demo.yallapp.test/clothes-photos/fence-jeans.jpg"
+          },
+          {
+           "id": 17,
+           "name": "Shoes",
+           "count": 5,
+           "image_url": "https://demo.yallapp.test/clothes-photos/sneak-white.jpg"
+          },
+          {
+           "id": 20,
+           "name": "Bags",
+           "count": 5,
+           "image_url": "https://demo.yallapp.test/clothes-photos/white-backpack.jpg"
+          },
+          {
+           "id": 23,
+           "name": "Accessories",
+           "count": 6,
+           "image_url": "https://demo.yallapp.test/clothes-photos/ring.jpg"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "mr-32",
+       "type": "column",
+       "name": "Boutiques worth following",
+       "padding": {
+        "top": 18,
+        "bottom": 18
+       },
+       "margin": {
+        "top": 12,
+        "end": 12,
+        "start": 12
+       },
+       "gap": 12,
+       "background": "#FFFFFF",
+       "dark_background": "#18181B",
+       "radius": 28,
+       "motion": {
+        "enter": "slide_up",
+        "duration_ms": 480
+       },
+       "children": [
+        {
+         "id": "mr-27",
+         "type": "row",
+         "name": "The boutiques",
+         "padding": {
+          "end": 16,
+          "start": 16
+         },
+         "gap": 8,
+         "cross": "center",
+         "children": [
+          {
+           "id": "mr-28",
+           "type": "text",
+           "color": "#C2311A",
+           "dark_color": "#FF5A3C",
+           "font": {
+            "family": "Readex Pro",
+            "weight": 700,
+            "size": 12,
+            "letter_spacing": 0.6
+           },
+           "text": "02",
+           "max_lines": 1
+          },
+          {
+           "id": "mr-29",
+           "type": "text",
+           "color": "#6B6862",
+           "dark_color": "#A3A19C",
+           "font": {
+            "weight": 500,
+            "size": 12,
+            "letter_spacing": 0.2
+           },
+           "text": "The boutiques",
+           "max_lines": 1
+          },
+          {
+           "id": "mr-30",
+           "type": "divider",
+           "width": "fill",
+           "color": "#E8E5DF",
+           "dark_color": "#2A2A2E"
+          }
+         ]
+        },
+        {
+         "id": "mr-31",
+         "type": "boutiques",
+         "name": "Boutiques worth following",
+         "padding": {
+          "end": 16,
+          "start": 16
+         },
+         "color": "#111113",
+         "dark_color": "#F2F0EC",
+         "boutiques": {
+          "style": "rail",
+          "count": 8
+         },
+         "text": "Boutiques worth following"
+        }
+       ]
+      },
+      {
+       "id": "mr-38",
+       "type": "column",
+       "name": "Flash sale",
+       "padding": {
+        "top": 18,
+        "bottom": 18
+       },
+       "margin": {
+        "top": 12,
+        "end": 12,
+        "start": 12
+       },
+       "gap": 12,
+       "background": "#FFFFFF",
+       "dark_background": "#18181B",
+       "radius": 28,
+       "motion": {
+        "enter": "slide_up",
+        "duration_ms": 480
+       },
+       "children": [
+        {
+         "id": "mr-33",
+         "type": "row",
+         "name": "Going fast",
+         "padding": {
+          "end": 16,
+          "start": 16
+         },
+         "gap": 8,
+         "cross": "center",
+         "children": [
+          {
+           "id": "mr-34",
+           "type": "text",
+           "color": "#C2311A",
+           "dark_color": "#FF5A3C",
+           "font": {
+            "family": "Readex Pro",
+            "weight": 700,
+            "size": 12,
+            "letter_spacing": 0.6
+           },
+           "text": "03",
+           "max_lines": 1
+          },
+          {
+           "id": "mr-35",
+           "type": "text",
+           "color": "#6B6862",
+           "dark_color": "#A3A19C",
+           "font": {
+            "weight": 500,
+            "size": 12,
+            "letter_spacing": 0.2
+           },
+           "text": "Going fast",
+           "max_lines": 1
+          },
+          {
+           "id": "mr-36",
+           "type": "divider",
+           "width": "fill",
+           "color": "#E8E5DF",
+           "dark_color": "#2A2A2E"
+          }
+         ],
+         "heads": "mr-37"
+        },
+        {
+         "id": "mr-37",
+         "type": "flash_sale",
+         "name": "Flash sale",
+         "margin": {
+          "end": 12,
+          "start": 12
+         },
+         "radius": 22,
+         "flash_sale": {
+          "look": "carousel",
+          "limit": 6,
+          "accent": "#C2311A"
+         },
+         "text": "Going fast",
+         "flash": {
+          "id": 1,
+          "title": "Flash sale",
+          "starts_at": "2027-03-01T08:00:00.000Z",
+          "ends_at": "2027-03-02T14:00:00.000Z",
+          "percent_off": 30,
+          "remaining": 7,
+          "total": 20
+         },
+         "items": [
+          {
+           "source": "products",
+           "id": "40",
+           "title": "Black strappy heels",
+           "subtitle": null,
+           "image_url": "https://demo.yallapp.test/clothes-photos/black-heels.jpg",
+           "price_label": "SAR 763",
+           "price": {
+            "amount": "763.00",
+            "currency": "SAR",
+            "formatted": "SAR 763",
+            "range": false,
+            "regular_amount": "1090.00",
+            "regular_formatted": "SAR 1,090",
+            "on_sale": true
+           },
+           "badge": "Sale",
+           "sale": {
+            "currency": "SAR",
+            "was": "1090.00",
+            "was_formatted": "SAR 1,090",
+            "now": "763.00",
+            "now_formatted": "SAR 763",
+            "percent_off": 30,
+            "starts_at": "2027-03-01T08:00:00.000Z",
+            "ends_at": "2027-03-02T14:00:00.000Z",
+            "remaining": 7,
+            "total": 20,
+            "flash_sale_id": 1,
+            "title": "Flash sale",
+            "titles": {
+             "ar": "تخفيضات سريعة",
+             "tr": "Flaş indirim"
+            }
+           },
+           "action": {
+            "type": "item",
+            "item": {
+             "source": "products",
+             "id": "40"
+            }
+           }
+          },
+          {
+           "source": "products",
+           "id": "31",
+           "title": "Round black sunglasses",
+           "subtitle": null,
+           "image_url": "https://demo.yallapp.test/clothes-photos/sunglasses.jpg",
+           "price_label": "SAR 448",
+           "price": {
+            "amount": "448.00",
+            "currency": "SAR",
+            "formatted": "SAR 448",
+            "range": false,
+            "regular_amount": "640.00",
+            "regular_formatted": "SAR 640",
+            "on_sale": true
+           },
+           "badge": "Sale",
+           "sale": {
+            "currency": "SAR",
+            "was": "640.00",
+            "was_formatted": "SAR 640",
+            "now": "448.00",
+            "now_formatted": "SAR 448",
+            "percent_off": 30,
+            "starts_at": "2027-03-01T08:00:00.000Z",
+            "ends_at": "2027-03-02T14:00:00.000Z",
+            "remaining": 7,
+            "total": 20,
+            "flash_sale_id": 1,
+            "title": "Flash sale",
+            "titles": {
+             "ar": "تخفيضات سريعة",
+             "tr": "Flaş indirim"
+            }
+           },
+           "action": {
+            "type": "item",
+            "item": {
+             "source": "products",
+             "id": "31"
+            }
+           }
+          },
+          {
+           "source": "products",
+           "id": "65",
+           "title": "Black knit sweater dress",
+           "subtitle": null,
+           "image_url": "https://demo.yallapp.test/clothes-photos/knit-dress.jpg",
+           "price_label": "SAR 490",
+           "price": {
+            "amount": "490.00",
+            "currency": "SAR",
+            "formatted": "SAR 490",
+            "range": false,
+            "regular_amount": "820.00",
+            "regular_formatted": "SAR 820",
+            "on_sale": true
+           },
+           "badge": "Sale",
+           "sale": {
+            "currency": "SAR",
+            "was": "820.00",
+            "was_formatted": "SAR 820",
+            "now": "490.00",
+            "now_formatted": "SAR 490",
+            "percent_off": 40,
+            "starts_at": null,
+            "ends_at": null,
+            "remaining": null,
+            "total": null,
+            "flash_sale_id": null
+           },
+           "action": {
+            "type": "item",
+            "item": {
+             "source": "products",
+             "id": "65"
+            }
+           }
+          },
+          {
+           "source": "products",
+           "id": "55",
+           "title": "Camel faux-fur jacket",
+           "subtitle": null,
+           "image_url": "https://demo.yallapp.test/clothes-photos/fur-jacket.jpg",
+           "price_label": "SAR 602",
+           "price": {
+            "amount": "602.00",
+            "currency": "SAR",
+            "formatted": "SAR 602",
+            "range": false,
+            "regular_amount": "860.00",
+            "regular_formatted": "SAR 860",
+            "on_sale": true
+           },
+           "badge": "Sale",
+           "sale": {
+            "currency": "SAR",
+            "was": "860.00",
+            "was_formatted": "SAR 860",
+            "now": "602.00",
+            "now_formatted": "SAR 602",
+            "percent_off": 30,
+            "starts_at": "2027-03-01T08:00:00.000Z",
+            "ends_at": "2027-03-02T14:00:00.000Z",
+            "remaining": 7,
+            "total": 20,
+            "flash_sale_id": 1,
+            "title": "Flash sale",
+            "titles": {
+             "ar": "تخفيضات سريعة",
+             "tr": "Flaş indirim"
+            }
+           },
+           "action": {
+            "type": "item",
+            "item": {
+             "source": "products",
+             "id": "55"
+            }
+           }
+          },
+          {
+           "source": "products",
+           "id": "59",
+           "title": "Floral kimono abaya",
+           "subtitle": null,
+           "image_url": "https://demo.yallapp.test/clothes-photos/long-floral.jpg",
+           "price_label": "SAR 693",
+           "price": {
+            "amount": "693.00",
+            "currency": "SAR",
+            "formatted": "SAR 693",
+            "range": false,
+            "regular_amount": "990.00",
+            "regular_formatted": "SAR 990",
+            "on_sale": true
+           },
+           "badge": "Sale",
+           "sale": {
+            "currency": "SAR",
+            "was": "990.00",
+            "was_formatted": "SAR 990",
+            "now": "693.00",
+            "now_formatted": "SAR 693",
+            "percent_off": 30,
+            "starts_at": "2027-03-01T08:00:00.000Z",
+            "ends_at": "2027-03-02T14:00:00.000Z",
+            "remaining": 7,
+            "total": 20,
+            "flash_sale_id": 1,
+            "title": "Flash sale",
+            "titles": {
+             "ar": "تخفيضات سريعة",
+             "tr": "Flaş indirim"
+            }
+           },
+           "action": {
+            "type": "item",
+            "item": {
+             "source": "products",
+             "id": "59"
+            }
+           }
+          },
+          {
+           "source": "products",
+           "id": "71",
+           "title": "Striped shirt dress",
+           "subtitle": null,
+           "image_url": "https://demo.yallapp.test/clothes-photos/stripe-dress.jpg",
+           "price_label": "SAR 693",
+           "price": {
+            "amount": "693.00",
+            "currency": "SAR",
+            "formatted": "SAR 693",
+            "range": false,
+            "regular_amount": "990.00",
+            "regular_formatted": "SAR 990",
+            "on_sale": true
+           },
+           "badge": "Sale",
+           "sale": {
+            "currency": "SAR",
+            "was": "990.00",
+            "was_formatted": "SAR 990",
+            "now": "693.00",
+            "now_formatted": "SAR 693",
+            "percent_off": 30,
+            "starts_at": "2027-03-01T08:00:00.000Z",
+            "ends_at": "2027-03-02T14:00:00.000Z",
+            "remaining": 7,
+            "total": 20,
+            "flash_sale_id": 1,
+            "title": "Flash sale",
+            "titles": {
+             "ar": "تخفيضات سريعة",
+             "tr": "Flaş indirim"
+            }
+           },
+           "action": {
+            "type": "item",
+            "item": {
+             "source": "products",
+             "id": "71"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "mr-45",
+       "type": "column",
+       "name": "Codes and offers",
+       "padding": {
+        "top": 18,
+        "bottom": 18
+       },
+       "margin": {
+        "top": 12,
+        "end": 12,
+        "start": 12
+       },
+       "gap": 12,
+       "background": "#FFFFFF",
+       "dark_background": "#18181B",
+       "radius": 28,
+       "motion": {
+        "enter": "slide_up",
+        "duration_ms": 480
+       },
+       "children": [
+        {
+         "id": "mr-39",
+         "type": "row",
+         "name": "For you",
+         "padding": {
+          "end": 16,
+          "start": 16
+         },
+         "gap": 8,
+         "cross": "center",
+         "children": [
+          {
+           "id": "mr-40",
+           "type": "text",
+           "color": "#C2311A",
+           "dark_color": "#FF5A3C",
+           "font": {
+            "family": "Readex Pro",
+            "weight": 700,
+            "size": 12,
+            "letter_spacing": 0.6
+           },
+           "text": "04",
+           "max_lines": 1
+          },
+          {
+           "id": "mr-41",
+           "type": "text",
+           "color": "#6B6862",
+           "dark_color": "#A3A19C",
+           "font": {
+            "weight": 500,
+            "size": 12,
+            "letter_spacing": 0.2
+           },
+           "text": "For you",
+           "max_lines": 1
+          },
+          {
+           "id": "mr-42",
+           "type": "divider",
+           "width": "fill",
+           "color": "#E8E5DF",
+           "dark_color": "#2A2A2E"
+          }
+         ]
+        },
+        {
+         "id": "mr-43",
+         "type": "text",
+         "padding": {
+          "end": 16,
+          "start": 16
+         },
+         "color": "#111113",
+         "dark_color": "#F2F0EC",
+         "font": {
+          "family": "Alexandria",
+          "weight": 700,
+          "size": 24,
+          "line_height": 1.1,
+          "letter_spacing": -0.4
+         },
+         "text": "Codes and offers",
+         "max_lines": 2
+        },
+        {
+         "id": "mr-44",
+         "type": "coupon",
+         "name": "Codes and offers",
+         "margin": {
+          "end": 16,
+          "start": 16
+         },
+         "color": "#C2311A",
+         "radius": 18,
+         "coupon": {
+          "look": "ticket",
+          "bind": "public"
+         },
+         "code": "NEW20",
+         "coupon_offer": {
+          "code": "NEW20",
+          "kind": "percent",
+          "currency": "SAR",
+          "percent_off": 20,
+          "amount_off": null,
+          "amount_off_formatted": null,
+          "min_order": "200.00",
+          "min_order_formatted": "SAR 200",
+          "starts_at": null,
+          "ends_at": null,
+          "remaining": null
+         }
+        }
+       ]
+      },
+      {
+       "id": "mr-62",
+       "type": "column",
+       "name": "New arrivals",
+       "padding": {
+        "top": 18,
+        "bottom": 18
+       },
+       "margin": {
+        "top": 12,
+        "end": 12,
+        "start": 12
+       },
+       "gap": 12,
+       "background": "#FFFFFF",
+       "dark_background": "#18181B",
+       "radius": 28,
+       "motion": {
+        "enter": "slide_up",
+        "duration_ms": 480
+       },
+       "children": [
+        {
+         "id": "mr-46",
+         "type": "row",
+         "name": "New every day",
+         "padding": {
+          "end": 16,
+          "start": 16
+         },
+         "gap": 8,
+         "cross": "center",
+         "children": [
+          {
+           "id": "mr-47",
+           "type": "text",
+           "color": "#C2311A",
+           "dark_color": "#FF5A3C",
+           "font": {
+            "family": "Readex Pro",
+            "weight": 700,
+            "size": 12,
+            "letter_spacing": 0.6
+           },
+           "text": "05",
+           "max_lines": 1
+          },
+          {
+           "id": "mr-48",
+           "type": "text",
+           "color": "#6B6862",
+           "dark_color": "#A3A19C",
+           "font": {
+            "weight": 500,
+            "size": 12,
+            "letter_spacing": 0.2
+           },
+           "text": "New every day",
+           "max_lines": 1
+          },
+          {
+           "id": "mr-49",
+           "type": "divider",
+           "width": "fill",
+           "color": "#E8E5DF",
+           "dark_color": "#2A2A2E"
+          },
+          {
+           "id": "mr-50",
+           "type": "row",
+           "name": "See all",
+           "height": 30,
+           "padding": {
+            "end": 12,
+            "start": 12
+           },
+           "align": "center",
+           "cross": "center",
+           "border_color": "#E8E5DF",
+           "dark_border_color": "#2A2A2E",
+           "radius": 15,
+           "border_width": 1,
+           "action": {
+            "type": "screen",
+            "screen": "search"
+           },
+           "motion": {
+            "press": "shrink"
+           },
+           "children": [
+            {
+             "id": "mr-51",
+             "type": "text",
+             "color": "#111113",
+             "dark_color": "#F2F0EC",
+             "font": {
+              "weight": 600,
+              "size": 12
+             },
+             "text": "See all",
+             "max_lines": 1
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "mr-52",
+         "type": "text",
+         "padding": {
+          "end": 16,
+          "start": 16
+         },
+         "color": "#111113",
+         "dark_color": "#F2F0EC",
+         "font": {
+          "family": "Alexandria",
+          "weight": 700,
+          "size": 24,
+          "line_height": 1.1,
+          "letter_spacing": -0.4
+         },
+         "text": "New arrivals",
+         "max_lines": 2
+        },
+        {
+         "id": "mr-53",
+         "type": "items",
+         "name": "New arrivals",
+         "padding": {
+          "end": 16,
+          "start": 16
+         },
+         "gap": 12,
+         "source": "products",
+         "layout": "carousel",
+         "card": {
+          "id": "mr-54",
+          "type": "column",
+          "width": 148,
+          "gap": 4,
+          "children": [
+           {
+            "id": "mr-55",
+            "type": "stack",
+            "width": 148,
+            "height": 192,
+            "children": [
+             {
+              "id": "mr-56",
+              "type": "image",
+              "width": 148,
+              "height": 192,
+              "background": "#EFEDE8",
+              "dark_background": "#222226",
+              "radius": 16,
+              "bind": "image"
+             },
+             {
+              "id": "mr-57",
+              "type": "text",
+              "padding": {
+               "top": 3,
+               "end": 7,
+               "bottom": 3,
+               "start": 7
+              },
+              "place": {
+               "x": 6,
+               "y": 5
+              },
+              "background": "#C2311A",
+              "color": "#FFFFFF",
+              "dark_background": "#FF5A3C",
+              "dark_color": "#FFFFFF",
+              "radius": 6,
+              "font": {
+               "weight": 700,
+               "size": 11
+              },
+              "bind": "sale"
+             }
+            ]
+           },
+           {
+            "id": "mr-58",
+            "type": "text",
+            "margin": {
+             "top": 6,
+             "end": 2,
+             "start": 2
+            },
+            "color": "#111113",
+            "dark_color": "#F2F0EC",
+            "font": {
+             "weight": 500,
+             "size": 13
+            },
+            "max_lines": 1,
+            "bind": "title"
+           },
+           {
+            "id": "mr-59",
+            "type": "row",
+            "margin": {
+             "end": 2,
+             "start": 2
+            },
+            "gap": 6,
+            "cross": "center",
+            "children": [
+             {
+              "id": "mr-60",
+              "type": "text",
+              "color": "#111113",
+              "dark_color": "#F2F0EC",
+              "font": {
+               "weight": 700,
+               "size": 14
+              },
+              "max_lines": 1,
+              "bind": "price"
+             },
+             {
+              "id": "mr-61",
+              "type": "text",
+              "color": "#6B6862",
+              "dark_color": "#A3A19C",
+              "font": {
+               "size": 12
+              },
+              "max_lines": 1,
+              "bind": "was_price"
+             }
+            ]
+           }
+          ]
+         },
+         "items": [
+          {
+           "source": "products",
+           "id": "71",
+           "title": "Striped shirt dress",
+           "subtitle": null,
+           "image_url": "https://demo.yallapp.test/clothes-photos/stripe-dress.jpg",
+           "price_label": "SAR 693",
+           "price": {
+            "amount": "693.00",
+            "currency": "SAR",
+            "formatted": "SAR 693",
+            "range": false,
+            "regular_amount": "990.00",
+            "regular_formatted": "SAR 990",
+            "on_sale": true
+           },
+           "badge": "Sale",
+           "sale": {
+            "currency": "SAR",
+            "was": "990.00",
+            "was_formatted": "SAR 990",
+            "now": "693.00",
+            "now_formatted": "SAR 693",
+            "percent_off": 30,
+            "starts_at": "2027-03-01T08:00:00.000Z",
+            "ends_at": "2027-03-02T14:00:00.000Z",
+            "remaining": 7,
+            "total": 20,
+            "flash_sale_id": 1,
+            "title": "Flash sale",
+            "titles": {
+             "ar": "تخفيضات سريعة",
+             "tr": "Flaş indirim"
+            }
+           },
+           "action": {
+            "type": "item",
+            "item": {
+             "source": "products",
+             "id": "71"
+            }
+           }
+          },
+          {
+           "source": "products",
+           "id": "70",
+           "title": "Polka-dot A-line dress",
+           "subtitle": null,
+           "image_url": "https://demo.yallapp.test/clothes-photos/blue-dot.jpg",
+           "price_label": "SAR 690",
+           "price": {
+            "amount": "690.00",
+            "currency": "SAR",
+            "formatted": "SAR 690",
+            "range": false,
+            "on_sale": false
+           },
+           "badge": null,
+           "action": {
+            "type": "item",
+            "item": {
+             "source": "products",
+             "id": "70"
+            }
+           }
+          },
+          {
+           "source": "products",
+           "id": "69",
+           "title": "Cream tiered maxi dress",
+           "subtitle": null,
+           "image_url": "https://demo.yallapp.test/clothes-photos/cream-maxi.jpg",
+           "price_label": "SAR 1,090",
+           "price": {
+            "amount": "1090.00",
+            "currency": "SAR",
+            "formatted": "SAR 1,090",
+            "range": false,
+            "on_sale": false
+           },
+           "badge": null,
+           "action": {
+            "type": "item",
+            "item": {
+             "source": "products",
+             "id": "69"
+            }
+           }
+          },
+          {
+           "source": "products",
+           "id": "68",
+           "title": "Little black dress",
+           "subtitle": null,
+           "image_url": "https://demo.yallapp.test/clothes-photos/black-dress.jpg",
+           "price_label": "SAR 1,040",
+           "price": {
+            "amount": "1040.00",
+            "currency": "SAR",
+            "formatted": "SAR 1,040",
+            "range": false,
+            "on_sale": false
+           },
+           "badge": null,
+           "action": {
+            "type": "item",
+            "item": {
+             "source": "products",
+             "id": "68"
+            }
+           }
+          },
+          {
+           "source": "products",
+           "id": "67",
+           "title": "Red front-slit midi dress",
+           "subtitle": null,
+           "image_url": "https://demo.yallapp.test/clothes-photos/red-dress.jpg",
+           "price_label": "SAR 960",
+           "price": {
+            "amount": "960.00",
+            "currency": "SAR",
+            "formatted": "SAR 960",
+            "range": false,
+            "on_sale": false
+           },
+           "badge": null,
+           "action": {
+            "type": "item",
+            "item": {
+             "source": "products",
+             "id": "67"
+            }
+           }
+          },
+          {
+           "source": "products",
+           "id": "66",
+           "title": "Camel wrap midi dress",
+           "subtitle": null,
+           "image_url": "https://demo.yallapp.test/clothes-photos/camel-dress.jpg",
+           "price_label": "SAR 1,150",
+           "price": {
+            "amount": "1150.00",
+            "currency": "SAR",
+            "formatted": "SAR 1,150",
+            "range": false,
+            "on_sale": false
+           },
+           "badge": null,
+           "action": {
+            "type": "item",
+            "item": {
+             "source": "products",
+             "id": "66"
+            }
+           }
+          },
+          {
+           "source": "products",
+           "id": "65",
+           "title": "Black knit sweater dress",
+           "subtitle": null,
+           "image_url": "https://demo.yallapp.test/clothes-photos/knit-dress.jpg",
+           "price_label": "SAR 490",
+           "price": {
+            "amount": "490.00",
+            "currency": "SAR",
+            "formatted": "SAR 490",
+            "range": false,
+            "regular_amount": "820.00",
+            "regular_formatted": "SAR 820",
+            "on_sale": true
+           },
+           "badge": "Sale",
+           "sale": {
+            "currency": "SAR",
+            "was": "820.00",
+            "was_formatted": "SAR 820",
+            "now": "490.00",
+            "now_formatted": "SAR 490",
+            "percent_off": 40,
+            "starts_at": null,
+            "ends_at": null,
+            "remaining": null,
+            "total": null,
+            "flash_sale_id": null
+           },
+           "action": {
+            "type": "item",
+            "item": {
+             "source": "products",
+             "id": "65"
+            }
+           }
+          },
+          {
+           "source": "products",
+           "id": "64",
+           "title": "Floral print romper",
+           "subtitle": null,
+           "image_url": "https://demo.yallapp.test/clothes-photos/floral-romper.jpg",
+           "price_label": "SAR 640",
+           "price": {
+            "amount": "640.00",
+            "currency": "SAR",
+            "formatted": "SAR 640",
+            "range": false,
+            "on_sale": false
+           },
+           "badge": null,
+           "action": {
+            "type": "item",
+            "item": {
+             "source": "products",
+             "id": "64"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "mr-63",
+       "type": "photo_hero",
+       "name": "The evening edit",
+       "height": 420,
+       "padding": {
+        "top": 22,
+        "end": 20,
+        "bottom": 22,
+        "start": 20
+       },
+       "margin": {
+        "top": 12,
+        "end": 12,
+        "start": 12
+       },
+       "align": "end",
+       "background": "#111113",
+       "dark_background": "#111113",
+       "radius": 28,
+       "scrim": {
+        "color": "#111113",
+        "from": 0.1,
+        "to": 0.88,
+        "middle": 0.25
+       },
+       "image_url": "https://demo.yallapp.test/clothes-photos/editor-hat.jpg",
+       "action": {
+        "type": "screen",
+        "screen": "search"
+       },
+       "motion": {
+        "enter": "slide_up",
+        "duration_ms": 480
+       },
+       "children": [
+        {
+         "id": "mr-64",
+         "type": "row",
+         "gap": 8,
+         "cross": "center",
+         "children": [
+          {
+           "id": "mr-65",
+           "type": "text",
+           "color": "#FF5A3C",
+           "dark_color": "#FF5A3C",
+           "font": {
+            "family": "Readex Pro",
+            "weight": 700,
+            "size": 12,
+            "letter_spacing": 0.6
+           },
+           "text": "06",
+           "max_lines": 1
+          },
+          {
+           "id": "mr-66",
+           "type": "text",
+           "color": "#FFFFFF",
+           "dark_color": "#FFFFFF",
+           "opacity": 0.9,
+           "font": {
+            "weight": 500,
+            "size": 12
+           },
+           "text": "The edit",
+           "max_lines": 1
+          },
+          {
+           "id": "mr-67",
+           "type": "divider",
+           "width": "fill",
+           "color": "#FFFFFF",
+           "dark_color": "#FFFFFF",
+           "opacity": 0.3
+          }
+         ]
+        },
+        {
+         "id": "mr-68",
+         "type": "text",
+         "margin": {
+          "top": 12
+         },
+         "color": "#FFFFFF",
+         "dark_color": "#FFFFFF",
+         "font": {
+          "family": "Alexandria",
+          "weight": 700,
+          "size": 34,
+          "line_height": 1.1,
+          "letter_spacing": -0.8
+         },
+         "text": "The evening edit",
+         "max_lines": 2
+        },
+        {
+         "id": "mr-69",
+         "type": "text",
+         "margin": {
+          "top": 8
+         },
+         "color": "#FFFFFF",
+         "dark_color": "#FFFFFF",
+         "opacity": 0.8,
+         "font": {
+          "size": 14,
+          "line_height": 1.5
+         },
+         "text": "Satin, velvet and everything that goes with them, from every boutique.",
+         "max_lines": 3
+        },
+        {
+         "id": "mr-70",
+         "type": "button",
+         "name": "Discover",
+         "width": "hug",
+         "height": 44,
+         "padding": {
+          "end": 20,
+          "start": 20
+         },
+         "margin": {
+          "top": 16
+         },
+         "self_align": "start",
+         "background": "#FFFFFF",
+         "color": "#111113",
+         "dark_background": "#FFFFFF",
+         "dark_color": "#111113",
+         "radius": 22,
+         "font": {
+          "weight": 700,
+          "size": 14
+         },
+         "text": "Discover",
+         "icon": "arrow_forward",
+         "action": {
+          "type": "screen",
+          "screen": "search"
+         },
+         "motion": {
+          "press": "shrink"
+         }
+        }
+       ]
+      },
+      {
+       "id": "mr-76",
+       "type": "column",
+       "name": "More boutiques",
+       "padding": {
+        "top": 18,
+        "bottom": 18
+       },
+       "margin": {
+        "top": 12,
+        "end": 12,
+        "start": 12
+       },
+       "gap": 12,
+       "background": "#FFFFFF",
+       "dark_background": "#18181B",
+       "radius": 28,
+       "motion": {
+        "enter": "slide_up",
+        "duration_ms": 480
+       },
+       "children": [
+        {
+         "id": "mr-71",
+         "type": "row",
+         "name": "Follow",
+         "padding": {
+          "end": 16,
+          "start": 16
+         },
+         "gap": 8,
+         "cross": "center",
+         "children": [
+          {
+           "id": "mr-72",
+           "type": "text",
+           "color": "#C2311A",
+           "dark_color": "#FF5A3C",
+           "font": {
+            "family": "Readex Pro",
+            "weight": 700,
+            "size": 12,
+            "letter_spacing": 0.6
+           },
+           "text": "07",
+           "max_lines": 1
+          },
+          {
+           "id": "mr-73",
+           "type": "text",
+           "color": "#6B6862",
+           "dark_color": "#A3A19C",
+           "font": {
+            "weight": 500,
+            "size": 12,
+            "letter_spacing": 0.2
+           },
+           "text": "Follow",
+           "max_lines": 1
+          },
+          {
+           "id": "mr-74",
+           "type": "divider",
+           "width": "fill",
+           "color": "#E8E5DF",
+           "dark_color": "#2A2A2E"
+          }
+         ]
+        },
+        {
+         "id": "mr-75",
+         "type": "boutiques",
+         "name": "More boutiques",
+         "padding": {
+          "end": 16,
+          "start": 16
+         },
+         "color": "#111113",
+         "dark_color": "#F2F0EC",
+         "boutiques": {
+          "style": "logos",
+          "count": 8
+         },
+         "text": "More boutiques"
+        }
+       ]
+      },
+      {
+       "id": "mr-93",
+       "type": "column",
+       "name": "Best sellers",
+       "padding": {
+        "top": 18,
+        "bottom": 18
+       },
+       "margin": {
+        "top": 12,
+        "end": 12,
+        "start": 12
+       },
+       "gap": 12,
+       "background": "#FFFFFF",
+       "dark_background": "#18181B",
+       "radius": 28,
+       "motion": {
+        "enter": "slide_up",
+        "duration_ms": 480
+       },
+       "children": [
+        {
+         "id": "mr-77",
+         "type": "row",
+         "name": "This week",
+         "padding": {
+          "end": 16,
+          "start": 16
+         },
+         "gap": 8,
+         "cross": "center",
+         "children": [
+          {
+           "id": "mr-78",
+           "type": "text",
+           "color": "#C2311A",
+           "dark_color": "#FF5A3C",
+           "font": {
+            "family": "Readex Pro",
+            "weight": 700,
+            "size": 12,
+            "letter_spacing": 0.6
+           },
+           "text": "08",
+           "max_lines": 1
+          },
+          {
+           "id": "mr-79",
+           "type": "text",
+           "color": "#6B6862",
+           "dark_color": "#A3A19C",
+           "font": {
+            "weight": 500,
+            "size": 12,
+            "letter_spacing": 0.2
+           },
+           "text": "This week",
+           "max_lines": 1
+          },
+          {
+           "id": "mr-80",
+           "type": "divider",
+           "width": "fill",
+           "color": "#E8E5DF",
+           "dark_color": "#2A2A2E"
+          },
+          {
+           "id": "mr-81",
+           "type": "row",
+           "name": "See all",
+           "height": 30,
+           "padding": {
+            "end": 12,
+            "start": 12
+           },
+           "align": "center",
+           "cross": "center",
+           "border_color": "#E8E5DF",
+           "dark_border_color": "#2A2A2E",
+           "radius": 15,
+           "border_width": 1,
+           "action": {
+            "type": "screen",
+            "screen": "search"
+           },
+           "motion": {
+            "press": "shrink"
+           },
+           "children": [
+            {
+             "id": "mr-82",
+             "type": "text",
+             "color": "#111113",
+             "dark_color": "#F2F0EC",
+             "font": {
+              "weight": 600,
+              "size": 12
+             },
+             "text": "See all",
+             "max_lines": 1
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "mr-83",
+         "type": "text",
+         "padding": {
+          "end": 16,
+          "start": 16
+         },
+         "color": "#111113",
+         "dark_color": "#F2F0EC",
+         "font": {
+          "family": "Alexandria",
+          "weight": 700,
+          "size": 24,
+          "line_height": 1.1,
+          "letter_spacing": -0.4
+         },
+         "text": "Best sellers",
+         "max_lines": 2
+        },
+        {
+         "id": "mr-84",
+         "type": "items",
+         "name": "Best sellers",
+         "padding": {
+          "end": 16,
+          "start": 16
+         },
+         "gap": 12,
+         "source": "products",
+         "layout": "grid",
+         "columns": 2,
+         "card": {
+          "id": "mr-85",
+          "type": "column",
+          "width": "fill",
+          "gap": 4,
+          "children": [
+           {
+            "id": "mr-86",
+            "type": "stack",
+            "width": "fill",
+            "height": 212,
+            "children": [
+             {
+              "id": "mr-87",
+              "type": "image",
+              "width": "fill",
+              "height": 212,
+              "background": "#EFEDE8",
+              "dark_background": "#222226",
+              "radius": 16,
+              "bind": "image"
+             },
+             {
+              "id": "mr-88",
+              "type": "text",
+              "padding": {
+               "top": 3,
+               "end": 7,
+               "bottom": 3,
+               "start": 7
+              },
+              "place": {
+               "x": 6,
+               "y": 5
+              },
+              "background": "#C2311A",
+              "color": "#FFFFFF",
+              "dark_background": "#FF5A3C",
+              "dark_color": "#FFFFFF",
+              "radius": 6,
+              "font": {
+               "weight": 700,
+               "size": 11
+              },
+              "bind": "sale"
+             }
+            ]
+           },
+           {
+            "id": "mr-89",
+            "type": "text",
+            "margin": {
+             "top": 6,
+             "end": 2,
+             "start": 2
+            },
+            "color": "#111113",
+            "dark_color": "#F2F0EC",
+            "font": {
+             "weight": 500,
+             "size": 13
+            },
+            "max_lines": 1,
+            "bind": "title"
+           },
+           {
+            "id": "mr-90",
+            "type": "row",
+            "margin": {
+             "end": 2,
+             "start": 2
+            },
+            "gap": 6,
+            "cross": "center",
+            "children": [
+             {
+              "id": "mr-91",
+              "type": "text",
+              "color": "#111113",
+              "dark_color": "#F2F0EC",
+              "font": {
+               "weight": 700,
+               "size": 14
+              },
+              "max_lines": 1,
+              "bind": "price"
+             },
+             {
+              "id": "mr-92",
+              "type": "text",
+              "color": "#6B6862",
+              "dark_color": "#A3A19C",
+              "font": {
+               "size": 12
+              },
+              "max_lines": 1,
+              "bind": "was_price"
+             }
+            ]
+           }
+          ]
+         },
+         "items": [
+          {
+           "source": "products",
+           "id": "71",
+           "title": "Striped shirt dress",
+           "subtitle": null,
+           "image_url": "https://demo.yallapp.test/clothes-photos/stripe-dress.jpg",
+           "price_label": "SAR 693",
+           "price": {
+            "amount": "693.00",
+            "currency": "SAR",
+            "formatted": "SAR 693",
+            "range": false,
+            "regular_amount": "990.00",
+            "regular_formatted": "SAR 990",
+            "on_sale": true
+           },
+           "badge": "Sale",
+           "sale": {
+            "currency": "SAR",
+            "was": "990.00",
+            "was_formatted": "SAR 990",
+            "now": "693.00",
+            "now_formatted": "SAR 693",
+            "percent_off": 30,
+            "starts_at": "2027-03-01T08:00:00.000Z",
+            "ends_at": "2027-03-02T14:00:00.000Z",
+            "remaining": 7,
+            "total": 20,
+            "flash_sale_id": 1,
+            "title": "Flash sale",
+            "titles": {
+             "ar": "تخفيضات سريعة",
+             "tr": "Flaş indirim"
+            }
+           },
+           "action": {
+            "type": "item",
+            "item": {
+             "source": "products",
+             "id": "71"
+            }
+           }
+          },
+          {
+           "source": "products",
+           "id": "70",
+           "title": "Polka-dot A-line dress",
+           "subtitle": null,
+           "image_url": "https://demo.yallapp.test/clothes-photos/blue-dot.jpg",
+           "price_label": "SAR 690",
+           "price": {
+            "amount": "690.00",
+            "currency": "SAR",
+            "formatted": "SAR 690",
+            "range": false,
+            "on_sale": false
+           },
+           "badge": null,
+           "action": {
+            "type": "item",
+            "item": {
+             "source": "products",
+             "id": "70"
+            }
+           }
+          },
+          {
+           "source": "products",
+           "id": "69",
+           "title": "Cream tiered maxi dress",
+           "subtitle": null,
+           "image_url": "https://demo.yallapp.test/clothes-photos/cream-maxi.jpg",
+           "price_label": "SAR 1,090",
+           "price": {
+            "amount": "1090.00",
+            "currency": "SAR",
+            "formatted": "SAR 1,090",
+            "range": false,
+            "on_sale": false
+           },
+           "badge": null,
+           "action": {
+            "type": "item",
+            "item": {
+             "source": "products",
+             "id": "69"
+            }
+           }
+          },
+          {
+           "source": "products",
+           "id": "68",
+           "title": "Little black dress",
+           "subtitle": null,
+           "image_url": "https://demo.yallapp.test/clothes-photos/black-dress.jpg",
+           "price_label": "SAR 1,040",
+           "price": {
+            "amount": "1040.00",
+            "currency": "SAR",
+            "formatted": "SAR 1,040",
+            "range": false,
+            "on_sale": false
+           },
+           "badge": null,
+           "action": {
+            "type": "item",
+            "item": {
+             "source": "products",
+             "id": "68"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "mr-102",
+       "type": "column",
+       "name": "Every category",
+       "padding": {
+        "top": 18,
+        "bottom": 18
+       },
+       "margin": {
+        "top": 12,
+        "end": 12,
+        "start": 12
+       },
+       "gap": 12,
+       "background": "#FFFFFF",
+       "dark_background": "#18181B",
+       "radius": 28,
+       "motion": {
+        "enter": "slide_up",
+        "duration_ms": 480
+       },
+       "children": [
+        {
+         "id": "mr-94",
+         "type": "row",
+         "name": "Browse",
+         "padding": {
+          "end": 16,
+          "start": 16
+         },
+         "gap": 8,
+         "cross": "center",
+         "children": [
+          {
+           "id": "mr-95",
+           "type": "text",
+           "color": "#C2311A",
+           "dark_color": "#FF5A3C",
+           "font": {
+            "family": "Readex Pro",
+            "weight": 700,
+            "size": 12,
+            "letter_spacing": 0.6
+           },
+           "text": "09",
+           "max_lines": 1
+          },
+          {
+           "id": "mr-96",
+           "type": "text",
+           "color": "#6B6862",
+           "dark_color": "#A3A19C",
+           "font": {
+            "weight": 500,
+            "size": 12,
+            "letter_spacing": 0.2
+           },
+           "text": "Browse",
+           "max_lines": 1
+          },
+          {
+           "id": "mr-97",
+           "type": "divider",
+           "width": "fill",
+           "color": "#E8E5DF",
+           "dark_color": "#2A2A2E"
+          },
+          {
+           "id": "mr-98",
+           "type": "row",
+           "name": "See all",
+           "height": 30,
+           "padding": {
+            "end": 12,
+            "start": 12
+           },
+           "align": "center",
+           "cross": "center",
+           "border_color": "#E8E5DF",
+           "dark_border_color": "#2A2A2E",
+           "radius": 15,
+           "border_width": 1,
+           "action": {
+            "type": "screen",
+            "screen": "search"
+           },
+           "motion": {
+            "press": "shrink"
+           },
+           "children": [
+            {
+             "id": "mr-99",
+             "type": "text",
+             "color": "#111113",
+             "dark_color": "#F2F0EC",
+             "font": {
+              "weight": 600,
+              "size": 12
+             },
+             "text": "See all",
+             "max_lines": 1
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "mr-100",
+         "type": "text",
+         "padding": {
+          "end": 16,
+          "start": 16
+         },
+         "color": "#111113",
+         "dark_color": "#F2F0EC",
+         "font": {
+          "family": "Alexandria",
+          "weight": 700,
+          "size": 24,
+          "line_height": 1.1,
+          "letter_spacing": -0.4
+         },
+         "text": "Every category",
+         "max_lines": 2
+        },
+        {
+         "id": "mr-101",
+         "type": "categories",
+         "name": "Every category",
+         "color": "#111113",
+         "dark_color": "#F2F0EC",
+         "source": "products",
+         "style": "rows",
+         "category_menu": {
+          "look": "label",
+          "numbers": false,
+          "radius": 16
+         },
+         "categories": [
+          {
+           "id": 1,
+           "name": "Dresses",
+           "count": 10,
+           "image_url": "https://demo.yallapp.test/clothes-photos/blue-dot.jpg",
+           "children": [
+            {
+             "id": 2,
+             "name": "Midi dresses",
+             "count": 4,
+             "image_url": "https://demo.yallapp.test/clothes-photos/stripe-dress.jpg"
+            },
+            {
+             "id": 3,
+             "name": "Maxi dresses",
+             "count": 2,
+             "image_url": "https://demo.yallapp.test/clothes-photos/cream-maxi.jpg"
+            },
+            {
+             "id": 4,
+             "name": "Mini dresses",
+             "count": 4,
+             "image_url": "https://demo.yallapp.test/clothes-photos/blue-dot.jpg"
+            }
+           ]
+          },
+          {
+           "id": 5,
+           "name": "Abayas",
+           "count": 3,
+           "image_url": "https://demo.yallapp.test/clothes-photos/long-floral.jpg",
+           "children": [
+            {
+             "id": 6,
+             "name": "Classic abayas",
+             "count": 2,
+             "image_url": "https://demo.yallapp.test/clothes-photos/abaya-sil.jpg"
+            },
+            {
+             "id": 7,
+             "name": "Kimono abayas",
+             "count": 1,
+             "image_url": "https://demo.yallapp.test/clothes-photos/long-floral.jpg"
+            }
+           ]
+          },
+          {
+           "id": 8,
+           "name": "Coats & jackets",
+           "count": 8,
+           "image_url": "https://demo.yallapp.test/clothes-photos/olive-jacket.jpg",
+           "children": [
+            {
+             "id": 9,
+             "name": "Trench coats",
+             "count": 2,
+             "image_url": "https://demo.yallapp.test/clothes-photos/pink-trench.jpg"
+            },
+            {
+             "id": 10,
+             "name": "Wool coats",
+             "count": 3,
+             "image_url": "https://demo.yallapp.test/clothes-photos/brown-coat.jpg"
+            },
+            {
+             "id": 11,
+             "name": "Jackets",
+             "count": 3,
+             "image_url": "https://demo.yallapp.test/clothes-photos/olive-jacket.jpg"
+            }
+           ]
+          },
+          {
+           "id": 12,
+           "name": "Tops & knitwear",
+           "count": 7,
+           "image_url": "https://demo.yallapp.test/clothes-photos/fleece.jpg",
+           "children": [
+            {
+             "id": 13,
+             "name": "Tops",
+             "count": 5,
+             "image_url": "https://demo.yallapp.test/clothes-photos/look.jpg"
+            },
+            {
+             "id": 14,
+             "name": "Knitwear",
+             "count": 2,
+             "image_url": "https://demo.yallapp.test/clothes-photos/fleece.jpg"
+            }
+           ]
+          },
+          {
+           "id": 15,
+           "name": "Denim",
+           "count": 2,
+           "image_url": "https://demo.yallapp.test/clothes-photos/fence-jeans.jpg",
+           "children": [
+            {
+             "id": 16,
+             "name": "Jeans",
+             "count": 2,
+             "image_url": "https://demo.yallapp.test/clothes-photos/fence-jeans.jpg"
+            }
+           ]
+          },
+          {
+           "id": 17,
+           "name": "Shoes",
+           "count": 5,
+           "image_url": "https://demo.yallapp.test/clothes-photos/sneak-white.jpg",
+           "children": [
+            {
+             "id": 18,
+             "name": "Heels",
+             "count": 3,
+             "image_url": "https://demo.yallapp.test/clothes-photos/nude-heels.jpg"
+            },
+            {
+             "id": 19,
+             "name": "Sneakers",
+             "count": 2,
+             "image_url": "https://demo.yallapp.test/clothes-photos/sneak-white.jpg"
+            }
+           ]
+          },
+          {
+           "id": 20,
+           "name": "Bags",
+           "count": 5,
+           "image_url": "https://demo.yallapp.test/clothes-photos/white-backpack.jpg",
+           "children": [
+            {
+             "id": 21,
+             "name": "Handbags",
+             "count": 4,
+             "image_url": "https://demo.yallapp.test/clothes-photos/black-bag.jpg"
+            },
+            {
+             "id": 22,
+             "name": "Backpacks",
+             "count": 1,
+             "image_url": "https://demo.yallapp.test/clothes-photos/white-backpack.jpg"
+            }
+           ]
+          },
+          {
+           "id": 23,
+           "name": "Accessories",
+           "count": 6,
+           "image_url": "https://demo.yallapp.test/clothes-photos/ring.jpg",
+           "children": [
+            {
+             "id": 24,
+             "name": "Sunglasses",
+             "count": 2,
+             "image_url": "https://demo.yallapp.test/clothes-photos/sunglasses.jpg"
+            },
+            {
+             "id": 25,
+             "name": "Jewellery",
+             "count": 4,
+             "image_url": "https://demo.yallapp.test/clothes-photos/ring.jpg"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "mr-119",
+       "type": "column",
+       "name": "Little luxuries",
+       "padding": {
+        "top": 18,
+        "bottom": 18
+       },
+       "margin": {
+        "top": 12,
+        "end": 12,
+        "start": 12
+       },
+       "gap": 12,
+       "background": "#FFFFFF",
+       "dark_background": "#18181B",
+       "radius": 28,
+       "motion": {
+        "enter": "slide_up",
+        "duration_ms": 480
+       },
+       "children": [
+        {
+         "id": "mr-103",
+         "type": "row",
+         "name": "Within your budget",
+         "padding": {
+          "end": 16,
+          "start": 16
+         },
+         "gap": 8,
+         "cross": "center",
+         "children": [
+          {
+           "id": "mr-104",
+           "type": "text",
+           "color": "#C2311A",
+           "dark_color": "#FF5A3C",
+           "font": {
+            "family": "Readex Pro",
+            "weight": 700,
+            "size": 12,
+            "letter_spacing": 0.6
+           },
+           "text": "10",
+           "max_lines": 1
+          },
+          {
+           "id": "mr-105",
+           "type": "text",
+           "color": "#6B6862",
+           "dark_color": "#A3A19C",
+           "font": {
+            "weight": 500,
+            "size": 12,
+            "letter_spacing": 0.2
+           },
+           "text": "Within your budget",
+           "max_lines": 1
+          },
+          {
+           "id": "mr-106",
+           "type": "divider",
+           "width": "fill",
+           "color": "#E8E5DF",
+           "dark_color": "#2A2A2E"
+          },
+          {
+           "id": "mr-107",
+           "type": "row",
+           "name": "See all",
+           "height": 30,
+           "padding": {
+            "end": 12,
+            "start": 12
+           },
+           "align": "center",
+           "cross": "center",
+           "border_color": "#E8E5DF",
+           "dark_border_color": "#2A2A2E",
+           "radius": 15,
+           "border_width": 1,
+           "action": {
+            "type": "screen",
+            "screen": "search"
+           },
+           "motion": {
+            "press": "shrink"
+           },
+           "children": [
+            {
+             "id": "mr-108",
+             "type": "text",
+             "color": "#111113",
+             "dark_color": "#F2F0EC",
+             "font": {
+              "weight": 600,
+              "size": 12
+             },
+             "text": "See all",
+             "max_lines": 1
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "mr-109",
+         "type": "text",
+         "padding": {
+          "end": 16,
+          "start": 16
+         },
+         "color": "#111113",
+         "dark_color": "#F2F0EC",
+         "font": {
+          "family": "Alexandria",
+          "weight": 700,
+          "size": 24,
+          "line_height": 1.1,
+          "letter_spacing": -0.4
+         },
+         "text": "Little luxuries",
+         "max_lines": 2
+        },
+        {
+         "id": "mr-110",
+         "type": "items",
+         "name": "Little luxuries",
+         "padding": {
+          "end": 16,
+          "start": 16
+         },
+         "gap": 12,
+         "source": "products",
+         "layout": "carousel",
+         "card": {
+          "id": "mr-111",
+          "type": "column",
+          "width": 148,
+          "gap": 4,
+          "children": [
+           {
+            "id": "mr-112",
+            "type": "stack",
+            "width": 148,
+            "height": 192,
+            "children": [
+             {
+              "id": "mr-113",
+              "type": "image",
+              "width": 148,
+              "height": 192,
+              "background": "#EFEDE8",
+              "dark_background": "#222226",
+              "radius": 16,
+              "bind": "image"
+             },
+             {
+              "id": "mr-114",
+              "type": "text",
+              "padding": {
+               "top": 3,
+               "end": 7,
+               "bottom": 3,
+               "start": 7
+              },
+              "place": {
+               "x": 6,
+               "y": 5
+              },
+              "background": "#C2311A",
+              "color": "#FFFFFF",
+              "dark_background": "#FF5A3C",
+              "dark_color": "#FFFFFF",
+              "radius": 6,
+              "font": {
+               "weight": 700,
+               "size": 11
+              },
+              "bind": "sale"
+             }
+            ]
+           },
+           {
+            "id": "mr-115",
+            "type": "text",
+            "margin": {
+             "top": 6,
+             "end": 2,
+             "start": 2
+            },
+            "color": "#111113",
+            "dark_color": "#F2F0EC",
+            "font": {
+             "weight": 500,
+             "size": 13
+            },
+            "max_lines": 1,
+            "bind": "title"
+           },
+           {
+            "id": "mr-116",
+            "type": "row",
+            "margin": {
+             "end": 2,
+             "start": 2
+            },
+            "gap": 6,
+            "cross": "center",
+            "children": [
+             {
+              "id": "mr-117",
+              "type": "text",
+              "color": "#111113",
+              "dark_color": "#F2F0EC",
+              "font": {
+               "weight": 700,
+               "size": 14
+              },
+              "max_lines": 1,
+              "bind": "price"
+             },
+             {
+              "id": "mr-118",
+              "type": "text",
+              "color": "#6B6862",
+              "dark_color": "#A3A19C",
+              "font": {
+               "size": 12
+              },
+              "max_lines": 1,
+              "bind": "was_price"
+             }
+            ]
+           }
+          ]
+         },
+         "items": [
+          {
+           "source": "products",
+           "id": "27",
+           "title": "Stacked bracelets",
+           "subtitle": null,
+           "image_url": "https://demo.yallapp.test/clothes-photos/bracelets.jpg",
+           "price_label": "SAR 210",
+           "price": {
+            "amount": "210.00",
+            "currency": "SAR",
+            "formatted": "SAR 210",
+            "range": false,
+            "on_sale": false
+           },
+           "badge": null,
+           "action": {
+            "type": "item",
+            "item": {
+             "source": "products",
+             "id": "27"
+            }
+           }
+          },
+          {
+           "source": "products",
+           "id": "45",
+           "title": "Plaid flannel shirt",
+           "subtitle": null,
+           "image_url": "https://demo.yallapp.test/clothes-photos/flannel.jpg",
+           "price_label": "SAR 240",
+           "price": {
+            "amount": "240.00",
+            "currency": "SAR",
+            "formatted": "SAR 240",
+            "range": false,
+            "regular_amount": "320.00",
+            "regular_formatted": "SAR 320",
+            "on_sale": true
+           },
+           "badge": "Sale",
+           "sale": {
+            "currency": "SAR",
+            "was": "320.00",
+            "was_formatted": "SAR 320",
+            "now": "240.00",
+            "now_formatted": "SAR 240",
+            "percent_off": 25,
+            "starts_at": null,
+            "ends_at": null,
+            "remaining": null,
+            "total": null,
+            "flash_sale_id": null
+           },
+           "action": {
+            "type": "item",
+            "item": {
+             "source": "products",
+             "id": "45"
+            }
+           }
+          },
+          {
+           "source": "products",
+           "id": "26",
+           "title": "Gold hand chain",
+           "subtitle": null,
+           "image_url": "https://demo.yallapp.test/clothes-photos/hand-jewel.jpg",
+           "price_label": "SAR 260",
+           "price": {
+            "amount": "260.00",
+            "currency": "SAR",
+            "formatted": "SAR 260",
+            "range": false,
+            "on_sale": false
+           },
+           "badge": null,
+           "action": {
+            "type": "item",
+            "item": {
+             "source": "products",
+             "id": "26"
+            }
+           }
+          },
+          {
+           "source": "products",
+           "id": "28",
+           "title": "Fine chain necklace",
+           "subtitle": null,
+           "image_url": "https://demo.yallapp.test/clothes-photos/necklace.jpg",
+           "price_label": "SAR 280",
+           "price": {
+            "amount": "280.00",
+            "currency": "SAR",
+            "formatted": "SAR 280",
+            "range": false,
+            "on_sale": false
+           },
+           "badge": null,
+           "action": {
+            "type": "item",
+            "item": {
+             "source": "products",
+             "id": "28"
+            }
+           }
+          },
+          {
+           "source": "products",
+           "id": "44",
+           "title": "Zip ribbed tank",
+           "subtitle": null,
+           "image_url": "https://demo.yallapp.test/clothes-photos/braids.jpg",
+           "price_label": "SAR 290",
+           "price": {
+            "amount": "290.00",
+            "currency": "SAR",
+            "formatted": "SAR 290",
+            "range": false,
+            "on_sale": false
+           },
+           "badge": null,
+           "action": {
+            "type": "item",
+            "item": {
+             "source": "products",
+             "id": "44"
+            }
+           }
+          },
+          {
+           "source": "products",
+           "id": "29",
+           "title": "Rose gold ring",
+           "subtitle": null,
+           "image_url": "https://demo.yallapp.test/clothes-photos/ring.jpg",
+           "price_label": "SAR 320",
+           "price": {
+            "amount": "320.00",
+            "currency": "SAR",
+            "formatted": "SAR 320",
+            "range": false,
+            "on_sale": false
+           },
+           "badge": null,
+           "action": {
+            "type": "item",
+            "item": {
+             "source": "products",
+             "id": "29"
+            }
+           }
+          },
+          {
+           "source": "products",
+           "id": "42",
+           "title": "Classic blue jeans",
+           "subtitle": null,
+           "image_url": "https://demo.yallapp.test/clothes-photos/denim.jpg",
+           "price_label": "SAR 340",
+           "price": {
+            "amount": "340.00",
+            "currency": "SAR",
+            "formatted": "SAR 340",
+            "range": false,
+            "on_sale": false
+           },
+           "badge": null,
+           "action": {
+            "type": "item",
+            "item": {
+             "source": "products",
+             "id": "42"
+            }
+           }
+          },
+          {
+           "source": "products",
+           "id": "47",
+           "title": "Black ribbed top",
+           "subtitle": null,
+           "image_url": "https://demo.yallapp.test/clothes-photos/black-top.jpg",
+           "price_label": "SAR 350",
+           "price": {
+            "amount": "350.00",
+            "currency": "SAR",
+            "formatted": "SAR 350",
+            "range": false,
+            "on_sale": false
+           },
+           "badge": null,
+           "action": {
+            "type": "item",
+            "item": {
+             "source": "products",
+             "id": "47"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "mr-134",
+       "type": "column",
+       "name": "Seen lately",
+       "padding": {
+        "top": 18,
+        "bottom": 18
+       },
+       "margin": {
+        "top": 12,
+        "end": 12,
+        "start": 12
+       },
+       "gap": 12,
+       "background": "#FFFFFF",
+       "dark_background": "#18181B",
+       "radius": 28,
+       "motion": {
+        "enter": "slide_up",
+        "duration_ms": 480
+       },
+       "children": [
+        {
+         "id": "mr-120",
+         "type": "row",
+         "name": "Pick up where you left",
+         "padding": {
+          "end": 16,
+          "start": 16
+         },
+         "gap": 8,
+         "cross": "center",
+         "children": [
+          {
+           "id": "mr-121",
+           "type": "text",
+           "color": "#C2311A",
+           "dark_color": "#FF5A3C",
+           "font": {
+            "family": "Readex Pro",
+            "weight": 700,
+            "size": 12,
+            "letter_spacing": 0.6
+           },
+           "text": "11",
+           "max_lines": 1
+          },
+          {
+           "id": "mr-122",
+           "type": "text",
+           "color": "#6B6862",
+           "dark_color": "#A3A19C",
+           "font": {
+            "weight": 500,
+            "size": 12,
+            "letter_spacing": 0.2
+           },
+           "text": "Pick up where you left",
+           "max_lines": 1
+          },
+          {
+           "id": "mr-123",
+           "type": "divider",
+           "width": "fill",
+           "color": "#E8E5DF",
+           "dark_color": "#2A2A2E"
+          }
+         ]
+        },
+        {
+         "id": "mr-124",
+         "type": "text",
+         "padding": {
+          "end": 16,
+          "start": 16
+         },
+         "color": "#111113",
+         "dark_color": "#F2F0EC",
+         "font": {
+          "family": "Alexandria",
+          "weight": 700,
+          "size": 20,
+          "line_height": 1.1,
+          "letter_spacing": -0.4
+         },
+         "text": "Seen lately",
+         "max_lines": 2
+        },
+        {
+         "id": "mr-125",
+         "type": "items",
+         "name": "Seen lately",
+         "padding": {
+          "end": 16,
+          "start": 16
+         },
+         "gap": 10,
+         "source": "products",
+         "layout": "carousel",
+         "recent": true,
+         "card": {
+          "id": "mr-126",
+          "type": "column",
+          "width": 112,
+          "gap": 4,
+          "children": [
+           {
+            "id": "mr-127",
+            "type": "stack",
+            "width": 112,
+            "height": 140,
+            "children": [
+             {
+              "id": "mr-128",
+              "type": "image",
+              "width": 112,
+              "height": 140,
+              "background": "#EFEDE8",
+              "dark_background": "#222226",
+              "radius": 16,
+              "bind": "image"
+             },
+             {
+              "id": "mr-129",
+              "type": "text",
+              "padding": {
+               "top": 3,
+               "end": 7,
+               "bottom": 3,
+               "start": 7
+              },
+              "place": {
+               "x": 6,
+               "y": 5
+              },
+              "background": "#C2311A",
+              "color": "#FFFFFF",
+              "dark_background": "#FF5A3C",
+              "dark_color": "#FFFFFF",
+              "radius": 6,
+              "font": {
+               "weight": 700,
+               "size": 11
+              },
+              "bind": "sale"
+             }
+            ]
+           },
+           {
+            "id": "mr-130",
+            "type": "text",
+            "margin": {
+             "top": 6,
+             "end": 2,
+             "start": 2
+            },
+            "color": "#111113",
+            "dark_color": "#F2F0EC",
+            "font": {
+             "weight": 500,
+             "size": 13
+            },
+            "max_lines": 1,
+            "bind": "title"
+           },
+           {
+            "id": "mr-131",
+            "type": "row",
+            "margin": {
+             "end": 2,
+             "start": 2
+            },
+            "gap": 6,
+            "cross": "center",
+            "children": [
+             {
+              "id": "mr-132",
+              "type": "text",
+              "color": "#111113",
+              "dark_color": "#F2F0EC",
+              "font": {
+               "weight": 700,
+               "size": 14
+              },
+              "max_lines": 1,
+              "bind": "price"
+             },
+             {
+              "id": "mr-133",
+              "type": "text",
+              "color": "#6B6862",
+              "dark_color": "#A3A19C",
+              "font": {
+               "size": 12
+              },
+              "max_lines": 1,
+              "bind": "was_price"
+             }
+            ]
+           }
+          ]
+         },
+         "items": []
+        }
+       ]
+      },
+      {
+       "id": "mr-135",
+       "type": "grid",
+       "name": "Returns in 14 days",
+       "margin": {
+        "top": 20,
+        "end": 12,
+        "start": 12
+       },
+       "gap": 1,
+       "background": "#E8E5DF",
+       "dark_background": "#2A2A2E",
+       "border_color": "#E8E5DF",
+       "dark_border_color": "#2A2A2E",
+       "radius": 20,
+       "border_width": 1,
+       "columns": 2,
+       "children": [
+        {
+         "id": "mr-136",
+         "type": "row",
+         "name": "Returns in 14 days",
+         "padding": {
+          "top": 14,
+          "end": 14,
+          "bottom": 14,
+          "start": 14
+         },
+         "gap": 10,
+         "cross": "center",
+         "background": "#F7F6F3",
+         "dark_background": "#0E0E10",
+         "children": [
+          {
+           "id": "mr-137",
+           "type": "icon",
+           "color": "#C2311A",
+           "dark_color": "#FF5A3C",
+           "icon": "undo",
+           "icon_size": 20
+          },
+          {
+           "id": "mr-138",
+           "type": "text",
+           "width": "fill",
+           "color": "#111113",
+           "dark_color": "#F2F0EC",
+           "font": {
+            "weight": 600,
+            "size": 12.5,
+            "line_height": 1.3
+           },
+           "text": "Returns in 14 days",
+           "max_lines": 2
+          }
+         ]
+        },
+        {
+         "id": "mr-139",
+         "type": "row",
+         "name": "Secure payment",
+         "padding": {
+          "top": 14,
+          "end": 14,
+          "bottom": 14,
+          "start": 14
+         },
+         "gap": 10,
+         "cross": "center",
+         "background": "#F7F6F3",
+         "dark_background": "#0E0E10",
+         "children": [
+          {
+           "id": "mr-140",
+           "type": "icon",
+           "color": "#C2311A",
+           "dark_color": "#FF5A3C",
+           "icon": "lock",
+           "icon_size": 20
+          },
+          {
+           "id": "mr-141",
+           "type": "text",
+           "width": "fill",
+           "color": "#111113",
+           "dark_color": "#F2F0EC",
+           "font": {
+            "weight": 600,
+            "size": 12.5,
+            "line_height": 1.3
+           },
+           "text": "Secure payment",
+           "max_lines": 2
+          }
+         ]
+        },
+        {
+         "id": "mr-142",
+         "type": "row",
+         "name": "Cash on delivery",
+         "padding": {
+          "top": 14,
+          "end": 14,
+          "bottom": 14,
+          "start": 14
+         },
+         "gap": 10,
+         "cross": "center",
+         "background": "#F7F6F3",
+         "dark_background": "#0E0E10",
+         "children": [
+          {
+           "id": "mr-143",
+           "type": "icon",
+           "color": "#C2311A",
+           "dark_color": "#FF5A3C",
+           "icon": "payments",
+           "icon_size": 20
+          },
+          {
+           "id": "mr-144",
+           "type": "text",
+           "width": "fill",
+           "color": "#111113",
+           "dark_color": "#F2F0EC",
+           "font": {
+            "weight": 600,
+            "size": 12.5,
+            "line_height": 1.3
+           },
+           "text": "Cash on delivery",
+           "max_lines": 2
+          }
+         ]
+        },
+        {
+         "id": "mr-145",
+         "type": "row",
+         "name": "Verified boutiques",
+         "padding": {
+          "top": 14,
+          "end": 14,
+          "bottom": 14,
+          "start": 14
+         },
+         "gap": 10,
+         "cross": "center",
+         "background": "#F7F6F3",
+         "dark_background": "#0E0E10",
+         "children": [
+          {
+           "id": "mr-146",
+           "type": "icon",
+           "color": "#C2311A",
+           "dark_color": "#FF5A3C",
+           "icon": "verified",
+           "icon_size": 20
+          },
+          {
+           "id": "mr-147",
+           "type": "text",
+           "width": "fill",
+           "color": "#111113",
+           "dark_color": "#F2F0EC",
+           "font": {
+            "weight": 600,
+            "size": 12.5,
+            "line_height": 1.3
+           },
+           "text": "Verified boutiques",
+           "max_lines": 2
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "header": {
+     "type": "logo_actions",
+     "buttons": [
+      "notifications",
+      "cart"
+     ],
+     "background": "#F7F6F3",
+     "color": "#111113",
+     "dark_background": "#0E0E10",
+     "dark_color": "#F2F0EC"
+    },
+    "background": "#F7F6F3",
+    "dark_background": "#0E0E10"
+   }
+  },
+  "product": {
+   "slug": "product",
+   "title": "Product page",
+   "updated_at": "2027-03-01T08:00:00.000Z",
+   "show_title": false,
+   "blocks": [],
+   "studio": {
+    "body": {
+     "id": "mr-160",
+     "type": "column",
+     "children": [
+      {
+       "id": "mr-161",
+       "type": "product_gallery",
+       "aspect_ratio": 0.8
+      },
+      {
+       "id": "mr-162",
+       "type": "product_title",
+       "margin": {
+        "top": 20,
+        "end": 20,
+        "bottom": 4,
+        "start": 20
+       },
+       "color": "#111113",
+       "dark_color": "#F2F0EC",
+       "font": {
+        "family": "Alexandria",
+        "weight": 600,
+        "size": 23,
+        "line_height": 1.3
+       },
+       "product_part": {
+        "look": "rating",
+        "accent": "#C2311A",
+        "dark_accent": "#FF5A3C"
+       }
+      },
+      {
+       "id": "mr-163",
+       "type": "product_price",
+       "margin": {
+        "top": 6,
+        "end": 20,
+        "bottom": 4,
+        "start": 20
+       },
+       "color": "#111113",
+       "dark_color": "#F2F0EC",
+       "font": {
+        "weight": 700,
+        "size": 20
+       },
+       "product_part": {
+        "look": "sale",
+        "accent": "#C2311A",
+        "dark_accent": "#FF5A3C"
+       }
+      },
+      {
+       "id": "mr-164",
+       "type": "product_variants",
+       "margin": {
+        "top": 20,
+        "end": 20,
+        "bottom": 4,
+        "start": 20
+       },
+       "color": "#111113",
+       "dark_color": "#F2F0EC",
+       "product_part": {
+        "look": "grid",
+        "accent": "#111113",
+        "dark_accent": "#F2F0EC"
+       }
+      },
+      {
+       "id": "mr-165",
+       "type": "product_quantity",
+       "margin": {
+        "top": 14,
+        "end": 20,
+        "bottom": 4,
+        "start": 20
+       },
+       "color": "#111113",
+       "dark_color": "#F2F0EC",
+       "product_part": {
+        "look": "pill"
+       }
+      },
+      {
+       "id": "mr-166",
+       "type": "product_delivery",
+       "padding": {
+        "top": 16,
+        "end": 16,
+        "bottom": 16,
+        "start": 16
+       },
+       "margin": {
+        "top": 18,
+        "end": 20,
+        "bottom": 4,
+        "start": 20
+       },
+       "background": "#EFEDE8",
+       "color": "#111113",
+       "dark_background": "#222226",
+       "dark_color": "#F2F0EC",
+       "radius": 18,
+       "product_part": {
+        "look": "card",
+        "accent": "#C2311A",
+        "dark_accent": "#FF5A3C"
+       }
+      },
+      {
+       "id": "mr-167",
+       "type": "product_description",
+       "margin": {
+        "top": 18,
+        "end": 20,
+        "bottom": 4,
+        "start": 20
+       },
+       "color": "#111113",
+       "dark_color": "#F2F0EC",
+       "product_part": {
+        "look": "accordion"
+       }
+      },
+      {
+       "id": "mr-168",
+       "type": "product_specs",
+       "margin": {
+        "top": 18,
+        "end": 20,
+        "bottom": 4,
+        "start": 20
+       },
+       "color": "#111113",
+       "dark_color": "#F2F0EC"
+      },
+      {
+       "id": "mr-169",
+       "type": "product_reviews",
+       "margin": {
+        "top": 24,
+        "end": 20,
+        "bottom": 4,
+        "start": 20
+       },
+       "color": "#111113",
+       "dark_color": "#F2F0EC",
+       "product_part": {
+        "look": "bars",
+        "accent": "#C2311A",
+        "dark_accent": "#FF5A3C"
+       }
+      },
+      {
+       "id": "mr-170",
+       "type": "product_related",
+       "margin": {
+        "top": 28,
+        "bottom": 4
+       },
+       "color": "#111113",
+       "dark_color": "#F2F0EC",
+       "product_part": {
+        "related": "complete_look",
+        "rows": 6
+       }
+      },
+      {
+       "id": "mr-171",
+       "type": "product_related",
+       "margin": {
+        "top": 24,
+        "bottom": 16
+       },
+       "color": "#111113",
+       "dark_color": "#F2F0EC",
+       "product_part": {
+        "rows": 8
+       }
+      },
+      {
+       "id": "mr-172",
+       "type": "product_buy",
+       "padding": {
+        "top": 10,
+        "end": 16,
+        "bottom": 10,
+        "start": 16
+       },
+       "pin": "bottom",
+       "background": "#FFFFFF",
+       "color": "#111113",
+       "dark_background": "#18181B",
+       "dark_color": "#F2F0EC",
+       "border_color": "#E8E5DF",
+       "dark_border_color": "#2A2A2E",
+       "radius": 14,
+       "border_width": 1,
+       "product_part": {
+        "look": "buy_now",
+        "accent": "#111113",
+        "dark_accent": "#F2F0EC"
+       }
+      }
+     ]
+    },
+    "background": "#F7F6F3",
+    "dark_background": "#0E0E10",
+    "show_tabs": false,
+    "screen": "product"
+   }
+  }
+ },
+ "categories": {
+  "items": [
+   {
+    "id": 1,
+    "name": "Dresses",
+    "count": 10,
+    "parent_id": null,
+    "image_url": "https://demo.yallapp.test/clothes-photos/blue-dot.jpg"
+   },
+   {
+    "id": 2,
+    "name": "Midi dresses",
+    "count": 4,
+    "parent_id": 1,
+    "image_url": "https://demo.yallapp.test/clothes-photos/stripe-dress.jpg"
+   },
+   {
+    "id": 3,
+    "name": "Maxi dresses",
+    "count": 2,
+    "parent_id": 1,
+    "image_url": "https://demo.yallapp.test/clothes-photos/cream-maxi.jpg"
+   },
+   {
+    "id": 4,
+    "name": "Mini dresses",
+    "count": 4,
+    "parent_id": 1,
+    "image_url": "https://demo.yallapp.test/clothes-photos/blue-dot.jpg"
+   },
+   {
+    "id": 5,
+    "name": "Abayas",
+    "count": 3,
+    "parent_id": null,
+    "image_url": "https://demo.yallapp.test/clothes-photos/long-floral.jpg"
+   },
+   {
+    "id": 6,
+    "name": "Classic abayas",
+    "count": 2,
+    "parent_id": 5,
+    "image_url": "https://demo.yallapp.test/clothes-photos/abaya-sil.jpg"
+   },
+   {
+    "id": 7,
+    "name": "Kimono abayas",
+    "count": 1,
+    "parent_id": 5,
+    "image_url": "https://demo.yallapp.test/clothes-photos/long-floral.jpg"
+   },
+   {
+    "id": 8,
+    "name": "Coats & jackets",
+    "count": 8,
+    "parent_id": null,
+    "image_url": "https://demo.yallapp.test/clothes-photos/olive-jacket.jpg"
+   },
+   {
+    "id": 9,
+    "name": "Trench coats",
+    "count": 2,
+    "parent_id": 8,
+    "image_url": "https://demo.yallapp.test/clothes-photos/pink-trench.jpg"
+   },
+   {
+    "id": 10,
+    "name": "Wool coats",
+    "count": 3,
+    "parent_id": 8,
+    "image_url": "https://demo.yallapp.test/clothes-photos/brown-coat.jpg"
+   },
+   {
+    "id": 11,
+    "name": "Jackets",
+    "count": 3,
+    "parent_id": 8,
+    "image_url": "https://demo.yallapp.test/clothes-photos/olive-jacket.jpg"
+   },
+   {
+    "id": 12,
+    "name": "Tops & knitwear",
+    "count": 7,
+    "parent_id": null,
+    "image_url": "https://demo.yallapp.test/clothes-photos/fleece.jpg"
+   },
+   {
+    "id": 13,
+    "name": "Tops",
+    "count": 5,
+    "parent_id": 12,
+    "image_url": "https://demo.yallapp.test/clothes-photos/look.jpg"
+   },
+   {
+    "id": 14,
+    "name": "Knitwear",
+    "count": 2,
+    "parent_id": 12,
+    "image_url": "https://demo.yallapp.test/clothes-photos/fleece.jpg"
+   },
+   {
+    "id": 15,
+    "name": "Denim",
+    "count": 2,
+    "parent_id": null,
+    "image_url": "https://demo.yallapp.test/clothes-photos/fence-jeans.jpg"
+   },
+   {
+    "id": 16,
+    "name": "Jeans",
+    "count": 2,
+    "parent_id": 15,
+    "image_url": "https://demo.yallapp.test/clothes-photos/fence-jeans.jpg"
+   },
+   {
+    "id": 17,
+    "name": "Shoes",
+    "count": 5,
+    "parent_id": null,
+    "image_url": "https://demo.yallapp.test/clothes-photos/sneak-white.jpg"
+   },
+   {
+    "id": 18,
+    "name": "Heels",
+    "count": 3,
+    "parent_id": 17,
+    "image_url": "https://demo.yallapp.test/clothes-photos/nude-heels.jpg"
+   },
+   {
+    "id": 19,
+    "name": "Sneakers",
+    "count": 2,
+    "parent_id": 17,
+    "image_url": "https://demo.yallapp.test/clothes-photos/sneak-white.jpg"
+   },
+   {
+    "id": 20,
+    "name": "Bags",
+    "count": 5,
+    "parent_id": null,
+    "image_url": "https://demo.yallapp.test/clothes-photos/white-backpack.jpg"
+   },
+   {
+    "id": 21,
+    "name": "Handbags",
+    "count": 4,
+    "parent_id": 20,
+    "image_url": "https://demo.yallapp.test/clothes-photos/black-bag.jpg"
+   },
+   {
+    "id": 22,
+    "name": "Backpacks",
+    "count": 1,
+    "parent_id": 20,
+    "image_url": "https://demo.yallapp.test/clothes-photos/white-backpack.jpg"
+   },
+   {
+    "id": 23,
+    "name": "Accessories",
+    "count": 6,
+    "parent_id": null,
+    "image_url": "https://demo.yallapp.test/clothes-photos/ring.jpg"
+   },
+   {
+    "id": 24,
+    "name": "Sunglasses",
+    "count": 2,
+    "parent_id": 23,
+    "image_url": "https://demo.yallapp.test/clothes-photos/sunglasses.jpg"
+   },
+   {
+    "id": 25,
+    "name": "Jewellery",
+    "count": 4,
+    "parent_id": 23,
+    "image_url": "https://demo.yallapp.test/clothes-photos/ring.jpg"
+   }
+  ]
+ },
+ "vendors": [
+  {
+   "id": 1,
+   "name": "Nawar Atelier",
+   "description": "Midi and maxi dresses cut for the evening.",
+   "logo": "https://demo.yallapp.test/maarad/boutique-nawar.png",
+   "cover": "https://demo.yallapp.test/clothes-photos/black-dress.jpg",
+   "area": "Jeddah",
+   "rating": null,
+   "ratingCount": 0,
+   "productCount": 6
+  },
+  {
+   "id": 2,
+   "name": "Lina Abayas",
+   "description": "Flowing abayas in light crepe, classic and kimono.",
+   "logo": "https://demo.yallapp.test/maarad/boutique-lina.png",
+   "cover": "https://demo.yallapp.test/clothes-photos/abaya-road.jpg",
+   "area": "Riyadh",
+   "rating": null,
+   "ratingCount": 0,
+   "productCount": 3
+  },
+  {
+   "id": 3,
+   "name": "Dar Ward",
+   "description": "Short dresses and prints for every day.",
+   "logo": "https://demo.yallapp.test/maarad/boutique-ward.png",
+   "cover": "https://demo.yallapp.test/clothes-photos/floral-romper.jpg",
+   "area": "Dammam",
+   "rating": null,
+   "ratingCount": 0,
+   "productCount": 4
+  },
+  {
+   "id": 4,
+   "name": "Rimal Coats",
+   "description": "Coats, jackets and knits that last more than a season.",
+   "logo": "https://demo.yallapp.test/maarad/boutique-rimal.png",
+   "cover": "https://demo.yallapp.test/clothes-photos/brown-coat.jpg",
+   "area": "Riyadh",
+   "rating": null,
+   "ratingCount": 0,
+   "productCount": 10
+  },
+  {
+   "id": 5,
+   "name": "Sada Denim",
+   "description": "Jeans and easy tops, washed and worn in.",
+   "logo": "https://demo.yallapp.test/maarad/boutique-sada.png",
+   "cover": "https://demo.yallapp.test/clothes-photos/fence-jeans.jpg",
+   "area": "Khobar",
+   "rating": null,
+   "ratingCount": 0,
+   "productCount": 7
+  },
+  {
+   "id": 6,
+   "name": "Kohl Studio",
+   "description": "Heels, sneakers and bags in leather.",
+   "logo": "https://demo.yallapp.test/maarad/boutique-kohl.png",
+   "cover": "https://demo.yallapp.test/clothes-photos/red-pumps.jpg",
+   "area": "Jeddah",
+   "rating": null,
+   "ratingCount": 0,
+   "productCount": 10
+  },
+  {
+   "id": 7,
+   "name": "Lulu Jewels",
+   "description": "Fine jewellery and sunglasses, small and gold.",
+   "logo": "https://demo.yallapp.test/maarad/boutique-lulu.png",
+   "cover": "https://demo.yallapp.test/clothes-photos/necklace.jpg",
+   "area": "Madinah",
+   "rating": null,
+   "ratingCount": 0,
+   "productCount": 6
+  }
+ ],
+ "vendor_products": {
+  "1": {
+   "page": 1,
+   "per_page": 20,
+   "total": 6,
+   "total_pages": 1,
+   "items": [
+    {
+     "id": 71,
+     "name": "Striped shirt dress",
+     "type": "variable",
+     "image_url": "https://demo.yallapp.test/clothes-photos/stripe-dress.jpg",
+     "price": {
+      "amount": "693.00",
+      "regular_amount": "990.00",
+      "regular_formatted": "SAR 990",
+      "currency": "SAR",
+      "formatted": "SAR 693",
+      "on_sale": true,
+      "range": false
+     },
+     "rating": null,
+     "rating_count": 0,
+     "stock_status": "in_stock",
+     "purchasable": true,
+     "digital": false,
+     "addon": false,
+     "subtitle": null,
+     "spec_line": null,
+     "vendor": {
+      "id": 1,
+      "name": "Nawar Atelier",
+      "logo": "https://demo.yallapp.test/maarad/boutique-nawar.png"
+     },
+     "sale": {
+      "currency": "SAR",
+      "was": "990.00",
+      "was_formatted": "SAR 990",
+      "now": "693.00",
+      "now_formatted": "SAR 693",
+      "percent_off": 30,
+      "starts_at": "2027-03-01T08:00:00.000Z",
+      "ends_at": "2027-03-02T14:00:00.000Z",
+      "remaining": 7,
+      "total": 20,
+      "flash_sale_id": 1,
+      "title": "Flash sale",
+      "titles": {
+       "ar": "تخفيضات سريعة",
+       "tr": "Flaş indirim"
+      }
+     }
+    },
+    {
+     "id": 69,
+     "name": "Cream tiered maxi dress",
+     "type": "variable",
+     "image_url": "https://demo.yallapp.test/clothes-photos/cream-maxi.jpg",
+     "price": {
+      "amount": "1090.00",
+      "regular_amount": null,
+      "regular_formatted": null,
+      "currency": "SAR",
+      "formatted": "SAR 1,090",
+      "on_sale": false,
+      "range": false
+     },
+     "rating": null,
+     "rating_count": 0,
+     "stock_status": "in_stock",
+     "purchasable": true,
+     "digital": false,
+     "addon": false,
+     "subtitle": null,
+     "spec_line": null,
+     "vendor": {
+      "id": 1,
+      "name": "Nawar Atelier",
+      "logo": "https://demo.yallapp.test/maarad/boutique-nawar.png"
+     },
+     "sale": null
+    },
+    {
+     "id": 67,
+     "name": "Red front-slit midi dress",
+     "type": "variable",
+     "image_url": "https://demo.yallapp.test/clothes-photos/red-dress.jpg",
+     "price": {
+      "amount": "960.00",
+      "regular_amount": null,
+      "regular_formatted": null,
+      "currency": "SAR",
+      "formatted": "SAR 960",
+      "on_sale": false,
+      "range": false
+     },
+     "rating": null,
+     "rating_count": 0,
+     "stock_status": "in_stock",
+     "purchasable": true,
+     "digital": false,
+     "addon": false,
+     "subtitle": null,
+     "spec_line": null,
+     "vendor": {
+      "id": 1,
+      "name": "Nawar Atelier",
+      "logo": "https://demo.yallapp.test/maarad/boutique-nawar.png"
+     },
+     "sale": null
+    },
+    {
+     "id": 66,
+     "name": "Camel wrap midi dress",
+     "type": "variable",
+     "image_url": "https://demo.yallapp.test/clothes-photos/camel-dress.jpg",
+     "price": {
+      "amount": "1150.00",
+      "regular_amount": null,
+      "regular_formatted": null,
+      "currency": "SAR",
+      "formatted": "SAR 1,150",
+      "on_sale": false,
+      "range": false
+     },
+     "rating": null,
+     "rating_count": 0,
+     "stock_status": "in_stock",
+     "purchasable": true,
+     "digital": false,
+     "addon": false,
+     "subtitle": null,
+     "spec_line": null,
+     "vendor": {
+      "id": 1,
+      "name": "Nawar Atelier",
+      "logo": "https://demo.yallapp.test/maarad/boutique-nawar.png"
+     },
+     "sale": null
+    },
+    {
+     "id": 63,
+     "name": "Sand knit dress",
+     "type": "variable",
+     "image_url": "https://demo.yallapp.test/clothes-photos/beige-dress.jpg",
+     "price": {
+      "amount": "780.00",
+      "regular_amount": null,
+      "regular_formatted": null,
+      "currency": "SAR",
+      "formatted": "SAR 780",
+      "on_sale": false,
+      "range": false
+     },
+     "rating": null,
+     "rating_count": 0,
+     "stock_status": "in_stock",
+     "purchasable": true,
+     "digital": false,
+     "addon": false,
+     "subtitle": null,
+     "spec_line": null,
+     "vendor": {
+      "id": 1,
+      "name": "Nawar Atelier",
+      "logo": "https://demo.yallapp.test/maarad/boutique-nawar.png"
+     },
+     "sale": null
+    },
+    {
+     "id": 62,
+     "name": "Burgundy velvet top dress",
+     "type": "variable",
+     "image_url": "https://demo.yallapp.test/clothes-photos/velvet.jpg",
+     "price": {
+      "amount": "1240.00",
+      "regular_amount": null,
+      "regular_formatted": null,
+      "currency": "SAR",
+      "formatted": "SAR 1,240",
+      "on_sale": false,
+      "range": false
+     },
+     "rating": null,
+     "rating_count": 0,
+     "stock_status": "in_stock",
+     "purchasable": true,
+     "digital": false,
+     "addon": false,
+     "subtitle": null,
+     "spec_line": null,
+     "vendor": {
+      "id": 1,
+      "name": "Nawar Atelier",
+      "logo": "https://demo.yallapp.test/maarad/boutique-nawar.png"
+     },
+     "sale": null
+    }
+   ]
+  }
+ },
+ "products": {
+  "page": 1,
+  "per_page": 20,
+  "total": 46,
+  "total_pages": 3,
+  "items": [
+   {
+    "id": 71,
+    "name": "Striped shirt dress",
+    "type": "variable",
+    "image_url": "https://demo.yallapp.test/clothes-photos/stripe-dress.jpg",
+    "price": {
+     "amount": "693.00",
+     "regular_amount": "990.00",
+     "regular_formatted": "SAR 990",
+     "currency": "SAR",
+     "formatted": "SAR 693",
+     "on_sale": true,
+     "range": false
+    },
+    "rating": null,
+    "rating_count": 0,
+    "stock_status": "in_stock",
+    "purchasable": true,
+    "digital": false,
+    "addon": false,
+    "subtitle": null,
+    "spec_line": null,
+    "vendor": {
+     "id": 1,
+     "name": "Nawar Atelier",
+     "logo": "https://demo.yallapp.test/maarad/boutique-nawar.png"
+    },
+    "sale": {
+     "currency": "SAR",
+     "was": "990.00",
+     "was_formatted": "SAR 990",
+     "now": "693.00",
+     "now_formatted": "SAR 693",
+     "percent_off": 30,
+     "starts_at": "2027-03-01T08:00:00.000Z",
+     "ends_at": "2027-03-02T14:00:00.000Z",
+     "remaining": 7,
+     "total": 20,
+     "flash_sale_id": 1,
+     "title": "Flash sale",
+     "titles": {
+      "ar": "تخفيضات سريعة",
+      "tr": "Flaş indirim"
+     }
+    }
+   },
+   {
+    "id": 70,
+    "name": "Polka-dot A-line dress",
+    "type": "variable",
+    "image_url": "https://demo.yallapp.test/clothes-photos/blue-dot.jpg",
+    "price": {
+     "amount": "690.00",
+     "regular_amount": null,
+     "regular_formatted": null,
+     "currency": "SAR",
+     "formatted": "SAR 690",
+     "on_sale": false,
+     "range": false
+    },
+    "rating": null,
+    "rating_count": 0,
+    "stock_status": "in_stock",
+    "purchasable": true,
+    "digital": false,
+    "addon": false,
+    "subtitle": null,
+    "spec_line": null,
+    "vendor": {
+     "id": 3,
+     "name": "Dar Ward",
+     "logo": "https://demo.yallapp.test/maarad/boutique-ward.png"
+    },
+    "sale": null
+   },
+   {
+    "id": 69,
+    "name": "Cream tiered maxi dress",
+    "type": "variable",
+    "image_url": "https://demo.yallapp.test/clothes-photos/cream-maxi.jpg",
+    "price": {
+     "amount": "1090.00",
+     "regular_amount": null,
+     "regular_formatted": null,
+     "currency": "SAR",
+     "formatted": "SAR 1,090",
+     "on_sale": false,
+     "range": false
+    },
+    "rating": null,
+    "rating_count": 0,
+    "stock_status": "in_stock",
+    "purchasable": true,
+    "digital": false,
+    "addon": false,
+    "subtitle": null,
+    "spec_line": null,
+    "vendor": {
+     "id": 1,
+     "name": "Nawar Atelier",
+     "logo": "https://demo.yallapp.test/maarad/boutique-nawar.png"
+    },
+    "sale": null
+   },
+   {
+    "id": 68,
+    "name": "Little black dress",
+    "type": "variable",
+    "image_url": "https://demo.yallapp.test/clothes-photos/black-dress.jpg",
+    "price": {
+     "amount": "1040.00",
+     "regular_amount": null,
+     "regular_formatted": null,
+     "currency": "SAR",
+     "formatted": "SAR 1,040",
+     "on_sale": false,
+     "range": false
+    },
+    "rating": null,
+    "rating_count": 0,
+    "stock_status": "in_stock",
+    "purchasable": true,
+    "digital": false,
+    "addon": false,
+    "subtitle": null,
+    "spec_line": null,
+    "vendor": {
+     "id": 3,
+     "name": "Dar Ward",
+     "logo": "https://demo.yallapp.test/maarad/boutique-ward.png"
+    },
+    "sale": null
+   },
+   {
+    "id": 67,
+    "name": "Red front-slit midi dress",
+    "type": "variable",
+    "image_url": "https://demo.yallapp.test/clothes-photos/red-dress.jpg",
+    "price": {
+     "amount": "960.00",
+     "regular_amount": null,
+     "regular_formatted": null,
+     "currency": "SAR",
+     "formatted": "SAR 960",
+     "on_sale": false,
+     "range": false
+    },
+    "rating": null,
+    "rating_count": 0,
+    "stock_status": "in_stock",
+    "purchasable": true,
+    "digital": false,
+    "addon": false,
+    "subtitle": null,
+    "spec_line": null,
+    "vendor": {
+     "id": 1,
+     "name": "Nawar Atelier",
+     "logo": "https://demo.yallapp.test/maarad/boutique-nawar.png"
+    },
+    "sale": null
+   },
+   {
+    "id": 66,
+    "name": "Camel wrap midi dress",
+    "type": "variable",
+    "image_url": "https://demo.yallapp.test/clothes-photos/camel-dress.jpg",
+    "price": {
+     "amount": "1150.00",
+     "regular_amount": null,
+     "regular_formatted": null,
+     "currency": "SAR",
+     "formatted": "SAR 1,150",
+     "on_sale": false,
+     "range": false
+    },
+    "rating": null,
+    "rating_count": 0,
+    "stock_status": "in_stock",
+    "purchasable": true,
+    "digital": false,
+    "addon": false,
+    "subtitle": null,
+    "spec_line": null,
+    "vendor": {
+     "id": 1,
+     "name": "Nawar Atelier",
+     "logo": "https://demo.yallapp.test/maarad/boutique-nawar.png"
+    },
+    "sale": null
+   },
+   {
+    "id": 65,
+    "name": "Black knit sweater dress",
+    "type": "variable",
+    "image_url": "https://demo.yallapp.test/clothes-photos/knit-dress.jpg",
+    "price": {
+     "amount": "490.00",
+     "regular_amount": "820.00",
+     "regular_formatted": "SAR 820",
+     "currency": "SAR",
+     "formatted": "SAR 490",
+     "on_sale": true,
+     "range": false
+    },
+    "rating": null,
+    "rating_count": 0,
+    "stock_status": "in_stock",
+    "purchasable": true,
+    "digital": false,
+    "addon": false,
+    "subtitle": null,
+    "spec_line": null,
+    "vendor": {
+     "id": 3,
+     "name": "Dar Ward",
+     "logo": "https://demo.yallapp.test/maarad/boutique-ward.png"
+    },
+    "sale": {
+     "currency": "SAR",
+     "was": "820.00",
+     "was_formatted": "SAR 820",
+     "now": "490.00",
+     "now_formatted": "SAR 490",
+     "percent_off": 40,
+     "starts_at": null,
+     "ends_at": null,
+     "remaining": null,
+     "total": null,
+     "flash_sale_id": null
+    }
+   },
+   {
+    "id": 64,
+    "name": "Floral print romper",
+    "type": "variable",
+    "image_url": "https://demo.yallapp.test/clothes-photos/floral-romper.jpg",
+    "price": {
+     "amount": "640.00",
+     "regular_amount": null,
+     "regular_formatted": null,
+     "currency": "SAR",
+     "formatted": "SAR 640",
+     "on_sale": false,
+     "range": false
+    },
+    "rating": null,
+    "rating_count": 0,
+    "stock_status": "in_stock",
+    "purchasable": true,
+    "digital": false,
+    "addon": false,
+    "subtitle": null,
+    "spec_line": null,
+    "vendor": {
+     "id": 3,
+     "name": "Dar Ward",
+     "logo": "https://demo.yallapp.test/maarad/boutique-ward.png"
+    },
+    "sale": null
+   },
+   {
+    "id": 63,
+    "name": "Sand knit dress",
+    "type": "variable",
+    "image_url": "https://demo.yallapp.test/clothes-photos/beige-dress.jpg",
+    "price": {
+     "amount": "780.00",
+     "regular_amount": null,
+     "regular_formatted": null,
+     "currency": "SAR",
+     "formatted": "SAR 780",
+     "on_sale": false,
+     "range": false
+    },
+    "rating": null,
+    "rating_count": 0,
+    "stock_status": "in_stock",
+    "purchasable": true,
+    "digital": false,
+    "addon": false,
+    "subtitle": null,
+    "spec_line": null,
+    "vendor": {
+     "id": 1,
+     "name": "Nawar Atelier",
+     "logo": "https://demo.yallapp.test/maarad/boutique-nawar.png"
+    },
+    "sale": null
+   },
+   {
+    "id": 62,
+    "name": "Burgundy velvet top dress",
+    "type": "variable",
+    "image_url": "https://demo.yallapp.test/clothes-photos/velvet.jpg",
+    "price": {
+     "amount": "1240.00",
+     "regular_amount": null,
+     "regular_formatted": null,
+     "currency": "SAR",
+     "formatted": "SAR 1,240",
+     "on_sale": false,
+     "range": false
+    },
+    "rating": null,
+    "rating_count": 0,
+    "stock_status": "in_stock",
+    "purchasable": true,
+    "digital": false,
+    "addon": false,
+    "subtitle": null,
+    "spec_line": null,
+    "vendor": {
+     "id": 1,
+     "name": "Nawar Atelier",
+     "logo": "https://demo.yallapp.test/maarad/boutique-nawar.png"
+    },
+    "sale": null
+   },
+   {
+    "id": 61,
+    "name": "Sunset black abaya",
+    "type": "variable",
+    "image_url": "https://demo.yallapp.test/clothes-photos/abaya-sil.jpg",
+    "price": {
+     "amount": "1350.00",
+     "regular_amount": null,
+     "regular_formatted": null,
+     "currency": "SAR",
+     "formatted": "SAR 1,350",
+     "on_sale": false,
+     "range": false
+    },
+    "rating": null,
+    "rating_count": 0,
+    "stock_status": "in_stock",
+    "purchasable": true,
+    "digital": false,
+    "addon": false,
+    "subtitle": null,
+    "spec_line": null,
+    "vendor": {
+     "id": 2,
+     "name": "Lina Abayas",
+     "logo": "https://demo.yallapp.test/maarad/boutique-lina.png"
+    },
+    "sale": null
+   },
+   {
+    "id": 60,
+    "name": "Open-front black abaya",
+    "type": "variable",
+    "image_url": "https://demo.yallapp.test/clothes-photos/abaya-road.jpg",
+    "price": {
+     "amount": "1180.00",
+     "regular_amount": null,
+     "regular_formatted": null,
+     "currency": "SAR",
+     "formatted": "SAR 1,180",
+     "on_sale": false,
+     "range": false
+    },
+    "rating": null,
+    "rating_count": 0,
+    "stock_status": "in_stock",
+    "purchasable": true,
+    "digital": false,
+    "addon": false,
+    "subtitle": null,
+    "spec_line": null,
+    "vendor": {
+     "id": 2,
+     "name": "Lina Abayas",
+     "logo": "https://demo.yallapp.test/maarad/boutique-lina.png"
+    },
+    "sale": null
+   },
+   {
+    "id": 59,
+    "name": "Floral kimono abaya",
+    "type": "variable",
+    "image_url": "https://demo.yallapp.test/clothes-photos/long-floral.jpg",
+    "price": {
+     "amount": "693.00",
+     "regular_amount": "990.00",
+     "regular_formatted": "SAR 990",
+     "currency": "SAR",
+     "formatted": "SAR 693",
+     "on_sale": true,
+     "range": false
+    },
+    "rating": null,
+    "rating_count": 0,
+    "stock_status": "in_stock",
+    "purchasable": true,
+    "digital": false,
+    "addon": false,
+    "subtitle": null,
+    "spec_line": null,
+    "vendor": {
+     "id": 2,
+     "name": "Lina Abayas",
+     "logo": "https://demo.yallapp.test/maarad/boutique-lina.png"
+    },
+    "sale": {
+     "currency": "SAR",
+     "was": "990.00",
+     "was_formatted": "SAR 990",
+     "now": "693.00",
+     "now_formatted": "SAR 693",
+     "percent_off": 30,
+     "starts_at": "2027-03-01T08:00:00.000Z",
+     "ends_at": "2027-03-02T14:00:00.000Z",
+     "remaining": 7,
+     "total": 20,
+     "flash_sale_id": 1,
+     "title": "Flash sale",
+     "titles": {
+      "ar": "تخفيضات سريعة",
+      "tr": "Flaş indirim"
+     }
+    }
+   },
+   {
+    "id": 58,
+    "name": "Olive button jacket",
+    "type": "variable",
+    "image_url": "https://demo.yallapp.test/clothes-photos/olive-jacket.jpg",
+    "price": {
+     "amount": "1450.00",
+     "regular_amount": null,
+     "regular_formatted": null,
+     "currency": "SAR",
+     "formatted": "SAR 1,450",
+     "on_sale": false,
+     "range": false
+    },
+    "rating": null,
+    "rating_count": 0,
+    "stock_status": "in_stock",
+    "purchasable": true,
+    "digital": false,
+    "addon": false,
+    "subtitle": null,
+    "spec_line": null,
+    "vendor": {
+     "id": 4,
+     "name": "Rimal Coats",
+     "logo": "https://demo.yallapp.test/maarad/boutique-rimal.png"
+    },
+    "sale": null
+   },
+   {
+    "id": 57,
+    "name": "Pink belted trench",
+    "type": "variable",
+    "image_url": "https://demo.yallapp.test/clothes-photos/pink-trench.jpg",
+    "price": {
+     "amount": "1090.00",
+     "regular_amount": null,
+     "regular_formatted": null,
+     "currency": "SAR",
+     "formatted": "SAR 1,090",
+     "on_sale": false,
+     "range": false
+    },
+    "rating": null,
+    "rating_count": 0,
+    "stock_status": "in_stock",
+    "purchasable": true,
+    "digital": false,
+    "addon": false,
+    "subtitle": null,
+    "spec_line": null,
+    "vendor": {
+     "id": 4,
+     "name": "Rimal Coats",
+     "logo": "https://demo.yallapp.test/maarad/boutique-rimal.png"
+    },
+    "sale": null
+   },
+   {
+    "id": 56,
+    "name": "Brown wool coat",
+    "type": "variable",
+    "image_url": "https://demo.yallapp.test/clothes-photos/brown-coat.jpg",
+    "price": {
+     "amount": "1890.00",
+     "regular_amount": null,
+     "regular_formatted": null,
+     "currency": "SAR",
+     "formatted": "SAR 1,890",
+     "on_sale": false,
+     "range": false
+    },
+    "rating": null,
+    "rating_count": 0,
+    "stock_status": "in_stock",
+    "purchasable": true,
+    "digital": false,
+    "addon": false,
+    "subtitle": null,
+    "spec_line": null,
+    "vendor": {
+     "id": 4,
+     "name": "Rimal Coats",
+     "logo": "https://demo.yallapp.test/maarad/boutique-rimal.png"
+    },
+    "sale": null
+   },
+   {
+    "id": 55,
+    "name": "Camel faux-fur jacket",
+    "type": "variable",
+    "image_url": "https://demo.yallapp.test/clothes-photos/fur-jacket.jpg",
+    "price": {
+     "amount": "602.00",
+     "regular_amount": "860.00",
+     "regular_formatted": "SAR 860",
+     "currency": "SAR",
+     "formatted": "SAR 602",
+     "on_sale": true,
+     "range": false
+    },
+    "rating": null,
+    "rating_count": 0,
+    "stock_status": "in_stock",
+    "purchasable": true,
+    "digital": false,
+    "addon": false,
+    "subtitle": null,
+    "spec_line": null,
+    "vendor": {
+     "id": 4,
+     "name": "Rimal Coats",
+     "logo": "https://demo.yallapp.test/maarad/boutique-rimal.png"
+    },
+    "sale": {
+     "currency": "SAR",
+     "was": "860.00",
+     "was_formatted": "SAR 860",
+     "now": "602.00",
+     "now_formatted": "SAR 602",
+     "percent_off": 30,
+     "starts_at": "2027-03-01T08:00:00.000Z",
+     "ends_at": "2027-03-02T14:00:00.000Z",
+     "remaining": 7,
+     "total": 20,
+     "flash_sale_id": 1,
+     "title": "Flash sale",
+     "titles": {
+      "ar": "تخفيضات سريعة",
+      "tr": "Flaş indirim"
+     }
+    }
+   },
+   {
+    "id": 54,
+    "name": "Orange teddy coat",
+    "type": "variable",
+    "image_url": "https://demo.yallapp.test/clothes-photos/orange-coat.jpg",
+    "price": {
+     "amount": "1090.00",
+     "regular_amount": null,
+     "regular_formatted": null,
+     "currency": "SAR",
+     "formatted": "SAR 1,090",
+     "on_sale": false,
+     "range": false
+    },
+    "rating": null,
+    "rating_count": 0,
+    "stock_status": "in_stock",
+    "purchasable": true,
+    "digital": false,
+    "addon": false,
+    "subtitle": null,
+    "spec_line": null,
+    "vendor": {
+     "id": 4,
+     "name": "Rimal Coats",
+     "logo": "https://demo.yallapp.test/maarad/boutique-rimal.png"
+    },
+    "sale": null
+   },
+   {
+    "id": 53,
+    "name": "Black wool coat",
+    "type": "variable",
+    "image_url": "https://demo.yallapp.test/clothes-photos/black-coat.jpg",
+    "price": {
+     "amount": "1590.00",
+     "regular_amount": null,
+     "regular_formatted": null,
+     "currency": "SAR",
+     "formatted": "SAR 1,590",
+     "on_sale": false,
+     "range": false
+    },
+    "rating": null,
+    "rating_count": 0,
+    "stock_status": "in_stock",
+    "purchasable": true,
+    "digital": false,
+    "addon": false,
+    "subtitle": null,
+    "spec_line": null,
+    "vendor": {
+     "id": 4,
+     "name": "Rimal Coats",
+     "logo": "https://demo.yallapp.test/maarad/boutique-rimal.png"
+    },
+    "sale": null
+   },
+   {
+    "id": 52,
+    "name": "Long dark coat",
+    "type": "variable",
+    "image_url": "https://demo.yallapp.test/clothes-photos/dark-coat.jpg",
+    "price": {
+     "amount": "1490.00",
+     "regular_amount": null,
+     "regular_formatted": null,
+     "currency": "SAR",
+     "formatted": "SAR 1,490",
+     "on_sale": false,
+     "range": false
+    },
+    "rating": null,
+    "rating_count": 0,
+    "stock_status": "in_stock",
+    "purchasable": true,
+    "digital": false,
+    "addon": false,
+    "subtitle": null,
+    "spec_line": null,
+    "vendor": {
+     "id": 4,
+     "name": "Rimal Coats",
+     "logo": "https://demo.yallapp.test/maarad/boutique-rimal.png"
+    },
+    "sale": null
+   }
+  ]
+ },
+ "product_id": 66,
+ "product": {
+  "66": {
+   "id": 66,
+   "name": "Camel wrap midi dress",
+   "type": "variable",
+   "image_url": "https://demo.yallapp.test/clothes-photos/camel-dress.jpg",
+   "price": {
+    "amount": "1150.00",
+    "regular_amount": null,
+    "regular_formatted": null,
+    "currency": "SAR",
+    "formatted": "SAR 1,150",
+    "on_sale": false,
+    "range": false
+   },
+   "rating": null,
+   "rating_count": 0,
+   "stock_status": "in_stock",
+   "purchasable": true,
+   "digital": false,
+   "addon": false,
+   "subtitle": null,
+   "spec_line": null,
+   "vendor": {
+    "id": 1,
+    "name": "Nawar Atelier",
+    "logo": "https://demo.yallapp.test/maarad/boutique-nawar.png"
+   },
+   "sale": null,
+   "description_html": "<p>A wrap dress that moves with you, tied at the waist, in a soft crepe.</p>",
+   "short_description_html": null,
+   "images": [
+    {
+     "url": "https://demo.yallapp.test/clothes-photos/camel-dress.jpg",
+     "alt": "Camel wrap midi dress"
+    }
+   ],
+   "brand": null,
+   "sku": null,
+   "max_quantity": null,
+   "attributes": [
+    {
+     "slug": "a1",
+     "name": "Size",
+     "variation": true,
+     "options": [
+      {
+       "value": "XS",
+       "label": "XS"
+      },
+      {
+       "value": "S",
+       "label": "S"
+      },
+      {
+       "value": "M",
+       "label": "M"
+      },
+      {
+       "value": "L",
+       "label": "L"
+      },
+      {
+       "value": "XL",
+       "label": "XL"
+      }
+     ]
+    }
+   ],
+   "default_attributes": {
+    "a1": "M"
+   },
+   "variations": [
+    {
+     "id": 1,
+     "attributes": {
+      "a1": "XS"
+     },
+     "price": {
+      "amount": "1150.00",
+      "regular_amount": null,
+      "regular_formatted": null,
+      "currency": "SAR",
+      "formatted": "SAR 1,150",
+      "on_sale": false,
+      "range": false
+     },
+     "image_url": null,
+     "stock_status": "in_stock",
+     "max_quantity": 5,
+     "purchasable": true
+    },
+    {
+     "id": 2,
+     "attributes": {
+      "a1": "S"
+     },
+     "price": {
+      "amount": "1150.00",
+      "regular_amount": null,
+      "regular_formatted": null,
+      "currency": "SAR",
+      "formatted": "SAR 1,150",
+      "on_sale": false,
+      "range": false
+     },
+     "image_url": null,
+     "stock_status": "in_stock",
+     "max_quantity": 1,
+     "purchasable": true
+    },
+    {
+     "id": 3,
+     "attributes": {
+      "a1": "M"
+     },
+     "price": {
+      "amount": "1150.00",
+      "regular_amount": null,
+      "regular_formatted": null,
+      "currency": "SAR",
+      "formatted": "SAR 1,150",
+      "on_sale": false,
+      "range": false
+     },
+     "image_url": null,
+     "stock_status": "in_stock",
+     "max_quantity": 7,
+     "purchasable": true
+    },
+    {
+     "id": 4,
+     "attributes": {
+      "a1": "L"
+     },
+     "price": {
+      "amount": "1150.00",
+      "regular_amount": null,
+      "regular_formatted": null,
+      "currency": "SAR",
+      "formatted": "SAR 1,150",
+      "on_sale": false,
+      "range": false
+     },
+     "image_url": null,
+     "stock_status": "in_stock",
+     "max_quantity": 2,
+     "purchasable": true
+    },
+    {
+     "id": 5,
+     "attributes": {
+      "a1": "XL"
+     },
+     "price": {
+      "amount": "1150.00",
+      "regular_amount": null,
+      "regular_formatted": null,
+      "currency": "SAR",
+      "formatted": "SAR 1,150",
+      "on_sale": false,
+      "range": false
+     },
+     "image_url": null,
+     "stock_status": "in_stock",
+     "max_quantity": 6,
+     "purchasable": true
+    }
+   ],
+   "categories": [
+    {
+     "id": 1,
+     "name": "Dresses",
+     "count": 0,
+     "parent_id": null,
+     "image_url": null
+    },
+    {
+     "id": 2,
+     "name": "Midi dresses",
+     "count": 0,
+     "parent_id": null,
+     "image_url": null
+    }
+   ],
+   "related": [
+    {
+     "id": 71,
+     "name": "Striped shirt dress",
+     "type": "variable",
+     "image_url": "https://demo.yallapp.test/clothes-photos/stripe-dress.jpg",
+     "price": {
+      "amount": "693.00",
+      "regular_amount": "990.00",
+      "regular_formatted": "SAR 990",
+      "currency": "SAR",
+      "formatted": "SAR 693",
+      "on_sale": true,
+      "range": false
+     },
+     "rating": null,
+     "rating_count": 0,
+     "stock_status": "in_stock",
+     "purchasable": true,
+     "digital": false,
+     "addon": false,
+     "subtitle": null,
+     "spec_line": null,
+     "vendor": {
+      "id": 1,
+      "name": "Nawar Atelier",
+      "logo": "https://demo.yallapp.test/maarad/boutique-nawar.png"
+     },
+     "sale": {
+      "currency": "SAR",
+      "was": "990.00",
+      "was_formatted": "SAR 990",
+      "now": "693.00",
+      "now_formatted": "SAR 693",
+      "percent_off": 30,
+      "starts_at": "2027-03-01T08:00:00.000Z",
+      "ends_at": "2027-03-02T14:00:00.000Z",
+      "remaining": 7,
+      "total": 20,
+      "flash_sale_id": 1,
+      "title": "Flash sale",
+      "titles": {
+       "ar": "تخفيضات سريعة",
+       "tr": "Flaş indirim"
+      }
+     }
+    },
+    {
+     "id": 70,
+     "name": "Polka-dot A-line dress",
+     "type": "variable",
+     "image_url": "https://demo.yallapp.test/clothes-photos/blue-dot.jpg",
+     "price": {
+      "amount": "690.00",
+      "regular_amount": null,
+      "regular_formatted": null,
+      "currency": "SAR",
+      "formatted": "SAR 690",
+      "on_sale": false,
+      "range": false
+     },
+     "rating": null,
+     "rating_count": 0,
+     "stock_status": "in_stock",
+     "purchasable": true,
+     "digital": false,
+     "addon": false,
+     "subtitle": null,
+     "spec_line": null,
+     "vendor": {
+      "id": 3,
+      "name": "Dar Ward",
+      "logo": "https://demo.yallapp.test/maarad/boutique-ward.png"
+     },
+     "sale": null
+    },
+    {
+     "id": 69,
+     "name": "Cream tiered maxi dress",
+     "type": "variable",
+     "image_url": "https://demo.yallapp.test/clothes-photos/cream-maxi.jpg",
+     "price": {
+      "amount": "1090.00",
+      "regular_amount": null,
+      "regular_formatted": null,
+      "currency": "SAR",
+      "formatted": "SAR 1,090",
+      "on_sale": false,
+      "range": false
+     },
+     "rating": null,
+     "rating_count": 0,
+     "stock_status": "in_stock",
+     "purchasable": true,
+     "digital": false,
+     "addon": false,
+     "subtitle": null,
+     "spec_line": null,
+     "vendor": {
+      "id": 1,
+      "name": "Nawar Atelier",
+      "logo": "https://demo.yallapp.test/maarad/boutique-nawar.png"
+     },
+     "sale": null
+    },
+    {
+     "id": 68,
+     "name": "Little black dress",
+     "type": "variable",
+     "image_url": "https://demo.yallapp.test/clothes-photos/black-dress.jpg",
+     "price": {
+      "amount": "1040.00",
+      "regular_amount": null,
+      "regular_formatted": null,
+      "currency": "SAR",
+      "formatted": "SAR 1,040",
+      "on_sale": false,
+      "range": false
+     },
+     "rating": null,
+     "rating_count": 0,
+     "stock_status": "in_stock",
+     "purchasable": true,
+     "digital": false,
+     "addon": false,
+     "subtitle": null,
+     "spec_line": null,
+     "vendor": {
+      "id": 3,
+      "name": "Dar Ward",
+      "logo": "https://demo.yallapp.test/maarad/boutique-ward.png"
+     },
+     "sale": null
+    },
+    {
+     "id": 67,
+     "name": "Red front-slit midi dress",
+     "type": "variable",
+     "image_url": "https://demo.yallapp.test/clothes-photos/red-dress.jpg",
+     "price": {
+      "amount": "960.00",
+      "regular_amount": null,
+      "regular_formatted": null,
+      "currency": "SAR",
+      "formatted": "SAR 960",
+      "on_sale": false,
+      "range": false
+     },
+     "rating": null,
+     "rating_count": 0,
+     "stock_status": "in_stock",
+     "purchasable": true,
+     "digital": false,
+     "addon": false,
+     "subtitle": null,
+     "spec_line": null,
+     "vendor": {
+      "id": 1,
+      "name": "Nawar Atelier",
+      "logo": "https://demo.yallapp.test/maarad/boutique-nawar.png"
+     },
+     "sale": null
+    },
+    {
+     "id": 65,
+     "name": "Black knit sweater dress",
+     "type": "variable",
+     "image_url": "https://demo.yallapp.test/clothes-photos/knit-dress.jpg",
+     "price": {
+      "amount": "490.00",
+      "regular_amount": "820.00",
+      "regular_formatted": "SAR 820",
+      "currency": "SAR",
+      "formatted": "SAR 490",
+      "on_sale": true,
+      "range": false
+     },
+     "rating": null,
+     "rating_count": 0,
+     "stock_status": "in_stock",
+     "purchasable": true,
+     "digital": false,
+     "addon": false,
+     "subtitle": null,
+     "spec_line": null,
+     "vendor": {
+      "id": 3,
+      "name": "Dar Ward",
+      "logo": "https://demo.yallapp.test/maarad/boutique-ward.png"
+     },
+     "sale": {
+      "currency": "SAR",
+      "was": "820.00",
+      "was_formatted": "SAR 820",
+      "now": "490.00",
+      "now_formatted": "SAR 490",
+      "percent_off": 40,
+      "starts_at": null,
+      "ends_at": null,
+      "remaining": null,
+      "total": null,
+      "flash_sale_id": null
+     }
+    },
+    {
+     "id": 64,
+     "name": "Floral print romper",
+     "type": "variable",
+     "image_url": "https://demo.yallapp.test/clothes-photos/floral-romper.jpg",
+     "price": {
+      "amount": "640.00",
+      "regular_amount": null,
+      "regular_formatted": null,
+      "currency": "SAR",
+      "formatted": "SAR 640",
+      "on_sale": false,
+      "range": false
+     },
+     "rating": null,
+     "rating_count": 0,
+     "stock_status": "in_stock",
+     "purchasable": true,
+     "digital": false,
+     "addon": false,
+     "subtitle": null,
+     "spec_line": null,
+     "vendor": {
+      "id": 3,
+      "name": "Dar Ward",
+      "logo": "https://demo.yallapp.test/maarad/boutique-ward.png"
+     },
+     "sale": null
+    },
+    {
+     "id": 63,
+     "name": "Sand knit dress",
+     "type": "variable",
+     "image_url": "https://demo.yallapp.test/clothes-photos/beige-dress.jpg",
+     "price": {
+      "amount": "780.00",
+      "regular_amount": null,
+      "regular_formatted": null,
+      "currency": "SAR",
+      "formatted": "SAR 780",
+      "on_sale": false,
+      "range": false
+     },
+     "rating": null,
+     "rating_count": 0,
+     "stock_status": "in_stock",
+     "purchasable": true,
+     "digital": false,
+     "addon": false,
+     "subtitle": null,
+     "spec_line": null,
+     "vendor": {
+      "id": 1,
+      "name": "Nawar Atelier",
+      "logo": "https://demo.yallapp.test/maarad/boutique-nawar.png"
+     },
+     "sale": null
+    }
+   ],
+   "addons": [],
+   "complete_look": [
+    {
+     "id": 61,
+     "name": "Sunset black abaya",
+     "type": "variable",
+     "image_url": "https://demo.yallapp.test/clothes-photos/abaya-sil.jpg",
+     "price": {
+      "amount": "1350.00",
+      "regular_amount": null,
+      "regular_formatted": null,
+      "currency": "SAR",
+      "formatted": "SAR 1,350",
+      "on_sale": false,
+      "range": false
+     },
+     "rating": null,
+     "rating_count": 0,
+     "stock_status": "in_stock",
+     "purchasable": true,
+     "digital": false,
+     "addon": false,
+     "subtitle": null,
+     "spec_line": null,
+     "vendor": {
+      "id": 2,
+      "name": "Lina Abayas",
+      "logo": "https://demo.yallapp.test/maarad/boutique-lina.png"
+     },
+     "sale": null
+    },
+    {
+     "id": 58,
+     "name": "Olive button jacket",
+     "type": "variable",
+     "image_url": "https://demo.yallapp.test/clothes-photos/olive-jacket.jpg",
+     "price": {
+      "amount": "1450.00",
+      "regular_amount": null,
+      "regular_formatted": null,
+      "currency": "SAR",
+      "formatted": "SAR 1,450",
+      "on_sale": false,
+      "range": false
+     },
+     "rating": null,
+     "rating_count": 0,
+     "stock_status": "in_stock",
+     "purchasable": true,
+     "digital": false,
+     "addon": false,
+     "subtitle": null,
+     "spec_line": null,
+     "vendor": {
+      "id": 4,
+      "name": "Rimal Coats",
+      "logo": "https://demo.yallapp.test/maarad/boutique-rimal.png"
+     },
+     "sale": null
+    },
+    {
+     "id": 48,
+     "name": "Ruffle cream blouse",
+     "type": "variable",
+     "image_url": "https://demo.yallapp.test/clothes-photos/turtleneck.jpg",
+     "price": {
+      "amount": "450.00",
+      "regular_amount": null,
+      "regular_formatted": null,
+      "currency": "SAR",
+      "formatted": "SAR 450",
+      "on_sale": false,
+      "range": false
+     },
+     "rating": null,
+     "rating_count": 0,
+     "stock_status": "in_stock",
+     "purchasable": true,
+     "digital": false,
+     "addon": false,
+     "subtitle": null,
+     "spec_line": null,
+     "vendor": {
+      "id": 5,
+      "name": "Sada Denim",
+      "logo": "https://demo.yallapp.test/maarad/boutique-sada.png"
+     },
+     "sale": null
+    },
+    {
+     "id": 43,
+     "name": "Wide-leg jeans",
+     "type": "variable",
+     "image_url": "https://demo.yallapp.test/clothes-photos/fence-jeans.jpg",
+     "price": {
+      "amount": "380.00",
+      "regular_amount": null,
+      "regular_formatted": null,
+      "currency": "SAR",
+      "formatted": "SAR 380",
+      "on_sale": false,
+      "range": false
+     },
+     "rating": null,
+     "rating_count": 0,
+     "stock_status": "in_stock",
+     "purchasable": true,
+     "digital": false,
+     "addon": false,
+     "subtitle": null,
+     "spec_line": null,
+     "vendor": {
+      "id": 5,
+      "name": "Sada Denim",
+      "logo": "https://demo.yallapp.test/maarad/boutique-sada.png"
+     },
+     "sale": null
+    }
+   ],
+   "specs": [],
+   "accessories": [],
+   "external_url": null,
+   "permalink": "https://yallapp.test/shop/c0ffee28-9000-4289-8289-000000000289/66",
+   "option_groups": [],
+   "dimensions": null,
+   "make_days": null
+  }
+ },
+ "cart": {
+  "lines": [
+   {
+    "product_id": 67,
+    "variation_id": 5,
+    "quantity": 1
+   },
+   {
+    "product_id": 35,
+    "quantity": 1
+   },
+   {
+    "product_id": 27,
+    "quantity": 2
+   }
+  ],
+  "quote": {
+   "lines": [
+    {
+     "product_id": 67,
+     "variation_id": 5,
+     "quantity": 1,
+     "name": "Red front-slit midi dress - M, Red",
+     "image_url": "https://demo.yallapp.test/clothes-photos/red-dress.jpg",
+     "unit_price": "SAR 960",
+     "line_total": "SAR 960",
+     "currency": "SAR",
+     "unit_price_amount": "960.00",
+     "line_total_amount": "960.00",
+     "available": true,
+     "problem": null,
+     "max_quantity": 1,
+     "digital": false,
+     "vendorId": 1
+    },
+    {
+     "product_id": 35,
+     "variation_id": null,
+     "quantity": 1,
+     "name": "Floral shoulder bag",
+     "image_url": "https://demo.yallapp.test/clothes-photos/floral-bag.jpg",
+     "unit_price": "SAR 990",
+     "line_total": "SAR 990",
+     "currency": "SAR",
+     "unit_price_amount": "990.00",
+     "line_total_amount": "990.00",
+     "available": true,
+     "problem": null,
+     "max_quantity": null,
+     "digital": false,
+     "vendorId": 6
+    },
+    {
+     "product_id": 27,
+     "variation_id": null,
+     "quantity": 2,
+     "name": "Stacked bracelets",
+     "image_url": "https://demo.yallapp.test/clothes-photos/bracelets.jpg",
+     "unit_price": "SAR 210",
+     "line_total": "SAR 420",
+     "currency": "SAR",
+     "unit_price_amount": "210.00",
+     "line_total_amount": "420.00",
+     "available": true,
+     "problem": null,
+     "max_quantity": null,
+     "digital": false,
+     "vendorId": 7
+    }
+   ],
+   "item_count": 4,
+   "subtotal": "SAR 2,370",
+   "subtotal_amount": "2370.00",
+   "currency": "SAR",
+   "coupon": null,
+   "discount": null,
+   "points": null,
+   "shipping": "SAR 0",
+   "tax": null,
+   "tax_included": null,
+   "discount_amount": null,
+   "shipping_amount": "0.00",
+   "tax_amount": null,
+   "tax_included_amount": null,
+   "tax_label": null,
+   "total": "SAR 2,370",
+   "total_amount": "2370.00",
+   "total_final": true,
+   "charge": {
+    "currency": "SAR",
+    "total": "SAR 2,370",
+    "total_amount": "2370.00",
+    "in_customer_currency": false,
+    "reason": null,
+    "display": null
+   },
+   "delivery_fee": null,
+   "delivery_fee_amount": null,
+   "delivery_zone": null,
+   "shipping_breakdown": null,
+   "delivery_problem": null,
+   "vendors": [
+    {
+     "id": 1,
+     "name": "Nawar Atelier",
+     "logo": "https://demo.yallapp.test/maarad/boutique-nawar.png",
+     "subtotal": "SAR 960",
+     "subtotal_amount": "960.00",
+     "currency": "SAR"
+    },
+    {
+     "id": 6,
+     "name": "Kohl Studio",
+     "logo": "https://demo.yallapp.test/maarad/boutique-kohl.png",
+     "subtotal": "SAR 990",
+     "subtotal_amount": "990.00",
+     "currency": "SAR"
+    },
+    {
+     "id": 7,
+     "name": "Lulu Jewels",
+     "logo": "https://demo.yallapp.test/maarad/boutique-lulu.png",
+     "subtotal": "SAR 420",
+     "subtotal_amount": "420.00",
+     "currency": "SAR"
+    }
+   ]
+  }
+ },
+ "flash_sales": {
+  "items": [
+   {
+    "id": 1,
+    "title": "Flash sale",
+    "titles": {
+     "ar": "تخفيضات سريعة",
+     "tr": "Flaş indirim"
+    },
+    "starts_at": "2027-03-01T08:00:00.000Z",
+    "ends_at": "2027-03-02T14:00:00.000Z",
+    "live": true,
+    "percent_off": 30,
+    "remaining": 7,
+    "total": 20,
+    "products": [
+     {
+      "id": 40,
+      "name": "Black strappy heels",
+      "type": "variable",
+      "image_url": "https://demo.yallapp.test/clothes-photos/black-heels.jpg",
+      "price": {
+       "amount": "763.00",
+       "regular_amount": "1090.00",
+       "regular_formatted": "SAR 1,090",
+       "currency": "SAR",
+       "formatted": "SAR 763",
+       "on_sale": true,
+       "range": false
+      },
+      "rating": null,
+      "rating_count": 0,
+      "stock_status": "in_stock",
+      "purchasable": true,
+      "digital": false,
+      "addon": false,
+      "subtitle": null,
+      "spec_line": null,
+      "vendor": {
+       "id": 6,
+       "name": "Kohl Studio",
+       "logo": "https://demo.yallapp.test/maarad/boutique-kohl.png"
+      },
+      "sale": {
+       "currency": "SAR",
+       "was": "1090.00",
+       "was_formatted": "SAR 1,090",
+       "now": "763.00",
+       "now_formatted": "SAR 763",
+       "percent_off": 30,
+       "starts_at": "2027-03-01T08:00:00.000Z",
+       "ends_at": "2027-03-02T14:00:00.000Z",
+       "remaining": 7,
+       "total": 20,
+       "flash_sale_id": 1,
+       "title": "Flash sale",
+       "titles": {
+        "ar": "تخفيضات سريعة",
+        "tr": "Flaş indirim"
+       }
+      }
+     },
+     {
+      "id": 31,
+      "name": "Round black sunglasses",
+      "type": "simple",
+      "image_url": "https://demo.yallapp.test/clothes-photos/sunglasses.jpg",
+      "price": {
+       "amount": "448.00",
+       "regular_amount": "640.00",
+       "regular_formatted": "SAR 640",
+       "currency": "SAR",
+       "formatted": "SAR 448",
+       "on_sale": true,
+       "range": false
+      },
+      "rating": null,
+      "rating_count": 0,
+      "stock_status": "in_stock",
+      "purchasable": true,
+      "digital": false,
+      "addon": false,
+      "subtitle": null,
+      "spec_line": null,
+      "vendor": {
+       "id": 7,
+       "name": "Lulu Jewels",
+       "logo": "https://demo.yallapp.test/maarad/boutique-lulu.png"
+      },
+      "sale": {
+       "currency": "SAR",
+       "was": "640.00",
+       "was_formatted": "SAR 640",
+       "now": "448.00",
+       "now_formatted": "SAR 448",
+       "percent_off": 30,
+       "starts_at": "2027-03-01T08:00:00.000Z",
+       "ends_at": "2027-03-02T14:00:00.000Z",
+       "remaining": 7,
+       "total": 20,
+       "flash_sale_id": 1,
+       "title": "Flash sale",
+       "titles": {
+        "ar": "تخفيضات سريعة",
+        "tr": "Flaş indirim"
+       }
+      }
+     },
+     {
+      "id": 65,
+      "name": "Black knit sweater dress",
+      "type": "variable",
+      "image_url": "https://demo.yallapp.test/clothes-photos/knit-dress.jpg",
+      "price": {
+       "amount": "490.00",
+       "regular_amount": "820.00",
+       "regular_formatted": "SAR 820",
+       "currency": "SAR",
+       "formatted": "SAR 490",
+       "on_sale": true,
+       "range": false
+      },
+      "rating": null,
+      "rating_count": 0,
+      "stock_status": "in_stock",
+      "purchasable": true,
+      "digital": false,
+      "addon": false,
+      "subtitle": null,
+      "spec_line": null,
+      "vendor": {
+       "id": 3,
+       "name": "Dar Ward",
+       "logo": "https://demo.yallapp.test/maarad/boutique-ward.png"
+      },
+      "sale": {
+       "currency": "SAR",
+       "was": "820.00",
+       "was_formatted": "SAR 820",
+       "now": "490.00",
+       "now_formatted": "SAR 490",
+       "percent_off": 40,
+       "starts_at": null,
+       "ends_at": null,
+       "remaining": null,
+       "total": null,
+       "flash_sale_id": null
+      }
+     },
+     {
+      "id": 55,
+      "name": "Camel faux-fur jacket",
+      "type": "variable",
+      "image_url": "https://demo.yallapp.test/clothes-photos/fur-jacket.jpg",
+      "price": {
+       "amount": "602.00",
+       "regular_amount": "860.00",
+       "regular_formatted": "SAR 860",
+       "currency": "SAR",
+       "formatted": "SAR 602",
+       "on_sale": true,
+       "range": false
+      },
+      "rating": null,
+      "rating_count": 0,
+      "stock_status": "in_stock",
+      "purchasable": true,
+      "digital": false,
+      "addon": false,
+      "subtitle": null,
+      "spec_line": null,
+      "vendor": {
+       "id": 4,
+       "name": "Rimal Coats",
+       "logo": "https://demo.yallapp.test/maarad/boutique-rimal.png"
+      },
+      "sale": {
+       "currency": "SAR",
+       "was": "860.00",
+       "was_formatted": "SAR 860",
+       "now": "602.00",
+       "now_formatted": "SAR 602",
+       "percent_off": 30,
+       "starts_at": "2027-03-01T08:00:00.000Z",
+       "ends_at": "2027-03-02T14:00:00.000Z",
+       "remaining": 7,
+       "total": 20,
+       "flash_sale_id": 1,
+       "title": "Flash sale",
+       "titles": {
+        "ar": "تخفيضات سريعة",
+        "tr": "Flaş indirim"
+       }
+      }
+     },
+     {
+      "id": 59,
+      "name": "Floral kimono abaya",
+      "type": "variable",
+      "image_url": "https://demo.yallapp.test/clothes-photos/long-floral.jpg",
+      "price": {
+       "amount": "693.00",
+       "regular_amount": "990.00",
+       "regular_formatted": "SAR 990",
+       "currency": "SAR",
+       "formatted": "SAR 693",
+       "on_sale": true,
+       "range": false
+      },
+      "rating": null,
+      "rating_count": 0,
+      "stock_status": "in_stock",
+      "purchasable": true,
+      "digital": false,
+      "addon": false,
+      "subtitle": null,
+      "spec_line": null,
+      "vendor": {
+       "id": 2,
+       "name": "Lina Abayas",
+       "logo": "https://demo.yallapp.test/maarad/boutique-lina.png"
+      },
+      "sale": {
+       "currency": "SAR",
+       "was": "990.00",
+       "was_formatted": "SAR 990",
+       "now": "693.00",
+       "now_formatted": "SAR 693",
+       "percent_off": 30,
+       "starts_at": "2027-03-01T08:00:00.000Z",
+       "ends_at": "2027-03-02T14:00:00.000Z",
+       "remaining": 7,
+       "total": 20,
+       "flash_sale_id": 1,
+       "title": "Flash sale",
+       "titles": {
+        "ar": "تخفيضات سريعة",
+        "tr": "Flaş indirim"
+       }
+      }
+     },
+     {
+      "id": 71,
+      "name": "Striped shirt dress",
+      "type": "variable",
+      "image_url": "https://demo.yallapp.test/clothes-photos/stripe-dress.jpg",
+      "price": {
+       "amount": "693.00",
+       "regular_amount": "990.00",
+       "regular_formatted": "SAR 990",
+       "currency": "SAR",
+       "formatted": "SAR 693",
+       "on_sale": true,
+       "range": false
+      },
+      "rating": null,
+      "rating_count": 0,
+      "stock_status": "in_stock",
+      "purchasable": true,
+      "digital": false,
+      "addon": false,
+      "subtitle": null,
+      "spec_line": null,
+      "vendor": {
+       "id": 1,
+       "name": "Nawar Atelier",
+       "logo": "https://demo.yallapp.test/maarad/boutique-nawar.png"
+      },
+      "sale": {
+       "currency": "SAR",
+       "was": "990.00",
+       "was_formatted": "SAR 990",
+       "now": "693.00",
+       "now_formatted": "SAR 693",
+       "percent_off": 30,
+       "starts_at": "2027-03-01T08:00:00.000Z",
+       "ends_at": "2027-03-02T14:00:00.000Z",
+       "remaining": 7,
+       "total": 20,
+       "flash_sale_id": 1,
+       "title": "Flash sale",
+       "titles": {
+        "ar": "تخفيضات سريعة",
+        "tr": "Flaş indirim"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

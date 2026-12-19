@@ -91,7 +91,11 @@ class ProductQuery {
     this.withSpecs = false,
     this.filters = const {},
     this.ids = const [],
+    this.vendor,
   });
+
+  /// 289 One boutique's products only (`vendor`); older servers ignore it.
+  final int? vendor;
 
   /// 211 The shop filtered by a spec's value (`spec`, `spec_value`).
   final String? spec;
@@ -144,6 +148,7 @@ class ProductQuery {
     withSpecs: withSpecs,
     filters: filters ?? this.filters,
     ids: ids,
+    vendor: vendor,
   );
 
   Map<String, dynamic> toQuery() => {
@@ -165,6 +170,7 @@ class ProductQuery {
     },
     ...filters,
     if (ids.isNotEmpty) 'ids': ids.join(','),
+    'vendor': ?vendor,
   };
 
   @override
@@ -181,7 +187,8 @@ class ProductQuery {
       other.specValue == specValue &&
       other.withSpecs == withSpecs &&
       mapEquals(other.filters, filters) &&
-      listEquals(other.ids, ids);
+      listEquals(other.ids, ids) &&
+      other.vendor == vendor;
 
   @override
   int get hashCode => Object.hash(
@@ -194,6 +201,7 @@ class ProductQuery {
     orderBy,
     Object.hashAllUnordered(filters.entries.map((e) => '${e.key}=${e.value}')),
     Object.hashAll(ids),
+    vendor,
   );
 }
 
@@ -784,6 +792,13 @@ abstract class YallappApi {
   Future<Paged<ProductSummary>> listProducts(ProductQuery query);
   Future<ProductDetail> getProduct(int productId);
 
+  /// 289 The store's boutiques, in the owner's order (`GET /store/vendors`);
+  /// none when the app has no boutiques.
+  Future<List<StoreVendor>> listStoreVendors();
+
+  /// 289 One boutique (`GET /store/vendors/{id}`); not found when it is gone.
+  Future<StoreVendor> getStoreVendor(int vendorId);
+
   /// 211 Sends a trade-in request (the old device, its grade and how to
   /// reach the customer); the answer is the shop's estimate, formatted.
   /// `invalid_answers` carries a message for each field to change.
@@ -824,7 +839,11 @@ abstract class YallappApi {
   Future<void> completeReviewUpload(String uploadId);
   Future<void> waitForStock(int productId, {int? variationId});
   Future<void> stopWaitingForStock(int productId, {int? variationId});
-  Future<ShopFilters> getShopFilters({int? category, String? search});
+  Future<ShopFilters> getShopFilters({
+    int? category,
+    String? search,
+    int? vendor,
+  });
 
   /// Prices the app's cart as the shop sees it now, with the coupon the
   /// customer typed (91.1).
@@ -2704,6 +2723,22 @@ class HttpYallappApi implements YallappApi {
       _get('/store/products/$productId', _optional, ProductDetail.fromJson);
 
   @override
+  Future<List<StoreVendor>> listStoreVendors() => _get(
+    '/store/vendors',
+    _public,
+    (json) => StoreVendor.listFrom(json['vendors']),
+  );
+
+  @override
+  Future<StoreVendor> getStoreVendor(int vendorId) => _get(
+    '/store/vendors/$vendorId',
+    _public,
+    (json) =>
+        StoreVendor.tryParse(json['vendor']) ??
+        (throw const FormatException('vendor')),
+  );
+
+  @override
   Future<String> sendTradeIn({
     required String model,
     required String storage,
@@ -2838,12 +2873,18 @@ class HttpYallappApi implements YallappApi {
   );
 
   @override
-  Future<ShopFilters> getShopFilters({int? category, String? search}) => _get(
+  Future<ShopFilters> getShopFilters({
+    int? category,
+    String? search,
+    int? vendor,
+  }) => _get(
     '/store/filters',
     _public,
     ShopFilters.fromJson,
     query: {
       'category': ?category,
+      // 289 One boutique's choices only.
+      'vendor': ?vendor,
       if (search != null && search.trim().isNotEmpty) 'search': search.trim(),
     },
   );

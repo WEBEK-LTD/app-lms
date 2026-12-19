@@ -39,6 +39,7 @@ import type {
   CatalogCustomer,
   CatalogOrderLine,
   CatalogOrderStatus,
+  CatalogVendorPart,
   CatalogSettings,
   FulfilmentStatus,
   ConnectorConfig,
@@ -252,6 +253,23 @@ const jsonDated = <T>(name: string, dates: readonly string[]) =>
       const parsed = JSON.parse(value) as Record<string, unknown> | null;
       if (!parsed || typeof parsed !== "object") return parsed as T;
       for (const key of dates) if (typeof parsed[key] === "string") parsed[key] = new Date(parsed[key]);
+      return parsed as T;
+    },
+  })(name);
+
+/** 289 A JSON list whose items' times (`at` keys named here) are written as ISO strings and read back as dates. */
+const jsonDatedList = <T>(name: string, dates: readonly string[]) =>
+  customType<{ data: T; driverData: string }>({
+    dataType: () => "longtext",
+    toDriver: (value) => JSON.stringify(value),
+    fromDriver: (value) => {
+      const parsed = JSON.parse(value) as unknown;
+      if (!Array.isArray(parsed)) return parsed as T;
+      for (const item of parsed) {
+        if (!item || typeof item !== "object") continue;
+        const row = item as Record<string, unknown>;
+        for (const key of dates) if (typeof row[key] === "string") row[key] = new Date(row[key]);
+      }
       return parsed as T;
     },
   })(name);
@@ -916,10 +934,12 @@ export const catalogProducts = mysqlTable(
     // 212 Its words in the app's other languages (JSON; null: none), and its brand for the filters.
     translations: jsonText<ProductTranslations>("translations"),
     brand: varchar("brand", { length: 80 }),
+    // 289 The boutique that sells it (a `restaurants` row of kind "boutique"); null: the store's own.
+    vendorId: bigint("vendor_id", { mode: "number", unsigned: true }).references(() => restaurants.id, { onDelete: "set null" }),
     createdAt: time("created_at").notNull(),
     updatedAt: time("updated_at").notNull(),
   },
-  (t) => [index("catalog_products_app_idx").on(t.appId, t.createdAt)],
+  (t) => [index("catalog_products_app_idx").on(t.appId, t.createdAt), index("catalog_products_vendor_idx").on(t.appId, t.vendorId)],
 );
 
 export const catalogOrders = mysqlTable(
@@ -980,6 +1000,8 @@ export const catalogOrders = mysqlTable(
     stageRefund: jsonText<OrderStageRefund>("stage_refund"),
     // 135.7 The total in the customer's currency at checkout, its rate and day, and whether the card was charged in it (JSON).
     customerCurrency: jsonText<OrderCustomerCurrency>("customer_currency"),
+    // 289 Each boutique's part of it: subtotal, the owner's commission, status (JSON); null: no boutique lines.
+    vendorParts: jsonDatedList<CatalogVendorPart[]>("vendor_parts", ["updatedAt"]),
   },
   (t) => [
     uniqueIndex("catalog_orders_token_unique").on(t.tokenHash),

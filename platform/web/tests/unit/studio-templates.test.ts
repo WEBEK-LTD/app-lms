@@ -25,8 +25,8 @@ describe("103R.7 Studio's templates and sections for each project type", () => {
     // 208 Then Lujain's, the clothes shop's; then each shop type's two looks (209, 210, 211), in the types' order.
     expect(templatesFor(kindOf("store")).filter((t) => t.demo).map((t) => t.id)).toEqual(/* 223–225 every store look in Studio's order, C and D first where a type has them */ (["flowers", "clothes", "beauty", "kids", "toys", "decor", "crochet", "furniture", "electronics", "mobiles", "computers"] as const).flatMap((demo) => signatureLooksOf(demo).map((look) => `${demo}_signature_${look}`)));
     expect(templatesFor(kindOf("restaurant")).some((t) => t.demo)).toBe(false);
-    // 112.4 A store's three.
-    expect(ownTemplates(kindOf("store")).map((t) => t.id)).toEqual(["shop", "shop_deals", "shop_looks", "brand", "contact", "blank"]);
+    // 112.4 A store's three; 289 then Maarad, the clothes marketplace.
+    expect(ownTemplates(kindOf("store")).map((t) => t.id)).toEqual(["shop", "shop_deals", "shop_looks", "clothes_maarad", "brand", "contact", "blank"]);
     // A restaurant gets its menu, not the shop.
     expect(ownTemplates(kindOf("restaurant")).map((t) => t.id)).toEqual(["menu", "brand", "contact", "blank"]);
     // 123 The premium academy first, then the courses.

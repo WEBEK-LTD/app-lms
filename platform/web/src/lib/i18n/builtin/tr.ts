@@ -863,6 +863,9 @@ export const SERVER_MESSAGES_TR: Record<string, string> = {
   "This form can't be sent this way.": "Bu form bu şekilde gönderilemez.",
   "This form isn't available anymore.": "Bu form artık kullanılamıyor.",
   "Product not found.": "Ürün bulunamadı.",
+  // 289 A store's boutiques.
+  "Boutique not found.": "Butik bulunamadı.",
+  "Unknown boutique.": "Bilinmeyen butik.",
   "Reviews aren't available in this shop.": "Bu mağazada değerlendirmeler kullanılamıyor.",
   "Service not found.": "Hizmet bulunamadı.",
   "Something in your cart changed. Please check it and try again.": "Sepetinizde bir şey değişti. Lütfen kontrol edip tekrar deneyin.",

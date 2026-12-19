@@ -19,6 +19,7 @@ import * as requests from "./requests";
 import * as team from "./team";
 import * as engines from "./engines";
 import * as market from "./market";
+import * as boutiques from "./boutiques";
 import * as prime from "./prime";
 import * as primePlus from "./prime-plus";
 import * as school from "./school";
@@ -185,6 +186,11 @@ export const ROUTES: Route[] = [
   route("POST", "apps/:app_id/market/complaints/:complaint_id/reply", market.replyComplaint),
   route("POST", "apps/:app_id/market/complaints/:complaint_id/decide", market.decideOneComplaint),
   route("GET", "apps/:app_id/market/vendors", market.listVendors),
+  // 289 A store's boutiques and each one's monthly statement.
+  route("GET", "apps/:app_id/boutiques", boutiques.listOwnerBoutiques),
+  route("POST", "apps/:app_id/boutiques", boutiques.createOwnerBoutique),
+  route("PATCH", "apps/:app_id/boutiques/:vendor_id", boutiques.updateOwnerBoutique),
+  route("GET", "apps/:app_id/boutiques/:vendor_id/statement", boutiques.ownerBoutiqueStatement),
   // 210 The shop's custom-order requests.
   route("GET", "apps/:app_id/requests", requests.listRequests),
   route("GET", "apps/:app_id/requests/:request_id", requests.getRequest),

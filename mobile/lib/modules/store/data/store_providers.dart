@@ -18,6 +18,24 @@ final productProvider = FutureProvider.autoDispose.family<ProductDetail, int>(
   (ref, id) => ref.contentApi.getProduct(id),
 );
 
+/// 289 The store's boutiques, in the owner's order: none when the app has
+/// none.
+final storeVendorsProvider = FutureProvider.autoDispose<List<StoreVendor>>(
+  (ref) => ref.contentApi.listStoreVendors(),
+);
+
+/// 289 Whether the store has boutiques to show: false while they load, on
+/// an older server (it has no such list) and without any, so what shows
+/// them (the Studio element, the list's link) stays out of the way.
+final hasStoreVendorsProvider = Provider.autoDispose<bool>(
+  (ref) => ref.watch(storeVendorsProvider).value?.isNotEmpty ?? false,
+);
+
+/// 289 One boutique, for its screen.
+final storeVendorProvider = FutureProvider.autoDispose.family<StoreVendor, int>(
+  (ref, id) => ref.contentApi.getStoreVendor(id),
+);
+
 /// The catalog for one search, category, filter and order.
 class ProductsController extends PagedController<ProductSummary> {
   ProductsController(this.query);

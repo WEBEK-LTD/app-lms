@@ -48,6 +48,8 @@ import { GiftCheckout } from "./gift-checkout";
 import { quickAddLabel } from "./quick-add";
 // 208 The category menu and the size chart.
 import { CategoryMenuCanvas, DeliverySlotsCanvas, ListingFiltersCanvas, SizeChartCanvas } from "./category-menu";
+// 289 A store's boutiques.
+import { BoutiquesCanvas } from "./boutiques";
 import { QuizCanvas, SizeFinderCanvas, SwatchesCanvas } from "./shop-helpers";
 // 211 The electronics shops' elements.
 import { CompareCanvas, PcBuilderCanvas, SpecFilterCanvas, SpecTableCanvas, TradeInCanvas } from "./tech";
@@ -935,6 +937,9 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
       case "listing_filters":
         // 212 The shop's listing filters: its sizes (or colours) as chips, and Filters.
         return <ListingFiltersCanvas pickable={p.pickable} dark={dark} lang={lang} title={text || null} color={color} />;
+      case "boutiques":
+        // 289 The store's boutiques: cards in a row or a grid, or their logos.
+        return <BoutiquesCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} title={text || null} color={color} />;
       case "flash_sale":
         // 131 The flash sale: its products at their sale price, the live countdown and the stock bar.
         return <FlashSaleCanvas node={n} title={text} pickable={p.pickable} dark={dark} brand={look.brand} words={p.commerceWords ?? COMMERCE_WORDS_EN} />;

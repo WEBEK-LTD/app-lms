@@ -173,6 +173,10 @@ import {
   STUDIO_SALE_BADGES,
   type StudioCoupon,
   type StudioFlashSale,
+  // 289 A store's boutiques.
+  STUDIO_BOUTIQUE_COUNT,
+  STUDIO_BOUTIQUE_STYLES,
+  type StudioBoutiques,
   type StudioSaleBadge,
   STUDIO_CTA_STYLES,
   STUDIO_ENTRY_SIZES,
@@ -2108,6 +2112,29 @@ function parseNode(ctx: Context, where: string, value: unknown, state: { count: 
       // 228 The product page's elements, a shop's only: their look and options, and their words.
       if (!ctx.sources.includes("products")) bad("only a shop has products to show this way.");
       Object.assign(node, parseProductPart(ctx, where, v, node.type as (typeof STUDIO_PRODUCT_TYPES)[number], bad));
+      break;
+    }
+    case "boutiques": {
+      // 289 The store's boutiques: a store's only; its style, how many (1 to 20) and its own title, and the element's title.
+      if (!ctx.sources.includes("products")) bad("only a shop has boutiques to show.");
+      const o = v.boutiques !== undefined && v.boutiques !== null ? record(v.boutiques) : {};
+      if (!o) {
+        bad("the boutiques' options aren't valid.");
+        break;
+      }
+      const shown: StudioBoutiques = {};
+      if (o.style !== undefined && o.style !== null && !oneOf(STUDIO_BOUTIQUE_STYLES, o.style)) bad("choose how the boutiques show: a rail, a grid or their logos.");
+      else if (o.style) shown.style = o.style as StudioBoutiques["style"];
+      const count = studioNumber(o.count, STUDIO_BOUTIQUE_COUNT.min, STUDIO_BOUTIQUE_COUNT.max);
+      if (count !== undefined && (Number.isNaN(count) || !Number.isInteger(count))) bad(`it shows ${STUDIO_BOUTIQUE_COUNT.min} to ${STUDIO_BOUTIQUE_COUNT.max} boutiques.`);
+      else if (count !== undefined) shown.count = count;
+      const own = c.optionalText(where, o.title, L.titleChars, "The boutiques' title");
+      if (own) shown.title = own;
+      node.boutiques = shown;
+      const text = c.optionalText(where, v.text, L.titleChars, "The boutiques' title");
+      if (text) node.text = text;
+      const translations = parseTranslations(ctx, where, v.translations, TRANSLATABLE.studio, { text: L.titleChars, title: L.titleChars });
+      if (translations) node.translations = translations;
       break;
     }
     case "listing_filters":

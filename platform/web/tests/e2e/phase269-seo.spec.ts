@@ -95,8 +95,12 @@ test("Admin › SEO: settings, competitors, pause, a run, its changes and an und
 
   // The search palette finds the SEO pages.
   await page.goto("/admin/watching");
-  await page.keyboard.press("Control+k");
   const dialog = page.getByRole("dialog", { name: "Find a client" });
+  // Once the page is live.
+  await expect(async () => {
+    await page.keyboard.press("Control+k");
+    await expect(dialog).toBeVisible({ timeout: 1000 });
+  }).toPass();
   await dialog.getByRole("searchbox").fill("seo changes");
   await dialog.getByRole("navigation", { name: "Admin pages" }).getByRole("link", { name: "SEO › Changes" }).click();
   await expect(page).toHaveURL(/\/admin\/seo\/changes$/);

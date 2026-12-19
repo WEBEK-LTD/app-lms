@@ -4546,6 +4546,8 @@ export class MemoryStore implements DataStore {
     for (const order of this.foodOrders.values()) if (order.appId === appId && order.restaurantId === id) order.restaurantId = null;
     for (const order of this.marketOrders.values()) if (order.appId === appId && order.vendorId === id) order.vendorId = null;
     for (const complaint of this.marketComplaints.values()) if (complaint.appId === appId && complaint.vendorId === id) complaint.vendorId = null;
+    // 289 A boutique's products stay, as the store's own (the foreign key's ON DELETE SET NULL).
+    for (const product of this.catalogProducts.values()) if (product.appId === appId && product.vendorId === id) product.vendorId = null;
   }
 
   async addRestaurantRating(appId: string, id: number, stars: number): Promise<void> {

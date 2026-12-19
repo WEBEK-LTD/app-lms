@@ -1,0 +1,3 @@
+# Maarad's marks
+
+289 Drawn for Yallapp in Alexandria (SIL Open Font License 1.1, the platform's Google Fonts library): **mark-maarad.png**, an ink M on paper with a red square at its foot, is the Maarad template's launch screen mark until the owner sets the app's own icon; **boutique-nawar.png**, **boutique-lina.png**, **boutique-ward.png**, **boutique-rimal.png**, **boutique-sada.png**, **boutique-kohl.png** and **boutique-lulu.png** are the sample boutiques' wordmarks (lib/samples/maarad.ts), their names in Latin and Arabic letters. The covers and the pieces' photos are the platform's clothes photos (public/clothes-photos, CC0 1.0, credited there).

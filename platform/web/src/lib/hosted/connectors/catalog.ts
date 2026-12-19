@@ -45,6 +45,9 @@ import { appStageJson } from "../../catalog/stage-json";
 import { productDescriptionIn, productNameIn, translatedAttributes, translatedInfo, translatedOptionGroups, translatedSpec, wordIn } from "../../catalog/product-langs";
 import { facetsJson, matchesFilters, readListingFilters } from "../../selling/filters";
 import { appPause, pauseJson, pauseMessage } from "../../shop/pause";
+// 289 Boutiques selling in the store.
+import { boutiqueMap, boutiqueOpen, productOnSale, productVendorJson, vendorJson, vendorPartsOf } from "../../catalog/boutiques";
+import type { Restaurant } from "../../data/types";
 
 /**
  * The shop of an app without a website: products, categories and orders the
@@ -74,6 +77,8 @@ export interface CatalogDeps {
    * no order, saying how to start selling. Never for a customer.
    */
   preview?: boolean;
+  /** 289 Boutiques are in the app's plan (lib/market/plan.ts `boutiquesOn`; default true). Without them their products aren't sold. */
+  boutiques?: boolean;
 }
 
 /** 228.7 What the owner's preview says at checkout while the shop has no payment method, in the app's language. */
@@ -202,6 +207,8 @@ export class CatalogConnector implements Connector {
   private lang: string | null = null;
   /** 211 A list asked `with_specs` (Build your PC's parts): each product's specs too. */
   private withSpecs = false;
+  /** 289 The app's boutiques by ID (loaded once a store request; empty without them). */
+  private vendors = new Map<number, Restaurant>();
 
   async config() {
     return {
@@ -243,6 +250,8 @@ export class CatalogConnector implements Connector {
     const display = request.display && customerCurrencyAllowed(customerCurrencyRule(this.settings), request.display.currency) ? request.display : null;
     this.shown = Shown.for(this.settings.currency, display);
     if (request.path[0] === "store") this.flash = await this.deps.store.listFlashSales(this.deps.app.id);
+    // 289 The boutiques, for their products, their names on them and the cart's groups.
+    if (request.path[0] === "store") this.vendors = await boutiqueMap(this.deps.store, this.deps.app, this.deps.boutiques !== false);
     const extra = await handleStoreExtras(
       {
         store: this.deps.store,
@@ -293,6 +302,12 @@ export class CatalogConnector implements Connector {
         return this.addons(request.query);
       case "GET /store/spec-values":
         return this.specValues(request.query);
+      case "GET /store/vendors":
+        return this.vendorList();
+    }
+    // 289 One boutique.
+    if (request.method === "GET" && request.path.length === 3 && request.path[0] === "store" && request.path[1] === "vendors") {
+      return this.vendor(Number(request.path[2]));
     }
     if (request.method === "GET" && request.path.length === 3 && request.path[0] === "me" && request.path[1] === "orders") {
       return this.order(request, Number(request.path[2]));
@@ -391,6 +406,8 @@ export class CatalogConnector implements Connector {
       // 211 Its main specs on one line ("256 GB · 6.7″ OLED · 5G"); null: none.
       spec_line: specLine(p.specs ?? null),
       ...(this.withSpecs ? { specs: (p.specs ?? []).map((x) => translatedSpec(p, this.lang, specJson(x, this.lang))) } : {}),
+      // 289 The boutique that sells it (null: the store's own), in an app with boutiques.
+      ...(this.vendors.size > 0 ? { vendor: productVendorJson(p, this.vendors, this.deps.assetUrl) } : {}),
     };
   }
 
@@ -410,7 +427,31 @@ export class CatalogConnector implements Connector {
   // Catalog
 
   private async active(): Promise<CatalogProduct[]> {
-    return (await this.deps.store.listCatalogProducts(this.deps.app.id)).filter((p) => p.active);
+    // 289 A boutique's products only while it is open (and the plan has boutiques).
+    return (await this.deps.store.listCatalogProducts(this.deps.app.id)).filter((p) => p.active && productOnSale(p, this.vendors, this.deps.boutiques !== false));
+  }
+
+  /** 289 `GET /store/vendors`: the boutiques open now, in the owner's order, each with its products' count. */
+  private async vendorList(): Promise<ConnectorResult> {
+    const products = await this.listed();
+    const open = [...this.vendors.values()].filter(boutiqueOpen);
+    return { status: 200, body: { vendors: open.map((v) => vendorJson(v, products.filter((p) => p.vendorId === v.id).length, this.deps.assetUrl)) } };
+  }
+
+  /** 289 `GET /store/vendors/{id}`: one boutique open now. */
+  private async vendor(id: number): Promise<ConnectorResult> {
+    const v = Number.isSafeInteger(id) && id > 0 ? this.vendors.get(id) : undefined;
+    if (!v || !boutiqueOpen(v)) return error(404, "not_found", "Boutique not found.");
+    const count = (await this.listed()).filter((p) => p.vendorId === v.id).length;
+    return { status: 200, body: { vendor: vendorJson(v, count, this.deps.assetUrl) } };
+  }
+
+  /** 289 `?vendor=`: a boutique's ID (null: any product); undefined when it isn't one. */
+  private vendorParam(query: URLSearchParams): number | null | undefined {
+    const raw = query.get("vendor");
+    if (raw === null || raw === "") return null;
+    const id = Number(raw);
+    return Number.isSafeInteger(id) && id > 0 ? id : undefined;
   }
 
   /** 131 What the app lists: the active products but the gift add-ons. */
@@ -480,6 +521,9 @@ export class CatalogConnector implements Connector {
     }
     const category = query.get("category") ? Number(query.get("category")) : null;
     if (category !== null && (!Number.isSafeInteger(category) || category < 1)) return error(400, "invalid_request", "Unknown category.");
+    // 289 One boutique's products.
+    const vendor = this.vendorParam(query);
+    if (vendor === undefined) return error(400, "invalid_request", "Unknown boutique.");
     // 208 A main category lists its sub-categories' products too.
     const inCategory = category === null ? null : inside(await this.deps.store.listCatalogCategories(this.deps.app.id), category);
     const search = (query.get("search") ?? "").trim().toLocaleLowerCase("tr").slice(0, 100);
@@ -495,6 +539,7 @@ export class CatalogConnector implements Connector {
       all.filter(
         (p) =>
           (inCategory === null || p.categoryIds.some((id) => inCategory.has(id))) &&
+          (vendor === null || p.vendorId === vendor) &&
           (specKey === null || (isSpecKey(specKey) && sameSpecValue(specValue(p.specs, specKey) ?? "", specWanted))) &&
           (!flag("featured") || p.featured) &&
           // 131 With the products of a flash sale on now.
@@ -531,7 +576,10 @@ export class CatalogConnector implements Connector {
     if (category !== null && (!Number.isSafeInteger(category) || category < 1)) return error(400, "invalid_request", "Unknown category.");
     const inCategory = category === null ? null : inside(await this.deps.store.listCatalogCategories(this.deps.app.id), category);
     const search = (query.get("search") ?? "").trim().toLocaleLowerCase("tr").slice(0, 100);
-    const products = all.filter((p) => (inCategory === null || p.categoryIds.some((id) => inCategory.has(id))) && (search === "" || this.searchText(p).includes(search)));
+    // 289 And of one boutique.
+    const vendor = this.vendorParam(query);
+    if (vendor === undefined) return error(400, "invalid_request", "Unknown boutique.");
+    const products = all.filter((p) => (inCategory === null || p.categoryIds.some((id) => inCategory.has(id))) && (vendor === null || p.vendorId === vendor) && (search === "" || this.searchText(p).includes(search)));
     return { status: 200, body: facetsJson(products, this.settings.currency, this.lang) };
   }
 
@@ -551,7 +599,8 @@ export class CatalogConnector implements Connector {
   private async product(id: number, now: Date = this.now): Promise<ConnectorResult> {
     const { store, app } = this.deps;
     const product = await store.getCatalogProduct(app.id, id);
-    if (!product || !product.active) return error(404, "not_found", "Product not found.");
+    // 289 A boutique's product while the boutique is open.
+    if (!product || !product.active || !productOnSale(product, this.vendors, this.deps.boutiques !== false)) return error(404, "not_found", "Product not found.");
     const [categories, all] = await Promise.all([store.listCatalogCategories(app.id), this.active()]);
     const related = all
       .filter((p) => !p.addon && p.id !== id && p.categoryIds.some((c) => product.categoryIds.includes(c)))
@@ -715,6 +764,8 @@ export class CatalogConnector implements Connector {
           ...(product.addon ? { addon: true, addon_of: line.addon_of ?? null } : {}),
           // 162 The bouquet it is part of, as sent.
           ...(line.bouquet ? { bouquet: bouquetPartJson(line.bouquet) } : {}),
+          // 289 The boutique that sells it (null: the store's own), in an app with boutiques.
+          ...(this.vendors.size > 0 ? { vendorId: product.vendorId ?? null } : {}),
         },
         product,
         variant,
@@ -750,8 +801,20 @@ export class CatalogConnector implements Connector {
       subtotal += o.unit * o.line.quantity;
       count += o.line.quantity;
     }
+    // 289 The cart's lines by boutique, in the order each first comes (the store's own lines in none).
+    const groups = new Map<number, number>();
+    for (const o of out) {
+      const vendorId = o.product?.vendorId;
+      if (!o.line.available || vendorId == null || !this.vendors.has(vendorId)) continue;
+      groups.set(vendorId, (groups.get(vendorId) ?? 0) + o.unit * o.line.quantity);
+    }
+    const vendors = [...groups].map(([id, cents]) => {
+      const v = this.vendors.get(id)!;
+      return { id, name: v.name, logo: v.logoAssetId ? this.deps.assetUrl(v.logoAssetId) : null, subtotal: this.money(cents), subtotal_amount: centsToDecimal(cents, this.settings.currency), currency: this.settings.currency };
+    });
     return {
       out,
+      vendors,
       needsItem: addons.needsItem,
       // 131 The order's weight, for shipping by weight.
       weightGrams: out.reduce((sum, o) => sum + (o.line.available ? o.weightGrams * o.line.quantity : 0), 0),
@@ -867,6 +930,8 @@ export class CatalogConnector implements Connector {
         ...quoteDeliveryJson(placed?.delivery ?? null, this.settings.currency, request.lang),
         // 168 In the customer's language, as an error's message is (lib/i18n/builtin localizedError).
         delivery_problem: delivery && !delivery.ok ? { code: delivery.code, message: (request.lang ? serverMessage(delivery.message, request.lang) : null) ?? delivery.message } : null,
+        // 289 The lines by boutique, when some are a boutique's.
+        ...(priced.vendors.length > 0 ? { vendors: priced.vendors } : {}),
       },
     };
   }
@@ -940,6 +1005,8 @@ export class CatalogConnector implements Connector {
       ...(product!.addon && "addon_of" in line && line.addon_of ? { addonOf: line.addon_of } : {}),
       // 162 Part of a bouquet the customer built.
       ...("bouquet" in line && line.bouquet ? { bouquet: line.bouquet } : {}),
+      // 289 The boutique that sells it.
+      ...(product!.vendorId != null && this.vendors.has(product!.vendorId) ? { vendorId: product!.vendorId } : {}),
     }));
     // 26 A restaurant's order: pickup or delivery at a time its kitchen takes it; the delivery fee is its shipping.
     let fulfilment: CatalogOrder["fulfilment"] = null;
@@ -1005,6 +1072,11 @@ export class CatalogConnector implements Connector {
       fulfilmentStatus: fulfilment ? "received" : null,
       delivery,
       deliveryDate: delivery?.date ?? null,
+      // 289 Each boutique's part: its lines' subtotal and the owner's commission on it.
+      ...(() => {
+        const vendorParts = vendorPartsOf(orderLines, this.vendors, request.now);
+        return vendorParts ? { vendorParts } : {};
+      })(),
     });
     return {
       status: 200,

@@ -22,6 +22,8 @@ import { FURNITURE_WORDS } from "./words/furniture";
 import { SHOWROOM_WORDS } from "./words/showroom";
 // 266 Its two premium templates (Majd, Raya).
 import { SHOWROOM_PREMIUM_WORDS } from "./words/showroom-premium";
+// 289 Maarad, the clothes marketplace.
+import { MAARAD_WORDS } from "./words/maarad";
 // 225 Furniture's and home decor's looks C and D, each type's in a file of its own.
 import { FURNITURE_CD_WORDS } from "./words/furniture-cd";
 import { DECOR_CD_WORDS } from "./words/decor-cd";
@@ -1686,6 +1688,8 @@ export const en = {
   ...FURNITURE_WORDS.en,
   ...SHOWROOM_WORDS.en,
   ...SHOWROOM_PREMIUM_WORDS.en,
+  // 289 Maarad, the clothes marketplace.
+  ...MAARAD_WORDS.en,
   ...FURNITURE_CD_WORDS.en,
   ...DECOR_CD_WORDS.en,
   ...BEAUTY_CD_WORDS.en,
@@ -3576,6 +3580,8 @@ export const ar: Record<AppWord, string> = {
   ...FURNITURE_WORDS.ar,
   ...SHOWROOM_WORDS.ar,
   ...SHOWROOM_PREMIUM_WORDS.ar,
+  // 289 Maarad, the clothes marketplace.
+  ...MAARAD_WORDS.ar,
   ...FURNITURE_CD_WORDS.ar,
   ...DECOR_CD_WORDS.ar,
   ...BEAUTY_CD_WORDS.ar,
@@ -5461,6 +5467,8 @@ export const tr: Record<AppWord, string> = {
   ...FURNITURE_WORDS.tr,
   ...SHOWROOM_WORDS.tr,
   ...SHOWROOM_PREMIUM_WORDS.tr,
+  // 289 Maarad, the clothes marketplace.
+  ...MAARAD_WORDS.tr,
   ...FURNITURE_CD_WORDS.tr,
   ...DECOR_CD_WORDS.tr,
   ...BEAUTY_CD_WORDS.tr,

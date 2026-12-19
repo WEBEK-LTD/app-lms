@@ -74,6 +74,7 @@ import 'studio_delivery_slots.dart';
 // 211 The electronics shops' elements.
 import 'studio_tech.dart';
 import 'studio_listing_filters.dart';
+import 'studio_boutiques.dart';
 
 /// 103R A page designed in Yallapp Studio, drawn from its tree of elements:
 /// rows, columns, layers, grids and sliders sized to fill, hug or a fixed
@@ -1355,6 +1356,8 @@ class StudioNodeView extends ConsumerWidget {
       StudioNodeType.pcBuilder => studioTechShows(node, ref),
       // 212 A store's listing filters.
       StudioNodeType.listingFilters => StudioListingFilters.shows(ref),
+      // 289 A store's boutiques, once it has some.
+      StudioNodeType.boutiques => StudioBoutiquesView.shows(ref),
       StudioNodeType.form =>
         node.form != null && PageBlockView.shows(node.form!, ref),
       StudioNodeType.search => PageBlockView.shows(_searchBlock(node, ''), ref),
@@ -1373,6 +1376,8 @@ class StudioNodeView extends ConsumerWidget {
     StudioNodeType.items,
     StudioNodeType.categories,
     StudioNodeType.coupon,
+    // 289
+    StudioNodeType.boutiques,
   };
 
   /// 178 A row or column whose every child is live ([_live], or a row or
@@ -2087,6 +2092,13 @@ class StudioNodeView extends ConsumerWidget {
       case StudioNodeType.listingFilters:
         // 212 The shop's listing filters.
         return StudioListingFilters(title: _text(context), color: color);
+      case StudioNodeType.boutiques:
+        // 289 The store's boutiques.
+        return StudioBoutiquesView(
+          options: node.boutiques ?? const StudioBoutiques(),
+          title: _text(context),
+          color: color,
+        );
       case StudioNodeType.productGallery ||
           StudioNodeType.productTitle ||
           StudioNodeType.productPrice ||

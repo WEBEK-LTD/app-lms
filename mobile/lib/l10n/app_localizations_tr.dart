@@ -13967,4 +13967,50 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get showroomNotFound => 'Bunu bulamadık. Kaldırılmış olabilir.';
+
+  @override
+  String get boutiquesTitle => 'Butikler';
+
+  @override
+  String get boutiquesLoading => 'Butikler yükleniyor';
+
+  @override
+  String get boutiquesEmptyTitle => 'Henüz butik yok';
+
+  @override
+  String get boutiquesEmptyMessage => 'Mağazanın butikleri burada görünecek.';
+
+  @override
+  String boutiqueProductCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ürün',
+      one: '1 ürün',
+      zero: 'Ürün yok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boutiqueFrom(String name) {
+    return 'Satıcı: $name';
+  }
+
+  @override
+  String boutiqueOpen(String name) {
+    return '$name butiğini aç';
+  }
+
+  @override
+  String get boutiqueNoProductsTitle => 'Burada henüz ürün yok';
+
+  @override
+  String get boutiqueNoProductsMessage =>
+      'Bu butik henüz ürün eklemedi. Yakında tekrar bakın.';
+
+  @override
+  String boutiqueSubtotal(String name, String amount) {
+    return '$name: $amount';
+  }
 }

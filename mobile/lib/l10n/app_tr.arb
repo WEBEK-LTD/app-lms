@@ -3757,5 +3757,15 @@
   "showroomNoSavedMessage": "Burada tutmak için bir arabadaki kalbe dokunun.",
   "showroomBrowseCars": "Arabalara göz at",
   "noNotificationsMessageShowroom": "Kiralamalarınız, test sürüşleriniz ve teklifleriniz hakkındaki haberler burada görünür.",
-  "showroomNotFound": "Bunu bulamadık. Kaldırılmış olabilir."
+  "showroomNotFound": "Bunu bulamadık. Kaldırılmış olabilir.",
+  "boutiquesTitle": "Butikler",
+  "boutiquesLoading": "Butikler yükleniyor",
+  "boutiquesEmptyTitle": "Henüz butik yok",
+  "boutiquesEmptyMessage": "Mağazanın butikleri burada görünecek.",
+  "boutiqueProductCount": "{count, plural, =0{Ürün yok} =1{1 ürün} other{{count} ürün}}",
+  "boutiqueFrom": "Satıcı: {name}",
+  "boutiqueOpen": "{name} butiğini aç",
+  "boutiqueNoProductsTitle": "Burada henüz ürün yok",
+  "boutiqueNoProductsMessage": "Bu butik henüz ürün eklemedi. Yakında tekrar bakın.",
+  "boutiqueSubtotal": "{name}: {amount}"
 }

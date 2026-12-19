@@ -1033,6 +1033,22 @@
           "access": "signed-in"
         },
         {
+          "id": "listStoreVendors",
+          "method": "GET",
+          "path": "/store/vendors",
+          "summary": "The store's boutiques",
+          "description": "Roadmap 289. The boutiques selling in a store whose products are kept in Yallapp (a multi-vendor clothes shop): those shown and not paused, in the owner's order, each with its products' count. Empty when the store has none (or its plan has no multi-vendor stores). A boutique's products come with `GET /store/products?vendor={id}`.",
+          "access": "optional"
+        },
+        {
+          "id": "getStoreVendor",
+          "method": "GET",
+          "path": "/store/vendors/{vendor_id}",
+          "summary": "One boutique",
+          "description": "Roadmap 289. Not found (404) when it isn't one of the store's boutiques, or is hidden or paused.",
+          "access": "optional"
+        },
+        {
           "id": "quoteCart",
           "method": "POST",
           "path": "/store/cart",
