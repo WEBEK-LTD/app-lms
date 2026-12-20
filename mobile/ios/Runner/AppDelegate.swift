@@ -158,43 +158,107 @@ final class ScreenSecurity: NSObject, FlutterStreamHandler {
       attachSecureLayer(to: window)
     }
     secureField?.isSecureTextEntry = enabled
+    // Toggling the field can rebuild its layers; the app must never be left
+    // outside the window (a black screen).
+    if let window = window { verifySecureLayer(in: window) }
     if !enabled {
       uncover()
     }
   }
 
+  /// The window layer's place before it moved, to put it back.
+  private var homeLayer: CALayer?
+  private var canvasLayer: CALayer?
+  private var homeOrigin: CGPoint = .zero
+  /// The trick didn't hold on this iOS: no more tries this run (the capture
+  /// cover, the screenshot notice and the switcher blur still work).
+  private var unsupported = false
+
   /// Moves the window's layer into a secure text field's drawing layer, once.
+  /// 263 The field covers the whole window (the drawing layer sits where the
+  /// field is: a field of no size in the middle drew the app off its place
+  /// or not at all, a black screen when a lesson opened), the drawing layer
+  /// is found by its kind rather than its position (UIKit reorders them
+  /// between versions), and when anything doesn't fit, the window stays as
+  /// it is.
   private func attachSecureLayer(to window: UIWindow) {
-    if secureField != nil {
+    if secureField != nil || unsupported {
+      return
+    }
+    guard let superlayer = window.layer.superlayer else {
+      unsupported = true
       return
     }
     let field = UITextField()
     field.isSecureTextEntry = true
     field.isUserInteractionEnabled = false
-    field.translatesAutoresizingMaskIntoConstraints = false
+    field.backgroundColor = .clear
+    field.frame = window.bounds
+    field.autoresizingMask = [.flexibleWidth, .flexibleHeight]
     window.addSubview(field)
-    NSLayoutConstraint.activate([
-      field.centerXAnchor.constraint(equalTo: window.centerXAnchor),
-      field.centerYAnchor.constraint(equalTo: window.centerYAnchor),
-    ])
-    guard let superlayer = window.layer.superlayer else {
+    field.layoutIfNeeded()
+    guard let canvas = Self.drawingLayer(of: field) else {
       field.removeFromSuperview()
+      unsupported = true
       return
     }
+    homeOrigin = window.layer.frame.origin
     superlayer.addSublayer(field.layer)
-    let canvas: CALayer?
-    if #available(iOS 17.0, *) {
-      canvas = field.layer.sublayers?.last
-    } else {
-      canvas = field.layer.sublayers?.first
+    canvas.addSublayer(window.layer)
+    homeLayer = superlayer
+    canvasLayer = canvas
+    secureField = field
+    // Checked again once UIKit has laid it out and drawn it.
+    DispatchQueue.main.async { [weak self, weak window] in
+      guard let self = self, let window = window else { return }
+      self.verifySecureLayer(in: window)
     }
-    guard let canvas = canvas else {
-      window.layer.addSublayer(field.layer)
-      field.removeFromSuperview()
+  }
+
+  /// The secure field's drawing layer: the one a canvas view draws (its
+  /// class name has "Canvas"); else, as before, the last (iOS 17 and later)
+  /// or the first.
+  private static func drawingLayer(of field: UITextField) -> CALayer? {
+    let layers = field.layer.sublayers ?? []
+    if let canvas = layers.first(where: { layer in
+      guard let delegate = layer.delegate else { return false }
+      return String(describing: type(of: delegate)).contains("Canvas")
+    }) {
+      return canvas
+    }
+    if #available(iOS 17.0, *) {
+      return layers.last
+    }
+    return layers.first
+  }
+
+  /// Puts the window back where it was when the trick no longer holds: the
+  /// window's layer outside the field's drawing layer, drawn somewhere else
+  /// than before, cut to a smaller layer, or under a hidden one.
+  private func verifySecureLayer(in window: UIWindow) {
+    guard let field = secureField, let canvas = canvasLayer, let home = homeLayer else { return }
+    let drawnAt: CGPoint = canvas.convert(window.layer.frame.origin, to: home)
+    let size: CGSize = window.layer.bounds.size
+    let inPlace: Bool = window.layer.superlayer === canvas && canvas.superlayer === field.layer && field.layer.superlayer === home
+    let dx: CGFloat = abs(drawnAt.x - homeOrigin.x)
+    let dy: CGFloat = abs(drawnAt.y - homeOrigin.y)
+    let samePlace: Bool = dx < 1 && dy < 1
+    let canvasFits: Bool = !canvas.masksToBounds || (canvas.bounds.width >= size.width && canvas.bounds.height >= size.height)
+    let fieldFits: Bool = !field.layer.masksToBounds || (field.layer.bounds.width >= size.width && field.layer.bounds.height >= size.height)
+    let canvasShown: Bool = !canvas.isHidden && canvas.opacity > 0.01
+    let fieldShown: Bool = !field.layer.isHidden && field.layer.opacity > 0.01
+    let holds: Bool = inPlace && samePlace && canvasFits && fieldFits && canvasShown && fieldShown
+    if holds {
       return
     }
-    canvas.addSublayer(window.layer)
-    secureField = field
+    home.addSublayer(window.layer)
+    window.layer.frame.origin = homeOrigin
+    field.layer.removeFromSuperlayer()
+    field.removeFromSuperview()
+    secureField = nil
+    canvasLayer = nil
+    homeLayer = nil
+    unsupported = true
   }
 
   private func coverForSwitcher() {
