@@ -75,6 +75,10 @@ import 'studio_delivery_slots.dart';
 import 'studio_tech.dart';
 import 'studio_listing_filters.dart';
 import 'studio_boutiques.dart';
+// 289.15
+import '../../store/widgets/wheel_widgets.dart';
+// 289.17
+import '../../store/widgets/live_widgets.dart';
 
 /// 103R A page designed in Yallapp Studio, drawn from its tree of elements:
 /// rows, columns, layers, grids and sliders sized to fill, hug or a fixed
@@ -1358,6 +1362,10 @@ class StudioNodeView extends ConsumerWidget {
       StudioNodeType.listingFilters => StudioListingFilters.shows(ref),
       // 289 A store's boutiques, once it has some.
       StudioNodeType.boutiques => StudioBoutiquesView.shows(ref),
+      // 289.15 The shop's spin wheel, while it's open.
+      StudioNodeType.spinWheel => StudioWheelBanner.shows(ref),
+      // 289.17 The shop's live shopping, while a live is on or planned.
+      StudioNodeType.liveShopping => StudioLiveBanner.shows(ref),
       StudioNodeType.form =>
         node.form != null && PageBlockView.shows(node.form!, ref),
       StudioNodeType.search => PageBlockView.shows(_searchBlock(node, ''), ref),
@@ -1378,6 +1386,10 @@ class StudioNodeView extends ConsumerWidget {
     StudioNodeType.coupon,
     // 289
     StudioNodeType.boutiques,
+    // 289.15
+    StudioNodeType.spinWheel,
+    // 289.17
+    StudioNodeType.liveShopping,
   };
 
   /// 178 A row or column whose every child is live ([_live], or a row or
@@ -2099,6 +2111,12 @@ class StudioNodeView extends ConsumerWidget {
           title: _text(context),
           color: color,
         );
+      case StudioNodeType.spinWheel:
+        // 289.15 The shop's spin wheel's banner.
+        return StudioWheelBanner(title: _text(context), color: color);
+      case StudioNodeType.liveShopping:
+        // 289.17 The shop's live shopping's banner.
+        return StudioLiveBanner(title: _text(context), color: color);
       case StudioNodeType.productGallery ||
           StudioNodeType.productTitle ||
           StudioNodeType.productPrice ||
@@ -2611,6 +2629,25 @@ String? studioOwnText(StudioNode node, StudioScope scope) {
       StudioBind.tag => entry.tag ?? '',
       StudioBind.enrolled => entry.enrolled ? currentL10n.enrolled : '',
       StudioBind.line => entry.line ?? '',
+      // 289.14 Its offer in the app's language; nothing without one.
+      StudioBind.offer => switch (entry.offer) {
+        final offer? =>
+          offer.free
+              ? currentL10n.offerBuyGetFree(offer.buy, offer.getCount)
+              : percentText(
+                  currentL10n.offerBuyGetPercent(
+                    offer.buy,
+                    offer.getCount,
+                    offer.percent,
+                  ),
+                ),
+        null => '',
+      },
+      // 289.16 Its group price ("Group price ₺350"); nothing without one.
+      StudioBind.groupPrice => switch (entry.groupDeal) {
+        final deal? => currentL10n.groupPricePill(deal.price),
+        null => '',
+      },
     };
   }
   return node.text;

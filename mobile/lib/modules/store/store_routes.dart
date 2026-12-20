@@ -19,11 +19,17 @@ import 'screens/compare_screen.dart';
 import 'screens/pc_builder_screen.dart';
 import 'widgets/trade_in.dart';
 import 'screens/menu_screen.dart';
+// 289.16
+import 'screens/my_groups_screen.dart';
 import 'screens/points_screen.dart';
 import 'screens/product_reviews_screen.dart';
 import 'screens/product_screen.dart';
 import 'screens/shop_screen.dart';
 import 'screens/store_home_screen.dart';
+// 289.15
+import 'screens/wheel_screen.dart';
+// 289.17
+import 'screens/live_screen.dart';
 import 'screens/wishlist_screen.dart';
 import '../news/news_routes.dart' show articlesTabScreen;
 
@@ -156,6 +162,17 @@ List<TabScreen> _screens() => [
           parentNavigatorKey: rootNavigatorKey,
           pageBuilder: (context, state) => appPage(state, const PointsScreen()),
         ),
+        // 289.16 The customer's groups; `pay` opens a group's order payment.
+        GoRoute(
+          path: 'groups',
+          parentNavigatorKey: rootNavigatorKey,
+          pageBuilder: (context, state) => appPage(
+            state,
+            MyGroupsScreen(
+              payGroupId: int.tryParse(state.uri.queryParameters['pay'] ?? ''),
+            ),
+          ),
+        ),
       ],
     ),
   ),
@@ -194,6 +211,22 @@ List<RouteBase> _pushedRoutes() => [
         },
       ),
     ],
+  ),
+  // 289.15 The shop's spin wheel.
+  GoRoute(
+    path: Paths.wheel,
+    pageBuilder: (context, state) => appPage(state, const WheelScreen()),
+  ),
+  // 289.17 A shop's live, its video on YouTube or Facebook.
+  GoRoute(
+    path: '/shop-live/:id',
+    pageBuilder: (context, state) {
+      final id = intParam(state, 'id');
+      return appPage(
+        state,
+        id == null ? const NotFoundScreen() : LiveScreen(id: id),
+      );
+    },
   ),
   // 162 Build your bouquet.
   GoRoute(

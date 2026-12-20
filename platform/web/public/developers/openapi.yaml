@@ -2468,6 +2468,208 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
 
+  /me/wheel/spin:
+    post:
+      tags: [Store]
+      operationId: spinStoreWheel
+      summary: Spin the shop's wheel
+      description: |
+        Roadmap 289.15. The server picks the slice, by the owner's chances,
+        and records the spin. A prize is a coupon made for the customer: a
+        code of its own, one use, valid for the wheel's days (`expires_at`);
+        it applies in the cart as any coupon (`CartInput.coupon`). No prize:
+        `won` false and no code. The app turns the wheel to `slice_index`.
+        `already_spun` (409, `details.next_spin_at`: when they can again,
+        null for never) when the customer's turn isn't due (once ever, once
+        every 24 hours or once every 7 days, as the owner chose);
+        `wheel_closed` (409) while the wheel is off or outside its days.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        '200':
+          description: The spin
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WheelSpinResult' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
+  /me/groups:
+    get:
+      tags: [Store]
+      operationId: listMyGroups
+      summary: The customer's groups
+      description: |
+        Roadmap 289.16. The groups the signed-in customer joined (group
+        buying), newest first, up to 50: open ones with their members and time
+        left, complete ones with the customer's order and its payment link
+        while it waits (`me.order.pay_url`, for 24 hours), failed ones. The
+        app's "My groups" in the account (shown while `StoreConfig.group_deals`).
+      parameters:
+        - $ref: '#/components/parameters/DisplayCurrency'
+        - $ref: '#/components/parameters/DisplayCurrencyHeader'
+      responses:
+        '200':
+          description: The customer's groups
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    maxItems: 50
+                    items: { $ref: '#/components/schemas/StoreGroup' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      tags: [Store]
+      operationId: joinGroup
+      summary: Join a group deal's group
+      description: |
+        Roadmap 289.16. The customer joins the deal's open group, or starts
+        one (`ProductGroupDeal.id`), with 1 to 5 of it. Joining is free:
+        nothing is charged or held. When the last place is taken the group is
+        complete and each member gets an order at the group price, waiting for
+        its payment for 24 hours on the shop's payment page (`me.order.pay_url`;
+        a `group_update` push and the inbox say so). A member whose quantity
+        isn't in stock any more gets no order and is told. When the group's
+        time ends without enough people it fails, its members are told and
+        nothing is charged. Once per group; `already_joined` (409) for a
+        second time. `deal_closed` (409): the deal is off or outside its
+        days; `not_available` (409): its product isn't sold now, or the
+        shop's checkout is the gift checkout (group deals aren't offered
+        there); `out_of_stock` (409): not that many left; `shop_paused` (409),
+        `preview_checkout` (409), `shop_unavailable` (503) and
+        `feature_disabled` (403) as at checkout. 20 joins and leaves an hour
+        per customer (429).
+
+        Where the member's order goes is given when they join, as at the
+        standard checkout: `place` (or a `delivery_address`), required when
+        `ProductGroupDeal.needs_place` (`invalid_request` naming the country,
+        the city or the pin, in the checkout's words) and checked against the
+        shop's areas now (`outside_delivery_area`, 400), not when they pay.
+        Their order's shipping is priced as the cart prices the same line at
+        the group price: by that place and by weight (the product's × the
+        quantity) where the shop prices them, else its flat price; the order
+        keeps the place and how its shipping was priced, as a checkout's
+        order does, for the shop to see. A member the shop
+        no longer delivers to when the group completes gets no order and is
+        told (`me.outcome: unavailable`).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [deal_id]
+              properties:
+                deal_id: { type: integer, description: "`ProductGroupDeal.id`." }
+                quantity: { type: integer, minimum: 1, maximum: 5, default: 1 }
+                place: { $ref: '#/components/schemas/DeliveryPlace' }
+                delivery_address: { $ref: '#/components/schemas/DeliveryAddress' }
+      responses:
+        '200':
+          description: The group, with the customer in it (`me`); `status` complete when they took its last place
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StoreGroup' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
+  /me/groups/{group_id}:
+    delete:
+      tags: [Store]
+      operationId: leaveGroup
+      summary: Leave a group
+      description: |
+        Roadmap 289.16. The customer leaves a group while it is open and its
+        time hasn't ended (`me.can_leave`). A group left empty is gone
+        (`group` null); the next customer starts a new one. `group_closed`
+        (409) once it completed or its time ended; `not_found` when they
+        aren't in it.
+      parameters:
+        - $ref: '#/components/parameters/GroupId'
+      responses:
+        '200':
+          description: Left
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [left, group]
+                properties:
+                  left: { type: boolean, const: true }
+                  group:
+                    description: The group as it is now; null when nobody is left in it.
+                    oneOf:
+                      - { type: 'null' }
+                      - { $ref: '#/components/schemas/StoreGroup' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /me/lives/{live_id}/reminder:
+    post:
+      tags: [Store]
+      operationId: remindStoreLive
+      summary: Be reminded when a live starts
+      description: |
+        Roadmap 289.17. "Remind me" on a live that hasn't started: when the
+        owner goes live, the customer is told once, in their inbox and with a
+        push (`type` `live_started`, `live_id`) on their phones that allow
+        offers and news. If it is cancelled instead (by the owner, or because
+        it wasn't started within 12 hours of its `starts_at`), they are told
+        in their inbox only (`type` `live_cancelled`, `live_id`), with no push.
+        Asking again changes nothing. `live_started` (409) once it is on (the
+        app shows it instead), `live_ended` (409) after it ended,
+        `live_cancelled` (409) once it was cancelled.
+      parameters:
+        - $ref: '#/components/parameters/LiveId'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        '200':
+          description: The customer will be reminded
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LiveReminder' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+    delete:
+      tags: [Store]
+      operationId: forgetStoreLiveReminder
+      summary: Not be reminded of a live
+      description: Roadmap 289.17. Takes back the customer's "Remind me"; nothing to take back changes nothing.
+      parameters:
+        - $ref: '#/components/parameters/LiveId'
+      responses:
+        '200':
+          description: The customer won't be reminded
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LiveReminder' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
   /me/orders:
     get:
       tags: [Commerce]
@@ -4453,6 +4655,12 @@ paths:
         Checks the app's cart against the shop: current prices, stock and
         quantity limits. Nothing is saved. Shipping, taxes and coupons are
         added on the site's checkout.
+
+        Roadmap 289.14. In a shop whose products are kept in Yallapp, the
+        owner's "Buy X, get Y" offers apply by themselves, without a code:
+        `offers` has what each one saves and the lines it touched, and the
+        coupon applies to what they leave. Each product carries the badge of
+        its best offer (`ProductSummary.offer`).
       security: [{}, { bearerAuth: [] }]
       parameters:
         - $ref: '#/components/parameters/DisplayCurrency'
@@ -4562,6 +4770,10 @@ paths:
         that sends nothing, or a store that can't now (its gateway doesn't take
         its currency, Yallapp can't be reached), gets the platform's checkout
         as before, with `payment: platform` when the app asked.
+
+        Roadmap 289.14. The "Buy X, get Y" offers the cart showed are priced
+        again and come off the order before the coupon; the order keeps them
+        (`Order.amounts.offers`).
       security: [{}, { bearerAuth: [] }]
       parameters:
         - $ref: '#/components/parameters/DisplayCurrency'
@@ -4753,6 +4965,108 @@ paths:
                     type: array
                     maxItems: 20
                     items: { $ref: '#/components/schemas/PublicCoupon' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
+  /store/wheel:
+    get:
+      tags: [Store]
+      operationId: getStoreWheel
+      summary: The shop's spin wheel
+      description: |
+        Roadmap 289.15. The spin wheel of a shop whose products are kept in
+        Yallapp (Store › Spin wheel): its 4 to 8 slices in their order, each
+        with its label and prize (a share or an amount off, with its minimum
+        order, or `none`), never their chances. `open` is false (and `slices`
+        empty) while the owner has it off or outside its days. For the
+        signed-in customer, whether they can spin now (`can_spin`), when they
+        can again (`next_spin_at`) and their latest spin with its code.
+        Spinning is `POST /me/wheel/spin`.
+      security: [{}, { bearerAuth: [] }]
+      responses:
+        '200':
+          description: The wheel
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Wheel' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
+  /store/groups/{group_id}:
+    get:
+      tags: [Store]
+      operationId: getStoreGroup
+      summary: A group of a group deal
+      description: |
+        Roadmap 289.16. One group of a shop's group deal (Store › Group
+        deals): its product, price, size, how many joined and the time left;
+        for a signed-in member, their part (`me`) with their order once it
+        completed. Members are counted, never named.
+      security: [{}, { bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/GroupId'
+        - $ref: '#/components/parameters/DisplayCurrency'
+        - $ref: '#/components/parameters/DisplayCurrencyHeader'
+      responses:
+        '200':
+          description: The group
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StoreGroup' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
+  /store/lives:
+    get:
+      tags: [Store]
+      operationId: listStoreLives
+      summary: The shop's lives
+      description: |
+        Roadmap 289.17. The live shopping of a shop whose products are kept in
+        Yallapp (Store › Live): the owner goes live on YouTube or Facebook and
+        shows the shop's products. Live now first (the latest to go live
+        first), then the upcoming ones (the soonest first, up to 20), then the
+        last 5 that ended or were cancelled (the latest first). A live is
+        `scheduled` until the owner presses Go live (from 30 minutes before its
+        `starts_at`), `live` from then (`started_at`), and `ended` once the
+        owner ended it or 12 hours after it went live. `cancelled` when the
+        owner cancelled it before it went live, or when it never went live
+        within 12 hours of its `starts_at`. For the signed-in customer, whether
+        they asked to be reminded (`reminded`).
+      security: [{}, { bearerAuth: [] }]
+      responses:
+        '200':
+          description: The lives
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LiveList' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
+  /store/lives/{live_id}:
+    get:
+      tags: [Store]
+      operationId: getStoreLive
+      summary: A live, with its video and products
+      description: |
+        Roadmap 289.17. One live: the video's player to embed (`embed_url`:
+        `https://www.youtube.com/embed/<id>?playsinline=1` or Facebook's
+        `https://www.facebook.com/plugins/video.php?href=<the video's link>`,
+        made from the owner's link; Yallapp hosts no video), the video's own
+        page (`watch_url`, to open it outside the app), its products in the
+        owner's order (as `GET /store/products` lists them; one no longer sold
+        is left out) and, while it is live, the product the owner shows now
+        (`pinned_product`, else null). The app reads it again about every 10
+        seconds while the live's screen is open.
+      security: [{}, { bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/LiveId'
+      responses:
+        '200':
+          description: The live
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Live' }
         '404': { $ref: '#/components/responses/NotFound' }
         '503': { $ref: '#/components/responses/Unavailable' }
 
@@ -13845,6 +14159,18 @@ components:
       in: path
       required: true
       schema: { type: integer }
+    GroupId:
+      name: group_id
+      in: path
+      required: true
+      description: "289.16 A group of a group deal (`StoreGroup.id`)."
+      schema: { type: integer }
+    LiveId:
+      name: live_id
+      in: path
+      required: true
+      description: 289.17 A shop's live (`LiveSummary.id`).
+      schema: { type: integer, minimum: 1 }
     PageSlug:
       name: slug
       in: path
@@ -13965,6 +14291,14 @@ components:
             - invalid_receipt
             - purchase_in_use
             - store_unavailable
+            - wheel_closed
+            - already_spun
+            - live_started
+            - live_ended
+            - live_cancelled
+            - deal_closed
+            - already_joined
+            - group_closed
         message: { type: string, description: "A message safe to show to the student, in the language the app asked for with `Accept-Language` when the server has it (the hosted API: English, Arabic and Turkish), else in English." }
         retry_after_seconds: { type: integer }
         details: { type: object, additionalProperties: true }
@@ -14250,8 +14584,8 @@ components:
                     properties:
                       key:
                         type: string
-                        enum: [orders, points, certificates, memberships, quiz_results, live_classes, learning_paths, achievements, wishlist, downloads, my_courses, restaurant, teachers, teacher, teach, shipments, food_orders, rides, chat, notifications, edit_profile, password, devices, language, appearance, settings, help, privacy, terms, link]
-                        description: "258 C `edit_profile`, `password` (apps that sign in with a password), `devices`, `language` (with the app's language) and `appearance` (with light, dark or auto): the account's pages and the app's choices as entries of their own."
+                        enum: [orders, points, groups, certificates, memberships, quiz_results, live_classes, learning_paths, achievements, wishlist, downloads, my_courses, restaurant, teachers, teacher, teach, shipments, food_orders, rides, chat, notifications, edit_profile, password, devices, language, appearance, settings, help, privacy, terms, link]
+                        description: "258 C `edit_profile`, `password` (apps that sign in with a password), `devices`, `language` (with the app's language) and `appearance` (with light, dark or auto): the account's pages and the app's choices as entries of their own. 289.16 `groups`: My groups, in a shop with group deals (`store.group_deals`) for a signed-in customer."
                       hidden: { type: boolean }
                       label: { type: object, additionalProperties: { type: string, maxLength: 40 }, description: The owner's name for it per language code; empty or missing means the app's own. }
                       icon: { type: [string, 'null'], pattern: '^[a-z0-9_]{1,40}$', description: A Material Symbols name; null means the app's own. }
@@ -16093,7 +16427,7 @@ components:
         body: { type: string }
         type:
           type: string
-          enum: [new_lesson, announcement, enrolled, qna_answer, article, event, campaign_update, appointment_confirmed, appointment_reminder, class_soon, event_soon, membership_ending, cart_left, study_reminder, order_update, shipment_update, courier_job, food_order_update, restaurant_order, market_order_update, vendor_order, complaint_update, club_renewal, ride_update, ride_offer, new_course, teacher_course, teacher_question, school_absence, school_homework, school_grade, school_announcement, school_fee, live_class_soon, assignment_graded, school_exam, school_behaviour, school_bus, school_library, school_checkin, school_staff, school_leave, school_report, school_report_shared, school_slip, school_excuse, uni_registration, uni_seat, uni_results, uni_advisee, travel_update, travel_alert, showroom_update]
+          enum: [new_lesson, announcement, enrolled, qna_answer, article, event, campaign_update, appointment_confirmed, appointment_reminder, class_soon, event_soon, membership_ending, cart_left, study_reminder, order_update, shipment_update, courier_job, food_order_update, restaurant_order, market_order_update, vendor_order, complaint_update, club_renewal, ride_update, ride_offer, new_course, teacher_course, teacher_question, school_absence, school_homework, school_grade, school_announcement, school_fee, live_class_soon, assignment_graded, school_exam, school_behaviour, school_bus, school_library, school_checkin, school_staff, school_leave, school_report, school_report_shared, school_slip, school_excuse, uni_registration, uni_seat, uni_results, uni_advisee, travel_update, travel_alert, showroom_update, group_update]
           description: >-
             85.3 Automatic notifications on Yallapp's hosted API have their own types:
             `appointment_confirmed` and `appointment_reminder` (with `appointment_id`), `class_soon`,
@@ -16170,6 +16504,12 @@ components:
             `sell_request_id` or `inquiry_id`), a rental confirmed or cancelled, a test drive
             confirmed or cancelled, an offer or a reply for a car offered, an answer to an
             inquiry, and opens it.
+            289.16 Group buying: `group_update` (with `group_id` and `group_event`: `ordered`,
+            the group completed and the customer's order waits for its payment for 24
+            hours; `out_of_stock` or `unavailable`, it completed without an order for
+            them; `failed` or `ended`, it didn't complete; `cancelled`, the order wasn't
+            paid in time), opening the customer's groups (`GET /me/groups`), and the
+            order's payment for `ordered`.
             An app that doesn't know a type opens Home.
         course_id: { type: [integer, 'null'] }
         lesson_id: { type: [integer, 'null'] }
@@ -16198,6 +16538,8 @@ components:
         test_drive_id: { type: [integer, 'null'], description: "260 For showroom_update about a test drive. Missing otherwise." }
         sell_request_id: { type: [integer, 'null'], description: "260 For showroom_update about a car offered. Missing otherwise." }
         inquiry_id: { type: [integer, 'null'], description: "260 For showroom_update about an inquiry. Missing otherwise." }
+        group_id: { type: [integer, 'null'], description: "289.16 For group_update, the group (`GET /store/groups/{group_id}`). Missing otherwise." }
+        group_event: { type: [string, 'null'], enum: [ordered, out_of_stock, unavailable, failed, ended, cancelled, null], description: "289.16 For group_update, what happened. Missing otherwise." }
         link: { type: [string, 'null'], format: uri, description: "46 A link in the format of the Links tag (`<base>/<kind>/<id>`): what the notification opens when no other field here says. 85.2 Or another `https` address (a campaign's web page), which the app opens in the browser. Push notifications carry it in their data too. Missing on older servers." }
         image_url:
           type: [string, 'null']
@@ -16312,6 +16654,16 @@ components:
           required: [subtotal, discount, points, shipping, slot_fee, fees, tax, total]
           properties:
             subtotal: { type: string, example: MAD 480.00 }
+            offers:
+              type: array
+              description: "289.14 Each \"Buy X, get Y\" offer the order had (`StoreOffer`), named in the language asked for, and what it took off; they come off the subtotal before `discount`. Missing: none (and on older servers)."
+              items:
+                type: object
+                required: [id, label, amount]
+                properties:
+                  id: { type: integer }
+                  label: { type: string, example: "Buy 2, get 1 free" }
+                  amount: { type: string, example: MAD 120.00 }
             discount:
               type: [object, 'null']
               description: The coupon and what it took off; null without one.
@@ -16752,6 +17104,7 @@ components:
         reviews: { type: boolean, description: Whether product reviews are on. }
         wishlist: { type: boolean, description: "212 The wishlist (`/store/wishlist`) is synced for signed-in customers. Missing or false: the app keeps hearts on the phone only, or none." }
         back_in_stock: { type: boolean, description: "212 \"Notify me when it's back\" (`/store/products/{product_id}/back-in-stock`)." }
+        group_deals: { type: boolean, description: "289.16 The shop has group deals (`ProductGroupDeal`): the app shows the customer's groups (`GET /me/groups`) in the account. False in the gift checkout, where they aren't offered. Missing: none." }
         review_photos:
           description: "212 Photos with reviews (`POST /store/review-uploads`): how many and how big. Null or missing: reviews without photos."
           oneOf:
@@ -17237,6 +17590,57 @@ components:
         title: { type: string, description: "168 A flash sale's name as the owner wrote it; missing for the source's own sale.", example: Eid roses }
         titles: { type: [object, 'null'], description: "168 Its name in the app's other languages, as the owner wrote them.", additionalProperties: { type: string, maxLength: 40 } }
 
+    ProductOffer:
+      type: object
+      description: |
+        Roadmap 289.14. A "Buy X, get Y" offer on the product, for its badge:
+        buy `buy` (2–10) and get `get` (1–10) more at `percent` off (100:
+        free), the cheapest of them. `label` names it in the language asked
+        for ("Buy 2, get 1 free"). The cart applies it by itself, no code
+        (`Cart.offers`). With several, the one that gives most. Missing: none.
+      required: [id, buy, get, percent, label, ends_at]
+      properties:
+        id: { type: integer }
+        buy: { type: integer, minimum: 2, maximum: 10, example: 2 }
+        get: { type: integer, minimum: 1, maximum: 10, example: 1 }
+        percent: { type: integer, minimum: 1, maximum: 100, description: "The share off the units got; 100 is free.", example: 100 }
+        label: { type: string, maxLength: 60, example: "Buy 2, get 1 free" }
+        ends_at: { type: [string, 'null'], format: date-time, description: "When it ends; null without an end." }
+
+    CartOffer:
+      type: object
+      description: |
+        Roadmap 289.14. A "Buy X, get Y" offer the cart applied: what it took
+        off and the lines it touched (`line`: the index in `Cart.lines`). The
+        cheapest qualifying units are discounted; with several offers each
+        unit goes to the one that saves most, and never to two. The coupon
+        applies to what the offers leave.
+      required: [id, buy, get, percent, label, saving, saving_amount, currency, lines]
+      properties:
+        id: { type: integer }
+        buy: { type: integer, minimum: 2, maximum: 10 }
+        get: { type: integer, minimum: 1, maximum: 10 }
+        percent: { type: integer, minimum: 1, maximum: 100 }
+        label: { type: string, maxLength: 60, example: "Buy 2, get 1 free" }
+        saving: { type: string, description: "Formatted, as the cart's `subtotal`.", example: ₺150.00 }
+        saving_amount: { type: string, example: '150.00' }
+        currency: { type: string, pattern: '^[A-Z]{3}$', example: TRY }
+        display: { $ref: '#/components/schemas/DisplayMoney' }
+        lines:
+          type: array
+          items:
+            type: object
+            required: [line, product_id, variation_id, units, saving, saving_amount, currency]
+            properties:
+              line: { type: integer, minimum: 0, description: "The line's index in `Cart.lines`." }
+              product_id: { type: integer }
+              variation_id: { type: [integer, 'null'] }
+              units: { type: integer, minimum: 1, description: "Its units discounted." }
+              saving: { type: string, example: ₺150.00 }
+              saving_amount: { type: string, example: '150.00' }
+              currency: { type: string, pattern: '^[A-Z]{3}$' }
+              display: { $ref: '#/components/schemas/DisplayMoney' }
+
     FlashSale:
       type: object
       required: [id, title, starts_at, ends_at, live, remaining, products]
@@ -17271,6 +17675,241 @@ components:
         remaining: { type: [integer, 'null'], description: "Uses left; null for no limit." }
         currency: { type: string, pattern: '^[A-Z]{3}$', description: "161 The currency of its amounts." }
         display: { $ref: '#/components/schemas/DisplayMoney' }
+
+    WheelPrize:
+      type: object
+      description: "289.15 What a slice of the spin wheel gives: a share or an amount off (with the code's minimum order), or `none` (no prize this time)."
+      required: [kind, currency, percent_off, amount_off, amount_off_formatted, min_order, min_order_formatted]
+      properties:
+        kind: { type: string, enum: [percent, amount, none] }
+        currency: { type: string, pattern: '^[A-Z]{3}$', description: "The currency of its amounts." }
+        percent_off: { type: [integer, 'null'], minimum: 1, maximum: 100 }
+        amount_off: { type: [string, 'null'], example: '50.00' }
+        amount_off_formatted: { type: [string, 'null'], example: '₺50' }
+        min_order: { type: [string, 'null'] }
+        min_order_formatted: { type: [string, 'null'] }
+        display: { $ref: '#/components/schemas/DisplayMoney' }
+
+    Wheel:
+      type: object
+      description: 289.15 The shop's spin wheel, without the slices' chances.
+      required: [open, slices, frequency, code_days, starts_at, ends_at, signed_in, can_spin, next_spin_at, last_spin]
+      properties:
+        open: { type: boolean, description: "Customers can spin now: the owner turned it on and today is within its days." }
+        slices:
+          type: array
+          maxItems: 8
+          description: "Its 4 to 8 slices in their order around the wheel; empty while it isn't open."
+          items:
+            type: object
+            required: [label, prize]
+            properties:
+              label: { type: string, maxLength: 24, example: 10% off }
+              prize: { $ref: '#/components/schemas/WheelPrize' }
+        frequency: { type: [string, 'null'], enum: [once, day, week, null], description: "How often a customer may spin: once ever, once every 24 hours or once every 7 days; null while it isn't open." }
+        code_days: { type: [integer, 'null'], minimum: 1, maximum: 90, description: How many days a won code is valid. }
+        starts_at: { type: [string, 'null'], format: date-time }
+        ends_at: { type: [string, 'null'], format: date-time }
+        signed_in: { type: boolean, description: Whether the request had a signed-in customer (only they spin). }
+        can_spin: { type: boolean, description: "The signed-in customer can spin now." }
+        next_spin_at: { type: [string, 'null'], format: date-time, description: "When the signed-in customer can spin again; null when they can now, can't ever again (once) or aren't signed in." }
+        last_spin:
+          description: The signed-in customer's latest spin; null for none.
+          oneOf:
+            - { type: 'null' }
+            - { $ref: '#/components/schemas/WheelSpin' }
+
+    WheelSpin:
+      type: object
+      description: 289.15 A customer's spin of the wheel.
+      required: [slice_index, label, won, prize, code, expires_at, created_at]
+      properties:
+        slice_index: { type: integer, minimum: 0, maximum: 7, description: The slice the wheel stops at (`Wheel.slices`). }
+        label: { type: string }
+        won: { type: boolean, description: "A prize, with its code." }
+        prize: { $ref: '#/components/schemas/WheelPrize' }
+        code: { type: [string, 'null'], description: "The customer's own coupon code, for one order; null for no prize.", example: WIN-7KQ3MZP2HD }
+        expires_at: { type: [string, 'null'], format: date-time, description: When the code stops working. }
+        created_at: { type: string, format: date-time }
+
+    WheelSpinResult:
+      allOf:
+        - { $ref: '#/components/schemas/WheelSpin' }
+        - type: object
+          required: [next_spin_at]
+          properties:
+            next_spin_at: { type: [string, 'null'], format: date-time, description: "When the customer can spin again; null for never (once)." }
+
+    ProductGroupDeal:
+      type: object
+      description: |
+        Roadmap 289.16. The product's group deal (group buying), while the
+        shop sells it: the group price once `size` customers join the same
+        group within its time, and the group open now (`group_id`, `members`,
+        `seconds_left`), or the terms of the one the next customer starts
+        (`group_id` null, `hours` to fill it). On one variant of a product
+        with variants (`variation_id`). Joining is free (`POST /me/groups`);
+        each member pays only once the group is complete. The group price is
+        final: no "Buy X, get Y" offer or coupon applies on top; shipping as
+        usual, to the place the customer gives when they join
+        (`needs_place`). Missing: none, and never in the gift checkout
+        (`store.checkout_mode: gift`) nor a restaurant's menu. On
+        `GET /store/products/{product_id}`, `me` is the signed-in customer's
+        place in the open group.
+      required: [id, product_id, variation_id, variation_name, price, price_amount, regular_price, regular_price_amount, currency, percent_off, label, size, members, places_left, group_id, ends_at, seconds_left, hours, deal_ends_at, max_quantity, needs_place]
+      properties:
+        id: { type: integer, description: "The deal, for `POST /me/groups`." }
+        product_id: { type: integer }
+        variation_id: { type: [integer, 'null'], description: "The variant the deal is on; null for a product without variants." }
+        variation_name: { type: [string, 'null'], description: "Its values in the language asked for.", example: "Red, L" }
+        price: { type: string, description: "Formatted: what one costs in a complete group.", example: ₺350 }
+        price_amount: { type: string, example: '350.00' }
+        regular_price: { type: string, description: "Formatted: what one costs now without the group.", example: ₺500 }
+        regular_price_amount: { type: string, example: '500.00' }
+        currency: { type: string, pattern: '^[A-Z]{3}$', example: TRY }
+        display: { $ref: '#/components/schemas/DisplayMoney' }
+        percent_off: { type: integer, minimum: 0, maximum: 100, example: 30 }
+        label: { type: string, maxLength: 60, description: "\"Group price ₺350\" in the language asked for: a card's `group_price` element.", example: Group price ₺350 }
+        size: { type: integer, minimum: 2, maximum: 50, description: "How many customers complete a group." }
+        members: { type: integer, minimum: 0, description: "How many joined the open group; 0 without one." }
+        places_left: { type: integer, minimum: 0 }
+        group_id: { type: [integer, 'null'], description: "The open group (`GET /store/groups/{group_id}`); null when the next customer starts one." }
+        ends_at: { type: [string, 'null'], format: date-time, description: "When the open group's time ends." }
+        seconds_left: { type: [integer, 'null'], minimum: 0 }
+        hours: { type: integer, minimum: 1, maximum: 336, description: "How long a new group stays open (never past the deal's last day)." }
+        deal_ends_at: { type: [string, 'null'], format: date-time, description: "The deal's last moment; null without an end." }
+        max_quantity: { type: integer, minimum: 1, maximum: 5, description: "How many one customer may take in a group." }
+        needs_place: { type: boolean, description: "Joining takes where it goes (`POST /me/groups` `place`, picked as at checkout with `store.shipping`): the shop delivers to some places only or prices shipping by place." }
+        me:
+          description: "On `GET /store/products/{product_id}` only: the signed-in customer's place in the open group; null when they aren't in it (or signed out)."
+          oneOf:
+            - { type: 'null' }
+            - type: object
+              required: [quantity, joined_at]
+              properties:
+                quantity: { type: integer, minimum: 1, maximum: 5 }
+                joined_at: { type: string, format: date-time }
+
+    StoreGroup:
+      type: object
+      description: |
+        Roadmap 289.16. A group of a group deal: its terms as they were when
+        it opened, how many joined, and how it ended. `complete`: its last
+        place was taken, and each member got an order (`me.outcome`
+        `ordered`) or was told the product ran out (`out_of_stock`) or isn't
+        sold any more (`unavailable`). `failed`: its time ended without
+        enough people, or the shop ended the deal; nothing was charged.
+      required: [id, deal_id, status, product_id, variation_id, name, product, price, price_amount, currency, size, members, places_left, started_at, ends_at, seconds_left, closed_at, max_quantity, me]
+      properties:
+        id: { type: integer }
+        deal_id: { type: integer }
+        status: { type: string, enum: [open, complete, failed] }
+        product_id: { type: integer }
+        variation_id: { type: [integer, 'null'] }
+        name: { type: string, description: "The product (with its variant) in the language asked for.", example: "Linen shirt - Blue, M" }
+        product:
+          description: "The product's card, while the shop sells it; null otherwise."
+          oneOf:
+            - { type: 'null' }
+            - { $ref: '#/components/schemas/ProductSummary' }
+        price: { type: string, description: "Formatted: the group price.", example: ₺350 }
+        price_amount: { type: string, example: '350.00' }
+        currency: { type: string, pattern: '^[A-Z]{3}$', example: TRY }
+        display: { $ref: '#/components/schemas/DisplayMoney' }
+        size: { type: integer, minimum: 2, maximum: 50 }
+        members: { type: integer, minimum: 0 }
+        places_left: { type: integer, minimum: 0 }
+        started_at: { type: string, format: date-time }
+        ends_at: { type: string, format: date-time }
+        seconds_left: { type: [integer, 'null'], minimum: 0, description: "While it is open; null once it closed." }
+        closed_at: { type: [string, 'null'], format: date-time, description: "When it completed or failed." }
+        max_quantity: { type: integer, minimum: 1, maximum: 5 }
+        me:
+          description: "The signed-in customer's part when they are in it; null otherwise."
+          oneOf:
+            - { type: 'null' }
+            - { $ref: '#/components/schemas/StoreGroupMember' }
+
+    StoreGroupMember:
+      type: object
+      description: "289.16 The customer's part of a group: how many they want, and once it completed, their order and its payment."
+      required: [quantity, joined_at, can_leave, outcome, order]
+      properties:
+        quantity: { type: integer, minimum: 1, maximum: 5 }
+        joined_at: { type: string, format: date-time }
+        can_leave: { type: boolean, description: "While the group is open (`DELETE /me/groups/{group_id}`)." }
+        outcome: { type: [string, 'null'], enum: [ordered, out_of_stock, unavailable, null], description: "Once it completed: an order, or none because the product ran out or isn't sold any more. Null while open, or when it failed." }
+        order:
+          description: "The order made for them when it completed; null otherwise."
+          oneOf:
+            - { type: 'null' }
+            - type: object
+              required: [id, number, status, total, total_amount, currency, awaiting_manual_payment, pay_url, pay_by]
+              properties:
+                id: { type: integer, description: "`GET /me/orders/{order_id}` once paid." }
+                number: { type: string, example: '1042' }
+                status: { type: string, enum: [pending, processing, completed, cancelled, failed, refunded], description: "`pending` until it is paid; `cancelled` when it wasn't paid within 24 hours." }
+                total: { type: string, description: "Formatted: the group price times the quantity, with shipping and tax.", example: ₺745 }
+                total_amount: { type: string, example: '745.00' }
+                currency: { type: string, pattern: '^[A-Z]{3}$' }
+                display: { $ref: '#/components/schemas/DisplayMoney' }
+                awaiting_manual_payment: { type: boolean, description: "Placed to pay by bank transfer or the shop's own method: it waits for the shop." }
+                pay_url: { type: [string, 'null'], format: uri, description: "The shop's payment page, opened in the app as a checkout's (`open_in` in_app), while it waits for its payment; null otherwise." }
+                pay_by: { type: [string, 'null'], format: date-time, description: "When its payment link ends (24 hours after the group completed)." }
+
+    LiveSummary:
+      type: object
+      description: 289.17 A shop's live in its list.
+      required: [id, title, status, starts_at, started_at, ends_at, platform, platform_name, cover_url, product_count, reminded]
+      properties:
+        id: { type: integer }
+        title: { type: string, maxLength: 120 }
+        status: { type: string, enum: [scheduled, live, ended, cancelled], description: "`scheduled` until the owner presses Go live (even once `starts_at` has passed: the app says it starts soon), `live` from then, `ended` once the owner ended it or 12 hours after it went live, `cancelled` when the owner cancelled it before it went live or it never went live within 12 hours of `starts_at`. Apps before `cancelled` read an unknown status as ended." }
+        starts_at: { type: string, format: date-time, description: When it is planned to start (what the app counts down to). }
+        started_at: { type: [string, 'null'], format: date-time, description: "When the owner pressed Go live; null before." }
+        ends_at: { type: string, format: date-time, description: "When it ended or was cancelled, else when it will at the latest (12 hours after it went live; while it hasn't, 12 hours after `starts_at`, when it is cancelled)." }
+        platform: { type: string, enum: [youtube, facebook], description: Where the video is. }
+        platform_name: { type: string, enum: [YouTube, Facebook] }
+        cover_url: { type: [string, 'null'], format: uri, description: "Its cover picture from the shop's Media library; null for none (the app shows its own)." }
+        product_count: { type: integer, minimum: 0, maximum: 30 }
+        reminded: { type: boolean, description: "The signed-in customer asked to be reminded when it goes live (`POST /me/lives/{live_id}/reminder`); false without a customer." }
+
+    LiveList:
+      type: object
+      description: "289.17 The shop's lives: live now, then the upcoming, then the last few ended or cancelled."
+      required: [lives]
+      properties:
+        lives:
+          type: array
+          items: { $ref: '#/components/schemas/LiveSummary' }
+
+    Live:
+      allOf:
+        - { $ref: '#/components/schemas/LiveSummary' }
+        - type: object
+          required: [embed_url, watch_url, signed_in, products, pinned_product]
+          properties:
+            embed_url: { type: string, format: uri, description: "The video's player, to show in a web view: YouTube's (`/embed/<id>?playsinline=1`) or Facebook's (`/plugins/video.php?href=`)." }
+            watch_url: { type: string, format: uri, description: "The video's own page on YouTube or Facebook, to open it outside the app." }
+            signed_in: { type: boolean, description: Whether the request had a signed-in customer (only they are reminded). }
+            products:
+              type: array
+              maxItems: 30
+              description: "Its products in the owner's order, as the shop lists them."
+              items: { $ref: '#/components/schemas/ProductSummary' }
+            pinned_product:
+              description: "While it is live, the product the owner shows now (\"Now showing\"); null otherwise."
+              oneOf:
+                - { type: 'null' }
+                - { $ref: '#/components/schemas/ProductSummary' }
+
+    LiveReminder:
+      type: object
+      description: 289.17 Whether the customer will be reminded when the owner goes live.
+      required: [live_id, reminded]
+      properties:
+        live_id: { type: integer }
+        reminded: { type: boolean }
 
     GiftMessages:
       type: object
@@ -17509,6 +18148,8 @@ components:
             id: { type: integer }
             name: { type: string }
             logo: { type: [string, 'null'], format: uri }
+        offer: { $ref: '#/components/schemas/ProductOffer' }
+        group_deal: { $ref: '#/components/schemas/ProductGroupDeal' }
     StoreVendor:
       type: object
       description: "Roadmap 289. A boutique selling in a store (`GET /store/vendors`)."
@@ -17840,6 +18481,12 @@ components:
         subtotal: { type: string, description: "Formatted, before shipping, taxes and coupons.", example: ₺900.00 }
         subtotal_amount: { type: string, example: '900.00' }
         currency: { type: string, example: TRY }
+        offers:
+          type: array
+          description: "Roadmap 289.14. The \"Buy X, get Y\" offers applied by themselves, each with what it saves and its lines. Missing: none applies (and on older servers)."
+          items: { $ref: '#/components/schemas/CartOffer' }
+        offers_discount: { type: string, description: "289.14 Formatted: what all of `offers` take off the subtotal, before the coupon. Missing: none.", example: ₺150.00 }
+        offers_discount_amount: { type: string, example: '150.00' }
         coupon:
           type: [object, 'null']
           description: >-
@@ -17867,7 +18514,7 @@ components:
           type: [string, 'null']
           description: "91.5 The tax's name and rate as the shop wrote it, for `tax` and `tax_included`; null for none."
           example: KDV 20%
-        total: { type: string, description: "Roadmap 91.1. Formatted: the subtotal less the discount, plus shipping and taxes when known. Missing on older servers.", example: ₺845.00 }
+        total: { type: string, description: "Roadmap 91.1. Formatted: the subtotal less the offers (289.14) and the discount, plus shipping and taxes when known. Missing on older servers.", example: ₺845.00 }
         total_amount: { type: string, example: '845.00' }
         discount_amount: { type: [string, 'null'], description: "161 The amounts of `discount`, `shipping`, `tax`, `tax_included` and `delivery_fee`, for the same in the customer's currency (`display`)." }
         shipping_amount: { type: [string, 'null'] }
@@ -18697,7 +19344,8 @@ components:
         id: { type: string, maxLength: 64 }
         type:
           type: string
-          enum: [row, column, stack, grid, slider, spacer, accordion, tabs, text, image, button, icon, items, categories, video, form, map, ratings, search, divider, countdown, bullets, coupon, market, learning, live_status, school, photo_hero, map_header, tracking, greeting, stories, marquee, video_hero, parallax_banner, gallery, before_after, segments, testimonials, pricing, stats, progress, timeline, profile_card, bento, badge_text, cta_bar, flash_sale, size_chart, size_finder, swatches, quiz, delivery_slots, spec_table, compare, spec_filter, trade_in, pc_builder, boutiques, listing_filters, product_gallery, product_title, product_price, product_variants, product_quantity, product_buy, product_description, product_specs, product_reviews, product_related, product_delivery]
+          enum: [row, column, stack, grid, slider, spacer, accordion, tabs, text, image, button, icon, items, categories, video, form, map, ratings, search, divider, countdown, bullets, coupon, market, learning, live_status, school, photo_hero, map_header, tracking, greeting, stories, marquee, video_hero, parallax_banner, gallery, before_after, segments, testimonials, pricing, stats, progress, timeline, profile_card, bento, badge_text, cta_bar, flash_sale, size_chart, size_finder, swatches, quiz, delivery_slots, spec_table, compare, spec_filter, trade_in, pc_builder, boutiques, spin_wheel, live_shopping, listing_filters, product_gallery, product_title, product_price, product_variants, product_quantity, product_buy, product_description, product_specs, product_reviews, product_related, product_delivery]
+          description: "289.15 A `spin_wheel` is the shop's spin wheel as a banner (its `text` the title; missing: the app's own), opening the wheel's screen: the app reads `GET /store/wheel` and hides it while the wheel isn't open; apps before it skip it. 289.17 A `live_shopping` is the shop's live shopping as a banner (its `text` the title; missing: the app's own): \"Live now\" while a live is on, else when the next one starts, opening the live's screen; the app reads `GET /store/lives` and hides it while there's none on or upcoming; apps before it skip it."
         name: { type: [string, 'null'], maxLength: 80, description: "The owner's name for it in the editor's layers; not shown in the app. 159 What a screen reader says for an element that opens something without words of its own (a round search or bag); without it, what it opens, in the app's language." }
         children:
           type: array
@@ -19003,7 +19651,7 @@ components:
         source: { $ref: '#/components/schemas/ItemSource' }
         layout: { type: string, enum: [list, grid, carousel], default: grid, description: "For `items`." }
         card: { $ref: '#/components/schemas/StudioNode', description: "For `items`: the card drawn for each entry, its elements' `bind` filled from the entry. Missing, the app's own card." }
-        bind: { type: [string, 'null'], enum: [title, subtitle, image, price, badge, rating, sale, was_price, tag, enrolled, line, null], description: "Inside an `items` card: this element's text (or a picture's address) comes from the entry. 258 B `tag` the entry's first category (a course's PART 2), `enrolled` the word Enrolled when the student is: an element bound to either (a pill, a tick) shows only when the entry has it; `line` a course's short line (its format). 128.8 `rating`: the element's own `text`, a star drawn as an icon and the entry's `rating` with one decimal; nothing when the entry has none. 131 `sale`: the entry's share off (\"−20%\"), `was_price` its price before the sale struck through, and `price` its sale price; nothing when it isn't on sale (`Item.sale`)." }
+        bind: { type: [string, 'null'], enum: [title, subtitle, image, price, badge, rating, sale, was_price, tag, enrolled, line, offer, group_price, null], description: "Inside an `items` card: this element's text (or a picture's address) comes from the entry. 289.14 `offer`: the entry's \"Buy X, get Y\" offer in the app's language (\"Buy 2, get 1 free\", `Item.offer`); nothing without one. 289.16 `group_price`: the entry's group price in the app's language (\"Group price ₺350\", `Item.group_deal`); nothing without a group deal. 258 B `tag` the entry's first category (a course's PART 2), `enrolled` the word Enrolled when the student is: an element bound to either (a pill, a tick) shows only when the entry has it; `line` a course's short line (its format). 128.8 `rating`: the element's own `text`, a star drawn as an icon and the entry's `rating` with one decimal; nothing when the entry has none. 131 `sale`: the entry's share off (\"−20%\"), `was_price` its price before the sale struck through, and `price` its sale price; nothing when it isn't on sale (`Item.sale`)." }
         flash_sale:
           type: [object, 'null']
           description: |
@@ -19860,6 +20508,8 @@ components:
         enrolled: { type: boolean, description: "258 B Whether the student is enrolled in the course, for a card's `enrolled` element." }
         line: { type: [string, 'null'], description: "258 B A course's short line under its name (its format, `CourseSummary.subtitle`), for a card's `line` element; null or missing without one.", example: Onsite · 1.5 days }
         sale: { $ref: '#/components/schemas/ProductSale' }
+        offer: { $ref: '#/components/schemas/ProductOffer' }
+        group_deal: { $ref: '#/components/schemas/ProductGroupDeal' }
         favorited: { type: boolean }
         action: { $ref: '#/components/schemas/Action' }
 

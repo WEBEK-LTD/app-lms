@@ -4758,6 +4758,196 @@ class AppLocalizationsAr extends AppLocalizations {
       'سيُلغى على موقعك أيضًا كما في ووردبريس، وترجع منتجاته إلى المخزون. الاسترداد يتم من ووردبريس.';
 
   @override
+  String get boutiquesTitle => 'البوتيكات';
+
+  @override
+  String get boutiquesCardText => 'متاجر أخرى تبيع داخل تطبيقك';
+
+  @override
+  String get boutiquesIntro =>
+      'متاجر أخرى تبيع داخل تطبيقك. كل بوتيك يدير منتجاته وطلباته من لوحة الشركاء، وتحصل أنت على عمولتك من مبيعاته.';
+
+  @override
+  String get boutiqueAdd => 'إضافة بوتيك';
+
+  @override
+  String get boutiquesNone => 'لا بوتيكات بعد';
+
+  @override
+  String get boutiquesNoneText =>
+      'أضف المتاجر التي تبيع في تطبيقك. تظهر منتجاتها باسمها، ويستطيع العملاء تصفح كل بوتيك.';
+
+  @override
+  String get boutiqueOpen => 'يعمل';
+
+  @override
+  String get boutiquePaused => 'متوقف مؤقتًا';
+
+  @override
+  String get boutiqueHidden => 'مخفي';
+
+  @override
+  String boutiqueShare(String percent) {
+    return 'حصتك: $percent%';
+  }
+
+  @override
+  String boutiqueShareFixed(String percent, String fixed) {
+    return 'حصتك: $percent% + $fixed';
+  }
+
+  @override
+  String get boutiqueStaffNote =>
+      'يدخل فريقه إلى لوحة الشركاء ببريدهم الإلكتروني، ولا يرون إلا منتجات هذا البوتيك وطلباته. أضفهم من لوحة التحكم، في المنتجات › البوتيكات.';
+
+  @override
+  String get boutiqueStatement => 'الكشف الشهري';
+
+  @override
+  String get boutiqueStatementHint =>
+      'أجزاؤه من الطلبات المدفوعة في الشهر وغير الملغاة. ما تدين به للبوتيك هو مبيعاته ناقص عمولتك.';
+
+  @override
+  String get boutiqueMonthPrevious => 'الشهر السابق';
+
+  @override
+  String get boutiqueMonthNext => 'الشهر التالي';
+
+  @override
+  String get boutiqueMonthChoose => 'اختر شهرًا';
+
+  @override
+  String get boutiqueSales => 'المبيعات';
+
+  @override
+  String get boutiqueCommission => 'عمولتك';
+
+  @override
+  String get boutiqueNet => 'المستحق للبوتيك';
+
+  @override
+  String get boutiqueNoOrders => 'لا طلبات مدفوعة هذا الشهر.';
+
+  @override
+  String boutiqueLineAmounts(String sales, String commission) {
+    return 'المبيعات $sales · عمولتك $commission';
+  }
+
+  @override
+  String get boutiqueNew => 'بوتيك جديد';
+
+  @override
+  String get boutiqueEdit => 'تعديل البوتيك';
+
+  @override
+  String get boutiqueFormAbout => 'عن البوتيك';
+
+  @override
+  String get boutiqueFormAboutHint => 'ما يراه العملاء في صفحته داخل التطبيق.';
+
+  @override
+  String get boutiqueName => 'الاسم';
+
+  @override
+  String get boutiqueAbout => 'نبذة';
+
+  @override
+  String get boutiquePhone => 'الهاتف';
+
+  @override
+  String get boutiquePhoneHint => 'لك ولفريقك؛ لا يراه العملاء.';
+
+  @override
+  String get boutiqueArea => 'المنطقة';
+
+  @override
+  String get boutiqueAreaHint => 'الحي أو المدينة، يظهر تحت اسمه.';
+
+  @override
+  String get boutiquePictures => 'الصور';
+
+  @override
+  String get boutiqueLogo => 'الشعار';
+
+  @override
+  String get boutiqueCover => 'صورة الغلاف';
+
+  @override
+  String get boutiqueNoPicture => 'لا توجد بعد';
+
+  @override
+  String get boutiquePicturesNote =>
+      'أضف الشعار وصورة الغلاف أو غيّرهما من لوحة التحكم، في المنتجات › البوتيكات.';
+
+  @override
+  String get boutiqueCommissionHint =>
+      'تُخصم من جزء هذا البوتيك في كل طلب، ولا تزيد عليه أبدًا. التسوية مع البوتيك تتم خارج التطبيق.';
+
+  @override
+  String get boutiqueShareField => 'حصتك (%)';
+
+  @override
+  String get boutiqueShareFieldHint => 'من 0 إلى 50.';
+
+  @override
+  String get boutiqueFixed => 'مبلغ ثابت لكل طلب';
+
+  @override
+  String boutiqueFixedIn(String currency) {
+    return 'مبلغ ثابت لكل طلب ($currency)';
+  }
+
+  @override
+  String get boutiqueFixedHint => 'يُضاف إلى الحصة. فارغ: لا شيء.';
+
+  @override
+  String get boutiqueInTheApp => 'في التطبيق';
+
+  @override
+  String get boutiqueActive => 'إظهاره في التطبيق';
+
+  @override
+  String get boutiqueActiveHint =>
+      'عند إخفائه تختفي صفحته ومنتجاته، ولا يستطيع فريقه الدخول.';
+
+  @override
+  String get boutiquePauseIt => 'إيقافه مؤقتًا';
+
+  @override
+  String get boutiquePauseHint => 'لا تُباع منتجاته حتى تعيد تشغيله.';
+
+  @override
+  String get boutiquePosition => 'ترتيبه في القائمة';
+
+  @override
+  String get boutiquePositionHint => 'الأرقام الأصغر أولًا. فارغ: في الآخر.';
+
+  @override
+  String get boutiqueSave => 'حفظ البوتيك';
+
+  @override
+  String get boutiqueAdded =>
+      'تمت إضافة البوتيك. أضف فريقه من لوحة التحكم ليتمكنوا من الدخول إلى لوحة الشركاء.';
+
+  @override
+  String get boutiquePlanNeeded => 'البوتيكات متاحة في باقات المتاجر المتعددة.';
+
+  @override
+  String get boutiqueNameRequired => 'أدخل اسم البوتيك.';
+
+  @override
+  String get boutiqueShareInvalid => 'أدخل حصتك من 0 إلى 50%.';
+
+  @override
+  String get boutiqueFixedInvalid => 'أدخل مبلغًا مثل 10 أو 10.50.';
+
+  @override
+  String get boutiquePhoneInvalid => 'أدخل رقم هاتف، أو اتركه فارغًا.';
+
+  @override
+  String get boutiquePositionInvalid => 'أدخل رقمًا صحيحًا من 0.';
+
+  @override
   String minutesAgo(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -5491,6 +5681,64 @@ class AppLocalizationsAr extends AppLocalizations {
       locale: localeName,
       other: 'حفظه $count',
       one: 'حفظه عميل واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boutiquesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count بوتيك',
+      many: '$count بوتيكًا',
+      few: '$count بوتيكات',
+      two: 'بوتيكان',
+      one: 'بوتيك واحد',
+      zero: 'لا بوتيكات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boutiquesOpenCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تعمل',
+      two: 'اثنان يعملان',
+      one: 'واحد يعمل',
+      zero: 'لا يعمل أي منها',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boutiqueProducts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count منتج',
+      many: '$count منتجًا',
+      few: '$count منتجات',
+      two: 'منتجان',
+      one: 'منتج واحد',
+      zero: 'لا منتجات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boutiqueStaff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عضو في الفريق',
+      many: '$count عضوًا في الفريق',
+      few: '$count أعضاء في الفريق',
+      two: 'عضوان في الفريق',
+      one: 'عضو واحد في الفريق',
+      zero: 'لا أحد في الفريق بعد',
     );
     return '$_temp0';
   }

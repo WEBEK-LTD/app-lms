@@ -14,7 +14,8 @@ import { richText } from "@/i18n/rich";
 import { kindOf, wordsOf } from "@/lib/app/kinds";
 import { siteMatch, siteRunsLine } from "@/lib/app/site-match";
 import { SETUP_STEPS, STEP_LABEL, nextStep, stepStatus, type SetupStep } from "@/lib/app/setup";
-import { contextCan, requireClient, type ClientContext } from "@/lib/auth/session";
+import { contextCan, getClientContext, requireClient, type ClientContext } from "@/lib/auth/session";
+import { clientBrand } from "@/lib/agencies/brand";
 import { AppDeletedNotice } from "@/components/app-deletion";
 import { contentNavOf } from "@/lib/app/kinds";
 import { pathPermission } from "@/lib/team/permissions";
@@ -48,7 +49,11 @@ import type { PublishingStore } from "@/lib/data/types";
 import { hasYallaWithoutApp } from "@/lib/yalla/access";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await dashboardText()).t("overview.title") };
+  const title = (await dashboardText()).t("overview.title");
+  // 92.8 The layout's title template reaches the pages under it, not this one beside it: a white-labelled agency's client sees its name here too.
+  const context = await getClientContext();
+  const brand = context ? await clientBrand(await getStore(), context.client) : null;
+  return { title: brand ? { absolute: `${title} · ${brand.name}` } : title };
 }
 
 /** One card of the overview: a small heading, what it says, and its links at the bottom. */

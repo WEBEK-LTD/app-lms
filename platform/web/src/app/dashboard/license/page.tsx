@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { clientSeesPayment } from "@/lib/agencies/seen";
 import Link from "next/link";
 import { cancelScheduledPlanAction, scheduleDowngradeAction } from "@/app/actions/billing";
 import { releaseSiteAction } from "@/app/actions/dashboard";
@@ -41,6 +42,7 @@ import { appStorage } from "@/lib/media/usage";
 import { wordsOf } from "@/lib/app/kinds";
 import { usesRestRoute } from "@/lib/app/rest-base";
 import { UsageSection, type AccountAppRow } from "./usage";
+import { AgencyPay } from "./agency-pay";
 import { PROVIDER_NAME } from "@/lib/payments/provider";
 import { getVisitorContact } from "@/lib/contact";
 import { appLabel, licensePageName, usesPlugin } from "@/lib/app/label";
@@ -89,7 +91,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   const text = await dashboardText();
   const { t, k, lang } = text;
   const date = (d: Date | null | undefined) => formatDate(d, lang);
-  const { released, payment, plan: wanted, plan_change: planChange, period: wantedPeriod, coupon: linkCoupon } = await searchParams;
+  const { released, payment, plan: wanted, plan_change: planChange, period: wantedPeriod, coupon: linkCoupon, sale: saleParam, reason: saleReason } = await searchParams;
   // 253 A code from an occasion's link ("Get the offer"), applied on the payment form; the server checks it again on payment.
   const couponFromLink = typeof linkCoupon === "string" && COUPON_CODE.test(normalizeCouponCode(linkCoupon)) ? normalizeCouponCode(linkCoupon) : null;
   // 133 The period the client looks at on the plan cards (and starts the payment form on).
@@ -122,7 +124,10 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   // 52 Paid into Yallapp's account with the gateway the team chose for plans (Kashier, in pounds); prices in the client's currency.
   const yallappAccount = await yallappPlanAccount(store, encryptionKey());
   const view = await priceView(store, client);
+  // 92.6 A client under an active agency pays its agency, at its prices: Yallapp's prices and card payment aren't offered here.
+  const viaAgency = client.agencyId ? await store.getAgency(client.agencyId).then((a) => (a?.status === "active" ? a : null)) : null;
   const priceOf = (id: Plan) => {
+    if (viaAgency) return t("agency.clientThrough", { agency: viaAgency.name });
     const shown = planPrice(plans[id], view);
     return shown.period ? `${shown.price} / ${k(shown.period)}` : shown.price;
   };
@@ -133,11 +138,11 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   });
   // 133 A lifetime plan is changed by the team: nothing to pay for here.
   const locked = lifetimeLocked(license);
-  const payable = yallappAccount && !locked ? cardPlanOptions(plans, await getSwitches(store), yallappAccount.provider, view, family, currentId) : [];
+  const payable = yallappAccount && !locked && !viaAgency ? cardPlanOptions(plans, await getSwitches(store), yallappAccount.provider, view, family, currentId) : [];
   const extras = (await platformSetting(store, "planExtras"))?.value ?? null;
   const limitDefs = cleanLimitDefs(extras);
   // 52 This app's card payments, with their receipts (before the first app exists, the account's).
-  const paid = (await store.listPlanPayments({ clientId: client.id, limit: 50 })).filter((p) => p.status === "paid" && p.appId === (app?.id ?? null)).slice(0, 20);
+  const paid = (await store.listPlanPayments({ clientId: client.id, limit: 50 })).filter((p) => p.status === "paid" && clientSeesPayment(p) && p.appId === (app?.id ?? null)).slice(0, 20);
   // 13.3 What paying for each plan does: an upgrade starts today with the old days credited, a downgrade waits for the end of the period.
   // 133 For each period the plan offers (a lifetime one is "for life").
   const noteFor = (info: PlanInfo, months: number) => {
@@ -278,7 +283,11 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
         status={<KitStatus tone={stateTone}>{k(ACCOUNT_STATE_LABEL[state])}</KitStatus>}
         description={app ? richText(t("license.app", { app: name }), { b: (chunk) => <span className="font-semibold text-(--sp-ink)">{chunk}</span> }) : undefined}
         next={
-          state === "pending" ? (
+          viaAgency && (state === "pending" || state === "expired") ? (
+            <KitNext icon="hourglass_top" tone="warn">
+              <a href="#agency-pay">{t("agency.clientHeroNext", { agency: viaAgency.name })}</a>
+            </KitNext>
+          ) : state === "pending" ? (
             <KitNext icon="hourglass_top" tone="warn">
               {richText(t(plugin ? (payable.length ? "license.notActivatedPay" : "license.notActivated") : payable.length ? "license.notActivatedPayPlan" : "license.notActivatedPlan"), tags)}
             </KitNext>
@@ -368,138 +377,142 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
         />
       ) : null}
 
-      <KitSection
-        id="change-plan"
-        titleId="h-change-plan"
-        title={currentId ? t("license.changePlan") : t("license.plans")}
-        description={
-          // 73 The account's country decides the currency shown (52.9).
-          <span data-country={client.country ?? ""}>
-            {richText(client.country ? t("license.pricesFor", { country: countryName(client.country, lang) }) : t("license.pricesHere"), {
-              account: (chunk) => <Link href="/dashboard/account#h-country">{chunk}</Link>,
-            })}
-          </span>
-        }
-        help={
-          <>
-            {active ? t("license.changeActive") : t("license.changeInactive")}{" "}
-            {/* 103R The pricing page shows the regular plans only. */}
-            {family === "regular" ? <Link href={localePath(lang, "/pricing")}>{t("license.compare")}</Link> : null}
-          </>
-        }
-        helpLabel={t("studioPage.helpSection")}
-      >
-        {scheduled && client.status !== "suspended" ? (
-          <form action={cancelScheduledPlanAction} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-(--sp-soft) px-4 py-3">
-            <input type="hidden" name="appId" value={app?.id ?? ""} />
-            <span className="text-[15px]">{richText(t("license.movingTo", { plan: effective[scheduled.plan].name, date: date(scheduled.at) }), tags)}</span>
-            <SubmitButton variant="secondary" className="h-9 px-3 text-sm">
-              {t("license.keep", { plan: planName(currentId, effective) })}
-            </SubmitButton>
-          </form>
-        ) : null}
-        {/* 133 How long to pay for: the cards show the period's price, what it comes to per month and the saving. */}
-        {periodsOffered.length > 1 ? (
-          <nav aria-label={t("license.periodsLabel")} className="flex w-fit max-w-full flex-wrap gap-1 rounded-2xl bg-(--sp-soft) p-1" data-period-tabs="">
-            {periodsOffered.map((key) => (
-              <Link
-                key={key}
-                href={licensePath(app, `?period=${key}#change-plan`)}
-                scroll={false}
-                aria-current={key === cardsPeriod ? "true" : undefined}
-                data-period={key}
-                className={`flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-sm font-semibold no-underline transition-colors ${
-                  key === cardsPeriod
-                    ? "bg-(--sp-surface) text-(--sp-ink) shadow-[0_1px_3px_rgba(14,13,36,0.12)] hover:text-(--sp-ink)"
-                    : "text-(--sp-muted) hover:text-(--sp-ink)"
-                } ${key === "lifetime" && key === cardsPeriod ? "ring-1 ring-ember/60" : ""}`}
-              >
-                {key === "lifetime" ? <Icon name="diamond" size={16} filled className="text-ember" /> : null}
-                {periodWord(key)}
-              </Link>
-            ))}
-          </nav>
-        ) : null}
-        <div className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))]">
-          {shownIds.map((id) => {
-            const plan = effective[id];
-            const periods = cardPeriodsOf.get(id)!;
-            const shownPeriod = periods.find((p) => p.key === cardsPeriod) ?? null;
-            const shown = shownPeriod ? { price: shownPeriod.price, period: shownPeriod.unit } : planPrice(plans[id], view);
-            const isCurrent = id === currentId;
-            const direction = currentId ? comparePlans(currentId, id, plans) : 1;
-            const canPay = payable.some((p) => p.id === id);
-            // The period chosen on the cards, when it isn't the plan's main one (the form starts there anyway).
-            const periodQuery = shownPeriod && shownPeriod.key !== mainPeriodOf(plans[id]) ? `&period=${shownPeriod.key}` : "";
-            return (
-              <div
-                key={id}
-                data-plan={id}
-                className={`flex flex-col gap-3 rounded-3xl p-5 ${isCurrent ? "bg-(--sp-soft) ring-1 ring-(--sp-line)" : "border border-(--sp-edge) bg-(--sp-surface)"}`}
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <bdi className="text-[17px] font-bold">{plan.name}</bdi>
-                  {isCurrent ? (
-                    <KitStatus tone="success">{t("license.currentPlan")}</KitStatus>
-                  ) : scheduled?.plan === id ? (
-                    <KitStatus tone="warn">{t("license.from", { date: date(scheduled.at) })}</KitStatus>
-                  ) : null}
-                </div>
-                <span className="text-[22px] leading-tight font-bold tracking-[-0.3px]">
-                  <bdi dir="ltr">{shown.price}</bdi>
-                  {shown.period ? <span className="text-sm font-normal tracking-normal text-(--sp-muted)"> / {k(shown.period)}</span> : null}
-                </span>
-                {shownPeriod?.perMonth || shownPeriod?.saving ? (
-                  <span className="flex flex-wrap items-center gap-1.5 text-[12px] text-(--sp-muted)" data-per-month="">
-                    {shownPeriod.perMonth ? <bdi>{t("license.perMonthIs", { price: shownPeriod.perMonth })}</bdi> : null}
-                    {shownPeriod.saving ? <span className="rounded-full bg-success-bg px-2 py-0.5 font-bold text-success">{t("license.save", { percent: shownPeriod.saving })}</span> : null}
+      {viaAgency ? <AgencyPay store={store} agency={viaAgency} client={client} app={app} license={license} text={text} sale={typeof saleParam === "string" ? saleParam : undefined} reason={typeof saleReason === "string" ? saleReason : undefined} /> : null}
+
+      {viaAgency ? null : (
+        <KitSection
+          id="change-plan"
+          titleId="h-change-plan"
+          title={currentId ? t("license.changePlan") : t("license.plans")}
+          description={
+            // 73 The account's country decides the currency shown (52.9).
+            <span data-country={client.country ?? ""}>
+              {richText(client.country ? t("license.pricesFor", { country: countryName(client.country, lang) }) : t("license.pricesHere"), {
+                account: (chunk) => <Link href="/dashboard/account#h-country">{chunk}</Link>,
+              })}
+            </span>
+          }
+          help={
+            <>
+              {active ? t("license.changeActive") : t("license.changeInactive")}{" "}
+              {/* 103R The pricing page shows the regular plans only. */}
+              {family === "regular" ? <Link href={localePath(lang, "/pricing")}>{t("license.compare")}</Link> : null}
+            </>
+          }
+          helpLabel={t("studioPage.helpSection")}
+        >
+          {scheduled && client.status !== "suspended" ? (
+            <form action={cancelScheduledPlanAction} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-(--sp-soft) px-4 py-3">
+              <input type="hidden" name="appId" value={app?.id ?? ""} />
+              <span className="text-[15px]">{richText(t("license.movingTo", { plan: effective[scheduled.plan].name, date: date(scheduled.at) }), tags)}</span>
+              <SubmitButton variant="secondary" className="h-9 px-3 text-sm">
+                {t("license.keep", { plan: planName(currentId, effective) })}
+              </SubmitButton>
+            </form>
+          ) : null}
+          {/* 133 How long to pay for: the cards show the period's price, what it comes to per month and the saving. */}
+          {periodsOffered.length > 1 ? (
+            <nav aria-label={t("license.periodsLabel")} className="flex w-fit max-w-full flex-wrap gap-1 rounded-2xl bg-(--sp-soft) p-1" data-period-tabs="">
+              {periodsOffered.map((key) => (
+                <Link
+                  key={key}
+                  href={licensePath(app, `?period=${key}#change-plan`)}
+                  scroll={false}
+                  aria-current={key === cardsPeriod ? "true" : undefined}
+                  data-period={key}
+                  className={`flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-sm font-semibold no-underline transition-colors ${
+                    key === cardsPeriod
+                      ? "bg-(--sp-surface) text-(--sp-ink) shadow-[0_1px_3px_rgba(14,13,36,0.12)] hover:text-(--sp-ink)"
+                      : "text-(--sp-muted) hover:text-(--sp-ink)"
+                  } ${key === "lifetime" && key === cardsPeriod ? "ring-1 ring-ember/60" : ""}`}
+                >
+                  {key === "lifetime" ? <Icon name="diamond" size={16} filled className="text-ember" /> : null}
+                  {periodWord(key)}
+                </Link>
+              ))}
+            </nav>
+          ) : null}
+          <div className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))]">
+            {shownIds.map((id) => {
+              const plan = effective[id];
+              const periods = cardPeriodsOf.get(id)!;
+              const shownPeriod = periods.find((p) => p.key === cardsPeriod) ?? null;
+              const shown = shownPeriod ? { price: shownPeriod.price, period: shownPeriod.unit } : planPrice(plans[id], view);
+              const isCurrent = id === currentId;
+              const direction = currentId ? comparePlans(currentId, id, plans) : 1;
+              const canPay = payable.some((p) => p.id === id);
+              // The period chosen on the cards, when it isn't the plan's main one (the form starts there anyway).
+              const periodQuery = shownPeriod && shownPeriod.key !== mainPeriodOf(plans[id]) ? `&period=${shownPeriod.key}` : "";
+              return (
+                <div
+                  key={id}
+                  data-plan={id}
+                  className={`flex flex-col gap-3 rounded-3xl p-5 ${isCurrent ? "bg-(--sp-soft) ring-1 ring-(--sp-line)" : "border border-(--sp-edge) bg-(--sp-surface)"}`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <bdi className="text-[17px] font-bold">{plan.name}</bdi>
+                    {isCurrent ? (
+                      <KitStatus tone="success">{t("license.currentPlan")}</KitStatus>
+                    ) : scheduled?.plan === id ? (
+                      <KitStatus tone="warn">{t("license.from", { date: date(scheduled.at) })}</KitStatus>
+                    ) : null}
+                  </div>
+                  <span className="text-[22px] leading-tight font-bold tracking-[-0.3px]">
+                    <bdi dir="ltr">{shown.price}</bdi>
+                    {shown.period ? <span className="text-sm font-normal tracking-normal text-(--sp-muted)"> / {k(shown.period)}</span> : null}
                   </span>
-                ) : null}
-                <ul className="m-0 flex list-none flex-col gap-1.5 border-t border-(--sp-line-soft) p-0 pt-3 text-[13px] text-(--sp-muted)">
-                  {planLines(plan, text, limitDefs).map((line) => (
-                    <li key={line} className="flex items-start gap-2">
-                      <Icon name="check" size={16} className="mt-px text-success" />
-                      {/* 133 A limit the team named in English keeps its order on an Arabic page. */}
-                      <bdi className="min-w-0">{line}</bdi>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-auto pt-1">
-                  {isCurrent ? null : active && direction < 0 && !locked ? (
-                    scheduled?.plan === id ? null : (
-                      <form action={scheduleDowngradeAction}>
-                        <input type="hidden" name="appId" value={app?.id ?? ""} />
-                        <input type="hidden" name="plan" value={id} />
-                        <SubmitButton variant="secondary" className="min-h-10 w-full px-3 py-1.5 text-sm leading-snug">
-                          {t("license.switchAtEnd")}
-                        </SubmitButton>
-                      </form>
-                    )
-                  ) : canPay ? (
-                    <Link href={licensePath(app, `?plan=${id}${periodQuery}#renew`)} className={`${direction > 0 ? btn.primary : btn.secondary} h-10 w-full px-3 text-sm`}>
-                      {direction > 0 && currentId ? (
-                        <>
-                          <Icon name="upgrade" size={18} />
-                          {t("license.upgradeTo", { plan: plan.name })}
-                        </>
-                      ) : (
-                        t("license.choose", { plan: plan.name })
-                      )}
-                    </Link>
-                  ) : (
-                    <a href={contact.whatsappUrl} className={`${kit.quiet} w-full`}>
-                      {t("license.askWhatsapp")}
-                    </a>
-                  )}
+                  {shownPeriod?.perMonth || shownPeriod?.saving ? (
+                    <span className="flex flex-wrap items-center gap-1.5 text-[12px] text-(--sp-muted)" data-per-month="">
+                      {shownPeriod.perMonth ? <bdi>{t("license.perMonthIs", { price: shownPeriod.perMonth })}</bdi> : null}
+                      {shownPeriod.saving ? <span className="rounded-full bg-success-bg px-2 py-0.5 font-bold text-success">{t("license.save", { percent: shownPeriod.saving })}</span> : null}
+                    </span>
+                  ) : null}
+                  <ul className="m-0 flex list-none flex-col gap-1.5 border-t border-(--sp-line-soft) p-0 pt-3 text-[13px] text-(--sp-muted)">
+                    {planLines(plan, text, limitDefs).map((line) => (
+                      <li key={line} className="flex items-start gap-2">
+                        <Icon name="check" size={16} className="mt-px text-success" />
+                        {/* 133 A limit the team named in English keeps its order on an Arabic page. */}
+                        <bdi className="min-w-0">{line}</bdi>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-auto pt-1">
+                    {isCurrent ? null : active && direction < 0 && !locked ? (
+                      scheduled?.plan === id ? null : (
+                        <form action={scheduleDowngradeAction}>
+                          <input type="hidden" name="appId" value={app?.id ?? ""} />
+                          <input type="hidden" name="plan" value={id} />
+                          <SubmitButton variant="secondary" className="min-h-10 w-full px-3 py-1.5 text-sm leading-snug">
+                            {t("license.switchAtEnd")}
+                          </SubmitButton>
+                        </form>
+                      )
+                    ) : canPay ? (
+                      <Link href={licensePath(app, `?plan=${id}${periodQuery}#renew`)} className={`${direction > 0 ? btn.primary : btn.secondary} h-10 w-full px-3 text-sm`}>
+                        {direction > 0 && currentId ? (
+                          <>
+                            <Icon name="upgrade" size={18} />
+                            {t("license.upgradeTo", { plan: plan.name })}
+                          </>
+                        ) : (
+                          t("license.choose", { plan: plan.name })
+                        )}
+                      </Link>
+                    ) : (
+                      <a href={contact.whatsappUrl} className={`${kit.quiet} w-full`}>
+                        {t("license.askWhatsapp")}
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
-      </KitSection>
+              );
+            })}
+          </div>
+        </KitSection>
+      )}
 
       {/* 133 Sold for life: its own card, dark with ember, to stand out. */}
-      {lifetimePlans.length && !locked ? (
+      {lifetimePlans.length && !locked && !viaAgency ? (
         <LifetimeOffer
           eyebrow={t("license.lifetimeEyebrow")}
           title={t("license.lifetimeTitle")}

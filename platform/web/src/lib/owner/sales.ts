@@ -290,7 +290,7 @@ function orderJson(ctx: OwnerContext, order: CatalogOrder, extras: OrderExtras) 
     customer,
     // 132 Where it goes and who takes it, the place's pin; what the total is made of.
     deliver_to: deliverToJson(order, customer),
-    amounts: orderAmountsJson(order),
+    amounts: orderAmountsJson(order, extras.lang),
     created_at: order.createdAt.toISOString(),
     paid_at: iso(order.paidAt),
     // 131 The delivery day and slot, the sender and the recipient, the card, and the shipping's zone and fee.

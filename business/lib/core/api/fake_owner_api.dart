@@ -7,13 +7,14 @@ import 'models.dart';
 import 'shop_models.dart';
 import 'owner_api.dart';
 
+part 'fake_boutiques_api.dart';
 part 'fake_studio_api.dart';
 
 /// 59 The Owner API in memory: sample apps of every kind, with the rules the
 /// contract describes (features per app, next statuses, check-in outcomes,
 /// limits). The widget tests drive it, and `--dart-define=YB_DEMO=true` runs
 /// the app on it.
-class FakeOwnerApi with _FakeStudio implements OwnerApi {
+class FakeOwnerApi with _FakeStudio, _FakeBoutiques implements OwnerApi {
   FakeOwnerApi({DateTime? now, this.latency = Duration.zero})
     : now = now ?? DateTime.now() {
     _seed();
@@ -68,6 +69,7 @@ class FakeOwnerApi with _FakeStudio implements OwnerApi {
   var preferences = const PushPreferences({});
   String? pushToken;
   final updatesList = <Update>[];
+  @override
   final _orders = <String, List<Order>>{};
 
   /// 272 The website's WooCommerce orders, by app (addSiteShop).
@@ -77,6 +79,7 @@ class FakeOwnerApi with _FakeStudio implements OwnerApi {
   final _tickets = <String, ({int eventId, String holder, DateTime? usedAt})>{};
   final _donations = <String, List<Donation>>{};
   final _campaigns = <String, List<CampaignTotals>>{};
+  @override
   final _products = <String, List<Product>>{};
   final _courses = <String, List<Course>>{};
   final _articles = <String, List<Article>>{};
@@ -134,6 +137,8 @@ class FakeOwnerApi with _FakeStudio implements OwnerApi {
   static const schoolId = _FakeStudio.schoolId;
   // 132 A Studio store with the gift checkout.
   static const flowersId = _FakeStudio.flowersId;
+  // 289 A clothes store with boutiques selling in it.
+  static const maaradId = _FakeBoutiques.maaradId;
 
   @override
   List<AppSummary> get _appsForVip => apps;
@@ -394,11 +399,14 @@ class FakeOwnerApi with _FakeStudio implements OwnerApi {
     );
     // 125 The Studio apps.
     apps.addAll(_studioApps());
+    // 289 Maarad and its boutiques.
+    apps.add(_maaradApp(plan));
     _seedCommunity();
     _seedGym();
     _seedStudio();
     _seedRequests();
     _orders[flowersId] = _flowerOrders();
+    _seedBoutiques();
 
     devicesList
       ..clear()

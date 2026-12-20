@@ -5012,9 +5012,29 @@ export const APP_STRING_NOTES: Record<string, { en?: string; ar: string; tr: str
     ar: "تبويب السيارات المحفوظة.",
     tr: "Kaydedilen arabalar sekmesi.",
   },
+  "289.14 A store's \"Buy X, get Y\" offers: the badge on the products they cover, and what each one saves in the cart.": {
+    en: "A store's “Buy X, get Y” offers: the badge on the products they cover, and what each one saves in the cart.",
+    ar: "عروض المتجر «اشترِ X واحصل على Y»: الشارة على المنتجات التي تشملها، وما يوفّره كل عرض في السلة.",
+    tr: "Mağazanın “X al, Y kazan” kampanyaları: kapsadıkları ürünlerdeki rozet ve her birinin sepette kazandırdığı tutar.",
+  },
   "289 A store's boutiques (a clothes marketplace): their list, a boutique's screen, the product page's chip and the cart's groups.": {
     ar: "بوتيكات المتجر (متجر ملابس متعدد البائعين): قائمتها، وصفحة البوتيك، وشارته في صفحة المنتج، ومجموعاته في السلة.",
     tr: "Mağazanın butikleri (çok satıcılı bir giyim mağazası): listeleri, butik ekranı, ürün sayfasındaki etiketi ve sepetteki grupları.",
+  },
+  "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.": {
+    en: "The shop's spin wheel: its screen, its banner on a page and the discount code a customer wins.",
+    ar: "عجلة الحظ في المتجر: شاشتها، وشريطها في إحدى الصفحات، ورمز الخصم الذي يربحه العميل.",
+    tr: "Mağazanın şans çarkı: ekranı, bir sayfadaki bandı ve müşterinin kazandığı indirim kodu.",
+  },
+  "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.": {
+    en: "Group buying: the group price on a product's page, joining and leaving a group, My groups and paying a group's order.",
+    ar: "الشراء الجماعي: سعر المجموعة في صفحة المنتج، والانضمام إلى مجموعة ومغادرتها، ومجموعاتي، ودفع طلب المجموعة.",
+    tr: "Grup alımı: ürün sayfasındaki grup fiyatı, bir gruba katılmak ve ayrılmak, Gruplarım ve bir grup siparişini ödemek.",
+  },
+  "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.": {
+    en: "The shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a page.",
+    ar: "التسوق المباشر في المتجر: شاشته مع الفيديو والمنتجات المعروضة، والتذكير قبل بدئه، وشريطه في إحدى الصفحات.",
+    tr: "Mağazanın canlı alışverişi: videosu ve gösterilen ürünlerle ekranı, başlamadan önceki hatırlatma ve bir sayfadaki bandı.",
   },
   "260 What the notifications screen says in a car showroom app when there are none.": {
     ar: "ما تقوله شاشة الإشعارات في تطبيق معرض سيارات حين لا توجد إشعارات.",

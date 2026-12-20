@@ -28,6 +28,12 @@ import type {
 } from "./types";
 // 106.12 Studio Market discounts
 import type { MarketDiscount, MarketDiscountKind } from "./types";
+import type { Agency, AgencyAddressPatch, AgencyApplication, AgencyApplicationStatus, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencySale } from "./types";
+import type { CatalogOrderLine } from "./types";
+import type { StoreWheel, StoreWheelSpin } from "./types";
+import type { StoreLive, StoreLiveReminder } from "./types";
+import type { StoreGroup, StoreGroupDeal, StoreGroupJoin, StoreGroupMember, StoreGroupMemberOutcome, StoreGroupPlace, StoreGroupStatus } from "./types";
+import { cancelledVendors } from "./vendor-parts";
 import { createHash } from "node:crypto";
 import { and, asc, count, desc, eq, getTableColumns, getTableName, gt, gte, inArray, is, isNotNull, isNull, like, lt, lte, ne, not, or, sql, type SQL } from "drizzle-orm";
 import { drizzle, type MySql2Database } from "drizzle-orm/mysql2";
@@ -135,7 +141,7 @@ import { rentalHoldsOn, testDriveWindow } from "../showroom/holds";
 import { inquiryData, rentalData, sellData, testDriveData, vehicleData, type ShowroomInquiryData, type ShowroomRentalData, type ShowroomSellData, type ShowroomTestDriveData, type ShowroomVehicleData } from "../showroom/rows";
 import { alertData, bookingColumns, bookingData, flightData, hotelData, reviewData, roomData, type TravelAlertData, type TravelBookingData, type TravelFlightData, type TravelHotelData, type TravelReviewData, type TravelRoomData } from "../travel/rows";
 import type { AppDeletion, AppDeletionStatus, AppMoveRequest, AppMoveStatus, KeptBillingRecord } from "./types";
-import type { AppStory, GiftOccasion, StoreDelivery, StoreFlashSale, StorePlatformOrder, StorePlatformOrderStatus } from "./types";
+import type { AppStory, GiftOccasion, StoreDelivery, StoreFlashSale, StoreOffer, StorePlatformOrder, StorePlatformOrderStatus } from "./types";
 import type { AppFirebaseApp, FirebaseAppPlatform, FirebaseAppVariant, FirebaseProject, PlatformKeyPurpose, PlatformSigningKey } from "./types";
 import { firebaseAppOrder } from "../firebase/order";
 import type { CourierAccount, CourierChallenge, CourierDevice, CourierDevicePatch } from "./types";
@@ -345,6 +351,28 @@ import type { TradeInRequest, TradeInStatus } from "./types";
 type Db = MySql2Database<typeof schema>;
 /** 126 A transaction, for the helpers that run inside one. */
 type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
+
+/** Cancelled order lines' quantities back in stock (the product's and its variation's), and off their sales. */
+async function restockLines(tx: Tx, appId: string, lines: CatalogOrderLine[]): Promise<void> {
+  const p = schema.catalogProducts;
+  for (const line of lines) {
+    await tx
+      .update(p)
+      .set({
+        salesCount: sql`greatest(${p.salesCount} - ${line.quantity}, 0)`,
+        stock: sql`case when ${p.stock} is null then null else ${p.stock} + ${line.quantity} end`,
+      })
+      .where(and(eq(p.appId, appId), eq(p.id, line.productId)));
+    // The variation's own stock, in the product's row (locked while it changes).
+    if (line.variantId === undefined) continue;
+    const [row] = await tx.select({ variants: p.variants }).from(p).where(and(eq(p.appId, appId), eq(p.id, line.productId))).for("update");
+    const variant = row?.variants?.items.find((v) => v.id === line.variantId);
+    if (row?.variants && variant && variant.stock !== null) {
+      variant.stock += line.quantity;
+      await tx.update(p).set({ variants: row.variants }).where(and(eq(p.appId, appId), eq(p.id, line.productId)));
+    }
+  }
+}
 
 /** 27 Rolls a class booking back when the class has no spot left. */
 class ClassFullError extends Error {}
@@ -558,7 +586,209 @@ export class MysqlStore implements DataStore {
     await this.run((db) => db.update(schema.clients).set({ ...patch, updatedAt: now }).where(eq(schema.clients.id, id)));
   }
 
-  async listSetupRequests(): Promise<SetupRequestRow[]> {
+  // 92 Agencies
+
+  async createAgency(input: AgencyInput, now: Date): Promise<Agency | null> {
+    const agency: Agency = { ...input, id: newId(), createdAt: now, updatedAt: now, endedAt: null, sales: null, brand: null, whiteLabelOn: false, domain: null, domainLive: false, subdomain: null, messaging: null };
+    try {
+      await this.run((db) => db.insert(schema.agencies).values(agency));
+    } catch (error) {
+      // One agency per account (agencies_client_unique).
+      if (errorCode(error) === "ER_DUP_ENTRY") return null;
+      throw error;
+    }
+    return agency;
+  }
+
+  async getAgency(id: string): Promise<Agency | null> {
+    const rows = await this.run((db) => db.select().from(schema.agencies).where(eq(schema.agencies.id, id)).limit(1));
+    return rows[0] ?? null;
+  }
+
+  async getAgencyByClient(clientId: string): Promise<Agency | null> {
+    const rows = await this.run((db) => db.select().from(schema.agencies).where(eq(schema.agencies.clientId, clientId)).limit(1));
+    return rows[0] ?? null;
+  }
+
+  async listAgencies(): Promise<Agency[]> {
+    return this.run((db) => db.select().from(schema.agencies).orderBy(asc(schema.agencies.name), asc(schema.agencies.id)));
+  }
+
+  async updateAgency(id: string, patch: AgencyPatch, now: Date): Promise<void> {
+    await this.run((db) => db.update(schema.agencies).set({ ...patch, updatedAt: now }).where(eq(schema.agencies.id, id)));
+  }
+
+  async setAgencyAddress(id: string, patch: AgencyAddressPatch, now: Date): Promise<boolean> {
+    const current = await this.getAgency(id);
+    if (!current) return false;
+    // A new domain waits for our team again.
+    const domainLive = patch.domain !== undefined && patch.domain !== current.domain ? { domainLive: false } : {};
+    try {
+      await this.run((db) => db.update(schema.agencies).set({ ...patch, ...domainLive, updatedAt: now }).where(eq(schema.agencies.id, id)));
+    } catch (error) {
+      // Another agency has it (agencies_domain_unique, agencies_subdomain_unique).
+      if (errorCode(error) === "ER_DUP_ENTRY") return false;
+      throw error;
+    }
+    return true;
+  }
+
+  async getAgencyByDomain(domain: string): Promise<Agency | null> {
+    const rows = await this.run((db) => db.select().from(schema.agencies).where(eq(schema.agencies.domain, domain)).limit(1));
+    return rows[0] ?? null;
+  }
+
+  async getAgencyBySubdomain(subdomain: string): Promise<Agency | null> {
+    const rows = await this.run((db) => db.select().from(schema.agencies).where(eq(schema.agencies.subdomain, subdomain)).limit(1));
+    return rows[0] ?? null;
+  }
+
+  async listAgencyClients(agencyId: string): Promise<Client[]> {
+    return this.run((db) => db.select().from(schema.clients).where(eq(schema.clients.agencyId, agencyId)).orderBy(asc(schema.clients.createdAt), asc(schema.clients.id)));
+  }
+
+  async listAgencyLedger(agencyId: string, limit: number): Promise<AgencyLedgerEntry[]> {
+    const t = schema.agencyLedger;
+    return this.run((db) => db.select().from(t).where(eq(t.agencyId, agencyId)).orderBy(desc(t.createdAt), desc(t.id)).limit(limit));
+  }
+
+  async agencyBalances(agencyId: string): Promise<Record<string, number>> {
+    const t = schema.agencyLedger;
+    const rows = await this.run((db) => db.select({ currency: t.currency, sum: sql<string>`sum(${t.amountCents})` }).from(t).where(eq(t.agencyId, agencyId)).groupBy(t.currency));
+    return Object.fromEntries(rows.map((r) => [r.currency, Number(r.sum ?? 0)]));
+  }
+
+  async addAgencyLedgerEntry(entry: AgencyLedgerEntry): Promise<boolean> {
+    try {
+      await this.run((db) => db.insert(schema.agencyLedger).values(entry));
+      return true;
+    } catch (error) {
+      // A card top-up confirmed twice: its payment has its line already.
+      if (errorCode(error) === "ER_DUP_ENTRY" || errorCode(error) === "ER_NO_REFERENCED_ROW_2") return false;
+      throw error;
+    }
+  }
+
+  async payFromAgencyBalance(entry: AgencyLedgerEntry, payment: PlanPayment): Promise<boolean> {
+    if (entry.amountCents >= 0) return false;
+    const t = schema.agencyLedger;
+    return this.run((db) =>
+      db.transaction(async (tx) => {
+        // The agency's row is locked until the line is saved: two plans paid at once are counted one after the other.
+        const [agency] = await tx.select({ id: schema.agencies.id }).from(schema.agencies).where(eq(schema.agencies.id, entry.agencyId)).for("update");
+        if (!agency) return false;
+        const [row] = await tx
+          .select({ sum: sql<string | null>`sum(${t.amountCents})` })
+          .from(t)
+          .where(and(eq(t.agencyId, entry.agencyId), eq(t.currency, entry.currency)));
+        if (Number(row?.sum ?? 0) + entry.amountCents < 0) return false;
+        await tx.insert(schema.planPayments).values(payment);
+        await tx.insert(t).values({ ...entry, planPaymentId: payment.id });
+        return true;
+      }),
+    );
+  }
+
+// 92.6 Clients' plans paid to their agency.
+
+  async createAgencySale(sale: AgencySale): Promise<void> {
+    await this.run((db) => db.insert(schema.agencySales).values(sale));
+  }
+
+  async getAgencySale(id: string): Promise<AgencySale | null> {
+    const rows = await this.run((db) => db.select().from(schema.agencySales).where(eq(schema.agencySales.id, id)).limit(1));
+    return rows[0] ?? null;
+  }
+
+  async getAgencySaleByToken(tokenHash: string): Promise<AgencySale | null> {
+    const rows = await this.run((db) => db.select().from(schema.agencySales).where(eq(schema.agencySales.tokenHash, tokenHash)).limit(1));
+    return rows[0] ?? null;
+  }
+
+  async listAgencySales(input: { agencyId?: string; clientId?: string; appId?: string; limit: number }): Promise<AgencySale[]> {
+    const t = schema.agencySales;
+    return this.run((db) =>
+      db
+        .select()
+        .from(t)
+        .where(and(input.agencyId ? eq(t.agencyId, input.agencyId) : undefined, input.clientId ? eq(t.clientId, input.clientId) : undefined, input.appId ? eq(t.appId, input.appId) : undefined))
+        .orderBy(desc(t.createdAt), desc(t.id))
+        .limit(input.limit),
+    );
+  }
+
+  async settleAgencySale(id: string, patch: { status: "paid" | "cancelled" | "failed"; paymentId?: string | null; confirmedBy?: string | null }, now: Date): Promise<boolean> {
+    const t = schema.agencySales;
+    const [result] = await this.run((db) =>
+      db
+        .update(t)
+        .set({
+          status: patch.status,
+          ...(patch.paymentId != null ? { paymentId: patch.paymentId } : {}),
+          ...(patch.confirmedBy != null ? { confirmedBy: patch.confirmedBy } : {}),
+          ...(patch.status === "paid" ? { paidAt: now } : {}),
+        })
+        .where(and(eq(t.id, id), eq(t.status, "pending"))),
+    );
+    return result.affectedRows === 1;
+  }
+
+  async startAgencySale(id: string, planPaymentId: string, now: Date): Promise<boolean> {
+    const t = schema.agencySales;
+    try {
+      const [result] = await this.run((db) =>
+        db
+          .update(t)
+          .set({ planPaymentId, startedAt: now })
+          .where(and(eq(t.id, id), eq(t.status, "paid"), isNull(t.planPaymentId))),
+      );
+      return result.affectedRows === 1;
+    } catch (error) {
+      // The payment started another sale's plan already (agency_sales_payment_unique).
+      if (errorCode(error) === "ER_DUP_ENTRY") return false;
+      throw error;
+    }
+  }
+
+  // 92.11 Applications from the resellers page.
+
+  async createAgencyApplication(application: AgencyApplication): Promise<void> {
+    await this.run((db) => db.insert(schema.agencyApplications).values(application));
+  }
+
+  async getAgencyApplication(id: string): Promise<AgencyApplication | null> {
+    const rows = await this.run((db) => db.select().from(schema.agencyApplications).where(eq(schema.agencyApplications.id, id)).limit(1));
+    return rows[0] ?? null;
+  }
+
+  async listAgencyApplications(input: { status?: AgencyApplicationStatus; limit: number }): Promise<AgencyApplication[]> {
+    const t = schema.agencyApplications;
+    return this.run((db) =>
+      db
+        .select()
+        .from(t)
+        .where(input.status ? eq(t.status, input.status) : undefined)
+        .orderBy(desc(t.createdAt), desc(t.id))
+        .limit(input.limit),
+    );
+  }
+
+  async countAgencyApplications(): Promise<Record<AgencyApplicationStatus, number>> {
+    const t = schema.agencyApplications;
+    const rows = await this.run((db) => db.select({ status: t.status, n: count() }).from(t).groupBy(t.status));
+    const counts: Record<AgencyApplicationStatus, number> = { new: 0, contacted: 0, accepted: 0, declined: 0 };
+    for (const row of rows) if (row.status in counts) counts[row.status] = Number(row.n);
+    return counts;
+  }
+
+  async setAgencyApplicationStatus(id: string, patch: { status: AgencyApplicationStatus; by: string }, now: Date): Promise<boolean> {
+    const t = schema.agencyApplications;
+    const [result] = await this.run((db) => db.update(t).set({ status: patch.status, statusBy: patch.by, statusAt: now }).where(eq(t.id, id)));
+    // Nothing changed is still a match when the application is there.
+    return result.affectedRows > 0 || (await this.getAgencyApplication(id)) !== null;
+  }
+
+    async listSetupRequests(): Promise<SetupRequestRow[]> {
     const rows = await this.run((db) =>
       db
         .select({ client: schema.clients, user: schema.users, app: schema.apps })
@@ -1635,6 +1865,37 @@ export class MysqlStore implements DataStore {
     }
   }
 
+  // 289.14 "Buy X, get Y" offers
+
+  async listStoreOffers(appId: string): Promise<StoreOffer[]> {
+    const t = schema.storeOffers;
+    return this.run((db) => db.select().from(t).where(eq(t.appId, appId)).orderBy(desc(t.id)));
+  }
+
+  async getStoreOffer(appId: string, id: number): Promise<StoreOffer | null> {
+    const t = schema.storeOffers;
+    const [row] = await this.run((db) => db.select().from(t).where(and(eq(t.appId, appId), eq(t.id, id))).limit(1));
+    return row ?? null;
+  }
+
+  async createStoreOffer(input: Omit<StoreOffer, "id">): Promise<StoreOffer> {
+    const [result] = await this.run((db) => db.insert(schema.storeOffers).values(input));
+    return { ...input, id: Number(result.insertId) };
+  }
+
+  async updateStoreOffer(appId: string, id: number, patch: Partial<Omit<StoreOffer, "id" | "appId" | "createdAt">>): Promise<boolean> {
+    const t = schema.storeOffers;
+    if (!(await this.getStoreOffer(appId, id))) return false;
+    if (Object.keys(patch).length > 0) await this.run((db) => db.update(t).set(patch).where(and(eq(t.appId, appId), eq(t.id, id))));
+    return true;
+  }
+
+  async deleteStoreOffer(appId: string, id: number): Promise<boolean> {
+    const t = schema.storeOffers;
+    const [result] = await this.run((db) => db.delete(t).where(and(eq(t.appId, appId), eq(t.id, id))));
+    return result.affectedRows > 0;
+  }
+
   // 131 The flower shop
 
   private flashSaleOf(row: typeof schema.storeFlashSales.$inferSelect): StoreFlashSale {
@@ -1824,6 +2085,396 @@ export class MysqlStore implements DataStore {
     await this.run((db) => db.delete(t).where(and(eq(t.appId, appId), eq(t.id, id))));
   }
 
+  // 289.15 The shop's spin wheel.
+
+  async getStoreWheel(appId: string): Promise<StoreWheel | null> {
+    const t = schema.storeWheels;
+    const [row] = await this.run((db) => db.select().from(t).where(eq(t.appId, appId)).limit(1));
+    return row ?? null;
+  }
+
+  async saveStoreWheel(wheel: StoreWheel): Promise<void> {
+    const { appId: _appId, ...rest } = wheel;
+    void _appId;
+    await this.run((db) => db.insert(schema.storeWheels).values(wheel).onDuplicateKeyUpdate({ set: rest }));
+  }
+
+  async listStoreWheelSpins(appId: string, options: { userId?: number; limit: number }): Promise<StoreWheelSpin[]> {
+    const t = schema.storeWheelSpins;
+    const where = options.userId === undefined ? eq(t.appId, appId) : and(eq(t.appId, appId), eq(t.userId, options.userId));
+    return this.run((db) => db.select().from(t).where(where).orderBy(desc(t.id)).limit(options.limit));
+  }
+
+  async addStoreWheelSpin(input: Omit<StoreWheelSpin, "id">): Promise<StoreWheelSpin | null> {
+    try {
+      const [result] = await this.run((db) => db.insert(schema.storeWheelSpins).values(input));
+      return { ...input, id: Number(result.insertId) };
+    } catch (error) {
+      // The customer's turn was taken by another spin at the same moment.
+      if (errorCode(error) === "ER_DUP_ENTRY") return null;
+      throw error;
+    }
+  }
+
+  async countStoreWheelSpins(appId: string): Promise<{ spins: number; wins: number }> {
+    const t = schema.storeWheelSpins;
+    const [row] = await this.run((db) => db.select({ spins: count(), wins: count(t.code) }).from(t).where(eq(t.appId, appId)));
+    return { spins: Number(row?.spins ?? 0), wins: Number(row?.wins ?? 0) };
+  }
+
+  async listStoreWheelCouponIds(appId: string): Promise<number[]> {
+    const t = schema.storeWheelSpins;
+    const rows = await this.run((db) => db.select({ couponId: t.couponId }).from(t).where(and(eq(t.appId, appId), isNotNull(t.couponId))));
+    return rows.map((r) => r.couponId!);
+  }
+
+  // 289.16 Group buying.
+
+  async listStoreGroupDeals(appId: string): Promise<StoreGroupDeal[]> {
+    const t = schema.storeGroupDeals;
+    return this.run((db) => db.select().from(t).where(eq(t.appId, appId)).orderBy(desc(t.id)));
+  }
+
+  async getStoreGroupDeal(appId: string, id: number): Promise<StoreGroupDeal | null> {
+    const t = schema.storeGroupDeals;
+    const [row] = await this.run((db) => db.select().from(t).where(and(eq(t.appId, appId), eq(t.id, id))).limit(1));
+    return row ?? null;
+  }
+
+  async createStoreGroupDeal(input: Omit<StoreGroupDeal, "id">): Promise<StoreGroupDeal> {
+    const [result] = await this.run((db) => db.insert(schema.storeGroupDeals).values(input));
+    return { ...input, id: Number(result.insertId) };
+  }
+
+  async updateStoreGroupDeal(appId: string, id: number, patch: Partial<Omit<StoreGroupDeal, "id" | "appId" | "createdAt">>): Promise<boolean> {
+    const t = schema.storeGroupDeals;
+    if (!(await this.getStoreGroupDeal(appId, id))) return false;
+    if (Object.keys(patch).length > 0) await this.run((db) => db.update(t).set(patch).where(and(eq(t.appId, appId), eq(t.id, id))));
+    return true;
+  }
+
+  /** Groups with how many members each has. */
+  private async withMemberCounts(db: Db | Tx, rows: (typeof schema.storeGroups.$inferSelect)[]): Promise<StoreGroup[]> {
+    if (rows.length === 0) return [];
+    const m = schema.storeGroupMembers;
+    const counts = await db
+      .select({ groupId: m.groupId, n: count() })
+      .from(m)
+      .where(
+        inArray(
+          m.groupId,
+          rows.map((r) => r.id),
+        ),
+      )
+      .groupBy(m.groupId);
+    const by = new Map(counts.map((c) => [c.groupId, Number(c.n)]));
+    return rows.map((r) => ({ ...r, memberCount: by.get(r.id) ?? 0 }));
+  }
+
+  async getStoreGroup(appId: string, id: number): Promise<StoreGroup | null> {
+    const t = schema.storeGroups;
+    const [group] = await this.run(async (db) => this.withMemberCounts(db, await db.select().from(t).where(and(eq(t.appId, appId), eq(t.id, id))).limit(1)));
+    return group ?? null;
+  }
+
+  async listStoreGroups(appId: string, filter: { dealIds?: number[]; statuses?: StoreGroupStatus[]; ids?: number[]; limit: number }): Promise<StoreGroup[]> {
+    const t = schema.storeGroups;
+    if ((filter.dealIds && filter.dealIds.length === 0) || (filter.statuses && filter.statuses.length === 0) || (filter.ids && filter.ids.length === 0)) return [];
+    const where = and(
+      eq(t.appId, appId),
+      filter.dealIds ? inArray(t.dealId, filter.dealIds) : undefined,
+      filter.statuses ? inArray(t.status, filter.statuses) : undefined,
+      filter.ids ? inArray(t.id, filter.ids) : undefined,
+    );
+    return this.run(async (db) => this.withMemberCounts(db, await db.select().from(t).where(where).orderBy(desc(t.id)).limit(filter.limit)));
+  }
+
+  async listStoreGroupMembers(appId: string, groupIds: number[]): Promise<StoreGroupMember[]> {
+    const t = schema.storeGroupMembers;
+    if (groupIds.length === 0) return [];
+    return this.run((db) => db.select().from(t).where(and(eq(t.appId, appId), inArray(t.groupId, groupIds))).orderBy(asc(t.id)));
+  }
+
+  async listStoreGroupMemberships(appId: string, userId: number, limit: number): Promise<StoreGroupMember[]> {
+    const t = schema.storeGroupMembers;
+    return this.run((db) => db.select().from(t).where(and(eq(t.appId, appId), eq(t.userId, userId))).orderBy(desc(t.id)).limit(limit));
+  }
+
+  async joinStoreGroup(input: {
+    appId: string;
+    dealId: number;
+    userId: number;
+    quantity: number;
+    lang: string | null;
+    now: Date;
+    terms: Pick<StoreGroup, "productId" | "variantId" | "priceCents" | "size" | "endsAt">;
+    place?: StoreGroupPlace | null;
+  }): Promise<StoreGroupJoin> {
+    const d = schema.storeGroupDeals;
+    const g = schema.storeGroups;
+    const m = schema.storeGroupMembers;
+    return this.run((db) =>
+      db.transaction(async (tx) => {
+        // The deal held to the end: joins and leaves of it wait for each other, so a group can't overfill and two can't open.
+        // Every read after it locks too, so each sees what was committed before it.
+        const [deal] = await tx
+          .select({ active: d.active })
+          .from(d)
+          .where(and(eq(d.appId, input.appId), eq(d.id, input.dealId)))
+          .limit(1)
+          .for("update");
+        if (!deal || !deal.active) return { ok: false as const, reason: "no_deal" as const };
+        let [open] = await tx
+          .select()
+          .from(g)
+          .where(and(eq(g.dealId, input.dealId), eq(g.status, "open")))
+          .orderBy(desc(g.id))
+          .limit(1)
+          .for("update");
+        let expired: StoreGroup | null = null;
+        if (open && open.endsAt.getTime() <= input.now.getTime()) {
+          await tx.update(g).set({ status: "failed", closedAt: open.endsAt }).where(eq(g.id, open.id));
+          expired = (await this.withMemberCounts(tx, [{ ...open, status: "failed", closedAt: open.endsAt }]))[0]!;
+          open = undefined;
+        }
+        if (open) {
+          const [mine] = await tx
+            .select({ id: m.id })
+            .from(m)
+            .where(and(eq(m.groupId, open.id), eq(m.userId, input.userId)))
+            .limit(1)
+            .for("update");
+          if (mine) {
+            const [group] = await this.withMemberCounts(tx, [open]);
+            return { ok: false as const, reason: "member" as const, group: group!, expired };
+          }
+        } else {
+          const row = { appId: input.appId, dealId: input.dealId, ...input.terms, status: "open" as const, startedAt: input.now, closedAt: null, settledAt: null };
+          const [made] = await tx.insert(g).values(row);
+          open = { ...row, id: Number(made.insertId) };
+        }
+        const member = { appId: input.appId, groupId: open.id, userId: input.userId, quantity: input.quantity, lang: input.lang, joinedAt: input.now, outcome: null, orderId: null, place: input.place ?? null };
+        const [added] = await tx.insert(m).values(member);
+        const [counted] = await tx.select({ n: count() }).from(m).where(eq(m.groupId, open.id)).for("update");
+        const members = Number(counted?.n ?? 0);
+        const completed = members >= open.size;
+        if (completed) {
+          await tx.update(g).set({ status: "complete", closedAt: input.now }).where(eq(g.id, open.id));
+          open = { ...open, status: "complete", closedAt: input.now };
+        }
+        return { ok: true as const, group: { ...open, memberCount: members }, member: { ...member, id: Number(added.insertId) }, completed, expired };
+      }),
+    );
+  }
+
+  async leaveStoreGroup(appId: string, groupId: number, userId: number, now: Date): Promise<"left" | "not_member" | "closed"> {
+    const d = schema.storeGroupDeals;
+    const g = schema.storeGroups;
+    const m = schema.storeGroupMembers;
+    const [found] = await this.run((db) => db.select({ dealId: g.dealId }).from(g).where(and(eq(g.appId, appId), eq(g.id, groupId))).limit(1));
+    if (!found) return "not_member";
+    return this.run((db) =>
+      db.transaction(async (tx) => {
+        // Held in the order a join holds them: the deal, then the group.
+        await tx.select({ id: d.id }).from(d).where(eq(d.id, found.dealId)).limit(1).for("update");
+        const [group] = await tx.select().from(g).where(eq(g.id, groupId)).limit(1).for("update");
+        if (!group) return "not_member" as const;
+        const [mine] = await tx
+          .select({ id: m.id })
+          .from(m)
+          .where(and(eq(m.groupId, groupId), eq(m.userId, userId)))
+          .limit(1)
+          .for("update");
+        if (!mine) return "not_member" as const;
+        if (group.status !== "open" || group.endsAt.getTime() <= now.getTime()) return "closed" as const;
+        await tx.delete(m).where(eq(m.id, mine.id));
+        const [left] = await tx.select({ n: count() }).from(m).where(eq(m.groupId, groupId)).for("update");
+        // A group left empty is gone: the next customer starts a new one.
+        if (Number(left?.n ?? 0) === 0) await tx.delete(g).where(eq(g.id, groupId));
+        return "left" as const;
+      }),
+    );
+  }
+
+  async failStoreGroup(appId: string, groupId: number, at: Date): Promise<boolean> {
+    const g = schema.storeGroups;
+    const [result] = await this.run((db) => db.update(g).set({ status: "failed", closedAt: at }).where(and(eq(g.appId, appId), eq(g.id, groupId), eq(g.status, "open"))));
+    return result.affectedRows === 1;
+  }
+
+  /** A complete group whose settling stopped part way: taken before `staleBefore`, with a member left without an outcome. */
+  private groupSettlingStale(staleBefore: Date): SQL {
+    const g = schema.storeGroups;
+    const m = schema.storeGroupMembers;
+    return and(
+      eq(g.status, "complete"),
+      lt(g.settledAt, staleBefore),
+      sql`exists (select 1 from ${m} where ${m.groupId} = ${g.id} and ${m.outcome} is null)`,
+    )!;
+  }
+
+  async claimStoreGroupSettlement(appId: string, groupId: number, now: Date, staleBefore: Date): Promise<boolean> {
+    const g = schema.storeGroups;
+    const [result] = await this.run((db) =>
+      db
+        .update(g)
+        .set({ settledAt: now })
+        .where(and(eq(g.appId, appId), eq(g.id, groupId), ne(g.status, "open"), or(isNull(g.settledAt), this.groupSettlingStale(staleBefore)))),
+    );
+    return result.affectedRows === 1;
+  }
+
+  async setStoreGroupMemberOutcome(appId: string, memberId: number, outcome: StoreGroupMemberOutcome, orderId: number | null): Promise<void> {
+    const m = schema.storeGroupMembers;
+    await this.run((db) => db.update(m).set({ outcome, orderId }).where(and(eq(m.appId, appId), eq(m.id, memberId))));
+  }
+
+  async listStoreGroupsDue(now: Date, staleBefore: Date, limit: number): Promise<StoreGroup[]> {
+    const g = schema.storeGroups;
+    return this.run(async (db) =>
+      this.withMemberCounts(
+        db,
+        await db
+          .select()
+          .from(g)
+          .where(or(and(eq(g.status, "open"), lte(g.endsAt, now)), and(ne(g.status, "open"), isNull(g.settledAt)), this.groupSettlingStale(staleBefore)))
+          .orderBy(asc(g.id))
+          .limit(limit),
+      ),
+    );
+  }
+
+  async listUnpaidGroupOrders(before: Date, limit: number): Promise<CatalogOrder[]> {
+    const t = schema.catalogOrders;
+    return this.run((db) =>
+      db
+        .select()
+        .from(t)
+        .where(and(eq(t.status, "pending"), lte(t.createdAt, before), isNotNull(t.groupBuy), isNull(t.manualPayment)))
+        .orderBy(asc(t.createdAt), asc(t.id))
+        .limit(limit),
+    );
+  }
+
+  async cancelUnpaidCatalogOrder(appId: string, id: number, now: Date): Promise<boolean> {
+    const t = schema.catalogOrders;
+    const [result] = await this.run((db) =>
+      db
+        .update(t)
+        .set({ status: "cancelled", updatedAt: now })
+        .where(and(eq(t.appId, appId), eq(t.id, id), eq(t.status, "pending"), isNull(t.manualPayment))),
+    );
+    return result.affectedRows === 1;
+  }
+
+  // 289.17 The shop's lives and the customers' reminders.
+
+  async listStoreLives(appId: string): Promise<StoreLive[]> {
+    const t = schema.storeLives;
+    return this.run((db) => db.select().from(t).where(eq(t.appId, appId)).orderBy(desc(t.startsAt), desc(t.id)));
+  }
+
+  async getStoreLive(appId: string, id: number): Promise<StoreLive | null> {
+    const t = schema.storeLives;
+    const [row] = await this.run((db) => db.select().from(t).where(and(eq(t.appId, appId), eq(t.id, id))).limit(1));
+    return row ?? null;
+  }
+
+  async createStoreLive(input: Omit<StoreLive, "id">): Promise<StoreLive> {
+    const [result] = await this.run((db) => db.insert(schema.storeLives).values(input));
+    return { ...input, id: Number(result.insertId) };
+  }
+
+  async updateStoreLive(appId: string, id: number, patch: Partial<Omit<StoreLive, "id" | "appId" | "createdAt">>): Promise<boolean> {
+    const t = schema.storeLives;
+    if (!(await this.getStoreLive(appId, id))) return false;
+    if (Object.keys(patch).length > 0) await this.run((db) => db.update(t).set(patch).where(and(eq(t.appId, appId), eq(t.id, id))));
+    return true;
+  }
+
+  async deleteStoreLive(appId: string, id: number): Promise<boolean> {
+    const t = schema.storeLives;
+    const [result] = await this.run((db) => db.delete(t).where(and(eq(t.appId, appId), eq(t.id, id))));
+    return result.affectedRows > 0;
+  }
+
+  async listStoreLivesStarted(from: Date, to: Date, limit: number): Promise<StoreLive[]> {
+    const t = schema.storeLives;
+    return this.run((db) =>
+      db
+        .select()
+        .from(t)
+        .where(and(isNull(t.endedAt), gt(t.startedAt, from), lte(t.startedAt, to)))
+        .orderBy(asc(t.startedAt), asc(t.id))
+        .limit(limit),
+    );
+  }
+
+  async listStoreLivesCancelled(from: Date, to: Date, limit: number): Promise<StoreLive[]> {
+    const t = schema.storeLives;
+    return this.run((db) =>
+      db
+        .select()
+        .from(t)
+        .where(and(gt(t.cancelledAt, from), lte(t.cancelledAt, to)))
+        .orderBy(asc(t.cancelledAt), asc(t.id))
+        .limit(limit),
+    );
+  }
+
+  async listStoreLivesNeverStarted(from: Date, to: Date, limit: number): Promise<StoreLive[]> {
+    const t = schema.storeLives;
+    return this.run((db) =>
+      db
+        .select()
+        .from(t)
+        .where(and(isNull(t.startedAt), isNull(t.cancelledAt), isNull(t.endedAt), gt(t.startsAt, from), lte(t.startsAt, to)))
+        .orderBy(asc(t.startsAt), asc(t.id))
+        .limit(limit),
+    );
+  }
+
+  async addStoreLiveReminder(input: Omit<StoreLiveReminder, "id" | "notifiedAt">): Promise<void> {
+    try {
+      await this.run((db) => db.insert(schema.storeLiveReminders).values({ ...input, notifiedAt: null }));
+    } catch (error) {
+      // Asked already: the first stays.
+      if (errorCode(error) === "ER_DUP_ENTRY") return;
+      throw error;
+    }
+  }
+
+  async removeStoreLiveReminder(appId: string, liveId: number, userId: number): Promise<void> {
+    const t = schema.storeLiveReminders;
+    await this.run((db) => db.delete(t).where(and(eq(t.appId, appId), eq(t.liveId, liveId), eq(t.userId, userId))));
+  }
+
+  async listStoreLiveReminders(appId: string, liveId: number, options: { waiting?: boolean; limit: number }): Promise<StoreLiveReminder[]> {
+    const t = schema.storeLiveReminders;
+    const where = options.waiting ? and(eq(t.appId, appId), eq(t.liveId, liveId), isNull(t.notifiedAt)) : and(eq(t.appId, appId), eq(t.liveId, liveId));
+    return this.run((db) => db.select().from(t).where(where).orderBy(asc(t.id)).limit(options.limit));
+  }
+
+  async listStoreLiveRemindedIds(appId: string, userId: number, liveIds: number[]): Promise<number[]> {
+    if (liveIds.length === 0) return [];
+    const t = schema.storeLiveReminders;
+    const rows = await this.run((db) => db.select({ liveId: t.liveId }).from(t).where(and(eq(t.appId, appId), eq(t.userId, userId), inArray(t.liveId, liveIds))).orderBy(asc(t.liveId)));
+    return [...new Set(rows.map((r) => r.liveId))];
+  }
+
+  async countStoreLiveReminders(appId: string, liveIds: number[]): Promise<Record<number, number>> {
+    if (liveIds.length === 0) return {};
+    const t = schema.storeLiveReminders;
+    const rows = await this.run((db) => db.select({ liveId: t.liveId, n: count() }).from(t).where(and(eq(t.appId, appId), inArray(t.liveId, liveIds))).groupBy(t.liveId));
+    return Object.fromEntries(rows.map((r) => [r.liveId, Number(r.n)]));
+  }
+
+  async claimStoreLiveReminder(appId: string, id: number, now: Date): Promise<boolean> {
+    const t = schema.storeLiveReminders;
+    const [result] = await this.run((db) => db.update(t).set({ notifiedAt: now }).where(and(eq(t.appId, appId), eq(t.id, id), isNull(t.notifiedAt))));
+    return result.affectedRows === 1;
+  }
+
   private appStoryOf(row: typeof schema.appStories.$inferSelect): AppStory {
     const { data, ...rest } = row;
     return { ...rest, media: data.media, texts: data.texts, icon: data.icon ?? null, action: data.action ?? null };
@@ -1989,34 +2640,29 @@ export class MysqlStore implements DataStore {
           .where(and(eq(schema.catalogOrders.appId, appId), eq(schema.catalogOrders.id, id), eq(schema.catalogOrders.status, "processing")));
         if (result.affectedRows !== 1) return false;
         const [order] = await tx.select().from(schema.catalogOrders).where(eq(schema.catalogOrders.id, id)).limit(1);
-        for (const line of order?.lines ?? []) {
-          await tx
-            .update(schema.catalogProducts)
-            .set({
-              salesCount: sql`greatest(${schema.catalogProducts.salesCount} - ${line.quantity}, 0)`,
-              stock: sql`case when ${schema.catalogProducts.stock} is null then null else ${schema.catalogProducts.stock} + ${line.quantity} end`,
-            })
-            .where(and(eq(schema.catalogProducts.appId, appId), eq(schema.catalogProducts.id, line.productId)));
-          // The variation's own stock, in the product's row (locked while it changes).
-          if (line.variantId !== undefined) {
-            const [row] = await tx
-              .select({ variants: schema.catalogProducts.variants })
-              .from(schema.catalogProducts)
-              .where(and(eq(schema.catalogProducts.appId, appId), eq(schema.catalogProducts.id, line.productId)))
-              .for("update");
-            const variant = row?.variants?.items.find((v) => v.id === line.variantId);
-            if (row?.variants && variant && variant.stock !== null) {
-              variant.stock += line.quantity;
-              await tx
-                .update(schema.catalogProducts)
-                .set({ variants: row.variants })
-                .where(and(eq(schema.catalogProducts.appId, appId), eq(schema.catalogProducts.id, line.productId)));
-            }
-          }
-        }
+        // 289.6 A boutique's part it cancelled already put its stock back then.
+        const gone = cancelledVendors({ vendorParts: order?.vendorParts ?? null });
+        await restockLines(tx, appId, (order?.lines ?? []).filter((l) => l.vendorId == null || !gone.has(l.vendorId)));
         return true;
       }),
     );
+  }
+
+  async cancelCatalogVendorPart(appId: string, orderId: number, vendorId: number, now: Date): Promise<CatalogOrder | null> {
+    const t = schema.catalogOrders;
+    const done = await this.run((db) =>
+      db.transaction(async (tx) => {
+        const [order] = await tx.select().from(t).where(and(eq(t.appId, appId), eq(t.id, orderId))).limit(1).for("update");
+        if (!order || !order.paidAt || (order.status !== "processing" && order.status !== "completed")) return false;
+        const part = order.vendorParts?.find((p) => p.vendorId === vendorId);
+        if (!part || (part.status !== "new" && part.status !== "preparing")) return false;
+        const vendorParts = order.vendorParts!.map((p) => (p.vendorId === vendorId ? { ...p, status: "cancelled" as const, updatedAt: now } : p));
+        await tx.update(t).set({ vendorParts, updatedAt: now }).where(and(eq(t.appId, appId), eq(t.id, orderId)));
+        await restockLines(tx, appId, order.lines.filter((l) => l.vendorId === vendorId));
+        return true;
+      }),
+    );
+    return done ? this.getCatalogOrder(appId, orderId) : null;
   }
 
   async listCatalogOrders(input: {
@@ -3084,13 +3730,14 @@ export class MysqlStore implements DataStore {
     );
   }
 
-  async listPlanPayments(input: { clientId?: string; appId?: string; id?: string; status?: PlanPaymentStatus; limit: number }): Promise<PlanPayment[]> {
+  async listPlanPayments(input: { clientId?: string; appId?: string; id?: string; status?: PlanPaymentStatus; agencyId?: string; limit: number }): Promise<PlanPayment[]> {
     return (await this.run((db) =>
       db
         .select()
         .from(schema.planPayments)
         .where(
           and(
+            input.agencyId ? eq(schema.planPayments.agencyId, input.agencyId) : undefined,
             input.clientId ? eq(schema.planPayments.clientId, input.clientId) : undefined,
             input.appId ? eq(schema.planPayments.appId, input.appId) : undefined,
             input.id ? eq(schema.planPayments.id, input.id) : undefined,

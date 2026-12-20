@@ -10,6 +10,7 @@ import { recordOrderStatus, recordRefund, recordTeamActivity } from "@/lib/team/
 import type { TeamPermission } from "@/lib/team/permissions";
 import { getBlobStore } from "@/lib/blobs";
 import { parseCoupon } from "@/lib/catalog/coupons";
+import { OFFER_LIMITS, parseOfferForm, type OfferFields } from "@/lib/catalog/offers";
 import { parseFulfilmentForm } from "@/lib/catalog/fulfilment";
 import { changeOrderStatus, inKitchen } from "@/lib/catalog/order-status";
 import { parseStageInput, setOrderStage } from "@/lib/catalog/order-stages";
@@ -558,6 +559,83 @@ export async function setCouponActiveAction(formData: FormData): Promise<void> {
 export async function deleteCouponAction(formData: FormData): Promise<void> {
   const { app } = await requireCatalogApp({ courses: true, store: true });
   await (await getStore()).deleteCatalogCoupon(app.id, Number(formData.get("id")));
+  refresh();
+}
+
+/** 289.14 A shop's "Buy X, get Y" offers (a restaurant's menu has none). */
+async function requireOffersApp() {
+  const context = await requireCatalogApp();
+  if (context.app.vertical === "restaurant") redirect("/dashboard/catalog");
+  return context;
+}
+
+const offerValues = (formData: FormData) => {
+  // The product picker's boxes, else the numbers typed.
+  const picked = formData.getAll("product").map(String).filter(Boolean);
+  return {
+    buy: str(formData, "buy"),
+    get: str(formData, "get"),
+    kind: str(formData, "kind"),
+    percent: str(formData, "percent"),
+    scope: str(formData, "scope"),
+    productIds: picked.length ? picked.join(",") : str(formData, "productIds"),
+    categoryId: str(formData, "categoryId"),
+    startsOn: str(formData, "startsOn"),
+    endsOn: str(formData, "endsOn"),
+  };
+};
+
+/** Only the shop's own products and category. */
+async function ownOfferFields(appId: string, value: OfferFields): Promise<{ ok: true; value: OfferFields } | { ok: false; errors: Record<string, string> }> {
+  const store = await getStore();
+  if (value.scope === "products") {
+    const own = new Set((await store.listCatalogProducts(appId)).map((p) => p.id));
+    const productIds = value.productIds.filter((id) => own.has(id));
+    return productIds.length ? { ok: true, value: { ...value, productIds } } : { ok: false, errors: { productIds: "Choose the products it applies to." } };
+  }
+  if (value.scope === "category" && !(await store.listCatalogCategories(appId)).some((c) => c.id === value.categoryId)) return { ok: false, errors: { categoryId: "Choose the category it applies to." } };
+  return { ok: true, value };
+}
+
+export async function addOfferAction(_: FormState, formData: FormData): Promise<FormState> {
+  const { app } = await requireOffersApp();
+  const values = offerValues(formData);
+  const now = new Date();
+  const parsed = parseOfferForm(values, now);
+  if (!parsed.ok) return { errors: parsed.errors, values };
+  const own = await ownOfferFields(app.id, parsed.value);
+  if (!own.ok) return { errors: own.errors, values };
+  const store = await getStore();
+  if ((await store.listStoreOffers(app.id)).length >= OFFER_LIMITS.offers) return { message: `You can have up to ${OFFER_LIMITS.offers} offers.`, values };
+  await store.createStoreOffer({ appId: app.id, ...own.value, active: true, createdAt: now, updatedAt: now });
+  refresh();
+  return { ok: true, message: "Offer added." };
+}
+
+/** Changes an offer's terms (an end that passed may stay). */
+export async function updateOfferAction(_: FormState, formData: FormData): Promise<FormState> {
+  const { app } = await requireOffersApp();
+  const id = Number(formData.get("id"));
+  const values = offerValues(formData);
+  const now = new Date();
+  const parsed = parseOfferForm(values, now, { editing: true });
+  if (!parsed.ok) return { errors: parsed.errors, values };
+  const own = await ownOfferFields(app.id, parsed.value);
+  if (!own.ok) return { errors: own.errors, values };
+  if (!(await (await getStore()).updateStoreOffer(app.id, id, { ...own.value, updatedAt: now }))) return { message: "This offer doesn't exist anymore.", values };
+  refresh();
+  return { ok: true, message: "Offer saved.", values };
+}
+
+export async function setOfferActiveAction(formData: FormData): Promise<void> {
+  const { app } = await requireOffersApp();
+  await (await getStore()).updateStoreOffer(app.id, Number(formData.get("id")), { active: formData.get("active") === "on", updatedAt: new Date() });
+  refresh();
+}
+
+export async function deleteOfferAction(formData: FormData): Promise<void> {
+  const { app } = await requireOffersApp();
+  await (await getStore()).deleteStoreOffer(app.id, Number(formData.get("id")));
   refresh();
 }
 

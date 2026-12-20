@@ -67,6 +67,11 @@ abstract final class Paths {
 
   /// 91.4 The customer's loyalty points.
   static const points = '/account/points';
+
+  /// 289.16 The customer's groups (group buying); with `pay`, the group
+  /// whose order's payment opens.
+  static const myGroups = '/account/groups';
+  static String myGroupsPay(int groupId) => '$myGroups?pay=$groupId';
   static const notifications = '/notifications';
 
   // Real estate apps (the search is the Home tab).
@@ -272,6 +277,13 @@ abstract final class Paths {
   /// 289 A store's boutiques, and one boutique with its products.
   static const boutiques = '/boutiques';
   static String boutique(int id) => '/boutiques/$id';
+
+  /// 289.15 The shop's spin wheel.
+  static const wheel = '/wheel';
+
+  /// 289.17 A shop's live (its video on YouTube or Facebook, its products).
+  /// Not `/live/`: that is a course's live class.
+  static String shopLive(int id) => '/shop-live/$id';
   static String service(int id) => '/service/$id';
   static String appointment(int id) => '/appointment/$id';
   static String listing(int id) => '/listing/$id';

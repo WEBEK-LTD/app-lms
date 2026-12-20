@@ -22,10 +22,13 @@ import '../../shared/pages/page_actions.dart' show openShop;
 import '../../shared/pages/recently_viewed.dart';
 import '../data/cart_controller.dart';
 import '../data/store_providers.dart';
+import '../../../core/widgets/offer_widgets.dart';
 import '../../../core/widgets/sale_widgets.dart';
 import '../widgets/addon_widgets.dart';
 import '../widgets/boutique_widgets.dart';
 import '../widgets/gift_checkout.dart' show ownedTitle;
+// 289.16
+import '../widgets/group_widgets.dart';
 import '../widgets/option_sheet.dart';
 import '../widgets/product_widgets.dart';
 import '../widgets/shop_features.dart';
@@ -698,6 +701,27 @@ class _ProductViewState extends ConsumerState<_ProductView> {
                 ],
                 const SizedBox(height: 8),
                 ProductPriceLabel(price, size: 20),
+                // 289.14 Its "Buy X, get Y" offer: the cart applies it by
+                // itself.
+                if (product.summary.offer case final offer?) ...[
+                  const SizedBox(height: 10),
+                  Align(
+                    key: const ValueKey('product-offer'),
+                    alignment: AlignmentDirectional.centerStart,
+                    child: OfferBadge(offer: offer, large: true),
+                  ),
+                ],
+                // 289.16 Its group deal: the group price, the open group's
+                // seats and time left, Join or Leave, Invite friends.
+                if (product.summary.groupDeal case final deal?) ...[
+                  const SizedBox(height: 14),
+                  ProductGroupDealBlock(
+                    key: ValueKey('product-group-${deal.id}'),
+                    productId: product.id,
+                    productName: product.name,
+                    deal: deal,
+                  ),
+                ],
                 // 131 Its sale: the share off, the countdown to its end and
                 // what's left at this price.
                 // A flash sale (an end or a number of units): its own block.

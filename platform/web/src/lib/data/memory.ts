@@ -25,7 +25,10 @@ import type {
   PayoutDetailsStatus,
 } from "./types";
 // 106.12 Studio Market discounts
+import type { CatalogOrderLine } from "./types";
+import { cancelledVendors } from "./vendor-parts";
 import type { ProductReview, ProductReviewInput, ProductReviewPatch, ShopWishlistItem, StockAlert } from "./types";
+import type { Agency, AgencyAddressPatch, AgencyApplication, AgencyApplicationStatus, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencySale, Client as AgencyClient } from "./types";
 import type { MarketDiscount, MarketDiscountKind } from "./types";
 import type { YallaCode, YallaCodePatch, YallaCodeSite, YallaDownload, YallaEntitlement, YallaGrant, YallaProduct, YallaSiteBind } from "../yalla/types";
 import type { Contract, ContractCode, ContractEvent, ContractFilter, ContractSignature, ContractStatus, ContractSync, ContractTemplate, ContractTemplateReview, ContractVersion, ContractVersionStatus } from "../contracts/types";
@@ -37,7 +40,10 @@ import type { AnalyticsDailyRecord, AnalyticsDailyRow, AnalyticsEventRow, Analyt
 import type { AppAuthKey, AppLayoutRecord, AppLayoutVersion, AppLayoutVersionSummary, OwnFont, PendingPayment, SavedSection, StudioTemplate, StudioDesign, StoreProduct, StorePurchaseRecord, StorePurchaseEvent, StoreBillingItem, BillingSession } from "./types";
 import type { CampaignSend, HostedCart, HostedOrderWatch, NotificationCampaign, NotificationCampaignPatch, NotificationCampaignStatus } from "./types";
 import type { LoyaltyEntry, LoyaltyReason } from "./types";
-import type { AppStory, GiftOccasion, StoreDelivery, StoreFlashSale, StorePlatformOrder, StorePlatformOrderStatus } from "./types";
+import type { AppStory, GiftOccasion, StoreDelivery, StoreFlashSale, StoreOffer, StorePlatformOrder, StorePlatformOrderStatus } from "./types";
+import type { StoreWheel, StoreWheelSpin } from "./types";
+import type { StoreLive, StoreLiveReminder } from "./types";
+import type { StoreGroup, StoreGroupDeal, StoreGroupJoin, StoreGroupMember, StoreGroupMemberOutcome, StoreGroupPlace, StoreGroupStatus } from "./types";
 import type { AppFirebaseApp, FirebaseAppPlatform, FirebaseAppVariant, FirebaseProject, PlatformKeyPurpose, PlatformSigningKey } from "./types";
 import { firebaseAppOrder } from "../firebase/order";
 import type {
@@ -470,6 +476,178 @@ export class MemoryStore implements DataStore {
   async updateClient(id: string, patch: ClientPatch, now: Date): Promise<void> {
     const client = this.clients.get(id);
     if (client) this.clients.set(id, clone({ ...client, ...patch, updatedAt: now }));
+  }
+
+  // 92 Agencies
+
+  private agencies = new Map<string, Agency>();
+
+  async createAgency(input: AgencyInput, now: Date): Promise<Agency | null> {
+    if ([...this.agencies.values()].some((a) => a.clientId === input.clientId) || !this.clients.has(input.clientId)) return null;
+    const agency: Agency = { ...input, id: newId(), createdAt: now, updatedAt: now, endedAt: null, sales: null, brand: null, whiteLabelOn: false, domain: null, domainLive: false, subdomain: null, messaging: null };
+    this.agencies.set(agency.id, clone(agency));
+    return clone(agency);
+  }
+
+  async getAgency(id: string): Promise<Agency | null> {
+    const agency = this.agencies.get(id);
+    return agency ? clone(agency) : null;
+  }
+
+  async getAgencyByClient(clientId: string): Promise<Agency | null> {
+    const agency = [...this.agencies.values()].find((a) => a.clientId === clientId);
+    return agency ? clone(agency) : null;
+  }
+
+  async listAgencies(): Promise<Agency[]> {
+    return [...this.agencies.values()].sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id)).map(clone);
+  }
+
+  async updateAgency(id: string, patch: AgencyPatch, now: Date): Promise<void> {
+    const agency = this.agencies.get(id);
+    if (agency) this.agencies.set(id, clone({ ...agency, ...patch, updatedAt: now }));
+  }
+
+  async setAgencyAddress(id: string, patch: AgencyAddressPatch, now: Date): Promise<boolean> {
+    const agency = this.agencies.get(id);
+    if (!agency) return false;
+    const others = [...this.agencies.values()].filter((a) => a.id !== id);
+    if (patch.domain && others.some((a) => a.domain === patch.domain)) return false;
+    if (patch.subdomain && others.some((a) => a.subdomain === patch.subdomain)) return false;
+    const domainLive = patch.domain !== undefined && patch.domain !== agency.domain ? false : agency.domainLive;
+    this.agencies.set(id, clone({ ...agency, ...patch, domainLive, updatedAt: now }));
+    return true;
+  }
+
+  async getAgencyByDomain(domain: string): Promise<Agency | null> {
+    const agency = [...this.agencies.values()].find((a) => a.domain === domain);
+    return agency ? clone(agency) : null;
+  }
+
+  async getAgencyBySubdomain(subdomain: string): Promise<Agency | null> {
+    const agency = [...this.agencies.values()].find((a) => a.subdomain === subdomain);
+    return agency ? clone(agency) : null;
+  }
+
+  async listAgencyClients(agencyId: string): Promise<AgencyClient[]> {
+    return [...this.clients.values()]
+      .filter((c) => c.agencyId === agencyId)
+      .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime() || a.id.localeCompare(b.id))
+      .map(clone);
+  }
+
+  // 92.5 An agency's balance, line by line.
+  private agencyLedger: AgencyLedgerEntry[] = [];
+
+  async listAgencyLedger(agencyId: string, limit: number): Promise<AgencyLedgerEntry[]> {
+    return this.agencyLedger
+      .filter((e) => e.agencyId === agencyId)
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime() || b.id.localeCompare(a.id))
+      .slice(0, limit)
+      .map(clone);
+  }
+
+  async agencyBalances(agencyId: string): Promise<Record<string, number>> {
+    const balances: Record<string, number> = {};
+    for (const e of this.agencyLedger) if (e.agencyId === agencyId) balances[e.currency] = (balances[e.currency] ?? 0) + e.amountCents;
+    return balances;
+  }
+
+  async addAgencyLedgerEntry(entry: AgencyLedgerEntry): Promise<boolean> {
+    if (!this.agencies.has(entry.agencyId)) return false;
+    if (entry.planPaymentId && this.agencyLedger.some((e) => e.planPaymentId === entry.planPaymentId)) return false;
+    this.agencyLedger.push(clone(entry));
+    return true;
+  }
+
+  async payFromAgencyBalance(entry: AgencyLedgerEntry, payment: PlanPayment): Promise<boolean> {
+    if (!this.agencies.has(entry.agencyId) || entry.amountCents >= 0) return false;
+    const balance = (await this.agencyBalances(entry.agencyId))[entry.currency] ?? 0;
+    if (balance + entry.amountCents < 0) return false;
+    this.planPayments.set(payment.id, clone(payment));
+    this.agencyLedger.push(clone({ ...entry, planPaymentId: payment.id }));
+    return true;
+  }
+
+  // 92.6 Clients' plans paid to their agency.
+  private agencySales = new Map<string, AgencySale>();
+
+  async createAgencySale(sale: AgencySale): Promise<void> {
+    if (sale.tokenHash && [...this.agencySales.values()].some((s) => s.tokenHash === sale.tokenHash)) throw new Error("Duplicate sale token");
+    this.agencySales.set(sale.id, clone(sale));
+  }
+
+  async getAgencySale(id: string): Promise<AgencySale | null> {
+    const sale = this.agencySales.get(id);
+    return sale ? clone(sale) : null;
+  }
+
+  async getAgencySaleByToken(tokenHash: string): Promise<AgencySale | null> {
+    const sale = [...this.agencySales.values()].find((s) => s.tokenHash === tokenHash);
+    return sale ? clone(sale) : null;
+  }
+
+  async listAgencySales(input: { agencyId?: string; clientId?: string; appId?: string; limit: number }): Promise<AgencySale[]> {
+    return [...this.agencySales.values()]
+      .filter((s) => (!input.agencyId || s.agencyId === input.agencyId) && (!input.clientId || s.clientId === input.clientId) && (!input.appId || s.appId === input.appId))
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime() || b.id.localeCompare(a.id))
+      .slice(0, input.limit)
+      .map(clone);
+  }
+
+  async settleAgencySale(id: string, patch: { status: "paid" | "cancelled" | "failed"; paymentId?: string | null; confirmedBy?: string | null }, now: Date): Promise<boolean> {
+    const sale = this.agencySales.get(id);
+    if (!sale || sale.status !== "pending") return false;
+    this.agencySales.set(id, {
+      ...sale,
+      status: patch.status,
+      paymentId: patch.paymentId ?? sale.paymentId,
+      confirmedBy: patch.confirmedBy ?? sale.confirmedBy,
+      paidAt: patch.status === "paid" ? now : sale.paidAt,
+    });
+    return true;
+  }
+
+  async startAgencySale(id: string, planPaymentId: string, now: Date): Promise<boolean> {
+    const sale = this.agencySales.get(id);
+    if (!sale || sale.status !== "paid" || sale.planPaymentId) return false;
+    if ([...this.agencySales.values()].some((s) => s.planPaymentId === planPaymentId)) return false;
+    this.agencySales.set(id, { ...sale, planPaymentId, startedAt: now });
+    return true;
+  }
+
+  // 92.11 Applications from the resellers page.
+  private agencyApplications = new Map<string, AgencyApplication>();
+
+  async createAgencyApplication(application: AgencyApplication): Promise<void> {
+    if (this.agencyApplications.has(application.id)) throw new Error("Duplicate agency application");
+    this.agencyApplications.set(application.id, clone(application));
+  }
+
+  async getAgencyApplication(id: string): Promise<AgencyApplication | null> {
+    const application = this.agencyApplications.get(id);
+    return application ? clone(application) : null;
+  }
+
+  async listAgencyApplications(input: { status?: AgencyApplicationStatus; limit: number }): Promise<AgencyApplication[]> {
+    return [...this.agencyApplications.values()]
+      .filter((a) => !input.status || a.status === input.status)
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime() || b.id.localeCompare(a.id))
+      .slice(0, input.limit)
+      .map(clone);
+  }
+
+  async countAgencyApplications(): Promise<Record<AgencyApplicationStatus, number>> {
+    const counts: Record<AgencyApplicationStatus, number> = { new: 0, contacted: 0, accepted: 0, declined: 0 };
+    for (const a of this.agencyApplications.values()) counts[a.status] += 1;
+    return counts;
+  }
+
+  async setAgencyApplicationStatus(id: string, patch: { status: AgencyApplicationStatus; by: string }, now: Date): Promise<boolean> {
+    const application = this.agencyApplications.get(id);
+    if (!application) return false;
+    this.agencyApplications.set(id, { ...application, status: patch.status, statusBy: patch.by, statusAt: now });
+    return true;
   }
 
   private appsOf(clientId: string): App[] {
@@ -907,6 +1085,12 @@ export class MemoryStore implements DataStore {
     // 63 Their check-ins, reviews, questions and answers go with the account, as in the database.
     for (const [key, c] of this.memberCheckIns) if (c.appId === appId && c.userId === id) this.memberCheckIns.delete(key);
     for (const [key, r] of this.courseReviews) if (r.appId === appId && r.userId === id) this.courseReviews.delete(key);
+    // 289.15 Their spins of the shop's wheel go with the account (the codes they won stay the shop's coupons).
+    // 289.17 Their reminders of the shop's lives too.
+    this.storeLiveReminders = this.storeLiveReminders.filter((r) => !(r.appId === appId && r.userId === id));
+    this.storeWheelSpins = this.storeWheelSpins.filter((s) => !(s.appId === appId && s.userId === id));
+    // 289.16 Their places in groups go with the account, as in the database (orders made stay the shop's).
+    this.storeGroupMembers = this.storeGroupMembers.filter((m) => !(m.appId === appId && m.userId === id));
     // 212 Their wishlist, product reviews and back-in-stock requests go with the account, as in the database.
     for (const [key, w] of this.shopWishlist) if (w.appId === appId && w.userId === id) this.shopWishlist.delete(key);
     for (const [key, r] of this.productReviews) if (r.appId === appId && r.userId === id) this.productReviews.delete(key);
@@ -1338,6 +1522,39 @@ export class MemoryStore implements DataStore {
     return true;
   }
 
+  // 289.14 "Buy X, get Y" offers
+
+  private storeOffers: StoreOffer[] = [];
+  private nextStoreOfferId = 1;
+
+  async listStoreOffers(appId: string): Promise<StoreOffer[]> {
+    return this.storeOffers.filter((o) => o.appId === appId).map(clone).sort((a, b) => b.id - a.id);
+  }
+
+  async getStoreOffer(appId: string, id: number): Promise<StoreOffer | null> {
+    const found = this.storeOffers.find((o) => o.appId === appId && o.id === id);
+    return found ? clone(found) : null;
+  }
+
+  async createStoreOffer(input: Omit<StoreOffer, "id">): Promise<StoreOffer> {
+    const offer: StoreOffer = { ...clone(input), id: this.nextStoreOfferId++ };
+    this.storeOffers.push(offer);
+    return clone(offer);
+  }
+
+  async updateStoreOffer(appId: string, id: number, patch: Partial<Omit<StoreOffer, "id" | "appId" | "createdAt">>): Promise<boolean> {
+    const found = this.storeOffers.find((o) => o.appId === appId && o.id === id);
+    if (!found) return false;
+    Object.assign(found, clone(patch));
+    return true;
+  }
+
+  async deleteStoreOffer(appId: string, id: number): Promise<boolean> {
+    const before = this.storeOffers.length;
+    this.storeOffers = this.storeOffers.filter((o) => !(o.appId === appId && o.id === id));
+    return this.storeOffers.length < before;
+  }
+
   // 131 The flower shop
 
   private flashSales: StoreFlashSale[] = [];
@@ -1469,6 +1686,344 @@ export class MemoryStore implements DataStore {
     this.giftOccasions = this.giftOccasions.filter((o) => !(o.appId === appId && o.id === id));
   }
 
+  // 289.15 The shop's spin wheel.
+
+  private storeWheels = new Map<string, StoreWheel>();
+  private storeWheelSpins: StoreWheelSpin[] = [];
+  private nextStoreWheelSpinId = 1;
+
+  async getStoreWheel(appId: string): Promise<StoreWheel | null> {
+    const found = this.storeWheels.get(appId);
+    return found ? clone(found) : null;
+  }
+
+  async saveStoreWheel(wheel: StoreWheel): Promise<void> {
+    this.storeWheels.set(wheel.appId, clone(wheel));
+  }
+
+  /** A spin whose coupon was deleted names none, as the database's foreign key leaves it. */
+  private wheelSpinOut(spin: StoreWheelSpin): StoreWheelSpin {
+    const out = clone(spin);
+    if (out.couponId !== null && !this.catalogCoupons.some((c) => c.appId === spin.appId && c.id === spin.couponId)) out.couponId = null;
+    return out;
+  }
+
+  async listStoreWheelSpins(appId: string, options: { userId?: number; limit: number }): Promise<StoreWheelSpin[]> {
+    return this.storeWheelSpins
+      .filter((s) => s.appId === appId && (options.userId === undefined || s.userId === options.userId))
+      .sort((a, b) => b.id - a.id)
+      .slice(0, options.limit)
+      .map((s) => this.wheelSpinOut(s));
+  }
+
+  async addStoreWheelSpin(input: Omit<StoreWheelSpin, "id">): Promise<StoreWheelSpin | null> {
+    if (this.storeWheelSpins.some((s) => s.appId === input.appId && s.userId === input.userId && s.turn === input.turn)) return null;
+    const row: StoreWheelSpin = { ...clone(input), id: this.nextStoreWheelSpinId++ };
+    this.storeWheelSpins.push(row);
+    return clone(row);
+  }
+
+  async countStoreWheelSpins(appId: string): Promise<{ spins: number; wins: number }> {
+    const mine = this.storeWheelSpins.filter((s) => s.appId === appId);
+    return { spins: mine.length, wins: mine.filter((s) => s.code !== null).length };
+  }
+
+  async listStoreWheelCouponIds(appId: string): Promise<number[]> {
+    return (await this.listStoreWheelSpins(appId, { limit: Number.MAX_SAFE_INTEGER })).flatMap((s) => (s.couponId !== null ? [s.couponId] : []));
+  }
+
+  // 289.16 Group buying.
+
+  private storeGroupDeals: StoreGroupDeal[] = [];
+  private storeGroups: Omit<StoreGroup, "memberCount">[] = [];
+  private storeGroupMembers: StoreGroupMember[] = [];
+  private nextStoreGroupId = 1;
+
+  private groupOut(group: Omit<StoreGroup, "memberCount">): StoreGroup {
+    return { ...clone(group), memberCount: this.storeGroupMembers.filter((m) => m.groupId === group.id).length };
+  }
+
+  /** A member whose order was deleted names none, as the database's foreign key leaves it. */
+  private groupMemberOut(member: StoreGroupMember): StoreGroupMember {
+    const out = clone(member);
+    if (out.orderId !== null && !this.catalogOrders.has(out.orderId)) out.orderId = null;
+    return out;
+  }
+
+  async listStoreGroupDeals(appId: string): Promise<StoreGroupDeal[]> {
+    return this.storeGroupDeals.filter((d) => d.appId === appId).sort((a, b) => b.id - a.id).map(clone);
+  }
+
+  async getStoreGroupDeal(appId: string, id: number): Promise<StoreGroupDeal | null> {
+    const found = this.storeGroupDeals.find((d) => d.appId === appId && d.id === id);
+    return found ? clone(found) : null;
+  }
+
+  async createStoreGroupDeal(input: Omit<StoreGroupDeal, "id">): Promise<StoreGroupDeal> {
+    const row: StoreGroupDeal = { ...clone(input), id: this.nextStoreGroupId++ };
+    this.storeGroupDeals.push(row);
+    return clone(row);
+  }
+
+  async updateStoreGroupDeal(appId: string, id: number, patch: Partial<Omit<StoreGroupDeal, "id" | "appId" | "createdAt">>): Promise<boolean> {
+    const found = this.storeGroupDeals.find((d) => d.appId === appId && d.id === id);
+    if (!found) return false;
+    Object.assign(found, clone(patch));
+    return true;
+  }
+
+  async getStoreGroup(appId: string, id: number): Promise<StoreGroup | null> {
+    const found = this.storeGroups.find((g) => g.appId === appId && g.id === id);
+    return found ? this.groupOut(found) : null;
+  }
+
+  async listStoreGroups(appId: string, filter: { dealIds?: number[]; statuses?: StoreGroupStatus[]; ids?: number[]; limit: number }): Promise<StoreGroup[]> {
+    return this.storeGroups
+      .filter(
+        (g) =>
+          g.appId === appId &&
+          (!filter.dealIds || filter.dealIds.includes(g.dealId)) &&
+          (!filter.statuses || filter.statuses.includes(g.status)) &&
+          (!filter.ids || filter.ids.includes(g.id)),
+      )
+      .sort((a, b) => b.id - a.id)
+      .slice(0, filter.limit)
+      .map((g) => this.groupOut(g));
+  }
+
+  async listStoreGroupMembers(appId: string, groupIds: number[]): Promise<StoreGroupMember[]> {
+    return this.storeGroupMembers
+      .filter((m) => m.appId === appId && groupIds.includes(m.groupId))
+      .sort((a, b) => a.id - b.id)
+      .map((m) => this.groupMemberOut(m));
+  }
+
+  async listStoreGroupMemberships(appId: string, userId: number, limit: number): Promise<StoreGroupMember[]> {
+    return this.storeGroupMembers
+      .filter((m) => m.appId === appId && m.userId === userId)
+      .sort((a, b) => b.id - a.id)
+      .slice(0, limit)
+      .map((m) => this.groupMemberOut(m));
+  }
+
+  async joinStoreGroup(input: {
+    appId: string;
+    dealId: number;
+    userId: number;
+    quantity: number;
+    lang: string | null;
+    now: Date;
+    terms: Pick<StoreGroup, "productId" | "variantId" | "priceCents" | "size" | "endsAt">;
+    place?: StoreGroupPlace | null;
+  }): Promise<StoreGroupJoin> {
+    const deal = this.storeGroupDeals.find((d) => d.appId === input.appId && d.id === input.dealId);
+    if (!deal || !deal.active) return { ok: false, reason: "no_deal" };
+    let open = this.storeGroups.find((g) => g.appId === input.appId && g.dealId === input.dealId && g.status === "open");
+    let expired: StoreGroup | null = null;
+    if (open && open.endsAt.getTime() <= input.now.getTime()) {
+      Object.assign(open, { status: "failed", closedAt: open.endsAt });
+      expired = this.groupOut(open);
+      open = undefined;
+    }
+    if (open && this.storeGroupMembers.some((m) => m.groupId === open!.id && m.userId === input.userId)) {
+      return { ok: false, reason: "member", group: this.groupOut(open), expired };
+    }
+    if (!open) {
+      open = { id: this.nextStoreGroupId++, appId: input.appId, dealId: input.dealId, ...clone(input.terms), status: "open", startedAt: input.now, closedAt: null, settledAt: null };
+      this.storeGroups.push(open);
+    }
+    const member: StoreGroupMember = {
+      id: this.nextStoreGroupId++,
+      appId: input.appId,
+      groupId: open.id,
+      userId: input.userId,
+      quantity: input.quantity,
+      lang: input.lang,
+      joinedAt: input.now,
+      outcome: null,
+      orderId: null,
+      place: input.place ? clone(input.place) : null,
+    };
+    this.storeGroupMembers.push(member);
+    const completed = this.storeGroupMembers.filter((m) => m.groupId === open!.id).length >= open.size;
+    if (completed) Object.assign(open, { status: "complete", closedAt: input.now });
+    return { ok: true, group: this.groupOut(open), member: clone(member), completed, expired };
+  }
+
+  async leaveStoreGroup(appId: string, groupId: number, userId: number, now: Date): Promise<"left" | "not_member" | "closed"> {
+    const group = this.storeGroups.find((g) => g.appId === appId && g.id === groupId);
+    if (!group) return "not_member";
+    const member = this.storeGroupMembers.find((m) => m.groupId === groupId && m.userId === userId);
+    if (!member) return "not_member";
+    if (group.status !== "open" || group.endsAt.getTime() <= now.getTime()) return "closed";
+    this.storeGroupMembers = this.storeGroupMembers.filter((m) => m !== member);
+    // A group left empty is gone: the next customer starts a new one.
+    if (!this.storeGroupMembers.some((m) => m.groupId === groupId)) this.storeGroups = this.storeGroups.filter((g) => g !== group);
+    return "left";
+  }
+
+  async failStoreGroup(appId: string, groupId: number, at: Date): Promise<boolean> {
+    const group = this.storeGroups.find((g) => g.appId === appId && g.id === groupId);
+    if (!group || group.status !== "open") return false;
+    Object.assign(group, { status: "failed", closedAt: at });
+    return true;
+  }
+
+  /** A complete group whose settling stopped part way: taken before `staleBefore`, with a member left without an outcome. */
+  private groupSettlingStale(group: Omit<StoreGroup, "memberCount">, staleBefore: Date): boolean {
+    return (
+      group.status === "complete" &&
+      group.settledAt !== null &&
+      group.settledAt.getTime() < staleBefore.getTime() &&
+      this.storeGroupMembers.some((m) => m.groupId === group.id && m.outcome === null)
+    );
+  }
+
+  async claimStoreGroupSettlement(appId: string, groupId: number, now: Date, staleBefore: Date): Promise<boolean> {
+    const group = this.storeGroups.find((g) => g.appId === appId && g.id === groupId);
+    if (!group || group.status === "open") return false;
+    if (group.settledAt !== null && !this.groupSettlingStale(group, staleBefore)) return false;
+    group.settledAt = now;
+    return true;
+  }
+
+  async setStoreGroupMemberOutcome(appId: string, memberId: number, outcome: StoreGroupMemberOutcome, orderId: number | null): Promise<void> {
+    const member = this.storeGroupMembers.find((m) => m.appId === appId && m.id === memberId);
+    if (member) Object.assign(member, { outcome, orderId });
+  }
+
+  async listStoreGroupsDue(now: Date, staleBefore: Date, limit: number): Promise<StoreGroup[]> {
+    return this.storeGroups
+      .filter(
+        (g) =>
+          (g.status === "open" && g.endsAt.getTime() <= now.getTime()) ||
+          (g.status !== "open" && g.settledAt === null) ||
+          this.groupSettlingStale(g, staleBefore),
+      )
+      .sort((a, b) => a.id - b.id)
+      .slice(0, limit)
+      .map((g) => this.groupOut(g));
+  }
+
+  async listUnpaidGroupOrders(before: Date, limit: number): Promise<CatalogOrder[]> {
+    return [...this.catalogOrders.values()]
+      .filter((o) => o.status === "pending" && o.groupBuy && !o.manualPayment && o.createdAt.getTime() <= before.getTime())
+      .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime() || a.id - b.id)
+      .slice(0, limit)
+      .map(clone);
+  }
+
+  async cancelUnpaidCatalogOrder(appId: string, id: number, now: Date): Promise<boolean> {
+    const order = this.catalogOrders.get(id);
+    if (!order || order.appId !== appId || order.status !== "pending" || order.manualPayment) return false;
+    Object.assign(order, { status: "cancelled", updatedAt: now });
+    return true;
+  }
+
+  // 289.17 The shop's lives and the customers' reminders.
+
+  private storeLives: StoreLive[] = [];
+  private nextStoreLiveId = 1;
+  private storeLiveReminders: StoreLiveReminder[] = [];
+  private nextStoreLiveReminderId = 1;
+
+  async listStoreLives(appId: string): Promise<StoreLive[]> {
+    return this.storeLives
+      .filter((l) => l.appId === appId)
+      .sort((a, b) => b.startsAt.getTime() - a.startsAt.getTime() || b.id - a.id)
+      .map(clone);
+  }
+
+  async getStoreLive(appId: string, id: number): Promise<StoreLive | null> {
+    const found = this.storeLives.find((l) => l.appId === appId && l.id === id);
+    return found ? clone(found) : null;
+  }
+
+  async createStoreLive(input: Omit<StoreLive, "id">): Promise<StoreLive> {
+    const live: StoreLive = { ...clone(input), id: this.nextStoreLiveId++ };
+    this.storeLives.push(live);
+    return clone(live);
+  }
+
+  async updateStoreLive(appId: string, id: number, patch: Partial<Omit<StoreLive, "id" | "appId" | "createdAt">>): Promise<boolean> {
+    const found = this.storeLives.find((l) => l.appId === appId && l.id === id);
+    if (!found) return false;
+    Object.assign(found, clone(patch));
+    return true;
+  }
+
+  async deleteStoreLive(appId: string, id: number): Promise<boolean> {
+    const before = this.storeLives.length;
+    this.storeLives = this.storeLives.filter((l) => !(l.appId === appId && l.id === id));
+    if (this.storeLives.length === before) return false;
+    // Its reminders go with it, as the database's foreign key takes them.
+    this.storeLiveReminders = this.storeLiveReminders.filter((r) => r.liveId !== id);
+    return true;
+  }
+
+  async listStoreLivesStarted(from: Date, to: Date, limit: number): Promise<StoreLive[]> {
+    const within = (at: Date | null): at is Date => at !== null && at.getTime() > from.getTime() && at.getTime() <= to.getTime();
+    return this.storeLives
+      .filter((l) => l.endedAt === null && within(l.startedAt))
+      .sort((a, b) => a.startedAt!.getTime() - b.startedAt!.getTime() || a.id - b.id)
+      .slice(0, limit)
+      .map(clone);
+  }
+
+  async listStoreLivesCancelled(from: Date, to: Date, limit: number): Promise<StoreLive[]> {
+    const within = (at: Date | null): at is Date => at !== null && at.getTime() > from.getTime() && at.getTime() <= to.getTime();
+    return this.storeLives
+      .filter((l) => within(l.cancelledAt))
+      .sort((a, b) => a.cancelledAt!.getTime() - b.cancelledAt!.getTime() || a.id - b.id)
+      .slice(0, limit)
+      .map(clone);
+  }
+
+  async listStoreLivesNeverStarted(from: Date, to: Date, limit: number): Promise<StoreLive[]> {
+    return this.storeLives
+      .filter((l) => l.startedAt === null && l.cancelledAt === null && l.endedAt === null && l.startsAt.getTime() > from.getTime() && l.startsAt.getTime() <= to.getTime())
+      .sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime() || a.id - b.id)
+      .slice(0, limit)
+      .map(clone);
+  }
+
+  async addStoreLiveReminder(input: Omit<StoreLiveReminder, "id" | "notifiedAt">): Promise<void> {
+    if (this.storeLiveReminders.some((r) => r.liveId === input.liveId && r.userId === input.userId)) return;
+    if (!this.storeLives.some((l) => l.appId === input.appId && l.id === input.liveId)) throw new Error("No such live.");
+    this.storeLiveReminders.push({ ...clone(input), id: this.nextStoreLiveReminderId++, notifiedAt: null });
+  }
+
+  async removeStoreLiveReminder(appId: string, liveId: number, userId: number): Promise<void> {
+    this.storeLiveReminders = this.storeLiveReminders.filter((r) => !(r.appId === appId && r.liveId === liveId && r.userId === userId));
+  }
+
+  async listStoreLiveReminders(appId: string, liveId: number, options: { waiting?: boolean; limit: number }): Promise<StoreLiveReminder[]> {
+    return this.storeLiveReminders
+      .filter((r) => r.appId === appId && r.liveId === liveId && (!options.waiting || r.notifiedAt === null))
+      .sort((a, b) => a.id - b.id)
+      .slice(0, options.limit)
+      .map(clone);
+  }
+
+  async listStoreLiveRemindedIds(appId: string, userId: number, liveIds: number[]): Promise<number[]> {
+    const wanted = new Set(liveIds);
+    return [...new Set(this.storeLiveReminders.filter((r) => r.appId === appId && r.userId === userId && wanted.has(r.liveId)).map((r) => r.liveId))].sort((a, b) => a - b);
+  }
+
+  async countStoreLiveReminders(appId: string, liveIds: number[]): Promise<Record<number, number>> {
+    const wanted = new Set(liveIds);
+    const out: Record<number, number> = {};
+    for (const r of this.storeLiveReminders) if (r.appId === appId && wanted.has(r.liveId)) out[r.liveId] = (out[r.liveId] ?? 0) + 1;
+    return out;
+  }
+
+  async claimStoreLiveReminder(appId: string, id: number, now: Date): Promise<boolean> {
+    const found = this.storeLiveReminders.find((r) => r.appId === appId && r.id === id);
+    if (!found || found.notifiedAt !== null) return false;
+    found.notifiedAt = new Date(now);
+    return true;
+  }
+
   private appStories: AppStory[] = [];
   private nextAppStoryId = 1;
 
@@ -1567,15 +2122,33 @@ export class MemoryStore implements DataStore {
     const order = this.catalogOrders.get(id);
     if (!order || order.appId !== appId || order.status !== "processing") return false;
     Object.assign(order, { status: "cancelled", updatedAt: now });
+    const gone = cancelledVendors(order);
     for (const line of order.lines) {
-      const product = this.catalogProducts.get(line.productId);
-      if (!product || product.appId !== appId) continue;
-      product.salesCount = Math.max(0, product.salesCount - line.quantity);
-      if (product.stock !== null) product.stock += line.quantity;
-      const variant = line.variantId !== undefined ? product.variants?.items.find((v) => v.id === line.variantId) : undefined;
-      if (variant && variant.stock !== null) variant.stock += line.quantity;
+      if (line.vendorId != null && gone.has(line.vendorId)) continue;
+      this.restockLine(appId, line);
     }
     return true;
+  }
+
+  async cancelCatalogVendorPart(appId: string, orderId: number, vendorId: number, now: Date): Promise<CatalogOrder | null> {
+    const order = this.catalogOrders.get(orderId);
+    if (!order || order.appId !== appId || !order.paidAt || (order.status !== "processing" && order.status !== "completed")) return null;
+    const part = order.vendorParts?.find((p) => p.vendorId === vendorId);
+    if (!part || (part.status !== "new" && part.status !== "preparing")) return null;
+    order.vendorParts = order.vendorParts!.map((p) => (p.vendorId === vendorId ? { ...p, status: "cancelled" as const, updatedAt: now } : p));
+    order.updatedAt = now;
+    for (const line of order.lines) if (line.vendorId === vendorId) this.restockLine(appId, line);
+    return clone(order);
+  }
+
+  /** A cancelled line's quantity back in stock (the product's and its variation's), and off its sales. */
+  private restockLine(appId: string, line: CatalogOrderLine): void {
+    const product = this.catalogProducts.get(line.productId);
+    if (!product || product.appId !== appId) return;
+    product.salesCount = Math.max(0, product.salesCount - line.quantity);
+    if (product.stock !== null) product.stock += line.quantity;
+    const variant = line.variantId !== undefined ? product.variants?.items.find((v) => v.id === line.variantId) : undefined;
+    if (variant && variant.stock !== null) variant.stock += line.quantity;
   }
 
   async listCatalogOrders(input: {
@@ -2349,10 +2922,11 @@ export class MemoryStore implements DataStore {
     if (payment?.status === "pending") this.planPayments.set(id, { ...payment, status: "failed" });
   }
 
-  async listPlanPayments(input: { clientId?: string; appId?: string; id?: string; status?: PlanPaymentStatus; limit: number }): Promise<PlanPayment[]> {
+  async listPlanPayments(input: { clientId?: string; appId?: string; id?: string; status?: PlanPaymentStatus; agencyId?: string; limit: number }): Promise<PlanPayment[]> {
     return [...this.planPayments.values()]
       .filter(
         (p) =>
+          (!input.agencyId || p.agencyId === input.agencyId) &&
           (!input.clientId || p.clientId === input.clientId) &&
           (!input.appId || p.appId === input.appId) &&
           (!input.id || p.id === input.id) &&
@@ -8242,7 +8816,7 @@ export class MemoryStore implements DataStore {
     "storePurchaseEvents", "ownerNotices", "crashIssues", "scheduledNotifications", "hostedCarts", "orderWatches", "loyaltyEntries",
     "notificationCampaigns", "campaignSends", "chatMembers", "chatConversations", "chatParticipants", "chatMessages", "chatReports", "chatBlocks",
     "chatSessions", "chatUploads", "appErrors", "uniStudents", "uniRegistrations", "uniEnrolments", "uniAttendance", "storeRequests",
-    "siteOrders",
+    "siteOrders", "storeWheelSpins", "storeGroups", "storeGroupMembers", "storeLiveReminders",
   ] as const;
 
   async repointAppRows(fromAppId: string, toAppId: string, group: "plan" | "payments" | "builds" | "data", now: Date): Promise<void> {
@@ -8372,6 +8946,18 @@ export class MemoryStore implements DataStore {
       for (const [id, rating] of this.marketRatings) if (rating.clientId === clientId) this.marketRatings.delete(id);
       for (const app of [...this.apps.values(), ...this.deletedApps.values()]) if (app.clientId === clientId) this.cascadeApp(app.id);
       for (const license of this.licenses.values()) if (license.clientId === clientId) this.activations.delete(license.id);
+      // 92 An agency goes with its account, and its clients become Yallapp's own, as `on delete cascade` and `set null` do.
+      for (const [id, agency] of this.agencies) {
+        if (agency.clientId !== clientId) continue;
+        this.agencies.delete(id);
+        for (const client of this.clients.values()) if (client.agencyId === id) client.agencyId = null;
+        this.agencyLedger = this.agencyLedger.filter((e) => e.agencyId !== id);
+        for (const [saleId, sale] of this.agencySales) if (sale.agencyId === id) this.agencySales.delete(saleId);
+      }
+      // 92.5 A line keeps its amount when the client it paid for goes, without the client or the payment (`set null`).
+      for (const e of this.agencyLedger) if (e.clientId === clientId) e.clientId = null;
+      // 92.6 A client's sales go with it (`on delete cascade`).
+      for (const [saleId, sale] of this.agencySales) if (sale.clientId === clientId) this.agencySales.delete(saleId);
       // Their payments go with the client, as `on delete cascade` does: the caller keeps them first.
       for (const table of this.tables()) table.remove((row) => row.clientId === clientId);
       for (const [id, move] of this.appMoves) if (move.fromClientId === clientId || move.toClientId === clientId) this.appMoves.delete(id);
@@ -8380,6 +8966,8 @@ export class MemoryStore implements DataStore {
     }
     // Their sessions, two-step sign-in, phones, reset links and team memberships elsewhere.
     for (const table of this.tables()) table.remove((row) => row.userId === userId);
+    for (const e of this.agencyLedger) if (e.planPaymentId && !this.planPayments.has(e.planPaymentId)) e.planPaymentId = null;
+    for (const sale of this.agencySales.values()) if (sale.planPaymentId && !this.planPayments.has(sale.planPaymentId)) sale.planPaymentId = null;
     this.recoveryCodes.delete(userId);
     this.updateReads.delete(userId);
     this.users.delete(userId);
@@ -8982,7 +9570,7 @@ export class MemoryStore implements DataStore {
   /** Every table holding rows, but the records that outlive what they name (no foreign keys in MySQL). */
   private tables(): { rows(): Record<string, unknown>[]; remove(match: (row: Record<string, unknown>) => boolean): void }[] {
     // 106.11 The designers' ledger and payouts are kept like sales (no foreign key in MySQL either), whoever's account goes.
-    const kept = new Set<unknown>([this.appDeletions, this.keptBilling, this.accountDeletions, this.auditEntries, this.deletedApps, this.apps, this.platformSettings, this.designerLedger, this.designerPayouts]);
+    const kept = new Set<unknown>([this.appDeletions, this.keptBilling, this.accountDeletions, this.auditEntries, this.deletedApps, this.apps, this.platformSettings, this.designerLedger, this.designerPayouts, this.agencyLedger, this.agencySales]);
     const tables: { rows(): Record<string, unknown>[]; remove(match: (row: Record<string, unknown>) => boolean): void }[] = [];
     const isRow = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !(value instanceof Map) && !(value instanceof Set);
     for (const key of Object.keys(this) as (keyof this)[]) {
@@ -9011,6 +9599,8 @@ export class MemoryStore implements DataStore {
   /** Deletes an app and its rows as `on delete cascade` does; its plan payments stay, without their app (`set null`). */
   private cascadeApp(appId: string): void {
     for (const [id, payment] of this.planPayments) if (payment.appId === appId) this.planPayments.set(id, { ...payment, appId: null });
+    for (const e of this.agencyLedger) if (e.appId === appId) e.appId = null;
+    for (const sale of this.agencySales.values()) if (sale.appId === appId) sale.appId = null;
     for (const license of this.licenses.values()) if (license.appId === appId) this.activations.delete(license.id);
     for (const table of this.tables()) table.remove((row) => row.appId === appId);
     this.apps.delete(appId);

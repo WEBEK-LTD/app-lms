@@ -16,6 +16,7 @@ export const en = {
   // 91.1
   coupon: "Coupon {code}: -{amount}",
   points: "Loyalty points ({points}): -{amount}",
+  offer: "{offer}: -{amount}",
   includes: "Includes",
   deliveryFee: "Delivery fee: {amount}",
   withAddress: "{line}: {address}",
@@ -47,6 +48,7 @@ export const ar: Messages = {
   shipping: "الشحن: {amount}",
   coupon: "القسيمة {code}: -{amount}",
   points: "نقاط الولاء ({points}): -{amount}",
+  offer: "{offer}: -{amount}",
   includes: "يشمل",
   deliveryFee: "رسوم التوصيل: {amount}",
   withAddress: "{line}: {address}",
@@ -76,6 +78,7 @@ export const tr: Messages = {
   shipping: "Kargo: {amount}",
   coupon: "Kupon {code}: -{amount}",
   points: "Sadakat puanları ({points}): -{amount}",
+  offer: "{offer}: -{amount}",
   includes: "Dahil",
   deliveryFee: "Teslimat ücreti: {amount}",
   withAddress: "{line}: {address}",

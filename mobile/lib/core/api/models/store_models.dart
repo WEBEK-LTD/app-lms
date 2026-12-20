@@ -1,5 +1,7 @@
 import 'addon_models.dart';
 import 'boutique_models.dart';
+import 'offer_models.dart';
+import 'group_models.dart';
 import 'bouquet_models.dart';
 import 'commerce_models.dart';
 import 'config_models.dart';
@@ -34,6 +36,7 @@ class StoreConfig {
     this.backInStock = false,
     this.reviewPhotos,
     this.orderingOpen,
+    this.groupDeals = false,
   });
 
   factory StoreConfig.fromJson(Json json) => StoreConfig(
@@ -69,7 +72,12 @@ class StoreConfig {
     orderingOpen: json['ordering_open'] is bool
         ? json['ordering_open'] as bool
         : null,
+    groupDeals: boolOr(json, 'group_deals', false),
   );
+
+  /// 289.16 The shop has group deals: "My groups" in the account; false
+  /// from older servers.
+  final bool groupDeals;
 
   /// 210 "Installments coming soon" under a product's price (furniture and
   /// electronics shops): a tag, never a way to pay; false from older servers.
@@ -503,6 +511,8 @@ class ProductSummary {
     this.specLine,
     this.specs = const [],
     this.vendor,
+    this.offer,
+    this.groupDeal,
   });
 
   factory ProductSummary.fromJson(Json json) => ProductSummary(
@@ -525,11 +535,21 @@ class ProductSummary {
     specLine: optString(json, 'spec_line'),
     specs: ProductSpec.listFrom(json['specs']),
     vendor: ProductVendor.tryParse(json['vendor']),
+    offer: ProductOffer.tryParse(json['offer']),
+    groupDeal: ProductGroupDeal.tryParse(json['group_deal']),
   );
+
+  /// 289.16 Its group deal (group buying): the group price, the open
+  /// group; null for none (and from older servers).
+  final ProductGroupDeal? groupDeal;
 
   /// 289 The boutique it is from; null for the store's own (and from
   /// apps without boutiques and older servers).
   final ProductVendor? vendor;
+
+  /// 289.14 Its best "Buy X, get Y" offer, for its badge; null for none
+  /// (and from older servers).
+  final ProductOffer? offer;
 
   /// 211 Its key specs in a line ("256 GB · 6.7″ OLED · 5G"); null: none.
   final String? specLine;
@@ -1001,6 +1021,8 @@ class CartQuote {
     this.display,
     this.charge,
     this.vendors = const [],
+    this.offers = const [],
+    this.offersDiscount,
   });
 
   factory CartQuote.fromJson(Json json) => CartQuote(
@@ -1037,7 +1059,16 @@ class CartQuote {
     display: DisplayMoney.tryParse(json['display']),
     charge: CartCharge.tryParse(json['charge']),
     vendors: CartVendor.listFrom(json['vendors']),
+    offers: CartOffer.listFrom(json['offers']),
+    offersDiscount: optString(json, 'offers_discount'),
   );
+
+  /// 289.14 The "Buy X, get Y" offers the cart applied by itself, each with
+  /// what it saves and its lines; empty for none (and from older servers).
+  final List<CartOffer> offers;
+
+  /// 289.14 What all of [offers] take off the subtotal, before the coupon.
+  final String? offersDiscount;
 
   /// 289 The boutiques of its lines, in the order they first appear; empty
   /// when every line is the store's own (and from older servers).

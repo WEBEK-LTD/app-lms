@@ -18,6 +18,8 @@ import { withFaculty } from "@/lib/teachers/faculty";
 import { withRideClassesIn } from "@/lib/studio/ride-classes";
 import { withMapWordsIn } from "@/lib/studio/map-words";
 import type { Pickable, PickableEntry } from "@/lib/hosted/pages/pickable";
+import { offerLabel } from "@/lib/catalog/offers";
+import { groupPriceLabel } from "@/lib/catalog/group-words";
 import type { LayoutTab, StudioHeader, StudioNode, StudioPage, StudioSides, StudioSize, TabBarStyle } from "@/lib/pages/types";
 import { splitTabs } from "@/lib/pages/tab-bar";
 import type { MarketCanvas } from "@/lib/studio/market-canvas";
@@ -50,6 +52,10 @@ import { quickAddLabel } from "./quick-add";
 import { CategoryMenuCanvas, DeliverySlotsCanvas, ListingFiltersCanvas, SizeChartCanvas } from "./category-menu";
 // 289 A store's boutiques.
 import { BoutiquesCanvas } from "./boutiques";
+// 289.15 The shop's spin wheel.
+import { SpinWheelCanvas } from "./spin-wheel";
+// 289.17 The shop's live shopping.
+import { LiveShoppingCanvas } from "./live-shopping";
 import { QuizCanvas, SizeFinderCanvas, SwatchesCanvas } from "./shop-helpers";
 // 211 The electronics shops' elements.
 import { CompareCanvas, PcBuilderCanvas, SpecFilterCanvas, SpecTableCanvas, TradeInCanvas } from "./tech";
@@ -940,6 +946,12 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
       case "boutiques":
         // 289 The store's boutiques: cards in a row or a grid, or their logos.
         return <BoutiquesCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} title={text || null} color={color} />;
+      case "spin_wheel":
+        // 289.15 The shop's spin wheel as the app's banner: a small wheel, its title and Spin.
+        return <SpinWheelCanvas dark={dark} lang={lang} title={text || null} color={color} />;
+      case "live_shopping":
+        // 289.17 The shop's live shopping as the app's banner while a live is on: Live now, its title and Watch.
+        return <LiveShoppingCanvas dark={dark} lang={lang} title={text || null} color={color} />;
       case "flash_sale":
         // 131 The flash sale: its products at their sale price, the live countdown and the stock bar.
         return <FlashSaleCanvas node={n} title={text} pickable={p.pickable} dark={dark} brand={look.brand} words={p.commerceWords ?? COMMERCE_WORDS_EN} />;
@@ -1343,7 +1355,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         {shown.map((entry, i) =>
           n.card ? (
             <span key={entry.id} style={layout === "carousel" ? { flex: "0 0 60%" } : quickAdd ? { display: "flex", flexDirection: "column" } : undefined}>
-              <CardOf {...p} node={n.card} entry={{ id: entry.id, title: entry.title, price: entry.price ?? "", subtitle: entry.subtitle ?? "", imageUrl: entry.imageUrl ?? null, badge: entry.badge ?? "", rating: entry.rating ?? null, sale: entry.sale ?? null, tag: entry.tag ?? null, enrolled: entry.enrolled === true, line: entry.line ?? null }} />
+              <CardOf {...p} node={n.card} entry={{ id: entry.id, title: entry.title, price: entry.price ?? "", subtitle: entry.subtitle ?? "", imageUrl: entry.imageUrl ?? null, badge: entry.badge ?? "", rating: entry.rating ?? null, sale: entry.sale ?? null, tag: entry.tag ?? null, enrolled: entry.enrolled === true, line: entry.line ?? null, offer: entry.offer ?? null, groupPrice: entry.groupPrice ?? null }} />
               {quickAdd ? addButton : null}
             </span>
           ) : (
@@ -1396,7 +1408,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
 }
 
 /** An items element's card for one entry: its bound elements show the entry. */
-function CardOf(props: ViewProps & { node: StudioNode; entry: { id: string; title: string; price: string; subtitle: string; imageUrl: string | null; badge: string; rating?: number | null; sale?: PickableEntry["sale"]; tag?: string | null; enrolled?: boolean; line?: string | null } }) {
+function CardOf(props: ViewProps & { node: StudioNode; entry: { id: string; title: string; price: string; subtitle: string; imageUrl: string | null; badge: string; rating?: number | null; sale?: PickableEntry["sale"]; tag?: string | null; enrolled?: boolean; line?: string | null; offer?: PickableEntry["offer"]; groupPrice?: string | null } }) {
   const { entry } = props;
   // 131 A product's sale: the share off and its price before it; nothing when it isn't on sale.
   const sale = (node: StudioNode): string => (node.bind === "sale" ? (entry.sale ? `−${entry.sale.percentOff}%` : "") : entry.sale ? entry.sale.was : "");
@@ -1420,6 +1432,16 @@ function CardOf(props: ViewProps & { node: StudioNode; entry: { id: string; titl
                   ? (entry.tag ?? "")
                   : node.bind === "line"
                     ? (entry.line ?? "")
+                  : // 289.14 A product's offer in the canvas's language ("Buy 2, get 1 free"); nothing without one.
+                    node.bind === "offer"
+                    ? entry.offer
+                      ? offerLabel(entry.offer, props.lang)
+                      : ""
+                  : // 289.16 A product's group price in the canvas's language ("Group price ₺350"); nothing without one.
+                    node.bind === "group_price"
+                    ? entry.groupPrice
+                      ? groupPriceLabel(entry.groupPrice, props.lang)
+                      : ""
                   : node.bind === "enrolled"
                     ? entry.enrolled
                       ? isRtl(props.lang)

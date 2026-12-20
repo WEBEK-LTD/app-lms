@@ -227,6 +227,19 @@ describe("79.3 one client never reaches another's data through the Owner API", (
       ).id,
     );
 
+    // 289.16 Their group deal on that product, and their customer's open group.
+    const theirDeal = await store.createStoreGroupDeal({ appId: theirs.shop.id, productId: Number(ids.product_id), variantId: null, priceCents: 9000, size: 3, hours: 48, startsAt: null, endsAt: null, active: true, createdAt: NOW, updatedAt: NOW });
+    const theirGroup = await store.joinStoreGroup({
+      appId: theirs.shop.id,
+      dealId: theirDeal.id,
+      userId: customer.id,
+      quantity: 1,
+      lang: "en",
+      now: NOW,
+      terms: { productId: theirDeal.productId, variantId: null, priceCents: 9000, size: 3, endsAt: new Date(NOW.getTime() + 48 * 3_600_000) },
+    });
+    if (!theirGroup.ok) throw new Error("group");
+
     const patient = (await store.createHostedUser({ appId: theirs.clinic.id, phone: "+905301112277", name: `${MARK} patient`, email: null, city: null, now: NOW }))!;
     const booked = (await store.createBookingAppointment({
       appId: theirs.clinic.id,
@@ -818,6 +831,8 @@ describe("79.3 one client never reaches another's data through the Owner API", (
       shipment_id: String(shipment.id),
       // 113.9
       section_id: String(theirSection.id),
+      // 289.16
+      group_id: String(theirGroup.group.id),
     });
     // 125 The Studio apps' objects of the other client, for the Owner API's paths.
     Object.assign(ids, {

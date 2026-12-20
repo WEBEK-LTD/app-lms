@@ -21,6 +21,10 @@ export interface Item {
   rating?: number | null;
   /** 131 A product's sale (`ProductSale`): was and now, the share off, when it ends and what's left. */
   sale?: Record<string, unknown> | null;
+  /** 289.14 A product's "Buy X, get Y" offer (`ProductOffer`), for a card's `offer` element. */
+  offer?: Record<string, unknown> | null;
+  /** 289.16 A product's group deal (`ProductGroupDeal`), for a card's `group_price` element. */
+  group_deal?: Record<string, unknown> | null;
   favorited?: boolean;
   /** 258 B A course's first category (a card's `tag`), whether the student is enrolled (`enrolled`) and its short line (`line`), as the WordPress plugin sends them. */
   tag?: string | null;

@@ -1,4 +1,5 @@
 import type { DownloadPageSettings, LiabilityAcceptance, ProductDimensions, ProductMakeDays, StoreRequestAnswer, StoreRequestCustomer, StoreRequestStatus, ProductSpec, TradeInGrade, TradeInStatus, ProductTranslations } from "../data/types";
+import type { AgencyApplicationStatus, AgencyBrand, AgencyClientCount, AgencyMessaging, AgencySaleKind, AgencySaleMethod, AgencySaleStatus, AgencySales } from "../data/types";
 import type { OrderMoney } from "../market/money";
 import type { SiteOrder, SiteOrderGroup } from "../data/site-order-types";
 import type {
@@ -30,6 +31,9 @@ import type {
   StorePlatformOrder,
   StorePlatformOrderStatus,
   StoreFlashSale,
+  // 289.14 "Buy X, get Y" offers
+  OrderOffer,
+  StoreOfferScope,
   AddonRule,
   ProductDetails,
   GiftOccasion,
@@ -94,6 +98,17 @@ import type {
   ChatSenderKind,
   ChatReportReason,
   ChatReportOutcome,
+  // 289.15 The shop's spin wheel.
+  StoreWheelFrequency,
+  StoreWheelSlice,
+  StoreWheelSpin,
+  // 289.17 The shop's lives.
+  StoreLivePlatform,
+  // 289.16 Group buying.
+  OrderGroupBuy,
+  StoreGroupStatus,
+  StoreGroupMemberOutcome,
+  StoreGroupPlace,
 } from "../data/types";
 // 11.6 and 11.8
 import type { AutoScreenshots, BuildFailure, BuildRelease, BuildVariant, LangText, ListingTranslation, ReviewsRow, RolloutState, ScreenshotFrame, StagedRelease } from "../data/types";
@@ -319,10 +334,49 @@ export const clients = mysqlTable(
     accountManagerId: id("account_manager_id").references((): AnyMySqlColumn => users.id, { onDelete: "set null" }),
     // The team's own note on the client (Admin › Clients › a client), never shown to the client.
     teamNote: text("team_note"),
+    // 92 The agency the client came through; null: Yallapp's own client.
+    agencyId: id("agency_id").references((): AnyMySqlColumn => agencies.id, { onDelete: "set null" }),
     createdAt: time("created_at").notNull(),
     updatedAt: time("updated_at").notNull(),
   },
-  (t) => [uniqueIndex("clients_user_unique").on(t.userId), index("clients_status_idx").on(t.status)],
+  (t) => [uniqueIndex("clients_user_unique").on(t.userId), index("clients_status_idx").on(t.status), index("clients_agency_idx").on(t.agencyId)],
+);
+
+/** 92 Agencies: a client account the team marked as one, its tier and own discount (lib/agencies). */
+export const agencies = mysqlTable(
+  "agencies",
+  {
+    id: id("id").primaryKey(),
+    clientId: id("client_id")
+      .notNull()
+      .references((): AnyMySqlColumn => clients.id, { onDelete: "cascade" }),
+    name: varchar("name", { length: 120 }).notNull(),
+    status: varchar("status", { length: 16 }).notNull().$type<"active" | "suspended" | "ended">(),
+    tier: varchar("tier", { length: 32 }).notNull(),
+    // Basis points; null: the tier's.
+    discountBp: int("discount_bp"),
+    noContact: boolean("no_contact").notNull().default(false),
+    createdAt: time("created_at").notNull(),
+    updatedAt: time("updated_at").notNull(),
+    endedAt: time("ended_at"),
+    // 92.6 Its prices for its clients and how they pay it (the gateway's keys encrypted).
+    sales: jsonText<AgencySales>("sales"),
+    // 92.8 White label: its brand, and whether the team turned it on (a tier where it's paid).
+    brand: jsonText<AgencyBrand>("brand"),
+    whiteLabelOn: boolean("white_label_on").notNull().default(false),
+    // 92.9 Its own domain (served once our team set it up on the proxy) and its ready address of ours.
+    domain: varchar("domain", { length: 191 }),
+    domainLive: boolean("domain_live").notNull().default(false),
+    subdomain: varchar("subdomain", { length: 40 }),
+    // 92.10 Its own email server and WhatsApp number for its clients' messages (the password and key encrypted).
+    messaging: jsonText<AgencyMessaging>("messaging"),
+  },
+  (t) => [
+    uniqueIndex("agencies_client_unique").on(t.clientId),
+    index("agencies_status_idx").on(t.status),
+    uniqueIndex("agencies_domain_unique").on(t.domain),
+    uniqueIndex("agencies_subdomain_unique").on(t.subdomain),
+  ],
 );
 
 /**
@@ -1002,6 +1056,10 @@ export const catalogOrders = mysqlTable(
     customerCurrency: jsonText<OrderCustomerCurrency>("customer_currency"),
     // 289 Each boutique's part of it: subtotal, the owner's commission, status (JSON); null: no boutique lines.
     vendorParts: jsonDatedList<CatalogVendorPart[]>("vendor_parts", ["updatedAt"]),
+    // 289.14 The "Buy X, get Y" offers applied: their terms, what each took off and from which lines (JSON); null: none.
+    offers: jsonText<OrderOffer[]>("offers"),
+    // 289.16 The group deal it was made for when its group completed: the group and the deal (JSON); null: an ordinary order.
+    groupBuy: jsonText<OrderGroupBuy>("group_buy"),
   },
   (t) => [
     uniqueIndex("catalog_orders_token_unique").on(t.tokenHash),
@@ -1066,14 +1124,106 @@ export const planPayments = mysqlTable(
     addon: jsonText<PaidAddon>("addon"),
     // 238 A Yalla LMS & theme payment: the item, its list price and the plan discount (null: anything else).
     yalla: jsonText<PaidYalla>("yalla"),
+    // 92.5 The agency that paid it (a client's plan, or its own top-up); null: none.
+    agencyId: id("agency_id").references((): AnyMySqlColumn => agencies.id, { onDelete: "set null" }),
   },
   (t) => [
     uniqueIndex("plan_payments_token_unique").on(t.tokenHash),
+    index("plan_payments_agency_idx").on(t.agencyId, t.createdAt),
     index("plan_payments_client_idx").on(t.clientId, t.createdAt),
     index("plan_payments_app_idx").on(t.appId, t.createdAt),
     // 80.3 Payments still pending, oldest first.
     index("plan_payments_pending_idx").on(t.status, t.createdAt),
   ],
+);
+
+/**
+ * 92.5 An agency's balance, line by line, in one currency each: top-ups,
+ * clients' plans paid from it, money back and the team's corrections. One
+ * line per plan payment, so a top-up confirmed twice is counted once.
+ */
+export const agencyLedger = mysqlTable(
+  "agency_ledger",
+  {
+    id: id("id").primaryKey(),
+    agencyId: id("agency_id")
+      .notNull()
+      .references(() => agencies.id, { onDelete: "cascade" }),
+    kind: varchar("kind", { length: 16 }).notNull().$type<"topup" | "charge" | "refund" | "adjust">(),
+    amountCents: bigint("amount_cents", { mode: "number" }).notNull(),
+    currency: varchar("currency", { length: 3 }).notNull().$type<CatalogCurrency>(),
+    clientId: id("client_id").references(() => clients.id, { onDelete: "set null" }),
+    appId: id("app_id").references(() => apps.id, { onDelete: "set null" }),
+    planPaymentId: id("plan_payment_id").references(() => planPayments.id, { onDelete: "set null" }),
+    note: varchar("note", { length: 300 }).notNull(),
+    createdBy: varchar("created_by", { length: 191 }),
+    createdAt: time("created_at").notNull(),
+  },
+  (t) => [index("agency_ledger_agency_idx").on(t.agencyId, t.createdAt), uniqueIndex("agency_ledger_payment_unique").on(t.planPaymentId)],
+);
+
+/**
+ * 92.6 Clients' plans paid to their agency, at its price: by transfer it
+ * confirms, or on its own gateway. The plan starts once the agency's part
+ * is paid to Yallapp (`plan_payment_id`).
+ */
+export const agencySales = mysqlTable(
+  "agency_sales",
+  {
+    id: id("id").primaryKey(),
+    agencyId: id("agency_id")
+      .notNull()
+      .references(() => agencies.id, { onDelete: "cascade" }),
+    clientId: id("client_id")
+      .notNull()
+      .references(() => clients.id, { onDelete: "cascade" }),
+    appId: id("app_id").references(() => apps.id, { onDelete: "set null" }),
+    kind: varchar("kind", { length: 16 }).notNull().default("plan").$type<AgencySaleKind>(),
+    plan: varchar("plan", { length: 16 }).$type<Plan>(),
+    item: varchar("item", { length: 64 }),
+    period: varchar("period", { length: 16 }).notNull(),
+    renews: varchar("renews", { length: 36 }),
+    amountCents: bigint("amount_cents", { mode: "number", unsigned: true }).notNull(),
+    currency: varchar("currency", { length: 3 }).notNull().$type<CatalogCurrency>(),
+    method: varchar("method", { length: 16 }).notNull().$type<AgencySaleMethod>(),
+    status: varchar("status", { length: 16 }).notNull().$type<AgencySaleStatus>(),
+    tokenHash: varchar("token_hash", { length: 64 }),
+    providerRef: varchar("provider_ref", { length: 191 }),
+    paymentId: varchar("payment_id", { length: 100 }),
+    confirmedBy: varchar("confirmed_by", { length: 191 }),
+    planPaymentId: id("plan_payment_id").references(() => planPayments.id, { onDelete: "set null" }),
+    createdAt: time("created_at").notNull(),
+    paidAt: time("paid_at"),
+    startedAt: time("started_at"),
+  },
+  (t) => [
+    index("agency_sales_agency_idx").on(t.agencyId, t.createdAt),
+    index("agency_sales_client_idx").on(t.clientId, t.createdAt),
+    uniqueIndex("agency_sales_token_unique").on(t.tokenHash),
+    uniqueIndex("agency_sales_payment_unique").on(t.planPaymentId),
+  ],
+);
+
+/** 92.11 Agencies applying to resell Yallapp, from the resellers page; our team reads them in Admin › Agencies › Applications. */
+export const agencyApplications = mysqlTable(
+  "agency_applications",
+  {
+    id: id("id").primaryKey(),
+    name: varchar("name", { length: 120 }).notNull(),
+    agencyName: varchar("agency_name", { length: 120 }).notNull(),
+    email: varchar("email", { length: 191 }).notNull(),
+    phone: varchar("phone", { length: 32 }).notNull(),
+    country: varchar("country", { length: 2 }).notNull(),
+    website: varchar("website", { length: 255 }),
+    clients: varchar("clients", { length: 8 }).notNull().$type<AgencyClientCount>(),
+    message: text("message").notNull(),
+    lang: varchar("lang", { length: 8 }).notNull(),
+    status: varchar("status", { length: 16 }).notNull().$type<AgencyApplicationStatus>(),
+    statusBy: varchar("status_by", { length: 191 }),
+    statusAt: time("status_at"),
+    createdAt: time("created_at").notNull(),
+  },
+  (t) => [index("agency_applications_status_idx").on(t.status, t.createdAt), index("agency_applications_created_idx").on(t.createdAt)],
 );
 
 /** Appointments of apps whose bookings are managed in the dashboard. */
@@ -1312,6 +1462,31 @@ export const catalogCoupons = mysqlTable(
   (t) => [uniqueIndex("catalog_coupons_code_unique").on(t.appId, t.code)],
 );
 
+// 289.14 "Buy X, get Y" offers of a shop without a website, applied by themselves in the cart.
+export const storeOffers = mysqlTable(
+  "store_offers",
+  {
+    id: autoId("id").primaryKey(),
+    appId: id("app_id")
+      .notNull()
+      .references(() => apps.id, { onDelete: "cascade" }),
+    buy: int("buy").notNull(),
+    // The units got ("get" is kept out of SQL as a bare name).
+    get: int("get_units").notNull(),
+    percent: int("percent").notNull(),
+    scope: varchar("scope", { length: 10 }).notNull().$type<StoreOfferScope>(),
+    // The chosen products (JSON); empty for a category's or every product.
+    productIds: jsonText<number[]>("product_ids").notNull(),
+    categoryId: bigint("category_id", { mode: "number", unsigned: true }),
+    startsAt: time("starts_at"),
+    endsAt: time("ends_at"),
+    active: boolean("active").notNull().default(true),
+    createdAt: time("created_at").notNull(),
+    updatedAt: time("updated_at").notNull(),
+  },
+  (t) => [index("store_offers_app_idx").on(t.appId)],
+);
+
 // 131 The flower shop: flash sales of every store app, and the deliveries asked for in apps of connected shops.
 export const storeFlashSales = mysqlTable(
   "store_flash_sales",
@@ -1351,6 +1526,173 @@ export const storeGiftOccasions = mysqlTable(
     updatedAt: time("updated_at").notNull(),
   },
   (t) => [index("store_gift_occasions_app_idx").on(t.appId, t.position)],
+);
+
+// 289.15 The shop's spin wheel: its setup (one row per app, copied with the app), and each customer's spins (customers' data).
+export const storeWheels = mysqlTable("store_wheels", {
+  appId: id("app_id")
+    .primaryKey()
+    .references(() => apps.id, { onDelete: "cascade" }),
+  enabled: boolean("enabled").notNull().default(false),
+  // The slices: each one's label, prize and weight (JSON).
+  slices: jsonText<StoreWheelSlice[]>("slices").notNull(),
+  frequency: varchar("frequency", { length: 8 }).notNull().$type<StoreWheelFrequency>(),
+  codeDays: int("code_days").notNull(),
+  startsOn: varchar("starts_on", { length: 10 }),
+  endsOn: varchar("ends_on", { length: 10 }),
+  updatedAt: time("updated_at").notNull(),
+});
+
+export const storeWheelSpins = mysqlTable(
+  "store_wheel_spins",
+  {
+    id: autoId("id").primaryKey(),
+    appId: id("app_id")
+      .notNull()
+      .references(() => apps.id, { onDelete: "cascade" }),
+    userId: bigint("user_id", { mode: "number", unsigned: true })
+      .notNull()
+      .references(() => hostedUsers.id, { onDelete: "cascade" }),
+    // The customer's spins so far, this one included: unique, so two spins at the same moment can't both be recorded.
+    turn: int("turn").notNull(),
+    sliceIndex: int("slice_index").notNull(),
+    // The slice as it was when spun (JSON).
+    prize: jsonText<StoreWheelSpin["prize"]>("prize").notNull(),
+    couponId: bigint("coupon_id", { mode: "number", unsigned: true }).references(() => catalogCoupons.id, { onDelete: "set null" }),
+    code: varchar("code", { length: 50 }),
+    expiresAt: time("expires_at"),
+    createdAt: time("created_at").notNull(),
+  },
+  (t) => [uniqueIndex("store_wheel_spins_turn_unique").on(t.appId, t.userId, t.turn), index("store_wheel_spins_app_idx").on(t.appId, t.id)],
+);
+
+// 289.16 Group buying: the shop's group deals (copied with the app), each deal's groups (orders' data) and their members (customers' data).
+export const storeGroupDeals = mysqlTable(
+  "store_group_deals",
+  {
+    id: autoId("id").primaryKey(),
+    appId: id("app_id")
+      .notNull()
+      .references(() => apps.id, { onDelete: "cascade" }),
+    productId: bigint("product_id", { mode: "number", unsigned: true }).notNull(),
+    // The variant it is on, for a product with variants; null otherwise.
+    variantId: bigint("variant_id", { mode: "number", unsigned: true }),
+    priceCents: bigint("price_cents", { mode: "number", unsigned: true }).notNull(),
+    size: int("size").notNull(),
+    hours: int("hours").notNull(),
+    startsAt: time("starts_at"),
+    endsAt: time("ends_at"),
+    active: boolean("active").notNull().default(true),
+    createdAt: time("created_at").notNull(),
+    updatedAt: time("updated_at").notNull(),
+  },
+  (t) => [index("store_group_deals_app_idx").on(t.appId, t.id), index("store_group_deals_product_idx").on(t.appId, t.productId)],
+);
+
+export const storeGroups = mysqlTable(
+  "store_groups",
+  {
+    id: autoId("id").primaryKey(),
+    appId: id("app_id")
+      .notNull()
+      .references(() => apps.id, { onDelete: "cascade" }),
+    dealId: bigint("deal_id", { mode: "number", unsigned: true })
+      .notNull()
+      .references(() => storeGroupDeals.id, { onDelete: "cascade" }),
+    // The deal's terms when it opened.
+    productId: bigint("product_id", { mode: "number", unsigned: true }).notNull(),
+    variantId: bigint("variant_id", { mode: "number", unsigned: true }),
+    priceCents: bigint("price_cents", { mode: "number", unsigned: true }).notNull(),
+    size: int("size").notNull(),
+    status: varchar("status", { length: 8 }).notNull().$type<StoreGroupStatus>(),
+    startedAt: time("started_at").notNull(),
+    endsAt: time("ends_at").notNull(),
+    closedAt: time("closed_at"),
+    // When its members' orders were made, or they were told it failed: each group is settled once.
+    settledAt: time("settled_at"),
+  },
+  (t) => [
+    index("store_groups_deal_idx").on(t.dealId, t.status),
+    index("store_groups_app_idx").on(t.appId, t.id),
+    // Open groups whose time ended, for the frequent job.
+    index("store_groups_due_idx").on(t.status, t.endsAt),
+  ],
+);
+
+export const storeGroupMembers = mysqlTable(
+  "store_group_members",
+  {
+    id: autoId("id").primaryKey(),
+    appId: id("app_id")
+      .notNull()
+      .references(() => apps.id, { onDelete: "cascade" }),
+    groupId: bigint("group_id", { mode: "number", unsigned: true })
+      .notNull()
+      .references(() => storeGroups.id, { onDelete: "cascade" }),
+    userId: bigint("user_id", { mode: "number", unsigned: true })
+      .notNull()
+      .references(() => hostedUsers.id, { onDelete: "cascade" }),
+    quantity: int("quantity").notNull(),
+    lang: varchar("lang", { length: 8 }),
+    joinedAt: time("joined_at").notNull(),
+    outcome: varchar("outcome", { length: 16 }).$type<StoreGroupMemberOutcome>(),
+    orderId: bigint("order_id", { mode: "number", unsigned: true }).references(() => catalogOrders.id, { onDelete: "set null" }),
+    // Where their order goes (the checkout's place), when the shop prices shipping by place or weight.
+    place: jsonText<StoreGroupPlace>("place"),
+  },
+  // Once per group: two joins at the same moment can't both be recorded.
+  (t) => [uniqueIndex("store_group_members_unique").on(t.groupId, t.userId), index("store_group_members_user_idx").on(t.appId, t.userId)],
+);
+
+// 289.17 The shop's lives on YouTube or Facebook (content, copied with the app), and the customers' "Remind me" (theirs).
+export const storeLives = mysqlTable(
+  "store_lives",
+  {
+    id: autoId("id").primaryKey(),
+    appId: id("app_id")
+      .notNull()
+      .references(() => apps.id, { onDelete: "cascade" }),
+    title: varchar("title", { length: 120 }).notNull(),
+    platform: varchar("platform", { length: 10 }).notNull().$type<StoreLivePlatform>(),
+    // The video's link as checked (https, YouTube's or Facebook's), and its id there.
+    videoUrl: varchar("video_url", { length: 500 }).notNull(),
+    videoId: varchar("video_id", { length: 64 }).notNull(),
+    startsAt: time("starts_at").notNull(),
+    // When the owner pressed Go live; null: not on yet.
+    startedAt: time("started_at"),
+    // When the owner pressed End; null: 12 hours after it went live (or after its start, when it never did).
+    endedAt: time("ended_at"),
+    // When the owner cancelled it before it went live.
+    cancelledAt: time("cancelled_at"),
+    // Its products, in the owner's order (JSON, up to 30).
+    productIds: jsonText<number[]>("product_ids").notNull(),
+    pinnedProductId: bigint("pinned_product_id", { mode: "number", unsigned: true }),
+    // A picture of the app's Media library.
+    coverMediaId: varchar("cover_media_id", { length: 36 }),
+    createdAt: time("created_at").notNull(),
+    updatedAt: time("updated_at").notNull(),
+  },
+  (t) => [index("store_lives_app_idx").on(t.appId, t.startsAt), index("store_lives_starts_idx").on(t.startsAt), index("store_lives_started_idx").on(t.startedAt), index("store_lives_cancelled_idx").on(t.cancelledAt)],
+);
+
+export const storeLiveReminders = mysqlTable(
+  "store_live_reminders",
+  {
+    id: autoId("id").primaryKey(),
+    appId: id("app_id")
+      .notNull()
+      .references(() => apps.id, { onDelete: "cascade" }),
+    liveId: bigint("live_id", { mode: "number", unsigned: true })
+      .notNull()
+      .references(() => storeLives.id, { onDelete: "cascade" }),
+    userId: bigint("user_id", { mode: "number", unsigned: true })
+      .notNull()
+      .references(() => hostedUsers.id, { onDelete: "cascade" }),
+    createdAt: time("created_at").notNull(),
+    // When the push went; null: not yet (one run of the job takes each).
+    notifiedAt: time("notified_at"),
+  },
+  (t) => [uniqueIndex("store_live_reminders_unique").on(t.liveId, t.userId), index("store_live_reminders_app_idx").on(t.appId, t.liveId)],
 );
 
 // 165 The app's stories (Dashboard › Stories).

@@ -207,6 +207,8 @@ export async function buyStorageAction(_: FormState, formData: FormData): Promis
   const blocked = cannotBuy(context.license, now);
   if (blocked || !context.license) return { message: blocked ?? "Choose your plan first.", values };
   const store = await getStore();
+  // 92.6b A client under an active agency buys this from its agency (its plan page), never from Yallapp.
+  if (context.client.agencyId && (await store.getAgency(context.client.agencyId))?.status === "active") return { message: "Your agency sells this to you. Choose it on your plan page, under your agency's prices.", values };
   // 52 Paid like the plans: into Yallapp's account with the plans' gateway (Kashier, in pounds), shown in the client's currency.
   const account = await yallappPlanAccount(store, encryptionKey());
   if (!account) return { message: "Card payments aren't available right now. Message us on WhatsApp to add storage.", values };

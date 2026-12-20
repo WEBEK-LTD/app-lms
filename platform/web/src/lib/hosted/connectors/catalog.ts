@@ -29,7 +29,7 @@ import { bestSale, unitsLeft, withSale } from "../../selling/flash-sales";
 import { orderDeliveryJson } from "../../selling/gifts";
 import { orderAmountsJson } from "../../catalog/order-amounts";
 import { needsPlace, shippingRulesOf } from "../../selling/shipping";
-import { checkStoreCheckout, handleStoreExtras, quoteDeliveryJson, storeExtrasConfig, storeMap, storeMapRoute } from "../../selling/store";
+import { checkStoreCheckout, groupDealsOffBy, handleStoreExtras, quoteDeliveryJson, storeExtrasConfig, storeMap, storeMapRoute } from "../../selling/store";
 import { ADDON_NEEDS_ITEM, checkAddonLines, offeredWith, ownAddonsFor } from "../../selling/addons";
 // 162 Build your bouquet: its lines together, checked against the shop's settings.
 import { bouquetOf, bouquetOffers, bouquetPartJson, checkBouquetLines, onceEach } from "../../selling/bouquet";
@@ -48,6 +48,12 @@ import { appPause, pauseJson, pauseMessage } from "../../shop/pause";
 // 289 Boutiques selling in the store.
 import { boutiqueMap, boutiqueOpen, productOnSale, productVendorJson, vendorJson, vendorPartsOf } from "../../catalog/boutiques";
 import type { Restaurant } from "../../data/types";
+// 289.14 "Buy X, get Y" offers, applied by themselves in the cart.
+import { applyOffers, bestOfferFor, cartOfferJson, offerOn, orderOfferOf, productOfferJson, withMainCategories, type OfferProduct, type OffersResult } from "../../catalog/offers";
+import type { StoreOffer } from "../../data/types";
+// 289.16 Group buying: a product's group deal and its open group.
+import { dealOn, dealShown, dealTarget, productGroupDealJson } from "../../catalog/group-deals";
+import type { StoreGroup, StoreGroupDeal } from "../../data/types";
 
 /**
  * The shop of an app without a website: products, categories and orders the
@@ -209,6 +215,11 @@ export class CatalogConnector implements Connector {
   private withSpecs = false;
   /** 289 The app's boutiques by ID (loaded once a store request; empty without them). */
   private vendors = new Map<number, Restaurant>();
+  /** 289.14 The shop's offers on now (loaded once a store request), and each category's main one when one is a category's. */
+  private offers: StoreOffer[] = [];
+  private parents = new Map<number, number | null>();
+  /** 289.16 The group deals on now by their product (loaded once a store request), each with its open group. */
+  private groupDeals = new Map<number, { deal: StoreGroupDeal; group: StoreGroup | null }>();
 
   async config() {
     return {
@@ -252,6 +263,13 @@ export class CatalogConnector implements Connector {
     if (request.path[0] === "store") this.flash = await this.deps.store.listFlashSales(this.deps.app.id);
     // 289 The boutiques, for their products, their names on them and the cart's groups.
     if (request.path[0] === "store") this.vendors = await boutiqueMap(this.deps.store, this.deps.app, this.deps.boutiques !== false);
+    // 289.14 The offers on now: the products' badges and the cart's savings.
+    if (request.path[0] === "store") {
+      this.offers = (await this.deps.store.listStoreOffers(this.deps.app.id)).filter((o) => offerOn(o, request.now));
+      this.parents = this.offers.some((o) => o.scope === "category") ? new Map((await this.deps.store.listCatalogCategories(this.deps.app.id)).map((c) => [c.id, c.parentId ?? null])) : new Map();
+    }
+    // 289.16 The group deals on now and their open groups: the products' group price, members and time left.
+    if (request.path[0] === "store") this.groupDeals = await this.loadGroupDeals(request.now);
     const extra = await handleStoreExtras(
       {
         store: this.deps.store,
@@ -408,7 +426,43 @@ export class CatalogConnector implements Connector {
       ...(this.withSpecs ? { specs: (p.specs ?? []).map((x) => translatedSpec(p, this.lang, specJson(x, this.lang))) } : {}),
       // 289 The boutique that sells it (null: the store's own), in an app with boutiques.
       ...(this.vendors.size > 0 ? { vendor: productVendorJson(p, this.vendors, this.deps.assetUrl) } : {}),
+      // 289.14 The "Buy X, get Y" offer that gives most on it, for its badge; missing: none.
+      ...this.offerBadge(p),
+      // 289.16 Its group deal on now, with its open group; missing: none.
+      ...this.groupDealOf(p),
     };
+  }
+
+  /** 289.16 The shop's group deals on now (none for a restaurant, in the gift checkout, nor while it can't sell), with their open groups. */
+  private async loadGroupDeals(now: Date): Promise<Map<number, { deal: StoreGroupDeal; group: StoreGroup | null }>> {
+    if (this.fulfilment || groupDealsOffBy(this.deps.app) || !this.canSell) return new Map();
+    const deals = (await this.deps.store.listStoreGroupDeals(this.deps.app.id)).filter((d) => dealOn(d, now));
+    if (deals.length === 0) return new Map();
+    const groups = await this.deps.store.listStoreGroups(this.deps.app.id, { dealIds: deals.map((d) => d.id), statuses: ["open"], limit: deals.length * 2 });
+    return new Map(deals.map((deal) => [deal.productId, { deal, group: groups.find((g) => g.dealId === deal.id) ?? null }]));
+  }
+
+  /** 289.16 `group_deal` on a product, while its deal shows (its product sold with stock, its price below the product's). */
+  private groupDealOf(p: CatalogProduct) {
+    const found = this.groupDeals.get(p.id);
+    if (!found) return {};
+    const target = dealTarget(p, found.group?.variantId ?? found.deal.variantId);
+    if (!dealShown(found.deal, target, this.now)) return {};
+    // Joining asks where it goes when the checkout would (the shop's areas, or shipping by place).
+    const asksPlace = !p.digital && needsPlace(shippingRulesOf(this.settings));
+    return { group_deal: productGroupDealJson({ deal: found.deal, group: found.group, target, currency: this.settings.currency, now: this.now, lang: this.lang, needsPlace: asksPlace }) };
+  }
+
+  /** 289.14 A product as the offers see it: its categories with their main ones. */
+  private offerProduct(p: Pick<CatalogProduct, "id" | "categoryIds" | "addon">): OfferProduct {
+    return { id: p.id, categoryIds: withMainCategories(p.categoryIds, this.parents), addon: Boolean(p.addon) };
+  }
+
+  /** 289.14 `offer` on a product, when an offer on now covers it. */
+  private offerBadge(p: CatalogProduct) {
+    if (this.offers.length === 0) return {};
+    const best = bestOfferFor(this.offers, this.offerProduct(p), this.now);
+    return best ? { offer: productOfferJson(best, this.lang) } : {};
   }
 
   /** 112.4 A category's picture: its first product's that has one; 208 a main category's, of its sub-categories' too. */
@@ -801,13 +855,20 @@ export class CatalogConnector implements Connector {
       subtotal += o.unit * o.line.quantity;
       count += o.line.quantity;
     }
-    // 289 The cart's lines by boutique, in the order each first comes (the store's own lines in none).
+    // 289.14 The offers on now, on the lines the customer can buy: the cheapest qualifying units, never one twice.
+    const offers: OffersResult = applyOffers(
+      this.offers,
+      out.map((o) => ({ product: o.product ? this.offerProduct(o.product) : { id: 0, categoryIds: [] }, unitCents: o.unit, quantity: o.product && o.line.available ? o.line.quantity : 0 })),
+      this.settings.currency,
+      now,
+    );
+    // 289 The cart's lines by boutique, in the order each first comes (the store's own lines in none); 289.14 after their offers.
     const groups = new Map<number, number>();
-    for (const o of out) {
+    out.forEach((o, i) => {
       const vendorId = o.product?.vendorId;
-      if (!o.line.available || vendorId == null || !this.vendors.has(vendorId)) continue;
-      groups.set(vendorId, (groups.get(vendorId) ?? 0) + o.unit * o.line.quantity);
-    }
+      if (!o.line.available || vendorId == null || !this.vendors.has(vendorId)) return;
+      groups.set(vendorId, (groups.get(vendorId) ?? 0) + o.unit * o.line.quantity - (offers.lineCents[i] ?? 0));
+    });
     const vendors = [...groups].map(([id, cents]) => {
       const v = this.vendors.get(id)!;
       return { id, name: v.name, logo: v.logoAssetId ? this.deps.assetUrl(v.logoAssetId) : null, subtotal: this.money(cents), subtotal_amount: centsToDecimal(cents, this.settings.currency), currency: this.settings.currency };
@@ -815,6 +876,7 @@ export class CatalogConnector implements Connector {
     return {
       out,
       vendors,
+      offers,
       needsItem: addons.needsItem,
       // 131 The order's weight, for shipping by weight.
       weightGrams: out.reduce((sum, o) => sum + (o.line.available ? o.weightGrams * o.line.quantity : 0), 0),
@@ -880,7 +942,9 @@ export class CatalogConnector implements Connector {
     if (!lines) return error(400, "invalid_request", "The cart is empty or invalid.");
     const priced = await this.priced(lines, request.now);
     if (priced.needsItem) return error(400, "addon_needs_item", ADDON_NEEDS_ITEM);
-    const coupon = await this.coupon(request.body, priced.subtotal, request.now);
+    // 289.14 The offers come off first; the coupon applies to what is left.
+    const offered = priced.subtotal - priced.offers.totalCents;
+    const coupon = await this.coupon(request.body, offered, request.now);
     const physical = priced.out.some((o) => o.line.available && !o.line.digital);
     // 131 The delivery day's slot fee and shipping by place and weight, once the app sends them.
     const delivery = this.fulfilment ? null : await this.deliveryOf(request, priced.subtotal, physical, priced.weightGrams, false);
@@ -898,8 +962,8 @@ export class CatalogConnector implements Connector {
           ? null
           : shippingFor(this.settings, priced.subtotal, physical) + (placed?.delivery.feeCents ?? 0);
     // 91.4 The customer's points, on what the products cost after the coupon.
-    const points = await this.cartPoints(request, priced.subtotal - coupon.discountCents, priced.out.length);
-    const before = priced.subtotal - coupon.discountCents - points.discountCents + (shipping ?? 0);
+    const points = await this.cartPoints(request, offered - coupon.discountCents, priced.out.length);
+    const before = offered - coupon.discountCents - points.discountCents + (shipping ?? 0);
     // 91.5 The shop's tax: inside the total, or added to it.
     const tax = this.tax(before);
     const total = before + (tax && !tax.included ? tax.cents : 0);
@@ -932,6 +996,14 @@ export class CatalogConnector implements Connector {
         delivery_problem: delivery && !delivery.ok ? { code: delivery.code, message: (request.lang ? serverMessage(delivery.message, request.lang) : null) ?? delivery.message } : null,
         // 289 The lines by boutique, when some are a boutique's.
         ...(priced.vendors.length > 0 ? { vendors: priced.vendors } : {}),
+        // 289.14 Each "Buy X, get Y" offer applied, what it saves and the lines it touched; what they save together.
+        ...(priced.offers.applied.length > 0
+          ? {
+              offers: priced.offers.applied.map((a) => cartOfferJson(a, priced.out.map((o) => o.line), this.settings.currency, request.lang)),
+              offers_discount: this.money(priced.offers.totalCents),
+              offers_discount_amount: centsToDecimal(priced.offers.totalCents, this.settings.currency),
+            }
+          : {}),
       },
     };
   }
@@ -988,7 +1060,7 @@ export class CatalogConnector implements Connector {
     if (platform === "ios" && priced.out.some((o) => o.line.digital)) {
       return error(403, "purchase_not_allowed", "Digital products can't be bought in the iPhone app.");
     }
-    const orderLines: CatalogOrderLine[] = priced.out.map(({ line, product, variant, unit, chosen, flashSaleId, weightGrams }) => ({
+    const orderLines: CatalogOrderLine[] = priced.out.map(({ line, product, variant, unit, chosen, flashSaleId, weightGrams }, i) => ({
       productId: product!.id,
       // 91.5 The variation bought, in its name too ("Tee - Red, L").
       name: variant ? `${product!.name} - ${variantLabel(variant)}` : product!.name,
@@ -1007,6 +1079,8 @@ export class CatalogConnector implements Connector {
       ...("bouquet" in line && line.bouquet ? { bouquet: line.bouquet } : {}),
       // 289 The boutique that sells it.
       ...(product!.vendorId != null && this.vendors.has(product!.vendorId) ? { vendorId: product!.vendorId } : {}),
+      // 289.14 What the offers took off it.
+      ...((priced.offers.lineCents[i] ?? 0) > 0 ? { offerCents: priced.offers.lineCents[i]! } : {}),
     }));
     // 26 A restaurant's order: pickup or delivery at a time its kitchen takes it; the delivery fee is its shipping.
     let fulfilment: CatalogOrder["fulfilment"] = null;
@@ -1029,12 +1103,14 @@ export class CatalogConnector implements Connector {
       if (checked.shipping) shipping = checked.shipping.cents;
       shipping += checked.delivery.feeCents;
     }
-    // 91.1 A coupon that no longer applies is left out, never an error.
-    const coupon = await this.coupon(request.body, priced.subtotal, request.now);
+    // 289.14 The offers on now come off first, as the cart showed them.
+    const offered = priced.subtotal - priced.offers.totalCents;
+    // 91.1 A coupon that no longer applies is left out, never an error; 289.14 on what the offers left.
+    const coupon = await this.coupon(request.body, offered, request.now);
     // 91.4 The points the customer has now, up to what the products cost after the coupon.
-    const points = await this.cartPoints(request, priced.subtotal - coupon.discountCents, priced.out.length);
+    const points = await this.cartPoints(request, offered - coupon.discountCents, priced.out.length);
     // 91.5 The tax as the cart showed it.
-    const before = priced.subtotal - coupon.discountCents - points.discountCents + shipping;
+    const before = offered - coupon.discountCents - points.discountCents + shipping;
     const tax = this.tax(before);
     const totalCents = before + (tax && !tax.included ? tax.cents : 0);
     // 135.7 The total in the customer's currency, as shown; charged in it when the shop does and its gateway takes it.
@@ -1072,6 +1148,8 @@ export class CatalogConnector implements Connector {
       fulfilmentStatus: fulfilment ? "received" : null,
       delivery,
       deliveryDate: delivery?.date ?? null,
+      // 289.14 The offers applied: their terms, what each took off and from which lines.
+      ...(priced.offers.applied.length > 0 ? { offers: priced.offers.applied.map(orderOfferOf) } : {}),
       // 289 Each boutique's part: its lines' subtotal and the owner's commission on it.
       ...(() => {
         const vendorParts = vendorPartsOf(orderLines, this.vendors, request.now);
@@ -1140,7 +1218,7 @@ export class CatalogConnector implements Connector {
       // 91.4 The points used on it and earned by it.
       points: points ? { ...points, currency: order.currency, discount_amount: order.points?.discountCents ? amount(order.points.discountCents) : null } : null,
       // 173 What the total is made of: the coupon, the delivery, the slot's fee, the tax.
-      amounts: orderAmountsJson(order),
+      amounts: orderAmountsJson(order, lang),
       // 131 The delivery day and slot, who sends and receives it and the card.
       delivery: delivery ? { ...delivery, currency: order.currency, fee_amount: order.delivery?.feeCents ? amount(order.delivery.feeCents) : null } : null,
       // 47 What the shop refunded of it; all of it: the status is "refunded".

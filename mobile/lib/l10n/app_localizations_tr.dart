@@ -14013,4 +14013,362 @@ class AppLocalizationsTr extends AppLocalizations {
   String boutiqueSubtotal(String name, String amount) {
     return '$name: $amount';
   }
+
+  @override
+  String offerBuyGetFree(int buy, int get) {
+    return '$buy alana $get bedava';
+  }
+
+  @override
+  String offerBuyGetPercent(int buy, int get, int percent) {
+    return '$buy alana $get %$percent indirimli';
+  }
+
+  @override
+  String offerSaving(String offer, String amount) {
+    return '$offer: $amount kazancınız';
+  }
+
+  @override
+  String get wheelTitle => 'Çarkı çevirin';
+
+  @override
+  String get wheelBannerText =>
+      'Bir sonraki siparişiniz için indirim kodu kazanın.';
+
+  @override
+  String get wheelBannerButton => 'Çevir';
+
+  @override
+  String get wheelRuleOnce =>
+      'Tek çevirme hakkı. Her ödül, tek bir sipariş için indirim kodudur.';
+
+  @override
+  String get wheelRuleDay =>
+      'Günde bir çevirme hakkı. Her ödül, tek bir sipariş için indirim kodudur.';
+
+  @override
+  String get wheelRuleWeek =>
+      'Haftada bir çevirme hakkı. Her ödül, tek bir sipariş için indirim kodudur.';
+
+  @override
+  String get wheelSpin => 'Çevir';
+
+  @override
+  String get wheelSignIn => 'Çevirmek için giriş yapın';
+
+  @override
+  String wheelNextSpin(String when) {
+    return 'Sonraki çevirme: $when';
+  }
+
+  @override
+  String get wheelNoMoreSpins => 'Çevirme hakkınızı kullandınız.';
+
+  @override
+  String wheelWon(String label) {
+    return 'Kazandınız: $label';
+  }
+
+  @override
+  String get wheelNoPrizeTitle => 'Bu sefer ödül yok';
+
+  @override
+  String get wheelNoPrizeMessage => 'Katıldığınız için teşekkürler.';
+
+  @override
+  String wheelPercentOff(int percent) {
+    return 'Siparişinizde %$percent indirim';
+  }
+
+  @override
+  String wheelAmountOff(String amount) {
+    return 'Siparişinizde $amount indirim';
+  }
+
+  @override
+  String wheelMinOrder(String amount) {
+    return '$amount ve üzeri siparişlerde';
+  }
+
+  @override
+  String get wheelYourCode => 'Kodunuz';
+
+  @override
+  String wheelCodeUntil(String date) {
+    return 'Tek sipariş için, $date tarihine kadar';
+  }
+
+  @override
+  String get wheelCodeExpired => 'Bu kodun süresi doldu.';
+
+  @override
+  String get wheelCopy => 'Kopyala';
+
+  @override
+  String get wheelCopied => 'Kod kopyalandı';
+
+  @override
+  String get wheelUseInCart => 'Sepette kullan';
+
+  @override
+  String get wheelClosedTitle => 'Çark şu an duruyor';
+
+  @override
+  String get wheelClosedMessage =>
+      'Şu anda çevrilecek bir çark yok. Yakında tekrar bakın.';
+
+  @override
+  String get wheelLastPrize => 'Son ödülünüz';
+
+  @override
+  String wheelSemantics(String labels) {
+    return 'Ödül çarkı: $labels';
+  }
+
+  @override
+  String get groupBuyTitle => 'Birlikte al';
+
+  @override
+  String groupPricePill(String price) {
+    return 'Grup fiyatı $price';
+  }
+
+  @override
+  String groupUsualPrice(String price) {
+    return 'Normal fiyat $price';
+  }
+
+  @override
+  String groupJoinedOf(int members, int size) {
+    return '$size kişiden $members kişi katıldı';
+  }
+
+  @override
+  String groupPlacesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kişi kaldı',
+      one: '1 kişi kaldı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groupEndsIn(String time) {
+    return 'Bitişe $time';
+  }
+
+  @override
+  String groupStartHint(int size) {
+    return 'Grubu başlatın. $size kişi katıldığında herkes bu fiyatı alır.';
+  }
+
+  @override
+  String get groupHowItWorks =>
+      'Katılmak ücretsizdir. Grup dolunca bu fiyattan, 24 saat içinde ödeyeceğiniz bir sipariş alırsınız. Zamanında dolmazsa hiçbir ücret alınmaz.';
+
+  @override
+  String get groupJoin => 'Gruba katıl';
+
+  @override
+  String get groupSignInToJoin => 'Katılmak için giriş yapın';
+
+  @override
+  String groupYouAreIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ürünle gruptasınız',
+      one: '1 ürünle gruptasınız',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupLeave => 'Gruptan ayrıl';
+
+  @override
+  String get groupJoinedMessage =>
+      'Gruptasınız! Grup dolunca size haber vereceğiz.';
+
+  @override
+  String get groupLeftMessage => 'Gruptan ayrıldınız.';
+
+  @override
+  String get groupCompleteMessage =>
+      'Grup doldu! Siparişinizi 24 saat içinde ödeyin.';
+
+  @override
+  String get groupInvite => 'Arkadaşlarını davet et';
+
+  @override
+  String get myGroups => 'Gruplarım';
+
+  @override
+  String get myGroupsEmptyTitle => 'Henüz grup yok';
+
+  @override
+  String get myGroupsEmptyMessage =>
+      'Grup fiyatı olan bir üründe bir gruba katılın, burada görünür.';
+
+  @override
+  String get groupStatusOpen => 'Açık';
+
+  @override
+  String get groupStatusComplete => 'Tamamlandı';
+
+  @override
+  String get groupStatusFailed => 'Tamamlanmadı';
+
+  @override
+  String groupPay(String amount) {
+    return '$amount öde';
+  }
+
+  @override
+  String groupPayBy(String when) {
+    return 'Son ödeme: $when';
+  }
+
+  @override
+  String groupPaid(String number) {
+    return 'Ödendi · sipariş $number';
+  }
+
+  @override
+  String groupAwaitingPayment(String number) {
+    return 'Sipariş $number: ödemenizin mağaza tarafından onaylanması bekleniyor.';
+  }
+
+  @override
+  String get groupPayEnded => 'Ödeme süresi sona erdi.';
+
+  @override
+  String get groupOrderCancelled =>
+      '24 saat içinde ödenmediği için sipariş iptal edildi.';
+
+  @override
+  String get groupSoldOut =>
+      'Siparişiniz oluşturulmadan tükendi. Sizden ücret alınmadı.';
+
+  @override
+  String get groupUnavailable =>
+      'Artık satışta değil, bu yüzden sipariş oluşturulmadı. Sizden ücret alınmadı.';
+
+  @override
+  String get groupFailedNote =>
+      'Zamanında yeterli kişi katılmadı. Sizden ücret alınmadı.';
+
+  @override
+  String get groupPaidMessage => 'Ödendi. Teşekkürler!';
+
+  @override
+  String get groupNotPaidMessage =>
+      'Henüz ödenmedi. Gruplarım\'dan ödeyebilirsiniz.';
+
+  @override
+  String groupProgressSemantics(int members, int size) {
+    return 'Grup: $size kişiden $members kişi katıldı';
+  }
+
+  @override
+  String get groupPlaceHint => 'Grup dolunca siparişiniz buraya gönderilir.';
+
+  @override
+  String get shopLiveTitle => 'Canlı alışveriş';
+
+  @override
+  String get shopLiveNowBadge => 'Şimdi canlı';
+
+  @override
+  String get shopLiveBannerText => 'İzleyin ve ürünleri biz gösterirken alın.';
+
+  @override
+  String get shopLiveBannerWatch => 'İzle';
+
+  @override
+  String shopLiveBannerNext(String when) {
+    return 'Sonraki canlı yayın: $when';
+  }
+
+  @override
+  String get shopLiveBannerDetails => 'Ayrıntılar';
+
+  @override
+  String get shopLiveStartsIn => 'Başlamasına kalan';
+
+  @override
+  String shopLiveStartsAt(String when) {
+    return 'Başlangıç: $when';
+  }
+
+  @override
+  String get shopLiveStartingSoon => 'Yakında başlıyor';
+
+  @override
+  String get shopLiveUnitDays => 'gün';
+
+  @override
+  String get shopLiveUnitHours => 'saat';
+
+  @override
+  String get shopLiveUnitMinutes => 'dk';
+
+  @override
+  String get shopLiveUnitSeconds => 'sn';
+
+  @override
+  String get shopLiveRemindMe => 'Bana hatırlat';
+
+  @override
+  String get shopLiveRemindSignIn => 'Hatırlatma için giriş yapın';
+
+  @override
+  String get shopLiveReminded => 'Size hatırlatacağız';
+
+  @override
+  String get shopLiveRemindedHint =>
+      'Yayın başladığında bir bildirim alacaksınız.';
+
+  @override
+  String get shopLiveRemindOff => 'Hatırlatmayı kaldır';
+
+  @override
+  String get shopLiveNowShowing => 'Şu an gösterilen';
+
+  @override
+  String get shopLiveProducts => 'Bu yayında';
+
+  @override
+  String get shopLiveEndedTitle => 'Bu canlı yayın sona erdi';
+
+  @override
+  String get shopLiveEndedMessage =>
+      'Yayındaki ürünleri yine de alabilirsiniz.';
+
+  @override
+  String get shopLiveCancelledTitle => 'Bu canlı yayın iptal edildi';
+
+  @override
+  String get shopLiveCancelledMessage =>
+      'Bu yayın yapılmayacak. Ürünlerini yine de alabilirsiniz.';
+
+  @override
+  String shopLiveOpenOn(String platform) {
+    return '$platform üzerinde aç';
+  }
+
+  @override
+  String shopLiveVideoSemantics(String title) {
+    return 'Canlı yayın videosu: $title';
+  }
+
+  @override
+  String get shopLiveMissingTitle => 'Bu canlı yayın mevcut değil';
+
+  @override
+  String get shopLiveMissingMessage =>
+      'Kaldırılmış olabilir. Bunun yerine mağazaya göz atın.';
 }

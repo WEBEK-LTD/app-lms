@@ -7,6 +7,7 @@ import { orderGroups } from "@/lib/selling/bouquet";
 import { followsStages, nextStages } from "@/lib/catalog/order-stages";
 import { stageRefundStatus } from "@/lib/catalog/stage-refunds";
 import { taxLabel } from "@/lib/catalog/tax";
+import { offerLabel } from "@/lib/catalog/offers";
 import Link from "next/link";
 import { decideReturnAction, markStageRefundedAction, setOrderStatusAction } from "@/app/actions/catalog";
 import { SubmitButton } from "@/components/form";
@@ -215,6 +216,14 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
                             </li>
                           ),
                         )}
+                        {/* 289.14 Each "Buy X, get Y" offer and what it took off, before the coupon. */}
+                        {(order.offers ?? [])
+                          .filter((o) => o.cents > 0)
+                          .map((o) => (
+                            <li key={`offer-${o.offerId}`} className="text-sm text-(--sp-muted)" data-order-offer={o.offerId}>
+                              {t("orders.offer", { offer: offerLabel(o, lang), amount: formatCents(o.cents, order.currency, lang) })}
+                            </li>
+                          ))}
                         {order.discountCents ? <li className="text-sm text-(--sp-muted)">{t("orders.coupon", { code: order.couponCode ?? "", amount: formatCents(order.discountCents, order.currency, lang) })}</li> : null}
                         {/* 91.4 The loyalty points used on it, and those it earned. */}
                         {order.points?.discountCents ? (
@@ -241,6 +250,12 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
                                 <span className="text-sm text-(--sp-muted)">
                                   {t("boutiques.partLine", { subtotal: formatCents(part.subtotalCents, order.currency, lang), commission: formatCents(part.commissionCents, order.currency, lang) })}
                                 </span>
+                                {/* 289.6 The boutique cancelled its part: the money stays with the owner to refund by hand. */}
+                                {part.status === "cancelled" && order.status !== "cancelled" && order.status !== "refunded" ? (
+                                  <span className="basis-full text-sm text-(--sp-muted)" data-order-part-cancelled={part.vendorId}>
+                                    {t("boutiques.partCancelled", { subtotal: formatCents(part.subtotalCents, order.currency, lang) })}
+                                  </span>
+                                ) : null}
                               </li>
                             ))}
                           </ul>

@@ -22717,6 +22717,558 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name}: {amount}'**
   String boutiqueSubtotal(String name, String amount);
+
+  /// 289.14 A store's "Buy X, get Y" offers: the badge on the products they cover, and what each one saves in the cart.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy {buy}, get {get} free'**
+  String offerBuyGetFree(int buy, int get);
+
+  /// 289.14 A store's "Buy X, get Y" offers: the badge on the products they cover, and what each one saves in the cart.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy {buy}, get {get} at {percent}% off'**
+  String offerBuyGetPercent(int buy, int get, int percent);
+
+  /// 289.14 A store's "Buy X, get Y" offers: the badge on the products they cover, and what each one saves in the cart.
+  ///
+  /// In en, this message translates to:
+  /// **'{offer}: you save {amount}'**
+  String offerSaving(String offer, String amount);
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Spin the wheel'**
+  String get wheelTitle;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Win a discount code for your next order.'**
+  String get wheelBannerText;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Spin'**
+  String get wheelBannerButton;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'One spin. Every prize is a discount code for one order.'**
+  String get wheelRuleOnce;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'One spin a day. Every prize is a discount code for one order.'**
+  String get wheelRuleDay;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'One spin a week. Every prize is a discount code for one order.'**
+  String get wheelRuleWeek;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Spin'**
+  String get wheelSpin;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to spin'**
+  String get wheelSignIn;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Next spin: {when}'**
+  String wheelNextSpin(String when);
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve had your spin.'**
+  String get wheelNoMoreSpins;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'You won: {label}'**
+  String wheelWon(String label);
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'No prize this time'**
+  String get wheelNoPrizeTitle;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for playing.'**
+  String get wheelNoPrizeMessage;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% off your order'**
+  String wheelPercentOff(int percent);
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} off your order'**
+  String wheelAmountOff(String amount);
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'On orders of {amount} or more'**
+  String wheelMinOrder(String amount);
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Your code'**
+  String get wheelYourCode;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'For one order, until {date}'**
+  String wheelCodeUntil(String date);
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'This code has expired.'**
+  String get wheelCodeExpired;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get wheelCopy;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get wheelCopied;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Use in cart'**
+  String get wheelUseInCart;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'The wheel is resting'**
+  String get wheelClosedTitle;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'There\'s no wheel to spin right now. Check back soon.'**
+  String get wheelClosedMessage;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Your latest prize'**
+  String get wheelLastPrize;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Prize wheel: {labels}'**
+  String wheelSemantics(String labels);
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy together'**
+  String get groupBuyTitle;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Group price {price}'**
+  String groupPricePill(String price);
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual price {price}'**
+  String groupUsualPrice(String price);
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'{members} of {size} joined'**
+  String groupJoinedOf(int members, int size);
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more to go} other{{count} more to go}}'**
+  String groupPlacesLeft(int count);
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends in {time}'**
+  String groupEndsIn(String time);
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the group. When {size} people join, each one gets this price.'**
+  String groupStartHint(int size);
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Joining is free. When the group is full, you get an order at this price to pay within 24 hours. If it doesn\'t fill in time, nothing is charged.'**
+  String get groupHowItWorks;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the group'**
+  String get groupJoin;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to join'**
+  String get groupSignInToJoin;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You\'re in the group with 1 item} other{You\'re in the group with {count} items}}'**
+  String groupYouAreIn(int count);
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the group'**
+  String get groupLeave;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re in! We\'ll tell you when the group is full.'**
+  String get groupJoinedMessage;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'You left the group.'**
+  String get groupLeftMessage;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'The group is full! Pay your order within 24 hours.'**
+  String get groupCompleteMessage;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends'**
+  String get groupInvite;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'My groups'**
+  String get myGroups;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'No groups yet'**
+  String get myGroupsEmptyTitle;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a group on a product with a group price, and it shows here.'**
+  String get myGroupsEmptyMessage;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get groupStatusOpen;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get groupStatusComplete;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Didn\'t complete'**
+  String get groupStatusFailed;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount}'**
+  String groupPay(String amount);
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay by {when}'**
+  String groupPayBy(String when);
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid · order {number}'**
+  String groupPaid(String number);
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number}: waiting for the shop to confirm your payment.'**
+  String groupAwaitingPayment(String number);
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'The time to pay has ended.'**
+  String get groupPayEnded;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid within 24 hours, so the order was cancelled.'**
+  String get groupOrderCancelled;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'It sold out before your order was made. You weren\'t charged.'**
+  String get groupSoldOut;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'It isn\'t available any more, so no order was made. You weren\'t charged.'**
+  String get groupUnavailable;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough people joined in time. You weren\'t charged.'**
+  String get groupFailedNote;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid. Thank you!'**
+  String get groupPaidMessage;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid yet. You can pay from My groups.'**
+  String get groupNotPaidMessage;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Group: {members} of {size} joined'**
+  String groupProgressSemantics(int members, int size);
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order goes here once the group is full.'**
+  String get groupPlaceHint;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Live shopping'**
+  String get shopLiveTitle;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Live now'**
+  String get shopLiveNowBadge;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch and shop the products as we show them.'**
+  String get shopLiveBannerText;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch'**
+  String get shopLiveBannerWatch;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Next live: {when}'**
+  String shopLiveBannerNext(String when);
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get shopLiveBannerDetails;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts in'**
+  String get shopLiveStartsIn;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts {when}'**
+  String shopLiveStartsAt(String when);
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting soon'**
+  String get shopLiveStartingSoon;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get shopLiveUnitDays;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'hours'**
+  String get shopLiveUnitHours;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get shopLiveUnitMinutes;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'sec'**
+  String get shopLiveUnitSeconds;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me'**
+  String get shopLiveRemindMe;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to be reminded'**
+  String get shopLiveRemindSignIn;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll remind you'**
+  String get shopLiveReminded;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll get a notification when it starts.'**
+  String get shopLiveRemindedHint;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t remind me'**
+  String get shopLiveRemindOff;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Now showing'**
+  String get shopLiveNowShowing;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'In this live'**
+  String get shopLiveProducts;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'This live has ended'**
+  String get shopLiveEndedTitle;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'You can still shop the products from it.'**
+  String get shopLiveEndedMessage;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'This live was cancelled'**
+  String get shopLiveCancelledTitle;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'It won\'t take place. You can still shop its products.'**
+  String get shopLiveCancelledMessage;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Open on {platform}'**
+  String shopLiveOpenOn(String platform);
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'The live video: {title}'**
+  String shopLiveVideoSemantics(String title);
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'This live isn\'t available'**
+  String get shopLiveMissingTitle;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been removed. Have a look at the shop instead.'**
+  String get shopLiveMissingMessage;
 }
 
 class _AppLocalizationsDelegate

@@ -3,10 +3,12 @@ import { getStore } from "./data";
 import type { DataStore } from "./data/store";
 import { appUrl, encryptionKey, isProduction, mailCaptureDir } from "./env";
 import { dressMail, yallappBrand } from "./email/premium-mail";
+import { brandForRecipient, mailBrandOf, rebrandMail } from "./agencies/brand";
 import { DEFAULT_CONTACT } from "./contact";
 import { bothWhatsApp, whatsappLines } from "./contact-lines";
 import { writeCaptureFile } from "./capture-file";
-import { fromWithName, type MailAttachment } from "./email/app-mail";
+import { fromWithName, sendThroughServer, type MailAttachment } from "./email/app-mail";
+import { agencyMailTarget } from "./agencies/messaging";
 import { platformSetting, resolvedSmtpConfig } from "./settings/platform";
 
 export interface Mail {
@@ -32,17 +34,33 @@ export interface Mail {
 export async function sendMail(input: Mail, options: { fromName?: string } = {}): Promise<void> {
   const store = await getStore();
   const contact = (await platformSetting(store, "contact"))?.value ?? DEFAULT_CONTACT;
+  // 92.8 An email to a client of a white-labelled agency (one from Yallapp, not from an app): in the agency's name, logo and colour, its own help.
+  const brand = options.fromName ? null : await brandForRecipient(store, input.to).catch(() => null);
   // 72 Both numbers, each with where it's for.
-  const numbers = bothWhatsApp(whatsappLines(contact), { inEgypt: "In Egypt", outsideEgypt: "Outside Egypt" });
+  const numbers = brand ? [brand.supportWhatsapp ? `+${brand.supportWhatsapp}` : null, brand.supportEmail].filter(Boolean).join(" · ") : bothWhatsApp(whatsappLines(contact), { inEgypt: "In Egypt", outsideEgypt: "Outside Egypt" });
   // 200 Every email premium: one not dressed yet (Yallapp's own) in Yallapp's logo and colour.
-  const mail = dressMail(
-    {
-      ...input,
-      text: input.text.replaceAll(WHATSAPP_PLACEHOLDER, numbers),
-      html: input.html?.replaceAll(WHATSAPP_PLACEHOLDER, numbers),
-    },
-    yallappBrand(appUrl()),
-  );
+  const filled = {
+    ...input,
+    text: input.text.replaceAll(WHATSAPP_PLACEHOLDER, numbers),
+    html: input.html?.replaceAll(WHATSAPP_PLACEHOLDER, numbers),
+  };
+  const mail = brand ? rebrandMail(dressMail(filled, mailBrandOf(brand)), brand, appUrl()) : dressMail(filled, yallappBrand(appUrl()));
+  // Its name on the sender, and the answers to its own address.
+  const fromName = brand ? brand.name : options.fromName;
+  if (brand?.supportEmail && !mail.replyTo) mail.replyTo = brand.supportEmail;
+  // 92.10 The agency's own email server first, when it set one; Yallapp's below when it fails.
+  if (brand) {
+    const agency = await store.getAgency(brand.agencyId);
+    const target = agency ? agencyMailTarget(agency, encryptionKey()) : null;
+    if (target) {
+      try {
+        await sendThroughServer({ ...target, replyTo: target.replyTo ?? mail.replyTo ?? null }, { to: mail.to, subject: mail.subject, text: mail.text, html: mail.html, attachments: mail.attachments });
+        return;
+      } catch (e) {
+        console.error(`[mail] the agency's email server didn't send an email: ${(e instanceof Error ? e.message : String(e)).slice(0, 400)} Sending it from Yallapp's server.`);
+      }
+    }
+  }
   const config = await resolvedSmtpConfig(store, encryptionKey());
   if (!config) {
     if (!isProduction() || process.env.YALLAPP_DATA === "memory") {
@@ -64,7 +82,7 @@ export async function sendMail(input: Mail, options: { fromName?: string } = {})
     requireTLS: !config.secure,
   });
   // 24 Emails to an app's users go out from Yallapp's address with the app's name.
-  const from = options.fromName ? fromWithName(config.from, options.fromName) : config.from;
+  const from = fromName ? fromWithName(config.from, fromName) : config.from;
   await transport.sendMail({ from, to: mail.to, subject: mail.subject, text: mail.text, html: mail.html, attachments: mail.attachments, headers: mail.headers, replyTo: mail.replyTo });
 }
 

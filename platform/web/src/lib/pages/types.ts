@@ -171,6 +171,10 @@ export const STUDIO_CONTENT_TYPES = [
   ...STUDIO_TECH_TYPES,
   // 289 A store's boutiques (its vendors): cards in a rail or a grid, or their logos, each opening the boutique.
   "boutiques",
+  // 289.15 The shop's spin wheel as a banner (its `text` the title), opening the wheel's screen; hidden while the wheel isn't open.
+  "spin_wheel",
+  // 289.17 The shop's live shopping as a banner (its `text` the title): "Live now" or the next live's time, opening the live; hidden while there's none.
+  "live_shopping",
   // 212 The listing filters: the shop's sizes (or colours) as chips opening the shop filtered, and its Filters.
   "listing_filters",
   // 228 The product page's elements, bound to the product it is opened on.
@@ -222,6 +226,10 @@ export const STUDIO_BINDS = [
   "enrolled",
   // 258 B A course's short line under its name (its format).
   "line",
+  // 289.14 A product's "Buy X, get Y" offer ("Buy 2, get 1 free"); nothing without one.
+  "offer",
+  // 289.16 A product's group deal ("Group price ₺350"); nothing without one.
+  "group_price",
 ] as const;
 export const STUDIO_ENTERS = ["none", "fade", "slide_up", "slide_down", "slide_start", "slide_end", "zoom"] as const;
 export const STUDIO_PRESSES = ["none", "shrink", "bounce"] as const;

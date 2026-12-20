@@ -133,6 +133,12 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   contract_signatures: "account",
   contract_codes: "account",
   contract_events: "account",
+  // 92 An agency is an account's, and so is the agency an account is under.
+  agencies: "account",
+  agency_ledger: "account",
+  agency_sales: "account",
+  // 92.11 Agencies applying to resell Yallapp: Yallapp's own, never an app's.
+  agency_applications: "account",
   contract_templates: "account",
   // 254 An account's automatic contract waiting to be made or brought up to date.
   contract_syncs: "account",
@@ -175,7 +181,15 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   catalog_products: "content",
   catalog_coupons: "content",
   store_flash_sales: "content",
+  // 289.14 "Buy X, get Y" offers
+  store_offers: "content",
   store_gift_occasions: "content",
+  // 289.15 The shop's spin wheel: its setup is copied with the app (its spins are the customers').
+  store_wheels: "content",
+  // 289.17 The shop's lives (on YouTube or Facebook), copied with the app (the customers' reminders are theirs).
+  store_lives: "content",
+  // 289.16 Group deals: the deals are copied with the app (their groups are the orders', their members the customers').
+  store_group_deals: "content",
   // 165 Dashboard › Stories
   app_stories: "content",
   listings: "content",
@@ -251,6 +265,12 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   shop_wishlist: "customers",
   product_reviews: "customers",
   stock_alerts: "customers",
+  // 289.17 Each customer's "Remind me" of the shop's lives.
+  store_live_reminders: "customers",
+  // 289.15 Each customer's spins of the shop's wheel (the codes they won stay the shop's coupons, never copied).
+  store_wheel_spins: "customers",
+  // 289.16 Who joined each group of a deal, how many they want and the order they got.
+  store_group_members: "customers",
   course_questions: "customers",
   course_answers: "customers",
   teacher_follows: "customers",
@@ -304,6 +324,8 @@ export const APP_TABLES: Record<string, AppTableRole> = {
 
   // Orders, bookings and payments.
   catalog_orders: "orders",
+  // 289.16 Each group of a deal: its terms, when it ends and how it ended.
+  store_groups: "orders",
   store_deliveries: "orders",
   store_platform_orders: "orders",
   // 272 The website's WooCommerce orders, as the plugin sends them.

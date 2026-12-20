@@ -881,6 +881,54 @@
       "description": "WooCommerce products, the cart and the checkout hand-off, for Store apps. The cart lives in the app; the order is placed on the site's own checkout, opened with a one-time link that fills the WooCommerce cart.",
       "endpoints": [
         {
+          "id": "spinStoreWheel",
+          "method": "POST",
+          "path": "/me/wheel/spin",
+          "summary": "Spin the shop's wheel",
+          "description": "Roadmap 289.15. The server picks the slice, by the owner's chances, and records the spin. A prize is a coupon made for the customer: a code of its own, one use, valid for the wheel's days (`expires_at`); it applies in the cart as any coupon (`CartInput.coupon`). No prize: `won` false and no code. The app turns the wheel to `slice_index`. `already_spun` (409, `details.next_spin_at`: when they can again, null for never) when the customer's turn isn't due (once ever, once every 24 hours or once every 7 days, as the owner chose); `wheel_closed` (409) while the wheel is off or outside its days.",
+          "access": "signed-in"
+        },
+        {
+          "id": "listMyGroups",
+          "method": "GET",
+          "path": "/me/groups",
+          "summary": "The customer's groups",
+          "description": "Roadmap 289.16. The groups the signed-in customer joined (group buying), newest first, up to 50: open ones with their members and time left, complete ones with the customer's order and its payment link while it waits (`me.order.pay_url`, for 24 hours), failed ones. The app's \"My groups\" in the account (shown while `StoreConfig.group_deals`).",
+          "access": "signed-in"
+        },
+        {
+          "id": "joinGroup",
+          "method": "POST",
+          "path": "/me/groups",
+          "summary": "Join a group deal's group",
+          "description": "Roadmap 289.16. The customer joins the deal's open group, or starts one (`ProductGroupDeal.id`), with 1 to 5 of it. Joining is free: nothing is charged or held. When the last place is taken the group is complete and each member gets an order at the group price, waiting for its payment for 24 hours on the shop's payment page (`me.order.pay_url`; a `group_update` push and the inbox say so). A member whose quantity isn't in stock any more gets no order and is told. When the group's time ends without enough people it fails, its members are told and nothing is charged. Once per group; `already_joined` (409) for a second time. `deal_closed` (409): the deal is off or outside its days; `not_available` (409): its product isn't sold now, or the shop's checkout is the gift checkout (group deals aren't offered there); `out_of_stock` (409): not that many left; `shop_paused` (409), `preview_checkout` (409), `shop_unavailable` (503) and `feature_disabled` (403) as at checkout. 20 joins and leaves an hour per customer (429).\n\nWhere the member's order goes is given when they join, as at the standard checkout: `place` (or a `delivery_address`), required when `ProductGroupDeal.needs_place` (`invalid_request` naming the country, the city or the pin, in the checkout's words) and checked against the shop's areas now (`outside_delivery_area`, 400), not when they pay. Their order's shipping is priced as the cart prices the same line at the group price: by that place and by weight (the product's × the quantity) where the shop prices them, else its flat price; the order keeps the place and how its shipping was priced, as a checkout's order does, for the shop to see. A member the shop no longer delivers to when the group completes gets no order and is told (`me.outcome: unavailable`).",
+          "access": "signed-in"
+        },
+        {
+          "id": "leaveGroup",
+          "method": "DELETE",
+          "path": "/me/groups/{group_id}",
+          "summary": "Leave a group",
+          "description": "Roadmap 289.16. The customer leaves a group while it is open and its time hasn't ended (`me.can_leave`). A group left empty is gone (`group` null); the next customer starts a new one. `group_closed` (409) once it completed or its time ended; `not_found` when they aren't in it.",
+          "access": "signed-in"
+        },
+        {
+          "id": "remindStoreLive",
+          "method": "POST",
+          "path": "/me/lives/{live_id}/reminder",
+          "summary": "Be reminded when a live starts",
+          "description": "Roadmap 289.17. \"Remind me\" on a live that hasn't started: when the owner goes live, the customer is told once, in their inbox and with a push (`type` `live_started`, `live_id`) on their phones that allow offers and news. If it is cancelled instead (by the owner, or because it wasn't started within 12 hours of its `starts_at`), they are told in their inbox only (`type` `live_cancelled`, `live_id`), with no push. Asking again changes nothing. `live_started` (409) once it is on (the app shows it instead), `live_ended` (409) after it ended, `live_cancelled` (409) once it was cancelled.",
+          "access": "signed-in"
+        },
+        {
+          "id": "forgetStoreLiveReminder",
+          "method": "DELETE",
+          "path": "/me/lives/{live_id}/reminder",
+          "summary": "Not be reminded of a live",
+          "description": "Roadmap 289.17. Takes back the customer's \"Remind me\"; nothing to take back changes nothing.",
+          "access": "signed-in"
+        },
+        {
           "id": "listCurrencies",
           "method": "GET",
           "path": "/currencies",
@@ -1053,7 +1101,7 @@
           "method": "POST",
           "path": "/store/cart",
           "summary": "Price the app's cart",
-          "description": "Checks the app's cart against the shop: current prices, stock and quantity limits. Nothing is saved. Shipping, taxes and coupons are added on the site's checkout.",
+          "description": "Checks the app's cart against the shop: current prices, stock and quantity limits. Nothing is saved. Shipping, taxes and coupons are added on the site's checkout.\n\nRoadmap 289.14. In a shop whose products are kept in Yallapp, the owner's \"Buy X, get Y\" offers apply by themselves, without a code: `offers` has what each one saves and the lines it touched, and the coupon applies to what they leave. Each product carries the badge of its best offer (`ProductSummary.offer`).",
           "access": "optional"
         },
         {
@@ -1061,7 +1109,7 @@
           "method": "POST",
           "path": "/store/checkout-link",
           "summary": "Get a one-time checkout link for the cart",
-          "description": "On WordPress, the link fills the site's WooCommerce cart with these lines, keeps the delivery date and gift message for the order, signs the customer in when they are signed in to the app, and opens the checkout; it works once. On the hosted API it opens the shop's checkout (Shopify's or another connected platform's, or our payment page for shops without a website). The link expires at `expires_at`. Signed-out customers get a link only when the shop allows guest checkout (`store.guest_checkout`). The checkout's last page has `order-received` or `thank_you` in its address, so the app knows the order was placed.\n\nA `coupon` (91.1) goes with the order: applied on the site's checkout (WooCommerce, or a connected platform's discount link) or on our payment page; one that doesn't apply any more is left out, never an error.\n\nWith `use_points` (91.4, shops without a website), the signed-in customer's loyalty points take their value off the order on our payment page: as many as they have then, up to what the products cost after the coupon. They are used when the order is paid.\n\nFails with `cart_changed` (409) when a line is no longer available, with `one_product_at_a_time` (409) when the shop's checkout can only take one product from the app (show the message), and with `purchase_not_allowed` (403) for digital products on iOS.\n\nShops with `store.fulfilment` (restaurants and cafés) also take how the order is collected: `fulfilment` (`pickup` or `delivery`, one the shop offers), a `delivery_address` for delivery, and `scheduled_for` (one of the `slots` of `GET /store/order-times`; null or missing for \"as soon as possible\"). They fail with `kitchen_closed` (409) for an order as soon as possible while closed (show the message; a scheduled time may still work), `below_minimum` (409) when a delivery's subtotal is under `store.fulfilment.min_order`, `outside_delivery_area` (400) when the district isn't one of `store.fulfilment.delivery_areas`, and `invalid_request` (400) for a missing address or a time that isn't offered. The delivery fee is added to the order on our payment page. Prices, options and fees are always computed by the server.\n\nRoadmap 131. Every store also takes the delivery day and slot, the people and the card (`StoreDeliveryInput`): checked in the shop's time zone (the cut-off, the closed weekdays, the days ahead, a slot not started and not full), failing with `invalid_request` (400), or `slot_full` (409) when the slot filled up (ask for the slots again). In the gift checkout (`store.checkout_mode: gift`) the day, the slot, the sender and the recipient's name, phone and address are required. With `store.shipping`, the recipient's (or `delivery_address`'s) `country` and `city` must be among its areas (`outside_delivery_area`, 400) and a pin is needed for prices by distance. Where they go: Yallapp's own products keep them on the order (`Order.delivery`) and add the slot's fee and the shipping to the total; WooCommerce keeps them as order meta, the sender in the billing details and the recipient in the shipping details, with the slot's fee as a fee line; Shopify gets them as the cart's attributes and note, Wix as the buyer's note; other connected platforms can't take them on their order, so Yallapp keeps them for the owner (the dashboard's Deliveries from the app). A product in a Yallapp flash sale with the platform's discount code takes that code to the platform's checkout when the customer gave none.\n\nRoadmap 134, pay inside the app (Demo). When `store.checkout_payment` is `in_app`, the app sends `payment: in_app`, and the checkout ends in the app instead of the platform's page: the platform prices the cart as always, and the link opens Yallapp's payment page (`payment: in_app` in the answer), where the customer gives their address, the platform prices its shipping and tax and checks the stock, and the customer pays with the owner's own gateway (Stripe, PayPal, Kashier, Fawaterk or iyzico; the money goes to the owner's account, and Yallapp adds no fee). Once the payment is verified, Yallapp creates the order on the platform, marked paid, once per payment (WooCommerce: `POST /store/paid-orders`). The page's last address has `order-received` and `shop_order=placed` (the order is made) or `shop_order=confirming` (paid; the shop confirms the order). An app that sends nothing, or a store that can't now (its gateway doesn't take its currency, Yallapp can't be reached), gets the platform's checkout as before, with `payment: platform` when the app asked.",
+          "description": "On WordPress, the link fills the site's WooCommerce cart with these lines, keeps the delivery date and gift message for the order, signs the customer in when they are signed in to the app, and opens the checkout; it works once. On the hosted API it opens the shop's checkout (Shopify's or another connected platform's, or our payment page for shops without a website). The link expires at `expires_at`. Signed-out customers get a link only when the shop allows guest checkout (`store.guest_checkout`). The checkout's last page has `order-received` or `thank_you` in its address, so the app knows the order was placed.\n\nA `coupon` (91.1) goes with the order: applied on the site's checkout (WooCommerce, or a connected platform's discount link) or on our payment page; one that doesn't apply any more is left out, never an error.\n\nWith `use_points` (91.4, shops without a website), the signed-in customer's loyalty points take their value off the order on our payment page: as many as they have then, up to what the products cost after the coupon. They are used when the order is paid.\n\nFails with `cart_changed` (409) when a line is no longer available, with `one_product_at_a_time` (409) when the shop's checkout can only take one product from the app (show the message), and with `purchase_not_allowed` (403) for digital products on iOS.\n\nShops with `store.fulfilment` (restaurants and cafés) also take how the order is collected: `fulfilment` (`pickup` or `delivery`, one the shop offers), a `delivery_address` for delivery, and `scheduled_for` (one of the `slots` of `GET /store/order-times`; null or missing for \"as soon as possible\"). They fail with `kitchen_closed` (409) for an order as soon as possible while closed (show the message; a scheduled time may still work), `below_minimum` (409) when a delivery's subtotal is under `store.fulfilment.min_order`, `outside_delivery_area` (400) when the district isn't one of `store.fulfilment.delivery_areas`, and `invalid_request` (400) for a missing address or a time that isn't offered. The delivery fee is added to the order on our payment page. Prices, options and fees are always computed by the server.\n\nRoadmap 131. Every store also takes the delivery day and slot, the people and the card (`StoreDeliveryInput`): checked in the shop's time zone (the cut-off, the closed weekdays, the days ahead, a slot not started and not full), failing with `invalid_request` (400), or `slot_full` (409) when the slot filled up (ask for the slots again). In the gift checkout (`store.checkout_mode: gift`) the day, the slot, the sender and the recipient's name, phone and address are required. With `store.shipping`, the recipient's (or `delivery_address`'s) `country` and `city` must be among its areas (`outside_delivery_area`, 400) and a pin is needed for prices by distance. Where they go: Yallapp's own products keep them on the order (`Order.delivery`) and add the slot's fee and the shipping to the total; WooCommerce keeps them as order meta, the sender in the billing details and the recipient in the shipping details, with the slot's fee as a fee line; Shopify gets them as the cart's attributes and note, Wix as the buyer's note; other connected platforms can't take them on their order, so Yallapp keeps them for the owner (the dashboard's Deliveries from the app). A product in a Yallapp flash sale with the platform's discount code takes that code to the platform's checkout when the customer gave none.\n\nRoadmap 134, pay inside the app (Demo). When `store.checkout_payment` is `in_app`, the app sends `payment: in_app`, and the checkout ends in the app instead of the platform's page: the platform prices the cart as always, and the link opens Yallapp's payment page (`payment: in_app` in the answer), where the customer gives their address, the platform prices its shipping and tax and checks the stock, and the customer pays with the owner's own gateway (Stripe, PayPal, Kashier, Fawaterk or iyzico; the money goes to the owner's account, and Yallapp adds no fee). Once the payment is verified, Yallapp creates the order on the platform, marked paid, once per payment (WooCommerce: `POST /store/paid-orders`). The page's last address has `order-received` and `shop_order=placed` (the order is made) or `shop_order=confirming` (paid; the shop confirms the order). An app that sends nothing, or a store that can't now (its gateway doesn't take its currency, Yallapp can't be reached), gets the platform's checkout as before, with `payment: platform` when the app asked.\n\nRoadmap 289.14. The \"Buy X, get Y\" offers the cart showed are priced again and come off the order before the coupon; the order keeps them (`Order.amounts.offers`).",
           "access": "optional"
         },
         {
@@ -1102,6 +1150,38 @@
           "path": "/store/coupons",
           "summary": "The coupons the shop shows in the app",
           "description": "Roadmap 131. Coupons the owner marked \"Show in the app\" that are valid now (started, not ended, not used up), for the coupon element. The customer still types or pastes the code in the cart (`CartInput.coupon`). WordPress: WooCommerce coupons ticked \"Show in the app\" (plugin 0.4.44 and later). At most 20.",
+          "access": "optional"
+        },
+        {
+          "id": "getStoreWheel",
+          "method": "GET",
+          "path": "/store/wheel",
+          "summary": "The shop's spin wheel",
+          "description": "Roadmap 289.15. The spin wheel of a shop whose products are kept in Yallapp (Store › Spin wheel): its 4 to 8 slices in their order, each with its label and prize (a share or an amount off, with its minimum order, or `none`), never their chances. `open` is false (and `slices` empty) while the owner has it off or outside its days. For the signed-in customer, whether they can spin now (`can_spin`), when they can again (`next_spin_at`) and their latest spin with its code. Spinning is `POST /me/wheel/spin`.",
+          "access": "optional"
+        },
+        {
+          "id": "getStoreGroup",
+          "method": "GET",
+          "path": "/store/groups/{group_id}",
+          "summary": "A group of a group deal",
+          "description": "Roadmap 289.16. One group of a shop's group deal (Store › Group deals): its product, price, size, how many joined and the time left; for a signed-in member, their part (`me`) with their order once it completed. Members are counted, never named.",
+          "access": "optional"
+        },
+        {
+          "id": "listStoreLives",
+          "method": "GET",
+          "path": "/store/lives",
+          "summary": "The shop's lives",
+          "description": "Roadmap 289.17. The live shopping of a shop whose products are kept in Yallapp (Store › Live): the owner goes live on YouTube or Facebook and shows the shop's products. Live now first (the latest to go live first), then the upcoming ones (the soonest first, up to 20), then the last 5 that ended or were cancelled (the latest first). A live is `scheduled` until the owner presses Go live (from 30 minutes before its `starts_at`), `live` from then (`started_at`), and `ended` once the owner ended it or 12 hours after it went live. `cancelled` when the owner cancelled it before it went live, or when it never went live within 12 hours of its `starts_at`. For the signed-in customer, whether they asked to be reminded (`reminded`).",
+          "access": "optional"
+        },
+        {
+          "id": "getStoreLive",
+          "method": "GET",
+          "path": "/store/lives/{live_id}",
+          "summary": "A live, with its video and products",
+          "description": "Roadmap 289.17. One live: the video's player to embed (`embed_url`: `https://www.youtube.com/embed/<id>?playsinline=1` or Facebook's `https://www.facebook.com/plugins/video.php?href=<the video's link>`, made from the owner's link; Yallapp hosts no video), the video's own page (`watch_url`, to open it outside the app), its products in the owner's order (as `GET /store/products` lists them; one no longer sold is left out) and, while it is live, the product the owner shows now (`pinned_product`, else null). The app reads it again about every 10 seconds while the live's screen is open.",
           "access": "optional"
         },
         {

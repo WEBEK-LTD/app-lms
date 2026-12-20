@@ -708,6 +708,7 @@ class OrderAmounts {
     this.taxLabel,
     this.tax,
     this.taxIncluded = false,
+    this.offers = const [],
   });
 
   static OrderAmounts? tryParse(Object? value) {
@@ -741,8 +742,18 @@ class OrderAmounts {
       taxLabel: tax == null ? null : optString(tax, 'label'),
       tax: tax == null ? null : optString(tax, 'amount'),
       taxIncluded: tax != null && boolOr(tax, 'included', false),
+      offers: [
+        if (json['offers'] is List)
+          for (final o in json['offers'] as List)
+            if (o is Map && o['label'] is String && o['amount'] is String)
+              (label: o['label'] as String, amount: o['amount'] as String),
+      ],
     );
   }
+
+  /// 289.14 Each "Buy X, get Y" offer the order had and what it took off,
+  /// before the coupon; empty for none (and from older servers).
+  final List<({String label, String amount})> offers;
 
   final String subtotal;
   final String total;

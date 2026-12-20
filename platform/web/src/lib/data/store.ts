@@ -1,4 +1,5 @@
 // 106 Studio Market
+import type { Agency, AgencyAddressPatch, AgencyApplication, AgencyApplicationStatus, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencySale } from "./types";
 import type {
   MarketRating,
   MarketRatingSummary,
@@ -27,7 +28,10 @@ import type {
 // 106.12 Studio Market discounts
 import type { MarketDiscount, MarketDiscountKind } from "./types";
 import type { SiteOrder, SiteOrderGroup, SiteOrderInput } from "./site-order-types";
-import type { AppStory, GiftOccasion, StoreDelivery, StoreFlashSale, StorePlatformOrder, StorePlatformOrderStatus } from "./types";
+import type { AppStory, GiftOccasion, StoreDelivery, StoreFlashSale, StoreOffer, StorePlatformOrder, StorePlatformOrderStatus } from "./types";
+import type { StoreWheel, StoreWheelSpin } from "./types";
+import type { StoreLive, StoreLiveReminder } from "./types";
+import type { StoreGroup, StoreGroupDeal, StoreGroupJoin, StoreGroupMember, StoreGroupMemberOutcome, StoreGroupPlace, StoreGroupStatus } from "./types";
 import type {
   Activation,
   App,
@@ -368,7 +372,7 @@ export type HostedDevicePatch = Partial<Pick<HostedDevice, "platform" | "name" |
 export type ClaimResult = { ok: true; activation: Activation } | { ok: false; existing: Activation };
 
 export type UserPatch = Partial<Pick<User, "name" | "passwordHash" | "sessionVersion" | "lastSignInAt" | "language" | "emailVerifiedAt">>;
-export type ClientPatch = Partial<Pick<Client, "whatsapp" | "siteUrl" | "status" | "paymentNote" | "activatedAt" | "country" | "accountManagerId" | "teamNote">>;
+export type ClientPatch = Partial<Pick<Client, "whatsapp" | "siteUrl" | "status" | "paymentNote" | "activatedAt" | "country" | "accountManagerId" | "teamNote" | "agencyId">>;
 export type LicensePatch = Partial<Pick<License, "plan" | "expiresAt" | "keyHash" | "keyEncrypted" | "keyLast4" | "nextPlan" | "nextPlanAt">>;
 export type AppPatch = Partial<Omit<App, "id" | "clientId" | "createdAt" | SigningKeyColumn>>;
 
@@ -458,6 +462,57 @@ export interface DataStore {
   getClientByUserId(userId: string): Promise<Client | null>;
   updateClient(id: string, patch: ClientPatch, now: Date): Promise<void>;
   listClients(input: { filter: ClientFilter; query?: string; now: Date }): Promise<ClientRow[]>;
+
+  // 92 Agencies
+  /** Marks an account as an agency; null when it is one already. */
+  createAgency(input: AgencyInput, now: Date): Promise<Agency | null>;
+  getAgency(id: string): Promise<Agency | null>;
+  /** The agency an account is, if it is one. */
+  getAgencyByClient(clientId: string): Promise<Agency | null>;
+  /** Every agency, by name. */
+  listAgencies(): Promise<Agency[]>;
+  updateAgency(id: string, patch: AgencyPatch, now: Date): Promise<void>;
+  /** 92.9 Its domain or ready address; false when another agency has it. A new domain is not live until our team sets it up. */
+  setAgencyAddress(id: string, patch: AgencyAddressPatch, now: Date): Promise<boolean>;
+  /** 92.9 The agency with this domain (lower case), live or not. */
+  getAgencyByDomain(domain: string): Promise<Agency | null>;
+  /** 92.9 The agency with this ready address. */
+  getAgencyBySubdomain(subdomain: string): Promise<Agency | null>;
+  /** The accounts under an agency, oldest first. */
+  listAgencyClients(agencyId: string): Promise<Client[]>;
+  /** 92.5 An agency's balance, line by line, newest first. */
+  listAgencyLedger(agencyId: string, limit: number): Promise<AgencyLedgerEntry[]>;
+  /** 92.5 What an agency has, by currency (the sum of its lines). */
+  agencyBalances(agencyId: string): Promise<Record<string, number>>;
+  /** 92.5 Adds a line; false when its plan payment has one already (a card top-up confirmed twice counts once). */
+  addAgencyLedgerEntry(entry: AgencyLedgerEntry): Promise<boolean>;
+  /**
+   * 92.5 A client's plan paid from the agency's balance, at once: the paid
+   * payment and its line (negative), only while the balance in its currency
+   * covers it. False, and nothing saved, when it doesn't. Two at the same
+   * moment never take the balance below zero.
+   */
+  payFromAgencyBalance(entry: AgencyLedgerEntry, payment: PlanPayment): Promise<boolean>;
+  // 92.6 Clients' plans paid to their agency, at its price.
+  createAgencySale(sale: AgencySale): Promise<void>;
+  getAgencySale(id: string): Promise<AgencySale | null>;
+  /** A card payment's sale, by its link token's hash. */
+  getAgencySaleByToken(tokenHash: string): Promise<AgencySale | null>;
+  /** Newest first. */
+  listAgencySales(input: { agencyId?: string; clientId?: string; appId?: string; limit: number }): Promise<AgencySale[]>;
+  /** A pending sale turns paid, cancelled or failed once; false when it isn't pending any more. */
+  settleAgencySale(id: string, patch: { status: "paid" | "cancelled" | "failed"; paymentId?: string | null; confirmedBy?: string | null }, now: Date): Promise<boolean>;
+  /** A paid sale's plan started with the agency's part (`planPaymentId`), once; false when it isn't paid or started already. */
+  startAgencySale(id: string, planPaymentId: string, now: Date): Promise<boolean>;
+  // 92.11 Applications from the resellers page.
+  createAgencyApplication(application: AgencyApplication): Promise<void>;
+  getAgencyApplication(id: string): Promise<AgencyApplication | null>;
+  /** Newest first; with `status`, only those. */
+  listAgencyApplications(input: { status?: AgencyApplicationStatus; limit: number }): Promise<AgencyApplication[]>;
+  /** How many there are in each status. */
+  countAgencyApplications(): Promise<Record<AgencyApplicationStatus, number>>;
+  /** Our team moves it to a status; false when there is no such application. */
+  setAgencyApplicationStatus(id: string, patch: { status: AgencyApplicationStatus; by: string }, now: Date): Promise<boolean>;
   countClients(now: Date): Promise<Record<ClientFilter, number>>;
   /** Open WordPress set-up requests, oldest first. */
   listSetupRequests(): Promise<SetupRequestRow[]>;
@@ -858,6 +913,8 @@ export interface DataStore {
     id?: string;
     /** 95.2 Only these: the invoices are the paid ones. */
     status?: PlanPaymentStatus;
+    /** 92.5 Only those this agency paid. */
+    agencyId?: string;
     limit: number;
   }): Promise<PlanPayment[]>;
   listPlatformSettings(): Promise<PlatformSetting[]>;
@@ -895,6 +952,14 @@ export interface DataStore {
   useCatalogCoupon(appId: string, id: number): Promise<boolean>;
   /** 131 Changes a coupon's terms; false when another of the shop's coupons has the new code. */
   updateCatalogCoupon(appId: string, id: number, patch: Partial<Omit<CatalogCoupon, "id" | "appId" | "usedCount" | "createdAt">>): Promise<boolean>;
+  // 289.14 "Buy X, get Y" offers of a shop without a website.
+  /** Newest first. */
+  listStoreOffers(appId: string): Promise<StoreOffer[]>;
+  getStoreOffer(appId: string, id: number): Promise<StoreOffer | null>;
+  createStoreOffer(input: Omit<StoreOffer, "id">): Promise<StoreOffer>;
+  /** False when the shop has no such offer. */
+  updateStoreOffer(appId: string, id: number, patch: Partial<Omit<StoreOffer, "id" | "appId" | "createdAt">>): Promise<boolean>;
+  deleteStoreOffer(appId: string, id: number): Promise<boolean>;
   // 131 The flower shop: flash sales, and the deliveries asked for in the app.
   /** Newest first. */
   listFlashSales(appId: string): Promise<StoreFlashSale[]>;
@@ -930,6 +995,95 @@ export interface DataStore {
   createGiftOccasion(input: Omit<GiftOccasion, "id">): Promise<GiftOccasion>;
   updateGiftOccasion(appId: string, id: number, patch: Partial<Omit<GiftOccasion, "id" | "appId" | "createdAt">>): Promise<void>;
   deleteGiftOccasion(appId: string, id: number): Promise<void>;
+  // 289.15 The shop's spin wheel.
+  /** Its setup; null until the owner saves one. */
+  getStoreWheel(appId: string): Promise<StoreWheel | null>;
+  saveStoreWheel(wheel: StoreWheel): Promise<void>;
+  /** Newest first; with `userId`, one customer's. */
+  listStoreWheelSpins(appId: string, options: { userId?: number; limit: number }): Promise<StoreWheelSpin[]>;
+  /** Records a spin; null when the customer already has a spin with this `turn` (another spin at the same moment). */
+  addStoreWheelSpin(input: Omit<StoreWheelSpin, "id">): Promise<StoreWheelSpin | null>;
+  /** How many spins the wheel had, and how many won a code. */
+  countStoreWheelSpins(appId: string): Promise<{ spins: number; wins: number }>;
+  /** The IDs of the coupons made for wins (a copy of the app leaves them out: they are its customers'). */
+  // 289.17 The shop's lives (on YouTube or Facebook) and the customers' reminders.
+  /** The newest start first. */
+  listStoreLives(appId: string): Promise<StoreLive[]>;
+  getStoreLive(appId: string, id: number): Promise<StoreLive | null>;
+  createStoreLive(input: Omit<StoreLive, "id">): Promise<StoreLive>;
+  /** False when the shop has no such live. */
+  updateStoreLive(appId: string, id: number, patch: Partial<Omit<StoreLive, "id" | "appId" | "createdAt">>): Promise<boolean>;
+  /** Its reminders go with it. False when the shop has no such live. */
+  deleteStoreLive(appId: string, id: number): Promise<boolean>;
+  /** Every app's lives the owner put live after `from` and by `to`, not ended by hand, the earliest first (the reminders' job). */
+  listStoreLivesStarted(from: Date, to: Date, limit: number): Promise<StoreLive[]>;
+  /** Every app's lives the owner cancelled after `from` and by `to`, the earliest first (the reminders' job tells those who asked). */
+  listStoreLivesCancelled(from: Date, to: Date, limit: number): Promise<StoreLive[]>;
+  /** Every app's lives never put live, cancelled or ended, planned to start after `from` and by `to`, the earliest first (the reminders' job tells those who asked about one not started in time). */
+  listStoreLivesNeverStarted(from: Date, to: Date, limit: number): Promise<StoreLive[]>;
+  /** The customer's "Remind me" (asking again keeps the first). */
+  addStoreLiveReminder(input: Omit<StoreLiveReminder, "id" | "notifiedAt">): Promise<void>;
+  removeStoreLiveReminder(appId: string, liveId: number, userId: number): Promise<void>;
+  /** A live's reminders, the oldest first; with `waiting`, those not sent yet. */
+  listStoreLiveReminders(appId: string, liveId: number, options: { waiting?: boolean; limit: number }): Promise<StoreLiveReminder[]>;
+  /** Which of these lives the customer asked to be reminded of. */
+  listStoreLiveRemindedIds(appId: string, userId: number, liveIds: number[]): Promise<number[]>;
+  /** How many customers asked to be reminded of each of these lives (a live without any is left out). */
+  countStoreLiveReminders(appId: string, liveIds: number[]): Promise<Record<number, number>>;
+  /** Takes a reminder for sending; false when it was sent already (another run took it). */
+  claimStoreLiveReminder(appId: string, id: number, now: Date): Promise<boolean>;
+  listStoreWheelCouponIds(appId: string): Promise<number[]>;
+  // 289.16 Group buying.
+  /** The shop's group deals, newest first. */
+  listStoreGroupDeals(appId: string): Promise<StoreGroupDeal[]>;
+  getStoreGroupDeal(appId: string, id: number): Promise<StoreGroupDeal | null>;
+  createStoreGroupDeal(input: Omit<StoreGroupDeal, "id">): Promise<StoreGroupDeal>;
+  /** False when the shop has no such deal. */
+  updateStoreGroupDeal(appId: string, id: number, patch: Partial<Omit<StoreGroupDeal, "id" | "appId" | "createdAt">>): Promise<boolean>;
+  getStoreGroup(appId: string, id: number): Promise<StoreGroup | null>;
+  /** Newest first: of some deals, with some statuses. */
+  listStoreGroups(appId: string, filter: { dealIds?: number[]; statuses?: StoreGroupStatus[]; ids?: number[]; limit: number }): Promise<StoreGroup[]>;
+  /** The members of these groups, in the order they joined. */
+  listStoreGroupMembers(appId: string, groupIds: number[]): Promise<StoreGroupMember[]>;
+  /** One customer's places in groups, the newest first. */
+  listStoreGroupMemberships(appId: string, userId: number, limit: number): Promise<StoreGroupMember[]>;
+  /**
+   * A customer joins the deal's open group, in one transaction that holds
+   * the deal (two joins at the same moment can't overfill a group, nor open
+   * two): an open group whose time ended fails first (`expired`); with no
+   * open group, a new one starts with `terms`. The group completes when its
+   * last place is taken. `member`: the customer is in the open group already.
+   */
+  joinStoreGroup(input: {
+    appId: string;
+    dealId: number;
+    userId: number;
+    quantity: number;
+    lang: string | null;
+    now: Date;
+    /** A new group's terms (the deal's now), and when it ends. */
+    terms: Pick<StoreGroup, "productId" | "variantId" | "priceCents" | "size" | "endsAt">;
+    /** Where the member's order goes (shipping by place or weight); null: not asked. */
+    place?: StoreGroupPlace | null;
+  }): Promise<StoreGroupJoin>;
+  /** A member leaves an open group whose time hasn't ended (a group left empty is removed). */
+  leaveStoreGroup(appId: string, groupId: number, userId: number, now: Date): Promise<"left" | "not_member" | "closed">;
+  /** An open group fails at `at` (its time ended, or the owner turned its deal off); false when it wasn't open. */
+  failStoreGroup(appId: string, groupId: number, at: Date): Promise<boolean>;
+  /**
+   * Takes a complete or failed group's settling (its members' orders made,
+   * or they told it failed): once, or again for a complete group whose
+   * settling was taken before `staleBefore` and left a member without an
+   * outcome (it stopped part way). False when it isn't to be taken.
+   */
+  claimStoreGroupSettlement(appId: string, groupId: number, now: Date, staleBefore: Date): Promise<boolean>;
+  setStoreGroupMemberOutcome(appId: string, memberId: number, outcome: StoreGroupMemberOutcome, orderId: number | null): Promise<void>;
+  /** Groups of every app with work due: open ones whose time ended, and those `claimStoreGroupSettlement` would take. */
+  listStoreGroupsDue(now: Date, staleBefore: Date, limit: number): Promise<StoreGroup[]>;
+  /** Group orders still waiting for their payment, made at `before` or earlier (none paying by bank transfer or the owner's own method). */
+  listUnpaidGroupOrders(before: Date, limit: number): Promise<CatalogOrder[]>;
+  /** Cancels an order still waiting for its payment (pending, no bank transfer or own method chosen); false otherwise. */
+  cancelUnpaidCatalogOrder(appId: string, id: number, now: Date): Promise<boolean>;
   /** 165 The app's stories (Dashboard › Stories), in their order. */
   listAppStories(appId: string): Promise<AppStory[]>;
   getAppStory(appId: string, id: number): Promise<AppStory | null>;
@@ -958,9 +1112,17 @@ export interface DataStore {
   /**
    * 175 Cancels a paid order in progress ("processing" to "cancelled") and
    * puts its quantities back in stock (the product's and its variation's),
-   * once: false when the order wasn't in progress.
+   * once: false when the order wasn't in progress. 289.6 A boutique's part
+   * it cancelled already is left out (its stock went back then).
    */
   cancelCatalogOrder(appId: string, id: number, now: Date): Promise<boolean>;
+  /**
+   * 289.6 A boutique cancels its own part of a paid order in progress (the
+   * order "processing" or "completed", the part "new" or "preparing"): the
+   * part becomes "cancelled" and its lines' quantities go back in stock, once.
+   * Null when the order, the part or its status doesn't allow it.
+   */
+  cancelCatalogVendorPart(appId: string, orderId: number, vendorId: number, now: Date): Promise<CatalogOrder | null>;
   /**
    * Newest first; `statuses` limits the list (the app shows paid orders only).
    * 96.2 `manualOnly`: only those to pay by bank transfer or the owner's own

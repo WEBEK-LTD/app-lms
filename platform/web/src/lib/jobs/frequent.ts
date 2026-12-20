@@ -10,6 +10,7 @@ import { runOrderWatches, type OrderWatchReport } from "../hosted/order-watch";
 import { connectorFor } from "../hosted/connectors";
 import type { GuestMailer } from "../hosted/auto-notifications";
 import { runStockAlerts } from "../selling/shop-features";
+import { runLiveReminders, type LiveReminderResult } from "../catalog/live-reminders";
 import { syncReviewStatuses, type ReviewSyncReport } from "../publishing/review";
 import type { PreflightDeps } from "../builds/preflight";
 import { assetUrl } from "../assets";
@@ -37,6 +38,10 @@ import { keepPoolStocked, type ProjectDeps, type ProjectRunReport } from "../fir
 import { raiseAlert, type TeamMail } from "../watch/alerts";
 import type { ListableBlobStore } from "../blobs";
 import { expireUploads } from "../releases/upload";
+import { runStoreGroups, type GroupJobReport } from "../catalog/groups";
+import { boutiquesOn } from "../market/plan";
+import { PAYABLE_HOURS } from "../payments/pending";
+import { notifyDeps } from "../delivery/flow";
 
 /**
  * 61 The frequent job: `netlify/functions/frequent-jobs.mts` calls `POST
@@ -74,6 +79,8 @@ export interface FrequentReport {
   orders: OrderWatchReport;
   /** 212 Stores whose waiting customers were looked at, the products looked at, and the people told they're back. */
   stock?: { apps: number; looked: number; told: number };
+  /** 289.17 Shops' lives put live or cancelled with customers to tell, the customers told it's on, the phones reached, and those told it was cancelled (left out when none). */
+  lives?: LiveReminderResult;
   /** 100.2 Store products made or changed in Google Play and the App Store. */
   storeProducts: StoreProductsRunReport;
   /** 100.3 Access given or taken back on the source, Google's refunds, memberships that ended. */
@@ -96,6 +103,8 @@ export interface FrequentReport {
   firebase?: { registrations: FirebaseRunReport; projects: ProjectRunReport | null };
   /** 239 Release uploads left unfinished for over an hour, whose parts were removed. */
   releaseUploads?: { expired: number };
+  /** 289.16 Group buying: groups whose time ended, groups settled (orders made, members told), group orders not paid in time cancelled; missing when there was none. */
+  groups?: GroupJobReport;
 }
 
 export async function runFrequentJobs(deps: {
@@ -237,6 +246,13 @@ export async function runFrequentJobs(deps: {
   } catch (error) {
     console.error("[frequent] back in stock", error instanceof Error ? error.message : String(error));
   }
+  // 289.17 The shops' lives put live or cancelled: the customers who asked to be reminded, each told once.
+  let lives: LiveReminderResult = { lives: 0, told: 0, phones: 0, cancelled: 0 };
+  try {
+    lives = await runLiveReminders({ store: deps.store, key: deps.key, now: deps.now, send: deps.send });
+  } catch (error) {
+    console.error("[frequent] live reminders", error instanceof Error ? error.message : String(error));
+  }
   // 100.2 The in-app products waiting for Google Play or the App Store.
   let storeProducts: StoreProductsRunReport = { apps: 0, done: 0, failed: 0 };
   try {
@@ -352,6 +368,24 @@ export async function runFrequentJobs(deps: {
       );
     }
   }
+  // 289.16 Group buying: the groups whose time ended fail, complete ones get their orders, and group orders not paid within 24 hours are cancelled.
+  let groups: GroupJobReport | undefined;
+  try {
+    const store = deps.store;
+    const report = await runStoreGroups(
+      {
+        store,
+        now: deps.now,
+        platformUrl: deps.platformUrl ?? appUrl(),
+        boutiquesFor: async (app) => boutiquesOn(app, await appPlan(store, await store.getLicenseForApp(app.clientId, app.id), deps.now)),
+        ...(deps.send ? { notifyFor: (app) => notifyDeps({ store, app, now: deps.now, send: deps.send }) } : {}),
+      },
+      (provider) => PAYABLE_HOURS[provider],
+    );
+    if (report.failed || report.settled || report.cancelled) groups = report;
+  } catch (error) {
+    console.error("[frequent] group buying", error instanceof Error ? error.message : String(error));
+  }
   // 239 Release uploads abandoned for over an hour: their parts removed.
   let releaseUploads: { expired: number } | undefined;
   if (deps.releaseUploads) {
@@ -361,5 +395,5 @@ export async function runFrequentJobs(deps: {
       console.error("[frequent] release uploads", error instanceof Error ? error.message : String(error));
     }
   }
-  return { notifications, announcements, ended, campaigns, automatic, builds, screenshots, reviews, appReview, appRelease, pipeline, orders, stock, storeProducts, storePurchases, rides, market, library, school, mail, prime, summaries, ...(firebase ? { firebase } : {}), ...(releaseUploads ? { releaseUploads } : {}) };
+  return { notifications, announcements, ended, campaigns, automatic, builds, screenshots, reviews, appReview, appRelease, pipeline, orders, stock, storeProducts, storePurchases, rides, market, library, school, mail, prime, summaries, ...(lives.lives > 0 ? { lives } : {}), ...(firebase ? { firebase } : {}), ...(releaseUploads ? { releaseUploads } : {}), ...(groups ? { groups } : {}) };
 }

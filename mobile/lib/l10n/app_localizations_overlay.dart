@@ -15091,4 +15091,389 @@ class OverlayLocalizations extends AppLocalizations {
   String boutiqueSubtotal(String name, String amount) =>
       overlay.format('boutiqueSubtotal', {'name': name, 'amount': amount}) ??
       base.boutiqueSubtotal(name, amount);
+
+  @override
+  String offerBuyGetFree(int buy, int get) =>
+      overlay.format('offerBuyGetFree', {'buy': buy, 'get': get}) ??
+      base.offerBuyGetFree(buy, get);
+
+  @override
+  String offerBuyGetPercent(int buy, int get, int percent) =>
+      overlay.format('offerBuyGetPercent', {
+        'buy': buy,
+        'get': get,
+        'percent': percent,
+      }) ??
+      base.offerBuyGetPercent(buy, get, percent);
+
+  @override
+  String offerSaving(String offer, String amount) =>
+      overlay.format('offerSaving', {'offer': offer, 'amount': amount}) ??
+      base.offerSaving(offer, amount);
+
+  @override
+  String get wheelTitle => overlay.text('wheelTitle') ?? base.wheelTitle;
+
+  @override
+  String get wheelBannerText =>
+      overlay.text('wheelBannerText') ?? base.wheelBannerText;
+
+  @override
+  String get wheelBannerButton =>
+      overlay.text('wheelBannerButton') ?? base.wheelBannerButton;
+
+  @override
+  String get wheelRuleOnce =>
+      overlay.text('wheelRuleOnce') ?? base.wheelRuleOnce;
+
+  @override
+  String get wheelRuleDay => overlay.text('wheelRuleDay') ?? base.wheelRuleDay;
+
+  @override
+  String get wheelRuleWeek =>
+      overlay.text('wheelRuleWeek') ?? base.wheelRuleWeek;
+
+  @override
+  String get wheelSpin => overlay.text('wheelSpin') ?? base.wheelSpin;
+
+  @override
+  String get wheelSignIn => overlay.text('wheelSignIn') ?? base.wheelSignIn;
+
+  @override
+  String wheelNextSpin(String when) =>
+      overlay.format('wheelNextSpin', {'when': when}) ??
+      base.wheelNextSpin(when);
+
+  @override
+  String get wheelNoMoreSpins =>
+      overlay.text('wheelNoMoreSpins') ?? base.wheelNoMoreSpins;
+
+  @override
+  String wheelWon(String label) =>
+      overlay.format('wheelWon', {'label': label}) ?? base.wheelWon(label);
+
+  @override
+  String get wheelNoPrizeTitle =>
+      overlay.text('wheelNoPrizeTitle') ?? base.wheelNoPrizeTitle;
+
+  @override
+  String get wheelNoPrizeMessage =>
+      overlay.text('wheelNoPrizeMessage') ?? base.wheelNoPrizeMessage;
+
+  @override
+  String wheelPercentOff(int percent) =>
+      overlay.format('wheelPercentOff', {'percent': percent}) ??
+      base.wheelPercentOff(percent);
+
+  @override
+  String wheelAmountOff(String amount) =>
+      overlay.format('wheelAmountOff', {'amount': amount}) ??
+      base.wheelAmountOff(amount);
+
+  @override
+  String wheelMinOrder(String amount) =>
+      overlay.format('wheelMinOrder', {'amount': amount}) ??
+      base.wheelMinOrder(amount);
+
+  @override
+  String get wheelYourCode =>
+      overlay.text('wheelYourCode') ?? base.wheelYourCode;
+
+  @override
+  String wheelCodeUntil(String date) =>
+      overlay.format('wheelCodeUntil', {'date': date}) ??
+      base.wheelCodeUntil(date);
+
+  @override
+  String get wheelCodeExpired =>
+      overlay.text('wheelCodeExpired') ?? base.wheelCodeExpired;
+
+  @override
+  String get wheelCopy => overlay.text('wheelCopy') ?? base.wheelCopy;
+
+  @override
+  String get wheelCopied => overlay.text('wheelCopied') ?? base.wheelCopied;
+
+  @override
+  String get wheelUseInCart =>
+      overlay.text('wheelUseInCart') ?? base.wheelUseInCart;
+
+  @override
+  String get wheelClosedTitle =>
+      overlay.text('wheelClosedTitle') ?? base.wheelClosedTitle;
+
+  @override
+  String get wheelClosedMessage =>
+      overlay.text('wheelClosedMessage') ?? base.wheelClosedMessage;
+
+  @override
+  String get wheelLastPrize =>
+      overlay.text('wheelLastPrize') ?? base.wheelLastPrize;
+
+  @override
+  String wheelSemantics(String labels) =>
+      overlay.format('wheelSemantics', {'labels': labels}) ??
+      base.wheelSemantics(labels);
+
+  @override
+  String get groupBuyTitle =>
+      overlay.text('groupBuyTitle') ?? base.groupBuyTitle;
+
+  @override
+  String groupPricePill(String price) =>
+      overlay.format('groupPricePill', {'price': price}) ??
+      base.groupPricePill(price);
+
+  @override
+  String groupUsualPrice(String price) =>
+      overlay.format('groupUsualPrice', {'price': price}) ??
+      base.groupUsualPrice(price);
+
+  @override
+  String groupJoinedOf(int members, int size) =>
+      overlay.format('groupJoinedOf', {'members': members, 'size': size}) ??
+      base.groupJoinedOf(members, size);
+
+  @override
+  String groupPlacesLeft(int count) =>
+      overlay.format('groupPlacesLeft', {'count': count}) ??
+      base.groupPlacesLeft(count);
+
+  @override
+  String groupEndsIn(String time) =>
+      overlay.format('groupEndsIn', {'time': time}) ?? base.groupEndsIn(time);
+
+  @override
+  String groupStartHint(int size) =>
+      overlay.format('groupStartHint', {'size': size}) ??
+      base.groupStartHint(size);
+
+  @override
+  String get groupHowItWorks =>
+      overlay.text('groupHowItWorks') ?? base.groupHowItWorks;
+
+  @override
+  String get groupJoin => overlay.text('groupJoin') ?? base.groupJoin;
+
+  @override
+  String get groupSignInToJoin =>
+      overlay.text('groupSignInToJoin') ?? base.groupSignInToJoin;
+
+  @override
+  String groupYouAreIn(int count) =>
+      overlay.format('groupYouAreIn', {'count': count}) ??
+      base.groupYouAreIn(count);
+
+  @override
+  String get groupLeave => overlay.text('groupLeave') ?? base.groupLeave;
+
+  @override
+  String get groupJoinedMessage =>
+      overlay.text('groupJoinedMessage') ?? base.groupJoinedMessage;
+
+  @override
+  String get groupLeftMessage =>
+      overlay.text('groupLeftMessage') ?? base.groupLeftMessage;
+
+  @override
+  String get groupCompleteMessage =>
+      overlay.text('groupCompleteMessage') ?? base.groupCompleteMessage;
+
+  @override
+  String get groupInvite => overlay.text('groupInvite') ?? base.groupInvite;
+
+  @override
+  String get myGroups => overlay.text('myGroups') ?? base.myGroups;
+
+  @override
+  String get myGroupsEmptyTitle =>
+      overlay.text('myGroupsEmptyTitle') ?? base.myGroupsEmptyTitle;
+
+  @override
+  String get myGroupsEmptyMessage =>
+      overlay.text('myGroupsEmptyMessage') ?? base.myGroupsEmptyMessage;
+
+  @override
+  String get groupStatusOpen =>
+      overlay.text('groupStatusOpen') ?? base.groupStatusOpen;
+
+  @override
+  String get groupStatusComplete =>
+      overlay.text('groupStatusComplete') ?? base.groupStatusComplete;
+
+  @override
+  String get groupStatusFailed =>
+      overlay.text('groupStatusFailed') ?? base.groupStatusFailed;
+
+  @override
+  String groupPay(String amount) =>
+      overlay.format('groupPay', {'amount': amount}) ?? base.groupPay(amount);
+
+  @override
+  String groupPayBy(String when) =>
+      overlay.format('groupPayBy', {'when': when}) ?? base.groupPayBy(when);
+
+  @override
+  String groupPaid(String number) =>
+      overlay.format('groupPaid', {'number': number}) ?? base.groupPaid(number);
+
+  @override
+  String groupAwaitingPayment(String number) =>
+      overlay.format('groupAwaitingPayment', {'number': number}) ??
+      base.groupAwaitingPayment(number);
+
+  @override
+  String get groupPayEnded =>
+      overlay.text('groupPayEnded') ?? base.groupPayEnded;
+
+  @override
+  String get groupOrderCancelled =>
+      overlay.text('groupOrderCancelled') ?? base.groupOrderCancelled;
+
+  @override
+  String get groupSoldOut => overlay.text('groupSoldOut') ?? base.groupSoldOut;
+
+  @override
+  String get groupUnavailable =>
+      overlay.text('groupUnavailable') ?? base.groupUnavailable;
+
+  @override
+  String get groupFailedNote =>
+      overlay.text('groupFailedNote') ?? base.groupFailedNote;
+
+  @override
+  String get groupPaidMessage =>
+      overlay.text('groupPaidMessage') ?? base.groupPaidMessage;
+
+  @override
+  String get groupNotPaidMessage =>
+      overlay.text('groupNotPaidMessage') ?? base.groupNotPaidMessage;
+
+  @override
+  String groupProgressSemantics(int members, int size) =>
+      overlay.format('groupProgressSemantics', {
+        'members': members,
+        'size': size,
+      }) ??
+      base.groupProgressSemantics(members, size);
+
+  @override
+  String get groupPlaceHint =>
+      overlay.text('groupPlaceHint') ?? base.groupPlaceHint;
+
+  @override
+  String get shopLiveTitle =>
+      overlay.text('shopLiveTitle') ?? base.shopLiveTitle;
+
+  @override
+  String get shopLiveNowBadge =>
+      overlay.text('shopLiveNowBadge') ?? base.shopLiveNowBadge;
+
+  @override
+  String get shopLiveBannerText =>
+      overlay.text('shopLiveBannerText') ?? base.shopLiveBannerText;
+
+  @override
+  String get shopLiveBannerWatch =>
+      overlay.text('shopLiveBannerWatch') ?? base.shopLiveBannerWatch;
+
+  @override
+  String shopLiveBannerNext(String when) =>
+      overlay.format('shopLiveBannerNext', {'when': when}) ??
+      base.shopLiveBannerNext(when);
+
+  @override
+  String get shopLiveBannerDetails =>
+      overlay.text('shopLiveBannerDetails') ?? base.shopLiveBannerDetails;
+
+  @override
+  String get shopLiveStartsIn =>
+      overlay.text('shopLiveStartsIn') ?? base.shopLiveStartsIn;
+
+  @override
+  String shopLiveStartsAt(String when) =>
+      overlay.format('shopLiveStartsAt', {'when': when}) ??
+      base.shopLiveStartsAt(when);
+
+  @override
+  String get shopLiveStartingSoon =>
+      overlay.text('shopLiveStartingSoon') ?? base.shopLiveStartingSoon;
+
+  @override
+  String get shopLiveUnitDays =>
+      overlay.text('shopLiveUnitDays') ?? base.shopLiveUnitDays;
+
+  @override
+  String get shopLiveUnitHours =>
+      overlay.text('shopLiveUnitHours') ?? base.shopLiveUnitHours;
+
+  @override
+  String get shopLiveUnitMinutes =>
+      overlay.text('shopLiveUnitMinutes') ?? base.shopLiveUnitMinutes;
+
+  @override
+  String get shopLiveUnitSeconds =>
+      overlay.text('shopLiveUnitSeconds') ?? base.shopLiveUnitSeconds;
+
+  @override
+  String get shopLiveRemindMe =>
+      overlay.text('shopLiveRemindMe') ?? base.shopLiveRemindMe;
+
+  @override
+  String get shopLiveRemindSignIn =>
+      overlay.text('shopLiveRemindSignIn') ?? base.shopLiveRemindSignIn;
+
+  @override
+  String get shopLiveReminded =>
+      overlay.text('shopLiveReminded') ?? base.shopLiveReminded;
+
+  @override
+  String get shopLiveRemindedHint =>
+      overlay.text('shopLiveRemindedHint') ?? base.shopLiveRemindedHint;
+
+  @override
+  String get shopLiveRemindOff =>
+      overlay.text('shopLiveRemindOff') ?? base.shopLiveRemindOff;
+
+  @override
+  String get shopLiveNowShowing =>
+      overlay.text('shopLiveNowShowing') ?? base.shopLiveNowShowing;
+
+  @override
+  String get shopLiveProducts =>
+      overlay.text('shopLiveProducts') ?? base.shopLiveProducts;
+
+  @override
+  String get shopLiveEndedTitle =>
+      overlay.text('shopLiveEndedTitle') ?? base.shopLiveEndedTitle;
+
+  @override
+  String get shopLiveEndedMessage =>
+      overlay.text('shopLiveEndedMessage') ?? base.shopLiveEndedMessage;
+
+  @override
+  String get shopLiveCancelledTitle =>
+      overlay.text('shopLiveCancelledTitle') ?? base.shopLiveCancelledTitle;
+
+  @override
+  String get shopLiveCancelledMessage =>
+      overlay.text('shopLiveCancelledMessage') ?? base.shopLiveCancelledMessage;
+
+  @override
+  String shopLiveOpenOn(String platform) =>
+      overlay.format('shopLiveOpenOn', {'platform': platform}) ??
+      base.shopLiveOpenOn(platform);
+
+  @override
+  String shopLiveVideoSemantics(String title) =>
+      overlay.format('shopLiveVideoSemantics', {'title': title}) ??
+      base.shopLiveVideoSemantics(title);
+
+  @override
+  String get shopLiveMissingTitle =>
+      overlay.text('shopLiveMissingTitle') ?? base.shopLiveMissingTitle;
+
+  @override
+  String get shopLiveMissingMessage =>
+      overlay.text('shopLiveMissingMessage') ?? base.shopLiveMissingMessage;
 }

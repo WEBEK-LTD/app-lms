@@ -336,7 +336,7 @@
   ]
  },
  "navigation": {
-  "version": "draft.d5cf8139e1c60e82~t2d3e197a.cfcc273fae1",
+  "version": "draft.c25ee6480ea46dcf~t5a4d9627.cfcc273fae1",
   "tabs": [
    {
     "id": "home",
@@ -1707,7 +1707,7 @@
        ]
       },
       {
-       "id": "mr-62",
+       "id": "mr-64",
        "type": "column",
        "name": "New arrivals",
        "padding": {
@@ -1887,11 +1887,69 @@
                "size": 11
               },
               "bind": "sale"
+             },
+             {
+              "id": "mr-58",
+              "type": "text",
+              "padding": {
+               "top": 4,
+               "end": 9,
+               "bottom": 4,
+               "start": 9
+              },
+              "place": {
+               "x": 6,
+               "y": 95
+              },
+              "background": "#111113",
+              "color": "#F7F6F3",
+              "dark_background": "#F2F0EC",
+              "dark_color": "#111113",
+              "radius": 99,
+              "font": {
+               "weight": 700,
+               "size": 10.5
+              },
+              "max_lines": 1,
+              "bind": "offer",
+              "motion": {
+               "enter": "fade",
+               "duration_ms": 360
+              }
+             },
+             {
+              "id": "mr-59",
+              "type": "text",
+              "padding": {
+               "top": 4,
+               "end": 9,
+               "bottom": 4,
+               "start": 9
+              },
+              "place": {
+               "x": 94,
+               "y": 5
+              },
+              "background": "#FFFFFF",
+              "color": "#111113",
+              "dark_background": "#18181B",
+              "dark_color": "#F2F0EC",
+              "radius": 99,
+              "font": {
+               "weight": 700,
+               "size": 10.5
+              },
+              "max_lines": 1,
+              "bind": "group_price",
+              "motion": {
+               "enter": "fade",
+               "duration_ms": 360
+              }
              }
             ]
            },
            {
-            "id": "mr-58",
+            "id": "mr-60",
             "type": "text",
             "margin": {
              "top": 6,
@@ -1908,7 +1966,7 @@
             "bind": "title"
            },
            {
-            "id": "mr-59",
+            "id": "mr-61",
             "type": "row",
             "margin": {
              "end": 2,
@@ -1918,7 +1976,7 @@
             "cross": "center",
             "children": [
              {
-              "id": "mr-60",
+              "id": "mr-62",
               "type": "text",
               "color": "#111113",
               "dark_color": "#F2F0EC",
@@ -1930,7 +1988,7 @@
               "bind": "price"
              },
              {
-              "id": "mr-61",
+              "id": "mr-63",
               "type": "text",
               "color": "#6B6862",
               "dark_color": "#A3A19C",
@@ -2169,7 +2227,7 @@
        ]
       },
       {
-       "id": "mr-63",
+       "id": "mr-65",
        "type": "photo_hero",
        "name": "The evening edit",
        "height": 420,
@@ -2205,13 +2263,13 @@
        },
        "children": [
         {
-         "id": "mr-64",
+         "id": "mr-66",
          "type": "row",
          "gap": 8,
          "cross": "center",
          "children": [
           {
-           "id": "mr-65",
+           "id": "mr-67",
            "type": "text",
            "color": "#FF5A3C",
            "dark_color": "#FF5A3C",
@@ -2225,7 +2283,7 @@
            "max_lines": 1
           },
           {
-           "id": "mr-66",
+           "id": "mr-68",
            "type": "text",
            "color": "#FFFFFF",
            "dark_color": "#FFFFFF",
@@ -2238,7 +2296,7 @@
            "max_lines": 1
           },
           {
-           "id": "mr-67",
+           "id": "mr-69",
            "type": "divider",
            "width": "fill",
            "color": "#FFFFFF",
@@ -2248,7 +2306,7 @@
          ]
         },
         {
-         "id": "mr-68",
+         "id": "mr-70",
          "type": "text",
          "margin": {
           "top": 12
@@ -2266,7 +2324,7 @@
          "max_lines": 2
         },
         {
-         "id": "mr-69",
+         "id": "mr-71",
          "type": "text",
          "margin": {
           "top": 8
@@ -2282,7 +2340,7 @@
          "max_lines": 3
         },
         {
-         "id": "mr-70",
+         "id": "mr-72",
          "type": "button",
          "name": "Discover",
          "width": "hug",
@@ -2317,7 +2375,7 @@
        ]
       },
       {
-       "id": "mr-76",
+       "id": "mr-78",
        "type": "column",
        "name": "More boutiques",
        "padding": {
@@ -2339,7 +2397,7 @@
        },
        "children": [
         {
-         "id": "mr-71",
+         "id": "mr-73",
          "type": "row",
          "name": "Follow",
          "padding": {
@@ -2350,7 +2408,7 @@
          "cross": "center",
          "children": [
           {
-           "id": "mr-72",
+           "id": "mr-74",
            "type": "text",
            "color": "#C2311A",
            "dark_color": "#FF5A3C",
@@ -2364,7 +2422,7 @@
            "max_lines": 1
           },
           {
-           "id": "mr-73",
+           "id": "mr-75",
            "type": "text",
            "color": "#6B6862",
            "dark_color": "#A3A19C",
@@ -2377,7 +2435,7 @@
            "max_lines": 1
           },
           {
-           "id": "mr-74",
+           "id": "mr-76",
            "type": "divider",
            "width": "fill",
            "color": "#E8E5DF",
@@ -2386,7 +2444,7 @@
          ]
         },
         {
-         "id": "mr-75",
+         "id": "mr-77",
          "type": "boutiques",
          "name": "More boutiques",
          "padding": {
@@ -2404,7 +2462,7 @@
        ]
       },
       {
-       "id": "mr-93",
+       "id": "mr-97",
        "type": "column",
        "name": "Best sellers",
        "padding": {
@@ -2426,7 +2484,7 @@
        },
        "children": [
         {
-         "id": "mr-77",
+         "id": "mr-79",
          "type": "row",
          "name": "This week",
          "padding": {
@@ -2437,7 +2495,7 @@
          "cross": "center",
          "children": [
           {
-           "id": "mr-78",
+           "id": "mr-80",
            "type": "text",
            "color": "#C2311A",
            "dark_color": "#FF5A3C",
@@ -2451,7 +2509,7 @@
            "max_lines": 1
           },
           {
-           "id": "mr-79",
+           "id": "mr-81",
            "type": "text",
            "color": "#6B6862",
            "dark_color": "#A3A19C",
@@ -2464,14 +2522,14 @@
            "max_lines": 1
           },
           {
-           "id": "mr-80",
+           "id": "mr-82",
            "type": "divider",
            "width": "fill",
            "color": "#E8E5DF",
            "dark_color": "#2A2A2E"
           },
           {
-           "id": "mr-81",
+           "id": "mr-83",
            "type": "row",
            "name": "See all",
            "height": 30,
@@ -2494,7 +2552,7 @@
            },
            "children": [
             {
-             "id": "mr-82",
+             "id": "mr-84",
              "type": "text",
              "color": "#111113",
              "dark_color": "#F2F0EC",
@@ -2510,7 +2568,7 @@
          ]
         },
         {
-         "id": "mr-83",
+         "id": "mr-85",
          "type": "text",
          "padding": {
           "end": 16,
@@ -2529,7 +2587,7 @@
          "max_lines": 2
         },
         {
-         "id": "mr-84",
+         "id": "mr-86",
          "type": "items",
          "name": "Best sellers",
          "padding": {
@@ -2541,19 +2599,19 @@
          "layout": "grid",
          "columns": 2,
          "card": {
-          "id": "mr-85",
+          "id": "mr-87",
           "type": "column",
           "width": "fill",
           "gap": 4,
           "children": [
            {
-            "id": "mr-86",
+            "id": "mr-88",
             "type": "stack",
             "width": "fill",
             "height": 212,
             "children": [
              {
-              "id": "mr-87",
+              "id": "mr-89",
               "type": "image",
               "width": "fill",
               "height": 212,
@@ -2563,7 +2621,7 @@
               "bind": "image"
              },
              {
-              "id": "mr-88",
+              "id": "mr-90",
               "type": "text",
               "padding": {
                "top": 3,
@@ -2585,11 +2643,69 @@
                "size": 11
               },
               "bind": "sale"
+             },
+             {
+              "id": "mr-91",
+              "type": "text",
+              "padding": {
+               "top": 4,
+               "end": 9,
+               "bottom": 4,
+               "start": 9
+              },
+              "place": {
+               "x": 6,
+               "y": 95
+              },
+              "background": "#111113",
+              "color": "#F7F6F3",
+              "dark_background": "#F2F0EC",
+              "dark_color": "#111113",
+              "radius": 99,
+              "font": {
+               "weight": 700,
+               "size": 10.5
+              },
+              "max_lines": 1,
+              "bind": "offer",
+              "motion": {
+               "enter": "fade",
+               "duration_ms": 360
+              }
+             },
+             {
+              "id": "mr-92",
+              "type": "text",
+              "padding": {
+               "top": 4,
+               "end": 9,
+               "bottom": 4,
+               "start": 9
+              },
+              "place": {
+               "x": 94,
+               "y": 5
+              },
+              "background": "#FFFFFF",
+              "color": "#111113",
+              "dark_background": "#18181B",
+              "dark_color": "#F2F0EC",
+              "radius": 99,
+              "font": {
+               "weight": 700,
+               "size": 10.5
+              },
+              "max_lines": 1,
+              "bind": "group_price",
+              "motion": {
+               "enter": "fade",
+               "duration_ms": 360
+              }
              }
             ]
            },
            {
-            "id": "mr-89",
+            "id": "mr-93",
             "type": "text",
             "margin": {
              "top": 6,
@@ -2606,7 +2722,7 @@
             "bind": "title"
            },
            {
-            "id": "mr-90",
+            "id": "mr-94",
             "type": "row",
             "margin": {
              "end": 2,
@@ -2616,7 +2732,7 @@
             "cross": "center",
             "children": [
              {
-              "id": "mr-91",
+              "id": "mr-95",
               "type": "text",
               "color": "#111113",
               "dark_color": "#F2F0EC",
@@ -2628,7 +2744,7 @@
               "bind": "price"
              },
              {
-              "id": "mr-92",
+              "id": "mr-96",
               "type": "text",
               "color": "#6B6862",
               "dark_color": "#A3A19C",
@@ -2760,7 +2876,7 @@
        ]
       },
       {
-       "id": "mr-102",
+       "id": "mr-106",
        "type": "column",
        "name": "Every category",
        "padding": {
@@ -2782,7 +2898,7 @@
        },
        "children": [
         {
-         "id": "mr-94",
+         "id": "mr-98",
          "type": "row",
          "name": "Browse",
          "padding": {
@@ -2793,7 +2909,7 @@
          "cross": "center",
          "children": [
           {
-           "id": "mr-95",
+           "id": "mr-99",
            "type": "text",
            "color": "#C2311A",
            "dark_color": "#FF5A3C",
@@ -2807,7 +2923,7 @@
            "max_lines": 1
           },
           {
-           "id": "mr-96",
+           "id": "mr-100",
            "type": "text",
            "color": "#6B6862",
            "dark_color": "#A3A19C",
@@ -2820,14 +2936,14 @@
            "max_lines": 1
           },
           {
-           "id": "mr-97",
+           "id": "mr-101",
            "type": "divider",
            "width": "fill",
            "color": "#E8E5DF",
            "dark_color": "#2A2A2E"
           },
           {
-           "id": "mr-98",
+           "id": "mr-102",
            "type": "row",
            "name": "See all",
            "height": 30,
@@ -2850,7 +2966,7 @@
            },
            "children": [
             {
-             "id": "mr-99",
+             "id": "mr-103",
              "type": "text",
              "color": "#111113",
              "dark_color": "#F2F0EC",
@@ -2866,7 +2982,7 @@
          ]
         },
         {
-         "id": "mr-100",
+         "id": "mr-104",
          "type": "text",
          "padding": {
           "end": 16,
@@ -2885,7 +3001,7 @@
          "max_lines": 2
         },
         {
-         "id": "mr-101",
+         "id": "mr-105",
          "type": "categories",
          "name": "Every category",
          "color": "#111113",
@@ -3069,7 +3185,7 @@
        ]
       },
       {
-       "id": "mr-119",
+       "id": "mr-125",
        "type": "column",
        "name": "Little luxuries",
        "padding": {
@@ -3091,7 +3207,7 @@
        },
        "children": [
         {
-         "id": "mr-103",
+         "id": "mr-107",
          "type": "row",
          "name": "Within your budget",
          "padding": {
@@ -3102,7 +3218,7 @@
          "cross": "center",
          "children": [
           {
-           "id": "mr-104",
+           "id": "mr-108",
            "type": "text",
            "color": "#C2311A",
            "dark_color": "#FF5A3C",
@@ -3116,7 +3232,7 @@
            "max_lines": 1
           },
           {
-           "id": "mr-105",
+           "id": "mr-109",
            "type": "text",
            "color": "#6B6862",
            "dark_color": "#A3A19C",
@@ -3129,14 +3245,14 @@
            "max_lines": 1
           },
           {
-           "id": "mr-106",
+           "id": "mr-110",
            "type": "divider",
            "width": "fill",
            "color": "#E8E5DF",
            "dark_color": "#2A2A2E"
           },
           {
-           "id": "mr-107",
+           "id": "mr-111",
            "type": "row",
            "name": "See all",
            "height": 30,
@@ -3159,7 +3275,7 @@
            },
            "children": [
             {
-             "id": "mr-108",
+             "id": "mr-112",
              "type": "text",
              "color": "#111113",
              "dark_color": "#F2F0EC",
@@ -3175,7 +3291,7 @@
          ]
         },
         {
-         "id": "mr-109",
+         "id": "mr-113",
          "type": "text",
          "padding": {
           "end": 16,
@@ -3194,7 +3310,7 @@
          "max_lines": 2
         },
         {
-         "id": "mr-110",
+         "id": "mr-114",
          "type": "items",
          "name": "Little luxuries",
          "padding": {
@@ -3205,19 +3321,19 @@
          "source": "products",
          "layout": "carousel",
          "card": {
-          "id": "mr-111",
+          "id": "mr-115",
           "type": "column",
           "width": 148,
           "gap": 4,
           "children": [
            {
-            "id": "mr-112",
+            "id": "mr-116",
             "type": "stack",
             "width": 148,
             "height": 192,
             "children": [
              {
-              "id": "mr-113",
+              "id": "mr-117",
               "type": "image",
               "width": 148,
               "height": 192,
@@ -3227,7 +3343,7 @@
               "bind": "image"
              },
              {
-              "id": "mr-114",
+              "id": "mr-118",
               "type": "text",
               "padding": {
                "top": 3,
@@ -3249,11 +3365,69 @@
                "size": 11
               },
               "bind": "sale"
+             },
+             {
+              "id": "mr-119",
+              "type": "text",
+              "padding": {
+               "top": 4,
+               "end": 9,
+               "bottom": 4,
+               "start": 9
+              },
+              "place": {
+               "x": 6,
+               "y": 95
+              },
+              "background": "#111113",
+              "color": "#F7F6F3",
+              "dark_background": "#F2F0EC",
+              "dark_color": "#111113",
+              "radius": 99,
+              "font": {
+               "weight": 700,
+               "size": 10.5
+              },
+              "max_lines": 1,
+              "bind": "offer",
+              "motion": {
+               "enter": "fade",
+               "duration_ms": 360
+              }
+             },
+             {
+              "id": "mr-120",
+              "type": "text",
+              "padding": {
+               "top": 4,
+               "end": 9,
+               "bottom": 4,
+               "start": 9
+              },
+              "place": {
+               "x": 94,
+               "y": 5
+              },
+              "background": "#FFFFFF",
+              "color": "#111113",
+              "dark_background": "#18181B",
+              "dark_color": "#F2F0EC",
+              "radius": 99,
+              "font": {
+               "weight": 700,
+               "size": 10.5
+              },
+              "max_lines": 1,
+              "bind": "group_price",
+              "motion": {
+               "enter": "fade",
+               "duration_ms": 360
+              }
              }
             ]
            },
            {
-            "id": "mr-115",
+            "id": "mr-121",
             "type": "text",
             "margin": {
              "top": 6,
@@ -3270,7 +3444,7 @@
             "bind": "title"
            },
            {
-            "id": "mr-116",
+            "id": "mr-122",
             "type": "row",
             "margin": {
              "end": 2,
@@ -3280,7 +3454,7 @@
             "cross": "center",
             "children": [
              {
-              "id": "mr-117",
+              "id": "mr-123",
               "type": "text",
               "color": "#111113",
               "dark_color": "#F2F0EC",
@@ -3292,7 +3466,7 @@
               "bind": "price"
              },
              {
-              "id": "mr-118",
+              "id": "mr-124",
               "type": "text",
               "color": "#6B6862",
               "dark_color": "#A3A19C",
@@ -3511,7 +3685,7 @@
        ]
       },
       {
-       "id": "mr-134",
+       "id": "mr-142",
        "type": "column",
        "name": "Seen lately",
        "padding": {
@@ -3533,7 +3707,7 @@
        },
        "children": [
         {
-         "id": "mr-120",
+         "id": "mr-126",
          "type": "row",
          "name": "Pick up where you left",
          "padding": {
@@ -3544,7 +3718,7 @@
          "cross": "center",
          "children": [
           {
-           "id": "mr-121",
+           "id": "mr-127",
            "type": "text",
            "color": "#C2311A",
            "dark_color": "#FF5A3C",
@@ -3558,7 +3732,7 @@
            "max_lines": 1
           },
           {
-           "id": "mr-122",
+           "id": "mr-128",
            "type": "text",
            "color": "#6B6862",
            "dark_color": "#A3A19C",
@@ -3571,7 +3745,7 @@
            "max_lines": 1
           },
           {
-           "id": "mr-123",
+           "id": "mr-129",
            "type": "divider",
            "width": "fill",
            "color": "#E8E5DF",
@@ -3580,7 +3754,7 @@
          ]
         },
         {
-         "id": "mr-124",
+         "id": "mr-130",
          "type": "text",
          "padding": {
           "end": 16,
@@ -3599,7 +3773,7 @@
          "max_lines": 2
         },
         {
-         "id": "mr-125",
+         "id": "mr-131",
          "type": "items",
          "name": "Seen lately",
          "padding": {
@@ -3611,19 +3785,19 @@
          "layout": "carousel",
          "recent": true,
          "card": {
-          "id": "mr-126",
+          "id": "mr-132",
           "type": "column",
           "width": 112,
           "gap": 4,
           "children": [
            {
-            "id": "mr-127",
+            "id": "mr-133",
             "type": "stack",
             "width": 112,
             "height": 140,
             "children": [
              {
-              "id": "mr-128",
+              "id": "mr-134",
               "type": "image",
               "width": 112,
               "height": 140,
@@ -3633,7 +3807,7 @@
               "bind": "image"
              },
              {
-              "id": "mr-129",
+              "id": "mr-135",
               "type": "text",
               "padding": {
                "top": 3,
@@ -3655,11 +3829,69 @@
                "size": 11
               },
               "bind": "sale"
+             },
+             {
+              "id": "mr-136",
+              "type": "text",
+              "padding": {
+               "top": 4,
+               "end": 9,
+               "bottom": 4,
+               "start": 9
+              },
+              "place": {
+               "x": 6,
+               "y": 95
+              },
+              "background": "#111113",
+              "color": "#F7F6F3",
+              "dark_background": "#F2F0EC",
+              "dark_color": "#111113",
+              "radius": 99,
+              "font": {
+               "weight": 700,
+               "size": 10.5
+              },
+              "max_lines": 1,
+              "bind": "offer",
+              "motion": {
+               "enter": "fade",
+               "duration_ms": 360
+              }
+             },
+             {
+              "id": "mr-137",
+              "type": "text",
+              "padding": {
+               "top": 4,
+               "end": 9,
+               "bottom": 4,
+               "start": 9
+              },
+              "place": {
+               "x": 94,
+               "y": 5
+              },
+              "background": "#FFFFFF",
+              "color": "#111113",
+              "dark_background": "#18181B",
+              "dark_color": "#F2F0EC",
+              "radius": 99,
+              "font": {
+               "weight": 700,
+               "size": 10.5
+              },
+              "max_lines": 1,
+              "bind": "group_price",
+              "motion": {
+               "enter": "fade",
+               "duration_ms": 360
+              }
              }
             ]
            },
            {
-            "id": "mr-130",
+            "id": "mr-138",
             "type": "text",
             "margin": {
              "top": 6,
@@ -3676,7 +3908,7 @@
             "bind": "title"
            },
            {
-            "id": "mr-131",
+            "id": "mr-139",
             "type": "row",
             "margin": {
              "end": 2,
@@ -3686,7 +3918,7 @@
             "cross": "center",
             "children": [
              {
-              "id": "mr-132",
+              "id": "mr-140",
               "type": "text",
               "color": "#111113",
               "dark_color": "#F2F0EC",
@@ -3698,7 +3930,7 @@
               "bind": "price"
              },
              {
-              "id": "mr-133",
+              "id": "mr-141",
               "type": "text",
               "color": "#6B6862",
               "dark_color": "#A3A19C",
@@ -3717,7 +3949,7 @@
        ]
       },
       {
-       "id": "mr-135",
+       "id": "mr-143",
        "type": "grid",
        "name": "Returns in 14 days",
        "margin": {
@@ -3735,7 +3967,7 @@
        "columns": 2,
        "children": [
         {
-         "id": "mr-136",
+         "id": "mr-144",
          "type": "row",
          "name": "Returns in 14 days",
          "padding": {
@@ -3750,7 +3982,7 @@
          "dark_background": "#0E0E10",
          "children": [
           {
-           "id": "mr-137",
+           "id": "mr-145",
            "type": "icon",
            "color": "#C2311A",
            "dark_color": "#FF5A3C",
@@ -3758,7 +3990,7 @@
            "icon_size": 20
           },
           {
-           "id": "mr-138",
+           "id": "mr-146",
            "type": "text",
            "width": "fill",
            "color": "#111113",
@@ -3774,7 +4006,7 @@
          ]
         },
         {
-         "id": "mr-139",
+         "id": "mr-147",
          "type": "row",
          "name": "Secure payment",
          "padding": {
@@ -3789,7 +4021,7 @@
          "dark_background": "#0E0E10",
          "children": [
           {
-           "id": "mr-140",
+           "id": "mr-148",
            "type": "icon",
            "color": "#C2311A",
            "dark_color": "#FF5A3C",
@@ -3797,7 +4029,7 @@
            "icon_size": 20
           },
           {
-           "id": "mr-141",
+           "id": "mr-149",
            "type": "text",
            "width": "fill",
            "color": "#111113",
@@ -3813,7 +4045,7 @@
          ]
         },
         {
-         "id": "mr-142",
+         "id": "mr-150",
          "type": "row",
          "name": "Cash on delivery",
          "padding": {
@@ -3828,7 +4060,7 @@
          "dark_background": "#0E0E10",
          "children": [
           {
-           "id": "mr-143",
+           "id": "mr-151",
            "type": "icon",
            "color": "#C2311A",
            "dark_color": "#FF5A3C",
@@ -3836,7 +4068,7 @@
            "icon_size": 20
           },
           {
-           "id": "mr-144",
+           "id": "mr-152",
            "type": "text",
            "width": "fill",
            "color": "#111113",
@@ -3852,7 +4084,7 @@
          ]
         },
         {
-         "id": "mr-145",
+         "id": "mr-153",
          "type": "row",
          "name": "Verified boutiques",
          "padding": {
@@ -3867,7 +4099,7 @@
          "dark_background": "#0E0E10",
          "children": [
           {
-           "id": "mr-146",
+           "id": "mr-154",
            "type": "icon",
            "color": "#C2311A",
            "dark_color": "#FF5A3C",
@@ -3875,7 +4107,7 @@
            "icon_size": 20
           },
           {
-           "id": "mr-147",
+           "id": "mr-155",
            "type": "text",
            "width": "fill",
            "color": "#111113",
@@ -3917,16 +4149,16 @@
    "blocks": [],
    "studio": {
     "body": {
-     "id": "mr-160",
+     "id": "mr-168",
      "type": "column",
      "children": [
       {
-       "id": "mr-161",
+       "id": "mr-169",
        "type": "product_gallery",
        "aspect_ratio": 0.8
       },
       {
-       "id": "mr-162",
+       "id": "mr-170",
        "type": "product_title",
        "margin": {
         "top": 20,
@@ -3949,7 +4181,7 @@
        }
       },
       {
-       "id": "mr-163",
+       "id": "mr-171",
        "type": "product_price",
        "margin": {
         "top": 6,
@@ -3970,7 +4202,7 @@
        }
       },
       {
-       "id": "mr-164",
+       "id": "mr-172",
        "type": "product_variants",
        "margin": {
         "top": 20,
@@ -3987,7 +4219,7 @@
        }
       },
       {
-       "id": "mr-165",
+       "id": "mr-173",
        "type": "product_quantity",
        "margin": {
         "top": 14,
@@ -4002,7 +4234,7 @@
        }
       },
       {
-       "id": "mr-166",
+       "id": "mr-174",
        "type": "product_delivery",
        "padding": {
         "top": 16,
@@ -4028,7 +4260,7 @@
        }
       },
       {
-       "id": "mr-167",
+       "id": "mr-175",
        "type": "product_description",
        "margin": {
         "top": 18,
@@ -4043,7 +4275,7 @@
        }
       },
       {
-       "id": "mr-168",
+       "id": "mr-176",
        "type": "product_specs",
        "margin": {
         "top": 18,
@@ -4055,7 +4287,7 @@
        "dark_color": "#F2F0EC"
       },
       {
-       "id": "mr-169",
+       "id": "mr-177",
        "type": "product_reviews",
        "margin": {
         "top": 24,
@@ -4072,7 +4304,7 @@
        }
       },
       {
-       "id": "mr-170",
+       "id": "mr-178",
        "type": "product_related",
        "margin": {
         "top": 28,
@@ -4086,7 +4318,7 @@
        }
       },
       {
-       "id": "mr-171",
+       "id": "mr-179",
        "type": "product_related",
        "margin": {
         "top": 24,
@@ -4099,7 +4331,7 @@
        }
       },
       {
-       "id": "mr-172",
+       "id": "mr-180",
        "type": "product_buy",
        "padding": {
         "top": 10,

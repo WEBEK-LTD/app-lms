@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { clientSeesPayment } from "@/lib/agencies/seen";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/icon";
 import { PageHeader, Section, btn, formatDate } from "@/components/ui";
@@ -26,7 +27,7 @@ export default async function PlanReceiptPage({ params }: PageProps<"/dashboard/
   const { client, user, app: open } = await requireClient("billing");
   const { t, k, lang } = await dashboardText();
   const store = await getStore();
-  const payment = (await store.listPlanPayments({ clientId: client.id, limit: 200 })).find((p) => p.id === id && p.status === "paid");
+  const payment = (await store.listPlanPayments({ clientId: client.id, limit: 200 })).find((p) => p.id === id && p.status === "paid" && clientSeesPayment(p));
   if (!payment) notFound();
   // 238 An account without a plan opens its Yalla LMS & theme receipts only.
   if (client.status !== "active" && payment.purpose !== "yalla") notFound();

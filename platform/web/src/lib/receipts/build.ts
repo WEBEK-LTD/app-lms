@@ -1,6 +1,7 @@
 import { ltrSpan } from "../arabic-shape";
 import { yallaItemName } from "../yalla/types";
 import { taxLabel } from "../catalog/tax";
+import { offerLabel } from "../catalog/offers";
 import { formatAmount } from "../billing/prices";
 import { receiptNumber } from "../billing/receipt";
 import { formatCents } from "../catalog/money";
@@ -207,8 +208,11 @@ export function orderReceipt(input: OrderReceiptInput): ReceiptDocument {
   // 91.1 The coupon and 91.4 the loyalty points, so the lines add up to the total.
   const coupon = order.discountCents ?? 0;
   const points = order.points?.discountCents ?? 0;
-  if (order.shippingCents > 0 || coupon > 0 || points > 0 || (order.tax && !order.tax.included)) {
+  // 289.14 Each "Buy X, get Y" offer, before the coupon.
+  const offers = (order.offers ?? []).filter((o) => o.cents > 0);
+  if (order.shippingCents > 0 || coupon > 0 || points > 0 || offers.length > 0 || (order.tax && !order.tax.included)) {
     totals.push({ label: w("subtotal"), value: fmt(order.subtotalCents) });
+    for (const o of offers) totals.push({ label: offerLabel(o, lang), value: minus(formatCents(o.cents, order.currency, null, EXACT)) });
     if (coupon > 0) totals.push({ label: w("coupon", { code: ltrSpan(order.couponCode ?? "") }), value: minus(formatCents(coupon, order.currency, null, EXACT)) });
     if (points > 0) totals.push({ label: w("points", { points: String(order.points!.used) }), value: minus(formatCents(points, order.currency, null, EXACT)) });
     if (order.shippingCents > 0) totals.push({ label: w(order.fulfilment ? "deliveryFee" : "shipping"), value: fmt(order.shippingCents) });

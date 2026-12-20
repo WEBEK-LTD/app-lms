@@ -141,6 +141,14 @@ class ProfileScreen extends ConsumerWidget {
           () => context.push(Paths.points),
           tileKey: 'account-points',
         ),
+      // 289.16 The groups the customer joined (group buying).
+      if (store && config.store?.groupDeals == true && user != null)
+        'groups': _MenuEntry(
+          AppIcons.group,
+          context.l10n.myGroups,
+          () => context.push(Paths.myGroups),
+          tileKey: 'account-groups',
+        ),
       if (lms && config.features.certificates)
         'certificates': _MenuEntry(
           AppIcons.certificate,
@@ -563,6 +571,14 @@ class ProfileScreen extends ConsumerWidget {
                       icon: AppIcons.loyalty,
                       title: context.l10n.myPoints,
                       onTap: () => context.push(Paths.points),
+                    ),
+                  // 289.16 The groups the customer joined.
+                  if (config.store?.groupDeals == true && user != null)
+                    SettingsTile(
+                      key: const ValueKey('account-groups'),
+                      icon: AppIcons.group,
+                      title: context.l10n.myGroups,
+                      onTap: () => context.push(Paths.myGroups),
                     ),
                 ],
               ),
