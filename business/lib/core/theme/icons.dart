@@ -187,6 +187,8 @@ abstract final class AppIcons {
   static const pauseShop = Symbols.pause_circle_rounded;
   static const summary = Symbols.insights_rounded;
   static const trendFlat = Symbols.trending_flat_rounded;
+  // 289 A statement's month before (turns round in Arabic).
+  static const previous = Symbols.chevron_left_rounded;
 }
 
 /// Icons that point a way (back, forward, send) turn round in Arabic.

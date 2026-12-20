@@ -8,6 +8,9 @@ import '../../features/appointments/appointments_screen.dart';
 import '../../features/appointments/reschedule_screen.dart';
 import '../../features/auth/lock_screen.dart';
 import '../../features/auth/sign_in_screen.dart';
+import '../../features/boutiques/boutique_form_screen.dart';
+import '../../features/boutiques/boutique_screen.dart';
+import '../../features/boutiques/boutiques_screen.dart';
 import '../../features/builds/builds_screen.dart';
 import '../../features/catalog/add_lesson_screen.dart';
 import '../../features/catalog/catalog_screen.dart';
@@ -330,6 +333,21 @@ final routerProvider = Provider<GoRouter>((ref) {
       full(
         '${Paths.requests}/:id',
         (s) => RequestScreen(requestId: s.pathParameters['id']!),
+      ),
+      // 289 A store's boutiques ("new" before a boutique's ID).
+      full(Paths.boutiques, (_) => const BoutiquesScreen()),
+      full(Paths.newBoutique, (_) => const BoutiqueFormScreen()),
+      full(
+        '${Paths.boutiques}/:id',
+        (s) => BoutiqueScreen(
+          boutiqueId: int.tryParse(s.pathParameters['id']!) ?? 0,
+        ),
+      ),
+      full(
+        '${Paths.boutiques}/:id/edit',
+        (s) => BoutiqueFormScreen(
+          boutiqueId: int.tryParse(s.pathParameters['id']!) ?? 0,
+        ),
       ),
       full(
         '/scan',

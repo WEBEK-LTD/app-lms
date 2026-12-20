@@ -112,6 +112,9 @@ class ApiException implements Exception {
   /// 60 The person's role on the team doesn't allow it ("Ask the owner").
   static const notAllowed = 'not_allowed';
 
+  /// 289 The app's plan doesn't have it (a boutique needs marketplaces).
+  static const featureDisabled = 'feature_disabled';
+
   // The app's own codes.
   static const network = 'network_error';
 

@@ -48,7 +48,8 @@ export async function BoutiquePanelPage({ ctx, appId, lang, w, search }: { ctx: 
   } else if (tab === "statement") {
     const now = new Date();
     const { from, to, month } = monthBounds(text(search.month) || null, now);
-    body = <BoutiqueStatementSection w={w} lang={lang} base={base} month={month} months={statementMonths(now)} statement={await boutiquePanelStatement(ctx, from, to)} currency={ctx.currency} />;
+    const csvHref = `/api/partner/${encodeURIComponent(appId)}/boutique-statement?month=${month}&lang=${lang}`;
+    body = <BoutiqueStatementSection w={w} lang={lang} base={base} month={month} months={statementMonths(now)} statement={await boutiquePanelStatement(ctx, from, to)} currency={ctx.currency} csvHref={csvHref} />;
   } else if (tab === "staff") {
     const staff = (await ctx.store.listRestaurantStaff(ctx.app.id, ctx.vendor.id)).sort((a, b) => Number(b.active) - Number(a.active) || a.name.localeCompare(b.name));
     body = <StaffSection w={w} staff={staff} me={ctx.staff.id} error={text(search.error) || null} add={addBoutiqueStaffAction.bind(null, appId, lang)} toggle={toggleBoutiqueStaffAction.bind(null, appId, lang)} />;

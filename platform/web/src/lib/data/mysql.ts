@@ -29,6 +29,8 @@ import type {
 // 106.12 Studio Market discounts
 import type { MarketDiscount, MarketDiscountKind } from "./types";
 import type { Agency, AgencyAddressPatch, AgencyApplication, AgencyApplicationStatus, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencySale } from "./types";
+import type { CatalogOrderLine } from "./types";
+import { cancelledVendors } from "./vendor-parts";
 import { createHash } from "node:crypto";
 import { and, asc, count, desc, eq, getTableColumns, getTableName, gt, gte, inArray, is, isNotNull, isNull, like, lt, lte, ne, not, or, sql, type SQL } from "drizzle-orm";
 import { drizzle, type MySql2Database } from "drizzle-orm/mysql2";
@@ -346,6 +348,28 @@ import type { TradeInRequest, TradeInStatus } from "./types";
 type Db = MySql2Database<typeof schema>;
 /** 126 A transaction, for the helpers that run inside one. */
 type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
+
+/** Cancelled order lines' quantities back in stock (the product's and its variation's), and off their sales. */
+async function restockLines(tx: Tx, appId: string, lines: CatalogOrderLine[]): Promise<void> {
+  const p = schema.catalogProducts;
+  for (const line of lines) {
+    await tx
+      .update(p)
+      .set({
+        salesCount: sql`greatest(${p.salesCount} - ${line.quantity}, 0)`,
+        stock: sql`case when ${p.stock} is null then null else ${p.stock} + ${line.quantity} end`,
+      })
+      .where(and(eq(p.appId, appId), eq(p.id, line.productId)));
+    // The variation's own stock, in the product's row (locked while it changes).
+    if (line.variantId === undefined) continue;
+    const [row] = await tx.select({ variants: p.variants }).from(p).where(and(eq(p.appId, appId), eq(p.id, line.productId))).for("update");
+    const variant = row?.variants?.items.find((v) => v.id === line.variantId);
+    if (row?.variants && variant && variant.stock !== null) {
+      variant.stock += line.quantity;
+      await tx.update(p).set({ variants: row.variants }).where(and(eq(p.appId, appId), eq(p.id, line.productId)));
+    }
+  }
+}
 
 /** 27 Rolls a class booking back when the class has no spot left. */
 class ClassFullError extends Error {}
@@ -2192,34 +2216,29 @@ export class MysqlStore implements DataStore {
           .where(and(eq(schema.catalogOrders.appId, appId), eq(schema.catalogOrders.id, id), eq(schema.catalogOrders.status, "processing")));
         if (result.affectedRows !== 1) return false;
         const [order] = await tx.select().from(schema.catalogOrders).where(eq(schema.catalogOrders.id, id)).limit(1);
-        for (const line of order?.lines ?? []) {
-          await tx
-            .update(schema.catalogProducts)
-            .set({
-              salesCount: sql`greatest(${schema.catalogProducts.salesCount} - ${line.quantity}, 0)`,
-              stock: sql`case when ${schema.catalogProducts.stock} is null then null else ${schema.catalogProducts.stock} + ${line.quantity} end`,
-            })
-            .where(and(eq(schema.catalogProducts.appId, appId), eq(schema.catalogProducts.id, line.productId)));
-          // The variation's own stock, in the product's row (locked while it changes).
-          if (line.variantId !== undefined) {
-            const [row] = await tx
-              .select({ variants: schema.catalogProducts.variants })
-              .from(schema.catalogProducts)
-              .where(and(eq(schema.catalogProducts.appId, appId), eq(schema.catalogProducts.id, line.productId)))
-              .for("update");
-            const variant = row?.variants?.items.find((v) => v.id === line.variantId);
-            if (row?.variants && variant && variant.stock !== null) {
-              variant.stock += line.quantity;
-              await tx
-                .update(schema.catalogProducts)
-                .set({ variants: row.variants })
-                .where(and(eq(schema.catalogProducts.appId, appId), eq(schema.catalogProducts.id, line.productId)));
-            }
-          }
-        }
+        // 289.6 A boutique's part it cancelled already put its stock back then.
+        const gone = cancelledVendors({ vendorParts: order?.vendorParts ?? null });
+        await restockLines(tx, appId, (order?.lines ?? []).filter((l) => l.vendorId == null || !gone.has(l.vendorId)));
         return true;
       }),
     );
+  }
+
+  async cancelCatalogVendorPart(appId: string, orderId: number, vendorId: number, now: Date): Promise<CatalogOrder | null> {
+    const t = schema.catalogOrders;
+    const done = await this.run((db) =>
+      db.transaction(async (tx) => {
+        const [order] = await tx.select().from(t).where(and(eq(t.appId, appId), eq(t.id, orderId))).limit(1).for("update");
+        if (!order || !order.paidAt || (order.status !== "processing" && order.status !== "completed")) return false;
+        const part = order.vendorParts?.find((p) => p.vendorId === vendorId);
+        if (!part || (part.status !== "new" && part.status !== "preparing")) return false;
+        const vendorParts = order.vendorParts!.map((p) => (p.vendorId === vendorId ? { ...p, status: "cancelled" as const, updatedAt: now } : p));
+        await tx.update(t).set({ vendorParts, updatedAt: now }).where(and(eq(t.appId, appId), eq(t.id, orderId)));
+        await restockLines(tx, appId, order.lines.filter((l) => l.vendorId === vendorId));
+        return true;
+      }),
+    );
+    return done ? this.getCatalogOrder(appId, orderId) : null;
   }
 
   async listCatalogOrders(input: {

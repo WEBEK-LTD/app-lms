@@ -241,6 +241,12 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
                                 <span className="text-sm text-(--sp-muted)">
                                   {t("boutiques.partLine", { subtotal: formatCents(part.subtotalCents, order.currency, lang), commission: formatCents(part.commissionCents, order.currency, lang) })}
                                 </span>
+                                {/* 289.6 The boutique cancelled its part: the money stays with the owner to refund by hand. */}
+                                {part.status === "cancelled" && order.status !== "cancelled" && order.status !== "refunded" ? (
+                                  <span className="basis-full text-sm text-(--sp-muted)" data-order-part-cancelled={part.vendorId}>
+                                    {t("boutiques.partCancelled", { subtotal: formatCents(part.subtotalCents, order.currency, lang) })}
+                                  </span>
+                                ) : null}
                               </li>
                             ))}
                           </ul>
