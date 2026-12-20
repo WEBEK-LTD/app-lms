@@ -2,6 +2,8 @@ import 'json.dart';
 import 'studio_models.dart';
 
 export 'json.dart' show Json;
+// 289 A store's boutiques and their statements.
+export 'boutique_models.dart';
 export 'chat_models.dart';
 export 'studio_models.dart';
 
