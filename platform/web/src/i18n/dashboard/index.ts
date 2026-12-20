@@ -21,7 +21,7 @@ import type * as Catalogs from "./catalogs";
  *   text, with `{name}` parts filled from it.
  *
  * Keys are `area.key`, e.g. `t("nav.overview")`. The admin stays in English
- * and doesn't use these.
+ * and doesn't use these, except 290 its Business cards page (`cards`).
  */
 
 // Loaded with import() so the server function keeps one copy of the words (./catalogs.ts).

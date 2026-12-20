@@ -75,7 +75,7 @@ export function parseAdPixels(input: AdPixelsInput): { ok: true; value: AdPixels
  * Where the pixels and the banner may run: Yallapp's public pages, the sign-in and sign-up pages
  * and /start after a sign-up. Never the admin, a client's dashboard, the designer's area, the
  * payment page, a page of a client's (their shop, donations, app download, community, invites),
- * the editor's canvas or a link sent by email.
+ * the editor's canvas, a link sent by email or 290 the business cards (/card).
  */
 const PRIVATE = [
   "/admin",
@@ -106,6 +106,10 @@ const PRIVATE = [
   "/contracts",
   "/media",
   "/api",
+  // 290 The business cards an NFC card opens: a calm page for the person who tapped, no banner.
+  "/card",
+  "/ar/card",
+  "/tr/card",
 ];
 
 export function pixelsOnPath(pathname: string): boolean {

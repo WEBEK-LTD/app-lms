@@ -28,6 +28,8 @@ export const RESERVED_SLUGS: ReadonlySet<string> = new Set([
   "api",
   "app-builder",
   "black-friday",
+  // 290 The business cards an NFC card opens.
+  "card",
   "community",
   "compare",
   "confirm-email",

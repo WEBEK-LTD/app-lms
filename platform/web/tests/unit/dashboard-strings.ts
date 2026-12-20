@@ -143,6 +143,8 @@ export function dashboardFiles(root: string): string[] {
     // 106 Studio Market: the designer area and becoming a designer, and the market's own parts.
     ...filesUnder(join(root, "src/app/designer")),
     ...filesUnder(join(root, "src/components/studio-market")),
+    // 290 Admin › Settings › Business cards, in the team member's language.
+    ...filesUnder(join(root, "src/app/admin/settings/cards")),
     join(root, "src/components/section-switch.tsx"),
     ...components.map((name) => join(root, `src/components/${name}.tsx`)),
   ];
