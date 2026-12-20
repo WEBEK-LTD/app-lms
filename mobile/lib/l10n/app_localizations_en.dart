@@ -14319,7 +14319,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shopLiveCancelledMessage =>
-      'The shop cancelled it. You can still shop its products.';
+      'It won\'t take place. You can still shop its products.';
 
   @override
   String shopLiveOpenOn(String platform) {

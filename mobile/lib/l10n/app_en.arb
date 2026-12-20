@@ -16189,7 +16189,7 @@
   "@shopLiveCancelledTitle": {
     "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
   },
-  "shopLiveCancelledMessage": "The shop cancelled it. You can still shop its products.",
+  "shopLiveCancelledMessage": "It won't take place. You can still shop its products.",
   "@shopLiveCancelledMessage": {
     "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
   },

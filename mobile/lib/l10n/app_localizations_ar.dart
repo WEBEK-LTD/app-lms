@@ -14727,7 +14727,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shopLiveCancelledMessage =>
-      'ألغاه المتجر. ما زال بإمكانك تسوّق منتجاته.';
+      'لن يُقام هذا البث. ما زال بإمكانك تسوّق منتجاته.';
 
   @override
   String shopLiveOpenOn(String platform) {

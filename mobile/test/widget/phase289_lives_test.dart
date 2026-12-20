@@ -471,7 +471,7 @@ void main() {
     expect(key('live-cancelled'), findsOneWidget);
     expect(find.text('This live was cancelled'), findsOneWidget);
     expect(
-      find.text('The shop cancelled it. You can still shop its products.'),
+      find.text("It won't take place. You can still shop its products."),
       findsOneWidget,
     );
     expect(key('live-product-21'), findsOneWidget);

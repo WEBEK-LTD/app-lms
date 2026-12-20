@@ -23033,7 +23033,7 @@ abstract class AppLocalizations {
   /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
   ///
   /// In en, this message translates to:
-  /// **'The shop cancelled it. You can still shop its products.'**
+  /// **'It won\'t take place. You can still shop its products.'**
   String get shopLiveCancelledMessage;
 
   /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.

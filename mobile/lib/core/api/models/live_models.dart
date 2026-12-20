@@ -9,8 +9,8 @@ import 'store_models.dart';
 
 /// Scheduled until the owner goes live (its planned start may have passed:
 /// then it starts soon), live from then, ended once the owner ended it or 12
-/// hours after it went live (one never put live, 12 hours after its planned
-/// start), cancelled when the owner cancelled it before it went live.
+/// hours after it went live, cancelled when the owner cancelled it before it
+/// went live or it wasn't put live within 12 hours of its planned start.
 enum ShopLiveStatus { scheduled, live, ended, cancelled }
 
 /// Where the video is.

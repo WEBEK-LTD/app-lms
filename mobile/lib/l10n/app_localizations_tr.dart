@@ -14203,7 +14203,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get shopLiveCancelledMessage =>
-      'Mağaza bu yayını iptal etti. Ürünlerini yine de alabilirsiniz.';
+      'Bu yayın yapılmayacak. Ürünlerini yine de alabilirsiniz.';
 
   @override
   String shopLiveOpenOn(String platform) {
