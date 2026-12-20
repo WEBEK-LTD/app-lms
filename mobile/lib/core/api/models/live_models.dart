@@ -7,9 +7,11 @@ import 'store_models.dart';
 /// and the shop's products under it. A shop without lives, and an older
 /// server, answer not found or none: nothing shows.
 
-/// Scheduled before its start, live from then, ended once the owner ended
-/// it or 12 hours after its start.
-enum ShopLiveStatus { scheduled, live, ended }
+/// Scheduled until the owner goes live (its planned start may have passed:
+/// then it starts soon), live from then, ended once the owner ended it or 12
+/// hours after it went live (one never put live, 12 hours after its planned
+/// start), cancelled when the owner cancelled it before it went live.
+enum ShopLiveStatus { scheduled, live, ended, cancelled }
 
 /// Where the video is.
 enum ShopLivePlatform { youtube, facebook }
@@ -49,6 +51,7 @@ class ShopLiveSummary {
     required this.startsAt,
     required this.endsAt,
     required this.platform,
+    this.startedAt,
     this.coverUrl,
     this.productCount = 0,
     this.reminded = false,
@@ -63,6 +66,7 @@ class ShopLiveSummary {
       ShopLiveStatus.ended,
     ),
     startsAt: reqDate(json, 'starts_at'),
+    startedAt: optDate(json, 'started_at'),
     endsAt: optDate(json, 'ends_at') ?? reqDate(json, 'starts_at'),
     platform: enumFrom(
       ShopLivePlatform.values,
@@ -86,9 +90,14 @@ class ShopLiveSummary {
   final int id;
   final String title;
   final ShopLiveStatus status;
+
+  /// When it is planned to start.
   final DateTime startsAt;
 
-  /// When it ended, else when it will at the latest.
+  /// When the owner went live; null before (and for a live never put live).
+  final DateTime? startedAt;
+
+  /// When it ended or was cancelled, else when it will end at the latest.
   final DateTime endsAt;
   final ShopLivePlatform platform;
   final String? coverUrl;
@@ -97,12 +106,17 @@ class ShopLiveSummary {
   /// The signed-in customer asked to be reminded when it starts.
   final bool reminded;
 
+  /// Planned and its start passed: the owner goes live soon.
+  bool startsSoon(DateTime now) =>
+      status == ShopLiveStatus.scheduled && !startsAt.isAfter(now);
+
   /// "YouTube" or "Facebook": brand names, the same in every language.
   String get platformName =>
       platform == ShopLivePlatform.youtube ? 'YouTube' : 'Facebook';
 }
 
-/// `LiveList`: live now first, then the upcoming, then the last few ended.
+/// `LiveList`: live now first, then the upcoming, then the last few ended or
+/// cancelled.
 class StoreLives {
   const StoreLives({this.lives = const []});
 
@@ -125,7 +139,7 @@ class StoreLives {
     return null;
   }
 
-  /// The next live to start, if any.
+  /// The next live to start, if any (never a cancelled one).
   ShopLiveSummary? get next {
     ShopLiveSummary? soonest;
     for (final l in lives) {

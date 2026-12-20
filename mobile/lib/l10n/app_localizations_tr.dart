@@ -14155,7 +14155,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get shopLiveStartingNow => 'Birazdan başlıyor';
+  String get shopLiveStartingSoon => 'Yakında başlıyor';
 
   @override
   String get shopLiveUnitDays => 'gün';
@@ -14197,6 +14197,13 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get shopLiveEndedMessage =>
       'Yayındaki ürünleri yine de alabilirsiniz.';
+
+  @override
+  String get shopLiveCancelledTitle => 'Bu canlı yayın iptal edildi';
+
+  @override
+  String get shopLiveCancelledMessage =>
+      'Mağaza bu yayını iptal etti. Ürünlerini yine de alabilirsiniz.';
 
   @override
   String shopLiveOpenOn(String platform) {

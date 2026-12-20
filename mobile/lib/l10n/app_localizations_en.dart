@@ -14272,7 +14272,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get shopLiveStartingNow => 'Starting any moment now';
+  String get shopLiveStartingSoon => 'Starting soon';
 
   @override
   String get shopLiveUnitDays => 'days';
@@ -14313,6 +14313,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shopLiveEndedMessage => 'You can still shop the products from it.';
+
+  @override
+  String get shopLiveCancelledTitle => 'This live was cancelled';
+
+  @override
+  String get shopLiveCancelledMessage =>
+      'The shop cancelled it. You can still shop its products.';
 
   @override
   String shopLiveOpenOn(String platform) {

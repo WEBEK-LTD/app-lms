@@ -22943,8 +22943,8 @@ abstract class AppLocalizations {
   /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
   ///
   /// In en, this message translates to:
-  /// **'Starting any moment now'**
-  String get shopLiveStartingNow;
+  /// **'Starting soon'**
+  String get shopLiveStartingSoon;
 
   /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
   ///
@@ -23023,6 +23023,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can still shop the products from it.'**
   String get shopLiveEndedMessage;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'This live was cancelled'**
+  String get shopLiveCancelledTitle;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'The shop cancelled it. You can still shop its products.'**
+  String get shopLiveCancelledMessage;
 
   /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
   ///

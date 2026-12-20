@@ -16129,8 +16129,8 @@
       }
     }
   },
-  "shopLiveStartingNow": "Starting any moment now",
-  "@shopLiveStartingNow": {
+  "shopLiveStartingSoon": "Starting soon",
+  "@shopLiveStartingSoon": {
     "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
   },
   "shopLiveUnitDays": "days",
@@ -16183,6 +16183,14 @@
   },
   "shopLiveEndedMessage": "You can still shop the products from it.",
   "@shopLiveEndedMessage": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveCancelledTitle": "This live was cancelled",
+  "@shopLiveCancelledTitle": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveCancelledMessage": "The shop cancelled it. You can still shop its products.",
+  "@shopLiveCancelledMessage": {
     "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
   },
   "shopLiveOpenOn": "Open on {platform}",

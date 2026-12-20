@@ -18,10 +18,12 @@ import '../support/test_app.dart';
 /// 289.17 A shop's live shopping: reading the lives and one live (only
 /// YouTube's and Facebook's own players), the live's screen (the video in a
 /// web view, "Now showing" with Add to cart, the products' strip, read again
-/// every 10 seconds; before it starts the time left and "Remind me"; after
-/// it ended its products still there; right to left) and the
-/// `live_shopping` Studio element (live now, else the next one, else
-/// nothing). A shop without lives, and an older server, show nothing.
+/// every 10 seconds; before it starts the time left and "Remind me", then
+/// "Starting soon" until the owner goes live; after it ended its products
+/// still there; cancelled, that it was and its products only; right to
+/// left) and the `live_shopping` Studio element (live now, else the next
+/// one, else nothing). A shop without lives, and an older server, show
+/// nothing.
 void main() {
   const video = 'abc123XYZ_-';
   const player = 'https://www.youtube.com/embed/$video?playsinline=1';
@@ -41,6 +43,8 @@ void main() {
     'title': title,
     'status': status,
     'starts_at': at(start),
+    // The owner went live at its planned start.
+    'started_at': status == 'live' || status == 'ended' ? at(start) : null,
     'ends_at': at(start + const Duration(hours: 12)),
     'platform': platform,
     'platform_name': platform == 'youtube' ? 'YouTube' : 'Facebook',
@@ -179,15 +183,31 @@ void main() {
             start: const Duration(days: 1),
           ),
           summaryJson(id: 1, status: 'ended', start: const Duration(days: -2)),
+          summaryJson(
+            id: 3,
+            status: 'cancelled',
+            start: const Duration(hours: 2),
+          ),
           'not a live',
         ],
       });
-      expect(lives.lives.map((l) => l.id), [7, 9, 8, 1]);
+      expect(lives.lives.map((l) => l.id), [7, 9, 8, 1, 3]);
       expect(lives.current?.id, 7);
       expect(lives.next?.id, 8);
       expect(lives.featured?.id, 7);
+      expect(lives.lives.first.startedAt, isNotNull);
+      expect(lives.lives[1].startedAt, isNull);
+      expect(lives.lives.last.status, ShopLiveStatus.cancelled);
       expect(StoreLives(lives: lives.lives.skip(1).toList()).featured?.id, 8);
-      expect(StoreLives(lives: [lives.lives.last]).featured, isNull);
+      // A cancelled live is never the next one, nor an ended one.
+      expect(StoreLives(lives: lives.lives.skip(3).toList()).featured, isNull);
+      // Its planned start passed, the owner hasn't gone live: soon.
+      final waiting = ShopLiveSummary.fromJson(
+        summaryJson(status: 'scheduled', start: const Duration(minutes: -3)),
+      );
+      expect(waiting.startsSoon(DateTime.now()), isTrue);
+      expect(lives.lives[1].startsSoon(DateTime.now()), isFalse);
+      expect(lives.lives.first.startsSoon(DateTime.now()), isFalse);
       expect(StoreLives.none.featured, isNull);
       expect(lives.lives.first.platformName, 'YouTube');
       expect(
@@ -262,6 +282,10 @@ void main() {
       expect(node.text, 'Watch us live');
       expect(
         pushTargetLocation({'type': 'live_started', 'live_id': '7'}),
+        '/shop-live/7',
+      );
+      expect(
+        pushTargetLocation({'type': 'live_cancelled', 'live_id': '7'}),
         '/shop-live/7',
       );
       expect(Paths.shopLive(7), '/shop-live/7');
@@ -399,8 +423,8 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a customer already reminded sees it; the time passed says '
-      'any moment now', (tester) async {
+  testWidgets('a customer already reminded sees it; once the time passed it '
+      'starts soon, until the owner goes live', (tester) async {
     final app = await open(
       tester,
       live: {
@@ -413,13 +437,61 @@ void main() {
     );
     await go(tester, app, Paths.shopLive(7));
     expect(key('live-reminded'), findsOneWidget);
-    expect(key('live-starting-now'), findsOneWidget);
-    expect(find.text('Starting any moment now'), findsOneWidget);
-    // It started: the next read shows the video.
+    expect(key('live-starting-soon'), findsOneWidget);
+    expect(key('live-countdown'), findsNothing);
+    expect(find.text('Starts in'), findsNothing);
+    // On the cover and in place of the time left.
+    expect(find.text('Starting soon'), findsNWidgets(2));
+    // Still soon at the next read, the owner not live yet.
+    await poll(tester);
+    expect(key('live-starting-soon'), findsOneWidget);
+    expect(players(app), isEmpty);
+    // The owner went live: the next read shows the video.
     app.api.storeLive[7] = liveJson();
     await poll(tester);
     expect(players(app), hasLength(1));
     expect(key('live-pinned'), findsOneWidget);
+  });
+
+  testWidgets('cancelled: that it was, and its products only; the reads '
+      'stop', (tester) async {
+    final app = await open(
+      tester,
+      live: {7: liveJson(status: 'scheduled', start: const Duration(hours: 2))},
+    );
+    await go(tester, app, Paths.shopLive(7));
+    expect(key('live-remind'), findsOneWidget);
+    // The owner cancels it: the next read says so.
+    app.api.storeLive[7] = liveJson(
+      status: 'cancelled',
+      start: const Duration(hours: 2),
+    );
+    await poll(tester);
+    expect(tester.takeException(), isNull);
+    expect(key('live-cancelled'), findsOneWidget);
+    expect(find.text('This live was cancelled'), findsOneWidget);
+    expect(
+      find.text('The shop cancelled it. You can still shop its products.'),
+      findsOneWidget,
+    );
+    expect(key('live-product-21'), findsOneWidget);
+    expect(key('live-product-22'), findsOneWidget);
+    for (final gone in [
+      'live-cover',
+      'live-countdown',
+      'live-remind',
+      'live-reminded',
+      'live-open-outside',
+      'live-pinned',
+      'live-now-badge',
+      'live-ended',
+    ]) {
+      expect(key(gone), findsNothing, reason: gone);
+    }
+    expect(players(app), isEmpty);
+    final asked = app.api.count('getStoreLive');
+    await poll(tester);
+    expect(app.api.count('getStoreLive'), asked);
   });
 
   testWidgets('a refused reminder says why', (tester) async {
@@ -502,6 +574,13 @@ void main() {
         find.text(ar ? 'فتح في YouTube' : 'YouTube üzerinde aç'),
         findsOneWidget,
       );
+      // Cancelled, in its language.
+      app.api.storeLive[7] = liveJson(status: 'cancelled');
+      await poll(tester);
+      expect(
+        find.text(ar ? 'أُلغي هذا البث' : 'Bu canlı yayın iptal edildi'),
+        findsOneWidget,
+      );
       expect(tester.takeException(), isNull);
     });
   }
@@ -574,19 +653,51 @@ void main() {
     expect(find.text('Live now'), findsNothing);
   });
 
-  testWidgets('the Studio element is hidden with only ended lives, and '
-      'without lives (an older server)', (tester) async {
+  testWidgets('the Studio element: a live whose time passed starts soon', (
+    tester,
+  ) async {
+    await open(
+      tester,
+      lives: {
+        'lives': [
+          summaryJson(
+            id: 8,
+            status: 'scheduled',
+            start: const Duration(minutes: -4),
+          ),
+        ],
+      },
+      element: {'id': 'l', 'type': 'live_shopping'},
+    );
+    final banner = key('studio-live-8');
+    expect(banner, findsOneWidget);
+    expect(
+      find.descendant(of: banner, matching: find.text('Starting soon')),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Next live:'), findsNothing);
+    expect(find.text('Live now'), findsNothing);
+  });
+
+  testWidgets('the Studio element is hidden with only ended or cancelled '
+      'lives, and without lives (an older server)', (tester) async {
     await open(
       tester,
       lives: {
         'lives': [
           summaryJson(id: 1, status: 'ended', start: const Duration(days: -3)),
+          summaryJson(
+            id: 2,
+            status: 'cancelled',
+            start: const Duration(days: 1),
+          ),
         ],
       },
       element: {'id': 'l', 'type': 'live_shopping'},
     );
     expect(find.text('Welcome'), findsOneWidget);
     expect(key('studio-live-1'), findsNothing);
+    expect(key('studio-live-2'), findsNothing);
     expect(find.text('Live now'), findsNothing);
   });
 

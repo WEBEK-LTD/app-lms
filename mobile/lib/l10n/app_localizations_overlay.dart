@@ -15250,8 +15250,8 @@ class OverlayLocalizations extends AppLocalizations {
       base.shopLiveStartsAt(when);
 
   @override
-  String get shopLiveStartingNow =>
-      overlay.text('shopLiveStartingNow') ?? base.shopLiveStartingNow;
+  String get shopLiveStartingSoon =>
+      overlay.text('shopLiveStartingSoon') ?? base.shopLiveStartingSoon;
 
   @override
   String get shopLiveUnitDays =>
@@ -15304,6 +15304,14 @@ class OverlayLocalizations extends AppLocalizations {
   @override
   String get shopLiveEndedMessage =>
       overlay.text('shopLiveEndedMessage') ?? base.shopLiveEndedMessage;
+
+  @override
+  String get shopLiveCancelledTitle =>
+      overlay.text('shopLiveCancelledTitle') ?? base.shopLiveCancelledTitle;
+
+  @override
+  String get shopLiveCancelledMessage =>
+      overlay.text('shopLiveCancelledMessage') ?? base.shopLiveCancelledMessage;
 
   @override
   String shopLiveOpenOn(String platform) =>

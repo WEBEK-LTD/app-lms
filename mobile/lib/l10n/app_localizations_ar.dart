@@ -14681,7 +14681,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get shopLiveStartingNow => 'سيبدأ بعد لحظات';
+  String get shopLiveStartingSoon => 'سيبدأ قريبًا';
 
   @override
   String get shopLiveUnitDays => 'يوم';
@@ -14721,6 +14721,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shopLiveEndedMessage => 'ما زال بإمكانك تسوّق منتجاته.';
+
+  @override
+  String get shopLiveCancelledTitle => 'أُلغي هذا البث';
+
+  @override
+  String get shopLiveCancelledMessage =>
+      'ألغاه المتجر. ما زال بإمكانك تسوّق منتجاته.';
 
   @override
   String shopLiveOpenOn(String platform) {

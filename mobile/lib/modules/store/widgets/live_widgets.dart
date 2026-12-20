@@ -113,8 +113,9 @@ class LiveNowBadge extends StatelessWidget {
 }
 
 /// 289.17 The time left before a live: days, hours, minutes and seconds in
-/// boxes, each number sliding in as it changes. At zero it says the live
-/// starts any moment (its screen reads it again shortly).
+/// boxes, each number sliding in as it changes. Once its planned start
+/// passed it says the live starts soon: it starts when the owner goes live
+/// (its screen reads it again shortly).
 class LiveCountdown extends StatefulWidget {
   const LiveCountdown({super.key, required this.startsAt, this.now});
 
@@ -153,8 +154,8 @@ class _LiveCountdownState extends State<LiveCountdown> {
     final left = widget.startsAt.difference(_now());
     if (left <= Duration.zero) {
       return Text(
-        l10n.shopLiveStartingNow,
-        key: const ValueKey('live-starting-now'),
+        l10n.shopLiveStartingSoon,
+        key: const ValueKey('live-starting-soon'),
         textAlign: TextAlign.center,
         style: TextStyle(
           fontSize: 15,
@@ -249,9 +250,11 @@ class _Unit extends StatelessWidget {
 }
 
 /// 289.17 The `live_shopping` element: the live on now ("Live now", its
-/// title, Watch), else the next one (when it starts), opening the live's
-/// screen; nothing while the shop has none on or planned. Read again every
-/// minute while it shows, so a live that starts or ends shows as it does.
+/// title, Watch), else the next one (when it starts, or that it starts soon
+/// once its planned start passed), opening the live's screen; nothing while
+/// the shop has none on or planned (a cancelled live isn't shown). Read
+/// again every minute while it shows, so a live that starts or ends shows
+/// as it does.
 class StudioLiveBanner extends ConsumerStatefulWidget {
   const StudioLiveBanner({super.key, this.title, this.color});
 
@@ -361,7 +364,11 @@ class _StudioLiveBannerState extends ConsumerState<StudioLiveBanner> {
                               ],
                             )
                           : Text(
-                              l10n.shopLiveBannerNext(whenLabel(live.startsAt)),
+                              live.startsSoon(DateTime.now())
+                                  ? l10n.shopLiveStartingSoon
+                                  : l10n.shopLiveBannerNext(
+                                      whenLabel(live.startsAt),
+                                    ),
                               key: const ValueKey('banner-next'),
                               style: TextStyle(
                                 fontSize: 12,

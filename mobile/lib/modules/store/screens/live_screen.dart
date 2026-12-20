@@ -26,9 +26,11 @@ import '../widgets/quick_add.dart';
 /// 289.17 A shop's live: the video from YouTube or Facebook in a web view,
 /// the product the owner shows now large under it with Add to cart, and the
 /// live's products in a strip, each opening its page or going in the cart.
-/// Before it starts: its cover, the time left and "Remind me". After it
-/// ended: that it ended, its products still there. The screen reads the live
-/// again about every 10 seconds while it's open (no sockets).
+/// Before it starts: its cover, the time left and "Remind me" (once its
+/// planned start passed, that it starts soon: it starts when the owner goes
+/// live). After it ended: that it ended, its products still there. Cancelled:
+/// that it was, and its products only. The screen reads the live again about
+/// every 10 seconds while it's open (no sockets).
 class LiveScreen extends ConsumerStatefulWidget {
   const LiveScreen({super.key, required this.id});
 
@@ -55,8 +57,11 @@ class _LiveScreenState extends ConsumerState<LiveScreen> {
     _poll = Timer.periodic(LiveScreen.refreshEvery, (_) {
       if (!mounted) return;
       final live = ref.read(storeLiveProvider(widget.id)).value;
-      // An ended live stays ended.
-      if (live?.status == ShopLiveStatus.ended) return;
+      // An ended or cancelled live stays so.
+      if (live?.status == ShopLiveStatus.ended ||
+          live?.status == ShopLiveStatus.cancelled) {
+        return;
+      }
       ref.invalidate(storeLiveProvider(widget.id));
     });
   }
@@ -164,7 +169,10 @@ class _LiveScreenState extends ConsumerState<LiveScreen> {
   Widget _body(BuildContext context, StoreLive live) {
     final l10n = context.l10n;
     final p = context.palette;
-    final watch = live.watchUrl;
+    // A cancelled live has no video to open.
+    final watch = live.status == ShopLiveStatus.cancelled
+        ? null
+        : live.watchUrl;
     final openOn = watch == null
         ? null
         : Align(
@@ -184,7 +192,18 @@ class _LiveScreenState extends ConsumerState<LiveScreen> {
       switch (live.status) {
         ShopLiveStatus.live => _video(context, live),
         ShopLiveStatus.scheduled => _cover(context, live),
-        ShopLiveStatus.ended => _ended(context),
+        ShopLiveStatus.ended => _closed(
+          context,
+          key: 'live-ended',
+          title: l10n.shopLiveEndedTitle,
+          message: l10n.shopLiveEndedMessage,
+        ),
+        ShopLiveStatus.cancelled => _closed(
+          context,
+          key: 'live-cancelled',
+          title: l10n.shopLiveCancelledTitle,
+          message: l10n.shopLiveCancelledMessage,
+        ),
       },
       if (openOn != null)
         Padding(
@@ -325,9 +344,11 @@ class _LiveScreenState extends ConsumerState<LiveScreen> {
                   ),
                   const SizedBox(width: 6),
                   Text(
-                    context.l10n.shopLiveStartsAt(
-                      whenLabel(live.summary.startsAt),
-                    ),
+                    live.summary.startsSoon(DateTime.now())
+                        ? context.l10n.shopLiveStartingSoon
+                        : context.l10n.shopLiveStartsAt(
+                            whenLabel(live.summary.startsAt),
+                          ),
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
@@ -405,16 +426,19 @@ class _LiveScreenState extends ConsumerState<LiveScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          l10n.shopLiveStartsIn,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 13.5,
-            fontWeight: FontWeight.w700,
-            color: p.textSecondary,
+        // Once its planned start passed, the countdown says it starts soon.
+        if (!live.summary.startsSoon(DateTime.now())) ...[
+          Text(
+            l10n.shopLiveStartsIn,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 13.5,
+              fontWeight: FontWeight.w700,
+              color: p.textSecondary,
+            ),
           ),
-        ),
-        const SizedBox(height: 10),
+          const SizedBox(height: 10),
+        ],
         LiveCountdown(startsAt: live.summary.startsAt),
         const SizedBox(height: 18),
         AnimatedSwitcher(
@@ -427,11 +451,16 @@ class _LiveScreenState extends ConsumerState<LiveScreen> {
     );
   }
 
-  Widget _ended(BuildContext context) {
-    final l10n = context.l10n;
+  /// An ended or cancelled live: what happened, over its products.
+  Widget _closed(
+    BuildContext context, {
+    required String key,
+    required String title,
+    required String message,
+  }) {
     final p = context.palette;
     return Padding(
-      key: const ValueKey('live-ended'),
+      key: ValueKey(key),
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
       child: DecoratedBox(
         decoration: BoxDecoration(
@@ -448,7 +477,7 @@ class _LiveScreenState extends ConsumerState<LiveScreen> {
               Semantics(
                 header: true,
                 child: Text(
-                  l10n.shopLiveEndedTitle,
+                  title,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 18,
@@ -459,7 +488,7 @@ class _LiveScreenState extends ConsumerState<LiveScreen> {
               ),
               const SizedBox(height: 4),
               Text(
-                l10n.shopLiveEndedMessage,
+                message,
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 14, color: p.textSecondary),
               ),
