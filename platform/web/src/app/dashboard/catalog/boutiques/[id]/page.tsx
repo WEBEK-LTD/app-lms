@@ -128,6 +128,11 @@ export default async function BoutiquePage({ params, searchParams }: { params: P
           <button type="submit" className={`${btn.secondary} h-11`}>
             {t("boutiques.show")}
           </button>
+          {/* 289.12 The month shown, as a CSV file (the same statement as below). */}
+          <a href={`/api/dashboard/boutiques/${boutique.id}/statement?month=${month}`} className={`${btn.secondary} ms-auto h-11`} data-boutique-csv={month}>
+            <Icon name="download" size={20} />
+            {t("boutiques.downloadCsv")}
+          </a>
         </form>
         <StatRow label={t("boutiques.statementTitle")}>
           <Stat icon="receipt_long" label={t("boutiques.orders")} value={num(statement.orders)} />
