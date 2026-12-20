@@ -180,6 +180,8 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   store_gift_occasions: "content",
   // 289.15 The shop's spin wheel: its setup is copied with the app (its spins are the customers').
   store_wheels: "content",
+  // 289.17 The shop's lives (on YouTube or Facebook), copied with the app (the customers' reminders are theirs).
+  store_lives: "content",
   // 165 Dashboard › Stories
   app_stories: "content",
   listings: "content",
@@ -257,6 +259,8 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   stock_alerts: "customers",
   // 289.15 Each customer's spins of the shop's wheel (the codes they won stay the shop's coupons, never copied).
   store_wheel_spins: "customers",
+  // 289.17 Each customer's "Remind me" of the shop's lives.
+  store_live_reminders: "customers",
   course_questions: "customers",
   course_answers: "customers",
   teacher_follows: "customers",

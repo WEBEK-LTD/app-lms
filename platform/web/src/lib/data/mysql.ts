@@ -30,6 +30,7 @@ import type {
 import type { MarketDiscount, MarketDiscountKind } from "./types";
 import type { CatalogOrderLine } from "./types";
 import type { StoreWheel, StoreWheelSpin } from "./types";
+import type { StoreLive, StoreLiveReminder } from "./types";
 import { cancelledVendors } from "./vendor-parts";
 import { createHash } from "node:crypto";
 import { and, asc, count, desc, eq, getTableColumns, getTableName, gt, gte, inArray, is, isNotNull, isNull, like, lt, lte, ne, not, or, sql, type SQL } from "drizzle-orm";
@@ -1921,6 +1922,90 @@ export class MysqlStore implements DataStore {
     const t = schema.storeWheelSpins;
     const rows = await this.run((db) => db.select({ couponId: t.couponId }).from(t).where(and(eq(t.appId, appId), isNotNull(t.couponId))));
     return rows.map((r) => r.couponId!);
+  }
+
+  // 289.17 The shop's lives and the customers' reminders.
+
+  async listStoreLives(appId: string): Promise<StoreLive[]> {
+    const t = schema.storeLives;
+    return this.run((db) => db.select().from(t).where(eq(t.appId, appId)).orderBy(desc(t.startsAt), desc(t.id)));
+  }
+
+  async getStoreLive(appId: string, id: number): Promise<StoreLive | null> {
+    const t = schema.storeLives;
+    const [row] = await this.run((db) => db.select().from(t).where(and(eq(t.appId, appId), eq(t.id, id))).limit(1));
+    return row ?? null;
+  }
+
+  async createStoreLive(input: Omit<StoreLive, "id">): Promise<StoreLive> {
+    const [result] = await this.run((db) => db.insert(schema.storeLives).values(input));
+    return { ...input, id: Number(result.insertId) };
+  }
+
+  async updateStoreLive(appId: string, id: number, patch: Partial<Omit<StoreLive, "id" | "appId" | "createdAt">>): Promise<boolean> {
+    const t = schema.storeLives;
+    if (!(await this.getStoreLive(appId, id))) return false;
+    if (Object.keys(patch).length > 0) await this.run((db) => db.update(t).set(patch).where(and(eq(t.appId, appId), eq(t.id, id))));
+    return true;
+  }
+
+  async deleteStoreLive(appId: string, id: number): Promise<boolean> {
+    const t = schema.storeLives;
+    const [result] = await this.run((db) => db.delete(t).where(and(eq(t.appId, appId), eq(t.id, id))));
+    return result.affectedRows > 0;
+  }
+
+  async listStoreLivesStarted(from: Date, to: Date, limit: number): Promise<StoreLive[]> {
+    const t = schema.storeLives;
+    return this.run((db) =>
+      db
+        .select()
+        .from(t)
+        .where(and(isNull(t.endedAt), gt(t.startsAt, from), lte(t.startsAt, to)))
+        .orderBy(asc(t.startsAt), asc(t.id))
+        .limit(limit),
+    );
+  }
+
+  async addStoreLiveReminder(input: Omit<StoreLiveReminder, "id" | "notifiedAt">): Promise<void> {
+    try {
+      await this.run((db) => db.insert(schema.storeLiveReminders).values({ ...input, notifiedAt: null }));
+    } catch (error) {
+      // Asked already: the first stays.
+      if (errorCode(error) === "ER_DUP_ENTRY") return;
+      throw error;
+    }
+  }
+
+  async removeStoreLiveReminder(appId: string, liveId: number, userId: number): Promise<void> {
+    const t = schema.storeLiveReminders;
+    await this.run((db) => db.delete(t).where(and(eq(t.appId, appId), eq(t.liveId, liveId), eq(t.userId, userId))));
+  }
+
+  async listStoreLiveReminders(appId: string, liveId: number, options: { waiting?: boolean; limit: number }): Promise<StoreLiveReminder[]> {
+    const t = schema.storeLiveReminders;
+    const where = options.waiting ? and(eq(t.appId, appId), eq(t.liveId, liveId), isNull(t.notifiedAt)) : and(eq(t.appId, appId), eq(t.liveId, liveId));
+    return this.run((db) => db.select().from(t).where(where).orderBy(asc(t.id)).limit(options.limit));
+  }
+
+  async listStoreLiveRemindedIds(appId: string, userId: number, liveIds: number[]): Promise<number[]> {
+    if (liveIds.length === 0) return [];
+    const t = schema.storeLiveReminders;
+    const rows = await this.run((db) => db.select({ liveId: t.liveId }).from(t).where(and(eq(t.appId, appId), eq(t.userId, userId), inArray(t.liveId, liveIds))).orderBy(asc(t.liveId)));
+    return [...new Set(rows.map((r) => r.liveId))];
+  }
+
+  async countStoreLiveReminders(appId: string, liveIds: number[]): Promise<Record<number, number>> {
+    if (liveIds.length === 0) return {};
+    const t = schema.storeLiveReminders;
+    const rows = await this.run((db) => db.select({ liveId: t.liveId, n: count() }).from(t).where(and(eq(t.appId, appId), inArray(t.liveId, liveIds))).groupBy(t.liveId));
+    return Object.fromEntries(rows.map((r) => [r.liveId, Number(r.n)]));
+  }
+
+  async claimStoreLiveReminder(appId: string, id: number, now: Date): Promise<boolean> {
+    const t = schema.storeLiveReminders;
+    const [result] = await this.run((db) => db.update(t).set({ notifiedAt: now }).where(and(eq(t.appId, appId), eq(t.id, id), isNull(t.notifiedAt))));
+    return result.affectedRows === 1;
   }
 
   private appStoryOf(row: typeof schema.appStories.$inferSelect): AppStory {

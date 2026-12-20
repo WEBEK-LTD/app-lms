@@ -1282,6 +1282,13 @@
       "when": 1797728760215,
       "tag": "0206_store_wheel",
       "breakpoints": true
+    },
+    {
+      "idx": 184,
+      "version": "5",
+      "when": 1797744573669,
+      "tag": "0208_store_lives",
+      "breakpoints": true
     }
   ]
 }
