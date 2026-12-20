@@ -22,6 +22,7 @@ import type { Connector } from "./types";
 import { withStoreExtras } from "../../selling/store";
 import { shopFeaturesOn, withShopFeatures, type ShopFeaturesDeps } from "../../selling/shop-features";
 import { withStoreWheel } from "../../catalog/wheel";
+import { withStoreGroups } from "../../catalog/groups";
 
 export const context = (appId: string) => `app:connector:${appId}`;
 
@@ -119,7 +120,19 @@ export function connectorFor(
   // 212 Every store, wherever its products are: the wishlist, reviews with photos and back in stock.
   const featured = connector && shopFeaturesOn(app) ? withShopFeatures(connector, { store: deps.store, app, platformUrl: deps.platformUrl, uploads: deps.uploads, onReview: deps.onProductReview }) : connector;
   // 289.15 A shop selling Yallapp's own products: the spin wheel, its prizes the shop's coupons.
-  return featured && app.connector?.kind === "catalog" ? withStoreWheel(featured, { store: deps.store, app }) : featured;
+  const wheel = featured && app.connector?.kind === "catalog" ? withStoreWheel(featured, { store: deps.store, app }) : featured;
+  // 289.16 And group buying (never a restaurant's menu): joining a deal's group, its orders once it completes.
+  return wheel && app.connector?.kind === "catalog" && app.vertical !== "restaurant"
+    ? withStoreGroups(wheel, {
+        store: deps.store,
+        app,
+        platformUrl: deps.platformUrl,
+        boutiques: deps.boutiques !== false,
+        cardPayments: deps.cardPayments,
+        preview: deps.preview,
+        signingSecret: deps.signingSecret,
+      })
+    : wheel;
 }
 
 function sourceConnector(app: App, key: Buffer, deps: Parameters<typeof connectorFor>[2], fetcher: typeof fetch): Connector | null {

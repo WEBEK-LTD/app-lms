@@ -2500,6 +2500,111 @@ paths:
         '429': { $ref: '#/components/responses/TooManyRequests' }
         '503': { $ref: '#/components/responses/Unavailable' }
 
+  /me/groups:
+    get:
+      tags: [Store]
+      operationId: listMyGroups
+      summary: The customer's groups
+      description: |
+        Roadmap 289.16. The groups the signed-in customer joined (group
+        buying), newest first, up to 50: open ones with their members and time
+        left, complete ones with the customer's order and its payment link
+        while it waits (`me.order.pay_url`, for 24 hours), failed ones. The
+        app's "My groups" in the account (shown while `StoreConfig.group_deals`).
+      parameters:
+        - $ref: '#/components/parameters/DisplayCurrency'
+        - $ref: '#/components/parameters/DisplayCurrencyHeader'
+      responses:
+        '200':
+          description: The customer's groups
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    maxItems: 50
+                    items: { $ref: '#/components/schemas/StoreGroup' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      tags: [Store]
+      operationId: joinGroup
+      summary: Join a group deal's group
+      description: |
+        Roadmap 289.16. The customer joins the deal's open group, or starts
+        one (`ProductGroupDeal.id`), with 1 to 5 of it. Joining is free:
+        nothing is charged or held. When the last place is taken the group is
+        complete and each member gets an order at the group price, waiting for
+        its payment for 24 hours on the shop's payment page (`me.order.pay_url`;
+        a `group_update` push and the inbox say so). A member whose quantity
+        isn't in stock any more gets no order and is told. When the group's
+        time ends without enough people it fails, its members are told and
+        nothing is charged. Once per group; `already_joined` (409) for a
+        second time. `deal_closed` (409): the deal is off or outside its
+        days; `not_available` (409): its product isn't sold now;
+        `out_of_stock` (409): not that many left; `shop_paused` (409),
+        `preview_checkout` (409), `shop_unavailable` (503) and
+        `feature_disabled` (403) as at checkout. 20 joins and leaves an hour
+        per customer (429).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [deal_id]
+              properties:
+                deal_id: { type: integer, description: "`ProductGroupDeal.id`." }
+                quantity: { type: integer, minimum: 1, maximum: 5, default: 1 }
+      responses:
+        '200':
+          description: The group, with the customer in it (`me`); `status` complete when they took its last place
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StoreGroup' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
+  /me/groups/{group_id}:
+    delete:
+      tags: [Store]
+      operationId: leaveGroup
+      summary: Leave a group
+      description: |
+        Roadmap 289.16. The customer leaves a group while it is open and its
+        time hasn't ended (`me.can_leave`). A group left empty is gone
+        (`group` null); the next customer starts a new one. `group_closed`
+        (409) once it completed or its time ended; `not_found` when they
+        aren't in it.
+      parameters:
+        - $ref: '#/components/parameters/GroupId'
+      responses:
+        '200':
+          description: Left
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [left, group]
+                properties:
+                  left: { type: boolean, const: true }
+                  group:
+                    description: The group as it is now; null when nobody is left in it.
+                    oneOf:
+                      - { type: 'null' }
+                      - { $ref: '#/components/schemas/StoreGroup' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
   /me/orders:
     get:
       tags: [Commerce]
@@ -4819,6 +4924,30 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Wheel' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
+  /store/groups/{group_id}:
+    get:
+      tags: [Store]
+      operationId: getStoreGroup
+      summary: A group of a group deal
+      description: |
+        Roadmap 289.16. One group of a shop's group deal (Store › Group
+        deals): its product, price, size, how many joined and the time left;
+        for a signed-in member, their part (`me`) with their order once it
+        completed. Members are counted, never named.
+      security: [{}, { bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/GroupId'
+        - $ref: '#/components/parameters/DisplayCurrency'
+        - $ref: '#/components/parameters/DisplayCurrencyHeader'
+      responses:
+        '200':
+          description: The group
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StoreGroup' }
         '404': { $ref: '#/components/responses/NotFound' }
         '503': { $ref: '#/components/responses/Unavailable' }
 
@@ -13911,6 +14040,12 @@ components:
       in: path
       required: true
       schema: { type: integer }
+    GroupId:
+      name: group_id
+      in: path
+      required: true
+      description: "289.16 A group of a group deal (`StoreGroup.id`)."
+      schema: { type: integer }
     PageSlug:
       name: slug
       in: path
@@ -14033,6 +14168,9 @@ components:
             - store_unavailable
             - wheel_closed
             - already_spun
+            - deal_closed
+            - already_joined
+            - group_closed
         message: { type: string, description: "A message safe to show to the student, in the language the app asked for with `Accept-Language` when the server has it (the hosted API: English, Arabic and Turkish), else in English." }
         retry_after_seconds: { type: integer }
         details: { type: object, additionalProperties: true }
@@ -16161,7 +16299,7 @@ components:
         body: { type: string }
         type:
           type: string
-          enum: [new_lesson, announcement, enrolled, qna_answer, article, event, campaign_update, appointment_confirmed, appointment_reminder, class_soon, event_soon, membership_ending, cart_left, study_reminder, order_update, shipment_update, courier_job, food_order_update, restaurant_order, market_order_update, vendor_order, complaint_update, club_renewal, ride_update, ride_offer, new_course, teacher_course, teacher_question, school_absence, school_homework, school_grade, school_announcement, school_fee, live_class_soon, assignment_graded, school_exam, school_behaviour, school_bus, school_library, school_checkin, school_staff, school_leave, school_report, school_report_shared, school_slip, school_excuse, uni_registration, uni_seat, uni_results, uni_advisee, travel_update, travel_alert, showroom_update]
+          enum: [new_lesson, announcement, enrolled, qna_answer, article, event, campaign_update, appointment_confirmed, appointment_reminder, class_soon, event_soon, membership_ending, cart_left, study_reminder, order_update, shipment_update, courier_job, food_order_update, restaurant_order, market_order_update, vendor_order, complaint_update, club_renewal, ride_update, ride_offer, new_course, teacher_course, teacher_question, school_absence, school_homework, school_grade, school_announcement, school_fee, live_class_soon, assignment_graded, school_exam, school_behaviour, school_bus, school_library, school_checkin, school_staff, school_leave, school_report, school_report_shared, school_slip, school_excuse, uni_registration, uni_seat, uni_results, uni_advisee, travel_update, travel_alert, showroom_update, group_update]
           description: >-
             85.3 Automatic notifications on Yallapp's hosted API have their own types:
             `appointment_confirmed` and `appointment_reminder` (with `appointment_id`), `class_soon`,
@@ -16238,6 +16376,12 @@ components:
             `sell_request_id` or `inquiry_id`), a rental confirmed or cancelled, a test drive
             confirmed or cancelled, an offer or a reply for a car offered, an answer to an
             inquiry, and opens it.
+            289.16 Group buying: `group_update` (with `group_id` and `group_event`: `ordered`,
+            the group completed and the customer's order waits for its payment for 24
+            hours; `out_of_stock` or `unavailable`, it completed without an order for
+            them; `failed` or `ended`, it didn't complete; `cancelled`, the order wasn't
+            paid in time), opening the customer's groups (`GET /me/groups`), and the
+            order's payment for `ordered`.
             An app that doesn't know a type opens Home.
         course_id: { type: [integer, 'null'] }
         lesson_id: { type: [integer, 'null'] }
@@ -16266,6 +16410,8 @@ components:
         test_drive_id: { type: [integer, 'null'], description: "260 For showroom_update about a test drive. Missing otherwise." }
         sell_request_id: { type: [integer, 'null'], description: "260 For showroom_update about a car offered. Missing otherwise." }
         inquiry_id: { type: [integer, 'null'], description: "260 For showroom_update about an inquiry. Missing otherwise." }
+        group_id: { type: [integer, 'null'], description: "289.16 For group_update, the group (`GET /store/groups/{group_id}`). Missing otherwise." }
+        group_event: { type: [string, 'null'], enum: [ordered, out_of_stock, unavailable, failed, ended, cancelled, null], description: "289.16 For group_update, what happened. Missing otherwise." }
         link: { type: [string, 'null'], format: uri, description: "46 A link in the format of the Links tag (`<base>/<kind>/<id>`): what the notification opens when no other field here says. 85.2 Or another `https` address (a campaign's web page), which the app opens in the browser. Push notifications carry it in their data too. Missing on older servers." }
         image_url:
           type: [string, 'null']
@@ -16830,6 +16976,7 @@ components:
         reviews: { type: boolean, description: Whether product reviews are on. }
         wishlist: { type: boolean, description: "212 The wishlist (`/store/wishlist`) is synced for signed-in customers. Missing or false: the app keeps hearts on the phone only, or none." }
         back_in_stock: { type: boolean, description: "212 \"Notify me when it's back\" (`/store/products/{product_id}/back-in-stock`)." }
+        group_deals: { type: boolean, description: "289.16 The shop has group deals (`ProductGroupDeal`): the app shows the customer's groups (`GET /me/groups`) in the account. Missing: none." }
         review_photos:
           description: "212 Photos with reviews (`POST /store/review-uploads`): how many and how big. Null or missing: reviews without photos."
           oneOf:
@@ -17465,6 +17612,119 @@ components:
           properties:
             next_spin_at: { type: [string, 'null'], format: date-time, description: "When the customer can spin again; null for never (once)." }
 
+    ProductGroupDeal:
+      type: object
+      description: |
+        Roadmap 289.16. The product's group deal (group buying), while the
+        shop sells it: the group price once `size` customers join the same
+        group within its time, and the group open now (`group_id`, `members`,
+        `seconds_left`), or the terms of the one the next customer starts
+        (`group_id` null, `hours` to fill it). On one variant of a product
+        with variants (`variation_id`). Joining is free (`POST /me/groups`);
+        each member pays only once the group is complete. The group price is
+        final: no "Buy X, get Y" offer or coupon applies on top; shipping as
+        usual. Missing: none. On `GET /store/products/{product_id}`, `me` is
+        the signed-in customer's place in the open group.
+      required: [id, product_id, variation_id, variation_name, price, price_amount, regular_price, regular_price_amount, currency, percent_off, label, size, members, places_left, group_id, ends_at, seconds_left, hours, deal_ends_at, max_quantity]
+      properties:
+        id: { type: integer, description: "The deal, for `POST /me/groups`." }
+        product_id: { type: integer }
+        variation_id: { type: [integer, 'null'], description: "The variant the deal is on; null for a product without variants." }
+        variation_name: { type: [string, 'null'], description: "Its values in the language asked for.", example: "Red, L" }
+        price: { type: string, description: "Formatted: what one costs in a complete group.", example: ₺350 }
+        price_amount: { type: string, example: '350.00' }
+        regular_price: { type: string, description: "Formatted: what one costs now without the group.", example: ₺500 }
+        regular_price_amount: { type: string, example: '500.00' }
+        currency: { type: string, pattern: '^[A-Z]{3}$', example: TRY }
+        display: { $ref: '#/components/schemas/DisplayMoney' }
+        percent_off: { type: integer, minimum: 0, maximum: 100, example: 30 }
+        label: { type: string, maxLength: 60, description: "\"Group price ₺350\" in the language asked for: a card's `group` bind.", example: Group price ₺350 }
+        size: { type: integer, minimum: 2, maximum: 50, description: "How many customers complete a group." }
+        members: { type: integer, minimum: 0, description: "How many joined the open group; 0 without one." }
+        places_left: { type: integer, minimum: 0 }
+        group_id: { type: [integer, 'null'], description: "The open group (`GET /store/groups/{group_id}`); null when the next customer starts one." }
+        ends_at: { type: [string, 'null'], format: date-time, description: "When the open group's time ends." }
+        seconds_left: { type: [integer, 'null'], minimum: 0 }
+        hours: { type: integer, minimum: 1, maximum: 336, description: "How long a new group stays open (never past the deal's last day)." }
+        deal_ends_at: { type: [string, 'null'], format: date-time, description: "The deal's last moment; null without an end." }
+        max_quantity: { type: integer, minimum: 1, maximum: 5, description: "How many one customer may take in a group." }
+        me:
+          description: "On `GET /store/products/{product_id}` only: the signed-in customer's place in the open group; null when they aren't in it (or signed out)."
+          oneOf:
+            - { type: 'null' }
+            - type: object
+              required: [quantity, joined_at]
+              properties:
+                quantity: { type: integer, minimum: 1, maximum: 5 }
+                joined_at: { type: string, format: date-time }
+
+    StoreGroup:
+      type: object
+      description: |
+        Roadmap 289.16. A group of a group deal: its terms as they were when
+        it opened, how many joined, and how it ended. `complete`: its last
+        place was taken, and each member got an order (`me.outcome`
+        `ordered`) or was told the product ran out (`out_of_stock`) or isn't
+        sold any more (`unavailable`). `failed`: its time ended without
+        enough people, or the shop ended the deal; nothing was charged.
+      required: [id, deal_id, status, product_id, variation_id, name, product, price, price_amount, currency, size, members, places_left, started_at, ends_at, seconds_left, closed_at, max_quantity, me]
+      properties:
+        id: { type: integer }
+        deal_id: { type: integer }
+        status: { type: string, enum: [open, complete, failed] }
+        product_id: { type: integer }
+        variation_id: { type: [integer, 'null'] }
+        name: { type: string, description: "The product (with its variant) in the language asked for.", example: "Linen shirt - Blue, M" }
+        product:
+          description: "The product's card, while the shop sells it; null otherwise."
+          oneOf:
+            - { type: 'null' }
+            - { $ref: '#/components/schemas/ProductSummary' }
+        price: { type: string, description: "Formatted: the group price.", example: ₺350 }
+        price_amount: { type: string, example: '350.00' }
+        currency: { type: string, pattern: '^[A-Z]{3}$', example: TRY }
+        display: { $ref: '#/components/schemas/DisplayMoney' }
+        size: { type: integer, minimum: 2, maximum: 50 }
+        members: { type: integer, minimum: 0 }
+        places_left: { type: integer, minimum: 0 }
+        started_at: { type: string, format: date-time }
+        ends_at: { type: string, format: date-time }
+        seconds_left: { type: [integer, 'null'], minimum: 0, description: "While it is open; null once it closed." }
+        closed_at: { type: [string, 'null'], format: date-time, description: "When it completed or failed." }
+        max_quantity: { type: integer, minimum: 1, maximum: 5 }
+        me:
+          description: "The signed-in customer's part when they are in it; null otherwise."
+          oneOf:
+            - { type: 'null' }
+            - { $ref: '#/components/schemas/StoreGroupMember' }
+
+    StoreGroupMember:
+      type: object
+      description: "289.16 The customer's part of a group: how many they want, and once it completed, their order and its payment."
+      required: [quantity, joined_at, can_leave, outcome, order]
+      properties:
+        quantity: { type: integer, minimum: 1, maximum: 5 }
+        joined_at: { type: string, format: date-time }
+        can_leave: { type: boolean, description: "While the group is open (`DELETE /me/groups/{group_id}`)." }
+        outcome: { type: [string, 'null'], enum: [ordered, out_of_stock, unavailable, null], description: "Once it completed: an order, or none because the product ran out or isn't sold any more. Null while open, or when it failed." }
+        order:
+          description: "The order made for them when it completed; null otherwise."
+          oneOf:
+            - { type: 'null' }
+            - type: object
+              required: [id, number, status, total, total_amount, currency, awaiting_manual_payment, pay_url, pay_by]
+              properties:
+                id: { type: integer, description: "`GET /me/orders/{order_id}` once paid." }
+                number: { type: string, example: '1042' }
+                status: { type: string, enum: [pending, processing, completed, cancelled, failed, refunded], description: "`pending` until it is paid; `cancelled` when it wasn't paid within 24 hours." }
+                total: { type: string, description: "Formatted: the group price times the quantity, with shipping and tax.", example: ₺745 }
+                total_amount: { type: string, example: '745.00' }
+                currency: { type: string, pattern: '^[A-Z]{3}$' }
+                display: { $ref: '#/components/schemas/DisplayMoney' }
+                awaiting_manual_payment: { type: boolean, description: "Placed to pay by bank transfer or the shop's own method: it waits for the shop." }
+                pay_url: { type: [string, 'null'], format: uri, description: "The shop's payment page, opened in the app as a checkout's (`open_in` in_app), while it waits for its payment; null otherwise." }
+                pay_by: { type: [string, 'null'], format: date-time, description: "When its payment link ends (24 hours after the group completed)." }
+
     GiftMessages:
       type: object
       required: [occasions]
@@ -17703,6 +17963,7 @@ components:
             name: { type: string }
             logo: { type: [string, 'null'], format: uri }
         offer: { $ref: '#/components/schemas/ProductOffer' }
+        group_deal: { $ref: '#/components/schemas/ProductGroupDeal' }
     StoreVendor:
       type: object
       description: "Roadmap 289. A boutique selling in a store (`GET /store/vendors`)."

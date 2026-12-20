@@ -889,6 +889,30 @@
           "access": "signed-in"
         },
         {
+          "id": "listMyGroups",
+          "method": "GET",
+          "path": "/me/groups",
+          "summary": "The customer's groups",
+          "description": "Roadmap 289.16. The groups the signed-in customer joined (group buying), newest first, up to 50: open ones with their members and time left, complete ones with the customer's order and its payment link while it waits (`me.order.pay_url`, for 24 hours), failed ones. The app's \"My groups\" in the account (shown while `StoreConfig.group_deals`).",
+          "access": "signed-in"
+        },
+        {
+          "id": "joinGroup",
+          "method": "POST",
+          "path": "/me/groups",
+          "summary": "Join a group deal's group",
+          "description": "Roadmap 289.16. The customer joins the deal's open group, or starts one (`ProductGroupDeal.id`), with 1 to 5 of it. Joining is free: nothing is charged or held. When the last place is taken the group is complete and each member gets an order at the group price, waiting for its payment for 24 hours on the shop's payment page (`me.order.pay_url`; a `group_update` push and the inbox say so). A member whose quantity isn't in stock any more gets no order and is told. When the group's time ends without enough people it fails, its members are told and nothing is charged. Once per group; `already_joined` (409) for a second time. `deal_closed` (409): the deal is off or outside its days; `not_available` (409): its product isn't sold now; `out_of_stock` (409): not that many left; `shop_paused` (409), `preview_checkout` (409), `shop_unavailable` (503) and `feature_disabled` (403) as at checkout. 20 joins and leaves an hour per customer (429).",
+          "access": "signed-in"
+        },
+        {
+          "id": "leaveGroup",
+          "method": "DELETE",
+          "path": "/me/groups/{group_id}",
+          "summary": "Leave a group",
+          "description": "Roadmap 289.16. The customer leaves a group while it is open and its time hasn't ended (`me.can_leave`). A group left empty is gone (`group` null); the next customer starts a new one. `group_closed` (409) once it completed or its time ended; `not_found` when they aren't in it.",
+          "access": "signed-in"
+        },
+        {
           "id": "listCurrencies",
           "method": "GET",
           "path": "/currencies",
@@ -1118,6 +1142,14 @@
           "path": "/store/wheel",
           "summary": "The shop's spin wheel",
           "description": "Roadmap 289.15. The spin wheel of a shop whose products are kept in Yallapp (Store › Spin wheel): its 4 to 8 slices in their order, each with its label and prize (a share or an amount off, with its minimum order, or `none`), never their chances. `open` is false (and `slices` empty) while the owner has it off or outside its days. For the signed-in customer, whether they can spin now (`can_spin`), when they can again (`next_spin_at`) and their latest spin with its code. Spinning is `POST /me/wheel/spin`.",
+          "access": "optional"
+        },
+        {
+          "id": "getStoreGroup",
+          "method": "GET",
+          "path": "/store/groups/{group_id}",
+          "summary": "A group of a group deal",
+          "description": "Roadmap 289.16. One group of a shop's group deal (Store › Group deals): its product, price, size, how many joined and the time left; for a signed-in member, their part (`me`) with their order once it completed. Members are counted, never named.",
           "access": "optional"
         },
         {

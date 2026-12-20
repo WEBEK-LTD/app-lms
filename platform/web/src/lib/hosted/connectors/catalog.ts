@@ -51,6 +51,9 @@ import type { Restaurant } from "../../data/types";
 // 289.14 "Buy X, get Y" offers, applied by themselves in the cart.
 import { applyOffers, bestOfferFor, cartOfferJson, offerOn, orderOfferOf, productOfferJson, withMainCategories, type OfferProduct, type OffersResult } from "../../catalog/offers";
 import type { StoreOffer } from "../../data/types";
+// 289.16 Group buying: a product's group deal and its open group.
+import { dealOn, dealShown, dealTarget, productGroupDealJson } from "../../catalog/group-deals";
+import type { StoreGroup, StoreGroupDeal } from "../../data/types";
 
 /**
  * The shop of an app without a website: products, categories and orders the
@@ -215,6 +218,8 @@ export class CatalogConnector implements Connector {
   /** 289.14 The shop's offers on now (loaded once a store request), and each category's main one when one is a category's. */
   private offers: StoreOffer[] = [];
   private parents = new Map<number, number | null>();
+  /** 289.16 The group deals on now by their product (loaded once a store request), each with its open group. */
+  private groupDeals = new Map<number, { deal: StoreGroupDeal; group: StoreGroup | null }>();
 
   async config() {
     return {
@@ -263,6 +268,8 @@ export class CatalogConnector implements Connector {
       this.offers = (await this.deps.store.listStoreOffers(this.deps.app.id)).filter((o) => offerOn(o, request.now));
       this.parents = this.offers.some((o) => o.scope === "category") ? new Map((await this.deps.store.listCatalogCategories(this.deps.app.id)).map((c) => [c.id, c.parentId ?? null])) : new Map();
     }
+    // 289.16 The group deals on now and their open groups: the products' group price, members and time left.
+    if (request.path[0] === "store") this.groupDeals = await this.loadGroupDeals(request.now);
     const extra = await handleStoreExtras(
       {
         store: this.deps.store,
@@ -421,7 +428,27 @@ export class CatalogConnector implements Connector {
       ...(this.vendors.size > 0 ? { vendor: productVendorJson(p, this.vendors, this.deps.assetUrl) } : {}),
       // 289.14 The "Buy X, get Y" offer that gives most on it, for its badge; missing: none.
       ...this.offerBadge(p),
+      // 289.16 Its group deal on now, with its open group; missing: none.
+      ...this.groupDealOf(p),
     };
+  }
+
+  /** 289.16 The shop's group deals on now (none for a restaurant, nor while it can't sell), with their open groups. */
+  private async loadGroupDeals(now: Date): Promise<Map<number, { deal: StoreGroupDeal; group: StoreGroup | null }>> {
+    if (this.fulfilment || !this.canSell) return new Map();
+    const deals = (await this.deps.store.listStoreGroupDeals(this.deps.app.id)).filter((d) => dealOn(d, now));
+    if (deals.length === 0) return new Map();
+    const groups = await this.deps.store.listStoreGroups(this.deps.app.id, { dealIds: deals.map((d) => d.id), statuses: ["open"], limit: deals.length * 2 });
+    return new Map(deals.map((deal) => [deal.productId, { deal, group: groups.find((g) => g.dealId === deal.id) ?? null }]));
+  }
+
+  /** 289.16 `group_deal` on a product, while its deal shows (its product sold with stock, its price below the product's). */
+  private groupDealOf(p: CatalogProduct) {
+    const found = this.groupDeals.get(p.id);
+    if (!found) return {};
+    const target = dealTarget(p, found.group?.variantId ?? found.deal.variantId);
+    if (!dealShown(found.deal, target, this.now)) return {};
+    return { group_deal: productGroupDealJson({ deal: found.deal, group: found.group, target, currency: this.settings.currency, now: this.now, lang: this.lang }) };
   }
 
   /** 289.14 A product as the offers see it: its categories with their main ones. */

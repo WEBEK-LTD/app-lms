@@ -2481,6 +2481,26 @@
    "summary": "Mağazanın çarkını çevir",
    "description": "Roadmap 289.15. Sunucu dilimi sahibin belirlediği şanslara göre seçer ve çevirmeyi kaydeder. Ödül, müşteri için oluşturulan bir kupondur: kendine ait bir kod, tek kullanımlık, çarkın gün sayısı kadar geçerli (`expires_at`); sepette her kupon gibi uygulanır (`CartInput.coupon`). Ödül yoksa: `won` false ve kod yok. Uygulama çarkı `slice_index` dilimine çevirir. Müşterinin sırası gelmediğinde (sahibin seçtiği gibi bir kez, 24 saatte bir ya da 7 günde bir) `already_spun` (409, `details.next_spin_at`: ne zaman yeniden çevirebileceği, hiç çeviremeyecekse null); çark kapalıyken ya da günleri dışındayken `wheel_closed` (409).",
    "source": "e99ea6bd"
+  },
+  "listMyGroups": {
+   "summary": "Müşterinin grupları",
+   "description": "Roadmap 289.16. Giriş yapmış müşterinin katıldığı gruplar (grup alımı), en yeniden başlayarak en fazla 50: açık olanlar üyeleri ve kalan süreleriyle, tamamlananlar müşterinin siparişi ve ödeme bekledikçe ödeme bağlantısıyla (`me.order.pay_url`, 24 saat boyunca), tamamlanmayanlar. Uygulamanın hesap bölümündeki \"Gruplarım\" (`StoreConfig.group_deals` açıkken gösterilir).",
+   "source": "898bebf6"
+  },
+  "joinGroup": {
+   "summary": "Bir grup fırsatının grubuna katıl",
+   "description": "Roadmap 289.16. Müşteri fırsatın açık grubuna katılır ya da yeni bir grup başlatır (`ProductGroupDeal.id`), 1 ila 5 adetle. Katılmak ücretsizdir: hiçbir tutar çekilmez ya da bloke edilmez. Son yer dolduğunda grup tamamlanır ve her üye grup fiyatıyla, mağazanın ödeme sayfasında 24 saat ödeme bekleyen bir sipariş alır (`me.order.pay_url`; bir `group_update` bildirimi ve gelen kutusu bunu haber verir). Adedi artık stokta olmayan üye sipariş almaz ve bilgilendirilir. Grubun süresi yeterli kişi olmadan dolarsa grup tamamlanmaz, üyeleri bilgilendirilir ve hiçbir ücret alınmaz. Grup başına bir kez; ikinci denemede `already_joined` (409). `deal_closed` (409): fırsat kapalı ya da günleri dışında; `not_available` (409): ürünü şu anda satışta değil; `out_of_stock` (409): o kadar kalmadı; `shop_paused` (409), `preview_checkout` (409), `shop_unavailable` (503) ve `feature_disabled` (403) ödeme adımındaki gibi. Müşteri başına saatte 20 katılma ve ayrılma (429).",
+   "source": "193d34a2"
+  },
+  "leaveGroup": {
+   "summary": "Bir gruptan ayrıl",
+   "description": "Roadmap 289.16. Müşteri, grup açıkken ve süresi dolmamışken gruptan ayrılır (`me.can_leave`). Herkesin ayrıldığı grup silinir (`group` null) ve sonraki müşteri yeni bir grup başlatır. Grup tamamlandıktan ya da süresi dolduktan sonra `group_closed` (409); müşteri grupta değilse `not_found`.",
+   "source": "b79aeedf"
+  },
+  "getStoreGroup": {
+   "summary": "Bir grup fırsatının grubu",
+   "description": "Roadmap 289.16. Mağazanın bir grup fırsatının tek bir grubu (Mağaza › Grup fırsatları): ürünü, fiyatı, büyüklüğü, kaç kişinin katıldığı ve kalan süre; giriş yapmış bir üye için kendi payı (`me`), grup tamamlandığında siparişiyle birlikte. Üyeler sayılır, adları asla gösterilmez.",
+   "source": "3ac18ecf"
   }
  }
 }

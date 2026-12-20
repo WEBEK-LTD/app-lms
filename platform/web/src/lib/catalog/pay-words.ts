@@ -302,6 +302,8 @@ const MESSAGES: Record<"ar" | "tr", Record<string, string>> = {
     "This payment method isn't offered any more. Choose another one.": "لم تعد طريقة الدفع هذه متاحة. اختر طريقة أخرى.",
     "This shop can't take payments right now. Please try again later.": AR.paymentsOffText,
     "The card payment couldn't start. Please try again in a moment.": "تعذّر بدء الدفع بالبطاقة. يُرجى المحاولة بعد قليل.",
+    // 289.16 A group order whose product sold out before it was paid.
+    "This product has sold out, so this group order can't be paid.": "نفد هذا المنتج، لذا لا يمكن دفع طلب المجموعة هذا.",
   },
   tr: {
     "Enter your first and last name.": "Adınızı ve soyadınızı girin.",
@@ -315,6 +317,8 @@ const MESSAGES: Record<"ar" | "tr", Record<string, string>> = {
     "This payment method isn't offered any more. Choose another one.": "Bu ödeme yöntemi artık sunulmuyor. Başka bir yöntem seçin.",
     "This shop can't take payments right now. Please try again later.": TR.paymentsOffText,
     "The card payment couldn't start. Please try again in a moment.": "Kartla ödeme başlatılamadı. Lütfen birazdan tekrar deneyin.",
+    // 289.16 A group order whose product sold out before it was paid.
+    "This product has sold out, so this group order can't be paid.": "Bu ürün tükendi, bu yüzden bu grup siparişi ödenemez.",
   },
 };
 

@@ -37,6 +37,10 @@ import { keepPoolStocked, type ProjectDeps, type ProjectRunReport } from "../fir
 import { raiseAlert, type TeamMail } from "../watch/alerts";
 import type { ListableBlobStore } from "../blobs";
 import { expireUploads } from "../releases/upload";
+import { runStoreGroups, type GroupJobReport } from "../catalog/groups";
+import { boutiquesOn } from "../market/plan";
+import { PAYABLE_HOURS } from "../payments/pending";
+import { notifyDeps } from "../delivery/flow";
 
 /**
  * 61 The frequent job: `netlify/functions/frequent-jobs.mts` calls `POST
@@ -96,6 +100,8 @@ export interface FrequentReport {
   firebase?: { registrations: FirebaseRunReport; projects: ProjectRunReport | null };
   /** 239 Release uploads left unfinished for over an hour, whose parts were removed. */
   releaseUploads?: { expired: number };
+  /** 289.16 Group buying: groups whose time ended, groups settled (orders made, members told), group orders not paid in time cancelled; missing when there was none. */
+  groups?: GroupJobReport;
 }
 
 export async function runFrequentJobs(deps: {
@@ -352,6 +358,24 @@ export async function runFrequentJobs(deps: {
       );
     }
   }
+  // 289.16 Group buying: the groups whose time ended fail, complete ones get their orders, and group orders not paid within 24 hours are cancelled.
+  let groups: GroupJobReport | undefined;
+  try {
+    const store = deps.store;
+    const report = await runStoreGroups(
+      {
+        store,
+        now: deps.now,
+        platformUrl: deps.platformUrl ?? appUrl(),
+        boutiquesFor: async (app) => boutiquesOn(app, await appPlan(store, await store.getLicenseForApp(app.clientId, app.id), deps.now)),
+        ...(deps.send ? { notifyFor: (app) => notifyDeps({ store, app, now: deps.now, send: deps.send }) } : {}),
+      },
+      (provider) => PAYABLE_HOURS[provider],
+    );
+    if (report.failed || report.settled || report.cancelled) groups = report;
+  } catch (error) {
+    console.error("[frequent] group buying", error instanceof Error ? error.message : String(error));
+  }
   // 239 Release uploads abandoned for over an hour: their parts removed.
   let releaseUploads: { expired: number } | undefined;
   if (deps.releaseUploads) {
@@ -361,5 +385,5 @@ export async function runFrequentJobs(deps: {
       console.error("[frequent] release uploads", error instanceof Error ? error.message : String(error));
     }
   }
-  return { notifications, announcements, ended, campaigns, automatic, builds, screenshots, reviews, appReview, appRelease, pipeline, orders, stock, storeProducts, storePurchases, rides, market, library, school, mail, prime, summaries, ...(firebase ? { firebase } : {}), ...(releaseUploads ? { releaseUploads } : {}) };
+  return { notifications, announcements, ended, campaigns, automatic, builds, screenshots, reviews, appReview, appRelease, pipeline, orders, stock, storeProducts, storePurchases, rides, market, library, school, mail, prime, summaries, ...(firebase ? { firebase } : {}), ...(releaseUploads ? { releaseUploads } : {}), ...(groups ? { groups } : {}) };
 }
