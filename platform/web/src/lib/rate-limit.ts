@@ -96,6 +96,9 @@ export const RATE_LIMITS = {
   planPayment: { name: "plan-payment:client", limit: 10, windowSeconds: 60 * 60 },
   // 92.8 An agency's brand and addresses saved, per agency account.
   agencySettings: { name: "agency-settings:client", limit: 30, windowSeconds: 60 * 60 },
+  // 92.10 Test emails and test codes from the agency's own server and number.
+  agencyMailTest: { name: "agency-mail-test:agency", limit: 5, windowSeconds: 10 * 60 },
+  agencyWhatsappTest: { name: "agency-whatsapp-test:agency", limit: 5, windowSeconds: 10 * 60 },
   otpTest: { name: "otp-test:admin", limit: 5, windowSeconds: 10 * 60 },
   // The admin's search palette (Ctrl K): searches as the team member types, per team member.
   adminSearch: { name: "admin-search:admin", limit: 240, windowSeconds: 60 },

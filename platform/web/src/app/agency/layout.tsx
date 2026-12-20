@@ -39,6 +39,7 @@ export default async function AgencyLayout({ children }: { children: React.React
         { href: "/agency/templates", label: t("agency.navTemplates"), icon: "dashboard_customize", exact: true },
         { href: "/agency/brand", label: t("agency.navBrand"), icon: "palette", exact: true },
         { href: "/agency/address", label: t("agency.navAddress"), icon: "language", exact: true },
+        { href: "/agency/messages", label: t("agency.navMessages"), icon: "mail", exact: true },
       ],
     },
     {

@@ -99,7 +99,9 @@ export async function sendAppMail(store: DataStore, app: App, input: MailMessage
   // 92.10 After the app's own server: its agency's (white label on), then Yallapp's.
   const agency = await messagingAgency(store, app.clientId);
   const agencyTarget = agency ? agencyMailTarget(agency, encryptionKey()) : null;
-  const platform = agencyThenPlatformMailer(agencyTarget ? (m) => sendThroughServer(agencyTarget, m) : null, yallapp);
+  // From the agency's address, in the app's name: the app's users know the app, not the agency.
+  const viaAgency = agencyTarget ? { ...agencyTarget, from: { name: app.appName?.trim() || agencyTarget.from.name, address: agencyTarget.from.address } } : null;
+  const platform = agencyThenPlatformMailer(viaAgency ? (m) => sendThroughServer(viaAgency, m) : null, yallapp);
   const now = new Date();
   const mailer = mailerWithFallback(target ? (m) => sendThroughServer(target, m) : null, platform, (reason) =>
     recordOwnMailFailure({ store, now, baseUrl: appUrl(), mail: (key, to, values, options) => sendTemplate(key, to, values, options) }, app.id, reason),

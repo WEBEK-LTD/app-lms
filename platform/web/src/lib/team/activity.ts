@@ -78,6 +78,8 @@ export const TEAM_ACTIONS = [
   "agency.brand_saved",
   // 92.9 The agency's ready address chosen, or its own domain asked for or removed.
   "agency.address_saved",
+  // 92.10 The agency's own email server or WhatsApp number saved or removed.
+  "agency.messaging_saved",
 ] as const;
 export type TeamAction = (typeof TEAM_ACTIONS)[number];
 

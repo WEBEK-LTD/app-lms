@@ -336,6 +336,54 @@ test("92.9 the agency chooses its ready address and asks for its domain; our tea
   await forged.context().close();
 });
 
+test("92.10 the agency sets its own email server and WhatsApp number, then goes back to Yallapp's", async () => {
+  await own.goto("/agency");
+  await own.getByRole("link", { name: "Emails and codes" }).click();
+  await expect(own).toHaveURL(/\/agency\/messages$/);
+  await expect(own.locator("[data-agency-mail]")).toHaveAttribute("data-agency-mail", "yallapp");
+  await expect(own.locator("[data-agency-whatsapp]")).toHaveAttribute("data-agency-whatsapp", "yallapp");
+
+  const fill = async (host: string) => {
+    const form = own.locator("[data-agency-mail-form]");
+    await form.getByLabel("Server (SMTP)").fill(host);
+    await form.getByLabel("Username").fill("mail@nile.test");
+    await form.getByLabel("Password").fill("app-password");
+    await form.getByLabel("Sender name").fill("Nile Apps");
+    await form.getByLabel("Sender address").fill("mail@nile.test");
+    await form.getByRole("button", { name: "Save the email server" }).click();
+  };
+  await fill("localhost");
+  await expect(own.locator("[data-agency-mail-form]")).toContainText("This is a local or private address.");
+  await fill("smtp.nile.test");
+  await expect(own.locator("[data-agency-mail-form]").getByRole("status")).toContainText("Saved. Send a test email");
+  await expect(own.locator("[data-agency-mail]")).toHaveAttribute("data-agency-mail", "own");
+  await expect(own.locator("[data-agency-mail-state]")).toContainText("Nile Apps <mail@nile.test>, through smtp.nile.test");
+  // The password never comes back to the page.
+  await expect(own.locator("[data-agency-mail-form]").getByLabel("Password")).toHaveValue("");
+  // A server that can't be reached: the test says so, with the reason.
+  const test = own.locator("[data-agency-mail-test]");
+  await test.getByLabel("Send a test email to").fill("me@nile.test");
+  await test.getByRole("button", { name: "Send a test email" }).click();
+  await expect(test.getByRole("alert")).toContainText("The test email wasn't sent.", { timeout: 40_000 });
+
+  const whatsapp = own.locator("[data-agency-whatsapp-form]");
+  await whatsapp.getByLabel("WABEK API key").fill("wk_e2e_key 1234");
+  await whatsapp.getByRole("button", { name: "Save the number" }).click();
+  await expect(own.locator("[data-agency-whatsapp-form]")).toContainText("doesn't look like a WABEK API key");
+  await own.locator("[data-agency-whatsapp-form]").getByLabel("WABEK API key").fill("wk_e2e_key_1234");
+  await own.locator("[data-agency-whatsapp-form]").getByRole("button", { name: "Save the number" }).click();
+  await expect(own.locator("[data-agency-whatsapp-form]").getByRole("status")).toContainText("Saved. Send a test code");
+  await expect(own.locator("[data-agency-whatsapp-state]")).toContainText("API key ending 1234");
+  await expect(own.locator("[data-agency-whatsapp-form]").getByLabel("WABEK API key")).toHaveValue("");
+
+  // Back to Yallapp's server and number.
+  await own.getByRole("button", { name: "Use Yallapp's number again" }).click();
+  await expect(own.locator("[data-agency-whatsapp]")).toHaveAttribute("data-agency-whatsapp", "yallapp");
+  await own.getByRole("button", { name: "Use Yallapp's server again" }).click();
+  await expect(own.locator("[data-agency-mail]")).toHaveAttribute("data-agency-mail", "yallapp");
+  await expect(own.getByRole("main")).toContainText("Done. Yallapp's server sends your clients' emails again.");
+});
+
 test("our team ends the agency: its client is Yallapp's own and told by email", async () => {
   await admin.goto(agencyUrl);
   await expect(admin.locator("[data-admin-agency-clients]")).toContainText(customer.email);

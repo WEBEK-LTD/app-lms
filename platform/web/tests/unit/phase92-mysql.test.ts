@@ -9,7 +9,7 @@ import type { AgencySale, PlanPayment } from "@/lib/data/types";
 import { createPool, MysqlStore } from "@/lib/data/mysql";
 
 /**
- * 92 Agencies on MySQL or MariaDB (migrations 0198, 92.5's 0199 and 92.6's 0200): one agency per account,
+ * 92 Agencies on MySQL or MariaDB (migrations 0198, 92.5's 0199, 92.6's 0200, 92.8's 0201, 92.9's 0202 and 92.10's 0203): one agency per account,
  * its clients, the patch and an agency that ends; deleting the agency's
  * account leaves its clients as Yallapp's own.
  * Runs only with YALLAPP_TEST_DATABASE_URL (a database with the migrations applied).
@@ -51,6 +51,16 @@ describe.skipIf(!url)("92 agencies on MySQL", () => {
     expect(await store.setAgencyAddress(second.id, { subdomain: `n${agency.id.slice(0, 8)}` }, NOW)).toBe(false);
     await store.setAgencyAddress(agency.id, { domain: `www-${agency.id.slice(0, 8)}.nile.test` }, NOW);
     expect(await store.getAgency(agency.id)).toMatchObject({ domainLive: false });
+    // 92.10 Its own email server and WhatsApp number, kept as JSON (0203).
+    expect((await store.getAgency(agency.id))?.messaging).toBeNull();
+    const messaging = {
+      mailServer: { preset: "custom", host: "smtp.nile.test", port: 587, security: "starttls" as const, username: "m@nile.test", passwordEncrypted: "v1:enc", fromName: "Nile", fromAddress: "m@nile.test", replyTo: null, savedAt: NOW.toISOString() },
+      whatsapp: { apiKeyEncrypted: "v1:key", instanceId: null, keyLast4: "1234", savedAt: NOW.toISOString() },
+    };
+    await store.updateAgency(agency.id, { messaging }, NOW);
+    expect((await store.getAgency(agency.id))?.messaging).toEqual(messaging);
+    await store.updateAgency(agency.id, { messaging: null }, NOW);
+    expect((await store.getAgency(agency.id))?.messaging).toBeNull();
 
     const { client: a } = await addAgencyClient(store, agency, { name: "A", email: `a-${randomUUID()}@mysql.test`, whatsapp: "+201001234568", siteUrl: "" }, NOW);
     const { client: b } = await addAgencyClient(store, agency, { name: "B", email: `b-${randomUUID()}@mysql.test`, whatsapp: "+201001234569", siteUrl: "" }, NOW);
