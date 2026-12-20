@@ -11,6 +11,8 @@ export const SETTINGS_PAGES = [
   { href: "/admin/settings/contact", label: "Contact & publishing", group: "Messages", icon: "call", text: "How clients reach Yallapp, and the publishing team's email." },
   // 287
   { href: "/admin/settings/ads", label: "Ads & pixels", group: "Messages", icon: "campaign", text: "The Meta, Google and TikTok pixels on the website, behind its cookie banner." },
+  // 290
+  { href: "/admin/settings/cards", label: "Business cards", group: "Messages", icon: "badge", text: "What the NFC cards open: yallapp.com.tr/card and each person's or company's card." },
   // 138
   { href: "/admin/settings/publishing-accounts", label: "Publishing accounts", group: "Apps", icon: "publish", text: "The accounts clients invite as admin to Google Play and App Store Connect, each app on one, with each account's limit." },
   { href: "/admin/settings/invoices", label: "Invoices", group: "Money", icon: "receipt_long", text: "The company lines on Yallapp's receipts and invoices." },

@@ -18,6 +18,8 @@ export const PAGE_SHORTCUTS: readonly PageShortcut[] = [
   { href: "/admin/seo/keywords", label: "SEO › Keywords", icon: "travel_explore", words: "seo keywords search console queries competitors gap" },
   { href: "/admin/seo/changes", label: "SEO › Changes", icon: "history", words: "seo changes undo pause bot log" },
   { href: "/admin/seo/competitors", label: "SEO › Competitors", icon: "travel_explore", words: "seo competitors rivals pages" },
+  // 290
+  { href: "/admin/settings/cards", label: "Settings › Business cards", icon: "badge", words: "business cards nfc card vcard contact qr /card person company" },
   { href: "/admin/seo/settings", label: "SEO › Settings", icon: "settings", words: "seo settings search console google connect suggestions" },
   // 281 The site editor.
   { href: "/admin/site-editor", label: "Site editor", icon: "edit_square", words: "site editor website page home builder drag drop sections widgets publish versions" },

@@ -95,6 +95,12 @@ export function settingsSummary(settings: Map<PlatformSettingKey, PlatformSettin
       const names = pixelNames(publicPixels(get("adPixels")?.value));
       return { now: names.length ? `${names.join(", ")}, behind the cookie banner.` : "No pixel: the website loads none and shows no cookie banner.", attention: false };
     })(),
+    // 290 Yallapp's own card is there without any.
+    "/admin/settings/cards": (() => {
+      const cards = Array.isArray(get("cards")?.value.cards) ? get("cards")!.value.cards : [];
+      const others = cards.filter((c) => c.id !== "yallapp").length;
+      return { now: others ? `Yallapp's card and ${others} more.` : "Yallapp's card only.", attention: false };
+    })(),
     "/admin/settings/maps": { now: get("maps") ? "Set: ride, delivery and food apps show the map." : "No map: ride, delivery and food apps draw the places without one.", attention: !get("maps") },
     // 135.6 The day's rates customers see prices with; a failed read keeps the last good ones.
     "/admin/settings/currencies": {
