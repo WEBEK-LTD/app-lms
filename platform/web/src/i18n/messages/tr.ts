@@ -110,6 +110,8 @@ export const tr: Messages = {
     privacy: "Gizlilik politikası",
     refund: "İade politikası",
     deleteAccount: "Hesabınızı silin",
+    // 92.11 The resellers page, for agencies.
+    resellers: "Bayimiz olun",
     trademarks:
       "Google Play, App Store, WordPress, Shopify ve bu sitedeki diğer adlar ve logolar sahiplerinin ticari markalarıdır. Yallapp, birlikte çalıştığı mağaza ve platformlarla bağlantılı değildir.",
     whatsappLine: "WhatsApp: {number} · yallapp.com.tr",

@@ -1,4 +1,5 @@
 // 106 Studio Market
+import type { Agency, AgencyAddressPatch, AgencyApplication, AgencyApplicationStatus, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencySale } from "./types";
 import type {
   MarketRating,
   MarketRatingSummary,
@@ -371,7 +372,7 @@ export type HostedDevicePatch = Partial<Pick<HostedDevice, "platform" | "name" |
 export type ClaimResult = { ok: true; activation: Activation } | { ok: false; existing: Activation };
 
 export type UserPatch = Partial<Pick<User, "name" | "passwordHash" | "sessionVersion" | "lastSignInAt" | "language" | "emailVerifiedAt">>;
-export type ClientPatch = Partial<Pick<Client, "whatsapp" | "siteUrl" | "status" | "paymentNote" | "activatedAt" | "country" | "accountManagerId" | "teamNote">>;
+export type ClientPatch = Partial<Pick<Client, "whatsapp" | "siteUrl" | "status" | "paymentNote" | "activatedAt" | "country" | "accountManagerId" | "teamNote" | "agencyId">>;
 export type LicensePatch = Partial<Pick<License, "plan" | "expiresAt" | "keyHash" | "keyEncrypted" | "keyLast4" | "nextPlan" | "nextPlanAt">>;
 export type AppPatch = Partial<Omit<App, "id" | "clientId" | "createdAt" | SigningKeyColumn>>;
 
@@ -461,6 +462,57 @@ export interface DataStore {
   getClientByUserId(userId: string): Promise<Client | null>;
   updateClient(id: string, patch: ClientPatch, now: Date): Promise<void>;
   listClients(input: { filter: ClientFilter; query?: string; now: Date }): Promise<ClientRow[]>;
+
+  // 92 Agencies
+  /** Marks an account as an agency; null when it is one already. */
+  createAgency(input: AgencyInput, now: Date): Promise<Agency | null>;
+  getAgency(id: string): Promise<Agency | null>;
+  /** The agency an account is, if it is one. */
+  getAgencyByClient(clientId: string): Promise<Agency | null>;
+  /** Every agency, by name. */
+  listAgencies(): Promise<Agency[]>;
+  updateAgency(id: string, patch: AgencyPatch, now: Date): Promise<void>;
+  /** 92.9 Its domain or ready address; false when another agency has it. A new domain is not live until our team sets it up. */
+  setAgencyAddress(id: string, patch: AgencyAddressPatch, now: Date): Promise<boolean>;
+  /** 92.9 The agency with this domain (lower case), live or not. */
+  getAgencyByDomain(domain: string): Promise<Agency | null>;
+  /** 92.9 The agency with this ready address. */
+  getAgencyBySubdomain(subdomain: string): Promise<Agency | null>;
+  /** The accounts under an agency, oldest first. */
+  listAgencyClients(agencyId: string): Promise<Client[]>;
+  /** 92.5 An agency's balance, line by line, newest first. */
+  listAgencyLedger(agencyId: string, limit: number): Promise<AgencyLedgerEntry[]>;
+  /** 92.5 What an agency has, by currency (the sum of its lines). */
+  agencyBalances(agencyId: string): Promise<Record<string, number>>;
+  /** 92.5 Adds a line; false when its plan payment has one already (a card top-up confirmed twice counts once). */
+  addAgencyLedgerEntry(entry: AgencyLedgerEntry): Promise<boolean>;
+  /**
+   * 92.5 A client's plan paid from the agency's balance, at once: the paid
+   * payment and its line (negative), only while the balance in its currency
+   * covers it. False, and nothing saved, when it doesn't. Two at the same
+   * moment never take the balance below zero.
+   */
+  payFromAgencyBalance(entry: AgencyLedgerEntry, payment: PlanPayment): Promise<boolean>;
+  // 92.6 Clients' plans paid to their agency, at its price.
+  createAgencySale(sale: AgencySale): Promise<void>;
+  getAgencySale(id: string): Promise<AgencySale | null>;
+  /** A card payment's sale, by its link token's hash. */
+  getAgencySaleByToken(tokenHash: string): Promise<AgencySale | null>;
+  /** Newest first. */
+  listAgencySales(input: { agencyId?: string; clientId?: string; appId?: string; limit: number }): Promise<AgencySale[]>;
+  /** A pending sale turns paid, cancelled or failed once; false when it isn't pending any more. */
+  settleAgencySale(id: string, patch: { status: "paid" | "cancelled" | "failed"; paymentId?: string | null; confirmedBy?: string | null }, now: Date): Promise<boolean>;
+  /** A paid sale's plan started with the agency's part (`planPaymentId`), once; false when it isn't paid or started already. */
+  startAgencySale(id: string, planPaymentId: string, now: Date): Promise<boolean>;
+  // 92.11 Applications from the resellers page.
+  createAgencyApplication(application: AgencyApplication): Promise<void>;
+  getAgencyApplication(id: string): Promise<AgencyApplication | null>;
+  /** Newest first; with `status`, only those. */
+  listAgencyApplications(input: { status?: AgencyApplicationStatus; limit: number }): Promise<AgencyApplication[]>;
+  /** How many there are in each status. */
+  countAgencyApplications(): Promise<Record<AgencyApplicationStatus, number>>;
+  /** Our team moves it to a status; false when there is no such application. */
+  setAgencyApplicationStatus(id: string, patch: { status: AgencyApplicationStatus; by: string }, now: Date): Promise<boolean>;
   countClients(now: Date): Promise<Record<ClientFilter, number>>;
   /** Open WordPress set-up requests, oldest first. */
   listSetupRequests(): Promise<SetupRequestRow[]>;
@@ -861,6 +913,8 @@ export interface DataStore {
     id?: string;
     /** 95.2 Only these: the invoices are the paid ones. */
     status?: PlanPaymentStatus;
+    /** 92.5 Only those this agency paid. */
+    agencyId?: string;
     limit: number;
   }): Promise<PlanPayment[]>;
   listPlatformSettings(): Promise<PlatformSetting[]>;

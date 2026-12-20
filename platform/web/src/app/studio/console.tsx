@@ -9,6 +9,8 @@ import { kindOf } from "@/lib/app/kinds";
 import type { App } from "@/lib/data/types";
 import { contextCan, type ClientContext } from "@/lib/auth/session";
 import { getVisitorContact } from "@/lib/contact";
+import { clientBrand } from "@/lib/agencies/brand";
+import { getStore } from "@/lib/data";
 import type { DashboardText } from "@/lib/dashboard-words";
 import { studioJumpTargets, studioProjectNav } from "@/lib/studio/project-nav";
 import { isStudioProject } from "@/lib/studio/section";
@@ -72,8 +74,11 @@ export async function StudioConsole({ context, text, children, notice }: { conte
   const project = context.app && isStudioProject(context.app) ? context.app : null;
   const projects = context.apps.filter(isStudioProject);
   const contact = await getVisitorContact();
+  // 92.8 A white-labelled agency's client asks its agency for help.
+  const brand = await clientBrand(await getStore(), context.client);
+  const supportUrl = brand?.supportUrl ?? contact.whatsappUrl;
   const can = (permission: Parameters<typeof contextCan>[1]) => contextCan(context, permission);
-  const nav = project ? { app: project, text: { t, k }, can, supportUrl: contact.whatsappUrl } : null;
+  const nav = project ? { app: project, text: { t, k }, can, supportUrl } : null;
   // 191 Studio Market, Studio's own (never the regular apps' dashboard's): templates to browse and the account's (selling designs is the designer's area, from the market's page).
   const market: ProjectNavGroup = {
     id: "market",
@@ -150,8 +155,8 @@ export async function StudioConsole({ context, text, children, notice }: { conte
         <Glyph name="help" size={19} />
         <span className="sc-pi-label">{t("studio.help")}</span>
       </a>
-      {contact.whatsappUrl ? (
-        <a href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer" className="sc-pi">
+      {supportUrl ? (
+        <a href={supportUrl} target="_blank" rel="noopener noreferrer" className="sc-pi">
           <Glyph name="support_agent" size={19} />
           <span className="sc-pi-label">{t("nav.support")}</span>
           <span className="sr-only">{t("common.opensInNewTab")}</span>

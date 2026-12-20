@@ -55,8 +55,13 @@ export type OwnPaymentInput =
 
 /** 37 The client's own account with its keys encrypted (context `app:payment:<app id>`, as iyzico's always were). */
 export function encryptOwnPayment(appId: string, input: OwnPaymentInput, key: Buffer): OwnPayment {
-  const seal = (value: string) => encrypt(value, key, paymentContext(appId));
-  if (input.provider === "iyzico") return encryptPaymentKeys(appId, input.apiKey, input.secretKey, input.sandbox, key);
+  return sealOwnPayment(paymentContext(appId), input, key);
+}
+
+/** 92.6 An own account's keys encrypted under `context` (an app's, or an agency's `agency:payment:<id>`). */
+export function sealOwnPayment(context: string, input: OwnPaymentInput, key: Buffer): OwnPayment {
+  const seal = (value: string) => encrypt(value, key, context);
+  if (input.provider === "iyzico") return { provider: "iyzico", apiKeyEncrypted: seal(input.apiKey), secretKeyEncrypted: seal(input.secretKey), sandbox: input.sandbox };
   if (input.provider === "kashier") {
     return { provider: "kashier", merchantId: input.merchantId, apiKeyEncrypted: seal(input.apiKey), secretKeyEncrypted: seal(input.secretKey), sandbox: input.sandbox };
   }
@@ -81,20 +86,25 @@ export function isOwnPayment(payment: CatalogSettings["payment"] | undefined): p
 
 /** 37 The client's own account with its keys decrypted (server only); null when they don't use their own account. */
 export function ownPaymentAccount(app: App, key: Buffer): PaymentAccount | null {
-  const payment = catalogSettings(app).payment;
-  if (!isOwnPayment(payment)) return null;
-  const open = (value: string) => decrypt(value, key, paymentContext(app.id));
+  return openOwnPayment(catalogSettings(app).payment, paymentContext(app.id), key);
+}
+
+/** 92.6 An own account sealed under `context`, its keys decrypted (server only); null when there's none or it can't be opened. */
+export function openOwnPayment(payment: CatalogSettings["payment"] | null | undefined, context: string, key: Buffer): PaymentAccount | null {
+  if (!isOwnPayment(payment ?? undefined)) return null;
+  const own = payment as OwnPayment;
+  const open = (value: string) => decrypt(value, key, context);
   try {
-    if (payment.provider === "kashier") {
+    if (own.provider === "kashier") {
       return {
         provider: "kashier",
-        keys: { merchantId: payment.merchantId, apiKey: open(payment.apiKeyEncrypted), secretKey: open(payment.secretKeyEncrypted), sandbox: payment.sandbox },
+        keys: { merchantId: own.merchantId, apiKey: open(own.apiKeyEncrypted), secretKey: open(own.secretKeyEncrypted), sandbox: own.sandbox },
       };
     }
-    if (payment.provider === "fawaterk") return { provider: "fawaterk", keys: { apiKey: open(payment.apiKeyEncrypted), sandbox: payment.sandbox } };
-    if (payment.provider === "stripe") return { provider: "stripe", keys: { secretKey: open(payment.secretKeyEncrypted), sandbox: payment.sandbox } };
-    if (payment.provider === "paypal") return { provider: "paypal", keys: { clientId: payment.clientId, secret: open(payment.secretEncrypted), sandbox: payment.sandbox } };
-    return { provider: "iyzico", keys: { apiKey: open(payment.apiKeyEncrypted), secretKey: open(payment.secretKeyEncrypted), sandbox: payment.sandbox } };
+    if (own.provider === "fawaterk") return { provider: "fawaterk", keys: { apiKey: open(own.apiKeyEncrypted), sandbox: own.sandbox } };
+    if (own.provider === "stripe") return { provider: "stripe", keys: { secretKey: open(own.secretKeyEncrypted), sandbox: own.sandbox } };
+    if (own.provider === "paypal") return { provider: "paypal", keys: { clientId: own.clientId, secret: open(own.secretEncrypted), sandbox: own.sandbox } };
+    return { provider: "iyzico", keys: { apiKey: open(own.apiKeyEncrypted), secretKey: open(own.secretKeyEncrypted), sandbox: own.sandbox } };
   } catch {
     return null;
   }
@@ -107,17 +117,21 @@ export function ownPaymentAccount(app: App, key: Buffer): PaymentAccount | null 
  * (or it can't be opened).
  */
 export function ownPaymentInput(app: App, key: Buffer): OwnPaymentInput | null {
-  const payment = catalogSettings(app).payment;
-  const account = ownPaymentAccount(app, key);
-  if (!account || !isOwnPayment(payment)) return null;
+  return openOwnPaymentInput(catalogSettings(app).payment, paymentContext(app.id), key);
+}
+
+/** 92.6 Everything saved for an own account sealed under `context`, decrypted (server only). */
+export function openOwnPaymentInput(payment: CatalogSettings["payment"] | null | undefined, context: string, key: Buffer): OwnPaymentInput | null {
+  const account = openOwnPayment(payment, context, key);
+  if (!account || !isOwnPayment(payment ?? undefined)) return null;
   if (account.provider === "kashier") return { provider: "kashier", ...account.keys };
   if (account.provider === "fawaterk") return { provider: "fawaterk", ...account.keys };
   if (account.provider === "paypal") return { provider: "paypal", ...account.keys };
   if (account.provider === "iyzico") return { provider: "iyzico", ...account.keys };
   let webhookSecret: string | null = null;
-  if (payment.provider === "stripe" && payment.webhookSecretEncrypted) {
+  if (payment?.provider === "stripe" && payment.webhookSecretEncrypted) {
     try {
-      webhookSecret = decrypt(payment.webhookSecretEncrypted, key, paymentContext(app.id));
+      webhookSecret = decrypt(payment.webhookSecretEncrypted, key, context);
     } catch {
       webhookSecret = null;
     }
@@ -125,9 +139,9 @@ export function ownPaymentInput(app: App, key: Buffer): OwnPaymentInput | null {
   return {
     provider: "stripe",
     ...account.keys,
-    publishableKey: payment.provider === "stripe" ? (payment.publishableKey ?? null) : null,
+    publishableKey: payment?.provider === "stripe" ? (payment.publishableKey ?? null) : null,
     webhookSecret,
-    ...(payment.provider === "stripe" && payment.applePayMerchantId ? { applePayMerchantId: payment.applePayMerchantId } : {}),
+    ...(payment?.provider === "stripe" && payment.applePayMerchantId ? { applePayMerchantId: payment.applePayMerchantId } : {}),
   };
 }
 

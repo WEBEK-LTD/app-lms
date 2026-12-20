@@ -3,6 +3,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { startFromWebsiteAction } from "@/app/actions/dashboard";
 import { SignOutButton } from "@/components/sign-out";
+import { agencyRunBy } from "@/lib/agencies/access";
+import { getStore } from "@/lib/data";
 import { MAX_APPS_PER_CLIENT } from "@/lib/app/label";
 import { getAdminRole, getClientContext, getCurrentUser, mayUseDashboard, signInPath, teamOutsideClientPath } from "@/lib/auth/session";
 import { dashboardText, type DashboardText } from "@/lib/dashboard-lang";
@@ -47,6 +49,8 @@ export default async function StartPage({ searchParams }: PageProps<"/start">) {
   // 132.110 The account's owner, also when our team works in it.
   const first = (context.user.name ?? "").trim().split(/\s+/)[0] ?? "";
   const full = adding && context.apps.length >= MAX_APPS_PER_CLIENT;
+  // 92.3 Someone who runs an agency, in its own account without apps yet ("Your own apps"): the way back to its dashboard.
+  const agency = context.staff ? null : await agencyRunBy(await getStore(), user);
   return (
     <PickerShell step={1} gap="gap-9">
       <div className="flex max-w-[760px] flex-col gap-3.5">
@@ -78,6 +82,14 @@ export default async function StartPage({ searchParams }: PageProps<"/start">) {
         </span>
         ·
         <SignOutButton className="cursor-pointer border-0 bg-transparent p-0 font-semibold text-[var(--pk-accent-text)] hover:underline">{t("nav.signOut")}</SignOutButton>
+        {agency ? (
+          <>
+            ·
+            <Link href="/agency" className="font-semibold text-[var(--pk-accent-text)] hover:underline" data-start-agency="">
+              {t("agency.frame")}
+            </Link>
+          </>
+        ) : null}
       </div>
     </PickerShell>
   );

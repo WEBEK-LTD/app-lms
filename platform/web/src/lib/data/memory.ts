@@ -28,6 +28,7 @@ import type {
 import type { CatalogOrderLine } from "./types";
 import { cancelledVendors } from "./vendor-parts";
 import type { ProductReview, ProductReviewInput, ProductReviewPatch, ShopWishlistItem, StockAlert } from "./types";
+import type { Agency, AgencyAddressPatch, AgencyApplication, AgencyApplicationStatus, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencySale, Client as AgencyClient } from "./types";
 import type { MarketDiscount, MarketDiscountKind } from "./types";
 import type { YallaCode, YallaCodePatch, YallaCodeSite, YallaDownload, YallaEntitlement, YallaGrant, YallaProduct, YallaSiteBind } from "../yalla/types";
 import type { Contract, ContractCode, ContractEvent, ContractFilter, ContractSignature, ContractStatus, ContractSync, ContractTemplate, ContractTemplateReview, ContractVersion, ContractVersionStatus } from "../contracts/types";
@@ -475,6 +476,178 @@ export class MemoryStore implements DataStore {
   async updateClient(id: string, patch: ClientPatch, now: Date): Promise<void> {
     const client = this.clients.get(id);
     if (client) this.clients.set(id, clone({ ...client, ...patch, updatedAt: now }));
+  }
+
+  // 92 Agencies
+
+  private agencies = new Map<string, Agency>();
+
+  async createAgency(input: AgencyInput, now: Date): Promise<Agency | null> {
+    if ([...this.agencies.values()].some((a) => a.clientId === input.clientId) || !this.clients.has(input.clientId)) return null;
+    const agency: Agency = { ...input, id: newId(), createdAt: now, updatedAt: now, endedAt: null, sales: null, brand: null, whiteLabelOn: false, domain: null, domainLive: false, subdomain: null, messaging: null };
+    this.agencies.set(agency.id, clone(agency));
+    return clone(agency);
+  }
+
+  async getAgency(id: string): Promise<Agency | null> {
+    const agency = this.agencies.get(id);
+    return agency ? clone(agency) : null;
+  }
+
+  async getAgencyByClient(clientId: string): Promise<Agency | null> {
+    const agency = [...this.agencies.values()].find((a) => a.clientId === clientId);
+    return agency ? clone(agency) : null;
+  }
+
+  async listAgencies(): Promise<Agency[]> {
+    return [...this.agencies.values()].sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id)).map(clone);
+  }
+
+  async updateAgency(id: string, patch: AgencyPatch, now: Date): Promise<void> {
+    const agency = this.agencies.get(id);
+    if (agency) this.agencies.set(id, clone({ ...agency, ...patch, updatedAt: now }));
+  }
+
+  async setAgencyAddress(id: string, patch: AgencyAddressPatch, now: Date): Promise<boolean> {
+    const agency = this.agencies.get(id);
+    if (!agency) return false;
+    const others = [...this.agencies.values()].filter((a) => a.id !== id);
+    if (patch.domain && others.some((a) => a.domain === patch.domain)) return false;
+    if (patch.subdomain && others.some((a) => a.subdomain === patch.subdomain)) return false;
+    const domainLive = patch.domain !== undefined && patch.domain !== agency.domain ? false : agency.domainLive;
+    this.agencies.set(id, clone({ ...agency, ...patch, domainLive, updatedAt: now }));
+    return true;
+  }
+
+  async getAgencyByDomain(domain: string): Promise<Agency | null> {
+    const agency = [...this.agencies.values()].find((a) => a.domain === domain);
+    return agency ? clone(agency) : null;
+  }
+
+  async getAgencyBySubdomain(subdomain: string): Promise<Agency | null> {
+    const agency = [...this.agencies.values()].find((a) => a.subdomain === subdomain);
+    return agency ? clone(agency) : null;
+  }
+
+  async listAgencyClients(agencyId: string): Promise<AgencyClient[]> {
+    return [...this.clients.values()]
+      .filter((c) => c.agencyId === agencyId)
+      .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime() || a.id.localeCompare(b.id))
+      .map(clone);
+  }
+
+  // 92.5 An agency's balance, line by line.
+  private agencyLedger: AgencyLedgerEntry[] = [];
+
+  async listAgencyLedger(agencyId: string, limit: number): Promise<AgencyLedgerEntry[]> {
+    return this.agencyLedger
+      .filter((e) => e.agencyId === agencyId)
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime() || b.id.localeCompare(a.id))
+      .slice(0, limit)
+      .map(clone);
+  }
+
+  async agencyBalances(agencyId: string): Promise<Record<string, number>> {
+    const balances: Record<string, number> = {};
+    for (const e of this.agencyLedger) if (e.agencyId === agencyId) balances[e.currency] = (balances[e.currency] ?? 0) + e.amountCents;
+    return balances;
+  }
+
+  async addAgencyLedgerEntry(entry: AgencyLedgerEntry): Promise<boolean> {
+    if (!this.agencies.has(entry.agencyId)) return false;
+    if (entry.planPaymentId && this.agencyLedger.some((e) => e.planPaymentId === entry.planPaymentId)) return false;
+    this.agencyLedger.push(clone(entry));
+    return true;
+  }
+
+  async payFromAgencyBalance(entry: AgencyLedgerEntry, payment: PlanPayment): Promise<boolean> {
+    if (!this.agencies.has(entry.agencyId) || entry.amountCents >= 0) return false;
+    const balance = (await this.agencyBalances(entry.agencyId))[entry.currency] ?? 0;
+    if (balance + entry.amountCents < 0) return false;
+    this.planPayments.set(payment.id, clone(payment));
+    this.agencyLedger.push(clone({ ...entry, planPaymentId: payment.id }));
+    return true;
+  }
+
+  // 92.6 Clients' plans paid to their agency.
+  private agencySales = new Map<string, AgencySale>();
+
+  async createAgencySale(sale: AgencySale): Promise<void> {
+    if (sale.tokenHash && [...this.agencySales.values()].some((s) => s.tokenHash === sale.tokenHash)) throw new Error("Duplicate sale token");
+    this.agencySales.set(sale.id, clone(sale));
+  }
+
+  async getAgencySale(id: string): Promise<AgencySale | null> {
+    const sale = this.agencySales.get(id);
+    return sale ? clone(sale) : null;
+  }
+
+  async getAgencySaleByToken(tokenHash: string): Promise<AgencySale | null> {
+    const sale = [...this.agencySales.values()].find((s) => s.tokenHash === tokenHash);
+    return sale ? clone(sale) : null;
+  }
+
+  async listAgencySales(input: { agencyId?: string; clientId?: string; appId?: string; limit: number }): Promise<AgencySale[]> {
+    return [...this.agencySales.values()]
+      .filter((s) => (!input.agencyId || s.agencyId === input.agencyId) && (!input.clientId || s.clientId === input.clientId) && (!input.appId || s.appId === input.appId))
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime() || b.id.localeCompare(a.id))
+      .slice(0, input.limit)
+      .map(clone);
+  }
+
+  async settleAgencySale(id: string, patch: { status: "paid" | "cancelled" | "failed"; paymentId?: string | null; confirmedBy?: string | null }, now: Date): Promise<boolean> {
+    const sale = this.agencySales.get(id);
+    if (!sale || sale.status !== "pending") return false;
+    this.agencySales.set(id, {
+      ...sale,
+      status: patch.status,
+      paymentId: patch.paymentId ?? sale.paymentId,
+      confirmedBy: patch.confirmedBy ?? sale.confirmedBy,
+      paidAt: patch.status === "paid" ? now : sale.paidAt,
+    });
+    return true;
+  }
+
+  async startAgencySale(id: string, planPaymentId: string, now: Date): Promise<boolean> {
+    const sale = this.agencySales.get(id);
+    if (!sale || sale.status !== "paid" || sale.planPaymentId) return false;
+    if ([...this.agencySales.values()].some((s) => s.planPaymentId === planPaymentId)) return false;
+    this.agencySales.set(id, { ...sale, planPaymentId, startedAt: now });
+    return true;
+  }
+
+  // 92.11 Applications from the resellers page.
+  private agencyApplications = new Map<string, AgencyApplication>();
+
+  async createAgencyApplication(application: AgencyApplication): Promise<void> {
+    if (this.agencyApplications.has(application.id)) throw new Error("Duplicate agency application");
+    this.agencyApplications.set(application.id, clone(application));
+  }
+
+  async getAgencyApplication(id: string): Promise<AgencyApplication | null> {
+    const application = this.agencyApplications.get(id);
+    return application ? clone(application) : null;
+  }
+
+  async listAgencyApplications(input: { status?: AgencyApplicationStatus; limit: number }): Promise<AgencyApplication[]> {
+    return [...this.agencyApplications.values()]
+      .filter((a) => !input.status || a.status === input.status)
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime() || b.id.localeCompare(a.id))
+      .slice(0, input.limit)
+      .map(clone);
+  }
+
+  async countAgencyApplications(): Promise<Record<AgencyApplicationStatus, number>> {
+    const counts: Record<AgencyApplicationStatus, number> = { new: 0, contacted: 0, accepted: 0, declined: 0 };
+    for (const a of this.agencyApplications.values()) counts[a.status] += 1;
+    return counts;
+  }
+
+  async setAgencyApplicationStatus(id: string, patch: { status: AgencyApplicationStatus; by: string }, now: Date): Promise<boolean> {
+    const application = this.agencyApplications.get(id);
+    if (!application) return false;
+    this.agencyApplications.set(id, { ...application, status: patch.status, statusBy: patch.by, statusAt: now });
+    return true;
   }
 
   private appsOf(clientId: string): App[] {
@@ -2749,10 +2922,11 @@ export class MemoryStore implements DataStore {
     if (payment?.status === "pending") this.planPayments.set(id, { ...payment, status: "failed" });
   }
 
-  async listPlanPayments(input: { clientId?: string; appId?: string; id?: string; status?: PlanPaymentStatus; limit: number }): Promise<PlanPayment[]> {
+  async listPlanPayments(input: { clientId?: string; appId?: string; id?: string; status?: PlanPaymentStatus; agencyId?: string; limit: number }): Promise<PlanPayment[]> {
     return [...this.planPayments.values()]
       .filter(
         (p) =>
+          (!input.agencyId || p.agencyId === input.agencyId) &&
           (!input.clientId || p.clientId === input.clientId) &&
           (!input.appId || p.appId === input.appId) &&
           (!input.id || p.id === input.id) &&
@@ -8772,6 +8946,18 @@ export class MemoryStore implements DataStore {
       for (const [id, rating] of this.marketRatings) if (rating.clientId === clientId) this.marketRatings.delete(id);
       for (const app of [...this.apps.values(), ...this.deletedApps.values()]) if (app.clientId === clientId) this.cascadeApp(app.id);
       for (const license of this.licenses.values()) if (license.clientId === clientId) this.activations.delete(license.id);
+      // 92 An agency goes with its account, and its clients become Yallapp's own, as `on delete cascade` and `set null` do.
+      for (const [id, agency] of this.agencies) {
+        if (agency.clientId !== clientId) continue;
+        this.agencies.delete(id);
+        for (const client of this.clients.values()) if (client.agencyId === id) client.agencyId = null;
+        this.agencyLedger = this.agencyLedger.filter((e) => e.agencyId !== id);
+        for (const [saleId, sale] of this.agencySales) if (sale.agencyId === id) this.agencySales.delete(saleId);
+      }
+      // 92.5 A line keeps its amount when the client it paid for goes, without the client or the payment (`set null`).
+      for (const e of this.agencyLedger) if (e.clientId === clientId) e.clientId = null;
+      // 92.6 A client's sales go with it (`on delete cascade`).
+      for (const [saleId, sale] of this.agencySales) if (sale.clientId === clientId) this.agencySales.delete(saleId);
       // Their payments go with the client, as `on delete cascade` does: the caller keeps them first.
       for (const table of this.tables()) table.remove((row) => row.clientId === clientId);
       for (const [id, move] of this.appMoves) if (move.fromClientId === clientId || move.toClientId === clientId) this.appMoves.delete(id);
@@ -8780,6 +8966,8 @@ export class MemoryStore implements DataStore {
     }
     // Their sessions, two-step sign-in, phones, reset links and team memberships elsewhere.
     for (const table of this.tables()) table.remove((row) => row.userId === userId);
+    for (const e of this.agencyLedger) if (e.planPaymentId && !this.planPayments.has(e.planPaymentId)) e.planPaymentId = null;
+    for (const sale of this.agencySales.values()) if (sale.planPaymentId && !this.planPayments.has(sale.planPaymentId)) sale.planPaymentId = null;
     this.recoveryCodes.delete(userId);
     this.updateReads.delete(userId);
     this.users.delete(userId);
@@ -9382,7 +9570,7 @@ export class MemoryStore implements DataStore {
   /** Every table holding rows, but the records that outlive what they name (no foreign keys in MySQL). */
   private tables(): { rows(): Record<string, unknown>[]; remove(match: (row: Record<string, unknown>) => boolean): void }[] {
     // 106.11 The designers' ledger and payouts are kept like sales (no foreign key in MySQL either), whoever's account goes.
-    const kept = new Set<unknown>([this.appDeletions, this.keptBilling, this.accountDeletions, this.auditEntries, this.deletedApps, this.apps, this.platformSettings, this.designerLedger, this.designerPayouts]);
+    const kept = new Set<unknown>([this.appDeletions, this.keptBilling, this.accountDeletions, this.auditEntries, this.deletedApps, this.apps, this.platformSettings, this.designerLedger, this.designerPayouts, this.agencyLedger, this.agencySales]);
     const tables: { rows(): Record<string, unknown>[]; remove(match: (row: Record<string, unknown>) => boolean): void }[] = [];
     const isRow = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !(value instanceof Map) && !(value instanceof Set);
     for (const key of Object.keys(this) as (keyof this)[]) {
@@ -9411,6 +9599,8 @@ export class MemoryStore implements DataStore {
   /** Deletes an app and its rows as `on delete cascade` does; its plan payments stay, without their app (`set null`). */
   private cascadeApp(appId: string): void {
     for (const [id, payment] of this.planPayments) if (payment.appId === appId) this.planPayments.set(id, { ...payment, appId: null });
+    for (const e of this.agencyLedger) if (e.appId === appId) e.appId = null;
+    for (const sale of this.agencySales.values()) if (sale.appId === appId) sale.appId = null;
     for (const license of this.licenses.values()) if (license.appId === appId) this.activations.delete(license.id);
     for (const table of this.tables()) table.remove((row) => row.appId === appId);
     this.apps.delete(appId);

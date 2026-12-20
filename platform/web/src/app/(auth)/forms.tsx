@@ -23,7 +23,7 @@ function LangField({ lang }: { lang: Lang }) {
   return lang === DEFAULT_LANG ? null : <input type="hidden" name="lang" value={lang} />;
 }
 
-export function SignInForm({ notice, lang = DEFAULT_LANG, m }: { notice?: string } & FormText) {
+export function SignInForm({ notice, lang = DEFAULT_LANG, m, signUp = true }: { notice?: string; signUp?: boolean } & FormText) {
   const [state, action] = useActionState(signInAction, initialFormState);
   return (
     <form action={action} noValidate className={`${card} max-w-[440px] gap-5`}>
@@ -60,12 +60,15 @@ export function SignInForm({ notice, lang = DEFAULT_LANG, m }: { notice?: string
       <SubmitButton className="h-[50px] text-base" pendingText={m.signingIn}>
         {m.signIn}
       </SubmitButton>
-      <p className="m-0 text-center text-[15px] text-muted">
-        {m.newHere}{" "}
-        <Link href={localePath(lang, "/sign-up")} className="font-bold">
-          {m.createAccount}
-        </Link>
-      </p>
+      {/* 92.9 Not at an agency's address: its clients are added by the agency. */}
+      {signUp ? (
+        <p className="m-0 text-center text-[15px] text-muted">
+          {m.newHere}{" "}
+          <Link href={localePath(lang, "/sign-up")} className="font-bold">
+            {m.createAccount}
+          </Link>
+        </p>
+      ) : null}
     </form>
   );
 }

@@ -42,6 +42,10 @@ export async function payPlanAction(_: FormState, formData: FormData): Promise<F
     return { message: "You switched to another app in the meantime. Reload the page and check which app you're paying for.", values };
   }
   const store = await getStore();
+  // 92.6 A client under an active agency pays its agency (its plan page shows how), never Yallapp.
+  if (context.client.agencyId && (await store.getAgency(context.client.agencyId))?.status === "active") {
+    return { message: "Your plan is paid through your agency. Choose it on this page, under your agency's prices.", values };
+  }
   const plans = await getPlans(store);
   const plan = isPlan(values.plan) ? plans[values.plan] : null;
   // 133 The period the client chose, one the plan offers (its main one when none was sent).
