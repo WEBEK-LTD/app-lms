@@ -6,7 +6,7 @@ import { ReadOnly } from "@/components/read-only";
 import { can } from "@/lib/admin/permissions";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { latestRelease } from "@/lib/license/service";
 import { PLUGIN_PRODUCTS, type PluginProduct } from "@/lib/data/types";
 import { ReleaseForm } from "../forms";

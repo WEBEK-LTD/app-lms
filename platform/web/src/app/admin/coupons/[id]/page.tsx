@@ -1,7 +1,7 @@
 import { planNamesOf, plansInList } from "@/lib/plans";
 import { addonsOf } from "@/lib/addons/catalog";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { notFound } from "next/navigation";
 import { setCouponActiveAction } from "@/app/actions/admin-coupons";
 import { SubmitButton } from "@/components/form";

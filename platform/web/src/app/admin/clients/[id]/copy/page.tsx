@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { ReadOnly } from "@/components/read-only";
 import { appLabel } from "@/lib/app/label";
 import { can } from "@/lib/admin/permissions";

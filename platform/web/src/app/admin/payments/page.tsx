@@ -1,6 +1,6 @@
 import { appLabel } from "@/lib/app/label";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { releasePayoutAction } from "@/app/actions/admin";
 import { SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";

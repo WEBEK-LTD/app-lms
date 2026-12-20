@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { Badge, formatDateTime } from "@/components/ui";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";

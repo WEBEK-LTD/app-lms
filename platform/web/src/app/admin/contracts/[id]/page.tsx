@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { notFound } from "next/navigation";
 import { cancelContractAction, resendContractAction, saveAutoNoteAction, sendContractAction } from "@/app/actions/admin-contracts";
 import { ContractText } from "@/components/contract-text";

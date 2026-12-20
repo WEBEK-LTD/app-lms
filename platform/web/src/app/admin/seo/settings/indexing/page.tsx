@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { ReadOnly } from "@/components/read-only";
 import { Badge, Section } from "@/components/ui";
 import { IMPORTANT_KINDS, KIND_NAMES, SEO_KINDS } from "@/lib/seo-bot/site-settings";

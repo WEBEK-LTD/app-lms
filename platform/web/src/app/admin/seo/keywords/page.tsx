@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { Icon } from "@/components/icon";
 import { Badge, btn, Card, EmptyState, formatDateTime, Notice } from "@/components/ui";
 import { LANG_INFO, type Lang } from "@/i18n/config";

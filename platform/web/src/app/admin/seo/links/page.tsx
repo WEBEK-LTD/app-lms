@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { Icon } from "@/components/icon";
 import { Card, EmptyState, formatDateTime } from "@/components/ui";
 import { LANGS, type Lang } from "@/i18n/config";

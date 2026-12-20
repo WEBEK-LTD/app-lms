@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { adminGrantYallaYearAction, adminIssueYallaCodeAction, adminReleaseYallaSiteAction, adminRevokeYallaCodeAction, adminSuspendYallaCodeAction } from "@/app/actions/admin-yalla";
 import { SubmitButton } from "@/components/form";
 import { Badge, formatDate } from "@/components/ui";

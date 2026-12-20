@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { deleteAddonAction, updateAddonTaskAction } from "@/app/actions/admin-addons";
 import { SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";

@@ -1,6 +1,6 @@
 import { planNamesOf } from "@/lib/plans";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { notFound } from "next/navigation";
 import { deleteAnnouncementAction, emailAnnouncementAction, endAnnouncementAction } from "@/app/actions/admin-announcements";
 import { SubmitButton } from "@/components/form";

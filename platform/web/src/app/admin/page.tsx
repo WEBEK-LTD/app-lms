@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { redirect } from "next/navigation";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";

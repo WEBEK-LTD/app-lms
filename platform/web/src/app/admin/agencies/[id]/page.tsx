@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { notFound } from "next/navigation";
 import { adjustAgencyBalanceAction, endAgencyAction, moveClientToAgencyAction, recordAgencyTopUpAction, removeClientFromAgencyAction, saveAgencyAction } from "@/app/actions/admin-agencies";
 import { AdminTitle } from "@/app/admin/title";

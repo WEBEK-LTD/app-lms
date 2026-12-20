@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import type { ReactNode } from "react";
 import { undoSeoChangeAction } from "@/app/actions/admin-seo";
 import { checkSpeedNowAction, pageLockAction, pageSwitchAction, releasePageAction } from "@/app/actions/admin-seo-pages";

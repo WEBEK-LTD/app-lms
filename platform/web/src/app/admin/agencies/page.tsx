@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { makeAgencyAction } from "@/app/actions/admin-agencies";
 import { AdminTitle } from "@/app/admin/title";
 import { SubmitButton } from "@/components/form";

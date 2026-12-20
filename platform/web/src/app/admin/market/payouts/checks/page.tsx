@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { Icon } from "@/components/icon";
 import { PageHeader } from "@/app/admin/title";
 import { formatDateTime } from "@/components/ui";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { undoSeoChangeAction } from "@/app/actions/admin-seo";
 import { Icon } from "@/components/icon";
 import { Badge, btn, formatDateTime } from "@/components/ui";

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Logo } from "@/components/brand";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { Icon } from "@/components/icon";
 import { SignOutButton } from "@/components/sign-out";
 import { ThemeSwitch } from "@/components/theme-switch";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { buildDemoAction, setDemoDownloadAction } from "@/app/actions/admin-demos";
 import { manageClientAction } from "@/app/actions/admin";
 import { BuildBadge } from "@/components/build-status";

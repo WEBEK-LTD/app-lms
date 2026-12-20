@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { setAccountManagerAction, updateCallAction } from "@/app/actions/admin-account-managers";
 import { SubmitButton } from "@/components/form";
 import { Badge } from "@/components/ui";

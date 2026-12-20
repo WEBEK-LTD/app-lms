@@ -1,6 +1,6 @@
 import { appLabel } from "@/lib/app/label";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { markBuildFailedAction } from "@/app/actions/admin-builds";
 import { BuildBadge } from "@/components/build-status";
 import { BuildCause } from "@/app/admin/builds/build-cause";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { requireAdmin } from "@/lib/auth/session";
 import { ensureDefaultTemplates, newestTemplates, partyReady, yallappParty } from "@/lib/contracts/service";
 import { getStore } from "@/lib/data";

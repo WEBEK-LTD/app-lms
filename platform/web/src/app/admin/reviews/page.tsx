@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { deleteReviewAction, hideReviewAction, moveReviewAction } from "@/app/actions/admin-reviews";
 import { ReadOnly } from "@/components/read-only";
 import { ReviewsSection } from "@/components/reviews-section";

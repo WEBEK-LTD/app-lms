@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Notice } from "@/components/ui";
 import { tabClass, tabsBox } from "@/app/admin/kit";

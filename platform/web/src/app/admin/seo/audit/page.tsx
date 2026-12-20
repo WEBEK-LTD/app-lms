@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { Badge, EmptyState, formatDateTime } from "@/components/ui";
 import { LANG_INFO, LANGS, type Lang } from "@/i18n/config";
 import { requireAdmin } from "@/lib/auth/session";

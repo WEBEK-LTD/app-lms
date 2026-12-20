@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { Badge, formatDateTime, Notice } from "@/components/ui";
 import { DELETION_DAYS, DELETION_WAIT_DAYS } from "@/lib/account/deletion";
 import { deletionDueAt } from "@/lib/account/purge";

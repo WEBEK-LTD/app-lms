@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { purgeDeletedAppAction, restoreDeletedAppAction } from "@/app/actions/admin-deleted-apps";
 import { SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
