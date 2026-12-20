@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { checkSpeedNowAction } from "@/app/actions/admin-seo-pages";
 import { Icon } from "@/components/icon";
 import { btn, Card, EmptyState, formatDate, Notice } from "@/components/ui";

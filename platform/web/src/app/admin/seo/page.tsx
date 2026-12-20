@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import type { ReactNode } from "react";
 import { SERIES_COLORS, TrendChart } from "@/components/analytics-charts";
 import { Icon } from "@/components/icon";

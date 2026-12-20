@@ -1,5 +1,5 @@
 import { isLifetimeEnd } from "@/lib/billing/periods";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import {
   manageClientAction,
   regenerateKeyAction,

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { setAgencyApplicationStatusAction } from "@/app/actions/admin-agencies";
 import { EmptyRow, TabLinks } from "@/app/admin/kit";
 import { AdminTitle } from "@/app/admin/title";

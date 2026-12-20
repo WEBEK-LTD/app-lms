@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";

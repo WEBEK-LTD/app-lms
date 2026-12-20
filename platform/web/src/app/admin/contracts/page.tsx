@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { retryContractSyncAction, sendToCurrentSubscribersAction } from "@/app/actions/admin-contracts";
 import { Icon } from "@/components/icon";
 import { ConfirmSubmit } from "@/components/studio-market/confirm";

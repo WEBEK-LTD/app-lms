@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import type { ReactNode } from "react";
 import { CopyButton } from "@/components/copy-button";
 import { Icon } from "@/components/icon";

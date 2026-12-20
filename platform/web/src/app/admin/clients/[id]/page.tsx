@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { notFound, redirect } from "next/navigation";
 import { manageClientAction, reinstateClientAction, suspendClientAction } from "@/app/actions/admin";
 import { sendPasswordLinkAction } from "@/app/actions/admin-clients";

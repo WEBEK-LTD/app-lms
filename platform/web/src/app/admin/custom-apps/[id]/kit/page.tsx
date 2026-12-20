@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/icon";
 import { ReadOnly } from "@/components/read-only";

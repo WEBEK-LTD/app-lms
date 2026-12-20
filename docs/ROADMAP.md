@@ -5741,7 +5741,9 @@ The admin felt heavy: Netlify's request log showed every admin page opened follo
 | Done | What | Tests |
 | --- | --- | --- |
 | [x] | 279.1 The admin menu's links aren't loaded ahead (`prefetch={false}`, `app/admin/nav.tsx`): a page is asked for when it's opened, once | — |
-| [ ] | 279.2 On the live site after the deploy: an admin page opened makes one request, not about 60 (Netlify's request log) | — |
+| [x] | 279.2 On the live site after the deploy (Netlify's request log): the menu's pages are no longer loaded. Opening the overview on 19 December made one page request and then about twenty more, every one a link on the overview itself (clients by filter, builds by status, payments, publishing, watching, audit), none of the menu's other pages; and a live campaign report, refreshed every 10 seconds, loaded its two header links (Watching, Email campaigns) again on each refresh: 376 refreshes, 376 of each in a week | — |
+| [x] | 279.3 Admin's links are never loaded ahead: `app/admin/link.tsx` is Next's Link with `prefetch` off unless a page asks for it, and every admin file takes its Link from there (89 files), so a page is asked for when it's opened and a refresh asks for its own page only | `phase279-admin-links.test.ts` |
+| [ ] | 279.4 On the live site after the deploy: opening the overview makes one request, and a live campaign report one per refresh (Netlify's request log) | — |
 
 ## Phase 280: Admin › SEO › Settings, complete
 

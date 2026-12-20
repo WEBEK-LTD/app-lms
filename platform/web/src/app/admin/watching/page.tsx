@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { resolveAlertAction } from "@/app/actions/admin-watching";
 import { Icon } from "@/components/icon";
 import { can } from "@/lib/admin/permissions";

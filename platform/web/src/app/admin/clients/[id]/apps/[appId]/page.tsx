@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { notFound } from "next/navigation";
 import { manageClientAction } from "@/app/actions/admin";
 import { Icon } from "@/components/icon";

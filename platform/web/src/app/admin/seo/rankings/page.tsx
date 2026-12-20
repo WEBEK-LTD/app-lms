@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { SERIES_COLORS, TrendChart } from "@/components/analytics-charts";
 import { Icon } from "@/components/icon";
 import { btn, Card, EmptyState } from "@/components/ui";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { notFound } from "next/navigation";
 import { resetSiteContentAction } from "@/app/actions/admin-content";
 import { SubmitButton } from "@/components/form";

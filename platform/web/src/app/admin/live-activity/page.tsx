@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { deleteLiveEntryAction, hideLiveEntryAction } from "@/app/actions/admin-live";
 import { ReadOnly } from "@/components/read-only";
 import { Badge, btn, formatDate } from "@/components/ui";

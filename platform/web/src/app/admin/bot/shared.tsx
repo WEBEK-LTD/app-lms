@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import type { ReactNode } from "react";
 import { AdminTitle } from "@/app/admin/title";
 import { tabClass, tabsBox } from "@/app/admin/kit";

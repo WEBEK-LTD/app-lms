@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui";
 import { can } from "@/lib/admin/permissions";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { appLabel } from "@/lib/app/label";
 import { accountCounts, appAccountId, DEFAULT_ACCOUNT_LIMIT, pickAccount, readAccounts } from "@/lib/publishing/accounts";
 import { publishingTeamEmail } from "@/lib/publishing/service";

@@ -1,7 +1,7 @@
 import { planNamesOf, plansInList } from "@/lib/plans";
 import { addonsOf } from "@/lib/addons/catalog";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { Icon } from "@/components/icon";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";

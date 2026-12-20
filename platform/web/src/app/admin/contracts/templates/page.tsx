@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { setTemplateReviewAction } from "@/app/actions/admin-contracts";
 import { Badge, btn } from "@/components/ui";
 import { requireAdmin } from "@/lib/auth/session";

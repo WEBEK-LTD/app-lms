@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { Icon } from "@/components/icon";
 import { DeleteButton } from "@/components/mailing/list-actions";
 import { btn, formatDateTime } from "@/components/ui";

@@ -9,7 +9,7 @@ import { requireAdmin } from "@/lib/auth/session";
 import { centsToDecimal } from "@/lib/catalog/money";
 import { getStore } from "@/lib/data";
 import type { SwitchesSetting } from "@/lib/data/types";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { Icon } from "@/components/icon";
 import {
   cleanLimitDefs,

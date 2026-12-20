@@ -1,6 +1,6 @@
 import { planNamesOf } from "@/lib/plans";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { Icon } from "@/components/icon";
 import { announcementFormValues, audienceOptions } from "@/lib/announcements";
 import { requireAdmin } from "@/lib/auth/session";

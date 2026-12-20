@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { Icon } from "@/components/icon";
 import { ItemList, ItemRow, Stat, StatRow } from "@/components/page-kit";
 import { ListBar } from "@/components/page-kit-c";

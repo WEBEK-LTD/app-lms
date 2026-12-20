@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { Icon } from "@/components/icon";
 import { btn, formatDateTime } from "@/components/ui";
 import { AUDIT_ACTIONS, AUDIT_TARGETS, auditActionLabel } from "@/lib/admin/audit-actions";

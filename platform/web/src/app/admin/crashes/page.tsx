@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { setCrashStatusAction } from "@/app/actions/admin-crashes";
 import { SubmitButton } from "@/components/form";
 import { Badge, formatDateTime } from "@/components/ui";

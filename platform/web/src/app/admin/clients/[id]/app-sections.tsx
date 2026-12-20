@@ -1,5 +1,5 @@
 import { isLifetimeEnd } from "@/lib/billing/periods";
-import Link from "next/link";
+import Link from "@/app/admin/link";
 import { manageClientAction, regenerateKeyAction, releaseClientSiteAction, setHostedApiAction } from "@/app/actions/admin";
 import { addStoragePackAction, deleteAppUserAction, removeStoragePackAction, rerunBuildAction, resendLicenseEmailAction, signOutAppUserAction } from "@/app/actions/admin-clients";
 import { BuildBadge } from "@/components/build-status";
