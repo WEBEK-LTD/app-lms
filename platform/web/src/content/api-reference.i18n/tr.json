@@ -2471,6 +2471,16 @@
    "summary": "Tek bir butik",
    "description": "Roadmap 289. Mağazanın butiklerinden biri değilse ya da gizli veya duraklatılmışsa bulunamaz (404).",
    "source": "dd2bc77e"
+  },
+  "getStoreWheel": {
+   "summary": "Mağazanın şans çarkı",
+   "description": "Roadmap 289.15. Ürünleri Yallapp'ta tutulan bir mağazanın şans çarkı (Mağaza › Şans çarkı): sırasıyla 4 ila 8 dilimi, her biri etiketi ve ödülüyle (minimum siparişiyle birlikte yüzde ya da tutar indirimi veya `none`), şansları asla gönderilmez. Sahibi çarkı kapattığında ya da bugün çarkın günleri dışındayken `open` false olur (ve `slices` boş). Giriş yapmış müşteri için: şimdi çevirebilir mi (`can_spin`), ne zaman yeniden çevirebilir (`next_spin_at`) ve koduyla birlikte son çevirmesi. Çevirmek `POST /me/wheel/spin` ile yapılır.",
+   "source": "18e532bc"
+  },
+  "spinStoreWheel": {
+   "summary": "Mağazanın çarkını çevir",
+   "description": "Roadmap 289.15. Sunucu dilimi sahibin belirlediği şanslara göre seçer ve çevirmeyi kaydeder. Ödül, müşteri için oluşturulan bir kupondur: kendine ait bir kod, tek kullanımlık, çarkın gün sayısı kadar geçerli (`expires_at`); sepette her kupon gibi uygulanır (`CartInput.coupon`). Ödül yoksa: `won` false ve kod yok. Uygulama çarkı `slice_index` dilimine çevirir. Müşterinin sırası gelmediğinde (sahibin seçtiği gibi bir kez, 24 saatte bir ya da 7 günde bir) `already_spun` (409, `details.next_spin_at`: ne zaman yeniden çevirebileceği, hiç çeviremeyecekse null); çark kapalıyken ya da günleri dışındayken `wheel_closed` (409).",
+   "source": "e99ea6bd"
   }
  }
 }

@@ -881,6 +881,14 @@
       "description": "WooCommerce products, the cart and the checkout hand-off, for Store apps. The cart lives in the app; the order is placed on the site's own checkout, opened with a one-time link that fills the WooCommerce cart.",
       "endpoints": [
         {
+          "id": "spinStoreWheel",
+          "method": "POST",
+          "path": "/me/wheel/spin",
+          "summary": "Spin the shop's wheel",
+          "description": "Roadmap 289.15. The server picks the slice, by the owner's chances, and records the spin. A prize is a coupon made for the customer: a code of its own, one use, valid for the wheel's days (`expires_at`); it applies in the cart as any coupon (`CartInput.coupon`). No prize: `won` false and no code. The app turns the wheel to `slice_index`. `already_spun` (409, `details.next_spin_at`: when they can again, null for never) when the customer's turn isn't due (once ever, once every 24 hours or once every 7 days, as the owner chose); `wheel_closed` (409) while the wheel is off or outside its days.",
+          "access": "signed-in"
+        },
+        {
           "id": "listCurrencies",
           "method": "GET",
           "path": "/currencies",
@@ -1102,6 +1110,14 @@
           "path": "/store/coupons",
           "summary": "The coupons the shop shows in the app",
           "description": "Roadmap 131. Coupons the owner marked \"Show in the app\" that are valid now (started, not ended, not used up), for the coupon element. The customer still types or pastes the code in the cart (`CartInput.coupon`). WordPress: WooCommerce coupons ticked \"Show in the app\" (plugin 0.4.44 and later). At most 20.",
+          "access": "optional"
+        },
+        {
+          "id": "getStoreWheel",
+          "method": "GET",
+          "path": "/store/wheel",
+          "summary": "The shop's spin wheel",
+          "description": "Roadmap 289.15. The spin wheel of a shop whose products are kept in Yallapp (Store › Spin wheel): its 4 to 8 slices in their order, each with its label and prize (a share or an amount off, with its minimum order, or `none`), never their chances. `open` is false (and `slices` empty) while the owner has it off or outside its days. For the signed-in customer, whether they can spin now (`can_spin`), when they can again (`next_spin_at`) and their latest spin with its code. Spinning is `POST /me/wheel/spin`.",
           "access": "optional"
         },
         {
