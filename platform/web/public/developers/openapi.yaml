@@ -17638,7 +17638,7 @@ components:
         currency: { type: string, pattern: '^[A-Z]{3}$', example: TRY }
         display: { $ref: '#/components/schemas/DisplayMoney' }
         percent_off: { type: integer, minimum: 0, maximum: 100, example: 30 }
-        label: { type: string, maxLength: 60, description: "\"Group price ₺350\" in the language asked for: a card's `group` bind.", example: Group price ₺350 }
+        label: { type: string, maxLength: 60, description: "\"Group price ₺350\" in the language asked for: a card's `group_price` element.", example: Group price ₺350 }
         size: { type: integer, minimum: 2, maximum: 50, description: "How many customers complete a group." }
         members: { type: integer, minimum: 0, description: "How many joined the open group; 0 without one." }
         places_left: { type: integer, minimum: 0 }
