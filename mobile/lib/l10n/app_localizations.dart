@@ -22717,6 +22717,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name}: {amount}'**
   String boutiqueSubtotal(String name, String amount);
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Spin the wheel'**
+  String get wheelTitle;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Win a discount code for your next order.'**
+  String get wheelBannerText;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Spin'**
+  String get wheelBannerButton;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'One spin. Every prize is a discount code for one order.'**
+  String get wheelRuleOnce;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'One spin a day. Every prize is a discount code for one order.'**
+  String get wheelRuleDay;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'One spin a week. Every prize is a discount code for one order.'**
+  String get wheelRuleWeek;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Spin'**
+  String get wheelSpin;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to spin'**
+  String get wheelSignIn;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Next spin: {when}'**
+  String wheelNextSpin(String when);
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve had your spin.'**
+  String get wheelNoMoreSpins;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'You won: {label}'**
+  String wheelWon(String label);
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'No prize this time'**
+  String get wheelNoPrizeTitle;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for playing.'**
+  String get wheelNoPrizeMessage;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% off your order'**
+  String wheelPercentOff(int percent);
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} off your order'**
+  String wheelAmountOff(String amount);
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'On orders of {amount} or more'**
+  String wheelMinOrder(String amount);
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Your code'**
+  String get wheelYourCode;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'For one order, until {date}'**
+  String wheelCodeUntil(String date);
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'This code has expired.'**
+  String get wheelCodeExpired;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get wheelCopy;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get wheelCopied;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Use in cart'**
+  String get wheelUseInCart;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'The wheel is resting'**
+  String get wheelClosedTitle;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'There\'s no wheel to spin right now. Check back soon.'**
+  String get wheelClosedMessage;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Your latest prize'**
+  String get wheelLastPrize;
+
+  /// 289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.
+  ///
+  /// In en, this message translates to:
+  /// **'Prize wheel: {labels}'**
+  String wheelSemantics(String labels);
 }
 
 class _AppLocalizationsDelegate

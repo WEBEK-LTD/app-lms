@@ -799,6 +799,16 @@ abstract class YallappApi {
   /// 289 One boutique (`GET /store/vendors/{id}`); not found when it is gone.
   Future<StoreVendor> getStoreVendor(int vendorId);
 
+  /// 289.15 The shop's spin wheel (`GET /store/wheel`): its slices without
+  /// their chances, and whether the signed-in customer can spin now; not
+  /// found for a shop without one (and an older server).
+  Future<StoreWheel> getStoreWheel();
+
+  /// 289.15 Spins the wheel (`POST /me/wheel/spin`): the server picks the
+  /// slice and makes the prize's code. Throws `already_spun` (409, with
+  /// `details.next_spin_at`), `wheel_closed` (409) and `rate_limited` (429).
+  Future<WheelSpin> spinStoreWheel();
+
   /// 211 Sends a trade-in request (the old device, its grade and how to
   /// reach the customer); the answer is the shop's estimate, formatted.
   /// `invalid_answers` carries a message for each field to change.
@@ -2736,6 +2746,20 @@ class HttpYallappApi implements YallappApi {
     (json) =>
         StoreVendor.tryParse(json['vendor']) ??
         (throw const FormatException('vendor')),
+  );
+
+  @override
+  Future<StoreWheel> getStoreWheel() =>
+      // Signed in when the customer is: whether they can spin, their last spin.
+      _get('/store/wheel', _optional, StoreWheel.fromJson);
+
+  @override
+  Future<WheelSpin> spinStoreWheel() => _send(
+    'POST',
+    '/me/wheel/spin',
+    _required,
+    (data) => WheelSpin.fromJson(asJson(data)),
+    body: const <String, Object?>{},
   );
 
   @override

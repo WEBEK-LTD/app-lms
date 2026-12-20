@@ -75,6 +75,8 @@ import 'studio_delivery_slots.dart';
 import 'studio_tech.dart';
 import 'studio_listing_filters.dart';
 import 'studio_boutiques.dart';
+// 289.15
+import '../../store/widgets/wheel_widgets.dart';
 
 /// 103R A page designed in Yallapp Studio, drawn from its tree of elements:
 /// rows, columns, layers, grids and sliders sized to fill, hug or a fixed
@@ -1358,6 +1360,8 @@ class StudioNodeView extends ConsumerWidget {
       StudioNodeType.listingFilters => StudioListingFilters.shows(ref),
       // 289 A store's boutiques, once it has some.
       StudioNodeType.boutiques => StudioBoutiquesView.shows(ref),
+      // 289.15 The shop's spin wheel, while it's open.
+      StudioNodeType.spinWheel => StudioWheelBanner.shows(ref),
       StudioNodeType.form =>
         node.form != null && PageBlockView.shows(node.form!, ref),
       StudioNodeType.search => PageBlockView.shows(_searchBlock(node, ''), ref),
@@ -1378,6 +1382,8 @@ class StudioNodeView extends ConsumerWidget {
     StudioNodeType.coupon,
     // 289
     StudioNodeType.boutiques,
+    // 289.15
+    StudioNodeType.spinWheel,
   };
 
   /// 178 A row or column whose every child is live ([_live], or a row or
@@ -2099,6 +2105,9 @@ class StudioNodeView extends ConsumerWidget {
           title: _text(context),
           color: color,
         );
+      case StudioNodeType.spinWheel:
+        // 289.15 The shop's spin wheel's banner.
+        return StudioWheelBanner(title: _text(context), color: color);
       case StudioNodeType.productGallery ||
           StudioNodeType.productTitle ||
           StudioNodeType.productPrice ||

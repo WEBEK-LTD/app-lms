@@ -15908,5 +15908,144 @@
         "type": "String"
       }
     }
+  },
+  "wheelTitle": "Spin the wheel",
+  "@wheelTitle": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelBannerText": "Win a discount code for your next order.",
+  "@wheelBannerText": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelBannerButton": "Spin",
+  "@wheelBannerButton": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelRuleOnce": "One spin. Every prize is a discount code for one order.",
+  "@wheelRuleOnce": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelRuleDay": "One spin a day. Every prize is a discount code for one order.",
+  "@wheelRuleDay": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelRuleWeek": "One spin a week. Every prize is a discount code for one order.",
+  "@wheelRuleWeek": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelSpin": "Spin",
+  "@wheelSpin": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelSignIn": "Sign in to spin",
+  "@wheelSignIn": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelNextSpin": "Next spin: {when}",
+  "@wheelNextSpin": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "wheelNoMoreSpins": "You've had your spin.",
+  "@wheelNoMoreSpins": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelWon": "You won: {label}",
+  "@wheelWon": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "wheelNoPrizeTitle": "No prize this time",
+  "@wheelNoPrizeTitle": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelNoPrizeMessage": "Thanks for playing.",
+  "@wheelNoPrizeMessage": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelPercentOff": "{percent}% off your order",
+  "@wheelPercentOff": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "wheelAmountOff": "{amount} off your order",
+  "@wheelAmountOff": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wheelMinOrder": "On orders of {amount} or more",
+  "@wheelMinOrder": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wheelYourCode": "Your code",
+  "@wheelYourCode": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelCodeUntil": "For one order, until {date}",
+  "@wheelCodeUntil": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "wheelCodeExpired": "This code has expired.",
+  "@wheelCodeExpired": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelCopy": "Copy",
+  "@wheelCopy": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelCopied": "Code copied",
+  "@wheelCopied": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelUseInCart": "Use in cart",
+  "@wheelUseInCart": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelClosedTitle": "The wheel is resting",
+  "@wheelClosedTitle": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelClosedMessage": "There's no wheel to spin right now. Check back soon.",
+  "@wheelClosedMessage": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelLastPrize": "Your latest prize",
+  "@wheelLastPrize": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelSemantics": "Prize wheel: {labels}",
+  "@wheelSemantics": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.",
+    "placeholders": {
+      "labels": {
+        "type": "String"
+      }
+    }
   }
 }
