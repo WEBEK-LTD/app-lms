@@ -102,6 +102,7 @@ export async function StudioConsole({ context, text, children, notice }: { conte
   const subpages = [
     { href: "/studio/project/catalog/categories", label: t("shop.categories") },
     { href: "/studio/project/catalog/coupons", label: t("shop.coupons") },
+    { href: "/studio/project/catalog/offers", label: t("offers.tab") },
     { href: "/studio/project/catalog/delivery", label: t("shop.pickupDelivery") },
     { href: "/studio/project/catalog/settings", label: t("manage.settings") },
     // 175 Products › Import as well.

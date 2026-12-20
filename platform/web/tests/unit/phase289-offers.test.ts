@@ -16,6 +16,7 @@ import {
   withMainCategories,
   type OfferLine,
 } from "@/lib/catalog/offers";
+import { knownTranslator } from "@/i18n/dashboard";
 import { orderAmountsJson } from "@/lib/catalog/order-amounts";
 import { newOrderMailValues } from "@/lib/catalog/payment";
 import { encryptPaymentKeys } from "@/lib/catalog/settings";
@@ -304,6 +305,37 @@ describe("289.14 the dashboard's offer form", () => {
     const saved = offer({ percent: 30, scope: "products", productIds: [3, 4], endsAt: new Date("2026-11-01T23:59:59Z") });
     expect(offerFormValues(saved)).toMatchObject({ buy: "2", get: "1", kind: "percent", percent: "30", scope: "products", productIds: "3,4", endsOn: "2026-11-01", startsOn: "" });
     expect(parseOfferForm(offerFormValues(saved), NOW)).toMatchObject({ ok: true, value: { percent: 30, productIds: [3, 4] } });
+  });
+});
+
+describe("289.14 the form's messages in the dashboard's languages", () => {
+  it("translates every message the form and its actions give", () => {
+    const messages = [
+      ...["buy", "get", "percent", "productIds", "categoryId", "endsOn"].flatMap((field) => {
+        const over: Record<string, Record<string, string>> = {
+          buy: { buy: "1" },
+          get: { get: "0" },
+          percent: { kind: "percent", percent: "0" },
+          productIds: { scope: "products" },
+          categoryId: { scope: "category" },
+          endsOn: { endsOn: "2026-10-01" },
+        };
+        const parsed = parseOfferForm({ buy: "2", get: "1", kind: "free", scope: "all", ...over[field] }, NOW);
+        return parsed.ok ? [] : Object.values(parsed.errors);
+      }),
+      ...Object.values((parseOfferForm({ buy: "2", get: "1", startsOn: "2026-11-02", endsOn: "2026-11-01" }, NOW) as { errors: Record<string, string> }).errors),
+      ...Object.values((parseOfferForm({ buy: "2", get: "1", startsOn: "soon" }, NOW) as { errors: Record<string, string> }).errors),
+      "You can have up to 50 offers.",
+      "Offer added.",
+      "Offer saved.",
+      "This offer doesn't exist anymore.",
+    ];
+    expect(messages).toHaveLength(12);
+    for (const lang of ["ar", "tr"] as const) {
+      const k = knownTranslator(lang);
+      for (const message of messages) expect(k(message), `${lang}: ${message}`).not.toBe(message);
+    }
+    expect(knownTranslator("tr")("Enter how many to buy, from 2 to 10.")).toBe("Kaç ürün alınacağını 2 ile 10 arasında girin.");
   });
 });
 
