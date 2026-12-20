@@ -30,7 +30,7 @@ const FONT_FILES: Record<string, Record<Weight, string>> = {
   "IBM Plex Sans Arabic": { 500: "IBMPlexSansArabic-Medium.ttf", 800: "IBMPlexSansArabic-Bold.ttf" },
 };
 
-async function loadFonts(families: string[]): Promise<Font[] | undefined> {
+export async function loadFonts(families: string[]): Promise<Font[] | undefined> {
   try {
     return await Promise.all(
       families.flatMap((name) =>
@@ -51,7 +51,7 @@ function titleSize(title: string): number {
 }
 
 /** Text in a box: as it is, or for Arabic one word per item in a right-to-left row (the renderer only lays out left to right). */
-function Text({ value, rtl, style, wrap = true }: { value: string; rtl: boolean; style: CSSProperties; wrap?: boolean }): ReactNode {
+export function Text({ value, rtl, style, wrap = true }: { value: string; rtl: boolean; style: CSSProperties; wrap?: boolean }): ReactNode {
   if (!rtl) return <div style={{ display: "flex", ...style }}>{value}</div>;
   // 55 A short label stays on one line: a wrapping row would shrink to its widest word.
   return (

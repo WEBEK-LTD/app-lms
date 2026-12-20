@@ -1,0 +1,772 @@
+/*
+ * 290 The cards' pages (src/site/card/pages.tsx): /card and /card/{slug}.
+ * Made for a phone held after a tap: one column, big targets, the brand's
+ * colours (Midnight, Ivory, one Ember dot), hairlines and solid fills only
+ * (no glow, no gradient). The page follows the phone's dark mode through the
+ * site's tokens; the night band at the top is the same in both. Things come
+ * in one after another and buttons give a little when pressed, only for
+ * people who haven't asked for less motion.
+ */
+
+.nc {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--color-ivory);
+  color: var(--color-midnight);
+  overflow-x: clip;
+}
+.nc-wrap {
+  position: relative;
+  max-width: 600px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+@media (min-width: 640px) {
+  .nc-wrap {
+    padding-inline: 24px;
+  }
+}
+
+/* The night band: the brand, the way back and the languages, then the card's face. */
+.nc-hero {
+  position: relative;
+  overflow: hidden;
+  background: #0e0d24;
+  color: #f4efe6;
+  padding-bottom: 76px;
+  border-bottom: 1px solid transparent;
+}
+/* A fine grid of lines, like the card's own texture. */
+.nc-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M44 0H0v44' fill='none' stroke='%23ffffff' stroke-opacity='.045'/%3E%3C/svg%3E");
+  background-size: 44px 44px;
+  pointer-events: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):has([data-site-theme]) .nc-hero {
+    border-bottom-color: #2e2c4a;
+  }
+}
+:root[data-theme="dark"]:has([data-site-theme]) .nc-hero {
+  border-bottom-color: #2e2c4a;
+}
+.nc-hero :focus-visible {
+  outline-color: #f4efe6;
+}
+.nc-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+}
+.nc-brand {
+  display: flex;
+  border-radius: 6px;
+}
+.nc-brand img {
+  display: block;
+  height: 26px;
+  width: auto;
+}
+.nc-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  margin-inline-start: -10px;
+  padding-inline: 10px 14px;
+  border-radius: 999px;
+  color: #f4efe6;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.nc-back:hover {
+  color: #ffffff;
+  background: rgb(255 255 255 / 0.06);
+}
+
+.nc-langs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #2e2c4a;
+  border-radius: 999px;
+  background: #18172f;
+}
+.nc-lang {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 32px;
+  padding-inline: 10px;
+  border-radius: 999px;
+  color: #c9c6dc;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+.nc-lang:hover {
+  color: #ffffff;
+}
+.nc-lang[aria-current="true"] {
+  background: #f4efe6;
+  color: #0e0d24;
+}
+
+/* /card: the welcome. */
+.nc-hub-intro {
+  padding-top: 28px;
+}
+.nc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #c9c6dc;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.nc-hub-title {
+  margin: 14px 0 0;
+  font-size: 40px;
+  line-height: 1.04;
+  font-weight: 800;
+  letter-spacing: -1.4px;
+  text-wrap: balance;
+}
+.nc-hub-line {
+  margin: 14px 0 0;
+  max-width: 30em;
+  color: #c9c6dc;
+  font-size: 16.5px;
+  line-height: 1.55;
+}
+@media (min-width: 640px) {
+  .nc-hub-title {
+    font-size: 52px;
+    letter-spacing: -1.8px;
+  }
+}
+
+/* /card/{slug}: the card's face. */
+.nc-hero-card {
+  padding-bottom: 68px;
+}
+.nc-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 12px;
+  text-align: center;
+}
+.nc-photo {
+  display: flex;
+  width: 112px;
+  height: 112px;
+  overflow: hidden;
+  background: #24223f;
+  box-shadow:
+    0 0 0 4px #0e0d24,
+    0 0 0 5px rgb(244 239 230 / 0.16);
+}
+.nc-name {
+  margin: 20px 0 0;
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  text-wrap: balance;
+}
+.nc-role {
+  margin: 8px 0 0;
+  max-width: 28em;
+  color: #c9c6dc;
+  font-size: 16px;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.nc-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 10px 0 0;
+  color: #9a96a6;
+  font-size: 14px;
+}
+
+/* Photos and logos: round for a person, a soft square for a company; initials when there's none. */
+.is-person {
+  border-radius: 999px;
+}
+.is-logo {
+  border-radius: 26%;
+}
+.nc-photo img,
+.nc-tile-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.nc-mono {
+  align-items: center;
+  justify-content: center;
+  background: #34314f;
+  color: #f4efe6;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.nc-photo.nc-mono {
+  font-size: 38px;
+}
+
+/* What follows the band, over its edge. */
+.nc-body {
+  margin-top: -44px;
+  padding-bottom: 24px;
+}
+
+/* The tiles of /card. */
+.nc-tiles {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nc-tile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 104px;
+  padding: 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 22px;
+  background: var(--color-white);
+  color: var(--color-midnight);
+  text-decoration: none;
+  box-shadow:
+    0 1px 2px rgb(14 13 36 / 0.05),
+    0 14px 34px -18px rgb(14 13 36 / 0.22);
+}
+.nc-tile:hover {
+  color: var(--color-midnight);
+}
+.nc-tile-photo {
+  display: flex;
+  flex: none;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  background: var(--color-sand);
+}
+.nc-tile-photo.nc-mono {
+  font-size: 24px;
+}
+.nc-tile-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.nc-tile-name {
+  font-size: 19px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+.nc-tile-title {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--color-ink-4);
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.nc-chip {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 2px 9px;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-sand);
+  color: var(--color-ink-3);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.nc-tile-go {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--color-midnight);
+  color: var(--color-ivory);
+  transition: transform 0.2s ease;
+}
+@media (hover: hover) {
+  .nc-tile {
+    transition:
+      transform 0.14s ease,
+      border-color 0.16s ease;
+  }
+  .nc-tile:hover {
+    border-color: var(--color-line-strong);
+  }
+  .nc-tile:hover .nc-tile-go {
+    transform: translateX(3px);
+  }
+  [dir="rtl"] .nc-tile:hover .nc-tile-go {
+    transform: translateX(-3px);
+  }
+}
+@media (min-width: 760px) {
+  .nc-hero .nc-wrap:has(.nc-hub-intro),
+  .nc-body-hub {
+    max-width: 880px;
+  }
+  .nc-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.nc-empty {
+  margin: 0;
+  padding: 24px;
+  border: 1px solid var(--color-line);
+  border-radius: 22px;
+  background: var(--color-white);
+  color: var(--color-muted);
+  text-align: center;
+}
+
+/* Panels: the actions and sharing. */
+.nc-panel {
+  padding: 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 24px;
+  background: var(--color-white);
+  box-shadow:
+    0 1px 2px rgb(14 13 36 / 0.05),
+    0 18px 40px -24px rgb(14 13 36 / 0.24);
+}
+.nc-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.nc-save {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--color-midnight);
+  color: var(--color-white);
+  font-size: 16.5px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.nc-save:hover {
+  background: var(--color-ink-2);
+  color: var(--color-white);
+}
+.nc-quick {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nc-quick-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 76px;
+  padding-inline: 6px;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: var(--color-sand);
+  color: var(--color-midnight);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.nc-quick-btn:hover {
+  border-color: var(--color-midnight);
+  color: var(--color-midnight);
+}
+.nc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding-inline: 18px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.nc-btn-line {
+  border-color: var(--color-line-strong);
+  background: var(--color-white);
+  color: var(--color-midnight);
+}
+.nc-btn-line:hover {
+  border-color: var(--color-midnight);
+  color: var(--color-midnight);
+}
+.nc-btn-dark {
+  background: var(--color-midnight);
+  color: var(--color-white);
+}
+.nc-btn-dark:hover {
+  background: var(--color-ink-2);
+}
+.nc-book {
+  width: 100%;
+}
+.nc-hidden {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--color-warn-bg);
+  color: var(--color-warn);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* About, links and the work. */
+.nc-section {
+  margin-top: 30px;
+}
+.nc-h2 {
+  margin: 0 0 12px;
+  color: var(--color-muted);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.nc-bio {
+  margin: 0;
+  color: var(--color-ink-3);
+  font-size: 16.5px;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+.nc-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px 12px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  background: var(--color-white);
+  color: var(--color-midnight);
+  text-decoration: none;
+}
+[dir="rtl"] .nc-row {
+  padding: 12px 12px 12px 16px;
+}
+.nc-row:hover {
+  border-color: var(--color-line-strong);
+  color: var(--color-midnight);
+}
+.nc-row-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--color-sand);
+  color: var(--color-ink-3);
+}
+.nc-row-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.nc-row-label {
+  color: var(--color-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.nc-row-value {
+  overflow: hidden;
+  font-size: 15.5px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[dir="rtl"] .nc-row-value {
+  text-align: right;
+}
+.nc-row-go,
+.nc-work-go {
+  flex: none;
+  color: var(--color-muted);
+}
+.nc-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.nc-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 42px;
+  padding-inline: 16px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-white);
+  color: var(--color-midnight);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+[dir="rtl"] .nc-social {
+  padding-inline: 16px 12px;
+}
+.nc-social:hover {
+  border-color: var(--color-midnight);
+  color: var(--color-midnight);
+}
+
+/* The work: a row to swipe on a phone, two columns on wider screens. */
+.nc-work {
+  display: grid;
+  grid-auto-columns: 78%;
+  grid-auto-flow: column;
+  gap: 12px;
+  margin: 0 -16px;
+  padding: 2px 16px 8px;
+  overflow-x: auto;
+  list-style: none;
+  scroll-padding-inline: 16px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.nc-work::-webkit-scrollbar {
+  display: none;
+}
+.nc-work > li {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+@media (min-width: 640px) {
+  .nc-work {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+}
+.nc-work-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  background: var(--color-white);
+  color: var(--color-midnight);
+  text-decoration: none;
+}
+a.nc-work-item:hover {
+  border-color: var(--color-line-strong);
+  color: var(--color-midnight);
+}
+.nc-work-pic {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-sand);
+}
+.nc-work-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.nc-work-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px 16px;
+  padding-inline-end: 44px;
+}
+.nc-work-title {
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+}
+.nc-work-line {
+  color: var(--color-ink-4);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.nc-work-go {
+  position: absolute;
+  bottom: 17px;
+  inset-inline-end: 14px;
+}
+
+/* Sharing: the QR code beside the two buttons. */
+.nc-share {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 30px;
+}
+.nc-qr {
+  flex: none;
+  padding: 8px;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: #ffffff;
+}
+.nc-share-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.nc-scan {
+  margin: 0;
+  color: var(--color-ink-3);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.nc-share-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.nc-share-buttons .nc-btn {
+  flex: 1 1 auto;
+  height: 44px;
+  padding-inline: 14px;
+  font-size: 14px;
+}
+
+.nc-foot {
+  margin-top: 36px;
+  color: var(--color-muted);
+  font-size: 13px;
+  text-align: center;
+}
+.nc-foot-link {
+  display: inline-flex;
+  align-items: baseline;
+  margin-inline: 4px;
+  color: var(--color-midnight);
+  font-weight: 800;
+  text-decoration: none;
+}
+.nc-foot-link:hover {
+  color: var(--color-midnight);
+  text-decoration: underline;
+}
+.nc-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-inline-start: 1px;
+  border-radius: 999px;
+  background: #ff5a1f;
+}
+.nc-eyebrow .nc-dot {
+  width: 7px;
+  height: 7px;
+  margin: 0;
+}
+
+/* Arabic: normal letter spacing, taller lines and no capitals (docs/BRAND.md). */
+.nc:lang(ar) .nc-hub-title,
+.nc:lang(ar) .nc-name,
+.nc:lang(ar) .nc-tile-name,
+.nc:lang(ar) .nc-work-title {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+.nc:lang(ar) .nc-eyebrow,
+.nc:lang(ar) .nc-h2 {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 14px;
+}
+
+/* Pressing gives a little; things come in one after another. */
+.nc-press {
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.14s ease,
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nc-press:active {
+    transform: scale(0.97);
+  }
+  .nc-rise {
+    animation: nc-rise 0.56s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 55ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nc-press:active {
+    opacity: 0.82;
+  }
+}
+@keyframes nc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
