@@ -9,6 +9,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/palette.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/common.dart';
+import '../../../core/widgets/offer_widgets.dart';
 import '../../../core/widgets/sale_widgets.dart';
 import '../../../core/l10n/l10n.dart';
 import 'quick_add.dart';
@@ -125,6 +126,15 @@ String _a11y(ProductSummary product) => [
     currentL10n.approxPrice(shown),
   product.price.formatted,
   if (product.price.onSale) currentL10n.onSaleLower,
+  // 289.14 Its offer, read out as the badge says it.
+  if (product.offer case final offer?)
+    offer.free
+        ? currentL10n.offerBuyGetFree(offer.buy, offer.getCount)
+        : currentL10n.offerBuyGetPercent(
+            offer.buy,
+            offer.getCount,
+            offer.percent,
+          ),
   if (product.stockStatus == StockStatus.outOfStock)
     currentL10n.outOfStockLower,
 ].join(', ');
@@ -240,6 +250,18 @@ class ProductCard extends StatelessWidget {
                     start: 8,
                     top: 8,
                     child: _Tag(context.l10n.sale, strong: true),
+                  ),
+                // 289.14 Its "Buy X, get Y" offer, at the picture's foot.
+                if (product.offer case final offer?
+                    when product.stockStatus != StockStatus.outOfStock)
+                  PositionedDirectional(
+                    start: 8,
+                    end: 8,
+                    bottom: 8,
+                    child: Align(
+                      alignment: AlignmentDirectional.bottomStart,
+                      child: OfferBadge(offer: offer),
+                    ),
                   ),
               ],
             ),

@@ -2611,6 +2611,20 @@ String? studioOwnText(StudioNode node, StudioScope scope) {
       StudioBind.tag => entry.tag ?? '',
       StudioBind.enrolled => entry.enrolled ? currentL10n.enrolled : '',
       StudioBind.line => entry.line ?? '',
+      // 289.14 Its offer in the app's language; nothing without one.
+      StudioBind.offer => switch (entry.offer) {
+        final offer? =>
+          offer.free
+              ? currentL10n.offerBuyGetFree(offer.buy, offer.getCount)
+              : percentText(
+                  currentL10n.offerBuyGetPercent(
+                    offer.buy,
+                    offer.getCount,
+                    offer.percent,
+                  ),
+                ),
+        null => '',
+      },
     };
   }
   return node.text;

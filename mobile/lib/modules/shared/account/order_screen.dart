@@ -1124,6 +1124,13 @@ class OrderAmountsList extends StatelessWidget {
           label: l10n.subtotal,
           value: a.subtotal,
         ),
+        // 289.14 Each "Buy X, get Y" offer, before the coupon.
+        for (final (i, offer) in a.offers.indexed)
+          _AmountRow(
+            key: ValueKey('order-amount-offer-$i'),
+            label: isolate(offer.label),
+            value: minus(offer.amount),
+          ),
         if (a.discount != null)
           _AmountRow(
             key: const ValueKey('order-amount-discount'),

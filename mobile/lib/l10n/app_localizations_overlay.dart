@@ -15091,4 +15091,23 @@ class OverlayLocalizations extends AppLocalizations {
   String boutiqueSubtotal(String name, String amount) =>
       overlay.format('boutiqueSubtotal', {'name': name, 'amount': amount}) ??
       base.boutiqueSubtotal(name, amount);
+
+  @override
+  String offerBuyGetFree(int buy, int get) =>
+      overlay.format('offerBuyGetFree', {'buy': buy, 'get': get}) ??
+      base.offerBuyGetFree(buy, get);
+
+  @override
+  String offerBuyGetPercent(int buy, int get, int percent) =>
+      overlay.format('offerBuyGetPercent', {
+        'buy': buy,
+        'get': get,
+        'percent': percent,
+      }) ??
+      base.offerBuyGetPercent(buy, get, percent);
+
+  @override
+  String offerSaving(String offer, String amount) =>
+      overlay.format('offerSaving', {'offer': offer, 'amount': amount}) ??
+      base.offerSaving(offer, amount);
 }

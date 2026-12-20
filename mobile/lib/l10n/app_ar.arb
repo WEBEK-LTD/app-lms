@@ -3767,5 +3767,8 @@
   "boutiqueOpen": "افتح {name}",
   "boutiqueNoProductsTitle": "لا منتجات هنا بعد",
   "boutiqueNoProductsMessage": "لم يُضف هذا البوتيك منتجات بعد. عُد قريبًا.",
-  "boutiqueSubtotal": "{name}: {amount}"
+  "boutiqueSubtotal": "{name}: {amount}",
+  "offerBuyGetFree": "اشترِ {buy} واحصل على {get} مجانًا",
+  "offerBuyGetPercent": "اشترِ {buy} واحصل على {get} بخصم {percent}%",
+  "offerSaving": "{offer}: توفّر {amount}"
 }

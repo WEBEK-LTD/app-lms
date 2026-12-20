@@ -14013,4 +14013,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String boutiqueSubtotal(String name, String amount) {
     return '$name: $amount';
   }
+
+  @override
+  String offerBuyGetFree(int buy, int get) {
+    return '$buy alana $get bedava';
+  }
+
+  @override
+  String offerBuyGetPercent(int buy, int get, int percent) {
+    return '$buy alana $get %$percent indirimli';
+  }
+
+  @override
+  String offerSaving(String offer, String amount) {
+    return '$offer: $amount kazancınız';
+  }
 }

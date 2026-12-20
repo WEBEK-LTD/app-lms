@@ -22717,6 +22717,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name}: {amount}'**
   String boutiqueSubtotal(String name, String amount);
+
+  /// 289.14 A store's "Buy X, get Y" offers: the badge on the products they cover, and what each one saves in the cart.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy {buy}, get {get} free'**
+  String offerBuyGetFree(int buy, int get);
+
+  /// 289.14 A store's "Buy X, get Y" offers: the badge on the products they cover, and what each one saves in the cart.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy {buy}, get {get} at {percent}% off'**
+  String offerBuyGetPercent(int buy, int get, int percent);
+
+  /// 289.14 A store's "Buy X, get Y" offers: the badge on the products they cover, and what each one saves in the cart.
+  ///
+  /// In en, this message translates to:
+  /// **'{offer}: you save {amount}'**
+  String offerSaving(String offer, String amount);
 }
 
 class _AppLocalizationsDelegate

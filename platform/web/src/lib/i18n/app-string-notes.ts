@@ -5012,6 +5012,11 @@ export const APP_STRING_NOTES: Record<string, { en?: string; ar: string; tr: str
     ar: "تبويب السيارات المحفوظة.",
     tr: "Kaydedilen arabalar sekmesi.",
   },
+  "289.14 A store's \"Buy X, get Y\" offers: the badge on the products they cover, and what each one saves in the cart.": {
+    en: "A store's “Buy X, get Y” offers: the badge on the products they cover, and what each one saves in the cart.",
+    ar: "عروض المتجر «اشترِ X واحصل على Y»: الشارة على المنتجات التي تشملها، وما يوفّره كل عرض في السلة.",
+    tr: "Mağazanın “X al, Y kazan” kampanyaları: kapsadıkları ürünlerdeki rozet ve her birinin sepette kazandırdığı tutar.",
+  },
   "289 A store's boutiques (a clothes marketplace): their list, a boutique's screen, the product page's chip and the cart's groups.": {
     ar: "بوتيكات المتجر (متجر ملابس متعدد البائعين): قائمتها، وصفحة البوتيك، وشارته في صفحة المنتج، ومجموعاته في السلة.",
     tr: "Mağazanın butikleri (çok satıcılı bir giyim mağazası): listeleri, butik ekranı, ürün sayfasındaki etiketi ve sepetteki grupları.",

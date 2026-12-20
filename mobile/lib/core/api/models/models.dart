@@ -64,3 +64,5 @@ export 'travel_models.dart';
 export 'showroom_models.dart';
 // 289
 export 'boutique_models.dart';
+// 289.14
+export 'offer_models.dart';

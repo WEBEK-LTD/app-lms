@@ -3767,5 +3767,8 @@
   "boutiqueOpen": "{name} butiğini aç",
   "boutiqueNoProductsTitle": "Burada henüz ürün yok",
   "boutiqueNoProductsMessage": "Bu butik henüz ürün eklemedi. Yakında tekrar bakın.",
-  "boutiqueSubtotal": "{name}: {amount}"
+  "boutiqueSubtotal": "{name}: {amount}",
+  "offerBuyGetFree": "{buy} alana {get} bedava",
+  "offerBuyGetPercent": "{buy} alana {get} %{percent} indirimli",
+  "offerSaving": "{offer}: {amount} kazancınız"
 }

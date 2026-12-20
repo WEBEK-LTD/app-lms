@@ -22,6 +22,7 @@ import '../../shared/pages/page_actions.dart' show openShop;
 import '../../shared/pages/recently_viewed.dart';
 import '../data/cart_controller.dart';
 import '../data/store_providers.dart';
+import '../../../core/widgets/offer_widgets.dart';
 import '../../../core/widgets/sale_widgets.dart';
 import '../widgets/addon_widgets.dart';
 import '../widgets/boutique_widgets.dart';
@@ -698,6 +699,16 @@ class _ProductViewState extends ConsumerState<_ProductView> {
                 ],
                 const SizedBox(height: 8),
                 ProductPriceLabel(price, size: 20),
+                // 289.14 Its "Buy X, get Y" offer: the cart applies it by
+                // itself.
+                if (product.summary.offer case final offer?) ...[
+                  const SizedBox(height: 10),
+                  Align(
+                    key: const ValueKey('product-offer'),
+                    alignment: AlignmentDirectional.centerStart,
+                    child: OfferBadge(offer: offer, large: true),
+                  ),
+                ],
                 // 131 Its sale: the share off, the countdown to its end and
                 // what's left at this price.
                 // A flash sale (an end or a number of units): its own block.

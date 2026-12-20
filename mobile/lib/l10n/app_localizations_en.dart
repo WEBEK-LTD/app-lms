@@ -14130,4 +14130,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String boutiqueSubtotal(String name, String amount) {
     return '$name: $amount';
   }
+
+  @override
+  String offerBuyGetFree(int buy, int get) {
+    return 'Buy $buy, get $get free';
+  }
+
+  @override
+  String offerBuyGetPercent(int buy, int get, int percent) {
+    return 'Buy $buy, get $get at $percent% off';
+  }
+
+  @override
+  String offerSaving(String offer, String amount) {
+    return '$offer: you save $amount';
+  }
 }

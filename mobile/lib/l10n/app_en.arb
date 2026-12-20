@@ -15908,5 +15908,44 @@
         "type": "String"
       }
     }
+  },
+  "offerBuyGetFree": "Buy {buy}, get {get} free",
+  "@offerBuyGetFree": {
+    "description": "289.14 A store's \"Buy X, get Y\" offers: the badge on the products they cover, and what each one saves in the cart.",
+    "placeholders": {
+      "buy": {
+        "type": "int"
+      },
+      "get": {
+        "type": "int"
+      }
+    }
+  },
+  "offerBuyGetPercent": "Buy {buy}, get {get} at {percent}% off",
+  "@offerBuyGetPercent": {
+    "description": "289.14 A store's \"Buy X, get Y\" offers: the badge on the products they cover, and what each one saves in the cart.",
+    "placeholders": {
+      "buy": {
+        "type": "int"
+      },
+      "get": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "offerSaving": "{offer}: you save {amount}",
+  "@offerSaving": {
+    "description": "289.14 A store's \"Buy X, get Y\" offers: the badge on the products they cover, and what each one saves in the cart.",
+    "placeholders": {
+      "offer": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
   }
 }
