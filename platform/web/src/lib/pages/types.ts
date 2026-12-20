@@ -173,6 +173,8 @@ export const STUDIO_CONTENT_TYPES = [
   "boutiques",
   // 289.15 The shop's spin wheel as a banner (its `text` the title), opening the wheel's screen; hidden while the wheel isn't open.
   "spin_wheel",
+  // 289.17 The shop's live shopping as a banner (its `text` the title): "Live now" or the next live's time, opening the live; hidden while there's none.
+  "live_shopping",
   // 212 The listing filters: the shop's sizes (or colours) as chips opening the shop filtered, and its Filters.
   "listing_filters",
   // 228 The product page's elements, bound to the product it is opened on.

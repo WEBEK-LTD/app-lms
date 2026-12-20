@@ -26,6 +26,8 @@ import { SHOWROOM_PREMIUM_WORDS } from "./words/showroom-premium";
 import { MAARAD_WORDS } from "./words/maarad";
 // 289.15 The spin wheel's banner.
 import { WHEEL_WORDS } from "./words/wheel";
+// 289.17 The live shopping banner.
+import { LIVES_WORDS } from "./words/lives";
 // 225 Furniture's and home decor's looks C and D, each type's in a file of its own.
 import { FURNITURE_CD_WORDS } from "./words/furniture-cd";
 import { DECOR_CD_WORDS } from "./words/decor-cd";
@@ -1693,6 +1695,7 @@ export const en = {
   // 289 Maarad, the clothes marketplace.
   ...MAARAD_WORDS.en,
   ...WHEEL_WORDS.en,
+  ...LIVES_WORDS.en,
   ...FURNITURE_CD_WORDS.en,
   ...DECOR_CD_WORDS.en,
   ...BEAUTY_CD_WORDS.en,
@@ -3586,6 +3589,7 @@ export const ar: Record<AppWord, string> = {
   // 289 Maarad, the clothes marketplace.
   ...MAARAD_WORDS.ar,
   ...WHEEL_WORDS.ar,
+  ...LIVES_WORDS.ar,
   ...FURNITURE_CD_WORDS.ar,
   ...DECOR_CD_WORDS.ar,
   ...BEAUTY_CD_WORDS.ar,
@@ -5474,6 +5478,7 @@ export const tr: Record<AppWord, string> = {
   // 289 Maarad, the clothes marketplace.
   ...MAARAD_WORDS.tr,
   ...WHEEL_WORDS.tr,
+  ...LIVES_WORDS.tr,
   ...FURNITURE_CD_WORDS.tr,
   ...DECOR_CD_WORDS.tr,
   ...BEAUTY_CD_WORDS.tr,
