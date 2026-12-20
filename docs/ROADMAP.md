@@ -5551,7 +5551,7 @@ The owner (13 December 2026): with the plugin's "How lesson content is displayed
 | Done | What | Tests |
 | --- | --- | --- |
 | [x] | 264.1 The app (`lib/core/web/web_view.dart`, `webNavigationChoice`): a lesson's embed is markup shown with the site's address as its base; iOS reports loading it as a navigation to that address, and an embed sends navigations away from its markup to the browser, so the site opened outside. Loading the markup at its own base address now stays inside; links the student taps still open in the browser as before | `phase264_embed_navigation_test.dart` |
-| [ ] | 264.2 "Always web view" opens the course page instead of the lesson: not yet found (the one-time sign-in link and the website's own access rules to check on the owner's site) | |
+| [ ] | 264.2 "Always web view" opens the course page instead of the lesson: not yet found. Checked on 20 Dec: the app opens a one-time sign-in link that leads to the lesson's own address (`Lesson_Renderer::webview_url`); Tutor LMS itself never sends a lesson to its course page (a student not enrolled sees "Please enroll", a visitor its sign-in page); a used or expired link lands on the home page, not the course; the owner's site shows its lessons in its theme's own layout. What sends the lesson to the course page is on the site (its theme's access rules, or a student the app lets in but Tutor does not count as enrolled: a public course that is still for sale, the course's author, a site admin), and needs a student account on the owner's site to see | |
 | [ ] | 264.3 Reaches the clients' apps with the next app release (`CLIENT_APP_RELEASE`), when the owner says | |
 
 ## Phase 265: Bedo Pro without title bands on Account, Settings and Notifications
