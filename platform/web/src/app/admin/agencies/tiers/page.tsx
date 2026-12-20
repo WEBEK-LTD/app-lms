@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { saveAgencyTiersAction } from "@/app/actions/admin-agencies";
+import { saveAgencyBillingAction, saveAgencyTiersAction } from "@/app/actions/admin-agencies";
 import { AdminTitle } from "@/app/admin/title";
 import { SubmitButton } from "@/components/form";
 import { ReadOnly } from "@/components/read-only";
 import { can } from "@/lib/admin/permissions";
+import { agencyBilling } from "@/lib/agencies/billing";
 import { loadAgencyTiers, TIER_KEYS } from "@/lib/agencies/tiers";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
@@ -22,7 +23,8 @@ export default async function AgencyTiersPage({ searchParams }: PageProps<"/admi
   const { adminRole } = await requireAdmin();
   const editable = can(adminRole, "agencies.manage");
   const query = await searchParams;
-  const tiers = await loadAgencyTiers(await getStore());
+  const store = await getStore();
+  const [tiers, billing] = await Promise.all([loadAgencyTiers(store), agencyBilling(store)]);
   const error = typeof query.error === "string" ? query.error : "";
   return (
     <>
@@ -35,7 +37,7 @@ export default async function AgencyTiersPage({ searchParams }: PageProps<"/admi
           Each tier&apos;s discount off every plan&apos;s price, and white label: included, or paid for by the agency. An agency can also have its own discount on its page.
         </span>
       </div>
-      {query.done === "saved" ? (
+      {query.done === "saved" || query.done === "billing" ? (
         <p role="status" className="m-0 rounded-xl bg-success-bg px-4 py-3 text-sm font-semibold text-success">
           Saved.
         </p>
@@ -72,6 +74,23 @@ export default async function AgencyTiersPage({ searchParams }: PageProps<"/admi
           })}
           <div>
             <SubmitButton className="h-11">Save the tiers</SubmitButton>
+          </div>
+        </form>
+      </ReadOnly>
+      <ReadOnly when={!editable} what="change how agencies pay">
+        <form action={saveAgencyBillingAction} className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-5 sm:p-6" data-admin-agency-billing="">
+          <h2 className="m-0 text-[19px] font-bold">How agencies pay</h2>
+          <p className="m-0 text-sm text-muted">Agencies pay their clients&apos; plans at their discount. Turn on one way, or both; with neither, the team activates their clients&apos; plans.</p>
+          <label className="flex items-center gap-2.5 text-sm">
+            <input type="checkbox" name="perApp" defaultChecked={billing.perApp} />
+            Each app by card, when it&apos;s paid
+          </label>
+          <label className="flex items-center gap-2.5 text-sm">
+            <input type="checkbox" name="balance" defaultChecked={billing.balance} />
+            From a balance the agency tops up (by card, or by bank transfer you record on its page)
+          </label>
+          <div>
+            <SubmitButton className="h-11">Save</SubmitButton>
           </div>
         </form>
       </ReadOnly>

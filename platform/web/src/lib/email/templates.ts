@@ -111,6 +111,8 @@ export type EmailTemplateKey =
   | "contract_signed_team"
   // 92 An agency ended: its clients are Yallapp's own now
   | "agency_ended"
+  // 92.11 An agency applied on the resellers page (to the team)
+  | "agency_application"
   // 253 New Year: a buyer is owed a website (to the team)
   | "occasion_website_team"
   // 277 The SEO bot's weekly report (to the team with Admin › SEO)
@@ -1263,6 +1265,27 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
       "From your next renewal, you renew your plans with Yallapp from your dashboard:\n{{dashboard_url}}\n\n" +
       "If you have a question, reply to this email or write to us on WhatsApp." +
       SIGNATURE,
+  },
+  {
+    key: "agency_application",
+    name: "Agency application (team)",
+    description: "92.11 To Yallapp's contact email (Settings) when an agency applies on the resellers page (/resellers, in any language). In English. Every application is in Admin › Agencies › Applications.",
+    placeholders: [
+      { name: "name", description: "Who applied", sample: "Nour Hassan" },
+      { name: "agency", description: "Their agency", sample: "Nile Digital" },
+      { name: "email", description: "Their email", sample: "nour@nile.example" },
+      { name: "phone", description: "Their phone or WhatsApp number", sample: "+201001234567" },
+      { name: "country", description: "Their country", sample: "Egypt (EG)" },
+      { name: "website", description: "Their website, or “None given”", sample: "https://nile.example" },
+      { name: "clients", description: "Roughly how many clients they have", sample: "6 to 20" },
+      { name: "lang", description: "The language of the page they applied from", sample: "Arabic" },
+      { name: "message", description: "Their message", sample: "We build websites for clinics and shops in Cairo." },
+      { name: "admin_url", description: "The applications in the admin", sample: "https://yallapp.com.tr/admin/agencies/applications" },
+    ],
+    subject: "Agency application: {{agency}}",
+    body:
+      "{{name}} applied to resell Yallapp with {{agency}}.\n\nEmail: {{email}}\nPhone or WhatsApp: {{phone}}\nCountry: {{country}}\nWebsite: {{website}}\nClients: {{clients}}\nPage language: {{lang}}\n\n" +
+      "Their message:\n{{message}}\n\nEvery application and its status: {{admin_url}}",
   },
 ];
 

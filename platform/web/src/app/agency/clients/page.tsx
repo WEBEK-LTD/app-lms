@@ -4,6 +4,7 @@ import { openAgencyClientAction } from "@/app/actions/agency";
 import { SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { KitCallout, KitEmpty, KitHeader, KitList, KitPage, KitRow, KitSection, KitStatus, KitThumb, kit } from "@/components/studio-page";
+import { agencyBilling } from "@/lib/agencies/billing";
 import { agencyOverview, searchAgencyClients, type AgencyAppRow } from "@/lib/agencies/service";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
@@ -23,7 +24,11 @@ export default async function AgencyClientsPage({ searchParams }: PageProps<"/ag
   const params = await searchParams;
   const query = typeof params.q === "string" ? params.q.slice(0, 100) : "";
   const added = typeof params.added === "string" ? params.added.slice(0, 120) : "";
-  const overview = await agencyOverview(await getStore(), agency, new Date());
+  const paid = typeof params.paid === "string" ? params.paid.slice(0, 120) : "";
+  const store = await getStore();
+  const [overview, billing] = await Promise.all([agencyOverview(store, agency, new Date()), agencyBilling(store)]);
+  // 92.5 The agency pays its clients' plans here once the team turned a way on.
+  const mayPay = mayAct && (billing.balance || billing.perApp);
   const rows = searchAgencyClients(overview.clients, query);
   const appName = (app: AgencyAppRow) => (app.name === "Untitled app" ? k("Untitled app") : app.name);
   const planLine = (app: AgencyAppRow) =>
@@ -47,6 +52,11 @@ export default async function AgencyClientsPage({ searchParams }: PageProps<"/ag
       {added ? (
         <KitCallout icon="check_circle" tone="success" role="status">
           {t("agency.added", { name: added })}
+        </KitCallout>
+      ) : null}
+      {paid ? (
+        <KitCallout icon="check_circle" tone="success" role="status">
+          {t("agency.paidDone", { name: paid })}
         </KitCallout>
       ) : null}
       <form role="search" action="/agency/clients" className="flex flex-wrap items-center gap-2">
@@ -81,6 +91,16 @@ export default async function AgencyClientsPage({ searchParams }: PageProps<"/ag
                               {appName(app)} · {k(ACCOUNT_STATE_LABEL[app.state])}
                             </KitStatus>
                             <span className="text-[12.5px]">{planLine(app)}</span>
+                            {mayPay ? (
+                              <Link href={`/agency/pay?app=${encodeURIComponent(app.app.id)}`} className="text-[12.5px] font-semibold text-accent" data-agency-pay-link={app.app.id}>
+                                {t("agency.pay")}
+                              </Link>
+                            ) : null}
+                            {mayAct ? (
+                              <Link href={`/agency/templates?app=${encodeURIComponent(app.app.id)}#copy`} className="text-[12.5px] font-semibold text-accent" data-agency-copy-link={app.app.id}>
+                                {t("agency.copyApp")}
+                              </Link>
+                            ) : null}
                           </span>
                         ))}
                       </span>

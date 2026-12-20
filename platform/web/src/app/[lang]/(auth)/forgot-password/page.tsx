@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { authMetadata, ForgotPasswordPage } from "@/site/auth";
+import { brandedAuthMetadata, ForgotPasswordPage } from "@/site/auth";
 import { routeLang } from "@/site/lang";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
-  return authMetadata(await routeLang(params), "forgot", "/forgot-password");
+  return brandedAuthMetadata(await routeLang(params), "forgot", "/forgot-password");
 }
 
 export default async function Page({ params }: { params: Promise<{ lang: string }> }) {

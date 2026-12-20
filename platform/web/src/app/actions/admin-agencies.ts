@@ -3,7 +3,10 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { recordAudit } from "@/lib/admin/audit";
+import { APPLICATION_STATUS_LABEL, APPLICATION_STATUSES } from "@/lib/agencies/apply";
+import { agencyBalance, agencyBilling, BALANCE_CURRENCY, ledgerEntry, readAdjustment, readTopUp } from "@/lib/agencies/billing";
 import { endAgency, setClientAgency } from "@/lib/agencies/service";
+import { formatAmount } from "@/lib/billing/prices";
 import { loadAgencyTiers, parseOwnDiscount, parseTiersForm } from "@/lib/agencies/tiers";
 import { requireAdmin } from "@/lib/auth/session";
 import { clearPlatformSettingsCache } from "@/lib/settings/platform";
@@ -17,31 +20,83 @@ import { localePath } from "@/i18n/paths";
  * 92 Admin › Agencies: making an account an agency, its name, tier, own
  * discount, status and "don't contact its clients", moving accounts under
  * it or out of it, ending it (its clients become Yallapp's own and are told
- * by email) and the tiers. Each change is in the audit log.
+ * by email) and the tiers; 92.11 the applications from the resellers page.
+ * Each change is in the audit log.
  */
 
 const text = (formData: FormData, name: string, max: number) => String(formData.get(name) ?? "").trim().slice(0, max);
 const back = (id: string, query: Record<string, string>) => `/admin/agencies/${id}?${new URLSearchParams(query).toString()}`;
 
-/** An account (found by its owner's email) becomes an agency. */
+/**
+ * An account (found by its owner's email) becomes an agency. 92.11 Made from
+ * an application (`application`, from Admin › Agencies › Applications), that
+ * application is marked accepted.
+ */
 export async function makeAgencyAction(formData: FormData): Promise<void> {
   const admin = await requireAdmin("agencies.manage");
   const store = await getStore();
   const now = new Date();
   const email = text(formData, "email", 191).toLowerCase();
   const name = text(formData, "name", 120);
+  const from = text(formData, "application", 36);
   const tiers = await loadAgencyTiers(store);
   const tier = tiers.find((t) => t.key === formData.get("tier"))?.key ?? tiers[0]!.key;
-  if (!name) redirect(`/admin/agencies?${new URLSearchParams({ error: "name", email }).toString()}`);
+  // Back to the form with what was typed (and the application it came from).
+  const again = (error: string) => `/admin/agencies?${new URLSearchParams({ error, email, ...(name ? { name } : {}), ...(from ? { from } : {}) }).toString()}#make`;
+  if (!name) redirect(again("name"));
   const user = email ? await store.getUserByEmail(email) : null;
   const client = user ? await store.getClientByUserId(user.id) : null;
-  if (!client) redirect(`/admin/agencies?${new URLSearchParams({ error: "no-account", email, name }).toString()}`);
-  if (client.agencyId) redirect(`/admin/agencies?${new URLSearchParams({ error: "is-client", email, name }).toString()}`);
+  if (!client) redirect(again("no-account"));
+  if (client.agencyId) redirect(again("is-client"));
   const agency = await store.createAgency({ clientId: client.id, name, status: "active", tier, discountBp: null, noContact: false }, now);
-  if (!agency) redirect(`/admin/agencies?${new URLSearchParams({ error: "taken", email, name }).toString()}`);
+  if (!agency) redirect(again("taken"));
   await recordAudit({ actor: admin, action: "agency.make", target: { type: "agency", id: agency.id }, clientId: client.id, summary: `Made ${email} the agency ${name} (${tier})`, after: { name, tier } }, { store, now });
-  revalidatePath("/admin/agencies");
+  const application = from ? await store.getAgencyApplication(from) : null;
+  if (application && application.status !== "accepted" && (await store.setAgencyApplicationStatus(application.id, { status: "accepted", by: admin.email }, now))) {
+    await recordAudit(
+      {
+        actor: admin,
+        action: "agency.application",
+        target: { type: "agency_application", id: application.id },
+        clientId: client.id,
+        summary: `Accepted ${application.agencyName}'s application: made it the agency ${name}`,
+        before: { status: application.status },
+        after: { status: "accepted", agencyId: agency.id },
+      },
+      { store, now },
+    );
+  }
+  revalidatePath("/admin/agencies", "layout");
   redirect(back(agency.id, { done: "made" }));
+}
+
+/** 92.11 An application from the resellers page: our team contacted them, accepted it, declined it, or put it back to new. */
+export async function setAgencyApplicationStatusAction(formData: FormData): Promise<void> {
+  const admin = await requireAdmin("agencies.manage");
+  const store = await getStore();
+  const now = new Date();
+  const application = await store.getAgencyApplication(text(formData, "id", 36));
+  const show = text(formData, "show", 16);
+  const list = (query: Record<string, string>) => `/admin/agencies/applications?${new URLSearchParams({ ...(show ? { show } : {}), ...query }).toString()}`;
+  if (!application) redirect(list({ error: "not_found" }));
+  const status = APPLICATION_STATUSES.find((s) => s === formData.get("status"));
+  if (!status) redirect(list({ error: "status" }));
+  if (status !== application.status) {
+    await store.setAgencyApplicationStatus(application.id, { status, by: admin.email }, now);
+    await recordAudit(
+      {
+        actor: admin,
+        action: "agency.application",
+        target: { type: "agency_application", id: application.id },
+        summary: `${application.agencyName}'s application (${application.email}): ${APPLICATION_STATUS_LABEL[status].toLowerCase()}`,
+        before: { status: application.status },
+        after: { status },
+      },
+      { store, now },
+    );
+  }
+  revalidatePath("/admin/agencies", "layout");
+  redirect(`${list({ done: status })}#application-${application.id}`);
 }
 
 /** The agency's name, tier, own discount, status (active or paused) and "don't contact its clients". */
@@ -63,6 +118,10 @@ export async function saveAgencyAction(formData: FormData): Promise<void> {
     discountBp: discount.discountBp,
     status,
     noContact: formData.get("noContact") === "on",
+    // 92.8 White label on a tier where it is paid for (included tiers have it anyway).
+    whiteLabelOn: formData.get("whiteLabelOn") === "on",
+    // 92.9 Its domain is set up on our proxy (host.webek.org, with its certificate): served from now on.
+    domainLive: Boolean(agency.domain) && formData.get("domainLive") === "on",
   };
   await store.updateAgency(agency.id, patch, now);
   await recordAudit(
@@ -72,7 +131,7 @@ export async function saveAgencyAction(formData: FormData): Promise<void> {
       target: { type: "agency", id: agency.id },
       clientId: agency.clientId,
       summary: `Changed the agency ${name}`,
-      before: { name: agency.name, tier: agency.tier, discountBp: agency.discountBp, status: agency.status, noContact: agency.noContact },
+      before: { name: agency.name, tier: agency.tier, discountBp: agency.discountBp, status: agency.status, noContact: agency.noContact, whiteLabelOn: agency.whiteLabelOn === true, domainLive: agency.domainLive === true },
       after: patch,
     },
     { store, now },
@@ -155,4 +214,58 @@ export async function saveAgencyTiersAction(formData: FormData): Promise<void> {
   await recordAudit({ actor: admin, action: "agency.tiers", target: { type: "setting", id: "agencyTiers" }, summary: `Agency tiers: ${parsed.tiers.map((t) => `${t.name} ${t.discountBp / 100}%`).join(", ")}`, before, after: parsed.tiers }, { store, now });
   revalidatePath("/admin/agencies", "layout");
   redirect("/admin/agencies/tiers?done=saved");
+}
+
+/**
+ * 92.5 How agencies may pay for their clients' plans: each app by card,
+ * and from a balance (the owner's decision: both built, the team chooses).
+ */
+export async function saveAgencyBillingAction(formData: FormData): Promise<void> {
+  const admin = await requireAdmin("agencies.manage");
+  const store = await getStore();
+  const now = new Date();
+  const before = await agencyBilling(store);
+  const after = { perApp: formData.get("perApp") === "on", balance: formData.get("balance") === "on" };
+  await store.setPlatformSetting("agencyBilling", after, admin.email, now);
+  clearPlatformSettingsCache();
+  await recordAudit({ actor: admin, action: "agency.billing", target: { type: "setting", id: "agencyBilling" }, summary: `Agencies pay: ${after.perApp ? "each app by card" : "not by card"}, ${after.balance ? "from a balance" : "no balance"}`, before, after }, { store, now });
+  revalidatePath("/admin/agencies", "layout");
+  redirect("/admin/agencies/tiers?done=billing");
+}
+
+/** 92.5 A bank transfer the agency made into Yallapp's account: its balance goes up. */
+export async function recordAgencyTopUpAction(formData: FormData): Promise<void> {
+  const admin = await requireAdmin("agencies.manage");
+  const store = await getStore();
+  const now = new Date();
+  const agency = await store.getAgency(text(formData, "id", 36));
+  if (!agency || agency.status === "ended") redirect("/admin/agencies");
+  const amount = readTopUp(text(formData, "amount", 20));
+  const reference = text(formData, "reference", 120);
+  if (amount === null) redirect(back(agency.id, { error: "topup" }));
+  if (!reference) redirect(back(agency.id, { error: "reference" }));
+  const entry = ledgerEntry({ agencyId: agency.id, kind: "topup", amountCents: amount, note: `Bank transfer ${reference}`, createdBy: admin.email, createdAt: now });
+  await store.addAgencyLedgerEntry(entry);
+  await recordAudit({ actor: admin, action: "agency.topup", target: { type: "agency", id: agency.id }, clientId: agency.clientId, summary: `Recorded a bank top-up of ${formatAmount(amount, BALANCE_CURRENCY)} for ${agency.name} (${reference})`, after: { amountCents: amount, reference } }, { store, now });
+  revalidatePath(`/admin/agencies/${agency.id}`);
+  redirect(back(agency.id, { done: "topup" }));
+}
+
+/** 92.5 The team corrects an agency's balance (up or down), with the reason the agency reads. Never below zero. */
+export async function adjustAgencyBalanceAction(formData: FormData): Promise<void> {
+  const admin = await requireAdmin("agencies.manage");
+  const store = await getStore();
+  const now = new Date();
+  const agency = await store.getAgency(text(formData, "id", 36));
+  if (!agency || agency.status === "ended") redirect("/admin/agencies");
+  const amount = readAdjustment(text(formData, "amount", 20));
+  const reason = text(formData, "reason", 200);
+  if (amount === null) redirect(back(agency.id, { error: "adjust" }));
+  if (!reason) redirect(back(agency.id, { error: "reason" }));
+  const balance = await agencyBalance(store, agency.id);
+  if (balance + amount < 0) redirect(back(agency.id, { error: "below" }));
+  await store.addAgencyLedgerEntry(ledgerEntry({ agencyId: agency.id, kind: "adjust", amountCents: amount, note: reason, createdBy: admin.email, createdAt: now }));
+  await recordAudit({ actor: admin, action: "agency.adjust", target: { type: "agency", id: agency.id }, clientId: agency.clientId, summary: `Changed ${agency.name}'s balance by ${formatAmount(amount, BALANCE_CURRENCY)}: ${reason}`, before: { balanceCents: balance }, after: { balanceCents: balance + amount } }, { store, now });
+  revalidatePath(`/admin/agencies/${agency.id}`);
+  redirect(back(agency.id, { done: "adjust" }));
 }

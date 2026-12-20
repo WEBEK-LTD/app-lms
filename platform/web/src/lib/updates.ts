@@ -1,4 +1,5 @@
 import { announcementsFor, announcementText, type AudienceSubject } from "./announcements";
+import { clientSeesPayment } from "./agencies/seen";
 import { appLabel } from "./app/label";
 import { formatAmount } from "./billing/prices";
 import { paymentWhat } from "./billing/receipt";
@@ -259,7 +260,7 @@ export async function loadUpdates(store: DataStore, reader: UpdatesReader, now: 
   const [announcements, notices, payments, builds, plans] = await Promise.all([
     store.listAnnouncements(),
     sees.notices ? store.listOwnerNotices({ clientId: reader.clientId, limit: 50 }).then((list) => list.filter((n) => !n.appId || appIds.has(n.appId))) : [],
-    sees.payments ? store.listPlanPayments({ clientId: reader.clientId, limit: 20 }) : [],
+    sees.payments ? store.listPlanPayments({ clientId: reader.clientId, limit: 20 }).then((list) => list.filter(clientSeesPayment)) : [],
     sees.builds ? Promise.all(reader.apps.map((a) => store.listBuildsByApp(a.id, 10, "all"))).then((lists) => lists.flat()) : [],
     getPlans(store),
   ]);

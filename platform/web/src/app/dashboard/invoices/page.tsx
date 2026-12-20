@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { clientSeesPayment } from "@/lib/agencies/seen";
 import Link from "next/link";
 import { Icon } from "@/components/icon";
 import { KitEmpty, KitHeader, KitHero, KitPage, KitStat, KitStatus, kit } from "@/components/studio-page";
@@ -35,7 +36,7 @@ export default async function InvoicesPage() {
   const studio = app?.section === "studio";
   const ours = new Map(apps.filter((a) => (a.section === "studio") === studio).map((a) => [a.id, a]));
   const effective = plansIn(lang, await effectivePlans(store));
-  const paid = (await store.listPlanPayments({ clientId: client.id, limit: 200 })).filter((p) => p.status === "paid" && (p.appId === null || ours.has(p.appId)));
+  const paid = (await store.listPlanPayments({ clientId: client.id, limit: 200 })).filter((p) => p.status === "paid" && clientSeesPayment(p) && (p.appId === null || ours.has(p.appId)));
   const projectName = (id: string | null) => {
     const project = id === null ? null : ours.get(id);
     return project ? (appLabel(project) === "Untitled app" ? k("Untitled app") : appLabel(project)) : null;

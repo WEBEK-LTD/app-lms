@@ -51,11 +51,15 @@ export default async function AddonsPage({ searchParams }: PageProps<"/dashboard
   const plan = license ? await appPlan(store, license, now) : null;
   const plans = await getPlans(store);
   const family = app?.section === "studio" ? "studio" : "regular";
-  const account = await yallappPlanAccount(store, encryptionKey());
+  // 92.6b A client under an active agency buys add-ons from its agency, at its prices (its plan page), never from Yallapp.
+  const viaAgency = client.agencyId ? await store.getAgency(client.agencyId).then((a) => (a?.status === "active" ? a : null)) : null;
+  const agencyPay = `${licensePath(app)}#agency-pay`;
+  const account = viaAgency ? null : await yallappPlanAccount(store, encryptionKey());
   const view = await priceView(store, client);
   const defOf = (id: string) => defs.find((d) => d.id === id) ?? null;
   // The ways to pay each add-on, in the client's currency, with per month and the saving.
   const choicesOf = (addon: AddonDef, onlyPeriods = false): AddonChoice[] => {
+    if (viaAgency) return [];
     const billings = addonBillings(addon).filter((b) => !onlyPeriods || (b.billing !== "once" && b.billing !== "lifetime"));
     const priced = billings.flatMap((b) => {
       const offer = account ? offerFor(b.price, view.display, account.provider, view.egpPerUsd) : null;
@@ -152,6 +156,19 @@ export default async function AddonsPage({ searchParams }: PageProps<"/dashboard
           {t("license.pendingPayment")}
         </KitCallout>
       ) : null}
+      {viaAgency ? (
+        <KitCallout
+          icon="storefront"
+          role="status"
+          action={
+            <Link href={agencyPay} className={kit.quiet}>
+              {t("agency.clientBuyThrough", { agency: viaAgency.name })}
+            </Link>
+          }
+        >
+          {t("agency.clientExtrasThrough", { agency: viaAgency.name })}
+        </KitCallout>
+      ) : null}
       {!license ? (
         <KitCallout
           tone="warn"
@@ -191,7 +208,7 @@ export default async function AddonsPage({ searchParams }: PageProps<"/dashboard
         <KitSection titleId="h-my-addons" title={t("addons.yours")} flush>
           <KitList>
             {owned.map((o) => (
-              <OwnedRow key={o.id} owned={o} def={defOf(o.addonId)} now={now} t={t} lang={lang} name={name(defOf(o.addonId), o.name)} billing={billingWord(o.billing)} renewHref={addonsPath(app, `?renew=${o.id}#buy`)} />
+              <OwnedRow key={o.id} owned={o} def={defOf(o.addonId)} now={now} t={t} lang={lang} name={name(defOf(o.addonId), o.name)} billing={billingWord(o.billing)} renewHref={viaAgency ? agencyPay : addonsPath(app, `?renew=${o.id}#buy`)} />
             ))}
           </KitList>
         </KitSection>
@@ -226,6 +243,10 @@ export default async function AddonsPage({ searchParams }: PageProps<"/dashboard
                   actions={
                     has ? (
                       <KitStatus tone="success">{t("addons.youHaveIt")}</KitStatus>
+                    ) : viaAgency ? (
+                      <Link href={agencyPay} className={kit.row}>
+                        {t("agency.clientBuyThrough", { agency: viaAgency.name })}
+                      </Link>
                     ) : account ? (
                       <Link href={addonsPath(app, `?addon=${d.id}#buy`)} className={kit.row}>
                         {t("addons.choose")}

@@ -40,6 +40,8 @@ export async function buyYallaAction(_: FormState, formData: FormData): Promise<
   if (context.client.status === "suspended") return { message: "This account is suspended. Message us on WhatsApp.", values };
   const item = values.item;
   const store = await getStore();
+  // 92.6b A client under an active agency buys this from its agency (its plan page), never from Yallapp.
+  if (context.client.agencyId && (await store.getAgency(context.client.agencyId))?.status === "active") return { message: "Your agency sells this to you. Choose it on your plan page, under your agency's prices.", values };
   // 251 Only what's on sale (Yalla Exams once it has a release), with the team's period and bundle, read fresh.
   const catalog = await yallaCatalog(store, { fresh: true });
   if (!isYallaItem(item) || !catalog.items.includes(item)) return { message: "Choose what to buy. Reload the page.", values };

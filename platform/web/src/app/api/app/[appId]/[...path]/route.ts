@@ -14,6 +14,7 @@ import { connectorFor } from "@/lib/hosted/connectors";
 import { serviceAccountOf } from "@/lib/hosted/notify";
 import { apnsDirectOn } from "@/lib/integrations/apns-key";
 import { otpSenderFrom } from "@/lib/hosted/otp-sender";
+import { platformSenderFor } from "@/lib/agencies/messaging";
 import { handleHosted } from "@/lib/hosted/service";
 import { errorResponse, ipFromHeaders, json, noContent } from "@/lib/http";
 import { countryFromHeaders } from "@/lib/geo";
@@ -163,9 +164,10 @@ async function answer(request: Request, { params }: RouteContext<"/api/app/[appI
       chat: { storage: getMediaStorage(), chunkBytes: MEDIA_CHUNK_BYTES, onMessage: chatPushes(store, chatBusiness(app, assetUrl).name) },
       // 18 The owner's own WhatsApp number when they connected one, else Yallapp's sender.
       // 19 When the own number fails, Yallapp's sender sends that code and the owner is told.
+      // 92.10 After the app's own number: its agency's (white label on), then Yallapp's.
       sender: senderWithFallback(
         appOtpSender(app, encryptionKey(), waabekApiUrl()),
-        otpSenderFrom(await resolvedOtpSenderConfig(store, encryptionKey())),
+        await platformSenderFor(store, app, otpSenderFrom(await resolvedOtpSenderConfig(store, encryptionKey())), encryptionKey(), waabekApiUrl()),
         () => recordOwnWhatsappFailure({ store, now, baseUrl: appUrl(), mail: sendTemplate }, app.id),
       ),
       sendEmailCode: async ({ to, code, minutes, purpose }) => {

@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { openRegularAppsAction } from "@/app/actions/studio-projects";
 import { localePath } from "@/i18n/paths";
-import { requireClient } from "@/lib/auth/session";
+import { getClientContext, requireClient } from "@/lib/auth/session";
+import { clientBrand } from "@/lib/agencies/brand";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import { effectivePlans } from "@/lib/entitlements";
@@ -15,7 +16,10 @@ import { ProjectsGrid, type ProjectCardView } from "./projects-grid";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await dashboardText();
-  return { title: t("studio.homeTitle") };
+  // 92.8 Beside Studio's layout, its title template doesn't reach here: a white-labelled agency's client sees its name.
+  const context = await getClientContext();
+  const brand = context ? await clientBrand(await getStore(), context.client) : null;
+  return { title: brand ? { absolute: `${t("studio.homeTitle")} · ${brand.name}` } : t("studio.homeTitle") };
 }
 export const dynamic = "force-dynamic";
 

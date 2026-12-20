@@ -94,6 +94,11 @@ export const RATE_LIMITS = {
   pipelineIp: { name: "pipeline:ip", limit: 600, windowSeconds: 60 },
   hostedNotify: { name: "hosted-notify:app", limit: 10, windowSeconds: 60 * 60 },
   planPayment: { name: "plan-payment:client", limit: 10, windowSeconds: 60 * 60 },
+  // 92.8 An agency's brand and addresses saved, per agency account.
+  agencySettings: { name: "agency-settings:client", limit: 30, windowSeconds: 60 * 60 },
+  // 92.10 Test emails and test codes from the agency's own server and number.
+  agencyMailTest: { name: "agency-mail-test:agency", limit: 5, windowSeconds: 10 * 60 },
+  agencyWhatsappTest: { name: "agency-whatsapp-test:agency", limit: 5, windowSeconds: 10 * 60 },
   otpTest: { name: "otp-test:admin", limit: 5, windowSeconds: 10 * 60 },
   // The admin's search palette (Ctrl K): searches as the team member types, per team member.
   adminSearch: { name: "admin-search:admin", limit: 240, windowSeconds: 60 },
@@ -154,6 +159,9 @@ export const RATE_LIMITS = {
   teamInviteClient: { name: "team-invite:client", limit: 20, windowSeconds: 60 * 60 },
   // 92 Clients an agency adds from its panel, per agency.
   agencyClientAdd: { name: "agency-client-add:agency", limit: 30, windowSeconds: 60 * 60 },
+  // 92.11 Applications from the resellers page: per visitor's IP, and per email address a day.
+  agencyApplyIp: { name: "agency-apply:ip", limit: 5, windowSeconds: 60 * 60 },
+  agencyApplyEmail: { name: "agency-apply:email", limit: 3, windowSeconds: 24 * 60 * 60 },
   teamInviteEmail: { name: "team-invite:email", limit: 5, windowSeconds: 24 * 60 * 60 },
   // Joining with a link: per IP, like a sign-in.
   teamJoinIp: { name: "team-join:ip", limit: 30, windowSeconds: 15 * 60 },

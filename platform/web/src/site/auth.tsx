@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { ForgotPasswordForm, ResetPasswordForm, SignInForm, SignUpForm, TwoStepForm } from "@/app/(auth)/forms";
 import { ClearSignedIn } from "@/components/account-link";
@@ -11,6 +12,10 @@ import { btn } from "@/components/ui";
 import { getCurrentUser, homeFor, pendingTwoStep } from "@/lib/auth/session";
 import { checkResetToken } from "@/lib/auth/reset";
 import { getStore } from "@/lib/data";
+import { brandOfRequest } from "@/lib/agencies/address";
+import type { ClientBrand } from "@/lib/agencies/brand";
+import { agencyAddressDomain } from "@/lib/env";
+import { trustedForwardedHost } from "@/lib/forwarded-host";
 import { NO_INDEX } from "@/lib/seo";
 import { languageAlternates, localePath } from "@/i18n/paths";
 import { messagesFor, type Lang } from "@/i18n";
@@ -26,6 +31,21 @@ export function authMetadata(lang: Lang, page: "signIn" | "signUp" | "forgot" | 
   return { title, robots: page === "reset" || page === "code" ? { index: false } : NO_INDEX, alternates: { canonical: localePath(lang, path), languages: languageAlternates(path) } };
 }
 
+/** 92.9 The agency's brand at its address (through our proxy); null on our own hosts. */
+async function addressBrand(): Promise<ClientBrand | null> {
+  // The request first (these pages are per request); the database only for a host our proxy names.
+  const requested = await headers();
+  if (!trustedForwardedHost(requested)) return null;
+  return brandOfRequest(await getStore(), requested, agencyAddressDomain()).catch(() => null);
+}
+
+/** 92.9 authMetadata, with the agency's name on the tab at its address. */
+export async function brandedAuthMetadata(lang: Lang, page: "signIn" | "forgot" | "reset" | "code", path: string): Promise<Metadata> {
+  const metadata = authMetadata(lang, page, path);
+  const brand = await addressBrand();
+  return brand ? { ...metadata, title: { absolute: `${String(metadata.title)} · ${brand.name}` } } : metadata;
+}
+
 function Back({ lang, href, label }: { lang: Lang; href: string; label: string }) {
   return (
     <Link href={localePath(lang, href)} className="flex items-center gap-1.5 text-[15px] font-semibold text-ink-3 no-underline hover:text-midnight">
@@ -39,12 +59,13 @@ export async function SignInPage({ lang }: { lang: Lang }) {
   const user = await getCurrentUser();
   if (user) redirect(await homeFor(user));
   const m = messagesFor(lang).auth;
+  const brand = await addressBrand();
   return (
-    <AuthShell lang={lang} languages aside={<Back lang={lang} href="/" label={m.backHome} />}>
+    <AuthShell lang={lang} languages brand={brand} aside={brand ? undefined : <Back lang={lang} href="/" label={m.backHome} />}>
       {/* 62 Nobody is signed in here: a "signed in" cookie left by a session that ended goes. */}
       <ClearSignedIn />
       <main className="flex flex-1 items-center justify-center px-4 pt-8 pb-14 sm:px-6">
-        <SignInForm lang={lang} m={m} />
+        <SignInForm lang={lang} m={m} signUp={!brand} />
       </main>
     </AuthShell>
   );
@@ -113,7 +134,7 @@ export async function TwoStepPage({ lang }: { lang: Lang }) {
   const pending = await pendingTwoStep();
   const m = messagesFor(lang).auth;
   return (
-    <AuthShell lang={lang} languages aside={<Back lang={lang} href="/sign-in" label={m.backSignIn} />}>
+    <AuthShell lang={lang} languages brand={await addressBrand()} aside={<Back lang={lang} href="/sign-in" label={m.backSignIn} />}>
       <main className="flex flex-1 items-center justify-center px-4 pt-8 pb-14 sm:px-6">
         {pending ? (
           <TwoStepForm lang={lang} m={m} />
@@ -131,10 +152,10 @@ export async function TwoStepPage({ lang }: { lang: Lang }) {
   );
 }
 
-export function ForgotPasswordPage({ lang }: { lang: Lang }) {
+export async function ForgotPasswordPage({ lang }: { lang: Lang }) {
   const m = messagesFor(lang).auth;
   return (
-    <AuthShell lang={lang} languages aside={<Back lang={lang} href="/sign-in" label={m.backSignIn} />}>
+    <AuthShell lang={lang} languages brand={await addressBrand()} aside={<Back lang={lang} href="/sign-in" label={m.backSignIn} />}>
       <main className="flex flex-1 items-center justify-center px-4 pt-8 pb-14 sm:px-6">
         <ForgotPasswordForm lang={lang} m={m} />
       </main>
@@ -147,7 +168,7 @@ export async function ResetPasswordPage({ lang, token }: { lang: Lang; token: st
   const check = value ? await checkResetToken(await getStore(), value, new Date()) : { ok: false as const, reason: "invalid" as const };
   const m = messagesFor(lang).auth;
   return (
-    <AuthShell lang={lang} languages>
+    <AuthShell lang={lang} languages brand={await addressBrand()}>
       <main className="flex flex-1 items-center justify-center px-4 pt-8 pb-14 sm:px-6">
         {check.ok ? (
           <ResetPasswordForm token={value} lang={lang} m={m} />
