@@ -116,6 +116,8 @@ export const en = {
     privacy: "Privacy policy",
     refund: "Refund policy",
     deleteAccount: "Delete your account",
+    // 92.11 The resellers page, for agencies.
+    resellers: "Become a reseller",
     trademarks:
       "Google Play, the App Store, WordPress, Shopify and the other names and logos on this site are trademarks of their owners. Yallapp is not affiliated with the stores and platforms it works with.",
     whatsappLine: "WhatsApp: {number} · yallapp.com.tr",

@@ -26,7 +26,7 @@ import type {
 } from "./types";
 // 106.12 Studio Market discounts
 import type { ProductReview, ProductReviewInput, ProductReviewPatch, ShopWishlistItem, StockAlert } from "./types";
-import type { Agency, AgencyAddressPatch, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencySale, Client as AgencyClient } from "./types";
+import type { Agency, AgencyAddressPatch, AgencyApplication, AgencyApplicationStatus, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencySale, Client as AgencyClient } from "./types";
 import type { MarketDiscount, MarketDiscountKind } from "./types";
 import type { YallaCode, YallaCodePatch, YallaCodeSite, YallaDownload, YallaEntitlement, YallaGrant, YallaProduct, YallaSiteBind } from "../yalla/types";
 import type { Contract, ContractCode, ContractEvent, ContractFilter, ContractSignature, ContractStatus, ContractSync, ContractTemplate, ContractTemplateReview, ContractVersion, ContractVersionStatus } from "../contracts/types";
@@ -608,6 +608,40 @@ export class MemoryStore implements DataStore {
     if (!sale || sale.status !== "paid" || sale.planPaymentId) return false;
     if ([...this.agencySales.values()].some((s) => s.planPaymentId === planPaymentId)) return false;
     this.agencySales.set(id, { ...sale, planPaymentId, startedAt: now });
+    return true;
+  }
+
+  // 92.11 Applications from the resellers page.
+  private agencyApplications = new Map<string, AgencyApplication>();
+
+  async createAgencyApplication(application: AgencyApplication): Promise<void> {
+    if (this.agencyApplications.has(application.id)) throw new Error("Duplicate agency application");
+    this.agencyApplications.set(application.id, clone(application));
+  }
+
+  async getAgencyApplication(id: string): Promise<AgencyApplication | null> {
+    const application = this.agencyApplications.get(id);
+    return application ? clone(application) : null;
+  }
+
+  async listAgencyApplications(input: { status?: AgencyApplicationStatus; limit: number }): Promise<AgencyApplication[]> {
+    return [...this.agencyApplications.values()]
+      .filter((a) => !input.status || a.status === input.status)
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime() || b.id.localeCompare(a.id))
+      .slice(0, input.limit)
+      .map(clone);
+  }
+
+  async countAgencyApplications(): Promise<Record<AgencyApplicationStatus, number>> {
+    const counts: Record<AgencyApplicationStatus, number> = { new: 0, contacted: 0, accepted: 0, declined: 0 };
+    for (const a of this.agencyApplications.values()) counts[a.status] += 1;
+    return counts;
+  }
+
+  async setAgencyApplicationStatus(id: string, patch: { status: AgencyApplicationStatus; by: string }, now: Date): Promise<boolean> {
+    const application = this.agencyApplications.get(id);
+    if (!application) return false;
+    this.agencyApplications.set(id, { ...application, status: patch.status, statusBy: patch.by, statusAt: now });
     return true;
   }
 

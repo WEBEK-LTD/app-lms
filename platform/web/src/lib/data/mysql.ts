@@ -28,7 +28,7 @@ import type {
 } from "./types";
 // 106.12 Studio Market discounts
 import type { MarketDiscount, MarketDiscountKind } from "./types";
-import type { Agency, AgencyAddressPatch, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencySale } from "./types";
+import type { Agency, AgencyAddressPatch, AgencyApplication, AgencyApplicationStatus, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencySale } from "./types";
 import { createHash } from "node:crypto";
 import { and, asc, count, desc, eq, getTableColumns, getTableName, gt, gte, inArray, is, isNotNull, isNull, like, lt, lte, ne, not, or, sql, type SQL } from "drizzle-orm";
 import { drizzle, type MySql2Database } from "drizzle-orm/mysql2";
@@ -721,6 +721,44 @@ export class MysqlStore implements DataStore {
       if (errorCode(error) === "ER_DUP_ENTRY") return false;
       throw error;
     }
+  }
+
+  // 92.11 Applications from the resellers page.
+
+  async createAgencyApplication(application: AgencyApplication): Promise<void> {
+    await this.run((db) => db.insert(schema.agencyApplications).values(application));
+  }
+
+  async getAgencyApplication(id: string): Promise<AgencyApplication | null> {
+    const rows = await this.run((db) => db.select().from(schema.agencyApplications).where(eq(schema.agencyApplications.id, id)).limit(1));
+    return rows[0] ?? null;
+  }
+
+  async listAgencyApplications(input: { status?: AgencyApplicationStatus; limit: number }): Promise<AgencyApplication[]> {
+    const t = schema.agencyApplications;
+    return this.run((db) =>
+      db
+        .select()
+        .from(t)
+        .where(input.status ? eq(t.status, input.status) : undefined)
+        .orderBy(desc(t.createdAt), desc(t.id))
+        .limit(input.limit),
+    );
+  }
+
+  async countAgencyApplications(): Promise<Record<AgencyApplicationStatus, number>> {
+    const t = schema.agencyApplications;
+    const rows = await this.run((db) => db.select({ status: t.status, n: count() }).from(t).groupBy(t.status));
+    const counts: Record<AgencyApplicationStatus, number> = { new: 0, contacted: 0, accepted: 0, declined: 0 };
+    for (const row of rows) if (row.status in counts) counts[row.status] = Number(row.n);
+    return counts;
+  }
+
+  async setAgencyApplicationStatus(id: string, patch: { status: AgencyApplicationStatus; by: string }, now: Date): Promise<boolean> {
+    const t = schema.agencyApplications;
+    const [result] = await this.run((db) => db.update(t).set({ status: patch.status, statusBy: patch.by, statusAt: now }).where(eq(t.id, id)));
+    // Nothing changed is still a match when the application is there.
+    return result.affectedRows > 0 || (await this.getAgencyApplication(id)) !== null;
   }
 
     async listSetupRequests(): Promise<SetupRequestRow[]> {

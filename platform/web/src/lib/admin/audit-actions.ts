@@ -266,6 +266,8 @@ export const AUDIT_ACTIONS = {
   "agency.billing": "How agencies pay changed",
   "agency.topup": "Agency bank top-up recorded",
   "agency.adjust": "Agency balance corrected",
+  // 92.11 Applications from the resellers page
+  "agency.application": "Agency application's status changed",
 } as const;
 
 export type AuditAction = keyof typeof AUDIT_ACTIONS;
@@ -325,6 +327,8 @@ export const AUDIT_TARGETS = {
   site_page: "Website page (site editor)",
   // 92
   agency: "Agency",
+  // 92.11
+  agency_application: "Agency application",
 } as const;
 
 export type AuditTargetType = keyof typeof AUDIT_TARGETS;
