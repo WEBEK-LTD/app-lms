@@ -961,8 +961,10 @@ export interface DataStore {
   updateStoreLive(appId: string, id: number, patch: Partial<Omit<StoreLive, "id" | "appId" | "createdAt">>): Promise<boolean>;
   /** Its reminders go with it. False when the shop has no such live. */
   deleteStoreLive(appId: string, id: number): Promise<boolean>;
-  /** Every app's lives that started after `from` and by `to` and weren't ended by hand, the earliest first (the reminders' job). */
+  /** Every app's lives the owner put live after `from` and by `to`, not ended by hand, the earliest first (the reminders' job). */
   listStoreLivesStarted(from: Date, to: Date, limit: number): Promise<StoreLive[]>;
+  /** Every app's lives the owner cancelled after `from` and by `to`, the earliest first (the reminders' job tells those who asked). */
+  listStoreLivesCancelled(from: Date, to: Date, limit: number): Promise<StoreLive[]>;
   /** The customer's "Remind me" (asking again keeps the first). */
   addStoreLiveReminder(input: Omit<StoreLiveReminder, "id" | "notifiedAt">): Promise<void>;
   removeStoreLiveReminder(appId: string, liveId: number, userId: number): Promise<void>;

@@ -1826,9 +1826,14 @@ export interface StoreLive {
   videoUrl: string;
   /** The video's id on its platform: YouTube's 11 characters, Facebook's number or an fb.watch code. */
   videoId: string;
+  /** When it is planned to start (what the app counts down to). */
   startsAt: Date;
-  /** When the owner pressed End; null: it ends by itself 12 hours after its start. */
+  /** When the owner pressed Go live; null: not yet (it isn't on until then). */
+  startedAt: Date | null;
+  /** When the owner pressed End; null: it ends by itself 12 hours after it went live (or after its planned start, when it never did). */
   endedAt: Date | null;
+  /** When the owner cancelled it before it went live; null: not cancelled. */
+  cancelledAt: Date | null;
   /** Its products in the owner's order: up to 30, the shop's own. */
   productIds: number[];
   /** The product shown now ("Now showing"), one of its products; null: none. */

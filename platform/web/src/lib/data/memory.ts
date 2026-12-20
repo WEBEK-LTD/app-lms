@@ -1598,9 +1598,19 @@ export class MemoryStore implements DataStore {
   }
 
   async listStoreLivesStarted(from: Date, to: Date, limit: number): Promise<StoreLive[]> {
+    const within = (at: Date | null): at is Date => at !== null && at.getTime() > from.getTime() && at.getTime() <= to.getTime();
     return this.storeLives
-      .filter((l) => l.endedAt === null && l.startsAt.getTime() > from.getTime() && l.startsAt.getTime() <= to.getTime())
-      .sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime() || a.id - b.id)
+      .filter((l) => l.endedAt === null && within(l.startedAt))
+      .sort((a, b) => a.startedAt!.getTime() - b.startedAt!.getTime() || a.id - b.id)
+      .slice(0, limit)
+      .map(clone);
+  }
+
+  async listStoreLivesCancelled(from: Date, to: Date, limit: number): Promise<StoreLive[]> {
+    const within = (at: Date | null): at is Date => at !== null && at.getTime() > from.getTime() && at.getTime() <= to.getTime();
+    return this.storeLives
+      .filter((l) => within(l.cancelledAt))
+      .sort((a, b) => a.cancelledAt!.getTime() - b.cancelledAt!.getTime() || a.id - b.id)
       .slice(0, limit)
       .map(clone);
   }

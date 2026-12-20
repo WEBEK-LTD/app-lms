@@ -1441,8 +1441,12 @@ export const storeLives = mysqlTable(
     videoUrl: varchar("video_url", { length: 500 }).notNull(),
     videoId: varchar("video_id", { length: 64 }).notNull(),
     startsAt: time("starts_at").notNull(),
-    // When the owner pressed End; null: 12 hours after its start.
+    // When the owner pressed Go live; null: not on yet.
+    startedAt: time("started_at"),
+    // When the owner pressed End; null: 12 hours after it went live (or after its start, when it never did).
     endedAt: time("ended_at"),
+    // When the owner cancelled it before it went live.
+    cancelledAt: time("cancelled_at"),
     // Its products, in the owner's order (JSON, up to 30).
     productIds: jsonText<number[]>("product_ids").notNull(),
     pinnedProductId: bigint("pinned_product_id", { mode: "number", unsigned: true }),
@@ -1451,7 +1455,7 @@ export const storeLives = mysqlTable(
     createdAt: time("created_at").notNull(),
     updatedAt: time("updated_at").notNull(),
   },
-  (t) => [index("store_lives_app_idx").on(t.appId, t.startsAt), index("store_lives_starts_idx").on(t.startsAt)],
+  (t) => [index("store_lives_app_idx").on(t.appId, t.startsAt), index("store_lives_started_idx").on(t.startedAt), index("store_lives_cancelled_idx").on(t.cancelledAt)],
 );
 
 export const storeLiveReminders = mysqlTable(

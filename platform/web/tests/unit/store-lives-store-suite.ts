@@ -7,8 +7,9 @@ import type { App, HostedUser, StoreLive } from "@/lib/data/types";
 
 /**
  * 289.17 A shop's lives in the data stores, the same on the memory store and
- * on MySQL or MariaDB (migration 0208): a live saved, changed (pinned, ended)
- * and deleted with its reminders; the lives that started, across shops; each
+ * on MySQL or MariaDB (migration 0208): a live saved, changed (put live,
+ * pinned, ended, cancelled) and deleted with its reminders; the lives put
+ * live and those cancelled in a window, across shops; each
  * customer's "Remind me" once per live, taken back, counted, and taken by
  * one run of the job; and the reminders gone with the customer's account.
  */
@@ -36,7 +37,9 @@ export function liveOf(appId: string, patch: Partial<Omit<StoreLive, "id">> = {}
     videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
     videoId: "dQw4w9WgXcQ",
     startsAt: new Date(NOW.getTime() + 2 * HOUR),
+    startedAt: null,
     endedAt: null,
+    cancelledAt: null,
     productIds: [3, 1, 2],
     pinnedProductId: null,
     coverMediaId: null,
@@ -69,8 +72,12 @@ export function storeLivesStoreSuite(make: () => DataStore) {
     expect(await s.getStoreLive(app.id, second.id)).toEqual({ ...facebook, id: second.id });
     expect(await s.getStoreLive(other.id, second.id)).toBeNull();
     const later = new Date(NOW.getTime() + 3 * HOUR);
+    const wentLive = new Date(NOW.getTime() + 2 * HOUR - 60_000);
+    expect(await s.updateStoreLive(app.id, first.id, { startedAt: wentLive })).toBe(true);
     expect(await s.updateStoreLive(app.id, first.id, { pinnedProductId: 2, updatedAt: later })).toBe(true);
-    expect(await s.getStoreLive(app.id, first.id)).toMatchObject({ pinnedProductId: 2, updatedAt: later, productIds: [3, 1, 2] });
+    expect(await s.getStoreLive(app.id, first.id)).toMatchObject({ startedAt: wentLive, pinnedProductId: 2, updatedAt: later, productIds: [3, 1, 2] });
+    expect(await s.updateStoreLive(app.id, second.id, { cancelledAt: later })).toBe(true);
+    expect(await s.getStoreLive(app.id, second.id)).toMatchObject({ cancelledAt: later, startedAt: null, endedAt: null });
     expect(await s.updateStoreLive(app.id, first.id, { endedAt: later, pinnedProductId: null, title: "Winter abayas", productIds: [1] })).toBe(true);
     expect(await s.getStoreLive(app.id, first.id)).toMatchObject({ endedAt: later, pinnedProductId: null, title: "Winter abayas", productIds: [1] });
     expect(await s.updateStoreLive(other.id, first.id, { title: "Not theirs" })).toBe(false);
@@ -80,20 +87,38 @@ export function storeLivesStoreSuite(make: () => DataStore) {
     expect(await s.deleteStoreLive(app.id, first.id)).toBe(false);
   });
 
-  it("289.17 finds the lives that started in a window, across shops, earliest first, not the ended ones", async () => {
+  it("289.17 finds the lives put live in a window, across shops, earliest first: not the ended ones, nor those only planned then", async () => {
     const s = make();
     const app = await livesApp(s);
     const other = await livesApp(s);
     const at = (hours: number) => new Date(NOW.getTime() + hours * HOUR);
-    const old = await s.createStoreLive(liveOf(app.id, { startsAt: at(-13) }));
-    const started = await s.createStoreLive(liveOf(app.id, { startsAt: at(-2) }));
-    const elsewhere = await s.createStoreLive(liveOf(other.id, { startsAt: at(-1) }));
-    await s.createStoreLive(liveOf(app.id, { startsAt: at(-1), endedAt: at(-0.5) }));
-    const now = await s.createStoreLive(liveOf(app.id, { startsAt: NOW }));
+    const old = await s.createStoreLive(liveOf(app.id, { startsAt: at(-13), startedAt: at(-13) }));
+    // Planned two hours ago, put live an hour and a half ago.
+    const started = await s.createStoreLive(liveOf(app.id, { startsAt: at(-2), startedAt: at(-1.5) }));
+    const elsewhere = await s.createStoreLive(liveOf(other.id, { startsAt: at(-1), startedAt: at(-1) }));
+    await s.createStoreLive(liveOf(app.id, { startsAt: at(-1), startedAt: at(-1), endedAt: at(-0.5) }));
+    const now = await s.createStoreLive(liveOf(app.id, { startsAt: at(0.25), startedAt: NOW }));
+    // Planned in the window, never put live; and one to come.
+    await s.createStoreLive(liveOf(app.id, { startsAt: at(-3) }));
     await s.createStoreLive(liveOf(app.id, { startsAt: at(1) }));
     expect((await s.listStoreLivesStarted(at(-12), NOW, 10)).map((l) => l.id)).toEqual([started.id, elsewhere.id, now.id]);
     expect((await s.listStoreLivesStarted(at(-12), NOW, 2)).map((l) => l.id)).toEqual([started.id, elsewhere.id]);
     expect((await s.listStoreLivesStarted(at(-24), at(-12), 10)).map((l) => l.id)).toEqual([old.id]);
+  });
+
+  it("289.17 finds the lives cancelled in a window, across shops, earliest first", async () => {
+    const s = make();
+    const app = await livesApp(s);
+    const other = await livesApp(s);
+    const at = (hours: number) => new Date(NOW.getTime() + hours * HOUR);
+    const old = await s.createStoreLive(liveOf(app.id, { cancelledAt: at(-13) }));
+    const first = await s.createStoreLive(liveOf(app.id, { cancelledAt: at(-2) }));
+    const elsewhere = await s.createStoreLive(liveOf(other.id, { startsAt: at(5), cancelledAt: at(-1) }));
+    await s.createStoreLive(liveOf(app.id, { startsAt: at(-1), startedAt: at(-1), endedAt: at(-0.5) }));
+    await s.createStoreLive(liveOf(app.id));
+    expect((await s.listStoreLivesCancelled(at(-12), NOW, 10)).map((l) => l.id)).toEqual([first.id, elsewhere.id]);
+    expect((await s.listStoreLivesCancelled(at(-12), NOW, 1)).map((l) => l.id)).toEqual([first.id]);
+    expect((await s.listStoreLivesCancelled(at(-24), at(-12), 10)).map((l) => l.id)).toEqual([old.id]);
   });
 
   it("289.17 keeps each customer's reminder once per live, takes it back, counts it, and lets one run take it", async () => {

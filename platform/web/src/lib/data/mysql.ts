@@ -1961,8 +1961,20 @@ export class MysqlStore implements DataStore {
       db
         .select()
         .from(t)
-        .where(and(isNull(t.endedAt), gt(t.startsAt, from), lte(t.startsAt, to)))
-        .orderBy(asc(t.startsAt), asc(t.id))
+        .where(and(isNull(t.endedAt), gt(t.startedAt, from), lte(t.startedAt, to)))
+        .orderBy(asc(t.startedAt), asc(t.id))
+        .limit(limit),
+    );
+  }
+
+  async listStoreLivesCancelled(from: Date, to: Date, limit: number): Promise<StoreLive[]> {
+    const t = schema.storeLives;
+    return this.run((db) =>
+      db
+        .select()
+        .from(t)
+        .where(and(gt(t.cancelledAt, from), lte(t.cancelledAt, to)))
+        .orderBy(asc(t.cancelledAt), asc(t.id))
         .limit(limit),
     );
   }

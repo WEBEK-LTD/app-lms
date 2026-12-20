@@ -29940,8 +29940,22 @@
           "notNull": true,
           "autoincrement": false
         },
+        "started_at": {
+          "name": "started_at",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
         "ended_at": {
           "name": "ended_at",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "cancelled_at": {
+          "name": "cancelled_at",
           "type": "datetime(3)",
           "primaryKey": false,
           "notNull": false,
@@ -29992,10 +30006,17 @@
           ],
           "isUnique": false
         },
-        "store_lives_starts_idx": {
-          "name": "store_lives_starts_idx",
+        "store_lives_cancelled_idx": {
+          "name": "store_lives_cancelled_idx",
           "columns": [
-            "starts_at"
+            "cancelled_at"
+          ],
+          "isUnique": false
+        },
+        "store_lives_started_idx": {
+          "name": "store_lives_started_idx",
+          "columns": [
+            "started_at"
           ],
           "isUnique": false
         }
