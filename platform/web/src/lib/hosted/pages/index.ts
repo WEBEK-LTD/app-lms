@@ -692,6 +692,8 @@ function productItem(product: Record<string, unknown>, lang: LanguageCode): Item
     ...(product.sale && typeof product.sale === "object" ? { sale: product.sale as Record<string, unknown> } : {}),
     // 289.14 Its "Buy X, get Y" offer, for the cards' `offer` element.
     ...(product.offer && typeof product.offer === "object" ? { offer: product.offer as Record<string, unknown> } : {}),
+    // 289.16 Its group deal, for the cards' `group_price` element.
+    ...(product.group_deal && typeof product.group_deal === "object" ? { group_deal: product.group_deal as Record<string, unknown> } : {}),
     action: { type: "item", item: { source: "products", id: String(id) } },
   };
 }

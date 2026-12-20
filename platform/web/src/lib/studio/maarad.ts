@@ -167,6 +167,8 @@ function productCard(ctx: SectionContext, width: number | "fill", height: number
           { id: id(), type: "text", bind: "sale", font: { size: 11, weight: 700 }, color: WHITE, dark_color: WHITE, background: K.accent, dark_background: K.darkAccent, radius: 6, padding: sides(3, 7, 3, 7), place: { x: 6, y: 5 } },
           // 289.14 Its "Buy X, get Y" offer on an ink pill at the picture's foot; nothing without one.
           { id: id(), type: "text", bind: "offer", max_lines: 1, font: { size: 10.5, weight: 700 }, color: K.page, dark_color: K.ink, background: K.ink, dark_background: K.darkInk, radius: 99, padding: sides(4, 9, 4, 9), place: { x: 6, y: 95 }, motion: { enter: "fade", duration_ms: 360 } },
+          // 289.16 Its group price on a light pill at the picture's top end; nothing without a group deal.
+          { id: id(), type: "text", bind: "group_price", max_lines: 1, font: { size: 10.5, weight: 700 }, color: K.ink, dark_color: K.darkInk, background: K.surface, dark_background: K.darkSurface, radius: 99, padding: sides(4, 9, 4, 9), place: { x: 94, y: 5 }, motion: { enter: "fade", duration_ms: 360 } },
         ],
       },
       { id: id(), type: "text", bind: "title", max_lines: 1, color: K.ink, dark_color: K.darkInk, font: { size: 13, weight: 500 }, margin: sides(6, 2, 0, 2) },

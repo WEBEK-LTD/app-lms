@@ -226,6 +226,8 @@ export const STUDIO_BINDS = [
   "line",
   // 289.14 A product's "Buy X, get Y" offer ("Buy 2, get 1 free"); nothing without one.
   "offer",
+  // 289.16 A product's group deal ("Group price ₺350"); nothing without one.
+  "group_price",
 ] as const;
 export const STUDIO_ENTERS = ["none", "fade", "slide_up", "slide_down", "slide_start", "slide_end", "zoom"] as const;
 export const STUDIO_PRESSES = ["none", "shrink", "bounce"] as const;

@@ -3,6 +3,7 @@ import type { RateLimitRule } from "../rate-limit";
 import { centsToDecimal, formatCents, parsePrice, priceInput } from "./money";
 import { optionGroupsOf } from "./options";
 import { GROUP_PAY_LINK_MINUTES } from "./settings";
+import { groupPriceLabel } from "./group-words";
 import { productNameIn, wordIn } from "./product-langs";
 import { variantMax, variantPrices, variantsOf } from "./variants";
 
@@ -90,23 +91,8 @@ export function dealLineName(target: Pick<DealTarget, "product" | "variant">): s
   return target.variant ? `${target.product.name} - ${target.variant.values.join(", ")}` : target.product.name;
 }
 
-type GroupLang = "en" | "ar" | "tr";
-const langOf = (lang: string | null | undefined): GroupLang => {
-  const code = (lang ?? "").toLowerCase().split(/[-_]/)[0];
-  return code === "ar" || code === "tr" ? code : "en";
-};
-
-/** "Group price ₺350", in English, Arabic or Turkish (any other language: English): its pill on product cards. */
-export function groupPriceLabel(price: string, lang?: string | null): string {
-  switch (langOf(lang)) {
-    case "ar":
-      return `سعر المجموعة ${price}`;
-    case "tr":
-      return `Grup fiyatı ${price}`;
-    default:
-      return `Group price ${price}`;
-  }
-}
+/** "Group price ₺350": its pill on product cards (group-words.ts, which the canvas draws in the browser). */
+export { groupPriceLabel };
 
 /**
  * `ProductGroupDeal` in the contract: a deal on a product, with its open

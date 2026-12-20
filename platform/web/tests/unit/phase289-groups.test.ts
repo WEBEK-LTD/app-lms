@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { beforeEach, describe, expect, it } from "vitest";
 import { newApp } from "@/lib/app/setup";
 import { APP_TABLES } from "@/lib/apps/app-tables";
@@ -16,6 +18,7 @@ import {
   parseGroupDealForm,
   productGroupDealJson,
 } from "@/lib/catalog/group-deals";
+import { groupPriceLabel as canvasLabel } from "@/lib/catalog/group-words";
 import { closeDealGroups, groupPayToken, groupWords, joinGroup, runStoreGroups, settleGroup, type GroupDeps } from "@/lib/catalog/groups";
 import { encryptPaymentKeys, payLinkExpired } from "@/lib/catalog/settings";
 import { sha256Hex } from "@/lib/crypto/tokens";
@@ -26,6 +29,7 @@ import { LogSender } from "@/lib/hosted/otp-sender";
 import { handleHosted, type HostedContext, type HostedResult } from "@/lib/hosted/service";
 import { SERVER_MESSAGES_AR } from "@/lib/i18n/builtin/ar";
 import { SERVER_MESSAGES_TR } from "@/lib/i18n/builtin/tr";
+import { STUDIO_BINDS } from "@/lib/pages/types";
 import { expectContract } from "./contract";
 import { NOW, setupClient } from "./helpers";
 import { dealOf, groupApp, groupCustomer, NOW as SUITE_NOW, storeGroupStoreSuite } from "./store-group-store-suite";
@@ -584,5 +588,21 @@ describe("289.16 copying an app", () => {
     expect(APP_TABLES.store_group_deals).toBe("content");
     expect(APP_TABLES.store_groups).toBe("orders");
     expect(APP_TABLES.store_group_members).toBe("customers");
+  });
+});
+
+describe("289.16 Studio's `group_price` card element", () => {
+  it("is a bind a card's text can take, worded in the canvas's language as the app words it", () => {
+    expect(STUDIO_BINDS).toContain("group_price");
+    expect(["en", "ar-EG", "tr", "de", null].map((lang) => canvasLabel("₺350", lang))).toEqual(["Group price ₺350", "سعر المجموعة ₺350", "Grup fiyatı ₺350", "Group price ₺350", "Group price ₺350"]);
+    expect(groupPriceLabel).toBe(canvasLabel);
+  });
+
+  it("sits on Maarad's product cards, at the picture's top end", () => {
+    for (const lang of ["en", "ar"]) {
+      const fixture = readFileSync(join(__dirname, `../../../../mobile/test/support/maarad/${lang}.json`), "utf8");
+      const pills = [...fixture.matchAll(/"bind": "group_price"/g)];
+      expect(pills.length, lang).toBeGreaterThan(0);
+    }
   });
 });
