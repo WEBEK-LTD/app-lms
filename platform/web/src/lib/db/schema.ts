@@ -105,6 +105,7 @@ import type {
   OrderGroupBuy,
   StoreGroupStatus,
   StoreGroupMemberOutcome,
+  StoreGroupPlace,
 } from "../data/types";
 // 11.6 and 11.8
 import type { AutoScreenshots, BuildFailure, BuildRelease, BuildVariant, LangText, ListingTranslation, ReviewsRow, RolloutState, ScreenshotFrame, StagedRelease } from "../data/types";
@@ -1502,6 +1503,8 @@ export const storeGroupMembers = mysqlTable(
     joinedAt: time("joined_at").notNull(),
     outcome: varchar("outcome", { length: 16 }).$type<StoreGroupMemberOutcome>(),
     orderId: bigint("order_id", { mode: "number", unsigned: true }).references(() => catalogOrders.id, { onDelete: "set null" }),
+    // Where their order goes (the checkout's place), when the shop prices shipping by place or weight.
+    place: jsonText<StoreGroupPlace>("place"),
   },
   // Once per group: two joins at the same moment can't both be recorded.
   (t) => [uniqueIndex("store_group_members_unique").on(t.groupId, t.userId), index("store_group_members_user_idx").on(t.appId, t.userId)],

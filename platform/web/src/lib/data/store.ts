@@ -29,7 +29,7 @@ import type { MarketDiscount, MarketDiscountKind } from "./types";
 import type { SiteOrder, SiteOrderGroup, SiteOrderInput } from "./site-order-types";
 import type { AppStory, GiftOccasion, StoreDelivery, StoreFlashSale, StoreOffer, StorePlatformOrder, StorePlatformOrderStatus } from "./types";
 import type { StoreWheel, StoreWheelSpin } from "./types";
-import type { StoreGroup, StoreGroupDeal, StoreGroupJoin, StoreGroupMember, StoreGroupMemberOutcome, StoreGroupStatus } from "./types";
+import type { StoreGroup, StoreGroupDeal, StoreGroupJoin, StoreGroupMember, StoreGroupMemberOutcome, StoreGroupPlace, StoreGroupStatus } from "./types";
 import type {
   Activation,
   App,
@@ -982,6 +982,8 @@ export interface DataStore {
     now: Date;
     /** A new group's terms (the deal's now), and when it ends. */
     terms: Pick<StoreGroup, "productId" | "variantId" | "priceCents" | "size" | "endsAt">;
+    /** Where the member's order goes (shipping by place or weight); null: not asked. */
+    place?: StoreGroupPlace | null;
   }): Promise<StoreGroupJoin>;
   /** A member leaves an open group whose time hasn't ended (a group left empty is removed). */
   leaveStoreGroup(appId: string, groupId: number, userId: number, now: Date): Promise<"left" | "not_member" | "closed">;

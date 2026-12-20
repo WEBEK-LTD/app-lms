@@ -24,6 +24,7 @@ CREATE TABLE `store_group_members` (
 	`joined_at` datetime(3) NOT NULL,
 	`outcome` varchar(16),
 	`order_id` bigint unsigned,
+	`place` longtext,
 	CONSTRAINT `store_group_members_id` PRIMARY KEY(`id`),
 	CONSTRAINT `store_group_members_unique` UNIQUE(`group_id`,`user_id`)
 );

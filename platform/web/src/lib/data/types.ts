@@ -1879,7 +1879,16 @@ export interface StoreGroupMember {
   /** Null while the group is open, or when it failed. */
   outcome: StoreGroupMemberOutcome | null;
   orderId: number | null;
+  /**
+   * Where their order goes, as the checkout reads it (`OrderDelivery.place`),
+   * when the shop prices shipping by place or weight or delivers to some
+   * places only; null: flat shipping (or a product that doesn't ship).
+   */
+  place: StoreGroupPlace | null;
 }
+
+/** 289.16 A member's place: the country, the city, the pin (each null when not asked). */
+export type StoreGroupPlace = NonNullable<OrderDelivery["place"]>;
 
 /** 289.16 What a join did (lib/data/store.ts `joinStoreGroup`). */
 export type StoreGroupJoin =

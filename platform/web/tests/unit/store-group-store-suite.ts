@@ -105,13 +105,14 @@ export function storeGroupStoreSuite(make: () => DataStore) {
     const first = await join(sara!.id, 0, 2);
     expect(first).toMatchObject({ ok: true, completed: false, expired: null, group: { status: "open", memberCount: 1, size: 3, priceCents: 35000, productId: 21, variantId: null, startedAt: at(0), endsAt: at(48 * 60), closedAt: null, settledAt: null } });
     if (!first.ok) throw new Error("joined");
-    expect(first.member).toEqual({ id: first.member.id, appId: app.id, groupId: first.group.id, userId: sara!.id, quantity: 2, lang: "ar", joinedAt: at(0), outcome: null, orderId: null });
+    expect(first.member).toEqual({ id: first.member.id, appId: app.id, groupId: first.group.id, userId: sara!.id, quantity: 2, lang: "ar", joinedAt: at(0), outcome: null, orderId: null, place: null });
     // Once per group.
     const again = await join(sara!.id, 1);
     expect(again).toMatchObject({ ok: false, reason: "member", group: { id: first.group.id, memberCount: 1 } });
-    // The second joins the same group, whose terms stay as they were.
-    const second = await join(omar!.id, 2);
-    expect(second).toMatchObject({ ok: true, completed: false, group: { id: first.group.id, memberCount: 2, endsAt: at(48 * 60) } });
+    // The second joins the same group, whose terms stay as they were; where their order goes is kept as given.
+    const place = { country: "TR", city: "İzmir", lat: 38.4237, lng: 27.1428 };
+    const second = await s.joinStoreGroup({ appId: app.id, dealId: deal.id, userId: omar!.id, quantity: 1, lang: "ar", now: at(2), terms: terms(deal, at(2 + 48 * 60)), place });
+    expect(second).toMatchObject({ ok: true, completed: false, group: { id: first.group.id, memberCount: 2, endsAt: at(48 * 60) }, member: { place } });
     const third = await join(lina!.id, 3);
     expect(third).toMatchObject({ ok: true, completed: true, group: { id: first.group.id, status: "complete", memberCount: 3, closedAt: at(3) } });
     // The next starts a new group.
@@ -121,6 +122,8 @@ export function storeGroupStoreSuite(make: () => DataStore) {
     expect(fourth.group.id).not.toBe(first.group.id);
 
     expect((await s.listStoreGroupMembers(app.id, [first.group.id])).map((m) => m.userId)).toEqual([sara!.id, omar!.id, lina!.id]);
+    expect((await s.listStoreGroupMembers(app.id, [first.group.id])).map((m) => m.place)).toEqual([null, place, null]);
+    expect((await s.listStoreGroupMemberships(app.id, omar!.id, 10))[0]?.place).toEqual(place);
     expect((await s.listStoreGroups(app.id, { dealIds: [deal.id], limit: 10 })).map((g) => [g.id, g.status, g.memberCount])).toEqual([
       [fourth.group.id, "open", 1],
       [first.group.id, "complete", 3],

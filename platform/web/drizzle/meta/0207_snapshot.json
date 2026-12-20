@@ -1,7 +1,7 @@
 {
   "version": "5",
   "dialect": "mysql",
-  "id": "07196359-1f6e-420d-9861-74eae404d8bb",
+  "id": "dee8da1d-4c31-4ff7-a200-a075ccd7c19c",
   "prevId": "4a7b4b47-e434-42e9-b1b2-8a99ada4d00d",
   "tables": {
     "account_deletion_requests": {
@@ -29974,6 +29974,13 @@
         "order_id": {
           "name": "order_id",
           "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "place": {
+          "name": "place",
+          "type": "longtext",
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false

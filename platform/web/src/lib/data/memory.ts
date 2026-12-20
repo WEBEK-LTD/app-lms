@@ -41,7 +41,7 @@ import type { CampaignSend, HostedCart, HostedOrderWatch, NotificationCampaign, 
 import type { LoyaltyEntry, LoyaltyReason } from "./types";
 import type { AppStory, GiftOccasion, StoreDelivery, StoreFlashSale, StoreOffer, StorePlatformOrder, StorePlatformOrderStatus } from "./types";
 import type { StoreWheel, StoreWheelSpin } from "./types";
-import type { StoreGroup, StoreGroupDeal, StoreGroupJoin, StoreGroupMember, StoreGroupMemberOutcome, StoreGroupStatus } from "./types";
+import type { StoreGroup, StoreGroupDeal, StoreGroupJoin, StoreGroupMember, StoreGroupMemberOutcome, StoreGroupPlace, StoreGroupStatus } from "./types";
 import type { AppFirebaseApp, FirebaseAppPlatform, FirebaseAppVariant, FirebaseProject, PlatformKeyPurpose, PlatformSigningKey } from "./types";
 import { firebaseAppOrder } from "../firebase/order";
 import type {
@@ -1638,6 +1638,7 @@ export class MemoryStore implements DataStore {
     lang: string | null;
     now: Date;
     terms: Pick<StoreGroup, "productId" | "variantId" | "priceCents" | "size" | "endsAt">;
+    place?: StoreGroupPlace | null;
   }): Promise<StoreGroupJoin> {
     const deal = this.storeGroupDeals.find((d) => d.appId === input.appId && d.id === input.dealId);
     if (!deal || !deal.active) return { ok: false, reason: "no_deal" };
@@ -1665,6 +1666,7 @@ export class MemoryStore implements DataStore {
       joinedAt: input.now,
       outcome: null,
       orderId: null,
+      place: input.place ? clone(input.place) : null,
     };
     this.storeGroupMembers.push(member);
     const completed = this.storeGroupMembers.filter((m) => m.groupId === open!.id).length >= open.size;

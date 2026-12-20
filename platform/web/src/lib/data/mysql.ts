@@ -30,7 +30,7 @@ import type {
 import type { MarketDiscount, MarketDiscountKind } from "./types";
 import type { CatalogOrderLine } from "./types";
 import type { StoreWheel, StoreWheelSpin } from "./types";
-import type { StoreGroup, StoreGroupDeal, StoreGroupJoin, StoreGroupMember, StoreGroupMemberOutcome, StoreGroupStatus } from "./types";
+import type { StoreGroup, StoreGroupDeal, StoreGroupJoin, StoreGroupMember, StoreGroupMemberOutcome, StoreGroupPlace, StoreGroupStatus } from "./types";
 import { cancelledVendors } from "./vendor-parts";
 import { createHash } from "node:crypto";
 import { and, asc, count, desc, eq, getTableColumns, getTableName, gt, gte, inArray, is, isNotNull, isNull, like, lt, lte, ne, not, or, sql, type SQL } from "drizzle-orm";
@@ -2004,6 +2004,7 @@ export class MysqlStore implements DataStore {
     lang: string | null;
     now: Date;
     terms: Pick<StoreGroup, "productId" | "variantId" | "priceCents" | "size" | "endsAt">;
+    place?: StoreGroupPlace | null;
   }): Promise<StoreGroupJoin> {
     const d = schema.storeGroupDeals;
     const g = schema.storeGroups;
@@ -2048,7 +2049,7 @@ export class MysqlStore implements DataStore {
           const [made] = await tx.insert(g).values(row);
           open = { ...row, id: Number(made.insertId) };
         }
-        const member = { appId: input.appId, groupId: open.id, userId: input.userId, quantity: input.quantity, lang: input.lang, joinedAt: input.now, outcome: null, orderId: null };
+        const member = { appId: input.appId, groupId: open.id, userId: input.userId, quantity: input.quantity, lang: input.lang, joinedAt: input.now, outcome: null, orderId: null, place: input.place ?? null };
         const [added] = await tx.insert(m).values(member);
         const [counted] = await tx.select({ n: count() }).from(m).where(eq(m.groupId, open.id)).for("update");
         const members = Number(counted?.n ?? 0);
