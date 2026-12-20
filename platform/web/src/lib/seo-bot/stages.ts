@@ -30,6 +30,8 @@ const LINK_TIMEOUT_MS = 8000;
 const LINK_MAX_BYTES = 1_500_000;
 /** Time kept back when the links step stops for time. */
 const LINK_MARGIN_MS = 3000;
+/** 282 Calls in a row whose reads didn't reach the site before the check gives up for the run. */
+export const LINK_MAX_STALLS = 3;
 /** Search Console by day isn't started with less time left than this. */
 const RANKINGS_MIN_MS = 6000;
 /** An email isn't started with less time left than this. */
@@ -42,8 +44,8 @@ export function linkCheckable(path: string): boolean {
   return !NOT_CHECKED.some((p) => path === p.replace(/\/$/, "") || path.startsWith(p.endsWith("/") ? p : `${p}/`));
 }
 
-/** A page of ours as a visitor gets it: its status and (for a page) its HTML; redirects aren't followed (they aren't broken). */
-async function readOwn(deps: SeoBotDeps, url: string, timeoutMs: number, body: boolean): Promise<{ status: number; html: string }> {
+/** A page of ours as a visitor gets it: its status and (for a page) its HTML; redirects aren't followed (they aren't broken). Status 0: no answer, with why. */
+async function readOnce(deps: SeoBotDeps, url: string, timeoutMs: number, body: boolean): Promise<{ status: number; html: string; why?: string }> {
   try {
     const response = await deps.siteFetch!(url, { headers: { "user-agent": USER_AGENT, accept: "text/html,application/xhtml+xml" }, redirect: "manual", signal: AbortSignal.timeout(timeoutMs) });
     if (!body || response.status !== 200 || !/html/i.test(response.headers.get("content-type") ?? "text/html")) {
@@ -52,9 +54,36 @@ async function readOwn(deps: SeoBotDeps, url: string, timeoutMs: number, body: b
     }
     const text = await response.text();
     return { status: 200, html: text.slice(0, LINK_MAX_BYTES) };
-  } catch {
-    return { status: 0, html: "" };
+  } catch (error) {
+    return { status: 0, html: "", why: noAnswerWhy(error) };
   }
+}
+
+/** 282 Why a read got no answer, in a few words for the run's note and the function's log. */
+export function noAnswerWhy(error: unknown): string {
+  if (!(error instanceof Error)) return "no answer";
+  if (error.name === "TimeoutError" || error.name === "AbortError") return "no answer in time";
+  const cause = (error as { cause?: { code?: unknown; message?: unknown } }).cause;
+  const code = typeof cause?.code === "string" ? cause.code : typeof cause?.message === "string" ? cause.message : error.message;
+  return `no answer, ${String(code).slice(0, 60)}`;
+}
+
+/**
+ * 282 A read that failed without waiting (a connection closed under it, say) is
+ * tried again once at once; one that ran out of time isn't, as a second wait
+ * wouldn't fit the call.
+ */
+async function readOwn(deps: SeoBotDeps, url: string, timeoutMs: number, body: boolean): Promise<{ status: number; html: string; why?: string }> {
+  const first = await readOnce(deps, url, timeoutMs, body);
+  if (first.status !== 0 || first.why === "no answer in time") return first;
+  return readOnce(deps, url, timeoutMs, body);
+}
+
+/** 282 The same refusal for a whole batch is the site turning the bot away (or down), not each page's error. */
+function refusedAlike(statuses: readonly number[]): boolean {
+  if (statuses.length < 2) return false;
+  const first = statuses[0]!;
+  return (first === 403 || first === 429 || first >= 500) && statuses.every((s) => s === first);
 }
 
 /** The pages the links step reads: the sitemap's, the higher priority first, at most `count`. */
@@ -64,6 +93,15 @@ function linkPagesOf(facts: readonly SeoPageFacts[], count: number): SeoPageFact
     .sort((a, b) => b.fact.priority - a.fact.priority || a.index - b.index)
     .slice(0, Math.max(0, count))
     .map((x) => x.fact);
+}
+
+/** 282 The check couldn't read our pages: no report from it this run, and a note says why. */
+function giveUpLinks(run: SeoRun, why: string): true {
+  run.summary.notes.push(`The link check couldn't read any of our pages (${why}), so it reported nothing this run.`);
+  run.summary.progress = null;
+  run.progress = { ...run.progress, links: undefined };
+  run.stage = "speed";
+  return true;
 }
 
 /** (4) The links. True when done. */
@@ -88,21 +126,60 @@ export async function linksStep(deps: SeoBotDeps, run: SeoRun, setting: SeoBotSe
     run.progress = { ...run.progress, links: progress };
     run.summary.progress = { stage: "links", done: progress.done, total: progress.total };
   };
-  const startedAt = progress.done;
+  const byKey = new Map(pages.map((p) => [linkKey(p.lang, p.path), p]));
+  // The first batch of a call is always read; another only with time for it, else the next call carries on.
+  let batches = 0;
+  const noTime = () => batches > 0 && left() < LINK_MARGIN_MS + LINK_TIMEOUT_MS / 2;
+  const take = (page: SeoPageFacts, read: { status: number; html: string }) => {
+    if (read.status >= 400) progress.failed.push({ path: page.path, lang: page.lang, status: read.status });
+    else if (read.html) addPageLinks(progress, page, read.html, deps.base, known, linkCheckable);
+  };
   while (progress.done < pages.length) {
-    if (progress.done > startedAt && left() < LINK_MARGIN_MS + LINK_TIMEOUT_MS / 2) {
+    if (noTime()) {
       save();
       return false;
     }
     const batch = pages.slice(progress.done, progress.done + LINK_CONCURRENCY);
     const timeout = Math.max(2000, Math.min(LINK_TIMEOUT_MS, left() - LINK_MARGIN_MS));
     const read = await Promise.all(batch.map((page) => readOwn(deps, page.url, timeout, true)));
+    batches += 1;
+    // 282 Every page failed at once (no connection, even tried twice), or all were refused alike: the
+    // site wasn't reached, so nothing is counted and the next call reads the same pages again; after a
+    // few calls the check gives up. Pages that only ran out of time are slow, not unreached.
+    const unreached = batch.length >= 2 && (read.every((r) => r.status === 0 && r.why !== "no answer in time") || refusedAlike(read.map((r) => r.status)));
+    if (unreached) {
+      const why = read[0]!.status === 0 ? (read[0]!.why ?? "no answer") : `HTTP ${read[0]!.status}`;
+      progress.stalls = (progress.stalls ?? 0) + 1;
+      progress.why = why;
+      console.error(`[seo] links: our pages weren't reached (${why}), ${progress.stalls} of ${LINK_MAX_STALLS} calls`);
+      if (progress.stalls >= LINK_MAX_STALLS) return giveUpLinks(run, why);
+      save();
+      return false;
+    }
+    progress.stalls = 0;
     batch.forEach((page, i) => {
-      const { status, html } = read[i]!;
-      if (status === 0 || status >= 400) progress.failed.push({ path: page.path, lang: page.lang, status });
-      else if (html) addPageLinks(progress, page, html, deps.base, known, linkCheckable);
+      // A page without an answer isn't an error of the page: it's read again once at the end.
+      if (read[i]!.status === 0) (progress.unanswered ??= []).push(linkKey(page.lang, page.path));
+      else take(page, read[i]!);
     });
     progress.done += batch.length;
+  }
+  // 282 The pages that didn't answer, once more each; still nothing, and they're left out (and said so).
+  while (progress.unanswered?.length) {
+    if (noTime()) {
+      save();
+      return false;
+    }
+    const keys = progress.unanswered.slice(0, LINK_CONCURRENCY);
+    const batch = keys.map((key) => byKey.get(key)).filter((p): p is SeoPageFacts => Boolean(p));
+    const timeout = Math.max(2000, Math.min(LINK_TIMEOUT_MS, left() - LINK_MARGIN_MS));
+    const read = await Promise.all(batch.map((page) => readOwn(deps, page.url, timeout, true)));
+    batches += 1;
+    batch.forEach((page, i) => {
+      if (read[i]!.status === 0) (progress.noAnswer ??= []).push(linkKey(page.lang, page.path));
+      else take(page, read[i]!);
+    });
+    progress.unanswered = progress.unanswered.slice(keys.length);
   }
   // The addresses outside the sitemap that pages link to: the most linked first, a few a run.
   const checked = (progress.checked ??= {});
@@ -112,27 +189,29 @@ export async function linksStep(deps: SeoBotDeps, run: SeoRun, setting: SeoBotSe
     .slice(0, Math.max(0, MAX_OTHERS_CHECKED - Object.keys(checked).length))
     .map(([linked]) => linked);
   for (let i = 0; i < queue.length; i += LINK_CONCURRENCY) {
-    if (i > 0 && left() < LINK_MARGIN_MS + LINK_TIMEOUT_MS / 2) {
+    if (noTime()) {
       save();
       return false;
     }
     const batch = queue.slice(i, i + LINK_CONCURRENCY);
     const timeout = Math.max(2000, Math.min(LINK_TIMEOUT_MS, left() - LINK_MARGIN_MS));
     const statuses = await Promise.all(batch.map((linked) => readOwn(deps, `${deps.base}${linked === "/" ? "" : linked}`, timeout, false)));
+    batches += 1;
+    // 282 Kept as checked either way; no answer (0) isn't counted as a broken link (`linkReport`).
     batch.forEach((linked, n) => (checked[linked] = statuses[n]!.status));
   }
   // 282 Not one of our pages could be read: the check failed (the requests never reached the
   // site, or all were refused alike), not every page broken. No report from it, and a note says why.
-  if (pages.length >= LINK_CONCURRENCY && progress.failed.length >= pages.length) {
-    const why = [...new Set(progress.failed.map((f) => (f.status === 0 ? "no answer" : `HTTP ${f.status}`)))].slice(0, 3).join(", ");
-    run.summary.notes.push(`The link check couldn't read any of our pages (${why}), so it reported nothing this run.`);
-    run.summary.progress = null;
-    run.progress = { ...run.progress, links: undefined };
-    run.stage = "speed";
-    return true;
+  const missed = new Set([...(progress.noAnswer ?? []), ...progress.failed.map((f) => linkKey(f.lang, f.path))]);
+  if (pages.length >= LINK_CONCURRENCY && missed.size >= pages.length) {
+    const why = [...new Set(progress.failed.map((f) => `HTTP ${f.status}`).concat(progress.noAnswer?.length ? ["no answer"] : []))].slice(0, 3).join(", ");
+    return giveUpLinks(run, why);
   }
   const redirects = await deps.store.listSeoRedirects().catch(() => []);
-  const read = new Set(pages.map((p) => linkKey(p.lang, p.path)));
+  // 282 The pages read are those that answered, not every page asked for.
+  const noAnswer = new Set(progress.noAnswer ?? []);
+  const read = new Set(pages.map((p) => linkKey(p.lang, p.path)).filter((key) => !noAnswer.has(key)));
+  if (noAnswer.size) run.summary.notes.push(`${noAnswer.size} page${noAnswer.size === 1 ? "" : "s"} didn't answer the link check in time (tried twice) and ${noAnswer.size === 1 ? "wasn't" : "weren't"} counted.`);
   run.links = linkReport({ progress, facts, read, redirects, now });
   // 280 Added by the bot when Admin › SEO › Settings › Automation says so (else only suggested, added with a click).
   if (automation?.redirects === "auto") {

@@ -382,6 +382,13 @@ export interface SeoLinkProgress {
   failed: { path: string; lang: Lang; status: number }[];
   /** Those outside the sitemap checked, with their status. */
   checked?: Record<string, number>;
+  /** 282 Pages that gave no answer (`lang:path`), read again once at the end. */
+  unanswered?: string[];
+  /** 282 Pages that gave no answer twice: left out of the report. */
+  noAnswer?: string[];
+  /** 282 Calls in a row whose reads didn't reach the site, and why. */
+  stalls?: number;
+  why?: string;
 }
 
 /** 277 A redirect on the public website, from an address the site doesn't have to one of its pages. */
