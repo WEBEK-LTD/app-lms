@@ -10,7 +10,7 @@ import { boutiquesOn } from "@/lib/market/plan";
 
 /**
  * 132.10 Products (a restaurant's Menu), each job on its own page: the
- * products, their categories, coupons (289.14 a store's offers), a restaurant's pickup and delivery,
+ * products, their categories, coupons (289.14 a store's offers, 289.16 its group deals), a restaurant's pickup and delivery,
  * payments and the shop's settings. The tabs under each page's header.
  */
 export async function CatalogTabs({ app }: { app: App }) {
@@ -18,7 +18,16 @@ export async function CatalogTabs({ app }: { app: App }) {
   const restaurant = app.vertical === "restaurant";
   const kind = restaurant ? "restaurant" : "shop";
   const store = await getStore();
-  const [products, categories, coupons, requests, tradeIns, offers] = await Promise.all([store.listCatalogProducts(app.id), store.listCatalogCategories(app.id), store.listCatalogCoupons(app.id), restaurant ? Promise.resolve([]) : store.listStoreRequests(app.id, { statuses: ["new"] }), restaurant ? 0 : store.countNewTradeInRequests(app.id), restaurant ? Promise.resolve([]) : store.listStoreOffers(app.id)]);
+  const [products, categories, coupons, requests, tradeIns, offers, groupDeals] = await Promise.all([
+    store.listCatalogProducts(app.id),
+    store.listCatalogCategories(app.id),
+    store.listCatalogCoupons(app.id),
+    restaurant ? Promise.resolve([]) : store.listStoreRequests(app.id, { statuses: ["new"] }),
+    restaurant ? 0 : store.countNewTradeInRequests(app.id),
+    restaurant ? Promise.resolve([]) : store.listStoreOffers(app.id),
+    // 289.16 A store's group deals (a restaurant's menu has none).
+    restaurant || app.connector?.kind !== "catalog" ? Promise.resolve([]) : store.listStoreGroupDeals(app.id),
+  ]);
   // 211 Trade-in requests from the app, while the shop takes trade-ins (or has requests to answer).
   const tradeIn = !restaurant && (techOf(app)?.tradeIn != null || tradeIns > 0);
   // 289 Boutiques: a store on a plan with marketplaces, or one that has some already.
@@ -36,6 +45,8 @@ export async function CatalogTabs({ app }: { app: App }) {
         ...(restaurant ? [] : [{ href: "/dashboard/catalog/offers", label: t("offers.tab"), icon: "redeem" as const, count: offers.length }]),
         // 289.15 The spin wheel, beside the coupons its prizes become.
         { href: "/dashboard/catalog/wheel", label: t("wheel.tab"), icon: "donut_large" },
+        // 289.16 Group deals, beside the offers (a store's).
+        ...(restaurant || app.connector?.kind !== "catalog" ? [] : [{ href: "/dashboard/catalog/groups", label: t("groups.tab"), icon: "groups" as const, count: groupDeals.length }]),
         // 210 The custom-order requests, the new ones counted.
         ...(restaurant ? [] : [{ href: "/dashboard/catalog/requests", label: t("shop.requests"), icon: "edit_note" as const, count: requests.length }]),
         ...(restaurant ? [{ href: "/dashboard/catalog/delivery", label: t("shop.pickupDelivery"), icon: "delivery_dining" as const }] : []),
