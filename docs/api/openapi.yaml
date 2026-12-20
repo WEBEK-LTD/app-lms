@@ -14472,8 +14472,8 @@ components:
                     properties:
                       key:
                         type: string
-                        enum: [orders, points, certificates, memberships, quiz_results, live_classes, learning_paths, achievements, wishlist, downloads, my_courses, restaurant, teachers, teacher, teach, shipments, food_orders, rides, chat, notifications, edit_profile, password, devices, language, appearance, settings, help, privacy, terms, link]
-                        description: "258 C `edit_profile`, `password` (apps that sign in with a password), `devices`, `language` (with the app's language) and `appearance` (with light, dark or auto): the account's pages and the app's choices as entries of their own."
+                        enum: [orders, points, groups, certificates, memberships, quiz_results, live_classes, learning_paths, achievements, wishlist, downloads, my_courses, restaurant, teachers, teacher, teach, shipments, food_orders, rides, chat, notifications, edit_profile, password, devices, language, appearance, settings, help, privacy, terms, link]
+                        description: "258 C `edit_profile`, `password` (apps that sign in with a password), `devices`, `language` (with the app's language) and `appearance` (with light, dark or auto): the account's pages and the app's choices as entries of their own. 289.16 `groups`: My groups, in a shop with group deals (`store.group_deals`) for a signed-in customer."
                       hidden: { type: boolean }
                       label: { type: object, additionalProperties: { type: string, maxLength: 40 }, description: The owner's name for it per language code; empty or missing means the app's own. }
                       icon: { type: [string, 'null'], pattern: '^[a-z0-9_]{1,40}$', description: A Material Symbols name; null means the app's own. }

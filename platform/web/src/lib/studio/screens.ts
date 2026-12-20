@@ -61,6 +61,8 @@ export interface SignInLook {
 export const ACCOUNT_ITEMS = [
   "orders",
   "points",
+  // 289.16 My groups (group buying): a shop with group deals, for a signed-in customer.
+  "groups",
   "certificates",
   "memberships",
   "quiz_results",

@@ -711,6 +711,7 @@ function MyCourses({ ctx }: { ctx: Ctx }) {
 const ITEM_ICONS: Record<string, string> = {
   orders: "receipt_long",
   points: "redeem",
+  groups: "groups",
   certificates: "workspace_premium",
   memberships: "card_membership",
   quiz_results: "fact_check",

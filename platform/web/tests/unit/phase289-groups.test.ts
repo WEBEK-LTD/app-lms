@@ -20,6 +20,7 @@ import { SERVER_MESSAGES_AR } from "@/lib/i18n/builtin/ar";
 import { SERVER_MESSAGES_TR } from "@/lib/i18n/builtin/tr";
 import { DEFAULT_GIFTS } from "@/lib/selling/gifts";
 import { groupDealsOffBy } from "@/lib/selling/store";
+import { ACCOUNT_ITEMS, menuWithAllItems } from "@/lib/studio/screens";
 import { STUDIO_BINDS } from "@/lib/pages/types";
 import { expectContract } from "./contract";
 import { NOW, setupClient } from "./helpers";
@@ -766,6 +767,16 @@ describe("289.16 Studio's `group_price` card element", () => {
       const pills = [...fixture.matchAll(/"bind": "group_price"/g)];
       expect(pills.length, lang).toBeGreaterThan(0);
     }
+  });
+
+  it("lists My groups among the account menu's entries, for the owner to move or hide", () => {
+    expect(ACCOUNT_ITEMS.slice(0, 3)).toEqual(["orders", "points", "groups"]);
+    // A menu saved before it: My groups follows, shown, as the app already shows it (in a shop with group deals).
+    const saved = [
+      { key: "settings" as const, hidden: false, label: {}, icon: null },
+      { key: "orders" as const, hidden: false, label: {}, icon: null },
+    ];
+    expect(menuWithAllItems(saved).find((e) => e.key === "groups")).toEqual({ key: "groups", hidden: false, label: {}, icon: null });
   });
 });
 

@@ -96,6 +96,7 @@ const HEADER_HINTS: Record<AccountHeader, DashKey> = {
 const ITEM_ICONS: Record<AccountItemKey, IconName> = {
   orders: "receipt_long",
   points: "star",
+  groups: "groups",
   certificates: "workspace_premium",
   memberships: "card_membership",
   quiz_results: "quiz",
