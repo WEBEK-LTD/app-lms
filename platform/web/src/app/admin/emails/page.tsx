@@ -4,6 +4,7 @@ import { Badge, formatDateTime } from "@/components/ui";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { EMAIL_TEMPLATES } from "@/lib/email/templates";
+import { AdminTitle } from "@/app/admin/title";
 
 export const metadata: Metadata = { title: "Emails" };
 export const dynamic = "force-dynamic";
@@ -15,7 +16,7 @@ export default async function EmailsPage() {
   return (
     <>
       <div className="flex flex-col gap-1.5">
-        <h1 className="m-0 text-[28px] font-extrabold">Emails</h1>
+        <AdminTitle>Emails</AdminTitle>
         <span className="text-[15px] text-muted">
           What the platform sends to clients and to the team. A saved change applies to the next email; emails you haven&apos;t changed use the
           default text.

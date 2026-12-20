@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { BusinessAppButtons } from "@/components/business-app";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
@@ -9,9 +10,10 @@ import { messagesFor, type Lang } from "@/i18n";
  * notices it sends, and the two store buttons (lib/business-app.ts). In the
  * site's tokens, so it follows light and dark.
  */
-export function BusinessAppSection({ lang }: { lang: Lang }) {
+export function BusinessAppSection({ lang, words }: { lang: Lang; words?: { badge: ReactNode; title: ReactNode; text: ReactNode; note: ReactNode } }) {
   const m = messagesFor(lang);
-  const b = m.businessApp;
+  // 281 The texts as the site editor has them, on the home page.
+  const b = { ...m.businessApp, ...words };
   const points: { icon: IconName; text: string }[] = [
     { icon: "receipt_long", text: b.pointOrders },
     { icon: "forum", text: b.pointChat },
@@ -46,7 +48,7 @@ export function BusinessAppSection({ lang }: { lang: Lang }) {
                 </li>
               ))}
             </ul>
-            <BusinessAppButtons labels={b} label={b.storesLabel} className="pt-2" />
+            <BusinessAppButtons labels={m.businessApp} label={b.storesLabel} className="pt-2" />
             <p className="m-0 flex items-center gap-2 text-sm text-muted">
               <Icon name="lock" size={16} />
               {b.note}

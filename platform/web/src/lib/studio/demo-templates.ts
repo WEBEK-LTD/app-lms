@@ -73,6 +73,8 @@ export const DEMO_HOME_TEMPLATES: Record<StudioDemoId, string> = {
   mobiles: "mobiles_signature_c",
   // 211 Nawah, computers and gaming, is its Signature look A, NAWAH (lib/studio/demo-designs/computers-signature.ts).
   computers: "computers_signature_c",
+  // 278 Majd Motors is the car showroom's lead template, Majd, the night gallery (lib/studio/showroom-premium.ts).
+  car_showroom: "showroom_majd",
 };
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'" };
@@ -152,6 +154,8 @@ export const DEMO_NOTE_COLORS: Record<StudioDemoId, { surface: string; nightSurf
   mobiles: { surface: "#FFFFFF", nightSurface: "#15171C", line: "#E2E5EA", nightLine: "#262A31", muted: "#525864", nightMuted: "#AEB3BD" },
   // 227 Nawah's, its main look C's (lib/studio/demo-designs/computers-c-signature.ts BATTLE_INK).
   computers: { surface: "#FFFFFF", nightSurface: "#0E1017", line: "#D0D3DC", nightLine: "#1F2331", muted: "#545868", nightMuted: "#A0A6B8" },
+  // 278 Majd Motors', its template Majd's (lib/studio/showroom-premium.ts MAJD_INK).
+  car_showroom: { surface: "#FFFFFF", nightSurface: "#161411", line: "#E2DCD1", nightLine: "#2A2621", muted: "#6E675D", nightMuted: "#9A9286" },
 };
 
 /**
@@ -269,7 +273,8 @@ export function translating(ctx: SectionContext): { ctx: SectionContext; transla
 /** The demos' own templates; 123 the premium academy is a template already (lib/studio/sections.ts academy_premium). */
 /** 131.20 Leqaa (a template's demo, as the premium academy) has none: its looks are a store's first templates. */
 /** 208 Nor the shop types' demos (Lujain; 209 Toot): their looks are a store's first templates too. */
-export const DEMO_ICONS: Record<Exclude<StudioDemoId, "premium_academy" | "flowers" | ShopTypeDemo>, string> = {
+/** 278 Nor Majd Motors: it is the car showroom's template Majd. */
+export const DEMO_ICONS: Record<Exclude<StudioDemoId, "premium_academy" | "flowers" | ShopTypeDemo | "car_showroom">, string> = {
   delivery: "local_shipping",
   food: "delivery_dining",
   marketplace: "storefront",

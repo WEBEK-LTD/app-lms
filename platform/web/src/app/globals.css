@@ -1602,6 +1602,57 @@ details[open] > .kit-fold-body,
     animation: none;
   }
 }
+/* 277 Admin › SEO: what a page shows rises into place once, bars grow to their value, a running run's dot breathes. */
+.seo-rise {
+  animation: seo-rise 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.seo-grow {
+  transform-origin: left center;
+  animation: seo-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.seo-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: seo-draw 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.seo-live {
+  animation: seo-live 1.6s ease-in-out infinite;
+}
+.seo-fill {
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes seo-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes seo-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes seo-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes seo-live {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seo-rise,
+  .seo-grow,
+  .seo-draw,
+  .seo-live {
+    animation: none;
+  }
+  .seo-fill {
+    transition: none;
+  }
+}
 /* 73 What shows only in one of the two (the adaptive logo). */
 .theme-dark-only {
   display: none;
@@ -2288,6 +2339,49 @@ details[open] > .kit-fold-body,
   }
 }
 
+/* Admin: a page's blocks fade in once, one after another (opacity only: a moving block would hold a
+   drawer or dialog inside it in place of the window); a chart's bars grow from their base; the New menu
+   opens with a short fade. */
+.admin-page > * {
+  animation: kit-fade-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.admin-page > :nth-child(2) {
+  animation-delay: 40ms;
+}
+.admin-page > :nth-child(3) {
+  animation-delay: 80ms;
+}
+.admin-page > :nth-child(4) {
+  animation-delay: 120ms;
+}
+.admin-page > :nth-child(n + 5) {
+  animation-delay: 160ms;
+}
+.admin-bar {
+  transform-origin: center bottom;
+  animation: admin-bar 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.admin-pop:not([hidden]) {
+  animation: kit-fade-in 0.14s ease-out both;
+}
+@keyframes admin-bar {
+  from {
+    transform: scaleY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-page > *,
+  .admin-bar,
+  .admin-pop:not([hidden]) {
+    animation: none;
+  }
+}
+
+/* 287 While the cookie banner shows (components/site-pixels.tsx), the live activity card steps aside. */
+html[data-consent-open] [data-live-activity] {
+  display: none;
+}
+
 /*
  * The home page's hero (src/site/home.tsx, home-motion.tsx): a stage in the site's theme (Ivory light, Midnight dark)
  * with a slow Ember glow, a fine grid and a little grain; the title's
@@ -2682,6 +2776,7 @@ details[open] > .kit-fold-body,
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     [data-home] main > section:not([data-hero]) > div > :not([data-reveal-group]),
+    [data-home] main > .se-sec > section:not([data-hero]) > div > :not([data-reveal-group]),
     [data-home] [data-reveal-group] > * {
       animation: home-reveal linear;
       animation-timeline: view();
@@ -2779,3 +2874,320 @@ body:has([data-first-steps-pill]) [data-studio-layers-list] {
   padding-bottom: 64px;
 }
 
+
+/*
+ * 281 The site editor's sections (src/site/editor/render.tsx): a page made
+ * in Admin › Site editor is its sections, each in a box with the space,
+ * background, width and visibility the team chose, per device (phones
+ * under 640 px, tablets under 1024 px, desktops from 1024 px). The site's
+ * own sections keep their look inside; the space is added to their own.
+ */
+.se-sec {
+  position: relative;
+  padding-top: var(--se-pt-p, 0px);
+  padding-bottom: var(--se-pb-p, 0px);
+}
+@media (min-width: 640px) {
+  .se-sec {
+    padding-top: var(--se-pt-t, 0px);
+    padding-bottom: var(--se-pb-t, 0px);
+  }
+}
+@media (min-width: 1024px) {
+  .se-sec {
+    padding-top: var(--se-pt-d, 0px);
+    padding-bottom: var(--se-pb-d, 0px);
+  }
+}
+/*
+ * 281 part 5: a page whose parts sit in a column with gaps between them
+ * (the documentation's): its sections keep the column's gap, between them
+ * and inside each (`.se-flow` on the site, `.se-flow-box` the canvas's).
+ */
+.se-flow {
+  display: contents;
+  gap: inherit;
+}
+.se-flow > .se-sec,
+.se-flow-box > .se-sec {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+  min-width: 0;
+}
+@media (max-width: 639.98px) {
+  .se-hide-phone {
+    display: none !important;
+  }
+}
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .se-hide-tablet {
+    display: none !important;
+  }
+}
+@media (min-width: 1024px) {
+  .se-hide-desktop {
+    display: none !important;
+  }
+}
+/* The site's own colours only; a section's own background gives way to the chosen one. */
+.se-bg-white {
+  background: var(--color-white);
+}
+.se-bg-ivory {
+  background: var(--color-ivory);
+}
+.se-bg-sand {
+  background: var(--color-sand);
+}
+.se-bg-peach {
+  background: var(--color-peach);
+}
+.se-bg-midnight {
+  background: var(--color-night-2);
+  color: #fff;
+}
+:is(.se-bg-white, .se-bg-ivory, .se-bg-sand, .se-bg-peach, .se-bg-midnight) > section {
+  background: transparent !important;
+}
+.se-wrap {
+  margin-inline: auto;
+  max-width: 1160px;
+  padding-inline: 16px;
+}
+@media (min-width: 640px) {
+  .se-wrap {
+    padding-inline: 24px;
+  }
+}
+.se-narrow .se-wrap {
+  max-width: 760px;
+}
+.se-full .se-wrap {
+  max-width: none;
+}
+.se-center {
+  text-align: center;
+}
+.se-center .se-row {
+  justify-content: center;
+}
+.se-center .se-txt {
+  margin-inline: auto;
+}
+.se-h {
+  margin: 0;
+  font-weight: 800;
+  text-wrap: balance;
+  line-height: 1.12;
+}
+.se-h1 {
+  font-size: clamp(34px, 5vw, 56px);
+  letter-spacing: -1px;
+  line-height: 1.05;
+}
+.se-h2 {
+  font-size: clamp(28px, 3.4vw, 38px);
+  letter-spacing: -0.6px;
+}
+.se-h3 {
+  font-size: clamp(20px, 2.2vw, 24px);
+}
+:lang(ar) .se-h {
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+.se-txt {
+  max-width: 46em;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--color-ink-4);
+}
+.se-txt p {
+  margin: 0 0 0.9em;
+}
+.se-txt p:last-child {
+  margin-bottom: 0;
+}
+.se-bg-midnight :is(.se-txt, .se-cap, .se-cols p) {
+  color: var(--color-night-text);
+}
+.se-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.se-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 50px;
+  padding-inline: 22px;
+  border-radius: 12px;
+  background: var(--color-midnight);
+  color: var(--color-ivory);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.se-btn:hover {
+  color: var(--color-ivory);
+  opacity: 0.92;
+}
+.se-bg-midnight .se-btn {
+  background: var(--color-ivory);
+  color: var(--color-midnight);
+}
+.se-media {
+  display: block;
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.se-media img,
+.se-media video,
+.se-media iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+.se-media iframe,
+.se-media video {
+  aspect-ratio: 16 / 9;
+  height: auto;
+  background: var(--color-midnight);
+}
+.se-cap {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--color-ink-4);
+}
+.se-empty {
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  aspect-ratio: 16 / 7;
+  border: 1.5px dashed var(--color-line-strong);
+  border-radius: 20px;
+  background: var(--color-sand);
+  color: var(--color-ink-4);
+  font-size: 14px;
+  text-align: center;
+}
+.se-cols {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+}
+.se-cols > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.se-center .se-cols > div {
+  align-items: center;
+}
+.se-cols h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+.se-cols p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--color-ink-4);
+}
+.se-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.se-center .se-list {
+  justify-content: center;
+}
+.se-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16.5px;
+}
+.se-list .se-ic {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--color-peach);
+  color: var(--color-accent);
+}
+.se-hr {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+}
+.se-space {
+  height: var(--se-h-p, 28px);
+}
+@media (min-width: 640px) {
+  .se-space {
+    height: var(--se-h-t, 40px);
+  }
+}
+@media (min-width: 1024px) {
+  .se-space {
+    height: var(--se-h-d, 48px);
+  }
+}
+/* Motion when a section comes into view, tied to the scroll (as the home page's own): never for visitors who ask for less motion, and nothing left hidden without it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .se-motion-rise,
+    .se-motion-fade,
+    .se-motion-grow {
+      animation-timeline: view();
+      animation-range: entry 0% entry 240px;
+      animation-timing-function: linear;
+    }
+    .se-motion-rise {
+      animation-name: se-rise;
+    }
+    .se-motion-fade {
+      animation-name: se-fade;
+    }
+    .se-motion-grow {
+      animation-name: se-grow;
+    }
+  }
+}
+@keyframes se-rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+@keyframes se-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes se-grow {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+/* 286: Studio Market's pages inside the admin wear the admin's cards (a hairline, no shadow, no glass or
+   glow in dark); the designer's own area keeps the market's look. */
+.admin-page .mk-panel {
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: var(--color-white);
+  box-shadow: none;
+}
+.admin-page .mk-page::before {
+  content: none;
+}

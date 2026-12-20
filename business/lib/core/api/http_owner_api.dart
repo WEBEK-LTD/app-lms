@@ -280,6 +280,7 @@ class HttpOwnerApi implements OwnerApi {
     int page = 1,
     int perPage = 20,
     String? query,
+    bool website = false,
   }) async => Paged.fromJson(
     await _get(
       '${_app(appId)}/orders',
@@ -288,6 +289,7 @@ class HttpOwnerApi implements OwnerApi {
         'q': _search(query),
         'page': page,
         'per_page': perPage,
+        'include': website ? 'website' : null,
       },
     ),
     Order.fromJson,
@@ -302,6 +304,21 @@ class HttpOwnerApi implements OwnerApi {
   @override
   Future<Order> order(String appId, int orderId) async =>
       Order.fromJson(await _get('${_app(appId)}/orders/$orderId'));
+
+  @override
+  Future<Order> siteOrder(String appId, int orderId) async =>
+      Order.fromJson(await _get('${_app(appId)}/site-orders/$orderId'));
+
+  @override
+  Future<Order> changeSiteOrderStatus(
+    String appId,
+    int orderId,
+    String status,
+  ) async => Order.fromJson(
+    await _post('${_app(appId)}/site-orders/$orderId/status', {
+      'status': status,
+    }),
+  );
 
   @override
   Future<ShopPauseState> shopPause(String appId) async =>
@@ -1295,6 +1312,42 @@ class HttpOwnerApi implements OwnerApi {
     await _get('${_app(appId)}/market/vendors'),
     'items',
     Vendor.fromJson,
+  );
+
+  // 289 A store's boutiques.
+
+  @override
+  Future<List<Boutique>> boutiques(String appId) async => listOf(
+    await _get('${_app(appId)}/boutiques'),
+    'items',
+    Boutique.fromJson,
+  );
+
+  @override
+  Future<Boutique> addBoutique(String appId, BoutiqueInput boutique) async =>
+      Boutique.fromJson(
+        await _post('${_app(appId)}/boutiques', boutique.toJson()),
+      );
+
+  @override
+  Future<Boutique> updateBoutique(
+    String appId,
+    int boutiqueId,
+    BoutiqueInput boutique,
+  ) async => Boutique.fromJson(
+    await _patch('${_app(appId)}/boutiques/$boutiqueId', boutique.toJson()),
+  );
+
+  @override
+  Future<BoutiqueStatement> boutiqueStatement(
+    String appId,
+    int boutiqueId, {
+    String? month,
+  }) async => BoutiqueStatement.fromJson(
+    await _get(
+      '${_app(appId)}/boutiques/$boutiqueId/statement',
+      query: {'month': ?month},
+    ),
   );
 
   // 125 A school's day.

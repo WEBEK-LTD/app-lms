@@ -8,6 +8,8 @@ import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import type { Announcement } from "@/lib/data/types";
 import { getPlans } from "@/lib/settings/platform";
+import { AdminTitle } from "@/app/admin/title";
+import { EmptyRow } from "@/app/admin/kit";
 
 export const metadata: Metadata = { title: "Announcements" };
 export const dynamic = "force-dynamic";
@@ -30,7 +32,7 @@ export default async function AnnouncementsPage({ searchParams }: PageProps<"/ad
     <>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-1.5">
-          <h1 className="m-0 text-[28px] font-extrabold">Announcements</h1>
+          <AdminTitle>Announcements</AdminTitle>
           <span className="text-[15px] text-muted">
             In the bell of the clients&apos; dashboard, as a banner too when you choose (until they close it), and emailed when you choose.
           </span>
@@ -47,7 +49,7 @@ export default async function AnnouncementsPage({ searchParams }: PageProps<"/ad
       ) : null}
       <section aria-label="Announcements" className="relative overflow-x-auto rounded-2xl border border-line bg-white">
         {announcements.length === 0 ? (
-          <p className="m-0 p-6 text-[15px] text-muted">No announcements yet.</p>
+          <EmptyRow>No announcements yet.</EmptyRow>
         ) : (
           <table className="w-full min-w-[720px] border-collapse text-sm">
             <thead>

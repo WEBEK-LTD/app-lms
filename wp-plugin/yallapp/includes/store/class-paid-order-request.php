@@ -37,10 +37,11 @@ class Paid_Order_Request {
 	 * @param string $key       License key.
 	 * @param int    $timestamp Unix time in seconds.
 	 * @param string $raw       The body as sent.
+	 * @param string $prefix    What is signed before the timestamp (272 another request signed the same way: its own).
 	 * @return string
 	 */
-	public static function sign( $key, $timestamp, $raw ) {
-		return hash_hmac( 'sha256', self::PREFIX . (int) $timestamp . ':' . (string) $raw, strtoupper( trim( (string) $key ) ) );
+	public static function sign( $key, $timestamp, $raw, $prefix = self::PREFIX ) {
+		return hash_hmac( 'sha256', (string) $prefix . (int) $timestamp . ':' . (string) $raw, strtoupper( trim( (string) $key ) ) );
 	}
 
 	/**
@@ -52,9 +53,10 @@ class Paid_Order_Request {
 	 * @param mixed  $signature The `Yallapp-Signature` header.
 	 * @param mixed  $raw       The body as received.
 	 * @param int    $now       Unix time now.
+	 * @param string $prefix    What is signed before the timestamp (272 another request signed the same way: its own).
 	 * @return bool
 	 */
-	public static function verify( $key, $timestamp, $signature, $raw, $now ) {
+	public static function verify( $key, $timestamp, $signature, $raw, $now, $prefix = self::PREFIX ) {
 		if ( '' === trim( (string) $key ) || ! is_string( $raw ) || strlen( $raw ) > self::MAX_BODY ) {
 			return false;
 		}
@@ -68,7 +70,7 @@ class Paid_Order_Request {
 		if ( abs( (int) $now - $timestamp ) > Refresh_Signature::MAX_AGE ) {
 			return false;
 		}
-		return hash_equals( self::sign( $key, $timestamp, $raw ), $signature );
+		return hash_equals( self::sign( $key, $timestamp, $raw, $prefix ), $signature );
 	}
 
 	/**

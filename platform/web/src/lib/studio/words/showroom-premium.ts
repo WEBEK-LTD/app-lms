@@ -1,0 +1,88 @@
+import { typeWords } from "./words";
+
+/**
+ * 266 The car showroom's two premium templates' words
+ * (lib/studio/showroom-premium.ts): Majd, the night gallery (srMj…), and
+ * Raya, the bold day (srRy…), beside Diwan, Mizan and Layan's
+ * (words/showroom.ts, which they share). `{app}` is the app's name. The
+ * Arabic is Modern Standard Arabic, as the app's own.
+ */
+export const SHOWROOM_PREMIUM_WORDS = typeWords({
+  en: {
+    srPmWordmark: "{app}",
+    // Majd, the night gallery.
+    srMjKicker: "Private showroom",
+    srMjHeadline: "Cars with\na story to tell",
+    srMjLine: "New and used cars for sale, and cars by the day. Seen by appointment.",
+    srMjCta: "Explore the cars",
+    srMjCollectionKicker: "The collection",
+    srMjCollection: "Rare and remarkable",
+    srMjNewInKicker: "New in",
+    srMjRentKicker: "By the day",
+    srMjRentTitle: "A car for your days",
+    srMjVisitKicker: "By appointment",
+    srMjVisitTitle: "Visit the showroom",
+    // Raya, the bold day.
+    srRyHeadline: "Drive\nsomething\nremarkable.",
+    srRyLine: "New, used and for rent. A test drive is a tap away.",
+    srRyS1Kicker: "New and used",
+    srRyS1Title: "Find the one\nthat moves you",
+    srRyS2Kicker: "Every road",
+    srRyS2Title: "Off-road, family\nor the city",
+    srRyS3Kicker: "Classics",
+    srRyS3Title: "Cars with a past,\nready for more",
+    srRyDriveShort: "Test drive",
+    srRyMakesKicker: "Shop by make",
+    srRyTicker: "New\nUsed\nFor rent\nTest drives",
+  },
+  ar: {
+    srPmWordmark: "{app}",
+    srMjKicker: "معرض خاص",
+    srMjHeadline: "سيارات\nلها حكاية",
+    srMjLine: "سيارات جديدة ومستعملة للبيع، وسيارات باليوم. تُعرض بموعد مسبق.",
+    srMjCta: "تصفّح السيارات",
+    srMjCollectionKicker: "المجموعة",
+    srMjCollection: "نادرة ولافتة",
+    srMjNewInKicker: "وصل للتو",
+    srMjRentKicker: "باليوم",
+    srMjRentTitle: "سيارة لأيامك",
+    srMjVisitKicker: "بموعد مسبق",
+    srMjVisitTitle: "زُر المعرض",
+    srRyHeadline: "سيارة\nلا تُنسى\nبانتظارك.",
+    srRyLine: "جديدة ومستعملة وللإيجار. وتجربة القيادة على بُعد لمسة.",
+    srRyS1Kicker: "جديدة ومستعملة",
+    srRyS1Title: "اعثر على السيارة\nالتي تحرّكك",
+    srRyS2Kicker: "لكل طريق",
+    srRyS2Title: "للطرق الوعرة\nوللعائلة وللمدينة",
+    srRyS3Kicker: "كلاسيكيات",
+    srRyS3Title: "سيارات لها ماضٍ\nوأمامها الكثير",
+    srRyDriveShort: "تجربة قيادة",
+    srRyMakesKicker: "تسوّق حسب الماركة",
+    srRyTicker: "جديدة\nمستعملة\nللإيجار\nتجارب قيادة",
+  },
+  tr: {
+    srPmWordmark: "{app}",
+    srMjKicker: "Özel galeri",
+    srMjHeadline: "Hikâyesi olan\narabalar",
+    srMjLine: "Satılık sıfır ve ikinci el araçlar, günlük kiralıklar. Randevuyla gösterilir.",
+    srMjCta: "Araçları keşfet",
+    srMjCollectionKicker: "Koleksiyon",
+    srMjCollection: "Nadir ve etkileyici",
+    srMjNewInKicker: "Yeni geldi",
+    srMjRentKicker: "Günlük",
+    srMjRentTitle: "Günlerin için bir araç",
+    srMjVisitKicker: "Randevuyla",
+    srMjVisitTitle: "Galeriyi ziyaret et",
+    srRyHeadline: "Unutulmaz\nbir araç\nseni bekliyor.",
+    srRyLine: "Sıfır, ikinci el ve kiralık. Test sürüşü bir dokunuş uzağında.",
+    srRyS1Kicker: "Sıfır ve ikinci el",
+    srRyS1Title: "Seni heyecanlandıran\naracı bul",
+    srRyS2Kicker: "Her yol için",
+    srRyS2Title: "Arazi, aile\nya da şehir",
+    srRyS3Kicker: "Klasikler",
+    srRyS3Title: "Geçmişi olan,\ndaha fazlasına hazır",
+    srRyDriveShort: "Test sürüşü",
+    srRyMakesKicker: "Markaya göre",
+    srRyTicker: "Sıfır\nİkinci el\nKiralık\nTest sürüşleri",
+  },
+});

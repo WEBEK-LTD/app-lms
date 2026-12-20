@@ -2096,7 +2096,15 @@ Create a production release with the same .aab, add release notes and send it fo
 
 ## Let us upload every update
 
-In Google Cloud, create a service account for your Play Console's project and a JSON key for it (**IAM › Service accounts › Keys**). In Play Console, invite the service account's email under **Users and permissions** with access to your app's releases. Upload the JSON key on the **Publishing** step, or invite our publishing email as admin instead (the **Publishing** page). We then upload every new build for you, to production for everyone unless you choose a first share or internal testing on **Builds & downloads**. Google wants an app's very first release sent by hand in Play Console: until it is, each build waits there as a draft, and our team is told.
+When you publish the app yourself, a Google Play key lets us upload every new build for you: the JSON key of a Google Cloud service account that can release your app. Without it (and without "Publish it for me"), your builds are still made, but don't reach Google Play, and **Builds & downloads** says so.
+
+1. In the **Google Cloud console**, choose your project at the top, or create one. Open **APIs & Services › Library**, search for **Google Play Android Developer API** and choose **Enable**.
+2. Open **IAM & Admin › Service accounts** and choose **Create service account**. Any name works, and it needs no roles: choose **Done**.
+3. Open the new service account, then **Keys › Add key › Create new key**. Choose **JSON**, then **Create**: a .json file downloads to your computer.
+4. In **Play Console**, open **Users and permissions** and choose **Invite new users**. Paste the service account's email (it ends in .iam.gserviceaccount.com). Under **App permissions**, add your app and give it **Release to production, exclude devices, and use Play App Signing**, **Release apps to testing tracks** and **Manage store presence**. Then choose **Invite user**.
+5. Upload the .json file on the **Publishing** step and save. The same steps are shown next to the field.
+
+Or invite our publishing email as admin instead (the **Publishing** page). We then upload every new build for you, to production for everyone unless you choose a first share or internal testing on **Builds & downloads**. Google wants an app's very first release sent by hand in Play Console: until it is, each build waits there as a draft, and our team is told.
 `,
   }),
   doc({
@@ -2726,7 +2734,7 @@ In English, Arabic and Turkish, light and dark, right to left in Arabic. An app 
   doc({
     slug: "restaurants",
     section: "Selling and bookings",
-    title: "Restaurants and cafés: menu, pickup, delivery and the kitchen",
+    title: "Restaurants and cafés: menu, delivery, kitchen",
     description: "Run a Restaurant & café app without a website: dishes with options, opening hours, pickup and delivery, and the Kitchen page.",
     steps: false,
     body: `A Restaurant & café app is a store for food, in the words your customers expect: your dashboard shows **Menu** and **Kitchen**, and the app shows your **Menu**. Choose **Restaurant & café** on the first page of **App setup**, then **I don't have a website** on the Website step.

@@ -10,6 +10,8 @@ import '../../../../core/l10n/l10n.dart';
 import '../../../../core/providers.dart';
 import '../../../../core/routing/paths.dart';
 import '../../../../core/theme/app_icons.dart';
+import '../../../../core/theme/app_theme.dart' show bundledFonts;
+import '../../../../core/theme/fonts/remote_fonts.dart';
 import '../../../../core/theme/palette.dart';
 import '../../../../core/widgets/common.dart';
 import '../../../../core/widgets/premium_chrome.dart';
@@ -238,6 +240,9 @@ class StudioPremiumHeader extends ConsumerWidget {
           dark ? (header.darkAccent ?? header.accent) : header.accent,
         ),
         name: style == ChromeHeaderStyle.masthead ? build.appName : null,
+        // 267 The title in the header's own face, once it is on the phone
+        // (never for Arabic, which those faces don't draw).
+        titleFont: headerTitleFont(context, ref, header.font),
         top: top,
         fold: chromeFold(context, offset, 72),
         collapses: header.collapse,
@@ -299,3 +304,28 @@ String mastheadGreeting(BuildContext context, WidgetRef ref, String title) {
 
 /// 180.19 The darkest a cover's shade is under its words (Safra's navy).
 const _shade = Color(0xFF0E1424);
+
+/// 267 A premium title in its own face ([font]: a page's header, or the
+/// system screens' look), once the face is on the phone; null, the app's,
+/// and always for Arabic, which those faces don't draw.
+TextStyle? headerTitleFont(
+  BuildContext context,
+  WidgetRef ref,
+  StudioFont? font,
+) {
+  final family = font?.family;
+  if (font == null || family == null) return null;
+  if (Localizations.localeOf(context).languageCode == 'ar') return null;
+  final usable =
+      bundledFonts.contains(family) ||
+      ref.watch(remoteFontsProvider).contains(family);
+  if (!usable) return null;
+  final weight = font.weight;
+  return TextStyle(
+    fontFamily: family,
+    fontWeight: weight == null
+        ? null
+        : FontWeight.values[(weight ~/ 100 - 1).clamp(0, 8)],
+    letterSpacing: font.letterSpacing,
+  );
+}

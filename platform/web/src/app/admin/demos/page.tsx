@@ -15,6 +15,7 @@ import { staffAppNameOf } from "@/lib/school/staff-app";
 import { deliverySettingsOf } from "@/lib/delivery/settings";
 import { appUrl } from "@/lib/env";
 import { RefreshAllDemos, RefreshDemoButton } from "./refresh";
+import { AdminTitle } from "@/app/admin/title";
 
 export const metadata: Metadata = { title: "Demo apps" };
 export const dynamic = "force-dynamic";
@@ -74,7 +75,7 @@ export default async function DemoAppsPage({ searchParams }: PageProps<"/admin/d
   return (
     <>
       <div className="flex flex-col gap-1.5">
-        <h1 className="m-0 text-[28px] font-extrabold">Demo apps</h1>
+        <AdminTitle>Demo apps</AdminTitle>
         <span className="max-w-[760px] text-[15px] text-muted">
           One app per type on the hosted API, for people to try before they pay. The regular apps&apos; are shown on <Link href="/demo">the public demo page</Link>,
           Yallapp Studio&apos;s on <Link href="/demo/studio">its own demo page</Link>. They belong to the account {DEMO_ACCOUNT.email} on the Business plan without an
@@ -177,6 +178,11 @@ export default async function DemoAppsPage({ searchParams }: PageProps<"/admin/d
                         </SubmitButton>
                       </form>
                     ) : null}
+                  </div>
+                ) : may ? (
+                  // 278 A demo not made yet (Majd Motors after its deploy) is made on its own: the others keep what was changed on them.
+                  <div className="flex flex-wrap gap-2.5">
+                    <RefreshDemoButton demo={{ type, name: DEMO_BRANDS[type].appName }} create />
                   </div>
                 ) : null}
 

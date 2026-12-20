@@ -12,6 +12,7 @@ import '../../core/theme/icons.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
 import '../../core/widgets/digits.dart';
+import '../boutiques/boutiques_screen.dart';
 import '../shell/home_shell.dart';
 
 final productsProvider = FutureProvider.autoDispose<List<Product>>(
@@ -120,7 +121,8 @@ class _ProductsTabState extends ConsumerState<_ProductsTab> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final restaurant = ref.watch(currentAppProvider)?.isRestaurant ?? false;
+    final app = ref.watch(currentAppProvider);
+    final restaurant = app?.isRestaurant ?? false;
     final value = ref.watch(productsProvider);
     final q = _query.trim().toLowerCase();
     final shown = q.isEmpty
@@ -134,6 +136,8 @@ class _ProductsTabState extends ConsumerState<_ProductsTab> {
     final many = (value.value?.length ?? 0) > 4;
     return Column(
       children: [
+        // 289 The boutiques selling in the store.
+        if (app != null && boutiquesShown(app)) const BoutiquesCard(),
         if (many || q.isNotEmpty)
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),

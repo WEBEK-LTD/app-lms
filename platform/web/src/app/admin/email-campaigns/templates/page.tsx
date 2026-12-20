@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/icon";
 import { DeleteButton } from "@/components/mailing/list-actions";
-import { PageHeader, btn, formatDateTime } from "@/components/ui";
+import { btn, formatDateTime } from "@/components/ui";
+import { PageHeader } from "@/app/admin/title";
 import { can } from "@/lib/admin/permissions";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
@@ -24,7 +25,7 @@ export default async function TemplatesPage() {
         description="Ready-made designs in Yallapp's look, and the designs your team saved from the builder (Save as template)."
         actions={
           editable ? (
-            <Link href="/admin/email-campaigns/new" className={`${btn.main} h-11`}>
+            <Link href="/admin/email-campaigns/new" className={`${btn.primary} h-11`}>
               <Icon name="add" size={20} />
               New campaign
             </Link>

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { DeleteButton } from "@/components/mailing/list-actions";
 import { Icon } from "@/components/icon";
-import { PageHeader, formatDateTime } from "@/components/ui";
+import { formatDateTime } from "@/components/ui";
+import { PageHeader } from "@/app/admin/title";
 import { can } from "@/lib/admin/permissions";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";

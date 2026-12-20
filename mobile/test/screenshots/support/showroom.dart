@@ -15,26 +15,37 @@ import 'studio_demo.dart';
 /// (test/support/showroom/api.json), both written by
 /// platform/web/tests/unit/phase260-showroom-shots.test.ts.
 
-/// The three templates' projects, by their name.
+/// The three templates' projects and 266 the two premium ones (Majd,
+/// Raya), by their name.
 final showroomProjects = {
-  for (final name in const ['diwan', 'mizan', 'layan'])
+  for (final name in const ['diwan', 'mizan', 'layan', 'majd', 'raya'])
     name: StudioDemo.file('showroom/$name.json'),
 };
 
-/// The showroom's app made from [template]'s project.
-DemoApi showroomStudioApi(String template) {
+/// 266 The showroom [template]'s pictures show, in [language]: its own
+/// name from its file (Diwan Motors, Mizan Auto, Layan Cars, Majd Motors,
+/// Raya Auto).
+String showroomName(String template, [String language = 'en']) =>
+    showroomProjects[template]!.appNameIn(language) ?? 'Diwan Motors';
+
+/// The showroom's app made from [template]'s project; 266 with its lists
+/// in [language] where its file has them.
+DemoApi showroomStudioApi(String template, {String language = 'en'}) {
   final demo = showroomProjects[template]!;
   return demo.apply(
     DemoApi.showroom(),
-    appName: 'Diwan Motors',
+    appName: showroomName(template, language),
     primaryColor: switch (template) {
       'mizan' => '#E1251B',
       'layan' => '#4A6378',
+      // 266 The premium two.
+      'majd' => '#8C6A32',
+      'raya' => '#0D0D0D',
       _ => '#16130F',
     },
     lists: {
       for (final MapEntry(:key, :value)
-          in (demo.lists ?? const <String, dynamic>{}).entries)
+          in (demo.listsIn(language) ?? const <String, dynamic>{}).entries)
         key: (value as List).cast<Map<String, dynamic>>(),
     },
   );

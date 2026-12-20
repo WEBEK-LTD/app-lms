@@ -112,6 +112,8 @@ export const ELEMENTS: readonly ElementInfo[] = [
   { type: "quiz", group: "premium", icon: "quiz", keywords: "quiz questions answers result skin type test gift finder recommend personality" },
   // 210 The shop's next delivery days and times to pick (and the assembly), kept for the checkout.
   { type: "delivery_slots", group: "premium", icon: "event_available", keywords: "delivery date day time slot book booking assembly furniture schedule appointment checkout", only: "store", shops: ["furniture", "decor"] },
+  // 289 The store's boutiques (its vendors), for a store: a rail or a grid of cards, or their logos.
+  { type: "boutiques", group: "premium", icon: "storefront", keywords: "boutiques vendors sellers shops brands marketplace stores designers ateliers logos rail grid", only: "store" },
   // 212 The listing filters, for every shop type: sizes, colours, price, brand.
   { type: "listing_filters", group: "premium", icon: "tune", keywords: "filter filters sizes colours colors price brand sort refine listing shop products", only: "store" },
   // 228 The product page's elements, each bound to the product the page is opened on.
@@ -230,6 +232,9 @@ export function newNode(
     // 212 The listing filters, under their title.
     case "listing_filters":
       return { id, type, padding: { top: 8, end: 16, bottom: 8, start: 16 } };
+    // 289 The store's boutiques as a rail of cards, eight at most, under the app's own title.
+    case "boutiques":
+      return { id, type, boutiques: { style: "rail", count: 8 }, padding: { top: 8, end: 16, bottom: 8, start: 16 } };
     case "size_chart":
       return { id, type, radius: 18, padding: { top: 12, end: 12, bottom: 12, start: 12 }, margin: { top: 8, end: 16, bottom: 8, start: 16 }, border_color: "#E4DFD6", border_width: 1 };
     // 209 The size finder: the shop's chart by age, a button to the shop.

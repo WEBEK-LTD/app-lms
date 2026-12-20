@@ -14084,4 +14084,50 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get showroomNotFound =>
       'We couldn\'t find this. It may have been removed.';
+
+  @override
+  String get boutiquesTitle => 'Boutiques';
+
+  @override
+  String get boutiquesLoading => 'Loading boutiques';
+
+  @override
+  String get boutiquesEmptyTitle => 'No boutiques yet';
+
+  @override
+  String get boutiquesEmptyMessage => 'The store\'s boutiques will show here.';
+
+  @override
+  String boutiqueProductCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count products',
+      one: '1 product',
+      zero: 'No products',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boutiqueFrom(String name) {
+    return 'From $name';
+  }
+
+  @override
+  String boutiqueOpen(String name) {
+    return 'Open $name';
+  }
+
+  @override
+  String get boutiqueNoProductsTitle => 'No products here yet';
+
+  @override
+  String get boutiqueNoProductsMessage =>
+      'This boutique hasn\'t added products yet. Check back soon.';
+
+  @override
+  String boutiqueSubtotal(String name, String amount) {
+    return '$name: $amount';
+  }
 }

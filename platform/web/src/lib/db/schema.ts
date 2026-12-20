@@ -1,5 +1,6 @@
 import type { DownloadPageSettings, LiabilityAcceptance, ProductDimensions, ProductMakeDays, StoreRequestAnswer, StoreRequestCustomer, StoreRequestStatus, ProductSpec, TradeInGrade, TradeInStatus, ProductTranslations } from "../data/types";
 import type { OrderMoney } from "../market/money";
+import type { SiteOrder, SiteOrderGroup } from "../data/site-order-types";
 import type {
   AppAuthKey,
   // 136 Yallapp sets up notifications
@@ -38,6 +39,7 @@ import type {
   CatalogCustomer,
   CatalogOrderLine,
   CatalogOrderStatus,
+  CatalogVendorPart,
   CatalogSettings,
   FulfilmentStatus,
   ConnectorConfig,
@@ -99,6 +101,7 @@ import type { ApiWebhookData, OwnFontFile, StorePurchaseEventKind, StoreAccountS
 import type { AnnouncementAudience, AnnouncementKind, AnnouncementSeverity, CouponDiscount, CouponRedemption } from "../data/types";
 import type { CustomAppStatus } from "../data/types";
 import type { CustomAppKitChanges } from "../custom-apps/kit";
+import type { SeoAuditResult, SeoChangeReason, SeoField, SeoKeywordData, SeoLinkReport, SeoPageFacts, SeoRun, SeoRunStage, SeoRunSummary, SeoSpeed, SeoWeeklyReportData } from "../seo-bot/types";
 import type { Plan, PlanFeature } from "../plans";
 // 133 Add-ons
 import type { AddonBilling, AddonKind, AddonLimit, AddonTaskStatus, AppAddonStatus, PaidAddon } from "../addons/types";
@@ -226,6 +229,7 @@ import type { SchoolExcuseStatus, SchoolPickupPerson, SchoolSlipAudience } from 
 import type { SchoolPayRecord, SchoolPayslipAttendance, SchoolPayslipLine, SchoolPayslipStatus, SchoolSalaryAllowance } from "../data/types";
 // 113.9 Universities
 import type { UniEnrolmentStatus, UniMeeting, UniPlanCourse, UniRegistrationStatus, UniSettings } from "../data/types";
+import type { SiteDocument } from "../site-editor/types";
 
 /**
  * MySQL schema (MySQL 8.0.13+ and MariaDB 10.3+, the usual cPanel servers).
@@ -249,6 +253,23 @@ const jsonDated = <T>(name: string, dates: readonly string[]) =>
       const parsed = JSON.parse(value) as Record<string, unknown> | null;
       if (!parsed || typeof parsed !== "object") return parsed as T;
       for (const key of dates) if (typeof parsed[key] === "string") parsed[key] = new Date(parsed[key]);
+      return parsed as T;
+    },
+  })(name);
+
+/** 289 A JSON list whose items' times (`at` keys named here) are written as ISO strings and read back as dates. */
+const jsonDatedList = <T>(name: string, dates: readonly string[]) =>
+  customType<{ data: T; driverData: string }>({
+    dataType: () => "longtext",
+    toDriver: (value) => JSON.stringify(value),
+    fromDriver: (value) => {
+      const parsed = JSON.parse(value) as unknown;
+      if (!Array.isArray(parsed)) return parsed as T;
+      for (const item of parsed) {
+        if (!item || typeof item !== "object") continue;
+        const row = item as Record<string, unknown>;
+        for (const key of dates) if (typeof row[key] === "string") row[key] = new Date(row[key]);
+      }
       return parsed as T;
     },
   })(name);
@@ -913,10 +934,12 @@ export const catalogProducts = mysqlTable(
     // 212 Its words in the app's other languages (JSON; null: none), and its brand for the filters.
     translations: jsonText<ProductTranslations>("translations"),
     brand: varchar("brand", { length: 80 }),
+    // 289 The boutique that sells it (a `restaurants` row of kind "boutique"); null: the store's own.
+    vendorId: bigint("vendor_id", { mode: "number", unsigned: true }).references(() => restaurants.id, { onDelete: "set null" }),
     createdAt: time("created_at").notNull(),
     updatedAt: time("updated_at").notNull(),
   },
-  (t) => [index("catalog_products_app_idx").on(t.appId, t.createdAt)],
+  (t) => [index("catalog_products_app_idx").on(t.appId, t.createdAt), index("catalog_products_vendor_idx").on(t.appId, t.vendorId)],
 );
 
 export const catalogOrders = mysqlTable(
@@ -977,6 +1000,8 @@ export const catalogOrders = mysqlTable(
     stageRefund: jsonText<OrderStageRefund>("stage_refund"),
     // 135.7 The total in the customer's currency at checkout, its rate and day, and whether the card was charged in it (JSON).
     customerCurrency: jsonText<OrderCustomerCurrency>("customer_currency"),
+    // 289 Each boutique's part of it: subtotal, the owner's commission, status (JSON); null: no boutique lines.
+    vendorParts: jsonDatedList<CatalogVendorPart[]>("vendor_parts", ["updatedAt"]),
   },
   (t) => [
     uniqueIndex("catalog_orders_token_unique").on(t.tokenHash),
@@ -1392,6 +1417,36 @@ export const storePlatformOrders = mysqlTable(
     updatedAt: time("updated_at").notNull(),
   },
   (t) => [uniqueIndex("store_platform_orders_order_unique").on(t.orderId), index("store_platform_orders_app_idx").on(t.appId, t.createdAt), index("store_platform_orders_status_idx").on(t.status, t.updatedAt)],
+);
+
+// 272 The website's WooCommerce orders, as the plugin sends them (read-only): one row per app and WooCommerce order.
+export const siteOrders = mysqlTable(
+  "site_orders",
+  {
+    id: autoId("id").primaryKey(),
+    appId: id("app_id")
+      .notNull()
+      .references(() => apps.id, { onDelete: "cascade" }),
+    wooId: bigint("woo_id", { mode: "number", unsigned: true }).notNull(),
+    number: varchar("number", { length: 40 }).notNull(),
+    status: varchar("status", { length: 40 }).notNull(),
+    statusLabel: varchar("status_label", { length: 80 }),
+    listGroup: varchar("list_group", { length: 12 }).$type<SiteOrderGroup>(),
+    currency: varchar("currency", { length: 3 }).notNull(),
+    totalMinor: bigint("total_minor", { mode: "number" }).notNull(),
+    // The subtotal, shipping, discount, tax and refunded amounts, the lines, the customer and the shipping address (JSON).
+    details: jsonText<Pick<SiteOrder, "subtotalMinor" | "shippingMinor" | "discountMinor" | "taxMinor" | "refundedMinor" | "lines" | "customer" | "shipping">>("details").notNull(),
+    paymentMethod: varchar("payment_method", { length: 120 }),
+    viaApp: boolean("via_app").notNull().default(false),
+    editUrl: varchar("edit_url", { length: 500 }),
+    placedAt: time("placed_at").notNull(),
+    paidAt: time("paid_at"),
+    siteUpdatedAt: time("site_updated_at").notNull(),
+    createdAt: time("created_at").notNull(),
+    updatedAt: time("updated_at").notNull(),
+    notifiedAt: time("notified_at"),
+  },
+  (t) => [uniqueIndex("site_orders_woo_unique").on(t.appId, t.wooId), index("site_orders_list_idx").on(t.appId, t.listGroup, t.placedAt)],
 );
 
 export const quizAttempts = mysqlTable(
@@ -6705,3 +6760,188 @@ export const customAppLooks = mysqlTable("custom_app_looks", {
   updatedAt: time("updated_at").notNull(),
   updatedBy: varchar("updated_by", { length: 191 }).notNull(),
 });
+
+/** 269 Admin › SEO: a public page's own title and description in one language (lib/seo-bot), winning over the built-in text. */
+export const seoOverrides = mysqlTable(
+  "seo_overrides",
+  {
+    path: varchar("path", { length: 255 }).notNull(),
+    lang: varchar("lang", { length: 2 }).notNull().$type<"en" | "ar" | "tr">(),
+    title: varchar("title", { length: 255 }),
+    description: varchar("description", { length: 500 }),
+    ogTitle: varchar("og_title", { length: 255 }),
+    ogDescription: varchar("og_description", { length: 500 }),
+    source: varchar("source", { length: 8 }).notNull().$type<"bot" | "team">(),
+    updatedAt: time("updated_at").notNull(),
+    updatedBy: varchar("updated_by", { length: 191 }).notNull(),
+    // 277 The share image, the lock, hidden from search and out of the sitemap (Admin › SEO › Pages).
+    ogImage: varchar("og_image", { length: 500 }),
+    locked: boolean("locked").notNull().default(false),
+    noindex: boolean("noindex").notNull().default(false),
+    noSitemap: boolean("no_sitemap").notNull().default(false),
+    // 280 The page's focus keyword in its language (Admin › SEO › Pages).
+    focusKeyword: varchar("focus_keyword", { length: 120 }),
+  },
+  (t) => [primaryKey({ columns: [t.path, t.lang] })],
+);
+
+/** 269 Every change the SEO bot (or the team) made to a page's text, with the value before it, for undo. */
+export const seoChanges = mysqlTable(
+  "seo_changes",
+  {
+    id: autoId("id").primaryKey(),
+    runId: id("run_id"),
+    path: varchar("path", { length: 255 }).notNull(),
+    lang: varchar("lang", { length: 2 }).notNull().$type<"en" | "ar" | "tr">(),
+    field: varchar("field", { length: 12 }).notNull().$type<SeoField>(),
+    beforeValue: varchar("before_value", { length: 500 }),
+    afterValue: varchar("after_value", { length: 500 }),
+    beforeText: varchar("before_text", { length: 500 }).notNull(),
+    afterText: varchar("after_text", { length: 500 }).notNull(),
+    reason: varchar("reason", { length: 24 }).notNull().$type<SeoChangeReason>(),
+    keyword: varchar("keyword", { length: 120 }),
+    createdAt: time("created_at").notNull(),
+    createdBy: varchar("created_by", { length: 191 }).notNull(),
+    undoneAt: time("undone_at"),
+    undoneBy: varchar("undone_by", { length: 191 }),
+  },
+  (t) => [index("seo_changes_created_idx").on(t.createdAt), index("seo_changes_page_idx").on(t.path, t.lang, t.field)],
+);
+
+/** 269 The SEO bot's runs: the audit, the keywords and the changes, done in steps. */
+export const seoRuns = mysqlTable(
+  "seo_runs",
+  {
+    id: id("id").primaryKey(),
+    trigger: varchar("run_trigger", { length: 12 }).notNull().$type<SeoRun["trigger"]>(),
+    startedBy: varchar("started_by", { length: 191 }).notNull(),
+    startedAt: time("started_at").notNull(),
+    finishedAt: time("finished_at"),
+    status: varchar("status", { length: 12 }).notNull().$type<SeoRun["status"]>(),
+    stage: varchar("stage", { length: 12 }).notNull().$type<SeoRunStage>(),
+    summary: jsonText<SeoRunSummary>("summary").notNull(),
+    facts: jsonText<SeoPageFacts[]>("facts"),
+    audit: jsonText<SeoAuditResult>("audit"),
+    keywords: jsonText<SeoKeywordData>("keywords"),
+    // 277 The links step's result.
+    links: jsonText<SeoLinkReport>("links"),
+    progress: jsonText<NonNullable<SeoRun["progress"]>>("progress"),
+  },
+  (t) => [index("seo_runs_started_idx").on(t.startedAt)],
+);
+
+/** 277 Redirects on the public website (Admin › SEO › Redirects), from an address the site doesn't have to one of its pages, with a hit counter. */
+export const seoRedirects = mysqlTable(
+  "seo_redirects",
+  {
+    id: autoId("id").primaryKey(),
+    fromPath: varchar("from_path", { length: 255 }).notNull(),
+    lang: varchar("lang", { length: 3 }).notNull().$type<"en" | "ar" | "tr" | "all">(),
+    toPath: varchar("to_path", { length: 255 }).notNull(),
+    code: int("code").notNull().$type<301 | 302>(),
+    hits: int("hits").notNull().default(0),
+    lastHitAt: time("last_hit_at"),
+    note: varchar("note", { length: 255 }),
+    createdAt: time("created_at").notNull(),
+    createdBy: varchar("created_by", { length: 191 }).notNull(),
+    updatedAt: time("updated_at").notNull(),
+    updatedBy: varchar("updated_by", { length: 191 }).notNull(),
+  },
+  (t) => [uniqueIndex("seo_redirects_from_unique").on(t.fromPath, t.lang)],
+);
+
+/** 277 Each page's latest speed check (Google PageSpeed Insights), on phones and on computers. */
+export const seoSpeed = mysqlTable(
+  "seo_speed",
+  {
+    path: varchar("path", { length: 255 }).notNull(),
+    lang: varchar("lang", { length: 2 }).notNull().$type<"en" | "ar" | "tr">(),
+    strategy: varchar("strategy", { length: 8 }).notNull().$type<SeoSpeed["strategy"]>(),
+    checkedAt: time("checked_at").notNull(),
+    score: int("score"),
+    labLcpMs: int("lab_lcp_ms"),
+    labCls: double("lab_cls"),
+    labTbtMs: int("lab_tbt_ms"),
+    labFcpMs: int("lab_fcp_ms"),
+    fieldLcpMs: int("field_lcp_ms"),
+    fieldCls: double("field_cls"),
+    fieldInpMs: int("field_inp_ms"),
+    fieldSource: varchar("field_source", { length: 8 }).$type<"page" | "origin">(),
+    error: varchar("error", { length: 300 }),
+  },
+  (t) => [primaryKey({ columns: [t.path, t.lang, t.strategy] })],
+);
+
+/** 277 Search Console by day: a query on a page (the site's whole day has an empty query and path), kept about 16 months. */
+export const seoRankDays = mysqlTable(
+  "seo_rank_days",
+  {
+    id: autoId("id").primaryKey(),
+    day: varchar("day", { length: 10 }).notNull(),
+    /** sha1 of language, path and query: one row a day for each. */
+    rowKey: varchar("row_key", { length: 40 }).notNull(),
+    query: varchar("query", { length: 200 }).notNull(),
+    path: varchar("path", { length: 255 }).notNull(),
+    lang: varchar("lang", { length: 2 }).notNull().$type<"en" | "ar" | "tr">(),
+    clicks: int("clicks").notNull(),
+    impressions: int("impressions").notNull(),
+    position: double("position").notNull(),
+  },
+  (t) => [uniqueIndex("seo_rank_days_unique").on(t.day, t.rowKey), index("seo_rank_days_query_idx").on(t.query, t.day)],
+);
+
+/** 277 The SEO bot's weekly report to the team, one a week, and to whom it was emailed. */
+export const seoReports = mysqlTable("seo_reports", {
+  week: varchar("week", { length: 10 }).primaryKey(),
+  createdAt: time("created_at").notNull(),
+  data: jsonText<SeoWeeklyReportData>("data").notNull(),
+  emailedTo: jsonText<string[]>("emailed_to").notNull(),
+  emailDone: boolean("email_done").notNull().default(false),
+});
+
+/**
+ * 280 Admin › SEO › Settings: the public website's SEO settings, one row a
+ * section (titles, social, schema, verification, robots, sitemap, indexing,
+ * IndexNow, the bot's automation), each with the value before its last save
+ * for an undo (lib/seo-bot/site-settings.ts).
+ */
+export const seoSettings = mysqlTable("seo_settings", {
+  section: varchar("section", { length: 32 }).primaryKey(),
+  value: jsonText<unknown>("value").notNull(),
+  previous: jsonText<unknown>("previous"),
+  updatedAt: time("updated_at").notNull(),
+  updatedBy: varchar("updated_by", { length: 191 }).notNull(),
+});
+
+/**
+ * 281 The site editor (Admin › Site editor): a public page's document, its
+ * draft and what visitors see (lib/site-editor). `rev` goes up on every
+ * save, publish and restore, so a save that started from an older one is
+ * refused instead of overwriting someone else's work.
+ */
+export const sitePages = mysqlTable("site_pages", {
+  key: varchar("page_key", { length: 64 }).primaryKey(),
+  draft: jsonText<SiteDocument | null>("draft"),
+  draftAt: time("draft_at"),
+  draftBy: varchar("draft_by", { length: 191 }),
+  published: jsonText<SiteDocument | null>("published"),
+  version: int("version").notNull().default(0),
+  publishedAt: time("published_at"),
+  publishedBy: varchar("published_by", { length: 191 }),
+  rev: int("rev").notNull().default(0),
+  updatedAt: time("updated_at").notNull(),
+});
+
+/** 281 Every version of a page that was published, for Versions and "Restore". A null document: back to the page in code. */
+export const sitePageVersions = mysqlTable(
+  "site_page_versions",
+  {
+    key: varchar("page_key", { length: 64 }).notNull(),
+    version: int("version").notNull(),
+    document: jsonText<SiteDocument | null>("document"),
+    note: varchar("note", { length: 200 }).notNull(),
+    publishedAt: time("published_at").notNull(),
+    publishedBy: varchar("published_by", { length: 191 }).notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.key, t.version] })],
+);

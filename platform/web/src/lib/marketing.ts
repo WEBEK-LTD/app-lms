@@ -284,6 +284,18 @@ export const APP_SCREENS = [
   "electronics-sig-c-home-dark",
   "electronics-sig-d-home",
   "electronics-sig-d-home-dark",
+  // 267 Nakhla School's third look, The crest: its homes and its screens (public/screens/school-sig-c-*.png, school-c-*.png).
+  "school-sig-c-home",
+  "school-sig-c-home-dark",
+  "school-c-home",
+  "school-c-parent",
+  "school-c-bus",
+  "school-c-homework",
+  "school-c-library",
+  "school-c-fees",
+  "school-c-news",
+  "school-c-classroom",
+  "school-c-payslip",
   // 260.8 The car showroom: Diwan's home, the cars, a car and renting one; Mizan's and Layan's homes (small WebP pictures, below).
   "showroom-diwan-home",
   "showroom-cars",
@@ -291,6 +303,29 @@ export const APP_SCREENS = [
   "showroom-rent",
   "showroom-mizan-home",
   "showroom-layan-home",
+  // 266 The car showroom, premium: Majd's and Raya's homes (whole, and in Arabic), their own cars' pages, Majd's cars for rent and renting one in Raya.
+  "showroom-majd-home",
+  "showroom-majd-home-2",
+  "showroom-majd-home-3",
+  "showroom-majd-home-4",
+  "showroom-majd-car",
+  "showroom-majd-rent-cars",
+  "showroom-majd-home-ar",
+  "showroom-raya-home",
+  "showroom-raya-home-2",
+  "showroom-raya-home-3",
+  "showroom-raya-car",
+  "showroom-raya-rent",
+  "showroom-raya-home-ar",
+  // 289 Maarad, the multi-vendor clothes store: its home (whole, by night and in Arabic), a boutique, a piece, a cart from three boutiques and the boutiques.
+  "maarad-home",
+  "maarad-home-2",
+  "maarad-home-dark",
+  "maarad-home-ar",
+  "maarad-boutique",
+  "maarad-product",
+  "maarad-cart",
+  "maarad-boutiques",
 ] as const;
 export type AppScreen = (typeof APP_SCREENS)[number];
 
@@ -299,7 +334,37 @@ export type AppScreen = (typeof APP_SCREENS)[number];
  * mobile/tool/showroom_screenshots.sh) instead of the 1080 × 2340 PNGs: the
  * frames show them at most 272 pixels wide.
  */
-export const WEBP_SCREENS: ReadonlySet<string> = new Set<AppScreen>(["showroom-diwan-home", "showroom-cars", "showroom-car", "showroom-rent", "showroom-mizan-home", "showroom-layan-home"]);
+export const WEBP_SCREENS: ReadonlySet<string> = new Set<AppScreen>([
+  "showroom-diwan-home",
+  "showroom-cars",
+  "showroom-car",
+  "showroom-rent",
+  "showroom-mizan-home",
+  "showroom-layan-home",
+  // 266 Majd's and Raya's.
+  "showroom-majd-home",
+  "showroom-majd-home-2",
+  "showroom-majd-home-3",
+  "showroom-majd-home-4",
+  "showroom-majd-car",
+  "showroom-majd-rent-cars",
+  "showroom-majd-home-ar",
+  "showroom-raya-home",
+  "showroom-raya-home-2",
+  "showroom-raya-home-3",
+  "showroom-raya-car",
+  "showroom-raya-rent",
+  "showroom-raya-home-ar",
+  // 289 Maarad's.
+  "maarad-home",
+  "maarad-home-2",
+  "maarad-home-dark",
+  "maarad-home-ar",
+  "maarad-boutique",
+  "maarad-product",
+  "maarad-cart",
+  "maarad-boutiques",
+]);
 
 /** A screen's picture in public/screens. */
 export function screenSrc(screen: string): string {
@@ -550,12 +615,45 @@ export const SCREEN_ALT: Record<AppScreen | DashboardScreen, string> = {
   "electronics-sig-c-home-dark": "Madar's bento by night: dark glass tiles, the smart-home scene with its spec chips and the deal of the day",
   "electronics-sig-d-home": "Madar as a colour stage: story circles of the categories and big snapping cards, each device on its own colour",
   "electronics-sig-d-home-dark": "Madar's colour stage by night: the devices on coral, blue, gold and emerald, the lists on colour tiles",
+  "school-sig-c-home": "Nakhla School in its third look, The crest: the family's greeting over the school in a serif, the children, today at school and the live school bus",
+  "school-sig-c-home-dark": "Nakhla School's crest by night: the greeting over the school, today at school on deep green and the live school bus",
+  "school-c-home": "Further down Nakhla School's crest: today at school, the live school bus, homework, fees, pick-up and the library, and the school's news",
+  "school-c-parent": "A parent's tab in the crest look: the child's check-in at the gate, who picks her up today and her lessons under a serif title",
+  "school-c-bus": "The school bus in the crest look: the morning trip on the map, the stops it passed and the minutes to the child's stop",
+  "school-c-homework": "Homework in the crest look under a photo of crayons: what is due in each subject, and from which teacher",
+  "school-c-library": "The school library in the crest look: books to search by title, author or ISBN, those on the shelf, those out and an e-book",
+  "school-c-fees": "A child's school fees in the crest look: a trip still due with a button to pay, and the term's fees paid with a receipt",
+  "school-c-news": "The school's news in the crest look under a graduation photo: the parents' evening and a note from the maths teacher",
+  "school-c-classroom": "A teacher taking her class's attendance in the crest look: present, absent, late or excused for each child",
+  "school-c-payslip": "A teacher's payslip in the crest look: the salary, the allowances, an advance taken back and the net pay",
   "showroom-diwan-home": "A car showroom's app in its Diwan template: the new, used and for-rent cars, this week's featured car with its price, and the search",
   "showroom-cars": "The showroom's cars, new, used and for rent, with the search, the filters and each car's year, kilometres and price",
   "showroom-car": "A used car's page: its photo, price and stock number, the monthly payments estimate, Ask and Book a test drive",
   "showroom-rent": "Renting a car for three days: the rent and insurance, the deposit paid in the app and the rest at pick-up, and the refundable security deposit",
   "showroom-mizan-home": "The same showroom in its Mizan template, by night: new, used and for rent as three cells, and the featured car with its specs",
   "showroom-layan-home": "The same showroom in its Layan template: a greeting, new, used and for rent as pills, and a car chosen for you",
+  "showroom-majd-home": "Majd Motors, a car showroom's app in its Majd template, by night: a Porsche in the rain, the private showroom's headline and new, used and for rent",
+  "showroom-majd-home-2": "Majd's collection, the rarest cars first, each with its make, year and price, and the makes running by",
+  "showroom-majd-home-3": "Majd's newest cars as a list, and the cars for rent by the day with their daily price",
+  "showroom-majd-home-4": "The end of Majd's home: sell your car for an offer, and visit the showroom by appointment with a test drive",
+  "showroom-majd-car": "A 1955 Mercedes-Benz 300 SL Gullwing's page in Majd, by night: its photos, its price and Book a test drive",
+  "showroom-majd-rent-cars": "Majd's cars for rent: each with its photo, its daily price and its specs",
+  "showroom-majd-home-ar": "Majd Motors in Arabic, right to left, by night: the headline, Browse the cars and new, used and for rent",
+  "showroom-raya-home": "Raya Auto, a car showroom's app in its Raya template, by day: a bold headline, new, used and for rent, and the cars sliding by",
+  "showroom-raya-home-2": "Raya's newest cars as cards, and shop by make in six tiles",
+  "showroom-raya-home-3": "The end of Raya's home: an offer on your car within 24 hours, and book a test drive",
+  "showroom-raya-car": "A BMW M4's page in Raya: its photos, price and specs, Ask and Book a test drive",
+  "showroom-raya-rent": "Renting a Mercedes-Benz E 300 for three days in Raya: the rent and insurance, the deposit paid in the app and the rest at pick-up",
+  "showroom-raya-home-ar": "Raya Auto in Arabic, right to left: the headline, new, used and for rent, and the cars sliding by",
+  // 289 Maarad.
+  "maarad-home": "A multi-vendor clothes app on the Maarad template: the offers running by on an ink band, the search, stories and the new season's covers",
+  "maarad-home-2": "Further down Maarad's home: a numbered flash sale with its countdown and the stock going, then a 20% code to copy",
+  "maarad-home-dark": "Maarad by night: an ivory band of offers, the search, stories and the season's covers on near-black",
+  "maarad-home-ar": "Maarad in Arabic, right to left: the offers band, the search, stories and the new season's covers",
+  "maarad-boutique": "A boutique's page in Maarad: its cover, logo, city and line, then its pieces with a sale price and the time left",
+  "maarad-product": "A dress in Maarad: its photo, the boutique it comes from, its price and sizes, add to cart and buy now",
+  "maarad-cart": "A Maarad cart with pieces from three boutiques, each boutique with its own logo and subtotal",
+  "maarad-boutiques": "Maarad's boutiques: each with its cover, logo, city and number of pieces",
   "studio-editor": "The Yallapp Studio editor: elements on the left, the page on the phone, its settings on the right",
   "studio-home": "Yallapp Studio's home with the account's projects",
   "studio-project": "A Studio project's dashboard",
@@ -598,7 +696,7 @@ export interface Solution extends SolutionCopy {
   key: string;
   /** SEO: its demo's anchor on /demo or /demo/studio (the kind's demo, else the page's id). */
   demoSlug: string;
-  /** 260.8 Whether there is a demo app to try (the car showroom has none: its page shows its templates instead). */
+  /** 260.8 Whether there is a demo app to try (the car showroom had none: its page showed its templates instead; 278 it has, Majd Motors). */
   hasDemo: boolean;
   name: string;
   icon: IconName;
@@ -771,7 +869,7 @@ const SOLUTION_COPY: SolutionCopy[] = [
       "Customers pay straight into your own payment account",
     ],
     docs: [
-      { href: "/docs/restaurants", label: "Restaurants and cafés: menu, pickup, delivery and the kitchen" },
+      { href: "/docs/restaurants", label: "Restaurants and cafés: menu, delivery, kitchen" },
       { href: "/docs/card-payments", label: "Card payments with iyzico, Kashier, Fawaterk, Stripe or PayPal" },
     ],
   },

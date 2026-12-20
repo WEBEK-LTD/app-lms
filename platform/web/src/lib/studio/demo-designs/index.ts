@@ -18,6 +18,8 @@ import { chromedHeader, type DemoChrome } from "./chrome";
 import { LAMHA_A, LAMHA_B } from "./lamha-signature";
 import { MASAR_A, MASAR_B } from "./masar-signature";
 import { NAKHLA_A, NAKHLA_B } from "./nakhla-signature";
+// 267 Nakhla School's look C, the crest: new beside A and B (the demo stays look A).
+import { NAKHLA_C } from "./nakhla-crest-signature";
 import { RAWAQ_A, RAWAQ_B } from "./rawaq-signature";
 import { SAFRA_A, SAFRA_B } from "./safra-signature";
 import { SAHM_A, SAHM_B } from "./sahm-signature";
@@ -91,7 +93,8 @@ import { SIGNATURE_LOOKS, signatureProject, signatureSystem, signatureTemplateId
 
 /** The colours of a demo's pages after its home, by day and by night: the header's, and the page's own (missing, the app's). */
 export interface DemoPageLook {
-  header: Pick<StudioHeader, "background" | "color" | "dark_background" | "dark_color">;
+  // 267 And its title's own face (look C's serif).
+  header: Pick<StudioHeader, "background" | "color" | "dark_background" | "dark_color" | "font">;
   background?: string;
   dark_background?: string;
   /** Only on the pages with a header (the account's screen keeps the look its sign-in sets); missing, every page after the home. */
@@ -112,6 +115,8 @@ export interface DemoDesign {
   pages?: (ctx: SectionContext) => { slug: string; title: SectionWord; studio: StudioPage }[];
   /** Its bar, as approved (lib/demo/screens.ts DEMO_TAB_BARS); missing, the demo's own there (the taxi's dark island). */
   bar?: TabBarStyle;
+  /** 267 The header of the page around one of the app's screens, over the look's (a photo header on the school's own pages); null or missing, the look's. */
+  header?: (screen: string, ctx: SectionContext) => Partial<StudioHeader> | null;
 }
 
 /** A tab opening `screen`, made over. */
@@ -197,7 +202,8 @@ const SIGNATURE_DESIGNS: Record<StudioDemoId, Partial<Record<SignatureLook, Sign
   // 130.12 Safra, ink and gold: A a cover story, B a bento atlas.
   travel: { a: SAFRA_A, b: SAFRA_B },
   // 130.13 130.14 Nakhla School: A the morning edition, B the family passes.
-  school: { a: NAKHLA_A, b: NAKHLA_B },
+  // 267 C the crest, new: offered after the demo (look A, which stays its main look: KEPT_MAIN_LOOKS).
+  school: { c: NAKHLA_C, a: NAKHLA_A, b: NAKHLA_B },
   // 130.15 130.16 Rawaq Academy: A the faculty index, B on air.
   instructors: { a: RAWAQ_A, b: RAWAQ_B },
   // 130.17 130.18 Ufuq Academy (the premium academy): A night cinema, B the gold ring.
@@ -229,6 +235,8 @@ const SIGNATURE_DESIGNS: Record<StudioDemoId, Partial<Record<SignatureLook, Sign
   // 211 Nawah, computers and gaming (a store): A NAWAH in white and one strong blue, B SILICA in deep green on stone.
   // 227 C the battle station, D the workstation.
   computers: { c: BATTLE_C, d: DESK_D, a: NAWAH_A, b: SILICA_B },
+  // 278 Majd Motors has no Signature looks: it is the car showroom's template Majd, its five templates the kind's own (lib/studio/showroom-templates.ts, showroom-premium.ts).
+  car_showroom: {},
 };
 
 /** A look with its demo's own tabs when it has none of its own. */
@@ -243,14 +251,24 @@ export function signatureDesign(demo: StudioDemoId, look?: SignatureLook): Signa
   return d ? withDemoTabs(d) : undefined;
 }
 
-/** 223 The looks a demo has in Studio's order (./signature.ts SIGNATURE_LOOKS): C, D, A, B (none for a demo without Signature looks). */
+/**
+ * 267 The demos whose main look stays the one it was when a look before it
+ * in Studio's order was added (the owner, 14 December 2026): Nakhla
+ * School's demo, its template and its pictures stay its look A beside its
+ * new look C.
+ */
+const KEPT_MAIN_LOOKS: Partial<Record<StudioDemoId, SignatureLook>> = { school: "a" };
+
+/** 223 The looks a demo has in Studio's order (./signature.ts SIGNATURE_LOOKS): C, D, A, B (none for a demo without Signature looks); 267 a kept main look first. */
 export function signatureLooksOf(demo: StudioDemoId): SignatureLook[] {
-  return SIGNATURE_LOOKS.filter((look) => SIGNATURE_DESIGNS[demo]?.[look]);
+  const looks = SIGNATURE_LOOKS.filter((look) => SIGNATURE_DESIGNS[demo]?.[look]);
+  const kept = KEPT_MAIN_LOOKS[demo];
+  return kept && looks.includes(kept) ? [kept, ...looks.filter((look) => look !== kept)] : looks;
 }
 
 /** 223 A demo's main look, the demo itself: its first look in Studio's order (C for a shop type that has one, else A). */
 export function mainLookOf(demo: StudioDemoId): SignatureLook {
-  return SIGNATURE_LOOKS.find((look) => SIGNATURE_DESIGNS[demo]?.[look]) ?? "a";
+  return signatureLooksOf(demo)[0] ?? "a";
 }
 
 /** 223 The template a demo's main look is (`<demo>_signature_<look>`): the demo app's and its own template's home. */
@@ -354,7 +372,10 @@ export function designedDemoPage<P extends { studio: StudioPage }>(ctx: SectionC
   const look = design.look && (!design.look.headed || was) ? design.look : undefined;
   const coloured = was && look ? { ...was, ...look.header } : was;
   // 130.23 The pages after the home in the premium header style of the look (130 a Signature look's), else the demo's.
-  const header = chromedHeader(coloured, (design as Partial<SignatureDesign>).chrome?.header ?? demoChrome(ctx.demo)?.pages);
+  const chromed = chromedHeader(coloured, (design as Partial<SignatureDesign>).chrome?.header ?? demoChrome(ctx.demo)?.pages);
+  // 267 A look's own header over one of its screens (look C's photo header on the school's own pages).
+  const ownHeader = page.studio.screen ? design.header?.(page.studio.screen, words) : null;
+  const header = ownHeader && (chromed || ownHeader.type) ? ({ ...chromed, ...ownHeader } as StudioHeader) : chromed;
   return {
     ...page,
     studio: {

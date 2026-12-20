@@ -51,6 +51,8 @@ export interface SystemScreensLook {
   screens?: Partial<Record<SystemScreenKey, SystemScreenLook>>;
   /** The `photo` look's photo (an https address); null, the main to second colour gradient. */
   image_url?: string | null;
+  /** 267 The titles' own face (a free font named on the project's pages: its family and weight); missing, the app's. */
+  font?: { family: string; weight?: number } | null;
 }
 
 /** The premium header each system look goes with (the screens' own bars, and a demo's pages). */
@@ -119,6 +121,14 @@ export function parseSystemLook(value: unknown, problems: string[]): SystemScree
   const image = httpsUrl(v.image_url);
   if (v.image_url && !image) problems.push("The photo's address isn't one the app can open.");
   if (image) out.image_url = image;
+  // 267 The titles' face: a family's name and a weight from 100 to 900; anything else none.
+  if (v.font && typeof v.font === "object" && !Array.isArray(v.font)) {
+    const f = v.font as Record<string, unknown>;
+    if (typeof f.family === "string" && /^[A-Za-z0-9 ]{1,60}$/.test(f.family.trim())) {
+      const weight = typeof f.weight === "number" && Number.isInteger(f.weight) && f.weight >= 100 && f.weight <= 900 && f.weight % 100 === 0 ? f.weight : null;
+      out.font = { family: f.family.trim(), ...(weight ? { weight } : {}) };
+    }
+  }
   return out;
 }
 

@@ -15048,4 +15048,47 @@ class OverlayLocalizations extends AppLocalizations {
   @override
   String get showroomNotFound =>
       overlay.text('showroomNotFound') ?? base.showroomNotFound;
+
+  @override
+  String get boutiquesTitle =>
+      overlay.text('boutiquesTitle') ?? base.boutiquesTitle;
+
+  @override
+  String get boutiquesLoading =>
+      overlay.text('boutiquesLoading') ?? base.boutiquesLoading;
+
+  @override
+  String get boutiquesEmptyTitle =>
+      overlay.text('boutiquesEmptyTitle') ?? base.boutiquesEmptyTitle;
+
+  @override
+  String get boutiquesEmptyMessage =>
+      overlay.text('boutiquesEmptyMessage') ?? base.boutiquesEmptyMessage;
+
+  @override
+  String boutiqueProductCount(int count) =>
+      overlay.format('boutiqueProductCount', {'count': count}) ??
+      base.boutiqueProductCount(count);
+
+  @override
+  String boutiqueFrom(String name) =>
+      overlay.format('boutiqueFrom', {'name': name}) ?? base.boutiqueFrom(name);
+
+  @override
+  String boutiqueOpen(String name) =>
+      overlay.format('boutiqueOpen', {'name': name}) ?? base.boutiqueOpen(name);
+
+  @override
+  String get boutiqueNoProductsTitle =>
+      overlay.text('boutiqueNoProductsTitle') ?? base.boutiqueNoProductsTitle;
+
+  @override
+  String get boutiqueNoProductsMessage =>
+      overlay.text('boutiqueNoProductsMessage') ??
+      base.boutiqueNoProductsMessage;
+
+  @override
+  String boutiqueSubtotal(String name, String amount) =>
+      overlay.format('boutiqueSubtotal', {'name': name, 'amount': amount}) ??
+      base.boutiqueSubtotal(name, amount);
 }

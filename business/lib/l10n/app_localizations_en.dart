@@ -4744,6 +4744,236 @@ class AppLocalizationsEn extends AppLocalizations {
       'Each theme has its own light and dark; both follow this setting.';
 
   @override
+  String get websiteOrderBadge => 'Website';
+
+  @override
+  String websiteOrderTitle(String number) {
+    return 'Website order $number';
+  }
+
+  @override
+  String get websiteOrderHelp =>
+      'This order was placed on your website. Change it in WordPress.';
+
+  @override
+  String get websiteOrderInApp => 'Placed in the app';
+
+  @override
+  String websitePaymentMethod(String method) {
+    return 'Paid with $method';
+  }
+
+  @override
+  String get openInWordPress => 'Open in Website';
+
+  @override
+  String get websiteOrderHelpStatus =>
+      'This order was placed on your website. Change its status here, and anything else in WordPress.';
+
+  @override
+  String get markProcessing => 'Mark processing';
+
+  @override
+  String get putOnHold => 'Put on hold';
+
+  @override
+  String get websiteCancelText =>
+      'It\'s cancelled on your website too, as in WordPress, and its items go back in stock. Refunds are made in WordPress.';
+
+  @override
+  String get boutiquesTitle => 'Boutiques';
+
+  @override
+  String get boutiquesCardText => 'Other shops selling in your app';
+
+  @override
+  String get boutiquesIntro =>
+      'Other shops selling in your app. Each one manages its own products and orders from the partner panel; you keep your commission on its sales.';
+
+  @override
+  String get boutiqueAdd => 'Add a boutique';
+
+  @override
+  String get boutiquesNone => 'No boutiques yet';
+
+  @override
+  String get boutiquesNoneText =>
+      'Add the shops that sell in your app. Their products show with their name, and customers can browse each boutique.';
+
+  @override
+  String get boutiqueOpen => 'Open';
+
+  @override
+  String get boutiquePaused => 'Paused';
+
+  @override
+  String get boutiqueHidden => 'Hidden';
+
+  @override
+  String boutiqueShare(String percent) {
+    return 'Your share: $percent%';
+  }
+
+  @override
+  String boutiqueShareFixed(String percent, String fixed) {
+    return 'Your share: $percent% + $fixed';
+  }
+
+  @override
+  String get boutiqueStaffNote =>
+      'Its staff sign in to the partner panel with their email and see only this boutique\'s products and orders. Add them on the dashboard, in Products › Boutiques.';
+
+  @override
+  String get boutiqueStatement => 'Monthly statement';
+
+  @override
+  String get boutiqueStatementHint =>
+      'Its parts of the orders paid in the month, not cancelled. What you owe the boutique is its sales less your commission.';
+
+  @override
+  String get boutiqueMonthPrevious => 'Previous month';
+
+  @override
+  String get boutiqueMonthNext => 'Next month';
+
+  @override
+  String get boutiqueMonthChoose => 'Choose a month';
+
+  @override
+  String get boutiqueSales => 'Sales';
+
+  @override
+  String get boutiqueCommission => 'Your commission';
+
+  @override
+  String get boutiqueNet => 'Owed to the boutique';
+
+  @override
+  String get boutiqueNoOrders => 'No paid orders this month.';
+
+  @override
+  String boutiqueLineAmounts(String sales, String commission) {
+    return 'Sales $sales · Your commission $commission';
+  }
+
+  @override
+  String get boutiqueNew => 'New boutique';
+
+  @override
+  String get boutiqueEdit => 'Edit the boutique';
+
+  @override
+  String get boutiqueFormAbout => 'About the boutique';
+
+  @override
+  String get boutiqueFormAboutHint =>
+      'What customers see on its page in the app.';
+
+  @override
+  String get boutiqueName => 'Name';
+
+  @override
+  String get boutiqueAbout => 'About';
+
+  @override
+  String get boutiquePhone => 'Phone';
+
+  @override
+  String get boutiquePhoneHint =>
+      'For you and your team; customers don\'t see it.';
+
+  @override
+  String get boutiqueArea => 'Area';
+
+  @override
+  String get boutiqueAreaHint => 'Its district or city, shown under its name.';
+
+  @override
+  String get boutiquePictures => 'Pictures';
+
+  @override
+  String get boutiqueLogo => 'Logo';
+
+  @override
+  String get boutiqueCover => 'Cover';
+
+  @override
+  String get boutiqueNoPicture => 'None yet';
+
+  @override
+  String get boutiquePicturesNote =>
+      'Add or change the logo and the cover on the dashboard, in Products › Boutiques.';
+
+  @override
+  String get boutiqueCommissionHint =>
+      'Taken from each order\'s part of this boutique, never more than the part. Settle with the boutique outside the app.';
+
+  @override
+  String get boutiqueShareField => 'Your share (%)';
+
+  @override
+  String get boutiqueShareFieldHint => 'From 0 to 50.';
+
+  @override
+  String get boutiqueFixed => 'Fixed amount per order';
+
+  @override
+  String boutiqueFixedIn(String currency) {
+    return 'Fixed amount per order ($currency)';
+  }
+
+  @override
+  String get boutiqueFixedHint => 'Added to the share. Empty: none.';
+
+  @override
+  String get boutiqueInTheApp => 'In the app';
+
+  @override
+  String get boutiqueActive => 'Show it in the app';
+
+  @override
+  String get boutiqueActiveHint =>
+      'Hidden: its page and products are hidden, and its staff can\'t sign in.';
+
+  @override
+  String get boutiquePauseIt => 'Pause it';
+
+  @override
+  String get boutiquePauseHint =>
+      'Its products aren\'t sold until you turn it back on.';
+
+  @override
+  String get boutiquePosition => 'Place in the list';
+
+  @override
+  String get boutiquePositionHint => 'Smaller numbers come first. Empty: last.';
+
+  @override
+  String get boutiqueSave => 'Save the boutique';
+
+  @override
+  String get boutiqueAdded =>
+      'The boutique is added. Add its staff on the dashboard so they can sign in to the partner panel.';
+
+  @override
+  String get boutiquePlanNeeded => 'Boutiques come with the marketplace plans.';
+
+  @override
+  String get boutiqueNameRequired => 'Enter the boutique\'s name.';
+
+  @override
+  String get boutiqueShareInvalid => 'Enter your share from 0 to 50%.';
+
+  @override
+  String get boutiqueFixedInvalid => 'Enter an amount like 10 or 10.50.';
+
+  @override
+  String get boutiquePhoneInvalid => 'Enter a phone number, or leave it empty.';
+
+  @override
+  String get boutiquePositionInvalid => 'Enter a whole number from 0.';
+
+  @override
   String minutesAgo(int count) {
     return '$count min ago';
   }
@@ -5311,6 +5541,51 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: 'Saved by $count',
       one: 'Saved by 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boutiquesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count boutiques',
+      one: '1 boutique',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boutiquesOpenCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boutiqueProducts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count products',
+      one: '1 product',
+      zero: 'No products',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boutiqueStaff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count staff',
+      one: '1 staff member',
+      zero: 'No staff yet',
     );
     return '$_temp0';
   }

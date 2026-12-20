@@ -14,6 +14,7 @@ import {
   headlineSize,
   highlightIcons,
   highlightsOf,
+  sentencesOf,
   pageColors,
   pageTexts,
   parseDownloadTexts,
@@ -188,6 +189,19 @@ describe("262.3 the page's texts and screenshots", () => {
     expect(highlightsOf("• One thing here\n• Another thing", [])).toEqual([]);
   });
 
+  it("262.8 doesn't break a sentence after a title, and leaves slogans out of the highlights", () => {
+    expect(sentencesOf("Led by Dr. Adam Bedo, e.g. for ADC. Learn more! A. Smith teaches.")).toEqual(["Led by Dr. Adam Bedo, e.g. for ADC.", "Learn more!", "A. Smith teaches."]);
+    // Bedo Pro's own description: one sentence and a slogan, so no highlights section.
+    const bedo =
+      "Welcome to Bedo Pro – Your Gateway to Excellence in Dental Education. Our educational programs are led by Australian-registered dental professionals under the guidance of Dr. Adam Bedo, bringing extensive experience into ADC examination preparation. Your Dental Career. Your Success. Prepare with purpose. Achieve excellence.";
+    expect(highlightsOf(bedo, ["Bedo Pro", "Your journey to ADC success starts here."])).toEqual([]);
+    expect(highlightsOf(`${bedo} Watch video lessons from clinicians. Sit timed mock exams like the real one.`, ["Bedo Pro"])).toEqual([
+      "Welcome to Bedo Pro – Your Gateway to Excellence in Dental Education",
+      "Watch video lessons from clinicians",
+      "Sit timed mock exams like the real one",
+    ]);
+  });
+
   it("262.7 picks words on the app's colour that read, and the app's colour on white only where it reads", () => {
     expect(pageColors("#13294b")).toMatchObject({ brand: "#13294B", onBrand: "#FFFFFF", brandInk: "#13294B" });
     expect(pageColors("#F5C542")).toMatchObject({ onBrand: "#14121F", brandInk: "#14121F" });
@@ -360,7 +374,8 @@ describe("262.5 sending the link", () => {
     // What the limits keep: hashes, never the address.
     const buckets = [...(store as unknown as { rateLimits: Map<string, unknown> }).rateLimits.keys()].join(" ");
     expect(buckets).not.toMatch(/example\.com|5446731942/);
-    expect(recipientKey("s", app.id, "ada@example.com")).not.toContain("ada");
+    // Past the app's ID (a random UUID can hold "ada" itself): no part of the address.
+    expect(recipientKey("s", app.id, "ada@example.com").replace(app.id, "")).not.toMatch(/ada|example/);
   });
 
   it("caps Yallapp's own WhatsApp sender per app per day", async () => {

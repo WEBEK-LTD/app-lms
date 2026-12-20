@@ -3097,6 +3097,122 @@
   "themePharaonicHelp": "Night and gold, with ancient Egyptian ornaments",
   "themeModeTitle": "Light or dark",
   "themeModeHelp": "Each theme has its own light and dark; both follow this setting.",
+  "websiteOrderBadge": "Website",
+  "websiteOrderTitle": "Website order {number}",
+  "@websiteOrderTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "websiteOrderHelp": "This order was placed on your website. Change it in WordPress.",
+  "websiteOrderInApp": "Placed in the app",
+  "websitePaymentMethod": "Paid with {method}",
+  "@websitePaymentMethod": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "openInWordPress": "Open in Website",
+  "websiteOrderHelpStatus": "This order was placed on your website. Change its status here, and anything else in WordPress.",
+  "markProcessing": "Mark processing",
+  "putOnHold": "Put on hold",
+  "websiteCancelText": "It's cancelled on your website too, as in WordPress, and its items go back in stock. Refunds are made in WordPress.",
+  "boutiquesTitle": "Boutiques",
+  "boutiquesCardText": "Other shops selling in your app",
+  "boutiquesIntro": "Other shops selling in your app. Each one manages its own products and orders from the partner panel; you keep your commission on its sales.",
+  "boutiqueAdd": "Add a boutique",
+  "boutiquesNone": "No boutiques yet",
+  "boutiquesNoneText": "Add the shops that sell in your app. Their products show with their name, and customers can browse each boutique.",
+  "boutiqueOpen": "Open",
+  "boutiquePaused": "Paused",
+  "boutiqueHidden": "Hidden",
+  "boutiqueShare": "Your share: {percent}%",
+  "@boutiqueShare": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "boutiqueShareFixed": "Your share: {percent}% + {fixed}",
+  "@boutiqueShareFixed": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "fixed": {
+        "type": "String"
+      }
+    }
+  },
+  "boutiqueStaffNote": "Its staff sign in to the partner panel with their email and see only this boutique's products and orders. Add them on the dashboard, in Products › Boutiques.",
+  "boutiqueStatement": "Monthly statement",
+  "boutiqueStatementHint": "Its parts of the orders paid in the month, not cancelled. What you owe the boutique is its sales less your commission.",
+  "boutiqueMonthPrevious": "Previous month",
+  "boutiqueMonthNext": "Next month",
+  "boutiqueMonthChoose": "Choose a month",
+  "boutiqueSales": "Sales",
+  "boutiqueCommission": "Your commission",
+  "boutiqueNet": "Owed to the boutique",
+  "boutiqueNoOrders": "No paid orders this month.",
+  "boutiqueLineAmounts": "Sales {sales} · Your commission {commission}",
+  "@boutiqueLineAmounts": {
+    "placeholders": {
+      "sales": {
+        "type": "String"
+      },
+      "commission": {
+        "type": "String"
+      }
+    }
+  },
+  "boutiqueNew": "New boutique",
+  "boutiqueEdit": "Edit the boutique",
+  "boutiqueFormAbout": "About the boutique",
+  "boutiqueFormAboutHint": "What customers see on its page in the app.",
+  "boutiqueName": "Name",
+  "boutiqueAbout": "About",
+  "boutiquePhone": "Phone",
+  "boutiquePhoneHint": "For you and your team; customers don't see it.",
+  "boutiqueArea": "Area",
+  "boutiqueAreaHint": "Its district or city, shown under its name.",
+  "boutiquePictures": "Pictures",
+  "boutiqueLogo": "Logo",
+  "boutiqueCover": "Cover",
+  "boutiqueNoPicture": "None yet",
+  "boutiquePicturesNote": "Add or change the logo and the cover on the dashboard, in Products › Boutiques.",
+  "boutiqueCommissionHint": "Taken from each order's part of this boutique, never more than the part. Settle with the boutique outside the app.",
+  "boutiqueShareField": "Your share (%)",
+  "boutiqueShareFieldHint": "From 0 to 50.",
+  "boutiqueFixed": "Fixed amount per order",
+  "boutiqueFixedIn": "Fixed amount per order ({currency})",
+  "@boutiqueFixedIn": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "boutiqueFixedHint": "Added to the share. Empty: none.",
+  "boutiqueInTheApp": "In the app",
+  "boutiqueActive": "Show it in the app",
+  "boutiqueActiveHint": "Hidden: its page and products are hidden, and its staff can't sign in.",
+  "boutiquePauseIt": "Pause it",
+  "boutiquePauseHint": "Its products aren't sold until you turn it back on.",
+  "boutiquePosition": "Place in the list",
+  "boutiquePositionHint": "Smaller numbers come first. Empty: last.",
+  "boutiqueSave": "Save the boutique",
+  "boutiqueAdded": "The boutique is added. Add its staff on the dashboard so they can sign in to the partner panel.",
+  "boutiquePlanNeeded": "Boutiques come with the marketplace plans.",
+  "boutiqueNameRequired": "Enter the boutique's name.",
+  "boutiqueShareInvalid": "Enter your share from 0 to 50%.",
+  "boutiqueFixedInvalid": "Enter an amount like 10 or 10.50.",
+  "boutiquePhoneInvalid": "Enter a phone number, or leave it empty.",
+  "boutiquePositionInvalid": "Enter a whole number from 0.",
   "minutesAgo": "{count} min ago",
   "@minutesAgo": {
     "placeholders": {
@@ -3521,6 +3637,38 @@
   },
   "shopSavedCount": "{count, plural, =1{Saved by 1} other{Saved by {count}}}",
   "@shopSavedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "boutiquesCount": "{count, plural, =1{1 boutique} other{{count} boutiques}}",
+  "@boutiquesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "boutiquesOpenCount": "{count, plural, other{{count} open}}",
+  "@boutiquesOpenCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "boutiqueProducts": "{count, plural, =0{No products} =1{1 product} other{{count} products}}",
+  "@boutiqueProducts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "boutiqueStaff": "{count, plural, =0{No staff yet} =1{1 staff member} other{{count} staff}}",
+  "@boutiqueStaff": {
     "placeholders": {
       "count": {
         "type": "int"

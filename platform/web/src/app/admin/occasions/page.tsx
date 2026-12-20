@@ -8,6 +8,8 @@ import { getStore } from "@/lib/data";
 import { OCCASION_TEMPLATES } from "@/lib/occasions";
 import { OCCASION_PLANS_LABELS, occasionDaysText, occasionStateLabel } from "@/lib/occasions/admin";
 import { occasionsOf } from "@/lib/occasions/store";
+import { AdminTitle } from "@/app/admin/title";
+import { EmptyRow } from "@/app/admin/kit";
 
 export const metadata: Metadata = { title: "Occasions" };
 export const dynamic = "force-dynamic";
@@ -27,7 +29,7 @@ export default async function OccasionsPage({ searchParams }: PageProps<"/admin/
     <>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-1.5">
-          <h1 className="m-0 text-[28px] font-extrabold">Occasions</h1>
+          <AdminTitle>Occasions</AdminTitle>
           <span className="text-[15px] text-muted">
             An offer for a season, with its own page on the website and its coupon. Saving an occasion creates or updates its coupon in Coupons; extend it with a
             later last day, or run it again the next year.
@@ -47,7 +49,7 @@ export default async function OccasionsPage({ searchParams }: PageProps<"/admin/
       ) : null}
       <section aria-label="Occasions" className="relative overflow-x-auto rounded-2xl border border-line bg-white">
         {occasions.length === 0 ? (
-          <p className="m-0 p-6 text-[15px] text-muted">No occasions yet.</p>
+          <EmptyRow>No occasions yet.</EmptyRow>
         ) : (
           <table className="w-full min-w-[880px] border-collapse text-sm">
             <thead>

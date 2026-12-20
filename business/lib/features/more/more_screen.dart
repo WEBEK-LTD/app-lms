@@ -118,7 +118,7 @@ class MoreScreen extends ConsumerWidget {
           l10n.kitchenMode,
           () => context.push(Paths.kitchen),
         ),
-      if (f.orders && !inTabs.contains(Paths.orders))
+      if (f.anyOrders && !inTabs.contains(Paths.orders))
         tile(AppIcons.orders, l10n.orders, () => context.go(Paths.orders)),
       if (f.appointments && !inTabs.contains(Paths.appointments))
         tile(

@@ -2,6 +2,8 @@ import 'json.dart';
 import 'studio_models.dart';
 
 export 'json.dart' show Json;
+// 289 A store's boutiques and their statements.
+export 'boutique_models.dart';
 export 'chat_models.dart';
 export 'studio_models.dart';
 
@@ -458,6 +460,7 @@ class AppFeatures {
     this.school = false,
     this.prime = false,
     this.vip = false,
+    this.siteOrders = false,
   });
 
   factory AppFeatures.fromJson(Json json) => AppFeatures(
@@ -491,6 +494,7 @@ class AppFeatures {
     school: boolean(json, 'school'),
     prime: boolean(json, 'prime'),
     vip: boolean(json, 'vip'),
+    siteOrders: boolean(json, 'site_orders'),
   );
 
   final bool orders;
@@ -551,6 +555,14 @@ class AppFeatures {
 
   /// 125 VIP: the app's plan comes with an account manager.
   final bool vip;
+
+  /// 272 The website's WooCommerce orders, listed with the app's own (a
+  /// WordPress app whose site runs WooCommerce). Missing on older servers:
+  /// false.
+  final bool siteOrders;
+
+  /// 272 The Orders screen: the app's own orders, its website's, or both.
+  bool get anyOrders => orders || siteOrders;
 
   bool get catalog => products || courses || articles || listings;
 
@@ -1443,6 +1455,7 @@ class Order {
     this.refundDue,
     this.cancelRefund,
     this.shippable = false,
+    this.website,
   });
 
   factory Order.fromJson(Json json) {
@@ -1455,6 +1468,7 @@ class Order {
     final outside = optObject(json, 'pay_outside');
     final shipment = optObject(json, 'shipment');
     final stage = optObject(json, 'stage');
+    final website = optObject(json, 'website');
     return Order(
       id: integer(json, 'id'),
       number: str(json, 'number'),
@@ -1484,8 +1498,21 @@ class Order {
         'amount',
       ),
       shippable: json['shippable'] == true,
+      // 272 Only a website order has it (`source: website`).
+      website: website == null || optStr(json, 'source') != 'website'
+          ? null
+          : WebsiteOrder.fromJson(website),
     );
   }
+
+  /// 272 An order of the app's website (WooCommerce): what WordPress says
+  /// of it, and its page there. Null for the app's own.
+  final WebsiteOrder? website;
+
+  /// 272 Placed on the website (or through its checkout): opened with
+  /// `siteOrder`, changed in WordPress; 272.8 its status changed with
+  /// `changeSiteOrderStatus` (its `nextStatuses` are WooCommerce's).
+  bool get isWebsite => website != null;
 
   /// 207 Something in it is shipped by a carrier (80.4): it can be marked
   /// shipped with the tracking from the app.
@@ -1568,6 +1595,7 @@ class Order {
     bool clearCancelRefund = false,
     OrderShipment? shipment,
     bool? shippable,
+    WebsiteOrder? website,
   }) => Order(
     id: id,
     number: number,
@@ -1596,6 +1624,44 @@ class Order {
     cancelRefund: clearCancelRefund
         ? null
         : (cancelRefund ?? this.cancelRefund),
+    website: website ?? this.website,
+  );
+}
+
+/// 272 What WordPress says of a website order (`Order.website`).
+class WebsiteOrder {
+  const WebsiteOrder({
+    required this.status,
+    this.paymentMethod,
+    this.viaApp = false,
+    this.editUrl,
+  });
+
+  factory WebsiteOrder.fromJson(Json json) => WebsiteOrder(
+    status: str(json, 'status'),
+    paymentMethod: optStr(json, 'payment_method'),
+    viaApp: json['via_app'] == true,
+    editUrl: optStr(json, 'edit_url'),
+  );
+
+  /// WooCommerce's own status (processing, on-hold, completed…).
+  final String status;
+
+  /// The payment method's title on the site ("Cash on delivery").
+  final String? paymentMethod;
+
+  /// Placed in the app (through the site's checkout, or paid in the app).
+  final bool viaApp;
+
+  /// The order's page in WordPress's admin; null when the site gave none.
+  final String? editUrl;
+
+  /// The same, with WooCommerce's new status (the fake API's moves).
+  WebsiteOrder withStatus(String status) => WebsiteOrder(
+    status: status,
+    paymentMethod: paymentMethod,
+    viaApp: viaApp,
+    editUrl: editUrl,
   );
 }
 

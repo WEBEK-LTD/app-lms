@@ -156,6 +156,35 @@ export function numberWordFor(lang: Lang, n: number): string {
 }
 
 /**
+ * 268 A line the team wrote in English in Admin › Plans, in the language when
+ * it's one of the default plans' lines (the four regular plans' built-in
+ * translations, line by line) or one of the few lines written often; else
+ * the English, until the team writes the language's own.
+ */
+const EXTRA_LINES: Record<Exclude<Lang, "en">, Record<string, string>> = {
+  ar: { "We publish to Google Play & App Store": "ننشر لك على Google Play وApp Store" },
+  tr: { "We publish to Google Play & App Store": "Google Play ve App Store'da sizin için yayınlarız" },
+};
+
+const lineMaps = new Map<Lang, Map<string, string>>();
+
+export function lineFor(lang: Lang, line: string): string {
+  if (lang === "en") return line;
+  let map = lineMaps.get(lang);
+  if (!map) {
+    map = new Map(Object.entries(EXTRA_LINES[lang]));
+    const x = translation(lang);
+    for (const id of DEFAULT_REGULAR_PLANS) {
+      const english = PLAN_INFO[id].highlights;
+      const own = x?.plans[id]?.highlights ?? [];
+      if (own.length === english.length) english.forEach((line, i) => map!.set(line, own[i]!));
+    }
+    lineMaps.set(lang, map);
+  }
+  return map.get(line.trim()) ?? line;
+}
+
+/**
  * A plan's words in a language. 62 What the team wrote in that language in
  * Admin › Plans comes first (name, tagline, highlights, price text); else the
  * default tagline and highlights are translated (built in); else the English
@@ -177,7 +206,7 @@ export function planFor(lang: Lang, plan: PlanInfo): PlanInfo {
     name: own.name ?? plan.name,
     // A copy without its own translation shows the translation of the plan it came from, never the English.
     tagline: own.tagline ?? (x && (copied || plan.tagline === base.tagline) ? x.tagline : plan.tagline),
-    highlights: own.highlights?.length ? own.highlights : x && (copied || sameHighlights) ? x.highlights : plan.highlights,
+    highlights: own.highlights?.length ? own.highlights : x && (copied || sameHighlights) ? x.highlights : plan.highlights.map((line) => lineFor(lang, line)),
     price: own.price ?? plan.price,
     // 133 The badge in the language, when the team wrote one.
     ...(own.badge ? { badge: own.badge } : {}),

@@ -2109,6 +2109,8 @@ export interface CatalogProduct {
   translations?: import("./shop-features-types").ProductTranslations | null;
   /** 212 Its brand, for the shop's filters; null or missing: none. */
   brand?: string | null;
+  /** 289 The boutique (a `restaurants` row of kind "boutique") that sells it; null or missing: the store's own product. */
+  vendorId?: number | null;
   salesCount: number;
   createdAt: Date;
   updatedAt: Date;
@@ -2308,6 +2310,28 @@ export interface CatalogOrderLine {
   addonOf?: number;
   /** 162 Part of a bouquet the customer built: its flowers, wrap and card together. */
   bouquet?: BouquetPart;
+  /** 289 The boutique that sells it (from the product at checkout); null or missing: the store's own. */
+  vendorId?: number | null;
+}
+
+/** 289 Where a boutique's part of a store order is: it moves new → preparing → shipped → delivered, or is cancelled before it ships. */
+export type CatalogVendorPartStatus = "new" | "preparing" | "shipped" | "delivered" | "cancelled";
+
+/**
+ * 289 A boutique's part of a store order with boutique lines: its lines'
+ * subtotal, the app owner's commission on it (round(subtotal × commissionBp
+ * / 10000) + commissionFixed, at most the subtotal) and where the boutique
+ * is with it. One order and one payment (the owner's); the shipping stays
+ * the store's one fee.
+ */
+export interface CatalogVendorPart {
+  vendorId: number;
+  /** The boutique's name when ordered. */
+  name: string;
+  subtotalCents: number;
+  commissionCents: number;
+  status: CatalogVendorPartStatus;
+  updatedAt: Date;
 }
 
 /**
@@ -2414,6 +2438,8 @@ export interface CatalogOrder {
   stageLog?: OrderStageEntry[] | null;
   /** 132 Its money back after a failed delivery cancelled it: refunded, or needing the owner's refund; null or missing: none. */
   stageRefund?: OrderStageRefund | null;
+  /** 289 Each boutique's part (its lines' subtotal, the owner's commission, its status), in the cart's order; null or missing: no boutique lines. */
+  vendorParts?: CatalogVendorPart[] | null;
 }
 
 /**
@@ -2623,7 +2649,7 @@ export interface CatalogFulfilment {
 export type CatalogOrderPatch = Partial<
   Pick<
     CatalogOrder,
-    "status" | "customer" | "updatedAt" | "commissionCents" | "itemTransactionIds" | "payoutApprovedAt" | "fulfilmentStatus" | "paymentProvider" | "providerRef" | "shipment" | "returnRequest" | "points" | "manualPayment" | "delivery" | "deliveryDate" | "deliveryStage" | "stageLog" | "stageRefund" | "customerCurrency"
+    "status" | "customer" | "updatedAt" | "commissionCents" | "itemTransactionIds" | "payoutApprovedAt" | "fulfilmentStatus" | "paymentProvider" | "providerRef" | "shipment" | "returnRequest" | "points" | "manualPayment" | "delivery" | "deliveryDate" | "deliveryStage" | "stageLog" | "stageRefund" | "customerCurrency" | "vendorParts"
   >
 > &
   // 134 A connected store's payment, priced again by its platform for the address before it is paid.
@@ -4354,6 +4380,20 @@ export interface PlatformSettingValues {
   maps: MapTilesSetting;
 }
 
+/** 287 The ad pixels of Yallapp's website (admin Settings › Ads & pixels); each one null when off. */
+export interface AdPixelsSetting {
+  metaPixelId: string | null;
+  /** AW-… (Google Ads) or G-… (Google Analytics), loaded through gtag. */
+  googleTagId: string | null;
+  /** The Google Ads conversion label reported for a sign-up. */
+  googleSignUpLabel: string | null;
+  tiktokPixelId: string | null;
+}
+
+export interface PlatformSettingValues {
+  adPixels: AdPixelsSetting;
+}
+
 /**
  * 71 What Yallapp's receipts say under its name (admin Settings › Invoices):
  * the lines the team writes, like a legal name, an address or a tax number.
@@ -4489,6 +4529,8 @@ export interface DemoPurgeCounts {
   teacherReviews: number;
   /** 126 Visitors' travel bookings, saved hotels and price alerts. */
   travelBookings: number;
+  /** 278 The car showroom's demo: visitors' rentals (the demo's own sample rental stays), test drives, cars offered and inquiries (saved cars go with them, uncounted). */
+  showroom: number;
 }
 
 // 23 News & blog apps: articles written in the dashboard
@@ -5188,7 +5230,7 @@ export interface VendorEdit {
 export type VendorEditField = "hours" | "closed_dates" | "prep_minutes";
 
 /** 115.3 What a marketplace vendor sells: dishes (a menu), or products in departments and aisles. */
-export type VendorKind = "restaurant" | "grocery" | "shop";
+export type VendorKind = "restaurant" | "grocery" | "shop" | "boutique";
 
 /** 115.3 A vendor's delivery: by the app's couriers (the owner's prices) or by its own drivers (its prices). */
 export interface VendorDelivery {
@@ -6908,7 +6950,7 @@ export interface ProductDay {
 }
 
 /** 78.3 The scheduled work Yallapp watches (lib/watch): its three jobs, and the build pipeline asking for builds. */
-export type WatchedJob = "daily" | "frequent" | "webhooks" | "pipeline" | "rekey";
+export type WatchedJob = "daily" | "frequent" | "webhooks" | "pipeline" | "rekey" | "seo";
 
 /** 78.3 One run of a scheduled job. */
 export interface JobRun {
@@ -8279,3 +8321,28 @@ export interface CustomAppAssignment {
 
 // 260 The car showroom
 export * from "./showroom-types";
+
+/** 269 Admin › SEO: the bot's switches and competitors, and Google Search Console's connection (its refresh token encrypted). */
+export interface PlatformSettingValues {
+  seoBot: import("../seo-bot/types").SeoBotSetting;
+  seoGsc: import("../seo-bot/types").SeoGscSetting;
+}
+
+// 272 The website's WooCommerce orders
+export * from "./site-order-types";
+
+/**
+ * 274 The daily job's progress on a day (UTC): the steps done, where a long
+ * step got to, and until when a call is working on it (another call waits).
+ */
+export interface DailyJobSetting {
+  day: string;
+  done: string[];
+  cursors: Record<string, string>;
+  /** ISO time; null when no call is working. */
+  busyUntil: string | null;
+}
+
+export interface PlatformSettingValues {
+  dailyJob: DailyJobSetting;
+}

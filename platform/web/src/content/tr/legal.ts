@@ -4,7 +4,7 @@ import type { LegalTranslation } from "../translation-types";
 export const TR_LEGAL: Partial<Record<"privacy" | "terms" | "refund", LegalTranslation>> = {
   privacy: {
     title: "Gizlilik politikası",
-    updated: "28 Kasım 2026",
+    updated: "18 Aralık 2026",
     body: `## 1. Biz kimiz
 
 Yallapp'in merkezi Kahire, Mısır'dadır ve burada açıklanan kişisel verilerin veri sorumlusudur. Pek çok ülkede işletmelerle çalışıyoruz; bu yüzden işlediğimiz verilere uygulanan veri koruma yasalarına uyuyoruz: Mısır Kişisel Verilerin Korunması Kanunu (2020 tarihli 151 sayılı Kanun) ve uygulandıkları durumlarda AB Genel Veri Koruma Tüzüğü (GDPR) ile 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK). İletişim: [{{contact_email}}](mailto:{{contact_email}}).
@@ -45,6 +45,7 @@ Her durumda, uygulama kullanıcılarınıza kendi gizlilik bildiriminizi sunmakt
 - Muhasebe ve vergi kayıtlarını tutmak (hukuki yükümlülük).
 - Hesabınız ve derlemeleriniz hakkında hizmet e-postaları göndermek (sözleşmenin ifası).
 - Hesap sahiplerine Yallapp hakkında haberler ve teklifler göndermek; bunları istediğiniz zaman durdurabilirsiniz (meşru menfaat ya da yasanın gerektirdiği durumlarda açık rızanız).
+- Web sitemizdeki reklamlarımızı Meta, Google ve TikTok ile ölçmek; yalnızca çerez bandımızda buna izin verirseniz (açık rızanız).
 
 ## 5. Yallapp'ten e-postalar
 
@@ -57,7 +58,7 @@ Hesabınızla ilgili e-postaların yanı sıra, Yallapp hesaplarının sahipleri
 
 ## 6. Kimlerle paylaşıyoruz
 
-Verileri yalnızca Yallapp'i çalıştırmamıza yardım eden sağlayıcılarla paylaşırız: web sitesi, veritabanı, web sitesi olmayan uygulamalar ve derleme dosyaları için barındırma (webek.org), giriş kodları için WhatsApp mesajlaşması (waabek.com), uygulamalarınızı derleyen derleme hizmeti ve sizin adınıza yayınladığımızda ya da uygulamanızın uygulama içi satın almalarını doğruladığımızda Apple veya Google. Yasa gerektirdiğinde verileri profesyonel danışmanlarla veya yetkili makamlarla da paylaşabiliriz. Ödeme bilgilerini bankamıza yalnızca tasarımcıların kazançlarının ödemesini tamamlamak için göndeririz. Studio Market tasarımcısının herkese açık sayfası ile Studio Market'teki puanlar ve yanıtlar herkese açıktır ve herkes görebilir. Kişisel verileri asla satmayız.
+Verileri yalnızca Yallapp'i çalıştırmamıza yardım eden sağlayıcılarla paylaşırız: web sitesi, veritabanı, web sitesi olmayan uygulamalar ve derleme dosyaları için barındırma (webek.org), giriş kodları için WhatsApp mesajlaşması (waabek.com), uygulamalarınızı derleyen derleme hizmeti ve sizin adınıza yayınladığımızda ya da uygulamanızın uygulama içi satın almalarını doğruladığımızda Apple veya Google. Yalnızca çerez bandımızda izin verirseniz, Meta, Google ve TikTok reklam araçlarının web sitemizde topladıklarını alır (bölüm 11'e bakın). Yasa gerektirdiğinde verileri profesyonel danışmanlarla veya yetkili makamlarla da paylaşabiliriz. Ödeme bilgilerini bankamıza yalnızca tasarımcıların kazançlarının ödemesini tamamlamak için göndeririz. Studio Market tasarımcısının herkese açık sayfası ile Studio Market'teki puanlar ve yanıtlar herkese açıktır ve herkes görebilir. Kişisel verileri asla satmayız.
 
 ## 7. Uluslararası aktarımlar
 
@@ -75,9 +76,13 @@ Tüm bağlantılar HTTPS kullanır. Yayın kimlik bilgileri ve imzalama anahtarl
 
 Verilerinize erişmeyi, bunları düzeltmeyi veya silmeyi, bunları nasıl kullandığımızı kısıtlamayı veya buna itiraz etmeyi ve taşınabilir bir biçimde bir kopyasını almayı talep edebilirsiniz. GDPR veya KVKK (11. madde) uygulandığında, verilerinizin kimlerle paylaşıldığını öğrenme hakkı dahil bu hakları size tanır. Bir ay içinde yanıt veririz. [{{contact_email}}](mailto:{{contact_email}}) adresine yazın. Yallapp hesabınızı ve uygulamalarının verilerini silmek için giriş yapıp panelinizden isteyin ya da giriş yapamıyorsanız [Yallapp hesabınızı silme](/delete-account) sayfasındaki adımları izleyin. Ayrıca ülkenizin veri koruma makamına, örneğin Kişisel Verileri Koruma Kurumu'na (kvkk.gov.tr) veya AB ülkenizdeki makama şikâyette bulunabilirsiniz.
 
-## 11. Çerezler
+## 11. Çerezler ve reklam ölçümü
 
-Yalnızca oturumunuzu açık tutmak için gereken çerezleri ve seçtiğiniz site dilini hatırlayan bir çerezi kullanırız. Reklam veya izleme çerezleri kullanmayız.
+Oturumunuzu açık tutmak için gereken çerezleri, seçtiğiniz site dilini hatırlayan bir çerezi ve çerez bandındaki seçiminizi 6 ay boyunca hatırlayan bir çerezi kullanırız.
+
+Web sitemizin herkese açık sayfalarında reklamlarımızı ölçmek için Meta Pixel, Google etiketi (Google Ads) ve TikTok Pixel kullanabiliriz: hangi reklamların insanları Yallapp'e getirdiğini öğrenmek ve reklamlarımızı bizi ziyaret etmiş kişilere göstermek için. Bunlar yalnızca çerez bandında “İzin ver”i seçtikten sonra yüklenir. “Yalnızca gerekli olanlar”ı seçerseniz ya da bir seçim yapmazsanız onlara hiçbir şey gönderilmez. Panelinizde, ödeme sayfalarında ve derlediğimiz uygulamalarda asla yüklenmezler.
+
+Yüklendiklerinde Meta, Google ve TikTok kendi çerezlerini yerleştirir ve web sitemizde açtığınız sayfaları, geldiğiniz sayfayı, tarayıcınızın bilgilerini ve IP adresinizi, bir hesap oluşturduğunuzda da bir hesabın oluşturulduğunu alır. Adınızı, e-posta adresinizi veya telefon numaranızı onlara göndermeyiz. Bu verileri kendi gizlilik politikalarına göre kullanırlar ve bazıları Amerika Birleşik Devletleri gibi başka ülkelerdedir (bölüm 7'ye bakın). Seçiminizi istediğiniz zaman sayfalarımızın altındaki “Çerez ayarları” ile değiştirebilirsiniz.
 
 ## 12. Değişiklikler ve iletişim
 

@@ -154,14 +154,35 @@ export async function noteMilestones(store: DataStore, clientId: string, now: Da
 
 /** The daily job: every account's milestones (and, the first time, those of the accounts from before Phase 78). */
 export async function recordAllMilestones(store: DataStore, now: Date): Promise<{ clients: number; added: number }> {
-  const rows = await store.listClients({ filter: "all", now });
+  const { clients, added } = await recordMilestonesFrom(store, now, {});
+  return { clients, added };
+}
+
+/**
+ * 274 The daily job in steps: the accounts in the order of their ids, from
+ * the one after `after`, until `deadline` (clock time; at least one account
+ * a call). `next` is the last account done when time ran out (the next call
+ * carries on after it), null when every account was done.
+ */
+export async function recordMilestonesFrom(
+  store: DataStore,
+  now: Date,
+  options: { after?: string | null; deadline?: number; clock?: () => number },
+): Promise<{ clients: number; added: number; next: string | null }> {
+  const clock = options.clock ?? Date.now;
+  const rows = (await store.listClients({ filter: "all", now }))
+    .filter((row) => !options.after || row.client.id > options.after)
+    .sort((a, b) => (a.client.id < b.client.id ? -1 : a.client.id > b.client.id ? 1 : 0));
   const plans = await effectivePlans(store);
   let added = 0;
+  let clients = 0;
   for (const row of rows) {
+    if (clients > 0 && options.deadline !== undefined && clock() >= options.deadline) return { clients, added, next: rows[clients - 1]!.client.id };
+    clients += 1;
     if (row.user.email === DEMO_ACCOUNT.email) continue;
     added += await store.addClientMilestones(milestonesOf(await factsOf(store, row.client, plans, now)));
   }
-  return { clients: rows.length, added };
+  return { clients, added, next: null };
 }
 
 /** The sign-up, with where it came from. */

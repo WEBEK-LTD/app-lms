@@ -10,7 +10,7 @@ const PAGES: { path: string; heading: RegExp; footer: boolean }[] = [
   { path: "/solutions/clinic", heading: /Your clinic, booked from your patients. phones/, footer: true },
   { path: "/docs/clinics", heading: /Clinics: doctors, visits and the intake form/, footer: true },
   { path: "/solutions/restaurant", heading: /Your menu, ordered from your customers. phones/, footer: true },
-  { path: "/docs/restaurants", heading: /Restaurants and cafés: menu, pickup, delivery and the kitchen/, footer: true },
+  { path: "/docs/restaurants", heading: /Restaurants and cafés: menu, delivery, kitchen/, footer: true },
   { path: "/solutions/fitness", heading: /Your classes, booked from your members. phones/, footer: true },
   { path: "/docs/fitness", heading: /Gyms and studios: timetable, classes and memberships/, footer: true },
   { path: "/solutions/real-estate", heading: /Your listings, with search, favorites and messages/, footer: true },
@@ -139,9 +139,11 @@ test("the landing page has the plans, the steps and the full footer", async ({ p
   for (const label of labels) expect(label.trim().length).toBeGreaterThan(1);
   expect(await strip.getByRole("img").count()).toBe(labels.length / 2);
   await expect(page.locator("[data-steps-timeline] > li")).toHaveCount(5);
-  await expect(page.getByRole("heading", { level: 2, name: "One platform, nine kinds of Studio apps" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "One platform, eleven kinds of Studio apps" })).toBeVisible();
   // Studio's kinds first, each in its own Studio look; the app editor's kinds in one quiet line below.
-  await expect(page.locator("[data-studio-kind]")).toHaveCount(9);
+  // 289 With the multi-boutique fashion app: eleven.
+  await expect(page.locator("[data-studio-kind]")).toHaveCount(11);
+  await expect(page.locator('[data-studio-kind="fashion_boutiques"]')).toHaveAttribute("href", "/yallapp-studio/fashion-boutiques");
   await expect(page.locator('[data-studio-kind="clothes"] img').first()).toHaveAttribute("src", /clothes-sig-c-home/);
   await expect(page.locator("[data-classic-kinds] a")).toHaveCount(11);
 
@@ -372,12 +374,13 @@ test("103R the Studio demo has its own page; the regular demo stays as it is", a
   // 130.49 Each Studio demo in its two looks, light and dark, in place of the café.
   await expect(page.getByRole("heading", { level: 2, name: "A café designed in Studio" })).toHaveCount(0);
   // 131.20 And Leqaa, the flower shop: ten; 208 and Lujain, the clothes shop: eleven; 209 210 211 and the nine other shop types: twenty.
+  // 278 Majd Motors has no looks of its own (its template Majd): still twenty.
   await expect(page.locator("[data-studio-looks]")).toHaveCount(20);
   await expect(page.getByRole("heading", { level: 3, name: "Two looks to start from" }).first()).toBeVisible();
   await expect(page.locator('[data-studio-looks="food-delivery"] figcaption')).toHaveText(["Look A · Dark", "Look B · Light", "Look B · Dark"]);
   // Studio's own project types as demo apps, signed in to with the shared demo number.
   await expect(page.getByTestId("demo-phone")).toHaveText("+1 202 555 0123");
-  for (const name of ["Sahm Express", "Sofra Eats", "Zad", "Masar Rides", "Lamha Taxi", "Nakhla School", "Rawaq Academy", "Leqaa", "Lujain", "Velours", "Toota", "Toot", "Sakan", "Ghurza", "Rukn", "Madar", "Nova", "Nawah"]) await expect(page.getByRole("heading", { level: 2, name, exact: true })).toBeVisible();
+  for (const name of ["Sahm Express", "Sofra Eats", "Zad", "Masar Rides", "Lamha Taxi", "Nakhla School", "Rawaq Academy", "Leqaa", "Lujain", "Velours", "Toota", "Toot", "Sakan", "Ghurza", "Rukn", "Madar", "Nova", "Nawah", "Majd Motors"]) await expect(page.getByRole("heading", { level: 2, name, exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "The editor behind them" })).toBeVisible();
   for (const screen of [
     "food-delivery-sig-a-home-dark",
@@ -445,18 +448,20 @@ test("130.49 a Studio kind's solution page shows its demo as it is now, in its t
   await expect(looks.locator("figcaption")).toHaveText(["Look A · Light", "Look A · Dark", "Look B · Light", "Look B · Dark"]);
   for (const screen of ["delivery-sig-a-home-dark", "delivery-sig-b-home", "delivery-sig-b-home-dark"]) await expect(looks.locator(`img[src*="${screen}.png"]`)).toHaveCount(1);
   await page.goto("/ar/solutions/school");
-  await expect(page.locator('#looks [data-studio-looks="school"] figcaption').first()).toHaveText("الشكل A · فاتح");
+  // 267 The school's third look, The crest (C), comes first, as a C does (223).
+  await expect(page.locator('#looks [data-studio-looks="school"] figcaption').first()).toHaveText("الشكل C · فاتح");
   for (const screen of ["delivery-send", "school-today", "school-homework"]) await expect(page.locator(`main img[src*="${screen}.png"]`)).toHaveCount(0);
 });
 
-test("260.8 the car showroom's page shows the app's own screens, its photos and its three templates, in each language", async ({ page }) => {
+test("260.8 the car showroom's page shows the app's own screens, its photos, its three templates and (278) its demo, in each language", async ({ page }) => {
   await page.goto("/solutions/car-showroom");
   for (const screen of ["showroom-diwan-home", "showroom-cars", "showroom-car", "showroom-rent"]) await expect(page.locator(`main img[src*="${screen}.webp"]`).first()).toBeVisible();
   const templates = page.locator("#templates");
   await expect(templates.getByRole("heading", { level: 3 })).toHaveText(["Diwan", "Mizan", "Layan"]);
   for (const screen of ["showroom-diwan-home", "showroom-mizan-home", "showroom-layan-home"]) await expect(templates.locator(`img[src*="${screen}.webp"]`)).toHaveCount(1);
   await expect(page.locator('main img[src*="showroom-photos"]')).toHaveCount(3);
-  await expect(page.locator('main a[href*="/demo/studio#"]')).toHaveCount(0);
+  // 278 Its demo app now: the page's demo box leads to Majd Motors on Studio's demo page.
+  await expect(page.locator('main a[href="/demo/studio#car-showroom"]')).toHaveCount(1);
   await page.goto("/ar/solutions/car-showroom");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("معرضك مفتوح على هاتف كل عميل");
   await expect(page.locator("#templates").getByRole("heading", { level: 3 })).toHaveText(["ديوان", "ميزان", "ليان"]);
@@ -494,7 +499,11 @@ test("103R pricing keeps the regular plans and Studio's own plans apart, with th
   for (const [name, slug] of [["Cosmetics shop app", "beauty"], ["Kids' clothes shop app", "kids"], ["Toy shop app", "toys"], ["Home decor shop app", "decor"], ["Crochet shop app", "crochet"], ["Furniture shop app", "furniture"], ["Electronics shop app", "electronics"], ["Phone shop app", "mobiles"], ["Computers shop app", "computers"]]) {
     await expect(apps.getByRole("link", { name, exact: true })).toHaveAttribute("href", `/yallapp-studio/${slug}`);
   }
-  await expect(apps.getByRole("link")).toHaveCount(16);
+  // 266.6 And the car showroom's: seventeen.
+  await expect(apps.getByRole("link", { name: "Car showroom app", exact: true })).toHaveAttribute("href", "/yallapp-studio/car-showroom");
+  // 289 And the multi-boutique fashion app's: eighteen.
+  await expect(apps.getByRole("link", { name: "Multi-boutique fashion app", exact: true })).toHaveAttribute("href", "/yallapp-studio/fashion-boutiques");
+  await expect(apps.getByRole("link")).toHaveCount(18);
 });
 
 test("the menu's lists open with the keyboard and close on Escape or a click outside", async ({ page }) => {
@@ -580,7 +589,7 @@ test("search engines get the sitemap, robots.txt, canonical addresses, link prev
 
   await page.goto("/pricing");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/pricing$/);
-  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Pricing · Yallapp");
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Pricing: Android and iOS app builder plans · Yallapp");
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", /\/pricing$/);
   await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute("content", "Yallapp");
   await expect(page.locator('meta[property="og:type"]')).toHaveAttribute("content", "website");
@@ -753,7 +762,7 @@ test("93.2 the documentation's search finds words inside the articles, in every 
   // Enter searches every article's text.
   await menu.getByPlaceholder("Search the documentation").press("Enter");
   await expect(page).toHaveURL(/\/docs\/search\?q=loyalty\+points$/);
-  await expect(page.getByRole("status")).toContainText(/\d+ articles? mentions? “loyalty points”\./);
+  await expect(page.getByRole("status").filter({ hasText: /articles? mentions?/ })).toContainText(/\d+ articles? mentions? “loyalty points”\./);
   const first = page.locator("[data-doc-hit]").first();
   await expect(first).toHaveAttribute("data-doc-hit", "store-orders");
   await expect(first).toContainText("Loyalty points");
@@ -761,7 +770,7 @@ test("93.2 the documentation's search finds words inside the articles, in every 
   await expect(page).toHaveURL(/\/docs\/store-orders$/);
 
   await page.goto("/docs/search?q=zzqxv");
-  await expect(page.getByRole("status")).toHaveText("No article mentions “zzqxv”. Try other words.");
+  await expect(page.getByRole("status").filter({ hasText: "zzqxv" })).toHaveText("No article mentions “zzqxv”. Try other words.");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 
   await page.goto(`/ar/docs/search?q=${encodeURIComponent("نقاط الولاء")}`);

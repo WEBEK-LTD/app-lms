@@ -11,12 +11,19 @@ import type { StoryId } from "./types";
  * screen, never a broken picture. 130.49 The demos' screens are the demos
  * as they are now, in their Signature look A (Nakhla School's, Lamha
  * Taxi's, Masar Rides's and Sahm Express's), where the app has that screen.
+ * 267 Nakhla School's are its third look, The crest (school-sig-c-*,
+ * school-c-*); its look A's screens stay for the pages that show them.
  * 131.40 The flower shop's are Leqaa's own, in its look A (Rose hour) by
  * day and by night, and its look B (Botanical press) in its section.
  */
 
 /** What a scene draws besides its photo and screen. */
-export type ChapterArt = "route" | "gate" | "register" | "payslip" | "late" | "scale" | "offer" | "price" | "slots" | "flash" | "card" | "fee";
+export type ChapterArt = "route" | "gate" | "register" | "payslip" | "late" | "scale" | "offer" | "price" | "slots" | "flash" | "card" | "fee"
+  // 266 The car showroom's: a test drive's times, a rental's deposit, a car offered with its photos, a question answered.
+  | "drive"
+  | "deposit"
+  | "photos"
+  | "reply";
 
 export interface ChapterShape {
   /** The photo slot's name (public/stories/<story>/<photo>.jpg). */
@@ -31,6 +38,11 @@ export interface SystemShape {
   screens: AppScreen[];
   /** One icon per feature, in the words' order. */
   features: IconName[];
+  /**
+   * 266 One screen per feature, shown as a gallery of phones with the
+   * feature's words under each (the car showroom's five templates).
+   */
+  gallery?: AppScreen[];
 }
 
 /** A number that counts up when it comes into view. */
@@ -46,8 +58,12 @@ export interface StoryShape {
   icon: IconName;
   /** The page's own colour, on its dark scenes. */
   accent: string;
-  /** Its demos on /demo/studio, the first the main one. */
+  /** Its demos on /demo/studio, the first the main one; 266 none: it starts a project in Studio instead (278 the car showroom now has its demo, Majd Motors). */
   demos: StudioDemoId[];
+  /** 278 Its screens are the app's in several templates, not only its demo's (the car showroom's Majd and Raya): the hero calls them the app's. */
+  appScreens?: boolean;
+  /** 266 A screen shown in Arabic in its place on the Arabic page, where the site has it. */
+  arabic?: Partial<Record<AppScreen, AppScreen>>;
   /** The solution pages it tells the story of, which link to it. */
   solutions: string[];
   hero: { photo: string; screens: [AppScreen, AppScreen] };
@@ -67,38 +83,38 @@ export const STORIES: Record<StoryId, StoryShape> = {
     accent: "#F2A93B",
     demos: ["school"],
     solutions: ["school", "university"],
-    hero: { photo: "school-dawn", screens: ["nakhla-parent", "school-bus"] },
+    hero: { photo: "school-dawn", screens: ["school-sig-c-home", "school-c-bus"] },
     chapters: [
-      { screen: "nakhla-parent", icon: "child_care" },
-      { photo: "school-bus", screen: "school-bus", icon: "directions_bus", art: "route" },
-      { photo: "school-gate", screen: "nakhla-home", icon: "qr_code_2", art: "gate" },
-      { photo: "school-teacher", screen: "nakhla-classroom", icon: "task_alt", art: "register" },
-      { photo: "school-homework", screen: "school-homework", icon: "assignment" },
-      { photo: "school-library", screen: "school-library", icon: "menu_book" },
-      { screen: "school-fees", icon: "payments" },
-      { photo: "school-office", screen: "school-payslip", icon: "receipt_long", art: "payslip" },
+      { screen: "school-c-parent", icon: "child_care" },
+      { photo: "school-bus", screen: "school-c-bus", icon: "directions_bus", art: "route" },
+      { photo: "school-gate", screen: "school-c-home", icon: "qr_code_2", art: "gate" },
+      { photo: "school-teacher", screen: "school-c-classroom", icon: "task_alt", art: "register" },
+      { photo: "school-homework", screen: "school-c-homework", icon: "assignment" },
+      { photo: "school-library", screen: "school-c-library", icon: "menu_book" },
+      { screen: "school-c-fees", icon: "payments" },
+      { photo: "school-office", screen: "school-c-payslip", icon: "receipt_long", art: "payslip" },
     ],
     interlude: { photo: "school-graduation-2" },
     stats: [{ value: 30, suffix: " s" }, { value: 2 }, { value: 4 }, { value: 0 }],
     systems: [
       {
         icon: "school",
-        screens: ["nakhla-home", "school-homework"],
+        screens: ["school-c-home", "school-c-homework"],
         features: ["calendar_month", "assignment", "quiz", "qr_code_2", "workspace_premium", "menu_book", "chat", "campaign", "emoji_events", "directions_bus"],
       },
       {
         icon: "groups",
-        screens: ["nakhla-classroom"],
+        screens: ["school-c-classroom"],
         features: ["event", "task_alt", "edit", "quiz", "emoji_events", "list_alt", "description", "forum", "directions_bus", "event_busy", "receipt_long"],
       },
       {
         icon: "child_care",
-        screens: ["nakhla-parent", "school-bus", "school-fees"],
+        screens: ["school-c-parent", "school-c-bus", "school-c-fees"],
         features: ["group", "qr_code_2", "monitoring", "payments", "directions_bus", "draw", "event_busy", "person", "menu_book", "description", "chat", "notifications"],
       },
       {
         icon: "apartment",
-        screens: ["school-payslip", "school-library"],
+        screens: ["school-c-payslip", "school-c-library"],
         features: ["smartphone", "qr_code_2", "receipt_long", "event_available", "description", "monitoring", "directions_bus", "menu_book", "campaign", "forum", "calendar_month", "payments", "upload"],
       },
       {
@@ -108,7 +124,7 @@ export const STORIES: Record<StoryId, StoryShape> = {
       },
     ],
     bundle: ["smartphone", "dashboard_customize", "phone_iphone"],
-    finale: { photo: "school-graduation-1", screen: "nakhla-home" },
+    finale: { photo: "school-graduation-1", screen: "school-sig-c-home" },
   },
   rides: {
     id: "rides",
@@ -637,6 +653,77 @@ export const STORIES: Record<StoryId, StoryShape> = {
     bundle: ["smartphone", "dashboard_customize", "web"],
     finale: { photo: "computers-desk", screen: "nawah-home" },
   },
+  // 266 The car showroom: a day with Majd Motors' app (Majd by night, Raya by day). 278 Its demo, Majd Motors in Majd, to try.
+  "car-showroom": {
+    id: "car-showroom",
+    icon: "directions_car",
+    // Majd's champagne, on its night.
+    accent: "#C8A96A",
+    demos: ["car_showroom"],
+    appScreens: true,
+    solutions: ["car-showroom"],
+    hero: { photo: "showroom-rain", screens: ["showroom-majd-home", "showroom-raya-home"] },
+    arabic: { "showroom-majd-home": "showroom-majd-home-ar", "showroom-raya-home": "showroom-raya-home-ar" },
+    chapters: [
+      { photo: "showroom-late", screen: "showroom-majd-home-2", icon: "nights_stay" },
+      { screen: "showroom-majd-car", icon: "calculate" },
+      { screen: "showroom-raya-car", icon: "event_available", art: "drive" },
+      { photo: "showroom-rental", screen: "showroom-raya-rent", icon: "key", art: "deposit" },
+      { photo: "showroom-sell", screen: "showroom-raya-home-3", icon: "photo_camera", art: "photos" },
+      { photo: "showroom-floor", screen: "showroom-majd-home-4", icon: "forum", art: "reply" },
+    ],
+    interlude: { photo: "showroom-interior" },
+    stats: [{ value: 5 }, { value: 12 }, { value: 30, suffix: " min" }, { value: 0, suffix: "%" }],
+    systems: [
+      {
+        icon: "smartphone",
+        screens: ["showroom-majd-rent-cars", "showroom-raya-home-2"],
+        features: ["directions_car", "tune", "favorite", "photo_library", "calculate", "event_available", "key", "payments", "photo_camera", "forum", "notifications", "event"],
+      },
+      {
+        icon: "storefront",
+        screens: [],
+        features: ["inventory_2", "fact_check", "credit_card", "verified_user", "task_alt", "event_available", "sell", "reply", "schedule", "translate"],
+      },
+      {
+        icon: "palette",
+        screens: [],
+        features: ["diamond", "flag", "apartment", "dark_mode", "wb_sunny"],
+        gallery: ["showroom-majd-home", "showroom-raya-home", "showroom-diwan-home", "showroom-mizan-home", "showroom-layan-home"],
+      },
+    ],
+    bundle: ["smartphone", "dashboard_customize", "credit_card"],
+    finale: { photo: "showroom-drive", screen: "showroom-majd-home" },
+  },
+  // 289 Maarad, the multi-boutique fashion app: a dress for Thursday's wedding from a small atelier among forty boutiques.
+  "fashion-boutiques": {
+    id: "fashion-boutiques",
+    icon: "checkroom",
+    // Maarad's red, as its night writes it.
+    accent: "#FF5A3C",
+    demos: [],
+    appScreens: true,
+    solutions: [],
+    hero: { photo: "fashion-hero", screens: ["maarad-home", "maarad-product"] },
+    arabic: { "maarad-home": "maarad-home-ar" },
+    chapters: [
+      { photo: "fashion-street", screen: "maarad-home", icon: "storefront" },
+      { photo: "fashion-rack", screen: "maarad-home-2", icon: "bolt" },
+      { photo: "fashion-dress", screen: "maarad-product", icon: "straighten" },
+      { screen: "maarad-boutique", icon: "inventory_2" },
+      { photo: "fashion-bags", screen: "maarad-cart", icon: "shopping_bag" },
+      { screen: "maarad-home-dark", icon: "dashboard_customize" },
+    ],
+    interlude: { photo: "fashion-evening" },
+    stats: [{ value: 1 }, { value: 4 }, { value: 3 }, { value: 0, suffix: "%" }],
+    systems: [
+      { icon: "smartphone", screens: ["maarad-boutiques", "maarad-cart"], features: ["storefront", "auto_stories", "bolt", "palette", "straighten", "notifications", "favorite", "star", "shopping_bag", "confirmation_number", "credit_card", "smartphone"] },
+      { icon: "storefront", screens: [], features: ["inventory_2", "palette", "receipt_long", "local_shipping", "payments", "group"] },
+      { icon: "dashboard_customize", screens: [], features: ["storefront", "percent", "pause_circle", "checkroom", "receipt_long", "description", "payments", "translate"] },
+    ],
+    bundle: ["smartphone", "storefront", "dashboard_customize"],
+    finale: { photo: "fashion-wedding", screen: "maarad-home" },
+  },
 };
 
 /** Every photo slot of a story, each once. */
@@ -647,5 +734,5 @@ export function photoSlots(story: StoryShape): string[] {
 
 /** Every real screen a story shows. */
 export function storyScreens(story: StoryShape): AppScreen[] {
-  return [...new Set([...story.hero.screens, ...story.chapters.map((c) => c.screen), ...story.systems.flatMap((s) => s.screens), story.finale.screen])];
+  return [...new Set([...story.hero.screens, ...story.chapters.map((c) => c.screen), ...story.systems.flatMap((s) => [...s.screens, ...(s.gallery ?? [])]), story.finale.screen])];
 }

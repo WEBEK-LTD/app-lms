@@ -222,6 +222,40 @@ export const AUDIT_ACTIONS = {
   "firebase.project_edit": "Yallapp Firebase project changed",
   "firebase.project_create": "Yallapp Firebase project created by the platform",
   "firebase.check": "Yallapp's Firebase checked",
+  // 269 Admin › SEO: the bot's changes to the website's titles and descriptions, and the team's
+  "seo.bot_change": "SEO bot changed a page's text",
+  "seo.undo": "SEO change undone",
+  "seo.run": "SEO bot run started",
+  "seo.pause": "SEO bot paused or resumed",
+  "seo.settings": "SEO settings changed",
+  "seo.competitors": "SEO competitors changed",
+  "seo.gsc_connect": "Search Console connected",
+  "seo.gsc_disconnect": "Search Console disconnected",
+  // 277 Admin › SEO › Pages and Redirects
+  "seo.page_edit": "SEO page text set by the team",
+  "seo.page_lock": "SEO page locked or unlocked",
+  "seo.page_index": "SEO page hidden from or shown to search engines",
+  "seo.page_sitemap": "SEO page taken out of or put back in the sitemap",
+  "seo.page_release": "SEO page given back to the bot",
+  "seo.speed_check": "SEO speed check started",
+  "seo.redirect_add": "Redirect added",
+  "seo.redirect_edit": "Redirect changed",
+  "seo.redirect_delete": "Redirect removed",
+  // 280 Admin › SEO › Settings: the public website's SEO settings
+  "seo.site_settings": "SEO site settings changed",
+  "seo.site_settings_undo": "SEO site settings change undone",
+  "seo.settings_import": "SEO settings imported",
+  "seo.indexnow": "IndexNow submit",
+  "seo.page_focus": "SEO page focus keyword set",
+  // 281 The site editor: the public website's pages
+  "site.draft": "Website page draft saved",
+  "site.publish": "Website page published",
+  "site.restore": "Website page version restored",
+  "site.image": "Website image uploaded",
+  // 281 Part 2: pages made from scratch
+  "site.create": "Website page made",
+  "site.unpublish": "Website page taken off the site",
+  "site.delete": "Website page deleted",
 } as const;
 
 export type AuditAction = keyof typeof AUDIT_ACTIONS;
@@ -273,6 +307,12 @@ export const AUDIT_TARGETS = {
   // 252
   contract: "Contract",
   contract_template: "Contract template",
+  // 269
+  seo_page: "Website page (SEO)",
+  seo: "SEO bot",
+  seo_redirect: "Website redirect",
+  // 281
+  site_page: "Website page (site editor)",
 } as const;
 
 export type AuditTargetType = keyof typeof AUDIT_TARGETS;

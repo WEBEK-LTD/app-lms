@@ -15845,5 +15845,68 @@
   "showroomNotFound": "We couldn't find this. It may have been removed.",
   "@showroomNotFound": {
     "description": "260 When something opened from a notification can't be found any more."
+  },
+  "boutiquesTitle": "Boutiques",
+  "@boutiquesTitle": {
+    "description": "289 A store's boutiques (a clothes marketplace): their list, a boutique's screen, the product page's chip and the cart's groups."
+  },
+  "boutiquesLoading": "Loading boutiques",
+  "@boutiquesLoading": {
+    "description": "289 A store's boutiques (a clothes marketplace): their list, a boutique's screen, the product page's chip and the cart's groups."
+  },
+  "boutiquesEmptyTitle": "No boutiques yet",
+  "@boutiquesEmptyTitle": {
+    "description": "289 A store's boutiques (a clothes marketplace): their list, a boutique's screen, the product page's chip and the cart's groups."
+  },
+  "boutiquesEmptyMessage": "The store's boutiques will show here.",
+  "@boutiquesEmptyMessage": {
+    "description": "289 A store's boutiques (a clothes marketplace): their list, a boutique's screen, the product page's chip and the cart's groups."
+  },
+  "boutiqueProductCount": "{count, plural, =0{No products} =1{1 product} other{{count} products}}",
+  "@boutiqueProductCount": {
+    "description": "289 A store's boutiques (a clothes marketplace): their list, a boutique's screen, the product page's chip and the cart's groups.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "boutiqueFrom": "From {name}",
+  "@boutiqueFrom": {
+    "description": "289 A store's boutiques (a clothes marketplace): their list, a boutique's screen, the product page's chip and the cart's groups.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boutiqueOpen": "Open {name}",
+  "@boutiqueOpen": {
+    "description": "289 A store's boutiques (a clothes marketplace): their list, a boutique's screen, the product page's chip and the cart's groups.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boutiqueNoProductsTitle": "No products here yet",
+  "@boutiqueNoProductsTitle": {
+    "description": "289 A store's boutiques (a clothes marketplace): their list, a boutique's screen, the product page's chip and the cart's groups."
+  },
+  "boutiqueNoProductsMessage": "This boutique hasn't added products yet. Check back soon.",
+  "@boutiqueNoProductsMessage": {
+    "description": "289 A store's boutiques (a clothes marketplace): their list, a boutique's screen, the product page's chip and the cart's groups."
+  },
+  "boutiqueSubtotal": "{name}: {amount}",
+  "@boutiqueSubtotal": {
+    "description": "289 A store's boutiques (a clothes marketplace): their list, a boutique's screen, the product page's chip and the cart's groups.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
   }
 }

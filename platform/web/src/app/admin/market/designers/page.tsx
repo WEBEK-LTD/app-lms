@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { hideRatingAction, decideDesignerProfileAction, lockDesignerPageAction } from "@/app/actions/admin-market";
 import { Icon } from "@/components/icon";
-import { MarketHeader } from "@/components/studio-market/header";
+import { PageHeader } from "@/app/admin/title";
 import { formatDateTime } from "@/components/ui";
 import { countryName } from "@/lib/account/country";
 import { assetUrl } from "@/lib/assets";
@@ -16,6 +16,7 @@ import { getBlobStore } from "@/lib/blobs";
 import { houseTemplatesReady } from "@/lib/studio-market/house";
 import { findHouseDesigner, houseLogoUrl, isHouseDesigner } from "@/lib/studio-market/house-photo";
 import { HouseDesignerForm } from "./house-form";
+import "@/components/studio-market/market.css";
 
 export const metadata: Metadata = { title: "Studio Market designers" };
 export const dynamic = "force-dynamic";
@@ -75,7 +76,7 @@ export default async function MarketDesignersPage({ searchParams }: PageProps<"/
 
   return (
     <div className="mk mk-page flex flex-col gap-6">
-      <MarketHeader eyebrow="Studio Market" title="Designers" lead="Designers' photos and lines wait for our first look before they show on their public page; later changes go live. Hide an abusive rating, or lock a designer's page." />
+      <PageHeader title="Designers" description="Designers' photos and lines wait for our first look before they show on their public page; later changes go live. Hide an abusive rating, or lock a designer's page." />
       {done ? (
         <p role="status" className="m-0 rounded-xl bg-success-bg px-4 py-3 text-[15px] font-semibold text-success">
           {done}

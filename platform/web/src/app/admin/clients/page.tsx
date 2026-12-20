@@ -33,6 +33,8 @@ import { getPlans } from "@/lib/settings/platform";
 import { AddClientForm } from "../forms";
 import { AVATAR_TILE } from "../search-palette";
 import { ClientPanel } from "./panel";
+import { AdminTitle } from "@/app/admin/title";
+import { EmptyRow, tabClass, tabsBox } from "@/app/admin/kit";
 
 export const metadata: Metadata = { title: "Clients" };
 export const dynamic = "force-dynamic";
@@ -203,16 +205,7 @@ export default async function ClientsPage({ searchParams }: PageProps<"/admin/cl
     <>
       <div className="flex flex-wrap items-center gap-3">
         <div className="flex min-w-0 flex-col gap-1">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-[13px] font-semibold text-muted">
-            <Link href="/admin" className="text-muted no-underline hover:text-midnight">
-              Admin
-            </Link>
-            <Icon name="chevron_right" size={16} />
-            <span aria-current="page" className="text-midnight">
-              Clients
-            </span>
-          </nav>
-          <h1 className="m-0 text-[28px] font-extrabold">Clients</h1>
+          <AdminTitle>Clients</AdminTitle>
         </div>
         {may("clients.edit") ? (
           <Link href={here({ add: "1", client: undefined })} className="ms-auto inline-flex h-11 items-center gap-2 rounded-xl bg-midnight px-[18px] text-[14px] font-bold text-ivory no-underline hover:text-ivory">
@@ -354,15 +347,15 @@ export default async function ClientsPage({ searchParams }: PageProps<"/admin/cl
           <div className="flex flex-col gap-3 border-b border-line px-[18px] py-3.5">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="m-0 me-2 text-[16px] font-bold">Clients</h2>
-              <nav aria-label="Filter clients" className="flex flex-wrap gap-1.5">
+              <nav aria-label="Filter clients" className={tabsBox}>
                 {FILTERS.map((f) => (
                   <Link
                     key={f.id}
                     href={here({ filter: f.id === "all" ? undefined : f.id })}
                     aria-current={filter === f.id ? "page" : undefined}
-                    className={`flex h-[34px] items-center rounded-[10px] px-3 text-[13px] no-underline ${filter === f.id ? "bg-midnight font-semibold text-ivory hover:text-ivory" : "border border-line text-ink-3 hover:border-midnight hover:text-midnight"}`}
+                    className={tabClass(filter === f.id)}
                   >
-                    {f.label} <span className="ms-1.5 opacity-70">{counts[f.id]}</span>
+                    {f.label} <span className="opacity-70">{counts[f.id]}</span>
                   </Link>
                 ))}
               </nav>
@@ -432,7 +425,7 @@ export default async function ClientsPage({ searchParams }: PageProps<"/admin/cl
           </div>
 
           {groups.length === 0 ? (
-            <p className="m-0 p-6 text-[15px] text-muted">{q ? `No clients match “${q}”.` : filtered ? "No clients match these filters." : "No clients here yet."}</p>
+            <EmptyRow>{q ? `No clients match “${q}”.` : filtered ? "No clients match these filters." : "No clients here yet."}</EmptyRow>
           ) : (
             groups.map((g) => (
               <details key={g.id} open className="group/g border-t border-line first:border-t-0" data-group={g.id}>

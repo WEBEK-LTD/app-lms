@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { newNonce, noncePolicy, themeScriptHash } from "./lib/csp-nonce";
+import { framedBySelf, newNonce, noncePolicy, themeScriptHash } from "./lib/csp-nonce";
 
 /**
  * 231 Yallapp Community's website: requests to its host
@@ -68,7 +68,9 @@ export function communityPath(pathname: string): string {
  * client signs a contract.
  */
 export async function proxy(request: NextRequest): Promise<NextResponse> {
-  const policy = noncePolicy(newNonce(), await themeScriptHash(), process.env.NODE_ENV === "development");
+  const nonced = noncePolicy(newNonce(), await themeScriptHash(), process.env.NODE_ENV === "development");
+  // 281 The site editor's canvas is framed by the editor, on this origin only.
+  const policy = request.nextUrl.pathname === "/site-editor-canvas" ? framedBySelf(nonced) : nonced;
   const headers = new Headers(request.headers);
   headers.set("content-security-policy", policy);
   // 103R The page asked for, so the dashboard can send a Studio project's pages to Studio.
@@ -88,7 +90,7 @@ export const config = {
   matcher: [
     {
       source:
-        "/((?:ar/|tr/)?(?:dashboard|studio|admin|sign-in|sign-up|reset-password|pending|start|team/join)(?:/.*)?|link-community|connect/yalla-(?:lms|exams)|contracts/sign/.*)",
+        "/((?:ar/|tr/)?(?:dashboard|studio|admin|sign-in|sign-up|reset-password|pending|start|team/join)(?:/.*)?|link-community|connect/yalla-(?:lms|exams)|contracts/sign/.*|site-editor-canvas)",
       missing: [
         { type: "header", key: "next-router-prefetch" },
         { type: "header", key: "purpose", value: "prefetch" },

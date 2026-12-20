@@ -8440,6 +8440,414 @@ abstract class AppLocalizations {
   /// **'Each theme has its own light and dark; both follow this setting.'**
   String get themeModeHelp;
 
+  /// No description provided for @websiteOrderBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get websiteOrderBadge;
+
+  /// No description provided for @websiteOrderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Website order {number}'**
+  String websiteOrderTitle(String number);
+
+  /// No description provided for @websiteOrderHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'This order was placed on your website. Change it in WordPress.'**
+  String get websiteOrderHelp;
+
+  /// No description provided for @websiteOrderInApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Placed in the app'**
+  String get websiteOrderInApp;
+
+  /// No description provided for @websitePaymentMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid with {method}'**
+  String websitePaymentMethod(String method);
+
+  /// No description provided for @openInWordPress.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in Website'**
+  String get openInWordPress;
+
+  /// No description provided for @websiteOrderHelpStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'This order was placed on your website. Change its status here, and anything else in WordPress.'**
+  String get websiteOrderHelpStatus;
+
+  /// No description provided for @markProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark processing'**
+  String get markProcessing;
+
+  /// No description provided for @putOnHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Put on hold'**
+  String get putOnHold;
+
+  /// No description provided for @websiteCancelText.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s cancelled on your website too, as in WordPress, and its items go back in stock. Refunds are made in WordPress.'**
+  String get websiteCancelText;
+
+  /// No description provided for @boutiquesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Boutiques'**
+  String get boutiquesTitle;
+
+  /// No description provided for @boutiquesCardText.
+  ///
+  /// In en, this message translates to:
+  /// **'Other shops selling in your app'**
+  String get boutiquesCardText;
+
+  /// No description provided for @boutiquesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Other shops selling in your app. Each one manages its own products and orders from the partner panel; you keep your commission on its sales.'**
+  String get boutiquesIntro;
+
+  /// No description provided for @boutiqueAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a boutique'**
+  String get boutiqueAdd;
+
+  /// No description provided for @boutiquesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No boutiques yet'**
+  String get boutiquesNone;
+
+  /// No description provided for @boutiquesNoneText.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the shops that sell in your app. Their products show with their name, and customers can browse each boutique.'**
+  String get boutiquesNoneText;
+
+  /// No description provided for @boutiqueOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get boutiqueOpen;
+
+  /// No description provided for @boutiquePaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get boutiquePaused;
+
+  /// No description provided for @boutiqueHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get boutiqueHidden;
+
+  /// No description provided for @boutiqueShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Your share: {percent}%'**
+  String boutiqueShare(String percent);
+
+  /// No description provided for @boutiqueShareFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your share: {percent}% + {fixed}'**
+  String boutiqueShareFixed(String percent, String fixed);
+
+  /// No description provided for @boutiqueStaffNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Its staff sign in to the partner panel with their email and see only this boutique\'s products and orders. Add them on the dashboard, in Products › Boutiques.'**
+  String get boutiqueStaffNote;
+
+  /// No description provided for @boutiqueStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly statement'**
+  String get boutiqueStatement;
+
+  /// No description provided for @boutiqueStatementHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Its parts of the orders paid in the month, not cancelled. What you owe the boutique is its sales less your commission.'**
+  String get boutiqueStatementHint;
+
+  /// No description provided for @boutiqueMonthPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get boutiqueMonthPrevious;
+
+  /// No description provided for @boutiqueMonthNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get boutiqueMonthNext;
+
+  /// No description provided for @boutiqueMonthChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a month'**
+  String get boutiqueMonthChoose;
+
+  /// No description provided for @boutiqueSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales'**
+  String get boutiqueSales;
+
+  /// No description provided for @boutiqueCommission.
+  ///
+  /// In en, this message translates to:
+  /// **'Your commission'**
+  String get boutiqueCommission;
+
+  /// No description provided for @boutiqueNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed to the boutique'**
+  String get boutiqueNet;
+
+  /// No description provided for @boutiqueNoOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'No paid orders this month.'**
+  String get boutiqueNoOrders;
+
+  /// No description provided for @boutiqueLineAmounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales {sales} · Your commission {commission}'**
+  String boutiqueLineAmounts(String sales, String commission);
+
+  /// No description provided for @boutiqueNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New boutique'**
+  String get boutiqueNew;
+
+  /// No description provided for @boutiqueEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the boutique'**
+  String get boutiqueEdit;
+
+  /// No description provided for @boutiqueFormAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About the boutique'**
+  String get boutiqueFormAbout;
+
+  /// No description provided for @boutiqueFormAboutHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What customers see on its page in the app.'**
+  String get boutiqueFormAboutHint;
+
+  /// No description provided for @boutiqueName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get boutiqueName;
+
+  /// No description provided for @boutiqueAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get boutiqueAbout;
+
+  /// No description provided for @boutiquePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get boutiquePhone;
+
+  /// No description provided for @boutiquePhoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For you and your team; customers don\'t see it.'**
+  String get boutiquePhoneHint;
+
+  /// No description provided for @boutiqueArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get boutiqueArea;
+
+  /// No description provided for @boutiqueAreaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Its district or city, shown under its name.'**
+  String get boutiqueAreaHint;
+
+  /// No description provided for @boutiquePictures.
+  ///
+  /// In en, this message translates to:
+  /// **'Pictures'**
+  String get boutiquePictures;
+
+  /// No description provided for @boutiqueLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Logo'**
+  String get boutiqueLogo;
+
+  /// No description provided for @boutiqueCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover'**
+  String get boutiqueCover;
+
+  /// No description provided for @boutiqueNoPicture.
+  ///
+  /// In en, this message translates to:
+  /// **'None yet'**
+  String get boutiqueNoPicture;
+
+  /// No description provided for @boutiquePicturesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Add or change the logo and the cover on the dashboard, in Products › Boutiques.'**
+  String get boutiquePicturesNote;
+
+  /// No description provided for @boutiqueCommissionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken from each order\'s part of this boutique, never more than the part. Settle with the boutique outside the app.'**
+  String get boutiqueCommissionHint;
+
+  /// No description provided for @boutiqueShareField.
+  ///
+  /// In en, this message translates to:
+  /// **'Your share (%)'**
+  String get boutiqueShareField;
+
+  /// No description provided for @boutiqueShareFieldHint.
+  ///
+  /// In en, this message translates to:
+  /// **'From 0 to 50.'**
+  String get boutiqueShareFieldHint;
+
+  /// No description provided for @boutiqueFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed amount per order'**
+  String get boutiqueFixed;
+
+  /// No description provided for @boutiqueFixedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed amount per order ({currency})'**
+  String boutiqueFixedIn(String currency);
+
+  /// No description provided for @boutiqueFixedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to the share. Empty: none.'**
+  String get boutiqueFixedHint;
+
+  /// No description provided for @boutiqueInTheApp.
+  ///
+  /// In en, this message translates to:
+  /// **'In the app'**
+  String get boutiqueInTheApp;
+
+  /// No description provided for @boutiqueActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Show it in the app'**
+  String get boutiqueActive;
+
+  /// No description provided for @boutiqueActiveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden: its page and products are hidden, and its staff can\'t sign in.'**
+  String get boutiqueActiveHint;
+
+  /// No description provided for @boutiquePauseIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause it'**
+  String get boutiquePauseIt;
+
+  /// No description provided for @boutiquePauseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Its products aren\'t sold until you turn it back on.'**
+  String get boutiquePauseHint;
+
+  /// No description provided for @boutiquePosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Place in the list'**
+  String get boutiquePosition;
+
+  /// No description provided for @boutiquePositionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller numbers come first. Empty: last.'**
+  String get boutiquePositionHint;
+
+  /// No description provided for @boutiqueSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the boutique'**
+  String get boutiqueSave;
+
+  /// No description provided for @boutiqueAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'The boutique is added. Add its staff on the dashboard so they can sign in to the partner panel.'**
+  String get boutiqueAdded;
+
+  /// No description provided for @boutiquePlanNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Boutiques come with the marketplace plans.'**
+  String get boutiquePlanNeeded;
+
+  /// No description provided for @boutiqueNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the boutique\'s name.'**
+  String get boutiqueNameRequired;
+
+  /// No description provided for @boutiqueShareInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your share from 0 to 50%.'**
+  String get boutiqueShareInvalid;
+
+  /// No description provided for @boutiqueFixedInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount like 10 or 10.50.'**
+  String get boutiqueFixedInvalid;
+
+  /// No description provided for @boutiquePhoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a phone number, or leave it empty.'**
+  String get boutiquePhoneInvalid;
+
+  /// No description provided for @boutiquePositionInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number from 0.'**
+  String get boutiquePositionInvalid;
+
   /// No description provided for @minutesAgo.
   ///
   /// In en, this message translates to:
@@ -8757,6 +9165,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{Saved by 1} other{Saved by {count}}}'**
   String shopSavedCount(int count);
+
+  /// No description provided for @boutiquesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 boutique} other{{count} boutiques}}'**
+  String boutiquesCount(int count);
+
+  /// No description provided for @boutiquesOpenCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{count} open}}'**
+  String boutiquesOpenCount(int count);
+
+  /// No description provided for @boutiqueProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No products} =1{1 product} other{{count} products}}'**
+  String boutiqueProducts(int count);
+
+  /// No description provided for @boutiqueStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No staff yet} =1{1 staff member} other{{count} staff}}'**
+  String boutiqueStaff(int count);
 }
 
 class _AppLocalizationsDelegate

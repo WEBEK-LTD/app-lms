@@ -8,6 +8,9 @@ import '../../features/appointments/appointments_screen.dart';
 import '../../features/appointments/reschedule_screen.dart';
 import '../../features/auth/lock_screen.dart';
 import '../../features/auth/sign_in_screen.dart';
+import '../../features/boutiques/boutique_form_screen.dart';
+import '../../features/boutiques/boutique_screen.dart';
+import '../../features/boutiques/boutiques_screen.dart';
 import '../../features/builds/builds_screen.dart';
 import '../../features/catalog/add_lesson_screen.dart';
 import '../../features/catalog/catalog_screen.dart';
@@ -37,6 +40,7 @@ import '../../features/orders/kitchen_screen.dart';
 import '../../features/orders/order_screen.dart';
 import '../../features/orders/orders_screen.dart';
 import '../../features/orders/requests_screen.dart';
+import '../../features/orders/site_order_screen.dart';
 import '../../features/preview/preview_screen.dart';
 import '../../features/shell/home_shell.dart';
 import '../../features/stats/stats_screen.dart';
@@ -163,6 +167,14 @@ final routerProvider = Provider<GoRouter>((ref) {
             builder: (_, s) =>
                 OrdersScreen(initialStatus: s.uri.queryParameters['status']),
             routes: [
+              // 272 A website order, before an order's ID.
+              GoRoute(
+                path: 'website/:id',
+                parentNavigatorKey: rootNavigatorKey,
+                builder: (_, s) => SiteOrderScreen(
+                  orderId: int.tryParse(s.pathParameters['id']!) ?? 0,
+                ),
+              ),
               GoRoute(
                 path: ':id',
                 parentNavigatorKey: rootNavigatorKey,
@@ -321,6 +333,21 @@ final routerProvider = Provider<GoRouter>((ref) {
       full(
         '${Paths.requests}/:id',
         (s) => RequestScreen(requestId: s.pathParameters['id']!),
+      ),
+      // 289 A store's boutiques ("new" before a boutique's ID).
+      full(Paths.boutiques, (_) => const BoutiquesScreen()),
+      full(Paths.newBoutique, (_) => const BoutiqueFormScreen()),
+      full(
+        '${Paths.boutiques}/:id',
+        (s) => BoutiqueScreen(
+          boutiqueId: int.tryParse(s.pathParameters['id']!) ?? 0,
+        ),
+      ),
+      full(
+        '${Paths.boutiques}/:id/edit',
+        (s) => BoutiqueFormScreen(
+          boutiqueId: int.tryParse(s.pathParameters['id']!) ?? 0,
+        ),
       ),
       full(
         '/scan',

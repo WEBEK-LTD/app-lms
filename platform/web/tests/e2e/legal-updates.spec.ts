@@ -39,6 +39,9 @@ const OWN: Record<Lang, string> = {
 };
 
 /** The privacy policy's default as it was before 18 November 2026. */
+/** 287.4 The default's date since the ad pixels: what adding the new text sets and /privacy then shows. */
+const DEC18: Record<Lang, string> = { en: "18 December 2026", ar: "18 ديسمبر 2026", tr: "18 Aralık 2026" };
+
 function before18(lang: Lang) {
   const versions = LEGAL_HISTORY[lang === "en" ? "privacy" : `privacy@${lang}`]!;
   return versions.filter((v) => Date.parse(v.since) < Date.parse("2026-11-18T00:00:00Z")).at(-1)!;
@@ -88,16 +91,17 @@ for (const lang of LANGS) {
 
     await admin.goto(editor);
     const notice = admin.locator("[data-legal-update]");
-    // 106.14 changed it again on 23 November 2026 (the designer's public page and the ratings); the November site audit on 28 November: the latest date.
-    await expect(notice).toContainText("Yallapp's default text for this page was updated on 28 November 2026. Your saved version doesn't have the changes.");
+    // 106.14 changed it again on 23 November 2026 (the designer's public page and the ratings), the November site audit on 28 November, and 287.4 the ad pixels on 18 December: the latest date.
+    await expect(notice).toContainText("Yallapp's default text for this page was updated on 18 December 2026. Your saved version doesn't have the changes.");
 
     // Review the changes: 18 November's new list item and two changed paragraphs, 23 November's two new list items,
-    // and the November site audit's (28 November) new and changed paragraphs; none in the team's version yet.
+    // the November site audit's (28 November) new and changed paragraphs, and 18 December's (the ad pixels: a reason, who
+    // receives it, section 11 renamed and rewritten); none in the team's version yet.
     await notice.getByRole("button", { name: "Review the changes" }).click();
     const changes = admin.getByRole("list", { name: "What the default added or changed" }).getByRole("listitem");
-    await expect(changes).toHaveCount(8);
-    await expect(changes.filter({ hasText: "New paragraph" })).toHaveCount(5);
-    await expect(changes.filter({ hasText: "Changed paragraph" })).toHaveCount(3);
+    await expect(changes).toHaveCount(13);
+    await expect(changes.filter({ hasText: "New paragraph" })).toHaveCount(8);
+    await expect(changes.filter({ hasText: "Changed paragraph" })).toHaveCount(5);
     for (const s of NEW_SENTENCES[lang]) {
       const item = changes.filter({ hasText: s }).first();
       await expect(item).toContainText("Not in your version");
@@ -110,7 +114,7 @@ for (const lang of LANGS) {
     const text = admin.getByLabel("Text", { exact: true });
     for (const s of NEW_SENTENCES[lang]) await expect(text).toHaveValue(new RegExp(s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
     await expect(text).toHaveValue(new RegExp(OWN[lang].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-    await expect(admin.getByLabel("Last updated")).toHaveValue(/28/);
+    await expect(admin.getByLabel("Last updated")).toHaveValue(DEC18[lang]);
     // Not published yet.
     await page.goto(publicPath);
     await expect(page.locator("main")).not.toContainText(NEW_SENTENCES[lang][1]!);
@@ -127,7 +131,7 @@ for (const lang of LANGS) {
     const main = page.locator("main");
     for (const s of NEW_SENTENCES[lang]) await expect(main).toContainText(s);
     await expect(main).toContainText(OWN[lang]);
-    await expect(main).toContainText(/28/);
+    await expect(main).toContainText(DEC18[lang]);
     // 106.14 What the designer's page and the ratings make public.
     await expect(main).toContainText("yallapp.com.tr/designers/");
 

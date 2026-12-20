@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { currencyNote } from "@/components/plan-cards";
 import type { Contact } from "@/lib/contact";
@@ -35,9 +36,9 @@ export function StudioPlansBand({
   /** The section's anchor: `studio-plans` on the home page, `plans` on Studio's page and its stories. */
   id?: string;
   /** The heading's words; the home page's when left out. */
-  head?: { title: string; text: string };
+  head?: { title: ReactNode; text: ReactNode };
   /** The link beside the heading; to Yallapp Studio's page when left out. */
-  link?: { href: string; label: string };
+  link?: { href: string; label: ReactNode };
 }) {
   const s = messagesFor(lang).studio;
   const titleId = `${id}-title`;

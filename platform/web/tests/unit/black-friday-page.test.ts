@@ -171,7 +171,8 @@ describe("124 Black Friday's page", () => {
         expect(existsSync(path.join(PUBLIC, screenSrc(screen))), screen).toBe(true);
         for (const lang of LANGS) expect(screenAltFor(lang)[screen], `${lang} ${screen}`).toBeTruthy();
       }
-      // 260.8 The car showroom has no demo: its own screens (its Diwan template's), as a regular kind's.
+      // 278 The car showroom's demo, Majd Motors, has no Signature looks: its own screens (below).
+      if (id === "car-showroom") continue;
       if (studioIds.has(id) && ALL_SOLUTIONS.find((s) => s.id === id)!.hasDemo) {
         expect(shot.front.dark, id).toMatch(/-sig-[ab]-home-dark$/);
         expect(shot.back, id).not.toBeNull();
@@ -185,7 +186,8 @@ describe("124 Black Friday's page", () => {
     expect(shots.get("university")!.front).toEqual({ light: "school-sig-b-home", dark: "school-sig-b-home-dark" });
     expect(shots.get("academy")!.front).toEqual({ light: "academy-home", dark: "academy-home-dark" });
     expect(shots.get("services")!.front.light).toBe("bookings-slots");
-    expect(shots.get("car-showroom")).toEqual({ front: { light: "showroom-diwan-home", dark: "showroom-diwan-home" }, back: { light: "showroom-cars", dark: "showroom-cars" } });
+    // 278 Its demo, Majd Motors: its home in front, a car behind.
+    expect(shots.get("car-showroom")).toEqual({ front: { light: "showroom-majd-home", dark: "showroom-majd-home" }, back: { light: "showroom-majd-car", dark: "showroom-majd-car" } });
     expect(order).toHaveLength(ALL_SOLUTIONS.length);
     expect(order.slice(0, studioIds.size).every((id) => studioIds.has(id))).toBe(true);
     expect(kindPagePath("school")).toBe("/yallapp-studio/school");

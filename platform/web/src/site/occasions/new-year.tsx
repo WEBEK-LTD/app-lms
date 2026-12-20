@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { cache } from "react";
 import { AccountLink } from "@/components/account-link";
 import { PhoneFrame } from "@/components/device-frame";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
-import { JsonLdScript } from "@/components/json-ld";
-import { ContactBand } from "@/components/marketing";
 import { planLimitLinesFor, planStoresLineFor } from "@/components/plan-cards";
-import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { newYearCopyFor } from "@/content/occasions";
 import { visitorPriceView } from "@/lib/billing/display";
 import { formatMoney } from "@/lib/billing/prices";
@@ -17,18 +15,21 @@ import type { OccasionRecord } from "@/lib/data/types";
 import { effectivePlans } from "@/lib/entitlements";
 import { planFor, screenAltFor } from "@/lib/marketing-lang";
 import { hasFeature, planOffered, type PlanInfo, type PriceView, type SupportLevel } from "@/lib/plans";
-import { breadcrumbLd, faqLd, siteMetadata, siteUrl, type JsonLd } from "@/lib/seo";
+import type { JsonLd } from "@/lib/seo";
 import { yallappBilling } from "@/lib/settings/platform";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { CopyCode, NewYearCountdown } from "./new-year-client";
-import { NewYearMotion, Snow } from "./new-year-motion";
+import { Snow } from "./new-year-motion";
 import { newYearOccasion } from "./new-year-load";
 import { bundleCheckoutPath, bundlePrices, bundleSaved, bundleSavings, newYearValues, planPricingPath, type BundlePrice } from "./new-year-offer";
 import { NEW_YEAR_PATH, type NewYearText } from "./new-year-types";
 import { occasionView, percentText, type OccasionView } from "./offer";
 import { HERO_SCREENS } from "./shape";
 import "./new-year.css";
+import { seoPageMetadata } from "@/lib/seo-bot/overrides";
+import { OccasionFrame } from "@/site/occasion-sections";
+import { TemplateBody } from "@/site/page-templates";
 
 /**
  * 253 New Year's page, /new-year in every language: one bundle on Yallapp
@@ -46,7 +47,7 @@ import "./new-year.css";
 
 type Fill = (text: string, extra?: Record<string, string>) => string;
 
-interface NewYearData {
+export interface NewYearData {
   occasion: OccasionRecord;
   plan: PlanInfo | null;
   planName: string;
@@ -71,7 +72,7 @@ export async function newYearMetadata(lang: Lang, now: Date = new Date()): Promi
   const view = occasionView(occasion, now);
   const t = newYearCopyFor(lang);
   const fill = filler(lang, occasion, planName);
-  return siteMetadata(lang, {
+  return seoPageMetadata(lang, {
     title: fill(view.on ? t.meta.title : t.meta.titleOver),
     description: fill(view.on ? t.meta.description : t.meta.descriptionOver),
     path: NEW_YEAR_PATH,
@@ -295,7 +296,7 @@ function Fireworks() {
   );
 }
 
-function Hero({ lang, t, view, fill, serverNow, planId }: { lang: Lang; t: NewYearText; view: OccasionView; fill: Fill; serverNow: Date; planId: string | null }) {
+export function Hero({ lang, t, view, fill, serverNow, planId }: { lang: Lang; t: NewYearText; view: OccasionView; fill: Fill; serverNow: Date; planId: string | null }) {
   const live = view.state === "live";
   const title = live || view.state === "upcoming" ? fill(t.hero.title) : view.state === "ended" ? t.hero.overTitle : t.hero.offTitle;
   const lead = live || view.state === "upcoming" ? fill(t.hero.lead) : fill(view.state === "ended" ? t.hero.overText : t.hero.offText);
@@ -434,7 +435,7 @@ export const WABEK_ICONS: IconName[][] = [
 ];
 
 /** 253 WABEK Business, what its Business plan gives the buyer's business on WhatsApp, and for how long. */
-function Wabek({ t }: { t: NewYearText }) {
+export function Wabek({ t }: { t: NewYearText }) {
   const w = t.wabek;
   return (
     <section className="ny-section ny-wabek-band" aria-labelledby="ny-wabek" id="wabek">
@@ -469,7 +470,7 @@ function Wabek({ t }: { t: NewYearText }) {
   );
 }
 
-function Bundle({ lang, t, fill, plan }: { lang: Lang; t: NewYearText; fill: Fill; plan: PlanInfo | null }) {
+export function Bundle({ lang, t, fill, plan }: { lang: Lang; t: NewYearText; fill: Fill; plan: PlanInfo | null }) {
   const alt = screenAltFor(lang);
   const b = t.bundle;
   // What the plan really has, as the team set it (Admin › Plans): its highlights and limits, Yalla's products only when it includes them.
@@ -539,7 +540,7 @@ function Bundle({ lang, t, fill, plan }: { lang: Lang; t: NewYearText; fill: Fil
   );
 }
 
-function Choices({ lang, t, fill, data, view }: { lang: Lang; t: NewYearText; fill: Fill; data: NewYearData; view: OccasionView }) {
+export function Choices({ lang, t, fill, data, view }: { lang: Lang; t: NewYearText; fill: Fill; data: NewYearData; view: OccasionView }) {
   const c = t.choices;
   if (!view.on) return null;
   const pricing = planPricingPath(lang, data.plan?.id ?? null);
@@ -632,7 +633,7 @@ export const WEBSITE_ICONS: IconName[][] = [
 const WEBSITE_GROUP_ICONS: IconName[] = ["public", "palette", "shield", "support_agent"];
 
 /** 253 The website by webek.org: what it includes, grouped, then delivery, who contacts the client and how it renews. */
-function Website({ t, fill }: { t: NewYearText; fill: Fill }) {
+export function Website({ t, fill }: { t: NewYearText; fill: Fill }) {
   const w = t.website;
   return (
     <section className="ny-section ny-website-band" aria-labelledby="ny-website" id="website">
@@ -677,7 +678,7 @@ function Website({ t, fill }: { t: NewYearText; fill: Fill }) {
 }
 
 /** 253 What each choice saves: the code's discount, a year of WABEK Business and a year of the website, and the total, counting up as it comes into view. */
-function Savings({ lang, t, data, view }: { lang: Lang; t: NewYearText; data: NewYearData; view: OccasionView }) {
+export function Savings({ lang, t, data, view }: { lang: Lang; t: NewYearText; data: NewYearData; view: OccasionView }) {
   if (!view.on || !data.prices.length) return null;
   const s = t.savings;
   const rows = data.prices.map((p) => ({ price: p, savings: bundleSavings(p, data.priceView) }));
@@ -733,7 +734,7 @@ function Savings({ lang, t, data, view }: { lang: Lang; t: NewYearText; data: Ne
 const STEP_ICONS: IconName[] = ["account_circle", "dashboard_customize", "payments", "web"];
 const TERM_ICONS: IconName[] = ["verified", "confirmation_number", "event_busy", "account_circle", "chat", "web", "payments"];
 
-function Steps({ t }: { t: NewYearText }) {
+export function Steps({ t }: { t: NewYearText }) {
   return (
     <section className="ny-section" aria-labelledby="ny-steps">
       <div className="ny-wrap">
@@ -755,7 +756,7 @@ function Steps({ t }: { t: NewYearText }) {
   );
 }
 
-function Terms({ t, fill }: { t: NewYearText; fill: Fill }) {
+export function Terms({ t, fill }: { t: NewYearText; fill: Fill }) {
   return (
     <section className="ny-section ny-terms-band" aria-labelledby="ny-terms" id="terms">
       <div className="ny-wrap ny-narrow">
@@ -773,7 +774,7 @@ function Terms({ t, fill }: { t: NewYearText; fill: Fill }) {
   );
 }
 
-function Faq({ t, items }: { t: NewYearText; items: { q: string; a: string }[] }) {
+export function Faq({ t, items }: { t: NewYearText; items: { q: string; a: string }[] }) {
   return (
     <section className="ny-section" aria-labelledby="ny-faq" id="faq">
       <div className="ny-wrap ny-narrow">
@@ -794,7 +795,7 @@ function Faq({ t, items }: { t: NewYearText; items: { q: string; a: string }[] }
   );
 }
 
-function Final({ lang, t, view, fill, planId }: { lang: Lang; t: NewYearText; view: OccasionView; fill: Fill; planId: string | null }) {
+export function Final({ lang, t, view, fill, planId }: { lang: Lang; t: NewYearText; view: OccasionView; fill: Fill; planId: string | null }) {
   const pricing = planPricingPath(lang, planId);
   return (
     <section className="ny-final" aria-labelledby="ny-final">
@@ -835,42 +836,19 @@ async function pageData(lang: Lang, now: Date) {
   return { occasion, plan, planName: plan?.name ?? planName, prices, priceView };
 }
 
-export async function NewYearPage({ lang, now = new Date() }: { lang: Lang; now?: Date }) {
+/** 281 part 5: what the page shows, read once per render (its sections and frame, src/site/occasion-sections.tsx). */
+export const newYearData = cache(async (lang: Lang, at: number) => {
+  const now = new Date(at);
   const data = await pageData(lang, now);
   const view = occasionView(data.occasion, now);
-  const t = newYearCopyFor(lang);
-  const fill = filler(lang, data.occasion, data.planName);
-  const faq = newYearFaq(lang, data.occasion, data.planName, view.on);
-  const base = siteUrl();
-  const inLang = lang === "en" ? undefined : lang;
+  return { data, now, view, t: newYearCopyFor(lang), fill: filler(lang, data.occasion, data.planName), faq: newYearFaq(lang, data.occasion, data.planName, view.on) };
+});
+
+export async function NewYearPage({ lang, now = new Date() }: { lang: Lang; now?: Date }) {
+  // 281 part 5: the occasions' template (src/site/occasion-sections.tsx), as published in the site editor or as in code.
   return (
-    <div className="ny" data-occasion="new_year" data-ny="">
-      <JsonLdScript
-        data={[
-          breadcrumbLd(base, [{ name: t.navName, path: NEW_YEAR_PATH }], inLang),
-          faqLd(
-            faq.map((f) => ({ question: f.q, answer: f.a })),
-            inLang,
-          ),
-          ...newYearOfferLd(base, lang, view, data.planName, data.prices),
-        ]}
-      />
-      <NewYearMotion />
-      <SiteHeader current="new-year" lang={lang} white={false} night />
-      <main className="ny-main">
-        <Hero lang={lang} t={t} view={view} fill={fill} serverNow={now} planId={data.plan?.id ?? null} />
-        <Choices lang={lang} t={t} fill={fill} data={data} view={view} />
-        <Savings lang={lang} t={t} data={data} view={view} />
-        <Bundle lang={lang} t={t} fill={fill} plan={data.plan} />
-        <Wabek t={t} />
-        <Website t={t} fill={fill} />
-        <Steps t={t} />
-        <Terms t={t} fill={fill} />
-        <Faq t={t} items={faq} />
-        <Final lang={lang} t={t} view={view} fill={fill} planId={data.plan?.id ?? null} />
-        <ContactBand lang={lang} />
-      </main>
-      <SiteFooter full lang={lang} />
-    </div>
+    <OccasionFrame lang={lang} item="new-year" now={now}>
+      <TemplateBody page="occasion" lang={lang} item="new-year" now={now} />
+    </OccasionFrame>
   );
 }

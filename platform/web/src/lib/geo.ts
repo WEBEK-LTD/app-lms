@@ -71,5 +71,10 @@ export function acceptLanguageRegion(header: string | null | undefined): string 
 
 /** 52 The country for prices: the host's (or our proxy's), else the browser's language region; null when neither says. */
 export function visitorCountry(list: Headers, proxySecret: string | undefined = trustedProxySecret()): string | null {
-  return countryFromHeaders(list, proxySecret) ?? acceptLanguageRegion(list.get("accept-language"));
+  const country = countryFromHeaders(list, proxySecret);
+  if (country) return country;
+  // 268 On Netlify (its geolocation header there) an unknown country stays unknown: the cached pages
+  // are kept per Egypt or not by that geolocation, never by the browser's language.
+  if (list.has("x-nf-geo")) return null;
+  return acceptLanguageRegion(list.get("accept-language"));
 }

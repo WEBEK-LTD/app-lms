@@ -7,13 +7,14 @@ import 'models.dart';
 import 'shop_models.dart';
 import 'owner_api.dart';
 
+part 'fake_boutiques_api.dart';
 part 'fake_studio_api.dart';
 
 /// 59 The Owner API in memory: sample apps of every kind, with the rules the
 /// contract describes (features per app, next statuses, check-in outcomes,
 /// limits). The widget tests drive it, and `--dart-define=YB_DEMO=true` runs
 /// the app on it.
-class FakeOwnerApi with _FakeStudio implements OwnerApi {
+class FakeOwnerApi with _FakeStudio, _FakeBoutiques implements OwnerApi {
   FakeOwnerApi({DateTime? now, this.latency = Duration.zero})
     : now = now ?? DateTime.now() {
     _seed();
@@ -68,12 +69,17 @@ class FakeOwnerApi with _FakeStudio implements OwnerApi {
   var preferences = const PushPreferences({});
   String? pushToken;
   final updatesList = <Update>[];
+  @override
   final _orders = <String, List<Order>>{};
+
+  /// 272 The website's WooCommerce orders, by app (addSiteShop).
+  final _siteOrders = <String, List<Order>>{};
   final _appointments = <String, List<Appointment>>{};
   final _events = <String, List<EventSummary>>{};
   final _tickets = <String, ({int eventId, String holder, DateTime? usedAt})>{};
   final _donations = <String, List<Donation>>{};
   final _campaigns = <String, List<CampaignTotals>>{};
+  @override
   final _products = <String, List<Product>>{};
   final _courses = <String, List<Course>>{};
   final _articles = <String, List<Article>>{};
@@ -113,6 +119,8 @@ class FakeOwnerApi with _FakeStudio implements OwnerApi {
   int _sessions = 0;
 
   static const restaurantId = '11111111-1111-4111-8111-111111111111';
+  // 272 A WordPress shop whose website runs WooCommerce (addSiteShop).
+  static const siteShopId = '27227227-2722-4722-8722-272272272272';
   static const clinicId = '22222222-2222-4222-8222-222222222222';
   static const eventsId = '33333333-3333-4333-8333-333333333333';
   static const charityId = '44444444-4444-4444-8444-444444444444';
@@ -129,6 +137,8 @@ class FakeOwnerApi with _FakeStudio implements OwnerApi {
   static const schoolId = _FakeStudio.schoolId;
   // 132 A Studio store with the gift checkout.
   static const flowersId = _FakeStudio.flowersId;
+  // 289 A clothes store with boutiques selling in it.
+  static const maaradId = _FakeBoutiques.maaradId;
 
   @override
   List<AppSummary> get _appsForVip => apps;
@@ -389,11 +399,14 @@ class FakeOwnerApi with _FakeStudio implements OwnerApi {
     );
     // 125 The Studio apps.
     apps.addAll(_studioApps());
+    // 289 Maarad and its boutiques.
+    apps.add(_maaradApp(plan));
     _seedCommunity();
     _seedGym();
     _seedStudio();
     _seedRequests();
     _orders[flowersId] = _flowerOrders();
+    _seedBoutiques();
 
     devicesList
       ..clear()
@@ -1245,6 +1258,7 @@ class FakeOwnerApi with _FakeStudio implements OwnerApi {
             school: a.features.school && settings,
             prime: a.features.prime && has('analytics'),
             vip: a.features.vip,
+            siteOrders: a.features.siteOrders && has('orders'),
           ),
           access: AppAccess(
             role: role,
@@ -1722,9 +1736,12 @@ class FakeOwnerApi with _FakeStudio implements OwnerApi {
     int page = 1,
     int perPage = 20,
     String? query,
+    bool website = false,
   }) async {
     await _call('orders');
-    _app(appId, (f) => f.orders);
+    // 272 As the server: the website's orders only when asked for.
+    final app = _app(appId, (f) => website ? f.anyOrders : f.orders);
+    final site = website && app.features.siteOrders;
     // 207 As the server: the number, or who ordered.
     final q = latinDigits(query ?? '').trim().toLowerCase().replaceAll('#', '');
     bool found(Order o) =>
@@ -1736,12 +1753,182 @@ class FakeOwnerApi with _FakeStudio implements OwnerApi {
             (o.customer?.phone ?? '')
                 .replaceAll(RegExp(r'\D'), '')
                 .contains(q));
-    final all = (_orders[appId] ?? const [])
-        .where((o) => statuses.isEmpty || statuses.contains(o.status))
-        .where(found)
-        .map(_withCancel)
-        .toList();
+    final all =
+        [
+              if (app.features.orders)
+                ...(_orders[appId] ?? const []).map(_withCancel),
+              if (site) ...?_siteOrders[appId],
+            ]
+            .where((o) => statuses.isEmpty || statuses.contains(o.status))
+            .where(found)
+            .toList();
+    if (site) all.sort((a, b) => b.createdAt.compareTo(a.createdAt));
     return _page(all, page, perPage);
+  }
+
+  @override
+  Future<Order> siteOrder(String appId, int orderId) async {
+    await _call('siteOrder');
+    _app(appId, (f) => f.siteOrders);
+    final found = (_siteOrders[appId] ?? const []).where(
+      (o) => o.id == orderId,
+    );
+    if (found.isEmpty) {
+      throw const ApiException(code: ApiException.notFound, statusCode: 404);
+    }
+    return found.first;
+  }
+
+  /// 272.8 WooCommerce's statuses a website order may move to from here.
+  static const siteTargets = [
+    'processing',
+    'on-hold',
+    'completed',
+    'cancelled',
+  ];
+
+  static List<String> _siteNext(String wooStatus) => wooStatus == 'refunded'
+      ? const []
+      : siteTargets.where((s) => s != wooStatus).toList();
+
+  @override
+  Future<Order> changeSiteOrderStatus(
+    String appId,
+    int orderId,
+    String status,
+  ) async {
+    await _call('changeSiteOrderStatus:$status');
+    _app(appId, (f) => f.siteOrders);
+    final list = _siteOrders[appId] ?? <Order>[];
+    final i = list.indexWhere((o) => o.id == orderId);
+    if (i < 0) {
+      throw const ApiException(code: ApiException.notFound, statusCode: 404);
+    }
+    final o = list[i];
+    if (!o.nextStatuses.contains(status)) {
+      throw const ApiException(
+        code: 'invalid_status',
+        message: "This order can't move to that status.",
+        statusCode: 409,
+      );
+    }
+    // As the server: WooCommerce's status in `website`, its tab in `status`.
+    final updated = o.copyWith(
+      status: switch (status) {
+        'completed' => 'completed',
+        'cancelled' => 'cancelled',
+        _ => 'processing',
+      },
+      statusLabel: switch (status) {
+        'on-hold' => 'On hold',
+        'completed' => 'Completed',
+        'cancelled' => 'Cancelled',
+        _ => 'Processing',
+      },
+      nextStatuses: _siteNext(status),
+      website: o.website?.withStatus(status),
+    );
+    list[i] = updated;
+    return updated;
+  }
+
+  /// 272 Adds a WordPress shop whose website's WooCommerce orders Yallapp
+  /// lists, with two of them ([ownOrders]: the app's own orders too).
+  /// 272.8 [statusChanges] false: its plugin is older and changes nothing.
+  void addSiteShop({bool ownOrders = false, bool statusChanges = true}) {
+    apps = [
+      ...apps.where((a) => a.id != siteShopId),
+      AppSummary(
+        id: siteShopId,
+        name: 'Zeytin Shop',
+        type: 'store',
+        typeName: 'Store',
+        backend: 'wordpress',
+        state: AccountState.active,
+        features: AppFeatures(
+          orders: ownOrders,
+          siteOrders: true,
+          products: true,
+          notifications: true,
+        ),
+      ),
+    ];
+    final now = DateTime.now().toUtc();
+    Json money(int cents) => {
+      'amount': (cents / 100).toStringAsFixed(2),
+      'amount_cents': cents,
+      'currency': 'TRY',
+      'formatted': FakeOwnerApi.money(cents).formatted,
+    };
+    Json order(
+      int id,
+      String status,
+      String wooStatus,
+      Duration ago, {
+      bool viaApp = false,
+    }) => {
+      'id': id,
+      'source': 'website',
+      'number': '${4500 + id}',
+      'status': status,
+      'status_label': switch (wooStatus) {
+        'on-hold' => 'On hold',
+        'completed' => 'Completed',
+        _ => 'Processing',
+      },
+      'total': money(35050),
+      'lines': [
+        {
+          'name': 'Olive oil 1 L',
+          'quantity': 2,
+          'unit': money(15525),
+          'total': money(31050),
+          'options': <String>[],
+        },
+      ],
+      'customer': {
+        'name': 'Ayşe Kaya',
+        'phone': '+905551112233',
+        'email': 'ayse@example.com',
+        'city': 'İzmir',
+        'address': 'Kordon 12',
+      },
+      'amounts': {
+        'subtotal': money(31050),
+        'shipping': money(4000),
+        'total': money(35050),
+      },
+      'created_at': now.subtract(ago).toIso8601String(),
+      'paid_at': null,
+      'next_statuses': statusChanges ? _siteNext(wooStatus) : <String>[],
+      'website': {
+        'status': wooStatus,
+        'payment_method': 'Cash on delivery',
+        'via_app': viaApp,
+        'edit_url':
+            'https://zeytin.example.com/wp-admin/post.php?post=$id&action=edit',
+      },
+    };
+    _siteOrders[siteShopId] = [
+      Order.fromJson(
+        order(
+          21,
+          'processing',
+          'on-hold',
+          const Duration(minutes: 5),
+          viaApp: true,
+        ),
+      ),
+      Order.fromJson(
+        order(20, 'completed', 'completed', const Duration(days: 2)),
+      ),
+    ];
+    if (ownOrders) {
+      _orders[siteShopId] = (_orders[flowersId] ?? const <Order>[])
+          .where((o) => o.status == 'processing')
+          .take(1)
+          .toList();
+    }
   }
 
   /// 175 As the server: what cancelling it now can refund (paid, in

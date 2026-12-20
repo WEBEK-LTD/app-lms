@@ -3,6 +3,7 @@ import { buildsByMonth, cohorts, FUNNEL, FUNNEL_LABEL, plansByMonth, signUpSourc
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { demoClientId } from "@/lib/demo/apps";
+import { AdminTitle } from "@/app/admin/title";
 
 export const metadata: Metadata = { title: "Product" };
 export const dynamic = "force-dynamic";
@@ -106,7 +107,7 @@ export default async function ProductPage() {
   return (
     <>
       <div className="flex flex-col gap-1.5">
-        <h1 className="m-0 text-[28px] font-extrabold">Product</h1>
+        <AdminTitle>Product</AdminTitle>
         <span className="text-[15px] text-muted">
           How clients get from signing up to a published, paid app, and where they stop. Months are UTC; the demo apps aren&apos;t counted.
         </span>

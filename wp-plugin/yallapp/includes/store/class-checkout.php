@@ -34,6 +34,11 @@ class Checkout {
 	const META_GIFT_MESSAGE  = '_yallapp_gift_message';
 	const SESSION_DELIVERY   = 'yallapp_delivery_date';
 	const SESSION_GIFT       = 'yallapp_gift_message';
+	/**
+	 * 272 An order placed through the checkout the app opened (Commerce\Site_Orders `via_app`).
+	 */
+	const META_FROM_APP    = '_yallapp_from_app';
+	const SESSION_FROM_APP = 'yallapp_from_app';
 	// 131 The slot (and its fee), the sender, the recipient and "send anonymously".
 	const SESSION_EXTRA = 'yallapp_delivery_extra';
 
@@ -398,6 +403,7 @@ class Checkout {
 		}
 		WC()->session->set( self::SESSION_DELIVERY, $cart['extras']['delivery_date'] );
 		WC()->session->set( self::SESSION_GIFT, $cart['extras']['gift_message'] );
+		WC()->session->set( self::SESSION_FROM_APP, 1 );
 		// 131 The slot and its fee, the sender and the recipient: the checkout's billing and shipping details.
 		WC()->session->set(
 			self::SESSION_EXTRA,
@@ -504,6 +510,10 @@ class Checkout {
 		if ( ! empty( $extra['anonymous'] ) ) {
 			$order->update_meta_data( Store_Extras::META_ANONYMOUS, '1' );
 		}
+		if ( WC()->session->get( self::SESSION_FROM_APP ) ) {
+			$order->update_meta_data( self::META_FROM_APP, '1' );
+		}
+		WC()->session->set( self::SESSION_FROM_APP, null );
 		WC()->session->set( self::SESSION_DELIVERY, null );
 		WC()->session->set( self::SESSION_GIFT, null );
 		WC()->session->set( self::SESSION_EXTRA, null );

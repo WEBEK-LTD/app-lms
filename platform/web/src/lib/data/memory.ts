@@ -25,6 +25,8 @@ import type {
   PayoutDetailsStatus,
 } from "./types";
 // 106.12 Studio Market discounts
+import type { CatalogOrderLine } from "./types";
+import { cancelledVendors } from "./vendor-parts";
 import type { ProductReview, ProductReviewInput, ProductReviewPatch, ShopWishlistItem, StockAlert } from "./types";
 import type { MarketDiscount, MarketDiscountKind } from "./types";
 import type { YallaCode, YallaCodePatch, YallaCodeSite, YallaDownload, YallaEntitlement, YallaGrant, YallaProduct, YallaSiteBind } from "../yalla/types";
@@ -259,6 +261,10 @@ import type { OwnerDevice, OwnerDevicePatch } from "./types";
 import type { CourierAccount, CourierChallenge, CourierDevice, CourierDevicePatch } from "./types";
 // 114 Email campaigns
 import type { BotPhrase, BotUnmatched, BotUnmatchedStatus } from "../bot/types";
+import type { SeoChange, SeoField, SeoOverride, SeoRankDay, SeoRedirect, SeoRun, SeoRunListItem, SeoSettingRow, SeoSpeed, SeoWeeklyReport } from "../seo-bot/types";
+import type { SiteDocument, SitePageRecord, SitePageVersion, SitePageWrite } from "../site-editor/types";
+import type { SiteOrder, SiteOrderGroup, SiteOrderInput } from "./site-order-types";
+import type { Lang } from "../../i18n/config";
 import type { DemoVisit, LiveActivityEntry } from "../live-activity/types";
 import type { SiteReview } from "../reviews/types";
 import type { MatchedStep } from "../bot/intents";
@@ -447,6 +453,13 @@ export class MemoryStore implements DataStore {
   async getClientById(id: string): Promise<Client | null> {
     const client = this.clients.get(id);
     return client ? clone(client) : null;
+  }
+
+  async listClientsByIds(ids: string[]): Promise<Client[]> {
+    return [...new Set(ids)].flatMap((id) => {
+      const client = this.clients.get(id);
+      return client ? [clone(client)] : [];
+    });
   }
 
   async getClientByUserId(userId: string): Promise<Client | null> {
@@ -1556,15 +1569,33 @@ export class MemoryStore implements DataStore {
     const order = this.catalogOrders.get(id);
     if (!order || order.appId !== appId || order.status !== "processing") return false;
     Object.assign(order, { status: "cancelled", updatedAt: now });
+    const gone = cancelledVendors(order);
     for (const line of order.lines) {
-      const product = this.catalogProducts.get(line.productId);
-      if (!product || product.appId !== appId) continue;
-      product.salesCount = Math.max(0, product.salesCount - line.quantity);
-      if (product.stock !== null) product.stock += line.quantity;
-      const variant = line.variantId !== undefined ? product.variants?.items.find((v) => v.id === line.variantId) : undefined;
-      if (variant && variant.stock !== null) variant.stock += line.quantity;
+      if (line.vendorId != null && gone.has(line.vendorId)) continue;
+      this.restockLine(appId, line);
     }
     return true;
+  }
+
+  async cancelCatalogVendorPart(appId: string, orderId: number, vendorId: number, now: Date): Promise<CatalogOrder | null> {
+    const order = this.catalogOrders.get(orderId);
+    if (!order || order.appId !== appId || !order.paidAt || (order.status !== "processing" && order.status !== "completed")) return null;
+    const part = order.vendorParts?.find((p) => p.vendorId === vendorId);
+    if (!part || (part.status !== "new" && part.status !== "preparing")) return null;
+    order.vendorParts = order.vendorParts!.map((p) => (p.vendorId === vendorId ? { ...p, status: "cancelled" as const, updatedAt: now } : p));
+    order.updatedAt = now;
+    for (const line of order.lines) if (line.vendorId === vendorId) this.restockLine(appId, line);
+    return clone(order);
+  }
+
+  /** A cancelled line's quantity back in stock (the product's and its variation's), and off its sales. */
+  private restockLine(appId: string, line: CatalogOrderLine): void {
+    const product = this.catalogProducts.get(line.productId);
+    if (!product || product.appId !== appId) return;
+    product.salesCount = Math.max(0, product.salesCount - line.quantity);
+    if (product.stock !== null) product.stock += line.quantity;
+    const variant = line.variantId !== undefined ? product.variants?.items.find((v) => v.id === line.variantId) : undefined;
+    if (variant && variant.stock !== null) variant.stock += line.quantity;
   }
 
   async listCatalogOrders(input: {
@@ -4535,6 +4566,8 @@ export class MemoryStore implements DataStore {
     for (const order of this.foodOrders.values()) if (order.appId === appId && order.restaurantId === id) order.restaurantId = null;
     for (const order of this.marketOrders.values()) if (order.appId === appId && order.vendorId === id) order.vendorId = null;
     for (const complaint of this.marketComplaints.values()) if (complaint.appId === appId && complaint.vendorId === id) complaint.vendorId = null;
+    // 289 A boutique's products stay, as the store's own (the foreign key's ON DELETE SET NULL).
+    for (const product of this.catalogProducts.values()) if (product.appId === appId && product.vendorId === id) product.vendorId = null;
   }
 
   async addRestaurantRating(appId: string, id: number, stars: number): Promise<void> {
@@ -6601,6 +6634,19 @@ export class MemoryStore implements DataStore {
     if (issue) this.crashIssues.set(id, { ...issue, status, resolvedAt: status === "resolved" ? now : null });
   }
 
+  async crashSessionTotalsByApp(sinceDay: string): Promise<Map<string, { sessions: number; crashed: number }>> {
+    const totals = new Map<string, { sessions: number; crashed: number }>();
+    for (const [key, day] of this.crashRuns) {
+      const [app = "", date = ""] = key.split(":");
+      if (date < sinceDay) continue;
+      const total = totals.get(app) ?? { sessions: 0, crashed: 0 };
+      total.sessions += day.sessions;
+      total.crashed += day.crashed;
+      totals.set(app, total);
+    }
+    return totals;
+  }
+
   async crashSessionTotals(appId: string, sinceDay: string): Promise<{ sessions: number; crashed: number }> {
     let sessions = 0;
     let crashed = 0;
@@ -6649,7 +6695,24 @@ export class MemoryStore implements DataStore {
       teacherFollows: 0,
       teacherReviews: 0,
       travelBookings: 0,
+      showroom: 0,
     };
+    // 278 The car showroom demo's: visitors' rentals (its own sample rental stays), test drives, cars offered, inquiries and saved cars.
+    for (const [id, rental] of this.showroomRentals) {
+      if (rental.appId === appId && !rental.sample && old(rental.createdAt)) {
+        this.showroomRentals.delete(id);
+        counts.showroom++;
+      }
+    }
+    for (const rows of [this.showroomTestDrives, this.showroomSellRequests, this.showroomInquiries] as Map<number, { appId: string; createdAt: Date }>[]) {
+      for (const [id, row] of rows) {
+        if (row.appId === appId && old(row.createdAt)) {
+          rows.delete(id);
+          counts.showroom++;
+        }
+      }
+    }
+    for (const [key, saved] of this.showroomSaved) if (saved.appId === appId && old(saved.at)) this.showroomSaved.delete(key);
     // 126 Visitors' travel bookings, saved hotels and alerts (the company's own sample bookings stay).
     for (const [id, booking] of this.travelBookings) {
       if (booking.appId === appId && !booking.sample && old(booking.createdAt)) {
@@ -8199,6 +8262,7 @@ export class MemoryStore implements DataStore {
     "storePurchaseEvents", "ownerNotices", "crashIssues", "scheduledNotifications", "hostedCarts", "orderWatches", "loyaltyEntries",
     "notificationCampaigns", "campaignSends", "chatMembers", "chatConversations", "chatParticipants", "chatMessages", "chatReports", "chatBlocks",
     "chatSessions", "chatUploads", "appErrors", "uniStudents", "uniRegistrations", "uniEnrolments", "uniAttendance", "storeRequests",
+    "siteOrders",
   ] as const;
 
   async repointAppRows(fromAppId: string, toAppId: string, group: "plan" | "payments" | "builds" | "data", now: Date): Promise<void> {
@@ -10430,6 +10494,305 @@ export class MemoryStore implements DataStore {
       if (row && row.appId === appId) this.stockAlerts.set(id, { ...row, notifiedAt: new Date(now) });
     }
   }
+
+  // 269 Admin › SEO
+  private seoOverrides = new Map<string, SeoOverride>();
+  private seoChanges = new Map<number, SeoChange>();
+  private seoChangeId = 0;
+  private seoRuns = new Map<string, SeoRun>();
+
+  async listSeoOverrides(): Promise<SeoOverride[]> {
+    return [...this.seoOverrides.values()].sort((a, b) => a.path.localeCompare(b.path) || a.lang.localeCompare(b.lang)).map(clone);
+  }
+
+  async getSeoOverride(path: string, lang: Lang): Promise<SeoOverride | null> {
+    const row = this.seoOverrides.get(`${lang}:${path}`);
+    return row ? clone(row) : null;
+  }
+
+  async saveSeoOverride(override: SeoOverride): Promise<void> {
+    this.seoOverrides.set(`${override.lang}:${override.path}`, clone(override));
+  }
+
+  async deleteSeoOverride(path: string, lang: Lang): Promise<boolean> {
+    return this.seoOverrides.delete(`${lang}:${path}`);
+  }
+
+  async addSeoChange(change: Omit<SeoChange, "id">): Promise<SeoChange> {
+    const row: SeoChange = { ...clone(change), id: ++this.seoChangeId };
+    this.seoChanges.set(row.id, row);
+    return clone(row);
+  }
+
+  async getSeoChange(id: number): Promise<SeoChange | null> {
+    const row = this.seoChanges.get(id);
+    return row ? clone(row) : null;
+  }
+
+  async listSeoChanges(filter: { path?: string; lang?: Lang; field?: SeoField; runId?: string; offset: number; limit: number }): Promise<{ items: SeoChange[]; total: number }> {
+    const all = [...this.seoChanges.values()]
+      .filter((c) => (filter.path === undefined || c.path === filter.path) && (filter.lang === undefined || c.lang === filter.lang) && (filter.field === undefined || c.field === filter.field) && (filter.runId === undefined || c.runId === filter.runId))
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime() || b.id - a.id);
+    return { items: all.slice(filter.offset, filter.offset + filter.limit).map(clone), total: all.length };
+  }
+
+  async markSeoChangeUndone(id: number, by: string, at: Date): Promise<boolean> {
+    const row = this.seoChanges.get(id);
+    if (!row || row.undoneAt) return false;
+    this.seoChanges.set(id, { ...row, undoneAt: new Date(at), undoneBy: by });
+    return true;
+  }
+
+  async saveSeoRun(run: SeoRun): Promise<void> {
+    this.seoRuns.set(run.id, clone(run));
+  }
+
+  async getSeoRun(id: string): Promise<SeoRun | null> {
+    const row = this.seoRuns.get(id);
+    return row ? clone(row) : null;
+  }
+
+  async listSeoRuns(limit: number): Promise<SeoRunListItem[]> {
+    return [...this.seoRuns.values()]
+      .sort((a, b) => b.startedAt.getTime() - a.startedAt.getTime() || b.id.localeCompare(a.id))
+      .slice(0, limit)
+      .map(({ facts: _f, audit: _a, keywords: _k, links: _l, progress: _p, ...rest }) => {
+        void _f;
+        void _a;
+        void _k;
+        void _l;
+        void _p;
+        return clone(rest);
+      });
+  }
+
+  async latestSeoRunWith(part: "audit" | "keywords" | "links" | "any"): Promise<SeoRun | null> {
+    const found = [...this.seoRuns.values()]
+      .filter((r) => part === "any" || (r[part] ?? null) !== null)
+      .sort((a, b) => b.startedAt.getTime() - a.startedAt.getTime() || b.id.localeCompare(a.id))[0];
+    return found ? clone(found) : null;
+  }
+
+  async deleteSeoRunsBefore(before: Date, keep: number): Promise<number> {
+    const kept = new Set(
+      [...this.seoRuns.values()]
+        .sort((a, b) => b.startedAt.getTime() - a.startedAt.getTime())
+        .slice(0, keep)
+        .map((r) => r.id),
+    );
+    let gone = 0;
+    for (const run of [...this.seoRuns.values()]) {
+      if (!kept.has(run.id) && run.startedAt.getTime() < before.getTime()) {
+        this.seoRuns.delete(run.id);
+        gone += 1;
+      }
+    }
+    return gone;
+  }
+
+  // 277 Admin › SEO: redirects, speed, Search Console by day, the weekly report
+  private seoRedirects = new Map<number, SeoRedirect>();
+  private seoRedirectId = 0;
+  private seoSpeed = new Map<string, SeoSpeed>();
+  private seoRankDays = new Map<string, SeoRankDay>();
+  private seoReports = new Map<string, SeoWeeklyReport>();
+
+  async listSeoRedirects(): Promise<SeoRedirect[]> {
+    return [...this.seoRedirects.values()].sort((a, b) => a.id - b.id).map(clone);
+  }
+
+  async getSeoRedirect(id: number): Promise<SeoRedirect | null> {
+    const row = this.seoRedirects.get(id);
+    return row ? clone(row) : null;
+  }
+
+  async saveSeoRedirect(redirect: SeoRedirect): Promise<SeoRedirect | null> {
+    const taken = [...this.seoRedirects.values()].some((r) => r.id !== redirect.id && r.fromPath === redirect.fromPath && r.lang === redirect.lang);
+    if (taken) return null;
+    const row: SeoRedirect = { ...clone(redirect), id: redirect.id || ++this.seoRedirectId };
+    if (redirect.id && !this.seoRedirects.has(redirect.id)) return null;
+    this.seoRedirects.set(row.id, row);
+    return clone(row);
+  }
+
+  async deleteSeoRedirect(id: number): Promise<boolean> {
+    return this.seoRedirects.delete(id);
+  }
+
+  async addSeoRedirectHits(id: number, hits: number, at: Date): Promise<void> {
+    const row = this.seoRedirects.get(id);
+    if (row) this.seoRedirects.set(id, { ...row, hits: row.hits + hits, lastHitAt: new Date(at) });
+  }
+
+  async listSeoSpeed(): Promise<SeoSpeed[]> {
+    return [...this.seoSpeed.values()].sort((a, b) => a.path.localeCompare(b.path) || a.lang.localeCompare(b.lang) || a.strategy.localeCompare(b.strategy)).map(clone);
+  }
+
+  async saveSeoSpeed(speed: SeoSpeed): Promise<void> {
+    this.seoSpeed.set(`${speed.lang}:${speed.strategy}:${speed.path}`, clone(speed));
+  }
+
+  async saveSeoRankDays(rows: readonly SeoRankDay[]): Promise<void> {
+    for (const row of rows) this.seoRankDays.set(`${row.day}|${row.lang}|${row.path}|${row.query}`, clone(row));
+  }
+
+  async listSeoRankDays(filter: { from: string; to: string; totals?: boolean; query?: string; limit: number }): Promise<SeoRankDay[]> {
+    return [...this.seoRankDays.values()]
+      .filter((r) => r.day >= filter.from && r.day <= filter.to)
+      .filter((r) => (filter.totals ? r.query === "" && r.path === "" : r.query !== "" && (filter.query === undefined || r.query === filter.query)))
+      .sort((a, b) => b.day.localeCompare(a.day) || b.impressions - a.impressions || a.query.localeCompare(b.query) || a.path.localeCompare(b.path))
+      .slice(0, filter.limit)
+      .map(clone);
+  }
+
+  async deleteSeoRankDaysBefore(day: string): Promise<number> {
+    let gone = 0;
+    for (const [key, row] of [...this.seoRankDays.entries()]) {
+      if (row.day < day) {
+        this.seoRankDays.delete(key);
+        gone += 1;
+      }
+    }
+    return gone;
+  }
+
+  async getSeoReport(week: string): Promise<SeoWeeklyReport | null> {
+    const row = this.seoReports.get(week);
+    return row ? clone(row) : null;
+  }
+
+  async listSeoReports(limit: number): Promise<SeoWeeklyReport[]> {
+    return [...this.seoReports.values()].sort((a, b) => b.week.localeCompare(a.week)).slice(0, limit).map(clone);
+  }
+
+  async saveSeoReport(report: SeoWeeklyReport): Promise<void> {
+    this.seoReports.set(report.week, clone(report));
+  }
+
+  // 280 Admin › SEO › Settings
+  private seoSettings = new Map<string, SeoSettingRow>();
+
+  async listSeoSettings(): Promise<SeoSettingRow[]> {
+    return [...this.seoSettings.values()].sort((a, b) => a.section.localeCompare(b.section)).map(clone);
+  }
+
+  async saveSeoSetting(row: SeoSettingRow): Promise<void> {
+    this.seoSettings.set(row.section, clone(row));
+  }
+
+  // 281 The site editor
+  private sitePages = new Map<string, SitePageRecord>();
+  private sitePageVersions = new Map<string, SitePageVersion[]>();
+
+  async getSitePage(key: string): Promise<SitePageRecord | null> {
+    const page = this.sitePages.get(key);
+    return page ? clone(page) : null;
+  }
+
+  async listPublishedSitePages(): Promise<{ key: string; version: number; document: SiteDocument }[]> {
+    return [...this.sitePages.values()].flatMap((p) => (p.published ? [{ key: p.key, version: p.version, document: clone(p.published) }] : []));
+  }
+
+  /** The page's record when `rev` is still its own (a new one for rev 0 and no record), else null. */
+  private sitePageAt(key: string, rev: number, now: Date): SitePageRecord | null {
+    const page = this.sitePages.get(key);
+    if (!page) return rev === 0 ? { key, draft: null, draftAt: null, draftBy: null, published: null, version: 0, publishedAt: null, publishedBy: null, rev: 0, updatedAt: now } : null;
+    return page.rev === rev ? page : null;
+  }
+
+  async saveSitePageDraft(input: { key: string; document: SiteDocument | null; rev: number; by: string; now: Date }): Promise<SitePageWrite> {
+    const page = this.sitePageAt(input.key, input.rev, input.now);
+    if (!page) return { ok: false, page: await this.getSitePage(input.key) };
+    const next: SitePageRecord = {
+      ...page,
+      draft: input.document ? clone(input.document) : null,
+      draftAt: input.document ? input.now : null,
+      draftBy: input.document ? input.by : null,
+      rev: page.rev + 1,
+      updatedAt: input.now,
+    };
+    this.sitePages.set(input.key, next);
+    return { ok: true, page: clone(next) };
+  }
+
+  async publishSitePage(input: { key: string; document: SiteDocument | null; rev: number; by: string; note: string; now: Date }): Promise<SitePageWrite> {
+    const page = this.sitePageAt(input.key, input.rev, input.now);
+    if (!page) return { ok: false, page: await this.getSitePage(input.key) };
+    const version = page.version + 1;
+    const document = input.document ? clone(input.document) : null;
+    const next: SitePageRecord = {
+      ...page,
+      draft: null,
+      draftAt: null,
+      draftBy: null,
+      published: document,
+      version,
+      publishedAt: input.now,
+      publishedBy: input.by,
+      rev: page.rev + 1,
+      updatedAt: input.now,
+    };
+    this.sitePages.set(input.key, next);
+    const versions = this.sitePageVersions.get(input.key) ?? [];
+    versions.push({ key: input.key, version, document: document ? clone(document) : null, note: input.note, publishedAt: input.now, publishedBy: input.by });
+    this.sitePageVersions.set(input.key, versions);
+    return { ok: true, page: clone(next) };
+  }
+
+  async listSitePageVersions(key: string, limit: number): Promise<SitePageVersion[]> {
+    return [...(this.sitePageVersions.get(key) ?? [])].reverse().slice(0, limit).map(clone);
+  }
+
+  async getSitePageVersion(key: string, version: number): Promise<SitePageVersion | null> {
+    const found = this.sitePageVersions.get(key)?.find((v) => v.version === version);
+    return found ? clone(found) : null;
+  }
+
+  async listSitePages(): Promise<SitePageRecord[]> {
+    return [...this.sitePages.values()].sort((a, b) => a.key.localeCompare(b.key)).map(clone);
+  }
+
+  async deleteSitePage(key: string, rev: number): Promise<boolean> {
+    if (this.sitePages.get(key)?.rev !== rev) return false;
+    return this.sitePages.delete(key);
+  }
+  // 272 The website's WooCommerce orders
+  private siteOrders = new Map<number, SiteOrder>();
+  private siteOrderId = 0;
+
+  async saveSiteOrder(input: SiteOrderInput, now: Date): Promise<{ order: SiteOrder; created: boolean; changed: boolean }> {
+    const found = [...this.siteOrders.values()].find((o) => o.appId === input.appId && o.wooId === input.wooId);
+    if (!found) {
+      const row: SiteOrder = { ...clone(input), id: ++this.siteOrderId, createdAt: new Date(now), updatedAt: new Date(now), notifiedAt: null };
+      this.siteOrders.set(row.id, row);
+      return { order: clone(row), created: true, changed: true };
+    }
+    if (found.siteUpdatedAt.getTime() > input.siteUpdatedAt.getTime()) return { order: clone(found), created: false, changed: false };
+    const row: SiteOrder = { ...found, ...clone(input), id: found.id, createdAt: found.createdAt, updatedAt: new Date(now), notifiedAt: found.notifiedAt };
+    this.siteOrders.set(row.id, row);
+    return { order: clone(row), created: false, changed: true };
+  }
+
+  async getSiteOrder(appId: string, id: number): Promise<SiteOrder | null> {
+    const row = this.siteOrders.get(id);
+    return row && row.appId === appId ? clone(row) : null;
+  }
+
+  async listSiteOrders(filter: { appId: string; groups: SiteOrderGroup[]; placedFrom?: Date; placedBefore?: Date; offset: number; limit: number }): Promise<{ items: SiteOrder[]; total: number }> {
+    const all = [...this.siteOrders.values()]
+      .filter((o) => o.appId === filter.appId && o.group !== null && filter.groups.includes(o.group))
+      .filter((o) => (!filter.placedFrom || o.placedAt.getTime() >= filter.placedFrom.getTime()) && (!filter.placedBefore || o.placedAt.getTime() < filter.placedBefore.getTime()))
+      .sort((a, b) => b.placedAt.getTime() - a.placedAt.getTime() || b.id - a.id);
+    return { items: all.slice(filter.offset, filter.offset + filter.limit).map(clone), total: all.length };
+  }
+
+  async markSiteOrderNotified(appId: string, id: number, now: Date): Promise<boolean> {
+    const row = this.siteOrders.get(id);
+    if (!row || row.appId !== appId || row.notifiedAt) return false;
+    this.siteOrders.set(id, { ...row, notifiedAt: new Date(now) });
+    return true;
+  }
+
 }
 
 /** 61 Whether `at` is in [from, to). */

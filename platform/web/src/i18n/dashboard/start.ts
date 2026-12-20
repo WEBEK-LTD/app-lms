@@ -59,6 +59,8 @@ export const en = {
     taxi: { name: "Taxi on the map", line: "Live map, nearest driver, fares" },
     school: { name: "School", line: "Parents, teachers, classes, fees and the bus" },
     travel: { name: "Hotels and flights", line: "Stays, your own flights and both as one trip" },
+    // 278 Majd Motors.
+    car_showroom: { name: "Car showroom", line: "Cars for sale and rent, test drives and a deposit in the app" },
     flowers: { name: "Flower shop", line: "Bouquets, delivery days and a gift checkout" },
     clothes: { name: "Clothes shop", line: "Sizes and colours, the category menu and complete the look" },
     // 209 Cosmetics
@@ -89,6 +91,7 @@ export const en = {
     rides: "Rides and taxis",
     school: "Schools",
     travel: "Travel, hotels and flights",
+    car_showroom: "Car showrooms and rentals",
   },
   backTo: "Back to every app",
   live: "Real app · live now",
@@ -111,6 +114,10 @@ export const en = {
   lookChosen: "Chosen",
   lookChoose: "Choose this look",
   lookCount: "2 looks",
+  // 267 A demo with more than two looks (the school's A, C and B).
+  lookCountMany: "{count} looks",
+  looksMany: "{count} looks to start from",
+  looksTextMany: "Each is the whole app: every page, the bar, the menu and the sign-in. You can change everything in Studio.",
   lookOf: "In the look: {look}",
   tryPhone: "Try it on your phone",
   tryText: "Scan the code with an Android phone or download the app, then sign in with the demo's number and code.",
@@ -185,6 +192,8 @@ export const en = {
     carTypes: { count: "{count, plural, one {{count} car type with fares} other {{count} car types with fares}}", inside: "{count, plural, one {car type} other {car types}}", own: "Put in your own car types and fares", open: "Open my car types", has: "{count, plural, one {{count} car type} other {{count} car types}}" },
     schoolClasses: { count: "{count, plural, one {{count} class with its people} other {{count} classes with their people}}", inside: "{count, plural, one {class inside} other {classes inside}}", own: "Put in your own school", open: "Open my school's people", has: "{count, plural, one {{count} class} other {{count} classes}}" },
     hotels: { count: "{count, plural, one {{count} hotel with its rooms and flights} other {{count} hotels with their rooms and flights}}", inside: "{count, plural, one {hotel inside} other {hotels inside}}", own: "Put in your own hotels and flights", open: "Open my hotels", has: "{count, plural, one {{count} hotel} other {{count} hotels}}" },
+    // 278 Majd Motors' cars.
+    cars: { count: "{count, plural, one {{count} car for sale or rent} other {{count} cars for sale and for rent}}", inside: "{count, plural, one {car inside} other {cars inside}}", own: "Put in your own cars", open: "Open my cars", has: "{count, plural, one {{count} car} other {{count} cars}}" },
   },
   first: {
     title: "Your first steps",
@@ -264,6 +273,7 @@ export const ar: Messages = {
     taxi: { name: "تاكسي على الخريطة", line: "خريطة لايف وأقرب سواق والأجرة" },
     school: { name: "مدرسة", line: "أولياء أمور ومدرسين وفصول ومصاريف والباص" },
     travel: { name: "فنادق وطيران", line: "إقامة وطياراتك وجوه رحلة واحدة" },
+    car_showroom: { name: "معرض عربيات", line: "عربيات للبيع والإيجار وتجربة قيادة وعربون في التطبيق" },
     flowers: { name: "محل ورد", line: "بوكيهات ومواعيد توصيل ودفع كهدية" },
     clothes: { name: "محل هدوم", line: "مقاسات وألوان، وقايمة الأقسام، وكمّل الإطلالة" },
     // 209 Cosmetics
@@ -294,6 +304,7 @@ export const ar: Messages = {
     rides: "مشاوير وتاكسي",
     school: "مدارس",
     travel: "سفر وفنادق وطيران",
+    car_showroom: "معارض عربيات وإيجار",
   },
   backTo: "ارجع لكل التطبيقات",
   live: "تطبيق حقيقي · شغال دلوقتي",
@@ -315,6 +326,9 @@ export const ar: Messages = {
   lookChosen: "اخترته",
   lookChoose: "اختار الشكل ده",
   lookCount: "شكلين",
+  lookCountMany: "{count} أشكال",
+  looksMany: "{count} أشكال تبدأ منها",
+  looksTextMany: "كل واحد منها هو التطبيق كله: كل الصفحات والشريط والقائمة وتسجيل الدخول. وتقدر تغيّر أي حاجة في Studio.",
   lookOf: "بالشكل: {look}",
   tryPhone: "جرّبه على موبايلك",
   tryText: "امسح الكود بموبايل أندرويد أو نزّل التطبيق، وبعدين ادخل برقم وكود النسخة التجريبية.",
@@ -389,6 +403,7 @@ export const ar: Messages = {
     carTypes: { count: "{count, plural, one {نوع عربية واحد بأسعاره} two {نوعين عربيات بالأسعار} few {{count} أنواع عربيات بالأسعار} many {{count} نوع عربية بالأسعار} other {{count} نوع عربية بالأسعار}}", inside: "{count, plural, one {نوع عربية} two {نوعين عربيات} few {أنواع عربيات} many {نوع عربية} other {نوع عربية}}", own: "حط أنواع عربياتك وأسعارك", open: "افتح أنواع العربيات بتاعتي", has: "{count, plural, one {نوع عربية واحد} two {نوعين عربيات} few {{count} أنواع عربيات} many {{count} نوع عربية} other {{count} نوع عربية}}" },
     schoolClasses: { count: "{count, plural, one {فصل واحد بناسه} two {فصلين بناسهم} few {{count} فصول بناسها} many {{count} فصل بناسهم} other {{count} فصل بناسهم}}", inside: "{count, plural, one {فصل جاهز} two {فصلين جاهزين} few {فصول جاهزة} many {فصل جاهز} other {فصل جاهز}}", own: "حط مدرستك إنت", open: "افتح ناس مدرستي", has: "{count, plural, one {فصل واحد} two {فصلين} few {{count} فصول} many {{count} فصل} other {{count} فصل}}" },
     hotels: { count: "{count, plural, one {فندق واحد بأوضه ورحلاته} two {فندقين بأوضهم ورحلاتهم} few {{count} فنادق بأوضها ورحلاتها} many {{count} فندق بأوضهم ورحلاتهم} other {{count} فندق بأوضهم ورحلاتهم}}", inside: "{count, plural, one {فندق جاهز} two {فندقين جاهزين} few {فنادق جاهزة} many {فندق جاهز} other {فندق جاهز}}", own: "حط فنادقك ورحلاتك إنت", open: "افتح فنادقي", has: "{count, plural, one {فندق واحد} two {فندقين} few {{count} فنادق} many {{count} فندق} other {{count} فندق}}" },
+    cars: { count: "{count, plural, one {عربية واحدة للبيع أو الإيجار} two {عربيتين للبيع والإيجار} few {{count} عربيات للبيع والإيجار} many {{count} عربية للبيع والإيجار} other {{count} عربية للبيع والإيجار}}", inside: "{count, plural, one {عربية جاهزة} two {عربيتين جاهزين} few {عربيات جاهزة} many {عربية جاهزة} other {عربية جاهزة}}", own: "حط عربياتك إنت", open: "افتح عربياتي", has: "{count, plural, one {عربية واحدة} two {عربيتين} few {{count} عربيات} many {{count} عربية} other {{count} عربية}}" },
   },
   first: {
     title: "أول خطواتك",
@@ -465,6 +480,7 @@ export const tr: Messages = {
     taxi: { name: "Haritada taksi", line: "Canlı harita, en yakın sürücü, ücretler" },
     school: { name: "Okul", line: "Veliler, öğretmenler, sınıflar, ücretler ve servis" },
     travel: { name: "Otel ve uçuş", line: "Konaklama, kendi uçuşlarınız ve ikisi tek seyahatte" },
+    car_showroom: { name: "Oto galerisi", line: "Satılık ve kiralık araçlar, test sürüşü ve uygulamada kapora" },
     flowers: { name: "Çiçekçi", line: "Buketler, teslimat günleri ve hediye ödemesi" },
     clothes: { name: "Giyim mağazası", line: "Beden ve renkler, kategori menüsü ve görünümü tamamla" },
     // 209 Cosmetics
@@ -495,6 +511,7 @@ export const tr: Messages = {
     rides: "Yolculuk ve taksi",
     school: "Okullar",
     travel: "Seyahat, otel ve uçuş",
+    car_showroom: "Oto galerileri ve kiralama",
   },
   backTo: "Tüm uygulamalara dön",
   live: "Gerçek uygulama · şu an yayında",
@@ -516,6 +533,9 @@ export const tr: Messages = {
   lookChosen: "Seçildi",
   lookChoose: "Bu görünümü seç",
   lookCount: "2 görünüm",
+  lookCountMany: "{count} görünüm",
+  looksMany: "Başlayabileceğiniz {count} görünüm",
+  looksTextMany: "Her biri uygulamanın tamamı: her sayfa, menü çubuğu, menü ve giriş ekranı. Studio'da her şeyi değiştirebilirsiniz.",
   lookOf: "Görünüm: {look}",
   tryPhone: "Telefonunuzda deneyin",
   tryText: "Kodu bir Android telefonla tarayın ya da uygulamayı indirin, sonra demonun numarası ve koduyla giriş yapın.",
@@ -590,6 +610,7 @@ export const tr: Messages = {
     carTypes: { count: "{count, plural, other {ücretleriyle {count} araç tipi}}", inside: "{count, plural, other {araç tipi}}", own: "Kendi araç tiplerinizi ve ücretlerinizi koyun", open: "Araç tiplerimi aç", has: "{count, plural, other {{count} araç tipi}}" },
     schoolClasses: { count: "{count, plural, other {insanlarıyla {count} sınıf}}", inside: "{count, plural, other {hazır sınıf}}", own: "Kendi okulunuzu koyun", open: "Okulumun kişilerini aç", has: "{count, plural, other {{count} sınıf}}" },
     hotels: { count: "{count, plural, other {odaları ve uçuşlarıyla {count} otel}}", inside: "{count, plural, other {hazır otel}}", own: "Kendi otellerinizi ve uçuşlarınızı koyun", open: "Otellerimi aç", has: "{count, plural, other {{count} otel}}" },
+    cars: { count: "{count, plural, other {satılık ve kiralık {count} araç}}", inside: "{count, plural, other {hazır araç}}", own: "Kendi araçlarınızı koyun", open: "Araçlarımı aç", has: "{count, plural, other {{count} araç}}" },
   },
   first: {
     title: "İlk adımlarınız",

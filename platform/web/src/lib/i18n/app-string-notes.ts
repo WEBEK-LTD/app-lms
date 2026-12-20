@@ -5012,6 +5012,10 @@ export const APP_STRING_NOTES: Record<string, { en?: string; ar: string; tr: str
     ar: "تبويب السيارات المحفوظة.",
     tr: "Kaydedilen arabalar sekmesi.",
   },
+  "289 A store's boutiques (a clothes marketplace): their list, a boutique's screen, the product page's chip and the cart's groups.": {
+    ar: "بوتيكات المتجر (متجر ملابس متعدد البائعين): قائمتها، وصفحة البوتيك، وشارته في صفحة المنتج، ومجموعاته في السلة.",
+    tr: "Mağazanın butikleri (çok satıcılı bir giyim mağazası): listeleri, butik ekranı, ürün sayfasındaki etiketi ve sepetteki grupları.",
+  },
   "260 What the notifications screen says in a car showroom app when there are none.": {
     ar: "ما تقوله شاشة الإشعارات في تطبيق معرض سيارات حين لا توجد إشعارات.",
     tr: "Araba galerisi uygulamasında bildirim yokken bildirimler ekranında yazan.",

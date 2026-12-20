@@ -14,6 +14,7 @@ import { publicReviews, reviewsSetting, reviewsView } from "@/lib/reviews/review
 import { getPlans } from "@/lib/settings/platform";
 import { Card } from "../bot/shared";
 import { ReviewForm, ReviewsSettingForm } from "./forms";
+import { AdminTitle } from "@/app/admin/title";
 
 export const metadata: Metadata = { title: "Reviews" };
 export const dynamic = "force-dynamic";
@@ -40,7 +41,7 @@ export default async function ReviewsPage() {
   return (
     <>
       <div className="flex flex-col gap-1.5">
-        <h1 className="m-0 text-[28px] font-extrabold">Reviews</h1>
+        <AdminTitle>Reviews</AdminTitle>
         <span className="max-w-[860px] text-[15px] text-muted">
           Reviews from real customers, on the home page in every language, in the order below. Add only reviews a customer really gave and agreed to show, with
           their name as they agreed. With no review shown, the home page has no reviews section at all.

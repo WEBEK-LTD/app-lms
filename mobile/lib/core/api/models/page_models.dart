@@ -1,3 +1,4 @@
+import 'boutique_models.dart';
 import 'commerce_models.dart';
 import 'catalog_models.dart';
 import 'json.dart';
@@ -2131,6 +2132,7 @@ class StudioHeader {
     this.menuPage,
     this.accent,
     this.darkAccent,
+    this.font,
   });
 
   /// Null for none, or a type this app doesn't know.
@@ -2160,8 +2162,13 @@ class StudioHeader {
       menuPage: optString(json, 'menu_page'),
       accent: optString(json, 'accent'),
       darkAccent: optString(json, 'dark_accent'),
+      font: StudioFont.tryParse(json['font']),
     );
   }
+
+  /// 267 The premium title's own face (its family and weight: look C's
+  /// serif); null, the app's.
+  final StudioFont? font;
 
   /// 258 The masthead's date, by day and by night; null, the page's muted
   /// text.
@@ -2300,6 +2307,9 @@ enum StudioNodeType {
   productReviews,
   productRelated,
   productDelivery,
+  // 289 The store's boutiques (a rail, a grid or their logos), each opening
+  // its screen; nothing while the store has none.
+  boutiques,
 }
 
 /// 228 The product page's elements' types (`StudioNode.productPart`).
@@ -3030,6 +3040,7 @@ class StudioNode {
     this.deliverySlots = const StudioDeliverySlots(),
     this.tech = const StudioTech(),
     this.productPart = const StudioProductPart(),
+    this.boutiques,
     this.techServed,
     this.code,
     this.recent = false,
@@ -3212,6 +3223,9 @@ class StudioNode {
         deliverySlots: StudioDeliverySlots.tryParse(json['delivery_slots']),
         tech: StudioTech.tryParse(json['tech']),
         productPart: StudioProductPart.tryParse(json['product_part']),
+        boutiques: type == StudioNodeType.boutiques
+            ? StudioBoutiques.tryParse(json)
+            : null,
         techServed: StudioTechServed.tryParse(json['tech_served']),
         code: optString(json, 'code'),
         recent: boolOr(json, 'recent', false),
@@ -3567,6 +3581,9 @@ class StudioNode {
 
   /// 228 For the product page's elements ([studioProductTypes]).
   final StudioProductPart productPart;
+
+  /// 289 A `boutiques` element's style, count and title; null for others.
+  final StudioBoutiques? boutiques;
   final StudioTechServed? techServed;
 
   /// 112.4 For a coupon: the code people copy.

@@ -50,6 +50,9 @@ export interface SiteLink {
   widestOnly?: boolean;
   /** A small heading above this link in its list (Studio's "Apps made in Studio"). */
   heading?: string;
+  /** 281 In the site editor's canvas: the header document's section this entry is. */
+  seId?: string;
+  seType?: string;
 }
 
 export interface SiteGroup {
@@ -58,6 +61,9 @@ export interface SiteGroup {
   items: SiteLink[];
   /** A short word beside the list's name on the top bar ("New"). */
   badge?: string;
+  /** 281 In the site editor's canvas: the header document's section this list is. */
+  seId?: string;
+  seType?: string;
 }
 
 export type SiteNavEntry = ({ kind: "link" } & SiteLink) | ({ kind: "group" } & SiteGroup);
@@ -71,7 +77,7 @@ export const PRODUCT_LINKS: SiteLink[] = [
   { id: "how", href: "/how-it-works", label: "How it works", description: "From sign-up to the app stores", icon: "task_alt" },
 ];
 
-const STORY_ICONS: Record<StoryId, IconName> = { school: "school", rides: "local_taxi", delivery: "local_shipping", "multi-vendor": "storefront", academy: "workspace_premium", flowers: "local_florist", clothes: "checkroom", kids: "child_care", toys: "toys", decor: "chair", crochet: "spa", furniture: "living", electronics: "devices", mobiles: "smartphone", computers: "computer", beauty: "spa" };
+const STORY_ICONS: Record<StoryId, IconName> = { school: "school", rides: "local_taxi", delivery: "local_shipping", "multi-vendor": "storefront", academy: "workspace_premium", flowers: "local_florist", clothes: "checkroom", kids: "child_care", toys: "toys", decor: "chair", crochet: "spa", furniture: "living", electronics: "devices", mobiles: "smartphone", computers: "computer", beauty: "spa", "car-showroom": "directions_car", "fashion-boutiques": "checkroom" };
 const STORY_LABELS: Record<StoryId, [string, string]> = {
   school: ["School app", "Students, parents, teachers and staff"],
   rides: ["Ride-hailing app", "Riders, drivers and the live map"],
@@ -91,6 +97,10 @@ const STORY_LABELS: Record<StoryId, [string, string]> = {
   mobiles: ["Phone shop app", "Trade-in, certified used, specs and compare"],
   computers: ["Computers shop app", "Build your PC, filters by spec and compare"],
   electronics: ["Electronics shop app", "Specs, compare, warranty and trade-in"],
+  // 266
+  "car-showroom": ["Car showroom app", "Cars for sale, rentals paid in the app and test drives"],
+  // 289
+  "fashion-boutiques": ["Multi-boutique fashion app", "Many boutiques, one bag and a panel for each boutique"],
 };
 
 /** The Studio story pages, for the Studio menu and the footer. */
@@ -125,11 +135,11 @@ export const SITE_NAV: SiteNavEntry[] = [
 ];
 
 /** The menu entry to mark for a page: a link's own id, or the group the page is in. */
-export function activeEntry(current: SitePage | undefined): string | null {
+export function activeEntry(current: SitePage | undefined, nav: readonly SiteNavEntry[] = SITE_NAV): string | null {
   if (!current) return null;
   // A page with its own link on the bar marks that link, before the group it's also in.
-  if (SITE_NAV.some((entry) => entry.kind === "link" && entry.id === current)) return current;
-  return SITE_NAV.find((entry) => entry.kind === "group" && entry.items.some((item) => item.id === current))?.id ?? null;
+  if (nav.some((entry) => entry.kind === "link" && entry.id === current)) return current;
+  return nav.find((entry) => entry.kind === "group" && entry.items.some((item) => item.id === current))?.id ?? null;
 }
 
 /** 55 The menu in a language: its labels from the catalog (nav), its links to that language's pages. */
@@ -158,6 +168,8 @@ export function siteNavFor(lang: Lang, m: Messages["nav"]): SiteNavEntry[] {
     "story-mobiles": [m.storyMobiles, m.storyMobilesText],
     "story-computers": [m.storyComputers, m.storyComputersText],
     "story-electronics": [m.storyElectronics, m.storyElectronicsText],
+    "story-car-showroom": [m.storyCarShowroom, m.storyCarShowroomText],
+    "story-fashion-boutiques": [m.storyFashionBoutiques, m.storyFashionBoutiquesText],
     pricing: [m.pricing],
     demo: [m.demo],
     resources: [m.resources],
@@ -186,6 +198,6 @@ export function siteNavFor(lang: Lang, m: Messages["nav"]): SiteNavEntry[] {
 
 /** The footer's Studio column in a language: the apps made in Studio. */
 export function storyLinksFor(lang: Lang, m: Messages["nav"]): { id: string; href: string; label: string }[] {
-  const label: Record<StoryId, string> = { school: m.storySchool, rides: m.storyRides, delivery: m.storyDelivery, "multi-vendor": m.storyMultiVendor, academy: m.storyAcademy, flowers: m.storyFlowers, clothes: m.storyClothes, kids: m.storyKids, toys: m.storyToys, decor: m.storyDecor, crochet: m.storyCrochet, furniture: m.storyFurniture, electronics: m.storyElectronics, mobiles: m.storyMobiles, computers: m.storyComputers, beauty: m.storyBeauty };
+  const label: Record<StoryId, string> = { school: m.storySchool, rides: m.storyRides, delivery: m.storyDelivery, "multi-vendor": m.storyMultiVendor, academy: m.storyAcademy, flowers: m.storyFlowers, clothes: m.storyClothes, kids: m.storyKids, toys: m.storyToys, decor: m.storyDecor, crochet: m.storyCrochet, furniture: m.storyFurniture, electronics: m.storyElectronics, mobiles: m.storyMobiles, computers: m.storyComputers, beauty: m.storyBeauty, "car-showroom": m.storyCarShowroom, "fashion-boutiques": m.storyFashionBoutiques };
   return STORY_IDS.map((id) => ({ id: `story-${id}`, href: localePath(lang, storyPath(id)), label: label[id] }));
 }

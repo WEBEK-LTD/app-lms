@@ -1226,6 +1226,48 @@
       "when": 1797017899300,
       "tag": "0191_download_page",
       "breakpoints": true
+    },
+    {
+      "idx": 176,
+      "version": "5",
+      "when": 1797258508884,
+      "tag": "0192_seo_bot",
+      "breakpoints": true
+    },
+    {
+      "idx": 177,
+      "version": "5",
+      "when": 1797279969757,
+      "tag": "0193_site_orders",
+      "breakpoints": true
+    },
+    {
+      "idx": 178,
+      "version": "5",
+      "when": 1797338569778,
+      "tag": "0194_seo_advanced",
+      "breakpoints": true
+    },
+    {
+      "idx": 179,
+      "version": "5",
+      "when": 1797376361762,
+      "tag": "0195_seo_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 180,
+      "version": "5",
+      "when": 1797406831329,
+      "tag": "0196_site_editor",
+      "breakpoints": true
+    },
+    {
+      "idx": 181,
+      "version": "5",
+      "when": 1797644260403,
+      "tag": "0197_boutiques",
+      "breakpoints": true
     }
   ]
 }

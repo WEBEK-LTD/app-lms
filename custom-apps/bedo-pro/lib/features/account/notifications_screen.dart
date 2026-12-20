@@ -10,7 +10,6 @@ import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/theme/type.dart';
-import '../../widgets/backdrop.dart';
 import '../../widgets/kit.dart';
 import '../welcome/sign_in_screen.dart';
 
@@ -30,17 +29,14 @@ class NotificationsScreen extends ConsumerWidget {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(Space.gutter, Space.s, Space.gutter, Space.section),
             children: [
-              TitleBlock(
-                title: s.notifications,
-                leading: Padding(
-                  padding: const EdgeInsets.only(bottom: Space.xxl),
-                  child: Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: RoundIcon(icon: Symbols.arrow_back_rounded, onTap: () => context.pop()),
-                  ),
+              // Back only, no title band over the notifications.
+              Padding(
+                padding: const EdgeInsets.only(bottom: Space.xl),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: RoundIcon(icon: Symbols.arrow_back_rounded, onTap: () => context.pop()),
                 ),
               ),
-              const SizedBox(height: Space.xxl),
               ...list.when(
                 loading: () => [
                   for (var i = 0; i < 3; i++)

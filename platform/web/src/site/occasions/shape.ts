@@ -2,6 +2,7 @@ import { STORIES } from "@/site/story/stories";
 import { STORY_IDS, storyPath } from "@/site/story/types";
 import type { IconName } from "@/components/icon-names";
 import type { AppScreen } from "@/lib/marketing";
+import { DEMO_GUIDES } from "@/lib/demo/content";
 import { lookScreen, studioDemoOfSlug, type LookShotKey } from "@/site/look-shots";
 
 /**
@@ -101,7 +102,8 @@ export function shelfShots<T extends { id: string; demoSlug: string; screens: re
       const b = look(demo, "b", "b-dark");
       if (s.id === "rides") shot = a ? { front: a, back: look("taxi", "a", "a-dark") } : null;
       else if (shown.has(a?.light as AppScreen) && b) shot = { front: b, back: a };
-      else if (a) shot = { front: a, back: b };
+      // 278 A demo with no Signature looks (Majd Motors, its template Majd): its home in front, its next screen behind.
+      else if (a) shot = { front: a, back: b ?? plain(DEMO_GUIDES[demo].screens[1]) };
     }
     if (!shot) {
       const [first, second] = s.screens;

@@ -246,7 +246,18 @@ export const en = {
   jsonKey: "JSON key",
   replaceServiceAccount: "Replace the service account key (JSON)",
   serviceAccountJson: "Service account key (JSON)",
-  serviceAccountHint: "From Google Cloud › IAM › Service accounts › Keys. Give the account access to your app in Play Console.",
+  serviceAccountHint: "The .json key of a Google Cloud service account that can release your app in Play Console. The steps are just below.",
+  // 283 How to make the Google Play key, next to its field.
+  playStepsTitle: "How to get this key, step by step",
+  playStep1:
+    "In the <b>Google Cloud console</b> (console.cloud.google.com), choose your project at the top, or create one. Open <b>APIs & Services › Library</b>, search for <b>Google Play Android Developer API</b> and choose <b>Enable</b>.",
+  playStep2: "Open <b>IAM & Admin › Service accounts</b> and choose <b>Create service account</b>. Any name works, and it needs no roles: choose <b>Done</b>.",
+  playStep3: "Open the new service account, then <b>Keys › Add key › Create new key</b>. Choose <b>JSON</b>, then <b>Create</b>: a .json file downloads to your computer.",
+  playStep4:
+    "In <b>Play Console</b>, open <b>Users and permissions</b> and choose <b>Invite new users</b>. Paste the service account's email (it ends in .iam.gserviceaccount.com). Under <b>App permissions</b>, add this app and give it <b>Release to production, exclude devices, and use Play App Signing</b>, <b>Release apps to testing tracks</b> and <b>Manage store presence</b>. Then choose <b>Invite user</b>.",
+  playStep5: "Upload the .json file in the field above and choose <b>Save & finish</b>.",
+  playStepsFirst: "Google wants your app's very first release sent by hand in Play Console. After that, every build uploads to Google Play by itself.",
+  playStepsGuide: "More help: <link>Publish on Google Play</link>",
   saveFinish: "Save & finish",
   known: {
     unavailable: "This choice isn't available. Choose another one, or message us on WhatsApp.",
@@ -539,7 +550,17 @@ export const ar: Messages = {
   jsonKey: "مفتاح JSON",
   replaceServiceAccount: "بدّل مفتاح حساب الخدمة (JSON)",
   serviceAccountJson: "مفتاح حساب الخدمة (JSON)",
-  serviceAccountHint: "من Google Cloud › IAM › Service accounts › Keys. ادّي الحساب صلاحية الوصول لتطبيقك في Play Console.",
+  serviceAccountHint: "مفتاح ‎.json لحساب خدمة في Google Cloud يقدر ينشر تطبيقك في Play Console. الخطوات تحت على طول.",
+  playStepsTitle: "إزاي تجيب المفتاح ده، خطوة بخطوة",
+  playStep1:
+    "في <b>Google Cloud console</b> ‏(console.cloud.google.com)، اختار مشروعك من فوق، أو اعمل مشروع جديد. افتح <b>APIs & Services › Library</b>، ودوّر على <b>Google Play Android Developer API</b> واضغط <b>Enable</b>.",
+  playStep2: "افتح <b>IAM & Admin › Service accounts</b> واضغط <b>Create service account</b>. أي اسم ينفع، ومش محتاج أي صلاحيات (roles): اضغط <b>Done</b>.",
+  playStep3: "افتح حساب الخدمة الجديد، وبعدين <b>Keys › Add key › Create new key</b>. اختار <b>JSON</b> واضغط <b>Create</b>: هينزل ملف ‎.json على جهازك.",
+  playStep4:
+    "في <b>Play Console</b>، افتح <b>Users and permissions</b> واضغط <b>Invite new users</b>. الصق إيميل حساب الخدمة (بيخلص بـ ‎.iam.gserviceaccount.com). في <b>App permissions</b>، ضيف التطبيق ده وادّيله <b>Release to production, exclude devices, and use Play App Signing</b> و<b>Release apps to testing tracks</b> و<b>Manage store presence</b>. وبعدين اضغط <b>Invite user</b>.",
+  playStep5: "ارفع ملف ‎.json في الخانة اللي فوق واضغط <b>احفظ وخلّص</b>.",
+  playStepsFirst: "Google عايزة أول إصدار لتطبيقك يتبعت بالإيد من Play Console. وبعد كده، كل إصدار بيترفع على Google Play لوحده.",
+  playStepsGuide: "مساعدة أكتر: <link>النشر على Google Play</link>",
   saveFinish: "احفظ وخلّص",
   known: {
     unavailable: "الاختيار ده مش متاح. اختار حاجة تانية، أو راسلنا على WhatsApp.",
@@ -830,7 +851,17 @@ export const tr: Messages = {
   jsonKey: "JSON anahtarı",
   replaceServiceAccount: "Hizmet hesabı anahtarını değiştir (JSON)",
   serviceAccountJson: "Hizmet hesabı anahtarı (JSON)",
-  serviceAccountHint: "Google Cloud › IAM › Service accounts › Keys'ten. Hesaba Play Console'da uygulamanıza erişim verin.",
+  serviceAccountHint: "Play Console'da uygulamanızı yayınlayabilen bir Google Cloud hizmet hesabının .json anahtarı. Adımlar hemen aşağıda.",
+  playStepsTitle: "Bu anahtarı adım adım nasıl alırsınız",
+  playStep1:
+    "<b>Google Cloud console</b>'da (console.cloud.google.com) üstten projenizi seçin ya da yeni bir proje oluşturun. <b>APIs & Services › Library</b>'yi açın, <b>Google Play Android Developer API</b>'yi arayın ve <b>Enable</b>'a basın.",
+  playStep2: "<b>IAM & Admin › Service accounts</b>'u açın ve <b>Create service account</b>'a basın. Herhangi bir ad olur ve rol gerekmez: <b>Done</b>'a basın.",
+  playStep3: "Yeni hizmet hesabını açın, ardından <b>Keys › Add key › Create new key</b>. <b>JSON</b>'u seçip <b>Create</b>'e basın: bilgisayarınıza bir .json dosyası iner.",
+  playStep4:
+    "<b>Play Console</b>'da <b>Users and permissions</b>'ı açın ve <b>Invite new users</b>'a basın. Hizmet hesabının e-posta adresini yapıştırın (.iam.gserviceaccount.com ile biter). <b>App permissions</b> altında bu uygulamayı ekleyin ve <b>Release to production, exclude devices, and use Play App Signing</b>, <b>Release apps to testing tracks</b> ve <b>Manage store presence</b> izinlerini verin. Ardından <b>Invite user</b>'a basın.",
+  playStep5: ".json dosyasını yukarıdaki alana yükleyin ve <b>Kaydet ve bitir</b>'e basın.",
+  playStepsFirst: "Google, uygulamanızın ilk sürümünün Play Console'dan elle gönderilmesini ister. Sonrasında her derleme Google Play'e kendiliğinden yüklenir.",
+  playStepsGuide: "Daha fazla yardım: <link>Google Play'de yayınlayın</link>",
   saveFinish: "Kaydet ve bitir",
   known: {
     unavailable: "Bu seçenek kullanılamıyor. Başka bir seçenek belirleyin ya da WhatsApp'tan bize yazın.",

@@ -22,6 +22,8 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>YBKeychainGroup</key>
 	<string>$(AppIdentifierPrefix)tr.com.yallapp.business.shared</string>
+	<key>YBAppGroup</key>
+	<string>group.tr.com.yallapp.business</string>
 	<key>NSExtension</key>
 	<dict>
 		<key>NSExtensionPointIdentifier</key>

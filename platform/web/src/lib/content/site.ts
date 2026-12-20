@@ -1,7 +1,7 @@
 import { DOCS, type DocDefault } from "@/content/docs";
 import { PRIVACY, REFUND, TERMS, type LegalDefault } from "@/content/legal";
 import { ALL_SOLUTIONS, FAQ, INTEGRATION_COUNTS, numberWord, STEPS } from "../marketing";
-import { HOME_STUDIO_KINDS } from "../studio/home-kinds";
+import { HOME_STUDIO_KIND_COUNT } from "../studio/home-kinds";
 import { inlineText, parseMarkdown, type Block, type Inline } from "./markdown";
 import { hasUnplacedBlock } from "./legal-diff";
 
@@ -228,7 +228,7 @@ function headerPage(key: string, title: string, path: string, defaults: { eyebro
 /** Every kind with a solutions page, the app editor's and Studio's (the home's badge). */
 const ALL_KIND_COUNT = numberWord(ALL_SOLUTIONS.length);
 /** The home's Studio kinds (lib/studio/home-kinds.ts). */
-const STUDIO_KIND_COUNT = numberWord(HOME_STUDIO_KINDS.length);
+const STUDIO_KIND_COUNT = numberWord(HOME_STUDIO_KIND_COUNT);
 const STEPS_TITLE = `From sign-up to the app stores in ${numberWord(STEPS.length)} steps`;
 
 export const CONTENT_PAGES: ContentPage[] = [

@@ -19,11 +19,14 @@ import { formatCents } from "@/lib/catalog/money";
 import { fulfilmentOf } from "@/lib/catalog/fulfilment";
 import { ORDER_STATUS_LABELS, orderNumber } from "@/lib/catalog/settings";
 import { getStore } from "@/lib/data";
-import type { CatalogOrder, CatalogOrderStatus } from "@/lib/data/types";
+import type { CatalogOrder, CatalogOrderStatus, CatalogVendorPartStatus } from "@/lib/data/types";
+import { partStatusOf } from "@/lib/catalog/boutiques";
 import { encryptionKey, signingSecret } from "@/lib/env";
 import { orderReceiptUrl } from "@/lib/receipts/links";
 import { orderRefundOptions, refundedLine } from "@/lib/refunds/service";
 import { KitchenView } from "./kitchen";
+import { SiteOrdersView } from "./site-orders";
+import { siteShopApps } from "@/lib/site-orders/shops";
 import { ShippingForm } from "./shipping";
 import { StageForms } from "./stages";
 import { CARRIER_SUGGESTIONS, shippable, waybillLink } from "@/lib/catalog/shipping";
@@ -63,9 +66,16 @@ function StatusButton({ order, status, label, row = false }: { order: CatalogOrd
 const PART = "flex flex-col gap-2.5 rounded-2xl bg-(--sp-soft) p-4";
 
 /** Paid orders from the app, for apps without a website. */
+/** 289 A boutique's part's status, as a pill. */
+const PART_TONES: Record<CatalogVendorPartStatus, "neutral" | "info" | "success" | "danger" | "warn"> = { new: "warn", preparing: "info", shipped: "info", delivered: "success", cancelled: "neutral" };
+
 export default async function OrdersPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
-  const { app } = await requireClient("orders");
+  const { app, licenses } = await requireClient("orders");
   const { t, k, lang, num } = await dashboardText();
+  // 272 A WordPress app's orders: its website's WooCommerce orders, read-only.
+  if (app?.backend === "wordpress" && (await siteShopApps(await getStore(), [app], licenses)).length) {
+    return <SiteOrdersView app={app} page={Math.max(1, Number.parseInt((await searchParams).page ?? "1", 10) || 1)} />;
+  }
   // 27 A gym's membership payments are orders too, and 28 paid tickets.
   if (!app || (app.connector?.kind !== "catalog" && app.connector?.kind !== "courses" && app.connector?.kind !== "bookings" && app.connector?.kind !== "events" && app.connector?.kind !== "deliveries" && app.connector?.kind !== "restaurants" && app.connector?.kind !== "rides")) {
     return (
@@ -179,6 +189,8 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
                               {/* 131 A gift add-on, under the item it went with. */}
                               {g.line.addonOf ? `+ ${t("shop.addonBadge")}: ` : null}
                               {g.line.name} × {g.line.quantity}
+                              {/* 289 The boutique that sells it. */}
+                              {g.line.vendorId != null ? <span className="text-sm font-normal text-(--sp-muted)" data-order-line-boutique={g.line.vendorId}> · {t("boutiques.soldBy", { name: order.vendorParts?.find((p) => p.vendorId === g.line.vendorId)?.name ?? "" })}</span> : null}
                             </li>
                           ) : (
                             // 162 A bouquet the customer built, as one: its flowers, its wrap, its card and the card's words.
@@ -217,6 +229,29 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
                         ) : null}
                         {order.shippingCents > 0 ? <li className="text-sm text-(--sp-muted)">{t("orders.shipping", { amount: formatCents(order.shippingCents, order.currency, lang) })}</li> : null}
                       </ul>
+                      {/* 289 Each boutique's part: its subtotal, your commission and where it is. */}
+                      {order.vendorParts?.length ? (
+                        <section aria-label={t("boutiques.partsTitle")} className="flex flex-col gap-2 rounded-2xl bg-(--sp-soft) p-4 text-[15px]" data-order-parts={order.id}>
+                          <span className="text-sm font-bold">{t("boutiques.partsTitle")}</span>
+                          <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
+                            {order.vendorParts.map((part) => (
+                              <li key={part.vendorId} className="flex flex-wrap items-center gap-x-3 gap-y-1" data-order-part={part.vendorId}>
+                                <span className="font-semibold">{part.name}</span>
+                                <KitStatus tone={PART_TONES[partStatusOf(order, part)]}>{t(`boutiques.status_${partStatusOf(order, part)}`)}</KitStatus>
+                                <span className="text-sm text-(--sp-muted)">
+                                  {t("boutiques.partLine", { subtotal: formatCents(part.subtotalCents, order.currency, lang), commission: formatCents(part.commissionCents, order.currency, lang) })}
+                                </span>
+                                {/* 289.6 The boutique cancelled its part: the money stays with the owner to refund by hand. */}
+                                {part.status === "cancelled" && order.status !== "cancelled" && order.status !== "refunded" ? (
+                                  <span className="basis-full text-sm text-(--sp-muted)" data-order-part-cancelled={part.vendorId}>
+                                    {t("boutiques.partCancelled", { subtotal: formatCents(part.subtotalCents, order.currency, lang) })}
+                                  </span>
+                                ) : null}
+                              </li>
+                            ))}
+                          </ul>
+                        </section>
+                      ) : null}
                       {order.commissionCents !== null ? (
                         <p className="m-0 text-[13px] leading-relaxed text-(--sp-muted)">
                           {richText(

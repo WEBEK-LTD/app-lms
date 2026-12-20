@@ -302,6 +302,32 @@ check( 'code block kept', false !== strpos( $html, '<pre' ), $html );
 $r = call( 'GET', '/lessons/' . $seed['lesson_script'], null, $token );
 check( 'script lesson uses web view', 200 === $r['status'] && 'webview' === $r['json']['render_mode'] && false !== strpos( (string) $r['json']['webview_url'], 'yallapp_link=' ), $r['raw'] );
 
+// 264.2 The owner: with "Always web view", an enrolled student got the course page, not the
+// lesson (the lesson opens on the website in a browser). The app opens the one-time link in a
+// web view with no cookies yet: it must land on the lesson itself.
+$jar = tempnam( sys_get_temp_dir(), 'yallapp-lesson-' );
+$ch  = curl_init( (string) ( $r['json']['webview_url'] ?? '' ) );
+curl_setopt_array(
+	$ch,
+	array(
+		CURLOPT_RETURNTRANSFER => true,
+		CURLOPT_FOLLOWLOCATION => true,
+		CURLOPT_COOKIEJAR      => $jar,
+		CURLOPT_COOKIEFILE     => $jar,
+		CURLOPT_HTTPHEADER     => array( 'Accept: text/html' ),
+		CURLOPT_TIMEOUT        => 120,
+	)
+);
+curl_exec( $ch );
+$landed = (string) curl_getinfo( $ch, CURLINFO_EFFECTIVE_URL );
+curl_close( $ch );
+$lesson_page = wp_eval( 'echo get_permalink( ' . (int) $seed['lesson_script'] . ' );' );
+$course_page = wp_eval( 'echo get_permalink( ' . (int) $seed['python'] . ' );' );
+$page_path   = static function ( $url ) {
+	return rtrim( (string) parse_url( (string) $url, PHP_URL_PATH ), '/' );
+};
+check( '264.2 the lesson web view lands on the lesson, not the course', '' !== $page_path( $lesson_page ) && $page_path( $landed ) === $page_path( $lesson_page ), array( 'landed' => $landed, 'lesson' => $lesson_page, 'course' => $course_page ) );
+
 $r = call( 'GET', '/lessons/' . $seed['lesson_video'], null, $token );
 check( 'video lesson signed url', 200 === $r['status'] && 'upload' === $r['json']['video']['source'] && false !== strpos( (string) $r['json']['video']['url'], 'sig=' ), $r['raw'] );
 $video = (string) ( $r['json']['video']['url'] ?? '' );

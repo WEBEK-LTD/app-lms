@@ -34,7 +34,7 @@ import { solutionsFor } from "@/lib/marketing-lang";
 import { LANGS } from "@/i18n/config";
 import { messagesFor } from "@/i18n";
 import { isLocalizedPath, localePath } from "@/i18n/paths";
-import { HOME_STUDIO_KINDS } from "@/lib/studio/home-kinds";
+import { HOME_STUDIO_KIND_COUNT } from "@/lib/studio/home-kinds";
 import nextConfig from "../../next.config";
 
 const BASE = "https://yallapp.test";
@@ -67,6 +67,9 @@ describe("32 the website's menu", () => {
       "/yallapp-studio/electronics",
       "/yallapp-studio/mobiles",
       "/yallapp-studio/computers",
+      // 266 The car showroom's story.
+      "/yallapp-studio/car-showroom",
+      "/yallapp-studio/fashion-boutiques",
       "/demo/studio",
       // 106.13 Studio Market's public page.
       "/templates",
@@ -134,8 +137,9 @@ describe("32 the home page's texts and counts", () => {
     const home = contentPage("home")!.defaults;
     expect(home.plansTitle).toBe("A plan for every app");
     // The home's kinds are Yallapp Studio's, counted from their list (lib/studio/home-kinds.ts); the app editor's follow in one line.
-    expect(home.solutionsTitle).toBe(`One platform, ${numberWord(HOME_STUDIO_KINDS.length)} kinds of Studio apps`);
-    expect(home.solutionsTitle).toBe("One platform, nine kinds of Studio apps");
+    expect(home.solutionsTitle).toBe(`One platform, ${numberWord(HOME_STUDIO_KIND_COUNT)} kinds of Studio apps`);
+    // 266 With the car showroom, which has its story page instead of a demo; 289 and the multi-boutique fashion app.
+    expect(home.solutionsTitle).toBe("One platform, eleven kinds of Studio apps");
     // Every kind with a solutions page: the app editor's and Studio's.
     expect(home.badge).toBe("Android and iOS apps for 19 kinds of business");
     expect(home.stepsTitle).toBe(`From sign-up to the app stores in ${numberWord(STEPS.length)} steps`);
@@ -199,7 +203,7 @@ describe("32 search engines", () => {
   it("list every public page in the sitemap, and nothing private", () => {
     const entries = sitemapEntries(BASE, { "/terms": "15 October 2026", "/privacy": "not a date" });
     const urls = entries.map((e) => e.url);
-    for (const path of ["", "/solutions", "/features", "/integrations", "/how-it-works", "/pricing", "/yallapp-studio", "/demo", "/demo/studio", "/docs", "/developers", "/faq", "/contact", "/terms", "/privacy", "/refund", "/delete-account", "/black-friday", "/new-year", "/yallapp-community", "/yallapp-courier"]) {
+    for (const path of ["", "/solutions", "/features", "/integrations", "/how-it-works", "/pricing", "/yallapp-studio", "/demo", "/demo/studio", "/docs", "/developers", "/faq", "/contact", "/terms", "/privacy", "/refund", "/delete-account", "/black-friday", "/new-year", "/yallapp-community", "/yallapp-courier", "/app-builder", "/lifetime-app-builder"]) {
       expect(urls).toContain(`${BASE}${path}`);
     }
     for (const s of ALL_SOLUTIONS) expect(urls).toContain(`${BASE}/solutions/${s.id}`);
@@ -207,8 +211,8 @@ describe("32 search engines", () => {
     for (const id of STORY_IDS) expect(urls).toContain(`${BASE}${storyPath(id)}`);
     // 106.13 With /templates (its templates come from the store: tests/unit/studio-market-public.test.ts).
     expect(urls).toContain(`${BASE}/templates`);
-    // 253 With New Year's page.
-    expect(urls).toHaveLength(23 + compareParams().length + ALL_SOLUTIONS.length + DOCS.length + STORY_IDS.length);
+    // 253 With New Year's page; 288 the app builder's and the lifetime app builder's.
+    expect(urls).toHaveLength(25 + compareParams().length + ALL_SOLUTIONS.length + DOCS.length + STORY_IDS.length);
     expect(new Set(urls).size).toBe(urls.length);
     for (const url of urls) {
       expect(url.startsWith(BASE)).toBe(true);
@@ -253,8 +257,8 @@ describe("32 search engines", () => {
     expect(own.openGraph!.images).toEqual([{ url: "/docs/shopify/opengraph-image", width: 1200, height: 630, alt: "Connect Shopify · Yallapp" }]);
     expect(own.twitter!.images).toEqual(own.openGraph!.images);
     expect(pageMetadata({ description: "Home.", path: "/" })).toMatchObject({
-      title: { absolute: "Yallapp: make an app for your shop, school or delivery company" },
-      openGraph: { title: "Yallapp: make an app for your shop, school or delivery company" },
+      title: { absolute: "Yallapp: an app for your shop, school or delivery company" },
+      openGraph: { title: "Yallapp: an app for your shop, school or delivery company" },
     });
   });
 });
@@ -422,7 +426,7 @@ describe("67 Google: the favicon, and every public page indexed", () => {
       return e.name === "page.tsx" ? [{ route: route || "/", file: path.join(dir, e.name) }] : [];
     });
   /** Pages kept out of the sitemap: each one is noindex (checked below), or "page not found". */
-  const NOT_LISTED = /^(\/\[lang\])?\/(dashboard|studio|admin|pay|give|receipts|fee-receipts|shop|r|pending|start|team|a|docs\/search|sign-in|sign-up|forgot-password|reset-password|unsubscribe|partner|join|designer|link-community|connect|confirm-email|contracts|\[\.\.\.rest\])(\/|$)/;
+  const NOT_LISTED = /^(\/\[lang\])?\/(dashboard|studio|admin|pay|give|receipts|fee-receipts|shop|r|pending|start|team|a|docs\/search|sign-in|sign-up|forgot-password|reset-password|unsubscribe|partner|join|designer|link-community|connect|confirm-email|contracts|site-editor-canvas|\[\.\.\.rest\])(\/|$)/;
 
   it("links square PNG favicons of 48 px and more, /favicon.ico with 16, 32 and 48 px, the SVG and the Apple touch icon", () => {
     const pngs = SITE_ICONS.icon.filter((i) => i.type === "image/png");
@@ -554,11 +558,11 @@ describe("67 Google: the favicon, and every public page indexed", () => {
     }
     const robotsSources = async () =>
       (await nextConfig.headers!()).filter((rule) => rule.headers.some((h) => h.key.toLowerCase() === "x-robots-tag")).map((rule) => rule.source);
-    // Only the app previews (mobile/'s, and 257 each custom app's for Studio) stay out of search engines in production.
+    // Only the app previews (mobile/'s, and 257 each custom app's for Studio) and 281 the site editor's canvas (admin only) stay out of search engines in production.
     process.env.CONTEXT = "production";
-    expect(await robotsSources()).toEqual(["/custom-apps/:slug/preview/:path*", "/preview-app/:path*"]);
+    expect(await robotsSources()).toEqual(["/site-editor-canvas", "/custom-apps/:slug/preview/:path*", "/preview-app/:path*"]);
     process.env.CONTEXT = "deploy-preview";
-    expect(await robotsSources()).toEqual(["/custom-apps/:slug/preview/:path*", "/preview-app/:path*", "/:path*"]);
+    expect(await robotsSources()).toEqual(["/site-editor-canvas", "/custom-apps/:slug/preview/:path*", "/preview-app/:path*", "/:path*"]);
     // The root layout and the Arabic and Turkish one never say noindex.
     expect(readFileSync(path.join(APP, "layout.tsx"), "utf8")).not.toMatch(/robots/);
     expect(readFileSync(path.join(APP, "[lang]/layout.tsx"), "utf8")).not.toMatch(/robots/);

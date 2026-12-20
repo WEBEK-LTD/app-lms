@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 import { GUIDE_REDIRECTS } from "./src/content/docs";
-import { countryVaryHeaders, PRICED_PAGES } from "./src/lib/geo-vary";
+import { CACHED_PAGES, cachedPageHeaders } from "./src/lib/geo-vary";
 import { PAGE_CSP, PAY_PERMISSIONS_POLICY, PERMISSIONS_POLICY, PREVIEW_PERMISSIONS_POLICY } from "./src/lib/csp";
 import { deployRobotsHeaders } from "./src/lib/indexing";
 
@@ -17,6 +17,10 @@ const nextConfig: NextConfig = {
   // Action"). Netlify sets DEPLOY_ID for each build; local builds have none.
   deploymentId: process.env.DEPLOY_ID || undefined,
   reactStrictMode: true,
+  // 277 The type check is CI's own step (npm run typecheck, before the build), and only green
+  // changes reach main. Running it again inside next build took over 4 GB, more than the build's
+  // heap on GitHub and Netlify, so the build stopped with "heap out of memory".
+  typescript: { ignoreBuildErrors: true },
   turbopack: {
     root: import.meta.dirname,
   },
@@ -31,6 +35,11 @@ const nextConfig: NextConfig = {
   // fails over 230 MB.
   outputFileTracingExcludes: { "/**": ["./public/**/*"] },
   experimental: {
+    // 284.3 A new server function loads only the route it answers. With Next.js's default it loaded
+    // every route's code first (about 4,900 files, 111 MB of JavaScript on a local build): 3 to 5
+    // seconds on a fast machine and 21 to 29 seconds for a cold start on Netlify, on every kind of
+    // page. A route's code now loads on its first request in that function instead.
+    preloadEntriesOnStart: false,
     // Turbopack's build cache stores a snapshot of the environment, secrets included.
     // Builds are fast enough without it, and no secret is ever written to disk.
     turbopackFileSystemCacheForBuild: false,
@@ -45,7 +54,7 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
-      { source: "/:path((?!preview-app/|custom-apps/[^/]+/preview/).*)", headers: [...securityHeaders, { key: "X-Frame-Options", value: "DENY" }] },
+      { source: "/:path((?!preview-app/|custom-apps/[^/]+/preview/|site-editor-canvas$).*)", headers: [...securityHeaders, { key: "X-Frame-Options", value: "DENY" }] },
       // 155 No camera, microphone, location or payments anywhere, but the payment page lets Stripe's
       // frames use the Payment Request API, so Apple Pay and Google Pay can show in its card form
       // (lib/csp.ts). Kept apart so no page gets both.
@@ -57,7 +66,13 @@ const nextConfig: NextConfig = {
       // enforce on top of React's escaping. API routes and the media links set their own
       // (files and SVGs are sandboxed: src/app/api/v1/assets), so they're left out here. 69.12 The
       // signed-in pages and the sign-in forms get it with their scripts limited too (src/proxy.ts).
-      { source: "/:path((?!preview-app/|custom-apps/[^/]+/preview/|api/|media/|m/).*)", headers: [{ key: "Content-Security-Policy", value: PAGE_CSP }] },
+      { source: "/:path((?!preview-app/|custom-apps/[^/]+/preview/|api/|media/|m/|site-editor-canvas$).*)", headers: [{ key: "Content-Security-Policy", value: PAGE_CSP }] },
+      // 281 The site editor's canvas opens in a frame of the editor (app/admin/site-editor), on this origin only, never indexed.
+      // Its scripts are limited to the request's nonce like the admin's (src/proxy.ts), framed by this origin.
+      {
+        source: "/site-editor-canvas",
+        headers: [...securityHeaders, { key: "X-Frame-Options", value: "SAMEORIGIN" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
       // 257 A custom app's live preview (public/custom-apps/<slug>/preview, built from custom-apps/<slug>/) opens in a frame in Studio.
       {
         source: "/custom-apps/:slug/preview/:path*",
@@ -81,7 +96,8 @@ const nextConfig: NextConfig = {
         ],
       },
       // 52 Prices follow the visitor's country (pounds in Egypt, dollars elsewhere): caches keep a copy per country.
-      ...PRICED_PAGES.map((source) => ({ source, headers: countryVaryHeaders() })),
+      // 268 Netlify's cache keeps the pages made per request for a few minutes (src/lib/geo-vary.ts).
+      ...CACHED_PAGES.map((source) => ({ source, headers: cachedPageHeaders() })),
       // 67 Deploy previews and branch deploys stay out of search engines; production never gets this.
       ...deployRobotsHeaders(),
     ];
@@ -94,6 +110,8 @@ const nextConfig: NextConfig = {
       // 136 The platform as an OpenID Connect issuer for Google's Workload Identity Federation (lib/google/platform-keys.ts).
       { source: "/oidc/.well-known/openid-configuration", destination: "/api/oidc/openid-configuration" },
       { source: "/oidc/jwks.json", destination: "/api/oidc/jwks" },
+      // 280 IndexNow's key file at the root, while it's switched on in Admin › SEO › Settings (app/api/indexnow/[key]).
+      { source: "/:key([a-f0-9]{32}).txt", destination: "/api/indexnow/:key" },
     ];
   },
   // The guides moved into the documentation (src/content/docs.ts); old links keep working.

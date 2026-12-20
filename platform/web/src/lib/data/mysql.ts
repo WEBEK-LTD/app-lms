@@ -28,6 +28,9 @@ import type {
 } from "./types";
 // 106.12 Studio Market discounts
 import type { MarketDiscount, MarketDiscountKind } from "./types";
+import type { CatalogOrderLine } from "./types";
+import { cancelledVendors } from "./vendor-parts";
+import { createHash } from "node:crypto";
 import { and, asc, count, desc, eq, getTableColumns, getTableName, gt, gte, inArray, is, isNotNull, isNull, like, lt, lte, ne, not, or, sql, type SQL } from "drizzle-orm";
 import { drizzle, type MySql2Database } from "drizzle-orm/mysql2";
 import { getTableConfig, MySqlTable as MySqlTableClass, type AnyMySqlColumn, type MySqlTable } from "drizzle-orm/mysql-core";
@@ -140,6 +143,10 @@ import { firebaseAppOrder } from "../firebase/order";
 import type { CourierAccount, CourierChallenge, CourierDevice, CourierDevicePatch } from "./types";
 // 114 Email campaigns
 import type { BotPhrase, BotUnmatched, BotUnmatchedStatus } from "../bot/types";
+import type { SeoChange, SeoField, SeoOverride, SeoRankDay, SeoRedirect, SeoRun, SeoRunListItem, SeoSettingRow, SeoSpeed, SeoWeeklyReport } from "../seo-bot/types";
+import type { SiteDocument, SitePageRecord, SitePageVersion, SitePageWrite } from "../site-editor/types";
+import type { SiteOrder, SiteOrderGroup, SiteOrderInput } from "./site-order-types";
+import type { Lang } from "../../i18n/config";
 import type { DemoVisit, LiveActivityEntry } from "../live-activity/types";
 import type { SiteReview } from "../reviews/types";
 import type { MatchedStep } from "../bot/intents";
@@ -341,6 +348,28 @@ type Db = MySql2Database<typeof schema>;
 /** 126 A transaction, for the helpers that run inside one. */
 type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
 
+/** Cancelled order lines' quantities back in stock (the product's and its variation's), and off their sales. */
+async function restockLines(tx: Tx, appId: string, lines: CatalogOrderLine[]): Promise<void> {
+  const p = schema.catalogProducts;
+  for (const line of lines) {
+    await tx
+      .update(p)
+      .set({
+        salesCount: sql`greatest(${p.salesCount} - ${line.quantity}, 0)`,
+        stock: sql`case when ${p.stock} is null then null else ${p.stock} + ${line.quantity} end`,
+      })
+      .where(and(eq(p.appId, appId), eq(p.id, line.productId)));
+    // The variation's own stock, in the product's row (locked while it changes).
+    if (line.variantId === undefined) continue;
+    const [row] = await tx.select({ variants: p.variants }).from(p).where(and(eq(p.appId, appId), eq(p.id, line.productId))).for("update");
+    const variant = row?.variants?.items.find((v) => v.id === line.variantId);
+    if (row?.variants && variant && variant.stock !== null) {
+      variant.stock += line.quantity;
+      await tx.update(p).set({ variants: row.variants }).where(and(eq(p.appId, appId), eq(p.id, line.productId)));
+    }
+  }
+}
+
 /** 27 Rolls a class booking back when the class has no spot left. */
 class ClassFullError extends Error {}
 
@@ -351,7 +380,9 @@ class ClassFullError extends Error {}
  * request for up to 30 seconds (each new connection costs its TCP, TLS and
  * sign-in round trips, often more than the request's queries), with TCP
  * keep-alive; a connection the server or a frozen function dropped is
- * opened again (`run`'s retry). Up to 1000 queries wait for that connection (195)
+ * opened again (`run`'s retry). 284 A connect gives up after 4 seconds and
+ * is tried again (up to three tries): a new function instance's first
+ * connect sometimes hangs, and waiting 10 seconds twice held the page for 20. Up to 1000 queries wait for that connection (195)
  * (DATABASE_QUEUE_LIMIT changes it; the e2e suites on MariaDB, one `next
  * start` for every request, lift it).
  */
@@ -362,7 +393,7 @@ export function createPool(config: DatabaseConfig): mysql.Pool {
     maxIdle: 1,
     idleTimeout: 30_000,
     queueLimit: config.queueLimit ?? 50,
-    connectTimeout: 10_000,
+    connectTimeout: CONNECT_TIMEOUT_MS,
     enableKeepAlive: true,
     keepAliveInitialDelay: 10_000,
     timezone: "Z",
@@ -372,13 +403,72 @@ export function createPool(config: DatabaseConfig): mysql.Pool {
   });
 }
 
+/** 284 How long one try to connect to the database waits. */
+export const CONNECT_TIMEOUT_MS = 4_000;
+/** 284 Tries for a query whose connect failed (it never reached the database, so trying again is safe). */
+export const CONNECT_TRIES = 3;
+
 const RETRYABLE = new Set(["PROTOCOL_CONNECTION_LOST", "ECONNRESET", "EPIPE", "ETIMEDOUT", "ER_CON_COUNT_ERROR"]);
 
+/**
+ * Runs a query, trying it once more when its connection failed (as before),
+ * and 284 up to CONNECT_TRIES in all when the connect itself failed: a
+ * connect that timed out or a server with no connection free, where the
+ * query was never sent.
+ */
+export async function withRetry<T>(call: () => Promise<T>): Promise<T> {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await call();
+    } catch (error) {
+      const code = errorCode(error);
+      if (!code || !RETRYABLE.has(code)) throw error;
+      if (attempt >= (connectFailed(error) ? CONNECT_TRIES : 2)) throw error;
+    }
+  }
+}
+
+/** 284 The connect failed: it timed out (mysql2's connectTimeout, syscall "connect") or the server had no connection free. */
+function connectFailed(error: unknown): boolean {
+  const code = errorCode(error);
+  if (code === "ER_CON_COUNT_ERROR") return true;
+  return code === "ETIMEDOUT" && errorField(error, "syscall") === "connect";
+}
+
+/**
+ * 274 A pool whose queries are tried once more when the connection failed
+ * (one the server or a frozen function dropped, or a connect that timed
+ * out), as `MysqlStore.run` does for Yallapp's store. The Community's store
+ * (lib/community/store) talks to drizzle on this: without it one failed
+ * connect failed the page. Transactions (`getConnection`) are not retried.
+ */
+export function retryingPool(pool: mysql.Pool): mysql.Pool {
+  const again = (name: "query" | "execute") => {
+    const call = (pool[name] as (...args: unknown[]) => Promise<unknown>).bind(pool);
+    return (...args: unknown[]) => withRetry(() => call(...args));
+  };
+  const query = again("query");
+  const execute = again("execute");
+  return new Proxy(pool, {
+    get(target, prop) {
+      if (prop === "query") return query;
+      if (prop === "execute") return execute;
+      const value: unknown = Reflect.get(target, prop, target);
+      return typeof value === "function" ? (value as (...args: unknown[]) => unknown).bind(target) : value;
+    },
+  });
+}
+
 function errorCode(error: unknown): string | undefined {
+  return errorField(error, "code");
+}
+
+/** A string field of the error or of its causes (drizzle wraps mysql2's error in `cause`). */
+function errorField(error: unknown, field: "code" | "syscall"): string | undefined {
   let current: unknown = error;
   for (let depth = 0; current && depth < 4; depth += 1) {
-    const code = (current as { code?: unknown }).code;
-    if (typeof code === "string") return code;
+    const value = (current as Record<string, unknown>)[field];
+    if (typeof value === "string") return value;
     current = (current as { cause?: unknown }).cause;
   }
   return undefined;
@@ -410,15 +500,9 @@ export class MysqlStore implements DataStore {
     this.db = drizzle({ client: pool, schema, mode: "default" });
   }
 
-  /** Retries once when a pooled connection was closed while the function was frozen. */
-  private async run<T>(operation: (db: Db) => Promise<T>): Promise<T> {
-    try {
-      return await operation(this.db);
-    } catch (error) {
-      const code = errorCode(error);
-      if (code && RETRYABLE.has(code)) return operation(this.db);
-      throw error;
-    }
+  /** Retries once when a pooled connection was closed while the function was frozen, and 284 a failed connect up to CONNECT_TRIES. */
+  private run<T>(operation: (db: Db) => Promise<T>): Promise<T> {
+    return withRetry(() => operation(this.db));
   }
 
   async createUser(input: { email: string; name: string; passwordHash: string | null; now: Date }): Promise<User> {
@@ -480,6 +564,12 @@ export class MysqlStore implements DataStore {
     const rows = await this.run((db) => db.select().from(schema.clients).where(eq(schema.clients.id, id)).limit(1));
     return rows[0] ?? null;
   }
+  async listClientsByIds(ids: string[]): Promise<Client[]> {
+    const unique = [...new Set(ids)];
+    if (unique.length === 0) return [];
+    return this.run((db) => db.select().from(schema.clients).where(inArray(schema.clients.id, unique)));
+  }
+
 
   async getClientByUserId(userId: string): Promise<Client | null> {
     const rows = await this.run((db) =>
@@ -1923,34 +2013,29 @@ export class MysqlStore implements DataStore {
           .where(and(eq(schema.catalogOrders.appId, appId), eq(schema.catalogOrders.id, id), eq(schema.catalogOrders.status, "processing")));
         if (result.affectedRows !== 1) return false;
         const [order] = await tx.select().from(schema.catalogOrders).where(eq(schema.catalogOrders.id, id)).limit(1);
-        for (const line of order?.lines ?? []) {
-          await tx
-            .update(schema.catalogProducts)
-            .set({
-              salesCount: sql`greatest(${schema.catalogProducts.salesCount} - ${line.quantity}, 0)`,
-              stock: sql`case when ${schema.catalogProducts.stock} is null then null else ${schema.catalogProducts.stock} + ${line.quantity} end`,
-            })
-            .where(and(eq(schema.catalogProducts.appId, appId), eq(schema.catalogProducts.id, line.productId)));
-          // The variation's own stock, in the product's row (locked while it changes).
-          if (line.variantId !== undefined) {
-            const [row] = await tx
-              .select({ variants: schema.catalogProducts.variants })
-              .from(schema.catalogProducts)
-              .where(and(eq(schema.catalogProducts.appId, appId), eq(schema.catalogProducts.id, line.productId)))
-              .for("update");
-            const variant = row?.variants?.items.find((v) => v.id === line.variantId);
-            if (row?.variants && variant && variant.stock !== null) {
-              variant.stock += line.quantity;
-              await tx
-                .update(schema.catalogProducts)
-                .set({ variants: row.variants })
-                .where(and(eq(schema.catalogProducts.appId, appId), eq(schema.catalogProducts.id, line.productId)));
-            }
-          }
-        }
+        // 289.6 A boutique's part it cancelled already put its stock back then.
+        const gone = cancelledVendors({ vendorParts: order?.vendorParts ?? null });
+        await restockLines(tx, appId, (order?.lines ?? []).filter((l) => l.vendorId == null || !gone.has(l.vendorId)));
         return true;
       }),
     );
+  }
+
+  async cancelCatalogVendorPart(appId: string, orderId: number, vendorId: number, now: Date): Promise<CatalogOrder | null> {
+    const t = schema.catalogOrders;
+    const done = await this.run((db) =>
+      db.transaction(async (tx) => {
+        const [order] = await tx.select().from(t).where(and(eq(t.appId, appId), eq(t.id, orderId))).limit(1).for("update");
+        if (!order || !order.paidAt || (order.status !== "processing" && order.status !== "completed")) return false;
+        const part = order.vendorParts?.find((p) => p.vendorId === vendorId);
+        if (!part || (part.status !== "new" && part.status !== "preparing")) return false;
+        const vendorParts = order.vendorParts!.map((p) => (p.vendorId === vendorId ? { ...p, status: "cancelled" as const, updatedAt: now } : p));
+        await tx.update(t).set({ vendorParts, updatedAt: now }).where(and(eq(t.appId, appId), eq(t.id, orderId)));
+        await restockLines(tx, appId, order.lines.filter((l) => l.vendorId === vendorId));
+        return true;
+      }),
+    );
+    return done ? this.getCatalogOrder(appId, orderId) : null;
   }
 
   async listCatalogOrders(input: {
@@ -7726,6 +7811,18 @@ export class MysqlStore implements DataStore {
     return result.affectedRows;
   }
 
+  async crashSessionTotalsByApp(sinceDay: string): Promise<Map<string, { sessions: number; crashed: number }>> {
+    const r = schema.crashSessions;
+    const rows = await this.run((db) =>
+      db
+        .select({ appId: r.appId, sessions: sql<string | null>`sum(${r.sessions})`, crashed: sql<string | null>`sum(${r.crashed})` })
+        .from(r)
+        .where(gte(r.day, sinceDay))
+        .groupBy(r.appId),
+    );
+    return new Map(rows.map((row) => [row.appId, { sessions: Number(row.sessions ?? 0), crashed: Number(row.crashed ?? 0) }]));
+  }
+
   async crashSessionTotals(appId: string, sinceDay: string): Promise<{ sessions: number; crashed: number }> {
     const r = schema.crashSessions;
     const [row] = await this.run((db) =>
@@ -7742,7 +7839,7 @@ export class MysqlStore implements DataStore {
     const s = schema;
     // Each statement is limited to these apps (all the demo apps at once: one query per table); messages and refresh tokens cascade.
     const ids = typeof appId === "string" ? [appId] : [...new Set(appId)];
-    if (ids.length === 0) return { travelBookings: 0, teacherFollows: 0, teacherReviews: 0, shipments: 0, foodOrders: 0, rides: 0, questions: 0, reviews: 0, donations: 0, orders: 0, appointments: 0, inquiries: 0, favorites: 0, enrollments: 0, progress: 0, devices: 0, notifications: 0, classBookings: 0, memberships: 0, tickets: 0 };
+    if (ids.length === 0) return { showroom: 0, travelBookings: 0, teacherFollows: 0, teacherReviews: 0, shipments: 0, foodOrders: 0, rides: 0, questions: 0, reviews: 0, donations: 0, orders: 0, appointments: 0, inquiries: 0, favorites: 0, enrollments: 0, progress: 0, devices: 0, notifications: 0, classBookings: 0, memberships: 0, tickets: 0 };
     // 28 Tickets first: a ticket of a deleted order goes with it.
     const [tickets] = await this.run((db) => db.delete(s.eventTickets).where(and(inArray(s.eventTickets.appId, ids), lt(s.eventTickets.createdAt, before))));
     const [orders] = await this.run((db) => db.delete(s.catalogOrders).where(and(inArray(s.catalogOrders.appId, ids), lt(s.catalogOrders.createdAt, before))));
@@ -7809,7 +7906,16 @@ export class MysqlStore implements DataStore {
     await this.run((db) => db.delete(s.travelAlerts).where(and(inArray(s.travelAlerts.appId, ids), lt(s.travelAlerts.createdAt, before))));
     // 210 Visitors' custom-order requests.
     await this.run((db) => db.delete(s.storeRequests).where(and(inArray(s.storeRequests.appId, ids), lt(s.storeRequests.createdAt, before))));
+    // 278 The car showroom demo's: visitors' rentals (its own sample rental stays), test drives, cars offered, inquiries and saved cars.
+    const [showroomRentals] = await this.run((db) =>
+      db.delete(s.showroomRentals).where(and(inArray(s.showroomRentals.appId, ids), eq(s.showroomRentals.sample, false), lt(s.showroomRentals.createdAt, before))),
+    );
+    const [showroomDrives] = await this.run((db) => db.delete(s.showroomTestDrives).where(and(inArray(s.showroomTestDrives.appId, ids), lt(s.showroomTestDrives.createdAt, before))));
+    const [showroomOffered] = await this.run((db) => db.delete(s.showroomSellRequests).where(and(inArray(s.showroomSellRequests.appId, ids), lt(s.showroomSellRequests.createdAt, before))));
+    const [showroomInquiries] = await this.run((db) => db.delete(s.showroomInquiries).where(and(inArray(s.showroomInquiries.appId, ids), lt(s.showroomInquiries.createdAt, before))));
+    await this.run((db) => db.delete(s.showroomSaved).where(and(inArray(s.showroomSaved.appId, ids), lt(s.showroomSaved.createdAt, before))));
     return {
+      showroom: showroomRentals.affectedRows + showroomDrives.affectedRows + showroomOffered.affectedRows + showroomInquiries.affectedRows,
       travelBookings: travelBookings.affectedRows,
       teacherFollows: teacherFollows.affectedRows,
       teacherReviews: teacherReviews.affectedRows,
@@ -12862,6 +12968,358 @@ export class MysqlStore implements DataStore {
     const a = schema.stockAlerts;
     await this.run((db) => db.update(a).set({ notifiedAt: now }).where(and(eq(a.appId, appId), inArray(a.id, ids))));
   }
+
+  // 269 Admin › SEO
+
+  async listSeoOverrides(): Promise<SeoOverride[]> {
+    const t = schema.seoOverrides;
+    return this.run((db) => db.select().from(t).orderBy(asc(t.path), asc(t.lang)));
+  }
+
+  async getSeoOverride(path: string, lang: Lang): Promise<SeoOverride | null> {
+    const t = schema.seoOverrides;
+    const [row] = await this.run((db) => db.select().from(t).where(and(eq(t.path, path), eq(t.lang, lang))).limit(1));
+    return row ?? null;
+  }
+
+  async saveSeoOverride(override: SeoOverride): Promise<void> {
+    const { path: _path, lang: _lang, ...rest } = override;
+    void _path;
+    void _lang;
+    await this.run((db) => db.insert(schema.seoOverrides).values(override).onDuplicateKeyUpdate({ set: rest }));
+  }
+
+  async deleteSeoOverride(path: string, lang: Lang): Promise<boolean> {
+    const t = schema.seoOverrides;
+    const [result] = await this.run((db) => db.delete(t).where(and(eq(t.path, path), eq(t.lang, lang))));
+    return result.affectedRows > 0;
+  }
+
+  async addSeoChange(change: Omit<SeoChange, "id">): Promise<SeoChange> {
+    const [result] = await this.run((db) => db.insert(schema.seoChanges).values(change));
+    return { ...change, id: Number(result.insertId) };
+  }
+
+  async getSeoChange(id: number): Promise<SeoChange | null> {
+    const [row] = await this.run((db) => db.select().from(schema.seoChanges).where(eq(schema.seoChanges.id, id)).limit(1));
+    return row ?? null;
+  }
+
+  async listSeoChanges(filter: { path?: string; lang?: Lang; field?: SeoField; runId?: string; offset: number; limit: number }): Promise<{ items: SeoChange[]; total: number }> {
+    const t = schema.seoChanges;
+    const where = and(
+      filter.path !== undefined ? eq(t.path, filter.path) : undefined,
+      filter.lang !== undefined ? eq(t.lang, filter.lang) : undefined,
+      filter.field !== undefined ? eq(t.field, filter.field) : undefined,
+      filter.runId !== undefined ? eq(t.runId, filter.runId) : undefined,
+    );
+    const [items, total] = await Promise.all([
+      this.run((db) => db.select().from(t).where(where).orderBy(desc(t.createdAt), desc(t.id)).limit(filter.limit).offset(filter.offset)),
+      this.run((db) => db.select({ n: count() }).from(t).where(where)),
+    ]);
+    return { items, total: Number(total[0]?.n ?? 0) };
+  }
+
+  async markSeoChangeUndone(id: number, by: string, at: Date): Promise<boolean> {
+    const t = schema.seoChanges;
+    const [result] = await this.run((db) => db.update(t).set({ undoneAt: at, undoneBy: by }).where(and(eq(t.id, id), isNull(t.undoneAt))));
+    return result.affectedRows === 1;
+  }
+
+  async saveSeoRun(run: SeoRun): Promise<void> {
+    const { id: _id, ...rest } = run;
+    void _id;
+    await this.run((db) => db.insert(schema.seoRuns).values(run).onDuplicateKeyUpdate({ set: rest }));
+  }
+
+  async getSeoRun(id: string): Promise<SeoRun | null> {
+    const [row] = await this.run((db) => db.select().from(schema.seoRuns).where(eq(schema.seoRuns.id, id)).limit(1));
+    return row ?? null;
+  }
+
+  async listSeoRuns(limit: number): Promise<SeoRunListItem[]> {
+    const t = schema.seoRuns;
+    return this.run((db) =>
+      db
+        .select({ id: t.id, trigger: t.trigger, startedBy: t.startedBy, startedAt: t.startedAt, finishedAt: t.finishedAt, status: t.status, stage: t.stage, summary: t.summary })
+        .from(t)
+        .orderBy(desc(t.startedAt), desc(t.id))
+        .limit(limit),
+    );
+  }
+
+  async latestSeoRunWith(part: "audit" | "keywords" | "links" | "any"): Promise<SeoRun | null> {
+    const t = schema.seoRuns;
+    const where = part === "audit" ? isNotNull(t.audit) : part === "keywords" ? isNotNull(t.keywords) : part === "links" ? isNotNull(t.links) : undefined;
+    const [row] = await this.run((db) => db.select().from(t).where(where).orderBy(desc(t.startedAt), desc(t.id)).limit(1));
+    return row ?? null;
+  }
+
+  async deleteSeoRunsBefore(before: Date, keep: number): Promise<number> {
+    const t = schema.seoRuns;
+    const kept = await this.run((db) => db.select({ id: t.id }).from(t).orderBy(desc(t.startedAt)).limit(keep));
+    const ids = kept.map((r) => r.id);
+    const [result] = await this.run((db) => db.delete(t).where(and(lt(t.startedAt, before), ids.length ? not(inArray(t.id, ids)) : undefined)));
+    return result.affectedRows;
+  }
+
+  // 277 Admin › SEO: redirects, speed, Search Console by day, the weekly report
+
+  async listSeoRedirects(): Promise<SeoRedirect[]> {
+    const t = schema.seoRedirects;
+    return this.run((db) => db.select().from(t).orderBy(asc(t.id)));
+  }
+
+  async getSeoRedirect(id: number): Promise<SeoRedirect | null> {
+    const t = schema.seoRedirects;
+    const [row] = await this.run((db) => db.select().from(t).where(eq(t.id, id)).limit(1));
+    return row ?? null;
+  }
+
+  async saveSeoRedirect(redirect: SeoRedirect): Promise<SeoRedirect | null> {
+    const t = schema.seoRedirects;
+    const { id: _id, ...rest } = redirect;
+    void _id;
+    try {
+      if (!redirect.id) {
+        const [result] = await this.run((db) => db.insert(t).values(rest));
+        return { ...redirect, id: Number(result.insertId) };
+      }
+      const [result] = await this.run((db) => db.update(t).set(rest).where(eq(t.id, redirect.id)));
+      return result.affectedRows > 0 ? redirect : null;
+    } catch (error) {
+      // Another redirect is from the same address in the same language.
+      if (errorCode(error) === "ER_DUP_ENTRY") return null;
+      throw error;
+    }
+  }
+
+  async deleteSeoRedirect(id: number): Promise<boolean> {
+    const t = schema.seoRedirects;
+    const [result] = await this.run((db) => db.delete(t).where(eq(t.id, id)));
+    return result.affectedRows > 0;
+  }
+
+  async addSeoRedirectHits(id: number, hits: number, at: Date): Promise<void> {
+    const t = schema.seoRedirects;
+    await this.run((db) => db.update(t).set({ hits: sql`${t.hits} + ${hits}`, lastHitAt: at }).where(eq(t.id, id)));
+  }
+
+  async listSeoSpeed(): Promise<SeoSpeed[]> {
+    const t = schema.seoSpeed;
+    return this.run((db) => db.select().from(t).orderBy(asc(t.path), asc(t.lang), asc(t.strategy)));
+  }
+
+  async saveSeoSpeed(speed: SeoSpeed): Promise<void> {
+    const { path: _path, lang: _lang, strategy: _strategy, ...rest } = speed;
+    void _path;
+    void _lang;
+    void _strategy;
+    await this.run((db) => db.insert(schema.seoSpeed).values(speed).onDuplicateKeyUpdate({ set: rest }));
+  }
+
+  async saveSeoRankDays(rows: readonly SeoRankDay[]): Promise<void> {
+    const t = schema.seoRankDays;
+    const values = rows.map((row) => ({ ...row, query: row.query.slice(0, 200), rowKey: createHash("sha1").update(`${row.lang}|${row.path}|${row.query.slice(0, 200)}`).digest("hex") }));
+    // A few hundred rows a statement.
+    for (let i = 0; i < values.length; i += 400) {
+      const part = values.slice(i, i + 400);
+      await this.run((db) =>
+        db
+          .insert(t)
+          .values(part)
+          .onDuplicateKeyUpdate({ set: { clicks: sql`values(${t.clicks})`, impressions: sql`values(${t.impressions})`, position: sql`values(${t.position})` } }),
+      );
+    }
+  }
+
+  async listSeoRankDays(filter: { from: string; to: string; totals?: boolean; query?: string; limit: number }): Promise<SeoRankDay[]> {
+    const t = schema.seoRankDays;
+    const where = and(
+      gte(t.day, filter.from),
+      lte(t.day, filter.to),
+      filter.totals ? and(eq(t.query, ""), eq(t.path, "")) : ne(t.query, ""),
+      !filter.totals && filter.query !== undefined ? eq(t.query, filter.query) : undefined,
+    );
+    return this.run((db) =>
+      db
+        .select({ day: t.day, query: t.query, path: t.path, lang: t.lang, clicks: t.clicks, impressions: t.impressions, position: t.position })
+        .from(t)
+        .where(where)
+        .orderBy(desc(t.day), desc(t.impressions), asc(t.query), asc(t.path))
+        .limit(filter.limit),
+    );
+  }
+
+  async deleteSeoRankDaysBefore(day: string): Promise<number> {
+    const t = schema.seoRankDays;
+    const [result] = await this.run((db) => db.delete(t).where(lt(t.day, day)));
+    return result.affectedRows;
+  }
+
+  async getSeoReport(week: string): Promise<SeoWeeklyReport | null> {
+    const t = schema.seoReports;
+    const [row] = await this.run((db) => db.select().from(t).where(eq(t.week, week)).limit(1));
+    return row ?? null;
+  }
+
+  async listSeoReports(limit: number): Promise<SeoWeeklyReport[]> {
+    const t = schema.seoReports;
+    return this.run((db) => db.select().from(t).orderBy(desc(t.week)).limit(limit));
+  }
+
+  async saveSeoReport(report: SeoWeeklyReport): Promise<void> {
+    const { week: _week, ...rest } = report;
+    void _week;
+    await this.run((db) => db.insert(schema.seoReports).values(report).onDuplicateKeyUpdate({ set: rest }));
+  }
+
+  // 280 Admin › SEO › Settings
+
+  async listSeoSettings(): Promise<SeoSettingRow[]> {
+    const t = schema.seoSettings;
+    return this.run((db) => db.select().from(t).orderBy(asc(t.section)));
+  }
+
+  async saveSeoSetting(row: SeoSettingRow): Promise<void> {
+    const { section: _section, ...rest } = row;
+    void _section;
+    await this.run((db) => db.insert(schema.seoSettings).values(row).onDuplicateKeyUpdate({ set: rest }));
+  }
+
+  // 281 The site editor
+
+  async getSitePage(key: string): Promise<SitePageRecord | null> {
+    const rows = await this.run((db) => db.select().from(schema.sitePages).where(eq(schema.sitePages.key, key)).limit(1));
+    return rows[0] ?? null;
+  }
+
+  async listPublishedSitePages(): Promise<{ key: string; version: number; document: SiteDocument }[]> {
+    const t = schema.sitePages;
+    const rows = await this.run((db) => db.select({ key: t.key, version: t.version, document: t.published }).from(t).where(isNotNull(t.published)));
+    return rows.flatMap((r) => (r.document ? [{ key: r.key, version: r.version, document: r.document }] : []));
+  }
+
+  /**
+   * Writes the page in one statement that only matches while its `rev` is
+   * still `rev` (an insert for the first save): two saves started from the
+   * same `rev` can't both land.
+   */
+  private async writeSitePage(key: string, rev: number, set: Partial<typeof schema.sitePages.$inferInsert>, now: Date, tx?: Parameters<Parameters<Db["transaction"]>[0]>[0]): Promise<boolean> {
+    const t = schema.sitePages;
+    const db = tx ?? this.db;
+    if (rev === 0) {
+      const [result] = await db.insert(t).ignore().values({ key, version: 0, ...set, rev: 1, updatedAt: now });
+      return result.affectedRows === 1;
+    }
+    const [result] = await db
+      .update(t)
+      .set({ ...set, rev: rev + 1, updatedAt: now })
+      .where(and(eq(t.key, key), eq(t.rev, rev)));
+    return result.affectedRows === 1;
+  }
+
+  async saveSitePageDraft(input: { key: string; document: SiteDocument | null; rev: number; by: string; now: Date }): Promise<SitePageWrite> {
+    const set = { draft: input.document, draftAt: input.document ? input.now : null, draftBy: input.document ? input.by : null };
+    const ok = await this.run(() => this.writeSitePage(input.key, input.rev, set, input.now));
+    const page = await this.getSitePage(input.key);
+    return ok && page ? { ok: true, page } : { ok: false, page };
+  }
+
+  async publishSitePage(input: { key: string; document: SiteDocument | null; rev: number; by: string; note: string; now: Date }): Promise<SitePageWrite> {
+    const ok = await this.run((db) =>
+      db.transaction(async (tx) => {
+        const t = schema.sitePages;
+        const [row] = await tx.select({ version: t.version, rev: t.rev }).from(t).where(eq(t.key, input.key)).for("update");
+        if ((row?.rev ?? 0) !== input.rev) return false;
+        const version = (row?.version ?? 0) + 1;
+        const set = { draft: null, draftAt: null, draftBy: null, published: input.document, version, publishedAt: input.now, publishedBy: input.by };
+        if (!(await this.writeSitePage(input.key, input.rev, set, input.now, tx))) return false;
+        await tx.insert(schema.sitePageVersions).values({ key: input.key, version, document: input.document, note: input.note, publishedAt: input.now, publishedBy: input.by });
+        return true;
+      }),
+    );
+    const page = await this.getSitePage(input.key);
+    return ok && page ? { ok: true, page } : { ok: false, page };
+  }
+
+  async listSitePageVersions(key: string, limit: number): Promise<SitePageVersion[]> {
+    const t = schema.sitePageVersions;
+    return this.run((db) => db.select().from(t).where(eq(t.key, key)).orderBy(desc(t.version)).limit(limit));
+  }
+
+  async getSitePageVersion(key: string, version: number): Promise<SitePageVersion | null> {
+    const t = schema.sitePageVersions;
+    const rows = await this.run((db) => db.select().from(t).where(and(eq(t.key, key), eq(t.version, version))).limit(1));
+    return rows[0] ?? null;
+  }
+
+  async listSitePages(): Promise<SitePageRecord[]> {
+    return this.run((db) => db.select().from(schema.sitePages).orderBy(schema.sitePages.key));
+  }
+
+  async deleteSitePage(key: string, rev: number): Promise<boolean> {
+    const t = schema.sitePages;
+    const [result] = await this.run((db) => db.delete(t).where(and(eq(t.key, key), eq(t.rev, rev))));
+    return result.affectedRows === 1;
+  }
+  // 272 The website's WooCommerce orders
+
+  async saveSiteOrder(input: SiteOrderInput, now: Date): Promise<{ order: SiteOrder; created: boolean; changed: boolean }> {
+    const t = schema.siteOrders;
+    const find = async () => (await this.run((db) => db.select().from(t).where(and(eq(t.appId, input.appId), eq(t.wooId, input.wooId))).limit(1)))[0];
+    let found = await find();
+    if (!found) {
+      try {
+        const [result] = await this.run((db) => db.insert(t).values(siteOrderRow(input, now)));
+        return { order: { ...input, id: Number(result.insertId), createdAt: now, updatedAt: now, notifiedAt: null }, created: true, changed: true };
+      } catch (error) {
+        // Two deliveries of a new order at once: the other one added it.
+        if (errorCode(error) !== "ER_DUP_ENTRY") throw error;
+        found = await find();
+        if (!found) throw error;
+      }
+    }
+    if (found.siteUpdatedAt.getTime() > input.siteUpdatedAt.getTime()) return { order: siteOrderOf(found), created: false, changed: false };
+    const { createdAt: _created, notifiedAt: _notified, ...set } = siteOrderRow(input, now);
+    void _created;
+    void _notified;
+    const rowId = found.id;
+    // Unless a newer change was saved meanwhile.
+    const [result] = await this.run((db) => db.update(t).set(set).where(and(eq(t.id, rowId), lte(t.siteUpdatedAt, input.siteUpdatedAt))));
+    const saved = await find();
+    return { order: siteOrderOf(saved ?? found), created: false, changed: result.affectedRows > 0 };
+  }
+
+  async getSiteOrder(appId: string, id: number): Promise<SiteOrder | null> {
+    const t = schema.siteOrders;
+    const [row] = await this.run((db) => db.select().from(t).where(and(eq(t.appId, appId), eq(t.id, id))).limit(1));
+    return row ? siteOrderOf(row) : null;
+  }
+
+  async listSiteOrders(filter: { appId: string; groups: SiteOrderGroup[]; placedFrom?: Date; placedBefore?: Date; offset: number; limit: number }): Promise<{ items: SiteOrder[]; total: number }> {
+    if (filter.groups.length === 0) return { items: [], total: 0 };
+    const t = schema.siteOrders;
+    // 275 The widget's day and week: by when they were placed (site_orders_list_idx).
+    const where = and(
+      eq(t.appId, filter.appId),
+      inArray(t.listGroup, filter.groups),
+      filter.placedFrom ? gte(t.placedAt, filter.placedFrom) : undefined,
+      filter.placedBefore ? lt(t.placedAt, filter.placedBefore) : undefined,
+    );
+    const [items, total] = await Promise.all([
+      this.run((db) => db.select().from(t).where(where).orderBy(desc(t.placedAt), desc(t.id)).limit(filter.limit).offset(filter.offset)),
+      this.run((db) => db.select({ n: count() }).from(t).where(where)),
+    ]);
+    return { items: items.map(siteOrderOf), total: Number(total[0]?.n ?? 0) };
+  }
+
+  async markSiteOrderNotified(appId: string, id: number, now: Date): Promise<boolean> {
+    const t = schema.siteOrders;
+    const [result] = await this.run((db) => db.update(t).set({ notifiedAt: now }).where(and(eq(t.appId, appId), eq(t.id, id), isNull(t.notifiedAt))));
+    return result.affectedRows === 1;
+  }
+
 }
 
 /** 125 The time a call holds while it isn't cancelled (unique in the table); null frees it. */
@@ -13089,4 +13547,16 @@ function yallaCodeOf(row: typeof schema.yallaCodes.$inferSelect): YallaCode {
 
 function appAddonOf(row: typeof schema.appAddons.$inferSelect): AppAddon {
   return { ...row, amount: row.amount === null ? null : Number(row.amount) };
+}
+
+/** 272 A website order as its row. */
+function siteOrderRow(input: SiteOrderInput, now: Date): typeof schema.siteOrders.$inferInsert {
+  const { group, subtotalMinor, shippingMinor, discountMinor, taxMinor, refundedMinor, lines, customer, shipping, ...rest } = input;
+  return { ...rest, listGroup: group, details: { subtotalMinor, shippingMinor, discountMinor, taxMinor, refundedMinor, lines, customer, shipping }, createdAt: now, updatedAt: now, notifiedAt: null };
+}
+
+/** 272 A website order's row as the order. */
+function siteOrderOf(row: typeof schema.siteOrders.$inferSelect): SiteOrder {
+  const { listGroup, details, ...rest } = row;
+  return { ...rest, group: listGroup ?? null, ...details };
 }

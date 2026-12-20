@@ -711,4 +711,26 @@ describe("58 the Owner API", () => {
     expect(license.body).toMatchObject({ state: "active", plan: { id: "pro", days_left: 30 }, manage_url: `https://yallapp.test/dashboard/open/${kitchen.id}?to=license` });
     expect(JSON.stringify(license.body)).not.toMatch(/checkout|\/pay\//i);
   });
+
+  it("289 lists, adds and edits a store's boutiques, with each one's statement", async () => {
+    const { access_token: token } = await signIn();
+    const params = { app_id: shop.id };
+    expect((await call("GET", "/apps/{app_id}/boutiques", { token, params })).body).toEqual({ items: [] });
+    // Adding one needs a plan with marketplaces (a demo app always has them).
+    expect((await call("POST", "/apps/{app_id}/boutiques", { token, params, body: { name: "Lina Atelier" } })).body).toMatchObject({ code: "feature_disabled" });
+    await store.updateApp(shop.id, { demo: true }, now);
+    expect((await call("POST", "/apps/{app_id}/boutiques", { token, params, body: { name: "", commission_percent: 70 } })).body).toMatchObject({ code: "invalid_request" });
+    const made = await call("POST", "/apps/{app_id}/boutiques", { token, params, body: { name: "Lina Atelier", area: "Moda", commission_percent: 12.5, commission_fixed: "5" } });
+    expect(made.status).toBe(201);
+    expect(made.body).toMatchObject({ name: "Lina Atelier", area: "Moda", commission_percent: 12.5, commission_fixed: { amount_cents: 500, currency: "TRY" }, active: true, paused: false, products: 0, staff: 0 });
+    const id = made.body.id as unknown as number;
+    const edited = await call("PATCH", "/apps/{app_id}/boutiques/{vendor_id}", { token, params: { ...params, vendor_id: id }, body: { paused: true, commission_fixed: null } });
+    expect(edited.body).toMatchObject({ id, name: "Lina Atelier", paused: true, commission_percent: 12.5, commission_fixed: null });
+    expect((await call("GET", "/apps/{app_id}/boutiques", { token, params })).body).toMatchObject({ items: [{ id, paused: true }] });
+    const statement = await call("GET", "/apps/{app_id}/boutiques/{vendor_id}/statement", { token, params: { ...params, vendor_id: id }, query: { month: "2026-01" } });
+    expect(statement.body).toMatchObject({ boutique_id: id, month: "2026-01", orders: 0, items: [] });
+    expect((await call("PATCH", "/apps/{app_id}/boutiques/{vendor_id}", { token, params: { ...params, vendor_id: 999999 }, body: { paused: false } })).status).toBe(404);
+    // Only stores have boutiques.
+    expect((await call("GET", "/apps/{app_id}/boutiques", { token, params: { app_id: clinic.id } })).status).toBe(404);
+  });
 });

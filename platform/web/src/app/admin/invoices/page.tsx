@@ -14,6 +14,8 @@ import type { PlanPayment } from "@/lib/data/types";
 import { planName, planPriceOf, plansInList } from "@/lib/plans";
 import { getPlans, platformSetting } from "@/lib/settings/platform";
 import { BankTransferForm } from "./bank-transfer-form";
+import { AdminTitle } from "@/app/admin/title";
+import { EmptyRow, tabClass, tabsBox } from "@/app/admin/kit";
 
 export const metadata: Metadata = { title: "Invoices" };
 export const dynamic = "force-dynamic";
@@ -77,7 +79,7 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/admin/i
   return (
     <>
       <div className="flex flex-col gap-1.5">
-        <h1 className="m-0 text-[28px] font-extrabold">Invoices</h1>
+        <AdminTitle>Invoices</AdminTitle>
         <span className="text-[15px] text-muted">
           Every invoice of Yallapp&apos;s plans and storage packs: paid by card, covered by a coupon, or a bank transfer the team recorded. Each is the PDF the client got by email and finds on their Plan page.
         </span>
@@ -148,13 +150,13 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/admin/i
           <h2 id="h-invoices" className="m-0 text-[19px] font-bold">
             All invoices
           </h2>
-          <nav aria-label="Show invoices" className="flex flex-wrap gap-1.5">
+          <nav aria-label="Show invoices" className={tabsBox}>
             {FILTERS.map((f) => (
               <Link
                 key={f.id}
                 href={f.id === "all" ? "/admin/invoices" : `/admin/invoices?method=${f.id}`}
                 aria-current={filter === f.id ? "page" : undefined}
-                className={`flex h-8 items-center rounded-full border px-3 text-sm no-underline ${filter === f.id ? "border-midnight bg-midnight font-bold text-white hover:text-white" : "border-line bg-white text-ink-3 hover:border-midnight"}`}
+                className={tabClass(filter === f.id)}
               >
                 {f.label}
               </Link>
@@ -163,7 +165,7 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/admin/i
         </div>
         <div className="relative overflow-x-auto rounded-2xl border border-line bg-white">
           {invoices.length === 0 ? (
-            <p className="m-0 p-6 text-[15px] text-muted">No invoices{filter === "all" ? "" : " of this kind"} yet.</p>
+            <EmptyRow>No invoices{filter === "all" ? "" : " of this kind"} yet.</EmptyRow>
           ) : (
             <table className="w-full min-w-[860px] border-collapse text-sm">
               <thead>

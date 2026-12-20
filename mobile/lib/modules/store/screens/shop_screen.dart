@@ -40,6 +40,41 @@ ProductOrder? productOrderFrom(String? wire) => switch (wire) {
   _ => null,
 };
 
+/// The sort sheet: the orders, the [current] one ticked; null when closed.
+/// 289 A boutique's products are sorted with it too.
+Future<ProductOrder?> chooseProductOrder(
+  BuildContext context,
+  ProductOrder current,
+) {
+  final p = context.palette;
+  return showModalBottomSheet<ProductOrder>(
+    context: context,
+    backgroundColor: p.surface,
+    showDragHandle: true,
+    // 158 Its last choices scroll into reach on a short phone or with a
+    // large font (the sheet is at most 9/16 of the screen).
+    builder: (context) => SafeArea(
+      child: SingleChildScrollView(
+        key: const ValueKey('sort-sheet'),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final entry in orderLabels.entries)
+              ListTile(
+                key: ValueKey('sort-${entry.key.name}'),
+                title: Text(entry.value, style: TextStyle(color: p.text)),
+                trailing: entry.key == current
+                    ? AppIcon(AppIcons.check, color: p.text)
+                    : null,
+                onTap: () => Navigator.of(context).pop(entry.key),
+              ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
 /// The Shop tab: search, categories, sale filter, sort and the product grid.
 class ShopScreen extends ConsumerStatefulWidget {
   const ShopScreen({
@@ -116,33 +151,7 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
   }
 
   Future<void> _chooseOrder() async {
-    final p = context.palette;
-    final chosen = await showModalBottomSheet<ProductOrder>(
-      context: context,
-      backgroundColor: p.surface,
-      showDragHandle: true,
-      // 158 Its last choices scroll into reach on a short phone or with a
-      // large font (the sheet is at most 9/16 of the screen).
-      builder: (context) => SafeArea(
-        child: SingleChildScrollView(
-          key: const ValueKey('sort-sheet'),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (final entry in orderLabels.entries)
-                ListTile(
-                  key: ValueKey('sort-${entry.key.name}'),
-                  title: Text(entry.value, style: TextStyle(color: p.text)),
-                  trailing: entry.key == _query.orderBy
-                      ? AppIcon(AppIcons.check, color: p.text)
-                      : null,
-                  onTap: () => Navigator.of(context).pop(entry.key),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
+    final chosen = await chooseProductOrder(context, _query.orderBy);
     if (chosen != null && mounted) {
       setState(() => _query = _query.copyWith(orderBy: chosen));
     }

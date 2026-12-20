@@ -210,6 +210,8 @@ export default async function DownloadPage(props: Props) {
   const first: StoreId | null = device === "ios" && links.appStore ? "app_store" : device === "android" && links.googlePlay ? "google_play" : null;
   const [front, back] = shots;
   const nameIsHeadline = texts.headline === texts.name;
+  // 262.8 The listing's own words keep their punctuation in their own direction (an English listing on the Arabic page), aligned as the page is.
+  const listingDir: CSSProperties = { textAlign: lang === "ar" ? "right" : "left" };
   const icons = highlightIcons(texts.highlights);
   const highlights = texts.highlights.map((item, i) => ({ ...splitHighlight(item), icon: icons[i]! }));
   const privacy = app.privacyUrl && /^https?:\/\//i.test(app.privacyUrl) ? app.privacyUrl : null;
@@ -262,7 +264,7 @@ export default async function DownloadPage(props: Props) {
               {texts.headline}
             </h1>
             {texts.words ? (
-              <p className="dl-rise m-0 mt-6 max-w-[34rem] text-[18px] leading-[1.55] text-pretty text-[var(--on-brand-soft)] sm:text-[21px]" style={{ "--d": "160ms" } as CSSProperties}>
+              <p className="dl-rise m-0 mt-6 max-w-[34rem] text-[18px] leading-[1.55] text-pretty text-[var(--on-brand-soft)] sm:text-[21px]" style={{ "--d": "160ms", ...listingDir } as CSSProperties} dir="auto">
                 {texts.words}
               </p>
             ) : null}
@@ -349,8 +351,14 @@ export default async function DownloadPage(props: Props) {
                   <Icon name={item.icon} size={26} />
                 </span>
                 <div className="flex min-w-0 flex-col gap-2 max-sm:pt-2.5">
-                  <h3 className="m-0 text-[19px] leading-[1.3] font-semibold tracking-[-0.3px] text-balance text-midnight sm:text-[22px]">{item.title}</h3>
-                  {item.text ? <p className="m-0 text-[15.5px] leading-relaxed text-ink-4">{item.text}</p> : null}
+                  <h3 className="m-0 text-[19px] leading-[1.3] font-semibold tracking-[-0.3px] text-balance text-midnight sm:text-[22px]" dir="auto" style={listingDir}>
+                    {item.title}
+                  </h3>
+                  {item.text ? (
+                    <p className="m-0 text-[15.5px] leading-relaxed text-ink-4" dir="auto" style={listingDir}>
+                      {item.text}
+                    </p>
+                  ) : null}
                 </div>
               </li>
             ))}

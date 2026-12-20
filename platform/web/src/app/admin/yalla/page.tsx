@@ -19,6 +19,7 @@ import { yallaPriceAsYallapp } from "@/lib/yalla/prices";
 import { cleanYallaRule, ruleDiscount, yallaRuleOf } from "@/lib/yalla/rules";
 import { YALLA_ITEM_NAMES, YALLA_ITEMS, YALLA_PRODUCTS, yallaItemName } from "@/lib/yalla/types";
 import { YallaCatalogForm, YallaPricesForm, YallaRulesForm } from "./forms";
+import { AdminTitle } from "@/app/admin/title";
 
 export const metadata: Metadata = { title: "Yalla LMS & theme" };
 
@@ -89,7 +90,7 @@ export default async function YallaAdminPage({ searchParams }: PageProps<"/admin
   return (
     <>
       <div className="flex flex-col gap-1.5">
-        <h1 className="m-0 text-[28px] font-extrabold">Yalla LMS &amp; theme</h1>
+        <AdminTitle>Yalla LMS &amp; theme</AdminTitle>
         <span className="text-[15px] text-muted">
           Our WordPress plugins (Yalla LMS, Yalla Exams) and theme, sold with or without a Yallapp plan (Dashboard › Downloads and codes). What each plan includes or takes off is in the rule table below; everyone else pays the list price.
         </span>

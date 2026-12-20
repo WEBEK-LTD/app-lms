@@ -1239,5 +1239,191 @@
         "title": "Guy Man"
       }
     }
+  ],
+  "car-showroom": [
+    {
+      "slot": "showroom-rain",
+      "src": "/stories/car-showroom/showroom-rain.jpg",
+      "width": 2200,
+      "height": 959,
+      "credit": {
+        "creator": "Gabriel Gurrola",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Porsche_911_on_a_rainy_evening_(Unsplash).jpg",
+        "title": "Porsche 911 on a rainy evening (Unsplash)"
+      }
+    },
+    {
+      "slot": "showroom-late",
+      "src": "/stories/car-showroom/showroom-late.jpg",
+      "width": 1600,
+      "height": 1000,
+      "credit": {
+        "creator": "Samuele Errico Piccarini",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Mercedes_minimal_silhouette_(Unsplash).jpg",
+        "title": "Mercedes minimal silhouette (Unsplash)"
+      }
+    },
+    {
+      "slot": "showroom-rental",
+      "src": "/stories/car-showroom/showroom-rental.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": {
+        "creator": "William Stitt",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Front_of_new_black_Mercedes-Benz_(Unsplash).jpg",
+        "title": "Front of new black Mercedes-Benz (Unsplash)"
+      }
+    },
+    {
+      "slot": "showroom-sell",
+      "src": "/stories/car-showroom/showroom-sell.jpg",
+      "width": 1600,
+      "height": 902,
+      "credit": {
+        "creator": "Julian Friedle",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Porsche_(Unsplash).jpg",
+        "title": "Porsche (Unsplash)"
+      }
+    },
+    {
+      "slot": "showroom-floor",
+      "src": "/stories/car-showroom/showroom-floor.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": {
+        "creator": "JG Photography",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Museum,_Stuttgart,_Germany_(Unsplash).jpg",
+        "title": "Mercedes-Benz Museum, Stuttgart, Germany (Unsplash)"
+      }
+    },
+    {
+      "slot": "showroom-interior",
+      "src": "/stories/car-showroom/showroom-interior.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": {
+        "creator": "Pietro De Grandi",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Car_interior_during_the_daytime_(Unsplash).jpg",
+        "title": "Car interior during the daytime (Unsplash)"
+      }
+    },
+    {
+      "slot": "showroom-drive",
+      "src": "/stories/car-showroom/showroom-drive.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": {
+        "creator": "Lance Anderson",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:White_BMW_by_the_sidewalk_(Unsplash).jpg",
+        "title": "White BMW by the sidewalk (Unsplash)"
+      }
+    }
+  ],
+  "fashion-boutiques": [
+    {
+      "slot": "fashion-hero",
+      "src": "/stories/fashion-boutiques/fashion-hero.jpg",
+      "width": 900,
+      "height": 600,
+      "credit": {
+        "creator": "The Lazy Artist Gallery",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://stocksnap.io/photo/fashion-woman-1CXI0CSPE5",
+        "title": "Fashion Woman"
+      }
+    },
+    {
+      "slot": "fashion-street",
+      "src": "/stories/fashion-boutiques/fashion-street.jpg",
+      "width": 720,
+      "height": 900,
+      "credit": {
+        "creator": "Dana Tentis",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://stocksnap.io/photo/stylish-street-VCGZBOCSLN",
+        "title": "Stylish Street"
+      }
+    },
+    {
+      "slot": "fashion-rack",
+      "src": "/stories/fashion-boutiques/fashion-rack.jpg",
+      "width": 900,
+      "height": 600,
+      "credit": {
+        "creator": "Charisse Kenion",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://stocksnap.io/photo/dress-white-0TGREM1T78",
+        "title": "Dress White"
+      }
+    },
+    {
+      "slot": "fashion-dress",
+      "src": "/stories/fashion-boutiques/fashion-dress.jpg",
+      "width": 720,
+      "height": 900,
+      "credit": {
+        "creator": "Daria Shevtsova",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://stocksnap.io/photo/woman-jumping-2NQCKGAMDR",
+        "title": "Woman Jumping"
+      }
+    },
+    {
+      "slot": "fashion-bags",
+      "src": "/stories/fashion-boutiques/fashion-bags.jpg",
+      "width": 900,
+      "height": 562,
+      "credit": {
+        "creator": "Zeny Rosalina",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://stocksnap.io/photo/people-woman-D85KN9KIDN",
+        "title": "People Woman"
+      }
+    },
+    {
+      "slot": "fashion-evening",
+      "src": "/stories/fashion-boutiques/fashion-evening.jpg",
+      "width": 720,
+      "height": 900,
+      "credit": {
+        "creator": "Bruce Mars",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://stocksnap.io/photo/elegant-woman-AZOZVX9EEH",
+        "title": "Elegant Woman"
+      }
+    },
+    {
+      "slot": "fashion-wedding",
+      "src": "/stories/fashion-boutiques/fashion-wedding.jpg",
+      "width": 720,
+      "height": 900,
+      "credit": {
+        "creator": "The Lazy Artist Gallery",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://stocksnap.io/photo/woman-red-BXQV774BOY",
+        "title": "Woman Red"
+      }
+    }
   ]
 }

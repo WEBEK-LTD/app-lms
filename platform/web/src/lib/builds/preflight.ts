@@ -6,6 +6,7 @@ import { REVIEW_LINK } from "../publishing/readiness";
 import { hasReviewSignIn } from "../publishing/review-account";
 import { checkGoogleServiceInfoPlist, checkGoogleServicesJson } from "../store-files";
 import { usesYallappFirebase } from "../firebase/mode";
+import { missesPlayKey } from "./play-key";
 import { androidUploadKeySchema, iosDistributionSchema, keyContext } from "./signing";
 
 /**
@@ -31,10 +32,12 @@ export const PREFLIGHT_TEXT = {
   iosCertificateInvalid: "Your iPhone distribution certificate can't be read. Upload the .p12 file again on the Publishing step.",
   androidKeyInvalid: "Your Android upload key can't be read. Upload the keystore again on the Publishing step.",
   reviewMissing: "Google Play and the App Store turn down apps their reviewers can't sign in to. Add your store review account on the Publishing page.",
+  // 283 Publishing it themselves, without the key: the build is made, but never reaches Google Play.
+  playKeyMissing: "No Google Play key: builds won't reach Google Play. Add it on the Publishing step (the steps are there), or choose “Publish it for me”.",
 } as const;
 
 export interface PreflightCheck {
-  key: "icon" | "firebase_android" | "firebase_ios" | "firebase" | "apple_key" | "ios_certificate" | "android_key" | "review";
+  key: "icon" | "firebase_android" | "firebase_ios" | "firebase" | "apple_key" | "ios_certificate" | "android_key" | "review" | "play_key";
   level: "error" | "warning";
   /** The English text (a known text of the builds area), with its values. */
   message: string;
@@ -89,8 +92,11 @@ export async function preflightChecks(deps: PreflightDeps, app: App, build: { io
     add("firebase", "warning", usesYallappFirebase(app) ? PREFLIGHT_TEXT.yallappPushPending : PREFLIGHT_TEXT.firebaseMissing, notifications);
   }
 
-  // The App Store Connect key: the iPhone app is uploaded with it.
+  // 283 The Google Play key: without it the Android app is built but not uploaded (an app our team publishes needs none).
   const publishing = "/dashboard/setup?step=publishing";
+  if (build.autoPublish && app.publishingDoneAt && missesPlayKey(app)) add("play_key", "warning", PREFLIGHT_TEXT.playKeyMissing, `${publishing}#h-play-key`);
+
+  // The App Store Connect key: the iPhone app is uploaded with it.
   if (build.ios) {
     if (!app.ascPrivateKeyEncrypted || !app.ascKeyId || !app.ascIssuerId) {
       if (build.autoPublish) add("apple_key", "warning", PREFLIGHT_TEXT.appleKeyMissing, publishing);

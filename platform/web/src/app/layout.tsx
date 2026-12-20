@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { HtmlShell } from "@/components/html-shell";
 import { ThemeScript } from "@/components/theme-script";
 import { KeepCampaign } from "@/components/campaign";
+import { SitePixels } from "@/components/site-pixels";
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, SITE_ICONS, SITE_NAME, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
@@ -93,6 +94,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* 78 Where a visitor came from, for the sign-up (kept in the page's memory only). */}
         <KeepCampaign />
         {children}
+        {/* 287 The cookie banner and the ad pixels, on the public pages once the team set one. */}
+        <SitePixels />
       </body>
     </HtmlShell>
   );

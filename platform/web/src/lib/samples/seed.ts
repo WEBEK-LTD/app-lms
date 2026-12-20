@@ -3,6 +3,8 @@ import { makeTravelSamples } from "../travel/samples";
 import { saveTravelPhoto } from "../demo/travel";
 // 260 B A car showroom's samples.
 import { makeShowroomSamples, saveShowroomPhoto } from "../showroom/samples";
+// 289 Maarad's boutiques and their pieces.
+import { isMaarad, makeMaaradSamples, saveMaaradLogo } from "./maarad";
 import { addDays, localToUtc, utcToLocal } from "../bookings/time";
 import { bookingSetup } from "../bookings/setup";
 import { catalogSettings } from "../catalog/settings";
@@ -233,6 +235,11 @@ function optionGroups(groups: (typeof SAMPLE_PRODUCTS.products)[number]["optionG
 
 async function seedProducts(s: Seeding): Promise<boolean> {
   const { store, now } = s.deps;
+  // 289 A project started from Maarad (the clothes marketplace): its boutiques, Lujain's pieces sold by them, its flash sale and code.
+  if (isMaarad(s.app)) {
+    const owner = { clientId: s.app.clientId, appId: s.app.id };
+    return makeMaaradSamples({ store, now, lang: s.lang, picture: (name, size) => savePicture(s.deps, owner, name, size, "product_image"), logo: (key) => saveMaaradLogo(s.deps, owner, key, "product_image") }, s.app);
+  }
   const set = s.app.vertical === "restaurant" ? SAMPLE_MENU : SAMPLE_PRODUCTS;
   const currency = catalogSettings(s.app).currency;
   const existing = await store.listCatalogCategories(s.app.id);

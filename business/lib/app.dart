@@ -107,9 +107,12 @@ class _BusinessAppState extends ConsumerState<BusinessApp>
   Future<void> _open(Map<String, dynamic> data) async {
     // 207 Opened: whatever was ringing for it stops.
     _stopRing();
-    // 214 The home-screen widget opens its app's orders.
+    // 214 The home-screen widget opens its app's orders; 275 This week, its
+    // day; a row of Latest orders carries the order as a push does.
     final target = data['widget'] == 'orders'
         ? widgetTarget(ref.read(meProvider), '${data['app_id'] ?? ''}')
+        : data['widget'] == 'today'
+        ? widgetToday(ref.read(meProvider), '${data['app_id'] ?? ''}')
         : pushTarget(data);
     final switched = await openTarget(ref, target);
     // 64 Said when it moved to the push's business.
@@ -300,6 +303,8 @@ const widgetKinds = {
   'new_market_order',
   'shipment_waiting',
   'order_cancelled',
+  // 275 A website's WooCommerce order counts on the widgets too.
+  'new_site_order',
 };
 
 /// 214 The home-screen widget tapped: the orders of its app, wherever that
@@ -313,7 +318,7 @@ PushTarget widgetTarget(Me? me, String appId) {
       ? Paths.foodOrders
       : f.market
       ? Paths.marketTab('orders')
-      : f.orders
+      : f.anyOrders
       ? Paths.orders
       : f.shipments
       ? Paths.shipments
@@ -321,6 +326,12 @@ PushTarget widgetTarget(Me? me, String appId) {
       ? Paths.rides
       : Paths.today;
   return PushTarget(location: location, appId: app?.id);
+}
+
+/// 275 The This week widget tapped: Today, on its app.
+PushTarget widgetToday(Me? me, String appId) {
+  final app = me?.apps.where((a) => a.id == appId).firstOrNull;
+  return PushTarget(location: Paths.today, appId: app?.id);
 }
 
 /// Opens a push's screen on its app; 64 first switches to the push's

@@ -285,16 +285,16 @@ export async function runDailyNotices(deps: NoticeDeps): Promise<DailyReport> {
     classes: await syncAllClasses(store, now),
   };
   const plans = await effectivePlans(store);
-  const licenses = await store.listLicenses();
-  const clients = new Map<string, Client | null>();
-  const clientOf = async (id: string) => {
-    if (!clients.has(id)) clients.set(id, await store.getClientById(id));
-    return clients.get(id) ?? null;
-  };
+  const licenses = (await store.listLicenses()).filter((license) => license.appId);
+  // 274 The accounts and apps in two reads, not two reads per license.
+  const [clientList, appList] = await Promise.all([store.listClientsByIds(licenses.map((license) => license.clientId)), store.listApps()]);
+  const clients = new Map(clientList.map((client) => [client.id, client]));
+  const apps = new Map(appList.map((app) => [app.id, app]));
   const counts = await store.countHostedUsersByApp();
   for (const license of licenses) {
     if (!license.appId) continue;
-    const [client, app] = [await clientOf(license.clientId), await store.getAppById(license.appId)];
+    const client = clients.get(license.clientId) ?? null;
+    const app = apps.get(license.appId) ?? (await store.getAppById(license.appId));
     // 16 Demo apps have no owner to remind (and their license doesn't end).
     if (!client || !app || app.clientId !== client.id || app.demo) continue;
     // A renewed license: reminders of the old period are no longer true.

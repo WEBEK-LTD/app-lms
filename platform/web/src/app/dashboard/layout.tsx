@@ -36,6 +36,7 @@ import { shopSampleOf } from "@/lib/studio/shop-sample";
 import { currentRates } from "@/lib/money/rates";
 import { ACCOUNT_STATE_LABEL, appState } from "@/lib/license/status";
 import { loadUpdates } from "@/lib/updates";
+import { siteShopApps } from "@/lib/site-orders/shops";
 import { bellData, readerOf } from "@/lib/updates-view";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -84,7 +85,10 @@ export default async function DashboardLayout({ children }: { children: React.Re
     : null;
 
   // Only what the current app uses: its content pages, and the app users pages on the hosted API (21 in the kind's words).
-  const content = app ? contentNavOf(app) : null;
+  const nav = app ? contentNavOf(app) : null;
+  // 272 A WordPress app whose website runs WooCommerce: its orders, read-only.
+  const siteOrders = app?.backend === "wordpress" && contextCan(context, "orders") && (await siteShopApps(await getStore(), [app], licenses)).length > 0;
+  const content = nav && siteOrders ? { ...nav, items: [...nav.items, { href: "/dashboard/orders", label: t("orders.title"), icon: "receipt_long" as const }] } : nav;
   // 134 A store's Payments: how its customers pay, and the owner's gateway.
   const storePayments = app?.appType === "store" && contextCan(context, "settings") ? [{ href: "/dashboard/payments", label: t("gateways.page"), icon: "payments" as const }] : [];
   const problems = app && contextCan(context, "settings") ? await appProblems(app) : [];

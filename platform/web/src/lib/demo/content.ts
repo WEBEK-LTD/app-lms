@@ -345,6 +345,17 @@ export const DEMO_GUIDES: Record<DemoId, DemoGuide> = {
     ],
     screens: ["rawaq-home", "rawaq-teacher", "rawaq-desk"],
   },
+  // 278 Majd Motors, the car showroom (lib/demo/showroom.ts): the project Majd, its lead template, starts, with the showroom's sample cars.
+  car_showroom: {
+    summary: "A car showroom in Riyadh at night: new and used cars for sale, asked about and seen on a test drive, cars for rent paid in the app with a deposit and a refundable security deposit, and your own car offered with its photos. Its photos are CC0.",
+    tryThis: [
+      "Open the collection, the dearest first, then a car: its photos, specs, the inspection of a used car and the monthly estimate",
+      "Book a test drive in one of the showroom's free slots, or ask about a car and see the showroom's answer in Bookings",
+      "Rent the Audi or the E 300 for a few days: see the quote with insurance, pay the deposit and the security deposit on the demo payment page, which takes no card",
+      "Offer your own car with its photos in Sell your car, and switch the app to Arabic or to light mode in the account",
+    ],
+    screens: ["showroom-majd-home", "showroom-majd-car", "showroom-majd-rent-cars"],
+  },
   // 123 The premium academy (lib/studio/academy.ts), as its template starts a project.
   premium_academy: {
     summary: "The premium academy in navy and gold: the student's own day on the home, with the course they're taking on its photo, Explore, a course and its lessons with notes, and their week of learning.",
@@ -810,6 +821,26 @@ export const DEMO_BRANDS: Record<DemoId, DemoBrand> = {
     shortDescription: "Courses from seven teachers: design, business, languages and code.",
     fullDescription: `Rawaq Academy brings together teachers who each publish their own courses.\n\nBrowse the teachers, read about them, follow the ones you like and learn at your own pace. Every course is reviewed by the academy before it is published.\n\n${PRIVACY_NOTE}`,
     welcome: "Seven teachers, each with their own courses. Start with a free one.",
+  },
+  // 278 Majd Motors (مجد), the car showroom: its template Majd's bronze and champagne on near black.
+  car_showroom: {
+    appName: "Majd Motors",
+    shortName: "Majd",
+    primaryColor: "#8C6A32",
+    splashColor: "#0B0A09",
+    secondaryColor: "#C8A96A",
+    template: "minimal",
+    font: "Manrope",
+    corners: "soft",
+    cards: "flat",
+    languages: ["en", "ar", "tr"],
+    icon: "icon-showroom",
+    banner: { picture: "banner-showroom", heading: "The collection, by appointment", subheading: "New and used cars for sale, cars by the day, and an offer for your own." },
+    androidPackage: "com.yallapp.demo.showroom",
+    storeTitle: "Majd Motors",
+    shortDescription: "A showroom's cars for sale and for rent: test drives, quotes and rentals in the app.",
+    fullDescription: `Majd Motors brings its showroom in Riyadh to your phone: new and used cars for sale, classics by appointment and cars for rent by the day.\n\nSee each car's photos, specs and inspection, ask about it or for a quote, and book a test drive in a free slot. Rent a car for a few days and pay the deposit in the app, the rest at pick-up. Offer your own car with its photos and get the showroom's offer.\n\n${PRIVACY_NOTE}`,
+    welcome: "New, used and classic cars, and cars by the day, in Riyadh.",
   },
   // 123 The premium academy: the template's navy and gold, and Alexandria.
   premium_academy: {

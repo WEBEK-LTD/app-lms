@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { buildConfigFor, hasStoreKeys, initialStages, newApp } from "@/lib/app/setup";
 import { validateBuildConfig } from "@/lib/build-config/validate";
 import { applyPipelineStatus, pipelineStatusSchema } from "@/lib/builds/pipeline";
+import { NO_PLAY_KEY_MESSAGE } from "@/lib/builds/play-key";
 import { buildSecrets, keyContext } from "@/lib/builds/signing";
 import { failureReason } from "@/lib/builds/view";
 import { encrypt } from "@/lib/crypto/encryption";
@@ -373,7 +374,8 @@ describe("42 Xiaomi GetApps", () => {
     const update = pipelineStatusSchema.parse({ status: "ready", stages: { android: "done", upload_xiaomi: "failed" }, message });
     const result = await applyPipelineStatus(store, build, update, NOW);
     expect(result.ok && result.build.stages.upload_xiaomi).toBe("failed");
-    expect(result.ok && result.build.message).toBe(message);
+    // 283 Without a Google Play key on an app that publishes itself, the build says why Google Play was skipped first.
+    expect(result.ok && result.build.message).toBe(`${NO_PLAY_KEY_MESSAGE} ${message}`);
     expect(failureReason({ message: null, stages: { ...build.stages, upload_xiaomi: "failed" } })).toBe("The upload to Xiaomi GetApps didn't work.");
   });
 

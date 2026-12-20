@@ -24,6 +24,7 @@ import '../data/store_providers.dart';
 import '../widgets/fulfilment_widgets.dart';
 import '../../shared/auth/country_codes.dart' show ltrIsolate;
 import '../widgets/addon_widgets.dart';
+import '../widgets/boutique_widgets.dart';
 import '../widgets/delivery_place.dart';
 import '../widgets/gift_checkout.dart';
 import '../widgets/gift_checkout_look.dart';
@@ -582,23 +583,35 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                         ),
                         const SizedBox(height: 10),
                       ],
-                      // 131 Each item with its gift add-ons under it.
-                      for (final i in cartDisplayOrder(items)) ...[
-                        _LineCard(
-                          item: items[i],
-                          line: i < lines.length ? lines[i] : null,
-                          withName: items[i].isAddon
-                              ? items
-                                    .where(
-                                      (m) =>
-                                          !m.isAddon &&
-                                          m.productId == items[i].addonOf,
-                                    )
-                                    .firstOrNull
-                                    ?.name
-                              : null,
-                        ),
-                        const SizedBox(height: 10),
+                      // 131 Each item with its gift add-ons under it. 289
+                      // The store's own first, then each boutique's lines
+                      // under its head (its logo, name and subtotal).
+                      for (final group in cartBoutiqueGroups(
+                        cartDisplayOrder(items),
+                        lines,
+                        value?.vendors ?? const [],
+                      )) ...[
+                        if (group.vendor case final vendor?) ...[
+                          CartBoutiqueHeader(vendor: vendor),
+                          const SizedBox(height: 4),
+                        ],
+                        for (final i in group.indexes) ...[
+                          _LineCard(
+                            item: items[i],
+                            line: i < lines.length ? lines[i] : null,
+                            withName: items[i].isAddon
+                                ? items
+                                      .where(
+                                        (m) =>
+                                            !m.isAddon &&
+                                            m.productId == items[i].addonOf,
+                                      )
+                                      .firstOrNull
+                                      ?.name
+                                : null,
+                          ),
+                          const SizedBox(height: 10),
+                        ],
                       ],
                       // 131 "Add a little more" with the first item.
                       if (items

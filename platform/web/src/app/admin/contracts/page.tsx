@@ -14,6 +14,8 @@ import { CONTRACT_STATUSES, type ContractStatus } from "@/lib/contracts/types";
 import { getStore } from "@/lib/data";
 import { ContractPartyForm } from "./forms";
 import { LANG_NAME, STATUS_LABEL, STATUS_TONE } from "./labels";
+import { AdminTitle } from "@/app/admin/title";
+import { EmptyRow, tabClass, tabsBox } from "@/app/admin/kit";
 
 export const metadata: Metadata = { title: "Contracts" };
 
@@ -60,7 +62,7 @@ export default async function ContractsPage({ searchParams }: PageProps<"/admin/
     <>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-1.5">
-          <h1 className="m-0 text-[28px] font-extrabold">Contracts</h1>
+          <AdminTitle>Contracts</AdminTitle>
           <span className="text-[15px] text-muted">Contracts between Yallapp and its clients: sent by email, confirmed with a code and signed online. A contract not signed blocks nothing.</span>
         </div>
         {manage ? (
@@ -157,13 +159,13 @@ export default async function ContractsPage({ searchParams }: PageProps<"/admin/
           <h2 id="h-contracts" className="m-0 text-[19px] font-bold">
             Contracts
           </h2>
-          <nav aria-label="Filter by status" className="flex flex-wrap gap-2">
+          <nav aria-label="Filter by status" className={tabsBox}>
             {FILTERS.map((f) => (
               <Link
                 key={f.id}
                 href={f.id === "all" ? "/admin/contracts" : `/admin/contracts?status=${f.id}`}
                 aria-current={filter === f.id ? "page" : undefined}
-                className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[13px] font-bold no-underline ${filter === f.id ? "border-midnight bg-midnight text-white hover:text-white" : "border-line-strong bg-white text-midnight hover:border-midnight"}`}
+                className={tabClass(filter === f.id)}
               >
                 {f.label}
                 <span className="opacity-70">{count(f.id)}</span>
@@ -172,7 +174,7 @@ export default async function ContractsPage({ searchParams }: PageProps<"/admin/
           </nav>
         </div>
         {rows.length === 0 ? (
-          <p className="m-0 p-5 text-[15px] text-muted">{all.length ? "No contract has this status." : "No contracts yet."}</p>
+          <EmptyRow icon="signature">{all.length ? "No contract has this status." : "No contracts yet."}</EmptyRow>
         ) : (
           <ul className="m-0 list-none p-0" aria-label="Contracts">
             {rows.map((c) => (

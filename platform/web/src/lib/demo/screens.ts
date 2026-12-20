@@ -3,7 +3,8 @@ import type { StudioScreens } from "../studio/screens";
 import { ACADEMY_PROJECT } from "../studio/academy";
 import { demoDesignBar, signatureDesign } from "../studio/demo-designs";
 import { signatureScreensOf, type SignatureLook } from "../studio/demo-designs/signature";
-import { FLOWER_SHOP_DEMO, isStoreTemplateDemo, PREMIUM_ACADEMY_DEMO, type ShopTypeDemo, type StudioDemoId } from "./constants";
+import { MAJD_PROJECT } from "../studio/showroom-premium";
+import { FLOWER_SHOP_DEMO, isStoreTemplateDemo, PREMIUM_ACADEMY_DEMO, SHOWROOM_DEMO, type ShopTypeDemo, type StudioDemoId } from "./constants";
 
 /**
  * 118.3 Each Studio demo's sign-in screen and account menu, as an owner
@@ -27,7 +28,8 @@ interface DemoScreens {
 
 /** 123 The premium academy's are its template's (lib/studio/academy.ts), as a project started from it has them. */
 /** 131.20 Leqaa's are its looks' (lib/studio/demo-designs/leqaa-signature.ts), from the start. */
-export const DEMO_SCREENS: Record<Exclude<StudioDemoId, typeof PREMIUM_ACADEMY_DEMO | typeof FLOWER_SHOP_DEMO | ShopTypeDemo>, DemoScreens> = {
+/** 278 Majd Motors' are its template Majd's (lib/studio/showroom-premium.ts), as the premium academy's are. */
+export const DEMO_SCREENS: Record<Exclude<StudioDemoId, typeof PREMIUM_ACADEMY_DEMO | typeof FLOWER_SHOP_DEMO | ShopTypeDemo | typeof SHOWROOM_DEMO>, DemoScreens> = {
   delivery: {
     style: "card",
     photo: "/stories/delivery/delivery-shop-owner.jpg",
@@ -141,6 +143,8 @@ export function demoStudioScreens(id: StudioDemoId, platformUrl: string, look?: 
 /** 118.3 The screens 128 gave a demo, before its Signature looks. */
 function demoOwnScreens(id: StudioDemoId, platformUrl: string): StudioScreens {
   if (id === PREMIUM_ACADEMY_DEMO) return ACADEMY_PROJECT.screens(platformUrl);
+  // 278 Majd Motors: Majd's sign-in over the Gullwing, its account menu and its launch screen.
+  if (id === SHOWROOM_DEMO) return MAJD_PROJECT.screens(platformUrl);
   if (isStoreTemplateDemo(id)) return signatureScreensOf(signatureDesign(id)!, platformUrl);
   const d = DEMO_SCREENS[id];
   return {
@@ -206,6 +210,8 @@ export const DEMO_TAB_BARS: Record<StudioDemoId, TabBarStyle> = {
   computers: demoDesignBar("computers"),
   // 211 Madar's is its look A's floating bar (lib/studio/demo-designs/electronics-signature.ts).
   electronics: demoDesignBar("electronics"),
+  // 278 Majd Motors' is its template Majd's floating capsule, the open tab in champagne (lib/studio/showroom-premium.ts).
+  car_showroom: MAJD_PROJECT.tab_bar,
 };
 
 /** 130 A demo's bar in one of its Signature looks (its look's premium bar); without a look, the demo's own (DEMO_TAB_BARS). */

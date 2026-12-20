@@ -32,6 +32,7 @@ vi.mock("@/lib/data", () => ({ getStore: async () => state.store }));
 vi.mock("@/lib/admin/audit", () => ({ recordAudit: (entry: Entry) => audit(entry) }));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn(), revalidateTag: vi.fn() }));
 vi.mock("next/navigation", () => ({
+  usePathname: () => "/admin/bot",
   redirect: (url: string) => {
     throw new Redirected(url);
   },

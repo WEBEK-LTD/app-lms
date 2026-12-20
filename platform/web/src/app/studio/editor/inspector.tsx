@@ -56,6 +56,9 @@ import {
   type WebPageLook,
   STUDIO_TECH_TYPES,
   STUDIO_PRODUCT_TYPES,
+  // 289 A store's boutiques.
+  STUDIO_BOUTIQUE_COUNT,
+  STUDIO_BOUTIQUE_STYLES,
 } from "@/lib/pages/types";
 // 174 The field is in the direction of the language being edited (Arabic right to left, whatever the dashboard's).
 import { isRtl } from "@/lib/i18n/locales";
@@ -946,6 +949,30 @@ function DesignTab(props: Props & { node: StudioNode }) {
       {layout ? <SurfaceControls node={node} onChange={onChange} /> : null}
       {/* 131 The flash sale's, the coupon's and the sale badge's options. */}
       {node.type === "flash_sale" || node.type === "coupon" ? <CommerceControls node={node} onChange={onChange} pickable={props.pickable} /> : null}
+      {/* 289 The store's boutiques: its title, how they show and how many. */}
+      {node.type === "boutiques" ? (
+        <div className="flex flex-col gap-2" data-boutiques-controls="">
+          <label className="flex flex-col gap-1 font-bold">
+            {t("studio.boutiquesTitle")}
+            <input value={textOf(node, props.lang, props.defaultLang)} maxLength={120} onChange={(e) => onChange(withText(node, e.target.value, props.lang, props.defaultLang))} placeholder={props.lang === props.defaultLang ? t("studio.boutiquesTitleHint") : (node.text ?? "")} className="h-9 rounded-lg px-2.5 font-normal" style={{ border: "1px solid var(--sf-line)" }} />
+          </label>
+          <TextInApp value={node} field="text" lang={props.lang} defaultLang={props.defaultLang} languages={props.languages} appName={props.appName} />
+          <label className="flex flex-col gap-1 font-bold">
+            {t("studio.boutiquesStyle")}
+            <select value={node.boutiques?.style ?? "rail"} onChange={(e) => onChange({ boutiques: { ...(node.boutiques ?? {}), style: e.target.value as (typeof STUDIO_BOUTIQUE_STYLES)[number] } })} className="h-9 rounded-lg px-1.5 font-normal" style={{ border: "1px solid var(--sf-line)" }}>
+              {STUDIO_BOUTIQUE_STYLES.map((style) => (
+                <option key={style} value={style}>
+                  {t(`studio.boutiquesStyle_${style}`)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <RangeField label={t("studio.howMany")} value={node.boutiques?.count ?? STUDIO_BOUTIQUE_COUNT.default} min={STUDIO_BOUTIQUE_COUNT.min} max={STUDIO_BOUTIQUE_COUNT.max} unit={t("studio.boutiquesUnit")} onChange={(count) => onChange({ boutiques: { ...(node.boutiques ?? {}), count } })} />
+          <span className="text-xs font-normal" style={{ color: "var(--sf-muted)" }}>
+            {t("studio.boutiquesHint")}
+          </span>
+        </div>
+      ) : null}
       {/* 211 The electronics shops' elements: their products, category, spec and look. */}
       {(STUDIO_TECH_TYPES as readonly string[]).includes(node.type) ? <TechControls node={node} onChange={onChange} pickable={props.pickable} lang={props.lang} /> : null}
       {/* 228 The product page's elements: their look, options and words. */}

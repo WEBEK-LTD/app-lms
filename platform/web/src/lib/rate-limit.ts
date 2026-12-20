@@ -139,6 +139,8 @@ export const RATE_LIMITS = {
   chatSessionsIp: { name: "chat-sessions:ip", limit: 300, windowSeconds: 60 },
   // 100.2 The plugin sends its paid courses and plans (twice a day, and when one is saved).
   billingCatalogIp: { name: "billing-catalog:ip", limit: 60, windowSeconds: 60 },
+  // 272 The plugin sends its WooCommerce orders as they are placed and change (batched by WP-Cron).
+  siteOrdersIp: { name: "site-orders:ip", limit: 120, windowSeconds: 60 },
   // 100.3 Purchases and restores an app sends, per account; billing sessions the plugin asks for, per IP.
   billingPurchases: { name: "billing-purchases:account", limit: 30, windowSeconds: 10 * 60 },
   billingSessionsIp: { name: "billing-sessions:ip", limit: 300, windowSeconds: 60 },

@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/icon";
 import { ItemList, ItemRow, Stat, StatRow } from "@/components/page-kit";
-import { ChipLinks, ListBar } from "@/components/page-kit-c";
-import { EmptyState, PageHeader, btn, formatDateTime } from "@/components/ui";
+import { ListBar } from "@/components/page-kit-c";
+import { EmptyState, btn, formatDateTime } from "@/components/ui";
+import { PageHeader } from "@/app/admin/title";
 import { can } from "@/lib/admin/permissions";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import type { MailCampaign, MailCampaignStatus } from "@/lib/mailing/types";
 import { MailTabs, percent, StatusBadge } from "./shared";
+import { TabLinks } from "@/app/admin/kit";
 
 export const metadata: Metadata = { title: "Email campaigns" };
 export const dynamic = "force-dynamic";
@@ -58,7 +60,7 @@ export default async function EmailCampaignsPage({ searchParams }: PageProps<"/a
         description="Emails to the people registered on Yallapp: news, offers and reminders, built from blocks or your own HTML, in their language."
         actions={
           editable ? (
-            <Link href="/admin/email-campaigns/new" className={`${btn.main} h-11`} data-testid="new-campaign">
+            <Link href="/admin/email-campaigns/new" className={`${btn.primary} h-11`} data-testid="new-campaign">
               <Icon name="add" size={20} />
               New campaign
             </Link>
@@ -75,7 +77,7 @@ export default async function EmailCampaignsPage({ searchParams }: PageProps<"/a
       </StatRow>
       <section aria-label="Campaigns" className="overflow-hidden rounded-2xl border border-line bg-white">
         <ListBar>
-          <ChipLinks
+          <TabLinks
             label="Show"
             items={FILTERS.map((f) => ({
               href: f.id === "all" ? "/admin/email-campaigns" : `/admin/email-campaigns?show=${f.id}`,

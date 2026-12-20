@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/ui";
+import { PageHeader } from "@/app/admin/title";
 import { TemplatePicker } from "@/components/mailing/template-picker";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";

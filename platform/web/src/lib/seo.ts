@@ -5,6 +5,7 @@ import { languageAlternates, localePath } from "@/i18n/paths";
 import { COMPANY } from "./company";
 import { inlineText, type Block } from "./content/markdown";
 import { planShownPrice, POUNDS_VIEW, type PlanInfo, type PriceView } from "./plans";
+import { searchTitle } from "./search-titles";
 
 /**
  * 32 What search engines and link previews read: canonical addresses, Open
@@ -13,7 +14,8 @@ import { planShownPrice, POUNDS_VIEW, type PlanInfo, type PriceView } from "./pl
  */
 
 export const SITE_NAME = COMPANY.name;
-export const DEFAULT_TITLE = "Yallapp: make an app for your shop, school or delivery company";
+// 285 At most 60 characters, the length search results show.
+export const DEFAULT_TITLE = "Yallapp: an app for your shop, school or delivery company";
 /**
  * What Yallapp is, in the words people search for (the competitors' terms
  * too): the product's keywords and what it does, for the Organization and
@@ -115,8 +117,29 @@ export const LOGO_PATH = "/android-chrome-512x512.png";
  */
 export const DEFAULT_SHARE_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: DEFAULT_TITLE };
 
+/**
+ * 268 A meta description that fits a search result (about 160 characters):
+ * a longer one ends at its last full sentence, clause or word that fits,
+ * never in the middle of a word or a name, with an ellipsis only when cut
+ * inside a sentence. Spaces are folded.
+ */
+export const DESCRIPTION_MAX = 160;
+
+export function fitDescription(text: string, max = DESCRIPTION_MAX): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const head = clean.slice(0, max);
+  const sentence = Math.max(head.lastIndexOf(". "), head.lastIndexOf("。"), head.lastIndexOf("؟ "), head.lastIndexOf("! "));
+  if (sentence >= max * 0.55) return clean.slice(0, sentence + 1);
+  const clause = Math.max(head.lastIndexOf("; "), head.lastIndexOf("، "), head.lastIndexOf("؛ "), head.lastIndexOf(", "), head.lastIndexOf(": "));
+  if (clause >= max * 0.6) return `${clean.slice(0, clause).replace(/[,،:;؛]$/, "")}…`;
+  const word = head.slice(0, max - 1).lastIndexOf(" ");
+  return `${clean.slice(0, word > 0 ? word : max - 1).replace(/[,،:;؛.]$/, "")}…`;
+}
+
 /** A public page's metadata: its title and description, its canonical address, and the Open Graph and Twitter cards. */
 export function pageMetadata({ title, description, path, image }: { title?: string; description: string; path: string; image?: string }): Metadata {
+  description = fitDescription(description);
   const shared = title ? `${title} · ${SITE_NAME}` : DEFAULT_TITLE;
   const images = [image ? { ...DEFAULT_SHARE_IMAGE, url: image, alt: shared } : DEFAULT_SHARE_IMAGE];
   return {
@@ -140,6 +163,9 @@ export function siteMetadata(
   lang: Lang,
   { title, description, path, image }: { title?: string; description: string; path: string; image?: string },
 ): Metadata {
+  description = fitDescription(description);
+  // 285 A page whose own title is too short for search results says more there (src/lib/search-titles.ts).
+  title = (title && searchTitle(lang, path)) || title;
   const base = pageMetadata({ title, description, path, image });
   if (lang === "en") return { ...base, alternates: { canonical: path, languages: languageAlternates(path) } };
   const m = messagesFor(lang).meta;

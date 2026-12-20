@@ -14,10 +14,12 @@ import * as community from "./community";
 import * as productReviews from "./product-reviews";
 import * as members from "./members";
 import * as sales from "./sales";
+import * as siteOrders from "./site-orders";
 import * as requests from "./requests";
 import * as team from "./team";
 import * as engines from "./engines";
 import * as market from "./market";
+import * as boutiques from "./boutiques";
 import * as prime from "./prime";
 import * as primePlus from "./prime-plus";
 import * as school from "./school";
@@ -69,6 +71,10 @@ export const ROUTES: Route[] = [
   route("GET", "apps/:app_id/today", sales.today),
   route("GET", "apps/:app_id/orders", sales.listOrders),
   route("GET", "apps/:app_id/orders/:order_id", sales.getOrder),
+  // 272 One of the website's WooCommerce orders (read-only).
+  route("GET", "apps/:app_id/site-orders/:order_id", siteOrders.getSiteOrder),
+  // 272.8 Its status changed on the website (processing, on hold, completed, cancelled).
+  route("POST", "apps/:app_id/site-orders/:order_id/status", siteOrders.changeSiteOrder),
   route("POST", "apps/:app_id/orders/:order_id/status", sales.changeOrder),
   route("PUT", "apps/:app_id/orders/:order_id/shipment", sales.shipOne),
   route("POST", "apps/:app_id/orders/:order_id/stage", sales.setStage),
@@ -180,6 +186,11 @@ export const ROUTES: Route[] = [
   route("POST", "apps/:app_id/market/complaints/:complaint_id/reply", market.replyComplaint),
   route("POST", "apps/:app_id/market/complaints/:complaint_id/decide", market.decideOneComplaint),
   route("GET", "apps/:app_id/market/vendors", market.listVendors),
+  // 289 A store's boutiques and each one's monthly statement.
+  route("GET", "apps/:app_id/boutiques", boutiques.listOwnerBoutiques),
+  route("POST", "apps/:app_id/boutiques", boutiques.createOwnerBoutique),
+  route("PATCH", "apps/:app_id/boutiques/:vendor_id", boutiques.updateOwnerBoutique),
+  route("GET", "apps/:app_id/boutiques/:vendor_id/statement", boutiques.ownerBoutiqueStatement),
   // 210 The shop's custom-order requests.
   route("GET", "apps/:app_id/requests", requests.listRequests),
   route("GET", "apps/:app_id/requests/:request_id", requests.getRequest),

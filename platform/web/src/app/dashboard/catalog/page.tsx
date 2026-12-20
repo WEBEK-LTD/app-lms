@@ -17,13 +17,14 @@ import { startedFromDemo } from "@/lib/demo/start";
 import { CatalogAnchors, CatalogTabs } from "./tabs";
 import { ProductsBrowser, type ProductRowData } from "./products-browser";
 import { isSort, type ProductFilters } from "./product-filters";
+import { listBoutiques } from "@/lib/catalog/boutiques";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { app } = await requireClient("catalog");
   return { title: (await dashboardText()).t("shop.page", { kind: app?.vertical === "restaurant" ? "restaurant" : "shop" }) };
 }
 
-type Query = { saved?: string; samples?: string; samplesRemoved?: string; q?: string; category?: string; status?: string; sale?: string; out?: string; addon?: string; sort?: string };
+type Query = { saved?: string; samples?: string; samplesRemoved?: string; q?: string; category?: string; status?: string; sale?: string; out?: string; addon?: string; sort?: string; boutique?: string };
 
 /**
  * Products (26 a restaurant's menu) for apps without a website. 132.11 Only
@@ -46,7 +47,8 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
   const query = await searchParams;
   const { saved } = query;
   const store = await getStore();
-  const [products, categories] = await Promise.all([store.listCatalogProducts(app.id), store.listCatalogCategories(app.id)]);
+  // 289 The store's boutiques, for who sells each product.
+  const [products, categories, boutiques] = await Promise.all([store.listCatalogProducts(app.id), store.listCatalogCategories(app.id), listBoutiques(store, app.id)]);
   const settings = catalogSettings(app);
   const money = (cents: number) => formatCents(cents, settings.currency, lang);
   const fulfilment = fulfilmentOf(app);
@@ -85,6 +87,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
       variants: p.variants?.items.length ?? 0,
       optionGroups: p.optionGroups?.length ?? 0,
       sample: p.sample ? sampleLabel : null,
+      vendorId: p.vendorId ?? null,
     };
   });
   const status = query.status === "shown" || query.status === "hidden" ? query.status : "all";
@@ -96,6 +99,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
     out: query.out === "1",
     addon: query.addon === "1",
     sort: isSort(query.sort) ? query.sort : "newest",
+    boutique: query.boutique === "own" || boutiques.some((b) => String(b.id) === query.boutique) ? query.boutique! : "all",
   };
 
   const noPayments = !paymentsSetUp(app) ? richText(t("manage.noPayments", { kind }), { link: (chunk) => <Link href="/dashboard/payments">{chunk}</Link> }) : null;
@@ -153,7 +157,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
             }
             next={noPayments ? <KitNext icon="payments" tone="warn">{noPayments}</KitNext> : undefined}
           />
-          <ProductsBrowser products={rows} categories={categories.map((c) => ({ id: c.id, name: c.name }))} restaurant={restaurant} initial={initial} />
+          <ProductsBrowser products={rows} categories={categories.map((c) => ({ id: c.id, name: c.name }))} restaurant={restaurant} initial={initial} boutiques={boutiques.map((b) => ({ id: b.id, name: b.name }))} />
         </>
       ) : (
         <>

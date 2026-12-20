@@ -26,6 +26,7 @@ import type {
 } from "./types";
 // 106.12 Studio Market discounts
 import type { MarketDiscount, MarketDiscountKind } from "./types";
+import type { SiteOrder, SiteOrderGroup, SiteOrderInput } from "./site-order-types";
 import type { AppStory, GiftOccasion, StoreDelivery, StoreFlashSale, StorePlatformOrder, StorePlatformOrderStatus } from "./types";
 import type {
   Activation,
@@ -296,6 +297,9 @@ import type { DemoVisit, LiveActivityEntry } from "../live-activity/types";
 import type { SiteReview } from "../reviews/types";
 // The app-builder bot
 import type { BotPhrase, BotUnmatched, BotUnmatchedStatus } from "../bot/types";
+import type { SeoChange, SeoField, SeoOverride, SeoRankDay, SeoRedirect, SeoRun, SeoRunListItem, SeoSettingRow, SeoSpeed, SeoWeeklyReport } from "../seo-bot/types";
+import type { SiteDocument, SitePageRecord, SitePageVersion, SitePageWrite } from "../site-editor/types";
+import type { Lang } from "../../i18n/config";
 import type { MatchedStep } from "../bot/intents";
 // 104.8.2 Yallapp Courier
 import type { CourierAccount, CourierChallenge, CourierDevice, CourierDevicePatch } from "./types";
@@ -449,6 +453,8 @@ export interface DataStore {
   /** 52 `country`: the request's, at sign-up (null when unknown). */
   createClient(input: { userId: string; whatsapp: string; siteUrl: string; country?: string | null; now: Date }): Promise<Client>;
   getClientById(id: string): Promise<Client | null>;
+  /** 274 The clients with these ids (any order; ids not found are left out): one read for a job that looks at many apps. */
+  listClientsByIds(ids: string[]): Promise<Client[]>;
   getClientByUserId(userId: string): Promise<Client | null>;
   updateClient(id: string, patch: ClientPatch, now: Date): Promise<void>;
   listClients(input: { filter: ClientFilter; query?: string; now: Date }): Promise<ClientRow[]>;
@@ -952,9 +958,17 @@ export interface DataStore {
   /**
    * 175 Cancels a paid order in progress ("processing" to "cancelled") and
    * puts its quantities back in stock (the product's and its variation's),
-   * once: false when the order wasn't in progress.
+   * once: false when the order wasn't in progress. 289.6 A boutique's part
+   * it cancelled already is left out (its stock went back then).
    */
   cancelCatalogOrder(appId: string, id: number, now: Date): Promise<boolean>;
+  /**
+   * 289.6 A boutique cancels its own part of a paid order in progress (the
+   * order "processing" or "completed", the part "new" or "preparing"): the
+   * part becomes "cancelled" and its lines' quantities go back in stock, once.
+   * Null when the order, the part or its status doesn't allow it.
+   */
+  cancelCatalogVendorPart(appId: string, orderId: number, vendorId: number, now: Date): Promise<CatalogOrder | null>;
   /**
    * Newest first; `statuses` limits the list (the app shows paid orders only).
    * 96.2 `manualOnly`: only those to pay by bank transfer or the owner's own
@@ -1913,6 +1927,8 @@ export interface DataStore {
   setCrashIssueStatus(id: string, status: CrashIssueStatus, now: Date): Promise<void>;
   /** The runs and the runs with a crash of an app since a day (YYYY-MM-DD, UTC), inclusive. */
   crashSessionTotals(appId: string, sinceDay: string): Promise<{ sessions: number; crashed: number }>;
+  /** 274 The same for every app with runs since that day, in one read (the frequent job's crash watch); apps without runs are left out. */
+  crashSessionTotalsByApp(sinceDay: string): Promise<Map<string, { sessions: number; crashed: number }>>;
 
   // 49 Signed notices to an app's own API
   createApiWebhook(webhook: ApiWebhook): Promise<void>;
@@ -2954,4 +2970,89 @@ export interface DataStore {
   listCustomAppLooks(customAppId: string): Promise<CustomAppLook[]>;
   saveCustomAppLook(look: CustomAppLook): Promise<void>;
   deleteCustomAppLook(appId: string): Promise<CustomAppLook | null>;
+  // 269 Admin › SEO (lib/seo-bot): the pages' own titles and descriptions, the bot's changes and its runs.
+  /** Every override (a few hundred at most), for the website's metadata and the bot. */
+  listSeoOverrides(): Promise<SeoOverride[]>;
+  getSeoOverride(path: string, lang: Lang): Promise<SeoOverride | null>;
+  /** Adds or replaces the page's override. */
+  saveSeoOverride(override: SeoOverride): Promise<void>;
+  /** False when there was none. */
+  deleteSeoOverride(path: string, lang: Lang): Promise<boolean>;
+  addSeoChange(change: Omit<SeoChange, "id">): Promise<SeoChange>;
+  getSeoChange(id: number): Promise<SeoChange | null>;
+  /** The latest first; one page's (and field's), or a run's, or all. */
+  listSeoChanges(filter: { path?: string; lang?: Lang; field?: SeoField; runId?: string; offset: number; limit: number }): Promise<{ items: SeoChange[]; total: number }>;
+  /** Marks it undone, once: false when it already was (or isn't there). */
+  markSeoChangeUndone(id: number, by: string, at: Date): Promise<boolean>;
+  /** Adds or replaces a run. */
+  saveSeoRun(run: SeoRun): Promise<void>;
+  getSeoRun(id: string): Promise<SeoRun | null>;
+  /** The latest first, without their large parts. */
+  listSeoRuns(limit: number): Promise<SeoRunListItem[]>;
+  /** The latest run that has this part (an audit, keywords, 277 links), with every part. */
+  latestSeoRunWith(part: "audit" | "keywords" | "links" | "any"): Promise<SeoRun | null>;
+  /** Runs started before then go, except the latest `keep`. How many went. */
+  deleteSeoRunsBefore(before: Date, keep: number): Promise<number>;
+  // 277 Admin › SEO: redirects, the pages' speed, Search Console by day and the weekly report.
+  /** Every redirect (a few hundred at most), oldest first. */
+  listSeoRedirects(): Promise<SeoRedirect[]>;
+  getSeoRedirect(id: number): Promise<SeoRedirect | null>;
+  /** Adds one (`id` 0) or changes it; null when another one is from the same address in the same language already. */
+  saveSeoRedirect(redirect: SeoRedirect): Promise<SeoRedirect | null>;
+  deleteSeoRedirect(id: number): Promise<boolean>;
+  /** Counts `hits` more visits, the last at `at`. */
+  addSeoRedirectHits(id: number, hits: number, at: Date): Promise<void>;
+  listSeoSpeed(): Promise<SeoSpeed[]>;
+  /** Adds or replaces a page's check for its strategy. */
+  saveSeoSpeed(speed: SeoSpeed): Promise<void>;
+  /** Adds or replaces each day's row (by day, language, path and query). */
+  saveSeoRankDays(rows: readonly SeoRankDay[]): Promise<void>;
+  /** The days from `from` to `to` (YYYY-MM-DD, both in); `totals`: the site's whole days only, else the queries' (one query's, when given). At most `limit` rows, the latest days first. */
+  listSeoRankDays(filter: { from: string; to: string; totals?: boolean; query?: string; limit: number }): Promise<SeoRankDay[]>;
+  /** The days before `day` go. How many rows went. */
+  deleteSeoRankDaysBefore(day: string): Promise<number>;
+  getSeoReport(week: string): Promise<SeoWeeklyReport | null>;
+  /** The latest first. */
+  listSeoReports(limit: number): Promise<SeoWeeklyReport[]>;
+  saveSeoReport(report: SeoWeeklyReport): Promise<void>;
+  // 280 Admin › SEO › Settings: the public website's SEO settings, a row a section.
+  /** Every saved section (a dozen at most). */
+  listSeoSettings(): Promise<SeoSettingRow[]>;
+  /** Adds or replaces a section. */
+  saveSeoSetting(row: SeoSettingRow): Promise<void>;
+  // 281 The site editor: a public page's document (its draft and what visitors see) and its published versions.
+  getSitePage(key: string): Promise<SitePageRecord | null>;
+  /** Every page with a published document (a few), for the public pages. */
+  listPublishedSitePages(): Promise<{ key: string; version: number; document: SiteDocument }[]>;
+  /**
+   * Saves the page's draft (null: none) if its `rev` is still `rev` (0 for a
+   * page with no record yet), `rev` then one more; else refused, with the
+   * page as it is now.
+   */
+  saveSitePageDraft(input: { key: string; document: SiteDocument | null; rev: number; by: string; now: Date }): Promise<SitePageWrite>;
+  /**
+   * Publishes `document` (null: back to the page in code) as the next
+   * version, kept in the page's versions, and clears the draft, if the
+   * page's `rev` is still `rev`; else refused, with the page as it is now.
+   */
+  publishSitePage(input: { key: string; document: SiteDocument | null; rev: number; by: string; note: string; now: Date }): Promise<SitePageWrite>;
+  /** The latest first. */
+  listSitePageVersions(key: string, limit: number): Promise<SitePageVersion[]>;
+  getSitePageVersion(key: string, version: number): Promise<SitePageVersion | null>;
+  /** 281 Every page's record (the header, the footer, the pages made in the editor), by key. */
+  listSitePages(): Promise<SitePageRecord[]>;
+  /** 281 Removes a page's record (its draft and what visitors see) if its `rev` is still `rev`; its published versions are kept. */
+  deleteSitePage(key: string, rev: number): Promise<boolean>;
+  // 272 The website's WooCommerce orders (lib/site-orders): one per app and WooCommerce order.
+  /**
+   * Adds the order, or updates the one with its WooCommerce ID, unless what is
+   * saved changed on the site later (`siteUpdatedAt`): then nothing changes.
+   * `created`: it is new; `changed`: it was saved.
+   */
+  saveSiteOrder(input: SiteOrderInput, now: Date): Promise<{ order: SiteOrder; created: boolean; changed: boolean }>;
+  getSiteOrder(appId: string, id: number): Promise<SiteOrder | null>;
+  /** Placed newest first; only those in these groups (never the ones without a group); 275 placed from `placedFrom` and before `placedBefore` when given. */
+  listSiteOrders(filter: { appId: string; groups: SiteOrderGroup[]; placedFrom?: Date; placedBefore?: Date; offset: number; limit: number }): Promise<{ items: SiteOrder[]; total: number }>;
+  /** Marks its "new order" push as gone, once: false when it already was (or isn't there). */
+  markSiteOrderNotified(appId: string, id: number, now: Date): Promise<boolean>;
 }

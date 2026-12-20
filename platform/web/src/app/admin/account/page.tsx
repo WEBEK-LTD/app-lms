@@ -5,6 +5,7 @@ import { getDashT } from "@/i18n/dashboard";
 import { requireAdmin, teamTwoStepRequired } from "@/lib/auth/session";
 import { hasTwoStep } from "@/lib/auth/two-step";
 import { getStore } from "@/lib/data";
+import { AdminTitle } from "@/app/admin/title";
 
 export const metadata: Metadata = { title: "Your account" };
 export const dynamic = "force-dynamic";
@@ -23,7 +24,7 @@ export default async function AdminAccountPage({ searchParams }: PageProps<"/adm
   return (
     <>
       <div className="flex flex-col gap-1.5">
-        <h1 className="m-0 text-[28px] font-extrabold">Your account</h1>
+        <AdminTitle>Your account</AdminTitle>
         <span className="text-[15px] text-muted">
           Signed in as <bdi dir="ltr">{admin.email}</bdi>.
         </span>

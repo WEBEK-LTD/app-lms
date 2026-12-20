@@ -1033,6 +1033,22 @@
           "access": "signed-in"
         },
         {
+          "id": "listStoreVendors",
+          "method": "GET",
+          "path": "/store/vendors",
+          "summary": "The store's boutiques",
+          "description": "Roadmap 289. The boutiques selling in a store whose products are kept in Yallapp (a multi-vendor clothes shop): those shown and not paused, in the owner's order, each with its products' count. Empty when the store has none (or its plan has no multi-vendor stores). A boutique's products come with `GET /store/products?vendor={id}`.",
+          "access": "optional"
+        },
+        {
+          "id": "getStoreVendor",
+          "method": "GET",
+          "path": "/store/vendors/{vendor_id}",
+          "summary": "One boutique",
+          "description": "Roadmap 289. Not found (404) when it isn't one of the store's boutiques, or is hidden or paused.",
+          "access": "optional"
+        },
+        {
           "id": "quoteCart",
           "method": "POST",
           "path": "/store/cart",
@@ -3800,6 +3816,14 @@
           "path": "/store/paid-orders",
           "summary": "Price, then create, an order paid inside the app",
           "description": "Roadmap 134, pay inside the app (Demo; plugin 0.4.47 and later). Sent by the Yallapp platform to the WordPress site for a store whose customers pay inside the app through the owner's own gateway in Yallapp (`LicenseStatus.store_checkout`, platform.yaml).\n\n`quote`, right before the payment: WooCommerce prices the order as its checkout does for the customer's address (each line before the coupon, the coupon, shipping, the delivery slot's fee and the taxes) and checks the stock; the payment's total follows it. `create`, once the payment is verified: WooCommerce's checkout makes the order from the same cart, with the gift's sender (else the buyer) as billing and its recipient (else the buyer) as shipping, the delivery day, slot, card and people as order meta, the payment method `<gateway> (in app)` and a note `Paid in the app via <gateway>, reference <id>`, and marks it paid (`payment_complete`), so the stock goes down and WooCommerce's emails go out. One order per `reference`: a repeat answers with the order made (`created: false`). A sold-out product answers `out_of_stock` (409); Yallapp then keeps the payment for the owner to retry or refund.\n\nSigned like `POST /billing/access`: the headers `Yallapp-Timestamp` and `Yallapp-Signature`, the lowercase hex HMAC-SHA256 of `yallapp-store-order:<timestamp>:<the raw body>`, keyed with the license key in capitals (`invalid_signature`, 401). Only sent to the https address of the site the license is active on.",
+          "access": "public"
+        },
+        {
+          "id": "setSiteOrderStatus",
+          "method": "POST",
+          "path": "/store/site-orders/status",
+          "summary": "Change a website order's status, for the owner in Yallapp Business",
+          "description": "Roadmap 272.8 (plugin 0.4.61 and later). Sent by the Yallapp platform when the owner, or a team member with Orders, changes one of the site's WooCommerce orders in Yallapp Business (Owner API `POST /apps/{app_id}/site-orders/{order_id}/status`). Only to `processing`, `on-hold`, `completed` or `cancelled`; never refunds.\n\nThe order moves through WooCommerce's own `update_status()`, as in wp-admin: its hooks run (stock goes back on cancelling, and is taken again when reopened) and WooCommerce's emails go to the customer as they would there. Its note says `Changed from Yallapp Business by <name>`. The change is sent back to Yallapp as any change is (`sendSiteOrders`, platform.yaml). The same status again changes nothing (`changed: false`). A refunded order, a draft or one in the trash never moves (`invalid_status`, 409); an ID that isn't one of the shop's orders is `order_not_found` (404).\n\nSigned as `POST /store/paid-orders` is, with the license key: the headers `Yallapp-Timestamp` and `Yallapp-Signature`, the lowercase hex HMAC-SHA256 of `yallapp-site-order-status:<timestamp>:<the raw body>`, keyed with the license key in capitals, within 5 minutes (`invalid_signature`, 401). Only sent to the https address of the site the license is active on. Reachable during maintenance and while the app API is paused: the order is the website's.",
           "access": "public"
         },
         {

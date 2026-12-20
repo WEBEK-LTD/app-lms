@@ -179,7 +179,7 @@ object Ringing {
     /** One notification per item: a second push about the same order takes its place. */
     private fun notificationId(data: Map<String, String>): Int {
         val keys = listOf(
-            "order_id", "food_order_id", "market_order_id", "shipment_id", "ride_id", "appointment_id",
+            "order_id", "site_order_id", "food_order_id", "market_order_id", "shipment_id", "ride_id", "appointment_id",
             "conversation_id", "inquiry_id", "question_id", "review_id", "complaint_id", "update_key",
         )
         val item = keys.firstOrNull { !data[it].isNullOrEmpty() }?.let { "$it:${data[it]}:${data["kind"]}" }

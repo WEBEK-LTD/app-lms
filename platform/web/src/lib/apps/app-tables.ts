@@ -60,6 +60,20 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   client_milestones: "account",
   product_days: "account",
   job_runs: "account",
+  // 269 The SEO bot's (Yallapp's own website).
+  seo_overrides: "account",
+  seo_changes: "account",
+  seo_runs: "account",
+  // 277 Redirects, speed, Search Console by day and the weekly report.
+  seo_redirects: "account",
+  seo_speed: "account",
+  seo_rank_days: "account",
+  seo_reports: "account",
+  // 280 The website's SEO settings, a row a section.
+  seo_settings: "account",
+  // 281 The site editor: the website's pages and their published versions.
+  site_pages: "account",
+  site_page_versions: "account",
   team_alerts: "account",
   mail_campaigns: "account",
   mail_segments: "account",
@@ -292,6 +306,8 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   catalog_orders: "orders",
   store_deliveries: "orders",
   store_platform_orders: "orders",
+  // 272 The website's WooCommerce orders, as the plugin sends them.
+  site_orders: "orders",
   booking_appointments: "orders",
   class_sessions: "orders",
   class_bookings: "orders",

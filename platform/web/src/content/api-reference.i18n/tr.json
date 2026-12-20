@@ -2317,6 +2317,11 @@
    "description": "Yol haritası 134, uygulama içinde ödeme (Demo; eklenti 0.4.47 ve sonrası). Uygulama kullanıcılarının, hesap sahibinin Yallapp'teki kendi ödeme altyapısı üzerinden uygulama içinde ödeme yaptığı bir mağaza için Yallapp platformu tarafından WordPress sitesine gönderilir (`LicenseStatus.store_checkout`, platform.yaml).\n\n`quote`, ödemeden hemen önce: WooCommerce siparişi, ödeme sürecinin uygulama kullanıcısının adresi için yaptığı gibi fiyatlandırır (kupondan önce her satır, kupon, kargo, teslimat aralığının ücreti ve vergiler) ve stoğu kontrol eder; ödemenin toplamı buna göre belirlenir. `create`, ödeme doğrulandıktan sonra: WooCommerce'in ödeme süreci siparişi aynı sepetten oluşturur; fatura bilgisi olarak hediyenin göndericisi (yoksa satın alan kişi), teslimat bilgisi olarak hediyenin alıcısı (yoksa satın alan kişi), sipariş meta verisi olarak teslimat günü, aralığı, kart ve kişiler, ödeme yöntemi olarak `<gateway> (in app)` ve `Paid in the app via <gateway>, reference <id>` notuyla; ardından siparişi ödendi olarak işaretler (`payment_complete`), böylece stok düşer ve WooCommerce'in e-postaları gönderilir. Her `reference` için tek sipariş: tekrar eden istek oluşturulmuş siparişle yanıtlanır (`created: false`). Tükenmiş bir ürün `out_of_stock` (409) yanıtını verir; Yallapp bu durumda ödemeyi, hesap sahibinin yeniden denemesi veya iade etmesi için tutar.\n\n`POST /billing/access` gibi imzalanır: `Yallapp-Timestamp` ve `Yallapp-Signature` başlıkları; ikincisi, `yallapp-store-order:<timestamp>:<the raw body>` değerinin, büyük harfli lisans anahtarıyla anahtarlanmış küçük harfli hex HMAC-SHA256 değeridir (`invalid_signature`, 401). Yalnızca lisansın etkin olduğu sitenin https adresine gönderilir.",
    "source": "d950806d"
   },
+  "setSiteOrderStatus": {
+   "summary": "Yallapp Business'taki sahip için bir web sitesi siparişinin durumunu değiştirme",
+   "description": "Yol haritası 272.8 (eklenti 0.4.61 ve sonrası). Uygulamanın sahibi veya Siparişler yetkisi olan bir ekip üyesi sitenin WooCommerce siparişlerinden birini Yallapp Business'ta değiştirdiğinde Yallapp platformu tarafından gönderilir (Owner API `POST /apps/{app_id}/site-orders/{order_id}/status`). Yalnızca `processing`, `on-hold`, `completed` veya `cancelled` durumuna; asla iade yapmaz.\n\nSipariş, wp-admin'deki gibi WooCommerce'in kendi `update_status()` işleviyle değişir: kancaları çalışır (iptalde stok geri döner, yeniden açıldığında tekrar düşülür) ve WooCommerce'in e-postaları müşteriye orada olduğu gibi gider. Notunda `Changed from Yallapp Business by <name>` yazar. Değişiklik, her değişiklik gibi Yallapp'e geri gönderilir (`sendSiteOrders`, platform.yaml). Aynı durum tekrar istendiğinde hiçbir şey değişmez (`changed: false`). İade edilmiş bir sipariş, bir taslak veya çöp kutusundaki bir sipariş asla değişmez (`invalid_status`, 409); mağazanın siparişlerinden biri olmayan bir kimlik `order_not_found` (404) olur.\n\n`POST /store/paid-orders` gibi lisans anahtarıyla imzalanır: `Yallapp-Timestamp` ve `Yallapp-Signature` başlıkları; ikincisi, büyük harfli lisans anahtarıyla anahtarlanmış `yallapp-site-order-status:<timestamp>:<the raw body>` değerinin küçük harfli hex HMAC-SHA256'sıdır, 5 dakika içinde (`invalid_signature`, 401). Yalnızca lisansın etkin olduğu sitenin https adresine gönderilir. Bakım sırasında ve uygulama API'si duraklatılmışken de erişilebilir: sipariş web sitesinindir.",
+   "source": "c53ad8c9"
+  },
   "refreshLicense": {
    "summary": "Lisansı şimdi kontrol et",
    "description": "Hesap sahibi, eklentinin lisans durumundan okuduğu bir şeyi (uygulama türü, kişilerin nasıl oturum açtığı, plan) kaydettikten veya uygulamanın sayfalarını yayımladıktan birkaç saniye sonra Yallapp platformu tarafından gönderilir. Eklenti bunun üzerine lisansını platformla kontrol eder ve yayımlanan sayfaları getirir; bunu kendiliğinden de günde iki kez ve her 15 dakikada bir yapar. Bu istekteki hiçbir şeye güvenmez: yalnızca şimdi sorması gerektiğini öğrenir.\n\nİstek, iki tarafın da bildiği sitenin lisans anahtarıyla imzalanır: `signature`, `yallapp-license-refresh:<timestamp>` değerinin, büyük harfli lisans anahtarıyla (`YALL-XXXX-XXXX-XXXX`) anahtarlanmış küçük harfli hex HMAC-SHA256 değeridir. Eklenti hatalı imzayı, lisans anahtarı olmayan bir siteyi ve kendi saatinden 5 dakikadan fazla sapan bir zaman damgasını reddeder (`invalid_signature`, 401). En fazla 30 saniyede bir kontrol eder: bir öncekinden sonraki 30 saniye içinde gelen bir uyarı 429 alır ve eklenti 30 saniye dolduğunda bir kez kontrol eder; böylece son değişiklik yine de ulaşır. Bakım sırasında ve uygulama API'si duraklatılmışken de erişilebilir; böylece yenilenen veya yeniden etkinleştirilen bir plan siteye ulaşır.",
@@ -2456,6 +2461,16 @@
    "summary": "Bir aracı kaydetmeyi bırak",
    "description": null,
    "source": "4cb32688"
+  },
+  "listStoreVendors": {
+   "summary": "Mağazanın butikleri",
+   "description": "Roadmap 289. Ürünleri Yallapp'ta tutulan bir mağazada (çok satıcılı bir giyim mağazası) satış yapan butikler: gösterilen ve duraklatılmamış olanlar, sahibin sırasıyla, her biri ürün sayısıyla. Mağazanın butiği yoksa (ya da paketi çok satıcılı mağazaları kapsamıyorsa) boştur. Bir butiğin ürünleri `GET /store/products?vendor={id}` ile gelir.",
+   "source": "9f6c33a8"
+  },
+  "getStoreVendor": {
+   "summary": "Tek bir butik",
+   "description": "Roadmap 289. Mağazanın butiklerinden biri değilse ya da gizli veya duraklatılmışsa bulunamaz (404).",
+   "source": "dd2bc77e"
   }
  }
 }

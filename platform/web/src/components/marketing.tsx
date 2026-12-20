@@ -16,6 +16,7 @@ import { breadcrumbLd, siteUrl } from "@/lib/seo";
 
 /** The marketing pages that are one step below the home page, by the header's `current`, and their address. */
 const TRAIL_PATHS: Partial<Record<SitePage, string>> = {
+  solutions: "/solutions",
   features: "/features",
   integrations: "/integrations",
   how: "/how-it-works",
@@ -27,20 +28,21 @@ const TRAIL_PATHS: Partial<Record<SitePage, string>> = {
 };
 
 /** The page's place below the home page for search results (BreadcrumbList): `trail`, else the one step from `current`. */
-function pageTrail(lang: Lang, current: SitePage | undefined, trail: { name: string; path: string }[] | false | undefined) {
+export function pageTrail(lang: Lang, current: SitePage | undefined, trail: { name: string; path: string }[] | false | undefined) {
   if (trail === false) return null;
   if (trail) return trail;
   const path = current ? TRAIL_PATHS[current] : undefined;
   if (!current || !path) return null;
   const nav = messagesFor(lang).nav;
   const names: Partial<Record<SitePage, string>> = {
+    solutions: nav.solutions,
     features: nav.features,
     integrations: nav.integrations,
     how: nav.how,
     studio: messagesFor(lang).studio.metaTitle,
     pricing: nav.pricing,
     demo: nav.demo,
-    faq: messagesFor(lang).meta.faqTitle,
+    faq: nav.faq,
     contact: nav.contact,
   };
   return [{ name: names[current]!, path }];
@@ -125,7 +127,7 @@ export function Section({
   );
 }
 
-export function SectionTitle({ title, text, eyebrow }: { title: string; text?: string; eyebrow?: string }) {
+export function SectionTitle({ title, text, eyebrow }: { title: ReactNode; text?: ReactNode; eyebrow?: string }) {
   return (
     <div className="flex max-w-[680px] flex-col gap-2.5">
       {eyebrow ? <span className="text-[13px] font-bold tracking-[1px] text-accent uppercase">{eyebrow}</span> : null}
@@ -136,7 +138,7 @@ export function SectionTitle({ title, text, eyebrow }: { title: string; text?: s
 }
 
 /** "Learn more" link under a teaser. */
-export function MoreLink({ href, children }: { href: string; children: string }) {
+export function MoreLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <Link href={href} className="group flex items-center gap-1.5 self-start text-base font-bold text-midnight no-underline hover:text-midnight hover:underline">
       {children}
@@ -146,9 +148,18 @@ export function MoreLink({ href, children }: { href: string; children: string })
 }
 
 /** The closing call to action on every marketing page; 154 `glow`: centred in the night with an ember glow, WhatsApp first (the pricing page). */
-export async function ContactBand({ lang = DEFAULT_LANG, look = "band" }: { lang?: Lang; look?: "band" | "glow" }) {
+export async function ContactBand({
+  lang = DEFAULT_LANG,
+  look = "band",
+  words,
+}: {
+  lang?: Lang;
+  look?: "band" | "glow";
+  /** 281 The home page's own title and text (the site editor); Admin › Website content's when left out. */
+  words?: { title: ReactNode; text: ReactNode };
+}) {
   const contact = await getContact();
-  const text = await getSiteContent("contact-band", lang);
+  const text: { title?: ReactNode; text?: ReactNode } = words ?? (await getSiteContent("contact-band", lang));
   const m = messagesFor(lang).common;
   if (look === "glow") {
     return (

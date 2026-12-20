@@ -326,6 +326,10 @@ const BY_STORY: Record<StoryId, (keyof typeof COLUMNS)[]> = {
   mobiles: ["tapcart", "appmysite", "mobiloud"],
   // 211 The computers shop: the same companies that make apps for online shops.
   computers: ["tapcart", "appmysite", "mobiloud"],
+  // 266 The car showroom: the same app builders, which make an app from a shop's or a dealer's website.
+  "car-showroom": ["tapcart", "appmysite", "mobiloud"],
+  // 289 The fashion marketplace: the companies that sell multi-vendor marketplace software.
+  "fashion-boutiques": ["yelo", "deonde", "sixammart"],
 };
 
 export function competitorsOf(story: StoryId): CompareColumn[] {
@@ -465,6 +469,22 @@ export const YALLAPP: Record<StoryId, Pick<CompareColumn, "kind" | "apps" | "own
     ownName: { en: "Yes: your name, your icon, your store accounts", ar: "نعم: اسمك وأيقونتك وحساباتك في المتاجر", tr: "Evet: adınız, simgeniz, mağaza hesaplarınız" },
     pricing: { en: "A Studio plan; no share of your sales", ar: "باقة Studio؛ بلا نسبة من مبيعاتك", tr: "Bir Studio paketi; satışlarınızdan pay yok" },
     arabic: { en: "Yes: Arabic, right to left, in the app and in Studio", ar: "نعم: العربية من اليمين لليسار، في التطبيق وفي Studio", tr: "Evet: Arapça, sağdan sola, uygulamada ve Studio'da" },
+  },
+  // 266 The car showroom: a Studio kind with five templates.
+  "car-showroom": {
+    kind: { en: "A Yallapp Studio kind, from one of five templates", ar: "نوع من Yallapp Studio، من أحد خمسة قوالب", tr: "Beş şablondan biriyle bir Yallapp Studio türü" },
+    apps: { en: "The showroom's own app for its customers, and Studio for the team", ar: "تطبيق المعرض الخاص لعملائه، وStudio لفريقه", tr: "Galerinin müşterileri için kendi uygulaması ve ekip için Studio" },
+    ownName: { en: "Yes: your name, your icon, your store accounts", ar: "نعم: اسمك وأيقونتك وحساباتك في المتاجر", tr: "Evet: adınız, simgeniz, mağaza hesaplarınız" },
+    pricing: { en: "A Studio plan; rentals paid to your own account, no share of them", ar: "باقة Studio؛ والإيجارات تُدفع في حسابك، بلا نسبة منها", tr: "Bir Studio paketi; kiralamalar kendi hesabınıza, onlardan pay yok" },
+    arabic: { en: "Yes: Arabic, right to left, in the app and in Studio", ar: "نعم: العربية من اليمين لليسار، في التطبيق وفي Studio", tr: "Evet: Arapça, sağdan sola, uygulamada ve Studio'da" },
+  },
+  // 289 The fashion marketplace: a Studio bundle on the store engine.
+  "fashion-boutiques": {
+    kind: { en: "A Yallapp Studio bundle", ar: "باقة من Yallapp Studio", tr: "Bir Yallapp Studio paketi" },
+    apps: { en: "The customers' app, the boutiques' web panel, and your dashboard and Yallapp Business", ar: "تطبيق العملاء، ولوحة البوتيكات على الويب، ولوحتك وYallapp Business", tr: "Müşteri uygulaması, butiklerin web paneli, sizin paneliniz ve Yallapp Business" },
+    ownName: { en: "Yes: your name, your icon, your store accounts", ar: "نعم: اسمك وأيقونتك وحساباتك في المتاجر", tr: "Evet: adınız, simgeniz, mağaza hesaplarınız" },
+    pricing: { en: "A Studio plan; payments to your own account, no share of your sales", ar: "باقة Studio؛ والمدفوعات في حسابك، بلا نسبة من مبيعاتك", tr: "Bir Studio paketi; ödemeler kendi hesabınıza, satışlarınızdan pay yok" },
+    arabic: { en: "Yes: Arabic, right to left, in the app, the panels and Studio", ar: "نعم: العربية من اليمين لليسار، في التطبيق واللوحات وStudio", tr: "Evet: Arapça, sağdan sola, uygulamada, panellerde ve Studio'da" },
   },
 };
 

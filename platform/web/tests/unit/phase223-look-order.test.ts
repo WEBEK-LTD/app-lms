@@ -21,7 +21,9 @@ describe("223 the looks' order", () => {
   it("lists every demo's looks in that order, its main look first, on /start and in Studio Market", () => {
     for (const demo of STUDIO_DEMO_TYPES) {
       const looks = signatureLooksOf(demo);
-      expect(looks).toEqual(SIGNATURE_LOOKS.filter((l) => looks.includes(l)));
+      // 267 Nakhla School keeps its look A, the demo, first; its new look C after it.
+      const order = SIGNATURE_LOOKS.filter((l) => looks.includes(l));
+      expect(looks).toEqual(demo === "school" ? ["a", ...order.filter((l) => l !== "a")] : order);
       expect(looks[0] ?? "a").toBe(mainLookOf(demo));
       expect(startLooks(demo)).toEqual(looks);
       expect(houseLooks().filter((h) => h.demo === demo).map((h) => h.look)).toEqual(looks);

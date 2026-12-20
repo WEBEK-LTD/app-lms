@@ -11,6 +11,9 @@ import { failureReason, formatDuration, isStalled } from "@/lib/builds/view";
 import { getStore } from "@/lib/data";
 import type { BuildStatus } from "@/lib/data/types";
 import { adminFileHref, artifactLinks, FILES_NOT_CONFIGURED } from "@/lib/files";
+import { AdminTitle } from "@/app/admin/title";
+import { EmptyRow, MiniStats, tabClass, tabsBox } from "@/app/admin/kit";
+import { buildStats } from "@/lib/admin/overview";
 
 export const metadata: Metadata = { title: "Build queue" };
 
@@ -53,11 +56,13 @@ export default async function BuildQueuePage({ searchParams }: PageProps<"/admin
     return { build, name: user?.name ?? "Unknown client", appName: appLabel(apps.get(build.appId) ?? null) };
   });
   const now = new Date();
+  // The last 7 days at a glance, whatever tab is open.
+  const week = buildStats(await store.listBuildsSince(new Date(now.getTime() - 7 * 86_400_000)), now, 7);
 
   return (
     <>
       <div className="flex flex-col gap-1.5">
-        <h1 className="m-0 text-[28px] font-extrabold">Build queue</h1>
+        <AdminTitle>Build queue</AdminTitle>
         <span className="text-[15px] text-muted">
           The build pipeline picks up queued builds from <code>GET /api/v1/builds/queue</code> and reports progress back. A build that reports nothing for
           hours has stopped: mark it as not finished so the client can start it again.
@@ -68,15 +73,25 @@ export default async function BuildQueuePage({ searchParams }: PageProps<"/admin
           That file isn&apos;t available: it isn&apos;t in the build, or download links aren&apos;t configured (FILES_SIGNING_SECRET).
         </Notice>
       ) : null}
-      <nav aria-label="Build status" className="flex flex-wrap gap-2.5">
+      <section aria-label="The last 7 days">
+        <MiniStats
+          columns={5}
+          items={[
+            { label: "Queued, 7 days", value: week.queued, href: "/admin/builds?status=queued" },
+            { label: "Building", value: week.running, href: "/admin/builds?status=building" },
+            { label: "Didn't finish", value: week.failed, href: "/admin/builds?status=failed", tone: week.failed ? "danger" : "neutral" },
+            { label: "Ready", value: week.ready, href: "/admin/builds?status=ready", tone: "success" },
+            { label: "Success rate", value: week.successRate === null ? "–" : `${week.successRate}%` },
+          ]}
+        />
+      </section>
+      <nav aria-label="Build status" className={tabsBox}>
         {TABS.map((tab) => (
           <Link
             key={tab.id}
             href={`/admin/builds?status=${tab.id}`}
             aria-current={status === tab.id ? "page" : undefined}
-            className={`flex h-9 items-center rounded-[18px] px-3.5 text-sm no-underline ${
-              status === tab.id ? "bg-midnight font-semibold text-white hover:text-white" : "border border-line bg-white text-midnight hover:border-midnight hover:text-midnight"
-            }`}
+            className={tabClass(status === tab.id)}
           >
             {tab.label}
           </Link>
@@ -84,7 +99,7 @@ export default async function BuildQueuePage({ searchParams }: PageProps<"/admin
       </nav>
       <section aria-label="Builds" className="relative overflow-x-auto rounded-2xl border border-line bg-white">
         {rows.length === 0 ? (
-          <p className="m-0 p-6 text-[15px] text-muted">No builds here.</p>
+          <EmptyRow>No builds here.</EmptyRow>
         ) : (
           <table className="w-full min-w-[980px] border-collapse text-sm">
             <thead>

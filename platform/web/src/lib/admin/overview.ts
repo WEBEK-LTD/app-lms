@@ -163,3 +163,62 @@ export function hostedUsage(apps: Pick<App, "id" | "backend">[], usersByApp: Rec
   const hosted = apps.filter((a) => a.backend === "hosted");
   return { apps: hosted.length, users: hosted.reduce((sum, a) => sum + (usersByApp[a.id] ?? 0), 0) };
 }
+
+/** How much `now` differs from `before`, in percent (one decimal); null when there was nothing before. */
+export function changePercent(now: number, before: number): number | null {
+  if (before <= 0) return null;
+  return Math.round(((now - before) / before) * 1000) / 10;
+}
+
+export interface BuildDay {
+  /** YYYY-MM-DD, UTC. */
+  day: string;
+  ready: number;
+  failed: number;
+  /** Queued or building now. */
+  open: number;
+}
+
+/** Builds queued on each of the last `days` days (today last), by their status now. */
+export function buildsByDay(builds: Pick<Build, "status" | "createdAt">[], now: Date, days = 14): BuildDay[] {
+  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const list: BuildDay[] = Array.from({ length: days }, (_, i) => ({ day: new Date(today - (days - 1 - i) * DAY_MS).toISOString().slice(0, 10), ready: 0, failed: 0, open: 0 }));
+  const index = new Map(list.map((d, i) => [d.day, i]));
+  for (const b of builds) {
+    if (b.createdAt.getTime() > now.getTime()) continue;
+    const i = index.get(b.createdAt.toISOString().slice(0, 10));
+    if (i === undefined) continue;
+    const d = list[i]!;
+    if (b.status === "ready") d.ready += 1;
+    else if (b.status === "failed") d.failed += 1;
+    else if (b.status === "queued" || b.status === "building") d.open += 1;
+  }
+  return list;
+}
+
+/** Sign-ups in each of the last `weeks` weeks of 7 days, ending now (the latest week last). */
+export function signUpsByWeek(rows: Pick<ClientRow, "client">[], now: Date, weeks = 12): number[] {
+  const counts = new Array<number>(weeks).fill(0);
+  const end = now.getTime();
+  for (const row of rows) {
+    const at = row.client.createdAt.getTime();
+    if (at > end) continue;
+    const back = Math.floor((end - at) / (7 * DAY_MS));
+    if (back < weeks) counts[weeks - 1 - back]! += 1;
+  }
+  return counts;
+}
+
+/** The currency with the most revenue in the last 12 months (plans and commission), for the Overview's chart. */
+export function mainCurrency(money: Revenue): CatalogCurrency | null {
+  let best: CatalogCurrency | null = null;
+  let most = -1;
+  for (const c of money.currencies) {
+    const total = (money.last12Months[c]?.plans ?? 0) + (money.last12Months[c]?.commission ?? 0);
+    if (total > most) {
+      best = c;
+      most = total;
+    }
+  }
+  return best;
+}
