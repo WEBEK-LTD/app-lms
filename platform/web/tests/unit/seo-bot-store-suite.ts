@@ -21,6 +21,7 @@ export function seoBotStoreSuite(store: () => DataStore) {
     locked: false,
     noindex: false,
     noSitemap: false,
+    focusKeyword: null,
     ...patch,
   });
   const change = (patch: Partial<Omit<SeoChange, "id">> = {}): Omit<SeoChange, "id"> => ({
