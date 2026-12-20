@@ -39,7 +39,7 @@ import type { AnalyticsDailyRecord, AnalyticsDailyRow, AnalyticsEventRow, Analyt
 import type { AppAuthKey, AppLayoutRecord, AppLayoutVersion, AppLayoutVersionSummary, OwnFont, PendingPayment, SavedSection, StudioTemplate, StudioDesign, StoreProduct, StorePurchaseRecord, StorePurchaseEvent, StoreBillingItem, BillingSession } from "./types";
 import type { CampaignSend, HostedCart, HostedOrderWatch, NotificationCampaign, NotificationCampaignPatch, NotificationCampaignStatus } from "./types";
 import type { LoyaltyEntry, LoyaltyReason } from "./types";
-import type { AppStory, GiftOccasion, StoreDelivery, StoreFlashSale, StorePlatformOrder, StorePlatformOrderStatus } from "./types";
+import type { AppStory, GiftOccasion, StoreDelivery, StoreFlashSale, StoreOffer, StorePlatformOrder, StorePlatformOrderStatus } from "./types";
 import type { AppFirebaseApp, FirebaseAppPlatform, FirebaseAppVariant, FirebaseProject, PlatformKeyPurpose, PlatformSigningKey } from "./types";
 import { firebaseAppOrder } from "../firebase/order";
 import type {
@@ -1338,6 +1338,39 @@ export class MemoryStore implements DataStore {
     if (patch.code !== undefined && this.catalogCoupons.some((c) => c.appId === appId && c.id !== id && c.code === patch.code)) return false;
     Object.assign(found, clone(patch));
     return true;
+  }
+
+  // 289.14 "Buy X, get Y" offers
+
+  private storeOffers: StoreOffer[] = [];
+  private nextStoreOfferId = 1;
+
+  async listStoreOffers(appId: string): Promise<StoreOffer[]> {
+    return this.storeOffers.filter((o) => o.appId === appId).map(clone).sort((a, b) => b.id - a.id);
+  }
+
+  async getStoreOffer(appId: string, id: number): Promise<StoreOffer | null> {
+    const found = this.storeOffers.find((o) => o.appId === appId && o.id === id);
+    return found ? clone(found) : null;
+  }
+
+  async createStoreOffer(input: Omit<StoreOffer, "id">): Promise<StoreOffer> {
+    const offer: StoreOffer = { ...clone(input), id: this.nextStoreOfferId++ };
+    this.storeOffers.push(offer);
+    return clone(offer);
+  }
+
+  async updateStoreOffer(appId: string, id: number, patch: Partial<Omit<StoreOffer, "id" | "appId" | "createdAt">>): Promise<boolean> {
+    const found = this.storeOffers.find((o) => o.appId === appId && o.id === id);
+    if (!found) return false;
+    Object.assign(found, clone(patch));
+    return true;
+  }
+
+  async deleteStoreOffer(appId: string, id: number): Promise<boolean> {
+    const before = this.storeOffers.length;
+    this.storeOffers = this.storeOffers.filter((o) => !(o.appId === appId && o.id === id));
+    return this.storeOffers.length < before;
   }
 
   // 131 The flower shop

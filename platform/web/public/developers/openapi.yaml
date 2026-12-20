@@ -4453,6 +4453,12 @@ paths:
         Checks the app's cart against the shop: current prices, stock and
         quantity limits. Nothing is saved. Shipping, taxes and coupons are
         added on the site's checkout.
+
+        Roadmap 289.14. In a shop whose products are kept in Yallapp, the
+        owner's "Buy X, get Y" offers apply by themselves, without a code:
+        `offers` has what each one saves and the lines it touched, and the
+        coupon applies to what they leave. Each product carries the badge of
+        its best offer (`ProductSummary.offer`).
       security: [{}, { bearerAuth: [] }]
       parameters:
         - $ref: '#/components/parameters/DisplayCurrency'
@@ -4562,6 +4568,10 @@ paths:
         that sends nothing, or a store that can't now (its gateway doesn't take
         its currency, Yallapp can't be reached), gets the platform's checkout
         as before, with `payment: platform` when the app asked.
+
+        Roadmap 289.14. The "Buy X, get Y" offers the cart showed are priced
+        again and come off the order before the coupon; the order keeps them
+        (`Order.amounts.offers`).
       security: [{}, { bearerAuth: [] }]
       parameters:
         - $ref: '#/components/parameters/DisplayCurrency'
@@ -16312,6 +16322,16 @@ components:
           required: [subtotal, discount, points, shipping, slot_fee, fees, tax, total]
           properties:
             subtotal: { type: string, example: MAD 480.00 }
+            offers:
+              type: array
+              description: "289.14 Each \"Buy X, get Y\" offer the order had (`StoreOffer`), named in the language asked for, and what it took off; they come off the subtotal before `discount`. Missing: none (and on older servers)."
+              items:
+                type: object
+                required: [id, label, amount]
+                properties:
+                  id: { type: integer }
+                  label: { type: string, example: "Buy 2, get 1 free" }
+                  amount: { type: string, example: MAD 120.00 }
             discount:
               type: [object, 'null']
               description: The coupon and what it took off; null without one.
@@ -17237,6 +17257,57 @@ components:
         title: { type: string, description: "168 A flash sale's name as the owner wrote it; missing for the source's own sale.", example: Eid roses }
         titles: { type: [object, 'null'], description: "168 Its name in the app's other languages, as the owner wrote them.", additionalProperties: { type: string, maxLength: 40 } }
 
+    ProductOffer:
+      type: object
+      description: |
+        Roadmap 289.14. A "Buy X, get Y" offer on the product, for its badge:
+        buy `buy` (2–10) and get `get` (1–10) more at `percent` off (100:
+        free), the cheapest of them. `label` names it in the language asked
+        for ("Buy 2, get 1 free"). The cart applies it by itself, no code
+        (`Cart.offers`). With several, the one that gives most. Missing: none.
+      required: [id, buy, get, percent, label, ends_at]
+      properties:
+        id: { type: integer }
+        buy: { type: integer, minimum: 2, maximum: 10, example: 2 }
+        get: { type: integer, minimum: 1, maximum: 10, example: 1 }
+        percent: { type: integer, minimum: 1, maximum: 100, description: "The share off the units got; 100 is free.", example: 100 }
+        label: { type: string, maxLength: 60, example: "Buy 2, get 1 free" }
+        ends_at: { type: [string, 'null'], format: date-time, description: "When it ends; null without an end." }
+
+    CartOffer:
+      type: object
+      description: |
+        Roadmap 289.14. A "Buy X, get Y" offer the cart applied: what it took
+        off and the lines it touched (`line`: the index in `Cart.lines`). The
+        cheapest qualifying units are discounted; with several offers each
+        unit goes to the one that saves most, and never to two. The coupon
+        applies to what the offers leave.
+      required: [id, buy, get, percent, label, saving, saving_amount, currency, lines]
+      properties:
+        id: { type: integer }
+        buy: { type: integer, minimum: 2, maximum: 10 }
+        get: { type: integer, minimum: 1, maximum: 10 }
+        percent: { type: integer, minimum: 1, maximum: 100 }
+        label: { type: string, maxLength: 60, example: "Buy 2, get 1 free" }
+        saving: { type: string, description: "Formatted, as the cart's `subtotal`.", example: ₺150.00 }
+        saving_amount: { type: string, example: '150.00' }
+        currency: { type: string, pattern: '^[A-Z]{3}$', example: TRY }
+        display: { $ref: '#/components/schemas/DisplayMoney' }
+        lines:
+          type: array
+          items:
+            type: object
+            required: [line, product_id, variation_id, units, saving, saving_amount, currency]
+            properties:
+              line: { type: integer, minimum: 0, description: "The line's index in `Cart.lines`." }
+              product_id: { type: integer }
+              variation_id: { type: [integer, 'null'] }
+              units: { type: integer, minimum: 1, description: "Its units discounted." }
+              saving: { type: string, example: ₺150.00 }
+              saving_amount: { type: string, example: '150.00' }
+              currency: { type: string, pattern: '^[A-Z]{3}$' }
+              display: { $ref: '#/components/schemas/DisplayMoney' }
+
     FlashSale:
       type: object
       required: [id, title, starts_at, ends_at, live, remaining, products]
@@ -17509,6 +17580,7 @@ components:
             id: { type: integer }
             name: { type: string }
             logo: { type: [string, 'null'], format: uri }
+        offer: { $ref: '#/components/schemas/ProductOffer' }
     StoreVendor:
       type: object
       description: "Roadmap 289. A boutique selling in a store (`GET /store/vendors`)."
@@ -17840,6 +17912,12 @@ components:
         subtotal: { type: string, description: "Formatted, before shipping, taxes and coupons.", example: ₺900.00 }
         subtotal_amount: { type: string, example: '900.00' }
         currency: { type: string, example: TRY }
+        offers:
+          type: array
+          description: "Roadmap 289.14. The \"Buy X, get Y\" offers applied by themselves, each with what it saves and its lines. Missing: none applies (and on older servers)."
+          items: { $ref: '#/components/schemas/CartOffer' }
+        offers_discount: { type: string, description: "289.14 Formatted: what all of `offers` take off the subtotal, before the coupon. Missing: none.", example: ₺150.00 }
+        offers_discount_amount: { type: string, example: '150.00' }
         coupon:
           type: [object, 'null']
           description: >-
@@ -17867,7 +17945,7 @@ components:
           type: [string, 'null']
           description: "91.5 The tax's name and rate as the shop wrote it, for `tax` and `tax_included`; null for none."
           example: KDV 20%
-        total: { type: string, description: "Roadmap 91.1. Formatted: the subtotal less the discount, plus shipping and taxes when known. Missing on older servers.", example: ₺845.00 }
+        total: { type: string, description: "Roadmap 91.1. Formatted: the subtotal less the offers (289.14) and the discount, plus shipping and taxes when known. Missing on older servers.", example: ₺845.00 }
         total_amount: { type: string, example: '845.00' }
         discount_amount: { type: [string, 'null'], description: "161 The amounts of `discount`, `shipping`, `tax`, `tax_included` and `delivery_fee`, for the same in the customer's currency (`display`)." }
         shipping_amount: { type: [string, 'null'] }

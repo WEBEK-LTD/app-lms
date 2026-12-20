@@ -175,6 +175,8 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   catalog_products: "content",
   catalog_coupons: "content",
   store_flash_sales: "content",
+  // 289.14 "Buy X, get Y" offers
+  store_offers: "content",
   store_gift_occasions: "content",
   // 165 Dashboard › Stories
   app_stories: "content",

@@ -232,7 +232,7 @@ export const COPIERS: { tables: string[]; copy: Copier }[] = [
     },
   },
   {
-    tables: ["catalog_categories", "catalog_products", "catalog_coupons", "store_flash_sales", "store_gift_occasions"],
+    tables: ["catalog_categories", "catalog_products", "catalog_coupons", "store_flash_sales", "store_gift_occasions", "store_offers"],
     copy: async (ctx) => {
       const { store, now } = ctx;
       const to = ctx.to.id;
@@ -262,6 +262,11 @@ export const COPIERS: { tables: string[]; copy: Copier }[] = [
       for (const g of oldestFirst(await store.listGiftOccasions(ctx.from.id))) {
         await store.createGiftOccasion(u(ctx, { ...omit(g, "id"), appId: to }));
         count(ctx, "store_gift_occasions");
+      }
+      // 289.14 Its offers, on the copy's products and category (one whose products or category weren't copied applies to none).
+      for (const o of oldestFirst(await store.listStoreOffers(ctx.from.id))) {
+        await store.createStoreOffer({ ...omit(o, "id"), appId: to, productIds: idsIn(ctx, "catalog_products", o.productIds), categoryId: idIn(ctx, "catalog_categories", o.categoryId), createdAt: now, updatedAt: now });
+        count(ctx, "store_offers");
       }
     },
   },

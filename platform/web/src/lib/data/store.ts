@@ -27,7 +27,7 @@ import type {
 // 106.12 Studio Market discounts
 import type { MarketDiscount, MarketDiscountKind } from "./types";
 import type { SiteOrder, SiteOrderGroup, SiteOrderInput } from "./site-order-types";
-import type { AppStory, GiftOccasion, StoreDelivery, StoreFlashSale, StorePlatformOrder, StorePlatformOrderStatus } from "./types";
+import type { AppStory, GiftOccasion, StoreDelivery, StoreFlashSale, StoreOffer, StorePlatformOrder, StorePlatformOrderStatus } from "./types";
 import type {
   Activation,
   App,
@@ -895,6 +895,14 @@ export interface DataStore {
   useCatalogCoupon(appId: string, id: number): Promise<boolean>;
   /** 131 Changes a coupon's terms; false when another of the shop's coupons has the new code. */
   updateCatalogCoupon(appId: string, id: number, patch: Partial<Omit<CatalogCoupon, "id" | "appId" | "usedCount" | "createdAt">>): Promise<boolean>;
+  // 289.14 "Buy X, get Y" offers of a shop without a website.
+  /** Newest first. */
+  listStoreOffers(appId: string): Promise<StoreOffer[]>;
+  getStoreOffer(appId: string, id: number): Promise<StoreOffer | null>;
+  createStoreOffer(input: Omit<StoreOffer, "id">): Promise<StoreOffer>;
+  /** False when the shop has no such offer. */
+  updateStoreOffer(appId: string, id: number, patch: Partial<Omit<StoreOffer, "id" | "appId" | "createdAt">>): Promise<boolean>;
+  deleteStoreOffer(appId: string, id: number): Promise<boolean>;
   // 131 The flower shop: flash sales, and the deliveries asked for in the app.
   /** Newest first. */
   listFlashSales(appId: string): Promise<StoreFlashSale[]>;

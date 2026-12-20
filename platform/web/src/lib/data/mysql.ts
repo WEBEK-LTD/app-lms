@@ -137,7 +137,7 @@ import { rentalHoldsOn, testDriveWindow } from "../showroom/holds";
 import { inquiryData, rentalData, sellData, testDriveData, vehicleData, type ShowroomInquiryData, type ShowroomRentalData, type ShowroomSellData, type ShowroomTestDriveData, type ShowroomVehicleData } from "../showroom/rows";
 import { alertData, bookingColumns, bookingData, flightData, hotelData, reviewData, roomData, type TravelAlertData, type TravelBookingData, type TravelFlightData, type TravelHotelData, type TravelReviewData, type TravelRoomData } from "../travel/rows";
 import type { AppDeletion, AppDeletionStatus, AppMoveRequest, AppMoveStatus, KeptBillingRecord } from "./types";
-import type { AppStory, GiftOccasion, StoreDelivery, StoreFlashSale, StorePlatformOrder, StorePlatformOrderStatus } from "./types";
+import type { AppStory, GiftOccasion, StoreDelivery, StoreFlashSale, StoreOffer, StorePlatformOrder, StorePlatformOrderStatus } from "./types";
 import type { AppFirebaseApp, FirebaseAppPlatform, FirebaseAppVariant, FirebaseProject, PlatformKeyPurpose, PlatformSigningKey } from "./types";
 import { firebaseAppOrder } from "../firebase/order";
 import type { CourierAccount, CourierChallenge, CourierDevice, CourierDevicePatch } from "./types";
@@ -1657,6 +1657,37 @@ export class MysqlStore implements DataStore {
       if (errorCode(error) === "ER_DUP_ENTRY") return false;
       throw error;
     }
+  }
+
+  // 289.14 "Buy X, get Y" offers
+
+  async listStoreOffers(appId: string): Promise<StoreOffer[]> {
+    const t = schema.storeOffers;
+    return this.run((db) => db.select().from(t).where(eq(t.appId, appId)).orderBy(desc(t.id)));
+  }
+
+  async getStoreOffer(appId: string, id: number): Promise<StoreOffer | null> {
+    const t = schema.storeOffers;
+    const [row] = await this.run((db) => db.select().from(t).where(and(eq(t.appId, appId), eq(t.id, id))).limit(1));
+    return row ?? null;
+  }
+
+  async createStoreOffer(input: Omit<StoreOffer, "id">): Promise<StoreOffer> {
+    const [result] = await this.run((db) => db.insert(schema.storeOffers).values(input));
+    return { ...input, id: Number(result.insertId) };
+  }
+
+  async updateStoreOffer(appId: string, id: number, patch: Partial<Omit<StoreOffer, "id" | "appId" | "createdAt">>): Promise<boolean> {
+    const t = schema.storeOffers;
+    if (!(await this.getStoreOffer(appId, id))) return false;
+    if (Object.keys(patch).length > 0) await this.run((db) => db.update(t).set(patch).where(and(eq(t.appId, appId), eq(t.id, id))));
+    return true;
+  }
+
+  async deleteStoreOffer(appId: string, id: number): Promise<boolean> {
+    const t = schema.storeOffers;
+    const [result] = await this.run((db) => db.delete(t).where(and(eq(t.appId, appId), eq(t.id, id))));
+    return result.affectedRows > 0;
   }
 
   // 131 The flower shop

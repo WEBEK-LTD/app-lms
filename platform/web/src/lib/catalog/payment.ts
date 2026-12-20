@@ -27,6 +27,7 @@ import { PaymentError } from "../payments/errors";
 import { approvePaymentItem, IyzicoError } from "../payments/iyzico";
 import { confirmCheckout, startCheckout, type CheckoutLine, type ProviderUrls } from "../payments/provider";
 import { spreadDiscount } from "./coupons";
+import { offerLabel, providerLineCents } from "./offers";
 import { formatCents } from "./money";
 import { getDashT } from "@/i18n/dashboard";
 import { formatDate } from "@/i18n/format";
@@ -153,10 +154,8 @@ export async function startPayment(
   await checkTicketHold(deps.store, deps.app, order, deps.now);
   const tickets = deps.app.connector?.kind === "events";
   // 91.1 A coupon's discount (91.4 and the points') comes off the products, so the lines add up to what is charged.
-  const lineCents = spreadDiscount(
-    order.lines.map((l) => l.unitCents * l.quantity),
-    (order.discountCents ?? 0) + (order.points?.discountCents ?? 0),
-  );
+  // 289.14 Each line less what its "Buy X, get Y" offers took off it first.
+  const lineCents = providerLineCents(order.lines, (order.discountCents ?? 0) + (order.points?.discountCents ?? 0), spreadDiscount);
   const lines: CheckoutLine[] = order.lines.map((l, i) => ({
     id: `${l.productId}-${i}`,
     name: l.quantity > 1 && account.provider !== "iyzico" ? `${l.name} × ${l.quantity}` : l.name,
@@ -384,6 +383,8 @@ export function newOrderMailValues(order: CatalogOrder, appName: string, dashboa
   const discount = (amount: string) =>
     lang === "en" ? `Coupon ${order.couponCode}: -${amount}` : t("emails.coupon", { code: order.couponCode ?? "", amount });
   const points = (n: number, amount: string) => (lang === "en" ? `Loyalty points (${n}): -${amount}` : t("emails.points", { points: String(n), amount }));
+  // 289.14 Each "Buy X, get Y" offer and what it took off.
+  const offer = (label: string, amount: string) => (lang === "en" ? `${label}: -${amount}` : t("emails.offer", { offer: label, amount }));
   const c = order.customer;
   return {
     app_name: appName,
@@ -392,6 +393,7 @@ export function newOrderMailValues(order: CatalogOrder, appName: string, dashboa
     order_lines: [
       // 26 A dish's options in brackets, and how a restaurant's order is collected.
       ...order.lines.map((l) => `${l.name}${l.options?.length ? ` (${optionsText(l)})` : ""} × ${l.quantity}: ${money(l.unitCents * l.quantity)}`),
+      ...(order.offers ?? []).filter((o) => o.cents > 0).map((o) => offer(offerLabel(o, lang), money(o.cents))),
       ...(order.discountCents ? [discount(money(order.discountCents))] : []),
       ...(order.points?.discountCents ? [points(order.points.used, money(order.points.discountCents))] : []),
       ...(order.shippingCents > 0 ? [shipping(money(order.shippingCents))] : []),

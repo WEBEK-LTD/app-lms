@@ -34,6 +34,8 @@ export const en = {
   shipping: "Shipping {amount}",
   // 91.1
   coupon: "Coupon {code} -{amount}",
+  // 289.14 A "Buy X, get Y" offer the order had.
+  offer: "{offer} -{amount}",
   soldThrough: "Sold through Yallapp: commission {commission}, your share <b>{share}</b>.",
   releasedIyzico: "Released for payout on {date}; iyzico pays it to your IBAN.",
   releasedYallapp: "Released for payout on {date}; Yallapp transfers it to your IBAN.",
@@ -317,6 +319,7 @@ export const ar: Messages = {
   paidOn: "دُفع في {date}",
   shipping: "الشحن {amount}",
   coupon: "القسيمة {code} -{amount}",
+  offer: "{offer} -{amount}",
   soldThrough: "بيع عبر Yallapp: العمولة {commission}، وحصتك <b>{share}</b>.",
   releasedIyzico: "أُتيح للصرف في {date}؛ ويدفعه iyzico إلى الآيبان الخاص بك.",
   releasedYallapp: "أُتيح للصرف في {date}؛ ويحوّله Yallapp إلى الآيبان الخاص بك.",
@@ -587,6 +590,7 @@ export const tr: Messages = {
   paidOn: "Ödendi: {date}",
   shipping: "Kargo {amount}",
   coupon: "Kupon {code} -{amount}",
+  offer: "{offer} -{amount}",
   soldThrough: "Yallapp üzerinden satıldı: komisyon {commission}, payınız <b>{share}</b>.",
   releasedIyzico: "{date} tarihinde ödemeye bırakıldı; iyzico IBAN'ınıza öder.",
   releasedYallapp: "{date} tarihinde ödemeye bırakıldı; Yallapp IBAN'ınıza aktarır.",

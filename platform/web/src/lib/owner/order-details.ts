@@ -7,6 +7,7 @@ import type {
 } from "../data/types";
 import { orderDeliveryJson } from "../selling/gifts";
 import { bouquetPartJson } from "../selling/bouquet";
+import { offerLabel } from "../catalog/offers";
 import type { Lang } from "@/i18n/config";
 import { money } from "./sales";
 
@@ -255,11 +256,14 @@ export function orderLinesJson(
   });
 }
 
-/** `Order.amounts`: the products, the coupon and points taken off, the shipping (with the slot's fee), the tax, the total. */
-export function orderAmountsJson(order: CatalogOrder) {
+/** `Order.amounts`: the products, 289.14 the offers, the coupon and points taken off, the shipping (with the slot's fee), the tax, the total. */
+export function orderAmountsJson(order: CatalogOrder, lang?: Lang) {
   const m = (cents: number) => money(cents, order.currency);
+  const offers = (order.offers ?? []).filter((o) => o.cents > 0);
   return {
     subtotal: m(order.subtotalCents),
+    // 289.14 Each "Buy X, get Y" offer and what it took off, before the coupon; only on an order that had some.
+    ...(offers.length ? { offers: offers.map((o) => ({ id: o.offerId, label: offerLabel(o, lang), amount: m(o.cents) })) } : {}),
     discount: order.discountCents
       ? { code: order.couponCode ?? null, amount: m(order.discountCents) }
       : null,

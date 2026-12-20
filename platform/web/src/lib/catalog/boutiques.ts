@@ -51,12 +51,13 @@ export function partCommission(subtotalCents: number, vendor: Pick<Restaurant, "
   return Math.max(0, Math.min(subtotalCents, cents));
 }
 
-/** Each boutique's part of an order's lines, in the order its first line comes; null when no line is a boutique's. */
+/** Each boutique's part of an order's lines (289.14 after their offers), in the order its first line comes; null when no line is a boutique's. */
 export function vendorPartsOf(lines: readonly CatalogOrderLine[], vendors: ReadonlyMap<number, Pick<Restaurant, "id" | "name" | "commissionBp" | "commissionFixed">>, now: Date): CatalogVendorPart[] | null {
   const subtotals = new Map<number, number>();
   for (const line of lines) {
     if (line.vendorId == null || !vendors.has(line.vendorId)) continue;
-    subtotals.set(line.vendorId, (subtotals.get(line.vendorId) ?? 0) + line.unitCents * line.quantity);
+    // 289.14 Less what "Buy X, get Y" offers took off its lines: what the customer pays for them.
+    subtotals.set(line.vendorId, (subtotals.get(line.vendorId) ?? 0) + line.unitCents * line.quantity - (line.offerCents ?? 0));
   }
   if (subtotals.size === 0) return null;
   return [...subtotals].map(([vendorId, subtotalCents]) => {
@@ -142,7 +143,8 @@ export interface BoutiqueOrderView {
   paidAt: Date;
   orderStatus: CatalogOrder["status"];
   customer: { firstName: string; city: string };
-  lines: { productId: number; name: string; quantity: number; unitCents: number; totalCents: number; imageAssetId: string | null }[];
+  /** 289.14 `totalCents` after the line's offers, `offerCents` what they took off it (0: none). */
+  lines: { productId: number; name: string; quantity: number; unitCents: number; totalCents: number; offerCents: number; imageAssetId: string | null }[];
   part: CatalogVendorPart;
   status: CatalogVendorPartStatus;
   next: CatalogVendorPartStatus[];
@@ -161,7 +163,7 @@ export function boutiqueOrderView(order: CatalogOrder, vendorId: number, number:
     customer: { firstName: (order.customer?.name ?? "").trim().split(/\s+/)[0] ?? "", city: order.customer?.city ?? "" },
     lines: order.lines
       .filter((l) => l.vendorId === vendorId)
-      .map((l) => ({ productId: l.productId, name: l.name, quantity: l.quantity, unitCents: l.unitCents, totalCents: l.unitCents * l.quantity, imageAssetId: l.imageAssetId })),
+      .map((l) => ({ productId: l.productId, name: l.name, quantity: l.quantity, unitCents: l.unitCents, totalCents: l.unitCents * l.quantity - (l.offerCents ?? 0), offerCents: l.offerCents ?? 0, imageAssetId: l.imageAssetId })),
     part,
     status,
     next: order.status === "processing" || order.status === "completed" ? nextPartStatuses(status) : [],

@@ -30,6 +30,9 @@ import type {
   StorePlatformOrder,
   StorePlatformOrderStatus,
   StoreFlashSale,
+  // 289.14 "Buy X, get Y" offers
+  OrderOffer,
+  StoreOfferScope,
   AddonRule,
   ProductDetails,
   GiftOccasion,
@@ -1002,6 +1005,8 @@ export const catalogOrders = mysqlTable(
     customerCurrency: jsonText<OrderCustomerCurrency>("customer_currency"),
     // 289 Each boutique's part of it: subtotal, the owner's commission, status (JSON); null: no boutique lines.
     vendorParts: jsonDatedList<CatalogVendorPart[]>("vendor_parts", ["updatedAt"]),
+    // 289.14 The "Buy X, get Y" offers applied: their terms, what each took off and from which lines (JSON); null: none.
+    offers: jsonText<OrderOffer[]>("offers"),
   },
   (t) => [
     uniqueIndex("catalog_orders_token_unique").on(t.tokenHash),
@@ -1310,6 +1315,31 @@ export const catalogCoupons = mysqlTable(
     public: boolean("in_app").notNull().default(false),
   },
   (t) => [uniqueIndex("catalog_coupons_code_unique").on(t.appId, t.code)],
+);
+
+// 289.14 "Buy X, get Y" offers of a shop without a website, applied by themselves in the cart.
+export const storeOffers = mysqlTable(
+  "store_offers",
+  {
+    id: autoId("id").primaryKey(),
+    appId: id("app_id")
+      .notNull()
+      .references(() => apps.id, { onDelete: "cascade" }),
+    buy: int("buy").notNull(),
+    // The units got ("get" is kept out of SQL as a bare name).
+    get: int("get_units").notNull(),
+    percent: int("percent").notNull(),
+    scope: varchar("scope", { length: 10 }).notNull().$type<StoreOfferScope>(),
+    // The chosen products (JSON); empty for a category's or every product.
+    productIds: jsonText<number[]>("product_ids").notNull(),
+    categoryId: bigint("category_id", { mode: "number", unsigned: true }),
+    startsAt: time("starts_at"),
+    endsAt: time("ends_at"),
+    active: boolean("active").notNull().default(true),
+    createdAt: time("created_at").notNull(),
+    updatedAt: time("updated_at").notNull(),
+  },
+  (t) => [index("store_offers_app_idx").on(t.appId)],
 );
 
 // 131 The flower shop: flash sales of every store app, and the deliveries asked for in apps of connected shops.

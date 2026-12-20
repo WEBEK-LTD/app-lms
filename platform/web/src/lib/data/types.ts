@@ -2312,6 +2312,8 @@ export interface CatalogOrderLine {
   bouquet?: BouquetPart;
   /** 289 The boutique that sells it (from the product at checkout); null or missing: the store's own. */
   vendorId?: number | null;
+  /** 289.14 What "Buy X, get Y" offers took off this line (some of its units; `CatalogOrder.offers` says which); missing: nothing. */
+  offerCents?: number;
 }
 
 /** 289 Where a boutique's part of a store order is: it moves new → preparing → shipped → delivered, or is cancelled before it ships. */
@@ -2440,6 +2442,12 @@ export interface CatalogOrder {
   stageRefund?: OrderStageRefund | null;
   /** 289 Each boutique's part (its lines' subtotal, the owner's commission, its status), in the cart's order; null or missing: no boutique lines. */
   vendorParts?: CatalogVendorPart[] | null;
+  /**
+   * 289.14 The "Buy X, get Y" offers applied, each with what it took off the
+   * subtotal (before the coupon, which took its share of what was left);
+   * null or missing: none.
+   */
+  offers?: OrderOffer[] | null;
 }
 
 /**
@@ -2583,6 +2591,52 @@ export interface CatalogCoupon {
   startsAt?: Date | null;
   /** 131 Shown in the app (the coupon element, `GET /store/coupons`); missing: false. */
   public?: boolean;
+}
+
+/** 289.14 What a "Buy X, get Y" offer applies to: chosen products, one category (and its sub-categories), or every product. */
+export type StoreOfferScope = "products" | "category" | "all";
+
+/**
+ * 289.14 A "Buy X, get Y" offer of a shop without a website: buy `buy`
+ * units, get `get` more free (`percent` 100) or a share off. It applies by
+ * itself in the cart (no code), the cheapest qualifying units discounted,
+ * before a coupon (lib/catalog/offers.ts).
+ */
+export interface StoreOffer {
+  id: number;
+  appId: string;
+  /** 2–10 units bought. */
+  buy: number;
+  /** 1–10 units got. */
+  get: number;
+  /** 1–100 off each unit got; 100: free. */
+  percent: number;
+  scope: StoreOfferScope;
+  /** Its products (`scope` "products"); empty otherwise. */
+  productIds: number[];
+  /** Its category (`scope` "category"); null otherwise. */
+  categoryId: number | null;
+  /** On from that day (00:00 UTC, as a coupon's); null: from when it is made. */
+  startsAt: Date | null;
+  /** On until that day ends (23:59:59 UTC, as a coupon's); null: no end. */
+  endsAt: Date | null;
+  active: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+/** 289.14 An offer's terms (an order keeps them as they were). */
+export type StoreOfferTerms = Pick<StoreOffer, "buy" | "get" | "percent">;
+
+/**
+ * 289.14 An offer applied to an order: its terms then, what it took off,
+ * and from which lines (their index in `CatalogOrder.lines`), how many of
+ * each line's units and what it took off each line.
+ */
+export interface OrderOffer extends StoreOfferTerms {
+  offerId: number;
+  cents: number;
+  lines: { line: number; units: number; cents: number }[];
 }
 
 /**

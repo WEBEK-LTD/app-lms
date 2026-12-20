@@ -5879,6 +5879,16 @@ components:
           required: [subtotal, discount, points, shipping, tax, total]
           properties:
             subtotal: { $ref: '#/components/schemas/Money' }
+            offers:
+              type: array
+              description: "289.14 Each \"Buy X, get Y\" offer the order had (its words in the language asked for) and what it took off the subtotal, before the coupon. Missing: none (and on older servers)."
+              items:
+                type: object
+                required: [id, label, amount]
+                properties:
+                  id: { type: integer }
+                  label: { type: string, example: 'Buy 2, get 1 free' }
+                  amount: { $ref: '#/components/schemas/Money' }
             discount:
               type: [object, 'null']
               description: The coupon and what it took off.
