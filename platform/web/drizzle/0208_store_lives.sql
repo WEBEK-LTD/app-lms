@@ -34,5 +34,6 @@ ALTER TABLE `store_live_reminders` ADD CONSTRAINT `store_live_reminders_user_id_
 ALTER TABLE `store_lives` ADD CONSTRAINT `store_lives_app_id_apps_id_fk` FOREIGN KEY (`app_id`) REFERENCES `apps`(`id`) ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 CREATE INDEX `store_live_reminders_app_idx` ON `store_live_reminders` (`app_id`,`live_id`);--> statement-breakpoint
 CREATE INDEX `store_lives_app_idx` ON `store_lives` (`app_id`,`starts_at`);--> statement-breakpoint
+CREATE INDEX `store_lives_starts_idx` ON `store_lives` (`starts_at`);--> statement-breakpoint
 CREATE INDEX `store_lives_started_idx` ON `store_lives` (`started_at`);--> statement-breakpoint
 CREATE INDEX `store_lives_cancelled_idx` ON `store_lives` (`cancelled_at`);

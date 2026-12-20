@@ -1615,6 +1615,14 @@ export class MemoryStore implements DataStore {
       .map(clone);
   }
 
+  async listStoreLivesNeverStarted(from: Date, to: Date, limit: number): Promise<StoreLive[]> {
+    return this.storeLives
+      .filter((l) => l.startedAt === null && l.cancelledAt === null && l.endedAt === null && l.startsAt.getTime() > from.getTime() && l.startsAt.getTime() <= to.getTime())
+      .sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime() || a.id - b.id)
+      .slice(0, limit)
+      .map(clone);
+  }
+
   async addStoreLiveReminder(input: Omit<StoreLiveReminder, "id" | "notifiedAt">): Promise<void> {
     if (this.storeLiveReminders.some((r) => r.liveId === input.liveId && r.userId === input.userId)) return;
     if (!this.storeLives.some((l) => l.appId === input.appId && l.id === input.liveId)) throw new Error("No such live.");

@@ -30019,6 +30019,13 @@
             "started_at"
           ],
           "isUnique": false
+        },
+        "store_lives_starts_idx": {
+          "name": "store_lives_starts_idx",
+          "columns": [
+            "starts_at"
+          ],
+          "isUnique": false
         }
       },
       "foreignKeys": {

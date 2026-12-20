@@ -1455,7 +1455,7 @@ export const storeLives = mysqlTable(
     createdAt: time("created_at").notNull(),
     updatedAt: time("updated_at").notNull(),
   },
-  (t) => [index("store_lives_app_idx").on(t.appId, t.startsAt), index("store_lives_started_idx").on(t.startedAt), index("store_lives_cancelled_idx").on(t.cancelledAt)],
+  (t) => [index("store_lives_app_idx").on(t.appId, t.startsAt), index("store_lives_starts_idx").on(t.startsAt), index("store_lives_started_idx").on(t.startedAt), index("store_lives_cancelled_idx").on(t.cancelledAt)],
 );
 
 export const storeLiveReminders = mysqlTable(

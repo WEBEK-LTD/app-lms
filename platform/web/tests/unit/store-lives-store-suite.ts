@@ -121,6 +121,27 @@ export function storeLivesStoreSuite(make: () => DataStore) {
     expect((await s.listStoreLivesCancelled(at(-24), at(-12), 10)).map((l) => l.id)).toEqual([old.id]);
   });
 
+  it("289.17 finds the lives never put live, cancelled or ended, planned in a window, across shops, earliest first", async () => {
+    const s = make();
+    const app = await livesApp(s);
+    const other = await livesApp(s);
+    const at = (hours: number) => new Date(NOW.getTime() + hours * HOUR);
+    const older = await s.createStoreLive(liveOf(app.id, { startsAt: at(-40) }));
+    const second = await s.createStoreLive(liveOf(app.id, { startsAt: at(-13) }));
+    const first = await s.createStoreLive(liveOf(other.id, { startsAt: at(-30) }));
+    const edge = await s.createStoreLive(liveOf(app.id, { startsAt: at(-12) }));
+    // Put live, cancelled by the owner, ended, or planned later: never.
+    await s.createStoreLive(liveOf(app.id, { startsAt: at(-20), startedAt: at(-19) }));
+    await s.createStoreLive(liveOf(app.id, { startsAt: at(-20), cancelledAt: at(-25) }));
+    await s.createStoreLive(liveOf(app.id, { startsAt: at(-20), startedAt: at(-20), endedAt: at(-19) }));
+    await s.createStoreLive(liveOf(app.id, { startsAt: at(-11) }));
+    expect((await s.listStoreLivesNeverStarted(at(-36), at(-12), 10)).map((l) => l.id)).toEqual([first.id, second.id, edge.id]);
+    expect((await s.listStoreLivesNeverStarted(at(-36), at(-12), 1)).map((l) => l.id)).toEqual([first.id]);
+    // The window's start is left out.
+    expect((await s.listStoreLivesNeverStarted(at(-40), at(-30), 10)).map((l) => l.id)).toEqual([first.id]);
+    expect((await s.listStoreLivesNeverStarted(at(-48), at(-36), 10)).map((l) => l.id)).toEqual([older.id]);
+  });
+
   it("289.17 keeps each customer's reminder once per live, takes it back, counts it, and lets one run take it", async () => {
     const s = make();
     const app = await livesApp(s);

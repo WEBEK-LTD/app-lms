@@ -965,6 +965,8 @@ export interface DataStore {
   listStoreLivesStarted(from: Date, to: Date, limit: number): Promise<StoreLive[]>;
   /** Every app's lives the owner cancelled after `from` and by `to`, the earliest first (the reminders' job tells those who asked). */
   listStoreLivesCancelled(from: Date, to: Date, limit: number): Promise<StoreLive[]>;
+  /** Every app's lives never put live, cancelled or ended, planned to start after `from` and by `to`, the earliest first (the reminders' job tells those who asked about one not started in time). */
+  listStoreLivesNeverStarted(from: Date, to: Date, limit: number): Promise<StoreLive[]>;
   /** The customer's "Remind me" (asking again keeps the first). */
   addStoreLiveReminder(input: Omit<StoreLiveReminder, "id" | "notifiedAt">): Promise<void>;
   removeStoreLiveReminder(appId: string, liveId: number, userId: number): Promise<void>;

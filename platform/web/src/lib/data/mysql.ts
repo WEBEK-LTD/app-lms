@@ -1979,6 +1979,18 @@ export class MysqlStore implements DataStore {
     );
   }
 
+  async listStoreLivesNeverStarted(from: Date, to: Date, limit: number): Promise<StoreLive[]> {
+    const t = schema.storeLives;
+    return this.run((db) =>
+      db
+        .select()
+        .from(t)
+        .where(and(isNull(t.startedAt), isNull(t.cancelledAt), isNull(t.endedAt), gt(t.startsAt, from), lte(t.startsAt, to)))
+        .orderBy(asc(t.startsAt), asc(t.id))
+        .limit(limit),
+    );
+  }
+
   async addStoreLiveReminder(input: Omit<StoreLiveReminder, "id" | "notifiedAt">): Promise<void> {
     try {
       await this.run((db) => db.insert(schema.storeLiveReminders).values({ ...input, notifiedAt: null }));
