@@ -32,6 +32,8 @@ export async function CatalogTabs({ app }: { app: App }) {
         { href: "/dashboard/catalog", label: t("shop.statItems", { kind }), icon: restaurant ? "restaurant_menu" : "inventory_2", count: products.length },
         { href: "/dashboard/catalog/categories", label: t("shop.categories"), icon: "category", count: categories.length },
         { href: "/dashboard/catalog/coupons", label: t("shop.coupons"), icon: "local_offer", count: coupons.length },
+        // 289.15 The spin wheel, beside the coupons its prizes become.
+        { href: "/dashboard/catalog/wheel", label: t("wheel.tab"), icon: "donut_large" },
         // 210 The custom-order requests, the new ones counted.
         ...(restaurant ? [] : [{ href: "/dashboard/catalog/requests", label: t("shop.requests"), icon: "edit_note" as const, count: requests.length }]),
         ...(restaurant ? [{ href: "/dashboard/catalog/delivery", label: t("shop.pickupDelivery"), icon: "delivery_dining" as const }] : []),
