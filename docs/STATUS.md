@@ -4,9 +4,11 @@ The current state of the project: what is released in the code, what still
 needs checking against real services, and what a deployment needs.
 `docs/ROADMAP.md` is the plan; this file is the current state.
 
-Last updated: 15 December 2026.
+Last updated: 20 December 2026.
 
 ## Current release
+
+Business cards for NFC cards (roadmap 290): the cards open `https://yallapp.com.tr/card`, which lists every published card; each card is at `/card/<slug>` (and `/ar/card…`, `/tr/card…`), with Save contact as a vCard 3.0 at `/card/<slug>/contact.vcf`. The cards are the `cards` platform setting, edited in Admin › Settings › Business cards; Yallapp's own card is built in (its WhatsApp number and email from Contact details) until the team saves its own. A changed address keeps the old one as a redirect. The pages are noindex, out of the sitemap and without pixels. Not checked on real phones yet: saving the vCard on an iPhone (Safari) and an Android phone (Chrome), and the link preview WhatsApp shows.
 
 Yallapp Business's home-screen widgets (roadmap 275): Today now counts a WooCommerce shop's website orders (those in another currency converted at the platform's daily rates, shown "≈" with "Rates By Exchange Rate API" under them; left out when a currency has no rate), and Latest orders (the app's, the website's and the Studio's food, marketplace, shipment and ride orders, each opening its own screen), This week and Waiting (also on the iPhone's Lock Screen) join it on Android and iPhone, all from one `GET /widget` (additive `website`, `recent`, `week`, `other_currencies`, `converted`; the widget token stays read-only, for `/widget` alone). On iPhone the app keeps the latest figures in the App Group `group.tr.com.yallapp.business` so the widgets show them at once; the release build (`business_ipa`) turns App Groups on for `tr.com.yallapp.business` and `tr.com.yallapp.business.ShopWidget` and adds the entitlement only once both profiles carry the group, which the owner chooses for both App IDs in the Apple developer account (Identifiers › App Groups › Configure). Until then the widgets read for themselves as before.
 
