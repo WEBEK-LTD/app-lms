@@ -15214,4 +15214,112 @@ class OverlayLocalizations extends AppLocalizations {
   String wheelSemantics(String labels) =>
       overlay.format('wheelSemantics', {'labels': labels}) ??
       base.wheelSemantics(labels);
+
+  @override
+  String get shopLiveTitle =>
+      overlay.text('shopLiveTitle') ?? base.shopLiveTitle;
+
+  @override
+  String get shopLiveNowBadge =>
+      overlay.text('shopLiveNowBadge') ?? base.shopLiveNowBadge;
+
+  @override
+  String get shopLiveBannerText =>
+      overlay.text('shopLiveBannerText') ?? base.shopLiveBannerText;
+
+  @override
+  String get shopLiveBannerWatch =>
+      overlay.text('shopLiveBannerWatch') ?? base.shopLiveBannerWatch;
+
+  @override
+  String shopLiveBannerNext(String when) =>
+      overlay.format('shopLiveBannerNext', {'when': when}) ??
+      base.shopLiveBannerNext(when);
+
+  @override
+  String get shopLiveBannerDetails =>
+      overlay.text('shopLiveBannerDetails') ?? base.shopLiveBannerDetails;
+
+  @override
+  String get shopLiveStartsIn =>
+      overlay.text('shopLiveStartsIn') ?? base.shopLiveStartsIn;
+
+  @override
+  String shopLiveStartsAt(String when) =>
+      overlay.format('shopLiveStartsAt', {'when': when}) ??
+      base.shopLiveStartsAt(when);
+
+  @override
+  String get shopLiveStartingNow =>
+      overlay.text('shopLiveStartingNow') ?? base.shopLiveStartingNow;
+
+  @override
+  String get shopLiveUnitDays =>
+      overlay.text('shopLiveUnitDays') ?? base.shopLiveUnitDays;
+
+  @override
+  String get shopLiveUnitHours =>
+      overlay.text('shopLiveUnitHours') ?? base.shopLiveUnitHours;
+
+  @override
+  String get shopLiveUnitMinutes =>
+      overlay.text('shopLiveUnitMinutes') ?? base.shopLiveUnitMinutes;
+
+  @override
+  String get shopLiveUnitSeconds =>
+      overlay.text('shopLiveUnitSeconds') ?? base.shopLiveUnitSeconds;
+
+  @override
+  String get shopLiveRemindMe =>
+      overlay.text('shopLiveRemindMe') ?? base.shopLiveRemindMe;
+
+  @override
+  String get shopLiveRemindSignIn =>
+      overlay.text('shopLiveRemindSignIn') ?? base.shopLiveRemindSignIn;
+
+  @override
+  String get shopLiveReminded =>
+      overlay.text('shopLiveReminded') ?? base.shopLiveReminded;
+
+  @override
+  String get shopLiveRemindedHint =>
+      overlay.text('shopLiveRemindedHint') ?? base.shopLiveRemindedHint;
+
+  @override
+  String get shopLiveRemindOff =>
+      overlay.text('shopLiveRemindOff') ?? base.shopLiveRemindOff;
+
+  @override
+  String get shopLiveNowShowing =>
+      overlay.text('shopLiveNowShowing') ?? base.shopLiveNowShowing;
+
+  @override
+  String get shopLiveProducts =>
+      overlay.text('shopLiveProducts') ?? base.shopLiveProducts;
+
+  @override
+  String get shopLiveEndedTitle =>
+      overlay.text('shopLiveEndedTitle') ?? base.shopLiveEndedTitle;
+
+  @override
+  String get shopLiveEndedMessage =>
+      overlay.text('shopLiveEndedMessage') ?? base.shopLiveEndedMessage;
+
+  @override
+  String shopLiveOpenOn(String platform) =>
+      overlay.format('shopLiveOpenOn', {'platform': platform}) ??
+      base.shopLiveOpenOn(platform);
+
+  @override
+  String shopLiveVideoSemantics(String title) =>
+      overlay.format('shopLiveVideoSemantics', {'title': title}) ??
+      base.shopLiveVideoSemantics(title);
+
+  @override
+  String get shopLiveMissingTitle =>
+      overlay.text('shopLiveMissingTitle') ?? base.shopLiveMissingTitle;
+
+  @override
+  String get shopLiveMissingMessage =>
+      overlay.text('shopLiveMissingMessage') ?? base.shopLiveMissingMessage;
 }

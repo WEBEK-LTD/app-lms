@@ -14241,4 +14241,93 @@ class AppLocalizationsEn extends AppLocalizations {
   String wheelSemantics(String labels) {
     return 'Prize wheel: $labels';
   }
+
+  @override
+  String get shopLiveTitle => 'Live shopping';
+
+  @override
+  String get shopLiveNowBadge => 'Live now';
+
+  @override
+  String get shopLiveBannerText =>
+      'Watch and shop the products as we show them.';
+
+  @override
+  String get shopLiveBannerWatch => 'Watch';
+
+  @override
+  String shopLiveBannerNext(String when) {
+    return 'Next live: $when';
+  }
+
+  @override
+  String get shopLiveBannerDetails => 'Details';
+
+  @override
+  String get shopLiveStartsIn => 'Starts in';
+
+  @override
+  String shopLiveStartsAt(String when) {
+    return 'Starts $when';
+  }
+
+  @override
+  String get shopLiveStartingNow => 'Starting any moment now';
+
+  @override
+  String get shopLiveUnitDays => 'days';
+
+  @override
+  String get shopLiveUnitHours => 'hours';
+
+  @override
+  String get shopLiveUnitMinutes => 'min';
+
+  @override
+  String get shopLiveUnitSeconds => 'sec';
+
+  @override
+  String get shopLiveRemindMe => 'Remind me';
+
+  @override
+  String get shopLiveRemindSignIn => 'Sign in to be reminded';
+
+  @override
+  String get shopLiveReminded => 'We\'ll remind you';
+
+  @override
+  String get shopLiveRemindedHint =>
+      'You\'ll get a notification when it starts.';
+
+  @override
+  String get shopLiveRemindOff => 'Don\'t remind me';
+
+  @override
+  String get shopLiveNowShowing => 'Now showing';
+
+  @override
+  String get shopLiveProducts => 'In this live';
+
+  @override
+  String get shopLiveEndedTitle => 'This live has ended';
+
+  @override
+  String get shopLiveEndedMessage => 'You can still shop the products from it.';
+
+  @override
+  String shopLiveOpenOn(String platform) {
+    return 'Open on $platform';
+  }
+
+  @override
+  String shopLiveVideoSemantics(String title) {
+    return 'The live video: $title';
+  }
+
+  @override
+  String get shopLiveMissingTitle => 'This live isn\'t available';
+
+  @override
+  String get shopLiveMissingMessage =>
+      'It may have been removed. Have a look at the shop instead.';
 }

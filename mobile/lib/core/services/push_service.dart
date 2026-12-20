@@ -256,6 +256,10 @@ String pushTargetLocation(Map<String, dynamic> data) {
     case 'back_in_stock':
       final product = id('product_id');
       return product != null ? Paths.product(product) : Paths.shop;
+    // 289.17 A live the customer asked to be reminded of started.
+    case 'live_started':
+      final live = id('live_id');
+      return live != null ? Paths.shopLive(live) : Paths.shop;
     case 'study_reminder':
       return Paths.myCourses;
     // 112.5 A live class soon, an assignment graded or sent back.

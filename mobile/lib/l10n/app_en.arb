@@ -16086,5 +16086,129 @@
         "type": "String"
       }
     }
+  },
+  "shopLiveTitle": "Live shopping",
+  "@shopLiveTitle": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveNowBadge": "Live now",
+  "@shopLiveNowBadge": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveBannerText": "Watch and shop the products as we show them.",
+  "@shopLiveBannerText": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveBannerWatch": "Watch",
+  "@shopLiveBannerWatch": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveBannerNext": "Next live: {when}",
+  "@shopLiveBannerNext": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "shopLiveBannerDetails": "Details",
+  "@shopLiveBannerDetails": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveStartsIn": "Starts in",
+  "@shopLiveStartsIn": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveStartsAt": "Starts {when}",
+  "@shopLiveStartsAt": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "shopLiveStartingNow": "Starting any moment now",
+  "@shopLiveStartingNow": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveUnitDays": "days",
+  "@shopLiveUnitDays": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveUnitHours": "hours",
+  "@shopLiveUnitHours": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveUnitMinutes": "min",
+  "@shopLiveUnitMinutes": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveUnitSeconds": "sec",
+  "@shopLiveUnitSeconds": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveRemindMe": "Remind me",
+  "@shopLiveRemindMe": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveRemindSignIn": "Sign in to be reminded",
+  "@shopLiveRemindSignIn": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveReminded": "We'll remind you",
+  "@shopLiveReminded": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveRemindedHint": "You'll get a notification when it starts.",
+  "@shopLiveRemindedHint": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveRemindOff": "Don't remind me",
+  "@shopLiveRemindOff": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveNowShowing": "Now showing",
+  "@shopLiveNowShowing": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveProducts": "In this live",
+  "@shopLiveProducts": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveEndedTitle": "This live has ended",
+  "@shopLiveEndedTitle": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveEndedMessage": "You can still shop the products from it.",
+  "@shopLiveEndedMessage": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveOpenOn": "Open on {platform}",
+  "@shopLiveOpenOn": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.",
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "shopLiveVideoSemantics": "The live video: {title}",
+  "@shopLiveVideoSemantics": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "shopLiveMissingTitle": "This live isn't available",
+  "@shopLiveMissingTitle": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveMissingMessage": "It may have been removed. Have a look at the shop instead.",
+  "@shopLiveMissingMessage": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
   }
 }

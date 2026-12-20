@@ -1143,6 +1143,49 @@ class FakeApi implements YallappApi {
     return WheelSpin.fromJson(wheelSpins.removeAt(0));
   });
 
+  /// 289.17 The shop's lives (`GET /store/lives`); null: not found (an
+  /// older server).
+  Map<String, dynamic>? storeLives;
+
+  /// 289.17 Each live as `GET /store/lives/{id}` answers it.
+  final storeLive = <int, Map<String, dynamic>>{};
+
+  /// 289.17 The reminders asked for and taken back, in turn.
+  final liveReminders = <({int id, bool on})>[];
+
+  @override
+  Future<StoreLives> getStoreLives() => _answer('getStoreLives', () {
+    final json = storeLives;
+    if (json == null) {
+      throw const ApiException(
+        code: 'not_found',
+        message: 'Not found.',
+        statusCode: 404,
+      );
+    }
+    return StoreLives.fromJson(json);
+  });
+
+  @override
+  Future<StoreLive> getStoreLive(int id) => _answer('getStoreLive', () {
+    final json = storeLive[id];
+    if (json == null) {
+      throw const ApiException(
+        code: 'not_found',
+        message: 'Live not found.',
+        statusCode: 404,
+      );
+    }
+    return StoreLive.fromJson(json);
+  });
+
+  @override
+  Future<bool> setLiveReminder(int id, {required bool on}) =>
+      _answer('setLiveReminder', () {
+        liveReminders.add((id: id, on: on));
+        return on;
+      });
+
   /// 211 The last trade-in request sent.
   Map<String, String>? lastTradeIn;
 

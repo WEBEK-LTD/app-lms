@@ -22891,6 +22891,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Prize wheel: {labels}'**
   String wheelSemantics(String labels);
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Live shopping'**
+  String get shopLiveTitle;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Live now'**
+  String get shopLiveNowBadge;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch and shop the products as we show them.'**
+  String get shopLiveBannerText;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch'**
+  String get shopLiveBannerWatch;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Next live: {when}'**
+  String shopLiveBannerNext(String when);
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get shopLiveBannerDetails;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts in'**
+  String get shopLiveStartsIn;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts {when}'**
+  String shopLiveStartsAt(String when);
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting any moment now'**
+  String get shopLiveStartingNow;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get shopLiveUnitDays;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'hours'**
+  String get shopLiveUnitHours;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get shopLiveUnitMinutes;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'sec'**
+  String get shopLiveUnitSeconds;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me'**
+  String get shopLiveRemindMe;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to be reminded'**
+  String get shopLiveRemindSignIn;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll remind you'**
+  String get shopLiveReminded;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll get a notification when it starts.'**
+  String get shopLiveRemindedHint;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t remind me'**
+  String get shopLiveRemindOff;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Now showing'**
+  String get shopLiveNowShowing;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'In this live'**
+  String get shopLiveProducts;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'This live has ended'**
+  String get shopLiveEndedTitle;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'You can still shop the products from it.'**
+  String get shopLiveEndedMessage;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'Open on {platform}'**
+  String shopLiveOpenOn(String platform);
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'The live video: {title}'**
+  String shopLiveVideoSemantics(String title);
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'This live isn\'t available'**
+  String get shopLiveMissingTitle;
+
+  /// 289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been removed. Have a look at the shop instead.'**
+  String get shopLiveMissingMessage;
 }
 
 class _AppLocalizationsDelegate

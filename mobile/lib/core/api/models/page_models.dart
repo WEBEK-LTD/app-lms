@@ -2320,6 +2320,9 @@ enum StudioNodeType {
   // 289.15 The shop's spin wheel as a banner opening its screen (its `text`
   // the title); nothing while the wheel isn't open.
   spinWheel,
+  // 289.17 The shop's live shopping as a banner opening the live (its `text`
+  // the title): "Live now" or the next live's time; nothing without one.
+  liveShopping,
 }
 
 /// 228 The product page's elements' types (`StudioNode.productPart`).

@@ -809,6 +809,20 @@ abstract class YallappApi {
   /// `details.next_spin_at`), `wheel_closed` (409) and `rate_limited` (429).
   Future<WheelSpin> spinStoreWheel();
 
+  /// 289.17 The shop's lives (`GET /store/lives`): live now first, then the
+  /// upcoming, then the last few ended; whether the signed-in customer asked
+  /// to be reminded of each. Not found, or none, for a shop without them.
+  Future<StoreLives> getStoreLives();
+
+  /// 289.17 One live (`GET /store/lives/{id}`): its player, its products and,
+  /// while it is on, the product the owner shows now.
+  Future<StoreLive> getStoreLive(int id);
+
+  /// 289.17 "Remind me" when a live starts ([on]), or not
+  /// (`POST`/`DELETE /me/lives/{id}/reminder`): whether the customer will be
+  /// reminded. Throws `live_started` and `live_ended` (409).
+  Future<bool> setLiveReminder(int id, {required bool on});
+
   /// 211 Sends a trade-in request (the old device, its grade and how to
   /// reach the customer); the answer is the shop's estimate, formatted.
   /// `invalid_answers` carries a message for each field to change.
@@ -2760,6 +2774,24 @@ class HttpYallappApi implements YallappApi {
     _required,
     (data) => WheelSpin.fromJson(asJson(data)),
     body: const <String, Object?>{},
+  );
+
+  @override
+  Future<StoreLives> getStoreLives() =>
+      // Signed in when the customer is: the lives they asked to be reminded of.
+      _get('/store/lives', _optional, StoreLives.fromJson);
+
+  @override
+  Future<StoreLive> getStoreLive(int id) =>
+      _get('/store/lives/$id', _optional, StoreLive.fromJson);
+
+  @override
+  Future<bool> setLiveReminder(int id, {required bool on}) => _send(
+    on ? 'POST' : 'DELETE',
+    '/me/lives/$id/reminder',
+    _required,
+    (data) => boolOr(asJson(data), 'reminded', on),
+    body: on ? const <String, Object?>{} : null,
   );
 
   @override

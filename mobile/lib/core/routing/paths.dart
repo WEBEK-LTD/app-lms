@@ -275,6 +275,10 @@ abstract final class Paths {
 
   /// 289.15 The shop's spin wheel.
   static const wheel = '/wheel';
+
+  /// 289.17 A shop's live (its video on YouTube or Facebook, its products).
+  /// Not `/live/`: that is a course's live class.
+  static String shopLive(int id) => '/shop-live/$id';
   static String service(int id) => '/service/$id';
   static String appointment(int id) => '/appointment/$id';
   static String listing(int id) => '/listing/$id';

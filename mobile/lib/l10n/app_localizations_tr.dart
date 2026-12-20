@@ -14125,4 +14125,93 @@ class AppLocalizationsTr extends AppLocalizations {
   String wheelSemantics(String labels) {
     return 'Ödül çarkı: $labels';
   }
+
+  @override
+  String get shopLiveTitle => 'Canlı alışveriş';
+
+  @override
+  String get shopLiveNowBadge => 'Şimdi canlı';
+
+  @override
+  String get shopLiveBannerText => 'İzleyin ve ürünleri biz gösterirken alın.';
+
+  @override
+  String get shopLiveBannerWatch => 'İzle';
+
+  @override
+  String shopLiveBannerNext(String when) {
+    return 'Sonraki canlı yayın: $when';
+  }
+
+  @override
+  String get shopLiveBannerDetails => 'Ayrıntılar';
+
+  @override
+  String get shopLiveStartsIn => 'Başlamasına kalan';
+
+  @override
+  String shopLiveStartsAt(String when) {
+    return 'Başlangıç: $when';
+  }
+
+  @override
+  String get shopLiveStartingNow => 'Birazdan başlıyor';
+
+  @override
+  String get shopLiveUnitDays => 'gün';
+
+  @override
+  String get shopLiveUnitHours => 'saat';
+
+  @override
+  String get shopLiveUnitMinutes => 'dk';
+
+  @override
+  String get shopLiveUnitSeconds => 'sn';
+
+  @override
+  String get shopLiveRemindMe => 'Bana hatırlat';
+
+  @override
+  String get shopLiveRemindSignIn => 'Hatırlatma için giriş yapın';
+
+  @override
+  String get shopLiveReminded => 'Size hatırlatacağız';
+
+  @override
+  String get shopLiveRemindedHint =>
+      'Yayın başladığında bir bildirim alacaksınız.';
+
+  @override
+  String get shopLiveRemindOff => 'Hatırlatmayı kaldır';
+
+  @override
+  String get shopLiveNowShowing => 'Şu an gösterilen';
+
+  @override
+  String get shopLiveProducts => 'Bu yayında';
+
+  @override
+  String get shopLiveEndedTitle => 'Bu canlı yayın sona erdi';
+
+  @override
+  String get shopLiveEndedMessage =>
+      'Yayındaki ürünleri yine de alabilirsiniz.';
+
+  @override
+  String shopLiveOpenOn(String platform) {
+    return '$platform üzerinde aç';
+  }
+
+  @override
+  String shopLiveVideoSemantics(String title) {
+    return 'Canlı yayın videosu: $title';
+  }
+
+  @override
+  String get shopLiveMissingTitle => 'Bu canlı yayın mevcut değil';
+
+  @override
+  String get shopLiveMissingMessage =>
+      'Kaldırılmış olabilir. Bunun yerine mağazaya göz atın.';
 }
