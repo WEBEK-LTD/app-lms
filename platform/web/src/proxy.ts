@@ -1,5 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { framedBySelf, newNonce, noncePolicy, themeScriptHash } from "./lib/csp-nonce";
+import { FORWARDED_HOST, trustedForwardedHost } from "./lib/forwarded-host";
+
+export { FORWARDED_HOST };
 
 /**
  * 231 Yallapp Community's website: requests to its host
@@ -15,29 +18,23 @@ export function isCommunityHost(host: string | null): boolean {
   return COMMUNITY_HOSTS.includes(name);
 }
 
-/**
- * 231 Behind our own reverse proxy (deploy/apache-proxy-community.conf) the
- * platform sees Netlify's host, not the visitor's: the proxy names it in
- * X-Yallapp-Host, believed only with the proxy's shared secret
- * (TRUSTED_PROXY_SECRET, as for the visitor's IP).
- */
-export const FORWARDED_HOST = "x-yallapp-host";
-const PROXY_SECRET = "x-yallapp-proxy-secret";
-
-/** Constant time for equal lengths, so a guessed secret learns nothing from the timing. */
-function sameSecret(a: string, b: string): boolean {
-  if (a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return diff === 0;
-}
-
 /** Whether the request is for the community's host: its own Host, or our proxy's X-Yallapp-Host with the shared secret. */
 export function isCommunityRequest(headers: Headers, secret: string | undefined = process.env.TRUSTED_PROXY_SECRET): boolean {
   if (isCommunityHost(headers.get("host"))) return true;
-  const named = headers.get(FORWARDED_HOST);
-  const sent = headers.get(PROXY_SECRET);
-  return Boolean(named && secret && secret.length >= 32 && sent && isCommunityHost(named) && sameSecret(sent, secret));
+  return isCommunityHost(trustedForwardedHost(headers, secret));
+}
+
+/**
+ * 92.9 An agency's address (its domain or ready address, through our
+ * proxy): its clients sign in and work there. The rest of our site (its
+ * home, prices, sign-up) is Yallapp's, so it goes to signing in.
+ */
+const AGENCY_PAGE = /^\/(?:(?:ar|tr)\/)?(?:sign-in|forgot-password|reset-password|dashboard|studio|pending|start|team\/join|agency|link-community|contracts\/sign)(?:\/|$)/;
+
+export function agencyHostRedirect(pathname: string): string | null {
+  if (isPublicFile(pathname) || AGENCY_PAGE.test(pathname)) return null;
+  const lang = /^\/(ar|tr)(?:\/|$)/.exec(pathname)?.[1];
+  return lang ? `/${lang}/sign-in` : "/sign-in";
 }
 
 /**
@@ -77,8 +74,15 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   headers.set("x-yallapp-path", `${request.nextUrl.pathname}${request.nextUrl.search}`);
   // 231 The public folder's files (/brand/…, /favicon.svg) are the same on every host; only pages and the sitemap are the community's.
   const community = !isPublicFile(request.nextUrl.pathname) && isCommunityRequest(request.headers);
+  // 92.9 Any other host our proxy names is an agency's: its clients' pages only.
+  const forwarded = trustedForwardedHost(request.headers);
+  const agencyHost = forwarded !== null && !isCommunityHost(forwarded);
+  if (agencyHost) {
+    const to = agencyHostRedirect(request.nextUrl.pathname);
+    if (to) return NextResponse.redirect(new URL(to, request.url), 307);
+  }
   // A visitor's own X-Yallapp-Host goes no further than here.
-  if (!community) headers.delete(FORWARDED_HOST);
+  if (!community && !agencyHost) headers.delete(FORWARDED_HOST);
   const response = community
     ? NextResponse.rewrite(new URL(`${communityPath(request.nextUrl.pathname)}${request.nextUrl.search}`, request.url), { request: { headers } })
     : NextResponse.next({ request: { headers } });

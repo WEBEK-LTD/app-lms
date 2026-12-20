@@ -28,7 +28,7 @@ import type {
 } from "./types";
 // 106.12 Studio Market discounts
 import type { MarketDiscount, MarketDiscountKind } from "./types";
-import type { Agency, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencySale } from "./types";
+import type { Agency, AgencyAddressPatch, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencySale } from "./types";
 import { createHash } from "node:crypto";
 import { and, asc, count, desc, eq, getTableColumns, getTableName, gt, gte, inArray, is, isNotNull, isNull, like, lt, lte, ne, not, or, sql, type SQL } from "drizzle-orm";
 import { drizzle, type MySql2Database } from "drizzle-orm/mysql2";
@@ -562,7 +562,7 @@ export class MysqlStore implements DataStore {
   // 92 Agencies
 
   async createAgency(input: AgencyInput, now: Date): Promise<Agency | null> {
-    const agency: Agency = { ...input, id: newId(), createdAt: now, updatedAt: now, endedAt: null, sales: null, brand: null, whiteLabelOn: false };
+    const agency: Agency = { ...input, id: newId(), createdAt: now, updatedAt: now, endedAt: null, sales: null, brand: null, whiteLabelOn: false, domain: null, domainLive: false, subdomain: null };
     try {
       await this.run((db) => db.insert(schema.agencies).values(agency));
     } catch (error) {
@@ -589,6 +589,31 @@ export class MysqlStore implements DataStore {
 
   async updateAgency(id: string, patch: AgencyPatch, now: Date): Promise<void> {
     await this.run((db) => db.update(schema.agencies).set({ ...patch, updatedAt: now }).where(eq(schema.agencies.id, id)));
+  }
+
+  async setAgencyAddress(id: string, patch: AgencyAddressPatch, now: Date): Promise<boolean> {
+    const current = await this.getAgency(id);
+    if (!current) return false;
+    // A new domain waits for our team again.
+    const domainLive = patch.domain !== undefined && patch.domain !== current.domain ? { domainLive: false } : {};
+    try {
+      await this.run((db) => db.update(schema.agencies).set({ ...patch, ...domainLive, updatedAt: now }).where(eq(schema.agencies.id, id)));
+    } catch (error) {
+      // Another agency has it (agencies_domain_unique, agencies_subdomain_unique).
+      if (errorCode(error) === "ER_DUP_ENTRY") return false;
+      throw error;
+    }
+    return true;
+  }
+
+  async getAgencyByDomain(domain: string): Promise<Agency | null> {
+    const rows = await this.run((db) => db.select().from(schema.agencies).where(eq(schema.agencies.domain, domain)).limit(1));
+    return rows[0] ?? null;
+  }
+
+  async getAgencyBySubdomain(subdomain: string): Promise<Agency | null> {
+    const rows = await this.run((db) => db.select().from(schema.agencies).where(eq(schema.agencies.subdomain, subdomain)).limit(1));
+    return rows[0] ?? null;
   }
 
   async listAgencyClients(agencyId: string): Promise<Client[]> {

@@ -40,6 +40,17 @@ describe.skipIf(!url)("92 agencies on MySQL", () => {
     const brand = { name: "Nile Apps", logoAssetId: null, colour: "#0A7C66", supportWhatsapp: "201001112222", supportEmail: "help@nile.test" };
     await store.updateAgency(agency.id, { brand, whiteLabelOn: true }, NOW);
     expect(await store.getAgency(agency.id)).toMatchObject({ brand, whiteLabelOn: true });
+    // 92.9 Its addresses: each one belongs to one agency, and a new domain waits for our team.
+    expect(await store.setAgencyAddress(agency.id, { domain: `apps-${agency.id.slice(0, 8)}.nile.test`, subdomain: `n${agency.id.slice(0, 8)}` }, NOW)).toBe(true);
+    await store.updateAgency(agency.id, { domainLive: true }, NOW);
+    expect(await store.getAgencyByDomain(`apps-${agency.id.slice(0, 8)}.nile.test`)).toMatchObject({ id: agency.id, domainLive: true });
+    expect((await store.getAgencyBySubdomain(`n${agency.id.slice(0, 8)}`))?.id).toBe(agency.id);
+    const { client: rival } = await account("Rival");
+    const second = (await store.createAgency({ clientId: rival.id, name: "Rival", status: "active", tier: "tier_1", discountBp: null, noContact: false }, NOW))!;
+    expect(await store.setAgencyAddress(second.id, { domain: `apps-${agency.id.slice(0, 8)}.nile.test` }, NOW)).toBe(false);
+    expect(await store.setAgencyAddress(second.id, { subdomain: `n${agency.id.slice(0, 8)}` }, NOW)).toBe(false);
+    await store.setAgencyAddress(agency.id, { domain: `www-${agency.id.slice(0, 8)}.nile.test` }, NOW);
+    expect(await store.getAgency(agency.id)).toMatchObject({ domainLive: false });
 
     const { client: a } = await addAgencyClient(store, agency, { name: "A", email: `a-${randomUUID()}@mysql.test`, whatsapp: "+201001234568", siteUrl: "" }, NOW);
     const { client: b } = await addAgencyClient(store, agency, { name: "B", email: `b-${randomUUID()}@mysql.test`, whatsapp: "+201001234569", siteUrl: "" }, NOW);

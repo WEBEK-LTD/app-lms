@@ -1,5 +1,5 @@
 // 106 Studio Market
-import type { Agency, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencySale } from "./types";
+import type { Agency, AgencyAddressPatch, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencySale } from "./types";
 import type {
   MarketRating,
   MarketRatingSummary,
@@ -469,6 +469,12 @@ export interface DataStore {
   /** Every agency, by name. */
   listAgencies(): Promise<Agency[]>;
   updateAgency(id: string, patch: AgencyPatch, now: Date): Promise<void>;
+  /** 92.9 Its domain or ready address; false when another agency has it. A new domain is not live until our team sets it up. */
+  setAgencyAddress(id: string, patch: AgencyAddressPatch, now: Date): Promise<boolean>;
+  /** 92.9 The agency with this domain (lower case), live or not. */
+  getAgencyByDomain(domain: string): Promise<Agency | null>;
+  /** 92.9 The agency with this ready address. */
+  getAgencyBySubdomain(subdomain: string): Promise<Agency | null>;
   /** The accounts under an agency, oldest first. */
   listAgencyClients(agencyId: string): Promise<Client[]>;
   /** 92.5 An agency's balance, line by line, newest first. */

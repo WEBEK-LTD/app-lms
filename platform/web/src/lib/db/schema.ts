@@ -350,8 +350,17 @@ export const agencies = mysqlTable(
     // 92.8 White label: its brand, and whether the team turned it on (a tier where it's paid).
     brand: jsonText<AgencyBrand>("brand"),
     whiteLabelOn: boolean("white_label_on").notNull().default(false),
+    // 92.9 Its own domain (served once our team set it up on the proxy) and its ready address of ours.
+    domain: varchar("domain", { length: 191 }),
+    domainLive: boolean("domain_live").notNull().default(false),
+    subdomain: varchar("subdomain", { length: 40 }),
   },
-  (t) => [uniqueIndex("agencies_client_unique").on(t.clientId), index("agencies_status_idx").on(t.status)],
+  (t) => [
+    uniqueIndex("agencies_client_unique").on(t.clientId),
+    index("agencies_status_idx").on(t.status),
+    uniqueIndex("agencies_domain_unique").on(t.domain),
+    uniqueIndex("agencies_subdomain_unique").on(t.subdomain),
+  ],
 );
 
 /**

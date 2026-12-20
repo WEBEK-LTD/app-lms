@@ -94,6 +94,8 @@ export const RATE_LIMITS = {
   pipelineIp: { name: "pipeline:ip", limit: 600, windowSeconds: 60 },
   hostedNotify: { name: "hosted-notify:app", limit: 10, windowSeconds: 60 * 60 },
   planPayment: { name: "plan-payment:client", limit: 10, windowSeconds: 60 * 60 },
+  // 92.8 An agency's brand and addresses saved, per agency account.
+  agencySettings: { name: "agency-settings:client", limit: 30, windowSeconds: 60 * 60 },
   otpTest: { name: "otp-test:admin", limit: 5, windowSeconds: 10 * 60 },
   // The admin's search palette (Ctrl K): searches as the team member types, per team member.
   adminSearch: { name: "admin-search:admin", limit: 240, windowSeconds: 60 },

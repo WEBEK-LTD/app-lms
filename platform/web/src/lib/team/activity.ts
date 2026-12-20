@@ -76,6 +76,8 @@ export const TEAM_ACTIONS = [
   "agency.app_copied",
   // 92.8 The agency's brand (name, logo, colour, how its clients reach it) saved.
   "agency.brand_saved",
+  // 92.9 The agency's ready address chosen, or its own domain asked for or removed.
+  "agency.address_saved",
 ] as const;
 export type TeamAction = (typeof TEAM_ACTIONS)[number];
 

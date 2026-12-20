@@ -28,7 +28,7 @@ export async function saveAgencyBrandAction(_: FormState, formData: FormData): P
   const values = formValues(formData);
   if (run.agency.status !== "active") return { message: "paused", values };
   const now = new Date();
-  if (!(await hitRateLimit(store, RATE_LIMITS.planPayment, run.agency.clientId, now)).allowed) return { message: "busy", values };
+  if (!(await hitRateLimit(store, RATE_LIMITS.agencySettings, run.agency.clientId, now)).allowed) return { message: "busy", values };
 
   // The logo: a new picture, the saved one, or none.
   let logoAssetId = formData.get("removeLogo") === "on" ? null : (run.agency.brand?.logoAssetId ?? null);

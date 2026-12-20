@@ -26,7 +26,7 @@ import type {
 } from "./types";
 // 106.12 Studio Market discounts
 import type { ProductReview, ProductReviewInput, ProductReviewPatch, ShopWishlistItem, StockAlert } from "./types";
-import type { Agency, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencySale, Client as AgencyClient } from "./types";
+import type { Agency, AgencyAddressPatch, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencySale, Client as AgencyClient } from "./types";
 import type { MarketDiscount, MarketDiscountKind } from "./types";
 import type { YallaCode, YallaCodePatch, YallaCodeSite, YallaDownload, YallaEntitlement, YallaGrant, YallaProduct, YallaSiteBind } from "../yalla/types";
 import type { Contract, ContractCode, ContractEvent, ContractFilter, ContractSignature, ContractStatus, ContractSync, ContractTemplate, ContractTemplateReview, ContractVersion, ContractVersionStatus } from "../contracts/types";
@@ -479,7 +479,7 @@ export class MemoryStore implements DataStore {
 
   async createAgency(input: AgencyInput, now: Date): Promise<Agency | null> {
     if ([...this.agencies.values()].some((a) => a.clientId === input.clientId) || !this.clients.has(input.clientId)) return null;
-    const agency: Agency = { ...input, id: newId(), createdAt: now, updatedAt: now, endedAt: null, sales: null, brand: null, whiteLabelOn: false };
+    const agency: Agency = { ...input, id: newId(), createdAt: now, updatedAt: now, endedAt: null, sales: null, brand: null, whiteLabelOn: false, domain: null, domainLive: false, subdomain: null };
     this.agencies.set(agency.id, clone(agency));
     return clone(agency);
   }
@@ -501,6 +501,27 @@ export class MemoryStore implements DataStore {
   async updateAgency(id: string, patch: AgencyPatch, now: Date): Promise<void> {
     const agency = this.agencies.get(id);
     if (agency) this.agencies.set(id, clone({ ...agency, ...patch, updatedAt: now }));
+  }
+
+  async setAgencyAddress(id: string, patch: AgencyAddressPatch, now: Date): Promise<boolean> {
+    const agency = this.agencies.get(id);
+    if (!agency) return false;
+    const others = [...this.agencies.values()].filter((a) => a.id !== id);
+    if (patch.domain && others.some((a) => a.domain === patch.domain)) return false;
+    if (patch.subdomain && others.some((a) => a.subdomain === patch.subdomain)) return false;
+    const domainLive = patch.domain !== undefined && patch.domain !== agency.domain ? false : agency.domainLive;
+    this.agencies.set(id, clone({ ...agency, ...patch, domainLive, updatedAt: now }));
+    return true;
+  }
+
+  async getAgencyByDomain(domain: string): Promise<Agency | null> {
+    const agency = [...this.agencies.values()].find((a) => a.domain === domain);
+    return agency ? clone(agency) : null;
+  }
+
+  async getAgencyBySubdomain(subdomain: string): Promise<Agency | null> {
+    const agency = [...this.agencies.values()].find((a) => a.subdomain === subdomain);
+    return agency ? clone(agency) : null;
   }
 
   async listAgencyClients(agencyId: string): Promise<AgencyClient[]> {

@@ -67,6 +67,8 @@ export async function saveAgencyAction(formData: FormData): Promise<void> {
     noContact: formData.get("noContact") === "on",
     // 92.8 White label on a tier where it is paid for (included tiers have it anyway).
     whiteLabelOn: formData.get("whiteLabelOn") === "on",
+    // 92.9 Its domain is set up on our proxy (host.webek.org, with its certificate): served from now on.
+    domainLive: Boolean(agency.domain) && formData.get("domainLive") === "on",
   };
   await store.updateAgency(agency.id, patch, now);
   await recordAudit(
@@ -76,7 +78,7 @@ export async function saveAgencyAction(formData: FormData): Promise<void> {
       target: { type: "agency", id: agency.id },
       clientId: agency.clientId,
       summary: `Changed the agency ${name}`,
-      before: { name: agency.name, tier: agency.tier, discountBp: agency.discountBp, status: agency.status, noContact: agency.noContact, whiteLabelOn: agency.whiteLabelOn === true },
+      before: { name: agency.name, tier: agency.tier, discountBp: agency.discountBp, status: agency.status, noContact: agency.noContact, whiteLabelOn: agency.whiteLabelOn === true, domainLive: agency.domainLive === true },
       after: patch,
     },
     { store, now },

@@ -281,6 +281,61 @@ test("92.8 the agency sets its brand (white label is part of Gold), and its clie
   await expect(own).toHaveURL(/\/agency$/);
 });
 
+test("92.9 the agency chooses its ready address and asks for its domain; our team sets the domain up; its clients sign in there in its brand", async ({ browser }) => {
+  const ready = `nile-${suffix}`;
+  const domain = `apps-${suffix}.nile.test`;
+  await own.goto("/agency");
+  await own.getByRole("link", { name: "Your address" }).click();
+  await expect(own).toHaveURL(/\/agency\/address$/);
+  const readyForm = own.locator("[data-agency-ready]");
+  await readyForm.getByLabel("Name").fill("www");
+  await readyForm.getByRole("button", { name: "Save the address" }).click();
+  await expect(own.getByRole("main").getByRole("alert")).toContainText("not a word we keep");
+  await own.locator("[data-agency-ready]").getByLabel("Name").fill(ready);
+  await own.locator("[data-agency-ready]").getByRole("button", { name: "Save the address" }).click();
+  await expect(own.getByRole("main").getByRole("status")).toContainText("Your ready address is saved.");
+  await expect(own.locator("[data-agency-ready-link]")).toHaveText(`${ready}.clients.e2e.test`);
+
+  const domainForm = own.locator("[data-agency-domain]");
+  await domainForm.getByLabel("Domain").fill("apps.yallapp.com.tr");
+  await domainForm.getByRole("button", { name: "Ask for this domain" }).click();
+  await expect(own.getByRole("main").getByRole("alert")).toContainText("That domain is ours.");
+  await own.locator("[data-agency-domain]").getByLabel("Domain").fill(`https://${domain}/`);
+  await own.locator("[data-agency-domain]").getByRole("button", { name: "Ask for this domain" }).click();
+  await expect(own.getByRole("main").getByRole("status")).toContainText("Your domain is saved.");
+  await expect(own.locator("[data-agency-domain-state]")).toHaveAttribute("data-agency-domain-state", "waiting");
+  await expect(own.locator("[data-agency-domain]")).toContainText("host.webek.org");
+
+  // Our team sets the domain up on the proxy, then marks it live.
+  await admin.goto(agencyUrl);
+  const address = admin.locator("[data-admin-agency-address]");
+  await expect(address).toContainText(`${ready}.clients.e2e.test`);
+  await expect(address.locator("pre")).toContainText(`RequestHeader set X-Yallapp-Host "${domain}"`);
+  await address.locator("[data-admin-domain-live]").check();
+  await admin.locator("[data-admin-agency-form]").getByRole("button", { name: "Save" }).click();
+  await expect(admin).toHaveURL(/done=saved/);
+  await own.goto("/agency/address");
+  await expect(own.locator("[data-agency-domain-state]")).toHaveAttribute("data-agency-domain-state", "live");
+
+  // At each address (through our proxy, which names the host with its secret): the agency's brand, its sign-in only.
+  for (const host of [domain, `${ready}.clients.e2e.test`]) {
+    const visitor = await (await browser.newContext({ extraHTTPHeaders: { ...extraHTTPHeaders, "x-yallapp-host": host, "x-yallapp-proxy-secret": E2E.proxySecret } })).newPage();
+    await visitor.goto("/");
+    await expect(visitor).toHaveURL(/\/sign-in$/);
+    await expect(visitor.locator('[data-brand="agency"]')).toHaveText("Nile Apps");
+    await expect(visitor).toHaveTitle("Sign in · Nile Apps");
+    await expect(visitor.getByRole("link", { name: "Create an account" })).toHaveCount(0);
+    await visitor.goto("/sign-up");
+    await expect(visitor).toHaveURL(/\/sign-in$/);
+    await visitor.context().close();
+  }
+  // Without the secret, the same header is a visitor's own: our site as it is.
+  const forged = await (await browser.newContext({ extraHTTPHeaders: { ...extraHTTPHeaders, "x-yallapp-host": domain } })).newPage();
+  await forged.goto("/sign-in");
+  await expect(forged.locator('[data-brand="agency"]')).toHaveCount(0);
+  await forged.context().close();
+});
+
 test("our team ends the agency: its client is Yallapp's own and told by email", async () => {
   await admin.goto(agencyUrl);
   await expect(admin.locator("[data-admin-agency-clients]")).toContainText(customer.email);

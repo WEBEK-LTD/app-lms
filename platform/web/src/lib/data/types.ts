@@ -8391,6 +8391,12 @@ export interface Agency {
   brand?: AgencyBrand | null;
   /** 92.8 The team turned white label on for it (a tier where it's paid); a tier where it's included needs nothing. */
   whiteLabelOn?: boolean;
+  /** 92.9 Its own domain for its clients (lower case, e.g. "apps.nile.studio"); null: none. */
+  domain?: string | null;
+  /** 92.9 Our team set the domain up on our proxy (host.webek.org, with its certificate): it is served. */
+  domainLive?: boolean;
+  /** 92.9 Its ready address of ours: this name under the platform's agencies' domain; null: none chosen. */
+  subdomain?: string | null;
 }
 
 /**
@@ -8409,8 +8415,10 @@ export interface AgencyBrand {
   supportEmail: string | null;
 }
 
-export type AgencyInput = Omit<Agency, "id" | "createdAt" | "updatedAt" | "endedAt" | "sales" | "brand" | "whiteLabelOn">;
-export type AgencyPatch = Partial<Pick<Agency, "name" | "status" | "tier" | "discountBp" | "noContact" | "endedAt" | "sales" | "brand" | "whiteLabelOn">>;
+export type AgencyInput = Omit<Agency, "id" | "createdAt" | "updatedAt" | "endedAt" | "sales" | "brand" | "whiteLabelOn" | "domain" | "domainLive" | "subdomain">;
+export type AgencyPatch = Partial<Pick<Agency, "name" | "status" | "tier" | "discountBp" | "noContact" | "endedAt" | "sales" | "brand" | "whiteLabelOn" | "domainLive">>;
+/** 92.9 The agency's addresses: each one belongs to one agency at most. */
+export type AgencyAddressPatch = Partial<Pick<Agency, "domain" | "subdomain">>;
 
 /**
  * 92.6 What an agency charges its clients and how they pay it: its own
