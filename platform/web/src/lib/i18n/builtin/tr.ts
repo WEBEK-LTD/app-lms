@@ -877,6 +877,7 @@ export const SERVER_MESSAGES_TR: Record<string, string> = {
   "Sign in to be reminded.": "Hatırlatma almak için giriş yapın.",
   "This live has already started.": "Bu canlı yayın zaten başladı.",
   "This live has ended.": "Bu canlı yayın sona erdi.",
+  "This live was cancelled.": "Bu canlı yayın iptal edildi.",
   "Reviews aren't available in this shop.": "Bu mağazada değerlendirmeler kullanılamıyor.",
   "Service not found.": "Hizmet bulunamadı.",
   "Something in your cart changed. Please check it and try again.": "Sepetinizde bir şey değişti. Lütfen kontrol edip tekrar deneyin.",

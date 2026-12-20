@@ -2484,8 +2484,8 @@
   },
   "listStoreLives": {
    "summary": "Mağazanın canlı yayınları",
-   "description": "Roadmap 289.17. Ürünleri Yallapp'ta tutulan bir mağazanın canlı alışverişi (Mağaza › Canlı yayın): mağaza sahibi YouTube veya Facebook'ta canlı yayın açar ve mağazanın ürünlerini gösterir. Önce şu an canlı olanlar (en son başlayan önce), sonra yaklaşanlar (en yakını önce, en fazla 20), sonra sona eren son 5 yayın (en yenisi önce). Bir yayın başlangıcından önce `scheduled`, o andan itibaren `live`, mağaza sahibi bitirdiğinde ya da başlangıcından 12 saat sonra `ended` olur. Giriş yapmış müşteri için hatırlatma isteyip istemediği (`reminded`).",
-   "source": "de5d7e84"
+   "description": "Roadmap 289.17. Ürünleri Yallapp'ta tutulan bir mağazanın canlı alışverişi (Mağaza › Canlı yayın): mağaza sahibi YouTube veya Facebook'ta canlı yayın açar ve mağazanın ürünlerini gösterir. Önce şu an canlı olanlar (en son yayına başlayan önce), sonra yaklaşanlar (en yakını önce, en fazla 20), sonra sona eren ya da iptal edilen son 5 yayın (en yenisi önce). Bir yayın, mağaza sahibi Yayına başla'ya basana kadar (`starts_at` zamanından 30 dakika önceden itibaren) `scheduled`, o andan itibaren (`started_at`) `live`, mağaza sahibi bitirdiğinde ya da yayına başladıktan 12 saat sonra `ended` olur; hiç yayına başlamayan bir yayın `starts_at` zamanından 12 saat sonra biter. Mağaza sahibi yayından önce iptal ederse `cancelled` olur. Giriş yapmış müşteri için hatırlatma isteyip istemediği (`reminded`).",
+   "source": "23d8fc5c"
   },
   "getStoreLive": {
    "summary": "Videosu ve ürünleriyle bir canlı yayın",
@@ -2494,8 +2494,8 @@
   },
   "remindStoreLive": {
    "summary": "Canlı yayın başlayınca hatırlatılmak",
-   "description": "Roadmap 289.17. Henüz başlamamış bir yayında \"Bana hatırlat\": yayın başladığında müşteriye bir kez, gelen kutusunda ve kampanya ve haberlere izin veren telefonlarına bir bildirimle (`type` `live_started`, `live_id`) haber verilir. Yeniden istemek bir şey değiştirmez. Yayın başladıktan sonra `live_started` (409; uygulama bunun yerine yayını gösterir), sona erdikten sonra `live_ended` (409).",
-   "source": "c218a24f"
+   "description": "Roadmap 289.17. Henüz başlamamış bir yayında \"Bana hatırlat\": mağaza sahibi yayına başladığında müşteriye bir kez, gelen kutusunda ve kampanya ve haberlere izin veren telefonlarına bir bildirimle (`type` `live_started`, `live_id`) haber verilir. Mağaza sahibi yayını iptal ederse, yalnızca gelen kutusunda (`type` `live_cancelled`, `live_id`) bildirimsiz haber verilir. Yeniden istemek bir şey değiştirmez. Yayın başladıktan sonra `live_started` (409; uygulama bunun yerine yayını gösterir), sona erdikten sonra `live_ended` (409), iptal edildikten sonra `live_cancelled` (409).",
+   "source": "d9448308"
   },
   "forgetStoreLiveReminder": {
    "summary": "Bir canlı yayın için hatırlatmayı kaldırmak",

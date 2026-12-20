@@ -10,7 +10,7 @@ import { runOrderWatches, type OrderWatchReport } from "../hosted/order-watch";
 import { connectorFor } from "../hosted/connectors";
 import type { GuestMailer } from "../hosted/auto-notifications";
 import { runStockAlerts } from "../selling/shop-features";
-import { runLiveReminders } from "../catalog/live-reminders";
+import { runLiveReminders, type LiveReminderResult } from "../catalog/live-reminders";
 import { syncReviewStatuses, type ReviewSyncReport } from "../publishing/review";
 import type { PreflightDeps } from "../builds/preflight";
 import { assetUrl } from "../assets";
@@ -75,8 +75,8 @@ export interface FrequentReport {
   orders: OrderWatchReport;
   /** 212 Stores whose waiting customers were looked at, the products looked at, and the people told they're back. */
   stock?: { apps: number; looked: number; told: number };
-  /** 289.17 Shops' lives that started with customers to remind, the customers told, and the phones reached (left out when none). */
-  lives?: { lives: number; told: number; phones: number };
+  /** 289.17 Shops' lives put live or cancelled with customers to tell, the customers told it's on, the phones reached, and those told it was cancelled (left out when none). */
+  lives?: LiveReminderResult;
   /** 100.2 Store products made or changed in Google Play and the App Store. */
   storeProducts: StoreProductsRunReport;
   /** 100.3 Access given or taken back on the source, Google's refunds, memberships that ended. */
@@ -240,8 +240,8 @@ export async function runFrequentJobs(deps: {
   } catch (error) {
     console.error("[frequent] back in stock", error instanceof Error ? error.message : String(error));
   }
-  // 289.17 The shops' lives that started: the customers who asked to be reminded, each told once.
-  let lives = { lives: 0, told: 0, phones: 0 };
+  // 289.17 The shops' lives put live or cancelled: the customers who asked to be reminded, each told once.
+  let lives: LiveReminderResult = { lives: 0, told: 0, phones: 0, cancelled: 0 };
   try {
     lives = await runLiveReminders({ store: deps.store, key: deps.key, now: deps.now, send: deps.send });
   } catch (error) {

@@ -2506,11 +2506,14 @@ paths:
       operationId: remindStoreLive
       summary: Be reminded when a live starts
       description: |
-        Roadmap 289.17. "Remind me" on a live that hasn't started: when it
-        starts, the customer is told once, in their inbox and with a push
-        (`type` `live_started`, `live_id`) on their phones that allow offers
-        and news. Asking again changes nothing. `live_started` (409) once it
-        is on (the app shows it instead), `live_ended` (409) after it ended.
+        Roadmap 289.17. "Remind me" on a live that hasn't started: when the
+        owner goes live, the customer is told once, in their inbox and with a
+        push (`type` `live_started`, `live_id`) on their phones that allow
+        offers and news. If the owner cancels it instead, they are told in
+        their inbox only (`type` `live_cancelled`, `live_id`), with no push.
+        Asking again changes nothing. `live_started` (409) once it is on (the
+        app shows it instead), `live_ended` (409) after it ended,
+        `live_cancelled` (409) once it was cancelled.
       parameters:
         - $ref: '#/components/parameters/LiveId'
       requestBody:
@@ -4875,12 +4878,15 @@ paths:
       description: |
         Roadmap 289.17. The live shopping of a shop whose products are kept in
         Yallapp (Store › Live): the owner goes live on YouTube or Facebook and
-        shows the shop's products. Live now first (the latest start first),
-        then the upcoming ones (the soonest first, up to 20), then the last 5
-        that ended (the latest first). A live is `scheduled` before its start,
-        `live` from then, and `ended` once the owner ended it or 12 hours after
-        its start. For the signed-in customer, whether they asked to be
-        reminded (`reminded`).
+        shows the shop's products. Live now first (the latest to go live
+        first), then the upcoming ones (the soonest first, up to 20), then the
+        last 5 that ended or were cancelled (the latest first). A live is
+        `scheduled` until the owner presses Go live (from 30 minutes before its
+        `starts_at`), `live` from then (`started_at`), and `ended` once the
+        owner ended it or 12 hours after it went live; one that never went
+        live ends 12 hours after its `starts_at`. `cancelled` when the owner
+        cancelled it before it went live. For the signed-in customer, whether
+        they asked to be reminded (`reminded`).
       security: [{}, { bearerAuth: [] }]
       responses:
         '200':
@@ -14137,6 +14143,7 @@ components:
             - already_spun
             - live_started
             - live_ended
+            - live_cancelled
         message: { type: string, description: "A message safe to show to the student, in the language the app asked for with `Accept-Language` when the server has it (the hosted API: English, Arabic and Turkish), else in English." }
         retry_after_seconds: { type: integer }
         details: { type: object, additionalProperties: true }
@@ -17572,22 +17579,23 @@ components:
     LiveSummary:
       type: object
       description: 289.17 A shop's live in its list.
-      required: [id, title, status, starts_at, ends_at, platform, platform_name, cover_url, product_count, reminded]
+      required: [id, title, status, starts_at, started_at, ends_at, platform, platform_name, cover_url, product_count, reminded]
       properties:
         id: { type: integer }
         title: { type: string, maxLength: 120 }
-        status: { type: string, enum: [scheduled, live, ended], description: "`scheduled` before its start, `live` from then, `ended` once the owner ended it or 12 hours after its start." }
-        starts_at: { type: string, format: date-time }
-        ends_at: { type: string, format: date-time, description: "When it ended (the owner pressed End), else when it will at the latest (12 hours after its start)." }
+        status: { type: string, enum: [scheduled, live, ended, cancelled], description: "`scheduled` until the owner presses Go live (even once `starts_at` has passed: the app says it starts soon), `live` from then, `ended` once the owner ended it or 12 hours after it went live (12 hours after `starts_at` when it never did), `cancelled` when the owner cancelled it before it went live. Apps before `cancelled` read an unknown status as ended." }
+        starts_at: { type: string, format: date-time, description: When it is planned to start (what the app counts down to). }
+        started_at: { type: [string, 'null'], format: date-time, description: "When the owner pressed Go live; null before." }
+        ends_at: { type: string, format: date-time, description: "When it ended or was cancelled, else when it will at the latest (12 hours after it went live, or after `starts_at` while it hasn't)." }
         platform: { type: string, enum: [youtube, facebook], description: Where the video is. }
         platform_name: { type: string, enum: [YouTube, Facebook] }
         cover_url: { type: [string, 'null'], format: uri, description: "Its cover picture from the shop's Media library; null for none (the app shows its own)." }
         product_count: { type: integer, minimum: 0, maximum: 30 }
-        reminded: { type: boolean, description: "The signed-in customer asked to be reminded when it starts (`POST /me/lives/{live_id}/reminder`); false without a customer." }
+        reminded: { type: boolean, description: "The signed-in customer asked to be reminded when it goes live (`POST /me/lives/{live_id}/reminder`); false without a customer." }
 
     LiveList:
       type: object
-      description: "289.17 The shop's lives: live now, then the upcoming, then the last few ended."
+      description: "289.17 The shop's lives: live now, then the upcoming, then the last few ended or cancelled."
       required: [lives]
       properties:
         lives:
@@ -17616,7 +17624,7 @@ components:
 
     LiveReminder:
       type: object
-      description: 289.17 Whether the customer will be reminded when the live starts.
+      description: 289.17 Whether the customer will be reminded when the owner goes live.
       required: [live_id, reminded]
       properties:
         live_id: { type: integer }

@@ -876,6 +876,7 @@ export const SERVER_MESSAGES_AR: Record<string, string> = {
   "Sign in to be reminded.": "سجّل الدخول لنذكّرك.",
   "This live has already started.": "بدأ هذا البث بالفعل.",
   "This live has ended.": "انتهى هذا البث.",
+  "This live was cancelled.": "أُلغي هذا البث.",
   "Reviews aren't available in this shop.": "التقييمات غير متاحة في هذا المتجر.",
   "Service not found.": "الخدمة غير موجودة.",
   "Something in your cart changed. Please check it and try again.": "تغيّر شيء في سلتك. يُرجى مراجعتها والمحاولة مرة أخرى.",

@@ -7,7 +7,8 @@ import type { StoreLive, StoreLivePlatform } from "../data/types";
  * only on their own addresses and over https, and the embed is made from it.
  */
 
-export const LIVE_LIMITS = { titleChars: 120, products: 30, linkChars: 500, hours: 12, upcoming: 20 } as const;
+/** `early`: how many minutes before its planned start the owner may press Go live. */
+export const LIVE_LIMITS = { titleChars: 120, products: 30, linkChars: 500, hours: 12, upcoming: 20, early: 30 } as const;
 
 /** A live's video as checked: its platform, its id there and its link as kept (the one opened outside the app). */
 export interface LiveVideo {
