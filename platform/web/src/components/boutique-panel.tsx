@@ -366,7 +366,7 @@ export function BoutiqueProductEditor({ w, lang, base, product, categories, curr
 
 // Statement
 
-export function BoutiqueStatementSection({ w, lang, base, month, months, statement, currency }: { w: PanelWords; lang: PanelLang; base: string; month: string; months: string[]; statement: BoutiqueStatement; currency: string }) {
+export function BoutiqueStatementSection({ w, lang, base, month, months, statement, currency, csvHref }: { w: PanelWords; lang: PanelLang; base: string; month: string; months: string[]; statement: BoutiqueStatement; currency: string; csvHref: string }) {
   const money = (cents: number) => formatCents(cents, currency, lang);
   const tiles = [
     { label: w.bt_orders, value: statement.orders.toLocaleString() },
@@ -378,18 +378,25 @@ export function BoutiqueStatementSection({ w, lang, base, month, months, stateme
       title={w.bt_statementTitle}
       text={w.bt_statementHint}
       aside={
-        <form action={base} className="flex items-center gap-2">
-          <input type="hidden" name="tab" value="statement" />
-          <input type="hidden" name="lang" value={lang} />
-          <select name="month" defaultValue={month} className={field}>
-            {months.map((m) => (
-              <option key={m} value={m}>
-                {m}
-              </option>
-            ))}
-          </select>
-          <button className={quiet}>{w.month}</button>
-        </form>
+        <div className="flex flex-wrap items-center gap-2">
+          <form action={base} className="flex items-center gap-2">
+            <input type="hidden" name="tab" value="statement" />
+            <input type="hidden" name="lang" value={lang} />
+            <select name="month" defaultValue={month} className={field}>
+              {months.map((m) => (
+                <option key={m} value={m}>
+                  {m}
+                </option>
+              ))}
+            </select>
+            <button className={quiet}>{w.month}</button>
+          </form>
+          {/* 289.12 The month shown, as a CSV file (the same statement as below). */}
+          <a href={csvHref} className={`${quiet} no-underline`} data-boutique-csv={month}>
+            <Icon name="download" size={16} />
+            {w.bt_downloadCsv}
+          </a>
+        </div>
       }
     >
       <div className="mb-6 flex items-center justify-between rounded-[20px] bg-success-bg px-6 py-5">

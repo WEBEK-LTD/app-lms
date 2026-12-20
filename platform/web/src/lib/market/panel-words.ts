@@ -358,6 +358,11 @@ const en = {
   bt_noStatement: "No paid orders this month.",
   bt_date: "Paid",
   bt_order: "Order",
+  // 289.12 The statement as a CSV file.
+  bt_downloadCsv: "Download CSV",
+  bt_csvStore: "Store",
+  bt_csvBoutique: "Boutique",
+  bt_csvCurrency: "Currency",
 };
 
 export type PanelWords = typeof en;
@@ -713,6 +718,10 @@ const ar: PanelWords = {
   bt_noStatement: "لا توجد طلبات مدفوعة هذا الشهر.",
   bt_date: "تاريخ الدفع",
   bt_order: "الطلب",
+  bt_downloadCsv: "تنزيل CSV",
+  bt_csvStore: "المتجر",
+  bt_csvBoutique: "البوتيك",
+  bt_csvCurrency: "العملة",
 };
 
 const tr: PanelWords = {
@@ -1066,6 +1075,10 @@ const tr: PanelWords = {
   bt_noStatement: "Bu ay ödenmiş sipariş yok.",
   bt_date: "Ödendi",
   bt_order: "Sipariş",
+  bt_downloadCsv: "CSV indir",
+  bt_csvStore: "Mağaza",
+  bt_csvBoutique: "Butik",
+  bt_csvCurrency: "Para birimi",
 };
 
 export const PANEL_WORDS: Record<PanelLang, PanelWords> = { en, ar, tr };

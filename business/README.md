@@ -241,6 +241,20 @@ through `NewOrderCardTheme` (`features/today/new_order_card_pharaonic.dart`).
 pixel; `YB_PHARAONIC_DIR=… flutter test test/golden/pharaonic_screens_test.dart`
 draws the Pharaonic screens.
 
+Roadmap 289: a store's boutiques (other shops selling in the owner's app,
+`lib/features/boutiques/`, strings in `tool/strings_p289.py`). The shop tab
+links to them for a store whose products are kept in Yallapp (not a
+restaurant, not a WordPress shop), as the dashboard's Products › Boutiques;
+the Owner API doesn't say whether the plan has marketplaces, so adding one
+without them shows the server's answer with a link to the plan. The list
+(logo, name, area, open, paused or hidden), adding and editing one with the
+dashboard's checks made on the phone first (`boutiqueFormErrors`,
+`priceCents` as the server reads an amount), and a boutique's page with its
+monthly statement (the last twelve months; the totals and each order's part
+as the server sends them). Logos, covers, staff and deleting stay on the
+dashboard: the Owner API has none of them. The demo has Maarad, a clothes
+store with seven boutiques.
+
 Each screen and quick action is shown only when the app has it
 (`AppSummary.features`): the second tab is the app's main tool (Events,
 Appointments, Orders, Donations or its catalog), Inbox and Stats appear when

@@ -1314,6 +1314,42 @@ class HttpOwnerApi implements OwnerApi {
     Vendor.fromJson,
   );
 
+  // 289 A store's boutiques.
+
+  @override
+  Future<List<Boutique>> boutiques(String appId) async => listOf(
+    await _get('${_app(appId)}/boutiques'),
+    'items',
+    Boutique.fromJson,
+  );
+
+  @override
+  Future<Boutique> addBoutique(String appId, BoutiqueInput boutique) async =>
+      Boutique.fromJson(
+        await _post('${_app(appId)}/boutiques', boutique.toJson()),
+      );
+
+  @override
+  Future<Boutique> updateBoutique(
+    String appId,
+    int boutiqueId,
+    BoutiqueInput boutique,
+  ) async => Boutique.fromJson(
+    await _patch('${_app(appId)}/boutiques/$boutiqueId', boutique.toJson()),
+  );
+
+  @override
+  Future<BoutiqueStatement> boutiqueStatement(
+    String appId,
+    int boutiqueId, {
+    String? month,
+  }) async => BoutiqueStatement.fromJson(
+    await _get(
+      '${_app(appId)}/boutiques/$boutiqueId/statement',
+      query: {'month': ?month},
+    ),
+  );
+
   // 125 A school's day.
 
   @override

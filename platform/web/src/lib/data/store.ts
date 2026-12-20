@@ -958,9 +958,17 @@ export interface DataStore {
   /**
    * 175 Cancels a paid order in progress ("processing" to "cancelled") and
    * puts its quantities back in stock (the product's and its variation's),
-   * once: false when the order wasn't in progress.
+   * once: false when the order wasn't in progress. 289.6 A boutique's part
+   * it cancelled already is left out (its stock went back then).
    */
   cancelCatalogOrder(appId: string, id: number, now: Date): Promise<boolean>;
+  /**
+   * 289.6 A boutique cancels its own part of a paid order in progress (the
+   * order "processing" or "completed", the part "new" or "preparing"): the
+   * part becomes "cancelled" and its lines' quantities go back in stock, once.
+   * Null when the order, the part or its status doesn't allow it.
+   */
+  cancelCatalogVendorPart(appId: string, orderId: number, vendorId: number, now: Date): Promise<CatalogOrder | null>;
   /**
    * Newest first; `statuses` limits the list (the app shows paid orders only).
    * 96.2 `manualOnly`: only those to pay by bank transfer or the owner's own

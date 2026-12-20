@@ -27,6 +27,12 @@ abstract final class Paths {
   // 210 The shop's custom-order requests and one of them.
   static const requests = '/requests';
   static String request(String id) => '/requests/${Uri.encodeComponent(id)}';
+  // 289 A store's boutiques: the list, a new one, one with its statement,
+  // and its form.
+  static const boutiques = '/boutiques';
+  static const newBoutique = '/boutiques/new';
+  static String boutique(int id) => '/boutiques/$id';
+  static String editBoutique(int id) => '/boutiques/$id/edit';
   static String moveAppointment(int id) => '/appointments/$id/move';
   static const kitchen = '/kitchen';
   static String scan([int? eventId]) =>
