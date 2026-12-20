@@ -180,6 +180,8 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   store_gift_occasions: "content",
   // 289.15 The shop's spin wheel: its setup is copied with the app (its spins are the customers').
   store_wheels: "content",
+  // 289.16 Group deals: the deals are copied with the app (their groups are the orders', their members the customers').
+  store_group_deals: "content",
   // 165 Dashboard › Stories
   app_stories: "content",
   listings: "content",
@@ -257,6 +259,8 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   stock_alerts: "customers",
   // 289.15 Each customer's spins of the shop's wheel (the codes they won stay the shop's coupons, never copied).
   store_wheel_spins: "customers",
+  // 289.16 Who joined each group of a deal, how many they want and the order they got.
+  store_group_members: "customers",
   course_questions: "customers",
   course_answers: "customers",
   teacher_follows: "customers",
@@ -310,6 +314,8 @@ export const APP_TABLES: Record<string, AppTableRole> = {
 
   // Orders, bookings and payments.
   catalog_orders: "orders",
+  // 289.16 Each group of a deal: its terms, when it ends and how it ended.
+  store_groups: "orders",
   store_deliveries: "orders",
   store_platform_orders: "orders",
   // 272 The website's WooCommerce orders, as the plugin sends them.

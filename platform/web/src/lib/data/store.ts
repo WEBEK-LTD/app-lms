@@ -29,6 +29,7 @@ import type { MarketDiscount, MarketDiscountKind } from "./types";
 import type { SiteOrder, SiteOrderGroup, SiteOrderInput } from "./site-order-types";
 import type { AppStory, GiftOccasion, StoreDelivery, StoreFlashSale, StoreOffer, StorePlatformOrder, StorePlatformOrderStatus } from "./types";
 import type { StoreWheel, StoreWheelSpin } from "./types";
+import type { StoreGroup, StoreGroupDeal, StoreGroupJoin, StoreGroupMember, StoreGroupMemberOutcome, StoreGroupStatus } from "./types";
 import type {
   Activation,
   App,
@@ -951,6 +952,55 @@ export interface DataStore {
   countStoreWheelSpins(appId: string): Promise<{ spins: number; wins: number }>;
   /** The IDs of the coupons made for wins (a copy of the app leaves them out: they are its customers'). */
   listStoreWheelCouponIds(appId: string): Promise<number[]>;
+  // 289.16 Group buying.
+  /** The shop's group deals, newest first. */
+  listStoreGroupDeals(appId: string): Promise<StoreGroupDeal[]>;
+  getStoreGroupDeal(appId: string, id: number): Promise<StoreGroupDeal | null>;
+  createStoreGroupDeal(input: Omit<StoreGroupDeal, "id">): Promise<StoreGroupDeal>;
+  /** False when the shop has no such deal. */
+  updateStoreGroupDeal(appId: string, id: number, patch: Partial<Omit<StoreGroupDeal, "id" | "appId" | "createdAt">>): Promise<boolean>;
+  getStoreGroup(appId: string, id: number): Promise<StoreGroup | null>;
+  /** Newest first: of some deals, with some statuses. */
+  listStoreGroups(appId: string, filter: { dealIds?: number[]; statuses?: StoreGroupStatus[]; ids?: number[]; limit: number }): Promise<StoreGroup[]>;
+  /** The members of these groups, in the order they joined. */
+  listStoreGroupMembers(appId: string, groupIds: number[]): Promise<StoreGroupMember[]>;
+  /** One customer's places in groups, the newest first. */
+  listStoreGroupMemberships(appId: string, userId: number, limit: number): Promise<StoreGroupMember[]>;
+  /**
+   * A customer joins the deal's open group, in one transaction that holds
+   * the deal (two joins at the same moment can't overfill a group, nor open
+   * two): an open group whose time ended fails first (`expired`); with no
+   * open group, a new one starts with `terms`. The group completes when its
+   * last place is taken. `member`: the customer is in the open group already.
+   */
+  joinStoreGroup(input: {
+    appId: string;
+    dealId: number;
+    userId: number;
+    quantity: number;
+    lang: string | null;
+    now: Date;
+    /** A new group's terms (the deal's now), and when it ends. */
+    terms: Pick<StoreGroup, "productId" | "variantId" | "priceCents" | "size" | "endsAt">;
+  }): Promise<StoreGroupJoin>;
+  /** A member leaves an open group whose time hasn't ended (a group left empty is removed). */
+  leaveStoreGroup(appId: string, groupId: number, userId: number, now: Date): Promise<"left" | "not_member" | "closed">;
+  /** An open group fails at `at` (its time ended, or the owner turned its deal off); false when it wasn't open. */
+  failStoreGroup(appId: string, groupId: number, at: Date): Promise<boolean>;
+  /**
+   * Takes a complete or failed group's settling (its members' orders made,
+   * or they told it failed): once, or again for a complete group whose
+   * settling was taken before `staleBefore` and left a member without an
+   * outcome (it stopped part way). False when it isn't to be taken.
+   */
+  claimStoreGroupSettlement(appId: string, groupId: number, now: Date, staleBefore: Date): Promise<boolean>;
+  setStoreGroupMemberOutcome(appId: string, memberId: number, outcome: StoreGroupMemberOutcome, orderId: number | null): Promise<void>;
+  /** Groups of every app with work due: open ones whose time ended, and those `claimStoreGroupSettlement` would take. */
+  listStoreGroupsDue(now: Date, staleBefore: Date, limit: number): Promise<StoreGroup[]>;
+  /** Group orders still waiting for their payment, made at `before` or earlier (none paying by bank transfer or the owner's own method). */
+  listUnpaidGroupOrders(before: Date, limit: number): Promise<CatalogOrder[]>;
+  /** Cancels an order still waiting for its payment (pending, no bank transfer or own method chosen); false otherwise. */
+  cancelUnpaidCatalogOrder(appId: string, id: number, now: Date): Promise<boolean>;
   /** 165 The app's stories (Dashboard › Stories), in their order. */
   listAppStories(appId: string): Promise<AppStory[]>;
   getAppStory(appId: string, id: number): Promise<AppStory | null>;

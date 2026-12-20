@@ -30,6 +30,7 @@ import type {
 import type { MarketDiscount, MarketDiscountKind } from "./types";
 import type { CatalogOrderLine } from "./types";
 import type { StoreWheel, StoreWheelSpin } from "./types";
+import type { StoreGroup, StoreGroupDeal, StoreGroupJoin, StoreGroupMember, StoreGroupMemberOutcome, StoreGroupStatus } from "./types";
 import { cancelledVendors } from "./vendor-parts";
 import { createHash } from "node:crypto";
 import { and, asc, count, desc, eq, getTableColumns, getTableName, gt, gte, inArray, is, isNotNull, isNull, like, lt, lte, ne, not, or, sql, type SQL } from "drizzle-orm";
@@ -1921,6 +1922,244 @@ export class MysqlStore implements DataStore {
     const t = schema.storeWheelSpins;
     const rows = await this.run((db) => db.select({ couponId: t.couponId }).from(t).where(and(eq(t.appId, appId), isNotNull(t.couponId))));
     return rows.map((r) => r.couponId!);
+  }
+
+  // 289.16 Group buying.
+
+  async listStoreGroupDeals(appId: string): Promise<StoreGroupDeal[]> {
+    const t = schema.storeGroupDeals;
+    return this.run((db) => db.select().from(t).where(eq(t.appId, appId)).orderBy(desc(t.id)));
+  }
+
+  async getStoreGroupDeal(appId: string, id: number): Promise<StoreGroupDeal | null> {
+    const t = schema.storeGroupDeals;
+    const [row] = await this.run((db) => db.select().from(t).where(and(eq(t.appId, appId), eq(t.id, id))).limit(1));
+    return row ?? null;
+  }
+
+  async createStoreGroupDeal(input: Omit<StoreGroupDeal, "id">): Promise<StoreGroupDeal> {
+    const [result] = await this.run((db) => db.insert(schema.storeGroupDeals).values(input));
+    return { ...input, id: Number(result.insertId) };
+  }
+
+  async updateStoreGroupDeal(appId: string, id: number, patch: Partial<Omit<StoreGroupDeal, "id" | "appId" | "createdAt">>): Promise<boolean> {
+    const t = schema.storeGroupDeals;
+    if (!(await this.getStoreGroupDeal(appId, id))) return false;
+    if (Object.keys(patch).length > 0) await this.run((db) => db.update(t).set(patch).where(and(eq(t.appId, appId), eq(t.id, id))));
+    return true;
+  }
+
+  /** Groups with how many members each has. */
+  private async withMemberCounts(db: Db | Tx, rows: (typeof schema.storeGroups.$inferSelect)[]): Promise<StoreGroup[]> {
+    if (rows.length === 0) return [];
+    const m = schema.storeGroupMembers;
+    const counts = await db
+      .select({ groupId: m.groupId, n: count() })
+      .from(m)
+      .where(
+        inArray(
+          m.groupId,
+          rows.map((r) => r.id),
+        ),
+      )
+      .groupBy(m.groupId);
+    const by = new Map(counts.map((c) => [c.groupId, Number(c.n)]));
+    return rows.map((r) => ({ ...r, memberCount: by.get(r.id) ?? 0 }));
+  }
+
+  async getStoreGroup(appId: string, id: number): Promise<StoreGroup | null> {
+    const t = schema.storeGroups;
+    const [group] = await this.run(async (db) => this.withMemberCounts(db, await db.select().from(t).where(and(eq(t.appId, appId), eq(t.id, id))).limit(1)));
+    return group ?? null;
+  }
+
+  async listStoreGroups(appId: string, filter: { dealIds?: number[]; statuses?: StoreGroupStatus[]; ids?: number[]; limit: number }): Promise<StoreGroup[]> {
+    const t = schema.storeGroups;
+    if ((filter.dealIds && filter.dealIds.length === 0) || (filter.statuses && filter.statuses.length === 0) || (filter.ids && filter.ids.length === 0)) return [];
+    const where = and(
+      eq(t.appId, appId),
+      filter.dealIds ? inArray(t.dealId, filter.dealIds) : undefined,
+      filter.statuses ? inArray(t.status, filter.statuses) : undefined,
+      filter.ids ? inArray(t.id, filter.ids) : undefined,
+    );
+    return this.run(async (db) => this.withMemberCounts(db, await db.select().from(t).where(where).orderBy(desc(t.id)).limit(filter.limit)));
+  }
+
+  async listStoreGroupMembers(appId: string, groupIds: number[]): Promise<StoreGroupMember[]> {
+    const t = schema.storeGroupMembers;
+    if (groupIds.length === 0) return [];
+    return this.run((db) => db.select().from(t).where(and(eq(t.appId, appId), inArray(t.groupId, groupIds))).orderBy(asc(t.id)));
+  }
+
+  async listStoreGroupMemberships(appId: string, userId: number, limit: number): Promise<StoreGroupMember[]> {
+    const t = schema.storeGroupMembers;
+    return this.run((db) => db.select().from(t).where(and(eq(t.appId, appId), eq(t.userId, userId))).orderBy(desc(t.id)).limit(limit));
+  }
+
+  async joinStoreGroup(input: {
+    appId: string;
+    dealId: number;
+    userId: number;
+    quantity: number;
+    lang: string | null;
+    now: Date;
+    terms: Pick<StoreGroup, "productId" | "variantId" | "priceCents" | "size" | "endsAt">;
+  }): Promise<StoreGroupJoin> {
+    const d = schema.storeGroupDeals;
+    const g = schema.storeGroups;
+    const m = schema.storeGroupMembers;
+    return this.run((db) =>
+      db.transaction(async (tx) => {
+        // The deal held to the end: joins and leaves of it wait for each other, so a group can't overfill and two can't open.
+        // Every read after it locks too, so each sees what was committed before it.
+        const [deal] = await tx
+          .select({ active: d.active })
+          .from(d)
+          .where(and(eq(d.appId, input.appId), eq(d.id, input.dealId)))
+          .limit(1)
+          .for("update");
+        if (!deal || !deal.active) return { ok: false as const, reason: "no_deal" as const };
+        let [open] = await tx
+          .select()
+          .from(g)
+          .where(and(eq(g.dealId, input.dealId), eq(g.status, "open")))
+          .orderBy(desc(g.id))
+          .limit(1)
+          .for("update");
+        let expired: StoreGroup | null = null;
+        if (open && open.endsAt.getTime() <= input.now.getTime()) {
+          await tx.update(g).set({ status: "failed", closedAt: open.endsAt }).where(eq(g.id, open.id));
+          expired = (await this.withMemberCounts(tx, [{ ...open, status: "failed", closedAt: open.endsAt }]))[0]!;
+          open = undefined;
+        }
+        if (open) {
+          const [mine] = await tx
+            .select({ id: m.id })
+            .from(m)
+            .where(and(eq(m.groupId, open.id), eq(m.userId, input.userId)))
+            .limit(1)
+            .for("update");
+          if (mine) {
+            const [group] = await this.withMemberCounts(tx, [open]);
+            return { ok: false as const, reason: "member" as const, group: group!, expired };
+          }
+        } else {
+          const row = { appId: input.appId, dealId: input.dealId, ...input.terms, status: "open" as const, startedAt: input.now, closedAt: null, settledAt: null };
+          const [made] = await tx.insert(g).values(row);
+          open = { ...row, id: Number(made.insertId) };
+        }
+        const member = { appId: input.appId, groupId: open.id, userId: input.userId, quantity: input.quantity, lang: input.lang, joinedAt: input.now, outcome: null, orderId: null };
+        const [added] = await tx.insert(m).values(member);
+        const [counted] = await tx.select({ n: count() }).from(m).where(eq(m.groupId, open.id)).for("update");
+        const members = Number(counted?.n ?? 0);
+        const completed = members >= open.size;
+        if (completed) {
+          await tx.update(g).set({ status: "complete", closedAt: input.now }).where(eq(g.id, open.id));
+          open = { ...open, status: "complete", closedAt: input.now };
+        }
+        return { ok: true as const, group: { ...open, memberCount: members }, member: { ...member, id: Number(added.insertId) }, completed, expired };
+      }),
+    );
+  }
+
+  async leaveStoreGroup(appId: string, groupId: number, userId: number, now: Date): Promise<"left" | "not_member" | "closed"> {
+    const d = schema.storeGroupDeals;
+    const g = schema.storeGroups;
+    const m = schema.storeGroupMembers;
+    const [found] = await this.run((db) => db.select({ dealId: g.dealId }).from(g).where(and(eq(g.appId, appId), eq(g.id, groupId))).limit(1));
+    if (!found) return "not_member";
+    return this.run((db) =>
+      db.transaction(async (tx) => {
+        // Held in the order a join holds them: the deal, then the group.
+        await tx.select({ id: d.id }).from(d).where(eq(d.id, found.dealId)).limit(1).for("update");
+        const [group] = await tx.select().from(g).where(eq(g.id, groupId)).limit(1).for("update");
+        if (!group) return "not_member" as const;
+        const [mine] = await tx
+          .select({ id: m.id })
+          .from(m)
+          .where(and(eq(m.groupId, groupId), eq(m.userId, userId)))
+          .limit(1)
+          .for("update");
+        if (!mine) return "not_member" as const;
+        if (group.status !== "open" || group.endsAt.getTime() <= now.getTime()) return "closed" as const;
+        await tx.delete(m).where(eq(m.id, mine.id));
+        const [left] = await tx.select({ n: count() }).from(m).where(eq(m.groupId, groupId)).for("update");
+        // A group left empty is gone: the next customer starts a new one.
+        if (Number(left?.n ?? 0) === 0) await tx.delete(g).where(eq(g.id, groupId));
+        return "left" as const;
+      }),
+    );
+  }
+
+  async failStoreGroup(appId: string, groupId: number, at: Date): Promise<boolean> {
+    const g = schema.storeGroups;
+    const [result] = await this.run((db) => db.update(g).set({ status: "failed", closedAt: at }).where(and(eq(g.appId, appId), eq(g.id, groupId), eq(g.status, "open"))));
+    return result.affectedRows === 1;
+  }
+
+  /** A complete group whose settling stopped part way: taken before `staleBefore`, with a member left without an outcome. */
+  private groupSettlingStale(staleBefore: Date): SQL {
+    const g = schema.storeGroups;
+    const m = schema.storeGroupMembers;
+    return and(
+      eq(g.status, "complete"),
+      lt(g.settledAt, staleBefore),
+      sql`exists (select 1 from ${m} where ${m.groupId} = ${g.id} and ${m.outcome} is null)`,
+    )!;
+  }
+
+  async claimStoreGroupSettlement(appId: string, groupId: number, now: Date, staleBefore: Date): Promise<boolean> {
+    const g = schema.storeGroups;
+    const [result] = await this.run((db) =>
+      db
+        .update(g)
+        .set({ settledAt: now })
+        .where(and(eq(g.appId, appId), eq(g.id, groupId), ne(g.status, "open"), or(isNull(g.settledAt), this.groupSettlingStale(staleBefore)))),
+    );
+    return result.affectedRows === 1;
+  }
+
+  async setStoreGroupMemberOutcome(appId: string, memberId: number, outcome: StoreGroupMemberOutcome, orderId: number | null): Promise<void> {
+    const m = schema.storeGroupMembers;
+    await this.run((db) => db.update(m).set({ outcome, orderId }).where(and(eq(m.appId, appId), eq(m.id, memberId))));
+  }
+
+  async listStoreGroupsDue(now: Date, staleBefore: Date, limit: number): Promise<StoreGroup[]> {
+    const g = schema.storeGroups;
+    return this.run(async (db) =>
+      this.withMemberCounts(
+        db,
+        await db
+          .select()
+          .from(g)
+          .where(or(and(eq(g.status, "open"), lte(g.endsAt, now)), and(ne(g.status, "open"), isNull(g.settledAt)), this.groupSettlingStale(staleBefore)))
+          .orderBy(asc(g.id))
+          .limit(limit),
+      ),
+    );
+  }
+
+  async listUnpaidGroupOrders(before: Date, limit: number): Promise<CatalogOrder[]> {
+    const t = schema.catalogOrders;
+    return this.run((db) =>
+      db
+        .select()
+        .from(t)
+        .where(and(eq(t.status, "pending"), lte(t.createdAt, before), isNotNull(t.groupBuy), isNull(t.manualPayment)))
+        .orderBy(asc(t.createdAt), asc(t.id))
+        .limit(limit),
+    );
+  }
+
+  async cancelUnpaidCatalogOrder(appId: string, id: number, now: Date): Promise<boolean> {
+    const t = schema.catalogOrders;
+    const [result] = await this.run((db) =>
+      db
+        .update(t)
+        .set({ status: "cancelled", updatedAt: now })
+        .where(and(eq(t.appId, appId), eq(t.id, id), eq(t.status, "pending"), isNull(t.manualPayment))),
+    );
+    return result.affectedRows === 1;
   }
 
   private appStoryOf(row: typeof schema.appStories.$inferSelect): AppStory {

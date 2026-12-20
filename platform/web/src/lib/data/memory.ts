@@ -41,6 +41,7 @@ import type { CampaignSend, HostedCart, HostedOrderWatch, NotificationCampaign, 
 import type { LoyaltyEntry, LoyaltyReason } from "./types";
 import type { AppStory, GiftOccasion, StoreDelivery, StoreFlashSale, StoreOffer, StorePlatformOrder, StorePlatformOrderStatus } from "./types";
 import type { StoreWheel, StoreWheelSpin } from "./types";
+import type { StoreGroup, StoreGroupDeal, StoreGroupJoin, StoreGroupMember, StoreGroupMemberOutcome, StoreGroupStatus } from "./types";
 import type { AppFirebaseApp, FirebaseAppPlatform, FirebaseAppVariant, FirebaseProject, PlatformKeyPurpose, PlatformSigningKey } from "./types";
 import { firebaseAppOrder } from "../firebase/order";
 import type {
@@ -912,6 +913,8 @@ export class MemoryStore implements DataStore {
     for (const [key, r] of this.courseReviews) if (r.appId === appId && r.userId === id) this.courseReviews.delete(key);
     // 289.15 Their spins of the shop's wheel go with the account (the codes they won stay the shop's coupons).
     this.storeWheelSpins = this.storeWheelSpins.filter((s) => !(s.appId === appId && s.userId === id));
+    // 289.16 Their places in groups go with the account, as in the database (orders made stay the shop's).
+    this.storeGroupMembers = this.storeGroupMembers.filter((m) => !(m.appId === appId && m.userId === id));
     // 212 Their wishlist, product reviews and back-in-stock requests go with the account, as in the database.
     for (const [key, w] of this.shopWishlist) if (w.appId === appId && w.userId === id) this.shopWishlist.delete(key);
     for (const [key, r] of this.productReviews) if (r.appId === appId && r.userId === id) this.productReviews.delete(key);
@@ -1551,6 +1554,192 @@ export class MemoryStore implements DataStore {
 
   async listStoreWheelCouponIds(appId: string): Promise<number[]> {
     return (await this.listStoreWheelSpins(appId, { limit: Number.MAX_SAFE_INTEGER })).flatMap((s) => (s.couponId !== null ? [s.couponId] : []));
+  }
+
+  // 289.16 Group buying.
+
+  private storeGroupDeals: StoreGroupDeal[] = [];
+  private storeGroups: Omit<StoreGroup, "memberCount">[] = [];
+  private storeGroupMembers: StoreGroupMember[] = [];
+  private nextStoreGroupId = 1;
+
+  private groupOut(group: Omit<StoreGroup, "memberCount">): StoreGroup {
+    return { ...clone(group), memberCount: this.storeGroupMembers.filter((m) => m.groupId === group.id).length };
+  }
+
+  /** A member whose order was deleted names none, as the database's foreign key leaves it. */
+  private groupMemberOut(member: StoreGroupMember): StoreGroupMember {
+    const out = clone(member);
+    if (out.orderId !== null && !this.catalogOrders.has(out.orderId)) out.orderId = null;
+    return out;
+  }
+
+  async listStoreGroupDeals(appId: string): Promise<StoreGroupDeal[]> {
+    return this.storeGroupDeals.filter((d) => d.appId === appId).sort((a, b) => b.id - a.id).map(clone);
+  }
+
+  async getStoreGroupDeal(appId: string, id: number): Promise<StoreGroupDeal | null> {
+    const found = this.storeGroupDeals.find((d) => d.appId === appId && d.id === id);
+    return found ? clone(found) : null;
+  }
+
+  async createStoreGroupDeal(input: Omit<StoreGroupDeal, "id">): Promise<StoreGroupDeal> {
+    const row: StoreGroupDeal = { ...clone(input), id: this.nextStoreGroupId++ };
+    this.storeGroupDeals.push(row);
+    return clone(row);
+  }
+
+  async updateStoreGroupDeal(appId: string, id: number, patch: Partial<Omit<StoreGroupDeal, "id" | "appId" | "createdAt">>): Promise<boolean> {
+    const found = this.storeGroupDeals.find((d) => d.appId === appId && d.id === id);
+    if (!found) return false;
+    Object.assign(found, clone(patch));
+    return true;
+  }
+
+  async getStoreGroup(appId: string, id: number): Promise<StoreGroup | null> {
+    const found = this.storeGroups.find((g) => g.appId === appId && g.id === id);
+    return found ? this.groupOut(found) : null;
+  }
+
+  async listStoreGroups(appId: string, filter: { dealIds?: number[]; statuses?: StoreGroupStatus[]; ids?: number[]; limit: number }): Promise<StoreGroup[]> {
+    return this.storeGroups
+      .filter(
+        (g) =>
+          g.appId === appId &&
+          (!filter.dealIds || filter.dealIds.includes(g.dealId)) &&
+          (!filter.statuses || filter.statuses.includes(g.status)) &&
+          (!filter.ids || filter.ids.includes(g.id)),
+      )
+      .sort((a, b) => b.id - a.id)
+      .slice(0, filter.limit)
+      .map((g) => this.groupOut(g));
+  }
+
+  async listStoreGroupMembers(appId: string, groupIds: number[]): Promise<StoreGroupMember[]> {
+    return this.storeGroupMembers
+      .filter((m) => m.appId === appId && groupIds.includes(m.groupId))
+      .sort((a, b) => a.id - b.id)
+      .map((m) => this.groupMemberOut(m));
+  }
+
+  async listStoreGroupMemberships(appId: string, userId: number, limit: number): Promise<StoreGroupMember[]> {
+    return this.storeGroupMembers
+      .filter((m) => m.appId === appId && m.userId === userId)
+      .sort((a, b) => b.id - a.id)
+      .slice(0, limit)
+      .map((m) => this.groupMemberOut(m));
+  }
+
+  async joinStoreGroup(input: {
+    appId: string;
+    dealId: number;
+    userId: number;
+    quantity: number;
+    lang: string | null;
+    now: Date;
+    terms: Pick<StoreGroup, "productId" | "variantId" | "priceCents" | "size" | "endsAt">;
+  }): Promise<StoreGroupJoin> {
+    const deal = this.storeGroupDeals.find((d) => d.appId === input.appId && d.id === input.dealId);
+    if (!deal || !deal.active) return { ok: false, reason: "no_deal" };
+    let open = this.storeGroups.find((g) => g.appId === input.appId && g.dealId === input.dealId && g.status === "open");
+    let expired: StoreGroup | null = null;
+    if (open && open.endsAt.getTime() <= input.now.getTime()) {
+      Object.assign(open, { status: "failed", closedAt: open.endsAt });
+      expired = this.groupOut(open);
+      open = undefined;
+    }
+    if (open && this.storeGroupMembers.some((m) => m.groupId === open!.id && m.userId === input.userId)) {
+      return { ok: false, reason: "member", group: this.groupOut(open), expired };
+    }
+    if (!open) {
+      open = { id: this.nextStoreGroupId++, appId: input.appId, dealId: input.dealId, ...clone(input.terms), status: "open", startedAt: input.now, closedAt: null, settledAt: null };
+      this.storeGroups.push(open);
+    }
+    const member: StoreGroupMember = {
+      id: this.nextStoreGroupId++,
+      appId: input.appId,
+      groupId: open.id,
+      userId: input.userId,
+      quantity: input.quantity,
+      lang: input.lang,
+      joinedAt: input.now,
+      outcome: null,
+      orderId: null,
+    };
+    this.storeGroupMembers.push(member);
+    const completed = this.storeGroupMembers.filter((m) => m.groupId === open!.id).length >= open.size;
+    if (completed) Object.assign(open, { status: "complete", closedAt: input.now });
+    return { ok: true, group: this.groupOut(open), member: clone(member), completed, expired };
+  }
+
+  async leaveStoreGroup(appId: string, groupId: number, userId: number, now: Date): Promise<"left" | "not_member" | "closed"> {
+    const group = this.storeGroups.find((g) => g.appId === appId && g.id === groupId);
+    if (!group) return "not_member";
+    const member = this.storeGroupMembers.find((m) => m.groupId === groupId && m.userId === userId);
+    if (!member) return "not_member";
+    if (group.status !== "open" || group.endsAt.getTime() <= now.getTime()) return "closed";
+    this.storeGroupMembers = this.storeGroupMembers.filter((m) => m !== member);
+    // A group left empty is gone: the next customer starts a new one.
+    if (!this.storeGroupMembers.some((m) => m.groupId === groupId)) this.storeGroups = this.storeGroups.filter((g) => g !== group);
+    return "left";
+  }
+
+  async failStoreGroup(appId: string, groupId: number, at: Date): Promise<boolean> {
+    const group = this.storeGroups.find((g) => g.appId === appId && g.id === groupId);
+    if (!group || group.status !== "open") return false;
+    Object.assign(group, { status: "failed", closedAt: at });
+    return true;
+  }
+
+  /** A complete group whose settling stopped part way: taken before `staleBefore`, with a member left without an outcome. */
+  private groupSettlingStale(group: Omit<StoreGroup, "memberCount">, staleBefore: Date): boolean {
+    return (
+      group.status === "complete" &&
+      group.settledAt !== null &&
+      group.settledAt.getTime() < staleBefore.getTime() &&
+      this.storeGroupMembers.some((m) => m.groupId === group.id && m.outcome === null)
+    );
+  }
+
+  async claimStoreGroupSettlement(appId: string, groupId: number, now: Date, staleBefore: Date): Promise<boolean> {
+    const group = this.storeGroups.find((g) => g.appId === appId && g.id === groupId);
+    if (!group || group.status === "open") return false;
+    if (group.settledAt !== null && !this.groupSettlingStale(group, staleBefore)) return false;
+    group.settledAt = now;
+    return true;
+  }
+
+  async setStoreGroupMemberOutcome(appId: string, memberId: number, outcome: StoreGroupMemberOutcome, orderId: number | null): Promise<void> {
+    const member = this.storeGroupMembers.find((m) => m.appId === appId && m.id === memberId);
+    if (member) Object.assign(member, { outcome, orderId });
+  }
+
+  async listStoreGroupsDue(now: Date, staleBefore: Date, limit: number): Promise<StoreGroup[]> {
+    return this.storeGroups
+      .filter(
+        (g) =>
+          (g.status === "open" && g.endsAt.getTime() <= now.getTime()) ||
+          (g.status !== "open" && g.settledAt === null) ||
+          this.groupSettlingStale(g, staleBefore),
+      )
+      .sort((a, b) => a.id - b.id)
+      .slice(0, limit)
+      .map((g) => this.groupOut(g));
+  }
+
+  async listUnpaidGroupOrders(before: Date, limit: number): Promise<CatalogOrder[]> {
+    return [...this.catalogOrders.values()]
+      .filter((o) => o.status === "pending" && o.groupBuy && !o.manualPayment && o.createdAt.getTime() <= before.getTime())
+      .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime() || a.id - b.id)
+      .slice(0, limit)
+      .map(clone);
+  }
+
+  async cancelUnpaidCatalogOrder(appId: string, id: number, now: Date): Promise<boolean> {
+    const order = this.catalogOrders.get(id);
+    if (!order || order.appId !== appId || order.status !== "pending" || order.manualPayment) return false;
+    Object.assign(order, { status: "cancelled", updatedAt: now });
+    return true;
   }
 
   private appStories: AppStory[] = [];
@@ -8344,7 +8533,7 @@ export class MemoryStore implements DataStore {
     "storePurchaseEvents", "ownerNotices", "crashIssues", "scheduledNotifications", "hostedCarts", "orderWatches", "loyaltyEntries",
     "notificationCampaigns", "campaignSends", "chatMembers", "chatConversations", "chatParticipants", "chatMessages", "chatReports", "chatBlocks",
     "chatSessions", "chatUploads", "appErrors", "uniStudents", "uniRegistrations", "uniEnrolments", "uniAttendance", "storeRequests",
-    "siteOrders", "storeWheelSpins",
+    "siteOrders", "storeWheelSpins", "storeGroups", "storeGroupMembers",
   ] as const;
 
   async repointAppRows(fromAppId: string, toAppId: string, group: "plan" | "payments" | "builds" | "data", now: Date): Promise<void> {

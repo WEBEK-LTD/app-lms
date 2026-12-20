@@ -274,6 +274,18 @@ export const COPIERS: { tables: string[]; copy: Copier }[] = [
     },
   },
   {
+    // 289.16 Its group deals, on the copy's products (one whose product wasn't copied stays behind); their groups are the orders'.
+    tables: ["store_group_deals"],
+    copy: async (ctx) => {
+      for (const deal of oldestFirst(await ctx.store.listStoreGroupDeals(ctx.from.id))) {
+        const productId = idIn(ctx, "catalog_products", deal.productId);
+        if (productId === null) continue;
+        await ctx.store.createStoreGroupDeal({ ...omit(deal, "id"), appId: ctx.to.id, productId, createdAt: ctx.now, updatedAt: ctx.now });
+        count(ctx, "store_group_deals");
+      }
+    },
+  },
+  {
     // 289.15 The shop's spin wheel: its setup as it is (its spins and the codes won are the customers').
     tables: ["store_wheels"],
     copy: async (ctx) => {
