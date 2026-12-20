@@ -171,6 +171,8 @@ export const STUDIO_CONTENT_TYPES = [
   ...STUDIO_TECH_TYPES,
   // 289 A store's boutiques (its vendors): cards in a rail or a grid, or their logos, each opening the boutique.
   "boutiques",
+  // 289.15 The shop's spin wheel as a banner (its `text` the title), opening the wheel's screen; hidden while the wheel isn't open.
+  "spin_wheel",
   // 212 The listing filters: the shop's sizes (or colours) as chips opening the shop filtered, and its Filters.
   "listing_filters",
   // 228 The product page's elements, bound to the product it is opened on.

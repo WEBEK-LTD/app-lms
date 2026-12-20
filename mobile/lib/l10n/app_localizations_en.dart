@@ -14145,4 +14145,100 @@ class AppLocalizationsEn extends AppLocalizations {
   String offerSaving(String offer, String amount) {
     return '$offer: you save $amount';
   }
+
+  @override
+  String get wheelTitle => 'Spin the wheel';
+
+  @override
+  String get wheelBannerText => 'Win a discount code for your next order.';
+
+  @override
+  String get wheelBannerButton => 'Spin';
+
+  @override
+  String get wheelRuleOnce =>
+      'One spin. Every prize is a discount code for one order.';
+
+  @override
+  String get wheelRuleDay =>
+      'One spin a day. Every prize is a discount code for one order.';
+
+  @override
+  String get wheelRuleWeek =>
+      'One spin a week. Every prize is a discount code for one order.';
+
+  @override
+  String get wheelSpin => 'Spin';
+
+  @override
+  String get wheelSignIn => 'Sign in to spin';
+
+  @override
+  String wheelNextSpin(String when) {
+    return 'Next spin: $when';
+  }
+
+  @override
+  String get wheelNoMoreSpins => 'You\'ve had your spin.';
+
+  @override
+  String wheelWon(String label) {
+    return 'You won: $label';
+  }
+
+  @override
+  String get wheelNoPrizeTitle => 'No prize this time';
+
+  @override
+  String get wheelNoPrizeMessage => 'Thanks for playing.';
+
+  @override
+  String wheelPercentOff(int percent) {
+    return '$percent% off your order';
+  }
+
+  @override
+  String wheelAmountOff(String amount) {
+    return '$amount off your order';
+  }
+
+  @override
+  String wheelMinOrder(String amount) {
+    return 'On orders of $amount or more';
+  }
+
+  @override
+  String get wheelYourCode => 'Your code';
+
+  @override
+  String wheelCodeUntil(String date) {
+    return 'For one order, until $date';
+  }
+
+  @override
+  String get wheelCodeExpired => 'This code has expired.';
+
+  @override
+  String get wheelCopy => 'Copy';
+
+  @override
+  String get wheelCopied => 'Code copied';
+
+  @override
+  String get wheelUseInCart => 'Use in cart';
+
+  @override
+  String get wheelClosedTitle => 'The wheel is resting';
+
+  @override
+  String get wheelClosedMessage =>
+      'There\'s no wheel to spin right now. Check back soon.';
+
+  @override
+  String get wheelLastPrize => 'Your latest prize';
+
+  @override
+  String wheelSemantics(String labels) {
+    return 'Prize wheel: $labels';
+  }
 }

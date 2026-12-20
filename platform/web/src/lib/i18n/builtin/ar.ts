@@ -865,6 +865,12 @@ export const SERVER_MESSAGES_AR: Record<string, string> = {
   // 289 A store's boutiques.
   "Boutique not found.": "البوتيك غير موجود.",
   "Unknown boutique.": "بوتيك غير معروف.",
+  // 289.15 The shop's spin wheel.
+  "Sign in to spin the wheel.": "سجّل الدخول لتدير العجلة.",
+  "Too many spins in a short time. Please try again later.": "محاولات تدوير كثيرة في وقت قصير. يُرجى المحاولة لاحقًا.",
+  "The wheel isn't open right now.": "العجلة غير متاحة الآن.",
+  "You've already spun the wheel. You can spin again later.": "لقد أدرت العجلة بالفعل. يمكنك تدويرها مرة أخرى لاحقًا.",
+  "You've already had your spin.": "لقد استخدمت فرصتك في تدوير العجلة.",
   "Reviews aren't available in this shop.": "التقييمات غير متاحة في هذا المتجر.",
   "Service not found.": "الخدمة غير موجودة.",
   "Something in your cart changed. Please check it and try again.": "تغيّر شيء في سلتك. يُرجى مراجعتها والمحاولة مرة أخرى.",

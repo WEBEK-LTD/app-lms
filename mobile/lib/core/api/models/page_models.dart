@@ -2317,6 +2317,9 @@ enum StudioNodeType {
   // 289 The store's boutiques (a rail, a grid or their logos), each opening
   // its screen; nothing while the store has none.
   boutiques,
+  // 289.15 The shop's spin wheel as a banner opening its screen (its `text`
+  // the title); nothing while the wheel isn't open.
+  spinWheel,
 }
 
 /// 228 The product page's elements' types (`StudioNode.productPart`).

@@ -973,6 +973,19 @@ function DesignTab(props: Props & { node: StudioNode }) {
           </span>
         </div>
       ) : null}
+      {/* 289.15 The shop's spin wheel: its title; the wheel itself is set up in Store › Spin wheel. */}
+      {node.type === "spin_wheel" ? (
+        <div className="flex flex-col gap-2" data-spin-wheel-controls="">
+          <label className="flex flex-col gap-1 font-bold">
+            {t("studio.spinWheelTitle")}
+            <input value={textOf(node, props.lang, props.defaultLang)} maxLength={120} onChange={(e) => onChange(withText(node, e.target.value, props.lang, props.defaultLang))} placeholder={props.lang === props.defaultLang ? t("studio.spinWheelTitleHint") : (node.text ?? "")} className="h-9 rounded-lg px-2.5 font-normal" style={{ border: "1px solid var(--sf-line)" }} />
+          </label>
+          <TextInApp value={node} field="text" lang={props.lang} defaultLang={props.defaultLang} languages={props.languages} appName={props.appName} />
+          <span className="text-xs font-normal" style={{ color: "var(--sf-muted)" }}>
+            {t("studio.spinWheelHint")}
+          </span>
+        </div>
+      ) : null}
       {/* 211 The electronics shops' elements: their products, category, spec and look. */}
       {(STUDIO_TECH_TYPES as readonly string[]).includes(node.type) ? <TechControls node={node} onChange={onChange} pickable={props.pickable} lang={props.lang} /> : null}
       {/* 228 The product page's elements: their look, options and words. */}

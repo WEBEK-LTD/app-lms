@@ -28,6 +28,7 @@ import type {
 import type { MarketDiscount, MarketDiscountKind } from "./types";
 import type { SiteOrder, SiteOrderGroup, SiteOrderInput } from "./site-order-types";
 import type { AppStory, GiftOccasion, StoreDelivery, StoreFlashSale, StoreOffer, StorePlatformOrder, StorePlatformOrderStatus } from "./types";
+import type { StoreWheel, StoreWheelSpin } from "./types";
 import type {
   Activation,
   App,
@@ -938,6 +939,18 @@ export interface DataStore {
   createGiftOccasion(input: Omit<GiftOccasion, "id">): Promise<GiftOccasion>;
   updateGiftOccasion(appId: string, id: number, patch: Partial<Omit<GiftOccasion, "id" | "appId" | "createdAt">>): Promise<void>;
   deleteGiftOccasion(appId: string, id: number): Promise<void>;
+  // 289.15 The shop's spin wheel.
+  /** Its setup; null until the owner saves one. */
+  getStoreWheel(appId: string): Promise<StoreWheel | null>;
+  saveStoreWheel(wheel: StoreWheel): Promise<void>;
+  /** Newest first; with `userId`, one customer's. */
+  listStoreWheelSpins(appId: string, options: { userId?: number; limit: number }): Promise<StoreWheelSpin[]>;
+  /** Records a spin; null when the customer already has a spin with this `turn` (another spin at the same moment). */
+  addStoreWheelSpin(input: Omit<StoreWheelSpin, "id">): Promise<StoreWheelSpin | null>;
+  /** How many spins the wheel had, and how many won a code. */
+  countStoreWheelSpins(appId: string): Promise<{ spins: number; wins: number }>;
+  /** The IDs of the coupons made for wins (a copy of the app leaves them out: they are its customers'). */
+  listStoreWheelCouponIds(appId: string): Promise<number[]>;
   /** 165 The app's stories (Dashboard › Stories), in their order. */
   listAppStories(appId: string): Promise<AppStory[]>;
   getAppStory(appId: string, id: number): Promise<AppStory | null>;

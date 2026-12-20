@@ -29,6 +29,7 @@ import type {
 // 106.12 Studio Market discounts
 import type { MarketDiscount, MarketDiscountKind } from "./types";
 import type { CatalogOrderLine } from "./types";
+import type { StoreWheel, StoreWheelSpin } from "./types";
 import { cancelledVendors } from "./vendor-parts";
 import { createHash } from "node:crypto";
 import { and, asc, count, desc, eq, getTableColumns, getTableName, gt, gte, inArray, is, isNotNull, isNull, like, lt, lte, ne, not, or, sql, type SQL } from "drizzle-orm";
@@ -1877,6 +1878,49 @@ export class MysqlStore implements DataStore {
   async deleteGiftOccasion(appId: string, id: number): Promise<void> {
     const t = schema.storeGiftOccasions;
     await this.run((db) => db.delete(t).where(and(eq(t.appId, appId), eq(t.id, id))));
+  }
+
+  // 289.15 The shop's spin wheel.
+
+  async getStoreWheel(appId: string): Promise<StoreWheel | null> {
+    const t = schema.storeWheels;
+    const [row] = await this.run((db) => db.select().from(t).where(eq(t.appId, appId)).limit(1));
+    return row ?? null;
+  }
+
+  async saveStoreWheel(wheel: StoreWheel): Promise<void> {
+    const { appId: _appId, ...rest } = wheel;
+    void _appId;
+    await this.run((db) => db.insert(schema.storeWheels).values(wheel).onDuplicateKeyUpdate({ set: rest }));
+  }
+
+  async listStoreWheelSpins(appId: string, options: { userId?: number; limit: number }): Promise<StoreWheelSpin[]> {
+    const t = schema.storeWheelSpins;
+    const where = options.userId === undefined ? eq(t.appId, appId) : and(eq(t.appId, appId), eq(t.userId, options.userId));
+    return this.run((db) => db.select().from(t).where(where).orderBy(desc(t.id)).limit(options.limit));
+  }
+
+  async addStoreWheelSpin(input: Omit<StoreWheelSpin, "id">): Promise<StoreWheelSpin | null> {
+    try {
+      const [result] = await this.run((db) => db.insert(schema.storeWheelSpins).values(input));
+      return { ...input, id: Number(result.insertId) };
+    } catch (error) {
+      // The customer's turn was taken by another spin at the same moment.
+      if (errorCode(error) === "ER_DUP_ENTRY") return null;
+      throw error;
+    }
+  }
+
+  async countStoreWheelSpins(appId: string): Promise<{ spins: number; wins: number }> {
+    const t = schema.storeWheelSpins;
+    const [row] = await this.run((db) => db.select({ spins: count(), wins: count(t.code) }).from(t).where(eq(t.appId, appId)));
+    return { spins: Number(row?.spins ?? 0), wins: Number(row?.wins ?? 0) };
+  }
+
+  async listStoreWheelCouponIds(appId: string): Promise<number[]> {
+    const t = schema.storeWheelSpins;
+    const rows = await this.run((db) => db.select({ couponId: t.couponId }).from(t).where(and(eq(t.appId, appId), isNotNull(t.couponId))));
+    return rows.map((r) => r.couponId!);
   }
 
   private appStoryOf(row: typeof schema.appStories.$inferSelect): AppStory {

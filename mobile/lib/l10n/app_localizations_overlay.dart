@@ -15110,4 +15110,108 @@ class OverlayLocalizations extends AppLocalizations {
   String offerSaving(String offer, String amount) =>
       overlay.format('offerSaving', {'offer': offer, 'amount': amount}) ??
       base.offerSaving(offer, amount);
+
+  @override
+  String get wheelTitle => overlay.text('wheelTitle') ?? base.wheelTitle;
+
+  @override
+  String get wheelBannerText =>
+      overlay.text('wheelBannerText') ?? base.wheelBannerText;
+
+  @override
+  String get wheelBannerButton =>
+      overlay.text('wheelBannerButton') ?? base.wheelBannerButton;
+
+  @override
+  String get wheelRuleOnce =>
+      overlay.text('wheelRuleOnce') ?? base.wheelRuleOnce;
+
+  @override
+  String get wheelRuleDay => overlay.text('wheelRuleDay') ?? base.wheelRuleDay;
+
+  @override
+  String get wheelRuleWeek =>
+      overlay.text('wheelRuleWeek') ?? base.wheelRuleWeek;
+
+  @override
+  String get wheelSpin => overlay.text('wheelSpin') ?? base.wheelSpin;
+
+  @override
+  String get wheelSignIn => overlay.text('wheelSignIn') ?? base.wheelSignIn;
+
+  @override
+  String wheelNextSpin(String when) =>
+      overlay.format('wheelNextSpin', {'when': when}) ??
+      base.wheelNextSpin(when);
+
+  @override
+  String get wheelNoMoreSpins =>
+      overlay.text('wheelNoMoreSpins') ?? base.wheelNoMoreSpins;
+
+  @override
+  String wheelWon(String label) =>
+      overlay.format('wheelWon', {'label': label}) ?? base.wheelWon(label);
+
+  @override
+  String get wheelNoPrizeTitle =>
+      overlay.text('wheelNoPrizeTitle') ?? base.wheelNoPrizeTitle;
+
+  @override
+  String get wheelNoPrizeMessage =>
+      overlay.text('wheelNoPrizeMessage') ?? base.wheelNoPrizeMessage;
+
+  @override
+  String wheelPercentOff(int percent) =>
+      overlay.format('wheelPercentOff', {'percent': percent}) ??
+      base.wheelPercentOff(percent);
+
+  @override
+  String wheelAmountOff(String amount) =>
+      overlay.format('wheelAmountOff', {'amount': amount}) ??
+      base.wheelAmountOff(amount);
+
+  @override
+  String wheelMinOrder(String amount) =>
+      overlay.format('wheelMinOrder', {'amount': amount}) ??
+      base.wheelMinOrder(amount);
+
+  @override
+  String get wheelYourCode =>
+      overlay.text('wheelYourCode') ?? base.wheelYourCode;
+
+  @override
+  String wheelCodeUntil(String date) =>
+      overlay.format('wheelCodeUntil', {'date': date}) ??
+      base.wheelCodeUntil(date);
+
+  @override
+  String get wheelCodeExpired =>
+      overlay.text('wheelCodeExpired') ?? base.wheelCodeExpired;
+
+  @override
+  String get wheelCopy => overlay.text('wheelCopy') ?? base.wheelCopy;
+
+  @override
+  String get wheelCopied => overlay.text('wheelCopied') ?? base.wheelCopied;
+
+  @override
+  String get wheelUseInCart =>
+      overlay.text('wheelUseInCart') ?? base.wheelUseInCart;
+
+  @override
+  String get wheelClosedTitle =>
+      overlay.text('wheelClosedTitle') ?? base.wheelClosedTitle;
+
+  @override
+  String get wheelClosedMessage =>
+      overlay.text('wheelClosedMessage') ?? base.wheelClosedMessage;
+
+  @override
+  String get wheelLastPrize =>
+      overlay.text('wheelLastPrize') ?? base.wheelLastPrize;
+
+  @override
+  String wheelSemantics(String labels) =>
+      overlay.format('wheelSemantics', {'labels': labels}) ??
+      base.wheelSemantics(labels);
 }

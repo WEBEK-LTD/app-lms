@@ -203,6 +203,11 @@ export const en = {
   boutiquesStyle_logos: "Logos",
   boutiquesUnit: "boutiques",
   boutiquesHint: "The store's boutiques open now, in your order (Store › Boutiques). Hidden in the app while the store has none.",
+  // 289.15 The shop's spin wheel (the element and its options).
+  el_spin_wheel: "Spin wheel",
+  spinWheelTitle: "Title",
+  spinWheelTitleHint: "Spin the wheel",
+  spinWheelHint: "Opens the shop's spin wheel, set up in Store › Spin wheel. Hidden in the app while the wheel is off or outside its days.",
   // 228 The product page's elements.
   groupProduct: "Product page",
   el_product_gallery: "Product photos",
@@ -2619,6 +2624,11 @@ export const ar: Messages = {
   boutiquesStyle_logos: "لوجوهات",
   boutiquesUnit: "بوتيك",
   boutiquesHint: "بوتيكات المتجر المفتوحة دلوقتي، بترتيبك (المتجر › البوتيكات). مش بتظهر في التطبيق لو المتجر مالوش بوتيكات.",
+  // 289.15 The shop's spin wheel (the element and its options).
+  el_spin_wheel: "عجلة الحظ",
+  spinWheelTitle: "العنوان",
+  spinWheelTitleHint: "أدر العجلة",
+  spinWheelHint: "يفتح عجلة الحظ في المتجر، التي تضبطها من المتجر › عجلة الحظ. لا يظهر في التطبيق ما دامت العجلة متوقفة أو خارج أيامها.",
   // 228 The product page's elements.
   groupProduct: "صفحة المنتج",
   el_product_gallery: "صور المنتج",
@@ -5002,6 +5012,11 @@ export const tr: Messages = {
   boutiquesStyle_logos: "Logolar",
   boutiquesUnit: "butik",
   boutiquesHint: "Mağazanın şu an açık butikleri, sizin sıranızla (Mağaza › Butikler). Mağazanın butiği yokken uygulamada görünmez.",
+  // 289.15 The shop's spin wheel (the element and its options).
+  el_spin_wheel: "Şans çarkı",
+  spinWheelTitle: "Başlık",
+  spinWheelTitleHint: "Çarkı çevir",
+  spinWheelHint: "Mağazanın şans çarkını açar; Mağaza › Şans çarkı bölümünden ayarlanır. Çark kapalıyken veya günleri dışındayken uygulamada görünmez.",
   // 228 The product page's elements.
   groupProduct: "Ürün sayfası",
   el_product_gallery: "Ürün fotoğrafları",

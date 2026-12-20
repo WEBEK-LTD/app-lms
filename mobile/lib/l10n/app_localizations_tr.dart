@@ -14028,4 +14028,101 @@ class AppLocalizationsTr extends AppLocalizations {
   String offerSaving(String offer, String amount) {
     return '$offer: $amount kazancınız';
   }
+
+  @override
+  String get wheelTitle => 'Çarkı çevirin';
+
+  @override
+  String get wheelBannerText =>
+      'Bir sonraki siparişiniz için indirim kodu kazanın.';
+
+  @override
+  String get wheelBannerButton => 'Çevir';
+
+  @override
+  String get wheelRuleOnce =>
+      'Tek çevirme hakkı. Her ödül, tek bir sipariş için indirim kodudur.';
+
+  @override
+  String get wheelRuleDay =>
+      'Günde bir çevirme hakkı. Her ödül, tek bir sipariş için indirim kodudur.';
+
+  @override
+  String get wheelRuleWeek =>
+      'Haftada bir çevirme hakkı. Her ödül, tek bir sipariş için indirim kodudur.';
+
+  @override
+  String get wheelSpin => 'Çevir';
+
+  @override
+  String get wheelSignIn => 'Çevirmek için giriş yapın';
+
+  @override
+  String wheelNextSpin(String when) {
+    return 'Sonraki çevirme: $when';
+  }
+
+  @override
+  String get wheelNoMoreSpins => 'Çevirme hakkınızı kullandınız.';
+
+  @override
+  String wheelWon(String label) {
+    return 'Kazandınız: $label';
+  }
+
+  @override
+  String get wheelNoPrizeTitle => 'Bu sefer ödül yok';
+
+  @override
+  String get wheelNoPrizeMessage => 'Katıldığınız için teşekkürler.';
+
+  @override
+  String wheelPercentOff(int percent) {
+    return 'Siparişinizde %$percent indirim';
+  }
+
+  @override
+  String wheelAmountOff(String amount) {
+    return 'Siparişinizde $amount indirim';
+  }
+
+  @override
+  String wheelMinOrder(String amount) {
+    return '$amount ve üzeri siparişlerde';
+  }
+
+  @override
+  String get wheelYourCode => 'Kodunuz';
+
+  @override
+  String wheelCodeUntil(String date) {
+    return 'Tek sipariş için, $date tarihine kadar';
+  }
+
+  @override
+  String get wheelCodeExpired => 'Bu kodun süresi doldu.';
+
+  @override
+  String get wheelCopy => 'Kopyala';
+
+  @override
+  String get wheelCopied => 'Kod kopyalandı';
+
+  @override
+  String get wheelUseInCart => 'Sepette kullan';
+
+  @override
+  String get wheelClosedTitle => 'Çark şu an duruyor';
+
+  @override
+  String get wheelClosedMessage =>
+      'Şu anda çevrilecek bir çark yok. Yakında tekrar bakın.';
+
+  @override
+  String get wheelLastPrize => 'Son ödülünüz';
+
+  @override
+  String wheelSemantics(String labels) {
+    return 'Ödül çarkı: $labels';
+  }
 }

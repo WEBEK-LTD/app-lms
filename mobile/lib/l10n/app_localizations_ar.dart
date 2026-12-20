@@ -14558,4 +14558,97 @@ class AppLocalizationsAr extends AppLocalizations {
   String offerSaving(String offer, String amount) {
     return '$offer: توفّر $amount';
   }
+
+  @override
+  String get wheelTitle => 'أدر العجلة';
+
+  @override
+  String get wheelBannerText => 'اربح رمز خصم لطلبك القادم.';
+
+  @override
+  String get wheelBannerButton => 'أدر';
+
+  @override
+  String get wheelRuleOnce => 'محاولة واحدة. كل جائزة رمز خصم لطلب واحد.';
+
+  @override
+  String get wheelRuleDay => 'محاولة واحدة كل يوم. كل جائزة رمز خصم لطلب واحد.';
+
+  @override
+  String get wheelRuleWeek =>
+      'محاولة واحدة كل أسبوع. كل جائزة رمز خصم لطلب واحد.';
+
+  @override
+  String get wheelSpin => 'أدر';
+
+  @override
+  String get wheelSignIn => 'سجّل الدخول لتدير العجلة';
+
+  @override
+  String wheelNextSpin(String when) {
+    return 'المحاولة التالية: $when';
+  }
+
+  @override
+  String get wheelNoMoreSpins => 'لقد استخدمت محاولتك.';
+
+  @override
+  String wheelWon(String label) {
+    return 'ربحت: $label';
+  }
+
+  @override
+  String get wheelNoPrizeTitle => 'لا جائزة هذه المرة';
+
+  @override
+  String get wheelNoPrizeMessage => 'شكرًا لمشاركتك.';
+
+  @override
+  String wheelPercentOff(int percent) {
+    return 'خصم $percent% على طلبك';
+  }
+
+  @override
+  String wheelAmountOff(String amount) {
+    return 'خصم $amount على طلبك';
+  }
+
+  @override
+  String wheelMinOrder(String amount) {
+    return 'للطلبات بقيمة $amount أو أكثر';
+  }
+
+  @override
+  String get wheelYourCode => 'رمزك';
+
+  @override
+  String wheelCodeUntil(String date) {
+    return 'لطلب واحد، حتى $date';
+  }
+
+  @override
+  String get wheelCodeExpired => 'انتهت صلاحية هذا الرمز.';
+
+  @override
+  String get wheelCopy => 'نسخ';
+
+  @override
+  String get wheelCopied => 'تم نسخ الرمز';
+
+  @override
+  String get wheelUseInCart => 'استخدمه في السلة';
+
+  @override
+  String get wheelClosedTitle => 'العجلة متوقفة الآن';
+
+  @override
+  String get wheelClosedMessage => 'لا توجد عجلة لتدويرها الآن. عُد قريبًا.';
+
+  @override
+  String get wheelLastPrize => 'آخر جائزة لك';
+
+  @override
+  String wheelSemantics(String labels) {
+    return 'عجلة الجوائز: $labels';
+  }
 }

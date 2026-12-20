@@ -1111,6 +1111,38 @@ class FakeApi implements YallappApi {
         return StoreVendor.tryParse(json)!;
       });
 
+  /// 289.15 The shop's spin wheel (`GET /store/wheel`); null: not found (a
+  /// shop without one, an older server).
+  Map<String, dynamic>? storeWheel;
+
+  /// 289.15 What the next spins answer, in turn (`POST /me/wheel/spin`).
+  final wheelSpins = <Map<String, dynamic>>[];
+
+  @override
+  Future<StoreWheel> getStoreWheel() => _answer('getStoreWheel', () {
+    final json = storeWheel;
+    if (json == null) {
+      throw const ApiException(
+        code: 'not_found',
+        message: 'Not found.',
+        statusCode: 404,
+      );
+    }
+    return StoreWheel.fromJson(json);
+  });
+
+  @override
+  Future<WheelSpin> spinStoreWheel() => _answer('spinStoreWheel', () {
+    if (wheelSpins.isEmpty) {
+      throw const ApiException(
+        code: 'already_spun',
+        message: "You've already had your spin.",
+        statusCode: 409,
+      );
+    }
+    return WheelSpin.fromJson(wheelSpins.removeAt(0));
+  });
+
   /// 211 The last trade-in request sent.
   Map<String, String>? lastTradeIn;
 

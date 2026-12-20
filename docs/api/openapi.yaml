@@ -2468,6 +2468,38 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
 
+  /me/wheel/spin:
+    post:
+      tags: [Store]
+      operationId: spinStoreWheel
+      summary: Spin the shop's wheel
+      description: |
+        Roadmap 289.15. The server picks the slice, by the owner's chances,
+        and records the spin. A prize is a coupon made for the customer: a
+        code of its own, one use, valid for the wheel's days (`expires_at`);
+        it applies in the cart as any coupon (`CartInput.coupon`). No prize:
+        `won` false and no code. The app turns the wheel to `slice_index`.
+        `already_spun` (409, `details.next_spin_at`: when they can again,
+        null for never) when the customer's turn isn't due (once ever, once
+        every 24 hours or once every 7 days, as the owner chose);
+        `wheel_closed` (409) while the wheel is off or outside its days.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        '200':
+          description: The spin
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WheelSpinResult' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
   /me/orders:
     get:
       tags: [Commerce]
@@ -4763,6 +4795,30 @@ paths:
                     type: array
                     maxItems: 20
                     items: { $ref: '#/components/schemas/PublicCoupon' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
+  /store/wheel:
+    get:
+      tags: [Store]
+      operationId: getStoreWheel
+      summary: The shop's spin wheel
+      description: |
+        Roadmap 289.15. The spin wheel of a shop whose products are kept in
+        Yallapp (Store › Spin wheel): its 4 to 8 slices in their order, each
+        with its label and prize (a share or an amount off, with its minimum
+        order, or `none`), never their chances. `open` is false (and `slices`
+        empty) while the owner has it off or outside its days. For the
+        signed-in customer, whether they can spin now (`can_spin`), when they
+        can again (`next_spin_at`) and their latest spin with its code.
+        Spinning is `POST /me/wheel/spin`.
+      security: [{}, { bearerAuth: [] }]
+      responses:
+        '200':
+          description: The wheel
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Wheel' }
         '404': { $ref: '#/components/responses/NotFound' }
         '503': { $ref: '#/components/responses/Unavailable' }
 
@@ -13975,6 +14031,8 @@ components:
             - invalid_receipt
             - purchase_in_use
             - store_unavailable
+            - wheel_closed
+            - already_spun
         message: { type: string, description: "A message safe to show to the student, in the language the app asked for with `Accept-Language` when the server has it (the hosted API: English, Arabic and Turkish), else in English." }
         retry_after_seconds: { type: integer }
         details: { type: object, additionalProperties: true }
@@ -17343,6 +17401,70 @@ components:
         currency: { type: string, pattern: '^[A-Z]{3}$', description: "161 The currency of its amounts." }
         display: { $ref: '#/components/schemas/DisplayMoney' }
 
+    WheelPrize:
+      type: object
+      description: "289.15 What a slice of the spin wheel gives: a share or an amount off (with the code's minimum order), or `none` (no prize this time)."
+      required: [kind, currency, percent_off, amount_off, amount_off_formatted, min_order, min_order_formatted]
+      properties:
+        kind: { type: string, enum: [percent, amount, none] }
+        currency: { type: string, pattern: '^[A-Z]{3}$', description: "The currency of its amounts." }
+        percent_off: { type: [integer, 'null'], minimum: 1, maximum: 100 }
+        amount_off: { type: [string, 'null'], example: '50.00' }
+        amount_off_formatted: { type: [string, 'null'], example: '₺50' }
+        min_order: { type: [string, 'null'] }
+        min_order_formatted: { type: [string, 'null'] }
+        display: { $ref: '#/components/schemas/DisplayMoney' }
+
+    Wheel:
+      type: object
+      description: 289.15 The shop's spin wheel, without the slices' chances.
+      required: [open, slices, frequency, code_days, starts_at, ends_at, signed_in, can_spin, next_spin_at, last_spin]
+      properties:
+        open: { type: boolean, description: "Customers can spin now: the owner turned it on and today is within its days." }
+        slices:
+          type: array
+          maxItems: 8
+          description: "Its 4 to 8 slices in their order around the wheel; empty while it isn't open."
+          items:
+            type: object
+            required: [label, prize]
+            properties:
+              label: { type: string, maxLength: 24, example: 10% off }
+              prize: { $ref: '#/components/schemas/WheelPrize' }
+        frequency: { type: [string, 'null'], enum: [once, day, week, null], description: "How often a customer may spin: once ever, once every 24 hours or once every 7 days; null while it isn't open." }
+        code_days: { type: [integer, 'null'], minimum: 1, maximum: 90, description: How many days a won code is valid. }
+        starts_at: { type: [string, 'null'], format: date-time }
+        ends_at: { type: [string, 'null'], format: date-time }
+        signed_in: { type: boolean, description: Whether the request had a signed-in customer (only they spin). }
+        can_spin: { type: boolean, description: "The signed-in customer can spin now." }
+        next_spin_at: { type: [string, 'null'], format: date-time, description: "When the signed-in customer can spin again; null when they can now, can't ever again (once) or aren't signed in." }
+        last_spin:
+          description: The signed-in customer's latest spin; null for none.
+          oneOf:
+            - { type: 'null' }
+            - { $ref: '#/components/schemas/WheelSpin' }
+
+    WheelSpin:
+      type: object
+      description: 289.15 A customer's spin of the wheel.
+      required: [slice_index, label, won, prize, code, expires_at, created_at]
+      properties:
+        slice_index: { type: integer, minimum: 0, maximum: 7, description: The slice the wheel stops at (`Wheel.slices`). }
+        label: { type: string }
+        won: { type: boolean, description: "A prize, with its code." }
+        prize: { $ref: '#/components/schemas/WheelPrize' }
+        code: { type: [string, 'null'], description: "The customer's own coupon code, for one order; null for no prize.", example: WIN-7KQ3MZP2HD }
+        expires_at: { type: [string, 'null'], format: date-time, description: When the code stops working. }
+        created_at: { type: string, format: date-time }
+
+    WheelSpinResult:
+      allOf:
+        - { $ref: '#/components/schemas/WheelSpin' }
+        - type: object
+          required: [next_spin_at]
+          properties:
+            next_spin_at: { type: [string, 'null'], format: date-time, description: "When the customer can spin again; null for never (once)." }
+
     GiftMessages:
       type: object
       required: [occasions]
@@ -18775,7 +18897,8 @@ components:
         id: { type: string, maxLength: 64 }
         type:
           type: string
-          enum: [row, column, stack, grid, slider, spacer, accordion, tabs, text, image, button, icon, items, categories, video, form, map, ratings, search, divider, countdown, bullets, coupon, market, learning, live_status, school, photo_hero, map_header, tracking, greeting, stories, marquee, video_hero, parallax_banner, gallery, before_after, segments, testimonials, pricing, stats, progress, timeline, profile_card, bento, badge_text, cta_bar, flash_sale, size_chart, size_finder, swatches, quiz, delivery_slots, spec_table, compare, spec_filter, trade_in, pc_builder, boutiques, listing_filters, product_gallery, product_title, product_price, product_variants, product_quantity, product_buy, product_description, product_specs, product_reviews, product_related, product_delivery]
+          enum: [row, column, stack, grid, slider, spacer, accordion, tabs, text, image, button, icon, items, categories, video, form, map, ratings, search, divider, countdown, bullets, coupon, market, learning, live_status, school, photo_hero, map_header, tracking, greeting, stories, marquee, video_hero, parallax_banner, gallery, before_after, segments, testimonials, pricing, stats, progress, timeline, profile_card, bento, badge_text, cta_bar, flash_sale, size_chart, size_finder, swatches, quiz, delivery_slots, spec_table, compare, spec_filter, trade_in, pc_builder, boutiques, spin_wheel, listing_filters, product_gallery, product_title, product_price, product_variants, product_quantity, product_buy, product_description, product_specs, product_reviews, product_related, product_delivery]
+          description: "289.15 A `spin_wheel` is the shop's spin wheel as a banner (its `text` the title; missing: the app's own), opening the wheel's screen: the app reads `GET /store/wheel` and hides it while the wheel isn't open; apps before it skip it."
         name: { type: [string, 'null'], maxLength: 80, description: "The owner's name for it in the editor's layers; not shown in the app. 159 What a screen reader says for an element that opens something without words of its own (a round search or bag); without it, what it opens, in the app's language." }
         children:
           type: array

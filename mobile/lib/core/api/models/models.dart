@@ -66,3 +66,5 @@ export 'showroom_models.dart';
 export 'boutique_models.dart';
 // 289.14
 export 'offer_models.dart';
+// 289.15
+export 'wheel_models.dart';

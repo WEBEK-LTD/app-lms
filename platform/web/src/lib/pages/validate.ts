@@ -2137,6 +2137,15 @@ function parseNode(ctx: Context, where: string, value: unknown, state: { count: 
       if (translations) node.translations = translations;
       break;
     }
+    case "spin_wheel": {
+      // 289.15 The shop's spin wheel as a banner: a shop's only; its title (missing: the app's own words).
+      if (!ctx.sources.includes("products")) bad("only a shop has a spin wheel.");
+      const text = c.optionalText(where, v.text, L.titleChars, "The wheel's title");
+      if (text) node.text = text;
+      const translations = parseTranslations(ctx, where, v.translations, TRANSLATABLE.studio, { text: L.titleChars, title: L.titleChars });
+      if (translations) node.translations = translations;
+      break;
+    }
     case "listing_filters":
     case "size_chart": {
       // 208 The shop's size chart; its title (optional) above it. 212 The listing filters' too.

@@ -97,6 +97,10 @@ import type {
   ChatSenderKind,
   ChatReportReason,
   ChatReportOutcome,
+  // 289.15 The shop's spin wheel.
+  StoreWheelFrequency,
+  StoreWheelSlice,
+  StoreWheelSpin,
 } from "../data/types";
 // 11.6 and 11.8
 import type { AutoScreenshots, BuildFailure, BuildRelease, BuildVariant, LangText, ListingTranslation, ReviewsRow, RolloutState, ScreenshotFrame, StagedRelease } from "../data/types";
@@ -1381,6 +1385,44 @@ export const storeGiftOccasions = mysqlTable(
     updatedAt: time("updated_at").notNull(),
   },
   (t) => [index("store_gift_occasions_app_idx").on(t.appId, t.position)],
+);
+
+// 289.15 The shop's spin wheel: its setup (one row per app, copied with the app), and each customer's spins (customers' data).
+export const storeWheels = mysqlTable("store_wheels", {
+  appId: id("app_id")
+    .primaryKey()
+    .references(() => apps.id, { onDelete: "cascade" }),
+  enabled: boolean("enabled").notNull().default(false),
+  // The slices: each one's label, prize and weight (JSON).
+  slices: jsonText<StoreWheelSlice[]>("slices").notNull(),
+  frequency: varchar("frequency", { length: 8 }).notNull().$type<StoreWheelFrequency>(),
+  codeDays: int("code_days").notNull(),
+  startsOn: varchar("starts_on", { length: 10 }),
+  endsOn: varchar("ends_on", { length: 10 }),
+  updatedAt: time("updated_at").notNull(),
+});
+
+export const storeWheelSpins = mysqlTable(
+  "store_wheel_spins",
+  {
+    id: autoId("id").primaryKey(),
+    appId: id("app_id")
+      .notNull()
+      .references(() => apps.id, { onDelete: "cascade" }),
+    userId: bigint("user_id", { mode: "number", unsigned: true })
+      .notNull()
+      .references(() => hostedUsers.id, { onDelete: "cascade" }),
+    // The customer's spins so far, this one included: unique, so two spins at the same moment can't both be recorded.
+    turn: int("turn").notNull(),
+    sliceIndex: int("slice_index").notNull(),
+    // The slice as it was when spun (JSON).
+    prize: jsonText<StoreWheelSpin["prize"]>("prize").notNull(),
+    couponId: bigint("coupon_id", { mode: "number", unsigned: true }).references(() => catalogCoupons.id, { onDelete: "set null" }),
+    code: varchar("code", { length: 50 }),
+    expiresAt: time("expires_at"),
+    createdAt: time("created_at").notNull(),
+  },
+  (t) => [uniqueIndex("store_wheel_spins_turn_unique").on(t.appId, t.userId, t.turn), index("store_wheel_spins_app_idx").on(t.appId, t.id)],
 );
 
 // 165 The app's stories (Dashboard › Stories).

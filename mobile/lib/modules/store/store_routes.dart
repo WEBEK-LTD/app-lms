@@ -24,6 +24,8 @@ import 'screens/product_reviews_screen.dart';
 import 'screens/product_screen.dart';
 import 'screens/shop_screen.dart';
 import 'screens/store_home_screen.dart';
+// 289.15
+import 'screens/wheel_screen.dart';
 import 'screens/wishlist_screen.dart';
 import '../news/news_routes.dart' show articlesTabScreen;
 
@@ -194,6 +196,11 @@ List<RouteBase> _pushedRoutes() => [
         },
       ),
     ],
+  ),
+  // 289.15 The shop's spin wheel.
+  GoRoute(
+    path: Paths.wheel,
+    pageBuilder: (context, state) => appPage(state, const WheelScreen()),
   ),
   // 162 Build your bouquet.
   GoRoute(

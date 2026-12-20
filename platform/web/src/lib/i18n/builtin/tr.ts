@@ -866,6 +866,12 @@ export const SERVER_MESSAGES_TR: Record<string, string> = {
   // 289 A store's boutiques.
   "Boutique not found.": "Butik bulunamadı.",
   "Unknown boutique.": "Bilinmeyen butik.",
+  // 289.15 The shop's spin wheel.
+  "Sign in to spin the wheel.": "Çarkı çevirmek için giriş yapın.",
+  "Too many spins in a short time. Please try again later.": "Kısa sürede çok fazla çevirme denemesi. Lütfen daha sonra tekrar deneyin.",
+  "The wheel isn't open right now.": "Çark şu anda açık değil.",
+  "You've already spun the wheel. You can spin again later.": "Çarkı zaten çevirdiniz. Daha sonra yeniden çevirebilirsiniz.",
+  "You've already had your spin.": "Çevirme hakkınızı zaten kullandınız.",
   "Reviews aren't available in this shop.": "Bu mağazada değerlendirmeler kullanılamıyor.",
   "Service not found.": "Hizmet bulunamadı.",
   "Something in your cart changed. Please check it and try again.": "Sepetinizde bir şey değişti. Lütfen kontrol edip tekrar deneyin.",
