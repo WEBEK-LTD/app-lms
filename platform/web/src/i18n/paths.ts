@@ -24,6 +24,8 @@ const EXACT_PAGES = new Set([
   // 106.13 Studio Market's public page (its templates are /templates/<slug>, a section).
   "/templates",
   "/contact",
+  // 92.11 The resellers page: agencies apply to resell Yallapp.
+  "/resellers",
   // The comparison with other app builders (its pages are /compare/<name>, a section).
   "/compare",
   "/faq",

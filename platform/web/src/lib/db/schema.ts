@@ -1,5 +1,5 @@
 import type { DownloadPageSettings, LiabilityAcceptance, ProductDimensions, ProductMakeDays, StoreRequestAnswer, StoreRequestCustomer, StoreRequestStatus, ProductSpec, TradeInGrade, TradeInStatus, ProductTranslations } from "../data/types";
-import type { AgencyBrand, AgencyMessaging, AgencySaleKind, AgencySaleMethod, AgencySaleStatus, AgencySales } from "../data/types";
+import type { AgencyApplicationStatus, AgencyBrand, AgencyClientCount, AgencyMessaging, AgencySaleKind, AgencySaleMethod, AgencySaleStatus, AgencySales } from "../data/types";
 import type { OrderMoney } from "../market/money";
 import type { SiteOrder, SiteOrderGroup } from "../data/site-order-types";
 import type {
@@ -1184,6 +1184,28 @@ export const agencySales = mysqlTable(
     uniqueIndex("agency_sales_token_unique").on(t.tokenHash),
     uniqueIndex("agency_sales_payment_unique").on(t.planPaymentId),
   ],
+);
+
+/** 92.11 Agencies applying to resell Yallapp, from the resellers page; our team reads them in Admin › Agencies › Applications. */
+export const agencyApplications = mysqlTable(
+  "agency_applications",
+  {
+    id: id("id").primaryKey(),
+    name: varchar("name", { length: 120 }).notNull(),
+    agencyName: varchar("agency_name", { length: 120 }).notNull(),
+    email: varchar("email", { length: 191 }).notNull(),
+    phone: varchar("phone", { length: 32 }).notNull(),
+    country: varchar("country", { length: 2 }).notNull(),
+    website: varchar("website", { length: 255 }),
+    clients: varchar("clients", { length: 8 }).notNull().$type<AgencyClientCount>(),
+    message: text("message").notNull(),
+    lang: varchar("lang", { length: 8 }).notNull(),
+    status: varchar("status", { length: 16 }).notNull().$type<AgencyApplicationStatus>(),
+    statusBy: varchar("status_by", { length: 191 }),
+    statusAt: time("status_at"),
+    createdAt: time("created_at").notNull(),
+  },
+  (t) => [index("agency_applications_status_idx").on(t.status, t.createdAt), index("agency_applications_created_idx").on(t.createdAt)],
 );
 
 /** Appointments of apps whose bookings are managed in the dashboard. */

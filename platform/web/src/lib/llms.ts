@@ -76,6 +76,7 @@ const COPY: Record<LlmsLang, Copy> = {
       "/faq": ["FAQ", "common questions and answers"],
       "/docs": ["Guides", "every guide"],
       "/contact": ["Contact", "how to reach Yallapp"],
+      "/resellers": ["Resellers", "for agencies: resell Yallapp to their clients at their own prices, and apply"],
       "/terms": ["Terms", "terms of use"],
       "/privacy": ["Privacy", "privacy policy"],
       "/refund": ["Refunds", "refund policy"],
@@ -109,6 +110,7 @@ const COPY: Record<LlmsLang, Copy> = {
       "/faq": ["الأسئلة الشائعة", "الأسئلة المتكررة وإجاباتها"],
       "/docs": ["الأدلة", "كل الأدلة"],
       "/contact": ["تواصل معنا", "كيف تتواصل مع Yallapp"],
+      "/resellers": ["الموزعون", "للوكالات: إعادة بيع Yallapp لعملائها بأسعارها، وتقديم الطلب"],
       "/terms": ["الشروط", "شروط الاستخدام"],
       "/privacy": ["الخصوصية", "سياسة الخصوصية"],
       "/refund": ["الاسترداد", "سياسة الاسترداد"],
@@ -122,7 +124,7 @@ const COPY: Record<LlmsLang, Copy> = {
 const EN_TITLES: Record<string, string> = { instructors: "Apps for academies with many teachers" };
 
 const MAIN_PAGES = ["/", "/features", "/how-it-works", "/integrations", "/yallapp-studio", "/pricing", "/app-builder", "/lifetime-app-builder", "/black-friday", "/new-year", "/compare", "/demo", "/demo/studio", "/faq", "/docs"];
-const COMPANY_PAGES = ["/contact", "/terms", "/privacy", "/refund", "/delete-account"];
+const COMPANY_PAGES = ["/contact", "/resellers", "/terms", "/privacy", "/refund", "/delete-account"];
 
 /** One line of a link list; Markdown brackets and line breaks in a title are kept out. */
 function item(title: string, url: string, note: string): string {

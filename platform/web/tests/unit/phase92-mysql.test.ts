@@ -5,11 +5,11 @@ import { agencyBalance, creditTopUp, ledgerEntry, topUpPayment } from "@/lib/age
 import { addAgencyClient, endAgency } from "@/lib/agencies/service";
 import { newApp } from "@/lib/app/setup";
 import { newId, randomToken, sha256Hex } from "@/lib/crypto/tokens";
-import type { AgencySale, PlanPayment } from "@/lib/data/types";
+import type { AgencyApplication, AgencySale, PlanPayment } from "@/lib/data/types";
 import { createPool, MysqlStore } from "@/lib/data/mysql";
 
 /**
- * 92 Agencies on MySQL or MariaDB (migrations 0198, 92.5's 0199, 92.6's 0200, 92.8's 0201, 92.9's 0202 and 92.10's 0203): one agency per account,
+ * 92 Agencies on MySQL or MariaDB (migrations 0198, 92.5's 0199, 92.6's 0200, 92.8's 0201, 92.9's 0202, 92.10's 0203 and 92.11's 0204): one agency per account,
  * its clients, the patch and an agency that ends; deleting the agency's
  * account leaves its clients as Yallapp's own.
  * Runs only with YALLAPP_TEST_DATABASE_URL (a database with the migrations applied).
@@ -171,5 +171,45 @@ describe.skipIf(!url)("92 agencies on MySQL", () => {
     await pool.query("DELETE FROM clients WHERE id = ?", [client.id]);
     expect(await store.getAgencySale(sale.id)).toBeNull();
     expect(await store.getAgencySale(yalla.id)).toBeNull();
+  });
+
+  it("92.11 keeps the resellers page's applications: newest first, by status, counted, and their status changed", async () => {
+    const tag = randomUUID().slice(0, 8);
+    const base: AgencyApplication = {
+      id: newId(),
+      name: "Nour Hassan",
+      agencyName: `Nile Digital ${tag}`,
+      email: `nour-${tag}@mysql.test`,
+      phone: "+201001234567",
+      country: "EG",
+      website: null,
+      clients: "6-20",
+      message: "We build websites for clinics.\nAnd shops.",
+      lang: "ar",
+      status: "new",
+      statusBy: null,
+      statusAt: null,
+      createdAt: NOW,
+    };
+    const later: AgencyApplication = { ...base, id: newId(), website: "https://nile.example", clients: "51+", lang: "en", createdAt: new Date(NOW.getTime() + 60_000) };
+    const before = await store.countAgencyApplications();
+    await store.createAgencyApplication(base);
+    await store.createAgencyApplication(later);
+    expect(await store.getAgencyApplication(base.id)).toEqual(base);
+    expect(await store.getAgencyApplication(later.id)).toEqual(later);
+    expect(await store.getAgencyApplication(newId())).toBeNull();
+    const listed = (await store.listAgencyApplications({ status: "new", limit: 500 })).filter((a) => a.agencyName === base.agencyName);
+    expect(listed.map((a) => a.id)).toEqual([later.id, base.id]);
+    const counts = await store.countAgencyApplications();
+    expect(counts.new - before.new).toBe(2);
+
+    expect(await store.setAgencyApplicationStatus(base.id, { status: "contacted", by: "team@mysql.test" }, NOW)).toBe(true);
+    // The same status again changes nothing, and is still found.
+    expect(await store.setAgencyApplicationStatus(base.id, { status: "contacted", by: "team@mysql.test" }, NOW)).toBe(true);
+    expect(await store.setAgencyApplicationStatus(newId(), { status: "declined", by: "team@mysql.test" }, NOW)).toBe(false);
+    expect(await store.getAgencyApplication(base.id)).toEqual({ ...base, status: "contacted", statusBy: "team@mysql.test", statusAt: NOW });
+    expect((await store.listAgencyApplications({ status: "contacted", limit: 500 })).some((a) => a.id === base.id)).toBe(true);
+    expect((await store.countAgencyApplications()).contacted - before.contacted).toBe(1);
+    await pool.query("DELETE FROM agency_applications WHERE id IN (?, ?)", [base.id, later.id]);
   });
 });

@@ -159,6 +159,9 @@ export const RATE_LIMITS = {
   teamInviteClient: { name: "team-invite:client", limit: 20, windowSeconds: 60 * 60 },
   // 92 Clients an agency adds from its panel, per agency.
   agencyClientAdd: { name: "agency-client-add:agency", limit: 30, windowSeconds: 60 * 60 },
+  // 92.11 Applications from the resellers page: per visitor's IP, and per email address a day.
+  agencyApplyIp: { name: "agency-apply:ip", limit: 5, windowSeconds: 60 * 60 },
+  agencyApplyEmail: { name: "agency-apply:email", limit: 3, windowSeconds: 24 * 60 * 60 },
   teamInviteEmail: { name: "team-invite:email", limit: 5, windowSeconds: 24 * 60 * 60 },
   // Joining with a link: per IP, like a sign-in.
   teamJoinIp: { name: "team-join:ip", limit: 30, windowSeconds: 15 * 60 },

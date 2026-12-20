@@ -8548,3 +8548,39 @@ export interface AgencyLedgerEntry {
   createdBy: string | null;
   createdAt: Date;
 }
+
+/** 92.11 Where an application from the resellers page is: new, our team contacted them, made them an agency, or said no. */
+export type AgencyApplicationStatus = "new" | "contacted" | "accepted" | "declined";
+
+/** 92.11 Roughly how many clients an agency has, as it chose on the resellers page (lib/agencies/apply.ts). */
+export type AgencyClientCount = "0" | "1-5" | "6-20" | "21-50" | "51+";
+
+/**
+ * 92.11 An agency asking to resell Yallapp, from the resellers page
+ * (/resellers, in English, Arabic and Turkish). Our team reads it in
+ * Admin › Agencies › Applications, contacts them and, once agreed, makes
+ * their account an agency.
+ */
+export interface AgencyApplication {
+  id: string;
+  /** The person who applied. */
+  name: string;
+  agencyName: string;
+  /** Lower case. */
+  email: string;
+  /** Their phone or WhatsApp number: "+" and digits. */
+  phone: string;
+  /** ISO 3166-1 alpha-2, upper case. */
+  country: string;
+  /** Their website (https://…); null: none given. */
+  website: string | null;
+  clients: AgencyClientCount;
+  message: string;
+  /** The page's language they applied from: "en", "ar" or "tr". */
+  lang: string;
+  status: AgencyApplicationStatus;
+  /** Who of our team last changed its status (an email), and when; null while it is new. */
+  statusBy: string | null;
+  statusAt: Date | null;
+  createdAt: Date;
+}

@@ -1,5 +1,5 @@
 // 106 Studio Market
-import type { Agency, AgencyAddressPatch, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencySale } from "./types";
+import type { Agency, AgencyAddressPatch, AgencyApplication, AgencyApplicationStatus, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencySale } from "./types";
 import type {
   MarketRating,
   MarketRatingSummary,
@@ -501,6 +501,15 @@ export interface DataStore {
   settleAgencySale(id: string, patch: { status: "paid" | "cancelled" | "failed"; paymentId?: string | null; confirmedBy?: string | null }, now: Date): Promise<boolean>;
   /** A paid sale's plan started with the agency's part (`planPaymentId`), once; false when it isn't paid or started already. */
   startAgencySale(id: string, planPaymentId: string, now: Date): Promise<boolean>;
+  // 92.11 Applications from the resellers page.
+  createAgencyApplication(application: AgencyApplication): Promise<void>;
+  getAgencyApplication(id: string): Promise<AgencyApplication | null>;
+  /** Newest first; with `status`, only those. */
+  listAgencyApplications(input: { status?: AgencyApplicationStatus; limit: number }): Promise<AgencyApplication[]>;
+  /** How many there are in each status. */
+  countAgencyApplications(): Promise<Record<AgencyApplicationStatus, number>>;
+  /** Our team moves it to a status; false when there is no such application. */
+  setAgencyApplicationStatus(id: string, patch: { status: AgencyApplicationStatus; by: string }, now: Date): Promise<boolean>;
   countClients(now: Date): Promise<Record<ClientFilter, number>>;
   /** Open WordPress set-up requests, oldest first. */
   listSetupRequests(): Promise<SetupRequestRow[]>;
