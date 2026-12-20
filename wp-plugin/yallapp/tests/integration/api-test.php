@@ -1239,6 +1239,36 @@ wp_eval( 'wp_update_post( array( "ID" => ' . (int) $seed['python'] . ', "post_pa
 $r = call( 'GET', '/courses/' . $seed['python'] . '?platform=android' );
 check( 'password removed: open again', 200 === $r['status'] && false === ( $r['json']['password_protected'] ?? null ), $r['raw'] );
 
+echo "Who opens a course's lessons, as on the website (264.2)\n";
+// Tutor's own rule, so a lesson the app opens in a web view opens on the website too:
+// enrolled; a public course while it is free; administrators and the course's instructors
+// only with Tutor's "Course Content Access" on (off unless the site turns it on).
+$tutor_option = function ( $key, $value ) {
+	wp_eval( '$o = (array) get_option( "tutor_option", array() ); $o[ ' . var_export( $key, true ) . ' ] = ' . var_export( $value, true ) . '; update_option( "tutor_option", $o ); wp_cache_flush();' );
+};
+wp_eval( 'update_post_meta( ' . (int) $seed['design'] . ', "_tutor_is_public_course", "yes" ); wp_cache_flush();' );
+$r = call( 'GET', '/lessons/' . $seed['design_locked'] );
+check( 'public course for sale: its lessons stay locked signed out', 401 === $r['status'], $r['raw'] );
+$r = call( 'GET', '/lessons/' . $seed['design_locked'], null, $outsider_t );
+check( 'public course for sale: its lessons stay locked for a student not enrolled', 403 === $r['status'] && 'not_enrolled' === ( $r['json']['code'] ?? '' ), $r['raw'] );
+$r     = call( 'GET', '/courses/' . $seed['design'] . '/curriculum', null, $outsider_t );
+$items = array_column( array_merge( ...array_column( $r['json']['topics'] ?? array(), 'items' ) ), 'locked', 'id' );
+check( 'public course for sale: the curriculum shows them locked', true === ( $items[ $seed['design_locked'] ] ?? null ) && false === ( $items[ $seed['design_preview'] ] ?? null ), $items );
+wp_eval( 'delete_post_meta( ' . (int) $seed['design'] . ', "_tutor_is_public_course" ); update_post_meta( ' . (int) $seed['python'] . ', "_tutor_is_public_course", "yes" ); wp_cache_flush();' );
+$r = call( 'GET', '/lessons/' . $python_lessons[0] );
+check( 'free public course: its lessons open signed out', 200 === $r['status'], $r['raw'] );
+wp_eval( 'delete_post_meta( ' . (int) $seed['python'] . ', "_tutor_is_public_course" ); wp_cache_flush();' );
+$outsider_id = (int) ( call( 'GET', '/me', null, $outsider_t )['json']['id'] ?? 0 );
+wp_eval( '( new WP_User( ' . $outsider_id . ' ) )->set_role( "administrator" ); wp_cache_flush();' );
+$tutor_option( 'course_content_access_for_ia', 'off' );
+$r = call( 'GET', '/lessons/' . $seed['design_locked'], null, $outsider_t );
+check( 'administrator not enrolled: refused while Tutor keeps them out', $outsider_id > 0 && 403 === $r['status'] && 'not_enrolled' === ( $r['json']['code'] ?? '' ), $r['raw'] );
+$tutor_option( 'course_content_access_for_ia', 'on' );
+$r = call( 'GET', '/lessons/' . $seed['design_locked'], null, $outsider_t );
+check( 'administrator not enrolled: opens with Course Content Access on', 200 === $r['status'] && $seed['design_locked'] === ( $r['json']['id'] ?? 0 ), $r['raw'] );
+$tutor_option( 'course_content_access_for_ia', 'off' );
+wp_eval( '( new WP_User( ' . $outsider_id . ' ) )->set_role( "subscriber" ); wp_cache_flush();' );
+
 echo "Sign-out\n";
 $r = call( 'POST', '/auth/logout', array(), $token );
 check( 'logout 204', 204 === $r['status'], $r['raw'] );

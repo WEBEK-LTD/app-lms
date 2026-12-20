@@ -1729,14 +1729,17 @@ class Tutor_Adapter implements Lms_Adapter, Store_Enrolment, Woo_Course_Products
 	}
 
 	/**
-	 * Whether a user can open a course's content: enrolled, public course, or the instructor.
+	 * Whether a user can open a course's content, by Tutor's own rule, so the app and the
+	 * website agree (264.2): enrolled; a public course while it is free; and the site's
+	 * administrators and the course's instructors only when Tutor's "Course Content Access"
+	 * setting lets them in (`course_content_access_for_ia`).
 	 *
 	 * @param int $course_id Course ID.
 	 * @param int $user_id   User ID.
 	 * @return bool
 	 */
 	private function has_course_access( $course_id, $user_id ) {
-		if ( 'yes' === get_post_meta( $course_id, '_tutor_is_public_course', true ) ) {
+		if ( 'yes' === get_post_meta( $course_id, '_tutor_is_public_course', true ) && $this->is_free( $course_id ) ) {
 			return true;
 		}
 		if ( ! $user_id ) {
@@ -1745,7 +1748,28 @@ class Tutor_Adapter implements Lms_Adapter, Store_Enrolment, Woo_Course_Products
 		if ( $this->is_enrolled( $course_id, $user_id ) ) {
 			return true;
 		}
-		return (int) get_post_field( 'post_author', $course_id ) === (int) $user_id || user_can( $user_id, 'manage_options' );
+		return $this->staff_content_access( $course_id, $user_id );
+	}
+
+	/**
+	 * 264.2 Whether Tutor lets a user who is not enrolled into a course's content as one of
+	 * the site's administrators or the course's instructors.
+	 *
+	 * @param int $course_id Course ID.
+	 * @param int $user_id   User ID.
+	 * @return bool
+	 */
+	private function staff_content_access( $course_id, $user_id ) {
+		$utils = tutor_utils();
+		if ( method_exists( $utils, 'has_user_course_content_access' ) ) {
+			return (bool) $utils->has_user_course_content_access( $user_id, $course_id );
+		}
+		if ( ! get_tutor_option( 'course_content_access_for_ia' ) ) {
+			return false;
+		}
+		return user_can( $user_id, 'manage_options' )
+			|| (int) get_post_field( 'post_author', $course_id ) === (int) $user_id
+			|| (bool) $utils->is_instructor_of_this_course( $user_id, $course_id );
 	}
 
 	/**

@@ -4,7 +4,7 @@ Tags: lms, mobile app, tutor lms, digits, otp
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.4.61
+Stable tag: 0.4.62
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -155,6 +155,9 @@ Symbols Rounded by Google (the material-design-icons project),
 under the Apache License 2.0, included as inline SVG.
 
 == Changelog ==
+
+= 0.4.62 =
+* Tutor LMS: the app opens a course's lessons to the same people your website does. Site administrators and a course's instructors who are not enrolled get in only when Tutor's "Course Content Access" setting is on, and a public course's lessons open to everyone only while the course is free. A lesson shown as your website's page no longer lands on the course page.
 
 = 0.4.61 =
 * Your website's WooCommerce orders show in Yallapp Business and on your Yallapp dashboard: each new order rings on your phone, with its items, customer and status, and a button to open it in WordPress. The orders of the last 30 days are sent once after the update.
