@@ -872,6 +872,11 @@ export const SERVER_MESSAGES_TR: Record<string, string> = {
   "The wheel isn't open right now.": "Çark şu anda açık değil.",
   "You've already spun the wheel. You can spin again later.": "Çarkı zaten çevirdiniz. Daha sonra yeniden çevirebilirsiniz.",
   "You've already had your spin.": "Çevirme hakkınızı zaten kullandınız.",
+  // 289.17 The shop's live shopping.
+  "Live not found.": "Canlı yayın bulunamadı.",
+  "Sign in to be reminded.": "Hatırlatma almak için giriş yapın.",
+  "This live has already started.": "Bu canlı yayın zaten başladı.",
+  "This live has ended.": "Bu canlı yayın sona erdi.",
   "Reviews aren't available in this shop.": "Bu mağazada değerlendirmeler kullanılamıyor.",
   "Service not found.": "Hizmet bulunamadı.",
   "Something in your cart changed. Please check it and try again.": "Sepetinizde bir şey değişti. Lütfen kontrol edip tekrar deneyin.",

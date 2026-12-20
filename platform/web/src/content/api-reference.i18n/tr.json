@@ -2481,6 +2481,26 @@
    "summary": "Mağazanın çarkını çevir",
    "description": "Roadmap 289.15. Sunucu dilimi sahibin belirlediği şanslara göre seçer ve çevirmeyi kaydeder. Ödül, müşteri için oluşturulan bir kupondur: kendine ait bir kod, tek kullanımlık, çarkın gün sayısı kadar geçerli (`expires_at`); sepette her kupon gibi uygulanır (`CartInput.coupon`). Ödül yoksa: `won` false ve kod yok. Uygulama çarkı `slice_index` dilimine çevirir. Müşterinin sırası gelmediğinde (sahibin seçtiği gibi bir kez, 24 saatte bir ya da 7 günde bir) `already_spun` (409, `details.next_spin_at`: ne zaman yeniden çevirebileceği, hiç çeviremeyecekse null); çark kapalıyken ya da günleri dışındayken `wheel_closed` (409).",
    "source": "e99ea6bd"
+  },
+  "listStoreLives": {
+   "summary": "Mağazanın canlı yayınları",
+   "description": "Roadmap 289.17. Ürünleri Yallapp'ta tutulan bir mağazanın canlı alışverişi (Mağaza › Canlı yayın): mağaza sahibi YouTube veya Facebook'ta canlı yayın açar ve mağazanın ürünlerini gösterir. Önce şu an canlı olanlar (en son başlayan önce), sonra yaklaşanlar (en yakını önce, en fazla 20), sonra sona eren son 5 yayın (en yenisi önce). Bir yayın başlangıcından önce `scheduled`, o andan itibaren `live`, mağaza sahibi bitirdiğinde ya da başlangıcından 12 saat sonra `ended` olur. Giriş yapmış müşteri için hatırlatma isteyip istemediği (`reminded`).",
+   "source": "de5d7e84"
+  },
+  "getStoreLive": {
+   "summary": "Videosu ve ürünleriyle bir canlı yayın",
+   "description": "Roadmap 289.17. Tek bir canlı yayın: gömülecek video oynatıcısı (`embed_url`: `https://www.youtube.com/embed/<id>?playsinline=1` ya da Facebook'unki `https://www.facebook.com/plugins/video.php?href=<the video's link>`, mağaza sahibinin bağlantısından oluşturulur; Yallapp video barındırmaz), videonun kendi sayfası (`watch_url`, uygulama dışında açmak için), mağaza sahibinin sırasıyla ürünleri (`GET /store/products` listelediği gibi; artık satılmayan dışarıda kalır) ve yayın sürerken mağaza sahibinin şu an gösterdiği ürün (`pinned_product`, aksi hâlde null). Uygulama, yayın ekranı açıkken onu yaklaşık 10 saniyede bir yeniden okur.",
+   "source": "d3d83579"
+  },
+  "remindStoreLive": {
+   "summary": "Canlı yayın başlayınca hatırlatılmak",
+   "description": "Roadmap 289.17. Henüz başlamamış bir yayında \"Bana hatırlat\": yayın başladığında müşteriye bir kez, gelen kutusunda ve kampanya ve haberlere izin veren telefonlarına bir bildirimle (`type` `live_started`, `live_id`) haber verilir. Yeniden istemek bir şey değiştirmez. Yayın başladıktan sonra `live_started` (409; uygulama bunun yerine yayını gösterir), sona erdikten sonra `live_ended` (409).",
+   "source": "c218a24f"
+  },
+  "forgetStoreLiveReminder": {
+   "summary": "Bir canlı yayın için hatırlatmayı kaldırmak",
+   "description": "Roadmap 289.17. Müşterinin \"Bana hatırlat\" isteğini geri alır; geri alınacak bir şey yoksa hiçbir şey değişmez.",
+   "source": "be0a7dac"
   }
  }
 }
