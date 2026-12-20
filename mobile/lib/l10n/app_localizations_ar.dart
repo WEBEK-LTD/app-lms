@@ -14802,4 +14802,98 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get groupPlaceHint => 'سيُرسل طلبك إلى هنا حين تكتمل المجموعة.';
+
+  @override
+  String get shopLiveTitle => 'التسوق المباشر';
+
+  @override
+  String get shopLiveNowBadge => 'مباشر الآن';
+
+  @override
+  String get shopLiveBannerText => 'شاهد البث وتسوّق المنتجات ونحن نعرضها.';
+
+  @override
+  String get shopLiveBannerWatch => 'شاهد';
+
+  @override
+  String shopLiveBannerNext(String when) {
+    return 'البث القادم: $when';
+  }
+
+  @override
+  String get shopLiveBannerDetails => 'التفاصيل';
+
+  @override
+  String get shopLiveStartsIn => 'يبدأ بعد';
+
+  @override
+  String shopLiveStartsAt(String when) {
+    return 'يبدأ $when';
+  }
+
+  @override
+  String get shopLiveStartingSoon => 'سيبدأ قريبًا';
+
+  @override
+  String get shopLiveUnitDays => 'يوم';
+
+  @override
+  String get shopLiveUnitHours => 'ساعة';
+
+  @override
+  String get shopLiveUnitMinutes => 'دقيقة';
+
+  @override
+  String get shopLiveUnitSeconds => 'ثانية';
+
+  @override
+  String get shopLiveRemindMe => 'ذكّرني';
+
+  @override
+  String get shopLiveRemindSignIn => 'سجّل الدخول لنذكّرك';
+
+  @override
+  String get shopLiveReminded => 'سنذكّرك';
+
+  @override
+  String get shopLiveRemindedHint => 'سيصلك إشعار عند بدء البث.';
+
+  @override
+  String get shopLiveRemindOff => 'لا تذكّرني';
+
+  @override
+  String get shopLiveNowShowing => 'المعروض الآن';
+
+  @override
+  String get shopLiveProducts => 'في هذا البث';
+
+  @override
+  String get shopLiveEndedTitle => 'انتهى هذا البث';
+
+  @override
+  String get shopLiveEndedMessage => 'ما زال بإمكانك تسوّق منتجاته.';
+
+  @override
+  String get shopLiveCancelledTitle => 'أُلغي هذا البث';
+
+  @override
+  String get shopLiveCancelledMessage =>
+      'لن يُقام هذا البث. ما زال بإمكانك تسوّق منتجاته.';
+
+  @override
+  String shopLiveOpenOn(String platform) {
+    return 'فتح في $platform';
+  }
+
+  @override
+  String shopLiveVideoSemantics(String title) {
+    return 'فيديو البث: $title';
+  }
+
+  @override
+  String get shopLiveMissingTitle => 'هذا البث غير متاح';
+
+  @override
+  String get shopLiveMissingMessage =>
+      'ربما حُذف. يمكنك تصفّح المتجر بدلًا من ذلك.';
 }

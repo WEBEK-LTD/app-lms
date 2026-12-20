@@ -296,6 +296,20 @@ export const COPIERS: { tables: string[]; copy: Copier }[] = [
     },
   },
   {
+    // 289.17 The shop's lives, on the copy's products and Media library picture (the customers' reminders stay theirs).
+    tables: ["store_lives"],
+    copy: async (ctx) => {
+      for (const live of oldestFirst(await ctx.store.listStoreLives(ctx.from.id))) {
+        const productIds = idsIn(ctx, "catalog_products", live.productIds);
+        const pinned = idIn(ctx, "catalog_products", live.pinnedProductId);
+        // Its cover, the copy's own file of the Media library (none when the file wasn't copied).
+        const coverMediaId = live.coverMediaId ? (ctx.uuids.get(live.coverMediaId.toLowerCase()) ?? null) : null;
+        await ctx.store.createStoreLive({ ...omit(live, "id"), appId: ctx.to.id, productIds, pinnedProductId: pinned, coverMediaId, createdAt: ctx.now, updatedAt: ctx.now });
+        count(ctx, "store_lives");
+      }
+    },
+  },
+  {
     // 165 Dashboard › Stories, in their order; a category's, the copy's (a connected store's stay as they are).
     tables: ["app_stories"],
     copy: async (ctx) => {

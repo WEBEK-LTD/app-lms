@@ -41,6 +41,7 @@ import type { CampaignSend, HostedCart, HostedOrderWatch, NotificationCampaign, 
 import type { LoyaltyEntry, LoyaltyReason } from "./types";
 import type { AppStory, GiftOccasion, StoreDelivery, StoreFlashSale, StoreOffer, StorePlatformOrder, StorePlatformOrderStatus } from "./types";
 import type { StoreWheel, StoreWheelSpin } from "./types";
+import type { StoreLive, StoreLiveReminder } from "./types";
 import type { StoreGroup, StoreGroupDeal, StoreGroupJoin, StoreGroupMember, StoreGroupMemberOutcome, StoreGroupPlace, StoreGroupStatus } from "./types";
 import type { AppFirebaseApp, FirebaseAppPlatform, FirebaseAppVariant, FirebaseProject, PlatformKeyPurpose, PlatformSigningKey } from "./types";
 import { firebaseAppOrder } from "../firebase/order";
@@ -912,6 +913,8 @@ export class MemoryStore implements DataStore {
     for (const [key, c] of this.memberCheckIns) if (c.appId === appId && c.userId === id) this.memberCheckIns.delete(key);
     for (const [key, r] of this.courseReviews) if (r.appId === appId && r.userId === id) this.courseReviews.delete(key);
     // 289.15 Their spins of the shop's wheel go with the account (the codes they won stay the shop's coupons).
+    // 289.17 Their reminders of the shop's lives too.
+    this.storeLiveReminders = this.storeLiveReminders.filter((r) => !(r.appId === appId && r.userId === id));
     this.storeWheelSpins = this.storeWheelSpins.filter((s) => !(s.appId === appId && s.userId === id));
     // 289.16 Their places in groups go with the account, as in the database (orders made stay the shop's).
     this.storeGroupMembers = this.storeGroupMembers.filter((m) => !(m.appId === appId && m.userId === id));
@@ -1741,6 +1744,110 @@ export class MemoryStore implements DataStore {
     const order = this.catalogOrders.get(id);
     if (!order || order.appId !== appId || order.status !== "pending" || order.manualPayment) return false;
     Object.assign(order, { status: "cancelled", updatedAt: now });
+    return true;
+  }
+
+  // 289.17 The shop's lives and the customers' reminders.
+
+  private storeLives: StoreLive[] = [];
+  private nextStoreLiveId = 1;
+  private storeLiveReminders: StoreLiveReminder[] = [];
+  private nextStoreLiveReminderId = 1;
+
+  async listStoreLives(appId: string): Promise<StoreLive[]> {
+    return this.storeLives
+      .filter((l) => l.appId === appId)
+      .sort((a, b) => b.startsAt.getTime() - a.startsAt.getTime() || b.id - a.id)
+      .map(clone);
+  }
+
+  async getStoreLive(appId: string, id: number): Promise<StoreLive | null> {
+    const found = this.storeLives.find((l) => l.appId === appId && l.id === id);
+    return found ? clone(found) : null;
+  }
+
+  async createStoreLive(input: Omit<StoreLive, "id">): Promise<StoreLive> {
+    const live: StoreLive = { ...clone(input), id: this.nextStoreLiveId++ };
+    this.storeLives.push(live);
+    return clone(live);
+  }
+
+  async updateStoreLive(appId: string, id: number, patch: Partial<Omit<StoreLive, "id" | "appId" | "createdAt">>): Promise<boolean> {
+    const found = this.storeLives.find((l) => l.appId === appId && l.id === id);
+    if (!found) return false;
+    Object.assign(found, clone(patch));
+    return true;
+  }
+
+  async deleteStoreLive(appId: string, id: number): Promise<boolean> {
+    const before = this.storeLives.length;
+    this.storeLives = this.storeLives.filter((l) => !(l.appId === appId && l.id === id));
+    if (this.storeLives.length === before) return false;
+    // Its reminders go with it, as the database's foreign key takes them.
+    this.storeLiveReminders = this.storeLiveReminders.filter((r) => r.liveId !== id);
+    return true;
+  }
+
+  async listStoreLivesStarted(from: Date, to: Date, limit: number): Promise<StoreLive[]> {
+    const within = (at: Date | null): at is Date => at !== null && at.getTime() > from.getTime() && at.getTime() <= to.getTime();
+    return this.storeLives
+      .filter((l) => l.endedAt === null && within(l.startedAt))
+      .sort((a, b) => a.startedAt!.getTime() - b.startedAt!.getTime() || a.id - b.id)
+      .slice(0, limit)
+      .map(clone);
+  }
+
+  async listStoreLivesCancelled(from: Date, to: Date, limit: number): Promise<StoreLive[]> {
+    const within = (at: Date | null): at is Date => at !== null && at.getTime() > from.getTime() && at.getTime() <= to.getTime();
+    return this.storeLives
+      .filter((l) => within(l.cancelledAt))
+      .sort((a, b) => a.cancelledAt!.getTime() - b.cancelledAt!.getTime() || a.id - b.id)
+      .slice(0, limit)
+      .map(clone);
+  }
+
+  async listStoreLivesNeverStarted(from: Date, to: Date, limit: number): Promise<StoreLive[]> {
+    return this.storeLives
+      .filter((l) => l.startedAt === null && l.cancelledAt === null && l.endedAt === null && l.startsAt.getTime() > from.getTime() && l.startsAt.getTime() <= to.getTime())
+      .sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime() || a.id - b.id)
+      .slice(0, limit)
+      .map(clone);
+  }
+
+  async addStoreLiveReminder(input: Omit<StoreLiveReminder, "id" | "notifiedAt">): Promise<void> {
+    if (this.storeLiveReminders.some((r) => r.liveId === input.liveId && r.userId === input.userId)) return;
+    if (!this.storeLives.some((l) => l.appId === input.appId && l.id === input.liveId)) throw new Error("No such live.");
+    this.storeLiveReminders.push({ ...clone(input), id: this.nextStoreLiveReminderId++, notifiedAt: null });
+  }
+
+  async removeStoreLiveReminder(appId: string, liveId: number, userId: number): Promise<void> {
+    this.storeLiveReminders = this.storeLiveReminders.filter((r) => !(r.appId === appId && r.liveId === liveId && r.userId === userId));
+  }
+
+  async listStoreLiveReminders(appId: string, liveId: number, options: { waiting?: boolean; limit: number }): Promise<StoreLiveReminder[]> {
+    return this.storeLiveReminders
+      .filter((r) => r.appId === appId && r.liveId === liveId && (!options.waiting || r.notifiedAt === null))
+      .sort((a, b) => a.id - b.id)
+      .slice(0, options.limit)
+      .map(clone);
+  }
+
+  async listStoreLiveRemindedIds(appId: string, userId: number, liveIds: number[]): Promise<number[]> {
+    const wanted = new Set(liveIds);
+    return [...new Set(this.storeLiveReminders.filter((r) => r.appId === appId && r.userId === userId && wanted.has(r.liveId)).map((r) => r.liveId))].sort((a, b) => a - b);
+  }
+
+  async countStoreLiveReminders(appId: string, liveIds: number[]): Promise<Record<number, number>> {
+    const wanted = new Set(liveIds);
+    const out: Record<number, number> = {};
+    for (const r of this.storeLiveReminders) if (r.appId === appId && wanted.has(r.liveId)) out[r.liveId] = (out[r.liveId] ?? 0) + 1;
+    return out;
+  }
+
+  async claimStoreLiveReminder(appId: string, id: number, now: Date): Promise<boolean> {
+    const found = this.storeLiveReminders.find((r) => r.appId === appId && r.id === id);
+    if (!found || found.notifiedAt !== null) return false;
+    found.notifiedAt = new Date(now);
     return true;
   }
 
@@ -8535,7 +8642,7 @@ export class MemoryStore implements DataStore {
     "storePurchaseEvents", "ownerNotices", "crashIssues", "scheduledNotifications", "hostedCarts", "orderWatches", "loyaltyEntries",
     "notificationCampaigns", "campaignSends", "chatMembers", "chatConversations", "chatParticipants", "chatMessages", "chatReports", "chatBlocks",
     "chatSessions", "chatUploads", "appErrors", "uniStudents", "uniRegistrations", "uniEnrolments", "uniAttendance", "storeRequests",
-    "siteOrders", "storeWheelSpins", "storeGroups", "storeGroupMembers",
+    "siteOrders", "storeWheelSpins", "storeGroups", "storeGroupMembers", "storeLiveReminders",
   ] as const;
 
   async repointAppRows(fromAppId: string, toAppId: string, group: "plan" | "payments" | "builds" | "data", now: Date): Promise<void> {

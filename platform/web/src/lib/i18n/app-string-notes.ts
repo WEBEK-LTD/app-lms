@@ -5031,6 +5031,11 @@ export const APP_STRING_NOTES: Record<string, { en?: string; ar: string; tr: str
     ar: "الشراء الجماعي: سعر المجموعة في صفحة المنتج، والانضمام إلى مجموعة ومغادرتها، ومجموعاتي، ودفع طلب المجموعة.",
     tr: "Grup alımı: ürün sayfasındaki grup fiyatı, bir gruba katılmak ve ayrılmak, Gruplarım ve bir grup siparişini ödemek.",
   },
+  "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.": {
+    en: "The shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a page.",
+    ar: "التسوق المباشر في المتجر: شاشته مع الفيديو والمنتجات المعروضة، والتذكير قبل بدئه، وشريطه في إحدى الصفحات.",
+    tr: "Mağazanın canlı alışverişi: videosu ve gösterilen ürünlerle ekranı, başlamadan önceki hatırlatma ve bir sayfadaki bandı.",
+  },
   "260 What the notifications screen says in a car showroom app when there are none.": {
     ar: "ما تقوله شاشة الإشعارات في تطبيق معرض سيارات حين لا توجد إشعارات.",
     tr: "Araba galerisi uygulamasında bildirim yokken bildirimler ekranında yazan.",

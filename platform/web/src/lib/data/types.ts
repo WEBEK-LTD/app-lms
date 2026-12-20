@@ -1808,6 +1808,53 @@ export interface StoreWheelSpin {
   createdAt: Date;
 }
 
+/** 289.17 Where a shop's live is streamed: YouTube or Facebook (Yallapp hosts no video and pays no streaming service). */
+export type StoreLivePlatform = "youtube" | "facebook";
+
+/**
+ * 289.17 A shop's live (Store › Live): the owner goes live on YouTube or
+ * Facebook, and the app shows that video with the live's products under it,
+ * each with its buy button. It is scheduled until its start, live from then
+ * and ended once the owner presses End (or 12 hours after its start).
+ */
+export interface StoreLive {
+  id: number;
+  appId: string;
+  title: string;
+  platform: StoreLivePlatform;
+  /** The video's link as the server checked and kept it (https, on YouTube's or Facebook's own address). */
+  videoUrl: string;
+  /** The video's id on its platform: YouTube's 11 characters, Facebook's number or an fb.watch code. */
+  videoId: string;
+  /** When it is planned to start (what the app counts down to). */
+  startsAt: Date;
+  /** When the owner pressed Go live; null: not yet (it isn't on until then). */
+  startedAt: Date | null;
+  /** When the owner pressed End; null: it ends by itself 12 hours after it went live (or after its planned start, when it never did). */
+  endedAt: Date | null;
+  /** When the owner cancelled it before it went live; null: not cancelled. */
+  cancelledAt: Date | null;
+  /** Its products in the owner's order: up to 30, the shop's own. */
+  productIds: number[];
+  /** The product shown now ("Now showing"), one of its products; null: none. */
+  pinnedProductId: number | null;
+  /** Its cover: a picture of the app's Media library (its ID); null: none. */
+  coverMediaId: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+/** 289.17 A signed-in customer's "Remind me" of a live: one push when it starts. */
+export interface StoreLiveReminder {
+  id: number;
+  appId: string;
+  liveId: number;
+  userId: number;
+  createdAt: Date;
+  /** When the reminder went (taken by one run of the frequent job); null: not yet. */
+  notifiedAt: Date | null;
+}
+
 /**
  * 289.16 A group deal of a shop without a website (Store › Group deals):
  * one product, or one of its variants, at a group price once `size`

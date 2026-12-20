@@ -208,6 +208,11 @@ export const en = {
   spinWheelTitle: "Title",
   spinWheelTitleHint: "Spin the wheel",
   spinWheelHint: "Opens the shop's spin wheel, set up in Store › Spin wheel. Hidden in the app while the wheel is off or outside its days.",
+  // 289.17 The shop's live shopping (the element and its options).
+  el_live_shopping: "Live shopping",
+  liveShoppingTitle: "Title",
+  liveShoppingTitleHint: "Live shopping",
+  liveShoppingHint: "Shows Live now while one of the shop's lives is on, else when the next one starts, and opens it. Plan lives in Store › Live. Hidden in the app while there's none on or planned.",
   // 228 The product page's elements.
   groupProduct: "Product page",
   el_product_gallery: "Product photos",
@@ -2631,6 +2636,11 @@ export const ar: Messages = {
   spinWheelTitle: "العنوان",
   spinWheelTitleHint: "أدر العجلة",
   spinWheelHint: "يفتح عجلة الحظ في المتجر، التي تضبطها من المتجر › عجلة الحظ. لا يظهر في التطبيق ما دامت العجلة متوقفة أو خارج أيامها.",
+  // 289.17 The shop's live shopping (the element and its options).
+  el_live_shopping: "التسوق بالبث المباشر",
+  liveShoppingTitle: "العنوان",
+  liveShoppingTitleHint: "التسوق المباشر",
+  liveShoppingHint: "يعرض «مباشر الآن» أثناء أحد بثوث المتجر، وإلا فموعد البث التالي، ويفتحه. خطّط للبثوث من المتجر › البث المباشر. لا يظهر في التطبيق ما دام لا يوجد بث جارٍ أو مُخطَّط له.",
   // 228 The product page's elements.
   groupProduct: "صفحة المنتج",
   el_product_gallery: "صور المنتج",
@@ -5021,6 +5031,11 @@ export const tr: Messages = {
   spinWheelTitle: "Başlık",
   spinWheelTitleHint: "Çarkı çevir",
   spinWheelHint: "Mağazanın şans çarkını açar; Mağaza › Şans çarkı bölümünden ayarlanır. Çark kapalıyken veya günleri dışındayken uygulamada görünmez.",
+  // 289.17 The shop's live shopping (the element and its options).
+  el_live_shopping: "Canlı alışveriş",
+  liveShoppingTitle: "Başlık",
+  liveShoppingTitleHint: "Canlı alışveriş",
+  liveShoppingHint: "Mağazanın canlı yayınlarından biri sürerken Şimdi canlı yazar, yoksa sıradakinin ne zaman başlayacağını gösterir ve yayını açar. Yayınları Mağaza › Canlı yayın bölümünden planlayın. Süren ya da planlanmış yayın yokken uygulamada görünmez.",
   // 228 The product page's elements.
   groupProduct: "Ürün sayfası",
   el_product_gallery: "Ürün fotoğrafları",

@@ -871,6 +871,12 @@ export const SERVER_MESSAGES_AR: Record<string, string> = {
   "The wheel isn't open right now.": "العجلة غير متاحة الآن.",
   "You've already spun the wheel. You can spin again later.": "لقد أدرت العجلة بالفعل. يمكنك تدويرها مرة أخرى لاحقًا.",
   "You've already had your spin.": "لقد استخدمت فرصتك في تدوير العجلة.",
+  // 289.17 The shop's live shopping.
+  "Live not found.": "البث غير موجود.",
+  "Sign in to be reminded.": "سجّل الدخول لنذكّرك.",
+  "This live has already started.": "بدأ هذا البث بالفعل.",
+  "This live has ended.": "انتهى هذا البث.",
+  "This live was cancelled.": "أُلغي هذا البث.",
   // 289.16 Group buying.
   "Group deal not found.": "عرض الشراء الجماعي غير موجود.",
   "This group deal isn't on right now.": "عرض الشراء الجماعي هذا غير متاح الآن.",

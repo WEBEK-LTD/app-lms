@@ -2621,6 +2621,55 @@ paths:
         '409': { $ref: '#/components/responses/Conflict' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
 
+  /me/lives/{live_id}/reminder:
+    post:
+      tags: [Store]
+      operationId: remindStoreLive
+      summary: Be reminded when a live starts
+      description: |
+        Roadmap 289.17. "Remind me" on a live that hasn't started: when the
+        owner goes live, the customer is told once, in their inbox and with a
+        push (`type` `live_started`, `live_id`) on their phones that allow
+        offers and news. If it is cancelled instead (by the owner, or because
+        it wasn't started within 12 hours of its `starts_at`), they are told
+        in their inbox only (`type` `live_cancelled`, `live_id`), with no push.
+        Asking again changes nothing. `live_started` (409) once it is on (the
+        app shows it instead), `live_ended` (409) after it ended,
+        `live_cancelled` (409) once it was cancelled.
+      parameters:
+        - $ref: '#/components/parameters/LiveId'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        '200':
+          description: The customer will be reminded
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LiveReminder' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+    delete:
+      tags: [Store]
+      operationId: forgetStoreLiveReminder
+      summary: Not be reminded of a live
+      description: Roadmap 289.17. Takes back the customer's "Remind me"; nothing to take back changes nothing.
+      parameters:
+        - $ref: '#/components/parameters/LiveId'
+      responses:
+        '200':
+          description: The customer won't be reminded
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LiveReminder' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
   /me/orders:
     get:
       tags: [Commerce]
@@ -4964,6 +5013,60 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/StoreGroup' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
+  /store/lives:
+    get:
+      tags: [Store]
+      operationId: listStoreLives
+      summary: The shop's lives
+      description: |
+        Roadmap 289.17. The live shopping of a shop whose products are kept in
+        Yallapp (Store › Live): the owner goes live on YouTube or Facebook and
+        shows the shop's products. Live now first (the latest to go live
+        first), then the upcoming ones (the soonest first, up to 20), then the
+        last 5 that ended or were cancelled (the latest first). A live is
+        `scheduled` until the owner presses Go live (from 30 minutes before its
+        `starts_at`), `live` from then (`started_at`), and `ended` once the
+        owner ended it or 12 hours after it went live. `cancelled` when the
+        owner cancelled it before it went live, or when it never went live
+        within 12 hours of its `starts_at`. For the signed-in customer, whether
+        they asked to be reminded (`reminded`).
+      security: [{}, { bearerAuth: [] }]
+      responses:
+        '200':
+          description: The lives
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LiveList' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
+  /store/lives/{live_id}:
+    get:
+      tags: [Store]
+      operationId: getStoreLive
+      summary: A live, with its video and products
+      description: |
+        Roadmap 289.17. One live: the video's player to embed (`embed_url`:
+        `https://www.youtube.com/embed/<id>?playsinline=1` or Facebook's
+        `https://www.facebook.com/plugins/video.php?href=<the video's link>`,
+        made from the owner's link; Yallapp hosts no video), the video's own
+        page (`watch_url`, to open it outside the app), its products in the
+        owner's order (as `GET /store/products` lists them; one no longer sold
+        is left out) and, while it is live, the product the owner shows now
+        (`pinned_product`, else null). The app reads it again about every 10
+        seconds while the live's screen is open.
+      security: [{}, { bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/LiveId'
+      responses:
+        '200':
+          description: The live
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Live' }
         '404': { $ref: '#/components/responses/NotFound' }
         '503': { $ref: '#/components/responses/Unavailable' }
 
@@ -14062,6 +14165,12 @@ components:
       required: true
       description: "289.16 A group of a group deal (`StoreGroup.id`)."
       schema: { type: integer }
+    LiveId:
+      name: live_id
+      in: path
+      required: true
+      description: 289.17 A shop's live (`LiveSummary.id`).
+      schema: { type: integer, minimum: 1 }
     PageSlug:
       name: slug
       in: path
@@ -14184,6 +14293,9 @@ components:
             - store_unavailable
             - wheel_closed
             - already_spun
+            - live_started
+            - live_ended
+            - live_cancelled
             - deal_closed
             - already_joined
             - group_closed
@@ -17745,6 +17857,60 @@ components:
                 pay_url: { type: [string, 'null'], format: uri, description: "The shop's payment page, opened in the app as a checkout's (`open_in` in_app), while it waits for its payment; null otherwise." }
                 pay_by: { type: [string, 'null'], format: date-time, description: "When its payment link ends (24 hours after the group completed)." }
 
+    LiveSummary:
+      type: object
+      description: 289.17 A shop's live in its list.
+      required: [id, title, status, starts_at, started_at, ends_at, platform, platform_name, cover_url, product_count, reminded]
+      properties:
+        id: { type: integer }
+        title: { type: string, maxLength: 120 }
+        status: { type: string, enum: [scheduled, live, ended, cancelled], description: "`scheduled` until the owner presses Go live (even once `starts_at` has passed: the app says it starts soon), `live` from then, `ended` once the owner ended it or 12 hours after it went live, `cancelled` when the owner cancelled it before it went live or it never went live within 12 hours of `starts_at`. Apps before `cancelled` read an unknown status as ended." }
+        starts_at: { type: string, format: date-time, description: When it is planned to start (what the app counts down to). }
+        started_at: { type: [string, 'null'], format: date-time, description: "When the owner pressed Go live; null before." }
+        ends_at: { type: string, format: date-time, description: "When it ended or was cancelled, else when it will at the latest (12 hours after it went live; while it hasn't, 12 hours after `starts_at`, when it is cancelled)." }
+        platform: { type: string, enum: [youtube, facebook], description: Where the video is. }
+        platform_name: { type: string, enum: [YouTube, Facebook] }
+        cover_url: { type: [string, 'null'], format: uri, description: "Its cover picture from the shop's Media library; null for none (the app shows its own)." }
+        product_count: { type: integer, minimum: 0, maximum: 30 }
+        reminded: { type: boolean, description: "The signed-in customer asked to be reminded when it goes live (`POST /me/lives/{live_id}/reminder`); false without a customer." }
+
+    LiveList:
+      type: object
+      description: "289.17 The shop's lives: live now, then the upcoming, then the last few ended or cancelled."
+      required: [lives]
+      properties:
+        lives:
+          type: array
+          items: { $ref: '#/components/schemas/LiveSummary' }
+
+    Live:
+      allOf:
+        - { $ref: '#/components/schemas/LiveSummary' }
+        - type: object
+          required: [embed_url, watch_url, signed_in, products, pinned_product]
+          properties:
+            embed_url: { type: string, format: uri, description: "The video's player, to show in a web view: YouTube's (`/embed/<id>?playsinline=1`) or Facebook's (`/plugins/video.php?href=`)." }
+            watch_url: { type: string, format: uri, description: "The video's own page on YouTube or Facebook, to open it outside the app." }
+            signed_in: { type: boolean, description: Whether the request had a signed-in customer (only they are reminded). }
+            products:
+              type: array
+              maxItems: 30
+              description: "Its products in the owner's order, as the shop lists them."
+              items: { $ref: '#/components/schemas/ProductSummary' }
+            pinned_product:
+              description: "While it is live, the product the owner shows now (\"Now showing\"); null otherwise."
+              oneOf:
+                - { type: 'null' }
+                - { $ref: '#/components/schemas/ProductSummary' }
+
+    LiveReminder:
+      type: object
+      description: 289.17 Whether the customer will be reminded when the owner goes live.
+      required: [live_id, reminded]
+      properties:
+        live_id: { type: integer }
+        reminded: { type: boolean }
+
     GiftMessages:
       type: object
       required: [occasions]
@@ -19178,8 +19344,8 @@ components:
         id: { type: string, maxLength: 64 }
         type:
           type: string
-          enum: [row, column, stack, grid, slider, spacer, accordion, tabs, text, image, button, icon, items, categories, video, form, map, ratings, search, divider, countdown, bullets, coupon, market, learning, live_status, school, photo_hero, map_header, tracking, greeting, stories, marquee, video_hero, parallax_banner, gallery, before_after, segments, testimonials, pricing, stats, progress, timeline, profile_card, bento, badge_text, cta_bar, flash_sale, size_chart, size_finder, swatches, quiz, delivery_slots, spec_table, compare, spec_filter, trade_in, pc_builder, boutiques, spin_wheel, listing_filters, product_gallery, product_title, product_price, product_variants, product_quantity, product_buy, product_description, product_specs, product_reviews, product_related, product_delivery]
-          description: "289.15 A `spin_wheel` is the shop's spin wheel as a banner (its `text` the title; missing: the app's own), opening the wheel's screen: the app reads `GET /store/wheel` and hides it while the wheel isn't open; apps before it skip it."
+          enum: [row, column, stack, grid, slider, spacer, accordion, tabs, text, image, button, icon, items, categories, video, form, map, ratings, search, divider, countdown, bullets, coupon, market, learning, live_status, school, photo_hero, map_header, tracking, greeting, stories, marquee, video_hero, parallax_banner, gallery, before_after, segments, testimonials, pricing, stats, progress, timeline, profile_card, bento, badge_text, cta_bar, flash_sale, size_chart, size_finder, swatches, quiz, delivery_slots, spec_table, compare, spec_filter, trade_in, pc_builder, boutiques, spin_wheel, live_shopping, listing_filters, product_gallery, product_title, product_price, product_variants, product_quantity, product_buy, product_description, product_specs, product_reviews, product_related, product_delivery]
+          description: "289.15 A `spin_wheel` is the shop's spin wheel as a banner (its `text` the title; missing: the app's own), opening the wheel's screen: the app reads `GET /store/wheel` and hides it while the wheel isn't open; apps before it skip it. 289.17 A `live_shopping` is the shop's live shopping as a banner (its `text` the title; missing: the app's own): \"Live now\" while a live is on, else when the next one starts, opening the live's screen; the app reads `GET /store/lives` and hides it while there's none on or upcoming; apps before it skip it."
         name: { type: [string, 'null'], maxLength: 80, description: "The owner's name for it in the editor's layers; not shown in the app. 159 What a screen reader says for an element that opens something without words of its own (a round search or bag); without it, what it opens, in the app's language." }
         children:
           type: array

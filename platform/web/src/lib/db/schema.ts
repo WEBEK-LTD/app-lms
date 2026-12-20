@@ -101,6 +101,8 @@ import type {
   StoreWheelFrequency,
   StoreWheelSlice,
   StoreWheelSpin,
+  // 289.17 The shop's lives.
+  StoreLivePlatform,
   // 289.16 Group buying.
   OrderGroupBuy,
   StoreGroupStatus,
@@ -1508,6 +1510,57 @@ export const storeGroupMembers = mysqlTable(
   },
   // Once per group: two joins at the same moment can't both be recorded.
   (t) => [uniqueIndex("store_group_members_unique").on(t.groupId, t.userId), index("store_group_members_user_idx").on(t.appId, t.userId)],
+);
+
+// 289.17 The shop's lives on YouTube or Facebook (content, copied with the app), and the customers' "Remind me" (theirs).
+export const storeLives = mysqlTable(
+  "store_lives",
+  {
+    id: autoId("id").primaryKey(),
+    appId: id("app_id")
+      .notNull()
+      .references(() => apps.id, { onDelete: "cascade" }),
+    title: varchar("title", { length: 120 }).notNull(),
+    platform: varchar("platform", { length: 10 }).notNull().$type<StoreLivePlatform>(),
+    // The video's link as checked (https, YouTube's or Facebook's), and its id there.
+    videoUrl: varchar("video_url", { length: 500 }).notNull(),
+    videoId: varchar("video_id", { length: 64 }).notNull(),
+    startsAt: time("starts_at").notNull(),
+    // When the owner pressed Go live; null: not on yet.
+    startedAt: time("started_at"),
+    // When the owner pressed End; null: 12 hours after it went live (or after its start, when it never did).
+    endedAt: time("ended_at"),
+    // When the owner cancelled it before it went live.
+    cancelledAt: time("cancelled_at"),
+    // Its products, in the owner's order (JSON, up to 30).
+    productIds: jsonText<number[]>("product_ids").notNull(),
+    pinnedProductId: bigint("pinned_product_id", { mode: "number", unsigned: true }),
+    // A picture of the app's Media library.
+    coverMediaId: varchar("cover_media_id", { length: 36 }),
+    createdAt: time("created_at").notNull(),
+    updatedAt: time("updated_at").notNull(),
+  },
+  (t) => [index("store_lives_app_idx").on(t.appId, t.startsAt), index("store_lives_starts_idx").on(t.startsAt), index("store_lives_started_idx").on(t.startedAt), index("store_lives_cancelled_idx").on(t.cancelledAt)],
+);
+
+export const storeLiveReminders = mysqlTable(
+  "store_live_reminders",
+  {
+    id: autoId("id").primaryKey(),
+    appId: id("app_id")
+      .notNull()
+      .references(() => apps.id, { onDelete: "cascade" }),
+    liveId: bigint("live_id", { mode: "number", unsigned: true })
+      .notNull()
+      .references(() => storeLives.id, { onDelete: "cascade" }),
+    userId: bigint("user_id", { mode: "number", unsigned: true })
+      .notNull()
+      .references(() => hostedUsers.id, { onDelete: "cascade" }),
+    createdAt: time("created_at").notNull(),
+    // When the push went; null: not yet (one run of the job takes each).
+    notifiedAt: time("notified_at"),
+  },
+  (t) => [uniqueIndex("store_live_reminders_unique").on(t.liveId, t.userId), index("store_live_reminders_app_idx").on(t.appId, t.liveId)],
 );
 
 // 165 The app's stories (Dashboard › Stories).

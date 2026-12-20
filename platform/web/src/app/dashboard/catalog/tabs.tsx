@@ -10,7 +10,7 @@ import { boutiquesOn } from "@/lib/market/plan";
 
 /**
  * 132.10 Products (a restaurant's Menu), each job on its own page: the
- * products, their categories, coupons (289.14 a store's offers, 289.16 its group deals), a restaurant's pickup and delivery,
+ * products, their categories, coupons (289.14 a store's offers, 289.15 the spin wheel, 289.16 its group deals, 289.17 lives), a restaurant's pickup and delivery,
  * payments and the shop's settings. The tabs under each page's header.
  */
 export async function CatalogTabs({ app }: { app: App }) {
@@ -47,6 +47,8 @@ export async function CatalogTabs({ app }: { app: App }) {
         { href: "/dashboard/catalog/wheel", label: t("wheel.tab"), icon: "donut_large" },
         // 289.16 Group deals, beside the offers (a store's).
         ...(restaurant || app.connector?.kind !== "catalog" ? [] : [{ href: "/dashboard/catalog/groups", label: t("groups.tab"), icon: "groups" as const, count: groupDeals.length }]),
+        // 289.17 Live shopping, its video on YouTube or Facebook.
+        { href: "/dashboard/catalog/lives", label: t("lives.tab"), icon: "live_tv" },
         // 210 The custom-order requests, the new ones counted.
         ...(restaurant ? [] : [{ href: "/dashboard/catalog/requests", label: t("shop.requests"), icon: "edit_note" as const, count: requests.length }]),
         ...(restaurant ? [{ href: "/dashboard/catalog/delivery", label: t("shop.pickupDelivery"), icon: "delivery_dining" as const }] : []),

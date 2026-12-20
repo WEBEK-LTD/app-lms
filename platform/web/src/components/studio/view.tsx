@@ -54,6 +54,8 @@ import { CategoryMenuCanvas, DeliverySlotsCanvas, ListingFiltersCanvas, SizeChar
 import { BoutiquesCanvas } from "./boutiques";
 // 289.15 The shop's spin wheel.
 import { SpinWheelCanvas } from "./spin-wheel";
+// 289.17 The shop's live shopping.
+import { LiveShoppingCanvas } from "./live-shopping";
 import { QuizCanvas, SizeFinderCanvas, SwatchesCanvas } from "./shop-helpers";
 // 211 The electronics shops' elements.
 import { CompareCanvas, PcBuilderCanvas, SpecFilterCanvas, SpecTableCanvas, TradeInCanvas } from "./tech";
@@ -947,6 +949,9 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
       case "spin_wheel":
         // 289.15 The shop's spin wheel as the app's banner: a small wheel, its title and Spin.
         return <SpinWheelCanvas dark={dark} lang={lang} title={text || null} color={color} />;
+      case "live_shopping":
+        // 289.17 The shop's live shopping as the app's banner while a live is on: Live now, its title and Watch.
+        return <LiveShoppingCanvas dark={dark} lang={lang} title={text || null} color={color} />;
       case "flash_sale":
         // 131 The flash sale: its products at their sale price, the live countdown and the stock bar.
         return <FlashSaleCanvas node={n} title={text} pickable={p.pickable} dark={dark} brand={look.brand} words={p.commerceWords ?? COMMERCE_WORDS_EN} />;

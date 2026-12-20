@@ -522,7 +522,8 @@ export async function notifyPlatformOrder(
   ]);
 }
 
-async function appMayNotify(store: DataStore, app: App, now: Date): Promise<boolean> {
+/** The app may send notifications now: its client is active and its licence lets it run (289.17 also the live reminders). */
+export async function appMayNotify(store: DataStore, app: App, now: Date): Promise<boolean> {
   const [client, license] = await Promise.all([store.getClientById(app.clientId), store.getLicenseForApp(app.clientId, app.id)]);
   return client?.status === "active" && appIsActive(license, client, now);
 }

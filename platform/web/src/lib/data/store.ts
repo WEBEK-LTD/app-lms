@@ -29,6 +29,7 @@ import type { MarketDiscount, MarketDiscountKind } from "./types";
 import type { SiteOrder, SiteOrderGroup, SiteOrderInput } from "./site-order-types";
 import type { AppStory, GiftOccasion, StoreDelivery, StoreFlashSale, StoreOffer, StorePlatformOrder, StorePlatformOrderStatus } from "./types";
 import type { StoreWheel, StoreWheelSpin } from "./types";
+import type { StoreLive, StoreLiveReminder } from "./types";
 import type { StoreGroup, StoreGroupDeal, StoreGroupJoin, StoreGroupMember, StoreGroupMemberOutcome, StoreGroupPlace, StoreGroupStatus } from "./types";
 import type {
   Activation,
@@ -951,6 +952,32 @@ export interface DataStore {
   /** How many spins the wheel had, and how many won a code. */
   countStoreWheelSpins(appId: string): Promise<{ spins: number; wins: number }>;
   /** The IDs of the coupons made for wins (a copy of the app leaves them out: they are its customers'). */
+  // 289.17 The shop's lives (on YouTube or Facebook) and the customers' reminders.
+  /** The newest start first. */
+  listStoreLives(appId: string): Promise<StoreLive[]>;
+  getStoreLive(appId: string, id: number): Promise<StoreLive | null>;
+  createStoreLive(input: Omit<StoreLive, "id">): Promise<StoreLive>;
+  /** False when the shop has no such live. */
+  updateStoreLive(appId: string, id: number, patch: Partial<Omit<StoreLive, "id" | "appId" | "createdAt">>): Promise<boolean>;
+  /** Its reminders go with it. False when the shop has no such live. */
+  deleteStoreLive(appId: string, id: number): Promise<boolean>;
+  /** Every app's lives the owner put live after `from` and by `to`, not ended by hand, the earliest first (the reminders' job). */
+  listStoreLivesStarted(from: Date, to: Date, limit: number): Promise<StoreLive[]>;
+  /** Every app's lives the owner cancelled after `from` and by `to`, the earliest first (the reminders' job tells those who asked). */
+  listStoreLivesCancelled(from: Date, to: Date, limit: number): Promise<StoreLive[]>;
+  /** Every app's lives never put live, cancelled or ended, planned to start after `from` and by `to`, the earliest first (the reminders' job tells those who asked about one not started in time). */
+  listStoreLivesNeverStarted(from: Date, to: Date, limit: number): Promise<StoreLive[]>;
+  /** The customer's "Remind me" (asking again keeps the first). */
+  addStoreLiveReminder(input: Omit<StoreLiveReminder, "id" | "notifiedAt">): Promise<void>;
+  removeStoreLiveReminder(appId: string, liveId: number, userId: number): Promise<void>;
+  /** A live's reminders, the oldest first; with `waiting`, those not sent yet. */
+  listStoreLiveReminders(appId: string, liveId: number, options: { waiting?: boolean; limit: number }): Promise<StoreLiveReminder[]>;
+  /** Which of these lives the customer asked to be reminded of. */
+  listStoreLiveRemindedIds(appId: string, userId: number, liveIds: number[]): Promise<number[]>;
+  /** How many customers asked to be reminded of each of these lives (a live without any is left out). */
+  countStoreLiveReminders(appId: string, liveIds: number[]): Promise<Record<number, number>>;
+  /** Takes a reminder for sending; false when it was sent already (another run took it). */
+  claimStoreLiveReminder(appId: string, id: number, now: Date): Promise<boolean>;
   listStoreWheelCouponIds(appId: string): Promise<number[]>;
   // 289.16 Group buying.
   /** The shop's group deals, newest first. */

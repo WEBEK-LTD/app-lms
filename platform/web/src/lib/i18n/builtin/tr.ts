@@ -872,6 +872,12 @@ export const SERVER_MESSAGES_TR: Record<string, string> = {
   "The wheel isn't open right now.": "Çark şu anda açık değil.",
   "You've already spun the wheel. You can spin again later.": "Çarkı zaten çevirdiniz. Daha sonra yeniden çevirebilirsiniz.",
   "You've already had your spin.": "Çevirme hakkınızı zaten kullandınız.",
+  // 289.17 The shop's live shopping.
+  "Live not found.": "Canlı yayın bulunamadı.",
+  "Sign in to be reminded.": "Hatırlatma almak için giriş yapın.",
+  "This live has already started.": "Bu canlı yayın zaten başladı.",
+  "This live has ended.": "Bu canlı yayın sona erdi.",
+  "This live was cancelled.": "Bu canlı yayın iptal edildi.",
   // 289.16 Group buying.
   "Group deal not found.": "Grup fırsatı bulunamadı.",
   "This group deal isn't on right now.": "Bu grup fırsatı şu anda geçerli değil.",
