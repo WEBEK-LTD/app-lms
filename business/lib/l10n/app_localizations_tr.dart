@@ -4789,6 +4789,198 @@ class AppLocalizationsTr extends AppLocalizations {
       'Web sitenizde de WordPress\'teki gibi iptal edilir ve ürünleri stoğa geri döner. İadeler WordPress\'te yapılır.';
 
   @override
+  String get boutiquesTitle => 'Butikler';
+
+  @override
+  String get boutiquesCardText => 'Uygulamanızda satış yapan diğer mağazalar';
+
+  @override
+  String get boutiquesIntro =>
+      'Uygulamanızda satış yapan diğer mağazalar. Her biri kendi ürünlerini ve siparişlerini iş ortağı panelinden yönetir; satışlarından komisyonunuzu alırsınız.';
+
+  @override
+  String get boutiqueAdd => 'Butik ekle';
+
+  @override
+  String get boutiquesNone => 'Henüz butik yok';
+
+  @override
+  String get boutiquesNoneText =>
+      'Uygulamanızda satış yapan mağazaları ekleyin. Ürünleri kendi adlarıyla görünür ve müşteriler her butiğe göz atabilir.';
+
+  @override
+  String get boutiqueOpen => 'Açık';
+
+  @override
+  String get boutiquePaused => 'Duraklatıldı';
+
+  @override
+  String get boutiqueHidden => 'Gizli';
+
+  @override
+  String boutiqueShare(String percent) {
+    return 'Payınız: %$percent';
+  }
+
+  @override
+  String boutiqueShareFixed(String percent, String fixed) {
+    return 'Payınız: %$percent + $fixed';
+  }
+
+  @override
+  String get boutiqueStaffNote =>
+      'Ekibi iş ortağı paneline e-postalarıyla girer ve yalnızca bu butiğin ürünlerini ve siparişlerini görür. Onları panelde, Ürünler › Butikler bölümünden ekleyin.';
+
+  @override
+  String get boutiqueStatement => 'Aylık döküm';
+
+  @override
+  String get boutiqueStatementHint =>
+      'Ay içinde ödenen ve iptal edilmeyen siparişlerdeki payları. Butiğe borcunuz, satışlarından komisyonunuz düşülerek bulunur.';
+
+  @override
+  String get boutiqueMonthPrevious => 'Önceki ay';
+
+  @override
+  String get boutiqueMonthNext => 'Sonraki ay';
+
+  @override
+  String get boutiqueMonthChoose => 'Bir ay seçin';
+
+  @override
+  String get boutiqueSales => 'Satışlar';
+
+  @override
+  String get boutiqueCommission => 'Komisyonunuz';
+
+  @override
+  String get boutiqueNet => 'Butiğe ödenecek';
+
+  @override
+  String get boutiqueNoOrders => 'Bu ay ödenmiş sipariş yok.';
+
+  @override
+  String boutiqueLineAmounts(String sales, String commission) {
+    return 'Satış $sales · Komisyonunuz $commission';
+  }
+
+  @override
+  String get boutiqueNew => 'Yeni butik';
+
+  @override
+  String get boutiqueEdit => 'Butiği düzenle';
+
+  @override
+  String get boutiqueFormAbout => 'Butik hakkında';
+
+  @override
+  String get boutiqueFormAboutHint =>
+      'Müşterilerin uygulamadaki sayfasında gördükleri.';
+
+  @override
+  String get boutiqueName => 'Ad';
+
+  @override
+  String get boutiqueAbout => 'Hakkında';
+
+  @override
+  String get boutiquePhone => 'Telefon';
+
+  @override
+  String get boutiquePhoneHint => 'Sizin ve ekibiniz için; müşteriler görmez.';
+
+  @override
+  String get boutiqueArea => 'Bölge';
+
+  @override
+  String get boutiqueAreaHint => 'Semti veya şehri, adının altında görünür.';
+
+  @override
+  String get boutiquePictures => 'Görseller';
+
+  @override
+  String get boutiqueLogo => 'Logo';
+
+  @override
+  String get boutiqueCover => 'Kapak';
+
+  @override
+  String get boutiqueNoPicture => 'Henüz yok';
+
+  @override
+  String get boutiquePicturesNote =>
+      'Logoyu ve kapağı panelde, Ürünler › Butikler bölümünden ekleyin veya değiştirin.';
+
+  @override
+  String get boutiqueCommissionHint =>
+      'Her siparişte bu butiğin payından alınır, hiçbir zaman paydan fazla olmaz. Butikle hesaplaşma uygulama dışında yapılır.';
+
+  @override
+  String get boutiqueShareField => 'Payınız (%)';
+
+  @override
+  String get boutiqueShareFieldHint => '0 ile 50 arası.';
+
+  @override
+  String get boutiqueFixed => 'Sipariş başına sabit tutar';
+
+  @override
+  String boutiqueFixedIn(String currency) {
+    return 'Sipariş başına sabit tutar ($currency)';
+  }
+
+  @override
+  String get boutiqueFixedHint => 'Paya eklenir. Boş: yok.';
+
+  @override
+  String get boutiqueInTheApp => 'Uygulamada';
+
+  @override
+  String get boutiqueActive => 'Uygulamada göster';
+
+  @override
+  String get boutiqueActiveHint =>
+      'Gizliyken sayfası ve ürünleri gizlenir, ekibi giriş yapamaz.';
+
+  @override
+  String get boutiquePauseIt => 'Duraklat';
+
+  @override
+  String get boutiquePauseHint => 'Tekrar açana kadar ürünleri satılmaz.';
+
+  @override
+  String get boutiquePosition => 'Listedeki sırası';
+
+  @override
+  String get boutiquePositionHint => 'Küçük sayılar önce gelir. Boş: en sonda.';
+
+  @override
+  String get boutiqueSave => 'Butiği kaydet';
+
+  @override
+  String get boutiqueAdded =>
+      'Butik eklendi. İş ortağı paneline girebilmeleri için ekibini panelden ekleyin.';
+
+  @override
+  String get boutiquePlanNeeded => 'Butikler pazar yeri paketlerinde.';
+
+  @override
+  String get boutiqueNameRequired => 'Butiğin adını girin.';
+
+  @override
+  String get boutiqueShareInvalid => 'Payınızı %0 ile %50 arasında girin.';
+
+  @override
+  String get boutiqueFixedInvalid => '10 veya 10,50 gibi bir tutar girin.';
+
+  @override
+  String get boutiquePhoneInvalid =>
+      'Bir telefon numarası girin ya da boş bırakın.';
+
+  @override
+  String get boutiquePositionInvalid => '0 veya daha büyük bir tam sayı girin.';
+
+  @override
   String minutesAgo(int count) {
     return '$count dk önce';
   }
@@ -5274,6 +5466,51 @@ class AppLocalizationsTr extends AppLocalizations {
       locale: localeName,
       other: '$count kişi kaydetti',
       one: '1 kişi kaydetti',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boutiquesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count butik',
+      one: '1 butik',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boutiquesOpenCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count açık',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boutiqueProducts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ürün',
+      one: '1 ürün',
+      zero: 'Ürün yok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boutiqueStaff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ekip üyesi',
+      one: '1 ekip üyesi',
+      zero: 'Henüz ekip yok',
     );
     return '$_temp0';
   }

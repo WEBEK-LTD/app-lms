@@ -474,6 +474,30 @@ abstract class OwnerApi {
   });
   Future<List<Vendor>> vendors(String appId);
 
+  // 289 A store's boutiques (`/apps/{app_id}/boutiques…`), with the
+  // dashboard's rules (Store › Boutiques).
+
+  /// In the dashboard's order.
+  Future<List<Boutique>> boutiques(String appId);
+
+  /// 403 `feature_disabled`: the app's plan has no marketplaces; field
+  /// errors as [ApiException.fieldErrors] (the API's field names).
+  Future<Boutique> addBoutique(String appId, BoutiqueInput boutique);
+
+  /// The boutique as it is now.
+  Future<Boutique> updateBoutique(
+    String appId,
+    int boutiqueId,
+    BoutiqueInput boutique,
+  );
+
+  /// Its month ("2026-12"; null: this month, UTC), as the server counts it.
+  Future<BoutiqueStatement> boutiqueStatement(
+    String appId,
+    int boutiqueId, {
+    String? month,
+  });
+
   // 125 A school's day.
   Future<SchoolToday> schoolToday(String appId);
   Future<Paged<Excuse>> excuses(
