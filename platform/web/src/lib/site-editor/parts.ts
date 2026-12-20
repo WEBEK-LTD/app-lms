@@ -108,6 +108,8 @@ export function builtInFooter(): SiteDocument {
     { id: "sign-in", href: "/sign-in", label: (lang) => nav(lang).signIn },
     { id: "sign-up", href: "/sign-up", label: (lang) => f(lang).createAccount },
     { id: "contact", href: "/contact", label: (lang) => nav(lang).contact },
+    // 92.11 The resellers page, for agencies.
+    { id: "resellers", href: "/resellers", label: (lang) => f(lang).resellers },
   ]);
   const legal = column("legal", (lang) => f(lang).legal, (lang) => (lang === "en" ? "Legal" : f(lang).legal), [
     { id: "terms", href: "/terms", label: (lang) => f(lang).terms },

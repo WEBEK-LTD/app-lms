@@ -67,6 +67,8 @@ export const ADMIN_PERMISSIONS = [
   "seo.manage",
   /** 281 The site editor: change the public website's pages, save drafts, publish them and restore an earlier version. */
   "site.edit",
+  /** 92 Agencies: make an account an agency, its tier, discount and status, its clients, end it, and the tiers. */
+  "agencies.manage",
 ] as const;
 export type AdminPermission = (typeof ADMIN_PERMISSIONS)[number];
 

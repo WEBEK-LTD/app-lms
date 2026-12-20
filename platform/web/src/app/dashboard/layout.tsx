@@ -13,6 +13,7 @@ import { SignOutButton } from "@/components/sign-out";
 import { MovedAppNotice } from "@/components/moved-app";
 import { ShopPauseNotice } from "@/components/shop-pause";
 import { WorkingInAccount } from "@/components/working-in-account";
+import { WorkingAsAgency } from "@/components/working-as-agency";
 import { AppSwitcher } from "@/components/app-switcher";
 import { SectionSwitch } from "@/components/section-switch";
 import { BusinessSwitcher } from "@/components/business-switcher";
@@ -21,7 +22,8 @@ import { dashboardMessages, knownEnglish } from "@/i18n/dashboard";
 import { appLabel, licensePageName, MAX_APPS_PER_CLIENT } from "@/lib/app/label";
 import { appTypeName, contentNavOf, kindOf, usersLabelOf } from "@/lib/app/kinds";
 import { chatSessionKind } from "@/lib/chat/access";
-import { contextCan, requireClient } from "@/lib/auth/session";
+import { contextCan, getClientContext, requireClient } from "@/lib/auth/session";
+import { clientBrand } from "@/lib/agencies/brand";
 import { needsYallappSignIn, storeBillingSource } from "@/lib/store-billing/access";
 import { pathPermission } from "@/lib/team/permissions";
 import type { DashKey } from "@/i18n/dashboard";
@@ -41,7 +43,10 @@ import { bellData, readerOf } from "@/lib/updates-view";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await dashboardText();
-  return { title: { default: t("nav.title"), template: "%s · Yallapp" }, robots: { index: false } };
+  // 92.8 A white-labelled agency's client: its agency's name on the tab.
+  const context = await getClientContext();
+  const brand = context ? await clientBrand(await getStore(), context.client) : null;
+  return { title: { default: t("nav.title"), template: `%s · ${brand?.name ?? "Yallapp"}` }, robots: { index: false } };
 }
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -55,6 +60,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
     const target = studioPathFor(path) ?? studioAccountPathFor(path);
     if (target) redirect(target);
   }
+  // 92.8 White label: the agency's logo or name, and its help, instead of Yallapp's.
+  const brand = await clientBrand(await getStore(), client);
   // 103R The regular apps only: Studio projects have their own home.
   const apps = context.apps.filter((a) => a.section !== "studio");
   // 60 The person signed in: a team member shows as themselves.
@@ -92,6 +99,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
   // 134 A store's Payments: how its customers pay, and the owner's gateway.
   const storePayments = app?.appType === "store" && contextCan(context, "settings") ? [{ href: "/dashboard/payments", label: t("gateways.page"), icon: "payments" as const }] : [];
   const problems = app && contextCan(context, "settings") ? await appProblems(app) : [];
+  // 92.3 The way to the agency's own dashboard (apart from the editors), for its owner and managers in the agency's own account (and our team working in it).
+  const ownAgency = !context.agency && context.access.role !== "staff" ? await (await getStore()).getAgencyByClient(client.id) : null;
+  const agencyNav = ownAgency && ownAgency.status !== "ended" ? [{ label: t("agency.nav"), items: [{ href: "/agency", label: t("agency.frame"), icon: "business_center" as const }] }] : [];
   const groups: DashboardNavGroup[] = [
     {
       items: [
@@ -185,10 +195,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
         { href: "/dashboard/phones", label: t("owner.nav"), icon: "smartphone" },
         // 66 Who is signed in, and deleting the Yallapp account.
         { href: "/dashboard/account", label: t("account.nav"), icon: "account_circle" },
-        { href: contact.whatsappUrl, label: t("nav.support"), icon: "support_agent", external: true },
+        { href: brand?.supportUrl ?? contact.whatsappUrl, label: t("nav.support"), icon: "support_agent", external: true },
       ],
     },
   ];
+  // 92.3 The agency's group right after the app's first one.
+  groups.splice(1, 0, ...agencyNav);
   // 60 Only what the signed-in person may open (lib/team/permissions.ts); a group left empty goes.
   const allowed = groups
     .map((group) => ({ ...group, items: group.items.filter((item) => item.external || contextCan(context, pathPermission(item.href))) }))
@@ -209,8 +221,17 @@ export default async function DashboardLayout({ children }: { children: React.Re
         </a>
         <DashboardSidebar
           logo={
-            <Link href="/dashboard" className="flex rounded-md">
-              <Logo height={28} adaptive alt={t("nav.logoAlt")} />
+            <Link href="/dashboard" className="flex rounded-md" data-brand={brand ? "agency" : "yallapp"}>
+              {brand?.logoUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element -- the agency's own picture, served by our assets route
+                <img src={brand.logoUrl} alt={brand.name} className="h-7 w-auto max-w-[160px] object-contain" />
+              ) : brand ? (
+                <span className="text-[19px] font-extrabold tracking-[-0.3px]" style={{ color: brand.colour }}>
+                  {brand.name}
+                </span>
+              ) : (
+                <Logo height={28} adaptive alt={t("nav.logoAlt")} />
+              )}
             </Link>
           }
           actions={<UpdatesBell initial={bell} />}
@@ -270,6 +291,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
               <PageHelp links={helpLinks(lang)} label={t("nav.pageHelp")} />
               {/* 132.110 Our team in a client's account: whose it is, and the way back. */}
               <WorkingInAccount context={context} text={text} />
+              {/* 92.3 An agency's person in a client's account: for whom, and the way back. */}
+              <WorkingAsAgency context={context} text={text} />
               {/* 132.112 An app that moved to another account stays to read. */}
               <MovedAppNotice app={app} text={text} />
               {/* 214 Paused from Yallapp Business, with Reopen now. */}

@@ -11,6 +11,7 @@ import { adminRoleOf } from "../admin/team";
 import { ipFromHeaders } from "../http";
 import { appState, clientAccountState, type AccountState } from "../license/status";
 import { businessesOf, businessName } from "../team/service";
+import { agencyBusinessFor, agencyRunBy } from "../agencies/access";
 import { OWNER_ACCESS, scopedApps, teamCan, type TeamAccess, type TeamPermission, type TeamRole } from "../team/permissions";
 import { randomToken, sha256Hex } from "../crypto/tokens";
 import { recordStaffAction } from "../admin/staff-trail";
@@ -208,6 +209,8 @@ export interface ClientContext {
   access: TeamAccess;
   /** 60 Every business the signed-in person works on (their own and the teams they joined); empty for our team. */
   businesses: BusinessChoice[];
+  /** 92 The agency the signed-in person opened this client's account as, from its panel; null otherwise. */
+  agency: { id: string; name: string } | null;
   client: Client;
   /** Every app of the account the person works on, oldest first: the app switcher's list. */
   apps: App[];
@@ -257,6 +260,7 @@ export const getClientContext = cache(async (): Promise<ClientContext | null> =>
   let member: User | null = null;
   let access: TeamAccess = OWNER_ACCESS;
   let businesses: BusinessChoice[] = [];
+  let agency: ClientContext["agency"] = null;
   let client: Client | null;
   const role = await getAdminRole();
   const jar = await cookies();
@@ -274,16 +278,20 @@ export const getClientContext = cache(async (): Promise<ClientContext | null> =>
   } else {
     // 60 Their own client and the teams they joined: the one they chose, else the first that is active, else the first.
     const all = await businessesOf(store, current);
-    if (!all.length) return null;
     const chosen = jar.get(BUSINESS_COOKIE)?.value;
-    const business = all.find((b) => b.client.id === chosen) ?? all.find((b) => b.client.status === "active") ?? all[0]!;
+    // 92 Or a client of the agency they run, opened from the agency's panel.
+    const opened = chosen && !all.some((b) => b.client.id === chosen) ? await agencyBusinessFor(store, current, chosen) : null;
+    if (!all.length && !opened) return null;
+    const business = opened ?? all.find((b) => b.client.id === chosen) ?? all.find((b) => b.client.status === "active") ?? all[0]!;
     client = business.client;
     user = business.owner;
-    member = business.member ? current : null;
+    member = business.member || opened ? current : null;
     access = business.access;
-    if (all.length > 1) {
-      const appsOf = await Promise.all(all.map((b) => store.listAppsByClient(b.client.id)));
-      businesses = all.map((b, i) => ({ clientId: b.client.id, name: businessName(b.owner, scopedApps(b.access, appsOf[i]!)), role: b.access.role, current: b === business }));
+    agency = opened ? { id: opened.agency.id, name: opened.agency.name } : null;
+    if (all.length > 1 || opened) {
+      const listed = opened ? [...all, opened] : all;
+      const appsOf = await Promise.all(listed.map((b) => store.listAppsByClient(b.client.id)));
+      businesses = listed.map((b, i) => ({ clientId: b.client.id, name: businessName(b.owner, scopedApps(b.access, appsOf[i]!)), role: b.access.role, current: b === business }));
     }
   }
   const [allApps, licenses] = await Promise.all([store.listAppsByClient(client.id), store.listLicensesByClient(client.id)]);
@@ -301,6 +309,7 @@ export const getClientContext = cache(async (): Promise<ClientContext | null> =>
     member,
     access,
     businesses,
+    agency,
     client,
     apps,
     app,
@@ -388,6 +397,8 @@ export async function teamOutsideClientPath(): Promise<string> {
 export async function homeFor(user: User): Promise<string> {
   const store = await getStore();
   if (await adminRoleOf(store, user)) return "/admin";
+  // 92.3 Someone who runs an agency starts on the agency's own dashboard.
+  if (await agencyRunBy(store, user)) return "/agency";
   // 60 Their own client and the teams they joined: someone on several picks one first.
   const businesses = await businessesOf(store, user);
   if (businesses.length > 1) return "/dashboard/businesses";

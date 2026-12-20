@@ -64,6 +64,22 @@ export const TEAM_ACTIONS = [
   "shop.currency",
   // 210 The shop's answer to a custom-order request.
   "shop.request",
+  // 92 An agency's person opened the client's account, or added a client from the agency's panel.
+  "agency.open",
+  "agency.client_add",
+  // 92.5 A client's plan paid from the agency's balance (on the agency's own account: the client never sees the amount).
+  "agency.plan_paid",
+  // 92.6 How the agency sells to its clients (prices, transfer, gateway), and a client's transfer it confirmed.
+  "agency.sales_saved",
+  "agency.transfer_confirmed",
+  // 92.7 An app copied from one of the agency's clients (or its own account) to another, or kept as its template.
+  "agency.app_copied",
+  // 92.8 The agency's brand (name, logo, colour, how its clients reach it) saved.
+  "agency.brand_saved",
+  // 92.9 The agency's ready address chosen, or its own domain asked for or removed.
+  "agency.address_saved",
+  // 92.10 The agency's own email server or WhatsApp number saved or removed.
+  "agency.messaging_saved",
 ] as const;
 export type TeamAction = (typeof TEAM_ACTIONS)[number];
 

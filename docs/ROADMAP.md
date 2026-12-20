@@ -2061,16 +2061,52 @@ measured; several useful automatic pushes don't exist.
 
 ## Phase 92: Agencies (area 13)
 
-Postponed (the owner's decision, 2026-10-22): agency accounts come later,
-once the rest of the program is done, arranged separately then.
+Postponed on 2026-10-22, started on 2026-12-19 as resellers and white label.
+An agency is a client account marked as one: its people sign in as usual,
+its clients' accounts sit under it, it buys their plans from us at a
+discount and sells them at its own prices, and with white label its clients
+never see Yallapp.
+
+The owner's decisions (2026-12-19):
+
+- Wholesale price: a discount off each plan's price, by the agency's tier
+  (for example 20%, 30% and 40%). The team sets the tiers' names and
+  discounts in the admin and can change them, and can give one agency its
+  own discount.
+- How an agency pays us: per app (each plan when it starts or renews) and
+  from a balance it tops up. Both are built; the team turns each one on or
+  off.
+- Agencies collect from their own clients themselves: by bank transfer
+  (they mark it paid) or with their own Stripe, PayPal or Kashier (Egypt)
+  keys. Yallapp never holds an agency's clients' money.
+- White label by tier: included in the higher tiers; a lower tier pays for
+  it, as it comes with the agency's own sign-in code subscription
+  (waabek.com) to send codes in its own name.
+- An agency that stops or leaves: its clients move to Yallapp and pay us
+  from their next renewal.
+- "We don't contact your clients": an option the team turns on per agency.
+- The dashboard on the agency's own domain, and on a ready address of ours
+  without the Yallapp name: both.
+- Agencies' domains go through our cPanel server (host.webek.org) the way
+  yallapp.com.tr and community.yallapp.com.tr do (README › "community.yallapp.com.tr
+  through host.webek.org"), never added in Netlify.
 
 | | Step | Done when |
 |---|---|---|
-| [ ] | 92.1 An agency account with its clients under it, and every app's state, renewal and alerts on one page | e2e |
-| [ ] | 92.2 The agency pays for its clients' apps at the plans' prices, one statement | Tests |
-| [ ] | 92.3 Copy an app, save an app as a template | e2e |
-| [ ] | 92.4 The dashboard and emails in the agency's name (white label) | e2e |
-| [ ] | 92.5 Roles the owner defines | Tests |
+| [x] | 92.1 Data: `agencies` (its account, name, status, tier, own discount, "don't contact its clients") and each client's `agency_id`; the tiers (name, discount, white label included or paid) saved by the team | `phase92-agencies.test.ts`, `phase92-mysql.test.ts` |
+| [x] | 92.2 Admin › Agencies: make an account an agency, its tier, own discount, status and option; its clients; move a client under it or out; the tiers | `agencies.spec.ts` |
+| [x] | 92.3 The agency's panel: its clients and every app's state, plan, renewal and alerts on one page; add a client; open a client's dashboard as the agency (its owner and managers) | `agencies.spec.ts`, `phase92-agencies.test.ts` |
+| [x] | 92.4 An agency that leaves or is ended: its clients become Yallapp's, told by email, and pay us from their next renewal | `agencies.spec.ts`, `phase92-agencies.test.ts` |
+| [x] | 92.5 Wholesale: the plans' prices less the agency's discount; the agency pays per app or from its balance (top-ups by card or bank transfer), one statement a month. The team turns each way on (Admin › Agencies › Tiers), records bank top-ups and corrects a balance; the client never sees what its agency paid | tests/unit/phase92-billing.test.ts, phase92-mysql.test.ts, tests/e2e/agencies.spec.ts |
+| [x] | 92.6 The agency's own prices and payments for its clients: bank transfer it marks paid, or its own Stripe, PayPal or Kashier keys; a client's plan starts when the agency's part is paid (at once from its balance when it covers it, otherwise when the agency pays that app's plan). Its clients see its prices on their plan page, never Yallapp's | tests/unit/phase92-sales.test.ts, phase92-mysql.test.ts, tests/e2e/agencies.spec.ts |
+| [x] | 92.6b The agency sells add-ons, storage packs and Yalla LMS too, at its own prices (a storage pack's price a month, for the months left in the plan); its part is Yallapp's price less its tier discount, paid from its balance, then the add-on, pack or licence starts as after a card payment. Its clients buy these from its prices on their plan page; Yallapp's own buy forms are hidden for them and refused on the server | tests/unit/phase92-sales.test.ts, phase92-mysql.test.ts, tests/e2e/agencies.spec.ts |
+| [x] | 92.7 Copy an app, save an app as a template, for the agency's clients: Agency › Templates copies an app between the accounts it runs (client to client, into its own account as a template, and from a template to a client) with the team's copy (design, pages, content, pictures; never people, orders, secrets or the plan) | tests/unit/phase92-copy.test.ts, tests/e2e/agencies.spec.ts |
+| [x] | 92.8 White label, the brand: Agency › Your brand (name, logo, colour, its clients' WhatsApp and email for help, with a preview). When white label is on (part of its tier, or turned on by the team on the agency's admin page), its clients see it instead of Yallapp's in their dashboard's and Studio's frame and tab title, their Support link goes to the agency, and our emails to them are in its name, logo and colour, with replies to its email | tests/unit/phase92-brand.test.ts, phase92-mysql.test.ts, tests/e2e/agencies.spec.ts |
+| [x] | 92.9 White label, the address: Agency › Your address (a ready address `name.AGENCY_ADDRESS_DOMAIN`, and its own domain, which waits for our team: a CNAME to host.webek.org, then cPanel with AutoSSL and the proxy file the agency's admin page writes, deploy/apache-proxy-agency.conf). The platform finds the agency from the host its proxy names (with the shared secret), shows its brand on the sign-in, two-step and password pages, sends the rest of our site there to signing in, and offers no sign-up | tests/unit/phase92-address.test.ts, phase92-mysql.test.ts, tests/e2e/agencies.spec.ts |
+| [x] | 92.9b Links in the agency's name: a white-labelled agency's client's app has its download page at the agency's address (its own domain once live, else its ready address), "Made with" the agency, and its QR code, badge, "send me the link" message and the address on Publishing pointing there; an agency's address shows only its own clients' apps; our emails' links to its clients' pages (sign-in, dashboard, Studio, download pages) go to its address, other links stay | `phase92-links.test.ts` |
+| [x] | 92.10 White label, messages: Agency › Emails and codes, the agency's own email server (SMTP, password encrypted) and its WhatsApp number on WABEK (waabek.com, key encrypted), each with a test and a way back to Yallapp's. Our emails to its clients (with its brand set) and its clients' apps' emails (in the app's name) go out from its server, and their apps' sign-in codes from its number; a client's own server or number still comes first, and when the agency's fails, Yallapp's sends the message once more (migration 0203) | `phase92-messaging.test.ts`, `phase92-mysql.test.ts`, `agencies.spec.ts` |
+| [x] | 92.11 The resellers page on yallapp.com.tr (/resellers, /ar/resellers, /tr/resellers: English, Arabic and Turkish), in the footer, sitemap and llms.txt: what an agency gets (only what is built, no percentages or prices), how to start, and a form to apply (checked on the server, a hidden field for bots, limits per visitor and per email). Applications are kept (`agency_applications`, migration 0204) and emailed to Yallapp's contact address; Admin › Agencies › Applications lists them by status (new, contacted, accepted, declined, in the audit log), and "Make it an agency" opens the agencies' form filled in and marks the application accepted | `phase92-apply.test.ts`, `phase92-mysql.test.ts`, `resellers.spec.ts` |
+| [ ] | 92.12 Later: the Business app in an agency's name (its own build and store listing) | |
 
 ## Phase 93: A client finishes on their own (area 14)
 

@@ -578,3 +578,13 @@ export function contractSyncDebounceMinutes(): number {
   const n = raw === undefined || raw === "" ? 10 : Number(raw);
   return Number.isInteger(n) && n >= 0 && n <= 1440 ? n : 10;
 }
+
+/**
+ * 92.9 The domain the agencies' ready addresses are under (e.g. an agency
+ * "nile" is at nile.<this>), served by our proxy on host.webek.org with a
+ * wildcard certificate. Unset: agencies have no ready address.
+ */
+export function agencyAddressDomain(): string | null {
+  const value = read("AGENCY_ADDRESS_DOMAIN")?.toLowerCase().replace(/^\.+|\.+$/g, "");
+  return value && /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(value) ? value : null;
+}

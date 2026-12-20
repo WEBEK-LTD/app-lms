@@ -56,6 +56,8 @@ export const ASSET_KINDS = [
   "designer_id_document",
   // 106.14 A designer's photo on their public page (shown once the team approved it).
   "designer_photo",
+  // 92.8 An agency's logo, shown to its clients instead of Yallapp's.
+  "agency_logo",
 ] as const;
 export type AssetKind = (typeof ASSET_KINDS)[number];
 /** The kinds only their own pages open, never at the public asset address nor copied into a design: a driver's papers, a salary's receipt, 106.11 a designer's ID. */
@@ -105,6 +107,8 @@ export interface Client {
   accountManagerId?: string | null;
   /** The team's own note on the client, shown on their admin page only; null or missing: none. */
   teamNote?: string | null;
+  /** 92 The agency the client came through, whose people work on its account; null or missing: Yallapp's own client. */
+  agencyId?: string | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -2814,10 +2818,17 @@ export interface PlanPayment {
   addon?: PaidAddon | null;
   /** 238 A Yalla LMS & theme payment (purpose "yalla"): the item, its list price and the plan discount. */
   yalla?: PaidYalla | null;
+  /**
+   * 92.5 The agency that paid it, at its own price: a client's plan the
+   * agency paid (by card, or "agency_balance" from its balance), or the
+   * agency's own balance top-up (purpose "topup", on the agency's account).
+   * The client never sees a payment its agency made. Null or missing: none.
+   */
+  agencyId?: string | null;
 }
 
 /** 95.2 "bank_transfer": the client paid into Yallapp's bank account and the team recorded it. */
-export type PlanPaymentMethod = "card" | "bank_transfer";
+export type PlanPaymentMethod = "card" | "bank_transfer" | "agency_balance";
 
 // Bookings managed in the dashboard (connector "bookings").
 
@@ -6149,7 +6160,7 @@ export type StoragePackPatch = Partial<Pick<StoragePack, "activeUntil" | "paymen
 
 /** 133 "addon": one of the app's add-ons (lib/addons). */
 /** 238 "yalla": Yalla LMS and/or the Yalla theme, bought for the account (no app, no plan). */
-export type PlanPaymentPurpose = "plan" | "storage" | "addon" | "yalla";
+export type PlanPaymentPurpose = "plan" | "storage" | "addon" | "yalla" | "topup";
 
 /** One storage pack a card payment pays for. */
 export interface PaidStoragePack {
@@ -8345,4 +8356,231 @@ export interface DailyJobSetting {
 
 export interface PlatformSettingValues {
   dailyJob: DailyJobSetting;
+}
+
+// 92 Agencies (resellers and white label)
+
+/** 92 Where an agency is: working, stopped by the team for a while, or ended (its clients moved to Yallapp). */
+export type AgencyStatus = "active" | "suspended" | "ended";
+
+/**
+ * 92 An agency: a client account the team marked as one. Its people (the
+ * account's owner and its managers) run its clients' accounts from the
+ * agency's panel; it buys their plans at a discount (its tier's, or its own).
+ */
+export interface Agency {
+  id: string;
+  /** The agency's own account (one agency per account). */
+  clientId: string;
+  /** The agency's name, as its clients and our team see it. */
+  name: string;
+  status: AgencyStatus;
+  /** One of the tiers' keys (Admin › Agencies › Tiers). */
+  tier: string;
+  /** Its own discount in basis points (2500 = 25%) instead of its tier's; null: its tier's. */
+  discountBp: number | null;
+  /** We don't send its clients our offers or marketing emails. */
+  noContact: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+  /** When it ended; null while it works. */
+  endedAt: Date | null;
+  /** 92.6 How it sells to its clients: its prices and how they pay it; null: not set up (its clients ask it). */
+  sales?: AgencySales | null;
+  /** 92.8 The brand its clients see instead of Yallapp's, once white label is on; null: not set. */
+  brand?: AgencyBrand | null;
+  /** 92.8 The team turned white label on for it (a tier where it's paid); a tier where it's included needs nothing. */
+  whiteLabelOn?: boolean;
+  /** 92.9 Its own domain for its clients (lower case, e.g. "apps.nile.studio"); null: none. */
+  domain?: string | null;
+  /** 92.9 Our team set the domain up on our proxy (host.webek.org, with its certificate): it is served. */
+  domainLive?: boolean;
+  /** 92.9 Its ready address of ours: this name under the platform's agencies' domain; null: none chosen. */
+  subdomain?: string | null;
+  /** 92.10 Its own email server and WhatsApp number (WABEK) for its clients' messages; null: Yallapp's. */
+  messaging?: AgencyMessaging | null;
+}
+
+/** 92.10 How an agency sends its clients' messages itself (the password and the key encrypted). */
+export interface AgencyMessaging {
+  mailServer: AppMailServer | null;
+  whatsapp: AppWhatsappSender | null;
+}
+
+/**
+ * 92.8 White label: what the agency's clients see instead of Yallapp in
+ * their dashboard and the emails they get: its name, logo and colour, and
+ * where they ask for help.
+ */
+export interface AgencyBrand {
+  name: string;
+  /** A picture in the agency's own account (PNG or JPEG). */
+  logoAssetId: string | null;
+  /** "#RRGGBB". */
+  colour: string;
+  /** Digits with the country code ("201001234567"); null: none. */
+  supportWhatsapp: string | null;
+  supportEmail: string | null;
+}
+
+export type AgencyInput = Omit<Agency, "id" | "createdAt" | "updatedAt" | "endedAt" | "sales" | "brand" | "whiteLabelOn" | "domain" | "domainLive" | "subdomain" | "messaging">;
+export type AgencyPatch = Partial<Pick<Agency, "name" | "status" | "tier" | "discountBp" | "noContact" | "endedAt" | "sales" | "brand" | "whiteLabelOn" | "domainLive" | "messaging">>;
+/** 92.9 The agency's addresses: each one belongs to one agency at most. */
+export type AgencyAddressPatch = Partial<Pick<Agency, "domain" | "subdomain">>;
+
+/**
+ * 92.6 What an agency charges its clients and how they pay it: its own
+ * price for each plan and period (in one currency it chooses), by bank
+ * transfer it confirms itself, or on its own gateway (Stripe, PayPal or
+ * Kashier), into its own account. Yallapp never holds this money.
+ */
+export interface AgencySales {
+  currency: CatalogCurrency;
+  /** Cents of `currency` by plan, then by period ("1", "12", "lifetime"…); a plan or period left out isn't offered. */
+  prices: Partial<Record<Plan, Record<string, number>>>;
+  /** What its clients read to pay by transfer (the bank, the account, the IBAN); null: not offered. */
+  bank: string | null;
+  /** Its own gateway, the keys encrypted (context `agency:payment:<agency id>`); null: none. */
+  gateway: OwnStripePayment | OwnPaypalPayment | OwnKashierPayment | null;
+  /**
+   * Its prices for the extras, in cents of `currency`, by what they are:
+   * `addon:<id>:<billing>`, `storage:<offer id>` (a month) and
+   * `yalla:<item>`; one left out isn't offered.
+   */
+  extras?: Record<string, number>;
+}
+
+/** 92.6 What a client buys from its agency: a plan, an add-on, a storage pack, or Yalla LMS & theme. */
+export type AgencySaleKind = "plan" | "addon" | "storage" | "yalla";
+
+export type AgencySaleMethod = "bank" | "stripe" | "paypal" | "kashier";
+export type AgencySaleStatus = "pending" | "paid" | "cancelled" | "failed";
+
+/** 92.6 A client's plan paid to its agency, at the agency's price; the plan starts once the agency's part is paid to Yallapp. */
+export interface AgencySale {
+  id: string;
+  agencyId: string;
+  clientId: string;
+  /** The app it is for; null once the app is deleted, and for Yalla LMS & theme (the account's). */
+  appId: string | null;
+  kind: AgencySaleKind;
+  /** A plan's; null for the extras. */
+  plan: Plan | null;
+  /** The add-on's id, the storage pack's offer, or the Yalla item; null for a plan. */
+  item: string | null;
+  /** A plan's period ("1", "12", "lifetime"…), an add-on's billing ("once"…), a storage pack's months ("3"), or a Yalla item's billing ("year"). */
+  period: string;
+  /** An add-on it renews (the app's add-on); null: a new one. */
+  renews: string | null;
+  amountCents: number;
+  currency: CatalogCurrency;
+  method: AgencySaleMethod;
+  status: AgencySaleStatus;
+  /** A card payment's link token (hashed); null for a transfer. */
+  tokenHash: string | null;
+  /** The gateway's reference, to read the payment back. */
+  providerRef: string | null;
+  /** The gateway's payment, or the transfer's reference the agency typed. */
+  paymentId: string | null;
+  /** Who confirmed a transfer (the agency's person, an email). */
+  confirmedBy: string | null;
+  /** Yallapp's payment of the agency's part, once the plan started; null while it waits for it. */
+  planPaymentId: string | null;
+  createdAt: Date;
+  paidAt: Date | null;
+  startedAt: Date | null;
+}
+
+/** 92 White label in a tier: part of it, or paid for (it comes with the agency's own sign-in code sender). */
+export type AgencyWhiteLabel = "included" | "paid";
+
+/** 92 A tier of agencies: its name, the discount off the plans' prices and white label. */
+export interface AgencyTier {
+  key: string;
+  name: string;
+  /** Basis points off each plan's price (2000 = 20%). */
+  discountBp: number;
+  whiteLabel: AgencyWhiteLabel;
+}
+
+/** 92 The tiers the team set (Admin › Agencies › Tiers); unset: lib/agencies/tiers.ts DEFAULT_AGENCY_TIERS. */
+export interface AgencyTiersSetting {
+  tiers: AgencyTier[];
+}
+
+export interface PlatformSettingValues {
+  agencyTiers: AgencyTiersSetting;
+}
+
+/**
+ * 92.5 How agencies may pay for their clients' plans, as the team turned
+ * them on: each app by card, and from a balance they top up (by card, or by
+ * bank transfer the team records). Unset: neither.
+ */
+export interface AgencyBillingSetting {
+  perApp: boolean;
+  balance: boolean;
+}
+
+export interface PlatformSettingValues {
+  agencyBilling: AgencyBillingSetting;
+}
+
+/** 92.5 A line of an agency's balance: a top-up, a client's plan paid from it, money back, or the team's correction. */
+export type AgencyLedgerKind = "topup" | "charge" | "refund" | "adjust";
+
+/** 92.5 One line of an agency's balance, in one currency; the balance is their sum. */
+export interface AgencyLedgerEntry {
+  id: string;
+  agencyId: string;
+  kind: AgencyLedgerKind;
+  /** Signed: positive adds to the balance (a top-up, money back), negative takes from it (a plan paid). */
+  amountCents: number;
+  currency: CatalogCurrency;
+  /** The client and app a plan was paid for; null for a top-up or a correction. */
+  clientId: string | null;
+  appId: string | null;
+  /** The plan payment behind it (a card top-up, or the plan paid from the balance); one line per payment. */
+  planPaymentId: string | null;
+  /** What it is, as the agency reads it on its statement. */
+  note: string;
+  /** Who made it: the agency's person or our team's (an email); null for a card top-up confirmed by the gateway. */
+  createdBy: string | null;
+  createdAt: Date;
+}
+
+/** 92.11 Where an application from the resellers page is: new, our team contacted them, made them an agency, or said no. */
+export type AgencyApplicationStatus = "new" | "contacted" | "accepted" | "declined";
+
+/** 92.11 Roughly how many clients an agency has, as it chose on the resellers page (lib/agencies/apply.ts). */
+export type AgencyClientCount = "0" | "1-5" | "6-20" | "21-50" | "51+";
+
+/**
+ * 92.11 An agency asking to resell Yallapp, from the resellers page
+ * (/resellers, in English, Arabic and Turkish). Our team reads it in
+ * Admin › Agencies › Applications, contacts them and, once agreed, makes
+ * their account an agency.
+ */
+export interface AgencyApplication {
+  id: string;
+  /** The person who applied. */
+  name: string;
+  agencyName: string;
+  /** Lower case. */
+  email: string;
+  /** Their phone or WhatsApp number: "+" and digits. */
+  phone: string;
+  /** ISO 3166-1 alpha-2, upper case. */
+  country: string;
+  /** Their website (https://…); null: none given. */
+  website: string | null;
+  clients: AgencyClientCount;
+  message: string;
+  /** The page's language they applied from: "en", "ar" or "tr". */
+  lang: string;
+  status: AgencyApplicationStatus;
+  /** Who of our team last changed its status (an email), and when; null while it is new. */
+  statusBy: string | null;
+  statusAt: Date | null;
+  createdAt: Date;
 }
