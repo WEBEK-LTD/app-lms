@@ -1,6 +1,7 @@
 import 'addon_models.dart';
 import 'boutique_models.dart';
 import 'offer_models.dart';
+import 'group_models.dart';
 import 'bouquet_models.dart';
 import 'commerce_models.dart';
 import 'config_models.dart';
@@ -35,6 +36,7 @@ class StoreConfig {
     this.backInStock = false,
     this.reviewPhotos,
     this.orderingOpen,
+    this.groupDeals = false,
   });
 
   factory StoreConfig.fromJson(Json json) => StoreConfig(
@@ -70,7 +72,12 @@ class StoreConfig {
     orderingOpen: json['ordering_open'] is bool
         ? json['ordering_open'] as bool
         : null,
+    groupDeals: boolOr(json, 'group_deals', false),
   );
+
+  /// 289.16 The shop has group deals: "My groups" in the account; false
+  /// from older servers.
+  final bool groupDeals;
 
   /// 210 "Installments coming soon" under a product's price (furniture and
   /// electronics shops): a tag, never a way to pay; false from older servers.
@@ -505,6 +512,7 @@ class ProductSummary {
     this.specs = const [],
     this.vendor,
     this.offer,
+    this.groupDeal,
   });
 
   factory ProductSummary.fromJson(Json json) => ProductSummary(
@@ -528,7 +536,12 @@ class ProductSummary {
     specs: ProductSpec.listFrom(json['specs']),
     vendor: ProductVendor.tryParse(json['vendor']),
     offer: ProductOffer.tryParse(json['offer']),
+    groupDeal: ProductGroupDeal.tryParse(json['group_deal']),
   );
+
+  /// 289.16 Its group deal (group buying): the group price, the open
+  /// group; null for none (and from older servers).
+  final ProductGroupDeal? groupDeal;
 
   /// 289 The boutique it is from; null for the store's own (and from
   /// apps without boutiques and older servers).

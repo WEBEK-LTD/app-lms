@@ -1143,6 +1143,70 @@ class FakeApi implements YallappApi {
     return WheelSpin.fromJson(wheelSpins.removeAt(0));
   });
 
+  /// 289.16 Groups by their id (`GET /store/groups/{id}`, `GET /me/groups`:
+  /// those with `me`).
+  final storeGroups = <int, Map<String, dynamic>>{};
+
+  /// 289.16 What the next joins answer, in turn (`POST /me/groups`); an
+  /// [ApiException] in the list is thrown.
+  final groupJoins = <Object>[];
+
+  /// 289.16 The joins asked for: the deal and the quantity.
+  final joinedDeals = <(int, int)>[];
+
+  /// 289.16 The groups left (`DELETE /me/groups/{id}`).
+  final leftGroups = <int>[];
+
+  @override
+  Future<StoreGroup> getStoreGroup(int groupId) => _answer('getStoreGroup', () {
+    final json = storeGroups[groupId];
+    if (json == null) {
+      throw const ApiException(
+        code: 'not_found',
+        message: 'Group not found.',
+        statusCode: 404,
+      );
+    }
+    return StoreGroup.fromJson(json);
+  });
+
+  @override
+  Future<List<StoreGroup>> listMyGroups() => _answer('listMyGroups', () {
+    return [
+      for (final json in storeGroups.values)
+        if (json['me'] != null) StoreGroup.fromJson(json),
+    ];
+  });
+
+  @override
+  Future<StoreGroup> joinGroup({required int dealId, int quantity = 1}) =>
+      _answer('joinGroup', () {
+        joinedDeals.add((dealId, quantity));
+        if (groupJoins.isEmpty) {
+          throw const ApiException(
+            code: 'deal_closed',
+            message: "This group deal isn't on right now.",
+            statusCode: 409,
+          );
+        }
+        final next = groupJoins.removeAt(0);
+        if (next is ApiException) throw next;
+        final json = next as Map<String, dynamic>;
+        storeGroups[json['id'] as int] = json;
+        return StoreGroup.fromJson(json);
+      });
+
+  @override
+  Future<StoreGroup?> leaveGroup(int groupId) => _answer('leaveGroup', () {
+    leftGroups.add(groupId);
+    final json = storeGroups.remove(groupId);
+    if (json == null) return null;
+    final left = {...json, 'me': null, 'members': (json['members'] as int) - 1};
+    if ((left['members'] as int) <= 0) return null;
+    storeGroups[groupId] = left;
+    return StoreGroup.fromJson(left);
+  });
+
   /// 211 The last trade-in request sent.
   Map<String, String>? lastTradeIn;
 

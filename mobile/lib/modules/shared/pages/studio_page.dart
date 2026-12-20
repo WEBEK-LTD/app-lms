@@ -2634,6 +2634,11 @@ String? studioOwnText(StudioNode node, StudioScope scope) {
                 ),
         null => '',
       },
+      // 289.16 Its group price ("Group price ₺350"); nothing without one.
+      StudioBind.groupPrice => switch (entry.groupDeal) {
+        final deal? => currentL10n.groupPricePill(deal.price),
+        null => '',
+      },
     };
   }
   return node.text;

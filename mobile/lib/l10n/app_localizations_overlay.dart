@@ -15214,4 +15214,146 @@ class OverlayLocalizations extends AppLocalizations {
   String wheelSemantics(String labels) =>
       overlay.format('wheelSemantics', {'labels': labels}) ??
       base.wheelSemantics(labels);
+
+  @override
+  String get groupBuyTitle =>
+      overlay.text('groupBuyTitle') ?? base.groupBuyTitle;
+
+  @override
+  String groupPricePill(String price) =>
+      overlay.format('groupPricePill', {'price': price}) ??
+      base.groupPricePill(price);
+
+  @override
+  String groupUsualPrice(String price) =>
+      overlay.format('groupUsualPrice', {'price': price}) ??
+      base.groupUsualPrice(price);
+
+  @override
+  String groupJoinedOf(int members, int size) =>
+      overlay.format('groupJoinedOf', {'members': members, 'size': size}) ??
+      base.groupJoinedOf(members, size);
+
+  @override
+  String groupPlacesLeft(int count) =>
+      overlay.format('groupPlacesLeft', {'count': count}) ??
+      base.groupPlacesLeft(count);
+
+  @override
+  String groupEndsIn(String time) =>
+      overlay.format('groupEndsIn', {'time': time}) ?? base.groupEndsIn(time);
+
+  @override
+  String groupStartHint(int size) =>
+      overlay.format('groupStartHint', {'size': size}) ??
+      base.groupStartHint(size);
+
+  @override
+  String get groupHowItWorks =>
+      overlay.text('groupHowItWorks') ?? base.groupHowItWorks;
+
+  @override
+  String get groupJoin => overlay.text('groupJoin') ?? base.groupJoin;
+
+  @override
+  String get groupSignInToJoin =>
+      overlay.text('groupSignInToJoin') ?? base.groupSignInToJoin;
+
+  @override
+  String groupYouAreIn(int count) =>
+      overlay.format('groupYouAreIn', {'count': count}) ??
+      base.groupYouAreIn(count);
+
+  @override
+  String get groupLeave => overlay.text('groupLeave') ?? base.groupLeave;
+
+  @override
+  String get groupJoinedMessage =>
+      overlay.text('groupJoinedMessage') ?? base.groupJoinedMessage;
+
+  @override
+  String get groupLeftMessage =>
+      overlay.text('groupLeftMessage') ?? base.groupLeftMessage;
+
+  @override
+  String get groupCompleteMessage =>
+      overlay.text('groupCompleteMessage') ?? base.groupCompleteMessage;
+
+  @override
+  String get groupInvite => overlay.text('groupInvite') ?? base.groupInvite;
+
+  @override
+  String get myGroups => overlay.text('myGroups') ?? base.myGroups;
+
+  @override
+  String get myGroupsEmptyTitle =>
+      overlay.text('myGroupsEmptyTitle') ?? base.myGroupsEmptyTitle;
+
+  @override
+  String get myGroupsEmptyMessage =>
+      overlay.text('myGroupsEmptyMessage') ?? base.myGroupsEmptyMessage;
+
+  @override
+  String get groupStatusOpen =>
+      overlay.text('groupStatusOpen') ?? base.groupStatusOpen;
+
+  @override
+  String get groupStatusComplete =>
+      overlay.text('groupStatusComplete') ?? base.groupStatusComplete;
+
+  @override
+  String get groupStatusFailed =>
+      overlay.text('groupStatusFailed') ?? base.groupStatusFailed;
+
+  @override
+  String groupPay(String amount) =>
+      overlay.format('groupPay', {'amount': amount}) ?? base.groupPay(amount);
+
+  @override
+  String groupPayBy(String when) =>
+      overlay.format('groupPayBy', {'when': when}) ?? base.groupPayBy(when);
+
+  @override
+  String groupPaid(String number) =>
+      overlay.format('groupPaid', {'number': number}) ?? base.groupPaid(number);
+
+  @override
+  String groupAwaitingPayment(String number) =>
+      overlay.format('groupAwaitingPayment', {'number': number}) ??
+      base.groupAwaitingPayment(number);
+
+  @override
+  String get groupPayEnded =>
+      overlay.text('groupPayEnded') ?? base.groupPayEnded;
+
+  @override
+  String get groupOrderCancelled =>
+      overlay.text('groupOrderCancelled') ?? base.groupOrderCancelled;
+
+  @override
+  String get groupSoldOut => overlay.text('groupSoldOut') ?? base.groupSoldOut;
+
+  @override
+  String get groupUnavailable =>
+      overlay.text('groupUnavailable') ?? base.groupUnavailable;
+
+  @override
+  String get groupFailedNote =>
+      overlay.text('groupFailedNote') ?? base.groupFailedNote;
+
+  @override
+  String get groupPaidMessage =>
+      overlay.text('groupPaidMessage') ?? base.groupPaidMessage;
+
+  @override
+  String get groupNotPaidMessage =>
+      overlay.text('groupNotPaidMessage') ?? base.groupNotPaidMessage;
+
+  @override
+  String groupProgressSemantics(int members, int size) =>
+      overlay.format('groupProgressSemantics', {
+        'members': members,
+        'size': size,
+      }) ??
+      base.groupProgressSemantics(members, size);
 }

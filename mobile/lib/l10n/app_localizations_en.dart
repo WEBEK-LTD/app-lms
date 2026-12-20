@@ -14241,4 +14241,150 @@ class AppLocalizationsEn extends AppLocalizations {
   String wheelSemantics(String labels) {
     return 'Prize wheel: $labels';
   }
+
+  @override
+  String get groupBuyTitle => 'Buy together';
+
+  @override
+  String groupPricePill(String price) {
+    return 'Group price $price';
+  }
+
+  @override
+  String groupUsualPrice(String price) {
+    return 'Usual price $price';
+  }
+
+  @override
+  String groupJoinedOf(int members, int size) {
+    return '$members of $size joined';
+  }
+
+  @override
+  String groupPlacesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more to go',
+      one: '1 more to go',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groupEndsIn(String time) {
+    return 'Ends in $time';
+  }
+
+  @override
+  String groupStartHint(int size) {
+    return 'Start the group. When $size people join, each one gets this price.';
+  }
+
+  @override
+  String get groupHowItWorks =>
+      'Joining is free. When the group is full, you get an order at this price to pay within 24 hours. If it doesn\'t fill in time, nothing is charged.';
+
+  @override
+  String get groupJoin => 'Join the group';
+
+  @override
+  String get groupSignInToJoin => 'Sign in to join';
+
+  @override
+  String groupYouAreIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You\'re in the group with $count items',
+      one: 'You\'re in the group with 1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupLeave => 'Leave the group';
+
+  @override
+  String get groupJoinedMessage =>
+      'You\'re in! We\'ll tell you when the group is full.';
+
+  @override
+  String get groupLeftMessage => 'You left the group.';
+
+  @override
+  String get groupCompleteMessage =>
+      'The group is full! Pay your order within 24 hours.';
+
+  @override
+  String get groupInvite => 'Invite friends';
+
+  @override
+  String get myGroups => 'My groups';
+
+  @override
+  String get myGroupsEmptyTitle => 'No groups yet';
+
+  @override
+  String get myGroupsEmptyMessage =>
+      'Join a group on a product with a group price, and it shows here.';
+
+  @override
+  String get groupStatusOpen => 'Open';
+
+  @override
+  String get groupStatusComplete => 'Complete';
+
+  @override
+  String get groupStatusFailed => 'Didn\'t complete';
+
+  @override
+  String groupPay(String amount) {
+    return 'Pay $amount';
+  }
+
+  @override
+  String groupPayBy(String when) {
+    return 'Pay by $when';
+  }
+
+  @override
+  String groupPaid(String number) {
+    return 'Paid · order $number';
+  }
+
+  @override
+  String groupAwaitingPayment(String number) {
+    return 'Order $number: waiting for the shop to confirm your payment.';
+  }
+
+  @override
+  String get groupPayEnded => 'The time to pay has ended.';
+
+  @override
+  String get groupOrderCancelled =>
+      'Not paid within 24 hours, so the order was cancelled.';
+
+  @override
+  String get groupSoldOut =>
+      'It sold out before your order was made. You weren\'t charged.';
+
+  @override
+  String get groupUnavailable =>
+      'It isn\'t available any more, so no order was made. You weren\'t charged.';
+
+  @override
+  String get groupFailedNote =>
+      'Not enough people joined in time. You weren\'t charged.';
+
+  @override
+  String get groupPaidMessage => 'Paid. Thank you!';
+
+  @override
+  String get groupNotPaidMessage => 'Not paid yet. You can pay from My groups.';
+
+  @override
+  String groupProgressSemantics(int members, int size) {
+    return 'Group: $members of $size joined';
+  }
 }

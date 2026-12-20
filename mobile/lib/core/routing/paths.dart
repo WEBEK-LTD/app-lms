@@ -67,6 +67,11 @@ abstract final class Paths {
 
   /// 91.4 The customer's loyalty points.
   static const points = '/account/points';
+
+  /// 289.16 The customer's groups (group buying); with `pay`, the group
+  /// whose order's payment opens.
+  static const myGroups = '/account/groups';
+  static String myGroupsPay(int groupId) => '$myGroups?pay=$groupId';
   static const notifications = '/notifications';
 
   // Real estate apps (the search is the Home tab).

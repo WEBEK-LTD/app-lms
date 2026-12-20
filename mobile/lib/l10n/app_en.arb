@@ -16086,5 +16086,207 @@
         "type": "String"
       }
     }
+  },
+  "groupBuyTitle": "Buy together",
+  "@groupBuyTitle": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupPricePill": "Group price {price}",
+  "@groupPricePill": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "groupUsualPrice": "Usual price {price}",
+  "@groupUsualPrice": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "groupJoinedOf": "{members} of {size} joined",
+  "@groupJoinedOf": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.",
+    "placeholders": {
+      "members": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "groupPlacesLeft": "{count, plural, =1{1 more to go} other{{count} more to go}}",
+  "@groupPlacesLeft": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupEndsIn": "Ends in {time}",
+  "@groupEndsIn": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "groupStartHint": "Start the group. When {size} people join, each one gets this price.",
+  "@groupStartHint": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.",
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "groupHowItWorks": "Joining is free. When the group is full, you get an order at this price to pay within 24 hours. If it doesn't fill in time, nothing is charged.",
+  "@groupHowItWorks": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupJoin": "Join the group",
+  "@groupJoin": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupSignInToJoin": "Sign in to join",
+  "@groupSignInToJoin": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupYouAreIn": "{count, plural, =1{You're in the group with 1 item} other{You're in the group with {count} items}}",
+  "@groupYouAreIn": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupLeave": "Leave the group",
+  "@groupLeave": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupJoinedMessage": "You're in! We'll tell you when the group is full.",
+  "@groupJoinedMessage": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupLeftMessage": "You left the group.",
+  "@groupLeftMessage": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupCompleteMessage": "The group is full! Pay your order within 24 hours.",
+  "@groupCompleteMessage": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupInvite": "Invite friends",
+  "@groupInvite": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "myGroups": "My groups",
+  "@myGroups": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "myGroupsEmptyTitle": "No groups yet",
+  "@myGroupsEmptyTitle": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "myGroupsEmptyMessage": "Join a group on a product with a group price, and it shows here.",
+  "@myGroupsEmptyMessage": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupStatusOpen": "Open",
+  "@groupStatusOpen": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupStatusComplete": "Complete",
+  "@groupStatusComplete": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupStatusFailed": "Didn't complete",
+  "@groupStatusFailed": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupPay": "Pay {amount}",
+  "@groupPay": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "groupPayBy": "Pay by {when}",
+  "@groupPayBy": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "groupPaid": "Paid · order {number}",
+  "@groupPaid": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "groupAwaitingPayment": "Order {number}: waiting for the shop to confirm your payment.",
+  "@groupAwaitingPayment": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "groupPayEnded": "The time to pay has ended.",
+  "@groupPayEnded": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupOrderCancelled": "Not paid within 24 hours, so the order was cancelled.",
+  "@groupOrderCancelled": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupSoldOut": "It sold out before your order was made. You weren't charged.",
+  "@groupSoldOut": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupUnavailable": "It isn't available any more, so no order was made. You weren't charged.",
+  "@groupUnavailable": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupFailedNote": "Not enough people joined in time. You weren't charged.",
+  "@groupFailedNote": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupPaidMessage": "Paid. Thank you!",
+  "@groupPaidMessage": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupNotPaidMessage": "Not paid yet. You can pay from My groups.",
+  "@groupNotPaidMessage": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupProgressSemantics": "Group: {members} of {size} joined",
+  "@groupProgressSemantics": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.",
+    "placeholders": {
+      "members": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
   }
 }

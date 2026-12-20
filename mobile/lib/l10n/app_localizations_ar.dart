@@ -14651,4 +14651,152 @@ class AppLocalizationsAr extends AppLocalizations {
   String wheelSemantics(String labels) {
     return 'عجلة الجوائز: $labels';
   }
+
+  @override
+  String get groupBuyTitle => 'اشترِ مع الآخرين';
+
+  @override
+  String groupPricePill(String price) {
+    return 'سعر المجموعة $price';
+  }
+
+  @override
+  String groupUsualPrice(String price) {
+    return 'السعر المعتاد $price';
+  }
+
+  @override
+  String groupJoinedOf(int members, int size) {
+    return 'انضم $members من $size';
+  }
+
+  @override
+  String groupPlacesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بقي $count شخص',
+      many: 'بقي $count شخصًا',
+      few: 'بقي $count أشخاص',
+      two: 'بقي شخصان',
+      one: 'بقي شخص واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groupEndsIn(String time) {
+    return 'تنتهي بعد $time';
+  }
+
+  @override
+  String groupStartHint(int size) {
+    return 'ابدأ المجموعة. حين يصل عدد المنضمين إلى $size يحصل كل منهم على هذا السعر.';
+  }
+
+  @override
+  String get groupHowItWorks =>
+      'الانضمام مجاني. حين تكتمل المجموعة تحصل على طلب بهذا السعر لتدفعه خلال 24 ساعة. وإن لم تكتمل في الوقت المحدد فلن يُخصم منك شيء.';
+
+  @override
+  String get groupJoin => 'انضم إلى المجموعة';
+
+  @override
+  String get groupSignInToJoin => 'سجّل الدخول للانضمام';
+
+  @override
+  String groupYouAreIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أنت في المجموعة بـ$count قطعة',
+      many: 'أنت في المجموعة بـ$count قطعة',
+      few: 'أنت في المجموعة بـ$count قطع',
+      two: 'أنت في المجموعة بقطعتين',
+      one: 'أنت في المجموعة بقطعة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupLeave => 'غادر المجموعة';
+
+  @override
+  String get groupJoinedMessage => 'انضممت! سنخبرك حين تكتمل المجموعة.';
+
+  @override
+  String get groupLeftMessage => 'غادرت المجموعة.';
+
+  @override
+  String get groupCompleteMessage => 'اكتملت المجموعة! ادفع طلبك خلال 24 ساعة.';
+
+  @override
+  String get groupInvite => 'ادعُ أصدقاءك';
+
+  @override
+  String get myGroups => 'مجموعاتي';
+
+  @override
+  String get myGroupsEmptyTitle => 'لا مجموعات بعد';
+
+  @override
+  String get myGroupsEmptyMessage =>
+      'انضم إلى مجموعة على منتج له سعر مجموعة، وستظهر هنا.';
+
+  @override
+  String get groupStatusOpen => 'مفتوحة';
+
+  @override
+  String get groupStatusComplete => 'مكتملة';
+
+  @override
+  String get groupStatusFailed => 'لم تكتمل';
+
+  @override
+  String groupPay(String amount) {
+    return 'ادفع $amount';
+  }
+
+  @override
+  String groupPayBy(String when) {
+    return 'ادفع قبل $when';
+  }
+
+  @override
+  String groupPaid(String number) {
+    return 'مدفوع · الطلب $number';
+  }
+
+  @override
+  String groupAwaitingPayment(String number) {
+    return 'الطلب $number: بانتظار تأكيد المتجر لدفعتك.';
+  }
+
+  @override
+  String get groupPayEnded => 'انتهى وقت الدفع.';
+
+  @override
+  String get groupOrderCancelled => 'لم يُدفع خلال 24 ساعة، فأُلغي الطلب.';
+
+  @override
+  String get groupSoldOut => 'نفد قبل إنشاء طلبك، ولم يُخصم منك شيء.';
+
+  @override
+  String get groupUnavailable =>
+      'لم يعد متاحًا، فلم يُنشأ طلب ولم يُخصم منك شيء.';
+
+  @override
+  String get groupFailedNote =>
+      'لم ينضم عدد كافٍ في الوقت المحدد، ولم يُخصم منك شيء.';
+
+  @override
+  String get groupPaidMessage => 'تم الدفع. شكرًا لك!';
+
+  @override
+  String get groupNotPaidMessage => 'لم يُدفع بعد. يمكنك الدفع من مجموعاتي.';
+
+  @override
+  String groupProgressSemantics(int members, int size) {
+    return 'المجموعة: انضم $members من $size';
+  }
 }

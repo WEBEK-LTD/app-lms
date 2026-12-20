@@ -809,6 +809,23 @@ abstract class YallappApi {
   /// `details.next_spin_at`), `wheel_closed` (409) and `rate_limited` (429).
   Future<WheelSpin> spinStoreWheel();
 
+  /// 289.16 A group of a group deal (`GET /store/groups/{id}`), with the
+  /// signed-in customer's part when they are in it.
+  Future<StoreGroup> getStoreGroup(int groupId);
+
+  /// 289.16 The customer's groups, the newest first (`GET /me/groups`).
+  Future<List<StoreGroup>> listMyGroups();
+
+  /// 289.16 Joins a deal's open group, or starts one (`POST /me/groups`):
+  /// free; the group as it is now (complete when this filled it, with the
+  /// customer's order to pay). Throws `already_joined`, `deal_closed`,
+  /// `not_available`, `out_of_stock` (409) and `rate_limited` (429).
+  Future<StoreGroup> joinGroup({required int dealId, int quantity = 1});
+
+  /// 289.16 Leaves an open group (`DELETE /me/groups/{id}`): the group as
+  /// it is now, null when it was left empty. Throws `group_closed` (409).
+  Future<StoreGroup?> leaveGroup(int groupId);
+
   /// 211 Sends a trade-in request (the old device, its grade and how to
   /// reach the customer); the answer is the shop's estimate, formatted.
   /// `invalid_answers` carries a message for each field to change.
@@ -2760,6 +2777,36 @@ class HttpYallappApi implements YallappApi {
     _required,
     (data) => WheelSpin.fromJson(asJson(data)),
     body: const <String, Object?>{},
+  );
+
+  @override
+  Future<StoreGroup> getStoreGroup(int groupId) =>
+      // Signed in when the customer is: their part of it.
+      _get('/store/groups/$groupId', _optional, StoreGroup.fromJson);
+
+  @override
+  Future<List<StoreGroup>> listMyGroups() =>
+      _get('/me/groups', _required, StoreGroup.listFrom);
+
+  @override
+  Future<StoreGroup> joinGroup({required int dealId, int quantity = 1}) =>
+      _send(
+        'POST',
+        '/me/groups',
+        _required,
+        (data) => StoreGroup.fromJson(asJson(data)),
+        body: {'deal_id': dealId, 'quantity': quantity},
+      );
+
+  @override
+  Future<StoreGroup?> leaveGroup(int groupId) => _send(
+    'DELETE',
+    '/me/groups/$groupId',
+    _required,
+    (data) => switch (asJson(data)['group']) {
+      final Map group => StoreGroup.fromJson(asJson(group)),
+      _ => null,
+    },
   );
 
   @override

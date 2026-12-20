@@ -27,6 +27,8 @@ import '../../../core/widgets/sale_widgets.dart';
 import '../widgets/addon_widgets.dart';
 import '../widgets/boutique_widgets.dart';
 import '../widgets/gift_checkout.dart' show ownedTitle;
+// 289.16
+import '../widgets/group_widgets.dart';
 import '../widgets/option_sheet.dart';
 import '../widgets/product_widgets.dart';
 import '../widgets/shop_features.dart';
@@ -707,6 +709,17 @@ class _ProductViewState extends ConsumerState<_ProductView> {
                     key: const ValueKey('product-offer'),
                     alignment: AlignmentDirectional.centerStart,
                     child: OfferBadge(offer: offer, large: true),
+                  ),
+                ],
+                // 289.16 Its group deal: the group price, the open group's
+                // seats and time left, Join or Leave, Invite friends.
+                if (product.summary.groupDeal case final deal?) ...[
+                  const SizedBox(height: 14),
+                  ProductGroupDealBlock(
+                    key: ValueKey('product-group-${deal.id}'),
+                    productId: product.id,
+                    productName: product.name,
+                    deal: deal,
                   ),
                 ],
                 // 131 Its sale: the share off, the countdown to its end and

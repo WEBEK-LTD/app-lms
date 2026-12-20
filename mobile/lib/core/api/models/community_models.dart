@@ -91,6 +91,10 @@ enum NotificationType {
   /// 260 A car showroom's: a rental, test drive, car offered or inquiry
   /// changed.
   showroomUpdate,
+
+  /// 289.16 A group the customer joined completed (their order to pay),
+  /// didn't complete, or its order was cancelled.
+  groupUpdate,
   unknown,
 }
 
@@ -126,6 +130,8 @@ class InboxNotification {
     this.testDriveId,
     this.sellRequestId,
     this.inquiryId,
+    this.groupId,
+    this.groupEvent,
   });
 
   factory InboxNotification.fromJson(Json json) => InboxNotification(
@@ -160,6 +166,8 @@ class InboxNotification {
     testDriveId: optInt(json, 'test_drive_id'),
     sellRequestId: optInt(json, 'sell_request_id'),
     inquiryId: optInt(json, 'inquiry_id'),
+    groupId: optInt(json, 'group_id'),
+    groupEvent: optString(json, 'group_event'),
     createdAt: reqDate(json, 'created_at'),
     read: reqBool(json, 'read'),
   );
@@ -228,6 +236,11 @@ class InboxNotification {
   final int? sellRequestId;
   final int? inquiryId;
 
+  /// 289.16 For a group update: the group, and what happened (`ordered`
+  /// when there is an order to pay).
+  final int? groupId;
+  final String? groupEvent;
+
   Map<String, dynamic> get target => {
     'type': snake(type),
     'course_id': ?courseId,
@@ -252,6 +265,8 @@ class InboxNotification {
     'test_drive_id': ?testDriveId,
     'sell_request_id': ?sellRequestId,
     'inquiry_id': ?inquiryId,
+    'group_id': ?groupId,
+    'group_event': ?groupEvent,
   };
 }
 

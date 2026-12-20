@@ -14125,4 +14125,151 @@ class AppLocalizationsTr extends AppLocalizations {
   String wheelSemantics(String labels) {
     return 'Ödül çarkı: $labels';
   }
+
+  @override
+  String get groupBuyTitle => 'Birlikte al';
+
+  @override
+  String groupPricePill(String price) {
+    return 'Grup fiyatı $price';
+  }
+
+  @override
+  String groupUsualPrice(String price) {
+    return 'Normal fiyat $price';
+  }
+
+  @override
+  String groupJoinedOf(int members, int size) {
+    return '$size kişiden $members kişi katıldı';
+  }
+
+  @override
+  String groupPlacesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kişi kaldı',
+      one: '1 kişi kaldı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groupEndsIn(String time) {
+    return 'Bitişe $time';
+  }
+
+  @override
+  String groupStartHint(int size) {
+    return 'Grubu başlatın. $size kişi katıldığında herkes bu fiyatı alır.';
+  }
+
+  @override
+  String get groupHowItWorks =>
+      'Katılmak ücretsizdir. Grup dolunca bu fiyattan, 24 saat içinde ödeyeceğiniz bir sipariş alırsınız. Zamanında dolmazsa hiçbir ücret alınmaz.';
+
+  @override
+  String get groupJoin => 'Gruba katıl';
+
+  @override
+  String get groupSignInToJoin => 'Katılmak için giriş yapın';
+
+  @override
+  String groupYouAreIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ürünle gruptasınız',
+      one: '1 ürünle gruptasınız',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupLeave => 'Gruptan ayrıl';
+
+  @override
+  String get groupJoinedMessage =>
+      'Gruptasınız! Grup dolunca size haber vereceğiz.';
+
+  @override
+  String get groupLeftMessage => 'Gruptan ayrıldınız.';
+
+  @override
+  String get groupCompleteMessage =>
+      'Grup doldu! Siparişinizi 24 saat içinde ödeyin.';
+
+  @override
+  String get groupInvite => 'Arkadaşlarını davet et';
+
+  @override
+  String get myGroups => 'Gruplarım';
+
+  @override
+  String get myGroupsEmptyTitle => 'Henüz grup yok';
+
+  @override
+  String get myGroupsEmptyMessage =>
+      'Grup fiyatı olan bir üründe bir gruba katılın, burada görünür.';
+
+  @override
+  String get groupStatusOpen => 'Açık';
+
+  @override
+  String get groupStatusComplete => 'Tamamlandı';
+
+  @override
+  String get groupStatusFailed => 'Tamamlanmadı';
+
+  @override
+  String groupPay(String amount) {
+    return '$amount öde';
+  }
+
+  @override
+  String groupPayBy(String when) {
+    return 'Son ödeme: $when';
+  }
+
+  @override
+  String groupPaid(String number) {
+    return 'Ödendi · sipariş $number';
+  }
+
+  @override
+  String groupAwaitingPayment(String number) {
+    return 'Sipariş $number: ödemenizin mağaza tarafından onaylanması bekleniyor.';
+  }
+
+  @override
+  String get groupPayEnded => 'Ödeme süresi sona erdi.';
+
+  @override
+  String get groupOrderCancelled =>
+      '24 saat içinde ödenmediği için sipariş iptal edildi.';
+
+  @override
+  String get groupSoldOut =>
+      'Siparişiniz oluşturulmadan tükendi. Sizden ücret alınmadı.';
+
+  @override
+  String get groupUnavailable =>
+      'Artık satışta değil, bu yüzden sipariş oluşturulmadı. Sizden ücret alınmadı.';
+
+  @override
+  String get groupFailedNote =>
+      'Zamanında yeterli kişi katılmadı. Sizden ücret alınmadı.';
+
+  @override
+  String get groupPaidMessage => 'Ödendi. Teşekkürler!';
+
+  @override
+  String get groupNotPaidMessage =>
+      'Henüz ödenmedi. Gruplarım\'dan ödeyebilirsiniz.';
+
+  @override
+  String groupProgressSemantics(int members, int size) {
+    return 'Grup: $size kişiden $members kişi katıldı';
+  }
 }

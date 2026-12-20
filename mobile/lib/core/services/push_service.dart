@@ -83,6 +83,8 @@ abstract class PushService {
 ///   alerts;
 /// - 260 a car showroom's `showroom_update`: the rental, test drive, car
 ///   offered or inquiry it is about;
+/// - 289.16 `group_update` the customer's groups; a complete group's
+///   (`group_event` `ordered`) opens its order's payment there;
 /// - 85.3 the app's own: an appointment, the classes, an event, the
 ///   memberships, the cart or My courses;
 /// - anything else opens Home.
@@ -270,6 +272,12 @@ String pushTargetLocation(Map<String, dynamic> data) {
           : course != null
           ? Paths.course(course)
           : Paths.myCourses;
+    // 289.16 A group the customer joined: its order to pay once complete.
+    case 'group_update':
+      final group = id('group_id');
+      return group != null && data['group_event'] == 'ordered'
+          ? Paths.myGroupsPay(group)
+          : Paths.myGroups;
   }
   // 46 A link (`<base>/<kind>/<id>`): its path, which the router maps with
   // the same table as a link opened from outside the app.

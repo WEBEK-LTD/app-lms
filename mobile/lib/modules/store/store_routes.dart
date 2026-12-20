@@ -19,6 +19,8 @@ import 'screens/compare_screen.dart';
 import 'screens/pc_builder_screen.dart';
 import 'widgets/trade_in.dart';
 import 'screens/menu_screen.dart';
+// 289.16
+import 'screens/my_groups_screen.dart';
 import 'screens/points_screen.dart';
 import 'screens/product_reviews_screen.dart';
 import 'screens/product_screen.dart';
@@ -157,6 +159,17 @@ List<TabScreen> _screens() => [
           path: 'points',
           parentNavigatorKey: rootNavigatorKey,
           pageBuilder: (context, state) => appPage(state, const PointsScreen()),
+        ),
+        // 289.16 The customer's groups; `pay` opens a group's order payment.
+        GoRoute(
+          path: 'groups',
+          parentNavigatorKey: rootNavigatorKey,
+          pageBuilder: (context, state) => appPage(
+            state,
+            MyGroupsScreen(
+              payGroupId: int.tryParse(state.uri.queryParameters['pay'] ?? ''),
+            ),
+          ),
         ),
       ],
     ),

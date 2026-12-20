@@ -22891,6 +22891,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Prize wheel: {labels}'**
   String wheelSemantics(String labels);
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy together'**
+  String get groupBuyTitle;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Group price {price}'**
+  String groupPricePill(String price);
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual price {price}'**
+  String groupUsualPrice(String price);
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'{members} of {size} joined'**
+  String groupJoinedOf(int members, int size);
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more to go} other{{count} more to go}}'**
+  String groupPlacesLeft(int count);
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends in {time}'**
+  String groupEndsIn(String time);
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the group. When {size} people join, each one gets this price.'**
+  String groupStartHint(int size);
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Joining is free. When the group is full, you get an order at this price to pay within 24 hours. If it doesn\'t fill in time, nothing is charged.'**
+  String get groupHowItWorks;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the group'**
+  String get groupJoin;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to join'**
+  String get groupSignInToJoin;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You\'re in the group with 1 item} other{You\'re in the group with {count} items}}'**
+  String groupYouAreIn(int count);
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the group'**
+  String get groupLeave;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re in! We\'ll tell you when the group is full.'**
+  String get groupJoinedMessage;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'You left the group.'**
+  String get groupLeftMessage;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'The group is full! Pay your order within 24 hours.'**
+  String get groupCompleteMessage;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends'**
+  String get groupInvite;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'My groups'**
+  String get myGroups;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'No groups yet'**
+  String get myGroupsEmptyTitle;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a group on a product with a group price, and it shows here.'**
+  String get myGroupsEmptyMessage;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get groupStatusOpen;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get groupStatusComplete;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Didn\'t complete'**
+  String get groupStatusFailed;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount}'**
+  String groupPay(String amount);
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay by {when}'**
+  String groupPayBy(String when);
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid · order {number}'**
+  String groupPaid(String number);
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number}: waiting for the shop to confirm your payment.'**
+  String groupAwaitingPayment(String number);
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'The time to pay has ended.'**
+  String get groupPayEnded;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid within 24 hours, so the order was cancelled.'**
+  String get groupOrderCancelled;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'It sold out before your order was made. You weren\'t charged.'**
+  String get groupSoldOut;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'It isn\'t available any more, so no order was made. You weren\'t charged.'**
+  String get groupUnavailable;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough people joined in time. You weren\'t charged.'**
+  String get groupFailedNote;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid. Thank you!'**
+  String get groupPaidMessage;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid yet. You can pay from My groups.'**
+  String get groupNotPaidMessage;
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Group: {members} of {size} joined'**
+  String groupProgressSemantics(int members, int size);
 }
 
 class _AppLocalizationsDelegate

@@ -5,6 +5,7 @@ import 'json.dart';
 import 'learning_models.dart';
 import 'money_models.dart';
 import 'offer_models.dart';
+import 'group_models.dart';
 import 'store_models.dart';
 import 'studio_live_models.dart';
 import 'studio_premium_models.dart';
@@ -696,6 +697,7 @@ class PageItem {
     this.enrolled = false,
     this.line,
     this.offer,
+    this.groupDeal,
   });
 
   factory PageItem.fromJson(Json json) => PageItem(
@@ -718,7 +720,12 @@ class PageItem {
     enrolled: boolOr(json, 'enrolled', false),
     line: optString(json, 'line'),
     offer: ProductOffer.tryParse(json['offer']),
+    groupDeal: ProductGroupDeal.tryParse(json['group_deal']),
   );
+
+  /// 289.16 A product's group deal, for a card's `group_price` element;
+  /// null, none.
+  final ProductGroupDeal? groupDeal;
 
   /// 258 B A course's short line under its name (its format); null, none.
   final String? line;
@@ -2986,6 +2993,10 @@ enum StudioBind {
   /// 289.14 A product's "Buy X, get Y" offer ("Buy 2, get 1 free");
   /// nothing without.
   offer,
+
+  /// 289.16 A product's group price ("Group price ₺350"); nothing without
+  /// a group deal.
+  groupPrice,
 }
 
 enum StudioVisibility { everyone, signedIn, signedOut }
