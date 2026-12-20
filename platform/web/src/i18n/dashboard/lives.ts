@@ -46,6 +46,7 @@ export const en = {
   pinLater: "Once you're live, show each product as you talk about it.",
   statusCancelled: "Cancelled",
   planned: "Planned for {date}",
+  notStarted: "Not started in time, so it was cancelled 12 hours after its planned start.",
   // The form
   add: "Add a live",
   addHint: "Plan it here. At that time, start your live on YouTube or Facebook, then press Go live here.",
@@ -90,6 +91,7 @@ export const en = {
     started: "This live has already started.",
     notScheduled: "Only a live that hasn't started can be cancelled.",
     asked: "Customers asked to be reminded of this live. Cancel it instead, so they're told.",
+    closed: "This live has ended or was cancelled.",
   },
 } as const;
 
@@ -131,6 +133,7 @@ export const ar: Strings<typeof en> = {
   pinLater: "بعد بدء البث، اعرض كل منتج وأنت تتحدث عنه.",
   statusCancelled: "أُلغي",
   planned: "موعده المقرر: {date}",
+  notStarted: "لم يبدأ في الوقت المحدد، فأُلغي بعد 12 ساعة من موعده المقرر.",
   add: "إضافة بث",
   addHint: "خطّط له هنا. وفي موعده ابدأ البث على YouTube أو Facebook، ثم اضغط «ابدأ البث» هنا.",
   title: "العنوان",
@@ -174,6 +177,7 @@ export const ar: Strings<typeof en> = {
     started: "بدأ هذا البث بالفعل.",
     notScheduled: "لا يمكن إلغاء إلا البث الذي لم يبدأ بعد.",
     asked: "طلب عملاء التذكير بهذا البث. ألغِه بدلًا من حذفه ليصلهم إشعار.",
+    closed: "انتهى هذا البث أو أُلغي.",
   },
 };
 
@@ -215,6 +219,7 @@ export const tr: Strings<typeof en> = {
   pinLater: "Yayına başladığınızda her ürünü anlatırken gösterin.",
   statusCancelled: "İptal edildi",
   planned: "Planlanan: {date}",
+  notStarted: "Zamanında başlatılmadı; planlanan saatinden 12 saat sonra iptal edildi.",
   add: "Canlı yayın ekle",
   addHint: "Burada planlayın. O saatte YouTube veya Facebook'ta yayını başlatın, sonra burada Yayına başla'ya basın.",
   title: "Başlık",
@@ -258,5 +263,6 @@ export const tr: Strings<typeof en> = {
     started: "Bu canlı yayın zaten başladı.",
     notScheduled: "Yalnızca başlamamış bir canlı yayın iptal edilebilir.",
     asked: "Müşteriler bu canlı yayın için hatırlatma istedi. Haber almaları için silmek yerine iptal edin.",
+    closed: "Bu canlı yayın sona erdi veya iptal edildi.",
   },
 };

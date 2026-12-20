@@ -9,7 +9,7 @@ import { Badge, EmptyState, Notice, PageHeader, Section, formatDateTime } from "
 import { appZone, zoneLabel } from "@/lib/analytics/zone";
 import { assetUrl } from "@/lib/assets";
 import { requireClient } from "@/lib/auth/session";
-import { liveEndsAt, liveFormValues, liveOpensAt, liveStatus, mayGoLive } from "@/lib/catalog/lives";
+import { liveEndsAt, liveFormValues, liveNotStarted, liveOpensAt, liveStatus, mayGoLive } from "@/lib/catalog/lives";
 import { formatCents } from "@/lib/catalog/money";
 import { catalogSettings } from "@/lib/catalog/settings";
 import { getStore } from "@/lib/data";
@@ -258,6 +258,7 @@ export default async function LivesPage() {
                 title={<bdi>{l.title}</bdi>}
                 badges={statusOf(l) === "cancelled" ? <Badge tone="warn">{t("lives.statusCancelled")}</Badge> : <Badge tone="neutral">{t("lives.statusEnded")}</Badge>}
                 meta={[l.startedAt ? t("lives.started", { date: when(l.startedAt) }) : t("lives.planned", { date: when(l.startsAt) }), platform(l), t("lives.products", { count: l.productIds.length })].join(" · ")}
+                extra={liveNotStarted(l, now) ? <span data-live-not-started="">{t("lives.notStarted")}</span> : undefined}
                 actions={remove(l)}
               />
             ))}

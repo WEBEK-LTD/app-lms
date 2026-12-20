@@ -126,7 +126,7 @@ export async function goLiveAction(_: FormState, formData: FormData): Promise<Fo
   const live = await store.getStoreLive(app.id, Number(formData.get("id")));
   if (!live) return { message: LIVE_TEXTS.gone };
   const went = goLive(live, new Date());
-  if (!went.ok) return { message: went.reason === "too_early" ? LIVE_TEXTS.tooEarly : went.reason === "started" ? LIVE_TEXTS.started : LIVE_TEXTS.gone };
+  if (!went.ok) return { message: went.reason === "too_early" ? LIVE_TEXTS.tooEarly : went.reason === "started" ? LIVE_TEXTS.started : LIVE_TEXTS.closed };
   await store.updateStoreLive(app.id, live.id, went.patch);
   await recordStaffChange(context, `Went live with "${live.title}"`);
   tellNow(app.id, live.id);
@@ -165,7 +165,11 @@ export async function endLiveAction(formData: FormData): Promise<void> {
   refresh();
 }
 
-/** Deletes a planned, ended or cancelled live; a planned one that customers asked about is cancelled instead (so they're told). */
+/**
+ * Deletes a planned, ended or cancelled live; a planned one that customers
+ * asked about is cancelled instead (so they're told). A cancelled one's
+ * customers still waiting for its notice are told first.
+ */
 export async function deleteLiveAction(_: FormState, formData: FormData): Promise<FormState> {
   const context = await requireLivesApp();
   const { app } = context;
@@ -178,6 +182,11 @@ export async function deleteLiveAction(_: FormState, formData: FormData): Promis
   const status = liveStatus(live, new Date());
   if (status === "live") return { message: LIVE_TEXTS.started };
   if (status === "scheduled" && ((await store.countStoreLiveReminders(app.id, [live.id]))[live.id] ?? 0) > 0) return { message: LIVE_TEXTS.asked };
+  if (status === "cancelled") {
+    await runLiveRemindersOf({ store, key: encryptionKey(), now: new Date() }, app.id, live.id).catch((e: unknown) => {
+      console.error(`[lives] app ${app.id}: ${e instanceof Error ? e.message : String(e)}`.slice(0, 400));
+    });
+  }
   if (await store.deleteStoreLive(app.id, live.id)) await recordStaffChange(context, `Deleted the live "${live.title}"`);
   refresh();
   return { ok: true };
