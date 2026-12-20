@@ -5,6 +5,7 @@ import type { PeriodMonths } from "../billing/periods";
 import type { AddonsSetting, PaidAddon } from "../addons/types";
 import type { PaidYalla, YallaProductsSetting } from "../yalla/types";
 import type { ContractPartySetting } from "../contracts/types";
+import type { CardsSetting } from "../cards/types";
 export type { PaidYalla, YallaCode, YallaCodePatch, YallaEntitlement, YallaProductsSetting } from "../yalla/types";
 export type { AppAddon, AppAddonPatch, AddonTaskStatus } from "../addons/types";
 import type { BuildConfig } from "../build-config/types";
@@ -4405,6 +4406,11 @@ export interface InvoiceSetting {
 
 export interface PlatformSettingValues {
   invoice: InvoiceSetting;
+}
+
+/** 290 The business cards an NFC card opens (/card): Admin › Settings › Business cards (lib/cards). */
+export interface PlatformSettingValues {
+  cards: CardsSetting;
 }
 
 // 25 Salla and Zid stores
