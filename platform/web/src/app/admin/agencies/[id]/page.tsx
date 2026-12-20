@@ -14,6 +14,8 @@ import { agencyDiscountBp, loadAgencyTiers, percentOf, tierOf } from "@/lib/agen
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { ACCOUNT_STATE_LABEL } from "@/lib/license/status";
+import { agencyProxyConf } from "@/lib/agencies/proxy-conf";
+import { agencyAddressDomain } from "@/lib/env";
 
 export const metadata: Metadata = { title: "Agency" };
 export const dynamic = "force-dynamic";
@@ -46,6 +48,7 @@ const DATE: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year:
 export default async function AgencyAdminPage({ params, searchParams }: PageProps<"/admin/agencies/[id]">) {
   const { adminRole } = await requireAdmin();
   const editable = can(adminRole, "agencies.manage");
+  const readyBase = agencyAddressDomain();
   const { id } = await params;
   const query = await searchParams;
   const one = (name: string) => (typeof query[name] === "string" ? (query[name] as string) : "");
@@ -142,6 +145,42 @@ export default async function AgencyAdminPage({ params, searchParams }: PageProp
                 <input type="checkbox" name="noContact" defaultChecked={agency.noContact} />
                 Don&apos;t contact its clients: no offers or marketing emails from Yallapp to them
               </label>
+              <label className="flex items-center gap-2.5 text-sm sm:col-span-2">
+                <input type="checkbox" name="whiteLabelOn" defaultChecked={agency.whiteLabelOn === true} data-admin-white-label="" />
+                {tierOf(agency, tiers).whiteLabel === "included"
+                  ? "White label: included in its tier (its clients see its brand once it sets it)"
+                  : "White label is paid for: its clients see its name, logo and colour instead of Yallapp's"}
+              </label>
+              <div className="flex flex-col gap-2 text-sm sm:col-span-2" data-admin-agency-address="">
+                <span className="font-semibold">Addresses</span>
+                <span className="text-muted">
+                  Ready address: {agency.subdomain ? (readyBase ? `${agency.subdomain}.${readyBase}` : `${agency.subdomain} (AGENCY_ADDRESS_DOMAIN isn't set)`) : "none chosen"}
+                </span>
+                {agency.domain ? (
+                  <>
+                    <label className="flex items-center gap-2.5">
+                      <input type="checkbox" name="domainLive" defaultChecked={agency.domainLive === true} data-admin-domain-live="" />
+                      {agency.domain} is set up on host.webek.org with its certificate (its clients use it from now on)
+                    </label>
+                    {!agency.domainLive ? (
+                      <details className="rounded-xl border border-line px-4 py-3">
+                        <summary className="cursor-pointer font-semibold">How to set it up</summary>
+                        <ol className="mt-2 mb-0 flex flex-col gap-1 ps-5 text-muted">
+                          <li>Check that {agency.domain} points to host.webek.org (a CNAME record).</li>
+                          <li>In cPanel on host.webek.org, add {agency.domain} as a domain and let AutoSSL issue its certificate.</li>
+                          <li>Install this file as /etc/apache2/conf.d/userdata/ssl/2_4/CPANEL_USER/{agency.domain}/agency-proxy.conf, put in the shared secret, then rebuild Apache&apos;s configuration and restart it.</li>
+                          <li>Tick the box above and save.</li>
+                        </ol>
+                        <pre className="mt-3 mb-0 overflow-x-auto rounded-lg bg-ivory p-3 text-[12px] leading-relaxed" dir="ltr">
+                          {agencyProxyConf(agency.domain)}
+                        </pre>
+                      </details>
+                    ) : null}
+                  </>
+                ) : (
+                  <span className="text-muted">Own domain: none asked for</span>
+                )}
+              </div>
               <div className="sm:col-span-2">
                 <SubmitButton className="h-11">Save</SubmitButton>
               </div>

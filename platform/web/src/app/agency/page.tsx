@@ -26,7 +26,10 @@ export default async function AgencyPage({ searchParams }: PageProps<"/agency">)
   const { agency, tierName, discount, mayAct } = await loadAgencyPage();
   const { t, k, date } = await dashboardText();
   const now = new Date();
-  const overview = await agencyOverview(await getStore(), agency, now);
+  const store = await getStore();
+  const overview = await agencyOverview(store, agency, now);
+  // 92.6 Clients' payments that wait for the agency: a transfer to confirm, or its part to pay.
+  const toDo = (await store.listAgencySales({ agencyId: agency.id, limit: 100 })).filter((s) => (s.status === "pending" && s.method === "bank") || (s.status === "paid" && !s.planPaymentId)).length;
   const params = await searchParams;
   const attention = overview.counts.expired + overview.counts.ending + overview.counts.noPlan;
   const appIcon = (app: AgencyAppRow) => (app.app.iconAssetId ? `/api/v1/assets/${app.app.iconAssetId}` : null);
@@ -70,6 +73,20 @@ export default async function AgencyPage({ searchParams }: PageProps<"/agency">)
       {agency.status === "suspended" ? (
         <KitCallout icon="pause_circle" tone="warn" role="status">
           {t("agency.suspended")}
+        </KitCallout>
+      ) : null}
+      {toDo ? (
+        <KitCallout
+          icon="payments"
+          tone="warn"
+          role="status"
+          action={
+            <Link href="/agency/selling" className={kit.quiet}>
+              {t("agency.navSelling")}
+            </Link>
+          }
+        >
+          <span data-agency-sales-todo="">{t("agency.salesToDo", { count: toDo })}</span>
         </KitCallout>
       ) : null}
       {params.error === "not-yours" ? (

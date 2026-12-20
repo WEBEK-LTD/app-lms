@@ -5,7 +5,7 @@ import { verifyFawaterkWebhook } from "./fawaterk";
 import { verifyKashierWebhook } from "./kashier";
 import { noteWebhook } from "./webhooks";
 import { PAYMENT_KINDS, settledLocation, type PaymentKind } from "./routes";
-import { settleDonationPayment, settleOrderPayment, settlePlanPayment, type Settled, type Trigger } from "./settle";
+import { settleAgencySalePayment, settleDonationPayment, settleOrderPayment, settlePlanPayment, type Settled, type Trigger } from "./settle";
 import { settleTemplatePayment } from "../studio-market/payment";
 import { settleCoursePayment } from "../community/engage/course-payment";
 
@@ -34,6 +34,8 @@ function settle(kind: PaymentKind, token: string, trigger: Trigger): Promise<Set
   if (kind === "template") return settleTemplatePayment(token, trigger);
   // 233 A Yallapp Community course (Yallapp's own account); it sends the buyer back to the Community's site.
   if (kind === "course") return settleCoursePayment(token, trigger);
+  // 92.6 A client's plan paid to its agency, on the agency's own gateway.
+  if (kind === "agency") return settleAgencySalePayment(token, trigger);
   return settleDonationPayment(token, trigger);
 }
 
@@ -43,7 +45,7 @@ const isKind = (value: string): value is PaymentKind => (PAYMENT_KINDS as string
 export async function providerReturn(provider: ReturnOnly, kind: string, token: string): Promise<Response> {
   if (!isKind(kind)) return new Response("Not found", { status: 404 });
   const settled = await settle(kind, token, { provider });
-  if (kind === "plan" && settled.paidApp) await chooseApp(settled.paidApp);
+  if ((kind === "plan" || kind === "agency") && settled.paidApp) await chooseApp(settled.paidApp);
   return new Response(null, { status: 303, headers: { location: settledLocation(settled.path), "cache-control": "no-store" } });
 }
 
@@ -82,7 +84,7 @@ export async function providerWebhook(provider: Provider, kind: string, token: s
   }
   const settled = await settle(kind, token, trigger);
   // A shop's or a charity's own account (a plan is paid into Yallapp's): noted on its app, never failing the webhook.
-  if (kind !== "plan" && settled.appId && signed !== null) {
+  if (kind !== "plan" && kind !== "agency" && settled.appId && signed !== null) {
     const outcome = signed ? { ok: true as const, event: provider === "kashier" ? "pay" : "paid" } : { ok: false as const, failure: "signature" as const };
     await noteWebhook(await getStore(), settled.appId, provider, outcome, new Date()).catch(() => undefined);
   }

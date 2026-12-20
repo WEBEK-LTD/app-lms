@@ -143,6 +143,8 @@ async function builder(lang: Lang, path: string, now: Date): Promise<Built | nul
       return async () => (await import("@/site/contact")).faqMetadata(lang);
     case "contact":
       return async () => (await import("@/site/contact")).contactMetadata(lang);
+    case "resellers":
+      return async () => (await import("@/site/resellers")).resellersMetadata(lang);
     case "terms":
     case "privacy":
     case "refund":

@@ -30,7 +30,8 @@ const ERRORS: Record<string, string> = {
 
 /**
  * 92.2 Admin › Agencies: every agency with its account, tier, discount,
- * clients and status; making an account an agency; the tiers.
+ * clients and status; making an account an agency; the tiers. 92.11 The
+ * applications from the resellers page, and making one an agency here.
  */
 export default async function AgenciesPage({ searchParams }: PageProps<"/admin/agencies">) {
   const { adminRole } = await requireAdmin();
@@ -38,7 +39,9 @@ export default async function AgenciesPage({ searchParams }: PageProps<"/admin/a
   const query = await searchParams;
   const one = (name: string) => (typeof query[name] === "string" ? (query[name] as string) : "");
   const store = await getStore();
-  const [agencies, tiers] = await Promise.all([store.listAgencies(), loadAgencyTiers(store)]);
+  const [agencies, tiers, applications] = await Promise.all([store.listAgencies(), loadAgencyTiers(store), store.countAgencyApplications()]);
+  // 92.11 Made from an application (Admin › Agencies › Applications): the form is filled in from it.
+  const from = /^[0-9a-f-]{36}$/i.test(one("from")) ? await store.getAgencyApplication(one("from")) : null;
   const rows = await Promise.all(
     agencies.map(async (agency) => {
       const [account, clients] = await Promise.all([store.getClientById(agency.clientId), store.listAgencyClients(agency.id)]);
@@ -58,10 +61,17 @@ export default async function AgenciesPage({ searchParams }: PageProps<"/admin/a
             Yallapp.
           </span>
         </div>
-        <Link href="/admin/agencies/tiers" className={`${btn.secondary} h-11`}>
-          <Icon name="workspace_premium" size={20} />
-          Tiers
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/admin/agencies/applications" className={`${btn.secondary} h-11`} data-admin-agency-applications-link="">
+            <Icon name="inbox" size={20} />
+            Applications
+            {applications.new ? <Badge tone="warn">{applications.new} new</Badge> : null}
+          </Link>
+          <Link href="/admin/agencies/tiers" className={`${btn.secondary} h-11`}>
+            <Icon name="workspace_premium" size={20} />
+            Tiers
+          </Link>
+        </div>
       </div>
 
       {error ? (
@@ -117,14 +127,21 @@ export default async function AgenciesPage({ searchParams }: PageProps<"/admin/a
       </section>
 
       <ReadOnly when={!editable} what="make agencies">
-        <section aria-labelledby="h-make" className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-5 sm:p-6">
+        <section id="make" aria-labelledby="h-make" className="flex scroll-mt-4 flex-col gap-4 rounded-2xl border border-line bg-white p-5 sm:p-6">
           <div className="flex flex-col gap-1">
             <h2 id="h-make" className="m-0 text-[19px] font-bold">
               Make an account an agency
             </h2>
             <p className="m-0 text-sm text-muted">The account&apos;s owner and its managers get the agency&apos;s panel in their dashboard. They can add clients there, or you move accounts under it from the agency&apos;s page.</p>
           </div>
+          {from ? (
+            <p className="m-0 rounded-xl bg-sand px-4 py-3 text-sm" data-admin-make-from={from.id}>
+              From <Link href={`/admin/agencies/applications#application-${from.id}`}>{from.agencyName}&apos;s application</Link> ({from.name}, {from.email}). Their Yallapp account must exist first: if
+              they have none, ask them to sign up with this email, or add it from Clients. Once made, the application is marked accepted.
+            </p>
+          ) : null}
           <form action={makeAgencyAction} className="grid gap-4 sm:grid-cols-3" data-admin-make-agency="">
+            {from ? <input type="hidden" name="application" value={from.id} /> : null}
             <label className="flex flex-col gap-1.5 text-sm font-semibold">
               The account&apos;s email
               <input name="email" type="email" required dir="ltr" defaultValue={one("email")} className="input" autoComplete="off" />

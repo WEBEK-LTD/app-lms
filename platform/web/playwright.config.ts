@@ -295,6 +295,8 @@ export default defineConfig({
       YALLAPP_SEED_ADMIN_PASSWORD: E2E.adminPassword,
       SESSION_SECRET: "e2e-session-secret-0123456789abcdef0123456789",
       TRUSTED_PROXY_SECRET: E2E.proxySecret,
+      // 92.9 The agencies' ready addresses (name.clients.e2e.test), reached in the e2e through the proxy's headers.
+      AGENCY_ADDRESS_DOMAIN: "clients.e2e.test",
       SIGNING_SECRET: E2E.signingSecret,
       ENCRYPTION_KEY: "1".repeat(64),
       BUILD_PIPELINE_TOKEN: E2E.pipelineToken,

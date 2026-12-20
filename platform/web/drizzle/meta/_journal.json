@@ -1282,6 +1282,41 @@
       "when": 1797705097130,
       "tag": "0199_agency_ledger",
       "breakpoints": true
+    },
+    {
+      "idx": 184,
+      "version": "5",
+      "when": 1797715933433,
+      "tag": "0200_agency_sales",
+      "breakpoints": true
+    },
+    {
+      "idx": 185,
+      "version": "5",
+      "when": 1797721158491,
+      "tag": "0201_agency_brand",
+      "breakpoints": true
+    },
+    {
+      "idx": 186,
+      "version": "5",
+      "when": 1797723552712,
+      "tag": "0202_agency_address",
+      "breakpoints": true
+    },
+    {
+      "idx": 187,
+      "version": "5",
+      "when": 1797725007157,
+      "tag": "0203_agency_messaging",
+      "breakpoints": true
+    },
+    {
+      "idx": 188,
+      "version": "5",
+      "when": 1797725851209,
+      "tag": "0204_agency_applications",
+      "breakpoints": true
     }
   ]
 }

@@ -202,6 +202,7 @@ export async function SiteFooter({ full = false, lang = DEFAULT_LANG, doc }: { f
               {f.createAccount}
             </AccountLink>
             <Link href={lp("/contact")} className={footerLink}>{m.nav.contact}</Link>
+            <Link href={lp("/resellers")} className={footerLink}>{f.resellers}</Link>
           </nav>
           <nav aria-label={lang === "en" ? "Legal" : f.legal} className="flex flex-[1_1_140px] flex-col gap-3 text-[15px]">
             <FooterHeading>{f.legal}</FooterHeading>

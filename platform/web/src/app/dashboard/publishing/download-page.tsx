@@ -9,6 +9,7 @@ import { badgeSize, embedSnippet } from "@/lib/download-page/badge";
 import { downloadUrls, HEADLINE_MAX, pageOpen, pageTexts, WORDS_MAX } from "@/lib/download-page/page";
 import { ensureDownloadSlug } from "@/lib/download-page/slug";
 import { DOWNLOAD_LANGS } from "@/lib/download-page/words";
+import { appBrand, publicBase } from "@/lib/agencies/brand";
 import { appUrl } from "@/lib/env";
 import { storeLinks } from "@/lib/links/fallback";
 import { DownloadTextsForm } from "./download-page-form";
@@ -41,7 +42,8 @@ export async function DownloadPageSection({ store, app, request, text, name }: {
   }
   const links = storeLinks(app, request);
   const open = pageOpen(app, links);
-  const urls = downloadUrls(appUrl(), slug);
+  // 92.9b A white-labelled agency's client: the page at the agency's address.
+  const urls = downloadUrls(publicBase(await appBrand(store, app), appUrl()), slug);
   const copy = { label: t("common.copy"), copiedLabel: t("common.copied") };
   const badgeLang: DownloadPageLang = (DOWNLOAD_LANGS as readonly string[]).includes(lang) ? (lang as DownloadPageLang) : "en";
   const badgeQuery = badgeLang === "en" ? "" : `?lang=${badgeLang}`;

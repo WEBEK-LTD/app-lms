@@ -90,6 +90,8 @@ export function sitemapEntries(base: string, updated: Record<string, string | un
     entry("/developers", 0.5),
     entry("/faq", 0.6),
     entry("/contact", 0.6),
+    // 92.11 The resellers page, for agencies.
+    entry("/resellers", 0.6),
     entry("/terms", 0.3),
     entry("/privacy", 0.3),
     entry("/refund", 0.3),

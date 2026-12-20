@@ -96,6 +96,11 @@ export default async function AgencyClientsPage({ searchParams }: PageProps<"/ag
                                 {t("agency.pay")}
                               </Link>
                             ) : null}
+                            {mayAct ? (
+                              <Link href={`/agency/templates?app=${encodeURIComponent(app.app.id)}#copy`} className="text-[12.5px] font-semibold text-accent" data-agency-copy-link={app.app.id}>
+                                {t("agency.copyApp")}
+                              </Link>
+                            ) : null}
                           </span>
                         ))}
                       </span>

@@ -79,7 +79,10 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
   const includedAll = shownProducts.every((p) => account.included[p]);
   const sellable = offer.items.filter((i) => !productsOf(i.item).some((p) => account.included[p]));
   const ownsAny = YALLA_PRODUCTS.some((p) => account.owned[p] || account.entitlements.some((e) => e.product === p));
-  const buying = typeof query.buy === "string" && isYallaItem(query.buy) ? (sellable.find((i) => i.item === query.buy && !productsOf(i.item).every(forGood)) ?? null) : null;
+  // 92.6b A client under an active agency buys Yalla LMS from its agency, at its prices (its plan page), never from Yallapp.
+  const viaAgency = client.agencyId ? await store.getAgency(client.agencyId).then((a) => (a?.status === "active" ? a : null)) : null;
+  const buyHref = (item: YallaItem) => (viaAgency ? "/dashboard/license#agency-pay" : `/dashboard/yalla?buy=${item}#buy`);
+  const buying = !viaAgency && typeof query.buy === "string" && isYallaItem(query.buy) ? (sellable.find((i) => i.item === query.buy && !productsOf(i.item).every(forGood)) ?? null) : null;
   const checkoutOffer = buying && gateway ? yallaItemOffer(catalog.prices[buying.item], buying.discountPercent, view.display, gateway.provider, view.egpPerUsd) : null;
   const renewingEnd = buying
     ? productsOf(buying.item)
@@ -145,7 +148,7 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
         actions={
           renewable ? (
             <span className="flex flex-wrap gap-2">
-              <Link href={`/dashboard/yalla?buy=${p}#buy`} className={kit.row}>
+              <Link href={buyHref(p)} className={kit.row}>
                 <Icon name="history" size={16} />
                 {t("yalla.renew")}
               </Link>
@@ -231,7 +234,20 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
           {query.download === "expired" ? t("yalla.downloadExpired") : query.download === "limit" ? t("yalla.downloadLimit") : t("yalla.downloadFailed")}
         </KitCallout>
       ) : null}
-      {!account.activePlan && !includedAll && !ownsAny ? <KitCallout icon="info">{t("yalla.planless")}</KitCallout> : null}
+      {!account.activePlan && !includedAll && !ownsAny && !viaAgency ? <KitCallout icon="info">{t("yalla.planless")}</KitCallout> : null}
+      {viaAgency && !includedAll ? (
+        <KitCallout
+          icon="storefront"
+          role="status"
+          action={
+            <Link href="/dashboard/license#agency-pay" className={kit.quiet}>
+              {t("agency.clientBuyThrough", { agency: viaAgency.name })}
+            </Link>
+          }
+        >
+          {t("agency.clientExtrasThrough", { agency: viaAgency.name })}
+        </KitCallout>
+      ) : null}
 
       {buying ? (
         <KitSection
@@ -273,7 +289,7 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
                   meta={
                     <>
                       <span className="block">{i.item === "bundle" ? t("yalla.bundleOf", { items: productNames(products) }) : t(ITEM_TEXT[i.item])}</span>
-                      {i.included || lifetime ? null : priceLine(i)}
+                      {i.included || lifetime || viaAgency ? null : priceLine(i)}
                     </>
                   }
                   aside={
@@ -287,7 +303,7 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
                   }
                   actions={
                     i.included || lifetime ? null : (
-                      <Link href={`/dashboard/yalla?buy=${i.item}#buy`} className={kit.row}>
+                      <Link href={buyHref(i.item)} className={kit.row}>
                         {ownedAll ? t("yalla.renew") : t("yalla.buy")}
                       </Link>
                     )
