@@ -5,6 +5,7 @@ import { appMailDelivered, sendTemplate } from "@/lib/email/send";
 import { appUrl, encryptionKey, signingSecret, waabekApiUrl } from "@/lib/env";
 import { appOtpSender, recordOwnWhatsappFailure } from "@/lib/hosted/app-sender";
 import { otpSenderFrom } from "@/lib/hosted/otp-sender";
+import { platformSenderFor } from "@/lib/agencies/messaging";
 import { json, noContent, readJson } from "@/lib/http";
 import { mailDelivered } from "@/lib/mail";
 import { parseSignInCodeRequest, sendSignInCode } from "@/lib/license/sign-in-codes";
@@ -18,8 +19,11 @@ export async function POST(request: Request): Promise<Response> {
   const parsed = parseSignInCodeRequest(await readJson(request));
   if (!parsed.ok) return json(parsed.result.body, parsed.result.status);
   const now = new Date();
+  const platform = otpSenderFrom(await resolvedOtpSenderConfig(store, encryptionKey()));
   const result = await sendSignInCode(store, parsed.value, {
-    sender: otpSenderFrom(await resolvedOtpSenderConfig(store, encryptionKey())),
+    sender: platform,
+    // 92.10 After the app's own number: its agency's (white label on), then Yallapp's.
+    platformFor: (app) => platformSenderFor(store, app, platform, encryptionKey(), waabekApiUrl()),
     appSender: (app) => appOtpSender(app, encryptionKey(), waabekApiUrl()),
     onAppSenderFailed: (app) => recordOwnWhatsappFailure({ store, now, baseUrl: appUrl(), mail: sendTemplate }, app.id),
     // 24 Email codes: through the app's own email server when its owner set one, else Yallapp's.

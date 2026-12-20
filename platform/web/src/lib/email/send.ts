@@ -10,6 +10,7 @@ import { mailDelivered, sendMail } from "../mail";
 import { platformSetting } from "../settings/platform";
 import { appMailTarget, mailerWithFallback, recordOwnMailFailure, sendThroughServer, type MailAttachment, type MailMessage } from "./app-mail";
 import { appLogoUrl } from "../assets";
+import { agencyMailTarget, agencyThenPlatformMailer, messagingAgency } from "../agencies/messaging";
 import { dressMail } from "./premium-mail";
 import { emailTemplate, renderTemplate, type EmailTemplateKey, type RenderedEmail, type TemplateText, type TemplateValue } from "./templates";
 import { localizedDefault } from "./templates-lang";
@@ -94,7 +95,11 @@ export async function sendAppMail(store: DataStore, app: App, input: MailMessage
   const message = dressMail(input, { name: app.appName?.trim() || "—", logoUrl: appLogoUrl(app), colour: app.primaryColor });
   const target = appMailTarget(app, encryptionKey());
   // Without the app's own server, Yallapp's sends (or, outside production, logs) it as before.
-  const platform = !target || (await mailDelivered(store)) ? (m: MailMessage) => sendMail(m, { fromName: app.appName?.trim() || undefined }) : null;
+  const yallapp = !target || (await mailDelivered(store)) ? (m: MailMessage) => sendMail(m, { fromName: app.appName?.trim() || undefined }) : null;
+  // 92.10 After the app's own server: its agency's (white label on), then Yallapp's.
+  const agency = await messagingAgency(store, app.clientId);
+  const agencyTarget = agency ? agencyMailTarget(agency, encryptionKey()) : null;
+  const platform = agencyThenPlatformMailer(agencyTarget ? (m) => sendThroughServer(agencyTarget, m) : null, yallapp);
   const now = new Date();
   const mailer = mailerWithFallback(target ? (m) => sendThroughServer(target, m) : null, platform, (reason) =>
     recordOwnMailFailure({ store, now, baseUrl: appUrl(), mail: (key, to, values, options) => sendTemplate(key, to, values, options) }, app.id, reason),

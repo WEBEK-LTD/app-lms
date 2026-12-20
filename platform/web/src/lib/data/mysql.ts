@@ -562,7 +562,7 @@ export class MysqlStore implements DataStore {
   // 92 Agencies
 
   async createAgency(input: AgencyInput, now: Date): Promise<Agency | null> {
-    const agency: Agency = { ...input, id: newId(), createdAt: now, updatedAt: now, endedAt: null, sales: null, brand: null, whiteLabelOn: false, domain: null, domainLive: false, subdomain: null };
+    const agency: Agency = { ...input, id: newId(), createdAt: now, updatedAt: now, endedAt: null, sales: null, brand: null, whiteLabelOn: false, domain: null, domainLive: false, subdomain: null, messaging: null };
     try {
       await this.run((db) => db.insert(schema.agencies).values(agency));
     } catch (error) {

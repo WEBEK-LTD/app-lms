@@ -8397,6 +8397,14 @@ export interface Agency {
   domainLive?: boolean;
   /** 92.9 Its ready address of ours: this name under the platform's agencies' domain; null: none chosen. */
   subdomain?: string | null;
+  /** 92.10 Its own email server and WhatsApp number (WABEK) for its clients' messages; null: Yallapp's. */
+  messaging?: AgencyMessaging | null;
+}
+
+/** 92.10 How an agency sends its clients' messages itself (the password and the key encrypted). */
+export interface AgencyMessaging {
+  mailServer: AppMailServer | null;
+  whatsapp: AppWhatsappSender | null;
 }
 
 /**
@@ -8415,8 +8423,8 @@ export interface AgencyBrand {
   supportEmail: string | null;
 }
 
-export type AgencyInput = Omit<Agency, "id" | "createdAt" | "updatedAt" | "endedAt" | "sales" | "brand" | "whiteLabelOn" | "domain" | "domainLive" | "subdomain">;
-export type AgencyPatch = Partial<Pick<Agency, "name" | "status" | "tier" | "discountBp" | "noContact" | "endedAt" | "sales" | "brand" | "whiteLabelOn" | "domainLive">>;
+export type AgencyInput = Omit<Agency, "id" | "createdAt" | "updatedAt" | "endedAt" | "sales" | "brand" | "whiteLabelOn" | "domain" | "domainLive" | "subdomain" | "messaging">;
+export type AgencyPatch = Partial<Pick<Agency, "name" | "status" | "tier" | "discountBp" | "noContact" | "endedAt" | "sales" | "brand" | "whiteLabelOn" | "domainLive" | "messaging">>;
 /** 92.9 The agency's addresses: each one belongs to one agency at most. */
 export type AgencyAddressPatch = Partial<Pick<Agency, "domain" | "subdomain">>;
 

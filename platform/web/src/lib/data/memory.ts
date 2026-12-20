@@ -479,7 +479,7 @@ export class MemoryStore implements DataStore {
 
   async createAgency(input: AgencyInput, now: Date): Promise<Agency | null> {
     if ([...this.agencies.values()].some((a) => a.clientId === input.clientId) || !this.clients.has(input.clientId)) return null;
-    const agency: Agency = { ...input, id: newId(), createdAt: now, updatedAt: now, endedAt: null, sales: null, brand: null, whiteLabelOn: false, domain: null, domainLive: false, subdomain: null };
+    const agency: Agency = { ...input, id: newId(), createdAt: now, updatedAt: now, endedAt: null, sales: null, brand: null, whiteLabelOn: false, domain: null, domainLive: false, subdomain: null, messaging: null };
     this.agencies.set(agency.id, clone(agency));
     return clone(agency);
   }

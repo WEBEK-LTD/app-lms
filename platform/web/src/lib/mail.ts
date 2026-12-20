@@ -7,7 +7,8 @@ import { brandForRecipient, mailBrandOf, rebrandMail } from "./agencies/brand";
 import { DEFAULT_CONTACT } from "./contact";
 import { bothWhatsApp, whatsappLines } from "./contact-lines";
 import { writeCaptureFile } from "./capture-file";
-import { fromWithName, type MailAttachment } from "./email/app-mail";
+import { fromWithName, sendThroughServer, type MailAttachment } from "./email/app-mail";
+import { agencyMailTarget } from "./agencies/messaging";
 import { platformSetting, resolvedSmtpConfig } from "./settings/platform";
 
 export interface Mail {
@@ -47,6 +48,19 @@ export async function sendMail(input: Mail, options: { fromName?: string } = {})
   // Its name on the sender, and the answers to its own address.
   const fromName = brand ? brand.name : options.fromName;
   if (brand?.supportEmail && !mail.replyTo) mail.replyTo = brand.supportEmail;
+  // 92.10 The agency's own email server first, when it set one; Yallapp's below when it fails.
+  if (brand) {
+    const agency = await store.getAgency(brand.agencyId);
+    const target = agency ? agencyMailTarget(agency, encryptionKey()) : null;
+    if (target) {
+      try {
+        await sendThroughServer({ ...target, replyTo: target.replyTo ?? mail.replyTo ?? null }, { to: mail.to, subject: mail.subject, text: mail.text, html: mail.html, attachments: mail.attachments });
+        return;
+      } catch (e) {
+        console.error(`[mail] the agency's email server didn't send an email: ${(e instanceof Error ? e.message : String(e)).slice(0, 400)} Sending it from Yallapp's server.`);
+      }
+    }
+  }
   const config = await resolvedSmtpConfig(store, encryptionKey());
   if (!config) {
     if (!isProduction() || process.env.YALLAPP_DATA === "memory") {

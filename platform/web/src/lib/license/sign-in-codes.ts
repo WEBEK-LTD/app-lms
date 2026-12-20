@@ -99,6 +99,8 @@ export interface SignInCodeDeps {
   appSender?: (app: App) => OtpSender | null;
   /** 19 The owner's own number failed (Yallapp's sender then sent the code): keep it on the app and tell the owner. */
   onAppSenderFailed?: (app: App) => Promise<void>;
+  /** 92.10 The sender after the app's own number (its agency's, then Yallapp's); `sender` when missing. */
+  platformFor?: (app: App) => Promise<OtpSender | null>;
   /** 24 Emails a code (the email channel); without it, email codes get 502. */
   mailer?: SignInCodeMailer;
   /** Keys the phone number's (and email address's) hash in the rate-limit counters. */
@@ -157,7 +159,8 @@ export async function sendSignInCode(store: DataStore, request: SignInCodeReques
     return { status: 204 };
   }
   // 19 The owner's own number first; when it fails, Yallapp's sender sends the code once more.
-  const sender = senderWithFallback((app && deps.appSender?.(app)) || null, deps.sender, async () => {
+  const platform = app && deps.platformFor ? await deps.platformFor(app) : deps.sender;
+  const sender = senderWithFallback((app && deps.appSender?.(app)) || null, platform, async () => {
     if (app) await deps.onAppSenderFailed?.(app);
   });
   if (!sender) return fail(502, "provider_error", "Sign-in codes can't be sent right now. Try again later.");

@@ -1,5 +1,5 @@
 import type { DownloadPageSettings, LiabilityAcceptance, ProductDimensions, ProductMakeDays, StoreRequestAnswer, StoreRequestCustomer, StoreRequestStatus, ProductSpec, TradeInGrade, TradeInStatus, ProductTranslations } from "../data/types";
-import type { AgencyBrand, AgencySaleKind, AgencySaleMethod, AgencySaleStatus, AgencySales } from "../data/types";
+import type { AgencyBrand, AgencyMessaging, AgencySaleKind, AgencySaleMethod, AgencySaleStatus, AgencySales } from "../data/types";
 import type { OrderMoney } from "../market/money";
 import type { SiteOrder, SiteOrderGroup } from "../data/site-order-types";
 import type {
@@ -354,6 +354,8 @@ export const agencies = mysqlTable(
     domain: varchar("domain", { length: 191 }),
     domainLive: boolean("domain_live").notNull().default(false),
     subdomain: varchar("subdomain", { length: 40 }),
+    // 92.10 Its own email server and WhatsApp number for its clients' messages (the password and key encrypted).
+    messaging: jsonText<AgencyMessaging>("messaging"),
   },
   (t) => [
     uniqueIndex("agencies_client_unique").on(t.clientId),
