@@ -2,13 +2,14 @@ import { expect, test, type APIRequestContext, type Page } from "@playwright/tes
 import { E2E } from "../../playwright.config";
 
 /**
- * 289.16 Group buying end to end: a flower shop started in Studio adds a
- * product, then Store › Group deals puts it at a group price for a group of
- * three, open two days. The app's product carries the deal (the group
- * price, the share off, nobody in a group yet) and the config says the shop
- * has group deals; edited, the product follows; turned off, the deal goes;
- * turned on, it's back. Joining needs a signed-in customer: the hosted API
- * refuses it without one.
+ * 289.16 Group buying end to end: a shop started in Studio adds a product,
+ * then Store › Group deals puts it at a group price for a group of three,
+ * open two days. The app's product carries the deal (the group price, the
+ * share off, nobody in a group yet) and the config says the shop has group
+ * deals; edited, the product follows; turned off, the deal goes; turned on,
+ * it's back. Joining needs a signed-in customer: the hosted API refuses it
+ * without one. With the gift checkout on, the app has no group deals and the
+ * tab says why; back on the standard checkout, the deal is back.
  */
 test.describe.configure({ mode: "serial" });
 
@@ -67,12 +68,13 @@ test.beforeAll(async ({ browser }, info) => {
   await expect(admin.getByRole("status")).toContainText("Activated");
   await admin.close();
 
-  // A flower shop from the Rose hour template.
+  // A shop from a blank page: the standard checkout. (Rose hour's look turns
+  // on the gift checkout, where group deals aren't offered: the last test.)
   await own.goto("/studio/new");
   await own.getByRole("radio", { name: /^Store( |$)/ }).first().check();
   await own.getByLabel("Project name").fill("Kech Groups");
   await own.getByRole("button", { name: "Next" }).click();
-  await own.getByRole("radio", { name: /Rose hour/ }).first().click();
+  await own.getByRole("radio", { name: "Blank page" }).click();
   await own.getByRole("button", { name: "Next" }).click();
   await expect(own).toHaveURL(/\/studio\/project$/);
   await own.goto("/studio/project/setup?step=website");
@@ -177,5 +179,34 @@ test("edited, the product follows; turned off, the deal goes; turned on, it's ba
   await row.getByRole("button", { name: "Turn on" }).click();
   await expect(row).toContainText("On now");
   expect((await products(request)).find((p) => p.id === productId)!.group_deal).toMatchObject({ size: 4, percent_off: 30 });
+  expect(problems).toEqual([]);
+});
+
+test("with the gift checkout on, the app has no group deals and the tab says why; back on the standard checkout, the deal is back", async ({ request }) => {
+  const config = async () => (await (await request.get(`${api}/config?platform=android&app_version=1.0.0`, { headers })).json()) as { store: { group_deals: boolean; checkout_mode: string } };
+  const checkout = async (label: RegExp) => {
+    await own.goto("/studio/project/selling");
+    const mode = own.locator("[data-checkout-mode]");
+    await mode.getByLabel(label).check();
+    await mode.getByRole("button", { name: "Save" }).click();
+    await expect(mode.getByText("Saved.")).toBeVisible();
+  };
+
+  await checkout(/^Gift checkout/);
+  expect((await config()).store).toMatchObject({ checkout_mode: "gift", group_deals: false });
+  expect((await products(request)).find((p) => p.id === productId)).not.toHaveProperty("group_deal");
+  // The tab says why in one line, and keeps the deal as it was.
+  await own.goto("/studio/project/catalog/groups");
+  await expect(own.locator('[data-group-deals-off="gift"]')).toHaveText(
+    "Group deals don't show in the app while the gift checkout is on: it needs each order's recipient and delivery day, which group orders don't have.",
+  );
+  await expect(own.locator("[data-group-deal]")).toContainText("On now");
+
+  await checkout(/^Standard checkout/);
+  expect((await config()).store).toMatchObject({ checkout_mode: "standard", group_deals: true });
+  expect((await products(request)).find((p) => p.id === productId)!.group_deal).toMatchObject({ size: 4, percent_off: 30, needs_place: false });
+  await own.goto("/studio/project/catalog/groups");
+  await expect(own.locator("[data-group-deal]")).toContainText("On now");
+  await expect(own.locator("[data-group-deals-off]")).toHaveCount(0);
   expect(problems).toEqual([]);
 });
