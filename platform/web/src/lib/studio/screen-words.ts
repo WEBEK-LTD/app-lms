@@ -145,6 +145,7 @@ const EN: ScreenWords = {
   items: {
     orders: "My orders",
     points: "My points",
+    groups: "My groups",
     certificates: "My certificates",
     memberships: "My memberships",
     quiz_results: "Quiz results",
@@ -257,6 +258,7 @@ const AR: ScreenWords = {
   items: {
     orders: "طلباتي",
     points: "نقاطي",
+    groups: "مجموعاتي",
     certificates: "شهاداتي",
     memberships: "عضوياتي",
     quiz_results: "نتائج الاختبارات",
@@ -367,6 +369,7 @@ const TR: ScreenWords = {
   items: {
     orders: "Siparişlerim",
     points: "Puanlarım",
+    groups: "Gruplarım",
     certificates: "Sertifikalarım",
     memberships: "Üyeliklerim",
     quiz_results: "Sınav sonuçları",

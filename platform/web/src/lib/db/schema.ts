@@ -31,6 +31,9 @@ import type {
   StorePlatformOrder,
   StorePlatformOrderStatus,
   StoreFlashSale,
+  // 289.14 "Buy X, get Y" offers
+  OrderOffer,
+  StoreOfferScope,
   AddonRule,
   ProductDetails,
   GiftOccasion,
@@ -95,6 +98,17 @@ import type {
   ChatSenderKind,
   ChatReportReason,
   ChatReportOutcome,
+  // 289.15 The shop's spin wheel.
+  StoreWheelFrequency,
+  StoreWheelSlice,
+  StoreWheelSpin,
+  // 289.17 The shop's lives.
+  StoreLivePlatform,
+  // 289.16 Group buying.
+  OrderGroupBuy,
+  StoreGroupStatus,
+  StoreGroupMemberOutcome,
+  StoreGroupPlace,
 } from "../data/types";
 // 11.6 and 11.8
 import type { AutoScreenshots, BuildFailure, BuildRelease, BuildVariant, LangText, ListingTranslation, ReviewsRow, RolloutState, ScreenshotFrame, StagedRelease } from "../data/types";
@@ -1042,6 +1056,10 @@ export const catalogOrders = mysqlTable(
     customerCurrency: jsonText<OrderCustomerCurrency>("customer_currency"),
     // 289 Each boutique's part of it: subtotal, the owner's commission, status (JSON); null: no boutique lines.
     vendorParts: jsonDatedList<CatalogVendorPart[]>("vendor_parts", ["updatedAt"]),
+    // 289.14 The "Buy X, get Y" offers applied: their terms, what each took off and from which lines (JSON); null: none.
+    offers: jsonText<OrderOffer[]>("offers"),
+    // 289.16 The group deal it was made for when its group completed: the group and the deal (JSON); null: an ordinary order.
+    groupBuy: jsonText<OrderGroupBuy>("group_buy"),
   },
   (t) => [
     uniqueIndex("catalog_orders_token_unique").on(t.tokenHash),
@@ -1444,6 +1462,31 @@ export const catalogCoupons = mysqlTable(
   (t) => [uniqueIndex("catalog_coupons_code_unique").on(t.appId, t.code)],
 );
 
+// 289.14 "Buy X, get Y" offers of a shop without a website, applied by themselves in the cart.
+export const storeOffers = mysqlTable(
+  "store_offers",
+  {
+    id: autoId("id").primaryKey(),
+    appId: id("app_id")
+      .notNull()
+      .references(() => apps.id, { onDelete: "cascade" }),
+    buy: int("buy").notNull(),
+    // The units got ("get" is kept out of SQL as a bare name).
+    get: int("get_units").notNull(),
+    percent: int("percent").notNull(),
+    scope: varchar("scope", { length: 10 }).notNull().$type<StoreOfferScope>(),
+    // The chosen products (JSON); empty for a category's or every product.
+    productIds: jsonText<number[]>("product_ids").notNull(),
+    categoryId: bigint("category_id", { mode: "number", unsigned: true }),
+    startsAt: time("starts_at"),
+    endsAt: time("ends_at"),
+    active: boolean("active").notNull().default(true),
+    createdAt: time("created_at").notNull(),
+    updatedAt: time("updated_at").notNull(),
+  },
+  (t) => [index("store_offers_app_idx").on(t.appId)],
+);
+
 // 131 The flower shop: flash sales of every store app, and the deliveries asked for in apps of connected shops.
 export const storeFlashSales = mysqlTable(
   "store_flash_sales",
@@ -1483,6 +1526,173 @@ export const storeGiftOccasions = mysqlTable(
     updatedAt: time("updated_at").notNull(),
   },
   (t) => [index("store_gift_occasions_app_idx").on(t.appId, t.position)],
+);
+
+// 289.15 The shop's spin wheel: its setup (one row per app, copied with the app), and each customer's spins (customers' data).
+export const storeWheels = mysqlTable("store_wheels", {
+  appId: id("app_id")
+    .primaryKey()
+    .references(() => apps.id, { onDelete: "cascade" }),
+  enabled: boolean("enabled").notNull().default(false),
+  // The slices: each one's label, prize and weight (JSON).
+  slices: jsonText<StoreWheelSlice[]>("slices").notNull(),
+  frequency: varchar("frequency", { length: 8 }).notNull().$type<StoreWheelFrequency>(),
+  codeDays: int("code_days").notNull(),
+  startsOn: varchar("starts_on", { length: 10 }),
+  endsOn: varchar("ends_on", { length: 10 }),
+  updatedAt: time("updated_at").notNull(),
+});
+
+export const storeWheelSpins = mysqlTable(
+  "store_wheel_spins",
+  {
+    id: autoId("id").primaryKey(),
+    appId: id("app_id")
+      .notNull()
+      .references(() => apps.id, { onDelete: "cascade" }),
+    userId: bigint("user_id", { mode: "number", unsigned: true })
+      .notNull()
+      .references(() => hostedUsers.id, { onDelete: "cascade" }),
+    // The customer's spins so far, this one included: unique, so two spins at the same moment can't both be recorded.
+    turn: int("turn").notNull(),
+    sliceIndex: int("slice_index").notNull(),
+    // The slice as it was when spun (JSON).
+    prize: jsonText<StoreWheelSpin["prize"]>("prize").notNull(),
+    couponId: bigint("coupon_id", { mode: "number", unsigned: true }).references(() => catalogCoupons.id, { onDelete: "set null" }),
+    code: varchar("code", { length: 50 }),
+    expiresAt: time("expires_at"),
+    createdAt: time("created_at").notNull(),
+  },
+  (t) => [uniqueIndex("store_wheel_spins_turn_unique").on(t.appId, t.userId, t.turn), index("store_wheel_spins_app_idx").on(t.appId, t.id)],
+);
+
+// 289.16 Group buying: the shop's group deals (copied with the app), each deal's groups (orders' data) and their members (customers' data).
+export const storeGroupDeals = mysqlTable(
+  "store_group_deals",
+  {
+    id: autoId("id").primaryKey(),
+    appId: id("app_id")
+      .notNull()
+      .references(() => apps.id, { onDelete: "cascade" }),
+    productId: bigint("product_id", { mode: "number", unsigned: true }).notNull(),
+    // The variant it is on, for a product with variants; null otherwise.
+    variantId: bigint("variant_id", { mode: "number", unsigned: true }),
+    priceCents: bigint("price_cents", { mode: "number", unsigned: true }).notNull(),
+    size: int("size").notNull(),
+    hours: int("hours").notNull(),
+    startsAt: time("starts_at"),
+    endsAt: time("ends_at"),
+    active: boolean("active").notNull().default(true),
+    createdAt: time("created_at").notNull(),
+    updatedAt: time("updated_at").notNull(),
+  },
+  (t) => [index("store_group_deals_app_idx").on(t.appId, t.id), index("store_group_deals_product_idx").on(t.appId, t.productId)],
+);
+
+export const storeGroups = mysqlTable(
+  "store_groups",
+  {
+    id: autoId("id").primaryKey(),
+    appId: id("app_id")
+      .notNull()
+      .references(() => apps.id, { onDelete: "cascade" }),
+    dealId: bigint("deal_id", { mode: "number", unsigned: true })
+      .notNull()
+      .references(() => storeGroupDeals.id, { onDelete: "cascade" }),
+    // The deal's terms when it opened.
+    productId: bigint("product_id", { mode: "number", unsigned: true }).notNull(),
+    variantId: bigint("variant_id", { mode: "number", unsigned: true }),
+    priceCents: bigint("price_cents", { mode: "number", unsigned: true }).notNull(),
+    size: int("size").notNull(),
+    status: varchar("status", { length: 8 }).notNull().$type<StoreGroupStatus>(),
+    startedAt: time("started_at").notNull(),
+    endsAt: time("ends_at").notNull(),
+    closedAt: time("closed_at"),
+    // When its members' orders were made, or they were told it failed: each group is settled once.
+    settledAt: time("settled_at"),
+  },
+  (t) => [
+    index("store_groups_deal_idx").on(t.dealId, t.status),
+    index("store_groups_app_idx").on(t.appId, t.id),
+    // Open groups whose time ended, for the frequent job.
+    index("store_groups_due_idx").on(t.status, t.endsAt),
+  ],
+);
+
+export const storeGroupMembers = mysqlTable(
+  "store_group_members",
+  {
+    id: autoId("id").primaryKey(),
+    appId: id("app_id")
+      .notNull()
+      .references(() => apps.id, { onDelete: "cascade" }),
+    groupId: bigint("group_id", { mode: "number", unsigned: true })
+      .notNull()
+      .references(() => storeGroups.id, { onDelete: "cascade" }),
+    userId: bigint("user_id", { mode: "number", unsigned: true })
+      .notNull()
+      .references(() => hostedUsers.id, { onDelete: "cascade" }),
+    quantity: int("quantity").notNull(),
+    lang: varchar("lang", { length: 8 }),
+    joinedAt: time("joined_at").notNull(),
+    outcome: varchar("outcome", { length: 16 }).$type<StoreGroupMemberOutcome>(),
+    orderId: bigint("order_id", { mode: "number", unsigned: true }).references(() => catalogOrders.id, { onDelete: "set null" }),
+    // Where their order goes (the checkout's place), when the shop prices shipping by place or weight.
+    place: jsonText<StoreGroupPlace>("place"),
+  },
+  // Once per group: two joins at the same moment can't both be recorded.
+  (t) => [uniqueIndex("store_group_members_unique").on(t.groupId, t.userId), index("store_group_members_user_idx").on(t.appId, t.userId)],
+);
+
+// 289.17 The shop's lives on YouTube or Facebook (content, copied with the app), and the customers' "Remind me" (theirs).
+export const storeLives = mysqlTable(
+  "store_lives",
+  {
+    id: autoId("id").primaryKey(),
+    appId: id("app_id")
+      .notNull()
+      .references(() => apps.id, { onDelete: "cascade" }),
+    title: varchar("title", { length: 120 }).notNull(),
+    platform: varchar("platform", { length: 10 }).notNull().$type<StoreLivePlatform>(),
+    // The video's link as checked (https, YouTube's or Facebook's), and its id there.
+    videoUrl: varchar("video_url", { length: 500 }).notNull(),
+    videoId: varchar("video_id", { length: 64 }).notNull(),
+    startsAt: time("starts_at").notNull(),
+    // When the owner pressed Go live; null: not on yet.
+    startedAt: time("started_at"),
+    // When the owner pressed End; null: 12 hours after it went live (or after its start, when it never did).
+    endedAt: time("ended_at"),
+    // When the owner cancelled it before it went live.
+    cancelledAt: time("cancelled_at"),
+    // Its products, in the owner's order (JSON, up to 30).
+    productIds: jsonText<number[]>("product_ids").notNull(),
+    pinnedProductId: bigint("pinned_product_id", { mode: "number", unsigned: true }),
+    // A picture of the app's Media library.
+    coverMediaId: varchar("cover_media_id", { length: 36 }),
+    createdAt: time("created_at").notNull(),
+    updatedAt: time("updated_at").notNull(),
+  },
+  (t) => [index("store_lives_app_idx").on(t.appId, t.startsAt), index("store_lives_starts_idx").on(t.startsAt), index("store_lives_started_idx").on(t.startedAt), index("store_lives_cancelled_idx").on(t.cancelledAt)],
+);
+
+export const storeLiveReminders = mysqlTable(
+  "store_live_reminders",
+  {
+    id: autoId("id").primaryKey(),
+    appId: id("app_id")
+      .notNull()
+      .references(() => apps.id, { onDelete: "cascade" }),
+    liveId: bigint("live_id", { mode: "number", unsigned: true })
+      .notNull()
+      .references(() => storeLives.id, { onDelete: "cascade" }),
+    userId: bigint("user_id", { mode: "number", unsigned: true })
+      .notNull()
+      .references(() => hostedUsers.id, { onDelete: "cascade" }),
+    createdAt: time("created_at").notNull(),
+    // When the push went; null: not yet (one run of the job takes each).
+    notifiedAt: time("notified_at"),
+  },
+  (t) => [uniqueIndex("store_live_reminders_unique").on(t.liveId, t.userId), index("store_live_reminders_app_idx").on(t.appId, t.liveId)],
 );
 
 // 165 The app's stories (Dashboard › Stories).

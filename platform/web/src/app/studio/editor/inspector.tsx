@@ -973,6 +973,32 @@ function DesignTab(props: Props & { node: StudioNode }) {
           </span>
         </div>
       ) : null}
+      {/* 289.15 The shop's spin wheel: its title; the wheel itself is set up in Store › Spin wheel. */}
+      {node.type === "spin_wheel" ? (
+        <div className="flex flex-col gap-2" data-spin-wheel-controls="">
+          <label className="flex flex-col gap-1 font-bold">
+            {t("studio.spinWheelTitle")}
+            <input value={textOf(node, props.lang, props.defaultLang)} maxLength={120} onChange={(e) => onChange(withText(node, e.target.value, props.lang, props.defaultLang))} placeholder={props.lang === props.defaultLang ? t("studio.spinWheelTitleHint") : (node.text ?? "")} className="h-9 rounded-lg px-2.5 font-normal" style={{ border: "1px solid var(--sf-line)" }} />
+          </label>
+          <TextInApp value={node} field="text" lang={props.lang} defaultLang={props.defaultLang} languages={props.languages} appName={props.appName} />
+          <span className="text-xs font-normal" style={{ color: "var(--sf-muted)" }}>
+            {t("studio.spinWheelHint")}
+          </span>
+        </div>
+      ) : null}
+      {/* 289.17 The shop's live shopping: its title; the lives are planned in Store › Live. */}
+      {node.type === "live_shopping" ? (
+        <div className="flex flex-col gap-2" data-live-shopping-controls="">
+          <label className="flex flex-col gap-1 font-bold">
+            {t("studio.liveShoppingTitle")}
+            <input value={textOf(node, props.lang, props.defaultLang)} maxLength={120} onChange={(e) => onChange(withText(node, e.target.value, props.lang, props.defaultLang))} placeholder={props.lang === props.defaultLang ? t("studio.liveShoppingTitleHint") : (node.text ?? "")} className="h-9 rounded-lg px-2.5 font-normal" style={{ border: "1px solid var(--sf-line)" }} />
+          </label>
+          <TextInApp value={node} field="text" lang={props.lang} defaultLang={props.defaultLang} languages={props.languages} appName={props.appName} />
+          <span className="text-xs font-normal" style={{ color: "var(--sf-muted)" }}>
+            {t("studio.liveShoppingHint")}
+          </span>
+        </div>
+      ) : null}
       {/* 211 The electronics shops' elements: their products, category, spec and look. */}
       {(STUDIO_TECH_TYPES as readonly string[]).includes(node.type) ? <TechControls node={node} onChange={onChange} pickable={props.pickable} lang={props.lang} /> : null}
       {/* 228 The product page's elements: their look, options and words. */}
@@ -1704,6 +1730,10 @@ function DataTab(props: Props & { node: StudioNode }) {
               <option value="tag">{t("studio.bindTag")}</option>
               <option value="enrolled">{t("studio.bindEnrolled")}</option>
               <option value="line">{t("studio.bindLine")}</option>
+              {/* 289.14 A product's "Buy X, get Y" offer. */}
+              <option value="offer">{t("studio.bindOffer")}</option>
+              {/* 289.16 A product's group price. */}
+              <option value="group_price">{t("studio.bindGroupPrice")}</option>
             </>
           )}
         </select>

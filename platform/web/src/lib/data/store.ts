@@ -28,7 +28,10 @@ import type {
 // 106.12 Studio Market discounts
 import type { MarketDiscount, MarketDiscountKind } from "./types";
 import type { SiteOrder, SiteOrderGroup, SiteOrderInput } from "./site-order-types";
-import type { AppStory, GiftOccasion, StoreDelivery, StoreFlashSale, StorePlatformOrder, StorePlatformOrderStatus } from "./types";
+import type { AppStory, GiftOccasion, StoreDelivery, StoreFlashSale, StoreOffer, StorePlatformOrder, StorePlatformOrderStatus } from "./types";
+import type { StoreWheel, StoreWheelSpin } from "./types";
+import type { StoreLive, StoreLiveReminder } from "./types";
+import type { StoreGroup, StoreGroupDeal, StoreGroupJoin, StoreGroupMember, StoreGroupMemberOutcome, StoreGroupPlace, StoreGroupStatus } from "./types";
 import type {
   Activation,
   App,
@@ -949,6 +952,14 @@ export interface DataStore {
   useCatalogCoupon(appId: string, id: number): Promise<boolean>;
   /** 131 Changes a coupon's terms; false when another of the shop's coupons has the new code. */
   updateCatalogCoupon(appId: string, id: number, patch: Partial<Omit<CatalogCoupon, "id" | "appId" | "usedCount" | "createdAt">>): Promise<boolean>;
+  // 289.14 "Buy X, get Y" offers of a shop without a website.
+  /** Newest first. */
+  listStoreOffers(appId: string): Promise<StoreOffer[]>;
+  getStoreOffer(appId: string, id: number): Promise<StoreOffer | null>;
+  createStoreOffer(input: Omit<StoreOffer, "id">): Promise<StoreOffer>;
+  /** False when the shop has no such offer. */
+  updateStoreOffer(appId: string, id: number, patch: Partial<Omit<StoreOffer, "id" | "appId" | "createdAt">>): Promise<boolean>;
+  deleteStoreOffer(appId: string, id: number): Promise<boolean>;
   // 131 The flower shop: flash sales, and the deliveries asked for in the app.
   /** Newest first. */
   listFlashSales(appId: string): Promise<StoreFlashSale[]>;
@@ -984,6 +995,95 @@ export interface DataStore {
   createGiftOccasion(input: Omit<GiftOccasion, "id">): Promise<GiftOccasion>;
   updateGiftOccasion(appId: string, id: number, patch: Partial<Omit<GiftOccasion, "id" | "appId" | "createdAt">>): Promise<void>;
   deleteGiftOccasion(appId: string, id: number): Promise<void>;
+  // 289.15 The shop's spin wheel.
+  /** Its setup; null until the owner saves one. */
+  getStoreWheel(appId: string): Promise<StoreWheel | null>;
+  saveStoreWheel(wheel: StoreWheel): Promise<void>;
+  /** Newest first; with `userId`, one customer's. */
+  listStoreWheelSpins(appId: string, options: { userId?: number; limit: number }): Promise<StoreWheelSpin[]>;
+  /** Records a spin; null when the customer already has a spin with this `turn` (another spin at the same moment). */
+  addStoreWheelSpin(input: Omit<StoreWheelSpin, "id">): Promise<StoreWheelSpin | null>;
+  /** How many spins the wheel had, and how many won a code. */
+  countStoreWheelSpins(appId: string): Promise<{ spins: number; wins: number }>;
+  /** The IDs of the coupons made for wins (a copy of the app leaves them out: they are its customers'). */
+  // 289.17 The shop's lives (on YouTube or Facebook) and the customers' reminders.
+  /** The newest start first. */
+  listStoreLives(appId: string): Promise<StoreLive[]>;
+  getStoreLive(appId: string, id: number): Promise<StoreLive | null>;
+  createStoreLive(input: Omit<StoreLive, "id">): Promise<StoreLive>;
+  /** False when the shop has no such live. */
+  updateStoreLive(appId: string, id: number, patch: Partial<Omit<StoreLive, "id" | "appId" | "createdAt">>): Promise<boolean>;
+  /** Its reminders go with it. False when the shop has no such live. */
+  deleteStoreLive(appId: string, id: number): Promise<boolean>;
+  /** Every app's lives the owner put live after `from` and by `to`, not ended by hand, the earliest first (the reminders' job). */
+  listStoreLivesStarted(from: Date, to: Date, limit: number): Promise<StoreLive[]>;
+  /** Every app's lives the owner cancelled after `from` and by `to`, the earliest first (the reminders' job tells those who asked). */
+  listStoreLivesCancelled(from: Date, to: Date, limit: number): Promise<StoreLive[]>;
+  /** Every app's lives never put live, cancelled or ended, planned to start after `from` and by `to`, the earliest first (the reminders' job tells those who asked about one not started in time). */
+  listStoreLivesNeverStarted(from: Date, to: Date, limit: number): Promise<StoreLive[]>;
+  /** The customer's "Remind me" (asking again keeps the first). */
+  addStoreLiveReminder(input: Omit<StoreLiveReminder, "id" | "notifiedAt">): Promise<void>;
+  removeStoreLiveReminder(appId: string, liveId: number, userId: number): Promise<void>;
+  /** A live's reminders, the oldest first; with `waiting`, those not sent yet. */
+  listStoreLiveReminders(appId: string, liveId: number, options: { waiting?: boolean; limit: number }): Promise<StoreLiveReminder[]>;
+  /** Which of these lives the customer asked to be reminded of. */
+  listStoreLiveRemindedIds(appId: string, userId: number, liveIds: number[]): Promise<number[]>;
+  /** How many customers asked to be reminded of each of these lives (a live without any is left out). */
+  countStoreLiveReminders(appId: string, liveIds: number[]): Promise<Record<number, number>>;
+  /** Takes a reminder for sending; false when it was sent already (another run took it). */
+  claimStoreLiveReminder(appId: string, id: number, now: Date): Promise<boolean>;
+  listStoreWheelCouponIds(appId: string): Promise<number[]>;
+  // 289.16 Group buying.
+  /** The shop's group deals, newest first. */
+  listStoreGroupDeals(appId: string): Promise<StoreGroupDeal[]>;
+  getStoreGroupDeal(appId: string, id: number): Promise<StoreGroupDeal | null>;
+  createStoreGroupDeal(input: Omit<StoreGroupDeal, "id">): Promise<StoreGroupDeal>;
+  /** False when the shop has no such deal. */
+  updateStoreGroupDeal(appId: string, id: number, patch: Partial<Omit<StoreGroupDeal, "id" | "appId" | "createdAt">>): Promise<boolean>;
+  getStoreGroup(appId: string, id: number): Promise<StoreGroup | null>;
+  /** Newest first: of some deals, with some statuses. */
+  listStoreGroups(appId: string, filter: { dealIds?: number[]; statuses?: StoreGroupStatus[]; ids?: number[]; limit: number }): Promise<StoreGroup[]>;
+  /** The members of these groups, in the order they joined. */
+  listStoreGroupMembers(appId: string, groupIds: number[]): Promise<StoreGroupMember[]>;
+  /** One customer's places in groups, the newest first. */
+  listStoreGroupMemberships(appId: string, userId: number, limit: number): Promise<StoreGroupMember[]>;
+  /**
+   * A customer joins the deal's open group, in one transaction that holds
+   * the deal (two joins at the same moment can't overfill a group, nor open
+   * two): an open group whose time ended fails first (`expired`); with no
+   * open group, a new one starts with `terms`. The group completes when its
+   * last place is taken. `member`: the customer is in the open group already.
+   */
+  joinStoreGroup(input: {
+    appId: string;
+    dealId: number;
+    userId: number;
+    quantity: number;
+    lang: string | null;
+    now: Date;
+    /** A new group's terms (the deal's now), and when it ends. */
+    terms: Pick<StoreGroup, "productId" | "variantId" | "priceCents" | "size" | "endsAt">;
+    /** Where the member's order goes (shipping by place or weight); null: not asked. */
+    place?: StoreGroupPlace | null;
+  }): Promise<StoreGroupJoin>;
+  /** A member leaves an open group whose time hasn't ended (a group left empty is removed). */
+  leaveStoreGroup(appId: string, groupId: number, userId: number, now: Date): Promise<"left" | "not_member" | "closed">;
+  /** An open group fails at `at` (its time ended, or the owner turned its deal off); false when it wasn't open. */
+  failStoreGroup(appId: string, groupId: number, at: Date): Promise<boolean>;
+  /**
+   * Takes a complete or failed group's settling (its members' orders made,
+   * or they told it failed): once, or again for a complete group whose
+   * settling was taken before `staleBefore` and left a member without an
+   * outcome (it stopped part way). False when it isn't to be taken.
+   */
+  claimStoreGroupSettlement(appId: string, groupId: number, now: Date, staleBefore: Date): Promise<boolean>;
+  setStoreGroupMemberOutcome(appId: string, memberId: number, outcome: StoreGroupMemberOutcome, orderId: number | null): Promise<void>;
+  /** Groups of every app with work due: open ones whose time ended, and those `claimStoreGroupSettlement` would take. */
+  listStoreGroupsDue(now: Date, staleBefore: Date, limit: number): Promise<StoreGroup[]>;
+  /** Group orders still waiting for their payment, made at `before` or earlier (none paying by bank transfer or the owner's own method). */
+  listUnpaidGroupOrders(before: Date, limit: number): Promise<CatalogOrder[]>;
+  /** Cancels an order still waiting for its payment (pending, no bank transfer or own method chosen); false otherwise. */
+  cancelUnpaidCatalogOrder(appId: string, id: number, now: Date): Promise<boolean>;
   /** 165 The app's stories (Dashboard › Stories), in their order. */
   listAppStories(appId: string): Promise<AppStory[]>;
   getAppStory(appId: string, id: number): Promise<AppStory | null>;

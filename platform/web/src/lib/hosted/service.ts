@@ -1646,6 +1646,9 @@ export function notificationJson(n: HostedNotification, readAt: Date | null) {
     ...(n.data?.test_drive_id ? { test_drive_id: numberOf(n.data.test_drive_id) } : {}),
     ...(n.data?.sell_request_id ? { sell_request_id: numberOf(n.data.sell_request_id) } : {}),
     ...(n.data?.inquiry_id ? { inquiry_id: numberOf(n.data.inquiry_id) } : {}),
+    // 289.16 The group a group buying update is about, and what happened.
+    ...(n.data?.group_id ? { group_id: numberOf(n.data.group_id) } : {}),
+    ...(n.data?.group_event ? { group_event: n.data.group_event } : {}),
     ...(n.articleId ? { article_id: n.articleId } : {}),
     ...(n.eventId ? { event_id: n.eventId } : {}),
     ...(n.campaignId ? { campaign_id: n.campaignId } : {}),

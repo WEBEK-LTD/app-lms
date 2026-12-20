@@ -15908,5 +15908,521 @@
         "type": "String"
       }
     }
+  },
+  "offerBuyGetFree": "Buy {buy}, get {get} free",
+  "@offerBuyGetFree": {
+    "description": "289.14 A store's \"Buy X, get Y\" offers: the badge on the products they cover, and what each one saves in the cart.",
+    "placeholders": {
+      "buy": {
+        "type": "int"
+      },
+      "get": {
+        "type": "int"
+      }
+    }
+  },
+  "offerBuyGetPercent": "Buy {buy}, get {get} at {percent}% off",
+  "@offerBuyGetPercent": {
+    "description": "289.14 A store's \"Buy X, get Y\" offers: the badge on the products they cover, and what each one saves in the cart.",
+    "placeholders": {
+      "buy": {
+        "type": "int"
+      },
+      "get": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "offerSaving": "{offer}: you save {amount}",
+  "@offerSaving": {
+    "description": "289.14 A store's \"Buy X, get Y\" offers: the badge on the products they cover, and what each one saves in the cart.",
+    "placeholders": {
+      "offer": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wheelTitle": "Spin the wheel",
+  "@wheelTitle": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelBannerText": "Win a discount code for your next order.",
+  "@wheelBannerText": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelBannerButton": "Spin",
+  "@wheelBannerButton": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelRuleOnce": "One spin. Every prize is a discount code for one order.",
+  "@wheelRuleOnce": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelRuleDay": "One spin a day. Every prize is a discount code for one order.",
+  "@wheelRuleDay": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelRuleWeek": "One spin a week. Every prize is a discount code for one order.",
+  "@wheelRuleWeek": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelSpin": "Spin",
+  "@wheelSpin": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelSignIn": "Sign in to spin",
+  "@wheelSignIn": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelNextSpin": "Next spin: {when}",
+  "@wheelNextSpin": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "wheelNoMoreSpins": "You've had your spin.",
+  "@wheelNoMoreSpins": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelWon": "You won: {label}",
+  "@wheelWon": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "wheelNoPrizeTitle": "No prize this time",
+  "@wheelNoPrizeTitle": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelNoPrizeMessage": "Thanks for playing.",
+  "@wheelNoPrizeMessage": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelPercentOff": "{percent}% off your order",
+  "@wheelPercentOff": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "wheelAmountOff": "{amount} off your order",
+  "@wheelAmountOff": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wheelMinOrder": "On orders of {amount} or more",
+  "@wheelMinOrder": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wheelYourCode": "Your code",
+  "@wheelYourCode": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelCodeUntil": "For one order, until {date}",
+  "@wheelCodeUntil": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "wheelCodeExpired": "This code has expired.",
+  "@wheelCodeExpired": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelCopy": "Copy",
+  "@wheelCopy": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelCopied": "Code copied",
+  "@wheelCopied": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelUseInCart": "Use in cart",
+  "@wheelUseInCart": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelClosedTitle": "The wheel is resting",
+  "@wheelClosedTitle": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelClosedMessage": "There's no wheel to spin right now. Check back soon.",
+  "@wheelClosedMessage": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelLastPrize": "Your latest prize",
+  "@wheelLastPrize": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins."
+  },
+  "wheelSemantics": "Prize wheel: {labels}",
+  "@wheelSemantics": {
+    "description": "289.15 The shop's spin wheel: its screen, its banner on a Studio page and the code a customer wins.",
+    "placeholders": {
+      "labels": {
+        "type": "String"
+      }
+    }
+  },
+  "groupBuyTitle": "Buy together",
+  "@groupBuyTitle": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupPricePill": "Group price {price}",
+  "@groupPricePill": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "groupUsualPrice": "Usual price {price}",
+  "@groupUsualPrice": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "groupJoinedOf": "{members} of {size} joined",
+  "@groupJoinedOf": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.",
+    "placeholders": {
+      "members": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "groupPlacesLeft": "{count, plural, =1{1 more to go} other{{count} more to go}}",
+  "@groupPlacesLeft": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupEndsIn": "Ends in {time}",
+  "@groupEndsIn": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "groupStartHint": "Start the group. When {size} people join, each one gets this price.",
+  "@groupStartHint": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.",
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "groupHowItWorks": "Joining is free. When the group is full, you get an order at this price to pay within 24 hours. If it doesn't fill in time, nothing is charged.",
+  "@groupHowItWorks": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupJoin": "Join the group",
+  "@groupJoin": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupSignInToJoin": "Sign in to join",
+  "@groupSignInToJoin": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupYouAreIn": "{count, plural, =1{You're in the group with 1 item} other{You're in the group with {count} items}}",
+  "@groupYouAreIn": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupLeave": "Leave the group",
+  "@groupLeave": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupJoinedMessage": "You're in! We'll tell you when the group is full.",
+  "@groupJoinedMessage": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupLeftMessage": "You left the group.",
+  "@groupLeftMessage": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupCompleteMessage": "The group is full! Pay your order within 24 hours.",
+  "@groupCompleteMessage": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupInvite": "Invite friends",
+  "@groupInvite": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "myGroups": "My groups",
+  "@myGroups": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "myGroupsEmptyTitle": "No groups yet",
+  "@myGroupsEmptyTitle": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "myGroupsEmptyMessage": "Join a group on a product with a group price, and it shows here.",
+  "@myGroupsEmptyMessage": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupStatusOpen": "Open",
+  "@groupStatusOpen": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupStatusComplete": "Complete",
+  "@groupStatusComplete": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupStatusFailed": "Didn't complete",
+  "@groupStatusFailed": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupPay": "Pay {amount}",
+  "@groupPay": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "groupPayBy": "Pay by {when}",
+  "@groupPayBy": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "groupPaid": "Paid · order {number}",
+  "@groupPaid": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "groupAwaitingPayment": "Order {number}: waiting for the shop to confirm your payment.",
+  "@groupAwaitingPayment": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "groupPayEnded": "The time to pay has ended.",
+  "@groupPayEnded": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupOrderCancelled": "Not paid within 24 hours, so the order was cancelled.",
+  "@groupOrderCancelled": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupSoldOut": "It sold out before your order was made. You weren't charged.",
+  "@groupSoldOut": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupUnavailable": "It isn't available any more, so no order was made. You weren't charged.",
+  "@groupUnavailable": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupFailedNote": "Not enough people joined in time. You weren't charged.",
+  "@groupFailedNote": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupPaidMessage": "Paid. Thank you!",
+  "@groupPaidMessage": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupNotPaidMessage": "Not paid yet. You can pay from My groups.",
+  "@groupNotPaidMessage": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "groupProgressSemantics": "Group: {members} of {size} joined",
+  "@groupProgressSemantics": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.",
+    "placeholders": {
+      "members": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "groupPlaceHint": "Your order goes here once the group is full.",
+  "@groupPlaceHint": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
+  },
+  "shopLiveTitle": "Live shopping",
+  "@shopLiveTitle": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveNowBadge": "Live now",
+  "@shopLiveNowBadge": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveBannerText": "Watch and shop the products as we show them.",
+  "@shopLiveBannerText": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveBannerWatch": "Watch",
+  "@shopLiveBannerWatch": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveBannerNext": "Next live: {when}",
+  "@shopLiveBannerNext": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "shopLiveBannerDetails": "Details",
+  "@shopLiveBannerDetails": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveStartsIn": "Starts in",
+  "@shopLiveStartsIn": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveStartsAt": "Starts {when}",
+  "@shopLiveStartsAt": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "shopLiveStartingSoon": "Starting soon",
+  "@shopLiveStartingSoon": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveUnitDays": "days",
+  "@shopLiveUnitDays": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveUnitHours": "hours",
+  "@shopLiveUnitHours": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveUnitMinutes": "min",
+  "@shopLiveUnitMinutes": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveUnitSeconds": "sec",
+  "@shopLiveUnitSeconds": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveRemindMe": "Remind me",
+  "@shopLiveRemindMe": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveRemindSignIn": "Sign in to be reminded",
+  "@shopLiveRemindSignIn": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveReminded": "We'll remind you",
+  "@shopLiveReminded": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveRemindedHint": "You'll get a notification when it starts.",
+  "@shopLiveRemindedHint": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveRemindOff": "Don't remind me",
+  "@shopLiveRemindOff": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveNowShowing": "Now showing",
+  "@shopLiveNowShowing": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveProducts": "In this live",
+  "@shopLiveProducts": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveEndedTitle": "This live has ended",
+  "@shopLiveEndedTitle": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveEndedMessage": "You can still shop the products from it.",
+  "@shopLiveEndedMessage": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveCancelledTitle": "This live was cancelled",
+  "@shopLiveCancelledTitle": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveCancelledMessage": "It won't take place. You can still shop its products.",
+  "@shopLiveCancelledMessage": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveOpenOn": "Open on {platform}",
+  "@shopLiveOpenOn": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.",
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "shopLiveVideoSemantics": "The live video: {title}",
+  "@shopLiveVideoSemantics": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "shopLiveMissingTitle": "This live isn't available",
+  "@shopLiveMissingTitle": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
+  },
+  "shopLiveMissingMessage": "It may have been removed. Have a look at the shop instead.",
+  "@shopLiveMissingMessage": {
+    "description": "289.17 A shop's live shopping: its screen with the video and the products shown, the reminder before it starts, and its banner on a Studio page."
   }
 }

@@ -73,6 +73,12 @@
      "icon": null
     },
     {
+     "key": "groups",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
      "key": "memberships",
      "hidden": true,
      "label": {},

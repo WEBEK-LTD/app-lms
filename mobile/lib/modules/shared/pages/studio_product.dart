@@ -20,6 +20,7 @@ import '../../lms/courses/community_widgets.dart' show StarRow;
 import '../../lms/lesson/content/html_content.dart';
 import '../../store/data/cart_controller.dart';
 import '../../store/widgets/boutique_widgets.dart';
+import '../../store/widgets/group_widgets.dart';
 import '../../store/widgets/option_sheet.dart';
 import '../../store/widgets/product_details.dart';
 import '../../store/widgets/product_widgets.dart';
@@ -243,7 +244,31 @@ class StudioProductView extends ConsumerWidget {
           },
         );
       case StudioNodeType.productPrice:
-        return _Price(controller: c, style: style, ink: ink, look: look);
+        final price = _Price(controller: c, style: style, ink: ink, look: look);
+        // 289.16 Its group deal under the price: the group price, the open
+        // group's seats and time left, Join or Leave, Invite friends.
+        final deal = c.product.summary.groupDeal;
+        if (deal == null) return price;
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          // The price where the owner aligned it; the block full width.
+          crossAxisAlignment: switch (node.textAlign) {
+            StudioTextAlign.center => CrossAxisAlignment.center,
+            StudioTextAlign.end => CrossAxisAlignment.end,
+            StudioTextAlign.start => CrossAxisAlignment.start,
+          },
+          children: [
+            price,
+            const SizedBox(height: 14),
+            ProductGroupDealBlock(
+              key: ValueKey('product-group-${deal.id}'),
+              productId: c.product.id,
+              productName: c.product.name,
+              deal: deal,
+              accent: accent,
+            ),
+          ],
+        );
       case StudioNodeType.productVariants:
         return _Variants(
           controller: c,

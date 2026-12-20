@@ -14130,4 +14130,360 @@ class AppLocalizationsEn extends AppLocalizations {
   String boutiqueSubtotal(String name, String amount) {
     return '$name: $amount';
   }
+
+  @override
+  String offerBuyGetFree(int buy, int get) {
+    return 'Buy $buy, get $get free';
+  }
+
+  @override
+  String offerBuyGetPercent(int buy, int get, int percent) {
+    return 'Buy $buy, get $get at $percent% off';
+  }
+
+  @override
+  String offerSaving(String offer, String amount) {
+    return '$offer: you save $amount';
+  }
+
+  @override
+  String get wheelTitle => 'Spin the wheel';
+
+  @override
+  String get wheelBannerText => 'Win a discount code for your next order.';
+
+  @override
+  String get wheelBannerButton => 'Spin';
+
+  @override
+  String get wheelRuleOnce =>
+      'One spin. Every prize is a discount code for one order.';
+
+  @override
+  String get wheelRuleDay =>
+      'One spin a day. Every prize is a discount code for one order.';
+
+  @override
+  String get wheelRuleWeek =>
+      'One spin a week. Every prize is a discount code for one order.';
+
+  @override
+  String get wheelSpin => 'Spin';
+
+  @override
+  String get wheelSignIn => 'Sign in to spin';
+
+  @override
+  String wheelNextSpin(String when) {
+    return 'Next spin: $when';
+  }
+
+  @override
+  String get wheelNoMoreSpins => 'You\'ve had your spin.';
+
+  @override
+  String wheelWon(String label) {
+    return 'You won: $label';
+  }
+
+  @override
+  String get wheelNoPrizeTitle => 'No prize this time';
+
+  @override
+  String get wheelNoPrizeMessage => 'Thanks for playing.';
+
+  @override
+  String wheelPercentOff(int percent) {
+    return '$percent% off your order';
+  }
+
+  @override
+  String wheelAmountOff(String amount) {
+    return '$amount off your order';
+  }
+
+  @override
+  String wheelMinOrder(String amount) {
+    return 'On orders of $amount or more';
+  }
+
+  @override
+  String get wheelYourCode => 'Your code';
+
+  @override
+  String wheelCodeUntil(String date) {
+    return 'For one order, until $date';
+  }
+
+  @override
+  String get wheelCodeExpired => 'This code has expired.';
+
+  @override
+  String get wheelCopy => 'Copy';
+
+  @override
+  String get wheelCopied => 'Code copied';
+
+  @override
+  String get wheelUseInCart => 'Use in cart';
+
+  @override
+  String get wheelClosedTitle => 'The wheel is resting';
+
+  @override
+  String get wheelClosedMessage =>
+      'There\'s no wheel to spin right now. Check back soon.';
+
+  @override
+  String get wheelLastPrize => 'Your latest prize';
+
+  @override
+  String wheelSemantics(String labels) {
+    return 'Prize wheel: $labels';
+  }
+
+  @override
+  String get groupBuyTitle => 'Buy together';
+
+  @override
+  String groupPricePill(String price) {
+    return 'Group price $price';
+  }
+
+  @override
+  String groupUsualPrice(String price) {
+    return 'Usual price $price';
+  }
+
+  @override
+  String groupJoinedOf(int members, int size) {
+    return '$members of $size joined';
+  }
+
+  @override
+  String groupPlacesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more to go',
+      one: '1 more to go',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groupEndsIn(String time) {
+    return 'Ends in $time';
+  }
+
+  @override
+  String groupStartHint(int size) {
+    return 'Start the group. When $size people join, each one gets this price.';
+  }
+
+  @override
+  String get groupHowItWorks =>
+      'Joining is free. When the group is full, you get an order at this price to pay within 24 hours. If it doesn\'t fill in time, nothing is charged.';
+
+  @override
+  String get groupJoin => 'Join the group';
+
+  @override
+  String get groupSignInToJoin => 'Sign in to join';
+
+  @override
+  String groupYouAreIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You\'re in the group with $count items',
+      one: 'You\'re in the group with 1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupLeave => 'Leave the group';
+
+  @override
+  String get groupJoinedMessage =>
+      'You\'re in! We\'ll tell you when the group is full.';
+
+  @override
+  String get groupLeftMessage => 'You left the group.';
+
+  @override
+  String get groupCompleteMessage =>
+      'The group is full! Pay your order within 24 hours.';
+
+  @override
+  String get groupInvite => 'Invite friends';
+
+  @override
+  String get myGroups => 'My groups';
+
+  @override
+  String get myGroupsEmptyTitle => 'No groups yet';
+
+  @override
+  String get myGroupsEmptyMessage =>
+      'Join a group on a product with a group price, and it shows here.';
+
+  @override
+  String get groupStatusOpen => 'Open';
+
+  @override
+  String get groupStatusComplete => 'Complete';
+
+  @override
+  String get groupStatusFailed => 'Didn\'t complete';
+
+  @override
+  String groupPay(String amount) {
+    return 'Pay $amount';
+  }
+
+  @override
+  String groupPayBy(String when) {
+    return 'Pay by $when';
+  }
+
+  @override
+  String groupPaid(String number) {
+    return 'Paid · order $number';
+  }
+
+  @override
+  String groupAwaitingPayment(String number) {
+    return 'Order $number: waiting for the shop to confirm your payment.';
+  }
+
+  @override
+  String get groupPayEnded => 'The time to pay has ended.';
+
+  @override
+  String get groupOrderCancelled =>
+      'Not paid within 24 hours, so the order was cancelled.';
+
+  @override
+  String get groupSoldOut =>
+      'It sold out before your order was made. You weren\'t charged.';
+
+  @override
+  String get groupUnavailable =>
+      'It isn\'t available any more, so no order was made. You weren\'t charged.';
+
+  @override
+  String get groupFailedNote =>
+      'Not enough people joined in time. You weren\'t charged.';
+
+  @override
+  String get groupPaidMessage => 'Paid. Thank you!';
+
+  @override
+  String get groupNotPaidMessage => 'Not paid yet. You can pay from My groups.';
+
+  @override
+  String groupProgressSemantics(int members, int size) {
+    return 'Group: $members of $size joined';
+  }
+
+  @override
+  String get groupPlaceHint => 'Your order goes here once the group is full.';
+
+  @override
+  String get shopLiveTitle => 'Live shopping';
+
+  @override
+  String get shopLiveNowBadge => 'Live now';
+
+  @override
+  String get shopLiveBannerText =>
+      'Watch and shop the products as we show them.';
+
+  @override
+  String get shopLiveBannerWatch => 'Watch';
+
+  @override
+  String shopLiveBannerNext(String when) {
+    return 'Next live: $when';
+  }
+
+  @override
+  String get shopLiveBannerDetails => 'Details';
+
+  @override
+  String get shopLiveStartsIn => 'Starts in';
+
+  @override
+  String shopLiveStartsAt(String when) {
+    return 'Starts $when';
+  }
+
+  @override
+  String get shopLiveStartingSoon => 'Starting soon';
+
+  @override
+  String get shopLiveUnitDays => 'days';
+
+  @override
+  String get shopLiveUnitHours => 'hours';
+
+  @override
+  String get shopLiveUnitMinutes => 'min';
+
+  @override
+  String get shopLiveUnitSeconds => 'sec';
+
+  @override
+  String get shopLiveRemindMe => 'Remind me';
+
+  @override
+  String get shopLiveRemindSignIn => 'Sign in to be reminded';
+
+  @override
+  String get shopLiveReminded => 'We\'ll remind you';
+
+  @override
+  String get shopLiveRemindedHint =>
+      'You\'ll get a notification when it starts.';
+
+  @override
+  String get shopLiveRemindOff => 'Don\'t remind me';
+
+  @override
+  String get shopLiveNowShowing => 'Now showing';
+
+  @override
+  String get shopLiveProducts => 'In this live';
+
+  @override
+  String get shopLiveEndedTitle => 'This live has ended';
+
+  @override
+  String get shopLiveEndedMessage => 'You can still shop the products from it.';
+
+  @override
+  String get shopLiveCancelledTitle => 'This live was cancelled';
+
+  @override
+  String get shopLiveCancelledMessage =>
+      'It won\'t take place. You can still shop its products.';
+
+  @override
+  String shopLiveOpenOn(String platform) {
+    return 'Open on $platform';
+  }
+
+  @override
+  String shopLiveVideoSemantics(String title) {
+    return 'The live video: $title';
+  }
+
+  @override
+  String get shopLiveMissingTitle => 'This live isn\'t available';
+
+  @override
+  String get shopLiveMissingMessage =>
+      'It may have been removed. Have a look at the shop instead.';
 }

@@ -8,6 +8,7 @@ import { formatCents } from "@/lib/catalog/money";
 import { rateText } from "@/lib/money/rates";
 import { fulfilmentOf } from "@/lib/catalog/fulfilment";
 import { optionsText } from "@/lib/catalog/options";
+import { offerLabel } from "@/lib/catalog/offers";
 import { cityOptionalFor, scheduledText } from "@/lib/catalog/payment";
 import { checkoutAccount, orderNumber, payLinkExpired } from "@/lib/catalog/settings";
 import { manualChoices } from "@/lib/catalog/manual";
@@ -119,6 +120,15 @@ export default async function PayPage({
               <span className="shrink-0">{money(line.unitCents * line.quantity)}</span>
             </li>
           ))}
+          {/* 289.14 Each "Buy X, get Y" offer, before the coupon. */}
+          {(order.offers ?? [])
+            .filter((o) => o.cents > 0)
+            .map((o) => (
+              <li key={`offer-${o.offerId}`} className="flex justify-between gap-3 text-[15px]" data-pay-offer={o.offerId}>
+                <span>{offerLabel(o, lang)}</span>
+                <span>-{money(o.cents)}</span>
+              </li>
+            ))}
           {/* 91.1 The coupon applied. */}
           {order.discountCents ? (
             <li className="flex justify-between gap-3 text-[15px]">

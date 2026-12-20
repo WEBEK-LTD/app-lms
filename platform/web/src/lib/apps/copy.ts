@@ -232,7 +232,7 @@ export const COPIERS: { tables: string[]; copy: Copier }[] = [
     },
   },
   {
-    tables: ["catalog_categories", "catalog_products", "catalog_coupons", "store_flash_sales", "store_gift_occasions"],
+    tables: ["catalog_categories", "catalog_products", "catalog_coupons", "store_flash_sales", "store_gift_occasions", "store_offers"],
     copy: async (ctx) => {
       const { store, now } = ctx;
       const to = ctx.to.id;
@@ -252,7 +252,10 @@ export const COPIERS: { tables: string[]; copy: Copier }[] = [
         if (!p.addonFor || p.addonFor.offerWith === "all") continue;
         await store.updateCatalogProduct(to, idIn(ctx, "catalog_products", p.id)!, { addonFor: { ...p.addonFor, categoryIds: idsIn(ctx, "catalog_categories", p.addonFor.categoryIds), productIds: idsIn(ctx, "catalog_products", p.addonFor.productIds) } }, now);
       }
+      // 289.15 The codes customers won on the spin wheel are theirs, as their spins are: a copy starts without them.
+      const won = new Set(await store.listStoreWheelCouponIds(ctx.from.id));
       for (const c of oldestFirst(await store.listCatalogCoupons(ctx.from.id))) {
+        if (won.has(c.id)) continue;
         if (await store.createCatalogCoupon({ ...omit(c, "id", "usedCount"), appId: to })) count(ctx, "catalog_coupons");
       }
       for (const f of oldestFirst(await store.listFlashSales(ctx.from.id))) {
@@ -262,6 +265,47 @@ export const COPIERS: { tables: string[]; copy: Copier }[] = [
       for (const g of oldestFirst(await store.listGiftOccasions(ctx.from.id))) {
         await store.createGiftOccasion(u(ctx, { ...omit(g, "id"), appId: to }));
         count(ctx, "store_gift_occasions");
+      }
+      // 289.14 Its offers, on the copy's products and category (one whose products or category weren't copied applies to none).
+      for (const o of oldestFirst(await store.listStoreOffers(ctx.from.id))) {
+        await store.createStoreOffer({ ...omit(o, "id"), appId: to, productIds: idsIn(ctx, "catalog_products", o.productIds), categoryId: idIn(ctx, "catalog_categories", o.categoryId), createdAt: now, updatedAt: now });
+        count(ctx, "store_offers");
+      }
+    },
+  },
+  {
+    // 289.16 Its group deals, on the copy's products (one whose product wasn't copied stays behind); their groups are the orders'.
+    tables: ["store_group_deals"],
+    copy: async (ctx) => {
+      for (const deal of oldestFirst(await ctx.store.listStoreGroupDeals(ctx.from.id))) {
+        const productId = idIn(ctx, "catalog_products", deal.productId);
+        if (productId === null) continue;
+        await ctx.store.createStoreGroupDeal({ ...omit(deal, "id"), appId: ctx.to.id, productId, createdAt: ctx.now, updatedAt: ctx.now });
+        count(ctx, "store_group_deals");
+      }
+    },
+  },
+  {
+    // 289.15 The shop's spin wheel: its setup as it is (its spins and the codes won are the customers').
+    tables: ["store_wheels"],
+    copy: async (ctx) => {
+      const wheel = await ctx.store.getStoreWheel(ctx.from.id);
+      if (!wheel) return;
+      await ctx.store.saveStoreWheel({ ...wheel, appId: ctx.to.id, updatedAt: ctx.now });
+      count(ctx, "store_wheels");
+    },
+  },
+  {
+    // 289.17 The shop's lives, on the copy's products and Media library picture (the customers' reminders stay theirs).
+    tables: ["store_lives"],
+    copy: async (ctx) => {
+      for (const live of oldestFirst(await ctx.store.listStoreLives(ctx.from.id))) {
+        const productIds = idsIn(ctx, "catalog_products", live.productIds);
+        const pinned = idIn(ctx, "catalog_products", live.pinnedProductId);
+        // Its cover, the copy's own file of the Media library (none when the file wasn't copied).
+        const coverMediaId = live.coverMediaId ? (ctx.uuids.get(live.coverMediaId.toLowerCase()) ?? null) : null;
+        await ctx.store.createStoreLive({ ...omit(live, "id"), appId: ctx.to.id, productIds, pinnedProductId: pinned, coverMediaId, createdAt: ctx.now, updatedAt: ctx.now });
+        count(ctx, "store_lives");
       }
     },
   },

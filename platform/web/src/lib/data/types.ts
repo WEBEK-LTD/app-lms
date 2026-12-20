@@ -1757,6 +1757,204 @@ export interface StoreFlashSale {
   updatedAt: Date;
 }
 
+/** 289.15 What a slice of the spin wheel gives: a share off, an amount off, or no prize this time. */
+export type StoreWheelPrizeKind = "percent" | "amount" | "none";
+
+/** 289.15 How often a customer may spin: once ever, once a day (24 hours) or once a week (7 days). */
+export type StoreWheelFrequency = "once" | "day" | "week";
+
+/** 289.15 One slice of the wheel, as the owner set it. */
+export interface StoreWheelSlice {
+  /** What the wheel shows on it ("10% off"). */
+  label: string;
+  kind: StoreWheelPrizeKind;
+  /** 1–100 for a share, cents for an amount, 0 for no prize. */
+  value: number;
+  /** The won code's minimum order (cents); null: none (and always for no prize). */
+  minOrderCents: number | null;
+  /** Its chance against the other slices' (1–1000); never sent to the app. */
+  weight: number;
+}
+
+/**
+ * 289.15 A shop's spin wheel (one per app, Store › Spin wheel): 4 to 8
+ * slices, how often a customer may spin, how long a won code is valid and
+ * the days it is open. A win is one of the shop's coupons (91.1), made for
+ * the customer: a code of its own, one use.
+ */
+export interface StoreWheel {
+  appId: string;
+  enabled: boolean;
+  slices: StoreWheelSlice[];
+  frequency: StoreWheelFrequency;
+  /** How many days a won code is valid (1–90). */
+  codeDays: number;
+  /** The first and last day customers may spin ("2026-12-01", UTC days as a coupon's); null: no limit. */
+  startsOn: string | null;
+  endsOn: string | null;
+  updatedAt: Date;
+}
+
+/** 289.15 A customer's spin of the wheel, and what it gave them. */
+export interface StoreWheelSpin {
+  id: number;
+  appId: string;
+  userId: number;
+  /** The customer's spins so far, this one included (1, 2…): one row each, so two at the same moment can't both pass. */
+  turn: number;
+  sliceIndex: number;
+  /** The slice as it was when it was spun. */
+  prize: Pick<StoreWheelSlice, "label" | "kind" | "value" | "minOrderCents">;
+  /** The coupon made for a win; null for no prize (or once its coupon is deleted). */
+  couponId: number | null;
+  code: string | null;
+  expiresAt: Date | null;
+  createdAt: Date;
+}
+
+/** 289.17 Where a shop's live is streamed: YouTube or Facebook (Yallapp hosts no video and pays no streaming service). */
+export type StoreLivePlatform = "youtube" | "facebook";
+
+/**
+ * 289.17 A shop's live (Store › Live): the owner goes live on YouTube or
+ * Facebook, and the app shows that video with the live's products under it,
+ * each with its buy button. It is scheduled until its start, live from then
+ * and ended once the owner presses End (or 12 hours after its start).
+ */
+export interface StoreLive {
+  id: number;
+  appId: string;
+  title: string;
+  platform: StoreLivePlatform;
+  /** The video's link as the server checked and kept it (https, on YouTube's or Facebook's own address). */
+  videoUrl: string;
+  /** The video's id on its platform: YouTube's 11 characters, Facebook's number or an fb.watch code. */
+  videoId: string;
+  /** When it is planned to start (what the app counts down to). */
+  startsAt: Date;
+  /** When the owner pressed Go live; null: not yet (it isn't on until then). */
+  startedAt: Date | null;
+  /** When the owner pressed End; null: it ends by itself 12 hours after it went live (or after its planned start, when it never did). */
+  endedAt: Date | null;
+  /** When the owner cancelled it before it went live; null: not cancelled. */
+  cancelledAt: Date | null;
+  /** Its products in the owner's order: up to 30, the shop's own. */
+  productIds: number[];
+  /** The product shown now ("Now showing"), one of its products; null: none. */
+  pinnedProductId: number | null;
+  /** Its cover: a picture of the app's Media library (its ID); null: none. */
+  coverMediaId: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+/** 289.17 A signed-in customer's "Remind me" of a live: one push when it starts. */
+export interface StoreLiveReminder {
+  id: number;
+  appId: string;
+  liveId: number;
+  userId: number;
+  createdAt: Date;
+  /** When the reminder went (taken by one run of the frequent job); null: not yet. */
+  notifiedAt: Date | null;
+}
+
+/**
+ * 289.16 A group deal of a shop without a website (Store › Group deals):
+ * one product, or one of its variants, at a group price once `size`
+ * customers join the same group within `hours` of its start. One group is
+ * open at a time; joining is free and each member pays only once the group
+ * is complete (lib/catalog/groups.ts).
+ */
+export interface StoreGroupDeal {
+  id: number;
+  appId: string;
+  productId: number;
+  /** The variant it is on, for a product with variants; null otherwise. */
+  variantId: number | null;
+  /** What each unit costs in a complete group (cents), below the product's price. */
+  priceCents: number;
+  /** How many customers complete a group (2–50). */
+  size: number;
+  /** How long a group stays open, in hours (1 to 336, 14 days). */
+  hours: number;
+  /** Groups start from that day (00:00 UTC, as a coupon's); null: from when it is made. */
+  startsAt: Date | null;
+  /** Groups end by the end of that day (23:59:59 UTC); null: no end. */
+  endsAt: Date | null;
+  active: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+/** 289.16 A group is open until it completes (`size` members) or its time ends without them (failed). */
+export type StoreGroupStatus = "open" | "complete" | "failed";
+
+/**
+ * 289.16 One group of a deal: its terms as they were when it opened (the
+ * product, the price, the size), when it ends, and how it ended.
+ * `memberCount` is read from its members, never written.
+ */
+export interface StoreGroup {
+  id: number;
+  appId: string;
+  dealId: number;
+  productId: number;
+  variantId: number | null;
+  priceCents: number;
+  size: number;
+  status: StoreGroupStatus;
+  startedAt: Date;
+  endsAt: Date;
+  /** When it completed or failed; null while open. */
+  closedAt: Date | null;
+  /** When its members' orders were made or they were told it failed; null until then (each group settled once). */
+  settledAt: Date | null;
+  memberCount: number;
+}
+
+/** 289.16 What a member got when their group completed: an order, or none because the product ran out or isn't sold any more. */
+export type StoreGroupMemberOutcome = "ordered" | "out_of_stock" | "unavailable";
+
+/** 289.16 A customer in a group (once per group), with how many they want and, once it completed, their order. */
+export interface StoreGroupMember {
+  id: number;
+  appId: string;
+  groupId: number;
+  userId: number;
+  /** 1 to 5. */
+  quantity: number;
+  /** The app's language when they joined, for their order and what they are told. */
+  lang: string | null;
+  joinedAt: Date;
+  /** Null while the group is open, or when it failed. */
+  outcome: StoreGroupMemberOutcome | null;
+  orderId: number | null;
+  /**
+   * Where their order goes, as the checkout reads it (`OrderDelivery.place`),
+   * when the shop prices shipping by place or weight or delivers to some
+   * places only; null: flat shipping (or a product that doesn't ship).
+   */
+  place: StoreGroupPlace | null;
+}
+
+/** 289.16 A member's place: the country, the city, the pin (each null when not asked). */
+export type StoreGroupPlace = NonNullable<OrderDelivery["place"]>;
+
+/** 289.16 What a join did (lib/data/store.ts `joinStoreGroup`). */
+export type StoreGroupJoin =
+  | {
+      ok: true;
+      group: StoreGroup;
+      member: StoreGroupMember;
+      /** The group became complete with this member. */
+      completed: boolean;
+      /** An open group whose time had ended, failed on the way (the join started a new one). */
+      expired: StoreGroup | null;
+    }
+  | { ok: false; reason: "member"; group: StoreGroup; expired: StoreGroup | null }
+  | { ok: false; reason: "no_deal" };
+
 /**
  * 131 A checkout started in the app of a shop on a connected platform with a
  * delivery day or gift details: kept so a slot's capacity counts it and the
@@ -2316,6 +2514,8 @@ export interface CatalogOrderLine {
   bouquet?: BouquetPart;
   /** 289 The boutique that sells it (from the product at checkout); null or missing: the store's own. */
   vendorId?: number | null;
+  /** 289.14 What "Buy X, get Y" offers took off this line (some of its units; `CatalogOrder.offers` says which); missing: nothing. */
+  offerCents?: number;
 }
 
 /** 289 Where a boutique's part of a store order is: it moves new → preparing → shipped → delivered, or is cancelled before it ships. */
@@ -2444,6 +2644,24 @@ export interface CatalogOrder {
   stageRefund?: OrderStageRefund | null;
   /** 289 Each boutique's part (its lines' subtotal, the owner's commission, its status), in the cart's order; null or missing: no boutique lines. */
   vendorParts?: CatalogVendorPart[] | null;
+  /**
+   * 289.14 The "Buy X, get Y" offers applied, each with what it took off the
+   * subtotal (before the coupon, which took its share of what was left);
+   * null or missing: none.
+   */
+  offers?: OrderOffer[] | null;
+  /**
+   * 289.16 The group deal it was made for when its group completed: the
+   * group and the deal. The customer has 24 hours to pay it (its pay link
+   * lasts that long); null or missing: an ordinary order.
+   */
+  groupBuy?: OrderGroupBuy | null;
+}
+
+/** 289.16 The group an order was made for (lib/catalog/groups.ts). */
+export interface OrderGroupBuy {
+  groupId: number;
+  dealId: number;
 }
 
 /**
@@ -2587,6 +2805,52 @@ export interface CatalogCoupon {
   startsAt?: Date | null;
   /** 131 Shown in the app (the coupon element, `GET /store/coupons`); missing: false. */
   public?: boolean;
+}
+
+/** 289.14 What a "Buy X, get Y" offer applies to: chosen products, one category (and its sub-categories), or every product. */
+export type StoreOfferScope = "products" | "category" | "all";
+
+/**
+ * 289.14 A "Buy X, get Y" offer of a shop without a website: buy `buy`
+ * units, get `get` more free (`percent` 100) or a share off. It applies by
+ * itself in the cart (no code), the cheapest qualifying units discounted,
+ * before a coupon (lib/catalog/offers.ts).
+ */
+export interface StoreOffer {
+  id: number;
+  appId: string;
+  /** 2–10 units bought. */
+  buy: number;
+  /** 1–10 units got. */
+  get: number;
+  /** 1–100 off each unit got; 100: free. */
+  percent: number;
+  scope: StoreOfferScope;
+  /** Its products (`scope` "products"); empty otherwise. */
+  productIds: number[];
+  /** Its category (`scope` "category"); null otherwise. */
+  categoryId: number | null;
+  /** On from that day (00:00 UTC, as a coupon's); null: from when it is made. */
+  startsAt: Date | null;
+  /** On until that day ends (23:59:59 UTC, as a coupon's); null: no end. */
+  endsAt: Date | null;
+  active: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+/** 289.14 An offer's terms (an order keeps them as they were). */
+export type StoreOfferTerms = Pick<StoreOffer, "buy" | "get" | "percent">;
+
+/**
+ * 289.14 An offer applied to an order: its terms then, what it took off,
+ * and from which lines (their index in `CatalogOrder.lines`), how many of
+ * each line's units and what it took off each line.
+ */
+export interface OrderOffer extends StoreOfferTerms {
+  offerId: number;
+  cents: number;
+  lines: { line: number; units: number; cents: number }[];
 }
 
 /**

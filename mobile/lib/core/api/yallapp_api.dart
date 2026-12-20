@@ -799,6 +799,51 @@ abstract class YallappApi {
   /// 289 One boutique (`GET /store/vendors/{id}`); not found when it is gone.
   Future<StoreVendor> getStoreVendor(int vendorId);
 
+  /// 289.15 The shop's spin wheel (`GET /store/wheel`): its slices without
+  /// their chances, and whether the signed-in customer can spin now; not
+  /// found for a shop without one (and an older server).
+  Future<StoreWheel> getStoreWheel();
+
+  /// 289.15 Spins the wheel (`POST /me/wheel/spin`): the server picks the
+  /// slice and makes the prize's code. Throws `already_spun` (409, with
+  /// `details.next_spin_at`), `wheel_closed` (409) and `rate_limited` (429).
+  Future<WheelSpin> spinStoreWheel();
+
+  /// 289.16 A group of a group deal (`GET /store/groups/{id}`), with the
+  /// signed-in customer's part when they are in it.
+  Future<StoreGroup> getStoreGroup(int groupId);
+
+  /// 289.16 The customer's groups, the newest first (`GET /me/groups`).
+  Future<List<StoreGroup>> listMyGroups();
+
+  /// 289.16 Joins a deal's open group, or starts one (`POST /me/groups`):
+  /// free; the group as it is now (complete when this filled it, with the
+  /// customer's order to pay). Throws `already_joined`, `deal_closed`,
+  /// `not_available`, `out_of_stock` (409) and `rate_limited` (429).
+  Future<StoreGroup> joinGroup({
+    required int dealId,
+    int quantity = 1,
+    DeliveryPlace? place,
+  });
+
+  /// 289.16 Leaves an open group (`DELETE /me/groups/{id}`): the group as
+  /// it is now, null when it was left empty. Throws `group_closed` (409).
+  Future<StoreGroup?> leaveGroup(int groupId);
+
+  /// 289.17 The shop's lives (`GET /store/lives`): live now first, then the
+  /// upcoming, then the last few ended; whether the signed-in customer asked
+  /// to be reminded of each. Not found, or none, for a shop without them.
+  Future<StoreLives> getStoreLives();
+
+  /// 289.17 One live (`GET /store/lives/{id}`): its player, its products and,
+  /// while it is on, the product the owner shows now.
+  Future<StoreLive> getStoreLive(int id);
+
+  /// 289.17 "Remind me" when a live starts ([on]), or not
+  /// (`POST`/`DELETE /me/lives/{id}/reminder`): whether the customer will be
+  /// reminded. Throws `live_started` and `live_ended` (409).
+  Future<bool> setLiveReminder(int id, {required bool on});
+
   /// 211 Sends a trade-in request (the old device, its grade and how to
   /// reach the customer); the answer is the shop's estimate, formatted.
   /// `invalid_answers` carries a message for each field to change.
@@ -2736,6 +2781,76 @@ class HttpYallappApi implements YallappApi {
     (json) =>
         StoreVendor.tryParse(json['vendor']) ??
         (throw const FormatException('vendor')),
+  );
+
+  @override
+  Future<StoreWheel> getStoreWheel() =>
+      // Signed in when the customer is: whether they can spin, their last spin.
+      _get('/store/wheel', _optional, StoreWheel.fromJson);
+
+  @override
+  Future<WheelSpin> spinStoreWheel() => _send(
+    'POST',
+    '/me/wheel/spin',
+    _required,
+    (data) => WheelSpin.fromJson(asJson(data)),
+    body: const <String, Object?>{},
+  );
+
+  @override
+  Future<StoreGroup> getStoreGroup(int groupId) =>
+      // Signed in when the customer is: their part of it.
+      _get('/store/groups/$groupId', _optional, StoreGroup.fromJson);
+
+  @override
+  Future<List<StoreGroup>> listMyGroups() =>
+      _get('/me/groups', _required, StoreGroup.listFrom);
+
+  @override
+  Future<StoreGroup> joinGroup({
+    required int dealId,
+    int quantity = 1,
+    DeliveryPlace? place,
+  }) => _send(
+    'POST',
+    '/me/groups',
+    _required,
+    (data) => StoreGroup.fromJson(asJson(data)),
+    body: {
+      'deal_id': dealId,
+      'quantity': quantity,
+      // Where the order goes, as at checkout (`ProductGroupDeal.needs_place`).
+      if (place != null && !place.isEmpty) 'place': place.toJson(),
+    },
+  );
+
+  @override
+  Future<StoreGroup?> leaveGroup(int groupId) => _send(
+    'DELETE',
+    '/me/groups/$groupId',
+    _required,
+    (data) => switch (asJson(data)['group']) {
+      final Map group => StoreGroup.fromJson(asJson(group)),
+      _ => null,
+    },
+  );
+
+  @override
+  Future<StoreLives> getStoreLives() =>
+      // Signed in when the customer is: the lives they asked to be reminded of.
+      _get('/store/lives', _optional, StoreLives.fromJson);
+
+  @override
+  Future<StoreLive> getStoreLive(int id) =>
+      _get('/store/lives/$id', _optional, StoreLive.fromJson);
+
+  @override
+  Future<bool> setLiveReminder(int id, {required bool on}) => _send(
+    on ? 'POST' : 'DELETE',
+    '/me/lives/$id/reminder',
+    _required,
+    (data) => boolOr(asJson(data), 'reminded', on),
+    body: on ? const <String, Object?>{} : null,
   );
 
   @override

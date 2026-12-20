@@ -68,6 +68,12 @@
      "icon": null
     },
     {
+     "key": "groups",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
      "key": "certificates",
      "hidden": true,
      "label": {},

@@ -21,6 +21,9 @@ import { ShopifyConnector } from "./shopify";
 import type { Connector } from "./types";
 import { withStoreExtras } from "../../selling/store";
 import { shopFeaturesOn, withShopFeatures, type ShopFeaturesDeps } from "../../selling/shop-features";
+import { withStoreWheel } from "../../catalog/wheel";
+import { withStoreLives } from "../../catalog/lives";
+import { withStoreGroups } from "../../catalog/groups";
 
 export const context = (appId: string) => `app:connector:${appId}`;
 
@@ -116,10 +119,22 @@ export function connectorFor(
   // 131 A store on a connected platform gets the delivery days, gifts, flash sales and the coupons shown in the app.
   const connector = source && app.appType === "store" && (app.connector?.kind === "shopify" || app.connector?.kind === "platform") ? withStoreExtras(source, { store: deps.store, app }) : source;
   // 212 Every store, wherever its products are: the wishlist, reviews with photos and back in stock.
-  if (connector && shopFeaturesOn(app)) {
-    return withShopFeatures(connector, { store: deps.store, app, platformUrl: deps.platformUrl, uploads: deps.uploads, onReview: deps.onProductReview });
-  }
-  return connector;
+  const featured = connector && shopFeaturesOn(app) ? withShopFeatures(connector, { store: deps.store, app, platformUrl: deps.platformUrl, uploads: deps.uploads, onReview: deps.onProductReview }) : connector;
+  // 289.15 A shop selling Yallapp's own products: the spin wheel, its prizes the shop's coupons;
+  // 289.17 and its live shopping (the video on YouTube or Facebook, the products its own).
+  const wheel = featured && app.connector?.kind === "catalog" ? withStoreLives(withStoreWheel(featured, { store: deps.store, app }), { store: deps.store, app, platformUrl: deps.platformUrl }) : featured;
+  // 289.16 And group buying (never a restaurant's menu): joining a deal's group, its orders once it completes.
+  return wheel && app.connector?.kind === "catalog" && app.vertical !== "restaurant"
+    ? withStoreGroups(wheel, {
+        store: deps.store,
+        app,
+        platformUrl: deps.platformUrl,
+        boutiques: deps.boutiques !== false,
+        cardPayments: deps.cardPayments,
+        preview: deps.preview,
+        signingSecret: deps.signingSecret,
+      })
+    : wheel;
 }
 
 function sourceConnector(app: App, key: Buffer, deps: Parameters<typeof connectorFor>[2], fetcher: typeof fetch): Connector | null {

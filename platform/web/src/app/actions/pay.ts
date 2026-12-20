@@ -9,6 +9,7 @@ import { formatCents } from "@/lib/catalog/money";
 import { chooseManualPayment, isManualMethod } from "@/lib/catalog/manual";
 import { sendManualOrderMails } from "@/lib/catalog/manual-mail";
 import { checkoutAccount, payLinkExpired } from "@/lib/catalog/settings";
+import { groupOrderInStock } from "@/lib/catalog/group-deals";
 import { sha256Hex } from "@/lib/crypto/tokens";
 import { getStore } from "@/lib/data";
 import { appUrl, encryptionKey, paymentApiUrls, stripeJsUrl } from "@/lib/env";
@@ -83,6 +84,10 @@ async function payActionIn(token: string, _: PayState, formData: FormData): Prom
   // 96.2 Already placed to pay by bank transfer or the owner's own method: its details are on the order's page.
   if (order.manualPayment) redirect(`/pay/${token}/order-received`);
   if (payLinkExpired(order, now)) return { message: "This payment link has expired. Go back to the app and check out again." };
+  // 289.16 A group order: its product still sold, with its quantity in stock, right before it is paid.
+  if (order.groupBuy && !groupOrderInStock(order, await store.getCatalogProduct(order.appId, order.lines[0]?.productId ?? 0))) {
+    return { message: "This product has sold out, so this group order can't be paid." };
+  }
   const app = await store.getAppById(order.appId);
   const method = String(formData.get("method") ?? "card");
   // 134 A connected store's payment in the app is by card only: its platform's order is made once it's paid.

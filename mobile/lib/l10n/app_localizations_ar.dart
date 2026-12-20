@@ -14543,4 +14543,357 @@ class AppLocalizationsAr extends AppLocalizations {
   String boutiqueSubtotal(String name, String amount) {
     return '$name: $amount';
   }
+
+  @override
+  String offerBuyGetFree(int buy, int get) {
+    return 'اشترِ $buy واحصل على $get مجانًا';
+  }
+
+  @override
+  String offerBuyGetPercent(int buy, int get, int percent) {
+    return 'اشترِ $buy واحصل على $get بخصم $percent%';
+  }
+
+  @override
+  String offerSaving(String offer, String amount) {
+    return '$offer: توفّر $amount';
+  }
+
+  @override
+  String get wheelTitle => 'أدر العجلة';
+
+  @override
+  String get wheelBannerText => 'اربح رمز خصم لطلبك القادم.';
+
+  @override
+  String get wheelBannerButton => 'أدر';
+
+  @override
+  String get wheelRuleOnce => 'محاولة واحدة. كل جائزة رمز خصم لطلب واحد.';
+
+  @override
+  String get wheelRuleDay => 'محاولة واحدة كل يوم. كل جائزة رمز خصم لطلب واحد.';
+
+  @override
+  String get wheelRuleWeek =>
+      'محاولة واحدة كل أسبوع. كل جائزة رمز خصم لطلب واحد.';
+
+  @override
+  String get wheelSpin => 'أدر';
+
+  @override
+  String get wheelSignIn => 'سجّل الدخول لتدير العجلة';
+
+  @override
+  String wheelNextSpin(String when) {
+    return 'المحاولة التالية: $when';
+  }
+
+  @override
+  String get wheelNoMoreSpins => 'لقد استخدمت محاولتك.';
+
+  @override
+  String wheelWon(String label) {
+    return 'ربحت: $label';
+  }
+
+  @override
+  String get wheelNoPrizeTitle => 'لا جائزة هذه المرة';
+
+  @override
+  String get wheelNoPrizeMessage => 'شكرًا لمشاركتك.';
+
+  @override
+  String wheelPercentOff(int percent) {
+    return 'خصم $percent% على طلبك';
+  }
+
+  @override
+  String wheelAmountOff(String amount) {
+    return 'خصم $amount على طلبك';
+  }
+
+  @override
+  String wheelMinOrder(String amount) {
+    return 'للطلبات بقيمة $amount أو أكثر';
+  }
+
+  @override
+  String get wheelYourCode => 'رمزك';
+
+  @override
+  String wheelCodeUntil(String date) {
+    return 'لطلب واحد، حتى $date';
+  }
+
+  @override
+  String get wheelCodeExpired => 'انتهت صلاحية هذا الرمز.';
+
+  @override
+  String get wheelCopy => 'نسخ';
+
+  @override
+  String get wheelCopied => 'تم نسخ الرمز';
+
+  @override
+  String get wheelUseInCart => 'استخدمه في السلة';
+
+  @override
+  String get wheelClosedTitle => 'العجلة متوقفة الآن';
+
+  @override
+  String get wheelClosedMessage => 'لا توجد عجلة لتدويرها الآن. عُد قريبًا.';
+
+  @override
+  String get wheelLastPrize => 'آخر جائزة لك';
+
+  @override
+  String wheelSemantics(String labels) {
+    return 'عجلة الجوائز: $labels';
+  }
+
+  @override
+  String get groupBuyTitle => 'اشترِ مع الآخرين';
+
+  @override
+  String groupPricePill(String price) {
+    return 'سعر المجموعة $price';
+  }
+
+  @override
+  String groupUsualPrice(String price) {
+    return 'السعر المعتاد $price';
+  }
+
+  @override
+  String groupJoinedOf(int members, int size) {
+    return 'انضم $members من $size';
+  }
+
+  @override
+  String groupPlacesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بقي $count شخص',
+      many: 'بقي $count شخصًا',
+      few: 'بقي $count أشخاص',
+      two: 'بقي شخصان',
+      one: 'بقي شخص واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groupEndsIn(String time) {
+    return 'تنتهي بعد $time';
+  }
+
+  @override
+  String groupStartHint(int size) {
+    return 'ابدأ المجموعة. حين يصل عدد المنضمين إلى $size يحصل كل منهم على هذا السعر.';
+  }
+
+  @override
+  String get groupHowItWorks =>
+      'الانضمام مجاني. حين تكتمل المجموعة تحصل على طلب بهذا السعر لتدفعه خلال 24 ساعة. وإن لم تكتمل في الوقت المحدد فلن يُخصم منك شيء.';
+
+  @override
+  String get groupJoin => 'انضم إلى المجموعة';
+
+  @override
+  String get groupSignInToJoin => 'سجّل الدخول للانضمام';
+
+  @override
+  String groupYouAreIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أنت في المجموعة بـ$count قطعة',
+      many: 'أنت في المجموعة بـ$count قطعة',
+      few: 'أنت في المجموعة بـ$count قطع',
+      two: 'أنت في المجموعة بقطعتين',
+      one: 'أنت في المجموعة بقطعة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupLeave => 'غادر المجموعة';
+
+  @override
+  String get groupJoinedMessage => 'انضممت! سنخبرك حين تكتمل المجموعة.';
+
+  @override
+  String get groupLeftMessage => 'غادرت المجموعة.';
+
+  @override
+  String get groupCompleteMessage => 'اكتملت المجموعة! ادفع طلبك خلال 24 ساعة.';
+
+  @override
+  String get groupInvite => 'ادعُ أصدقاءك';
+
+  @override
+  String get myGroups => 'مجموعاتي';
+
+  @override
+  String get myGroupsEmptyTitle => 'لا مجموعات بعد';
+
+  @override
+  String get myGroupsEmptyMessage =>
+      'انضم إلى مجموعة على منتج له سعر مجموعة، وستظهر هنا.';
+
+  @override
+  String get groupStatusOpen => 'مفتوحة';
+
+  @override
+  String get groupStatusComplete => 'مكتملة';
+
+  @override
+  String get groupStatusFailed => 'لم تكتمل';
+
+  @override
+  String groupPay(String amount) {
+    return 'ادفع $amount';
+  }
+
+  @override
+  String groupPayBy(String when) {
+    return 'ادفع قبل $when';
+  }
+
+  @override
+  String groupPaid(String number) {
+    return 'مدفوع · الطلب $number';
+  }
+
+  @override
+  String groupAwaitingPayment(String number) {
+    return 'الطلب $number: بانتظار تأكيد المتجر لدفعتك.';
+  }
+
+  @override
+  String get groupPayEnded => 'انتهى وقت الدفع.';
+
+  @override
+  String get groupOrderCancelled => 'لم يُدفع خلال 24 ساعة، فأُلغي الطلب.';
+
+  @override
+  String get groupSoldOut => 'نفد قبل إنشاء طلبك، ولم يُخصم منك شيء.';
+
+  @override
+  String get groupUnavailable =>
+      'لم يعد متاحًا، فلم يُنشأ طلب ولم يُخصم منك شيء.';
+
+  @override
+  String get groupFailedNote =>
+      'لم ينضم عدد كافٍ في الوقت المحدد، ولم يُخصم منك شيء.';
+
+  @override
+  String get groupPaidMessage => 'تم الدفع. شكرًا لك!';
+
+  @override
+  String get groupNotPaidMessage => 'لم يُدفع بعد. يمكنك الدفع من مجموعاتي.';
+
+  @override
+  String groupProgressSemantics(int members, int size) {
+    return 'المجموعة: انضم $members من $size';
+  }
+
+  @override
+  String get groupPlaceHint => 'سيُرسل طلبك إلى هنا حين تكتمل المجموعة.';
+
+  @override
+  String get shopLiveTitle => 'التسوق المباشر';
+
+  @override
+  String get shopLiveNowBadge => 'مباشر الآن';
+
+  @override
+  String get shopLiveBannerText => 'شاهد البث وتسوّق المنتجات ونحن نعرضها.';
+
+  @override
+  String get shopLiveBannerWatch => 'شاهد';
+
+  @override
+  String shopLiveBannerNext(String when) {
+    return 'البث القادم: $when';
+  }
+
+  @override
+  String get shopLiveBannerDetails => 'التفاصيل';
+
+  @override
+  String get shopLiveStartsIn => 'يبدأ بعد';
+
+  @override
+  String shopLiveStartsAt(String when) {
+    return 'يبدأ $when';
+  }
+
+  @override
+  String get shopLiveStartingSoon => 'سيبدأ قريبًا';
+
+  @override
+  String get shopLiveUnitDays => 'يوم';
+
+  @override
+  String get shopLiveUnitHours => 'ساعة';
+
+  @override
+  String get shopLiveUnitMinutes => 'دقيقة';
+
+  @override
+  String get shopLiveUnitSeconds => 'ثانية';
+
+  @override
+  String get shopLiveRemindMe => 'ذكّرني';
+
+  @override
+  String get shopLiveRemindSignIn => 'سجّل الدخول لنذكّرك';
+
+  @override
+  String get shopLiveReminded => 'سنذكّرك';
+
+  @override
+  String get shopLiveRemindedHint => 'سيصلك إشعار عند بدء البث.';
+
+  @override
+  String get shopLiveRemindOff => 'لا تذكّرني';
+
+  @override
+  String get shopLiveNowShowing => 'المعروض الآن';
+
+  @override
+  String get shopLiveProducts => 'في هذا البث';
+
+  @override
+  String get shopLiveEndedTitle => 'انتهى هذا البث';
+
+  @override
+  String get shopLiveEndedMessage => 'ما زال بإمكانك تسوّق منتجاته.';
+
+  @override
+  String get shopLiveCancelledTitle => 'أُلغي هذا البث';
+
+  @override
+  String get shopLiveCancelledMessage =>
+      'لن يُقام هذا البث. ما زال بإمكانك تسوّق منتجاته.';
+
+  @override
+  String shopLiveOpenOn(String platform) {
+    return 'فتح في $platform';
+  }
+
+  @override
+  String shopLiveVideoSemantics(String title) {
+    return 'فيديو البث: $title';
+  }
+
+  @override
+  String get shopLiveMissingTitle => 'هذا البث غير متاح';
+
+  @override
+  String get shopLiveMissingMessage =>
+      'ربما حُذف. يمكنك تصفّح المتجر بدلًا من ذلك.';
 }

@@ -107,6 +107,13 @@ export async function StudioConsole({ context, text, children, notice }: { conte
   const subpages = [
     { href: "/studio/project/catalog/categories", label: t("shop.categories") },
     { href: "/studio/project/catalog/coupons", label: t("shop.coupons") },
+    { href: "/studio/project/catalog/offers", label: t("offers.tab") },
+    // 289.15 The spin wheel.
+    { href: "/studio/project/catalog/wheel", label: t("wheel.tab") },
+    // 289.17 Live shopping.
+    { href: "/studio/project/catalog/lives", label: t("lives.tab") },
+    // 289.16 Group deals.
+    { href: "/studio/project/catalog/groups", label: t("groups.tab") },
     { href: "/studio/project/catalog/delivery", label: t("shop.pickupDelivery") },
     { href: "/studio/project/catalog/settings", label: t("manage.settings") },
     // 175 Products › Import as well.

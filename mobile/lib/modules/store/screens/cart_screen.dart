@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/api/api_exception.dart';
 import '../../../core/api/models/models.dart';
 import '../../../core/auth/auth_controller.dart';
+import '../../../core/format/bidi.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/gate/app_gate.dart';
 import '../../../core/providers.dart';
@@ -17,6 +18,7 @@ import '../../../core/theme/palette.dart';
 import '../../../core/web/web_page_screen.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/common.dart';
+import '../../../core/widgets/offer_widgets.dart';
 import '../../../core/widgets/rates_attribution.dart';
 import '../../lms/data/lms_providers.dart' show ordersProvider;
 import '../data/cart_controller.dart';
@@ -599,6 +601,16 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                           _LineCard(
                             item: items[i],
                             line: i < lines.length ? lines[i] : null,
+                            // 289.14 The offers that discounted it.
+                            offers: [
+                              for (final o
+                                  in value?.offers ?? const <CartOffer>[])
+                                for (final l in o.lines)
+                                  if (l.line == i &&
+                                      i < lines.length &&
+                                      lines[i].productId == l.productId)
+                                    (offer: o, saving: l.saving),
+                            ],
                             withName: items[i].isAddon
                                 ? items
                                       .where(
@@ -889,6 +901,16 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                                   ],
                                 ),
                               ),
+                            // 289.14 What each "Buy X, get Y" offer took
+                            // off, before the coupon.
+                            for (final offer
+                                in value?.offers ?? const <CartOffer>[])
+                              _SumRow(
+                                key: ValueKey('cart-offer-${offer.id}'),
+                                label: cartOfferText(context, offer),
+                                value: takenOffPrice(offer.saving),
+                                color: p.success,
+                              ),
                             // 91.1 The coupon's discount, shipping, taxes and
                             // the total, when the shop knows them.
                             // 161 Each in the customer's currency when the
@@ -962,6 +984,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                               ),
                             if (value?.shownTotal case final total?
                                 when value!.discount != null ||
+                                    value.offers.isNotEmpty ||
                                     value.points?.discount != null ||
                                     value.shipping != null ||
                                     value.tax != null ||
@@ -1351,9 +1374,18 @@ class _CartAddons extends ConsumerWidget {
 }
 
 class _LineCard extends ConsumerWidget {
-  const _LineCard({required this.item, this.line, this.withName});
+  const _LineCard({
+    required this.item,
+    this.line,
+    this.withName,
+    this.offers = const [],
+  });
 
   final CartItem item;
+
+  /// 289.14 The "Buy X, get Y" offers that discounted it, and what each
+  /// saved on it.
+  final List<({CartOffer offer, String saving})> offers;
 
   /// 131 A gift add-on's line: the name of the item it goes with (drawn
   /// smaller, under it).
@@ -1439,6 +1471,29 @@ class _LineCard extends ConsumerWidget {
                       '',
                   style: TextStyle(fontSize: 13, color: p.textSecondary),
                 ),
+                for (final o in offers)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 3),
+                    child: Row(
+                      children: [
+                        AppIcon(AppIcons.gift, size: 14, color: p.success),
+                        const SizedBox(width: 4),
+                        Flexible(
+                          child: Text(
+                            context.l10n.offerSaving(
+                              cartOfferText(context, o.offer),
+                              ltrRun(o.saving),
+                            ),
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: p.success,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 if (quoted?.problem != null) ...[
                   const SizedBox(height: 4),
                   Text(
@@ -1571,6 +1626,7 @@ class _PointsCard extends ConsumerWidget {
 
 class _SumRow extends StatelessWidget {
   const _SumRow({
+    super.key,
     required this.label,
     required this.value,
     this.color,

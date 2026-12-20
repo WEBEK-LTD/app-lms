@@ -187,8 +187,11 @@ export function orderNumber(order: Pick<CatalogOrder, "id">): string {
 /** How long a payment page link works. */
 export const PAY_LINK_MINUTES = 60;
 
-export function payLinkExpired(order: Pick<CatalogOrder, "createdAt">, now: Date): boolean {
-  return now.getTime() - order.createdAt.getTime() > PAY_LINK_MINUTES * 60_000;
+/** 289.16 How long a group order's link works: its members have a day to pay once their group completes. */
+export const GROUP_PAY_LINK_MINUTES = 24 * 60;
+
+export function payLinkExpired(order: Pick<CatalogOrder, "createdAt"> & Partial<Pick<CatalogOrder, "groupBuy">>, now: Date): boolean {
+  return now.getTime() - order.createdAt.getTime() > (order.groupBuy ? GROUP_PAY_LINK_MINUTES : PAY_LINK_MINUTES) * 60_000;
 }
 
 export const ORDER_STATUS_LABELS: Record<CatalogOrder["status"], string> = {

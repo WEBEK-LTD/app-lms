@@ -1111,6 +1111,152 @@ class FakeApi implements YallappApi {
         return StoreVendor.tryParse(json)!;
       });
 
+  /// 289.15 The shop's spin wheel (`GET /store/wheel`); null: not found (a
+  /// shop without one, an older server).
+  Map<String, dynamic>? storeWheel;
+
+  /// 289.15 What the next spins answer, in turn (`POST /me/wheel/spin`).
+  final wheelSpins = <Map<String, dynamic>>[];
+
+  @override
+  Future<StoreWheel> getStoreWheel() => _answer('getStoreWheel', () {
+    final json = storeWheel;
+    if (json == null) {
+      throw const ApiException(
+        code: 'not_found',
+        message: 'Not found.',
+        statusCode: 404,
+      );
+    }
+    return StoreWheel.fromJson(json);
+  });
+
+  @override
+  Future<WheelSpin> spinStoreWheel() => _answer('spinStoreWheel', () {
+    if (wheelSpins.isEmpty) {
+      throw const ApiException(
+        code: 'already_spun',
+        message: "You've already had your spin.",
+        statusCode: 409,
+      );
+    }
+    return WheelSpin.fromJson(wheelSpins.removeAt(0));
+  });
+
+  /// 289.16 Groups by their id (`GET /store/groups/{id}`, `GET /me/groups`:
+  /// those with `me`).
+  final storeGroups = <int, Map<String, dynamic>>{};
+
+  /// 289.16 What the next joins answer, in turn (`POST /me/groups`); an
+  /// [ApiException] in the list is thrown.
+  final groupJoins = <Object>[];
+
+  /// 289.16 The joins asked for: the deal and the quantity.
+  final joinedDeals = <(int, int)>[];
+
+  /// 289.16 Where each join said the order goes (null: not asked).
+  final joinedPlaces = <DeliveryPlace?>[];
+
+  /// 289.16 The groups left (`DELETE /me/groups/{id}`).
+  final leftGroups = <int>[];
+
+  @override
+  Future<StoreGroup> getStoreGroup(int groupId) => _answer('getStoreGroup', () {
+    final json = storeGroups[groupId];
+    if (json == null) {
+      throw const ApiException(
+        code: 'not_found',
+        message: 'Group not found.',
+        statusCode: 404,
+      );
+    }
+    return StoreGroup.fromJson(json);
+  });
+
+  @override
+  Future<List<StoreGroup>> listMyGroups() => _answer('listMyGroups', () {
+    return [
+      for (final json in storeGroups.values)
+        if (json['me'] != null) StoreGroup.fromJson(json),
+    ];
+  });
+
+  @override
+  Future<StoreGroup> joinGroup({
+    required int dealId,
+    int quantity = 1,
+    DeliveryPlace? place,
+  }) => _answer('joinGroup', () {
+    joinedDeals.add((dealId, quantity));
+    joinedPlaces.add(place);
+    if (groupJoins.isEmpty) {
+      throw const ApiException(
+        code: 'deal_closed',
+        message: "This group deal isn't on right now.",
+        statusCode: 409,
+      );
+    }
+    final next = groupJoins.removeAt(0);
+    if (next is ApiException) throw next;
+    final json = next as Map<String, dynamic>;
+    storeGroups[json['id'] as int] = json;
+    return StoreGroup.fromJson(json);
+  });
+
+  @override
+  Future<StoreGroup?> leaveGroup(int groupId) => _answer('leaveGroup', () {
+    leftGroups.add(groupId);
+    final json = storeGroups.remove(groupId);
+    if (json == null) return null;
+    final left = {...json, 'me': null, 'members': (json['members'] as int) - 1};
+    if ((left['members'] as int) <= 0) return null;
+    storeGroups[groupId] = left;
+    return StoreGroup.fromJson(left);
+  });
+
+  /// 289.17 The shop's lives (`GET /store/lives`); null: not found (an
+  /// older server).
+  Map<String, dynamic>? storeLives;
+
+  /// 289.17 Each live as `GET /store/lives/{id}` answers it.
+  final storeLive = <int, Map<String, dynamic>>{};
+
+  /// 289.17 The reminders asked for and taken back, in turn.
+  final liveReminders = <({int id, bool on})>[];
+
+  @override
+  Future<StoreLives> getStoreLives() => _answer('getStoreLives', () {
+    final json = storeLives;
+    if (json == null) {
+      throw const ApiException(
+        code: 'not_found',
+        message: 'Not found.',
+        statusCode: 404,
+      );
+    }
+    return StoreLives.fromJson(json);
+  });
+
+  @override
+  Future<StoreLive> getStoreLive(int id) => _answer('getStoreLive', () {
+    final json = storeLive[id];
+    if (json == null) {
+      throw const ApiException(
+        code: 'not_found',
+        message: 'Live not found.',
+        statusCode: 404,
+      );
+    }
+    return StoreLive.fromJson(json);
+  });
+
+  @override
+  Future<bool> setLiveReminder(int id, {required bool on}) =>
+      _answer('setLiveReminder', () {
+        liveReminders.add((id: id, on: on));
+        return on;
+      });
+
   /// 211 The last trade-in request sent.
   Map<String, String>? lastTradeIn;
 
