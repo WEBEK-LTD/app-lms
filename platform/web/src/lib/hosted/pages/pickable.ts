@@ -57,6 +57,8 @@ export interface PickableEntry {
   line?: string | null;
   /** 131 A product's sale (`ProductSummary.sale`), for a card's `sale` and `was_price` elements and the flash sale. */
   sale?: { was: string; now: string; percentOff: number; endsAt: string | null; remaining: number | null; total: number | null } | null;
+  /** 289.14 A product's "Buy X, get Y" offer (`ProductSummary.offer`), for a card's `offer` element. */
+  offer?: { buy: number; get: number; percent: number } | null;
   /** 211 A product's specs (Yallapp's catalog), for the tech elements on the canvas; missing: none. */
   specs?: { key: string | null; label: string; value: string }[];
 }
@@ -130,8 +132,18 @@ function cardFacts(x: Record<string, unknown>): Omit<PickableEntry, "id" | "titl
     subtitle: text((x.instructor as { name?: unknown } | undefined)?.name) ?? text(x.subtitle) ?? text(x.spec_line),
     rating: typeof x.rating === "number" && x.rating > 0 ? Math.round(x.rating * 10) / 10 : null,
     sale: saleFacts(x.sale),
+    ...(offerFacts(x.offer) ? { offer: offerFacts(x.offer) } : {}),
     ...(Array.isArray(x.specs) && x.specs.length ? { specs: (x.specs as Record<string, unknown>[]).map((sp) => ({ key: text(sp.key), label: String(sp.label ?? ""), value: String(sp.value ?? "") })) } : {}),
   };
+}
+
+/** 289.14 A product's `offer` as the canvas words it. */
+function offerFacts(value: unknown): PickableEntry["offer"] {
+  if (!value || typeof value !== "object") return null;
+  const v = value as Record<string, unknown>;
+  const whole = (n: unknown) => (typeof n === "number" && Number.isInteger(n) && n > 0 ? n : null);
+  const [buy, get, percent] = [whole(v.buy), whole(v.get), whole(v.percent)];
+  return buy && get && percent && percent <= 100 ? { buy, get, percent } : null;
 }
 
 /** 131 A product's `sale` as the canvas draws it. */

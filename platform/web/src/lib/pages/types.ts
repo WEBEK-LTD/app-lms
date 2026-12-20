@@ -222,6 +222,8 @@ export const STUDIO_BINDS = [
   "enrolled",
   // 258 B A course's short line under its name (its format).
   "line",
+  // 289.14 A product's "Buy X, get Y" offer ("Buy 2, get 1 free"); nothing without one.
+  "offer",
 ] as const;
 export const STUDIO_ENTERS = ["none", "fade", "slide_up", "slide_down", "slide_start", "slide_end", "zoom"] as const;
 export const STUDIO_PRESSES = ["none", "shrink", "bounce"] as const;

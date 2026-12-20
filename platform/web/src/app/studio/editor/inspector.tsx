@@ -1704,6 +1704,8 @@ function DataTab(props: Props & { node: StudioNode }) {
               <option value="tag">{t("studio.bindTag")}</option>
               <option value="enrolled">{t("studio.bindEnrolled")}</option>
               <option value="line">{t("studio.bindLine")}</option>
+              {/* 289.14 A product's "Buy X, get Y" offer. */}
+              <option value="offer">{t("studio.bindOffer")}</option>
             </>
           )}
         </select>
