@@ -99,7 +99,7 @@ export { groupPriceLabel };
  * group (its terms, how many joined, the time left); without one, the
  * deal's terms for the group the next customer starts.
  */
-export function productGroupDealJson(input: { deal: StoreGroupDeal; group: StoreGroup | null; target: DealTarget; currency: CatalogCurrency; now: Date; lang: string | null }) {
+export function productGroupDealJson(input: { deal: StoreGroupDeal; group: StoreGroup | null; target: DealTarget; currency: CatalogCurrency; now: Date; lang: string | null; needsPlace: boolean }) {
   const { deal, target, currency, now, lang } = input;
   const open = groupOpen(input.group, now) ? input.group! : null;
   const priceCents = open?.priceCents ?? deal.priceCents;
@@ -127,6 +127,8 @@ export function productGroupDealJson(input: { deal: StoreGroupDeal; group: Store
     hours: deal.hours,
     deal_ends_at: deal.endsAt ? deal.endsAt.toISOString() : null,
     max_quantity: Math.max(1, Math.min(GROUP_LIMITS.quantityMax, target.stock ?? GROUP_LIMITS.quantityMax)),
+    // Joining takes where it goes (`place`), as the checkout does: the product ships, and the shop delivers to some places only or prices by place.
+    needs_place: input.needsPlace,
   };
 }
 

@@ -9,6 +9,7 @@ import type { Strings } from "../types";
 export const en = {
   tab: "Group deals",
   intro: "A lower price when enough customers buy together. They join a group in the app for free; once it's full, each one gets an order at the group price to pay.",
+  giftCheckout: "Group deals don't show in the app while the gift checkout is on: it needs each order's recipient and delivery day, which group orders don't have.",
   add: "Add a group deal",
   addHint: "The product, its group price, how many people complete a group and how long a group stays open.",
   none: "No group deals yet",
@@ -98,6 +99,7 @@ type Messages = Strings<typeof en>;
 export const ar: Messages = {
   tab: "الشراء الجماعي",
   intro: "سعر أقل حين يشتري عدد كافٍ من العملاء معًا. ينضمون إلى مجموعة في التطبيق مجانًا، وحين تكتمل يحصل كل منهم على طلب بسعر المجموعة ليدفعه.",
+  giftCheckout: "لا تظهر عروض الشراء الجماعي في التطبيق ما دام إتمام طلب الهدايا مفعّلًا: فهو يحتاج إلى مستلم ويوم توصيل لكل طلب، وطلبات المجموعات لا تتضمنهما.",
   add: "إضافة عرض شراء جماعي",
   addHint: "المنتج وسعر المجموعة وعدد من تكتمل بهم المجموعة والمدة التي تبقى فيها المجموعة مفتوحة.",
   none: "لا عروض شراء جماعي بعد",
@@ -184,6 +186,7 @@ export const ar: Messages = {
 export const tr: Messages = {
   tab: "Grup fırsatları",
   intro: "Yeterince müşteri birlikte aldığında daha düşük bir fiyat. Uygulamada bir gruba ücretsiz katılırlar; grup dolunca her biri ödemesi için grup fiyatından bir sipariş alır.",
+  giftCheckout: "Hediye ödemesi açıkken grup fırsatları uygulamada gösterilmez: her sipariş için alıcı ve teslimat günü ister, grup siparişlerinde bunlar yoktur.",
   add: "Grup fırsatı ekle",
   addHint: "Ürün, grup fiyatı, bir grubu kaç kişinin tamamladığı ve bir grubun ne kadar açık kaldığı.",
   none: "Henüz grup fırsatı yok",

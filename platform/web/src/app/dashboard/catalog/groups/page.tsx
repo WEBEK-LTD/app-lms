@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { setGroupDealActiveAction } from "@/app/actions/groups";
 import { SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
-import { Badge, EmptyState, PageHeader, ProgressBar, Section, formatDate, formatDateTime } from "@/components/ui";
+import { Badge, EmptyState, Notice, PageHeader, ProgressBar, Section, formatDate, formatDateTime } from "@/components/ui";
 import { ItemList, ItemRow, Thumb } from "@/components/page-kit";
 import { Sheet, SheetButton } from "@/components/page-kit-client";
 import { assetUrl } from "@/lib/assets";
@@ -16,6 +16,7 @@ import { variantsOf } from "@/lib/catalog/variants";
 import { getStore } from "@/lib/data";
 import type { CatalogOrder, CatalogProduct, HostedUser, StoreGroup, StoreGroupDeal, StoreGroupMember } from "@/lib/data/types";
 import { dashboardText } from "@/lib/dashboard-lang";
+import { groupDealsOffBy } from "@/lib/selling/store";
 import { CatalogTabs } from "../tabs";
 import { GroupDealForm, type GroupDealChoice } from "./form";
 
@@ -115,6 +116,12 @@ export default async function GroupDealsPage() {
     <div className="flex flex-col gap-5">
       <PageHeader title={t("groups.tab")} description={t("groups.intro")} />
       <CatalogTabs app={app} />
+      {/* Why the app doesn't offer them (a restaurant has no Group deals tab). */}
+      {groupDealsOffBy(app) === "gift" ? (
+        <Notice tone="warn" icon="visibility_off">
+          <span data-group-deals-off="gift">{t("groups.giftCheckout")}</span>
+        </Notice>
+      ) : null}
       <Section
         titleId="h-group-deals"
         title={t("groups.tab")}

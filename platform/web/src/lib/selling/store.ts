@@ -41,6 +41,17 @@ export function checkoutModeOfApp(app: App): CheckoutMode {
 }
 
 /**
+ * 289.16 Why the shop's group deals aren't offered in the app, or null when
+ * they are: a restaurant's checkout is its kitchen's (pickup or delivery at
+ * a time), and the gift checkout asks each order's recipient and day, which
+ * a group's orders don't have.
+ */
+export function groupDealsOffBy(app: App): "restaurant" | "gift" | null {
+  if (app.vertical === "restaurant") return "restaurant";
+  return checkoutModeOfApp(app) === "gift" ? "gift" : null;
+}
+
+/**
  * `StoreConfig`'s parts for these (merged over the source's own): `fees`
  * whether the slot's and shipping's fees are charged (Yallapp's checkout).
  */

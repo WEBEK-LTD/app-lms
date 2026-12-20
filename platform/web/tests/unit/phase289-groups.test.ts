@@ -8,15 +8,18 @@ import { checkDealTarget, groupDealFormValues, parseGroupDealForm } from "@/lib/
 import { dealOn, dealShown, dealTarget, GROUP_JOIN_LIMIT, groupEndsAt, groupOrderInStock, groupPayBy, groupPriceLabel, productGroupDealJson } from "@/lib/catalog/group-deals";
 import { groupPriceLabel as canvasLabel } from "@/lib/catalog/group-words";
 import { closeDealGroups, groupPayToken, groupWords, joinGroup, runStoreGroups, settleGroup, type GroupDeps } from "@/lib/catalog/groups";
+import { formatCents } from "@/lib/catalog/money";
 import { encryptPaymentKeys, payLinkExpired } from "@/lib/catalog/settings";
 import { sha256Hex } from "@/lib/crypto/tokens";
 import { MemoryStore } from "@/lib/data/memory";
-import { DEFAULT_CATALOG_SETTINGS, type App, type CatalogProduct, type CatalogProductInput, type HostedUser, type StoreGroupDeal } from "@/lib/data/types";
+import { DEFAULT_CATALOG_SETTINGS, type App, type CatalogProduct, type CatalogProductInput, type CatalogSettings, type HostedUser, type StoreGroupDeal } from "@/lib/data/types";
 import { connectorFor } from "@/lib/hosted/connectors";
 import { LogSender } from "@/lib/hosted/otp-sender";
 import { handleHosted, type HostedContext, type HostedResult } from "@/lib/hosted/service";
 import { SERVER_MESSAGES_AR } from "@/lib/i18n/builtin/ar";
 import { SERVER_MESSAGES_TR } from "@/lib/i18n/builtin/tr";
+import { DEFAULT_GIFTS } from "@/lib/selling/gifts";
+import { groupDealsOffBy } from "@/lib/selling/store";
 import { STUDIO_BINDS } from "@/lib/pages/types";
 import { expectContract } from "./contract";
 import { NOW, setupClient } from "./helpers";
@@ -106,7 +109,7 @@ describe("289.16 a deal's rules", () => {
   it("serves the open group's terms, members and time left", () => {
     const target = dealTarget(product({ stock: 3 }), null)!;
     const open = { id: 5, appId: "app", dealId: 1, productId: 7, variantId: null, priceCents: 30000, size: 4, status: "open" as const, startedAt: NOW, endsAt: new Date(NOW.getTime() + 2 * HOUR), closedAt: null, settledAt: null, memberCount: 3 };
-    expect(productGroupDealJson({ deal: deal(), group: open, target, currency: "TRY", now: NOW, lang: "en" })).toEqual({
+    expect(productGroupDealJson({ deal: deal(), group: open, target, currency: "TRY", now: NOW, lang: "en", needsPlace: false })).toEqual({
       id: 1,
       product_id: 7,
       variation_id: null,
@@ -127,10 +130,11 @@ describe("289.16 a deal's rules", () => {
       hours: 48,
       deal_ends_at: null,
       max_quantity: 3,
+      needs_place: false,
     });
     // Without an open group (or one whose time ended): the deal's terms for the next one.
-    const next = productGroupDealJson({ deal: deal(), group: { ...open, endsAt: NOW }, target: dealTarget(product(), null)!, currency: "TRY", now: NOW, lang: "ar" });
-    expect(next).toMatchObject({ price: "₺350", size: 3, members: 0, places_left: 3, group_id: null, ends_at: null, seconds_left: null, max_quantity: 5, label: "سعر المجموعة ₺350" });
+    const next = productGroupDealJson({ deal: deal(), group: { ...open, endsAt: NOW }, target: dealTarget(product(), null)!, currency: "TRY", now: NOW, lang: "ar", needsPlace: true });
+    expect(next).toMatchObject({ price: "₺350", size: 3, members: 0, places_left: 3, group_id: null, ends_at: null, seconds_left: null, max_quantity: 5, label: "سعر المجموعة ₺350", needs_place: true });
     expect(groupPriceLabel("₺350", "tr")).toBe("Grup fiyatı ₺350");
   });
 
@@ -250,8 +254,9 @@ describe("289.16 joining, completing and settling", () => {
       createdAt: SUITE_NOW,
     });
     expect(orders[0]!.offers ?? null).toBeNull();
-    // One at ₺350 pays the shop's shipping.
-    expect(orders[1]).toMatchObject({ subtotalCents: 35000, shippingCents: 4000, totalCents: 46800, lang: "en" });
+    // One at ₺350 pays the shop's shipping: its flat price, no place asked.
+    expect(orders[1]).toMatchObject({ subtotalCents: 35000, shippingCents: 4000, totalCents: 46800, lang: "en", delivery: null, deliveryDate: null });
+    expect(members.map((m) => m.place)).toEqual([null, null, null]);
     expect(orders[2]).toMatchObject({ subtotalCents: 70000, shippingCents: 4000, lang: "tr" });
     // Its link is the member's own, made from the group and the member.
     expect(orders[1]!.tokenHash).toBe(sha256Hex(groupPayToken(SECRET, app.id, third.group.id, members[1]!.id)));
@@ -411,6 +416,143 @@ describe("289.16 joining, completing and settling", () => {
   });
 });
 
+describe("289.16 where a group's orders go, and their shipping", () => {
+  let store: MemoryStore;
+  let app: App;
+  let bag: CatalogProduct;
+  let people: HostedUser[];
+  const now = SUITE_NOW;
+
+  const deps = (): GroupDeps => ({ store, app, now, platformUrl: "https://yallapp.test", boutiques: false, signingSecret: SECRET });
+  const inbox = async (user: HostedUser) => (await store.listHostedNotifications({ appId: app.id, userId: user.id, since: new Date(0), page: 1, perPage: 50 })).items;
+  /** The shop's shipping changed in the dashboard. */
+  const ships = async (over: Partial<CatalogSettings>) => {
+    app = { ...app, catalogSettings: { ...app.catalogSettings!, ...over } };
+    await store.updateApp(app.id, { catalogSettings: app.catalogSettings }, SUITE_NOW);
+  };
+  /** What the shop's cart quotes for the same line going to the same place. */
+  const cart = async (product: CatalogProduct, quantity: number, where: Record<string, unknown> = {}) => {
+    const connector = connectorFor(app, KEY, { store, assetUrl: (id) => id, platformUrl: "https://yallapp.test" })!;
+    const quoted = await connector.handle({ method: "POST", path: ["store", "cart"], query: new URLSearchParams({ platform: "android" }), body: { lines: [{ product_id: product.id, quantity }], ...where }, user: null, now });
+    return quoted!.body as { shipping: string | null; delivery_zone: string | null; shipping_breakdown: { label: string; amount: string }[] | null };
+  };
+
+  beforeEach(async () => {
+    store = new MemoryStore();
+    const made = await groupApp(store);
+    app = { ...made, catalogSettings: { ...DEFAULT_CATALOG_SETTINGS, shippingCents: 4000, freeShippingOverCents: null, payment: encryptPaymentKeys(made.id, "sandbox-api", "sandbox-secret", true, KEY) } };
+    await store.updateApp(app.id, { catalogSettings: app.catalogSettings }, SUITE_NOW);
+    // 1.5 kg each.
+    bag = await store.createCatalogProduct(productInput(app.id, { name: "Leather bag", stock: 10, weightGrams: 1500 }), SUITE_NOW);
+    people = await Promise.all([1, 2, 3].map((n) => groupCustomer(store, app.id, 200 + n)));
+  });
+
+  it("asks where it goes when the shop delivers to some places only, refusing one outside them when they join", async () => {
+    await ships({ areas: [{ country: "TR", cities: ["Istanbul", "Ankara"] }], shippingMode: "city", cityPrices: [{ country: "TR", city: "Istanbul", cents: 3000 }], otherCityCents: 6000 });
+    const d = await store.createStoreGroupDeal(dealOf(app.id, bag.id, { size: 2 }));
+    // The checkout's own codes and words.
+    expect(await joinGroup(deps(), people[0]!, { dealId: d.id, quantity: 1, lang: null })).toEqual({ ok: false, status: 400, code: "invalid_request", message: "Choose the country it goes to." });
+    expect(await joinGroup(deps(), people[0]!, { dealId: d.id, quantity: 1, lang: null, place: { place: { country: "TR" } } })).toEqual({ ok: false, status: 400, code: "invalid_request", message: "Choose the city it goes to." });
+    expect(await joinGroup(deps(), people[0]!, { dealId: d.id, quantity: 1, lang: null, place: { place: { country: "TR", city: "Izmir" } } })).toEqual({ ok: false, status: 400, code: "outside_delivery_area", message: "The shop doesn't deliver to that city." });
+    expect(await joinGroup(deps(), people[0]!, { dealId: d.id, quantity: 1, lang: null, place: { delivery_address: { country: "DE", city: "Berlin" } } })).toEqual({ ok: false, status: 400, code: "outside_delivery_area", message: "The shop doesn't deliver to that country." });
+    // Nothing was joined.
+    expect(await store.listStoreGroups(app.id, { dealIds: [d.id], limit: 10 })).toEqual([]);
+    // In the shop's areas: kept for the order, as the checkout reads it.
+    const joined = await joinGroup(deps(), people[0]!, { dealId: d.id, quantity: 1, lang: null, place: { place: { country: "tr", city: " ankara " } } });
+    expect(joined).toMatchObject({ ok: true, member: { place: { country: "TR", city: "ankara", lat: null, lng: null } } });
+  });
+
+  it("prices each member's shipping as the cart does, by place and weight; the order keeps where it goes", async () => {
+    await ships({ areas: [{ country: "TR", cities: ["Istanbul", "Ankara"] }], shippingMode: "city", cityPrices: [{ country: "TR", city: "Istanbul", cents: 3000 }], otherCityCents: 6000, weightPricing: { perKgCents: 1000, includedKg: 1 } });
+    const d = await store.createStoreGroupDeal(dealOf(app.id, bag.id, { size: 2 }));
+    expect(await joinGroup(deps(), people[0]!, { dealId: d.id, quantity: 2, lang: "en", place: { place: { country: "TR", city: "Ankara" } } })).toMatchObject({ ok: true });
+    const done = await joinGroup(deps(), people[1]!, { dealId: d.id, quantity: 1, lang: "en", place: { delivery_address: { country: "TR", city: "Istanbul" } } });
+    if (!done.ok || !done.completed) throw new Error("completed");
+    const members = await store.listStoreGroupMembers(app.id, [done.group.id]);
+    const [ankara, istanbul] = await Promise.all(members.map((m) => store.getCatalogOrder(app.id, m.orderId!)));
+    // Ankara: the other cities' ₺60, and 3 kg with 1 included at ₺10 a kg.
+    expect(ankara).toMatchObject({
+      subtotalCents: 70000,
+      shippingCents: 8000,
+      totalCents: 78000,
+      lines: [{ productId: bag.id, quantity: 2, unitCents: 35000, weightGrams: 1500 }],
+      deliveryDate: null,
+      delivery: {
+        date: null,
+        slot: null,
+        feeCents: 0,
+        sender: null,
+        recipient: null,
+        message: null,
+        anonymous: false,
+        place: { country: "TR", city: "Ankara", lat: null, lng: null },
+        shipping: {
+          cents: 8000,
+          zone: "Ankara",
+          rule: "other_city",
+          breakdown: [
+            { label: "Ankara", cents: 6000, rule: "other_city" },
+            { label: "3 kg (1 kg included)", cents: 2000, rule: "weight", words: { kind: "kg", grams: 3000, includedKg: 1 } },
+          ],
+        },
+      },
+    });
+    // Istanbul's own price.
+    expect(istanbul).toMatchObject({ shippingCents: 3000, delivery: { place: { city: "Istanbul" }, shipping: { cents: 3000, zone: "Istanbul", rule: "city" } } });
+    // What the cart quotes for the same line, to the same place.
+    for (const [order, quantity, where] of [
+      [ankara!, 2, { place: { country: "TR", city: "Ankara" } }],
+      [istanbul!, 1, { place: { country: "TR", city: "Istanbul" } }],
+    ] as const) {
+      const quoted = await cart(bag, quantity, where);
+      expect(quoted.shipping).toBe(formatCents(order.shippingCents, "TRY"));
+      expect(quoted.delivery_zone).toBe(order.delivery!.shipping!.zone);
+      expect(quoted.shipping_breakdown?.map((l) => l.label)).toEqual(order.delivery!.shipping!.breakdown.map((l) => l.label));
+    }
+  });
+
+  it("prices by weight without a place when the shop delivers anywhere at a flat price", async () => {
+    await ships({ weightPricing: { perKgCents: 1000, includedKg: 0 } });
+    const d = await store.createStoreGroupDeal(dealOf(app.id, bag.id, { size: 2 }));
+    await joinGroup(deps(), people[0]!, { dealId: d.id, quantity: 1, lang: "en" });
+    const done = await joinGroup(deps(), people[1]!, { dealId: d.id, quantity: 3, lang: "en" });
+    if (!done.ok) throw new Error("joined");
+    const members = await store.listStoreGroupMembers(app.id, [done.group.id]);
+    // Nothing asked: the place is empty, as the checkout keeps it.
+    expect(members[0]!.place).toEqual({ country: null, city: null, lat: null, lng: null });
+    const orders = await Promise.all(members.map((m) => store.getCatalogOrder(app.id, m.orderId!)));
+    // ₺40 and 4.5 kg at ₺10 a kg.
+    expect(orders[1]).toMatchObject({ shippingCents: 8500, delivery: { place: { country: null }, shipping: { cents: 8500, rule: "flat" } } });
+    expect((await cart(bag, 3)).shipping).toBe(formatCents(8500, "TRY"));
+    expect(orders[0]).toMatchObject({ shippingCents: 5500 });
+    expect((await cart(bag, 1)).shipping).toBe(formatCents(5500, "TRY"));
+  });
+
+  it("a member the shop no longer delivers to gets no order and is told; the others get theirs", async () => {
+    await ships({ areas: [{ country: "TR", cities: ["Istanbul", "Ankara"] }] });
+    const d = await store.createStoreGroupDeal(dealOf(app.id, bag.id, { size: 2 }));
+    await joinGroup(deps(), people[0]!, { dealId: d.id, quantity: 1, lang: "en", place: { place: { country: "TR", city: "Ankara" } } });
+    // The owner stops delivering to Ankara.
+    await ships({ areas: [{ country: "TR", cities: ["Istanbul"] }] });
+    const done = await joinGroup(deps(), people[1]!, { dealId: d.id, quantity: 1, lang: "en", place: { place: { country: "TR", city: "Istanbul" } } });
+    if (!done.ok) throw new Error("joined");
+    const members = await store.listStoreGroupMembers(app.id, [done.group.id]);
+    expect(members.map((m) => [m.outcome, m.orderId !== null])).toEqual([
+      ["unavailable", false],
+      ["ordered", true],
+    ]);
+    expect((await inbox(people[0]!))[0]).toMatchObject({ data: { group_event: "unavailable" } });
+    // Flat ₺40 to Istanbul (the shop's areas, its flat price).
+    expect(await store.getCatalogOrder(app.id, members[1]!.orderId!)).toMatchObject({ shippingCents: 4000, delivery: { place: { city: "Istanbul" }, shipping: { cents: 4000, rule: "flat" } } });
+  });
+
+  it("isn't offered in the gift checkout: it needs each order's recipient and day", async () => {
+    const d = await store.createStoreGroupDeal(dealOf(app.id, bag.id, { size: 2 }));
+    await ships({ gifts: { ...DEFAULT_GIFTS, checkout: "gift" } });
+    expect(await joinGroup(deps(), people[0]!, { dealId: d.id, quantity: 1, lang: null })).toEqual({ ok: false, status: 409, code: "not_available", message: "This product isn't available for group buying right now." });
+  });
+});
+
 describe("289.16 group buying on the hosted API", () => {
   let store: MemoryStore;
   let app: App;
@@ -479,7 +621,7 @@ describe("289.16 group buying on the hosted API", () => {
 
   it("shows the deal on the product, and says the shop has group deals", async () => {
     const list = (await call("GET", "/store/products")).body as { items: { id: number; group_deal?: Record<string, unknown> }[] };
-    expect(list.items.find((p) => p.id === shirt.id)?.group_deal).toMatchObject({ id: d.id, price: "₺350", regular_price: "₺500", size: 2, members: 0, group_id: null, label: "Group price ₺350" });
+    expect(list.items.find((p) => p.id === shirt.id)?.group_deal).toMatchObject({ id: d.id, price: "₺350", regular_price: "₺500", size: 2, members: 0, group_id: null, label: "Group price ₺350", needs_place: false });
     const page = (await call("GET", "/store/products/{product_id}", { params: { product_id: shirt.id } })).body as { group_deal: Record<string, unknown> };
     expect(page.group_deal).toMatchObject({ id: d.id, me: null });
     const config = (await call("GET", "/config", { query: { platform: "android", app_version: "1.0.0" } })).body as { store: { group_deals: boolean } };
@@ -550,6 +692,38 @@ describe("289.16 group buying on the hosted API", () => {
     expect((await call("DELETE", "/me/groups/{group_id}", { token, params: { group_id: 1 } })).body).toMatchObject({ code: "rate_limited", retry_after_seconds: expect.any(Number) });
   });
 
+  it("takes where it goes when the shop asks, in the checkout's words", async () => {
+    app = { ...app, catalogSettings: { ...app.catalogSettings!, areas: [{ country: "TR", cities: ["Istanbul"] }], shippingCents: 2500 } };
+    await store.updateApp(app.id, { catalogSettings: app.catalogSettings }, NOW);
+    const page = (await call("GET", "/store/products/{product_id}", { params: { product_id: shirt.id } })).body as { group_deal: Record<string, unknown> };
+    expect(page.group_deal).toMatchObject({ id: d.id, needs_place: true });
+    const token = await signUp("5321234306");
+    expect(await call("POST", "/me/groups", { token, body: { deal_id: d.id }, lang: "ar" })).toMatchObject({ status: 400, body: { code: "invalid_request", message: SERVER_MESSAGES_AR["Choose the country it goes to."] } });
+    expect(await call("POST", "/me/groups", { token, body: { deal_id: d.id, place: { country: "TR", city: "Ankara" } }, lang: "tr" })).toMatchObject({ status: 400, body: { code: "outside_delivery_area", message: SERVER_MESSAGES_TR["The shop doesn't deliver to that city."] } });
+    const joined = await call("POST", "/me/groups", { token, body: { deal_id: d.id, quantity: 1, place: { country: "TR", city: "Istanbul" } } });
+    expect(joined).toMatchObject({ status: 200, body: { members: 1, me: { quantity: 1 } } });
+    // The second completes it: each order ships to its member's place.
+    const other = await signUp("5321234307");
+    const done = (await call("POST", "/me/groups", { token: other, body: { deal_id: d.id, delivery_address: { country: "TR", city: "istanbul" } } })).body as { id: number; status: string; me: { order: { total: string } } };
+    expect(done).toMatchObject({ status: "complete", me: { order: { total: "₺375" } } });
+    const orders = (await store.listCatalogOrders({ appId: app.id, offset: 0, limit: 10 })).items;
+    expect(orders.map((o) => [o.shippingCents, o.delivery?.place?.city, o.delivery?.shipping?.zone])).toEqual([
+      [2500, "istanbul", "Istanbul"],
+      [2500, "Istanbul", "Istanbul"],
+    ]);
+  });
+
+  it("isn't offered in the gift checkout: no deal on the product, no My groups, no joining", async () => {
+    app = { ...app, catalogSettings: { ...app.catalogSettings!, gifts: { ...DEFAULT_GIFTS, checkout: "gift" } } };
+    await store.updateApp(app.id, { catalogSettings: app.catalogSettings }, NOW);
+    const page = (await call("GET", "/store/products/{product_id}", { params: { product_id: shirt.id } })).body as Record<string, unknown>;
+    expect(page.group_deal).toBeUndefined();
+    const config = (await call("GET", "/config", { query: { platform: "android", app_version: "1.0.0" } })).body as { store: { group_deals: boolean; checkout_mode: string } };
+    expect(config.store).toMatchObject({ checkout_mode: "gift", group_deals: false });
+    const token = await signUp("5321234308");
+    expect((await call("POST", "/me/groups", { token, body: { deal_id: d.id } })).body).toMatchObject({ code: "not_available" });
+  });
+
   it("never in a restaurant's menu", async () => {
     const menu: App = { ...app, vertical: "restaurant" };
     const connector = connectorFor(menu, KEY, { store, assetUrl: (id) => id, platformUrl: "https://yallapp.test" })!;
@@ -592,5 +766,16 @@ describe("289.16 Studio's `group_price` card element", () => {
       const pills = [...fixture.matchAll(/"bind": "group_price"/g)];
       expect(pills.length, lang).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("289.16 where group deals aren't offered", () => {
+  it("a restaurant's menu and the gift checkout", () => {
+    const shop: App = { ...newApp("client", null, NOW, "store"), connector: { kind: "catalog" } };
+    expect(groupDealsOffBy(shop)).toBeNull();
+    expect(groupDealsOffBy({ ...shop, vertical: "restaurant" })).toBe("restaurant");
+    expect(groupDealsOffBy({ ...shop, catalogSettings: { ...DEFAULT_CATALOG_SETTINGS, gifts: { ...DEFAULT_GIFTS, checkout: "gift" } } })).toBe("gift");
+    // A restaurant's checkout is its kitchen's, whatever its gift settings say.
+    expect(groupDealsOffBy({ ...shop, vertical: "restaurant", catalogSettings: { ...DEFAULT_CATALOG_SETTINGS, gifts: { ...DEFAULT_GIFTS, checkout: "gift" } } })).toBe("restaurant");
   });
 });

@@ -9,6 +9,8 @@ import { signingSecret } from "../env";
 import { PREVIEW_CHECKOUT_NOTICE, PREVIEW_CHECKOUT_PLAN_NOTICE, payUrl } from "../hosted/connectors/catalog";
 import type { Connector, ConnectorRequest, ConnectorResult } from "../hosted/connectors/types";
 import { hitRateLimit } from "../rate-limit";
+import { needsPlace, shippingRulesOf } from "../selling/shipping";
+import { checkStoreCheckout, groupDealsOffBy } from "../selling/store";
 import { appPause, pauseMessage } from "../shop/pause";
 import { boutiqueMap, productOnSale, vendorPartsOf } from "./boutiques";
 import { dealOn, dealProductName, dealShown, dealTarget, dealVariantName, groupEndsAt, groupOpen, groupPayBy, GROUP_JOIN_LIMIT, GROUP_LIMITS, GROUP_PAY_HOURS, type DealTarget } from "./group-deals";
@@ -29,7 +31,10 @@ import { taxCents, taxOf } from "./tax";
  * payment page for 24 hours, with its own link; a member it can't serve is
  * told and gets none. Each order's link is made from the group and the
  * member, so a settling that stopped part way and is taken again finds the
- * orders it made already instead of making two. A group whose time ended
+ * orders it made already instead of making two. Where an order goes is the
+ * member's, given when they joined (checked against the shop's areas then),
+ * and its shipping is priced as the cart prices it: by the place and the
+ * weight, or the flat price. A group whose time ended
  * fails; its members are told and nothing is charged. The frequent job
  * fails the groups whose time ended, settles the ones a request didn't
  * finish, and cancels the group orders not paid in time.
@@ -107,8 +112,37 @@ export function groupPayToken(secret: string, appId: string, groupId: number, me
 
 const secretOf = (deps: Pick<GroupDeps, "signingSecret">) => deps.signingSecret ?? signingSecret();
 
-/** The member's order at the group's price: one line, no offer, coupon or points; shipping and tax as the shop has them. */
-async function memberOrder(deps: GroupDeps, group: StoreGroup, member: StoreGroupMember, target: DealTarget, vendors: Awaited<ReturnType<typeof boutiqueMap>>): Promise<CatalogOrder> {
+/**
+ * Where a member's order goes and its shipping, read and quoted as the
+ * checkout does (lib/selling/store.ts `checkStoreCheckout`, no delivery day
+ * nor gift details): the place in `body` (`place`, or a `delivery_address`),
+ * the line's subtotal at `priceCents` and its weight (the product's × the
+ * quantity, as the cart's). The place is needed when the product ships and
+ * the shop delivers to some places only or prices by place; one outside the
+ * shop's areas is refused, with the checkout's words.
+ */
+function groupDelivery(app: App, body: unknown, now: Date, line: { product: CatalogProduct; quantity: number; priceCents: number }) {
+  const physical = !line.product.digital;
+  return checkStoreCheckout(app, body, now, {
+    quote: true,
+    // Never asked: the standard checkout needs no day.
+    counts: async () => ({}),
+    fees: true,
+    subtotalCents: line.priceCents * line.quantity,
+    physical,
+    requirePlace: physical && needsPlace(shippingRulesOf(catalogSettings(app))),
+    weightGrams: (line.product.weightGrams ?? 0) * line.quantity,
+  });
+}
+
+/**
+ * The member's order at the group's price: one line, no offer, coupon or
+ * points; tax as the shop has it; shipping to the member's place as the cart
+ * prices it (by place and weight), or the flat price when they gave none.
+ * Null when the shop no longer delivers to their place (its areas changed
+ * since they joined).
+ */
+async function memberOrder(deps: GroupDeps, group: StoreGroup, member: StoreGroupMember, target: DealTarget, vendors: Awaited<ReturnType<typeof boutiqueMap>>): Promise<CatalogOrder | null> {
   const { store, app, now } = deps;
   const tokenHash = sha256Hex(groupPayToken(secretOf(deps), app.id, group.id, member.id));
   const made = await store.getCatalogOrderByToken(tokenHash);
@@ -123,10 +157,20 @@ async function memberOrder(deps: GroupDeps, group: StoreGroup, member: StoreGrou
     unitCents: group.priceCents,
     imageAssetId: product.imageAssetIds[0] ?? null,
     digital: product.digital,
+    // Its weight, as the cart's lines keep it.
+    ...((product.weightGrams ?? 0) > 0 ? { weightGrams: product.weightGrams! } : {}),
     ...(product.vendorId != null && vendors.has(product.vendorId) ? { vendorId: product.vendorId } : {}),
   };
   const subtotal = group.priceCents * member.quantity;
-  const shipping = shippingFor(settings, subtotal, !product.digital);
+  let shipping = shippingFor(settings, subtotal, !product.digital);
+  // Where it goes and how its shipping was priced, as a checkout's order keeps them.
+  let delivery: CatalogOrder["delivery"] = null;
+  if (member.place) {
+    const checked = await groupDelivery(app, { place: member.place }, now, { product, quantity: member.quantity, priceCents: group.priceCents });
+    if (!checked.ok) return null;
+    delivery = checked.delivery;
+    if (checked.shipping) shipping = checked.shipping.cents;
+  }
   const t = taxOf(settings);
   const before = subtotal + shipping;
   const tax = t ? { label: t.label, rateBps: t.rateBps, included: t.included, cents: taxCents(t, before) } : null;
@@ -158,7 +202,7 @@ async function memberOrder(deps: GroupDeps, group: StoreGroup, member: StoreGrou
     payoutApprovedAt: null,
     fulfilment: null,
     fulfilmentStatus: null,
-    delivery: null,
+    delivery,
     deliveryDate: null,
     groupBuy: { groupId: group.id, dealId: group.dealId },
     ...(vendorParts ? { vendorParts } : {}),
@@ -215,8 +259,9 @@ export async function settleGroup(deps: GroupDeps, group: StoreGroup): Promise<S
     else if (left !== null && member.quantity > left) outcome = "out_of_stock";
     else {
       order = await memberOrder(deps, group, member, target, vendors);
-      if (left !== null) left -= member.quantity;
-      outcome = "ordered";
+      // None: the shop no longer delivers where it goes.
+      if (order && left !== null) left -= member.quantity;
+      outcome = order ? "ordered" : "unavailable";
     }
     await store.setStoreGroupMemberOutcome(app.id, member.id, outcome, order?.id ?? null);
     await tell(deps, member, outcome, product, order ? formatCents(group.priceCents, settings.currency) : "");
@@ -244,10 +289,17 @@ const refused = (status: number, code: string, message: string): JoinOutcome => 
 
 /**
  * A customer joins a deal's open group (or starts one): the deal on, its
- * product sold with enough in stock, the shop taking orders. Completing it
- * settles it right away; a group whose time had ended is settled as failed.
+ * product sold with enough in stock, the shop taking orders (and offering
+ * group deals: not the gift checkout), and where it goes when the shop asks
+ * (`place`: the checkout's `place` or `delivery_address`, checked against
+ * its areas now). Completing it settles it right away; a group whose time
+ * had ended is settled as failed.
  */
-export async function joinGroup(deps: GroupDeps & { preview?: boolean; cardPayments?: boolean }, user: Pick<HostedUser, "id">, input: { dealId: number; quantity: number; lang: string | null }): Promise<JoinOutcome> {
+export async function joinGroup(
+  deps: GroupDeps & { preview?: boolean; cardPayments?: boolean },
+  user: Pick<HostedUser, "id">,
+  input: { dealId: number; quantity: number; lang: string | null; place?: { place?: unknown; delivery_address?: unknown } },
+): Promise<JoinOutcome> {
   const { store, app, now } = deps;
   const lang = (input.lang ?? "").toLowerCase().split(/[-_]/)[0];
   const sellsForReal = paymentsSetUp(app) && deps.cardPayments !== false;
@@ -259,6 +311,8 @@ export async function joinGroup(deps: GroupDeps & { preview?: boolean; cardPayme
   const paused = appPause(app, now);
   if (paused) return refused(409, "shop_paused", pauseMessage(paused));
   if (!paymentsSetUp(app)) return refused(503, "shop_unavailable", "This shop can't take orders yet. Please try again later.");
+  // Not offered in the gift checkout (nor a restaurant's).
+  if (groupDealsOffBy(app)) return refused(409, "not_available", "This product isn't available for group buying right now.");
   const deal = await store.getStoreGroupDeal(app.id, input.dealId);
   if (!deal) return refused(404, "not_found", "Group deal not found.");
   if (!dealOn(deal, now)) return refused(409, "deal_closed", "This group deal isn't on right now.");
@@ -267,6 +321,9 @@ export async function joinGroup(deps: GroupDeps & { preview?: boolean; cardPayme
   const target = product && productOnSale(product, vendors, deps.boutiques) ? dealTarget(product, deal.variantId) : null;
   if (!dealShown(deal, target, now)) return refused(409, "not_available", "This product isn't available for group buying right now.");
   if (target.stock !== null && target.stock < input.quantity) return refused(409, "out_of_stock", "There aren't enough of this product in stock.");
+  // Where it goes, when the shop asks: checked now, not when they pay.
+  const where = await groupDelivery(app, { place: input.place?.place, delivery_address: input.place?.delivery_address }, now, { product: target.product, quantity: input.quantity, priceCents: deal.priceCents });
+  if (!where.ok) return refused(where.status, where.code, where.message);
   const joined = await store.joinStoreGroup({
     appId: app.id,
     dealId: deal.id,
@@ -275,6 +332,8 @@ export async function joinGroup(deps: GroupDeps & { preview?: boolean; cardPayme
     lang: input.lang,
     now,
     terms: { productId: deal.productId, variantId: deal.variantId, priceCents: deal.priceCents, size: deal.size, endsAt: groupEndsAt(deal, now) },
+    // Kept for its order.
+    place: where.delivery.place ?? null,
   });
   if (!joined.ok && joined.reason === "no_deal") return refused(409, "deal_closed", "This group deal isn't on right now.");
   if (joined.expired) await settleSafely(deps, joined.expired);
@@ -425,14 +484,14 @@ export async function handleGroupRoute(deps: GroupRouteDeps, inner: Connector, r
       return { status: 200, body: { items: await groupsJson(deps, inner, request, ordered, mine) } };
     }
     if (request.method === "POST" && p.length === 2) {
-      const body = (request.body ?? {}) as { deal_id?: unknown; quantity?: unknown };
+      const body = (request.body ?? {}) as { deal_id?: unknown; quantity?: unknown; place?: unknown; delivery_address?: unknown };
       const dealId = intOf(body.deal_id);
       const quantity = body.quantity === undefined ? 1 : intOf(body.quantity);
       if (!(dealId > 0)) return { status: 400, body: { code: "invalid_request", message: "Choose a group deal." } };
       if (!(quantity >= 1 && quantity <= GROUP_LIMITS.quantityMax)) return { status: 400, body: { code: "invalid_request", message: "Choose a quantity from 1 to 5." } };
       const limit = await hitRateLimit(store, GROUP_JOIN_LIMIT, `${app.id}:${user.id}`, request.now);
       if (!limit.allowed) return { status: 429, body: { code: "rate_limited", message: "Too many tries in a short time. Please try again later.", retry_after_seconds: limit.retryAfter } };
-      const joined = await joinGroup(engine(), user, { dealId, quantity, lang: request.lang ?? null });
+      const joined = await joinGroup(engine(), user, { dealId, quantity, lang: request.lang ?? null, place: { place: body.place, delivery_address: body.delivery_address } });
       if (!joined.ok) return { status: joined.status, body: { code: joined.code, message: joined.message } };
       const fresh = (await store.getStoreGroup(app.id, joined.group.id)) ?? joined.group;
       return { status: 200, body: await one(fresh) };
@@ -472,8 +531,8 @@ export function withStoreGroups(inner: Connector, deps: GroupRouteDeps): Connect
       const config = await inner.config();
       const store = config.store && typeof config.store === "object" ? (config.store as Record<string, unknown>) : null;
       if (!store) return config;
-      // 289.16 Whether the shop has group deals: the app's "My groups" in the account.
-      const deals = await deps.store.listStoreGroupDeals(deps.app.id);
+      // 289.16 Whether the shop has group deals: the app's "My groups" in the account (none in the gift checkout).
+      const deals = groupDealsOffBy(deps.app) ? [] : await deps.store.listStoreGroupDeals(deps.app.id);
       return { ...config, store: { ...store, group_deals: deals.length > 0 } };
     },
     ...(inner.taggedProducts ? { taggedProducts: (tag: string) => inner.taggedProducts!(tag) } : {}),

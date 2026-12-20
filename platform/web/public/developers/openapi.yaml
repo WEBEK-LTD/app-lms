@@ -2543,11 +2543,25 @@ paths:
         time ends without enough people it fails, its members are told and
         nothing is charged. Once per group; `already_joined` (409) for a
         second time. `deal_closed` (409): the deal is off or outside its
-        days; `not_available` (409): its product isn't sold now;
-        `out_of_stock` (409): not that many left; `shop_paused` (409),
+        days; `not_available` (409): its product isn't sold now, or the
+        shop's checkout is the gift checkout (group deals aren't offered
+        there); `out_of_stock` (409): not that many left; `shop_paused` (409),
         `preview_checkout` (409), `shop_unavailable` (503) and
         `feature_disabled` (403) as at checkout. 20 joins and leaves an hour
         per customer (429).
+
+        Where the member's order goes is given when they join, as at the
+        standard checkout: `place` (or a `delivery_address`), required when
+        `ProductGroupDeal.needs_place` (`invalid_request` naming the country,
+        the city or the pin, in the checkout's words) and checked against the
+        shop's areas now (`outside_delivery_area`, 400), not when they pay.
+        Their order's shipping is priced as the cart prices the same line at
+        the group price: by that place and by weight (the product's × the
+        quantity) where the shop prices them, else its flat price; the order
+        keeps the place and how its shipping was priced, as a checkout's
+        order does, for the shop to see. A member the shop
+        no longer delivers to when the group completes gets no order and is
+        told (`me.outcome: unavailable`).
       requestBody:
         required: true
         content:
@@ -2558,6 +2572,8 @@ paths:
               properties:
                 deal_id: { type: integer, description: "`ProductGroupDeal.id`." }
                 quantity: { type: integer, minimum: 1, maximum: 5, default: 1 }
+                place: { $ref: '#/components/schemas/DeliveryPlace' }
+                delivery_address: { $ref: '#/components/schemas/DeliveryAddress' }
       responses:
         '200':
           description: The group, with the customer in it (`me`); `status` complete when they took its last place
@@ -16976,7 +16992,7 @@ components:
         reviews: { type: boolean, description: Whether product reviews are on. }
         wishlist: { type: boolean, description: "212 The wishlist (`/store/wishlist`) is synced for signed-in customers. Missing or false: the app keeps hearts on the phone only, or none." }
         back_in_stock: { type: boolean, description: "212 \"Notify me when it's back\" (`/store/products/{product_id}/back-in-stock`)." }
-        group_deals: { type: boolean, description: "289.16 The shop has group deals (`ProductGroupDeal`): the app shows the customer's groups (`GET /me/groups`) in the account. Missing: none." }
+        group_deals: { type: boolean, description: "289.16 The shop has group deals (`ProductGroupDeal`): the app shows the customer's groups (`GET /me/groups`) in the account. False in the gift checkout, where they aren't offered. Missing: none." }
         review_photos:
           description: "212 Photos with reviews (`POST /store/review-uploads`): how many and how big. Null or missing: reviews without photos."
           oneOf:
@@ -17623,9 +17639,12 @@ components:
         with variants (`variation_id`). Joining is free (`POST /me/groups`);
         each member pays only once the group is complete. The group price is
         final: no "Buy X, get Y" offer or coupon applies on top; shipping as
-        usual. Missing: none. On `GET /store/products/{product_id}`, `me` is
-        the signed-in customer's place in the open group.
-      required: [id, product_id, variation_id, variation_name, price, price_amount, regular_price, regular_price_amount, currency, percent_off, label, size, members, places_left, group_id, ends_at, seconds_left, hours, deal_ends_at, max_quantity]
+        usual, to the place the customer gives when they join
+        (`needs_place`). Missing: none, and never in the gift checkout
+        (`store.checkout_mode: gift`) nor a restaurant's menu. On
+        `GET /store/products/{product_id}`, `me` is the signed-in customer's
+        place in the open group.
+      required: [id, product_id, variation_id, variation_name, price, price_amount, regular_price, regular_price_amount, currency, percent_off, label, size, members, places_left, group_id, ends_at, seconds_left, hours, deal_ends_at, max_quantity, needs_place]
       properties:
         id: { type: integer, description: "The deal, for `POST /me/groups`." }
         product_id: { type: integer }
@@ -17648,6 +17667,7 @@ components:
         hours: { type: integer, minimum: 1, maximum: 336, description: "How long a new group stays open (never past the deal's last day)." }
         deal_ends_at: { type: [string, 'null'], format: date-time, description: "The deal's last moment; null without an end." }
         max_quantity: { type: integer, minimum: 1, maximum: 5, description: "How many one customer may take in a group." }
+        needs_place: { type: boolean, description: "Joining takes where it goes (`POST /me/groups` `place`, picked as at checkout with `store.shipping`): the shop delivers to some places only or prices shipping by place." }
         me:
           description: "On `GET /store/products/{product_id}` only: the signed-in customer's place in the open group; null when they aren't in it (or signed out)."
           oneOf:

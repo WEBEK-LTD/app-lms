@@ -37,6 +37,7 @@ interface Product {
     hours: number;
     max_quantity: number;
     label: string;
+    needs_place: boolean;
   };
 }
 
@@ -139,7 +140,8 @@ test("Store › Group deals: none yet, then one on the product, on now", async (
 
 test("the app's product carries the deal, and joining needs a signed-in customer", async ({ request }) => {
   const mine = (await products(request)).find((p) => p.id === productId)!;
-  expect(mine.group_deal).toMatchObject({ size: 3, members: 0, group_id: null, percent_off: 30, hours: 48, max_quantity: 5 });
+  // A new shop ships anywhere at a flat price: joining asks no place.
+  expect(mine.group_deal).toMatchObject({ size: 3, members: 0, group_id: null, percent_off: 30, hours: 48, max_quantity: 5, needs_place: false });
   expect(Number(mine.group_deal!.price_amount)).toBe(350);
   expect(Number(mine.group_deal!.regular_price_amount)).toBe(500);
   expect(mine.group_deal!.label).toContain("350");

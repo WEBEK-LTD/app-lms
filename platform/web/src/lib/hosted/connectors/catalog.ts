@@ -29,7 +29,7 @@ import { bestSale, unitsLeft, withSale } from "../../selling/flash-sales";
 import { orderDeliveryJson } from "../../selling/gifts";
 import { orderAmountsJson } from "../../catalog/order-amounts";
 import { needsPlace, shippingRulesOf } from "../../selling/shipping";
-import { checkStoreCheckout, handleStoreExtras, quoteDeliveryJson, storeExtrasConfig, storeMap, storeMapRoute } from "../../selling/store";
+import { checkStoreCheckout, groupDealsOffBy, handleStoreExtras, quoteDeliveryJson, storeExtrasConfig, storeMap, storeMapRoute } from "../../selling/store";
 import { ADDON_NEEDS_ITEM, checkAddonLines, offeredWith, ownAddonsFor } from "../../selling/addons";
 // 162 Build your bouquet: its lines together, checked against the shop's settings.
 import { bouquetOf, bouquetOffers, bouquetPartJson, checkBouquetLines, onceEach } from "../../selling/bouquet";
@@ -433,9 +433,9 @@ export class CatalogConnector implements Connector {
     };
   }
 
-  /** 289.16 The shop's group deals on now (none for a restaurant, nor while it can't sell), with their open groups. */
+  /** 289.16 The shop's group deals on now (none for a restaurant, in the gift checkout, nor while it can't sell), with their open groups. */
   private async loadGroupDeals(now: Date): Promise<Map<number, { deal: StoreGroupDeal; group: StoreGroup | null }>> {
-    if (this.fulfilment || !this.canSell) return new Map();
+    if (this.fulfilment || groupDealsOffBy(this.deps.app) || !this.canSell) return new Map();
     const deals = (await this.deps.store.listStoreGroupDeals(this.deps.app.id)).filter((d) => dealOn(d, now));
     if (deals.length === 0) return new Map();
     const groups = await this.deps.store.listStoreGroups(this.deps.app.id, { dealIds: deals.map((d) => d.id), statuses: ["open"], limit: deals.length * 2 });
@@ -448,7 +448,9 @@ export class CatalogConnector implements Connector {
     if (!found) return {};
     const target = dealTarget(p, found.group?.variantId ?? found.deal.variantId);
     if (!dealShown(found.deal, target, this.now)) return {};
-    return { group_deal: productGroupDealJson({ deal: found.deal, group: found.group, target, currency: this.settings.currency, now: this.now, lang: this.lang }) };
+    // Joining asks where it goes when the checkout would (the shop's areas, or shipping by place).
+    const asksPlace = !p.digital && needsPlace(shippingRulesOf(this.settings));
+    return { group_deal: productGroupDealJson({ deal: found.deal, group: found.group, target, currency: this.settings.currency, now: this.now, lang: this.lang, needsPlace: asksPlace }) };
   }
 
   /** 289.14 A product as the offers see it: its categories with their main ones. */
