@@ -76,7 +76,7 @@ export const en = {
   soldOut: "Sold out: no order",
   unavailable: "Not available: no order",
   known: {
-    // lib/catalog/group-deals.ts and app/actions/groups.ts
+    // lib/catalog/group-deal-forms.ts and app/actions/groups.ts
     chooseProduct: "Choose the product.",
     chooseVariant: "Choose which of its variants.",
     options: "A product with options customers must choose can't be a group deal.",

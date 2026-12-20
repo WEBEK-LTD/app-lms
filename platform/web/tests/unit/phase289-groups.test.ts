@@ -4,20 +4,8 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { newApp } from "@/lib/app/setup";
 import { APP_TABLES } from "@/lib/apps/app-tables";
 import { copyApp } from "@/lib/apps/copy";
-import {
-  checkDealTarget,
-  dealOn,
-  dealShown,
-  dealTarget,
-  GROUP_JOIN_LIMIT,
-  groupDealFormValues,
-  groupEndsAt,
-  groupOrderInStock,
-  groupPayBy,
-  groupPriceLabel,
-  parseGroupDealForm,
-  productGroupDealJson,
-} from "@/lib/catalog/group-deals";
+import { checkDealTarget, groupDealFormValues, parseGroupDealForm } from "@/lib/catalog/group-deal-forms";
+import { dealOn, dealShown, dealTarget, GROUP_JOIN_LIMIT, groupEndsAt, groupOrderInStock, groupPayBy, groupPriceLabel, productGroupDealJson } from "@/lib/catalog/group-deals";
 import { groupPriceLabel as canvasLabel } from "@/lib/catalog/group-words";
 import { closeDealGroups, groupPayToken, groupWords, joinGroup, runStoreGroups, settleGroup, type GroupDeps } from "@/lib/catalog/groups";
 import { encryptPaymentKeys, payLinkExpired } from "@/lib/catalog/settings";
