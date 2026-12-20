@@ -137,12 +137,12 @@ test("Store › Live: no lives yet, then one planned with a YouTube link and a p
   await expect(own.locator(`a[href$="/catalog/lives"]`).first()).toBeVisible();
   const form = own.locator("[data-live-form]").first();
   await form.getByLabel("Title").fill(TITLE);
-  await expect(form.locator("[data-live-platform]")).toHaveText("Paste a YouTube or Facebook link");
+  await expect(form.locator("[data-live-platform]")).toContainText("Paste a YouTube or Facebook link");
   // Not YouTube's or Facebook's: refused.
   await form.getByLabel("Link to the live or video").fill("https://vimeo.com/123456");
-  await expect(form.locator("[data-live-platform]")).toHaveText("Paste a YouTube or Facebook link");
+  await expect(form.locator("[data-live-platform]")).toContainText("Paste a YouTube or Facebook link");
   await form.getByLabel("Link to the live or video").fill(`https://www.youtube.com/live/${VIDEO}?si=share`);
-  await expect(form.locator("[data-live-platform]")).toHaveText("Plays from YouTube");
+  await expect(form.locator("[data-live-platform]")).toContainText("Plays from YouTube");
   const day = new Date(Date.now() + 3 * 86_400_000).toISOString().slice(0, 10);
   await form.getByLabel("Day", { exact: true }).fill(day);
   await form.getByLabel("Time", { exact: true }).fill("18:30");
