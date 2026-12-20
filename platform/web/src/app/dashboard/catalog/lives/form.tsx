@@ -17,6 +17,8 @@ import { ProductPicker, type ProductChoice } from "../../selling/pickers";
  * YouTube or Facebook (which one shows as the owner pastes it), when it
  * starts in the app's time zone, the products it shows (up to 30) and an
  * optional cover from the Media library. Once it is on, its start stays.
+ * Under the link: the video must be public and allow embedding, and a full
+ * facebook.com link plays best.
  */
 export function LiveForm({
   live,
@@ -50,6 +52,10 @@ export function LiveForm({
           <Icon name={video ? "smart_display" : "link"} size={15} />
           {video ? t("lives.linkFound", { platform: video.platform === "youtube" ? "YouTube" : "Facebook" }) : t("lives.linkNotYet")}
         </span>
+        <span className="text-[13px] text-muted" data-live-link-note="">
+          {t("lives.linkPublic")}
+        </span>
+        <span className="text-[13px] text-muted">{t("lives.linkFacebook")}</span>
       </div>
       {live?.started ? (
         <p className="m-0 text-[13px] text-muted">{t("lives.startFixed")}</p>
