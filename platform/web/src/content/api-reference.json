@@ -893,7 +893,7 @@
           "method": "POST",
           "path": "/me/lives/{live_id}/reminder",
           "summary": "Be reminded when a live starts",
-          "description": "Roadmap 289.17. \"Remind me\" on a live that hasn't started: when the owner goes live, the customer is told once, in their inbox and with a push (`type` `live_started`, `live_id`) on their phones that allow offers and news. If the owner cancels it instead, they are told in their inbox only (`type` `live_cancelled`, `live_id`), with no push. Asking again changes nothing. `live_started` (409) once it is on (the app shows it instead), `live_ended` (409) after it ended, `live_cancelled` (409) once it was cancelled.",
+          "description": "Roadmap 289.17. \"Remind me\" on a live that hasn't started: when the owner goes live, the customer is told once, in their inbox and with a push (`type` `live_started`, `live_id`) on their phones that allow offers and news. If it is cancelled instead (by the owner, or because it wasn't started within 12 hours of its `starts_at`), they are told in their inbox only (`type` `live_cancelled`, `live_id`), with no push. Asking again changes nothing. `live_started` (409) once it is on (the app shows it instead), `live_ended` (409) after it ended, `live_cancelled` (409) once it was cancelled.",
           "access": "signed-in"
         },
         {
@@ -1141,7 +1141,7 @@
           "method": "GET",
           "path": "/store/lives",
           "summary": "The shop's lives",
-          "description": "Roadmap 289.17. The live shopping of a shop whose products are kept in Yallapp (Store › Live): the owner goes live on YouTube or Facebook and shows the shop's products. Live now first (the latest to go live first), then the upcoming ones (the soonest first, up to 20), then the last 5 that ended or were cancelled (the latest first). A live is `scheduled` until the owner presses Go live (from 30 minutes before its `starts_at`), `live` from then (`started_at`), and `ended` once the owner ended it or 12 hours after it went live; one that never went live ends 12 hours after its `starts_at`. `cancelled` when the owner cancelled it before it went live. For the signed-in customer, whether they asked to be reminded (`reminded`).",
+          "description": "Roadmap 289.17. The live shopping of a shop whose products are kept in Yallapp (Store › Live): the owner goes live on YouTube or Facebook and shows the shop's products. Live now first (the latest to go live first), then the upcoming ones (the soonest first, up to 20), then the last 5 that ended or were cancelled (the latest first). A live is `scheduled` until the owner presses Go live (from 30 minutes before its `starts_at`), `live` from then (`started_at`), and `ended` once the owner ended it or 12 hours after it went live. `cancelled` when the owner cancelled it before it went live, or when it never went live within 12 hours of its `starts_at`. For the signed-in customer, whether they asked to be reminded (`reminded`).",
           "access": "optional"
         },
         {

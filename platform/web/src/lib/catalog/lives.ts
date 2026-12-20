@@ -12,9 +12,10 @@ import { LIVE_LIMITS, liveEmbedUrl, parseLiveLink, type LiveVideo } from "./live
  * only, https, its id kept), its start, up to 30 of the shop's products and
  * an optional cover from the Media library. It is scheduled until the owner
  * presses Go live (from 30 minutes before its planned start), live from
- * then, and ended once the owner presses End or 12 hours after it went live;
- * one that never went live ends by itself 12 hours after its planned start.
- * Before it goes live the owner may cancel it. While it is live the owner
+ * then, and ended once the owner presses End or 12 hours after it went live.
+ * Before it goes live the owner may cancel it; one never put live is
+ * cancelled by itself 12 hours after its planned start (not started in
+ * time). While it is live the owner
  * pins one of its products ("Now showing"); the app reads the live again
  * about every 10 seconds while its screen is open, so it follows without
  * sockets.
@@ -23,7 +24,7 @@ import { LIVE_LIMITS, liveEmbedUrl, parseLiveLink, type LiveVideo } from "./live
  * the last few ended), `GET /store/lives/{id}` (its embed, products and
  * pinned product), and a signed-in customer's "Remind me"
  * (`POST`/`DELETE /me/lives/{id}/reminder`), sent once when the owner
- * presses Go live, or told in the inbox when the owner cancels it
+ * presses Go live, or told in the inbox when it is cancelled
  * (lib/catalog/live-reminders.ts).
  */
 
@@ -38,7 +39,7 @@ export const LIVES_ENDED_SHOWN = 5;
 
 type LiveTimes = Pick<StoreLive, "startsAt" | "startedAt" | "endedAt" | "cancelledAt">;
 
-/** When a live ends: when the owner pressed End or cancelled it, else 12 hours after it went live (or after its planned start, while it hasn't). */
+/** When a live ends: when the owner pressed End or cancelled it, else 12 hours after it went live (or after its planned start, while it hasn't: then it is cancelled). */
 export function liveEndsAt(live: LiveTimes): Date {
   const latest = (live.startedAt ?? live.startsAt).getTime() + LIVE_LIMITS.hours * HOUR;
   const stopped = live.endedAt ?? live.cancelledAt;
@@ -48,15 +49,20 @@ export function liveEndsAt(live: LiveTimes): Date {
 /**
  * Cancelled once the owner cancelled it; scheduled until the owner presses
  * Go live; live from then; ended once the owner pressed End or 12 hours
- * after it went live. One that never went live ends 12 hours after its
- * planned start.
+ * after it went live. One never put live is cancelled 12 hours after its
+ * planned start (not started in time).
  */
 export function liveStatus(live: LiveTimes, now: Date): LiveStatus {
   if (live.cancelledAt) return "cancelled";
   if (live.endedAt && live.endedAt.getTime() <= now.getTime()) return "ended";
   const from = live.startedAt ?? live.startsAt;
-  if (now.getTime() >= from.getTime() + LIVE_LIMITS.hours * HOUR) return "ended";
+  if (now.getTime() >= from.getTime() + LIVE_LIMITS.hours * HOUR) return live.startedAt ? "ended" : "cancelled";
   return live.startedAt ? "live" : "scheduled";
+}
+
+/** Cancelled because the owner never went live within 12 hours of its planned start (not by the owner). */
+export function liveNotStarted(live: LiveTimes, now: Date): boolean {
+  return live.cancelledAt === null && live.startedAt === null && liveStatus(live, now) === "cancelled";
 }
 
 /** From when the owner may press Go live: 30 minutes before its planned start. */
@@ -133,6 +139,7 @@ export const LIVE_TEXTS = {
   started: "This live has already started.",
   notScheduled: "Only a live that hasn't started can be cancelled.",
   asked: "Customers asked to be reminded of this live. Cancel it instead, so they're told.",
+  closed: "This live has ended or was cancelled.",
 } as const;
 
 /**

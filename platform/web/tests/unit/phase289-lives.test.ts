@@ -13,6 +13,7 @@ import {
   liveEmbedUrl,
   liveEndsAt,
   liveFormValues,
+  liveNotStarted,
   liveOpensAt,
   livesInOrder,
   liveStatus,
@@ -116,13 +117,25 @@ describe("289.17 a live's status", () => {
     // Its start passed and the owner hasn't gone live: still waiting (the app says it starts soon).
     expect(liveStatus(planned, hours(1))).toBe("scheduled");
     expect(liveStatus(planned, new Date(hours(13).getTime() - 1))).toBe("scheduled");
-    // Never put live: it ends by itself 12 hours after its planned start.
-    expect(liveStatus(planned, hours(13))).toBe("ended");
+    expect(liveNotStarted(planned, new Date(hours(13).getTime() - 1))).toBe(false);
+    // Never put live: cancelled by itself 12 hours after its planned start (not started in time), for good.
+    expect(liveStatus(planned, hours(13))).toBe("cancelled");
+    expect(liveStatus(planned, hours(100))).toBe("cancelled");
+    expect(liveNotStarted(planned, hours(13))).toBe(true);
     expect(liveEndsAt(planned)).toEqual(hours(13));
+    // Gone live late, a minute before that: it is on, and ends 12 hours after going live (not cancelled).
+    const late = live({ startsAt: hours(1), startedAt: new Date(hours(13).getTime() - 60_000) });
+    expect(liveStatus(late, hours(13))).toBe("live");
+    expect(liveStatus(late, hours(24.9))).toBe("live");
+    expect(liveStatus(late, new Date(hours(25).getTime() - 60_000))).toBe("ended");
+    expect(liveNotStarted(late, hours(30))).toBe(false);
     const on = live({ startsAt: hours(1), startedAt: hours(1.5) });
     expect(liveStatus(on, hours(1.5))).toBe("live");
+    // 12 hours after its planned start it is still on: it ends 12 hours after going live.
+    expect(liveStatus(on, hours(13))).toBe("live");
     expect(liveStatus(on, new Date(hours(13.5).getTime() - 1))).toBe("live");
     expect(liveStatus(on, hours(13.5))).toBe("ended");
+    expect(liveNotStarted(on, hours(13.5))).toBe(false);
     expect(liveEndsAt(on)).toEqual(hours(13.5));
   });
 
@@ -138,6 +151,8 @@ describe("289.17 a live's status", () => {
     expect(liveStatus(cancelled, NOW)).toBe("cancelled");
     expect(liveStatus(cancelled, hours(30))).toBe("cancelled");
     expect(liveEndsAt(cancelled)).toEqual(NOW);
+    // By the owner, not "not started in time".
+    expect(liveNotStarted(cancelled, hours(30))).toBe(false);
   });
 
   it("lists live now first (the latest to go live first), then the upcoming (soonest first), then the last ended or cancelled (latest first)", () => {
@@ -151,9 +166,11 @@ describe("289.17 a live's status", () => {
       live({ id: 7, startsAt: hours(3), startedAt: null, cancelledAt: hours(-0.25) }),
       // Its start passed half an hour ago; the owner hasn't gone live yet.
       live({ id: 8, startsAt: hours(-0.5), startedAt: null }),
+      // Never put live, 12 hours after its start: cancelled then.
+      live({ id: 9, startsAt: hours(-12.75), startedAt: null }),
       ...Array.from({ length: 6 }, (_, i) => live({ id: 10 + i, startsAt: hours(-100 - i), startedAt: hours(-100 - i) })),
     ];
-    expect(livesInOrder(lives, NOW).map((l) => l.id)).toEqual([5, 2, 8, 4, 3, 7, 6, 1, 10, 11]);
+    expect(livesInOrder(lives, NOW).map((l) => l.id)).toEqual([5, 2, 8, 4, 3, 7, 6, 9, 1, 10]);
     expect(livesInOrder(lives, NOW, { upcoming: 1, ended: 1 }).map((l) => l.id)).toEqual([5, 2, 8, 7]);
   });
 });
@@ -167,9 +184,10 @@ describe("289.17 going live, pinning a product, ending and cancelling", () => {
     expect(goLive(planned, early)).toEqual({ ok: false, reason: "too_early" });
     expect(mayGoLive(planned, hours(0.5))).toBe(true);
     expect(goLive(planned, hours(0.5))).toEqual({ ok: true, patch: { startedAt: hours(0.5), updatedAt: hours(0.5) } });
-    // Late is fine, until it has ended by itself.
+    // Late is fine, until it was cancelled for not starting in time.
     expect(goLive(planned, hours(5))).toMatchObject({ ok: true });
-    expect(goLive(planned, hours(13))).toEqual({ ok: false, reason: "ended" });
+    expect(goLive(planned, new Date(hours(13).getTime() - 1))).toMatchObject({ ok: true });
+    expect(goLive(planned, hours(13))).toEqual({ ok: false, reason: "cancelled" });
     expect(goLive(live(), NOW)).toEqual({ ok: false, reason: "started" });
     expect(mayGoLive(live(), NOW)).toBe(false);
     expect(goLive(live({ startedAt: null, cancelledAt: NOW }), NOW)).toEqual({ ok: false, reason: "cancelled" });
@@ -511,22 +529,60 @@ describe("289.17 lives on the hosted API", () => {
     expect(sent).toEqual([]);
   });
 
-  it("tells no one of a live that never went live, nor in an app that may not notify", async () => {
-    const { access_token: token } = await signUp("5321234918");
-    const never = await store.createStoreLive(liveOf(app.id, { startsAt: at(1) }));
-    await call("POST", "/me/lives/{live_id}/reminder", { token, params: [String(never.id)], body: {} });
+  it("cancels a live never put live 12 hours after its start: the job tells those who asked in their inbox, once; older ones tell no one", async () => {
+    let session: { access_token: string; refresh_token: string; user?: { id: number } } = await signUp("5321234918");
+    const userId = session.user!.id;
+    const never = await store.createStoreLive(liveOf(app.id, { title: "Spring", startsAt: at(1) }));
+    await call("POST", "/me/lives/{live_id}/reminder", { token: session.access_token, params: [String(never.id)], body: {} });
+    await withPhone(userId, "fcm-28918", "en");
     const { sent, send } = pushes();
     expect(await runLiveReminders({ store, key: KEY, now: at(2), send })).toEqual(ZERO);
-    // It ended by itself, 12 hours after its planned start.
-    expect(liveStatus((await store.getStoreLive(app.id, never.id))!, at(13))).toBe("ended");
-    expect(await runLiveReminders({ store, key: KEY, now: at(13), send })).toEqual(ZERO);
-    expect(await runLiveRemindersOf({ store, key: KEY, now: at(13), send }, app.id, never.id)).toEqual(ZERO);
+    // A moment before its 12 hours: still planned, nothing told.
+    expect(await runLiveReminders({ store, key: KEY, now: new Date(at(13).getTime() - 1), send })).toEqual(ZERO);
+    expect(liveStatus((await store.getStoreLive(app.id, never.id))!, new Date(at(13).getTime() - 1))).toBe("scheduled");
+    // Cancelled 24 hours before the run below, a moment less: told; exactly 24 hours (and more, as before this code): never.
+    const edge = await store.createStoreLive(liveOf(app.id, { title: "Edge", startsAt: new Date(at(-23).getTime() + 1) }));
+    const old = await store.createStoreLive(liveOf(app.id, { title: "Old", startsAt: at(-23) }));
+    for (const l of [edge, old]) await store.addStoreLiveReminder({ appId: app.id, liveId: l.id, userId, createdAt: at(-40) });
+    // 12 hours after its start, never put live: cancelled; the job tells them in their inbox (no push).
+    now = at(13);
+    expect(liveStatus((await store.getStoreLive(app.id, never.id))!, now)).toBe("cancelled");
+    expect(await runLiveReminders({ store, key: KEY, now, send })).toEqual({ lives: 2, told: 0, phones: 0, cancelled: 2 });
+    // Once only: neither the job again nor the live's own run.
+    expect(await runLiveReminders({ store, key: KEY, now: at(13.1), send })).toEqual(ZERO);
+    expect(await runLiveRemindersOf({ store, key: KEY, now: at(13.1), send }, app.id, never.id)).toEqual(ZERO);
+    expect(await runLiveReminders({ store, key: KEY, now: at(30), send })).toEqual(ZERO);
+    expect(sent).toEqual([]);
+    const inbox = await store.listHostedNotifications({ appId: app.id, userId, since: at(-50), page: 1, perPage: 10 });
+    const words = (title: string) => LIVE_CANCELLED_TEXT.en({ shop: "Maarad", title });
+    expect(inbox.items.map((n) => [n.title, n.body, n.data]).sort()).toEqual(
+      [
+        [words("Edge").title, words("Edge").body, { type: "live_cancelled", live_id: String(edge.id) }],
+        [words("Spring").title, words("Spring").body, { type: "live_cancelled", live_id: String(never.id) }],
+      ].sort(),
+    );
+    // The old one's reminder is never sent.
+    expect(await store.listStoreLiveReminders(app.id, old.id, { waiting: true, limit: 10 })).toHaveLength(1);
+    // The app's API: cancelled, and "Remind me" refused.
+    expect((await call("GET", "/store/lives/{live_id}", { params: [String(never.id)] })).body).toMatchObject({ status: "cancelled", started_at: null, ends_at: at(13).toISOString() });
+    session = await renew(session);
+    expect((await call("POST", "/me/lives/{live_id}/reminder", { token: session.access_token, params: [String(never.id)], body: {} })).body).toEqual({
+      code: "live_cancelled",
+      message: "This live was cancelled.",
+    });
+  });
+
+  it("tells no one in an app that may not notify", async () => {
+    const { access_token: token } = await signUp("5321234918");
+    const { sent, send } = pushes();
     const demo = await store.createStoreLive(liveOf(app.id, { startsAt: at(3) }));
-    await call("POST", "/me/lives/{live_id}/reminder", { token, params: [String(demo.id)], body: {} });
+    const lapsing = await store.createStoreLive(liveOf(app.id, { startsAt: at(4) }));
+    for (const l of [demo, lapsing]) await call("POST", "/me/lives/{live_id}/reminder", { token, params: [String(l.id)], body: {} });
     app = { ...app, demo: true };
     await store.updateApp(app.id, { demo: true }, now);
     await store.updateStoreLive(app.id, demo.id, { startedAt: at(3) });
     expect(await runLiveReminders({ store, key: KEY, now: at(3.5), send })).toEqual(ZERO);
+    expect(await runLiveReminders({ store, key: KEY, now: at(16.5), send })).toEqual(ZERO);
     expect(sent).toEqual([]);
   });
 

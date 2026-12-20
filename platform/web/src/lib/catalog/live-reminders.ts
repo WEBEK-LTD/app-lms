@@ -11,11 +11,14 @@ import { LIVE_LIMITS, liveStatus } from "./lives";
  * 289.17 "Remind me": when the owner presses Go live, each customer who
  * asked is told once, in their inbox and on their phones that allow offers
  * and news, in their phone's language when we write it (else the app's).
- * When the owner cancels a live before it went live, they are told in their
- * inbox only (no push), and never reminded. Go live and Cancel start this
- * for their live at once; the frequent job (every 5 minutes) finishes what
- * is left. Each reminder is taken by one run (`notified_at`), so two runs at
- * once tell no one twice. A live that was never put live tells no one.
+ * When a live is cancelled before it went live (by the owner, or because it
+ * wasn't started within 12 hours of its planned start), they are told in
+ * their inbox only (no push), and never reminded. Go live and Cancel start
+ * this for their live at once; the frequent job (every 5 minutes) finishes
+ * what is left, and tells about the lives not started in time, only those
+ * whose 12 hours passed in the last 24 (older ones tell no one). Each
+ * reminder is taken by one run (`notified_at`), so two runs at once tell no
+ * one twice.
  */
 
 export interface LiveReminderDeps {
@@ -57,6 +60,9 @@ function langOf(devices: HostedDevice[], fallback: Lang): Lang {
   return (lang as Lang | undefined) ?? fallback;
 }
 
+/** A live not started in time is told about only this long after it was cancelled (its planned start + 12 hours). */
+export const LIVE_NOT_STARTED_TOLD_HOURS = 24;
+
 const none = (): LiveReminderResult => ({ lives: 0, told: 0, phones: 0, cancelled: 0 });
 
 function add(out: LiveReminderResult, more: LiveReminderResult): void {
@@ -66,12 +72,23 @@ function add(out: LiveReminderResult, more: LiveReminderResult): void {
   out.cancelled += more.cancelled;
 }
 
-/** The frequent job's part: the lives put live in the last 12 hours (still on) and those cancelled then, their waiting reminders sent. */
+/**
+ * The frequent job's part: the lives put live in the last 12 hours (still
+ * on), those the owner cancelled then, and those not started in time whose
+ * 12 hours passed in the last 24; their waiting reminders sent.
+ */
 export async function runLiveReminders(deps: LiveReminderDeps): Promise<LiveReminderResult> {
   const { store, now } = deps;
   const out = none();
-  const from = new Date(now.getTime() - LIVE_LIMITS.hours * 3_600_000);
-  const lives = [...(await store.listStoreLivesStarted(from, now, deps.lives ?? 50)), ...(await store.listStoreLivesCancelled(from, now, deps.lives ?? 50))];
+  const hours = (n: number) => new Date(now.getTime() - n * 3_600_000);
+  const limit = deps.lives ?? 50;
+  const from = hours(LIVE_LIMITS.hours);
+  const lives = [
+    ...(await store.listStoreLivesStarted(from, now, limit)),
+    ...(await store.listStoreLivesCancelled(from, now, limit)),
+    // Planned to start between 36 and 12 hours ago, never put live: cancelled in the last 24 hours.
+    ...(await store.listStoreLivesNeverStarted(hours(LIVE_LIMITS.hours + LIVE_NOT_STARTED_TOLD_HOURS), hours(LIVE_LIMITS.hours), limit)),
+  ];
   const apps = new Map<string, App | null>();
   for (const live of lives) {
     add(out, await tellLive(deps, live, apps));

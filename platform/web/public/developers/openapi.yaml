@@ -2509,8 +2509,9 @@ paths:
         Roadmap 289.17. "Remind me" on a live that hasn't started: when the
         owner goes live, the customer is told once, in their inbox and with a
         push (`type` `live_started`, `live_id`) on their phones that allow
-        offers and news. If the owner cancels it instead, they are told in
-        their inbox only (`type` `live_cancelled`, `live_id`), with no push.
+        offers and news. If it is cancelled instead (by the owner, or because
+        it wasn't started within 12 hours of its `starts_at`), they are told
+        in their inbox only (`type` `live_cancelled`, `live_id`), with no push.
         Asking again changes nothing. `live_started` (409) once it is on (the
         app shows it instead), `live_ended` (409) after it ended,
         `live_cancelled` (409) once it was cancelled.
@@ -4883,9 +4884,9 @@ paths:
         last 5 that ended or were cancelled (the latest first). A live is
         `scheduled` until the owner presses Go live (from 30 minutes before its
         `starts_at`), `live` from then (`started_at`), and `ended` once the
-        owner ended it or 12 hours after it went live; one that never went
-        live ends 12 hours after its `starts_at`. `cancelled` when the owner
-        cancelled it before it went live. For the signed-in customer, whether
+        owner ended it or 12 hours after it went live. `cancelled` when the
+        owner cancelled it before it went live, or when it never went live
+        within 12 hours of its `starts_at`. For the signed-in customer, whether
         they asked to be reminded (`reminded`).
       security: [{}, { bearerAuth: [] }]
       responses:
@@ -17583,10 +17584,10 @@ components:
       properties:
         id: { type: integer }
         title: { type: string, maxLength: 120 }
-        status: { type: string, enum: [scheduled, live, ended, cancelled], description: "`scheduled` until the owner presses Go live (even once `starts_at` has passed: the app says it starts soon), `live` from then, `ended` once the owner ended it or 12 hours after it went live (12 hours after `starts_at` when it never did), `cancelled` when the owner cancelled it before it went live. Apps before `cancelled` read an unknown status as ended." }
+        status: { type: string, enum: [scheduled, live, ended, cancelled], description: "`scheduled` until the owner presses Go live (even once `starts_at` has passed: the app says it starts soon), `live` from then, `ended` once the owner ended it or 12 hours after it went live, `cancelled` when the owner cancelled it before it went live or it never went live within 12 hours of `starts_at`. Apps before `cancelled` read an unknown status as ended." }
         starts_at: { type: string, format: date-time, description: When it is planned to start (what the app counts down to). }
         started_at: { type: [string, 'null'], format: date-time, description: "When the owner pressed Go live; null before." }
-        ends_at: { type: string, format: date-time, description: "When it ended or was cancelled, else when it will at the latest (12 hours after it went live, or after `starts_at` while it hasn't)." }
+        ends_at: { type: string, format: date-time, description: "When it ended or was cancelled, else when it will at the latest (12 hours after it went live; while it hasn't, 12 hours after `starts_at`, when it is cancelled)." }
         platform: { type: string, enum: [youtube, facebook], description: Where the video is. }
         platform_name: { type: string, enum: [YouTube, Facebook] }
         cover_url: { type: [string, 'null'], format: uri, description: "Its cover picture from the shop's Media library; null for none (the app shows its own)." }
