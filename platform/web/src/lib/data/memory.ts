@@ -40,6 +40,7 @@ import type { AppAuthKey, AppLayoutRecord, AppLayoutVersion, AppLayoutVersionSum
 import type { CampaignSend, HostedCart, HostedOrderWatch, NotificationCampaign, NotificationCampaignPatch, NotificationCampaignStatus } from "./types";
 import type { LoyaltyEntry, LoyaltyReason } from "./types";
 import type { AppStory, GiftOccasion, StoreDelivery, StoreFlashSale, StorePlatformOrder, StorePlatformOrderStatus } from "./types";
+import type { StoreWheel, StoreWheelSpin } from "./types";
 import type { AppFirebaseApp, FirebaseAppPlatform, FirebaseAppVariant, FirebaseProject, PlatformKeyPurpose, PlatformSigningKey } from "./types";
 import { firebaseAppOrder } from "../firebase/order";
 import type {
@@ -909,6 +910,8 @@ export class MemoryStore implements DataStore {
     // 63 Their check-ins, reviews, questions and answers go with the account, as in the database.
     for (const [key, c] of this.memberCheckIns) if (c.appId === appId && c.userId === id) this.memberCheckIns.delete(key);
     for (const [key, r] of this.courseReviews) if (r.appId === appId && r.userId === id) this.courseReviews.delete(key);
+    // 289.15 Their spins of the shop's wheel go with the account (the codes they won stay the shop's coupons).
+    this.storeWheelSpins = this.storeWheelSpins.filter((s) => !(s.appId === appId && s.userId === id));
     // 212 Their wishlist, product reviews and back-in-stock requests go with the account, as in the database.
     for (const [key, w] of this.shopWishlist) if (w.appId === appId && w.userId === id) this.shopWishlist.delete(key);
     for (const [key, r] of this.productReviews) if (r.appId === appId && r.userId === id) this.productReviews.delete(key);
@@ -1469,6 +1472,52 @@ export class MemoryStore implements DataStore {
 
   async deleteGiftOccasion(appId: string, id: number): Promise<void> {
     this.giftOccasions = this.giftOccasions.filter((o) => !(o.appId === appId && o.id === id));
+  }
+
+  // 289.15 The shop's spin wheel.
+
+  private storeWheels = new Map<string, StoreWheel>();
+  private storeWheelSpins: StoreWheelSpin[] = [];
+  private nextStoreWheelSpinId = 1;
+
+  async getStoreWheel(appId: string): Promise<StoreWheel | null> {
+    const found = this.storeWheels.get(appId);
+    return found ? clone(found) : null;
+  }
+
+  async saveStoreWheel(wheel: StoreWheel): Promise<void> {
+    this.storeWheels.set(wheel.appId, clone(wheel));
+  }
+
+  /** A spin whose coupon was deleted names none, as the database's foreign key leaves it. */
+  private wheelSpinOut(spin: StoreWheelSpin): StoreWheelSpin {
+    const out = clone(spin);
+    if (out.couponId !== null && !this.catalogCoupons.some((c) => c.appId === spin.appId && c.id === spin.couponId)) out.couponId = null;
+    return out;
+  }
+
+  async listStoreWheelSpins(appId: string, options: { userId?: number; limit: number }): Promise<StoreWheelSpin[]> {
+    return this.storeWheelSpins
+      .filter((s) => s.appId === appId && (options.userId === undefined || s.userId === options.userId))
+      .sort((a, b) => b.id - a.id)
+      .slice(0, options.limit)
+      .map((s) => this.wheelSpinOut(s));
+  }
+
+  async addStoreWheelSpin(input: Omit<StoreWheelSpin, "id">): Promise<StoreWheelSpin | null> {
+    if (this.storeWheelSpins.some((s) => s.appId === input.appId && s.userId === input.userId && s.turn === input.turn)) return null;
+    const row: StoreWheelSpin = { ...clone(input), id: this.nextStoreWheelSpinId++ };
+    this.storeWheelSpins.push(row);
+    return clone(row);
+  }
+
+  async countStoreWheelSpins(appId: string): Promise<{ spins: number; wins: number }> {
+    const mine = this.storeWheelSpins.filter((s) => s.appId === appId);
+    return { spins: mine.length, wins: mine.filter((s) => s.code !== null).length };
+  }
+
+  async listStoreWheelCouponIds(appId: string): Promise<number[]> {
+    return (await this.listStoreWheelSpins(appId, { limit: Number.MAX_SAFE_INTEGER })).flatMap((s) => (s.couponId !== null ? [s.couponId] : []));
   }
 
   private appStories: AppStory[] = [];
@@ -8262,7 +8311,7 @@ export class MemoryStore implements DataStore {
     "storePurchaseEvents", "ownerNotices", "crashIssues", "scheduledNotifications", "hostedCarts", "orderWatches", "loyaltyEntries",
     "notificationCampaigns", "campaignSends", "chatMembers", "chatConversations", "chatParticipants", "chatMessages", "chatReports", "chatBlocks",
     "chatSessions", "chatUploads", "appErrors", "uniStudents", "uniRegistrations", "uniEnrolments", "uniAttendance", "storeRequests",
-    "siteOrders",
+    "siteOrders", "storeWheelSpins",
   ] as const;
 
   async repointAppRows(fromAppId: string, toAppId: string, group: "plan" | "payments" | "builds" | "data", now: Date): Promise<void> {

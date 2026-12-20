@@ -176,6 +176,8 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   catalog_coupons: "content",
   store_flash_sales: "content",
   store_gift_occasions: "content",
+  // 289.15 The shop's spin wheel: its setup is copied with the app (its spins are the customers').
+  store_wheels: "content",
   // 165 Dashboard › Stories
   app_stories: "content",
   listings: "content",
@@ -251,6 +253,8 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   shop_wishlist: "customers",
   product_reviews: "customers",
   stock_alerts: "customers",
+  // 289.15 Each customer's spins of the shop's wheel (the codes they won stay the shop's coupons, never copied).
+  store_wheel_spins: "customers",
   course_questions: "customers",
   course_answers: "customers",
   teacher_follows: "customers",

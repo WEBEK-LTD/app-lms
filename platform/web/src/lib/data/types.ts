@@ -1753,6 +1753,61 @@ export interface StoreFlashSale {
   updatedAt: Date;
 }
 
+/** 289.15 What a slice of the spin wheel gives: a share off, an amount off, or no prize this time. */
+export type StoreWheelPrizeKind = "percent" | "amount" | "none";
+
+/** 289.15 How often a customer may spin: once ever, once a day (24 hours) or once a week (7 days). */
+export type StoreWheelFrequency = "once" | "day" | "week";
+
+/** 289.15 One slice of the wheel, as the owner set it. */
+export interface StoreWheelSlice {
+  /** What the wheel shows on it ("10% off"). */
+  label: string;
+  kind: StoreWheelPrizeKind;
+  /** 1–100 for a share, cents for an amount, 0 for no prize. */
+  value: number;
+  /** The won code's minimum order (cents); null: none (and always for no prize). */
+  minOrderCents: number | null;
+  /** Its chance against the other slices' (1–1000); never sent to the app. */
+  weight: number;
+}
+
+/**
+ * 289.15 A shop's spin wheel (one per app, Store › Spin wheel): 4 to 8
+ * slices, how often a customer may spin, how long a won code is valid and
+ * the days it is open. A win is one of the shop's coupons (91.1), made for
+ * the customer: a code of its own, one use.
+ */
+export interface StoreWheel {
+  appId: string;
+  enabled: boolean;
+  slices: StoreWheelSlice[];
+  frequency: StoreWheelFrequency;
+  /** How many days a won code is valid (1–90). */
+  codeDays: number;
+  /** The first and last day customers may spin ("2026-12-01", UTC days as a coupon's); null: no limit. */
+  startsOn: string | null;
+  endsOn: string | null;
+  updatedAt: Date;
+}
+
+/** 289.15 A customer's spin of the wheel, and what it gave them. */
+export interface StoreWheelSpin {
+  id: number;
+  appId: string;
+  userId: number;
+  /** The customer's spins so far, this one included (1, 2…): one row each, so two at the same moment can't both pass. */
+  turn: number;
+  sliceIndex: number;
+  /** The slice as it was when it was spun. */
+  prize: Pick<StoreWheelSlice, "label" | "kind" | "value" | "minOrderCents">;
+  /** The coupon made for a win; null for no prize (or once its coupon is deleted). */
+  couponId: number | null;
+  code: string | null;
+  expiresAt: Date | null;
+  createdAt: Date;
+}
+
 /**
  * 131 A checkout started in the app of a shop on a connected platform with a
  * delivery day or gift details: kept so a slot's capacity counts it and the

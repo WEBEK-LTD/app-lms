@@ -252,7 +252,10 @@ export const COPIERS: { tables: string[]; copy: Copier }[] = [
         if (!p.addonFor || p.addonFor.offerWith === "all") continue;
         await store.updateCatalogProduct(to, idIn(ctx, "catalog_products", p.id)!, { addonFor: { ...p.addonFor, categoryIds: idsIn(ctx, "catalog_categories", p.addonFor.categoryIds), productIds: idsIn(ctx, "catalog_products", p.addonFor.productIds) } }, now);
       }
+      // 289.15 The codes customers won on the spin wheel are theirs, as their spins are: a copy starts without them.
+      const won = new Set(await store.listStoreWheelCouponIds(ctx.from.id));
       for (const c of oldestFirst(await store.listCatalogCoupons(ctx.from.id))) {
+        if (won.has(c.id)) continue;
         if (await store.createCatalogCoupon({ ...omit(c, "id", "usedCount"), appId: to })) count(ctx, "catalog_coupons");
       }
       for (const f of oldestFirst(await store.listFlashSales(ctx.from.id))) {
@@ -263,6 +266,16 @@ export const COPIERS: { tables: string[]; copy: Copier }[] = [
         await store.createGiftOccasion(u(ctx, { ...omit(g, "id"), appId: to }));
         count(ctx, "store_gift_occasions");
       }
+    },
+  },
+  {
+    // 289.15 The shop's spin wheel: its setup as it is (its spins and the codes won are the customers').
+    tables: ["store_wheels"],
+    copy: async (ctx) => {
+      const wheel = await ctx.store.getStoreWheel(ctx.from.id);
+      if (!wheel) return;
+      await ctx.store.saveStoreWheel({ ...wheel, appId: ctx.to.id, updatedAt: ctx.now });
+      count(ctx, "store_wheels");
     },
   },
   {
