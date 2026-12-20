@@ -1,4 +1,6 @@
 import { assetUrl } from "../assets";
+import { agencyAddressDomain } from "../env";
+import { agencyPage } from "./host-pages";
 import type { DataStore } from "../data/store";
 import type { Agency, AgencyBrand, AgencyTier, Client } from "../data/types";
 import { escapeHtml } from "../email/app-email-shell";
@@ -56,9 +58,17 @@ export interface ClientBrand {
   supportUrl: string;
   supportEmail: string | null;
   supportWhatsapp: string | null;
+  /** 92.9b Where its clients work, as a host: its live domain, else its ready address; null without either. */
+  address: string | null;
 }
 
-export function clientBrandOf(agency: Pick<Agency, "id" | "brand">): ClientBrand | null {
+/** 92.9b The agency's address for links: its own domain once live, else its ready address of ours (when that domain is set up). */
+export function agencyAddressOf(agency: Partial<Pick<Agency, "domain" | "domainLive" | "subdomain">>, readyBase: string | null = agencyAddressDomain()): string | null {
+  if (agency.domain && agency.domainLive) return agency.domain;
+  return agency.subdomain && readyBase ? `${agency.subdomain}.${readyBase}` : null;
+}
+
+export function clientBrandOf(agency: Pick<Agency, "id" | "brand"> & Partial<Pick<Agency, "domain" | "domainLive" | "subdomain">>): ClientBrand | null {
   const brand = agency.brand;
   if (!brand?.name) return null;
   const supportUrl = brand.supportWhatsapp ? `https://wa.me/${brand.supportWhatsapp}` : brand.supportEmail ? `mailto:${brand.supportEmail}` : null;
@@ -71,6 +81,7 @@ export function clientBrandOf(agency: Pick<Agency, "id" | "brand">): ClientBrand
     supportUrl,
     supportEmail: brand.supportEmail,
     supportWhatsapp: brand.supportWhatsapp,
+    address: agencyAddressOf(agency),
   };
 }
 
@@ -80,6 +91,16 @@ export async function clientBrand(store: DataStore, client: Pick<Client, "agency
   const agency = await store.getAgency(client.agencyId);
   if (!agency || !whiteLabelOn(agency, await loadAgencyTiers(store))) return null;
   return clientBrandOf(agency);
+}
+
+/** 92.9b The brand of an app's owner: its agency's, white label on and the brand set; else null (Yallapp's). */
+export async function appBrand(store: DataStore, app: { clientId: string }): Promise<ClientBrand | null> {
+  return clientBrand(store, await store.getClientById(app.clientId));
+}
+
+/** 92.9b Where an app's public pages (its download page, its QR code) live: its agency's address, else ours. */
+export function publicBase(brand: ClientBrand | null, ours: string): string {
+  return brand?.address ? `https://${brand.address}` : ours.replace(/\/+$/, "");
 }
 
 /** The brand of an email's recipient: the owner of an account under a white-labelled agency; null otherwise. */
@@ -97,15 +118,30 @@ export function mailBrandOf(brand: ClientBrand): MailBrand {
 }
 
 /**
+ * 92.9b Our links to a page the agency's address serves (its clients' sign-in,
+ * dashboard, Studio, apps' download pages), moved to that address; other
+ * links (our site, pictures) stay. A full stop or comma after a link stays
+ * outside it.
+ */
+export function movedLinks(baseUrl: string, address: string | null): (value: string) => string {
+  if (!address) return (value) => value;
+  const base = baseUrl.replace(/\/+$/, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = new RegExp(`${base}(/[^\\s"'<>()]*?)(?=[.,;:!?]?(?:[\\s"'<>()]|$))`, "g");
+  return (value) => value.replace(pattern, (url: string, path: string) => (agencyPage(path.split(/[?#]/)[0]!) ? `https://${address}${path}` : url));
+}
+
+/**
  * An email to a white-labelled client in its agency's name: "Yallapp" in
  * its words becomes the agency's name (addresses are lower case and stay),
- * and Yallapp's logo in a designed email becomes the agency's (or goes).
+ * Yallapp's logo in a designed email becomes the agency's (or goes), and
+ * 92.9b links to its clients' pages go to the agency's address.
  */
 export function rebrandMail<M extends { subject: string; text: string; html?: string }>(mail: M, brand: ClientBrand, baseUrl: string): M {
-  const words = (value: string) => value.replace(/\bYallapp\b/g, brand.name);
   const base = baseUrl.replace(/\/+$/, "");
+  const links = movedLinks(base, brand.address);
+  const words = (value: string) => links(value).replace(/\bYallapp\b/g, brand.name);
   const logos = [`${base}/email/yallapp-logo.png`, `${base}/email/yallapp-logo-reversed.png`];
-  let html = mail.html;
+  let html = mail.html !== undefined ? links(mail.html) : undefined;
   if (html) {
     // Yallapp's logo (light and dark) becomes the agency's, or its name in the brand's colour.
     const name = `<span style="font-weight:700;font-size:20px;color:${brand.colour}">${escapeHtml(brand.name)}</span>`;

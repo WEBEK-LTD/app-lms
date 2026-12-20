@@ -1,7 +1,7 @@
 import type { DataStore } from "../data/store";
 import type { Agency } from "../data/types";
 import { bareHost, trustedForwardedHost } from "../forwarded-host";
-import { clientBrandOf, whiteLabelOn, type ClientBrand } from "./brand";
+import { appBrand, clientBrandOf, publicBase, whiteLabelOn, type ClientBrand } from "./brand";
 import { loadAgencyTiers } from "./tiers";
 
 /**
@@ -87,4 +87,17 @@ export async function brandOfRequest(store: DataStore, headers: Headers, readyBa
   const agency = await agencyOfRequest(store, headers, readyBase);
   if (!agency || !whiteLabelOn(agency, await loadAgencyTiers(store))) return null;
   return clientBrandOf(agency);
+}
+
+/**
+ * 92.9b An app's download page as asked: in its agency's name and at its
+ * address when the app's owner is a white-labelled agency's client (`base`
+ * is where its links point), else ours. Null when it's asked at another
+ * agency's address: an agency's address shows only its clients' apps.
+ */
+export async function downloadPageBrand(store: DataStore, app: { clientId: string }, headers: Headers, readyBase: string | null, ours: string): Promise<{ brand: ClientBrand | null; base: string } | null> {
+  const brand = await appBrand(store, app);
+  const atAgency = await agencyOfRequest(store, headers, readyBase);
+  if (atAgency && atAgency.id !== brand?.agencyId) return null;
+  return { brand, base: publicBase(brand, ours) };
 }

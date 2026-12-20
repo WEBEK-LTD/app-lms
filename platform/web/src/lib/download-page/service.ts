@@ -1,6 +1,7 @@
 import "server-only";
 import type { DataStore } from "../data/store";
 import type { App } from "../data/types";
+import { appBrand, publicBase } from "../agencies/brand";
 import { sendAppDownloadEmail } from "../email/app-user-mail";
 import { appMailDelivered } from "../email/send";
 import { appUrl, encryptionKey, signingSecret, waabekApiUrl, waabekLinkConfig } from "../env";
@@ -34,6 +35,7 @@ export async function downloadSendDeps(store: DataStore, app: App, now: Date): P
     mailAvailable: await appMailDelivered(store, app),
     mail: (target, input) => sendAppDownloadEmail(store, target, input),
     secret: signingSecret(),
-    baseUrl: appUrl(),
+    // 92.9b The link sent: at the agency's address, for a white-labelled agency's client's app.
+    baseUrl: publicBase(await appBrand(store, app), appUrl()),
   };
 }

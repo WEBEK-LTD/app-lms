@@ -327,6 +327,10 @@ test("92.9 the agency chooses its ready address and asks for its domain; our tea
     await expect(visitor.getByRole("link", { name: "Create an account" })).toHaveCount(0);
     await visitor.goto("/sign-up");
     await expect(visitor).toHaveURL(/\/sign-in$/);
+    // 92.9b Its clients' apps' download pages are served there (an address with no app: not found, not the sign-in).
+    const missing = await visitor.goto("/get/no-such-app-here");
+    expect(missing?.status()).toBe(404);
+    await expect(visitor).toHaveURL(/\/get\/no-such-app-here$/);
     await visitor.context().close();
   }
   // Without the secret, the same header is a visitor's own: our site as it is.

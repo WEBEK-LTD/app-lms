@@ -32,7 +32,8 @@ import { downloadSendDeps } from "@/lib/download-page/service";
 import { linkChannels } from "@/lib/download-page/send";
 import { DOWNLOAD_LANG_NAMES, DOWNLOAD_WORDS, type DownloadWords } from "@/lib/download-page/words";
 import { accountDeletionUrl } from "@/lib/publishing/readiness";
-import { appUrl } from "@/lib/env";
+import { downloadPageBrand } from "@/lib/agencies/address";
+import { agencyAddressDomain, appUrl } from "@/lib/env";
 import { localePath } from "@/i18n/paths";
 import { ScreenGallery } from "./gallery";
 import { SendLinkForm } from "./send-form";
@@ -48,16 +49,19 @@ async function load(props: Props) {
   const store = await getStore();
   const page = await loadDownloadPage(store, slug);
   if (!page) return null;
+  // 92.9b An app of a white-labelled agency's client: its page at the agency's address, in its name. At an agency's address, only its clients' apps.
+  const branded = await downloadPageBrand(store, page.app, list, agencyAddressDomain(), appUrl());
+  if (!branded) return null;
   const lang = await pageLang(store, page.app, one(query.lang), list.get("accept-language"));
-  return { store, page, query, list, lang, asked: one(query.lang) };
+  return { store, page, query, list, lang, asked: one(query.lang), ...branded };
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const found = await load(props);
   if (!found) return { title: "Not found", robots: { index: false } };
-  const { page, lang, asked, store } = found;
+  const { page, lang, asked, store, base } = found;
   const texts = pageTexts(page.app, lang);
-  const urls = downloadUrls(appUrl(), page.slug);
+  const urls = downloadUrls(base, page.slug);
   const langs = await pageLangs(store, page.app);
   const shots = screenshotsFor(page.app, await store.listBuildsByApp(page.app.id, 5, "app"), lang, "other");
   const icon = page.app.iconAssetId ? assetUrl(page.app.iconAssetId) : null;
@@ -181,7 +185,7 @@ const H2 = "m-0 text-[36px] leading-[1.02] font-extrabold tracking-[-0.035em] te
 export default async function DownloadPage(props: Props) {
   const found = await load(props);
   if (!found) notFound();
-  const { store, page, query, list, lang } = found;
+  const { store, page, query, list, lang, brand, base } = found;
   const { app, links, slug } = page;
   const device: Device = deviceOf(list.get("user-agent"));
   const straight = wantsPage(query.view) ? null : storeFor(device, links);
@@ -189,7 +193,7 @@ export default async function DownloadPage(props: Props) {
 
   const words = DOWNLOAD_WORDS[lang];
   const texts = pageTexts(app, lang);
-  const urls = downloadUrls(appUrl(), slug);
+  const urls = downloadUrls(base, slug);
   const shots = screenshotsFor(app, await store.listBuildsByApp(app.id, 5, "app"), lang, device);
   const icon = app.iconAssetId ? assetUrl(app.iconAssetId) : null;
   const langs = await pageLangs(store, app);
@@ -216,7 +220,8 @@ export default async function DownloadPage(props: Props) {
   const highlights = texts.highlights.map((item, i) => ({ ...splitHighlight(item), icon: icons[i]! }));
   const privacy = app.privacyUrl && /^https?:\/\//i.test(app.privacyUrl) ? app.privacyUrl : null;
   const support = app.supportEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(app.supportEmail) ? app.supportEmail : null;
-  const yallapp = `${COMPANY.website}${localePath(lang, "/")}`.replace(/\/$/, "");
+  // 92.9b "Made with" the agency (its address, if it has one) for its clients' apps.
+  const yallapp = brand ? (brand.address ? `https://${brand.address}` : null) : `${COMPANY.website}${localePath(lang, "/")}`.replace(/\/$/, "");
   const [madeBefore, madeAfter] = words.madeWithAround;
   // The sections' numbers follow the ones the page shows.
   const gallery = shots.length > 1;
@@ -426,11 +431,15 @@ export default async function DownloadPage(props: Props) {
                 </a>
               </nav>
             </div>
-            <a href={yallapp} className="flex items-center gap-2 self-start text-[13px] text-night-muted no-underline hover:text-white lg:self-auto" data-made-with="">
+            <a href={yallapp ?? undefined} className="flex items-center gap-2 self-start text-[13px] text-night-muted no-underline hover:text-white lg:self-auto" data-made-with={brand ? "agency" : ""}>
               {madeBefore ? <span>{madeBefore}</span> : null}
-              <span dir="ltr" className="flex">
-                <Logo height={16} alt="Yallapp" reversed quiet />
-              </span>
+              {brand ? (
+                <span className="font-semibold text-night-text">{brand.name}</span>
+              ) : (
+                <span dir="ltr" className="flex">
+                  <Logo height={16} alt="Yallapp" reversed quiet />
+                </span>
+              )}
               {madeAfter ? <span>{madeAfter}</span> : null}
             </a>
           </div>

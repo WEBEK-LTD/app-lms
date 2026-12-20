@@ -1,6 +1,7 @@
 import { getStore } from "@/lib/data";
 import { deviceOf, loadDownloadPage, storeFor } from "@/lib/download-page/page";
 import { SLUG_PATTERN } from "@/lib/download-page/slug";
+import { appBrand, publicBase } from "@/lib/agencies/brand";
 import { appUrl } from "@/lib/env";
 
 export const dynamic = "force-dynamic";
@@ -14,8 +15,11 @@ export const dynamic = "force-dynamic";
  */
 export async function GET(request: Request, { params }: RouteContext<"/get/[slug]/open">): Promise<Response> {
   const { slug } = await params;
-  const page = SLUG_PATTERN.test(slug) ? await loadDownloadPage(await getStore(), slug) : null;
+  const data = await getStore();
+  const page = SLUG_PATTERN.test(slug) ? await loadDownloadPage(data, slug) : null;
   const store = page ? storeFor(deviceOf(request.headers.get("user-agent")), page.links) : null;
-  const target = store ?? `${appUrl()}/get/${SLUG_PATTERN.test(slug) ? slug : ""}`;
+  // 92.9b The page itself at the agency's address, for a white-labelled agency's client's app.
+  const base = page ? publicBase(await appBrand(data, page.app), appUrl()) : appUrl();
+  const target = store ?? `${base}/get/${SLUG_PATTERN.test(slug) ? slug : ""}`;
   return new Response(null, { status: 302, headers: { location: target, "cache-control": "no-store", vary: "User-Agent" } });
 }

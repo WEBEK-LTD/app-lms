@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { framedBySelf, newNonce, noncePolicy, themeScriptHash } from "./lib/csp-nonce";
+import { agencyPage } from "./lib/agencies/host-pages";
 import { FORWARDED_HOST, trustedForwardedHost } from "./lib/forwarded-host";
 
 export { FORWARDED_HOST };
@@ -27,12 +28,11 @@ export function isCommunityRequest(headers: Headers, secret: string | undefined 
 /**
  * 92.9 An agency's address (its domain or ready address, through our
  * proxy): its clients sign in and work there. The rest of our site (its
- * home, prices, sign-up) is Yallapp's, so it goes to signing in.
+ * home, prices, sign-up) is Yallapp's, so it goes to signing in
+ * (lib/agencies/host-pages.ts lists what stays).
  */
-const AGENCY_PAGE = /^\/(?:(?:ar|tr)\/)?(?:sign-in|forgot-password|reset-password|dashboard|studio|pending|start|team\/join|agency|link-community|contracts\/sign)(?:\/|$)/;
-
 export function agencyHostRedirect(pathname: string): string | null {
-  if (isPublicFile(pathname) || AGENCY_PAGE.test(pathname)) return null;
+  if (isPublicFile(pathname) || agencyPage(pathname)) return null;
   const lang = /^\/(ar|tr)(?:\/|$)/.exec(pathname)?.[1];
   return lang ? `/${lang}/sign-in` : "/sign-in";
 }
