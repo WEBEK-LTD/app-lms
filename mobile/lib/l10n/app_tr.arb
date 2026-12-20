@@ -3830,5 +3830,6 @@
   "groupFailedNote": "Zamanında yeterli kişi katılmadı. Sizden ücret alınmadı.",
   "groupPaidMessage": "Ödendi. Teşekkürler!",
   "groupNotPaidMessage": "Henüz ödenmedi. Gruplarım'dan ödeyebilirsiniz.",
-  "groupProgressSemantics": "Grup: {size} kişiden {members} kişi katıldı"
+  "groupProgressSemantics": "Grup: {size} kişiden {members} kişi katıldı",
+  "groupPlaceHint": "Grup dolunca siparişiniz buraya gönderilir."
 }

@@ -15356,4 +15356,8 @@ class OverlayLocalizations extends AppLocalizations {
         'size': size,
       }) ??
       base.groupProgressSemantics(members, size);
+
+  @override
+  String get groupPlaceHint =>
+      overlay.text('groupPlaceHint') ?? base.groupPlaceHint;
 }

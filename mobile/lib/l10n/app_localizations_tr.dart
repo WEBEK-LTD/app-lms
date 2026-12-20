@@ -14272,4 +14272,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String groupProgressSemantics(int members, int size) {
     return 'Grup: $size kişiden $members kişi katıldı';
   }
+
+  @override
+  String get groupPlaceHint => 'Grup dolunca siparişiniz buraya gönderilir.';
 }

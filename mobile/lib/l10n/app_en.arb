@@ -16288,5 +16288,9 @@
         "type": "int"
       }
     }
+  },
+  "groupPlaceHint": "Your order goes here once the group is full.",
+  "@groupPlaceHint": {
+    "description": "289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment."
   }
 }

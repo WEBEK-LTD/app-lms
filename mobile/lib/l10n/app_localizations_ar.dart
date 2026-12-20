@@ -14799,4 +14799,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String groupProgressSemantics(int members, int size) {
     return 'المجموعة: انضم $members من $size';
   }
+
+  @override
+  String get groupPlaceHint => 'سيُرسل طلبك إلى هنا حين تكتمل المجموعة.';
 }

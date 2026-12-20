@@ -126,6 +126,7 @@ void main() {
     bool groupDeals = true,
     String language = 'en',
     List<String>? shared,
+    Map<String, dynamic>? shipping,
   }) async {
     tester.view
       ..devicePixelRatio = 3
@@ -139,7 +140,11 @@ void main() {
           orders: true,
           languages: languagesJson(available: const ['en', 'ar', 'tr']),
         ),
-        'store': {...storeConfigJson(), 'group_deals': groupDeals},
+        'store': {
+          ...storeConfigJson(),
+          'group_deals': groupDeals,
+          'shipping': ?shipping,
+        },
       },
     );
     if (product != null) api.product = product;
@@ -197,6 +202,18 @@ void main() {
       expect(d.groupId, 40);
       expect(d.endsAt!.isAfter(DateTime.now()), isTrue);
       expect(d.me, isNull);
+      // An older server says nothing of where it goes: nothing asked.
+      expect(d.needsPlace, isFalse);
+      expect(
+        ProductGroupDeal.tryParse({...deal(), 'needs_place': true})!.needsPlace,
+        isTrue,
+      );
+      expect(
+        ProductGroupDeal.tryParse({...deal(), 'needs_place': true})!
+            .after(null)
+            .needsPlace,
+        isTrue,
+      );
       expect(ProductSummary.fromJson(productSummaryJson()).groupDeal, isNull);
       // Terms that can't be a group deal are left out.
       for (final bad in [
@@ -414,6 +431,9 @@ void main() {
     await tester.pump();
     await tapKey(tester, 'group-join-button');
     expect(app.api.joinedDeals, [(7, 2)]);
+    // The shop asks no place: none sent, no sheet.
+    expect(app.api.joinedPlaces, [null]);
+    expect(find.byKey(const ValueKey('group-place-sheet')), findsNothing);
     expect(
       find.text('You\'re in! We\'ll tell you when the group is full.'),
       findsOneWidget,
@@ -433,6 +453,136 @@ void main() {
     expect(find.text('You left the group.'), findsOneWidget);
     expect(inBlock(find.text('Join the group')), findsOneWidget);
     expect(inBlock(find.text('3 of 5 joined')), findsOneWidget);
+  });
+
+  testWidgets('a shop that delivers to some cities: the checkout\'s place '
+      'picker in a sheet, the server\'s answer there, then the join', (
+    tester,
+  ) async {
+    final app = await open(
+      tester,
+      product: {
+        ...productDetailJson(),
+        'group_deal': {...deal(), 'needs_place': true},
+      },
+      shipping: {
+        'mode': 'flat',
+        'countries': [
+          {
+            'code': 'TR',
+            'names': {'en': 'Türkiye'},
+            'cities': ['Istanbul', 'Ankara'],
+          },
+        ],
+        'needs_location': false,
+        'charged': true,
+      },
+      joins: [
+        const ApiException(
+          code: 'outside_delivery_area',
+          message: 'The shop doesn\'t deliver to that city.',
+          statusCode: 400,
+        ),
+        groupOf(members: 4, me: memberOf()),
+      ],
+    );
+    await go(tester, app, Paths.product(21));
+    await tapKey(tester, 'group-join-button');
+    final sheet = find.byKey(const ValueKey('group-place-sheet'));
+    expect(sheet, findsOneWidget);
+    expect(
+      find.descendant(of: sheet, matching: find.text('Where it goes')),
+      findsOneWidget,
+    );
+    expect(
+      find.text('Your order goes here once the group is full.'),
+      findsOneWidget,
+    );
+    // Nothing chosen yet: what's missing, and Join waits for it.
+    expect(find.text('Choose where it goes.'), findsOneWidget);
+    expect(
+      tester
+          .widget<PrimaryButton>(find.byKey(const ValueKey('group-place-join')))
+          .onPressed,
+      isNull,
+    );
+    expect(app.api.joinedDeals, isEmpty);
+
+    // The checkout's own city picker.
+    await tester.tap(find.byKey(const ValueKey('gift-city-TR')));
+    await TestApp.settle(tester, 10);
+    await tester.tap(find.text('Ankara').last);
+    await TestApp.settle(tester, 10);
+    expect(find.text('Choose where it goes.'), findsNothing);
+
+    // The shop no longer delivers there: its words, in the sheet, still open.
+    await tapKey(tester, 'group-place-join');
+    expect(
+      find.descendant(
+        of: sheet,
+        matching: find.text('The shop doesn\'t deliver to that city.'),
+      ),
+      findsOneWidget,
+    );
+    expect(app.api.joinedDeals, [(7, 1)]);
+    expect(app.api.joinedPlaces.single?.country, 'TR');
+    expect(app.api.joinedPlaces.single?.city, 'Ankara');
+
+    // Again: joined, the sheet closes and the block shows the customer in.
+    await tapKey(tester, 'group-place-join');
+    expect(sheet, findsNothing);
+    expect(app.api.joinedDeals, [(7, 1), (7, 1)]);
+    expect(
+      find.text('You\'re in! We\'ll tell you when the group is full.'),
+      findsOneWidget,
+    );
+    expect(
+      inBlock(find.text('You\'re in the group with 1 item')),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a shop in one country with any city: the city typed, the '
+      'country its own; closing the sheet joins nothing', (tester) async {
+    final app = await open(
+      tester,
+      product: {
+        ...productDetailJson(),
+        'group_deal': {...deal(), 'needs_place': true},
+      },
+      shipping: {
+        'mode': 'city',
+        'countries': [
+          {
+            'code': 'TR',
+            'names': {'en': 'Türkiye'},
+            'cities': null,
+          },
+        ],
+        'needs_location': false,
+        'charged': true,
+      },
+      joins: [groupOf(members: 4, me: memberOf())],
+    );
+    await go(tester, app, Paths.product(21));
+    await tapKey(tester, 'group-join-button');
+    expect(find.byKey(const ValueKey('group-place-sheet')), findsOneWidget);
+    // Closed without choosing: nothing sent.
+    await tester.tapAt(const Offset(195, 40));
+    await TestApp.settle(tester, 10);
+    expect(find.byKey(const ValueKey('group-place-sheet')), findsNothing);
+    expect(app.api.joinedDeals, isEmpty);
+
+    await tapKey(tester, 'group-join-button');
+    await tester.enterText(
+      find.byKey(const ValueKey('gift-recipient-city')),
+      'İzmir',
+    );
+    await TestApp.settle(tester, 10);
+    await tapKey(tester, 'group-place-join');
+    expect(find.byKey(const ValueKey('group-place-sheet')), findsNothing);
+    final place = app.api.joinedPlaces.single!;
+    expect((place.country, place.city, place.lat), ('TR', 'İzmir', null));
   });
 
   testWidgets('a join the server refuses: its message', (tester) async {

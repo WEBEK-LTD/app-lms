@@ -820,7 +820,11 @@ abstract class YallappApi {
   /// free; the group as it is now (complete when this filled it, with the
   /// customer's order to pay). Throws `already_joined`, `deal_closed`,
   /// `not_available`, `out_of_stock` (409) and `rate_limited` (429).
-  Future<StoreGroup> joinGroup({required int dealId, int quantity = 1});
+  Future<StoreGroup> joinGroup({
+    required int dealId,
+    int quantity = 1,
+    DeliveryPlace? place,
+  });
 
   /// 289.16 Leaves an open group (`DELETE /me/groups/{id}`): the group as
   /// it is now, null when it was left empty. Throws `group_closed` (409).
@@ -2789,14 +2793,22 @@ class HttpYallappApi implements YallappApi {
       _get('/me/groups', _required, StoreGroup.listFrom);
 
   @override
-  Future<StoreGroup> joinGroup({required int dealId, int quantity = 1}) =>
-      _send(
-        'POST',
-        '/me/groups',
-        _required,
-        (data) => StoreGroup.fromJson(asJson(data)),
-        body: {'deal_id': dealId, 'quantity': quantity},
-      );
+  Future<StoreGroup> joinGroup({
+    required int dealId,
+    int quantity = 1,
+    DeliveryPlace? place,
+  }) => _send(
+    'POST',
+    '/me/groups',
+    _required,
+    (data) => StoreGroup.fromJson(asJson(data)),
+    body: {
+      'deal_id': dealId,
+      'quantity': quantity,
+      // Where the order goes, as at checkout (`ProductGroupDeal.needs_place`).
+      if (place != null && !place.isEmpty) 'place': place.toJson(),
+    },
+  );
 
   @override
   Future<StoreGroup?> leaveGroup(int groupId) => _send(

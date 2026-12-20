@@ -1154,6 +1154,9 @@ class FakeApi implements YallappApi {
   /// 289.16 The joins asked for: the deal and the quantity.
   final joinedDeals = <(int, int)>[];
 
+  /// 289.16 Where each join said the order goes (null: not asked).
+  final joinedPlaces = <DeliveryPlace?>[];
+
   /// 289.16 The groups left (`DELETE /me/groups/{id}`).
   final leftGroups = <int>[];
 
@@ -1179,22 +1182,26 @@ class FakeApi implements YallappApi {
   });
 
   @override
-  Future<StoreGroup> joinGroup({required int dealId, int quantity = 1}) =>
-      _answer('joinGroup', () {
-        joinedDeals.add((dealId, quantity));
-        if (groupJoins.isEmpty) {
-          throw const ApiException(
-            code: 'deal_closed',
-            message: "This group deal isn't on right now.",
-            statusCode: 409,
-          );
-        }
-        final next = groupJoins.removeAt(0);
-        if (next is ApiException) throw next;
-        final json = next as Map<String, dynamic>;
-        storeGroups[json['id'] as int] = json;
-        return StoreGroup.fromJson(json);
-      });
+  Future<StoreGroup> joinGroup({
+    required int dealId,
+    int quantity = 1,
+    DeliveryPlace? place,
+  }) => _answer('joinGroup', () {
+    joinedDeals.add((dealId, quantity));
+    joinedPlaces.add(place);
+    if (groupJoins.isEmpty) {
+      throw const ApiException(
+        code: 'deal_closed',
+        message: "This group deal isn't on right now.",
+        statusCode: 409,
+      );
+    }
+    final next = groupJoins.removeAt(0);
+    if (next is ApiException) throw next;
+    final json = next as Map<String, dynamic>;
+    storeGroups[json['id'] as int] = json;
+    return StoreGroup.fromJson(json);
+  });
 
   @override
   Future<StoreGroup?> leaveGroup(int groupId) => _answer('leaveGroup', () {

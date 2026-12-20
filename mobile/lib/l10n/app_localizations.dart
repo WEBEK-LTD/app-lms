@@ -23095,6 +23095,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Group: {members} of {size} joined'**
   String groupProgressSemantics(int members, int size);
+
+  /// 289.16 Group buying: the group price on a product's page, joining and leaving its group, the customer's groups and their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order goes here once the group is full.'**
+  String get groupPlaceHint;
 }
 
 class _AppLocalizationsDelegate

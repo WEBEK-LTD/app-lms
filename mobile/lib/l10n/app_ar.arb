@@ -3830,5 +3830,6 @@
   "groupFailedNote": "لم ينضم عدد كافٍ في الوقت المحدد، ولم يُخصم منك شيء.",
   "groupPaidMessage": "تم الدفع. شكرًا لك!",
   "groupNotPaidMessage": "لم يُدفع بعد. يمكنك الدفع من مجموعاتي.",
-  "groupProgressSemantics": "المجموعة: انضم {members} من {size}"
+  "groupProgressSemantics": "المجموعة: انضم {members} من {size}",
+  "groupPlaceHint": "سيُرسل طلبك إلى هنا حين تكتمل المجموعة."
 }

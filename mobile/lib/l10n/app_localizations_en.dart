@@ -14387,4 +14387,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String groupProgressSemantics(int members, int size) {
     return 'Group: $members of $size joined';
   }
+
+  @override
+  String get groupPlaceHint => 'Your order goes here once the group is full.';
 }

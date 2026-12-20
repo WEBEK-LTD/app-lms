@@ -52,6 +52,7 @@ class ProductGroupDeal {
     this.groupId,
     this.endsAt,
     this.me,
+    this.needsPlace = false,
   });
 
   static ProductGroupDeal? tryParse(Object? value) {
@@ -80,6 +81,7 @@ class ProductGroupDeal {
       groupId: optInt(json, 'group_id'),
       endsAt: _endsAt(json) ?? optDate(json, 'ends_at'),
       me: GroupPlace.tryParse(json['me']),
+      needsPlace: boolOr(json, 'needs_place', false),
     );
   }
 
@@ -113,6 +115,11 @@ class ProductGroupDeal {
   /// The signed-in customer's place in the open group (a product's page).
   final GroupPlace? me;
 
+  /// Joining asks where the order goes, as the checkout does
+  /// (`StoreConfig.shipping`): the shop delivers to some places only or
+  /// prices shipping by place.
+  final bool needsPlace;
+
   int get placesLeft => (size - members).clamp(0, size);
 
   /// The deal as a join or a leave left it: [group] while it is open (how
@@ -138,6 +145,7 @@ class ProductGroupDeal {
       me: mine == null
           ? null
           : GroupPlace(quantity: mine.quantity, joinedAt: mine.joinedAt),
+      needsPlace: needsPlace,
     );
   }
 }

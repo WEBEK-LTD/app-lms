@@ -19,6 +19,8 @@ import '../../../core/theme/palette.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/common.dart';
 import '../data/groups.dart';
+import 'delivery_place.dart';
+import 'gift_checkout.dart' show GiftForm;
 import 'product_widgets.dart' show QuantityControl;
 
 /// 289.16 Group buying: a product's group price, how full its open group is
@@ -306,7 +308,17 @@ class _ProductGroupDealBlockState extends ConsumerState<ProductGroupDealBlock> {
   int _quantity = 1;
   bool _busy = false;
 
+  /// Where the order goes, as the checkout's place picker keeps it: kept
+  /// while the page is open, for another try.
+  final _place = GiftForm();
+
   ProductGroupDeal get _deal => _now ?? widget.deal;
+
+  @override
+  void dispose() {
+    _place.dispose();
+    super.dispose();
+  }
 
   @override
   void didUpdateWidget(ProductGroupDealBlock old) {
@@ -329,36 +341,56 @@ class _ProductGroupDealBlockState extends ConsumerState<ProductGroupDealBlock> {
   );
 
   Future<void> _join() async {
-    final l10n = context.l10n;
+    final deal = _deal;
+    final quantity = _quantity.clamp(1, deal.maxQuantity);
+    // The shop asks where it goes (its areas, or shipping by place): the
+    // checkout's own place picker, in a sheet that joins once it's chosen.
+    final shipping = ref.read(appConfigProvider).store?.shipping;
+    if (deal.needsPlace && shipping != null) {
+      final group = await showGroupPlaceSheet(
+        context,
+        deal: deal,
+        quantity: quantity,
+        form: _place,
+        shipping: shipping,
+      );
+      if (group != null && mounted) _joined(group);
+      return;
+    }
     setState(() => _busy = true);
     try {
       final group = await ref
           .read(yallappApiProvider)
-          .joinGroup(dealId: _deal.id, quantity: _quantity);
-      if (!mounted) return;
-      HapticFeedback.mediumImpact();
-      ref.invalidate(myGroupsProvider);
-      setState(() => _now = _deal.after(group));
-      if (group.status != GroupStatus.complete) {
-        showMessage(context, l10n.groupJoinedMessage);
-        return;
-      }
-      // This join filled it: the order to pay, or why there is none.
-      switch (group.me?.outcome) {
-        case GroupOutcome.outOfStock:
-          showMessage(context, l10n.groupSoldOut);
-        case GroupOutcome.unavailable:
-          showMessage(context, l10n.groupUnavailable);
-        case GroupOutcome.ordered || null:
-          showMessage(context, l10n.groupCompleteMessage);
-          if (group.me?.order != null) {
-            context.push(Paths.myGroupsPay(group.id));
-          }
-      }
+          .joinGroup(dealId: deal.id, quantity: quantity);
+      if (mounted) _joined(group);
     } on ApiException catch (e) {
       if (mounted) showMessage(context, e.message);
     } finally {
       if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  /// In the group: as the join left it, and the order to pay when it filled it.
+  void _joined(StoreGroup group) {
+    final l10n = context.l10n;
+    HapticFeedback.mediumImpact();
+    ref.invalidate(myGroupsProvider);
+    setState(() => _now = _deal.after(group));
+    if (group.status != GroupStatus.complete) {
+      showMessage(context, l10n.groupJoinedMessage);
+      return;
+    }
+    // This join filled it: the order to pay, or why there is none.
+    switch (group.me?.outcome) {
+      case GroupOutcome.outOfStock:
+        showMessage(context, l10n.groupSoldOut);
+      case GroupOutcome.unavailable:
+        showMessage(context, l10n.groupUnavailable);
+      case GroupOutcome.ordered || null:
+        showMessage(context, l10n.groupCompleteMessage);
+        if (group.me?.order != null) {
+          context.push(Paths.myGroupsPay(group.id));
+        }
     }
   }
 
@@ -677,6 +709,150 @@ class _ProductGroupDealBlockState extends ConsumerState<ProductGroupDealBlock> {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 289.16 Where a group's order goes, when the shop asks (its areas, or
+/// shipping by place): the checkout's own place picker ([DeliveryPlaceFields])
+/// in a sheet whose button joins. The server checks the place against the
+/// shop's areas now; its answer shows here, and the sheet stays open to
+/// choose again. The group, once joined; null when closed without joining.
+Future<StoreGroup?> showGroupPlaceSheet(
+  BuildContext context, {
+  required ProductGroupDeal deal,
+  required int quantity,
+  required GiftForm form,
+  required StoreShippingRules shipping,
+}) => showModalBottomSheet<StoreGroup>(
+  context: context,
+  isScrollControlled: true,
+  showDragHandle: true,
+  builder: (context) => _GroupPlaceSheet(
+    deal: deal,
+    quantity: quantity,
+    form: form,
+    shipping: shipping,
+  ),
+);
+
+class _GroupPlaceSheet extends ConsumerStatefulWidget {
+  const _GroupPlaceSheet({
+    required this.deal,
+    required this.quantity,
+    required this.form,
+    required this.shipping,
+  });
+
+  final ProductGroupDeal deal;
+  final int quantity;
+  final GiftForm form;
+  final StoreShippingRules shipping;
+
+  @override
+  ConsumerState<_GroupPlaceSheet> createState() => _GroupPlaceSheetState();
+}
+
+class _GroupPlaceSheetState extends ConsumerState<_GroupPlaceSheet> {
+  String? _failure;
+  bool _sending = false;
+
+  /// A new choice: the server's last answer was about the one before.
+  void _changed() => setState(() => _failure = null);
+
+  Future<void> _join() async {
+    final f = widget.form;
+    setState(() {
+      _sending = true;
+      _failure = null;
+    });
+    try {
+      final group = await ref
+          .read(yallappApiProvider)
+          .joinGroup(
+            dealId: widget.deal.id,
+            quantity: widget.quantity,
+            place: DeliveryPlace(
+              country: f.country,
+              city: f.chosenCity,
+              lat: f.pin?.lat,
+              lng: f.pin?.lng,
+            ),
+          );
+      if (mounted) Navigator.of(context).pop(group);
+    } on ApiException catch (e) {
+      if (mounted) {
+        setState(() {
+          _sending = false;
+          _failure = e.message;
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final l10n = context.l10n;
+    final problem = DeliveryPlaceFields.problem(
+      context,
+      widget.form,
+      widget.shipping,
+    );
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: SafeArea(
+        child: SingleChildScrollView(
+          key: const ValueKey('group-place-sheet'),
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Semantics(
+                header: true,
+                child: Text(
+                  l10n.deliveryPlaceTitle,
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    color: p.text,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                l10n.groupPlaceHint,
+                style: TextStyle(fontSize: 13, color: p.textSecondary),
+              ),
+              const SizedBox(height: 16),
+              DeliveryPlaceFields(
+                form: widget.form,
+                shipping: widget.shipping,
+                onChanged: _changed,
+              ),
+              if (_failure ?? problem case final note?) ...[
+                const SizedBox(height: 8),
+                Text(
+                  note,
+                  key: const ValueKey('group-place-problem'),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: _failure != null ? p.danger : p.textSecondary,
+                  ),
+                ),
+              ],
+              const SizedBox(height: 16),
+              PrimaryButton(
+                key: const ValueKey('group-place-join'),
+                label: l10n.groupJoin,
+                icon: AppIcons.group,
+                loading: _sending,
+                onPressed: _sending || problem != null ? null : _join,
+              ),
+            ],
+          ),
         ),
       ),
     );
