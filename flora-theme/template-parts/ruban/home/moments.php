@@ -54,7 +54,7 @@ wp_localize_script( 'yf-rb-moments', 'yfRbMoments', array_merge( yf_rb_moments_j
 						<?php endif; ?>
 							<span class="rb-mi__w"><?php echo esc_html( $rb_m['say'] ); ?></span>
 							<?php if ( '' !== $rb_m['name'] ) : ?>
-								<span class="rb-mi__c"><?php echo esc_html( $rb_m['name'] ); ?><?php if ( $rb_m['count'] ) : ?> · <b><?php echo esc_html( yf_num( (int) $rb_m['count'] ) ); ?></b><?php endif; ?></span>
+								<span class="rb-mi__c"><?php echo esc_html( $rb_m['name'] ); ?><?php if ( $rb_m['count'] ) : ?>&nbsp;·&nbsp;<b><?php echo esc_html( yf_num( (int) $rb_m['count'] ) ); ?></b><?php endif; ?></span>
 							<?php endif; ?>
 							<?php if ( $rb_live && '' !== $rb_m['slug'] ) : ?>
 								<span class="rb-mi__go" aria-hidden="true"><?php yf_e_icon( yf_rtl() ? 'arrow_back' : 'arrow_forward', 20 ); ?></span>

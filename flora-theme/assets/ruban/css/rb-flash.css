@@ -80,6 +80,10 @@ html[dir="rtl"] .rb-off__t { font-weight: 700; letter-spacing: 0; line-height: 1
 	.rb-flash__in { grid-template-columns: 1fr; }
 	.rb-frow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+/* Four offers that no longer fit on one row sit two by two, never three and one. */
+@media (min-width: 768px) and (max-width: 1140px) {
+	.rb-offs:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 767px) {
 	.rb-flash { padding-bottom: 40px; }
 	.rb-fband { height: 64px; top: 40px; }

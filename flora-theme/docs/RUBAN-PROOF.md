@@ -91,6 +91,13 @@ the pictures: Nadia · I love you · Guéliz · today 13:00–16:00.
   cards. The demo's flash sale ended on 18 December, so the band carries the
   strongest active offer, and the countdown and sale cards are hidden, as
   RUBAN.md §6.11 asks.
+- `screens/ruban/stage2-flash-live-en.jpg`, `stage2-flash-live-ar.jpg` and
+  `stage2-flash-live-en-1024.jpg`: the band with a running sale. For these
+  captures the demo sale's end was moved to 24 December, then the stored
+  campaign was put back exactly as it was (the option compares equal byte
+  for byte). The band shows the sale's name, discount, designs and end, the
+  countdown and the four sale cards with rosettes. No `&amp;` appears in its
+  text in EN, FR or AR.
 - `screens/ruban/stage2-best-en.jpg`: the hatbox podium and ranks 4–9.
 - `screens/ruban/stage2-shop-en.jpg`: "All 193 gifts", the chips, the leaf
   grid and the pull tab.
@@ -123,6 +130,34 @@ The route runs:
 Between 1081 and 1280 the gift card and the label are narrower, so that the
 gap stays clear. Hidden screen-reader words carry `data-rb-ignore`.
 
+#### Width sweep
+
+The intent is Nadia · I love you · Guéliz · today 13–16. At each width the
+whole page is scrolled, then `check()` runs on the home's ribbon root. The
+widths are 1440 → 1024 in 20 px steps, plus 1366, 1280 and 1180, then
+900 → 768 in 20 px steps, then 430 → 360 in 10 px steps (39 widths).
+
+| Widths | EN | FR | AR | Horizontal overflow |
+|---|---|---|---|---|
+| 1440, 1420, 1400 … 1040, 1024, 1366, 1280, 1180 | `[]` | `[]` | `[]` | 0 |
+| 900, 880, 860, 840, 820, 800, 780 | `[]` | `[]` | `[]` | 0 |
+| 430, 420, 410, 400, 390, 380, 370, 360 | `[]` | `[]` | `[]` | 0 (no back ribbon below 768) |
+
+Fixes from the first sweep:
+
+- **1281–1439:** the ribbon crossed the product label at 1300–1400. These
+  widths now use the ≤1280 two-column proportions, a 220 px card and label,
+  and gap anchors that follow the middle of the stage.
+- **FR, 1200–1220:** "Prompt rétablissement · 57" ran past its column into
+  the ribbon. When a moment's words need two lines, its label now drops
+  under them, and the arrow sits at the row's end, out of the flow.
+- **EN, 860:** the tags heading crossed once in the first sweep. It did not
+  happen again in the two later full sweeps, and no change touched the tags.
+  It is most likely a timing artefact of the capture (fonts or the tags'
+  sway mid-measure), but this is not proven.
+- **Tablet widths:** four offers now sit two by two between 768 and 1140,
+  instead of three and one.
+
 ### Other checks
 
 - The card flow:
@@ -150,10 +185,8 @@ gap stays clear. Hidden screen-reader words carry `data-rb-ignore`.
   chocolate tower), and ranks 4–9 come from the best-sellers category's own
   order.
 - **Flash band:** no flash sale is running (the demo's ended on 18 December),
-  so the band shows the strongest offer. With a running sale it shows the
-  sale's name, discount, designs and end, the flip-digit countdown, and the
-  sale's products with berry rosettes. That was tested before the demo sale
-  was restored.
+  so by default the band shows the strongest offer (the offers-only state).
+  The running-sale state is in the `stage2-flash-live-*` pictures.
 - **Shop:**
   - "Arrives soonest" puts the gifts that can arrive first and are cheapest
     first, which in the demo are chocolates and a vase, not roses;

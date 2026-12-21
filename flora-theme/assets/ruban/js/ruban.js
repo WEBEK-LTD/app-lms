@@ -353,7 +353,6 @@
     if (extra && extra.day) setAnswer('when', whenText(extra.day, extra.slot));
     save();
     search();
-    d.dispatchEvent(new CustomEvent('rb:intent', { detail: Object.assign({}, intent) }));
   }
   function refreshWhen() {
     days(zone()).then(function (r) {
@@ -368,7 +367,10 @@
     var S = C.send || {}, h = { 'Content-Type': 'application/json' };
     if (!S.rest) return;
     if (S.nonce) h['X-WP-Nonce'] = S.nonce;
+    var sent = { name: intent.name, zone: intent.zone, date: intent.date, slot: intent.slot, occasion: intent.occasion };
+    // One "rb:intent", once the session holds the answers (the basket reloads on it).
     w.fetch(S.rest + '/intent', { method: 'POST', credentials: 'same-origin', headers: h, body: JSON.stringify(intent) })
+      .then(function (r) { if (r && r.ok) d.dispatchEvent(new CustomEvent('rb:intent', { detail: sent })); })
       .catch(function () {});
   }
   function search() {
@@ -654,7 +656,7 @@
 
   // For the home's other sections (assets/ruban/js/rb-<id>.js): change an answer, read the
   // answers, counted strings, the leaf card, two-tone titles. Event "rb:intent" on document
-  // after each change, "rb:results" with the send answer.
+  // once a change is saved (detail {name, zone, date, slot, occasion}), "rb:results" with the send answer.
   w.YFRb = {
     change: function (patch) { change(patch); },
     intent: function () { return Object.assign({}, intent); },

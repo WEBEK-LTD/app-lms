@@ -134,21 +134,12 @@
   }
 
   // ---------- basket: a new area or day redraws the delivery line and the totals ----------
-  // The intent is saved first (ruban.js fires rb:intent as soon as the answers change), then the page redraws.
+  // ruban.js fires rb:intent once the session holds the new answers: the basket then redraws.
   function basketFollows() {
     if (!$('.rb-bk')) return;
-    var last = null, dlg = $('#rb-send-dlg'), S = (w.yfRb && w.yfRb.send) || {};
-    d.addEventListener('rb:intent', function (e) { last = e.detail || null; });
-    if (!dlg) return;
-    dlg.addEventListener('close', function () {
-      if (!last) return;
-      if (!S.rest) { w.location.reload(); return; }
-      var h = { 'Content-Type': 'application/json' };
-      if (S.nonce) h['X-WP-Nonce'] = S.nonce;
-      w.fetch(S.rest + '/intent', { method: 'POST', credentials: 'same-origin', headers: h, body: JSON.stringify(last) })
-        .then(function (r) { if (r.ok) w.location.reload(); })
-        .catch(function () { });
-    });
+    var changed = false, dlg = $('#rb-send-dlg');
+    d.addEventListener('rb:intent', function () { changed = true; });
+    if (dlg) dlg.addEventListener('close', function () { if (changed) w.location.reload(); });
   }
 
   // ---------- rails of leaf cards ----------
