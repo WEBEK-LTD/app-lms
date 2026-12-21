@@ -1,0 +1,84 @@
+/* Ruban: the footer (docs/RUBAN.md §6 item 20). Light: paper fading to lilac, ink text,
+ * apricot italic. The ribbon's last bow sits at the top centre. */
+.rb-ft {
+	position: relative; z-index: 3; margin-top: 40px; padding: 150px var(--rb-gut) 40px; color: var(--rb-ink);
+	background: linear-gradient(180deg, rgba(246, 242, 250, 0) 0%, rgba(246, 242, 250, 0) 18%, #F1E8F7 100%);
+}
+.rb-ft__bow { position: absolute; left: 50%; top: 18px; width: 1px; height: 1px; }
+.rb-ft__in { max-width: var(--rb-max); margin: 0 auto; }
+.rb-ft__big {
+	margin: 0; text-align: center; font: 400 clamp(64px, 13.2vw, 190px)/.86 var(--rb-serif); letter-spacing: -.05em; color: var(--rb-ink);
+	overflow-wrap: anywhere;
+}
+.rb-ft__big i { font-style: italic; color: var(--rb-apricot-deep); }
+/* A Latin name keeps the Latin serif in Arabic pages; an Arabic name falls to Aref Ruqaa, never slanted. */
+html[dir="rtl"] .rb-ft__big { font-family: 'Instrument Serif', 'Instrument Serif Fallback', var(--rb-serif); font-synthesis: none; letter-spacing: -.03em; line-height: .95; }
+
+.rb-ft__cols { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 70px; }
+.rb-ft__h, .rb-ft .yf-fcol__title {
+	margin: 0 0 16px; font: 600 12px var(--rb-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--rb-mute);
+}
+html[dir="rtl"] .rb-ft__h, html[dir="rtl"] .rb-ft .yf-fcol__title { letter-spacing: 0; text-transform: none; font-size: 13.5px; }
+.rb-ft__p { margin: -6px 0 14px; color: var(--rb-ink2); font-size: 14.5px; line-height: 1.55; }
+
+/* Columns from Flora Admin › Footer, in Ruban's type. */
+.rb-ft .yf-fcol { min-width: 0; color: var(--rb-ink2); }
+.rb-ft .yf-fcol ul { list-style: none; margin: 0; padding: 0; }
+.rb-ft .yf-fcol li { font: 500 15px/2 var(--rb-sans); }
+.rb-ft .yf-fcol a { color: var(--rb-ink2); text-decoration: none; background: linear-gradient(var(--rb-apricot), var(--rb-apricot)) 0 100% / 0 1.5px no-repeat; transition: background-size .35s var(--rb-ease), color .2s; }
+html[dir="rtl"] .rb-ft .yf-fcol a { background-position: 100% 100%; }
+.rb-ft .yf-fcol a:hover, .rb-ft .yf-fcol a:focus-visible { color: var(--rb-ink); background-size: 100% 1.5px; }
+/* A long menu takes two grid columns and flows in two. */
+.rb-ft .yf-fcol:has(li:nth-child(9)) { grid-column: span 2; }
+.rb-ft .yf-fcol ul.yf-links, .rb-ft .yf-fcol ul.yf-cities { display: grid; gap: 0 32px; }
+.rb-ft .yf-fcol:has(li:nth-child(9)) ul, .rb-ft .yf-fcol ul.yf-cities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rb-ft .yf-fcol p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.6; }
+.rb-ft .yf-fcol svg { color: var(--rb-apricot-deep); }
+
+/* Newsletter: a white pill with an ink button. */
+.rb-ft__nl.yf-nl { margin: 0; }
+.rb-ft__nl .yf-nl__row { display: flex; align-items: center; gap: 6px; height: 58px; padding: 6px; border-radius: 30px; background: #fff; border: 1px solid var(--rb-hair); box-shadow: 0 10px 24px rgba(43, 22, 51, .06); }
+.rb-ft__nl .yf-nl__row:focus-within { box-shadow: 0 0 0 2px var(--rb-apricot); }
+.rb-ft__nl .yf-nl__email.yf-input { flex: 1; min-width: 0; min-height: 0; height: 44px; padding: 0 14px; border: 0; border-radius: 22px; background: transparent; box-shadow: none; font: 500 15px var(--rb-sans); color: var(--rb-ink); }
+.rb-ft__nl .yf-nl__email.yf-input:focus { outline: 0; box-shadow: none; background: transparent; }
+.rb-ft__nl .yf-nl__btn.yf-btn { flex: none; height: 46px; min-height: 46px; padding: 0 20px; border: 0; border-radius: 23px; background: var(--rb-ink); color: #fff; font: 600 14px var(--rb-sans); box-shadow: none; }
+.rb-ft__nl .yf-nl__btn.yf-btn:hover { background: var(--rb-apricot-deep); }
+.rb-ft__nl .yf-nl__consent { margin-top: 12px; color: var(--rb-ink2); font-size: 12.5px; line-height: 1.45; }
+.rb-ft__nl .yf-nl__consent a { color: var(--rb-ink); }
+.rb-ft__nl .yf-nl__msg:empty { display: none; }
+
+.rb-ft__wa {
+	display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 18px; padding: 0 18px; border-radius: 22px; border: 1px solid var(--rb-hair);
+	background: #fff; color: var(--rb-ink); font: 600 14px var(--rb-sans); text-decoration: none; transition: border-color .2s, transform .3s var(--rb-ease);
+}
+.rb-ft__wa svg { color: #1E9E66; }
+.rb-ft__wa:hover { border-color: var(--rb-ink); transform: translateY(-1px); }
+.rb-ft .yf-social { display: flex; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.rb-ft .yf-social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--rb-hair); background: #fff; color: var(--rb-ink); }
+
+/* Bottom row: copyright, legal links, switchers, payment methods. */
+.rb-ft__row {
+	display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 24px; margin-top: 60px; padding-top: 24px;
+	border-top: 1px solid var(--rb-hair); font-size: 13.5px; color: var(--rb-ink2);
+}
+.rb-ft__copy { margin: 0; }
+.rb-ft__legal { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; }
+.rb-ft__legal a { color: var(--rb-ink2); text-decoration: none; }
+.rb-ft__legal a:hover { color: var(--rb-ink); text-decoration: underline; }
+.rb-ft .yf-switchers { display: flex; flex-wrap: wrap; gap: 8px; }
+.rb-ft .yf-switchers :is(button, select, a) { min-height: 36px; border-radius: 20px; border: 1px solid var(--rb-hair); background: #fff; color: var(--rb-ink); }
+.rb-ft__pay { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.rb-ft__pay li { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--rb-hair); background: rgba(255, 255, 255, .7); color: var(--rb-ink); font: 600 12.5px var(--rb-sans); }
+.rb-ft__pay svg { color: var(--rb-apricot-deep); }
+
+@media (max-width: 1080px) {
+	.rb-ft__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.rb-ft__col--nl { grid-column: 1 / -1; }
+}
+@media (max-width: 767px) {
+	.rb-ft .yf-fcol:has(li:nth-child(9)) { grid-column: auto; }
+	.rb-ft { padding: 110px 20px calc(var(--rb-bar-h, 70px) + 40px + env(safe-area-inset-bottom, 0px)); }
+	.rb-ft__cols { grid-template-columns: minmax(0, 1fr); gap: 30px; margin-top: 44px; }
+	.rb-ft .yf-fcol li { line-height: 2.2; }
+	.rb-ft__row { flex-direction: column; align-items: flex-start; margin-top: 40px; }
+}

@@ -60,6 +60,8 @@ function yf_rb_defaults( $d ) {
 	$d['ruban.names']       = '';     // Placeholder names, comma-separated (per language); empty: the translated default.
 	$d['ruban.moments']     = array(); // Rows {slug, say (per language)}: the "to say" phrase of each occasion.
 	$d['ruban.pull']        = 24;     // Products per pull.
+	$d['ruban.flash_band']  = 'offer'; // With no sale running, the band carries the first offer (offer) or stays off (none).
+	$d['ruban.podium']      = 'auto';  // Best sellers: by sales then the category (auto), sales, or category.
 	return $d;
 }
 add_filter( 'yf_defaults', 'yf_rb_defaults' );

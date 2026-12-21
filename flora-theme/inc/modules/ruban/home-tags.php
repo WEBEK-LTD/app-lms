@@ -22,19 +22,14 @@ function yf_rb_tags_defaults( $d ) {
 add_filter( 'yf_defaults', 'yf_rb_tags_defaults' );
 
 /**
- * Is a category a utility one rather than "what's inside"? Best sellers,
- * same day, add-ons, uncategorised, a delivery city, or one that holds
- * the same gifts as an occasion (occasions are the moments).
+ * Is a category named after a delivery place? Compared by the zones' ids
+ * and their names in every language, so the answer is the same in EN, FR
+ * and AR.
  *
  * @param WP_Term $t Category.
  * @return bool
  */
-function yf_rb_tags_is_utility( $t ) {
-	$slug = (string) $t->slug;
-	if ( (int) get_option( 'default_product_cat' ) === (int) $t->term_id || preg_match( '/(uncategori|best|same-?day|delivery|add-?to|sale|promo|new-?in|gift-?card|featured)/', $slug ) ) {
-		return true;
-	}
-	// A delivery city or area.
+function yf_rb_tags_is_place( $t ) {
 	static $places = null;
 	if ( null === $places ) {
 		$places = array();
@@ -52,8 +47,25 @@ function yf_rb_tags_is_utility( $t ) {
 			};
 			$walk( (array) yf_delivery_zones() );
 		}
+		unset( $places[''] );
 	}
-	if ( isset( $places[ $slug ] ) || isset( $places[ sanitize_title( $t->name ) ] ) ) {
+	return isset( $places[ (string) $t->slug ] ) || isset( $places[ sanitize_title( $t->name ) ] );
+}
+
+/**
+ * Is a category a utility one rather than "what's inside"? Best sellers,
+ * same day, add-ons, uncategorised, a delivery city, or one that holds
+ * the same gifts as an occasion (occasions are the moments).
+ *
+ * @param WP_Term $t Category.
+ * @return bool
+ */
+function yf_rb_tags_is_utility( $t ) {
+	$slug = (string) $t->slug;
+	if ( (int) get_option( 'default_product_cat' ) === (int) $t->term_id || preg_match( '/(uncategori|best|same-?day|delivery|add-?to|sale|promo|new-?in|gift-?card|featured)/', $slug ) ) {
+		return true;
+	}
+	if ( yf_rb_tags_is_place( $t ) ) {
 		return true;
 	}
 	// The same gifts as an occasion (90% of them or more).

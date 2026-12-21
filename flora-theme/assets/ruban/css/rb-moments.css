@@ -137,10 +137,12 @@ html[dir="rtl"] .rb-note__to { letter-spacing: 0; text-transform: none; font-siz
 
 /* ---------- smaller desktops: one column, the ribbon keeps to the gutter ---------- */
 @media (max-width: 1180px) {
-	.rb-mom__in { grid-template-columns: minmax(0, 1fr); row-gap: 70px; padding-top: 110px; }
+	/* One column: the ribbon runs down the start gutter, which keeps at least 56px for it. */
+	.rb-mom__in { grid-template-columns: minmax(0, 1fr); row-gap: 70px; padding-top: 110px; padding-inline-start: max(var(--rb-gut), 56px); }
+	.rb-mom-a--16, .rb-mom-a--17 { --rb-mom-lane: max(var(--rb-gut), 56px); }
 	.rb-mom-a--11, .rb-mom-a--12, .rb-mom-a--13, .rb-mom-a--14 { display: none; }
-	.rb-mom-a--16 { display: block; inset-inline-start: calc(var(--rb-gut) / 2); top: 45%; }
-	.rb-mom-a--17 { display: block; inset-inline-start: calc(var(--rb-gut) / 2); bottom: 10px; }
+	.rb-mom-a--16 { display: block; inset-inline-start: calc(var(--rb-mom-lane) / 2 - 4px); top: 45%; }
+	.rb-mom-a--17 { display: block; inset-inline-start: calc(var(--rb-mom-lane) / 2 - 4px); bottom: 10px; }
 	.rb-mom__card { max-width: 560px; }
 }
 @media (max-width: 767px) {
