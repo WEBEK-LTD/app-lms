@@ -343,11 +343,11 @@ For this test WooCommerce was deactivated, then reactivated. The picture is
 - The home, `/fr/`, `/ar/`, the journal, contact and the 404 return 200,
   with no notice or error and no script error. `check()` returns `[]` in EN
   and AR, with no overflow.
-- **The home:** the title, then the sentence. The sentence reads but is
+- **The home:** the title (the page's only `<h1>`), then the sentence, drawn as a paragraph. The sentence reads but is
   inert, since answers can't be searched without the shop. Its button goes to
   WhatsApp when a number is set, else to the contact page. Then the moments
   (without counts), reviews, the app (no count on its phone) and the footer.
-- **The header:** the "Arriving today" link is dropped. Product parts are
+- **The header and the kicker:** the "Arriving today" link and the "same day until" promise are dropped. Product parts are
   hidden.
 - **Fixed on the way:** `yf_rb_product_extra()` called `wc_get_product()`
   without WooCommerce. It is now guarded.

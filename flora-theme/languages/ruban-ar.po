@@ -396,23 +396,23 @@ msgid "Added to your bag"
 msgstr "أُضيف إلى سلتك"
 
 #. translators: 1: hours, 2: minutes ("3 h 12 min")
-#: inc/modules/ruban/front.php:206 inc/modules/ruban/layout.php:142
+#: inc/modules/ruban/front.php:204 inc/modules/ruban/layout.php:142
 #, php-format
 msgid "%1$s h %2$s min"
 msgstr "%1$s س %2$s د"
 
 #. translators: %s: minutes
-#: inc/modules/ruban/front.php:208 inc/modules/ruban/layout.php:142
+#: inc/modules/ruban/front.php:206 inc/modules/ruban/layout.php:142
 #, php-format
 msgid "%s min"
 msgstr "%s د"
 
-#: inc/modules/ruban/front.php:209
+#: inc/modules/ruban/front.php:207
 msgid "Same-day orders have closed for today."
 msgstr "أُغلقت طلبات التوصيل لليوم."
 
 #. translators: the strip's live countdown: 1: hours, 2: minutes, 3: seconds ("3h 12m 40s")
-#: inc/modules/ruban/front.php:211 inc/modules/ruban/layout.php:316
+#: inc/modules/ruban/front.php:209 inc/modules/ruban/layout.php:316
 #, php-format
 msgid "%1$sh %2$sm %3$ss"
 msgstr "%1$s س %2$s د %3$s ث"
@@ -420,14 +420,14 @@ msgstr "%1$s س %2$s د %3$s ث"
 #. translators: %s: day ("today", "tomorrow")
 #. translators: %s: when ("Today 13–16")
 #. translators: %s: day ("Today", "Tomorrow", "Tuesday 22 December")
-#: inc/modules/ruban/front.php:213 template-parts/ruban/home/hero.php:120
+#: inc/modules/ruban/front.php:211 template-parts/ruban/home/hero.php:120
 #: template-parts/ruban/home/today.php:35
 #, php-format
 msgid "Arrives %s"
 msgstr "يصل %s"
 
 #. translators: %s: first name
-#: inc/modules/ruban/front.php:215 inc/modules/ruban/home-moments.php:273
+#: inc/modules/ruban/front.php:213 inc/modules/ruban/home-moments.php:273
 #: template-parts/ruban/home/hero.php:112
 #: template-parts/ruban/home/moments.php:93
 #: template-parts/ruban/pages/card-preview.php:24
@@ -437,7 +437,7 @@ msgstr "بطاقة لـ%s"
 
 #. translators: 1: number of gifts, 2: first name, 3: day word ("today")
 #. translators: 1: number, 2: first name, 3: day word
-#: inc/modules/ruban/front.php:330 template-parts/ruban/home/today.php:27
+#: inc/modules/ruban/front.php:328 template-parts/ruban/home/today.php:27
 #, php-format
 msgid "%1$s can reach %2$s {%3$s}"
 msgid_plural "%1$s can reach %2$s {%3$s}"
@@ -450,7 +450,7 @@ msgstr[5] "%1$s هدية يمكن أن تصل إلى %2$s {%3$s}"
 
 #. translators: 1: number of gifts, 2: day word, 3: area or city
 #. translators: 1: number, 2: day word, 3: area or city
-#: inc/modules/ruban/front.php:332 template-parts/ruban/home/today.php:30
+#: inc/modules/ruban/front.php:330 template-parts/ruban/home/today.php:30
 #, php-format
 msgid "%1$s can arrive {%2$s} in %3$s"
 msgid_plural "%1$s can arrive {%2$s} in %3$s"
@@ -462,7 +462,7 @@ msgstr[4] "%1$s هدية يمكن أن تصل {%2$s} إلى %3$s"
 msgstr[5] "%1$s هدية يمكن أن تصل {%2$s} إلى %3$s"
 
 #. translators: %s: number of gifts
-#: inc/modules/ruban/front.php:334 template-parts/ruban/home/app.php:82
+#: inc/modules/ruban/front.php:332 template-parts/ruban/home/app.php:82
 #: template-parts/ruban/layout/sendbar.php:21
 #, php-format
 msgid "%s gift can make it"
@@ -475,7 +475,7 @@ msgstr[4] "%s هدية يمكن أن تصل في الوقت"
 msgstr[5] "%s هدية يمكن أن تصل في الوقت"
 
 #. translators: %s: number of gifts
-#: inc/modules/ruban/front.php:336 template-parts/ruban/home/hero.php:72
+#: inc/modules/ruban/front.php:334 template-parts/ruban/home/hero.php:72
 #: template-parts/ruban/layout/send-dialog.php:18
 #, php-format
 msgid "Show me the %s gift"
@@ -488,7 +488,7 @@ msgstr[4] "اعرض الـ%s هدية"
 msgstr[5] "اعرض الـ%s هدية"
 
 #. translators: %s: number of gifts
-#: inc/modules/ruban/front.php:338
+#: inc/modules/ruban/front.php:336
 #, php-format
 msgid "Done · %s gift can make it"
 msgid_plural "Done · %s gifts can make it"
@@ -500,7 +500,7 @@ msgstr[4] "تم · %s هدية يمكن أن تصل في الوقت"
 msgstr[5] "تم · %s هدية يمكن أن تصل في الوقت"
 
 #. translators: %s: number of gifts
-#: inc/modules/ruban/front.php:340 template-parts/ruban/home/tags.php:58
+#: inc/modules/ruban/front.php:338 template-parts/ruban/home/tags.php:58
 #, php-format
 msgid "%s gift"
 msgid_plural "%s gifts"
@@ -512,7 +512,7 @@ msgstr[4] "%s هدية"
 msgstr[5] "%s هدية"
 
 #. translators: %s: number of delivery times
-#: inc/modules/ruban/front.php:342
+#: inc/modules/ruban/front.php:340
 #, php-format
 msgid "%s delivery time"
 msgid_plural "%s delivery times"

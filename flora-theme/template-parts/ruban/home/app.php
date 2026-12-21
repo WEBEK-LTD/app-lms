@@ -41,7 +41,7 @@ $rb_tint = ! empty( $rb_hx['tint'] ) ? '--t1:' . $rb_hx['tint'][0] . ';--t2:' . 
 	<span class="rb-anchor rb-app-a rb-app-a--3" data-rb-anchor="app:3" aria-hidden="true"></span>
 	<span class="rb-anchor rb-app-end" data-rb-anchor="app:4" data-rb-at="0.5,1" aria-hidden="true"></span>
 	<div class="rb-app__in">
-		<div class="rb-app__text">
+		<div class="rb-app__text<?php echo '' === $rb_a['lead'] && ! $rb_a['perks'] ? ' rb-app__text--bare' : ''; ?>">
 			<p class="rb-kick"><i aria-hidden="true"></i><span><?php echo esc_html( sprintf( /* translators: %s: the app's name */ __( 'The %s app', 'yalla-flora' ), $rb_a['name'] ) ); ?></span></p>
 			<h2 class="rb-h2 rb-app__t" id="app-t"><?php echo yf_rb_two_tone( $rb_a['title'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></h2>
 			<?php if ( '' !== $rb_a['lead'] ) : ?>

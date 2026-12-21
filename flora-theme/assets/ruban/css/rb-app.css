@@ -24,6 +24,10 @@ html[dir="rtl"] .rb-app__bg { background: radial-gradient(70% 90% at 22% 40%, #F
 .rb-app-end { inset-inline-start: 50%; bottom: -40px; }
 
 .rb-app__text { position: relative; z-index: 2; }
+/* With no lead and no perks (a fresh install) the heading and buttons sit level with the phone. */
+@media (min-width: 1081px) {
+	.rb-app__text--bare { align-self: center; }
+}
 .rb-app__t { margin-top: 16px; font-size: clamp(44px, 5.83vw, 84px); line-height: .96; letter-spacing: -.035em; }
 html[dir="rtl"] .rb-app__t { line-height: 1.25; letter-spacing: 0; }
 .rb-app__lead { margin: 20px 0 0; max-width: 470px; color: var(--rb-ink2); font: 400 17px/1.6 var(--rb-sans); }

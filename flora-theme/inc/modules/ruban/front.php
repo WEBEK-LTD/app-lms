@@ -200,8 +200,6 @@ function yf_rb_js_words() {
 		'noArea'      => __( 'No area matches.', 'yalla-flora' ),
 		'error'       => __( 'We couldn’t check right now. Please try again.', 'yalla-flora' ),
 		'added'       => __( 'Added to your bag', 'yalla-flora' ),
-		'h'           => __( 'h', 'yalla-flora' ),
-		'min'         => __( 'min', 'yalla-flora' ),
 		/* translators: 1: hours, 2: minutes ("3 h 12 min") */
 		'dur'         => __( '%1$s h %2$s min', 'yalla-flora' ),
 		/* translators: %s: minutes */

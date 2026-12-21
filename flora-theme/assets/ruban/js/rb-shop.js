@@ -9,7 +9,7 @@
   var C = w.yfRbShop, R = w.YFRb;
   if (!C || !R) return;
   var reduced = !!R.reduced;
-  Array.prototype.forEach.call(d.querySelectorAll('[data-rb-shop]'), init);
+
 
   function $(s, r) { return (r || d).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); }
@@ -172,4 +172,14 @@
       pull.addEventListener('pointercancel', end);
     }
   }
+  var SEL = '[data-rb-shop]';
+  // Every copy of the section (a page or a builder can hold several), once each; YFRb.mount(scope)
+  // runs this again on a subtree drawn later.
+  function scan(scope) {
+    scope = scope || d;
+    var list = Array.prototype.slice.call(scope.querySelectorAll ? scope.querySelectorAll(SEL) : []);
+    if (scope.matches && scope.matches(SEL)) list.unshift(scope);
+    list.forEach(function (el) { if (el.hasAttribute('data-rb-init')) return; el.setAttribute('data-rb-init', ''); init(el); });
+  }
+  if (w.YFRb && w.YFRb.define) w.YFRb.define(scan); else scan(d);
 })(window, document);
