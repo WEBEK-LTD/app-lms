@@ -540,6 +540,22 @@ msgctxt "shipping packages"
 msgid "Shipment %d"
 msgstr "Livraison %d"
 
+#. WooCommerce 9.4 and earlier name the package "Shipping" (newer releases say "Shipment").
+#: woocommerce/includes/wc-cart-functions.php:256
+msgctxt "shipping packages"
+msgid "Shipping"
+msgstr "Livraison"
+
+#: woocommerce/includes/wc-cart-functions.php:256
+msgctxt "shipping packages"
+msgid "Shipping %d"
+msgstr "Livraison %d"
+
+#. Shown in brackets after the label of a field that may be left empty.
+#: woocommerce/includes/wc-template-functions.php:2922
+msgid "optional"
+msgstr "facultatif"
+
 #: woocommerce/includes/class-wc-coupon.php:1100
 msgid "Coupon code applied successfully."
 msgstr "Code promo appliqué."

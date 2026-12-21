@@ -78,7 +78,11 @@ function yf_delivery_set_selection( array $sel ) {
 }
 
 /**
- * Adds the choice to each package so WooCommerce recalculates rates when it changes.
+ * Adds the choice to each package so WooCommerce recalculates rates when it
+ * changes. The language goes in too: WooCommerce keeps a package's rates,
+ * labels included ("Delivery to Guéliz"), until the package changes, so
+ * without it a visitor who switches language keeps the first language's
+ * label in the basket and the checkout.
  *
  * @param array $packages Packages.
  * @return array
@@ -87,9 +91,11 @@ function yf_delivery_packages( $packages ) {
 	if ( ! yf_delivery_on() ) {
 		return $packages;
 	}
-	$sel = yf_delivery_selection();
+	$sel  = yf_delivery_selection();
+	$lang = function_exists( 'yf_lang' ) ? yf_lang() : '';
 	foreach ( $packages as $i => $p ) {
 		$packages[ $i ]['yf_delivery'] = $sel;
+		$packages[ $i ]['yf_lang']     = $lang;
 	}
 	return $packages;
 }
