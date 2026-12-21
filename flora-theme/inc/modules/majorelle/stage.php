@@ -61,7 +61,10 @@ function yf_mj_all_ids() {
 				)
 			)
 		);
-		set_transient( 'yf_mj_all_ids', $ids, DAY_IN_SECONDS );
+		// An empty catalogue is not kept: it is usually a moment during an import.
+		if ( $ids ) {
+			set_transient( 'yf_mj_all_ids', $ids, DAY_IN_SECONDS );
+		}
 	}
 	return $ids;
 }
@@ -78,6 +81,7 @@ add_action( 'save_post_product', 'yf_mj_stage_flush' );
 add_action( 'deleted_post', 'yf_mj_stage_flush' );
 add_action( 'edited_product_cat', 'yf_mj_stage_flush' );
 add_action( 'woocommerce_order_status_completed', 'yf_mj_stage_flush' );
+add_action( 'yf_demo_caches_flush', 'yf_mj_stage_flush' );
 add_action( 'yf_demo_removed', 'yf_mj_stage_flush' );
 add_action( 'yf_demo_finished', 'yf_mj_stage_flush' );
 
@@ -394,8 +398,10 @@ function yf_mj_cats() {
 			'ids'     => yf_mj_cat_ids( $t->term_id, 4 ),
 		);
 	}
-	$all[ $lang ] = $out;
-	set_transient( 'yf_mj_cats', $all, DAY_IN_SECONDS );
+	if ( $out ) {
+		$all[ $lang ] = $out;
+		set_transient( 'yf_mj_cats', $all, DAY_IN_SECONDS );
+	}
 	return $out;
 }
 
@@ -660,8 +666,10 @@ function yf_mj_occasions() {
 			'id'    => $ids ? (int) $ids[0] : 0,
 		);
 	}
-	$all[ $lang ] = $out;
-	set_transient( 'yf_mj_occasions', $all, DAY_IN_SECONDS );
+	if ( $out ) {
+		$all[ $lang ] = $out;
+		set_transient( 'yf_mj_occasions', $all, DAY_IN_SECONDS );
+	}
 	return $out;
 }
 

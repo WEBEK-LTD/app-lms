@@ -470,5 +470,10 @@ function yf_demo_flush_caches() {
 			yf_marketing_items_flush( $t );
 		}
 	}
+	/**
+	 * Fires once the demo is in, for each template to forget the lists it keeps
+	 * (they may have been read half-way through the import).
+	 */
+	do_action( 'yf_demo_caches_flush' );
 	flush_rewrite_rules( false );
 }
