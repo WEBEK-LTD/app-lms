@@ -46,7 +46,9 @@ $rb_cols = count( yf_rb_collections() );
 							<span class="rb-tag__hole" aria-hidden="true"></span>
 							<span class="rb-tag__str" aria-hidden="true"></span>
 							<span class="rb-tag__im" aria-hidden="true">
-								<?php if ( ! empty( $rb_x['cut']['url'] ) ) : ?>
+								<?php if ( ! empty( $rb_t['thumb'] ) ) : ?>
+									<?php echo wp_get_attachment_image( (int) $rb_t['thumb'], 'woocommerce_thumbnail', false, array( 'class' => 'is-photo', 'alt' => '', 'loading' => 'lazy' ) ); ?>
+								<?php elseif ( ! empty( $rb_x['cut']['url'] ) ) : ?>
 									<img src="<?php echo esc_url( $rb_x['cut']['url'] ); ?>" alt="" loading="lazy" decoding="async"<?php echo ! empty( $rb_x['cut']['w'] ) ? ' width="' . (int) $rb_x['cut']['w'] . '" height="' . (int) $rb_x['cut']['h'] . '"' : ''; ?>>
 								<?php elseif ( $rb_t['product'] && has_post_thumbnail( $rb_t['product'] ) ) : ?>
 									<?php echo get_the_post_thumbnail( $rb_t['product'], 'woocommerce_thumbnail', array( 'class' => 'is-photo', 'alt' => '', 'loading' => 'lazy' ) ); ?>

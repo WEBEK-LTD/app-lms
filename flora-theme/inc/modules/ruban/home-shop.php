@@ -6,7 +6,9 @@
  * counts (All, today in the visitor's area, on offer, best sellers, the
  * largest categories, a price band, colour families) and a sort whose
  * default is "Arrives soonest": by each product's earliest delivery slot
- * for the visitor's area, then by price. The first page is drawn by the
+ * for the visitor's area, then by the best-seller ranking (sales, the
+ * "best sellers" category, menu order); price orders only the price sorts.
+ * The first page is drawn by the
  * server; the script filters, sorts and pulls more over
  * yalla-flora/v1/rb/products. yf_rb_shop_block() draws the block for any
  * page (the shop page uses it in stage 4).
@@ -282,7 +284,8 @@ function yf_rb_shop_index( $zone ) {
 /**
  * Normalises the shop's arguments.
  *
- * @param array $raw cat, offer, best, max (visitor currency), colour, today, sort, page, per_page, zone.
+ * @param array $raw cat, offer, best, max (visitor currency), colour, today, sort, page, per_page, zone,
+ *                   date and occasion (the send answers, which scope the "today" chip).
  * @return array
  */
 function yf_rb_shop_args( array $raw ) {
@@ -295,6 +298,8 @@ function yf_rb_shop_args( array $raw ) {
 		'offer'    => ! empty( $raw['offer'] ),
 		'best'     => ! empty( $raw['best'] ),
 		'today'    => ! empty( $raw['today'] ),
+		'date'     => isset( $raw['date'] ) && preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $raw['date'] ) ? (string) $raw['date'] : '',
+		'occasion' => isset( $raw['occasion'] ) ? sanitize_title( (string) $raw['occasion'] ) : '',
 		'max'      => $max,
 		'colour'   => isset( $raw['colour'] ) && isset( yf_rb_colour_families()[ (string) $raw['colour'] ] ) ? (string) $raw['colour'] : '',
 		'sort'     => in_array( $sort, $sorts, true ) ? $sort : 'soonest',
@@ -311,6 +316,55 @@ function yf_rb_shop_args( array $raw ) {
  */
 function yf_rb_pull_size() {
 	return max( 4, min( 48, (int) yf_opt( 'ruban.pull', 24 ) ) );
+}
+
+/**
+ * The "today" chip's scope. With no answers, the gifts that can arrive
+ * today. Once the visitor has chosen a day and an occasion, the same scope
+ * as the send pill ("122 gifts can make it"): the gifts of that occasion
+ * that can be delivered on that day, so the chip and the pill agree.
+ *
+ * @param array $a  Shop arguments (yf_rb_shop_args()).
+ * @param array $ix Shop index.
+ * @return array{ids:int[],day:string,occasion:string}
+ */
+function yf_rb_shop_when( array $a, array $ix ) {
+	$out = array(
+		'ids'      => $ix['today'],
+		'day'      => '',
+		'occasion' => '',
+	);
+	if ( '' === $a['date'] && '' === $a['occasion'] ) {
+		return $out;
+	}
+	$z    = function_exists( 'yf_rb_zone' ) ? yf_rb_zone( (string) $a['zone'] ) : null;
+	$date = '' !== $a['date'] && function_exists( 'yf_send_resolve_date' ) ? (string) yf_send_resolve_date( $a['date'], $z ) : '';
+	$ids  = $ix['ids'];
+	if ( '' !== $date && yf_now()->format( 'Y-m-d' ) !== $date && function_exists( 'yf_send_day' ) ) {
+		$leads = function_exists( 'yf_send_leads' ) ? yf_send_leads( $ids ) : array();
+		$days  = array();
+		$ok    = array();
+		foreach ( $ids as $id ) {
+			$l = (int) ( $leads[ $id ] ?? 0 );
+			if ( ! isset( $days[ $l ] ) ) {
+				$days[ $l ] = yf_send_day( $date, $z, $l );
+			}
+			if ( ! empty( $days[ $l ]['open'] ) ) {
+				$ok[] = $id;
+			}
+		}
+		$ids        = $ok;
+		$out['day'] = function_exists( 'yf_delivery_date_label' ) ? (string) yf_delivery_date_label( $date ) : $date;
+	} else {
+		$ids = $ix['today'];
+	}
+	$occs = function_exists( 'yf_send_occasions' ) ? yf_send_occasions() : array();
+	if ( '' !== $a['occasion'] && isset( $occs[ $a['occasion'] ] ) && function_exists( 'yf_send_occasion_ids' ) ) {
+		$ids             = array_values( array_intersect( $ids, array_map( 'intval', (array) yf_send_occasion_ids( $a['occasion'] ) ) ) );
+		$out['occasion'] = html_entity_decode( (string) $occs[ $a['occasion'] ], ENT_QUOTES, 'UTF-8' );
+	}
+	$out['ids'] = array_values( $ids );
+	return $out;
 }
 
 /**
@@ -336,8 +390,9 @@ function yf_rb_shop( array $raw ) {
 	if ( $a['best'] ) {
 		$sel = array_values( array_intersect( $sel, $ix['best'] ) );
 	}
+	$when = yf_rb_shop_when( $a, $ix );
 	if ( $a['today'] ) {
-		$sel = array_values( array_intersect( $sel, $ix['today'] ) );
+		$sel = array_values( array_intersect( $sel, $when['ids'] ) );
 	}
 	if ( null !== $a['max'] ) {
 		$base = function_exists( 'yf_send_to_base' ) ? yf_send_to_base( $a['max'] ) : $a['max'];
@@ -360,10 +415,16 @@ function yf_rb_shop( array $raw ) {
 			)
 		);
 	}
-	// Sorts (ties: best seller, then menu order).
-	$tie = static function ( $x, $y ) use ( $ix ) {
+	// Sorts. Ties follow the best-seller ranking, as yf_rb_best() does: sales,
+	// then a place in the "best sellers" category, then menu order.
+	$in_best = array_flip( $ix['best'] );
+	$tie     = static function ( $x, $y ) use ( $ix, $in_best ) {
 		$s = ( $ix['sales'][ $y ] ?? 0 ) <=> ( $ix['sales'][ $x ] ?? 0 );
-		return $s ? $s : ( ( $ix['menu'][ $x ] ?? 0 ) <=> ( $ix['menu'][ $y ] ?? 0 ) );
+		if ( $s ) {
+			return $s;
+		}
+		$b = (int) isset( $in_best[ $y ] ) <=> (int) isset( $in_best[ $x ] );
+		return $b ? $b : ( ( $ix['menu'][ $x ] ?? 0 ) <=> ( $ix['menu'][ $y ] ?? 0 ) );
 	};
 	usort(
 		$sel,
@@ -381,10 +442,6 @@ function yf_rb_shop( array $raw ) {
 					return $tie( $x, $y );
 				default:
 					$c = ( $ix['soon'][ $x ] ?? PHP_INT_MAX ) <=> ( $ix['soon'][ $y ] ?? PHP_INT_MAX );
-					if ( $c ) {
-						return $c;
-					}
-					$c = ( $ix['price'][ $x ] ?? 0 ) <=> ( $ix['price'][ $y ] ?? 0 );
 					return $c ? $c : $tie( $x, $y );
 			}
 		}
@@ -420,12 +477,21 @@ function yf_rb_shop( array $raw ) {
 			'count' => count( $ids ),
 		),
 	);
-	if ( $ix['today'] ) {
+	if ( $when['ids'] ) {
+		/* translators: %s: area or city ("Guéliz") */
+		$label = sprintf( __( 'Today in %s', 'yalla-flora' ), $area );
+		if ( '' !== $when['day'] ) {
+			/* translators: 1: delivery day ("Tomorrow", "Thu 24 Dec"), 2: area or city ("Guéliz") */
+			$label = sprintf( __( '%1$s in %2$s', 'yalla-flora' ), $when['day'], $area );
+		}
+		if ( '' !== $when['occasion'] ) {
+			/* translators: 1: occasion ("Love"), 2: when and where ("Today in Guéliz") */
+			$label = sprintf( __( '%1$s · %2$s', 'yalla-flora' ), $when['occasion'], $label );
+		}
 		$chips[] = array(
 			'k'     => 'today',
-			/* translators: %s: area or city ("Guéliz") */
-			'label' => sprintf( __( 'Today in %s', 'yalla-flora' ), $area ),
-			'count' => count( $ix['today'] ),
+			'label' => $label,
+			'count' => count( $when['ids'] ),
 		);
 	}
 	if ( $ix['offer'] ) {
@@ -571,7 +637,7 @@ function yf_rb_shop_rest( $req ) {
 		yf_delivery_rest_lang( $req );
 	}
 	$raw = array();
-	foreach ( array( 'zone', 'cat', 'offer', 'best', 'today', 'max', 'colour', 'sort', 'page', 'per_page', 'first' ) as $k ) {
+	foreach ( array( 'zone', 'date', 'occasion', 'cat', 'offer', 'best', 'today', 'max', 'colour', 'sort', 'page', 'per_page', 'first' ) as $k ) {
 		if ( null !== $req->get_param( $k ) ) {
 			$raw[ $k ] = $req->get_param( $k );
 		}
@@ -604,10 +670,13 @@ function yf_rb_shop_block( array $args = array() ) {
 			'zone'      => function_exists( 'yf_rb_state' ) ? (string) yf_rb_state()['intent']['zone'] : '',
 		)
 	);
+	$in  = function_exists( 'yf_rb_state' ) ? (array) yf_rb_state()['intent'] : array();
 	$res = yf_rb_shop(
 		array(
-			'zone'  => $args['zone'],
-			'first' => (int) $args['first'],
+			'zone'     => $args['zone'],
+			'date'     => (string) ( $in['date'] ?? '' ),
+			'occasion' => (string) ( $in['occasion'] ?? '' ),
+			'first'    => (int) $args['first'],
 		)
 	);
 	if ( ! $res['all'] ) {

@@ -27,11 +27,15 @@
     var grid = $('[data-rb-grid]', box), more = $('[data-rb-more]', box), pull = $('[data-rb-pull]', box);
     var shown = $('[data-rb-shown]', box), prog = $('[data-rb-prog]', box), none = $('[data-rb-none]', box);
     var sortSel = $('[data-rb-shop-sort]', box), colToggle = $('[data-rb-colours-toggle]', box), cols = $('[data-rb-colours]', box);
-    var st = { k: 'all', sort: 'soonest', page: 1, first: parseInt(box.getAttribute('data-first'), 10) || 10, per: parseInt(box.getAttribute('data-per'), 10) || 24, zone: box.getAttribute('data-zone') || '', busy: false, seq: 0 };
+    var st = { k: 'all', sort: 'soonest', page: 1, first: parseInt(box.getAttribute('data-first'), 10) || 10, per: parseInt(box.getAttribute('data-per'), 10) || 24, zone: box.getAttribute('data-zone') || '', date: '', occasion: '', busy: false, seq: 0 };
+    var I0 = w.YFRb && w.YFRb.intent ? w.YFRb.intent() : {};
+    st.date = I0.date || ''; st.occasion = I0.occasion || '';
 
     function params(page) {
       var p = { lang: C.lang, sort: st.sort, page: page, per_page: st.per, first: st.first };
       if (st.zone) p.zone = st.zone;
+      if (st.date) p.date = st.date;
+      if (st.occasion) p.occasion = st.occasion;
       var k = st.k;
       if (k === 'today' || k === 'offer' || k === 'best') p[k] = 1;
       else if (k.indexOf('cat:') === 0) p.cat = k.slice(4);
@@ -46,6 +50,8 @@
       (r.chips || []).forEach(function (c) {
         var b = box.querySelector('.rb-chipf[data-k="' + c.k + '"] [data-n]');
         if (b) b.textContent = num(c.count);
+        var l = box.querySelector('.rb-chipf[data-k="' + c.k + '"] > span');
+        if (l && c.label) l.textContent = c.label;
       });
       if (shown) shown.textContent = plural('shown', r.total, [r.shown, r.total]);
       if (prog) {
@@ -131,11 +137,12 @@
       });
     }
     if (sortSel) sortSel.addEventListener('change', function () { st.sort = sortSel.value; reload(); });
-    // The answers changed (area): "Arrives soonest" and "Today in…" follow.
+    // The answers changed (area, day, occasion): "Arrives soonest" and the "today" chip follow,
+    // the chip in the send pill's own scope.
     d.addEventListener('rb:intent', function (e) {
-      var z = (e.detail && e.detail.zone) || '';
-      if (z === st.zone) return;
-      st.zone = z; reload();
+      var x = e.detail || {}, z = x.zone || '', dt = x.date || '', o = x.occasion || '';
+      if (z === st.zone && dt === st.date && o === st.occasion) return;
+      st.zone = z; st.date = dt; st.occasion = o; reload();
     });
 
     // The pull tab: press it, or drag it down (elastic, snaps back).

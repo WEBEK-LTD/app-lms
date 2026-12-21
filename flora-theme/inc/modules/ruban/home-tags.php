@@ -136,20 +136,29 @@ function yf_rb_collections() {
 }
 
 /**
- * A category's best seller with a cut-out (visible, published), not one
- * another tag already shows.
+ * The product whose picture stands for a tag's collection, not one another
+ * tag already shows. Products often carry many categories (a chocolate cake
+ * filed under bouquets, lilies and roses too), so the best seller alone can
+ * picture the wrong collection. Products with a cut-out are ranked by:
+ *  1. how many words of the collection's name their title holds;
+ *  2. being in no other tag's collection;
+ *  3. the fewest categories;
+ *  4. sales, then menu order.
+ * The owner's own category thumbnail, when set, is used before any product
+ * (see yf_rb_tags()); the product then only gives the tag its tint.
  *
  * @param int   $term_id Category.
  * @param int[] $used    Products already on a tag.
+ * @param int[] $others  The other tags' categories.
  * @return int Product id or 0.
  */
-function yf_rb_tag_product( $term_id, array $used = array() ) {
+function yf_rb_tag_product( $term_id, array $used = array(), array $others = array() ) {
 	$ids = get_posts(
 		array(
 			'post_type'      => 'product',
 			'post_status'    => 'publish',
 			'fields'         => 'ids',
-			'posts_per_page' => 12,
+			'posts_per_page' => 200, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page -- one collection, the tags are cached.
 			'no_found_rows'  => true,
 			'meta_key'       => 'total_sales', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- the tags are cached.
 			'orderby'        => array(
@@ -171,27 +180,116 @@ function yf_rb_tag_product( $term_id, array $used = array() ) {
 			),
 		)
 	);
-	foreach ( $ids as $id ) {
-		if ( in_array( (int) $id, $used, true ) ) {
+	$ids = array_values( array_diff( array_map( 'intval', $ids ), array_map( 'intval', $used ) ) );
+	if ( ! $ids ) {
+		return 0;
+	}
+	// Each other tag's category with its sub-categories.
+	$other = array();
+	foreach ( $others as $o ) {
+		$o = (int) $o;
+		if ( $o === (int) $term_id ) {
 			continue;
 		}
-		$c = function_exists( 'yf_img_product_cutout' ) ? yf_img_product_cutout( (int) $id ) : null;
-		if ( is_array( $c ) && ! empty( $c['url'] ) ) {
-			return (int) $id;
+		$other[ $o ] = true;
+		$kids        = get_term_children( $o, 'product_cat' );
+		foreach ( is_array( $kids ) ? $kids : array() as $k ) {
+			$other[ (int) $k ] = true;
 		}
 	}
-	return $ids ? (int) $ids[0] : 0;
+	$cats = array();
+	foreach ( (array) wp_get_object_terms( $ids, 'product_cat', array( 'fields' => 'all_with_object_id' ) ) as $t ) {
+		$cats[ (int) $t->object_id ][] = (int) $t->term_id;
+	}
+	$cut   = static function ( $id ) {
+		$c = function_exists( 'yf_img_product_cutout' ) ? yf_img_product_cutout( (int) $id ) : null;
+		return is_array( $c ) && ! empty( $c['url'] );
+	};
+	$words = yf_rb_tag_words( (string) get_term_field( 'name', (int) $term_id, 'product_cat', 'raw' ) );
+	$rank  = array();
+	foreach ( $ids as $i => $id ) {
+		$mine     = $cats[ $id ] ?? array();
+		$rank[]   = array(
+			'id'    => $id,
+			// Words of the collection's name in the product's title.
+			'title' => $words ? count( array_intersect( $words, yf_rb_tag_words( (string) get_post_field( 'post_title', $id, 'raw' ) ) ) ) : 0,
+			// In no other tag's collection.
+			'only'  => array_intersect_key( array_flip( $mine ), $other ) ? 0 : 1,
+			'cats'  => count( $mine ),
+			'i'     => $i, // Sales, then menu order.
+		);
+	}
+	usort(
+		$rank,
+		static function ( $x, $y ) {
+			return array( $y['title'], $y['only'], $x['cats'], $x['i'] ) <=> array( $x['title'], $x['only'], $y['cats'], $y['i'] );
+		}
+	);
+	foreach ( array_slice( $rank, 0, 12 ) as $r ) {
+		if ( $cut( $r['id'] ) ) {
+			return (int) $r['id'];
+		}
+	}
+	return (int) $rank[0]['id'];
+}
+
+/**
+ * The words of a name, lower-cased and singular, without small or generic
+ * words: "Lilies & arrangements" → lily, arrangement.
+ *
+ * @param string $name Name.
+ * @return string[]
+ */
+function yf_rb_tag_words( $name ) {
+	$name = strtolower( remove_accents( html_entity_decode( $name, ENT_QUOTES, 'UTF-8' ) ) );
+	$skip = array( 'gift', 'gifts', 'and', 'with', 'the', 'for', 'des', 'les', 'pour', 'avec', 'cadeau', 'cadeaux' );
+	$out  = array();
+	foreach ( preg_split( '/[^a-z]+/', $name, -1, PREG_SPLIT_NO_EMPTY ) as $w ) {
+		if ( strlen( $w ) < 4 || in_array( $w, $skip, true ) ) {
+			continue;
+		}
+		if ( preg_match( '/ies$/', $w ) ) {
+			$w = substr( $w, 0, -3 ) . 'y';
+		} elseif ( preg_match( '/(xes|ches|shes)$/', $w ) ) {
+			$w = substr( $w, 0, -2 );
+		} elseif ( 's' === substr( $w, -1 ) && 'ss' !== substr( $w, -2 ) ) {
+			$w = substr( $w, 0, -1 );
+		}
+		$out[ $w ] = $w;
+	}
+	return array_values( $out );
 }
 
 /**
  * The eight tags: the owner's choice, else the eight largest collections.
  *
- * @return array<int,array{id:int,name:string,url:string,count:int,product:int}>
+ * @return array<int,array{id:int,name:string,url:string,count:int,product:int,thumb:int}>
  */
 function yf_rb_tags() {
+	static $memo = array();
 	if ( ! yf_wc() ) {
 		return array();
 	}
+	$key = 'yf_rb_tags_' . md5( wp_json_encode( array( yf_lang(), yf_opt( 'ruban.tags', array() ), wp_cache_get_last_changed( 'posts' ), wp_cache_get_last_changed( 'terms' ) ) ) );
+	if ( isset( $memo[ $key ] ) ) {
+		return $memo[ $key ];
+	}
+	$hit = get_transient( $key );
+	if ( is_array( $hit ) ) {
+		$memo[ $key ] = $hit;
+		return $hit;
+	}
+	$memo[ $key ] = yf_rb_tags_build();
+	set_transient( $key, $memo[ $key ], HOUR_IN_SECONDS );
+	return $memo[ $key ];
+}
+
+/**
+ * Builds the eight tags (yf_rb_tags() caches them).
+ *
+ * @return array
+ */
+function yf_rb_tags_build() {
 	$own   = array_filter( array_map( 'absint', (array) yf_opt( 'ruban.tags', array() ) ) );
 	$terms = array();
 	foreach ( $own as $id ) {
@@ -203,13 +301,16 @@ function yf_rb_tags() {
 	if ( ! $terms ) {
 		$terms = array_slice( yf_rb_collections(), 0, 8 );
 	}
-	$out  = array();
-	$used = array();
-	foreach ( array_slice( $terms, 0, 8 ) as $t ) {
+	$terms = array_slice( $terms, 0, 8 );
+	$tids  = wp_list_pluck( $terms, 'term_id' );
+	$out   = array();
+	$used  = array();
+	foreach ( $terms as $t ) {
 		$name  = function_exists( 'yf_tr_term' ) ? (string) yf_tr_term( $t->term_id, 'name' ) : '';
 		$count = (int) get_term_meta( $t->term_id, 'product_count_product_cat', true );
 		$url   = get_term_link( $t );
-		$pid   = yf_rb_tag_product( $t->term_id, $used );
+		$pid   = yf_rb_tag_product( $t->term_id, $used, $tids );
+		$thumb = (int) get_term_meta( $t->term_id, 'thumbnail_id', true );
 		$used[] = $pid;
 		$out[] = array(
 			'id'      => (int) $t->term_id,
@@ -217,6 +318,7 @@ function yf_rb_tags() {
 			'url'     => is_wp_error( $url ) ? '' : (string) $url,
 			'count'   => $count > 0 ? $count : (int) $t->count,
 			'product' => $pid,
+			'thumb'   => $thumb && wp_attachment_is_image( $thumb ) ? $thumb : 0,
 		);
 	}
 	return $out;

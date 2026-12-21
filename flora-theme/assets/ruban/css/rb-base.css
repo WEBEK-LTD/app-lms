@@ -552,3 +552,12 @@ html[dir="rtl"] .rb-card__leaf { border-radius: 26px 200px 26px 200px; }
 @media (prefers-reduced-motion: reduce) {
 	.rb *, .rb *::before, .rb *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Phones: no floating circles over the cards. The send bar stays, and the seasonal
+ * animation's pause moves into the menu (ruban.js adds it there). */
+.rb-fxi { display: none; width: 100%; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-align: start; }
+.rb-fxi path { fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 600px) {
+	body.rb .yf-totop, body.rb .yf-fx-toggle { display: none !important; }
+	.rb-fxi { display: flex; }
+}

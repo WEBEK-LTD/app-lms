@@ -86,7 +86,11 @@ the pictures: Nadia · I love you · Guéliz · today 13:00–16:00.
 - `screens/ruban/stage2-moments-en.jpg`: moments with their real counts,
   and the card that types the moment's first line, beside the picture.
 - `screens/ruban/stage2-tags-en.jpg`: eight collection tags hanging from the
-  ribbon line.
+  ribbon line. Each tag shows the category's own thumbnail when the owner
+  set one. Otherwise it shows the product that best fits its collection: a
+  title that holds the collection's words first, then one found in no other
+  tag, then the fewest categories, then sales. This was checked on the
+  193-product import and on its 80-product subset.
 - `screens/ruban/stage2-flash-offers-en.jpg`: the satin band and the offer
   cards. The demo's flash sale ended on 18 December, so the band carries the
   strongest active offer, and the countdown and sale cards are hidden, as
@@ -174,6 +178,10 @@ Fixes from the first sweep:
 - The tags hang from the ribbon on strings and sway. Without the ribbon
   (phones), they hang on CSS strings.
 - No PHP notices; no horizontal overflow at 360, 390 or 1440.
+- Phones (≤600): only the send bar floats. The back-to-top circle is gone,
+  and the seasonal animation's pause is an item in the menu ("Pause
+  animation" / "Play animation", `aria-pressed`) instead of a floating
+  circle. It was tested in EN and AR.
 - `php -l`, `node --check`, the DOM-sink check and `bin/build-zip.sh` pass.
 - Reduced motion: every section shows its final state.
 
@@ -188,8 +196,14 @@ Fixes from the first sweep:
   so by default the band shows the strongest offer (the offers-only state).
   The running-sale state is in the `stage2-flash-live-*` pictures.
 - **Shop:**
-  - "Arrives soonest" puts the gifts that can arrive first and are cheapest
-    first, which in the demo are chocolates and a vase, not roses;
+  - "Arrives soonest" orders by earliest slot, then by the best-seller
+    ranking (sales, the "best sellers" category, menu order), never by
+    price. In the demo, the three products with sales lead (satin roses, a
+    Ferrero box, a chocolate tower), then flowers. Ferrero's sales come from
+    free gift lines, which the integration branch stops counting;
+  - once the visitor has chosen a day and an occasion, the "today" chip
+    takes the send pill's scope: "Love · Today in Guéliz · 122" beside
+    "122 gifts can make it". It follows each new answer;
   - the category chips are the shop's own largest content categories;
   - the "Filters" pill isn't there, because the chips are always visible
     and scroll sideways on phones.

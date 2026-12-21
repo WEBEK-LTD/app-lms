@@ -654,6 +654,31 @@
     });
   }
 
+  // ---------- phones: the seasonal animation's pause lives in the menu ----------
+  // Below 600px the floating pause and back-to-top circles would cover cards over the send bar
+  // (rb-base.css hides them); the pause stays reachable as a menu item (WCAG 2.2.2).
+  function fxItem() {
+    var F = w.YFFestive, sc = F && F.site, body = $('#yf-menu .yf-drawer__body');
+    if (!sc || !sc.toggle || !body || $('[data-rb-fx]', body)) return !!(sc && body);
+    var T = (w.yfFestive && w.yfFestive.i18n) || {}, NS = 'http://www.w3.org/2000/svg';
+    var b = d.createElement('button'); b.type = 'button'; b.className = 'yf-drawer__link rb-fxi'; b.setAttribute('data-rb-fx', '');
+    var sv = d.createElementNS(NS, 'svg'); sv.setAttribute('viewBox', '0 0 24 24'); sv.setAttribute('width', '20'); sv.setAttribute('height', '20'); sv.setAttribute('aria-hidden', 'true'); sv.setAttribute('focusable', 'false');
+    var pa = d.createElementNS(NS, 'path'); sv.appendChild(pa);
+    var lab = d.createElement('span'); b.appendChild(sv); b.appendChild(lab);
+    function sync() {
+      lab.textContent = sc.paused ? (T.play || 'Play animation') : (T.pause || 'Pause animation');
+      b.setAttribute('aria-pressed', sc.paused ? 'true' : 'false');
+      pa.setAttribute('d', sc.paused ? 'M8.5 6.2v11.6L18 12z' : 'M9 6v12M15 6v12');
+    }
+    b.addEventListener('click', function () { sc.setPaused(!sc.paused); sync(); });
+    d.addEventListener('yf:festive:pause', sync); d.addEventListener('yf:festive:play', sync);
+    sync();
+    var links = $('.yf-drawer__links', body);
+    if (links) links.appendChild(b); else body.appendChild(b);
+    return true;
+  }
+  if (!fxItem()) w.addEventListener('load', fxItem);
+
   // For the home's other sections (assets/ruban/js/rb-<id>.js): change an answer, read the
   // answers, counted strings, the leaf card, two-tone titles. Event "rb:intent" on document
   // once a change is saved (detail {name, zone, date, slot, occasion}), "rb:results" with the send answer.
