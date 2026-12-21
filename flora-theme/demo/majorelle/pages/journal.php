@@ -58,7 +58,7 @@ return array(
 			'lead'    => array(
 				'en' => 'What we have learned between the workbench and the doorstep: how to choose roses by colour, how to keep a bouquet alive through a Marrakech August, what to write on a card, and how flowers find their place in a Moroccan family visit.',
 				'fr' => 'Ce que nous avons appris entre l’établi et le pas de la porte : choisir ses roses selon la couleur, garder un bouquet vivant pendant un mois d’août à Marrakech, savoir quoi écrire sur une carte, et comprendre la place des fleurs dans une visite de famille au Maroc.',
-				'ar' => 'ما تعلّمناه بين طاولة العمل وعتبة الباب: كيف تختار الورود حسب لونها، وكيف تبقي الباقة حية في غشت مراكش، وماذا تكتب على البطاقة، وأين تجد الزهور مكانها في زيارة عائلية مغربية.',
+				'ar' => 'ما تعلّمناه بين طاولة العمل وعتبة الباب: كيف تختار الورود حسب لونها، وكيف تبقي الباقة حية في أغسطس مراكش، وماذا تكتب على البطاقة، وأين تجد الزهور مكانها في زيارة عائلية مغربية.',
 			),
 			'image'   => 'product:flower-delights',
 		),

@@ -131,7 +131,7 @@ HTML
 		'excerpt' => 'الشروط التي تسري على كل طلب يتم عبر موقع Kech Flora.',
 		'desc'    => 'الشروط العامة للبيع لدى Kech Flora في مراكش: الطلبات، والأسعار بالدرهم، والدفع، والتوصيل، والاستبدال، والإلغاء، والشكايات.',
 		'content' => <<<'HTML'
-<p><em>آخر تحديث: 10 دجنبر 2026</em></p>
+<p><em>آخر تحديث: 10 ديسمبر 2026</em></p>
 
 <h2>1. من نحن</h2>
 <p>تستغل هذا الموقع [yf_store field="legal_name"][yf_store_if field="legal_form"]، [yf_store field="legal_form"][/yf_store_if][yf_store_if field="rc"]، المسجلة في السجل التجاري تحت رقم [yf_store field="rc"][/yf_store_if][yf_store_if field="ice"]، رقم التعريف الموحد [yf_store field="ice"][/yf_store_if][yf_store_if field="if"]، والتعريف الضريبي [yf_store field="if"][/yf_store_if][yf_store_if field="address"]، وعنوانها [yf_store field="address"][/yf_store_if] ([yf_store_if field="legal_name"]«[yf_store field="name"]» أو [/yf_store_if]«نحن»).[yf_store_if field="email|phone"] للتواصل: [yf_store field="email,phone" link="1"].[/yf_store_if]</p>

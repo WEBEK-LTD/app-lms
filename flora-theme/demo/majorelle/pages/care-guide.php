@@ -495,7 +495,7 @@ HTML
 <h3>في السيارة وفي الطريق</h3>
 <p>السيارة المركونة تحت الشمس في يوليو تصير فرناً في دقائق. إن حملت زهوراً من بيت إلى آخر، فضعها على أرضية السيارة في الجهة الظليلة والمكيّف يعمل، ولا تتركها أبداً في سيارة متوقفة. والأمر نفسه لعلب الزهور مع الشوكولاتة: فالـFerrero Rocher لا تحبّ لوحة القيادة.</p>
 <h3>في الشتاء</h3>
-<p>من ديسمبر إلى فبراير تكون الليالي باردة، وتُشعل بيوت كثيرة مدفأة أو مجمراً في المساء. أبعد الزهور عن أي مصدر حرارة، وضعها في غرفة تبرد ليلاً. فالباقة في غرفة باردة في يناير قد تدوم أطول بوضوح من الباقة نفسها في غشت.</p>
+<p>من ديسمبر إلى فبراير تكون الليالي باردة، وتُشعل بيوت كثيرة مدفأة أو مجمراً في المساء. أبعد الزهور عن أي مصدر حرارة، وضعها في غرفة تبرد ليلاً. فالباقة في غرفة باردة في يناير قد تدوم أطول بوضوح من الباقة نفسها في أغسطس.</p>
 <h3>حين يهبّ الشرقي</h3>
 <p>في الأيام الحارة العاصفة، غيّر الماء كل يوم، وأغلق النوافذ المعرّضة للريح، وأضف قليلاً من الماء الزائد إلى إسفنج العلب. رشّ بتلات الورود بالماء لا يفيدها، أما الغرفة الباردة والماء النظيف فيفيدانها.</p>
 HTML
@@ -528,7 +528,7 @@ HTML
 					array( 'en' => 'Fresh water every day, the coolest room in the house, no balcony or roof terrace. Choose an evening delivery slot if the recipient is out all day.', 'fr' => 'Eau fraîche chaque jour, la pièce la plus fraîche de la maison, ni balcon ni terrasse. Choisissez un créneau du soir si le destinataire est absent toute la journée.', 'ar' => 'ماء جديد كل يوم، وأبرد غرفة في البيت، لا شرفة ولا سطح. واختر موعد توصيل مسائياً إن كان المستلم غائباً طوال اليوم.' ),
 				),
 				array(
-					array( 'en' => 'Autumn (October and November)', 'fr' => 'Automne (octobre et novembre)', 'ar' => 'الخريف (أكتوبر ونونبر)' ),
+					array( 'en' => 'Autumn (October and November)', 'fr' => 'Automne (octobre et novembre)', 'ar' => 'الخريف (أكتوبر ونوفمبر)' ),
 					array( 'en' => 'Warm days, cooler nights. The kindest season for cut flowers.', 'fr' => 'Journées douces, nuits plus fraîches. La saison la plus clémente pour les fleurs coupées.', 'ar' => 'أيام دافئة وليالٍ أبرد، وهو أرحم المواسم بالزهور المقطوفة.' ),
 					array( 'en' => 'Water every two days, a recut each time. Bouquets often last their longest now.', 'fr' => 'L’eau tous les deux jours, une recoupe à chaque fois. C’est souvent la saison où les bouquets durent le plus.', 'ar' => 'الماء كل يومين مع إعادة القصّ في كل مرة. وفي هذا الموسم تدوم الباقات غالباً أطول مدة.' ),
 				),
