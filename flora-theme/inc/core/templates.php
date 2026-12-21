@@ -17,12 +17,13 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Every template: key => { label, dir, demo }.
+ * Every template: key => { label, desc, dir, demo }.
  *   label  name in Flora Admin.
+ *   desc   one line about it (Flora Admin).
  *   dir    folder under template-parts/ ('' for Atelier, which is the base).
  *   demo   key prefix of its demo modes in Flora Admin › Demo ('' = the Atelier demo).
  *
- * @return array<string,array{label:string,dir:string,demo:string}>
+ * @return array<string,array{label:string,desc:string,dir:string,demo:string}>
  */
 function yf_templates() {
 	static $list = null;
@@ -50,6 +51,7 @@ function yf_templates() {
 			}
 			$list[ $k ] = array(
 				'label' => (string) ( $t['label'] ?? $k ),
+				'desc'  => (string) ( $t['desc'] ?? '' ),
 				'dir'   => sanitize_key( (string) ( $t['dir'] ?? $k ) ),
 				'demo'  => (string) ( $t['demo'] ?? '' ),
 			);

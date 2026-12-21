@@ -28,6 +28,10 @@ function yf_module_order() {
 		'mail',      // SMTP, email templates, log.
 		'demo',      // Demo content import (pages, products, zones) in three languages.
 		'herbier',   // The Herbier template: its renderers, Spectrum colours, living clock, demo.
+		'reviews',   // Reviews: WooCommerce product reviews and the shop's own (Flora Admin › Reviews), the Google rating.
+		'app',       // The shop's phone app: store links, /app smart link, QR code, smart banner (Flora Admin › App).
+		'send',      // "Send" search: what can arrive where and when (REST), and the send intent carried into checkout.
+		'ruban',     // The Ruban template.
 	);
 }
 

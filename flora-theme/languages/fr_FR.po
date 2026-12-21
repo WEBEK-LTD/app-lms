@@ -12921,3 +12921,765 @@ msgstr "sam."
 msgid "Pay the courier in cash when the flowers arrive."
 msgstr "Payez le livreur en espèces à l’arrivée des fleurs."
 
+#: inc/modules/app/admin.php:19
+msgid "Nothing about the app shows on the site yet: the app section, the /app link and the phone banner appear once you set at least one store link below (App Store, Google Play or AppGallery)."
+msgstr "Rien sur l’application n’apparaît encore sur le site : la section application, le lien /app et la bannière mobile apparaissent dès que vous renseignez au moins un lien de store ci-dessous (App Store, Google Play ou AppGallery)."
+
+#: inc/modules/app/admin.php:29
+msgid "QR code of the /app link"
+msgstr "QR code du lien /app"
+
+#. translators: %s: list of stores
+#: inc/modules/app/admin.php:32
+#, php-format
+msgid "In: %s. The app section and the /app link are on."
+msgstr "Renseigné : %s. La section application et le lien /app sont actifs."
+
+#: inc/modules/app/admin.php:33
+msgid "Smart link (phones go to their store, computers see the app page):"
+msgstr "Lien intelligent (les téléphones vont sur leur store, les ordinateurs voient la page de l’application) :"
+
+#: inc/modules/app/admin.php:38
+msgid "The QR code opens the link in the language of the page it is printed on. Use the one here for flyers and cards."
+msgstr "Le QR code ouvre le lien dans la langue de la page où il est affiché. Utilisez celui-ci pour les flyers et les cartes."
+
+#: inc/modules/app/admin.php:45
+msgid "No icon"
+msgstr "Pas d’icône"
+
+#: inc/modules/app/admin.php:52
+msgid "App Store badge"
+msgstr "Badge App Store"
+
+#: inc/modules/app/admin.php:52
+msgid "Google Play badge"
+msgstr "Badge Google Play"
+
+#: inc/modules/app/admin.php:52
+msgid "AppGallery badge"
+msgstr "Badge AppGallery"
+
+#: inc/modules/app/admin.php:65
+msgid "App"
+msgstr "Application"
+
+#: inc/modules/app/admin.php:69
+msgid "Your phone app on the site: store buttons, a QR code, the /app link that sends each phone to its store, and a banner on phones."
+msgstr "Votre application mobile sur le site : boutons des stores, un QR code, le lien /app qui envoie chaque téléphone vers son store, et une bannière sur mobile."
+
+#: inc/modules/app/admin.php:72
+msgid "Stores"
+msgstr "Stores"
+
+#: inc/modules/app/admin.php:76
+msgid "On the site"
+msgstr "Sur le site"
+
+#: inc/modules/app/admin.php:87
+msgid "The app"
+msgstr "L’application"
+
+#: inc/modules/app/admin.php:91
+msgid "App name"
+msgstr "Nom de l’application"
+
+#: inc/modules/app/admin.php:93
+msgid "Empty: the site’s name."
+msgstr "Vide : le nom du site."
+
+#: inc/modules/app/admin.php:98
+msgid "App icon"
+msgstr "Icône de l’application"
+
+#: inc/modules/app/admin.php:99
+msgid "Square, at least 180 × 180 pixels."
+msgstr "Carrée, au moins 180 × 180 pixels."
+
+#: inc/modules/app/admin.php:104
+msgid "Store links"
+msgstr "Liens des stores"
+
+#: inc/modules/app/admin.php:105
+msgid "Copy each address from your app’s page in the store. Set at least one for anything to show."
+msgstr "Copiez chaque adresse depuis la page de votre application dans le store. Renseignez-en au moins une pour que quelque chose s’affiche."
+
+#: inc/modules/app/admin.php:110
+msgid "App Store address"
+msgstr "Adresse App Store"
+
+#: inc/modules/app/admin.php:116
+msgid "App Store ID"
+msgstr "Identifiant App Store"
+
+#: inc/modules/app/admin.php:117
+msgid "The digits after “id” in the App Store address. Needed for Safari’s banner on iPhone; it also makes the App Store address when that is empty."
+msgstr "Les chiffres après « id » dans l’adresse App Store. Nécessaire pour la bannière de Safari sur iPhone ; il sert aussi à former l’adresse App Store quand elle est vide."
+
+#: inc/modules/app/admin.php:124
+msgid "Google Play address"
+msgstr "Adresse Google Play"
+
+#: inc/modules/app/admin.php:131
+msgid "AppGallery address (optional)"
+msgstr "Adresse AppGallery (facultatif)"
+
+#: inc/modules/app/admin.php:132
+msgid "Huawei phones go there; without it they go to Google Play."
+msgstr "Les téléphones Huawei y vont ; sans elle, ils vont sur Google Play."
+
+#: inc/modules/app/admin.php:145 inc/modules/app/admin.php:151
+msgid "Perks"
+msgstr "Avantages"
+
+#: inc/modules/app/admin.php:146
+msgid "What the app does for your customers, in your words."
+msgstr "Ce que l’application apporte à vos clients, avec vos mots."
+
+#: inc/modules/app/admin.php:152
+msgid "Add a perk"
+msgstr "Ajouter un avantage"
+
+#: inc/modules/app/admin.php:175 template-parts/sections/app.php:81
+msgid "Screenshots"
+msgstr "Captures d’écran"
+
+#: inc/modules/app/admin.php:180
+msgid "Phone screenshots"
+msgstr "Captures d’écran du téléphone"
+
+#: inc/modules/app/admin.php:181
+msgid "Portrait screenshots of the app, in the order to show them. Fill in each image’s alternative text in the media library."
+msgstr "Captures d’écran de l’application en portrait, dans l’ordre d’affichage. Renseignez le texte alternatif de chaque image dans la médiathèque."
+
+#: inc/modules/app/admin.php:186
+msgid "Rating and downloads"
+msgstr "Note et téléchargements"
+
+#: inc/modules/app/admin.php:187
+msgid "Optional, typed by you and shown as you type it, for example “4.8 on the App Store”. Keep it true and up to date: nothing is read from the stores."
+msgstr "Facultatif, saisi par vous et affiché tel quel, par exemple « 4,8 sur l’App Store ». Gardez-le vrai et à jour : rien n’est lu depuis les stores."
+
+#: inc/modules/app/admin.php:192
+msgid "Rating text"
+msgstr "Texte de la note"
+
+#: inc/modules/app/admin.php:197
+msgid "Downloads text"
+msgstr "Texte des téléchargements"
+
+#: inc/modules/app/admin.php:204
+msgid "Store badges"
+msgstr "Badges des stores"
+
+#: inc/modules/app/admin.php:208
+msgid "Official badges (optional)"
+msgstr "Badges officiels (facultatif)"
+
+#: inc/modules/app/admin.php:209
+msgid "Without badges, the store buttons are plain text buttons in your colours. To use the official badges, download them from Apple’s and Google’s marketing pages in each language, accepting their terms, and upload them here unchanged. A language without its own badge uses the main language’s."
+msgstr "Sans badges, les boutons des stores sont de simples boutons texte à vos couleurs. Pour utiliser les badges officiels, téléchargez-les depuis les pages marketing d’Apple et de Google dans chaque langue, en acceptant leurs conditions, et importez-les ici sans les modifier. Une langue sans badge propre utilise celui de la langue principale."
+
+#: inc/modules/app/admin.php:215
+msgid "Phone banner"
+msgstr "Bannière mobile"
+
+#: inc/modules/app/admin.php:219
+msgid "Banner on phones"
+msgstr "Bannière sur mobile"
+
+#: inc/modules/app/admin.php:224
+msgid "Suggest the app on phones"
+msgstr "Proposer l’application sur mobile"
+
+#: inc/modules/app/admin.php:225
+msgid "iPhone: Safari’s own banner, when the App Store ID is set. Android: a small bar the visitor can close, shown after the first screen or from the second page, and kept away for 30 days once closed. Never on the basket or checkout."
+msgstr "iPhone : la bannière de Safari, quand l’identifiant App Store est renseigné. Android : une petite barre que le visiteur peut fermer, affichée après le premier écran ou dès la deuxième page, et écartée 30 jours une fois fermée. Jamais sur le panier ni la commande."
+
+#: inc/modules/app/api.php:165
+msgid "Download on the"
+msgstr "Télécharger dans l’"
+
+#: inc/modules/app/api.php:166
+msgid "Get it on"
+msgstr "Disponible sur"
+
+#: inc/modules/app/api.php:167
+msgid "Explore it on"
+msgstr "Découvrir sur"
+
+#: inc/modules/app/banner.php:59
+msgid "Our app"
+msgstr "Notre application"
+
+#: inc/modules/app/banner.php:64
+msgid "Our app for Android"
+msgstr "Notre application pour Android"
+
+#. translators: %s: app name
+#: inc/modules/app/route.php:130
+#, php-format
+msgid "Get the %s app"
+msgstr "Téléchargez l’application %s"
+
+#: inc/modules/app/section.php:23
+msgid "App download"
+msgstr "Télécharger l’application"
+
+#: inc/modules/app/section.php:24
+msgid "Your phone app: store buttons, a QR code to scan from a computer, its perks and screenshots (Flora Admin › App). Hidden until a store link is set."
+msgstr "Votre application mobile : boutons des stores, un QR code à scanner depuis un ordinateur, ses avantages et ses captures d’écran (Flora Admin › Application). Masquée tant qu’aucun lien de store n’est renseigné."
+
+#: inc/modules/app/section.php:29
+msgid "Get our app"
+msgstr "Téléchargez notre application"
+
+#: inc/modules/app/section.php:30
+msgid "Empty: no text under the heading."
+msgstr "Vide : pas de texte sous le titre."
+
+#: inc/modules/app/section.php:31
+msgid "Show the perks"
+msgstr "Afficher les avantages"
+
+#: inc/modules/app/section.php:32
+msgid "Show the screenshots"
+msgstr "Afficher les captures d’écran"
+
+#: inc/modules/app/section.php:33
+msgid "Show the QR code"
+msgstr "Afficher le QR code"
+
+#: inc/modules/app/section.php:33
+msgid "Shown on computers; it opens /app, which sends each phone to its store."
+msgstr "Affiché sur ordinateur ; il ouvre /app, qui envoie chaque téléphone vers son store."
+
+#: inc/modules/app/section.php:34
+msgid "Show the rating and downloads text"
+msgstr "Afficher le texte de la note et des téléchargements"
+
+#: inc/modules/reviews/admin.php:24
+msgid "What customers said about you: product reviews written on your website, and the ones you collect on Google, Instagram, WhatsApp or in your shop. Only real reviews are shown, and only when there is at least one."
+msgstr "Ce que vos clients disent de vous : les avis produits écrits sur votre site, et ceux que vous recueillez sur Google, Instagram, WhatsApp ou en boutique. Seuls de vrais avis s’affichent, et seulement s’il y en a au moins un."
+
+#: inc/modules/reviews/admin.php:51 inc/modules/reviews/admin.php:196
+#: inc/modules/reviews/admin.php:306
+msgid "Add a review"
+msgstr "Ajouter un avis"
+
+#: inc/modules/reviews/admin.php:63
+msgid "Sources"
+msgstr "Sources"
+
+#: inc/modules/reviews/admin.php:64
+msgid "Which reviews the Reviews section may show."
+msgstr "Quels avis la section Avis peut afficher."
+
+#: inc/modules/reviews/admin.php:69
+msgid "Product reviews from your website"
+msgstr "Avis produits de votre site"
+
+#: inc/modules/reviews/admin.php:70
+msgid "Approved WooCommerce reviews, with the first name and initial of the customer, and “Verified buyer” when they bought the product."
+msgstr "Les avis WooCommerce approuvés, avec le prénom et l’initiale du client, et « Acheteur vérifié » quand il a acheté le produit."
+
+#: inc/modules/reviews/admin.php:75
+msgid "Reviews you add here"
+msgstr "Avis que vous ajoutez ici"
+
+#: inc/modules/reviews/admin.php:76
+msgid "Copied from Google, Facebook, Instagram, WhatsApp or written in your shop, always shown with where they come from."
+msgstr "Copiés depuis Google, Facebook, Instagram, WhatsApp ou écrits dans votre boutique, toujours affichés avec leur provenance."
+
+#: inc/modules/reviews/admin.php:81
+msgid "Your Google rating"
+msgstr "Votre note Google"
+
+#: inc/modules/reviews/admin.php:82
+msgid "Optional. Type the rating and count shown on your Google profile. It is always labelled “Google”, kept apart from the average of your own reviews, and never put into search-engine data."
+msgstr "Facultatif. Saisissez la note et le nombre d’avis affichés sur votre profil Google. Toujours étiquetée « Google », elle reste à part de la moyenne de vos propres avis et n’est jamais mise dans les données pour les moteurs de recherche."
+
+#: inc/modules/reviews/admin.php:87
+msgid "Rating out of 5"
+msgstr "Note sur 5"
+
+#: inc/modules/reviews/admin.php:93
+msgid "Number of Google reviews"
+msgstr "Nombre d’avis Google"
+
+#: inc/modules/reviews/admin.php:99
+msgid "Your Google profile"
+msgstr "Votre profil Google"
+
+#: inc/modules/reviews/admin.php:106
+msgid "An email a few days after an order is completed, in the customer’s language, with a link to each product’s review form. Edit its words in Flora Admin › Emails."
+msgstr "Un e-mail quelques jours après qu’une commande est terminée, dans la langue du client, avec un lien vers le formulaire d’avis de chaque produit. Modifiez son texte dans Flora Admin › E-mails."
+
+#: inc/modules/reviews/admin.php:111
+msgid "Send it"
+msgstr "L’envoyer"
+
+#: inc/modules/reviews/admin.php:112
+msgid "Needs WooCommerce with product reviews enabled. Sent once per order."
+msgstr "Nécessite WooCommerce avec les avis produits activés. Envoyé une fois par commande."
+
+#: inc/modules/reviews/admin.php:117
+msgid "Days after the order is completed"
+msgstr "Jours après la fin de la commande"
+
+#: inc/modules/reviews/admin.php:153
+msgid "Delete this review? This cannot be undone."
+msgstr "Supprimer cet avis ? Impossible de revenir en arrière."
+
+#: inc/modules/reviews/admin.php:170
+msgid "On your website"
+msgstr "Sur votre site"
+
+#: inc/modules/reviews/admin.php:170
+msgid "Approved product reviews"
+msgstr "Avis produits approuvés"
+
+#: inc/modules/reviews/admin.php:170
+msgid "WooCommerce reviews are off"
+msgstr "Les avis WooCommerce sont désactivés"
+
+#: inc/modules/reviews/admin.php:171
+msgid "Added here"
+msgstr "Ajoutés ici"
+
+#: inc/modules/reviews/admin.php:171
+msgid "From Google, Instagram, WhatsApp, your shop…"
+msgstr "De Google, Instagram, WhatsApp, votre boutique…"
+
+#: inc/modules/reviews/admin.php:172
+msgid "Average"
+msgstr "Moyenne"
+
+#. translators: %s: number of reviews with a rating
+#: inc/modules/reviews/admin.php:177
+#, php-format
+msgid "From %s rated review"
+msgid_plural "From %s rated reviews"
+msgstr[0] "Sur %s avis noté"
+msgstr[1] "Sur %s avis notés"
+
+#: inc/modules/reviews/admin.php:178
+msgid "No rated review yet"
+msgstr "Pas encore d’avis noté"
+
+#: inc/modules/reviews/admin.php:182 inc/modules/reviews/data.php:52
+#: inc/modules/reviews/data.php:537
+msgid "Google"
+msgstr "Google"
+
+#. translators: %s: number of Google reviews
+#: inc/modules/reviews/admin.php:182
+#, php-format
+msgid "%s review, as you typed it"
+msgid_plural "%s reviews, as you typed it"
+msgstr[0] "%s avis, tel que vous l’avez saisi"
+msgstr[1] "%s avis, tel que vous l’avez saisi"
+
+#: inc/modules/reviews/admin.php:182
+msgid "As you typed it"
+msgstr "Tel que vous l’avez saisi"
+
+#: inc/modules/reviews/admin.php:182
+msgid "Not set (Settings tab)"
+msgstr "Non renseigné (onglet Réglages)"
+
+#: inc/modules/reviews/admin.php:186
+msgid "The Reviews section is hidden for now."
+msgstr "La section Avis est masquée pour l’instant."
+
+#: inc/modules/reviews/admin.php:186
+msgid "Nothing is ever made up: it appears by itself with the first real review."
+msgstr "Rien n’est jamais inventé : elle apparaît d’elle-même avec le premier vrai avis."
+
+#: inc/modules/reviews/admin.php:190
+msgid "Product reviews written on your website are approved, answered and removed in WooCommerce:"
+msgstr "Les avis produits écrits sur votre site s’approuvent, se répondent et se suppriment dans WooCommerce :"
+
+#: inc/modules/reviews/admin.php:190
+msgid "Products › Reviews"
+msgstr "Produits › Avis"
+
+#: inc/modules/reviews/admin.php:194
+msgid "Reviews you added"
+msgstr "Avis que vous avez ajoutés"
+
+#: inc/modules/reviews/admin.php:196
+msgid "None yet"
+msgstr "Aucun pour l’instant"
+
+#: inc/modules/reviews/admin.php:196
+msgid "Copy a review from your Google profile, an Instagram comment or a WhatsApp message, with the customer’s permission."
+msgstr "Copiez un avis de votre profil Google, un commentaire Instagram ou un message WhatsApp, avec l’accord du client."
+
+#: inc/modules/reviews/admin.php:200
+msgid "Review"
+msgstr "Avis"
+
+#: inc/modules/reviews/admin.php:202 inc/modules/reviews/admin.php:335
+#: inc/modules/reviews/admin.php:336
+msgid "Rating"
+msgstr "Note"
+
+#: inc/modules/reviews/admin.php:220
+msgid "(no text)"
+msgstr "(sans texte)"
+
+#: inc/modules/reviews/admin.php:223
+msgid "Not shown yet"
+msgstr "Pas encore affiché"
+
+#: inc/modules/reviews/admin.php:279 inc/modules/reviews/admin.php:428
+msgid "This review no longer exists."
+msgstr "Cet avis n’existe plus."
+
+#: inc/modules/reviews/admin.php:298
+msgid "All reviews"
+msgstr "Tous les avis"
+
+#: inc/modules/reviews/admin.php:300
+msgid "Not shown yet:"
+msgstr "Pas encore affiché :"
+
+#: inc/modules/reviews/admin.php:306
+msgid "Edit the review"
+msgstr "Modifier l’avis"
+
+#: inc/modules/reviews/admin.php:306
+msgid "Copy the customer’s words as they wrote them, with their permission. Add a translation in the other languages if you like: visitors read their own language when it is there, the original otherwise."
+msgstr "Copiez les mots du client tels qu’il les a écrits, avec son accord. Ajoutez une traduction dans les autres langues si vous le souhaitez : les visiteurs lisent leur langue quand elle existe, l’original sinon."
+
+#: inc/modules/reviews/admin.php:309
+msgid "What they said"
+msgstr "Ce qu’ils ont dit"
+
+#. translators: %s: language name
+#: inc/modules/reviews/admin.php:325
+#, php-format
+msgid "What they said (%s)"
+msgstr "Ce qu’ils ont dit (%s)"
+
+#: inc/modules/reviews/admin.php:333
+msgid "As the customer agreed to be named, e.g. “Salma B.”"
+msgstr "Comme le client a accepté d’être nommé, par ex. « Salma B. »"
+
+#: inc/modules/reviews/admin.php:334
+msgid "Optional."
+msgstr "Facultatif."
+
+#. translators: %d: number of stars
+#: inc/modules/reviews/admin.php:338
+#, php-format
+msgid "%d star"
+msgid_plural "%d stars"
+msgstr[0] "%d étoile"
+msgstr[1] "%d étoiles"
+
+#: inc/modules/reviews/admin.php:342 inc/modules/reviews/admin.php:343
+msgid "Where it was written"
+msgstr "Où il a été écrit"
+
+#: inc/modules/reviews/admin.php:342
+msgid "Always shown beside the review."
+msgstr "Toujours affiché à côté de l’avis."
+
+#: inc/modules/reviews/admin.php:349
+msgid "When the customer wrote it."
+msgstr "Quand le client l’a écrit."
+
+#: inc/modules/reviews/admin.php:350
+msgid "Link to the review"
+msgstr "Lien vers l’avis"
+
+#: inc/modules/reviews/admin.php:350
+msgid "Optional: the review on Google, the Instagram post…"
+msgstr "Facultatif : l’avis sur Google, la publication Instagram…"
+
+#: inc/modules/reviews/admin.php:352
+msgid "Optional: the bouquet it is about."
+msgstr "Facultatif : le bouquet concerné."
+
+#: inc/modules/reviews/admin.php:364
+msgid "Shown on the site as soon as you save (in every Reviews section that includes this source)."
+msgstr "Affiché sur le site dès l’enregistrement (dans chaque section Avis qui inclut cette source)."
+
+#: inc/modules/reviews/admin.php:364
+msgid "Save the review"
+msgstr "Enregistrer l’avis"
+
+#: inc/modules/reviews/admin.php:367
+msgid "Delete this review"
+msgstr "Supprimer cet avis"
+
+#: inc/modules/reviews/admin.php:405
+msgid "Saved, but not shown yet: "
+msgstr "Enregistré, mais pas encore affiché : "
+
+#. translators: %s: customer name
+#: inc/modules/reviews/admin.php:409
+#, php-format
+msgid "Review from %s saved."
+msgstr "Avis de %s enregistré."
+
+#: inc/modules/reviews/admin.php:426
+msgid "Review deleted."
+msgstr "Avis supprimé."
+
+#: inc/modules/reviews/data.php:51
+msgid "On our website"
+msgstr "Sur notre site"
+
+#: inc/modules/reviews/data.php:53
+msgid "Facebook"
+msgstr "Facebook"
+
+#: inc/modules/reviews/data.php:54
+msgid "Instagram"
+msgstr "Instagram"
+
+#: inc/modules/reviews/data.php:56
+msgid "In our shop"
+msgstr "Dans notre boutique"
+
+#: inc/modules/reviews/data.php:57
+msgid "Elsewhere"
+msgstr "Ailleurs"
+
+#: inc/modules/reviews/data.php:194
+msgid "Write what the customer said, in at least one language."
+msgstr "Écrivez ce que le client a dit, dans au moins une langue."
+
+#: inc/modules/reviews/data.php:197
+msgid "Add the customer’s name."
+msgstr "Ajoutez le nom du client."
+
+#: inc/modules/reviews/data.php:552
+msgid "Both sources are switched off in Settings."
+msgstr "Les deux sources sont désactivées dans Réglages."
+
+#: inc/modules/reviews/data.php:555
+msgid "No approved product review has been written on your website yet."
+msgstr "Aucun avis produit approuvé n’a encore été écrit sur votre site."
+
+#: inc/modules/reviews/data.php:555
+msgid "WooCommerce product reviews are off (or WooCommerce isn’t active)."
+msgstr "Les avis produits WooCommerce sont désactivés (ou WooCommerce n’est pas actif)."
+
+#: inc/modules/reviews/data.php:558
+msgid "You haven’t added a review from Google, Instagram, WhatsApp or your shop yet."
+msgstr "Vous n’avez pas encore ajouté d’avis venant de Google, Instagram, WhatsApp ou de votre boutique."
+
+#: inc/modules/reviews/mail.php:22
+msgid "Sent to the customer a few days after an order is completed (Flora Admin › Reviews › Settings), with a link to each product’s review form."
+msgstr "Envoyé au client quelques jours après la fin d’une commande (Flora Admin › Avis › Réglages), avec un lien vers le formulaire d’avis de chaque produit."
+
+#: inc/modules/reviews/mail.php:27
+msgid "Each product with the address of its review form, one per line"
+msgstr "Chaque produit avec l’adresse de son formulaire d’avis, un par ligne"
+
+#: inc/modules/reviews/mail.php:28
+msgid "The review form of the first product"
+msgstr "Le formulaire d’avis du premier produit"
+
+#: inc/modules/reviews/section.php:20
+msgid "Every source"
+msgstr "Toutes les sources"
+
+#: inc/modules/reviews/section.php:21
+msgid "Product reviews on the website"
+msgstr "Avis produits sur le site"
+
+#: inc/modules/reviews/section.php:22
+msgid "Reviews you entered (Google, Instagram…)"
+msgstr "Avis que vous avez saisis (Google, Instagram…)"
+
+#. translators: %s: where reviews were written, e.g. Google
+#: inc/modules/reviews/section.php:26
+#, php-format
+msgid "Only %s"
+msgstr "Seulement %s"
+
+#: inc/modules/reviews/section.php:32
+msgid "What customers said: product reviews from your website and the reviews you enter in Flora Admin › Reviews, with the average. Hidden while there are none."
+msgstr "Ce que disent les clients : les avis produits de votre site et ceux que vous saisissez dans Flora Admin › Avis, avec la moyenne. Masquée tant qu’il n’y en a pas."
+
+#: inc/modules/reviews/section.php:36
+msgid "In their {words}"
+msgstr "Avec leurs {mots}"
+
+#: inc/modules/reviews/section.php:37
+msgid "Reviews from"
+msgstr "Avis de"
+
+#: inc/modules/reviews/section.php:38
+msgid "Only this product (ID)"
+msgstr "Seulement ce produit (ID)"
+
+#: inc/modules/reviews/section.php:38
+msgid "0: every product. On a product page, its own reviews are shown when this is 0 and “This product” is on."
+msgstr "0 : tous les produits. Sur une fiche produit, ses propres avis s’affichent quand ce champ vaut 0 et que « Ce produit » est activé."
+
+#: inc/modules/reviews/section.php:39
+msgid "This product, on a product page"
+msgstr "Ce produit, sur une fiche produit"
+
+#: inc/modules/reviews/section.php:43
+msgid "Lowest rating shown"
+msgstr "Note minimale affichée"
+
+#: inc/modules/reviews/section.php:47
+msgid "Any"
+msgstr "Tous"
+
+#: inc/modules/reviews/section.php:48
+msgid "4 stars and more"
+msgstr "4 étoiles et plus"
+
+#: inc/modules/reviews/section.php:49
+msgid "5 stars only"
+msgstr "5 étoiles seulement"
+
+#: inc/modules/reviews/section.php:53
+msgid "Show the average"
+msgstr "Afficher la moyenne"
+
+#: inc/modules/reviews/section.php:53
+msgid "Computed from the reviews this section can show."
+msgstr "Calculée à partir des avis que cette section peut afficher."
+
+#: inc/modules/reviews/section.php:54
+msgid "Show your Google rating"
+msgstr "Afficher votre note Google"
+
+#: inc/modules/reviews/section.php:54
+msgid "The rating you typed in Flora Admin › Reviews › Settings, always shown as Google’s."
+msgstr "La note saisie dans Flora Admin › Avis › Réglages, toujours affichée comme celle de Google."
+
+#: inc/modules/reviews/section.php:55
+msgid "Name the product"
+msgstr "Nommer le produit"
+
+#: inc/modules/reviews/section.php:56
+msgid "Show the date"
+msgstr "Afficher la date"
+
+#: inc/modules/ruban/switch.php:19
+msgid "Ruban"
+msgstr "Ruban"
+
+#: inc/modules/ruban/switch.php:20
+msgid "Starts with one sentence: who the flowers are for, where, when and why. The shop answers with what can arrive then. (Preview: its look is on its way.)"
+msgstr "Commence par une phrase : pour qui sont les fleurs, où, quand et pourquoi. La boutique répond avec ce qui peut arriver à ce moment-là. (Aperçu : son style arrive bientôt.)"
+
+#: inc/modules/send/intent.php:238
+msgid "Please try again from the shop’s page."
+msgstr "Veuillez réessayer depuis la page de la boutique."
+
+#: template-parts/ruban/templates/front-page.php:69
+msgid "The shop isn’t taking orders online at the moment."
+msgstr "La boutique ne prend pas de commandes en ligne pour le moment."
+
+#: template-parts/ruban/templates/front-page.php:73
+msgid "Flowers for"
+msgstr "Des fleurs pour"
+
+#: template-parts/ruban/templates/front-page.php:74
+msgid "Their first name"
+msgstr "Son prénom"
+
+#: template-parts/ruban/templates/front-page.php:74
+msgid "their name"
+msgstr "son prénom"
+
+#: template-parts/ruban/templates/front-page.php:75
+msgid "in"
+msgstr "à"
+
+#: template-parts/ruban/templates/front-page.php:77
+msgid "which area"
+msgstr "quel quartier"
+
+#: template-parts/ruban/templates/front-page.php:82
+msgid "on"
+msgstr "le"
+
+#: template-parts/ruban/templates/front-page.php:88
+msgid "to say"
+msgstr "pour dire"
+
+#: template-parts/ruban/templates/front-page.php:90
+msgid "anything"
+msgstr "n’importe quoi"
+
+#: template-parts/ruban/templates/front-page.php:96
+msgid "Show what can arrive"
+msgstr "Voir ce qui peut arriver"
+
+#. translators: 1: number of bouquets, 2: day ("Tomorrow", "Friday 12 December")
+#: template-parts/ruban/templates/front-page.php:104
+#, php-format
+msgid "%1$s bouquet can arrive %2$s."
+msgid_plural "%1$s bouquets can arrive %2$s."
+msgstr[0] "%1$s bouquet peut arriver %2$s."
+msgstr[1] "%1$s bouquets peuvent arriver %2$s."
+
+#. translators: %s: day ("Tomorrow", "Friday 12 December")
+#. translators: %s: day
+#: template-parts/ruban/templates/front-page.php:130
+#: template-parts/ruban/templates/front-page.php:141
+#, php-format
+msgid "The next day we can deliver: %s."
+msgstr "Prochain jour de livraison possible : %s."
+
+#. translators: 1: day ("Tomorrow", "Friday 12 December"), 2: number of bouquets
+#: template-parts/ruban/templates/front-page.php:139
+#, php-format
+msgid "Can arrive %1$s: %2$s"
+msgstr "Peuvent arriver %1$s : %2$s"
+
+#: template-parts/sections/app.php:15
+msgid "The app section shows once an App Store, Google Play or AppGallery link is set in Flora Admin › App."
+msgstr "La section application s’affiche dès qu’un lien App Store, Google Play ou AppGallery est renseigné dans Flora Admin › Application."
+
+#. translators: %s: app name
+#: template-parts/sections/app.php:28
+#, php-format
+msgid "QR code: scan it with your phone to get the %s app"
+msgstr "QR code : scannez-le avec votre téléphone pour télécharger l’application %s"
+
+#: template-parts/sections/app.php:61
+msgid "Scan with your phone’s camera"
+msgstr "Scannez avec l’appareil photo de votre téléphone"
+
+#: template-parts/sections/reviews.php:19
+msgid "No reviews to show yet, so visitors don’t see this section. Product reviews from your website and the ones you add in Flora Admin › Reviews appear here."
+msgstr "Pas encore d’avis à afficher, les visiteurs ne voient donc pas cette section. Les avis produits de votre site et ceux que vous ajoutez dans Flora Admin › Avis apparaissent ici."
+
+#. translators: 1: average rating, e.g. 4.8, 2: number of reviews
+#: template-parts/sections/reviews.php:41
+#, php-format
+msgid "%1$s out of 5, from %2$s review"
+msgid_plural "%1$s out of 5, from %2$s reviews"
+msgstr[0] "%1$s sur 5, sur %2$s avis"
+msgstr[1] "%1$s sur 5, sur %2$s avis"
+
+#. translators: 1: source name (Google), 2: rating, e.g. 4.7, 3: number of reviews
+#: template-parts/sections/reviews.php:57
+#, php-format
+msgid "%1$s: %2$s out of 5 (%3$s review)"
+msgid_plural "%1$s: %2$s out of 5 (%3$s reviews)"
+msgstr[0] "%1$s : %2$s sur 5 (%3$s avis)"
+msgstr[1] "%1$s : %2$s sur 5 (%3$s avis)"
+
+#. translators: 1: source name (Google), 2: rating, e.g. 4.7
+#: template-parts/sections/reviews.php:64
+#, php-format
+msgid "%1$s: %2$s out of 5"
+msgstr "%1$s : %2$s sur 5"
+
+#: template-parts/sections/reviews.php:93
+msgid "Verified buyer"
+msgstr "Acheteur vérifié"

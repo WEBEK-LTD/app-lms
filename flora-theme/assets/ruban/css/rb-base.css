@@ -1,0 +1,8 @@
+/* Ruban (stage 0): only what shows the template works. Its look comes with the approved art direction. */
+.rb-home { max-width: 72rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
+.rb-send__s { font-size: clamp(1.4rem, 4vw, 2.4rem); line-height: 1.6; font-weight: 500; }
+.rb-send__s input, .rb-send__s select { font: inherit; font-size: .8em; max-width: 100%; }
+.rb-results__list { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+.rb-item { display: grid; gap: .25rem; min-width: 0; }
+.rb-item img { width: 100%; height: auto; display: block; }
+.rb-results[aria-busy="true"] { opacity: .6; }

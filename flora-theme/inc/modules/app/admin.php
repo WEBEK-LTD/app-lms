@@ -1,0 +1,235 @@
+<?php
+/**
+ * Flora Admin › App.
+ *
+ * @package YallaFlora
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Where things stand: the section shows or why not, the /app address, its QR.
+ *
+ * @param array $f Field.
+ */
+function yf_app_admin_status( $f ) {
+	unset( $f );
+	$links = yf_app_links();
+	if ( ! $links ) {
+		echo '<div class="yl-alert" style="margin:0">' . yf_ui_icon( 'info', 17 ) . '<span>' . esc_html__( 'Nothing about the app shows on the site yet: the app section, the /app link and the phone banner appear once you set at least one store link below (App Store, Google Play or AppGallery).', 'yalla-flora' ) . '</span></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		return;
+	}
+	$names = yf_app_stores();
+	$on    = array();
+	foreach ( array_keys( $links ) as $store ) {
+		$on[] = $names[ $store ];
+	}
+	$url = yf_app_url( yf_default_lang() );
+	echo '<div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap">';
+	echo '<div style="inline-size:132px;flex:0 0 auto;background:#fff;padding:6px;border-radius:8px">' . yf_app_qr_svg( $url, array( 'label' => __( 'QR code of the /app link', 'yalla-flora' ), 'class' => 'yf-app-admin-qr' ) ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo '<div style="flex:1;min-inline-size:220px">';
+	/* translators: %s: list of stores */
+	echo '<p style="margin-top:0">' . esc_html( sprintf( __( 'In: %s. The app section and the /app link are on.', 'yalla-flora' ), implode( ', ', $on ) ) ) . '</p>';
+	echo '<p>' . esc_html__( 'Smart link (phones go to their store, computers see the app page):', 'yalla-flora' ) . '</p><ul style="margin:0;padding:0;list-style:none">';
+	foreach ( yf_langs() as $code => $l ) {
+		$u = yf_app_url( $code );
+		echo '<li><a class="mono" href="' . esc_url( $u ) . '" target="_blank" rel="noopener">' . esc_html( $u ) . '</a></li>';
+	}
+	echo '</ul><p>' . esc_html__( 'The QR code opens the link in the language of the page it is printed on. Use the one here for flyers and cards.', 'yalla-flora' ) . '</p></div></div>';
+}
+
+/**
+ * Registers the view.
+ */
+function yf_app_admin_view() {
+	$icons = array( '' => __( 'No icon', 'yalla-flora' ) );
+	foreach ( array_keys( yf_icons() ) as $k ) {
+		if ( 0 !== strpos( $k, 'social-' ) && 0 !== strpos( $k, 'f-' ) ) {
+			$icons[ $k ] = $k;
+		}
+	}
+	$badges = array();
+	foreach ( array( 'ios' => __( 'App Store badge', 'yalla-flora' ), 'android' => __( 'Google Play badge', 'yalla-flora' ), 'appgallery' => __( 'AppGallery badge', 'yalla-flora' ) ) as $store => $label ) {
+		foreach ( yf_langs() as $code => $l ) {
+			$badges[] = array(
+				'key'   => 'app.badge_' . $store . ( yf_default_lang() === $code ? '' : '@' . $code ),
+				'type'  => 'image',
+				/* translators: 1: badge name, 2: language name */
+				'label' => sprintf( __( '%1$s (%2$s)', 'yalla-flora' ), $label, $l['native'] ),
+			);
+		}
+	}
+	yf_admin_view(
+		'app',
+		array(
+			'title' => __( 'App', 'yalla-flora' ),
+			'icon'  => 'smartphone',
+			'group' => 'marketing',
+			'order' => 28,
+			'intro' => __( 'Your phone app on the site: store buttons, a QR code, the /app link that sends each phone to its store, and a banner on phones.', 'yalla-flora' ),
+			'tabs'  => array(
+				'stores' => array(
+					'title'    => __( 'Stores', 'yalla-flora' ),
+					'icon'     => 'smartphone',
+					'sections' => array(
+						array(
+							'title'  => __( 'On the site', 'yalla-flora' ),
+							'fields' => array(
+								array(
+									'type'   => 'html',
+									'key'    => '',
+									'label'  => __( 'Status', 'yalla-flora' ),
+									'render' => 'yf_app_admin_status',
+								),
+							),
+						),
+						array(
+							'title'  => __( 'The app', 'yalla-flora' ),
+							'fields' => array(
+								array(
+									'key'         => 'app.name',
+									'label'       => __( 'App name', 'yalla-flora' ),
+									'placeholder' => (string) get_bloginfo( 'name' ),
+									'desc'        => __( 'Empty: the site’s name.', 'yalla-flora' ),
+								),
+								array(
+									'key'   => 'app.icon',
+									'type'  => 'image',
+									'label' => __( 'App icon', 'yalla-flora' ),
+									'desc'  => __( 'Square, at least 180 × 180 pixels.', 'yalla-flora' ),
+								),
+							),
+						),
+						array(
+							'title'  => __( 'Store links', 'yalla-flora' ),
+							'desc'   => __( 'Copy each address from your app’s page in the store. Set at least one for anything to show.', 'yalla-flora' ),
+							'fields' => array(
+								array(
+									'key'         => 'app.ios_url',
+									'type'        => 'url',
+									'label'       => __( 'App Store address', 'yalla-flora' ),
+									'placeholder' => 'https://apps.apple.com/app/id…',
+									'mono'        => true,
+								),
+								array(
+									'key'         => 'app.ios_id',
+									'label'       => __( 'App Store ID', 'yalla-flora' ),
+									'desc'        => __( 'The digits after “id” in the App Store address. Needed for Safari’s banner on iPhone; it also makes the App Store address when that is empty.', 'yalla-flora' ),
+									'placeholder' => '1234567890',
+									'mono'        => true,
+								),
+								array(
+									'key'         => 'app.android_url',
+									'type'        => 'url',
+									'label'       => __( 'Google Play address', 'yalla-flora' ),
+									'placeholder' => 'https://play.google.com/store/apps/details?id=…',
+									'mono'        => true,
+								),
+								array(
+									'key'         => 'app.appgallery_url',
+									'type'        => 'url',
+									'label'       => __( 'AppGallery address (optional)', 'yalla-flora' ),
+									'desc'        => __( 'Huawei phones go there; without it they go to Google Play.', 'yalla-flora' ),
+									'placeholder' => 'https://appgallery.huawei.com/app/…',
+									'mono'        => true,
+								),
+							),
+						),
+					),
+				),
+				'page'   => array(
+					'title'    => __( 'Section', 'yalla-flora' ),
+					'icon'     => 'layers',
+					'sections' => array(
+						array(
+							'title'  => __( 'Perks', 'yalla-flora' ),
+							'desc'   => __( 'What the app does for your customers, in your words.', 'yalla-flora' ),
+							'fields' => array(
+								array(
+									'key'       => 'app.perks',
+									'type'      => 'rows',
+									'label'     => __( 'Perks', 'yalla-flora' ),
+									'add_label' => __( 'Add a perk', 'yalla-flora' ),
+									'cols'      => array(
+										array(
+											'key'     => 'icon',
+											'label'   => __( 'Icon', 'yalla-flora' ),
+											'type'    => 'select',
+											'options' => $icons,
+										),
+										array(
+											'key'   => 'title',
+											'label' => __( 'Title', 'yalla-flora' ),
+											'type'  => 'i18n',
+										),
+										array(
+											'key'   => 'text',
+											'label' => __( 'Text', 'yalla-flora' ),
+											'type'  => 'i18n',
+										),
+									),
+								),
+							),
+						),
+						array(
+							'title'  => __( 'Screenshots', 'yalla-flora' ),
+							'fields' => array(
+								array(
+									'key'   => 'app.shots',
+									'type'  => 'gallery',
+									'label' => __( 'Phone screenshots', 'yalla-flora' ),
+									'desc'  => __( 'Portrait screenshots of the app, in the order to show them. Fill in each image’s alternative text in the media library.', 'yalla-flora' ),
+								),
+							),
+						),
+						array(
+							'title'  => __( 'Rating and downloads', 'yalla-flora' ),
+							'desc'   => __( 'Optional, typed by you and shown as you type it, for example “4.8 on the App Store”. Keep it true and up to date: nothing is read from the stores.', 'yalla-flora' ),
+							'fields' => array(
+								array(
+									'key'   => 'app.rating_text',
+									'type'  => 'i18n',
+									'label' => __( 'Rating text', 'yalla-flora' ),
+								),
+								array(
+									'key'   => 'app.downloads_text',
+									'type'  => 'i18n',
+									'label' => __( 'Downloads text', 'yalla-flora' ),
+								),
+							),
+						),
+					),
+				),
+				'badges' => array(
+					'title'    => __( 'Store badges', 'yalla-flora' ),
+					'icon'     => 'image',
+					'sections' => array(
+						array(
+							'title'  => __( 'Official badges (optional)', 'yalla-flora' ),
+							'desc'   => __( 'Without badges, the store buttons are plain text buttons in your colours. To use the official badges, download them from Apple’s and Google’s marketing pages in each language, accepting their terms, and upload them here unchanged. A language without its own badge uses the main language’s.', 'yalla-flora' ),
+							'fields' => $badges,
+						),
+					),
+				),
+				'banner' => array(
+					'title'    => __( 'Phone banner', 'yalla-flora' ),
+					'icon'     => 'bell',
+					'sections' => array(
+						array(
+							'title'  => __( 'Banner on phones', 'yalla-flora' ),
+							'fields' => array(
+								array(
+									'key'   => 'app.banner',
+									'type'  => 'toggle',
+									'label' => __( 'Suggest the app on phones', 'yalla-flora' ),
+									'desc'  => __( 'iPhone: Safari’s own banner, when the App Store ID is set. Android: a small bar the visitor can close, shown after the first screen or from the second page, and kept away for 30 days once closed. Never on the basket or checkout.', 'yalla-flora' ),
+								),
+							),
+						),
+					),
+				),
+			),
+		)
+	);
+}
+add_action( 'yf_admin_views', 'yf_app_admin_view' );
