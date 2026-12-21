@@ -103,7 +103,8 @@ function yf_layout_breadcrumbs() {
  * @return int
  */
 function yf_layout_reading_time( $post = null ) {
-	$text  = wp_strip_all_tags( (string) get_post_field( 'post_content', $post ) );
+	$post  = get_post( $post );
+	$text  = $post ? wp_strip_all_tags( function_exists( 'yf_tr_post' ) ? (string) yf_tr_post( $post->ID, 'content' ) : (string) $post->post_content ) : '';
 	$words = yf_rtl() || preg_match( '/\p{Arabic}/u', $text ) ? count( preg_split( '/\s+/u', trim( $text ) ) ) : str_word_count( $text );
 	return max( 1, (int) round( $words / 220 ) );
 }

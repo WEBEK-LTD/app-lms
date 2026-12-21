@@ -14,7 +14,7 @@ $p = isset( $args['product'] ) ? $args['product'] : null;
 if ( ! $p instanceof WC_Product ) {
 	return;
 }
-$desc = trim( (string) apply_filters( 'the_content', get_post_field( 'post_content', $p->get_id() ) ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core hook.
+$desc = trim( (string) apply_filters( 'the_content', function_exists( 'yf_tr_post' ) ? yf_tr_post( $p->get_id(), 'content' ) : get_post_field( 'post_content', $p->get_id() ) ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core hook.
 $gal  = $p->get_gallery_image_ids();
 $img  = yf_mj_img( $gal ? (int) end( $gal ) : (int) $p->get_image_id(), 'large', array( 'alt' => '', 'sizes' => '(min-width: 900px) 40vw, 90vw' ) );
 $cut  = (string) yf_opt( 'delivery.cutoff', '15:00' );

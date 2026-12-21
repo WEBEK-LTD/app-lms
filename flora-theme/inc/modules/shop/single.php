@@ -250,7 +250,8 @@ function yf_shop_accordion_items( $product ) {
 	$id    = $product->get_id();
 	$items = array();
 
-	$content = get_post_field( 'post_content', $id );
+	// The visitor's language (falls back to the original): the raw post_content is the main language's.
+	$content = function_exists( 'yf_tr_post' ) ? yf_tr_post( $id, 'content' ) : get_post_field( 'post_content', $id );
 	if ( '' !== trim( wp_strip_all_tags( (string) $content ) ) ) {
 		$items['description'] = array( __( 'Description', 'yalla-flora' ), apply_filters( 'the_content', $content ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core hook.
 	}
