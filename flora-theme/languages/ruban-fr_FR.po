@@ -1335,16 +1335,16 @@ msgid "Ruban sentence and hero"
 msgstr "Ruban : la phrase et le bouquet vedette"
 
 #: inc/modules/ruban/editors.php
-msgid "The send sentence the visitor completes, the live count in its seal, and the hero product in a leaf tied with a bow."
-msgstr "La phrase d’envoi que le visiteur complète, le compte en direct dans son sceau, et le bouquet vedette dans une feuille nouée d’un ruban."
+msgid "The send sentence the visitor completes, the live count in its seal, and the hero product in a leaf tied with a bow. Use one per page: only the first answers."
+msgstr "La phrase d’envoi que le visiteur complète, le compte en direct dans son sceau, et le bouquet vedette dans une feuille nouée d’un ruban. Un seul par page : seul le premier répond."
 
 #: inc/modules/ruban/editors.php
 msgid "Ruban arriving today"
 msgstr "Ruban : livrés aujourd’hui"
 
 #: inc/modules/ruban/editors.php
-msgid "What can reach the recipient on the chosen day, with the same-day countdown, as a rail of leaf cards."
-msgstr "Ce qui peut parvenir au destinataire le jour choisi, avec le compte à rebours du jour même, en une rangée de cartes-feuilles."
+msgid "What can reach the recipient on the chosen day, with the same-day countdown, as a rail of leaf cards. Use one per page: only the first answers."
+msgstr "Ce qui peut parvenir au destinataire le jour choisi, avec le compte à rebours du jour même, en une rangée de cartes-feuilles. Un seul par page : seul le premier répond."
 
 #: inc/modules/ruban/editors.php
 msgid "Ruban moments and the card"
