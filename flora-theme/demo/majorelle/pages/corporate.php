@@ -869,9 +869,9 @@ HTML
 				'ar' => 'اطلب {عرض سعر}',
 			),
 			'body'  => array(
-				'en' => '<p>Write to us at [Contact email] or on WhatsApp at [Phone / WhatsApp] with the number of gifts, a budget per person and the delivery dates. We answer with a proposal and a quote in your company’s name.</p>',
-				'fr' => '<p>Écrivez-nous à [Contact email] ou sur WhatsApp au [Phone / WhatsApp] en précisant le nombre de cadeaux, un budget par personne et les dates de livraison. Nous vous répondons avec une proposition et un devis au nom de votre société.</p>',
-				'ar' => '<p>راسلنا على [Contact email] أو على واتساب على [Phone / WhatsApp] مع عدد الهدايا والميزانية لكل شخص وتواريخ التوصيل، ونجيبك باقتراح وعرض سعر باسم شركتك.</p>',
+				'en' => '<p>Write to us[yf_store_if field="email"] at [yf_store field="email" link="1"][/yf_store_if][yf_store_if field="email,whatsapp"] or[/yf_store_if][yf_store_if field="whatsapp"] on WhatsApp at [yf_store field="whatsapp" link="1"][/yf_store_if] with the number of gifts, a budget per person and the delivery dates. We answer with a proposal and a quote in your company’s name.</p>',
+				'fr' => '<p>Écrivez-nous[yf_store_if field="email"] à [yf_store field="email" link="1"][/yf_store_if][yf_store_if field="email,whatsapp"] ou[/yf_store_if][yf_store_if field="whatsapp"] sur WhatsApp au [yf_store field="whatsapp" link="1"][/yf_store_if] en précisant le nombre de cadeaux, un budget par personne et les dates de livraison. Nous vous répondons avec une proposition et un devis au nom de votre société.</p>',
+				'ar' => '<p>راسلنا[yf_store_if field="email"] على [yf_store field="email" link="1"][/yf_store_if][yf_store_if field="email,whatsapp"] أو[/yf_store_if][yf_store_if field="whatsapp"] على واتساب على [yf_store field="whatsapp" link="1"][/yf_store_if] مع عدد الهدايا والميزانية لكل شخص وتواريخ التوصيل، ونجيبك باقتراح وعرض سعر باسم شركتك.</p>',
 			),
 			'cta'   => array(
 				array(

@@ -28,17 +28,28 @@ function yf_defaults() {
 	static $d = null;
 	if ( null === $d || ! did_action( 'after_setup_theme' ) ) {
 		$base = array(
-			'store.name'         => get_bloginfo( 'name' ),
-			'store.calling_code' => '212',
-			'store.country'      => 'MA',
-			'store.phone'        => '',
-			'store.whatsapp'     => '',
-			'store.email'        => get_option( 'admin_email' ),
-			'store.address'      => '',
-			'admin.theme'        => 'dark',
-			'builders.yalla'     => true,
-			'builders.elementor' => true,
-			'builders.gutenberg' => true,
+			'store.name'               => get_bloginfo( 'name' ),
+			'store.calling_code'       => '212',
+			'store.country'            => 'MA',
+			'store.phone'              => '',
+			'store.whatsapp'           => '',
+			'store.email'              => get_option( 'admin_email' ),
+			'store.address'            => '',
+			// Legal details: the policy, terms, cookies, refund and contact pages
+			// leave out what is empty (inc/modules/layout/store-tags.php).
+			'store.legal_name'         => '',
+			'store.legal_form'         => '',
+			'store.rc'                 => '',
+			'store.ice'                => '',
+			'store.if'                 => '',
+			'store.cndp'               => '',
+			'store.payment_provider'   => '',
+			'store.host_provider'      => '',
+			'store.messaging_provider' => '',
+			'admin.theme'              => 'dark',
+			'builders.yalla'           => true,
+			'builders.elementor'       => true,
+			'builders.gutenberg'       => true,
 		);
 		/**
 		 * Module defaults: add your keys (dotted, module-prefixed).

@@ -2,7 +2,8 @@
 /**
  * Demo page: Contact.
  *
- * Replace the bracketed placeholders with the shop's own details.
+ * The shop's contact details come from Flora Admin › General › Shop details
+ * ([yf_store] tags): a detail left empty is left out.
  *
  * @package YallaFlora
  */
@@ -18,11 +19,12 @@ return array(
 		'content' => <<<'HTML'
 <p class="has-large-font-size">The quickest way to reach us is WhatsApp. A florist answers every day from 10:00 to 21:00, in English, French or Arabic.</p>
 
-<h2>Write or call</h2>
+[yf_store_if field="whatsapp|phone|email|address"]<h2>Write or call</h2>[/yf_store_if]
 <ul>
-<li><strong>WhatsApp and phone:</strong> [Phone / WhatsApp]</li>
-<li><strong>Email:</strong> [Contact email]</li>
-<li><strong>Address:</strong> [Registered address], Marrakech, Morocco</li>
+[yf_store_if field="whatsapp"]<li><strong>WhatsApp:</strong> [yf_store field="whatsapp" link="1"]</li>[/yf_store_if]
+[yf_store_if field="phone"]<li><strong>Phone:</strong> [yf_store field="phone" link="1"]</li>[/yf_store_if]
+[yf_store_if field="email"]<li><strong>Email:</strong> [yf_store field="email" link="1"]</li>[/yf_store_if]
+[yf_store_if field="address"]<li><strong>Address:</strong> [yf_store field="address"]</li>[/yf_store_if]
 </ul>
 
 <h2>About an order</h2>
@@ -41,11 +43,12 @@ HTML
 		'content' => <<<'HTML'
 <p class="has-large-font-size">Le plus rapide pour nous joindre, c’est WhatsApp. Un fleuriste répond tous les jours de 10 h à 21 h, en français, en anglais ou en arabe.</p>
 
-<h2>Écrire ou appeler</h2>
+[yf_store_if field="whatsapp|phone|email|address"]<h2>Écrire ou appeler</h2>[/yf_store_if]
 <ul>
-<li><strong>WhatsApp et téléphone :</strong> [Phone / WhatsApp]</li>
-<li><strong>E-mail :</strong> [Contact email]</li>
-<li><strong>Adresse :</strong> [Registered address], Marrakech, Maroc</li>
+[yf_store_if field="whatsapp"]<li><strong>WhatsApp :</strong> [yf_store field="whatsapp" link="1"]</li>[/yf_store_if]
+[yf_store_if field="phone"]<li><strong>Téléphone :</strong> [yf_store field="phone" link="1"]</li>[/yf_store_if]
+[yf_store_if field="email"]<li><strong>E-mail :</strong> [yf_store field="email" link="1"]</li>[/yf_store_if]
+[yf_store_if field="address"]<li><strong>Adresse :</strong> [yf_store field="address"]</li>[/yf_store_if]
 </ul>
 
 <h2>À propos d’une commande</h2>
@@ -64,11 +67,12 @@ HTML
 		'content' => <<<'HTML'
 <p class="has-large-font-size">أسرع طريقة للتواصل معنا هي واتساب. يجيبك أحد باعة الزهور كل يوم من الساعة 10:00 إلى 21:00، بالعربية أو الفرنسية أو الإنجليزية.</p>
 
-<h2>راسلنا أو اتصل بنا</h2>
+[yf_store_if field="whatsapp|phone|email|address"]<h2>راسلنا أو اتصل بنا</h2>[/yf_store_if]
 <ul>
-<li><strong>واتساب والهاتف:</strong> [Phone / WhatsApp]</li>
-<li><strong>البريد الإلكتروني:</strong> [Contact email]</li>
-<li><strong>العنوان:</strong> [Registered address]، مراكش، المغرب</li>
+[yf_store_if field="whatsapp"]<li><strong>واتساب:</strong> [yf_store field="whatsapp" link="1"]</li>[/yf_store_if]
+[yf_store_if field="phone"]<li><strong>الهاتف:</strong> [yf_store field="phone" link="1"]</li>[/yf_store_if]
+[yf_store_if field="email"]<li><strong>البريد الإلكتروني:</strong> [yf_store field="email" link="1"]</li>[/yf_store_if]
+[yf_store_if field="address"]<li><strong>العنوان:</strong> [yf_store field="address"]</li>[/yf_store_if]
 </ul>
 
 <h2>بخصوص طلب</h2>

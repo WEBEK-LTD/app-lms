@@ -475,6 +475,7 @@ function yf_seo_clean( $field, $v ) {
 function yf_seo_plain( $html ) {
 	$t = (string) $html;
 	$t = preg_replace( '#<(script|style)\b[^>]*>.*?</\1>#is', ' ', $t );
+	$t = function_exists( 'yf_store_tags' ) ? yf_store_tags( $t ) : $t; // The shop's details read as text.
 	$t = strip_shortcodes( $t );
 	$t = preg_replace( '/\[[^\]]{1,200}\]/', ' ', $t ); // Leftover builder shortcodes.
 	$t = wp_strip_all_tags( str_replace( array( '<br', '</p>', '</li>', '</h' ), array( ' <br', '</p> ', '</li> ', ' </h' ), $t ) );

@@ -9,8 +9,9 @@
  * inc/modules/delivery/settings.php, inc/modules/seo/defaults.php,
  * inc/modules/i18n/router.php, inc/admin/views-core.php).
  *
- * Phone, WhatsApp, email and address are not set: the shop's own details
- * go in Flora Admin › Store (see docs/CONTENT.md).
+ * Phone, WhatsApp, email, address and the legal details are not set: the
+ * shop's own details go in Flora Admin › General › Shop details (see
+ * docs/CONTENT.md).
  *
  * @package YallaFlora
  */

@@ -1,7 +1,7 @@
 <?php
 /**
- * Flora Admin › General: the shop's identity and contact details, page
- * builders, and the Yallapp activation.
+ * Flora Admin › General: the shop's identity, contact and legal details,
+ * page builders, and the Yallapp activation.
  *
  * @package YallaFlora
  */
@@ -42,6 +42,21 @@ add_action(
 									array( 'key' => 'store.hours', 'type' => 'i18n', 'label' => __( 'Opening hours', 'yalla-flora' ), 'placeholder' => 'Mon–Sat 9:00–20:00' ),
 									array( 'key' => 'store.calling_code', 'type' => 'text', 'label' => __( 'Default country calling code', 'yalla-flora' ), 'desc' => __( 'Added to phone numbers typed without one. Morocco is 212.', 'yalla-flora' ), 'mono' => true ),
 									array( 'key' => 'store.map', 'type' => 'url', 'label' => __( 'Map link', 'yalla-flora' ) ),
+								),
+							),
+							array(
+								'title'  => __( 'Legal details', 'yalla-flora' ),
+								'desc'   => __( 'Used by the privacy policy, terms, cookies, refund and contact pages. Anything left empty is left out.', 'yalla-flora' ),
+								'fields' => array(
+									array( 'key' => 'store.legal_name', 'type' => 'i18n', 'label' => __( 'Legal name', 'yalla-flora' ), 'desc' => __( 'The company’s registered name. Empty: the legal name set in SEO, or the shop name.', 'yalla-flora' ) ),
+									array( 'key' => 'store.legal_form', 'type' => 'i18n', 'label' => __( 'Legal form', 'yalla-flora' ), 'desc' => __( 'For example SARL or SARL AU.', 'yalla-flora' ) ),
+									array( 'key' => 'store.rc', 'type' => 'text', 'label' => __( 'Trade register number (RC)', 'yalla-flora' ), 'mono' => true ),
+									array( 'key' => 'store.ice', 'type' => 'text', 'label' => __( 'Common company identifier (ICE)', 'yalla-flora' ), 'mono' => true ),
+									array( 'key' => 'store.if', 'type' => 'text', 'label' => __( 'Tax identifier (IF)', 'yalla-flora' ), 'mono' => true ),
+									array( 'key' => 'store.cndp', 'type' => 'text', 'label' => __( 'CNDP declaration number', 'yalla-flora' ), 'desc' => __( 'Only once your processing has been declared to the CNDP: the privacy policy mentions the declaration only when this is filled in.', 'yalla-flora' ), 'mono' => true ),
+									array( 'key' => 'store.payment_provider', 'type' => 'text', 'label' => __( 'Payment provider', 'yalla-flora' ), 'desc' => __( 'The company that processes card payments.', 'yalla-flora' ) ),
+									array( 'key' => 'store.host_provider', 'type' => 'text', 'label' => __( 'Hosting provider', 'yalla-flora' ), 'desc' => __( 'The company that hosts the website.', 'yalla-flora' ) ),
+									array( 'key' => 'store.messaging_provider', 'type' => 'text', 'label' => __( 'Messaging provider', 'yalla-flora' ), 'desc' => __( 'The service that sends your emails and WhatsApp messages.', 'yalla-flora' ) ),
 								),
 							),
 						),

@@ -4,9 +4,10 @@
  * with a GDPR section for visitors from the European Union).
  *
  * Built on the Atelier policy (demo/content/pages/privacy.php): same rules,
- * same placeholders. Replace every bracketed placeholder before publishing
- * and have the text checked by a lawyer. Set as the WordPress privacy
- * policy page on import.
+ * same store tags (the details of Flora Admin › General › Shop details,
+ * left out while empty; the CNDP declaration only once its number is set).
+ * Have the text checked by a lawyer before publishing. Set as the WordPress
+ * privacy policy page on import.
  *
  * @package YallaFlora
  */
@@ -37,9 +38,9 @@ return array(
 			'ar' => 'سياسة الخصوصية | Kech Flora مراكش',
 		),
 		'desc'  => array(
-			'en' => 'How Kech Flora handles your data and your recipient’s: Law 09-08, CNDP declaration, retention periods, your rights, and the GDPR for EU visitors.',
-			'fr' => 'Comment Kech Flora traite vos données et celles du destinataire : loi 09-08, déclaration CNDP, durées de conservation, vos droits et le RGPD.',
-			'ar' => 'كيف تعالج Kech Flora بياناتك وبيانات المستلم: القانون 09-08، والتصريح لدى اللجنة الوطنية، ومدد الاحتفاظ، وحقوقك، واللائحة الأوروبية لزوار الاتحاد.',
+			'en' => 'How Kech Flora handles your data and your recipient’s: Law 09-08 and the CNDP, retention periods, your rights, and the GDPR for EU visitors.',
+			'fr' => 'Comment Kech Flora traite vos données et celles du destinataire : loi 09-08 et la CNDP, durées de conservation, vos droits et le RGPD.',
+			'ar' => 'كيف تعالج Kech Flora بياناتك وبيانات المستلم: القانون 09-08 واللجنة الوطنية، ومدد الاحتفاظ، وحقوقك، واللائحة الأوروبية لزوار الاتحاد.',
 		),
 	),
 	'sections' => array(
@@ -80,13 +81,13 @@ return array(
 			'updated' => '2026-12-10',
 			'body'    => array(
 				'en' => <<<'HTML'
-<p>This policy explains how [Company legal name] (“Kech Flora”, “we”, “us”) collects and uses personal data when you visit this website, create an account, place an order, sign up for our news or contact us by email, phone or WhatsApp. We process personal data in accordance with Moroccan Law No. 09-08 of 18 February 2009 on the protection of individuals with regard to the processing of personal data and its implementing decree, and, for visitors in the European Union, with the General Data Protection Regulation (EU) 2016/679 (“GDPR”).</p>
+<p>This policy explains how [yf_store field="legal_name"] ([yf_store_if field="legal_name"]“[yf_store field="name"]”, [/yf_store_if]“we”, “us”) collects and uses personal data when you visit this website, create an account, place an order, sign up for our news or contact us by email, phone or WhatsApp. We process personal data in accordance with Moroccan Law No. 09-08 of 18 February 2009 on the protection of individuals with regard to the processing of personal data and its implementing decree, and, for visitors in the European Union, with the General Data Protection Regulation (EU) 2016/679 (“GDPR”).</p>
 <p>It completes our Terms &amp; conditions and our Cookie policy. Please read it before you give us your details or someone else’s.</p>
 
 <h3>1. Who is responsible for your data</h3>
-<p>The data controller is [Company legal name], [Legal form], registered at the Marrakech Trade Register under number [RC number], ICE [ICE number], with its registered office at [Registered address], Morocco.</p>
-<p>For any question about this policy or your data, write to [Contact email] or contact us on [Phone / WhatsApp]. Please mention “Personal data” in your message so that it reaches the right person.</p>
-<p>Our processing has been declared to the Moroccan data protection authority, the Commission Nationale de contrôle de la protection des Données à caractère Personnel (CNDP), under number [CNDP declaration number].</p>
+<p>The data controller is [yf_store field="legal_name"][yf_store_if field="legal_form"], [yf_store field="legal_form"][/yf_store_if][yf_store_if field="rc"], registered at the Trade Register under number [yf_store field="rc"][/yf_store_if][yf_store_if field="ice"], ICE [yf_store field="ice"][/yf_store_if][yf_store_if field="address"], located at [yf_store field="address"][/yf_store_if].</p>
+<p>For any question about this policy or your data, write to us[yf_store_if field="email"] at [yf_store field="email" link="1"][/yf_store_if][yf_store_if field="whatsapp"] or contact us on WhatsApp at [yf_store field="whatsapp" link="1"][/yf_store_if]. Please mention “Personal data” in your message so that it reaches the right person.</p>
+[yf_store_if field="cndp"]<p>Our processing has been declared to the Moroccan data protection authority, the Commission Nationale de contrôle de la protection des Données à caractère Personnel (CNDP), under number [yf_store field="cndp"].</p>[/yf_store_if]
 
 <h3>2. What this policy covers</h3>
 <p>This policy applies to:</p>
@@ -151,7 +152,7 @@ return array(
 <p>Your message is written by hand, in ink, by one of our florists. It is read by the florist who writes it, the person who checks the order and the driver who delivers it. We keep its text with the order, so that we can answer a question or rewrite the card if it is damaged. We may decline to write a message that is unlawful, insulting or threatening; in that case we contact you before delivery.</p>
 
 <h3>7. Newsletter and offers</h3>
-<p>We send news and offers by email or WhatsApp only to people who have agreed to receive them, as Law 09-08 requires. Every email contains an unsubscribe link, and you can reply “STOP” on WhatsApp or write to [Contact email]. Once you have unsubscribed, we keep a coded trace of your address (not the address itself) so that we never write to you again by mistake.</p>
+<p>We send news and offers by email or WhatsApp only to people who have agreed to receive them, as Law 09-08 requires. Every email contains an unsubscribe link, and you can reply “STOP” on WhatsApp or write to us[yf_store_if field="email"] at [yf_store field="email" link="1"][/yf_store_if]. Once you have unsubscribed, we keep a coded trace of your address (not the address itself) so that we never write to you again by mistake.</p>
 <p>Messages about an order you placed (confirmation, delivery, invoice, a question about the address) are not marketing: you receive them even if you are not subscribed.</p>
 
 <h3>8. Who receives your data</h3>
@@ -159,15 +160,15 @@ return array(
 <ul>
 <li>our florists, drivers and customer service team;</li>
 <li>our courier partners, for deliveries outside Marrakech (the recipient’s name, address and phone number);</li>
-<li>[Payment provider], which processes card payments;</li>
-<li>[Hosting provider], which hosts the website and its database;</li>
-<li>[Messaging provider], which sends our emails and WhatsApp messages;</li>
+<li>[yf_store field="payment_provider" fallback="Our payment provider"], which processes card payments;</li>
+<li>[yf_store field="host_provider" fallback="Our hosting provider"], which hosts the website and its database;</li>
+<li>[yf_store field="messaging_provider" fallback="Our messaging provider"], which sends our emails and WhatsApp messages;</li>
 <li>our accountant and auditors, for invoices and accounting records.</li>
 </ul>
 <p>These providers act on our instructions, under a contract that requires them to keep the data confidential and secure and not to use it for their own purposes. We may also disclose data when the law requires it, to a court or an authority acting within its powers, or to defend our rights. We never sell or rent personal data.</p>
 
 <h3>9. Transfers outside Morocco</h3>
-<p>Some of our providers may store or process data outside Morocco (for example, servers located in the European Union). Where this happens, we make sure the transfer is permitted under Law 09-08, with the authorisation of the CNDP where required, and protected by appropriate safeguards, such as contractual clauses. You can ask us for information about these transfers at [Contact email].</p>
+<p>Some of our providers may store or process data outside Morocco (for example, servers located in the European Union). Where this happens, we make sure the transfer is permitted under Law 09-08, with the authorisation of the CNDP where required, and protected by appropriate safeguards, such as contractual clauses. You can ask us for information about these transfers[yf_store_if field="email"] at [yf_store field="email" link="1"][/yf_store_if].</p>
 
 <h3>10. How long we keep it</h3>
 <table>
@@ -196,7 +197,7 @@ return array(
 <li>to object to the processing of your data for legitimate reasons;</li>
 <li>to object at any time and free of charge, without giving a reason, to the use of your data for marketing.</li>
 </ul>
-<p>To exercise these rights, write to [Contact email] with proof of identity, or use the details in section 1. If you have an account, you can also update your details and addresses yourself in My account. We answer within the time limits set by law. Deleting your data does not delete the invoices we must keep under accounting law.</p>
+<p>To exercise these rights, write to us[yf_store_if field="email"] at [yf_store field="email" link="1"][/yf_store_if] with proof of identity, or use the details in section 1. If you have an account, you can also update your details and addresses yourself in My account. We answer within the time limits set by law. Deleting your data does not delete the invoices we must keep under accounting law.</p>
 <p>If you believe your rights have not been respected, you may lodge a complaint with the CNDP (www.cndp.ma).</p>
 
 <h3>12. Visitors in the European Union (GDPR)</h3>
@@ -222,13 +223,13 @@ return array(
 HTML
 				,
 				'fr' => <<<'HTML'
-<p>Cette politique explique comment [Company legal name] (« Kech Flora », « nous ») collecte et utilise des données personnelles lorsque vous visitez ce site, créez un compte, passez commande, vous inscrivez à nos actualités ou nous contactez par e-mail, téléphone ou WhatsApp. Nous traitons les données personnelles conformément à la loi marocaine n° 09-08 du 18 février 2009 relative à la protection des personnes physiques à l’égard du traitement des données à caractère personnel et à son décret d’application, et, pour les visiteurs situés dans l’Union européenne, au Règlement général sur la protection des données (UE) 2016/679 (« RGPD »).</p>
+<p>Cette politique explique comment [yf_store field="legal_name"] ([yf_store_if field="legal_name"]« [yf_store field="name"] », [/yf_store_if]« nous ») collecte et utilise des données personnelles lorsque vous visitez ce site, créez un compte, passez commande, vous inscrivez à nos actualités ou nous contactez par e-mail, téléphone ou WhatsApp. Nous traitons les données personnelles conformément à la loi marocaine n° 09-08 du 18 février 2009 relative à la protection des personnes physiques à l’égard du traitement des données à caractère personnel et à son décret d’application, et, pour les visiteurs situés dans l’Union européenne, au Règlement général sur la protection des données (UE) 2016/679 (« RGPD »).</p>
 <p>Elle complète nos Conditions générales de vente et notre Politique cookies. Lisez-la avant de nous confier vos coordonnées ou celles d’un proche.</p>
 
 <h3>1. Responsable du traitement</h3>
-<p>Le responsable du traitement est [Company legal name], [Legal form], immatriculée au registre du commerce de Marrakech sous le numéro [RC number], ICE [ICE number], dont le siège social est situé [Registered address], Maroc.</p>
-<p>Pour toute question sur cette politique ou sur vos données, écrivez à [Contact email] ou contactez-nous au [Phone / WhatsApp]. Indiquez « Données personnelles » dans votre message afin qu’il parvienne à la bonne personne.</p>
-<p>Nos traitements ont été déclarés à la Commission Nationale de contrôle de la protection des Données à caractère Personnel (CNDP) sous le numéro [CNDP declaration number].</p>
+<p>Le responsable du traitement est [yf_store field="legal_name"][yf_store_if field="legal_form"], [yf_store field="legal_form"][/yf_store_if][yf_store_if field="rc"], immatriculée au registre du commerce sous le numéro [yf_store field="rc"][/yf_store_if][yf_store_if field="ice"], ICE [yf_store field="ice"][/yf_store_if][yf_store_if field="address"], dont l’adresse est [yf_store field="address"][/yf_store_if].</p>
+<p>Pour toute question sur cette politique ou sur vos données, écrivez-nous[yf_store_if field="email"] à [yf_store field="email" link="1"][/yf_store_if][yf_store_if field="whatsapp"] ou contactez-nous sur WhatsApp au [yf_store field="whatsapp" link="1"][/yf_store_if]. Indiquez « Données personnelles » dans votre message afin qu’il parvienne à la bonne personne.</p>
+[yf_store_if field="cndp"]<p>Nos traitements ont été déclarés à la Commission Nationale de contrôle de la protection des Données à caractère Personnel (CNDP) sous le numéro [yf_store field="cndp"].</p>[/yf_store_if]
 
 <h3>2. Champ d’application</h3>
 <p>Cette politique concerne :</p>
@@ -293,7 +294,7 @@ HTML
 <p>Votre message est écrit à la main, à l’encre, par l’un de nos fleuristes. Il est lu par le fleuriste qui l’écrit, la personne qui vérifie la commande et le livreur. Nous conservons son texte avec la commande, afin de répondre à une question ou de réécrire la carte si elle est abîmée. Nous pouvons refuser d’écrire un message illicite, injurieux ou menaçant ; nous vous contactons alors avant la livraison.</p>
 
 <h3>7. Newsletter et offres</h3>
-<p>Nous n’envoyons nos actualités et nos offres par e-mail ou WhatsApp qu’aux personnes qui ont accepté de les recevoir, comme l’exige la loi 09-08. Chaque e-mail contient un lien de désinscription ; vous pouvez aussi répondre « STOP » sur WhatsApp ou écrire à [Contact email]. Après votre désinscription, nous conservons une trace codée de votre adresse (et non l’adresse elle-même) pour ne plus jamais vous écrire par erreur.</p>
+<p>Nous n’envoyons nos actualités et nos offres par e-mail ou WhatsApp qu’aux personnes qui ont accepté de les recevoir, comme l’exige la loi 09-08. Chaque e-mail contient un lien de désinscription ; vous pouvez aussi répondre « STOP » sur WhatsApp ou nous écrire[yf_store_if field="email"] à [yf_store field="email" link="1"][/yf_store_if]. Après votre désinscription, nous conservons une trace codée de votre adresse (et non l’adresse elle-même) pour ne plus jamais vous écrire par erreur.</p>
 <p>Les messages liés à une commande (confirmation, livraison, facture, question sur l’adresse) ne sont pas de la prospection : vous les recevez même sans être inscrit.</p>
 
 <h3>8. Destinataires des données</h3>
@@ -301,15 +302,15 @@ HTML
 <ul>
 <li>nos fleuristes, nos livreurs et notre service client ;</li>
 <li>nos transporteurs partenaires, pour les livraisons hors de Marrakech (nom, adresse et téléphone du destinataire) ;</li>
-<li>[Payment provider], qui traite les paiements par carte ;</li>
-<li>[Hosting provider], qui héberge le site et sa base de données ;</li>
-<li>[Messaging provider], qui envoie nos e-mails et nos messages WhatsApp ;</li>
+<li>[yf_store field="payment_provider" fallback="Notre prestataire de paiement"], qui traite les paiements par carte ;</li>
+<li>[yf_store field="host_provider" fallback="Notre hébergeur"], qui héberge le site et sa base de données ;</li>
+<li>[yf_store field="messaging_provider" fallback="Notre prestataire de messagerie"], qui envoie nos e-mails et nos messages WhatsApp ;</li>
 <li>notre comptable et nos auditeurs, pour les factures et pièces comptables.</li>
 </ul>
 <p>Ces prestataires agissent sur nos instructions, dans le cadre d’un contrat qui les oblige à garder les données confidentielles et sécurisées et à ne pas les utiliser pour leur propre compte. Nous pouvons aussi communiquer des données lorsque la loi l’exige, à une juridiction ou à une autorité agissant dans le cadre de ses pouvoirs, ou pour défendre nos droits. Nous ne vendons ni ne louons jamais de données personnelles.</p>
 
 <h3>9. Transferts hors du Maroc</h3>
-<p>Certains prestataires peuvent stocker ou traiter des données hors du Maroc (par exemple sur des serveurs situés dans l’Union européenne). Dans ce cas, nous veillons à ce que le transfert soit permis par la loi 09-08, avec l’autorisation de la CNDP lorsqu’elle est requise, et encadré par des garanties appropriées, comme des clauses contractuelles. Vous pouvez obtenir des informations sur ces transferts en écrivant à [Contact email].</p>
+<p>Certains prestataires peuvent stocker ou traiter des données hors du Maroc (par exemple sur des serveurs situés dans l’Union européenne). Dans ce cas, nous veillons à ce que le transfert soit permis par la loi 09-08, avec l’autorisation de la CNDP lorsqu’elle est requise, et encadré par des garanties appropriées, comme des clauses contractuelles. Vous pouvez obtenir des informations sur ces transferts en nous écrivant[yf_store_if field="email"] à [yf_store field="email" link="1"][/yf_store_if].</p>
 
 <h3>10. Durées de conservation</h3>
 <table>
@@ -338,7 +339,7 @@ HTML
 <li>du droit de vous opposer au traitement de vos données pour des motifs légitimes ;</li>
 <li>du droit de vous opposer à tout moment, gratuitement et sans avoir à vous justifier, à l’utilisation de vos données à des fins de prospection.</li>
 </ul>
-<p>Pour exercer ces droits, écrivez à [Contact email] en joignant un justificatif d’identité, ou utilisez les coordonnées de la section 1. Si vous avez un compte, vous pouvez aussi modifier vous-même vos informations et vos adresses dans Mon compte. Nous répondons dans les délais prévus par la loi. La suppression de vos données n’entraîne pas celle des factures que la loi comptable nous impose de conserver.</p>
+<p>Pour exercer ces droits, écrivez-nous[yf_store_if field="email"] à [yf_store field="email" link="1"][/yf_store_if] en joignant un justificatif d’identité, ou utilisez les coordonnées de la section 1. Si vous avez un compte, vous pouvez aussi modifier vous-même vos informations et vos adresses dans Mon compte. Nous répondons dans les délais prévus par la loi. La suppression de vos données n’entraîne pas celle des factures que la loi comptable nous impose de conserver.</p>
 <p>Si vous estimez que vos droits n’ont pas été respectés, vous pouvez saisir la CNDP (www.cndp.ma).</p>
 
 <h3>12. Visiteurs situés dans l’Union européenne (RGPD)</h3>
@@ -364,13 +365,13 @@ HTML
 HTML
 				,
 				'ar' => <<<'HTML'
-<p>توضح هذه السياسة كيف تجمع [Company legal name] («Kech Flora» أو «نحن») المعطيات ذات الطابع الشخصي وتستعملها حين تزور هذا الموقع، أو تُنشئ حساباً، أو تطلب منه، أو تشترك في أخبارنا، أو تتواصل معنا عبر البريد الإلكتروني أو الهاتف أو WhatsApp. نعالج هذه المعطيات وفقاً للقانون المغربي رقم 09-08 الصادر في 18 فبراير 2009 المتعلق بحماية الأشخاص الذاتيين تجاه معالجة المعطيات ذات الطابع الشخصي ومرسومه التطبيقي، وبالنسبة للزوار المقيمين في الاتحاد الأوروبي، وفقاً للائحة العامة لحماية البيانات (الاتحاد الأوروبي) 2016/679.</p>
+<p>توضح هذه السياسة كيف تجمع [yf_store field="legal_name"] ([yf_store_if field="legal_name"]«[yf_store field="name"]» أو [/yf_store_if]«نحن») المعطيات ذات الطابع الشخصي وتستعملها حين تزور هذا الموقع، أو تُنشئ حساباً، أو تطلب منه، أو تشترك في أخبارنا، أو تتواصل معنا عبر البريد الإلكتروني أو الهاتف أو WhatsApp. نعالج هذه المعطيات وفقاً للقانون المغربي رقم 09-08 الصادر في 18 فبراير 2009 المتعلق بحماية الأشخاص الذاتيين تجاه معالجة المعطيات ذات الطابع الشخصي ومرسومه التطبيقي، وبالنسبة للزوار المقيمين في الاتحاد الأوروبي، وفقاً للائحة العامة لحماية البيانات (الاتحاد الأوروبي) 2016/679.</p>
 <p>وهي مكمّلة للشروط والأحكام ولسياسة ملفات تعريف الارتباط. نرجو أن تقرأها قبل أن تعطينا بياناتك أو بيانات شخص آخر.</p>
 
 <h3>1. المسؤول عن المعالجة</h3>
-<p>المسؤول عن المعالجة هو [Company legal name]، [Legal form]، المسجلة في السجل التجاري بمراكش تحت رقم [RC number]، رقم التعريف الموحد [ICE number]، ومقرها الاجتماعي [Registered address]، المغرب.</p>
-<p>لأي سؤال عن هذه السياسة أو عن بياناتك، راسلنا على [Contact email] أو تواصل معنا على [Phone / WhatsApp]، واكتب «معطيات شخصية» في رسالتك لتصل إلى الشخص المعني.</p>
-<p>صرّحنا بمعالجاتنا لدى اللجنة الوطنية لمراقبة حماية المعطيات ذات الطابع الشخصي تحت رقم [CNDP declaration number].</p>
+<p>المسؤول عن المعالجة هو [yf_store field="legal_name"][yf_store_if field="legal_form"]، [yf_store field="legal_form"][/yf_store_if][yf_store_if field="rc"]، المسجلة في السجل التجاري تحت رقم [yf_store field="rc"][/yf_store_if][yf_store_if field="ice"]، رقم التعريف الموحد [yf_store field="ice"][/yf_store_if][yf_store_if field="address"]، وعنوانها [yf_store field="address"][/yf_store_if].</p>
+<p>لأي سؤال عن هذه السياسة أو عن بياناتك، راسلنا[yf_store_if field="email"] على [yf_store field="email" link="1"][/yf_store_if][yf_store_if field="whatsapp"] أو تواصل معنا عبر WhatsApp على [yf_store field="whatsapp" link="1"][/yf_store_if]، واكتب «معطيات شخصية» في رسالتك لتصل إلى الشخص المعني.</p>
+[yf_store_if field="cndp"]<p>صرّحنا بمعالجاتنا لدى اللجنة الوطنية لمراقبة حماية المعطيات ذات الطابع الشخصي تحت رقم [yf_store field="cndp"].</p>[/yf_store_if]
 
 <h3>2. نطاق هذه السياسة</h3>
 <p>تسري هذه السياسة على:</p>
@@ -435,7 +436,7 @@ HTML
 <p>يكتب أحد باعة الزهور لدينا رسالتك بخط اليد وبالحبر. يقرؤها من يكتبها، ومن يراجع الطلب، والسائق الذي يوصله. نحتفظ بنصها مع الطلب لنجيب عن أي سؤال أو نعيد كتابة البطاقة إن تلفت. ويحق لنا الامتناع عن كتابة رسالة مخالفة للقانون أو مسيئة أو تتضمن تهديداً، وفي هذه الحالة نتواصل معك قبل التوصيل.</p>
 
 <h3>7. النشرة البريدية والعروض</h3>
-<p>لا نرسل أخبارنا وعروضنا عبر البريد الإلكتروني أو WhatsApp إلا لمن وافق على تلقيها، كما يقتضي القانون 09-08. تتضمن كل رسالة إلكترونية رابطاً لإلغاء الاشتراك، ويمكنك أيضاً الرد بكلمة «STOP» على WhatsApp أو مراسلتنا على [Contact email]. بعد إلغاء اشتراكك نحتفظ بأثر مرمّز لعنوانك (لا بالعنوان نفسه) حتى لا نراسلك مجدداً عن طريق الخطأ.</p>
+<p>لا نرسل أخبارنا وعروضنا عبر البريد الإلكتروني أو WhatsApp إلا لمن وافق على تلقيها، كما يقتضي القانون 09-08. تتضمن كل رسالة إلكترونية رابطاً لإلغاء الاشتراك، ويمكنك أيضاً الرد بكلمة «STOP» على WhatsApp أو مراسلتنا[yf_store_if field="email"] على [yf_store field="email" link="1"][/yf_store_if]. بعد إلغاء اشتراكك نحتفظ بأثر مرمّز لعنوانك (لا بالعنوان نفسه) حتى لا نراسلك مجدداً عن طريق الخطأ.</p>
 <p>أما الرسائل المتعلقة بطلب قمت به (التأكيد، والتوصيل، والفاتورة، وسؤال عن العنوان) فليست رسائل تسويقية، وتصلك حتى لو لم تكن مشتركاً.</p>
 
 <h3>8. من يتلقى بياناتك</h3>
@@ -443,15 +444,15 @@ HTML
 <ul>
 <li>باعة الزهور والسائقون وفريق خدمة الزبناء لدينا؛</li>
 <li>شركاء النقل، للتوصيل خارج مراكش (اسم المستلم وعنوانه ورقم هاتفه)؛</li>
-<li>[Payment provider]، الذي يعالج الدفع بالبطاقة؛</li>
-<li>[Hosting provider]، الذي يستضيف الموقع وقاعدة بياناته؛</li>
-<li>[Messaging provider]، الذي يرسل رسائلنا الإلكترونية ورسائل WhatsApp؛</li>
+<li>[yf_store field="payment_provider" fallback="مزوّد الدفع لدينا"]، الذي يعالج الدفع بالبطاقة؛</li>
+<li>[yf_store field="host_provider" fallback="مزوّد الاستضافة لدينا"]، الذي يستضيف الموقع وقاعدة بياناته؛</li>
+<li>[yf_store field="messaging_provider" fallback="مزوّد خدمة المراسلة لدينا"]، الذي يرسل رسائلنا الإلكترونية ورسائل WhatsApp؛</li>
 <li>محاسبنا ومدققو الحسابات، للفواتير والوثائق المحاسبية.</li>
 </ul>
 <p>يعمل هؤلاء المزوّدون وفق تعليماتنا، بموجب عقد يلزمهم بسرية البيانات وأمنها وبعدم استعمالها لأغراضهم الخاصة. وقد نكشف عن بيانات إذا اقتضى القانون ذلك، لمحكمة أو لسلطة تتصرف في حدود صلاحياتها، أو للدفاع عن حقوقنا. لا نبيع البيانات الشخصية ولا نؤجرها أبداً.</p>
 
 <h3>9. نقل البيانات خارج المغرب</h3>
-<p>قد يخزّن بعض مزوّدينا البيانات أو يعالجونها خارج المغرب (على خوادم في الاتحاد الأوروبي مثلاً). في هذه الحالة نتأكد من أن النقل مسموح به وفق القانون 09-08، بإذن من اللجنة الوطنية حين يكون ذلك مطلوباً، ومحمي بضمانات مناسبة كالبنود التعاقدية. ويمكنك طلب معلومات عن هذا النقل بمراسلتنا على [Contact email].</p>
+<p>قد يخزّن بعض مزوّدينا البيانات أو يعالجونها خارج المغرب (على خوادم في الاتحاد الأوروبي مثلاً). في هذه الحالة نتأكد من أن النقل مسموح به وفق القانون 09-08، بإذن من اللجنة الوطنية حين يكون ذلك مطلوباً، ومحمي بضمانات مناسبة كالبنود التعاقدية. ويمكنك طلب معلومات عن هذا النقل بمراسلتنا[yf_store_if field="email"] على [yf_store field="email" link="1"][/yf_store_if].</p>
 
 <h3>10. مدة الاحتفاظ</h3>
 <table>
@@ -480,7 +481,7 @@ HTML
 <li>الاعتراض على معالجة بياناتك لأسباب مشروعة؛</li>
 <li>الاعتراض في أي وقت ومجاناً، ودون ذكر السبب، على استعمال بياناتك لأغراض تسويقية.</li>
 </ul>
-<p>لممارسة هذه الحقوق، راسلنا على [Contact email] مع ما يثبت هويتك، أو استعمل وسائل الاتصال المذكورة في الفقرة 1. وإن كان لديك حساب، يمكنك أيضاً تعديل بياناتك وعناوينك بنفسك في صفحة «حسابي». نجيبك داخل الآجال القانونية. ولا يؤدي حذف بياناتك إلى حذف الفواتير التي يلزمنا القانون المحاسبي بالاحتفاظ بها.</p>
+<p>لممارسة هذه الحقوق، راسلنا[yf_store_if field="email"] على [yf_store field="email" link="1"][/yf_store_if] مع ما يثبت هويتك، أو استعمل وسائل الاتصال المذكورة في الفقرة 1. وإن كان لديك حساب، يمكنك أيضاً تعديل بياناتك وعناوينك بنفسك في صفحة «حسابي». نجيبك داخل الآجال القانونية. ولا يؤدي حذف بياناتك إلى حذف الفواتير التي يلزمنا القانون المحاسبي بالاحتفاظ بها.</p>
 <p>إذا رأيت أن حقوقك لم تُحترم، يمكنك تقديم شكاية إلى اللجنة الوطنية لمراقبة حماية المعطيات ذات الطابع الشخصي (www.cndp.ma).</p>
 
 <h3>12. زوار الاتحاد الأوروبي</h3>
@@ -542,9 +543,9 @@ HTML
 						'ar' => 'هل ترون رقم بطاقتي أو تحتفظون به؟',
 					),
 					'a' => array(
-						'en' => '<p>Never. You type it on the secure page of [Payment provider]. We only receive the payment status and a reference.</p>',
-						'fr' => '<p>Jamais. Vous le saisissez sur la page sécurisée de [Payment provider]. Nous ne recevons que le statut du paiement et une référence.</p>',
-						'ar' => '<p>أبداً. تُدخله في الصفحة الآمنة لـ [Payment provider]، ولا نتلقى إلا حالة الدفع ومرجعه.</p>',
+						'en' => '<p>Never. You type it on the secure page of [yf_store field="payment_provider" fallback="our payment provider"]. We only receive the payment status and a reference.</p>',
+						'fr' => '<p>Jamais. Vous le saisissez sur la page sécurisée de [yf_store field="payment_provider" fallback="notre prestataire de paiement"]. Nous ne recevons que le statut du paiement et une référence.</p>',
+						'ar' => '<p>أبداً. تُدخله في الصفحة الآمنة[yf_store_if field="payment_provider"] لـ [yf_store field="payment_provider"][/yf_store_if][yf_store_if field="payment_provider" not="1"] لمزوّد الدفع لدينا[/yf_store_if]، ولا نتلقى إلا حالة الدفع ومرجعه.</p>',
 					),
 				),
 				array(
@@ -566,9 +567,9 @@ HTML
 						'ar' => 'كيف أطلب حذف بياناتي؟',
 					),
 					'a' => array(
-						'en' => '<p>Write to [Contact email] with proof of identity. We delete what we no longer need and tell you what the law requires us to keep, such as invoices for 10 years.</p>',
-						'fr' => '<p>Écrivez à [Contact email] avec un justificatif d’identité. Nous supprimons ce qui n’est plus nécessaire et vous indiquons ce que la loi nous impose de garder, comme les factures pendant 10 ans.</p>',
-						'ar' => '<p>راسلنا على [Contact email] مع ما يثبت هويتك. نحذف ما لم نعد نحتاجه، ونخبرك بما يلزمنا القانون بالاحتفاظ به، كالفواتير لمدة 10 سنوات.</p>',
+						'en' => '<p>Write to us[yf_store_if field="email"] at [yf_store field="email" link="1"][/yf_store_if] with proof of identity. We delete what we no longer need and tell you what the law requires us to keep, such as invoices for 10 years.</p>',
+						'fr' => '<p>Écrivez-nous[yf_store_if field="email"] à [yf_store field="email" link="1"][/yf_store_if] avec un justificatif d’identité. Nous supprimons ce qui n’est plus nécessaire et vous indiquons ce que la loi nous impose de garder, comme les factures pendant 10 ans.</p>',
+						'ar' => '<p>راسلنا[yf_store_if field="email"] على [yf_store field="email" link="1"][/yf_store_if] مع ما يثبت هويتك. نحذف ما لم نعد نحتاجه، ونخبرك بما يلزمنا القانون بالاحتفاظ به، كالفواتير لمدة 10 سنوات.</p>',
 					),
 				),
 				array(

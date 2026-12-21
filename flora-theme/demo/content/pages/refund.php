@@ -30,10 +30,10 @@ return array(
 
 <h2>2. How to report a problem</h2>
 <ol>
-<li>Write to us within <strong>24 hours of delivery</strong> on WhatsApp at [Phone / WhatsApp] or at [Contact email].</li>
+<li>Write to us within <strong>24 hours of delivery</strong>[yf_store_if field="whatsapp"] on WhatsApp at [yf_store field="whatsapp" link="1"][/yf_store_if][yf_store_if field="whatsapp,email"] or[/yf_store_if][yf_store_if field="email"] at [yf_store field="email" link="1"][/yf_store_if].</li>
 <li>Give your order number and attach one or more clear photos of the product as received.</li>
 <li>Keep the flowers and the packaging until we reply: we may ask for another photo, or collect them when we replace them.</li>
-</ul>
+</ol>
 <p>We reply the same day during opening hours. For flowers, we cannot accept quality claims made after 24 hours, because the condition of cut flowers then depends on how they were kept.</p>
 
 <h2>3. What we offer</h2>
@@ -83,10 +83,10 @@ HTML
 
 <h2>2. Signaler un problème</h2>
 <ol>
-<li>Écrivez-nous dans les <strong>24 heures suivant la livraison</strong> sur WhatsApp au [Phone / WhatsApp] ou à [Contact email].</li>
+<li>Écrivez-nous dans les <strong>24 heures suivant la livraison</strong>[yf_store_if field="whatsapp"] sur WhatsApp au [yf_store field="whatsapp" link="1"][/yf_store_if][yf_store_if field="whatsapp,email"] ou[/yf_store_if][yf_store_if field="email"] à [yf_store field="email" link="1"][/yf_store_if].</li>
 <li>Indiquez votre numéro de commande et joignez une ou plusieurs photos nettes du produit tel que reçu.</li>
 <li>Conservez les fleurs et l’emballage jusqu’à notre réponse : nous pouvons demander une autre photo, ou les reprendre lors du remplacement.</li>
-</ul>
+</ol>
 <p>Nous répondons le jour même pendant nos heures d’ouverture. Pour les fleurs, nous ne pouvons pas accepter de réclamation sur la qualité après 24 heures, car l’état des fleurs coupées dépend alors de la façon dont elles ont été conservées.</p>
 
 <h2>3. Ce que nous proposons</h2>
@@ -136,10 +136,10 @@ HTML
 
 <h2>2. كيف تبلّغ عن مشكلة</h2>
 <ol>
-<li>راسلنا <strong>خلال 24 ساعة من التوصيل</strong> على واتساب على [Phone / WhatsApp] أو على [Contact email].</li>
+<li>راسلنا <strong>خلال 24 ساعة من التوصيل</strong>[yf_store_if field="whatsapp"] على واتساب على [yf_store field="whatsapp" link="1"][/yf_store_if][yf_store_if field="whatsapp,email"] أو[/yf_store_if][yf_store_if field="email"] على [yf_store field="email" link="1"][/yf_store_if].</li>
 <li>اذكر رقم الطلب وأرفق صورة واضحة أو أكثر للمنتج كما استلمته.</li>
 <li>احتفظ بالزهور والتغليف إلى أن نجيبك، فقد نطلب صورة أخرى أو نسترجعها عند الاستبدال.</li>
-</ul>
+</ol>
 <p>نجيب في اليوم نفسه خلال ساعات العمل. أما الزهور، فلا يمكننا قبول شكاية بشأن الجودة بعد 24 ساعة، لأن حالة الزهور المقطوفة تتوقف حينها على طريقة العناية بها.</p>
 
 <h2>3. ما نقترحه</h2>

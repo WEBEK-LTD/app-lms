@@ -2,7 +2,9 @@
 /**
  * Demo page: Terms & conditions of sale (Morocco, Law 31-08).
  *
- * Replace every bracketed placeholder and have the text checked by a lawyer.
+ * The shop's legal and contact details come from Flora Admin › General ›
+ * Shop details ([yf_store] tags): what is left empty is left out. Have the
+ * text checked by a lawyer.
  * Set as the WooCommerce terms page on import.
  *
  * @package YallaFlora
@@ -20,7 +22,7 @@ return array(
 <p><em>Last updated: 10 December 2026</em></p>
 
 <h2>1. Who we are</h2>
-<p>This website is operated by [Company legal name], [Legal form], registered at the Marrakech Trade Register under number [RC number], ICE [ICE number], IF [IF number], with its registered office at [Registered address], Morocco (“Kech Flora”, “we”). Contact: [Contact email], [Phone / WhatsApp].</p>
+<p>This website is operated by [yf_store field="legal_name"][yf_store_if field="legal_form"], [yf_store field="legal_form"][/yf_store_if][yf_store_if field="rc"], registered at the Trade Register under number [yf_store field="rc"][/yf_store_if][yf_store_if field="ice"], ICE [yf_store field="ice"][/yf_store_if][yf_store_if field="if"], IF [yf_store field="if"][/yf_store_if][yf_store_if field="address"], located at [yf_store field="address"][/yf_store_if] ([yf_store_if field="legal_name"]“[yf_store field="name"]”, [/yf_store_if]“we”).[yf_store_if field="email|phone"] Contact: [yf_store field="email,phone" link="1"].[/yf_store_if]</p>
 
 <h2>2. Scope</h2>
 <p>These terms apply to every order placed on this website by a customer (“you”), for delivery to yourself or to another person (the “recipient”). By placing an order you accept them. They apply together with our Delivery &amp; shipping policy, our Refund &amp; replacement policy and our Privacy policy. Orders for weddings and events are also governed by the quote we send you.</p>
@@ -36,7 +38,7 @@ return array(
 <p>You are responsible for the accuracy of the details you give us, in particular the recipient’s name, address and phone number.</p>
 
 <h2>6. Payment</h2>
-<p>Payment is made online through the payment methods shown at checkout, processed by [Payment provider]. Your order is prepared once payment is confirmed. Where cash on delivery is offered, it is shown at checkout with its conditions.</p>
+<p>Payment is made online through the payment methods shown at checkout, processed by [yf_store field="payment_provider" fallback="our payment provider"]. Your order is prepared once payment is confirmed. Where cash on delivery is offered, it is shown at checkout with its conditions.</p>
 
 <h2>7. Delivery</h2>
 <p>We deliver in Marrakech the same day for orders placed before 15:00 (13:00 for some outer areas), and the next day in other Moroccan cities served by our courier partners. Dates, slots, the absent-recipient and wrong-address rules are set out in our Delivery &amp; shipping policy. Delivery times are respected as far as possible; a short delay caused by traffic, weather or events outside our control does not give right to compensation, but we will always keep you informed.</p>
@@ -76,7 +78,7 @@ HTML
 <p><em>Dernière mise à jour : 10 décembre 2026</em></p>
 
 <h2>1. Qui sommes-nous</h2>
-<p>Ce site est exploité par [Company legal name], [Legal form], immatriculée au registre du commerce de Marrakech sous le numéro [RC number], ICE [ICE number], IF [IF number], dont le siège est situé [Registered address], Maroc (« Kech Flora », « nous »). Contact : [Contact email], [Phone / WhatsApp].</p>
+<p>Ce site est exploité par [yf_store field="legal_name"][yf_store_if field="legal_form"], [yf_store field="legal_form"][/yf_store_if][yf_store_if field="rc"], immatriculée au registre du commerce sous le numéro [yf_store field="rc"][/yf_store_if][yf_store_if field="ice"], ICE [yf_store field="ice"][/yf_store_if][yf_store_if field="if"], IF [yf_store field="if"][/yf_store_if][yf_store_if field="address"], dont l’adresse est [yf_store field="address"][/yf_store_if] ([yf_store_if field="legal_name"]« [yf_store field="name"] », [/yf_store_if]« nous »).[yf_store_if field="email|phone"] Contact : [yf_store field="email,phone" link="1"].[/yf_store_if]</p>
 
 <h2>2. Champ d’application</h2>
 <p>Les présentes conditions s’appliquent à toute commande passée sur ce site par un client (« vous »), livrée à vous-même ou à une autre personne (le « destinataire »). En passant commande, vous les acceptez. Elles s’appliquent avec notre politique de livraison, notre politique de remboursement et de remplacement et notre politique de confidentialité. Les commandes pour mariages et événements sont également régies par le devis que nous vous adressons.</p>
@@ -92,7 +94,7 @@ HTML
 <p>Vous êtes responsable de l’exactitude des informations fournies, en particulier du nom, de l’adresse et du téléphone du destinataire.</p>
 
 <h2>6. Paiement</h2>
-<p>Le paiement s’effectue en ligne par les moyens proposés à la commande, traités par [Payment provider]. Votre commande est préparée une fois le paiement confirmé. Lorsque le paiement à la livraison est proposé, il apparaît à la commande avec ses conditions.</p>
+<p>Le paiement s’effectue en ligne par les moyens proposés à la commande, traités par [yf_store field="payment_provider" fallback="notre prestataire de paiement"]. Votre commande est préparée une fois le paiement confirmé. Lorsque le paiement à la livraison est proposé, il apparaît à la commande avec ses conditions.</p>
 
 <h2>7. Livraison</h2>
 <p>Nous livrons à Marrakech le jour même pour toute commande passée avant 15 h (13 h pour certaines zones éloignées), et le lendemain dans les autres villes du Maroc desservies par nos transporteurs partenaires. Dates, créneaux, règles en cas d’absence du destinataire ou d’adresse erronée figurent dans notre politique de livraison. Les horaires sont respectés autant que possible ; un léger retard dû à la circulation, à la météo ou à un événement indépendant de notre volonté ne donne pas droit à indemnisation, mais nous vous tenons toujours informé.</p>
@@ -132,7 +134,7 @@ HTML
 <p><em>آخر تحديث: 10 دجنبر 2026</em></p>
 
 <h2>1. من نحن</h2>
-<p>تستغل هذا الموقع [Company legal name]، [Legal form]، المسجلة في السجل التجاري بمراكش تحت رقم [RC number]، رقم التعريف الموحد [ICE number]، والتعريف الضريبي [IF number]، ومقرها الاجتماعي [Registered address]، المغرب («Kech Flora» أو «نحن»). للتواصل: [Contact email]، [Phone / WhatsApp].</p>
+<p>تستغل هذا الموقع [yf_store field="legal_name"][yf_store_if field="legal_form"]، [yf_store field="legal_form"][/yf_store_if][yf_store_if field="rc"]، المسجلة في السجل التجاري تحت رقم [yf_store field="rc"][/yf_store_if][yf_store_if field="ice"]، رقم التعريف الموحد [yf_store field="ice"][/yf_store_if][yf_store_if field="if"]، والتعريف الضريبي [yf_store field="if"][/yf_store_if][yf_store_if field="address"]، وعنوانها [yf_store field="address"][/yf_store_if] ([yf_store_if field="legal_name"]«[yf_store field="name"]» أو [/yf_store_if]«نحن»).[yf_store_if field="email|phone"] للتواصل: [yf_store field="email,phone" link="1"].[/yf_store_if]</p>
 
 <h2>2. نطاق التطبيق</h2>
 <p>تسري هذه الشروط على كل طلب يتم عبر هذا الموقع من طرف زبون («أنت»)، سواء كان التوصيل إليك أو إلى شخص آخر («المستلم»). بإتمامك الطلب فإنك تقبلها. وتسري إلى جانب سياسة التوصيل، وسياسة الاسترداد والاستبدال، وسياسة الخصوصية. أما طلبات الأعراس والمناسبات فيحكمها أيضاً عرض السعر الذي نرسله إليك.</p>
@@ -148,7 +150,7 @@ HTML
 <p>أنت مسؤول عن صحة البيانات التي تقدمها، ولا سيما اسم المستلم وعنوانه ورقم هاتفه.</p>
 
 <h2>6. الدفع</h2>
-<p>يتم الدفع عبر الإنترنت بوسائل الدفع المعروضة عند إتمام الطلب، وتتولى [Payment provider] معالجته. نبدأ تحضير طلبك بعد تأكيد الدفع. وحين يُتاح الدفع عند التسليم، يظهر عند إتمام الطلب مع شروطه.</p>
+<p>يتم الدفع عبر الإنترنت بوسائل الدفع المعروضة عند إتمام الطلب، ويتولى [yf_store field="payment_provider" fallback="مزوّد الدفع لدينا"] معالجته. نبدأ تحضير طلبك بعد تأكيد الدفع. وحين يُتاح الدفع عند التسليم، يظهر عند إتمام الطلب مع شروطه.</p>
 
 <h2>7. التوصيل</h2>
 <p>نوصل في مراكش في اليوم نفسه للطلبات قبل الساعة 15:00 (13:00 لبعض المناطق البعيدة)، وفي اليوم التالي إلى المدن المغربية الأخرى التي يخدمها شركاؤنا في النقل. التواريخ والفترات وقواعد غياب المستلم والعنوان الخاطئ مبيّنة في سياسة التوصيل. نحترم المواعيد قدر الإمكان، ولا يخوّل تأخير بسيط بسبب حركة السير أو الطقس أو أحداث خارجة عن إرادتنا الحق في تعويض، لكننا نبقيك على اطلاع دائماً.</p>

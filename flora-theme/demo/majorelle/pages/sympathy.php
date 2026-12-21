@@ -341,9 +341,9 @@ HTML
 				'ar' => 'نحن هنا {لمساعدتك}',
 			),
 			'body'    => array(
-				'en' => 'Not sure what suits the family? Write to us on WhatsApp at [Phone / WhatsApp] and tell us a little about them. We will suggest something fitting.',
-				'fr' => 'Vous ne savez pas ce qui conviendra à la famille ? Écrivez-nous sur WhatsApp au [Phone / WhatsApp] en nous parlant un peu d’elle : nous vous proposerons ce qui convient.',
-				'ar' => 'لا تعرف ما يناسب العائلة؟ راسلنا على واتساب على [Phone / WhatsApp] وحدّثنا قليلاً عنها، ونقترح عليك ما يليق.',
+				'en' => 'Not sure what suits the family? Write to us on WhatsApp[yf_store_if field="whatsapp"] at [yf_store field="whatsapp" link="1"][/yf_store_if] and tell us a little about them. We will suggest something fitting.',
+				'fr' => 'Vous ne savez pas ce qui conviendra à la famille ? Écrivez-nous sur WhatsApp[yf_store_if field="whatsapp"] au [yf_store field="whatsapp" link="1"][/yf_store_if] en nous parlant un peu d’elle : nous vous proposerons ce qui convient.',
+				'ar' => 'لا تعرف ما يناسب العائلة؟ راسلنا على واتساب[yf_store_if field="whatsapp"] على [yf_store field="whatsapp" link="1"][/yf_store_if] وحدّثنا قليلاً عنها، ونقترح عليك ما يليق.',
 			),
 			'image'   => 'product:pure-serenity',
 			'cta'     => array(

@@ -85,7 +85,8 @@ function yf_hb_kses_tags() {
 
 /**
  * Long translated HTML, cleaned, with the content links resolved
- * (href="page:about" works inside the text).
+ * (href="page:about" works inside the text) and the shop's details
+ * ([yf_store], [yf_store_if]) filled in.
  *
  * @param mixed $v Map or string.
  * @return string Safe HTML.
@@ -99,7 +100,10 @@ function yf_hb_html( $v ) {
 		},
 		$html
 	);
-	return wp_kses( $html, yf_hb_kses_tags() );
+	$html = wp_kses( $html, yf_hb_kses_tags() );
+	// The shop's own details ([yf_store], [yf_store_if]) come after the
+	// cleaning: those tags print escaped HTML of their own.
+	return function_exists( 'yf_store_tags' ) ? yf_store_tags( $html ) : $html;
 }
 
 /**

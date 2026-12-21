@@ -4,8 +4,9 @@
  *
  * Built on the Atelier policy (demo/content/pages/refund.php): same rules
  * (24-hour window with a photo, replacement first, 7-day withdrawal for
- * unopened non-perishable products, refunds within 15 days), same
- * placeholders. Have the text checked by a lawyer.
+ * unopened non-perishable products, refunds within 15 days), same store
+ * tags (the contact details of Flora Admin › General › Shop details, left
+ * out while empty). Have the text checked by a lawyer.
  *
  * @package YallaFlora
  */
@@ -94,7 +95,7 @@ return array(
 
 <h3>2. How to report a problem</h3>
 <ol>
-<li>Write to us within <strong>24 hours of delivery</strong> on WhatsApp at [Phone / WhatsApp] or at [Contact email]. The recipient may write to us too.</li>
+<li>Write to us within <strong>24 hours of delivery</strong>[yf_store_if field="whatsapp"] on WhatsApp at [yf_store field="whatsapp" link="1"][/yf_store_if][yf_store_if field="whatsapp,email"] or[/yf_store_if][yf_store_if field="email"] at [yf_store field="email" link="1"][/yf_store_if]. The recipient may write to us too.</li>
 <li>Give your order number and attach one or more clear photos of the product as received.</li>
 <li>Keep the flowers and the packaging until we reply: we may ask for another photo, or collect them when we replace them.</li>
 </ol>
@@ -156,7 +157,7 @@ return array(
 <p>If you have a problem with a payment, please write to us before opening a dispute with your bank: we can usually solve it the same day, and a dispute can take weeks. This does not affect your right to contact your bank.</p>
 
 <h3>12. If you are not satisfied with our answer</h3>
-<p>Write to [Contact email] with your order number and “Complaint” in the subject: we review the whole case again and answer in writing. If we still cannot agree, the rules on disputes in our Terms &amp; conditions apply, and you keep all your statutory rights under Moroccan law.</p>
+<p>Write to us[yf_store_if field="email"] at [yf_store field="email" link="1"][/yf_store_if] with your order number and “Complaint” in the subject: we review the whole case again and answer in writing. If we still cannot agree, the rules on disputes in our Terms &amp; conditions apply, and you keep all your statutory rights under Moroccan law.</p>
 HTML
 				,
 				'fr' => <<<'HTML'
@@ -175,7 +176,7 @@ HTML
 
 <h3>2. Signaler un problème</h3>
 <ol>
-<li>Écrivez-nous dans les <strong>24 heures suivant la livraison</strong> sur WhatsApp au [Phone / WhatsApp] ou à [Contact email]. Le destinataire peut aussi nous écrire.</li>
+<li>Écrivez-nous dans les <strong>24 heures suivant la livraison</strong>[yf_store_if field="whatsapp"] sur WhatsApp au [yf_store field="whatsapp" link="1"][/yf_store_if][yf_store_if field="whatsapp,email"] ou[/yf_store_if][yf_store_if field="email"] à [yf_store field="email" link="1"][/yf_store_if]. Le destinataire peut aussi nous écrire.</li>
 <li>Indiquez votre numéro de commande et joignez une ou plusieurs photos nettes du produit tel qu’il a été reçu.</li>
 <li>Gardez les fleurs et l’emballage jusqu’à notre réponse : nous pouvons vous demander une autre photo, ou les reprendre lors du remplacement.</li>
 </ol>
@@ -237,7 +238,7 @@ HTML
 <p>En cas de problème avec un paiement, écrivez-nous avant d’ouvrir une contestation auprès de votre banque : nous pouvons généralement le régler le jour même, alors qu’une contestation peut prendre des semaines. Cela ne limite pas votre droit de vous adresser à votre banque.</p>
 
 <h3>12. Si notre réponse ne vous satisfait pas</h3>
-<p>Écrivez à [Contact email] avec votre numéro de commande et « Réclamation » en objet : nous réexaminons l’ensemble du dossier et vous répondons par écrit. Si le désaccord persiste, les règles relatives aux litiges de nos Conditions générales de vente s’appliquent, et vous conservez tous vos droits légaux selon le droit marocain.</p>
+<p>Écrivez-nous[yf_store_if field="email"] à [yf_store field="email" link="1"][/yf_store_if] avec votre numéro de commande et « Réclamation » en objet : nous réexaminons l’ensemble du dossier et vous répondons par écrit. Si le désaccord persiste, les règles relatives aux litiges de nos Conditions générales de vente s’appliquent, et vous conservez tous vos droits légaux selon le droit marocain.</p>
 HTML
 				,
 				'ar' => <<<'HTML'
@@ -256,7 +257,7 @@ HTML
 
 <h3>2. كيف تبلّغ عن مشكلة</h3>
 <ol>
-<li>راسلنا خلال <strong>24 ساعة من التوصيل</strong> عبر WhatsApp على [Phone / WhatsApp] أو على [Contact email]. ويمكن للمستلم أيضاً أن يراسلنا.</li>
+<li>راسلنا خلال <strong>24 ساعة من التوصيل</strong>[yf_store_if field="whatsapp"] عبر WhatsApp على [yf_store field="whatsapp" link="1"][/yf_store_if][yf_store_if field="whatsapp,email"] أو[/yf_store_if][yf_store_if field="email"] على [yf_store field="email" link="1"][/yf_store_if]. ويمكن للمستلم أيضاً أن يراسلنا.</li>
 <li>اذكر رقم الطلب وأرفق صورة واضحة أو أكثر للمنتج كما وصل.</li>
 <li>احتفظ بالزهور والتغليف إلى أن نجيبك، فقد نطلب صورة أخرى أو نسترجعها عند الاستبدال.</li>
 </ol>
@@ -318,7 +319,7 @@ HTML
 <p>إن واجهت مشكلة في عملية دفع، فراسلنا قبل تقديم اعتراض لدى بنكك: يمكننا غالباً حلها في اليوم نفسه، بينما قد يستغرق الاعتراض أسابيع. ولا يمس هذا بحقك في التوجه إلى بنكك.</p>
 
 <h3>12. إن لم يرضك جوابنا</h3>
-<p>راسلنا على [Contact email] مع رقم الطلب وكلمة «شكاية» في الموضوع، فنعيد دراسة الملف كاملاً ونجيبك كتابةً. وإن استمر الخلاف، تسري قواعد النزاعات الواردة في الشروط والأحكام، وتحتفظ بجميع حقوقك القانونية وفق القانون المغربي.</p>
+<p>راسلنا[yf_store_if field="email"] على [yf_store field="email" link="1"][/yf_store_if] مع رقم الطلب وكلمة «شكاية» في الموضوع، فنعيد دراسة الملف كاملاً ونجيبك كتابةً. وإن استمر الخلاف، تسري قواعد النزاعات الواردة في الشروط والأحكام، وتحتفظ بجميع حقوقك القانونية وفق القانون المغربي.</p>
 HTML
 				,
 			),

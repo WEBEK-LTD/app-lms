@@ -2,8 +2,11 @@
 /**
  * Demo page: Privacy policy (Moroccan Law 09-08, with a GDPR section).
  *
- * Replace every bracketed placeholder before publishing, and have the text
- * checked by a lawyer. Set as the WordPress privacy policy page on import.
+ * The shop's legal and contact details come from Flora Admin › General ›
+ * Shop details ([yf_store] tags): what is left empty is left out, and the
+ * CNDP declaration is mentioned only once its number is filled in. Have the
+ * text checked by a lawyer. Set as the WordPress privacy policy page on
+ * import.
  *
  * @package YallaFlora
  */
@@ -15,15 +18,15 @@ return array(
 		'title'   => 'Privacy policy',
 		'slug'    => 'privacy',
 		'excerpt' => 'What personal data Kech Flora collects, why, how long we keep it and your rights under Moroccan Law 09-08 and the GDPR.',
-		'desc'    => 'How Kech Flora handles your personal data and your recipient’s: Moroccan Law 09-08, CNDP declaration, GDPR rights for visitors from the EU.',
+		'desc'    => 'How Kech Flora handles your personal data and your recipient’s: Moroccan Law 09-08 and the CNDP, GDPR rights for visitors from the EU.',
 		'content' => <<<'HTML'
 <p><em>Last updated: 10 December 2026</em></p>
 
-<p>This policy explains how [Company legal name] (“Kech Flora”, “we”) collects and uses personal data when you visit this website, place an order or contact us. We process personal data in accordance with Moroccan Law No. 09-08 on the protection of individuals with regard to the processing of personal data, and, for visitors in the European Union, with the General Data Protection Regulation (EU) 2016/679 (“GDPR”).</p>
+<p>This policy explains how [yf_store field="legal_name"] ([yf_store_if field="legal_name"]“[yf_store field="name"]”, [/yf_store_if]“we”) collects and uses personal data when you visit this website, place an order or contact us. We process personal data in accordance with Moroccan Law No. 09-08 on the protection of individuals with regard to the processing of personal data, and, for visitors in the European Union, with the General Data Protection Regulation (EU) 2016/679 (“GDPR”).</p>
 
 <h2>1. Who is responsible</h2>
-<p>The data controller is [Company legal name], [Legal form], registered at the Marrakech Trade Register under number [RC number], ICE [ICE number], with its registered office at [Registered address], Morocco. Contact: [Contact email], [Phone / WhatsApp].</p>
-<p>Our processing has been declared to the Moroccan data protection authority, the Commission Nationale de contrôle de la protection des Données à caractère Personnel (CNDP), under number [CNDP declaration number].</p>
+<p>The data controller is [yf_store field="legal_name"][yf_store_if field="legal_form"], [yf_store field="legal_form"][/yf_store_if][yf_store_if field="rc"], registered at the Trade Register under number [yf_store field="rc"][/yf_store_if][yf_store_if field="ice"], ICE [yf_store field="ice"][/yf_store_if][yf_store_if field="address"], located at [yf_store field="address"][/yf_store_if].[yf_store_if field="email|phone"] Contact: [yf_store field="email,phone" link="1"].[/yf_store_if]</p>
+[yf_store_if field="cndp"]<p>Our processing has been declared to the Moroccan data protection authority, the Commission Nationale de contrôle de la protection des Données à caractère Personnel (CNDP), under number [yf_store field="cndp"].</p>[/yf_store_if]
 
 <h2>2. What we collect</h2>
 <ul>
@@ -52,7 +55,7 @@ return array(
 <p>When you send a gift, you give us someone else’s details. Please only do so for the purpose of the delivery. We use the recipient’s data only to deliver the order and contact them about it; we never add recipients to our mailing list.</p>
 
 <h2>5. Who receives your data</h2>
-<p>Only the people who need it: our florists and drivers; our courier partners for deliveries outside Marrakech; [Payment provider] for payments; [Hosting provider] which hosts the website; [Messaging provider] for emails and messages; and our accountant. They act on our instructions and are bound to confidentiality. We may also disclose data when the law requires it. We never sell personal data.</p>
+<p>Only the people who need it: our florists and drivers; our courier partners for deliveries outside Marrakech; [yf_store field="payment_provider" fallback="our payment provider"] for payments; [yf_store field="host_provider" fallback="our hosting provider"], which hosts the website; [yf_store field="messaging_provider" fallback="our messaging provider"] for emails and messages; and our accountant. They act on our instructions and are bound to confidentiality. We may also disclose data when the law requires it. We never sell personal data.</p>
 
 <h2>6. Transfers outside Morocco</h2>
 <p>Some of our providers may store data outside Morocco. Where this happens, we make sure the transfer is permitted under Law 09-08, with the authorisation of the CNDP where required, and protected by appropriate safeguards.</p>
@@ -67,7 +70,7 @@ return array(
 </ul>
 
 <h2>8. Your rights</h2>
-<p>Under Law 09-08, you have the right to be informed, to access your data, to have it corrected or deleted, and to object to its processing for legitimate reasons, including, at any time and free of charge, to object to marketing. To exercise these rights, write to [Contact email] with proof of identity. We answer within the time limits set by law. You may also lodge a complaint with the CNDP (www.cndp.ma).</p>
+<p>Under Law 09-08, you have the right to be informed, to access your data, to have it corrected or deleted, and to object to its processing for legitimate reasons, including, at any time and free of charge, to object to marketing. To exercise these rights, write to us[yf_store_if field="email"] at [yf_store field="email" link="1"][/yf_store_if] with proof of identity. We answer within the time limits set by law. You may also lodge a complaint with the CNDP (www.cndp.ma).</p>
 
 <h2>9. Visitors in the European Union (GDPR)</h2>
 <p>If you are in the European Union, the GDPR also applies when we offer you our services. The legal bases are those in section 3: contract (Art. 6(1)(b)), legal obligation (Art. 6(1)(c)), legitimate interest (Art. 6(1)(f)) and consent (Art. 6(1)(a)). In addition to the rights above, you have the right to restrict processing, to data portability and to withdraw consent at any time without affecting earlier processing. Your data is processed in Morocco, which does not have an EU adequacy decision; we transfer it because it is necessary to perform the contract you ask for (Art. 49(1)(b)) and protect it as described in this policy. You may lodge a complaint with the supervisory authority of the country where you live.</p>
@@ -87,15 +90,15 @@ HTML
 		'title'   => 'Politique de confidentialité',
 		'slug'    => 'confidentialite',
 		'excerpt' => 'Les données personnelles que Kech Flora collecte, pourquoi, combien de temps nous les conservons et vos droits selon la loi 09-08 et le RGPD.',
-		'desc'    => 'Comment Kech Flora traite vos données personnelles et celles du destinataire : loi marocaine 09-08, déclaration CNDP, droits RGPD pour les visiteurs de l’UE.',
+		'desc'    => 'Comment Kech Flora traite vos données personnelles et celles du destinataire : loi marocaine 09-08 et la CNDP, droits RGPD pour les visiteurs de l’UE.',
 		'content' => <<<'HTML'
 <p><em>Dernière mise à jour : 10 décembre 2026</em></p>
 
-<p>Cette politique explique comment [Company legal name] (« Kech Flora », « nous ») collecte et utilise des données personnelles lorsque vous visitez ce site, passez commande ou nous contactez. Nous traitons les données personnelles conformément à la loi marocaine n° 09-08 relative à la protection des personnes physiques à l’égard du traitement des données à caractère personnel et, pour les visiteurs situés dans l’Union européenne, au Règlement général sur la protection des données (UE) 2016/679 (« RGPD »).</p>
+<p>Cette politique explique comment [yf_store field="legal_name"] ([yf_store_if field="legal_name"]« [yf_store field="name"] », [/yf_store_if]« nous ») collecte et utilise des données personnelles lorsque vous visitez ce site, passez commande ou nous contactez. Nous traitons les données personnelles conformément à la loi marocaine n° 09-08 relative à la protection des personnes physiques à l’égard du traitement des données à caractère personnel et, pour les visiteurs situés dans l’Union européenne, au Règlement général sur la protection des données (UE) 2016/679 (« RGPD »).</p>
 
 <h2>1. Responsable du traitement</h2>
-<p>Le responsable du traitement est [Company legal name], [Legal form], immatriculée au registre du commerce de Marrakech sous le numéro [RC number], ICE [ICE number], dont le siège est situé [Registered address], Maroc. Contact : [Contact email], [Phone / WhatsApp].</p>
-<p>Nos traitements ont été déclarés à la Commission Nationale de contrôle de la protection des Données à caractère Personnel (CNDP) sous le numéro [CNDP declaration number].</p>
+<p>Le responsable du traitement est [yf_store field="legal_name"][yf_store_if field="legal_form"], [yf_store field="legal_form"][/yf_store_if][yf_store_if field="rc"], immatriculée au registre du commerce sous le numéro [yf_store field="rc"][/yf_store_if][yf_store_if field="ice"], ICE [yf_store field="ice"][/yf_store_if][yf_store_if field="address"], dont l’adresse est [yf_store field="address"][/yf_store_if].[yf_store_if field="email|phone"] Contact : [yf_store field="email,phone" link="1"].[/yf_store_if]</p>
+[yf_store_if field="cndp"]<p>Nos traitements ont été déclarés à la Commission Nationale de contrôle de la protection des Données à caractère Personnel (CNDP) sous le numéro [yf_store field="cndp"].</p>[/yf_store_if]
 
 <h2>2. Données collectées</h2>
 <ul>
@@ -124,7 +127,7 @@ HTML
 <p>Lorsque vous offrez un cadeau, vous nous transmettez les coordonnées d’une autre personne. Merci de ne le faire que pour la livraison. Nous utilisons ces données uniquement pour livrer la commande et contacter le destinataire à ce sujet ; nous ne l’inscrivons jamais à notre newsletter.</p>
 
 <h2>5. Destinataires des données</h2>
-<p>Seules les personnes qui en ont besoin : nos fleuristes et livreurs ; nos transporteurs partenaires pour les livraisons hors de Marrakech ; [Payment provider] pour les paiements ; [Hosting provider], qui héberge le site ; [Messaging provider] pour les e-mails et messages ; et notre comptable. Ils agissent sur nos instructions et sont tenus à la confidentialité. Nous pouvons aussi communiquer des données lorsque la loi l’exige. Nous ne vendons jamais de données personnelles.</p>
+<p>Seules les personnes qui en ont besoin : nos fleuristes et livreurs ; nos transporteurs partenaires pour les livraisons hors de Marrakech ; [yf_store field="payment_provider" fallback="notre prestataire de paiement"] pour les paiements ; [yf_store field="host_provider" fallback="notre hébergeur"], qui héberge le site ; [yf_store field="messaging_provider" fallback="notre prestataire de messagerie"] pour les e-mails et messages ; et notre comptable. Ils agissent sur nos instructions et sont tenus à la confidentialité. Nous pouvons aussi communiquer des données lorsque la loi l’exige. Nous ne vendons jamais de données personnelles.</p>
 
 <h2>6. Transferts hors du Maroc</h2>
 <p>Certains prestataires peuvent stocker des données hors du Maroc. Dans ce cas, nous veillons à ce que le transfert soit permis par la loi 09-08, avec l’autorisation de la CNDP lorsqu’elle est requise, et encadré par des garanties appropriées.</p>
@@ -139,7 +142,7 @@ HTML
 </ul>
 
 <h2>8. Vos droits</h2>
-<p>Selon la loi 09-08, vous disposez d’un droit d’information, d’accès, de rectification et de suppression, ainsi que du droit de vous opposer au traitement pour des motifs légitimes et, à tout moment et gratuitement, à la prospection commerciale. Pour exercer ces droits, écrivez à [Contact email] en joignant un justificatif d’identité. Nous répondons dans les délais prévus par la loi. Vous pouvez également saisir la CNDP (www.cndp.ma).</p>
+<p>Selon la loi 09-08, vous disposez d’un droit d’information, d’accès, de rectification et de suppression, ainsi que du droit de vous opposer au traitement pour des motifs légitimes et, à tout moment et gratuitement, à la prospection commerciale. Pour exercer ces droits, écrivez-nous[yf_store_if field="email"] à [yf_store field="email" link="1"][/yf_store_if] en joignant un justificatif d’identité. Nous répondons dans les délais prévus par la loi. Vous pouvez également saisir la CNDP (www.cndp.ma).</p>
 
 <h2>9. Visiteurs situés dans l’Union européenne (RGPD)</h2>
 <p>Si vous vous trouvez dans l’Union européenne, le RGPD s’applique également lorsque nous vous proposons nos services. Les bases légales sont celles de la section 3 : contrat (art. 6, 1, b), obligation légale (art. 6, 1, c), intérêt légitime (art. 6, 1, f) et consentement (art. 6, 1, a). En plus des droits ci-dessus, vous disposez du droit à la limitation du traitement, du droit à la portabilité et du droit de retirer votre consentement à tout moment, sans effet sur les traitements antérieurs. Vos données sont traitées au Maroc, qui ne bénéficie pas d’une décision d’adéquation de l’UE ; nous les transférons parce que c’est nécessaire à l’exécution du contrat que vous demandez (art. 49, 1, b) et les protégeons comme décrit ici. Vous pouvez introduire une réclamation auprès de l’autorité de contrôle de votre pays de résidence.</p>
@@ -159,15 +162,15 @@ HTML
 		'title'   => 'سياسة الخصوصية',
 		'slug'    => 'سياسة-الخصوصية',
 		'excerpt' => 'البيانات الشخصية التي تجمعها Kech Flora، ولماذا، ومدة الاحتفاظ بها، وحقوقك بموجب القانون المغربي 09-08 واللائحة الأوروبية العامة لحماية البيانات.',
-		'desc'    => 'كيف تعالج Kech Flora بياناتك الشخصية وبيانات المستلم: القانون المغربي 09-08، والتصريح لدى اللجنة الوطنية، وحقوق زوار الاتحاد الأوروبي.',
+		'desc'    => 'كيف تعالج Kech Flora بياناتك الشخصية وبيانات المستلم: القانون المغربي 09-08 واللجنة الوطنية، وحقوق زوار الاتحاد الأوروبي.',
 		'content' => <<<'HTML'
 <p><em>آخر تحديث: 10 دجنبر 2026</em></p>
 
-<p>توضح هذه السياسة كيف تجمع [Company legal name] («Kech Flora» أو «نحن») البيانات الشخصية وتستعملها حين تزور هذا الموقع أو تطلب منه أو تتواصل معنا. نعالج البيانات الشخصية وفقاً للقانون المغربي رقم 09-08 المتعلق بحماية الأشخاص الذاتيين تجاه معالجة المعطيات ذات الطابع الشخصي، وبالنسبة للزوار المقيمين في الاتحاد الأوروبي، وفقاً للائحة العامة لحماية البيانات (الاتحاد الأوروبي) 2016/679.</p>
+<p>توضح هذه السياسة كيف تجمع [yf_store field="legal_name"] ([yf_store_if field="legal_name"]«[yf_store field="name"]» أو [/yf_store_if]«نحن») البيانات الشخصية وتستعملها حين تزور هذا الموقع أو تطلب منه أو تتواصل معنا. نعالج البيانات الشخصية وفقاً للقانون المغربي رقم 09-08 المتعلق بحماية الأشخاص الذاتيين تجاه معالجة المعطيات ذات الطابع الشخصي، وبالنسبة للزوار المقيمين في الاتحاد الأوروبي، وفقاً للائحة العامة لحماية البيانات (الاتحاد الأوروبي) 2016/679.</p>
 
 <h2>1. المسؤول عن المعالجة</h2>
-<p>المسؤول عن المعالجة هو [Company legal name]، [Legal form]، المسجلة في السجل التجاري بمراكش تحت رقم [RC number]، رقم التعريف الموحد [ICE number]، ومقرها الاجتماعي [Registered address]، المغرب. للتواصل: [Contact email]، [Phone / WhatsApp].</p>
-<p>صرّحنا بمعالجاتنا لدى اللجنة الوطنية لمراقبة حماية المعطيات ذات الطابع الشخصي تحت رقم [CNDP declaration number].</p>
+<p>المسؤول عن المعالجة هو [yf_store field="legal_name"][yf_store_if field="legal_form"]، [yf_store field="legal_form"][/yf_store_if][yf_store_if field="rc"]، المسجلة في السجل التجاري تحت رقم [yf_store field="rc"][/yf_store_if][yf_store_if field="ice"]، رقم التعريف الموحد [yf_store field="ice"][/yf_store_if][yf_store_if field="address"]، وعنوانها [yf_store field="address"][/yf_store_if].[yf_store_if field="email|phone"] للتواصل: [yf_store field="email,phone" link="1"].[/yf_store_if]</p>
+[yf_store_if field="cndp"]<p>صرّحنا بمعالجاتنا لدى اللجنة الوطنية لمراقبة حماية المعطيات ذات الطابع الشخصي تحت رقم [yf_store field="cndp"].</p>[/yf_store_if]
 
 <h2>2. البيانات التي نجمعها</h2>
 <ul>
@@ -196,7 +199,7 @@ HTML
 <p>حين ترسل هدية، فأنت تعطينا بيانات شخص آخر، فنرجو أن يكون ذلك لغرض التوصيل فقط. لا نستعمل بيانات المستلم إلا لتوصيل الطلب والتواصل معه بشأنه، ولا نضيفه أبداً إلى قائمتنا البريدية.</p>
 
 <h2>5. من يتلقى بياناتك</h2>
-<p>من يحتاجها فقط: باعة الزهور والسائقون لدينا؛ وشركاء النقل للتوصيل خارج مراكش؛ و[Payment provider] للدفع؛ و[Hosting provider] الذي يستضيف الموقع؛ و[Messaging provider] للرسائل الإلكترونية؛ ومحاسبنا. يعملون وفق تعليماتنا وهم ملزمون بالسرية. وقد نكشف عن بيانات إذا اقتضى القانون ذلك. لا نبيع البيانات الشخصية أبداً.</p>
+<p>من يحتاجها فقط: باعة الزهور والسائقون لدينا؛ وشركاء النقل للتوصيل خارج مراكش؛ و[yf_store field="payment_provider" fallback="مزوّد الدفع لدينا"] لمعالجة المدفوعات؛ و[yf_store field="host_provider" fallback="مزوّد الاستضافة لدينا"] الذي يستضيف الموقع؛ و[yf_store field="messaging_provider" fallback="مزوّد خدمة المراسلة لدينا"] للرسائل الإلكترونية؛ ومحاسبنا. يعملون وفق تعليماتنا وهم ملزمون بالسرية. وقد نكشف عن بيانات إذا اقتضى القانون ذلك. لا نبيع البيانات الشخصية أبداً.</p>
 
 <h2>6. نقل البيانات خارج المغرب</h2>
 <p>قد يخزّن بعض مزوّدينا البيانات خارج المغرب. في هذه الحالة نتأكد من أن النقل مسموح به وفق القانون 09-08، بإذن من اللجنة الوطنية حين يكون ذلك مطلوباً، ومحمي بضمانات مناسبة.</p>
@@ -211,7 +214,7 @@ HTML
 </ul>
 
 <h2>8. حقوقك</h2>
-<p>بموجب القانون 09-08، لك الحق في الإخبار، والولوج إلى بياناتك، وتصحيحها أو حذفها، والاعتراض على معالجتها لأسباب مشروعة، والاعتراض في أي وقت ومجاناً على الاستعمال لأغراض تسويقية. لممارسة هذه الحقوق، راسلنا على [Contact email] مع ما يثبت هويتك، ونجيبك داخل الآجال القانونية. ويمكنك أيضاً تقديم شكاية إلى اللجنة الوطنية (www.cndp.ma).</p>
+<p>بموجب القانون 09-08، لك الحق في الإخبار، والولوج إلى بياناتك، وتصحيحها أو حذفها، والاعتراض على معالجتها لأسباب مشروعة، والاعتراض في أي وقت ومجاناً على الاستعمال لأغراض تسويقية. لممارسة هذه الحقوق، راسلنا[yf_store_if field="email"] على [yf_store field="email" link="1"][/yf_store_if] مع ما يثبت هويتك، ونجيبك داخل الآجال القانونية. ويمكنك أيضاً تقديم شكاية إلى اللجنة الوطنية (www.cndp.ma).</p>
 
 <h2>9. زوار الاتحاد الأوروبي</h2>
 <p>إذا كنت مقيماً في الاتحاد الأوروبي، تسري عليك أيضاً اللائحة العامة لحماية البيانات حين نعرض عليك خدماتنا. الأسس القانونية هي المذكورة في الفقرة 3: العقد (المادة 6(1)(ب))، والالتزام القانوني (المادة 6(1)(ج))، والمصلحة المشروعة (المادة 6(1)(و))، والموافقة (المادة 6(1)(أ)). وإضافة إلى الحقوق السابقة، لك الحق في تقييد المعالجة، وفي نقل بياناتك، وفي سحب موافقتك في أي وقت دون أن يمس ذلك المعالجة السابقة. تُعالَج بياناتك في المغرب، الذي لا يحظى بقرار كفاية من الاتحاد الأوروبي، وننقلها لأن ذلك ضروري لتنفيذ العقد الذي تطلبه (المادة 49(1)(ب))، ونحميها كما هو موضح في هذه السياسة. يمكنك تقديم شكاية إلى سلطة الرقابة في بلد إقامتك.</p>

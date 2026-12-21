@@ -35,7 +35,7 @@ return array(
 <h2>Lead times</h2>
 <p>For up to 10 gifts, we can usually deliver within one or two days. For larger orders and the end-of-year period, write to us two to three weeks ahead so we can reserve the products.</p>
 
-<p>For a quote, write to us at [Contact email] or on WhatsApp at [Phone / WhatsApp], with the number of gifts, a budget per person and the delivery dates.</p>
+<p>For a quote, write to us[yf_store_if field="email"] at [yf_store field="email" link="1"][/yf_store_if][yf_store_if field="email,whatsapp"] or[/yf_store_if][yf_store_if field="whatsapp"] on WhatsApp at [yf_store field="whatsapp" link="1"][/yf_store_if], with the number of gifts, a budget per person and the delivery dates.</p>
 HTML
 		,
 	),
@@ -66,7 +66,7 @@ HTML
 <h2>Délais</h2>
 <p>Jusqu’à 10 cadeaux, nous livrons en général sous un ou deux jours. Pour les commandes plus importantes et la période de fin d’année, écrivez-nous deux à trois semaines à l’avance afin que nous réservions les produits.</p>
 
-<p>Pour un devis, écrivez-nous à [Contact email] ou sur WhatsApp au [Phone / WhatsApp], en précisant le nombre de cadeaux, un budget par personne et les dates de livraison.</p>
+<p>Pour un devis, écrivez-nous[yf_store_if field="email"] à [yf_store field="email" link="1"][/yf_store_if][yf_store_if field="email,whatsapp"] ou[/yf_store_if][yf_store_if field="whatsapp"] sur WhatsApp au [yf_store field="whatsapp" link="1"][/yf_store_if], en précisant le nombre de cadeaux, un budget par personne et les dates de livraison.</p>
 HTML
 		,
 	),
@@ -97,7 +97,7 @@ HTML
 <h2>المُدد</h2>
 <p>حتى 10 هدايا، نوصل عادةً خلال يوم أو يومين. أما الطلبات الأكبر وفترة نهاية السنة، فراسلنا قبلها بأسبوعين إلى ثلاثة لنحجز المنتجات.</p>
 
-<p>لطلب عرض سعر، راسلنا على [Contact email] أو على واتساب على [Phone / WhatsApp]، مع عدد الهدايا والميزانية لكل شخص وتواريخ التوصيل.</p>
+<p>لطلب عرض سعر، راسلنا[yf_store_if field="email"] على [yf_store field="email" link="1"][/yf_store_if][yf_store_if field="email,whatsapp"] أو[/yf_store_if][yf_store_if field="whatsapp"] على واتساب على [yf_store field="whatsapp" link="1"][/yf_store_if]، مع عدد الهدايا والميزانية لكل شخص وتواريخ التوصيل.</p>
 HTML
 		,
 	),

@@ -33,7 +33,7 @@ Yalla Flora is a theme and a ready-made shop in one. It needs WooCommerce for th
 3. Enter your YALLAPP licence key in Appearance › Theme licence.
 4. Open Flora Admin › Demo to import the catalogue, pages, menus and sample offers, or start from an empty shop.
 5. Flora Admin › Delivery: set your zones, prices and time slots. Flora Admin › Sign-in: add your Waabek API key for WhatsApp codes. Flora Admin › Emails: set SMTP.
-6. Replace the placeholders in the policy pages ([Company legal name], [Registered address], [ICE number], [Contact email]).
+6. Flora Admin › General › Shop details: fill in your phone, WhatsApp, email, address and legal details. The policy, terms and contact pages show them, and leave out what is empty.
 
 == Frequently Asked Questions ==
 

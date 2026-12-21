@@ -50,7 +50,7 @@ return array(
 </table>
 
 <h2>3. Payment</h2>
-<p>When you pay by card, our payment provider, [Payment provider], may set its own cookies on its secure page to process the payment and prevent fraud. They are governed by its own policy.</p>
+<p>When you pay by card, our payment provider[yf_store_if field="payment_provider"], [yf_store field="payment_provider"],[/yf_store_if] may set its own cookies on its secure page to process the payment and prevent fraud. They are governed by its own policy.</p>
 
 <h2>4. Audience measurement and advertising</h2>
 <p>By default, this website uses no audience measurement or advertising cookies. If we add such tools, we will list them here and ask for your consent before setting them.</p>
@@ -59,7 +59,7 @@ return array(
 <p>You can delete cookies and block them in your browser settings. If you block the necessary cookies, the basket and checkout will not work. Help pages: Chrome, Firefox, Safari and Edge each explain how to manage cookies in their settings.</p>
 
 <h2>6. Contact</h2>
-<p>For any question about cookies or your data, write to [Contact email].</p>
+<p>For any question about cookies or your data, write to us[yf_store_if field="email"] at [yf_store field="email" link="1"][/yf_store_if].</p>
 HTML
 		,
 	),
@@ -101,7 +101,7 @@ HTML
 </table>
 
 <h2>3. Paiement</h2>
-<p>Lorsque vous payez par carte, notre prestataire de paiement, [Payment provider], peut déposer ses propres cookies sur sa page sécurisée pour traiter le paiement et prévenir la fraude. Ils relèvent de sa propre politique.</p>
+<p>Lorsque vous payez par carte, notre prestataire de paiement[yf_store_if field="payment_provider"], [yf_store field="payment_provider"],[/yf_store_if] peut déposer ses propres cookies sur sa page sécurisée pour traiter le paiement et prévenir la fraude. Ils relèvent de sa propre politique.</p>
 
 <h2>4. Mesure d’audience et publicité</h2>
 <p>Par défaut, ce site n’utilise aucun cookie de mesure d’audience ni de publicité. Si nous ajoutons de tels outils, nous les indiquerons ici et vous demanderons votre consentement avant de les déposer.</p>
@@ -110,7 +110,7 @@ HTML
 <p>Vous pouvez supprimer et bloquer les cookies dans les réglages de votre navigateur. Si vous bloquez les cookies nécessaires, le panier et la commande ne fonctionneront pas. Chrome, Firefox, Safari et Edge expliquent chacun dans leur aide comment gérer les cookies.</p>
 
 <h2>6. Contact</h2>
-<p>Pour toute question sur les cookies ou vos données, écrivez à [Contact email].</p>
+<p>Pour toute question sur les cookies ou vos données, écrivez-nous[yf_store_if field="email"] à [yf_store field="email" link="1"][/yf_store_if].</p>
 HTML
 		,
 	),
@@ -152,7 +152,7 @@ HTML
 </table>
 
 <h2>3. الدفع</h2>
-<p>حين تدفع بالبطاقة، قد يضع مزوّد خدمة الدفع لدينا، [Payment provider]، ملفاته الخاصة في صفحته الآمنة لمعالجة الدفع ومنع الاحتيال، وتخضع لسياسته الخاصة.</p>
+<p>حين تدفع بالبطاقة، قد يضع مزوّد خدمة الدفع لدينا[yf_store_if field="payment_provider"]، [yf_store field="payment_provider"]،[/yf_store_if] ملفاته الخاصة في صفحته الآمنة لمعالجة الدفع ومنع الاحتيال، وتخضع لسياسته الخاصة.</p>
 
 <h2>4. قياس عدد الزوار والإعلانات</h2>
 <p>لا يستعمل هذا الموقع افتراضياً أي ملفات لقياس عدد الزوار أو للإعلانات. وإن أضفنا أدوات من هذا النوع، فسنذكرها هنا ونطلب موافقتك قبل وضعها.</p>
@@ -161,7 +161,7 @@ HTML
 <p>يمكنك حذف ملفات تعريف الارتباط وحظرها من إعدادات متصفحك. وإن حظرت الملفات الضرورية فلن تعمل السلة ولا إتمام الطلب. تشرح صفحات المساعدة في Chrome وFirefox وSafari وEdge كيفية إدارتها.</p>
 
 <h2>6. التواصل</h2>
-<p>لأي سؤال بشأن ملفات تعريف الارتباط أو بياناتك، راسلنا على [Contact email].</p>
+<p>لأي سؤال بشأن ملفات تعريف الارتباط أو بياناتك، راسلنا[yf_store_if field="email"] على [yf_store field="email" link="1"][/yf_store_if].</p>
 HTML
 		,
 	),

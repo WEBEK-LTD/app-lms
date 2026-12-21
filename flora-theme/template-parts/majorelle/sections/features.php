@@ -24,7 +24,8 @@ if ( ! $items ) {
 				<span class="mj-features__ic" aria-hidden="true"><?php echo yf_mj_icon( (string) ( $it['icon'] ?? 'star' ), 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?></span>
 				<h3 class="mj-features__title"><?php echo yf_mj_title( $it['title'] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped. ?></h3>
 				<?php if ( '' !== yf_mj_t( $it['body'] ?? '' ) ) : ?>
-					<p class="mj-features__body"><?php echo esc_html( wp_strip_all_tags( yf_mj_t( $it['body'] ) ) ); ?></p>
+					<?php $body = esc_html( wp_strip_all_tags( yf_mj_t( $it['body'] ) ) ); ?>
+					<p class="mj-features__body"><?php echo function_exists( 'yf_store_tags' ) ? yf_store_tags( $body ) : $body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped, then the shop's details (escaped by yf_store_tags()). ?></p>
 				<?php endif; ?>
 			</li>
 		<?php endforeach; ?>

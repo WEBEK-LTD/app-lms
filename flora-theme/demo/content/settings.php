@@ -10,8 +10,9 @@
  * Every value is put back as it was when the demo is removed, unless it
  * was changed by hand since.
  *
- * Phone, WhatsApp, email and address are left as they are: the shop's own
- * details go in Flora Admin › Store (see docs/CONTENT.md).
+ * Phone, WhatsApp, email, address and the legal details are left as they
+ * are: the shop's own details go in Flora Admin › General › Shop details
+ * (see docs/CONTENT.md).
  *
  * @package YallaFlora
  */

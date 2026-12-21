@@ -5467,7 +5467,7 @@ msgstr ""
 msgid "Empty uses the shop address from General."
 msgstr ""
 
-#: inc/modules/mail/admin.php:87 inc/modules/layout/footer.php:37 inc/modules/layout/admin.php:329 inc/admin/views-core.php:50
+#: inc/modules/mail/admin.php:87 inc/modules/layout/footer.php:37 inc/modules/layout/admin.php:329 inc/admin/views-core.php:65
 msgid "Social links"
 msgstr ""
 
@@ -7937,7 +7937,7 @@ msgstr ""
 msgid "Empty: the shop name from General."
 msgstr ""
 
-#: inc/modules/seo/admin.php:196
+#: inc/modules/seo/admin.php:196 inc/admin/views-core.php:51
 msgid "Legal name"
 msgstr ""
 
@@ -10655,7 +10655,7 @@ msgid "What the import brings"
 msgstr ""
 
 #: inc/modules/demo/admin.php:178
-msgid "Before you open the shop to clients, replace the placeholders in the policies ([Company legal name], [ICE number], [Contact email]…), add your phone and WhatsApp in General, and swap the sample client quotes on the home page for real reviews. docs/CONTENT.md lists every one."
+msgid "Before you open the shop to clients, fill in your phone, WhatsApp, email, address and legal details in General › Shop details (the policies and the contact page show them and leave out what is empty), and swap the sample client quotes on the home page for real reviews. docs/CONTENT.md lists everything to check."
 msgstr ""
 
 #: inc/modules/demo/admin.php:185
@@ -11024,7 +11024,7 @@ msgstr ""
 msgid "Demo content imported"
 msgstr ""
 
-#: inc/admin/framework.php:129 inc/admin/framework.php:129 inc/admin/framework.php:479 inc/admin/views-core.php:80
+#: inc/admin/framework.php:129 inc/admin/framework.php:129 inc/admin/framework.php:479 inc/admin/views-core.php:95
 msgid "Flora Admin"
 msgstr ""
 
@@ -11104,7 +11104,7 @@ msgstr ""
 msgid "Activate the theme with your Yallapp code to open the Yalla Editor, updates and the template gallery. Until then visitors see a “Coming soon” page."
 msgstr ""
 
-#: inc/admin/framework.php:313 inc/admin/views-core.php:119
+#: inc/admin/framework.php:313 inc/admin/views-core.php:134
 msgid "Activate"
 msgstr ""
 
@@ -11188,71 +11188,135 @@ msgstr ""
 msgid "Added to phone numbers typed without one. Morocco is 212."
 msgstr ""
 
+#: inc/admin/views-core.php:48
+msgid "Legal details"
+msgstr ""
+
+#: inc/admin/views-core.php:49
+msgid "Used by the privacy policy, terms, cookies, refund and contact pages. Anything left empty is left out."
+msgstr ""
+
+#: inc/admin/views-core.php:51
+msgid "The company’s registered name. Empty: the legal name set in SEO, or the shop name."
+msgstr ""
+
+#: inc/admin/views-core.php:52
+msgid "Legal form"
+msgstr ""
+
+#: inc/admin/views-core.php:52
+msgid "For example SARL or SARL AU."
+msgstr ""
+
+#: inc/admin/views-core.php:53
+msgid "Trade register number (RC)"
+msgstr ""
+
 #: inc/admin/views-core.php:54
-msgid "Social networks"
+msgid "Common company identifier (ICE)"
 msgstr ""
 
 #: inc/admin/views-core.php:55
+msgid "Tax identifier (IF)"
+msgstr ""
+
+#: inc/admin/views-core.php:56
+msgid "CNDP declaration number"
+msgstr ""
+
+#: inc/admin/views-core.php:56
+msgid "Only once your processing has been declared to the CNDP: the privacy policy mentions the declaration only when this is filled in."
+msgstr ""
+
+#: inc/admin/views-core.php:57
+msgid "Payment provider"
+msgstr ""
+
+#: inc/admin/views-core.php:57
+msgid "The company that processes card payments."
+msgstr ""
+
+#: inc/admin/views-core.php:58
+msgid "Hosting provider"
+msgstr ""
+
+#: inc/admin/views-core.php:58
+msgid "The company that hosts the website."
+msgstr ""
+
+#: inc/admin/views-core.php:59
+msgid "Messaging provider"
+msgstr ""
+
+#: inc/admin/views-core.php:59
+msgid "The service that sends your emails and WhatsApp messages."
+msgstr ""
+
+#: inc/admin/views-core.php:69
+msgid "Social networks"
+msgstr ""
+
+#: inc/admin/views-core.php:70
 msgid "Leave empty to hide a network."
 msgstr ""
 
-#: inc/admin/views-core.php:67 inc/admin/views-core.php:71
+#: inc/admin/views-core.php:82 inc/admin/views-core.php:86
 msgid "Page builders"
 msgstr ""
 
-#: inc/admin/views-core.php:72
+#: inc/admin/views-core.php:87
 msgid "Every section of the theme works the same in the Yalla Editor and in Elementor. Turn off what you don’t use."
 msgstr ""
 
-#: inc/admin/views-core.php:74
+#: inc/admin/views-core.php:89
 msgid "Yalla Editor"
 msgstr ""
 
-#: inc/admin/views-core.php:74
+#: inc/admin/views-core.php:89
 msgid "The theme’s own visual builder (needs the Yallapp activation)."
 msgstr ""
 
-#: inc/admin/views-core.php:75
+#: inc/admin/views-core.php:90
 msgid "Elementor"
 msgstr ""
 
-#: inc/admin/views-core.php:75
+#: inc/admin/views-core.php:90
 msgid "The flower sections in Elementor’s panel, when Elementor is installed."
 msgstr ""
 
-#: inc/admin/views-core.php:76
+#: inc/admin/views-core.php:91
 msgid "Block editor"
 msgstr ""
 
-#: inc/admin/views-core.php:85
+#: inc/admin/views-core.php:100
 msgid "Admin colours"
 msgstr ""
 
-#: inc/admin/views-core.php:87
+#: inc/admin/views-core.php:102
 msgid "Dark"
 msgstr ""
 
-#: inc/admin/views-core.php:88
+#: inc/admin/views-core.php:103
 msgid "Light"
 msgstr ""
 
-#: inc/admin/views-core.php:96 inc/admin/views-core.php:114
+#: inc/admin/views-core.php:111 inc/admin/views-core.php:129
 msgid "Yallapp activation"
 msgstr ""
 
-#: inc/admin/views-core.php:115
+#: inc/admin/views-core.php:130
 msgid "Yalla Flora is activated with your Yallapp code (the same code as Yalla LMS when you have it). The code opens the Yalla Editor, the template gallery and updates."
 msgstr ""
 
-#: inc/admin/views-core.php:118
+#: inc/admin/views-core.php:133
 msgid "Activated. Everything is open."
 msgstr ""
 
-#: inc/admin/views-core.php:118
+#: inc/admin/views-core.php:133
 msgid "Not activated yet."
 msgstr ""
 
-#: inc/admin/views-core.php:119
+#: inc/admin/views-core.php:134
 msgid "Manage"
 msgstr ""
 
@@ -11348,7 +11412,7 @@ msgstr ""
 msgid "No."
 msgstr ""
 
-#: template-parts/herbier/delivery/checkout/step-card.php:82 inc/modules/herbier/helpers.php:433
+#: template-parts/herbier/delivery/checkout/step-card.php:82 inc/modules/herbier/helpers.php:437
 msgid "Your words will appear here, written by hand on the card."
 msgstr ""
 
@@ -11360,7 +11424,7 @@ msgstr ""
 msgid "The delivery"
 msgstr ""
 
-#: template-parts/herbier/delivery/order-details.php:53 inc/modules/herbier/helpers.php:435
+#: template-parts/herbier/delivery/order-details.php:53 inc/modules/herbier/helpers.php:439
 msgid "A secret admirer"
 msgstr ""
 
@@ -11640,7 +11704,7 @@ msgstr ""
 msgid "Refine"
 msgstr ""
 
-#: template-parts/herbier/templates/shop.php:121 inc/modules/herbier/editors.php:206 inc/modules/herbier/helpers.php:429
+#: template-parts/herbier/templates/shop.php:121 inc/modules/herbier/editors.php:206 inc/modules/herbier/helpers.php:433
 msgid "Plates"
 msgstr ""
 
@@ -12396,28 +12460,28 @@ msgstr ""
 msgid "Every colour"
 msgstr ""
 
-#: inc/modules/herbier/helpers.php:420
+#: inc/modules/herbier/helpers.php:424
 msgid "left"
 msgstr ""
 
-#: inc/modules/herbier/helpers.php:422 inc/modules/herbier/clock.php:118
+#: inc/modules/herbier/helpers.php:426 inc/modules/herbier/clock.php:118
 msgid "Same-day: %s left"
 msgstr ""
 
-#: inc/modules/herbier/helpers.php:424 inc/modules/herbier/clock.php:84
+#: inc/modules/herbier/helpers.php:428 inc/modules/herbier/clock.php:84
 msgid "Tomorrow from %s"
 msgstr ""
 
-#: inc/modules/herbier/helpers.php:426
+#: inc/modules/herbier/helpers.php:430
 msgid "Next delivery %s"
 msgstr ""
 
-#: inc/modules/herbier/helpers.php:427 inc/modules/herbier/clock.php:116
+#: inc/modules/herbier/helpers.php:431 inc/modules/herbier/clock.php:116
 msgctxt "hours, short"
 msgid "h"
 msgstr ""
 
-#: inc/modules/herbier/helpers.php:428 inc/modules/herbier/clock.php:116
+#: inc/modules/herbier/helpers.php:432 inc/modules/herbier/clock.php:116
 msgctxt "minutes, short"
 msgid "min"
 msgstr ""

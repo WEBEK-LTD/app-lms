@@ -10,6 +10,8 @@
  *   yf_stem( $args )                Hand-drawn stem divider.
  *   yf_botanical( $name, $args )    Line drawing: rose, eucalyptus, peony, olive.
  *   yf_newsletter_form( $args )     Newsletter form (sections, footer, popups).
+ *   yf_store_tags( $text )          The [yf_store] and [yf_store_if] tags of a
+ *                                   section text (the shop's own details).
  *   Hooks: yf_header_tools, yf_preload_images, yf_newsletter_subscribed.
  *
  * @package YallaFlora
@@ -21,6 +23,7 @@ define( 'YF_LAYOUT_DIR', YF_DIR . 'inc/modules/layout/' );
 
 require YF_LAYOUT_DIR . 'defaults.php';
 require YF_LAYOUT_DIR . 'components.php';
+require YF_LAYOUT_DIR . 'store-tags.php';
 require YF_LAYOUT_DIR . 'design.php';
 require YF_LAYOUT_DIR . 'assets.php';
 require YF_LAYOUT_DIR . 'menus.php';

@@ -130,5 +130,6 @@ from the shop's real data and is never typed in.
   date is spelled in the page's language from the theme's own month names, so it
   reads in Arabic and French even without WordPress's language packs. Delivery's
   "delivery day" line still uses WordPress's month names, which need those packs.
-- **The policy pages** show the demo's `[Company legal name]` placeholders. That is
-  page content for the owner to fill in, not the template.
+- **The policy pages** name the shop ("Kech Flora") until the owner fills in the legal
+  details in General › Shop details; the clauses for the details left empty are left
+  out. That is the owner's data, not the template.

@@ -31,7 +31,7 @@ return array(
 <li><strong>We send a proposal.</strong> A list of pieces with their prices, usually within one working day. We adjust it with you until it feels right.</li>
 <li><strong>You confirm with a deposit.</strong> A deposit of 50% reserves the date and the flowers; the balance is due before the event. See our Terms &amp; conditions.</li>
 <li><strong>We set up on the day.</strong> Our team brings, places and checks every piece, and can collect vases and stands after the event.</li>
-</ul>
+</ol>
 
 <h2>Good to know</h2>
 <ul>
@@ -40,7 +40,7 @@ return array(
 <li>Delivery and set-up outside Marrakech are quoted separately.</li>
 </ul>
 
-<p>To ask for a proposal, write to us on WhatsApp at [Phone / WhatsApp] or by email at [Contact email].</p>
+<p>To ask for a proposal, write to us[yf_store_if field="whatsapp"] on WhatsApp at [yf_store field="whatsapp" link="1"][/yf_store_if][yf_store_if field="whatsapp,email"] or[/yf_store_if][yf_store_if field="email"] by email at [yf_store field="email" link="1"][/yf_store_if].</p>
 HTML
 		,
 	),
@@ -67,7 +67,7 @@ HTML
 <li><strong>Nous envoyons une proposition.</strong> La liste des pièces avec leurs prix, en général sous un jour ouvré. Nous l’ajustons avec vous jusqu’à ce qu’elle vous ressemble.</li>
 <li><strong>Vous confirmez avec un acompte.</strong> Un acompte de 50 % réserve la date et les fleurs ; le solde est dû avant l’événement. Voir nos conditions générales.</li>
 <li><strong>Nous installons le jour J.</strong> Notre équipe apporte, place et vérifie chaque pièce, et peut reprendre vases et supports après l’événement.</li>
-</ul>
+</ol>
 
 <h2>Bon à savoir</h2>
 <ul>
@@ -76,7 +76,7 @@ HTML
 <li>La livraison et l’installation hors de Marrakech font l’objet d’un devis séparé.</li>
 </ul>
 
-<p>Pour demander une proposition, écrivez-nous sur WhatsApp au [Phone / WhatsApp] ou par e-mail à [Contact email].</p>
+<p>Pour demander une proposition, écrivez-nous[yf_store_if field="whatsapp"] sur WhatsApp au [yf_store field="whatsapp" link="1"][/yf_store_if][yf_store_if field="whatsapp,email"] ou[/yf_store_if][yf_store_if field="email"] par e-mail à [yf_store field="email" link="1"][/yf_store_if].</p>
 HTML
 		,
 	),
@@ -103,7 +103,7 @@ HTML
 <li><strong>نرسل لك اقتراحاً.</strong> قائمة بالقطع وأسعارها، عادةً خلال يوم عمل واحد، ونعدّلها معك حتى تناسبك.</li>
 <li><strong>تؤكد بدفع عربون.</strong> عربون بنسبة 50% يحجز التاريخ والزهور، ويُدفع الباقي قبل المناسبة. اطّلع على الشروط والأحكام.</li>
 <li><strong>نركّب يوم المناسبة.</strong> يحضر فريقنا كل قطعة ويضعها ويتحقق منها، ويمكنه استرجاع المزهريات والحوامل بعد المناسبة.</li>
-</ul>
+</ol>
 
 <h2>من المفيد أن تعرف</h2>
 <ul>
@@ -112,7 +112,7 @@ HTML
 <li>التوصيل والتركيب خارج مراكش لهما عرض سعر منفصل.</li>
 </ul>
 
-<p>لطلب اقتراح، راسلنا على واتساب على [Phone / WhatsApp] أو بالبريد الإلكتروني على [Contact email].</p>
+<p>لطلب اقتراح، راسلنا[yf_store_if field="whatsapp"] على واتساب على [yf_store field="whatsapp" link="1"][/yf_store_if][yf_store_if field="whatsapp,email"] أو[/yf_store_if][yf_store_if field="email"] بالبريد الإلكتروني على [yf_store field="email" link="1"][/yf_store_if].</p>
 HTML
 		,
 	),

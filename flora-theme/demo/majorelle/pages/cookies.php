@@ -133,7 +133,7 @@ return array(
 <p>To know whether our messages are useful, the website counts how many times a popup is shown, clicked or followed by a basket addition. Each count sends only the popup’s number and the type of event: no cookie, no identifier, nothing that names you. Your IP address is used only for a short time, to stop abuse of these counters.</p>
 
 <h3>6. Payment</h3>
-<p>When you pay by card, our payment provider, [Payment provider], may set its own cookies on its secure page to process the payment and prevent fraud. They are governed by its own policy.</p>
+<p>When you pay by card, our payment provider[yf_store_if field="payment_provider"], [yf_store field="payment_provider"],[/yf_store_if] may set its own cookies on its secure page to process the payment and prevent fraud. They are governed by its own policy.</p>
 
 <h3>7. Content from other services</h3>
 <p>A page may contain a link to WhatsApp, Instagram or another service. A simple link sets no cookie; that service’s cookies apply only once you open it. If we ever embed content from another service in a page (a map or a video, for example), we will list its cookies here and, where required, load it only after your consent.</p>
@@ -152,7 +152,7 @@ return array(
 <p>We update this page when the website starts or stops using a cookie. The date at the top shows the latest version.</p>
 
 <h3>12. Contact</h3>
-<p>For any question about cookies or your data, write to [Contact email].</p>
+<p>For any question about cookies or your data, write to us[yf_store_if field="email"] at [yf_store field="email" link="1"][/yf_store_if].</p>
 HTML
 				,
 				'fr' => <<<'HTML'
@@ -208,7 +208,7 @@ HTML
 <p>Pour savoir si nos messages sont utiles, le site compte combien de fois une fenêtre est affichée, cliquée ou suivie d’un ajout au panier. Chaque comptage n’envoie que le numéro de la fenêtre et le type d’événement : aucun cookie, aucun identifiant, rien qui vous désigne. Votre adresse IP n’est utilisée que brièvement, pour empêcher les abus de ces compteurs.</p>
 
 <h3>6. Paiement</h3>
-<p>Lorsque vous payez par carte, notre prestataire de paiement, [Payment provider], peut déposer ses propres cookies sur sa page sécurisée pour traiter le paiement et prévenir la fraude. Ils relèvent de sa propre politique.</p>
+<p>Lorsque vous payez par carte, notre prestataire de paiement[yf_store_if field="payment_provider"], [yf_store field="payment_provider"],[/yf_store_if] peut déposer ses propres cookies sur sa page sécurisée pour traiter le paiement et prévenir la fraude. Ils relèvent de sa propre politique.</p>
 
 <h3>7. Contenus d’autres services</h3>
 <p>Une page peut contenir un lien vers WhatsApp, Instagram ou un autre service. Un simple lien ne dépose aucun cookie ; les cookies de ce service ne s’appliquent qu’une fois que vous l’ouvrez. Si nous intégrons un jour dans une page un contenu d’un autre service (une carte ou une vidéo, par exemple), nous présenterons ses cookies ici et, lorsque c’est requis, ne le chargerons qu’après votre consentement.</p>
@@ -227,7 +227,7 @@ HTML
 <p>Nous mettons cette page à jour lorsque le site commence ou cesse d’utiliser un cookie. La date en haut de page indique la dernière version.</p>
 
 <h3>12. Contact</h3>
-<p>Pour toute question sur les cookies ou vos données, écrivez à [Contact email].</p>
+<p>Pour toute question sur les cookies ou vos données, écrivez-nous[yf_store_if field="email"] à [yf_store field="email" link="1"][/yf_store_if].</p>
 HTML
 				,
 				'ar' => <<<'HTML'
@@ -283,7 +283,7 @@ HTML
 <p>لنعرف إن كانت رسائلنا مفيدة، يحسب الموقع عدد مرات ظهور النافذة المنبثقة، والنقر عليها، وما إذا تلتها إضافة إلى السلة. ولا يُرسل في كل عملية عدّ إلا رقم النافذة ونوع الحدث: لا ملف تعريف ارتباط، ولا معرّف، ولا شيء يدل عليك. ولا يُستعمل عنوان IP إلا لمدة قصيرة لمنع التلاعب بهذه العدادات.</p>
 
 <h3>6. الدفع</h3>
-<p>حين تدفع بالبطاقة، قد يضع مزوّد خدمة الدفع لدينا، [Payment provider]، ملفاته الخاصة في صفحته الآمنة لمعالجة الدفع ومنع الاحتيال، وتخضع لسياسته الخاصة.</p>
+<p>حين تدفع بالبطاقة، قد يضع مزوّد خدمة الدفع لدينا[yf_store_if field="payment_provider"]، [yf_store field="payment_provider"]،[/yf_store_if] ملفاته الخاصة في صفحته الآمنة لمعالجة الدفع ومنع الاحتيال، وتخضع لسياسته الخاصة.</p>
 
 <h3>7. محتوى من خدمات أخرى</h3>
 <p>قد تتضمن صفحة ما رابطاً إلى WhatsApp أو Instagram أو خدمة أخرى. الرابط البسيط لا يضع أي ملف، ولا تسري ملفات تلك الخدمة إلا حين تفتحها. وإذا أدرجنا يوماً في إحدى الصفحات محتوى من خدمة أخرى (خريطة أو فيديو مثلاً)، فسنعرض ملفاته هنا، ولن نحمّله إلا بعد موافقتك حين يكون ذلك مطلوباً.</p>
@@ -302,7 +302,7 @@ HTML
 <p>نحدّث هذه الصفحة حين يبدأ الموقع أو يتوقف عن استعمال أي ملف. ويشير التاريخ أعلى الصفحة إلى آخر نسخة.</p>
 
 <h3>12. التواصل</h3>
-<p>لأي سؤال عن ملفات تعريف الارتباط أو عن بياناتك، راسلنا على [Contact email].</p>
+<p>لأي سؤال عن ملفات تعريف الارتباط أو عن بياناتك، راسلنا[yf_store_if field="email"] على [yf_store field="email" link="1"][/yf_store_if].</p>
 HTML
 				,
 			),

@@ -157,7 +157,7 @@ function yf_seo_org_node( $lang ) {
 		'@type'       => 'Organization' === $type ? 'Organization' : array( $type, 'Organization' ),
 		'@id'         => home_url( '/#organization' ),
 		'name'        => yf_seo_site_name( $lang ),
-		'legalName'   => (string) yf_opt( 'seo.org_legal', '' ),
+		'legalName'   => (string) ( yf_opt( 'seo.org_legal', '' ) ? yf_opt( 'seo.org_legal', '' ) : yf_opt( 'store.legal_name', '' ) ),
 		'url'         => $home,
 		'description' => wp_strip_all_tags( (string) yf_opt_t( 'seo.org_desc', '', $lang ) ),
 		'email'       => sanitize_email( (string) ( yf_opt( 'seo.org_email', '' ) ? yf_opt( 'seo.org_email', '' ) : yf_opt( 'store.email', '' ) ) ),

@@ -35,7 +35,8 @@ function yf_mj_title( $v, $cls = 'mj-em' ) {
 }
 
 /**
- * Rich text of a body/answer field: the tags the contract allows.
+ * Rich text of a body/answer field: the tags the contract allows, and the
+ * shop's details ([yf_store], [yf_store_if]).
  *
  * @param mixed $v Text or map.
  * @return string Safe HTML.
@@ -86,7 +87,10 @@ function yf_mj_rich( $v ) {
 		},
 		$html
 	);
-	return wp_kses( $html, $allowed );
+	$html = wp_kses( $html, $allowed );
+	// The shop's own details ([yf_store], [yf_store_if]) come after the
+	// cleaning: those tags print escaped HTML of their own.
+	return function_exists( 'yf_store_tags' ) ? yf_store_tags( $html ) : $html;
 }
 
 /**

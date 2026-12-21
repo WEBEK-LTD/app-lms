@@ -1,6 +1,6 @@
 # Demo content (Kech Flora)
 
-Flora Admin › Demo imports a complete shop: the Kech Flora catalogue, pages and policies in English, French and Arabic, menus, delivery settings and marketing samples. This file says what is imported, where each text lives, what to replace before going live, and the decisions taken.
+Flora Admin › Demo imports a complete shop: the Kech Flora catalogue, pages and policies in English, French and Arabic, menus, delivery settings and marketing samples. This file says what is imported, where each text lives, what to fill in before going live, and the decisions taken.
 
 Code: `inc/modules/demo/`. Words: `demo/content/` (PHP files that return arrays) and `demo/catalog.json` (products and categories, read at import time, never written by the importer).
 
@@ -38,24 +38,31 @@ The home page has no content of its own: an empty front page lets the sections m
 
 To change these texts for good, either edit `demo/content/home.php` and import again, or build the home page in a builder. A builder starts from the section defaults, not from the demo texts.
 
-## Replace before going live
+## Before going live
 
-Placeholders in square brackets appear in Contact, Weddings & events, Corporate gifts, FAQ and the five policies:
+Nothing in the pages needs replacing by hand. Contact, Weddings & events, Corporate gifts, FAQ and the policies take the shop's own details from Flora Admin › General › Shop details when the page is drawn, through two shortcodes (`inc/modules/layout/store-tags.php`). Each sentence is written so that it still reads well when a detail is empty: the detail is left out, or a neutral wording stands in ("our payment provider").
 
-| Placeholder | Where |
-|---|---|
-| `[Company legal name]`, `[Legal form]` | Privacy, Terms |
-| `[Registered address]` | Contact, Privacy, Terms |
-| `[RC number]`, `[ICE number]`, `[IF number]` | Privacy (RC, ICE), Terms (all three) |
-| `[CNDP declaration number]` | Privacy |
-| `[Contact email]` | Contact, Weddings, Corporate, Refund, Cookies, Privacy, Terms |
-| `[Phone / WhatsApp]` | Contact, Weddings, Corporate, Refund, Privacy, Terms |
-| `[Payment provider]` | FAQ, Privacy, Terms, Cookies |
-| `[Hosting provider]`, `[Messaging provider]` | Privacy |
+| Setting (General › Shop details) | Field | Where |
+|---|---|---|
+| Legal details › Legal name (empty: SEO › Knowledge graph › Legal name, then the shop name) | `legal_name` | Privacy, Terms (until it is filled in, they name the shop: "Kech Flora") |
+| Legal details › Legal form, RC, ICE, IF | `legal_form`, `rc`, `ice`, `if` | Privacy (legal form, RC, ICE), Terms (all four) |
+| Legal details › CNDP declaration number | `cndp` | Privacy: the sentence about the CNDP declaration appears only once this is filled in |
+| Contact › Email (empty: the site's admin email) | `email` | Contact, Weddings, Corporate, Refund, Cookies, Privacy, Terms; FAQ and Accessibility in Majorelle |
+| Contact › Phone | `phone` | Contact, Privacy, Terms; in Majorelle Contact, Terms, Accessibility |
+| Contact › WhatsApp number (empty: the WhatsApp link in Social links, then the phone) | `whatsapp` | Contact, Weddings, Corporate, Refund; in Majorelle also Privacy, Terms, Accessibility, Care guide, Occasions, Sympathy |
+| Contact › Shop address | `address` | Contact, Privacy, Terms; Accessibility in Majorelle |
+| Legal details › Payment provider (empty: "our payment provider") | `payment_provider` | FAQ, Privacy, Terms, Cookies; Accessibility in Majorelle |
+| Legal details › Hosting provider, Messaging provider (empty: "our hosting provider", "our messaging provider") | `host_provider`, `messaging_provider` | Privacy |
+
+The same tags work in any page or section text:
+
+- `[yf_store field="email" link="1"]` prints one detail, escaped. `link="1"` makes the email a `mailto:` link, the phone a `tel:` link and WhatsApp a WhatsApp link, with the default calling code added. `fallback="…"` is plain text printed when the detail is empty. `field="email,phone"` prints those that are filled in, separated by commas. Fields: `name`, `legal_name`, `email`, `phone`, `whatsapp`, `address`, `legal_form`, `rc`, `ice`, `if`, `cndp`, `payment_provider`, `host_provider`, `messaging_provider`. The shop name, legal name, legal form and address follow the visitor's language.
+- `[yf_store_if field="cndp"]…[/yf_store_if]` shows its content only when the detail is filled in; `not="1"` only when it is empty; `field="email|phone"` when either is, `field="phone,email"` when both are. WordPress cannot nest a shortcode in itself, so write conditions one after the other.
+- They are resolved in page content, in the Majorelle and Herbier section texts, and in SEO descriptions, which read them as text.
 
 Also:
 
-- **Phone, WhatsApp, email and address** are not set by the demo: fill them in Flora Admin › General. The real ones in `catalog.json` › `reference` were deliberately not copied.
+- **Phone, WhatsApp, email, address and the legal details** are not set by the demo: fill them in Flora Admin › General › Shop details. The real ones in `catalog.json` › `reference` were deliberately not copied.
 - **Testimonials** on the home page are samples ("Sample review"): replace them with real reviews or turn the section off. Do not publish invented reviews.
 - **Instagram grid**: the handle is `@kechflora` and the link is empty. Set the real account or turn the section off.
 - **Policies** are complete drafts for a Moroccan florist (Law 09-08 and the CNDP, a GDPR section for visitors from the EU, Law 31-08 on consumer protection). Have them checked by a lawyer.

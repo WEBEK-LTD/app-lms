@@ -40,6 +40,14 @@ is set in italics. HTML is allowed in fields named `body`, `a` and `text`
 (p, h3, h4, ul, ol, li, strong, em, a, br, blockquote, table, thead, tbody,
 tr, th, td).
 
+The shop's own details are written with the store tags
+(`inc/modules/layout/store-tags.php`): `[yf_store field="email" link="1"]`
+prints one, and `[yf_store_if field="cndp"]…[/yf_store_if]` keeps a clause
+only when the detail is filled in. They work in the `body` of `legal`,
+`prose`, `split`, `cta` and `steps` items, in `faq` answers and in
+`features` item bodies: `yf_mj_rich()` resolves them after cleaning the
+HTML, as `yf_hb_html()` does for Herbier.
+
 ## Links and images
 
 - Link: `'page:<key>'`, `'wc:shop|cart|checkout|myaccount'`, `'cat:<slug>'`,
@@ -102,8 +110,10 @@ Rules for the content: no invented facts about Kech Flora (no founding year,
 staff names, numbers of customers, awards, suppliers). Use what the catalogue
 and the existing demo pages state (prices in MAD, 15:00 same-day cut-off,
 delivery 10:00–21:00, hand-written card, replacement within 24 h with a
-photo). Contact details are placeholders: [Phone / WhatsApp], [Contact email],
-[Address]. Policies keep the placeholders already used by the Atelier demo.
+photo). Contact and legal details are never written into the content: the
+pages use the store tags, which read Flora Admin › General › Shop details
+when the page is drawn and leave out what is empty (see "Translated text"
+and `docs/CONTENT.md`).
 
 ## Menus and settings files
 

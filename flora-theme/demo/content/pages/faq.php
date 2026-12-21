@@ -46,7 +46,7 @@ return array(
 
 <h2>Payment</h2>
 <h3>How can I pay?</h3>
-<p>The payment methods available are shown at checkout. Card payments are processed by [Payment provider]; we never see or store your card number. Prices are in Moroccan dirhams (MAD) and include taxes.</p>
+<p>The payment methods available are shown at checkout. Card payments are processed by [yf_store field="payment_provider" fallback="our payment provider"]; we never see or store your card number. Prices are in Moroccan dirhams (MAD) and include taxes.</p>
 
 <h2>If something goes wrong</h2>
 <h3>The flowers arrived damaged. What do I do?</h3>
@@ -92,7 +92,7 @@ HTML
 
 <h2>Le paiement</h2>
 <h3>Comment puis-je payer ?</h3>
-<p>Les moyens de paiement disponibles s’affichent à la commande. Les paiements par carte sont traités par [Payment provider] ; nous ne voyons ni ne conservons votre numéro de carte. Les prix sont en dirhams marocains (MAD), toutes taxes comprises.</p>
+<p>Les moyens de paiement disponibles s’affichent à la commande. Les paiements par carte sont traités par [yf_store field="payment_provider" fallback="notre prestataire de paiement"] ; nous ne voyons ni ne conservons votre numéro de carte. Les prix sont en dirhams marocains (MAD), toutes taxes comprises.</p>
 
 <h2>Si quelque chose ne va pas</h2>
 <h3>Les fleurs sont arrivées abîmées. Que faire ?</h3>
@@ -138,7 +138,7 @@ HTML
 
 <h2>الدفع</h2>
 <h3>كيف يمكنني الدفع؟</h3>
-<p>تظهر وسائل الدفع المتاحة عند إتمام الطلب. تتولى [Payment provider] معالجة الدفع بالبطاقة، ولا نرى رقم بطاقتك ولا نحتفظ به. الأسعار بالدرهم المغربي وتشمل الضرائب.</p>
+<p>تظهر وسائل الدفع المتاحة عند إتمام الطلب. يتولى [yf_store field="payment_provider" fallback="مزوّد الدفع لدينا"] معالجة الدفع بالبطاقة، ولا نرى رقم بطاقتك ولا نحتفظ به. الأسعار بالدرهم المغربي وتشمل الضرائب.</p>
 
 <h2>إن حدث خطأ</h2>
 <h3>وصلت الزهور تالفة، ماذا أفعل؟</h3>

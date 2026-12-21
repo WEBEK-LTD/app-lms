@@ -4,8 +4,9 @@
  * consumer protection, Law 53-05 on electronic contracts, Law 09-08).
  *
  * Built on the Atelier terms (demo/content/pages/terms.php): same rules,
- * same placeholders. Replace every bracketed placeholder and have the text
- * checked by a lawyer. Set as the WooCommerce terms page on import.
+ * same store tags (the details of Flora Admin › General › Shop details,
+ * left out while empty). Have the text checked by a lawyer. Set as the
+ * WooCommerce terms page on import.
  *
  * @package YallaFlora
  */
@@ -84,8 +85,8 @@ return array(
 			'body'    => array(
 				'en' => <<<'HTML'
 <h3>1. Who we are</h3>
-<p>This website is operated by [Company legal name], [Legal form], registered at the Marrakech Trade Register under number [RC number], ICE [ICE number], IF [IF number], with its registered office at [Registered address], Morocco (“Kech Flora”, “we”, “us”).</p>
-<p>Contact: [Contact email], [Phone / WhatsApp].</p>
+<p>This website is operated by [yf_store field="legal_name"][yf_store_if field="legal_form"], [yf_store field="legal_form"][/yf_store_if][yf_store_if field="rc"], registered at the Trade Register under number [yf_store field="rc"][/yf_store_if][yf_store_if field="ice"], ICE [yf_store field="ice"][/yf_store_if][yf_store_if field="if"], IF [yf_store field="if"][/yf_store_if][yf_store_if field="address"], located at [yf_store field="address"][/yf_store_if] ([yf_store_if field="legal_name"]“[yf_store field="name"]”, [/yf_store_if]“we”, “us”).</p>
+[yf_store_if field="email|phone"]<p>Contact: [yf_store field="email,phone" link="1"].</p>[/yf_store_if]
 
 <h3>2. Definitions</h3>
 <ul>
@@ -140,7 +141,7 @@ return array(
 <p>You may order as a guest or create an account. You sign in with a one-time code sent by WhatsApp or email, or with a password, depending on the methods offered. Keep your access private: actions taken from your account are presumed to be yours. We may suspend an account in case of misuse, fraud or a breach of these terms, after telling you why where the law allows.</p>
 
 <h3>11. Payment</h3>
-<p>Payment is made online through the payment methods shown at checkout, processed by [Payment provider]. Your bank may ask you to confirm the payment (for example, by a code sent to your phone). Your order is prepared once payment is confirmed. If payment fails, the order is not confirmed and the time slot is not reserved.</p>
+<p>Payment is made online through the payment methods shown at checkout, processed by [yf_store field="payment_provider" fallback="our payment provider"]. Your bank may ask you to confirm the payment (for example, by a code sent to your phone). Your order is prepared once payment is confirmed. If payment fails, the order is not confirmed and the time slot is not reserved.</p>
 <p>Where cash on delivery is offered, it is shown at checkout with its conditions. The amount is then paid to the driver in dirhams when the order is handed over.</p>
 <p>An invoice is sent by email with your order confirmation or once the order is delivered. If you order for a company, give us its name and ICE number when you order (by email or WhatsApp, before delivery) so that they appear on the invoice: we cannot change an invoice once it has been issued.</p>
 
@@ -193,14 +194,14 @@ return array(
 <p>If a clause of these terms is held invalid, the other clauses remain in force. Our not enforcing a clause at a given time does not mean we waive it.</p>
 
 <h3>25. Applicable law and disputes</h3>
-<p>These terms are governed by Moroccan law. In case of a dispute, please contact us first at [Contact email] or [Phone / WhatsApp]: most problems are solved with a message, and we answer every written complaint.</p>
+<p>These terms are governed by Moroccan law. In case of a dispute, please contact us first[yf_store_if field="email"] at [yf_store field="email" link="1"][/yf_store_if][yf_store_if field="email,whatsapp"] or[/yf_store_if][yf_store_if field="whatsapp"] on WhatsApp at [yf_store field="whatsapp" link="1"][/yf_store_if]: most problems are solved with a message, and we answer every written complaint.</p>
 <p>Failing an amicable solution, the competent courts of Marrakech will have jurisdiction, without prejudice to the protective rules that apply to consumers: a consumer may bring the matter before the court of their domicile or residence, or of the place where the damage occurred, as provided by Law No. 31-08, and a consumer resident in the European Union keeps the protection of the mandatory rules of the country where they live.</p>
 HTML
 				,
 				'fr' => <<<'HTML'
 <h3>1. Qui sommes-nous</h3>
-<p>Ce site est exploité par [Company legal name], [Legal form], immatriculée au registre du commerce de Marrakech sous le numéro [RC number], ICE [ICE number], IF [IF number], dont le siège social est situé [Registered address], Maroc (« Kech Flora », « nous »).</p>
-<p>Contact : [Contact email], [Phone / WhatsApp].</p>
+<p>Ce site est exploité par [yf_store field="legal_name"][yf_store_if field="legal_form"], [yf_store field="legal_form"][/yf_store_if][yf_store_if field="rc"], immatriculée au registre du commerce sous le numéro [yf_store field="rc"][/yf_store_if][yf_store_if field="ice"], ICE [yf_store field="ice"][/yf_store_if][yf_store_if field="if"], IF [yf_store field="if"][/yf_store_if][yf_store_if field="address"], dont l’adresse est [yf_store field="address"][/yf_store_if] ([yf_store_if field="legal_name"]« [yf_store field="name"] », [/yf_store_if]« nous »).</p>
+[yf_store_if field="email|phone"]<p>Contact : [yf_store field="email,phone" link="1"].</p>[/yf_store_if]
 
 <h3>2. Définitions</h3>
 <ul>
@@ -255,7 +256,7 @@ HTML
 <p>Vous pouvez commander sans compte ou en créer un. Vous vous connectez avec un code à usage unique envoyé par WhatsApp ou par e-mail, ou avec un mot de passe, selon les moyens proposés. Gardez vos accès pour vous : les actions effectuées depuis votre compte sont présumées être les vôtres. Nous pouvons suspendre un compte en cas d’usage abusif, de fraude ou de manquement à ces conditions, en vous en indiquant la raison lorsque la loi le permet.</p>
 
 <h3>11. Paiement</h3>
-<p>Le paiement s’effectue en ligne par les moyens proposés au moment de la commande, traités par [Payment provider]. Votre banque peut vous demander de confirmer le paiement (par un code reçu sur votre téléphone, par exemple). Votre commande est préparée dès la confirmation du paiement. Si le paiement échoue, la commande n’est pas confirmée et le créneau n’est pas réservé.</p>
+<p>Le paiement s’effectue en ligne par les moyens proposés au moment de la commande, traités par [yf_store field="payment_provider" fallback="notre prestataire de paiement"]. Votre banque peut vous demander de confirmer le paiement (par un code reçu sur votre téléphone, par exemple). Votre commande est préparée dès la confirmation du paiement. Si le paiement échoue, la commande n’est pas confirmée et le créneau n’est pas réservé.</p>
 <p>Lorsque le paiement à la livraison est proposé, il apparaît au moment de la commande avec ses conditions. Le montant est alors réglé en dirhams au livreur, à la remise de la commande.</p>
 <p>Une facture vous est envoyée par e-mail avec la confirmation de commande ou après la livraison. Si vous commandez pour une société, indiquez-nous sa raison sociale et son ICE lors de la commande (par e-mail ou WhatsApp, avant la livraison) afin qu’ils figurent sur la facture : une facture émise ne peut plus être modifiée.</p>
 
@@ -308,14 +309,14 @@ HTML
 <p>Si une clause de ces conditions est déclarée nulle, les autres clauses restent en vigueur. Le fait de ne pas se prévaloir d’une clause à un moment donné ne vaut pas renonciation à celle-ci.</p>
 
 <h3>25. Droit applicable et litiges</h3>
-<p>Ces conditions sont régies par le droit marocain. En cas de litige, contactez-nous d’abord à [Contact email] ou au [Phone / WhatsApp] : la plupart des problèmes se règlent par un simple message, et nous répondons à chaque réclamation écrite.</p>
+<p>Ces conditions sont régies par le droit marocain. En cas de litige, contactez-nous d’abord[yf_store_if field="email"] à [yf_store field="email" link="1"][/yf_store_if][yf_store_if field="email,whatsapp"] ou[/yf_store_if][yf_store_if field="whatsapp"] sur WhatsApp au [yf_store field="whatsapp" link="1"][/yf_store_if] : la plupart des problèmes se règlent par un simple message, et nous répondons à chaque réclamation écrite.</p>
 <p>À défaut de solution amiable, les tribunaux compétents de Marrakech seront seuls compétents, sans préjudice des règles protectrices applicables aux consommateurs : le consommateur peut saisir le tribunal de son domicile ou de sa résidence, ou du lieu du fait dommageable, comme le prévoit la loi n° 31-08, et le consommateur résidant dans l’Union européenne conserve la protection des règles impératives du pays où il réside.</p>
 HTML
 				,
 				'ar' => <<<'HTML'
 <h3>1. من نحن</h3>
-<p>تستغل هذا الموقع [Company legal name]، [Legal form]، المسجلة في السجل التجاري بمراكش تحت رقم [RC number]، رقم التعريف الموحد [ICE number]، والتعريف الضريبي [IF number]، ومقرها الاجتماعي [Registered address]، المغرب («Kech Flora» أو «نحن»).</p>
-<p>للتواصل: [Contact email]، [Phone / WhatsApp].</p>
+<p>تستغل هذا الموقع [yf_store field="legal_name"][yf_store_if field="legal_form"]، [yf_store field="legal_form"][/yf_store_if][yf_store_if field="rc"]، المسجلة في السجل التجاري تحت رقم [yf_store field="rc"][/yf_store_if][yf_store_if field="ice"]، رقم التعريف الموحد [yf_store field="ice"][/yf_store_if][yf_store_if field="if"]، والتعريف الضريبي [yf_store field="if"][/yf_store_if][yf_store_if field="address"]، وعنوانها [yf_store field="address"][/yf_store_if] ([yf_store_if field="legal_name"]«[yf_store field="name"]» أو [/yf_store_if]«نحن»).</p>
+[yf_store_if field="email|phone"]<p>للتواصل: [yf_store field="email,phone" link="1"].</p>[/yf_store_if]
 
 <h3>2. تعريفات</h3>
 <ul>
@@ -370,7 +371,7 @@ HTML
 <p>يمكنك الطلب دون حساب أو إنشاء حساب. تدخل إليه برمز لمرة واحدة يصلك عبر WhatsApp أو البريد الإلكتروني، أو بكلمة مرور، حسب الوسائل المتاحة. احتفظ بوسائل دخولك لنفسك، فكل ما يتم من حسابك يُفترض أنه صادر عنك. ويحق لنا تعليق أي حساب عند سوء الاستعمال أو الاحتيال أو الإخلال بهذه الشروط، مع إخبارك بالسبب حين يسمح القانون بذلك.</p>
 
 <h3>11. الدفع</h3>
-<p>يتم الدفع عبر الإنترنت بوسائل الدفع المعروضة عند إتمام الطلب، وتتولى [Payment provider] معالجته. وقد يطلب منك بنكك تأكيد العملية (برمز يصلك على هاتفك مثلاً). نبدأ تحضير طلبك بعد تأكيد الدفع. وإذا فشل الدفع، لا يُؤكَّد الطلب ولا تُحجز فترة التوصيل.</p>
+<p>يتم الدفع عبر الإنترنت بوسائل الدفع المعروضة عند إتمام الطلب، ويتولى [yf_store field="payment_provider" fallback="مزوّد الدفع لدينا"] معالجته. وقد يطلب منك بنكك تأكيد العملية (برمز يصلك على هاتفك مثلاً). نبدأ تحضير طلبك بعد تأكيد الدفع. وإذا فشل الدفع، لا يُؤكَّد الطلب ولا تُحجز فترة التوصيل.</p>
 <p>وحين يُتاح الدفع عند التسليم، يظهر عند إتمام الطلب مع شروطه، ويُدفع المبلغ حينها بالدرهم للسائق عند تسليم الطلب.</p>
 <p>تصلك فاتورة عبر البريد الإلكتروني مع تأكيد الطلب أو بعد التوصيل. وإذا كنت تطلب لحساب شركة، فأعطنا اسمها ورقم تعريفها الموحد عند الطلب (عبر البريد الإلكتروني أو WhatsApp، قبل التوصيل) لتظهر في الفاتورة، إذ لا يمكن تعديل الفاتورة بعد إصدارها.</p>
 
@@ -423,7 +424,7 @@ HTML
 <p>إذا اعتُبر أحد بنود هذه الشروط باطلاً، تبقى البنود الأخرى سارية. وعدم تمسكنا ببند ما في وقت معيّن لا يعني تنازلنا عنه.</p>
 
 <h3>25. القانون المطبق والنزاعات</h3>
-<p>تخضع هذه الشروط للقانون المغربي. في حال نزاع، تواصل معنا أولاً على [Contact email] أو [Phone / WhatsApp]، فمعظم المشاكل تُحل برسالة، ونجيب عن كل شكاية مكتوبة.</p>
+<p>تخضع هذه الشروط للقانون المغربي. في حال نزاع، تواصل معنا أولاً[yf_store_if field="email"] على [yf_store field="email" link="1"][/yf_store_if][yf_store_if field="email,whatsapp"] أو[/yf_store_if][yf_store_if field="whatsapp"] عبر WhatsApp على [yf_store field="whatsapp" link="1"][/yf_store_if]، فمعظم المشاكل تُحل برسالة، ونجيب عن كل شكاية مكتوبة.</p>
 <p>وإن تعذر الحل الودي، تختص المحاكم المختصة بمراكش، دون الإخلال بالقواعد الحمائية التي تسري على المستهلكين: إذ يمكن للمستهلك رفع دعواه أمام محكمة موطنه أو محل إقامته أو المكان الذي وقع فيه الضرر، كما ينص القانون رقم 31-08، ويحتفظ المستهلك المقيم في الاتحاد الأوروبي بحماية القواعد الآمرة في بلد إقامته.</p>
 HTML
 				,

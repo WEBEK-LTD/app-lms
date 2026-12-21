@@ -207,9 +207,9 @@ HTML
 				array(
 					'q' => array( 'en' => 'I don’t know what to choose. Can you help?', 'fr' => 'Je ne sais pas quoi choisir. Pouvez-vous m’aider ?', 'ar' => 'لا أعرف ماذا أختار، هل تساعدونني؟' ),
 					'a' => array(
-						'en' => 'Yes. Write to us on WhatsApp at [Phone / WhatsApp] with the occasion, the person and your budget in MAD, and we suggest two or three gifts.',
-						'fr' => 'Oui. Écrivez-nous sur WhatsApp au [Phone / WhatsApp] en précisant l’occasion, la personne et votre budget en MAD : nous vous proposons deux ou trois cadeaux.',
-						'ar' => 'نعم. راسلنا على واتساب على [Phone / WhatsApp] واذكر المناسبة والشخص وميزانيتك بالدرهم، ونقترح عليك هديتين أو ثلاثاً.',
+						'en' => 'Yes. Write to us on WhatsApp[yf_store_if field="whatsapp"] at [yf_store field="whatsapp" link="1"][/yf_store_if] with the occasion, the person and your budget in MAD, and we suggest two or three gifts.',
+						'fr' => 'Oui. Écrivez-nous sur WhatsApp[yf_store_if field="whatsapp"] au [yf_store field="whatsapp" link="1"][/yf_store_if] en précisant l’occasion, la personne et votre budget en MAD : nous vous proposons deux ou trois cadeaux.',
+						'ar' => 'نعم. راسلنا على واتساب[yf_store_if field="whatsapp"] على [yf_store field="whatsapp" link="1"][/yf_store_if] واذكر المناسبة والشخص وميزانيتك بالدرهم، ونقترح عليك هديتين أو ثلاثاً.',
 					),
 				),
 				array(

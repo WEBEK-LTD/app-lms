@@ -3,7 +3,8 @@
  * Majorelle demo page: Accessibility statement.
  *
  * A draft: check it against the live site (and any third-party services you
- * add) before publishing, and fill in the placeholders.
+ * add) before publishing. The shop's contact details come from Flora Admin ›
+ * General › Shop details ([yf_store] tags): a detail left empty is left out.
  *
  * @package YallaFlora
  */
@@ -180,17 +181,18 @@ return array(
 <li><strong>Photo descriptions.</strong> The text alternative of a product photo is the product’s name. It does not describe the colours or the arrangement in detail; the product description does.</li>
 <li><strong>Product texts in some languages.</strong> A few product descriptions exist only in English. On the French and Arabic pages, they are shown in English, and a screen reader may read them with the wrong pronunciation.</li>
 <li><strong>The delivery date and time picker</strong> works with the keyboard, but it is the most complex part of checkout. If it gives you trouble, write to us and we will take the date and the slot with you.</li>
-<li><strong>Payment.</strong> Card payment takes place on a page provided by [Payment provider]. We chose it with care, but we do not control its accessibility.</li>
+<li><strong>Payment.</strong> Card payment takes place on a page provided by [yf_store field="payment_provider" fallback="our payment provider"]. We chose it with care, but we do not control its accessibility.</li>
 <li><strong>Embedded and linked services.</strong> The map on the Contact page and WhatsApp are provided by other companies and follow their own accessibility.</li>
 <li><strong>Older photographs</strong> in the journal may lack a full description.</li>
 </ul>
 
 <h3>5. Other ways to order</h3>
-<p>If any part of the site stops you, you do not have to finish the order online. Write to us or call us and a florist will choose the flowers with you, take the card message word for word, and arrange the delivery:</p>
+<p>If any part of the site stops you, you do not have to finish the order online. Write to us or call us and a florist will choose the flowers with you, take the card message word for word, and arrange the delivery[yf_store_if field="whatsapp|email|address"]:[/yf_store_if][yf_store_if field="whatsapp|email|address" not="1"].[/yf_store_if]</p>
 <ul>
-<li>WhatsApp or phone: [Phone / WhatsApp], every day from 10:00 to 21:00</li>
-<li>Email: [Contact email]</li>
-<li>Address: [Address]</li>
+[yf_store_if field="whatsapp"]<li>WhatsApp: [yf_store field="whatsapp" link="1"], every day from 10:00 to 21:00</li>[/yf_store_if]
+[yf_store_if field="phone"]<li>Phone: [yf_store field="phone" link="1"], at the same hours</li>[/yf_store_if]
+[yf_store_if field="email"]<li>Email: [yf_store field="email" link="1"]</li>[/yf_store_if]
+[yf_store_if field="address"]<li>Address: [yf_store field="address"]</li>[/yf_store_if]
 </ul>
 <p>The same delivery times, prices and promises apply as on the site.</p>
 
@@ -201,7 +203,7 @@ return array(
 <li>what you were trying to do, and what happened;</li>
 <li>the device, browser and, if you use one, the assistive technology (for example VoiceOver, TalkBack, NVDA or a screen magnifier).</li>
 </ul>
-<p>Write to [Contact email] or on WhatsApp at [Phone / WhatsApp]. We will answer, tell you what we can fix and when, and help you place your order in the meantime. You can write to us in English, French or Arabic.</p>
+<p>Write to us[yf_store_if field="email"] at [yf_store field="email" link="1"][/yf_store_if][yf_store_if field="email,whatsapp"] or[/yf_store_if][yf_store_if field="whatsapp"] on WhatsApp at [yf_store field="whatsapp" link="1"][/yf_store_if]. We will answer, tell you what we can fix and when, and help you place your order in the meantime. You can write to us in English, French or Arabic.</p>
 
 <h3>7. How we check</h3>
 <p>When we change the site, we check new pages and features with the keyboard alone, with the screen reader built into our phones, at 200% zoom, with reduced motion switched on, and in Arabic, right to left. We also use automated checking tools, knowing that they find only part of the problems.</p>
@@ -258,7 +260,7 @@ HTML
 <li><strong>La description des photos.</strong> L’alternative textuelle d’une photo de produit est le nom du produit. Elle ne décrit pas en détail les couleurs ni la composition ; la description du produit le fait.</li>
 <li><strong>Les textes de produits dans certaines langues.</strong> Quelques descriptions de produits n’existent qu’en anglais. Sur les pages en français et en arabe, elles s’affichent en anglais, et un lecteur d’écran peut les prononcer de travers.</li>
 <li><strong>Le choix de la date et du créneau de livraison</strong> fonctionne au clavier, mais c’est la partie la plus complexe de la commande. S’il vous pose problème, écrivez-nous : nous prendrons la date et le créneau avec vous.</li>
-<li><strong>Le paiement.</strong> Le paiement par carte se fait sur une page fournie par [Payment provider]. Nous l’avons choisi avec soin, mais nous ne maîtrisons pas son accessibilité.</li>
+<li><strong>Le paiement.</strong> Le paiement par carte se fait sur une page fournie par [yf_store field="payment_provider" fallback="notre prestataire de paiement"]. Nous l’avons choisi avec soin, mais nous ne maîtrisons pas son accessibilité.</li>
 <li><strong>Les services intégrés et liés.</strong> La carte de la page Contact et WhatsApp sont fournis par d’autres sociétés et relèvent de leur propre accessibilité.</li>
 <li><strong>Les photographies plus anciennes</strong> du journal peuvent manquer d’une description complète.</li>
 </ul>
@@ -266,9 +268,10 @@ HTML
 <h3>5. D’autres façons de commander</h3>
 <p>Si une partie du site vous bloque, vous n’êtes pas obligé de terminer la commande en ligne. Écrivez-nous ou appelez-nous : un fleuriste choisira les fleurs avec vous, notera le message de la carte mot pour mot et organisera la livraison.</p>
 <ul>
-<li>WhatsApp ou téléphone : [Phone / WhatsApp], tous les jours de 10 h à 21 h</li>
-<li>E-mail : [Contact email]</li>
-<li>Adresse : [Address]</li>
+[yf_store_if field="whatsapp"]<li>WhatsApp : [yf_store field="whatsapp" link="1"], tous les jours de 10 h à 21 h</li>[/yf_store_if]
+[yf_store_if field="phone"]<li>Téléphone : [yf_store field="phone" link="1"], aux mêmes heures</li>[/yf_store_if]
+[yf_store_if field="email"]<li>E-mail : [yf_store field="email" link="1"]</li>[/yf_store_if]
+[yf_store_if field="address"]<li>Adresse : [yf_store field="address"]</li>[/yf_store_if]
 </ul>
 <p>Les délais, les prix et les engagements sont les mêmes que sur le site.</p>
 
@@ -279,7 +282,7 @@ HTML
 <li>ce que vous essayiez de faire, et ce qui s’est passé ;</li>
 <li>l’appareil, le navigateur et, le cas échéant, la technologie d’assistance (par exemple VoiceOver, TalkBack, NVDA ou une loupe d’écran).</li>
 </ul>
-<p>Écrivez à [Contact email] ou sur WhatsApp au [Phone / WhatsApp]. Nous vous répondrons, vous dirons ce que nous pouvons corriger et quand, et vous aiderons à passer votre commande en attendant. Vous pouvez nous écrire en français, en anglais ou en arabe.</p>
+<p>Écrivez-nous[yf_store_if field="email"] à [yf_store field="email" link="1"][/yf_store_if][yf_store_if field="email,whatsapp"] ou[/yf_store_if][yf_store_if field="whatsapp"] sur WhatsApp au [yf_store field="whatsapp" link="1"][/yf_store_if]. Nous vous répondrons, vous dirons ce que nous pouvons corriger et quand, et vous aiderons à passer votre commande en attendant. Vous pouvez nous écrire en français, en anglais ou en arabe.</p>
 
 <h3>7. Comment nous vérifions</h3>
 <p>Quand nous modifions le site, nous vérifions les nouvelles pages et fonctions au clavier seul, avec le lecteur d’écran intégré à nos téléphones, avec un zoom à 200 %, avec la réduction des mouvements activée, et en arabe, de droite à gauche. Nous utilisons aussi des outils de vérification automatique, en sachant qu’ils ne trouvent qu’une partie des problèmes.</p>
@@ -336,17 +339,18 @@ HTML
 <li><strong>وصف الصور.</strong> البديل النصي لصورة المنتج هو اسمه، ولا يصف الألوان أو التنسيق بالتفصيل، أما وصف المنتج فيفعل ذلك.</li>
 <li><strong>نصوص المنتجات في بعض اللغات.</strong> بعض أوصاف المنتجات متوفرة بالإنجليزية فقط، وتظهر بالإنجليزية في الصفحات العربية والفرنسية، وقد يقرؤها قارئ الشاشة بنطق غير صحيح.</li>
 <li><strong>اختيار تاريخ التوصيل وموعده</strong> يعمل بلوحة المفاتيح، لكنه أعقد جزء في إتمام الطلب. إن واجهتك فيه صعوبة، فراسلنا ونحدّد معك التاريخ والموعد.</li>
-<li><strong>الدفع.</strong> يتمّ الدفع بالبطاقة في صفحة يوفّرها [Payment provider]. اخترناه بعناية، لكننا لا نتحكم في مدى إتاحته.</li>
+<li><strong>الدفع.</strong> يتمّ الدفع بالبطاقة في صفحة يوفّرها [yf_store field="payment_provider" fallback="مزوّد الدفع لدينا"]. اخترناه بعناية، لكننا لا نتحكم في مدى إتاحته.</li>
 <li><strong>الخدمات المدمجة والمرتبطة.</strong> الخريطة في صفحة التواصل وواتساب تقدّمهما شركات أخرى، وتخضعان لمستوى الإتاحة الخاص بها.</li>
 <li><strong>الصور الأقدم</strong> في المدوّنة قد ينقصها وصف كامل.</li>
 </ul>
 
 <h3>5. طرق أخرى للطلب</h3>
-<p>إن أعاقك أي جزء من الموقع، فلست مضطراً إلى إتمام الطلب عبر الإنترنت. راسلنا أو اتصل بنا، فيختار بائع زهور الزهورَ معك، ويدوّن رسالة البطاقة كلمةً كلمة، وينظّم التوصيل:</p>
+<p>إن أعاقك أي جزء من الموقع، فلست مضطراً إلى إتمام الطلب عبر الإنترنت. راسلنا أو اتصل بنا، فيختار بائع زهور الزهورَ معك، ويدوّن رسالة البطاقة كلمةً كلمة، وينظّم التوصيل[yf_store_if field="whatsapp|email|address"]:[/yf_store_if][yf_store_if field="whatsapp|email|address" not="1"].[/yf_store_if]</p>
 <ul>
-<li>واتساب أو الهاتف: [Phone / WhatsApp]، كل يوم من 10:00 إلى 21:00</li>
-<li>البريد الإلكتروني: [Contact email]</li>
-<li>العنوان: [Address]</li>
+[yf_store_if field="whatsapp"]<li>واتساب: [yf_store field="whatsapp" link="1"]، كل يوم من 10:00 إلى 21:00</li>[/yf_store_if]
+[yf_store_if field="phone"]<li>الهاتف: [yf_store field="phone" link="1"]، في المواعيد نفسها</li>[/yf_store_if]
+[yf_store_if field="email"]<li>البريد الإلكتروني: [yf_store field="email" link="1"]</li>[/yf_store_if]
+[yf_store_if field="address"]<li>العنوان: [yf_store field="address"]</li>[/yf_store_if]
 </ul>
 <p>وتنطبق المواعيد والأسعار والالتزامات نفسها المعمول بها في الموقع.</p>
 
@@ -357,7 +361,7 @@ HTML
 <li>ما كنت تحاول فعله، وما الذي حدث؛</li>
 <li>الجهاز والمتصفح، والتقنية المساعدة إن كنت تستعمل واحدة (مثل VoiceOver أو TalkBack أو NVDA أو مكبّر الشاشة).</li>
 </ul>
-<p>راسلنا على [Contact email] أو على واتساب على [Phone / WhatsApp]. سنجيبك، ونخبرك بما يمكننا إصلاحه ومتى، ونساعدك على إتمام طلبك في الأثناء. ويمكنك مراسلتنا بالعربية أو الفرنسية أو الإنجليزية.</p>
+<p>راسلنا[yf_store_if field="email"] على [yf_store field="email" link="1"][/yf_store_if][yf_store_if field="email,whatsapp"] أو[/yf_store_if][yf_store_if field="whatsapp"] على واتساب على [yf_store field="whatsapp" link="1"][/yf_store_if]. سنجيبك، ونخبرك بما يمكننا إصلاحه ومتى، ونساعدك على إتمام طلبك في الأثناء. ويمكنك مراسلتنا بالعربية أو الفرنسية أو الإنجليزية.</p>
 
 <h3>7. كيف نتحقق</h3>
 <p>حين نغيّر الموقع، نتحقق من الصفحات والوظائف الجديدة بلوحة المفاتيح وحدها، وبقارئ الشاشة المدمج في هواتفنا، وبتكبير 200%، ومع تفعيل تقليل الحركة، وبالعربية من اليمين إلى اليسار. ونستعمل أيضاً أدوات فحص آلية، مع علمنا أنها لا تكشف إلا جزءاً من المشكلات.</p>
@@ -379,9 +383,9 @@ HTML
 				'ar' => 'هل {يعيقك} شيء؟',
 			),
 			'body'  => array(
-				'en' => '<p>Tell us at [Contact email] or on WhatsApp at [Phone / WhatsApp]. We will help you order, and fix what we can.</p>',
-				'fr' => '<p>Dites-le-nous à [Contact email] ou sur WhatsApp au [Phone / WhatsApp]. Nous vous aiderons à commander, et corrigerons ce que nous pouvons.</p>',
-				'ar' => '<p>أخبرنا على [Contact email] أو على واتساب على [Phone / WhatsApp]، وسنساعدك على الطلب ونصلح ما نستطيع.</p>',
+				'en' => '<p>Tell us[yf_store_if field="email"] at [yf_store field="email" link="1"][/yf_store_if][yf_store_if field="email,whatsapp"] or[/yf_store_if][yf_store_if field="whatsapp"] on WhatsApp at [yf_store field="whatsapp" link="1"][/yf_store_if]. We will help you order, and fix what we can.</p>',
+				'fr' => '<p>Dites-le-nous[yf_store_if field="email"] à [yf_store field="email" link="1"][/yf_store_if][yf_store_if field="email,whatsapp"] ou[/yf_store_if][yf_store_if field="whatsapp"] sur WhatsApp au [yf_store field="whatsapp" link="1"][/yf_store_if]. Nous vous aiderons à commander, et corrigerons ce que nous pouvons.</p>',
+				'ar' => '<p>أخبرنا[yf_store_if field="email"] على [yf_store field="email" link="1"][/yf_store_if][yf_store_if field="email,whatsapp"] أو[/yf_store_if][yf_store_if field="whatsapp"] على واتساب على [yf_store field="whatsapp" link="1"][/yf_store_if]، وسنساعدك على الطلب ونصلح ما نستطيع.</p>',
 			),
 			'cta'   => array(
 				array(

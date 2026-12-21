@@ -2,8 +2,9 @@
 /**
  * Majorelle demo page: Contact.
  *
- * Replace the bracketed placeholders with the shop's own details; the
- * 'contact' section prints the channels set in Flora Admin › Store.
+ * The shop's details come from Flora Admin › General › Shop details
+ * ([yf_store] tags, left out while empty); the 'contact' section prints the
+ * channels set there too.
  *
  * @package YallaFlora
  */
@@ -112,36 +113,36 @@ return array(
 					'icon'  => 'chat',
 					'title' => array( 'en' => 'WhatsApp', 'fr' => 'WhatsApp', 'ar' => 'واتساب' ),
 					'body'  => array(
-						'en' => '[Phone / WhatsApp]. The fastest. Send photos, a voice note, the address pin.',
-						'fr' => '[Phone / WhatsApp]. Le plus rapide. Envoyez des photos, un message vocal, la localisation.',
-						'ar' => '[Phone / WhatsApp]. الأسرع. أرسلوا الصور أو رسالة صوتية أو موقع العنوان.',
+						'en' => '[yf_store_if field="whatsapp"][yf_store field="whatsapp" link="1"]. [/yf_store_if]The fastest. Send photos, a voice note, the address pin.',
+						'fr' => '[yf_store_if field="whatsapp"][yf_store field="whatsapp" link="1"]. [/yf_store_if]Le plus rapide. Envoyez des photos, un message vocal, la localisation.',
+						'ar' => '[yf_store_if field="whatsapp"][yf_store field="whatsapp" link="1"]. [/yf_store_if]الأسرع. أرسلوا الصور أو رسالة صوتية أو موقع العنوان.',
 					),
 				),
 				array(
 					'icon'  => 'call',
 					'title' => array( 'en' => 'Phone', 'fr' => 'Téléphone', 'ar' => 'الهاتف' ),
 					'body'  => array(
-						'en' => '[Phone / WhatsApp]. For something urgent on the day of delivery.',
-						'fr' => '[Phone / WhatsApp]. Pour une urgence le jour de la livraison.',
-						'ar' => '[Phone / WhatsApp]. لأمر عاجل في يوم التوصيل.',
+						'en' => '[yf_store_if field="phone"][yf_store field="phone" link="1"]. [/yf_store_if]For something urgent on the day of delivery.',
+						'fr' => '[yf_store_if field="phone"][yf_store field="phone" link="1"]. [/yf_store_if]Pour une urgence le jour de la livraison.',
+						'ar' => '[yf_store_if field="phone"][yf_store field="phone" link="1"]. [/yf_store_if]لأمر عاجل في يوم التوصيل.',
 					),
 				),
 				array(
 					'icon'  => 'mail',
 					'title' => array( 'en' => 'Email', 'fr' => 'E-mail', 'ar' => 'البريد الإلكتروني' ),
 					'body'  => array(
-						'en' => '[Contact email]. For quotes, invoices and anything with attachments.',
-						'fr' => '[Contact email]. Pour les devis, les factures et tout ce qui a des pièces jointes.',
-						'ar' => '[Contact email]. لعروض الأسعار والفواتير وكل ما فيه مرفقات.',
+						'en' => '[yf_store_if field="email"][yf_store field="email" link="1"]. [/yf_store_if]For quotes, invoices and anything with attachments.',
+						'fr' => '[yf_store_if field="email"][yf_store field="email" link="1"]. [/yf_store_if]Pour les devis, les factures et tout ce qui a des pièces jointes.',
+						'ar' => '[yf_store_if field="email"][yf_store field="email" link="1"]. [/yf_store_if]لعروض الأسعار والفواتير وكل ما فيه مرفقات.',
 					),
 				),
 				array(
 					'icon'  => 'location_on',
 					'title' => array( 'en' => 'The atelier', 'fr' => 'L’atelier', 'ar' => 'المشغل' ),
 					'body'  => array(
-						'en' => '[Address], Marrakech. Write to us before coming: our florists are at the workbench and our drivers on the road.',
-						'fr' => '[Address], Marrakech. Écrivez-nous avant de passer : nos fleuristes sont à l’établi et nos livreurs sur la route.',
-						'ar' => '[Address]، مراكش. راسلونا قبل المجيء: فمنسّقونا على طاولة العمل وسائقونا على الطريق.',
+						'en' => '[yf_store_if field="address"][yf_store field="address"]. [/yf_store_if]Write to us before coming: our florists are at the workbench and our drivers on the road.',
+						'fr' => '[yf_store_if field="address"][yf_store field="address"]. [/yf_store_if]Écrivez-nous avant de passer : nos fleuristes sont à l’établi et nos livreurs sur la route.',
+						'ar' => '[yf_store_if field="address"][yf_store field="address"]. [/yf_store_if]راسلونا قبل المجيء: فمنسّقونا على طاولة العمل وسائقونا على الطريق.',
 					),
 				),
 			),
@@ -387,9 +388,9 @@ HTML
 						'ar' => 'بمن أتصل لعرس أو طلب كبير؟',
 					),
 					'a' => array(
-						'en' => 'The same team. Send the date, the place, the number of guests or gifts and a rough budget to [Contact email] or on WhatsApp; we usually reply within one working day.',
-						'fr' => 'La même équipe. Envoyez la date, le lieu, le nombre d’invités ou de cadeaux et un budget indicatif à [Contact email] ou sur WhatsApp ; nous répondons en général sous un jour ouvré.',
-						'ar' => 'الفريق نفسه. أرسلوا التاريخ والمكان وعدد الضيوف أو الهدايا وميزانية تقريبية إلى [Contact email] أو على واتساب، ونردّ عادةً خلال يوم عمل واحد.',
+						'en' => 'The same team. Send the date, the place, the number of guests or gifts and a rough budget[yf_store_if field="email"] to [yf_store field="email" link="1"] or[/yf_store_if] on WhatsApp; we usually reply within one working day.',
+						'fr' => 'La même équipe. Envoyez la date, le lieu, le nombre d’invités ou de cadeaux et un budget indicatif[yf_store_if field="email"] à [yf_store field="email" link="1"] ou[/yf_store_if] sur WhatsApp ; nous répondons en général sous un jour ouvré.',
+						'ar' => 'الفريق نفسه. أرسلوا التاريخ والمكان وعدد الضيوف أو الهدايا وميزانية تقريبية[yf_store_if field="email"] إلى [yf_store field="email" link="1"] أو[/yf_store_if] على واتساب، ونردّ عادةً خلال يوم عمل واحد.',
 					),
 				),
 			),

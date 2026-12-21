@@ -994,9 +994,9 @@ HTML
 				'ar' => 'حدّثنا عن {يومك}',
 			),
 			'body'  => array(
-				'en' => '<p>Write to us on WhatsApp at [Phone / WhatsApp] or by email at [Contact email] with the date, the venue, the number of guests, your colours and a rough budget. A florist answers, and the proposal follows within one working day.</p>',
-				'fr' => '<p>Écrivez-nous sur WhatsApp au [Phone / WhatsApp] ou par e-mail à [Contact email] en indiquant la date, le lieu, le nombre d’invités, vos couleurs et un budget approximatif. Un fleuriste vous répond, et la proposition suit sous un jour ouvré.</p>',
-				'ar' => '<p>راسلنا على واتساب على [Phone / WhatsApp] أو بالبريد الإلكتروني على [Contact email] مع التاريخ والمكان وعدد الضيوف وألوانك وميزانية تقريبية. يجيبك بائع زهور، ويصلك الاقتراح خلال يوم عمل واحد.</p>',
+				'en' => '<p>Write to us[yf_store_if field="whatsapp"] on WhatsApp at [yf_store field="whatsapp" link="1"][/yf_store_if][yf_store_if field="whatsapp,email"] or[/yf_store_if][yf_store_if field="email"] by email at [yf_store field="email" link="1"][/yf_store_if] with the date, the venue, the number of guests, your colours and a rough budget. A florist answers, and the proposal follows within one working day.</p>',
+				'fr' => '<p>Écrivez-nous[yf_store_if field="whatsapp"] sur WhatsApp au [yf_store field="whatsapp" link="1"][/yf_store_if][yf_store_if field="whatsapp,email"] ou[/yf_store_if][yf_store_if field="email"] par e-mail à [yf_store field="email" link="1"][/yf_store_if] en indiquant la date, le lieu, le nombre d’invités, vos couleurs et un budget approximatif. Un fleuriste vous répond, et la proposition suit sous un jour ouvré.</p>',
+				'ar' => '<p>راسلنا[yf_store_if field="whatsapp"] على واتساب على [yf_store field="whatsapp" link="1"][/yf_store_if][yf_store_if field="whatsapp,email"] أو[/yf_store_if][yf_store_if field="email"] بالبريد الإلكتروني على [yf_store field="email" link="1"][/yf_store_if] مع التاريخ والمكان وعدد الضيوف وألوانك وميزانية تقريبية. يجيبك بائع زهور، ويصلك الاقتراح خلال يوم عمل واحد.</p>',
 			),
 			'cta'   => array(
 				array(

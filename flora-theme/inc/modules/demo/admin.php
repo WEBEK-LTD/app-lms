@@ -175,7 +175,7 @@ function yf_demo_admin_screen() {
 				</ul>
 				<div class="yl-alert w yf-demo__replace">
 					<?php yf_ui_e_icon( 'info', 17 ); ?>
-					<span><?php esc_html_e( 'Before you open the shop to clients, replace the placeholders in the policies ([Company legal name], [ICE number], [Contact email]…), add your phone and WhatsApp in General, and swap the sample client quotes on the home page for real reviews. docs/CONTENT.md lists every one.', 'yalla-flora' ); ?></span>
+					<span><?php esc_html_e( 'Before you open the shop to clients, fill in your phone, WhatsApp, email, address and legal details in General › Shop details (the policies and the contact page show them and leave out what is empty), and swap the sample client quotes on the home page for real reviews. docs/CONTENT.md lists everything to check.', 'yalla-flora' ); ?></span>
 				</div>
 			</section>
 

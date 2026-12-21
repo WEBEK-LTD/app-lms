@@ -1071,9 +1071,9 @@ HTML
 				'ar' => 'سؤال عن {زهورك}؟',
 			),
 			'body'  => array(
-				'en' => '<p>Send us a photo of the bouquet, the box or the plant on WhatsApp at [Phone / WhatsApp]. A florist looks at it and tells you what to do, every day from 10:00 to 21:00.</p>',
-				'fr' => '<p>Envoyez-nous une photo du bouquet, de la boîte ou de la plante sur WhatsApp au [Phone / WhatsApp]. Un fleuriste la regarde et vous dit quoi faire, tous les jours de 10 h à 21 h.</p>',
-				'ar' => '<p>أرسل لنا صورة الباقة أو العلبة أو النبتة على واتساب على [Phone / WhatsApp]، فيطّلع عليها بائع زهور ويخبرك بما تفعله، كل يوم من 10:00 إلى 21:00.</p>',
+				'en' => '<p>Send us a photo of the bouquet, the box or the plant on WhatsApp[yf_store_if field="whatsapp"] at [yf_store field="whatsapp" link="1"][/yf_store_if]. A florist looks at it and tells you what to do, every day from 10:00 to 21:00.</p>',
+				'fr' => '<p>Envoyez-nous une photo du bouquet, de la boîte ou de la plante sur WhatsApp[yf_store_if field="whatsapp"] au [yf_store field="whatsapp" link="1"][/yf_store_if]. Un fleuriste la regarde et vous dit quoi faire, tous les jours de 10 h à 21 h.</p>',
+				'ar' => '<p>أرسل لنا صورة الباقة أو العلبة أو النبتة على واتساب[yf_store_if field="whatsapp"] على [yf_store field="whatsapp" link="1"][/yf_store_if]، فيطّلع عليها بائع زهور ويخبرك بما تفعله، كل يوم من 10:00 إلى 21:00.</p>',
 			),
 			'cta'   => array(
 				array(

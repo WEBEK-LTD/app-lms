@@ -354,9 +354,9 @@ return array(
 						'ar' => 'كيف يمكنني الدفع؟',
 					),
 					'a' => array(
-						'en' => '<p>The payment methods open to your order are shown at checkout. Online card payments are processed by [Payment provider].</p>',
-						'fr' => '<p>Les moyens de paiement disponibles pour votre commande s’affichent à la commande. Les paiements par carte en ligne sont traités par [Payment provider].</p>',
-						'ar' => '<p>تظهر وسائل الدفع المتاحة لطلبكم عند إتمامه. وتُعالَج المدفوعات بالبطاقة عبر الإنترنت من طرف [Payment provider].</p>',
+						'en' => '<p>The payment methods open to your order are shown at checkout. Online card payments are processed by [yf_store field="payment_provider" fallback="our payment provider"].</p>',
+						'fr' => '<p>Les moyens de paiement disponibles pour votre commande s’affichent à la commande. Les paiements par carte en ligne sont traités par [yf_store field="payment_provider" fallback="notre prestataire de paiement"].</p>',
+						'ar' => '<p>تظهر وسائل الدفع المتاحة لطلبكم عند إتمامه. وتُعالَج المدفوعات بالبطاقة عبر الإنترنت من طرف [yf_store field="payment_provider" fallback="مزوّد الدفع لدينا"].</p>',
 					),
 				),
 				array(
@@ -366,9 +366,9 @@ return array(
 						'ar' => 'هل الدفع بالبطاقة على موقعكم آمن؟',
 					),
 					'a' => array(
-						'en' => '<p>Yes. Your card details go directly to [Payment provider] over a secure connection. We never see or store your card number.</p>',
-						'fr' => '<p>Oui. Vos données de carte sont transmises directement à [Payment provider] par une connexion sécurisée. Nous ne voyons ni ne conservons jamais votre numéro de carte.</p>',
-						'ar' => '<p>نعم. تذهب بيانات بطاقتكم مباشرة إلى [Payment provider] عبر اتصال آمن، ولا نرى رقم بطاقتكم ولا نحتفظ به أبدًا.</p>',
+						'en' => '<p>Yes. Your card details go directly to [yf_store field="payment_provider" fallback="our payment provider"] over a secure connection. We never see or store your card number.</p>',
+						'fr' => '<p>Oui. Vos données de carte sont transmises directement à [yf_store field="payment_provider" fallback="notre prestataire de paiement"] par une connexion sécurisée. Nous ne voyons ni ne conservons jamais votre numéro de carte.</p>',
+						'ar' => '<p>نعم. تذهب بيانات بطاقتكم مباشرة إلى [yf_store field="payment_provider" fallback="مزوّد الدفع لدينا"] عبر اتصال آمن، ولا نرى رقم بطاقتكم ولا نحتفظ به أبدًا.</p>',
 					),
 				),
 				array(
@@ -775,9 +775,9 @@ return array(
 				'ar' => 'ما زال لديكم {سؤال}؟',
 			),
 			'body'  => array(
-				'en' => '<p>A florist answers on WhatsApp every day from 10:00 to 21:00, in English, French or Arabic. Or write to [Contact email].</p>',
-				'fr' => '<p>Un fleuriste répond sur WhatsApp tous les jours de 10 h à 21 h, en français, en anglais ou en arabe. Ou écrivez à [Contact email].</p>',
-				'ar' => '<p>يجيبكم منسّق زهور على واتساب كل يوم من 10:00 إلى 21:00، بالعربية أو الفرنسية أو الإنجليزية. أو اكتبوا إلى [Contact email].</p>',
+				'en' => '<p>A florist answers on WhatsApp every day from 10:00 to 21:00, in English, French or Arabic.[yf_store_if field="email"] Or write to [yf_store field="email" link="1"].[/yf_store_if]</p>',
+				'fr' => '<p>Un fleuriste répond sur WhatsApp tous les jours de 10 h à 21 h, en français, en anglais ou en arabe.[yf_store_if field="email"] Ou écrivez à [yf_store field="email" link="1"].[/yf_store_if]</p>',
+				'ar' => '<p>يجيبكم منسّق زهور على واتساب كل يوم من 10:00 إلى 21:00، بالعربية أو الفرنسية أو الإنجليزية.[yf_store_if field="email"] أو اكتبوا إلى [yf_store field="email" link="1"].[/yf_store_if]</p>',
 			),
 			'image' => 'product:prefer-to-be-pink-bouquet',
 			'cta'   => array(
