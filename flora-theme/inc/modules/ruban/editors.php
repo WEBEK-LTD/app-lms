@@ -372,6 +372,9 @@ function yf_rb_editor_render( $type, array $args ) {
 	if ( ! function_exists( 'yf_rb_state' ) ) {
 		return '';
 	}
+	// The section's script first: a part may hand it data while it draws
+	// (wp_localize_script in home/moments.php).
+	yf_rb_editor_assets( $type );
 	yf_rb_editor_current( yf_rb_editor_overrides( $type, $s ) );
 	add_filter( 'option_' . YF_OPTION, 'yf_rb_editor_option', 99 );
 	$st = yf_rb_state();
@@ -388,7 +391,6 @@ function yf_rb_editor_render( $type, array $args ) {
 	$el               = (string) ( $ctx['el'] ?? '' );
 	$html             = yf_rb_editor_unique_ids( $html, $edit && '' !== $el ? $el : (int) ( $drawn[ $type ] ?? 0 ) );
 	$drawn[ $type ] = (int) ( $drawn[ $type ] ?? 0 ) + 1;
-	yf_rb_editor_assets( $type );
 	$anchor = sanitize_html_class( (string) ( $s['anchor'] ?? '' ) );
 	$away   = ! ( function_exists( 'yf_rb_active' ) && yf_rb_active() );
 	$out    = '<div class="rb rb-ed rb-ed--' . esc_attr( $type ) . ( $edit ? ' rb-ed--edit' : '' ) . ( $away ? ' rb-ed--away' : '' ) . '"' . ( '' !== $anchor ? ' id="' . esc_attr( $anchor ) . '"' : '' ) . ' data-rb-ribbon-root data-rb-runs="' . esc_attr( (string) wp_json_encode( array( 'main' => array( 'media' => 'not all' ) ) ) ) . '"' . ( $edit ? ' data-rb-ed-edit' : '' ) . '>';
