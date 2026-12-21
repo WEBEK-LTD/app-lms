@@ -213,6 +213,99 @@ Fixes from the first sweep:
   - the footer is still Atelier's (stage 3);
   - the reviews and app sections (stage 3).
 
+## Stage 3: reviews, the app, the light footer, phones and RTL
+
+### Sample data (this local site only)
+
+The live sections show only the shop's real data, and the demo import adds
+none. For these pictures the local test site holds **samples**:
+
+- four shop-entered reviews and one WooCommerce review from a verified buyer.
+  Every sample text starts with "[Sample]", "[Exemple]" or "[مثال]";
+- two test store links (App Store and Google Play) that lead nowhere real.
+
+They are not part of the theme, the demo import or any commit.
+
+### Pictures
+
+- `screens/ruban/stage3-reviews-en.jpg`, `stage3-reviews-ar.jpg`: the
+  summary and the deck.
+  - **The summary:** the average and stars, the 5★…1★ bars computed from the
+    ratings, and the source chips with their counts.
+  - **The verified line:** "from verified orders" appears only when every
+    rated review is a verified order. Otherwise it reads "from N reviews".
+  - **The deck:** fanned note cards, the front one tied by the second run's
+    bow, "Bought …" with the product's cut-out, and "Verified order" only for
+    verified buyers.
+- `stage3-app-en.jpg`, `stage3-app-ar.jpg`: the app panel.
+  - The owner's title (default "Send flowers *from your phone*"). The lead
+    and the perks are empty, so they are hidden.
+  - The store buttons are text buttons (no official badge is uploaded).
+  - The QR card points to the `/app` smart link.
+  - The phone, tilted 7°, shows the sentence with the visitor's current
+    answers and the real count, wrapped by the front ribbon, whose bow ties
+    once the wrap has unspooled.
+  - The notification is empty by default, so it is hidden.
+- `stage3-footer-en.jpg`, `stage3-footer-ar.jpg`: the light footer.
+  - The bow sits at the top centre, over the site's name in large type, with
+    the second word in apricot italic. In Arabic, a Latin name keeps the Latin
+    serif.
+  - Then the newsletter, the menu columns (a long menu flows in two), the
+    legal links, the switchers and the payment methods. The payment methods
+    are WooCommerce's enabled gateways; locally that is only "Cash on
+    delivery".
+  - There is no dark block left on the page.
+- `stage3-phones-en-ar.jpg`: reviews (the deck swipes) and the app (store
+  buttons, mini phone, no QR) in EN and AR, then the footer on a phone. The
+  fixed send bar shows over each capture.
+- `stage3-admin-hint.jpg`: what a manager sees where a hidden section would
+  be: a dashed card that only users who can manage options see, linking to
+  the right screen. There is one for reviews and one for the app. Visitors
+  see nothing.
+
+### `YFRibbon.check()`, whole home page
+
+The intent is Nadia · I love you · Guéliz · today 13–16. The same widths
+are checked as in stage 2, plus 768 (40 widths).
+
+| Widths | EN | FR | AR | Overflow |
+|---|---|---|---|---|
+| 1440 → 1024 (every 20 px), 1366, 1280, 1180 | `[]` | `[]` | `[]` | 0 |
+| 900 → 780 (every 20 px), 768 | `[]` | `[]` | `[]` | 0 |
+| 430 → 360 (every 10 px) | `[]` | `[]` | `[]` | 0 |
+
+New runs:
+
+- `rev`: in from the start edge above reviews, ending at the front card's
+  bow (`data-rb-after="rev"`).
+- `app`: down the start side of the app panel, ending at the bottom centre,
+  over the footer's bow.
+- `phone`: the front wrap round the phone, in its own root.
+
+Fixed on the way:
+
+- **768:** two crossings in the moments list. The one-column layout now
+  keeps a 56 px start lane for the ribbon.
+- **Phones:** the core app smart banner now sits at the top on Ruban, clear
+  of the send bar.
+
+### Other checks
+
+- **Hidden states:** with no review and no store link, visitors see neither
+  section, and managers see the two hints.
+- **The smart banner:** with it on and a store link set, it shows on phones
+  after the first screen, can be dismissed, and stays dismissed.
+- **The deck:** arrows, dots, drag and swipe shuffle it, and the live line
+  reads "Review 2 of 5" (FR "Avis 2 sur 5").
+- **Checks:** `php -l`, `node --check`, the DOM-sink check (0) and
+  `bin/build-zip.sh` pass. There are no PHP notices in EN, FR or AR.
+
+### What differs from the pictures
+
+- The review notes and the app's texts in the approved pictures are samples.
+  The live sections use only the shop's own words.
+- The app section has no perks until the owner adds them in Flora Admin ›
+  App, and no notification until one is written in Design › Ruban.
 ## Builders: the home's sections as widgets (stage 5)
 
 Each home section is a section type, `rb-<type>` (`inc/modules/ruban/editors.php`).

@@ -561,3 +561,22 @@ html[dir="rtl"] .rb-card__leaf { border-radius: 26px 200px 26px 200px; }
 	body.rb .yf-totop, body.rb .yf-fx-toggle { display: none !important; }
 	.rb-fxi { display: flex; }
 }
+
+/* A hidden section's hint for the shop's managers (yf_rb_admin_hint()). */
+.rb-hint { position: relative; z-index: 4; max-width: var(--rb-max); margin: 0 auto; padding: 28px var(--rb-gut); }
+.rb-hint__in { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border: 1.5px dashed var(--rb-apricot); border-radius: 18px; background: rgba(255, 255, 255, .7); color: var(--rb-ink2); font: 500 14.5px/1.45 var(--rb-sans); }
+.rb-hint__in > svg { flex: none; color: var(--rb-apricot-deep); }
+.rb-hint p { margin: 0; flex: 1; }
+.rb-hint small { display: block; font: 600 11px var(--rb-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--rb-mute); margin-bottom: 2px; }
+html[dir="rtl"] .rb-hint small { letter-spacing: 0; text-transform: none; font-size: 12px; }
+.rb-hint__go { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--rb-ink); color: #fff; font: 600 13.5px var(--rb-sans); text-decoration: none; }
+@media (max-width: 767px) {
+	.rb-hint { padding: 20px; }
+	.rb-hint__in { flex-wrap: wrap; }
+	.rb-hint__go { width: 100%; justify-content: center; }
+}
+
+/* Phones: the app's smart banner (core app module) sits at the top, clear of the send bar. */
+@media (max-width: 767px) {
+	body.rb .yf-app-bar { top: calc(12px + env(safe-area-inset-top, 0px)); bottom: auto; }
+}

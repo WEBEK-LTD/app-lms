@@ -101,25 +101,20 @@ function yf_rb_colour_family( $id ) {
  * @return array<int,array{slug:string,name:string,count:int}>
  */
 function yf_rb_shop_cats( array $ids, $max = 3 ) {
+	// Words of the occasions' slugs, matched against category slugs: names are
+	// translated, slugs are the same in every language.
 	$skip = array();
 	if ( function_exists( 'yf_send_occasions' ) ) {
-		foreach ( yf_send_occasions() as $slug => $name ) {
-			foreach ( preg_split( '/[\s\-&]+/u', strtolower( $slug . ' ' . $name ) ) as $w ) {
-				if ( mb_strlen( $w ) > 3 ) {
+		foreach ( array_keys( yf_send_occasions() ) as $slug ) {
+			foreach ( preg_split( '/[\s\-_]+/', strtolower( (string) $slug ) ) as $w ) {
+				if ( strlen( $w ) > 3 ) {
 					$skip[] = $w;
 				}
 			}
 		}
 	}
 	$skip[] = 'romantic';
-	if ( function_exists( 'yf_delivery_zones_public' ) ) {
-		foreach ( yf_delivery_zones_public() as $c ) {
-			foreach ( (array) ( $c['children'] ?? array() ) as $city ) {
-				$skip[] = sanitize_title( (string) $city['name'] );
-			}
-		}
-	}
-	$skip  = array_unique( $skip );
+	$skip   = array_unique( $skip );
 	$count = array();
 	$terms = wp_get_object_terms( $ids, 'product_cat', array( 'fields' => 'all_with_object_id' ) );
 	foreach ( (array) $terms as $t ) {
@@ -135,7 +130,11 @@ function yf_rb_shop_cats( array $ids, $max = 3 ) {
 		if ( preg_match( '/(best|same-day|add-to|gift-card|sale|offer|delivery|new-arrival|collection)/', $t->slug ) ) {
 			continue;
 		}
-		$hay = strtolower( $t->slug . ' ' . $t->name );
+		// A delivery city or area, by its zone ids and names in every language.
+		if ( function_exists( 'yf_rb_tags_is_place' ) && yf_rb_tags_is_place( $t ) ) {
+			continue;
+		}
+		$hay = strtolower( (string) $t->slug );
 		$bad = false;
 		foreach ( $skip as $w ) {
 			if ( '' !== $w && false !== strpos( $hay, $w ) ) {
