@@ -36,13 +36,13 @@ $rb_runs    = wp_json_encode(
 		<ul class="rb-adds__list" role="list">
 			<?php foreach ( (array) $args['addons'] as $rb_k => $rb_a ) : ?>
 				<li class="rb-adds__it" style="--k:<?php echo (int) $rb_k; ?>">
-					<label class="rb-add rb-paper" data-rb-hang="adds" data-rb-hole="0.5,0.07">
-						<input class="yf-mk-addon__check rb-add__check" type="checkbox" name="yf_addons[]" value="<?php echo esc_attr( $rb_a->get_id() ); ?>">
-						<span class="rb-hole" aria-hidden="true"></span>
-						<span class="rb-add__img rb-leafthumb"<?php echo yf_rb_pg_tint_attr( $rb_a->get_id() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>><?php echo yf_rb_pg_leaf_img( $rb_a->get_id(), 'sm', array( 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></span>
-						<span class="rb-add__name"><?php echo esc_html( $rb_a->get_name() ); ?></span>
-						<span class="rb-add__price">+&nbsp;<?php echo wp_kses_post( $rb_a->get_price_html() ); ?></span>
-						<span class="rb-add__tick" aria-hidden="true"><?php yf_e_icon( 'check', 16 ); ?></span>
+					<label class="rb-adtag rb-paper" data-rb-hang="adds" data-rb-punch="0.5,0.07">
+						<input class="yf-mk-addon__check rb-adtag__check" type="checkbox" name="yf_addons[]" value="<?php echo esc_attr( $rb_a->get_id() ); ?>">
+						<span class="rb-punch" aria-hidden="true"></span>
+						<span class="rb-adtag__img rb-leafthumb"<?php echo yf_rb_pg_tint_attr( $rb_a->get_id() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>><?php echo yf_rb_pg_leaf_img( $rb_a->get_id(), 'sm', array( 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></span>
+						<span class="rb-adtag__name"><?php echo esc_html( $rb_a->get_name() ); ?></span>
+						<span class="rb-adtag__price">+&nbsp;<?php echo wp_kses_post( $rb_a->get_price_html() ); ?></span>
+						<span class="rb-adtag__tick" aria-hidden="true"><?php yf_e_icon( 'check', 16 ); ?></span>
 					</label>
 				</li>
 			<?php endforeach; ?>

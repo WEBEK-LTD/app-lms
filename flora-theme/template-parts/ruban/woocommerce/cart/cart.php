@@ -186,7 +186,7 @@ $rb_runs  = yf_on( 'ruban.ribbon' ) ? wp_json_encode( array( 'bk' => array( 'not
 		$rb_cs  = $rb_ids ? yf_rb_pg_cards( $rb_ids ) : '';
 		if ( '' !== $rb_cs ) :
 			?>
-			<section class="rb-pg__sec rb-more" aria-labelledby="rb-more-t">
+			<section class="rb-pg__sec rb-bk-more" aria-labelledby="rb-more-t">
 				<div class="rb-sh">
 					<div>
 						<?php echo yf_rb_pg_kick( __( 'Delivered together', 'yalla-flora' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>

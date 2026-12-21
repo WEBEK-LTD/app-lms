@@ -75,7 +75,7 @@ $rb_date    = $order->get_date_created();
 		</h1>
 		<div class="rb-ty__box" data-rb-untie>
 			<div class="rb-ty__paper rb-paper">
-				<span class="rb-hole" aria-hidden="true"></span>
+				<span class="rb-punch" aria-hidden="true"></span>
 				<p class="rb-ty__k"><?php esc_html_e( 'Order number', 'yalla-flora' ); ?></p>
 				<p class="rb-ty__no"><bdi><?php echo esc_html( $order->get_order_number() ); ?></bdi></p>
 				<?php if ( $rb_date ) : ?>

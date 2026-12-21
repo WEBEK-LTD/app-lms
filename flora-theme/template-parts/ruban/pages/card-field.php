@@ -17,7 +17,7 @@ $rb_sugg = yf_rb_pg_card_suggestion();
 $rb_name = (string) yf_rb_state()['intent']['name'];
 ?>
 <div class="rb-cardf rb-paper" data-rb-cardf>
-	<span class="rb-hole" aria-hidden="true"></span>
+	<span class="rb-punch" aria-hidden="true"></span>
 	<label class="rb-cardf__k" for="rb-card-msg">
 		<?php
 		echo esc_html(

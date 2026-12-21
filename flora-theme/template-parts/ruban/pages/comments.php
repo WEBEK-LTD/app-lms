@@ -13,10 +13,10 @@ if ( post_password_required() ) {
 }
 $rb_n = (int) get_comments_number();
 ?>
-<section class="rb-notes" id="comments" aria-labelledby="rb-notes-t">
+<section class="rb-cnotes" id="comments" aria-labelledby="rb-notes-t">
 	<?php if ( have_comments() ) : ?>
-		<h2 class="rb-notes__t" id="rb-notes-t"><?php echo yf_rb_two_tone( sprintf( /* translators: %s: number of notes */ _n( '%s note from a {reader}', '%s notes from {readers}', $rb_n, 'yalla-flora' ), yf_num( $rb_n ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></h2>
-		<ol class="rb-notes__list">
+		<h2 class="rb-cnotes__t" id="rb-notes-t"><?php echo yf_rb_two_tone( sprintf( /* translators: %s: number of notes */ _n( '%s note from a {reader}', '%s notes from {readers}', $rb_n, 'yalla-flora' ), yf_num( $rb_n ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></h2>
+		<ol class="rb-cnotes__list">
 			<?php
 			wp_list_comments(
 				array(
@@ -26,13 +26,13 @@ $rb_n = (int) get_comments_number();
 					'callback'    => static function ( $c, $a, $depth ) {
 						$name = get_comment_author( $c );
 						?>
-						<li id="comment-<?php comment_ID(); ?>" <?php comment_class( 'rb-note rb-paper', $c ); ?>>
-							<span class="rb-note__seal" aria-hidden="true"><?php echo esc_html( mb_strtoupper( mb_substr( $name, 0, 1 ) ) ); ?></span>
-							<p class="rb-note__who"><b><?php echo esc_html( $name ); ?></b> · <time datetime="<?php echo esc_attr( get_comment_date( 'c', $c ) ); ?>"><?php echo esc_html( get_comment_date( '', $c ) ); ?></time></p>
+						<li id="comment-<?php comment_ID(); ?>" <?php comment_class( 'rb-cnote rb-paper', $c ); ?>>
+							<span class="rb-cnote__seal" aria-hidden="true"><?php echo esc_html( mb_strtoupper( mb_substr( $name, 0, 1 ) ) ); ?></span>
+							<p class="rb-cnote__who"><b><?php echo esc_html( $name ); ?></b> · <time datetime="<?php echo esc_attr( get_comment_date( 'c', $c ) ); ?>"><?php echo esc_html( get_comment_date( '', $c ) ); ?></time></p>
 							<?php if ( '0' === (string) $c->comment_approved ) : ?>
-								<p class="rb-note__wait"><?php esc_html_e( 'Your note is waiting to be approved.', 'yalla-flora' ); ?></p>
+								<p class="rb-cnote__wait"><?php esc_html_e( 'Your note is waiting to be approved.', 'yalla-flora' ); ?></p>
 							<?php endif; ?>
-							<div class="rb-note__x"><?php comment_text( $c ); ?></div>
+							<div class="rb-cnote__x"><?php comment_text( $c ); ?></div>
 							<?php
 							comment_reply_link(
 								array_merge(
@@ -67,7 +67,7 @@ $rb_n = (int) get_comments_number();
 			),
 			'comment_notes_before' => '<p class="comment-notes">' . esc_html__( 'Your email address stays private.', 'yalla-flora' ) . '</p>',
 			'title_reply'          => __( 'Leave a note', 'yalla-flora' ),
-			'title_reply_before'   => '<h2 id="reply-title" class="comment-reply-title rb-notes__t">',
+			'title_reply_before'   => '<h2 id="reply-title" class="comment-reply-title rb-cnotes__t">',
 			'title_reply_after'    => '</h2>',
 			'class_submit'         => 'submit rb-btn rb-btn--ink',
 			'label_submit'         => __( 'Post the note', 'yalla-flora' ),

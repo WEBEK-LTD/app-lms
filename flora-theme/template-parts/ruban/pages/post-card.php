@@ -24,7 +24,7 @@ $rb_min = yf_rb_pg_read_minutes( $rb_p->ID );
 			<?php echo get_the_post_thumbnail( $rb_p, 'large', array( 'loading' => $rb_k > 2 ? 'lazy' : 'eager', 'alt' => '' ) ); ?>
 		</a>
 	<?php else : ?>
-		<span class="rb-hole" aria-hidden="true"></span>
+		<span class="rb-punch" aria-hidden="true"></span>
 	<?php endif; ?>
 	<?php if ( 'post' === $rb_p->post_type ) : ?>
 	<p class="rb-post__m">

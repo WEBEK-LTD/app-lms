@@ -27,7 +27,7 @@ $rb_q   = array(
 );
 ?>
 <section class="rb-for rb-paper is-<?php echo esc_attr( $rb_f['state'] ); ?>" data-rb-for="<?php echo (int) $rb_p->get_id(); ?>" aria-labelledby="rb-for-t">
-	<span class="rb-hole" aria-hidden="true"></span>
+	<span class="rb-punch" aria-hidden="true"></span>
 	<div class="rb-for__ask" data-rb-for-ask<?php echo $rb_ask ? '' : ' hidden'; ?>>
 		<p class="rb-for__k"><?php esc_html_e( 'Sending it?', 'yalla-flora' ); ?></p>
 		<h2 class="rb-for__t" id="rb-for-t"><?php echo yf_rb_two_tone( __( 'Who is it {for}, where and when?', 'yalla-flora' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></h2>

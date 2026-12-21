@@ -47,7 +47,7 @@ $rb_n = (int) $wp_query->found_posts;
 	</header>
 	<?php if ( $rb_prods && yf_wc() ) : ?>
 		<section class="rb-pg__sec rb-search__gifts" aria-label="<?php esc_attr_e( 'Gifts', 'yalla-flora' ); ?>">
-			<div class="rb-grid"><?php echo yf_rb_pg_cards( $rb_prods, 48 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></div>
+			<div class="rb-sgrid"><?php echo yf_rb_pg_cards( $rb_prods, 48 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></div>
 		</section>
 	<?php endif; ?>
 	<?php if ( $rb_other ) : ?>

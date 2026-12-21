@@ -34,11 +34,11 @@ do_action( 'woocommerce_before_customer_login_form' ); // phpcs:ignore WordPress
 			<span class="rb-petal rb-petal--<?php echo (int) $rb_i; ?>"></span>
 		<?php endfor; ?>
 		<?php if ( '' !== $rb_line ) : ?>
-			<p class="rb-in__note rb-paper"><span class="rb-hole"></span><?php echo esc_html( $rb_line ); ?></p>
+			<p class="rb-in__note rb-paper"><span class="rb-punch"></span><?php echo esc_html( $rb_line ); ?></p>
 		<?php endif; ?>
 	</div>
 	<div class="rb-in__panel rb-paper">
-		<span class="rb-hole" aria-hidden="true"></span>
+		<span class="rb-punch" aria-hidden="true"></span>
 		<?php
 		yf_auth_panel(
 			array(

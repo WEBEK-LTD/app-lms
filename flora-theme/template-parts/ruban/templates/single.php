@@ -64,7 +64,7 @@ while ( have_posts() ) :
 			$rb_tags = get_the_tags();
 			if ( $rb_tags ) :
 				?>
-				<ul class="rb-tags" aria-label="<?php esc_attr_e( 'Tags', 'yalla-flora' ); ?>">
+				<ul class="rb-post__tags" aria-label="<?php esc_attr_e( 'Tags', 'yalla-flora' ); ?>">
 					<?php foreach ( $rb_tags as $rb_t ) : ?>
 						<li><a href="<?php echo esc_url( get_tag_link( $rb_t ) ); ?>"><?php echo esc_html( $rb_t->name ); ?></a></li>
 					<?php endforeach; ?>
