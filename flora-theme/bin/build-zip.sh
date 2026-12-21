@@ -15,7 +15,8 @@ fi
 
 CHECK="$THEME_DIR/../lms-plugin/bin/check-dom-sinks.py"
 if [ -f "$CHECK" ] && command -v python3 >/dev/null 2>&1; then
-	python3 -I "$CHECK" "$THEME_DIR/assets/js" >/dev/null || { python3 -I "$CHECK" "$THEME_DIR/assets/js" >&2; echo "DOM sink check failed." >&2; exit 1; }
+	# Every script the theme ships: all of assets/ (each template's folder too) and the Yalla Editor's.
+	python3 -I "$CHECK" "$THEME_DIR/assets" "$THEME_DIR/yalla-editor/assets" >/dev/null || { python3 -I "$CHECK" "$THEME_DIR/assets" "$THEME_DIR/yalla-editor/assets" >&2; echo "DOM sink check failed." >&2; exit 1; }
 fi
 
 STAGE=$(mktemp -d)

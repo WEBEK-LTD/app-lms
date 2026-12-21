@@ -36,6 +36,14 @@
 	function $(s, c) { return (c || d).querySelector(s); }
 	function $$(s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); }
 	function on(el, ev, fn, opt) { if (el) { el.addEventListener(ev, fn, opt || false); } }
+	// Only http(s) addresses, absolute or relative to the page, go into a picture or the address bar.
+	function safeUrl(u) {
+		if (typeof u !== 'string' || '' === u) { return ''; }
+		try {
+			var x = new URL(u, w.location.href);
+			return 'https:' === x.protocol || 'http:' === x.protocol ? x.href : '';
+		} catch (e) { return ''; }
+	}
 	function el(tag, cls, text) { var e = d.createElement(tag); if (cls) { e.className = cls; } if (text !== undefined && text !== null) { e.textContent = text; } return e; }
 	function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 	function inView(node, fn, opt) {
@@ -91,8 +99,8 @@
 			x = e.clientX; y = e.clientY;
 			var t = e.target.closest ? e.target.closest('[data-mj-cursor]') : null;
 			if (t) {
-				var k = t.getAttribute('data-mj-cursor');
-				cur.textContent = labels[k] || k;
+				var key = t.getAttribute('data-mj-cursor');
+				cur.textContent = labels[key] || key;
 				cur.style.transform = 'translate(' + x + 'px,' + y + 'px)';
 				cur.classList.add('is-on');
 			} else {
@@ -223,7 +231,7 @@
 			jobs.push(function () {
 				px += (tx - px) * 0.12; py += (ty - py) * 0.12; rot += (rotT - rot) * 0.15;
 				layers.forEach(function (l) {
-					var k = parseFloat(l.getAttribute('data-mj-depth')) || 0.5;
+					var k = Number(l.getAttribute('data-mj-depth')) || 0.5;
 					l.style.setProperty('--px', (px * k * 40).toFixed(1) + 'px');
 					l.style.setProperty('--py', (py * k * 30).toFixed(1) + 'px');
 					if (l.classList.contains('mj-stage__giant')) { l.style.transform = 'translate3d(' + (px * -18).toFixed(1) + 'px,' + (py * -10).toFixed(1) + 'px,0)'; }
@@ -487,8 +495,14 @@
 
 	/* ── The ring of every product ──────────────────────────────── */
 	function ring(r) {
-		var data;
-		try { data = JSON.parse($('[data-mj-ring-data]', r).textContent || '[]'); } catch (e) { data = []; }
+		var raw;
+		try { raw = JSON.parse($('[data-mj-ring-data]', r).textContent || '[]'); } catch (e) { raw = []; }
+		// Pictures and links leave the page's own data only as http(s) addresses.
+		var data = (Array.isArray(raw) ? raw : []).filter(function (it) { return it && 'object' === typeof it; }).map(function (it) {
+			it.img = safeUrl(it.img);
+			it.link = safeUrl(it.link);
+			return it;
+		});
 		var N = data.length;
 		if (N < 3) { return; }
 		var sec = r.closest('.mj-ringsec') || r.parentNode;
@@ -549,7 +563,7 @@
 					s.b.setAttribute('data-k', k);
 				}
 				// Pictures load only near the front.
-				if (!s.img.getAttribute('src') && Math.abs(rel) < 7) { s.img.src = data[k].img; }
+				if (!s.img.getAttribute('src') && data[k].img && Math.abs(rel) < 7) { s.img.src = data[k].img; }
 				// A wide, shallow ellipse: the full width across, little depth.
 				var x = Math.sin(rad) * R, z = (Math.cos(rad) - 1) * (narrow ? R : Math.min(R, 260));
 				// Front about 280 px tall, its neighbours about 200, the next ones smaller.
@@ -595,7 +609,7 @@
 				var k = parseInt(e.target.closest('.mj-ring__item').getAttribute('data-k'), 10);
 				var delta = k - wrap(Math.round(pos));
 				if (delta > N / 2) { delta -= N; } else if (delta < -N / 2) { delta += N; }
-				if (delta === 0) { location.href = data[k].link; return; }
+				if (delta === 0) { if (data[k].link) { location.href = data[k].link; } return; }
 				target = Math.round(pos) + delta; vel = 0;
 			} else if (Math.abs(vel) < 0.01) {
 				target = Math.round(pos);
@@ -610,7 +624,7 @@
 		on(r, 'keydown', function (e) {
 			if (e.key === 'ArrowRight') { nudge(rtl ? -1 : 1); e.preventDefault(); }
 			if (e.key === 'ArrowLeft') { nudge(rtl ? 1 : -1); e.preventDefault(); }
-			if (e.key === 'Enter') { location.href = data[wrap(Math.round(pos))].link; }
+			if (e.key === 'Enter' && data[wrap(Math.round(pos))].link) { location.href = data[wrap(Math.round(pos))].link; }
 		});
 		draw();
 	}
@@ -1204,12 +1218,13 @@
 			var img = $('img', obj);
 			if (!img) { return; }
 			if (!img.getAttribute('data-src0')) { img.setAttribute('data-src0', img.currentSrc || img.src); img.setAttribute('data-srcset0', img.getAttribute('srcset') || ''); }
-			if (v.image && v.image.src && v.image_id && String(v.image_id) !== String(obj.getAttribute('data-att') || '')) {
+			var vsrc = v.image ? safeUrl(v.image.src) : '';
+			if (vsrc && v.image_id && String(v.image_id) !== String(obj.getAttribute('data-att') || '')) {
 				img.removeAttribute('srcset');
-				img.src = v.image.src;
+				img.src = vsrc;
 				obj.classList.add('is-photo');
 			} else {
-				img.src = img.getAttribute('data-src0');
+				img.src = safeUrl(img.getAttribute('data-src0'));
 				if (img.getAttribute('data-srcset0')) { img.setAttribute('srcset', img.getAttribute('data-srcset0')); }
 				obj.classList.remove('is-photo');
 			}

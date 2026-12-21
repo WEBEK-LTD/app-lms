@@ -24,6 +24,14 @@
 	function $$(s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); }
 	function on(el, ev, fn, opt) { if (el) { el.addEventListener(ev, fn, opt || false); } }
 	function ready(fn) { if (d.readyState !== 'loading') { fn(); } else { on(d, 'DOMContentLoaded', fn); } }
+	// Only http(s) addresses, absolute or relative to the page, go into a picture or the address bar.
+	function safeUrl(u) {
+		if (typeof u !== 'string' || '' === u) { return ''; }
+		try {
+			var x = new URL(u, w.location.href);
+			return 'https:' === x.protocol || 'http:' === x.protocol ? x.href : '';
+		} catch (e) { return ''; }
+	}
 
 	/* ── Header: the floating glass bar, the clock, the footer sweep ─ */
 	function header() {
@@ -105,7 +113,7 @@
 			var img = $('img', frame);
 			var current = null;
 			var show = function (a) {
-				var src = a.getAttribute('data-mj-img');
+				var src = safeUrl(a.getAttribute('data-mj-img'));
 				if (!src || a === current) { return; }
 				if (current) { current.classList.remove('is-shown'); }
 				current = a;
@@ -364,7 +372,8 @@
 					e.preventDefault();
 					if (!box || !w.YF) { return; }
 					var inner = $('.mj-lightbox__img', box);
-					if (inner) { inner.src = b.getAttribute('href'); }
+					var full = safeUrl(b.getAttribute('href'));
+					if (inner && full) { inner.src = full; }
 					w.YF.open(box, b);
 				});
 			});
@@ -376,11 +385,12 @@
 				on(form, 'yf:variation', function (e) {
 					var v = e.detail || {};
 					if (!first || !orig) { return; }
-					if (v.image && v.image.src) {
-						first.src = v.image.src;
+					var vsrc = v.image ? safeUrl(v.image.src) : '';
+					if (vsrc) {
+						first.src = vsrc;
 						if (v.image.srcset) { first.setAttribute('srcset', v.image.srcset); } else { first.removeAttribute('srcset'); }
 					} else {
-						first.src = orig.src;
+						first.src = safeUrl(orig.src);
 						if (orig.srcset) { first.setAttribute('srcset', orig.srcset); }
 					}
 					show(0);
@@ -608,7 +618,7 @@
 			$$('[data-mj-hover-img]', list).forEach(function (row) {
 				on(row, 'pointerenter', function () {
 					if (!fine) { return; }
-					var src = row.getAttribute('data-mj-hover-img');
+					var src = safeUrl(row.getAttribute('data-mj-hover-img'));
 					if (!img) { img = d.createElement('img'); img.alt = ''; fig.appendChild(img); }
 					if (src && img.getAttribute('src') !== src) { img.src = src; }
 					img.className = row.getAttribute('data-mj-hover-tone') === 'light' ? 'mj-tone-light' : '';
