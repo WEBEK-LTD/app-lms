@@ -3,7 +3,7 @@ Contributors: yallapp
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,23 @@ Yes. Orders keep the same delivery, sender, recipient and gift-message fields, a
 Products, categories and pages have French and Arabic tabs in their edit screens. Theme texts are in languages/ (fr_FR and ar) and can be changed in Flora Admin › Languages › Strings.
 
 == Changelog ==
+
+= 1.2.0 =
+* A fourth template, Ruban, chosen in Flora Admin › Design › Template: one satin ribbon runs through every page and ties the gift together. The home asks who the flowers are for, then shows what can arrive in time: moments, a card that writes itself, gift tags, flash sales and offers, best sellers on hatbox pedestals, every gift with live delivery times, customer reviews and the app. The product, basket, checkout, thank-you, account, journal and policy pages are drawn in the same hand, above a light footer.
+* Flora Admin › Design › Ruban: the colours, the ribbon, the sentence and the names it tries, each occasion's words, the gift on the stage, the eight collection tags, the flash band, the best sellers' podium, the gifts per pull and the app's texts.
+* Ruban's home sections are also Yalla Editor and Elementor widgets (in the Flower shop group), on any template, each with its own overrides.
+* Reviews and the app: the reviews are WooCommerce product reviews and the ones the shop enters in Flora Admin › Reviews (never invented), and the app section, the /app link and the phone banner appear once a store link is set. In Ruban, until then, only the shop's managers see a note where each section will appear.
+* Demo: Flora Admin › Demo offers a Ruban import (every product, every page and the journal, then the shop switched to Ruban) and selects the active template's full import. WordPress's sample post no longer opens the journal.
+* Legal pages carry the shop's own details (name, legal form, registration numbers, providers) from Flora Admin, not bracket placeholders.
+* Checkout: the day and time picker counts the basket's preparation time. The delivery line says "Free" when it is, and it and the field labels follow the visitor's language.
+* Delivery slots count only the day's own orders, on both WooCommerce order storages.
+* Free gift lines no longer count as sales, so best sellers show what customers bought.
+* The free-delivery band hides when the chosen area already delivers free.
+* WooCommerce in French and Arabic: the basket, coupon, stock and required-option messages, and the product review form with its ratings.
+* French and Arabic: product descriptions in the visitor's language, the day first in longer date formats, the Arabic comma in delivery details, phone numbers and emails left to right on Arabic pages, and one set of Arabic month names.
+* Majorelle: the ring and the flash band no longer disappear after a demo import.
+* Festive effects: the snow on a sticky header moves with it.
+* Security: every shipped script is checked for unsafe HTML before the zip is built, and Majorelle's pictures and links accept only http(s) addresses.
 
 = 1.1.0 =
 * Two new templates beside Atelier, switched in Flora Admin › Layout: Majorelle (a light stage where every product stands as a cut-out, with glass, giant type and motion) and Herbier (a sunlit greenhouse whose sky follows the hour, with the whole catalogue in one colour bloom).
