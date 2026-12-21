@@ -142,7 +142,7 @@ function yf_admin_dashboard() {
 				array( function_exists( 'yalla_theme_licensed' ) && yalla_theme_licensed(), __( 'Theme activated with your Yallapp code', 'yalla-flora' ), admin_url( 'themes.php?page=' . YALLA_THEME_LIC_PAGE ) ),
 				array( (bool) yf_data( 'zones', array() ), __( 'Delivery zones and prices', 'yalla-flora' ), yf_admin_url( 'delivery' ) ),
 				array( '' !== (string) yf_opt( 'mail.smtp_host', '' ), __( 'Email sending (SMTP)', 'yalla-flora' ), yf_admin_url( 'mail' ) ),
-				array( '' !== (string) yf_opt( 'auth.waabek_key', '' ), __( 'WhatsApp sign-in (Waabek key)', 'yalla-flora' ), yf_admin_url( 'auth' ) ),
+				array( function_exists( 'yf_auth_whatsapp_ready' ) ? yf_auth_whatsapp_ready() : '' !== (string) yf_opt( 'auth.waabek_key', '' ), __( 'WhatsApp sign-in (Waabek key)', 'yalla-flora' ), yf_admin_url( 'auth' ) ),
 				array( (bool) get_option( 'yf_demo_imported' ), __( 'Demo content imported', 'yalla-flora' ), yf_admin_url( 'demo' ) ),
 			);
 			foreach ( $checks as $c ) :
