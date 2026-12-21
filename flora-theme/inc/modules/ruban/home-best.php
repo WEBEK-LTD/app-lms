@@ -41,9 +41,14 @@ function yf_rb_best( $n = 9 ) {
 			return $s ? $s : ( ( $ix['menu'][ $x ] ?? 0 ) <=> ( $ix['menu'][ $y ] ?? 0 ) );
 		}
 	);
+	// The podium's source (Design › Ruban): sales then the category (auto), sales only, or the category only.
+	$src = (string) yf_opt( 'ruban.podium', 'auto' );
+	if ( 'category' === $src ) {
+		$list = array();
+	}
 	$by = $list ? 'sales' : 'category';
 	// …then the "best sellers" category, in its own order.
-	$cat = array_values( array_diff( array_intersect( $ids, $ix['best'] ), $list ) );
+	$cat = 'sales' === $src && $list ? array() : array_values( array_diff( array_intersect( $ids, $ix['best'] ), $list ) );
 	usort(
 		$cat,
 		static function ( $x, $y ) use ( $ix ) {

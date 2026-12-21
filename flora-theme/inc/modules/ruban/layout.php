@@ -311,3 +311,24 @@ function yf_rb_tick( $s ) {
 	return sprintf( __( '%1$sh %2$sm %3$ss', 'yalla-flora' ), (int) floor( $s / 3600 ), (int) floor( $s % 3600 / 60 ), str_pad( (string) ( $s % 60 ), 2, '0', STR_PAD_LEFT ) );
 }
 
+
+/**
+ * A hidden section's hint, for the shop's managers only: a slim dashed card
+ * where the section will show, saying what makes it appear and linking to
+ * the screen that does it. Never drawn for visitors.
+ *
+ * @param string $text  What makes the section appear.
+ * @param string $url   The Flora Admin screen.
+ * @param string $label The link's words.
+ * @return string Safe HTML ('' for anyone who can't manage options).
+ */
+function yf_rb_admin_hint( $text, $url, $label ) {
+	if ( ! is_user_logged_in() || ! current_user_can( 'manage_options' ) ) {
+		return '';
+	}
+	return '<aside class="rb-hint" aria-label="' . esc_attr__( 'Note for the shop’s managers', 'yalla-flora' ) . '"><div class="rb-hint__in">'
+		. yf_icon( 'visibility_off', 20 )
+		. '<p><small>' . esc_html__( 'Only you see this note', 'yalla-flora' ) . '</small>' . esc_html( $text ) . '</p>'
+		. '<a class="rb-hint__go" href="' . esc_url( $url ) . '">' . esc_html( $label ) . yf_icon( yf_rtl() ? 'arrow_back' : 'arrow_forward', 18 ) . '</a>'
+		. '</div></aside>';
+}

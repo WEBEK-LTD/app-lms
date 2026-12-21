@@ -111,10 +111,13 @@ function yf_rb_offers() {
  * @return array|null {sale, band[], offers[]}
  */
 function yf_rb_flash_data() {
-	static $cache = null;
-	if ( null !== $cache ) {
-		return $cache ? $cache : null;
+	// Cached per band setting: two flash sections on one page may set it differently.
+	static $memo = array();
+	$band_opt    = (string) yf_opt( 'ruban.flash_band', 'offer' );
+	if ( isset( $memo[ $band_opt ] ) ) {
+		return $memo[ $band_opt ] ? $memo[ $band_opt ] : null;
 	}
+	$cache = &$memo[ $band_opt ];
 	$sale   = yf_rb_flash_sale();
 	$offers = yf_rb_offers();
 	$band   = array();
@@ -130,8 +133,8 @@ function yf_rb_flash_data() {
 				$sale['end'] ? sprintf( __( 'ends %s', 'yalla-flora' ), wp_date( __( 'D j M, H:i', 'yalla-flora' ), $sale['end'] ) ) : '',
 			)
 		);
-	} elseif ( $offers ) {
-		// No sale: the first shop-wide offer runs on the band.
+	} elseif ( $offers && 'none' !== $band_opt ) {
+		// No sale: the first shop-wide offer runs on the band (Design › Ruban can leave it off).
 		$band = array_filter( array( $offers[0]['title'], $offers[0]['text'] ) );
 	}
 	if ( ! $sale && ! $offers ) {

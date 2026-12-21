@@ -10,10 +10,212 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Domain: yalla-flora\n"
 
+#: inc/modules/ruban/admin.php:21
+msgid "Automatic: the best seller that can arrive soonest"
+msgstr "Automatique : la meilleure vente qui peut arriver le plus tôt"
+
+#. translators: 1: category name, 2: number of products
+#: inc/modules/ruban/admin.php:61
+#, php-format
+msgid "%1$s (%2$d)"
+msgstr "%1$s (%2$d)"
+
+#: inc/modules/ruban/admin.php:104
+msgid "Lilac mist, plum ink and the apricot satin of the ribbon. Always light."
+msgstr "Brume lilas, encre prune et le satin abricot du ruban. Toujours clair."
+
+#: inc/modules/ruban/admin.php:106
+msgid "Mist (page)"
+msgstr "Brume (page)"
+
+#: inc/modules/ruban/admin.php:107
+msgid "Paper (cards)"
+msgstr "Papier (cartes)"
+
+#: inc/modules/ruban/admin.php:108
+msgid "Lilac (tracks, bars)"
+msgstr "Lilas (pistes, barres)"
+
+#: inc/modules/ruban/admin.php:109
+msgid "Text, the send bar and dark buttons."
+msgstr "Le texte, la barre d’envoi et les boutons foncés."
+
+#: inc/modules/ruban/admin.php:110
+msgid "Soft ink"
+msgstr "Encre douce"
+
+#: inc/modules/ruban/admin.php:111
+msgid "Quiet text"
+msgstr "Texte discret"
+
+#: inc/modules/ruban/admin.php:112
+msgid "Apricot (the ribbon)"
+msgstr "Abricot (le ruban)"
+
+#: inc/modules/ruban/admin.php:113
+msgid "Deep apricot"
+msgstr "Abricot profond"
+
+#: inc/modules/ruban/admin.php:113
+msgid "The italic words of titles and the satin’s shade."
+msgstr "Les mots en italique des titres et l’ombre du satin."
+
+#: inc/modules/ruban/admin.php:114
+msgid "Apricot for small text"
+msgstr "Abricot des petits textes"
+
+#: inc/modules/ruban/admin.php:114
+msgid "Dark enough to read on the mist."
+msgstr "Assez sombre pour se lire sur la brume."
+
+#: inc/modules/ruban/admin.php:115
+msgid "Berry"
+msgstr "Baie"
+
+#: inc/modules/ruban/admin.php:115
+msgid "Sale rosettes and reviews’ accents."
+msgstr "Rosettes des soldes et accents des avis."
+
+#: inc/modules/ruban/admin.php:116
+msgid "Green (arrives today, verified)"
+msgstr "Vert (arrive aujourd’hui, vérifié)"
+
+#: inc/modules/ruban/admin.php:120
+msgid "The ribbon"
+msgstr "Le ruban"
+
+#: inc/modules/ruban/admin.php:125
+msgid "The page ribbon"
+msgstr "Le ruban de la page"
+
+#: inc/modules/ruban/admin.php:126
+msgid "The satin ribbon that runs down the home page and ties the bows. Off: the sections stay, without it. It is never drawn on phones, where the answers, bows and tags keep their own pieces."
+msgstr "Le ruban de satin qui descend l’accueil et noue les nœuds. Éteint : les sections restent, sans lui. Il n’est jamais dessiné sur téléphone, où les réponses, les nœuds et les étiquettes gardent leurs propres morceaux."
+
+#: inc/modules/ruban/admin.php:131
+msgid "Its width on computers (px)"
+msgstr "Sa largeur sur ordinateur (px)"
+
+#: inc/modules/ruban/admin.php:139 inc/modules/ruban/admin.php:145
+msgid "The sentence"
+msgstr "La phrase"
+
+#: inc/modules/ruban/admin.php:140
+msgid "The home page opens with a sentence the visitor completes. Each answer is a ribbon they can tap."
+msgstr "L’accueil s’ouvre sur une phrase que le visiteur complète. Chaque réponse est un ruban qu’il peut toucher."
+
+#: inc/modules/ruban/admin.php:146
+msgid "Keep the four answers in braces: {name}, {moment}, {area} and {when}, in any order. Empty: the sentence of each language."
+msgstr "Gardez les quatre réponses entre accolades : {name}, {moment}, {area} et {when}, dans n’importe quel ordre. Vide : la phrase de chaque langue."
+
 #. translators: the send sentence. Keep {name}, {moment}, {area} and {when}; reorder them as your language needs.
-#: inc/modules/ruban/data.php:25
+#: inc/modules/ruban/admin.php:147 inc/modules/ruban/data.php:25
 msgid "Flowers for {name}, to say {moment}, in {area}, {when}."
 msgstr "Des fleurs pour {name}, pour dire {moment}, à {area}, {when}."
+
+#: inc/modules/ruban/admin.php:152
+msgid "Names tried in the blank"
+msgstr "Prénoms essayés dans le blanc"
+
+#: inc/modules/ruban/admin.php:153
+msgid "Before the visitor types, the name blank tries these, one after another. Separate them with commas."
+msgstr "Avant que le visiteur écrive, le blanc du prénom essaie ces noms l’un après l’autre. Séparez-les par des virgules."
+
+#: inc/modules/ruban/admin.php:154
+msgid "Nadia, Mum, Sara"
+msgstr "Nadia, Maman, Sara"
+
+#: inc/modules/ruban/admin.php:159
+msgid "What each occasion says"
+msgstr "Ce que dit chaque occasion"
+
+#: inc/modules/ruban/admin.php:160
+msgid "The words the sentence and the moments list use for an occasion (“I love you” for Love). An occasion left out uses its translated default."
+msgstr "Les mots que la phrase et la liste des moments utilisent pour une occasion (« Je t’aime » pour Amour). Une occasion absente garde sa traduction par défaut."
+
+#: inc/modules/ruban/admin.php:171
+msgid "To say"
+msgstr "À dire"
+
+#: inc/modules/ruban/admin.php:184
+msgid "The gift on the stage"
+msgstr "Le cadeau sur la scène"
+
+#: inc/modules/ruban/admin.php:185
+msgid "Shown in the leaf frame, tied with the ribbon. Choose one with a clean cut-out."
+msgstr "Montré dans le cadre en feuille, noué du ruban. Choisissez-en un au détourage net."
+
+#: inc/modules/ruban/admin.php:191
+msgid "The eight collection tags"
+msgstr "Les huit étiquettes de collections"
+
+#: inc/modules/ruban/admin.php:192
+msgid "In this order. None chosen: the eight largest collections that say what is inside. A tag shows the category’s own picture (Products › Categories) when it has one."
+msgstr "Dans cet ordre. Aucune choisie : les huit plus grandes collections qui disent ce qu’elles contiennent. Une étiquette montre l’image de la catégorie (Produits › Catégories) quand elle en a une."
+
+#: inc/modules/ruban/admin.php:198
+msgid "The satin band, with no sale running"
+msgstr "Le bandeau de satin, sans vente en cours"
+
+#: inc/modules/ruban/admin.php:199
+msgid "During a flash sale (Marketing › Flash sales) the band always carries the sale."
+msgstr "Pendant une vente flash (Marketing › Ventes flash), le bandeau porte toujours la vente."
+
+#: inc/modules/ruban/admin.php:201
+msgid "Carries the first offer"
+msgstr "Porte la première offre"
+
+#: inc/modules/ruban/admin.php:202
+msgid "Stays off"
+msgstr "Reste éteint"
+
+#: inc/modules/ruban/admin.php:208
+msgid "The best sellers’ podium"
+msgstr "Le podium des meilleures ventes"
+
+#: inc/modules/ruban/admin.php:210
+msgid "Sales, then the Best sellers category"
+msgstr "Les ventes, puis la catégorie Meilleures ventes"
+
+#: inc/modules/ruban/admin.php:211
+msgid "Sales only"
+msgstr "Ventes seulement"
+
+#: inc/modules/ruban/admin.php:212
+msgid "The Best sellers category"
+msgstr "La catégorie Meilleures ventes"
+
+#: inc/modules/ruban/admin.php:218
+msgid "Gifts per pull"
+msgstr "Cadeaux par tirage"
+
+#: inc/modules/ruban/admin.php:219
+msgid "How many more gifts each pull of the ribbon tab brings."
+msgstr "Combien de cadeaux de plus apporte chaque tirage de la languette."
+
+#: inc/modules/ruban/admin.php:228
+msgid "The app section shows once a store link is set in Flora Admin › App, with your perks and store buttons."
+msgstr "La section de l’application s’affiche dès qu’un lien de store est défini dans Flora Admin › Application, avec vos avantages et vos boutons de store."
+
+#: inc/modules/ruban/admin.php:234
+msgid "Put words in {braces} for the apricot italic. Empty: “Send flowers from your phone”."
+msgstr "Mettez des mots entre {accolades} pour l’italique abricot. Vide : « Envoyez des fleurs depuis votre téléphone »."
+
+#: inc/modules/ruban/admin.php:239
+msgid "Text under the heading"
+msgstr "Texte sous le titre"
+
+#: inc/modules/ruban/admin.php:240
+msgid "Empty: no text."
+msgstr "Vide : pas de texte."
+
+#: inc/modules/ruban/admin.php:245
+msgid "Notification on the phone"
+msgstr "Notification sur le téléphone"
+
+#: inc/modules/ruban/admin.php:246
+msgid "A sample of a notification your app really sends, shown beside the phone. Empty: no notification."
+msgstr "Un exemple de notification que votre application envoie vraiment, affiché à côté du téléphone. Vide : pas de notification."
 
 #. translators: example first names typed in the empty name of the send sentence, separated by commas.
 #: inc/modules/ruban/data.php:67
@@ -88,13 +290,15 @@ msgid "%1$s, %2$s"
 msgstr "%1$s, %2$s"
 
 #. translators: %s: first name
-#: inc/modules/ruban/front.php:166 template-parts/ruban/layout/header.php:57
+#: inc/modules/ruban/front.php:166 template-parts/ruban/home/app.php:82
+#: template-parts/ruban/layout/header.php:57
 #: template-parts/ruban/layout/sendbar.php:20
 #, php-format
 msgid "For %s"
 msgstr "Pour %s"
 
-#: inc/modules/ruban/front.php:167 template-parts/ruban/layout/header.php:61
+#: inc/modules/ruban/front.php:167 template-parts/ruban/home/app.php:82
+#: template-parts/ruban/layout/header.php:61
 #: template-parts/ruban/layout/sendbar.php:20
 msgid "Who are the flowers for?"
 msgstr "Pour qui sont les fleurs ?"
@@ -250,7 +454,8 @@ msgstr[0] "%1$s cadeau peut arriver {%2$s} à %3$s"
 msgstr[1] "%1$s cadeaux peuvent arriver {%2$s} à %3$s"
 
 #. translators: %s: number of gifts
-#: inc/modules/ruban/front.php:334 template-parts/ruban/layout/sendbar.php:21
+#: inc/modules/ruban/front.php:334 template-parts/ruban/home/app.php:82
+#: template-parts/ruban/layout/sendbar.php:21
 #, php-format
 msgid "%s gift can make it"
 msgid_plural "%s gifts can make it"
@@ -291,8 +496,33 @@ msgid_plural "%s delivery times"
 msgstr[0] "%s créneau"
 msgstr[1] "%s créneaux"
 
+#. translators: the app section's heading; the words in {braces} are set in italic.
+#: inc/modules/ruban/home-app.php:67
+msgid "Send flowers {from your phone}"
+msgstr "Envoyez des fleurs {depuis votre téléphone}"
+
+#: inc/modules/ruban/home-app.php:77
+msgid "QR code to download the app"
+msgstr "Code QR pour télécharger l’application"
+
+#: inc/modules/ruban/home-app.php:100 inc/modules/ruban/layout.php:207
+msgid "their name"
+msgstr "son prénom"
+
+#: inc/modules/ruban/home-app.php:101 inc/modules/ruban/layout.php:208
+msgid "anything"
+msgstr "n’importe quoi"
+
+#: inc/modules/ruban/home-app.php:102 inc/modules/ruban/layout.php:209
+msgid "which area"
+msgstr "quel quartier"
+
+#: inc/modules/ruban/home-app.php:103 inc/modules/ruban/layout.php:210
+msgid "which day"
+msgstr "quel jour"
+
 #. translators: %s: number of designs in the sale
-#: inc/modules/ruban/home-flash.php:128
+#: inc/modules/ruban/home-flash.php:131
 #, php-format
 msgid "%s design"
 msgid_plural "%s designs"
@@ -300,12 +530,12 @@ msgstr[0] "%s création"
 msgstr[1] "%s créations"
 
 #. translators: %s: end of the sale, like "Sun 27 Dec, 23:00"
-#: inc/modules/ruban/home-flash.php:130
+#: inc/modules/ruban/home-flash.php:133
 #, php-format
 msgid "ends %s"
 msgstr "se termine %s"
 
-#: inc/modules/ruban/home-flash.php:130 template-parts/ruban/home/flash.php:56
+#: inc/modules/ruban/home-flash.php:133 template-parts/ruban/home/flash.php:56
 msgid "D j M, H:i"
 msgstr "D j M, H:i"
 
@@ -349,6 +579,16 @@ msgstr "Écrire la mienne"
 msgid "A card"
 msgstr "Une carte"
 
+#: inc/modules/ruban/home-reviews.php:52
+msgid "On our site"
+msgstr "Sur notre site"
+
+#. translators: 1: number of the review shown, 2: how many
+#: inc/modules/ruban/home-reviews.php:159
+#, php-format
+msgid "Review %1$s of %2$s"
+msgstr "Avis %1$s sur %2$s"
+
 #: inc/modules/ruban/home-shop.php:28
 msgid "Red"
 msgstr "Rouge"
@@ -386,52 +626,52 @@ msgid "Brown and gold"
 msgstr "Brun et doré"
 
 #. translators: %s: amount with its currency ("300 MAD")
-#: inc/modules/ruban/home-shop.php:189
+#: inc/modules/ruban/home-shop.php:188
 #, php-format
 msgid "Under %s"
 msgstr "Moins de %s"
 
-#: inc/modules/ruban/home-shop.php:476
+#: inc/modules/ruban/home-shop.php:475
 msgid "All"
 msgstr "Tous"
 
 #. translators: %s: area or city ("Guéliz")
-#: inc/modules/ruban/home-shop.php:482
+#: inc/modules/ruban/home-shop.php:481
 #, php-format
 msgid "Today in %s"
 msgstr "Aujourd’hui à %s"
 
 #. translators: 1: delivery day ("Tomorrow", "Thu 24 Dec"), 2: area or city ("Guéliz")
-#: inc/modules/ruban/home-shop.php:485
+#: inc/modules/ruban/home-shop.php:484
 #, php-format
 msgid "%1$s in %2$s"
 msgstr "%1$s à %2$s"
 
 #. translators: 1: occasion ("Love"), 2: when and where ("Today in Guéliz")
-#: inc/modules/ruban/home-shop.php:489
+#: inc/modules/ruban/home-shop.php:488
 #, php-format
 msgid "%1$s · %2$s"
 msgstr "%1$s · %2$s"
 
-#: inc/modules/ruban/home-shop.php:500
+#: inc/modules/ruban/home-shop.php:499
 msgid "On offer"
 msgstr "En promotion"
 
-#: inc/modules/ruban/home-shop.php:507
+#: inc/modules/ruban/home-shop.php:506
 #: template-parts/ruban/home/shop-block.php:22
 msgid "Best sellers"
 msgstr "Meilleures ventes"
 
-#: inc/modules/ruban/home-shop.php:621
+#: inc/modules/ruban/home-shop.php:620
 msgid "The shop is not available."
 msgstr "La boutique n’est pas disponible."
 
-#: inc/modules/ruban/home-shop.php:624
+#: inc/modules/ruban/home-shop.php:623
 msgid "Too many requests. Please wait a moment."
 msgstr "Trop de demandes. Patientez un instant."
 
 #. translators: 1: gifts shown, 2: all gifts
-#: inc/modules/ruban/home-shop.php:712
+#: inc/modules/ruban/home-shop.php:711
 #: template-parts/ruban/home/shop-block.php:80
 #, php-format
 msgid "Showing %1$s of %2$s"
@@ -458,22 +698,6 @@ msgstr "Tous les cadeaux"
 #, php-format
 msgid "Free delivery in %1$s from %2$s"
 msgstr "Livraison offerte à %1$s dès %2$s"
-
-#: inc/modules/ruban/layout.php:207
-msgid "their name"
-msgstr "son prénom"
-
-#: inc/modules/ruban/layout.php:208
-msgid "anything"
-msgstr "n’importe quoi"
-
-#: inc/modules/ruban/layout.php:209
-msgid "which area"
-msgstr "quel quartier"
-
-#: inc/modules/ruban/layout.php:210
-msgid "which day"
-msgstr "quel jour"
 
 #: inc/modules/ruban/layout.php:213
 msgid "Recipient:"
@@ -510,6 +734,38 @@ msgstr "Choisir %s"
 #: inc/modules/ruban/layout.php:298 template-parts/ruban/home/best.php:29
 msgid "Was"
 msgstr "Avant"
+
+#: inc/modules/ruban/layout.php:329
+msgid "Note for the shop’s managers"
+msgstr "Note pour les gérants de la boutique"
+
+#: inc/modules/ruban/layout.php:331
+msgid "Only you see this note"
+msgstr "Vous seul voyez cette note"
+
+#: template-parts/ruban/home/app.php:19
+msgid "App section: shows once a store link is set in Flora Admin › App."
+msgstr "Section application : elle s’affiche dès qu’un lien de store est renseigné dans Flora Admin › Application."
+
+#: template-parts/ruban/home/app.php:21
+msgid "Open App settings"
+msgstr "Ouvrir les réglages de l’application"
+
+#. translators: %s: the app's name
+#: template-parts/ruban/home/app.php:45
+#, php-format
+msgid "The %s app"
+msgstr "L’application %s"
+
+#. translators: %s: the app's name, in a phone notification ("Kech Flora · now")
+#: template-parts/ruban/home/app.php:91
+#, php-format
+msgid "%s · now"
+msgstr "%s · maintenant"
+
+#: template-parts/ruban/home/app.php:98
+msgid "Scan with your camera"
+msgstr "Scannez avec votre appareil photo"
 
 #. translators: %s: number of best sellers
 #: template-parts/ruban/home/best.php:43
@@ -552,6 +808,82 @@ msgstr "Une première ligne dans chacune de nos langues, à garder ou à réécr
 #: template-parts/ruban/home/moments.php:87
 msgid "Card language"
 msgstr "Langue de la carte"
+
+#: template-parts/ruban/home/reviews.php:15
+msgid "Reviews section: shows once the first review is approved. Add reviews in Flora Admin › Reviews."
+msgstr "Section avis : elle s’affiche dès que le premier avis est approuvé. Ajoutez des avis dans Flora Admin › Avis."
+
+#: template-parts/ruban/home/reviews.php:15
+msgid "Open Reviews"
+msgstr "Ouvrir les avis"
+
+#: template-parts/ruban/home/reviews.php:32
+msgid "Reviews"
+msgstr "Avis"
+
+#: template-parts/ruban/home/reviews.php:33
+msgid "Kind notes from {people who sent flowers}"
+msgstr "Les mots doux {de ceux qui ont offert des fleurs}"
+
+#. translators: %s: average rating, e.g. 4.8
+#. translators: %s: rating out of 5
+#: template-parts/ruban/home/reviews.php:43
+#: template-parts/ruban/home/reviews.php:103
+#, php-format
+msgid "Rated %s out of 5"
+msgstr "Noté %s sur 5"
+
+#: template-parts/ruban/home/reviews.php:48
+msgid "from verified orders"
+msgstr "issus de commandes vérifiées"
+
+#. translators: %s: number of rated reviews
+#: template-parts/ruban/home/reviews.php:51
+#, php-format
+msgid "from %s review"
+msgid_plural "from %s reviews"
+msgstr[0] "sur %s avis"
+msgstr[1] "sur %s avis"
+
+#: template-parts/ruban/home/reviews.php:57
+msgid "Ratings"
+msgstr "Notes"
+
+#: template-parts/ruban/home/reviews.php:60
+msgid "stars"
+msgstr "étoiles"
+
+#. translators: %s: the Google rating the shop typed, e.g. 4.8
+#: template-parts/ruban/home/reviews.php:78
+#, php-format
+msgid "Google rating %s"
+msgstr "Note Google %s"
+
+#: template-parts/ruban/home/reviews.php:89
+msgid "Notes from customers"
+msgstr "Mots de nos clients"
+
+#. translators: %s: product name
+#: template-parts/ruban/home/reviews.php:122
+#, php-format
+msgid "Bought %s"
+msgstr "A acheté %s"
+
+#: template-parts/ruban/home/reviews.php:133
+msgid "Verified order"
+msgstr "Commande vérifiée"
+
+#: template-parts/ruban/home/reviews.php:142
+msgid "Previous review"
+msgstr "Avis précédent"
+
+#: template-parts/ruban/home/reviews.php:148
+msgid "Next review"
+msgstr "Avis suivant"
+
+#: template-parts/ruban/home/reviews.php:149
+msgid "Drag to shuffle"
+msgstr "Glissez pour mélanger"
 
 #: template-parts/ruban/home/shop-block.php:21
 msgid "Arrives soonest"
@@ -625,6 +957,10 @@ msgstr "Choisir selon {ce qu’il y a dedans}"
 #: template-parts/ruban/home/tags.php:25
 msgid "Tied on one ribbon. Tap a tag to open its collection."
 msgstr "Noués sur un même ruban. Touchez une étiquette pour ouvrir sa collection."
+
+#: template-parts/ruban/layout/footer.php:33
+msgid "Seasonal notes"
+msgstr "Notes de saison"
 
 #. translators: 1: time left ("3h 12m 40s"), 2: "today"
 #: template-parts/ruban/layout/header.php:28

@@ -350,6 +350,6 @@ function yf_rb_js_plurals() {
  * @return string[]
  */
 function yf_rb_home_sections() {
-	return (array) apply_filters( 'yf_rb_home_sections', array( 'moments', 'tags', 'flash', 'best', 'shop' ) );
+	return (array) apply_filters( 'yf_rb_home_sections', array( 'moments', 'tags', 'flash', 'best', 'shop', 'reviews', 'app' ) );
 }
 
