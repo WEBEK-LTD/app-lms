@@ -306,3 +306,115 @@ Fixed on the way:
   The live sections use only the shop's own words.
 - The app section has no perks until the owner adds them in Flora Admin ›
   App, and no notification until one is written in Design › Ruban.
+
+## Stage 5: Design › Ruban, without WooCommerce, and the full proof (§14)
+
+The builders' sections (`flora-rb-<type>`, Yalla Editor and Elementor) are
+the pages session's part of stage 5 (`inc/modules/ruban/editors.php` on
+`claude/flora-ruban-pages`). They override the settings below per section.
+
+### Design › Ruban
+
+`screens/ruban/stage5-design-ruban-admin.jpg` shows the tab
+(`inc/modules/ruban/admin.php`, loaded in the admin only):
+
+- **Colours:** mist, paper, lilac, ink, soft ink, quiet text, apricot, deep
+  apricot, apricot for small text, berry and green.
+- **The ribbon:** on or off, and its width.
+- **The sentence:** its pattern per language, with `{name} {moment} {area}
+  {when}`; the names tried in the blank; what each occasion says (rows of
+  occasion and text per language).
+- **The home page:** the gift on the stage, the eight tags, the satin band
+  with no sale running (`ruban.flash_band`: offer or none), the podium's
+  source (`ruban.podium`: auto, sales or category), and the gifts per pull.
+- **The app:** heading, text and notification, per language. Empty means
+  hidden.
+
+**Save test:** gifts per pull set to 20 and the podium to "Sales only", then
+saved. The tab reads "Settings saved", the home's tab reads "Pull for 20
+more", the podium holds the 3 products that have sales, and every other
+value is unchanged. Both were restored afterwards.
+
+### Without WooCommerce
+
+For this test WooCommerce was deactivated, then reactivated. The picture is
+`stage5-no-woocommerce.jpg`.
+
+- The home, `/fr/`, `/ar/`, the journal, contact and the 404 return 200,
+  with no notice or error and no script error. `check()` returns `[]` in EN
+  and AR, with no overflow.
+- **The home:** the title, then the sentence. The sentence reads but is
+  inert, since answers can't be searched without the shop. Its button goes to
+  WhatsApp when a number is set, else to the contact page. Then the moments
+  (without counts), reviews, the app (no count on its phone) and the footer.
+- **The header:** the "Arriving today" link is dropped. Product parts are
+  hidden.
+- **Fixed on the way:** `yf_rb_product_extra()` called `wc_get_product()`
+  without WooCommerce. It is now guarded.
+
+### Full pages (`owner-*.jpg`)
+
+Each set is cut into parts no taller than 7000 px. The header shows only at
+the top; popups, the send bar, the floating controls and the seasonal
+animation are hidden; every reveal has run and the ribbon is fully out. The
+intent is Nadia · I love you · Guéliz · today 13–16.
+
+| Set | Parts |
+|---|---|
+| `owner-desktop-en-1…2.jpg` | desktop EN, 1440 |
+| `owner-desktop-fr-1…2.jpg` | desktop FR, 1440 (the FR home) |
+| `owner-desktop-ar-1…2.jpg` | desktop AR, 1440 |
+| `owner-phone-en-1…5.jpg` | phone EN, 390 at 3× |
+| `owner-phone-ar-1…5.jpg` | phone AR, 390 at 3× |
+
+Together with the section stills of stages 1–3, every home section is in EN
+and AR at 1440 and 390.
+
+**Fixed while capturing:** on Arabic phones the satin band's words kept
+their 44 px desktop size and were clipped. They now use 25 px with room
+above.
+
+### Side by side
+
+`stage5-side-by-side-1.jpg` shows the approved picture (home-1 and home-2)
+on the left and the built EN home on the right. Each section differs as
+follows; the stage notes above give the details.
+
+1. **Strip and header:** the same. The countdown and the free-delivery line
+   are live.
+2. **Sentence and trays:** the same words and ribbons. The seal counts the
+   real gifts (122 for love in Guéliz today, not the picture's 64).
+3. **Stage:** the gift is the owner's choice, by default Box of 36 White
+   Roses, with its own tint. The gift card and the label are narrower so the
+   ribbon passes between them.
+4. **Can reach today:** the real rail and the countdown to the 15:00
+   cut-off. The cards come in the send search's order.
+5. **Moments and the card:** the same layout, with real counts. A label
+   drops under its words when they need two lines (FR).
+6. **Tags:** eight real collections. Their pictures are chosen by fit (see
+   stage 2, round two), not the picture's.
+7. **Flash band and offers:** with no sale running (the demo's ended on 18
+   December), the band carries the first offer. The running sale is shown in
+   `stage2-flash-live-*.jpg`.
+8. **Best sellers:** "The most sent" (all-time sales), not "this month". The
+   podium shows the three products that have sales.
+9. **All gifts:** "All 193 gifts" and the pull tab as pictured. The order is
+   "Arrives soonest", then the best-seller ranking.
+10. **Reviews:** the shop's real reviews only. Locally these are samples,
+    see stage 3.
+11. **The app:** the owner's texts only. No perks or notification until the
+    owner writes them.
+12. **Footer:** light, as the owner asked, with the shop's own menus,
+    newsletter, legal links and payment methods.
+
+### Recordings (kept out of git)
+
+These WebMs were recorded at 1280×800 and are kept on the test machine, not
+committed:
+
+- `ribbon-unspooling.webm`
+- `sentence-and-cards.webm` (the occasion changes, the cards re-sort)
+- `tags-swaying.webm`
+- `flash-band.webm`
+- `deck-shuffling.webm`
+- `pull-tab.webm`

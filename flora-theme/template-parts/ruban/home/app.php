@@ -79,7 +79,7 @@ $rb_tint = ! empty( $rb_hx['tint'] ) ? '--t1:' . $rb_hx['tint'][0] . ';--t2:' . 
 							<div class="rb-ph__leaf" style="<?php echo esc_attr( $rb_tint ); ?>"><img src="<?php echo esc_url( $rb_hx['cut']['url'] ); ?>" alt="" loading="lazy" decoding="async"<?php echo ! empty( $rb_hx['cut']['w'] ) ? ' width="' . (int) $rb_hx['cut']['w'] . '" height="' . (int) $rb_hx['cut']['h'] . '"' : ''; ?>></div>
 						<?php endif; ?>
 						<div class="rb-ph__bar">
-							<span><small data-rb-ph-who><?php echo esc_html( '' !== $rb_chip['name'] ? sprintf( /* translators: %s: first name */ __( 'For %s', 'yalla-flora' ), $rb_chip['name'] ) . ' ' . $rb_chip['rest'] : __( 'Who are the flowers for?', 'yalla-flora' ) ); ?></small><b data-rb-ph-n><?php echo esc_html( sprintf( /* translators: %s: number of gifts */ _n( '%s gift can make it', '%s gifts can make it', $rb_n, 'yalla-flora' ), yf_num( $rb_n ) ) ); ?></b></span>
+							<span><small data-rb-ph-who><?php echo esc_html( '' !== $rb_chip['name'] ? sprintf( /* translators: %s: first name */ __( 'For %s', 'yalla-flora' ), $rb_chip['name'] ) . ' ' . $rb_chip['rest'] : __( 'Who are the flowers for?', 'yalla-flora' ) ); ?></small><?php if ( ! empty( $rb_st['on'] ) ) : ?><b data-rb-ph-n><?php echo esc_html( sprintf( /* translators: %s: number of gifts */ _n( '%s gift can make it', '%s gifts can make it', $rb_n, 'yalla-flora' ), yf_num( $rb_n ) ) ); ?></b><?php endif; ?></span>
 							<i><?php yf_e_icon( yf_rtl() ? 'arrow_back' : 'arrow_forward', 18 ); ?></i>
 						</div>
 					</div>
