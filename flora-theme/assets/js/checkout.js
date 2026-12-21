@@ -205,8 +205,8 @@
     var box = f.closest('.yf-phone'), sel = box ? box.querySelector('select.yf-cc') : null;
     var o = sel && sel.selectedIndex > -1 ? sel.options[sel.selectedIndex] : null;
     var dial = o ? o.getAttribute('data-dial') : '';
-    // The mark keeps the "+" before the digits on right-to-left pages.
-    return dial ? '\u200E+' + dial + ' ' + v.replace(/^0+/, '') : v;
+    // The mark keeps the "+" before the digits on right-to-left pages; the code stays on the number's line.
+    return dial ? '\u200E+' + dial + '\u00A0' + v.replace(/^0+/, '') : v;
   }
   function summary(s) {
     var id = stepId(s), parts = [];
