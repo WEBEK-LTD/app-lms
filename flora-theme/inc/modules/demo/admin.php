@@ -187,16 +187,17 @@ function yf_demo_admin_screen() {
 				<fieldset class="yf-demo__modes">
 					<legend class="yl-mut"><?php esc_html_e( 'What to import', 'yalla-flora' ); ?></legend>
 					<?php
-					$first = true;
+					// The active template's own full demo comes checked (e.g. "rb-all" under Ruban).
+					$prefix = function_exists( 'yf_templates' ) && function_exists( 'yf_template' ) ? (string) ( yf_templates()[ yf_template() ]['demo'] ?? '' ) : '';
+					$pick   = '' !== $prefix && isset( $modes[ $prefix . 'all' ] ) ? $prefix . 'all' : (string) key( $modes );
 					foreach ( $modes as $key => $label ) :
-						$disabled = $no_wc && 'shop' === $key;
+						$disabled = $no_wc && ( 'shop' === $key || '-shop' === substr( (string) $key, -5 ) );
 						?>
 						<label class="yf-demo__mode">
-							<input type="radio" name="yf_demo_mode" value="<?php echo esc_attr( $key ); ?>" <?php checked( $first ); ?> <?php disabled( $disabled ); ?>>
+							<input type="radio" name="yf_demo_mode" value="<?php echo esc_attr( $key ); ?>" <?php checked( (string) $key, $pick ); ?> <?php disabled( $disabled ); ?>>
 							<span><?php echo esc_html( $label ); ?></span>
 						</label>
 						<?php
-						$first = false;
 					endforeach;
 					?>
 				</fieldset>
