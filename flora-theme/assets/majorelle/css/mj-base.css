@@ -73,7 +73,11 @@ body.mj{background:var(--mj-bg);color:var(--mj-ink);font:400 16px/1.5 var(--mj-t
 body.mj::after{content:"";position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:.05;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 body.mj.mj-no-grain::after{display:none}
 body.mj ::selection{background:var(--mj-accent);color:#fff}
-.mj a{color:inherit}
+/* Links take the colour of what they sit in. The reset weighs no more than a bare tag, so a part that
+ * colours its own link (the quick-add button on shop cards, the skip link) keeps its colour. */
+:where(.mj) a,:where(.mj) a:hover{color:inherit}
+/* The basket's remove links: muted, yet readable. */
+.mj :is(.yf-minicart__remove,.yf-cart__x){color:var(--mj-ink-2)}
 .mj :focus-visible{outline:none;box-shadow:var(--mj-focus)}
 .mj-wrap{inline-size:100%;max-inline-size:calc(var(--mj-wrap) + 2 * var(--mj-gutter));margin-inline:auto;padding-inline:var(--mj-gutter)}
 .mj-wrap--narrow{max-inline-size:calc(760px + 2 * var(--mj-gutter))}
