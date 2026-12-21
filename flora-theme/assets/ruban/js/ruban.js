@@ -680,14 +680,20 @@
   if (!fxItem()) w.addEventListener('load', fxItem);
 
   // For the home's other sections (assets/ruban/js/rb-<id>.js): change an answer, read the
-  // answers, counted strings, the leaf card, two-tone titles. Event "rb:intent" on document
+  // answers, counted strings, the leaf card, two-tone titles, define/mount. The sentence (#rb-sent)
+  // and the "today" rail are one per page. Event "rb:intent" on document
   // once a change is saved (detail {name, zone, date, slot, occasion}), "rb:results" with the send answer.
+  var mounters = [];
   w.YFRb = {
     change: function (patch) { change(patch); },
     intent: function () { return Object.assign({}, intent); },
     pl: pl, fmt: fmt, card: card, twoTone: twoTone, safeUrl: safeUrl, icon: icon,
     openAnswer: function (key) { var b = $('#rb-sent [data-rb-ans="' + key + '"]'); if (b) { b.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); openTray(b); } },
-    reduced: reduced
+    reduced: reduced,
+    // Section scripts register their scan here; mount(scope) runs every scan on a subtree drawn
+    // later (a builder's widget). Each section root is wired once (data-rb-init).
+    define: function (scan) { mounters.push(scan); scan(d); },
+    mount: function (scope) { mounters.forEach(function (scan) { try { scan(scope || d); } catch (e) { if (w.console) w.console.error(e); } }); }
   };
   // The ribbon engine starts the home's root by itself (data-rb-runs) and ties the bows.
 })(window, document);
