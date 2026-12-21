@@ -3,7 +3,7 @@ Contributors: yallapp
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,11 @@ Yes. Orders keep the same delivery, sender, recipient and gift-message fields, a
 Products, categories and pages have French and Arabic tabs in their edit screens. Theme texts are in languages/ (fr_FR and ar) and can be changed in Flora Admin › Languages › Strings.
 
 == Changelog ==
+
+= 1.3.0 =
+* Occasions: each one has a motion of its own, as clear as the winter snow. Valentine's Day: garden-rose petals tumbling in depth. Women's Day: mimosa. Ramadan: hanging light forms and a crescent. Eid al-Fitr: gold sequins and golden light forms. Eid al-Adha: green and gold facets with figures in lines of light. Islamic New Year: a new moon drawn in light, gold stars settling along the header and shooting stars. Mawlid: blossoms of light opening wherever the page is free. Mother's Day: blush petals and paper hearts. Father's Day: eucalyptus leaves. Yennayer: the yaz drawn in light with saffron threads. National days: a red silk ribbon with the green star and confetti. Winter: snow.
+* New national days in Flora Admin › Occasions: the Independence Manifesto (11 January), Oued Eddahab (14 August), the Revolution of the King and the People (20 August), Youth Day (21 August) and Unity Day (31 October), each with its greeting in English, French and Arabic. Every date stays the shop's to change.
+* The page stays readable while it celebrates: pieces that come to rest lie flat along the header, the moon, the hanging forms and the greeting look for free room beside the title on every screen width (also while a name is typed into it), and the greeting stays hidden rather than cover words or buttons. Ruban's floating petals step aside for the moon and the greeting, and Ruban keeps each occasion's own colours.
 
 = 1.2.2 =
 * Checkout, one step at a time: who it is from, who it is for, where, when and the card each show on their own, then a last step lists every answer (with an Edit beside each) above the payment. Continue checks the step before moving on; Back, the step rail and the phone's back button go back, and a field WooCommerce turns down brings the shopper back to its step. On a phone the rail names the step in hand and sits right above it. Every field stays in the one form, so orders are sent as before.
