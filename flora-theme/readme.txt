@@ -3,7 +3,7 @@ Contributors: yallapp
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,12 @@ Yes. Orders keep the same delivery, sender, recipient and gift-message fields, a
 Products, categories and pages have French and Arabic tabs in their edit screens. Theme texts are in languages/ (fr_FR and ar) and can be changed in Flora Admin › Languages › Strings.
 
 == Changelog ==
+
+= 1.2.1 =
+* Shop buttons: the quick-add button on shop cards shows its label again in Ruban and its icon in Majorelle (both drew them in ink on an ink button), and so do the skip link and the mini basket's checkout button. Ruban's shop and category grids take Ruban's colours.
+* Checkout: the phone fields offer every country of the world in the visitor's language, the usual ones first; a number typed with its code picks its country.
+* Footer: the payment marks follow what WooCommerce really takes. A card gateway such as Stripe shows Visa and Mastercard, cash on delivery shows only while it is on. Flora Admin › Footer › Bottom row can still pick the marks by hand.
+* Flora Admin home: WhatsApp sign-in is ticked only when customers can see it.
 
 = 1.2.0 =
 * A fourth template, Ruban, chosen in Flora Admin › Design › Template: one satin ribbon runs through every page and ties the gift together. The home asks who the flowers are for, then shows what can arrive in time: moments, a card that writes itself, gift tags, flash sales and offers, best sellers on hatbox pedestals, every gift with live delivery times, customer reviews and the app. The product, basket, checkout, thank-you, account, journal and policy pages are drawn in the same hand, above a light footer.
