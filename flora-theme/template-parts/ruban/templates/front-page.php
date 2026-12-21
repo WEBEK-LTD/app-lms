@@ -1,13 +1,13 @@
 <?php
 /**
- * Ruban: the home page (stage 0, unstyled).
+ * Ruban: the home page (docs/RUBAN.md §6). Stage 1: the send sentence with
+ * its trays, the result seal, the stage with the hero product, and what
+ * can reach the recipient on the chosen day. Later stages add moments,
+ * tags, the flash band, best sellers, the shop, reviews, the app and the
+ * footer.
  *
- * The "send" sentence: "Flowers for [name] in [area] on [day] to say
- * [occasion]". It works as a plain form (GET) drawn by the server; the
- * script (assets/ruban/js/ruban.js) refreshes the list through
- * yalla-flora/v1/send as each blank changes and keeps the answers as the
- * send intent, which pre-fills the checkout. Its look comes with the
- * approved art direction.
+ * Without JavaScript the sentence still shows the visitor's answers and the
+ * page lists what can arrive; the script makes every blank live.
  *
  * @package YallaFlora
  */
@@ -16,134 +16,182 @@ defined( 'ABSPATH' ) || exit;
 
 get_header();
 
-// phpcs:disable WordPress.Security.NonceVerification.Recommended -- a read-only search form.
-$rb_on     = function_exists( 'yf_send_on' ) && yf_send_on();
-$rb_intent = $rb_on ? yf_send_intent() : array();
-$rb_get    = static function ( $k, $fallback = '' ) {
-	return isset( $_GET[ $k ] ) && is_scalar( $_GET[ $k ] ) ? sanitize_text_field( wp_unslash( $_GET[ $k ] ) ) : $fallback;
-};
-$rb_to   = mb_substr( $rb_get( 'to', (string) ( $rb_intent['name'] ?? '' ) ), 0, 40 );
-$rb_zone = $rb_get( 'zone', (string) ( $rb_intent['zone'] ?? '' ) );
-$rb_date = $rb_get( 'date', (string) ( $rb_intent['date'] ?? '' ) );
-$rb_occ  = sanitize_title( $rb_get( 'occasion', (string) ( $rb_intent['occasion'] ?? '' ) ) );
-// phpcs:enable
+$rb_st   = yf_rb_state();
+$rb_res  = $rb_st['res'];
+$rb_n    = (int) $rb_st['count'];
+$rb_prod = (array) ( $rb_res['products'] ?? array() );
+$rb_area = '' !== $rb_st['area'] ? $rb_st['area'] : $rb_st['city'];
+$rb_dw   = '' !== $rb_st['date'] ? yf_rb_day_word( $rb_st['date'] ) : __( 'today', 'yalla-flora' );
+$rb_open = ! empty( $rb_res['date']['open'] );
 
-$rb_res = $rb_on ? yf_send_search(
-	array(
-		'zone'     => $rb_zone,
-		'date'     => $rb_date,
-		'occasion' => $rb_occ,
-	)
-) : array();
-
-// Areas: the last level of the zone tree, named "City, Area".
-$rb_areas = array();
-if ( $rb_on && function_exists( 'yf_delivery_zones_public' ) ) {
-	$rb_walk = static function ( array $nodes, array $names ) use ( &$rb_walk, &$rb_areas ) {
-		foreach ( $nodes as $n ) {
-			$here = array_merge( $names, array( (string) $n['name'] ) );
-			if ( ! empty( $n['children'] ) ) {
-				$rb_walk( (array) $n['children'], $here );
-			} else {
-				$rb_areas[ (string) $n['path'] ] = implode( ', ', array_reverse( array_slice( $here, 1 ) ) );
-			}
+// The hero: the owner's choice, else the first gift that can arrive (best seller first) with a cut-out.
+$rb_hero = null;
+$rb_hid  = (int) yf_opt( 'ruban.hero', 0 );
+if ( $rb_hid ) {
+	foreach ( $rb_prod as $p ) {
+		if ( (int) $p['id'] === $rb_hid ) {
+			$rb_hero = $p;
 		}
-	};
-	$rb_walk( yf_delivery_zones_public(), array() );
-}
-
-// Days: today, tomorrow and the next ten.
-$rb_days = array();
-if ( $rb_on ) {
-	$rb_now = yf_now();
-	for ( $i = 0; $i < 12; $i++ ) {
-		$d             = $rb_now->modify( '+' . $i . ' day' )->format( 'Y-m-d' );
-		$rb_days[ $d ] = yf_delivery_date_label( $d );
+	}
+	if ( ! $rb_hero && yf_wc() && wc_get_product( $rb_hid ) ) {
+		$rb_hero = array(
+			'id'       => $rb_hid,
+			'name'     => (string) ( function_exists( 'yf_tr_post' ) && yf_tr_post( $rb_hid, 'title' ) ? yf_tr_post( $rb_hid, 'title' ) : get_the_title( $rb_hid ) ),
+			'url'      => (string) get_permalink( $rb_hid ),
+			'earliest' => null,
+		);
 	}
 }
-$rb_occs = $rb_on ? yf_send_occasions() : array();
-$rb_sel  = isset( $rb_res['date']['date'] ) ? (string) $rb_res['date']['date'] : $rb_date;
-?>
-<main id="main" class="rb-home" data-rb-send>
-	<?php if ( ! $rb_on ) : ?>
-		<p class="rb-note"><?php esc_html_e( 'The shop isn’t taking orders online at the moment.', 'yalla-flora' ); ?></p>
-	<?php else : ?>
-		<form class="rb-send" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>" data-rb-form>
-			<h1 class="rb-send__s">
-				<?php esc_html_e( 'Flowers for', 'yalla-flora' ); ?>
-				<label><span class="screen-reader-text"><?php esc_html_e( 'Their first name', 'yalla-flora' ); ?></span><input name="to" value="<?php echo esc_attr( $rb_to ); ?>" maxlength="40" autocomplete="off" placeholder="<?php esc_attr_e( 'their name', 'yalla-flora' ); ?>"></label>
-				<?php esc_html_e( 'in', 'yalla-flora' ); ?>
-				<label><span class="screen-reader-text"><?php esc_html_e( 'Area', 'yalla-flora' ); ?></span><select name="zone">
-					<option value=""><?php esc_html_e( 'which area', 'yalla-flora' ); ?></option>
-					<?php foreach ( $rb_areas as $p => $n ) : ?>
-						<option value="<?php echo esc_attr( $p ); ?>"<?php selected( $rb_zone, $p ); ?>><?php echo esc_html( $n ); ?></option>
-					<?php endforeach; ?>
-				</select></label>
-				<?php esc_html_e( 'on', 'yalla-flora' ); ?>
-				<label><span class="screen-reader-text"><?php esc_html_e( 'Delivery day', 'yalla-flora' ); ?></span><select name="date">
-					<?php foreach ( $rb_days as $d => $n ) : ?>
-						<option value="<?php echo esc_attr( $d ); ?>"<?php selected( $rb_sel, $d ); ?>><?php echo esc_html( $n ); ?></option>
-					<?php endforeach; ?>
-				</select></label>
-				<?php esc_html_e( 'to say', 'yalla-flora' ); ?>
-				<label><span class="screen-reader-text"><?php esc_html_e( 'Occasion', 'yalla-flora' ); ?></span><select name="occasion">
-					<option value=""><?php esc_html_e( 'anything', 'yalla-flora' ); ?></option>
-					<?php foreach ( $rb_occs as $slug => $n ) : ?>
-						<option value="<?php echo esc_attr( $slug ); ?>"<?php selected( $rb_occ, $slug ); ?>><?php echo esc_html( $n ); ?></option>
-					<?php endforeach; ?>
-				</select></label>
-			</h1>
-			<button type="submit" class="yf-btn" data-rb-go><?php esc_html_e( 'Show what can arrive', 'yalla-flora' ); ?></button>
-		</form>
+if ( ! $rb_hero ) {
+	foreach ( $rb_prod as $p ) {
+		$x = yf_rb_product_extra( (int) $p['id'] );
+		if ( ! empty( $x['cut'] ) ) {
+			$rb_hero = $p;
+			break;
+		}
+	}
+}
+$rb_hx = $rb_hero ? yf_rb_product_extra( (int) $rb_hero['id'] ) : array();
 
-		<section class="rb-results" aria-live="polite" data-rb-results>
-			<p class="rb-results__count" data-rb-count>
+// The card the stage types: the first suggested line for the moment.
+$rb_line = '';
+if ( '' !== $rb_st['intent']['occasion'] && function_exists( 'yf_send_suggestion_group' ) && function_exists( 'yf_delivery_suggestions' ) ) {
+	$rb_g = yf_send_suggestion_group( $rb_st['intent']['occasion'] );
+	$rb_s = yf_delivery_suggestions();
+	if ( $rb_g >= 0 && ! empty( $rb_s[ $rb_g ]['messages'][0] ) ) {
+		$rb_line = (string) $rb_s[ $rb_g ]['messages'][0];
+	}
+}
+if ( '' === $rb_line && '' !== $rb_st['moment'] ) {
+	$rb_line = $rb_st['moment'];
+}
+
+// Title of the rail.
+if ( ! $rb_open || ! $rb_n ) {
+	/* translators: 1: area or city, 2: day word */
+	$rb_title = sprintf( __( 'Nothing can reach %1$s {%2$s}', 'yalla-flora' ), $rb_area, $rb_dw );
+} elseif ( '' !== $rb_st['intent']['name'] ) {
+	/* translators: 1: number, 2: first name, 3: day word */
+	$rb_title = sprintf( __( '%1$s can reach %2$s {%3$s}', 'yalla-flora' ), yf_num( $rb_n ), $rb_st['intent']['name'], $rb_dw );
+} else {
+	/* translators: 1: number, 2: day word, 3: area or city */
+	$rb_title = sprintf( __( '%1$s can arrive {%2$s} in %3$s', 'yalla-flora' ), yf_num( $rb_n ), $rb_dw, $rb_area );
+}
+$rb_kick   = array_filter(
+	array(
+		/* translators: %s: day ("Today", "Tomorrow", "Tuesday 22 December") */
+		$rb_open ? sprintf( __( 'Arrives %s', 'yalla-flora' ), yf_rb_day_in_text( (string) ( $rb_res['date']['date'] ?? '' ), (string) ( $rb_res['date']['label'] ?? '' ) ) ) : '',
+		$rb_area,
+		$rb_st['slot'] ? (string) $rb_st['slot']['label'] : '',
+	)
+);
+$rb_seal = sprintf( /* translators: 1: area, 2: day word */ __( 'Gifts can reach %1$s %2$s', 'yalla-flora' ), $rb_area, $rb_dw );
+?>
+<div class="rb-home" data-rb-home data-rb-ribbon-root>
+	<section class="rb-hero" id="send" aria-labelledby="rb-sent" data-yf-fx-hero>
+		<span class="rb-glow rb-glow--a" aria-hidden="true"></span>
+		<span class="rb-glow rb-glow--b" aria-hidden="true"></span>
+		<div class="rb-hero__in">
+			<div class="rb-hero__text">
+				<p class="rb-kick rb-kick--live">
+					<span class="rb-dot" aria-hidden="true"></span>
+					<?php
+					$rb_cut = $rb_st['cutoff'] ? wp_date( 'H:i', (int) $rb_st['cutoff'] ) : '';
+					echo esc_html(
+						implode(
+							' · ',
+							array_filter(
+								array(
+									__( 'Send flowers', 'yalla-flora' ),
+									$rb_area,
+									/* translators: %s: time ("15:00") */
+									'' !== $rb_cut ? sprintf( __( 'same day until %s', 'yalla-flora' ), $rb_cut ) : '',
+								)
+							)
+						)
+					);
+					?>
+				</p>
+				<?php if ( $rb_st['on'] ) : ?>
+					<?php echo yf_rb_sentence_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
+					<div class="rb-tray-home" data-rb-tray-home></div>
+					<div class="rb-res">
+						<div class="rb-seal" data-rb-seal>
+							<svg viewBox="0 0 132 132" aria-hidden="true" focusable="false"><defs><path id="rb-seal-c" d="M66,66 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/></defs><text class="rb-seal__ring"><textPath href="#rb-seal-c" textLength="348" lengthAdjust="spacing" data-rb-seal-t><?php echo esc_html( mb_strtoupper( $rb_seal . ' · ' . $rb_seal . ' ·' ) ); ?></textPath></text></svg>
+							<span class="rb-seal__n" aria-live="polite"><span class="rb-odo" data-rb-odo data-n="<?php echo esc_attr( (string) $rb_n ); ?>"><?php echo esc_html( yf_num( $rb_n ) ); ?></span><span class="screen-reader-text"> <?php echo esc_html( $rb_seal ); ?></span></span>
+						</div>
+						<a class="rb-btn rb-btn--ink rb-btn--mag" href="#today" data-rb-show-btn><span data-rb-show><?php echo esc_html( sprintf( /* translators: %s: number of gifts */ __( 'Show me the %s gifts', 'yalla-flora' ), yf_num( $rb_n ) ) ); ?></span><i><?php yf_e_icon( yf_rtl() ? 'arrow_back' : 'arrow_forward', 20 ); ?></i></a>
+						<?php if ( yf_wc() && $rb_st['all'] ) : ?>
+							<a class="rb-res__all" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php echo esc_html( sprintf( /* translators: %s: number of products */ __( 'or browse all %s', 'yalla-flora' ), yf_num( (int) $rb_st['all'] ) ) ); ?></a>
+						<?php endif; ?>
+					</div>
+					<p class="rb-fill"><?php yf_e_icon( 'edit_note', 20 ); ?><span><?php esc_html_e( 'Your answers fill in checkout for you:', 'yalla-flora' ); ?> <b><?php esc_html_e( 'recipient, area, time slot and the card.', 'yalla-flora' ); ?></b></span></p>
+				<?php else : ?>
+					<h1 class="rb-h1"><?php echo yf_rb_two_tone( __( 'Flowers, tied with a {ribbon}', 'yalla-flora' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></h1>
+				<?php endif; ?>
+			</div>
+			<?php if ( $rb_hero ) : ?>
+				<div class="rb-stage" data-rb-stage>
+					<span class="rb-anchor rb-anchor--leafout" data-rb-anchor="main:2" aria-hidden="true"></span>
+					<div class="rb-stage__leaf"<?php echo ! empty( $rb_hx['tint'] ) ? ' style="' . esc_attr( '--t1:' . $rb_hx['tint'][0] . ';--t2:' . $rb_hx['tint'][1] ) . '"' : ''; ?>></div>
+					<a class="rb-stage__prod" href="<?php echo esc_url( (string) $rb_hero['url'] ); ?>" data-rb-stage-prod>
+						<?php if ( ! empty( $rb_hx['cut']['big'] ) ) : ?>
+							<img src="<?php echo esc_url( $rb_hx['cut']['big'] ); ?>" alt="<?php echo esc_attr( (string) $rb_hero['name'] ); ?>"<?php echo ! empty( $rb_hx['cut']['w'] ) ? ' width="' . (int) $rb_hx['cut']['w'] . '" height="' . (int) $rb_hx['cut']['h'] . '"' : ''; ?> fetchpriority="high" decoding="async">
+						<?php elseif ( ! empty( $rb_hero['image']['url'] ) ) : ?>
+							<img class="is-photo" src="<?php echo esc_url( $rb_hero['image']['url'] ); ?>" alt="<?php echo esc_attr( (string) $rb_hero['name'] ); ?>" fetchpriority="high">
+						<?php endif; ?>
+					</a>
+					<span class="rb-band" aria-hidden="true"><svg viewBox="0 0 600 80" preserveAspectRatio="none" focusable="false"><defs><linearGradient id="rb-band-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC4A5"/><stop offset=".3" stop-color="#FF9466"/><stop offset=".65" stop-color="#EB6339"/><stop offset="1" stop-color="#FF9C72"/></linearGradient><linearGradient id="rb-band-s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".18" stop-color="#000" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs><path d="M0 4 Q300 34 600 4 L600 50 Q300 80 0 50Z" fill="url(#rb-band-g)"/><path d="M0 4 Q300 34 600 4 L600 50 Q300 80 0 50Z" fill="url(#rb-band-s)"/><path d="M0 8 Q300 38 600 8" stroke="#FFE3D4" stroke-width="2.5" fill="none" opacity=".7"/></svg><span class="rb-band__bow" data-rb-bow="210" data-rb-anchor="main:1" data-rb-at="0.5,0.5"></span></span>
+					<?php for ( $rb_i = 1; $rb_i <= 5; $rb_i++ ) : ?>
+						<span class="rb-petal rb-petal--<?php echo (int) $rb_i; ?>" aria-hidden="true"></span>
+					<?php endfor; ?>
+					<?php if ( '' !== $rb_st['intent']['name'] || '' !== $rb_line ) : ?>
+						<div class="rb-gcard" data-rb-gcard aria-hidden="true">
+							<p class="rb-gcard__to" data-rb-gcard-to><?php echo esc_html( '' !== $rb_st['intent']['name'] ? sprintf( /* translators: %s: first name */ __( 'A card for %s', 'yalla-flora' ), $rb_st['intent']['name'] ) : __( 'A card', 'yalla-flora' ) ); ?></p>
+							<p class="rb-gcard__l" data-rb-type="<?php echo esc_attr( $rb_line ); ?>"><?php echo esc_html( $rb_line ); ?></p>
+						</div>
+					<?php endif; ?>
+					<div class="rb-plab" data-rb-plab>
+						<p class="rb-plab__t"><b><?php echo esc_html( (string) $rb_hero['name'] ); ?></b><span class="rb-plab__pr"><?php echo esc_html( (string) ( $rb_hx['price'] ?? '' ) ); ?><?php if ( ! empty( $rb_hx['old'] ) ) : ?> <s><?php echo esc_html( $rb_hx['old'] ); ?></s><?php endif; ?></span></p>
+						<?php $rb_hw = ! empty( $rb_hero['earliest']['date'] ) ? yf_rb_when_text( $rb_hero['earliest']['date'], $rb_hero['earliest']['slot'] ?? null ) : ''; ?>
+						<?php if ( '' !== $rb_hw ) : ?>
+							<p class="rb-plab__m"><?php yf_e_icon( 'bolt', 17 ); ?><span><?php echo esc_html( sprintf( /* translators: %s: when ("Today 13–16") */ __( 'Arrives %s', 'yalla-flora' ), $rb_hw ) ); ?></span></p>
+						<?php endif; ?>
+					</div>
+				</div>
+			<?php endif; ?>
+		</div>
+	</section>
+
+	<?php if ( $rb_st['on'] ) : ?>
+		<section class="rb-today" id="today" aria-labelledby="rb-today-t" data-rb-today>
+			<div class="rb-sh">
+				<div>
+					<p class="rb-kick" data-rb-today-k><i aria-hidden="true"></i><span><?php echo esc_html( implode( ' · ', $rb_kick ) ); ?></span></p>
+					<h2 class="rb-h2" id="rb-today-t" data-rb-today-t data-rb-anchor="main:3" data-rb-at="0,0.2" data-rb-dx="-34"><?php echo yf_rb_two_tone( $rb_title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></h2>
+				</div>
+				<div class="rb-cd">
+					<div class="rb-cd__box" data-rb-cd<?php echo $rb_st['cutoff'] ? '' : ' hidden'; ?>><small><?php esc_html_e( 'Same-day orders close in', 'yalla-flora' ); ?></small><span class="rb-cd__n" data-rb-cd-n data-rb-cutoff="<?php echo (int) $rb_st['cutoff']; ?>"><bdi>00:00:00</bdi></span></div>
+					<button type="button" class="rb-arr" data-rb-rail-prev aria-label="<?php esc_attr_e( 'Previous', 'yalla-flora' ); ?>"><?php yf_e_icon( yf_rtl() ? 'arrow_forward' : 'arrow_back', 22 ); ?></button>
+					<button type="button" class="rb-arr rb-arr--ink" data-rb-rail-next aria-label="<?php esc_attr_e( 'Next', 'yalla-flora' ); ?>"><?php yf_e_icon( yf_rtl() ? 'arrow_back' : 'arrow_forward', 22 ); ?></button>
+				</div>
+			</div>
+			<div class="rb-rail" data-rb-rail tabindex="0" aria-label="<?php esc_attr_e( 'Gifts that can arrive', 'yalla-flora' ); ?>">
+				<?php foreach ( $rb_prod as $rb_k => $rb_p ) : ?>
+					<?php echo yf_rb_card_html( $rb_p, array( 'lazy' => $rb_k > 4 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
+				<?php endforeach; ?>
+			</div>
+			<p class="rb-today__next" data-rb-next<?php echo empty( $rb_res['next_open'] ) ? ' hidden' : ''; ?>>
 				<?php
-				if ( ! empty( $rb_res['date']['open'] ) ) {
-					/* translators: 1: number of bouquets, 2: day ("Tomorrow", "Friday 12 December") */
-					echo esc_html( sprintf( _n( '%1$s bouquet can arrive %2$s.', '%1$s bouquets can arrive %2$s.', (int) $rb_res['total'], 'yalla-flora' ), yf_num( (int) $rb_res['total'] ), mb_strtolower( (string) $rb_res['date']['label'] ) ) );
-				} elseif ( ! empty( $rb_res['date']['reason_text'] ) ) {
-					echo esc_html( (string) $rb_res['date']['reason_text'] );
+				if ( ! empty( $rb_res['next_open'] ) ) {
+					/* translators: %s: day */
+					echo esc_html( sprintf( __( 'The next day we can deliver: %s.', 'yalla-flora' ), (string) $rb_res['next_open']['label'] ) );
 				}
 				?>
 			</p>
-			<ul class="rb-results__list" data-rb-list>
-				<?php foreach ( (array) ( $rb_res['products'] ?? array() ) as $p ) : ?>
-					<li class="rb-item">
-						<a href="<?php echo esc_url( $p['url'] ); ?>">
-							<?php if ( ! empty( $p['image']['url'] ) ) : ?>
-								<img src="<?php echo esc_url( $p['image']['url'] ); ?>" alt="<?php echo esc_attr( (string) $p['image']['alt'] ); ?>" width="<?php echo (int) $p['image']['width']; ?>" height="<?php echo (int) $p['image']['height']; ?>" loading="lazy">
-							<?php endif; ?>
-							<span class="rb-item__n"><?php echo esc_html( $p['name'] ); ?></span>
-						</a>
-						<span class="rb-item__p"><?php echo wp_kses_post( $p['price_html'] ); ?></span>
-						<?php if ( ! empty( $p['earliest']['slot']['label'] ) ) : ?>
-							<span class="rb-item__w"><?php echo esc_html( $p['earliest']['slot']['label'] ); ?></span>
-						<?php endif; ?>
-					</li>
-				<?php endforeach; ?>
-			</ul>
-			<?php if ( ! empty( $rb_res['next_open'] ) ) : ?>
-				<p class="rb-results__next" data-rb-next>
-					<?php
-					/* translators: %s: day ("Tomorrow", "Friday 12 December") */
-					echo esc_html( sprintf( __( 'The next day we can deliver: %s.', 'yalla-flora' ), (string) $rb_res['next_open']['label'] ) );
-					?>
-				</p>
-			<?php endif; ?>
+			<span class="rb-anchor" data-rb-anchor="main:4" data-rb-at="0,1" aria-hidden="true"></span>
 		</section>
-		<?php
-		$rb_cfg = yf_send_js_config();
-		$rb_cfg['i18n'] = array(
-			/* translators: 1: day ("Tomorrow", "Friday 12 December"), 2: number of bouquets */
-			'count' => __( 'Can arrive %1$s: %2$s', 'yalla-flora' ),
-			/* translators: %s: day */
-			'next'  => __( 'The next day we can deliver: %s.', 'yalla-flora' ),
-			'error' => __( 'We couldn’t check right now. Please try again.', 'yalla-flora' ),
-		);
-		wp_localize_script( 'yf-rb', 'yfRbSend', $rb_cfg );
-		?>
 	<?php endif; ?>
-</main>
+</div>
 <?php
 get_footer();

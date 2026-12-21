@@ -1,0 +1,407 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Yalla Flora Ruban\n"
+"Last-Translator: WEBEK LTD <info@webek.org>\n"
+"Language-Team: French\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: yalla-flora\n"
+
+#. translators: the send sentence. Keep {name}, {moment}, {area} and {when}; reorder them as your language needs.
+#: inc/modules/ruban/data.php:25
+msgid "Flowers for {name}, to say {moment}, in {area}, {when}."
+msgstr "Des fleurs pour {name}, pour dire {moment}, à {area}, {when}."
+
+#. translators: example first names typed in the empty name of the send sentence, separated by commas.
+#: inc/modules/ruban/data.php:67
+msgid "Nadia, Mum, Sara, Dad, Yasmine"
+msgstr "Nadia, Maman, Sara, Papa, Yasmine"
+
+#: inc/modules/ruban/data.php:79 inc/modules/ruban/data.php:80
+msgid "I love you"
+msgstr "Je t’aime"
+
+#: inc/modules/ruban/data.php:81
+msgid "Happy birthday"
+msgstr "Joyeux anniversaire"
+
+#: inc/modules/ruban/data.php:82
+msgid "Get well soon"
+msgstr "Prompt rétablissement"
+
+#: inc/modules/ruban/data.php:83
+msgid "Welcome, little one"
+msgstr "Bienvenue, petit bout"
+
+#: inc/modules/ruban/data.php:84
+msgid "Thank you, team"
+msgstr "Merci, l’équipe"
+
+#: inc/modules/ruban/data.php:85
+msgid "Season’s greetings"
+msgstr "Joyeuses fêtes"
+
+#: inc/modules/ruban/data.php:86
+msgid "Thank you"
+msgstr "Merci"
+
+#: inc/modules/ruban/data.php:87
+msgid "With sympathy"
+msgstr "Avec toute notre sympathie"
+
+#: inc/modules/ruban/data.php:88
+msgid "Congratulations"
+msgstr "Félicitations"
+
+#: inc/modules/ruban/data.php:89
+msgid "Happy Mother’s Day"
+msgstr "Bonne fête maman"
+
+#. translators: 1: start hour, 2: end hour, e.g. "13–16 h"
+#: inc/modules/ruban/data.php:184 inc/modules/ruban/front.php:147
+#, php-format
+msgid "%1$s–%2$s h"
+msgstr "%1$s–%2$s h"
+
+#: inc/modules/ruban/data.php:201 inc/modules/ruban/front.php:142
+#: template-parts/ruban/layout/header.php:30
+#: template-parts/ruban/templates/front-page.php:24
+msgid "today"
+msgstr "aujourd’hui"
+
+#: inc/modules/ruban/data.php:204 inc/modules/ruban/front.php:143
+msgid "tomorrow"
+msgstr "demain"
+
+#. translators: a short date in the sentence, PHP date format: "D j M" gives "Tue 22 Dec".
+#: inc/modules/ruban/data.php:207
+msgid "D j M"
+msgstr "D j M"
+
+#. translators: 1: day ("today"), 2: hours ("13–16 h")
+#: inc/modules/ruban/data.php:224 inc/modules/ruban/front.php:149
+#, php-format
+msgid "%1$s, %2$s"
+msgstr "%1$s, %2$s"
+
+#. translators: %s: first name
+#: inc/modules/ruban/front.php:151 template-parts/ruban/layout/header.php:57
+#: template-parts/ruban/layout/sendbar.php:20
+#, php-format
+msgid "For %s"
+msgstr "Pour %s"
+
+#: inc/modules/ruban/front.php:152 template-parts/ruban/layout/header.php:61
+#: template-parts/ruban/layout/sendbar.php:20
+msgid "Who are the flowers for?"
+msgstr "Pour qui sont les fleurs ?"
+
+#. translators: %s: number of gifts
+#: inc/modules/ruban/front.php:154 template-parts/ruban/layout/sendbar.php:21
+#, php-format
+msgid "%s gifts can make it"
+msgstr "%s cadeaux peuvent arriver à temps"
+
+#. translators: %s: number of gifts
+#: inc/modules/ruban/front.php:156 template-parts/ruban/layout/sendbar.php:21
+#, php-format
+msgid "%s gift can make it"
+msgstr "%s cadeau peut arriver à temps"
+
+#. translators: %s: number of gifts
+#: inc/modules/ruban/front.php:158
+#: template-parts/ruban/layout/send-dialog.php:18
+#: template-parts/ruban/templates/front-page.php:123
+#, php-format
+msgid "Show me the %s gifts"
+msgstr "Voir les %s cadeaux"
+
+#. translators: %s: number of gifts
+#: inc/modules/ruban/front.php:160
+#, php-format
+msgid "Done · %s gifts can make it"
+msgstr "C’est fait · %s cadeaux peuvent arriver à temps"
+
+#. translators: 1: area, 2: day word
+#: inc/modules/ruban/front.php:162
+#: template-parts/ruban/templates/front-page.php:88
+#, php-format
+msgid "Gifts can reach %1$s %2$s"
+msgstr "Des cadeaux peuvent arriver à %1$s %2$s"
+
+#. translators: 1: number, 2: first name, 3: day word
+#: inc/modules/ruban/front.php:164
+#: template-parts/ruban/templates/front-page.php:75
+#, php-format
+msgid "%1$s can reach %2$s {%3$s}"
+msgstr "%1$s peuvent rejoindre %2$s {%3$s}"
+
+#. translators: 1: number, 2: day word, 3: area or city
+#: inc/modules/ruban/front.php:166
+#: template-parts/ruban/templates/front-page.php:78
+#, php-format
+msgid "%1$s can arrive {%2$s} in %3$s"
+msgstr "%1$s peuvent arriver {%2$s} à %3$s"
+
+#. translators: 1: area or city, 2: day word
+#: inc/modules/ruban/front.php:168
+#: template-parts/ruban/templates/front-page.php:72
+#, php-format
+msgid "Nothing can reach %1$s {%2$s}"
+msgstr "Rien ne peut arriver à %1$s {%2$s}"
+
+#: inc/modules/ruban/front.php:171
+msgid "Who are the flowers {for}?"
+msgstr "Pour {qui} sont les fleurs ?"
+
+#: inc/modules/ruban/front.php:172
+msgid "Their first name, as it goes on the card."
+msgstr "Son prénom, tel qu’il figurera sur la carte."
+
+#: inc/modules/ruban/front.php:173
+msgid "What do the flowers {say}?"
+msgstr "Que disent les {fleurs} ?"
+
+#: inc/modules/ruban/front.php:174
+msgid "Anything, show me all"
+msgstr "Peu importe, montrez-moi tout"
+
+#. translators: %s: number of gifts
+#: inc/modules/ruban/front.php:176
+#, php-format
+msgid "%s gifts"
+msgstr "%s cadeaux"
+
+#: inc/modules/ruban/front.php:177
+msgid "Where do they {go}?"
+msgstr "Où vont-elles {aller} ?"
+
+#: inc/modules/ruban/front.php:178
+msgid "Find an area"
+msgstr "Chercher un quartier"
+
+#. translators: %s: amount
+#: inc/modules/ruban/front.php:181
+#, php-format
+msgid "free from %s"
+msgstr "offerte dès %s"
+
+#. translators: %s: area
+#: inc/modules/ruban/front.php:183
+#, php-format
+msgid "When should it {arrive} in %s?"
+msgstr "Quand doit-elle {arriver} à %s ?"
+
+#: inc/modules/ruban/front.php:184
+msgid "When should it {arrive}?"
+msgstr "Quand doit-elle {arriver} ?"
+
+#. translators: %s: duration ("3 h 12 min")
+#: inc/modules/ruban/front.php:186
+#, php-format
+msgid "Order within %s"
+msgstr "Commandez d’ici %s"
+
+#. translators: %s: time
+#: inc/modules/ruban/front.php:188
+#, php-format
+msgid "Order before %s"
+msgstr "Commandez avant %s"
+
+#. translators: %s: number of slots
+#: inc/modules/ruban/front.php:192
+#, php-format
+msgid "%s delivery times"
+msgstr "%s créneaux"
+
+#: inc/modules/ruban/front.php:193
+msgid "Included"
+msgstr "Inclus"
+
+#: inc/modules/ruban/front.php:194
+msgid "Another day"
+msgstr "Un autre jour"
+
+#: inc/modules/ruban/front.php:195
+msgid "Pick a day"
+msgstr "Choisir une date"
+
+#: inc/modules/ruban/front.php:198
+msgid "Back"
+msgstr "Retour"
+
+#: inc/modules/ruban/front.php:201
+msgid "No area matches."
+msgstr "Aucun quartier ne correspond."
+
+#: inc/modules/ruban/front.php:203
+msgid "Added to your bag"
+msgstr "Ajouté à votre panier"
+
+#. translators: 1: hours, 2: minutes ("3 h 12 min")
+#: inc/modules/ruban/front.php:207 inc/modules/ruban/layout.php:137
+#, php-format
+msgid "%1$s h %2$s min"
+msgstr "%1$s h %2$s min"
+
+#. translators: %s: minutes
+#: inc/modules/ruban/front.php:209 inc/modules/ruban/layout.php:137
+#, php-format
+msgid "%s min"
+msgstr "%s min"
+
+#: inc/modules/ruban/front.php:210
+msgid "Same-day orders have closed for today."
+msgstr "Les commandes livrées aujourd’hui sont closes."
+
+#. translators: the strip's live countdown: 1: hours, 2: minutes, 3: seconds ("3h 12m 40s")
+#: inc/modules/ruban/front.php:212 inc/modules/ruban/layout.php:311
+#, php-format
+msgid "%1$sh %2$sm %3$ss"
+msgstr "%1$s h %2$s min %3$s s"
+
+#. translators: %s: day ("today", "tomorrow")
+#. translators: %s: day ("Today", "Tomorrow", "Tuesday 22 December")
+#. translators: %s: when ("Today 13–16")
+#: inc/modules/ruban/front.php:214
+#: template-parts/ruban/templates/front-page.php:83
+#: template-parts/ruban/templates/front-page.php:158
+#, php-format
+msgid "Arrives %s"
+msgstr "Arrive %s"
+
+#. translators: %s: first name
+#: inc/modules/ruban/front.php:216
+#: template-parts/ruban/templates/front-page.php:150
+#, php-format
+msgid "A card for %s"
+msgstr "Une carte pour %s"
+
+#: inc/modules/ruban/layout.php:65
+#: template-parts/ruban/layout/send-dialog.php:15
+#: template-parts/ruban/templates/front-page.php:105
+msgid "Send flowers"
+msgstr "Envoyer des fleurs"
+
+#: inc/modules/ruban/layout.php:70
+msgid "Arriving today"
+msgstr "Livré aujourd’hui"
+
+#: inc/modules/ruban/layout.php:77
+msgid "All gifts"
+msgstr "Tous les cadeaux"
+
+#. translators: 1: area or city, 2: amount
+#: inc/modules/ruban/layout.php:153
+#, php-format
+msgid "Free delivery in %1$s from %2$s"
+msgstr "Livraison offerte à %1$s dès %2$s"
+
+#: inc/modules/ruban/layout.php:207
+msgid "their name"
+msgstr "son prénom"
+
+#: inc/modules/ruban/layout.php:208
+msgid "anything"
+msgstr "n’importe quoi"
+
+#: inc/modules/ruban/layout.php:209
+msgid "which area"
+msgstr "quel quartier"
+
+#: inc/modules/ruban/layout.php:210
+msgid "which day"
+msgstr "quel jour"
+
+#: inc/modules/ruban/layout.php:213
+msgid "Recipient:"
+msgstr "Destinataire :"
+
+#: inc/modules/ruban/layout.php:214
+msgid "Occasion:"
+msgstr "Occasion :"
+
+#: inc/modules/ruban/layout.php:215
+msgid "Area:"
+msgstr "Quartier :"
+
+#: inc/modules/ruban/layout.php:216
+msgid "Day and time:"
+msgstr "Jour et heure :"
+
+#. translators: %s: product
+#: inc/modules/ruban/layout.php:291
+#, php-format
+msgid "Add %s to the bag"
+msgstr "Ajouter %s au panier"
+
+#: inc/modules/ruban/layout.php:292 template-parts/ruban/layout/tray.php:32
+msgid "Add with a card"
+msgstr "Ajouter avec une carte"
+
+#. translators: %s: product
+#: inc/modules/ruban/layout.php:294
+#, php-format
+msgid "Choose %s"
+msgstr "Choisir %s"
+
+#: inc/modules/ruban/layout.php:298
+msgid "Was"
+msgstr "Avant"
+
+#. translators: 1: time left ("3h 12m 40s"), 2: "today"
+#: template-parts/ruban/layout/header.php:28
+#, php-format
+msgid "Order in the next %1$s for delivery %2$s"
+msgstr "Commandez dans les %1$s pour une livraison %2$s"
+
+#: template-parts/ruban/layout/header.php:35
+msgid "Order now for delivery from tomorrow."
+msgstr "Commandez maintenant pour une livraison dès demain."
+
+#: template-parts/ruban/layout/header.php:42
+msgid "Main"
+msgstr "Principal"
+
+#: template-parts/ruban/layout/header.php:70
+msgid "Roses, a vase, chocolates…"
+msgstr "Roses, un vase, des chocolats…"
+
+#. translators: %s: time ("15:00")
+#: template-parts/ruban/templates/front-page.php:108
+#, php-format
+msgid "same day until %s"
+msgstr "le jour même jusqu’à %s"
+
+#. translators: %s: number of products
+#: template-parts/ruban/templates/front-page.php:125
+#, php-format
+msgid "or browse all %s"
+msgstr "ou parcourir les %s"
+
+#: template-parts/ruban/templates/front-page.php:128
+msgid "Your answers fill in checkout for you:"
+msgstr "Vos réponses remplissent la commande pour vous :"
+
+#: template-parts/ruban/templates/front-page.php:128
+msgid "recipient, area, time slot and the card."
+msgstr "destinataire, quartier, créneau et carte."
+
+#: template-parts/ruban/templates/front-page.php:130
+msgid "Flowers, tied with a {ribbon}"
+msgstr "Des fleurs, nouées d’un {ruban}"
+
+#: template-parts/ruban/templates/front-page.php:150
+msgid "A card"
+msgstr "Une carte"
+
+#: template-parts/ruban/templates/front-page.php:174
+msgid "Same-day orders close in"
+msgstr "Les commandes du jour ferment dans"
+
+#: template-parts/ruban/templates/front-page.php:179
+msgid "Gifts that can arrive"
+msgstr "Les cadeaux qui peuvent arriver"

@@ -79,5 +79,9 @@ This theme bundles the following resources:
 * Manrope (Herbier template), Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope), SIL Open Font License 1.1 (assets/fonts/herbier/OFL-manrope.txt).
 * Space Mono (Herbier template), Copyright 2016 The Space Mono Project Authors (https://github.com/googlefonts/spacemono), SIL Open Font License 1.1 (assets/fonts/herbier/OFL-space-mono.txt).
 * Alexandria (Herbier template), Copyright 2022 The Alexandria Project Authors (https://github.com/Gue3bara/Alexandria), SIL Open Font License 1.1 (assets/fonts/herbier/OFL-alexandria.txt).
+* Instrument Serif (Ruban template), Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1 (assets/fonts/ruban/OFL-instrument-serif.txt).
+* Instrument Sans (Ruban template), Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans), SIL Open Font License 1.1 (assets/fonts/ruban/OFL-instrument-sans.txt).
+* Aref Ruqaa (Ruban template), Copyright 2015-2021 The Aref Ruqaa Project Authors (https://github.com/alif-type/aref-ruqaa), with Reserved Font Name EURM10, SIL Open Font License 1.1 (assets/fonts/ruban/OFL-aref-ruqaa.txt).
+* Almarai (Ruban template), Copyright 2019 Almarai, SIL Open Font License 1.1 (assets/fonts/ruban/OFL-almarai.txt).
 * Material Symbols icons, Copyright Google LLC, Apache License 2.0.
 * Demo catalogue and product photos: Kech Flora, Marrakech, used with permission for the demo content.
