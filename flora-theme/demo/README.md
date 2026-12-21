@@ -52,11 +52,11 @@ A second, complete export: the same shape as `catalog.json`, plus `categories[].
 | Products | 193, every product on the site (the 7 with accented URLs included) |
 | Product images | 201, every image of every product, in `images/<slug>-<n>.webp` (max 1000 px, q78) |
 | Categories | 26, each with its product slugs |
-| HD banners | 4 in `images/banners-hd/` (max 2400 px, q80): hero, promo graphic, and the 2 category images. The stock parallax image was skipped. |
+| HD banners | 3 in `images/banners-hd/` (max 2400 px, q80): hero, promo graphic, and the perfume category image. The stock parallax image was skipped. |
 
 Notes:
 - `catalog-full.json` carries the hand-written en/fr/ar texts of the 80 products and 26 categories from `catalog.json`; the other 113 products are translated in a second pass.
 - The site's 15 pages (visible text, en and fr/ar where translated) are in `docs/kechflora-pages.json`, not shipped in the zip, because the contact pages hold real contact details.
 - `images/red-roses-white-lilies-1.webp` comes from a 400 px original. It is the only image smaller than 1000 px.
-- `category-get-well` looks like a Wix stock image. Check its licence before shipping it with the theme.
+- The site's Get well category picture looked like a Wix stock image, so it is not shipped. `images/categories/get-well.webp` is a stand-in made from the shop's own photo of 12 orange roses in a vase (`images/12-orange-roses-in-a-clear-glass-vase-1.webp`), on a light ground. The owner can replace it in Products › Categories.
 - Blog posts were not collected.
