@@ -45,6 +45,35 @@ function yf_wc() {
 }
 
 /**
+ * May WooCommerce's session (and cart) be started in this request?
+ *
+ * A REST call made without the wp_rest nonce runs signed out, even when the
+ * browser is signed in. If WooCommerce's session were started then, with the
+ * cookie of a signed-in customer, WooCommerce would take it for a stale
+ * session and destroy it: the stored session (delivery choice, coupons, gift
+ * details) deleted, the cookie expired, the cart emptied until the saved cart
+ * comes back on the next page. In that case the session is left alone.
+ *
+ * @return bool
+ */
+function yf_wc_session_safe() {
+	if ( ! function_exists( 'WC' ) || ! did_action( 'woocommerce_init' ) ) {
+		return false;
+	}
+	if ( is_user_logged_in() ) {
+		return true;
+	}
+	$name = (string) apply_filters( 'woocommerce_cookie', 'wp_woocommerce_session_' . COOKIEHASH ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce's own filter.
+	if ( empty( $_COOKIE[ $name ] ) || ! is_string( $_COOKIE[ $name ] ) ) {
+		return true;
+	}
+	$parts = explode( '||', wp_unslash( $_COOKIE[ $name ] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only the id is read, and only compared.
+	$id    = (string) $parts[0];
+	// A guest's id is random ("t_…", or letters and digits in older stores); a customer's is their user id.
+	return empty( $id ) || strval( (int) $id ) !== $id;
+}
+
+/**
  * The front-end icon set: Material Symbols Rounded paths (shared with the
  * Yalla theme) plus the theme's own botanical line icons.
  *
