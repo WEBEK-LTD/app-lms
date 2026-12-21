@@ -96,6 +96,8 @@ function yf_rb_demo_plan( $plan, $mode ) {
 	foreach ( $base as $k => $v ) {
 		$out[ $k ] = $v;
 		if ( 'mj_settings' === $k ) {
+			// The next step switches to Ruban: don't name Majorelle here.
+			$out[ $k ]['label'] = __( 'Settings and delivery zones', 'yalla-flora' );
 			$out['rb_settings'] = array(
 				'label' => __( 'The Ruban template', 'yalla-flora' ),
 				'total' => 1,

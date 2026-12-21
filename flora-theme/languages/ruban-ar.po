@@ -1032,6 +1032,10 @@ msgstr "عرض Ruban — الصفحات والمدونة والقوائم وال
 msgid "Ruban demo — every product, photograph and cut-out"
 msgstr "عرض Ruban — كل المنتجات والصور والصور المفرغة"
 
-#: inc/modules/ruban/demo-modes.php:100
+#: inc/modules/ruban/demo-modes.php:102
 msgid "The Ruban template"
 msgstr "قالب Ruban"
+
+#: inc/modules/ruban/demo-modes.php:98
+msgid "Settings and delivery zones"
+msgstr "الإعدادات ومناطق التوصيل"
