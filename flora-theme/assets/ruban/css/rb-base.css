@@ -39,7 +39,6 @@ body.rb {
 	color: var(--rb-ink);
 	font-family: var(--rb-sans);
 	-webkit-font-smoothing: antialiased;
-	--yf-fx-accent: var(--rb-apricot);
 }
 body.rb .yf-main { background: transparent; }
 /* Links take the colour of what they sit in. The reset weighs no more than a bare tag, so a part

@@ -4201,6 +4201,7 @@ msgstr "صورة بعرض الصفحة مع لوحة نص، لعيد الأم أ
 msgid "Landscape, at least 1920 × 1080 px."
 msgstr "أفقية، بحجم 1920 × 1080 بكسل على الأقل."
 
+#: inc/modules/festive/settings.php:201
 #: inc/modules/sections/defs.php:691
 msgid "Mother’s Day"
 msgstr "عيد الأم"
@@ -11389,6 +11390,7 @@ msgstr "ألوان لوحة الإدارة"
 msgid "Dark"
 msgstr "داكن"
 
+#: inc/modules/festive/settings.php:444
 #: inc/admin/views-core.php:103
 msgid "Light"
 msgstr "فاتح"
@@ -12405,8 +12407,8 @@ msgid "Gold foil and bokeh"
 msgstr "رقائق ذهبية وتوهّج ناعم"
 
 #: inc/modules/festive/settings.php:28
-msgid "Yaz drawn in light, saffron flecks"
-msgstr "رمز الياز مرسوم بالضوء، وذرّات زعفران"
+msgid "Yaz drawn in light, saffron threads"
+msgstr "رمز الياز مرسوم بالضوء، وخيوط زعفران"
 
 #: inc/modules/festive/settings.php:29
 msgid "Rose petals"
@@ -12421,198 +12423,198 @@ msgid "Hanging light forms and crescent"
 msgstr "أشكال ضوء معلّقة وهلال"
 
 #: inc/modules/festive/settings.php:32
-msgid "Golden light forms and sparkles"
-msgstr "أشكال ضوء ذهبية وبريق"
+msgid "Gold sequins and light forms"
+msgstr "ترتر ذهبي وأشكال من الضوء"
 
 #: inc/modules/festive/settings.php:33
-msgid "Geometric lines of light, green and gold"
-msgstr "خطوط ضوء هندسية، أخضر وذهبي"
+msgid "Green and gold facets, lines of light"
+msgstr "أحجار مقطّعة بالأخضر والذهبي، وخطوط من الضوء"
 
-#: inc/modules/festive/settings.php:34
+#: inc/modules/festive/settings.php:36
 msgid "Soft glows and stars"
 msgstr "توهّج ناعم ونجوم"
 
-#: inc/modules/festive/settings.php:35
+#: inc/modules/festive/settings.php:37
 msgid "Blush petals and paper hearts"
 msgstr "بتلات وردية وقلوب ورقية"
 
-#: inc/modules/festive/settings.php:36
+#: inc/modules/festive/settings.php:38
 msgid "Eucalyptus leaves"
 msgstr "أوراق أوكالبتوس"
 
-#: inc/modules/festive/settings.php:37
+#: inc/modules/festive/settings.php:39
 msgid "Petals on spring gusts"
 msgstr "بتلات مع نسمات الربيع"
 
-#: inc/modules/festive/settings.php:38
-msgid "Red line of light and green star"
-msgstr "خط ضوء أحمر ونجمة خضراء"
+#: inc/modules/festive/settings.php:40
+msgid "Red silk ribbon, green star and confetti"
+msgstr "شريط حرير أحمر ونجمة خضراء وقصاصات ملوّنة"
 
-#: inc/modules/festive/settings.php:39
+#: inc/modules/festive/settings.php:41
 msgid "Snow"
 msgstr "ثلج"
 
-#: inc/modules/festive/settings.php:56
+#: inc/modules/festive/settings.php:61
 msgid "New Year"
 msgstr "رأس السنة"
 
-#: inc/modules/festive/settings.php:57
+#: inc/modules/festive/settings.php:62
 msgid "Gold-foil flecks that catch the light as they turn, soft bokeh, and fireworks in gold and rose that bloom every few seconds."
 msgstr "ذرّات من رقائق الذهب تلمع وهي تدور، وتوهّج ناعم، وألعاب نارية بالذهبي والوردي تتفتّح كل بضع ثوانٍ."
 
-#: inc/modules/festive/settings.php:70
+#: inc/modules/festive/settings.php:89
 msgid "Yennayer, Amazigh New Year"
 msgstr "يناير، رأس السنة الأمازيغية"
 
-#: inc/modules/festive/settings.php:71
-msgid "The yaz sign drawn as a single line of light under the header, a glowing rule and warm saffron flecks rising."
-msgstr "رمز الياز مرسوم بخط ضوء واحد تحت الرأس، وخط متوهّج، وذرّات زعفران دافئة تصعد."
+#: inc/modules/festive/settings.php:90
+msgid "The yaz sign drawn in light at the middle of the header, saffron threads tumbling down and settling along it, and warm grains rising."
+msgstr "رمز الياز مرسوم بالضوء في منتصف الرأس، وخيوط زعفران تتقلّب وهي تتساقط وتستقر على طوله، وحبيبات دافئة تصعد."
 
-#: inc/modules/festive/settings.php:84
+#: inc/modules/festive/settings.php:103
 msgid "Valentine’s Day"
 msgstr "عيد الحب"
 
-#: inc/modules/festive/settings.php:85
-msgid "Garden-rose petals tumbling in three dimensions, stirred by the pointer."
-msgstr "بتلات ورد بلدي تتساقط بثلاثة أبعاد وتتحرّك مع المؤشر."
+#: inc/modules/festive/settings.php:104
+msgid "Garden-rose petals tumbling in three dimensions, stirred by the pointer; some come to rest along the header."
+msgstr "بتلات ورد جوري تتقلّب في ثلاثة أبعاد وتتحرك مع المؤشر، وبعضها يستقر على طول الرأس."
 
-#: inc/modules/festive/settings.php:98
+#: inc/modules/festive/settings.php:117
 msgid "International Women’s Day"
 msgstr "اليوم العالمي للمرأة"
 
-#: inc/modules/festive/settings.php:99
-msgid "Mimosa pom-poms and small feathery leaves drifting down."
-msgstr "كرات ميموزا وأوراق صغيرة خفيفة تنزل بهدوء."
+#: inc/modules/festive/settings.php:118
+msgid "Mimosa pom-poms and feathery leaves drifting down; the pom-poms gather along the header."
+msgstr "كرات ميموزا وأوراق ريشية تتهادى نازلة، وتتجمّع الكرات على طول الرأس."
 
-#: inc/modules/festive/settings.php:112
+#: inc/modules/festive/settings.php:131
 msgid "Ramadan"
 msgstr "رمضان"
 
-#: inc/modules/festive/settings.php:113
-msgid "Slim geometric light forms hanging from the header on spring physics, a crescent outlined in light and slowly twinkling stars. Very calm."
-msgstr "أشكال ضوء هندسية رفيعة معلّقة من الرأس تتمايل كأنها على زنبرك، وهلال مرسوم بالضوء، ونجوم تتلألأ ببطء. هادئ جدًا."
+#: inc/modules/festive/settings.php:132
+msgid "Slim geometric light forms hung on spring physics wherever they cover no words, a crescent outlined in light, slow stars and fine gold dust. Very calm."
+msgstr "أشكال ضوئية هندسية نحيفة معلّقة بحركة نابضية حيث لا تغطي أي كلام، وهلال مرسوم بالضوء، ونجوم هادئة وغبار ذهبي ناعم. هادئ جدًا."
 
-#: inc/modules/festive/settings.php:126
+#: inc/modules/festive/settings.php:145
 msgid "Eid al-Fitr"
 msgstr "عيد الفطر"
 
-#: inc/modules/festive/settings.php:127
-msgid "Golden light forms (orbs and diamonds) swaying under the header, fine sparkles and an “Eid Mubarak” greeting."
-msgstr "أشكال ضوء ذهبية (كرات ومعيّنات) تتمايل تحت الرأس، وبريق ناعم، وتهنئة «عيد مبارك»."
+#: inc/modules/festive/settings.php:146
+msgid "Gold, champagne and rose sequins turning and flashing as they fall and settle along the header, golden light forms hung where they cover nothing, and an “Eid Mubarak” greeting."
+msgstr "ترتر ذهبي وشمبانيا ووردي يدور ويلمع وهو يتساقط ويستقر على طول الرأس، وأشكال ضوئية ذهبية معلّقة حيث لا تغطي شيئًا، وتهنئة «عيد مبارك»."
 
-#: inc/modules/festive/settings.php:140
+#: inc/modules/festive/settings.php:159
 msgid "Eid al-Adha"
 msgstr "عيد الأضحى"
 
-#: inc/modules/festive/settings.php:141
-msgid "Deep green and gold: geometric lines of light that draw themselves and fade, fine sparkles and a greeting."
-msgstr "أخضر عميق وذهبي: خطوط ضوء هندسية ترسم نفسها ثم تختفي، وبريق ناعم، وتهنئة."
+#: inc/modules/festive/settings.php:160
+msgid "Cut facets in deep green and gold tumbling and catching the light, figures drawn in lines of light at the sides, and a greeting."
+msgstr "أحجار مقطّعة بالأخضر الداكن والذهبي تتقلّب وتلتقط الضوء، وأشكال مرسومة بخطوط من الضوء على الجانبين، وتهنئة."
 
-#: inc/modules/festive/settings.php:154
+#: inc/modules/festive/settings.php:173
 msgid "Islamic New Year"
 msgstr "رأس السنة الهجرية"
 
-#: inc/modules/festive/settings.php:155
-msgid "Soft glows rising, a thin crescent outlined in light and a few stars. Restrained."
-msgstr "توهّج ناعم يصعد، وهلال رفيع مرسوم بالضوء، وبضع نجوم. هادئ."
+#: inc/modules/festive/settings.php:174
+msgid "A new moon drawn in light, then filled with it, gold stars drifting down and settling along the header, and shooting stars with a trail of sparkling dust."
+msgstr "هلال جديد يُرسم بالضوء ثم يمتلئ به، ونجوم ذهبية تتهادى نازلة وتستقر على طول الرأس، وشهب تعبر تاركة أثرًا من غبار لامع."
 
-#: inc/modules/festive/settings.php:168
+#: inc/modules/festive/settings.php:187
 msgid "Mawlid"
 msgstr "المولد النبوي"
 
-#: inc/modules/festive/settings.php:169
-msgid "Soft glows and stars with a touch of green. Restrained."
-msgstr "توهّج ناعم ونجوم مع لمسة خضراء. هادئ."
+#: inc/modules/festive/settings.php:188
+msgid "Blossoms of light opening petal by petal wherever the page is free, gold and green, with fine golden motes rising."
+msgstr "أزهار من الضوء تتفتح بتلة بعد بتلة أينما كانت الصفحة فارغة، بالذهبي والأخضر، مع ذرات ذهبية ناعمة تصعد."
 
-#: inc/modules/festive/settings.php:183
-msgid "Soft pink petals falling and light paper hearts floating up."
-msgstr "بتلات وردية ناعمة تتساقط وقلوب ورقية خفيفة تطير لأعلى."
+#: inc/modules/festive/settings.php:202
+msgid "Soft pink petals falling and settling along the header, and light paper hearts floating up."
+msgstr "بتلات وردية ناعمة تتساقط وتستقر على طول الرأس، وقلوب ورقية خفيفة تطفو صاعدة."
 
-#: inc/modules/festive/settings.php:196
+#: inc/modules/festive/settings.php:215
 msgid "Father’s Day"
 msgstr "عيد الأب"
 
-#: inc/modules/festive/settings.php:197
-msgid "A few eucalyptus leaves gliding down like real leaves. Subtle."
-msgstr "بضع أوراق أوكالبتوس تنزل مثل الأوراق الحقيقية. خفيف."
+#: inc/modules/festive/settings.php:216
+msgid "Round and long eucalyptus leaves gliding down like real leaves and coming to rest along the header."
+msgstr "أوراق أوكالبتوس مستديرة وطويلة تنساب نازلة كأوراق حقيقية وتستقر على طول الرأس."
 
-#: inc/modules/festive/settings.php:210
+#: inc/modules/festive/settings.php:229
 msgid "Rose season"
 msgstr "موسم الورد"
 
-#: inc/modules/festive/settings.php:211
-msgid "Pale rose petals carried across the page by spring gusts."
-msgstr "بتلات ورد فاتحة تحملها نسمات الربيع عبر الصفحة."
+#: inc/modules/festive/settings.php:230
+msgid "Pale rose petals carried across the page by spring gusts, some coming to rest along the header."
+msgstr "بتلات ورد باهتة تحملها نسمات الربيع عبر الصفحة، وبعضها يستقر على طول الرأس."
 
-#: inc/modules/festive/settings.php:224
+#: inc/modules/festive/settings.php:243
 msgid "Throne Day"
 msgstr "عيد العرش"
 
-#: inc/modules/festive/settings.php:225 inc/modules/festive/settings.php:239 inc/modules/festive/settings.php:253
-msgid "A fine red line of light along the header with the green star drawn in light, and a light sparkle."
-msgstr "خط ضوء أحمر رفيع على طول الرأس، والنجمة الخضراء مرسومة بالضوء، مع بريق خفيف."
+#: inc/modules/festive/settings.php:58
+msgid "A red silk ribbon rippling along the header, the green star drawn in light at its middle, and red and green confetti."
+msgstr "شريط حرير أحمر يتموّج على طول الرأس، والنجمة الخضراء مرسومة بالضوء في وسطه، وقصاصات حمراء وخضراء تتساقط."
 
-#: inc/modules/festive/settings.php:238
+#: inc/modules/festive/settings.php:313
 msgid "Green March"
 msgstr "المسيرة الخضراء"
 
-#: inc/modules/festive/settings.php:252
+#: inc/modules/festive/settings.php:327
 msgid "Independence Day"
 msgstr "عيد الاستقلال"
 
-#: inc/modules/festive/settings.php:266
+#: inc/modules/festive/settings.php:341
 msgid "Christmas and winter"
 msgstr "الكريسماس والشتاء"
 
-#: inc/modules/festive/settings.php:267
+#: inc/modules/festive/settings.php:342
 msgid "Snow in three depths with bokeh, wind that follows the pointer, and snow settling along the header."
 msgstr "ثلج على ثلاثة أعماق مع توهّج ناعم، ورياح تتبع المؤشر، وثلج يتراكم على طول الرأس."
 
-#: inc/modules/festive/settings.php:342
+#: inc/modules/festive/settings.php:417
 msgid "Last Sunday of May (Morocco, France)"
 msgstr "آخر أحد في مايو (المغرب، فرنسا)"
 
-#: inc/modules/festive/settings.php:343
+#: inc/modules/festive/settings.php:418
 msgid "Second Sunday of May (US, Canada, Belgium…)"
 msgstr "ثاني أحد في مايو (أمريكا، كندا، بلجيكا…)"
 
-#: inc/modules/festive/settings.php:344
+#: inc/modules/festive/settings.php:419
 msgid "21 March (Egypt and most Arab countries)"
 msgstr "21 مارس (مصر ومعظم الدول العربية)"
 
-#: inc/modules/festive/settings.php:345 inc/modules/festive/settings.php:358
+#: inc/modules/festive/settings.php:420 inc/modules/festive/settings.php:433
 msgid "A date I choose"
 msgstr "تاريخ أختاره أنا"
 
-#: inc/modules/festive/settings.php:356
+#: inc/modules/festive/settings.php:431
 msgid "Third Sunday of June (Morocco, France, US…)"
 msgstr "ثالث أحد في يونيو (المغرب، فرنسا، أمريكا…)"
 
-#: inc/modules/festive/settings.php:357
+#: inc/modules/festive/settings.php:432
 msgid "21 June (Egypt, Lebanon, Jordan…)"
 msgstr "21 يونيو (مصر، لبنان، الأردن…)"
 
-#: inc/modules/festive/settings.php:370
+#: inc/modules/festive/settings.php:445
 msgid "Medium"
 msgstr "متوسط"
 
-#: inc/modules/festive/settings.php:371
+#: inc/modules/festive/settings.php:446
 msgid "Rich"
 msgstr "غني"
 
-#: inc/modules/festive/settings.php:382
+#: inc/modules/festive/settings.php:457
 msgid "Whole site"
 msgstr "الموقع كله"
 
-#: inc/modules/festive/settings.php:383
+#: inc/modules/festive/settings.php:458
 msgid "Home page only"
 msgstr "الصفحة الرئيسية فقط"
 
-#: inc/modules/festive/settings.php:384
+#: inc/modules/festive/settings.php:459
 msgid "Home page hero only"
 msgstr "أعلى الصفحة الرئيسية فقط"
 
-#: inc/modules/festive/settings.php:429 inc/modules/festive/settings.php:498
+#: inc/modules/festive/settings.php:504 inc/modules/festive/settings.php:573
 msgid "Custom occasion"
 msgstr "مناسبة خاصة"
 
@@ -14000,3 +14002,31 @@ msgstr "العودة إلى القوالب"
 #: inc/modules/delivery/checkout.php woocommerce/checkout/form-checkout.php
 msgid "Back"
 msgstr "رجوع"
+
+#: inc/modules/festive/settings.php:34
+msgid "New moon and shooting stars"
+msgstr "هلال جديد وشهب"
+
+#: inc/modules/festive/settings.php:35
+msgid "Blossoms of light"
+msgstr "أزهار من الضوء"
+
+#: inc/modules/festive/settings.php:75
+msgid "Independence Manifesto Day"
+msgstr "ذكرى تقديم وثيقة الاستقلال"
+
+#: inc/modules/festive/settings.php:257
+msgid "Oued Eddahab Day"
+msgstr "ذكرى استرجاع وادي الذهب"
+
+#: inc/modules/festive/settings.php:271
+msgid "Revolution of the King and the People"
+msgstr "ذكرى ثورة الملك والشعب"
+
+#: inc/modules/festive/settings.php:285
+msgid "Youth Day"
+msgstr "عيد الشباب"
+
+#: inc/modules/festive/settings.php:299
+msgid "Unity Day"
+msgstr "عيد الوحدة"

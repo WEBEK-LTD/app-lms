@@ -37,9 +37,11 @@
 .yf-fx-k--mimosa{--yf-fx-c1:var(--yf-fx-accent,#f2c21b);--yf-fx-c2:#6f8a57;--yf-fx-c3:#fff8c8;--yf-fx-c4:#f7d23a}
 .yf-fx-k--eucalyptus{--yf-fx-c1:var(--yf-fx-accent,#6f8f86);--yf-fx-c2:#2f4743;--yf-fx-c3:#f4f8f6;--yf-fx-c4:#93ada4}
 .yf-fx-k--lanterns{--yf-fx-c1:var(--yf-fx-accent,#e7a53c);--yf-fx-c2:#b0701c;--yf-fx-c3:#fff3d6;--yf-fx-c4:#f5d48f}
-.yf-fx-k--eid{--yf-fx-c1:var(--yf-fx-accent,#d4a44a);--yf-fx-c2:#94691d;--yf-fx-c3:#fff7df;--yf-fx-c4:#efd596}
+.yf-fx-k--eid{--yf-fx-c1:var(--yf-fx-accent,#d4a44a);--yf-fx-c2:#94691d;--yf-fx-c3:#fff7df;--yf-fx-c4:#efd596;--yf-fx-c5:#e2a596}
 .yf-fx-k--adha{--yf-fx-c1:var(--yf-fx-accent,#0f5c3f);--yf-fx-c2:#c69c45;--yf-fx-c3:#fff2cc;--yf-fx-c4:#2f9a6a}
 .yf-fx-k--candles{--yf-fx-c1:var(--yf-fx-accent,#e2b25c);--yf-fx-c2:#ffb357;--yf-fx-c3:#fff1d0;--yf-fx-c4:#f3c77a}
+.yf-fx-k--newmoon{--yf-fx-c1:var(--yf-fx-accent,#d6a23f);--yf-fx-c2:#7f5410;--yf-fx-c3:#fff6dc;--yf-fx-c4:#f0cf86}
+.yf-fx-k--blooms{--yf-fx-c1:var(--yf-fx-accent,#3f8a5c);--yf-fx-c2:#d39d34;--yf-fx-c3:#fffaf0;--yf-fx-c4:#a8d3b4}
 .yf-fx-k--yennayer{--yf-fx-c1:var(--yf-fx-accent,#e39b2d);--yf-fx-c2:#b4441a;--yf-fx-c3:#ffe3ad;--yf-fx-c4:#f5c46b}
 .yf-fx-k--national{--yf-fx-c1:var(--yf-fx-accent,#c1272d);--yf-fx-c2:#006233;--yf-fx-c3:#fff1e8;--yf-fx-c4:#e8c26a}
 [class*="yf-fx-k--"]{--yf-fx-line:var(--yf-fx-c2);--yf-fx-core:var(--yf-fx-c1);--yf-fx-halo:var(--yf-fx-c1)}
@@ -76,6 +78,13 @@
 .yf-fx-pend:nth-child(3n) .yf-fx-form__core{animation-duration:2.9s;animation-delay:-.6s}
 .yf-fx-corner{position:absolute;top:22px;inset-inline-end:7%;width:56px;height:56px;animation:yf-fx-float 9s ease-in-out infinite}
 .yf-fx-corner .yf-fx-form{filter:drop-shadow(0 0 3px var(--yf-fx-halo))}
+/* The new moon: a large crescent drawn in light, then filled with it. */
+.yf-fx-corner--moon{width:104px;height:104px;animation-duration:11s}
+.yf-fx-corner--moon .yf-fx-form__line{stroke-width:1.8;stroke-dasharray:1;stroke-dashoffset:1;fill:var(--yf-fx-c1);fill-opacity:0;animation:yf-fx-draw 2.8s cubic-bezier(.65,0,.35,1) .6s forwards,yf-fx-moon-fill 2.2s ease 2.8s forwards}
+.yf-fx-corner--moon .yf-fx-form__core{opacity:.55}
+.yf-fx-corner--moon .yf-fx-form__dot{opacity:0;animation:yf-fx-fade-in .8s ease 3.4s forwards}
+.yf-fx-hang:not(.is-dark) .yf-fx-corner--moon .yf-fx-form{filter:drop-shadow(0 0 5px var(--yf-fx-halo)) drop-shadow(0 12px 20px color-mix(in srgb,var(--yf-fx-c2) 35%,transparent))}
+[data-yf-fx-box] .yf-fx-corner--moon{width:44px;height:44px}
 
 /* ── marks in the header: Yennayer, national days ───────────────── */
 .yf-fx-crest{position:absolute;inset-inline:0;bottom:0;height:0;pointer-events:none;z-index:2}
@@ -89,7 +98,9 @@
 .yf-fx-crest__draw{stroke:var(--yf-fx-line);stroke-width:2.6;animation:yf-fx-draw 2.4s cubic-bezier(.65,0,.35,1) .5s forwards}
 .yf-fx-crest--yennayer{--yf-fx-line:var(--yf-fx-c1)}
 .yf-fx-crest--national .yf-fx-crest__line{height:2px;background:linear-gradient(90deg,transparent,var(--yf-fx-c1) 12%,var(--yf-fx-c1) 88%,transparent)}
-.yf-fx-crest--national{--yf-fx-mark-size:32px}
+.yf-fx-crest--national{--yf-fx-mark-size:40px}
+.yf-fx-crest--yennayer{--yf-fx-mark-size:48px}
+.yf-fx-crest.has-silk .yf-fx-crest__line{display:none}
 .yf-fx-crest--national .yf-fx-crest__draw{stroke:var(--yf-fx-c2);stroke-width:2.4}
 .yf-fx-crest--national .yf-fx-crest__glow{stroke:var(--yf-fx-c2)}
 
@@ -107,6 +118,7 @@
 .yf-fx-ribbon__dot{position:relative;flex:none;width:7px;height:7px;border-radius:50%;background:var(--yf-fx-ribbon-dot,var(--yf-fx-accent,var(--yf-fx-c1)));box-shadow:0 0 0 3px color-mix(in srgb,var(--yf-fx-ribbon-dot,var(--yf-fx-accent,var(--yf-fx-c1))) 22%,transparent),0 0 12px var(--yf-fx-ribbon-dot,var(--yf-fx-accent,var(--yf-fx-c1)))}
 .yf-fx-ribbon__line{position:absolute;left:18%;bottom:5px;display:block;width:64%;height:1px;background:linear-gradient(90deg,transparent,var(--yf-fx-c1),transparent);transform:scaleX(0);animation:yf-fx-scale-in 1.2s cubic-bezier(.16,1,.3,1) 1.5s forwards}
 .yf-fx-ribbon.is-tucked .yf-fx-ribbon__pill{opacity:0;transform:translateY(-22px)}
+.yf-fx-ribbon.is-off{display:none}
 .yf-fx-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* On a dark stage: smoked glass, light text with a glow. */
 .yf-fx-hang.is-dark .yf-fx-ribbon__pill{background:var(--yf-fx-ribbon-bg-dark,linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03)));border-color:var(--yf-fx-ribbon-edge-dark,rgba(255,255,255,.18));color:var(--yf-fx-ribbon-ink-dark,#f4efe9);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 24px 60px -18px rgba(0,0,0,.65),0 0 46px -12px var(--yf-fx-c1);--yf-fx-sweep:rgba(255,255,255,.22)}
@@ -148,10 +160,21 @@ body:has(.yf-wa-float--start) .yf-fx-toggle{bottom:calc(88px + var(--yf-float-of
 /* ── pause and still states ─────────────────────────────────────── */
 .is-paused,.is-paused *{animation-play-state:paused !important}
 .yf-fx.is-still ~ .yf-fx-hang .yf-fx-pend,.is-still .yf-fx-pend{transform:none}
+/* Narrow screens: a smaller greeting, moon and header mark, the mark lifted into the header a little. */
+@media (max-width:600px){
+	.yf-fx-ribbon__pill{gap:8px;padding:8px 16px 9px;max-width:calc(100vw - 24px)}
+	.yf-fx-ribbon__text{font-size:10.5px;letter-spacing:.16em}
+	.yf-fx-ribbon[dir="rtl"] .yf-fx-ribbon__text{font-size:13px}
+	.yf-fx-corner--moon{width:76px;height:76px}
+	.yf-fx-crest{--yf-fx-mark-size:30px}
+	.yf-fx-crest__mark{top:calc(var(--yf-fx-mark-size,30px) / -2 - 5px);padding:5px}
+}
 @media (prefers-reduced-motion:reduce){
 	.yf-fx-hang *,.yf-fx-crest *,.yf-fx-ribbon,.yf-fx-ribbon *,.yf-fx-corner,.yf-fx-toggle{animation:none !important;transition:none !important}
 	.yf-fx-pend{transform:none !important}
 	.yf-fx-crest__glow,.yf-fx-crest__draw{stroke-dashoffset:0}
+	.yf-fx-corner--moon .yf-fx-form__line{stroke-dashoffset:0;fill-opacity:.82}
+	.yf-fx-corner--moon .yf-fx-form__dot{opacity:1}
 	.yf-fx-ribbon__ch{opacity:1;transform:none;filter:none}
 	.yf-fx-ribbon__pill::before{display:none}
 	.yf-fx-ribbon__line{transform:none}
@@ -170,5 +193,6 @@ body:has(.yf-wa-float--start) .yf-fx-toggle{bottom:calc(88px + var(--yf-float-of
 @keyframes yf-fx-sweep{0%{transform:translateX(-130%)}22%,100%{transform:translateX(130%)}}
 @keyframes yf-fx-scale-in{to{transform:scaleX(1)}}
 @keyframes yf-fx-fade-in{to{opacity:1}}
+@keyframes yf-fx-moon-fill{to{fill-opacity:.82}}
 [dir="rtl"] .yf-fx-crest__line::after{animation-name:yf-fx-run-rtl}
 @keyframes yf-fx-run-rtl{from{transform:translateX(0)}to{transform:translateX(calc(-100vw - 320px))}}

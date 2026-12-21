@@ -218,6 +218,112 @@
       x.strokeStyle = rgba(light, 0.55); x.lineWidth = wd * 0.03; x.stroke();
     };
   }
+  // A sequin: a metal disc with a hole, a band of light across it and a darker rim, so it reads on paper.
+  function sequin(face, rim, hi) {
+    return function (x, wd) {
+      var r = wd / 2, g = x.createLinearGradient(wd * 0.1, wd * 0.05, wd * 0.9, wd * 0.95);
+      g.addColorStop(0, rgba(mix(face, rim, 0.3), 1)); g.addColorStop(0.4, rgba(face, 1)); g.addColorStop(0.5, rgba(mix(face, hi, 0.85), 1));
+      g.addColorStop(0.6, rgba(face, 1)); g.addColorStop(1, rgba(mix(face, rim, 0.55), 1));
+      x.fillStyle = g; x.beginPath(); x.arc(r, r, r * 0.9, 0, TAU); x.arc(r, r, r * 0.16, 0, TAU); x.fill('evenodd');
+      x.strokeStyle = rgba(rim, 0.9); x.lineWidth = wd * 0.05; x.beginPath(); x.arc(r, r, r * 0.86, 0, TAU); x.stroke();
+      x.strokeStyle = rgba(hi, 0.7); x.lineWidth = wd * 0.04; x.beginPath(); x.arc(r, r, r * 0.56, Math.PI * 1.08, Math.PI * 1.62); x.stroke();
+    };
+  }
+  // A cut facet seen flat: its faces in three tones of one colour, its edges in a second colour.
+  function facet(n, base, edge, hi) {
+    return function (x, wd, ht) {
+      var cx = wd / 2, cy = ht / 2, r = Math.min(wd, ht) * 0.45, pts = [], i, a0 = n === 3 ? -Math.PI / 2 : 0;
+      for (i = 0; i < n; i++) { var a = a0 + i * TAU / n, k = n === 4 && i % 2 === 0 ? 0.6 : 1; pts.push([cx + Math.cos(a) * r * k, cy + Math.sin(a) * r]); }
+      var tones = [mix(base, hi, 0.5), base, mix(base, [0, 0, 0], 0.3), mix(base, hi, 0.22), mix(base, [0, 0, 0], 0.14), mix(base, hi, 0.34)];
+      for (i = 0; i < n; i++) {
+        var p = pts[i], q = pts[(i + 1) % n];
+        x.fillStyle = rgba(tones[i % tones.length], 1); x.beginPath(); x.moveTo(cx, cy); x.lineTo(p[0], p[1]); x.lineTo(q[0], q[1]); x.closePath(); x.fill();
+      }
+      x.lineJoin = 'round'; x.strokeStyle = rgba(edge, 1); x.lineWidth = Math.max(1, wd * 0.05);
+      x.beginPath(); x.moveTo(pts[0][0], pts[0][1]); for (i = 1; i < n; i++) x.lineTo(pts[i][0], pts[i][1]); x.closePath(); x.stroke();
+      x.strokeStyle = rgba(edge, 0.6); x.lineWidth = Math.max(0.6, wd * 0.022);
+      x.beginPath(); for (i = 0; i < n; i++) { x.moveTo(cx, cy); x.lineTo(pts[i][0], pts[i][1]); } x.stroke();
+    };
+  }
+  // A star cut from metal: four slender points, each in a lit and a shaded half (light from the top left).
+  function starCut(base, edge, hi) {
+    return function (x, wd, ht) {
+      var cx = wd / 2, cy = ht / 2, R0 = Math.min(wd, ht) * 0.47, r0 = R0 * 0.3, i;
+      var at = function (a, r) { return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; };
+      var face = function (m) { var b = -0.7071 * (Math.cos(m) + Math.sin(m)); return b > 0 ? mix(base, hi, 0.62 * b) : mix(base, [0, 0, 0], -0.34 * b); };
+      for (i = 0; i < 4; i++) {
+        var m = -Math.PI / 2 + i * Math.PI / 2, t = at(m, R0), a = at(m - Math.PI / 4, r0), c = at(m + Math.PI / 4, r0);
+        x.fillStyle = rgba(face(m - Math.PI / 8), 1); x.beginPath(); x.moveTo(cx, cy); x.lineTo(a[0], a[1]); x.lineTo(t[0], t[1]); x.closePath(); x.fill();
+        x.fillStyle = rgba(face(m + Math.PI / 8), 1); x.beginPath(); x.moveTo(cx, cy); x.lineTo(t[0], t[1]); x.lineTo(c[0], c[1]); x.closePath(); x.fill();
+      }
+      x.lineJoin = 'round'; x.strokeStyle = rgba(edge, 0.8); x.lineWidth = Math.max(0.8, wd * 0.024); x.beginPath();
+      for (i = 0; i < 4; i++) { var mm = -Math.PI / 2 + i * Math.PI / 2, p0 = at(mm, R0), p1 = at(mm + Math.PI / 4, r0); if (i) x.lineTo(p0[0], p0[1]); else x.moveTo(p0[0], p0[1]); x.lineTo(p1[0], p1[1]); }
+      x.closePath(); x.stroke();
+    };
+  }
+  // A saffron thread: a slender stigma, flared and a little ragged at its tip.
+  function thread(deep, body, hi) {
+    return function (x, wd, ht) {
+      var L = ht * 0.46;
+      x.save(); x.translate(wd / 2, ht / 2); x.rotate(0.55);
+      var g = x.createLinearGradient(0, L, 0, -L);
+      g.addColorStop(0, rgba(mix(deep, hi, 0.25), 0.95)); g.addColorStop(0.5, rgba(deep, 1)); g.addColorStop(1, rgba(body, 1));
+      x.fillStyle = g; x.beginPath(); x.moveTo(-wd * 0.016, L);
+      x.quadraticCurveTo(-wd * 0.05, 0, -wd * 0.1, -L * 0.8); x.lineTo(-wd * 0.06, -L); x.lineTo(-wd * 0.015, -L * 0.88);
+      x.lineTo(wd * 0.03, -L * 0.99); x.lineTo(wd * 0.085, -L * 0.82); x.quadraticCurveTo(wd * 0.035, 0, wd * 0.016, L);
+      x.closePath(); x.fill();
+      x.strokeStyle = rgba(hi, 0.5); x.lineWidth = wd * 0.014; x.beginPath(); x.moveTo(0, L * 0.72); x.quadraticCurveTo(-wd * 0.022, 0, -wd * 0.04, -L * 0.68); x.stroke();
+      x.restore();
+    };
+  }
+  // A strip of paper confetti with a fold of light across it.
+  function tape(col, shade, hi) {
+    return function (x, wd, ht) {
+      var w0 = wd * 0.36, h0 = ht * 0.92, X = (wd - w0) / 2, Y = (ht - h0) / 2, g = x.createLinearGradient(X, 0, X + w0, 0);
+      g.addColorStop(0, rgba(mix(col, shade, 0.3), 1)); g.addColorStop(0.45, rgba(col, 1)); g.addColorStop(0.62, rgba(mix(col, hi, 0.35), 1)); g.addColorStop(1, rgba(mix(col, shade, 0.4), 1));
+      x.fillStyle = g; x.fillRect(X, Y, w0, h0);
+    };
+  }
+  // A long leaf with its midrib (eucalyptus, olive).
+  function leafLong(face, vein, hi) {
+    return function (x, wd, ht) {
+      var L = ht * 0.46, W0 = wd * 0.15;
+      x.save(); x.translate(wd / 2, ht / 2); x.rotate(0.6);
+      var g = x.createLinearGradient(-W0, 0, W0, 0);
+      g.addColorStop(0, rgba(mix(face, vein, 0.3), 1)); g.addColorStop(0.5, rgba(face, 1)); g.addColorStop(1, rgba(mix(face, hi, 0.3), 1));
+      x.fillStyle = g; x.beginPath(); x.moveTo(0, -L);
+      x.bezierCurveTo(W0 * 1.35, -L * 0.45, W0 * 1.1, L * 0.5, 0, L); x.bezierCurveTo(-W0 * 1.1, L * 0.5, -W0 * 1.35, -L * 0.45, 0, -L); x.fill();
+      x.strokeStyle = rgba(vein, 0.55); x.lineWidth = wd * 0.016; x.beginPath(); x.moveTo(0, -L * 0.9); x.quadraticCurveTo(W0 * 0.14, 0, 0, L * 1.06); x.stroke();
+      x.restore();
+    };
+  }
+  // One slender petal of a blossom of light (jasmine, orange blossom), pointing
+  // up from the flower's heart at the bottom centre, with a fine crease.
+  function bloomPetal(base, tip, edge) {
+    return function (x, wd, ht) {
+      var cx = wd / 2, L = ht * 0.94, W0 = wd * 0.22, g = x.createLinearGradient(0, ht, 0, ht - L);
+      g.addColorStop(0, rgba(base, 1)); g.addColorStop(0.45, rgba(mix(base, tip, 0.75), 1)); g.addColorStop(1, rgba(tip, 1));
+      x.fillStyle = g; x.beginPath(); x.moveTo(cx, ht);
+      x.bezierCurveTo(cx - W0 * 1.6, ht - L * 0.3, cx - W0 * 1.25, ht - L * 0.82, cx, ht - L);
+      x.bezierCurveTo(cx + W0 * 1.25, ht - L * 0.82, cx + W0 * 1.6, ht - L * 0.3, cx, ht); x.fill();
+      x.strokeStyle = rgba(edge, 0.6); x.lineWidth = wd * 0.03; x.stroke();
+      x.strokeStyle = rgba(base, 0.4); x.lineWidth = wd * 0.02; x.beginPath(); x.moveTo(cx, ht - L * 0.08); x.lineTo(cx, ht - L * 0.72); x.stroke();
+    };
+  }
+
+  // The free stretch of a row (viewport px, between t and b) nearest a wanted left
+  // edge, keeping m px from every obstacle: the left edge to use, or null.
+  function freeAt(obs, t, b, lo, hi, want, size, m) {
+    var cuts = [], i, best = null, x0 = lo;
+    for (i = 0; i < obs.length; i++) { var rc = obs[i]; if (rc.bottom > t - m && rc.top < b + m) cuts.push([rc.left - m, rc.right + m]); }
+    cuts.sort(function (u, v) { return u[0] - v[0]; });
+    for (i = 0; i <= cuts.length; i++) {
+      var x1 = i < cuts.length ? Math.min(cuts[i][0], hi) : hi;
+      if (x1 - x0 >= size) { var l = clamp(want, x0, x1 - size); if (best === null || Math.abs(l - want) < Math.abs(best - want)) best = l; }
+      if (i < cuts.length) x0 = Math.max(x0, cuts[i][1]);
+    }
+    return best;
+  }
 
   /* ── device budget ─────────────────────────────────────────────── */
   function budget(cfg, W, H, box) {
@@ -232,13 +338,15 @@
   /*
    * opts: art (list of {img, size, w}), count, size [min,max], fall [min,max],
    * sway, flip [min,max] (rad/s), spin, rise, glide, gust, shadow, pointer,
-   * alpha, zPow, tintable, rest (pieces settle on the stage floor).
+   * alpha, zPow, tintable, rest (pieces settle on the stage floor),
+   * ledge (0..1: the share of pieces that come to rest on the header's lower
+   * edge, as snow does), flash (a sprite: a glint when a face turns to the light).
    * Undersides take --yf-fx-c3, shadows --yf-fx-c2.
    * Three depths: a tiny soft background, a sharp middle and, on a dark
    * stage, a few large out-of-focus pieces in front.
    */
   function Tumblers(s, opts) {
-    this.s = s; this.o = opts; this.p = []; this.v = []; this.resting = 0;
+    this.s = s; this.o = opts; this.p = []; this.v = []; this.resting = 0; this.onLedge = 0;
     var dpr = s.dpr, self = this, hue = s.tint && opts.tintable !== false ? s.tintCss : '';
     this.shadow = sprite(softDot([0, 0, 0], [0, 0, 0]), 32, dpr);
     opts.art.forEach(function (a) {
@@ -263,7 +371,8 @@
   Tumblers.prototype.resize = function (first) {
     var n = Math.max(2, Math.round(this.o.count * this.s.k * (this.s.dark ? 1.25 : 1)));
     this.cap = this.o.rest ? Math.round(n * 0.6) : 0;
-    while (this.p.length < n + this.cap) this.p.push({ dead: true, z: Math.pow(Math.random(), this.o.zPow || 1.15) });
+    this.ledgeCap = this.o.ledge ? Math.max(4, Math.round(n * 0.4)) : 0;
+    while (this.p.length < n + this.cap + this.ledgeCap) this.p.push({ dead: true, z: Math.pow(Math.random(), this.o.zPow || 1.15) });
     this.p.sort(function (a, b) { return a.z - b.z; });
     this.n = n;
     if (first) {
@@ -280,9 +389,16 @@
     if (settled) { p.flip = p.tf; p.age = 2; }
     p.ix = 0; p.iy = 0; this.resting++;
   };
+  // Comes to rest on the header's lower edge and stays there a while, lying flat, as snow does.
+  Tumblers.prototype.toLedge = function (p) {
+    p.rest = true; p.ledge = true; p.ly = -p.size * R(0.1, 0.2); p.restT = 0; p.life = R(5, 11);
+    p.tf = Math.cos(p.flip) >= 0 ? R(1.1, 1.32) : Math.PI - R(1.1, 1.32);
+    p.ix = 0; p.iy = 0; this.onLedge++;
+  };
+  Tumblers.prototype.unrest = function (p) { if (p.ledge) { this.onLedge--; p.ledge = false; } else this.resting--; p.rest = false; };
   Tumblers.prototype.spawn = function (p, initial) {
     var s = this.s, o = this.o, z = p.z;
-    p.dead = false; p.age = initial ? R(-1.2, 0) : 0; p.rest = false; p.lands = !!o.rest && Math.random() < 0.6;
+    p.dead = false; p.age = initial ? R(-1.2, 0) : 0; p.rest = false; p.ledge = false; p.noLedge = false; p.lands = !!o.rest && Math.random() < 0.6;
     p.v = this.weighted();
     p.near = z > 0.9 && !s.box; p.far = z < 0.22;
     p.set = p.v.sets[p.near ? 2 : p.far ? 1 : 0];
@@ -294,7 +410,7 @@
     p.rot = R(0, TAU); p.vr = R(-1, 1) * (o.spin || 0.7);
     p.flip = R(0, TAU); p.vf = R(o.flip[0], o.flip[1]) * (Math.random() < 0.5 ? -1 : 1);
     p.tilt = R(0.5, 0.9); p.rot0 = R(-0.4, 0.4);
-    p.ix = 0; p.iy = 0;
+    p.ix = 0; p.iy = 0; p.vis = 1; p.cover = false; p.chk = R(0, 0.25);
     p.alpha = (o.alpha || 1) * (p.far ? (s.dark ? 0.5 : 0.62) : p.near ? (s.dark ? 0.62 : 0.8) : 0.95);
     var W = s.W, H = s.H;
     if (o.rise) {
@@ -306,7 +422,7 @@
   Tumblers.prototype.update = function (dt) {
     var s = this.s, o = this.o, ptr = s.ptr, W = s.W, H = s.H, live = 0;
     var pr = s.box ? 70 : 150, pr2 = pr * pr, decay = Math.exp(-2.4 * dt), spin0 = Math.abs(o.flip[0] + o.flip[1]) * 0.5;
-    var falling = 0, i;
+    var falling = 0, i, hy = s.headerY(), ledge = o.ledge && !o.rise && hy !== null && hy > 4 && hy < H;
     for (i = 0; i < this.p.length; i++) if (!this.p[i].dead && !this.p[i].rest) falling++;
     for (i = 0; i < this.p.length; i++) {
       var p = this.p[i];
@@ -316,15 +432,17 @@
       p.age += dt;
       if (p.age < 0) { live++; continue; }
       if (p.rest) {
-        // At rest on the floor: settles flat, waits, fades; the pointer can lift it again.
+        // At rest on the floor or the header's edge: settles flat, waits, fades; the pointer can lift it again.
+        if (p.ledge) { if (hy === null) { this.unrest(p); p.dead = true; continue; } p.y = hy + p.ly; }
         p.restT += dt; p.flip += (p.tf - p.flip) * Math.min(1, dt * 5); p.vr *= Math.exp(-4 * dt); p.rot += p.vr * dt;
         if (ptr.on) {
           var rx = p.x - ptr.x, ry = p.y - ptr.y;
-          if (rx * rx + ry * ry < 3600 && Math.abs(ptr.vx) + Math.abs(ptr.vy) > 220) { p.rest = false; this.resting--; p.lands = false; p.iy = -R(160, 260); p.ix = ptr.vx * 0.3; p.vf = R(4, 8); p.vr = R(-3, 3); live++; continue; }
+          if (rx * rx + ry * ry < 3600 && Math.abs(ptr.vx) + Math.abs(ptr.vy) > 220) { this.unrest(p); p.lands = false; p.noLedge = true; p.iy = -R(160, 260); p.ix = ptr.vx * 0.3; p.vf = R(4, 8); p.vr = R(-3, 3); live++; continue; }
         }
-        if (p.restT > p.life + 1.6) { p.dead = true; p.rest = false; this.resting--; continue; }
+        if (p.restT > p.life + 1.6) { this.unrest(p); p.dead = true; continue; }
         live++; continue;
       }
+      var py = p.y;
       var depth = 0.35 + 0.65 * p.z, gust = o.gust ? s.gustAt(p.x) : 0;
       p.ph += p.w * dt;
       if (o.glide) {
@@ -353,6 +471,15 @@
       }
       p.ix *= decay; p.iy *= decay;
       p.x += (p.vx + p.ix) * dt; p.y += (p.vy + p.iy) * dt;
+      if (p.near && s.paper) {
+        // Out of focus and close to the eye, it would smudge the words: over them it fades.
+        p.chk = (p.chk || 0) - dt; if (p.chk <= 0) { p.chk = 0.25; p.cover = !s.clearAt(p.x, p.y, p.size * 0.35); }
+        p.vis = (p.vis === undefined ? 1 : p.vis) + ((p.cover ? 0.12 : 1) - (p.vis === undefined ? 1 : p.vis)) * Math.min(1, dt * 5);
+      }
+      if (ledge && !p.near && !p.far && !p.noLedge && this.onLedge < this.ledgeCap && p.x > s.hx0 + 14 && p.x < s.hx1 - 14) {
+        var ly = hy - p.size * 0.15;
+        if (py < ly && p.y >= ly) { if (Math.random() < o.ledge) { this.toLedge(p); p.y = hy + p.ly; live++; continue; } p.noLedge = true; }
+      }
       if (p.lands && !p.near && s.floor && this.resting < this.cap) {
         var fy = s.floorY(p.x, p.z);
         if (fy !== null && p.y >= fy) { this.land(p, false); live++; continue; }
@@ -364,16 +491,16 @@
     return live;
   };
   Tumblers.prototype.draw = function (x) {
-    var s = this.s, dpr = s.dpr, sh = this.shadow;
+    var s = this.s, dpr = s.dpr, sh = this.shadow, hy = s.headerY();
     for (var i = 0; i < this.p.length; i++) {
       var p = this.p[i];
       if (p.dead || p.age < 0) continue;
       var out = p.rest ? clamp(1 - (p.restT - p.life) / 1.6, 0, 1) : 1;
       if (p.rest) {
         // A soft contact shadow under a resting piece.
-        var ss = p.size * 1.25 / sh.nominal;
-        x.setTransform(dpr * ss, 0, 0, dpr * ss * 0.3, dpr * p.x, dpr * (p.y + p.size * 0.12));
-        x.globalAlpha = (s.dark ? 0.5 : s.paper ? 0.3 : 0.16) * out; x.drawImage(sh, -sh.dw / 2, -sh.dh / 2, sh.dw, sh.dh);
+        var ss = p.size * 1.05 / sh.nominal;
+        x.setTransform(dpr * ss, 0, 0, dpr * ss * 0.28, dpr * p.x, dpr * (p.y + p.size * 0.1));
+        x.globalAlpha = (s.dark ? 0.5 : s.paper ? 0.24 : 0.16) * out * Math.min(1, p.restT / 0.35); x.drawImage(sh, -sh.dw / 2, -sh.dh / 2, sh.dw, sh.dh);
       }
       // Turning on two axes: rotation in the plane and a flip that foreshortens it.
       var c = Math.cos(p.flip), sn = Math.sin(p.flip);
@@ -381,9 +508,16 @@
       var sc = p.size / img.nominal, sx = sc, sy = sc * Math.max(0.1, Math.abs(c)), k = sn * 0.28;
       var cr = Math.cos(p.rot), sr = Math.sin(p.rot);
       var a = cr * sx, b = sr * sx, cc = cr * sx * k - sr * sy, dd = sr * sx * k + cr * sy;
-      var fade = Math.min(1, p.age / 0.9) * out;
+      if (p.rest) {
+        // Lying flat: its own turn in the plane of the ledge, then seen from a little above.
+        var lay = Math.min(1, p.restT / 0.35), q = Math.max(0.16, Math.abs(c)), u = 1 - lay;
+        a = u * a + lay * cr * sc; b = u * b + lay * sr * sc * q; cc = u * cc - lay * sr * sc; dd = u * dd + lay * cr * sc * q;
+      }
+      var fade = Math.min(1, p.age / 0.9) * out * (p.near && p.vis !== undefined ? p.vis : 1);
+      if (this.o.rise && hy !== null && !s.box) fade *= clamp((p.y - hy - 6) / 70, 0, 1);
+      if (fade <= 0.01) continue;
       if (p.set.shade) {
-        var off = p.near ? 2.2 : p.far ? 0.5 : 1;
+        var off = p.rest ? 0.35 : p.near ? 2.2 : p.far ? 0.5 : 1;
         x.setTransform(dpr * a, dpr * b, dpr * cc, dpr * dd, dpr * (p.x + 5 * off), dpr * (p.y + 9 * off));
         x.globalAlpha = (s.paper ? 0.26 : 0.16) * fade * p.alpha;
         x.drawImage(p.set.shade, -img.dw / 2, -img.dh / 2, img.dw, img.dh);
@@ -391,6 +525,18 @@
       x.setTransform(dpr * a, dpr * b, dpr * cc, dpr * dd, dpr * p.x, dpr * p.y);
       x.globalAlpha = p.alpha * fade * (0.78 + 0.22 * Math.abs(c));
       x.drawImage(img, -img.dw / 2, -img.dh / 2, img.dw, img.dh);
+      var fl = this.o.flash;
+      if (fl && !p.far) {
+        // A face turned to the light flashes; at rest, one now and then catches it.
+        var gl = p.rest ? Math.pow(Math.max(0, Math.sin(s.time * 1.3 + i * 2.7)), 40) : c > 0.95 ? (c - 0.95) / 0.05 : 0;
+        if (gl > 0.02) {
+          var gs = p.size * (p.near ? 1.5 : 2.3) / fl.nominal;
+          x.setTransform(dpr * gs, 0, 0, dpr * gs, dpr * p.x, dpr * p.y);
+          x.globalCompositeOperation = s.blend; x.globalAlpha = gl * fade * (p.near ? 0.6 : 0.95);
+          x.drawImage(fl, -fl.dw / 2, -fl.dh / 2, fl.dw, fl.dh);
+          x.globalCompositeOperation = 'source-over';
+        }
+      }
       if (s.dark && !p.far) {
         // Crossing the stage light: the lit face glows.
         var L = s.lightAt(p.x, p.y) * (0.55 + 0.45 * Math.max(0, sn));
@@ -459,7 +605,8 @@
   Motes.prototype.spawn = function (p, initial) {
     var s = this.s, o = this.o;
     p.dead = false; p.size = R(o.size[0], o.size[1]) * (s.box ? 0.6 : 1);
-    p.x = R(-0.05, 1.05) * s.W;
+    // edge: big pieces in front stay half out of the frame, at either side, off what people read.
+    p.x = o.edge ? (Math.random() < 0.5 ? R(-0.09, 0.02) : R(0.98, 1.09)) * s.W : R(-0.05, 1.05) * s.W;
     p.vy = R(o.vy[0], o.vy[1]) * (s.box ? 0.6 : 1); p.ph = R(0, TAU); p.w = R(0.3, 0.9); p.A = R(4, o.sway || 14);
     p.y = initial ? R(-0.05, 1.05) * s.H : (p.vy < 0 ? s.H + p.size : -p.size);
     p.img = pick(o.imgs); p.base = R(o.alpha[0], o.alpha[1]); p.age = initial ? R(-1.5, 0.5) : 0;
@@ -872,12 +1019,15 @@
     var s = this.s, side = Math.random() < 0.5, kinds = [3, 4, 6, 0];
     st.dead = false;
     var hy = s.headerY(), top = Math.min(0.5, Math.max(0.06, ((hy || 0) + 50) / s.H));
-    st.r = R(18, 44) * (s.box ? 0.55 : 1);
-    for (var tries = 0; tries < 8; tries++) {
-      st.x = (side ? R(0.03, 0.3) : R(0.7, 0.97)) * s.W; st.y = R(top, 0.92) * s.H;
-      if (s.clearAt(st.x, st.y, st.r * 1.25)) break;
-      side = !side; if (tries === 7) st.r *= 0.6;
-    } st.rot = R(0, TAU); st.t = delay || 0; st.draw = R(1.4, 2); st.hold = R(2.2, 3.6); st.out = 1.2;
+    st.r = (s.paper ? R(24, 54) : R(18, 44)) * (s.box ? 0.55 : 1);
+    st.hidden = true;
+    for (var tries = 0; tries < 14 && st.hidden; tries++) {
+      if (tries === 8) st.r *= 0.65;
+      st.x = (tries < 6 ? (side ? R(0.03, 0.3) : R(0.7, 0.97)) : R(0.03, 0.97)) * s.W; st.y = R(top, 0.92) * s.H;
+      st.hidden = !(s.clearAt(st.x, st.y, st.r * 1.2) && s.clearAt(st.x, st.y, st.r * 0.7) && s.clearAt(st.x - st.r * 1.2, st.y, 4) && s.clearAt(st.x + st.r * 1.2, st.y, 4));
+      side = !side;
+    }
+    st.rot = R(0, TAU); st.t = delay || 0; st.draw = R(1.4, 2); st.hold = R(2.2, 3.6); st.out = 1.2;
     st.n = pick(kinds); st.col = Math.random() < 0.55 ? this.s.c2 : this.s.c1;
     st.pts = [];
     if (st.n) for (var k = 0; k < st.n; k++) { var a = k * TAU / st.n; st.pts.push([Math.cos(a) * st.r, Math.sin(a) * st.r]); }
@@ -898,7 +1048,7 @@
     this.dust.draw(x); this.chips.draw(x);
     x.lineJoin = 'round'; x.lineCap = 'round';
     for (var i = 0; i < this.shapes.length; i++) {
-      var st = this.shapes[i]; if (st.dead || st.t < 0) continue;
+      var st = this.shapes[i]; if (st.dead || st.hidden || st.t < 0) continue;
       var drawn = Math.min(1, st.t / st.draw), e = 1 - Math.pow(1 - drawn, 3), fade = st.t > st.draw + st.hold ? 1 - (st.t - st.draw - st.hold) / st.out : 1;
       x.setTransform(dpr, 0, 0, dpr, dpr * st.x, dpr * st.y);
       x.rotate(st.rot + st.t * 0.06);
@@ -910,14 +1060,14 @@
         x.closePath(); per = st.n * 2 * st.r * Math.sin(Math.PI / st.n);
       } else { x.arc(0, 0, st.r, 0, TAU); per = TAU * st.r; }
       x.setLineDash([per * e, per + 1]);
-      x.globalAlpha = 0.16 * fade; x.strokeStyle = rgba(st.col, 1); x.lineWidth = 6; x.stroke();
-      x.globalAlpha = fade; x.lineWidth = 1.4; x.stroke();
+      x.globalAlpha = (s.paper ? 0.2 : 0.16) * fade; x.strokeStyle = rgba(st.col, 1); x.lineWidth = s.paper ? 7 : 6; x.stroke();
+      x.globalAlpha = fade; x.lineWidth = s.paper ? 2.2 : 1.4; x.stroke();
       x.setLineDash([]);
       // An echo of the outline, a little larger and turned, drawn a beat later.
       var echo = Math.max(0, Math.min(1, (st.t - 0.35) / st.draw));
       if (echo > 0) {
         x.save(); x.rotate(Math.PI / (st.n || 8)); x.scale(1.22, 1.22);
-        x.setLineDash([per * echo, per + 1]); x.globalAlpha = 0.45 * fade; x.lineWidth = 0.8; x.stroke();
+        x.setLineDash([per * echo, per + 1]); x.globalAlpha = (s.paper ? 0.6 : 0.45) * fade; x.lineWidth = s.paper ? 1.2 : 0.8; x.stroke();
         x.setLineDash([]); x.restore();
       }
       // A small inner echo, offset in time.
@@ -948,10 +1098,10 @@
     var dark = s.dark, f = s.floor;
     x.globalCompositeOperation = s.blend;
     for (var i = 0; i < P.length; i++) {
-      var p = P[i]; if (p.bx === undefined || p.drop > 0.6) continue;
+      var p = P[i]; if (p.off || p.bx === undefined || p.drop > 0.6) continue;
       var on = (1 - p.drop) * (0.85 + 0.15 * Math.sin(s.time * 2.3 + p.ph * 3)), sc = p.scale;
-      var hs = (dark ? 190 : s.paper ? 210 : 120) * sc / this.halo.nominal;
-      x.setTransform(dpr * hs, 0, 0, dpr * hs, dpr * p.bx, dpr * p.by); x.globalAlpha = on * (dark ? 0.5 : s.paper ? 0.34 : 0.16);
+      var hs = (dark ? 190 : s.paper ? 140 : 120) * sc / this.halo.nominal;
+      x.setTransform(dpr * hs, 0, 0, dpr * hs, dpr * p.bx, dpr * p.by); x.globalAlpha = on * (dark ? 0.5 : s.paper ? 0.3 : 0.16);
       x.drawImage(this.halo, -this.halo.dw / 2, -this.halo.dh / 2, this.halo.dw, this.halo.dh);
       if (!dark && !s.paper) continue;
       var gy = f && Math.abs(p.bx - f.cx) < f.rx * 1.4 ? f.cy + f.ry * 0.4 : Math.min(s.H - 30, p.by + 260 + p.len);
@@ -981,15 +1131,21 @@
   }
   Constellations.prototype.spawn = function (c, delay) {
     var s = this.s, hy = s.headerY() || 0, k = s.box ? 0.5 : 1, side = Math.random() < 0.5;
-    var cx, cy, r = R(70, 140) * k;
-    for (var t = 0; t < 10; t++) {
+    var cx, cy, r = R(70, 140) * k, pts, m = 4 + ((Math.random() * 4) | 0), clear = false;
+    // Every point, and the middle of every line, must stay off words and controls.
+    for (var t = 0; t < 12 && !clear; t++) {
       cx = (side ? R(0.06, 0.3) : R(0.7, 0.94)) * s.W; cy = R(hy + r + 20, Math.max(hy + r + 30, s.H * 0.62));
-      if (s.clearAt(cx, cy, r * 0.6)) break;
+      pts = []; var a0 = R(0, TAU);
+      for (var i = 0; i < m; i++) { var a = a0 + i * TAU / m + R(-0.35, 0.35), rr = r * R(0.45, 1); pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * 0.8]); }
+      if (Math.random() < 0.5) pts.push([cx + R(-0.15, 0.15) * r, cy + R(-0.15, 0.15) * r]);
+      clear = true;
+      for (var q = 0; q < pts.length && clear; q++) {
+        if (!s.clearAt(pts[q][0], pts[q][1], 8)) clear = false;
+        else if (q && !s.clearAt((pts[q][0] + pts[q - 1][0]) / 2, (pts[q][1] + pts[q - 1][1]) / 2, 6)) clear = false;
+      }
       side = !side;
     }
-    var m = 4 + ((Math.random() * 4) | 0), pts = [], a0 = R(0, TAU);
-    for (var i = 0; i < m; i++) { var a = a0 + i * TAU / m + R(-0.35, 0.35), rr = r * R(0.45, 1); pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * 0.8]); }
-    if (Math.random() < 0.5) pts.push([cx + R(-0.15, 0.15) * r, cy + R(-0.15, 0.15) * r]);
+    c.hidden = !clear;
     var segs = [], tot = 0;
     for (var j = 1; j < pts.length; j++) { var l = Math.hypot(pts[j][0] - pts[j - 1][0], pts[j][1] - pts[j - 1][1]); segs.push(l); tot += l; }
     c.pts = pts; c.segs = segs; c.len = tot; c.t = delay || 0; c.draw = R(1.6, 2.4); c.hold = R(2.6, 3.8); c.out = 1.4; c.dead = false; c.col = s.paper ? (Math.random() < 0.6 ? mix(s.c1, s.c2, 0.25) : s.c2) : Math.random() < 0.6 ? s.c1 : s.c4;
@@ -1009,7 +1165,7 @@
     var s = this.s, dpr = s.dpr;
     x.lineCap = 'round'; x.lineJoin = 'round';
     for (var i = 0; i < this.list.length; i++) {
-      var c = this.list[i]; if (c.dead || c.t < 0) continue;
+      var c = this.list[i]; if (c.dead || c.hidden || c.t < 0) continue;
       var e = Math.min(1, c.t / c.draw), want = (1 - Math.pow(1 - e, 2)) * c.len, fade = c.t > c.draw + c.hold ? Math.max(0, 1 - (c.t - c.draw - c.hold) / c.out) : 1;
       x.setTransform(dpr, 0, 0, dpr, 0, 0); x.globalCompositeOperation = s.blend;
       // The line so far, as a wide soft pass and a fine bright one.
@@ -1040,6 +1196,231 @@
     x.globalAlpha = 1;
   };
 
+  /* ── national days: a silk ribbon along the header ─────────────── */
+  // A band of silk on the header's lower edge that ripples and turns in the
+  // light, opening from the middle; it passes behind the mark in the header.
+  // c1 the silk, c2 its shadow side, c3 the sheen.
+  function Silk(s, o) {
+    this.s = s; this.o = o || {}; this.t = R(0, 20); this.open = s.reduce ? 1 : 0;
+    this.front = s.c1; this.back = mix(s.c1, [0, 0, 0], 0.22); this.deep = mix(s.c1, [0, 0, 0], 0.42);
+  }
+  Silk.prototype.update = function (dt) { this.t += dt; if (this.open < 1) this.open = Math.min(1, this.open + dt / 2); return this.s.emit || this.open < 1 ? 1 : 0; };
+  Silk.prototype.draw = function (x) {
+    var s = this.s, o = this.o, hy = s.headerY();
+    if (hy === null || hy < -24 || hy > s.H + 24) return;
+    var dpr = s.dpr, box = s.box, cx = (s.hx0 + s.hx1) / 2, e = 1 - Math.pow(1 - this.open, 3), half = (s.hx1 - s.hx0) / 2 * e + 1;
+    var wd = (o.width || 9) * (box ? 0.55 : s.W < 600 ? 0.75 : 1), A = (o.amp || 3) * (box ? 0.5 : 1), step = box ? 3 : 5, t = this.t, gap = s.crestGap;
+    var pts = [], X, i;
+    for (X = cx - half; X <= cx + half + step; X += step) {
+      var y = hy + (o.off || 2) + A * Math.sin(X * 0.011 - t * 1.5) + A * 0.5 * Math.sin(X * 0.029 + t * 1.05);
+      var th = 1.2 * Math.sin(X * 0.0062 - t * 0.85) + 0.4 * Math.sin(X * 0.018 + t * 1.6), c = Math.cos(th);
+      var hw = wd / 2 * (0.16 + 0.84 * Math.abs(c));
+      pts.push({ x: X, y: y, t: y - hw, b: y + hw, c: c, th: th });
+    }
+    x.setTransform(dpr, 0, 0, dpr, 0, 0); x.globalCompositeOperation = 'source-over';
+    if (!s.dark) {
+      // Its shadow on the page: one soft shape on each side of the mark.
+      var runs = [[]];
+      for (i = 0; i < pts.length; i++) { if (gap && pts[i].x > gap[0] && pts[i].x < gap[1]) { if (runs[runs.length - 1].length) runs.push([]); continue; } runs[runs.length - 1].push(pts[i]); }
+      x.save(); x.shadowColor = rgba(this.deep, 0.45); x.shadowBlur = 7 * dpr; x.shadowOffsetY = 3 * dpr; x.fillStyle = rgba(this.deep, 1); x.globalAlpha = 0.5;
+      runs.forEach(function (r) {
+        if (r.length < 2) return;
+        x.beginPath(); x.moveTo(r[0].x, r[0].t);
+        for (var j = 1; j < r.length; j++) x.lineTo(r[j].x, r[j].t);
+        for (j = r.length - 1; j >= 0; j--) x.lineTo(r[j].x, r[j].b);
+        x.closePath(); x.fill();
+      });
+      x.restore();
+    }
+    x.globalAlpha = 1;
+    for (i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], b = pts[i];
+      if (gap && b.x > gap[0] && a.x < gap[1]) continue;
+      var lit = Math.pow(Math.max(0, Math.cos(b.th - 0.65)), 7), shade = 1 - Math.abs(b.c);
+      var col = mix(mix(b.c >= 0 ? this.front : this.back, this.deep, shade * 0.55), s.c3, lit * 0.5);
+      x.fillStyle = rgba(col, 1); x.beginPath();
+      x.moveTo(a.x - 0.4, a.t); x.lineTo(b.x + 0.4, b.t); x.lineTo(b.x + 0.4, b.b); x.lineTo(a.x - 0.4, a.b); x.closePath(); x.fill();
+    }
+    // A fine bright edge where the silk faces the light.
+    x.lineWidth = 0.8; x.lineCap = 'round';
+    for (i = 1; i < pts.length; i++) {
+      var p0 = pts[i - 1], p1 = pts[i];
+      if (gap && p1.x > gap[0] && p0.x < gap[1]) continue;
+      var sh = Math.pow(Math.max(0, Math.cos(p1.th - 0.65)), 4);
+      if (sh < 0.08) continue;
+      x.strokeStyle = rgba(s.c3, 0.75 * sh); x.beginPath(); x.moveTo(p0.x, p0.t + 0.6); x.lineTo(p1.x, p1.t + 0.6); x.stroke();
+    }
+  };
+
+  /* ── Islamic New Year: shooting stars ──────────────────────────── */
+  // Now and then a star crosses the sky on a long tail of light and leaves a
+  // little dust that sparkles and falls. c1 the light, c2 its deep tone on paper.
+  function Meteors(s, o) {
+    this.s = s; this.o = o || {}; var dpr = s.dpr;
+    this.head = sprite(s.paper ? glint(mix(s.c1, s.c2, 0.35), s.c3) : glint(s.c1, s.hi), 44, dpr);
+    this.dot = sprite(softDot(s.paper ? mix(s.c1, s.c2, 0.4) : s.c1, s.paper ? s.c1 : s.hi), 10, dpr);
+    this.tail = s.paper ? mix(s.c1, s.c2, 0.3) : s.c1;
+    this.list = []; this.dust = [];
+    this.next = 0.25;
+    if (!s.reduce) { this.spawn(0.05); this.spawn(-0.7); this.next = 1.4; }
+  }
+  Meteors.prototype.spawn = function (t0) {
+    var s = this.s, box = s.box, dir = s.windDir, hy = Math.max(0, s.headerY() || 0);
+    var ang, sp, life, x0, y0, ok = false;
+    for (var k = 0; k < 22 && !ok; k++) {
+      ang = R(0.3, 0.55); sp = R(620, 940) * (box ? 0.45 : s.W < 600 ? 0.7 : 1); life = R(0.6, 0.95);
+      x0 = (dir > 0 ? R(-0.05, 0.75) : R(0.25, 1.05)) * s.W; y0 = R(hy + 16, Math.max(hy + 40, s.H * 0.55));
+      // The whole path crosses nothing if it can; else no words (a streak over a
+      // headline would only distract; over a photograph it is a passing light).
+      ok = true;
+      for (var q = 0; q <= 6 && ok && !box; q++) { var f = q / 6 * life; ok = s.clearAt(x0 + dir * Math.cos(ang) * sp * f, y0 + Math.sin(ang) * sp * f, 10, k >= 11); }
+    }
+    if (!ok) return false;
+    this.list.push({ x: x0, y: y0, vx: dir * Math.cos(ang) * sp, vy: Math.sin(ang) * sp, t: t0 || 0, life: life, len: R(150, 280) * (box ? 0.4 : s.W < 600 ? 0.65 : 1), drop: 0 });
+    return true;
+  };
+  Meteors.prototype.update = function (dt) {
+    var s = this.s, live = 0, i;
+    if (s.emit && s.time > this.next) this.next = s.time + (this.spawn(0) ? R(this.o.every ? this.o.every[0] : 1.1, this.o.every ? this.o.every[1] : 2.4) : 0.3);
+    for (i = this.list.length - 1; i >= 0; i--) {
+      var m = this.list[i]; m.t += dt;
+      if (m.t < 0) { live++; continue; }
+      if (m.t > m.life) { this.list.splice(i, 1); continue; }
+      m.x += m.vx * dt; m.y += m.vy * dt; m.drop += dt;
+      if (m.drop > 0.03) { m.drop = 0; if (this.dust.length < 180) this.dust.push({ x: m.x - m.vx * 0.02 + R(-3, 3), y: m.y - m.vy * 0.02 + R(-3, 3), t: 0, life: R(0.8, 1.8), size: R(2.6, 5.4) * (s.box ? 0.7 : 1), vy: R(4, 14), ph: R(0, TAU) }); }
+      live++;
+    }
+    for (i = this.dust.length - 1; i >= 0; i--) {
+      var q = this.dust[i]; q.t += dt; q.y += q.vy * dt;
+      if (q.t > q.life) { this.dust.splice(i, 1); continue; }
+      live++;
+    }
+    return live + (s.emit ? 1 : 0);
+  };
+  Meteors.prototype.draw = function (x) {
+    var s = this.s, dpr = s.dpr, i;
+    x.globalCompositeOperation = s.blend; x.lineCap = 'round';
+    var dt = this.dot, hd = this.head;
+    for (i = 0; i < this.dust.length; i++) {
+      var q = this.dust[i], l = 1 - q.t / q.life, tw = 0.55 + 0.45 * Math.sin(q.t * 18 + q.ph), ds = q.size * (0.6 + 0.4 * l) / dt.nominal;
+      x.setTransform(dpr * ds, 0, 0, dpr * ds, dpr * q.x, dpr * q.y); x.globalAlpha = l * tw * 0.9;
+      x.drawImage(dt, -dt.dw / 2, -dt.dh / 2, dt.dw, dt.dh);
+    }
+    for (i = 0; i < this.list.length; i++) {
+      var m = this.list[i]; if (m.t < 0) continue;
+      var f = Math.min(1, m.t / 0.12) * (m.t > m.life - 0.3 ? Math.max(0, (m.life - m.t) / 0.3) : 1);
+      var v = Math.hypot(m.vx, m.vy), L = Math.min(m.len, v * m.t), ux = m.vx / v, uy = m.vy / v, tx = m.x - ux * L, ty = m.y - uy * L;
+      x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var g = x.createLinearGradient(tx, ty, m.x, m.y);
+      g.addColorStop(0, rgba(this.tail, 0)); g.addColorStop(0.7, rgba(this.tail, 0.5 * f)); g.addColorStop(1, rgba(s.paper ? this.tail : s.c3, 0.95 * f));
+      x.globalAlpha = 1; x.strokeStyle = g;
+      x.lineWidth = s.box ? 1.2 : 2.6; x.beginPath(); x.moveTo(tx, ty); x.lineTo(m.x, m.y); x.stroke();
+      x.globalAlpha = 0.24; x.lineWidth = s.box ? 3 : 8; x.beginPath(); x.moveTo(tx + ux * L * 0.5, ty + uy * L * 0.5); x.lineTo(m.x, m.y); x.stroke();
+      var hs = (s.box ? 18 : 34) / hd.nominal;
+      x.setTransform(dpr * hs, 0, 0, dpr * hs, dpr * m.x, dpr * m.y); x.globalAlpha = f;
+      x.drawImage(hd, -hd.dw / 2, -hd.dh / 2, hd.dw, hd.dh);
+    }
+    x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+  };
+
+  /* ── Mawlid: blossoms of light ─────────────────────────────────── */
+  // Blossoms open petal by petal where the page is free (never over words),
+  // turn and drift up a little, glowing softly, then close and fade while
+  // another opens elsewhere. c1 the green of their halo, c2 the gold heart, c3 the petals' light.
+  function Blooms(s, o) {
+    this.s = s; this.o = o || {}; var dpr = s.dpr;
+    // Gold blossoms and green ones, lit from the heart out to a cream tip.
+    this.petals = [
+      sprite(bloomPetal(mix(s.c2, s.c3, 0.3), s.c3, mix(s.c2, s.c3, 0.2)), 40, dpr),
+      sprite(bloomPetal(mix(s.c1, s.c3, 0.5), s.c3, mix(s.c1, s.c3, 0.35)), 40, dpr)
+    ];
+    this.heart = sprite(softDot(s.c2, mix(s.c2, s.c3, 0.55)), 16, dpr);
+    this.halo = sprite(glow(s.paper ? mix(s.c2, s.c3, 0.4) : s.c1, s.c3), 64, dpr);
+    this.ring = sprite(ring(s.paper ? mix(s.c2, s.c3, 0.15) : s.c3), 64, dpr);
+    this.shade = s.paper ? sprite(softDot(s.c1, mix(s.c1, [0, 0, 0], 0.35)), 32, dpr, { blur: 3 }) : null;
+    this.list = [];
+    var n = Math.max(3, Math.round((this.o.count || 9) * s.k));
+    for (var i = 0; i < n; i++) this.list.push(this.spawn({}, true));
+  }
+  // A free place in the first screen, away from words and from the other blossoms.
+  Blooms.prototype.spawn = function (b, initial) {
+    var s = this.s, o = this.o, box = s.box, hy = Math.max(0, s.headerY() || 0), ok = false;
+    b.size = R(o.size ? o.size[0] : 24, o.size ? o.size[1] : 40) * (box ? 0.6 : 1);
+    for (var k = 0; k < 40 && !ok; k++) {
+      if (k === 14 || k === 28) b.size *= 0.78;
+      b.x = R(0.03, 0.97) * s.W; b.y = R(hy + b.size + 8, s.H * 0.94);
+      ok = box || s.clearAt(b.x, b.y, b.size * 0.85);
+      for (var j = 0; j < this.list.length && ok; j++) { var q = this.list[j]; if (q !== b && !q.dead && !q.retry && Math.hypot(q.x - b.x, q.y - b.y) < (q.size + b.size) * 1.15) ok = false; }
+    }
+    b.retry = !ok; b.vis = 1; b.cover = false; b.chk = R(0, 0.3);
+    b.vy = -R(3, 8) * (box ? 0.6 : 1); b.n = Math.random() < 0.7 ? 5 : 6; b.rot = R(0, TAU); b.vr = R(-0.25, 0.25);
+    b.open = R(1.4, 2.4); b.life = R(7, 11); b.ph = R(0, TAU); b.img = this.petals[Math.random() < 0.65 ? 0 : 1];
+    // Nowhere free just now: look again a little later.
+    b.t = !ok ? -R(2, 4) : initial ? R(-2.5, b.life * 0.55) : R(-1.2, -0.2);
+    b.dead = false;
+    return b;
+  };
+  Blooms.prototype.update = function (dt) {
+    var s = this.s, live = 0;
+    for (var i = 0; i < this.list.length; i++) {
+      var b = this.list[i]; if (b.dead) continue;
+      b.t += dt; if (b.t < 0) { live++; continue; }
+      if (b.retry) { if (s.emit) this.spawn(b, false); else b.dead = true; live++; continue; }
+      b.y += b.vy * dt; b.x += (Math.sin(b.ph + b.t * 0.6) * 5 + s.wind * 0.08) * dt; b.rot += b.vr * dt;
+      // Words met on the way (the page scrolled, a line grew): it fades to let them read.
+      b.chk -= dt; if (b.chk <= 0 && !s.box) { b.chk = 0.3; b.cover = !s.clearAt(b.x, b.y, b.size * 0.5); }
+      b.vis += ((b.cover ? 0 : 1) - b.vis) * Math.min(1, dt * 4);
+      if (b.t > b.life) { if (s.emit) this.spawn(b, false); else { b.dead = true; continue; } }
+      live++;
+    }
+    return live;
+  };
+  Blooms.prototype.draw = function (x) {
+    var s = this.s, dpr = s.dpr;
+    for (var i = 0; i < this.list.length; i++) {
+      var b = this.list[i]; if (b.dead || b.t < 0 || b.retry) continue;
+      // Opens with a little overshoot, like a bud letting go; closes a little as it fades.
+      var u = Math.min(1, b.t / b.open), cl = clamp((b.life - b.t) / 1.8, 0, 1), open = clamp(1 - Math.pow(1 - u, 3) + Math.sin(u * Math.PI) * 0.12, 0, 1.12) * (0.4 + 0.6 * cl);
+      var hy = s.headerY(), fade = b.vis * Math.min(1, b.t / 0.9) * cl, breath = 1 + 0.04 * Math.sin(b.t * 1.8 + b.ph);
+      // They fade before they reach the header, off its words.
+      if (hy !== null && !s.box) fade *= clamp((b.y - hy - 24) / 90, 0, 1);
+      if (fade <= 0.01) continue;
+      var hs = b.size * 2.6 / this.halo.nominal;
+      x.setTransform(dpr * hs, 0, 0, dpr * hs, dpr * b.x, dpr * b.y); x.globalCompositeOperation = s.blend;
+      x.globalAlpha = fade * (s.dark ? 0.4 : 0.42) * open; x.drawImage(this.halo, -this.halo.dw / 2, -this.halo.dh / 2, this.halo.dw, this.halo.dh);
+      if (b.t < 1.3) {
+        // As it opens, a ring of light spreads from it and fades.
+        var u1 = b.t / 1.3, rg = this.ring, rs = b.size * (0.8 + 1.6 * u1) / rg.nominal;
+        x.setTransform(dpr * rs, 0, 0, dpr * rs, dpr * b.x, dpr * b.y); x.globalAlpha = (1 - u1) * (1 - u1) * 0.6 * b.vis;
+        x.drawImage(rg, -rg.dw / 2, -rg.dh / 2, rg.dw, rg.dh);
+      }
+      x.globalCompositeOperation = 'source-over';
+      if (this.shade) {
+        var ss = b.size * 1.5 / this.shade.nominal;
+        x.setTransform(dpr * ss, 0, 0, dpr * ss * 0.9, dpr * (b.x + 4), dpr * (b.y + 7)); x.globalAlpha = fade * 0.16 * open;
+        x.drawImage(this.shade, -this.shade.dw / 2, -this.shade.dh / 2, this.shade.dw, this.shade.dh);
+      }
+      var img = b.img, ps = b.size * (0.42 + 0.58 * open) * breath / img.nominal;
+      for (var k = 0; k < b.n; k++) {
+        var a = b.rot + k * (TAU / b.n) * (0.25 + 0.75 * open), ca = Math.cos(a) * ps, sa = Math.sin(a) * ps;
+        x.setTransform(dpr * ca, dpr * sa, -dpr * sa, dpr * ca, dpr * b.x, dpr * b.y);
+        x.globalAlpha = fade * (0.82 + 0.18 * open);
+        x.drawImage(img, -img.dw / 2, -img.dh + 1, img.dw, img.dh);
+      }
+      var cs = b.size * 0.3 / this.heart.nominal, hr = this.heart;
+      x.setTransform(dpr * cs, 0, 0, dpr * cs, dpr * b.x, dpr * b.y); x.globalAlpha = fade;
+      x.drawImage(hr, -hr.dw / 2, -hr.dh / 2, hr.dw, hr.dh);
+      // Stamens: a ring of gold points that opens with the flower.
+      var ts = b.size * 0.11 / hr.nominal, tr = b.size * 0.17 * open;
+      for (var m = 0; m < 6; m++) {
+        var ta = b.rot * 1.3 + m * TAU / 6;
+        x.setTransform(dpr * ts, 0, 0, dpr * ts, dpr * (b.x + Math.cos(ta) * tr), dpr * (b.y + Math.sin(ta) * tr)); x.globalAlpha = fade * open;
+        x.drawImage(hr, -hr.dw / 2, -hr.dh / 2, hr.dw, hr.dh);
+      }
+    }
+    x.globalAlpha = 1;
+  };
+
   /* ── a composite of systems ───────────────────────────────────── */
   function Group(list) { this.list = list.filter(Boolean); }
   Group.prototype.update = function (dt) { var n = 0; for (var i = 0; i < this.list.length; i++) n += this.list[i].update(dt) || 0; return n; };
@@ -1053,12 +1434,13 @@
    * light (true: among the hanging pieces, 'corner': alone); crest: a mark in
    * the header (yennayer | national); drift: snow settles on the header.
    */
-  // Large, out-of-focus pieces drifting in front (a few on paper, more on a dark stage).
+  // Large, out-of-focus pieces drifting in front (a few on paper, more on a dark
+  // stage). On a light page they only pass along the sides, half out of the frame.
   function fore(s, imgs, o) {
     if (s.box || !imgs.length) return null;
     o = o || {};
     var paper = !s.dark;
-    return new Motes(s, { count: paper ? Math.min(3, o.count || 4) : o.count || 4, size: o.size || [130, 240], vy: o.vy || [16, 34], alpha: o.alpha || (paper ? (o.add ? [0.14, 0.26] : [0.45, 0.72]) : [0.16, 0.32]), imgs: imgs, sway: 26, spin: o.spin === undefined ? 0.5 : o.spin, add: !!o.add });
+    return new Motes(s, { count: paper ? Math.min(3, o.count || 4) : o.count || 4, size: o.size || [130, 240], vy: o.vy || [16, 34], alpha: o.alpha || (paper ? (o.add ? [0.14, 0.26] : [0.4, 0.66]) : [0.16, 0.32]), imgs: imgs, sway: paper ? 10 : 26, spin: o.spin === undefined ? 0.5 : o.spin, add: !!o.add, edge: paper, windK: paper ? 0 : 0.3 });
   }
   function blurred(s, img, size) { return img ? [sprite(img, size || 72, s.dpr, { blur: 11, hue: s.tint ? s.tintCss : '', hueAmt: 0.6 })] : []; }
   function bokehs(s) { return [sprite(bokeh(s.c1, 0.7), 64, s.dpr, { blur: 9 }), sprite(bokeh(s.c4, 0.6), 64, s.dpr, { blur: 12 })]; }
@@ -1066,12 +1448,13 @@
   var EFFECTS = {
     foil: { canvas: function (s) { return new Foil(s); } },
     snow: { art: ['snowflake.svg'], drift: true, canvas: function (s, im) { return new Snow(s, im); } },
+    // Valentine's Day: garden-rose petals in three depths; some come to rest along the header.
     petals: {
       art: ['petal-rose.svg'],
       canvas: function (s, im) {
         var a = im['petal-rose.svg'];
         return a ? new Group([
-          new Tumblers(s, { art: [{ img: a, size: 48 }], count: 42, size: [15, 36], fall: [34, 62], sway: 34, flip: [1.3, 3], spin: 0.8, backAmt: 0.26, rest: true }),
+          new Tumblers(s, { art: [{ img: a, size: 48 }], count: 66, size: [15, 36], fall: [34, 62], sway: 34, flip: [1.3, 3], spin: 0.8, backAmt: 0.26, rest: true, ledge: 0.4 }),
           fore(s, blurred(s, a), { vy: [40, 70], spin: 1.2 })
         ]) : null;
       }
@@ -1081,17 +1464,18 @@
       canvas: function (s, im) {
         var a = im['petal-breeze.svg'];
         return a ? new Group([
-          new Tumblers(s, { art: [{ img: a, size: 48 }], count: s.dark ? 54 : 36, size: [13, 30], fall: [20, 38], sway: 20, flip: [0.8, 2.2], spin: 1.3, gust: true, backAmt: 0.34, rest: true }),
+          new Tumblers(s, { art: [{ img: a, size: 48 }], count: s.dark ? 54 : 60, size: [14, 31], fall: [20, 38], sway: 20, flip: [0.8, 2.2], spin: 1.3, gust: true, backAmt: 0.34, rest: true, ledge: 0.3 }),
           fore(s, blurred(s, a), { vy: [24, 44], spin: 1 })
         ]) : null;
       }
     },
+    // Mother's Day: blush petals falling, paper hearts rising.
     hearts: {
       art: ['petal-blush.svg', 'heart-paper.svg'],
       canvas: function (s, im) {
         return new Group([
-          im['petal-blush.svg'] && new Tumblers(s, { art: [{ img: im['petal-blush.svg'], size: 44 }], count: 28, size: [13, 28], fall: [26, 46], sway: 26, flip: [1, 2.4], backAmt: 0.36, rest: true }),
-          im['heart-paper.svg'] && new Tumblers(s, { art: [{ img: im['heart-paper.svg'], size: 56 }], count: 9, size: [20, 38], fall: [16, 28], sway: 14, flip: [0.5, 1.1], spin: 0.25, rise: true, shadow: !s.dark, pointer: false, zPow: 0.8, backAmt: 0.12 }),
+          im['petal-blush.svg'] && new Tumblers(s, { art: [{ img: im['petal-blush.svg'], size: 44 }], count: 52, size: [14, 31], fall: [26, 46], sway: 26, flip: [1, 2.4], backAmt: 0.36, rest: true, ledge: 0.35 }),
+          im['heart-paper.svg'] && new Tumblers(s, { art: [{ img: im['heart-paper.svg'], size: 56 }], count: 16, size: [24, 46], fall: [18, 30], sway: 14, flip: [0.5, 1.1], spin: 0.25, rise: true, shadow: !s.dark, pointer: false, zPow: 0.8, backAmt: 0.12 }),
           fore(s, blurred(s, im['petal-blush.svg']).concat(blurred(s, im['heart-paper.svg'])), { vy: [-20, -36] })
         ]);
       }
@@ -1100,77 +1484,138 @@
       art: ['mimosa.svg', 'leaf-mimosa.svg'],
       canvas: function (s, im) {
         return new Group([
-          im['leaf-mimosa.svg'] && new Tumblers(s, { art: [{ img: im['leaf-mimosa.svg'], size: 56 }], count: 11, size: [30, 54], fall: [24, 40], sway: 22, flip: [0.6, 1.4], glide: true, tintable: false, backAmt: 0.25, rest: true }),
-          im['mimosa.svg'] && new Tumblers(s, { art: [{ img: im['mimosa.svg'], size: 36 }], count: 44, size: [14, 30], fall: [30, 54], sway: 18, flip: [0.2, 0.5], spin: 2.2, backAmt: 0.1, rest: true }),
+          im['leaf-mimosa.svg'] && new Tumblers(s, { art: [{ img: im['leaf-mimosa.svg'], size: 56 }], count: 15, size: [30, 54], fall: [24, 40], sway: 22, flip: [0.6, 1.4], glide: true, tintable: false, backAmt: 0.25, rest: true }),
+          im['mimosa.svg'] && new Tumblers(s, { art: [{ img: im['mimosa.svg'], size: 36 }], count: 60, size: [14, 30], fall: [30, 54], sway: 18, flip: [0.2, 0.5], spin: 2.2, backAmt: 0.1, rest: true, ledge: 0.4 }),
           new Twinkles(s, { count: 18, size: [2, 4], imgs: [sprite(softDot(s.c1, s.hi), 8, s.dpr)], drift: [8, 18], speed: [1, 2.5], min: 0.2, add: true }),
           fore(s, blurred(s, im['mimosa.svg'], 60), { size: [90, 170], vy: [30, 50] })
         ]);
       }
     },
+    // Father's Day: round and long eucalyptus leaves gliding down like real leaves.
     eucalyptus: {
       art: ['leaf-eucalyptus.svg'],
       canvas: function (s, im) {
-        var a = im['leaf-eucalyptus.svg'];
-        return a ? new Group([
-          new Tumblers(s, { art: [{ img: a, size: 52 }], count: s.dark ? 34 : 22, size: [22, 42], fall: [26, 40], sway: 28, flip: [0.6, 1.2], glide: true, backAmt: 0.3, rest: true }),
-          fore(s, blurred(s, a), { vy: [26, 40] })
-        ]) : null;
+        var a = im['leaf-eucalyptus.svg'], art = [{ img: leafLong(mix(s.c1, s.c4, 0.4), s.c2, s.c3), size: 56, w: 1.1 }];
+        if (a) art.push({ img: a, size: 52, w: 1 });
+        return new Tumblers(s, { art: art, count: s.dark ? 40 : 42, size: [22, 44], fall: [26, 42], sway: 28, flip: [0.6, 1.2], glide: true, backAmt: 0.3, rest: true, ledge: 0.35 });
       }
     },
+    // Ramadan: light forms hung in the free space under the header, a crescent,
+    // slow stars and fine gold dust drifting down.
     lanterns: {
       hang: ['prism', 'capsule', 'prism'], crescent: true,
       canvas: function (s) {
+        var dust = s.dark ? softDot(s.c1, s.hi) : softDot(mix(s.c1, s.c2, 0.35), s.c1);
         return new Group([
           new Pools(s),
-          new Twinkles(s, { count: 22, fixed: true, size: [8, 16], imgs: [sprite(glint(s.c4, s.hi), 24, s.dpr)], y: [0.04, 0.55], speed: [0.25, 0.7], min: 0.08, avoidCenter: true, add: true }),
-          new Motes(s, { count: s.dark ? 14 : 8, size: s.dark ? [3, 7] : [70, 140], vy: s.dark ? [-8, -18] : [-4, -9], alpha: s.dark ? [0.4, 0.9] : [0.14, 0.26], imgs: [sprite(s.dark ? softDot(s.c1, s.hi) : glow(s.c1, s.hi), s.dark ? 12 : 64, s.dpr)], breathe: true, sway: 10, add: true, twinkle: s.dark }),
+          new Twinkles(s, { count: 24, fixed: true, size: [8, 16], imgs: [sprite(s.paper ? glint(mix(s.c1, s.c2, 0.3), s.c3) : glint(s.c4, s.hi), 24, s.dpr)], y: [0.04, 0.6], speed: [0.25, 0.7], min: 0.08, avoidCenter: true, add: true }),
+          new Motes(s, { count: s.dark ? 30 : 44, size: s.dark ? [3, 7] : [3, 6.5], vy: [7, 16], alpha: s.dark ? [0.4, 0.9] : [0.55, 1], imgs: [sprite(dust, 12, s.dpr)], sway: 9, add: s.dark, twinkle: true }),
           fore(s, bokehs(s), { vy: [-8, -16], spin: 0, add: true })
         ]);
       }
     },
+    // Eid al-Fitr: gold sequins turning and flashing in the light, settling
+    // along the header, and golden light forms hung where they cover nothing.
     eid: {
       hang: ['orb', 'diamond', 'orb'],
       canvas: function (s) {
+        var flash = sprite(s.paper ? glint(mix(s.c1, s.c2, 0.35), s.c3) : glint(s.c1, s.hi), 40, s.dpr);
         return new Group([
           new Pools(s),
-          new Constellations(s, 4),
-          new Twinkles(s, { count: 26, size: [3, 6], imgs: [sprite(softDot(s.c1, s.hi), 10, s.dpr)], drift: [6, 14], speed: [1.5, 3.5], min: 0.05, add: true }),
-          new Twinkles(s, { count: 12, size: [16, 32], imgs: [sprite(glint(s.c1, s.hi), 32, s.dpr)], y: [0.05, 0.85], speed: [0.9, 2], min: 0, avoidCenter: true, add: true }),
+          new Tumblers(s, { art: [
+            { img: sequin(s.c1, s.c2, s.c3), size: 40, w: 1.5 },
+            { img: sequin(s.c4, mix(s.c4, s.c2, 0.6), s.c3), size: 40, w: 1 },
+            { img: sequin(s.c5, mix(s.c5, s.c2, 0.55), s.c3), size: 40, w: 0.6 }
+          ], count: 84, size: [9, 19], fall: [40, 74], sway: 18, flip: [3, 6.5], spin: 1.2, backAmt: 0.35, tintable: false, ledge: 0.35, flash: flash, shadow: true }),
+          new Twinkles(s, { count: 10, size: [16, 30], imgs: [flash], y: [0.05, 0.85], speed: [0.9, 2], min: 0, avoidCenter: true, add: true }),
           fore(s, bokehs(s), { vy: [10, 22], spin: 0, add: true })
         ]);
       }
     },
-    adha: { canvas: function (s) { return new Group([new Lines(s), new Constellations(s, s.dark ? 3 : 2), fore(s, bokehs(s), { vy: [10, 20], spin: 0, add: true })]); } },
+    // Eid al-Adha: cut facets in green and gold tumbling and flashing, and
+    // figures drawn in lines of light at the sides.
+    adha: {
+      canvas: function (s) {
+        var flash = sprite(s.paper ? glint(mix(s.c2, s.c1, 0.25), s.c3) : glint(s.c2, s.hi), 36, s.dpr);
+        return new Group([
+          new Lines(s),
+          new Tumblers(s, { art: [
+            { img: facet(4, s.c1, s.c2, s.c3), size: 40, w: 1.3 },
+            { img: facet(3, s.c4, s.c2, s.c3), size: 40, w: 1 },
+            { img: facet(6, s.c1, s.c2, s.c3), size: 40, w: 0.8 },
+            { img: facet(4, s.c2, mix(s.c2, [0, 0, 0], 0.35), s.c3), size: 40, w: 0.7 }
+          ], count: 60, size: [12, 26], fall: [32, 58], sway: 22, flip: [1.4, 3.4], spin: 1, backAmt: 0.3, tintable: false, ledge: 0.35, flash: flash, shadow: true }),
+          fore(s, bokehs(s), { vy: [10, 20], spin: 0, add: true })
+        ]);
+      }
+    },
+    // Soft glows and stars (kept for custom occasions).
     candles: {
       crescent: 'corner',
       canvas: function (s) {
+        var orb = s.dark ? glow(s.c1, s.hi) : glassDisc(mix(s.c1, s.c3, 0.5), mix(s.c1, s.c2, 0.5));
         return new Group([
-          new Motes(s, { count: 12, size: [40, 120], vy: [-3, -9], alpha: [0.18, 0.38], imgs: [sprite(glow(s.c1, s.hi), 64, s.dpr), sprite(glow(s.c2, s.hi), 64, s.dpr, { blur: 2 })], breathe: true, sway: 12, add: true }),
-          new Twinkles(s, { count: 22, fixed: true, size: [11, 20], imgs: [sprite(glint(s.c4, s.hi), 28, s.dpr)], y: [0.03, 0.6], speed: [0.2, 0.55], min: 0.18, avoidCenter: true, add: true }),
+          new Motes(s, { count: s.dark ? 12 : 16, size: s.dark ? [40, 120] : [14, 34], vy: [-3, -9], alpha: s.dark ? [0.18, 0.38] : [0.5, 0.85], imgs: [sprite(orb, 64, s.dpr), sprite(s.dark ? glow(s.c2, s.hi) : orb, 64, s.dpr, { blur: 2 })], breathe: true, sway: 12, add: s.dark }),
+          new Twinkles(s, { count: 22, fixed: true, size: [11, 20], imgs: [sprite(s.paper ? glint(mix(s.c1, s.c2, 0.35), s.c3) : glint(s.c4, s.hi), 28, s.dpr)], y: [0.03, 0.6], speed: [0.2, 0.55], min: 0.18, avoidCenter: true, add: true }),
           new Constellations(s, s.dark ? 3 : 2),
           fore(s, bokehs(s), { vy: [-8, -16], spin: 0, add: true })
         ]);
       }
     },
+    // Islamic New Year: a new moon drawn in light, stars cut from gold drifting
+    // down and settling along the header, and shooting stars.
+    newmoon: {
+      moon: true,
+      canvas: function (s) {
+        var flash = sprite(s.paper ? glint(mix(s.c1, s.c2, 0.3), s.c3) : glint(s.c1, s.hi), 36, s.dpr);
+        return new Group([
+          new Twinkles(s, { count: 30, fixed: true, size: [12, 24], imgs: [sprite(s.paper ? glint(mix(s.c1, s.c2, 0.4), s.c3) : glint(s.c4, s.hi), 32, s.dpr)], y: [0.03, 0.66], speed: [0.35, 1], min: 0.1, avoidCenter: true, add: true, pulse: true }),
+          new Tumblers(s, { art: [
+            { img: starCut(s.c1, s.c2, s.c3), size: 40, w: 1.4 },
+            { img: starCut(s.c4, mix(s.c4, s.c2, 0.6), s.c3), size: 40, w: 1 }
+          ], count: 50, size: [10, 19], fall: [22, 40], sway: 16, flip: [1.2, 3], spin: 0.6, backAmt: 0.3, tintable: false, ledge: 0.4, flash: flash, shadow: true }),
+          new Meteors(s, { every: [0.7, 1.6] }),
+          fore(s, bokehs(s), { vy: [-8, -16], spin: 0, add: true })
+        ]);
+      }
+    },
+    // Mawlid: blossoms of light opening where the page is free, with fine golden motes rising.
+    blooms: {
+      canvas: function (s) {
+        return new Group([
+          new Blooms(s, { count: 11, size: [30, 48] }),
+          new Motes(s, { count: 36, size: s.paper ? [4, 7.5] : [3, 6], vy: [-10, -22], alpha: [0.5, 0.95], imgs: [sprite(s.paper ? softDot(mix(s.c2, s.c1, 0.25), s.c2) : softDot(s.c2, s.hi), 10, s.dpr)], curl: 12, twinkle: true, add: s.dark, sway: 8 }),
+          fore(s, bokehs(s), { vy: [-8, -16], spin: 0, add: true })
+        ]);
+      }
+    },
+    // Yennayer: the yaz drawn in light in the header, saffron threads
+    // tumbling down and warm grains rising.
     yennayer: {
       crest: 'yennayer',
       canvas: function (s) {
         return new Group([
-          !s.box && new Constellations(s, 2),
-          new Motes(s, { count: 54, size: s.dark ? [6, 16] : s.paper ? [6, 13] : [4, 10], vy: [-10, -26], alpha: [0.5, 0.95], imgs: s.paper ? [sprite(softDot(s.c1, mix(s.c1, s.c2, 0.4)), 12, s.dpr), sprite(softDot(s.c2, s.c2), 12, s.dpr)] : [sprite(softDot(s.c1, s.hi), 12, s.dpr), sprite(softDot(s.c2, s.hi), 12, s.dpr)], curl: 16, twinkle: true, add: true, sway: 10 }),
-          new Twinkles(s, { count: 8, size: [14, 24], imgs: [sprite(glint(s.c1, s.hi), 28, s.dpr)], y: [0.1, 0.9], speed: [0.6, 1.4], min: 0, avoidCenter: true, add: true }),
+          new Tumblers(s, { art: [{ img: thread(s.c2, s.c1, s.c3), size: 40 }], count: 54, size: [20, 34], fall: [26, 44], sway: 20, flip: [1, 2.6], spin: 1.4, backAmt: 0.2, tintable: false, ledge: 0.35, shadow: true }),
+          new Motes(s, { count: 40, size: s.dark ? [6, 14] : s.paper ? [5, 11] : [4, 9], vy: [-10, -26], alpha: [0.5, 0.95], imgs: s.paper ? [sprite(softDot(s.c1, mix(s.c1, s.c2, 0.4)), 12, s.dpr), sprite(softDot(s.c2, s.c2), 12, s.dpr)] : [sprite(softDot(s.c1, s.hi), 12, s.dpr), sprite(softDot(s.c2, s.hi), 12, s.dpr)], curl: 16, twinkle: true, add: s.dark, sway: 10 }),
+          new Twinkles(s, { count: 8, size: [14, 24], imgs: [sprite(s.paper ? glint(mix(s.c1, s.c2, 0.3), s.c3) : glint(s.c1, s.hi), 28, s.dpr)], y: [0.1, 0.9], speed: [0.6, 1.4], min: 0, avoidCenter: true, add: true }),
           fore(s, bokehs(s), { vy: [-14, -26], spin: 0, add: true })
         ]);
       }
     },
+    // National days: a red silk ribbon along the header, the green star drawn
+    // in light at its middle, and red and green confetti.
     national: {
-      crest: 'national',
+      crest: 'national', silk: true,
       canvas: function (s) {
         var hy = s.headerY(); hy = hy === null ? 0 : hy;
         return new Group([
-          new Twinkles(s, { count: 7, fixed: true, size: [10, 18], imgs: [sprite(glint(s.c3, s.hi), 24, s.dpr)], y: [Math.max(0, (hy - 6) / s.H), Math.min(1, (hy + 40) / s.H)], speed: [0.5, 1.2], min: 0, add: true }),
-          !s.box && new Motes(s, { count: 30, size: s.paper ? [5, 10] : [3, 7], vy: [-10, -24], alpha: [0.45, 0.9], imgs: s.paper ? [sprite(softDot(s.c1, s.c1), 12, s.dpr), sprite(softDot(s.c2, s.c2), 12, s.dpr)] : [sprite(softDot(s.c1, s.hi), 12, s.dpr), sprite(softDot(s.c2, s.hi), 12, s.dpr)], curl: 14, twinkle: true, add: true, sway: 8 }),
-          fore(s, bokehs(s), { count: 3, vy: [-8, -14], spin: 0, add: true })
+          new Silk(s, {}),
+          new Tumblers(s, { art: [
+            { img: tape(s.c1, mix(s.c1, [0, 0, 0], 0.45), s.c3), size: 36, w: 1.3 },
+            { img: tape(s.c2, mix(s.c2, [0, 0, 0], 0.45), s.c3), size: 36, w: 1 },
+            { img: tape(s.c4, mix(s.c4, [0, 0, 0], 0.4), s.c3), size: 36, w: 0.3 }
+          ], count: 64, size: [12, 21], fall: [46, 82], sway: 20, flip: [3.5, 7], spin: 2.4, backAmt: 0.3, tintable: false, ledge: 0.3, shadow: true }),
+          new Twinkles(s, { count: 7, fixed: true, size: [10, 18], imgs: [sprite(s.paper ? glint(mix(s.c4, s.c1, 0.3), s.c3) : glint(s.c3, s.hi), 24, s.dpr)], y: [Math.max(0, (hy + 10) / s.H), Math.min(1, (hy + 70) / s.H)], speed: [0.5, 1.2], min: 0, add: true, avoidCenter: true })
         ]);
       }
     }
@@ -1275,6 +1720,9 @@
       this.hb = hr.bottom - o.y; this.hx0 = Math.max(0, hr.left - o.x); this.hx1 = Math.min(this.W, hr.right - o.x);
       this.hbDoc = this.box ? this.hb : hr.bottom + (w.pageYOffset || 0);
     }
+    // The mark in the header (Yennayer, national days): the silk ribbon passes behind it.
+    this.crestGap = null;
+    if (this.crestMark) { var mr = this.crestMark.getBoundingClientRect(); if (mr.width) this.crestGap = [mr.left - o.x - 2, mr.right - o.x + 2]; }
     this.floor = null; this.lamp = null;
     if (this.floorEl) {
       var fr = this.floorEl.getBoundingClientRect();
@@ -1301,15 +1749,20 @@
   };
   // Is this spot free of text and controls? Used to place stars and shapes away from what people read.
   var TEXTY = /^(H[1-6]|P|A|BUTTON|LABEL|INPUT|SELECT|TEXTAREA|LI|DT|DD|BLOCKQUOTE|FIGCAPTION|SPAN|STRONG|EM|B|I|SMALL|NAV)$/;
-  Scene.prototype.clearAt = function (x, y, r) {
+  Scene.prototype.clearAt = function (x, y, r, wordsOnly) {
     if (this.box || !d.elementFromPoint) return true;
     var ox = this.root.classList.contains('is-local') ? this.root.getBoundingClientRect().left : 0, oy = this.root.classList.contains('is-local') ? this.root.getBoundingClientRect().top : 0;
-    var pts = [[0, 0], [-r, -r], [r, -r], [-r, r], [r, r]];
+    var pts = r ? [[0, 0], [-r, -r], [r, -r], [-r, r], [r, r]] : [[0, 0]];
     for (var i = 0; i < pts.length; i++) {
       var e = d.elementFromPoint(ox + x + pts[i][0], oy + y + pts[i][1]);
       if (!e) continue;
-      if (TEXTY.test(e.tagName) || (e.closest && e.closest('a,button,h1,h2,h3,p,nav,label,[data-yf-fx-keep-clear]'))) return false;
+      if (TEXTY.test(e.tagName) || (e.closest && e.closest(wordsOnly ? 'button,h1,h2,h3,p,nav,label,[data-yf-fx-keep-clear]' : 'a,button,h1,h2,h3,p,nav,label,[data-yf-fx-keep-clear]'))) return false;
     }
+    return true;
+  };
+  Scene.prototype.clearColumn = function (x, y0, y1, r) {
+    if (this.box || !d.elementFromPoint) return true;
+    for (var y = y0, i = 0; y > y1; y -= 36, i++) if (!this.clearAt(x + (i % 2 ? r : -r) * 0.5, y, 0)) return false;
     return true;
   };
   Scene.prototype.headerY = function () { return this.hb === undefined ? null : this.hb; };
@@ -1320,12 +1773,26 @@
     this.imgs = im;
     this.sys = this.fx.canvas ? this.fx.canvas(this, im) : null;
     if (this.fx.drift && this.sys && this.reduce && this.sys.prefill) this.sys.prefill();
-    if (this.fx.hang) this.buildHanging(this.fx.hang, this.fx.crescent === true);
-    if (this.fx.crescent === 'corner') { var c = el('div', 'yf-fx-corner', this.hang); this.lightForm(c, 'crescent'); }
-    if (this.fx.crest) this.buildCrest(this.fx.crest);
+    if (this.fx.hang) { this.buildHanging(this.fx.hang, this.fx.crescent === true); this.fitHanging(); }
+    var none = this.fx.crescent === true && this.pendulums && !this.pendulums.some(function (p) { return !p.off; });
+    if (this.fx.crescent === 'corner' || this.fx.moon || none) {
+      this.corner = el('div', 'yf-fx-corner' + (this.fx.moon ? ' yf-fx-corner--moon' : ''), this.hang);
+      this.lightForm(this.corner, 'crescent');
+      this.fitCorner();
+    }
+    if (this.fx.crest) { this.buildCrest(this.fx.crest); this.readHeader(); }
     if (!this.box && this.cfg.pause !== false && !this.reduce) this.buildToggle();
     if (this.cfg.ribbon) this.buildRibbon();
     if (this.toggle) this.placeToggle();
+    // Web fonts move the text: place the hanging pieces again once they are in.
+    var self = this;
+    if (!this.box && d.fonts && d.fonts.ready && (this.pendulums || this.corner)) d.fonts.ready.then(function () { if (self.dead) return; self.fitHanging(); self.fitCorner(); self.placeRibbon(); });
+    // The page's own entrance (words rising, fading in) moves things for a moment: look again once it has settled.
+    if (!this.box) {
+      [900, 2400, 4200, 7000].forEach(function (ms) { setTimeout(function () { if (!self.dead) self.settle(); }, ms); });
+      // Words that change later (a name typed in, a line that wraps): the greeting keeps clear of them.
+      this.watch = setInterval(function () { if (self.dead) { clearInterval(self.watch); return; } if (!d.hidden && !self.paused) self.settle(true); }, 4000);
+    }
     this.listen();
     this.root.classList.add('is-ready'); this.hang.classList.add('is-ready');
     emit('yf:festive:start', { id: this.cfg.id, effect: this.cfg.effect });
@@ -1342,7 +1809,7 @@
     if (this.fx.drift && this.sys.drawDrift) { var hy = this.headerY(); if (hy !== null) { if (!this.sys.cols.length) this.sys.prefill(); this.sys.dirty = true; this.sys.driftAt = -1; this.sys.drawDrift(x, hy); } if (this.sys.rest && this.sys.rest.length) this.sys.drawRest(x); return; }
     if (this.sys instanceof Group) {
       // Only what doesn't fall: stars and glows, frozen.
-      for (var i = 0; i < this.sys.list.length; i++) if (this.sys.list[i] instanceof Twinkles && !this.sys.list[i].o.drift) this.sys.list[i].draw(x);
+      for (var i = 0; i < this.sys.list.length; i++) { var y = this.sys.list[i]; if ((y instanceof Twinkles && !y.o.drift) || y instanceof Silk) y.draw(x); }
     }
   };
 
@@ -1380,7 +1847,7 @@
         break;
       case 'crescent':
         sv('circle', { class: 'yf-fx-form__core', cx: '30', cy: '30', r: '26', fill: core }, s);
-        sv('path', { class: 'yf-fx-form__line', d: 'M38 7A24 24 0 1 0 53 38 19 19 0 1 1 38 7Z' }, s);
+        sv('path', { class: 'yf-fx-form__line', d: 'M38 7A24 24 0 1 0 53 38 19 19 0 1 1 38 7Z', pathLength: '1' }, s);
         sv('circle', { class: 'yf-fx-form__dot', cx: '44', cy: '22', r: '1.6' }, s);
         break;
       default: // prism
@@ -1418,6 +1885,68 @@
     if (this.reduce) this.pendulums.forEach(function (p) { p.drop = 0; p.th = 0; p.el.style.transform = 'none'; });
   };
 
+  /*
+   * Hang each light form where it covers no words and no pictures: at its
+   * place if there is room under it, else nudged along, with a shorter cord,
+   * a little smaller, or left out. Measured from the layout, again on resize.
+   */
+  Scene.prototype.fitHanging = function () {
+    var P = this.pendulums; if (!P || !P.length || this.box) return;
+    var Wd = this.hang.clientWidth || this.W, rtl = !!this.cfg.rtl, top = (this.hbDoc || 0) - (w.pageYOffset || 0), deep = 480;
+    var obs = this.obstacles(top, top + deep, true, true), taken = [], spots = [], a;
+    for (a = 0.012; a <= 0.47; a += 0.008) spots.push(a);
+    for (var i = 0; i < P.length; i++) {
+      var p = P[i];
+      if (p.at0 === undefined) { p.at0 = p.at; p.len0 = p.len; p.scale0 = p.scale; }
+      var cres = p.kind === 'crescent', bw = cres ? 27 : 20, bh = cres ? 54 : 100, best = null;
+      // The nearest free spot to where it would hang, along its own side.
+      var near = spots.slice().sort(function (u, v) { return Math.abs(u - p.at0) - Math.abs(v - p.at0); });
+      for (var t = 0; t < near.length && !best; t++) {
+        var at = near[t], px = p.end === rtl ? Wd * at : Wd * (1 - at), hw = bw * p.scale0 + 16, clash = false, j;
+        for (j = 0; j < taken.length; j++) if (Math.abs(taken[j] - px) < hw * 2) clash = true;
+        if (clash) continue;
+        var room = deep;
+        for (j = 0; j < obs.length; j++) { var rc = obs[j]; if (rc.right > px - hw && rc.left < px + hw && rc.bottom > top) room = Math.min(room, rc.top - top - 14); }
+        var sc = p.scale0, len = p.len0;
+        if (len + bh * sc > room) { len = Math.max(16, room - bh * sc); if (len + bh * sc > room) { sc = (room - 16) / bh; len = 16; } }
+        if (sc < p.scale0 * 0.7 || px - bw * sc < 8 || px + bw * sc > Wd - 8) continue;
+        best = { at: at, len: len, scale: sc, px: px };
+      }
+      p.off = !best;
+      p.el.style.display = best ? '' : 'none';
+      if (!best) continue;
+      p.at = best.at; p.len = best.len; p.scale = best.scale; taken.push(best.px);
+      p.el.style.setProperty(p.end ? 'inset-inline-end' : 'inset-inline-start', (best.at * 100).toFixed(2) + '%');
+      p.el.style.setProperty('--yf-fx-len', Math.round(best.len) + 'px');
+      p.el.style.setProperty('--yf-fx-scale', best.scale.toFixed(3));
+    }
+  };
+  // The crescent alone (new moon, soft glows): the first corner under the header that covers nothing.
+  Scene.prototype.fitCorner = function () {
+    var c = this.corner; if (!c || this.box) return;
+    c.style.display = ''; c.style.removeProperty('width'); c.style.removeProperty('height');
+    var Wd = this.hang.clientWidth || this.W, rtl = !!this.cfg.rtl, top = (this.hbDoc || 0) - (w.pageYOffset || 0), full = c.offsetWidth || 60, vh = w.innerHeight || this.H;
+    var obs = this.obstacles(top - 10, vh, true, true), P = this.pendulums || [], i, j, k;
+    for (i = 0; i < P.length; i++) { var p = P[i]; if (p.off) continue; var hw = 34 * p.scale + 12, px = p.end === rtl ? Wd * p.at : Wd * (1 - p.at); obs.push({ left: px - hw, right: px + hw, top: top, bottom: top + p.len + 110 * p.scale }); }
+    // Just under the header first (full size, then smaller); then lower in the first
+    // screen. In the free stretch of the row nearest the end side, off the page's edges.
+    var tries = [], rows = [18, 60], sizes = [1, 0.84, 0.7];
+    for (j = 0; j < rows.length; j++) for (k = 0; k < sizes.length; k++) tries.push([rows[j], sizes[k]]);
+    for (k = 0; k < 4; k++) for (j = 100; j < Math.min(vh - top, 620) - 40; j += 16) tries.push([j, [1, 0.84, 0.7, 0.56][k]]);
+    for (i = 0; i < tries.length; i++) {
+      var sz = Math.round(full * tries[i][1]), t = top + tries[i][0];
+      if (t + sz > vh - 10) continue;
+      var l = freeAt(obs, t, t + sz, Wd * 0.03, Wd * 0.97, rtl ? Wd * 0.08 : Wd * 0.92 - sz, sz, 6);
+      if (l === null) continue;
+      c.style.setProperty('inset-inline-start', Math.round(rtl ? Wd - l - sz : l) + 'px');
+      c.style.setProperty('inset-inline-end', 'auto');
+      c.style.top = tries[i][0] + 'px';
+      if (tries[i][1] !== 1) { c.style.width = sz + 'px'; c.style.height = sz + 'px'; }
+      return;
+    }
+    c.style.display = 'none';
+  };
+
   // The yaz as one line of light, or the red line of light with the star traced in green.
   Scene.prototype.buildCrest = function (kind) {
     var host = this.header || (this.box ? this.host : null);
@@ -1439,7 +1968,8 @@
     }
     sv('path', { class: 'yf-fx-crest__glow', d: dpath, pathLength: '1' }, s);
     sv('path', { class: 'yf-fx-crest__draw', d: dpath, pathLength: '1' }, s);
-    this.crest = crest;
+    if (this.fx.silk) crest.classList.add('has-silk');
+    this.crest = crest; this.crestMark = mark;
     this.hang.classList.add('yf-fx-has-crest');
   };
 
@@ -1482,18 +2012,25 @@
    * data-yf-fx-keep-clear, and every visible run of text. Read straight from
    * the layout (pointer-events: none does not hide anything from it).
    */
-  Scene.prototype.obstacles = function (top, bottom, noToggle) {
-    var out = [], mine = [this.hang, this.root, this.toggle].filter(Boolean);
+  Scene.prototype.obstacles = function (top, bottom, noToggle, grow, controls) {
+    var out = [], mine = [this.hang, this.root, this.toggle].filter(Boolean), rtl = !!this.cfg.rtl;
     var ours = function (e) { for (var i = 0; i < mine.length; i++) if (mine[i].contains(e)) return true; return false; };
-    var seen = function (e) { return !e.checkVisibility || e.checkVisibility({ opacityProperty: true, visibilityProperty: true }); };
+    // Words still fading in count: they will be there in a moment.
+    var seen = function (e) { return !e.checkVisibility || e.checkVisibility({ visibilityProperty: true }); };
     var add = function (rc) { if (rc.width > 2 && rc.height > 2 && rc.bottom > top && rc.top < bottom) out.push(rc); };
-    var list = d.querySelectorAll('img,picture,video,iframe,canvas,svg,[data-yf-fx-keep-clear]'), i;
+    // Pictures; with controls, every control too, even while it shows no words (an empty field, a slot about to be typed in).
+    var list = d.querySelectorAll('img,picture,video,iframe,canvas,svg,[data-yf-fx-keep-clear]' + (controls ? ',a[href],button,input,select,textarea,[role="button"]' : '')), i;
     if (this.toggle && !noToggle) add(this.toggle.getBoundingClientRect());
     for (i = 0; i < list.length; i++) {
       var e = list[i];
-      if (ours(e) || (e.tagName.toLowerCase() === 'svg' && (e.getAttribute('aria-hidden') === 'true' || (e.parentElement && e.parentElement.closest('svg'))))) continue;
+      if (ours(e) || (e.tagName.toLowerCase() === 'svg' && (e.getAttribute('aria-hidden') === 'true' || (e.parentElement && e.parentElement.closest('svg')))) || (e.type === 'hidden')) continue;
       var rc = e.getBoundingClientRect();
       if (rc.bottom > top && rc.top < bottom && seen(e)) add(rc);
+    }
+    if (grow) {
+      // A heading may also wrap onto another line as its words change: keep clear of its box and a little below it.
+      var hs = d.querySelectorAll('h1,h2');
+      for (i = 0; i < hs.length; i++) { if (ours(hs[i]) || !seen(hs[i])) continue; var hb = hs[i].getBoundingClientRect(); if (hb.width > 2 && hb.height > 2) add({ left: hb.left, right: hb.right, top: hb.top, bottom: hb.bottom + hb.height * 0.3, width: hb.width, height: hb.height * 1.3 }); }
     }
     var walk = d.createTreeWalker(d.body, 4), n, rg = d.createRange();
     while ((n = walk.nextNode())) {
@@ -1502,8 +2039,13 @@
       var pr = pe.getBoundingClientRect();
       if (pr.bottom <= top || pr.top >= bottom || !pr.width || !seen(pe)) continue;
       rg.selectNodeContents(n);
-      var rs = rg.getClientRects();
-      for (var k = 0; k < rs.length; k++) add(rs[k]);
+      // A heading's words can change (a name being typed, another language): for
+      // what hangs beside it, its lines may run on as far as the heading's own box.
+      var rs = rg.getClientRects(), hd = grow && pe.closest('h1,h2'), hr = hd && hd.getBoundingClientRect();
+      for (var k = 0; k < rs.length; k++) {
+        var q = rs[k];
+        add(hr ? { left: rtl ? hr.left : q.left, right: rtl ? q.right : hr.right, top: q.top, bottom: q.bottom, width: 9, height: q.height } : q);
+      }
     }
     return out;
   };
@@ -1511,7 +2053,8 @@
   Scene.prototype.covers = function (b, obs) {
     var P = this.pendulums || [], i, top = (this.hbDoc || 0) - (w.pageYOffset || 0);
     for (i = 0; i < P.length; i++) {
-      var p = P[i], hw = 34 * p.scale + 12, px = p.end === !!this.cfg.rtl ? this.W * p.at : this.W * (1 - p.at);
+      var p = P[i]; if (p.off) continue;
+      var hw = 34 * p.scale + 12, px = p.end === !!this.cfg.rtl ? this.W * p.at : this.W * (1 - p.at);
       if (b.r > px - hw && b.l < px + hw && b.t < top + p.len + 110 * p.scale && b.b > top) return true;
     }
     for (i = 0; i < obs.length; i++) {
@@ -1527,21 +2070,48 @@
    */
   Scene.prototype.placeRibbon = function () {
     var r = this.ribbon; if (!r || this.box) return;
-    r.classList.add('is-placed');
+    r.classList.add('is-placed'); r.classList.remove('is-off');
     var rw = r.offsetWidth, rh = r.offsetHeight, W = this.hang.clientWidth || this.W, top = (this.hbDoc || 0) - (w.pageYOffset || 0);
-    var vh = w.innerHeight || this.H, rtl = !!this.cfg.rtl, pad = Math.max(24, (this.hx0 || 0) + 16);
+    var vh = w.innerHeight || this.H, rtl = !!this.cfg.rtl, pad = W < 600 ? 12 : Math.max(24, (this.hx0 || 0) + 16);
     var mark = this.crest ? (parseFloat(w.getComputedStyle(this.crest).getPropertyValue('--yf-fx-mark-size')) || 34) / 2 + 8 : 0;
     var X = { c: (W - rw) / 2, s: rtl ? W - pad - rw : pad, e: rtl ? pad : W - pad - rw };
     var low = vh - top - rh - 40;
     var cands = [['c', 12 + mark], ['s', 16], ['e', 16], ['c', 64 + mark], ['s', 64], ['e', 64], ['c', -rh / 2], ['s', -rh / 2], ['e', -rh / 2], ['c', low], ['s', low], ['e', low]];
-    var obs = this.obstacles(top - rh, Math.max(top + 64 + mark + rh, vh));
-    var pick0 = cands[0];
-    for (var i = 0; i < cands.length; i++) {
-      var c = cands[i], l = X[c[0]], t = top + c[1];
-      if (!this.covers({ l: l, t: t, r: l + rw, b: t + rh }, obs)) { pick0 = c; break; }
+    var obs = this.obstacles(top - rh, Math.max(top + 64 + mark + rh, vh), false, true, true);
+    if (this.crestMark) obs.push(this.crestMark.getBoundingClientRect());
+    // Each place may move a little along its row to clear something it would just touch.
+    var pick0 = cands[0], px0 = X.c, lo = Math.min(pad, X.c), hi = Math.max(W - pad - rw, X.c), found = false;
+    for (var i = 0; i < cands.length && !found; i++) {
+      var c = cands[i], t = top + c[1];
+      for (var j = 0; j <= 20 && !found; j++) {
+        var l = X[c[0]] + (j % 2 ? 1 : -1) * Math.ceil(j / 2) * 8;
+        if (l < lo || l > hi) continue;
+        if (!this.covers({ l: l, t: t, r: l + rw, b: t + rh }, obs)) { pick0 = c; px0 = l; found = true; }
+      }
     }
-    r.style.left = Math.round(X[pick0[0]]) + 'px'; r.style.top = Math.round(pick0[1]) + 'px';
+    // None free (a narrow screen): the first row of the first screen with room for it.
+    for (var t2 = top + 8; t2 <= vh - rh - 16 && !found; t2 += 8) {
+      var l2 = freeAt(obs, t2, t2 + rh, pad, W - pad, X.c, rw, 6);
+      if (l2 !== null && !this.covers({ l: l2, t: t2, r: l2 + rw, b: t2 + rh }, obs)) { px0 = l2; pick0 = ['c', t2 - top]; found = true; }
+    }
+    // Nowhere: better no greeting than one over the words.
+    if (!found) { r.classList.add('is-off'); return; }
+    r.style.left = Math.round(px0) + 'px'; r.style.top = Math.round(pick0[1]) + 'px';
     r.setAttribute('data-place', pick0[0] + (pick0[1] < 0 ? '-edge' : pick0[1] === low ? '-low' : ''));
+  };
+
+  // Once the page has settled: hang and place again; the greeting and the pause button move only if they now cover something.
+  Scene.prototype.settle = function (light) {
+    if (!light && this.pendulums) this.fitHanging();
+    if (!light && this.corner) this.fitCorner();
+    var r = this.ribbon, self = this;
+    var covered = function (e, noToggle) {
+      var rc = e.getBoundingClientRect(), obs = self.obstacles(rc.top - 10, rc.bottom + 10, noToggle, e === r, true);
+      if (self.crestMark) obs.push(self.crestMark.getBoundingClientRect());
+      return self.covers({ l: rc.left, t: rc.top, r: rc.right, b: rc.bottom }, obs);
+    };
+    if (r && (r.classList.contains('is-off') || covered(r, false))) this.placeRibbon();
+    if (this.toggle && covered(this.toggle, true)) this.placeToggle();
   };
 
   Scene.prototype.buildToggle = function () {
@@ -1567,7 +2137,7 @@
     var b = this.toggle; if (!b) return;
     b.classList.remove('is-end', 'is-mid');
     var rc = b.getBoundingClientRect(), bw = Math.max(38, rc.width), bh = Math.max(38, rc.height), vw = d.documentElement.clientWidth || w.innerWidth, vh = w.innerHeight || this.H;
-    var rtl = !!this.cfg.rtl, obs = this.obstacles(0, vh, true), cands = [[0, 0], [1, 0], [1, 1], [0, 1]];
+    var rtl = !!this.cfg.rtl, obs = this.obstacles(0, vh, true, false, true), cands = [[0, 0], [1, 0], [1, 1], [0, 1]];
     for (var i = 0; i < cands.length; i++) {
       var end = cands[i][0], mid = cands[i][1], l = (!end) !== rtl ? 20 : vw - 20 - bw, t = mid ? vh / 2 - bh / 2 : rc.top;
       if (!this.covers({ l: l, t: t, r: l + bw, b: t + bh }, obs)) { b.classList.toggle('is-end', !!end); b.classList.toggle('is-mid', !!mid); return; }
@@ -1622,7 +2192,7 @@
     var rs = 0;
     this.onResize = function () {
       clearTimeout(rs);
-      rs = setTimeout(function () { self.measure(); self.placeHang(); self.placeRibbon(); self.placeToggle(); if (self.sys && self.sys.resize) self.sys.resize(); if (self.reduce) self.still(); }, 150);
+      rs = setTimeout(function () { self.measure(); self.placeHang(); self.fitHanging(); self.fitCorner(); self.placeRibbon(); self.placeToggle(); if (self.sys && self.sys.resize) self.sys.resize(); if (self.reduce) self.still(); }, 150);
     };
     w.addEventListener('resize', this.onResize);
     this.onVis = function () { if (d.hidden) self.stop(); else self.start(); };
@@ -1716,7 +2286,7 @@
     var moving = 0, ptr = this.ptr, top = this.box ? (this.hbDoc || 0) : (this.hbDoc || 0) - (w.pageYOffset || 0);
     var Wd = this.box ? this.host.clientWidth : this.W, rtl = this.cfg.rtl;
     for (var i = 0; i < P.length; i++) {
-      var p = P[i];
+      var p = P[i]; if (p.off) continue;
       if (p.delay > 0) { p.delay -= dt; moving++; continue; }
       p.dv += (-46 * p.drop - 9 * p.dv) * dt; p.drop += p.dv * dt;
       var breeze = this.emit ? (Math.sin(this.time * 0.7 + p.ph) * 0.6 + Math.sin(this.time * 1.9 + p.ph * 2) * 0.25) * 0.04 : 0;
@@ -1738,6 +2308,7 @@
 
   Scene.prototype.destroy = function () {
     this.dead = true; this.stop();
+    if (this.watch) clearInterval(this.watch);
     if (this.io) this.io.disconnect();
     if (this.onMove) { this.moveTarget.removeEventListener('pointermove', this.onMove); this.leaveTarget.removeEventListener('pointerleave', this.onLeave); }
     if (this.onScroll) w.removeEventListener('scroll', this.onScroll);
