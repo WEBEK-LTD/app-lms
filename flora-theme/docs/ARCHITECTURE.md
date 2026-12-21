@@ -207,6 +207,21 @@ Seasonal decorations that switch themselves on by date, drawn as modern light fo
 - The greeting: a glass pill (white glass with ink text on light pages) with an accent dot (`--yf-fx-ribbon-dot`, default the accent), a sweep of light, its words revealed letter by letter (word by word in Arabic; the whole text is read once by screen readers). The script places it where it covers no image, video, meaningful SVG, `data-yf-fx-keep-clear` element, text or hanging form: under the header in the middle, at the start, at the end, a little lower, astride the header's lower edge, then low in the first screen; again on resize. `data-place` on `.yf-fx-ribbon` tells which place won. The header mark (Yennayer, national days) sits on a disc astride the header's lower edge.
 - Script API: `window.YFFestive` {`mount( el, config, { box: true } )` → scene with `destroy()`, `pause()`, `play()`, `scenes`, `effects`, `site`}. Events on `document`: `yf:festive:start`, `yf:festive:pause`, `yf:festive:play`, `yf:festive:end` (detail {id, effect}). Visitors' "Pause animation" choice is kept in `localStorage['yf-fx-paused']`; `prefers-reduced-motion` gets a still frame.
 
+### Reviews (module reviews)
+- `yf_reviews( $args )` (source all|woo|shop|<shop source>, product, limit, min_rating, lang): approved WooCommerce product reviews (first name + initial, verified-buyer flag) and the shop's own from Flora Admin › Reviews (`yf_data( 'reviews' )`: text per language, author, city, rating, source google|facebook|instagram|whatsapp|shop|other, date, link, product). `yf_reviews_summary()` averages real reviews only; `yf_reviews_google()` is the owner-typed Google rating, always labelled and never merged or put in structured data. Nothing is ever invented; the section hides itself with no reviews.
+- Optional email `review_request` (`reviews.ask_on`, `reviews.ask_days`) N days after an order is completed, in the order's language; sent once (`_yf_review_asked`).
+
+### App (module app)
+- Flora Admin › App (`app.*`): name, icon, store links (App Store URL/ID, Google Play, AppGallery), perks, screenshots, owner-typed rating/downloads text, optional uploaded official badges per language (otherwise plain text buttons; never lookalike badges).
+- `yf_app_links()`, `yf_app_has_store()`, `yf_app_url( $lang )` (the /app smart link, localized: phones are sent to their store, computers see the app page; 404 with no store link), `yf_app_qr_svg( $url )` (own QR encoder, inline SVG, cached). Smart banner: the `apple-itunes-app` meta and a dismissible Android bar (never on the first screen of a first visit, the basket or checkout).
+
+### Send (module send)
+- `GET yalla-flora/v1/send` (zone, date today|tomorrow|Y-m-d, occasion = product category or tag slug, min/max in the visitor's currency, sort, page, per_page, lang): products deliverable to that zone on that day under the delivery rules, each with its earliest slot, plus counts per occasion and the next open day. Cached 5 minutes, busted by catalogue, settings and order changes. `yf_send_search()`, `yf_send_occasions()` (filter `yf_send_occasions`).
+- The send intent {name, zone, date, slot, occasion} in the WooCommerce session: `yf_send_intent()`, `yf_send_set_intent()`, `yf_send_clear_intent()`; REST `GET|POST|DELETE yalla-flora/v1/send/intent`. It writes the delivery selection, pre-fills the checkout (recipient's first name, zone, day and time, the card's first line by occasion) and is cleared when an order is placed. `yf_send_js_config()` hands a template's script what it needs.
+
+### Ruban (module ruban)
+- The fourth template (`ruban`, files in `template-parts/ruban/`, CSS `rb-`, PHP `yf_rb_`). Only its registration loads always; the rest loads on `init` when it draws the request (`yf_rb_active()`). Stage 0: an unstyled home with the send sentence built on module send.
+
 ## The Yallapp plugin and Yalla LMS
 
 The theme activates with the Yallapp licence (`inc/yalla/license.php`, product

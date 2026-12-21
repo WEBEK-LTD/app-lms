@@ -628,12 +628,15 @@
 		var msg = $('[data-hb-when-msg]', fs);
 		var rest = safeUrl(fs.getAttribute('data-rest'));
 		var anyLabel = slot && slot.options[0] ? slot.options[0].textContent : '';
+		var touched = $('[data-hb-when-touched]', fs);
+		// The day and time are saved only once the shopper touches the picker.
+		on(fs, 'change', function () { if (touched) { touched.value = '1'; } });
 		function loadSlots(date) {
 			if (!slot) { return; }
 			while (slot.options.length > 1) { slot.remove(1); }
 			if (msg) { msg.textContent = ''; }
 			if (!date || !rest) { return; }
-			var url = rest + (rest.indexOf('?') < 0 ? '?' : '&') + 'date=' + encodeURIComponent(date) + '&zone=' + encodeURIComponent(fs.getAttribute('data-zone') || '') + '&lang=' + encodeURIComponent(fs.getAttribute('data-lang') || '');
+			var url = rest + (rest.indexOf('?') < 0 ? '?' : '&') + 'date=' + encodeURIComponent(date) + '&zone=' + encodeURIComponent(fs.getAttribute('data-zone') || '') + '&lang=' + encodeURIComponent(fs.getAttribute('data-lang') || '') + '&lead=' + encodeURIComponent(fs.getAttribute('data-lead') || '0');
 			fetch(url, { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (day) {
 				if (!day || day.open === false) { if (msg) { msg.textContent = (day && day.message) || ''; } val.value = ''; return; }
 				(day.slots || []).forEach(function (s) {

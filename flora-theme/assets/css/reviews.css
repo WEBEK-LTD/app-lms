@@ -1,0 +1,13 @@
+/* Reviews section: the plain default (templates restyle or replace it). */
+.yf-rv-sum{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0 0 var(--yf-s5,28px)}
+.yf-rv-sum p{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;color:var(--yf-ink-2,#555)}
+.yf-rv-sum a{color:inherit}
+.yf-rv-stars{color:var(--yf-gold,#b8892f);letter-spacing:.08em;white-space:nowrap}
+.yf-rv-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:var(--yf-s4,20px);margin:0;padding:0;list-style:none}
+.yf-rv__fig{display:flex;flex-direction:column;gap:12px;height:100%;margin:0;padding:22px;border:1px solid var(--yf-line,rgba(0,0,0,.12));border-radius:var(--yf-radius,14px);box-sizing:border-box}
+.yf-rv__text{margin:0;flex:1}
+.yf-rv__text p{margin:0 0 .6em}
+.yf-rv__text p:last-child{margin:0}
+.yf-rv__who{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:var(--yf-fs-sm,14px);color:var(--yf-ink-3,#777)}
+.yf-rv__name{font-weight:600;color:var(--yf-ink,#222)}
+.yf-rv__who a{color:inherit}

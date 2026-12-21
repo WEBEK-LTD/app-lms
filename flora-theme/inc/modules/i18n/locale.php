@@ -369,8 +369,8 @@ function yf_i18n_wc_domain_load( $domain, $mofile ) {
 		return;
 	}
 	$locale = basename( (string) $mofile, '.mo' );
-	if ( 0 === strpos( $locale, 'herbier-' ) ) {
-		return;
+	if ( preg_match( '/^(herbier|ruban)-/', $locale ) ) {
+		return; // A template's own strings (languages/<template>-<locale>.mo).
 	}
 	$locale = (string) preg_replace( '/^yalla-flora-/', '', $locale );
 	$busy   = true;

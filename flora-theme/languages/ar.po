@@ -13117,3 +13117,790 @@ msgstr "ادفع للمندوب نقدًا عند وصول الزهور."
 msgctxt "list separator"
 msgid ", "
 msgstr "، "
+
+#: inc/modules/app/admin.php:19
+msgid "Nothing about the app shows on the site yet: the app section, the /app link and the phone banner appear once you set at least one store link below (App Store, Google Play or AppGallery)."
+msgstr "لا يظهر شيء عن التطبيق في الموقع بعد: يظهر قسم التطبيق ورابط ‎/app وشريط الهواتف حين تُدخل رابط متجر واحدًا على الأقل أدناه (App Store أو Google Play أو AppGallery)."
+
+#: inc/modules/app/admin.php:29
+msgid "QR code of the /app link"
+msgstr "رمز QR لرابط ‎/app"
+
+#. translators: %s: list of stores
+#: inc/modules/app/admin.php:32
+#, php-format
+msgid "In: %s. The app section and the /app link are on."
+msgstr "المُدخل: %s. قسم التطبيق ورابط ‎/app يعملان."
+
+#: inc/modules/app/admin.php:33
+msgid "Smart link (phones go to their store, computers see the app page):"
+msgstr "الرابط الذكي (تذهب الهواتف إلى متجرها، وترى الحواسيب صفحة التطبيق):"
+
+#: inc/modules/app/admin.php:38
+msgid "The QR code opens the link in the language of the page it is printed on. Use the one here for flyers and cards."
+msgstr "يفتح رمز QR الرابط بلغة الصفحة المطبوع عليها. استخدم الرمز هنا للمنشورات والبطاقات."
+
+#: inc/modules/app/admin.php:45
+msgid "No icon"
+msgstr "بلا أيقونة"
+
+#: inc/modules/app/admin.php:52
+msgid "App Store badge"
+msgstr "شارة App Store"
+
+#: inc/modules/app/admin.php:52
+msgid "Google Play badge"
+msgstr "شارة Google Play"
+
+#: inc/modules/app/admin.php:52
+msgid "AppGallery badge"
+msgstr "شارة AppGallery"
+
+#: inc/modules/app/admin.php:65
+msgid "App"
+msgstr "التطبيق"
+
+#: inc/modules/app/admin.php:69
+msgid "Your phone app on the site: store buttons, a QR code, the /app link that sends each phone to its store, and a banner on phones."
+msgstr "تطبيق هاتفك على الموقع: أزرار المتاجر، ورمز QR، ورابط ‎/app الذي يرسل كل هاتف إلى متجره، وشريط على الهواتف."
+
+#: inc/modules/app/admin.php:72
+msgid "Stores"
+msgstr "المتاجر"
+
+#: inc/modules/app/admin.php:76
+msgid "On the site"
+msgstr "على الموقع"
+
+#: inc/modules/app/admin.php:87
+msgid "The app"
+msgstr "التطبيق"
+
+#: inc/modules/app/admin.php:91
+msgid "App name"
+msgstr "اسم التطبيق"
+
+#: inc/modules/app/admin.php:93
+msgid "Empty: the site’s name."
+msgstr "إذا تُرك فارغًا: اسم الموقع."
+
+#: inc/modules/app/admin.php:98
+msgid "App icon"
+msgstr "أيقونة التطبيق"
+
+#: inc/modules/app/admin.php:99
+msgid "Square, at least 180 × 180 pixels."
+msgstr "مربعة، 180 × 180 بكسل على الأقل."
+
+#: inc/modules/app/admin.php:104
+msgid "Store links"
+msgstr "روابط المتاجر"
+
+#: inc/modules/app/admin.php:105
+msgid "Copy each address from your app’s page in the store. Set at least one for anything to show."
+msgstr "انسخ كل رابط من صفحة تطبيقك في المتجر. أدخل رابطًا واحدًا على الأقل ليظهر شيء."
+
+#: inc/modules/app/admin.php:110
+msgid "App Store address"
+msgstr "رابط App Store"
+
+#: inc/modules/app/admin.php:116
+msgid "App Store ID"
+msgstr "معرّف App Store"
+
+#: inc/modules/app/admin.php:117
+msgid "The digits after “id” in the App Store address. Needed for Safari’s banner on iPhone; it also makes the App Store address when that is empty."
+msgstr "الأرقام بعد «id» في رابط App Store. يلزم لشريط Safari على iPhone، ويُكوِّن أيضًا رابط App Store حين يكون فارغًا."
+
+#: inc/modules/app/admin.php:124
+msgid "Google Play address"
+msgstr "رابط Google Play"
+
+#: inc/modules/app/admin.php:131
+msgid "AppGallery address (optional)"
+msgstr "رابط AppGallery (اختياري)"
+
+#: inc/modules/app/admin.php:132
+msgid "Huawei phones go there; without it they go to Google Play."
+msgstr "تذهب هواتف Huawei إليه؛ وبدونه تذهب إلى Google Play."
+
+#: inc/modules/app/admin.php:145 inc/modules/app/admin.php:151
+msgid "Perks"
+msgstr "المزايا"
+
+#: inc/modules/app/admin.php:146
+msgid "What the app does for your customers, in your words."
+msgstr "ما يقدّمه التطبيق لعملائك، بكلماتك."
+
+#: inc/modules/app/admin.php:152
+msgid "Add a perk"
+msgstr "إضافة ميزة"
+
+#: inc/modules/app/admin.php:175 template-parts/sections/app.php:81
+msgid "Screenshots"
+msgstr "لقطات الشاشة"
+
+#: inc/modules/app/admin.php:180
+msgid "Phone screenshots"
+msgstr "لقطات شاشة الهاتف"
+
+#: inc/modules/app/admin.php:181
+msgid "Portrait screenshots of the app, in the order to show them. Fill in each image’s alternative text in the media library."
+msgstr "لقطات شاشة عمودية للتطبيق بالترتيب الذي تُعرض به. املأ النص البديل لكل صورة في مكتبة الوسائط."
+
+#: inc/modules/app/admin.php:186
+msgid "Rating and downloads"
+msgstr "التقييم والتنزيلات"
+
+#: inc/modules/app/admin.php:187
+msgid "Optional, typed by you and shown as you type it, for example “4.8 on the App Store”. Keep it true and up to date: nothing is read from the stores."
+msgstr "اختياري، تكتبه أنت ويظهر كما كتبته، مثل «4.8 على App Store». أبقه صحيحًا ومحدَّثًا: لا يُقرأ شيء من المتاجر."
+
+#: inc/modules/app/admin.php:192
+msgid "Rating text"
+msgstr "نص التقييم"
+
+#: inc/modules/app/admin.php:197
+msgid "Downloads text"
+msgstr "نص التنزيلات"
+
+#: inc/modules/app/admin.php:204
+msgid "Store badges"
+msgstr "شارات المتاجر"
+
+#: inc/modules/app/admin.php:208
+msgid "Official badges (optional)"
+msgstr "الشارات الرسمية (اختياري)"
+
+#: inc/modules/app/admin.php:209
+msgid "Without badges, the store buttons are plain text buttons in your colours. To use the official badges, download them from Apple’s and Google’s marketing pages in each language, accepting their terms, and upload them here unchanged. A language without its own badge uses the main language’s."
+msgstr "بدون شارات، تكون أزرار المتاجر أزرارًا نصية بسيطة بألوانك. لاستخدام الشارات الرسمية، حمّلها من صفحات التسويق لدى Apple وGoogle بكل لغة مع قبول شروطهما، وارفعها هنا دون تعديل. اللغة التي ليس لها شارة خاصة تستخدم شارة اللغة الرئيسية."
+
+#: inc/modules/app/admin.php:215
+msgid "Phone banner"
+msgstr "شريط الهاتف"
+
+#: inc/modules/app/admin.php:219
+msgid "Banner on phones"
+msgstr "شريط على الهواتف"
+
+#: inc/modules/app/admin.php:224
+msgid "Suggest the app on phones"
+msgstr "اقتراح التطبيق على الهواتف"
+
+#: inc/modules/app/admin.php:225
+msgid "iPhone: Safari’s own banner, when the App Store ID is set. Android: a small bar the visitor can close, shown after the first screen or from the second page, and kept away for 30 days once closed. Never on the basket or checkout."
+msgstr "iPhone: شريط Safari نفسه حين يُدخل معرّف App Store. أندرويد: شريط صغير يمكن للزائر إغلاقه، يظهر بعد الشاشة الأولى أو من الصفحة الثانية، ويغيب 30 يومًا بعد إغلاقه. لا يظهر أبدًا في السلة أو إتمام الطلب."
+
+#: inc/modules/app/api.php:165
+msgid "Download on the"
+msgstr "حمّله من"
+
+#: inc/modules/app/api.php:166
+msgid "Get it on"
+msgstr "احصل عليه من"
+
+#: inc/modules/app/api.php:167
+msgid "Explore it on"
+msgstr "اكتشفه على"
+
+#: inc/modules/app/banner.php:59
+msgid "Our app"
+msgstr "تطبيقنا"
+
+#: inc/modules/app/banner.php:64
+msgid "Our app for Android"
+msgstr "تطبيقنا لأندرويد"
+
+#. translators: %s: app name
+#: inc/modules/app/route.php:130
+#, php-format
+msgid "Get the %s app"
+msgstr "حمّل تطبيق %s"
+
+#: inc/modules/app/section.php:23
+msgid "App download"
+msgstr "تحميل التطبيق"
+
+#: inc/modules/app/section.php:24
+msgid "Your phone app: store buttons, a QR code to scan from a computer, its perks and screenshots (Flora Admin › App). Hidden until a store link is set."
+msgstr "تطبيق هاتفك: أزرار المتاجر، ورمز QR يُمسح من الحاسوب، ومزاياه ولقطات شاشته (Flora Admin › التطبيق). يبقى مخفيًا حتى يُدخل رابط متجر."
+
+#: inc/modules/app/section.php:29
+msgid "Get our app"
+msgstr "حمّل تطبيقنا"
+
+#: inc/modules/app/section.php:30
+msgid "Empty: no text under the heading."
+msgstr "إذا تُرك فارغًا: لا نص تحت العنوان."
+
+#: inc/modules/app/section.php:31
+msgid "Show the perks"
+msgstr "إظهار المزايا"
+
+#: inc/modules/app/section.php:32
+msgid "Show the screenshots"
+msgstr "إظهار لقطات الشاشة"
+
+#: inc/modules/app/section.php:33
+msgid "Show the QR code"
+msgstr "إظهار رمز QR"
+
+#: inc/modules/app/section.php:33
+msgid "Shown on computers; it opens /app, which sends each phone to its store."
+msgstr "يظهر على الحواسيب؛ يفتح ‎/app الذي يرسل كل هاتف إلى متجره."
+
+#: inc/modules/app/section.php:34
+msgid "Show the rating and downloads text"
+msgstr "إظهار نص التقييم والتنزيلات"
+
+#: inc/modules/reviews/admin.php:24
+msgid "What customers said about you: product reviews written on your website, and the ones you collect on Google, Instagram, WhatsApp or in your shop. Only real reviews are shown, and only when there is at least one."
+msgstr "ما قاله عملاؤك عنك: تقييمات المنتجات المكتوبة على موقعك، والتي تجمعها من Google أو Instagram أو WhatsApp أو في متجرك. لا تظهر إلا التقييمات الحقيقية، وفقط حين يوجد تقييم واحد على الأقل."
+
+#: inc/modules/reviews/admin.php:51 inc/modules/reviews/admin.php:196
+#: inc/modules/reviews/admin.php:306
+msgid "Add a review"
+msgstr "إضافة تقييم"
+
+#: inc/modules/reviews/admin.php:63
+msgid "Sources"
+msgstr "المصادر"
+
+#: inc/modules/reviews/admin.php:64
+msgid "Which reviews the Reviews section may show."
+msgstr "التقييمات التي يمكن لقسم التقييمات عرضها."
+
+#: inc/modules/reviews/admin.php:69
+msgid "Product reviews from your website"
+msgstr "تقييمات المنتجات من موقعك"
+
+#: inc/modules/reviews/admin.php:70
+msgid "Approved WooCommerce reviews, with the first name and initial of the customer, and “Verified buyer” when they bought the product."
+msgstr "تقييمات WooCommerce المعتمدة، باسم العميل الأول والحرف الأول من اسم عائلته، مع «مشترٍ موثَّق» حين يكون قد اشترى المنتج."
+
+#: inc/modules/reviews/admin.php:75
+msgid "Reviews you add here"
+msgstr "التقييمات التي تضيفها هنا"
+
+#: inc/modules/reviews/admin.php:76
+msgid "Copied from Google, Facebook, Instagram, WhatsApp or written in your shop, always shown with where they come from."
+msgstr "منسوخة من Google أو Facebook أو Instagram أو WhatsApp أو مكتوبة في متجرك، وتظهر دائمًا مع مصدرها."
+
+#: inc/modules/reviews/admin.php:81
+msgid "Your Google rating"
+msgstr "تقييمك على Google"
+
+#: inc/modules/reviews/admin.php:82
+msgid "Optional. Type the rating and count shown on your Google profile. It is always labelled “Google”, kept apart from the average of your own reviews, and never put into search-engine data."
+msgstr "اختياري. اكتب التقييم والعدد الظاهرين في ملفك على Google. يُوسم دائمًا بـ«Google»، ويبقى منفصلًا عن متوسط تقييماتك، ولا يُوضع أبدًا في بيانات محركات البحث."
+
+#: inc/modules/reviews/admin.php:87
+msgid "Rating out of 5"
+msgstr "التقييم من 5"
+
+#: inc/modules/reviews/admin.php:93
+msgid "Number of Google reviews"
+msgstr "عدد تقييمات Google"
+
+#: inc/modules/reviews/admin.php:99
+msgid "Your Google profile"
+msgstr "ملفك على Google"
+
+#: inc/modules/reviews/admin.php:106
+msgid "An email a few days after an order is completed, in the customer’s language, with a link to each product’s review form. Edit its words in Flora Admin › Emails."
+msgstr "رسالة بريد بعد أيام من اكتمال الطلب، بلغة العميل، فيها رابط إلى نموذج التقييم لكل منتج. عدّل كلماتها من Flora Admin › رسائل البريد."
+
+#: inc/modules/reviews/admin.php:111
+msgid "Send it"
+msgstr "أرسله"
+
+#: inc/modules/reviews/admin.php:112
+msgid "Needs WooCommerce with product reviews enabled. Sent once per order."
+msgstr "يتطلب WooCommerce مع تفعيل تقييمات المنتجات. يُرسل مرة واحدة لكل طلب."
+
+#: inc/modules/reviews/admin.php:117
+msgid "Days after the order is completed"
+msgstr "أيام بعد اكتمال الطلب"
+
+#: inc/modules/reviews/admin.php:153
+msgid "Delete this review? This cannot be undone."
+msgstr "حذف هذا التقييم؟ لا يمكن التراجع عن ذلك."
+
+#: inc/modules/reviews/admin.php:170
+msgid "On your website"
+msgstr "على موقعك"
+
+#: inc/modules/reviews/admin.php:170
+msgid "Approved product reviews"
+msgstr "تقييمات المنتجات المعتمدة"
+
+#: inc/modules/reviews/admin.php:170
+msgid "WooCommerce reviews are off"
+msgstr "تقييمات WooCommerce متوقفة"
+
+#: inc/modules/reviews/admin.php:171
+msgid "Added here"
+msgstr "مضافة هنا"
+
+#: inc/modules/reviews/admin.php:171
+msgid "From Google, Instagram, WhatsApp, your shop…"
+msgstr "من Google وInstagram وWhatsApp ومتجرك…"
+
+#: inc/modules/reviews/admin.php:172
+msgid "Average"
+msgstr "المتوسط"
+
+#. translators: %s: number of reviews with a rating
+#: inc/modules/reviews/admin.php:177
+#, php-format
+msgid "From %s rated review"
+msgid_plural "From %s rated reviews"
+msgstr[0] "من دون تقييمات بنجوم"
+msgstr[1] "من تقييم واحد بالنجوم"
+msgstr[2] "من تقييمين بالنجوم"
+msgstr[3] "من %s تقييمات بالنجوم"
+msgstr[4] "من %s تقييمًا بالنجوم"
+msgstr[5] "من %s تقييم بالنجوم"
+
+#: inc/modules/reviews/admin.php:178
+msgid "No rated review yet"
+msgstr "لا تقييم بنجوم بعد"
+
+#: inc/modules/reviews/admin.php:182 inc/modules/reviews/data.php:52
+#: inc/modules/reviews/data.php:537
+msgid "Google"
+msgstr "Google"
+
+#. translators: %s: number of Google reviews
+#: inc/modules/reviews/admin.php:182
+#, php-format
+msgid "%s review, as you typed it"
+msgid_plural "%s reviews, as you typed it"
+msgstr[0] "لا تقييمات، كما كتبته"
+msgstr[1] "تقييم واحد، كما كتبته"
+msgstr[2] "تقييمان، كما كتبته"
+msgstr[3] "%s تقييمات، كما كتبته"
+msgstr[4] "%s تقييمًا، كما كتبته"
+msgstr[5] "%s تقييم، كما كتبته"
+
+#: inc/modules/reviews/admin.php:182
+msgid "As you typed it"
+msgstr "كما كتبته"
+
+#: inc/modules/reviews/admin.php:182
+msgid "Not set (Settings tab)"
+msgstr "غير مُدخل (تبويب الإعدادات)"
+
+#: inc/modules/reviews/admin.php:186
+msgid "The Reviews section is hidden for now."
+msgstr "قسم التقييمات مخفي حاليًا."
+
+#: inc/modules/reviews/admin.php:186
+msgid "Nothing is ever made up: it appears by itself with the first real review."
+msgstr "لا شيء مُختلَق أبدًا: يظهر وحده مع أول تقييم حقيقي."
+
+#: inc/modules/reviews/admin.php:190
+msgid "Product reviews written on your website are approved, answered and removed in WooCommerce:"
+msgstr "تُعتمد تقييمات المنتجات المكتوبة على موقعك ويُرد عليها وتُحذف في WooCommerce:"
+
+#: inc/modules/reviews/admin.php:190
+msgid "Products › Reviews"
+msgstr "المنتجات › التقييمات"
+
+#: inc/modules/reviews/admin.php:194
+msgid "Reviews you added"
+msgstr "التقييمات التي أضفتها"
+
+#: inc/modules/reviews/admin.php:196
+msgid "None yet"
+msgstr "لا شيء بعد"
+
+#: inc/modules/reviews/admin.php:196
+msgid "Copy a review from your Google profile, an Instagram comment or a WhatsApp message, with the customer’s permission."
+msgstr "انسخ تقييمًا من ملفك على Google أو تعليقًا على Instagram أو رسالة WhatsApp، بإذن العميل."
+
+#: inc/modules/reviews/admin.php:200
+msgid "Review"
+msgstr "تقييم"
+
+#: inc/modules/reviews/admin.php:202 inc/modules/reviews/admin.php:335
+#: inc/modules/reviews/admin.php:336
+msgid "Rating"
+msgstr "التقييم"
+
+#: inc/modules/reviews/admin.php:220
+msgid "(no text)"
+msgstr "(بلا نص)"
+
+#: inc/modules/reviews/admin.php:223
+msgid "Not shown yet"
+msgstr "لا يظهر بعد"
+
+#: inc/modules/reviews/admin.php:279 inc/modules/reviews/admin.php:428
+msgid "This review no longer exists."
+msgstr "هذا التقييم لم يعد موجودًا."
+
+#: inc/modules/reviews/admin.php:298
+msgid "All reviews"
+msgstr "كل التقييمات"
+
+#: inc/modules/reviews/admin.php:300
+msgid "Not shown yet:"
+msgstr "لا يظهر بعد:"
+
+#: inc/modules/reviews/admin.php:306
+msgid "Edit the review"
+msgstr "تعديل التقييم"
+
+#: inc/modules/reviews/admin.php:306
+msgid "Copy the customer’s words as they wrote them, with their permission. Add a translation in the other languages if you like: visitors read their own language when it is there, the original otherwise."
+msgstr "انسخ كلمات العميل كما كتبها، بإذنه. أضف ترجمة باللغات الأخرى إن شئت: يقرأ الزوار لغتهم حين تتوفر، والنص الأصلي في غير ذلك."
+
+#: inc/modules/reviews/admin.php:309
+msgid "What they said"
+msgstr "ما قالوه"
+
+#. translators: %s: language name
+#: inc/modules/reviews/admin.php:325
+#, php-format
+msgid "What they said (%s)"
+msgstr "ما قالوه (%s)"
+
+#: inc/modules/reviews/admin.php:333
+msgid "As the customer agreed to be named, e.g. “Salma B.”"
+msgstr "كما وافق العميل أن يُذكر، مثل «سلمى ب.»"
+
+#: inc/modules/reviews/admin.php:334
+msgid "Optional."
+msgstr "اختياري."
+
+#. translators: %d: number of stars
+#: inc/modules/reviews/admin.php:338
+#, php-format
+msgid "%d star"
+msgid_plural "%d stars"
+msgstr[0] "لا نجوم"
+msgstr[1] "نجمة واحدة"
+msgstr[2] "نجمتان"
+msgstr[3] "%d نجوم"
+msgstr[4] "%d نجمة"
+msgstr[5] "%d نجمة"
+
+#: inc/modules/reviews/admin.php:342 inc/modules/reviews/admin.php:343
+msgid "Where it was written"
+msgstr "أين كُتب"
+
+#: inc/modules/reviews/admin.php:342
+msgid "Always shown beside the review."
+msgstr "يظهر دائمًا بجانب التقييم."
+
+#: inc/modules/reviews/admin.php:349
+msgid "When the customer wrote it."
+msgstr "متى كتبه العميل."
+
+#: inc/modules/reviews/admin.php:350
+msgid "Link to the review"
+msgstr "رابط التقييم"
+
+#: inc/modules/reviews/admin.php:350
+msgid "Optional: the review on Google, the Instagram post…"
+msgstr "اختياري: التقييم على Google، منشور Instagram…"
+
+#: inc/modules/reviews/admin.php:352
+msgid "Optional: the bouquet it is about."
+msgstr "اختياري: الباقة المعنية."
+
+#: inc/modules/reviews/admin.php:364
+msgid "Shown on the site as soon as you save (in every Reviews section that includes this source)."
+msgstr "يظهر على الموقع فور الحفظ (في كل قسم تقييمات يشمل هذا المصدر)."
+
+#: inc/modules/reviews/admin.php:364
+msgid "Save the review"
+msgstr "حفظ التقييم"
+
+#: inc/modules/reviews/admin.php:367
+msgid "Delete this review"
+msgstr "حذف هذا التقييم"
+
+#: inc/modules/reviews/admin.php:405
+msgid "Saved, but not shown yet: "
+msgstr "حُفظ، لكنه لا يظهر بعد: "
+
+#. translators: %s: customer name
+#: inc/modules/reviews/admin.php:409
+#, php-format
+msgid "Review from %s saved."
+msgstr "حُفظ تقييم %s."
+
+#: inc/modules/reviews/admin.php:426
+msgid "Review deleted."
+msgstr "حُذف التقييم."
+
+#: inc/modules/reviews/data.php:51
+msgid "On our website"
+msgstr "على موقعنا"
+
+#: inc/modules/reviews/data.php:53
+msgid "Facebook"
+msgstr "Facebook"
+
+#: inc/modules/reviews/data.php:54
+msgid "Instagram"
+msgstr "Instagram"
+
+#: inc/modules/reviews/data.php:56
+msgid "In our shop"
+msgstr "في متجرنا"
+
+#: inc/modules/reviews/data.php:57
+msgid "Elsewhere"
+msgstr "مكان آخر"
+
+#: inc/modules/reviews/data.php:194
+msgid "Write what the customer said, in at least one language."
+msgstr "اكتب ما قاله العميل بلغة واحدة على الأقل."
+
+#: inc/modules/reviews/data.php:197
+msgid "Add the customer’s name."
+msgstr "أضف اسم العميل."
+
+#: inc/modules/reviews/data.php:552
+msgid "Both sources are switched off in Settings."
+msgstr "المصدران كلاهما متوقفان في الإعدادات."
+
+#: inc/modules/reviews/data.php:555
+msgid "No approved product review has been written on your website yet."
+msgstr "لم يُكتب بعد أي تقييم منتج معتمد على موقعك."
+
+#: inc/modules/reviews/data.php:555
+msgid "WooCommerce product reviews are off (or WooCommerce isn’t active)."
+msgstr "تقييمات منتجات WooCommerce متوقفة (أو WooCommerce غير مفعّل)."
+
+#: inc/modules/reviews/data.php:558
+msgid "You haven’t added a review from Google, Instagram, WhatsApp or your shop yet."
+msgstr "لم تضف بعد تقييمًا من Google أو Instagram أو WhatsApp أو متجرك."
+
+#: inc/modules/reviews/mail.php:22
+msgid "Sent to the customer a few days after an order is completed (Flora Admin › Reviews › Settings), with a link to each product’s review form."
+msgstr "يُرسل إلى العميل بعد أيام من اكتمال الطلب (Flora Admin › التقييمات › الإعدادات)، مع رابط إلى نموذج تقييم كل منتج."
+
+#: inc/modules/reviews/mail.php:27
+msgid "Each product with the address of its review form, one per line"
+msgstr "كل منتج مع رابط نموذج تقييمه، واحد في كل سطر"
+
+#: inc/modules/reviews/mail.php:28
+msgid "The review form of the first product"
+msgstr "نموذج تقييم المنتج الأول"
+
+#: inc/modules/reviews/section.php:20
+msgid "Every source"
+msgstr "كل المصادر"
+
+#: inc/modules/reviews/section.php:21
+msgid "Product reviews on the website"
+msgstr "تقييمات المنتجات على الموقع"
+
+#: inc/modules/reviews/section.php:22
+msgid "Reviews you entered (Google, Instagram…)"
+msgstr "التقييمات التي أدخلتها (Google وInstagram…)"
+
+#. translators: %s: where reviews were written, e.g. Google
+#: inc/modules/reviews/section.php:26
+#, php-format
+msgid "Only %s"
+msgstr "%s فقط"
+
+#: inc/modules/reviews/section.php:32
+msgid "What customers said: product reviews from your website and the reviews you enter in Flora Admin › Reviews, with the average. Hidden while there are none."
+msgstr "ما قاله العملاء: تقييمات المنتجات من موقعك والتي تُدخلها في Flora Admin › التقييمات، مع المتوسط. يبقى مخفيًا ما دام لا يوجد أي تقييم."
+
+#: inc/modules/reviews/section.php:36
+msgid "In their {words}"
+msgstr "{بكلماتهم}"
+
+#: inc/modules/reviews/section.php:37
+msgid "Reviews from"
+msgstr "تقييمات من"
+
+#: inc/modules/reviews/section.php:38
+msgid "Only this product (ID)"
+msgstr "هذا المنتج فقط (المعرّف)"
+
+#: inc/modules/reviews/section.php:38
+msgid "0: every product. On a product page, its own reviews are shown when this is 0 and “This product” is on."
+msgstr "0: كل المنتجات. في صفحة المنتج تظهر تقييماته هو حين تكون القيمة 0 ويكون «هذا المنتج» مفعّلًا."
+
+#: inc/modules/reviews/section.php:39
+msgid "This product, on a product page"
+msgstr "هذا المنتج، في صفحة المنتج"
+
+#: inc/modules/reviews/section.php:43
+msgid "Lowest rating shown"
+msgstr "أدنى تقييم يُعرض"
+
+#: inc/modules/reviews/section.php:47
+msgid "Any"
+msgstr "الكل"
+
+#: inc/modules/reviews/section.php:48
+msgid "4 stars and more"
+msgstr "4 نجوم فأكثر"
+
+#: inc/modules/reviews/section.php:49
+msgid "5 stars only"
+msgstr "5 نجوم فقط"
+
+#: inc/modules/reviews/section.php:53
+msgid "Show the average"
+msgstr "إظهار المتوسط"
+
+#: inc/modules/reviews/section.php:53
+msgid "Computed from the reviews this section can show."
+msgstr "يُحسب من التقييمات التي يمكن لهذا القسم عرضها."
+
+#: inc/modules/reviews/section.php:54
+msgid "Show your Google rating"
+msgstr "إظهار تقييمك على Google"
+
+#: inc/modules/reviews/section.php:54
+msgid "The rating you typed in Flora Admin › Reviews › Settings, always shown as Google’s."
+msgstr "التقييم الذي كتبته في Flora Admin › التقييمات › الإعدادات، ويظهر دائمًا على أنه تقييم Google."
+
+#: inc/modules/reviews/section.php:55
+msgid "Name the product"
+msgstr "اذكر المنتج"
+
+#: inc/modules/reviews/section.php:56
+msgid "Show the date"
+msgstr "إظهار التاريخ"
+
+#: inc/modules/ruban/switch.php:19
+msgid "Ruban"
+msgstr "Ruban"
+
+#: inc/modules/ruban/switch.php:20
+msgid "Starts with one sentence: who the flowers are for, where, when and why. The shop answers with what can arrive then. (Preview: its look is on its way.)"
+msgstr "يبدأ بجملة واحدة: لمن الزهور، وأين، ومتى، ولماذا. ويجيب المتجر بما يمكن أن يصل حينها. (معاينة: مظهره في الطريق.)"
+
+#: inc/modules/send/intent.php:238
+msgid "Please try again from the shop’s page."
+msgstr "يرجى المحاولة مجددًا من صفحة المتجر."
+
+#: template-parts/ruban/templates/front-page.php:69
+msgid "The shop isn’t taking orders online at the moment."
+msgstr "لا يستقبل المتجر طلبات عبر الإنترنت حاليًا."
+
+#: template-parts/ruban/templates/front-page.php:73
+msgid "Flowers for"
+msgstr "زهور لـ"
+
+#: template-parts/ruban/templates/front-page.php:74
+msgid "Their first name"
+msgstr "اسمه الأول"
+
+#: template-parts/ruban/templates/front-page.php:74
+msgid "their name"
+msgstr "اسمه"
+
+#: template-parts/ruban/templates/front-page.php:75
+msgid "in"
+msgstr "في"
+
+#: template-parts/ruban/templates/front-page.php:77
+msgid "which area"
+msgstr "أي حي"
+
+#: template-parts/ruban/templates/front-page.php:82
+msgid "on"
+msgstr "يوم"
+
+#: template-parts/ruban/templates/front-page.php:88
+msgid "to say"
+msgstr "لنقول"
+
+#: template-parts/ruban/templates/front-page.php:90
+msgid "anything"
+msgstr "أي شيء"
+
+#: template-parts/ruban/templates/front-page.php:96
+msgid "Show what can arrive"
+msgstr "اعرض ما يمكن أن يصل"
+
+#. translators: 1: number of bouquets, 2: day ("Tomorrow", "Friday 12 December")
+#: template-parts/ruban/templates/front-page.php:104
+#, php-format
+msgid "%1$s bouquet can arrive %2$s."
+msgid_plural "%1$s bouquets can arrive %2$s."
+msgstr[0] "لا باقة يمكن أن تصل %2$s."
+msgstr[1] "باقة واحدة يمكن أن تصل %2$s."
+msgstr[2] "باقتان يمكن أن تصلا %2$s."
+msgstr[3] "%1$s باقات يمكن أن تصل %2$s."
+msgstr[4] "%1$s باقة يمكن أن تصل %2$s."
+msgstr[5] "%1$s باقة يمكن أن تصل %2$s."
+
+#. translators: %s: day ("Tomorrow", "Friday 12 December")
+#. translators: %s: day
+#: template-parts/ruban/templates/front-page.php:130
+#: template-parts/ruban/templates/front-page.php:141
+#, php-format
+msgid "The next day we can deliver: %s."
+msgstr "أقرب يوم يمكننا التوصيل فيه: %s."
+
+#. translators: 1: day ("Tomorrow", "Friday 12 December"), 2: number of bouquets
+#: template-parts/ruban/templates/front-page.php:139
+#, php-format
+msgid "Can arrive %1$s: %2$s"
+msgstr "يمكن أن يصل %1$s: %2$s"
+
+#: template-parts/sections/app.php:15
+msgid "The app section shows once an App Store, Google Play or AppGallery link is set in Flora Admin › App."
+msgstr "يظهر قسم التطبيق حين يُدخل رابط App Store أو Google Play أو AppGallery في Flora Admin › التطبيق."
+
+#. translators: %s: app name
+#: template-parts/sections/app.php:28
+#, php-format
+msgid "QR code: scan it with your phone to get the %s app"
+msgstr "رمز QR: امسحه بهاتفك لتحميل تطبيق %s"
+
+#: template-parts/sections/app.php:61
+msgid "Scan with your phone’s camera"
+msgstr "امسحه بكاميرا هاتفك"
+
+#: template-parts/sections/reviews.php:19
+msgid "No reviews to show yet, so visitors don’t see this section. Product reviews from your website and the ones you add in Flora Admin › Reviews appear here."
+msgstr "لا تقييمات لعرضها بعد، لذلك لا يرى الزوار هذا القسم. تظهر هنا تقييمات المنتجات من موقعك والتي تضيفها في Flora Admin › التقييمات."
+
+#. translators: 1: average rating, e.g. 4.8, 2: number of reviews
+#: template-parts/sections/reviews.php:41
+#, php-format
+msgid "%1$s out of 5, from %2$s review"
+msgid_plural "%1$s out of 5, from %2$s reviews"
+msgstr[0] "%1$s من 5، من دون تقييمات"
+msgstr[1] "%1$s من 5، من تقييم واحد"
+msgstr[2] "%1$s من 5، من تقييمين"
+msgstr[3] "%1$s من 5، من %2$s تقييمات"
+msgstr[4] "%1$s من 5، من %2$s تقييمًا"
+msgstr[5] "%1$s من 5، من %2$s تقييم"
+
+#. translators: 1: source name (Google), 2: rating, e.g. 4.7, 3: number of reviews
+#: template-parts/sections/reviews.php:57
+#, php-format
+msgid "%1$s: %2$s out of 5 (%3$s review)"
+msgid_plural "%1$s: %2$s out of 5 (%3$s reviews)"
+msgstr[0] "%1$s: %2$s من 5 (بلا تقييمات)"
+msgstr[1] "%1$s: %2$s من 5 (تقييم واحد)"
+msgstr[2] "%1$s: %2$s من 5 (تقييمان)"
+msgstr[3] "%1$s: %2$s من 5 (%3$s تقييمات)"
+msgstr[4] "%1$s: %2$s من 5 (%3$s تقييمًا)"
+msgstr[5] "%1$s: %2$s من 5 (%3$s تقييم)"
+
+#. translators: 1: source name (Google), 2: rating, e.g. 4.7
+#: template-parts/sections/reviews.php:64
+#, php-format
+msgid "%1$s: %2$s out of 5"
+msgstr "%1$s: %2$s من 5"
+
+#: template-parts/sections/reviews.php:93
+msgid "Verified buyer"
+msgstr "مشترٍ موثَّق"

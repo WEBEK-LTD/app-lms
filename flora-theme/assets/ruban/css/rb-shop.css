@@ -1,0 +1,66 @@
+/* Ruban: "All N gifts" and the pull tab (docs/RUBAN.md §6.14–6.15). */
+.rb-sec__in { position: relative; z-index: 3; max-width: var(--rb-max); margin: 0 auto; padding-inline: var(--rb-gut); }
+.rb-shop { padding: 50px 0 110px; }
+.rb-shopb__top { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+.rb-shopb__t { font-size: clamp(48px, 6.7vw, 96px); line-height: .95; letter-spacing: -.035em; }
+html[dir="rtl"] .rb-shopb__t { letter-spacing: 0; line-height: 1.2; }
+.rb-sort { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 50px; padding: 0 16px 0 18px; border-radius: 30px; background: #fff; border: 1px solid var(--rb-hair); font: 600 14px var(--rb-sans); }
+.rb-sort__k { color: var(--rb-mute); font-weight: 500; }
+/* The select is bare inside the pill: no box of its own, whatever other styles give selects. */
+.rb-sort select, .rb .rb-sort select { appearance: none; -webkit-appearance: none; width: auto; min-height: 0; height: auto; margin: 0; padding: 0 22px 0 0; border: 0; border-radius: 0; background: transparent none; box-shadow: none; outline: 0; font: inherit; color: var(--rb-ink); cursor: pointer; }
+html[dir="rtl"] .rb-sort select { padding: 0 0 0 22px; }
+.rb-sort select:focus, .rb-sort select:focus-visible { border: 0; box-shadow: none; outline: 0; background: transparent none; }
+.rb-sort svg { position: absolute; inset-inline-end: 14px; pointer-events: none; }
+.rb-sort:focus-within { box-shadow: 0 0 0 2px var(--rb-apricot); }
+.rb-chips { display: flex; gap: 10px; margin-top: 34px; flex-wrap: wrap; }
+.rb-chipf, .rb-col { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 30px; background: #fff; border: 1px solid var(--rb-hair); font: 600 14px var(--rb-sans); color: var(--rb-ink); cursor: pointer; transition: background .25s, color .25s, transform .25s var(--rb-ease); }
+.rb-chipf sup, .rb-col sup { font: 600 11px var(--rb-sans); color: var(--rb-mute); top: 0; }
+.rb-chipf:hover { transform: translateY(-1px); }
+.rb-chipf[aria-pressed="true"], .rb-col[aria-pressed="true"] { background: var(--rb-ink); color: #fff; border-color: var(--rb-ink); }
+.rb-chipf[aria-pressed="true"] sup, .rb-col[aria-pressed="true"] sup { color: var(--rb-apricot); }
+.rb-chipf.is-today { background: #FFF1EA; border-color: #FFD3C0; }
+.rb-chipf.is-today svg { color: var(--rb-apricot-deep); }
+.rb-chipf.is-today[aria-pressed="true"] { background: var(--rb-ink); border-color: var(--rb-ink); }
+.rb-chipf.is-today[aria-pressed="true"] svg { color: var(--rb-apricot); }
+.rb-chipf--col[aria-expanded="true"] { box-shadow: inset 0 0 0 1.5px var(--rb-ink); }
+.rb-cols { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.rb-cols[hidden] { display: none; }
+.rb-col { min-height: 40px; padding: 0 14px 0 8px; }
+.rb-col i { width: 24px; height: 24px; border-radius: 50%; background: var(--sw); box-shadow: inset 0 0 0 1px rgba(43, 22, 51, .12); }
+.rb-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px 26px; margin-top: 44px; }
+.rb-grid .rb-card { width: auto; }
+.rb-grid[aria-busy="true"] { opacity: .65; transition: opacity .2s; }
+.rb-grid__none { margin: 30px 0 0; color: var(--rb-ink2); }
+.rb-grid__none[hidden] { display: none; }
+.rb-more { position: relative; display: flex; flex-direction: column; align-items: center; margin-top: 60px; }
+.rb-more[hidden] { display: none; }
+.rb-pull {
+	position: relative; z-index: 4; width: 250px; height: 132px; border: 0; cursor: grab; touch-action: none; color: #fff; text-shadow: 0 1px 0 rgba(120, 30, 10, .3);
+	background: var(--rb-satin-text); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); display: flex; flex-direction: column; align-items: center; padding-top: 28px; gap: 6px;
+	font: 600 15px var(--rb-sans); filter: drop-shadow(0 20px 20px rgba(226, 95, 55, .3)); transition: transform .5s var(--rb-spring);
+}
+.rb-pull::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .28) 45%, transparent 60%); background-size: 300% 100%; animation: rb-sheen 7s linear infinite; pointer-events: none; }
+.rb-pull:focus-visible { outline: 3px solid var(--rb-ink); outline-offset: 4px; }
+.rb-pull.is-drag { transition: none; cursor: grabbing; }
+.rb-pull.is-busy svg { animation: rb-pullspin .9s linear infinite; }
+@keyframes rb-pullspin { 50% { transform: translateY(6px); } }
+.rb-more__s { margin: 16px 0 0; color: var(--rb-mute); font-size: 13px; }
+.rb-prog { width: 260px; height: 4px; border-radius: 4px; background: var(--rb-bg3); margin-top: 10px; overflow: hidden; }
+.rb-prog i { display: block; height: 100%; background: var(--rb-apricot); transition: inline-size .6s var(--rb-ease); }
+.rb-anchor--shop0 { inset-inline-end: calc(var(--rb-gut) / 2); top: 10px; }
+.rb-anchor--shop1 { inset-inline-end: calc(var(--rb-gut) / 2 - 2px); top: 45%; }
+.rb-anchor--shop2 { inset-inline-end: calc(var(--rb-gut) / -2); top: -30px; }
+.rb-card.is-flip { transition: transform .6s var(--rb-ease); }
+@media (max-width: 1280px) { .rb-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 1080px) { .rb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; } }
+@media (max-width: 767px) {
+	.rb-shop { padding: 30px 0 calc(60px + var(--rb-bar-h)); }
+	.rb-chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding-inline: 20px; scrollbar-width: none; margin-top: 22px; }
+	.rb-chips::-webkit-scrollbar { display: none; }
+	.rb-chipf { flex: none; min-height: 44px; }
+	.rb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; margin-top: 26px; }
+	.rb-grid .rb-card__leaf { height: 220px; }
+	.rb-grid .rb-card__cut { max-height: 200px; margin-bottom: 14px; }
+	.rb-grid .rb-card__n { font-size: 14.5px; }
+	.rb-pull { width: 210px; height: 112px; padding-top: 22px; }
+}

@@ -29,6 +29,8 @@ function yf_seo_context() {
 	$wc = yf_wc() && function_exists( 'is_shop' );
 	if ( is_404() ) {
 		$c['type'] = '404';
+	} elseif ( function_exists( 'yf_app_is_route' ) && yf_app_is_route() ) {
+		$c['type'] = 'app'; // The app's smart link page (module app): its own address in each language.
 	} elseif ( is_search() ) {
 		$c['type'] = 'search';
 	} elseif ( is_front_page() ) {
@@ -152,6 +154,8 @@ function yf_seo_base_url( $lang = null ) {
 			return yf_seo_link( $lang, function () {
 				return home_url( '/' );
 			} );
+		case 'app':
+			return function_exists( 'yf_app_url' ) ? (string) yf_app_url( $lang ) : '';
 		case 'shop':
 			return $ctx['post'] ? yf_seo_post_url( $ctx['post'], $lang ) : '';
 		case 'product':

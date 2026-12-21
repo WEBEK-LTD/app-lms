@@ -1,0 +1,34 @@
+/* Yalla Flora — the app section, the /app page and the Android bar (module app).
+   Plain base layout: templates restyle these classes. */
+.yf-s-app__grid{display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.yf-s-app__grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.yf-s-app__shots{grid-column:1/-1}}
+.yf-s-app__name{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-weight:600}
+.yf-s-app__icon{inline-size:56px;block-size:56px;border-radius:14px;object-fit:cover}
+.yf-s-app__lead{max-inline-size:52ch;color:var(--yf-ink-2)}
+.yf-s-app__proof{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0;color:var(--yf-ink-2);font-size:var(--yf-fs-sm)}
+.yf-s-app__rating{display:inline-flex;align-items:center;gap:6px}
+.yf-app-stores{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 0;padding:0;list-style:none}
+.yf-app-store.yf-btn{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.15;padding-block:8px;min-block-size:48px}
+.yf-app-store small{font-size:11px;opacity:.8}
+.yf-app-store b{font-size:16px}
+.yf-app-store.has-badge{display:inline-block;line-height:0}
+.yf-app-store__badge{block-size:48px;inline-size:auto}
+.yf-s-app__qr{display:none;margin:24px 0 0;max-inline-size:164px}
+.yf-s-app__qr-svg{display:block;inline-size:100%;block-size:auto;color:var(--yf-ink)}
+.yf-s-app__qr figcaption{margin-top:8px;font-size:var(--yf-fs-xs);color:var(--yf-ink-2)}
+@media (min-width:900px) and (hover:hover){.yf-s-app__qr{display:block}}
+.yf-s-app__perks{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-content:start;margin:0;padding:0;list-style:none}
+.yf-s-app__perk-t{margin:8px 0 4px;font-size:var(--yf-fs-md)}
+.yf-s-app__perk-p{margin:0;color:var(--yf-ink-2)}
+.yf-s-app__shots{display:flex;gap:16px;margin:0;padding:0 0 8px;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory}
+.yf-s-app__shots li{flex:0 0 auto;scroll-snap-align:start}
+.yf-s-app__shot{block-size:min(60vh,480px);inline-size:auto;border-radius:18px}
+.yf-s-app-empty{padding:24px;border:1px dashed var(--yf-line-2);text-align:center;color:var(--yf-ink-2)}
+.yf-app-page{padding-block:clamp(24px,6vw,72px)}
+.yf-app-bar{position:fixed;inset-inline:12px;bottom:12px;z-index:90;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:var(--yf-paper,#fff);color:var(--yf-ink);box-shadow:0 8px 30px rgba(0,0,0,.16)}
+.yf-app-bar[hidden]{display:none}
+.yf-app-bar__x{display:grid;place-items:center;inline-size:32px;block-size:32px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.yf-app-bar__icon{inline-size:40px;block-size:40px;border-radius:10px}
+.yf-app-bar__t{display:flex;flex-direction:column;flex:1;min-inline-size:0;margin:0;font-size:var(--yf-fs-sm);line-height:1.25}
+.yf-app-bar__t span{color:var(--yf-ink-2)}
+.yf-app-bar__go{flex:0 0 auto}
