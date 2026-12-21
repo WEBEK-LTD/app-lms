@@ -949,3 +949,21 @@ msgstr "Autres vues"
 #: template-parts/ruban/woocommerce/single-product.php
 msgid "View %1$d of %2$s"
 msgstr "Vue %1$d de %2$s"
+
+# Ruban demo modes
+
+#: inc/modules/ruban/demo-modes.php:69
+msgid "Ruban demo — everything (every product, every page and the journal)"
+msgstr "Démo Ruban — tout (tous les produits, toutes les pages et le journal)"
+
+#: inc/modules/ruban/demo-modes.php:70
+msgid "Ruban demo — pages, journal, menus and settings"
+msgstr "Démo Ruban — pages, journal, menus et réglages"
+
+#: inc/modules/ruban/demo-modes.php:71
+msgid "Ruban demo — every product, photograph and cut-out"
+msgstr "Démo Ruban — tous les produits, photographies et détourages"
+
+#: inc/modules/ruban/demo-modes.php:100
+msgid "The Ruban template"
+msgstr "Le modèle Ruban"

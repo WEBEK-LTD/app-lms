@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
 function yf_rb_register_template( $list ) {
 	$list['ruban'] = array(
 		'label' => __( 'Ruban', 'yalla-flora' ),
-		'desc'  => __( 'Starts with one sentence: who the flowers are for, where, when and why. The shop answers with what can arrive then. (Preview: its look is on its way.)', 'yalla-flora' ),
+		'desc'  => __( 'Starts with one sentence: who the flowers are for, where, when and why. The shop answers with what can arrive then, and one satin ribbon ties every page together.', 'yalla-flora' ),
 		'dir'   => 'ruban',
 		'demo'  => 'rb-',
 	);

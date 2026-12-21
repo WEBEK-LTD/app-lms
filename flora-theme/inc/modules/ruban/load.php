@@ -20,6 +20,7 @@ define( 'YF_RB_PARTS', 'ruban/' );
 
 require YF_RB_DIR . 'switch.php';
 require YF_RB_DIR . 'demo.php';
+require YF_RB_DIR . 'demo-modes.php'; // Flora Admin › Demo: the rb-* modes.
 
 /**
  * Loads the rest of Ruban when it is the active template.

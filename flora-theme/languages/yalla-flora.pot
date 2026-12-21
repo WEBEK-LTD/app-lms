@@ -14743,7 +14743,7 @@ msgid "Ruban"
 msgstr ""
 
 #: inc/modules/ruban/switch.php:20
-msgid "Starts with one sentence: who the flowers are for, where, when and why. The shop answers with what can arrive then. (Preview: its look is on its way.)"
+msgid "Starts with one sentence: who the flowers are for, where, when and why. The shop answers with what can arrive then, and one satin ribbon ties every page together."
 msgstr ""
 
 #: inc/modules/send/intent.php:238

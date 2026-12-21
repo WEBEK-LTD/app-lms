@@ -1017,3 +1017,21 @@ msgstr "صور أخرى"
 #: template-parts/ruban/woocommerce/single-product.php
 msgid "View %1$d of %2$s"
 msgstr "الصورة %1$d من %2$s"
+
+# Ruban demo modes
+
+#: inc/modules/ruban/demo-modes.php:69
+msgid "Ruban demo — everything (every product, every page and the journal)"
+msgstr "عرض Ruban — كل شيء (كل المنتجات وكل الصفحات والمدونة)"
+
+#: inc/modules/ruban/demo-modes.php:70
+msgid "Ruban demo — pages, journal, menus and settings"
+msgstr "عرض Ruban — الصفحات والمدونة والقوائم والإعدادات"
+
+#: inc/modules/ruban/demo-modes.php:71
+msgid "Ruban demo — every product, photograph and cut-out"
+msgstr "عرض Ruban — كل المنتجات والصور والصور المفرغة"
+
+#: inc/modules/ruban/demo-modes.php:100
+msgid "The Ruban template"
+msgstr "قالب Ruban"

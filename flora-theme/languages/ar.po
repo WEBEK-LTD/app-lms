@@ -13780,8 +13780,8 @@ msgid "Ruban"
 msgstr "Ruban"
 
 #: inc/modules/ruban/switch.php:20
-msgid "Starts with one sentence: who the flowers are for, where, when and why. The shop answers with what can arrive then. (Preview: its look is on its way.)"
-msgstr "يبدأ بجملة واحدة: لمن الزهور، وأين، ومتى، ولماذا. ويجيب المتجر بما يمكن أن يصل حينها. (معاينة: مظهره في الطريق.)"
+msgid "Starts with one sentence: who the flowers are for, where, when and why. The shop answers with what can arrive then, and one satin ribbon ties every page together."
+msgstr "يبدأ بجملة واحدة: لمن الزهور، وأين، ومتى، ولماذا. ويجيب المتجر بما يمكن أن يصل حينها، وشريط ساتان واحد يربط كل الصفحات."
 
 #: inc/modules/send/intent.php:238
 msgid "Please try again from the shop’s page."
