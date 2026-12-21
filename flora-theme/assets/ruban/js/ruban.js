@@ -353,6 +353,7 @@
     if (extra && extra.day) setAnswer('when', whenText(extra.day, extra.slot));
     save();
     search();
+    d.dispatchEvent(new CustomEvent('rb:intent', { detail: Object.assign({}, intent) }));
   }
   function refreshWhen() {
     days(zone()).then(function (r) {
@@ -401,6 +402,7 @@
     if (nx) { nx.hidden = !r.next_open; nx.textContent = r.next_open ? fmt(T.next, [r.next_open.label]) : ''; }
     rail(r.products || []);
     stage(r);
+    d.dispatchEvent(new CustomEvent('rb:results', { detail: r }));
   }
   function dayWordFromRes(dt) {
     var today = new Date(now()); var tm = new Date(now() + 864e5);
@@ -649,5 +651,15 @@
     });
   }
 
+  // For the home's other sections (assets/ruban/js/rb-<id>.js): change an answer, read the
+  // answers, counted strings, the leaf card, two-tone titles. Event "rb:intent" on document
+  // after each change, "rb:results" with the send answer.
+  w.YFRb = {
+    change: function (patch) { change(patch); },
+    intent: function () { return Object.assign({}, intent); },
+    pl: pl, fmt: fmt, card: card, twoTone: twoTone, safeUrl: safeUrl, icon: icon,
+    openAnswer: function (key) { var b = $('#rb-sent [data-rb-ans="' + key + '"]'); if (b) { b.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); openTray(b); } },
+    reduced: reduced
+  };
   // The ribbon engine starts the home's root by itself (data-rb-runs) and ties the bows.
 })(window, document);

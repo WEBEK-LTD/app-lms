@@ -309,7 +309,14 @@ function yf_rb_runs_attr() {
 	if ( ! yf_on( 'ruban.ribbon' ) ) {
 		return '';
 	}
-	return ' data-rb-runs="' . esc_attr( wp_json_encode( array( 'main' => array( 'notch' => 'none' ) ) ) ) . '"';
+	/**
+	 * Filters the home's ribbon runs (docs/RUBAN-RIBBON.md §3): sections add
+	 * their own, such as the tags line and the pull tab on phones.
+	 *
+	 * @param array $runs Runs by name.
+	 */
+	$runs = (array) apply_filters( 'yf_rb_runs', array( 'main' => array( 'notch' => 'none' ) ) );
+	return ' data-rb-runs="' . esc_attr( wp_json_encode( $runs ) ) . '"';
 }
 
 /**
