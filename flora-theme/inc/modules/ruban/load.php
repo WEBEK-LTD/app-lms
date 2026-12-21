@@ -28,6 +28,7 @@ function yf_rb_boot() {
 		return;
 	}
 	require YF_RB_DIR . 'front.php';
+	require YF_RB_DIR . 'pages.php'; // Every other page (docs/RUBAN.md §8).
 	/**
 	 * Ruban has loaded for this request.
 	 */

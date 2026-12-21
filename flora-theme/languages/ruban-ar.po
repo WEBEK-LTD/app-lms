@@ -405,3 +405,155 @@ msgstr "تُغلق طلبات اليوم بعد"
 #: template-parts/ruban/templates/front-page.php:179
 msgid "Gifts that can arrive"
 msgstr "الهدايا التي يمكن أن تصل"
+
+# Ruban pages
+
+#: inc/modules/ruban/pages.php
+msgid "%1$s / %2$s"
+msgstr "%1$s / %2$s"
+
+#: inc/modules/ruban/pages.php
+msgid "Saved for the checkout"
+msgstr "محفوظة لإتمام الطلب"
+
+#: inc/modules/ruban/pages.php
+msgid "The earliest it can arrive is %1$s in %2$s"
+msgstr "أقرب موعد يمكن أن تصل فيه: %1$s في %2$s"
+
+#: inc/modules/ruban/pages.php
+msgid "Arrives %1$s in %2$s"
+msgstr "تصل %1$s في %2$s"
+
+#: inc/modules/ruban/pages.php
+msgid "Product not found."
+msgstr "المنتج غير موجود."
+
+#: inc/modules/ruban/pages.php
+msgid "This gift for %s"
+msgstr "هذه الهدية لـ%s"
+
+#: inc/modules/ruban/pages.php
+msgid "This gift"
+msgstr "هذه الهدية"
+
+#: inc/modules/ruban/pages.php
+msgid "We can’t deliver it in the next two weeks there. Try another area."
+msgstr "لا يمكننا توصيلها إلى هناك خلال الأسبوعين القادمين. جرّب منطقة أخرى."
+
+#: inc/modules/ruban/pages.php
+msgid "Delivery %s"
+msgstr "التوصيل %s"
+
+#: inc/modules/ruban/pages.php
+msgid "Please reload the page and try again."
+msgstr "يُرجى إعادة تحميل الصفحة والمحاولة مجددًا."
+
+#: inc/modules/ruban/pages.php
+msgid "Tied in the same ribbon"
+msgstr "مربوطة بالشريط نفسه"
+
+#: inc/modules/ruban/pages.php
+msgid "Pairs well {with it}"
+msgstr "يليق {بها}"
+
+#: inc/modules/ruban/pages.php
+msgid "Gifts that pair well"
+msgstr "هدايا تليق بها"
+
+#: inc/modules/ruban/pages.php
+msgid "Add with a card · %s"
+msgstr "أضف مع بطاقة · %s"
+
+#: inc/modules/ruban/pages.php
+msgid "Add to the bag · %s"
+msgstr "أضف إلى السلة · %s"
+
+#: template-parts/ruban/pages/card-field.php
+msgid "The card for %s"
+msgstr "البطاقة لـ%s"
+
+#: template-parts/ruban/pages/card-field.php
+msgid "(optional, written by hand)"
+msgstr "(اختيارية، تُكتب باليد)"
+
+#: template-parts/ruban/pages/card-field.php
+msgid "A few words to go with the flowers…"
+msgstr "كلمات قليلة ترافق الورود…"
+
+#: template-parts/ruban/pages/card-field.php
+msgid "You can change it at the checkout."
+msgstr "يمكنك تغييرها عند إتمام الطلب."
+
+#: template-parts/ruban/pages/card-preview.php
+msgid "Write a few words, we write them by hand…"
+msgstr "اكتب كلمات قليلة، ونكتبها نحن باليد…"
+
+#: template-parts/ruban/pages/page.php
+msgid "Last updated %s"
+msgstr "آخر تحديث: %s"
+
+#: template-parts/ruban/pages/page.php
+msgid "Contents"
+msgstr "المحتويات"
+
+#: template-parts/ruban/pages/product-for.php
+msgid "Sending it?"
+msgstr "تريد إرسالها؟"
+
+#: template-parts/ruban/pages/product-for.php
+msgid "Who is it {for}, where and when?"
+msgstr "{لمن} هي، وأين ومتى؟"
+
+#: template-parts/ruban/pages/product-for.php
+msgid "Three answers and we tell you when it can arrive. They fill in the checkout too."
+msgstr "ثلاث إجابات ونخبرك متى يمكن أن تصل. وتملأ بيانات الطلب أيضًا."
+
+#: template-parts/ruban/pages/product-for.php
+msgid "Change the answers"
+msgstr "غيّر الإجابات"
+
+#: template-parts/ruban/woocommerce/cart/cart-empty.php
+msgid "Nothing to {tie} yet"
+msgstr "لا شيء {لنربطه} بعد"
+
+#: template-parts/ruban/woocommerce/cart/cart-empty.php
+msgid "Tell us who the flowers are for and when, and we show what can arrive then."
+msgstr "أخبرنا لمن الورود ومتى، ونريك ما يمكن أن يصل في ذلك الوقت."
+
+#: template-parts/ruban/woocommerce/cart/cart-empty.php
+msgid "Browse every gift"
+msgstr "تصفّح كل الهدايا"
+
+#: template-parts/ruban/woocommerce/cart/cart.php
+msgid "Change the area or the day"
+msgstr "غيّر المنطقة أو اليوم"
+
+#: template-parts/ruban/woocommerce/cart/cart.php
+msgid "Choose the area and the day"
+msgstr "اختر المنطقة واليوم"
+
+#: template-parts/ruban/woocommerce/cart/cart.php
+msgid "Delivered together"
+msgstr "تُوصَل معًا"
+
+#: template-parts/ruban/woocommerce/cart/cart.php
+msgid "Gifts to add"
+msgstr "هدايا للإضافة"
+
+#: template-parts/ruban/woocommerce/cart/cart.php
+msgid "%s gift, ready to {tie}"
+msgid_plural "%s gifts, ready to {tie}"
+msgstr[0] "لا هدايا بعد، {لنربطها}"
+msgstr[1] "هدية واحدة، جاهزة {للربط}"
+msgstr[2] "هديتان، جاهزتان {للربط}"
+msgstr[3] "%s هدايا، جاهزة {للربط}"
+msgstr[4] "%s هدية، جاهزة {للربط}"
+msgstr[5] "%s هدية، جاهزة {للربط}"
+
+#: template-parts/ruban/woocommerce/single-product.php
+msgid "Other views"
+msgstr "صور أخرى"
+
+#: template-parts/ruban/woocommerce/single-product.php
+msgid "View %1$d of %2$s"
+msgstr "الصورة %1$d من %2$s"
