@@ -6,7 +6,10 @@
 html[dir="rtl"] .rb-shopb__t { letter-spacing: 0; line-height: 1.2; }
 .rb-sort { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 50px; padding: 0 16px 0 18px; border-radius: 30px; background: #fff; border: 1px solid var(--rb-hair); font: 600 14px var(--rb-sans); }
 .rb-sort__k { color: var(--rb-mute); font-weight: 500; }
-.rb-sort select { appearance: none; -webkit-appearance: none; border: 0; background: transparent; font: inherit; color: var(--rb-ink); padding-inline-end: 22px; cursor: pointer; }
+/* The select is bare inside the pill: no box of its own, whatever other styles give selects. */
+.rb-sort select, .rb .rb-sort select { appearance: none; -webkit-appearance: none; width: auto; min-height: 0; height: auto; margin: 0; padding: 0 22px 0 0; border: 0; border-radius: 0; background: transparent none; box-shadow: none; outline: 0; font: inherit; color: var(--rb-ink); cursor: pointer; }
+html[dir="rtl"] .rb-sort select { padding: 0 0 0 22px; }
+.rb-sort select:focus, .rb-sort select:focus-visible { border: 0; box-shadow: none; outline: 0; background: transparent none; }
 .rb-sort svg { position: absolute; inset-inline-end: 14px; pointer-events: none; }
 .rb-sort:focus-within { box-shadow: 0 0 0 2px var(--rb-apricot); }
 .rb-chips { display: flex; gap: 10px; margin-top: 34px; flex-wrap: wrap; }

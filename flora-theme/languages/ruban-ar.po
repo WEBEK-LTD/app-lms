@@ -296,7 +296,7 @@ msgstr[4] "تم · %s هدية يمكن أن تصل في الوقت"
 msgstr[5] "تم · %s هدية يمكن أن تصل في الوقت"
 
 #. translators: %s: number of gifts
-#: inc/modules/ruban/front.php:340 template-parts/ruban/home/tags.php:56
+#: inc/modules/ruban/front.php:340 template-parts/ruban/home/tags.php:58
 #, php-format
 msgid "%s gift"
 msgid_plural "%s gifts"
@@ -385,77 +385,89 @@ msgstr "سأكتب بنفسي"
 msgid "A card"
 msgstr "بطاقة"
 
-#: inc/modules/ruban/home-shop.php:26
+#: inc/modules/ruban/home-shop.php:28
 msgid "Red"
 msgstr "أحمر"
 
-#: inc/modules/ruban/home-shop.php:27
+#: inc/modules/ruban/home-shop.php:29
 msgid "Pink"
 msgstr "وردي"
 
-#: inc/modules/ruban/home-shop.php:28
+#: inc/modules/ruban/home-shop.php:30
 msgid "Orange"
 msgstr "برتقالي"
 
-#: inc/modules/ruban/home-shop.php:29
+#: inc/modules/ruban/home-shop.php:31
 msgid "Yellow"
 msgstr "أصفر"
 
-#: inc/modules/ruban/home-shop.php:30
+#: inc/modules/ruban/home-shop.php:32
 msgid "Green"
 msgstr "أخضر"
 
-#: inc/modules/ruban/home-shop.php:31
+#: inc/modules/ruban/home-shop.php:33
 msgid "Blue"
 msgstr "أزرق"
 
-#: inc/modules/ruban/home-shop.php:32
+#: inc/modules/ruban/home-shop.php:34
 msgid "Purple"
 msgstr "بنفسجي"
 
-#: inc/modules/ruban/home-shop.php:33
+#: inc/modules/ruban/home-shop.php:35
 msgid "White and cream"
 msgstr "أبيض وكريمي"
 
-#: inc/modules/ruban/home-shop.php:34
+#: inc/modules/ruban/home-shop.php:36
 msgid "Brown and gold"
 msgstr "بني وذهبي"
 
 #. translators: %s: amount with its currency ("300 MAD")
-#: inc/modules/ruban/home-shop.php:187
+#: inc/modules/ruban/home-shop.php:189
 #, php-format
 msgid "Under %s"
 msgstr "أقل من %s"
 
-#: inc/modules/ruban/home-shop.php:419
+#: inc/modules/ruban/home-shop.php:476
 msgid "All"
 msgstr "الكل"
 
 #. translators: %s: area or city ("Guéliz")
-#: inc/modules/ruban/home-shop.php:427
+#: inc/modules/ruban/home-shop.php:482
 #, php-format
 msgid "Today in %s"
 msgstr "اليوم في %s"
 
-#: inc/modules/ruban/home-shop.php:434
+#. translators: 1: delivery day ("Tomorrow", "Thu 24 Dec"), 2: area or city ("Guéliz")
+#: inc/modules/ruban/home-shop.php:485
+#, php-format
+msgid "%1$s in %2$s"
+msgstr "%1$s في %2$s"
+
+#. translators: 1: occasion ("Love"), 2: when and where ("Today in Guéliz")
+#: inc/modules/ruban/home-shop.php:489
+#, php-format
+msgid "%1$s · %2$s"
+msgstr "%1$s · %2$s"
+
+#: inc/modules/ruban/home-shop.php:500
 msgid "On offer"
 msgstr "عليها عرض"
 
-#: inc/modules/ruban/home-shop.php:441
+#: inc/modules/ruban/home-shop.php:507
 #: template-parts/ruban/home/shop-block.php:22
 msgid "Best sellers"
 msgstr "الأكثر مبيعًا"
 
-#: inc/modules/ruban/home-shop.php:555
+#: inc/modules/ruban/home-shop.php:621
 msgid "The shop is not available."
 msgstr "المتجر غير متاح."
 
-#: inc/modules/ruban/home-shop.php:558
+#: inc/modules/ruban/home-shop.php:624
 msgid "Too many requests. Please wait a moment."
 msgstr "طلبات كثيرة جدًا. يرجى الانتظار قليلًا."
 
 #. translators: 1: gifts shown, 2: all gifts
-#: inc/modules/ruban/home-shop.php:643
+#: inc/modules/ruban/home-shop.php:712
 #: template-parts/ruban/home/shop-block.php:80
 #, php-format
 msgid "Showing %1$s of %2$s"
