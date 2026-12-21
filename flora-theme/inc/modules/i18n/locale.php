@@ -303,15 +303,20 @@ function yf_i18n_wp_date( $date, $format, $ts, $tz ) {
 	if ( $busy || 'en' === yf_lang() || ! preg_match( '/(?<!\\\\)[FMlD]/', (string) $format ) ) {
 		return $date;
 	}
-	// "December 11, 2026" is English word order: French and Arabic put the day first.
+	// "December 11, 2026" is English word order: French and Arabic put the day
+	// first, also inside a longer format ("F j, Y · H:i"); the English ordinal
+	// suffix (S) goes. strtr() tries the longest pattern first.
 	$order  = array(
-		'F j, Y'  => 'j F Y',
 		'F jS, Y' => 'j F Y',
+		'F j, Y'  => 'j F Y',
+		'M jS, Y' => 'j M Y',
 		'M j, Y'  => 'j M Y',
+		'F jS'    => 'j F',
 		'F j'     => 'j F',
+		'M jS'    => 'j M',
 		'M j'     => 'j M',
 	);
-	$format = isset( $order[ (string) $format ] ) ? $order[ (string) $format ] : (string) $format;
+	$format = strtr( (string) $format, $order );
 	if ( 'January' !== __( 'January' ) ) { // phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- WordPress's own string: is its language pack loaded?
 		$busy = true;
 		$date = wp_date( $format, (int) $ts, $tz instanceof DateTimeZone ? $tz : null );
