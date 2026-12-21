@@ -13952,7 +13952,7 @@ msgid "Remove my own cut-out"
 msgstr ""
 
 #: inc/modules/layout/admin.php:35
-msgid "Atelier: warm paper, garden rose and arched frames. Majorelle: a light stage where every product stands as a cut-out, with glass, giant type and motion. Herbier: a sunlit greenhouse whose sky follows the hour, with every product in one colour bloom. Your products, pages and settings stay the same when you switch."
+msgid "Atelier: warm paper, garden rose and arched frames. Majorelle: a light stage where every product stands as a cut-out, with glass, giant type and motion. Herbier: a sunlit greenhouse whose sky follows the hour, with every product in one colour bloom. Ruban: lilac mist and one apricot satin ribbon that ties every page together, starting from who the flowers are for. Your products, pages and settings stay the same when you switch."
 msgstr ""
 
 #: inc/modules/shop/account.php:27

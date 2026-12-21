@@ -32,7 +32,7 @@ function yf_layout_admin_views() {
 					'sections' => array(
 						array(
 							'title'  => __( 'Template', 'yalla-flora' ),
-							'desc'   => __( 'Atelier: warm paper, garden rose and arched frames. Majorelle: a light stage where every product stands as a cut-out, with glass, giant type and motion. Herbier: a sunlit greenhouse whose sky follows the hour, with every product in one colour bloom. Your products, pages and settings stay the same when you switch.', 'yalla-flora' ),
+							'desc'   => __( 'Atelier: warm paper, garden rose and arched frames. Majorelle: a light stage where every product stands as a cut-out, with glass, giant type and motion. Herbier: a sunlit greenhouse whose sky follows the hour, with every product in one colour bloom. Ruban: lilac mist and one apricot satin ribbon that ties every page together, starting from who the flowers are for. Your products, pages and settings stay the same when you switch.', 'yalla-flora' ),
 							'fields' => array(
 								array(
 									'key'     => 'design.template',

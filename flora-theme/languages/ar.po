@@ -12977,8 +12977,8 @@ msgid "Template"
 msgstr "القالب"
 
 #: inc/modules/layout/admin.php:35
-msgid "Atelier: warm paper, garden rose and arched frames. Majorelle: a light stage where every product stands as a cut-out, with glass, giant type and motion. Herbier: a sunlit greenhouse whose sky follows the hour, with every product in one colour bloom. Your products, pages and settings stay the same when you switch."
-msgstr "Atelier: ورق دافئ وورد بلدي وإطارات مقوّسة. Majorelle: مسرح فاتح وكل منتج واقف لوحده من غير خلفية، مع زجاج وخط ضخم وحركة. Herbier: صوبة في الشمس سماها بتتغيّر مع الساعة، وكل المنتجات في زهرة ألوان واحدة. منتجاتك وصفحاتك وإعداداتك بتفضل زي ما هي لما تغيّر القالب."
+msgid "Atelier: warm paper, garden rose and arched frames. Majorelle: a light stage where every product stands as a cut-out, with glass, giant type and motion. Herbier: a sunlit greenhouse whose sky follows the hour, with every product in one colour bloom. Ruban: lilac mist and one apricot satin ribbon that ties every page together, starting from who the flowers are for. Your products, pages and settings stay the same when you switch."
+msgstr "Atelier: ورق دافئ وورد بلدي وإطارات مقوّسة. Majorelle: مسرح فاتح يقف فيه كل منتج مفرّغًا من خلفيته، مع زجاج وخط ضخم وحركة. Herbier: صوبة مشمسة تتغيّر سماؤها مع الساعة، وكل المنتجات في زهرة ألوان واحدة. Ruban: ضباب ليلكي وشريط ساتان مشمشي واحد يربط كل الصفحات، بدءًا من سؤال: لمن الورود؟ تبقى منتجاتك وصفحاتك وإعداداتك كما هي عند تغيير القالب."
 
 #: inc/modules/shop/account.php:27
 msgid "Account details"
