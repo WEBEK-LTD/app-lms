@@ -569,6 +569,8 @@ html[dir="rtl"] .rb-card__leaf { border-radius: 26px 200px 26px 200px; }
 .rb-hint p { margin: 0; flex: 1; }
 .rb-hint small { display: block; font: 600 11px var(--rb-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--rb-mute); margin-bottom: 2px; }
 html[dir="rtl"] .rb-hint small { letter-spacing: 0; text-transform: none; font-size: 12px; }
+body.rb .rb-hint__go, body.rb .rb-hint__go:visited { color: #fff; }
+body.rb .rb-hint__go:hover, body.rb .rb-hint__go:focus-visible { color: #fff; background: var(--rb-apricot-text); }
 .rb-hint__go { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--rb-ink); color: #fff; font: 600 13.5px var(--rb-sans); text-decoration: none; }
 @media (max-width: 767px) {
 	.rb-hint { padding: 20px; }
