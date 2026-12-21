@@ -159,11 +159,12 @@ function yf_rb_pg_tint_attr( $id ) {
  * A row of leaf cards (pairs, "add a little more").
  *
  * @param int[] $ids Product ids.
+ * @param int   $max Most cards.
  * @return string Safe HTML ('' when there is nothing to show).
  */
-function yf_rb_pg_cards( array $ids ) {
+function yf_rb_pg_cards( array $ids, $max = 8 ) {
 	$html = '';
-	foreach ( array_slice( array_unique( array_map( 'absint', $ids ) ), 0, 8 ) as $k => $id ) {
+	foreach ( array_slice( array_unique( array_map( 'absint', $ids ) ), 0, max( 1, (int) $max ) ) as $k => $id ) {
 		$p = wc_get_product( $id );
 		if ( ! $p || ! $p->is_visible() ) {
 			continue;

@@ -526,6 +526,24 @@ msgstr "يمكنك تغييرها عند إتمام الطلب."
 msgid "Write a few words, we write them by hand…"
 msgstr "اكتب كلمات قليلة، ونكتبها نحن باليد…"
 
+#: template-parts/ruban/pages/comments.php
+msgid "Your note is waiting to be approved."
+msgstr "ملاحظتك بانتظار الموافقة."
+
+#: template-parts/ruban/pages/comments.php
+msgid "Remember my name and email on this browser."
+msgstr "تذكّر اسمي وبريدي الإلكتروني على هذا المتصفح."
+
+#: template-parts/ruban/pages/comments.php
+msgid "%s note from a {reader}"
+msgid_plural "%s notes from {readers}"
+msgstr[0] "لا ملاحظات من {القرّاء}"
+msgstr[1] "ملاحظة واحدة من {قارئ}"
+msgstr[2] "ملاحظتان من {القرّاء}"
+msgstr[3] "%s ملاحظات من {القرّاء}"
+msgstr[4] "%s ملاحظة من {القرّاء}"
+msgstr[5] "%s ملاحظة من {القرّاء}"
+
 #: template-parts/ruban/pages/page.php
 msgid "Last updated %s"
 msgstr "آخر تحديث: %s"
@@ -550,6 +568,62 @@ msgstr "ثلاث إجابات ونخبرك متى يمكن أن تصل. وتمل
 msgid "Change the answers"
 msgstr "غيّر الإجابات"
 
+#: template-parts/ruban/templates/404.php
+msgid "This ribbon came {undone}"
+msgstr "انفكّ {هذا الشريط}"
+
+#: template-parts/ruban/templates/404.php
+msgid "The page you were looking for has moved or is no longer here. Search for a flower, or start again from the sentence."
+msgstr "الصفحة التي تبحث عنها انتقلت أو لم تعد موجودة. ابحث عن وردة، أو ابدأ من جديد بالجملة."
+
+#: template-parts/ruban/templates/404.php
+msgid "Browse every gift"
+msgstr "تصفّح كل الهدايا"
+
+#: template-parts/ruban/templates/index.php
+msgid "Newer stories"
+msgstr "قصص أحدث"
+
+#: template-parts/ruban/templates/index.php
+msgid "Older stories"
+msgstr "قصص أقدم"
+
+#: template-parts/ruban/templates/index.php
+msgid "No stories here yet."
+msgstr "لا قصص هنا بعد."
+
+#: template-parts/ruban/templates/index.php
+msgid "%s story"
+msgid_plural "%s stories"
+msgstr[0] "لا قصص"
+msgstr[1] "قصة واحدة"
+msgstr[2] "قصتان"
+msgstr[3] "%s قصص"
+msgstr[4] "%s قصة"
+msgstr[5] "%s قصة"
+
+#: template-parts/ruban/templates/search.php
+msgid "Nothing for {%s}"
+msgstr "لا شيء لـ{%s}"
+
+#: template-parts/ruban/templates/search.php
+msgid "Gifts"
+msgstr "الهدايا"
+
+#: template-parts/ruban/templates/search.php
+msgid "Stories and pages"
+msgstr "القصص والصفحات"
+
+#: template-parts/ruban/templates/search.php
+msgid "%1$s result for {%2$s}"
+msgid_plural "%1$s results for {%2$s}"
+msgstr[0] "لا نتائج لـ{%2$s}"
+msgstr[1] "نتيجة واحدة لـ{%2$s}"
+msgstr[2] "نتيجتان لـ{%2$s}"
+msgstr[3] "%1$s نتائج لـ{%2$s}"
+msgstr[4] "%1$s نتيجة لـ{%2$s}"
+msgstr[5] "%1$s نتيجة لـ{%2$s}"
+
 #: template-parts/ruban/woocommerce/cart/cart-empty.php
 msgid "Nothing to {tie} yet"
 msgstr "لا شيء {لنربطه} بعد"
@@ -557,10 +631,6 @@ msgstr "لا شيء {لنربطه} بعد"
 #: template-parts/ruban/woocommerce/cart/cart-empty.php
 msgid "Tell us who the flowers are for and when, and we show what can arrive then."
 msgstr "أخبرنا لمن الورود ومتى، ونريك ما يمكن أن يصل في ذلك الوقت."
-
-#: template-parts/ruban/woocommerce/cart/cart-empty.php
-msgid "Browse every gift"
-msgstr "تصفّح كل الهدايا"
 
 #: template-parts/ruban/woocommerce/cart/cart.php
 msgid "Change the area or the day"

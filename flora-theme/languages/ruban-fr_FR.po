@@ -498,6 +498,20 @@ msgstr "Vous pourrez la modifier en finalisant la commande."
 msgid "Write a few words, we write them by hand…"
 msgstr "Écrivez quelques mots, nous les écrivons à la main…"
 
+#: template-parts/ruban/pages/comments.php
+msgid "Your note is waiting to be approved."
+msgstr "Votre note attend d’être approuvée."
+
+#: template-parts/ruban/pages/comments.php
+msgid "Remember my name and email on this browser."
+msgstr "Retenir mon nom et mon e-mail sur ce navigateur."
+
+#: template-parts/ruban/pages/comments.php
+msgid "%s note from a {reader}"
+msgid_plural "%s notes from {readers}"
+msgstr[0] "%s note d’un {lecteur}"
+msgstr[1] "%s notes de {lecteurs}"
+
 #: template-parts/ruban/pages/page.php
 msgid "Last updated %s"
 msgstr "Mis à jour le %s"
@@ -522,6 +536,54 @@ msgstr "Trois réponses, et nous vous disons quand il peut arriver. Elles rempli
 msgid "Change the answers"
 msgstr "Changer les réponses"
 
+#: template-parts/ruban/templates/404.php
+msgid "This ribbon came {undone}"
+msgstr "Ce ruban s’est {dénoué}"
+
+#: template-parts/ruban/templates/404.php
+msgid "The page you were looking for has moved or is no longer here. Search for a flower, or start again from the sentence."
+msgstr "La page que vous cherchiez a changé d’adresse ou n’existe plus. Cherchez une fleur, ou repartez de la phrase."
+
+#: template-parts/ruban/templates/404.php
+msgid "Browse every gift"
+msgstr "Voir tous les cadeaux"
+
+#: template-parts/ruban/templates/index.php
+msgid "Newer stories"
+msgstr "Histoires plus récentes"
+
+#: template-parts/ruban/templates/index.php
+msgid "Older stories"
+msgstr "Histoires plus anciennes"
+
+#: template-parts/ruban/templates/index.php
+msgid "No stories here yet."
+msgstr "Pas encore d’histoire ici."
+
+#: template-parts/ruban/templates/index.php
+msgid "%s story"
+msgid_plural "%s stories"
+msgstr[0] "%s histoire"
+msgstr[1] "%s histoires"
+
+#: template-parts/ruban/templates/search.php
+msgid "Nothing for {%s}"
+msgstr "Rien pour {%s}"
+
+#: template-parts/ruban/templates/search.php
+msgid "Gifts"
+msgstr "Cadeaux"
+
+#: template-parts/ruban/templates/search.php
+msgid "Stories and pages"
+msgstr "Histoires et pages"
+
+#: template-parts/ruban/templates/search.php
+msgid "%1$s result for {%2$s}"
+msgid_plural "%1$s results for {%2$s}"
+msgstr[0] "%1$s résultat pour {%2$s}"
+msgstr[1] "%1$s résultats pour {%2$s}"
+
 #: template-parts/ruban/woocommerce/cart/cart-empty.php
 msgid "Nothing to {tie} yet"
 msgstr "Rien à {nouer} pour l’instant"
@@ -529,10 +591,6 @@ msgstr "Rien à {nouer} pour l’instant"
 #: template-parts/ruban/woocommerce/cart/cart-empty.php
 msgid "Tell us who the flowers are for and when, and we show what can arrive then."
 msgstr "Dites-nous pour qui sont les fleurs et quand, nous vous montrons ce qui peut lui parvenir à temps."
-
-#: template-parts/ruban/woocommerce/cart/cart-empty.php
-msgid "Browse every gift"
-msgstr "Voir tous les cadeaux"
 
 #: template-parts/ruban/woocommerce/cart/cart.php
 msgid "Change the area or the day"
