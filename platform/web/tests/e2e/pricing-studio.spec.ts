@@ -66,6 +66,8 @@ test("the team prices a Studio plan for every period, and a regular plan by the 
   await plan.getByLabel("Name", { exact: true }).first().fill("Studio Pro");
   await plan.getByLabel("Tagline", { exact: true }).first().fill("Design freely, sell everywhere");
   await plan.getByLabel("A price").check();
+  // 291.1 Dollars first; the pounds as before.
+  await plan.getByLabel("Price in USD").fill("12");
   await plan.getByLabel("Price in EGP").fill("600");
   // Studio's plans are billed by the month unless the team chooses otherwise.
   await expect(plan.getByLabel("Billed")).toHaveValue("1");
@@ -76,10 +78,10 @@ test("the team prices a Studio plan for every period, and a regular plan by the 
     ["lifetime", "18000"],
   ] as const) {
     await plan.getByLabel(`Offer ${period}`).check();
-    await plan.getByLabel(`EGP for ${period}`, { exact: true }).fill(price);
+    await plan.getByLabel(`EGP for ${period} (optional)`, { exact: true }).fill(price);
   }
   // 3 years starts on its suggestion, 3 years of the yearly price × 0.75, kept as the team's when saved.
-  await expect(plan.getByLabel("EGP for 3 years", { exact: true })).toHaveValue("13500.00");
+  await expect(plan.getByLabel("EGP for 3 years (optional)", { exact: true })).toHaveValue("13500.00");
   await expect(plan.locator('[data-period-status="24"]')).toHaveText(/^EGP\s450 a month · saves 25% against 1 month$/);
   await plan.getByLabel("Offered").check();
   await plan.getByRole("button", { name: "Save plan" }).click();
@@ -92,6 +94,8 @@ test("the team prices a Studio plan for every period, and a regular plan by the 
   await admin.goto("/admin/plans?plan=pro");
   const pro = admin.getByRole("region", { name: "Pro", exact: true });
   await pro.getByLabel("A price").check();
+  // 291.1 Dollars first; the pounds as before.
+  await pro.getByLabel("Price in USD").fill("96");
   await pro.getByLabel("Price in EGP").fill("4800");
   await pro.getByLabel("Billed").selectOption("12");
   await pro.getByRole("button", { name: "Save plan" }).click();
@@ -282,7 +286,7 @@ test("each product explained with real screens, how they differ, every feature i
   await expect(page).toHaveURL(/#compare$/);
   await expect(table).toBeVisible();
   // What's kept: the currency, WhatsApp, the fees and refunds, /compare, the structured data.
-  await expect(page.locator("[data-currency-note]")).toHaveText("Prices in Egyptian pounds (EGP). Card payments go through Kashier.");
+  await expect(page.locator("[data-currency-picker]").first()).toContainText("Charged in US dollars.");
   await expect(page.locator("#plans").getByRole("link", { name: "Message us on WhatsApp" })).toHaveCount(1);
   await expect(page.locator("[data-fees]").getByRole("link", { name: "Refund policy" })).toHaveAttribute("href", "/refund");
   await expect(page.locator('#differences a[href="/compare"]')).toHaveCount(1);

@@ -110,6 +110,8 @@ test("the team adds Yallapp's Kashier and Fawaterk accounts", async () => {
   await admin.goto("/admin/plans?plan=pro");
   const pro = admin.getByRole("region", { name: "Pro" });
   await pro.getByLabel("A price").check();
+  // 291.1 Dollars first; the pounds as before.
+  await pro.getByLabel("Price in USD").fill("240");
   await pro.getByLabel("Price in EGP").fill("12000");
   await pro.getByLabel("Billed").selectOption("12");
   await pro.getByRole("button", { name: "Save plan" }).click();

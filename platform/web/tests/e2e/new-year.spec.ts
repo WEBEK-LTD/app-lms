@@ -78,13 +78,15 @@ async function priceBusiness(lifetime: boolean) {
   const plan = admin.locator(`section[aria-labelledby="h-${STUDIO}"]`);
   await plan.getByLabel("Name", { exact: true }).first().fill("Business");
   await plan.getByLabel("A price").check();
+  // 291.1 Dollars first; the pounds as before.
+  await plan.getByLabel("Price in USD").fill("20");
   await plan.getByLabel("Price in EGP").fill("1000");
   await plan.getByLabel("Offer 6 months").uncheck();
   await plan.getByLabel("Offer 1 year").check();
-  await plan.getByLabel("EGP for 1 year", { exact: true }).fill("10000");
+  await plan.getByLabel("EGP for 1 year (optional)", { exact: true }).fill("10000");
   if (lifetime) {
     await plan.getByLabel("Offer lifetime").check();
-    await plan.getByLabel("EGP for lifetime", { exact: true }).fill("50000");
+    await plan.getByLabel("EGP for lifetime (optional)", { exact: true }).fill("50000");
   } else {
     await plan.getByLabel("Offer lifetime").uncheck();
   }

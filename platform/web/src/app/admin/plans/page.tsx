@@ -80,14 +80,14 @@ export default async function PlansPage({ searchParams }: PageProps<"/admin/plan
   const priceOf = (id: Plan) => {
     const plan = plans[id];
     const shown = planPrice(plan);
-    // 52 The dollar price people outside Egypt see: the plan's own, or the pounds at the rate.
+    // 52 The dollar price: the plan's own, or (291.1 a price saved with pounds only) the pounds at the rate.
     const usd = plan.priceCents ? usdCentsOf({ egpCents: plan.priceCents, usdCents: plan.usdCents }, billing.egpPerUsd) : null;
     // 133 Every period clients can choose, and how many are at their suggested price.
     const periods = planPeriods(plan).map((p) => periodLabel(p.key));
     const suggested = PERIOD_KEYS.filter((k) => periodIsSuggested(plan, k)).length;
     return {
       main: shown.period ? `${shown.price} / ${shown.period}` : shown.price,
-      usd: shown.period && usd !== null ? `${formatMoney({ cents: usd, currency: "USD" })} outside Egypt` : null,
+      usd: shown.period && usd !== null ? (plan.usdCents === null ? `${formatMoney({ cents: usd, currency: "USD" })} at the rate (pounds only saved)` : formatMoney({ cents: usd, currency: "USD" })) : null,
       periods: periods.length > 1 ? `${periods.join(" · ")}${suggested ? ` (${suggested} at a suggested price)` : ""}` : null,
     };
   };
@@ -104,9 +104,10 @@ export default async function PlansPage({ searchParams }: PageProps<"/admin/plan
         <details className="max-w-[760px] text-sm text-muted">
           <summary className="cursor-pointer font-semibold text-ink-2">How prices work</summary>
           <p className="mt-2 mb-0">
-            A price lets clients pay online once card payments for plans are on. Prices are in Egyptian pounds, charged to everyone; people outside
-            Egypt see US dollars (set the exchange rate in Settings › Yallapp&apos;s plan payments). Regular apps and Studio projects have separate
-            plans: a Studio project is paid on a Studio plan only.
+            A price lets clients pay online once card payments for plans are on. Prices are in US dollars: everyone sees them and is charged
+            them by card. Pounds are optional, the price for paying in pounds (Kashier, Fawaterk); left empty, they are the dollars at the exchange rate
+            (Settings › Payments). A price saved before dollars came first, with pounds only, is marked until you enter its dollars. Regular apps and
+            Studio projects have separate plans: a Studio project is paid on a Studio plan only.
           </p>
         </details>
       </div>
@@ -184,6 +185,7 @@ export default async function PlansPage({ searchParams }: PageProps<"/admin/plan
               edited={Boolean(edits?.value[studioSelected]) && STUDIO_PLANS.indexOf(studioSelected as (typeof STUDIO_PLANS)[number]) < STUDIO_PLANS_SHOWN}
               price={priceOf(studioSelected)}
               usdAtRate={plans[studioSelected].priceCents ? usdCentsOf({ egpCents: plans[studioSelected].priceCents!, usdCents: null }, billing.egpPerUsd) : null}
+              egpPerUsd={billing.egpPerUsd}
               groups={availabilityGroups(switches, studioSelected, "studio")}
               studio={{
                 offered: plans[studioSelected].offered === true,
@@ -223,11 +225,12 @@ export default async function PlansPage({ searchParams }: PageProps<"/admin/plan
               </h2>
               <p className="m-0 text-sm text-muted">
                 Extra storage on top of a plan&apos;s, for an app&apos;s videos, pictures and PDFs. A pack runs until the app&apos;s plan period ends (a month&apos;s
-                price times the months left) and renews with the plan when the client renews by card. Priced in Egyptian pounds like the plans; people
-                outside Egypt see US dollars. A plan&apos;s own storage is set with its limits.
+                price times the months left) and renews with the plan when the client renews by card. Priced in US dollars like the plans, with
+                pounds optional (empty: the dollars at the rate). A plan&apos;s own storage is set with its limits.
               </p>
             </div>
             <StoragePacksForm
+              egpPerUsd={billing.egpPerUsd}
               offers={packOffers(packs?.value).map((o) => {
                 const usdAtRate = o.price ? usdCentsOf({ egpCents: o.price.egpCents, usdCents: null }, billing.egpPerUsd) : null;
                 return {
@@ -281,6 +284,7 @@ export default async function PlansPage({ searchParams }: PageProps<"/admin/plan
               edited={Boolean(edits?.value[selected]) && !isAddedPlan(selected)}
               price={priceOf(selected)}
               usdAtRate={plans[selected].priceCents ? usdCentsOf({ egpCents: plans[selected].priceCents!, usdCents: null }, billing.egpPerUsd) : null}
+              egpPerUsd={billing.egpPerUsd}
               groups={availabilityGroups(switches, selected, "regular")}
               order={{ first: regularShown[0] === selected, last: regularShown.at(-1) === selected }}
               clients={onPlan(selected)}
@@ -305,6 +309,7 @@ function PlanPanels({
   edited,
   price,
   usdAtRate,
+  egpPerUsd,
   groups,
   studio,
   order,
@@ -321,6 +326,8 @@ function PlanPanels({
   edited: boolean;
   price: { main: string; usd: string | null; periods?: string | null };
   usdAtRate: number | null;
+  /** 291.1 The team's rate: empty pounds are the dollars at it. */
+  egpPerUsd: number | null;
   groups: AvailabilityGroup[];
   studio?: { offered: boolean; studioPages: string; removable: boolean };
   /** 133 Its place among the family's plans shown. */
@@ -343,6 +350,7 @@ function PlanPanels({
     usdPrice: plan.usdCents !== null ? centsToDecimal(plan.usdCents) : "",
     months: String(plan.billingMonths),
     usdAtRate: usdAtRate !== null ? formatMoney({ cents: usdAtRate, currency: "USD" }) : "",
+    egpPerUsd,
     // 62 The team's Arabic and Turkish texts; empty ones use the built-in translation, else the English.
     arName: plan.translations?.ar?.name ?? "",
     arTagline: plan.translations?.ar?.tagline ?? "",

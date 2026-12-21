@@ -241,8 +241,12 @@ export const en = {
     keepYears: "{count, plural, =1{1 year} other{{count} years}}",
     keepForever: "Until the app is deleted",
     keepDays: "{count} days",
-    currencyEgp: "Prices in Egyptian pounds (EGP). Card payments go through Kashier.",
-    currencyUsd: "Prices in US dollars. Card payments go through Kashier and are charged in Egyptian pounds (EGP); your bank converts the amount.",
+    /** 291.2 The visitor's currency: the select, "about" before a converted price, and the line under the select. */
+    currencyLabel: "Currency",
+    currencyAbout: "about",
+    currencyLineUsd: "Charged in US dollars. Stripe shows the amount in your currency at checkout.",
+    currencyLineOther: "About, at today's rate. Charged in US dollars; Stripe shows the amount in your currency at checkout.",
+    currencyLineEgp: "Paid in Egyptian pounds where that's offered; otherwise charged in US dollars.",
     /** 133 Billing periods and the lifetime offer. */
     periods: "Billing period",
     period1: "Monthly",

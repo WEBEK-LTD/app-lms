@@ -2,13 +2,15 @@ import type { ReactNode } from "react";
 import { AccountLink } from "./account-link";
 import { StoreMarks } from "./brand-marks";
 import { Icon } from "./icon";
+import { CurrencyPicker, VisitorPrice, type CurrencyWords } from "./visitor-currency";
 import { DEFAULT_LANG, formatMessage, formatNumber, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import type { IconName } from "./icon-names";
-import { formatAnalyticsKeep, hasFeature, PLAN_INFO, planLimitLines, planPrice, planStores, planStoresLine, type PlanInfo, type PriceView } from "@/lib/plans";
+import { formatAnalyticsKeep, hasFeature, PLAN_INFO, planLimitLines, planPeriodOr, planPrice, planPriceOf, planShownPrice, planStores, planStoresLine, type PlanInfo, type PriceView } from "@/lib/plans";
 import { RAW_RETENTION_DAYS } from "@/lib/analytics/types";
 import { periodPrices } from "@/lib/billing/period-prices";
-import type { PeriodKey } from "@/lib/billing/periods";
+import { formatMoney, type Money } from "@/lib/billing/prices";
+import { perMonth, type PeriodKey } from "@/lib/billing/periods";
 
 /** 133 What a price is for, in a language: "month", "6 months", "year" … "once". */
 export function periodUnitFor(lang: Lang, unit: string): string {
@@ -17,10 +19,26 @@ export function periodUnitFor(lang: Lang, unit: string): string {
   return words[unit] ?? unit;
 }
 
-/** 52 The line under the plans: which currency the prices are in, and what a card is charged in. */
-export function currencyNote(view: PriceView, lang: Lang = DEFAULT_LANG): string {
+/**
+ * 52 Under the plans: which currency the prices are in, and what a card is
+ * charged in. 291.2 The visitor chooses the currency here (dollars by
+ * default, any other "about" at the day's rate); the charge is in dollars.
+ */
+export function CurrencyNote({ lang = DEFAULT_LANG, className }: { lang?: Lang; className?: string }) {
+  return <CurrencyPicker lang={lang} words={currencyWords(lang)} className={className} />;
+}
+
+/** 291.2 The currency select's words in a language. */
+export function currencyWords(lang: Lang): CurrencyWords {
   const m = messagesFor(lang).plans;
-  return view.display === "EGP" ? m.currencyEgp : m.currencyUsd;
+  return { label: m.currencyLabel, usd: m.currencyLineUsd, other: m.currencyLineOther, egp: m.currencyLineEgp };
+}
+
+/** 291.2 A price in the visitor's currency: dollars as rendered, "about €27" once they choose another (`egp`: the team's pounds for it). */
+export function Price({ money, egp = null, lang = DEFAULT_LANG, className }: { money: Money; egp?: number | null; lang?: Lang; className?: string }) {
+  // Only a dollar price converts (all of them since 291.2); anything else shows as it is.
+  if (money.currency !== "USD") return className ? <span className={className}>{formatMoney(money)}</span> : formatMoney(money);
+  return <VisitorPrice usd={money.cents} egp={egp} about={messagesFor(lang).plans.currencyAbout} className={className} />;
 }
 /** 55 "20 GB", "1 TB", "Unlimited storage" in a language. */
 export function storageText(lang: Lang, gb: number | null): string {
@@ -76,6 +94,34 @@ export function planPriceFor(lang: Lang, plan: PlanInfo, view: PriceView, period
 }
 
 /**
+ * 291.2 A plan's price for a period (else its main one) as amounts: the
+ * shown price with the team's pounds for it, and per month the same way
+ * (none for a month or lifetime). Null when the plan has no price.
+ */
+export function planAmounts(plan: PlanInfo, view: PriceView, period?: PeriodKey | null): { price: Money; egp: number; perMonth: { money: Money; egp: number } | null } | null {
+  const key = planPeriodOr(plan, period);
+  const own = planPriceOf(plan, key);
+  const price = planShownPrice(plan, view, key);
+  if (!own || !price) return null;
+  const month = key === "1" ? null : perMonth(price, key);
+  const egpMonth = key === "1" ? null : perMonth({ cents: own.egpCents, currency: "EGP" }, key);
+  return { price, egp: own.egpCents, perMonth: month && egpMonth ? { money: month, egp: egpMonth.cents } : null };
+}
+
+/** 291.2 A message with "{price}" in it, the price as a node (the visitor's currency): "{price}/month". */
+export function withPrice(message: string, price: ReactNode): ReactNode {
+  const at = message.indexOf("{price}");
+  if (at < 0) return message;
+  return (
+    <>
+      {message.slice(0, at)}
+      {price}
+      {message.slice(at + "{price}".length)}
+    </>
+  );
+}
+
+/**
  * 133 A plan card's price for the period chosen (else its main one), with
  * what it comes to per month and the saving, or a note that the plan isn't
  * sold for that period. 146 The regular plans' cards and Studio's share it.
@@ -84,18 +130,20 @@ export function PlanPrice({ plan, view, lang, period = null }: { plan: PlanInfo;
   const m = messagesFor(lang).plans;
   const shown = planPriceFor(lang, plan, view, period);
   const chosen = period ? periodPrices(plan, view).find((p) => p.key === period) : null;
+  // 291.2 The amounts themselves, for the visitor's currency.
+  const amounts = planAmounts(plan, view, period);
   return (
     <>
       <div className="flex flex-wrap items-baseline gap-x-1.5" data-plan-price="">
-        <span dir={shown.period ? "ltr" : undefined} className={`font-extrabold tracking-[-0.5px] ${shown.period ? "text-[34px]" : "text-[26px]"}`}>
-          {shown.price}
+        <span className={`font-extrabold tracking-[-0.5px] ${shown.period ? "text-[34px]" : "text-[26px]"}`}>
+          {shown.period && amounts ? <Price money={amounts.price} egp={amounts.egp} lang={lang} /> : shown.price}
         </span>
         {shown.period ? <span className="text-[15px] font-medium text-muted">{formatMessage(lang, m.perPeriod, { period: shown.period })}</span> : null}
       </div>
       {/* 133 Per month and the saving, worked out from the prices. */}
       {chosen && (chosen.perMonth || chosen.saving) ? (
         <div className="-mt-3 flex flex-wrap items-center gap-2 text-[13px] text-muted" data-per-month="">
-          {chosen.perMonth ? <span dir="auto">{formatMessage(lang, m.perMonth, { price: chosen.perMonth })}</span> : null}
+          {chosen.perMonth && amounts?.perMonth ? <span dir="auto">{withPrice(m.perMonth, <Price money={amounts.perMonth.money} egp={amounts.perMonth.egp} lang={lang} />)}</span> : null}
           {chosen.saving ? <span className="rounded-full bg-success-bg px-2 py-0.5 text-[12px] font-bold text-success">{formatMessage(lang, m.save, { percent: chosen.saving })}</span> : null}
         </div>
       ) : period && !chosen && shown.period ? (

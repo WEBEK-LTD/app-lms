@@ -6,7 +6,7 @@ import { AccountLink } from "@/components/account-link";
 import { PhoneFrame } from "@/components/device-frame";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
-import { currencyNote, periodUnitFor, planLimitLinesFor, planPriceFor, planStoresLineFor, storageText } from "@/components/plan-cards";
+import { CurrencyNote, periodUnitFor, planLimitLinesFor, planPriceFor, planStoresLineFor, Price, storageText, withPrice } from "@/components/plan-cards";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import { blackFridayCopyFor } from "@/content/occasions";
 import { formatMoney } from "@/lib/billing/prices";
@@ -408,7 +408,7 @@ export function Hero({ lang, t, view, fill, serverNow }: { lang: Lang; t: Occasi
 }
 
 /** "You save $48", the amount kept left to right inside a right-to-left sentence. */
-function SaveLine({ lang, t, saved }: { lang: Lang; t: OccasionText; saved: string }) {
+function SaveLine({ lang, t, saved }: { lang: Lang; t: OccasionText; saved: ReactNode }) {
   const mark = "⁣";
   const [before, after = ""] = formatMessage(lang, t.plans.save, { amount: mark }).split(mark);
   return (
@@ -469,7 +469,8 @@ function PlanCard({ lang, t, plan, price, on, family, percent }: { lang: Lang; t
   // 133 Any period.
   const periodWord = price ? (lang === "en" && (price.period === "month" || price.period === "year") ? (price.period === "month" ? m.month : m.year) : periodUnitFor(lang, price.period)) : null;
   const per = periodWord ? formatMessage(lang, t.plans.period, { period: periodWord }) : null;
-  const saved = price ? savedText(price) : null;
+  // 291.2 The card's prices in the visitor's currency (the price drop's scene above stays in dollars, as rendered).
+  const saved = price?.offer ? <Price money={{ cents: price.full.cents - price.offer.cents, currency: price.full.currency }} lang={lang} /> : null;
   const featured = plan.featured === true;
   const lines =
     family === "regular"
@@ -502,23 +503,26 @@ function PlanCard({ lang, t, plan, price, on, family, percent }: { lang: Lang; t
           <div className="bf-plan-price">
             <span className="bf-plan-was">
               <span className="sr-only">{t.plans.was}: </span>
-              <s dir="ltr">{formatMoney(price.full)}</s> {per}
+              <s>
+                <Price money={price.full} lang={lang} />
+              </s>{" "}
+              {per}
             </span>
             <span className="bf-plan-now">
               <span className="sr-only">{t.plans.now}: </span>
-              <span dir="ltr" className="bf-plan-amount">
-                {formatMoney(price.offer)}
+              <span className="bf-plan-amount">
+                <Price money={price.offer} lang={lang} />
               </span>
               <span className="bf-plan-per">{per}</span>
             </span>
             {saved ? <span className="bf-plan-save"><SaveLine lang={lang} t={t} saved={saved} /></span> : null}
-            <span className="bf-plan-first">{formatMessage(lang, t.plans.firstPayment, { price: formatMoney(price.full), period: per ?? "" })}</span>
+            <span className="bf-plan-first">{withPrice(formatMessage(lang, t.plans.firstPayment, { price: "{price}", period: per ?? "" }), <Price money={price.full} lang={lang} />)}</span>
           </div>
         ) : price ? (
           <div className="bf-plan-price">
             <span className="bf-plan-now">
-              <span dir="ltr" className="bf-plan-amount">
-                {formatMoney(price.full)}
+              <span className="bf-plan-amount">
+                <Price money={price.full} lang={lang} />
               </span>
               <span className="bf-plan-per">{per}</span>
             </span>
@@ -574,7 +578,7 @@ function PlanList({ lang, t, plans, prices, on, family, percent }: { lang: Lang;
   );
 }
 
-export function Plans({ lang, t, view, fill, regular, studio, prices, priceView, contact }: { lang: Lang; t: OccasionText; view: OccasionView; fill: Fill; regular: PlanInfo[]; studio: PlanInfo[]; prices: Map<string, OccasionPlanPrice | null>; priceView: PriceView; contact: Contact }) {
+export function Plans({ lang, t, view, fill, regular, studio, prices, contact }: { lang: Lang; t: OccasionText; view: OccasionView; fill: Fill; regular: PlanInfo[]; studio: PlanInfo[]; prices: Map<string, OccasionPlanPrice | null>; priceView: PriceView; contact: Contact }) {
   const plansOn = view.occasion.plans;
   // Studio first (the owner's rule for every page with prices): its tab, and its plan in the price drop.
   const families = (view.on ? (plansOn === "all" ? ["studio", "regular"] : [plansOn]) : ["studio", "regular"]) as ("regular" | "studio")[];
@@ -599,7 +603,9 @@ export function Plans({ lang, t, view, fill, regular, studio, prices, priceView,
         {view.on && !drop ? <SceneStory scene={t.plans.scene} fill={fill} /> : null}
         <SectionHead id="bf-plans" eyebrow={t.plans.eyebrow} title={fill(view.on ? t.plans.title : t.plans.titleOver)} text={view.on ? t.plans.text : t.plans.textOver} />
         {families.length > 1 ? <Tabs label={t.plans.switchLabel} items={tabs} panels={families.map(panel)} /> : panel(families[0]!)}
-        <p className="bf-small">{currencyNote(priceView, lang)}</p>
+        <div className="bf-small">
+          <CurrencyNote lang={lang} />
+        </div>
         <Link href={localePath(lang, "/pricing")} className="bf-textlink">
           {t.plans.details}
           <Icon name="arrow_forward" size={20} />

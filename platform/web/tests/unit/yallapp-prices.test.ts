@@ -35,12 +35,8 @@ const nbsp = (text: string) => text.replace(/EGP /g, `EGP${String.fromCharCode(0
 const PRICE = { egpCents: 150000, usdCents: null };
 
 describe("52 the visitor's currency", () => {
-  it("is pounds for Egypt and dollars for every other or unknown country", () => {
-    expect(displayCurrencyFor("EG")).toBe("EGP");
-    expect(displayCurrencyFor("eg")).toBe("EGP");
-    expect(displayCurrencyFor("TR")).toBe("USD");
-    expect(displayCurrencyFor("US")).toBe("USD");
-    expect(displayCurrencyFor(null)).toBe("USD");
+  it("is dollars for every country, Egypt included (291.2: the visitor chooses another in the browser)", () => {
+    expect(displayCurrencyFor()).toBe("USD");
   });
 
   it("reads the country from the host's headers, then the browser's language region", () => {

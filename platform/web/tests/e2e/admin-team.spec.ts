@@ -106,6 +106,8 @@ test("a support admin can't change plan prices but can activate a client", async
 
   // Forcing the form open doesn't help: the server checks the role.
   await helper.evaluate(() => document.querySelectorAll("fieldset[disabled]").forEach((f) => f.removeAttribute("disabled")));
+  // 291.1 Dollars first; the pounds as before.
+  await pro.getByLabel("Price in USD").fill("1");
   await pro.getByLabel("Price in EGP").fill("1");
   await pro.getByRole("button", { name: "Save plan" }).click();
   await expect(helper).toHaveURL(/\/admin\?denied=plans\.edit$/);

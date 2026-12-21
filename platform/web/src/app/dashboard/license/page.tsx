@@ -31,7 +31,7 @@ import { appPlan, effectivePlans } from "@/lib/entitlements";
 import { getSwitches } from "@/lib/switches";
 import { PlanPaymentForm, type GatewayOption } from "@/components/plan-payment-form";
 import { COUPON_CODE, normalizeCouponCode } from "@/lib/billing/coupons";
-import { analyticsEventsKeepText, analyticsKeepText } from "@/components/plan-cards";
+import { analyticsEventsKeepText, analyticsKeepText, CurrencyNote, planAmounts, Price, withPrice } from "@/components/plan-cards";
 import { addonsPath, licensePath } from "@/lib/studio/section";
 import { getPlans, platformSetting, yallappPlanAccounts } from "@/lib/settings/platform";
 import type { PaymentAccount } from "@/lib/payments/provider";
@@ -485,12 +485,17 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
               ))}
             </nav>
           ) : null}
+          {/* 291.2 The client's currency for the prices below: dollars, or any other "about" at the day's rate. */}
+          <div className="text-(--sp-muted)" data-currency-note="">
+            <CurrencyNote lang={lang} />
+          </div>
           <div className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))]">
             {shownIds.map((id) => {
               const plan = effective[id];
               const periods = cardPeriodsOf.get(id)!;
               const shownPeriod = periods.find((p) => p.key === cardsPeriod) ?? null;
               const shown = shownPeriod ? { price: shownPeriod.price, period: shownPeriod.unit } : planPrice(plans[id], view);
+              const amounts = shown.period ? planAmounts(plans[id], view, shownPeriod?.key ?? null) : null;
               const isCurrent = id === currentId;
               const direction = currentId ? comparePlans(currentId, id, plans) : 1;
               const canPay = payable.some((p) => p.id === id);
@@ -511,12 +516,12 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
                     ) : null}
                   </div>
                   <span className="text-[22px] leading-tight font-bold tracking-[-0.3px]">
-                    <bdi dir="ltr">{shown.price}</bdi>
+                    {amounts ? <Price money={amounts.price} egp={amounts.egp} lang={lang} /> : <bdi dir="ltr">{shown.price}</bdi>}
                     {shown.period ? <span className="text-sm font-normal tracking-normal text-(--sp-muted)"> / {k(shown.period)}</span> : null}
                   </span>
                   {shownPeriod?.perMonth || shownPeriod?.saving ? (
                     <span className="flex flex-wrap items-center gap-1.5 text-[12px] text-(--sp-muted)" data-per-month="">
-                      {shownPeriod.perMonth ? <bdi>{t("license.perMonthIs", { price: shownPeriod.perMonth })}</bdi> : null}
+                      {shownPeriod.perMonth ? <bdi>{amounts?.perMonth ? withPrice(t("license.perMonthIs", { price: "{price}" }), <Price money={amounts.perMonth.money} egp={amounts.perMonth.egp} lang={lang} />) : t("license.perMonthIs", { price: shownPeriod.perMonth })}</bdi> : null}
                       {shownPeriod.saving ? <span className="rounded-full bg-success-bg px-2 py-0.5 font-bold text-success">{t("license.save", { percent: shownPeriod.saving })}</span> : null}
                     </span>
                   ) : null}
