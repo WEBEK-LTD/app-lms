@@ -131,6 +131,7 @@ function yf_rb_js_config() {
 		'cityName' => '' !== $st['city'] ? $st['city'] : $st['area'],
 		'reduced'  => false,
 		't'        => yf_rb_js_words(),
+		'pl'       => yf_rb_js_plurals(),
 	);
 }
 
@@ -152,20 +153,8 @@ function yf_rb_js_words() {
 		/* translators: %s: first name */
 		'chipFor'     => __( 'For %s', 'yalla-flora' ),
 		'chipEmpty'   => __( 'Who are the flowers for?', 'yalla-flora' ),
-		/* translators: %s: number of gifts */
-		'canMake'     => __( '%s gifts can make it', 'yalla-flora' ),
-		/* translators: %s: number of gifts */
-		'canMakeOne'  => __( '%s gift can make it', 'yalla-flora' ),
-		/* translators: %s: number of gifts */
-		'showMe'      => __( 'Show me the %s gifts', 'yalla-flora' ),
-		/* translators: %s: number of gifts */
-		'done'        => __( 'Done · %s gifts can make it', 'yalla-flora' ),
 		/* translators: 1: area, 2: day word */
 		'seal'        => __( 'Gifts can reach %1$s %2$s', 'yalla-flora' ),
-		/* translators: 1: number, 2: first name, 3: day word */
-		'titleName'   => __( '%1$s can reach %2$s {%3$s}', 'yalla-flora' ),
-		/* translators: 1: number, 2: day word, 3: area or city */
-		'titleNone'   => __( '%1$s can arrive {%2$s} in %3$s', 'yalla-flora' ),
 		/* translators: 1: area or city, 2: day word */
 		'titleZero'   => __( 'Nothing can reach %1$s {%2$s}', 'yalla-flora' ),
 		/* translators: %s: day */
@@ -174,8 +163,6 @@ function yf_rb_js_words() {
 		'nameHelp'    => __( 'Their first name, as it goes on the card.', 'yalla-flora' ),
 		'momentQ'     => __( 'What do the flowers {say}?', 'yalla-flora' ),
 		'anything'    => __( 'Anything, show me all', 'yalla-flora' ),
-		/* translators: %s: number of gifts */
-		'gifts'       => __( '%s gifts', 'yalla-flora' ),
 		'areaQ'       => __( 'Where do they {go}?', 'yalla-flora' ),
 		'areaFind'    => __( 'Find an area', 'yalla-flora' ),
 		'free'        => __( 'Free', 'yalla-flora' ),
@@ -190,8 +177,6 @@ function yf_rb_js_words() {
 		'before'      => __( 'Order before %s', 'yalla-flora' ),
 		/* translators: %s: time */
 		'from'        => __( 'From %s', 'yalla-flora' ),
-		/* translators: %s: number of slots */
-		'slots'       => __( '%s delivery times', 'yalla-flora' ),
 		'included'    => __( 'Included', 'yalla-flora' ),
 		'otherDay'    => __( 'Another day', 'yalla-flora' ),
 		'pickDay'     => __( 'Pick a day', 'yalla-flora' ),
@@ -313,5 +298,29 @@ function yf_rb_runs_attr() {
 		return '';
 	}
 	return ' data-rb-runs="' . esc_attr( wp_json_encode( array( 'main' => array( 'notch' => 'none' ) ) ) ) . '"';
+}
+
+/**
+ * The counted strings, with their plural forms for the script.
+ *
+ * @return array<string,string[]>
+ */
+function yf_rb_js_plurals() {
+	return array(
+		/* translators: 1: number of gifts, 2: first name, 3: day word ("today") */
+		'titleName' => yf_rb_plural_forms( '%1$s can reach %2$s {%3$s}', '%1$s can reach %2$s {%3$s}' ),
+		/* translators: 1: number of gifts, 2: day word, 3: area or city */
+		'titleNone' => yf_rb_plural_forms( '%1$s can arrive {%2$s} in %3$s', '%1$s can arrive {%2$s} in %3$s' ),
+		/* translators: %s: number of gifts */
+		'canMake'   => yf_rb_plural_forms( '%s gift can make it', '%s gifts can make it' ),
+		/* translators: %s: number of gifts */
+		'showMe'    => yf_rb_plural_forms( 'Show me the %s gift', 'Show me the %s gifts' ),
+		/* translators: %s: number of gifts */
+		'done'      => yf_rb_plural_forms( 'Done · %s gift can make it', 'Done · %s gifts can make it' ),
+		/* translators: %s: number of gifts */
+		'gifts'     => yf_rb_plural_forms( '%s gift', '%s gifts' ),
+		/* translators: %s: number of delivery times */
+		'slots'     => yf_rb_plural_forms( '%s delivery time', '%s delivery times' ),
+	);
 }
 

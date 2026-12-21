@@ -44,7 +44,8 @@ function yf_send_session() {
 	if ( ! function_exists( 'WC' ) ) {
 		return false;
 	}
-	if ( ! WC()->session && function_exists( 'wc_load_cart' ) && did_action( 'woocommerce_init' ) ) {
+	// Never start a guest session over a signed-in customer's cookie (yf_wc_session_safe()): WooCommerce would destroy it.
+	if ( ! WC()->session && function_exists( 'wc_load_cart' ) && did_action( 'woocommerce_init' ) && yf_wc_session_safe() ) {
 		wc_load_cart();
 	}
 	return (bool) WC()->session;

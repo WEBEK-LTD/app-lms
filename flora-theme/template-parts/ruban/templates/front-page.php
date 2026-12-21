@@ -24,33 +24,8 @@ $rb_area = '' !== $rb_st['area'] ? $rb_st['area'] : $rb_st['city'];
 $rb_dw   = '' !== $rb_st['date'] ? yf_rb_day_word( $rb_st['date'] ) : __( 'today', 'yalla-flora' );
 $rb_open = ! empty( $rb_res['date']['open'] );
 
-// The hero: the owner's choice, else the first gift that can arrive (best seller first) with a cut-out.
-$rb_hero = null;
-$rb_hid  = (int) yf_opt( 'ruban.hero', 0 );
-if ( $rb_hid ) {
-	foreach ( $rb_prod as $p ) {
-		if ( (int) $p['id'] === $rb_hid ) {
-			$rb_hero = $p;
-		}
-	}
-	if ( ! $rb_hero && yf_wc() && wc_get_product( $rb_hid ) ) {
-		$rb_hero = array(
-			'id'       => $rb_hid,
-			'name'     => (string) ( function_exists( 'yf_tr_post' ) && yf_tr_post( $rb_hid, 'title' ) ? yf_tr_post( $rb_hid, 'title' ) : get_the_title( $rb_hid ) ),
-			'url'      => (string) get_permalink( $rb_hid ),
-			'earliest' => null,
-		);
-	}
-}
-if ( ! $rb_hero ) {
-	foreach ( $rb_prod as $p ) {
-		$x = yf_rb_product_extra( (int) $p['id'] );
-		if ( ! empty( $x['cut'] ) ) {
-			$rb_hero = $p;
-			break;
-		}
-	}
-}
+// The hero: the owner's choice, else flowers that can arrive for the answers (yf_rb_hero()).
+$rb_hero = yf_rb_hero( $rb_st );
 $rb_hx = $rb_hero ? yf_rb_product_extra( (int) $rb_hero['id'] ) : array();
 
 // The card the stage types: the first suggested line for the moment.
@@ -72,10 +47,10 @@ if ( ! $rb_open || ! $rb_n ) {
 	$rb_title = sprintf( __( 'Nothing can reach %1$s {%2$s}', 'yalla-flora' ), $rb_area, $rb_dw );
 } elseif ( '' !== $rb_st['intent']['name'] ) {
 	/* translators: 1: number, 2: first name, 3: day word */
-	$rb_title = sprintf( __( '%1$s can reach %2$s {%3$s}', 'yalla-flora' ), yf_num( $rb_n ), $rb_st['intent']['name'], $rb_dw );
+	$rb_title = sprintf( _n( '%1$s can reach %2$s {%3$s}', '%1$s can reach %2$s {%3$s}', $rb_n, 'yalla-flora' ), yf_num( $rb_n ), $rb_st['intent']['name'], $rb_dw );
 } else {
 	/* translators: 1: number, 2: day word, 3: area or city */
-	$rb_title = sprintf( __( '%1$s can arrive {%2$s} in %3$s', 'yalla-flora' ), yf_num( $rb_n ), $rb_dw, $rb_area );
+	$rb_title = sprintf( _n( '%1$s can arrive {%2$s} in %3$s', '%1$s can arrive {%2$s} in %3$s', $rb_n, 'yalla-flora' ), yf_num( $rb_n ), $rb_dw, $rb_area );
 }
 $rb_kick   = array_filter(
 	array(
@@ -120,7 +95,7 @@ $rb_seal = sprintf( /* translators: 1: area, 2: day word */ __( 'Gifts can reach
 							<svg viewBox="0 0 132 132" aria-hidden="true" focusable="false"><defs><path id="rb-seal-c" d="M66,66 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/></defs><text class="rb-seal__ring"><textPath href="#rb-seal-c" textLength="348" lengthAdjust="spacing" data-rb-seal-t><?php echo esc_html( mb_strtoupper( $rb_seal . ' · ' . $rb_seal . ' ·' ) ); ?></textPath></text></svg>
 							<span class="rb-seal__n" aria-live="polite"><span class="rb-odo" data-rb-odo data-n="<?php echo esc_attr( (string) $rb_n ); ?>"><?php echo esc_html( yf_num( $rb_n ) ); ?></span><span class="screen-reader-text"> <?php echo esc_html( $rb_seal ); ?></span></span>
 						</div>
-						<a class="rb-btn rb-btn--ink rb-btn--mag" href="#today" data-rb-show-btn><span data-rb-show><?php echo esc_html( sprintf( /* translators: %s: number of gifts */ __( 'Show me the %s gifts', 'yalla-flora' ), yf_num( $rb_n ) ) ); ?></span><i><?php yf_e_icon( yf_rtl() ? 'arrow_back' : 'arrow_forward', 20 ); ?></i></a>
+						<a class="rb-btn rb-btn--ink rb-btn--mag" href="#today" data-rb-show-btn><span data-rb-show><?php echo esc_html( sprintf( /* translators: %s: number of gifts */ _n( 'Show me the %s gift', 'Show me the %s gifts', $rb_n, 'yalla-flora' ), yf_num( $rb_n ) ) ); ?></span><i><?php yf_e_icon( yf_rtl() ? 'arrow_back' : 'arrow_forward', 20 ); ?></i></a>
 						<?php if ( yf_wc() && $rb_st['all'] ) : ?>
 							<a class="rb-res__all" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php echo esc_html( sprintf( /* translators: %s: number of products */ __( 'or browse all %s', 'yalla-flora' ), yf_num( (int) $rb_st['all'] ) ) ); ?></a>
 						<?php endif; ?>
@@ -153,7 +128,7 @@ $rb_seal = sprintf( /* translators: 1: area, 2: day word */ __( 'Gifts can reach
 					<?php endif; ?>
 					<div class="rb-plab" data-rb-plab>
 						<p class="rb-plab__t"><b><?php echo esc_html( (string) $rb_hero['name'] ); ?></b><span class="rb-plab__pr"><?php echo esc_html( (string) ( $rb_hx['price'] ?? '' ) ); ?><?php if ( ! empty( $rb_hx['old'] ) ) : ?> <s><?php echo esc_html( $rb_hx['old'] ); ?></s><?php endif; ?></span></p>
-						<?php $rb_hw = ! empty( $rb_hero['earliest']['date'] ) ? yf_rb_when_text( $rb_hero['earliest']['date'], $rb_hero['earliest']['slot'] ?? null ) : ''; ?>
+						<?php $rb_ha = yf_rb_arrival( $rb_hero['earliest'] ?? null ); $rb_hw = ! empty( $rb_ha['date'] ) ? yf_rb_when_text( $rb_ha['date'], $rb_ha['slot'] ?? null ) : ''; ?>
 						<?php if ( '' !== $rb_hw ) : ?>
 							<p class="rb-plab__m"><?php yf_e_icon( 'bolt', 17 ); ?><span><?php echo esc_html( sprintf( /* translators: %s: when ("Today 13–16") */ __( 'Arrives %s', 'yalla-flora' ), $rb_hw ) ); ?></span></p>
 						<?php endif; ?>
