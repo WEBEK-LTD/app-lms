@@ -1429,16 +1429,16 @@ msgid "Ruban sentence and hero"
 msgstr "روبان: الجملة والمنتج البارز"
 
 #: inc/modules/ruban/editors.php
-msgid "The send sentence the visitor completes, the live count in its seal, and the hero product in a leaf tied with a bow."
-msgstr "جملة الإرسال التي يكملها الزائر، والعدد المباشر في ختمها، والمنتج البارز في ورقة معقودة بشريطة."
+msgid "The send sentence the visitor completes, the live count in its seal, and the hero product in a leaf tied with a bow. Use one per page: only the first answers."
+msgstr "جملة الإرسال التي يكملها الزائر، والعدد المباشر في ختمها، والمنتج البارز في ورقة معقودة بشريطة. واحد فقط في كل صفحة: الأول وحده يستجيب."
 
 #: inc/modules/ruban/editors.php
 msgid "Ruban arriving today"
 msgstr "روبان: يصل اليوم"
 
 #: inc/modules/ruban/editors.php
-msgid "What can reach the recipient on the chosen day, with the same-day countdown, as a rail of leaf cards."
-msgstr "ما يمكن أن يصل إلى المستلم في اليوم المختار، مع العد التنازلي لتوصيل اليوم نفسه، في شريط من بطاقات الأوراق."
+msgid "What can reach the recipient on the chosen day, with the same-day countdown, as a rail of leaf cards. Use one per page: only the first answers."
+msgstr "ما يمكن أن يصل إلى المستلم في اليوم المختار، مع العد التنازلي لتوصيل اليوم نفسه، في شريط من بطاقات الأوراق. واحد فقط في كل صفحة: الأول وحده يستجيب."
 
 #: inc/modules/ruban/editors.php
 msgid "Ruban moments and the card"

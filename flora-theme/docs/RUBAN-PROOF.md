@@ -441,10 +441,9 @@ shop, reviews and app. A widget draws the section's own part
   widget loads Ruban's modules, tokens, fonts and the section's stylesheet
   and script. It carries Ruban's background and ink in its own scope
   (`.rb-ed--away`). The page around it keeps its own template.
-- **Without WooCommerce**, today, tags, flash, best, shop, reviews and app
-  draw nothing. Hero and moments still draw. There are no errors. Reviews
-  need WooCommerce for now, because the reviews part reads products through
-  WooCommerce.
+- **Without WooCommerce**, today, tags, flash, best, shop and app draw
+  nothing. Hero (its inert sentence and the contact button), moments and
+  reviews still draw. There are no errors.
 - **Reviews and app** draw nothing for visitors when there is no review or
   no store link. Managers see Ruban's hint card in their place.
 - **In a builder's canvas** (`ctx.edit`), the ribbon and animations show
@@ -487,7 +486,7 @@ in the theme, the demo import or any commit.
 | axe-core 4.10.2 (WCAG AA) | no violations |
 | PHP notices with `WP_DEBUG`, EN, FR and AR | none |
 | Same pages under the Atelier template | no repeated ids, 0 crossings, no overflow |
-| WooCommerce off (Ruban and Atelier, EN and AR, both builders) | hero and moments draw, the rest draw nothing, HTTP 200, no PHP errors |
+| WooCommerce off (Ruban and Atelier, EN and AR, both builders) | hero, moments and reviews draw, the rest draw nothing, HTTP 200, no PHP errors |
 | Yalla Editor canvas | every widget in edit mode, motion off, no console errors |
 | Elementor canvas, plus a widget added with `$e.run('document/elements/create')` | the added widget draws, no repeated ids, 0 crossings |
 | Yalla canvas, plus a widget drawn by the editor's `render` route and `yallaThemeInit` | the added widget draws and ties, no repeated ids, 0 crossings |
@@ -495,11 +494,12 @@ in the theme, the demo import or any commit.
 
 ### Limits
 
-- Ruban's section scripts each start the first section of their kind on the
-  page. A second copy of one type, or an Elementor widget dropped in before
-  the preview reloads, draws in full but isn't interactive. Its sentence,
-  chips and countdown don't respond until the section scripts can start
-  more than one root.
+- Every copy of a section is wired by its script (each root once,
+  `data-rb-init`), and a widget a canvas draws later is wired with
+  `YFRb.mount()`. The send sentence and the "arriving today" rail stay one
+  per page. A second hero or today widget draws in full, but only the first
+  one answers. Their descriptions in the builders say so. Measured on both test pages: each copy of moments, tags,
+  flash, best, shop, reviews and app carries its own `data-rb-init`.
 - Elementor's own editor and its default kit fonts call outside hosts
   (Google Fonts, jsDelivr, elementor.com). Those calls are Elementor's,
   not Ruban's.

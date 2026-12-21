@@ -40,14 +40,14 @@ defined( 'ABSPATH' ) || exit;
  */
 function yf_rb_editor_types() {
 	return array(
-		'hero'    => array( __( 'Ruban sentence and hero', 'yalla-flora' ), __( 'The send sentence the visitor completes, the live count in its seal, and the hero product in a leaf tied with a bow.', 'yalla-flora' ), 'redeem', 'eicon-header', false ),
-		'today'   => array( __( 'Ruban arriving today', 'yalla-flora' ), __( 'What can reach the recipient on the chosen day, with the same-day countdown, as a rail of leaf cards.', 'yalla-flora' ), 'bolt', 'eicon-slider-push', true ),
+		'hero'    => array( __( 'Ruban sentence and hero', 'yalla-flora' ), __( 'The send sentence the visitor completes, the live count in its seal, and the hero product in a leaf tied with a bow. Use one per page: only the first answers.', 'yalla-flora' ), 'redeem', 'eicon-header', false ),
+		'today'   => array( __( 'Ruban arriving today', 'yalla-flora' ), __( 'What can reach the recipient on the chosen day, with the same-day countdown, as a rail of leaf cards. Use one per page: only the first answers.', 'yalla-flora' ), 'bolt', 'eicon-slider-push', true ),
 		'moments' => array( __( 'Ruban moments and the card', 'yalla-flora' ), __( 'The occasions as phrases to say, with their real counts, and the card that writes itself.', 'yalla-flora' ), 'favorite', 'eicon-bullet-list', false ),
 		'tags'    => array( __( 'Ruban collection tags', 'yalla-flora' ), __( 'The collections as paper gift tags hanging from a satin ribbon, with their real counts.', 'yalla-flora' ), 'sell', 'eicon-product-categories', true ),
 		'flash'   => array( __( 'Ruban flash band and offers', 'yalla-flora' ), __( 'The flash sale on a satin band with its countdown and products, and the offers as paper cards. Hidden when there is nothing.', 'yalla-flora' ), 'timer', 'eicon-countdown', true ),
 		'best'    => array( __( 'Ruban best sellers', 'yalla-flora' ), __( 'The three most sent gifts on hatbox pedestals, then the next six.', 'yalla-flora' ), 'workspace_premium', 'eicon-rating', true ),
 		'shop'    => array( __( 'Ruban all gifts', 'yalla-flora' ), __( 'Every gift in leaf cards, with filter chips, sorting by arrival and the pull tab that loads more.', 'yalla-flora' ), 'storefront', 'eicon-products', true ),
-		'reviews' => array( __( 'Ruban reviews', 'yalla-flora' ), __( 'The shop’s real reviews: the average, the bars and the sources, and the notes as a deck of cards. Hidden with no review.', 'yalla-flora' ), 'star', 'eicon-testimonial', true ),
+		'reviews' => array( __( 'Ruban reviews', 'yalla-flora' ), __( 'The shop’s real reviews: the average, the bars and the sources, and the notes as a deck of cards. Hidden with no review.', 'yalla-flora' ), 'star', 'eicon-testimonial', false ),
 		'app'     => array( __( 'Ruban app', 'yalla-flora' ), __( 'The app with its store buttons and QR, and a phone showing the visitor’s sentence, tied with a bow. Hidden without a store link.', 'yalla-flora' ), 'smartphone', 'eicon-device-mobile', true ),
 	);
 }
@@ -372,6 +372,9 @@ function yf_rb_editor_render( $type, array $args ) {
 	if ( ! function_exists( 'yf_rb_state' ) ) {
 		return '';
 	}
+	// The section's script first: a part may hand it data while it draws
+	// (wp_localize_script in home/moments.php).
+	yf_rb_editor_assets( $type );
 	yf_rb_editor_current( yf_rb_editor_overrides( $type, $s ) );
 	add_filter( 'option_' . YF_OPTION, 'yf_rb_editor_option', 99 );
 	$st = yf_rb_state();
@@ -388,7 +391,6 @@ function yf_rb_editor_render( $type, array $args ) {
 	$el               = (string) ( $ctx['el'] ?? '' );
 	$html             = yf_rb_editor_unique_ids( $html, $edit && '' !== $el ? $el : (int) ( $drawn[ $type ] ?? 0 ) );
 	$drawn[ $type ] = (int) ( $drawn[ $type ] ?? 0 ) + 1;
-	yf_rb_editor_assets( $type );
 	$anchor = sanitize_html_class( (string) ( $s['anchor'] ?? '' ) );
 	$away   = ! ( function_exists( 'yf_rb_active' ) && yf_rb_active() );
 	$out    = '<div class="rb rb-ed rb-ed--' . esc_attr( $type ) . ( $edit ? ' rb-ed--edit' : '' ) . ( $away ? ' rb-ed--away' : '' ) . '"' . ( '' !== $anchor ? ' id="' . esc_attr( $anchor ) . '"' : '' ) . ' data-rb-ribbon-root data-rb-runs="' . esc_attr( (string) wp_json_encode( array( 'main' => array( 'media' => 'not all' ) ) ) ) . '"' . ( $edit ? ' data-rb-ed-edit' : '' ) . '>';

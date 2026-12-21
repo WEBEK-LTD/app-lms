@@ -1,7 +1,8 @@
 /* Ruban in a builder's canvas: the ribbon engine shows every run, bow and
  * tag in its final state, so editing never waits on an animation. A widget
  * the builder draws again (a control changed, a widget dropped in) becomes a
- * ribbon root again: YFRibbon.scan() starts the new root and its bows. The
+ * ribbon root again: YFRibbon.scan() starts the new root and its bows, and
+ * YFRb.mount() wires its section script. The
  * Yalla Editor calls window.yallaThemeInit(el) (chained, not replaced);
  * Elementor fires its element_ready hook. */
 (function (w, d) {
@@ -11,7 +12,11 @@
   }
   function scan(el) {
     if (!el || !w.YFRibbon) { return; }
-    if ((el.classList && el.classList.contains('rb-ed')) || (el.querySelector && el.querySelector('.rb-ed'))) { w.YFRibbon.scan(el); }
+    if ((el.classList && el.classList.contains('rb-ed')) || (el.querySelector && el.querySelector('.rb-ed'))) {
+      w.YFRibbon.scan(el);
+      // The section scripts wire the new copy too (each root once).
+      if (w.YFRb && w.YFRb.mount) { w.YFRb.mount(el); }
+    }
   }
   var before = w.yallaThemeInit;
   w.yallaThemeInit = function (el) {
