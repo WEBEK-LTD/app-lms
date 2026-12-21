@@ -13112,3 +13112,8 @@ msgstr "السبت"
 msgid "Pay the courier in cash when the flowers arrive."
 msgstr "ادفع للمندوب نقدًا عند وصول الزهور."
 
+#. Between the items of a list, with its spaces. Arabic uses its own comma.
+#: inc/core/i18n-base.php:117
+msgctxt "list separator"
+msgid ", "
+msgstr "، "

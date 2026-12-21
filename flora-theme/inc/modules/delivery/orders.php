@@ -42,7 +42,7 @@ function yf_delivery_order_details( $order, $all = true ) {
 	if ( $all && '' !== $date ) {
 		$out['date'] = array(
 			'label' => __( 'Delivery day', 'yalla-flora' ),
-			'value' => yf_delivery_date_label( $date, false ) . ( '' !== $slot ? ', ' . $slot : '' ),
+			'value' => yf_delivery_date_label( $date, false ) . ( '' !== $slot ? yf_list_sep() . $slot : '' ),
 		);
 	}
 	if ( '' !== $zone ) {
@@ -131,7 +131,7 @@ function yf_delivery_email( $order, $sent_to_admin = false, $plain_text = false 
 	if ( $plain_text ) {
 		echo "\n" . esc_html( wp_strip_all_tags( __( 'Delivery', 'yalla-flora' ) ) ) . "\n";
 		foreach ( $details as $d ) {
-			echo esc_html( $d['label'] ) . ': ' . esc_html( str_replace( "\n", ', ', $d['value'] ) ) . "\n";
+			echo esc_html( $d['label'] ) . ': ' . esc_html( str_replace( "\n", yf_list_sep(), $d['value'] ) ) . "\n";
 		}
 		echo "\n";
 		return;

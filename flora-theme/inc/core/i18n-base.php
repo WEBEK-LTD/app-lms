@@ -108,6 +108,16 @@ function yf_rtl() {
 }
 
 /**
+ * What separates the items of a list in the current language, spaces
+ * included: ", " in English and French, "، " in Arabic.
+ *
+ * @return string
+ */
+function yf_list_sep() {
+	return _x( ', ', 'list separator', 'yalla-flora' );
+}
+
+/**
  * Picks the text for the current language from a per-language map,
  * falling back to the main language, then English, then the first value.
  *
