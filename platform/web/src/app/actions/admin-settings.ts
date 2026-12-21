@@ -467,8 +467,10 @@ export async function savePlanBillingAction(_: FormState, formData: FormData): P
   ].filter(Boolean);
   revalidatePath("/dashboard", "layout");
   await revalidatePlans();
-  const offered = methods.map((m) => PROVIDER_NAME[m]).join(", ");
-  return { ok: true, message: `Clients choose from: ${offered}.${notes.length ? ` ${notes.join(" ")}` : ""}`, values };
+  // "Plans are paid through Yallapp's Kashier account." or "… Yallapp's Stripe, PayPal and Kashier accounts."
+  const names = methods.map((m) => PROVIDER_NAME[m]);
+  const offered = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)} accounts` : `${names[0]} account`;
+  return { ok: true, message: `Plans are paid through Yallapp's ${offered}.${notes.length ? ` ${notes.join(" ")}` : ""}`, values };
 }
 
 /** The plan as it is now (defaults with the team's edits), to save a full edit from. */

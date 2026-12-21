@@ -72,17 +72,20 @@ test("the team prices a Studio plan for every period, and a regular plan by the 
   // Studio's plans are billed by the month unless the team chooses otherwise.
   await expect(plan.getByLabel("Billed")).toHaveValue("1");
   await plan.getByLabel("Offer 6 months").uncheck();
-  for (const [period, price] of [
-    ["1 year", "6000"],
-    ["2 years", "10800"],
-    ["lifetime", "18000"],
+  // 291.1 Each period in dollars, and its own pounds (50 to the dollar here).
+  for (const [period, usd, egp] of [
+    ["1 year", "120", "6000"],
+    ["2 years", "216", "10800"],
+    ["lifetime", "360", "18000"],
   ] as const) {
     await plan.getByLabel(`Offer ${period}`).check();
-    await plan.getByLabel(`EGP for ${period} (optional)`, { exact: true }).fill(price);
+    await plan.getByLabel(`USD for ${period}`, { exact: true }).fill(usd);
+    await plan.getByLabel(`EGP for ${period} (optional)`, { exact: true }).fill(egp);
   }
   // 3 years starts on its suggestion, 3 years of the yearly price × 0.75, kept as the team's when saved.
+  await expect(plan.getByLabel("USD for 3 years", { exact: true })).toHaveValue("270.00");
   await expect(plan.getByLabel("EGP for 3 years (optional)", { exact: true })).toHaveValue("13500.00");
-  await expect(plan.locator('[data-period-status="24"]')).toHaveText(/^EGP\s450 a month · saves 25% against 1 month$/);
+  await expect(plan.locator('[data-period-status="24"]')).toHaveText("$9 a month · saves 25% against 1 month");
   await plan.getByLabel("Offered").check();
   await plan.getByRole("button", { name: "Save plan" }).click();
   await expect(plan.getByText("Studio Pro saved and offered. Studio projects can choose it now.")).toBeVisible();
@@ -117,7 +120,8 @@ test("the two products side by side, and one period for both: Studio's cards wit
   await expect(studio).toContainText("Free design");
   for (const screen of ["store-home", "academy-home"]) await expect(app.locator(`img[src*="${screen}"]`)).toBeVisible();
   for (const screen of ["food-delivery-sig-a-home-dark", "lamha-home"]) await expect(studio.locator(`img[src*="${screen}"]`)).toBeVisible();
-  for (const product of [app, studio]) await expect(product.locator("[data-from-price]")).toContainText(/From\s*EGP\s[\d,]+/);
+  // 291.2 In dollars, Egypt included.
+  for (const product of [app, studio]) await expect(product.locator("[data-from-price]")).toContainText(/From\s*\$[\d,]+/);
   // The hero is the night in light mode too; the app's panel is by day, Studio's by night.
   await expect(page.locator("[data-pricing-hero]")).toHaveCSS("background-color", "rgb(14, 13, 36)");
   await expect(app).toHaveCSS("background-color", "rgb(244, 239, 230)");
@@ -149,40 +153,40 @@ test("the two products side by side, and one period for both: Studio's cards wit
   await expect(tabs.locator('[data-period="12"]')).toHaveAttribute("aria-current", "true");
   const studioCard = page.locator(`#studio [data-studio-plans] [data-plan="${STUDIO}"]`);
   const proCard = page.locator('#regular [data-pricing-plans] [data-plan="pro"]');
-  await expect(studioCard).toContainText(/EGP\s6,000\s*\/ year/);
-  await expect(studioCard.locator("[data-per-month]")).toContainText(/EGP\s500 a month/);
+  await expect(studioCard).toContainText(/\$120\s*\/ year/);
+  await expect(studioCard.locator("[data-per-month]")).toContainText("$10 a month");
   await expect(studioCard.locator("[data-per-month]")).toContainText("Save 16%");
-  await expect(proCard).toContainText(/EGP\s4,800\s*\/ year/);
+  await expect(proCard).toContainText(/\$96\s*\/ year/);
   await expect(studio.locator("[data-from-price]")).toContainText(/\/ year/);
 
   // The picker drives both products: their cards and their "from" prices at the top.
   await tabs.locator('[data-period="24"]').click();
   await expect(page).toHaveURL(/\/pricing\?period=24#plans$/);
-  await expect(studioCard).toContainText(/EGP\s10,800\s*\/ 2 years/);
-  await expect(studioCard.locator("[data-per-month]")).toContainText(/EGP\s450 a month/);
+  await expect(studioCard).toContainText(/\$216\s*\/ 2 years/);
+  await expect(studioCard.locator("[data-per-month]")).toContainText("$9 a month");
   await expect(studioCard.locator("[data-per-month]")).toContainText("Save 25%");
-  // Pro's 2 years at its suggested price (a year × 1.7, to EGP 50).
-  await expect(proCard).toContainText(/EGP\s8,150\s*\/ 2 years/);
-  await expect(studio.locator("[data-from-price]")).toContainText(/From\s*EGP\s10,800\s*\/ 2 years/);
-  await expect(app.locator("[data-from-price]")).toContainText(/From\s*EGP\s8,150\s*\/ 2 years/);
+  // Pro's 2 years at its suggested price (a year × 1.7, to $1).
+  await expect(proCard).toContainText(/\$163\s*\/ 2 years/);
+  await expect(studio.locator("[data-from-price]")).toContainText(/From\s*\$216\s*\/ 2 years/);
+  await expect(app.locator("[data-from-price]")).toContainText(/From\s*\$163\s*\/ 2 years/);
   await page.goto("/pricing?period=36");
-  await expect(studioCard).toContainText(/EGP\s13,500\s*\/ 3 years/);
+  await expect(studioCard).toContainText(/\$270\s*\/ 3 years/);
   // 6 months is switched off for Studio Pro: its own price, and why; Pro has it.
   await page.goto("/pricing?period=6");
-  await expect(studioCard).toContainText(/EGP\s600\s*\/ month/);
+  await expect(studioCard).toContainText(/\$12\s*\/ month/);
   await expect(studioCard.locator("[data-not-in-period]")).toHaveText("Not sold for this period");
-  await expect(proCard).toContainText(/EGP\s2,700\s*\/ 6 months/);
+  await expect(proCard).toContainText(/\$54\s*\/ 6 months/);
 
   // Lifetime: a choice of the same picker, on both products' cards, with what it covers.
   const lifetime = page.locator("#lifetime-offer #lifetime");
   await expect(lifetime.getByRole("heading", { name: "Pay once, yours for life" })).toBeVisible();
-  await expect(lifetime.locator('[data-lifetime-from="studio"]')).toContainText(/EGP\s18,000/);
-  await expect(lifetime.locator('[data-lifetime-from="regular"]')).toContainText(/EGP\s19,200/);
+  await expect(lifetime.locator('[data-lifetime-from="studio"]')).toContainText("$360");
+  await expect(lifetime.locator('[data-lifetime-from="regular"]')).toContainText("$384");
   await expect(lifetime.locator("[data-lifetime-note]")).toHaveCount(0);
   await lifetime.getByRole("link", { name: "See lifetime prices" }).click();
   await expect(page).toHaveURL(/\/pricing\?period=lifetime#plans$/);
-  await expect(studioCard).toContainText(/EGP\s18,000\s*\/ once/);
-  await expect(proCard).toContainText(/EGP\s19,200\s*\/ once/);
+  await expect(studioCard).toContainText(/\$360\s*\/ once/);
+  await expect(proCard).toContainText(/\$384\s*\/ once/);
   await expect(lifetime.locator("[data-lifetime-note]")).toContainText("What lifetime covers");
 
   // In Arabic, right to left.
@@ -372,7 +376,7 @@ test("a Studio project pays its Studio plan for 2 years on Kashier", async ({ br
   for (const key of ["1", "12", "24", "36", "lifetime"]) await expect(change.locator(`[data-period-tabs] [data-period="${key}"]`)).toHaveCount(1);
   await expect(change.locator('[data-plan="pro"]')).toHaveCount(0);
   const card = change.locator(`[data-plan="${STUDIO}"]`);
-  await expect(card).toContainText(/EGP\s10,800/);
+  await expect(card).toContainText("$216");
   await card.getByRole("link", { name: "Choose Studio Pro" }).click();
   await expect(own).toHaveURL(new RegExp(`plan=${STUDIO}&period=24#renew$`));
   const pay = own.locator("#renew");
@@ -392,13 +396,14 @@ test("screens of the pricing page for the owner", async ({ browser }) => {
   test.setTimeout(600_000);
   mkdirSync(SHOTS!, { recursive: true });
   // Test prices on Starter and Growth too (by the year; Business stays on request), put back below: never Yallapp's.
-  for (const [id, name, price] of [
-    ["starter", "Starter", "1500"],
-    ["growth", "Growth", "3600"],
+  for (const [id, name, usd, price] of [
+    ["starter", "Starter", "30", "1500"],
+    ["growth", "Growth", "72", "3600"],
   ] as const) {
     await admin.goto(`/admin/plans?plan=${id}`);
     const plan = admin.getByRole("region", { name, exact: true });
     await plan.getByLabel("A price").check();
+    await plan.getByLabel("Price in USD").fill(usd);
     await plan.getByLabel("Price in EGP").fill(price);
     await plan.getByLabel("Billed").selectOption("12");
     await plan.getByRole("button", { name: "Save plan" }).click();

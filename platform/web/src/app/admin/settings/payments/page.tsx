@@ -46,12 +46,13 @@ export default async function PaymentSettingsPage() {
         text="Clients choose how to pay Yallapp's plans and add-ons among the ways turned on here. Stripe (card) and PayPal charge the dollar price, and renew each period on their own until the client stops it (PayPal: monthly and yearly; its other periods and lifetime are paid once). Kashier and Fawaterk charge the pound price; iyzico takes no pounds, so with iyzico the dollar price is charged. These are paid by hand each period. Payments already started finish with the account they started with."
       >
         <p className="m-0 text-sm text-muted">
-          Now: {offered.length ? offered.map((m) => PROVIDER_NAME[m]).join(", ") : "no way to pay by card"}
+          Now: {methods.map((m) => PROVIDER_NAME[m]).join(", ")}
           {billing ? `, set by ${billing.updatedBy}, ${formatDateTime(billing.updatedAt)}` : " (the default)"}.
           {billing?.value.egpPerUsd ? ` 1 US dollar = ${billing.value.egpPerUsd} Egyptian pounds.` : " No exchange rate: only prices with their own dollar figure show in dollars."}
+          {/* 291.3 A way whose account isn't saved isn't offered; with none saved, there's no card payment at all. */}
           {methods
             .filter((m) => !accounts[m])
-            .map((m) => ` Yallapp's ${PROVIDER_NAME[m]} account isn't set: it isn't offered.`)
+            .map((m) => ` Yallapp's ${PROVIDER_NAME[m]} account isn't set: ${offered.length ? "it isn't offered" : "card payments for plans are off"}.`)
             .join("")}
         </p>
         <PlanBillingForm provider={planProvider} rate={billing?.value.egpPerUsd ? String(billing.value.egpPerUsd) : ""} methods={methods.map((m) => (m === planProvider ? "local" : m))} />

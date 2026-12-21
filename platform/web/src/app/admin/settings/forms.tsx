@@ -287,7 +287,7 @@ export function PlanBillingForm({ provider, rate, methods }: { provider: "iyzico
         </label>
         <label className="flex cursor-pointer items-center gap-2 text-[15px]">
           <input type="checkbox" name="methods" value="local" defaultChecked={chosen.includes("local") || chosen.includes(provider)} className="h-4 w-4 accent-midnight" />
-          The gateway for plans below (paid by hand each period)
+          Kashier, Fawaterk or iyzico, as chosen below (paid by hand each period)
         </label>
         <FieldError id="f-methods-error" error={state.errors?.methods} />
       </fieldset>

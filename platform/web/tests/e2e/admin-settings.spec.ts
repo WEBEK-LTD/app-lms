@@ -170,9 +170,9 @@ test("the team changes a plan's price and the pricing page shows it", async () =
   await expect(page.locator('[data-pricing-plans] [data-plan="pro"]')).toContainText("برو");
   await expect(page.getByText("ننشر تطبيقاتك في كل مرة")).toBeVisible();
 
-  // 52 Pounds for a visitor from Egypt; elsewhere too while there's no dollar price.
+  // 291.2 Dollars for every visitor, Egypt included.
   await page.goto("/pricing");
-  await expect(page.locator('[data-pricing-plans] [data-plan="pro"]')).toContainText(/EGP\s4,800/);
+  await expect(page.locator('[data-pricing-plans] [data-plan="pro"]')).toContainText(/\$96\s*\/ year/);
   await expect(page.getByText("We publish the apps for you, every time")).toBeVisible();
 
   await page.goto("/admin/plans?plan=pro");

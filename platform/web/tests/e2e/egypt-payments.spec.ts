@@ -121,8 +121,9 @@ test("the team adds Yallapp's Kashier and Fawaterk accounts", async () => {
 test("a new client pays the plan in Egyptian pounds on Kashier", async () => {
   await signUp(own, client, "+20 100 123 4567");
   await expect(own.getByRole("heading", { name: "Pay by card" })).toBeVisible();
-  // 121 On the Plan page, in the payment form (the plans above show the price too).
-  await expect(own.locator("#renew").getByText(/EGP\s12,000 \/ year/)).toBeVisible();
+  // 121 On the Plan page, in the payment form (the plans above show the price too). 291.2 In dollars, Egypt included; Kashier charges the pounds, said under it.
+  await expect(own.locator("#renew").getByText("$240 / year")).toBeVisible();
+  await expect(own.locator("#renew [data-charge-line]")).toHaveText(/You'll be charged EGP\s12,000 \(about \$240\)/);
   await expect(own.getByText("You enter your card on Kashier's secure page.")).toBeVisible();
   await own.getByLabel("City").fill("Cairo");
   await own.getByLabel("Billing address").fill("12 Tahrir Street, Downtown");
