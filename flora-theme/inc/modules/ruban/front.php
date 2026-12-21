@@ -61,7 +61,7 @@ function yf_rb_tokens_css() {
 	}
 	$w = (int) yf_opt( 'ruban.ribbon_w', 30 );
 	if ( 30 !== $w && $w >= 12 && $w <= 60 ) {
-		$css .= '--rb-ribbon-w:' . $w . 'px;';
+		$css .= '--rb-ribbon-width:' . $w . ';';
 	}
 	return '' !== $css ? ':root{' . $css . '}' : '';
 }
@@ -76,12 +76,9 @@ function yf_rb_assets() {
 	if ( '' !== $tok ) {
 		wp_add_inline_style( 'yf-rb', $tok );
 	}
-	$deps = array();
-	if ( yf_on( 'ruban.ribbon' ) ) {
-		wp_enqueue_script( 'yf-rb-ribbon', YF_URI . 'assets/js/ruban/ribbon.js', array(), YF_VERSION, true );
-		$deps[] = 'yf-rb-ribbon';
-	}
-	wp_enqueue_script( 'yf-rb', YF_URI . 'assets/ruban/js/ruban.js', $deps, YF_VERSION, true );
+	// The ribbon engine (core, docs/RUBAN-RIBBON.md): its own handle, before Ruban's script. It also ties the bows.
+	wp_enqueue_script( 'yf-rb-ribbon', YF_URI . 'assets/js/ruban/ribbon.js', array(), YF_VERSION, true );
+	wp_enqueue_script( 'yf-rb', YF_URI . 'assets/ruban/js/ruban.js', array( 'yf-rb-ribbon' ), YF_VERSION, true );
 	wp_localize_script( 'yf-rb', 'yfRb', yf_rb_js_config() );
 }
 add_action( 'wp_enqueue_scripts', 'yf_rb_assets', 30 );
@@ -304,3 +301,17 @@ function yf_rb_footer_pieces() {
 	yf_part( 'ruban/layout/tray' );
 }
 add_action( 'wp_footer', 'yf_rb_footer_pieces', 5 );
+
+/**
+ * The runs of the home's page ribbon, for its root (data-rb-runs); none when
+ * the owner turned the ribbon off (the bows still tie).
+ *
+ * @return string Attribute markup.
+ */
+function yf_rb_runs_attr() {
+	if ( ! yf_on( 'ruban.ribbon' ) ) {
+		return '';
+	}
+	return ' data-rb-runs="' . esc_attr( wp_json_encode( array( 'main' => array( 'notch' => 'none' ) ) ) ) . '"';
+}
+

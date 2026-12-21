@@ -21,7 +21,6 @@
 	--rb-shadow: 0 40px 80px rgba(43, 22, 51, .14);
 	--rb-glow: 0 26px 40px rgba(226, 95, 55, .25);
 	--rb-paper: #FFFEFB;
-	--rb-ribbon-w: 30px;
 	--rb-serif: 'Instrument Serif', 'Instrument Serif Fallback', Georgia, serif;
 	--rb-sans: 'Instrument Sans', 'Instrument Sans Fallback', system-ui, sans-serif;
 	--rb-gut: clamp(20px, 4.45vw, 64px);
@@ -421,7 +420,9 @@ html[dir="rtl"] .rb-card__leaf { border-radius: 26px 200px 26px 200px; }
 	.rb-band { top: 400px; }
 	.rb-gcard { inset-inline-start: 0; top: 470px; }
 	.rb-plab { top: 520px; inset-inline-end: 0; }
-	.rb-anchor--leafout { top: 640px; }
+	.rb-anchor--gap { inset-inline-start: 274px; top: 520px; }
+	.rb-anchor--gap2 { inset-inline-start: 274px; top: 600px; }
+	.rb-anchor--leafout { inset-inline-start: 260px; top: 660px; }
 }
 
 /* ---------- phones ---------- */

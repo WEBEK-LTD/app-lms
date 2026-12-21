@@ -87,7 +87,7 @@ $rb_kick   = array_filter(
 );
 $rb_seal = sprintf( /* translators: 1: area, 2: day word */ __( 'Gifts can reach %1$s %2$s', 'yalla-flora' ), $rb_area, $rb_dw );
 ?>
-<div class="rb-home" data-rb-home data-rb-ribbon-root>
+<div class="rb-home" data-rb-home data-rb-ribbon-root<?php echo yf_rb_runs_attr(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>>
 	<section class="rb-hero" id="send" aria-labelledby="rb-sent" data-yf-fx-hero>
 		<span class="rb-glow rb-glow--a" aria-hidden="true"></span>
 		<span class="rb-glow rb-glow--b" aria-hidden="true"></span>

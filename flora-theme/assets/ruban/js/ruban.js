@@ -628,11 +628,5 @@
     });
   }
 
-  // The ribbon engine (assets/js/ruban/ribbon.js) draws the page ribbon when present.
-  w.addEventListener('load', function () {
-    var root = $('[data-rb-ribbon-root]');
-    if (root && w.YFRibbon && w.YFRibbon.page && d.body.classList.contains('rb-has-ribbon')) {
-      w.YFRibbon.page(root, { runs: { main: { width: parseInt(getComputedStyle(d.documentElement).getPropertyValue('--rb-ribbon-w'), 10) || 30, layer: 'back' } } });
-    }
-  });
+  // The ribbon engine starts the home's root by itself (data-rb-runs) and ties the bows.
 })(window, document);
