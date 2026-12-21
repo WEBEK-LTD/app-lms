@@ -32,6 +32,7 @@ function yf_rb_boot() {
 		return;
 	}
 	require YF_RB_DIR . 'front.php';
+	require YF_RB_DIR . 'pages.php'; // Every other page (docs/RUBAN.md §8).
 	// Home sections: inc/modules/ruban/home-<id>.php when present.
 	foreach ( array( 'moments', 'tags', 'flash', 'best', 'shop', 'reviews', 'app', 'footer' ) as $yf_rb_sec ) {
 		if ( is_readable( YF_RB_DIR . 'home-' . $yf_rb_sec . '.php' ) ) {

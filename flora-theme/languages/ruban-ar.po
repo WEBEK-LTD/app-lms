@@ -247,6 +247,8 @@ msgid "Season’s greetings"
 msgstr "أطيب التهاني بالموسم"
 
 #: inc/modules/ruban/data.php:86
+#: template-parts/ruban/woocommerce/checkout/thankyou.php:24
+#: template-parts/ruban/woocommerce/checkout/thankyou.php:65
 msgid "Thank you"
 msgstr "شكرًا"
 
@@ -269,8 +271,8 @@ msgid "%1$s–%2$s h"
 msgstr "%1$s–%2$s"
 
 #: inc/modules/ruban/data.php:207 inc/modules/ruban/front.php:157
+#: template-parts/ruban/home/hero.php:19 template-parts/ruban/home/today.php:19
 #: template-parts/ruban/layout/header.php:30
-#: template-parts/ruban/templates/front-page.php:24
 msgid "today"
 msgstr "اليوم"
 
@@ -285,6 +287,7 @@ msgstr "l j F"
 
 #. translators: 1: day ("today"), 2: hours ("13–16 h")
 #: inc/modules/ruban/data.php:230 inc/modules/ruban/front.php:164
+#: inc/modules/ruban/pages.php:314
 #, php-format
 msgid "%1$s, %2$s"
 msgstr "%1$s، %2$s"
@@ -300,19 +303,18 @@ msgstr "لـ%s"
 #: inc/modules/ruban/front.php:167 template-parts/ruban/home/app.php:82
 #: template-parts/ruban/layout/header.php:61
 #: template-parts/ruban/layout/sendbar.php:20
+#: template-parts/ruban/woocommerce/cart/cart-empty.php:23
 msgid "Who are the flowers for?"
 msgstr "لمن الورود؟"
 
 #. translators: 1: area, 2: day word
-#: inc/modules/ruban/front.php:169
-#: template-parts/ruban/templates/front-page.php:63
+#: inc/modules/ruban/front.php:169 template-parts/ruban/home/hero.php:38
 #, php-format
 msgid "Gifts can reach %1$s %2$s"
 msgstr "هدايا يمكن أن تصل إلى %1$s %2$s"
 
 #. translators: 1: area or city, 2: day word
-#: inc/modules/ruban/front.php:171
-#: template-parts/ruban/templates/front-page.php:47
+#: inc/modules/ruban/front.php:171 template-parts/ruban/home/today.php:24
 #, php-format
 msgid "Nothing can reach %1$s {%2$s}"
 msgstr "لا هدية يمكن أن تصل إلى %1$s {%2$s}"
@@ -416,27 +418,26 @@ msgid "%1$sh %2$sm %3$ss"
 msgstr "%1$s س %2$s د %3$s ث"
 
 #. translators: %s: day ("today", "tomorrow")
-#. translators: %s: day ("Today", "Tomorrow", "Tuesday 22 December")
 #. translators: %s: when ("Today 13–16")
-#: inc/modules/ruban/front.php:213
-#: template-parts/ruban/templates/front-page.php:58
-#: template-parts/ruban/templates/front-page.php:133
+#. translators: %s: day ("Today", "Tomorrow", "Tuesday 22 December")
+#: inc/modules/ruban/front.php:213 template-parts/ruban/home/hero.php:107
+#: template-parts/ruban/home/today.php:35
 #, php-format
 msgid "Arrives %s"
 msgstr "يصل %s"
 
 #. translators: %s: first name
 #: inc/modules/ruban/front.php:215 inc/modules/ruban/home-moments.php:273
+#: template-parts/ruban/home/hero.php:99
 #: template-parts/ruban/home/moments.php:93
-#: template-parts/ruban/templates/front-page.php:125
+#: template-parts/ruban/pages/card-preview.php:24
 #, php-format
 msgid "A card for %s"
 msgstr "بطاقة لـ%s"
 
 #. translators: 1: number of gifts, 2: first name, 3: day word ("today")
 #. translators: 1: number, 2: first name, 3: day word
-#: inc/modules/ruban/front.php:330
-#: template-parts/ruban/templates/front-page.php:50
+#: inc/modules/ruban/front.php:330 template-parts/ruban/home/today.php:27
 #, php-format
 msgid "%1$s can reach %2$s {%3$s}"
 msgid_plural "%1$s can reach %2$s {%3$s}"
@@ -449,8 +450,7 @@ msgstr[5] "%1$s هدية يمكن أن تصل إلى %2$s {%3$s}"
 
 #. translators: 1: number of gifts, 2: day word, 3: area or city
 #. translators: 1: number, 2: day word, 3: area or city
-#: inc/modules/ruban/front.php:332
-#: template-parts/ruban/templates/front-page.php:53
+#: inc/modules/ruban/front.php:332 template-parts/ruban/home/today.php:30
 #, php-format
 msgid "%1$s can arrive {%2$s} in %3$s"
 msgid_plural "%1$s can arrive {%2$s} in %3$s"
@@ -475,9 +475,8 @@ msgstr[4] "%s هدية يمكن أن تصل في الوقت"
 msgstr[5] "%s هدية يمكن أن تصل في الوقت"
 
 #. translators: %s: number of gifts
-#: inc/modules/ruban/front.php:336
+#: inc/modules/ruban/front.php:336 template-parts/ruban/home/hero.php:72
 #: template-parts/ruban/layout/send-dialog.php:18
-#: template-parts/ruban/templates/front-page.php:98
 #, php-format
 msgid "Show me the %s gift"
 msgid_plural "Show me the %s gifts"
@@ -534,6 +533,7 @@ msgid "QR code to download the app"
 msgstr "رمز QR لتنزيل التطبيق"
 
 #: inc/modules/ruban/home-app.php:100 inc/modules/ruban/layout.php:207
+#: template-parts/ruban/pages/product-for.php:24
 msgid "their name"
 msgstr "اسمه"
 
@@ -542,10 +542,12 @@ msgid "anything"
 msgstr "أي شيء"
 
 #: inc/modules/ruban/home-app.php:102 inc/modules/ruban/layout.php:209
+#: template-parts/ruban/pages/product-for.php:25
 msgid "which area"
 msgstr "أي حي"
 
 #: inc/modules/ruban/home-app.php:103 inc/modules/ruban/layout.php:210
+#: template-parts/ruban/pages/product-for.php:26
 msgid "which day"
 msgstr "أي يوم"
 
@@ -588,8 +590,13 @@ msgstr[4] "%1$s هدية %2$s"
 msgstr[5] "%1$s هدية %2$s"
 
 #. translators: 1: characters written, 2: the most allowed ("68 / 250")
-#: inc/modules/ruban/home-moments.php:268
+#. translators: 1: characters typed, 2: the most allowed ("68 / 250")
+#. translators: 1: characters written, 2: the most allowed ("68 / 250")
+#. translators: 1: characters typed, 2: the most allowed ("68 / 250")
+#: inc/modules/ruban/home-moments.php:268 inc/modules/ruban/pages.php:51
 #: template-parts/ruban/home/moments.php:101
+#: template-parts/ruban/pages/card-field.php:36
+#: template-parts/ruban/pages/card-preview.php:33
 #, php-format
 msgid "%1$s / %2$s"
 msgstr "%1$s / %2$s"
@@ -609,9 +616,8 @@ msgstr "أُضيفت البطاقة"
 msgid "Write my own"
 msgstr "سأكتب بنفسي"
 
-#: inc/modules/ruban/home-moments.php:274
+#: inc/modules/ruban/home-moments.php:274 template-parts/ruban/home/hero.php:99
 #: template-parts/ruban/home/moments.php:93
-#: template-parts/ruban/templates/front-page.php:125
 msgid "A card"
 msgstr "بطاقة"
 
@@ -719,9 +725,8 @@ msgstr[3] "يُعرض %1$s من %2$s"
 msgstr[4] "يُعرض %1$s من %2$s"
 msgstr[5] "يُعرض %1$s من %2$s"
 
-#: inc/modules/ruban/layout.php:65
+#: inc/modules/ruban/layout.php:65 template-parts/ruban/home/hero.php:54
 #: template-parts/ruban/layout/send-dialog.php:15
-#: template-parts/ruban/templates/front-page.php:80
 msgid "Send flowers"
 msgstr "أرسل ورودًا"
 
@@ -783,6 +788,82 @@ msgstr "ملاحظة لمديري المتجر"
 msgid "Only you see this note"
 msgstr "أنت فقط ترى هذه الملاحظة"
 
+#: inc/modules/ruban/pages.php:52
+msgid "Saving…"
+msgstr "جارٍ الحفظ…"
+
+#: inc/modules/ruban/pages.php:53
+msgid "Saved for the checkout"
+msgstr "محفوظة لإتمام الطلب"
+
+#: inc/modules/ruban/pages.php:54
+msgid "Not saved. Type again to retry."
+msgstr "لم تُحفظ. اكتب مجددًا لإعادة المحاولة."
+
+#. translators: 1: day and hours ("tomorrow, 10–13 h"), 2: area
+#: inc/modules/ruban/pages.php:317
+#, php-format
+msgid "The earliest it can arrive is %1$s in %2$s"
+msgstr "أقرب موعد يمكن أن تصل فيه: %1$s في %2$s"
+
+#. translators: 1: day and hours ("today, 13–16 h"), 2: area
+#: inc/modules/ruban/pages.php:320
+#, php-format
+msgid "Arrives %1$s in %2$s"
+msgstr "تصل %1$s في %2$s"
+
+#: inc/modules/ruban/pages.php:505
+msgid "Product not found."
+msgstr "المنتج غير موجود."
+
+#. translators: %s: first name
+#: inc/modules/ruban/pages.php:530
+#, php-format
+msgid "This gift for %s"
+msgstr "هذه الهدية لـ%s"
+
+#: inc/modules/ruban/pages.php:530
+msgid "This gift"
+msgstr "هذه الهدية"
+
+#: inc/modules/ruban/pages.php:531
+msgid "We can’t deliver it in the next two weeks there. Try another area."
+msgstr "لا يمكننا توصيلها إلى هناك خلال الأسبوعين القادمين. جرّب منطقة أخرى."
+
+#. translators: %s: delivery fee
+#: inc/modules/ruban/pages.php:532
+#, php-format
+msgid "Delivery %s"
+msgstr "التوصيل %s"
+
+#: inc/modules/ruban/pages.php:544 inc/modules/ruban/pages.php:550
+msgid "Please reload the page and try again."
+msgstr "يُرجى إعادة تحميل الصفحة والمحاولة مجددًا."
+
+#: inc/modules/ruban/pages.php:645
+msgid "Tied in the same ribbon"
+msgstr "مربوطة بالشريط نفسه"
+
+#: inc/modules/ruban/pages.php:646
+msgid "Pairs well {with it}"
+msgstr "يليق {بها}"
+
+#: inc/modules/ruban/pages.php:653
+msgid "Gifts that pair well"
+msgstr "هدايا تليق بها"
+
+#. translators: %s: price
+#: inc/modules/ruban/pages.php:684
+#, php-format
+msgid "Add with a card · %s"
+msgstr "أضف مع بطاقة · %s"
+
+#. translators: %s: price
+#: inc/modules/ruban/pages.php:686
+#, php-format
+msgid "Add to the bag · %s"
+msgstr "أضف إلى السلة · %s"
+
 #: template-parts/ruban/home/app.php:19
 msgid "App section: shows once a store link is set in Flora Admin › App."
 msgstr "قسم التطبيق: يظهر بمجرد إضافة رابط متجر في Flora Admin › التطبيق."
@@ -826,6 +907,30 @@ msgstr "رقم %s:"
 #: template-parts/ruban/home/flash.php:98
 msgid "Code:"
 msgstr "الرمز:"
+
+#. translators: %s: time ("15:00")
+#: template-parts/ruban/home/hero.php:57
+#, php-format
+msgid "same day until %s"
+msgstr "في اليوم نفسه حتى %s"
+
+#. translators: %s: number of products
+#: template-parts/ruban/home/hero.php:74
+#, php-format
+msgid "or browse all %s"
+msgstr "أو تصفّح الـ%s كلها"
+
+#: template-parts/ruban/home/hero.php:77
+msgid "Your answers fill in checkout for you:"
+msgstr "إجاباتك تملأ صفحة الطلب عنك:"
+
+#: template-parts/ruban/home/hero.php:77
+msgid "recipient, area, time slot and the card."
+msgstr "المُرسَل إليه والحي والموعد والبطاقة."
+
+#: template-parts/ruban/home/hero.php:79
+msgid "Flowers, tied with a {ribbon}"
+msgstr "ورود، مربوطة {بشريطة}"
 
 #: template-parts/ruban/home/moments.php:46
 msgid "Or start from what you want to say"
@@ -1014,6 +1119,14 @@ msgstr "اختر حسب {ما بداخلها}"
 msgid "Tied on one ribbon. Tap a tag to open its collection."
 msgstr "مربوطة على شريط واحد. المس بطاقة لفتح مجموعتها."
 
+#: template-parts/ruban/home/today.php:49
+msgid "Same-day orders close in"
+msgstr "تُغلق طلبات اليوم بعد"
+
+#: template-parts/ruban/home/today.php:54
+msgid "Gifts that can arrive"
+msgstr "الهدايا التي يمكن أن تصل"
+
 #: template-parts/ruban/layout/footer.php:33
 msgid "Seasonal notes"
 msgstr "رسائل الموسم"
@@ -1033,37 +1146,251 @@ msgid "Main"
 msgstr "الرئيسية"
 
 #: template-parts/ruban/layout/header.php:70
+#: template-parts/ruban/templates/404.php:26
 msgid "Roses, a vase, chocolates…"
 msgstr "ورود، مزهرية، شوكولاتة…"
 
-#. translators: %s: time ("15:00")
-#: template-parts/ruban/templates/front-page.php:83
+#. translators: %s: first name
+#: template-parts/ruban/pages/card-field.php:26
 #, php-format
-msgid "same day until %s"
-msgstr "في اليوم نفسه حتى %s"
+msgid "The card for %s"
+msgstr "البطاقة لـ%s"
 
-#. translators: %s: number of products
-#: template-parts/ruban/templates/front-page.php:100
+#: template-parts/ruban/pages/card-field.php:30
+msgid "(optional, written by hand)"
+msgstr "(اختيارية، تُكتب باليد)"
+
+#: template-parts/ruban/pages/card-field.php:32
+msgid "A few words to go with the flowers…"
+msgstr "كلمات قليلة ترافق الورود…"
+
+#: template-parts/ruban/pages/card-field.php:34
+#: template-parts/ruban/pages/card-preview.php:31
+msgid "Use this line:"
+msgstr "استخدم هذه العبارة:"
+
+#: template-parts/ruban/pages/card-field.php:36
+msgid "You can change it at the checkout."
+msgstr "يمكنك تغييرها عند إتمام الطلب."
+
+#: template-parts/ruban/pages/card-preview.php:29
+msgid "Write a few words, we write them by hand…"
+msgstr "اكتب كلمات قليلة، ونكتبها نحن باليد…"
+
+#. translators: %s: number of notes
+#: template-parts/ruban/pages/comments.php:18
 #, php-format
-msgid "or browse all %s"
-msgstr "أو تصفّح الـ%s كلها"
+msgid "%s note from a {reader}"
+msgid_plural "%s notes from {readers}"
+msgstr[0] "لا ملاحظات من {القرّاء}"
+msgstr[1] "ملاحظة واحدة من {قارئ}"
+msgstr[2] "ملاحظتان من {القرّاء}"
+msgstr[3] "%s ملاحظات من {القرّاء}"
+msgstr[4] "%s ملاحظة من {القرّاء}"
+msgstr[5] "%s ملاحظة من {القرّاء}"
 
-#: template-parts/ruban/templates/front-page.php:103
-msgid "Your answers fill in checkout for you:"
-msgstr "إجاباتك تملأ صفحة الطلب عنك:"
+#: template-parts/ruban/pages/comments.php:33
+msgid "Your note is waiting to be approved."
+msgstr "ملاحظتك بانتظار الموافقة."
 
-#: template-parts/ruban/templates/front-page.php:103
-msgid "recipient, area, time slot and the card."
-msgstr "المُرسَل إليه والحي والموعد والبطاقة."
+#: template-parts/ruban/pages/comments.php:66
+msgid "Remember my name and email on this browser."
+msgstr "تذكّر اسمي وبريدي الإلكتروني على هذا المتصفح."
 
-#: template-parts/ruban/templates/front-page.php:105
-msgid "Flowers, tied with a {ribbon}"
-msgstr "ورود، مربوطة {بشريطة}"
+#: template-parts/ruban/pages/page.php:27
+#: template-parts/ruban/pages/page.php:29
+msgid "Contents"
+msgstr "المحتويات"
 
-#: template-parts/ruban/templates/front-page.php:149
-msgid "Same-day orders close in"
-msgstr "تُغلق طلبات اليوم بعد"
+#: template-parts/ruban/pages/product-for.php:32
+msgid "Sending it?"
+msgstr "تريد إرسالها؟"
 
-#: template-parts/ruban/templates/front-page.php:154
-msgid "Gifts that can arrive"
-msgstr "الهدايا التي يمكن أن تصل"
+#: template-parts/ruban/pages/product-for.php:33
+msgid "Who is it {for}, where and when?"
+msgstr "{لمن} هي، وأين ومتى؟"
+
+#: template-parts/ruban/pages/product-for.php:39
+msgid "Three answers and we tell you when it can arrive. They fill in the checkout too."
+msgstr "ثلاث إجابات ونخبرك متى يمكن أن تصل. وتملأ بيانات الطلب أيضًا."
+
+#: template-parts/ruban/pages/product-for.php:45
+msgid "Change the answers"
+msgstr "غيّر الإجابات"
+
+#: template-parts/ruban/templates/404.php:21
+msgid "This ribbon came {undone}"
+msgstr "انفكّ {هذا الشريط}"
+
+#: template-parts/ruban/templates/404.php:22
+msgid "The page you were looking for has moved or is no longer here. Search for a flower, or start again from the sentence."
+msgstr "الصفحة التي تبحث عنها انتقلت أو لم تعد موجودة. ابحث عن وردة، أو ابدأ من جديد بالجملة."
+
+#: template-parts/ruban/templates/404.php:33
+#: template-parts/ruban/woocommerce/cart/cart-empty.php:26
+msgid "Browse every gift"
+msgstr "تصفّح كل الهدايا"
+
+#. translators: %s: number of stories
+#: template-parts/ruban/templates/index.php:36
+#, php-format
+msgid "%s story"
+msgid_plural "%s stories"
+msgstr[0] "لا قصص"
+msgstr[1] "قصة واحدة"
+msgstr[2] "قصتان"
+msgstr[3] "%s قصص"
+msgstr[4] "%s قصة"
+msgstr[5] "%s قصة"
+
+#: template-parts/ruban/templates/index.php:59
+msgid "Newer stories"
+msgstr "قصص أحدث"
+
+#: template-parts/ruban/templates/index.php:60
+msgid "Older stories"
+msgstr "قصص أقدم"
+
+#: template-parts/ruban/templates/index.php:65
+msgid "No stories here yet."
+msgstr "لا قصص هنا بعد."
+
+#. translators: 1: number of results, 2: search words
+#: template-parts/ruban/templates/search.php:35
+#, php-format
+msgid "%1$s result for {%2$s}"
+msgid_plural "%1$s results for {%2$s}"
+msgstr[0] "لا نتائج لـ{%2$s}"
+msgstr[1] "نتيجة واحدة لـ{%2$s}"
+msgstr[2] "نتيجتان لـ{%2$s}"
+msgstr[3] "%1$s نتائج لـ{%2$s}"
+msgstr[4] "%1$s نتيجة لـ{%2$s}"
+msgstr[5] "%1$s نتيجة لـ{%2$s}"
+
+#. translators: %s: search words
+#: template-parts/ruban/templates/search.php:37
+#, php-format
+msgid "Nothing for {%s}"
+msgstr "لا شيء لـ{%s}"
+
+#: template-parts/ruban/templates/search.php:49
+msgid "Gifts"
+msgstr "الهدايا"
+
+#: template-parts/ruban/templates/search.php:54
+msgid "Stories and pages"
+msgstr "القصص والصفحات"
+
+#: template-parts/ruban/woocommerce/cart/cart-empty.php:19
+msgid "Nothing to {tie} yet"
+msgstr "لا شيء {لنربطه} بعد"
+
+#: template-parts/ruban/woocommerce/cart/cart-empty.php:20
+msgid "Tell us who the flowers are for and when, and we show what can arrive then."
+msgstr "أخبرنا لمن الورود ومتى، ونريك ما يمكن أن يصل في ذلك الوقت."
+
+#. translators: %s: number of gifts in the basket
+#: template-parts/ruban/woocommerce/cart/cart.php:32
+#, php-format
+msgid "%s gift, ready to {tie}"
+msgid_plural "%s gifts, ready to {tie}"
+msgstr[0] "لا هدايا بعد، {لنربطها}"
+msgstr[1] "هدية واحدة، جاهزة {للربط}"
+msgstr[2] "هديتان، جاهزتان {للربط}"
+msgstr[3] "%s هدايا، جاهزة {للربط}"
+msgstr[4] "%s هدية، جاهزة {للربط}"
+msgstr[5] "%s هدية، جاهزة {للربط}"
+
+#: template-parts/ruban/woocommerce/cart/cart.php:163
+msgid "Change the area or the day"
+msgstr "غيّر المنطقة أو اليوم"
+
+#: template-parts/ruban/woocommerce/cart/cart.php:163
+msgid "Choose the area and the day"
+msgstr "اختر المنطقة واليوم"
+
+#: template-parts/ruban/woocommerce/cart/cart.php:192
+msgid "Delivered together"
+msgstr "تُوصَل معًا"
+
+#: template-parts/ruban/woocommerce/cart/cart.php:196
+msgid "Gifts to add"
+msgstr "هدايا للإضافة"
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php:25
+msgid "Your order is {received}"
+msgstr "وصلنا {طلبك}"
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php:34
+msgid "Not paid"
+msgstr "لم يُدفع"
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php:35
+msgid "The payment {didn’t go through}"
+msgstr "لم {يتم الدفع}"
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php:36
+msgid "Your bank declined the payment, so the order is not confirmed yet. You can try again."
+msgstr "رفض مصرفك الدفع، لذلك لم يُؤكَّد الطلب بعد. يمكنك المحاولة مرة أخرى."
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php:37
+msgid "Pay again"
+msgstr "ادفع مرة أخرى"
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php:53
+msgid "Received: we have your order and your card."
+msgstr "تم الاستلام: وصلنا طلبك وبطاقتك."
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php:54
+msgid "Prepared: a florist ties the bouquet on the day it leaves."
+msgstr "قيد التحضير: ينسّق أحد بائعي الزهور الباقة في يوم خروجها."
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php:55
+msgid "Out for delivery: on its way, by hand."
+msgstr "قيد التوصيل: في الطريق، يُحمل باليد."
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php:56
+msgid "Delivered: at the door."
+msgstr "تم التسليم: عند الباب."
+
+#. translators: %s: the recipient's first name
+#: template-parts/ruban/woocommerce/checkout/thankyou.php:71
+#, php-format
+msgid "Tied and on its way to {%s}"
+msgstr "رُبطت وهي في طريقها إلى {%s}"
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php:72
+msgid "Tied and on its {way}"
+msgstr "رُبطت وهي {في الطريق}"
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php:89
+msgid "We have your order and your card. We write the card by hand and tell you when the flowers leave."
+msgstr "وصلنا طلبك وبطاقتك. نكتب البطاقة باليد ونخبرك حين تخرج الورود."
+
+#. translators: %s: email address
+#: template-parts/ruban/woocommerce/checkout/thankyou.php:91
+#, php-format
+msgid "A copy is on its way to %s."
+msgstr "نسخة في طريقها إلى %s."
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php:138
+msgid "What happens next"
+msgstr "ما يحدث بعد ذلك"
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php:148
+msgid "Follow the order"
+msgstr "تتبّع الطلب"
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php:150
+msgid "Send more flowers"
+msgstr "أرسل ورودًا أخرى"
+
+#: template-parts/ruban/woocommerce/single-product.php:56
+msgid "Other views"
+msgstr "صور أخرى"
+
+#. translators: 1: view number, 2: product name
+#: template-parts/ruban/woocommerce/single-product.php:63
+#, php-format
+msgid "View %1$d of %2$s"
+msgstr "الصورة %1$d من %2$s"
