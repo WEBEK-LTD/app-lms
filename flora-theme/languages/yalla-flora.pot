@@ -6486,7 +6486,7 @@ msgid "Ways to pay shown"
 msgstr ""
 
 #: inc/modules/layout/admin.php:352
-msgid "From WooCommerce: a card gateway such as Stripe shows the Visa and Mastercard marks, and cash on delivery shows only while it is switched on in WooCommerce › Settings › Payments."
+msgid "From WooCommerce: a card gateway such as Stripe shows the Visa and Mastercard marks. Cash on delivery is never shown in the footer."
 msgstr ""
 
 #: inc/modules/layout/admin.php:354
@@ -6505,7 +6505,7 @@ msgstr ""
 msgid "Payment marks"
 msgstr ""
 
-#: inc/modules/layout/admin.php:338 inc/modules/layout/components.php:298
+#: inc/modules/demo/import-site.php:412 inc/modules/i18n/locale.php:497
 msgid "Cash on delivery"
 msgstr ""
 

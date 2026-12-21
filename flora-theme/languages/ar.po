@@ -6546,8 +6546,8 @@ msgid "Ways to pay shown"
 msgstr "طرق الدفع المعروضة"
 
 #: inc/modules/layout/admin.php:352
-msgid "From WooCommerce: a card gateway such as Stripe shows the Visa and Mastercard marks, and cash on delivery shows only while it is switched on in WooCommerce › Settings › Payments."
-msgstr "من WooCommerce: بوابة الدفع بالبطاقات مثل Stripe تُظهر شعارَي Visa وMastercard، والدفع عند الاستلام لا يظهر إلا وهو مفعّل في WooCommerce › الإعدادات › المدفوعات."
+msgid "From WooCommerce: a card gateway such as Stripe shows the Visa and Mastercard marks. Cash on delivery is never shown in the footer."
+msgstr "من WooCommerce: بوابة الدفع بالبطاقات مثل Stripe تُظهر شعارَي Visa وMastercard. الدفع عند الاستلام لا يظهر في الفوتر أبدًا."
 
 #: inc/modules/layout/admin.php:354
 msgid "What WooCommerce takes"
@@ -6565,7 +6565,7 @@ msgstr "تظهر عند اختيار «الشعارات المحددة بالأ�
 msgid "Payment marks"
 msgstr "شعارات الدفع"
 
-#: inc/modules/layout/admin.php:338 inc/modules/layout/components.php:298
+#: inc/modules/demo/import-site.php:412 inc/modules/i18n/locale.php:497
 msgid "Cash on delivery"
 msgstr "الدفع عند الاستلام"
 

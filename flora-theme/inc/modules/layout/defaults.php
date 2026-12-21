@@ -145,7 +145,7 @@ function yf_layout_defaults( $d ) {
 			'footer.hours'                 => '',
 			'footer.social'                => true,
 			'footer.payments_from'         => 'shop',
-			'footer.payments'              => array( 'visa', 'mastercard', 'apple-pay', 'cash' ),
+			'footer.payments'              => array( 'visa', 'mastercard', 'apple-pay' ),
 			'footer.legal'                 => true,
 			'footer.copyright'             => '© {year} {site}. All rights reserved.',
 			'footer.copyright@fr'          => '© {year} {site}. Tous droits réservés.',

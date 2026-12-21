@@ -286,9 +286,9 @@ function yf_layout_socials( $args = array() ) {
 }
 
 /**
- * Whether a WooCommerce gateway takes bank cards, going by its id: Stripe,
- * WooPayments, CMI, Payzone, YouCan Pay, Paymob, and the card gateways of
- * PayPal, Square, Braintree, Mollie, Checkout.com and the like.
+ * Whether a WooCommerce gateway takes bank cards, going by its id: Stripe
+ * (any Stripe plugin), WooPayments, CMI, Payzone, YouCan Pay, Paymob, and the
+ * card gateways of PayPal, Square, Braintree, Mollie, Checkout.com and the like.
  *
  * @param string $id Gateway id.
  * @return bool
@@ -296,6 +296,7 @@ function yf_layout_socials( $args = array() ) {
 function yf_payment_is_card_gateway( $id ) {
 	$id   = strtolower( (string) $id );
 	$card = in_array( $id, array( 'stripe', 'woocommerce_payments', 'cmi', 'payzone', 'youcanpay', 'paymob' ), true )
+		|| false !== strpos( $id, 'stripe' )
 		|| (bool) preg_match( '/credit[_-]?card|(^|[_-])(cards?|cc)([_-]|$)/', $id );
 	/**
 	 * Filters whether a payment gateway shows the card marks in the footer.
@@ -307,20 +308,39 @@ function yf_payment_is_card_gateway( $id ) {
 }
 
 /**
- * The ways to pay that the footer shows. By default, what WooCommerce really
- * offers at checkout: a card gateway shows the Visa and Mastercard marks,
- * cash on delivery shows only while it is switched on, any other gateway
- * shows its own title. Without WooCommerce, or when the owner picks the
- * marks by hand (Flora Admin › Footer › Bottom row), the marks ticked there.
+ * Is this payment gateway cash on delivery (WooCommerce's own "cod", or a
+ * plugin's cash gateway)? The footer never shows it.
  *
- * @return array<int,array{0:string,1:string}> [ key: visa | mastercard | apple-pay | cash | text, label ].
+ * @param string $id Gateway id.
+ * @return bool
+ */
+function yf_payment_is_cash_gateway( $id ) {
+	$id   = strtolower( (string) $id );
+	$cash = 'cod' === $id || (bool) preg_match( '/(^|[_-])(cod|cash)([_-]|$)|cash[_-]?on[_-]?delivery|cashondelivery/', $id );
+	/**
+	 * Filters whether a payment gateway counts as cash on delivery (never shown in the footer).
+	 *
+	 * @param bool   $cash Cash on delivery.
+	 * @param string $id   Gateway id.
+	 */
+	return (bool) apply_filters( 'yf_payment_cash_gateway', $cash, $id );
+}
+
+/**
+ * The ways to pay that the footer shows. By default, what WooCommerce really
+ * offers at checkout: a card gateway shows the Visa and Mastercard marks and
+ * any other gateway shows its own title. Cash on delivery is never shown in
+ * the footer, even while it is switched on. Without WooCommerce, or when the
+ * owner picks the marks by hand (Flora Admin › Footer › Bottom row), the
+ * marks ticked there.
+ *
+ * @return array<int,array{0:string,1:string}> [ key: visa | mastercard | apple-pay | text, label ].
  */
 function yf_payment_marks() {
 	$labels = array(
 		'visa'       => 'Visa',
 		'mastercard' => 'Mastercard',
 		'apple-pay'  => 'Apple Pay',
-		'cash'       => __( 'Cash on delivery', 'yalla-flora' ),
 	);
 	$cards = array();
 	$rest  = array();
@@ -331,13 +351,14 @@ function yf_payment_marks() {
 			}
 			$id    = (string) ( $g->id ?? $key );
 			$title = trim( wp_strip_all_tags( html_entity_decode( (string) $g->get_title(), ENT_QUOTES, 'UTF-8' ) ) );
+			if ( yf_payment_is_cash_gateway( $id ) ) {
+				continue;
+			}
 			if ( yf_payment_is_card_gateway( $id ) ) {
 				$cards = array(
 					array( 'visa', $labels['visa'] ),
 					array( 'mastercard', $labels['mastercard'] ),
 				);
-			} elseif ( 'cod' === $id ) {
-				$rest['cash'] = array( 'cash', '' !== $title ? $title : $labels['cash'] );
 			} elseif ( '' !== $title ) {
 				$rest[ 'text:' . $title ] = array( 'text', $title );
 			}
@@ -364,7 +385,7 @@ function yf_layout_payments() {
 			$items .= '<li class="yf-pay__t">' . esc_html( $m[1] ) . '</li>';
 			continue;
 		}
-		$items .= '<li title="' . esc_attr( $m[1] ) . '">' . yf_icon( 'f-' . $m[0], 'cash' === $m[0] ? 22 : 34 ) . '<span class="screen-reader-text">' . esc_html( $m[1] ) . '</span></li>';
+		$items .= '<li title="' . esc_attr( $m[1] ) . '">' . yf_icon( 'f-' . $m[0], 34 ) . '<span class="screen-reader-text">' . esc_html( $m[1] ) . '</span></li>';
 	}
 	return '' === $items ? '' : '<ul class="yf-pay" aria-label="' . esc_attr__( 'Payment methods', 'yalla-flora' ) . '">' . $items . '</ul>';
 }

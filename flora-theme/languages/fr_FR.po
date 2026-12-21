@@ -6494,8 +6494,8 @@ msgid "Ways to pay shown"
 msgstr "Moyens de paiement affichés"
 
 #: inc/modules/layout/admin.php:352
-msgid "From WooCommerce: a card gateway such as Stripe shows the Visa and Mastercard marks, and cash on delivery shows only while it is switched on in WooCommerce › Settings › Payments."
-msgstr "Depuis WooCommerce : une passerelle de carte comme Stripe affiche les logos Visa et Mastercard, et le paiement à la livraison n’apparaît que s’il est activé dans WooCommerce › Réglages › Paiements."
+msgid "From WooCommerce: a card gateway such as Stripe shows the Visa and Mastercard marks. Cash on delivery is never shown in the footer."
+msgstr "Depuis WooCommerce : une passerelle de carte comme Stripe affiche les logos Visa et Mastercard. Le paiement à la livraison n’apparaît jamais dans le pied de page."
 
 #: inc/modules/layout/admin.php:354
 msgid "What WooCommerce takes"
@@ -6513,7 +6513,7 @@ msgstr "Affichés si « Les logos cochés ci-dessous » est choisi, ou si WooCom
 msgid "Payment marks"
 msgstr "Moyens de paiement"
 
-#: inc/modules/layout/admin.php:338 inc/modules/layout/components.php:298
+#: inc/modules/demo/import-site.php:412 inc/modules/i18n/locale.php:497
 msgid "Cash on delivery"
 msgstr "Paiement à la livraison"
 

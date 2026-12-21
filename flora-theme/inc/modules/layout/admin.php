@@ -349,7 +349,7 @@ function yf_layout_admin_views() {
 									'key'     => 'footer.payments_from',
 									'type'    => 'select',
 									'label'   => __( 'Ways to pay shown', 'yalla-flora' ),
-									'desc'    => __( 'From WooCommerce: a card gateway such as Stripe shows the Visa and Mastercard marks, and cash on delivery shows only while it is switched on in WooCommerce › Settings › Payments.', 'yalla-flora' ),
+									'desc'    => __( 'From WooCommerce: a card gateway such as Stripe shows the Visa and Mastercard marks. Cash on delivery is never shown in the footer.', 'yalla-flora' ),
 									'options' => array(
 										'shop'   => __( 'What WooCommerce takes', 'yalla-flora' ),
 										'manual' => __( 'The marks ticked below', 'yalla-flora' ),
@@ -364,7 +364,6 @@ function yf_layout_admin_views() {
 										'visa'       => 'Visa',
 										'mastercard' => 'Mastercard',
 										'apple-pay'  => 'Apple Pay',
-										'cash'       => __( 'Cash on delivery', 'yalla-flora' ),
 									),
 								),
 								array( 'key' => 'footer.legal', 'type' => 'toggle', 'label' => __( 'Legal links', 'yalla-flora' ), 'desc' => __( 'The menu in the “Legal links” location.', 'yalla-flora' ) ),

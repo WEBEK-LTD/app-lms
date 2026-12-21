@@ -38,8 +38,8 @@ function yf_rb_footer_newsletter_on() {
 
 /**
  * The ways to pay the shop takes, as the shared footer shows them
- * (yf_payment_marks(): card marks for a card gateway such as Stripe, cash
- * on delivery only while it is on, other gateways by their titles).
+ * (yf_payment_marks(): card marks for a card gateway such as Stripe, other
+ * gateways by their titles, never cash on delivery).
  *
  * @return array<int,array{0:string,1:string}> [ key, label ].
  */
