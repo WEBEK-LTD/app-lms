@@ -45,7 +45,7 @@ function yf_sections_yalla_control( array $c ) {
 		'label'   => (string) $c['label'],
 		'default' => yf_sections_yalla_default( $c, $c['default'] ),
 	);
-	if ( '' !== (string) $c['help'] ) {
+	if ( '' !== (string) ( $c['help'] ?? '' ) ) {
 		$out['help'] = (string) $c['help'];
 	}
 	if ( 'select' === $c['type'] ) {

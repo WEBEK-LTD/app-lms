@@ -678,6 +678,134 @@ msgstr "Les cadeaux qui peuvent arriver"
 
 # Ruban pages
 
+#: inc/modules/ruban/editors.php
+msgid "Ruban sentence and hero"
+msgstr "Ruban : la phrase et le bouquet vedette"
+
+#: inc/modules/ruban/editors.php
+msgid "The send sentence the visitor completes, the live count in its seal, and the hero product in a leaf tied with a bow."
+msgstr "La phrase d’envoi que le visiteur complète, le compte en direct dans son sceau, et le bouquet vedette dans une feuille nouée d’un ruban."
+
+#: inc/modules/ruban/editors.php
+msgid "Ruban arriving today"
+msgstr "Ruban : livrés aujourd’hui"
+
+#: inc/modules/ruban/editors.php
+msgid "What can reach the recipient on the chosen day, with the same-day countdown, as a rail of leaf cards."
+msgstr "Ce qui peut parvenir au destinataire le jour choisi, avec le compte à rebours du jour même, en une rangée de cartes-feuilles."
+
+#: inc/modules/ruban/editors.php
+msgid "Ruban moments and the card"
+msgstr "Ruban : les moments et la carte"
+
+#: inc/modules/ruban/editors.php
+msgid "The occasions as phrases to say, with their real counts, and the card that writes itself."
+msgstr "Les occasions en phrases à dire, avec leurs vrais nombres, et la carte qui s’écrit toute seule."
+
+#: inc/modules/ruban/editors.php
+msgid "Ruban collection tags"
+msgstr "Ruban : étiquettes des collections"
+
+#: inc/modules/ruban/editors.php
+msgid "The collections as paper gift tags hanging from a satin ribbon, with their real counts."
+msgstr "Les collections en étiquettes cadeau de papier suspendues à un ruban de satin, avec leurs vrais nombres."
+
+#: inc/modules/ruban/editors.php
+msgid "Ruban flash band and offers"
+msgstr "Ruban : bandeau flash et offres"
+
+#: inc/modules/ruban/editors.php
+msgid "The flash sale on a satin band with its countdown and products, and the offers as paper cards. Hidden when there is nothing."
+msgstr "La vente flash sur un bandeau de satin avec son compte à rebours et ses produits, et les offres en cartes de papier. Masqué quand il n’y a rien."
+
+#: inc/modules/ruban/editors.php
+msgid "Ruban best sellers"
+msgstr "Ruban : meilleures ventes"
+
+#: inc/modules/ruban/editors.php
+msgid "The three most sent gifts on hatbox pedestals, then the next six."
+msgstr "Les trois cadeaux les plus envoyés sur des socles en boîte à chapeau, puis les six suivants."
+
+#: inc/modules/ruban/editors.php
+msgid "Ruban all gifts"
+msgstr "Ruban : tous les cadeaux"
+
+#: inc/modules/ruban/editors.php
+msgid "Every gift in leaf cards, with filter chips, sorting by arrival and the pull tab that loads more."
+msgstr "Tous les cadeaux en cartes-feuilles, avec les filtres, le tri par arrivée et la languette qui en charge davantage."
+
+#: inc/modules/ruban/editors.php
+msgid "Hero product (ID)"
+msgstr "Bouquet vedette (ID)"
+
+#: inc/modules/ruban/editors.php
+msgid "Empty: Design › Ruban, else the flowers that can arrive soonest for the visitor’s answers."
+msgstr "Vide : Design › Ruban, sinon les fleurs qui peuvent arriver le plus tôt selon les réponses du visiteur."
+
+#: inc/modules/ruban/editors.php
+msgid "The sentence"
+msgstr "La phrase"
+
+#: inc/modules/ruban/editors.php
+msgid "Keep {name}, {moment}, {area} and {when}. Empty: Design › Ruban, else the translated default."
+msgstr "Gardez {name}, {moment}, {area} et {when}. Vide : Design › Ruban, sinon la phrase traduite par défaut."
+
+#: inc/modules/ruban/editors.php
+msgid "Example names, comma-separated"
+msgstr "Prénoms d’exemple, séparés par des virgules"
+
+#: inc/modules/ruban/editors.php
+msgid "Typed one after the other in the empty name. Empty: Design › Ruban."
+msgstr "Tapés l’un après l’autre dans le prénom vide. Vide : Design › Ruban."
+
+#: inc/modules/ruban/editors.php
+msgid "Collections (category IDs, comma-separated)"
+msgstr "Collections (ID de catégories, séparés par des virgules)"
+
+#: inc/modules/ruban/editors.php
+msgid "Up to eight. Empty: Design › Ruban, else the eight largest collections."
+msgstr "Jusqu’à huit. Vide : Design › Ruban, sinon les huit plus grandes collections."
+
+#: inc/modules/ruban/editors.php
+msgid "With no flash sale"
+msgstr "Sans vente flash"
+
+#: inc/modules/ruban/editors.php
+msgid "As in Design › Ruban"
+msgstr "Comme dans Design › Ruban"
+
+#: inc/modules/ruban/editors.php
+msgid "The strongest offer runs on the band"
+msgstr "La meilleure offre défile sur le bandeau"
+
+#: inc/modules/ruban/editors.php
+msgid "No band, only the offers"
+msgstr "Pas de bandeau, seulement les offres"
+
+#: inc/modules/ruban/editors.php
+msgid "Podium"
+msgstr "Podium"
+
+#: inc/modules/ruban/editors.php
+msgid "Sales, then the best sellers category"
+msgstr "Les ventes, puis la catégorie meilleures ventes"
+
+#: inc/modules/ruban/editors.php
+msgid "Sales only"
+msgstr "Les ventes seulement"
+
+#: inc/modules/ruban/editors.php
+msgid "The best sellers category only"
+msgstr "La catégorie meilleures ventes seulement"
+
+#: inc/modules/ruban/editors.php
+msgid "Products per pull"
+msgstr "Produits par chargement"
+
+#: inc/modules/ruban/editors.php
+msgid "Empty: Design › Ruban (24)."
+msgstr "Vide : Design › Ruban (24)."
+
 #: inc/modules/ruban/pages.php
 msgid "Saving…"
 msgstr "Enregistrement…"

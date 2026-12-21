@@ -1,0 +1,27 @@
+/* Ruban's sections placed with a builder (inc/modules/ruban/editors.php).
+ * Each widget is its own ribbon root, without the home's long run. Outside
+ * the Ruban template (.rb-ed--away) it carries Ruban's page: the lilac
+ * mist, the ink and the fonts. In a builder's canvas (.rb-ed--edit) every
+ * piece shows its final state. */
+.rb-ed { position: relative; overflow: clip; }
+.rb-ed--away { background: var(--rb-bg); color: var(--rb-ink); font-family: var(--rb-sans); -webkit-font-smoothing: antialiased; }
+.rb-ed--away a { color: inherit; }
+.rb-ed--away .screen-reader-text:not(:focus) { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.rb-ed--away bdi { unicode-bidi: isolate; }
+.rb-ed--edit *, .rb-ed--edit *::before, .rb-ed--edit *::after { animation-delay: -60s !important; animation-iteration-count: 1 !important; transition: none !important; }
+.rb-ed--edit .rb-petal { animation: none !important; }
+
+/* A section laid out for the full page width, in a narrower (boxed)
+ * builder container: the best sellers take their narrower layout. Ruban's
+ * sections are meant for full-width containers. */
+.rb-ed--best { container: rbed / inline-size; }
+@container rbed (max-width: 1400px) {
+	.rb-best__in { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); }
+	.rb-pod { transform: scale(.86); transform-origin: top left; }
+	html[dir="rtl"] .rb-pod { transform-origin: top right; }
+}
+@container rbed (max-width: 1180px) {
+	.rb-best__in { grid-template-columns: 1fr; }
+	.rb-pod { transform: none; max-width: 760px; margin-inline: auto; }
+	.rb-blist { margin-top: 40px; }
+}

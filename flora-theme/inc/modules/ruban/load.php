@@ -20,6 +20,7 @@ define( 'YF_RB_PARTS', 'ruban/' );
 
 require YF_RB_DIR . 'switch.php';
 require YF_RB_DIR . 'demo.php';
+require YF_RB_DIR . 'editors.php'; // The home's sections in the builders, on every template (docs/RUBAN.md §12).
 
 /**
  * Loads the rest of Ruban when it is the active template.

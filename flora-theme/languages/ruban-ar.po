@@ -730,6 +730,134 @@ msgstr "الهدايا التي يمكن أن تصل"
 
 # Ruban pages
 
+#: inc/modules/ruban/editors.php
+msgid "Ruban sentence and hero"
+msgstr "روبان: الجملة والمنتج البارز"
+
+#: inc/modules/ruban/editors.php
+msgid "The send sentence the visitor completes, the live count in its seal, and the hero product in a leaf tied with a bow."
+msgstr "جملة الإرسال التي يكملها الزائر، والعدد المباشر في ختمها، والمنتج البارز في ورقة معقودة بشريطة."
+
+#: inc/modules/ruban/editors.php
+msgid "Ruban arriving today"
+msgstr "روبان: يصل اليوم"
+
+#: inc/modules/ruban/editors.php
+msgid "What can reach the recipient on the chosen day, with the same-day countdown, as a rail of leaf cards."
+msgstr "ما يمكن أن يصل إلى المستلم في اليوم المختار، مع العد التنازلي لتوصيل اليوم نفسه، في شريط من بطاقات الأوراق."
+
+#: inc/modules/ruban/editors.php
+msgid "Ruban moments and the card"
+msgstr "روبان: المناسبات والبطاقة"
+
+#: inc/modules/ruban/editors.php
+msgid "The occasions as phrases to say, with their real counts, and the card that writes itself."
+msgstr "المناسبات في عبارات تُقال، مع أعدادها الحقيقية، والبطاقة التي تكتب نفسها."
+
+#: inc/modules/ruban/editors.php
+msgid "Ruban collection tags"
+msgstr "روبان: بطاقات المجموعات"
+
+#: inc/modules/ruban/editors.php
+msgid "The collections as paper gift tags hanging from a satin ribbon, with their real counts."
+msgstr "المجموعات في بطاقات هدايا ورقية معلقة بشريطة من الساتان، مع أعدادها الحقيقية."
+
+#: inc/modules/ruban/editors.php
+msgid "Ruban flash band and offers"
+msgstr "روبان: شريط العروض الخاطفة والعروض"
+
+#: inc/modules/ruban/editors.php
+msgid "The flash sale on a satin band with its countdown and products, and the offers as paper cards. Hidden when there is nothing."
+msgstr "التخفيض الخاطف على شريط من الساتان مع عده التنازلي ومنتجاته، والعروض في بطاقات ورقية. يُخفى عندما لا يوجد شيء."
+
+#: inc/modules/ruban/editors.php
+msgid "Ruban best sellers"
+msgstr "روبان: الأكثر مبيعًا"
+
+#: inc/modules/ruban/editors.php
+msgid "The three most sent gifts on hatbox pedestals, then the next six."
+msgstr "الهدايا الثلاث الأكثر إرسالًا على منصات علب القبعات، ثم الستة التالية."
+
+#: inc/modules/ruban/editors.php
+msgid "Ruban all gifts"
+msgstr "روبان: كل الهدايا"
+
+#: inc/modules/ruban/editors.php
+msgid "Every gift in leaf cards, with filter chips, sorting by arrival and the pull tab that loads more."
+msgstr "كل الهدايا في بطاقات الأوراق، مع رقائق التصفية والترتيب حسب الوصول واللسان الذي يحمّل المزيد."
+
+#: inc/modules/ruban/editors.php
+msgid "Hero product (ID)"
+msgstr "المنتج البارز (المعرّف)"
+
+#: inc/modules/ruban/editors.php
+msgid "Empty: Design › Ruban, else the flowers that can arrive soonest for the visitor’s answers."
+msgstr "فارغ: التصميم › روبان، وإلا فالزهور التي يمكن أن تصل في أقرب وقت حسب إجابات الزائر."
+
+#: inc/modules/ruban/editors.php
+msgid "The sentence"
+msgstr "الجملة"
+
+#: inc/modules/ruban/editors.php
+msgid "Keep {name}, {moment}, {area} and {when}. Empty: Design › Ruban, else the translated default."
+msgstr "احتفظ بـ {name} و{moment} و{area} و{when}. فارغ: التصميم › روبان، وإلا فالجملة المترجمة الافتراضية."
+
+#: inc/modules/ruban/editors.php
+msgid "Example names, comma-separated"
+msgstr "أسماء للمثال، مفصولة بفواصل"
+
+#: inc/modules/ruban/editors.php
+msgid "Typed one after the other in the empty name. Empty: Design › Ruban."
+msgstr "تُكتب واحدًا تلو الآخر في خانة الاسم الفارغة. فارغ: التصميم › روبان."
+
+#: inc/modules/ruban/editors.php
+msgid "Collections (category IDs, comma-separated)"
+msgstr "المجموعات (معرّفات الفئات، مفصولة بفواصل)"
+
+#: inc/modules/ruban/editors.php
+msgid "Up to eight. Empty: Design › Ruban, else the eight largest collections."
+msgstr "حتى ثمانٍ. فارغ: التصميم › روبان، وإلا فأكبر ثماني مجموعات."
+
+#: inc/modules/ruban/editors.php
+msgid "With no flash sale"
+msgstr "بدون تخفيض خاطف"
+
+#: inc/modules/ruban/editors.php
+msgid "As in Design › Ruban"
+msgstr "كما في التصميم › روبان"
+
+#: inc/modules/ruban/editors.php
+msgid "The strongest offer runs on the band"
+msgstr "أقوى عرض يمر على الشريط"
+
+#: inc/modules/ruban/editors.php
+msgid "No band, only the offers"
+msgstr "بدون شريط، العروض فقط"
+
+#: inc/modules/ruban/editors.php
+msgid "Podium"
+msgstr "المنصة"
+
+#: inc/modules/ruban/editors.php
+msgid "Sales, then the best sellers category"
+msgstr "المبيعات، ثم فئة الأكثر مبيعًا"
+
+#: inc/modules/ruban/editors.php
+msgid "Sales only"
+msgstr "المبيعات فقط"
+
+#: inc/modules/ruban/editors.php
+msgid "The best sellers category only"
+msgstr "فئة الأكثر مبيعًا فقط"
+
+#: inc/modules/ruban/editors.php
+msgid "Products per pull"
+msgstr "المنتجات في كل تحميل"
+
+#: inc/modules/ruban/editors.php
+msgid "Empty: Design › Ruban (24)."
+msgstr "فارغ: التصميم › روبان (24)."
+
 #: inc/modules/ruban/pages.php
 msgid "Saving…"
 msgstr "جارٍ الحفظ…"
