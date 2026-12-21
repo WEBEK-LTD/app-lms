@@ -457,6 +457,39 @@ function yf_gifts_order_line( $item, $cart_item_key, $values ) {
 add_action( 'woocommerce_checkout_create_order_line_item', 'yf_gifts_order_line', 20, 3 );
 
 /**
+ * A free gift is not a sale. WooCommerce adds every order line to its
+ * product's total_sales when the order is placed, and takes it back when the
+ * order is cancelled, trashed or deleted; without this, the gift a rule adds
+ * to many orders would climb every best-seller list (the shop's "Best
+ * sellers" sort and each template's best sellers). This undoes the gift
+ * lines' share, whichever way WooCommerce has just gone.
+ *
+ * @param int $order_id Order.
+ */
+function yf_gifts_unrecord_sales( $order_id ) {
+	$order = wc_get_order( $order_id );
+	if ( ! $order instanceof WC_Order ) {
+		return;
+	}
+	// WooCommerce's own test in wc_update_total_sales_counts(): a cancelled,
+	// trashed or deleted order has just given its sales back.
+	$back  = in_array( $order->get_status(), array( 'cancelled', 'trash' ), true ) || doing_action( 'woocommerce_before_delete_order' );
+	$store = null;
+	foreach ( $order->get_items() as $item ) {
+		if ( ! $item instanceof WC_Order_Item_Product || '' === (string) $item->get_meta( '_yf_gift', true ) ) {
+			continue;
+		}
+		$pid = (int) $item->get_product_id();
+		if ( ! $pid ) {
+			continue;
+		}
+		$store = $store ? $store : WC_Data_Store::load( 'product' );
+		$store->update_product_sales( $pid, absint( $item->get_quantity() ), $back ? 'increase' : 'decrease' );
+	}
+}
+add_action( 'woocommerce_recorded_sales', 'yf_gifts_unrecord_sales' );
+
+/**
  * The link that puts a chosen (or declined) gift in the cart.
  *
  * @param string $rid Rule id.
