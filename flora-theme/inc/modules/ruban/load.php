@@ -29,6 +29,12 @@ function yf_rb_boot() {
 		return;
 	}
 	require YF_RB_DIR . 'front.php';
+	// Stage 2 home sections: inc/modules/ruban/home-<id>.php when present.
+	foreach ( array( 'moments', 'tags', 'flash', 'best', 'shop' ) as $yf_rb_sec ) {
+		if ( is_readable( YF_RB_DIR . 'home-' . $yf_rb_sec . '.php' ) ) {
+			require YF_RB_DIR . 'home-' . $yf_rb_sec . '.php';
+		}
+	}
 	/**
 	 * Ruban has loaded for this request.
 	 */

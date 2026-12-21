@@ -167,6 +167,14 @@ $rb_seal = sprintf( /* translators: 1: area, 2: day word */ __( 'Gifts can reach
 			<span class="rb-anchor rb-anchor--gut1" data-rb-anchor="main:5" aria-hidden="true"></span><span class="rb-anchor rb-anchor--gut2" data-rb-anchor="main:7" aria-hidden="true"></span><span class="rb-anchor rb-anchor--gut3" data-rb-anchor="main:8" aria-hidden="true"></span>
 		</section>
 	<?php endif; ?>
+	<?php
+	// Stage 2 sections, each its own part (template-parts/ruban/home/<id>.php), drawn when present.
+	foreach ( yf_rb_home_sections() as $rb_sec ) {
+		if ( is_readable( YF_DIR . 'template-parts/ruban/home/' . $rb_sec . '.php' ) ) {
+			yf_part( 'ruban/home/' . $rb_sec, array( 'state' => $rb_st ) );
+		}
+	}
+	?>
 </div>
 <?php
 get_footer();

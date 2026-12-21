@@ -79,6 +79,18 @@ function yf_rb_assets() {
 	// The ribbon engine (core, docs/RUBAN-RIBBON.md): its own handle, before Ruban's script. It also ties the bows.
 	wp_enqueue_script( 'yf-rb-ribbon', YF_URI . 'assets/js/ruban/ribbon.js', array(), YF_VERSION, true );
 	wp_enqueue_script( 'yf-rb', YF_URI . 'assets/ruban/js/ruban.js', array( 'yf-rb-ribbon' ), YF_VERSION, true );
+	// Each home section's own stylesheet and script, when it has them (assets/ruban/{css,js}/rb-<id>.{css,js}).
+	foreach ( yf_rb_home_sections() as $sec ) {
+		if ( ! is_front_page() && ! in_array( $sec, (array) apply_filters( 'yf_rb_sections_everywhere', array() ), true ) ) {
+			continue;
+		}
+		if ( is_readable( YF_DIR . 'assets/ruban/css/rb-' . $sec . '.css' ) ) {
+			wp_enqueue_style( 'yf-rb-' . $sec, YF_URI . 'assets/ruban/css/rb-' . $sec . '.css', array( 'yf-rb' ), YF_VERSION );
+		}
+		if ( is_readable( YF_DIR . 'assets/ruban/js/rb-' . $sec . '.js' ) ) {
+			wp_enqueue_script( 'yf-rb-' . $sec, YF_URI . 'assets/ruban/js/rb-' . $sec . '.js', array( 'yf-rb' ), YF_VERSION, true );
+		}
+	}
 	wp_localize_script( 'yf-rb', 'yfRb', yf_rb_js_config() );
 }
 add_action( 'wp_enqueue_scripts', 'yf_rb_assets', 30 );
@@ -322,5 +334,15 @@ function yf_rb_js_plurals() {
 		/* translators: %s: number of delivery times */
 		'slots'     => yf_rb_plural_forms( '%s delivery time', '%s delivery times' ),
 	);
+}
+
+/**
+ * The home's sections after the hero and "can reach today", in order
+ * (docs/RUBAN.md §6). Filter yf_rb_home_sections.
+ *
+ * @return string[]
+ */
+function yf_rb_home_sections() {
+	return (array) apply_filters( 'yf_rb_home_sections', array( 'moments', 'tags', 'flash', 'best', 'shop' ) );
 }
 
