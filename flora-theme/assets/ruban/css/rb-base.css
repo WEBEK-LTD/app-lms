@@ -580,3 +580,7 @@ html[dir="rtl"] .rb-hint small { letter-spacing: 0; text-transform: none; font-s
 @media (max-width: 767px) {
 	body.rb .yf-app-bar { top: calc(12px + env(safe-area-inset-top, 0px)); bottom: auto; }
 }
+
+/* Without the shop: the sentence reads under the title, inert (template-parts/ruban/home/hero.php). */
+.rb-sentw.is-static { margin-top: 28px; }
+.rb-sentw.is-static .rb-h1 { font-size: clamp(36px, 4.6vw, 64px); }

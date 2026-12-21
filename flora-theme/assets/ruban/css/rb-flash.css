@@ -89,6 +89,9 @@ html[dir="rtl"] .rb-off__t { font-weight: 700; letter-spacing: 0; line-height: 1
 	.rb-fband { height: 64px; top: 40px; }
 	.rb-fband__run em { font-size: 34px; margin-inline: 22px 18px; }
 	.rb-fband__run span { font-size: 12px; margin-inline-end: 18px; letter-spacing: .14em; }
+	/* Arabic in the 64px phone band: Aref Ruqaa's tall letters need a smaller size and room above. */
+	html[dir="rtl"] .rb-fband__run em { font-size: 25px; line-height: 1.7; margin-inline: 20px 16px; }
+	html[dir="rtl"] .rb-fband__run span { font-size: 12.5px; letter-spacing: 0; }
 	.rb-fband__run span + span::before { margin-inline-end: 18px; }
 	.rb-flash__in { padding: 150px 20px 0; gap: 30px; }
 	.rb-flip { width: 70px; height: 86px; border-radius: 16px; }

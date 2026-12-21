@@ -76,7 +76,20 @@ $rb_seal = sprintf( /* translators: 1: area, 2: day word */ __( 'Gifts can reach
 				</div>
 				<p class="rb-fill"><?php yf_e_icon( 'edit_note', 20 ); ?><span><?php esc_html_e( 'Your answers fill in checkout for you:', 'yalla-flora' ); ?> <b><?php esc_html_e( 'recipient, area, time slot and the card.', 'yalla-flora' ); ?></b></span></p>
 			<?php else : ?>
-				<h1 class="rb-h1"><?php echo yf_rb_two_tone( __( 'Flowers, tied with a {ribbon}', 'yalla-flora' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></h1>
+				<p class="rb-h1"><?php echo yf_rb_two_tone( __( 'Flowers, tied with a {ribbon}', 'yalla-flora' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></p>
+				<?php
+				// Without the shop (WooCommerce off), the sentence still reads, as a picture of what the
+				// visitor will be asked; the answers can't be searched, so it is inert, and the button
+				// leads to the shop's own channel.
+				$rb_wa = function_exists( 'yf_layout_whatsapp_url' ) ? yf_layout_whatsapp_url() : '';
+				$rb_ct = get_page_by_path( 'contact' );
+				?>
+				<div class="rb-sentw is-static" inert><?php echo yf_rb_sentence_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></div>
+				<?php if ( '' !== $rb_wa ) : ?>
+					<p class="rb-res"><a class="rb-btn rb-btn--ink" href="<?php echo esc_url( $rb_wa ); ?>" target="_blank" rel="noopener"><span><?php esc_html_e( 'Order on WhatsApp', 'yalla-flora' ); ?></span><i><?php yf_e_icon( yf_rtl() ? 'arrow_back' : 'arrow_forward', 20 ); ?></i></a></p>
+				<?php elseif ( $rb_ct ) : ?>
+					<p class="rb-res"><a class="rb-btn rb-btn--ink" href="<?php echo esc_url( get_permalink( $rb_ct ) ); ?>"><span><?php esc_html_e( 'Contact us', 'yalla-flora' ); ?></span><i><?php yf_e_icon( yf_rtl() ? 'arrow_back' : 'arrow_forward', 20 ); ?></i></a></p>
+				<?php endif; ?>
 			<?php endif; ?>
 		</div>
 		<?php if ( $rb_hero ) : ?>

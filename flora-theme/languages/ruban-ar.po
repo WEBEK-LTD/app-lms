@@ -396,13 +396,13 @@ msgid "Added to your bag"
 msgstr "أُضيف إلى سلتك"
 
 #. translators: 1: hours, 2: minutes ("3 h 12 min")
-#: inc/modules/ruban/front.php:206 inc/modules/ruban/layout.php:137
+#: inc/modules/ruban/front.php:206 inc/modules/ruban/layout.php:142
 #, php-format
 msgid "%1$s h %2$s min"
 msgstr "%1$s س %2$s د"
 
 #. translators: %s: minutes
-#: inc/modules/ruban/front.php:208 inc/modules/ruban/layout.php:137
+#: inc/modules/ruban/front.php:208 inc/modules/ruban/layout.php:142
 #, php-format
 msgid "%s min"
 msgstr "%s د"
@@ -412,7 +412,7 @@ msgid "Same-day orders have closed for today."
 msgstr "أُغلقت طلبات التوصيل لليوم."
 
 #. translators: the strip's live countdown: 1: hours, 2: minutes, 3: seconds ("3h 12m 40s")
-#: inc/modules/ruban/front.php:211 inc/modules/ruban/layout.php:311
+#: inc/modules/ruban/front.php:211 inc/modules/ruban/layout.php:316
 #, php-format
 msgid "%1$sh %2$sm %3$ss"
 msgstr "%1$s س %2$s د %3$s ث"
@@ -420,7 +420,7 @@ msgstr "%1$s س %2$s د %3$s ث"
 #. translators: %s: day ("today", "tomorrow")
 #. translators: %s: when ("Today 13–16")
 #. translators: %s: day ("Today", "Tomorrow", "Tuesday 22 December")
-#: inc/modules/ruban/front.php:213 template-parts/ruban/home/hero.php:107
+#: inc/modules/ruban/front.php:213 template-parts/ruban/home/hero.php:120
 #: template-parts/ruban/home/today.php:35
 #, php-format
 msgid "Arrives %s"
@@ -428,7 +428,7 @@ msgstr "يصل %s"
 
 #. translators: %s: first name
 #: inc/modules/ruban/front.php:215 inc/modules/ruban/home-moments.php:273
-#: template-parts/ruban/home/hero.php:99
+#: template-parts/ruban/home/hero.php:112
 #: template-parts/ruban/home/moments.php:93
 #: template-parts/ruban/pages/card-preview.php:24
 #, php-format
@@ -532,21 +532,21 @@ msgstr "أرسل الورود {من هاتفك}"
 msgid "QR code to download the app"
 msgstr "رمز QR لتنزيل التطبيق"
 
-#: inc/modules/ruban/home-app.php:100 inc/modules/ruban/layout.php:207
+#: inc/modules/ruban/home-app.php:100 inc/modules/ruban/layout.php:212
 #: template-parts/ruban/pages/product-for.php:24
 msgid "their name"
 msgstr "اسمه"
 
-#: inc/modules/ruban/home-app.php:101 inc/modules/ruban/layout.php:208
+#: inc/modules/ruban/home-app.php:101 inc/modules/ruban/layout.php:213
 msgid "anything"
 msgstr "أي شيء"
 
-#: inc/modules/ruban/home-app.php:102 inc/modules/ruban/layout.php:209
+#: inc/modules/ruban/home-app.php:102 inc/modules/ruban/layout.php:214
 #: template-parts/ruban/pages/product-for.php:25
 msgid "which area"
 msgstr "أي حي"
 
-#: inc/modules/ruban/home-app.php:103 inc/modules/ruban/layout.php:210
+#: inc/modules/ruban/home-app.php:103 inc/modules/ruban/layout.php:215
 #: template-parts/ruban/pages/product-for.php:26
 msgid "which day"
 msgstr "أي يوم"
@@ -616,7 +616,8 @@ msgstr "أُضيفت البطاقة"
 msgid "Write my own"
 msgstr "سأكتب بنفسي"
 
-#: inc/modules/ruban/home-moments.php:274 template-parts/ruban/home/hero.php:99
+#: inc/modules/ruban/home-moments.php:274
+#: template-parts/ruban/home/hero.php:112
 #: template-parts/ruban/home/moments.php:93
 msgid "A card"
 msgstr "بطاقة"
@@ -734,57 +735,57 @@ msgstr "أرسل ورودًا"
 msgid "Arriving today"
 msgstr "يصل اليوم"
 
-#: inc/modules/ruban/layout.php:77
+#: inc/modules/ruban/layout.php:82
 msgid "All gifts"
 msgstr "كل الهدايا"
 
 #. translators: 1: area or city, 2: amount
-#: inc/modules/ruban/layout.php:153
+#: inc/modules/ruban/layout.php:158
 #, php-format
 msgid "Free delivery in %1$s from %2$s"
 msgstr "توصيل مجاني في %1$s ابتداءً من %2$s"
 
-#: inc/modules/ruban/layout.php:213
+#: inc/modules/ruban/layout.php:218
 msgid "Recipient:"
 msgstr "المُرسَل إليه:"
 
-#: inc/modules/ruban/layout.php:214
+#: inc/modules/ruban/layout.php:219
 msgid "Occasion:"
 msgstr "المناسبة:"
 
-#: inc/modules/ruban/layout.php:215
+#: inc/modules/ruban/layout.php:220
 msgid "Area:"
 msgstr "الحي:"
 
-#: inc/modules/ruban/layout.php:216
+#: inc/modules/ruban/layout.php:221
 msgid "Day and time:"
 msgstr "اليوم والموعد:"
 
 #. translators: %s: product
-#: inc/modules/ruban/layout.php:291
+#: inc/modules/ruban/layout.php:296
 #, php-format
 msgid "Add %s to the bag"
 msgstr "أضف %s إلى السلة"
 
-#: inc/modules/ruban/layout.php:292 template-parts/ruban/layout/tray.php:32
+#: inc/modules/ruban/layout.php:297 template-parts/ruban/layout/tray.php:32
 msgid "Add with a card"
 msgstr "أضف مع بطاقة"
 
 #. translators: %s: product
-#: inc/modules/ruban/layout.php:294
+#: inc/modules/ruban/layout.php:299
 #, php-format
 msgid "Choose %s"
 msgstr "اختر %s"
 
-#: inc/modules/ruban/layout.php:298 template-parts/ruban/home/best.php:29
+#: inc/modules/ruban/layout.php:303 template-parts/ruban/home/best.php:29
 msgid "Was"
 msgstr "كان"
 
-#: inc/modules/ruban/layout.php:329
+#: inc/modules/ruban/layout.php:334
 msgid "Note for the shop’s managers"
 msgstr "ملاحظة لمديري المتجر"
 
-#: inc/modules/ruban/layout.php:331
+#: inc/modules/ruban/layout.php:336
 msgid "Only you see this note"
 msgstr "أنت فقط ترى هذه الملاحظة"
 
@@ -931,6 +932,10 @@ msgstr "المُرسَل إليه والحي والموعد والبطاقة."
 #: template-parts/ruban/home/hero.php:79
 msgid "Flowers, tied with a {ribbon}"
 msgstr "ورود، مربوطة {بشريطة}"
+
+#: template-parts/ruban/home/hero.php:91
+msgid "Contact us"
+msgstr "اتصل بنا"
 
 #: template-parts/ruban/home/moments.php:46
 msgid "Or start from what you want to say"
