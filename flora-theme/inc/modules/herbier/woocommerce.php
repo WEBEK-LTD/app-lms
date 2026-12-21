@@ -82,7 +82,7 @@ function yf_hb_when_field() {
 	}
 	$lang = function_exists( 'yf_lang' ) ? yf_lang() : '';
 	?>
-	<fieldset class="hb-when" data-hb-when data-zone="<?php echo esc_attr( $w['zone'] ); ?>" data-rest="<?php echo esc_url( rest_url( 'yalla-flora/v1/delivery/slots' ) ); ?>" data-lang="<?php echo esc_attr( $lang ); ?>">
+	<fieldset class="hb-when" data-hb-when data-zone="<?php echo esc_attr( $w['zone'] ); ?>" data-rest="<?php echo esc_url( rest_url( 'yalla-flora/v1/delivery/slots' ) ); ?>" data-lang="<?php echo esc_attr( $lang ); ?>" data-lead="<?php echo (int) ( function_exists( 'yf_delivery_product_lead' ) ? yf_delivery_product_lead( $product ) : 0 ); ?>">
 		<legend class="hb-kick"><?php esc_html_e( 'Delivery', 'yalla-flora' ); ?></legend>
 		<div class="hb-when__opts">
 			<?php foreach ( $opts as $k => $o ) : ?>
@@ -100,6 +100,7 @@ function yf_hb_when_field() {
 			</div>
 		<?php endif; ?>
 		<input type="hidden" name="yf_hb_date" value="<?php echo esc_attr( isset( $opts[ $first ] ) ? $opts[ $first ][2] : '' ); ?>" data-hb-when-value>
+		<input type="hidden" name="yf_hb_touched" value="" data-hb-when-touched>
 		<?php wp_nonce_field( 'yf_hb_when', 'yf_hb_when_nonce', false ); ?>
 	</fieldset>
 	<?php
@@ -111,6 +112,10 @@ add_action( 'woocommerce_before_add_to_cart_button', 'yf_hb_when_field', 5 );
  */
 function yf_hb_when_save() {
 	if ( ! isset( $_POST['yf_hb_when_nonce'], $_POST['yf_hb_date'] ) || ! wp_verify_nonce( sanitize_key( $_POST['yf_hb_when_nonce'] ), 'yf_hb_when' ) || ! function_exists( 'yf_delivery_set_selection' ) ) {
+		return;
+	}
+	// Only when the shopper used the picker: adding another bouquet keeps the day and time already chosen.
+	if ( empty( $_POST['yf_hb_touched'] ) ) {
 		return;
 	}
 	$date = sanitize_text_field( wp_unslash( $_POST['yf_hb_date'] ) );

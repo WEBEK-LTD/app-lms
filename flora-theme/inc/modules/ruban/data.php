@@ -484,3 +484,159 @@ function yf_rb_say_in_text( $say ) {
 	return mb_strtolower( mb_substr( $say, 0, 1 ) ) . mb_substr( $say, 1 );
 }
 
+
+/**
+ * Is a product flowers? It sits in a flower category: roses, lilies,
+ * tulips, orchids, peonies, vase arrangements, flower boxes… (not a
+ * "flowers and chocolates" combination). Filter yf_rb_is_flowers.
+ *
+ * @param int $id Product id.
+ * @return bool
+ */
+function yf_rb_is_flowers( $id ) {
+	static $cache = array();
+	$id = (int) $id;
+	if ( ! isset( $cache[ $id ] ) ) {
+		$yes = false;
+		foreach ( (array) wp_get_post_terms( $id, 'product_cat', array( 'fields' => 'slugs' ) ) as $slug ) {
+			if ( preg_match( '/(rose|lil(y|ies)|tulip|orchid|peon|vase|box-flower|fleur|flower(?!s?-(chocolate|cake|teddy)))/', (string) $slug ) ) {
+				$yes = true;
+				break;
+			}
+		}
+		/**
+		 * Filters whether a product counts as flowers (the hero is flowers first).
+		 *
+		 * @param bool $yes Flowers.
+		 * @param int  $id  Product id.
+		 */
+		$cache[ $id ] = (bool) apply_filters( 'yf_rb_is_flowers', $yes, $id );
+	}
+	return $cache[ $id ];
+}
+
+/**
+ * The hero: the owner's choice; else, among the gifts that can arrive for
+ * the answers (best sellers first), the first flowers with a cut-out; else
+ * any gift with a cut-out.
+ *
+ * @param array $st State (yf_rb_state()).
+ * @return array|null Product as in the send answer.
+ */
+function yf_rb_hero( array $st ) {
+	if ( ! yf_wc() ) {
+		return null;
+	}
+	$prods = (array) ( $st['res']['products'] ?? array() );
+	$own   = (int) yf_opt( 'ruban.hero', 0 );
+	if ( $own && wc_get_product( $own ) ) {
+		foreach ( $prods as $p ) {
+			if ( (int) $p['id'] === $own ) {
+				return $p;
+			}
+		}
+		// Not on the first page of the answer: its own earliest arrival on the chosen day.
+		$earliest = null;
+		$date     = (string) ( $st['date'] ?? '' );
+		if ( '' !== $date && function_exists( 'yf_delivery_day' ) ) {
+			$zone = '' !== $st['intent']['zone'] ? yf_delivery_zone( $st['intent']['zone'] ) : null;
+			$lead = function_exists( 'yf_delivery_product_lead' ) ? yf_delivery_product_lead( wc_get_product( $own ) ) : 0;
+			$day  = yf_delivery_day( $date, $zone, null, true, false, $lead );
+			if ( ! empty( $day['open'] ) && ! empty( $day['first'] ) ) {
+				$earliest = array(
+					'date'  => $date,
+					'label' => yf_delivery_date_label( $date ),
+					'slot'  => array(
+						'id'    => (string) $day['first']['id'],
+						'label' => (string) $day['first']['label'],
+						'start' => (string) $day['first']['start'],
+						'end'   => (string) $day['first']['end'],
+					),
+				);
+			}
+		}
+		return array(
+			'id'       => $own,
+			'name'     => function_exists( 'yf_tr_post' ) && '' !== (string) yf_tr_post( $own, 'title' ) ? (string) yf_tr_post( $own, 'title' ) : get_the_title( $own ),
+			'url'      => (string) get_permalink( $own ),
+			'earliest' => $earliest,
+		);
+	}
+	$has_cut = static function ( $p ) {
+		$x = yf_rb_product_extra( (int) $p['id'] );
+		return ! empty( $x['cut'] );
+	};
+	foreach ( $prods as $p ) {
+		if ( yf_rb_is_flowers( (int) $p['id'] ) && $has_cut( $p ) ) {
+			return $p;
+		}
+	}
+	// Further down the same answer.
+	if ( function_exists( 'yf_send_search' ) && (int) ( $st['res']['total'] ?? 0 ) > count( $prods ) ) {
+		$more = yf_send_search(
+			array(
+				'zone'     => $st['intent']['zone'],
+				'date'     => $st['intent']['date'],
+				'occasion' => $st['intent']['occasion'],
+				'sort'     => 'popular',
+				'per_page' => 48,
+			)
+		);
+		foreach ( (array) ( $more['products'] ?? array() ) as $p ) {
+			if ( yf_rb_is_flowers( (int) $p['id'] ) && $has_cut( $p ) ) {
+				return $p;
+			}
+		}
+	}
+	foreach ( $prods as $p ) {
+		if ( $has_cut( $p ) ) {
+			return $p;
+		}
+	}
+	return $prods ? $prods[0] : null;
+}
+
+/**
+ * When a product arrives, as the page says it: the chosen slot when the
+ * product can make it (its earliest slot that day starts no later), else
+ * its own earliest slot.
+ *
+ * @param array|null $earliest The product's {date, label, slot}.
+ * @return array|null {date, label, slot}
+ */
+function yf_rb_arrival( $earliest ) {
+	if ( ! is_array( $earliest ) || empty( $earliest['date'] ) ) {
+		return $earliest;
+	}
+	$st   = yf_rb_state();
+	$want = $st['slot'];
+	$own  = $earliest['slot'] ?? null;
+	if ( is_array( $want ) && $earliest['date'] === $st['date'] && is_array( $own ) && strcmp( (string) $own['start'], (string) $want['start'] ) <= 0 ) {
+		$earliest['slot'] = array(
+			'id'    => (string) $want['id'],
+			'label' => (string) $want['label'],
+			'start' => (string) $want['start'],
+			'end'   => (string) $want['end'],
+		);
+	}
+	return $earliest;
+}
+
+/**
+ * The plural forms of a counted string in the current language, for the
+ * script: one sample per form (English and French n = 1, 2; Arabic n = 0,
+ * 1, 2, 3, 11, 100), each passed through _n() so the .po file decides.
+ *
+ * @param string $single Singular.
+ * @param string $plural Plural.
+ * @return string[]
+ */
+function yf_rb_plural_forms( $single, $plural ) {
+	$samples = 'ar' === yf_lang() ? array( 0, 1, 2, 3, 11, 100 ) : array( 1, 2 );
+	$out     = array();
+	foreach ( $samples as $n ) {
+		$out[] = _n( $single, $plural, $n, 'yalla-flora' ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralSingular,WordPress.WP.I18n.NonSingularStringLiteralPlural -- literals are passed in by yf_rb_js_plurals().
+	}
+	return $out;
+}
+

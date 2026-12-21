@@ -19,6 +19,7 @@ define( 'YF_RB_DIR', __DIR__ . '/' );
 define( 'YF_RB_PARTS', 'ruban/' );
 
 require YF_RB_DIR . 'switch.php';
+require YF_RB_DIR . 'demo.php';
 
 /**
  * Loads the rest of Ruban when it is the active template.

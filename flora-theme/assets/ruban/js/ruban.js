@@ -33,6 +33,17 @@
       else node.appendChild(d.createTextNode(p));
     });
   }
+  // A counted string in the page's language (forms sampled by PHP from the .po file).
+  function pIndex(n) {
+    n = Math.abs(parseInt(n, 10) || 0);
+    if (C.lang === 'ar') return n === 0 ? 0 : n === 1 ? 1 : n === 2 ? 2 : (n % 100 >= 3 && n % 100 <= 10) ? 3 : n % 100 >= 11 ? 4 : 5;
+    if (C.lang === 'fr') return n > 1 ? 1 : 0;
+    return n === 1 ? 0 : 1;
+  }
+  function pl(key, n, args) {
+    var f = (C.pl || {})[key] || [];
+    return fmt(f[Math.min(pIndex(n), f.length - 1)] || '', args || [n]);
+  }
   function plain(s) { return String(s).replace(/[{}]/g, ''); }
   function hm(t) { t = String(t || ''); return t.slice(-3) === ':00' ? String(parseInt(t, 10)) : t.replace(/^0/, ''); }
   function hours(a, b) { return fmt(T.hours, [hm(a), hm(b)]); }
@@ -113,7 +124,7 @@
   // ---------- the tray ----------
   var tray = $('[data-rb-tray]'), trayB = tray && $('[data-rb-tray-b]', tray), trayT = tray && $('[data-rb-tray-t]', tray);
   var trayZ = tray && $('[data-rb-tray-z]', tray), scrim = $('[data-rb-scrim]'), openKey = '', openBtn = null;
-  function setDone() { var b = tray && $('[data-rb-done-t]', tray); if (b) b.textContent = fmt(T.done, [last.total]); }
+  function setDone() { var b = tray && $('[data-rb-done-t]', tray); if (b) b.textContent = pl('done', last.total); }
   function closeTray(focus) {
     if (!tray || tray.hidden) return;
     tray.hidden = true; tray.classList.remove('is-in');
@@ -200,7 +211,7 @@
     (C.moments || []).forEach(function (m) {
       var o = opt('', null, null, null, null, function () { change({ occasion: m.slug }); next('moment'); }, intent.occasion === m.slug);
       var s = el('span'); s.appendChild(el('span', 'rb-say', m.say)); s.appendChild(el('small', '', m.name));
-      o.appendChild(s); o.appendChild(el('span', 'rb-o__p', fmt(T.gifts, [m.count]))); l.appendChild(o);
+      o.appendChild(s); o.appendChild(el('span', 'rb-o__p', pl('gifts', m.count))); l.appendChild(o);
     });
     var any = opt('', null, null, null, null, function () { change({ occasion: '' }); next('moment'); }, !intent.occasion);
     var s2 = el('span'); s2.appendChild(el('span', 'rb-say', T.anything)); any.appendChild(s2); l.appendChild(any);
@@ -260,7 +271,7 @@
       var tom = list.filter(function (x) { return x.when === 'tomorrow' && x.open; })[0];
       if (tom) {
         var n = tom.slots.filter(function (s) { return s.available; });
-        opts.appendChild(opt('', 'event', shortDate(tom.date), fmt(T.from, [n[0] ? n[0].start : '']), { text: fmt(T.slots, [n.length]) }, function () { slots(tom); }, intent.date === tom.date, T.included));
+        opts.appendChild(opt('', 'event', shortDate(tom.date), fmt(T.from, [n[0] ? n[0].start : '']), { text: pl('slots', n.length) }, function () { slots(tom); }, intent.date === tom.date, T.included));
       }
       var sp = list.filter(function (x) { return x.open && x.special && x.when === 'later'; })[0];
       if (sp) opts.appendChild(opt('is-sp', 'favorite', shortDate(sp.date), sp.special, feeChip(sp.specialFee ? '+' + String(sp.specialFee).replace(/^\+\s*/, '') : '', true) || { text: '' }, function () { slots(sp); }, intent.date === sp.date, sp.specialFee ? '+' + String(sp.specialFee).replace(/^\+\s*/, '') : T.included));
@@ -373,13 +384,13 @@
     last.total = n; last.res = r;
     var dw = r.date && r.date.date ? dayWordFromRes(r.date) : T.today;
     odometer(n);
-    $$('[data-rb-show]').forEach(function (s) { s.textContent = fmt(T.showMe, [n]); });
+    $$('[data-rb-show]').forEach(function (s) { s.textContent = pl('showMe', n); });
     $$('[data-rb-seal-t]').forEach(function (t) { t.setAttribute('data-one', fmt(T.seal, [area || C.cityName || '', dw]).toUpperCase()); }); fitSeal();
     chip();
     setDone();
     var tt = $('[data-rb-today-t]');
     if (tt) {
-      var tx = !open || !n ? fmt(T.titleZero, [area, dw]) : intent.name ? fmt(T.titleName, [n, intent.name, dw]) : fmt(T.titleNone, [n, dw, area]);
+      var tx = !open || !n ? fmt(T.titleZero, [area, dw]) : intent.name ? pl('titleName', n, [n, intent.name, dw]) : pl('titleNone', n, [n, dw, area]);
       twoTone(tt, tx);
     }
     var tk = $('[data-rb-today-k] span');
@@ -429,7 +440,7 @@
       if (bits.length) { t.appendChild(d.createTextNode(' ')); t.appendChild(el('em', '', '· ' + bits.join(' · '))); }
     });
     $$('[data-rb-bar-who]').forEach(function (s) { s.textContent = intent.name ? fmt(T.chipFor, [intent.name]) + (bits.length ? ' · ' + bits.join(' · ') : '') : T.chipEmpty; });
-    $$('[data-rb-bar-n]').forEach(function (s) { s.textContent = fmt(last.total === 1 ? T.canMakeOne : T.canMake, [last.total]); });
+    $$('[data-rb-bar-n]').forEach(function (s) { s.textContent = pl('canMake', last.total); });
   }
 
   // The seal's ring: its words fill the circle once or twice, never squeezed.
@@ -448,6 +459,15 @@
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(fitSeal); else fitSeal();
 
   // ---------- the rail: FLIP re-sort, leaves fold away ----------
+  // The chosen slot when the product can make it, else its own earliest.
+  function chipText(p) {
+    var slot = p.earliest && p.earliest.slot;
+    if (slot && intent.slot && p.earliest.date === intent.date) {
+      var want = String(intent.slot).split('-');
+      if (want.length === 2 && slot.start <= want[0]) slot = { start: want[0], end: want[1] };
+    }
+    return (p.earliest.label || '') + (slot ? ' ' + hm(slot.start) + '–' + hm(slot.end) : '');
+  }
   function card(p) {
     var src = tpl && tpl.content.querySelector('.rb-card');
     if (!src) return null;
@@ -459,8 +479,8 @@
     if (x.cut && safeUrl(x.cut.url)) { img.className = 'rb-card__cut'; img.src = safeUrl(x.cut.url); if (x.cut.w) { img.width = x.cut.w; img.height = x.cut.h; } }
     else if (p.image && safeUrl(p.image.url)) { img.className = 'rb-card__photo'; img.src = safeUrl(p.image.url); }
     img.alt = p.name || ''; img.loading = 'lazy'; img.decoding = 'async'; ia.appendChild(img);
-    var wh = $('.rb-card__when', c), slot = p.earliest && p.earliest.slot;
-    if (p.earliest) $('bdi', wh).textContent = (p.earliest.label || '') + (slot ? ' ' + hm(slot.start) + '–' + hm(slot.end) : ''); else wh.remove();
+    var wh = $('.rb-card__when', c);
+    if (p.earliest) $('bdi', wh).textContent = chipText(p); else wh.remove();
     $$('[data-rb-add]', c).forEach(function (b) { b.setAttribute('data-rb-add', p.id); });
     var plus = $('.rb-card__plus', c);
     if (!x.add) { $('.rb-card__qa', c).remove(); var a = el('a', 'rb-card__plus'); if (url) a.href = url; a.appendChild(plus.firstElementChild.cloneNode(true)); a.setAttribute('aria-label', p.name || ''); plus.replaceWith(a); }
@@ -483,6 +503,7 @@
       list.forEach(function (p, i) {
         var c = old[p.id] || card(p);
         if (!c) return;
+        if (old[p.id] && p.earliest) { var bd = $('.rb-card__when bdi', c); if (bd) bd.textContent = chipText(p); }
         if (!old[p.id] && !reduced) { c.classList.add('is-in'); c.style.animationDelay = (i * 40) + 'ms'; }
         frag.appendChild(c);
       });

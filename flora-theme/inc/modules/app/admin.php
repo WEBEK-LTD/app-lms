@@ -65,7 +65,7 @@ function yf_app_admin_view() {
 			'title' => __( 'App', 'yalla-flora' ),
 			'icon'  => 'smartphone',
 			'group' => 'marketing',
-			'order' => 28,
+			'order' => 29,
 			'intro' => __( 'Your phone app on the site: store buttons, a QR code, the /app link that sends each phone to its store, and a banner on phones.', 'yalla-flora' ),
 			'tabs'  => array(
 				'stores' => array(
