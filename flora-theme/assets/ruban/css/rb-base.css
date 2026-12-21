@@ -317,7 +317,12 @@ html[dir="rtl"] .rb-gcard__to { letter-spacing: 0; text-transform: none; font-si
 .rb-plab__m { display: flex; gap: 8px; margin-top: 10px !important; color: var(--rb-ink2); font-size: 12.5px; align-items: center; }
 .rb-plab__m svg { color: var(--rb-ok); }
 .rb-anchor { position: absolute; width: 1px; height: 1px; pointer-events: none; }
-.rb-anchor--leafout { inset-inline-start: 300px; top: 760px; }
+.rb-anchor--gap { inset-inline-start: 246px; top: 600px; }
+.rb-anchor--gap2 { inset-inline-start: 240px; top: 720px; }
+.rb-anchor--leafout { inset-inline-start: 200px; top: 830px; }
+.rb-anchor--gut1 { inset-inline-start: calc(var(--rb-gut) / 2 + 2px); top: 20px; }
+.rb-anchor--gut2 { inset-inline-start: calc(var(--rb-gut) / 2 - 2px); top: 52%; }
+.rb-anchor--gut3 { inset-inline-start: calc(var(--rb-gut) / 2); bottom: 0; }
 
 /* ---------- today rail ---------- */
 .rb-today { padding-top: 110px; padding-bottom: 90px; z-index: 3; }

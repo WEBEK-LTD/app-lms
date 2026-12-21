@@ -76,7 +76,12 @@ function yf_rb_assets() {
 	if ( '' !== $tok ) {
 		wp_add_inline_style( 'yf-rb', $tok );
 	}
-	wp_enqueue_script( 'yf-rb', YF_URI . 'assets/ruban/js/ruban.js', array(), YF_VERSION, true );
+	$deps = array();
+	if ( yf_on( 'ruban.ribbon' ) ) {
+		wp_enqueue_script( 'yf-rb-ribbon', YF_URI . 'assets/js/ruban/ribbon.js', array(), YF_VERSION, true );
+		$deps[] = 'yf-rb-ribbon';
+	}
+	wp_enqueue_script( 'yf-rb', YF_URI . 'assets/ruban/js/ruban.js', $deps, YF_VERSION, true );
 	wp_localize_script( 'yf-rb', 'yfRb', yf_rb_js_config() );
 }
 add_action( 'wp_enqueue_scripts', 'yf_rb_assets', 30 );

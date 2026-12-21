@@ -132,7 +132,7 @@ $rb_seal = sprintf( /* translators: 1: area, 2: day word */ __( 'Gifts can reach
 			</div>
 			<?php if ( $rb_hero ) : ?>
 				<div class="rb-stage" data-rb-stage>
-					<span class="rb-anchor rb-anchor--leafout" data-rb-anchor="main:2" aria-hidden="true"></span>
+					<span class="rb-anchor rb-anchor--gap" data-rb-anchor="main:2" aria-hidden="true"></span><span class="rb-anchor rb-anchor--gap2" data-rb-anchor="main:3" aria-hidden="true"></span><span class="rb-anchor rb-anchor--leafout" data-rb-anchor="main:4" aria-hidden="true"></span>
 					<div class="rb-stage__leaf"<?php echo ! empty( $rb_hx['tint'] ) ? ' style="' . esc_attr( '--t1:' . $rb_hx['tint'][0] . ';--t2:' . $rb_hx['tint'][1] ) . '"' : ''; ?>></div>
 					<a class="rb-stage__prod" href="<?php echo esc_url( (string) $rb_hero['url'] ); ?>" data-rb-stage-prod>
 						<?php if ( ! empty( $rb_hx['cut']['big'] ) ) : ?>
@@ -168,7 +168,7 @@ $rb_seal = sprintf( /* translators: 1: area, 2: day word */ __( 'Gifts can reach
 			<div class="rb-sh">
 				<div>
 					<p class="rb-kick" data-rb-today-k><i aria-hidden="true"></i><span><?php echo esc_html( implode( ' · ', $rb_kick ) ); ?></span></p>
-					<h2 class="rb-h2" id="rb-today-t" data-rb-today-t data-rb-anchor="main:3" data-rb-at="0,0.2" data-rb-dx="-34"><?php echo yf_rb_two_tone( $rb_title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></h2>
+					<h2 class="rb-h2" id="rb-today-t" data-rb-today-t data-rb-anchor="main:6" data-rb-at="0,0.55" data-rb-dx="-44"><?php echo yf_rb_two_tone( $rb_title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></h2>
 				</div>
 				<div class="rb-cd">
 					<div class="rb-cd__box" data-rb-cd<?php echo $rb_st['cutoff'] ? '' : ' hidden'; ?>><small><?php esc_html_e( 'Same-day orders close in', 'yalla-flora' ); ?></small><span class="rb-cd__n" data-rb-cd-n data-rb-cutoff="<?php echo (int) $rb_st['cutoff']; ?>"><bdi>00:00:00</bdi></span></div>
@@ -189,7 +189,7 @@ $rb_seal = sprintf( /* translators: 1: area, 2: day word */ __( 'Gifts can reach
 				}
 				?>
 			</p>
-			<span class="rb-anchor" data-rb-anchor="main:4" data-rb-at="0,1" aria-hidden="true"></span>
+			<span class="rb-anchor rb-anchor--gut1" data-rb-anchor="main:5" aria-hidden="true"></span><span class="rb-anchor rb-anchor--gut2" data-rb-anchor="main:7" aria-hidden="true"></span><span class="rb-anchor rb-anchor--gut3" data-rb-anchor="main:8" aria-hidden="true"></span>
 		</section>
 	<?php endif; ?>
 </div>
