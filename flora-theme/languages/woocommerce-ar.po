@@ -1021,3 +1021,138 @@ msgstr "متابعة التسوق"
 
 msgid "and"
 msgstr "و"
+
+msgid "Reviews"
+msgstr "التقييمات"
+
+#, php-format
+msgid "%1$s review for %2$s"
+msgid_plural "%1$s reviews for %2$s"
+msgstr[0] "تقييمات %2$s (%1$s)"
+msgstr[1] "تقييمات %2$s (%1$s)"
+msgstr[2] "تقييمات %2$s (%1$s)"
+msgstr[3] "تقييمات %2$s (%1$s)"
+msgstr[4] "تقييمات %2$s (%1$s)"
+msgstr[5] "تقييمات %2$s (%1$s)"
+
+msgid "There are no reviews yet."
+msgstr "لا توجد تقييمات بعد."
+
+msgid "Add a review"
+msgstr "أضف تقييمًا"
+
+#, php-format
+msgid "Be the first to review &ldquo;%s&rdquo;"
+msgstr "كن أول من يقيّم «%s»"
+
+#, php-format
+msgid "Leave a Reply to %s"
+msgstr "اكتب ردًا على %s"
+
+msgid "Submit"
+msgstr "إرسال"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#, php-format
+msgid "You must be %1$slogged in%2$s to post a review."
+msgstr "يجب %1$sتسجيل الدخول%2$s لكتابة تقييم."
+
+msgid "Your rating"
+msgstr "تقييمك"
+
+msgid "Rate&hellip;"
+msgstr "قيّم…"
+
+msgid "Perfect"
+msgstr "ممتاز"
+
+msgid "Good"
+msgstr "جيد"
+
+msgid "Average"
+msgstr "متوسط"
+
+msgid "Not that bad"
+msgstr "لا بأس"
+
+msgid "Very poor"
+msgstr "سيئ جدًا"
+
+msgid "Your review"
+msgstr "رأيك"
+
+msgid "Only logged in customers who have purchased this product may leave a review."
+msgstr "لا يمكن كتابة تقييم إلا للعملاء المسجّلين الذين اشتروا هذا المنتج."
+
+msgid "Your review is awaiting approval"
+msgstr "تقييمك بانتظار الموافقة"
+
+msgid "verified owner"
+msgstr "مشترٍ موثَّق"
+
+#, php-format
+msgid "Rated %s out of 5"
+msgstr "التقييم %s من 5"
+
+#, php-format
+msgid "Rated %1$s out of 5 based on %2$s customer rating"
+msgid_plural "Rated %1$s out of 5 based on %2$s customer ratings"
+msgstr[0] "التقييم %1$s من 5 (عدد التقييمات: %2$s)"
+msgstr[1] "التقييم %1$s من 5 (عدد التقييمات: %2$s)"
+msgstr[2] "التقييم %1$s من 5 (عدد التقييمات: %2$s)"
+msgstr[3] "التقييم %1$s من 5 (عدد التقييمات: %2$s)"
+msgstr[4] "التقييم %1$s من 5 (عدد التقييمات: %2$s)"
+msgstr[5] "التقييم %1$s من 5 (عدد التقييمات: %2$s)"
+
+#, php-format
+msgid "%s customer review"
+msgid_plural "%s customer reviews"
+msgstr[0] "%s تقييم من العملاء"
+msgstr[1] "%s تقييم من العملاء"
+msgstr[2] "%s تقييمان من العملاء"
+msgstr[3] "%s تقييمات من العملاء"
+msgstr[4] "%s تقييمًا من العملاء"
+msgstr[5] "%s تقييم من العملاء"
+
+#, php-format
+msgid "Reviews (%d)"
+msgstr "التقييمات (%d)"
+
+msgid "Please select a rating"
+msgstr "يُرجى اختيار تقييم"
+
+msgid "1 of 5 stars"
+msgstr "نجمة واحدة من 5"
+
+msgid "2 of 5 stars"
+msgstr "نجمتان من 5"
+
+msgid "3 of 5 stars"
+msgstr "3 نجوم من 5"
+
+msgid "4 of 5 stars"
+msgstr "4 نجوم من 5"
+
+msgid "5 of 5 stars"
+msgstr "5 نجوم من 5"
+
+msgid "View full-screen image gallery"
+msgstr "عرض معرض الصور بملء الشاشة"
+
+msgid "Your email address will not be published."
+msgstr "لن يُنشر بريدك الإلكتروني."
+
+#, php-format
+msgid "Required fields are marked %s"
+msgstr "الحقول المطلوبة مُعلَّمة بـ %s"
+
+msgid "Save my name, email, and website in this browser for the next time I comment."
+msgstr "احفظ اسمي وبريدي الإلكتروني وموقعي في هذا المتصفح للمرة القادمة التي أعلّق فيها."
+
+msgid "Cancel reply"
+msgstr "إلغاء الرد"

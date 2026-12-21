@@ -356,9 +356,10 @@ add_filter( 'wp_date', 'yf_i18n_wp_date', 10, 4 );
 
 /**
  * The theme carries French and Arabic for the WooCommerce strings customers
- * read (emails, receipt totals, coupon and checkout notices) in its own
- * domain, yalla-flora-wc (languages/woocommerce-{locale}.mo). It follows the
- * theme's domain: loaded with it in the same locale, dropped in English.
+ * read (emails, receipt totals, basket, coupon and checkout notices, the
+ * product review form) in its own domain, yalla-flora-wc
+ * (languages/woocommerce-{locale}.mo). It follows the theme's domain:
+ * loaded with it in the same locale, dropped in English.
  *
  * @param string $domain Text domain being loaded.
  * @param string $mofile File.
@@ -435,6 +436,30 @@ function yf_i18n_wc_ngettext( $translation, $single, $plural, $number ) {
 	return _n( $single, $plural, $number, 'yalla-flora-wc' ); // phpcs:ignore WordPress.WP.I18n
 }
 add_filter( 'ngettext_woocommerce', 'yf_i18n_wc_ngettext', 20, 4 );
+
+/**
+ * WordPress's own words that customers read in WooCommerce's review form
+ * (the email note, the required-fields note, the cookies consent, "Cancel
+ * reply"), from the same catalogue while WordPress's language pack for the
+ * visitor's language is missing. Only these few strings are looked up.
+ *
+ * @param string $translation Translation.
+ * @param string $text        Original.
+ * @return string
+ */
+function yf_i18n_core_gettext( $translation, $text ) {
+	static $words = array(
+		'Your email address will not be published.' => true,
+		'Required fields are marked %s'             => true,
+		'Save my name, email, and website in this browser for the next time I comment.' => true,
+		'Cancel reply'                              => true,
+	);
+	if ( ! isset( $words[ $text ] ) || ! yf_i18n_wc_needs( $translation, $text ) ) {
+		return $translation;
+	}
+	return translate( $text, 'yalla-flora-wc' ); // phpcs:ignore WordPress.WP.I18n -- the theme's translation of WordPress's own string.
+}
+add_filter( 'gettext_default', 'yf_i18n_core_gettext', 20, 2 );
 
 /* ------------------------------------------------------ payment methods */
 

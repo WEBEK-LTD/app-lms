@@ -1013,3 +1013,126 @@ msgstr "Continuer mes achats"
 
 msgid "and"
 msgstr "et"
+
+msgid "Reviews"
+msgstr "Avis"
+
+#, php-format
+msgid "%1$s review for %2$s"
+msgid_plural "%1$s reviews for %2$s"
+msgstr[0] "%1$s avis sur %2$s"
+msgstr[1] "%1$s avis sur %2$s"
+
+msgid "There are no reviews yet."
+msgstr "Il n’y a pas encore d’avis."
+
+msgid "Add a review"
+msgstr "Ajouter un avis"
+
+#, php-format
+msgid "Be the first to review &ldquo;%s&rdquo;"
+msgstr "Soyez le premier à donner votre avis sur « %s »"
+
+#, php-format
+msgid "Leave a Reply to %s"
+msgstr "Répondre à %s"
+
+msgid "Submit"
+msgstr "Envoyer"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Email"
+msgstr "E-mail"
+
+#, php-format
+msgid "You must be %1$slogged in%2$s to post a review."
+msgstr "Vous devez être %1$sconnecté%2$s pour publier un avis."
+
+msgid "Your rating"
+msgstr "Votre note"
+
+msgid "Rate&hellip;"
+msgstr "Noter…"
+
+msgid "Perfect"
+msgstr "Parfait"
+
+msgid "Good"
+msgstr "Bien"
+
+msgid "Average"
+msgstr "Moyen"
+
+msgid "Not that bad"
+msgstr "Pas mal"
+
+msgid "Very poor"
+msgstr "Très mauvais"
+
+msgid "Your review"
+msgstr "Votre avis"
+
+msgid "Only logged in customers who have purchased this product may leave a review."
+msgstr "Seuls les clients connectés ayant acheté ce produit peuvent laisser un avis."
+
+msgid "Your review is awaiting approval"
+msgstr "Votre avis est en attente de validation"
+
+msgid "verified owner"
+msgstr "acheteur vérifié"
+
+#, php-format
+msgid "Rated %s out of 5"
+msgstr "Noté %s sur 5"
+
+#, php-format
+msgid "Rated %1$s out of 5 based on %2$s customer rating"
+msgid_plural "Rated %1$s out of 5 based on %2$s customer ratings"
+msgstr[0] "Noté %1$s sur 5 d’après %2$s avis client"
+msgstr[1] "Noté %1$s sur 5 d’après %2$s avis clients"
+
+#, php-format
+msgid "%s customer review"
+msgid_plural "%s customer reviews"
+msgstr[0] "%s avis client"
+msgstr[1] "%s avis clients"
+
+#, php-format
+msgid "Reviews (%d)"
+msgstr "Avis (%d)"
+
+msgid "Please select a rating"
+msgstr "Veuillez choisir une note"
+
+msgid "1 of 5 stars"
+msgstr "1 étoile sur 5"
+
+msgid "2 of 5 stars"
+msgstr "2 étoiles sur 5"
+
+msgid "3 of 5 stars"
+msgstr "3 étoiles sur 5"
+
+msgid "4 of 5 stars"
+msgstr "4 étoiles sur 5"
+
+msgid "5 of 5 stars"
+msgstr "5 étoiles sur 5"
+
+msgid "View full-screen image gallery"
+msgstr "Voir la galerie d’images en plein écran"
+
+msgid "Your email address will not be published."
+msgstr "Votre adresse e-mail ne sera pas publiée."
+
+#, php-format
+msgid "Required fields are marked %s"
+msgstr "Les champs obligatoires sont indiqués avec %s"
+
+msgid "Save my name, email, and website in this browser for the next time I comment."
+msgstr "Enregistrer mon nom, mon e-mail et mon site dans ce navigateur pour mon prochain commentaire."
+
+msgid "Cancel reply"
+msgstr "Annuler la réponse"
