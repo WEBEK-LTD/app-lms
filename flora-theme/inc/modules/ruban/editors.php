@@ -9,7 +9,8 @@
  *   Ruban setting, else automatic". The settings keep their one set of
  *   keys and defaults (yf_defaults, switch.php; edited in Design › Ruban,
  *   admin.php): ruban.hero, ruban.pattern, ruban.names, ruban.tags,
- *   ruban.flash_band, ruban.podium, ruban.pull. A widget's overrides are
+ *   ruban.flash_band, ruban.podium, ruban.pull, ruban.app_title,
+ *   ruban.app_lead, ruban.app_note. A widget's overrides are
  *   applied to those keys while it draws (the option_yf_settings filter),
  *   so the section parts read them as they read the settings.
  * - A widget draws its section's own part (template-parts/ruban/home/<id>),
@@ -20,8 +21,8 @@
  *   with it, and the markup sits in a scope (.rb) that carries them.
  * - Without WooCommerce, the product sections draw nothing.
  *
- * Reviews and the app are the core section types (module reviews, app),
- * styled by Ruban in its own template; they are not repeated here.
+ * Reviews and the app draw Ruban's own parts (home/reviews.php, app.php),
+ * from the core reviews and app modules' data, as on the home.
  *
  * @package YallaFlora
  */
@@ -43,9 +44,11 @@ function yf_rb_editor_types() {
 		'today'   => array( __( 'Ruban arriving today', 'yalla-flora' ), __( 'What can reach the recipient on the chosen day, with the same-day countdown, as a rail of leaf cards.', 'yalla-flora' ), 'bolt', 'eicon-slider-push', true ),
 		'moments' => array( __( 'Ruban moments and the card', 'yalla-flora' ), __( 'The occasions as phrases to say, with their real counts, and the card that writes itself.', 'yalla-flora' ), 'favorite', 'eicon-bullet-list', false ),
 		'tags'    => array( __( 'Ruban collection tags', 'yalla-flora' ), __( 'The collections as paper gift tags hanging from a satin ribbon, with their real counts.', 'yalla-flora' ), 'sell', 'eicon-product-categories', true ),
-		'flash'   => array( __( 'Ruban flash band and offers', 'yalla-flora' ), __( 'The flash sale on a satin band with its countdown and products, and the offers as paper cards. Hidden when there is nothing.', 'yalla-flora' ), 'local_offer', 'eicon-countdown', true ),
-		'best'    => array( __( 'Ruban best sellers', 'yalla-flora' ), __( 'The three most sent gifts on hatbox pedestals, then the next six.', 'yalla-flora' ), 'military_tech', 'eicon-rating', true ),
+		'flash'   => array( __( 'Ruban flash band and offers', 'yalla-flora' ), __( 'The flash sale on a satin band with its countdown and products, and the offers as paper cards. Hidden when there is nothing.', 'yalla-flora' ), 'timer', 'eicon-countdown', true ),
+		'best'    => array( __( 'Ruban best sellers', 'yalla-flora' ), __( 'The three most sent gifts on hatbox pedestals, then the next six.', 'yalla-flora' ), 'workspace_premium', 'eicon-rating', true ),
 		'shop'    => array( __( 'Ruban all gifts', 'yalla-flora' ), __( 'Every gift in leaf cards, with filter chips, sorting by arrival and the pull tab that loads more.', 'yalla-flora' ), 'storefront', 'eicon-products', true ),
+		'reviews' => array( __( 'Ruban reviews', 'yalla-flora' ), __( 'The shop’s real reviews: the average, the bars and the sources, and the notes as a deck of cards. Hidden with no review.', 'yalla-flora' ), 'star', 'eicon-testimonial', true ),
+		'app'     => array( __( 'Ruban app', 'yalla-flora' ), __( 'The app with its store buttons and QR, and a phone showing the visitor’s sentence, tied with a bow. Hidden without a store link.', 'yalla-flora' ), 'smartphone', 'eicon-device-mobile', true ),
 	);
 }
 
@@ -113,6 +116,13 @@ function yf_rb_editor_controls( $type ) {
 				),
 			);
 			break;
+		case 'app':
+			$out = array(
+				'app_title' => $c( 'text', __( 'Title', 'yalla-flora' ), '', array( 'i18n' => true, 'help' => __( 'Empty: Design › Ruban, else the default title.', 'yalla-flora' ) ) ),
+				'app_lead'  => $c( 'textarea', __( 'Lead', 'yalla-flora' ), '', array( 'i18n' => true, 'help' => __( 'Empty: Design › Ruban, else none.', 'yalla-flora' ) ) ),
+				'app_note'  => $c( 'text', __( 'Notification on the phone', 'yalla-flora' ), '', array( 'i18n' => true, 'help' => __( 'Empty: Design › Ruban, else none.', 'yalla-flora' ) ) ),
+			);
+			break;
 		case 'shop':
 			$out = array(
 				'pull' => $c( 'number', __( 'Products per pull', 'yalla-flora' ), '', array( 'min' => 6, 'max' => 48, 'help' => __( 'Empty: Design › Ruban (24).', 'yalla-flora' ) ) ),
@@ -169,6 +179,15 @@ function yf_rb_editor_overrides( $type, array $s ) {
 				$out['ruban.podium'] = $s['podium'];
 			}
 			break;
+		case 'app':
+			foreach ( array( 'app_title', 'app_lead', 'app_note' ) as $k ) {
+				$v = $text( $s[ $k ] ?? '' );
+				if ( '' !== $v ) {
+					$out[ 'ruban.' . $k ]             = $v;
+					$out[ 'ruban.' . $k . '@' . $lang ] = $v;
+				}
+			}
+			break;
 		case 'shop':
 			$n = absint( $s['pull'] ?? 0 );
 			if ( $n ) {
@@ -204,7 +223,7 @@ function yf_rb_editor_boot() {
 			add_action( 'yf_after_header', 'yf_layout_promise_strip' );
 		}
 	}
-	foreach ( array( 'moments', 'tags', 'flash', 'best', 'shop' ) as $sec ) {
+	foreach ( array( 'moments', 'tags', 'flash', 'best', 'shop', 'reviews', 'app' ) as $sec ) {
 		if ( is_readable( YF_RB_DIR . 'home-' . $sec . '.php' ) ) {
 			require_once YF_RB_DIR . 'home-' . $sec . '.php';
 		}
@@ -222,6 +241,16 @@ function yf_rb_editor_rest_boot() {
 add_action( 'rest_api_init', 'yf_rb_editor_rest_boot', 1 );
 
 /**
+ * Whether this request draws a page that assets can load into (not an
+ * admin, Ajax or REST render of one widget).
+ *
+ * @return bool
+ */
+function yf_rb_editor_can_enqueue() {
+	return ! ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) );
+}
+
+/**
  * A Ruban widget's assets: the fonts, the tokens and base styles, the
  * ribbon engine and Ruban's script, and the section's own stylesheet and
  * script.
@@ -229,6 +258,11 @@ add_action( 'rest_api_init', 'yf_rb_editor_rest_boot', 1 );
  * @param string $type Type.
  */
 function yf_rb_editor_assets( $type ) {
+	// An admin, Ajax or REST render (a builder drawing one widget) has no page
+	// to load into: the page around it loaded them (see the Elementor preview).
+	if ( ! yf_rb_editor_can_enqueue() ) {
+		return;
+	}
 	$active = function_exists( 'yf_rb_active' ) && yf_rb_active();
 	if ( ! $active ) {
 		wp_enqueue_style( 'yf-rb-fonts', YF_URI . 'assets/ruban/css/rb-fonts.css', array(), YF_VERSION );
@@ -255,6 +289,9 @@ function yf_rb_editor_assets( $type ) {
 		wp_enqueue_script( 'yf-rb-' . $type, YF_URI . 'assets/ruban/js/rb-' . $type . '.js', array( 'yf-rb' ), YF_VERSION, true );
 		if ( 'shop' === $type && function_exists( 'yf_rb_shop_script_data' ) ) {
 			yf_rb_shop_script_data();
+		}
+		if ( 'reviews' === $type && function_exists( 'yf_rb_reviews_script_data' ) ) {
+			yf_rb_reviews_script_data();
 		}
 	}
 }
@@ -356,7 +393,7 @@ function yf_rb_editor_render( $type, array $args ) {
 	$away   = ! ( function_exists( 'yf_rb_active' ) && yf_rb_active() );
 	$out    = '<div class="rb rb-ed rb-ed--' . esc_attr( $type ) . ( $edit ? ' rb-ed--edit' : '' ) . ( $away ? ' rb-ed--away' : '' ) . '"' . ( '' !== $anchor ? ' id="' . esc_attr( $anchor ) . '"' : '' ) . ' data-rb-ribbon-root data-rb-runs="' . esc_attr( (string) wp_json_encode( array( 'main' => array( 'media' => 'not all' ) ) ) ) . '"' . ( $edit ? ' data-rb-ed-edit' : '' ) . '>';
 	$out   .= $html . '</div>';
-	if ( $edit && ! wp_script_is( 'yf-rb-editors', 'enqueued' ) ) {
+	if ( $edit && yf_rb_editor_can_enqueue() && ! wp_script_is( 'yf-rb-editors', 'enqueued' ) ) {
 		// In a builder's canvas everything shows its final state.
 		wp_enqueue_script( 'yf-rb-editors', YF_URI . 'assets/ruban/js/rb-editors.js', array( 'yf-rb-ribbon' ), YF_VERSION, false );
 	}
@@ -392,17 +429,34 @@ function yf_rb_register_sections() {
 add_action( 'yf_sections_register', 'yf_rb_register_sections', 20 );
 
 /**
- * Elementor's preview draws a widget dropped in later over Ajax, where
- * nothing can be enqueued: the preview loads every Ruban widget's assets
- * up front, and shows them settled (rb-editors.js).
+ * A builder's canvas draws a widget dropped in (or changed) later over Ajax
+ * or REST, where nothing can be enqueued: the canvas loads every Ruban
+ * widget's assets up front, and shows them settled (rb-editors.js).
  */
-function yf_rb_editor_elementor_preview() {
+function yf_rb_editor_canvas_assets() {
 	yf_rb_editor_boot();
-	foreach ( array_keys( yf_rb_editor_types() ) as $type ) {
-		if ( ! yf_rb_editor_types()[ $type ][4] || yf_wc() ) {
+	foreach ( yf_rb_editor_types() as $type => $d ) {
+		if ( ! $d[4] || yf_wc() ) {
 			yf_rb_editor_assets( $type );
 		}
 	}
 	wp_enqueue_script( 'yf-rb-editors', YF_URI . 'assets/ruban/js/rb-editors.js', array( 'yf-rb-ribbon' ), YF_VERSION, false );
 }
-add_action( 'elementor/preview/enqueue_styles', 'yf_rb_editor_elementor_preview' );
+
+/**
+ * In Elementor's preview, after the template's own assets (Ruban's at 30).
+ */
+function yf_rb_editor_elementor_preview_init() {
+	add_action( 'wp_enqueue_scripts', 'yf_rb_editor_canvas_assets', 35 );
+}
+add_action( 'elementor/preview/init', 'yf_rb_editor_elementor_preview_init' );
+
+/**
+ * In the Yalla Editor's canvas, likewise.
+ */
+function yf_rb_editor_yalla_preview() {
+	if ( function_exists( 'yalla_editor_preview_id' ) && yalla_editor_preview_id() ) {
+		yf_rb_editor_canvas_assets();
+	}
+}
+add_action( 'wp_enqueue_scripts', 'yf_rb_editor_yalla_preview', 35 );

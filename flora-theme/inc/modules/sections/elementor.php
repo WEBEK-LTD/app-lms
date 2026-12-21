@@ -93,7 +93,7 @@ function yf_sections_elementor_control( array $c ) {
 	if ( 'textarea' === $c['type'] ) {
 		$args['rows'] = 4;
 	}
-	if ( '' !== (string) $c['help'] ) {
+	if ( '' !== (string) ( $c['help'] ?? '' ) ) {
 		$args['description'] = (string) $c['help'];
 	}
 	if ( 'select' === $c['type'] ) {

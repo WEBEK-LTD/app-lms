@@ -1382,6 +1382,22 @@ msgid "Every gift in leaf cards, with filter chips, sorting by arrival and the p
 msgstr "Tous les cadeaux en cartes-feuilles, avec les filtres, le tri par arrivée et la languette qui en charge davantage."
 
 #: inc/modules/ruban/editors.php
+msgid "Ruban reviews"
+msgstr "Ruban : avis"
+
+#: inc/modules/ruban/editors.php
+msgid "The shop’s real reviews: the average, the bars and the sources, and the notes as a deck of cards. Hidden with no review."
+msgstr "Les vrais avis de la boutique : la moyenne, les barres et les sources, et les mots en jeu de cartes. Masqué sans avis."
+
+#: inc/modules/ruban/editors.php
+msgid "Ruban app"
+msgstr "Ruban : l’application"
+
+#: inc/modules/ruban/editors.php
+msgid "The app with its store buttons and QR, and a phone showing the visitor’s sentence, tied with a bow. Hidden without a store link."
+msgstr "L’application avec ses boutons de store et son QR, et un téléphone qui montre la phrase du visiteur, noué d’un ruban. Masqué sans lien de store."
+
+#: inc/modules/ruban/editors.php
 msgid "Hero product (ID)"
 msgstr "Bouquet vedette (ID)"
 
@@ -1436,6 +1452,18 @@ msgstr "Les ventes, puis la catégorie meilleures ventes"
 #: inc/modules/ruban/editors.php
 msgid "The best sellers category only"
 msgstr "La catégorie meilleures ventes seulement"
+
+#: inc/modules/ruban/editors.php
+msgid "Empty: Design › Ruban, else the default title."
+msgstr "Vide : Design › Ruban, sinon le titre par défaut."
+
+#: inc/modules/ruban/editors.php
+msgid "Lead"
+msgstr "Chapeau"
+
+#: inc/modules/ruban/editors.php
+msgid "Empty: Design › Ruban, else none."
+msgstr "Vide : Design › Ruban, sinon aucun."
 
 #: inc/modules/ruban/editors.php
 msgid "Products per pull"
