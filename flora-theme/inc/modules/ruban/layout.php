@@ -71,6 +71,11 @@ function yf_rb_nav_items() {
 			'url'   => $home . '#today',
 		),
 	);
+	// What can arrive today needs the shop's send search.
+	if ( ! ( function_exists( 'yf_send_on' ) && yf_send_on() ) ) {
+		unset( $items[1] );
+		$items = array_values( $items );
+	}
 	if ( yf_wc() ) {
 		$items[] = array(
 			'id'    => 'shop',

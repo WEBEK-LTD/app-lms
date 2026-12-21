@@ -423,6 +423,9 @@ function yf_rb_tint( $id ) {
  * @return array
  */
 function yf_rb_product_extra( $id ) {
+	if ( ! function_exists( 'wc_get_product' ) ) {
+		return array();
+	}
 	$p = wc_get_product( (int) $id );
 	if ( ! $p ) {
 		return array();
