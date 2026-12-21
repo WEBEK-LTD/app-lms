@@ -213,7 +213,7 @@
     if (id === 'from') parts = [[val('billing_first_name'), val('billing_last_name')].join(' ').trim(), phoneText('billing_phone')];
     else if (id === 'to') parts = [val('shipping_first_name'), phoneText('shipping_phone')];
     else if (id === 'where') parts = [zoneLabel(), val('shipping_address_1')];
-    else if (id === 'when') parts = [whenLabel()];
+    else if (id === 'when') parts = [whenLabel().replace(/\s*–\s*/g, '\u2060–\u2060')]; // a time range never splits at its dash
     else if (id === 'card') { var m = val('yf_gift_message'); parts = [m ? (m.length > 70 ? m.slice(0, 70) + '…' : m) : '—']; }
     return parts.filter(Boolean).join(' · ');
   }
