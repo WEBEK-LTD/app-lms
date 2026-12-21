@@ -1,0 +1,105 @@
+/* Ruban: collections as gift tags (docs/RUBAN.md §6.10). */
+.rb-tags { padding: 60px 0 40px; }
+.rb-tags__in { position: relative; z-index: 3; max-width: var(--rb-max); margin: 0 auto; padding-inline: var(--rb-gut); }
+.rb-tags__hd { text-align: center; position: relative; z-index: 3; }
+.rb-kick--c { justify-content: center; }
+.rb-tags__hd .rb-h2 { margin-top: 14px; }
+.rb-tags__lead { margin: 12px auto 0; color: var(--rb-ink2); font-size: 16px; max-width: 34em; }
+
+/* The row: the ribbon's line runs across its top; the tags hang below it. */
+.rb-tags__row { position: relative; margin-top: 54px; padding-top: 34px; min-height: 380px; }
+.rb-tags__line { display: none; }
+.rb-tags__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 24px); align-items: start; }
+.rb-tagw { position: relative; min-width: 0; }
+.rb-tagw:nth-child(8n + 1) { --drop: 0px; --tilt: -4deg; }
+.rb-tagw:nth-child(8n + 2) { --drop: 46px; --tilt: 3deg; }
+.rb-tagw:nth-child(8n + 3) { --drop: 18px; --tilt: -2deg; }
+.rb-tagw:nth-child(8n + 4) { --drop: 64px; --tilt: 4deg; }
+.rb-tagw:nth-child(8n + 5) { --drop: 8px; --tilt: -3deg; }
+.rb-tagw:nth-child(8n + 6) { --drop: 52px; --tilt: 2deg; }
+.rb-tagw:nth-child(8n + 7) { --drop: 24px; --tilt: -5deg; }
+.rb-tagw:nth-child(8n + 8) { --drop: 58px; --tilt: 3deg; }
+html[dir="rtl"] .rb-tagw { --tilt-dir: -1; }
+
+.rb-tag {
+	position: relative; display: block; width: 100%; aspect-ratio: 152 / 258; max-width: 152px; margin: var(--drop, 0) auto 0;
+	color: var(--rb-ink); text-decoration: none; transform-origin: 50% 9%; transform: rotate(calc(var(--tilt, 0deg) * var(--tilt-dir, 1) + var(--sway, 0deg)));
+	will-change: transform; container-type: inline-size;
+}
+.rb-tag__bd, .rb-tag__sh { position: absolute; inset: 0; clip-path: polygon(26% 0, 74% 0, 100% 15%, 100% 100%, 0 100%, 0 15%); }
+.rb-tag__bd { background: var(--rb-paper); border-radius: 0 0 18px 18px; transition: background .4s; }
+.rb-tag__bd::after { content: ""; position: absolute; inset: 9px; border: 1px solid rgba(43, 22, 51, .07); border-radius: 0 0 12px 12px; clip-path: inherit; }
+.rb-tag__sh { transform: translateY(14px); background: rgba(43, 22, 51, .12); filter: blur(10px); }
+.rb-tag__hole {
+	position: absolute; z-index: 3; left: 50%; top: 9%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
+	background: var(--rb-bg); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .25), 0 0 0 4px #F3D6C8;
+}
+.rb-tag__im {
+	position: absolute; left: 7%; right: 7%; top: 16%; height: 47%; border-radius: 12px; display: flex; align-items: flex-end; justify-content: center;
+	background: radial-gradient(100% 90% at 50% 80%, var(--t1, #F8E9F1), var(--t2, #F3ECF8) 55%, transparent 100%);
+}
+.rb-tag__im img { max-height: 112%; max-width: 92%; width: auto; height: auto; filter: drop-shadow(0 10px 10px rgba(43, 22, 51, .2)); margin-bottom: 6px; transition: transform .5s var(--rb-ease); }
+.rb-tag__im img.is-photo { width: 100%; height: 100%; max-height: none; max-width: none; object-fit: cover; border-radius: 12px; margin: 0; }
+.rb-tag__n { position: absolute; left: 7%; right: 7%; top: 68%; font: 400 clamp(15px, 13cqi, 19.5px)/1.02 var(--rb-serif); text-align: center; letter-spacing: -.01em; }
+html[dir="rtl"] .rb-tag__n { font-weight: 700; letter-spacing: 0; line-height: 1.2; }
+.rb-tag__c { position: absolute; left: 0; right: 0; bottom: 6%; text-align: center; font: 600 11px var(--rb-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--rb-mute); }
+html[dir="rtl"] .rb-tag__c { letter-spacing: 0; font-size: 12px; }
+.rb-tag:hover .rb-tag__bd, .rb-tag:focus-visible .rb-tag__bd, .rb-tag.is-on .rb-tag__bd { background: linear-gradient(180deg, #FFF4EE, #FFE6DA); }
+.rb-tag:hover .rb-tag__c, .rb-tag:focus-visible .rb-tag__c, .rb-tag.is-on .rb-tag__c { color: var(--rb-apricot-text); }
+.rb-tag:hover .rb-tag__im img { transform: translateY(-4px) scale(1.04); }
+.rb-tag:focus-visible { outline: none; }
+.rb-tag:focus-visible .rb-tag__bd { box-shadow: inset 0 0 0 3px var(--rb-apricot-deep); }
+
+/* Waiting for the ribbon, the tag is still folded up; then it drops. */
+.rb-tag.rb-hang-wait { opacity: 0; transform: translateY(-30px) rotate(0deg); }
+.rb-tag.is-hung { opacity: 1; transition: opacity .5s; }
+.rb-tag.is-hung.is-drop { animation: rb-tag-drop .9s var(--rb-spring) both; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes rb-tag-drop { from { opacity: 0; transform: translateY(-36px) rotate(0deg); } }
+
+/* Without the ribbon (phones, or turned off): a satin line and two strings in CSS. */
+.rb-tag__str { display: none; }
+.rb-tag.rb-no-ribbon .rb-tag__str {
+	display: block; position: absolute; z-index: 2; left: 50%; bottom: 91%; width: 10px; height: calc(34px + var(--drop, 0px)); margin-left: -5px;
+	background: linear-gradient(90deg, transparent 0 2px, #C99A86 2px 3.4px, transparent 3.4px 6.6px, #B8836E 6.6px 8px, transparent 8px);
+	transform: skewX(0deg);
+}
+.rb-tags__row:has(.rb-no-ribbon) .rb-tags__line {
+	display: block; position: absolute; z-index: 2; inset-inline: calc(-1 * var(--rb-gut)); top: 22px; height: 22px; border-radius: 4px;
+	background: var(--rb-satin); box-shadow: var(--rb-glow);
+}
+
+@media (max-width: 1080px) {
+	.rb-tags__row { min-height: 0; }
+}
+@media (max-width: 767px) {
+	.rb-tags { padding: 40px 0 10px; }
+	.rb-tags__in { padding-inline: 20px; }
+	.rb-tags__lead { font-size: 15px; }
+	.rb-tags__row { margin-top: 30px; padding-top: 30px; overflow-x: auto; overflow-y: hidden; margin-inline: -20px; padding-inline: 20px; scrollbar-width: none; scroll-snap-type: x proximity; }
+	.rb-tags__row::-webkit-scrollbar { display: none; }
+	.rb-tags__list { display: flex; gap: 14px; width: max-content; padding-bottom: 30px; }
+	.rb-tagw { width: 128px; scroll-snap-align: start; }
+	.rb-tagw:nth-child(odd) { --drop: 0px; }
+	.rb-tagw:nth-child(even) { --drop: 26px; }
+	.rb-tags__row:has(.rb-no-ribbon) .rb-tags__line { inset-inline: 0; width: max(100%, calc(8 * 142px + 40px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.rb-tag { transform: rotate(calc(var(--tilt, 0deg) * var(--tilt-dir, 1))) !important; }
+	.rb-tag.rb-hang-wait { opacity: 1; }
+}
+
+/* The ribbon's route (run "main", 20–27): down the end gutter beside the title,
+ * then back across the top of the row as the line the tags hang from, out at the start. */
+.rb-tags__a1 { inset-inline-end: calc(var(--rb-gut) / 2); top: 0; }
+.rb-tags__a2 { inset-inline-end: calc(var(--rb-gut) / -2); top: -26px; }
+.rb-tags__l1 { inset-inline-start: 98%; top: 12px; }
+.rb-tags__l2 { inset-inline-start: 74%; top: 20px; }
+.rb-tags__l3 { inset-inline-start: 50%; top: 12px; }
+.rb-tags__l4 { inset-inline-start: 26%; top: 22px; }
+.rb-tags__l5 { inset-inline-start: 2%; top: 12px; }
+.rb-tags__l6 { inset-inline-start: calc(-1 * var(--rb-gut) - 40px); top: 70px; }
+
+/* Mid widths: the header sits closer to the gutter, so the run enters above it. */
+@media (min-width: 768px) and (max-width: 1180px) {
+	.rb-tags__a1 { inset-inline-end: calc(var(--rb-gut) / -2); top: -56px; }
+}

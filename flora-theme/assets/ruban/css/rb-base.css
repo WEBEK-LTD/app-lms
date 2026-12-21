@@ -407,6 +407,17 @@ html[dir="rtl"] .rb-card__leaf { border-radius: 26px 200px 26px 200px; }
 	.rb-stage__leaf { inset-inline-start: 10px; }
 	.rb-stage__prod { inset-inline-start: 24px; }
 	.rb-band { inset-inline-start: 34px; }
+	/* A narrower card and label leave the ribbon a clear gap between them. */
+	.rb-gcard { width: 200px; }
+	.rb-gcard__l { font-size: 23px; }
+	.rb-plab { width: 200px; }
+	.rb-anchor--gap { inset-inline-start: calc(50% - 8px); }
+	.rb-anchor--gap2 { inset-inline-start: calc(50% - 8px); }
+	.rb-anchor--leafout { inset-inline-start: calc(50% - 14px); }
+}
+@media (min-width: 1081px) and (max-width: 1180px) {
+	.rb-plab { width: 180px; padding: 12px 14px; }
+	.rb-plab__t b { font-size: 20px; }
 }
 @media (max-width: 1080px) {
 	.rb-nav { display: none; }
@@ -420,9 +431,11 @@ html[dir="rtl"] .rb-card__leaf { border-radius: 26px 200px 26px 200px; }
 	.rb-band { top: 400px; }
 	.rb-gcard { inset-inline-start: 0; top: 470px; }
 	.rb-plab { top: 520px; inset-inline-end: 0; }
-	.rb-anchor--gap { inset-inline-start: 274px; top: 520px; }
-	.rb-anchor--gap2 { inset-inline-start: 274px; top: 600px; }
-	.rb-anchor--leafout { inset-inline-start: 260px; top: 660px; }
+	.rb-gcard { width: 220px; }
+	.rb-plab { width: 230px; }
+	.rb-anchor--gap { inset-inline-start: 290px; top: 520px; }
+	.rb-anchor--gap2 { inset-inline-start: 290px; top: 600px; }
+	.rb-anchor--leafout { inset-inline-start: 280px; top: 680px; }
 }
 
 /* ---------- phones ---------- */

@@ -430,6 +430,8 @@ function yf_rb_product_extra( $id ) {
 	$cut = function_exists( 'yf_img_product_cutout' ) ? yf_img_product_cutout( $id ) : null;
 	$ok  = is_array( $cut ) && ! empty( $cut['url'] );
 	$txt = static function ( $html ) {
+		// WooCommerce's screen-reader words ("Price range: …") are not part of the visible price.
+		$html = preg_replace( '#<span[^>]*class="[^"]*screen-reader-text[^"]*"[^>]*>.*?</span>#is', '', (string) $html );
 		return trim( preg_replace( '/\s+/u', ' ', html_entity_decode( wp_strip_all_tags( (string) $html ), ENT_QUOTES, 'UTF-8' ) ) );
 	};
 	$sale  = $p->is_on_sale() && $p->is_type( 'simple' );

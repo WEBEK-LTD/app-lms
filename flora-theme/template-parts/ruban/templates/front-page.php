@@ -93,7 +93,7 @@ $rb_seal = sprintf( /* translators: 1: area, 2: day word */ __( 'Gifts can reach
 					<div class="rb-res">
 						<div class="rb-seal" data-rb-seal>
 							<svg viewBox="0 0 132 132" aria-hidden="true" focusable="false"><defs><path id="rb-seal-c" d="M66,66 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/></defs><text class="rb-seal__ring"><textPath href="#rb-seal-c" textLength="348" lengthAdjust="spacing" data-rb-seal-t><?php echo esc_html( mb_strtoupper( $rb_seal . ' · ' . $rb_seal . ' ·' ) ); ?></textPath></text></svg>
-							<span class="rb-seal__n" aria-live="polite"><span class="rb-odo" data-rb-odo data-n="<?php echo esc_attr( (string) $rb_n ); ?>"><?php echo esc_html( yf_num( $rb_n ) ); ?></span><span class="screen-reader-text"> <?php echo esc_html( $rb_seal ); ?></span></span>
+							<span class="rb-seal__n" aria-live="polite"><span class="rb-odo" data-rb-odo data-n="<?php echo esc_attr( (string) $rb_n ); ?>"><?php echo esc_html( yf_num( $rb_n ) ); ?></span><span class="screen-reader-text" data-rb-ignore> <?php echo esc_html( $rb_seal ); ?></span></span>
 						</div>
 						<a class="rb-btn rb-btn--ink rb-btn--mag" href="#today" data-rb-show-btn><span data-rb-show><?php echo esc_html( sprintf( /* translators: %s: number of gifts */ _n( 'Show me the %s gift', 'Show me the %s gifts', $rb_n, 'yalla-flora' ), yf_num( $rb_n ) ) ); ?></span><i><?php yf_e_icon( yf_rtl() ? 'arrow_back' : 'arrow_forward', 20 ); ?></i></a>
 						<?php if ( yf_wc() && $rb_st['all'] ) : ?>
@@ -167,6 +167,14 @@ $rb_seal = sprintf( /* translators: 1: area, 2: day word */ __( 'Gifts can reach
 			<span class="rb-anchor rb-anchor--gut1" data-rb-anchor="main:5" aria-hidden="true"></span><span class="rb-anchor rb-anchor--gut2" data-rb-anchor="main:7" aria-hidden="true"></span><span class="rb-anchor rb-anchor--gut3" data-rb-anchor="main:8" aria-hidden="true"></span>
 		</section>
 	<?php endif; ?>
+	<?php
+	// Stage 2 sections, each its own part (template-parts/ruban/home/<id>.php), drawn when present.
+	foreach ( yf_rb_home_sections() as $rb_sec ) {
+		if ( is_readable( YF_DIR . 'template-parts/ruban/home/' . $rb_sec . '.php' ) ) {
+			yf_part( 'ruban/home/' . $rb_sec, array( 'state' => $rb_st ) );
+		}
+	}
+	?>
 </div>
 <?php
 get_footer();

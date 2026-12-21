@@ -1,0 +1,107 @@
+/* Ruban: the flash band and the offers (docs/RUBAN.md §6.11–6.12). */
+.rb-flash { position: relative; padding: 0 0 90px; }
+.rb-flash__glow { left: 40%; top: 200px; width: 900px; max-width: 70vw; height: 700px; background: radial-gradient(closest-side, rgba(255, 206, 186, .6), rgba(255, 206, 186, 0)); }
+html[dir="rtl"] .rb-flash__glow { left: auto; right: 40%; }
+
+/* The band: opaque satin over the page ribbon (which passes behind it). */
+.rb-fband {
+	position: absolute; z-index: 4; left: -80px; right: -80px; top: 70px; height: 96px; transform: rotate(-4.5deg);
+	background: var(--rb-satin-deep); box-shadow: 0 26px 40px rgba(226, 95, 55, .25); overflow: hidden; display: flex; align-items: center; pointer-events: none;
+}
+html[dir="rtl"] .rb-fband { transform: rotate(4.5deg); }
+.rb-fband::before { content: ""; position: absolute; inset: 0 0 auto; height: 22%; background: linear-gradient(180deg, rgba(255, 196, 160, .55), transparent); }
+.rb-fband::after { content: ""; position: absolute; inset: auto 0 0; height: 18%; background: linear-gradient(0deg, rgba(120, 30, 10, .18), transparent); }
+.rb-fband__mq { display: flex; width: max-content; animation: rb-mq 46s linear infinite; }
+html[dir="rtl"] .rb-fband__mq { animation-name: rb-mq-rtl; }
+.rb-flash.is-off .rb-fband__mq { animation-play-state: paused; }
+@keyframes rb-mq { to { transform: translateX(-50%); } }
+@keyframes rb-mq-rtl { to { transform: translateX(50%); } }
+.rb-fband__run { display: flex; align-items: center; white-space: nowrap; color: #fff; text-shadow: 0 1px 0 rgba(120, 30, 10, .3); }
+.rb-fband__run em { font: italic 400 52px/1 var(--rb-serif); letter-spacing: -.01em; margin-inline: 34px 26px; }
+.rb-fband__run span { font: 700 14px var(--rb-sans); letter-spacing: .2em; text-transform: uppercase; margin-inline: 0 26px; }
+.rb-fband__run span + span::before { content: "·"; margin-inline-end: 26px; }
+html[dir="rtl"] .rb-fband__run em { font-style: normal; font-weight: 700; font-size: 44px; }
+html[dir="rtl"] .rb-fband__run span { letter-spacing: 0; font-size: 15px; }
+
+.rb-flash__in { position: relative; z-index: 3; max-width: var(--rb-max); margin: 0 auto; padding: 250px var(--rb-gut) 0; display: grid; grid-template-columns: minmax(0, 470px) minmax(0, 1fr); gap: 50px; }
+.rb-flash.is-offers-only .rb-flash__in { grid-template-columns: 1fr; }
+.rb-kick--berry { color: var(--rb-berry); }
+.rb-kick--berry svg { flex: none; }
+.rb-fl__h { margin-top: 16px; font-size: clamp(40px, 4.45vw, 64px); line-height: 1; }
+.rb-fl__h em { color: var(--rb-berry); }
+.rb-fl__p { color: var(--rb-ink2); font-size: 16px; line-height: 1.6; margin: 16px 0 0; max-width: 400px; }
+
+/* Flip digits. */
+.rb-clock { display: flex; gap: 10px; margin-top: 30px; }
+.rb-flip { width: 92px; height: 108px; border-radius: 20px; background: #fff; border: 1px solid var(--rb-hair); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; perspective: 300px; }
+.rb-flip::after { content: ""; position: absolute; left: 0; right: 0; top: 41%; height: 1px; background: rgba(43, 22, 51, .08); z-index: 3; }
+.rb-flip b { position: relative; display: block; height: 54px; overflow: hidden; font: 400 54px/1 var(--rb-serif); font-variant-numeric: tabular-nums; }
+.rb-flip.is-s b { color: var(--rb-apricot-deep); }
+.rb-flip small { font: 600 10.5px var(--rb-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--rb-mute); margin-top: 6px; }
+html[dir="rtl"] .rb-flip small { letter-spacing: 0; font-size: 12px; }
+.rb-flip__fl { position: absolute; left: 0; right: 0; top: 0; height: 50%; overflow: hidden; background: #fff; transform-origin: 50% 100%; backface-visibility: hidden; animation: rb-flipdown .5s cubic-bezier(.55, 0, .45, 1) forwards; z-index: 2; }
+.rb-flip__fl span { display: block; font: inherit; line-height: 54px; }
+@keyframes rb-flipdown { to { transform: rotateX(-90deg); } }
+
+/* The sale's products, each with a berry rosette. */
+.rb-frow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; align-self: start; }
+.rb-frow__it { position: relative; min-width: 0; }
+.rb-frow__it .rb-card { width: auto; }
+.rb-frow__it .rb-card__leaf { height: auto; aspect-ratio: 252 / 318; }
+.rb-ros { position: absolute; z-index: 6; inset-inline-end: 6px; top: -8px; width: 74px; height: 96px; filter: drop-shadow(0 8px 10px rgba(142, 22, 71, .3)); transform-origin: 50% 0; animation: rb-ros 5s ease-in-out infinite; animation-delay: calc(var(--k, 0) * -1.3s); }
+.rb-frow__it:nth-child(2) .rb-ros { --k: 1; }
+.rb-frow__it:nth-child(3) .rb-ros { --k: 2; }
+.rb-frow__it:nth-child(4) .rb-ros { --k: 3; }
+@keyframes rb-ros { 50% { transform: rotate(4deg); } }
+
+/* Offers: paper cards with a satin sash. */
+.rb-offs { grid-column: 1 / -1; list-style: none; margin: 70px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.rb-flash.is-offers-only .rb-offs { margin-top: 0; }
+.rb-off { position: relative; background: var(--rb-paper); border-radius: 22px; padding: 22px 22px 20px; min-height: 156px; overflow: hidden; border: 1px solid var(--rb-hair); transition: transform .4s var(--rb-ease), box-shadow .4s; }
+.rb-off:hover { transform: translateY(-4px); box-shadow: var(--rb-shadow); }
+.rb-off__sash { position: absolute; inset-inline-end: -44px; top: 22px; width: 170px; height: 24px; background: var(--rb-satin); transform: rotate(45deg); box-shadow: 0 6px 10px rgba(226, 95, 55, .25); }
+html[dir="rtl"] .rb-off__sash { transform: rotate(-45deg); }
+.rb-off__ic { width: 40px; height: 40px; border-radius: 50%; background: #FFF1EA; color: var(--rb-apricot-deep); display: grid; place-items: center; margin-bottom: 14px; }
+.rb-off__t { display: block; font: 400 26px/1.05 var(--rb-serif); letter-spacing: -.01em; max-width: 230px; position: relative; }
+html[dir="rtl"] .rb-off__t { font-weight: 700; letter-spacing: 0; line-height: 1.25; font-size: 23px; }
+.rb-off__p { color: var(--rb-ink2); font-size: 13.5px; line-height: 1.5; margin: 10px 0 0; position: relative; }
+.rb-off__cp { display: inline-flex; margin-top: 12px; font: 700 12.5px var(--rb-sans); letter-spacing: .1em; border: 1.5px dashed var(--rb-apricot-text); color: var(--rb-apricot-text); padding: 6px 10px; border-radius: 10px; }
+
+/* The ribbon's route (run "main", 30–39): down outside the start edge, behind the band
+ * along its middle, out past the end edge. The band turns 4.5° about its centre, so its
+ * middle line sits lower by 3.935vw at the start edge and higher by as much at the end. */
+.rb-flash__a0 { inset-inline-start: -70px; top: -30px; }
+.rb-flash__a1 { inset-inline-start: -40px; top: calc(118px + 3.935vw + 3px); }
+.rb-flash__a2 { inset-inline-end: -40px; top: calc(118px - 3.935vw - 3px); }
+.rb-flash__a3 { inset-inline-end: -110px; top: calc(118px - 3.935vw - 9px); }
+.rb-flash__a9 { inset-inline-end: -80px; bottom: 0; }
+
+@media (max-width: 1180px) {
+	.rb-flash__in { grid-template-columns: 1fr; }
+	.rb-frow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+	.rb-flash { padding-bottom: 40px; }
+	.rb-fband { height: 64px; top: 40px; }
+	.rb-fband__run em { font-size: 34px; margin-inline: 22px 18px; }
+	.rb-fband__run span { font-size: 12px; margin-inline-end: 18px; letter-spacing: .14em; }
+	.rb-fband__run span + span::before { margin-inline-end: 18px; }
+	.rb-flash__in { padding: 150px 20px 0; gap: 30px; }
+	.rb-flip { width: 70px; height: 86px; border-radius: 16px; }
+	.rb-flip b { font-size: 40px; height: 40px; }
+	.rb-flip__fl span { line-height: 40px; }
+	.rb-frow { display: flex; overflow-x: auto; gap: 14px; margin-inline: -20px; padding: 14px 20px 10px; scroll-padding-inline: 20px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+	.rb-frow::-webkit-scrollbar { display: none; }
+	.rb-frow__it { flex: none; width: 196px; scroll-snap-align: start; }
+	.rb-ros { width: 58px; height: 75px; }
+	.rb-offs { margin: 40px -20px 0; display: flex; overflow-x: auto; gap: 12px; padding: 4px 20px 10px; scroll-padding-inline: 20px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+	.rb-offs::-webkit-scrollbar { display: none; }
+	.rb-off { flex: none; width: 262px; min-height: 0; scroll-snap-align: start; }
+	.rb-off__t { font-size: 23px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.rb-fband__mq { animation: none; }
+	.rb-ros, .rb-flip__fl { animation: none !important; }
+	.rb-flip__fl { display: none; }
+}
+.rb-fl__h em { white-space: nowrap; }

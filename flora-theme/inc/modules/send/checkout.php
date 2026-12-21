@@ -123,3 +123,22 @@ function yf_send_checkout_script() {
 	wp_add_inline_script( 'yf-delivery', $js, 'after' );
 }
 add_action( 'wp_enqueue_scripts', 'yf_send_checkout_script', 40 );
+
+/**
+ * The card chosen before checkout (the send intent's "card") fills the
+ * card step's message when the customer hasn't written one; the step's
+ * own script then draws the preview and the counter.
+ */
+function yf_send_checkout_card_script() {
+	if ( ! yf_send_on() || ! function_exists( 'yf_delivery_is_checkout_form' ) || ! yf_delivery_is_checkout_form() || ! wp_script_is( 'yf-delivery', 'enqueued' ) ) {
+		return;
+	}
+	$card = (string) ( yf_send_intent()['card'] ?? '' );
+	if ( '' === $card ) {
+		return;
+	}
+	$js = '(function(t){function go(){var m=document.querySelector("[data-yf-cardw] [data-yf-msg]")||document.querySelector("[name=yf_gift_message]");if(!m||m.value)return;m.value=t;m.dispatchEvent(new Event("input",{bubbles:true}));}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",go);}else{go();}})(' . wp_json_encode( $card ) . ');';
+	wp_add_inline_script( 'yf-delivery', $js, 'after' );
+}
+add_action( 'wp_enqueue_scripts', 'yf_send_checkout_card_script', 39 ); // Before the occasion chips (40), which then stay closed.
+

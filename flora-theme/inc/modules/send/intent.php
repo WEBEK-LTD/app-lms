@@ -23,7 +23,7 @@ const YF_SEND_SESSION = 'yf_send_intent';
 /**
  * An empty intent.
  *
- * @return array{name:string,zone:string,date:string,slot:string,occasion:string}
+ * @return array{name:string,zone:string,date:string,slot:string,occasion:string,card:string}
  */
 function yf_send_empty_intent() {
 	return array(
@@ -32,6 +32,7 @@ function yf_send_empty_intent() {
 		'date'     => '',
 		'slot'     => '',
 		'occasion' => '',
+		'card'     => '', // The card's message chosen before checkout (Ruban's "Use this card").
 	);
 }
 
@@ -82,13 +83,20 @@ function yf_send_clean_intent( array $in ) {
 	if ( array_key_exists( 'occasion', $in ) ) {
 		$out['occasion'] = substr( sanitize_title( (string) $in['occasion'] ), 0, 60 );
 	}
+	// The card's message: plain text, the checkout's own limit.
+	if ( array_key_exists( 'card', $in ) ) {
+		$card        = str_replace( array( "\r\n", "\r" ), "\n", (string) $in['card'] );
+		$card        = trim( (string) preg_replace( "/\n{3,}/", "\n\n", sanitize_textarea_field( $card ) ) );
+		$max         = function_exists( 'yf_delivery_card_max' ) ? yf_delivery_card_max() : 250;
+		$out['card'] = mb_substr( $card, 0, $max );
+	}
 	return $out;
 }
 
 /**
  * The visitor's send intent.
  *
- * @return array{name:string,zone:string,date:string,slot:string,occasion:string}
+ * @return array{name:string,zone:string,date:string,slot:string,occasion:string,card:string}
  */
 function yf_send_intent() {
 	$out = yf_send_empty_intent();
@@ -172,7 +180,7 @@ add_action( 'woocommerce_checkout_order_created', 'yf_send_order_created', 20 );
  */
 function yf_send_intent_routes() {
 	$fields = array();
-	foreach ( array( 'name', 'zone', 'date', 'slot', 'occasion' ) as $k ) {
+	foreach ( array( 'name', 'zone', 'date', 'slot', 'occasion', 'card' ) as $k ) {
 		$fields[ $k ] = array( 'type' => 'string' );
 	}
 	register_rest_route(
@@ -275,7 +283,7 @@ function yf_send_rest_intent_get( $req ) {
 function yf_send_rest_intent_post( $req ) {
 	yf_delivery_rest_lang( $req );
 	$in = array();
-	foreach ( array( 'name', 'zone', 'date', 'slot', 'occasion' ) as $k ) {
+	foreach ( array( 'name', 'zone', 'date', 'slot', 'occasion', 'card' ) as $k ) {
 		if ( null !== $req->get_param( $k ) ) {
 			$in[ $k ] = (string) $req->get_param( $k );
 		}
