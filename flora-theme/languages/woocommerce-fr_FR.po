@@ -942,3 +942,74 @@ msgstr "Payez en espèces à la livraison."
 msgid "Direct bank transfer"
 msgstr "Virement bancaire"
 
+#, php-format
+msgid "Coupon \"%s\" does not exist!"
+msgstr "Le code promo « %s » n’existe pas."
+
+msgid "Coupon code already applied!"
+msgstr "Ce code promo est déjà appliqué."
+
+msgid "Coupon usage limit has been reached."
+msgstr "Ce code promo a atteint sa limite d’utilisation."
+
+msgid "This coupon has expired."
+msgstr "Ce code promo a expiré."
+
+#, php-format
+msgid "The minimum spend for this coupon is %s."
+msgstr "Le montant minimum pour ce code promo est de %s."
+
+#, php-format
+msgid "The maximum spend for this coupon is %s."
+msgstr "Le montant maximum pour ce code promo est de %s."
+
+msgid "Sorry, this coupon is not applicable to your cart contents."
+msgstr "Désolé, ce code promo ne s’applique pas au contenu de votre panier."
+
+#, php-format
+msgid "Coupon usage limit has been reached. If you were using this coupon just now but your order was not complete, you can retry or cancel the order by going to the <a href=\"%s\">my account page</a>."
+msgstr "Ce code promo a atteint sa limite d’utilisation. Si vous veniez de l’utiliser sans terminer votre commande, vous pouvez réessayer ou annuler la commande depuis <a href=\"%s\">votre compte</a>."
+
+msgid "Coupon usage limit has been reached. Please try again after some time, or contact us for help."
+msgstr "Ce code promo a atteint sa limite d’utilisation. Réessayez un peu plus tard ou contactez-nous."
+
+#, php-format
+msgid "Sorry, this coupon is not applicable to the products: %s."
+msgstr "Désolé, ce code promo ne s’applique pas aux produits : %s."
+
+#, php-format
+msgid "Sorry, this coupon is not applicable to the categories: %s."
+msgstr "Désolé, ce code promo ne s’applique pas aux catégories : %s."
+
+msgid "Sorry, this coupon is not valid for sale items."
+msgstr "Désolé, ce code promo n’est pas valable sur les articles en promotion."
+
+#, php-format
+msgctxt "Item name in quotes"
+msgid "&ldquo;%s&rdquo;"
+msgstr "« %s »"
+
+msgid "Item"
+msgstr "Article"
+
+#, php-format
+msgid "%s removed."
+msgstr "%s a été retiré du panier."
+
+msgid "Undo?"
+msgstr "Annuler ?"
+
+msgid "Cart updated."
+msgstr "Panier mis à jour."
+
+#, php-format
+msgid "%s has been added to your cart."
+msgid_plural "%s have been added to your cart."
+msgstr[0] "%s a été ajouté à votre panier."
+msgstr[1] "%s ont été ajoutés à votre panier."
+
+msgid "Continue shopping"
+msgstr "Continuer mes achats"
+
+msgid "and"
+msgstr "et"

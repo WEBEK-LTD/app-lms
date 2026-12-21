@@ -946,3 +946,78 @@ msgstr "ادفع نقدًا عند الاستلام."
 msgid "Direct bank transfer"
 msgstr "تحويل بنكي مباشر"
 
+#, php-format
+msgid "Coupon \"%s\" does not exist!"
+msgstr "القسيمة «%s» غير موجودة."
+
+msgid "Coupon code already applied!"
+msgstr "هذه القسيمة مطبّقة بالفعل."
+
+msgid "Coupon usage limit has been reached."
+msgstr "بلغت هذه القسيمة حدّ استعمالها."
+
+msgid "This coupon has expired."
+msgstr "انتهت صلاحية هذه القسيمة."
+
+#, php-format
+msgid "The minimum spend for this coupon is %s."
+msgstr "أقل مبلغ لاستعمال هذه القسيمة هو %s"
+
+#, php-format
+msgid "The maximum spend for this coupon is %s."
+msgstr "أعلى مبلغ لاستعمال هذه القسيمة هو %s"
+
+msgid "Sorry, this coupon is not applicable to your cart contents."
+msgstr "عذرًا، لا تنطبق هذه القسيمة على محتويات سلتك."
+
+#, php-format
+msgid "Coupon usage limit has been reached. If you were using this coupon just now but your order was not complete, you can retry or cancel the order by going to the <a href=\"%s\">my account page</a>."
+msgstr "بلغت هذه القسيمة حدّ استعمالها. إن كنت تستعملها للتو ولم يكتمل طلبك، يمكنك إعادة المحاولة أو إلغاء الطلب من <a href=\"%s\">صفحة حسابي</a>."
+
+msgid "Coupon usage limit has been reached. Please try again after some time, or contact us for help."
+msgstr "بلغت هذه القسيمة حدّ استعمالها. يُرجى المحاولة لاحقًا أو التواصل معنا للمساعدة."
+
+#, php-format
+msgid "Sorry, this coupon is not applicable to the products: %s."
+msgstr "عذرًا، لا تنطبق هذه القسيمة على المنتجات: %s."
+
+#, php-format
+msgid "Sorry, this coupon is not applicable to the categories: %s."
+msgstr "عذرًا، لا تنطبق هذه القسيمة على الفئات: %s."
+
+msgid "Sorry, this coupon is not valid for sale items."
+msgstr "عذرًا، لا تصلح هذه القسيمة للمنتجات المخفّضة."
+
+#, php-format
+msgctxt "Item name in quotes"
+msgid "&ldquo;%s&rdquo;"
+msgstr "«%s»"
+
+msgid "Item"
+msgstr "المنتج"
+
+#, php-format
+msgid "%s removed."
+msgstr "أُزيل %s من السلة."
+
+msgid "Undo?"
+msgstr "تراجع؟"
+
+msgid "Cart updated."
+msgstr "تم تحديث السلة."
+
+#, php-format
+msgid "%s has been added to your cart."
+msgid_plural "%s have been added to your cart."
+msgstr[0] "أُضيفت %s إلى سلتك."
+msgstr[1] "أُضيف %s إلى سلتك."
+msgstr[2] "أُضيفت %s إلى سلتك."
+msgstr[3] "أُضيفت %s إلى سلتك."
+msgstr[4] "أُضيفت %s إلى سلتك."
+msgstr[5] "أُضيفت %s إلى سلتك."
+
+msgid "Continue shopping"
+msgstr "متابعة التسوق"
+
+msgid "and"
+msgstr "و"
