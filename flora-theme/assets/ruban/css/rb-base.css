@@ -400,6 +400,17 @@ html[dir="rtl"] .rb-card__leaf { border-radius: 26px 200px 26px 200px; }
 .rb-dlg__ft { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
 
 /* ---------- smaller desktops ---------- */
+/* Between 1281 and 1439 the stage is narrower than at 1440: the card and label slim down and the
+ * ribbon's gap anchors follow the middle of the stage, so it never crosses either one. */
+@media (min-width: 1281px) and (max-width: 1439px) {
+	.rb-hero__in { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+	.rb-gcard { width: 220px; }
+	.rb-gcard__l { font-size: 24px; }
+	.rb-plab { width: 220px; }
+	.rb-anchor--gap { inset-inline-start: calc(50% - 14px); }
+	.rb-anchor--gap2 { inset-inline-start: calc(50% - 14px); }
+	.rb-anchor--leafout { inset-inline-start: calc(50% - 20px); }
+}
 @media (max-width: 1280px) {
 	.rb-nav ul { gap: 20px; }
 	.rb-hdr { gap: 24px; padding: 0 28px; }

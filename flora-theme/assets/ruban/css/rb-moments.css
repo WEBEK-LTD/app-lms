@@ -29,10 +29,14 @@
 }
 html[dir="rtl"] .rb-mi::after { --rb-from: right; }
 .rb-mi__b {
-	display: flex; align-items: baseline; gap: 18px; width: 100%; padding: 10px 0 12px; border: 0; background: none; color: inherit;
+	display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; width: 100%; padding: 10px 0 12px; border: 0; background: none; color: inherit;
 	font: inherit; text-align: start; cursor: pointer;
 }
 span.rb-mi__b { cursor: default; }
+/* When a moment's words need two lines, its label drops under them instead of running into the ribbon;
+ * the arrow sits on the row's end, out of the flow, so it never wraps on its own. */
+.rb-mi__b { padding-inline-end: 56px; }
+.rb-mi__go { position: absolute; inset-inline-end: 0; top: 50%; margin-top: -22px; }
 .rb-mi__w { font: 400 clamp(40px, 4.86vw, 70px)/1 var(--rb-serif); letter-spacing: -.03em; color: var(--rb-ink); transition: color .35s; }
 .rb-mi__c { font: 600 12px/1.2 var(--rb-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--rb-mute); white-space: nowrap; }
 .rb-mi__c b { color: var(--rb-ink2); font-weight: 600; }
