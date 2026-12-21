@@ -317,7 +317,9 @@
   // --- when: cards, calendar, slots ---
   var when = root.querySelector('[data-yf-when]');
   var dateIn = form.querySelector('[data-yf-date]'), slotIn = form.querySelector('[data-yf-slot]');
-  var W = { zone: '', days: null, map: {}, slots: null, ready: false, month: null, mode: '' };
+  var W = { zone: '', days: null, map: {}, slots: null, ready: false, month: null, mode: '', lead: Math.max(0, parseInt(C.lead, 10) || 0) };
+  // The basket's extra preparation time (minutes), so the picker offers only what the checkout accepts.
+  function withLead(p) { if (W.lead > 0) p.lead = W.lead; return p; }
   var cards = when ? Array.prototype.slice.call(when.querySelectorAll('[data-yf-card]')) : [];
   var cal = when ? when.querySelector('[data-yf-cal]') : null;
   var slotsWrap = when ? when.querySelector('[data-yf-slots-wrap]') : null;
@@ -365,7 +367,7 @@
     }
     if (hint) hint.hidden = true;
     msg.textContent = T.loading;
-    api('days', { zone: zone }).then(function (r) {
+    return api('days', withLead({ zone: zone })).then(function (r) {
       if (my !== daySeq) return;
       msg.textContent = '';
       W.days = r.days || [];
@@ -421,7 +423,7 @@
     slotsWrap.hidden = false;
     slotsBox.innerHTML = '';
     slotsBox.appendChild(el('span', 'yf-skel yf-slots__skel'));
-    api('slots', { zone: W.zone, date: date }).then(function (d) {
+    api('slots', withLead({ zone: W.zone, date: date })).then(function (d) {
       if (my !== slotSeq || dateIn.value !== date) return;
       W.map[date] = Object.assign({}, W.map[date] || {}, d);
       renderSlots(d);
@@ -501,6 +503,20 @@
       }
     });
   });
+  // The basket changed on this page: WooCommerce's order review brings the
+  // new preparation time (.yf-cart-lead); offer the days and times again.
+  if (when && window.jQuery) {
+    window.jQuery(document.body).on('updated_checkout', function () {
+      var m = document.querySelector('.yf-cart-lead');
+      var lead = m ? Math.max(0, parseInt(m.getAttribute('data-lead'), 10) || 0) : W.lead;
+      if (lead === W.lead) return;
+      W.lead = lead;
+      if (!W.zone) return;
+      var before = dateIn.value + '|' + slotIn.value;
+      var p = loadDays(W.zone, true);
+      if (p) p.then(function () { if (dateIn.value + '|' + slotIn.value !== before) refresh(); });
+    });
+  }
 
   // --- the calendar ---
   function ymd(y, m, d) { return y + '-' + (m < 10 ? '0' : '') + m + '-' + (d < 10 ? '0' : '') + d; }
