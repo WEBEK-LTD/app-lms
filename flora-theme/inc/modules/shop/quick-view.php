@@ -67,7 +67,8 @@ function yf_shop_rest_frontend( $req = null ) {
 	if ( ! has_action( 'woocommerce_simple_add_to_cart' ) && method_exists( WC(), 'frontend_includes' ) ) {
 		WC()->frontend_includes();
 	}
-	if ( function_exists( 'wc_load_cart' ) && null === WC()->cart ) {
+	// Not when the call came signed out with a customer's session: starting it would destroy it (the parts check for a cart).
+	if ( function_exists( 'wc_load_cart' ) && null === WC()->cart && yf_wc_session_safe() ) {
 		wc_load_cart();
 	}
 }

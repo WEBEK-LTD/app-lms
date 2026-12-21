@@ -1,10 +1,15 @@
 <?php
 /**
  * Public, read-only REST routes for the checkout and the area checker:
- *   GET yalla-flora/v1/delivery/days?zone=&lang=          open days of a zone
- *   GET yalla-flora/v1/delivery/slots?zone=&date=&lang=   one day's slots with what is left
- *   GET yalla-flora/v1/delivery/quote?zone=&lang=         price and earliest delivery
+ *   GET yalla-flora/v1/delivery/days?zone=&lead=&lang=          open days of a zone
+ *   GET yalla-flora/v1/delivery/slots?zone=&date=&lead=&lang=   one day's slots with what is left
+ *   GET yalla-flora/v1/delivery/quote?zone=&lang=               price and earliest delivery
  * Guests may call them; each visitor is rate limited.
+ *
+ * "lead" is the extra preparation time of the basket, in minutes, as the
+ * checkout page was given it (yfCheckout.lead). It can only take days and
+ * times away, and the checkout's own validation counts the basket itself, so
+ * these routes never need to open WooCommerce's session.
  *
  * @package YallaFlora
  */
@@ -27,6 +32,14 @@ function yf_delivery_rest_routes() {
 			'sanitize_callback' => 'sanitize_key',
 		),
 	);
+	$lead   = array(
+		'lead' => array(
+			'type'              => 'integer',
+			'required'          => false,
+			'default'           => 0,
+			'sanitize_callback' => 'yf_delivery_clean_lead',
+		),
+	);
 	register_rest_route(
 		'yalla-flora/v1',
 		'/delivery/days',
@@ -34,7 +47,7 @@ function yf_delivery_rest_routes() {
 			'methods'             => 'GET',
 			'callback'            => 'yf_delivery_rest_days',
 			'permission_callback' => 'yf_delivery_rest_allowed',
-			'args'                => $common,
+			'args'                => $common + $lead,
 		)
 	);
 	register_rest_route(
@@ -44,7 +57,7 @@ function yf_delivery_rest_routes() {
 			'methods'             => 'GET',
 			'callback'            => 'yf_delivery_rest_slots',
 			'permission_callback' => 'yf_delivery_rest_allowed',
-			'args'                => $common + array(
+			'args'                => $common + $lead + array(
 				'date' => array(
 					'type'     => 'string',
 					'required' => true,
@@ -79,6 +92,17 @@ function yf_delivery_rest_allowed() {
 		return new WP_Error( 'yf_rate_limited', __( 'Too many requests. Please wait a moment.', 'yalla-flora' ), array( 'status' => 429 ) );
 	}
 	return true;
+}
+
+/**
+ * A basket's extra preparation time from the browser: whole minutes, at most
+ * a year (anything longer closes every day the same way).
+ *
+ * @param mixed $value Raw value.
+ * @return int
+ */
+function yf_delivery_clean_lead( $value ) {
+	return is_numeric( $value ) ? min( max( 0, (int) $value ), 366 * DAY_IN_SECONDS / MINUTE_IN_SECONDS ) : 0;
 }
 
 /**
@@ -173,10 +197,11 @@ function yf_delivery_rest_days( $req ) {
 	}
 	$r    = yf_delivery_rules();
 	$now  = yf_now();
+	$lead = (int) $req->get_param( 'lead' );
 	$days = array();
 	for ( $i = 0; $i <= $r['days_ahead']; $i++ ) {
 		$date   = $now->modify( '+' . $i . ' day' )->format( 'Y-m-d' );
-		$days[] = yf_delivery_day_json( yf_delivery_day( $date, $zone, $now, $i < 2 ), $i < 2 );
+		$days[] = yf_delivery_day_json( yf_delivery_day( $date, $zone, $now, $i < 2, false, $lead ), $i < 2 );
 	}
 	$res = rest_ensure_response(
 		array(
@@ -201,7 +226,8 @@ function yf_delivery_rest_slots( $req ) {
 	if ( is_wp_error( $zone ) ) {
 		return $zone;
 	}
-	$res = rest_ensure_response( yf_delivery_day_json( yf_delivery_day( (string) $req->get_param( 'date' ), $zone ), true ) );
+	$day = yf_delivery_day( (string) $req->get_param( 'date' ), $zone, yf_now(), true, false, (int) $req->get_param( 'lead' ) );
+	$res = rest_ensure_response( yf_delivery_day_json( $day, true ) );
 	$res->header( 'Cache-Control', 'no-store' );
 	return $res;
 }

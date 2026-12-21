@@ -540,6 +540,41 @@ function yf_delivery_cart_lead() {
 }
 
 /**
+ * The basket's extra preparation time for checkout.js, refreshed with the
+ * order review (WooCommerce swaps the fragment), so the day and time picker
+ * offers only what the validation above will accept.
+ *
+ * @return string
+ */
+function yf_delivery_lead_marker() {
+	return '<span class="yf-cart-lead" data-lead="' . esc_attr( (string) yf_delivery_cart_lead() ) . '" hidden></span>';
+}
+
+/**
+ * Prints the marker in the checkout form.
+ */
+function yf_delivery_lead_marker_print() {
+	if ( yf_delivery_on() && yf_delivery_cart_needs() ) {
+		echo yf_delivery_lead_marker(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built and escaped above.
+	}
+}
+add_action( 'woocommerce_checkout_before_customer_details', 'yf_delivery_lead_marker_print' );
+
+/**
+ * Sends the marker again with each order review refresh.
+ *
+ * @param array $fragments Selector => markup.
+ * @return array
+ */
+function yf_delivery_lead_fragment( $fragments ) {
+	if ( yf_delivery_on() && yf_delivery_cart_needs() ) {
+		$fragments['.yf-cart-lead'] = yf_delivery_lead_marker();
+	}
+	return $fragments;
+}
+add_filter( 'woocommerce_update_order_review_fragments', 'yf_delivery_lead_fragment' );
+
+/**
  * Saves the delivery on the new order (keys shared with the Yallapp plugin).
  *
  * @param WC_Order $order Order.
@@ -686,6 +721,7 @@ function yf_delivery_checkout_js_data() {
 		'weekdays'  => $days,
 		'cardMax'   => yf_delivery_card_max(),
 		'cartValue' => yf_delivery_cart_value(),
+		'lead'      => yf_delivery_cart_lead(),
 		'sender'    => '',
 	);
 }
