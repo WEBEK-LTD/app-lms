@@ -49,14 +49,16 @@ function yf_rb_pg_js_config() {
 		't'       => array(
 			/* translators: 1: characters typed, 2: the most allowed ("68 / 250") */
 			'count'  => __( '%1$s / %2$s', 'yalla-flora' ),
+			'saving' => __( 'Saving…', 'yalla-flora' ),
 			'saved'  => __( 'Saved for the checkout', 'yalla-flora' ),
+			'retry'  => __( 'Not saved. Type again to retry.', 'yalla-flora' ),
 		),
 	);
 	if ( function_exists( 'is_product' ) && is_product() ) {
 		$cfg['product'] = (int) get_queried_object_id();
 	}
 	if ( $cfg['isCheckout'] || ( function_exists( 'is_cart' ) && is_cart() ) ) {
-		$cfg['card'] = yf_rb_pg_card_text();
+		$cfg['card'] = yf_rb_pg_card_saved(); // Only what the visitor wrote; never the suggestion.
 	}
 	return $cfg;
 }
@@ -301,9 +303,14 @@ function yf_rb_pg_for( $p, $intent = null ) {
 	$out['state'] = $late ? 'later' : 'ok';
 	$out['day']   = yf_rb_day_in_text( $day['date'], yf_delivery_date_label( $day['date'] ) );
 	$out['hours'] = is_array( $slot ) ? yf_rb_hours( $slot['start'], $slot['end'] ) : '';
-	if ( $z && function_exists( 'yf_delivery_money_text' ) && isset( $z['price'] ) ) {
-		$out['fee'] = (float) $z['price'] > 0 ? yf_delivery_money_text( (float) $z['price'] ) : __( 'Free', 'yalla-flora' );
-	}
+	$out['fee'] = yf_rb_pg_fee_text(
+		array(
+			'zone' => $z ? (string) $z['path'] : '',
+			'date' => (string) $day['date'],
+			'slot' => is_array( $slot ) ? (string) $slot['id'] : '',
+		),
+		(float) wc_get_price_to_display( $p )
+	);
 	$when = '' !== $out['hours'] ? sprintf( /* translators: 1: day ("today"), 2: hours ("13–16 h") */ __( '%1$s, %2$s', 'yalla-flora' ), $out['day'], $out['hours'] ) : $out['day'];
 	if ( $late ) {
 		/* translators: 1: day and hours ("tomorrow, 10–13 h"), 2: area */
@@ -313,6 +320,28 @@ function yf_rb_pg_for( $p, $intent = null ) {
 		$out['line'] = sprintf( __( 'Arrives %1$s in %2$s', 'yalla-flora' ), $when, $area );
 	}
 	return $out;
+}
+
+/**
+ * The delivery price as the delivery module quotes it (its free-over
+ * threshold, the slot's and the special day's fees), as text.
+ *
+ * @param array $sel      zone, date, slot.
+ * @param float $contents Contents total in the visitor's currency.
+ * @return string '' when there is no quote.
+ */
+function yf_rb_pg_fee_text( array $sel, $contents ) {
+	if ( ! function_exists( 'yf_delivery_quote' ) || '' === (string) ( $sel['zone'] ?? '' ) ) {
+		return '';
+	}
+	$q = yf_delivery_quote( $sel, (float) $contents );
+	if ( empty( $q['ok'] ) ) {
+		return '';
+	}
+	if ( (float) $q['cost'] <= 0 ) {
+		return __( 'Free', 'yalla-flora' );
+	}
+	return function_exists( 'yf_delivery_money_text' ) ? (string) yf_delivery_money_text( (float) $q['cost'] ) : '';
 }
 
 /**
@@ -359,17 +388,6 @@ function yf_rb_pg_card_saved() {
 }
 
 /**
- * The card's text: what the visitor wrote, else the line suggested for
- * their moment.
- *
- * @return string
- */
-function yf_rb_pg_card_text() {
-	$own = yf_rb_pg_card_saved();
-	return '' !== $own ? $own : yf_rb_pg_card_suggestion();
-}
-
-/**
  * Cleans a card.
  *
  * @param string $text Raw.
@@ -405,6 +423,10 @@ function yf_rb_pg_card_save( $text ) {
 function yf_rb_pg_card_from_form() {
 	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked right here.
 	if ( ! isset( $_POST['yf_rb_card'], $_POST['yf_rb_card_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['yf_rb_card_nonce'] ) ), 'yf_rb_card' ) ) {
+		return;
+	}
+	// A guest's nonce is the same for every guest: the post must also come from the shop's own pages.
+	if ( ! is_user_logged_in() && ! ( function_exists( 'yf_send_same_origin' ) && yf_send_same_origin() ) ) {
 		return;
 	}
 	yf_rb_pg_card_save( wp_unslash( $_POST['yf_rb_card'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- yf_rb_pg_card_clean().
@@ -705,11 +727,15 @@ function yf_rb_pg_delivery_line() {
 		'fee'  => '',
 		'text' => '',
 	);
-	if ( '' !== $st['intent']['zone'] && function_exists( 'yf_delivery_zone' ) ) {
-		$z = yf_delivery_zone( $st['intent']['zone'] );
-		if ( $z && function_exists( 'yf_delivery_money_text' ) ) {
-			$out['fee'] = (float) $z['price'] > 0 ? yf_delivery_money_text( (float) $z['price'] ) : __( 'Free', 'yalla-flora' );
-		}
+	if ( '' !== $st['intent']['zone'] && function_exists( 'WC' ) && WC()->cart ) {
+		$out['fee'] = yf_rb_pg_fee_text(
+			array(
+				'zone' => (string) $st['intent']['zone'],
+				'date' => (string) $st['date'],
+				'slot' => (string) $st['intent']['slot'],
+			),
+			(float) WC()->cart->get_cart_contents_total() + (float) WC()->cart->get_cart_contents_tax()
+		);
 	}
 	if ( '' === $out['area'] && '' === $out['when'] && function_exists( 'yf_delivery_promise' ) ) {
 		$out['text'] = (string) yf_delivery_promise();
@@ -718,14 +744,37 @@ function yf_rb_pg_delivery_line() {
 }
 
 /**
- * The checkout keeps the delivery module's form; Ruban only wraps it.
- *
- * @param string $file Located template.
- * @return string
+ * The basket's offer banners, without the offers its meters already show
+ * (the free-delivery and spend-and-save goals).
  */
-function yf_rb_pg_core_checkout_file( $file = '' ) {
-	return YF_DIR . 'woocommerce/checkout/form-checkout.php';
+function yf_rb_pg_cart_banners() {
+	if ( ! function_exists( 'yf_offers_live' ) || ! function_exists( 'yf_marketing_offer_banner' ) ) {
+		return;
+	}
+	$metered = function_exists( 'yf_marketing_progress_items' ) ? wp_list_pluck( yf_marketing_progress_items(), 'id' ) : array();
+	$shown   = 0;
+	foreach ( yf_offers_live() as $o ) {
+		if ( $shown >= 2 || ! in_array( 'banner', (array) $o['show'], true ) || 'coupons' === $o['kind'] || in_array( $o['id'], $metered, true ) ) {
+			continue;
+		}
+		if ( 'first' === $o['kind'] && function_exists( 'yf_offers_may_be_first' ) && ! yf_offers_may_be_first() ) {
+			continue;
+		}
+		echo yf_marketing_offer_banner( array( 'id' => $o['id'], 'context' => 'cart' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the template.
+		++$shown;
+	}
 }
+
+/**
+ * On the basket, Ruban's banners replace the marketing module's.
+ */
+function yf_rb_pg_cart_hooks() {
+	if ( function_exists( 'is_cart' ) && is_cart() && has_action( 'yf_cart_before_items', 'yf_offers_cart_banners' ) ) {
+		remove_action( 'yf_cart_before_items', 'yf_offers_cart_banners', 10 );
+		add_action( 'yf_cart_before_items', 'yf_rb_pg_cart_banners', 10 );
+	}
+}
+add_action( 'wp', 'yf_rb_pg_cart_hooks', 30 );
 
 /* ------------------------------------------------------------------ */
 /* Pages and posts                                                     */

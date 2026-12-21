@@ -369,7 +369,6 @@
     if (!S.rest) return;
     if (S.nonce) h['X-WP-Nonce'] = S.nonce;
     w.fetch(S.rest + '/intent', { method: 'POST', credentials: 'same-origin', headers: h, body: JSON.stringify(intent) })
-      .then(function () { d.dispatchEvent(new CustomEvent('rb:intent', { detail: Object.assign({}, intent) })); }) // Other parts of the page follow the answers.
       .catch(function () {});
   }
   function search() {

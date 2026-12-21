@@ -719,8 +719,16 @@ msgstr "الهدايا التي يمكن أن تصل"
 # Ruban pages
 
 #: inc/modules/ruban/pages.php
+msgid "Saving…"
+msgstr "جارٍ الحفظ…"
+
+#: inc/modules/ruban/pages.php
 msgid "Saved for the checkout"
 msgstr "محفوظة لإتمام الطلب"
+
+#: inc/modules/ruban/pages.php
+msgid "Not saved. Type again to retry."
+msgstr "لم تُحفظ. اكتب مجددًا لإعادة المحاولة."
 
 #: inc/modules/ruban/pages.php
 msgid "The earliest it can arrive is %1$s in %2$s"
@@ -785,6 +793,10 @@ msgstr "(اختيارية، تُكتب باليد)"
 #: template-parts/ruban/pages/card-field.php
 msgid "A few words to go with the flowers…"
 msgstr "كلمات قليلة ترافق الورود…"
+
+#: template-parts/ruban/pages/card-field.php
+msgid "Use this line:"
+msgstr "استخدم هذه العبارة:"
 
 #: template-parts/ruban/pages/card-field.php
 msgid "You can change it at the checkout."

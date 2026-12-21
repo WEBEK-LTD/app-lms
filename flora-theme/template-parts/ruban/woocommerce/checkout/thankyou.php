@@ -14,6 +14,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
+if ( $order ) {
+	do_action( 'woocommerce_before_thankyou', $order->get_id() ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.
+}
+
 if ( ! $order ) {
 	?>
 	<section class="rb-ty rb-ty--none">
@@ -37,10 +41,10 @@ if ( $order->has_status( 'failed' ) ) :
 endif;
 
 $rb_status  = $order->get_status();
+// Pending, on hold and processing are all "received": the shop has no "prepared" status
+// (cash on delivery goes straight to processing), so nothing claims more than is true.
 $rb_reach   = 1;
-if ( 'processing' === $rb_status ) {
-	$rb_reach = 2;
-} elseif ( 'shipped' === $rb_status ) {
+if ( 'shipped' === $rb_status ) {
 	$rb_reach = 3;
 } elseif ( 'completed' === $rb_status ) {
 	$rb_reach = 4;

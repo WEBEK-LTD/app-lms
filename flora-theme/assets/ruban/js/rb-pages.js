@@ -28,8 +28,9 @@
     return h;
   }
   function qs(o) { return Object.keys(o).filter(function (k) { return o[k] !== '' && o[k] != null; }).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(o[k]); }).join('&'); }
+  // Any http(s) address: product pictures may sit on a CDN.
   function safeUrl(u) {
-    try { var x = new URL(String(u || ''), w.location.href); return (x.protocol === 'https:' || x.protocol === 'http:') && x.origin === w.location.origin ? x.href : ''; } catch (e) { return ''; }
+    try { var x = new URL(String(u || ''), w.location.href); return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : ''; } catch (e) { return ''; }
   }
   function ready(f) { if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', f); else f(); }
 
@@ -98,16 +99,26 @@
     $$('[data-rb-card-in]').forEach(function (ta) {
       var wrap = ta.closest('[data-rb-cardf],[data-rb-gift]'), n = wrap && $('[data-rb-card-n] bdi', wrap), state = wrap && $('[data-rb-card-state]', wrap);
       var max = parseInt(ta.getAttribute('maxlength'), 10) || C.cardMax || 250, timer = 0;
+      var use = wrap && $('[data-rb-card-use]', wrap), useWrap = wrap && $('[data-rb-card-use-wrap]', wrap);
       function count() { if (n) n.textContent = fmt(T.count, [ta.value.length, max]); }
+      function say(t, err) { if (!state) return; state.textContent = t || ''; state.classList.toggle('is-err', !!err); }
       ta.addEventListener('input', function () {
         count();
+        if (useWrap) useWrap.hidden = ta.value.length > 0;
         if (!ta.hasAttribute('data-rb-card-save') || !C.rest) return;
         w.clearTimeout(timer);
+        say(T.saving);
         timer = w.setTimeout(function () {
           w.fetch(C.rest + '/card', { method: 'POST', credentials: 'same-origin', headers: headers(true), body: JSON.stringify({ text: ta.value }) })
-            .then(function (r) { if (r.ok && state) state.textContent = T.saved || ''; })
-            .catch(function () { });
+            .then(function (r) { if (r.ok) say(T.saved); else say(T.retry, true); })
+            .catch(function () { say(T.retry, true); });
         }, 700);
+      });
+      // The moment's suggested line goes in only when the visitor asks for it.
+      if (use) use.addEventListener('click', function () {
+        ta.value = String(use.getAttribute('data-rb-card-use') || '').slice(0, max);
+        ta.dispatchEvent(new Event('input', { bubbles: true }));
+        ta.focus();
       });
       count();
     });
@@ -123,11 +134,21 @@
   }
 
   // ---------- basket: a new area or day redraws the delivery line and the totals ----------
+  // The intent is saved first (ruban.js fires rb:intent as soon as the answers change), then the page redraws.
   function basketFollows() {
     if (!$('.rb-bk')) return;
-    var changed = false, dlg = $('#rb-send-dlg');
-    d.addEventListener('rb:intent', function () { changed = true; });
-    if (dlg) dlg.addEventListener('close', function () { if (changed) w.location.reload(); });
+    var last = null, dlg = $('#rb-send-dlg'), S = (w.yfRb && w.yfRb.send) || {};
+    d.addEventListener('rb:intent', function (e) { last = e.detail || null; });
+    if (!dlg) return;
+    dlg.addEventListener('close', function () {
+      if (!last) return;
+      if (!S.rest) { w.location.reload(); return; }
+      var h = { 'Content-Type': 'application/json' };
+      if (S.nonce) h['X-WP-Nonce'] = S.nonce;
+      w.fetch(S.rest + '/intent', { method: 'POST', credentials: 'same-origin', headers: h, body: JSON.stringify(last) })
+        .then(function (r) { if (r.ok) w.location.reload(); })
+        .catch(function () { });
+    });
   }
 
   // ---------- rails of leaf cards ----------

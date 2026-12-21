@@ -17,6 +17,8 @@ defined( 'ABSPATH' ) || exit;
 
 get_header( 'shop' );
 
+do_action( 'woocommerce_before_main_content' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook (the theme removes WooCommerce's own wrapper and breadcrumbs).
+
 while ( have_posts() ) :
 	the_post();
 	global $product;
@@ -37,6 +39,7 @@ while ( have_posts() ) :
 		<div class="rb-pg__notices"><?php do_action( 'woocommerce_before_single_product' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook. ?></div>
 		<div id="product-<?php the_ID(); ?>" <?php wc_product_class( 'rb-pd__in', $product ); ?> data-yf-product="<?php echo (int) $rb_id; ?>">
 			<div class="rb-pd__stage" data-yf-fx-hero>
+				<div class="rb-pd__stick">
 				<?php echo yf_rb_pg_crumbs(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the SEO module's markup. ?>
 				<figure class="rb-pd__fig" data-rb-reveal>
 					<span class="rb-glow rb-glow--a" aria-hidden="true"></span>
@@ -44,12 +47,10 @@ while ( have_posts() ) :
 					<span class="rb-pd__img" data-rb-pd-img>
 						<?php echo yf_rb_pg_leaf_img( $rb_id, 'big', array( 'alt' => $rb_name, 'loading' => 'eager', 'fetchpriority' => 'high' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 					</span>
-					<span class="rb-band rb-pd__band" aria-hidden="true"><svg viewBox="0 0 600 80" preserveAspectRatio="none" focusable="false"><defs><linearGradient id="rb-pdband-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC4A5"/><stop offset=".3" stop-color="#FF9466"/><stop offset=".65" stop-color="#EB6339"/><stop offset="1" stop-color="#FF9C72"/></linearGradient><linearGradient id="rb-pdband-s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".18" stop-color="#000" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs><path d="M0 4 Q300 34 600 4 L600 50 Q300 80 0 50Z" fill="url(#rb-pdband-g)"/><path d="M0 4 Q300 34 600 4 L600 50 Q300 80 0 50Z" fill="url(#rb-pdband-s)"/><path d="M0 8 Q300 38 600 8" stroke="#FFE3D4" stroke-width="2.5" fill="none" opacity=".7"/></svg><span class="rb-band__bow" data-rb-bow="180" data-rb-anchor="pd:1"></span></span>
+					<span class="rb-band rb-pd__band" aria-hidden="true"><svg viewBox="0 0 600 80" preserveAspectRatio="none" focusable="false"><defs><linearGradient id="rb-pdband-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC4A5"/><stop offset=".3" stop-color="#FF9466"/><stop offset=".65" stop-color="#EB6339"/><stop offset="1" stop-color="#FF9C72"/></linearGradient><linearGradient id="rb-pdband-s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".18" stop-color="#000" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs><path d="M0 4 Q300 34 600 4 L600 50 Q300 80 0 50Z" fill="url(#rb-pdband-g)"/><path d="M0 4 Q300 34 600 4 L600 50 Q300 80 0 50Z" fill="url(#rb-pdband-s)"/><path d="M0 8 Q300 38 600 8" stroke="#FFE3D4" stroke-width="2.5" fill="none" opacity=".7"/></svg><span class="rb-band__bow" data-rb-bow="180"></span></span>
 					<?php for ( $rb_i = 1; $rb_i <= 4; $rb_i++ ) : ?>
 						<span class="rb-petal rb-petal--<?php echo (int) $rb_i; ?>" aria-hidden="true"></span>
 					<?php endfor; ?>
-					<span class="rb-anchor rb-pd__a2" data-rb-anchor="pd:2" aria-hidden="true"></span>
-					<span class="rb-anchor rb-pd__a3" data-rb-anchor="pd:3" aria-hidden="true"></span>
 				</figure>
 				<?php if ( count( $rb_views ) > 1 ) : ?>
 					<div class="rb-pd__views" role="group" aria-label="<?php esc_attr_e( 'Other views', 'yalla-flora' ); ?>">
@@ -64,6 +65,10 @@ while ( have_posts() ) :
 						<?php endforeach; ?>
 					</div>
 				<?php endif; ?>
+				</div>
+				<?php // The run leaves from under the stage (where the sticky leaf comes to rest), clear of every word. ?>
+				<span class="rb-anchor rb-pd__a2" data-rb-anchor="pd:1" aria-hidden="true"></span>
+				<span class="rb-anchor rb-pd__a3" data-rb-anchor="pd:2" aria-hidden="true"></span>
 			</div>
 			<div class="summary entry-summary rb-pd__info">
 				<span class="rb-anchor rb-pd__a3m" data-rb-anchor="pd:3" aria-hidden="true"></span>
@@ -78,5 +83,7 @@ while ( have_posts() ) :
 	</div>
 	<?php
 endwhile;
+
+do_action( 'woocommerce_after_main_content' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.
 
 get_footer( 'shop' );

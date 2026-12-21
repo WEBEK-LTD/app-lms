@@ -667,8 +667,16 @@ msgstr "Les cadeaux qui peuvent arriver"
 # Ruban pages
 
 #: inc/modules/ruban/pages.php
+msgid "Saving…"
+msgstr "Enregistrement…"
+
+#: inc/modules/ruban/pages.php
 msgid "Saved for the checkout"
 msgstr "Gardée pour la commande"
+
+#: inc/modules/ruban/pages.php
+msgid "Not saved. Type again to retry."
+msgstr "Non enregistrée. Tapez de nouveau pour réessayer."
 
 #: inc/modules/ruban/pages.php
 msgid "The earliest it can arrive is %1$s in %2$s"
@@ -733,6 +741,10 @@ msgstr "(facultative, écrite à la main)"
 #: template-parts/ruban/pages/card-field.php
 msgid "A few words to go with the flowers…"
 msgstr "Quelques mots pour accompagner les fleurs…"
+
+#: template-parts/ruban/pages/card-field.php
+msgid "Use this line:"
+msgstr "Utiliser cette phrase :"
 
 #: template-parts/ruban/pages/card-field.php
 msgid "You can change it at the checkout."
