@@ -812,7 +812,9 @@ function yf_rb_pg_toc( $html ) {
 				$attrs .= ' id="' . esc_attr( $id ) . '"';
 			}
 			$seen[ $id ] = true;
-			$toc[]       = array( $id, html_entity_decode( $text, ENT_QUOTES, 'UTF-8' ), (int) $m[1] );
+			// The list numbers its entries: a heading's own number ("1. Who is responsible") is not repeated.
+			$label = (string) preg_replace( '/^\s*[0-9\x{0660}-\x{0669}\x{06F0}-\x{06F9}]+(?:\.[0-9]+)*\s*[.)\-–]\s*/u', '', html_entity_decode( $text, ENT_QUOTES, 'UTF-8' ) );
+			$toc[]       = array( $id, '' !== $label ? $label : html_entity_decode( $text, ENT_QUOTES, 'UTF-8' ), (int) $m[1] );
 			return '<h' . $m[1] . $attrs . '>' . $m[3] . '</h' . $m[1] . '>';
 		},
 		$html

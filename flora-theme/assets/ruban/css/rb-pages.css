@@ -55,6 +55,16 @@
 	--yf-scrim: rgba(246, 242, 250, .6);
 }
 
+/* Editor and customer text that may be in another language than the page
+ * (an untranslated title, a Latin address on an Arabic page) takes its own
+ * direction, paragraph by paragraph, so its punctuation stays in place. */
+.rb-pg__t, .rb-pd__t, .rb-post__t, .rb-post__x, .rb-bk__name, .rb-ty__it b, .rb-crumbs li:last-child, .rb-crumbs [aria-current],
+.rb-prose p, .rb-prose li, .rb-prose h2, .rb-prose h3, .rb-prose h4, .rb-prose blockquote, .rb-prose figcaption, .rb-story__fig figcaption,
+.rb-note__x p, .rb-note__who b, .rb-co .yf-co__recap dd, .rb-co .yf-co__item-t b, .rb-acc__content address, .rb-acc__content td, .rb-ty .yf-dlv-order__list dd {
+	unicode-bidi: plaintext;
+}
+.rb-ty__t em, .rb-for__k, .rb-cardf__k, .rb-gift__k { unicode-bidi: isolate; }
+
 /* Paper: note cards, tags, panels. A punched hole with its ring. */
 .rb-paper {
 	position: relative; background: var(--rb-paper); border-radius: 10px; color: var(--rb-ink);
@@ -762,7 +772,6 @@ body.rb .rb-notes .comment-form .submit { min-height: 58px; padding: 0 34px; bor
 /* Pages and policies: the table of contents on a ribbon line           */
 /* ================================================================== */
 .rb-page__head { max-width: 980px; }
-.rb-page__mod { margin: 14px 0 0; font-size: 14px; color: var(--rb-mute); }
 .rb-page__grid { display: block; }
 .rb-page.has-toc .rb-page__grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: clamp(30px, 5vw, 90px); align-items: start; margin-top: 54px; }
 .rb-page.has-toc .rb-prose { margin: 0; }

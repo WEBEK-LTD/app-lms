@@ -10,7 +10,6 @@ defined( 'ABSPATH' ) || exit;
 $rb_body = apply_filters( 'the_content', get_the_content() ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core hook.
 $rb_t    = yf_rb_pg_toc( $rb_body );
 $rb_toc  = count( $rb_t['toc'] ) >= 3 ? $rb_t['toc'] : array();
-$rb_mod  = get_the_modified_date();
 $rb_lead = has_excerpt() ? wp_strip_all_tags( get_the_excerpt() ) : '';
 $rb_par  = wp_get_post_parent_id( get_the_ID() );
 ?>
@@ -21,9 +20,6 @@ $rb_par  = wp_get_post_parent_id( get_the_ID() );
 		<h1 class="rb-h1 rb-pg__t"><?php echo yf_rb_pg_title( get_the_title() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></h1>
 		<?php if ( '' !== $rb_lead ) : ?>
 			<p class="rb-pg__lead"><?php echo esc_html( $rb_lead ); ?></p>
-		<?php endif; ?>
-		<?php if ( $rb_toc ) : ?>
-			<p class="rb-page__mod"><?php echo esc_html( sprintf( /* translators: %s: date */ __( 'Last updated %s', 'yalla-flora' ), $rb_mod ) ); ?></p>
 		<?php endif; ?>
 	</header>
 	<div class="rb-page__grid">
