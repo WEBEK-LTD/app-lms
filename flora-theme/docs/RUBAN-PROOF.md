@@ -418,3 +418,88 @@ committed:
 - `flash-band.webm`
 - `deck-shuffling.webm`
 - `pull-tab.webm`
+
+## Builders: the home's sections as widgets (stage 5)
+
+Each home section is a section type, `rb-<type>` (`inc/modules/ruban/editors.php`).
+It is a Yalla Editor widget and an Elementor widget, `flora-rb-<type>`, with
+the same controls. The types are hero, today, moments, tags, flash, best,
+shop, reviews and app. A widget draws the section's own part
+(`template-parts/ruban/home/<type>.php`), the same one the home uses.
+
+- **Controls are per-widget overrides.** An empty control keeps the Design ›
+  Ruban setting, or the automatic choice. The widgets add no settings of
+  their own. They override these keys of the settings (defaults in
+  `yf_defaults`) while they draw: `ruban.hero`, `ruban.pattern`,
+  `ruban.names` (per language), `ruban.tags`, `ruban.flash_band`,
+  `ruban.podium`, `ruban.pull`, and `ruban.app_title`, `ruban.app_lead` and
+  `ruban.app_note` (per language). Every widget also has an anchor.
+- **Ribbon:** each widget is its own ribbon root, without the home's long
+  run, so a widget looks complete on its own. Bows tie and tags hang.
+  `YFRibbon.check()` returns `[]` for every widget.
+- **Outside the Ruban template** (for example, a page under Atelier), the
+  widget loads Ruban's modules, tokens, fonts and the section's stylesheet
+  and script. It carries Ruban's background and ink in its own scope
+  (`.rb-ed--away`). The page around it keeps its own template.
+- **Without WooCommerce**, today, tags, flash, best, shop, reviews and app
+  draw nothing. Hero and moments still draw. There are no errors. Reviews
+  need WooCommerce for now, because the reviews part reads products through
+  WooCommerce.
+- **Reviews and app** draw nothing for visitors when there is no review or
+  no store link. Managers see Ruban's hint card in their place.
+- **In a builder's canvas** (`ctx.edit`), the ribbon and animations show
+  their final state (`.rb-ed--edit`, `data-rb-motion="off"`), and nothing
+  calls a failing REST route. Both canvases (Elementor's preview and the
+  Yalla Editor's) load every Ruban widget's assets up front, because a
+  widget dropped in or changed later is drawn over Ajax or REST. The new
+  root is started with `YFRibbon.scan()` (Elementor's `element_ready`, and
+  the Yalla Editor's `yallaThemeInit`, chained).
+- **Two widgets of one type on a page:** the later copies get suffixed ids
+  (`-2`, or in a canvas `-<element id>`) and the references that point at
+  them. No id repeats.
+
+### Pictures
+
+| What | Pictures |
+| --- | --- |
+| Each widget in the Yalla Editor canvas | `builder-canvas-<type>-{en,ar}-{1440,390}.jpg` (9 types) |
+| The Yalla Editor screen | `builder-yalla-editor-en-1440.jpg` |
+| A page built with the widgets (Yalla Editor) | `builder-page-{en,ar}-{1440,390}.jpg` |
+| Elementor 4.4.3: the editor, with the flash widget's controls | `builder-elementor-editor-en-1440.jpg` |
+| A page built with the widgets (Elementor) | `builder-elementor-page-{en,ar}-{1440,390}.jpg` |
+
+The Yalla test page has eleven widgets: the nine types, then a second hero
+and a second tags widget in a boxed (1240 px) container. The Elementor page
+has the nine types in full-width containers.
+
+The reviews and the app use the stage 3 samples, on this local site only:
+three shop-entered reviews whose texts start with "[Sample]", "[Exemple]"
+or "[مثال]", and two test store links that lead nowhere real. They are not
+in the theme, the demo import or any commit.
+
+### Checks
+
+| Check | Result |
+| --- | --- |
+| Repeated ids, at 1440 and 390, EN, FR and AR, on both pages | none |
+| `YFRibbon.check()` on every widget | `[]` (0 crossings) |
+| Horizontal overflow at 360, 390 and 1440 | none |
+| axe-core 4.10.2 (WCAG AA) | no violations |
+| PHP notices with `WP_DEBUG`, EN, FR and AR | none |
+| Same pages under the Atelier template | no repeated ids, 0 crossings, no overflow |
+| WooCommerce off (Ruban and Atelier, EN and AR, both builders) | hero and moments draw, the rest draw nothing, HTTP 200, no PHP errors |
+| Yalla Editor canvas | every widget in edit mode, motion off, no console errors |
+| Elementor canvas, plus a widget added with `$e.run('document/elements/create')` | the added widget draws, no repeated ids, 0 crossings |
+| Yalla canvas, plus a widget drawn by the editor's `render` route and `yallaThemeInit` | the added widget draws and ties, no repeated ids, 0 crossings |
+| `msgfmt -c` on every `.po` | passes |
+
+### Limits
+
+- Ruban's section scripts each start the first section of their kind on the
+  page. A second copy of one type, or an Elementor widget dropped in before
+  the preview reloads, draws in full but isn't interactive. Its sentence,
+  chips and countdown don't respond until the section scripts can start
+  more than one root.
+- Elementor's own editor and its default kit fonts call outside hosts
+  (Google Fonts, jsDelivr, elementor.com). Those calls are Elementor's,
+  not Ruban's.

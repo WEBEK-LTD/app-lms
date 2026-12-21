@@ -21,6 +21,7 @@ define( 'YF_RB_PARTS', 'ruban/' );
 require YF_RB_DIR . 'switch.php';
 require YF_RB_DIR . 'demo.php';
 require YF_RB_DIR . 'demo-modes.php'; // Flora Admin › Demo: the rb-* modes.
+require YF_RB_DIR . 'editors.php'; // The home's sections in the builders, on every template (docs/RUBAN.md §12).
 if ( is_admin() ) {
 	require YF_RB_DIR . 'admin.php';
 }
