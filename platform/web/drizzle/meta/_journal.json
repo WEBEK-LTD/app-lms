@@ -1345,6 +1345,13 @@
       "when": 1797755405850,
       "tag": "0208_store_lives",
       "breakpoints": true
+    },
+    {
+      "idx": 193,
+      "version": "5",
+      "when": 1797874750684,
+      "tag": "0209_yallapp_subscriptions",
+      "breakpoints": true
     }
   ]
 }

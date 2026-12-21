@@ -17,7 +17,7 @@ import { providerTakes } from "@/lib/payments/provider";
 import { callbackUrls } from "@/lib/payments/routes";
 import { isPlan } from "@/lib/plans";
 import { hitRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
-import { getPlans, yallappPlanAccount } from "@/lib/settings/platform";
+import { getPlans, yallappLocalAccount } from "@/lib/settings/platform";
 import { recordTeamActivity } from "@/lib/team/activity";
 
 /**
@@ -70,7 +70,8 @@ export async function payAgencyPlanAction(formData: FormData): Promise<void> {
   if (!check.ok) return fail(check.refusal);
   const details = readBilling({ city: text(formData, "city", 60), address: text(formData, "address", 300) });
   if (!details.ok) return fail("billing");
-  const account = await yallappPlanAccount(store, encryptionKey());
+  // 291.3 An agency's prices and balance are in pounds: always Yallapp's local gateway, never Stripe or PayPal.
+  const account = await yallappLocalAccount(store, encryptionKey());
   if (!account) return fail("no_card");
   const view = await priceView(store, run.business.client, { fresh: true });
   const offer = offerFor(check.price, view.display, account.provider, view.egpPerUsd);
@@ -110,7 +111,7 @@ export async function topUpAgencyAction(formData: FormData): Promise<void> {
   if (amount === null) fail("amount");
   const details = readBilling({ city: text(formData, "city", 60), address: text(formData, "address", 300) });
   if (!details.ok) return fail("billing");
-  const account = await yallappPlanAccount(store, encryptionKey());
+  const account = await yallappLocalAccount(store, encryptionKey());
   if (!account || !providerTakes(account.provider, "EGP")) return fail("no_card");
   const now = new Date();
   if (!(await hitRateLimit(store, RATE_LIMITS.planPayment, run.agency.clientId, now)).allowed) fail("busy");

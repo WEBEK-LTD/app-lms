@@ -3,7 +3,7 @@ import type { DataStore } from "../data/store";
 import type { PlatformSetting, PlatformSettingKey, PlatformSettingValues, YallappBillingSetting } from "../data/types";
 import { otpSenderConfig, smtpConfig, type OtpSenderConfig, type SmtpConfig } from "../env";
 import type { IyzicoKeys } from "../payments/iyzico";
-import { isYallappProvider, type PaymentAccount, type PaymentProviderId } from "../payments/provider";
+import { isYallappLocalProvider, isYallappProvider, type PaymentAccount, type PaymentProviderId, type YallappProviderId } from "../payments/provider";
 import { plansWith, type Plan, type PlanInfo } from "../plans";
 
 /**
@@ -126,25 +126,75 @@ export async function yallappAccountFor(store: DataStore, provider: PaymentProvi
       },
     };
   }
-  // 96.1 Stripe and PayPal are only for clients' own accounts.
+  // 291.3 Yallapp's own Stripe account (card, in dollars): the secret key; its mode from the key.
+  if (provider === "stripe") {
+    const saved = await platformSetting(store, "stripe", { fresh: true });
+    if (!saved) return null;
+    return { provider, keys: { secretKey: decryptSetting("stripe", saved.value.secretKeyEncrypted, encryptionKey), sandbox: saved.value.sandbox } };
+  }
+  // 291.3 Yallapp's own PayPal REST app.
+  if (provider === "paypal") {
+    const saved = await platformSetting(store, "paypal", { fresh: true });
+    if (!saved) return null;
+    return { provider, keys: { clientId: saved.value.clientId, secret: decryptSetting("paypal", saved.value.secretEncrypted, encryptionKey), sandbox: saved.value.sandbox } };
+  }
   if (provider !== "fawaterk") return null;
   const saved = await platformSetting(store, "fawaterk", { fresh: true });
   if (!saved) return null;
   return { provider, keys: { apiKey: decryptSetting("fawaterk", saved.value.apiKeyEncrypted, encryptionKey), sandbox: saved.value.sandbox } };
 }
 
+/** 291.3 The order the ways to pay are offered in: card (Stripe) and PayPal, in dollars, first; the local gateway last. */
+const METHOD_ORDER: YallappProviderId[] = ["stripe", "paypal", "kashier", "fawaterk", "iyzico"];
+
+/**
+ * 291.3 The gateways the team turned on for clients to choose from, in
+ * their order: Stripe and PayPal as chosen, and the local gateway (`planProvider`)
+ * when chosen. Missing (a setting saved before 291): the local gateway only.
+ */
+export function billingMethods(billing: Pick<YallappBillingSetting, "planProvider" | "methods">): YallappProviderId[] {
+  const chosen = (billing.methods ?? [billing.planProvider]).filter((m) => m === "stripe" || m === "paypal" || m === billing.planProvider);
+  return METHOD_ORDER.filter((m) => chosen.includes(m));
+}
+
 /** 52 Yallapp's own billing: the gateway for its plans and add-ons (Kashier until set) and the pound-to-dollar rate (none until set). */
 export async function yallappBilling(store: DataStore, options: { fresh?: boolean } = {}): Promise<YallappBillingSetting> {
   const saved = (await platformSetting(store, "billing", options))?.value;
   const rate = saved?.egpPerUsd;
+  const planProvider = saved && isYallappLocalProvider(saved.planProvider) ? saved.planProvider : "kashier";
   return {
-    planProvider: saved && isYallappProvider(saved.planProvider) ? saved.planProvider : "kashier",
+    planProvider,
     egpPerUsd: typeof rate === "number" && Number.isFinite(rate) && rate > 0 ? rate : null,
+    // 291.3 Only gateways Yallapp has: Stripe, PayPal and the local one chosen above.
+    methods: billingMethods({ planProvider, methods: Array.isArray(saved?.methods) ? saved.methods.filter(isYallappProvider) : undefined }),
   };
 }
 
-/** 52 Yallapp's account that takes new plan and add-on payments (the gateway the team chose for them), or null until it is set. */
-export async function yallappPlanAccount(store: DataStore, encryptionKey: Buffer): Promise<PaymentAccount | null> {
+/**
+ * 291.3 Yallapp's accounts clients choose from at checkout, in the order
+ * shown: each gateway the team turned on whose account is saved. Empty: no
+ * card payments.
+ */
+export async function yallappPlanAccounts(store: DataStore, encryptionKey: Buffer): Promise<PaymentAccount[]> {
+  const billing = await yallappBilling(store, { fresh: true });
+  const accounts = await Promise.all(billingMethods(billing).map((m) => yallappAccountFor(store, m, encryptionKey).catch(() => null)));
+  return accounts.filter((a): a is PaymentAccount => a !== null);
+}
+
+/**
+ * 52 Yallapp's account that takes new plan and add-on payments, or null
+ * until one is set. 291.3 The one the client chose (`wanted`) when the team
+ * offers it; without a choice, the first offered (card through Stripe when
+ * it's on); null when the choice isn't offered.
+ */
+export async function yallappPlanAccount(store: DataStore, encryptionKey: Buffer, wanted?: string | null): Promise<PaymentAccount | null> {
+  const accounts = await yallappPlanAccounts(store, encryptionKey);
+  if (wanted) return accounts.find((a) => a.provider === wanted) ?? null;
+  return accounts[0] ?? null;
+}
+
+/** 291.3 Yallapp's local gateway's account (pounds with Kashier or Fawaterk), for what is paid in pounds only (an agency's balance). */
+export async function yallappLocalAccount(store: DataStore, encryptionKey: Buffer): Promise<PaymentAccount | null> {
   return yallappAccountFor(store, (await yallappBilling(store, { fresh: true })).planProvider, encryptionKey);
 }
 

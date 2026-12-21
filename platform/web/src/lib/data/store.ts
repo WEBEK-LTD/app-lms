@@ -31,6 +31,7 @@ import type { SiteOrder, SiteOrderGroup, SiteOrderInput } from "./site-order-typ
 import type { AppStory, GiftOccasion, StoreDelivery, StoreFlashSale, StoreOffer, StorePlatformOrder, StorePlatformOrderStatus } from "./types";
 import type { StoreWheel, StoreWheelSpin } from "./types";
 import type { StoreLive, StoreLiveReminder } from "./types";
+import type { YallappSubscription } from "./types";
 import type { StoreGroup, StoreGroupDeal, StoreGroupJoin, StoreGroupMember, StoreGroupMemberOutcome, StoreGroupPlace, StoreGroupStatus } from "./types";
 import type {
   Activation,
@@ -905,6 +906,24 @@ export interface DataStore {
   payPlanPayment(id: string, paymentId: string, now: Date): Promise<boolean>;
   /** Pending to failed. */
   failPlanPayment(id: string): Promise<void>;
+  /**
+   * 291.4 A renewal's payment, recorded once: false when one with its token
+   * (made from the gateway's own reference for the period) is already there.
+   */
+  createRenewalPayment(payment: PlanPayment): Promise<boolean>;
+  /** 291.4 Yallapp's subscriptions: false when one with this gateway reference is already there. */
+  createYallappSubscription(subscription: YallappSubscription): Promise<boolean>;
+  getYallappSubscription(id: string): Promise<YallappSubscription | null>;
+  getYallappSubscriptionByRef(provider: YallappSubscription["provider"], providerRef: string): Promise<YallappSubscription | null>;
+  updateYallappSubscription(id: string, patch: Partial<Omit<YallappSubscription, "id" | "clientId" | "provider" | "providerRef" | "createdAt">>): Promise<void>;
+  /** Newest first; one client's, one app's, or everyone's. */
+  listYallappSubscriptions(input: { clientId?: string; appId?: string; limit: number }): Promise<YallappSubscription[]>;
+  /**
+   * 291.4 Subscriptions still renewing (active or past due) whose paid period
+   * ended before `endedBefore` (or that never said when), not checked since
+   * `checkedBefore` (their `updatedAt`): oldest check first.
+   */
+  listYallappSubscriptionsDue(input: { endedBefore: Date; checkedBefore: Date; limit: number }): Promise<YallappSubscription[]>;
   /** Newest first; one client's, one app's, or everyone's. */
   listPlanPayments(input: {
     clientId?: string;

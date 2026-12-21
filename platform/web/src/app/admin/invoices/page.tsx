@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/app/admin/link";
 import { Icon } from "@/components/icon";
 import { ReadOnly } from "@/components/read-only";
-import { Notice, formatDate, formatDateTime } from "@/components/ui";
+import { Badge, Notice, formatDate, formatDateTime } from "@/components/ui";
 import { can } from "@/lib/admin/permissions";
 import { appLabel } from "@/lib/app/label";
 import { requireAdmin } from "@/lib/auth/session";
@@ -14,6 +14,7 @@ import type { PlanPayment } from "@/lib/data/types";
 import { planName, planPriceOf, plansInList } from "@/lib/plans";
 import { getPlans, platformSetting } from "@/lib/settings/platform";
 import { BankTransferForm } from "./bank-transfer-form";
+import { SUBSCRIPTION_TONE, subscriptionState } from "../payments/labels";
 import { AdminTitle } from "@/app/admin/title";
 import { EmptyRow, tabClass, tabsBox } from "@/app/admin/kit";
 
@@ -25,10 +26,18 @@ const FILTERS = [
   { id: "card", label: "Card" },
   { id: "bank", label: "Bank transfer" },
   { id: "coupon", label: "Coupon" },
+  // 291.6 Charged on their own by a Stripe or PayPal subscription.
+  { id: "renewal", label: "Renewed on its own" },
 ] as const;
 type Filter = (typeof FILTERS)[number]["id"];
 
-function methodOf(p: PlanPayment): Exclude<Filter, "all"> {
+function shows(p: PlanPayment, filter: Filter): boolean {
+  if (filter === "all") return true;
+  if (filter === "renewal") return Boolean(p.renewalOf);
+  return methodOf(p) === filter;
+}
+
+function methodOf(p: PlanPayment): Exclude<Filter, "all" | "renewal"> {
   if (p.method === "bank_transfer") return "bank";
   return p.amountCents === 0 ? "coupon" : "card";
 }
@@ -47,7 +56,9 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/admin/i
   const store = await getStore();
   const plans = await getPlans(store);
   const all = await store.listPlanPayments({ status: "paid", limit: 500 });
-  const invoices = filter === "all" ? all : all.filter((p) => methodOf(p) === filter);
+  const invoices = all.filter((p) => shows(p, filter));
+  // 291.6 The subscription each invoice started or renewed, with its state now.
+  const subscriptions = new Map((await store.listYallappSubscriptions({ limit: 500 })).map((s) => [s.firstPaymentId, s]));
 
   // Who each invoice is for.
   const clients = new Map<string, { name: string; email: string }>();
@@ -81,7 +92,7 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/admin/i
       <div className="flex flex-col gap-1.5">
         <AdminTitle>Invoices</AdminTitle>
         <span className="text-[15px] text-muted">
-          Every invoice of Yallapp&apos;s plans and storage packs: paid by card, covered by a coupon, or a bank transfer the team recorded. Each is the PDF the client got by email and finds on their Plan page.
+          Every invoice of Yallapp&apos;s plans and storage packs: paid by card, covered by a coupon, or a bank transfer the team recorded. Renewals a Stripe or PayPal subscription charged on its own show its state. Each is the PDF the client got by email and finds on their Plan page.
         </span>
       </div>
 
@@ -196,6 +207,16 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/admin/i
                     <td className="px-4 py-3 text-[13px]">
                       {paidWith(p)}
                       {p.recordedBy ? <span className="block text-xs text-muted">Recorded by {p.recordedBy}</span> : null}
+                      {(() => {
+                        const sub = subscriptions.get(p.renewalOf ?? p.id);
+                        if (!sub) return null;
+                        return (
+                          <span className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-muted">
+                            {p.renewalOf ? "Renewed on its own · " : "Started renewals · "}
+                            <Badge tone={SUBSCRIPTION_TONE[subscriptionState(sub)]}>{subscriptionState(sub)}</Badge>
+                          </span>
+                        );
+                      })()}
                     </td>
                     <td className="px-4 py-3">
                       <a href={`/admin/payments/${p.id}/pdf`} download className="flex items-center gap-1 font-semibold whitespace-nowrap">

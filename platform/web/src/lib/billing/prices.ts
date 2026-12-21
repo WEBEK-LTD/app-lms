@@ -62,9 +62,13 @@ export function shownPrice(price: YallappPrice, display: DisplayCurrency, egpPer
   return { cents: price.egpCents, currency: "EGP" };
 }
 
-/** What each of Yallapp's gateways charges in: pounds, except iyzico (no pounds), which takes dollars. */
+/**
+ * What each of Yallapp's gateways charges in: Kashier and Fawaterk in
+ * pounds; 291.3 Stripe and PayPal in dollars (`usdCentsOf`: Stripe shows the
+ * client their own currency at checkout); iyzico (no pounds) in dollars.
+ */
 export function chargeCurrencyFor(provider: PaymentProviderId): DisplayCurrency {
-  return provider === "iyzico" ? "USD" : "EGP";
+  return provider === "kashier" || provider === "fawaterk" ? "EGP" : "USD";
 }
 
 /** What is charged with this gateway; null when it charges dollars and there's no dollar price. */

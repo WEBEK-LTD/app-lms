@@ -43,6 +43,7 @@ import type { LoyaltyEntry, LoyaltyReason } from "./types";
 import type { AppStory, GiftOccasion, StoreDelivery, StoreFlashSale, StoreOffer, StorePlatformOrder, StorePlatformOrderStatus } from "./types";
 import type { StoreWheel, StoreWheelSpin } from "./types";
 import type { StoreLive, StoreLiveReminder } from "./types";
+import type { YallappSubscription } from "./types";
 import type { StoreGroup, StoreGroupDeal, StoreGroupJoin, StoreGroupMember, StoreGroupMemberOutcome, StoreGroupPlace, StoreGroupStatus } from "./types";
 import type { AppFirebaseApp, FirebaseAppPlatform, FirebaseAppVariant, FirebaseProject, PlatformKeyPurpose, PlatformSigningKey } from "./types";
 import { firebaseAppOrder } from "../firebase/order";
@@ -2920,6 +2921,57 @@ export class MemoryStore implements DataStore {
   async failPlanPayment(id: string): Promise<void> {
     const payment = this.planPayments.get(id);
     if (payment?.status === "pending") this.planPayments.set(id, { ...payment, status: "failed" });
+  }
+
+  async createRenewalPayment(payment: PlanPayment): Promise<boolean> {
+    for (const p of this.planPayments.values()) if (p.tokenHash === payment.tokenHash) return false;
+    this.planPayments.set(payment.id, clone(payment));
+    return true;
+  }
+
+  // 291.4 Yallapp's subscriptions
+  private yallappSubscriptions = new Map<string, YallappSubscription>();
+
+  async createYallappSubscription(subscription: YallappSubscription): Promise<boolean> {
+    if (await this.getYallappSubscriptionByRef(subscription.provider, subscription.providerRef)) return false;
+    this.yallappSubscriptions.set(subscription.id, clone(subscription));
+    return true;
+  }
+
+  async getYallappSubscription(id: string): Promise<YallappSubscription | null> {
+    const found = this.yallappSubscriptions.get(id);
+    return found ? clone(found) : null;
+  }
+
+  async getYallappSubscriptionByRef(provider: YallappSubscription["provider"], providerRef: string): Promise<YallappSubscription | null> {
+    for (const s of this.yallappSubscriptions.values()) if (s.provider === provider && s.providerRef === providerRef) return clone(s);
+    return null;
+  }
+
+  async updateYallappSubscription(id: string, patch: Partial<Omit<YallappSubscription, "id" | "clientId" | "provider" | "providerRef" | "createdAt">>): Promise<void> {
+    const found = this.yallappSubscriptions.get(id);
+    if (found) this.yallappSubscriptions.set(id, { ...found, ...clone(patch) });
+  }
+
+  async listYallappSubscriptionsDue(input: { endedBefore: Date; checkedBefore: Date; limit: number }): Promise<YallappSubscription[]> {
+    return [...this.yallappSubscriptions.values()]
+      .filter(
+        (s) =>
+          (s.status === "active" || s.status === "past_due") &&
+          (s.currentPeriodEnd === null || s.currentPeriodEnd.getTime() < input.endedBefore.getTime()) &&
+          s.updatedAt.getTime() < input.checkedBefore.getTime(),
+      )
+      .sort((a, b) => a.updatedAt.getTime() - b.updatedAt.getTime())
+      .slice(0, input.limit)
+      .map(clone);
+  }
+
+  async listYallappSubscriptions(input: { clientId?: string; appId?: string; limit: number }): Promise<YallappSubscription[]> {
+    return [...this.yallappSubscriptions.values()]
+      .filter((s) => (!input.clientId || s.clientId === input.clientId) && (!input.appId || s.appId === input.appId))
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
+      .slice(0, input.limit)
+      .map(clone);
   }
 
   async listPlanPayments(input: { clientId?: string; appId?: string; id?: string; status?: PlanPaymentStatus; agencyId?: string; limit: number }): Promise<PlanPayment[]> {

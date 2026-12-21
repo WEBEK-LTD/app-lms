@@ -41,7 +41,7 @@ describe("274 the frequent job's budget", () => {
     const response = await POST(post("frequent"));
     expect(response.status).toBe(200);
     const body = (await response.json()) as { later: string[]; rekey: unknown; contracts: unknown };
-    expect([...body.later].sort()).toEqual(["automatic contracts", "community event reminders", "integrations", "pending payments", "product photos", "rekey"].sort());
+    expect([...body.later].sort()).toEqual(["automatic contracts", "community event reminders", "integrations", "pending payments", "product photos", "rekey", "subscriptions"].sort());
     expect(body.rekey).toBeNull();
     expect(body.contracts).toBeNull();
     expect(log.mock.calls.some(([line]) => typeof line === "string" && line.startsWith("[frequent] time budget used; left for the next run: "))).toBe(true);

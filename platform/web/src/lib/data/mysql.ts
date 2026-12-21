@@ -32,6 +32,7 @@ import type { Agency, AgencyAddressPatch, AgencyApplication, AgencyApplicationSt
 import type { CatalogOrderLine } from "./types";
 import type { StoreWheel, StoreWheelSpin } from "./types";
 import type { StoreLive, StoreLiveReminder } from "./types";
+import type { YallappSubscription } from "./types";
 import type { StoreGroup, StoreGroupDeal, StoreGroupJoin, StoreGroupMember, StoreGroupMemberOutcome, StoreGroupPlace, StoreGroupStatus } from "./types";
 import { cancelledVendors } from "./vendor-parts";
 import { createHash } from "node:crypto";
@@ -3728,6 +3729,78 @@ export class MysqlStore implements DataStore {
         .set({ status: "failed" })
         .where(and(eq(schema.planPayments.id, id), eq(schema.planPayments.status, "pending"))),
     );
+  }
+
+  async createRenewalPayment(payment: PlanPayment): Promise<boolean> {
+    try {
+      await this.run((db) => db.insert(schema.planPayments).values(payment));
+      return true;
+    } catch (error) {
+      // 291.4 The same period's renewal, recorded by another trigger a moment ago.
+      if (errorCode(error) === "ER_DUP_ENTRY") return false;
+      throw error;
+    }
+  }
+
+  // 291.4 Yallapp's subscriptions
+
+  async createYallappSubscription(subscription: YallappSubscription): Promise<boolean> {
+    try {
+      await this.run((db) => db.insert(schema.yallappSubscriptions).values(subscription));
+      return true;
+    } catch (error) {
+      if (errorCode(error) === "ER_DUP_ENTRY") return false;
+      throw error;
+    }
+  }
+
+  async getYallappSubscription(id: string): Promise<YallappSubscription | null> {
+    const [row] = await this.run((db) => db.select().from(schema.yallappSubscriptions).where(eq(schema.yallappSubscriptions.id, id)).limit(1));
+    return (row as YallappSubscription | undefined) ?? null;
+  }
+
+  async getYallappSubscriptionByRef(provider: YallappSubscription["provider"], providerRef: string): Promise<YallappSubscription | null> {
+    const [row] = await this.run((db) =>
+      db
+        .select()
+        .from(schema.yallappSubscriptions)
+        .where(and(eq(schema.yallappSubscriptions.provider, provider), eq(schema.yallappSubscriptions.providerRef, providerRef)))
+        .limit(1),
+    );
+    return (row as YallappSubscription | undefined) ?? null;
+  }
+
+  async updateYallappSubscription(id: string, patch: Partial<Omit<YallappSubscription, "id" | "clientId" | "provider" | "providerRef" | "createdAt">>): Promise<void> {
+    if (!Object.keys(patch).length) return;
+    await this.run((db) => db.update(schema.yallappSubscriptions).set(patch).where(eq(schema.yallappSubscriptions.id, id)));
+  }
+
+  async listYallappSubscriptionsDue(input: { endedBefore: Date; checkedBefore: Date; limit: number }): Promise<YallappSubscription[]> {
+    const t = schema.yallappSubscriptions;
+    return (await this.run((db) =>
+      db
+        .select()
+        .from(t)
+        .where(and(inArray(t.status, ["active", "past_due"]), or(isNull(t.currentPeriodEnd), lt(t.currentPeriodEnd, input.endedBefore)), lt(t.updatedAt, input.checkedBefore)))
+        .orderBy(asc(t.updatedAt))
+        .limit(input.limit),
+    )) as YallappSubscription[];
+  }
+
+  async listYallappSubscriptions(input: { clientId?: string; appId?: string; limit: number }): Promise<YallappSubscription[]> {
+    return (await this.run((db) =>
+      db
+        .select()
+        .from(schema.yallappSubscriptions)
+        .where(
+          and(
+            input.clientId ? eq(schema.yallappSubscriptions.clientId, input.clientId) : undefined,
+            input.appId ? eq(schema.yallappSubscriptions.appId, input.appId) : undefined,
+          ),
+        )
+        .orderBy(desc(schema.yallappSubscriptions.createdAt))
+        .limit(input.limit),
+    )) as YallappSubscription[];
   }
 
   async listPlanPayments(input: { clientId?: string; appId?: string; id?: string; status?: PlanPaymentStatus; agencyId?: string; limit: number }): Promise<PlanPayment[]> {

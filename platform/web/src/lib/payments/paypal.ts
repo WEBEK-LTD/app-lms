@@ -122,6 +122,22 @@ async function call(
   );
 }
 
+/** 291.5 One request to PayPal with these credentials, for lib/payments/paypal-subscriptions.ts (Yallapp's own subscriptions). */
+export function paypalRequest(
+  keys: PaypalKeys,
+  method: "GET" | "POST",
+  path: string,
+  body: unknown,
+  options: Options & { requestId?: string } = {},
+): Promise<{ status: number; json: Record<string, unknown> | null }> {
+  return call(keys, method, path, body, options);
+}
+
+/** 291.5 PayPal's own words about a refused request, or `fallback`. */
+export function paypalErrorOf(json: Record<string, unknown> | null, fallback: string): string {
+  return errorOf(json, fallback);
+}
+
 const decimal = (cents: number, currency: string) => {
   const value = paypalValue(cents, currency);
   if (value === null) throw new PaypalError(`PayPal takes ${currency} in whole amounts only.`);

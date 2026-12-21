@@ -18,6 +18,8 @@ import { planChangeFor, type PlanChange } from "./plan-change";
 import type { StorageRenewal } from "../media/packs";
 import { chargedPrice, formatAmount, shownOf, sumOffers, type Money, type Offer } from "./prices";
 import { creditTopUp, topUpPayment } from "../agencies/billing";
+import { recordSubscription, renewsBy } from "./subscriptions";
+import { paypalPlanFor } from "./paypal-plans";
 import type { Agency } from "../data/types";
 
 /**
@@ -137,6 +139,16 @@ export async function startPlanPayment(
   const name = `Yallapp ${plan.name} (${periodLabel(period).toLowerCase()})`;
   const planCents = offer.charged.cents;
   const { returnUrl, webhookUrl } = deps.callbackUrls(token);
+  // 291.4 Renewed by Stripe (291.5 or PayPal, monthly and yearly) each period until stopped; a coupon's price or an agency's payment is for one period.
+  const recurring = renewsBy(account.provider, payment.months, { coupon: Boolean(coupon), agency: Boolean(deps.agency) })
+    ? {
+        months: payment.months,
+        paypalPlanId:
+          account.provider === "paypal"
+            ? await paypalPlanFor(deps.store, account, { item: `plan-${plan.id}`, name, months: payment.months, cents: payment.amountCents, currency: payment.currency }, { fetcher: deps.fetcher, urls: deps.urls, now: deps.now })
+            : null,
+      }
+    : null;
   // 37 The payment is recorded once the provider has started it, with the provider's reference to read it back.
   const started = await startCheckout(
     account,
@@ -162,6 +174,7 @@ export async function startPlanPayment(
       returnUrl,
       webhookUrl,
       iyzico: { conversationId: `plan-${payment.id}`, basketId: payment.id, shipping: false },
+      recurring,
     },
     { fetcher: deps.fetcher, urls: deps.urls },
   );
@@ -238,9 +251,31 @@ export async function completePlanPayment(
   }
   if (!(await deps.store.payPlanPayment(payment.id, result.paymentId, deps.now))) return { kind: "already_paid" };
   await deps.store.settleCouponRedemption(payment.id, "redeemed", deps.now);
+  const paid: PlanPayment = { ...payment, status: "paid", paymentId: result.paymentId, paidAt: deps.now };
+  const outcome = await deliverPaidPlanPayment(deps, paid);
+  // 291.4 The first period of a subscription the gateway renews: kept, so each renewal extends what it paid for.
+  if (result.subscription && (outcome.kind === "paid" || outcome.kind === "addon_paid")) {
+    await recordSubscription(
+      { store: deps.store, account, fetcher: deps.fetcher, urls: deps.urls, now: deps.now, encryptionKey: deps.encryptionKey },
+      { payment: paid, subscription: result.subscription, appAddonId: outcome.kind === "addon_paid" ? outcome.addon.id : null, appId: outcome.kind === "paid" ? (outcome.activation.app?.id ?? paid.appId) : paid.appId },
+    ).catch((error: unknown) => console.error("[billing] subscription not recorded", paid.id, error instanceof Error ? error.message : String(error)));
+  }
+  return outcome;
+}
+
+/** What a paid plan payment delivers. */
+export type DeliveredPlanPayment = Exclude<PlanPaymentOutcome, { kind: "already_paid" | "pending" | "failed" }>;
+
+/**
+ * A payment just marked paid (291.4 or a subscription's renewal, paid by the
+ * gateway on its own): activates or extends the license, or starts or renews
+ * what it bought. Called once per payment, after payPlanPayment turned it paid.
+ */
+export async function deliverPaidPlanPayment(deps: { store: DataStore; now: Date; encryptionKey: Buffer }, paid: PlanPayment): Promise<DeliveredPlanPayment> {
+  const payment = paid;
+  const provider = payment.paymentProvider ?? "iyzico";
   // The payment's app: the one it was started for (or the account's first app, which took it).
   const license = await deps.store.getLicenseForApp(payment.clientId, payment.appId);
-  const paid: PlanPayment = { ...payment, status: "paid", paymentId: result.paymentId, paidAt: deps.now };
   // 92.5 An agency's top-up: its balance's line, once.
   if (payment.purpose === "topup") {
     await creditTopUp(deps.store, paid, deps.now);
@@ -274,7 +309,7 @@ export async function completePlanPayment(
       activeUntil: change.activeUntil,
       nextPlan: change.nextPlan,
       nextPlanAt: change.nextPlanAt,
-      paymentNote: `Paid ${formatAmount(payment.amountCents, payment.currency)} by card (${PROVIDER_NAME[provider]} ${result.paymentId})${noteFor(change, plans)}`,
+      paymentNote: `Paid ${formatAmount(payment.amountCents, payment.currency)} by card (${PROVIDER_NAME[provider]} ${payment.paymentId})${payment.renewalOf ? ", renewed on its own" : ""}${noteFor(change, plans)}`,
     },
     deps.encryptionKey,
     deps.now,

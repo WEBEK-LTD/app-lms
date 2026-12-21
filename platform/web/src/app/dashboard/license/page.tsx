@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { clientSeesPayment } from "@/lib/agencies/seen";
 import Link from "next/link";
 import { cancelScheduledPlanAction, scheduleDowngradeAction } from "@/app/actions/billing";
+import { changeCardAction, stopRenewingAction } from "@/app/actions/subscriptions";
 import { releaseSiteAction } from "@/app/actions/dashboard";
 import { CopyButton } from "@/components/copy-button";
 import { Icon } from "@/components/icon";
@@ -28,11 +29,13 @@ import { cardPlanOptions } from "@/lib/billing/card-plans";
 import { currentPlanId, planChangeFor, scheduledPlan } from "@/lib/billing/plan-change";
 import { appPlan, effectivePlans } from "@/lib/entitlements";
 import { getSwitches } from "@/lib/switches";
-import { PlanPaymentForm } from "@/components/plan-payment-form";
+import { PlanPaymentForm, type GatewayOption } from "@/components/plan-payment-form";
 import { COUPON_CODE, normalizeCouponCode } from "@/lib/billing/coupons";
 import { analyticsEventsKeepText, analyticsKeepText } from "@/components/plan-cards";
 import { addonsPath, licensePath } from "@/lib/studio/section";
-import { getPlans, platformSetting, yallappPlanAccount } from "@/lib/settings/platform";
+import { getPlans, platformSetting, yallappPlanAccounts } from "@/lib/settings/platform";
+import type { PaymentAccount } from "@/lib/payments/provider";
+import { renewsBy, shownSubscriptions } from "@/lib/billing/subscriptions";
 import { priceView } from "@/lib/billing/display";
 import { formatAmount } from "@/lib/billing/prices";
 import { paymentWhat } from "@/lib/billing/receipt";
@@ -91,7 +94,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   const text = await dashboardText();
   const { t, k, lang } = text;
   const date = (d: Date | null | undefined) => formatDate(d, lang);
-  const { released, payment, plan: wanted, plan_change: planChange, period: wantedPeriod, coupon: linkCoupon, sale: saleParam, reason: saleReason } = await searchParams;
+  const { released, payment, plan: wanted, plan_change: planChange, period: wantedPeriod, coupon: linkCoupon, sale: saleParam, reason: saleReason, renewal } = await searchParams;
   // 253 A code from an occasion's link ("Get the offer"), applied on the payment form; the server checks it again on payment.
   const couponFromLink = typeof linkCoupon === "string" && COUPON_CODE.test(normalizeCouponCode(linkCoupon)) ? normalizeCouponCode(linkCoupon) : null;
   // 133 The period the client looks at on the plan cards (and starts the payment form on).
@@ -122,7 +125,9 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   const family = app?.section === "studio" ? "studio" : "regular";
   const features = app ? planFeaturesFor(wordsOf(app).cardPayments).filter((f) => family === "studio" || !STUDIO_ONLY_FEATURES.includes(f.id)) : [];
   // 52 Paid into Yallapp's account with the gateway the team chose for plans (Kashier, in pounds); prices in the client's currency.
-  const yallappAccount = await yallappPlanAccount(store, encryptionKey());
+  // 291.3 The client chooses among the ways the team turned on: card (Stripe) and PayPal in dollars, or the local gateway; the first is the default.
+  const gateways = await yallappPlanAccounts(store, encryptionKey());
+  const yallappAccount = gateways[0] ?? null;
   const view = await priceView(store, client);
   // 92.6 A client under an active agency pays its agency, at its prices: Yallapp's prices and card payment aren't offered here.
   const viaAgency = client.agencyId ? await store.getAgency(client.agencyId).then((a) => (a?.status === "active" ? a : null)) : null;
@@ -138,9 +143,21 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   });
   // 133 A lifetime plan is changed by the team: nothing to pay for here.
   const locked = lifetimeLocked(license);
-  const payable = yallappAccount && !locked && !viaAgency ? cardPlanOptions(plans, await getSwitches(store), yallappAccount.provider, view, family, currentId) : [];
+  const switches = await getSwitches(store);
+  const payableWith = (account: PaymentAccount | null) => (account && !locked && !viaAgency ? cardPlanOptions(plans, switches, account.provider, view, family, currentId) : []);
   const extras = (await platformSetting(store, "planExtras"))?.value ?? null;
   const limitDefs = cleanLimitDefs(extras);
+  // 291.6 What renews on its own for this app (Stripe and PayPal subscriptions), with what each renews.
+  const subscriptions = app ? shownSubscriptions(await store.listYallappSubscriptions({ appId: app.id, limit: 20 }), now) : [];
+  const subscriptionItem = new Map(
+    await Promise.all(
+      subscriptions.map(async (s) => {
+        if (s.purpose === "plan") return [s.id, t("license.subscriptionPlan", { plan: planName(s.plan, effective) })] as const;
+        const first = (await store.listPlanPayments({ id: s.firstPaymentId, limit: 1 }))[0];
+        return [s.id, first?.addon?.name ?? t("addons.title")] as const;
+      }),
+    ),
+  );
   // 52 This app's card payments, with their receipts (before the first app exists, the account's).
   const paid = (await store.listPlanPayments({ clientId: client.id, limit: 50 })).filter((p) => p.status === "paid" && clientSeesPayment(p) && p.appId === (app?.id ?? null)).slice(0, 20);
   // 13.3 What paying for each plan does: an upgrade starts today with the old days credited, a downgrade waits for the end of the period.
@@ -162,7 +179,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
               : t("license.noteUntil", { date: until })
           : null;
   };
-  const notes = payable.map((p) => {
+  const notesOf = (list: ReturnType<typeof payableWith>) => list.map((p) => {
     const info = plans[p.id];
     return {
       ...p,
@@ -175,17 +192,43 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   // 51 The app's storage packs renew with the plan, for each plan's months; 52 shown in the client's currency, charged with the plan.
   const packs = app && yallappAccount ? await store.listStoragePacks(app.id) : [];
   const offers = packs.length ? packOffers((await platformSetting(store, "storagePacks"))?.value) : [];
-  const storageRenewal: Partial<Record<string, string>> = {};
-  if (yallappAccount && packs.length) {
-    for (const p of payable) {
+  const storageRenewalWith = (account: PaymentAccount, list: ReturnType<typeof payableWith>) => {
+    const storageRenewal: Partial<Record<string, string>> = {};
+    if (!packs.length) return storageRenewal;
+    for (const p of list) {
       // 133 Each period but lifetime: a pack runs month by month.
       for (const x of p.periods ?? []) {
         if (x.key === "lifetime") continue;
-        const renewal = renewablePacks(packs, offers, { provider: yallappAccount.provider, view, months: paymentMonthsOf(x.key), now });
+        const renewal = renewablePacks(packs, offers, { provider: account.provider, view, months: paymentMonthsOf(x.key), now });
         if (renewal) storageRenewal[`${p.id}:${x.key}`] = k(renewalLabel(renewal));
       }
     }
-  }
+    return storageRenewal;
+  };
+  // 291.3 Each way to pay with its own plans, prices and charges (dollars with Stripe and PayPal, pounds with Kashier), 291.4 and the periods it renews.
+  const gatewayOptions: GatewayOption[] = gateways.map((account) => {
+    const list = payableWith(account);
+    return {
+      id: account.provider,
+      label: account.provider === "stripe" ? t("license.gatewayStripe") : account.provider === "paypal" ? t("license.gatewayPaypal") : account.provider === "iyzico" ? t("license.gatewayLocal", { provider: PROVIDER_NAME.iyzico }) : t("license.gatewayPounds"),
+      hint:
+        account.provider === "stripe"
+          ? t("license.gatewayStripeHint")
+          : account.provider === "paypal"
+            ? t("license.gatewayPaypalHint")
+            : account.provider === "iyzico"
+              ? null
+              : t("license.gatewayPoundsHint", { provider: PROVIDER_NAME[account.provider] }),
+      provider: PROVIDER_NAME[account.provider],
+      renews: PERIOD_KEYS.filter((key) => renewsBy(account.provider, paymentMonthsOf(key))),
+      plans: notesOf(list),
+      storageRenewal: storageRenewalWith(account, list),
+    };
+  }).filter((g) => g.plans.length);
+  // The plans some way can pay, for the page's other parts (the header's button, the plan cards).
+  const payable = gatewayOptions.flatMap((g) => g.plans).filter((p, i, all) => all.findIndex((x) => x.id === p.id) === i);
+  const notes = gatewayOptions[0]?.plans ?? [];
+  const storageRenewal = gatewayOptions[0]?.storageRenewal ?? {};
   const selected = isPlan(wanted) ? wanted : (scheduled?.plan ?? currentId);
   // 133 The plan cards in the team's order, each with its periods; the period switcher offers each period one of them has.
   const shownIds = plansInOrder(plansOfFamily(family), plans).filter((id) => planOffered(plans[id]) || id === currentId);
@@ -268,6 +311,16 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
       {planChange === "kept" ? (
         <KitCallout tone="success" icon="check_circle" role="status">
           {t("license.kept", { app: name, plan: planName(currentId, effective) })}
+        </KitCallout>
+      ) : null}
+      {renewal === "stopped" ? (
+        <KitCallout tone="success" icon="check_circle" role="status">
+          {t("license.renewalStopped")}
+        </KitCallout>
+      ) : null}
+      {renewal === "failed" ? (
+        <KitCallout tone="warn" icon="warning" role="alert">
+          {t("license.renewalStopFailed")}
         </KitCallout>
       ) : null}
       {planChange === "refused" || planChange === "switched" ? (
@@ -550,8 +603,68 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
             appId={app?.id ?? null}
             provider={yallappAccount ? PROVIDER_NAME[yallappAccount.provider] : "iyzico"}
             storageRenewal={storageRenewal}
+            gateways={gatewayOptions}
             initialCoupon={couponFromLink}
           />
+        </KitSection>
+      ) : null}
+
+      {/* 291.6 What renews on its own: when and for how much, stopping it, and the card it's charged to (Stripe's own page). */}
+      {subscriptions.length ? (
+        <KitSection id="renewals" titleId="h-renewals" title={t("license.renewalsTitle")} help={t("license.renewalsHelp")} helpLabel={t("studioPage.helpSection")} flush>
+          <KitList>
+            {subscriptions.map((s) => {
+              const provider = PROVIDER_NAME[s.provider];
+              const amount = formatAmount(s.amountCents, s.currency);
+              const stopped = s.cancelAtPeriodEnd || s.status === "canceled";
+              const meta =
+                s.status === "past_due"
+                  ? t("license.pastDue", { provider })
+                  : stopped
+                    ? s.currentPeriodEnd
+                      ? t("license.stoppedUntil", { date: date(s.currentPeriodEnd) })
+                      : t("license.stoppedNoDate")
+                    : s.currentPeriodEnd
+                      ? t("license.renewsOn", { date: date(s.currentPeriodEnd), amount, provider })
+                      : t("license.renewsEach", { amount, provider });
+              return (
+                <KitRow
+                  key={s.id}
+                  media={<KitThumb icon="sync" size={40} />}
+                  title={<bdi>{subscriptionItem.get(s.id)}</bdi>}
+                  meta={meta}
+                  actions={
+                    stopped ? null : (
+                      <>
+                        {s.status === "past_due" && s.payUrl ? (
+                          <a href={s.payUrl} className={kit.ghost} target="_blank" rel="noopener noreferrer">
+                            <Icon name="open_in_new" size={18} />
+                            {t("license.payNow")}
+                          </a>
+                        ) : null}
+                        {s.provider === "stripe" && s.customerRef ? (
+                          <form action={changeCardAction}>
+                            <input type="hidden" name="subscription" value={s.id} />
+                            <SubmitButton variant="secondary" className="h-9 px-3 text-sm">
+                              <Icon name="credit_card" size={18} />
+                              {t("license.changeCard")}
+                            </SubmitButton>
+                          </form>
+                        ) : null}
+                        <form action={stopRenewingAction}>
+                          <input type="hidden" name="subscription" value={s.id} />
+                          <SubmitButton variant="secondary" className="h-9 px-3 text-sm">
+                            <Icon name="cancel" size={18} />
+                            {t("license.stopRenewing")}
+                          </SubmitButton>
+                        </form>
+                      </>
+                    )
+                  }
+                />
+              );
+            })}
+          </KitList>
         </KitSection>
       ) : null}
 

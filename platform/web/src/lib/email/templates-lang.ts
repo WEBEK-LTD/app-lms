@@ -38,6 +38,8 @@ export type ClientEmailKey = Extract<
   // 133
   | "addon_added"
   | "addon_ends_soon"
+  // 291.6
+  | "renewal_failed"
   | "yalla_bought"
   | "yalla_ends_soon"
   | "chat_expiring"
@@ -197,6 +199,13 @@ const AR: Record<ClientEmailKey, TemplateText> = {
   yalla_ends_soon: {
     subject: "ينتهي {{item}} في {{end_date}}",
     body: "مرحبًا {{name}}،\n\nينتهي {{item}} في {{end_date}}. للإبقاء على التحديثات والترخيص، جدّده لسنة أخرى:\n{{page_url}}" + SIGNATURE_AR,
+  },
+  renewal_failed: {
+    subject: "{{app_name}}: لم يتم التجديد",
+    body:
+      "مرحبًا {{name}}،\n\nتعذّر علينا تحصيل مبلغ {{amount}} لتجديد {{item}} الخاص بتطبيق {{app_name}}. ربما انتهت صلاحية بطاقتك أو رُفضت. " +
+      "سنحاول مرة أخرى خلال الأيام القادمة؛ وللدفع الآن، أو ببطاقة أخرى، افتح:\n{{pay_url}}\n\nباقتك وتجديداتها: {{plan_url}}" +
+      SIGNATURE_AR,
   },
   addon_ends_soon: {
     subject: "{{app_name}}: ينتهي {{addon}} في {{end_date}}",
@@ -513,6 +522,13 @@ const TR: Record<ClientEmailKey, TemplateText> = {
   yalla_ends_soon: {
     subject: "{{item}} {{end_date}} tarihinde bitiyor",
     body: "Merhaba {{name}},\n\n{{item}} {{end_date}} tarihinde bitiyor. Güncellemeleri ve lisansı korumak için bir yıl daha yenileyin:\n{{page_url}}" + SIGNATURE_TR,
+  },
+  renewal_failed: {
+    subject: "{{app_name}}: yenileme gerçekleşmedi",
+    body:
+      "Merhaba {{name}},\n\n{{app_name}} uygulamasının {{item}} yenilemesi için {{amount}} tutarındaki ödemeyi alamadık. Kartınızın süresi dolmuş ya da kartınız reddedilmiş olabilir. " +
+      "Önümüzdeki günlerde yeniden deneyeceğiz; şimdi ya da başka bir kartla ödemek için açın:\n{{pay_url}}\n\nPlanınız ve yenilemeleri: {{plan_url}}" +
+      SIGNATURE_TR,
   },
   addon_ends_soon: {
     subject: "{{app_name}}: {{addon}} {{end_date}} tarihinde bitiyor",

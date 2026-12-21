@@ -7,6 +7,8 @@ import { LIFETIME_END, periodEnd } from "../billing/periods";
 import { shownOf, type Offer } from "../billing/prices";
 import { startCheckout, type PaymentAccount, type ProviderUrls } from "../payments/provider";
 import { platformSetting } from "../settings/platform";
+import { renewsBy } from "../billing/subscriptions";
+import { paypalPlanFor } from "../billing/paypal-plans";
 import { addonById, addonEnds, addonMonthsOf, addonPriceOf, billingLabel } from "./catalog";
 import type { AddonBilling, AddonDef, AppAddon, PaidAddon } from "./types";
 
@@ -116,6 +118,17 @@ export async function startAddonPayment(deps: {
   };
   const name = `Yallapp ${addon.en.name} (${billingLabel(deps.billing).toLowerCase()})`.slice(0, 200);
   const { returnUrl, webhookUrl } = deps.callbackUrls(token);
+  // 291.4 A period Stripe (291.5 or PayPal, monthly and yearly) renews on its own until stopped; one-time, lifetime and a coupon's price are paid once.
+  const recurring =
+    addonEnds(deps.billing) && renewsBy(account.provider, payment.months, { coupon: Boolean(coupon) })
+      ? {
+          months: payment.months,
+          paypalPlanId:
+            account.provider === "paypal"
+              ? await paypalPlanFor(deps.store, account, { item: `addon-${addon.id}`, name, months: payment.months, cents: payment.amountCents, currency: payment.currency }, { fetcher: deps.fetcher, urls: deps.urls, now: deps.now })
+              : null,
+        }
+      : null;
   const started = await startCheckout(
     account,
     {
@@ -136,6 +149,7 @@ export async function startAddonPayment(deps: {
       returnUrl,
       webhookUrl,
       iyzico: { conversationId: `plan-${payment.id}`, basketId: payment.id, shipping: false },
+      recurring,
     },
     { fetcher: deps.fetcher, urls: deps.urls },
   );

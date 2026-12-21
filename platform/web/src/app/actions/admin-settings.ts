@@ -18,7 +18,8 @@ import { checkTestCode, OTP_TEST_TTL_SECONDS, sendTestCode, type OtpTestTicket }
 import { parseAnyPhone } from "@/lib/hosted/phone";
 import { checkIyzicoKeys } from "@/lib/payments/iyzico";
 import { validKashierMerchantId } from "@/lib/payments/kashier";
-import { checkAccount, isYallappProvider, PROVIDER_NAME } from "@/lib/payments/provider";
+import { checkAccount, isYallappLocalProvider, isYallappProvider, PROVIDER_NAME } from "@/lib/payments/provider";
+import { stripeTestKey, validStripeKey, validStripeWebhookSecret } from "@/lib/payments/stripe-keys";
 import { readRate } from "@/lib/billing/prices";
 import { PERIOD_KEYS, periodOfMonths, type PeriodMonths } from "@/lib/billing/periods";
 import { cardPlans } from "@/lib/billing/plan-payment";
@@ -68,6 +69,9 @@ const SETTING_LABELS: Partial<Record<PlatformSettingKey, string>> = {
   iyzico: "Yallapp's iyzico account",
   kashier: "Yallapp's Kashier account",
   fawaterk: "Yallapp's Fawaterk account",
+  stripe: "Yallapp's Stripe account",
+  paypal: "Yallapp's PayPal account",
+  paypalPlans: "Yallapp's PayPal plans",
   paymentProvider: "payment provider",
   billing: "plan payments and exchange rate",
   marketplace: "marketplace commission",
@@ -112,7 +116,7 @@ async function save<K extends PlatformSettingKey>(
 export async function resetPlatformSettingAction(formData: FormData): Promise<void> {
   const key = String(formData.get("key")) as PlatformSettingKey;
   // 37 Yallapp's payment accounts and its provider choice are payments settings too.
-  const payments = ["iyzico", "kashier", "fawaterk", "paymentProvider", "marketplace"].includes(key);
+  const payments = ["iyzico", "kashier", "fawaterk", "stripe", "paypal", "paymentProvider", "marketplace"].includes(key);
   const admin = await requireAdmin(payments ? "payments.manage" : "settings.edit");
   if (key === "otp" || key === "smtp" || payments) await save(key, null, admin);
   if (key === "contact") {
@@ -359,6 +363,59 @@ export async function saveFawaterkSettingAction(_: FormState, formData: FormData
   return { ok: true, message: accepted ? "Fawaterk account saved." : "Saved. Fawaterk couldn't be reached to check the key." };
 }
 
+/**
+ * 291.3 Yallapp's own Stripe account: the secret key (test or live, from the
+ * key) and the signing secret of the webhook endpoint for its renewals. An
+ * empty signing secret keeps the one saved.
+ */
+export async function saveStripeSettingAction(_: FormState, formData: FormData): Promise<FormState> {
+  const admin = await requireAdmin("payments.manage");
+  const secretKey = pastedKey(formData, "secretKey");
+  const webhookSecret = str(formData, "webhookSecret");
+  const errors: Record<string, string> = {};
+  if (!secretKey || !validStripeKey(secretKey)) errors.secretKey = "Paste the secret key, starting with sk_live_ or sk_test_ (or a restricted key, rk_…).";
+  if (webhookSecret && !validStripeWebhookSecret(webhookSecret)) errors.webhookSecret = "Paste the endpoint's signing secret, starting with whsec_.";
+  if (Object.keys(errors).length) return { errors };
+  const sandbox = stripeTestKey(secretKey!);
+  const accepted = await checkAccount({ provider: "stripe", keys: { secretKey: secretKey!, sandbox } }, { urls: paymentApiUrls() });
+  if (accepted === false) return { errors: { secretKey: `Stripe didn't accept this ${sandbox ? "test" : "live"} key.` } };
+  const key = encryptionKey();
+  const saved = await platformSetting(await getStore(), "stripe", { fresh: true });
+  await save(
+    "stripe",
+    {
+      secretKeyEncrypted: encryptSetting("stripe", secretKey!, key),
+      webhookSecretEncrypted: webhookSecret ? encryptSetting("stripe", webhookSecret, key) : (saved?.value.webhookSecretEncrypted ?? null),
+      sandbox,
+    },
+    admin,
+  );
+  const noSecret = !webhookSecret && !saved?.value.webhookSecretEncrypted ? " Add the webhook's signing secret too: without it, renewals are found by the hourly check only." : "";
+  return { ok: true, message: `${accepted ? "Stripe account saved" : "Saved. Stripe couldn't be reached to check the key"} (${sandbox ? "test" : "live"} mode).${noSecret}` };
+}
+
+/** 291.3 Yallapp's own PayPal REST app: client ID and secret (sandbox or live), and the webhook's ID. An empty webhook ID keeps the one saved. */
+export async function savePaypalSettingAction(_: FormState, formData: FormData): Promise<FormState> {
+  const admin = await requireAdmin("payments.manage");
+  const clientId = pastedKey(formData, "clientId");
+  const secret = pastedKey(formData, "secret");
+  const webhookId = str(formData, "webhookId");
+  const sandbox = formData.get("sandbox") === "on";
+  const values = { clientId: clientId ?? str(formData, "clientId"), webhookId, sandbox: sandbox ? "on" : "" };
+  const errors: Record<string, string> = {};
+  if (!clientId) errors.clientId = "Paste the app's client ID.";
+  if (!secret) errors.secret = "Paste the app's secret.";
+  if (webhookId && !/^[A-Z0-9]{8,40}$/i.test(webhookId)) errors.webhookId = "Paste the webhook's ID, like 8PT597110X687430LKGECATA.";
+  if (Object.keys(errors).length) return { errors, values };
+  const accepted = await checkAccount({ provider: "paypal", keys: { clientId: clientId!, secret: secret!, sandbox } }, { urls: paymentApiUrls() });
+  if (accepted === false) return { errors: { secret: `PayPal didn't accept this ${sandbox ? "sandbox" : "live"} client ID and secret.` }, values };
+  const saved = await platformSetting(await getStore(), "paypal", { fresh: true });
+  const keptWebhook = webhookId || saved?.value.webhookId || null;
+  await save("paypal", { clientId: clientId!, secretEncrypted: encryptSetting("paypal", secret!, encryptionKey()), sandbox, webhookId: keptWebhook }, admin);
+  const noWebhook = keptWebhook ? "" : " Add the webhook's ID too: without it, renewals are found by the hourly check only.";
+  return { ok: true, message: `${accepted ? "PayPal account saved" : "Saved. PayPal couldn't be reached to check the keys"}.${noWebhook}`, values: { ...values, webhookId: keptWebhook ?? "" } };
+}
+
 /** 37 "Test connection": a call that changes nothing, with the saved keys of one of Yallapp's accounts. */
 export async function testPaymentAccountAction(_: FormState, formData: FormData): Promise<FormState> {
   await requireAdmin("payments.manage");
@@ -381,27 +438,35 @@ export async function testPaymentAccountAction(_: FormState, formData: FormData)
  */
 export async function savePlanBillingAction(_: FormState, formData: FormData): Promise<FormState> {
   const admin = await requireAdmin("payments.manage");
-  const values = { planProvider: str(formData, "planProvider"), egpPerUsd: str(formData, "egpPerUsd") };
+  // 291.3 The ways clients choose from: Stripe, PayPal and the local gateway ("local").
+  const picked = formData.getAll("methods").map(String).filter((m) => m === "stripe" || m === "paypal" || m === "local");
+  const values = { planProvider: str(formData, "planProvider"), egpPerUsd: str(formData, "egpPerUsd"), methods: picked.join(",") };
   const errors: Record<string, string> = {};
-  if (!isYallappProvider(values.planProvider)) errors.planProvider = "Choose a gateway.";
+  if (!isYallappLocalProvider(values.planProvider)) errors.planProvider = "Choose a gateway.";
+  if (!picked.length) errors.methods = "Choose at least one way to pay.";
   const rate = readRate(values.egpPerUsd);
   if (rate === undefined) errors.egpPerUsd = "Enter how many Egyptian pounds make one US dollar, like 48.5, or leave it empty.";
-  if (Object.keys(errors).length || !isYallappProvider(values.planProvider) || rate === undefined) return { errors, values };
+  if (Object.keys(errors).length || !isYallappLocalProvider(values.planProvider) || rate === undefined) return { errors, values };
   const store = await getStore();
   const provider = values.planProvider;
-  await save("billing", { planProvider: provider, egpPerUsd: rate }, admin);
+  const methods = picked.map((m) => (m === "local" ? provider : m)).filter(isYallappProvider);
+  await save("billing", { planProvider: provider, egpPerUsd: rate, methods }, admin);
   const name = PROVIDER_NAME[provider];
-  const ready = await yallappAccountFor(store, provider, encryptionKey()).catch(() => null);
+  // 291.3 Each chosen way whose account isn't saved yet is left out at checkout.
+  const missing = (await Promise.all(methods.map(async (m) => ((await yallappAccountFor(store, m, encryptionKey()).catch(() => null)) ? null : PROVIDER_NAME[m])))).filter(Boolean);
+  const ready = methods.includes(provider) ? await yallappAccountFor(store, provider, encryptionKey()).catch(() => null) : true;
   const plans = await getPlans(store);
-  // iyzico charges the dollar price: plans without one (by hand or at the rate) can't be paid by card.
-  const unpaid = Object.values(plans).filter((p) => planPriceOf(p) && !cardPlans(plans, provider, rate).some((c) => c.id === p.id)).map((p) => p.name);
+  // iyzico, Stripe and PayPal charge the dollar price: plans none of the chosen ways can charge can't be paid by card.
+  const unpaid = Object.values(plans).filter((p) => planPriceOf(p) && !methods.some((m) => cardPlans(plans, m, rate).some((c) => c.id === p.id))).map((p) => p.name);
   const notes = [
-    ready ? null : `Add Yallapp's ${name} account below: until then, card payments for plans are off.`,
+    ready ? null : `Add Yallapp's ${name} account below: until then, paying through ${name} is off.`,
+    missing.length && missing.some((m) => m !== name) ? `${missing.filter((m) => m !== name).join(" and ")} isn't offered until its account is saved below.` : null,
     unpaid.length ? `${unpaid.join(" and ")} can't be paid by card until they have a dollar price (set the rate, or a dollar price on the Plans page).` : null,
   ].filter(Boolean);
   revalidatePath("/dashboard", "layout");
   await revalidatePlans();
-  return { ok: true, message: `Plans are paid through Yallapp's ${name} account.${notes.length ? ` ${notes.join(" ")}` : ""}`, values };
+  const offered = methods.map((m) => PROVIDER_NAME[m]).join(", ");
+  return { ok: true, message: `Clients choose from: ${offered}.${notes.length ? ` ${notes.join(" ")}` : ""}`, values };
 }
 
 /** The plan as it is now (defaults with the team's edits), to save a full edit from. */

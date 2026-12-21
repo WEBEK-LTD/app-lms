@@ -11,6 +11,8 @@ import { getStore } from "@/lib/data";
 import { appUrl, encryptionKey, paymentApiUrls } from "@/lib/env";
 import type { FormState } from "@/lib/forms";
 import { PaymentError } from "@/lib/payments/errors";
+import { isYallappProvider } from "@/lib/payments/provider";
+import type { YallappProviderId } from "@/lib/data/types";
 import { explainPaymentError } from "@/lib/payments/explain";
 import { callbackUrls } from "@/lib/payments/routes";
 import { hitRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
@@ -36,7 +38,7 @@ export async function payPlanAction(_: FormState, formData: FormData): Promise<F
   if (context.staff) return { message: TEAM_CANT_PAY };
   if (context.client.status === "suspended") return { message: "This account is suspended. Message us on WhatsApp." };
   const values: Record<string, string> = {};
-  for (const name of ["plan", "period", "city", "address", "coupon", "renewStorage", "showOnSite"]) values[name] = String(formData.get(name) ?? "").trim();
+  for (const name of ["plan", "period", "city", "address", "coupon", "renewStorage", "showOnSite", "gateway"]) values[name] = String(formData.get(name) ?? "").trim();
   // The form names the app it was shown for: never pay for another app because the switcher changed in another tab.
   if (String(formData.get("appId") ?? "") !== (context.app?.id ?? "")) {
     return { message: "You switched to another app in the meantime. Reload the page and check which app you're paying for.", values };
@@ -65,8 +67,9 @@ export async function payPlanAction(_: FormState, formData: FormData): Promise<F
   }
   const billing = readBilling(values);
   if (!billing.ok) return { errors: billing.errors, values };
-  // 52 Yallapp's account with the gateway the team chose for its plans (Kashier unless set otherwise).
-  const account = await yallappPlanAccount(store, encryptionKey());
+  // 52 Yallapp's account with the gateway the team chose for its plans (Kashier unless set otherwise);
+  // 291.3 the way to pay the client chose among those the team turned on (Stripe, PayPal, pounds).
+  const account = await yallappPlanAccount(store, encryptionKey(), gatewayOf(values.gateway));
   if (!account) return { message: "Card payments aren't available right now. Message us on WhatsApp to pay.", values };
   const view = await priceView(store, context.client, { fresh: true });
   // 52 Charged in pounds through Kashier wherever the client is; shown in dollars outside Egypt.
@@ -159,6 +162,12 @@ export interface CouponState {
   prices?: Record<string, { price: string; was: string; free: boolean; charge: string | null }>;
 }
 
+/** 291.3 The way to pay sent by the form (a gateway's id), or null for the default one. */
+function gatewayOf(value: string | undefined): YallappProviderId | null {
+  const v = (value ?? "").trim();
+  return isYallappProvider(v) ? v : null;
+}
+
 /** Shows what a coupon takes off each plan the client can pay by card; the payment checks it again. */
 export async function checkCouponAction(_: CouponState, formData: FormData): Promise<CouponState> {
   const context = await clientFor("billing");
@@ -171,7 +180,13 @@ export async function checkCouponAction(_: CouponState, formData: FormData): Pro
     return { error: "Too many coupon codes tried. Try again in an hour." };
   }
   // 52 The prices as the form shows them: the client's currency, lowered from the charge in pounds.
-  const [{ planProvider }, view] = await Promise.all([yallappBilling(store, { fresh: true }), priceView(store, context.client, { fresh: true })]);
+  // 291.3 With the way to pay chosen on the form: dollars on Stripe and PayPal, pounds on Kashier and Fawaterk.
+  const [{ planProvider: defaultProvider }, view, chosenAccount] = await Promise.all([
+    yallappBilling(store, { fresh: true }),
+    priceView(store, context.client, { fresh: true }),
+    yallappPlanAccount(store, encryptionKey(), gatewayOf(String(formData.get("gateway") ?? ""))),
+  ]);
+  const planProvider = chosenAccount?.provider ?? defaultProvider;
   // 103R The plans of the app's family the clients may see (a regular app's before the first app).
   const current = context.license ? currentPlanId(context.license, now) : null;
   const plans = cardPlans(await getPlans(store), planProvider, view.egpPerUsd).filter((p) => planFitsSection(p.id, context.app?.section) && planPayableFor(p, current));

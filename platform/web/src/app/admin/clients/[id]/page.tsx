@@ -30,7 +30,7 @@ import { APP_ERROR_DAYS, APP_ERROR_SOURCE_LABEL } from "@/lib/watch/app-errors";
 import { countryOptions } from "@/lib/account/country";
 import { ClientDetailsForm } from "../../forms";
 import { CallList, ManagerPicker } from "../../calls/parts";
-import { PAYMENT_STATUS, PAYMENT_TONE } from "../../payments/labels";
+import { PAYMENT_STATUS, PAYMENT_TONE, SUBSCRIPTION_TONE, subscriptionState } from "../../payments/labels";
 import { AVATAR_TILE } from "../../search-palette";
 import { ClientAddons } from "./addons";
 import { ClientAppsCard, PlanCard } from "./app-sections";
@@ -126,6 +126,8 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
   const buildsOf = new Map(apps.map((a) => [a.id, settled(store.listBuildsByApp(a.id, 20, "all"))]));
   const loads = {
     payments: settled(store.listPlanPayments({ clientId: client.id, limit: 500 })),
+    // 291.6 What renews on its own through Stripe or PayPal.
+    subscriptions: settled(store.listYallappSubscriptions({ clientId: client.id, limit: 50 })),
     audit: settled(store.listAuditEntries({ clientId: client.id, offset: 0, limit: 20 })),
     // 60 The people who work with the client, read-only.
     team: settled(store.listTeamMembers(client.id)),
@@ -537,6 +539,8 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
                       {apps.length > 1 ? ` · ${p.appId ? (appNames.get(p.appId) ?? "Deleted app") : "Before the first app"}` : ""}
                       {/* 95.2 Recorded by the team. */}
                       {p.method === "bank_transfer" ? ` · Bank transfer${p.bankReference ? ` (${p.bankReference})` : ""}` : ""}
+                      {/* 291.4 Charged on its own by the subscription the first payment started. */}
+                      {p.renewalOf ? " · Renewed on its own" : ""}
                     </span>
                     {/* 71 The receipt the client got, as a PDF. */}
                     {p.status === "paid" ? (
@@ -545,6 +549,32 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
                         Receipt PDF
                       </a>
                     ) : null}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+        );
+      })}
+      {/* 291.6 The subscriptions renewing plans and add-ons on their own: state, next charge, the last failure. */}
+      {await panel(client.id, { id: "h-subscriptions", title: "Renewals" }, async () => {
+        const list = await loads.subscriptions;
+        return (
+          <Card id="h-subscriptions" title="Renewals">
+            {list.length === 0 ? (
+              <p className="m-0 text-sm text-muted">Nothing renews on its own. Plans and add-ons paid by card through Stripe or PayPal for a month or a year renew until the client stops them.</p>
+            ) : (
+              <ul className="m-0 flex list-none flex-col gap-1.5 p-0 text-[13px]">
+                {list.map((s) => (
+                  <li key={s.id} className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <Badge tone={SUBSCRIPTION_TONE[subscriptionState(s)]}>{subscriptionState(s)}</Badge>
+                    <span>
+                      {s.purpose === "addon" ? "Add-on" : planName(s.plan, plans)} · {formatAmount(s.amountCents, s.currency)} every {s.months === 1 ? "month" : s.months === 12 ? "year" : `${s.months} months`} ·{" "}
+                      {s.provider === "stripe" ? "Stripe" : "PayPal"} <code className="text-xs">{s.providerRef}</code>
+                      {s.currentPeriodEnd ? ` · ${s.status === "canceled" || s.cancelAtPeriodEnd ? "Ends" : "Renews"} ${formatDateTime(s.currentPeriodEnd)}` : ""}
+                      {apps.length > 1 ? ` · ${(s.appId ? appNames.get(s.appId) : null) ?? "Deleted app"}` : ""}
+                      {s.failedAt ? ` · Last renewal failed ${formatDateTime(s.failedAt)}` : ""}
+                    </span>
                   </li>
                 ))}
               </ul>

@@ -1,7 +1,8 @@
 import "server-only";
 import type { PlatformSetting, PlatformSettingKey } from "@/lib/data/types";
 import { appUrl, blobsMode, buildPipelineToken, dataMode, mediaBaseUrl, mediaMode, otpSenderConfig, smtpConfig, superAdminEmails } from "@/lib/env";
-import { isYallappProvider, PROVIDER_NAME } from "@/lib/payments/provider";
+import { isYallappLocalProvider, PROVIDER_NAME } from "@/lib/payments/provider";
+import { billingMethods } from "@/lib/settings/platform";
 import type { SettingsPageHref } from "./pages";
 import { pixelNames, publicPixels } from "@/lib/ads/pixels";
 
@@ -56,8 +57,10 @@ export interface PageState {
 export function settingsSummary(settings: Map<PlatformSettingKey, PlatformSetting>, firebase: PageState = { now: "Not read.", attention: false }): Record<SettingsPageHref, PageState> {
   const get = <K extends PlatformSettingKey>(key: K) => settings.get(key) as PlatformSetting<K> | undefined;
   const billing = get("billing");
-  const provider = billing && isYallappProvider(billing.value.planProvider) ? billing.value.planProvider : "kashier";
-  const account = get(provider);
+  const provider = billing && isYallappLocalProvider(billing.value.planProvider) ? billing.value.planProvider : "kashier";
+  // 291.3 The ways clients choose from whose account is saved.
+  const offered = billingMethods({ planProvider: provider, methods: billing?.value.methods }).filter((m) => get(m));
+  const account = get(offered[0] ?? provider);
   const smtp = get("smtp");
   const envSmtp = smtpConfig();
   const otp = get("otp");
@@ -68,8 +71,8 @@ export function settingsSummary(settings: Map<PlatformSettingKey, PlatformSettin
   const otpNow = otp ? `${otp.value.kind === "waabek" ? "waabek" : otp.value.kind === "whatsapp" ? "WhatsApp Cloud API" : "Webhook"}, set here` : otpFallback();
   return {
     "/admin/settings/payments": {
-      now: account
-        ? `Plans are paid through ${PROVIDER_NAME[provider]} (${account.value.sandbox ? "test keys" : "live keys"}).`
+      now: account && offered.length
+        ? `Plans are paid through ${offered.map((m) => PROVIDER_NAME[m]).join(", ")} (${account.value.sandbox ? "test keys" : "live keys"}).`
         : `${PROVIDER_NAME[provider]} is the gateway for plans, but Yallapp's account isn't set: card payments for plans are off.`,
       attention: !account,
     },

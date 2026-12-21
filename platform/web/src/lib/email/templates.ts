@@ -84,6 +84,8 @@ export type EmailTemplateKey =
   | "team_alert"
   // 125 VIP: a client asked for a call with their account manager
   | "account_manager_call"
+  // 291.6 A plan or add-on renewed by Stripe or PayPal whose renewal failed
+  | "renewal_failed"
   // 133 Add-ons
   | "addon_added"
   | "addon_ends_soon"
@@ -899,6 +901,25 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     body:
       "Hello {{name}},\n\nThanks for your payment. {{app_name}} now has {{pack}} more storage for its videos, pictures and PDFs, until {{end_date}}. " +
       "Its files take {{used}} of {{storage}}.\n\nWhen you renew your plan by card, you can renew the pack with it.\n\nYour Media library: {{media_url}}" +
+      SIGNATURE,
+  },
+  // 291.6 Renewed on their own
+  {
+    key: "renewal_failed",
+    name: "Renewal failed",
+    description: "To a client when Stripe or PayPal couldn't take the payment renewing a plan or add-on of one of their apps (once per failed renewal). The gateway tries again; the link pays it now.",
+    placeholders: [
+      NAME,
+      APP_NAME,
+      { name: "item", description: "What renews", sample: "The Pro plan" },
+      { name: "amount", description: "What the renewal charges", sample: "$29" },
+      { name: "pay_url", description: "Where to pay it: Stripe's page for the invoice, or PayPal's automatic payments", sample: "https://invoice.stripe.com/i/acct_1/test_0f8e" },
+      { name: "plan_url", description: "The app's Plan page, where the renewal is changed or stopped", sample: "https://yallapp.com.tr/dashboard/license" },
+    ],
+    subject: "{{app_name}}: the renewal didn't go through",
+    body:
+      "Hello {{name}},\n\nWe couldn't take the payment of {{amount}} renewing {{item}} of {{app_name}}. Your card may have expired or been declined. " +
+      "We'll try again over the next few days; to pay it now, or with another card, open:\n{{pay_url}}\n\nYour plan and its renewals: {{plan_url}}" +
       SIGNATURE,
   },
   // 133 Add-ons

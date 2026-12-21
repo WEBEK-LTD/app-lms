@@ -1361,8 +1361,11 @@ export type CatalogCurrency = string;
 /** 96.1 Stripe and PayPal: only clients' own accounts; Yallapp's plans stay on iyzico, Kashier, Fawaterk, Stripe or PayPal. */
 export type PaymentProviderId = "iyzico" | "kashier" | "fawaterk" | "stripe" | "paypal";
 
-/** The gateways Yallapp's own plans can be paid through. */
-export type YallappProviderId = "iyzico" | "kashier" | "fawaterk";
+/** The gateways Yallapp's own plans can be paid through. 291.3 With Stripe (card, in dollars) and PayPal. */
+export type YallappProviderId = "iyzico" | "kashier" | "fawaterk" | "stripe" | "paypal";
+
+/** 291.3 The gateway of Yallapp's own that charges in its own country: Kashier or Fawaterk (pounds), or iyzico. */
+export type YallappLocalProviderId = "iyzico" | "kashier" | "fawaterk";
 
 export interface CatalogSettings {
   /** 135.1 The shop's one currency (any ISO 4217 code): its prices, orders and dashboard. */
@@ -2975,9 +2978,42 @@ export interface PaymentProviderSetting {
  * turns their pound prices into the dollar prices shown outside Egypt.
  */
 export interface YallappBillingSetting {
-  planProvider: YallappProviderId;
+  /** 291.3 The local gateway: Kashier or Fawaterk (pounds), or iyzico. */
+  planProvider: YallappLocalProviderId;
   /** Egyptian pounds for one US dollar; null: only prices with their own dollar figure show in dollars. */
   egpPerUsd: number | null;
+  /**
+   * 291.3 The gateways clients choose from at checkout: Stripe (card, in
+   * dollars), PayPal (in dollars) and the local gateway above. Missing (every
+   * setting saved before 291): the local gateway only.
+   */
+  methods?: YallappProviderId[];
+}
+
+/** 291.3 Yallapp's own Stripe account: its secret key and its webhook endpoint's signing secret (test or live, from the key). */
+export interface YallappStripeSetting {
+  secretKeyEncrypted: string;
+  /** Null until the team pastes it: renewals then wait for the pending-payments check. */
+  webhookSecretEncrypted: string | null;
+  sandbox: boolean;
+}
+
+/** 291.3 Yallapp's own PayPal REST app: client ID, secret (encrypted), sandbox, and the webhook's ID (to verify each one with PayPal). */
+export interface YallappPaypalSetting {
+  clientId: string;
+  secretEncrypted: string;
+  sandbox: boolean;
+  /** Null until the team pastes it from PayPal's app page. */
+  webhookId: string | null;
+}
+
+/**
+ * 291.5 The PayPal catalog product and billing plan made for each item,
+ * period and price, by its key (lib/billing/subscriptions.ts paypalPlanKey):
+ * made through PayPal's API when first needed, then kept.
+ */
+export interface PaypalPlansSetting {
+  plans: Record<string, { productId: string; planId: string; createdAt: string }>;
 }
 
 export interface PlatformSettingValues {
@@ -2990,6 +3026,10 @@ export interface PlatformSettingValues {
   paymentProvider: PaymentProviderSetting;
   /** 52 The gateway for Yallapp's own plans and add-ons, and the pound-to-dollar rate. */
   billing: YallappBillingSetting;
+  /** 291.3 Yallapp's own Stripe and PayPal accounts; 291.5 the PayPal plans made for them. */
+  stripe: YallappStripeSetting;
+  paypal: YallappPaypalSetting;
+  paypalPlans: PaypalPlansSetting;
   /** The team's edits to the plans; plans without one keep the defaults in code. */
   plans: Partial<Record<Plan, PlanSetting>>;
   /** 133 The team's own plan limits (Admin › Plans › Limits; each plan's values are in its edit) and the lifetime offer's note. */
@@ -3090,10 +3130,58 @@ export interface PlanPayment {
    * The client never sees a payment its agency made. Null or missing: none.
    */
   agencyId?: string | null;
+  /** 291.4 A renewal Stripe or PayPal charged on its own: the subscription (yallapp_subscriptions) it renews. Null or missing: paid by the client. */
+  renewalOf?: string | null;
 }
 
 /** 95.2 "bank_transfer": the client paid into Yallapp's bank account and the team recorded it. */
 export type PlanPaymentMethod = "card" | "bank_transfer" | "agency_balance";
+
+/**
+ * 291.4 How a subscription of Yallapp's stands, as Stripe or PayPal last
+ * said: "active" (renews each period), "past_due" (a renewal failed and is
+ * retried; the client was emailed a link to pay), "canceled" (it won't renew
+ * again: stopped, or ended by the gateway), "incomplete" (not paid yet).
+ */
+export type YallappSubscriptionStatus = "active" | "past_due" | "canceled" | "incomplete";
+
+/**
+ * 291.4 A plan or an add-on of an app paid by Stripe or PayPal and renewed by
+ * them each period, until the client stops it. Made when its first payment
+ * is confirmed; each paid renewal is a plan payment of its own (the first
+ * one's copy) that extends the license or the add-on once.
+ */
+export interface YallappSubscription {
+  id: string;
+  clientId: string;
+  appId: string | null;
+  provider: "stripe" | "paypal";
+  /** Stripe's subscription (sub_…) or PayPal's (I-…). */
+  providerRef: string;
+  /** Stripe's customer (cus_…), for its billing page; null with PayPal. */
+  customerRef: string | null;
+  /** The payment that started it: each renewal is its copy. */
+  firstPaymentId: string;
+  purpose: "plan" | "addon";
+  plan: Plan | null;
+  /** An add-on's own row, which each renewal extends; null for a plan. */
+  appAddonId: string | null;
+  months: PeriodMonths;
+  /** What each period charges. */
+  amountCents: number;
+  currency: CatalogCurrency;
+  status: YallappSubscriptionStatus;
+  /** Stopped by the client: it runs to the end of what was paid, then ends. */
+  cancelAtPeriodEnd: boolean;
+  /** When the paid period ends (the next renewal); null until the gateway says. */
+  currentPeriodEnd: Date | null;
+  /** The last failed renewal: when, its reference (Stripe's invoice; emailed once each), and the page to pay it. */
+  failedAt: Date | null;
+  failedRef: string | null;
+  payUrl: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+}
 
 // Bookings managed in the dashboard (connector "bookings").
 

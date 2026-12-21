@@ -39,14 +39,14 @@ function request(overrides: Partial<CheckoutRequest> = {}): CheckoutRequest {
 }
 
 describe("the gateways", () => {
-  it("knows what Stripe and PayPal charge in, and keeps them off Yallapp's own plans", async () => {
+  it("knows what Stripe and PayPal charge in; 291.3 Yallapp's own only once its accounts are saved", async () => {
     for (const currency of ["TRY", "USD", "EUR", "EGP", "SAR", "AED"]) expect(providerTakes("stripe", currency)).toBe(true);
     expect(providerTakes("paypal", "USD")).toBe(true);
     expect(providerTakes("paypal", "EUR")).toBe(true);
     expect(providerTakes("paypal", "TRY")).toBe(false);
     expect(providerTakes("paypal", "EGP")).toBe(false);
-    expect(YALLAPP_PROVIDERS).toEqual(["iyzico", "kashier", "fawaterk"]);
-    expect(isYallappProvider("stripe")).toBe(false);
+    expect(YALLAPP_PROVIDERS).toEqual(["iyzico", "kashier", "fawaterk", "stripe", "paypal"]);
+    expect(isYallappProvider("stripe")).toBe(true);
     expect(isYallappProvider("kashier")).toBe(true);
     const { store } = await setupClient();
     expect(await yallappAccountFor(store, "stripe", KEY)).toBeNull();
