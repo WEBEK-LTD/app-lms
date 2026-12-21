@@ -1,0 +1,1226 @@
+{
+"bloom-bliss": {
+"n": {
+"en": "Bloom bliss",
+"fr": "Bonheur en fleurs",
+"ar": "بهجة الأزهار"
+},
+"p": 499.0,
+"sp": 449.1,
+"cats": [
+"romanticgifts",
+"marrakech",
+"all-products",
+"box-flowers"
+],
+"occ": [
+"Love & Romance"
+],
+"rgb": [
+188,
+27,
+83
+]
+},
+"12-pink-roses-in-vase": {
+"n": {
+"en": "13 pink Roses in vase",
+"fr": "13 roses rose tendre en vase",
+"ar": "13 وردة وردية في مزهرية"
+},
+"p": 399.0,
+"sp": 359.1,
+"cats": [
+"roses",
+"romanticgifts",
+"vase-arrangements",
+"all-products",
+"baby-new-arrival-gifts",
+"marrakech",
+"same-day-delivery"
+],
+"occ": [
+"Love & Romance",
+"New Baby",
+"Same-day delivery"
+],
+"rgb": [
+239,
+128,
+161
+]
+},
+"boite-chocolats-250-g": {
+"n": {
+"en": "Boite chocolats  250 G",
+"fr": "Boîte de chocolats 250 g",
+"ar": "علبة شوكولاتة 250 غ"
+},
+"p": 499.0,
+"sp": 449.1,
+"cats": [
+"romanticgifts",
+"chocolate-flower",
+"chocolat",
+"corporate-bulk-gifts",
+"all-products",
+"marrakech",
+"birthday",
+"get-well"
+],
+"occ": [
+"Love & Romance",
+"Corporate",
+"Birthday",
+"Get Well"
+],
+"rgb": [
+124,
+94,
+89
+]
+},
+"12redandwhiteroses": {
+"n": {
+"en": "12 red and white roses",
+"fr": "12 roses rouges et blanches",
+"ar": "12 وردة حمراء وبيضاء"
+},
+"p": 299.0,
+"sp": 269.1,
+"cats": [
+"roses",
+"romanticgifts",
+"all-products",
+"baby-new-arrival-gifts",
+"same-day-delivery"
+],
+"occ": [
+"Love & Romance",
+"New Baby",
+"Same-day delivery"
+],
+"rgb": [
+165,
+53,
+46
+]
+},
+"big-teddy-bears": {
+"n": {
+"en": "Big Teddy Bears",
+"fr": "Grands ours en peluche",
+"ar": "دباديب كبيرة"
+},
+"p": 449.0,
+"sp": 404.1,
+"cats": [
+"birthday",
+"all-products",
+"flowers-teddy-bears",
+"baby-new-arrival-gifts"
+],
+"occ": [
+"Birthday",
+"New Baby"
+],
+"rgb": [
+228,
+201,
+170
+]
+},
+"baby-gift-set-with-cute-teddy-bea": {
+"n": {
+"en": "Baby Gift Set with Cute Teddy Bear",
+"fr": "Coffret naissance avec ourson",
+"ar": "طقم هدايا للمولود مع دبدوب"
+},
+"p": 1099.0,
+"sp": null,
+"cats": [
+"baby-new-arrival-gifts",
+"basket-arrangements",
+"all-products"
+],
+"occ": [
+"New Baby"
+],
+"rgb": [
+202,
+128,
+79
+]
+},
+"15-red-rose-elegece": {
+"n": {
+"en": "15 red roses",
+"fr": "15 roses rouges",
+"ar": "15 وردة حمراء"
+},
+"p": 399.0,
+"sp": 359.1,
+"cats": [
+"roses",
+"romanticgifts",
+"all-products",
+"marrakech",
+"same-day-delivery"
+],
+"occ": [
+"Love & Romance",
+"Same-day delivery"
+],
+"rgb": [
+181,
+27,
+39
+]
+},
+"cake": {
+"n": {
+"en": "Cake",
+"fr": "Gâteau",
+"ar": "كعكة"
+},
+"p": 450.0,
+"sp": null,
+"cats": [
+"bouquets",
+"add-to-gifts",
+"all-products"
+],
+"occ": [],
+"rgb": [
+104,
+57,
+46
+]
+},
+"bouquet-de-13-roses-roses-élégance-affection": {
+"n": {
+"en": "Bouquet of mixed flowers",
+"fr": "Bouquet de fleurs variées",
+"ar": "باقة أزهار مشكّلة"
+},
+"p": 599.0,
+"sp": 539.1,
+"cats": [
+"roses",
+"romanticgifts",
+"box-flowers",
+"all-products",
+"best-sellers",
+"marrakech",
+"same-day-delivery"
+],
+"occ": [
+"Love & Romance",
+"Same-day delivery"
+],
+"rgb": [
+187,
+173,
+78
+]
+},
+"eternity-love": {
+"n": {
+"en": "Eternity Love",
+"fr": "Amour éternel",
+"ar": "حب أبدي"
+},
+"p": 399.0,
+"sp": 359.1,
+"cats": [
+"romanticgifts",
+"bouquets",
+"box-flowers",
+"chocolat",
+"add-to-gifts",
+"all-products",
+"same-day-delivery"
+],
+"occ": [
+"Love & Romance",
+"Same-day delivery"
+],
+"rgb": [
+169,
+11,
+22
+]
+},
+"divine-elixir": {
+"n": {
+"en": "DIVINE ELIXIR",
+"fr": "Divine Elixir",
+"ar": "عطر Divine Elixir"
+},
+"p": 1399.0,
+"sp": null,
+"cats": [
+"all-products",
+"collection-parfums-1"
+],
+"occ": [],
+"rgb": [
+161,
+129,
+72
+]
+},
+"bouquet-of-25-red-roses": {
+"n": {
+"en": "Bouquet of 25 red roses",
+"fr": "Bouquet de 25 roses rouges",
+"ar": "باقة 25 وردة حمراء"
+},
+"p": 499.0,
+"sp": 449.1,
+"cats": [
+"roses",
+"romanticgifts",
+"all-products",
+"best-sellers",
+"marrakech",
+"birthday",
+"same-day-delivery"
+],
+"occ": [
+"Love & Romance",
+"Birthday",
+"Same-day delivery"
+],
+"rgb": [
+127,
+12,
+24
+]
+},
+"12-orange-roses-in-a-clear-glass-vase": {
+"n": {
+"en": "13 Orange Roses in a Clear Glass Vase",
+"fr": "13 roses orange en vase de verre transparent",
+"ar": "13 وردة برتقالية في مزهرية زجاجية شفافة"
+},
+"p": 399.0,
+"sp": 359.1,
+"cats": [
+"roses",
+"romanticgifts",
+"all-products",
+"best-sellers",
+"birthday",
+"get-well"
+],
+"occ": [
+"Love & Romance",
+"Birthday",
+"Get Well"
+],
+"rgb": [
+221,
+106,
+46
+]
+},
+"copie-de-red-kiss-roses-box": {
+"n": {
+"en": "Chocolate hat box",
+"fr": "Boîte à chapeau roses et chocolats",
+"ar": "علبة قبعة بالورود والشوكولاتة"
+},
+"p": 799.0,
+"sp": 719.1,
+"cats": [
+"romanticgifts",
+"box-flowers",
+"all-products",
+"best-sellers",
+"marrakech"
+],
+"occ": [
+"Love & Romance"
+],
+"rgb": [
+135,
+14,
+40
+]
+},
+"box-of-flowers-with-chocolates": {
+"n": {
+"en": "Box of Flowers with Chocolates",
+"fr": "Boîte de fleurs et chocolats",
+"ar": "صندوق زهور مع شوكولاتة"
+},
+"p": 1199.0,
+"sp": 1079.1,
+"cats": [
+"box-flowers",
+"all-products",
+"birthday",
+"get-well",
+"lilies"
+],
+"occ": [
+"Birthday",
+"Get Well"
+],
+"rgb": [
+206,
+198,
+147
+]
+},
+"ferrero-rocher-chocolates-16-pieces": {
+"n": {
+"en": "Ferrero Rocher Chocolates – 16 Pieces",
+"fr": "Ferrero Rocher – 16 pièces",
+"ar": "شوكولاتة فيريرو روشيه – 16 قطعة"
+},
+"p": 180.0,
+"sp": 162.0,
+"cats": [
+"roses",
+"chocolate-flower",
+"chocolat",
+"add-to-gifts",
+"all-products",
+"birthday",
+"get-well",
+"lilies"
+],
+"occ": [
+"Birthday",
+"Get Well"
+],
+"rgb": [
+199,
+179,
+105
+]
+},
+"100-white-roses-bouquet": {
+"n": {
+"en": "100 White roses bouquet",
+"fr": "Bouquet de 100 roses blanches",
+"ar": "باقة من 100 وردة بيضاء"
+},
+"p": 1299.0,
+"sp": 1169.1,
+"cats": [
+"roses",
+"romanticgifts",
+"all-products",
+"best-sellers",
+"marrakech",
+"birthday",
+"same-day-delivery"
+],
+"occ": [
+"Love & Romance",
+"Birthday",
+"Same-day delivery"
+],
+"rgb": [
+212,
+205,
+156
+]
+},
+"12-red-roses-with-1kg-chocolate-cake": {
+"n": {
+"en": "12 Red Roses with 1kg chocolate cake",
+"fr": "12 roses rouges et gâteau au chocolat de 1 kg",
+"ar": "12 وردة حمراء مع كعكة شوكولاتة 1 كلغ"
+},
+"p": 999.0,
+"sp": 899.1,
+"cats": [
+"roses",
+"romanticgifts",
+"bouquets",
+"all-products",
+"best-sellers",
+"flower-cake"
+],
+"occ": [
+"Love & Romance"
+],
+"rgb": [
+179,
+42,
+71
+]
+},
+"100-red-roses-box": {
+"n": {
+"en": "100 Red roses box",
+"fr": "Boîte de 100 roses rouges",
+"ar": "صندوق من 100 وردة حمراء"
+},
+"p": 1599.0,
+"sp": 1439.1,
+"cats": [
+"romanticgifts",
+"box-flowers",
+"all-products",
+"best-sellers",
+"marrakech",
+"same-day-delivery"
+],
+"occ": [
+"Love & Romance",
+"Same-day delivery"
+],
+"rgb": [
+122,
+9,
+32
+]
+},
+"eid-mubarak-pink-crescent": {
+"n": {
+"en": "Eid Mubarak Pink Crescent",
+"fr": "Croissant rose de l'Aïd",
+"ar": "هلال وردي – عيد مبارك"
+},
+"p": 899.0,
+"sp": 809.1,
+"cats": [
+"box-flowers",
+"all-products",
+"best-sellers",
+"birthday",
+"get-well",
+"lilies"
+],
+"occ": [
+"Birthday",
+"Get Well"
+],
+"rgb": [
+210,
+166,
+168
+]
+},
+"24-red-roses-bouquet-with-black-wrapping": {
+"n": {
+"en": "24 Red Roses Bouquet with Black Wrapping",
+"fr": "Bouquet de 24 roses rouges, papier noir",
+"ar": "باقة 24 وردة حمراء بتغليف أسود"
+},
+"p": 499.0,
+"sp": 449.1,
+"cats": [
+"flowers-teddy-bears",
+"roses",
+"romanticgifts",
+"box-flowers",
+"all-products",
+"best-sellers",
+"flower-cake",
+"birthday",
+"get-well"
+],
+"occ": [
+"Love & Romance",
+"Birthday",
+"Get Well"
+],
+"rgb": [
+136,
+15,
+28
+]
+},
+"bouquet-of-12-pink-roses": {
+"n": {
+"en": "Bouquet of 12 Pink Roses",
+"fr": "Bouquet de 12 roses rose tendre",
+"ar": "باقة من 12 وردة وردية"
+},
+"p": 280.0,
+"sp": 252.0,
+"cats": [
+"roses",
+"romanticgifts",
+"all-products",
+"best-sellers",
+"baby-new-arrival-gifts",
+"same-day-delivery"
+],
+"occ": [
+"Love & Romance",
+"New Baby",
+"Same-day delivery"
+],
+"rgb": [
+233,
+140,
+168
+]
+},
+"50-red-roses": {
+"n": {
+"en": "51 red roses",
+"fr": "51 roses rouges",
+"ar": "51 وردة حمراء"
+},
+"p": 999.0,
+"sp": 899.1,
+"cats": [
+"roses",
+"romanticgifts",
+"all-products",
+"best-sellers",
+"same-day-delivery"
+],
+"occ": [
+"Love & Romance",
+"Same-day delivery"
+],
+"rgb": [
+194,
+27,
+39
+]
+},
+"cherishdearly35pinkyroses": {
+"n": {
+"en": "Cherish Dearly 35 pinky roses",
+"fr": "Tendrement – 35 roses roses",
+"ar": "بكل حب – 35 وردة وردية"
+},
+"p": 699.0,
+"sp": 629.1,
+"cats": [
+"roses",
+"romanticgifts",
+"box-flowers",
+"all-products",
+"best-sellers",
+"baby-new-arrival-gifts",
+"same-day-delivery"
+],
+"occ": [
+"Love & Romance",
+"New Baby",
+"Same-day delivery"
+],
+"rgb": [
+221,
+128,
+159
+]
+},
+"30-red-roses-in-vase": {
+"n": {
+"en": "30 red roses in vase",
+"fr": "30 roses rouges en vase",
+"ar": "30 وردة حمراء في مزهرية"
+},
+"p": 799.0,
+"sp": 719.1,
+"cats": [
+"roses",
+"romanticgifts",
+"vase-arrangements",
+"all-products",
+"same-day-delivery"
+],
+"occ": [
+"Love & Romance",
+"Same-day delivery"
+],
+"rgb": [
+121,
+19,
+27
+]
+},
+"chocolate-cake-1": {
+"n": {
+"en": "chocolate cake",
+"fr": "Gâteau au chocolat",
+"ar": "كعكة الشوكولاتة"
+},
+"p": 449.0,
+"sp": 404.1,
+"cats": [
+"flowers-chocolate-combinations",
+"roses",
+"bouquets",
+"chocolate-flower",
+"chocolat",
+"add-to-gifts",
+"all-products",
+"birthday",
+"get-well",
+"lilies"
+],
+"occ": [
+"Birthday",
+"Get Well"
+],
+"rgb": [
+93,
+59,
+45
+]
+},
+"bouquet-of-100-pink-roses": {
+"n": {
+"en": "Bouquet of 100 Pink Roses",
+"fr": "Bouquet de 100 roses roses",
+"ar": "باقة من 100 وردة وردية"
+},
+"p": 1999.0,
+"sp": 1799.1,
+"cats": [
+"roses",
+"romanticgifts",
+"all-products",
+"baby-new-arrival-gifts",
+"same-day-delivery"
+],
+"occ": [
+"Love & Romance",
+"New Baby",
+"Same-day delivery"
+],
+"rgb": [
+224,
+82,
+90
+]
+},
+"basket-with-2-5kg-fruits": {
+"n": {
+"en": "Basket with 2,5kg fruits",
+"fr": "Corbeille de 2,5 kg de fruits",
+"ar": "سلة فواكه 2.5 كلغ"
+},
+"p": 399.0,
+"sp": 359.1,
+"cats": [
+"gift-baskets-hampers",
+"add-to-gifts",
+"all-products",
+"basket-arrangements",
+"seasonal-gifts"
+],
+"occ": [
+"Seasonal / Christmas"
+],
+"rgb": [
+203,
+189,
+28
+]
+},
+"bouquet-of-10-red-roses": {
+"n": {
+"en": "Bouquet of 10 Red Roses",
+"fr": "Bouquet de 10 roses rouges",
+"ar": "باقة من 10 ورود حمراء"
+},
+"p": 299.0,
+"sp": 269.1,
+"cats": [
+"all-products",
+"same-day-delivery",
+"roses"
+],
+"occ": [
+"Same-day delivery"
+],
+"rgb": [
+196,
+157,
+132
+]
+},
+"ferrero-8-pieces": {
+"n": {
+"en": "Ferrero 8 pieces",
+"fr": "Ferrero Rocher 8 pièces",
+"ar": "فيريرو روشيه 8 قطع"
+},
+"p": 99.0,
+"sp": 89.1,
+"cats": [
+"flowers-chocolate-combinations",
+"bouquets",
+"chocolat",
+"add-to-gifts",
+"all-products",
+"baby-new-arrival-gifts",
+"birthday",
+"get-well"
+],
+"occ": [
+"New Baby",
+"Birthday",
+"Get Well"
+],
+"rgb": [
+208,
+174,
+111
+]
+},
+"soft-pink-bouquet-mixed-flowers": {
+"n": {
+"en": "soft pink bouquet (Mixed Flowers)",
+"fr": "Bouquet rose tendre (fleurs variées)",
+"ar": "باقة بالوردي الناعم (أزهار متنوعة)"
+},
+"p": 299.0,
+"sp": 269.1,
+"cats": [
+"box-flowers",
+"all-products",
+"birthday",
+"get-well",
+"lilies"
+],
+"occ": [
+"Birthday",
+"Get Well"
+],
+"rgb": [
+225,
+146,
+175
+]
+},
+"multicolored-100-roses-in-basket": {
+"n": {
+"en": "Multicolored 100 Roses in Basket",
+"fr": "100 roses multicolores en panier",
+"ar": "100 وردة متعددة الألوان في سلة"
+},
+"p": 1399.0,
+"sp": 1259.1,
+"cats": [
+"gift-baskets-hampers",
+"roses",
+"box-flowers",
+"all-products",
+"flower-cake",
+"birthday",
+"get-well"
+],
+"occ": [
+"Birthday",
+"Get Well"
+],
+"rgb": [
+152,
+37,
+53
+]
+},
+"heart-box-of-roses": {
+"n": {
+"en": "Heart box of roses",
+"fr": "Cœur de roses en boîte",
+"ar": "صندوق ورود على شكل قلب"
+},
+"p": 899.0,
+"sp": 809.1,
+"cats": [
+"romanticgifts",
+"all-products",
+"roses",
+"box-flowers"
+],
+"occ": [
+"Love & Romance"
+],
+"rgb": [
+154,
+29,
+34
+]
+},
+"pastry-tray": {
+"n": {
+"en": "Pastry Tray",
+"fr": "Plateau de pâtisseries",
+"ar": "صينية حلويات"
+},
+"p": 400.0,
+"sp": null,
+"cats": [
+"bouquets",
+"add-to-gifts",
+"all-products"
+],
+"occ": [],
+"rgb": [
+171,
+121,
+84
+]
+},
+"pure-elegance-white-lilies-in-vase": {
+"n": {
+"en": "White Lilies in Vase",
+"fr": "Lys blancs en vase",
+"ar": "زنابق بيضاء في مزهرية"
+},
+"p": 699.0,
+"sp": 629.1,
+"cats": [
+"all-products",
+"lilies",
+"marrakech"
+],
+"occ": [],
+"rgb": [
+167,
+177,
+100
+]
+},
+"lindt-lindor-chocolat-au-lait-200-g": {
+"n": {
+"en": "Lindt Lindor Chocolat au Lait 200 g",
+"fr": "Lindt Lindor chocolat au lait 200 g",
+"ar": "شوكولاتة ليندت ليندور بالحليب 200 غ"
+},
+"p": 280.0,
+"sp": 252.0,
+"cats": [
+"flowers-chocolate-combinations",
+"roses",
+"chocolate-flower",
+"chocolat",
+"add-to-gifts",
+"all-products",
+"birthday",
+"get-well",
+"lilies"
+],
+"occ": [
+"Birthday",
+"Get Well"
+],
+"rgb": [
+200,
+42,
+64
+]
+},
+"plante-de-palmier": {
+"n": {
+"en": "PALM plant",
+"fr": "Palmier d'intérieur",
+"ar": "نخلة زينة داخلية"
+},
+"p": 499.0,
+"sp": null,
+"cats": [
+"plants-greenery",
+"all-products"
+],
+"occ": [],
+"rgb": [
+236,
+232,
+224
+]
+},
+"flower-delights": {
+"n": {
+"en": "Flower Delights",
+"fr": "Délices fleuris",
+"ar": "بهجة الزهور"
+},
+"p": 999.0,
+"sp": 899.1,
+"cats": [
+"gift-baskets-hampers",
+"roses",
+"romanticgifts",
+"box-flowers",
+"corporate-bulk-gifts",
+"all-products",
+"baby-new-arrival-gifts",
+"flower-cake",
+"birthday",
+"basket-arrangements",
+"get-well",
+"lilies"
+],
+"occ": [
+"Love & Romance",
+"Corporate",
+"New Baby",
+"Birthday",
+"Get Well"
+],
+"rgb": [
+211,
+136,
+148
+]
+},
+"rosalia": {
+"n": {
+"en": "Rosalia",
+"fr": "Rosalia",
+"ar": "روزاليا"
+},
+"p": 389.0,
+"sp": 350.1,
+"cats": [
+"baby-new-arrival-gifts",
+"all-products",
+"same-day-delivery",
+"lilies"
+],
+"occ": [
+"New Baby",
+"Same-day delivery"
+],
+"rgb": [
+231,
+122,
+142
+]
+},
+"flowers-chocolate-and-balloon-arrangement": {
+"n": {
+"en": "Flowers chocolate and Balloon Arrangement",
+"fr": "Fleurs, chocolats et ballon",
+"ar": "تنسيق ورود وشوكولاتة وبالون"
+},
+"p": 999.0,
+"sp": 899.1,
+"cats": [
+"gift-baskets-hampers",
+"flowers-chocolate-combinations",
+"roses",
+"romanticgifts",
+"bouquets",
+"box-flowers",
+"chocolat",
+"all-products",
+"best-sellers",
+"birthday",
+"get-well"
+],
+"occ": [
+"Love & Romance",
+"Birthday",
+"Get Well"
+],
+"rgb": [
+187,
+108,
+120
+]
+},
+"serenity-and-bliss": {
+"n": {
+"en": "Serenity and Bliss",
+"fr": "Sérénité et bonheur",
+"ar": "سكينة وسعادة"
+},
+"p": 799.0,
+"sp": 719.1,
+"cats": [
+"roses",
+"romanticgifts",
+"vase-arrangements",
+"all-products",
+"lilies"
+],
+"occ": [
+"Love & Romance"
+],
+"rgb": [
+199,
+131,
+123
+]
+},
+"red-and-white-roses-box": {
+"n": {
+"en": "Red and White Roses Box",
+"fr": "Boîte de roses rouges et blanches",
+"ar": "صندوق ورود حمراء وبيضاء"
+},
+"p": 599.0,
+"sp": 539.1,
+"cats": [
+"gift-baskets-hampers",
+"roses",
+"box-flowers",
+"all-products",
+"flower-cake",
+"birthday",
+"get-well"
+],
+"occ": [
+"Birthday",
+"Get Well"
+],
+"rgb": [
+173,
+24,
+43
+]
+},
+"pink-and-purple-hatbox-flowers-arrangement": {
+"n": {
+"en": "pink and purple hatbox",
+"fr": "Boîte à chapeau rose et violette",
+"ar": "علبة قبعة بالوردي والبنفسجي"
+},
+"p": 899.0,
+"sp": 809.1,
+"cats": [
+"box-flowers",
+"all-products",
+"birthday",
+"get-well",
+"lilies"
+],
+"occ": [
+"Birthday",
+"Get Well"
+],
+"rgb": [
+240,
+121,
+164
+]
+},
+"i-love-you-trio-luxury-box": {
+"n": {
+"en": "I Love You Trio Luxury Box",
+"fr": "Coffret luxe trio I Love You",
+"ar": "صندوق I Love You الثلاثي الفاخر"
+},
+"p": 2199.0,
+"sp": 1979.1,
+"cats": [
+"romanticgifts",
+"bouquets",
+"box-flowers",
+"chocolat",
+"add-to-gifts",
+"all-products",
+"same-day-delivery"
+],
+"occ": [
+"Love & Romance",
+"Same-day delivery"
+],
+"rgb": [
+222,
+208,
+146
+]
+},
+"giant-red-teddy-bear-140-cm": {
+"n": {
+"en": "Giant Red Teddy Bear – 140 cm",
+"fr": "Ours en peluche rouge géant – 140 cm",
+"ar": "دبدوب أحمر عملاق – 140 سم"
+},
+"p": 1999.0,
+"sp": 1799.1,
+"cats": [
+"flowers-teddy-bears",
+"roses",
+"chocolate-flower",
+"add-to-gifts",
+"all-products",
+"birthday",
+"get-well",
+"lilies"
+],
+"occ": [
+"Birthday",
+"Get Well"
+],
+"rgb": [
+183,
+17,
+13
+]
+},
+"glass-vase": {
+"n": {
+"en": "Glass Vase",
+"fr": "Vase en verre",
+"ar": "مزهرية زجاجية"
+},
+"p": 200.0,
+"sp": null,
+"cats": [
+"all-products",
+"add-to-gifts"
+],
+"occ": [],
+"rgb": [
+236,
+232,
+224
+]
+},
+"orange-roses-box": {
+"n": {
+"en": "Orange roses box",
+"fr": "Boîte de roses orange",
+"ar": "صندوق ورود برتقالية"
+},
+"p": 799.0,
+"sp": 719.1,
+"cats": [
+"roses",
+"romanticgifts",
+"box-flowers",
+"all-products",
+"flower-cake",
+"birthday",
+"get-well"
+],
+"occ": [
+"Love & Romance",
+"Birthday",
+"Get Well"
+],
+"rgb": [
+213,
+47,
+17
+]
+},
+"white-and-pink-roses-box": {
+"n": {
+"en": "White and Pink Roses Box",
+"fr": "Boîte de roses blanches et rose tendre",
+"ar": "صندوق ورود بيضاء ووردية"
+},
+"p": 999.0,
+"sp": 899.1,
+"cats": [
+"box-flowers"
+],
+"occ": [],
+"rgb": [
+220,
+172,
+176
+]
+}
+}
