@@ -24,7 +24,7 @@ unset( $details['card'] );
 						<?php if ( isset( $d['url'] ) ) : ?>
 							<a href="<?php echo esc_url( $d['url'] ); ?>" target="_blank" rel="noopener nofollow"><?php esc_html_e( 'Open the map', 'yalla-flora' ); ?></a>
 						<?php else : ?>
-							<?php echo nl2br( esc_html( $d['value'] ) ); ?>
+							<?php echo yf_delivery_detail_html( $d['value'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped line by line. ?>
 						<?php endif; ?>
 					</dd>
 				</div>
@@ -33,7 +33,7 @@ unset( $details['card'] );
 		<?php if ( $card ) : ?>
 			<figure class="yf-dlv-order__card">
 				<div class="yf-tag yf-cardw__tag">
-					<p class="yf-cardw__text"><?php echo nl2br( esc_html( $card['value'] ) ); ?></p>
+					<p class="yf-cardw__text" dir="auto"><?php echo nl2br( esc_html( $card['value'] ) ); ?></p>
 				</div>
 				<figcaption class="yf-cardw__cap"><?php echo esc_html( $card['label'] ); ?></figcaption>
 			</figure>

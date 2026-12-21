@@ -117,6 +117,31 @@ function yf_delivery_order_details_front( $order ) {
 add_action( 'woocommerce_order_details_after_order_table', 'yf_delivery_order_details_front', 5 );
 
 /**
+ * A delivery detail as HTML, one line at a time, each in its own direction:
+ * phone numbers and emails read left to right, names and addresses keep
+ * theirs. An Arabic page then shows "+212 6…", not "…6 212+".
+ *
+ * @param string $value Lines separated by "\n".
+ * @param bool   $mail  For an email: plain lines, as some mail apps drop <bdi>.
+ * @return string Escaped HTML.
+ */
+function yf_delivery_detail_html( $value, $mail = false ) {
+	$out = array();
+	foreach ( explode( "\n", (string) $value ) as $line ) {
+		$line = trim( $line );
+		if ( '' === $line ) {
+			continue;
+		}
+		if ( is_email( $line ) || preg_match( '/^\+?[0-9][0-9 ().\/-]{5,}$/', $line ) ) {
+			$out[] = '<span dir="ltr">' . esc_html( $line ) . '</span>';
+		} else {
+			$out[] = $mail ? esc_html( $line ) : '<bdi>' . esc_html( $line ) . '</bdi>';
+		}
+	}
+	return implode( '<br>', $out );
+}
+
+/**
  * Emails: the delivery under the order table.
  *
  * @param WC_Order $order         Order.
@@ -139,7 +164,7 @@ function yf_delivery_email( $order, $sent_to_admin = false, $plain_text = false 
 	echo '<h2 style="font-family:Georgia,serif;font-weight:400;margin:24px 0 8px">' . esc_html__( 'Delivery', 'yalla-flora' ) . '</h2>';
 	echo '<table cellspacing="0" cellpadding="8" border="0" style="width:100%;border-top:1px solid #e5dccf;margin-bottom:24px">';
 	foreach ( $details as $d ) {
-		$value = isset( $d['url'] ) ? '<a href="' . esc_url( $d['url'] ) . '">' . esc_html__( 'Open the map', 'yalla-flora' ) . '</a>' : nl2br( esc_html( $d['value'] ) );
+		$value = isset( $d['url'] ) ? '<a href="' . esc_url( $d['url'] ) . '">' . esc_html__( 'Open the map', 'yalla-flora' ) . '</a>' : yf_delivery_detail_html( $d['value'], true );
 		echo '<tr><th scope="row" style="text-align:start;vertical-align:top;width:34%;border-bottom:1px solid #efe7dc;font-weight:600">' . esc_html( $d['label'] ) . '</th><td style="vertical-align:top;border-bottom:1px solid #efe7dc">' . $value . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 	}
 	echo '</table>';
@@ -188,7 +213,7 @@ function yf_delivery_meta_box_html( $obj ) {
 		if ( 'date' === $k ) {
 			continue;
 		}
-		$value = isset( $d['url'] ) ? '<a href="' . esc_url( $d['url'] ) . '" target="_blank" rel="noopener">' . esc_html__( 'Open the map', 'yalla-flora' ) . '</a>' : nl2br( esc_html( $d['value'] ) );
+		$value = isset( $d['url'] ) ? '<a href="' . esc_url( $d['url'] ) . '" target="_blank" rel="noopener">' . esc_html__( 'Open the map', 'yalla-flora' ) . '</a>' : yf_delivery_detail_html( $d['value'] );
 		echo '<p><strong>' . esc_html( $d['label'] ) . '</strong><br>' . $value . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 	}
 	?>
