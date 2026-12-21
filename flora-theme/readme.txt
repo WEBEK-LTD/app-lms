@@ -3,7 +3,7 @@ Contributors: yallapp
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,11 @@ Yes. Orders keep the same delivery, sender, recipient and gift-message fields, a
 Products, categories and pages have French and Arabic tabs in their edit screens. Theme texts are in languages/ (fr_FR and ar) and can be changed in Flora Admin › Languages › Strings.
 
 == Changelog ==
+
+= 1.2.2 =
+* Checkout, one step at a time: who it is from, who it is for, where, when and the card each show on their own, then a last step lists every answer (with an Edit beside each) above the payment. Continue checks the step before moving on; Back, the step rail and the phone's back button go back, and a field WooCommerce turns down brings the shopper back to its step. On a phone the rail names the step in hand and sits right above it. Every field stays in the one form, so orders are sent as before.
+* Flora Admin › Demo: a gallery of the four templates with their real home pages on a computer and a phone, a live preview of each, and the import (everything, pages and settings, or products only) drawn on the template's card as it runs. The Atelier demo switches the shop to Atelier like the others; removing a demo puts the previous template back.
+* Footer: the payment marks never show cash on delivery, even while it is on, and any Stripe plugin shows Visa and Mastercard.
 
 = 1.2.1 =
 * Shop buttons: the quick-add button on shop cards shows its label again in Ruban and its icon in Majorelle (both drew them in ink on an ink button), and so do the skip link and the mini basket's checkout button. Ruban's shop and category grids take Ruban's colours.
