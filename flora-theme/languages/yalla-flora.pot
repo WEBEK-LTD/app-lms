@@ -14833,3 +14833,115 @@ msgstr ""
 #: template-parts/sections/reviews.php:93
 msgid "Verified buyer"
 msgstr ""
+
+#: inc/modules/demo/admin.php:102
+msgid "Warm paper, garden rose and arched frames."
+msgstr ""
+
+#: inc/modules/demo/admin.php:109
+msgid "A light stage where every product stands as a cut-out, with glass, giant type and motion."
+msgstr ""
+
+#: inc/modules/demo/admin.php:116
+msgid "A sunlit greenhouse whose sky follows the hour, with every product in one colour bloom."
+msgstr ""
+
+#: inc/modules/demo/admin.php:123
+msgid "Lilac mist and one apricot satin ribbon that ties every page together, starting from who the flowers are for."
+msgstr ""
+
+#. translators: %s: template name, e.g. Ruban.
+#: inc/modules/demo/admin.php:288 inc/modules/demo/admin.php:497
+#, php-format
+msgid "Import the %s demo"
+msgstr ""
+
+#. translators: %s: template name, e.g. Ruban.
+#: inc/modules/demo/admin.php:290 inc/modules/demo/admin.php:527
+#, php-format
+msgid "Import %s"
+msgstr ""
+
+#. translators: %s: template name, e.g. Ruban.
+#: inc/modules/demo/admin.php:292
+#, php-format
+msgid "Import the %s demo?"
+msgstr ""
+
+#. translators: %s: template name, e.g. Ruban.
+#: inc/modules/demo/admin.php:294
+#, php-format
+msgid "%s becomes your shop’s template."
+msgstr ""
+
+#: inc/modules/demo/admin.php:295
+msgid "Pages, products and settings are added; a second import updates them instead of adding copies. Your own products and pages are left alone."
+msgstr ""
+
+#: inc/modules/demo/admin.php:296
+msgid "Remove the demo content?"
+msgstr ""
+
+#: inc/modules/demo/admin.php:298
+msgid "Yes, import it"
+msgstr ""
+
+#: inc/modules/demo/admin.php:300
+msgid "Building your shop…"
+msgstr ""
+
+#: inc/modules/demo/admin.php:301
+msgid "Your shop is ready"
+msgstr ""
+
+#. translators: 1: step number, 2: number of steps.
+#: inc/modules/demo/admin.php:308
+#, php-format
+msgid "Step %1$d of %2$d"
+msgstr ""
+
+#: inc/modules/demo/admin.php:382
+msgid "Products, photographs, pages, menus and settings, in every language of the shop."
+msgstr ""
+
+#: inc/modules/demo/admin.php:383
+msgid "Pages, menus, delivery zones and settings. Your products stay as they are."
+msgstr ""
+
+#: inc/modules/demo/admin.php:384
+msgid "Products, categories and photographs. Your pages and settings stay as they are."
+msgstr ""
+
+#. translators: the word in braces is drawn as an accent: keep the braces around one word.
+#: inc/modules/demo/admin.php:392
+msgid "Choose your shop’s {look}"
+msgstr ""
+
+#: inc/modules/demo/admin.php:393
+msgid "Four complete designs for the same shop. Look at each one on a computer and on a phone, then import its demo: bouquets, pages in three languages, menus and settings. You can switch later in Design › Template; your products and pages stay."
+msgstr ""
+
+#: inc/modules/demo/admin.php:403
+msgid "No demo content yet"
+msgstr ""
+
+#: inc/modules/demo/admin.php:416
+msgid "Nothing from the demo is on your site yet: pick a template below and bring its demo in a few minutes."
+msgstr ""
+
+#: inc/modules/demo/admin.php:470
+msgctxt "the template in use"
+msgid "Active"
+msgstr ""
+
+#: inc/modules/demo/admin.php:478
+msgid "Its demo can’t be imported here."
+msgstr ""
+
+#: inc/modules/demo/admin.php:485
+msgid "Live preview"
+msgstr ""
+
+#: inc/modules/demo/admin.php:543
+msgid "Back to the templates"
+msgstr ""

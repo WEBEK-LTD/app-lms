@@ -13740,3 +13740,115 @@ msgstr "%1$s : %2$s sur 5"
 #: template-parts/sections/reviews.php:93
 msgid "Verified buyer"
 msgstr "Acheteur vérifié"
+
+#: inc/modules/demo/admin.php:102
+msgid "Warm paper, garden rose and arched frames."
+msgstr "Papier chaud, rose de jardin et cadres en arche."
+
+#: inc/modules/demo/admin.php:109
+msgid "A light stage where every product stands as a cut-out, with glass, giant type and motion."
+msgstr "Une scène lumineuse où chaque produit se tient détouré, avec du verre, une typographie géante et du mouvement."
+
+#: inc/modules/demo/admin.php:116
+msgid "A sunlit greenhouse whose sky follows the hour, with every product in one colour bloom."
+msgstr "Une serre ensoleillée dont le ciel suit l’heure, avec tous les produits dans une seule fleur de couleurs."
+
+#: inc/modules/demo/admin.php:123
+msgid "Lilac mist and one apricot satin ribbon that ties every page together, starting from who the flowers are for."
+msgstr "Une brume lilas et un même ruban de satin abricot qui relie toutes les pages, à partir de la question : pour qui sont les fleurs ?"
+
+#. translators: %s: template name, e.g. Ruban.
+#: inc/modules/demo/admin.php:288 inc/modules/demo/admin.php:497
+#, php-format
+msgid "Import the %s demo"
+msgstr "Importer la démo %s"
+
+#. translators: %s: template name, e.g. Ruban.
+#: inc/modules/demo/admin.php:290 inc/modules/demo/admin.php:527
+#, php-format
+msgid "Import %s"
+msgstr "Importer %s"
+
+#. translators: %s: template name, e.g. Ruban.
+#: inc/modules/demo/admin.php:292
+#, php-format
+msgid "Import the %s demo?"
+msgstr "Importer la démo %s ?"
+
+#. translators: %s: template name, e.g. Ruban.
+#: inc/modules/demo/admin.php:294
+#, php-format
+msgid "%s becomes your shop’s template."
+msgstr "%s devient le modèle de votre boutique."
+
+#: inc/modules/demo/admin.php:295
+msgid "Pages, products and settings are added; a second import updates them instead of adding copies. Your own products and pages are left alone."
+msgstr "Les pages, produits et réglages sont ajoutés ; une deuxième importation les met à jour au lieu d’ajouter des copies. Vos propres produits et pages ne sont pas modifiés."
+
+#: inc/modules/demo/admin.php:296
+msgid "Remove the demo content?"
+msgstr "Supprimer le contenu de démo ?"
+
+#: inc/modules/demo/admin.php:298
+msgid "Yes, import it"
+msgstr "Oui, l’importer"
+
+#: inc/modules/demo/admin.php:300
+msgid "Building your shop…"
+msgstr "Construction de votre boutique…"
+
+#: inc/modules/demo/admin.php:301
+msgid "Your shop is ready"
+msgstr "Votre boutique est prête"
+
+#. translators: 1: step number, 2: number of steps.
+#: inc/modules/demo/admin.php:308
+#, php-format
+msgid "Step %1$d of %2$d"
+msgstr "Étape %1$d sur %2$d"
+
+#: inc/modules/demo/admin.php:382
+msgid "Products, photographs, pages, menus and settings, in every language of the shop."
+msgstr "Produits, photos, pages, menus et réglages, dans toutes les langues de la boutique."
+
+#: inc/modules/demo/admin.php:383
+msgid "Pages, menus, delivery zones and settings. Your products stay as they are."
+msgstr "Pages, menus, zones de livraison et réglages. Vos produits restent tels quels."
+
+#: inc/modules/demo/admin.php:384
+msgid "Products, categories and photographs. Your pages and settings stay as they are."
+msgstr "Produits, catégories et photos. Vos pages et réglages restent tels quels."
+
+#. translators: the word in braces is drawn as an accent: keep the braces around one word.
+#: inc/modules/demo/admin.php:392
+msgid "Choose your shop’s {look}"
+msgstr "Choisissez l’{allure} de votre boutique"
+
+#: inc/modules/demo/admin.php:393
+msgid "Four complete designs for the same shop. Look at each one on a computer and on a phone, then import its demo: bouquets, pages in three languages, menus and settings. You can switch later in Design › Template; your products and pages stay."
+msgstr "Quatre designs complets pour la même boutique. Regardez chacun sur ordinateur et sur téléphone, puis importez sa démo : bouquets, pages en trois langues, menus et réglages. Vous pourrez changer plus tard dans Apparence › Modèle ; vos produits et vos pages restent."
+
+#: inc/modules/demo/admin.php:403
+msgid "No demo content yet"
+msgstr "Pas encore de contenu de démo"
+
+#: inc/modules/demo/admin.php:416
+msgid "Nothing from the demo is on your site yet: pick a template below and bring its demo in a few minutes."
+msgstr "Rien de la démo n’est encore sur votre site : choisissez un modèle ci-dessous et importez sa démo en quelques minutes."
+
+#: inc/modules/demo/admin.php:470
+msgctxt "the template in use"
+msgid "Active"
+msgstr "Actif"
+
+#: inc/modules/demo/admin.php:478
+msgid "Its demo can’t be imported here."
+msgstr "Sa démo ne peut pas être importée ici."
+
+#: inc/modules/demo/admin.php:485
+msgid "Live preview"
+msgstr "Aperçu en direct"
+
+#: inc/modules/demo/admin.php:543
+msgid "Back to the templates"
+msgstr "Retour aux modèles"

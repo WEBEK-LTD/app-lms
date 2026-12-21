@@ -55,6 +55,7 @@ function yf_admin_view( $id = null, $args = null ) {
 				'intro' => '',
 				'tabs'  => array(),
 				'cap'   => 'manage_options',
+				'head'  => true,
 			)
 		);
 	}
@@ -337,6 +338,11 @@ function yf_admin_page() {
 function yf_admin_draw( $view, $def, $tab ) {
 	if ( ! $def ) {
 		echo '<div class="yl-empty"><b>' . esc_html__( 'Nothing here yet', 'yalla-flora' ) . '</b></div>';
+		return;
+	}
+	if ( empty( $def['head'] ) && ! empty( $def['render'] ) && is_callable( $def['render'] ) ) {
+		// A screen that draws its own heading (Demo's template gallery).
+		call_user_func( $def['render'], $tab );
 		return;
 	}
 	?>

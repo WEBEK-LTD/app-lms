@@ -87,6 +87,8 @@ function yf_hb_demo_plan( $plan, $mode ) {
 		foreach ( $base as $k => $v ) {
 			$out[ $k ] = $v;
 			if ( 'mj_settings' === $k ) {
+				// The next step switches to Herbier: don't name Majorelle here.
+				$out[ $k ]['label'] = __( 'Settings and delivery zones', 'yalla-flora' );
 				$out['hb_settings'] = array(
 					'label' => __( 'The Herbier template', 'yalla-flora' ),
 					'total' => 1,

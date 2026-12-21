@@ -381,6 +381,9 @@ function yf_demo_import_settings() {
 	if ( $og ) {
 		$opts['seo.og_image'] = $og;
 	}
+	// This is the Atelier demo: its pages and settings come with its template
+	// (the other demos switch to theirs the same way; put back on removal).
+	$opts['design.template'] = 'atelier';
 	yf_demo_set_opts( $opts );
 
 	// Delivery zones: the delivery module's own Morocco preset.
