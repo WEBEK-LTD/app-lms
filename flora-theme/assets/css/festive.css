@@ -160,6 +160,9 @@ body:has(.yf-wa-float--start) .yf-fx-toggle{bottom:calc(88px + var(--yf-float-of
 /* ── pause and still states ─────────────────────────────────────── */
 .is-paused,.is-paused *{animation-play-state:paused !important}
 .yf-fx.is-still ~ .yf-fx-hang .yf-fx-pend,.is-still .yf-fx-pend{transform:none}
+/* The page's own floating decoration steps aside under the moon or the greeting. */
+[data-yf-fx-yield]{transition:opacity .8s ease}
+.yf-fx-yielded{opacity:0 !important}
 /* Narrow screens: a smaller greeting, moon and header mark, the mark lifted into the header a little. */
 @media (max-width:600px){
 	.yf-fx-ribbon__pill{gap:8px;padding:8px 16px 9px;max-width:calc(100vw - 24px)}
@@ -179,6 +182,7 @@ body:has(.yf-wa-float--start) .yf-fx-toggle{bottom:calc(88px + var(--yf-float-of
 	.yf-fx-ribbon__pill::before{display:none}
 	.yf-fx-ribbon__line{transform:none}
 	.yf-fx-toggle{display:none}
+	[data-yf-fx-yield]{transition:none}
 }
 
 @keyframes yf-fx-flicker{0%,100%{opacity:1;transform:scale(1)}18%{opacity:.86;transform:scale(.97)}34%{opacity:1;transform:scale(1.02)}52%{opacity:.9}71%{opacity:.97;transform:scale(.99)}}

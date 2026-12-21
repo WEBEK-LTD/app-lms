@@ -49,7 +49,7 @@ while ( have_posts() ) :
 					</span>
 					<span class="rb-band rb-pd__band" aria-hidden="true"><svg viewBox="0 0 600 80" preserveAspectRatio="none" focusable="false"><defs><linearGradient id="rb-pdband-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC4A5"/><stop offset=".3" stop-color="#FF9466"/><stop offset=".65" stop-color="#EB6339"/><stop offset="1" stop-color="#FF9C72"/></linearGradient><linearGradient id="rb-pdband-s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".18" stop-color="#000" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs><path d="M0 4 Q300 34 600 4 L600 50 Q300 80 0 50Z" fill="url(#rb-pdband-g)"/><path d="M0 4 Q300 34 600 4 L600 50 Q300 80 0 50Z" fill="url(#rb-pdband-s)"/><path d="M0 8 Q300 38 600 8" stroke="#FFE3D4" stroke-width="2.5" fill="none" opacity=".7"/></svg><span class="rb-band__bow" data-rb-bow="180"></span></span>
 					<?php for ( $rb_i = 1; $rb_i <= 4; $rb_i++ ) : ?>
-						<span class="rb-petal rb-petal--<?php echo (int) $rb_i; ?>" aria-hidden="true"></span>
+						<span class="rb-petal rb-petal--<?php echo (int) $rb_i; ?>" aria-hidden="true" data-yf-fx-yield></span>
 					<?php endfor; ?>
 				</figure>
 				<?php if ( count( $rb_views ) > 1 ) : ?>

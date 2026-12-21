@@ -12468,7 +12468,7 @@ msgstr "يناير، رأس السنة الأمازيغية"
 
 #: inc/modules/festive/settings.php:90
 msgid "The yaz sign drawn in light at the middle of the header, saffron threads tumbling down and settling along it, and warm grains rising."
-msgstr "رمز الياز مرسوم بالضوء في منتصف الرأس، وخيوط زعفران تتقلّب وهي تتساقط وتستقر على طوله، وحبيبات دافئة تصعد."
+msgstr "رمز الياز مرسوم بالضوء في منتصف الترويسة، وخيوط زعفران تتقلّب وهي تتساقط وتستقر على طولها، وحبيبات دافئة تصعد."
 
 #: inc/modules/festive/settings.php:103
 msgid "Valentine’s Day"
@@ -12476,7 +12476,7 @@ msgstr "عيد الحب"
 
 #: inc/modules/festive/settings.php:104
 msgid "Garden-rose petals tumbling in three dimensions, stirred by the pointer; some come to rest along the header."
-msgstr "بتلات ورد جوري تتقلّب في ثلاثة أبعاد وتتحرك مع المؤشر، وبعضها يستقر على طول الرأس."
+msgstr "بتلات ورد جوري تتقلّب في ثلاثة أبعاد وتتحرك مع المؤشر، وبعضها يستقر على طول الترويسة."
 
 #: inc/modules/festive/settings.php:117
 msgid "International Women’s Day"
@@ -12484,7 +12484,7 @@ msgstr "اليوم العالمي للمرأة"
 
 #: inc/modules/festive/settings.php:118
 msgid "Mimosa pom-poms and feathery leaves drifting down; the pom-poms gather along the header."
-msgstr "كرات ميموزا وأوراق ريشية تتهادى نازلة، وتتجمّع الكرات على طول الرأس."
+msgstr "كرات ميموزا وأوراق ريشية تتهادى نازلة، وتتجمّع الكرات على طول الترويسة."
 
 #: inc/modules/festive/settings.php:131
 msgid "Ramadan"
@@ -12500,7 +12500,7 @@ msgstr "عيد الفطر"
 
 #: inc/modules/festive/settings.php:146
 msgid "Gold, champagne and rose sequins turning and flashing as they fall and settle along the header, golden light forms hung where they cover nothing, and an “Eid Mubarak” greeting."
-msgstr "ترتر ذهبي وشمبانيا ووردي يدور ويلمع وهو يتساقط ويستقر على طول الرأس، وأشكال ضوئية ذهبية معلّقة حيث لا تغطي شيئًا، وتهنئة «عيد مبارك»."
+msgstr "ترتر ذهبي وشمبانيا ووردي يدور ويلمع وهو يتساقط ويستقر على طول الترويسة، وأشكال ضوئية ذهبية معلّقة حيث لا تغطي شيئًا، وتهنئة «عيد مبارك»."
 
 #: inc/modules/festive/settings.php:159
 msgid "Eid al-Adha"
@@ -12516,7 +12516,7 @@ msgstr "رأس السنة الهجرية"
 
 #: inc/modules/festive/settings.php:174
 msgid "A new moon drawn in light, then filled with it, gold stars drifting down and settling along the header, and shooting stars with a trail of sparkling dust."
-msgstr "هلال جديد يُرسم بالضوء ثم يمتلئ به، ونجوم ذهبية تتهادى نازلة وتستقر على طول الرأس، وشهب تعبر تاركة أثرًا من غبار لامع."
+msgstr "هلال جديد يُرسم بالضوء ثم يمتلئ به، ونجوم ذهبية تتهادى نازلة وتستقر على طول الترويسة، وشهب تعبر تاركة أثرًا من غبار لامع."
 
 #: inc/modules/festive/settings.php:187
 msgid "Mawlid"
@@ -12528,7 +12528,7 @@ msgstr "أزهار من الضوء تتفتح بتلة بعد بتلة أينم�
 
 #: inc/modules/festive/settings.php:202
 msgid "Soft pink petals falling and settling along the header, and light paper hearts floating up."
-msgstr "بتلات وردية ناعمة تتساقط وتستقر على طول الرأس، وقلوب ورقية خفيفة تطفو صاعدة."
+msgstr "بتلات وردية ناعمة تتساقط وتستقر على طول الترويسة، وقلوب ورقية خفيفة تطفو صاعدة."
 
 #: inc/modules/festive/settings.php:215
 msgid "Father’s Day"
@@ -12536,7 +12536,7 @@ msgstr "عيد الأب"
 
 #: inc/modules/festive/settings.php:216
 msgid "Round and long eucalyptus leaves gliding down like real leaves and coming to rest along the header."
-msgstr "أوراق أوكالبتوس مستديرة وطويلة تنساب نازلة كأوراق حقيقية وتستقر على طول الرأس."
+msgstr "أوراق أوكالبتوس مستديرة وطويلة تنساب نازلة كأوراق حقيقية وتستقر على طول الترويسة."
 
 #: inc/modules/festive/settings.php:229
 msgid "Rose season"
@@ -12544,7 +12544,7 @@ msgstr "موسم الورد"
 
 #: inc/modules/festive/settings.php:230
 msgid "Pale rose petals carried across the page by spring gusts, some coming to rest along the header."
-msgstr "بتلات ورد باهتة تحملها نسمات الربيع عبر الصفحة، وبعضها يستقر على طول الرأس."
+msgstr "بتلات ورد باهتة تحملها نسمات الربيع عبر الصفحة، وبعضها يستقر على طول الترويسة."
 
 #: inc/modules/festive/settings.php:243
 msgid "Throne Day"
@@ -12552,7 +12552,7 @@ msgstr "عيد العرش"
 
 #: inc/modules/festive/settings.php:58
 msgid "A red silk ribbon rippling along the header, the green star drawn in light at its middle, and red and green confetti."
-msgstr "شريط حرير أحمر يتموّج على طول الرأس، والنجمة الخضراء مرسومة بالضوء في وسطه، وقصاصات حمراء وخضراء تتساقط."
+msgstr "شريط حرير أحمر يتموّج على طول الترويسة، والنجمة الخضراء مرسومة بالضوء في وسطه، وقصاصات حمراء وخضراء تتساقط."
 
 #: inc/modules/festive/settings.php:313
 msgid "Green March"
@@ -12568,7 +12568,7 @@ msgstr "الكريسماس والشتاء"
 
 #: inc/modules/festive/settings.php:342
 msgid "Snow in three depths with bokeh, wind that follows the pointer, and snow settling along the header."
-msgstr "ثلج على ثلاثة أعماق مع توهّج ناعم، ورياح تتبع المؤشر، وثلج يتراكم على طول الرأس."
+msgstr "ثلج على ثلاثة أعماق مع توهّج ناعم، ورياح تتبع المؤشر، وثلج يتراكم على طول الترويسة."
 
 #: inc/modules/festive/settings.php:417
 msgid "Last Sunday of May (Morocco, France)"
@@ -12756,7 +12756,7 @@ msgstr "التهنئة"
 
 #: inc/modules/festive/admin.php:171
 msgid "A short greeting under the header, once per visit."
-msgstr "تهنئة قصيرة تحت الرأس، مرة واحدة في كل زيارة."
+msgstr "تهنئة قصيرة تحت الترويسة، مرة واحدة في كل زيارة."
 
 #: inc/modules/festive/admin.php:176
 msgid "Greeting text"

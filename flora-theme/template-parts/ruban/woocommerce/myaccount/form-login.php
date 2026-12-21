@@ -31,7 +31,7 @@ do_action( 'woocommerce_before_customer_login_form' ); // phpcs:ignore WordPress
 		<div class="rb-in__leaf"></div>
 		<span class="rb-in__bow" data-rb-bow="190" data-rb-rotate="-6"></span>
 		<?php for ( $rb_i = 1; $rb_i <= 3; $rb_i++ ) : ?>
-			<span class="rb-petal rb-petal--<?php echo (int) $rb_i; ?>"></span>
+			<span class="rb-petal rb-petal--<?php echo (int) $rb_i; ?>" aria-hidden="true" data-yf-fx-yield></span>
 		<?php endfor; ?>
 		<?php if ( '' !== $rb_line ) : ?>
 			<p class="rb-in__note rb-paper"><span class="rb-punch"></span><?php echo esc_html( $rb_line ); ?></p>

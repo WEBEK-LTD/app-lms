@@ -1929,22 +1929,25 @@
     var obs = this.obstacles(top - 10, vh, true, true), P = this.pendulums || [], i, j, k;
     for (i = 0; i < P.length; i++) { var p = P[i]; if (p.off) continue; var hw = 34 * p.scale + 12, px = p.end === rtl ? Wd * p.at : Wd * (1 - p.at); obs.push({ left: px - hw, right: px + hw, top: top, bottom: top + p.len + 110 * p.scale }); }
     // Just under the header first (full size, then smaller); then lower in the first
-    // screen. In the free stretch of the row nearest the end side, off the page's edges.
-    var tries = [], rows = [18, 60], sizes = [1, 0.84, 0.7];
+    // screen. In the free stretch of the row nearest the end side, off the page's edges
+    // (on a laptop the strip beside the photo is narrow: the moon may come close to them).
+    var tries = [], rows = [18, 60], sizes = [1, 0.84, 0.7, 0.56], edge = Math.min(Wd * 0.03, 24);
     for (j = 0; j < rows.length; j++) for (k = 0; k < sizes.length; k++) tries.push([rows[j], sizes[k]]);
-    for (k = 0; k < 4; k++) for (j = 100; j < Math.min(vh - top, 620) - 40; j += 16) tries.push([j, [1, 0.84, 0.7, 0.56][k]]);
+    for (k = 0; k < 4; k++) for (j = 100; j < Math.min(vh - top, 620) - 40; j += 16) tries.push([j, sizes[k]]);
     for (i = 0; i < tries.length; i++) {
       var sz = Math.round(full * tries[i][1]), t = top + tries[i][0];
       if (t + sz > vh - 10) continue;
-      var l = freeAt(obs, t, t + sz, Wd * 0.03, Wd * 0.97, rtl ? Wd * 0.08 : Wd * 0.92 - sz, sz, 6);
+      var l = freeAt(obs, t, t + sz, edge, Wd - edge, rtl ? Wd * 0.08 : Wd * 0.92 - sz, sz, 6);
       if (l === null) continue;
       c.style.setProperty('inset-inline-start', Math.round(rtl ? Wd - l - sz : l) + 'px');
       c.style.setProperty('inset-inline-end', 'auto');
       c.style.top = tries[i][0] + 'px';
       if (tries[i][1] !== 1) { c.style.width = sz + 'px'; c.style.height = sz + 'px'; }
+      this.yieldDecor();
       return;
     }
     c.style.display = 'none';
+    this.yieldDecor();
   };
 
   // The yaz as one line of light, or the red line of light with the star traced in green.
@@ -2000,7 +2003,7 @@
     this.placeRibbon();
     if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { self.placeRibbon(); });
     store('session', key, '1');
-    var onScroll, tuck = function () { r.classList.add('is-tucked'); w.removeEventListener('scroll', onScroll); };
+    var onScroll, tuck = function () { r.classList.add('is-tucked'); w.removeEventListener('scroll', onScroll); if (!self.dead) self.yieldDecor(); };
     onScroll = function () { if ((w.pageYOffset || 0) > 80) tuck(); };
     w.addEventListener('scroll', onScroll, { passive: true });
     setTimeout(tuck, 9000);
@@ -2095,9 +2098,29 @@
       if (l2 !== null && !this.covers({ l: l2, t: t2, r: l2 + rw, b: t2 + rh }, obs)) { px0 = l2; pick0 = ['c', t2 - top]; found = true; }
     }
     // Nowhere: better no greeting than one over the words.
-    if (!found) { r.classList.add('is-off'); return; }
+    if (!found) { r.classList.add('is-off'); this.yieldDecor(); return; }
     r.style.left = Math.round(px0) + 'px'; r.style.top = Math.round(pick0[1]) + 'px';
     r.setAttribute('data-place', pick0[0] + (pick0[1] < 0 ? '-edge' : pick0[1] === low ? '-low' : ''));
+    this.yieldDecor();
+  };
+
+  /*
+   * The page's own floating decoration, marked data-yf-fx-yield, steps aside
+   * (fades out) while the moon or the greeting sits on it, and comes back when
+   * they move on or leave. Pictures and words are kept clear of instead.
+   */
+  Scene.prototype.yieldDecor = function () {
+    if (this.box) return;
+    var list = d.querySelectorAll('[data-yf-fx-yield]'), boxes = [], r = this.ribbon, i, j;
+    if (!list.length) return;
+    if (this.corner && this.corner.style.display !== 'none') boxes.push(this.corner.getBoundingClientRect());
+    if (r && r.classList.contains('is-placed') && !r.classList.contains('is-off') && !r.classList.contains('is-tucked')) boxes.push((r.querySelector('.yf-fx-ribbon__pill') || r).getBoundingClientRect());
+    for (i = 0; i < list.length; i++) {
+      var rc = list[i].getBoundingClientRect(), hit = false;
+      // It drifts: leave it room to.
+      for (j = 0; j < boxes.length && !hit; j++) { var b = boxes[j]; hit = b.width > 0 && rc.right > b.left - 28 && rc.left < b.right + 28 && rc.bottom > b.top - 28 && rc.top < b.bottom + 28; }
+      list[i].classList.toggle('yf-fx-yielded', hit);
+    }
   };
 
   // Once the page has settled: hang and place again; the greeting and the pause button move only if they now cover something.
@@ -2317,6 +2340,7 @@
     if (this.onVis) d.removeEventListener('visibilitychange', this.onVis);
     if (this.onReduce && mqReduce.removeEventListener) mqReduce.removeEventListener('change', this.onReduce);
     [this.root, this.hang, this.crest, this.toggle].forEach(function (n) { if (n && n.parentNode) n.parentNode.removeChild(n); });
+    if (!this.box) Array.prototype.forEach.call(d.querySelectorAll('.yf-fx-yielded'), function (n) { n.classList.remove('yf-fx-yielded'); });
     var i = API.scenes.indexOf(this); if (i >= 0) API.scenes.splice(i, 1);
   };
 
