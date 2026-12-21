@@ -669,6 +669,27 @@
   var bag = root.querySelector('[data-yf-bag]');
   if (bag && window.matchMedia('(max-width: 899px)').matches) bag.open = false;
 
+  // --- a number typed with its own code ("+20 …", "0020 …") shows its country in the select ---
+  Array.prototype.forEach.call(form.querySelectorAll('.yf-phone'), function (box) {
+    var sel = box.querySelector('select.yf-cc'), input = box.querySelector('input');
+    if (!sel || !input) return;
+    input.addEventListener('input', function () {
+      var v = input.value.replace(/[\s().\/-]/g, '');
+      if (!/^(\+|00)/.test(v)) return;
+      var digits = v.replace(/^(\+|00)/, '').replace(/\D/g, '');
+      var best = null;
+      Array.prototype.forEach.call(sel.options, function (o) {
+        var d = o.getAttribute('data-dial');
+        if (d && digits.indexOf(d) === 0 && (!best || d.length > best.getAttribute('data-dial').length)) best = o;
+      });
+      if (!best) return;
+      // The longest code wins (+1268 is Antigua, not +1); a country already chosen with that same code stays (Canada, not the United States).
+      var cur = sel.options[sel.selectedIndex];
+      if (cur && cur.getAttribute('data-dial') === best.getAttribute('data-dial')) return;
+      sel.value = best.value;
+    });
+  });
+
   // ---------- start ----------
   if (zoneBox) {
     var only = (D.zones || []).length === 1;

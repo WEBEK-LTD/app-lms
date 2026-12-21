@@ -2547,66 +2547,6 @@ msgstr "رسوم الموعد"
 msgid "Delivery price"
 msgstr "سعر التوصيل"
 
-#: inc/modules/delivery/checkout.php:49
-msgid "Morocco"
-msgstr "المغرب"
-
-#: inc/modules/delivery/checkout.php:50
-msgid "France"
-msgstr "فرنسا"
-
-#: inc/modules/delivery/checkout.php:51
-msgid "Spain"
-msgstr "إسبانيا"
-
-#: inc/modules/delivery/checkout.php:52
-msgid "Belgium"
-msgstr "بلجيكا"
-
-#: inc/modules/delivery/checkout.php:53
-msgid "Switzerland"
-msgstr "سويسرا"
-
-#: inc/modules/delivery/checkout.php:54
-msgid "Netherlands"
-msgstr "هولندا"
-
-#: inc/modules/delivery/checkout.php:55
-msgid "Germany"
-msgstr "ألمانيا"
-
-#: inc/modules/delivery/checkout.php:56
-msgid "Italy"
-msgstr "إيطاليا"
-
-#: inc/modules/delivery/checkout.php:57
-msgid "United Kingdom"
-msgstr "المملكة المتحدة"
-
-#: inc/modules/delivery/checkout.php:58
-msgid "United States / Canada"
-msgstr "الولايات المتحدة / كندا"
-
-#: inc/modules/delivery/checkout.php:59
-msgid "United Arab Emirates"
-msgstr "الإمارات العربية المتحدة"
-
-#: inc/modules/delivery/checkout.php:60
-msgid "Saudi Arabia"
-msgstr "المملكة العربية السعودية"
-
-#: inc/modules/delivery/checkout.php:61
-msgid "Qatar"
-msgstr "قطر"
-
-#: inc/modules/delivery/checkout.php:62
-msgid "Algeria"
-msgstr "الجزائر"
-
-#: inc/modules/delivery/checkout.php:63
-msgid "Tunisia"
-msgstr "تونس"
-
 #: inc/modules/delivery/checkout.php:93
 msgid "Any occasion"
 msgstr "أي مناسبة"
@@ -2737,9 +2677,19 @@ msgstr "لم يعد موعد التوصيل هذا ممكنًا. يُرجى اخ
 msgid "Continue"
 msgstr "متابعة"
 
-#: inc/modules/delivery/checkout.php:780
+#: inc/modules/delivery/checkout.php:873
 msgid "Country calling code"
 msgstr "رمز الاتصال الدولي"
+
+#: inc/modules/delivery/checkout.php:874
+msgctxt "phone countries"
+msgid "Most used"
+msgstr "الأكثر استخدامًا"
+
+#: inc/modules/delivery/checkout.php:878
+msgctxt "phone countries"
+msgid "All countries"
+msgstr "كل الدول"
 
 #: inc/modules/delivery/status.php:25 inc/modules/delivery/status.php:48 inc/modules/delivery/status.php:52
 msgctxt "Order status"

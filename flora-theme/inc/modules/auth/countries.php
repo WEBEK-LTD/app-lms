@@ -50,26 +50,35 @@ function yf_auth_countries_raw() {
 		'TJ' => array( 'Tajikistan', '992' ), 'TZ' => array( 'Tanzania', '255' ), 'TH' => array( 'Thailand', '66' ), 'TG' => array( 'Togo', '228' ), 'TT' => array( 'Trinidad and Tobago', '1868' ), // phpcs:ignore
 		'TN' => array( 'Tunisia', '216' ), 'TR' => array( 'Türkiye', '90' ), 'TM' => array( 'Turkmenistan', '993' ), 'UG' => array( 'Uganda', '256' ), 'UA' => array( 'Ukraine', '380' ), // phpcs:ignore
 		'AE' => array( 'United Arab Emirates', '971' ), 'GB' => array( 'United Kingdom', '44' ), 'US' => array( 'United States', '1' ), 'UY' => array( 'Uruguay', '598' ), 'UZ' => array( 'Uzbekistan', '998' ), // phpcs:ignore
-		'VE' => array( 'Venezuela', '58' ), 'VN' => array( 'Vietnam', '84' ), 'EH' => array( 'Western Sahara', '212' ), 'YE' => array( 'Yemen', '967' ), 'ZM' => array( 'Zambia', '260' ), // phpcs:ignore
-		'ZW' => array( 'Zimbabwe', '263' ), // phpcs:ignore
+		'VE' => array( 'Venezuela', '58' ), 'VN' => array( 'Vietnam', '84' ), 'YE' => array( 'Yemen', '967' ), 'ZM' => array( 'Zambia', '260' ), 'ZW' => array( 'Zimbabwe', '263' ), // phpcs:ignore
+		// French overseas departments and territories, Gibraltar and Kosovo dial their own codes.
+		'GP' => array( 'Guadeloupe', '590' ), 'MQ' => array( 'Martinique', '596' ), 'GF' => array( 'French Guiana', '594' ), 'YT' => array( 'Mayotte', '262' ), 'NC' => array( 'New Caledonia', '687' ), // phpcs:ignore
+		'PF' => array( 'French Polynesia', '689' ), 'GI' => array( 'Gibraltar', '350' ), 'XK' => array( 'Kosovo', '383' ), // phpcs:ignore
 	);
 }
 
 /**
- * Countries in the visitor's language (when PHP intl is available), sorted
- * by name, with the shop's default country first.
+ * Countries in the visitor's language (PHP intl, else WooCommerce's own
+ * translated names), sorted by name, with the shop's default country first
+ * unless $by_name_only.
  *
+ * @param bool $by_name_only Keep the plain name order.
  * @return array<int,array{0:string,1:string,2:string}> [ iso, name, calling code ].
  */
-function yf_auth_countries() {
+function yf_auth_countries( $by_name_only = false ) {
 	static $cache = array();
 	$lang = yf_lang();
-	if ( isset( $cache[ $lang ] ) ) {
-		return $cache[ $lang ];
+	$slot = $lang . ( $by_name_only ? ':az' : '' );
+	if ( isset( $cache[ $slot ] ) ) {
+		return $cache[ $slot ];
 	}
 	$locale = yf_all_langs()[ $lang ]['locale'];
 	$intl   = class_exists( 'Locale' );
-	$out    = array();
+	$wc     = array();
+	if ( ! $intl && 'en' !== $lang && function_exists( 'WC' ) && WC()->countries ) {
+		$wc = (array) WC()->countries->get_countries();
+	}
+	$out = array();
 	foreach ( yf_auth_countries_raw() as $iso => $c ) {
 		$name = $c[0];
 		if ( $intl && 'en' !== $lang ) {
@@ -77,6 +86,8 @@ function yf_auth_countries() {
 			if ( is_string( $n ) && '' !== $n && $n !== $iso ) {
 				$name = $n;
 			}
+		} elseif ( isset( $wc[ $iso ] ) && '' !== trim( (string) $wc[ $iso ] ) ) {
+			$name = trim( wp_strip_all_tags( html_entity_decode( (string) $wc[ $iso ], ENT_QUOTES, 'UTF-8' ) ) );
 		}
 		$out[] = array( $iso, $name, $c[1] );
 	}
@@ -87,7 +98,7 @@ function yf_auth_countries() {
 			return $coll ? $coll->compare( $a[1], $b[1] ) : strcasecmp( remove_accents( $a[1] ), remove_accents( $b[1] ) );
 		}
 	);
-	$first = yf_auth_default_country();
+	$first = $by_name_only ? '' : yf_auth_default_country();
 	foreach ( $out as $i => $c ) {
 		if ( $c[0] === $first ) {
 			unset( $out[ $i ] );
@@ -95,8 +106,8 @@ function yf_auth_countries() {
 			break;
 		}
 	}
-	$cache[ $lang ] = array_values( $out );
-	return $cache[ $lang ];
+	$cache[ $slot ] = array_values( $out );
+	return $cache[ $slot ];
 }
 
 /**

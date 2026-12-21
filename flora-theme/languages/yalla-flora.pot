@@ -2502,66 +2502,6 @@ msgstr ""
 msgid "Delivery price"
 msgstr ""
 
-#: inc/modules/delivery/checkout.php:49
-msgid "Morocco"
-msgstr ""
-
-#: inc/modules/delivery/checkout.php:50
-msgid "France"
-msgstr ""
-
-#: inc/modules/delivery/checkout.php:51
-msgid "Spain"
-msgstr ""
-
-#: inc/modules/delivery/checkout.php:52
-msgid "Belgium"
-msgstr ""
-
-#: inc/modules/delivery/checkout.php:53
-msgid "Switzerland"
-msgstr ""
-
-#: inc/modules/delivery/checkout.php:54
-msgid "Netherlands"
-msgstr ""
-
-#: inc/modules/delivery/checkout.php:55
-msgid "Germany"
-msgstr ""
-
-#: inc/modules/delivery/checkout.php:56
-msgid "Italy"
-msgstr ""
-
-#: inc/modules/delivery/checkout.php:57
-msgid "United Kingdom"
-msgstr ""
-
-#: inc/modules/delivery/checkout.php:58
-msgid "United States / Canada"
-msgstr ""
-
-#: inc/modules/delivery/checkout.php:59
-msgid "United Arab Emirates"
-msgstr ""
-
-#: inc/modules/delivery/checkout.php:60
-msgid "Saudi Arabia"
-msgstr ""
-
-#: inc/modules/delivery/checkout.php:61
-msgid "Qatar"
-msgstr ""
-
-#: inc/modules/delivery/checkout.php:62
-msgid "Algeria"
-msgstr ""
-
-#: inc/modules/delivery/checkout.php:63
-msgid "Tunisia"
-msgstr ""
-
 #: inc/modules/delivery/checkout.php:93
 msgid "Any occasion"
 msgstr ""
@@ -2692,8 +2632,18 @@ msgstr ""
 msgid "Continue"
 msgstr ""
 
-#: inc/modules/delivery/checkout.php:780
+#: inc/modules/delivery/checkout.php:873
 msgid "Country calling code"
+msgstr ""
+
+#: inc/modules/delivery/checkout.php:874
+msgctxt "phone countries"
+msgid "Most used"
+msgstr ""
+
+#: inc/modules/delivery/checkout.php:878
+msgctxt "phone countries"
+msgid "All countries"
 msgstr ""
 
 #: inc/modules/delivery/status.php:25 inc/modules/delivery/status.php:48 inc/modules/delivery/status.php:52

@@ -40,38 +40,66 @@ function yf_delivery_checkout_assets() {
 add_action( 'wp_enqueue_scripts', 'yf_delivery_checkout_assets', 20 );
 
 /**
- * Calling codes offered beside phone fields.
+ * The shop's own country for phone numbers: the store's country when its
+ * calling code is the store's, else the first country with that code.
  *
- * @return array<string,string> code => label.
+ * @return string ISO code.
  */
-function yf_delivery_calling_codes() {
-	$codes = array(
-		'212' => __( 'Morocco', 'yalla-flora' ),
-		'33'  => __( 'France', 'yalla-flora' ),
-		'34'  => __( 'Spain', 'yalla-flora' ),
-		'32'  => __( 'Belgium', 'yalla-flora' ),
-		'41'  => __( 'Switzerland', 'yalla-flora' ),
-		'31'  => __( 'Netherlands', 'yalla-flora' ),
-		'49'  => __( 'Germany', 'yalla-flora' ),
-		'39'  => __( 'Italy', 'yalla-flora' ),
-		'44'  => __( 'United Kingdom', 'yalla-flora' ),
-		'1'   => __( 'United States / Canada', 'yalla-flora' ),
-		'971' => __( 'United Arab Emirates', 'yalla-flora' ),
-		'966' => __( 'Saudi Arabia', 'yalla-flora' ),
-		'974' => __( 'Qatar', 'yalla-flora' ),
-		'213' => __( 'Algeria', 'yalla-flora' ),
-		'216' => __( 'Tunisia', 'yalla-flora' ),
-	);
-	$own = preg_replace( '/\D+/', '', (string) yf_opt( 'store.calling_code', '212' ) );
-	if ( '' !== $own && ! isset( $codes[ $own ] ) ) {
-		$codes = array( $own => '+' . $own ) + $codes;
+function yf_delivery_phone_home() {
+	$all = yf_auth_countries_raw();
+	$own = (string) preg_replace( '/\D+/', '', (string) yf_opt( 'store.calling_code', '212' ) );
+	$iso = strtoupper( (string) yf_opt( 'store.country', 'MA' ) );
+	if ( isset( $all[ $iso ] ) && ( '' === $own || $all[ $iso ][1] === $own ) ) {
+		return $iso;
 	}
+	foreach ( $all as $k => $c ) {
+		if ( $c[1] === $own ) {
+			return $k;
+		}
+	}
+	return isset( $all[ $iso ] ) ? $iso : 'MA';
+}
+
+/**
+ * Countries the phone fields list first: the shop's own, then the ones
+ * senders most often write from. Every country of the world follows them.
+ *
+ * @return string[] ISO codes.
+ */
+function yf_delivery_phone_frequent() {
+	$list = array( yf_delivery_phone_home(), 'MA', 'FR', 'ES', 'BE', 'CH', 'NL', 'DE', 'IT', 'GB', 'US', 'CA', 'AE', 'SA', 'QA', 'DZ', 'TN' );
 	/**
-	 * Filters the calling codes offered at checkout.
+	 * Filters the countries the checkout's phone fields list first.
 	 *
-	 * @param array $codes code => country.
+	 * @param string[] $list ISO codes, the shop's own first.
 	 */
-	return (array) apply_filters( 'yf_delivery_calling_codes', $codes );
+	$list = (array) apply_filters( 'yf_delivery_phone_frequent', $list );
+	$all  = yf_auth_countries_raw();
+	$out  = array();
+	foreach ( $list as $iso ) {
+		$iso = strtoupper( (string) $iso );
+		if ( isset( $all[ $iso ] ) && ! in_array( $iso, $out, true ) ) {
+			$out[] = $iso;
+		}
+	}
+	return $out;
+}
+
+/**
+ * The calling code behind a phone field's country choice: an ISO code (what
+ * the picker sends) or bare digits (forms from before every country was listed).
+ *
+ * @param string $v Posted value.
+ * @return string Digits; '' means the shop's own code.
+ */
+function yf_delivery_phone_dial( $v ) {
+	$v = trim( (string) $v );
+	if ( preg_match( '/^[A-Za-z]{2}$/', $v ) ) {
+		$all = yf_auth_countries_raw();
+		$v   = strtoupper( $v );
+		return isset( $all[ $v ] ) ? $all[ $v ][1] : '';
+	}
+	return (string) preg_replace( '/\D+/', '', $v );
 }
 
 /**
@@ -125,8 +153,8 @@ function yf_delivery_posted( $src = null ) {
 		'zone'         => $zone,
 		'date'         => preg_match( '/^\d{4}-\d{2}-\d{2}$/', $get( 'yf_delivery_date' ) ) ? $get( 'yf_delivery_date' ) : '',
 		'slot'         => substr( sanitize_text_field( $get( 'yf_delivery_slot' ) ), 0, 20 ),
-		'cc_billing'   => preg_replace( '/\D+/', '', $get( 'yf_cc_billing' ) ),
-		'cc_shipping'  => preg_replace( '/\D+/', '', $get( 'yf_cc_shipping' ) ),
+		'cc_billing'   => yf_delivery_phone_dial( $get( 'yf_cc_billing' ) ),
+		'cc_shipping'  => yf_delivery_phone_dial( $get( 'yf_cc_shipping' ) ),
 		'message'      => $msg,
 		'occasion'     => mb_substr( sanitize_text_field( $get( 'yf_occasion' ) ), 0, 60 ),
 		'anonymous'    => '1' === $get( 'yf_gift_anonymous' ),
@@ -802,7 +830,10 @@ function yf_delivery_fields( $checkout, $set, array $only = array(), array $skip
 }
 
 /**
- * A phone field with a calling-code select in front.
+ * A phone field with a country select in front: the shop's own country and
+ * the usual ones first, then every country by name, so any number in the
+ * world can be written without its "+" (a number typed with "+" or "00"
+ * keeps its own code).
  *
  * @param WC_Checkout $checkout Checkout.
  * @param string      $key      Field key.
@@ -810,14 +841,45 @@ function yf_delivery_fields( $checkout, $set, array $only = array(), array $skip
  */
 function yf_delivery_phone_field( $checkout, $key, array $field ) {
 	$cc_name = 'billing_phone' === $key ? 'yf_cc_billing' : 'yf_cc_shipping';
-	$own     = preg_replace( '/\D+/', '', (string) yf_opt( 'store.calling_code', '212' ) );
+	$all     = yf_auth_countries_raw();
 	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- only re-selects what was posted.
-	$cur = isset( $_POST[ $cc_name ] ) ? preg_replace( '/\D+/', '', sanitize_text_field( wp_unslash( $_POST[ $cc_name ] ) ) ) : $own;
-	$sel = '<select class="yf-select yf-cc" name="' . esc_attr( $cc_name ) . '" aria-label="' . esc_attr__( 'Country calling code', 'yalla-flora' ) . '">';
-	foreach ( yf_delivery_calling_codes() as $code => $country ) {
-		$sel .= '<option value="' . esc_attr( $code ) . '"' . selected( (string) $cur, (string) $code, false ) . '>' . esc_html( '+' . $code . ' · ' . $country ) . '</option>';
+	$posted = isset( $_POST[ $cc_name ] ) ? sanitize_text_field( wp_unslash( $_POST[ $cc_name ] ) ) : '';
+	$cur    = strtoupper( $posted );
+	if ( ! isset( $all[ $cur ] ) ) {
+		// Digits from an older form: the first country with that code.
+		$dial = yf_delivery_phone_dial( $posted );
+		$cur  = yf_delivery_phone_home();
+		if ( '' !== $dial && $all[ $cur ][1] !== $dial ) {
+			foreach ( $all as $iso => $c ) {
+				if ( $c[1] === $dial ) {
+					$cur = $iso;
+					break;
+				}
+			}
+		}
 	}
-	$sel .= '</select>';
+	$names = array();
+	foreach ( yf_auth_countries( true ) as $c ) {
+		$names[ $c[0] ] = $c[1];
+	}
+	$picked = false;
+	$option = static function ( $iso ) use ( $all, $names, $cur, &$picked ) {
+		$on     = ! $picked && $iso === $cur;
+		$picked = $picked || $on;
+		// The mark keeps the "+" before the digits on right-to-left pages.
+		$label = "\u{200E}+" . $all[ $iso ][1] . ' · ' . ( $names[ $iso ] ?? $all[ $iso ][0] );
+		return '<option value="' . esc_attr( $iso ) . '" data-dial="' . esc_attr( $all[ $iso ][1] ) . '"' . ( $on ? ' selected' : '' ) . '>' . esc_html( $label ) . '</option>';
+	};
+	$sel  = '<select class="yf-select yf-cc" name="' . esc_attr( $cc_name ) . '" aria-label="' . esc_attr__( 'Country calling code', 'yalla-flora' ) . '">';
+	$sel .= '<optgroup label="' . esc_attr_x( 'Most used', 'phone countries', 'yalla-flora' ) . '">';
+	foreach ( yf_delivery_phone_frequent() as $iso ) {
+		$sel .= $option( $iso );
+	}
+	$sel .= '</optgroup><optgroup label="' . esc_attr_x( 'All countries', 'phone countries', 'yalla-flora' ) . '">';
+	foreach ( array_keys( $names ) as $iso ) {
+		$sel .= $option( $iso );
+	}
+	$sel .= '</optgroup></select>';
 	$html = woocommerce_form_field( $key, array_merge( $field, array( 'return' => true ) ), $checkout->get_value( $key ) );
 	// Put the calling code inside the field's input wrapper, before the input.
 	$html = preg_replace( '/(<span class="woocommerce-input-wrapper">)/', '$1<span class="yf-phone">' . $sel, $html, 1 );

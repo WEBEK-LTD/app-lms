@@ -2503,66 +2503,6 @@ msgstr "Supplément de créneau"
 msgid "Delivery price"
 msgstr "Prix de livraison"
 
-#: inc/modules/delivery/checkout.php:49
-msgid "Morocco"
-msgstr "Maroc"
-
-#: inc/modules/delivery/checkout.php:50
-msgid "France"
-msgstr "France"
-
-#: inc/modules/delivery/checkout.php:51
-msgid "Spain"
-msgstr "Espagne"
-
-#: inc/modules/delivery/checkout.php:52
-msgid "Belgium"
-msgstr "Belgique"
-
-#: inc/modules/delivery/checkout.php:53
-msgid "Switzerland"
-msgstr "Suisse"
-
-#: inc/modules/delivery/checkout.php:54
-msgid "Netherlands"
-msgstr "Pays-Bas"
-
-#: inc/modules/delivery/checkout.php:55
-msgid "Germany"
-msgstr "Allemagne"
-
-#: inc/modules/delivery/checkout.php:56
-msgid "Italy"
-msgstr "Italie"
-
-#: inc/modules/delivery/checkout.php:57
-msgid "United Kingdom"
-msgstr "Royaume-Uni"
-
-#: inc/modules/delivery/checkout.php:58
-msgid "United States / Canada"
-msgstr "États-Unis / Canada"
-
-#: inc/modules/delivery/checkout.php:59
-msgid "United Arab Emirates"
-msgstr "Émirats arabes unis"
-
-#: inc/modules/delivery/checkout.php:60
-msgid "Saudi Arabia"
-msgstr "Arabie saoudite"
-
-#: inc/modules/delivery/checkout.php:61
-msgid "Qatar"
-msgstr "Qatar"
-
-#: inc/modules/delivery/checkout.php:62
-msgid "Algeria"
-msgstr "Algérie"
-
-#: inc/modules/delivery/checkout.php:63
-msgid "Tunisia"
-msgstr "Tunisie"
-
 #: inc/modules/delivery/checkout.php:93
 msgid "Any occasion"
 msgstr "Toutes occasions"
@@ -2693,9 +2633,19 @@ msgstr "Ce créneau de livraison n’est plus possible. Veuillez en choisir un p
 msgid "Continue"
 msgstr "Continuer"
 
-#: inc/modules/delivery/checkout.php:780
+#: inc/modules/delivery/checkout.php:873
 msgid "Country calling code"
 msgstr "Indicatif téléphonique du pays"
+
+#: inc/modules/delivery/checkout.php:874
+msgctxt "phone countries"
+msgid "Most used"
+msgstr "Les plus utilisés"
+
+#: inc/modules/delivery/checkout.php:878
+msgctxt "phone countries"
+msgid "All countries"
+msgstr "Tous les pays"
 
 #: inc/modules/delivery/status.php:25 inc/modules/delivery/status.php:48 inc/modules/delivery/status.php:52
 msgctxt "Order status"
