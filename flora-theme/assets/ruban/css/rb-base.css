@@ -42,7 +42,10 @@ body.rb {
 	--yf-fx-accent: var(--rb-apricot);
 }
 body.rb .yf-main { background: transparent; }
-body.rb a { color: inherit; }
+/* Links take the colour of what they sit in. The reset weighs no more than a bare tag, so a part
+ * that colours its own link (the light label on the dark quick-add pill, the skip link, a filled
+ * button in the mini basket) keeps its colour. */
+:where(body.rb) a, :where(body.rb) a:hover { color: inherit; }
 body.rb :focus-visible { outline: 2px solid var(--rb-apricot-deep); outline-offset: 3px; }
 .rb .screen-reader-text:not(:focus) { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .rb svg.yf-i { flex: none; }

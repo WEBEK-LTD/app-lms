@@ -24,8 +24,8 @@
 
 
 /* The shared components (checkout, sign-in, account, mini basket, popups,
- * quick view) take Ruban's tokens inside Ruban's pages. */
-.rb-pg, .rb .yf-mk-pop, .rb .yf-minicart, .rb .yf-qv, .rb .yf-auth-modal, .rb .yf-sheet {
+ * quick view, the shop and category grids) take Ruban's tokens inside Ruban's pages. */
+.rb-pg, .rb .yf-mk-pop, .rb .yf-minicart, .rb .yf-qv, .rb .yf-auth-modal, .rb .yf-sheet, .rb .yf-shop {
 	--yf-paper: var(--rb-bg2);
 	--yf-paper-2: #fff;
 	--yf-paper-3: var(--rb-bg3);
@@ -53,6 +53,9 @@
 	--yf-focus: 0 0 0 4px rgba(255, 138, 91, .25);
 	--yf-scrim: rgba(246, 242, 250, .6);
 }
+
+/* Names in the shop grid read like the names on the home page's leaf cards. */
+.rb .yf-shop .yf-card__title { font-family: var(--rb-sans); font-weight: 600; font-size: 16.5px; letter-spacing: -.005em; }
 
 /* Editor and customer text that may be in another language than the page
  * (an untranslated title, a Latin address on an Arabic page) takes its own
