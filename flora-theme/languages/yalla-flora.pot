@@ -856,20 +856,16 @@ msgstr ""
 msgid "No flash sale is running. This band appears by itself when one starts."
 msgstr ""
 
-#: template-parts/sections/flash-sale.php:89 inc/modules/delivery/admin.php:69 inc/modules/mail/admin.php:138 inc/modules/mail/admin.php:153 inc/modules/seo/admin.php:331 inc/modules/seo/admin.php:332
+#: inc/modules/delivery/admin.php:69 inc/modules/mail/admin.php:138 inc/modules/mail/admin.php:153 inc/modules/seo/admin.php:331 inc/modules/seo/admin.php:332
 msgid "days"
 msgstr ""
 
-#: template-parts/sections/flash-sale.php:90 inc/modules/mail/admin.php:146
+#: inc/modules/mail/admin.php:146
 msgid "hours"
 msgstr ""
 
-#: template-parts/sections/flash-sale.php:91 inc/modules/delivery/admin.php:76 inc/modules/delivery/admin.php:345
+#: inc/modules/delivery/admin.php:76 inc/modules/delivery/admin.php:345
 msgid "min"
-msgstr ""
-
-#: template-parts/sections/flash-sale.php:92
-msgid "sec"
 msgstr ""
 
 #: template-parts/sections/flash-sale.php:116
@@ -1278,6 +1274,26 @@ msgstr ""
 #: template-parts/marketing/countdown.php:21 inc/modules/marketing/load.php:98
 msgctxt "countdown unit: seconds"
 msgid "s"
+msgstr ""
+
+#: template-parts/sections/flash-sale.php:89 template-parts/ruban/home/flash.php:60 template-parts/majorelle/sections/flash.php:68
+msgctxt "sale clock"
+msgid "days"
+msgstr ""
+
+#: template-parts/sections/flash-sale.php:90 template-parts/ruban/home/flash.php:61 template-parts/majorelle/sections/flash.php:69
+msgctxt "sale clock"
+msgid "hours"
+msgstr ""
+
+#: template-parts/sections/flash-sale.php:91 template-parts/ruban/home/flash.php:62 template-parts/majorelle/sections/flash.php:70
+msgctxt "sale clock"
+msgid "min"
+msgstr ""
+
+#: template-parts/sections/flash-sale.php:92 template-parts/ruban/home/flash.php:63 template-parts/majorelle/sections/flash.php:71
+msgctxt "sale clock"
+msgid "sec"
 msgstr ""
 
 #: template-parts/marketing/countdown.php:25 inc/modules/marketing/load.php:99
@@ -11949,14 +11965,6 @@ msgstr ""
 
 #: template-parts/majorelle/sections/flash.php:39
 msgid "Ends %s"
-msgstr ""
-
-#: template-parts/majorelle/sections/flash.php:70
-msgid "Min"
-msgstr ""
-
-#: template-parts/majorelle/sections/flash.php:71
-msgid "Sec"
 msgstr ""
 
 #: template-parts/majorelle/sections/flash.php:101

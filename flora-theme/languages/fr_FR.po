@@ -857,21 +857,17 @@ msgstr "Ajoutez des questions pour les afficher ici."
 msgid "No flash sale is running. This band appears by itself when one starts."
 msgstr "Aucune vente flash en cours. Ce bandeau apparaît de lui-même dès qu’une vente commence."
 
-#: template-parts/sections/flash-sale.php:89 inc/modules/delivery/admin.php:69 inc/modules/mail/admin.php:138 inc/modules/mail/admin.php:153 inc/modules/seo/admin.php:331 inc/modules/seo/admin.php:332
+#: inc/modules/delivery/admin.php:69 inc/modules/mail/admin.php:138 inc/modules/mail/admin.php:153 inc/modules/seo/admin.php:331 inc/modules/seo/admin.php:332
 msgid "days"
 msgstr "jours"
 
-#: template-parts/sections/flash-sale.php:90 inc/modules/mail/admin.php:146
+#: inc/modules/mail/admin.php:146
 msgid "hours"
 msgstr "heures"
 
-#: template-parts/sections/flash-sale.php:91 inc/modules/delivery/admin.php:76 inc/modules/delivery/admin.php:345
+#: inc/modules/delivery/admin.php:76 inc/modules/delivery/admin.php:345
 msgid "min"
 msgstr "min"
-
-#: template-parts/sections/flash-sale.php:92
-msgid "sec"
-msgstr "s"
 
 #: template-parts/sections/flash-sale.php:116
 msgid "Time left in the sale"
@@ -1280,6 +1276,26 @@ msgstr "min"
 msgctxt "countdown unit: seconds"
 msgid "s"
 msgstr "s"
+
+#: template-parts/sections/flash-sale.php:89 template-parts/ruban/home/flash.php:60 template-parts/majorelle/sections/flash.php:68
+msgctxt "sale clock"
+msgid "days"
+msgstr "jours"
+
+#: template-parts/sections/flash-sale.php:90 template-parts/ruban/home/flash.php:61 template-parts/majorelle/sections/flash.php:69
+msgctxt "sale clock"
+msgid "hours"
+msgstr "heures"
+
+#: template-parts/sections/flash-sale.php:91 template-parts/ruban/home/flash.php:62 template-parts/majorelle/sections/flash.php:70
+msgctxt "sale clock"
+msgid "min"
+msgstr "min"
+
+#: template-parts/sections/flash-sale.php:92 template-parts/ruban/home/flash.php:63 template-parts/majorelle/sections/flash.php:71
+msgctxt "sale clock"
+msgid "sec"
+msgstr "sec"
 
 #: template-parts/marketing/countdown.php:25 inc/modules/marketing/load.php:99
 msgid "This offer has ended"
@@ -11909,9 +11925,6 @@ msgstr "Textes Majorelle"
 msgid "Make it {a little sweeter.}"
 msgstr "Rendez-le {un peu plus doux.}"
 
-msgid "Min"
-msgstr "Min"
-
 msgid "More collections"
 msgstr "Plus de collections"
 
@@ -12058,9 +12071,6 @@ msgstr "Le jour même possible sur %1$d · commandez avant %2$s"
 
 msgid "Scroll"
 msgstr "Défiler"
-
-msgid "Sec"
-msgstr "Sec"
 
 msgid "See the whole shop"
 msgstr "Voir toute la boutique"

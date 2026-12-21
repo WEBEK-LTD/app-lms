@@ -65,10 +65,10 @@ $pct   = '' !== $f['pct'] ? '−' . rtrim( rtrim( number_format( (float) $f['pct
 				$m     = (int) floor( ( $left % 3600 ) / 60 );
 				$sec   = $left % 60;
 				$parts = array(
-					'd' => array( sprintf( '%02d', min( 99, $dd ) ), __( 'Days', 'yalla-flora' ) ),
-					'h' => array( sprintf( '%02d', $h ), __( 'Hours', 'yalla-flora' ) ),
-					'm' => array( sprintf( '%02d', $m ), __( 'Min', 'yalla-flora' ) ),
-					's' => array( sprintf( '%02d', $sec ), __( 'Sec', 'yalla-flora' ) ),
+					'd' => array( sprintf( '%02d', min( 99, $dd ) ), _x( 'days', 'sale clock', 'yalla-flora' ) ),
+					'h' => array( sprintf( '%02d', $h ), _x( 'hours', 'sale clock', 'yalla-flora' ) ),
+					'm' => array( sprintf( '%02d', $m ), _x( 'min', 'sale clock', 'yalla-flora' ) ),
+					's' => array( sprintf( '%02d', $sec ), _x( 'sec', 'sale clock', 'yalla-flora' ) ),
 				);
 				if ( ! $dd ) {
 					unset( $parts['d'] );

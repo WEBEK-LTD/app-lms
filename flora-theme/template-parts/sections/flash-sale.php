@@ -86,10 +86,10 @@ if ( '' === $html ) {
 	return;
 }
 $units = array(
-	'd' => __( 'days', 'yalla-flora' ),
-	'h' => __( 'hours', 'yalla-flora' ),
-	'm' => __( 'min', 'yalla-flora' ),
-	's' => __( 'sec', 'yalla-flora' ),
+	'd' => _x( 'days', 'sale clock', 'yalla-flora' ),
+	'h' => _x( 'hours', 'sale clock', 'yalla-flora' ),
+	'm' => _x( 'min', 'sale clock', 'yalla-flora' ),
+	's' => _x( 'sec', 'sale clock', 'yalla-flora' ),
 );
 $left  = null !== $end ? max( 0, $end - time() ) : 0;
 $parts = array(

@@ -57,10 +57,10 @@ $rb_band = $rb_f['band'];
 						<?php
 						$rb_left = max( 0, $rb_sale['end'] - time() );
 						$rb_u    = array(
-							'd' => array( (int) floor( $rb_left / DAY_IN_SECONDS ), __( 'days', 'yalla-flora' ) ),
-							'h' => array( (int) floor( $rb_left % DAY_IN_SECONDS / HOUR_IN_SECONDS ), __( 'hours', 'yalla-flora' ) ),
-							'm' => array( (int) floor( $rb_left % HOUR_IN_SECONDS / MINUTE_IN_SECONDS ), __( 'min', 'yalla-flora' ) ),
-							's' => array( (int) ( $rb_left % MINUTE_IN_SECONDS ), __( 'sec', 'yalla-flora' ) ),
+							'd' => array( (int) floor( $rb_left / DAY_IN_SECONDS ), _x( 'days', 'sale clock', 'yalla-flora' ) ),
+							'h' => array( (int) floor( $rb_left % DAY_IN_SECONDS / HOUR_IN_SECONDS ), _x( 'hours', 'sale clock', 'yalla-flora' ) ),
+							'm' => array( (int) floor( $rb_left % HOUR_IN_SECONDS / MINUTE_IN_SECONDS ), _x( 'min', 'sale clock', 'yalla-flora' ) ),
+							's' => array( (int) ( $rb_left % MINUTE_IN_SECONDS ), _x( 'sec', 'sale clock', 'yalla-flora' ) ),
 						);
 						foreach ( $rb_u as $rb_k => $rb_v ) :
 							?>

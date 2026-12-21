@@ -869,21 +869,17 @@ msgstr "أضف أسئلة لعرضها هنا."
 msgid "No flash sale is running. This band appears by itself when one starts."
 msgstr "لا يوجد عرض خاطف حاليًا. يظهر هذا الشريط تلقائيًا عند بدء أحدها."
 
-#: template-parts/sections/flash-sale.php:89 inc/modules/delivery/admin.php:69 inc/modules/mail/admin.php:138 inc/modules/mail/admin.php:153 inc/modules/seo/admin.php:331 inc/modules/seo/admin.php:332
+#: inc/modules/delivery/admin.php:69 inc/modules/mail/admin.php:138 inc/modules/mail/admin.php:153 inc/modules/seo/admin.php:331 inc/modules/seo/admin.php:332
 msgid "days"
 msgstr "أيام"
 
-#: template-parts/sections/flash-sale.php:90 inc/modules/mail/admin.php:146
+#: inc/modules/mail/admin.php:146
 msgid "hours"
 msgstr "ساعات"
 
-#: template-parts/sections/flash-sale.php:91 inc/modules/delivery/admin.php:76 inc/modules/delivery/admin.php:345
+#: inc/modules/delivery/admin.php:76 inc/modules/delivery/admin.php:345
 msgid "min"
 msgstr "دقيقة"
-
-#: template-parts/sections/flash-sale.php:92
-msgid "sec"
-msgstr "ثانية"
 
 #: template-parts/sections/flash-sale.php:116
 msgid "Time left in the sale"
@@ -1304,6 +1300,26 @@ msgstr "د"
 msgctxt "countdown unit: seconds"
 msgid "s"
 msgstr "ث"
+
+#: template-parts/sections/flash-sale.php:89 template-parts/ruban/home/flash.php:60 template-parts/majorelle/sections/flash.php:68
+msgctxt "sale clock"
+msgid "days"
+msgstr "أيام"
+
+#: template-parts/sections/flash-sale.php:90 template-parts/ruban/home/flash.php:61 template-parts/majorelle/sections/flash.php:69
+msgctxt "sale clock"
+msgid "hours"
+msgstr "ساعات"
+
+#: template-parts/sections/flash-sale.php:91 template-parts/ruban/home/flash.php:62 template-parts/majorelle/sections/flash.php:70
+msgctxt "sale clock"
+msgid "min"
+msgstr "دقائق"
+
+#: template-parts/sections/flash-sale.php:92 template-parts/ruban/home/flash.php:63 template-parts/majorelle/sections/flash.php:71
+msgctxt "sale clock"
+msgid "sec"
+msgstr "ثوانٍ"
 
 #: template-parts/marketing/countdown.php:25 inc/modules/marketing/load.php:99
 msgid "This offer has ended"
@@ -12009,9 +12025,6 @@ msgstr "نصوص ماجوريل"
 msgid "Make it {a little sweeter.}"
 msgstr "اجعلها {أحلى قليلًا.}"
 
-msgid "Min"
-msgstr "دقيقة"
-
 msgid "More collections"
 msgstr "مجموعات أخرى"
 
@@ -12158,9 +12171,6 @@ msgstr "التوصيل في نفس اليوم متاح لـ%1$d · اطلب قب
 
 msgid "Scroll"
 msgstr "مرّر"
-
-msgid "Sec"
-msgstr "ثانية"
 
 msgid "See the whole shop"
 msgstr "شاهد المتجر كله"
