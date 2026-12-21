@@ -6489,7 +6489,27 @@ msgstr "Ligne du bas"
 msgid "The addresses are in General › Social links."
 msgstr "Les adresses se trouvent dans Général › Liens sociaux."
 
-#: inc/modules/layout/admin.php:333
+#: inc/modules/layout/admin.php:351
+msgid "Ways to pay shown"
+msgstr "Moyens de paiement affichés"
+
+#: inc/modules/layout/admin.php:352
+msgid "From WooCommerce: a card gateway such as Stripe shows the Visa and Mastercard marks, and cash on delivery shows only while it is switched on in WooCommerce › Settings › Payments."
+msgstr "Depuis WooCommerce : une passerelle de carte comme Stripe affiche les logos Visa et Mastercard, et le paiement à la livraison n’apparaît que s’il est activé dans WooCommerce › Réglages › Paiements."
+
+#: inc/modules/layout/admin.php:354
+msgid "What WooCommerce takes"
+msgstr "Ce que WooCommerce accepte"
+
+#: inc/modules/layout/admin.php:355
+msgid "The marks ticked below"
+msgstr "Les logos cochés ci-dessous"
+
+#: inc/modules/layout/admin.php:362
+msgid "Shown when “The marks ticked below” is chosen, or when WooCommerce is not active."
+msgstr "Affichés si « Les logos cochés ci-dessous » est choisi, ou si WooCommerce n’est pas actif."
+
+#: inc/modules/layout/admin.php:361
 msgid "Payment marks"
 msgstr "Moyens de paiement"
 

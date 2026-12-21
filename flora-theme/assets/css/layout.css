@@ -155,6 +155,7 @@
 .yf-social a:hover .yf-i{color:var(--yf-paper)}
 .yf-footer .yf-social a:hover .yf-i{color:var(--yf-f-bg,var(--yf-wine))}
 .yf-pay{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin:0;padding:0;list-style:none;opacity:.75}
+.yf-pay__t{padding:4px 10px;border:1px solid currentColor;border-radius:var(--yf-pill);font-size:var(--yf-fs-xs);font-weight:600;line-height:1.2}
 
 /* ── Search overlay and suggestions ────────────────────────────── */
 .yf-search{align-items:flex-start}

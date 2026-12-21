@@ -37,37 +37,14 @@ function yf_rb_footer_newsletter_on() {
 }
 
 /**
- * The payment methods the shop takes: WooCommerce's enabled gateways, by
- * their titles (as the checkout shows them). Without WooCommerce, the
- * methods ticked in Flora Admin › Footer.
+ * The ways to pay the shop takes, as the shared footer shows them
+ * (yf_payment_marks(): card marks for a card gateway such as Stripe, cash
+ * on delivery only while it is on, other gateways by their titles).
  *
- * @return string[] Titles.
+ * @return array<int,array{0:string,1:string}> [ key, label ].
  */
 function yf_rb_footer_payments() {
-	$out = array();
-	if ( yf_wc() && function_exists( 'WC' ) && WC()->payment_gateways() ) {
-		foreach ( (array) WC()->payment_gateways()->payment_gateways() as $g ) {
-			if ( is_object( $g ) && 'yes' === ( $g->enabled ?? 'no' ) ) {
-				$t = trim( wp_strip_all_tags( html_entity_decode( (string) $g->get_title(), ENT_QUOTES, 'UTF-8' ) ) );
-				if ( '' !== $t ) {
-					$out[ $t ] = $t;
-				}
-			}
-		}
-		return array_values( $out );
-	}
-	$labels = array(
-		'visa'       => 'Visa',
-		'mastercard' => 'Mastercard',
-		'apple-pay'  => 'Apple Pay',
-		'cash'       => __( 'Cash on delivery', 'yalla-flora' ),
-	);
-	foreach ( (array) yf_opt( 'footer.payments', array() ) as $k ) {
-		if ( isset( $labels[ $k ] ) ) {
-			$out[] = $labels[ $k ];
-		}
-	}
-	return $out;
+	return function_exists( 'yf_payment_marks' ) ? yf_payment_marks() : array();
 }
 
 /**

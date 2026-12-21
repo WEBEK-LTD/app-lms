@@ -6481,7 +6481,27 @@ msgstr ""
 msgid "The addresses are in General › Social links."
 msgstr ""
 
-#: inc/modules/layout/admin.php:333
+#: inc/modules/layout/admin.php:351
+msgid "Ways to pay shown"
+msgstr ""
+
+#: inc/modules/layout/admin.php:352
+msgid "From WooCommerce: a card gateway such as Stripe shows the Visa and Mastercard marks, and cash on delivery shows only while it is switched on in WooCommerce › Settings › Payments."
+msgstr ""
+
+#: inc/modules/layout/admin.php:354
+msgid "What WooCommerce takes"
+msgstr ""
+
+#: inc/modules/layout/admin.php:355
+msgid "The marks ticked below"
+msgstr ""
+
+#: inc/modules/layout/admin.php:362
+msgid "Shown when “The marks ticked below” is chosen, or when WooCommerce is not active."
+msgstr ""
+
+#: inc/modules/layout/admin.php:361
 msgid "Payment marks"
 msgstr ""
 

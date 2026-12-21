@@ -59,7 +59,11 @@ $rb_nlx   = trim( (string) yf_opt_t( 'footer.nl_text', '' ) );
 			<?php if ( $rb_pay ) : ?>
 				<ul class="rb-ft__pay" aria-label="<?php esc_attr_e( 'Payment methods', 'yalla-flora' ); ?>">
 					<?php foreach ( $rb_pay as $rb_p ) : ?>
-						<li><?php yf_e_icon( 'payments', 16 ); ?><span><?php echo esc_html( $rb_p ); ?></span></li>
+						<?php if ( in_array( $rb_p[0], array( 'visa', 'mastercard', 'apple-pay' ), true ) ) : ?>
+							<li class="rb-ft__mark" title="<?php echo esc_attr( $rb_p[1] ); ?>"><?php yf_e_icon( 'f-' . $rb_p[0], 34 ); ?><span class="screen-reader-text"><?php echo esc_html( $rb_p[1] ); ?></span></li>
+						<?php else : ?>
+							<li><?php yf_e_icon( 'cash' === $rb_p[0] ? 'f-cash' : 'payments', 16 ); ?><span><?php echo esc_html( $rb_p[1] ); ?></span></li>
+						<?php endif; ?>
 					<?php endforeach; ?>
 				</ul>
 			<?php endif; ?>

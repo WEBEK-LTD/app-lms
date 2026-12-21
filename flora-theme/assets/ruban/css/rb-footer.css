@@ -70,6 +70,9 @@ html[dir="rtl"] .rb-ft .yf-fcol a { background-position: 100% 100%; }
 .rb-ft__pay { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .rb-ft__pay li { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--rb-hair); background: rgba(255, 255, 255, .7); color: var(--rb-ink); font: 600 12.5px var(--rb-sans); }
 .rb-ft__pay svg { color: var(--rb-apricot-deep); }
+/* Card marks: the brand's own shape in ink on the same paper pill. */
+.rb-ft__pay .rb-ft__mark { padding: 0 12px; }
+.rb-ft__pay .rb-ft__mark svg { color: var(--rb-ink); }
 
 @media (max-width: 1080px) {
 	.rb-ft__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }

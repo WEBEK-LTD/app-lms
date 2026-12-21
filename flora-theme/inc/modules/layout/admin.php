@@ -346,9 +346,20 @@ function yf_layout_admin_views() {
 							'fields' => array(
 								array( 'key' => 'footer.social', 'type' => 'toggle', 'label' => __( 'Social links', 'yalla-flora' ), 'desc' => __( 'The addresses are in General › Social links.', 'yalla-flora' ) ),
 								array(
+									'key'     => 'footer.payments_from',
+									'type'    => 'select',
+									'label'   => __( 'Ways to pay shown', 'yalla-flora' ),
+									'desc'    => __( 'From WooCommerce: a card gateway such as Stripe shows the Visa and Mastercard marks, and cash on delivery shows only while it is switched on in WooCommerce › Settings › Payments.', 'yalla-flora' ),
+									'options' => array(
+										'shop'   => __( 'What WooCommerce takes', 'yalla-flora' ),
+										'manual' => __( 'The marks ticked below', 'yalla-flora' ),
+									),
+								),
+								array(
 									'key'     => 'footer.payments',
 									'type'    => 'multi',
 									'label'   => __( 'Payment marks', 'yalla-flora' ),
+									'desc'    => __( 'Shown when “The marks ticked below” is chosen, or when WooCommerce is not active.', 'yalla-flora' ),
 									'options' => array(
 										'visa'       => 'Visa',
 										'mastercard' => 'Mastercard',

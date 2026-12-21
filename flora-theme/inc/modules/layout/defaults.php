@@ -144,6 +144,7 @@ function yf_layout_defaults( $d ) {
 			'footer.cities@ar'             => "جليز\nالحي الشتوي\nالمدينة القديمة\nالنخيل\nأكدال\nالمحاميد",
 			'footer.hours'                 => '',
 			'footer.social'                => true,
+			'footer.payments_from'         => 'shop',
 			'footer.payments'              => array( 'visa', 'mastercard', 'apple-pay', 'cash' ),
 			'footer.legal'                 => true,
 			'footer.copyright'             => '© {year} {site}. All rights reserved.',
