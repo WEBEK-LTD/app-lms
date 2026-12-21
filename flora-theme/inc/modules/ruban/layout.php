@@ -227,7 +227,7 @@ function yf_rb_sentence_html( array $args = array() ) {
 		$html .= '<span class="rb-sent__l">' . ( '' !== $line['before'] ? '<span class="rb-sent__w">' . esc_html( $line['before'] ) . '</span> ' : '' );
 		$html .= '<span class="rb-answ' . ( $empty ? ' is-empty' : '' ) . '" data-rb-answ="' . esc_attr( $k ) . '"' . $anch . '>';
 		$html .= '<button type="button" class="rb-ans" data-rb-ans="' . esc_attr( $k ) . '" aria-haspopup="dialog" aria-expanded="false" aria-controls="rb-tray">';
-		$html .= '<span class="screen-reader-text">' . esc_html( $what[ $k ] ) . ' </span>';
+		$html .= '<span class="screen-reader-text" data-rb-ignore>' . esc_html( $what[ $k ] ) . ' </span>';
 		$html .= '<span class="rb-ans__t" data-rb-val' . ( $empty ? ' data-rb-ph="' . esc_attr( $ph[ $k ] ) . '"' : '' ) . '>' . esc_html( $empty ? $ph[ $k ] : $vals[ $k ] ) . '</span>' . $chev . '</button></span>';
 		$html .= esc_html( $line['after'] ) . '</span> ';
 	}

@@ -75,3 +75,93 @@ rail (anchors `main:1`–`main:8`).
   - the footer, which is still Atelier's (stage 3).
 - **The festive snow of 20–31 December** runs on top, as RUBAN.md §9 asks.
   It is visible in the pictures.
+
+## Stage 2: moments and the card, tags, flash band and offers, best sellers, all products
+
+Local site, Herbier demo content, Ruban active, 21 December 2026. Intent for
+the pictures: Nadia · I love you · Guéliz · today 13:00–16:00.
+
+### Pictures
+
+- `screens/ruban/stage2-moments-en.jpg`: moments with their real counts,
+  and the card that types the moment's first line, beside the picture.
+- `screens/ruban/stage2-tags-en.jpg`: eight collection tags hanging from the
+  ribbon line.
+- `screens/ruban/stage2-flash-offers-en.jpg`: the satin band and the offer
+  cards. The demo's flash sale ended on 18 December, so the band carries the
+  strongest active offer, and the countdown and sale cards are hidden, as
+  RUBAN.md §6.11 asks.
+- `screens/ruban/stage2-best-en.jpg`: the hatbox podium and ranks 4–9.
+- `screens/ruban/stage2-shop-en.jpg`: "All 193 gifts", the chips, the leaf
+  grid and the pull tab.
+- `screens/ruban/stage2-ar-moments-tags.jpg`: moments, the card and the tags
+  in Arabic.
+- `screens/ruban/stage2-phones-en-ar.jpg`: the five sections on a phone, in
+  EN (top) and AR (bottom). The fixed send bar shows over each capture.
+
+### `YFRibbon.check()` on the home page (all sections)
+
+| Width | Language | Answers | Result |
+|---|---|---|---|
+| 1440 | EN, FR, AR | Nadia · I love you · Guéliz · today 13–16 | `[]` |
+| 1440 | EN, FR, AR | Nadia · Happy birthday · Guéliz · today 13–16 | `[]` |
+| 1440 | EN, FR, AR | none | `[]` |
+| 1024 | EN, FR, AR | I love you, Happy birthday, none | `[]` |
+| 1280, 1180, 1100, 1081, 900 | EN, FR, AR | I love you, Happy birthday | `[]` |
+
+The route runs:
+
+1. from the stage's bow through the gap between the card and the label
+   (`main:1–4`);
+2. down the left gutter of the rail (`main:5–8`);
+3. in a loop above moments, then down between its two columns (`main:10–17`);
+4. out to the right and back across as the tags' line (`main:20–29`);
+5. behind the flash band (`main:30–39`);
+6. in at the right of best sellers and down the shop's right gutter, ending
+   at the pull tab (`main:40–59`).
+
+Between 1081 and 1280 the gift card and the label are narrower, so that the
+gap stays clear. Hidden screen-reader words carry `data-rb-ignore`.
+
+### Other checks
+
+- The card flow:
+  - a moment chosen in the list ties the sentence's answer;
+  - the card types the moment's line in the chosen language;
+  - "Use this card" stores it in the send intent, and the checkout's card
+    message, preview and counter are filled in.
+- The shop:
+  - the chips filter (category 117, under 400 MAD 39, pink 17), and the
+    sorts work;
+  - the pull tab loads 10 → 34 → 58 by click and by drag;
+  - changing the area in the sentence refetches the grid;
+  - the chips say the chosen slot ("Today 13–16").
+- The tags hang from the ribbon on strings and sway. Without the ribbon
+  (phones), they hang on CSS strings.
+- No PHP notices; no horizontal overflow at 360, 390 or 1440.
+- `php -l`, `node --check`, the DOM-sink check and `bin/build-zip.sh` pass.
+- Reduced motion: every section shows its final state.
+
+### What differs from the pictures
+
+- **Best sellers:** WooCommerce's `total_sales` counts all time, so the title
+  says "The most sent", not "this month". In the demo, only three products
+  have sales, so the podium holds them (a Ferrero box, satin roses and a
+  chocolate tower), and ranks 4–9 come from the best-sellers category's own
+  order.
+- **Flash band:** no flash sale is running (the demo's ended on 18 December),
+  so the band shows the strongest offer. With a running sale it shows the
+  sale's name, discount, designs and end, the flip-digit countdown, and the
+  sale's products with berry rosettes. That was tested before the demo sale
+  was restored.
+- **Shop:**
+  - "Arrives soonest" puts the gifts that can arrive first and are cheapest
+    first, which in the demo are chocolates and a vase, not roses;
+  - the category chips are the shop's own largest content categories;
+  - the "Filters" pill isn't there, because the chips are always visible
+    and scroll sideways on phones.
+- **Counts and prices are live:** Birthday is "from 99 MAD" in the demo, not
+  the picture's 89.
+- **Not built yet:**
+  - the footer is still Atelier's (stage 3);
+  - the reviews and app sections (stage 3).
