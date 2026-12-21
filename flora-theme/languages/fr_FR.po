@@ -2452,6 +2452,13 @@ msgstr "Localisation en cours…"
 msgid "We couldn’t get your location."
 msgstr "Nous n’avons pas pu obtenir votre position."
 
+#. translators: %s: country. French puts no preposition before it ("Livraison – Maroc").
+#: inc/modules/delivery/shipping.php:138
+#, php-format
+msgctxt "country"
+msgid "Delivery to %s"
+msgstr "Livraison – %s"
+
 #. translators: %s: neighbourhood or city.
 #: inc/modules/delivery/shipping.php:131
 msgid "Delivery to %s"

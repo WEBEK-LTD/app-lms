@@ -133,8 +133,11 @@ function yf_delivery_quote( array $sel, $contents_cost ) {
 		$out['base'] = 0.0;
 		$out['free'] = true;
 	}
-	/* translators: %s: neighbourhood or city. */
-	$out['label']                                     = sprintf( __( 'Delivery to %s', 'yalla-flora' ), $zone['name'] );
+	$out['label'] = false === strpos( (string) $zone['path'], '/' )
+		/* translators: %s: country. French puts no preposition before it ("Livraison – Maroc"). */
+		? sprintf( _x( 'Delivery to %s', 'country', 'yalla-flora' ), $zone['name'] )
+		/* translators: %s: neighbourhood or city. */
+		: sprintf( __( 'Delivery to %s', 'yalla-flora' ), $zone['name'] );
 	$out['meta'][ __( 'Area', 'yalla-flora' ) ] = yf_delivery_zone_label( $zone['path'], yf_default_lang() );
 	if ( '' !== ( $sel['date'] ?? '' ) ) {
 		$sp = yf_delivery_special( $sel['date'] );
@@ -187,8 +190,64 @@ function yf_delivery_build_rate( array $package, $rate_id = 'yf_delivery', $titl
 	foreach ( $q['meta'] as $k => $v ) {
 		$rate->add_meta_data( $k, $v );
 	}
+	if ( $q['ok'] && $q['cost'] <= 0.004 ) {
+		// A known area that delivers this basket for nothing (see yf_delivery_free_label()).
+		$rate->add_meta_data( '_yf_free', 'yes' );
+	}
 	return $rate;
 }
+
+/**
+ * Whether a delivery rate or order line costs nothing because the area or
+ * an offer makes it free (not because the area is still unknown).
+ *
+ * @param WC_Shipping_Rate|WC_Order_Item_Shipping $line Rate or order line.
+ * @return bool
+ */
+function yf_delivery_is_free( $line ) {
+	if ( $line instanceof WC_Shipping_Rate ) {
+		$meta = $line->get_meta_data();
+		return (float) $line->get_cost() <= 0.004 && ( ! empty( $meta['_yf_free'] ) || ! empty( $meta['_yf_free_delivery'] ) );
+	}
+	if ( $line instanceof WC_Order_Item_Shipping ) {
+		return (float) $line->get_total() <= 0.004 && ( 'yes' === $line->get_meta( '_yf_free' ) || 'yes' === $line->get_meta( '_yf_free_delivery' ) );
+	}
+	return false;
+}
+
+/**
+ * "Delivery to Guéliz: Free" in the basket and the checkout: WooCommerce
+ * prints a rate that costs nothing with its name alone, which leaves the
+ * visitor wondering what delivery will cost.
+ *
+ * @param string           $label  Label (escaped).
+ * @param WC_Shipping_Rate $method Rate.
+ * @return string
+ */
+function yf_delivery_free_label( $label, $method ) {
+	return yf_delivery_is_free( $method ) ? $label . ': ' . esc_html__( 'Free', 'yalla-flora' ) : $label;
+}
+add_filter( 'woocommerce_cart_shipping_method_full_label', 'yf_delivery_free_label', 10, 2 );
+
+/**
+ * The same on the order: thank-you page, account and emails.
+ *
+ * @param string   $shipping Shipping text.
+ * @param WC_Order $order    Order.
+ * @return string
+ */
+function yf_delivery_free_order_label( $shipping, $order ) {
+	if ( ! $order instanceof WC_Order || 0.004 < abs( (float) $order->get_shipping_total() ) ) {
+		return $shipping;
+	}
+	foreach ( $order->get_items( 'shipping' ) as $item ) {
+		if ( yf_delivery_is_free( $item ) ) {
+			return $shipping . ': ' . esc_html__( 'Free', 'yalla-flora' );
+		}
+	}
+	return $shipping;
+}
+add_filter( 'woocommerce_order_shipping_to_display', 'yf_delivery_free_order_label', 10, 2 );
 
 /**
  * Provides the rate when no WooCommerce zone offers "Flora delivery", and
