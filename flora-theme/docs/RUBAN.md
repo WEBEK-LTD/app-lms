@@ -117,7 +117,8 @@ stroke is not acceptable.
 
 - **The engine:** `assets/js/ruban/ribbon.js` draws it. It is shared core
   code, written separately and merged into the template; the template
-  supplies the anchor points and calls it. The reference is the `ribbon()`
+  supplies the anchor points and calls it. Its hooks, options, stacking rules
+  and checks are in `docs/RUBAN-RIBBON.md`. The reference is the `ribbon()`
   function in `source/home-desktop.html`:
   - a Catmull-Rom centreline through the anchors, sampled every 3px;
   - width 30px on desktop; its half-width is `W/2·(.1+.9·|cos φ|)`, where
@@ -506,9 +507,9 @@ Every page type the other templates style is in scope, in Ruban's language.
 ## 10. Performance
 
 - **The ribbon:**
-  - Build it once per layout. Merge each band and face run into one `path`
-    with many subpaths, not thousands of `polygon` elements. Keep it under
-    about 40 path elements per run.
+  - Build it once per layout. Each chunk (one face, at most 900px) is four
+    band `path`s shaded by gradients, not thousands of `polygon` elements.
+    Keep it under about 40 path elements per run (RUBAN-RIBBON.md §11).
   - Rebuild it on resize, debounced by 200ms.
   - Pause anything offscreen with IntersectionObserver.
 - **Images:** cut-outs are WebP: 360px in lists, 900px on stages. Images
