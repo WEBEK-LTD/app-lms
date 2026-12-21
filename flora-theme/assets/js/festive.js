@@ -1609,6 +1609,16 @@
       });
     };
     if (!this.box) w.addEventListener('scroll', this.onScroll, { passive: true });
+    // A sticky header slides away and back with a transition that outlasts the
+    // last scroll event: follow it while it moves, so the snow on it goes along.
+    if (!this.box && this.header) {
+      this.onHeaderMove = function (e) {
+        if (e.target !== self.header) return;
+        self.hMoving = e.type === 'transitionrun';
+        self.readHeader();
+      };
+      ['transitionrun', 'transitionend', 'transitioncancel'].forEach(function (t) { self.header.addEventListener(t, self.onHeaderMove); });
+    }
     var rs = 0;
     this.onResize = function () {
       clearTimeout(rs);
@@ -1645,6 +1655,7 @@
     var dt = this.last ? Math.min((t - this.last) / 1000, 0.05) : 1 / 60;
     this.last = t;
     var t0 = now();
+    if (this.hMoving) this.readHeader();
     var busy = this.frame(dt);
     this.drawOnly();
     var ft = now() - t0;
@@ -1730,6 +1741,7 @@
     if (this.io) this.io.disconnect();
     if (this.onMove) { this.moveTarget.removeEventListener('pointermove', this.onMove); this.leaveTarget.removeEventListener('pointerleave', this.onLeave); }
     if (this.onScroll) w.removeEventListener('scroll', this.onScroll);
+    if (this.onHeaderMove) { var hd = this.header, hm = this.onHeaderMove; ['transitionrun', 'transitionend', 'transitioncancel'].forEach(function (t) { hd.removeEventListener(t, hm); }); }
     if (this.onResize) w.removeEventListener('resize', this.onResize);
     if (this.onVis) d.removeEventListener('visibilitychange', this.onVis);
     if (this.onReduce && mqReduce.removeEventListener) mqReduce.removeEventListener('change', this.onReduce);
