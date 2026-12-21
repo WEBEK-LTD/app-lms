@@ -226,21 +226,20 @@ function yf_delivery_slot_counts( $date, $fresh = false ) {
 		}
 	}
 	$counts = array();
+	// meta_key / meta_value, not meta_query: WooCommerce's posts order storage
+	// ignores meta_query (every order would count on every day); both the posts
+	// and the HPOS storage read these two.
 	$orders = wc_get_orders(
 		array(
 			'limit'      => 1000,
 			'type'       => 'shop_order',
 			'status'     => array( 'wc-processing', 'wc-completed', 'wc-on-hold', 'wc-pending' ),
-			'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- one day's orders.
-				array(
-					'key'   => '_yallapp_delivery_date',
-					'value' => (string) $date,
-				),
-			),
+			'meta_key'   => '_yallapp_delivery_date', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- one day's orders.
+			'meta_value' => (string) $date, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 		)
 	);
 	foreach ( $orders as $order ) {
-		if ( ! $order instanceof WC_Order ) {
+		if ( ! $order instanceof WC_Order || (string) $order->get_meta( '_yallapp_delivery_date' ) !== (string) $date ) {
 			continue;
 		}
 		$created = $order->get_date_created();
