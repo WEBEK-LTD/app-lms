@@ -468,6 +468,8 @@ test("103R the team offers a Studio plan; the client makes a Studio project apar
   await studioPlan.getByLabel("Name", { exact: true }).first().fill("Studio Start");
   await studioPlan.getByLabel("Tagline", { exact: true }).first().fill("Your first Studio project");
   await studioPlan.getByLabel("A price").check();
+  // 291.1 Dollars first; the pounds as before.
+  await studioPlan.getByLabel("Price in USD").fill("10");
   await studioPlan.getByLabel("Price in EGP").fill("500");
   // Its features and limits, Pages per project with them: Studio's own and every regular one, storage included.
   await expect(studioPlan.getByLabel("Storage (GB)")).toHaveValue("20");

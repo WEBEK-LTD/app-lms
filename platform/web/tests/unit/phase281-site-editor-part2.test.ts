@@ -122,9 +122,9 @@ describe("281 the header and footer as documents", () => {
 describe("281 the pages with the header and footer", () => {
   // Each page's HTML with nothing published, as it was before part 2 (the same mocks and day); the home page's are part 1's.
   const BEFORE: Record<string, string> = {
-    "home-en": "d0d2e8a6d77e46f59f890a82b03fd1a70c5b7fc52e86728b05fcb6eedc64271b",
-    "home-ar": "a6afa305191123136dcdeda8ab18e506846aac5bbd5f03dc5eadd68ce3b52125",
-    "home-tr": "2a4780167edead8d75b3133d1548fd90e983ec49757342d7e824b8bf1bf1758e",
+    "home-en": "a2e1e18ba1d8225f29c3090b52f3283d475f7206d03e004ab529de0b0d97b1b1",
+    "home-ar": "96247e264671ca1817e636357a561b30703d7cbeec6e42979202e19c3bad16ba",
+    "home-tr": "60e5f676b1d08080fa8487d4f1c351c37913f1011ec2c6d8b66e599cf01f6e09",
     "features-en": "853840d796fada48a8a1eca20a38e6ea66402bc871b008f18c9b6f1bd58c9858",
     "features-ar": "d4c0ebecea9f67f310a87d55d12aa86b4797851733d1cbfff6578ff33647d355",
     "features-tr": "37c16594f3133159f1fb201ed2c24567834148afcb038bdbbc1323d9ce307171",

@@ -95,7 +95,7 @@ test("card payment shows once the team sets the account and a card price", async
   const pro = admin.getByRole("region", { name: "Pro" });
   await pro.getByLabel("A price").check();
   await pro.getByLabel("Price in EGP").fill("4800");
-  await pro.getByLabel("Price in USD (optional)").fill("96");
+  await pro.getByLabel("Price in USD").fill("96");
   await pro.getByLabel("Billed").selectOption("12");
   await pro.getByRole("button", { name: "Save plan" }).click();
   await expect(pro.getByText("Pro saved.")).toBeVisible();

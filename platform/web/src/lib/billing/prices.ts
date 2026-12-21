@@ -6,13 +6,16 @@ import type { PaymentProviderId, PlanPayment } from "../data/types";
  * add-on (anything sold with a `YallappPrice`). One place for the money
  * rules, so every page, payment and receipt agrees:
  *
- * - The team sets each price in Egyptian pounds: the amount charged.
- * - People in Egypt see pounds; everyone else sees US dollars. The dollar
- *   price is the team's own figure, or the pounds at the team's exchange
- *   rate, rounded to whole dollars.
- * - Everyone is charged in pounds through Kashier (or Fawaterk). Only if
- *   the team chooses iyzico for Yallapp's payments, which takes no pounds,
- *   is the dollar price charged.
+ * - 291.1 The team sets each price in US dollars first (`usdCents`). The
+ *   pounds (`egpCents`) are the price for paying in pounds (Kashier,
+ *   Fawaterk): the team's own, or the dollars at the team's exchange rate,
+ *   worked out when the price is saved (dollars-first.ts). A price saved
+ *   before 291 may still have pounds only: its dollars are the pounds at
+ *   the rate, rounded to whole dollars, until the team saves them.
+ * - 291.2 Everyone sees dollars, Egypt included; in the browser a visitor
+ *   may choose any currency, shown as "about €27" at the day's rate
+ *   (visitor-currency.ts). Pages are rendered in dollars.
+ * - What each gateway charges is `chargeCurrencyFor` below.
  *
  * Not for what app owners sell to their own customers: their apps keep
  * their own currency settings.
@@ -21,7 +24,7 @@ import type { PaymentProviderId, PlanPayment } from "../data/types";
 /** What a visitor sees prices in. */
 export type DisplayCurrency = "EGP" | "USD";
 
-/** The currency the team sets prices in, and what Kashier charges. */
+/** What Kashier and Fawaterk charge: the pounds kept with each price (291.1: dollars are set first). */
 export const PRICE_CURRENCY = "EGP" as const;
 
 export interface Money {
@@ -31,15 +34,19 @@ export interface Money {
 
 /** A price as the team set it. */
 export interface YallappPrice {
-  /** What is charged, in piastres (EGP cents). */
+  /** 291.1 The price for paying in pounds, in piastres (EGP cents): the team's, or the dollars at the rate when saved. */
   egpCents: number;
-  /** The dollar price shown outside Egypt, entered by hand; null: the pounds at the exchange rate. */
+  /** 291.1 The price, in cents, as the team set it; null only on a price saved before 291 with pounds only (then the pounds at the rate). */
   usdCents: number | null;
 }
 
-/** Egypt sees pounds; every other country, and an unknown one, sees dollars. */
-export function displayCurrencyFor(country: string | null | undefined): DisplayCurrency {
-  return country?.trim().toUpperCase() === "EG" ? "EGP" : "USD";
+/**
+ * 291.2 What a page renders prices in: dollars for every country, Egypt
+ * included (the visitor's own currency is chosen in the browser,
+ * components/visitor-currency.tsx). Before 291 Egypt saw pounds.
+ */
+export function displayCurrencyFor(): DisplayCurrency {
+  return "USD";
 }
 
 /**

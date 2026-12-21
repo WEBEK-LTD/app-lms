@@ -65,19 +65,21 @@ test("the team adds Yallapp's Kashier account, the rate, and Growth's price in p
   const growth = admin.getByRole("region", { name: "Growth" });
   await growth.getByLabel("A price").check();
   await growth.getByRole("button", { name: "Save plan" }).click();
-  await expect(growth.getByText("Enter the price in Egyptian pounds, or choose On request.")).toBeVisible();
+  await expect(growth.getByText("Enter the price in US dollars, or choose On request.")).toBeVisible();
   // The choice stays after the answer.
   await expect(growth.getByLabel("A price")).toBeChecked();
+  // 291.1 Dollars first; the pounds as before.
+  await growth.getByLabel("Price in USD").fill("30");
   await growth.getByLabel("Price in EGP").fill("1500");
   await growth.getByLabel("Billed").selectOption("12");
   await growth.getByRole("button", { name: "Save plan" }).click();
   await expect(growth.getByText("Growth saved.")).toBeVisible();
   await admin.reload();
-  await expect(admin.getByRole("region", { name: "Growth" })).toContainText(/EGP\s1,500 \/ year · \$30 outside Egypt/);
+  await expect(admin.getByRole("region", { name: "Growth" })).toContainText(/EGP\s1,500 \/ year · \$30/);
 });
 
-test("the pricing page shows pounds in Egypt and dollars everywhere else", async ({ browser }) => {
-  const egypt = await browser.newPage({ extraHTTPHeaders: { ...extraHTTPHeaders, "x-country": "EG" } });
+test("291.2 the pricing page shows dollars for everyone, Egypt included, and each visitor chooses their currency", async ({ browser }) => {
+  const egypt = await browser.newPage({ extraHTTPHeaders: { ...extraHTTPHeaders, "x-country": "EG" }, locale: "en-US" });
   const response = await egypt.goto("/pricing");
   // 270 Browsers keep nothing; Netlify's cache keeps it 5 minutes, one copy per Egypt-or-not and per signed-in cookie.
   // 285 And per search, filter and pricing period (`CACHE_VARY_QUERY`).
@@ -85,29 +87,25 @@ test("the pricing page shows pounds in Egypt and dollars everywhere else", async
   expect(response!.headers()["netlify-vary"]).toBe("query=q|kind|price|sort|designer|period|demo|download,header=X-Yallapp-Client-Country|X-Country|CF-IPCountry,cookie=yallapp_session|yallapp_manage,country=eg");
   expect(response!.headers()["netlify-cdn-cache-control"]).toBe("public, durable, s-maxage=300, stale-while-revalidate=86400");
   const cards = egypt.locator("[data-pricing-plans]");
-  await expect(cards).toHaveAttribute("data-currency", "EGP");
-  await expect(cards.locator('[data-plan="growth"]')).toContainText(/EGP\s1,500\s*\/ year/);
+  await expect(cards).toHaveAttribute("data-currency", "USD");
+  await expect(cards.locator('[data-plan="growth"]')).toContainText(/\$30\s*\/ year/);
   await expect(cards.locator('[data-plan="pro"]')).toContainText("On request");
-  await expect(egypt.locator("[data-currency-note]")).toContainText("Prices in Egyptian pounds (EGP).");
-  expect((await egypt.locator('script[type="application/ld+json"]').allTextContents()).join("")).toContain('"priceCurrency":"EGP"');
+  const picker = egypt.locator("[data-currency-picker]").first();
+  await expect(picker).toContainText("Charged in US dollars. Stripe shows the amount in your currency at checkout.");
+  expect((await egypt.locator('script[type="application/ld+json"]').allTextContents()).join("")).toContain('"priceCurrency":"USD"');
+  // Pounds chosen: the team's own pounds, as they are, and remembered.
+  await picker.getByRole("combobox").selectOption("EGP");
+  await expect(cards.locator('[data-plan="growth"]')).toContainText(/EGP\s1,500/);
+  await expect(picker).toContainText("Paid in Egyptian pounds where that's offered");
+  await egypt.reload();
+  await expect(cards.locator('[data-plan="growth"]')).toContainText(/EGP\s1,500/);
   await egypt.close();
 
-  const abroad = await browser.newPage({ extraHTTPHeaders: { ...extraHTTPHeaders, "x-country": "GB" } });
-  await abroad.goto("/pricing");
-  const growth = abroad.locator('[data-pricing-plans] [data-plan="growth"]');
-  await expect(growth).toContainText("$30");
-  await expect(growth).not.toContainText("EGP");
-  await expect(abroad.locator("[data-currency-note]")).toContainText("Prices in US dollars. Card payments go through Kashier and are charged in Egyptian pounds (EGP)");
-  expect((await abroad.locator('script[type="application/ld+json"]').allTextContents()).join("")).toContain('"priceCurrency":"USD"');
-  await abroad.goto("/");
-  await expect(abroad.locator('[data-pricing-plans] [data-plan="growth"]')).toContainText("$30");
-  await abroad.close();
-
-  // Without a country from the host, the browser's language region decides.
-  const arabic = await browser.newPage({ extraHTTPHeaders, locale: "ar-EG" });
-  await arabic.goto("/pricing");
-  await expect(arabic.locator('[data-pricing-plans] [data-plan="growth"]')).toContainText(/EGP\s1,500/);
-  await arabic.close();
+  // A browser in Germany starts on euros, "about", at the day's rate (when the rates are saved).
+  const germany = await browser.newPage({ extraHTTPHeaders: { ...extraHTTPHeaders, "x-country": "DE" }, locale: "de-DE" });
+  await germany.goto("/pricing");
+  await expect(germany.locator("[data-currency-picker]").first().getByRole("combobox")).toHaveValue("EUR");
+  await germany.close();
 });
 
 test("a client outside Egypt sees dollars, pays EGP 1,500 on Kashier and gets a receipt in pounds", async ({ browser }) => {

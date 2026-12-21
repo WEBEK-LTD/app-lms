@@ -6,6 +6,7 @@ import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form"
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
 import { initialFormState } from "@/lib/forms";
+import { PoundsOnlyMark, poundsHint } from "@/app/admin/plans/forms";
 
 export interface AddonFormValues {
   /** Empty for a new add-on. */
@@ -32,6 +33,8 @@ export interface AddonFormValues {
   prices: Record<string, { on: boolean; egp: string; usd: string }>;
   /** 133 The prices are Yallapp's suggestions (an add-on that comes with Yallapp, not saved yet): the team edits or keeps them. */
   suggestedPrices?: boolean;
+  /** 291.1 The team's rate (pounds for one dollar): empty pounds are the dollars at it. */
+  egpPerUsd: number | null;
 }
 
 const BILLINGS = [
@@ -51,6 +54,7 @@ function cents(text: string): number | null {
   return n > 0 ? n : null;
 }
 const pounds = (c: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "EGP", currencyDisplay: "code", maximumFractionDigits: c % 100 === 0 ? 0 : 2 }).format(c / 100);
+const dollars = (c: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: c % 100 === 0 ? 0 : 2 }).format(c / 100);
 
 /**
  * 133 One add-on in Admin › Add-ons: its names and descriptions (English,
@@ -90,13 +94,17 @@ export function AddonForm({
   );
   // 133 The ways to pay whose suggested price the team has typed over.
   const [edited, setEdited] = useState<Record<string, boolean>>({});
-  // Per month and the saving, worked out from the prices typed (never typed in).
-  const priced = BILLINGS.filter((b) => b.months > 0 && prices[b.key]!.on && cents(prices[b.key]!.egp)).map((b) => ({ ...b, cents: cents(prices[b.key]!.egp)! }));
+  // 291.1 A way to pay is priced once it has dollars (or, saved before 291.1, pounds only).
+  const has = (row: { egp: string; usd: string }) => Boolean(cents(row.usd) || cents(row.egp));
+  // Per month and the saving, worked out from the prices typed (never typed in): in dollars, or in pounds while none has dollars.
+  const inUsd = BILLINGS.some((b) => prices[b.key]!.on && cents(prices[b.key]!.usd));
+  const money = inUsd ? dollars : pounds;
+  const priced = BILLINGS.filter((b) => b.months > 0 && prices[b.key]!.on && cents(prices[b.key]![inUsd ? "usd" : "egp"])).map((b) => ({ ...b, cents: cents(prices[b.key]![inUsd ? "usd" : "egp"])! }));
   const reference = [...priced].sort((a, b) => a.months - b.months)[0];
   const maths = (key: string) => {
     const p = priced.find((x) => x.key === key);
     if (!p) return null;
-    const month = p.months > 1 ? `${pounds(Math.round(p.cents / p.months))} a month` : null;
+    const month = p.months > 1 ? `${money(Math.round(p.cents / p.months))} a month` : null;
     const full = reference && reference.key !== p.key ? (reference.cents * p.months) / reference.months : null;
     const saving = full && full > p.cents ? Math.floor(((full - p.cents) / full) * 100) : 0;
     return [month, saving >= 1 ? `saves ${saving}% against ${reference!.name.toLowerCase()}` : null].filter(Boolean).join(" · ") || null;
@@ -224,8 +232,9 @@ export function AddonForm({
         <legend className="sr-only">How it&apos;s paid</legend>
         <h3 className="m-0 text-base font-bold">How it&apos;s paid</h3>
         <p className="m-0 text-[13px] text-muted">
-          Switch on each way to pay and give it a price in Egyptian pounds (charged to everyone; people outside Egypt see dollars). Without a price in EGP, it
-          isn&apos;t offered. A period ends after its months; one-time and lifetime never end.
+          Switch on each way to pay and give it a price in US dollars (what everyone sees and is charged by card). Pounds are optional, for paying in
+          pounds; empty, they are the dollars at the exchange rate. Without a price, it isn&apos;t offered. A period ends after its months; one-time and
+          lifetime never end.
         </p>
         {BILLINGS.map((b) => {
           const row = prices[b.key]!;
@@ -233,16 +242,33 @@ export function AddonForm({
             setPrices((all) => ({ ...all, [b.key]: { ...all[b.key]!, ...patch } }));
             if ("egp" in patch || "usd" in patch) setEdited((all) => ({ ...all, [b.key]: true }));
           };
-          const suggested = addon.suggestedPrices === true && !edited[b.key] && row.on && cents(row.egp) !== null;
-          const status = !row.on ? null : cents(row.egp) ? (maths(b.key) ?? (b.key === "lifetime" ? "Paid once, never ends." : b.key === "once" ? "Paid once." : null)) : "No price yet: not offered";
+          const suggested = addon.suggestedPrices === true && !edited[b.key] && row.on && has(row);
+          // 291.1 Saved with pounds only and not changed since.
+          const saved = addon.prices[b.key];
+          const poundsOnly = row.on && !suggested && !cents(row.usd) && Boolean(cents(row.egp)) && Boolean(saved) && row.egp === saved!.egp && !saved!.usd;
+          const status = !row.on ? null : has(row) ? (maths(b.key) ?? (b.key === "lifetime" ? "Paid once, never ends." : b.key === "once" ? "Paid once." : null)) : "No price yet: not offered";
           return (
             <div key={b.key} data-addon-billing={b.key} className={`grid items-start gap-3 rounded-lg border px-3 py-2.5 sm:grid-cols-[150px_1fr_1fr] ${b.key === "lifetime" ? "border-ember/40 bg-peach-soft" : "border-line-soft"}`}>
               <label className="flex min-h-10 cursor-pointer items-center gap-2 text-[15px] font-semibold">
                 <input type="checkbox" name={`price_${b.key}_on`} checked={row.on} onChange={(e) => set({ on: e.target.checked })} className="h-4 w-4 accent-midnight" />
                 {b.name}
               </label>
-              <Field label={`EGP, ${b.name.toLowerCase()}`} name={`price_${b.key}_egp`} inputMode="decimal" value={row.egp} onChange={(e) => set({ egp: e.target.value })} error={state.errors?.[`price_${b.key}_egp`]} small />
-              <Field label={`USD, ${b.name.toLowerCase()} (optional)`} name={`price_${b.key}_usd`} inputMode="decimal" value={row.usd} onChange={(e) => set({ usd: e.target.value })} error={state.errors?.[`price_${b.key}_usd`]} small />
+              <Field label={`USD, ${b.name.toLowerCase()}`} name={`price_${b.key}_usd`} inputMode="decimal" value={row.usd} onChange={(e) => set({ usd: e.target.value })} error={state.errors?.[`price_${b.key}_usd`]} small />
+              <Field
+                label={`EGP, ${b.name.toLowerCase()} (optional)`}
+                name={`price_${b.key}_egp`}
+                inputMode="decimal"
+                value={row.egp}
+                onChange={(e) => set({ egp: e.target.value })}
+                hint={row.on && cents(row.usd) && !row.egp ? poundsHint(row.usd, addon.egpPerUsd) : undefined}
+                error={state.errors?.[`price_${b.key}_egp`]}
+                small
+              />
+              {poundsOnly ? (
+                <span className="sm:col-span-3">
+                  <PoundsOnlyMark egp={row.egp} egpPerUsd={addon.egpPerUsd} small />
+                </span>
+              ) : null}
               {status || suggested ? (
                 <span className="flex flex-wrap items-center gap-2 text-[13px] text-muted sm:col-span-3">
                   {suggested ? (
