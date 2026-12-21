@@ -3,7 +3,9 @@
  * Checkout form: the gift checkout on one page, in steps.
  * 1 From (sender = billing) · 2 For (recipient = shipping) · 3 Where (zone,
  * street, landmark) · 4 When (day and time) · 5 The card · then the order
- * review and payment, untouched (WooCommerce's #order_review).
+ * review and payment, untouched (WooCommerce's #order_review). With
+ * JavaScript the steps show one at a time (assets/js/checkout.js); every
+ * field stays in the one form, so WooCommerce sends them all together.
  *
  * Overrides woocommerce/templates/checkout/form-checkout.php.
  *
@@ -65,6 +67,15 @@ $yf_titles = array(
 	'card'  => __( 'Write the card', 'yalla-flora' ),
 	'pay'   => __( 'Review and pay', 'yalla-flora' ),
 );
+// Short names: the rail on a phone, and the review list at the top of the last step.
+$yf_short = array(
+	'from'  => $yf_gift ? __( 'From', 'yalla-flora' ) : __( 'Your details', 'yalla-flora' ),
+	'to'    => __( 'For', 'yalla-flora' ),
+	'where' => __( 'Where', 'yalla-flora' ),
+	'when'  => __( 'When', 'yalla-flora' ),
+	'card'  => __( 'The card', 'yalla-flora' ),
+	'pay'   => __( 'Payment', 'yalla-flora' ),
+);
 
 do_action( 'woocommerce_before_checkout_form', $checkout );
 
@@ -80,7 +91,7 @@ if ( ! $checkout->is_registration_enabled() && $checkout->is_registration_requir
 		<h1 class="yf-h2 yf-co__title"><?php echo wp_kses_post( yf_accent( $yf_gift ? __( 'A few details, then we {wrap} it', 'yalla-flora' ) : __( 'Almost {there}', 'yalla-flora' ) ) ); ?></h1>
 		<ol class="yf-co__rail" aria-label="<?php esc_attr_e( 'Checkout steps', 'yalla-flora' ); ?>">
 			<?php foreach ( array_merge( $yf_steps, array( 'pay' ) ) as $yf_i => $yf_s ) : ?>
-				<li data-yf-rail="<?php echo esc_attr( $yf_s ); ?>"><a href="#yf-step-<?php echo esc_attr( $yf_s ); ?>"><span class="yf-co__rail-no" aria-hidden="true"><?php echo esc_html( yf_num( $yf_i + 1 ) ); ?></span><span class="yf-co__rail-t"><?php echo esc_html( $yf_titles[ $yf_s ] ); ?></span></a></li>
+				<li data-yf-rail="<?php echo esc_attr( $yf_s ); ?>"><a href="#yf-step-<?php echo esc_attr( $yf_s ); ?>"><span class="yf-co__rail-no" aria-hidden="true"><?php echo esc_html( yf_num( $yf_i + 1 ) ); ?></span><span class="yf-co__rail-t"><?php echo esc_html( $yf_titles[ $yf_s ] ); ?></span><span class="yf-co__rail-s" aria-hidden="true"><?php echo esc_html( $yf_short[ $yf_s ] ); ?></span></a></li>
 			<?php endforeach; ?>
 		</ol>
 	</header>
@@ -121,6 +132,15 @@ if ( ! $checkout->is_registration_enabled() && $checkout->is_registration_requir
 						</div>
 					</header>
 					<div class="yf-step__body" id="order_review_heading">
+						<div class="yf-co__review" data-yf-review hidden>
+							<?php foreach ( $yf_steps as $yf_s ) : ?>
+								<div class="yf-co__review-row" data-yf-review-row="<?php echo esc_attr( $yf_s ); ?>">
+									<span class="yf-co__review-k" id="yf-review-<?php echo esc_attr( $yf_s ); ?>"><?php echo esc_html( $yf_short[ $yf_s ] ); ?></span>
+									<span class="yf-co__review-v" data-yf-review-v>—</span>
+									<button type="button" class="yf-co__review-edit" data-yf-goto="<?php echo esc_attr( $yf_s ); ?>" aria-describedby="yf-review-<?php echo esc_attr( $yf_s ); ?>"><?php esc_html_e( 'Edit', 'yalla-flora' ); ?></button>
+								</div>
+							<?php endforeach; ?>
+						</div>
 						<?php if ( yf_on( 'delivery.consent' ) ) : ?>
 							<p class="yf-co__consent">
 								<label class="yf-check">
@@ -134,6 +154,9 @@ if ( ! $checkout->is_registration_enabled() && $checkout->is_registration_requir
 							<?php do_action( 'woocommerce_checkout_order_review' ); ?>
 						</div>
 						<?php do_action( 'woocommerce_checkout_after_order_review' ); ?>
+						<div class="yf-step__foot yf-step__foot--pay" data-yf-pay-foot hidden>
+							<button type="button" class="yf-step__back" data-yf-back><?php yf_e_icon( 'arrow-left', 18, 'yf-step__back-i' ); ?><span><?php esc_html_e( 'Back', 'yalla-flora' ); ?></span></button>
+						</div>
 					</div>
 				</section>
 			</div>

@@ -13996,3 +13996,7 @@ msgstr "معاينة حيّة"
 #: inc/modules/demo/admin.php:543
 msgid "Back to the templates"
 msgstr "العودة إلى القوالب"
+
+#: inc/modules/delivery/checkout.php woocommerce/checkout/form-checkout.php
+msgid "Back"
+msgstr "رجوع"

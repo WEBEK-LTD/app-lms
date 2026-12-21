@@ -252,6 +252,7 @@ function yf_delivery_js_i18n() {
 		'hOnly'       => __( '%d h', 'yalla-flora' ),
 		/* translators: %d: minutes. */
 		'min'         => __( '%d min', 'yalla-flora' ),
+		'sep'         => yf_list_sep(),
 		'chooseCity'  => __( 'Choose a city', 'yalla-flora' ),
 		'chooseArea'  => __( 'Choose a neighbourhood', 'yalla-flora' ),
 		'chooseCtry'  => __( 'Choose a country', 'yalla-flora' ),
@@ -294,6 +295,10 @@ function yf_delivery_js_i18n() {
 		'minWarn'     => __( 'Orders delivered here start at %s. Add a little something to your basket.', 'yalla-flora' ),
 		'locating'    => __( 'Finding you…', 'yalla-flora' ),
 		'locateFail'  => __( 'We couldn’t get your location.', 'yalla-flora' ),
+		// The checkout, one step at a time.
+		'toPay'       => __( 'Review and pay', 'yalla-flora' ),
+		/* translators: 1: step number, 2: number of steps. */
+		'stepOf'      => __( 'Step %1$d of %2$d', 'yalla-flora' ),
 	);
 }
 

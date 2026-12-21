@@ -128,7 +128,7 @@ html[lang^="ar"] .hb-commerce .yf-step__title{font-family:var(--hb-sans)!importa
 .hb-commerce .yf-co__fields .form-row{margin:0 0 8px}
 .hb-commerce .yf-co__fields .form-row-wide,.hb-commerce .yf-co__fields .yf-phone-row{grid-column:1 / -1}
 .hb-commerce .yf-phone{display:grid;grid-template-columns:150px 1fr;gap:10px}
-@media (max-width:760px){.hb-commerce .yf-co__fields{grid-template-columns:1fr}.hb-commerce .yf-step{padding-inline-start:50px!important}.hb-commerce .yf-step__body{padding:16px!important}.hb-commerce .yf-co__rail-t{display:none}.hb-commerce .yf-co__rail li.is-current .yf-co__rail-t{display:inline}}
+@media (max-width:760px){.hb-commerce .yf-co__fields{grid-template-columns:1fr}.hb-commerce .yf-step{padding-inline-start:50px!important}.hb-commerce .yf-step__body{padding:16px!important}.hb-commerce .yf-co__rail-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}.hb-commerce .yf-co__rail li.is-current .yf-co__rail-s{display:inline}}
 
 /* Where: zones; When: days and slots */
 .hb-commerce .yf-zone__selects{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}

@@ -150,11 +150,29 @@
   }
   function val(name) { var f = form.querySelector('[name="' + name + '"]'); return f ? String(f.value || '').trim() : ''; }
 
-  // --- steps ---
+  // --- steps: one at a time ---
+  // Every step stays in the one form (WooCommerce sends all the fields
+  // together); only the step in hand shows. Continue checks it and moves on,
+  // Back and the rail go back, the last step lists the answers with an Edit
+  // beside each. Moves go into the browser history, so the phone's back
+  // button steps back too.
   var steps = Array.prototype.slice.call(root.querySelectorAll('[data-yf-step]')).filter(function (s) { return s.getAttribute('data-yf-step') !== 'pay'; });
+  var pay = root.querySelector('[data-yf-step="pay"]');
+  var all = pay ? steps.concat([pay]) : steps.slice();
   var rail = {};
+  var railBox = root.querySelector('.yf-co__rail');
+  var intro = root.querySelector('.yf-co__intro');
+  var wide = window.matchMedia ? window.matchMedia('(min-width: 900px)') : null;
   Array.prototype.forEach.call(root.querySelectorAll('[data-yf-rail]'), function (li) { rail[li.getAttribute('data-yf-rail')] = li; });
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur = -1, paySeen = false;
+  var live = el('p', 'screen-reader-text');
+  live.setAttribute('aria-live', 'polite');
+  root.appendChild(live);
+  root.classList.add('is-wizard');
   function stepId(s) { return s.getAttribute('data-yf-step'); }
+  function indexOf(id) { for (var i = 0; i < all.length; i++) { if (stepId(all[i]) === id) return i; } return -1; }
+  function hashStep() { var h = String(window.location.hash || ''); return h.indexOf('#yf-step-') === 0 ? indexOf(h.slice(9)) : -1; }
   function checkStep(s, mark) {
     var problems = [];
     Array.prototype.forEach.call(s.querySelectorAll('.form-row, .yf-zone__level'), function (row) {
@@ -179,33 +197,25 @@
     if (id === 'when' && !whenComplete()) problems.push({ field: s.querySelector('[data-yf-card]:not([disabled])'), msg: T.when });
     return problems;
   }
+  // A phone number as the order keeps it: the calling code in front, unless one was typed.
+  function phoneText(name) {
+    var f = form.querySelector('[name="' + name + '"]');
+    var v = f ? String(f.value || '').trim() : '';
+    if (!v || /^(\+|00)/.test(v.replace(/[\s().\/-]/g, ''))) return v;
+    var box = f.closest('.yf-phone'), sel = box ? box.querySelector('select.yf-cc') : null;
+    var o = sel && sel.selectedIndex > -1 ? sel.options[sel.selectedIndex] : null;
+    var dial = o ? o.getAttribute('data-dial') : '';
+    // The mark keeps the "+" before the digits on right-to-left pages.
+    return dial ? '\u200E+' + dial + ' ' + v.replace(/^0+/, '') : v;
+  }
   function summary(s) {
     var id = stepId(s), parts = [];
-    if (id === 'from') parts = [[val('billing_first_name'), val('billing_last_name')].join(' ').trim(), val('billing_phone')];
-    else if (id === 'to') parts = [val('shipping_first_name'), val('shipping_phone')];
+    if (id === 'from') parts = [[val('billing_first_name'), val('billing_last_name')].join(' ').trim(), phoneText('billing_phone')];
+    else if (id === 'to') parts = [val('shipping_first_name'), phoneText('shipping_phone')];
     else if (id === 'where') parts = [zoneLabel(), val('shipping_address_1')];
     else if (id === 'when') parts = [whenLabel()];
     else if (id === 'card') { var m = val('yf_gift_message'); parts = [m ? (m.length > 70 ? m.slice(0, 70) + '…' : m) : '—']; }
     return parts.filter(Boolean).join(' · ');
-  }
-  function setOpen(s, open) {
-    s.classList.toggle('is-open', open);
-    var edit = s.querySelector('[data-yf-edit]'), sum = s.querySelector('[data-yf-sum]');
-    var done = s.classList.contains('is-done');
-    if (edit) { edit.hidden = open || !done; edit.setAttribute('aria-expanded', open ? 'true' : 'false'); }
-    if (sum) { sum.hidden = open || !done; if (!open && done) sum.textContent = summary(s); }
-    var r = rail[stepId(s)];
-    if (r) { r.classList.toggle('is-current', open); r.classList.toggle('is-done', done && !open); }
-  }
-  function openStep(i, focus) {
-    steps.forEach(function (s, j) { setOpen(s, j === i); });
-    var s = steps[i];
-    if (!s) return;
-    if (focus) {
-      s.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-      var f = s.querySelector('input:not([type=hidden]):not([disabled]), select:not([disabled]), textarea, button[data-yf-card]:not([disabled])');
-      if (f) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } }, 300);
-    }
   }
   function showErr(s, problems) {
     var box = s.querySelector('[data-yf-step-err]');
@@ -213,50 +223,177 @@
     box.hidden = !problems.length;
     box.textContent = problems.length ? problems[0].msg : '';
   }
+  // The first step, up to `upto`, that is not complete yet (-1: none).
+  function firstGap(upto) {
+    for (var j = 0; j < Math.min(upto, steps.length); j++) { if (checkStep(steps[j], false).length) return j; }
+    return -1;
+  }
+  function drawRail() {
+    all.forEach(function (s, j) {
+      var r = rail[stepId(s)];
+      if (!r) return;
+      var on = j === cur;
+      r.classList.toggle('is-current', on);
+      r.classList.toggle('is-done', !on && s.classList.contains('is-done'));
+      r.classList.toggle('is-ahead', j > cur && !s.classList.contains('is-done'));
+      var a = r.querySelector('a');
+      if (!a) return;
+      if (on) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
+    });
+  }
+  // A rail that scrolls sideways (a phone) keeps the step in hand in view.
+  function railToCurrent(smooth) {
+    var li = cur !== -1 ? rail[stepId(all[cur])] : null;
+    if (!railBox || !li || railBox.scrollWidth <= railBox.clientWidth + 1) return;
+    var a = li.getBoundingClientRect(), b = railBox.getBoundingClientRect();
+    var d = (a.left + a.width / 2) - (b.left + b.width / 2);
+    if (Math.abs(d) < 2) return;
+    try { railBox.scrollBy({ left: d, behavior: smooth && !calm ? 'smooth' : 'auto' }); } catch (e) { railBox.scrollLeft += d; }
+  }
+  function drawReview() {
+    var box = pay ? pay.querySelector('[data-yf-review]') : null;
+    if (!box) return;
+    steps.forEach(function (s) {
+      var v = box.querySelector('[data-yf-review-row="' + stepId(s) + '"] [data-yf-review-v]');
+      if (v) v.textContent = summary(s) || '—';
+    });
+    box.hidden = false;
+  }
+  // Shows step i. how.push: add a history entry (prev: the step left);
+  // how.quiet: no scrolling or focus (the first draw).
+  function go(i, how) {
+    how = how || {};
+    if (i < 0 || i >= all.length) return;
+    var was = cur;
+    cur = i;
+    root.setAttribute('data-yf-dir', was !== -1 && i < was ? 'back' : 'fwd');
+    all.forEach(function (s, j) {
+      s.classList.toggle('is-current', j === i);
+      s.classList.toggle('is-open', j === i);
+    });
+    var s = all[i];
+    root.classList.toggle('is-at-pay', s === pay);
+    root.classList.toggle('is-later', i > 0);
+    Array.prototype.forEach.call(s.querySelectorAll('[data-yf-back]'), function (b) { b.hidden = i === 0; });
+    var payFoot = pay ? pay.querySelector('[data-yf-pay-foot]') : null;
+    if (payFoot) payFoot.hidden = all.length < 2;
+    if (s === pay) {
+      drawReview();
+      // The totals, once everything is in (zone, day and time can change them).
+      if (!paySeen) { paySeen = true; refresh(); }
+    }
+    drawRail();
+    railToCurrent(!how.quiet);
+    var title = s.querySelector('.yf-step__title');
+    live.textContent = fmt(T.stepOf, i + 1, all.length) + (title ? ' · ' + title.textContent.trim() : '');
+    if (how.push && window.history && window.history.pushState) {
+      // Same address (no #fragment: going back to one would blur the step's title).
+      try { window.history.pushState({ yfStep: stepId(s), yfPrev: was !== -1 ? stepId(all[was]) : '' }, '', window.location.href); } catch (e) { /* a sandboxed page */ }
+    }
+    if (how.quiet) return;
+    // The rail and the step under it come into view together (the step alone when the rail is hidden);
+    // the title above them too on a wide screen, and on a phone's first step (later ones fold it away).
+    var mark = railBox && railBox.getClientRects().length ? railBox : s;
+    var room = wide && wide.matches ? 0.45 : (i === 0 ? 0.6 : 0);
+    if (mark === railBox && intro && room && intro.getBoundingClientRect().height < window.innerHeight * room) mark = intro;
+    var top = mark.getBoundingClientRect().top;
+    var snap = parseFloat(window.getComputedStyle(mark).scrollMarginTop) || 96;
+    if (top < snap - 8 || top > window.innerHeight * 0.4) {
+      window.scrollTo({ top: Math.max(0, top + window.pageYOffset - snap), behavior: calm ? 'auto' : 'smooth' });
+    }
+    if (title) {
+      title.setAttribute('tabindex', '-1');
+      try { title.focus({ preventScroll: true }); } catch (e) { title.focus(); }
+    }
+  }
+  // Back: through the history when the step before is the entry before.
+  function back() {
+    if (cur <= 0) return;
+    var st = window.history.state;
+    if (st && st.yfStep === stepId(all[cur]) && st.yfPrev === stepId(all[cur - 1])) { window.history.back(); return; }
+    go(cur - 1, { push: true });
+  }
   steps.forEach(function (s, i) {
     var next = s.querySelector('[data-yf-next]');
     if (next) next.addEventListener('click', function () {
       var p = checkStep(s, true);
       showErr(s, p);
-      if (p.length) { if (p[0].field) p[0].field.focus(); return; }
+      if (p.length) { s.classList.remove('is-done'); drawRail(); if (p[0].field) p[0].field.focus(); return; }
       s.classList.add('is-done');
-      if (i + 1 < steps.length) openStep(i + 1, true);
-      else {
-        setOpen(s, false);
-        var pay = root.querySelector('[data-yf-step="pay"]');
-        if (pay) pay.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        if (rail.pay) rail.pay.classList.add('is-current');
-      }
       recap();
+      go(i + 1, { push: true });
     });
     var edit = s.querySelector('[data-yf-edit]');
-    if (edit) edit.addEventListener('click', function () { openStep(i, true); });
+    if (edit) edit.addEventListener('click', function () { go(i, { push: true }); });
     s.addEventListener('input', function () { showErr(s, []); });
+  });
+  // The last step's Continue leads to the review and payment.
+  var lastNext = steps.length ? steps[steps.length - 1].querySelector('[data-yf-next-t]') : null;
+  if (lastNext && pay && T.toPay) lastNext.textContent = T.toPay;
+  Array.prototype.forEach.call(root.querySelectorAll('[data-yf-back]'), function (b) { b.addEventListener('click', back); });
+  Array.prototype.forEach.call(root.querySelectorAll('[data-yf-goto]'), function (b) {
+    b.addEventListener('click', function () { var i = indexOf(b.getAttribute('data-yf-goto')); if (i !== -1) go(i, { push: true }); });
   });
   Object.keys(rail).forEach(function (k) {
     var a = rail[k].querySelector('a');
     if (!a) return;
     a.addEventListener('click', function (e) {
-      var i = -1;
-      steps.forEach(function (s, j) { if (stepId(s) === k) i = j; });
+      var i = indexOf(k);
       if (i === -1) return;
       e.preventDefault();
-      for (var j = 0; j < i; j++) if (checkStep(steps[j], false).length) { openStep(j, true); return; }
-      openStep(i, true);
+      if (i === cur) return;
+      // Never past a step that is not complete: stop there and say what is missing.
+      var gap = firstGap(i);
+      if (gap !== -1) {
+        steps[gap].classList.remove('is-done');
+        if (gap !== cur) go(gap, { push: true }); else drawRail();
+        showErr(steps[gap], checkStep(steps[gap], true));
+        return;
+      }
+      for (var j = 0; j < Math.min(i, steps.length); j++) steps[j].classList.add('is-done');
+      go(i, { push: true });
     });
   });
+  window.addEventListener('popstate', function (e) {
+    var st = e.state;
+    var i = st && st.yfStep ? indexOf(st.yfStep) : hashStep();
+    if (i === -1) return;
+    var gap = firstGap(i);
+    go(gap !== -1 ? gap : i);
+  });
   function startSteps() {
-    var first = -1;
-    steps.forEach(function (s, i) {
-      if (first === -1 && checkStep(s, false).length) first = i;
-      else if (first === -1) s.classList.add('is-done');
-    });
-    openStep(first === -1 ? steps.length - 1 : first, false);
+    var gap = firstGap(steps.length);
+    steps.forEach(function (s, i) { if (gap === -1 || i < gap) s.classList.add('is-done'); });
+    var start = gap === -1 ? steps.length - 1 : gap;
+    // A reload on a step's address comes back to it when the steps before are complete.
+    var h = hashStep();
+    if (h !== -1 && (gap === -1 || h <= gap)) start = h;
+    go(start, { quiet: true });
+    // The steps bring their own top into view; the browser's own scroll memory would fight it.
+    if (window.history && 'scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+    if (window.history && window.history.replaceState) {
+      try { window.history.replaceState({ yfStep: stepId(all[start]), yfPrev: '' }, '', window.location.href); } catch (e) { /* a sandboxed page */ }
+    }
   }
+  // An order WooCommerce turned down: back to the step with the field it names.
   if (window.jQuery) {
     window.jQuery(document.body).on('checkout_error', function () {
-      steps.forEach(function (s) { s.classList.add('is-open'); });
-      root.classList.add('has-errors');
+      var group = form.querySelector('.woocommerce-NoticeGroup-checkout');
+      var li = form.querySelector('.woocommerce-NoticeGroup-checkout li[data-id], .woocommerce-error li[data-id]');
+      var f = li ? document.getElementById(li.getAttribute('data-id')) : null;
+      var s = f ? f.closest('[data-yf-step]') : null;
+      if (!s || s === pay) return;
+      var problems = checkStep(s, true);
+      s.classList.remove('is-done');
+      var row = f.closest('.form-row');
+      if (row) row.classList.add('woocommerce-invalid');
+      // The step's own words when it can see the problem, WooCommerce's otherwise.
+      showErr(s, problems.length ? problems : [{ msg: li.textContent.trim() }]);
+      // One refusal, now said in its step: the note above would repeat it.
+      if (group && group.querySelectorAll('li').length === 1 && group.parentNode) group.parentNode.removeChild(group);
+      // WooCommerce is scrolling to its note; the step brings itself into view instead.
+      window.jQuery('html, body').stop(true);
+      go(indexOf(stepId(s)), { push: true });
     });
   }
 
@@ -269,7 +406,7 @@
   var zph = [T.chooseCtry, T.chooseCity, T.chooseArea];
   function zPath(depth) { var p = []; for (var i = 0; i <= (depth === undefined ? 2 : depth); i++) { if (!zsel[i] || !zsel[i].value) break; p.push(zsel[i].value); } return p.join('/'); }
   function zoneComplete() { var p = zPath(); return !!p && p.split('/').length >= 2 && !children(p).length; }
-  function zoneLabel() { var names = []; zsel.forEach(function (s, i) { if (s && s.value && i > 0) names.push(s.options[s.selectedIndex].text); }); return names.reverse().join(', '); }
+  function zoneLabel() { var names = []; zsel.forEach(function (s, i) { if (s && s.value && i > 0) names.push(s.options[s.selectedIndex].text); }); return names.reverse().join(T.sep || ', '); }
   function zoneLevel(depth) {
     var items = children(zPath(depth - 1));
     fill(zsel[depth], items, zph[depth], '');
@@ -348,7 +485,7 @@
     var d = W.map[dateIn.value];
     if (!d) return '';
     var s = slotIn ? (W.slots || []).filter(function (x) { return x.id === slotIn.value; })[0] : null;
-    return d.label + (s ? ', ' + s.label : '');
+    return d.label + (s ? (T.sep || ', ') + s.label : '');
   }
   function setCard(k) {
     W.mode = k;
@@ -550,7 +687,7 @@
       var b = el('button', 'yf-cal__d', String(d));
       b.type = 'button';
       b.setAttribute('data-date', date);
-      if (info) b.setAttribute('aria-label', info.label + (info.special ? ', ' + info.special : ''));
+      if (info) b.setAttribute('aria-label', info.label + (info.special ? (T.sep || ', ') + info.special : ''));
       var ok = !!(info && info.open);
       if (!ok) b.setAttribute('aria-disabled', 'true');
       if (info && info.special) { b.classList.add('is-special'); b.title = info.special + (info.specialFee ? ' ' + info.specialFee : ''); }

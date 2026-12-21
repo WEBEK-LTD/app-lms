@@ -790,7 +790,9 @@ function yf_delivery_step_close( $continue = true ) {
 			<p class="yf-step__err yf-notice yf-notice--error" data-yf-step-err role="alert" hidden></p>
 			<?php if ( $continue ) : ?>
 				<div class="yf-step__foot">
-					<button type="button" class="yf-btn yf-btn--dark" data-yf-next><?php esc_html_e( 'Continue', 'yalla-flora' ); ?></button>
+					<?php // The checkout script shows one step at a time and brings Back in from the second step on. ?>
+					<button type="button" class="yf-step__back" data-yf-back hidden><?php yf_e_icon( 'arrow-left', 18, 'yf-step__back-i' ); ?><span><?php esc_html_e( 'Back', 'yalla-flora' ); ?></span></button>
+					<button type="button" class="yf-btn yf-btn--dark yf-step__next" data-yf-next><span data-yf-next-t><?php esc_html_e( 'Continue', 'yalla-flora' ); ?></span><?php yf_e_icon( 'arrow-right', 18, 'yf-step__next-i' ); ?></button>
 				</div>
 			<?php endif; ?>
 		</div>

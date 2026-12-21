@@ -18,7 +18,9 @@
 .yf-co__rail li.is-done a{color:var(--yf-ink-2)}
 .yf-co__rail li+li::before{content:"";display:inline-block;inline-size:18px;block-size:1px;background:var(--yf-line);vertical-align:middle;margin-inline-end:var(--yf-s2)}
 .yf-co__rail li{display:flex;align-items:center}
-@media (max-width:599px){.yf-co__rail-t{display:none}.yf-co__rail li.is-current .yf-co__rail-t{display:inline}}
+/* A phone keeps the numbers and names the step in hand in one word; the long names stay for screen readers. */
+.yf-co__rail-s{display:none}
+@media (max-width:599px){.yf-co__rail-t{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}.yf-co__rail li.is-current .yf-co__rail-s{display:inline}}
 
 .yf-co__form{margin:0}
 .yf-co__grid{display:grid;gap:var(--yf-co-gap)}
@@ -50,6 +52,60 @@
 .yf-step.is-open{animation:yf-co-in var(--yf-dur) var(--yf-ease) both}
 @keyframes yf-co-in{from{opacity:.4}to{opacity:1}}
 .yf-step--pay{border-block-start:1px solid var(--yf-line);padding-block-end:0}
+
+/* ---------- one step at a time (checkout.js adds .is-wizard) ---------- */
+.yf-co.is-wizard .yf-step:not(.is-current){display:none!important}
+.yf-co.is-wizard .yf-step{border-block-start:0;padding-block-start:0;scroll-margin-top:calc(var(--yf-co-snap,112px) + var(--yf-co-bar,0px))}
+/* A new step brings the rail back into view right above it (on a wide screen the title too): clear of a sticky header (--yf-co-snap) and the admin bar. */
+.yf-co.is-wizard .yf-co__rail,.yf-co.is-wizard .yf-co__intro{scroll-margin-top:calc(var(--yf-co-snap,112px) + var(--yf-co-bar,0px))}
+.admin-bar .yf-co{--yf-co-bar:32px}
+@media (max-width:782px){.admin-bar .yf-co{--yf-co-bar:46px}}
+@media (max-width:600px){.admin-bar .yf-co{--yf-co-bar:0px}}
+/* On a phone the order comes after the step, so the rail sits right above the step in hand;
+   past the first step the title folds away and leaves the screen to them. */
+@media (max-width:899px){.yf-co.is-wizard .yf-co__aside{order:1}.yf-co.is-wizard.is-later .yf-co__intro>:not(.yf-co__rail){display:none}}
+/* The last step lists every answer: the recap beside it would say the same again. */
+.yf-co.is-wizard.is-at-pay .yf-co__recap{display:none}
+.yf-co.is-wizard .yf-step__sum,.yf-co.is-wizard .yf-step__edit{display:none!important}
+.yf-co.is-wizard .yf-step.is-current{animation:yf-co-step .62s var(--yf-ease) both}
+.yf-co.is-wizard[data-yf-dir="back"] .yf-step.is-current,[dir="rtl"] .yf-co.is-wizard .yf-step.is-current{animation-name:yf-co-step-back}
+[dir="rtl"] .yf-co.is-wizard[data-yf-dir="back"] .yf-step.is-current{animation-name:yf-co-step}
+@keyframes yf-co-step{from{opacity:0;transform:translate3d(44px,0,0)}}
+@keyframes yf-co-step-back{from{opacity:0;transform:translate3d(-44px,0,0)}}
+.yf-co.is-wizard .yf-step.is-current .yf-step__body>*{animation:yf-co-rise .6s var(--yf-ease) both}
+.yf-co.is-wizard .yf-step.is-current .yf-step__body>:nth-child(2){animation-delay:.07s}
+.yf-co.is-wizard .yf-step.is-current .yf-step__body>:nth-child(3){animation-delay:.14s}
+.yf-co.is-wizard .yf-step.is-current .yf-step__body>:nth-child(n+4){animation-delay:.21s}
+@keyframes yf-co-rise{from{opacity:0;transform:translate3d(0,14px,0)}}
+.yf-co.is-wizard .yf-co__rail li a{transition:color .4s var(--yf-ease),opacity .4s var(--yf-ease)}
+.yf-co.is-wizard .yf-co__rail li.is-ahead a{opacity:.62}
+@media (prefers-reduced-motion:reduce){.yf-co.is-wizard .yf-step.is-current,.yf-co.is-wizard .yf-step.is-current .yf-step__body>*{animation:none}}
+
+/* Back and Continue */
+.yf-step__foot{align-items:center;gap:var(--yf-s3);flex-wrap:wrap}
+.yf-step__foot[hidden],.yf-step__back[hidden]{display:none!important}
+.yf-step__next{margin-inline-start:auto}
+.yf-step__next-i,.yf-step__back-i{flex:none;transition:transform .35s var(--yf-ease)}
+.yf-step__next:hover .yf-step__next-i{transform:translateX(3px)}
+.yf-step__back{display:inline-flex;align-items:center;gap:8px;min-block-size:48px;padding-block:8px;padding-inline:8px 16px;border:0;border-radius:999px;background:transparent;color:var(--yf-ink-2);font:600 var(--yf-fs-sm)/1.1 var(--yf-font-body);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .3s var(--yf-ease),background-color .3s var(--yf-ease)}
+.yf-step__back:hover{color:var(--yf-ink);background:color-mix(in srgb,var(--yf-ink) 6%,transparent)}
+.yf-step__back:focus-visible{outline:none;box-shadow:var(--yf-focus)}
+.yf-step__back:hover .yf-step__back-i{transform:translateX(-3px)}
+[dir="rtl"] .yf-step__next-i,[dir="rtl"] .yf-step__back-i{transform:scaleX(-1)}
+[dir="rtl"] .yf-step__next:hover .yf-step__next-i{transform:scaleX(-1) translateX(3px)}
+[dir="rtl"] .yf-step__back:hover .yf-step__back-i{transform:scaleX(-1) translateX(-3px)}
+.yf-step__foot--pay{justify-content:flex-start;padding-block-start:var(--yf-s2)}
+
+/* The answers so far, at the top of the last step */
+.yf-co__review{display:grid;margin:0;padding-block:4px;border-radius:var(--yf-radius,16px);background:var(--yf-paper-3);overflow:hidden}
+.yf-co__review[hidden]{display:none}
+.yf-co__review-row{display:grid;grid-template-columns:minmax(70px,max-content) minmax(0,1fr) auto;align-items:center;gap:var(--yf-s3);padding:11px 16px}
+.yf-co__review-row+.yf-co__review-row{border-block-start:1px solid var(--yf-line)}
+.yf-co__review-k{font-size:var(--yf-fs-xs);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--yf-ink-3)}
+[lang^="ar"] .yf-co__review-k{letter-spacing:0;text-transform:none;font-size:var(--yf-fs-sm)}
+.yf-co__review-v{min-inline-size:0;font-size:var(--yf-fs-sm);line-height:1.45;color:var(--yf-ink);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.yf-co__review-edit{border:0;background:none;padding:8px 4px;font:600 var(--yf-fs-xs)/1 var(--yf-font-body);color:var(--yf-rose);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.yf-co__review-edit:focus-visible{outline:none;box-shadow:var(--yf-focus);border-radius:6px}
 
 /* ---------- fields (WooCommerce rows in the theme's kraft look) ---------- */
 .yf-co__set{display:grid;gap:var(--yf-s4)}

@@ -455,6 +455,8 @@ html[dir="rtl"] .rb-co .yf-co__rail-no { font-style: normal; font-weight: 700; }
 .rb-co .yf-co__rail li.is-current a::after { opacity: 1; animation: rb-sheen 3.2s linear infinite; }
 .rb-co .yf-co__rail li.is-current .yf-co__rail-no, .rb-co .yf-co__rail li.is-done .yf-co__rail-no { color: #fff; }
 .rb-co .yf-co__rail li.is-done a { opacity: .92; }
+/* Ruban's header scrolls away: a new step can bring the ribbon close to the top. */
+.rb-co { --yf-co-snap: 24px; }
 
 /* Steps, fields, choices. */
 .rb-co .yf-co__grid { gap: clamp(28px, 4vw, 64px); }
@@ -947,9 +949,10 @@ html[dir="rtl"] .rb .yf-mk-goal.is-done .yf-mk-goal__text { font-style: normal; 
 	.rb-bk__card { padding: 20px; }
 	.rb-gift { padding: 24px 22px 16px; }
 	.rb-void { padding-top: 40px; }
-	.rb-co .yf-co__rail-t { display: none; }
-	.rb-co .yf-co__rail li.is-current { flex: 3 1 0; }
-	.rb-co .yf-co__rail li.is-current .yf-co__rail-t { display: block; }
+	.rb-co .yf-co__rail a > .yf-co__rail-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+	.rb-co .yf-co__rail li { flex: 0 0 auto; }
+	.rb-co .yf-co__rail li.is-current { flex: 1 1 auto; }
+	.rb-co .yf-co__rail li.is-current .yf-co__rail-s { display: block; white-space: nowrap; }
 	.rb-co .yf-co__rail a { padding: 0 14px 0 18px; height: 46px; }
 	.rb-co .yf-step { padding: 20px 18px; border-radius: 22px; }
 	.rb-co .yf-step__no { font-size: 36px !important; min-width: 32px; }

@@ -14945,3 +14945,7 @@ msgstr ""
 #: inc/modules/demo/admin.php:543
 msgid "Back to the templates"
 msgstr ""
+
+#: inc/modules/delivery/checkout.php woocommerce/checkout/form-checkout.php
+msgid "Back"
+msgstr ""
