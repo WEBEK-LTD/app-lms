@@ -50,8 +50,6 @@ function yf_rb_pg_js_config() {
 			/* translators: 1: characters typed, 2: the most allowed ("68 / 250") */
 			'count'  => __( '%1$s / %2$s', 'yalla-flora' ),
 			'saved'  => __( 'Saved for the checkout', 'yalla-flora' ),
-			'step'   => __( 'Step', 'yalla-flora' ),
-			'copied' => __( 'Copied', 'yalla-flora' ),
 		),
 	);
 	if ( function_exists( 'is_product' ) && is_product() ) {

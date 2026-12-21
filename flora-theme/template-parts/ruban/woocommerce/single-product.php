@@ -66,6 +66,7 @@ while ( have_posts() ) :
 				<?php endif; ?>
 			</div>
 			<div class="summary entry-summary rb-pd__info">
+				<span class="rb-anchor rb-pd__a3m" data-rb-anchor="pd:3" aria-hidden="true"></span>
 				<?php do_action( 'woocommerce_single_product_summary' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook. ?>
 			</div>
 		</div>

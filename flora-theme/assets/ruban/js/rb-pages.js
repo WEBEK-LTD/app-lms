@@ -182,6 +182,17 @@
     });
   }
 
+  // ---------- thank-you: the bow ties, then the ribbon unties to show the number ----------
+  function untie() {
+    var box = $('[data-rb-untie]');
+    if (!box) return;
+    if (reduced) { box.classList.add('is-untied'); return; }
+    var bow = $('[data-rb-bow]', box), done = false;
+    function go() { if (done) return; done = true; w.setTimeout(function () { box.classList.add('is-untied'); }, 500); }
+    if (bow) bow.addEventListener('rb:tied', go);
+    w.setTimeout(go, 2600); // Without the engine (or offscreen), it unties anyway.
+  }
+
   ready(function () {
     views();
     buybar();
@@ -191,5 +202,6 @@
     basketFollows();
     rails();
     loose();
+    untie();
   });
 })(window, document);

@@ -588,6 +588,70 @@ msgstr[3] "%s هدايا، جاهزة {للربط}"
 msgstr[4] "%s هدية، جاهزة {للربط}"
 msgstr[5] "%s هدية، جاهزة {للربط}"
 
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "Your order is {received}"
+msgstr "وصلنا {طلبك}"
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "Not paid"
+msgstr "لم يُدفع"
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "The payment {didn’t go through}"
+msgstr "لم {يتم الدفع}"
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "Your bank declined the payment, so the order is not confirmed yet. You can try again."
+msgstr "رفض مصرفك الدفع، لذلك لم يُؤكَّد الطلب بعد. يمكنك المحاولة مرة أخرى."
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "Pay again"
+msgstr "ادفع مرة أخرى"
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "Received: we have your order and your card."
+msgstr "تم الاستلام: وصلنا طلبك وبطاقتك."
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "Prepared: a florist ties the bouquet on the day it leaves."
+msgstr "قيد التحضير: ينسّق أحد بائعي الزهور الباقة في يوم خروجها."
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "Out for delivery: on its way, by hand."
+msgstr "قيد التوصيل: في الطريق، يُحمل باليد."
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "Delivered: at the door."
+msgstr "تم التسليم: عند الباب."
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "Tied and on its way to {%s}"
+msgstr "رُبطت وهي في طريقها إلى {%s}"
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "Tied and on its {way}"
+msgstr "رُبطت وهي {في الطريق}"
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "We have your order and your card. We write the card by hand and tell you when the flowers leave."
+msgstr "وصلنا طلبك وبطاقتك. نكتب البطاقة باليد ونخبرك حين تخرج الورود."
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "A copy is on its way to %s."
+msgstr "نسخة في طريقها إلى %s."
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "What happens next"
+msgstr "ما يحدث بعد ذلك"
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "Follow the order"
+msgstr "تتبّع الطلب"
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "Send more flowers"
+msgstr "أرسل ورودًا أخرى"
+
 #: template-parts/ruban/woocommerce/single-product.php
 msgid "Other views"
 msgstr "صور أخرى"

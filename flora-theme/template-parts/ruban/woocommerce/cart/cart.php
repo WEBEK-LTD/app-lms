@@ -35,6 +35,7 @@ $rb_runs  = yf_on( 'ruban.ribbon' ) ? wp_json_encode( array( 'bk' => array( 'not
 	</header>
 	<div class="rb-bk__grid">
 		<div class="rb-bk__main">
+			<span class="rb-anchor rb-bk__am" data-rb-anchor="bk:1.5" aria-hidden="true"></span>
 			<form class="woocommerce-cart-form rb-bk__form" action="<?php echo esc_url( wc_get_cart_url() ); ?>" method="post" data-yf-cart-form>
 				<?php do_action( 'woocommerce_before_cart_table' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook. ?>
 				<?php do_action( 'yf_cart_before_items' ); ?>
@@ -83,7 +84,7 @@ $rb_runs  = yf_on( 'ruban.ribbon' ) ? wp_json_encode( array( 'bk' => array( 'not
 								?>
 								<p class="rb-bk__unit product-price"><span class="screen-reader-text"><?php esc_html_e( 'Price', 'yalla-flora' ); ?></span><?php echo apply_filters( 'woocommerce_cart_item_price', WC()->cart->get_product_price( $_product ), $cart_item, $cart_item_key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce markup and hook. ?></p>
 							</div>
-							<div class="rb-bk__qty product-quantity">
+							<div class="rb-bk__qty product-quantity" data-rb-ignore>
 								<?php
 								$product_quantity = woocommerce_quantity_input(
 									array(

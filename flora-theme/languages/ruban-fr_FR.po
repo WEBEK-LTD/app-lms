@@ -556,6 +556,70 @@ msgid_plural "%s gifts, ready to {tie}"
 msgstr[0] "%s cadeau, prêt à {nouer}"
 msgstr[1] "%s cadeaux, prêts à {nouer}"
 
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "Your order is {received}"
+msgstr "Votre commande est {reçue}"
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "Not paid"
+msgstr "Non payée"
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "The payment {didn’t go through}"
+msgstr "Le paiement {n’est pas passé}"
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "Your bank declined the payment, so the order is not confirmed yet. You can try again."
+msgstr "Votre banque a refusé le paiement : la commande n’est pas encore confirmée. Vous pouvez réessayer."
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "Pay again"
+msgstr "Payer à nouveau"
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "Received: we have your order and your card."
+msgstr "Reçue : nous avons votre commande et votre carte."
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "Prepared: a florist ties the bouquet on the day it leaves."
+msgstr "Préparée : un fleuriste noue le bouquet le jour de son départ."
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "Out for delivery: on its way, by hand."
+msgstr "En livraison : en route, porté à la main."
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "Delivered: at the door."
+msgstr "Livré : à la porte."
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "Tied and on its way to {%s}"
+msgstr "Noué, et en route pour {%s}"
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "Tied and on its {way}"
+msgstr "Noué, et {en route}"
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "We have your order and your card. We write the card by hand and tell you when the flowers leave."
+msgstr "Nous avons votre commande et votre carte. Nous écrivons la carte à la main et vous prévenons quand les fleurs partent."
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "A copy is on its way to %s."
+msgstr "Une copie part à l’adresse %s."
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "What happens next"
+msgstr "La suite"
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "Follow the order"
+msgstr "Suivre la commande"
+
+#: template-parts/ruban/woocommerce/checkout/thankyou.php
+msgid "Send more flowers"
+msgstr "Envoyer d’autres fleurs"
+
 #: template-parts/ruban/woocommerce/single-product.php
 msgid "Other views"
 msgstr "Autres vues"
