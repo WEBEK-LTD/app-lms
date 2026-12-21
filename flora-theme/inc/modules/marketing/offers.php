@@ -508,6 +508,25 @@ function yf_offers_free_rates( $rates, $package = array() ) {
 add_filter( 'woocommerce_package_rates', 'yf_offers_free_rates', 100, 2 );
 
 /**
+ * Whether the area the visitor chose already delivers this basket for
+ * nothing (its own "free over" amount is reached and no slot or special-day
+ * fee is added), so the band does not ask for more to get free delivery.
+ *
+ * @return bool
+ */
+function yf_offers_zone_ships_free() {
+	if ( ! function_exists( 'yf_delivery_on' ) || ! yf_delivery_on() || ! function_exists( 'yf_delivery_selection' ) || ! function_exists( 'yf_delivery_quote' ) || ! function_exists( 'WC' ) || ! WC()->cart ) {
+		return false;
+	}
+	$sel = yf_delivery_selection();
+	if ( '' === $sel['zone'] ) {
+		return false;
+	}
+	$q = yf_delivery_quote( $sel, (float) WC()->cart->get_cart_contents_total() );
+	return $q['ok'] && $q['cost'] <= 0.004;
+}
+
+/**
  * Progress entries for the cart band: free delivery and the next spend step.
  *
  * @param array $lines Cart lines.
@@ -523,10 +542,14 @@ function yf_offers_progress( array $lines ) {
 		if ( 'freeship' === $o['kind'] ) {
 			$min  = yf_marketing_from_base( $o['min_subtotal'] );
 			$need = max( 0, $min - $scope['total'] );
+			if ( $need > 0.004 && yf_offers_zone_ships_free() ) {
+				// The chosen area already delivers this basket for nothing: no amount to chase.
+				$need = 0;
+			}
 			$out[] = array(
 				'kind' => 'freeship',
 				'id'   => $id,
-				'pct'  => $min > 0 ? min( 1, $scope['total'] / $min ) : 1,
+				'pct'  => $need <= 0.004 || $min <= 0 ? 1 : min( 1, $scope['total'] / $min ),
 				'need' => $need,
 				'done' => $need <= 0.004,
 				'text' => $need <= 0.004
