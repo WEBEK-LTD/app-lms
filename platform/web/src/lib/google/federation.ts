@@ -8,8 +8,8 @@ import type { PlatformClaims } from "./platform-keys";
  * platform as its own OpenID Connect issuer (lib/google/platform-keys.ts):
  *
  * 1. The platform signs a 5-minute ES256 assertion: `iss` its issuer,
- *    `sub` who asks (`push-sender` or `firebase-apps`, the only two the
- *    provider's attribute condition lets in), `aud` the provider.
+ *    `sub` who asks (`push-sender`, `firebase-apps` or, 283.11,
+ *    `play-publisher`, the only ones the provider's attribute condition lets in), `aud` the provider.
  * 2. Google's Security Token Service exchanges it for a federated token.
  * 3. The IAM credentials API gives the service account's access token for
  *    it (an hour), to the scopes asked.
@@ -21,7 +21,7 @@ import type { PlatformClaims } from "./platform-keys";
  * the provider off in Google Cloud stops it at once.
  */
 
-export const WIF_SUBJECTS = { push: "push-sender", apps: "firebase-apps" } as const;
+export const WIF_SUBJECTS = { push: "push-sender", apps: "firebase-apps", play: "play-publisher" } as const;
 export type WifSubject = (typeof WIF_SUBJECTS)[keyof typeof WIF_SUBJECTS];
 
 export const CLOUD_PLATFORM_SCOPE = "https://www.googleapis.com/auth/cloud-platform";

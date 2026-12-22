@@ -1,14 +1,19 @@
 import { createPrivateKey } from "node:crypto";
 import type { App, PublishingRequest } from "../data/types";
+import { sharedPlayOn, type SharedPlayApp } from "./play-shared";
 import { googleAccessToken, RolloutError } from "./rollout";
 
 /**
  * 283.7 Google Play's automatic updates, for every app, whoever published it.
  * The first release is sent by hand (by the client, or by our team through
- * the invitation), as Google asks. Once Google approved it, the client
- * connects Google Play once (the service account's JSON key, the same one
- * Setup › Publishing keeps) and every build after it is uploaded and sent to
- * Google's review by itself (build/scripts/android.sh). Shown on Publishing.
+ * the invitation), as Google asks. After it, every build is uploaded and
+ * sent to Google's review by itself (build/scripts/android.sh) once Google
+ * Play is connected:
+ * - "I'll publish it myself": by the client, once, with the service
+ *   account's JSON key (the same one Setup › Publishing keeps);
+ * - "Publish it for me": by our team, with Yallapp's own account (283.11,
+ *   lib/publishing/play-shared.ts). The client does nothing.
+ * Shown on Publishing.
  */
 
 /** The app is on Google Play: our team marked it live, or a release went out to production. */
@@ -16,17 +21,16 @@ export function onGooglePlay(app: Pick<App, "rollout">, request: Pick<Publishing
   return request?.android.status === "live" || Boolean(app.rollout?.android);
 }
 
-/** "on": connected. "connect": on Google Play, not connected (the thing to do now). "first": before the first release is approved, or not known. */
-export type PlayAutoState = "on" | "connect" | "first";
+/**
+ * "on": connected with the client's key. "shared": connected with Yallapp's account. "team": our team connects it, the client
+ * waits. "connect": on Google Play, for the client to connect now. "first": before the first release is approved, or not known.
+ */
+export type PlayAutoState = "on" | "shared" | "team" | "connect" | "first";
 
-export function playAutoState(app: Pick<App, "googlePlayKeyEncrypted" | "rollout">, request: Pick<PublishingRequest, "android"> | null): PlayAutoState {
+export function playAutoState(app: SharedPlayApp & Pick<App, "rollout">, request: Pick<PublishingRequest, "mode" | "android"> | null, account?: string | null): PlayAutoState {
   if (app.googlePlayKeyEncrypted) return "on";
+  if (app.publishingMode === "managed") return sharedPlayOn(app, request, account) ? "shared" : "team";
   return onGooglePlay(app, request) ? "connect" : "first";
-}
-
-/** An app our team publishes, on Google Play already, whose updates don't go there by themselves yet. */
-export function teamUploadsUpdates(app: Pick<App, "googlePlayKeyEncrypted" | "publishingMode" | "rollout">, request: Pick<PublishingRequest, "android"> | null): boolean {
-  return app.publishingMode === "managed" && playAutoState(app, request) === "connect";
 }
 
 export type PlayKeyCheck = "ok" | "key_refused" | "api_off" | "no_access" | "not_found" | "unreachable";
@@ -56,10 +60,7 @@ function usable(serviceAccountJson: string): boolean {
   }
 }
 
-/**
- * Asks Google whether the key opens this app: signs in, then opens an edit
- * on it and throws the edit away, so nothing changes on Google Play.
- */
+/** Asks Google whether the key opens this app: signs in, then checkPlayAccess. */
 export async function checkPlayKey(fetcher: typeof fetch, serviceAccountJson: string, packageName: string, now: Date): Promise<PlayKeyCheck> {
   if (!usable(serviceAccountJson)) return "key_refused";
   let token: string;
@@ -68,7 +69,15 @@ export async function checkPlayKey(fetcher: typeof fetch, serviceAccountJson: st
   } catch (error) {
     return error instanceof RolloutError ? "key_refused" : "unreachable";
   }
-  const edits = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${encodeURIComponent(packageName)}/edits`;
+  return checkPlayAccess(fetcher, token, packageName);
+}
+
+/**
+ * Whether this token opens the app on Google Play: opens an edit on it and
+ * throws the edit away, so nothing changes there.
+ */
+export async function checkPlayAccess(fetcher: typeof fetch, token: string, packageName: string, api = "https://androidpublisher.googleapis.com"): Promise<Exclude<PlayKeyCheck, "key_refused">> {
+  const edits = `${api}/androidpublisher/v3/applications/${encodeURIComponent(packageName)}/edits`;
   const headers = { authorization: `Bearer ${token}`, "content-type": "application/json" };
   try {
     const response = await fetcher(edits, { method: "POST", headers, body: "{}", signal: AbortSignal.timeout(15_000) });

@@ -1771,6 +1771,42 @@ and nothing calls Google.
       Yallapp's Firebase receive pushes from Phase 2 (straight to Apple
       with the client's APNs key), with no step for the team.
 
+## 7z8b. Yallapp's own Google Play account (283.11)
+
+For clients who choose "Publish it for me": one service account of
+Yallapp's uploads their updates, so they make no key. It has no key either:
+the platform signs in as in 7z8, whose steps 1, 3, 4 and 6 come first. Until
+the variable of step 2 is set, nothing changes: the team uploads by hand.
+
+- [ ] **1. The account,** in Cloud Shell (it gets no role in Google Cloud;
+      what it may do is given in each client's Play Console):
+      ```bash
+      H=yallapp-firebase
+      HN=$(gcloud projects describe "$H" --format='value(projectNumber)')
+      POOL=projects/$HN/locations/global/workloadIdentityPools/yallapp-platform
+      PLAY=yallapp-play-publisher@$H.iam.gserviceaccount.com
+      gcloud services enable androidpublisher.googleapis.com --project="$H"
+      gcloud iam service-accounts create yallapp-play-publisher --project="$H" --display-name="Yallapp Play publisher"
+      gcloud iam workload-identity-pools providers update-oidc platform --project="$H" --location=global \
+        --workload-identity-pool=yallapp-platform \
+        --attribute-condition="assertion.sub == 'push-sender' || assertion.sub == 'firebase-apps' || assertion.sub == 'play-publisher'"
+      gcloud iam service-accounts add-iam-policy-binding "$PLAY" --project="$H" \
+        --role=roles/iam.workloadIdentityUser --member="principal://iam.googleapis.com/$POOL/subject/play-publisher"
+      echo "GOOGLE_PLAY_SERVICE_ACCOUNT=$PLAY"
+      ```
+- [ ] **2. The printed line in Netlify** (Site configuration › Environment
+      variables; not a secret). Redeploy.
+- [ ] **3. One client first.** Send the app's first release by hand, then in
+      Admin › Publishing, on its Google Play card: invite the email shown in
+      the client's Play Console (that app only, the three permissions), press
+      **Check and connect**, and start a build. Not known until then: that a
+      team member with Admin in the client's account may invite it, and that
+      the second release reaches Google's review by itself.
+- [ ] **4. Every other client** of "Publish it for me", the same way, once each.
+
+If something looks wrong, `gcloud iam service-accounts disable "$PLAY"`
+stops it for every client at once.
+
 ## 8. Accounts the remaining roadmap steps wait on
 
 | Step | What we need |

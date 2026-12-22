@@ -10,18 +10,28 @@ import { KitCallout, KitSection, KitStatus } from "@/components/studio-page";
 import { initialFormState } from "@/lib/forms";
 import type { PlayAutoState } from "@/lib/publishing/play-auto";
 
+const TEXT = {
+  on: "publishing.auto.textOn",
+  shared: "publishing.auto.textShared",
+  team: "publishing.auto.textTeam",
+  connect: "publishing.auto.textConnect",
+  first: "publishing.auto.textFirst",
+} as const;
+
 /**
  * 283.7 Google Play's automatic updates, on Publishing for every app: how it
  * works in three steps (the first release approved, connected once, every
  * change by itself), the numbered steps of the key, and the key itself.
  */
-export function PlayAuto({ state, account }: { state: PlayAutoState; account: string | null }) {
+export function PlayAuto({ state, account, released = false }: { state: PlayAutoState; account: string | null; released?: boolean }) {
   const t = useDashT();
   const [result, action] = useActionState(connectPlayAction, initialFormState);
   const on = state === "on";
+  // 283.11 Our team publishes it: with Yallapp's own account, so there is nothing for the client to make or upload.
+  const ours = state === "team" || state === "shared";
   const how = [
-    { title: t("publishing.auto.how1"), text: t("publishing.auto.how1Text"), done: state === "connect" },
-    { title: t("publishing.auto.how2"), text: t("publishing.auto.how2Text"), done: false },
+    { title: t("publishing.auto.how1"), text: t(ours ? "publishing.auto.team1Text" : "publishing.auto.how1Text"), done: state === "connect" || released },
+    { title: t(ours ? "publishing.auto.team2" : "publishing.auto.how2"), text: t(ours ? "publishing.auto.team2Text" : "publishing.auto.how2Text"), done: false },
     { title: t("publishing.auto.how3"), text: t("publishing.auto.how3Text"), done: false },
   ];
   const error = result.errors?.googlePlayFile;
@@ -29,11 +39,11 @@ export function PlayAuto({ state, account }: { state: PlayAutoState; account: st
     <KitSection
       titleId="h-play-auto"
       title={t("publishing.auto.title")}
-      description={t(on ? "publishing.auto.textOn" : state === "connect" ? "publishing.auto.textConnect" : "publishing.auto.textFirst")}
-      actions={<KitStatus tone={on ? "success" : state === "connect" ? "warn" : "neutral"}>{t(on ? "publishing.auto.on" : "publishing.auto.off")}</KitStatus>}
+      description={t(TEXT[state])}
+      actions={<KitStatus tone={on || state === "shared" ? "success" : state === "connect" ? "warn" : "neutral"}>{t(on || state === "shared" ? "publishing.auto.on" : state === "team" ? "publishing.auto.team" : "publishing.auto.off")}</KitStatus>}
       data-play-auto={state}
     >
-      {on ? null : (
+      {on || state === "shared" ? null : (
         <ol className="m-0 grid list-none gap-3 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))]">
           {how.map((step, i) => (
             <li key={step.title} className="flex gap-3 rounded-2xl bg-(--sp-soft) p-4" data-done={step.done ? "" : undefined}>
@@ -58,7 +68,8 @@ export function PlayAuto({ state, account }: { state: PlayAutoState; account: st
           </bdi>
         </KitCallout>
       ) : null}
-      <PlayKeySteps open={state === "connect"} upload="publishing.auto.step5" />
+      {ours ? null : <PlayKeySteps open={state === "connect"} upload="publishing.auto.step5" />}
+      {ours ? null : (
       <form action={action} className="flex flex-col gap-4">
         <FormMessage message={result.message} ok={result.ok} />
         <div className="flex flex-col gap-1.5">
@@ -95,6 +106,7 @@ export function PlayAuto({ state, account }: { state: PlayAutoState; account: st
           ) : null}
         </div>
       </form>
+      )}
     </KitSection>
   );
 }

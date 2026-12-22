@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { savePublishingTeamNotesAction, updatePublishingTrackAction } from "@/app/actions/admin-publishing";
+import { connectSharedPlayAction, savePublishingTeamNotesAction, updatePublishingTrackAction } from "@/app/actions/admin-publishing";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import type { PublishingStore } from "@/lib/data/types";
 import { initialFormState } from "@/lib/forms";
@@ -136,6 +136,69 @@ export function TeamNotesForm({ appId, current, disabled }: { appId: string; cur
           <SubmitButton variant="secondary" className="h-9 px-3 text-sm" pendingText="Saving…">
             Save notes
           </SubmitButton>
+        </div>
+      )}
+    </form>
+  );
+}
+
+/**
+ * 283.11 Yallapp's own Google Play account on the client's app: the one step
+ * the team adds when it sends the first release, so every later build goes to
+ * Google Play by itself.
+ */
+export function SharedPlayForm({
+  appId,
+  account,
+  packageName,
+  connected,
+  since,
+  due,
+  disabled,
+}: {
+  appId: string;
+  account: string;
+  packageName: string | null;
+  connected: boolean;
+  since: string | null;
+  /** The app is on Google Play and not connected: the thing to do now. */
+  due: boolean;
+  disabled: boolean;
+}) {
+  const [state, action] = useActionState(connectSharedPlayAction, initialFormState);
+  return (
+    <form action={action} className="flex flex-col gap-2 rounded-lg bg-ivory p-3 text-sm" data-shared-play={connected ? "on" : due ? "due" : "off"}>
+      <input type="hidden" name="appId" value={appId} />
+      <strong>Automatic updates {connected ? "· connected" : due ? "· to connect now" : "· not connected"}</strong>
+      {connected ? (
+        <p className="m-0 text-muted">
+          Every build goes to Google Play by itself with Yallapp&apos;s account{since ? `, since ${since}` : ""}.
+        </p>
+      ) : (
+        <>
+          <p className="m-0 text-muted">After the first release, once per client. In the client&apos;s Play Console:</p>
+          <ol className="m-0 flex list-decimal flex-col gap-1 ps-5">
+            <li>
+              Users and permissions › Invite new users, with this email: <bdi className="font-semibold break-all select-all">{account}</bdi>
+            </li>
+            <li>
+              App permissions › add {packageName ? <bdi className="font-semibold break-all">{packageName}</bdi> : "this app"} only, with: Release to production, exclude devices, and use Play App Signing; Release apps to testing tracks; Manage store presence. No account permissions.
+            </li>
+            <li>Invite user, then check here.</li>
+          </ol>
+        </>
+      )}
+      <FormMessage message={state.message} ok={state.ok} />
+      {disabled ? null : (
+        <div className="flex flex-wrap gap-2">
+          <SubmitButton variant="secondary" className="h-9 px-3 text-sm" name="intent" value="connect" pendingText="Asking Google…" pendingFor={{ name: "intent", value: "connect" }}>
+            {connected ? "Check again" : "Check and connect"}
+          </SubmitButton>
+          {connected ? (
+            <button type="submit" name="intent" value="disconnect" className="min-h-9 cursor-pointer border-0 bg-transparent px-2 text-sm font-semibold text-danger hover:underline">
+              Disconnect
+            </button>
+          ) : null}
         </div>
       )}
     </form>

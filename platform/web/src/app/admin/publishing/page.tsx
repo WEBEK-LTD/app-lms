@@ -43,7 +43,10 @@ import {
   trackOf,
 } from "@/lib/publishing/steps";
 import { SmtpMissingNotice } from "../smtp-notice";
-import { TeamNotesForm, TrackForm } from "./forms";
+import { SharedPlayForm, TeamNotesForm, TrackForm } from "./forms";
+import { onGooglePlay } from "@/lib/publishing/play-auto";
+import { sharedPlayOn } from "@/lib/publishing/play-shared";
+import { yallappPlayAccount } from "@/lib/env";
 import { usesYallappFirebase } from "@/lib/firebase/mode";
 import { AdminTitle } from "@/app/admin/title";
 import { EmptyRow, tabClass, tabsBox } from "@/app/admin/kit";
@@ -435,6 +438,7 @@ function RequestDetail({
           <p className="m-0 text-xs text-muted">A note goes to the client on their Publishing page and in the status email.</p>
           {requestStores(request).map((which) => {
             const track = trackOf(request, which);
+            const playAccount = yallappPlayAccount();
             return (
               <div key={which} className="flex flex-col gap-3 rounded-xl border border-line p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -456,6 +460,18 @@ function RequestDetail({
                   disabled={!mayManage}
                   current={{ status: track.status, note: track.note ?? "", storeUrl: track.storeUrl ?? "", rejection: track.rejection ?? "" }}
                 />
+                {/* 283.11 Updates by themselves with Yallapp's account; an app with a key of its client's own uses that. */}
+                {which === "android" && playAccount && app && !app.googlePlayKeyEncrypted && request.mode === "managed" ? (
+                  <SharedPlayForm
+                    appId={request.appId}
+                    account={playAccount}
+                    packageName={app.androidPackage}
+                    connected={sharedPlayOn(app, request, playAccount)}
+                    since={track.shared ? formatDateTime(new Date(track.shared.at)) : null}
+                    due={onGooglePlay(app, request)}
+                    disabled={!mayManage}
+                  />
+                ) : null}
                 {track.checkedAt && track.storeState ? (
                   <p className="m-0 text-xs text-muted">
                     App Store Connect: {track.storeState} · read {formatDateTime(track.checkedAt)}

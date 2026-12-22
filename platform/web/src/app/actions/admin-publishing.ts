@@ -11,6 +11,9 @@ import type { FormState } from "@/lib/forms";
 import { notifyPublishingStatus } from "@/lib/publishing/service";
 import { iosSideEnded } from "@/lib/publishing/review-mode";
 import { isMoreStore, PUBLISHING_STATUS_LABEL, requestStores, STORE_TITLE, trackChangeProblems, trackOf } from "@/lib/publishing/steps";
+import { checkPlayAccess } from "@/lib/publishing/play-auto";
+import { packageHolder } from "@/lib/publishing/play-shared";
+import { sharedPlayAccess } from "@/lib/publishing/play-shared-env";
 import { noteMilestones } from "@/lib/milestones/record";
 import { sampleTotal } from "@/lib/samples/lists";
 
@@ -112,4 +115,54 @@ export async function savePublishingTeamNotesAction(_: FormState, formData: Form
   });
   revalidatePath("/admin/publishing");
   return { ok: true, message: "Notes saved.", values: { teamNotes } };
+}
+
+/** 283.11 What Google said about Yallapp's account on the client's app, and what the team does next. */
+const SHARED_PLAY_TEXT = {
+  ok: "Connected. Every new build of this app now goes to Google Play by itself.",
+  no_access: "Google says the account has no access to this app yet. Invite it in the client's Play Console (Users and permissions) with the three permissions, then check again. Google can take a while to apply them.",
+  not_found: "Google Play doesn't know this package yet. Send the first release by hand in the client's Play Console, then check again.",
+  api_off: "The Google Play Android Developer API is off in Yallapp's Google Cloud project. Turn it on, then check again.",
+  unreachable: "Google couldn't be reached just now, or didn't sign Yallapp's account in. Check again in a few minutes.",
+} as const;
+
+/**
+ * 283.11 Connects an app our team publishes to Yallapp's own Google Play
+ * account, once Google says the account opens this very package; or
+ * disconnects it. From then on its builds go to Google Play by themselves.
+ */
+export async function connectSharedPlayAction(_: FormState, formData: FormData): Promise<FormState> {
+  const { admin, store, request } = await requestFrom(formData);
+  const app = request ? await store.getAppById(request.appId) : null;
+  if (!request || !app || request.mode !== "managed" || app.publishingMode !== "managed") return { message: "This app's publishing request isn't open any more." };
+  const now = new Date();
+  const before = request.android.shared ?? null;
+  const save = async (shared: PublishingRequest["android"]["shared"], summary: string) => {
+    // Read again: Google took its time, and the client or a colleague may have saved something since.
+    const latest = (await store.getPublishingRequest(request.appId)) ?? request;
+    await store.savePublishingRequest({ ...latest, android: { ...latest.android, shared }, updatedAt: now });
+    await recordAudit({ actor: admin, action: "publishing.status", target: { type: "app", id: request.appId }, clientId: request.clientId, summary: `${summary} (${appLabel(app)})`, before, after: shared ?? null });
+    revalidatePath("/admin/publishing");
+    revalidatePath("/dashboard/publishing");
+  };
+  if (formData.get("intent") === "disconnect") {
+    if (before) await save(null, "Google Play: disconnected Yallapp's account");
+    return { ok: true, message: "Disconnected. The team uploads this app's updates by hand." };
+  }
+  const access = sharedPlayAccess(store);
+  if (!access) return { message: "Yallapp's Google Play account isn't set up on this server yet (LAUNCH-CHECKLIST 7z8b)." };
+  if (!app.androidPackage) return { message: "This app has no Android package name yet." };
+  // The account opens every client's app that invited it: a package name written on a second app must not borrow the first one's yes.
+  const holder = packageHolder(await store.listApps(), app);
+  if (holder) return { message: `Another app here has the same package name, ${app.androidPackage}: ${appLabel(holder)}. Settle whose it is and change the other one first.` };
+  let check: keyof typeof SHARED_PLAY_TEXT;
+  try {
+    check = await checkPlayAccess(fetch, await access.token(), app.androidPackage, access.api);
+  } catch (error) {
+    console.error("[google-play] Yallapp's account couldn't sign in:", error instanceof Error ? error.message : error);
+    check = "unreachable";
+  }
+  if (check !== "ok") return { message: SHARED_PLAY_TEXT[check] };
+  await save({ packageName: app.androidPackage, account: access.account, at: now.toISOString() }, "Google Play: connected Yallapp's account");
+  return { ok: true, message: SHARED_PLAY_TEXT.ok };
 }

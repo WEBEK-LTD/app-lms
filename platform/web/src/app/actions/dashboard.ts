@@ -14,6 +14,8 @@ import { dashboardText } from "@/lib/dashboard-lang";
 import { checkApi, type ApiCheckResult } from "@/lib/app/api-check";
 import { listingLanguages, parseListingExtras } from "@/lib/app/listing-languages";
 import { versionSettingsProblems } from "@/lib/app/version-policy";
+import { sharedPlayOn } from "@/lib/publishing/play-shared";
+import { sharedPlayAccess } from "@/lib/publishing/play-shared-env";
 import { changeRollout, FIRST_SHARES, RolloutError, type RolloutAction } from "@/lib/publishing/rollout";
 import { restoreFromBuild } from "@/lib/builds/go-back";
 import { apiCheckSignIn } from "@/lib/hosted/test-token";
@@ -1211,7 +1213,9 @@ export async function changeRolloutAction(_: FormState, formData: FormData): Pro
   const action = String(formData.get("action") ?? "");
   if (!["continue", "stop", "resume", "complete"].includes(action)) return { message: "Choose what to do with the release." };
   try {
-    const next = await changeRollout({ store: await getStore(), key: encryptionKey(), now: new Date() }, context.app, which, action as RolloutAction);
+    const store = await getStore();
+    const sharedPlay = which === "android" && sharedPlayOn(context.app, await store.getPublishingRequest(context.app.id)) ? sharedPlayAccess(store) : null;
+    const next = await changeRollout({ store, key: encryptionKey(), now: new Date(), sharedPlay }, context.app, which, action as RolloutAction);
     await recordStaffChange(context, `${which === "android" ? "Google Play" : "App Store"} release: ${action}`);
     revalidatePath("/dashboard/builds");
     const android = next.android;

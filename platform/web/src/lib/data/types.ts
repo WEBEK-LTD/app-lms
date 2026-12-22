@@ -4547,6 +4547,15 @@ export interface PublishingTrack {
   storeState?: string | null;
   /** 88.3 When the store was last asked. */
   checkedAt?: Date | null;
+  /** 283.11 Google Play only: Yallapp's own account opened this package when the team checked it (lib/publishing/play-shared.ts). */
+  shared?: SharedPlayAccount | null;
+}
+
+/** 283.11 The package Yallapp's Google Play account was checked for, which account, and when. */
+export interface SharedPlayAccount {
+  packageName: string;
+  account: string;
+  at: string;
 }
 
 /** 88.3 Why a store turned an app down: the common reasons, each with what to do (lib/publishing/review.ts). */
@@ -4554,7 +4563,7 @@ export const REJECTION_REASONS = ["sign_in", "incomplete", "metadata", "purchase
 export type RejectionReason = (typeof REJECTION_REASONS)[number];
 
 /** 88.3 What the stores said about the Google Play and App Store versions, kept as JSON. */
-export type ReviewsRow = Partial<Record<"android" | "ios", { rejection: RejectionReason | null; storeState: string | null; checkedAt: string | null }>>;
+export type ReviewsRow = Partial<Record<"android" | "ios", { rejection: RejectionReason | null; storeState: string | null; checkedAt: string | null; shared?: SharedPlayAccount | null }>>;
 
 /**
  * An app the client asked us to publish (or decided to publish themselves).

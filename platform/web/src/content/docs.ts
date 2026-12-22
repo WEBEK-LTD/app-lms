@@ -2096,7 +2096,11 @@ Create a production release with the same .aab, add release notes and send it fo
 
 ## Let us upload every update
 
-The first release is sent to Google by hand, by our team or by you. Once Google has approved it, connect Google Play once and every new build is uploaded and sent to Google's review by itself, whoever published the app. What connects it is a key: the JSON key of a Google Cloud service account that can release your app. Without it, your builds are still made, but don't reach Google Play by themselves, and **Builds & downloads** says so.
+Google wants an app's first release sent by hand. After that, every new build can be uploaded and sent to Google's review by itself.
+
+**If you chose "Publish it for me"**, there is nothing for you to do: our team sends the first release, then connects Google Play once with Yallapp's own account. Until it's connected, our team uploads your updates.
+
+**If you publish the app yourself**, send the first release in Play Console, then connect Google Play once with a key: the JSON key of a Google Cloud service account that can release your app. Without it, your builds are still made, but don't reach Google Play by themselves, and **Builds & downloads** says so.
 
 1. In the **Google Cloud console**, choose your project at the top, or create one. Open **APIs & Services › Library**, search for **Google Play Android Developer API** and choose **Enable**.
 2. Open **IAM & Admin › Service accounts** and choose **Create service account**. Any name works, and it needs no roles: choose **Done**.
@@ -2104,7 +2108,7 @@ The first release is sent to Google by hand, by our team or by you. Once Google 
 4. In **Play Console**, open **Users and permissions** and choose **Invite new users**. Paste the service account's email (it ends in .iam.gserviceaccount.com). Under **App permissions**, add your app and give it **Release to production, exclude devices, and use Play App Signing**, **Release apps to testing tracks** and **Manage store presence**. Then choose **Invite user**.
 5. On the **Publishing** page, under **Automatic updates on Google Play**, upload the .json file and choose **Connect Google Play**. We check it with Google right away and say which step is missing, if any. The same steps are shown there.
 
-Each build then goes to production for everyone, unless you choose a first share or internal testing on **Builds & downloads**. Inviting our publishing email lets our team send releases by hand; the automatic updates need the key. Google wants an app's very first release sent by hand in Play Console: until it is, each build waits there as a draft, and our team is told.
+Each build then goes to production for everyone, unless you choose a first share or internal testing on **Builds & downloads**. Google wants an app's very first release sent by hand in Play Console: until it is, each build waits there as a draft, and our team is told.
 `,
   }),
   doc({

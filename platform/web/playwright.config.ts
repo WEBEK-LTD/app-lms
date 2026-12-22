@@ -243,6 +243,8 @@ export const E2E = {
   wifProvider: "projects/123456789012/locations/global/workloadIdentityPools/yallapp-platform/providers/platform",
   pushAccount: "yallapp-push-sender@yallapp-firebase.iam.gserviceaccount.com",
   appsAccount: "yallapp-firebase-apps@yallapp-firebase.iam.gserviceaccount.com",
+  /** 283.11 Yallapp's own Google Play account, on the same fake Google; tests/e2e/publishing.spec.ts runs it. */
+  playAccount: "yallapp-play-publisher@yallapp-firebase.iam.gserviceaccount.com",
   /** 135.6 A fake source of the day's exchange rates (EXCHANGE_RATES_URL); tests/e2e/world-currencies.spec.ts runs it. */
   ratesPort: Number(process.env.E2E_RATES_PORT ?? 3288),
   /** 81.3 A fake website every site scan (and 81.4 every import link and picture) reads (SITE_SCAN_TEST_URL); tests/e2e/site-start.spec.ts and import.spec.ts run it. */
@@ -332,6 +334,7 @@ export default defineConfig({
       GOOGLE_WIF_PROVIDER: E2E.wifProvider,
       GOOGLE_PUSH_SERVICE_ACCOUNT: E2E.pushAccount,
       GOOGLE_FIREBASE_APPS_SERVICE_ACCOUNT: E2E.appsAccount,
+      GOOGLE_PLAY_SERVICE_ACCOUNT: E2E.playAccount,
       GOOGLE_API_TEST_URL: `http://localhost:${E2E.googlePort}`,
       // 106.11 Studio Market's payouts on the 1st: their clock a month ahead, so a sale made in a test is due (refused on Netlify).
       STUDIO_MARKET_PAYOUT_TEST_DAYS: String(E2E.payoutTestDays),

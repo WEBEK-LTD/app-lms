@@ -43,7 +43,6 @@ import { preflightDeps } from "@/lib/builds/preflight-env";
 import { GoBackForm, RebuildForm, RetryBuildForm, RolloutButtons, StagedReleaseForm, StartBuildForm, VersionsForm } from "./start-build";
 import { APP_REVIEW_TEXT } from "@/lib/publishing/app-review-submit";
 import { versionsInUse } from "@/lib/builds/go-back";
-import { teamUploadsUpdates } from "@/lib/publishing/play-auto";
 import { FIRST_SHARES, nextFraction } from "@/lib/publishing/rollout";
 import { localePath } from "@/i18n/paths";
 import { richText } from "@/i18n/rich";
@@ -297,12 +296,11 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
     return { href: unavailable === null && source ? dashboardFileHref(source.id, kind) : null, unavailable: unavailable === null ? null : k(unavailable) };
   };
   // 202 The app live on Google Play or the App Store with the latest build there: the store's link in place of its files.
-  const publishingRequest = await store.getPublishingRequest(app.id);
-  const storeLinks = liveStoreLinks(publishingRequest);
+  const storeLinks = liveStoreLinks(await store.getPublishingRequest(app.id));
   const onStore = { android: storeLinkFor(readyFor("apk"), "android", storeLinks), ios: storeLinkFor(readyFor("ipa"), "ios", storeLinks) };
 
   // 87.1 What the next build would trip over.
-  const checks = currentPlan ? await preflightChecks(preflightDeps(store), app, { ios: hasFeature(currentPlan, "ios"), autoPublish: hasFeature(currentPlan, "auto_publish"), connectPlay: teamUploadsUpdates(app, publishingRequest) }) : [];
+  const checks = currentPlan ? await preflightChecks(preflightDeps(store), app, { ios: hasFeature(currentPlan, "ios"), autoPublish: hasFeature(currentPlan, "auto_publish") }) : [];
   const setupDone = isSetupComplete(app, plan, effective);
   // 104.6 One build at a time for the app, its courier app's included.
   const running = isInProgress((await store.listBuildsByApp(app.id, 1, "all"))[0] ?? null, now);

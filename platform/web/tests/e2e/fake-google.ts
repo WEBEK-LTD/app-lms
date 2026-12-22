@@ -16,10 +16,10 @@ export interface FakeGoogleServer {
   close: () => Promise<void>;
 }
 
-export async function startFakeGoogle(port: number, options: { provider: string; pushAccount: string; appsAccount: string; parents: string[] }): Promise<FakeGoogleServer> {
+export async function startFakeGoogle(port: number, options: { provider: string; pushAccount: string; appsAccount: string; playAccount?: string; parents: string[] }): Promise<FakeGoogleServer> {
   const google = new FakeGoogle({
     provider: options.provider,
-    accounts: { "push-sender": options.pushAccount, "firebase-apps": options.appsAccount },
+    accounts: { "push-sender": options.pushAccount, "firebase-apps": options.appsAccount, ...(options.playAccount ? { "play-publisher": options.playAccount } : {}) },
     creatableParents: options.parents,
     verify: async (jwt) => {
       const issuer = String(decodeJwt(jwt).iss ?? "");
@@ -33,8 +33,8 @@ export async function startFakeGoogle(port: number, options: { provider: string;
     request.on("data", (chunk: Buffer) => (body += chunk.toString()));
     request.on("end", () => {
       google
-        .handle(request.method ?? "GET", `http://localhost:${port}${request.url ?? "/"}`, request.headers.authorization ?? null, body)
-        .then((answer) => response.writeHead(answer.status, { "content-type": "application/json" }).end(JSON.stringify(answer.body)))
+        .handle(request.method ?? "GET", `http://localhost:${port}${request.url ?? "/"}`, request.headers.authorization ?? null, body, request.headers as Record<string, string | undefined>)
+        .then((answer) => response.writeHead(answer.status, { "content-type": "application/json", ...answer.headers }).end(JSON.stringify(answer.body)))
         .catch((error: unknown) => response.writeHead(500, { "content-type": "application/json" }).end(JSON.stringify({ error: { message: String(error) } })));
     });
   });

@@ -7,17 +7,12 @@ vi.mock("@/app/actions/publishing", () => ({ connectPlayAction: async () => ({})
 
 import { PlayAuto } from "@/app/dashboard/publishing/play-auto";
 import { DashboardI18n } from "@/components/dashboard-i18n";
-import { dashboardMessages, getDashT, knownEnglish, knownTranslator } from "@/i18n/dashboard";
+import { dashboardMessages, knownEnglish, knownTranslator } from "@/i18n/dashboard";
 import { richTags } from "@/i18n/rich";
 import { newApp } from "@/lib/app/setup";
-import { applyPipelineStatus } from "@/lib/builds/pipeline";
-import { CONNECT_PLAY_MESSAGE, NO_PLAY_KEY_MESSAGE } from "@/lib/builds/play-key";
-import { PREFLIGHT_TEXT, preflightChecks } from "@/lib/builds/preflight";
-import { MemoryStore } from "@/lib/data/memory";
-import type { App, Build, PublishingRequest, PublishingStatus } from "@/lib/data/types";
-import { checkPlayKey, PLAY_CHECK_TEXT, playAutoState, teamUploadsUpdates, type PlayAutoState } from "@/lib/publishing/play-auto";
-import { choosePublishingMode } from "@/lib/publishing/service";
-import { KEY, NOW } from "./helpers";
+import type { App, PublishingRequest, PublishingStatus } from "@/lib/data/types";
+import { checkPlayKey, PLAY_CHECK_TEXT, playAutoState, type PlayAutoState } from "@/lib/publishing/play-auto";
+import { NOW } from "./helpers";
 
 const LANGS = ["en", "ar", "tr"] as const;
 const { privateKey } = generateKeyPairSync("rsa", { modulusLength: 2048, privateKeyEncoding: { type: "pkcs8", format: "pem" }, publicKeyEncoding: { type: "spki", format: "pem" } });
@@ -67,50 +62,15 @@ describe("283.7 the key is checked with Google when it's saved", () => {
   });
 });
 
-describe("283.7 when the client is asked to connect", () => {
-  it("once the app is on Google Play and has no key, whoever published it", () => {
-    expect(playAutoState(app(), null)).toBe("first");
-    expect(playAutoState(app(), request("in_review"))).toBe("first");
-    expect(playAutoState(app(), request("live"))).toBe("connect");
-    expect(playAutoState(app({ googlePlayKeyEncrypted: "sealed" }), request("live"))).toBe("on");
-    expect(teamUploadsUpdates(app(), request("live"))).toBe(true);
-    expect(teamUploadsUpdates(app({ publishingMode: "self" }), request("live"))).toBe(false);
-    expect(teamUploadsUpdates(app({ googlePlayKeyEncrypted: "sealed" }), request("live"))).toBe(false);
-  });
-
-  async function finish(status: PublishingStatus | null, patch: Partial<App> = {}) {
-    const store = new MemoryStore();
-    const a = app(patch);
-    await store.createApp(a);
-    if (status) {
-      await choosePublishingMode(store, { client: { id: a.clientId }, user: { id: "u" }, app: a } as never, "managed", NOW).catch(() => undefined);
-      const saved = await store.getPublishingRequest(a.id);
-      expect(saved).not.toBeNull();
-      await store.savePublishingRequest({ ...saved!, android: { ...saved!.android, status } });
-    }
-    const build = {
-      id: "0f8e5a52-6c1b-4c39-9d7e-000000000001", clientId: a.clientId, appId: a.id, number: 1, versionName: "1.0.1", versionCode: 2, status: "building",
-      stages: { queued: "done", android: "running", ios: "skipped", upload_play: "pending", upload_testflight: "skipped" },
-      config: {}, storeListing: {}, autoPublish: true, artifacts: [], message: null, logUrl: null, createdAt: NOW, startedAt: NOW, finishedAt: null, updatedAt: NOW,
-    } as unknown as Build;
-    await store.createBuild(build, { exclusive: false } as never).catch(() => undefined);
-    const result = await applyPipelineStatus(store, build, { status: "ready", stages: { android: "done", upload_play: "skipped" }, message: null }, NOW);
-    if (!result.ok) throw new Error(result.message);
-    return result.build.message;
-  }
-
-  it("a build says so too, only for an app of ours that is on Google Play", async () => {
-    expect(await finish("live")).toBe(CONNECT_PLAY_MESSAGE);
-    expect(await finish("in_review")).toBeNull();
-    expect(await finish(null)).toBeNull();
-    expect(await finish(null, { publishingMode: "self" })).toBe(NO_PLAY_KEY_MESSAGE);
-  });
-
-  it("the checks before a build link to the steps", async () => {
-    const deps = { readAsset: async () => null, key: KEY };
-    const play = async (connectPlay: boolean) => (await preflightChecks(deps, app(), { ios: false, autoPublish: true, connectPlay })).find((c) => c.key === "play_key");
-    expect(await play(true)).toMatchObject({ level: "warning", message: PREFLIGHT_TEXT.connectPlay, link: "/dashboard/publishing#h-play-auto" });
-    expect(await play(false)).toBeUndefined();
+describe("283.7 where it stands", () => {
+  it("asks a client who publishes the app to connect once it is on Google Play, and never one whose app our team publishes", () => {
+    const self = app({ publishingMode: "self" });
+    expect(playAutoState(self, null, null)).toBe("first");
+    expect(playAutoState(self, request("in_review"), null)).toBe("first");
+    expect(playAutoState(self, request("live"), null)).toBe("connect");
+    expect(playAutoState({ ...self, googlePlayKeyEncrypted: "sealed" }, request("live"), null)).toBe("on");
+    expect(playAutoState(app(), null, null)).toBe("team");
+    expect(playAutoState(app(), request("live"), null)).toBe("team");
   });
 });
 
@@ -120,7 +80,7 @@ describe("283.7 the card on Publishing", () => {
       lang,
       messages: dashboardMessages(lang),
       knownEnglish: lang === "en" ? {} : knownEnglish(),
-      children: createElement(PlayAuto, { state, account: state === "on" ? "up@shop.iam.gserviceaccount.com" : null }),
+      children: createElement(PlayAuto, { state, released: state !== "first", account: state === "on" ? "up@shop.iam.gserviceaccount.com" : null }),
     };
     return renderToStaticMarkup(createElement(DashboardI18n, props));
   };
@@ -143,7 +103,21 @@ describe("283.7 the card on Publishing", () => {
     expect(on.match(/<li /g)).toHaveLength(5);
   });
 
-  it("is worded in English, Arabic and Turkish, Google's answers and the notices included", () => {
+  it("asks a client whose app our team publishes for nothing: no key, no file, no button", () => {
+    for (const lang of LANGS) {
+      const auto = dashboardMessages(lang).publishing.auto;
+      for (const state of ["team", "shared"] as const) {
+        const html = render(lang, state);
+        expect(html).not.toContain("<form");
+        expect(html).not.toContain("<details");
+        expect(html.match(/<li /g) ?? []).toHaveLength(state === "team" ? 3 : 0);
+      }
+      expect(render(lang, "team")).toContain(auto.team);
+      expect(render(lang, "shared")).toContain(auto.on);
+    }
+  });
+
+  it("is worded in English, Arabic and Turkish, Google's answers included", () => {
     const en = dashboardMessages("en").publishing.auto;
     for (const lang of ["ar", "tr"] as const) {
       const auto = dashboardMessages(lang).publishing.auto;
@@ -152,8 +126,7 @@ describe("283.7 the card on Publishing", () => {
         expect(richTags(auto[key]), `${lang} ${key}`).toEqual(richTags(en[key]));
       }
       const k = knownTranslator(lang);
-      for (const text of [...Object.values(PLAY_CHECK_TEXT), CONNECT_PLAY_MESSAGE, PREFLIGHT_TEXT.connectPlay]) expect(k(text), text).not.toBe(text);
-      expect(getDashT(lang)("emails.connectPlay", { url: "https://x" })).toContain("https://x");
+      for (const text of Object.values(PLAY_CHECK_TEXT)) expect(k(text), text).not.toBe(text);
     }
   });
 });

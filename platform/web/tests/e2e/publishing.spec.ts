@@ -1,8 +1,12 @@
+import { execFile } from "node:child_process";
 import { generateKeyPairSync } from "node:crypto";
-import { readdir, readFile } from "node:fs/promises";
+import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import path from "node:path";
+import { promisify } from "node:util";
 import { expect, test, type Page } from "@playwright/test";
 import { E2E } from "../../playwright.config";
+import { startFakeGoogle } from "./fake-google";
 import { solidPng } from "./png";
 
 /**
@@ -147,13 +151,11 @@ test("the client works through the checklist and the listing details", async () 
   await expect(steps.getByText("An organisation needs a D-U-N-S number")).toBeVisible();
   await expect(steps.getByRole("link", { name: /Google Play Console sign-up/ })).toHaveAttribute("href", "https://play.google.com/console/signup");
   await expect(own.locator("body")).not.toContainText(/password:/i);
-  // 283.7 How updates will go by themselves, before the first release too (nothing to do yet), and a file that isn't a key.
+  // 283.9 Our team publishes it, so our team connects Google Play too: nothing for the client to make or upload.
   const auto = own.getByRole("region", { name: "Automatic updates on Google Play" });
-  await expect(auto).toHaveAttribute("data-play-auto", "first");
-  await expect(auto.getByText("Google approves the first release")).toBeVisible();
-  await auto.getByLabel("Key file (.json)").setInputFiles({ name: "other.json", mimeType: "application/json", buffer: Buffer.from('{"type":"other"}') });
-  await auto.getByRole("button", { name: "Connect Google Play" }).click();
-  await expect(auto.getByText("This isn't a Google Cloud service account key (JSON).")).toBeVisible();
+  await expect(auto).toHaveAttribute("data-play-auto", "team");
+  await expect(auto).toContainText("Nothing for you to do.");
+  await expect(auto.locator("form")).toHaveCount(0);
 
   for (const title of ["Create your Google Play developer account", "Invite our team to Google Play Console", "Join the Apple Developer Program", "Invite our team to App Store Connect"]) {
     await steps.getByRole("checkbox", { name: `Done: ${title}` }).check();
@@ -276,18 +278,33 @@ test("the team moves each store along, and the client is emailed", async () => {
   await card.getByRole("button", { name: "Save notes" }).click();
   await expect(card.getByText("Notes saved.")).toBeVisible();
 
+  // 283.9 On Google Play: the team connects Yallapp's own account, once Google says the client's Play Console let it in.
+  const packageName = `com.franklin${suffix}.app`;
+  const google = await startFakeGoogle(E2E.googlePort, { provider: E2E.wifProvider, pushAccount: E2E.pushAccount, appsAccount: E2E.appsAccount, playAccount: E2E.playAccount, parents: [] });
+  try {
+    const updates = card.locator("[data-shared-play]");
+    await expect(updates).toHaveAttribute("data-shared-play", "due");
+    await expect(updates).toContainText(E2E.playAccount);
+    await updates.getByRole("button", { name: "Check and connect" }).click();
+    await expect(updates).toContainText("Google says the account has no access to this app yet.");
+    google.google.play.set(packageName, { released: [], bundles: [] });
+    await updates.getByRole("button", { name: "Check and connect" }).click();
+    await expect(updates).toContainText("Connected. Every new build of this app now goes to Google Play by itself.");
+    await expect(updates).toHaveAttribute("data-shared-play", "on");
+  } finally {
+    await google.close();
+  }
+  await own.goto("/dashboard/publishing");
+  const auto = own.getByRole("region", { name: "Automatic updates on Google Play" });
+  await expect(auto).toHaveAttribute("data-play-auto", "shared");
+  await expect(auto).toContainText("Google Play is connected with Yallapp's account.");
+
   await admin.goto("/admin/audit");
   await expect(admin.getByText("Google Play: In review → Live (Franklin Lab)")).toBeVisible();
 
   const mails = await mailsTo(client.email);
   const live = mails.find((m) => m.subject === "Franklin Lab on Google Play: Live")!;
   expect(live.text).toContain(`Your app: https://play.google.com/store/apps/details?id=com.franklin${suffix}.app`);
-  // 283.7 Now that it's on Google Play: the email and Publishing ask to connect it, with the steps open.
-  expect(live.text).toContain("Next, connect Google Play once and every update goes there by itself.");
-  await own.goto("/dashboard/publishing");
-  const auto = own.getByRole("region", { name: "Automatic updates on Google Play" });
-  await expect(auto).toHaveAttribute("data-play-auto", "connect");
-  await expect(auto.getByText("Users and permissions")).toBeVisible();
   expect(mails.map((m) => m.subject)).toContain("Franklin Lab on App Store: Rejected");
   const link = /https?:\/\/\S+\/dashboard\/open\/[0-9a-f-]{36}\?to=publishing/.exec(live.text)![0];
 
@@ -394,6 +411,28 @@ test("138 the other Android stores are the client's own, and each app gets one p
 test("a build that didn't finish says why, and Try again builds the same version", async ({ request }) => {
   const first = (await queued(request, "1.0.0"))!;
   await request.post(`/api/v1/builds/${first.id}/status`, { headers: pipeline, data: { status: "building", stages: { android: "running" }, log_url: "https://github.com/WEBEK-LTD/app-lms/actions/runs/7" } });
+  // 283.11 The build job uploads with Yallapp's account through the platform (build/scripts/google_play.py), and is given no key.
+  const secrets = await (await request.get(`/api/v1/builds/${first.id}/secrets`, { headers: pipeline })).json();
+  expect(secrets).toMatchObject({ google_play: null, google_play_relay: true });
+  const packageName = `com.franklin${suffix}.app`;
+  const google = await startFakeGoogle(E2E.googlePort, { provider: E2E.wifProvider, pushAccount: E2E.pushAccount, appsAccount: E2E.appsAccount, playAccount: E2E.playAccount, parents: [] });
+  const folder = await mkdtemp(path.join(tmpdir(), "play-"));
+  try {
+    google.google.play.set(packageName, { released: [], bundles: [] });
+    // More than one part.
+    const bundle = "app bundle ".repeat(320_000);
+    await writeFile(path.join(folder, "app.aab"), bundle);
+    await promisify(execFile)("python3", [path.resolve(process.cwd(), "../../build/scripts/google_play.py"), "upload", first.id, path.join(folder, "app.aab"), "1", path.join(folder, "report.json")], {
+      env: { ...process.env, PLATFORM_API_URL: `${E2E.baseURL}/api/v1`, BUILD_PIPELINE_TOKEN: E2E.pipelineToken },
+    });
+    const app = google.google.play.get(packageName)!;
+    expect(app.released).toEqual([{ track: "production", releases: [{ versionCodes: [expect.stringMatching(/^\d+$/)], status: "completed" }] }]);
+    expect(app.bundles[0] === bundle).toBe(true);
+    expect(JSON.parse(await readFile(path.join(folder, "report.json"), "utf8"))).toEqual({ track: "production", status: "completed" });
+  } finally {
+    await google.close();
+    await rm(folder, { recursive: true, force: true });
+  }
   await request.post(`/api/v1/builds/${first.id}/status`, { headers: pipeline, data: { status: "failed", stages: { android: "failed" }, message: "The Android app couldn't be built." } });
 
   await own.goto("/dashboard/builds");
@@ -488,6 +527,12 @@ test("publishing yourself after all tells the team, and the setup's Publishing s
   await own.goto("/dashboard/publishing");
   await own.getByRole("button", { name: "I'll publish it myself" }).click();
   await expect(own.getByText("Saved: you publish Franklin Lab yourself.")).toBeVisible();
+  // 283.7 Now Google Play is the client's to connect: the key's steps, and a file that isn't a key.
+  const auto = own.getByRole("region", { name: "Automatic updates on Google Play" });
+  await expect(auto).toHaveAttribute("data-play-auto", /^(connect|first)$/);
+  await auto.getByLabel("Key file (.json)").setInputFiles({ name: "other.json", mimeType: "application/json", buffer: Buffer.from('{"type":"other"}') });
+  await auto.getByRole("button", { name: "Connect Google Play" }).click();
+  await expect(auto.getByText("This isn't a Google Cloud service account key (JSON).")).toBeVisible();
   await expect.poll(async () => (await mailsTo(teamEmail)).map((m) => m.subject)).toContain(`Publishing: ${client.name} will publish their app themselves`);
   await admin.goto("/admin/publishing");
   await expect(admin.getByRole("link", { name: "Open Franklin Lab" })).toHaveCount(0);

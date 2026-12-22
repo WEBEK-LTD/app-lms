@@ -11,7 +11,6 @@ import { publishingStatusIn } from "./status-lang";
 import { appUrl } from "../env";
 import { appPlanActive } from "../license/status";
 import { mailDelivered } from "../mail";
-import { playAutoState } from "./play-auto";
 import { platformSetting } from "../settings/platform";
 import { newPublishingRequest, STORE_TITLE, trackOf } from "./steps";
 import { noticeEmailsFor, publishingEmailFor } from "./accounts";
@@ -234,8 +233,7 @@ export async function notifyPublishingStatus(store: DataStore, request: Publishi
         status_text: status.text,
         // 88.3 Why the store turned it down and what to do, then the team's note.
         note_line: `${rejectionLines(track, t)}${track.note?.trim() ? `${t("emails.note", { note: track.note.trim() })}\n\n` : ""}`,
-        // 283.7 On Google Play and not connected yet: the one step that makes every update go by itself.
-        store_link_line: `${track.status === "live" && track.storeUrl ? `${t("emails.yourApp", { url: track.storeUrl })}\n\n` : ""}${which === "android" && track.status === "live" && app && playAutoState(app, request) === "connect" ? `${t("emails.connectPlay", { url: `${dashboardLink(request.appId, "publishing")}#h-play-auto` })}\n\n` : ""}`,
+        store_link_line: track.status === "live" && track.storeUrl ? `${t("emails.yourApp", { url: track.storeUrl })}\n\n` : "",
         publishing_url: dashboardLink(request.appId, "publishing"),
       },
       { lang },
