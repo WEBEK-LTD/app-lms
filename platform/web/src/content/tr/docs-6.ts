@@ -256,9 +256,9 @@ Bir uygulamanın planı bitmeden 7 gün ve 1 gün önce ve bittiği gün, kartla
 
 ## Kartla veya PayPal ile ödeme
 
-Fiyatlar gösterildiğinde, hesabınız etkinleşmeden önce bekleme sayfasında, yenilemek için de **Lisans ve eklenti**'de (veya **Paket**'te) ödersiniz. Planınızı ve ödeme yönteminizi seçin: ABD doları olarak Stripe üzerinden kartla veya PayPal ile, ya da sunulduğu yerlerde Kashier veya Fawaterk üzerinden Mısır lirasıyla. Fatura şehrinizi ve adresinizi girin ve sağlayıcının güvenli sayfasında ödeyin. Ödeme onaylandığında bir e-posta alırsınız; her ödemenin makbuzu aynı sayfada **Ödemeler** altında yer alır. Ödemenizi WhatsApp'tan ekibimizle de ayarlayabilirsiniz.
+Fiyatlar gösterildiğinde, hesabınız etkinleşmeden önce bekleme sayfasında, yenilemek için de **Lisans ve eklenti**'de (veya **Paket**'te) ödersiniz. Planınızı ve ödeme yönteminizi seçin: ABD doları olarak Stripe üzerinden kartla veya PayPal ile. Fatura şehrinizi ve adresinizi girin ve sağlayıcının güvenli sayfasında ödeyin. Ödeme onaylandığında bir e-posta alırsınız; her ödemenin makbuzu aynı sayfada **Ödemeler** altında yer alır. Ödemenizi WhatsApp'tan ekibimizle de ayarlayabilirsiniz.
 
-Fiyatlar ABD dolarıdır. Günün kuruyla başka bir para biriminde yaklaşık fiyatı görmek için onu fiyatlar sayfasında veya panelinizde seçin: tahsilat yine ABD doları olarak yapılır ve Stripe ödeme sırasında tutarı kendi para biriminizde gösterir. Mısır lirasıyla öderken form, ödemeden önce tam tutarı lira olarak gösterir; makbuz da tahsil edilen tutarı gösterir.
+Fiyatlar ABD dolarıdır. Günün kuruyla başka bir para biriminde yaklaşık fiyatı görmek için onu fiyatlar sayfasında veya panelinizde seçin: tahsilat yine ABD doları olarak yapılır ve Stripe ödeme sırasında tutarı kendi para biriminizde gösterir. Makbuz tahsil edilen tutarı gösterir.
 
 ## Kuponlar
 
@@ -266,7 +266,7 @@ Bir kupon kodunuz mu var? Kartla ödeme formuna girin ve **Uygula**'yı seçin. 
 
 ## Yenilemeler
 
-Kartla ödenen bir plan, siz durdurana kadar her dönemin sonunda (1, 6, 12, 24 veya 36 ay) kendiliğinden yenilenir. PayPal'da aylık ve yıllık planlar kendiliğinden yenilenir; diğer dönemler bir kez ödenir. Ömür boyu plan, kuponla yapılan ödeme ve Mısır lirasıyla yapılan ödeme kendiliğinden yenilenmez. **Lisans ve eklenti**'de (veya **Paket**'te) **Kendiliğinden yenilenenler** altında her birinin ne zaman ve hangi tutarla yenileneceğini, **Yenilemeyi durdur** ve kartla ödenenlerde **Kartı değiştir** ile birlikte görürsünüz. Durdurduğunuzda başka bir ücret alınmaz ve plan ödediğiniz sürenin sonuna kadar devam eder. Bir yenileme gerçekleşmezse ödemeniz için bir bağlantıyla size e-posta göndeririz.
+Kartla ödenen bir plan, siz durdurana kadar her dönemin sonunda (1, 6, 12, 24 veya 36 ay) kendiliğinden yenilenir. PayPal'da aylık ve yıllık planlar kendiliğinden yenilenir; diğer dönemler bir kez ödenir. Ömür boyu plan ve kuponla yapılan ödeme kendiliğinden yenilenmez. **Lisans ve eklenti**'de (veya **Paket**'te) **Kendiliğinden yenilenenler** altında her birinin ne zaman ve hangi tutarla yenileneceğini, **Yenilemeyi durdur** ve kartla ödenenlerde **Kartı değiştir** ile birlikte görürsünüz. Durdurduğunuzda başka bir ücret alınmaz ve plan ödediğiniz sürenin sonuna kadar devam eder. 12, 24 veya 36 aylık bir plan ya da eklenti yenilenmeden 7 gün önce size e-posta göndeririz. Bir yenileme gerçekleşmezse ödemeniz için bir bağlantıyla size e-posta göndeririz.
 
 Bir ödeme, süresini mevcut planınızın sonuna ekler; böylece erken yenilediğinizde hiçbir gün kaybolmaz. Plan yenilenmezse lisansınız etkin olmaktan çıkar ve yeni derlemeler durur.
 

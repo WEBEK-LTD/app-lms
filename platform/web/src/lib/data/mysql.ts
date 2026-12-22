@@ -37,6 +37,7 @@ import type { StoreGroup, StoreGroupDeal, StoreGroupJoin, StoreGroupMember, Stor
 import { cancelledVendors } from "./vendor-parts";
 import { createHash } from "node:crypto";
 import { and, asc, count, desc, eq, getTableColumns, getTableName, gt, gte, inArray, is, isNotNull, isNull, like, lt, lte, ne, not, or, sql, type SQL } from "drizzle-orm";
+import type { PeriodMonths } from "../billing/periods";
 import { drizzle, type MySql2Database } from "drizzle-orm/mysql2";
 import { getTableConfig, MySqlTable as MySqlTableClass, type AnyMySqlColumn, type MySqlTable } from "drizzle-orm/mysql-core";
 import { APP_TABLES, type AppTableRole } from "../apps/app-tables";
@@ -3783,6 +3784,18 @@ export class MysqlStore implements DataStore {
         .from(t)
         .where(and(inArray(t.status, ["active", "past_due"]), or(isNull(t.currentPeriodEnd), lt(t.currentPeriodEnd, input.endedBefore)), lt(t.updatedAt, input.checkedBefore)))
         .orderBy(asc(t.updatedAt))
+        .limit(input.limit),
+    )) as YallappSubscription[];
+  }
+
+  async listYallappSubscriptionsRenewing(input: { from: Date; to: Date; months: number[]; limit: number }): Promise<YallappSubscription[]> {
+    const t = schema.yallappSubscriptions;
+    return (await this.run((db) =>
+      db
+        .select()
+        .from(t)
+        .where(and(eq(t.status, "active"), eq(t.cancelAtPeriodEnd, false), inArray(t.months, input.months as PeriodMonths[]), gt(t.currentPeriodEnd, input.from), lte(t.currentPeriodEnd, input.to)))
+        .orderBy(asc(t.currentPeriodEnd))
         .limit(input.limit),
     )) as YallappSubscription[];
   }

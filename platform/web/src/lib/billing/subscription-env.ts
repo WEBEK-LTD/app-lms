@@ -15,7 +15,7 @@ import { getPlans, yallappAccountFor } from "../settings/platform";
 import { sendPlanPaidMail } from "./plan-mail";
 import { deliverPaidPlanPayment, type DeliveredPlanPayment } from "./plan-payment";
 import { formatAmount } from "./prices";
-import type { SubscriptionDeps, YallappWebhookDeps } from "./subscriptions";
+import { renewalDate, renewalsUrl, type SubscriptionDeps, type YallappWebhookDeps } from "./subscriptions";
 
 /**
  * 291.4 What the subscriptions need on the server: delivering a renewal as
@@ -51,7 +51,7 @@ export async function sendRenewalFailedMail(store: DataStore, subscription: Yall
   if (!client || !user) return;
   const app = subscription.appId ? await store.getAppById(subscription.appId) : null;
   const lang = emailLangOf(user);
-  const planUrl = `${appUrl()}/dashboard/open?${new URLSearchParams({ ...(subscription.appId ? { app: subscription.appId } : {}), to: "renewals" }).toString()}`;
+  const planUrl = renewalsUrl(appUrl(), subscription.appId);
   await sendTemplate(
     "renewal_failed",
     user.email,
@@ -62,6 +62,29 @@ export async function sendRenewalFailedMail(store: DataStore, subscription: Yall
       amount: formatAmount(subscription.amountCents, subscription.currency),
       pay_url: subscription.payUrl ?? planUrl,
       plan_url: planUrl,
+    },
+    { lang },
+  );
+}
+
+/** 291 A renewal of 12, 24 or 36 months in 7 days: the client's email with the day, the amount and the page to stop it or change the card. */
+export async function sendRenewalSoonMail(store: DataStore, subscription: YallappSubscription): Promise<void> {
+  const client = await store.getClientById(subscription.clientId);
+  const user = client ? await store.getUserById(client.userId) : null;
+  if (!client || !user || !subscription.currentPeriodEnd) return;
+  const app = subscription.appId ? await store.getAppById(subscription.appId) : null;
+  const lang = emailLangOf(user);
+  await sendTemplate(
+    "renewal_soon",
+    user.email,
+    {
+      name: user.name,
+      app_name: app ? appLabel(app) : "Yallapp",
+      item: await itemOf(store, subscription, lang),
+      amount: formatAmount(subscription.amountCents, subscription.currency),
+      renew_date: renewalDate(subscription.currentPeriodEnd),
+      provider: subscription.provider === "stripe" ? "Stripe" : "PayPal",
+      plan_url: renewalsUrl(appUrl(), subscription.appId),
     },
     { lang },
   );

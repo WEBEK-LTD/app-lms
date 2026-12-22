@@ -2966,6 +2966,22 @@ export class MemoryStore implements DataStore {
       .map(clone);
   }
 
+  async listYallappSubscriptionsRenewing(input: { from: Date; to: Date; months: number[]; limit: number }): Promise<YallappSubscription[]> {
+    return [...this.yallappSubscriptions.values()]
+      .filter(
+        (s) =>
+          s.status === "active" &&
+          !s.cancelAtPeriodEnd &&
+          input.months.includes(s.months) &&
+          s.currentPeriodEnd !== null &&
+          s.currentPeriodEnd.getTime() > input.from.getTime() &&
+          s.currentPeriodEnd.getTime() <= input.to.getTime(),
+      )
+      .sort((a, b) => a.currentPeriodEnd!.getTime() - b.currentPeriodEnd!.getTime())
+      .slice(0, input.limit)
+      .map(clone);
+  }
+
   async listYallappSubscriptions(input: { clientId?: string; appId?: string; limit: number }): Promise<YallappSubscription[]> {
     return [...this.yallappSubscriptions.values()]
       .filter((s) => (!input.clientId || s.clientId === input.clientId) && (!input.appId || s.appId === input.appId))

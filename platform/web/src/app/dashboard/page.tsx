@@ -42,6 +42,8 @@ import { stabilityOf } from "@/lib/crashes/service";
 import { firstAppGuide, type Guide, type GuideKey } from "@/lib/app/first-app";
 import { readiness } from "@/lib/publishing/readiness";
 import { appUrl } from "@/lib/env";
+import { formatAmount } from "@/lib/billing/prices";
+import { PROVIDER_NAME } from "@/lib/payments/provider";
 import { setGuideAction } from "@/app/actions/guide";
 import { appProblems } from "@/lib/app/problems-load";
 import type { Problem } from "@/lib/app/problems";
@@ -296,6 +298,11 @@ export default async function OverviewPage({ searchParams }: PageProps<"/dashboa
   const done = SETUP_STEPS.filter((step) => status[step]).length;
   const next = nextStep(app, plan, effective);
   const daysLeft = license ? daysUntil(license.expiresAt, now) : 0;
+  // 291 A plan that renews on its own (Stripe or PayPal): the notice says when and for how much, not "renew by card".
+  const renewing =
+    license && state !== "expired" && daysLeft <= 14
+      ? ((await store.listYallappSubscriptions({ appId: app.id, limit: 20 })).find((s) => s.purpose === "plan" && s.status === "active" && !s.cancelAtPeriodEnd) ?? null)
+      : null;
   // 31 The plan's features in the words of what this app sells.
   const features = planFeaturesFor(wordsOf(app).cardPayments);
   // 13.2 App users count on the hosted API only: a WordPress site keeps its own users.
@@ -380,11 +387,13 @@ export default async function OverviewPage({ searchParams }: PageProps<"/dashboa
           {richText(t("overview.expired", { date: date(license!.expiresAt), app: name }), links)}
         </Notice>
       ) : license && daysLeft <= 14 && !notices.some((n) => n.appId === app.id && n.kind.startsWith("plan_ends_")) ? (
-        <Notice icon="schedule">
+        <Notice icon={renewing ? "sync" : "schedule"}>
           {richText(
-            scheduled
-              ? t("overview.endsSoonMoves", { date: date(license.expiresAt), plan: effective[scheduled.plan].name })
-              : t("overview.endsSoon", { date: date(license.expiresAt) }),
+            renewing
+              ? t("overview.renewsOwn", { date: date(renewing.currentPeriodEnd ?? license.expiresAt), amount: formatAmount(renewing.amountCents, renewing.currency), provider: PROVIDER_NAME[renewing.provider], page: licenseName })
+              : scheduled
+                ? t("overview.endsSoonMoves", { date: date(license.expiresAt), plan: effective[scheduled.plan].name })
+                : t("overview.endsSoon", { date: date(license.expiresAt) }),
             links,
           )}
         </Notice>
@@ -581,7 +590,7 @@ export default async function OverviewPage({ searchParams }: PageProps<"/dashboa
               </span>
             ) : (
               <>
-                {state === "expired" || (license && daysLeft <= 14) ? (
+                {state === "expired" || (license && daysLeft <= 14 && !renewing) ? (
                 <Link href="/dashboard/license#renew" className={`${btn.primary} h-10 px-4 text-sm`}>
                   {t("overview.renew")}
                 </Link>

@@ -1,5 +1,6 @@
 import { verifyPassword } from "../auth/password";
 import type { BlobStore } from "../blobs";
+import { stopAppRenewals, type RenewalStopDeps } from "../billing/subscriptions";
 import { newId } from "../crypto/tokens";
 import type { DataStore } from "../data/store";
 import type { App, AppDeletion, Client, User } from "../data/types";
@@ -22,6 +23,9 @@ import type { FirebaseManagement } from "../google/firebase-management";
  * purges it: its apps in Yallapp's Firebase (136), its Media files on the
  * media server, its build folders on the files host, the images only it used in Netlify Blobs, and its rows (on
  * delete cascade). Plan payments stay, without their app, for billing.
+ * 291 Its plan and add-ons stop renewing at Stripe and PayPal when it is
+ * deleted, so nothing more is charged; one the gateway doesn't stop then is
+ * tried again by the frequent job, and the purge waits for it.
  * Messages are English sentences, translated in the dashboard by the `apps`
  * catalog's `known` texts.
  */
@@ -62,7 +66,7 @@ export type AppDeletionResult = { ok: true; deletion: AppDeletion } | { ok: fals
 
 /** The owner deletes one of their apps: `shownName` is its name as the page shows it. */
 export async function deleteApp(
-  deps: { store: DataStore; now: Date },
+  deps: RenewalStopDeps,
   asker: AppDeleter,
   input: { app: App; shownName: string; name: string; password: string },
 ): Promise<AppDeletionResult> {
@@ -96,6 +100,8 @@ export async function deleteApp(
     pendingBuilds: [],
   };
   if (!(await store.softDeleteApp(deletion))) return { ok: false, message: APP_DELETION_MESSAGES.gone };
+  // 291 Nothing more is charged for it: its renewals stop (the frequent job tries again those the gateway didn't stop).
+  await stopAppRenewals(deps, input.app.id).catch((error: unknown) => console.error(`[apps] the renewals of app ${input.app.id} weren't stopped: ${error instanceof Error ? error.message : String(error)}`));
   return { ok: true, deletion };
 }
 
@@ -105,7 +111,7 @@ export async function restoreApp(deps: { store: DataStore; now: Date }, deletion
 }
 
 /** Where an app's files are, for its purge. Null parts aren't set up here (local runs, tests). */
-export interface PurgeDeps {
+export interface PurgeDeps extends RenewalStopDeps {
   store: DataStore;
   now: Date;
   media: MediaStorage | null;
@@ -174,6 +180,12 @@ export async function purgeApp(deps: PurgeDeps, deletion: AppDeletion, by: strin
   const current = await deps.store.getAppDeletion(deletion.id);
   if (!current || current.status !== "waiting") return "not_waiting";
   const app = await deps.store.getAppIncludingDeleted(current.appId);
+  // 291 Never purged while it still renews at Stripe or PayPal (its subscriptions would lose their app): the daily job tries again.
+  const renewals = await stopAppRenewals(deps, current.appId);
+  if (renewals.failed.length) {
+    console.error(`[apps] app ${current.appId} still renews at ${renewals.failed.map((f) => f.subscription.provider).join(", ")}: not purged (${renewals.failed[0]?.error})`);
+    return "failed";
+  }
   let pendingBuilds: string[] = [];
   if (app) {
     try {

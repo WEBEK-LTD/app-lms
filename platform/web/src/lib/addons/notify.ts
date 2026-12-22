@@ -116,6 +116,8 @@ export async function remindEndingAddons(deps: NoticeDeps): Promise<OwnerNotice[
     // 138 Every plan includes what it did (publishing): nothing to renew, so no reminder.
     if (addonRetired(addon)) continue;
     if (addon.remindedFor && addon.remindedFor.getTime() === addon.activeUntil.getTime()) continue;
+    // 291 Renewed on its own by Stripe or PayPal: nothing to renew by hand while it does.
+    if ((await store.listYallappSubscriptions({ appId: addon.appId, limit: 50 })).some((s) => s.appAddonId === addon.id && s.status === "active" && !s.cancelAtPeriodEnd)) continue;
     await store.updateAppAddon(addon.id, { remindedFor: addon.activeUntil, updatedAt: now });
     const [app, client] = await Promise.all([store.getAppById(addon.appId), store.getClientById(addon.clientId)]);
     if (!app || !client || client.status !== "active" || app.demo) continue;

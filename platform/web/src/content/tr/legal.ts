@@ -4,7 +4,7 @@ import type { LegalTranslation } from "../translation-types";
 export const TR_LEGAL: Partial<Record<"privacy" | "terms" | "refund", LegalTranslation>> = {
   privacy: {
     title: "Gizlilik politikası",
-    updated: "18 Aralık 2026",
+    updated: "22 Aralık 2026",
     body: `## 1. Biz kimiz
 
 Yallapp'in merkezi Kahire, Mısır'dadır ve burada açıklanan kişisel verilerin veri sorumlusudur. Pek çok ülkede işletmelerle çalışıyoruz; bu yüzden işlediğimiz verilere uygulanan veri koruma yasalarına uyuyoruz: Mısır Kişisel Verilerin Korunması Kanunu (2020 tarihli 151 sayılı Kanun) ve uygulandıkları durumlarda AB Genel Veri Koruma Tüzüğü (GDPR) ile 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK). İletişim: [{{contact_email}}](mailto:{{contact_email}}).
@@ -58,7 +58,7 @@ Hesabınızla ilgili e-postaların yanı sıra, Yallapp hesaplarının sahipleri
 
 ## 6. Kimlerle paylaşıyoruz
 
-Verileri yalnızca Yallapp'i çalıştırmamıza yardım eden sağlayıcılarla paylaşırız: web sitesi, veritabanı, web sitesi olmayan uygulamalar ve derleme dosyaları için barındırma (webek.org), giriş kodları için WhatsApp mesajlaşması (waabek.com), uygulamalarınızı derleyen derleme hizmeti ve sizin adınıza yayınladığımızda ya da uygulamanızın uygulama içi satın almalarını doğruladığımızda Apple veya Google. Yalnızca çerez bandımızda izin verirseniz, Meta, Google ve TikTok reklam araçlarının web sitemizde topladıklarını alır (bölüm 11'e bakın). Yasa gerektirdiğinde verileri profesyonel danışmanlarla veya yetkili makamlarla da paylaşabiliriz. Ödeme bilgilerini bankamıza yalnızca tasarımcıların kazançlarının ödemesini tamamlamak için göndeririz. Studio Market tasarımcısının herkese açık sayfası ile Studio Market'teki puanlar ve yanıtlar herkese açıktır ve herkes görebilir. Kişisel verileri asla satmayız.
+Verileri yalnızca Yallapp'i çalıştırmamıza yardım eden sağlayıcılarla paylaşırız: web sitesi, veritabanı, web sitesi olmayan uygulamalar ve derleme dosyaları için barındırma (webek.org), giriş kodları için WhatsApp mesajlaşması (waabek.com), Yallapp'e ABD doları olarak yaptığınız ödemeler için Stripe ve PayPal (kartla veya PayPal ile: adınızı, e-postanızı ve tutarı alırlar; kart bilgileriniz bize değil, doğrudan onlara gider), uygulamalarınızı derleyen derleme hizmeti ve sizin adınıza yayınladığımızda ya da uygulamanızın uygulama içi satın almalarını doğruladığımızda Apple veya Google. Yalnızca çerez bandımızda izin verirseniz, Meta, Google ve TikTok reklam araçlarının web sitemizde topladıklarını alır (bölüm 11'e bakın). Yasa gerektirdiğinde verileri profesyonel danışmanlarla veya yetkili makamlarla da paylaşabiliriz. Ödeme bilgilerini bankamıza yalnızca tasarımcıların kazançlarının ödemesini tamamlamak için göndeririz. Studio Market tasarımcısının herkese açık sayfası ile Studio Market'teki puanlar ve yanıtlar herkese açıktır ve herkes görebilir. Kişisel verileri asla satmayız.
 
 ## 7. Uluslararası aktarımlar
 
@@ -116,7 +116,7 @@ Kaydolurken doğru bilgiler vermelisiniz. Hesabınız, planınızı onayladıkta
 
 ## 5. Planlar, ödeme ve yenileme
 
-Planlar ve fiyatlar fiyatlandırma sayfamızda gösterilir ya da ödeme yapmadan önce ekibimizle kararlaştırılır. Fiyatlar ABD dolarıdır. Günün kuruyla yaklaşık fiyatı görmek için başka bir para birimi seçebilirsiniz, ancak tahsilat ABD doları olarak yapılır. Stripe üzerinden kartla veya PayPal ile ödersiniz; ödeme sayfası ödemeden önce tam tutarı gösterir ve bankanız tutarı kendi kuru ve ücretleriyle çevirebilir. Sunulduğu yerlerde bunun yerine Kashier veya Fawaterk üzerinden Mısır lirasıyla da ödeyebilirsiniz. Ödemeyi ekibimizle de ayarlayabilirsiniz. Kartla ödenen bir plan, siz panelinizden yenilemeyi durdurana kadar her dönemin sonunda aynı dönem için kendiliğinden yenilenir; PayPal'da aylık ve yıllık planlar bu şekilde yenilenir, diğer dönemler bir kez ödenir. Yenilemeyi istediğiniz zaman durdurabilirsiniz; planınız ödediğiniz dönemin sonuna kadar devam eder. Ömür boyu plan bir kez ödenir ve hiç yenilenmez. Mısır lirasıyla, kuponla veya ekibimizle kararlaştırılarak yapılan diğer ödemeler tek bir dönemi kapsar: planınız bir sonraki dönem için ödeme yaptığınızda yenilenir. Planınız yenilenmezse lisansınız etkin olmaktan çıkar ve uygulamalarınız eklenti üzerinden içerik yüklemeyi durdurur.
+Planlar ve fiyatlar fiyatlandırma sayfamızda gösterilir ya da ödeme yapmadan önce ekibimizle kararlaştırılır. Fiyatlar ABD dolarıdır. Günün kuruyla yaklaşık fiyatı görmek için başka bir para birimi seçebilirsiniz, ancak tahsilat ABD doları olarak yapılır. Stripe üzerinden kartla veya PayPal ile ödersiniz; ödeme sayfası ödemeden önce tam tutarı gösterir ve bankanız tutarı kendi kuru ve ücretleriyle çevirebilir. Ödemeyi ekibimizle de ayarlayabilirsiniz. Kartla ödenen bir plan, siz panelinizden yenilemeyi durdurana kadar her dönemin sonunda aynı dönem için kendiliğinden yenilenir; PayPal'da aylık ve yıllık planlar bu şekilde yenilenir, diğer dönemler bir kez ödenir. Yenilemeyi istediğiniz zaman durdurabilirsiniz; planınız ödediğiniz dönemin sonuna kadar devam eder. Ömür boyu plan bir kez ödenir ve hiç yenilenmez. Kuponla veya ekibimizle kararlaştırılarak yapılan diğer ödemeler tek bir dönemi kapsar: planınız bir sonraki dönem için ödeme yaptığınızda yenilenir. Planınız yenilenmezse lisansınız etkin olmaktan çıkar ve uygulamalarınız eklenti üzerinden içerik yüklemeyi durdurur.
 
 ## 6. İptal ve iadeler
 
@@ -176,7 +176,7 @@ Yallapp, Kahire, Mısır. E-posta: [{{contact_email}}](mailto:{{contact_email}})
     updated: "22 Aralık 2026",
     body: `## 1. Ödemeler nasıl yapılır
 
-Yallapp planlarının ücretini panelinizde ABD doları olarak, Stripe üzerinden kartla veya PayPal ile ödersiniz. Sunulduğu yerlerde bunun yerine Kashier veya Fawaterk üzerinden Mısır lirasıyla da ödeyebilirsiniz. Ekibimizle kararlaştırdığınız şekilde de ödeyebilirsiniz. Kartla ödenen bir plan ile PayPal ile ödenen aylık veya yıllık bir plan, siz yenilemeyi durdurana kadar her dönemin sonunda kendiliğinden yenilenir; diğer her ödeme tek bir dönemi kapsar, ömür boyu plan ise bir kez ödenir.
+Yallapp planlarının ücretini panelinizde ABD doları olarak, Stripe üzerinden kartla veya PayPal ile ödersiniz. Ekibimizle kararlaştırdığınız şekilde de ödeyebilirsiniz. Kartla ödenen bir plan ile PayPal ile ödenen aylık veya yıllık bir plan, siz yenilemeyi durdurana kadar her dönemin sonunda kendiliğinden yenilenir; diğer her ödeme tek bir dönemi kapsar, ömür boyu plan ise bir kez ödenir.
 
 ## 2. 3 gün içinde iptal
 
@@ -189,6 +189,8 @@ Hesabınız etkinleştirildikten sonraki 3 gün içinde iptal edebilirsiniz. Mev
 ## 4. Yenilemeler
 
 Kendiliğinden yenilenen bir planın ücreti, siz yenilemeyi durdurana kadar her dönemin sonunda yeniden tahsil edilir. İstediğiniz zaman panelinizden durdurabilirsiniz: başka bir ücret alınmaz ve planınız ödediğiniz dönemin sonuna kadar devam eder. Diğer planlar yalnızca bir sonraki dönem için ödeme yaptığınızda yenilenir; yenilememeye karar verirseniz başka bir ücret alınmaz.
+
+12, 24 veya 36 ay için ödenen bir plan ya da eklenti için, yenilenmeden 7 gün önce size e-posta göndeririz. Kendiliğinden yenilemeyle alınan bir ücret otomatik olarak iade edilmez: geri istemek için önce bizimle iletişime geçin (bölüm 7'ye bakın) ve açık bir neden belirtin. Her talebi ayrı ayrı değerlendiririz.
 
 ## 5. Mağaza ve üçüncü taraf ücretleri
 

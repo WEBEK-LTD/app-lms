@@ -1,6 +1,7 @@
 import { newId } from "../crypto/tokens";
 import { appLabel } from "../app/label";
 import { verifyPassword } from "../auth/password";
+import { stopClientRenewals, type RenewalStopDeps } from "../billing/subscriptions";
 import type { DataStore } from "../data/store";
 import type { AccountDeletionRequest, App, Client, License, User } from "../data/types";
 import { hitRateLimit, RATE_LIMITS } from "../rate-limit";
@@ -28,7 +29,7 @@ export const REASON_MAX = 1000;
 
 export type DeletionMailKey = "account_deletion_request" | "account_deletion_received" | "account_deletion_done";
 
-export interface DeletionDeps {
+export interface DeletionDeps extends RenewalStopDeps {
   store: DataStore;
   now: Date;
   /** Sends one of the deletion emails (the team's in English). */
@@ -137,6 +138,9 @@ export async function requestAccountDeletion(
   }
   // Yallapp Business stops at once on every phone signed in with this account.
   const phonesSignedOut = await store.deleteOwnerDevices(fresh.id);
+  // 291 Nothing more is charged while the deletion waits: the plans and add-ons stop renewing at Stripe and PayPal (their paid periods still run).
+  // One the gateway doesn't stop now is tried again by the frequent job, and the deletion waits for it.
+  await stopClientRenewals(deps, asker.client.id).catch((error: unknown) => console.error(`[account-deletion] renewals of ${asker.client.id} not stopped: ${error instanceof Error ? error.message : String(error)}`));
   await tellTeam(deps, asker, request, "asked us to delete their Yallapp account");
   await send(deps, "account_deletion_received", request.email, { name: request.name, days: String(DELETION_DAYS), dashboard_url: `${deps.baseUrl}/dashboard/account` }, input.lang);
   return { ok: true, request, created: true, phonesSignedOut };

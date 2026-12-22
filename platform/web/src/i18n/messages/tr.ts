@@ -236,7 +236,7 @@ export const tr: Messages = {
     currencyAbout: "yaklaşık",
     currencyLineUsd: "Ödeme ABD doları olarak alınır. Stripe, ödeme sırasında tutarı kendi para biriminizde gösterir.",
     currencyLineOther: "Bugünkü kura göre yaklaşık tutar. Ödeme ABD doları olarak alınır; Stripe, ödeme sırasında tutarı kendi para biriminizde gösterir.",
-    currencyLineEgp: "Mısır lirasıyla ödemenin sunulduğu yerlerde lira ile ödenir; diğer durumlarda ödeme ABD doları olarak alınır.",
+    currencyLineEgp: "Mısır lirası yalnızca bilgi içindir. Ödeme ABD doları olarak alınır; Stripe ödeme sırasında tutarı kendi para biriminizde gösterir.",
     periods: "Ödeme dönemi",
     period1: "Aylık",
     period6: "6 ay",
@@ -660,7 +660,7 @@ export const tr: Messages = {
     whenTitle: "Ne kadar sürer",
     when: "Hesabınızı isteğinizden itibaren {days} gün içinde siler ve bittiğinde size e-posta göndeririz. O zamana kadar isteği panelinizden iptal edebilirsiniz. Silindikten sonra geri getirilemez.",
     plans:
-      "Hesabınızı silmek uygulamalarınızın paketlerini sona erdirir. Kartla veya PayPal ile kendiliğinden yenilenen bir paket varsa, önce uygulamanın paket sayfasından yenilemesini durdurun. Daha önce yapılan ödemeler yalnızca <refund>İade politikası</refund> kapsamında iade edilir.",
+      "Hesabınızı silmek uygulamalarınızın paketlerini sona erdirir. Kartla veya PayPal ile kendiliğinden yenilenen paketler, istediğiniz anda yenilenmeyi bırakır; başka bir ücret alınmaz. Daha önce yapılan ödemeler yalnızca <refund>İade politikası</refund> kapsamında iade edilir.",
     courierTitle: "Yallapp Courier'daki kuryeler",
     courierIntro: "Yallapp Courier uygulamasına cep telefonu numarası veya e-postayla giriş yapan kuryeler için.",
     courierApp:

@@ -13,7 +13,7 @@ import { receiptNumber } from "@/lib/billing/receipt";
 import { BILLING_CURRENCIES, parsePrice } from "@/lib/catalog/money";
 import { getStore } from "@/lib/data";
 import type { CatalogCurrency } from "@/lib/data/types";
-import { encryptionKey } from "@/lib/env";
+import { encryptionKey, paymentApiUrls } from "@/lib/env";
 import { fieldErrors, formValues, type FormState } from "@/lib/forms";
 import { refreshSitesSoon } from "@/lib/license/refresh-soon";
 import { PLANS } from "@/lib/plans";
@@ -70,6 +70,7 @@ export async function recordBankTransferAction(_: FormState, formData: FormData)
     },
     encryptionKey(),
     now,
+    { urls: paymentApiUrls() },
   );
   const plans = await getPlans(store);
   const user = await store.getUserById(client.userId);

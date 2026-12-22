@@ -57,7 +57,7 @@ export async function payAgencyPlanAction(formData: FormData): Promise<void> {
   if (!(await hitRateLimit(store, RATE_LIMITS.planPayment, run.agency.clientId, now)).allowed) fail("busy");
 
   if (method === "balance") {
-    const paid = await payPlanFromBalance({ store, agency: run.agency, client, app, plan, period, actor: user.email, encryptionKey: encryptionKey(), now });
+    const paid = await payPlanFromBalance({ store, agency: run.agency, client, app, plan, period, actor: user.email, encryptionKey: encryptionKey(), now, urls: paymentApiUrls() });
     if (!paid.ok) fail(paid.refusal);
     // 92.6 A client's payment to the agency waiting for its part starts with it.
     if (paid.ok) await linkAgencyPayment(store, paid.payment, now);

@@ -1775,11 +1775,11 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           q: "Nasıl öderim?",
-          a: "Fiyat gösterildiğinde panelinizden: ABD doları olarak Stripe üzerinden kartla veya PayPal ile, ya da sunulduğu yerlerde Kashier veya Fawaterk üzerinden Mısır lirasıyla. Ödemeyi WhatsApp'tan ekibimizle de ayarlayabilirsiniz. Ödeme onaylanır onaylanmaz hesabınızı etkinleştiririz.",
+          a: "Fiyat gösterildiğinde panelinizden: ABD doları olarak Stripe üzerinden kartla veya PayPal ile. Ödemeyi WhatsApp'tan ekibimizle de ayarlayabilirsiniz. Ödeme onaylanır onaylanmaz hesabınızı etkinleştiririz.",
         },
         {
           q: "Fiyatlar hangi para biriminde?",
-          a: "ABD doları. Günün kuruyla yaklaşık fiyatı görmek için fiyatlar sayfasında başka bir para birimi seçebilirsiniz; tahsilat yine ABD doları olarak yapılır ve Stripe ödeme sırasında tutarı kendi para biriminizde gösterir. Mısır lirasıyla ödemenin sunulduğu yerlerde ödeme sayfası, ödemeden önce tam tutarı lira olarak gösterir.",
+          a: "ABD doları. Günün kuruyla yaklaşık fiyatı görmek için fiyatlar sayfasında başka bir para birimi seçebilirsiniz; tahsilat yine ABD doları olarak yapılır ve Stripe ödeme sırasında tutarı kendi para biriminizde gösterir.",
         },
         {
           q: "Kuponlarınız var mı?",

@@ -2,6 +2,7 @@ import { purgeAppFiles, type PurgeDeps } from "../apps/deletion";
 import { keepContractsOfDeletedAccount } from "../contracts/service";
 import { appLabel } from "../app/label";
 import { receiptNumber } from "../billing/receipt";
+import { stopClientRenewals } from "../billing/subscriptions";
 import { newId } from "../crypto/tokens";
 import type { AccountDeletionRequest, AppDeletion, KeptBillingRecord, PlanPayment } from "../data/types";
 import type { ReceiptDocument } from "../receipts/pdf";
@@ -14,6 +15,9 @@ import type { Lang } from "@/i18n/config";
  * cancel until then), or our team at once with "Delete now" (Admin ›
  * Account deletion). In this order, so nothing the law needs is lost:
  *
+ * 0. 291 Every renewal of the account (plans and add-ons) stops at Stripe
+ *    and PayPal, so nothing more is charged. One the gateway won't stop
+ *    stops it here: nothing is deleted, and the daily job tries again.
  * 1. The billing records are kept: every paid plan payment, with who paid,
  *    its coupon and its receipt as it was made (to make the PDF again), in
  *    `kept_billing_records`, which has no foreign keys.
@@ -57,6 +61,13 @@ export async function carryOutAccountDeletion(deps: AccountPurgeDeps, requestId:
   let pendingBuilds = 0;
   let appCount = 0;
   if (client && user) {
+    // 0. Nothing more charged: its subscriptions would go with its rows.
+    const renewals = await stopClientRenewals(deps, client.id);
+    if (renewals.failed.length) {
+      const message = `${renewals.failed.length} renewal${renewals.failed.length === 1 ? "" : "s"} on its own couldn't be stopped at ${[...new Set(renewals.failed.map((f) => (f.subscription.provider === "stripe" ? "Stripe" : "PayPal")))].join(" and ")} (${renewals.failed[0]?.error}). Nothing was deleted; try again later.`;
+      console.error(`[account-deletion] ${message}`);
+      return { ok: false, message };
+    }
     // 1. What the law needs, before anything is deleted.
     const [payments, redemptions, apps] = await Promise.all([
       store.listPlanPayments({ clientId: client.id, limit: 10_000 }),

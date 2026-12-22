@@ -8,8 +8,8 @@ import { openMailer } from "@/lib/mail";
 import { getPlans } from "@/lib/settings/platform";
 import { runIntegrationChecks } from "@/lib/integrations/schedule";
 import { checkPendingPayments } from "@/lib/payments/pending";
-import { checkDueSubscriptions } from "@/lib/billing/subscriptions";
-import { subscriptionDeps } from "@/lib/billing/subscription-env";
+import { checkDueSubscriptions, remindRenewalsSoon, stopDeletedRenewals } from "@/lib/billing/subscriptions";
+import { sendRenewalSoonMail, subscriptionDeps } from "@/lib/billing/subscription-env";
 import { fetchWaitingPhotos } from "@/lib/market/photos";
 import { safeFetcher } from "@/lib/net/safe-fetch";
 import { errorResponse, hasBearerToken, json } from "@/lib/http";
@@ -96,7 +96,14 @@ export async function POST(request: Request): Promise<Response> {
       // 80.3 Payments whose provider never called back, asked about.
       pendingPayments: () => budget.part("pending payments", (budgetMs) => checkPendingPayments({ store, now, budgetMs, limit: 20 }), { budgetMs: 5000 }),
       // 291.4 Renewals whose webhook never came: subscriptions past their period's end, asked about once an hour.
-      subscriptions: () => budget.part("subscriptions", () => checkDueSubscriptions({ store, now, limit: 5, depsFor: (s) => subscriptionDeps(store, s) })),
+      // 291 Renewals of deleted apps and accounts the gateway didn't stop at the deletion, tried again.
+      subscriptions: () =>
+        budget.part("subscriptions", async () => ({
+          ...(await checkDueSubscriptions({ store, now, limit: 5, depsFor: (s) => subscriptionDeps(store, s) })),
+          deleted: await stopDeletedRenewals({ store, now, encryptionKey: encryptionKey(), urls: paymentApiUrls() }),
+          // 291 A renewal of a year or more, told 7 days before it's charged (once).
+          soon: await remindRenewalsSoon({ store, now, baseUrl: appUrl(), mail: (s) => sendRenewalSoonMail(store, s) }),
+        })),
       // 115 Picture links from marketplace imports fetched into products' photos, a few each run.
       productPhotos: () => budget.part("product photos", (budgetMs) => fetchWaitingPhotos({ store, now: () => new Date(), fetcher: safeFetcher(), budgetMs, limit: 30 }), { budgetMs: 5000 }),
       // 234 Yallapp Community's events: the day-before and hour-before reminders to those going (push and email).

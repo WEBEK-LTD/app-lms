@@ -112,6 +112,7 @@ const NOTICE_TOPIC: Record<OwnerNotice["kind"], AccountTopic> = {
   integration_failed: "site",
   order_refund_due: "payment",
   store_order_attention: "payment",
+  renewal_soon: "payment",
 };
 
 /** Notice links are full addresses for the emails; in the dashboard they stay on this site. */

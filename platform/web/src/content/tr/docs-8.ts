@@ -271,7 +271,7 @@ Bir uygulamayı yalnızca sahibi silebilir. Uygulamayı panelde açın, **Uygula
 
 - Uygulama, kullananlar için hemen durur: içeriği, girişi ve bildirimleri durur; WordPress sitesindeki Yallapp eklentisi lisansını kaybeder.
 - Ayarları, sayfaları, içeriği, müşterileri ile onların siparişleri, randevuları ve mesajları, Medya dosyaları, derlemeleri ve istatistikleri silinir.
-- Paketi de onunla sona erer. Paketi kartla veya PayPal ile kendiliğinden yenileniyorsa, uygulamayı silmeden önce **Lisans ve eklenti**'de (veya **Paket**'te) yenilemeyi durdurun. Yapılmış ödemeler yalnızca [İade politikası](/refund) kapsamında iade edilir; kayıtlarını faturalama için saklarız.
+- Paketi de onunla sona erer: kartla veya PayPal ile kendiliğinden yenileniyorsa yenilemesi (eklentileriyle birlikte) durur ve başka bir ücret alınmaz. Yapılmış ödemeler yalnızca [İade politikası](/refund) kapsamında iade edilir; kayıtlarını faturalama için saklarız.
 - Kendi geliştirici hesaplarınızdaki Google Play, App Store ve diğer mağazalardaki sayfaları kalır: oradan kaldırın veya yayından çekin.
 
 Uygulamayı bir gün Google Play'de yeniden güncelleyecekseniz, önce Android yükleme anahtarını **Derlemeler ve indirmeler** sayfasından indirin (bkz. [Derlemeler ve indirmeler](/docs/builds)). Fikrinizi mi değiştirdiniz? 7 gün içinde bize yazın, uygulamayı olduğu gibi geri getirebiliriz. Sonrasında dosyalarıyla birlikte kalıcı olarak silinir.
@@ -280,7 +280,7 @@ Uygulamayı bir gün Google Play'de yeniden güncelleyecekseniz, önce Android y
 
 **Hesabınız** sayfasındaki **Yallapp hesabınızı silin**, hesabınızı tüm uygulamaları ve onların verileriyle birlikte siler. E-posta adresinizi ve şifrenizi yazın, isterseniz neden ayrıldığınızı belirtin ve **Hesabımı sil**'i seçin. Hesabınızla Yallapp Business'a giriş yapmış her telefonun oturumu hemen kapatılır.
 
-Hesabınız, istediğiniz günden 7 gün sonra silinir ve bittiğinde size e-posta göndeririz. O zamana kadar aynı sayfadaki **İsteği iptal et** hesabınızı olduğu gibi tutar. Ekibiniz erişimini kaybeder. Uygulamalarınız siz oradan kaldırana kadar mağazalarda kalır; biz yalnızca yasaların gerektirdiği fatura kayıtlarını ve isteğinizin bir kaydını saklarız.
+Kartla veya PayPal ile kendiliğinden yenilenen paketler ve eklentiler, istediğiniz anda yenilenmeyi bırakır; başka bir ücret alınmaz. Hesabınız, istediğiniz günden 7 gün sonra silinir ve bittiğinde size e-posta göndeririz. O zamana kadar aynı sayfadaki **İsteği iptal et** hesabınızı olduğu gibi tutar (paketleriniz artık kendiliğinden yenilenmediği için bittiklerinde **Lisans ve eklenti**'den yenileyin). Ekibiniz erişimini kaybeder. Uygulamalarınız siz oradan kaldırana kadar mağazalarda kalır; biz yalnızca yasaların gerektirdiği fatura kayıtlarını ve isteğinizin bir kaydını saklarız.
 
 Hesabı yalnızca sahibi silebilir. Ekibinizdeki biri sizden onu ekipten çıkarmanızı ister; kendi giriş bilgilerini de silmek için [Hesabınızı silin](/delete-account) sayfasını izler.
 `,

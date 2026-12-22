@@ -26,6 +26,7 @@ import { emailLangOf, sendTemplate } from "@/lib/email/send";
 import { localePath } from "@/i18n/paths";
 import { getPlans } from "@/lib/settings/platform";
 import { refreshSitesSoon } from "@/lib/license/refresh-soon";
+import { stopReplacedPlanRenewals } from "@/lib/billing/subscriptions";
 import { formatDate } from "@/components/ui";
 import { activateSchema, addClientSchema, clientDetailsSchema, releaseSchema } from "@/lib/validation";
 import { parseCountry } from "@/lib/account/country";
@@ -107,6 +108,8 @@ export async function activateClientAction(_: FormState, formData: FormData): Pr
     encryptionKey(),
     now,
   );
+  // 291 Arranged with our team: the app's plan subscription, if any, stops renewing (its paid period still runs), so it isn't charged as well.
+  const renewals = await stopReplacedPlanRenewals({ store, now, encryptionKey: encryptionKey(), urls: paymentApiUrls() }, { clientId: client.id, appId: outcome.app?.id ?? null });
   // 254 A plan the team activated by hand: the automatic contract follows when the account has paid for it.
   await afterPaidForContract(store, client.id);
   const planLabel = (await getPlans(store))[parsed.data.plan].name;
@@ -117,7 +120,7 @@ export async function activateClientAction(_: FormState, formData: FormData): Pr
     action: activated ? "client.activate" : "client.renew",
     target: app ? { type: "app", id: app.id } : { type: "client", id: client.id },
     clientId: client.id,
-    summary: `${activated ? "Activated" : "Saved"} ${user?.name ?? "the client"} on ${planLabel} until ${until}${parsed.data.paymentNote ? ` (${parsed.data.paymentNote})` : ""}${onApp(app)}`,
+    summary: `${activated ? "Activated" : "Saved"} ${user?.name ?? "the client"} on ${planLabel} until ${until}${parsed.data.paymentNote ? ` (${parsed.data.paymentNote})` : ""}${onApp(app)}${renewals.stopped.length ? `; stopped its renewal on its own (${renewals.stopped.length})` : ""}${renewals.failed.length ? `; its renewal on its own couldn't be stopped at ${renewals.failed.map((f) => f.subscription.provider === "stripe" ? "Stripe" : "PayPal").join(", ")}: stop it there` : ""}`,
     before: { status: client.status, plan: before?.plan ?? null, expiresAt: before?.expiresAt ?? null },
     after: { status: "active", plan: parsed.data.plan, expiresAt: activeUntil },
   });

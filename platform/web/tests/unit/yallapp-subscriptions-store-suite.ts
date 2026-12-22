@@ -89,6 +89,21 @@ export function yallappSubscriptionsStoreSuite(store: () => DataStore) {
     expect(mine).toEqual([dueFailed.id, due.id]);
   });
 
+  it("291 lists the renewals of these months coming in a window, soonest first, active and not stopped", async () => {
+    const { s, client, app, payment } = await clientWithPayment();
+    const base = { clientId: client.id, appId: app.id, firstPaymentId: payment.id };
+    const soon = subscriptionOf(base, { months: 12, currentPeriodEnd: at(100) });
+    const sooner = subscriptionOf(base, { months: 36, currentPeriodEnd: at(10) });
+    const monthly = subscriptionOf(base, { months: 1, currentPeriodEnd: at(10) });
+    const later = subscriptionOf(base, { months: 12, currentPeriodEnd: at(200) });
+    const past = subscriptionOf(base, { months: 12, currentPeriodEnd: at(-1) });
+    const stopped = subscriptionOf(base, { months: 12, currentPeriodEnd: at(10), cancelAtPeriodEnd: true });
+    const failed = subscriptionOf(base, { months: 12, currentPeriodEnd: at(10), status: "past_due" });
+    for (const sub of [soon, sooner, monthly, later, past, stopped, failed]) await s.createYallappSubscription(sub);
+    const found = await s.listYallappSubscriptionsRenewing({ from: NOW, to: at(168), months: [12, 24, 36], limit: 100 });
+    expect(found.filter((x) => x.clientId === client.id).map((x) => x.id)).toEqual([sooner.id, soon.id]);
+  });
+
   it("records a renewal's payment once per period", async () => {
     const { s, client, app, payment } = await clientWithPayment();
     const sub = subscriptionOf({ clientId: client.id, appId: app.id, firstPaymentId: payment.id });

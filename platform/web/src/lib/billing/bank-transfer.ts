@@ -3,12 +3,14 @@ import { newId, randomToken, sha256Hex } from "../crypto/tokens";
 import type { DataStore } from "../data/store";
 import type { App, CatalogCurrency, Client, PlanPayment } from "../data/types";
 import { noteMilestones } from "../milestones/record";
+import type { ProviderUrls } from "../payments/provider";
 import type { Plan } from "../plans";
 import type { PeriodMonths } from "./periods";
 import { getPlans } from "../settings/platform";
 import { planChangeFor } from "./plan-change";
 import type { PlanPaymentOutcome } from "./plan-payment";
 import { formatAmount } from "./prices";
+import { afterPlanPaid } from "./subscriptions";
 
 /**
  * 95.2 A client paid an app's plan into Yallapp's bank account: once the
@@ -40,6 +42,8 @@ export async function recordBankTransfer(
   input: BankTransferInput,
   encryptionKey: Buffer,
   now: Date,
+  /** The gateways' calls, to stop the app's plan subscription this payment replaces. */
+  gateway: { fetcher?: typeof fetch; urls?: ProviderUrls } = {},
 ): Promise<Extract<PlanPaymentOutcome, { kind: "paid" }>> {
   if (!Number.isInteger(input.amountCents) || input.amountCents <= 0) throw new Error("A bank transfer has an amount");
   const reference = input.reference.trim().slice(0, BANK_REFERENCE_MAX);
@@ -79,6 +83,8 @@ export async function recordBankTransfer(
     encryptionKey,
     now,
   );
+  // 291 The app's plan subscription, if any, stops renewing: this period is paid by transfer.
+  await afterPlanPaid({ store, now, encryptionKey, ...gateway }, payment, activation.app?.id ?? payment.appId);
   // 78 The first payment, or a renewal.
   await noteMilestones(store, input.client.id, now);
   return { kind: "paid", activation, activeUntil: change.activeUntil, payment, change };

@@ -18,7 +18,7 @@ import { planChangeFor, type PlanChange } from "./plan-change";
 import type { StorageRenewal } from "../media/packs";
 import { chargedPrice, formatAmount, shownOf, sumOffers, type Money, type Offer } from "./prices";
 import { creditTopUp, topUpPayment } from "../agencies/billing";
-import { recordSubscription, renewsBy } from "./subscriptions";
+import { afterPlanPaid, recordSubscription, renewsBy } from "./subscriptions";
 import { paypalPlanFor } from "./paypal-plans";
 import type { Agency } from "../data/types";
 
@@ -271,7 +271,10 @@ export type DeliveredPlanPayment = Exclude<PlanPaymentOutcome, { kind: "already_
  * gateway on its own): activates or extends the license, or starts or renews
  * what it bought. Called once per payment, after payPlanPayment turned it paid.
  */
-export async function deliverPaidPlanPayment(deps: { store: DataStore; now: Date; encryptionKey: Buffer }, paid: PlanPayment): Promise<DeliveredPlanPayment> {
+export async function deliverPaidPlanPayment(
+  deps: { store: DataStore; now: Date; encryptionKey: Buffer; /** The gateways' calls, to stop a plan subscription this payment replaces. */ fetcher?: typeof fetch; urls?: ProviderUrls },
+  paid: PlanPayment,
+): Promise<DeliveredPlanPayment> {
   const payment = paid;
   const provider = payment.paymentProvider ?? "iyzico";
   // The payment's app: the one it was started for (or the account's first app, which took it).
@@ -316,6 +319,8 @@ export async function deliverPaidPlanPayment(deps: { store: DataStore; now: Date
   );
   // 51 Storage packs renewed with the plan run until its new end.
   await applyPaidPacks(deps.store, paid, change.activeUntil, deps.now);
+  // 291 Paid another way than the app's plan subscription (or a new one): that one stops renewing. A renewal stops nothing.
+  await afterPlanPaid(deps, paid, activation.app?.id ?? payment.appId);
   // 78 The first payment, or a renewal.
   await noteMilestones(deps.store, payment.clientId, deps.now);
   return { kind: "paid", activation, activeUntil: change.activeUntil, payment: paid, change };
@@ -349,6 +354,9 @@ export async function activateWithFreeCoupon(deps: {
   now: Date;
   /** The client ticked "Show my first name and plan on Yallapp's website" (off by default). */
   showOnSite?: boolean;
+  /** The gateways' calls, to stop a plan subscription this payment replaces. */
+  fetcher?: typeof fetch;
+  urls?: ProviderUrls;
 }): Promise<Extract<PlanPaymentOutcome, { kind: "paid" }>> {
   const { store, client, plan, coupon, now, charged } = deps;
   if (coupon.amountCents !== 0) throw new Error("This coupon doesn't take the whole price");
@@ -389,6 +397,8 @@ export async function activateWithFreeCoupon(deps: {
     deps.encryptionKey,
     now,
   );
+  // 291 The app's plan subscription, if any, stops renewing: this period is the coupon's.
+  await afterPlanPaid(deps, payment, activation.app?.id ?? payment.appId);
   return { kind: "paid", activation, activeUntil: change.activeUntil, payment, change };
 }
 

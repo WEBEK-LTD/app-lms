@@ -924,6 +924,8 @@ export interface DataStore {
    * `checkedBefore` (their `updatedAt`): oldest check first.
    */
   listYallappSubscriptionsDue(input: { endedBefore: Date; checkedBefore: Date; limit: number }): Promise<YallappSubscription[]>;
+  /** 291 Active subscriptions not stopped, of these months, whose paid period ends between `from` and `to`: soonest first. */
+  listYallappSubscriptionsRenewing(input: { from: Date; to: Date; months: number[]; limit: number }): Promise<YallappSubscription[]>;
   /** Newest first; one client's, one app's, or everyone's. */
   listPlanPayments(input: {
     clientId?: string;

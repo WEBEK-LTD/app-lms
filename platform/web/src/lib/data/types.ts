@@ -4823,7 +4823,9 @@ export type OwnerNoticeKind =
   // 133 An add-on ends in 7 days (`addon_ends_7:<addon row>:<end>`).
   | "addon_ends_7"
   // 134 A connected store's payment in the app whose order the platform refused (one per payment).
-  | "store_order_attention";
+  | "store_order_attention"
+  // 291 A plan or add-on of 12, 24 or 36 months renews on its own in 7 days (`renewal_soon:<subscription>:<period end>`).
+  | "renewal_soon";
 
 export interface OwnerNotice {
   id: number;

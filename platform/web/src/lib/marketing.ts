@@ -2697,11 +2697,11 @@ export const FAQ: FaqGroup[] = [
       },
       {
         q: "How do I pay?",
-        a: "When a price is shown, in your dashboard: by card through Stripe or with PayPal, in US dollars, or in Egyptian pounds through Kashier or Fawaterk where that's offered. You can also arrange payment with our team on WhatsApp. We activate your account as soon as the payment is confirmed.",
+        a: "When a price is shown, in your dashboard: by card through Stripe or with PayPal, in US dollars. You can also arrange payment with our team on WhatsApp. We activate your account as soon as the payment is confirmed.",
       },
       {
         q: "Which currency are the prices in?",
-        a: "US dollars. You can choose another currency on the pricing page to see an approximate price at today's rate; the charge is still in US dollars, and Stripe shows the amount in your currency at checkout. Where paying in Egyptian pounds is offered, the payment page shows the exact amount in pounds before you pay.",
+        a: "US dollars. You can choose another currency on the pricing page to see an approximate price at today's rate; the charge is still in US dollars, and Stripe shows the amount in your currency at checkout.",
       },
       {
         q: "Do you have coupons?",

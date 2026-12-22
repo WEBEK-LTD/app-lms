@@ -26,7 +26,7 @@ import { pushOwnerSafely } from "./owner/push-env";
  *   plan) the open notice is resolved, and a later crossing sends again.
  * - Plan ending: 7 days before, 1 day before and on the day a license ends,
  *   each once per license period (the end date is part of the key, so a
- *   renewal starts a new period).
+ *   renewal starts a new period). 291 Not for a plan that renews on its own.
  */
 
 /** Sends one of the platform emails; 56 `lang` is the language of the person it goes to. */
@@ -198,6 +198,9 @@ export async function remindLicense(
   if (client.status !== "active") return null;
   const kind = reminderFor(license.expiresAt, deps.now);
   if (!kind) return null;
+  // 291 A plan that renews on its own (Stripe or PayPal) isn't renewed by hand: no "renew by card" reminder while it does.
+  // Stopped, or a renewal that failed (its own email has the link to pay), the reminders go out as before.
+  if ((await deps.store.listYallappSubscriptions({ appId: app.id, limit: 20 })).some((s) => s.purpose === "plan" && s.status === "active" && !s.cancelAtPeriodEnd)) return null;
   const name = appLabel(app);
   const plan = input.plans[currentPlanId(license, deps.now)];
   const end = formatDate(license.expiresAt);

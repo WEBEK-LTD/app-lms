@@ -3,7 +3,7 @@ import type { AccountPurgeDeps } from "../account/purge";
 import { getBlobStore } from "../blobs";
 import type { DataStore } from "../data/store";
 import { sendTemplate } from "../email/send";
-import { filesBaseUrl, filesSigningSecret } from "../env";
+import { encryptionKey, filesBaseUrl, filesSigningSecret, paymentApiUrls } from "../env";
 import { getMediaStorage } from "../media/storage";
 import { planReceiptDocument } from "../receipts/service";
 import { buildFolderRemover, type BuildFolderRemover } from "./build-files";
@@ -12,7 +12,17 @@ import type { PurgeDeps } from "./deletion";
 
 /** 73 The environment's places for an app's files, for the daily job and the admin's "Delete now". */
 export function purgeDeps(store: DataStore, now: Date): PurgeDeps {
-  return { store, now, media: getMediaStorage(), blobs: getBlobStore(), removeBuildFolder: filesRemover(), firebase: yallappFirebase(store)?.management ?? null };
+  return {
+    store,
+    now,
+    media: getMediaStorage(),
+    blobs: getBlobStore(),
+    removeBuildFolder: filesRemover(),
+    firebase: yallappFirebase(store)?.management ?? null,
+    // 291 To stop its renewals at Stripe and PayPal first.
+    encryptionKey: encryptionKey(),
+    urls: paymentApiUrls(),
+  };
 }
 
 /** 73 The same, with the "Account deleted" email and the receipts kept with the billing records. */

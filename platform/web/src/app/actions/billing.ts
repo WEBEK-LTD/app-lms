@@ -114,6 +114,7 @@ export async function payPlanAction(_: FormState, formData: FormData): Promise<F
         encryptionKey: encryptionKey(),
         now,
         showOnSite: values.showOnSite === "on",
+        urls: paymentApiUrls(),
       });
     } catch (e) {
       // 70 Its last use went to another payment a moment ago.

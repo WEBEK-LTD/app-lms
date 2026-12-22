@@ -2,8 +2,10 @@ import { activateClient } from "../admin/clients";
 import { paymentMonthsOf, type PeriodKey } from "../billing/periods";
 import { currentPlanId, lifetimeLocked, planChangeFor } from "../billing/plan-change";
 import { formatAmount, loweredOffer, PRICE_CURRENCY, type Offer } from "../billing/prices";
+import { afterPlanPaid } from "../billing/subscriptions";
 import { newId, randomToken, sha256Hex } from "../crypto/tokens";
 import type { DataStore } from "../data/store";
+import type { ProviderUrls } from "../payments/provider";
 import type { Agency, AgencyBillingSetting, AgencyLedgerEntry, App, Client, PlanPayment } from "../data/types";
 import { mainPeriodOf, planFitsSection, planPayableFor, planPriceOf, type PlanInfo } from "../plans";
 import { getPlans, platformSetting } from "../settings/platform";
@@ -101,6 +103,9 @@ export async function payPlanFromBalance(deps: {
   actor: string;
   encryptionKey: Buffer;
   now: Date;
+  /** The gateways' calls, to stop the app's plan subscription this payment replaces. */
+  fetcher?: typeof fetch;
+  urls?: ProviderUrls;
 }): Promise<BalancePayment> {
   const { store, agency, now } = deps;
   if (!(await agencyBilling(store)).balance) return { ok: false, refusal: "off" };
@@ -151,6 +156,8 @@ export async function payPlanFromBalance(deps: {
     deps.encryptionKey,
     now,
   );
+  // 291 The app's own plan subscription, if any, stops renewing: the agency pays this plan now.
+  await afterPlanPaid(deps, payment, app.id);
   return { ok: true, payment, activeUntil: change.activeUntil };
 }
 

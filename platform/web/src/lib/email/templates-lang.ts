@@ -40,6 +40,7 @@ export type ClientEmailKey = Extract<
   | "addon_ends_soon"
   // 291.6
   | "renewal_failed"
+  | "renewal_soon"
   | "yalla_bought"
   | "yalla_ends_soon"
   | "chat_expiring"
@@ -205,6 +206,13 @@ const AR: Record<ClientEmailKey, TemplateText> = {
     body:
       "مرحبًا {{name}}،\n\nتعذّر علينا تحصيل مبلغ {{amount}} لتجديد {{item}} الخاص بتطبيق {{app_name}}. ربما انتهت صلاحية بطاقتك أو رُفضت. " +
       "سنحاول مرة أخرى خلال الأيام القادمة؛ وللدفع الآن، أو ببطاقة أخرى، افتح:\n{{pay_url}}\n\nباقتك وتجديداتها: {{plan_url}}" +
+      SIGNATURE_AR,
+  },
+  renewal_soon: {
+    subject: "{{app_name}}: يتجدد {{item}} في {{renew_date}}",
+    body:
+      "مرحبًا {{name}}،\n\nيتجدد {{item}} الخاص بتطبيق {{app_name}} تلقائيًا في {{renew_date}}، وسيُخصم مبلغ {{amount}} عبر {{provider}}. لا يلزمك فعل شيء للإبقاء عليه.\n\n" +
+      "لإيقاف التجديد أو تغيير البطاقة قبل ذلك اليوم: {{plan_url}}" +
       SIGNATURE_AR,
   },
   addon_ends_soon: {
@@ -528,6 +536,13 @@ const TR: Record<ClientEmailKey, TemplateText> = {
     body:
       "Merhaba {{name}},\n\n{{app_name}} uygulamasının {{item}} yenilemesi için {{amount}} tutarındaki ödemeyi alamadık. Kartınızın süresi dolmuş ya da kartınız reddedilmiş olabilir. " +
       "Önümüzdeki günlerde yeniden deneyeceğiz; şimdi ya da başka bir kartla ödemek için açın:\n{{pay_url}}\n\nPlanınız ve yenilemeleri: {{plan_url}}" +
+      SIGNATURE_TR,
+  },
+  renewal_soon: {
+    subject: "{{app_name}}: {{item}} {{renew_date}} tarihinde yenileniyor",
+    body:
+      "Merhaba {{name}},\n\n{{app_name}} uygulamasının {{item}} {{renew_date}} tarihinde kendiliğinden yenilenir: {{provider}} üzerinden {{amount}} tahsil edilecek. Devam etmesi için bir şey yapmanıza gerek yok.\n\n" +
+      "Yenilemeyi durdurmak ya da kartı değiştirmek için, o günden önce: {{plan_url}}" +
       SIGNATURE_TR,
   },
   addon_ends_soon: {
