@@ -6,7 +6,7 @@ import { sha256Hex } from "@/lib/crypto/tokens";
 import type { MemoryStore } from "@/lib/data/memory";
 import { DEFAULT_CATALOG_SETTINGS, type App, type CatalogOrder } from "@/lib/data/types";
 import { explainPaymentError } from "@/lib/payments/explain";
-import { PAYABLE_HOURS } from "@/lib/payments/pending";
+import { PAYABLE_HOURS } from "@/lib/payments/payable";
 import { checkAccount, confirmCheckout, isYallappProvider, PaymentError, providerTakes, startCheckout, YALLAPP_PROVIDERS, type CheckoutRequest, type PaymentAccount } from "@/lib/payments/provider";
 import { refundsByApi, refundThroughProvider, type ProviderRefundRequest } from "@/lib/payments/refund";
 import { callbackUrls } from "@/lib/payments/routes";

@@ -252,7 +252,7 @@ export async function afterPlanPaid(deps: RenewalStopDeps, payment: Pick<PlanPay
 async function firstPaymentOf(store: DataStore, reference: string | null): Promise<PlanPayment | null> {
   const match = reference ? /^plan-([0-9a-f-]{36})$/i.exec(reference) : null;
   if (!match) return null;
-  return (await store.listPlanPayments({ id: match[1], limit: 1 }))[0] ?? null;
+  return (await store.listPlanPayments({ id: match[1], deleted: "with", limit: 1 }))[0] ?? null;
 }
 
 /**
@@ -266,7 +266,8 @@ export async function renewOnce(
   subscription: YallappSubscription,
   period: { ref: string; paymentId: string; amountCents: number; currency: string },
 ): Promise<{ kind: "renewed"; payment: PlanPayment; outcome: DeliveredPlanPayment } | { kind: "already" } | { kind: "no_first_payment" }> {
-  const first = (await deps.store.listPlanPayments({ id: subscription.firstPaymentId, limit: 1 }))[0];
+  // 291.11 Whatever our team deleted from its lists: what the gateway charges is always delivered.
+  const first = (await deps.store.listPlanPayments({ id: subscription.firstPaymentId, deleted: "with", limit: 1 }))[0];
   if (!first) return { kind: "no_first_payment" };
   const tokenHash = renewalToken(subscription.provider, period.ref);
   const fresh: PlanPayment = {
@@ -291,6 +292,8 @@ export async function renewOnce(
     // An add-on's renewal extends the add-on its first period started.
     addon: first.addon ? { ...first.addon, renews: subscription.appAddonId ?? first.addon.renews } : first.addon,
     renewalOf: subscription.id,
+    deletedAt: null,
+    deletedBy: null,
   };
   // Recorded once per period; one recorded by a trigger that stopped before delivering is delivered now.
   const payment = (await deps.store.createRenewalPayment(fresh)) ? fresh : await deps.store.getPlanPaymentByToken(tokenHash);
@@ -381,7 +384,7 @@ export async function stripeInvoicePaid(deps: SubscriptionDeps, invoiceId: strin
   if (invoice.billingReason === "subscription_create") return "first";
   const subscription = (await deps.store.getYallappSubscriptionByRef("stripe", invoice.subscription)) ?? (await recoverStripeSubscription(deps, invoice.subscription));
   if (!subscription) return "ignored";
-  const first = (await deps.store.listPlanPayments({ id: subscription.firstPaymentId, limit: 1 }))[0];
+  const first = (await deps.store.listPlanPayments({ id: subscription.firstPaymentId, deleted: "with", limit: 1 }))[0];
   if (invoice.billingReason === "subscription_create" || first?.paymentId === invoice.id) return "first";
   const done = await renewOnce(deps, subscription, { ref: invoice.id, paymentId: invoice.id, amountCents: invoice.amountPaidCents, currency: invoice.currency });
   // The end of the period it paid for.

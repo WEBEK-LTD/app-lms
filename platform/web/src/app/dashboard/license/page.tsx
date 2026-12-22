@@ -153,7 +153,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
     await Promise.all(
       subscriptions.map(async (s) => {
         if (s.purpose === "plan") return [s.id, t("license.subscriptionPlan", { plan: planName(s.plan, effective) })] as const;
-        const first = (await store.listPlanPayments({ id: s.firstPaymentId, limit: 1 }))[0];
+        const first = (await store.listPlanPayments({ id: s.firstPaymentId, deleted: "with", limit: 1 }))[0];
         return [s.id, first?.addon?.name ?? t("addons.title")] as const;
       }),
     ),

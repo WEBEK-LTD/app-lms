@@ -1061,6 +1061,8 @@ export const catalogOrders = mysqlTable(
     offers: jsonText<OrderOffer[]>("offers"),
     // 289.16 The group deal it was made for when its group completed: the group and the deal (JSON); null: an ordinary order.
     groupBuy: jsonText<OrderGroupBuy>("group_buy"),
+    // 291.11 A sale through Yallapp's account our team took off its list and totals; the shop keeps its order.
+    saleDeletedAt: time("sale_deleted_at"),
   },
   (t) => [
     uniqueIndex("catalog_orders_token_unique").on(t.tokenHash),
@@ -1129,6 +1131,9 @@ export const planPayments = mysqlTable(
     agencyId: id("agency_id").references((): AnyMySqlColumn => agencies.id, { onDelete: "set null" }),
     // 291.4 A renewal Stripe or PayPal charged on its own: the subscription it renews (null: paid by the client).
     renewalOf: id("renewal_of"),
+    // 291.11 Deleted by our team (a test payment): the row stays, so nothing is recorded twice; no list or total counts it.
+    deletedAt: time("deleted_at"),
+    deletedBy: varchar("deleted_by", { length: 191 }),
   },
   (t) => [
     uniqueIndex("plan_payments_token_unique").on(t.tokenHash),

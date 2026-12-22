@@ -40,7 +40,7 @@ import type { ListableBlobStore } from "../blobs";
 import { expireUploads } from "../releases/upload";
 import { runStoreGroups, type GroupJobReport } from "../catalog/groups";
 import { boutiquesOn } from "../market/plan";
-import { PAYABLE_HOURS } from "../payments/pending";
+import { PAYABLE_HOURS } from "../payments/payable";
 import { notifyDeps } from "../delivery/flow";
 
 /**

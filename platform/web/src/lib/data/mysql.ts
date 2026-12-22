@@ -3693,15 +3693,36 @@ export class MysqlStore implements DataStore {
     return result.affectedRows;
   }
 
-  async listMarketplaceOrders(limit: number): Promise<CatalogOrder[]> {
+  async listMarketplaceOrders(limit: number, options: { deleted?: boolean } = {}): Promise<CatalogOrder[]> {
     return this.run((db) =>
       db
         .select()
         .from(schema.catalogOrders)
-        .where(and(isNotNull(schema.catalogOrders.commissionCents), isNotNull(schema.catalogOrders.paidAt)))
+        .where(marketplaceSales(options.deleted))
         .orderBy(desc(schema.catalogOrders.paidAt))
         .limit(limit),
     );
+  }
+
+  async countMarketplaceOrders(options: { deleted?: boolean } = {}): Promise<number> {
+    const [row] = await this.run((db) => db.select({ n: count() }).from(schema.catalogOrders).where(marketplaceSales(options.deleted)));
+    return row?.n ?? 0;
+  }
+
+  async setMarketplaceSalesDeleted(input: { ids?: number[]; at: Date | null }): Promise<CatalogOrder[]> {
+    if (input.ids?.length === 0) return [];
+    const t = schema.catalogOrders;
+    const rows = await this.run((db) =>
+      db
+        .select()
+        .from(t)
+        .where(and(marketplaceSales(input.at === null), input.ids ? inArray(t.id, input.ids) : undefined)),
+    );
+    for (let i = 0; i < rows.length; i += 500) {
+      const ids = rows.slice(i, i + 500).map((r) => r.id);
+      await this.run((db) => db.update(t).set({ saleDeletedAt: input.at }).where(inArray(t.id, ids)));
+    }
+    return rows.map((r) => ({ ...r, saleDeletedAt: input.at }));
   }
 
   async createPlanPayment(payment: PlanPayment): Promise<void> {
@@ -3717,7 +3738,8 @@ export class MysqlStore implements DataStore {
     const [result] = await this.run((db) =>
       db
         .update(schema.planPayments)
-        .set({ status: "paid", paymentId, paidAt: now })
+        // 291.11 One our team deleted while it was still being paid is back: the money is real.
+        .set({ status: "paid", paymentId, paidAt: now, deletedAt: null, deletedBy: null })
         .where(and(eq(schema.planPayments.id, id), eq(schema.planPayments.status, "pending"))),
     );
     return result.affectedRows === 1;
@@ -3816,13 +3838,42 @@ export class MysqlStore implements DataStore {
     )) as YallappSubscription[];
   }
 
-  async listPlanPayments(input: { clientId?: string; appId?: string; id?: string; status?: PlanPaymentStatus; agencyId?: string; limit: number }): Promise<PlanPayment[]> {
+  async countPlanPayments(input: { status?: PlanPaymentStatus; deleted?: boolean } = {}): Promise<number> {
+    const t = schema.planPayments;
+    const [row] = await this.run((db) =>
+      db
+        .select({ n: count() })
+        .from(t)
+        .where(and(input.deleted ? isNotNull(t.deletedAt) : isNull(t.deletedAt), input.status ? eq(t.status, input.status) : undefined)),
+    );
+    return row?.n ?? 0;
+  }
+
+  async setPlanPaymentsDeleted(input: { ids?: string[]; status?: PlanPaymentStatus; deleted: { at: Date; by: string } | null }): Promise<PlanPayment[]> {
+    if (input.ids?.length === 0) return [];
+    const t = schema.planPayments;
+    const mark = { deletedAt: input.deleted?.at ?? null, deletedBy: input.deleted?.by.slice(0, 191) ?? null };
+    const rows = (await this.run((db) =>
+      db
+        .select()
+        .from(t)
+        .where(and(input.deleted ? isNull(t.deletedAt) : isNotNull(t.deletedAt), input.ids ? inArray(t.id, input.ids) : undefined, input.status ? eq(t.status, input.status) : undefined)),
+    )) as PlanPayment[];
+    for (let i = 0; i < rows.length; i += 500) {
+      const ids = rows.slice(i, i + 500).map((r) => r.id);
+      await this.run((db) => db.update(t).set(mark).where(inArray(t.id, ids)));
+    }
+    return rows.map((r) => ({ ...r, ...mark }));
+  }
+
+  async listPlanPayments(input: { clientId?: string; appId?: string; id?: string; status?: PlanPaymentStatus; agencyId?: string; deleted?: "only" | "with"; limit: number }): Promise<PlanPayment[]> {
     return (await this.run((db) =>
       db
         .select()
         .from(schema.planPayments)
         .where(
           and(
+            input.deleted === "with" ? undefined : input.deleted === "only" ? isNotNull(schema.planPayments.deletedAt) : isNull(schema.planPayments.deletedAt),
             input.agencyId ? eq(schema.planPayments.agencyId, input.agencyId) : undefined,
             input.clientId ? eq(schema.planPayments.clientId, input.clientId) : undefined,
             input.appId ? eq(schema.planPayments.appId, input.appId) : undefined,
@@ -8021,7 +8072,7 @@ export class MysqlStore implements DataStore {
       db
         .select()
         .from(schema.planPayments)
-        .where(and(eq(schema.planPayments.status, "paid"), gte(schema.planPayments.paidAt, since))),
+        .where(and(eq(schema.planPayments.status, "paid"), isNull(schema.planPayments.deletedAt), gte(schema.planPayments.paidAt, since))),
     );
   }
 
@@ -8030,7 +8081,7 @@ export class MysqlStore implements DataStore {
       db
         .select()
         .from(schema.catalogOrders)
-        .where(and(isNotNull(schema.catalogOrders.commissionCents), gte(schema.catalogOrders.paidAt, since))),
+        .where(and(isNotNull(schema.catalogOrders.commissionCents), isNull(schema.catalogOrders.saleDeletedAt), gte(schema.catalogOrders.paidAt, since))),
     );
   }
 
@@ -8238,7 +8289,8 @@ export class MysqlStore implements DataStore {
         const group = [...new Set([redemption.couponId, ...(limits.oneOfCoupons ?? [])])].sort();
         const locked = await tx.select({ id: schema.coupons.id }).from(schema.coupons).where(inArray(schema.coupons.id, group)).orderBy(asc(schema.coupons.id)).for("update");
         if (!locked.some((row) => row.id === redemption.couponId)) return false;
-        const counted = or(eq(t.status, "redeemed"), and(eq(t.status, "pending"), gt(t.createdAt, limits.pendingSince)));
+        // 291.11 A use whose payment our team deleted is free again.
+        const counted = and(paymentNotDeleted(), or(eq(t.status, "redeemed"), and(eq(t.status, "pending"), gt(t.createdAt, limits.pendingSince))));
         if (limits.oneOfCoupons?.length) {
           const [held] = await tx.select({ n: count() }).from(t).where(and(inArray(t.couponId, group), eq(t.clientId, redemption.clientId), counted));
           if (Number(held?.n ?? 0) > 0) return false;
@@ -8274,6 +8326,7 @@ export class MysqlStore implements DataStore {
         .from(schema.couponRedemptions)
         .where(
           and(
+            paymentNotDeleted(),
             input.couponId !== undefined ? eq(schema.couponRedemptions.couponId, input.couponId) : undefined,
             input.clientId !== undefined ? eq(schema.couponRedemptions.clientId, input.clientId) : undefined,
           ),
@@ -11644,6 +11697,15 @@ export class MysqlStore implements DataStore {
     return result.affectedRows;
   }
 
+  async deleteClientMilestones(clientIds: string[], kinds: MilestoneKind[]): Promise<void> {
+    if (clientIds.length === 0 || kinds.length === 0) return;
+    const m = schema.clientMilestones;
+    for (let i = 0; i < clientIds.length; i += 500) {
+      const ids = clientIds.slice(i, i + 500);
+      await this.run((db) => db.delete(m).where(and(inArray(m.clientId, ids), inArray(m.kind, kinds))));
+    }
+  }
+
   async listClientMilestones(clientId: string): Promise<ClientMilestone[]> {
     const m = schema.clientMilestones;
     return this.run((db) => db.select().from(m).where(eq(m.clientId, clientId)).orderBy(asc(m.at), asc(m.kind)));
@@ -14049,6 +14111,17 @@ function managerCallOf({ slot: _slot, ...row }: typeof schema.accountManagerCall
 /** 73 Apps that aren't deleted. */
 function liveApp() {
   return isNull(schema.apps.deletedAt);
+}
+
+/** Paid orders sold through Yallapp's account; 291.11 but the ones our team took off the list, or (`deleted`) only those. */
+function marketplaceSales(deleted = false) {
+  const t = schema.catalogOrders;
+  return and(isNotNull(t.commissionCents), isNotNull(t.paidAt), deleted ? isNotNull(t.saleDeletedAt) : isNull(t.saleDeletedAt));
+}
+
+/** 291.11 Coupon uses whose payment our team didn't delete. */
+function paymentNotDeleted() {
+  return sql`not exists (select 1 from ${schema.planPayments} where ${schema.planPayments.id} = ${schema.couponRedemptions.paymentId} and ${schema.planPayments.deletedAt} is not null)`;
 }
 
 /** 73 Licenses of apps that aren't deleted (and those given before the account's first app). */

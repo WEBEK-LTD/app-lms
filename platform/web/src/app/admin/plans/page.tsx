@@ -71,7 +71,7 @@ export default async function PlansPage({ searchParams }: PageProps<"/admin/plan
   const regularShown = plansInOrder(plansShown("regular", edits?.value), plans);
   // 133 Plans a client is on now or next, or was ever paid for: archived, never removed.
   const licenses = await store.listLicenses();
-  const payments = family === "regular" || family === "studio" ? await store.listPlanPayments({ limit: 100_000 }) : [];
+  const payments = family === "regular" || family === "studio" ? await store.listPlanPayments({ deleted: "with", limit: 100_000 }) : [];
   const inUse = new Set<string>([...licenses.flatMap((l) => [l.plan, l.nextPlan ?? ""]), ...payments.flatMap((p) => (p.plan ? [p.plan] : []))]);
   const onPlan = (id: Plan) => licenses.filter((l) => l.plan === id || l.nextPlan === id).length;
   // One plan at a time, picked from the row of plans.

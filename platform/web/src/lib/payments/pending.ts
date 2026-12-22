@@ -1,5 +1,6 @@
 import type { DataStore } from "../data/store";
 import type { PaymentProviderId, PendingPayment } from "../data/types";
+import { PAYABLE_HOURS } from "./payable";
 import { settleDonationRecord, settleOrderRecord, settlePlanRecord, type Settled, type Trigger } from "./settle";
 
 /**
@@ -23,8 +24,6 @@ import { settleDonationRecord, settleOrderRecord, settlePlanRecord, type Settled
 export const FIRST_CHECK_MINUTES: Record<PaymentProviderId, number> = { iyzico: 45, kashier: 10, fawaterk: 10, stripe: 10, paypal: 10 };
 /** Then every hour. */
 export const CHECK_EVERY_MINUTES = 60;
-/** How long a payment can still be paid, by provider. */
-export const PAYABLE_HOURS: Record<PaymentProviderId, number> = { iyzico: 3, kashier: 48, fawaterk: 7 * 24, stripe: 24, paypal: 72 };
 
 const MINUTE = 60_000;
 const LONGEST_HOURS = Math.max(...Object.values(PAYABLE_HOURS));

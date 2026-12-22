@@ -2660,6 +2660,8 @@ export interface CatalogOrder {
    * lasts that long); null or missing: an ordinary order.
    */
   groupBuy?: OrderGroupBuy | null;
+  /** 291.11 A sale through Yallapp's account our team took off Admin › Payments and its totals (a test sale): the shop keeps its order. Null or missing: counted. */
+  saleDeletedAt?: Date | null;
 }
 
 /** 289.16 The group an order was made for (lib/catalog/groups.ts). */
@@ -3132,6 +3134,14 @@ export interface PlanPayment {
   agencyId?: string | null;
   /** 291.4 A renewal Stripe or PayPal charged on its own: the subscription (yallapp_subscriptions) it renews. Null or missing: paid by the client. */
   renewalOf?: string | null;
+  /**
+   * 291.11 Deleted by our team (a test payment): when, and who by. The row
+   * stays, so what a gateway charged is never recorded twice and it can be
+   * brought back, but no list, invoice, total or coupon counts it. Null or
+   * missing: not deleted.
+   */
+  deletedAt?: Date | null;
+  deletedBy?: string | null;
 }
 
 /** 95.2 "bank_transfer": the client paid into Yallapp's bank account and the team recorded it. */

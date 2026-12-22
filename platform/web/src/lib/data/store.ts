@@ -898,11 +898,15 @@ export interface DataStore {
   setLessonBookmark(input: Omit<LessonBookmark, "createdAt"> & { on: boolean; now: Date }): Promise<void>;
   /** Newest first. */
   listLessonBookmarks(input: { appId: string; userId: number; courseId?: number }): Promise<LessonBookmark[]>;
-  /** Paid orders sold through Yallapp's account (with a commission), newest first, every shop. */
-  listMarketplaceOrders(limit: number): Promise<CatalogOrder[]>;
+  /** Paid orders sold through Yallapp's account (with a commission), newest first, every shop. 291.11 `deleted`: only those our team took off the list. */
+  listMarketplaceOrders(limit: number, options?: { deleted?: boolean }): Promise<CatalogOrder[]>;
+  /** 291.11 How many there are of them. */
+  countMarketplaceOrders(options?: { deleted?: boolean }): Promise<number>;
+  /** 291.11 Takes these sales (every one without `ids`) off Yallapp's list and totals, or (`at` null) brings them back; the shops' orders stay as they are. The ones it changed. */
+  setMarketplaceSalesDeleted(input: { ids?: number[]; at: Date | null }): Promise<CatalogOrder[]>;
   createPlanPayment(payment: PlanPayment): Promise<void>;
   getPlanPaymentByToken(tokenHash: string): Promise<PlanPayment | null>;
-  /** Pending to paid, once: false when it was no longer pending. */
+  /** Pending to paid, once: false when it was no longer pending. 291.11 One deleted while the client was still paying is back: it's real. */
   payPlanPayment(id: string, paymentId: string, now: Date): Promise<boolean>;
   /** Pending to failed. */
   failPlanPayment(id: string): Promise<void>;
@@ -936,8 +940,18 @@ export interface DataStore {
     status?: PlanPaymentStatus;
     /** 92.5 Only those this agency paid. */
     agencyId?: string;
+    /** 291.11 The ones our team deleted: "only" them, or "with" the others (what a subscription renews is read whatever was deleted). Missing: left out. */
+    deleted?: "only" | "with";
     limit: number;
   }): Promise<PlanPayment[]>;
+  /** 291.11 How many there are, of one status or all: not deleted, or (`deleted`) only the deleted ones. */
+  countPlanPayments(input?: { status?: PlanPaymentStatus; deleted?: boolean }): Promise<number>;
+  /**
+   * 291.11 Deletes these payments (without `ids` every one, or every one of
+   * `status`), or brings them back (`deleted` null). Their rows stay: see
+   * PlanPayment.deletedAt. Returns the ones it changed, as they are now.
+   */
+  setPlanPaymentsDeleted(input: { ids?: string[]; status?: PlanPaymentStatus; deleted: { at: Date; by: string } | null }): Promise<PlanPayment[]>;
   listPlatformSettings(): Promise<PlatformSetting[]>;
   /** Saves a setting, or removes it (back to the Netlify variables) when `value` is null. */
   setPlatformSetting<K extends PlatformSettingKey>(key: K, value: PlatformSettingValues[K] | null, updatedBy: string, now: Date): Promise<void>;
@@ -2041,7 +2055,7 @@ export interface DataStore {
   claimCouponRedemption(redemption: CouponRedemption, limits: CouponClaimLimits, payment?: PlanPayment): Promise<boolean>;
   /** Moves a pending redemption (by its plan payment) to redeemed or failed. */
   settleCouponRedemption(paymentId: string, status: "redeemed" | "failed", now: Date): Promise<void>;
-  /** Newest first: a coupon's, a client's, or both. */
+  /** Newest first: a coupon's, a client's, or both. 291.11 Never the use of a payment our team deleted (its use is free again). */
   listCouponRedemptions(input: { couponId?: string; clientId?: string }): Promise<CouponRedemption[]>;
 
   // 11.8 Announcements
@@ -2674,6 +2688,8 @@ export interface DataStore {
   // 78 Milestones (lib/milestones)
   /** Adds those not recorded yet (the same client, kind and ref keep the first); returns how many were new. */
   addClientMilestones(rows: ClientMilestone[]): Promise<number>;
+  /** 291.11 Takes these kinds off these accounts (recorded again from what is left). */
+  deleteClientMilestones(clientIds: string[], kinds: MilestoneKind[]): Promise<void>;
   /** A client's milestones, oldest first. */
   listClientMilestones(clientId: string): Promise<ClientMilestone[]>;
   /** Every client's, oldest first: those from `since` on, of these kinds. */

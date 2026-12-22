@@ -199,6 +199,31 @@ describe("291.4 Stripe renews Yallapp's plans", () => {
     expect(renewals).toHaveLength(1);
   });
 
+  it("291.11 renews after our team deleted the first payment, and never records a deleted renewal twice", async () => {
+    const { setup, stripe, payment } = await paidFirstMonth();
+    const { store } = setup;
+    const by = { at: NOW, by: "owner@yallapp.test" };
+    await store.setPlanPaymentsDeleted({ ids: [payment.id], deleted: by });
+    const before = (await licenseOf(store, setup.client.id))!.expiresAt!;
+    stripe.state.invoices.set("in_2", { status: "paid", amount_paid: 2000, billing_reason: "subscription_cycle", period_end: PERIOD_END + 31 * 86_400 });
+    const delivered: PlanPayment[] = [];
+    const deps = depsOf(setup, stripe.fetcher, delivered);
+    // The first period's own invoice, sent again: nothing to extend, and the payment stays deleted.
+    expect(await stripeInvoicePaid(deps, "in_first")).toBe("first");
+    expect(await stripeInvoicePaid(deps, "in_2")).toBe("renewed");
+    const after = (await licenseOf(store, setup.client.id))!.expiresAt!;
+    expect(after.getTime()).toBeGreaterThan(before.getTime());
+    // The renewal is real money: listed, though the payment it was copied from is deleted.
+    const listed = await store.listPlanPayments({ clientId: setup.client.id, limit: 10 });
+    expect(listed.map((p) => [p.paymentId, p.deletedAt ?? null])).toEqual([["in_2", null]]);
+
+    await store.setPlanPaymentsDeleted({ ids: [listed[0]!.id], deleted: by });
+    expect(await stripeInvoicePaid(deps, "in_2")).toBe("already");
+    expect(delivered).toHaveLength(1);
+    expect((await licenseOf(store, setup.client.id))!.expiresAt!.getTime()).toBe(after.getTime());
+    expect(await store.listPlanPayments({ clientId: setup.client.id, limit: 10 })).toEqual([]);
+  });
+
   it("verifies the webhook's signature before reading anything", async () => {
     const { setup, stripe } = await paidFirstMonth();
     await setup.store.setPlatformSetting("stripe", { secretKeyEncrypted: encryptSetting("stripe", "sk_test_yallapp", KEY), webhookSecretEncrypted: encryptSetting("stripe", WHSEC, KEY), sandbox: true }, "admin", NOW);

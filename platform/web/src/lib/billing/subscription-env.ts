@@ -40,7 +40,7 @@ async function renewedNotice(store: DataStore, payment: PlanPayment, outcome: De
 /** What renews, in the email's language: "The Pro plan", or the add-on's name. */
 async function itemOf(store: DataStore, subscription: YallappSubscription, lang: Parameters<typeof getDashT>[0]): Promise<string> {
   if (subscription.purpose === "plan" && subscription.plan) return getDashT(lang)("license.subscriptionPlan", { plan: (await getPlans(store))[subscription.plan].name });
-  const first = (await store.listPlanPayments({ id: subscription.firstPaymentId, limit: 1 }))[0];
+  const first = (await store.listPlanPayments({ id: subscription.firstPaymentId, deleted: "with", limit: 1 }))[0];
   return first?.addon?.name ?? "";
 }
 

@@ -2220,6 +2220,24 @@ platform, its own API):
   the client's language. It needs the `payments.manage` permission and is
   in the audit log (`payments.bank_transfer`). There are no unpaid
   invoices: a transfer is recorded once the money is in the account.
+- **Deleting (291.11).** Admin › Payments and Invoices delete the ticked
+  rows or all of them (`lib/billing/deleted-payments.ts`, `payments.manage`,
+  asked first, `payments.delete` in the audit log). An invoice has no row of
+  its own, so it goes with its payment. Nothing is removed from the
+  database: `plan_payments.deleted_at` and `deleted_by` (migration `0210`)
+  mark the row, and Payments › Deleted brings it back
+  (`payments.restore`).
+  - Left out: the admin's and the client's lists, invoices and receipts,
+    revenue, coupon uses, and the client's "first payment" and "renewed"
+    milestones, which are counted again.
+  - Untouched: the license, the storage or add-on it paid for, and a Stripe
+    or PayPal subscription, which goes on renewing from its first payment
+    even when that one is deleted (`deleted: "with"`). Nothing is refunded.
+  - A pending payment deleted while its page is still open at the gateway
+    can still be paid: it is then delivered, and comes back by itself.
+  - Shop sales taken on Yallapp's own account have
+    `catalog_orders.sale_deleted_at`: gone from the team's list and totals,
+    while the shop keeps its order.
 
 ## The plugin and WordPress.org (Phase 76)
 

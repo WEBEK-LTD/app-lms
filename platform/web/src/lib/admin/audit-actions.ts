@@ -58,6 +58,9 @@ export const AUDIT_ACTIONS = {
   "payout.release": "Payout released",
   // 95.2 A client paid a plan by bank transfer and the team recorded it.
   "payments.bank_transfer": "Bank transfer recorded",
+  // 291.11 Test payments (an invoice is its payment) and test shop sales taken off, or brought back.
+  "payments.delete": "Payments deleted",
+  "payments.restore": "Deleted payments brought back",
   // 47
   "payment.refund": "Payment refunded",
   "settings.save": "Platform setting saved",
@@ -279,6 +282,8 @@ export const AUDIT_TARGETS = {
   release: "Plugin release",
   order: "Shop order",
   donation: "Donation",
+  // 291.11 A client's plan payment (its invoice is the same record).
+  payment: "Payment",
   setting: "Platform setting",
   plan: "Plan",
   switches: "Switches",

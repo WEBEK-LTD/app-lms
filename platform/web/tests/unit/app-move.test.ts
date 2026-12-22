@@ -95,6 +95,10 @@ describe("132.112 the approval code of a move", () => {
     expect(await requestAppMove(deps(), { app: { ...app, movedAt: NOW }, toClientId: b.client.id, moveData: true, moveSubscription: true, by })).toEqual({ ok: false, reason: "moved" });
     await store.createPlanPayment({ id: randomUUID(), clientId: a.client.id, appId: app.id, plan: "growth", months: 1, amountCents: 1000, currency: "EGP", status: "pending", tokenHash: randomUUID(), paymentId: null, createdAt: NOW, paidAt: null });
     expect(await requestAppMove(deps(), { app, toClientId: b.client.id, moveData: true, moveSubscription: true, by })).toEqual({ ok: false, reason: "payment_pending" });
+    // 291.11 One our team deleted can still be paid at the gateway: it waits too. Once it can't be paid (iyzico: 3 hours), nothing stops the move.
+    await store.setPlanPaymentsDeleted({ deleted: { at: NOW, by: "team@yallapp.test" } });
+    expect(await requestAppMove(deps(), { app, toClientId: b.client.id, moveData: true, moveSubscription: true, by })).toEqual({ ok: false, reason: "payment_pending" });
+    expect(await requestAppMove(deps(new Date(NOW.getTime() + 3 * 3_600_000)), { app, toClientId: b.client.id, moveData: true, moveSubscription: true, by })).toMatchObject({ ok: true });
     const fresh = await setup();
     for (let i = 0; i < 5; i += 1) {
       const { request } = await fresh.ask();
