@@ -14,6 +14,10 @@ import type { App, Build, BuildStages } from "../data/types";
 export const NO_PLAY_KEY_MESSAGE =
   "Your Android app is ready, but it wasn't uploaded to Google Play: this app has no Google Play key. Add it in App setup › Publishing, where the steps are explained, or choose “Publish it for me”.";
 
+/** 283.7 The same for an app our team publishes, on Google Play already and not connected (a known text of the builds area). */
+export const CONNECT_PLAY_MESSAGE =
+  "Your Android app is ready. Google Play isn't connected yet, so this update doesn't go there by itself: our team uploads it. Connect it once on the Publishing page, where the steps are explained, and every update after that goes by itself.";
+
 /** The app publishes itself (not "Publish it for me") and has no Google Play key saved. */
 export function missesPlayKey(app: Pick<App, "googlePlayKeyEncrypted" | "publishingMode">): boolean {
   return !app.googlePlayKeyEncrypted && app.publishingMode !== "managed";
@@ -32,9 +36,12 @@ export function skippedForNoPlayKey(
   return build.autoPublish && stages.android === "done" && stages.upload_play === "skipped" && missesPlayKey(app);
 }
 
-/** The build's message with the no-key words first (once), then what the pipeline said. */
-export function withNoPlayKeyMessage(message: string | null | undefined): string {
+/** The build's message with these words first (once), then what the pipeline said. */
+function withFirst(first: string, message: string | null | undefined): string {
   const rest = message?.trim() ?? "";
-  if (rest.includes(NO_PLAY_KEY_MESSAGE)) return rest;
-  return rest ? `${NO_PLAY_KEY_MESSAGE} ${rest}` : NO_PLAY_KEY_MESSAGE;
+  if (rest.includes(first)) return rest;
+  return rest ? `${first} ${rest}` : first;
 }
+
+export const withNoPlayKeyMessage = (message: string | null | undefined): string => withFirst(NO_PLAY_KEY_MESSAGE, message);
+export const withConnectPlayMessage = (message: string | null | undefined): string => withFirst(CONNECT_PLAY_MESSAGE, message);

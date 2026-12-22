@@ -147,6 +147,13 @@ test("the client works through the checklist and the listing details", async () 
   await expect(steps.getByText("An organisation needs a D-U-N-S number")).toBeVisible();
   await expect(steps.getByRole("link", { name: /Google Play Console sign-up/ })).toHaveAttribute("href", "https://play.google.com/console/signup");
   await expect(own.locator("body")).not.toContainText(/password:/i);
+  // 283.7 How updates will go by themselves, before the first release too (nothing to do yet), and a file that isn't a key.
+  const auto = own.getByRole("region", { name: "Automatic updates on Google Play" });
+  await expect(auto).toHaveAttribute("data-play-auto", "first");
+  await expect(auto.getByText("Google approves the first release")).toBeVisible();
+  await auto.getByLabel("Key file (.json)").setInputFiles({ name: "other.json", mimeType: "application/json", buffer: Buffer.from('{"type":"other"}') });
+  await auto.getByRole("button", { name: "Connect Google Play" }).click();
+  await expect(auto.getByText("This isn't a Google Cloud service account key (JSON).")).toBeVisible();
 
   for (const title of ["Create your Google Play developer account", "Invite our team to Google Play Console", "Join the Apple Developer Program", "Invite our team to App Store Connect"]) {
     await steps.getByRole("checkbox", { name: `Done: ${title}` }).check();
@@ -275,6 +282,12 @@ test("the team moves each store along, and the client is emailed", async () => {
   const mails = await mailsTo(client.email);
   const live = mails.find((m) => m.subject === "Franklin Lab on Google Play: Live")!;
   expect(live.text).toContain(`Your app: https://play.google.com/store/apps/details?id=com.franklin${suffix}.app`);
+  // 283.7 Now that it's on Google Play: the email and Publishing ask to connect it, with the steps open.
+  expect(live.text).toContain("Next, connect Google Play once and every update goes there by itself.");
+  await own.goto("/dashboard/publishing");
+  const auto = own.getByRole("region", { name: "Automatic updates on Google Play" });
+  await expect(auto).toHaveAttribute("data-play-auto", "connect");
+  await expect(auto.getByText("Users and permissions")).toBeVisible();
   expect(mails.map((m) => m.subject)).toContain("Franklin Lab on App Store: Rejected");
   const link = /https?:\/\/\S+\/dashboard\/open\/[0-9a-f-]{36}\?to=publishing/.exec(live.text)![0];
 
@@ -284,7 +297,7 @@ test("the team moves each store along, and the client is emailed", async () => {
   // 132.171 Each store is a tile; what its state means, our team's note and its link open in the inspector.
   await expect(own.locator('[data-store-tile="android"]')).toContainText("Live");
   await own.locator('[data-store-tile="android"]').click();
-  const play = own.getByRole("region", { name: "Google Play" });
+  const play = own.getByRole("region", { name: "Google Play", exact: true });
   await expect(play).toContainText("Live");
   await expect(play.getByRole("link", { name: "See it on Google Play" })).toHaveAttribute("href", /^https:\/\/play\.google\.com\//);
   await own.locator('[data-store-tile="ios"]').click();

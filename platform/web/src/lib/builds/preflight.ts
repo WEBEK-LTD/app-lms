@@ -34,6 +34,7 @@ export const PREFLIGHT_TEXT = {
   reviewMissing: "Google Play and the App Store turn down apps their reviewers can't sign in to. Add your store review account on the Publishing page.",
   // 283 Publishing it themselves, without the key: the build is made, but never reaches Google Play.
   playKeyMissing: "No Google Play key: builds won't reach Google Play. Add it on the Publishing step (the steps are there), or choose “Publish it for me”.",
+  connectPlay: "Google Play isn't connected: this update won't go there by itself. Connect it once on Publishing (the steps are there), and every update after that does.",
 } as const;
 
 export interface PreflightCheck {
@@ -58,7 +59,7 @@ const KEY_ID = /^[A-Z0-9]{10}$/;
 const ISSUER = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** The checks for a build with (or without) the iPhone app, sent to the stores for the client or not. */
-export async function preflightChecks(deps: PreflightDeps, app: App, build: { ios: boolean; autoPublish: boolean }): Promise<PreflightCheck[]> {
+export async function preflightChecks(deps: PreflightDeps, app: App, build: { ios: boolean; autoPublish: boolean; connectPlay?: boolean }): Promise<PreflightCheck[]> {
   const out: PreflightCheck[] = [];
   const add = (key: PreflightCheck["key"], level: PreflightCheck["level"], message: string, link: string, values?: Record<string, string>) =>
     out.push({ key, level, message, link, ...(values ? { values } : {}) });
@@ -95,6 +96,8 @@ export async function preflightChecks(deps: PreflightDeps, app: App, build: { io
   // 283 The Google Play key: without it the Android app is built but not uploaded (an app our team publishes needs none).
   const publishing = "/dashboard/setup?step=publishing";
   if (build.autoPublish && app.publishingDoneAt && missesPlayKey(app)) add("play_key", "warning", PREFLIGHT_TEXT.playKeyMissing, `${publishing}#h-play-key`);
+  // 283.7 An app our team publishes, on Google Play already: connected once, its updates go by themselves.
+  else if (build.autoPublish && build.connectPlay) add("play_key", "warning", PREFLIGHT_TEXT.connectPlay, "/dashboard/publishing#h-play-auto");
 
   // The App Store Connect key: the iPhone app is uploaded with it.
   if (build.ios) {

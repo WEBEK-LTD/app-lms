@@ -7,6 +7,8 @@ import { isSetupComplete, queueBuild } from "@/lib/app/setup";
 import { assetUrl } from "@/lib/assets";
 import { clientFor, mayUseDashboard, type ClientContext } from "@/lib/auth/session";
 import { startPipeline } from "@/lib/builds/dispatch";
+import { keyContext } from "@/lib/builds/signing";
+import { decrypt, encrypt } from "@/lib/crypto/encryption";
 import { getStore } from "@/lib/data";
 import type { DataStore } from "@/lib/data/store";
 import { DEFAULT_HOSTED_SETTINGS, type App, type PublishingRequest } from "@/lib/data/types";
@@ -16,9 +18,11 @@ import { encryptionKey } from "@/lib/env";
 import { appPlanActive } from "@/lib/license/status";
 import type { FormState } from "@/lib/forms";
 import { encryptReviewAccount, parseReviewAccountForm, reviewSignInKind } from "@/lib/publishing/review-account";
+import { checkPlayKey, PLAY_CHECK_TEXT } from "@/lib/publishing/play-auto";
 import { choosePublishingMode, notifyPublishingTeam } from "@/lib/publishing/service";
 import { APP_STORE_CATEGORIES, applyChecklist, checklistProgress, PLAY_CATEGORIES } from "@/lib/publishing/steps";
 import { sampleTotal, samplesBlockedMessage } from "@/lib/samples/lists";
+import { googlePlayKeySchema } from "@/lib/validation";
 
 /** The dashboard's current app, for an active client (or our team managing them). */
 async function requireApp(): Promise<ClientContext & { app: App }> {
@@ -181,4 +185,46 @@ export async function saveDownloadPageAction(_: FormState, formData: FormData): 
   revalidatePath(PAGE);
   if (app.downloadSlug) revalidatePath(`/get/${app.downloadSlug}`);
   return { ok: true, message: "Saved. The download page shows your words.", values };
+}
+
+/** A service account key is about 2.4 KB. */
+const PLAY_KEY_MAX = 20_000;
+
+/**
+ * 283.7 Google Play's automatic updates, connected on Publishing whoever
+ * published the app: the key is checked with Google, saved encrypted (the
+ * same key as Setup › Publishing's), checked again when asked, or removed.
+ * A key Google refuses outright isn't saved; one that only waits for a step
+ * (the API, the invitation, the first release) is, with what is left to do.
+ */
+export async function connectPlayAction(_: FormState, formData: FormData): Promise<FormState> {
+  const context = await requireApp();
+  const app = context.app;
+  const store = await getStore();
+  const now = new Date();
+  const key = encryptionKey();
+  const intent = formData.get("intent");
+  if (intent === "remove") {
+    await store.updateApp(app.id, { googlePlayKeyEncrypted: null, googlePlayClientEmail: null }, now);
+    await recordStaffChange(context, "Removed the Google Play key");
+    revalidatePath("/", "layout");
+    return { ok: true, message: "Removed. New builds no longer go to Google Play by themselves." };
+  }
+  if (intent === "check") {
+    if (!app.googlePlayKeyEncrypted) return { message: "Upload the .json key first." };
+    if (!app.androidPackage) return { ok: true, message: PLAY_CHECK_TEXT.not_found };
+    const check = await checkPlayKey(fetch, decrypt(app.googlePlayKeyEncrypted, key, keyContext.googlePlay(app.id)), app.androidPackage, now);
+    return { ok: check === "ok", message: PLAY_CHECK_TEXT[check] };
+  }
+  const file = formData.get("googlePlayFile");
+  if (!file || typeof file === "string" || file.size === 0) return { errors: { googlePlayFile: "Upload the .json key first." } };
+  const parsed = googlePlayKeySchema.safeParse(file.size > PLAY_KEY_MAX ? "" : (await file.text()).trim());
+  if (!parsed.success) return { errors: { googlePlayFile: parsed.error.issues[0]?.message ?? "This file can't be used." } };
+  const check = app.androidPackage ? await checkPlayKey(fetch, parsed.data.json, app.androidPackage, now) : "not_found";
+  if (check === "key_refused") return { errors: { googlePlayFile: PLAY_CHECK_TEXT.key_refused } };
+  await store.updateApp(app.id, { googlePlayKeyEncrypted: encrypt(parsed.data.json, key, keyContext.googlePlay(app.id)), googlePlayClientEmail: parsed.data.clientEmail }, now);
+  // The audit log keeps whose key it is, never the key.
+  await recordStaffChange(context, "Connected Google Play for automatic updates", { serviceAccount: app.googlePlayClientEmail }, { serviceAccount: parsed.data.clientEmail });
+  revalidatePath("/", "layout");
+  return { ok: check === "ok", message: PLAY_CHECK_TEXT[check] };
 }

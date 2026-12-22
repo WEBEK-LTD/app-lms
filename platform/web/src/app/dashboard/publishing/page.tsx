@@ -15,6 +15,7 @@ import { requireClient } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { appPlan } from "@/lib/entitlements";
 import { hasFeature } from "@/lib/plans";
+import { playAutoState } from "@/lib/publishing/play-auto";
 import { appPublishingEmail } from "@/lib/publishing/service";
 import {
   APP_STORE_CATEGORIES,
@@ -36,6 +37,7 @@ import {
 import { kindOf, suggestedCategories, wordsOf } from "@/lib/app/kinds";
 import { reviewNotesFor, suggestedReviewNotes } from "@/lib/publishing/review-notes";
 import { ChecklistForm, ListingForm } from "./forms";
+import { PlayAuto } from "./play-auto";
 import { ReadySection } from "./ready";
 import { ReviewSection } from "./review-section";
 import { StoreLinks } from "./store-links";
@@ -169,6 +171,10 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
     </KitCallout>
   );
 
+  // 283.7 Google Play connected once, then every build goes there by itself, whoever published the app.
+  const auto = playAutoState(app, request);
+  const playAuto = <PlayAuto state={auto} account={app.googlePlayClientEmail} />;
+
   const passwords = (
     <KitCallout icon="lock">{richText(t("publishing.passwords"), { email: () => <bdi dir="ltr">{teamEmail}</bdi> })}</KitCallout>
   );
@@ -242,6 +248,7 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
             </ol>
           </KitFold>
         </KitHero>
+        {playAuto}
         <ReviewSection app={app} text={text} managed={false} delivery={deliveryNotes} />
         <ReadySection items={readiness({ app, listing: null, ios: hasFeature(current, "ios"), managed: false, platformUrl: appUrl() })} text={text} />
         <form action={choosePublishingModeAction}>
@@ -331,6 +338,17 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
       }
     >
       {t("publishing.ready.notReady", { count: stopping })}
+    </KitNext>
+  ) : auto === "connect" ? (
+    <KitNext
+      icon="sync"
+      action={
+        <a href="#h-play-auto" className={kit.quiet}>
+          {t("publishing.auto.nextGo")}
+        </a>
+      }
+    >
+      {t("publishing.auto.next")}
     </KitNext>
   ) : live === stores.length ? (
     <KitNext icon="check_circle" tone="success">
@@ -460,6 +478,9 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[14px] bg-(--sp-soft) px-4 py-3">{next}</div>
       </section>
 
+      {/* 283.7 On Google Play and not connected: right under where it stands; else after the client's steps. */}
+      {auto === "connect" ? playAuto : null}
+
       <KitSection
         titleId="h-checklist"
         title={t("publishing.yourSteps")}
@@ -478,6 +499,8 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
         <ChecklistForm steps={steps} firebaseBy={request.firebaseBy} yallappFirebase={usesYallappFirebase(app)} />
         {passwords}
       </KitSection>
+
+      {auto === "connect" ? null : playAuto}
 
       <KitSection
         titleId="h-listing"

@@ -2,7 +2,8 @@ import { FINGERPRINT, TEAM_ID } from "../links/well-known";
 import { z } from "zod";
 import type { DataStore } from "../data/store";
 import { rolloutAfterReport } from "../publishing/rollout";
-import { skippedForNoPlayKey, withNoPlayKeyMessage } from "./play-key";
+import { teamUploadsUpdates } from "../publishing/play-auto";
+import { skippedForNoPlayKey, withConnectPlayMessage, withNoPlayKeyMessage } from "./play-key";
 import { FAILURE_CODES, type Artifact, type Build, type BuildStages, type BuildStatus, type StageKey } from "../data/types";
 
 /** What the build pipeline may report: see docs/api/pipeline.yaml. */
@@ -110,6 +111,8 @@ export async function applyPipelineStatus(
   if (status === "ready" && build.autoPublish && stages.android === "done" && stages.upload_play === "skipped") {
     const app = await store.getAppById(build.appId);
     if (app && skippedForNoPlayKey(build, stages, app)) message = withNoPlayKeyMessage(message);
+    // 283.7 Our team publishes it and it's on Google Play already: connecting it once makes the next updates go by themselves.
+    else if (app && teamUploadsUpdates(app, await store.getPublishingRequest(app.id))) message = withConnectPlayMessage(message);
   }
   const patch = {
     status,

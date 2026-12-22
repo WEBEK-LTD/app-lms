@@ -12,6 +12,7 @@ export const en = {
   receipt: "Receipt: {url}",
   note: "Note: {note}",
   yourApp: "Your app: {url}",
+  connectPlay: "Next, connect Google Play once and every update goes there by itself. The steps are on your Publishing page: {url}",
   shipping: "Shipping: {amount}",
   // 91.1
   coupon: "Coupon {code}: -{amount}",
@@ -45,6 +46,7 @@ export const ar: Messages = {
   receipt: "الإيصال: {url}",
   note: "ملاحظة: {note}",
   yourApp: "تطبيقك: {url}",
+  connectPlay: "الخطوة الجاية: اربط Google Play مرة واحدة، وكل تحديث بعدها يروح لوحده. الخطوات في صفحة النشر بتاعتك: {url}",
   shipping: "الشحن: {amount}",
   coupon: "القسيمة {code}: -{amount}",
   points: "نقاط الولاء ({points}): -{amount}",
@@ -75,6 +77,7 @@ export const tr: Messages = {
   receipt: "Makbuz: {url}",
   note: "Not: {note}",
   yourApp: "Uygulamanız: {url}",
+  connectPlay: "Sıradaki adım: Google Play'i bir kez bağlayın, sonraki her güncelleme kendiliğinden gitsin. Adımlar Yayınlama sayfanızda: {url}",
   shipping: "Kargo: {amount}",
   coupon: "Kupon {code}: -{amount}",
   points: "Sadakat puanları ({points}): -{amount}",
