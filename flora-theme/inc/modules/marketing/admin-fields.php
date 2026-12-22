@@ -225,7 +225,7 @@ function yf_mk_picked( $source, array $ids ) {
  * @return string Safe HTML.
  */
 function yf_mk_field_posts( array $f, array $ids ) {
-	$source = in_array( $f['source'] ?? 'product', array( 'product', 'coupon', 'page' ), true ) ? $f['source'] : 'product';
+	$source = isset( $f['source'] ) && in_array( $f['source'], array( 'product', 'coupon', 'page' ), true ) ? $f['source'] : 'product';
 	$max    = (int) ( $f['max'] ?? 0 );
 	$name   = yf_mk_name( $f['key'] ) . '[]';
 	$rid    = 'yf-mk-res-' . preg_replace( '/[^a-z0-9_-]/i', '-', $f['key'] );

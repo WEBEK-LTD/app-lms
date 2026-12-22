@@ -54,10 +54,17 @@ $yf_has = ( $yf_img ? ' has-media' : '' ) . ( '' !== $yf_art ? ' has-art' : '' )
 			<?php $yf_go = '' !== $yf_p['url'] ? $yf_p['url'] : ''; ?>
 			<<?php echo $yf_go ? 'a href="' . esc_url( $yf_go ) . '" data-yf-pop-cta' : 'span'; ?> class="yf-mk-pop__ad">
 				<picture>
-					<?php if ( $yf_p['image_m'] ) : ?>
-						<source media="(max-width:760px)" srcset="<?php echo esc_url( (string) wp_get_attachment_image_url( $yf_p['image_m'], 'large' ) ); ?>">
+					<?php $yf_src = $yf_p['image_m'] ? wp_get_attachment_image_src( $yf_p['image_m'], 'large' ) : false; ?>
+					<?php if ( $yf_src ) : ?>
+						<source media="(max-width:760px)" srcset="<?php echo esc_url( $yf_src[0] ); ?>" width="<?php echo (int) $yf_src[1]; ?>" height="<?php echo (int) $yf_src[2]; ?>">
 					<?php endif; ?>
-					<?php echo wp_get_attachment_image( $yf_p['image'], 'full', false, array( 'alt' => trim( str_replace( array( '{', '}' ), '', $yf_head ) ), 'loading' => 'lazy' ) ); ?>
+					<?php
+					// Written by hand: WordPress's sizes="auto" would put the picture in a size containment and lose its own proportions.
+					$yf_big = wp_get_attachment_image_src( $yf_p['image'], '1536x1536' );
+					?>
+					<?php if ( $yf_big ) : ?>
+						<img src="<?php echo esc_url( $yf_big[0] ); ?>" width="<?php echo (int) $yf_big[1]; ?>" height="<?php echo (int) $yf_big[2]; ?>" alt="<?php echo esc_attr( trim( str_replace( array( '{', '}' ), '', $yf_head ) ) ); ?>" loading="lazy" decoding="async">
+					<?php endif; ?>
 				</picture>
 			</<?php echo $yf_go ? 'a' : 'span'; ?>>
 			<h2 class="yf-mk-sr" id="<?php echo esc_attr( $yf_id ); ?>-h"><?php echo esc_html( trim( str_replace( array( '{', '}' ), '', $yf_head ) ) ); ?></h2>

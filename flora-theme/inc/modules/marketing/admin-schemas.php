@@ -724,6 +724,7 @@ function yf_mk_card_summary( $type, array $item ) {
 				'side'      => __( 'Side panel', 'yalla-flora' ),
 				'bar'       => __( 'Bottom bar', 'yalla-flora' ),
 				'editorial' => __( 'Full screen', 'yalla-flora' ),
+				'corner'    => __( 'Corner card', 'yalla-flora' ),
 			);
 			$triggers    = array(
 				/* translators: %d: seconds */
