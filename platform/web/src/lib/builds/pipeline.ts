@@ -1,6 +1,7 @@
 import { FINGERPRINT, TEAM_ID } from "../links/well-known";
 import { z } from "zod";
 import type { DataStore } from "../data/store";
+import { playKeyAnswer, withPlayKeyAnswer } from "../publishing/play-auto";
 import { rolloutAfterReport } from "../publishing/rollout";
 import { skippedForNoPlayKey, withNoPlayKeyMessage } from "./play-key";
 import { FAILURE_CODES, type Artifact, type Build, type BuildStages, type BuildStatus, type StageKey } from "../data/types";
@@ -129,7 +130,10 @@ export async function applyPipelineStatus(
   // 89.2 A staged release starts once its store upload is done: kept on the app for the owner's controls.
   if (updated.release) {
     const app = await store.getAppById(build.appId);
-    const rollout = app ? rolloutAfterReport(app.rollout, updated, stages, now) : null;
+    const started = app ? rolloutAfterReport(app.rollout, updated, stages, now) : null;
+    // 283.9 And whether the app's Google Play key works, as this upload showed.
+    const answer = app?.googlePlayKeyEncrypted ? playKeyAnswer(updated) : null;
+    const rollout = (answer && withPlayKeyAnswer(started ?? app?.rollout, answer, now)) ?? started;
     if (app && rollout) await store.updateApp(app.id, { rollout }, now);
   }
   return { ok: true, build: updated };

@@ -14067,15 +14067,13 @@ function toPublishingRequest(row: typeof schema.publishingRequests.$inferSelect)
 }
 
 /** 88.3 What the store said about a Google Play or App Store version. */
-function reviewFromRow(row: ReviewsRow["android"]): Pick<PublishingTrack, "rejection" | "storeState" | "checkedAt" | "shared"> {
-  return { rejection: row?.rejection ?? null, storeState: row?.storeState ?? null, checkedAt: row?.checkedAt ? new Date(row.checkedAt) : null, ...(row?.shared ? { shared: row.shared } : {}) };
+function reviewFromRow(row: ReviewsRow["android"]): Pick<PublishingTrack, "rejection" | "storeState" | "checkedAt"> {
+  return { rejection: row?.rejection ?? null, storeState: row?.storeState ?? null, checkedAt: row?.checkedAt ? new Date(row.checkedAt) : null };
 }
 
 function reviewsToRow(request: PublishingRequest): ReviewsRow | null {
   const one = (track: PublishingTrack) =>
-    track.rejection || track.storeState || track.checkedAt || track.shared
-      ? { rejection: track.rejection ?? null, storeState: track.storeState ?? null, checkedAt: track.checkedAt?.toISOString() ?? null, ...(track.shared ? { shared: track.shared } : {}) }
-      : undefined;
+    track.rejection || track.storeState || track.checkedAt ? { rejection: track.rejection ?? null, storeState: track.storeState ?? null, checkedAt: track.checkedAt?.toISOString() ?? null } : undefined;
   const row: ReviewsRow = { android: one(request.android), ios: one(request.ios) };
   return row.android || row.ios ? row : null;
 }

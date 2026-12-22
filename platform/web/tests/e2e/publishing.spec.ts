@@ -1,12 +1,8 @@
-import { execFile } from "node:child_process";
 import { generateKeyPairSync } from "node:crypto";
-import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import { promisify } from "node:util";
 import { expect, test, type Page } from "@playwright/test";
 import { E2E } from "../../playwright.config";
-import { startFakeGoogle } from "./fake-google";
 import { solidPng } from "./png";
 
 /**
@@ -278,26 +274,16 @@ test("the team moves each store along, and the client is emailed", async () => {
   await card.getByRole("button", { name: "Save notes" }).click();
   await expect(card.getByText("Notes saved.")).toBeVisible();
 
-  // 283.9 On Google Play: the team connects Yallapp's own account, once Google says the client's Play Console let it in.
-  const packageName = `com.franklin${suffix}.app`;
-  const google = await startFakeGoogle(E2E.googlePort, { provider: E2E.wifProvider, pushAccount: E2E.pushAccount, appsAccount: E2E.appsAccount, playAccount: E2E.playAccount, parents: [] });
-  try {
-    const updates = card.locator("[data-shared-play]");
-    await expect(updates).toHaveAttribute("data-shared-play", "due");
-    await expect(updates).toContainText(E2E.playAccount);
-    await updates.getByRole("button", { name: "Check and connect" }).click();
-    await expect(updates).toContainText("Google says the account has no access to this app yet.");
-    google.google.play.set(packageName, { released: [], bundles: [] });
-    await updates.getByRole("button", { name: "Check and connect" }).click();
-    await expect(updates).toContainText("Connected. Every new build of this app now goes to Google Play by itself.");
-    await expect(updates).toHaveAttribute("data-shared-play", "on");
-  } finally {
-    await google.close();
-  }
+  // 283.9 On Google Play: the team connects it once, with a key made for this app only; another file isn't taken.
+  const updates = card.locator("[data-play-key]");
+  await expect(updates).toHaveAttribute("data-play-key", "due");
+  await expect(updates).toContainText(`com.franklin${suffix}.app`);
+  await updates.getByLabel("Key file (.json)").setInputFiles({ name: "other.json", mimeType: "application/json", buffer: Buffer.from('{"type":"other"}') });
+  await updates.getByRole("button", { name: "Connect Google Play" }).click();
+  await expect(updates.getByText("This isn't a Google Cloud service account key (JSON).")).toBeVisible();
+  // Until then the client waits for our team, with nothing to do.
   await own.goto("/dashboard/publishing");
-  const auto = own.getByRole("region", { name: "Automatic updates on Google Play" });
-  await expect(auto).toHaveAttribute("data-play-auto", "shared");
-  await expect(auto).toContainText("Google Play is connected with Yallapp's account.");
+  await expect(own.getByRole("region", { name: "Automatic updates on Google Play" })).toHaveAttribute("data-play-auto", "team");
 
   await admin.goto("/admin/audit");
   await expect(admin.getByText("Google Play: In review → Live (Franklin Lab)")).toBeVisible();
@@ -411,28 +397,6 @@ test("138 the other Android stores are the client's own, and each app gets one p
 test("a build that didn't finish says why, and Try again builds the same version", async ({ request }) => {
   const first = (await queued(request, "1.0.0"))!;
   await request.post(`/api/v1/builds/${first.id}/status`, { headers: pipeline, data: { status: "building", stages: { android: "running" }, log_url: "https://github.com/WEBEK-LTD/app-lms/actions/runs/7" } });
-  // 283.11 The build job uploads with Yallapp's account through the platform (build/scripts/google_play.py), and is given no key.
-  const secrets = await (await request.get(`/api/v1/builds/${first.id}/secrets`, { headers: pipeline })).json();
-  expect(secrets).toMatchObject({ google_play: null, google_play_relay: true });
-  const packageName = `com.franklin${suffix}.app`;
-  const google = await startFakeGoogle(E2E.googlePort, { provider: E2E.wifProvider, pushAccount: E2E.pushAccount, appsAccount: E2E.appsAccount, playAccount: E2E.playAccount, parents: [] });
-  const folder = await mkdtemp(path.join(tmpdir(), "play-"));
-  try {
-    google.google.play.set(packageName, { released: [], bundles: [] });
-    // More than one part.
-    const bundle = "app bundle ".repeat(320_000);
-    await writeFile(path.join(folder, "app.aab"), bundle);
-    await promisify(execFile)("python3", [path.resolve(process.cwd(), "../../build/scripts/google_play.py"), "upload", first.id, path.join(folder, "app.aab"), "1", path.join(folder, "report.json")], {
-      env: { ...process.env, PLATFORM_API_URL: `${E2E.baseURL}/api/v1`, BUILD_PIPELINE_TOKEN: E2E.pipelineToken },
-    });
-    const app = google.google.play.get(packageName)!;
-    expect(app.released).toEqual([{ track: "production", releases: [{ versionCodes: [expect.stringMatching(/^\d+$/)], status: "completed" }] }]);
-    expect(app.bundles[0] === bundle).toBe(true);
-    expect(JSON.parse(await readFile(path.join(folder, "report.json"), "utf8"))).toEqual({ track: "production", status: "completed" });
-  } finally {
-    await google.close();
-    await rm(folder, { recursive: true, force: true });
-  }
   await request.post(`/api/v1/builds/${first.id}/status`, { headers: pipeline, data: { status: "failed", stages: { android: "failed" }, message: "The Android app couldn't be built." } });
 
   await own.goto("/dashboard/builds");
@@ -472,7 +436,9 @@ test("downloads appear only for files the build has, and are signed when clicked
     data: {
       status: "ready",
       stages: { android: "done", upload_play: "failed" },
-      message: "Your Android app is ready, but the upload to Google Play didn't work.",
+      // What the build job says (build/scripts/android.sh).
+      message:
+        "Your Android app is ready, but the upload to Google Play didn't work. Google Play needs the first version uploaded by hand in Play Console; after that, uploads are automatic. Download the App Bundle below and see the Google Play guide.",
       artifacts: [
         { kind: "apk", url: `https://files.yallapp.com.tr/builds/${second.id}/app-release.apk` },
         { kind: "aab", url: `https://files.yallapp.com.tr/builds/${second.id}/app-release.aab` },
@@ -481,7 +447,9 @@ test("downloads appear only for files the build has, and are signed when clicked
   });
   await own.goto("/dashboard/builds");
   await expect(own.getByRole("heading", { name: "Files from build #2 (version 1.0.0)" })).toBeVisible();
-  await expect(own.getByText("Your Android app is ready, but the upload to Google Play didn't work.")).toBeVisible();
+  // 283.11 Our team publishes this app and was told: the client reads that, not what to do about the upload.
+  await expect(own.getByText("Your Android app is ready. Our team has been told and uploads this version to Google Play for you: nothing for you to do.")).toBeVisible();
+  await expect(own.locator("body")).not.toContainText("the upload to Google Play didn't work");
   const aab = own.getByRole("link", { name: "Download Android App Bundle (.aab)" });
   await expect(aab).toHaveAttribute("href", `/api/dashboard/builds/${second.id}/files/aab`);
   const signed = await own.request.get(`/api/dashboard/builds/${second.id}/files/aab`, { maxRedirects: 0 });
@@ -499,6 +467,30 @@ test("downloads appear only for files the build has, and are signed when clicked
   // The new version suggestion follows the ready build.
   await expect(own.getByRole("textbox", { name: "App version" })).toHaveValue("1.0.1");
   await expect.poll(async () => (await mailsTo(client.email)).map((m) => m.subject)).toContain("Franklin Lab: build #2 is ready");
+});
+
+test("283.11 a version that didn't reach Google Play waits for our team, until it's sent by hand", async () => {
+  await expect.poll(async () => (await mailsTo(teamEmail)).map((m) => m.subject).join("\n")).toContain("has a new version, 1.0.0, that didn't reach Google Play (the upload failed)");
+  await admin.goto("/admin/publishing");
+  const waiting = admin.getByRole("region", { name: /^To send on Google Play/ }).getByRole("listitem").filter({ hasText: "Franklin Lab" });
+  await expect(waiting).toHaveAttribute("data-play-wait", "failed");
+  await expect(waiting).toContainText("The upload failed.");
+  await expect(waiting.getByRole("link", { name: "Download the file (Franklin Lab, 1.0.0)" })).toHaveAttribute("href", /^\/api\/admin\/builds\/[0-9a-f-]{36}\/files\/aab$/);
+  // Asked first: pressed by mistake, nothing changes.
+  const sent = waiting.getByRole("button", { name: "Sent to Google Play (Franklin Lab, 1.0.0)" });
+  admin.once("dialog", (dialog) => void dialog.dismiss());
+  await sent.click();
+  await admin.reload();
+  await expect(waiting).toHaveCount(1);
+  admin.once("dialog", (dialog) => void dialog.accept());
+  await sent.click();
+  await expect(waiting).toHaveCount(0);
+  await admin.goto("/admin/audit");
+  await expect(admin.getByText("Google Play: sent version 1.0.0 by hand (Franklin Lab)")).toBeVisible();
+  // For the client the upload is done.
+  await own.goto("/dashboard/builds");
+  await expect(own.getByRole("listitem").filter({ hasText: "Upload to Google Play" }).first()).toContainText("(done)");
+  await expect(own.getByText("Our team has been told and uploads this version")).toHaveCount(0);
 });
 
 test("the team closes a build that stopped, and the client can start again", async () => {

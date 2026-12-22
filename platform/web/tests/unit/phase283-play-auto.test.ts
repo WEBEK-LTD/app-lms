@@ -10,8 +10,8 @@ import { DashboardI18n } from "@/components/dashboard-i18n";
 import { dashboardMessages, knownEnglish, knownTranslator } from "@/i18n/dashboard";
 import { richTags } from "@/i18n/rich";
 import { newApp } from "@/lib/app/setup";
-import type { App, PublishingRequest, PublishingStatus } from "@/lib/data/types";
-import { checkPlayKey, PLAY_CHECK_TEXT, playAutoState, type PlayAutoState } from "@/lib/publishing/play-auto";
+import type { App, Build, PublishingRequest, PublishingStatus, RolloutState } from "@/lib/data/types";
+import { checkPlayKey, PLAY_CHECK_TEXT, playAutoState, playKeyAnswer, playKeyWait, withPlayKeyAnswer, type PlayAutoState } from "@/lib/publishing/play-auto";
 import { NOW } from "./helpers";
 
 const LANGS = ["en", "ar", "tr"] as const;
@@ -65,22 +65,59 @@ describe("283.7 the key is checked with Google when it's saved", () => {
 describe("283.7 where it stands", () => {
   it("asks a client who publishes the app to connect once it is on Google Play, and never one whose app our team publishes", () => {
     const self = app({ publishingMode: "self" });
-    expect(playAutoState(self, null, null)).toBe("first");
-    expect(playAutoState(self, request("in_review"), null)).toBe("first");
-    expect(playAutoState(self, request("live"), null)).toBe("connect");
-    expect(playAutoState({ ...self, googlePlayKeyEncrypted: "sealed" }, request("live"), null)).toBe("on");
-    expect(playAutoState(app(), null, null)).toBe("team");
-    expect(playAutoState(app(), request("live"), null)).toBe("team");
+    expect(playAutoState(self, null)).toBe("first");
+    expect(playAutoState(self, request("in_review"))).toBe("first");
+    expect(playAutoState(self, request("live"))).toBe("connect");
+    expect(playAutoState({ ...self, googlePlayKeyEncrypted: "sealed" }, request("live"))).toBe("on");
+    expect(playAutoState(app(), null)).toBe("team");
+    expect(playAutoState(app(), request("live"))).toBe("team");
+    expect(playAutoState(app({ googlePlayKeyEncrypted: "sealed" }), request("live"))).toBe("on");
+  });
+
+  it("never calls a key connected while Google waits for a step of it", () => {
+    const waits: Partial<App> = { googlePlayKeyEncrypted: "sealed", rollout: { playKeyWait: { check: "no_access", at: NOW.toISOString() } } };
+    expect(playKeyWait(app(waits))).toBe("no_access");
+    expect(playAutoState(app({ ...waits, publishingMode: "self" }), request("live"))).toBe("waiting");
+    // Our team's to finish: its client still waits for the team.
+    expect(playAutoState(app(waits), request("live"))).toBe("team");
+    // The key removed, or let in since.
+    expect(playKeyWait(app({ ...waits, googlePlayKeyEncrypted: null }))).toBeNull();
+    expect(playAutoState(app({ ...waits, rollout: { playKeyWait: null } }), request("live"))).toBe("on");
+  });
+
+  it("learns from each build's upload whether the key works", () => {
+    const build = (upload: "done" | "failed" | "skipped", failure: Build["failure"] = null, variant?: Build["variant"]) => ({ stages: { queued: "done", android: "done", ios: "skipped", upload_play: upload, upload_testflight: "skipped" } as Build["stages"], failure, variant });
+    expect(playKeyAnswer(build("done"))).toBe("ok");
+    expect(playKeyAnswer(build("failed", { code: "play_permission", stage: "upload_play" }))).toBe("no_access");
+    expect(playKeyAnswer(build("failed", { code: "play_app_missing", stage: "upload_play" }))).toBe("not_found");
+    // Another cause, another store's failure, no upload, or the courier's app: nothing about this key.
+    expect(playKeyAnswer(build("failed", { code: "version_used", stage: "upload_play" }))).toBeNull();
+    expect(playKeyAnswer(build("failed", { code: "play_permission", stage: "upload_testflight" }))).toBeNull();
+    expect(playKeyAnswer(build("skipped"))).toBeNull();
+    expect(playKeyAnswer(build("done", null, "courier"))).toBeNull();
+    // Kept with the rest of the release state, and written only when it changed.
+    const state: RolloutState = { playDraftNotifiedAt: "2026-10-01T00:00:00.000Z" };
+    const waiting = withPlayKeyAnswer(state, "no_access", NOW)!;
+    expect(waiting).toEqual({ ...state, playKeyWait: { check: "no_access", at: NOW.toISOString() } });
+    expect(withPlayKeyAnswer(waiting, "no_access", NOW)).toBeNull();
+    expect(withPlayKeyAnswer(waiting, "ok", NOW)).toEqual({ ...state, playKeyWait: null });
+    expect(withPlayKeyAnswer(null, "ok", NOW)).toBeNull();
   });
 });
 
 describe("283.7 the card on Publishing", () => {
-  const render = (lang: (typeof LANGS)[number], state: PlayAutoState) => {
+  const render = (lang: (typeof LANGS)[number], state: PlayAutoState, managed = false) => {
     const props: ComponentProps<typeof DashboardI18n> = {
       lang,
       messages: dashboardMessages(lang),
       knownEnglish: lang === "en" ? {} : knownEnglish(),
-      children: createElement(PlayAuto, { state, released: state !== "first", account: state === "on" ? "up@shop.iam.gserviceaccount.com" : null }),
+      children: createElement(PlayAuto, {
+        state,
+        managed,
+        released: state !== "first",
+        account: state === "on" || state === "waiting" ? "up@shop.iam.gserviceaccount.com" : null,
+        wait: state === "waiting" ? PLAY_CHECK_TEXT.no_access : null,
+      }),
     };
     return renderToStaticMarkup(createElement(DashboardI18n, props));
   };
@@ -103,17 +140,31 @@ describe("283.7 the card on Publishing", () => {
     expect(on.match(/<li /g)).toHaveLength(5);
   });
 
+  it("with a key Google doesn't let in yet: the step that's left, whose email to invite, and the check", () => {
+    for (const lang of LANGS) {
+      const auto = dashboardMessages(lang).publishing.auto;
+      const html = render(lang, "waiting").replaceAll("&#x27;", "'");
+      expect(html).toContain('data-play-auto="waiting"');
+      expect(html).toContain(auto.waiting);
+      expect(html).toContain(knownTranslator(lang)(PLAY_CHECK_TEXT.no_access));
+      expect(html).toContain("up@shop.iam.gserviceaccount.com");
+      expect(html).toContain(auto.check);
+      expect(html).toMatch(/<details[^>]* open=""/);
+      // Nothing here says it's connected.
+      expect(html).not.toContain(`>${auto.on}<`);
+    }
+  });
+
   it("asks a client whose app our team publishes for nothing: no key, no file, no button", () => {
     for (const lang of LANGS) {
       const auto = dashboardMessages(lang).publishing.auto;
-      for (const state of ["team", "shared"] as const) {
-        const html = render(lang, state);
+      for (const state of ["team", "on"] as const) {
+        const html = render(lang, state, true);
         expect(html).not.toContain("<form");
         expect(html).not.toContain("<details");
         expect(html.match(/<li /g) ?? []).toHaveLength(state === "team" ? 3 : 0);
+        expect(html).toContain(state === "team" ? auto.team : auto.on);
       }
-      expect(render(lang, "team")).toContain(auto.team);
-      expect(render(lang, "shared")).toContain(auto.on);
     }
   });
 

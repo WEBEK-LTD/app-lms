@@ -47,8 +47,6 @@ export interface BuildSecrets {
   android_upload_key: AndroidUploadKey | null;
   ios_distribution: IosDistribution | null;
   google_play: { service_account_json: string } | null;
-  /** 283.11 No key of the client's, but Yallapp's own account: the job uploads through the platform (lib/publishing/play-relay.ts). */
-  google_play_relay: boolean;
   app_store_connect: { issuer_id: string; key_id: string; private_key: string } | null;
   /** 35 Samsung Galaxy Store (Content Publish API). */
   galaxy_store: { content_id: string; service_account_id: string; private_key: string } | null;
@@ -96,7 +94,7 @@ export function isBuilding(build: Build): boolean {
 export function buildSecrets(
   app: App,
   key: Buffer,
-  options: { ios?: boolean; autoPublish?: boolean; appReview?: (app: App, key: Buffer) => AppReviewSecret | null; playRelay?: boolean } = {},
+  options: { ios?: boolean; autoPublish?: boolean; appReview?: (app: App, key: Buffer) => AppReviewSecret | null } = {},
 ): BuildSecrets {
   const uploads = options.autoPublish === true;
   const appStoreConnect =
@@ -117,7 +115,6 @@ export function buildSecrets(
     google_play: app.googlePlayKeyEncrypted
       ? { service_account_json: decrypt(app.googlePlayKeyEncrypted, key, keyContext.googlePlay(app.id)) }
       : null,
-    google_play_relay: uploads && !app.googlePlayKeyEncrypted && options.playRelay === true,
     app_store_connect: appStoreConnect,
     galaxy_store:
       app.galaxyKeyEncrypted && app.galaxyContentId && app.galaxyServiceAccountId

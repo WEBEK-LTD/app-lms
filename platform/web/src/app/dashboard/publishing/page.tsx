@@ -15,7 +15,7 @@ import { requireClient } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { appPlan } from "@/lib/entitlements";
 import { hasFeature } from "@/lib/plans";
-import { onGooglePlay, playAutoState } from "@/lib/publishing/play-auto";
+import { onGooglePlay, PLAY_CHECK_TEXT, playAutoState, playKeyWait } from "@/lib/publishing/play-auto";
 import { appPublishingEmail } from "@/lib/publishing/service";
 import {
   APP_STORE_CATEGORIES,
@@ -172,8 +172,16 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
   );
 
   // 283.7 Google Play connected once, then every build goes there by itself, whoever published the app.
-  const auto = playAutoState(app, request);
-  const playAuto = <PlayAuto state={auto} account={app.googlePlayClientEmail} released={onGooglePlay(app, request)} />;
+  const keyWait = playKeyWait(app);
+  const playAuto = (
+    <PlayAuto
+      state={playAutoState(app, request)}
+      account={app.googlePlayClientEmail}
+      managed={app.publishingMode === "managed"}
+      released={onGooglePlay(app, request)}
+      wait={keyWait ? PLAY_CHECK_TEXT[keyWait] : null}
+    />
+  );
 
   const passwords = (
     <KitCallout icon="lock">{richText(t("publishing.passwords"), { email: () => <bdi dir="ltr">{teamEmail}</bdi> })}</KitCallout>

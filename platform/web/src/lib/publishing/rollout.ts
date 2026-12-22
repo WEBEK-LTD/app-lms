@@ -83,9 +83,8 @@ export async function setPlayRelease(
   token: string,
   packageName: string,
   release: { versionCode: number; fraction: number; status: "inProgress" | "halted" | "completed" },
-  api = "https://androidpublisher.googleapis.com",
 ): Promise<void> {
-  const base = `${api}/androidpublisher/v3/applications/${encodeURIComponent(packageName)}/edits`;
+  const base = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${encodeURIComponent(packageName)}/edits`;
   const call = async (url: string, init: RequestInit = {}) => {
     const response = await fetcher(url, { ...init, headers: { authorization: `Bearer ${token}`, "content-type": "application/json" }, signal: AbortSignal.timeout(20_000) });
     if (!response.ok) throw new RolloutError(response.status === 401 || response.status === 403 ? "google_refused" : "google_failed");
@@ -163,8 +162,6 @@ export interface RolloutDeps {
   key: Buffer;
   fetcher?: typeof fetch;
   now: Date;
-  /** 283.11 Yallapp's own Google Play account, for an app connected to it (no key of the client's). */
-  sharedPlay?: { api: string; token(): Promise<string> } | null;
 }
 
 /** Applies the owner's action on one store and keeps the new state on the app. */
@@ -175,16 +172,11 @@ export async function changeRollout(deps: RolloutDeps, app: App, which: "android
   if (which === "android") {
     const android = current.android;
     if (!android || android.status === "completed") throw new RolloutError("nothing");
-    const shared = app.googlePlayKeyEncrypted ? null : (deps.sharedPlay ?? null);
-    if ((!app.googlePlayKeyEncrypted && !shared) || !app.androidPackage) throw new RolloutError("no_key");
+    if (!app.googlePlayKeyEncrypted || !app.androidPackage) throw new RolloutError("no_key");
     const fraction = action === "continue" ? nextFraction(android.fraction) : action === "complete" ? 1 : android.fraction;
     const status = action === "stop" ? "halted" : fraction >= 1 ? "completed" : "inProgress";
-    const token = shared
-      ? await shared.token().catch(() => {
-          throw new RolloutError("google_failed");
-        })
-      : await googleAccessToken(fetcher, decrypt(app.googlePlayKeyEncrypted!, deps.key, keyContext.googlePlay(app.id)), deps.now);
-    await setPlayRelease(fetcher, token, app.androidPackage, { versionCode: android.versionCode, fraction, status }, shared?.api);
+    const token = await googleAccessToken(fetcher, decrypt(app.googlePlayKeyEncrypted, deps.key, keyContext.googlePlay(app.id)), deps.now);
+    await setPlayRelease(fetcher, token, app.androidPackage, { versionCode: android.versionCode, fraction, status });
     const next: RolloutState = { ...(await latestRollout(deps, app)), android: { ...android, fraction, status, at } };
     await deps.store.updateApp(app.id, { rollout: next }, deps.now);
     return next;

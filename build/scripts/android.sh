@@ -155,35 +155,17 @@ ARTIFACTS=$("$SCRIPTS/upload.sh" "$BUILD_ID" "${FILES[@]}")
 PLAY=skipped
 MESSAGE=""
 AUTO_PUBLISH=${AUTO_PUBLISH:-false}
-# 283.11 "relay": an app our team publishes, uploaded with Yallapp's own Google Play account through
-# the platform (google_play.py): that account's sign-in never reaches this job.
-HAS_PLAY=$(python3 -c 'import json,sys; s = json.load(open(sys.argv[1])); print("yes" if s["google_play"] else "relay" if s.get("google_play_relay") else "no")' "$WORK/secrets.json")
-play_upload() {
-	if [ "$HAS_PLAY" = "relay" ]; then
-		python3 "$SCRIPTS/google_play.py" upload "$BUILD_ID" "$AAB" "${ANDROID_ROLLOUT:-}" "$WORK/play-release.json"
-	else
-		(cd "$ROOT/build" && bundle exec fastlane android upload_play aab:"$AAB" package:"$PACKAGE" json_key:"$WORK/play.json" rollout:"${ANDROID_ROLLOUT:-}" report:"$WORK/play-release.json")
-	fi
-}
-play_listing() {
-	if [ "$HAS_PLAY" = "relay" ]; then
-		python3 "$SCRIPTS/google_play.py" listing "$BUILD_ID" "$WORK/play-listing"
-	else
-		(cd "$ROOT/build" && bundle exec fastlane android play_listing package:"$PACKAGE" json_key:"$WORK/play.json" metadata:"$WORK/play-listing")
-	fi
-}
+HAS_PLAY=$(python3 -c 'import json,sys; print("yes" if json.load(open(sys.argv[1]))["google_play"] else "no")' "$WORK/secrets.json")
 # 283 Without a Google Play key the upload is skipped. This job doesn't know who publishes the app: the
 # platform adds why to the build's message when the app publishes itself (lib/builds/play-key.ts), not
 # for "Publish it for me", where our team uploads through the client's invitation.
-if [ "$AUTO_PUBLISH" = "true" ] && [ "$HAS_PLAY" != "no" ]; then
+if [ "$AUTO_PUBLISH" = "true" ] && [ "$HAS_PLAY" = "yes" ]; then
 	platform status "$BUILD_ID" '{"stages":{"android":"done","upload_play":"running"}}'
-	if [ "$HAS_PLAY" = "yes" ]; then
-		python3 -c 'import json,sys; open(sys.argv[2],"w").write(json.load(open(sys.argv[1]))["google_play"]["service_account_json"])' "$WORK/secrets.json" "$WORK/play.json"
-	fi
+	python3 -c 'import json,sys; open(sys.argv[2],"w").write(json.load(open(sys.argv[1]))["google_play"]["service_account_json"])' "$WORK/secrets.json" "$WORK/play.json"
 	PACKAGE=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["android_package"])' "$WORK/config.json")
 	# 89.2 ANDROID_ROLLOUT (0.01 to 1): production for that share of users (138 1, everyone, unless
 	# the owner chose otherwise); empty: internal testing.
-	if play_upload; then
+	if (cd "$ROOT/build" && bundle exec fastlane android upload_play aab:"$AAB" package:"$PACKAGE" json_key:"$WORK/play.json" rollout:"${ANDROID_ROLLOUT:-}" report:"$WORK/play-release.json"); then
 		PLAY="done"
 		# 138 Where the release went, for the platform: a draft until the app's first release is sent
 		# by hand in Play Console (the team is told once).
@@ -199,7 +181,7 @@ if [ "$AUTO_PUBLISH" = "true" ] && [ "$HAS_PLAY" != "no" ]; then
 			FEATURE=""
 			[ -f "$WORK/feature-graphic.png" ] && FEATURE="$WORK/feature-graphic.png"
 			if ! { python3 "$SCRIPTS/store_listing.py" play "$WORK/store.json" "$WORK/icon.png" "$FEATURE" "$WORK/play-listing" &&
-				play_listing; }; then
+				(cd "$ROOT/build" && bundle exec fastlane android play_listing package:"$PACKAGE" json_key:"$WORK/play.json" metadata:"$WORK/play-listing"); }; then
 				MESSAGE="${MESSAGE:+$MESSAGE }Your new version is on Google Play, but its store listing didn't go through. Check the texts and screenshots in Play Console, Store presence."
 			fi
 		fi

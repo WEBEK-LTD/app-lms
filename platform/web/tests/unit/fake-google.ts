@@ -54,7 +54,7 @@ export interface FakeCall {
   body: unknown;
 }
 
-type Answer = { status: number; body: unknown; headers?: Record<string, string> };
+type Answer = { status: number; body: unknown };
 
 const json = (status: number, body: unknown): Answer => ({ status, body });
 const problem = (status: number, code: string, message: string): Answer => json(status, { error: { code: status, status: code, message } });
@@ -82,9 +82,6 @@ export class FakeGoogle {
   readonly assertions: { iss?: string; sub?: string; aud?: string | string[]; iat?: number; exp?: number }[] = [];
   /** Requests whose `METHOD path` matches get this answer instead, `times` times (default: always). */
   readonly failures: { match: RegExp; status: number; code: string; message: string; times?: number }[] = [];
-  /** 283.11 Google Play's apps (package names) that invited Yallapp's account, and what was sent to each. */
-  readonly play = new Map<string, { released: unknown[]; bundles: string[] }>();
-  private readonly playEdits = new Map<string, { app: string; track?: unknown; bundle?: string; size: number }>();
   private next = 1;
 
   constructor(readonly options: FakeGoogleOptions) {}
@@ -133,49 +130,7 @@ export class FakeGoogle {
     return this.projects.get(id) ?? [...this.projects.values()].find((p) => p.number === id);
   }
 
-  /** 283.11 Google Play's publishing API, as far as an upload goes: edits, a bundle in parts, a track, the send. */
-  private googlePlay(method: string, url: URL, authorization: string | null, text: string, headers: Record<string, string | undefined>): Answer {
-    if (!this.bearer(authorization, this.options.accounts["play-publisher"] ?? "")) return problem(401, "UNAUTHENTICATED", "No access token of the Google Play account.");
-    const m = /^\/androidpublisher-api(\/upload)?\/androidpublisher\/v3\/applications\/([^/]+)\/edits(?:\/([^/:]+))?(?:[/:](.+))?$/.exec(url.pathname);
-    if (!m) return problem(404, "NOT_FOUND", "No such method.");
-    const [, upload, name, id, rest] = m;
-    const app = this.play.get(name!);
-    if (!app) return problem(403, "PERMISSION_DENIED", "The caller does not have permission");
-    if (!id) {
-      const made = `edit${this.next++}`;
-      this.playEdits.set(made, { app: name!, size: 0 });
-      return json(200, { id: made });
-    }
-    const edit = this.playEdits.get(id);
-    if (!edit || edit.app !== name) return problem(404, "NOT_FOUND", "This Edit has expired.");
-    if (method === "DELETE") {
-      this.playEdits.delete(id);
-      return { status: 200, body: {} };
-    }
-    if (upload && method === "POST") {
-      edit.size = Number(headers["x-upload-content-length"]);
-      edit.bundle = "";
-      return { status: 200, body: {}, headers: { location: `${url.origin}${url.pathname}?uploadType=resumable&upload_id=${this.next++}` } };
-    }
-    if (upload && method === "PUT") {
-      edit.bundle = (edit.bundle ?? "") + text;
-      if (edit.bundle.length < edit.size) return { status: 308, body: {}, headers: { range: `bytes=0-${edit.bundle.length - 1}` } };
-      return json(200, { versionCode: 1, sha256: "fake" });
-    }
-    if (rest?.startsWith("tracks/") && method === "PUT") {
-      edit.track = JSON.parse(text);
-      return json(200, {});
-    }
-    if (rest === "commit") {
-      app.released.push(edit.track);
-      app.bundles.push(edit.bundle ?? "");
-      this.playEdits.delete(id);
-      return json(200, { id });
-    }
-    return problem(404, "NOT_FOUND", "No such method.");
-  }
-
-  async handle(method: string, url: string, authorization: string | null, text: string, headers: Record<string, string | undefined> = {}): Promise<Answer> {
+  async handle(method: string, url: string, authorization: string | null, text: string): Promise<Answer> {
     const parsed = new URL(url);
     const path = decodeURIComponent(parsed.pathname);
     let body: unknown = null;
@@ -192,7 +147,6 @@ export class FakeGoogle {
       if (failure.times !== undefined) failure.times--;
       return problem(failure.status, failure.code, failure.message);
     }
-    if (path.startsWith("/androidpublisher-api/")) return this.googlePlay(method, parsed, authorization, text, headers);
     const apps = this.options.accounts["firebase-apps"] ?? "";
     const push = this.options.accounts["push-sender"] ?? "";
     let m: RegExpExecArray | null;
@@ -349,9 +303,8 @@ export class FakeGoogle {
   readonly fetch: typeof fetch = async (input, init) => {
     const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
     const headers = new Headers(init?.headers);
-    const sent = init?.body;
-    const text = typeof sent === "string" ? sent : sent instanceof URLSearchParams ? sent.toString() : sent instanceof ArrayBuffer ? Buffer.from(sent).toString("latin1") : "";
-    const answer = await this.handle(init?.method ?? "GET", url, headers.get("authorization"), text, Object.fromEntries(headers));
-    return new Response(answer.status === 308 ? null : JSON.stringify(answer.body), { status: answer.status, headers: { "content-type": "application/json", ...answer.headers } });
+    const text = typeof init?.body === "string" ? init.body : init?.body instanceof URLSearchParams ? init.body.toString() : "";
+    const answer = await this.handle(init?.method ?? "GET", url, headers.get("authorization"), text);
+    return new Response(JSON.stringify(answer.body), { status: answer.status, headers: { "content-type": "application/json" } });
   };
 }

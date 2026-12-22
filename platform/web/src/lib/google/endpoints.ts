@@ -11,8 +11,6 @@ export interface GoogleEndpoints {
   resourceManager: string;
   serviceUsage: string;
   apiKeys: string;
-  /** 283.11 Google Play, with Yallapp's own account. */
-  androidPublisher: string;
 }
 
 export const GOOGLE_ENDPOINTS: GoogleEndpoints = {
@@ -23,7 +21,6 @@ export const GOOGLE_ENDPOINTS: GoogleEndpoints = {
   resourceManager: "https://cloudresourcemanager.googleapis.com",
   serviceUsage: "https://serviceusage.googleapis.com",
   apiKeys: "https://apikeys.googleapis.com",
-  androidPublisher: "https://androidpublisher.googleapis.com",
 };
 
 /** Every API on one test server: `<base>/sts`, `<base>/firebase`… */
@@ -37,6 +34,5 @@ export function endpointsAt(base: string): GoogleEndpoints {
     resourceManager: `${root}/cloudresourcemanager`,
     serviceUsage: `${root}/serviceusage`,
     apiKeys: `${root}/apikeys`,
-    androidPublisher: `${root}/androidpublisher-api`,
   };
 }

@@ -26,7 +26,6 @@ import { hostedOnly } from "./kinds";
 import { sampleTotal } from "../samples/lists";
 import { autoOn, captionsWithDefaults, freshAutoScreenshots, listingScreenshotIds, shotIds } from "./auto-screenshots";
 import { CLIENT_APP_RELEASE } from "../builds/app-release";
-import { sharedPlayOn } from "../publishing/play-shared";
 import { usesYallappFirebase } from "../firebase/mode";
 import { siteRestBase, usesRestRoute } from "./rest-base";
 import { customAppKit, customAppOf } from "../custom-apps";
@@ -281,8 +280,8 @@ export function buildConfigFor(
   };
 }
 
-/** The stages a new build starts with. Without iOS on the app's plan (13.1), the iOS stages are skipped from the start. `sharedPlay` (283.11): uploaded with Yallapp's own Google Play account. */
-export function initialStages(autoPublish: boolean, app: App, ios = true, only?: BuildPlatform, sharedPlay = false): BuildStages {
+/** The stages a new build starts with. Without iOS on the app's plan (13.1), the iOS stages are skipped from the start. */
+export function initialStages(autoPublish: boolean, app: App, ios = true, only?: BuildPlatform): BuildStages {
   const keys = hasStoreKeys(app);
   // 142 A build of one platform's app only: the other's stages are skipped (Galaxy Store, AppGallery and GetApps take the Android app).
   const android = only !== "ios";
@@ -292,7 +291,7 @@ export function initialStages(autoPublish: boolean, app: App, ios = true, only?:
     android: android ? "pending" : "skipped",
     // No iOS app without iOS on the plan, or without an App Store Connect key (the pipeline skips it): don't show it as waiting.
     ios: apple ? "pending" : "skipped",
-    upload_play: android && autoPublish && (keys.play || sharedPlay) ? "pending" : "skipped",
+    upload_play: android && autoPublish && keys.play ? "pending" : "skipped",
     upload_testflight: apple && autoPublish ? "pending" : "skipped",
     // 138 After TestFlight, the platform sends the version to App Review.
     app_review: apple && autoPublish ? "pending" : "skipped",
@@ -450,7 +449,7 @@ export async function queueBuild(
         variant,
         versionName: input.versionName,
         status: "queued",
-        stages: initialStages(autoPublish, app, ios, only, autoPublish && sharedPlayOn(app, await store.getPublishingRequest(app.id))),
+        stages: initialStages(autoPublish, app, ios, only),
         config: validation.config,
         storeListing,
         autoPublish,

@@ -1,8 +1,10 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { connectSharedPlayAction, savePublishingTeamNotesAction, updatePublishingTrackAction } from "@/app/actions/admin-publishing";
+import { connectPlayForAppAction, markPlaySentAction, savePublishingTeamNotesAction, updatePublishingTrackAction } from "@/app/actions/admin-publishing";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
+import { ConfirmSubmit } from "@/components/studio-market/confirm";
+import { btn } from "@/components/ui";
 import type { PublishingStore } from "@/lib/data/types";
 import { initialFormState } from "@/lib/forms";
 
@@ -143,64 +145,112 @@ export function TeamNotesForm({ appId, current, disabled }: { appId: string; cur
 }
 
 /**
- * 283.11 Yallapp's own Google Play account on the client's app: the one step
- * the team adds when it sends the first release, so every later build goes to
- * Google Play by itself.
+ * 283.9 The app's own Google Play key, which the team makes once, with the
+ * first release: every later version then goes to Google Play by itself. The
+ * steps are numbered as Google's answers name them (PLAY_CHECK_TEXT).
  */
-export function SharedPlayForm({
+export function PlayKeyForm({
   appId,
   account,
+  wait,
   packageName,
-  connected,
-  since,
   due,
   disabled,
 }: {
   appId: string;
-  account: string;
+  /** Whose key is saved; null: none. */
+  account: string | null;
+  /** What the saved key still waits for, as Google last answered. */
+  wait: string | null;
   packageName: string | null;
-  connected: boolean;
-  since: string | null;
-  /** The app is on Google Play and not connected: the thing to do now. */
   due: boolean;
   disabled: boolean;
 }) {
-  const [state, action] = useActionState(connectSharedPlayAction, initialFormState);
+  const [state, action] = useActionState(connectPlayForAppAction, initialFormState);
+  const saved = account !== null;
+  const on = saved && !wait;
+  const status = on ? "on" : saved ? "waiting" : due ? "due" : "off";
+  const error = state.errors?.googlePlayFile;
+  const id = `play-key-${appId}`;
   return (
-    <form action={action} className="flex flex-col gap-2 rounded-lg bg-ivory p-3 text-sm" data-shared-play={connected ? "on" : due ? "due" : "off"}>
+    <form action={action} className="flex flex-col gap-2.5 rounded-lg bg-ivory p-3 text-sm" data-play-key={status}>
       <input type="hidden" name="appId" value={appId} />
-      <strong>Automatic updates {connected ? "· connected" : due ? "· to connect now" : "· not connected"}</strong>
-      {connected ? (
+      <strong>Automatic updates · {{ on: "connected", waiting: "one step left", due: "to connect now", off: "not connected" }[status]}</strong>
+      {wait && state.message !== wait ? <p className="m-0 font-semibold text-warn">{wait}</p> : null}
+      {saved ? (
         <p className="m-0 text-muted">
-          Every build goes to Google Play by itself with Yallapp&apos;s account{since ? `, since ${since}` : ""}.
+          {on ? "Every new version goes to Google Play by itself with this app's key" : "This app's key"}: <bdi className="font-semibold break-all text-midnight">{account}</bdi>
         </p>
       ) : (
-        <>
-          <p className="m-0 text-muted">After the first release, once per client. In the client&apos;s Play Console:</p>
-          <ol className="m-0 flex list-decimal flex-col gap-1 ps-5">
+        <p className="m-0 text-muted">
+          Once per app, with its first release: then every new version goes to Google Play by itself. Google&apos;s rules don&apos;t let one Yallapp account upload every client&apos;s app, so each app has a key of its own.
+        </p>
+      )}
+      {on ? null : (
+        <details open={due || saved}>
+          <summary className="cursor-pointer font-semibold">The steps</summary>
+          <ol className="mt-2 mb-0 flex list-decimal flex-col gap-1.5 ps-5">
+            <li>Google Cloud console: a new project for this client only. In APIs &amp; Services › Library, enable Google Play Android Developer API.</li>
+            <li>IAM &amp; Admin › Service accounts › Create service account. It needs no roles.</li>
+            <li>Open it, then Keys › Add key › Create new key › JSON: a .json file downloads.</li>
             <li>
-              Users and permissions › Invite new users, with this email: <bdi className="font-semibold break-all select-all">{account}</bdi>
+              The client&apos;s Play Console: Users and permissions › Invite new users, with the service account&apos;s email. App permissions: {packageName ? <bdi className="font-semibold break-all">{packageName}</bdi> : "this app"} only, with Release to
+              production, exclude devices, and use Play App Signing; Release apps to testing tracks; Manage store presence.
             </li>
-            <li>
-              App permissions › add {packageName ? <bdi className="font-semibold break-all">{packageName}</bdi> : "this app"} only, with: Release to production, exclude devices, and use Play App Signing; Release apps to testing tracks; Manage store presence. No account permissions.
-            </li>
-            <li>Invite user, then check here.</li>
+            <li>Upload the .json file here, then delete it from your computer.</li>
           </ol>
-        </>
+        </details>
       )}
       <FormMessage message={state.message} ok={state.ok} />
       {disabled ? null : (
-        <div className="flex flex-wrap gap-2">
-          <SubmitButton variant="secondary" className="h-9 px-3 text-sm" name="intent" value="connect" pendingText="Asking Google…" pendingFor={{ name: "intent", value: "connect" }}>
-            {connected ? "Check again" : "Check and connect"}
-          </SubmitButton>
-          {connected ? (
-            <button type="submit" name="intent" value="disconnect" className="min-h-9 cursor-pointer border-0 bg-transparent px-2 text-sm font-semibold text-danger hover:underline">
-              Disconnect
-            </button>
-          ) : null}
-        </div>
+        <>
+          <div className="flex min-w-0 flex-col gap-1.5">
+            <label htmlFor={id} className="font-semibold">
+              {saved ? "Replace the key file (.json)" : "Key file (.json)"}
+            </label>
+            <input
+              id={id}
+              name="googlePlayFile"
+              type="file"
+              accept="application/json,.json"
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? `${id}-error` : undefined}
+              className="block w-full min-w-0 rounded-[10px] border border-line-strong bg-white p-1.5 text-sm file:me-3 file:rounded-lg file:border-0 file:bg-sand file:px-3 file:py-1.5 file:font-semibold file:text-midnight"
+            />
+            <FieldError id={`${id}-error`} error={error} />
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <SubmitButton variant="secondary" className="h-9 px-3 text-sm" name="intent" value="save" pendingText="Asking Google…" pendingFor={{ name: "intent", value: "save" }}>
+              {saved ? "Replace the key" : "Connect Google Play"}
+            </SubmitButton>
+            {saved ? (
+              <>
+                <SubmitButton variant="secondary" className="h-9 px-3 text-sm" name="intent" value="check" pendingText="Asking Google…" pendingFor={{ name: "intent", value: "check" }}>
+                  Check the connection
+                </SubmitButton>
+                <button type="submit" name="intent" value="remove" className="min-h-9 cursor-pointer border-0 bg-transparent px-2 text-sm font-semibold text-danger hover:underline">
+                  Remove
+                </button>
+              </>
+            ) : null}
+          </div>
+        </>
       )}
+    </form>
+  );
+}
+
+/** 283.11 Pressed once the team sent the version in Play Console. */
+export function PlaySentForm({ appId, buildId, name, version }: { appId: string; buildId: string; name: string; version: string }) {
+  const [state, action] = useActionState(markPlaySentAction, initialFormState);
+  return (
+    <form action={action} className="flex flex-col items-start gap-1.5">
+      <input type="hidden" name="appId" value={appId} />
+      <input type="hidden" name="buildId" value={buildId} />
+      <ConfirmSubmit confirm={`Did you send version ${version} of ${name} to Google's review in Play Console?`} className={`${btn.primary} h-9 cursor-pointer px-3.5 text-sm`}>
+        Sent to Google Play<span className="sr-only"> ({name}, {version})</span>
+      </ConfirmSubmit>
+      <FormMessage message={state.message} ok={state.ok} />
     </form>
   );
 }

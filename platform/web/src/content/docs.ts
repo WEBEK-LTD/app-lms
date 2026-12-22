@@ -2098,7 +2098,7 @@ Create a production release with the same .aab, add release notes and send it fo
 
 Google wants an app's first release sent by hand. After that, every new build can be uploaded and sent to Google's review by itself.
 
-**If you chose "Publish it for me"**, there is nothing for you to do: our team sends the first release, then connects Google Play once with Yallapp's own account. Until it's connected, our team uploads your updates.
+**If you chose "Publish it for me"**, there is nothing for you to do: our team sends the first release, then connects Google Play once, with a key made for your app only. Until it's connected, our team uploads your updates.
 
 **If you publish the app yourself**, send the first release in Play Console, then connect Google Play once with a key: the JSON key of a Google Cloud service account that can release your app. Without it, your builds are still made, but don't reach Google Play by themselves, and **Builds & downloads** says so.
 

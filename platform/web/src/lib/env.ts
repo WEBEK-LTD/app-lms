@@ -372,22 +372,6 @@ export function yallappFirebaseEnv(): YallappFirebaseEnv | null {
 }
 
 /**
- * 283.11 Yallapp's own Google Play account (GOOGLE_PLAY_SERVICE_ACCOUNT, not a
- * secret: it has no key), which uploads the updates of the apps our team
- * publishes (lib/publishing/play-shared.ts). It signs in like the push sender,
- * so it needs yallappFirebaseEnv too; null without it: the team uploads by hand.
- */
-export function yallappPlayAccount(): string | null {
-  const account = read("GOOGLE_PLAY_SERVICE_ACCOUNT")?.toLowerCase();
-  if (!account || !yallappFirebaseEnv()) return null;
-  if (!SERVICE_ACCOUNT_EMAIL.test(account)) {
-    console.error("[google-play] GOOGLE_PLAY_SERVICE_ACCOUNT is not a service account's email: the apps our team publishes are uploaded by hand.");
-    return null;
-  }
-  return account;
-}
-
-/**
  * 232 The Community app's Firebase project (COMMUNITY_FIREBASE_PROJECT_ID,
  * not a secret): its pushes go out through Yallapp's keyless sender
  * (yallappFirebaseEnv). Unset: the Community sends no pushes.

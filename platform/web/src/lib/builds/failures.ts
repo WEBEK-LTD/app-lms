@@ -57,10 +57,14 @@ export const FAILURE_TEXT: Record<Exclude<FailureCode, "unknown">, { text: strin
   },
 };
 
-/** What to tell the client about a failure, or null when the diagnosis doesn't know. */
+/** What a cause means and what to do about it, or null when the diagnosis doesn't know. */
+export function causeText(failure: BuildFailure | null | undefined): { text: string; link: string | null } | null {
+  return failure && failure.code !== "unknown" ? FAILURE_TEXT[failure.code] : null;
+}
+
+/** What to tell the client about a failure, or null when the diagnosis doesn't know, or 283.11 our team takes care of it (the build's message says so). */
 export function failureExplanation(build: Pick<Build, "failure">): { text: string; link: string | null } | null {
-  const code = build.failure?.code;
-  return code && code !== "unknown" ? FAILURE_TEXT[code] : null;
+  return build.failure?.team ? null : causeText(build.failure);
 }
 
 /** 151 GitHub had no Mac for the build's iOS job: on our side, tried again only by the client (iPhone only). */
@@ -81,10 +85,11 @@ export function isIphoneFailure(failure: BuildFailure | null | undefined): boole
 /**
  * 151 Whether the client sees what the build printed (87.2): not for the
  * iPhone app, whose output is Xcode's and fastlane's; they get the cause in
- * plain words, and our team the output in the admin.
+ * plain words, and our team the output in the admin. 283.11 Nor for what our
+ * team takes care of.
  */
 export function clientSeesFailureLog(build: Pick<Build, "failure">): boolean {
-  return Boolean(build.failure?.log) && !isIphoneFailure(build.failure);
+  return Boolean(build.failure?.log) && !build.failure?.team && !isIphoneFailure(build.failure);
 }
 
 /** 151 The technical side of a cause, for our team only (the admin, the team alert). */

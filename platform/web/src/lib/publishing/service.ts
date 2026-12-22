@@ -15,6 +15,7 @@ import { platformSetting } from "../settings/platform";
 import { newPublishingRequest, STORE_TITLE, trackOf } from "./steps";
 import { noticeEmailsFor, publishingEmailFor } from "./accounts";
 import { accountStepLines, accountSteps } from "./account-steps";
+import { playWait, teamSendsPlay, toldTeam } from "./play-uploads";
 import { teamMail } from "../watch/env";
 
 /**
@@ -134,6 +135,25 @@ export async function notePlayRelease(store: DataStore, build: Pick<Build, "appI
   await store.updateApp(app.id, { rollout: { ...(app.rollout ?? {}), playDraftNotifiedAt: now.toISOString() } }, now);
   const track = play.track === "production" ? "Production" : "Internal testing";
   await notifyPublishingWork(store, app, `has its first Google Play release (version ${build.versionName}) waiting as a draft: send it by hand in Play Console › ${track}. Every update after it goes out by itself`, send);
+}
+
+/**
+ * 283.11 A finished version of an app our team publishes that didn't reach
+ * Google Play: the app's publishing account and the team are told, since the
+ * client only presses Build (a draft has its own note above). Once they are,
+ * the build says so to its client. Returns the build as it stands then.
+ */
+export async function notePlayUpload(store: DataStore, build: Build, now: Date, send: Send = sendTemplate): Promise<Build> {
+  const wait = playWait(build);
+  if (!wait || wait === "draft") return build;
+  const [app, request] = await Promise.all([store.getAppById(build.appId), store.getPublishingRequest(build.appId)]);
+  // 187 As with new requests: only while the app has a paid plan.
+  if (!app || !teamSendsPlay(app, request) || !(await appPlanActive(store, app, now))) return build;
+  const why = wait === "failed" ? "didn't reach Google Play (the upload failed)" : "is ready for Google Play";
+  if (!(await notifyPublishingWork(store, app, `has a new version, ${build.versionName}, that ${why}: upload it by hand, its file is in Admin › Publishing`, send))) return build;
+  const told = toldTeam(build);
+  await store.updateBuild(build.id, told, now);
+  return { ...build, ...told };
 }
 
 /**

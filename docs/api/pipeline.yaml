@@ -181,65 +181,6 @@ paths:
         '409': { $ref: '#/components/responses/NotBuilding' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
 
-  /builds/{id}/google-play/{step}:
-    description: |
-      283.11 The steps of uploading a build with Yallapp's own Google Play account, for an app
-      Yallapp's team publishes (`google_play_relay` in the secrets). The platform calls Google
-      Play for this build's package and version only; Google's token never reaches the job.
-      Only while the build is `building`.
-
-      | Step | What |
-      | --- | --- |
-      | `POST edits` | opens an edit: `{ id }` |
-      | `DELETE edits/{edit}` | throws it away |
-      | `POST edits/{edit}/uploads` | starts a file: `{ kind: bundle, size }`, or `{ kind: image, language, type, content_type, size }`; gives `{ upload, part_bytes }` |
-      | `PUT uploads` | one part of it (`X-Play-Upload` the upload, `Content-Range` the part, or `bytes */size` to ask how far it is): `{ done: false, received }`, then `{ done: true, version_code }` |
-      | `PUT edits/{edit}/tracks/{production or internal}` | releases this build's version: `{ status, fraction }` |
-      | `GET edits/{edit}/tracks/{track}` | `{ has_version }`: whether this build's version is on the track |
-      | `PUT edits/{edit}/listings/{language}` | the store listing's texts |
-      | `GET`, `DELETE edits/{edit}/listings/{language}/{image type}` | the pictures' `{ sha256 }`, or removes them |
-      | `POST edits/{edit}/commit` | sends the edit: `{ sent_for_review }` |
-    parameters:
-      - $ref: '#/components/parameters/BuildId'
-      - name: step
-        in: path
-        required: true
-        description: One of the steps above (it may hold slashes).
-        schema: { type: string }
-    get:
-      tags: [Builds]
-      operationId: getGooglePlayStep
-      summary: Read from Google Play for a build
-      responses: &google_play_responses
-        '200':
-          description: The step's answer
-          content:
-            application/json:
-              schema: { type: object }
-        '400': { $ref: '#/components/responses/BadRequest' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/GooglePlayRefused' }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '409': { $ref: '#/components/responses/NotBuilding' }
-        '422': { $ref: '#/components/responses/GooglePlayRefused' }
-        '429': { $ref: '#/components/responses/TooManyRequests' }
-        '502': { $ref: '#/components/responses/GooglePlayRefused' }
-    post:
-      tags: [Builds]
-      operationId: postGooglePlayStep
-      summary: Open, fill or send an edit on Google Play for a build
-      responses: *google_play_responses
-    put:
-      tags: [Builds]
-      operationId: putGooglePlayStep
-      summary: Send a file's part, a release or a listing to Google Play for a build
-      responses: *google_play_responses
-    delete:
-      tags: [Builds]
-      operationId: deleteGooglePlayStep
-      summary: Throw an edit or a listing's pictures away
-      responses: *google_play_responses
-
   /builds/{id}/signing:
     put:
       tags: [Signing]
@@ -453,11 +394,6 @@ components:
           schema: { $ref: '#/components/schemas/Error' }
     NotBuilding:
       description: The build isn't `building`, so its keys aren't available.
-      content:
-        application/json:
-          schema: { $ref: '#/components/schemas/Error' }
-    GooglePlayRefused:
-      description: Google Play said no (422), can't be reached (502), or Yallapp's account isn't connected for this app (403)
       content:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
@@ -915,7 +851,7 @@ components:
 
     BuildSecrets:
       type: object
-      required: [android_upload_key, ios_distribution, google_play, google_play_relay, app_store_connect, galaxy_store, huawei_appgallery, xiaomi_getapps, app_review]
+      required: [android_upload_key, ios_distribution, google_play, app_store_connect, galaxy_store, huawei_appgallery, xiaomi_getapps, app_review]
       properties:
         android_upload_key:
           oneOf:
@@ -932,13 +868,6 @@ components:
               properties:
                 service_account_json: { type: string }
             - { type: 'null' }
-        google_play_relay:
-          type: boolean
-          description: >-
-            283.11 True for an app Yallapp's team publishes and connected to Yallapp's own Google
-            Play account (it has no key of its own: `google_play` is null): the job uploads
-            through `/builds/{id}/google-play/{step}`, and that account's sign-in never leaves
-            the platform.
         app_store_connect:
           description: Null when the client saved no App Store Connect key, or when the build's app plan has no iOS app.
           oneOf:

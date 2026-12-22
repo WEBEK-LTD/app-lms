@@ -100,7 +100,7 @@ describe("GET /api/v1/builds/{id}/secrets", () => {
     const response = await secrets(build.id);
     expect(response.status).toBe(200);
     expect(response.headers.get("cache-control")).toBe("no-store");
-    expect(await response.json()).toEqual({ android_upload_key: null, ios_distribution: null, google_play: null, google_play_relay: false, app_store_connect: null, galaxy_store: null, huawei_appgallery: null, xiaomi_getapps: null, app_review: null });
+    expect(await response.json()).toEqual({ android_upload_key: null, ios_distribution: null, google_play: null, app_store_connect: null, galaxy_store: null, huawei_appgallery: null, xiaomi_getapps: null, app_review: null });
   });
 
   it("decrypts the store keys the client uploaded", async () => {
@@ -118,8 +118,6 @@ describe("GET /api/v1/builds/{id}/secrets", () => {
       android_upload_key: null,
       ios_distribution: null,
       google_play: { service_account_json: serviceAccount },
-      // 283.11 Yallapp's own account is only for apps without a key of their own.
-      google_play_relay: false,
       app_store_connect: { issuer_id: "69a6de7e-0000-4000-8000-000000000000", key_id: "2X9R4HXF34", private_key: p8 },
       // 35, 36, 42 The client saved none (138 they go to every build when saved).
       galaxy_store: null,

@@ -78,7 +78,7 @@ Aynı .aab ile bir üretim sürümü oluşturun, sürüm notlarını ekleyin ve 
 
 Google, bir uygulamanın ilk sürümünün elle gönderilmesini ister. Bundan sonra her yeni derleme kendiliğinden yüklenip Google'ın incelemesine gönderilebilir.
 
-**“Benim için yayınlayın” seçtiyseniz** yapmanız gereken bir şey yok: ekibimiz ilk sürümü gönderir, ardından Google Play'i Yallapp'ın kendi hesabıyla bir kez bağlar. Bağlanana kadar güncellemelerinizi ekibimiz yükler.
+**“Benim için yayınlayın” seçtiyseniz** yapmanız gereken bir şey yok: ekibimiz ilk sürümü gönderir, ardından Google Play'i yalnızca sizin uygulamanız için oluşturulmuş bir anahtarla bir kez bağlar. Bağlanana kadar güncellemelerinizi ekibimiz yükler.
 
 **Uygulamayı kendiniz yayınlıyorsanız** ilk sürümü Play Console'dan gönderin, ardından Google Play'i bir anahtarla bir kez bağlayın: uygulamanızı yayınlayabilen bir Google Cloud hizmet hesabının JSON anahtarı. Bu anahtar olmadan derlemeleriniz yine yapılır ama Google Play'e kendiliğinden ulaşmaz; **Derlemeler ve indirmeler** bunu belirtir.
 
