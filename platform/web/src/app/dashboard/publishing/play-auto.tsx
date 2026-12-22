@@ -35,15 +35,22 @@ export function PlayAuto({ state, account, released = false }: { state: PlayAuto
     { title: t("publishing.auto.how3"), text: t("publishing.auto.how3Text"), done: false },
   ];
   const error = result.errors?.googlePlayFile;
+  const header = {
+    titleId: "h-play-auto",
+    title: t("publishing.auto.title"),
+    description: t(TEXT[state]),
+    "data-play-auto": state,
+    actions: (
+      <KitStatus tone={on || state === "shared" ? "success" : state === "connect" ? "warn" : "neutral"}>
+        {t(on || state === "shared" ? "publishing.auto.on" : state === "team" ? "publishing.auto.team" : "publishing.auto.off")}
+      </KitStatus>
+    ),
+  };
+  // Connected by our team: the header says it all.
+  if (state === "shared") return <KitSection {...header} flush />;
   return (
-    <KitSection
-      titleId="h-play-auto"
-      title={t("publishing.auto.title")}
-      description={t(TEXT[state])}
-      actions={<KitStatus tone={on || state === "shared" ? "success" : state === "connect" ? "warn" : "neutral"}>{t(on || state === "shared" ? "publishing.auto.on" : state === "team" ? "publishing.auto.team" : "publishing.auto.off")}</KitStatus>}
-      data-play-auto={state}
-    >
-      {on || state === "shared" ? null : (
+    <KitSection {...header}>
+      {on ? null : (
         <ol className="m-0 grid list-none gap-3 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))]">
           {how.map((step, i) => (
             <li key={step.title} className="flex gap-3 rounded-2xl bg-(--sp-soft) p-4" data-done={step.done ? "" : undefined}>
@@ -70,42 +77,42 @@ export function PlayAuto({ state, account, released = false }: { state: PlayAuto
       ) : null}
       {ours ? null : <PlayKeySteps open={state === "connect"} upload="publishing.auto.step5" />}
       {ours ? null : (
-      <form action={action} className="flex flex-col gap-4">
-        <FormMessage message={result.message} ok={result.ok} />
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="f-play-auto" className="text-sm font-semibold">
-            {t(on ? "publishing.auto.fileNew" : "publishing.auto.file")}
-          </label>
-          <input
-            id="f-play-auto"
-            name="googlePlayFile"
-            type="file"
-            accept="application/json,.json"
-            aria-invalid={error ? true : undefined}
-            aria-describedby={`f-play-auto-hint${error ? " f-play-auto-error" : ""}`}
-            className="block w-full min-w-0 rounded-[10px] border border-line-strong bg-white p-2 text-sm file:me-3 file:rounded-lg file:border-0 file:bg-ivory file:px-3 file:py-2 file:font-semibold file:text-midnight"
-          />
-          <span id="f-play-auto-hint" className="text-xs text-(--sp-muted)">
-            {t("publishing.auto.fileHint")}
-          </span>
-          <FieldError id="f-play-auto-error" error={error} />
-        </div>
-        <div className="flex flex-wrap items-center gap-3">
-          <SubmitButton variant={on ? "secondary" : "main"} className="h-11" name="intent" value="save" pendingText={t("publishing.auto.checking")} pendingFor={{ name: "intent", value: "save" }}>
-            {t(on ? "publishing.auto.replace" : "publishing.auto.connect")}
-          </SubmitButton>
-          {on ? (
-            <>
-              <SubmitButton variant="secondary" className="h-11" name="intent" value="check" pendingText={t("publishing.auto.checking")} pendingFor={{ name: "intent", value: "check" }}>
-                {t("publishing.auto.check")}
-              </SubmitButton>
-              <button type="submit" name="intent" value="remove" className="min-h-11 cursor-pointer border-0 bg-transparent px-2 text-sm font-semibold text-danger hover:underline">
-                {t("common.remove")}
-              </button>
-            </>
-          ) : null}
-        </div>
-      </form>
+        <form action={action} className="flex flex-col gap-4">
+          <FormMessage message={result.message} ok={result.ok} />
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="f-play-auto" className="text-sm font-semibold">
+              {t(on ? "publishing.auto.fileNew" : "publishing.auto.file")}
+            </label>
+            <input
+              id="f-play-auto"
+              name="googlePlayFile"
+              type="file"
+              accept="application/json,.json"
+              aria-invalid={error ? true : undefined}
+              aria-describedby={`f-play-auto-hint${error ? " f-play-auto-error" : ""}`}
+              className="block w-full min-w-0 rounded-[10px] border border-line-strong bg-white p-2 text-sm file:me-3 file:rounded-lg file:border-0 file:bg-ivory file:px-3 file:py-2 file:font-semibold file:text-midnight"
+            />
+            <span id="f-play-auto-hint" className="text-xs text-(--sp-muted)">
+              {t("publishing.auto.fileHint")}
+            </span>
+            <FieldError id="f-play-auto-error" error={error} />
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <SubmitButton variant={on ? "secondary" : "main"} className="h-11" name="intent" value="save" pendingText={t("publishing.auto.checking")} pendingFor={{ name: "intent", value: "save" }}>
+              {t(on ? "publishing.auto.replace" : "publishing.auto.connect")}
+            </SubmitButton>
+            {on ? (
+              <>
+                <SubmitButton variant="secondary" className="h-11" name="intent" value="check" pendingText={t("publishing.auto.checking")} pendingFor={{ name: "intent", value: "check" }}>
+                  {t("publishing.auto.check")}
+                </SubmitButton>
+                <button type="submit" name="intent" value="remove" className="min-h-11 cursor-pointer border-0 bg-transparent px-2 text-sm font-semibold text-danger hover:underline">
+                  {t("common.remove")}
+                </button>
+              </>
+            ) : null}
+          </div>
+        </form>
       )}
     </KitSection>
   );
