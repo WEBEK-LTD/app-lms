@@ -164,7 +164,7 @@ function ProductChoice({
             <>
               <span className="pr-from-label">{p.from}</span>
               <span className="pr-from-amt">
-                <Price money={from.money} egp={from.egp} lang={lang} />
+                <Price money={from.money} lang={lang} />
               </span>
               <span className="pr-from-per">{perPeriodText(lang, from.key)}</span>
             </>
@@ -489,7 +489,7 @@ export async function PricingPlans({ lang, w, params }: PageSectionProps) {
                         <span className="pr-life-from-price">
                           <span>{m.from}</span>
                           <b>
-                            <Price money={lifetimeFrom[product]!.money} egp={lifetimeFrom[product]!.egp} lang={lang} />
+                            <Price money={lifetimeFrom[product]!.money} lang={lang} />
                           </b>
                         </span>
                       </li>

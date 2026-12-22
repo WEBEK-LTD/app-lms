@@ -60,14 +60,13 @@ export function aboutCents(usdCents: number, perDollar: number, currency: string
 }
 
 /**
- * The amount to show for a dollar price (`egp`: the team's pounds for it,
- * when the page has them). Dollars as they are; pounds as the team set
- * them; any other currency, or pounds without the team's, at the day's
- * rate; dollars again while that rate isn't known.
+ * The amount to show for a dollar price. Dollars as they are; any other
+ * currency, pounds included (291.10), at the day's rate; dollars again
+ * while that rate isn't known.
  */
-export function visitorAmount(price: { usd: number; egp?: number | null }, currency: string, rate: VisitorRate | null): VisitorAmount {
+export function visitorAmount(price: { usd: number }, currency: string, rate: VisitorRate | null): VisitorAmount {
   if (currency === BASE_CURRENCY) return { cents: price.usd, currency: BASE_CURRENCY, about: false };
-  if (currency === "EGP" && price.egp) return { cents: price.egp, currency: "EGP", about: false };
+  // 291.10 Pounds too are the dollars at the day's rate (the owner, 22 Dec): the charge is in dollars, so the team's own pound prices aren't shown.
   if (!rate || rate.currency !== currency || !(rate.perDollar > 0)) return { cents: price.usd, currency: BASE_CURRENCY, about: false };
   return { cents: aboutCents(price.usd, rate.perDollar, currency), currency, about: true };
 }

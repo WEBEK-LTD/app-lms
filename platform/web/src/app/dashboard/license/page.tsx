@@ -516,12 +516,12 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
                     ) : null}
                   </div>
                   <span className="text-[22px] leading-tight font-bold tracking-[-0.3px]">
-                    {amounts ? <Price money={amounts.price} egp={amounts.egp} lang={lang} /> : <bdi dir="ltr">{shown.price}</bdi>}
+                    {amounts ? <Price money={amounts.price} lang={lang} /> : <bdi dir="ltr">{shown.price}</bdi>}
                     {shown.period ? <span className="text-sm font-normal tracking-normal text-(--sp-muted)"> / {k(shown.period)}</span> : null}
                   </span>
                   {shownPeriod?.perMonth || shownPeriod?.saving ? (
                     <span className="flex flex-wrap items-center gap-1.5 text-[12px] text-(--sp-muted)" data-per-month="">
-                      {shownPeriod.perMonth ? <bdi>{amounts?.perMonth ? withPrice(t("license.perMonthIs", { price: "{price}" }), <Price money={amounts.perMonth.money} egp={amounts.perMonth.egp} lang={lang} />) : t("license.perMonthIs", { price: shownPeriod.perMonth })}</bdi> : null}
+                      {shownPeriod.perMonth ? <bdi>{amounts?.perMonth ? withPrice(t("license.perMonthIs", { price: "{price}" }), <Price money={amounts.perMonth.money} lang={lang} />) : t("license.perMonthIs", { price: shownPeriod.perMonth })}</bdi> : null}
                       {shownPeriod.saving ? <span className="rounded-full bg-success-bg px-2 py-0.5 font-bold text-success">{t("license.save", { percent: shownPeriod.saving })}</span> : null}
                     </span>
                   ) : null}

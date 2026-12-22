@@ -468,7 +468,7 @@ export async function LifetimePage({ lang }: { lang: Lang }) {
                       </div>
                       <div className="relative flex flex-col gap-1">
                         <b className="text-[36px] leading-none font-extrabold tracking-[-1px]">
-                          <Price money={p.money} egp={p.egp} lang={lang} />
+                          <Price money={p.money} lang={lang} />
                         </b>
                         <span className={`text-[14px] font-semibold ${g.product === "studio" ? "text-night-text" : "text-ink-4"}`}>{w.payOnce}</span>
                       </div>

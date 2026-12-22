@@ -31,14 +31,14 @@ export function CurrencyNote({ lang = DEFAULT_LANG, className }: { lang?: Lang; 
 /** 291.2 The currency select's words in a language. */
 export function currencyWords(lang: Lang): CurrencyWords {
   const m = messagesFor(lang).plans;
-  return { label: m.currencyLabel, usd: m.currencyLineUsd, other: m.currencyLineOther, egp: m.currencyLineEgp };
+  return { label: m.currencyLabel, usd: m.currencyLineUsd, other: m.currencyLineOther };
 }
 
-/** 291.2 A price in the visitor's currency: dollars as rendered, "about €27" once they choose another (`egp`: the team's pounds for it). */
-export function Price({ money, egp = null, lang = DEFAULT_LANG, className }: { money: Money; egp?: number | null; lang?: Lang; className?: string }) {
+/** 291.2 A price in the visitor's currency: dollars as rendered, "about €27" once they choose another (pounds too, 291.10). */
+export function Price({ money, lang = DEFAULT_LANG, className }: { money: Money; lang?: Lang; className?: string }) {
   // Only a dollar price converts (all of them since 291.2); anything else shows as it is.
   if (money.currency !== "USD") return className ? <span className={className}>{formatMoney(money)}</span> : formatMoney(money);
-  return <VisitorPrice usd={money.cents} egp={egp} about={messagesFor(lang).plans.currencyAbout} className={className} />;
+  return <VisitorPrice usd={money.cents} about={messagesFor(lang).plans.currencyAbout} className={className} />;
 }
 /** 55 "20 GB", "1 TB", "Unlimited storage" in a language. */
 export function storageText(lang: Lang, gb: number | null): string {
@@ -136,14 +136,14 @@ export function PlanPrice({ plan, view, lang, period = null }: { plan: PlanInfo;
     <>
       <div className="flex flex-wrap items-baseline gap-x-1.5" data-plan-price="">
         <span className={`font-extrabold tracking-[-0.5px] ${shown.period ? "text-[34px]" : "text-[26px]"}`}>
-          {shown.period && amounts ? <Price money={amounts.price} egp={amounts.egp} lang={lang} /> : shown.price}
+          {shown.period && amounts ? <Price money={amounts.price} lang={lang} /> : shown.price}
         </span>
         {shown.period ? <span className="text-[15px] font-medium text-muted">{formatMessage(lang, m.perPeriod, { period: shown.period })}</span> : null}
       </div>
       {/* 133 Per month and the saving, worked out from the prices. */}
       {chosen && (chosen.perMonth || chosen.saving) ? (
         <div className="-mt-3 flex flex-wrap items-center gap-2 text-[13px] text-muted" data-per-month="">
-          {chosen.perMonth && amounts?.perMonth ? <span dir="auto">{withPrice(m.perMonth, <Price money={amounts.perMonth.money} egp={amounts.perMonth.egp} lang={lang} />)}</span> : null}
+          {chosen.perMonth && amounts?.perMonth ? <span dir="auto">{withPrice(m.perMonth, <Price money={amounts.perMonth.money} lang={lang} />)}</span> : null}
           {chosen.saving ? <span className="rounded-full bg-success-bg px-2 py-0.5 text-[12px] font-bold text-success">{formatMessage(lang, m.save, { percent: chosen.saving })}</span> : null}
         </div>
       ) : period && !chosen && shown.period ? (

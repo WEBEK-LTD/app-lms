@@ -236,7 +236,6 @@ export const tr: Messages = {
     currencyAbout: "yaklaşık",
     currencyLineUsd: "Ödeme ABD doları olarak alınır. Stripe, ödeme sırasında tutarı kendi para biriminizde gösterir.",
     currencyLineOther: "Bugünkü kura göre yaklaşık tutar. Ödeme ABD doları olarak alınır; Stripe, ödeme sırasında tutarı kendi para biriminizde gösterir.",
-    currencyLineEgp: "Mısır lirası yalnızca bilgi içindir. Ödeme ABD doları olarak alınır; Stripe ödeme sırasında tutarı kendi para biriminizde gösterir.",
     periods: "Ödeme dönemi",
     period1: "Aylık",
     period6: "6 ay",

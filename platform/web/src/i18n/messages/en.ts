@@ -246,7 +246,6 @@ export const en = {
     currencyAbout: "about",
     currencyLineUsd: "Charged in US dollars. Stripe shows the amount in your currency at checkout.",
     currencyLineOther: "About, at today's rate. Charged in US dollars; Stripe shows the amount in your currency at checkout.",
-    currencyLineEgp: "Shown in Egyptian pounds for reference. Charged in US dollars; Stripe shows the amount in your currency at checkout.",
     /** 133 Billing periods and the lifetime offer. */
     periods: "Billing period",
     period1: "Monthly",

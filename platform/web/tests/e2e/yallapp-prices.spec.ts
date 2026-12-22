@@ -93,12 +93,15 @@ test("291.2 the pricing page shows dollars for everyone, Egypt included, and eac
   const picker = egypt.locator("[data-currency-picker]").first();
   await expect(picker).toContainText("Charged in US dollars. Stripe shows the amount in your currency at checkout.");
   expect((await egypt.locator('script[type="application/ld+json"]').allTextContents()).join("")).toContain('"priceCurrency":"USD"');
-  // Pounds chosen: the team's own pounds, as they are, and remembered.
+  // 291.10 Pounds chosen: the dollars at the day's rate, "about", like any currency (never the team's own pounds), and remembered.
+  await egypt.route("**/api/rates/EGP", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ currency: "EGP", perDollar: 48.5, date: "2026-12-22" }) }));
   await picker.getByRole("combobox").selectOption("EGP");
-  await expect(cards.locator('[data-plan="growth"]')).toContainText(/EGP\s1,500/);
-  await expect(picker).toContainText("Paid in Egyptian pounds where that's offered");
+  await expect(cards.locator('[data-plan="growth"]')).toContainText(/about\s*EGP\s1,455/);
+  await expect(cards.locator('[data-plan="growth"]')).not.toContainText(/EGP\s1,500/);
+  await expect(picker).toContainText("About, at today's rate. Charged in US dollars");
   await egypt.reload();
-  await expect(cards.locator('[data-plan="growth"]')).toContainText(/EGP\s1,500/);
+  await expect(picker.getByRole("combobox")).toHaveValue("EGP");
+  await expect(cards.locator('[data-plan="growth"]')).toContainText(/about\s*EGP\s1,455/);
   await egypt.close();
 
   // A browser in Germany starts on euros, "about", at the day's rate (when the rates are saved).

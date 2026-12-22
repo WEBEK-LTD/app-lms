@@ -99,7 +99,7 @@ function CardPrice({ plan, view, lang, period }: { plan: PlanInfo; view: PriceVi
       <div className="pr-plan-price" data-plan-price="">
         {shown.period ? (
           <>
-            <span className="pr-amt">{amounts ? <Price money={amounts.price} egp={amounts.egp} lang={lang} /> : shown.price}</span>
+            <span className="pr-amt">{amounts ? <Price money={amounts.price} lang={lang} /> : shown.price}</span>
             <span className="pr-per">{formatMessage(lang, m.perPeriod, { period: shown.period })}</span>
           </>
         ) : (
@@ -112,7 +112,7 @@ function CardPrice({ plan, view, lang, period }: { plan: PlanInfo; view: PriceVi
         </div>
       ) : chosen && (chosen.perMonth || chosen.saving) ? (
         <div className="pr-plan-sub" data-per-month="">
-          {chosen.perMonth && amounts?.perMonth ? <span dir="auto">{withPrice(m.perMonth, <Price money={amounts.perMonth.money} egp={amounts.perMonth.egp} lang={lang} />)}</span> : null}
+          {chosen.perMonth && amounts?.perMonth ? <span dir="auto">{withPrice(m.perMonth, <Price money={amounts.perMonth.money} lang={lang} />)}</span> : null}
           {chosen.saving ? <span className="pr-save">{formatMessage(lang, m.save, { percent: chosen.saving })}</span> : null}
         </div>
       ) : period && !chosen ? (

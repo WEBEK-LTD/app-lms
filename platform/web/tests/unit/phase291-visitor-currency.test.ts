@@ -63,9 +63,10 @@ describe("291.2 a price in the visitor's currency", () => {
     expect(visitorAmount({ usd: 2900 }, "EUR", eur())).toEqual({ cents: 2700, currency: "EUR", about: true });
   });
 
-  it("is the team's own pounds in pounds, else the dollars at the rate", () => {
-    expect(visitorAmount({ usd: 2900, egp: 150000 }, "EGP", null)).toEqual({ cents: 150000, currency: "EGP", about: false });
+  it("291.10 is the dollars at the day's rate in pounds too, never the team's own pound price", () => {
     expect(visitorAmount({ usd: 2900 }, "EGP", { currency: "EGP", perDollar: 50.5, date: null })).toEqual({ cents: 146500, currency: "EGP", about: true });
+    // Until the day's rate is known: dollars, as for any currency.
+    expect(visitorAmount({ usd: 2900 }, "EGP", null)).toEqual({ cents: 2900, currency: "USD", about: false });
   });
 
   it("stays in dollars while the rate isn't known, or is another currency's", () => {
@@ -87,8 +88,8 @@ describe("291.2 the pages render dollars, one copy for everyone", () => {
   const plans = plansWith({ pro: { version: 2, priceCents: 150000, usdCents: 2900, onRequest: false, billingMonths: 1, price: "On request" } as never });
   const view = { display: "USD" as const, egpPerUsd: 50 };
 
-  it("renders a dollar price that the browser converts, pounds kept for paying in pounds", () => {
-    const html = sp(renderToStaticMarkup(createElement(Price, { money: { cents: 2900, currency: "USD" }, egp: 150000, lang: "en" })));
+  it("renders a dollar price that the browser converts", () => {
+    const html = sp(renderToStaticMarkup(createElement(Price, { money: { cents: 2900, currency: "USD" }, lang: "en" })));
     expect(html).toContain('data-visitor-price="USD"');
     expect(html).toContain("$29");
     expect(html).not.toContain("about");

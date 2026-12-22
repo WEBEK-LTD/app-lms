@@ -91,12 +91,12 @@ function useVisitorCurrency(): State {
 
 /**
  * A price: the dollars as rendered, then the visitor's currency ("about
- * €27"; pounds as the team set them when `egp` is given). `about` is the
+ * €27", pounds too). `about` is the
  * word in the page's language.
  */
-export function VisitorPrice({ usd, egp = null, about, className }: { usd: number; egp?: number | null; about: string; className?: string }) {
+export function VisitorPrice({ usd, about, className }: { usd: number; about: string; className?: string }) {
   const { currency, rate } = useVisitorCurrency();
-  const shown = visitorAmount({ usd, egp }, currency, rate);
+  const shown = visitorAmount({ usd }, currency, rate);
   return (
     <span className={className} data-visitor-price={shown.currency}>
       {shown.about ? <span className="me-1 text-[0.6em] font-semibold text-muted">{about}</span> : null}
@@ -110,10 +110,8 @@ export interface CurrencyWords {
   label: string;
   /** "Charged in US dollars. Stripe shows the amount in your currency at checkout." */
   usd: string;
-  /** "About, at today's rate. …": any other currency. */
+  /** "About, at today's rate. …": any other currency, pounds included. */
   other: string;
-  /** "Paid in Egyptian pounds where that's offered; …". */
-  egp: string;
 }
 
 /**
@@ -129,7 +127,7 @@ export function CurrencyPicker({ lang, words, className = "" }: { lang: string; 
   const named = useSyncExternalStore(noop, () => true, () => false);
   const choices = currencyChoices(ISO_CURRENCIES);
   const converted = currency !== BASE_CURRENCY && rate !== null;
-  const line = currency === BASE_CURRENCY ? words.usd : currency === "EGP" ? words.egp : words.other;
+  const line = currency === BASE_CURRENCY ? words.usd : words.other;
   return (
     <div className={`flex flex-col gap-1.5 ${className}`} data-currency-picker="">
       <div className="flex flex-wrap items-center gap-2">
