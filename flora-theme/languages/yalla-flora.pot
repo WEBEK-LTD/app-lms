@@ -10138,6 +10138,10 @@ msgstr ""
 msgid "Open the basket drawer after adding"
 msgstr ""
 
+#: inc/modules/shop/settings.php:120
+msgid "Majorelle keeps it closed: the photo flies into the basket instead."
+msgstr ""
+
 #: inc/modules/shop/settings.php:121
 msgid "“Pairs well with”"
 msgstr ""

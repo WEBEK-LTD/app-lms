@@ -24,7 +24,7 @@
 .mj-s--hero-full{background:radial-gradient(60% 70% at 50% 45%,var(--mj-blush) 0%,var(--mj-bg) 60%),var(--mj-bg);color:var(--mj-ink);overflow:hidden}
 .mj-hero--full{position:relative;min-block-size:max(680px,100svh);display:flex;align-items:stretch}
 .mj-hero--full .mj-hero__grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(24px,4vw,80px);align-items:end;padding-block:calc(var(--mj-hh,170px) + 40px) clamp(44px,5vw,84px)}
-.mj-hero--full .mj-hero__title{font-size:clamp(3rem,1rem + 6vw,7.6rem);line-height:.92;margin:0;letter-spacing:-.03em}
+.mj-hero--full .mj-hero__title{font-size:clamp(3rem,1rem + 6vw,7.6rem);line-height:.92;margin:0;letter-spacing:-.005em}
 .mj-hero--full .mj-hero__title .mj-em{display:inline-block;color:var(--mj-brass-lt)}
 :root[dir="rtl"] .mj-hero--full .mj-hero__title{font-size:clamp(2.8rem,1rem + 5.6vw,7rem);line-height:1.2;letter-spacing:0}
 .mj-hero--full .mj-eyebrow{color:var(--mj-mute)}

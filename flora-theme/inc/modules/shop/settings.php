@@ -117,7 +117,7 @@ function yf_shop_admin_view() {
 							'fields' => array(
 								array( 'key' => 'shop.buy_now', 'type' => 'toggle', 'label' => __( '“Buy now” button', 'yalla-flora' ), 'desc' => __( 'Adds the bouquet and goes straight to the checkout.', 'yalla-flora' ) ),
 								array( 'key' => 'shop.sticky_bar', 'type' => 'toggle', 'label' => __( 'Sticky add-to-basket bar on phones', 'yalla-flora' ) ),
-								array( 'key' => 'shop.drawer_on_add', 'type' => 'toggle', 'label' => __( 'Open the basket drawer after adding', 'yalla-flora' ) ),
+								array( 'key' => 'shop.drawer_on_add', 'type' => 'toggle', 'label' => __( 'Open the basket drawer after adding', 'yalla-flora' ), 'desc' => __( 'Majorelle keeps it closed: the photo flies into the basket instead.', 'yalla-flora' ) ),
 								array( 'key' => 'shop.pairs', 'type' => 'toggle', 'label' => __( '“Pairs well with”', 'yalla-flora' ), 'desc' => __( 'Up-sells and cross-sells of the product, then products of the same category.', 'yalla-flora' ) ),
 								array( 'key' => 'shop.recent', 'type' => 'toggle', 'label' => __( 'Recently viewed', 'yalla-flora' ), 'desc' => __( 'Remembered in a cookie on the visitor’s phone.', 'yalla-flora' ) ),
 							),

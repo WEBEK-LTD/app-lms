@@ -10146,6 +10146,9 @@ msgstr "Barre d’ajout au panier fixe sur téléphone"
 msgid "Open the basket drawer after adding"
 msgstr "Ouvrir le panier latéral après l’ajout"
 
+msgid "Majorelle keeps it closed: the photo flies into the basket instead."
+msgstr "Majorelle le garde fermé : la photo s’envole vers le panier à la place."
+
 #: inc/modules/shop/settings.php:121
 msgid "“Pairs well with”"
 msgstr "« Se marie bien avec »"

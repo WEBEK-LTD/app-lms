@@ -3,7 +3,7 @@ Contributors: yallapp
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,10 @@ Yes. Orders keep the same delivery, sender, recipient and gift-message fields, a
 Products, categories and pages have French and Arabic tabs in their edit screens. Theme texts are in languages/ (fr_FR and ar) and can be changed in Flora Admin › Languages › Strings.
 
 == Changelog ==
+
+= 1.3.1 =
+* Majorelle: headings breathe. Letters and words in the big condensed titles no longer run into each other, on every page, in the same typeface.
+* Majorelle: adding to the basket no longer pops the basket open. The photo flies into the basket in the header, which slides back in if the scroll had hidden it. Flora Admin › Shop's “Open the basket drawer after adding” still applies to the other templates.
 
 = 1.3.0 =
 * Occasions: each one has a motion of its own, as clear as the winter snow. Valentine's Day: garden-rose petals tumbling in depth. Women's Day: mimosa. Ramadan: hanging light forms and a crescent. Eid al-Fitr: gold sequins and golden light forms. Eid al-Adha: green and gold facets with figures in lines of light. Islamic New Year: a new moon drawn in light, gold stars settling along the header and shooting stars. Mawlid: blossoms of light opening wherever the page is free. Mother's Day: blush petals and paper hearts. Father's Day: eucalyptus leaves. Yennayer: the yaz drawn in light with saffron threads. National days: a red silk ribbon with the green star and confetti. Winter: snow.

@@ -10234,6 +10234,9 @@ msgstr "شريط إضافة إلى السلة ثابت على الهواتف"
 msgid "Open the basket drawer after adding"
 msgstr "فتح درج السلة بعد الإضافة"
 
+msgid "Majorelle keeps it closed: the photo flies into the basket instead."
+msgstr "قالب Majorelle يبقيه مغلقًا: تطير صورة المنتج إلى السلة بدلًا منه."
+
 #: inc/modules/shop/settings.php:121
 msgid "“Pairs well with”"
 msgstr "«يتناسق معه»"

@@ -85,7 +85,8 @@ function yf_shop_assets() {
 		'cartUrl'     => esc_url_raw( wc_get_cart_url() ),
 		'checkoutUrl' => esc_url_raw( wc_get_checkout_url() ),
 		'isCart'      => is_cart(),
-		'drawer'      => (bool) yf_opt( 'shop.drawer_on_add', true ),
+		// Majorelle answers an add with the photo flying into the basket, so its drawer waits for a tap.
+		'drawer'      => (bool) yf_opt( 'shop.drawer_on_add', true ) && 'majorelle' !== yf_template(),
 		'recent'      => (bool) yf_opt( 'shop.recent', true ),
 		'wishlist'    => (bool) yf_opt( 'shop.wishlist', true ),
 		'wishIds'     => is_user_logged_in() && function_exists( 'yf_wishlist_ids' ) ? yf_wishlist_ids() : null,

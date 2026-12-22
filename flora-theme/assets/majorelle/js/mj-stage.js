@@ -1019,11 +1019,20 @@
 			src = $('.mj-stage__obj.is-on img,.mj-card__obj img,.mj-shelf__obj img,.mj-deck__obj img,.mj-rank__obj img,.mj-scene__obj img,.mj-gal__shot.is-on img,.mj-gal__shot img,.yf-qv img', scope);
 		}, true);
 		on(body, 'yf:added', function () {
+			// The basket drawer stays shut here, so a header hidden by the scroll comes back to catch the photo.
+			var away = $$('[data-mj-header].is-hidden,.mj-tabbar.is-hidden');
+			away.forEach(function (h) { h.classList.remove('is-hidden'); });
+			if (away.length) { body.classList.remove('mj-head-off'); }
+			w.setTimeout(function () { land(12); }, away.length && !calm ? 420 : 0);
+		});
+		function land(wait) {
 			var bags = $$('[data-mj-bagpill],.mj-tabbar .yf-cartbtn,.mj-header .yf-cartbtn,.yf-cartbtn').filter(function (b) {
 				var r = b.getBoundingClientRect();
 				return r.width > 0 && r.bottom > 0 && r.top < w.innerHeight && !b.classList.contains('is-empty');
 			});
 			var bag = bags[0];
+			// A bar still sliding back in is caught on a later frame.
+			if (!bag && wait > 0) { w.setTimeout(function () { land(wait - 1); }, 60); return; }
 			if (!bag) { return; }
 			var bump = function () {
 				bag.classList.remove('is-bloom', 'is-bump'); void bag.offsetWidth;
@@ -1058,7 +1067,7 @@
 				if (t < 1) { w.requestAnimationFrame(step); } else { fly.remove(); trail.remove(); bump(); }
 			};
 			w.requestAnimationFrame(step);
-		});
+		}
 	}
 
 	/* ── Add-ons: basket pill and free-gift meter ───────────────── */

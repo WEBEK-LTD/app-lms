@@ -34,7 +34,7 @@
 /* Summary: the modules' markup on the stage */
 .mj-pkick{margin-block-end:14px}
 .mj-product .yf-product__eyebrow{display:none}
-.mj-product .yf-product__title{margin:0 0 14px;font:800 clamp(2.25rem,1.6rem + 2vw,3.5rem)/.9 var(--mj-display);font-stretch:75%;letter-spacing:-.045em}
+.mj-product .yf-product__title{margin:0 0 14px;font:800 clamp(2.25rem,1.6rem + 2vw,3.5rem)/.9 var(--mj-display);font-stretch:75%;letter-spacing:-.01em}
 :root[dir="rtl"] .mj-product .yf-product__title{font-weight:700;font-stretch:100%;line-height:1.2;letter-spacing:0}
 .mj-product .yf-price--lg{display:flex;align-items:baseline;gap:10px;margin:0 0 22px;font:500 1.25rem/1.2 var(--mj-mono);font-variant-numeric:tabular-nums;direction:ltr;justify-content:flex-start}
 :root[dir="rtl"] .mj-product .yf-price--lg{justify-content:flex-end}
@@ -142,7 +142,7 @@
 /* What follows: pairs, reviews, recently seen */
 .mj-product__after>*{padding-block:clamp(56px,6vw,100px)}
 .mj-product__after .yf-wrap{max-inline-size:calc(var(--mj-wrap) + 2 * var(--mj-gutter));padding-inline:var(--mj-gutter)}
-.mj-product__after h2,.mj-product__after .yf-h2{font:800 clamp(2.25rem,1.4rem + 2.6vw,4rem)/.9 var(--mj-display);font-stretch:75%;letter-spacing:-.05em}
+.mj-product__after h2,.mj-product__after .yf-h2{font:800 clamp(2.25rem,1.4rem + 2.6vw,4rem)/.9 var(--mj-display);font-stretch:75%;letter-spacing:-.01em}
 .mj-product__after .yf-grid:not(.yf-grid--carousel){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 @media (max-width:760px){.mj-product__after .yf-grid:not(.yf-grid--carousel){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .mj #reviews{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px clamp(32px,6vw,110px);align-items:start}

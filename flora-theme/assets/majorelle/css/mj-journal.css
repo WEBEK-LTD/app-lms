@@ -38,7 +38,7 @@
 .mj-404{padding-block:clamp(40px,5vw,96px) 0}
 .mj-404__in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,120px);align-items:center}
 .mj-404__arch{position:relative;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:radial-gradient(closest-side,rgba(255,150,175,.45),rgba(255,190,205,.15) 60%,transparent)}
-.mj-404__no{font:800 clamp(9rem,6rem + 12vw,20rem)/.85 "Bricolage Grotesque",var(--mj-display);font-stretch:75%;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px var(--mj-accent);direction:ltr}
+.mj-404__no{font:800 clamp(9rem,6rem + 12vw,20rem)/.85 "Bricolage Grotesque",var(--mj-display);font-stretch:75%;letter-spacing:-.01em;color:transparent;-webkit-text-stroke:2px var(--mj-accent);direction:ltr}
 .mj-404__text .mj-lead{margin-block:24px}
 .mj-404__search{max-inline-size:560px}
 .mj-404__cats .mj-s{padding-block-end:var(--mj-section)}
