@@ -76,15 +76,15 @@ Aynı .aab ile bir üretim sürümü oluşturun, sürüm notlarını ekleyin ve 
 
 ## Her güncellemeyi bize yükletin {#let-us-upload-every-update}
 
-Uygulamayı kendiniz yayınladığınızda bir Google Play anahtarı, her yeni derlemeyi sizin için yüklememizi sağlar: uygulamanızı yayınlayabilen bir Google Cloud hizmet hesabının JSON anahtarı. Bu anahtar olmadan (ve “Benim için yayınlayın” seçilmeden) derlemeleriniz yine yapılır ama Google Play'e ulaşmaz; **Derlemeler ve indirmeler** bunu belirtir.
+İlk sürüm Google'a elle gönderilir; bunu ekibimiz ya da siz yaparsınız. Google onayladıktan sonra Google Play'i bir kez bağlayın: uygulamayı kim yayınlamış olursa olsun, her yeni derleme kendiliğinden yüklenir ve Google'ın incelemesine gönderilir. Bağlantı bir anahtarla kurulur: uygulamanızı yayınlayabilen bir Google Cloud hizmet hesabının JSON anahtarı. Bu anahtar olmadan derlemeleriniz yine yapılır ama Google Play'e kendiliğinden ulaşmaz; **Derlemeler ve indirmeler** bunu belirtir.
 
 1. **Google Cloud console**'da üstten projenizi seçin ya da yeni bir proje oluşturun. **APIs & Services › Library**'yi açın, **Google Play Android Developer API**'yi arayın ve **Enable**'a basın.
 2. **IAM & Admin › Service accounts**'u açın ve **Create service account**'a basın. Herhangi bir ad olur ve rol gerekmez: **Done**'a basın.
 3. Yeni hizmet hesabını açın, ardından **Keys › Add key › Create new key**. **JSON**'u seçip **Create**'e basın: bilgisayarınıza bir .json dosyası iner.
 4. **Play Console**'da **Users and permissions**'ı açın ve **Invite new users**'a basın. Hizmet hesabının e-posta adresini yapıştırın (.iam.gserviceaccount.com ile biter). **App permissions** altında uygulamanızı ekleyin ve **Release to production, exclude devices, and use Play App Signing**, **Release apps to testing tracks** ve **Manage store presence** izinlerini verin. Ardından **Invite user**'a basın.
-5. .json dosyasını **Yayın** adımına yükleyin ve kaydedin. Aynı adımlar alanın yanında da gösterilir.
+5. **Yayınlama** sayfasında, **Google Play'de otomatik güncellemeler** altında .json dosyasını yükleyin ve **Google Play'i bağla**'a basın. Dosyayı hemen Google ile kontrol eder, eksik bir adım varsa söyleriz. Aynı adımlar orada da gösterilir.
 
-Ya da bunun yerine yayın e-postamızı admin olarak davet edin (**Yayın** sayfası). Bundan sonra her yeni derlemeyi sizin için biz yükleriz; **Derlemeler ve indirmeler**'de bir ilk pay ya da dahili test seçmedikçe üretimde herkese. Google, bir uygulamanın ilk sürümünün Play Console'dan elle gönderilmesini ister: gönderilene kadar her derleme orada taslak olarak bekler ve ekibimize haber verilir.
+Bundan sonra her derleme, **Derlemeler ve indirmeler**'de bir ilk pay ya da dahili test seçmedikçe üretimde herkese gider. Yayın e-postamızı davet etmek, ekibimizin sürümleri elle göndermesini sağlar; otomatik güncellemeler için anahtar gerekir. Google, bir uygulamanın ilk sürümünün Play Console'dan elle gönderilmesini ister: gönderilene kadar her derleme orada taslak olarak bekler ve ekibimize haber verilir.
 `,
   },
   "app-store": {
