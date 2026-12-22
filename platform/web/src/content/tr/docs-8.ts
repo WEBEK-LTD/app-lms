@@ -271,7 +271,7 @@ Bir uygulamayı yalnızca sahibi silebilir. Uygulamayı panelde açın, **Uygula
 
 - Uygulama, kullananlar için hemen durur: içeriği, girişi ve bildirimleri durur; WordPress sitesindeki Yallapp eklentisi lisansını kaybeder.
 - Ayarları, sayfaları, içeriği, müşterileri ile onların siparişleri, randevuları ve mesajları, Medya dosyaları, derlemeleri ve istatistikleri silinir.
-- Paketi de onunla sona erer: hiçbir şey yenilenmez veya ücretlendirilmez. Yapılmış ödemeler yalnızca [İade politikası](/refund) kapsamında iade edilir; kayıtlarını faturalama için saklarız.
+- Paketi de onunla sona erer. Paketi kartla veya PayPal ile kendiliğinden yenileniyorsa, uygulamayı silmeden önce **Lisans ve eklenti**'de (veya **Paket**'te) yenilemeyi durdurun. Yapılmış ödemeler yalnızca [İade politikası](/refund) kapsamında iade edilir; kayıtlarını faturalama için saklarız.
 - Kendi geliştirici hesaplarınızdaki Google Play, App Store ve diğer mağazalardaki sayfaları kalır: oradan kaldırın veya yayından çekin.
 
 Uygulamayı bir gün Google Play'de yeniden güncelleyecekseniz, önce Android yükleme anahtarını **Derlemeler ve indirmeler** sayfasından indirin (bkz. [Derlemeler ve indirmeler](/docs/builds)). Fikrinizi mi değiştirdiniz? 7 gün içinde bize yazın, uygulamayı olduğu gibi geri getirebiliriz. Sonrasında dosyalarıyla birlikte kalıcı olarak silinir.

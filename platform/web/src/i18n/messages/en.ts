@@ -678,7 +678,7 @@ export const en = {
     whenTitle: "How long it takes",
     when: "We delete your account within {days} days of your request and email you when it's done. Until then you can cancel the request from your dashboard. Once deleted, it can't be brought back.",
     plans:
-      "Deleting your account ends your apps' plans. Plans renew only when you pay, so nothing more is charged; payments already made are refunded only as the <refund>Refund policy</refund> says.",
+      "Deleting your account ends your apps' plans. If a plan renews on its own by card or PayPal, stop renewing it on the app's plan page first. Payments already made are refunded only as the <refund>Refund policy</refund> says.",
     courierTitle: "Couriers on Yallapp Courier",
     courierIntro: "For couriers who sign in to the Yallapp Courier app with their mobile number or email.",
     courierApp:

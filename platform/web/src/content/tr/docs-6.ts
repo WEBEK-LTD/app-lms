@@ -226,7 +226,7 @@ Uygulama tek seferlik bağış alır. Aylık bağışlar için abonelikte kayıt
   },
   "plans-and-billing": {
     title: "Planlar, faturalandırma ve kuponlar",
-    description: "Starter, Growth, Pro ve Business planları, plan değiştirme, kartla ödeme, kuponlar, yenilemeler ve iadeler.",
+    description: "Starter, Growth, Pro ve Business planları, plan değiştirme, kartla veya PayPal ile ödeme, kuponlar, yenilemeler ve iadeler.",
     body: `Her uygulamanın kendi planı vardır. Her plan Android uygulamanızı, anlık bildirimleri, kendi markanızı ve dokümantasyonu içerir.
 
 Uygulamanızın **Paket** sayfasındaki **Neye ödüyorsunuz** bölümü, uygulamanın paketini ve fiyatını, bu uygulamanın paket sınırlarından ne kadarını kullandığını (uygulama kullanıcıları, diller, medya alanı), analitiğin ne kadar saklandığını, paketin neleri içerdiğini ve geri kalanının hangi pakette olduğunu gösterir. Birden fazla uygulamanız varsa her birini paketi, fiyatı ve bitiş tarihiyle listeler.
@@ -254,17 +254,19 @@ Bu dört plan normal uygulamalar içindir. Yallapp Studio'da yapılan projeler b
 
 Bir uygulamanın planı bitmeden 7 gün ve 1 gün önce ve bittiği gün, kartla yenileme bağlantısıyla birlikte size e-posta göndeririz ve panelinizde bir uyarı gösteririz. Bir uygulama, uygulama kullanıcısı sınırına yaklaştığında veya ulaştığında da sizi bilgilendiririz.
 
-## Kartla ödeme
+## Kartla veya PayPal ile ödeme
 
-Fiyatlar gösterildiğinde, ödeme sağlayıcımız Kashier'in güvenli sayfasında ödersiniz: hesabınız etkinleşmeden önce bekleme sayfasında, yenilemek için de **Lisans ve eklenti**'de (veya **Paket**'te). Planınızı seçin, fatura şehrinizi ve adresinizi girin ve ödeyin. Ödeme onaylandığında bir e-posta alırsınız; her ödemenin makbuzu aynı sayfada **Ödemeler** altında yer alır. Ödemenizi WhatsApp'tan ekibimizle de ayarlayabilirsiniz.
+Fiyatlar gösterildiğinde, hesabınız etkinleşmeden önce bekleme sayfasında, yenilemek için de **Lisans ve eklenti**'de (veya **Paket**'te) ödersiniz. Planınızı ve ödeme yönteminizi seçin: ABD doları olarak Stripe üzerinden kartla veya PayPal ile, ya da sunulduğu yerlerde Kashier veya Fawaterk üzerinden Mısır lirasıyla. Fatura şehrinizi ve adresinizi girin ve sağlayıcının güvenli sayfasında ödeyin. Ödeme onaylandığında bir e-posta alırsınız; her ödemenin makbuzu aynı sayfada **Ödemeler** altında yer alır. Ödemenizi WhatsApp'tan ekibimizle de ayarlayabilirsiniz.
 
-Fiyatlar Mısır'da Mısır lirası, diğer her yerde ABD doları olarak gösterilir. Her kartla ödeme Mısır lirası olarak tahsil edilir: Mısır dışında form örneğin "EGP 1,500 tahsil edilecek (yaklaşık $30)" der ve bankanız tutarı kendi kuruyla çevirir. Makbuz, lira olarak tahsil edilen tutarı gösterir.
+Fiyatlar ABD dolarıdır. Günün kuruyla başka bir para biriminde yaklaşık fiyatı görmek için onu fiyatlar sayfasında veya panelinizde seçin: tahsilat yine ABD doları olarak yapılır ve Stripe ödeme sırasında tutarı kendi para biriminizde gösterir. Mısır lirasıyla öderken form, ödemeden önce tam tutarı lira olarak gösterir; makbuz da tahsil edilen tutarı gösterir.
 
 ## Kuponlar
 
-Bir kupon kodunuz mu var? Kartla ödeme formuna girin ve **Uygula**'yı seçin. Fiyat siz ödemeden önce güncellenir. Bir kupon bazı planlarla, tarihlerle veya ilk ödemeyle sınırlı olabilir.
+Bir kupon kodunuz mu var? Kartla ödeme formuna girin ve **Uygula**'yı seçin. Fiyat siz ödemeden önce güncellenir. Bir kupon bazı planlarla, tarihlerle veya ilk ödemeyle sınırlı olabilir. Kuponla yapılan bir ödeme tek bir dönemi kapsar: kendiliğinden yenilenmez.
 
 ## Yenilemeler
+
+Kartla ödenen bir plan, siz durdurana kadar her dönemin sonunda (1, 6, 12, 24 veya 36 ay) kendiliğinden yenilenir. PayPal'da aylık ve yıllık planlar kendiliğinden yenilenir; diğer dönemler bir kez ödenir. Ömür boyu plan, kuponla yapılan ödeme ve Mısır lirasıyla yapılan ödeme kendiliğinden yenilenmez. **Lisans ve eklenti**'de (veya **Paket**'te) **Kendiliğinden yenilenenler** altında her birinin ne zaman ve hangi tutarla yenileneceğini, **Yenilemeyi durdur** ve kartla ödenenlerde **Kartı değiştir** ile birlikte görürsünüz. Durdurduğunuzda başka bir ücret alınmaz ve plan ödediğiniz sürenin sonuna kadar devam eder. Bir yenileme gerçekleşmezse ödemeniz için bir bağlantıyla size e-posta göndeririz.
 
 Bir ödeme, süresini mevcut planınızın sonuna ekler; böylece erken yenilediğinizde hiçbir gün kaybolmaz. Plan yenilenmezse lisansınız etkin olmaktan çıkar ve yeni derlemeler durur.
 

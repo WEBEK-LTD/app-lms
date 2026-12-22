@@ -91,7 +91,7 @@ Değişiklikleri burada yayınlar, önemli olanlar hakkında size e-posta gönde
   },
   terms: {
     title: "Hizmet koşulları",
-    updated: "28 Kasım 2026",
+    updated: "22 Aralık 2026",
     body: `## 1. Bu koşullar hakkında
 
 Bu koşullar Yallapp'i kullanımınızı kapsar: yallapp.com.tr'deki web sitesi, müşteri paneli, Yallapp WordPress eklentisi ve sizin için derlediğimiz mobil uygulamalar. Yallapp'in merkezi Kahire, Mısır'dadır. Bu koşullarda "biz" ifadesi Yallapp anlamına gelir. Bir hesap oluşturarak bu koşulları kabul etmiş olursunuz.
@@ -116,7 +116,7 @@ Kaydolurken doğru bilgiler vermelisiniz. Hesabınız, planınızı onayladıkta
 
 ## 5. Planlar, ödeme ve yenileme
 
-Planlar ve fiyatlar fiyatlandırma sayfamızda gösterilir ya da ödeme yapmadan önce ekibimizle kararlaştırılır. Fiyatlar Mısır'da Mısır lirası, diğer yerlerde ABD doları olarak gösterilir. Yallapp planlarının kartla ödemeleri, nerede olursanız olun Kashier üzerinden Mısır lirası olarak tahsil edilir; ödeme sayfası, ödemeden önce tam tutarı gösterir ve bankanız tutarı kendi kuru ve ücretleriyle çevirebilir. Ödemeyi ekibimizle de ayarlayabilirsiniz. Planınız ödediğiniz dönem boyunca geçerlidir ve yalnızca bir sonraki dönem için ödeme yaptığınızda yenilenir. Planınız yenilenmezse lisansınız etkin olmaktan çıkar ve uygulamalarınız eklenti üzerinden içerik yüklemeyi durdurur.
+Planlar ve fiyatlar fiyatlandırma sayfamızda gösterilir ya da ödeme yapmadan önce ekibimizle kararlaştırılır. Fiyatlar ABD dolarıdır. Günün kuruyla yaklaşık fiyatı görmek için başka bir para birimi seçebilirsiniz, ancak tahsilat ABD doları olarak yapılır. Stripe üzerinden kartla veya PayPal ile ödersiniz; ödeme sayfası ödemeden önce tam tutarı gösterir ve bankanız tutarı kendi kuru ve ücretleriyle çevirebilir. Sunulduğu yerlerde bunun yerine Kashier veya Fawaterk üzerinden Mısır lirasıyla da ödeyebilirsiniz. Ödemeyi ekibimizle de ayarlayabilirsiniz. Kartla ödenen bir plan, siz panelinizden yenilemeyi durdurana kadar her dönemin sonunda aynı dönem için kendiliğinden yenilenir; PayPal'da aylık ve yıllık planlar bu şekilde yenilenir, diğer dönemler bir kez ödenir. Yenilemeyi istediğiniz zaman durdurabilirsiniz; planınız ödediğiniz dönemin sonuna kadar devam eder. Ömür boyu plan bir kez ödenir ve hiç yenilenmez. Mısır lirasıyla, kuponla veya ekibimizle kararlaştırılarak yapılan diğer ödemeler tek bir dönemi kapsar: planınız bir sonraki dönem için ödeme yaptığınızda yenilenir. Planınız yenilenmezse lisansınız etkin olmaktan çıkar ve uygulamalarınız eklenti üzerinden içerik yüklemeyi durdurur.
 
 ## 6. İptal ve iadeler
 
@@ -173,14 +173,14 @@ Yallapp, Kahire, Mısır. E-posta: [{{contact_email}}](mailto:{{contact_email}})
   },
   refund: {
     title: "İade politikası",
-    updated: "19 Ekim 2026",
+    updated: "22 Aralık 2026",
     body: `## 1. Ödemeler nasıl yapılır
 
-Yallapp planlarının ücretini panelinizde kartla, Kashier üzerinden Mısır lirası olarak tahsil edilecek şekilde ya da ekibimizle kararlaştırdığınız şekilde ödersiniz. Otomatik tahsilat yoktur.
+Yallapp planlarının ücretini panelinizde ABD doları olarak, Stripe üzerinden kartla veya PayPal ile ödersiniz. Sunulduğu yerlerde bunun yerine Kashier veya Fawaterk üzerinden Mısır lirasıyla da ödeyebilirsiniz. Ekibimizle kararlaştırdığınız şekilde de ödeyebilirsiniz. Kartla ödenen bir plan ile PayPal ile ödenen aylık veya yıllık bir plan, siz yenilemeyi durdurana kadar her dönemin sonunda kendiliğinden yenilenir; diğer her ödeme tek bir dönemi kapsar, ömür boyu plan ise bir kez ödenir.
 
 ## 2. 3 gün içinde iptal
 
-Hesabınız etkinleştirildikten sonraki 3 gün içinde iptal edebilirsiniz. Mevcut dönem için ödediğiniz tutarın tamamını, tahsil edildiği gibi Mısır lirası olarak iade ederiz. Bankanız ödemeyi çevirdiyse geri aldığınız tutar bankanızın kuruna bağlıdır.
+Hesabınız etkinleştirildikten sonraki 3 gün içinde iptal edebilirsiniz. Mevcut dönem için ödediğiniz tutarın tamamını, tahsil edildiği para biriminde iade ederiz. Bankanız ödemeyi çevirdiyse geri aldığınız tutar bankanızın kuruna bağlıdır.
 
 ## 3. 3 günden sonra
 
@@ -188,7 +188,7 @@ Hesabınız etkinleştirildikten sonraki 3 gün içinde iptal edebilirsiniz. Mev
 
 ## 4. Yenilemeler
 
-Planınız yalnızca bir sonraki dönem için ödeme yaptığınızda yenilenir. Yenilememeye karar verirseniz başka bir ücret alınmaz.
+Kendiliğinden yenilenen bir planın ücreti, siz yenilemeyi durdurana kadar her dönemin sonunda yeniden tahsil edilir. İstediğiniz zaman panelinizden durdurabilirsiniz: başka bir ücret alınmaz ve planınız ödediğiniz dönemin sonuna kadar devam eder. Diğer planlar yalnızca bir sonraki dönem için ödeme yaptığınızda yenilenir; yenilememeye karar verirseniz başka bir ücret alınmaz.
 
 ## 5. Mağaza ve üçüncü taraf ücretleri
 

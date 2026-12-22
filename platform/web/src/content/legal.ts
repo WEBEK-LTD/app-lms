@@ -14,7 +14,7 @@ export interface LegalDefault {
   body: string;
 }
 
-export const LEGAL_UPDATED = "19 October 2026";
+export const LEGAL_UPDATED = "22 December 2026";
 
 export const PRIVACY: LegalDefault = {
   key: "privacy",
@@ -110,7 +110,7 @@ export const TERMS: LegalDefault = {
   key: "terms",
   path: "/terms",
   title: "Terms of service",
-  updated: "28 November 2026",
+  updated: "22 December 2026",
   body: `## 1. About these terms
 
 These terms cover your use of Yallapp: the website at yallapp.com.tr, the client dashboard, the Yallapp WordPress plugin and the mobile apps we build for you. Yallapp is based in Cairo, Egypt. In these terms, “we” and “us” mean Yallapp. By creating an account, you agree to these terms.
@@ -135,7 +135,7 @@ You must give accurate details when you sign up. Your account becomes active aft
 
 ## 5. Plans, payment and renewal
 
-Plans and prices are shown on our pricing page or agreed with our team before you pay. Prices are shown in Egyptian pounds in Egypt and in US dollars elsewhere. Card payments for Yallapp plans are charged in Egyptian pounds through Kashier, wherever you are; the payment page shows the exact amount before you pay, and your bank may convert it at its own rate and fees. You can also arrange payment with our team. Your plan runs for the period you paid for and renews only when you pay for the next period. If your plan is not renewed, your license becomes inactive and your apps stop loading content through the plugin.
+Plans and prices are shown on our pricing page or agreed with our team before you pay. Prices are in US dollars. You can choose another currency to see an approximate price at the day's rate, but the charge is in US dollars. You pay by card through Stripe or with PayPal; the payment page shows the exact amount before you pay, and your bank may convert it at its own rate and fees. Where it's offered, you can pay in Egyptian pounds instead, through Kashier or Fawaterk. You can also arrange payment with our team. A plan paid by card renews on its own at the end of each period, for the same period, until you stop renewing in your dashboard; with PayPal, monthly and yearly plans renew this way and other periods are paid once. You can stop renewing at any time, and your plan runs to the end of the period you paid for. A lifetime plan is paid once and never renews. Other payments, such as in Egyptian pounds, with a coupon or arranged with our team, cover one period: your plan renews when you pay for the next one. If your plan is not renewed, your license becomes inactive and your apps stop loading content through the plugin.
 
 ## 6. Cancellation and refunds
 
@@ -198,11 +198,11 @@ export const REFUND: LegalDefault = {
   updated: LEGAL_UPDATED,
   body: `## 1. How payments work
 
-You pay for Yallapp plans by card in your dashboard, charged in Egyptian pounds through Kashier, or as arranged with our team. There are no automatic charges.
+You pay for Yallapp plans in your dashboard in US dollars, by card through Stripe or with PayPal. Where it's offered, you can pay in Egyptian pounds instead, through Kashier or Fawaterk. You can also pay as arranged with our team. A plan paid by card, and a monthly or yearly plan paid with PayPal, renews on its own at the end of each period until you stop renewing; every other payment covers one period, and a lifetime plan is paid once.
 
 ## 2. Cancel within 3 days
 
-You can cancel within 3 days of your account being activated. We refund the full amount you paid for the current period, in Egyptian pounds as it was charged. If your bank converted the payment, the amount you get back depends on its rate.
+You can cancel within 3 days of your account being activated. We refund the full amount you paid for the current period, in the currency it was charged in. If your bank converted the payment, the amount you get back depends on its rate.
 
 ## 3. After 3 days
 
@@ -210,7 +210,7 @@ After the 3-day period, the fee for the current period is non-refundable, includ
 
 ## 4. Renewals
 
-Your plan renews only when you pay for the next period. If you decide not to renew, nothing more is charged.
+A plan that renews on its own is charged again at the end of each period until you stop renewing. You can stop at any time in your dashboard: nothing more is charged, and your plan runs to the end of the period you already paid for. Any other plan renews only when you pay for the next period; if you decide not to renew, nothing more is charged.
 
 ## 5. Store and third-party fees
 

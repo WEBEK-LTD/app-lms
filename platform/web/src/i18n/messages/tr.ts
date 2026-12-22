@@ -660,7 +660,7 @@ export const tr: Messages = {
     whenTitle: "Ne kadar sürer",
     when: "Hesabınızı isteğinizden itibaren {days} gün içinde siler ve bittiğinde size e-posta göndeririz. O zamana kadar isteği panelinizden iptal edebilirsiniz. Silindikten sonra geri getirilemez.",
     plans:
-      "Hesabınızı silmek uygulamalarınızın paketlerini sona erdirir. Paketler yalnızca ödeme yaptığınızda yenilenir, bu yüzden başka bir ücret alınmaz; daha önce yapılan ödemeler yalnızca <refund>İade politikası</refund> kapsamında iade edilir.",
+      "Hesabınızı silmek uygulamalarınızın paketlerini sona erdirir. Kartla veya PayPal ile kendiliğinden yenilenen bir paket varsa, önce uygulamanın paket sayfasından yenilemesini durdurun. Daha önce yapılan ödemeler yalnızca <refund>İade politikası</refund> kapsamında iade edilir.",
     courierTitle: "Yallapp Courier'daki kuryeler",
     courierIntro: "Yallapp Courier uygulamasına cep telefonu numarası veya e-postayla giriş yapan kuryeler için.",
     courierApp:
