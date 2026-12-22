@@ -459,8 +459,7 @@ Every page type the other templates style is in scope, in Ruban's language.
   search pill.
 - **Marketing pieces** (popups, banners and offers):
   - They are paper and satin.
-  - A timed popup never appears on the first screen of a first visit. It
-    waits at least 25 seconds, or 50% of the page scrolled.
+  - A popup opens exactly when the shop set it to (Marketing › Popups).
   - The backdrop is light and blurred, never a grey dim.
 
 ## 9. Motion (all of it is required)

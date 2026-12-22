@@ -394,9 +394,8 @@ Recorded while building Herbier; each one can be revisited.
     `-webkit-text-stroke`. The footer's 25% tone is in the filter, so axe
     does not read it as low-contrast text.
   - *Marketing*: glass and poppy for flash sales, offers, codes, goals,
-    bands and popups. Popups wait at least 25 s or half the page
-    (`yf_hb_popup_patience`) and sit on a light blurred scrim, never a grey
-    dim. No italic accent face anywhere.
+    bands and popups. Popups open when the shop set them to and sit on a
+    light blurred scrim, never a grey dim. No italic accent face anywhere.
   - *Found on the way*: translated slugs (`/fr/commande/`, the Arabic
     checkout) were not resolved on servers that pass `PATH_INFO` (PHP's own
     server, some FastCGI set-ups), so the Arabic and French receipt pages

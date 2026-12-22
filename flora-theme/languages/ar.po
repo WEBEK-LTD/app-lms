@@ -14033,3 +14033,9 @@ msgstr "عيد الشباب"
 #: inc/modules/festive/settings.php:299
 msgid "Unity Day"
 msgstr "عيد الوحدة"
+
+msgid "Open Flora Admin first"
+msgstr "افتح Flora Admin أولًا"
+
+msgid "After signing in, and when wp-admin is opened, the shop’s managers land here. The WordPress dashboard stays one click away in the WordPress menu."
+msgstr "بعد تسجيل الدخول، وعند فتح wp-admin، يصل مديرو المتجر إلى هنا مباشرة. ولوحة تحكم ووردبريس تبقى على بُعد نقرة من قائمة ووردبريس."

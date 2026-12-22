@@ -53,7 +53,7 @@ function yf_mk_field( array $f, array $item ) {
 	$id   = 'yf-mk-' . preg_replace( '/[^a-z0-9_-]/i', '-', (string) $key );
 	$name = yf_mk_name( $key );
 	$val  = array_key_exists( $key, $item ) ? $item[ $key ] : $f['default'];
-	$wide = $f['wide'] || in_array( $type, array( 'rows', 'i18n_area', 'posts', 'note', 'cats', 'multi' ), true );
+	$wide = $f['wide'] || in_array( $type, array( 'rows', 'i18n_area', 'posts', 'note', 'cats', 'multi', 'look' ), true );
 	$aria = ' aria-label="' . esc_attr( wp_strip_all_tags( $f['label'] ) ) . '"';
 	$ph   = '' !== $f['placeholder'] ? ' placeholder="' . esc_attr( $f['placeholder'] ) . '"' : '';
 	$show = '';
@@ -79,6 +79,13 @@ function yf_mk_field( array $f, array $item ) {
 			echo '<div class="yl-seg" role="radiogroup"' . $aria . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			foreach ( (array) $f['options'] as $ov => $ol ) {
 				echo '<label><input type="radio" name="' . esc_attr( $name ) . '" value="' . esc_attr( $ov ) . '"' . checked( (string) $val, (string) $ov, false ) . '><span>' . esc_html( $ol ) . '</span></label>';
+			}
+			echo '</div>';
+			break;
+		case 'look':
+			echo '<div class="yf-mk-looks" role="radiogroup"' . $aria . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			foreach ( (array) $f['options'] as $ov => $ol ) {
+				echo '<label class="yf-mk-look"><input type="radio" name="' . esc_attr( $name ) . '" value="' . esc_attr( $ov ) . '"' . checked( (string) $val, (string) $ov, false ) . '><span class="yf-mk-look__pic yf-mk-look__pic--' . esc_attr( $ov ) . '" aria-hidden="true"><i></i><b></b></span><span class="yf-mk-look__t">' . esc_html( $ol ) . '</span></label>';
 			}
 			echo '</div>';
 			break;
@@ -317,6 +324,7 @@ function yf_mk_field_clean( array $f, $raw ) {
 			return ( ( $f['step'] ?? '' ) === '1' || 'number' === $type && ! isset( $f['step'] ) ) ? (int) round( $n ) : $n;
 		case 'select':
 		case 'seg':
+		case 'look':
 			$opts = array_map( 'strval', array_keys( (array) ( $f['options'] ?? array() ) ) );
 			if ( in_array( (string) $raw, $opts, true ) ) {
 				return (string) $raw;

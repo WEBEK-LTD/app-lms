@@ -3,7 +3,7 @@
  * Demo import, marketing samples (only when the marketing module is there):
  * two WooCommerce coupons, a flash sale on four rose bouquets for seven
  * days, a free gift over 500 MAD, a set of paid add-ons, one offer of each
- * kind, a welcome popup and an exit popup with a code.
+ * kind, a welcome popup and an exit popup with a code, both switched off until the shop switches them on.
  *
  * Items get fixed ids starting with "demo_" so a second import replaces
  * them instead of adding copies, and removal takes out only those.
@@ -218,7 +218,7 @@ function yf_demo_import_marketing() {
 	$p                                  = isset( $t['popups'] ) && is_array( $t['popups'] ) ? $t['popups'] : array();
 	$items['popups']['demo_pop_welcome'] = array_merge(
 		array(
-			'enabled'   => true,
+			'enabled'   => false,
 			'title'     => 'Welcome letter (demo)',
 			'type'      => 'newsletter',
 			'layout'    => 'modal',
@@ -238,7 +238,7 @@ function yf_demo_import_marketing() {
 	);
 	$items['popups']['demo_pop_exit']    = array_merge(
 		array(
-			'enabled'   => true,
+			'enabled'   => false,
 			'title'     => 'Basket reminder with BOUQUET50 (demo)',
 			'type'      => 'exit_cart',
 			'layout'    => 'side',

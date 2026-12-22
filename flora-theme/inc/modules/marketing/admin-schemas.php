@@ -359,8 +359,9 @@ function yf_mk_schema( $type, $kind = '' ) {
 			$layouts = array(
 				'modal'     => __( 'Centred', 'yalla-flora' ),
 				'side'      => __( 'Side panel', 'yalla-flora' ),
-				'bar'       => __( 'Bottom bar', 'yalla-flora' ),
 				'editorial' => __( 'Full screen', 'yalla-flora' ),
+				'corner'    => __( 'Corner card', 'yalla-flora' ),
+				'bar'       => __( 'Bottom bar', 'yalla-flora' ),
 			);
 			foreach ( yf_popup_types() as $k => $t ) {
 				$types[ $k ] = $t[0];
@@ -375,13 +376,16 @@ function yf_mk_schema( $type, $kind = '' ) {
 					'fields' => array(
 						array( 'key' => 'title', 'type' => 'text', 'label' => __( 'Internal name', 'yalla-flora' ), 'desc' => __( 'Only you see it.', 'yalla-flora' ) ),
 						array( 'key' => 'type', 'type' => 'select', 'label' => __( 'Type', 'yalla-flora' ), 'options' => $types, 'default' => 'promo' ),
-						array( 'key' => 'layout', 'type' => 'seg', 'label' => __( 'Layout', 'yalla-flora' ), 'options' => $layouts, 'default' => 'modal' ),
-						array( 'key' => 'image', 'type' => 'image', 'label' => __( 'Photo', 'yalla-flora' ), 'desc' => __( 'Portrait works best; the full-screen layout sets it in an arch.', 'yalla-flora' ) ),
-						array( 'key' => 'eyebrow', 'type' => 'i18n', 'label' => __( 'Small line above', 'yalla-flora' ), 'placeholder' => __( 'No. 01 — For first orders', 'yalla-flora' ) ),
-						array( 'key' => 'heading', 'type' => 'i18n', 'label' => __( 'Heading', 'yalla-flora' ), 'desc' => __( 'One word in {braces} for the italic accent.', 'yalla-flora' ), 'placeholder' => __( 'A little {welcome}', 'yalla-flora' ) ),
-						array( 'key' => 'text', 'type' => 'i18n_area', 'label' => __( 'Text', 'yalla-flora' ), 'rows' => 3 ),
-						array( 'key' => 'button', 'type' => 'i18n', 'label' => __( 'Button', 'yalla-flora' ), 'placeholder' => __( 'See the bouquets', 'yalla-flora' ) ),
-						array( 'key' => 'url', 'type' => 'url', 'label' => __( 'Button link', 'yalla-flora' ), 'show' => array( 'type', array( 'promo', 'announcement' ) ) ),
+						array( 'key' => 'layout', 'type' => 'look', 'label' => __( 'Layout', 'yalla-flora' ), 'options' => $layouts, 'default' => 'modal' ),
+						array( 'key' => 'image', 'type' => 'image', 'label' => __( 'Photo', 'yalla-flora' ), 'desc' => __( 'Your ad or your own photo; portrait works best. Without one, your flowers stand there.', 'yalla-flora' ), 'show' => array( 'type', array( 'ad', 'promo', 'coupon', 'newsletter', 'announcement', 'exit_cart' ) ) ),
+						array( 'key' => 'image_m', 'type' => 'image', 'label' => __( 'Photo for phones', 'yalla-flora' ), 'desc' => __( 'Optional, taller than wide. Empty: the same picture.', 'yalla-flora' ), 'show' => array( 'type', array( 'ad' ) ) ),
+						array( 'key' => 'art', 'type' => 'seg', 'label' => __( 'Without a photo', 'yalla-flora' ), 'options' => array( 'auto' => __( 'Your flowers', 'yalla-flora' ), 'none' => __( 'Words only', 'yalla-flora' ) ), 'default' => 'auto', 'show' => array( 'type', array( 'promo', 'coupon', 'newsletter', 'announcement', 'exit_cart', 'app' ) ) ),
+						array( 'key' => 'flower', 'type' => 'posts', 'max' => 1, 'label' => __( 'Which flowers', 'yalla-flora' ), 'desc' => __( 'Empty: your best seller.', 'yalla-flora' ), 'show' => array( 'type', array( 'promo', 'coupon', 'newsletter', 'announcement', 'app' ) ) ),
+						array( 'key' => 'eyebrow', 'type' => 'i18n', 'label' => __( 'Small line above', 'yalla-flora' ), 'placeholder' => __( 'No. 01 — For first orders', 'yalla-flora' ), 'show' => array( 'type', array( 'promo', 'sale', 'coupon', 'newsletter', 'announcement', 'exit_cart', 'app' ) ) ),
+						array( 'key' => 'heading', 'type' => 'i18n', 'label' => __( 'Heading', 'yalla-flora' ), 'desc' => __( 'Words in {braces} stand out. For a picture ad this is what screen readers say.', 'yalla-flora' ), 'placeholder' => __( 'A little {welcome}', 'yalla-flora' ) ),
+						array( 'key' => 'text', 'type' => 'i18n_area', 'label' => __( 'Text', 'yalla-flora' ), 'rows' => 3, 'show' => array( 'type', array( 'promo', 'sale', 'coupon', 'newsletter', 'announcement', 'exit_cart', 'app' ) ) ),
+						array( 'key' => 'button', 'type' => 'i18n', 'label' => __( 'Button', 'yalla-flora' ), 'placeholder' => __( 'See the bouquets', 'yalla-flora' ), 'show' => array( 'type', array( 'promo', 'sale', 'coupon', 'newsletter', 'announcement', 'exit_cart' ) ) ),
+						array( 'key' => 'url', 'type' => 'url', 'label' => __( 'Link', 'yalla-flora' ), 'show' => array( 'type', array( 'promo', 'sale', 'announcement', 'ad' ) ) ),
 						array( 'key' => 'products', 'type' => 'posts', 'label' => __( 'Bouquets', 'yalla-flora' ), 'max' => 4, 'show' => array( 'type', array( 'sale' ) ) ),
 					),
 				),
@@ -586,6 +590,12 @@ function yf_mk_problems( $type, array $item ) {
 			}
 			if ( 'sale' === $item['type'] && empty( $item['products'] ) ) {
 				$p[] = __( 'Choose the bouquets to show.', 'yalla-flora' );
+			}
+			if ( 'ad' === $item['type'] && empty( $item['image'] ) ) {
+				$p[] = __( 'Choose the picture of your ad.', 'yalla-flora' );
+			}
+			if ( 'app' === $item['type'] && function_exists( 'yf_app_has_store' ) && ! yf_app_has_store() ) {
+				$p[] = __( 'It shows once the app has a store link: Flora Admin › App.', 'yalla-flora' );
 			}
 			if ( in_array( 'ids', (array) $item['pages'], true ) && empty( $item['page_ids'] ) && ! in_array( 'all', (array) $item['pages'], true ) ) {
 				$p[] = __( 'Choose the pages, or another place to show it.', 'yalla-flora' );

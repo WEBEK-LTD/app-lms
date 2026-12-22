@@ -1,8 +1,8 @@
 <?php
 /**
  * Popups: promo, sale, coupon reveal (email or WhatsApp capture), newsletter,
- * announcement and exit-intent cart reminder, in four layouts (centred modal,
- * side panel, bottom bar, full-screen editorial).
+ * announcement, exit-intent cart reminder and the shop's app, in five layouts
+ * (centred modal, side panel, bottom bar, corner card, full screen).
  *
  * The server decides what may show on this page (schedule, pages, language,
  * signed in or out, cart value); the browser decides when (delay, scroll,
@@ -25,11 +25,13 @@ defined( 'ABSPATH' ) || exit;
 function yf_popup_types() {
 	return array(
 		'promo'        => array( __( 'Promotion', 'yalla-flora' ), __( 'A photo, a heading, a few words and a button.', 'yalla-flora' ), 'image' ),
+		'ad'           => array( __( 'Picture ad', 'yalla-flora' ), __( 'Your finished artwork; the whole picture is the link.', 'yalla-flora' ), 'sparkles' ),
 		'sale'         => array( __( 'Sale picks', 'yalla-flora' ), __( 'Two to four bouquets with their prices.', 'yalla-flora' ), 'shopping-bag' ),
 		'coupon'       => array( __( 'Coupon reveal', 'yalla-flora' ), __( 'Email or WhatsApp number in exchange for a code.', 'yalla-flora' ), 'ticket' ),
 		'newsletter'   => array( __( 'Newsletter', 'yalla-flora' ), __( 'Collect emails for the seasonal letter.', 'yalla-flora' ), 'mail' ),
 		'announcement' => array( __( 'Announcement', 'yalla-flora' ), __( 'Opening hours, Mother’s Day cut-off, a new atelier.', 'yalla-flora' ), 'megaphone' ),
 		'exit_cart'    => array( __( 'Basket reminder', 'yalla-flora' ), __( 'When a visitor is leaving with flowers in the basket.', 'yalla-flora' ), 'bell-ring' ),
+		'app'          => array( __( 'Our app', 'yalla-flora' ), __( 'The app on a phone, with its store buttons.', 'yalla-flora' ), 'smartphone' ),
 	);
 }
 
@@ -49,6 +51,9 @@ function yf_popup_normalize( array $p ) {
 			'type'         => 'promo',
 			'layout'       => 'modal',
 			'image'        => 0,
+			'image_m'      => 0,
+			'art'          => 'auto',
+			'flower'       => array(),
 			'eyebrow'      => array(),
 			'heading'      => array(),
 			'text'         => array(),
@@ -80,11 +85,14 @@ function yf_popup_normalize( array $p ) {
 		)
 	);
 	$p['type']     = array_key_exists( $p['type'], yf_popup_types() ) ? $p['type'] : 'promo';
-	$p['layout']   = in_array( $p['layout'], array( 'modal', 'side', 'bar', 'editorial' ), true ) ? $p['layout'] : 'modal';
+	$p['layout']   = in_array( $p['layout'], array( 'modal', 'side', 'bar', 'corner', 'editorial' ), true ) ? $p['layout'] : 'modal';
+	$p['art']      = 'none' === $p['art'] ? 'none' : 'auto';
+	$p['flower']   = array_slice( array_values( array_filter( array_map( 'absint', (array) $p['flower'] ) ) ), 0, 1 );
 	$p['products'] = array_slice( array_values( array_filter( array_map( 'absint', (array) $p['products'] ) ) ), 0, 4 );
 	$p['page_ids'] = array_values( array_filter( array_map( 'absint', (array) $p['page_ids'] ) ) );
 	$p['coupon']   = array_slice( array_values( array_filter( array_map( 'absint', (array) $p['coupon'] ) ) ), 0, 1 );
 	$p['image']    = absint( $p['image'] );
+	$p['image_m']  = absint( $p['image_m'] );
 	$p['delay']    = max( 0, (int) $p['delay'] );
 	$p['scroll']   = min( 100, max( 0, (int) $p['scroll'] ) );
 	$p['days']     = max( 1, (int) $p['days'] );
@@ -149,6 +157,12 @@ function yf_popup_eligible( array $p ) {
 	}
 	if ( 'sale' === $p['type'] && ! yf_popup_products( $p ) ) {
 		return false;
+	}
+	if ( 'ad' === $p['type'] && ! wp_attachment_is_image( $p['image'] ) ) {
+		return false;
+	}
+	if ( 'app' === $p['type'] && ( ! function_exists( 'yf_app_has_store' ) || ! yf_app_has_store() ) ) {
+		return false; // No store to send anyone to yet.
 	}
 	/**
 	 * Whether a popup may show on this page.
@@ -273,7 +287,7 @@ function yf_popup_config( array $p, $preview = false ) {
 		'days'      => $p['days'],
 		'devices'   => array_values( (array) $p['devices'] ),
 		'visitor'   => $p['visitor'],
-		'modal'     => 'bar' !== $p['layout'],
+		'modal'     => yf_popup_is_modal( $p ),
 		'preview'   => (bool) $preview,
 		'added'     => (bool) did_action( 'woocommerce_add_to_cart' ),
 		'capture'   => yf_popup_captures( $p ) ? $p['capture'] : '',

@@ -64,9 +64,8 @@ and offers must come from the shop's real data and never be typed in.
    patterns and no dark bands. The tones of the older Majorelle sections were moved to light.
 10. **Short desktop screens** (height 1000 px or less) use smaller hero thumbnails that
     start higher up, so they never overlap the lede.
-11. **Popups wait.** On Majorelle a timed popup opens after 25 seconds at the earliest,
-    even when Marketing sets less, and a scroll popup after 50% of the page. The page
-    behind is lightly blurred, not darkened.
+11. **Popups open when the shop says.** The seconds or the scroll set in Marketing › Popups
+    are kept as they are. The page behind is lightly blurred, not darkened.
 12. **Basket add-ons.** On wide screens the basket panel suggests two or three gift
     add-ons that are not already in it. They come from the add-on category set in
     Design › Majorelle.

@@ -818,31 +818,6 @@ html[dir="rtl"] .rb-pill { padding: 6px 22px 6px 6px; }
 .rb-sgrid .rb-card { width: auto; }
 
 /* ================================================================== */
-/* Popups: paper and satin, over a light blurred page                  */
-/* ================================================================== */
-.rb .yf-mk-pop__scrim { background: rgba(246, 242, 250, .55) !important; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-.rb .yf-mk-pop__box { background: var(--rb-paper) !important; color: var(--rb-ink) !important; border-radius: 14px !important; border: 0 !important; box-shadow: 0 50px 100px rgba(43, 22, 51, .2) !important; overflow: hidden; }
-.rb .yf-mk-pop__box::after { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(43, 22, 51, .08); border-radius: 6px; pointer-events: none; }
-.rb .yf-mk-pop__box::before { content: ""; position: absolute; z-index: 3; left: -48px; top: 26px; width: 190px; height: 24px; background: var(--rb-satin); transform: rotate(-45deg); box-shadow: var(--rb-glow); pointer-events: none; }
-html[dir="rtl"] .rb .yf-mk-pop__box::before { left: auto; right: -48px; transform: rotate(45deg); }
-.rb .yf-mk-pop--bar .yf-mk-pop__box::before { display: none; }
-.rb .yf-mk-pop__x { z-index: 4; background: #fff !important; border-radius: 50% !important; color: var(--rb-ink) !important; box-shadow: 0 8px 16px rgba(43, 22, 51, .12); }
-.rb .yf-mk-pop__body { position: relative; z-index: 2; }
-.rb .yf-mk-pop .yf-eyebrow { font: 600 11.5px var(--rb-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--rb-ink2) !important; }
-html[dir="rtl"] .rb .yf-mk-pop .yf-eyebrow { letter-spacing: 0; text-transform: none; font-size: 13px; }
-.rb .yf-mk-pop__h { font: 400 clamp(34px, 4vw, 50px)/1.02 var(--rb-serif) !important; letter-spacing: -.025em; color: var(--rb-ink) !important; }
-.rb .yf-mk-pop__h em, .rb .yf-mk-pop__h .yf-accent { font-style: italic; color: var(--rb-apricot-deep) !important; }
-html[dir="rtl"] .rb .yf-mk-pop__h { font-weight: 700 !important; letter-spacing: 0; line-height: 1.3 !important; }
-html[dir="rtl"] .rb .yf-mk-pop__h em { font-style: normal; }
-.rb .yf-mk-pop__text { color: var(--rb-ink2) !important; }
-.rb .yf-mk-pop .yf-input { background: #fff !important; border: 1px solid var(--rb-hair) !important; border-radius: 40px !important; min-height: 54px; }
-.rb .yf-mk-pop .yf-btn--primary, .rb .yf-mk-pop .yf-btn--dark, .rb .yf-mk-pop button[type="submit"] { background: var(--rb-ink) !important; color: #fff !important; border: 0 !important; border-radius: 40px !important; min-height: 54px; }
-.rb .yf-mk-pop__media img { border-radius: 200px 26px 200px 26px; }
-.rb .yf-mk-pop:not([hidden]) .yf-mk-pop__box { animation: rb-pop-in .7s var(--rb-spring) both; }
-@keyframes rb-pop-in { from { opacity: 0; transform: translateY(24px) scale(.94) rotate(-1.5deg); } }
-.rb .yf-mk-pop__picks img { border-radius: 60px 12px 60px 12px; }
-
-/* ================================================================== */
 /* Marketing pieces: paper and satin (banners, tickets, meters, notes) */
 /* ================================================================== */
 
@@ -985,11 +960,10 @@ html[dir="rtl"] .rb .yf-mk-goal.is-done .yf-mk-goal__text { font-style: normal; 
 	.rb-404__loose { width: 150px; height: 120px; bottom: 0; }
 	.rb-sgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; }
 	.rb-sgrid .rb-card__leaf { height: 220px; }
-	.rb .yf-mk-pop__box::before, html[dir="rtl"] .rb .yf-mk-pop__box::before { left: 0; right: 0; top: 0; width: auto; height: 8px; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.rb-pd__leaf, .rb-pd__img, .rb-for, .rb-gift, .rb-bk__item, .rb-adtag, .rb-adtag.is-hung, .rb-ty__item, .rb-ty__knot, .rb-post, .rb-in__leaf, .rb .yf-mk-pop__box { animation: none !important; }
+	.rb-pd__leaf, .rb-pd__img, .rb-for, .rb-gift, .rb-bk__item, .rb-adtag, .rb-adtag.is-hung, .rb-ty__item, .rb-ty__knot, .rb-post, .rb-in__leaf { animation: none !important; }
 	.rb-ty__band, .rb-ty__bow { display: none; }
 	.rb-ty__no, .rb-ty__d { filter: none !important; opacity: 1 !important; }
 	.rb-adtag.rb-hang-wait { opacity: 1; transform: none; }

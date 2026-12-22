@@ -94,6 +94,7 @@ add_action(
 							array(
 								'title'  => __( 'Flora Admin', 'yalla-flora' ),
 								'fields' => array(
+									array( 'key' => 'admin.first', 'type' => 'toggle', 'label' => __( 'Open Flora Admin first', 'yalla-flora' ), 'desc' => __( 'After signing in, and when wp-admin is opened, the shop’s managers land here. The WordPress dashboard stays one click away in the WordPress menu.', 'yalla-flora' ) ),
 									array(
 										'key'     => 'admin.theme',
 										'type'    => 'seg',

@@ -4,8 +4,10 @@
  * is open (modal layouts), closes it with Esc, the × or the scrim, and
  * remembers how often it may show.
  *
- * Layouts: modal (centred card), side (panel from the inline end), bar
- * (bottom bar, not modal), editorial (full screen, arched photo).
+ * Layouts: modal (centred card), side (panel from the inline end), editorial
+ * (full screen, two halves), corner (small card) and bar (bottom bar); the
+ * last two leave the page free. Without a photo the shop's own flowers stand
+ * in it (popup-art.php). Styles and motion: assets/css/popups.css.
  *
  * @package YallaFlora
  *
@@ -19,7 +21,7 @@ $yf_preview = ! empty( $args['preview'] );
 $yf_id      = 'yf-pop-' . sanitize_key( $yf_p['id'] );
 $yf_type    = $yf_p['type'];
 $yf_layout  = $yf_p['layout'];
-$yf_modal   = 'bar' !== $yf_layout;
+$yf_modal   = yf_popup_is_modal( $yf_p );
 $yf_kinds   = yf_popup_types();
 $yf_eyebrow = yf_pick( $yf_p['eyebrow'] );
 $yf_head    = yf_marketing_t( $yf_p['heading'], $yf_kinds[ $yf_type ][0] );
@@ -30,9 +32,9 @@ $yf_cart    = 'exit_cart' === $yf_type ? yf_marketing_cart() : null;
 if ( 'exit_cart' === $yf_type && ( ! $yf_cart || $yf_cart->is_empty() ) && ! $yf_preview ) {
 	return;
 }
-$yf_img = $yf_p['image'] ? wp_get_attachment_image(
+$yf_img = $yf_p['image'] && ! in_array( $yf_type, array( 'sale', 'app', 'ad' ), true ) ? wp_get_attachment_image(
 	$yf_p['image'],
-	'editorial' === $yf_layout ? 'yf-arch' : 'large',
+	'large',
 	false,
 	array(
 		'class'   => 'yf-mk-pop__img',
@@ -40,15 +42,35 @@ $yf_img = $yf_p['image'] ? wp_get_attachment_image(
 		'loading' => 'lazy',
 	)
 ) : '';
+$yf_art = '' === $yf_img ? yf_popup_art( $yf_p ) : '';
+$yf_has = ( $yf_img ? ' has-media' : '' ) . ( '' !== $yf_art ? ' has-art' : '' );
 ?>
-<div class="yf-mk-pop yf-mk-pop--<?php echo esc_attr( $yf_layout ); ?> yf-mk-pop--<?php echo esc_attr( str_replace( '_', '-', $yf_type ) ); ?><?php echo $yf_img ? ' has-media' : ''; ?>" id="<?php echo esc_attr( $yf_id ); ?>" data-yf-pop="<?php echo esc_attr( (string) wp_json_encode( yf_popup_config( $yf_p, $yf_preview ) ) ); ?>"<?php echo $yf_preview && 'coupon' === $yf_type ? ' data-yf-sample="' . esc_attr( yf_popup_sample_code( $yf_p ) ) . '"' : ''; ?> hidden>
+<div class="yf-mk-pop yf-mk-pop--<?php echo esc_attr( $yf_layout ); ?> yf-mk-pop--<?php echo esc_attr( str_replace( '_', '-', $yf_type ) ); ?><?php echo esc_attr( $yf_has ); ?>" id="<?php echo esc_attr( $yf_id ); ?>" data-yf-pop="<?php echo esc_attr( (string) wp_json_encode( yf_popup_config( $yf_p, $yf_preview ) ) ); ?>"<?php echo $yf_preview && 'coupon' === $yf_type ? ' data-yf-sample="' . esc_attr( yf_popup_sample_code( $yf_p ) ) . '"' : ''; ?> hidden>
 	<?php if ( $yf_modal ) : ?>
 		<div class="yf-mk-pop__scrim" data-yf-pop-close></div>
 	<?php endif; ?>
 	<div class="yf-mk-pop__box" role="dialog" aria-modal="<?php echo $yf_modal ? 'true' : 'false'; ?>" aria-labelledby="<?php echo esc_attr( $yf_id ); ?>-h" tabindex="-1">
+		<?php if ( 'ad' === $yf_type ) : ?>
+			<?php $yf_go = '' !== $yf_p['url'] ? $yf_p['url'] : ''; ?>
+			<<?php echo $yf_go ? 'a href="' . esc_url( $yf_go ) . '" data-yf-pop-cta' : 'span'; ?> class="yf-mk-pop__ad">
+				<picture>
+					<?php if ( $yf_p['image_m'] ) : ?>
+						<source media="(max-width:760px)" srcset="<?php echo esc_url( (string) wp_get_attachment_image_url( $yf_p['image_m'], 'large' ) ); ?>">
+					<?php endif; ?>
+					<?php echo wp_get_attachment_image( $yf_p['image'], 'full', false, array( 'alt' => trim( str_replace( array( '{', '}' ), '', $yf_head ) ), 'loading' => 'lazy' ) ); ?>
+				</picture>
+			</<?php echo $yf_go ? 'a' : 'span'; ?>>
+			<h2 class="yf-mk-sr" id="<?php echo esc_attr( $yf_id ); ?>-h"><?php echo esc_html( trim( str_replace( array( '{', '}' ), '', $yf_head ) ) ); ?></h2>
+			<button class="yf-icon-btn yf-mk-pop__x" type="button" data-yf-pop-close aria-label="<?php esc_attr_e( 'Close', 'yalla-flora' ); ?>"><?php yf_e_icon( 'close', 20 ); ?></button>
+	</div>
+</div>
+			<?php
+			return;
+		endif;
+		?>
 		<button class="yf-icon-btn yf-mk-pop__x" type="button" data-yf-pop-close aria-label="<?php esc_attr_e( 'Close', 'yalla-flora' ); ?>"><?php yf_e_icon( 'close', 20 ); ?></button>
-		<?php if ( $yf_img ) : ?>
-			<div class="yf-mk-pop__media<?php echo 'editorial' === $yf_layout ? ' yf-arch' : ''; ?>"><?php echo wp_kses_post( $yf_img ); ?></div>
+		<?php if ( $yf_img || '' !== $yf_art ) : ?>
+			<div class="yf-mk-pop__media"><?php echo '' !== $yf_art ? $yf_art : wp_kses_post( $yf_img ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built and escaped by yf_popup_art(). ?></div>
 		<?php endif; ?>
 		<div class="yf-mk-pop__body">
 			<div class="yf-mk-pop__main" data-yf-pop-main>
@@ -65,7 +87,7 @@ $yf_img = $yf_p['image'] ? wp_get_attachment_image(
 						<?php foreach ( yf_popup_products( $yf_p ) as $yf_prod ) : ?>
 							<li>
 								<a class="yf-mk-pop__pick" href="<?php echo esc_url( $yf_prod->get_permalink() ); ?>" data-yf-pop-cta>
-									<span class="yf-mk-pop__pick-img"><?php echo wp_kses_post( $yf_prod->get_image( 'woocommerce_thumbnail', array( 'alt' => $yf_prod->get_name(), 'loading' => 'lazy' ) ) ); ?></span>
+									<span class="yf-mk-pop__pick-img" aria-hidden="true"><?php echo wp_kses_post( yf_popup_flower_img( $yf_prod->get_id(), 'sm' ) ); ?></span>
 									<span class="yf-mk-pop__pick-name"><?php echo esc_html( $yf_prod->get_name() ); ?></span>
 									<span class="yf-price"><?php echo wp_kses_post( $yf_prod->get_price_html() ); ?></span>
 								</a>
@@ -131,9 +153,18 @@ $yf_img = $yf_p['image'] ? wp_get_attachment_image(
 						<a class="yf-btn yf-btn--primary" href="<?php echo esc_url( function_exists( 'wc_get_checkout_url' ) ? wc_get_checkout_url() : home_url( '/' ) ); ?>" data-yf-pop-cta><?php echo esc_html( '' !== trim( $yf_button ) ? $yf_button : __( 'Finish my order', 'yalla-flora' ) ); ?></a>
 						<a class="yf-btn yf-btn--link" href="<?php echo esc_url( function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/' ) ); ?>" data-yf-pop-cta><?php esc_html_e( 'See my basket', 'yalla-flora' ); ?></a>
 					</div>
+				<?php elseif ( 'app' === $yf_type ) : ?>
+					<div class="yf-mk-pop__actions yf-mk-pop__app">
+						<?php if ( function_exists( 'yf_app_store_buttons' ) ) : ?>
+							<?php echo yf_app_store_buttons( array( 'class' => 'yf-mk-pop__stores' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by yf_app_store_buttons(). ?>
+						<?php endif; ?>
+						<?php if ( function_exists( 'yf_app_qr_svg' ) && function_exists( 'yf_app_url' ) ) : ?>
+							<span class="yf-mk-pop__qr" role="img" aria-label="<?php esc_attr_e( 'Scan with your phone’s camera', 'yalla-flora' ); ?>"><?php echo yf_app_qr_svg( yf_app_url() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built and escaped by yf_app_qr_svg(). ?></span>
+						<?php endif; ?>
+					</div>
 				<?php elseif ( '' !== trim( $yf_button ) && '' !== $yf_p['url'] ) : ?>
 					<div class="yf-mk-pop__actions">
-						<a class="yf-btn <?php echo 'bar' === $yf_layout ? 'yf-btn--dark yf-btn--sm' : 'yf-btn--primary'; ?>" href="<?php echo esc_url( $yf_p['url'] ); ?>" data-yf-pop-cta><?php echo esc_html( $yf_button ); ?></a>
+						<a class="yf-btn <?php echo 'bar' === $yf_layout ? 'yf-btn--primary yf-btn--sm' : 'yf-btn--primary'; ?>" href="<?php echo esc_url( $yf_p['url'] ); ?>" data-yf-pop-cta><?php echo esc_html( $yf_button ); ?></a>
 					</div>
 				<?php endif; ?>
 			</div>
@@ -151,5 +182,6 @@ $yf_img = $yf_p['image'] ? wp_get_attachment_image(
 				</div>
 			<?php endif; ?>
 		</div>
+		<span class="yf-mk-pop__fx" aria-hidden="true"><i></i><i></i><i></i></span>
 	</div>
 </div>

@@ -182,10 +182,8 @@
     window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { pop.classList.add('is-open'); }); });
     var box = pop.querySelector('.yf-mk-pop__box');
     window.setTimeout(function () {
-      if (cfg.modal) {
-        var f = focusables(box).filter(function (el) { return !el.matches('.yf-mk-pop__x'); });
-        (f[0] || box).focus({ preventScroll: true });
-      }
+      // The dialog itself takes the focus: a field would open a phone's keyboard over it.
+      if (cfg.modal) box.focus({ preventScroll: true });
     }, reduced ? 0 : 60);
     if (!cfg.preview) {
       var mem = readJSON('l', 'yf_pop_' + cfg.id, {});
@@ -264,6 +262,7 @@
       }
       if (main) main.hidden = true;
       done.hidden = false;
+      pop.classList.add('is-done');
       done.focus({ preventScroll: true });
     };
     if (cfg.preview) { showDone({ coupon: pop.getAttribute('data-yf-sample') || '' }); return; }
@@ -348,7 +347,7 @@
     var f = focusables(openPop.querySelector('.yf-mk-pop__box'));
     if (!f.length) { e.preventDefault(); return; }
     var first = f[0], last = f[f.length - 1];
-    if (e.shiftKey && doc.activeElement === first) { e.preventDefault(); last.focus(); }
+    if (e.shiftKey && (doc.activeElement === first || doc.activeElement === openPop.querySelector('.yf-mk-pop__box'))) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && doc.activeElement === last) { e.preventDefault(); first.focus(); }
     else if (!openPop.contains(doc.activeElement)) { e.preventDefault(); first.focus(); }
   });

@@ -132,6 +132,52 @@ function yf_admin_menu() {
 add_action( 'admin_menu', 'yf_admin_menu' );
 
 /**
+ * Whether this user lands on Flora Admin rather than the WordPress dashboard.
+ *
+ * @param WP_User|null $user User (the current one when null).
+ * @return bool
+ */
+function yf_admin_lands_here( $user = null ) {
+	$user = $user instanceof WP_User ? $user : wp_get_current_user();
+	return $user->exists() && user_can( $user, 'edit_theme_options' ) && (bool) yf_opt( 'admin.first', true );
+}
+
+/**
+ * After signing in to wp-admin: Flora Admin, unless a page was asked for.
+ *
+ * @param string           $to        Where WordPress would go.
+ * @param string           $requested The redirect_to of the sign-in form.
+ * @param WP_User|WP_Error $user      The user signing in.
+ * @return string
+ */
+function yf_admin_login_redirect( $to, $requested, $user ) {
+	if ( ! $user instanceof WP_User || ! yf_admin_lands_here( $user ) ) {
+		return $to;
+	}
+	$home = array( '', untrailingslashit( admin_url() ), untrailingslashit( admin_url( 'index.php' ) ) );
+	return in_array( untrailingslashit( (string) $requested ), $home, true ) ? yf_admin_url() : $to;
+}
+add_filter( 'login_redirect', 'yf_admin_login_redirect', 20, 3 );
+
+/**
+ * Opening wp-admin from outside it (a bookmark, the admin bar on the shop,
+ * the sign-in page) lands on Flora Admin. The Dashboard link inside wp-admin
+ * still opens the WordPress dashboard.
+ */
+function yf_admin_dashboard_redirect() {
+	if ( wp_doing_ajax() || ! yf_admin_lands_here() || isset( $_GET['yf_wp'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only switch.
+		return;
+	}
+	$from = (string) wp_get_raw_referer();
+	if ( '' !== $from && 0 === strpos( $from, admin_url() ) && false === strpos( $from, 'wp-login.php' ) ) {
+		return;
+	}
+	wp_safe_redirect( yf_admin_url() );
+	exit;
+}
+add_action( 'load-index.php', 'yf_admin_dashboard_redirect' );
+
+/**
  * The current view and tab, checked against what is registered.
  *
  * @return array{0:string,1:array,2:string}
@@ -279,7 +325,7 @@ function yf_admin_page() {
 			<?php endif; ?>
 			<a href="<?php echo esc_url( admin_url( 'edit.php?post_type=page' ) ); ?>"><?php yf_ui_e_icon( 'file-text', 17 ); ?><?php esc_html_e( 'Pages', 'yalla-flora' ); ?></a>
 			<a href="<?php echo esc_url( admin_url( 'nav-menus.php' ) ); ?>"><?php yf_ui_e_icon( 'list', 17 ); ?><?php esc_html_e( 'Menus', 'yalla-flora' ); ?></a>
-			<a href="<?php echo esc_url( admin_url( 'index.php' ) ); ?>"><?php yf_ui_e_icon( 'arrow-left', 17, 'yl-flip' ); ?><?php esc_html_e( 'WordPress dashboard', 'yalla-flora' ); ?></a>
+			<a href="<?php echo esc_url( admin_url( 'index.php?yf_wp=1' ) ); ?>"><?php yf_ui_e_icon( 'arrow-left', 17, 'yl-flip' ); ?><?php esc_html_e( 'WordPress dashboard', 'yalla-flora' ); ?></a>
 			<div class="foot">
 				<?php
 				$dot  = 'active' === $state ? '' : ( 'grace' === $state ? 'w' : 'b' );

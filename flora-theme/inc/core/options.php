@@ -47,6 +47,7 @@ function yf_defaults() {
 			'store.host_provider'      => '',
 			'store.messaging_provider' => '',
 			'admin.theme'              => 'dark',
+			'admin.first'              => true,
 			'builders.yalla'           => true,
 			'builders.elementor'       => true,
 			'builders.gutenberg'       => true,

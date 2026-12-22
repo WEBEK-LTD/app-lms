@@ -288,10 +288,9 @@ poppy accents. Every page listed in `HERBIER.md` is in scope.
 - **Pages and policies:** a table of contents in a glass rail.
 - **404:** an outlined "404" in Syne, with one wilted petal falling and a
   search pill.
-- **Marketing pieces** (popups, banners, offers): glass and poppy. Timed
-  popups never appear on the first screen of a first visit. They wait at
-  least 25 s or 50% scroll, use a light blurred backdrop, and are never a
-  grey dim.
+- **Marketing pieces** (popups, banners, offers): glass and poppy. Popups
+  open exactly when the shop set them to (Marketing › Popups), use a light
+  blurred backdrop, and are never a grey dim.
 
 ## 9. Motion (all of it is required)
 

@@ -851,31 +851,6 @@ function yf_rb_pg_is_wc_page() {
 /* ------------------------------------------------------------------ */
 
 /**
- * A timed popup never shows on the first screen: it waits at least 25
- * seconds, or half of the page scrolled (docs/RUBAN.md §8).
- *
- * @param array $cfg     Browser settings.
- * @param array $p       Popup.
- * @param bool  $preview Admin preview.
- * @return array
- */
-function yf_rb_pg_popup_config( $cfg, $p, $preview ) {
-	if ( $preview ) {
-		return $cfg;
-	}
-	if ( 'delay' === ( $cfg['trigger'] ?? '' ) ) {
-		$cfg['delay'] = max( 25, (int) $cfg['delay'] );
-	} elseif ( 'scroll' === ( $cfg['trigger'] ?? '' ) ) {
-		$cfg['scroll'] = max( 50, (int) $cfg['scroll'] );
-	} elseif ( 'now' === ( $cfg['trigger'] ?? '' ) ) {
-		$cfg['trigger'] = 'delay';
-		$cfg['delay']   = 25;
-	}
-	return $cfg;
-}
-add_filter( 'yf_popup_config', 'yf_rb_pg_popup_config', 20, 3 );
-
-/**
  * Body class for popups: Ruban's paper and satin.
  *
  * @param string[] $c Classes.

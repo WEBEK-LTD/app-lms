@@ -261,6 +261,7 @@ function yf_mk_list_screen( $type ) {
 	$labels = yf_marketing_status_labels();
 	if ( 'popups' === $type ) {
 		yf_mk_subnav( 'popups' );
+		yf_popup_starters_tile();
 	}
 	?>
 	<div class="yl-kpi yf-mk-kpi">

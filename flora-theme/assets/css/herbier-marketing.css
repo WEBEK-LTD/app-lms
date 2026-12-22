@@ -76,20 +76,7 @@ html[lang^="ar"] .hb .yf-mk-addons__h{font-family:var(--hb-sans)!important;font-
 .hb .yf-mk-bundle{border-radius:22px!important;border:1px solid var(--hb-glass-edge)!important;background:var(--hb-glass)!important;box-shadow:none!important}
 .hb .yf-mk-bundle__img,.hb .yf-mk-bundle__img img{border-radius:16px!important}
 
-/* Popups: a glass pane on a light, blurred backdrop */
-.hb .yf-mk-pop__scrim{background:rgba(243,245,239,.5)!important;-webkit-backdrop-filter:blur(12px) saturate(125%);backdrop-filter:blur(12px) saturate(125%)}
-.hb .yf-mk-pop__box{border-radius:30px!important;background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(255,255,255,.72))!important;-webkit-backdrop-filter:var(--hb-glass-blur);backdrop-filter:var(--hb-glass-blur);color:var(--hb-ink)!important;box-shadow:0 40px 90px -40px rgba(30,60,40,.45)!important;border:1px solid var(--hb-glass-edge);overflow:hidden}
-.hb .yf-mk-pop__h{font-family:var(--hb-syne)!important;font-weight:800!important;letter-spacing:-.03em;line-height:1}
-html[lang^="ar"] .hb .yf-mk-pop__h{font-family:var(--hb-sans)!important;font-weight:700!important;letter-spacing:0;line-height:1.3}
-.hb .yf-mk-pop__media,.hb .yf-mk-pop__img,.hb .yf-mk-pop__img img{border-radius:22px!important}
-.hb .yf-mk-pop__img img{mix-blend-mode:multiply}
-.hb .yf-mk-pop__media{background:linear-gradient(180deg,#e7f0f5,#fbe9e1)}
-.hb .yf-mk-pop__x{border-radius:50%!important;background:rgba(255,255,255,.8)!important;color:var(--hb-ink)!important;border:1px solid var(--hb-line)!important}
-.hb .yf-mk-pop__code{border-radius:999px!important;font-family:var(--hb-mono)!important;border:1.5px dashed var(--hb-poppy)!important;background:rgba(255,255,255,.7)!important}
-.hb .yf-mk-pop input[type=email],.hb .yf-mk-pop input[type=tel],.hb .yf-mk-pop input[type=text]{border-radius:999px!important;border:1px solid var(--hb-line)!important;background:rgba(255,255,255,.85)!important;box-shadow:none!important;padding-inline:18px!important}
-.hb .yf-mk-pop .yf-btn--primary,.hb .yf-mk-pop button[type=submit]{background:var(--hb-poppy)!important;color:var(--hb-on-poppy)!important;border-radius:999px!important;font:700 15px var(--hb-sans);text-transform:none;letter-spacing:0;border:0!important}
-.hb .yf-mk-pop--bar .yf-mk-pop__box{border-radius:22px!important;margin:0 12px 12px}
-.hb .yf-mk-pop__pick-img,.hb .yf-mk-pop__pick-img img{border-radius:16px!important}
+/* Popups: css/popups.css */
 .hb .yf-mk-chip{border-radius:999px!important}
 /* No italic accent face in Greenhouse: the offer's words in Manrope, coloured */
 .hb .yf-mk-free,.hb .yf-mk-cd__done,.hb .yf-mk-goal__text,.hb .yf-mk-choose__t small{font-family:var(--hb-sans)!important;font-style:normal!important;font-weight:700}

@@ -13889,3 +13889,9 @@ msgstr "Fête de la Jeunesse"
 #: inc/modules/festive/settings.php:299
 msgid "Unity Day"
 msgstr "Fête de l’Unité"
+
+msgid "Open Flora Admin first"
+msgstr "Ouvrir Flora Admin en premier"
+
+msgid "After signing in, and when wp-admin is opened, the shop’s managers land here. The WordPress dashboard stays one click away in the WordPress menu."
+msgstr "Après la connexion, et à l’ouverture de wp-admin, les gérants de la boutique arrivent ici. Le tableau de bord WordPress reste à un clic dans le menu WordPress."

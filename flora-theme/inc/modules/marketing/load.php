@@ -33,6 +33,7 @@ require $yf_mk_dir . 'flash.php';
 require $yf_mk_dir . 'gifts.php';
 require $yf_mk_dir . 'offers.php';
 require $yf_mk_dir . 'popups.php';
+require $yf_mk_dir . 'popup-art.php';
 require $yf_mk_dir . 'render.php';
 require $yf_mk_dir . 'rest.php';
 if ( is_admin() ) {
@@ -40,6 +41,7 @@ if ( is_admin() ) {
 	require $yf_mk_dir . 'admin-fields.php';
 	require $yf_mk_dir . 'admin-schemas.php';
 	require $yf_mk_dir . 'admin-leads.php';
+	require $yf_mk_dir . 'popup-starters.php';
 }
 unset( $yf_mk_dir );
 
@@ -65,6 +67,23 @@ function yf_marketing_defaults( $d ) {
 add_filter( 'yf_defaults', 'yf_marketing_defaults' );
 
 /**
+ * Is any popup switched on (or being previewed)? Their styles load only then.
+ *
+ * @return bool
+ */
+function yf_popups_any_live() {
+	if ( yf_popup_preview() ) {
+		return true;
+	}
+	foreach ( yf_marketing_items( 'popups' ) as $p ) {
+		if ( yf_marketing_live( yf_popup_normalize( $p ) ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
  * Front-end styles and script.
  */
 function yf_marketing_assets() {
@@ -73,6 +92,9 @@ function yf_marketing_assets() {
 	}
 	$deps = wp_style_is( 'yf-base', 'registered' ) ? array( 'yf-base' ) : array();
 	wp_enqueue_style( 'yf-marketing', yf_asset( 'css/marketing.css' ), $deps, YF_VERSION );
+	if ( yf_popups_any_live() ) {
+		wp_enqueue_style( 'yf-popups', yf_asset( 'css/popups.css' ), array( 'yf-marketing' ), YF_VERSION );
+	}
 	wp_enqueue_script(
 		'yf-marketing',
 		yf_asset( 'js/marketing.js' ),
