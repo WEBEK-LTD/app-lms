@@ -349,8 +349,9 @@ export class FakeGoogle {
   readonly fetch: typeof fetch = async (input, init) => {
     const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
     const headers = new Headers(init?.headers);
-    const text = typeof init?.body === "string" ? init.body : init?.body instanceof URLSearchParams ? init.body.toString() : "";
-    const answer = await this.handle(init?.method ?? "GET", url, headers.get("authorization"), text);
-    return new Response(JSON.stringify(answer.body), { status: answer.status, headers: { "content-type": "application/json" } });
+    const sent = init?.body;
+    const text = typeof sent === "string" ? sent : sent instanceof URLSearchParams ? sent.toString() : sent instanceof ArrayBuffer ? Buffer.from(sent).toString("latin1") : "";
+    const answer = await this.handle(init?.method ?? "GET", url, headers.get("authorization"), text, Object.fromEntries(headers));
+    return new Response(answer.status === 308 ? null : JSON.stringify(answer.body), { status: answer.status, headers: { "content-type": "application/json", ...answer.headers } });
   };
 }

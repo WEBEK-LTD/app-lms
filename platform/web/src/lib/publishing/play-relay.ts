@@ -60,6 +60,17 @@ const refuse = (status: number, code: string, message: string): RelayAnswer => (
 const NOT_FOUND = refuse(404, "not_found", "There's no such Google Play step.");
 const uploadContext = (buildId: string) => `build:${buildId}:google-play-upload`;
 
+/** Whether an upload's address is Google's: the API it was started on, or another of its API hosts (its guides show www.googleapis.com). */
+export function googleUploadUrl(location: string, api: string): boolean {
+  let url: URL;
+  try {
+    url = new URL(location);
+  } catch {
+    return false;
+  }
+  return url.origin === new URL(api).origin || (url.protocol === "https:" && url.port === "" && url.hostname.endsWith(".googleapis.com"));
+}
+
 /** Google's answer for the build: its refusals as 422 (asking again won't help), its bad moments as 502 (it will). */
 function googleRefused(status: number, text: string): RelayAnswer {
   let message = "";
@@ -167,8 +178,8 @@ export async function relayToGooglePlay(context: RelayContext, request: RelayReq
       } catch {
         return refuse(400, "invalid_part", "This upload isn't this build's.");
       }
-      // Only ever Google Play's own upload address.
-      if (new URL(location).origin !== new URL(context.api).origin) return refuse(400, "invalid_part", "This upload isn't Google Play's.");
+      // Only ever Google's own upload address: the token goes nowhere else.
+      if (!googleUploadUrl(location, context.api)) return refuse(400, "invalid_part", "This upload isn't Google Play's.");
       const bytes = await request.bytes();
       if (bytes.byteLength > PART_BYTES) return refuse(413, "part_too_large", `Send at most ${PART_BYTES} bytes at a time.`);
       const response = await send(location, { method: "PUT", body: bytes, headers: { "content-range": request.range } });

@@ -9,7 +9,7 @@ import { exchangeForAccessToken, WIF_SUBJECTS } from "@/lib/google/federation";
 import { ensurePlatformKey, oidcIssuer, platformJwks, signPlatformJwt } from "@/lib/google/platform-keys";
 import { yallappPlayAccount } from "@/lib/env";
 import { playAutoState } from "@/lib/publishing/play-auto";
-import { PART_BYTES, relayToGooglePlay, type RelayContext, type RelayRequest } from "@/lib/publishing/play-relay";
+import { googleUploadUrl, PART_BYTES, relayToGooglePlay, type RelayContext, type RelayRequest } from "@/lib/publishing/play-relay";
 import { packageHolder, sharedPlayOn } from "@/lib/publishing/play-shared";
 import { PLAY_SCOPE } from "@/lib/publishing/play-shared-env";
 import { changeRollout } from "@/lib/publishing/rollout";
@@ -187,6 +187,12 @@ describe("283.11 a build's calls to Google Play", () => {
     expect((await ask("PUT", "uploads", { ...part, bytes: new Uint8Array(PART_BYTES + 1) })).status).toBe(413);
     expect((await ask("PUT", "uploads", { upload })).status).toBe(400);
     expect(calls).toHaveLength(4);
+  });
+
+  it("takes Google's own addresses only", () => {
+    const api = "https://androidpublisher.googleapis.com";
+    for (const url of [`${api}/upload/x?upload_id=1`, "https://www.googleapis.com/upload/androidpublisher/v3/x?upload_id=1"]) expect(googleUploadUrl(url, api), url).toBe(true);
+    for (const url of ["http://www.googleapis.com/x", "https://www.googleapis.com:8443/x", "https://googleapis.com.evil.example/x", "https://evil.example/www.googleapis.com", "https://evilgoogleapis.com/x", "file:///etc/passwd", "nope"]) expect(googleUploadUrl(url, api), url).toBe(false);
   });
 
   it("never sends the token to an address that isn't Google Play's", async () => {
