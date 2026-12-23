@@ -224,6 +224,11 @@ The pins in the pictures:
     - Cities and contact details come from settings. Placeholder emails are
       never shown (use `yf_is_placeholder_email()`).
 
+The app stands between the sun sale and the Index; it came after the
+pictures, so it has no pin. A phone walks along a frosted glass wall and
+shows each flower behind it sharp and in colour, and visitors see it once a
+store link is set or a store is marked as coming soon (Flora Admin › App).
+
 ## 7. Phones (designed for the thumb)
 
 The third picture shows three phone screens.

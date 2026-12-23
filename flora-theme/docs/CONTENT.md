@@ -34,7 +34,7 @@ Pages: Home (empty on purpose, see below), About us, Contact, FAQ, Delivery info
 
 ### Home page
 
-The home page has no content of its own: an empty front page lets the sections module draw the home stack (Flora Admin › Pages). The demo turns on hero, features, occasions, best sellers, collections, flash sale, story, how it works, little extras, delivery areas, testimonials, two banners, Instagram grid, FAQ and newsletter. Its texts in the three languages are in `demo/content/home.php`. Links there can be written `@page:<key>`, `@cat:<slug>`, `@tag:<slug>` or `@shop`, and pictures `@img:product:<slug>:1`, `@img:cat:<slug>` or `@img:banner:<name>`. They are resolved when the page is drawn, in the visitor's language.
+The home page has no content of its own: an empty front page lets the sections module draw the home stack (Flora Admin › Pages). The demo turns on hero, features, occasions, best sellers, collections, flash sale, story, how it works, little extras, delivery areas, testimonials, the app (it stays hidden from visitors until Flora Admin › App has a store link or a store marked as coming soon), two banners, Instagram grid, FAQ and newsletter. Its texts in the three languages are in `demo/content/home.php`. Links there can be written `@page:<key>`, `@cat:<slug>`, `@tag:<slug>` or `@shop`, and pictures `@img:product:<slug>:1`, `@img:cat:<slug>` or `@img:banner:<name>`. They are resolved when the page is drawn, in the visitor's language.
 
 To change these texts for good, either edit `demo/content/home.php` and import again, or build the home page in a builder. A builder starts from the section defaults, not from the demo texts.
 

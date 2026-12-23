@@ -197,12 +197,13 @@ Editor and Elementor widgets `flora-mj-<type>`):
 | `catalogue` | every product, filters without reload, three views | REST `yf-mj/v1/catalogue` |
 | `addons` | the curved shelf and the free-gift meter | Design › Majorelle › Gift add-ons category; Marketing › Gifts |
 | `panels` | occasions as tilted panels | occasion tags and their counts |
+| `app` | a phone lying on the stage, the shop's gifts standing up out of its screen, the store buttons | Flora Admin › App; visitors see it once a store link is set or a store is marked as coming soon. This one is the core section (`flora-app` in the editors), drawn by `template-parts/majorelle/sections/app.php` |
 | `page` | the front page's own text sections | `_yf_mj_sections` (story, promises, questions…) |
 
 Kickers, titles and intros come from Pages › **Majorelle texts** in each
 language, else from the theme's words; `%count%`, `%cats%` and `%addons%`
-are replaced by live numbers. A section's own fields (a content file or a
-builder widget) win over both.
+are replaced by live numbers, and `%app%` by the app's name. A section's own
+fields (a content file or a builder widget) win over both.
 
 ## Adding a template
 

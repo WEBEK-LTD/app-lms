@@ -302,7 +302,8 @@ Recorded while building Herbier; each one can be revisited.
   `sunsale`, `catalogue`) in the Yalla Editor and Elementor
   (`flora-hb-<type>`). A front page saved with its own Greenhouse sections
   draws those; a builder layout still wins. The Majorelle home content is no
-  longer drawn by Herbier.
+  longer drawn by Herbier. The app, added later before the Index, is the core
+  section (`flora-app` in the editors).
 - **One product table.** `inc/modules/herbier/greenhouse.php` builds every
   product's facts once (number, name, prices from WooCommerce including the
   live sale, stems, family, colour, hue, core cut-out, collections,

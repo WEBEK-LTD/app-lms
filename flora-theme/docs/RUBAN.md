@@ -362,13 +362,15 @@ The pins in the pictures:
     - **Shuffling:** drag or swipe, and the front card flies to the back.
       There are arrows and dots too.
     - **Reveal:** the cards deal in when the section scrolls into view.
-18. **The app.** Everything comes from the core `app` module, and the
-    section shows only when a store link is set.
+18. **The app.** Everything comes from the core `app` module. Visitors see
+    the section when a store link is set, or when a store is marked as
+    coming soon; until then only the shop's managers see it, with a note.
     - **The panel:** rounded, with a lilac-to-apricot glow and two
       concentric rings.
     - **The text:** the owner's title, lead and perks, per language.
     - **Store buttons:** text buttons, unless the official badge artwork
-      (stage 0's answer) is available. Never draw lookalikes.
+      (stage 0's answer) is available. Never draw lookalikes. A coming store
+      is a name with "Coming soon on the", not a link.
     - **The phone:** tilted 7°, showing the phone version of the sentence
       with the current intent. The ribbon wraps round it with a bow.
     - **The notification:** a sample bubble, the owner's text per language.
@@ -378,6 +380,7 @@ The pins in the pictures:
       on a paper card turned −4°, with "Scan with your camera" and the short
       address.
     - **On phones:** the store buttons, with no QR.
+    - **While the stores are only coming:** no QR, as it would lead nowhere.
 20. **Footer.**
     - **Top:** the ribbon ends in a bow at the top centre. Under it, the
       site title huge, with its second word italic apricot.
@@ -568,8 +571,8 @@ pages. The product parts hide with no error, as Majorelle does.
   section hides without them. The notes in the pictures are samples, and
   are marked as samples.
 - **The app:** no app feature is invented. The perks, texts and the
-  notification are the owner's, from Flora Admin › App. With no store link,
-  the section is not shown.
+  notification are the owner's, from Flora Admin › App. With no store link
+  and no store marked as coming soon, visitors are not shown the section.
 - **Facts:** no invented facts about Kech Flora (see `CONTENT.md`). No email
   or phone placeholders on the front end.
 
