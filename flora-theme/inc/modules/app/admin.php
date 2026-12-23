@@ -69,6 +69,22 @@ function yf_app_admin_view() {
 			);
 		}
 	}
+	$on_site = array(
+		array(
+			'type'   => 'html',
+			'key'    => '',
+			'label'  => __( 'Status', 'yalla-flora' ),
+			'render' => 'yf_app_admin_status',
+		),
+	);
+	if ( in_array( yf_template(), array( 'herbier', 'ruban' ), true ) ) { // Atelier and Majorelle switch it in the home page's own list.
+		$on_site[] = array(
+			'key'   => 'app.home',
+			'type'  => 'toggle',
+			'label' => __( 'Show the app section on the home page', 'yalla-flora' ),
+			'desc'  => __( 'Switched off, it stays on the /app page and on the pages where you placed it.', 'yalla-flora' ),
+		);
+	}
 	yf_admin_view(
 		'app',
 		array(
@@ -84,14 +100,7 @@ function yf_app_admin_view() {
 					'sections' => array(
 						array(
 							'title'  => __( 'On the site', 'yalla-flora' ),
-							'fields' => array(
-								array(
-									'type'   => 'html',
-									'key'    => '',
-									'label'  => __( 'Status', 'yalla-flora' ),
-									'render' => 'yf_app_admin_status',
-								),
-							),
+							'fields' => $on_site,
 						),
 						array(
 							'title'  => __( 'The app', 'yalla-flora' ),

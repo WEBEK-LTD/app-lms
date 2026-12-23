@@ -30,12 +30,13 @@ function yf_rb_app_defaults( $d ) {
 add_filter( 'yf_defaults', 'yf_rb_app_defaults' );
 
 /**
- * Is the app section drawn for whoever is looking?
+ * Is the app section drawn for whoever is looking? Flora Admin › App can take
+ * it off the home page; it then stays on /app and where the shop placed it.
  *
  * @return bool
  */
 function yf_rb_app_on() {
-	return function_exists( 'yf_app_state' ) && '' !== yf_app_state();
+	return function_exists( 'yf_app_state' ) && '' !== yf_app_state() && ( ! is_front_page() || yf_on( 'app.home' ) );
 }
 
 /**

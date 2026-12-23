@@ -37,9 +37,10 @@ function yf_hb_app_files( $files ) {
 add_filter( 'yf_app_section_files', 'yf_hb_app_files' );
 
 /**
- * Whether Herbier's home shows it: always on the Greenhouse home; on a home
- * put together by hand, only where its sections name it. A page made in an
- * editor loads the files itself, when it holds the section.
+ * Whether Herbier's home shows it: on the Greenhouse home, unless Flora
+ * Admin › App takes it off; on a home put together by hand, only where its
+ * sections name it. A page made in an editor loads the files itself, when it
+ * holds the section.
  *
  * @param bool $on On.
  * @return bool
@@ -53,6 +54,6 @@ function yf_hb_app_on_home( $on ) {
 	if ( $id && ! $types && function_exists( 'yf_layout_has_builder' ) && yf_layout_has_builder( $id ) ) {
 		return false;
 	}
-	return ! array_intersect( $types, array( 'bloomhero', 'colourbloom', 'corridor', 'sunsale', 'catalogue' ) ) || in_array( 'app', $types, true );
+	return in_array( 'app', $types, true ) || ( yf_on( 'app.home' ) && ! array_intersect( $types, array( 'bloomhero', 'colourbloom', 'corridor', 'sunsale', 'catalogue' ) ) );
 }
 add_filter( 'yf_app_on_home', 'yf_hb_app_on_home' );

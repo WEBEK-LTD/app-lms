@@ -35,6 +35,7 @@ function yf_app_defaults( $d ) {
 	$d['app.appgallery_url'] = '';
 	$d['app.soon_ios']       = false;
 	$d['app.soon_android']   = false;
+	$d['app.home']           = true;
 	$d['app.perks']          = array();
 	$d['app.shots']          = '';
 	$d['app.rating_text']    = '';

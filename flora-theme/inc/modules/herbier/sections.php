@@ -27,19 +27,18 @@ function yf_hb_section_types() {
 /**
  * The Greenhouse home (docs/GREENHOUSE.md §6): the BLOOM hero, the Colour
  * Bloom with its families, the corridor, the sun sale (only while a sale
- * runs), the app (only once the shop has one to show) and the Index.
+ * runs), the app (only once the shop has one to show, unless Flora Admin › App
+ * takes it off) and the Index.
  *
  * @return array[] Sections.
  */
 function yf_hb_greenhouse_home() {
-	return array(
-		array( 'type' => 'bloomhero' ),
-		array( 'type' => 'colourbloom' ),
-		array( 'type' => 'corridor' ),
-		array( 'type' => 'sunsale' ),
-		array( 'type' => 'app' ),
-		array( 'type' => 'catalogue' ),
-	);
+	$types = array( 'bloomhero', 'colourbloom', 'corridor', 'sunsale', 'app', 'catalogue' );
+	$home  = array();
+	foreach ( yf_on( 'app.home' ) ? $types : array_diff( $types, array( 'app' ) ) as $type ) {
+		$home[] = array( 'type' => $type );
+	}
+	return $home;
 }
 
 /**
