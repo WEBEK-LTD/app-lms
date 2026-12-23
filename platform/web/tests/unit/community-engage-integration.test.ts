@@ -104,6 +104,7 @@ describe("233 the academy's checkout on area B's courses", () => {
     const paidRefs = new Set<string>();
     const gateway: CourseCheckoutGateway = {
       account: { provider: "kashier", keys: {} } as never,
+      accountFor: async () => ({ provider: "kashier", keys: {} }) as never,
       egpPerUsd: 50,
       start: async (_a, request) => ({ url: `https://pay.example/${request.reference}`, providerRef: "ref" }) as never,
       confirm: async (_a, expected) => ({ paid: paidRefs.has(expected.reference), paymentId: "pay-1" }) as never,

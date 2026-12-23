@@ -8,6 +8,7 @@ import { planFitsSection } from "@/lib/plans";
 import { activateClient, endOfDayUtc, regenerateLicenseKey, reinstateClient, resolveClientApp, suspendClient } from "@/lib/admin/clients";
 import { activationEmail, appLabel } from "@/lib/app/label";
 import { httpsSiteAddress, moveToWordpress } from "@/lib/app/wordpress-ready";
+import { renewalsNote } from "@/lib/apps/move";
 import { recordAudit } from "@/lib/admin/audit";
 import type { AdminPermission } from "@/lib/admin/permissions";
 import { registerClient } from "@/lib/auth/accounts";
@@ -26,7 +27,7 @@ import { emailLangOf, sendTemplate } from "@/lib/email/send";
 import { localePath } from "@/i18n/paths";
 import { getPlans } from "@/lib/settings/platform";
 import { refreshSitesSoon } from "@/lib/license/refresh-soon";
-import { stopReplacedPlanRenewals } from "@/lib/billing/subscriptions";
+import { stopClientRenewals, stopReplacedPlanRenewals } from "@/lib/billing/subscriptions";
 import { formatDate } from "@/components/ui";
 import { activateSchema, addClientSchema, clientDetailsSchema, releaseSchema } from "@/lib/validation";
 import { parseCountry } from "@/lib/account/country";
@@ -162,15 +163,18 @@ async function clientIdFrom(formData: FormData, permission: AdminPermission): Pr
 export async function suspendClientAction(formData: FormData): Promise<void> {
   const { id, admin } = await clientIdFrom(formData, "clients.suspend");
   const store = await getStore();
-  await suspendClient(store, id, new Date());
+  const now = new Date();
+  await suspendClient(store, id, now);
   // 31 Each app's WordPress site learns it at once.
   refreshSitesSoon((await store.listAppsByClient(id)).map((a) => a.id));
+  // 291.12 Its card or PayPal isn't charged for apps that are paused. One the gateway doesn't stop now is asked again by the frequent job; reinstating starts none.
+  const renewals = await stopClientRenewals({ store, now, encryptionKey: encryptionKey(), urls: paymentApiUrls() }, id, "suspended");
   await recordAudit({
     actor: admin,
     action: "client.suspend",
     target: { type: "client", id },
     clientId: id,
-    summary: `Suspended ${await clientName(id)}`,
+    summary: `Suspended ${await clientName(id)}${renewalsNote(renewals)}`,
     before: { status: "active" },
     after: { status: "suspended" },
   });

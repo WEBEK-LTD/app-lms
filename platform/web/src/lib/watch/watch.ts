@@ -3,14 +3,16 @@ import type { App, Build, WatchedJob } from "../data/types";
 import { isStalled } from "../builds/view";
 import { adminFailureDetail, noMacRunner } from "../builds/failures";
 import { closeAlerts, raiseAlert, type TeamMail } from "./alerts";
+import { watchPayments } from "./payments";
 import { JOB_LABEL, jobStates } from "./runs";
 
 /**
  * 78.3 What the team is told about without looking (lib/watch): builds that
  * wait for the pipeline or stopped, a scheduled job that didn't run, an app
- * whose crashes jump, and pushes that fail. The frequent job runs it every 5
- * minutes (and the daily job checks the frequent one); each problem opens one
- * alert, emailed once, and closes by itself when it goes.
+ * whose crashes jump, pushes that fail, and 291.12 what clients pay Yallapp
+ * (payments.ts). The frequent job runs it every 5 minutes (and the daily job
+ * checks the frequent one); each problem opens one alert, emailed once, and
+ * closes by itself when it goes.
  */
 
 /** A queued build the pipeline hasn't taken in this long waits for it (it starts within a minute with GITHUB_DISPATCH_TOKEN). */
@@ -218,12 +220,13 @@ async function watchCrashes(deps: WatchDeps): Promise<WatchReport> {
   return { alerts, closed: 0 };
 }
 
-/** The watch: builds, the jobs it checks and (in the frequent job) crashes. Each part's failure is logged and leaves the others. */
+/** The watch: builds, the jobs it checks, 291.12 clients' payments and renewals, and (in the frequent job) crashes. Each part's failure is logged and leaves the others. */
 export async function runWatch(deps: WatchDeps): Promise<WatchReport> {
   const total: WatchReport = { alerts: 0, closed: 0 };
   const parts: [string, () => Promise<WatchReport>][] = [
     ["builds", () => watchBuilds(deps)],
     ["jobs", () => watchJobs(deps)],
+    ["payments", () => watchPayments(deps)],
     ...(deps.crashes ? ([["crashes", () => watchCrashes(deps)]] as [string, () => Promise<WatchReport>][]) : []),
   ];
   for (const [name, part] of parts) {

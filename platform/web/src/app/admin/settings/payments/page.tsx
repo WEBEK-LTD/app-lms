@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { resetPlatformSettingAction } from "@/app/actions/admin-settings";
 import { SubmitButton } from "@/components/form";
-import { formatDateTime } from "@/components/ui";
+import { ConfirmSubmit } from "@/components/studio-market/confirm";
+import { btn, formatDateTime, Notice } from "@/components/ui";
 import { ReadOnly } from "@/components/read-only";
 import { can } from "@/lib/admin/permissions";
 import { requireAdmin } from "@/lib/auth/session";
+import { realRenewals, renewalsLeft } from "@/lib/billing/renewal-keys";
 import { getStore } from "@/lib/data";
 import type { PlatformSetting } from "@/lib/data/types";
 import { appUrl } from "@/lib/env";
@@ -12,7 +14,7 @@ import { isYallappLocalProvider, PROVIDER_NAME } from "@/lib/payments/provider";
 import { YALLAPP_PAYPAL_EVENTS } from "@/lib/payments/paypal-subscriptions";
 import { YALLAPP_STRIPE_EVENTS } from "@/lib/payments/stripe-subscriptions";
 import { billingMethods, platformSettings } from "@/lib/settings/platform";
-import { FawaterkSettingForm, IyzicoSettingForm, KashierSettingForm, PaypalSettingForm, PlanBillingForm, StripeSettingForm, TestPaymentAccountForm } from "../forms";
+import { FawaterkSettingForm, IyzicoSettingForm, KashierSettingForm, PaymentTestersForm, PaypalSettingForm, PlanBillingForm, StripeSettingForm, TestPaymentAccountForm } from "../forms";
 import { Section } from "../parts";
 
 export const metadata: Metadata = { title: "Payments · Settings" };
@@ -21,7 +23,9 @@ export const dynamic = "force-dynamic";
 /** 95.1 Settings › Payments: the gateway for Yallapp's plans, and Yallapp's own accounts with each gateway. */
 export default async function PaymentSettingsPage() {
   const { adminRole } = await requireAdmin();
-  const settings = await platformSettings(await getStore(), { fresh: true });
+  const store = await getStore();
+  // 291.12 What clients renew through Yallapp's Stripe and PayPal accounts: asked about before their keys are removed.
+  const [settings, renewals] = await Promise.all([platformSettings(store, { fresh: true }), realRenewals(store)]);
   const iyzico = settings.get("iyzico") as PlatformSetting<"iyzico"> | undefined;
   // 37 Kashier and Fawaterk. 72 Only for Yallapp's own plan payments: the old marketplace's provider choice is gone.
   const kashier = settings.get("kashier") as PlatformSetting<"kashier"> | undefined;
@@ -36,6 +40,11 @@ export default async function PaymentSettingsPage() {
   // 291.3 The ways clients choose from at checkout.
   const methods = billingMethods({ planProvider, methods: billing?.value.methods });
   const offered = methods.filter((m) => accounts[m]);
+  // 291.12 The ones with test keys: only the accounts listed for it can pay with them.
+  const saved = { iyzico, kashier, fawaterk, stripe, paypal };
+  const testing = offered.filter((m) => saved[m]?.value.sandbox);
+  const testers = settings.get("paymentTesters") as PlatformSetting<"paymentTesters"> | undefined;
+  const testerEmails = Array.isArray(testers?.value.emails) ? testers.value.emails : [];
 
   return (
     <ReadOnly when={!can(adminRole, "settings.edit")} what="change platform settings">
@@ -55,30 +64,47 @@ export default async function PaymentSettingsPage() {
             .map((m) => ` Yallapp's ${PROVIDER_NAME[m]} account isn't set: ${offered.length ? "it isn't offered" : "card payments for plans are off"}.`)
             .join("")}
         </p>
+        {testing.length ? (
+          <Notice tone="warn" icon="warning">
+            {testing.map((m) => PROVIDER_NAME[m]).join(" and ")} {testing.length === 1 ? "has" : "have"} test keys, so{" "}
+            {testerEmails.length ? `only the ${testerEmails.length === 1 ? "account" : `${testerEmails.length} accounts`} listed below can pay that way` : "nobody can pay that way: no account is listed below"}. Clients can once live keys are saved.
+          </Notice>
+        ) : null}
         <PlanBillingForm provider={planProvider} rate={billing?.value.egpPerUsd ? String(billing.value.egpPerUsd) : ""} methods={methods.map((m) => (m === planProvider ? "local" : m))} />
+      </Section>
+
+      {/* 291.12 A test payment gives what it pays for: only these accounts can make one. */}
+      <Section
+        id="h-testers"
+        title="Accounts that can pay with test keys"
+        text="Test keys take no money, but what is paid for with them is really given: with a gateway's public test card, anyone could have a plan for free. So while an account below has test keys, only the accounts listed here can pay through it, and nobody else sees that way to pay. List your own test account, try a payment, then save the live keys."
+      >
+        <p className="m-0 text-sm text-muted">
+          Now: {testerEmails.length ? `${testerEmails.length === 1 ? "1 account" : `${testerEmails.length} accounts`}, saved by ${testers!.updatedBy}, ${formatDateTime(testers!.updatedAt)}` : "nobody"}.
+        </p>
+        <PaymentTestersForm emails={testerEmails} />
       </Section>
 
       {/* 291.3 Yallapp's own Stripe account: card payments in dollars, 291.4 renewed by Stripe each period. */}
       <Section
         id="h-stripe"
         title="Yallapp's Stripe account"
-        text={`Yallapp's own Stripe account, for cards in US dollars (Stripe shows each client their own currency at checkout). Nothing is made in Stripe's Dashboard beforehand: each payment carries what it pays for. Add a webhook endpoint in Stripe › Developers › Webhooks at ${appUrl()}/api/pay/stripe/yallapp with the events ${YALLAPP_STRIPE_EVENTS.join(", ")}, and paste its signing secret here: it tells Yallapp of each renewal at once (the invoice is then read back from Stripe), and an hourly check catches any it missed. To let clients change their card, save the Customer portal once in Stripe › Settings › Billing.`}
+        text={`Yallapp's own Stripe account, for cards in US dollars. Stripe also shows each client the price in their own currency when Adaptive Pricing is on in its payment settings and US dollars are one of the account's settlement currencies. Nothing else is made in Stripe's Dashboard beforehand: each payment carries what it pays for. Add a webhook endpoint in Stripe › Developers › Webhooks at ${appUrl()}/api/pay/stripe/yallapp with the events ${YALLAPP_STRIPE_EVENTS.join(", ")}, and paste its signing secret here: it tells Yallapp of each renewal at once (the invoice is then read back from Stripe), and an hourly check catches any it missed.`}
       >
         {stripe ? (
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="m-0 text-sm text-muted">
               {stripe.value.sandbox ? "Test" : "Live"} key saved by {stripe.updatedBy}, {formatDateTime(stripe.updatedAt)}. {stripe.value.webhookSecretEncrypted ? "Webhook signing secret saved." : "No webhook signing secret yet: renewals are found by the hourly check only, so they can show an hour late."}
             </p>
-            <form action={resetPlatformSettingAction}>
-              <input type="hidden" name="key" value="stripe" />
-              <SubmitButton variant="secondary" className="h-9 px-3 text-sm">
-                Remove keys
-              </SubmitButton>
-            </form>
+            <RemoveKeys gateway="stripe" left={renewalsLeft(renewals, "stripe")} />
           </div>
         ) : (
           <p className="m-0 text-sm text-muted">Now: not set.</p>
         )}
+        {/* 291.12 What to do, and not to do, in Stripe itself. */}
+        <p className="m-0 text-sm text-muted">
+          In Stripe&apos;s dashboard, turn on cancelling the subscription when a client disputes a payment (Settings › Billing › Subscriptions and emails, under “Manage disputed payments”): the webhook above tells Yallapp of it. Never change a subscription&apos;s price or period there: press Stop renewing on the client&apos;s page, under Payments, and the client pays the new one.
+        </p>
         <StripeSettingForm saved={Boolean(stripe?.value.webhookSecretEncrypted)} />
         {stripe ? <TestPaymentAccountForm provider="stripe" /> : null}
       </Section>
@@ -94,16 +120,12 @@ export default async function PaymentSettingsPage() {
             <p className="m-0 text-sm text-muted">
               {paypal.value.sandbox ? "Sandbox" : "Live"} app {paypal.value.clientId.slice(0, 8)}… saved by {paypal.updatedBy}, {formatDateTime(paypal.updatedAt)}. {paypal.value.webhookId ? `Webhook ${paypal.value.webhookId}.` : "No webhook ID yet: renewals are found by the hourly check only, so they can show an hour late."}
             </p>
-            <form action={resetPlatformSettingAction}>
-              <input type="hidden" name="key" value="paypal" />
-              <SubmitButton variant="secondary" className="h-9 px-3 text-sm">
-                Remove keys
-              </SubmitButton>
-            </form>
+            <RemoveKeys gateway="paypal" left={renewalsLeft(renewals, "paypal")} />
           </div>
         ) : (
           <p className="m-0 text-sm text-muted">Now: not set.</p>
         )}
+        <p className="m-0 text-sm text-muted">In PayPal, a dispute doesn&apos;t stop the renewal it&apos;s about: press Stop renewing on the client&apos;s page, under Payments.</p>
         <PaypalSettingForm clientId={paypal?.value.clientId ?? ""} sandbox={paypal?.value.sandbox ?? true} webhookId={paypal?.value.webhookId ?? ""} />
         {paypal ? <TestPaymentAccountForm provider="paypal" /> : null}
       </Section>
@@ -180,5 +202,23 @@ export default async function PaymentSettingsPage() {
         {fawaterk ? <TestPaymentAccountForm provider="fawaterk" /> : null}
       </Section>
     </ReadOnly>
+  );
+}
+
+/** 291.12 Takes a gateway's keys off. While clients renew through its account (`left` says what that does to them), it asks first. */
+function RemoveKeys({ gateway, left }: { gateway: "stripe" | "paypal"; left: string | null }) {
+  return (
+    <form action={resetPlatformSettingAction}>
+      <input type="hidden" name="key" value={gateway} />
+      {left ? (
+        <ConfirmSubmit confirm={`Remove the keys? ${left}`} className={`${btn.secondary} h-9 px-3 text-sm`}>
+          Remove keys
+        </ConfirmSubmit>
+      ) : (
+        <SubmitButton variant="secondary" className="h-9 px-3 text-sm">
+          Remove keys
+        </SubmitButton>
+      )}
+    </form>
   );
 }

@@ -20,7 +20,9 @@ import type { Lang } from "@/i18n/config";
  *    stops it here: nothing is deleted, and the daily job tries again.
  * 1. The billing records are kept: every paid plan payment, with who paid,
  *    its coupon and its receipt as it was made (to make the PDF again), in
- *    `kept_billing_records`, which has no foreign keys.
+ *    `kept_billing_records`, which has no foreign keys. 291.11 Also the ones
+ *    our team deleted from its lists: those can only be brought back while
+ *    the account exists.
  * 2. Each app's files go (lib/apps/deletion.ts › purgeAppFiles): Media on
  *    the media server, build folders on the files host (those the host
  *    doesn't confirm are kept on the app's deletion record and tried again
@@ -70,8 +72,8 @@ export async function carryOutAccountDeletion(deps: AccountPurgeDeps, requestId:
     }
     // 1. What the law needs, before anything is deleted.
     const [payments, redemptions, apps] = await Promise.all([
-      store.listPlanPayments({ clientId: client.id, limit: 10_000 }),
-      store.listCouponRedemptions({ clientId: client.id }),
+      store.listPlanPayments({ clientId: client.id, deleted: "with", limit: 10_000 }),
+      store.listCouponRedemptions({ clientId: client.id, deleted: "with" }),
       store.listAppsByClientIncludingDeleted(client.id),
     ]);
     const records: KeptBillingRecord[] = [];

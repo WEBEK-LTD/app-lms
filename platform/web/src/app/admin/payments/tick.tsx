@@ -57,10 +57,14 @@ export function TickAll({ form, label }: { form: string; label: string }) {
   return <input ref={input} type="checkbox" checked={shown > 0 && ticked === shown} onChange={(e) => tickAll(form, e.target.checked)} aria-label={label} className={box} />;
 }
 
-type Doing = "delete" | "restore";
+type Doing = "delete" | "restore" | "give" | "stop" | "stopped";
 const DOING: Record<Doing, { verb: string; icon: IconName; look: string }> = {
-  delete: { verb: "Delete", icon: "delete", look: btn.danger },
-  restore: { verb: "Bring back", icon: "undo", look: btn.primary },
+  delete: { verb: "Delete", icon: "delete", look: `${btn.danger} h-10` },
+  restore: { verb: "Bring back", icon: "undo", look: `${btn.primary} h-10` },
+  // 291.12 One row's own actions.
+  give: { verb: "Given by hand", icon: "check", look: `${btn.pill} h-8` },
+  stop: { verb: "Stop renewing", icon: "block", look: `${btn.pill} h-8` },
+  stopped: { verb: "It's stopped", icon: "check", look: `${btn.pill} h-8` },
 };
 
 /** The ticked rows' form and its bar. `one` and `many` are what it asks first ("{n}": how many). */
@@ -86,14 +90,26 @@ export function TickBar({ form, action, doing, from, one, many }: { form: string
   );
 }
 
-/** Every one at once, those past the end of the list too. */
-export function DeleteAll({ action, from, ask, children }: { action: (data: FormData) => Promise<void>; from?: "invoices"; ask: string; children: ReactNode }) {
+/** Every one at once, those past the end of the list too: deleted, or (`doing` "restore") brought back. */
+export function EveryOne({ action, doing, from, ask, children }: { action: (data: FormData) => Promise<void>; doing: "delete" | "restore"; from?: "invoices"; ask: string; children: ReactNode }) {
   return (
     <form action={action}>
       <input type="hidden" name="all" value="1" />
       {from ? <input type="hidden" name="from" value={from} /> : null}
-      <Asks doing="delete" ask={ask}>
+      <Asks doing={doing} ask={ask}>
         {children}
+      </Asks>
+    </form>
+  );
+}
+
+/** 291.12 One row's own action, which asks first: `id` is the row's. */
+export function AskedAction({ action, id, doing, ask }: { action: (data: FormData) => Promise<void>; id: string; doing: "give" | "stop" | "stopped"; ask: string }) {
+  return (
+    <form action={action}>
+      <input type="hidden" name="id" value={id} />
+      <Asks doing={doing} ask={ask}>
+        {DOING[doing].verb}
       </Asks>
     </form>
   );
@@ -108,7 +124,7 @@ function Asks({ doing, ask, className = "", children }: { doing: Doing; ask: str
       onClick={(event) => {
         if (!window.confirm(ask)) event.preventDefault();
       }}
-      className={`${DOING[doing].look} h-10 cursor-pointer whitespace-nowrap ${className}`}
+      className={`${DOING[doing].look} cursor-pointer whitespace-nowrap ${className}`}
     >
       <Icon name={pending ? "progress_activity" : DOING[doing].icon} size={18} className={pending ? "animate-spin" : ""} />
       {children}

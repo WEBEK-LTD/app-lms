@@ -285,7 +285,7 @@ export async function completeTemplateOrder(
     throw e;
   }
   if (!result.paid) {
-    // iyzico's answer is final; the other gateways' payment may still complete (their webhook tells us).
+    // iyzico's answer is final; the other gateways' payment may still complete (their webhook, or the pending-payments check, tells us).
     if (order.paymentProvider !== "iyzico") return { kind: "pending" };
     await deps.store.failTemplateOrder(order.id);
     return { kind: "failed" };
@@ -377,17 +377,26 @@ export async function deliverTemplateOrder(deps: DeliverDeps, order: TemplateOrd
   let applied: boolean | null = null;
   // A purchase for an app: the template goes on it now (once).
   if (order.kind === "buy" && order.appId && first && !licence.appId) {
-    const apps = await deps.appsOf(order.clientId);
-    const done = await applyTemplate(
-      { store, blobs: deps.blobs, now, baseUrl: deps.baseUrl, readMedia: deps.readMedia },
-      { clientId: order.clientId, apps, appId: order.appId, template, licenceId: licence.id, by: "Studio Market checkout", plan: await deps.planOf(order.clientId, order.appId) },
-    );
+    const done = await applyBought(deps, order, order.appId, template, licence);
     applied = done.ok;
     await store.updateTemplateOrder(order.id, done.ok ? { appliedAt: now } : { applyError: done.message });
     licence = (await store.getTemplateLicence(licence.id)) ?? licence;
   }
   const delivered = (await store.getTemplateOrder(order.id)) ?? order;
   return first ? { kind: "paid", order: delivered, licence, applied } : { kind: "already_paid", order: delivered };
+}
+
+/** The template put on the app it was bought for. 291.12 One that fails on the way (the store of files, say) is the buyer's all the same: they're told to apply it from My templates. */
+async function applyBought(deps: DeliverDeps, order: TemplateOrder, appId: string, template: MarketTemplate, licence: TemplateLicence): Promise<{ ok: true } | { ok: false; message: string }> {
+  try {
+    return await applyTemplate(
+      { store: deps.store, blobs: deps.blobs, now: deps.now, baseUrl: deps.baseUrl, readMedia: deps.readMedia },
+      { clientId: order.clientId, apps: await deps.appsOf(order.clientId), appId, template, licenceId: licence.id, by: "Studio Market checkout", plan: await deps.planOf(order.clientId, appId) },
+    );
+  } catch (error) {
+    console.error("[studio-market] bought, not on its app", order.id, error instanceof Error ? error.message : String(error));
+    return { ok: false, message: CHECKOUT_MESSAGES.paidNotApplied };
+  }
 }
 
 /** The plans a renewal may take: every plan the template offers now (lifetime too: it then never ends). */

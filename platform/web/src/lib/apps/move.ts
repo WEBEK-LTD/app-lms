@@ -1,7 +1,8 @@
 import { randomInt } from "node:crypto";
+import { stopRenewals, type RenewalsStopped, type RenewalStopDeps } from "../billing/subscriptions";
 import { hmacSha256, newId, safeEqual } from "../crypto/tokens";
 import type { DataStore } from "../data/store";
-import type { App, AppMoveRequest, Asset, User } from "../data/types";
+import type { App, AppMoveRequest, Asset, User, YallappSubscription } from "../data/types";
 import { canStillBePaid } from "../payments/payable";
 import { hitRateLimit, RATE_LIMITS } from "../rate-limit";
 import { copiedAppRow } from "./copy";
@@ -11,7 +12,7 @@ import { copiedAppRow } from "./copy";
  * of the account it leaves. Our team chooses the account it goes to and two
  * things: whether its data goes with it (its people, orders, bookings,
  * messages and activity) and whether its subscription does (its license,
- * storage packs and renewal). A 6-digit code is emailed to the owner (kept
+ * storage packs and add-ons). A 6-digit code is emailed to the owner (kept
  * hashed, 15 minutes, 5 tries, one waiting request per app); the move
  * happens when the owner approves on their page, or gives the code to the
  * team member, who types it in the admin.
@@ -21,8 +22,15 @@ import { copiedAppRow } from "./copy";
  * record of it ("Moved", lib/data/types.ts App.movedAt) with what stays:
  * the invoices it paid (always), the data when it doesn't move (archived,
  * readable, never deleted) and the subscription when it doesn't move.
- * Nothing is charged, refunded or changed at a payment gateway: a move
- * waits while a payment of the app's plan can still be paid.
+ * Nothing is charged or refunded, and a move waits while a payment of the
+ * app's plan can still be paid.
+ *
+ * 291.12 What renewed on its own by card or PayPal stops at the gateway when
+ * the app, or only its plan, goes to another account: the card belongs to the
+ * account it leaves, which doesn't have the app any more. What was paid runs
+ * to its end, wherever the plan is, and the new account pays for the next
+ * period. A plan moved to another app of the same account goes on renewing,
+ * for that app.
  */
 
 export const MOVE_CODE_MINUTES = 15;
@@ -174,9 +182,13 @@ export async function closeMove(deps: MoveDeps, request: AppMoveRequest, status:
   return deps.store.updateAppMoveRequest(request.id, "waiting", { status, closedAt: deps.now, closedBy: by });
 }
 
+/** 291.12 What stopping renewals at Stripe and PayPal needs (the settings' key, and the gateways' addresses). */
+export type MoveGateway = Pick<RenewalStopDeps, "encryptionKey" | "fetcher" | "urls">;
+
 export interface PerformDeps extends MoveDeps {
   /** Duplicates an uploaded file under a new key (an asset another app of the account still uses). */
   copyBlob: ((key: string) => Promise<string | null>) | null;
+  gateway?: MoveGateway;
 }
 
 export interface MoveDone {
@@ -184,12 +196,36 @@ export interface MoveDone {
   app: App;
   /** The record left in the account it left: its invoices, and the data or plan that stayed. */
   archive: App;
+  /** 291.12 The automatic renewals of the account it left: stopped, or asked again by the frequent job until they stop. */
+  renewals: RenewalsStopped;
+}
+
+/**
+ * 291.12 What an audit entry adds when a change by our team (an app or a plan
+ * moved, an account suspended) stopped automatic renewals: how many, and how
+ * many the gateway didn't stop yet. Nothing when there were none.
+ */
+export function renewalsNote(done: RenewalsStopped): string {
+  const count = (n: number) => (n === 1 ? "1 automatic renewal" : `${n} automatic renewals`);
+  const parts = [
+    ...(done.stopped.length ? [`${count(done.stopped.length)} stopped`] : []),
+    ...(done.failed.length ? [`${count(done.failed.length)} not stopped yet, asked again until ${done.failed.length === 1 ? "it stops" : "they stop"}`] : []),
+  ];
+  return parts.length ? `. ${parts.join("; ")}` : "";
+}
+
+/** 291.12 What renews on its own for an app, paid by an account other than the one it (or its plan) goes to. */
+async function renewalsOfOthers(store: DataStore, appId: string, toClientId: string): Promise<YallappSubscription[]> {
+  return (await store.listYallappSubscriptions({ appId, limit: 100 })).filter((s) => s.clientId !== toClientId);
 }
 
 /**
  * Moves the app of an approved request. The record left behind is made
  * first (a new app of the account, read-only, without the app's pictures
- * or listing), then what stays is given to it, then the app moves.
+ * or listing), then what stays is given to it, then the app moves. 291.12
+ * Then what the account it left paid on its own stops renewing, whether the
+ * plan moved or stayed in the record; a gateway that doesn't stop one now
+ * doesn't undo the move.
  */
 export async function performMove(deps: PerformDeps, request: AppMoveRequest): Promise<{ ok: true; done: MoveDone } | { ok: false; note: string }> {
   const { store, now } = deps;
@@ -202,8 +238,10 @@ export async function performMove(deps: PerformDeps, request: AppMoveRequest): P
   const app = await store.getAppById(request.appId);
   if (!app || app.clientId !== request.fromClientId || app.movedAt) return fail("The app isn't in the account it was asked from any more.");
   if (!(await store.getClientById(request.toClientId))) return fail("The account it goes to no longer exists.");
-  // Nothing is charged or changed at a gateway: a payment still pending stops it here too.
+  // Nothing is charged or refunded: a payment still pending stops it here too.
   if (await paymentWaiting(store, app.id, deps.now)) return fail(MOVE_REFUSALS.payment_pending);
+  // Read before anything moves: the plan's go to the record left behind with it.
+  const renewing = await renewalsOfOthers(store, app.id, request.toClientId);
 
   // The pictures the app uses: those only it uses go with it; one another app of the account uses too is copied for it.
   const mine = await store.listAppAssetReferences(app.id);
@@ -252,8 +290,9 @@ export async function performMove(deps: PerformDeps, request: AppMoveRequest): P
     return fail("The move stopped part way. Nothing was deleted; check both accounts in the admin.");
   }
   await store.updateAppMoveRequest(request.id, "approved", { status: "moved", resultAppId: app.id, note: null });
+  const renewals = await stopRenewals({ store, now, ...deps.gateway }, renewing, "app moved");
   const moved = (await store.getAppById(app.id)) ?? { ...app, clientId: request.toClientId };
-  return { ok: true, done: { app: moved, archive } };
+  return { ok: true, done: { app: moved, archive, renewals } };
 }
 
 /** What a move takes and leaves, for the dialog, the summary and the emails. */
@@ -266,7 +305,12 @@ export function moveSummary(options: { moveData: boolean; moveSubscription: bool
   ];
   const stays = ["Past invoices, with the account that paid them"];
   (options.moveData ? moves : stays).push(options.moveData ? "Its data: customers and users, orders, bookings, payments, messages and activity" : "Its data: customers and users, orders, bookings, payments, messages and activity, archived and readable");
-  (options.moveSubscription ? moves : stays).push(options.moveSubscription ? "Its subscription: the plan or license, storage packs and renewal" : "Its subscription: the plan or license, storage packs and renewal (the app starts in the new account without a plan)");
+  // 291.12 Whatever renews on its own, by the card or PayPal of the account the app leaves, stops either way.
+  (options.moveSubscription ? moves : stays).push(
+    options.moveSubscription
+      ? "Its subscription: the plan or license with its end date, storage packs and add-ons (renewing on its own by card or PayPal stops: the new account pays for the next period)"
+      : "Its subscription: the plan or license, storage packs and add-ons (renewing on its own by card or PayPal stops, and the app starts in the new account without a plan)",
+  );
   return { moves, stays };
 }
 
@@ -275,7 +319,9 @@ export function moveSummary(options: { moveData: boolean; moveSubscription: bool
  * another one), for example when the client wants their paid plan on a
  * different app. The app it leaves goes back to no plan, as a new app; the
  * other app gets the same plan, end date and scheduled change, with the
- * storage packs bought with it. Past invoices stay where they are. The
+ * storage packs and add-ons bought with it. 291.12 What renews on its own
+ * goes on for the other app within the account, and stops when that app is
+ * another account's. Past invoices stay where they are. The
  * other app must have no plan (an app has one license, and joining two
  * would mean working out days and money: refused); nothing is charged or
  * refunded, so a pending payment of either app stops it.
@@ -334,12 +380,13 @@ export async function planMoveRefusal(store: DataStore, app: App, toApp: App | n
 /**
  * Moves the plan of an approved plan request. A license a website had
  * activated is released from it, and the key is replaced
- * (`newLicenseKey`): the old site can't take the plan back.
+ * (`newLicenseKey`): the old site can't take the plan back. 291.12 What the
+ * account it leaves pays on its own stops when the plan goes to another one.
  */
 export async function performPlanMove(
-  deps: MoveDeps & { newLicenseKey: (clientId: string, appId: string) => Promise<void> },
+  deps: MoveDeps & { newLicenseKey: (clientId: string, appId: string) => Promise<void>; gateway?: MoveGateway },
   request: AppMoveRequest,
-): Promise<{ ok: true; from: App; to: App } | { ok: false; note: string }> {
+): Promise<{ ok: true; from: App; to: App; renewals: RenewalsStopped } | { ok: false; note: string }> {
   const { store, now } = deps;
   const fail = async (note: string) => {
     await store.updateAppMoveRequest(request.id, "approved", { status: "failed", note });
@@ -352,11 +399,13 @@ export async function performPlanMove(
   if (refusal) return fail(MOVE_REFUSALS[refusal]);
   const license = (await store.getLicenseForApp(app.clientId, app.id))!;
   const activated = Boolean(await store.getActivation(license.id));
+  const renewing = await renewalsOfOthers(store, app.id, toApp!.clientId);
   await store.repointAppRows(app.id, toApp!.id, "plan", now);
   if (activated) {
     await store.deleteActivation(license.id);
     await deps.newLicenseKey(toApp!.clientId, toApp!.id);
   }
   await store.updateAppMoveRequest(request.id, "approved", { status: "moved", resultAppId: toApp!.id, note: activated ? "The website was released and the license key replaced." : null });
-  return { ok: true, from: app, to: toApp! };
+  const renewals = await stopRenewals({ store, now, ...deps.gateway }, renewing, "plan moved");
+  return { ok: true, from: app, to: toApp!, renewals };
 }

@@ -3,7 +3,7 @@ import { pushOwnerSafely } from "../owner/push-env";
 import { pushDonation, pushNewOrder, pushPlanPayment } from "../owner/push";
 import { formatAmount } from "../billing/prices";
 import { sendPlanPaidMail } from "../billing/plan-mail";
-import { completePlanPayment } from "../billing/plan-payment";
+import { completePlanPayment, finishPlanPayment } from "../billing/plan-payment";
 import { sendStoragePaidMail } from "../media/mail";
 import { afterAddonPaid } from "../addons/notify";
 import { afterYallaPaid, YALLA_PAGE } from "../yalla/notify";
@@ -14,7 +14,7 @@ import { awaitingManualPayment } from "../catalog/manual";
 import { sha256Hex } from "../crypto/tokens";
 import { getStore } from "../data";
 import type { DataStore } from "../data/store";
-import type { App, CatalogOrder, Donation, PaymentProviderId, PlanPayment } from "../data/types";
+import type { AgencySale, App, CatalogOrder, Donation, PaymentProviderId, PlanPayment } from "../data/types";
 import { completeDonationPayment, donationAccount, donationReceiptValues } from "../donations/payment";
 import { receiptUrl } from "../donations/service";
 import { emailLangOf, sendTemplate } from "../email/send";
@@ -26,7 +26,7 @@ import { refreshSitesSoon } from "../license/refresh-soon";
 import { donationReceiptPdf, receiptAttachment, sendOrderReceipt } from "../receipts/service";
 import { placePlatformOrder, platformOrderState } from "../selling/in-app-pay";
 import { inAppPayDeps } from "../selling/in-app-pay-env";
-import { linkAgencyPayment, settleAgencySale } from "../agencies/sales";
+import { settleAgencySale } from "../agencies/sales";
 
 /**
  * 37 What happens when a provider calls back: iyzico's callback (POST with
@@ -66,10 +66,32 @@ export async function settlePlanPayment(token: string, trigger: Trigger): Promis
   const store = await getStore();
   const payment = await store.getPlanPaymentByToken(sha256Hex(token));
   if (!payment) return { status: "not_found", path: "/pending" };
-  return settlePlanRecord(store, payment, trigger);
+  const settled = await settlePlanRecord(store, payment, trigger);
+  // A webhook (it has a signature to check) shows nobody anything.
+  return settled.status === "already_paid" && !trigger.verify ? afterFirstTrigger(store, payment, settled) : settled;
 }
 
-/** 80.3 A plan payment found by the pending-payments check, or by its link's token. */
+/**
+ * 291.12 The client comes back while another trigger (a webhook often comes
+ * first) is giving what they paid for: a moment is left to it, then the page
+ * says it's done. When that one stopped half way, the client is told it's on
+ * its way; the frequent job finishes it (lib/billing/undelivered.ts).
+ */
+async function afterFirstTrigger(store: DataStore, payment: PlanPayment, settled: Settled): Promise<Settled> {
+  for (let i = 0; i < 10; i++) {
+    if (!(await store.getPlanPaymentByToken(payment.tokenHash))?.undeliveredSince) return settled;
+    await new Promise((resolve) => setTimeout(resolve, 400));
+  }
+  return { ...settled, status: "pending", path: settled.path.replace("?payment=paid", "?payment=pending") };
+}
+
+/**
+ * 80.3 A plan payment found by the pending-payments check, or by its link's
+ * token. 291.12 Also one paid whose delivery stopped half way (the client's
+ * return, a webhook or the frequent job): what was left is given, and its
+ * emails follow. One recorded as paid at once (a coupon for the whole price,
+ * a bank transfer, an agency's balance) has no gateway to ask.
+ */
 export async function settlePlanRecord(store: DataStore, payment: PlanPayment, trigger: Trigger): Promise<Settled> {
   const client = await store.getClientById(payment.clientId);
   // 51 Storage packs come back to the Media page; 133 add-ons to the Add-ons page.
@@ -78,32 +100,26 @@ export async function settlePlanRecord(store: DataStore, payment: PlanPayment, t
   const page = payment.agencyId ? (payment.purpose === "topup" ? "/agency/billing" : "/agency/clients") : payment.purpose === "yalla" ? YALLA_PAGE : client?.status !== "active" ? "/pending" : payment.purpose === "storage" ? "/dashboard/media" : payment.purpose === "addon" ? "/dashboard/addons" : "/dashboard/license";
   const failed: Settled = { status: "failed", path: `${page}?payment=failed` };
   if ((payment.paymentProvider ?? "iyzico") !== trigger.provider) return failed;
-  const account = await yallappAccountFor(store, trigger.provider, encryptionKey());
-  if (!client || !account) return failed;
-  if (trigger.verify && !trigger.verify(account)) return { status: "rejected", path: page };
-  const outcome = await completePlanPayment({
-    store,
-    account,
-    urls: paymentApiUrls(),
-    now: new Date(),
-    payment,
-    iyzicoToken: trigger.iyzicoToken,
-    providerRef: trigger.providerRef,
-    encryptionKey: encryptionKey(),
-  });
+  // 291.12 Paid before the gateway's account was taken out of the settings, and not all given: it's given without it.
+  // Never for a webhook, whose signature can't be checked without the account.
+  const paidBefore = payment.status === "paid" && Boolean(payment.undeliveredSince) && !trigger.verify;
+  const recorded = paidBefore && !payment.paymentProvider;
+  const account = recorded ? null : await yallappAccountFor(store, trigger.provider, encryptionKey());
+  if (!client || (!account && !paidBefore)) return failed;
+  if (account && trigger.verify && !trigger.verify(account)) return { status: "rejected", path: page };
+  const deps = { store, urls: paymentApiUrls(), now: new Date(), payment, iyzicoToken: trigger.iyzicoToken, providerRef: trigger.providerRef, encryptionKey: encryptionKey() };
+  const outcome = account ? await completePlanPayment({ ...deps, account }) : await finishPlanPayment({ ...deps, account });
   if (outcome.kind === "failed") return failed;
   if (outcome.kind === "pending") return { status: "pending", path: `${page}?payment=pending` };
   // 92.5 What an agency paid reaches neither the client's email nor their phone: the agency bills them itself.
   if (payment.agencyId) {
-    if (outcome.kind === "paid") {
-      // 92.6 A client's plan paid to the agency and waiting for its part starts with it.
-      await linkAgencyPayment(store, outcome.payment, new Date());
-      refreshSitesSoon([outcome.activation.app?.id ?? payment.appId]);
-    }
+    if (outcome.kind === "paid") refreshSitesSoon([outcome.activation.app?.id ?? payment.appId]);
+    // 92.6b An add-on from its balance.
+    if (outcome.kind === "addon_paid") refreshSitesSoon([payment.appId]);
     return { status: outcome.kind === "already_paid" ? "already_paid" : "paid", path: `${page}?payment=paid`, paidApp: null };
   }
-  // 58 Yallapp Business: the payment's receipt reaches the owner's phone too.
-  if (outcome.kind === "paid" || outcome.kind === "storage_paid") {
+  // 58 Yallapp Business: the payment's receipt reaches the owner's phone too (not for one recorded without a gateway: the email only).
+  if (!recorded && (outcome.kind === "paid" || outcome.kind === "storage_paid")) {
     const app = payment.appId ? await store.getAppById(payment.appId) : null;
     await pushOwnerSafely((d) => pushPlanPayment(d, client.id, app, formatAmount(payment.amountCents, payment.currency), payment.id));
   }
@@ -138,8 +154,12 @@ export async function settlePlanRecord(store: DataStore, payment: PlanPayment, t
 export async function settleAgencySalePayment(token: string, trigger: Trigger): Promise<Settled> {
   const store = await getStore();
   const sale = await store.getAgencySaleByToken(sha256Hex(token));
+  return sale ? settleAgencySaleRecord(store, sale, trigger) : { status: "not_found", path: "/dashboard/license" };
+}
+
+/** 291.12 A sale found by the pending-payments check, or by its link's token. */
+export async function settleAgencySaleRecord(store: DataStore, sale: AgencySale, trigger: Trigger): Promise<Settled> {
   const page = "/dashboard/license";
-  if (!sale) return { status: "not_found", path: page };
   const status = await settleAgencySale({
     store,
     sale,
@@ -156,6 +176,23 @@ export async function settleAgencySalePayment(token: string, trigger: Trigger): 
   }
   if (status === "pending") return { status, path: `${page}?sale=pending`, paidApp: sale.appId };
   return { status, path: `${page}?sale=failed`, paidApp: sale.appId };
+}
+
+/**
+ * 291.12 A payment of Yallapp's own account named by its reference, for the
+ * one webhook Stripe has for all of them (lib/billing/subscriptions.ts): a
+ * Studio Market template's ("tpl-<id>") or a Community course's ("crs-<id>").
+ * It is settled as its buyer's return settles it: read back from the gateway,
+ * then delivered with its receipt, once. Null for any other reference.
+ */
+export async function settleOtherPurchase(store: DataStore, reference: string, trigger: Pick<Trigger, "provider" | "providerRef">): Promise<Settled | null> {
+  const [, kind, id] = /^(tpl|crs)-([\w-]{1,64})$/.exec(reference) ?? [];
+  if (!kind || !id) return null;
+  // Loaded only for one of them: the plans' webhook and the jobs don't carry the market and the academy.
+  if (kind === "crs") return (await import("../community/engage/course-payment")).settleCourseOrderById(id, trigger);
+  const { settleTemplateRecord } = await import("../studio-market/payment");
+  const order = await store.getTemplateOrder(id);
+  return order ? settleTemplateRecord(store, order, trigger) : { status: "not_found", path: "/studio/market/mine" };
 }
 
 /**

@@ -58,6 +58,9 @@ import type {
   DataStore,
   HostedDevicePatch,
   LicensePatch,
+  LicenseRead,
+  PackChange,
+  TimeGiven,
   ReleasePatch,
   SetupRequestRow,
   SigningKeyColumn,
@@ -549,6 +552,10 @@ export class MemoryStore implements DataStore {
   }
 
   async agencyBalances(agencyId: string): Promise<Record<string, number>> {
+    return this.balancesOf(agencyId);
+  }
+
+  private balancesOf(agencyId: string): Record<string, number> {
     const balances: Record<string, number> = {};
     for (const e of this.agencyLedger) if (e.agencyId === agencyId) balances[e.currency] = (balances[e.currency] ?? 0) + e.amountCents;
     return balances;
@@ -561,12 +568,16 @@ export class MemoryStore implements DataStore {
     return true;
   }
 
-  async payFromAgencyBalance(entry: AgencyLedgerEntry, payment: PlanPayment): Promise<boolean> {
-    if (!this.agencies.has(entry.agencyId) || entry.amountCents >= 0) return false;
-    const balance = (await this.agencyBalances(entry.agencyId))[entry.currency] ?? 0;
-    if (balance + entry.amountCents < 0) return false;
+  async payFromAgencyBalance(entry: AgencyLedgerEntry | null, payment: PlanPayment, saleId?: string): Promise<boolean> {
+    const agencyId = entry?.agencyId ?? payment.agencyId;
+    if (!agencyId || !this.agencies.has(agencyId) || (entry && entry.amountCents >= 0)) return false;
+    // No await between counting and writing, as MySQL's lock on the agency's row.
+    if (entry && (this.balancesOf(agencyId)[entry.currency] ?? 0) + entry.amountCents < 0) return false;
+    const sale = saleId ? this.agencySales.get(saleId) : null;
+    if (saleId && (!sale || sale.status !== "paid" || sale.planPaymentId)) return false;
     this.planPayments.set(payment.id, clone(payment));
-    this.agencyLedger.push(clone({ ...entry, planPaymentId: payment.id }));
+    if (sale) this.agencySales.set(sale.id, { ...sale, planPaymentId: payment.id, startedAt: payment.createdAt });
+    if (entry) this.agencyLedger.push(clone({ ...entry, planPaymentId: payment.id }));
     return true;
   }
 
@@ -588,9 +599,10 @@ export class MemoryStore implements DataStore {
     return sale ? clone(sale) : null;
   }
 
-  async listAgencySales(input: { agencyId?: string; clientId?: string; appId?: string; limit: number }): Promise<AgencySale[]> {
+  async listAgencySales(input: { agencyId?: string; clientId?: string; appId?: string; status?: AgencySale["status"]; startedAfter?: Date; startedBefore?: Date; limit: number }): Promise<AgencySale[]> {
     return [...this.agencySales.values()]
       .filter((s) => (!input.agencyId || s.agencyId === input.agencyId) && (!input.clientId || s.clientId === input.clientId) && (!input.appId || s.appId === input.appId))
+      .filter((s) => (!input.status || s.status === input.status) && (!input.startedAfter || s.createdAt >= input.startedAfter) && (!input.startedBefore || s.createdAt <= input.startedBefore))
       .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime() || b.id.localeCompare(a.id))
       .slice(0, input.limit)
       .map(clone);
@@ -715,6 +727,10 @@ export class MemoryStore implements DataStore {
   }
 
   async createLicense(license: License): Promise<void> {
+    this.addLicense(license);
+  }
+
+  private addLicense(license: License): void {
     for (const existing of this.licenses.values()) {
       if (license.appId !== null && existing.appId === license.appId) throw new Error("App already has a license");
       if (license.appId === null && existing.clientId === license.clientId && existing.appId === null) throw new Error("Client already has a license without an app");
@@ -758,6 +774,61 @@ export class MemoryStore implements DataStore {
   async updateLicense(id: string, patch: LicensePatch, now: Date): Promise<void> {
     const license = this.licenses.get(id);
     if (license) this.licenses.set(id, clone({ ...license, ...patch, updatedAt: now }));
+  }
+
+  async changeLicense(read: LicenseRead, patch: LicensePatch, now: Date): Promise<boolean> {
+    return this.writeLicenseAsRead(read, patch, now);
+  }
+
+  async giveLicenseTime(paymentId: string, change: ({ create: License } | { read: LicenseRead; patch: LicensePatch }) & { packs?: PackChange[] }, now: Date): Promise<TimeGiven> {
+    return this.givePaymentTime(paymentId, now, () => {
+      if ("read" in change) {
+        if (!this.writeLicenseAsRead(change.read, change.patch, now)) return false;
+      } else {
+        const { create } = change;
+        if ([...this.licenses.values()].some((l) => (create.appId ? l.appId === create.appId : l.appId === null && l.clientId === create.clientId))) return false;
+        if (create.appId === null && this.appsOf(create.clientId).some((a) => a.section !== "studio")) return false;
+        this.addLicense(create);
+      }
+      this.writePacks(change.packs ?? []);
+      return true;
+    });
+  }
+
+  private writePacks(packs: PackChange[]): void {
+    for (const pack of packs) {
+      if ("create" in pack) {
+        this.storagePacks.set(pack.create.id, clone(pack.create));
+        continue;
+      }
+      const had = this.storagePacks.get(pack.id);
+      if (had) this.storagePacks.set(pack.id, { ...had, ...clone(pack.patch) });
+    }
+  }
+
+  private writeLicenseAsRead(read: LicenseRead, patch: LicensePatch, now: Date): boolean {
+    const license = this.licenses.get(read.id);
+    const time = (date: Date | null | undefined) => date?.getTime() ?? null;
+    if (
+      !license ||
+      license.plan !== read.plan ||
+      time(license.expiresAt) !== time(read.expiresAt) ||
+      (license.nextPlan ?? null) !== (read.nextPlan ?? null) ||
+      time(license.nextPlanAt) !== time(read.nextPlanAt)
+    ) {
+      return false;
+    }
+    this.licenses.set(read.id, clone({ ...license, ...patch, updatedAt: now }));
+    return true;
+  }
+
+  /** 291.12 Marks the payment as added and writes what it's added to, both or neither: no await in between, as MySQL's transaction. */
+  private givePaymentTime(paymentId: string, now: Date, write: () => boolean): TimeGiven {
+    const payment = this.planPayments.get(paymentId);
+    if (!payment || payment.givenAt) return "before";
+    if (!write()) return "changed";
+    this.planPayments.set(paymentId, { ...payment, givenAt: now });
+    return "given";
   }
 
   async listLicensesEndedBetween(from: Date, to: Date): Promise<License[]> {
@@ -823,6 +894,10 @@ export class MemoryStore implements DataStore {
     }
     for (const [id, payment] of this.planPayments) {
       if (payment.clientId === app.clientId && payment.appId === null) this.planPayments.set(id, { ...payment, appId: app.id });
+    }
+    // 291.12 And what renews it: shown on the app's page, stopped with it.
+    for (const [id, s] of this.yallappSubscriptions) {
+      if (s.clientId === app.clientId && s.appId === null) this.yallappSubscriptions.set(id, { ...s, appId: app.id });
     }
   }
 
@@ -2930,9 +3005,30 @@ export class MemoryStore implements DataStore {
   async payPlanPayment(id: string, paymentId: string, now: Date): Promise<boolean> {
     const payment = this.planPayments.get(id);
     if (!payment || payment.status !== "pending") return false;
-    // 291.11 One our team deleted while it was still being paid is back: the money is real.
-    this.planPayments.set(id, { ...payment, status: "paid", paymentId, paidAt: now, deletedAt: null, deletedBy: null });
+    // 291.11 One our team deleted while it was still being paid is back: the money is real. 291.12 What it paid for is to deliver now.
+    this.planPayments.set(id, { ...payment, status: "paid", paymentId, paidAt: now, deletedAt: null, deletedBy: null, undeliveredSince: now });
     return true;
+  }
+
+  async claimPlanDelivery(id: string, now: Date, startedBefore: Date): Promise<boolean> {
+    const payment = this.planPayments.get(id);
+    if (payment?.status !== "paid" || !payment.undeliveredSince || payment.undeliveredSince.getTime() >= startedBefore.getTime()) return false;
+    this.planPayments.set(id, { ...payment, undeliveredSince: now });
+    return true;
+  }
+
+  async finishPlanDelivery(id: string): Promise<void> {
+    const payment = this.planPayments.get(id);
+    if (payment) this.planPayments.set(id, { ...payment, undeliveredSince: null });
+  }
+
+  async listUndeliveredPlanPayments(input: { paidAfter: Date; startedBefore: Date; limit: number }): Promise<PlanPayment[]> {
+    const since = (p: PlanPayment) => p.undeliveredSince?.getTime() ?? Number.POSITIVE_INFINITY;
+    return [...this.planPayments.values()]
+      .filter((p) => p.status === "paid" && since(p) < input.startedBefore.getTime() && (p.paidAt?.getTime() ?? 0) > input.paidAfter.getTime())
+      .sort((a, b) => since(a) - since(b))
+      .slice(0, input.limit)
+      .map(clone);
   }
 
   async failPlanPayment(id: string): Promise<void> {
@@ -2950,7 +3046,8 @@ export class MemoryStore implements DataStore {
   private yallappSubscriptions = new Map<string, YallappSubscription>();
 
   async createYallappSubscription(subscription: YallappSubscription): Promise<boolean> {
-    if (await this.getYallappSubscriptionByRef(subscription.provider, subscription.providerRef)) return false;
+    // No await between looking and adding, as the unique index of MySQL: two calls at the same moment record it once.
+    if ([...this.yallappSubscriptions.values()].some((s) => s.provider === subscription.provider && s.providerRef === subscription.providerRef)) return false;
     this.yallappSubscriptions.set(subscription.id, clone(subscription));
     return true;
   }
@@ -2979,6 +3076,17 @@ export class MemoryStore implements DataStore {
           s.updatedAt.getTime() < input.checkedBefore.getTime(),
       )
       .sort((a, b) => a.updatedAt.getTime() - b.updatedAt.getTime())
+      .slice(0, input.limit)
+      .map(clone);
+  }
+
+  async listYallappSubscriptionsToStop(input: { askedBefore: Date; limit: number }): Promise<YallappSubscription[]> {
+    const asked = (s: YallappSubscription) => s.stopAskedAt?.getTime() ?? 0;
+    const nobodyUses = (s: YallappSubscription) =>
+      this.clients.get(s.clientId)?.status === "suspended" || (s.appId !== null && (this.deletedApps.has(s.appId) || (this.apps.get(s.appId)?.clientId ?? s.clientId) !== s.clientId));
+    return [...this.yallappSubscriptions.values()]
+      .filter((s) => (s.status === "active" || s.status === "past_due") && !s.cancelAtPeriodEnd && (s.stopAskedAt ? asked(s) < input.askedBefore.getTime() : nobodyUses(s)))
+      .sort((a, b) => asked(a) - asked(b))
       .slice(0, input.limit)
       .map(clone);
   }
@@ -6852,7 +6960,8 @@ export class MemoryStore implements DataStore {
       ...[...this.planPayments.values()].filter(due).map((record) => ({ kind: "plan" as const, record: clone(record) })),
       ...[...this.donations.values()].filter(due).map((record) => ({ kind: "donation" as const, record: clone(record) })),
     ];
-    return all.sort((a, b) => a.record.createdAt.getTime() - b.record.createdAt.getTime()).slice(0, query.limit);
+    const asked = (p: PendingPayment) => p.record.providerCheckedAt?.getTime() ?? 0;
+    return all.sort((a, b) => asked(a) - asked(b) || a.record.createdAt.getTime() - b.record.createdAt.getTime()).slice(0, query.limit);
   }
 
   async markPaymentChecked(kind: PendingPayment["kind"], id: string | number, now: Date): Promise<void> {
@@ -7102,8 +7211,8 @@ export class MemoryStore implements DataStore {
     }
   }
 
-  async listCouponRedemptions(input: { couponId?: string; clientId?: string }): Promise<CouponRedemption[]> {
-    return this.countedRedemptions()
+  async listCouponRedemptions(input: { couponId?: string; clientId?: string; deleted?: "with" }): Promise<CouponRedemption[]> {
+    return (input.deleted === "with" ? this.couponRedemptions : this.countedRedemptions())
       .filter((r) => (input.couponId === undefined || r.couponId === input.couponId) && (input.clientId === undefined || r.clientId === input.clientId))
       .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
       .map(clone);
@@ -7719,6 +7828,14 @@ export class MemoryStore implements DataStore {
     if (pack) this.storagePacks.set(id, { ...pack, ...clone(patch) });
   }
 
+  async giveStoragePacks(paymentId: string, packs: PackChange[], now: Date): Promise<boolean> {
+    const given = this.givePaymentTime(paymentId, now, () => {
+      this.writePacks(packs);
+      return true;
+    });
+    return given === "given";
+  }
+
   async deleteStoragePack(appId: string, id: string): Promise<void> {
     if (this.storagePacks.get(id)?.appId === appId) this.storagePacks.delete(id);
   }
@@ -7728,6 +7845,20 @@ export class MemoryStore implements DataStore {
 
   async createAppAddon(addon: AppAddon): Promise<void> {
     this.appAddons.set(addon.id, clone(addon));
+  }
+
+  async giveAddonTime(paymentId: string, change: { create: AppAddon } | { read: Pick<AppAddon, "id" | "activeUntil" | "status">; patch: AppAddonPatch }, now: Date): Promise<TimeGiven> {
+    return this.givePaymentTime(paymentId, now, () => {
+      if ("create" in change) {
+        this.appAddons.set(change.create.id, clone(change.create));
+        return true;
+      }
+      const { read } = change;
+      const addon = this.appAddons.get(read.id);
+      if (!addon || addon.status !== read.status || (addon.activeUntil?.getTime() ?? null) !== (read.activeUntil?.getTime() ?? null)) return false;
+      this.appAddons.set(read.id, { ...addon, ...clone(change.patch) });
+      return true;
+    });
   }
 
   async getAppAddon(id: string): Promise<AppAddon | null> {
@@ -7812,6 +7943,18 @@ export class MemoryStore implements DataStore {
   async saveYallaEntitlement(entitlement: YallaEntitlement): Promise<void> {
     for (const [key, e] of this.yallaEntitlements) if (e.clientId === entitlement.clientId && e.product === entitlement.product) this.yallaEntitlements.delete(key);
     this.yallaEntitlements.set(entitlement.id, clone(entitlement));
+  }
+
+  async giveYallaTime(paymentId: string, changes: { read: Pick<YallaEntitlement, "id" | "activeUntil"> | null; next: YallaEntitlement }[], now: Date): Promise<TimeGiven> {
+    const rowOf = (e: YallaEntitlement) => [...this.yallaEntitlements.values()].find((had) => had.clientId === e.clientId && had.product === e.product);
+    return this.givePaymentTime(paymentId, now, () => {
+      for (const { read, next } of changes) {
+        const had = rowOf(next);
+        if (read ? had?.id !== read.id || had.activeUntil.getTime() !== read.activeUntil.getTime() : had) return false;
+      }
+      for (const { next } of changes) this.yallaEntitlements.set(next.id, clone(next));
+      return true;
+    });
   }
 
   // 251 A code's sites, its downloads and the connect page's grants
@@ -8902,6 +9045,9 @@ export class MemoryStore implements DataStore {
     give(this.licenses);
     give(this.builds);
     give(this.storagePacks);
+    // 291.12 Its add-ons and its Prime gift too.
+    give(this.appAddons);
+    give(this.primeGifts);
     give(this.ownerNotices);
     give(this.appErrors);
     for (const [key, row] of this.publishingRequests) if (row.appId === appId) this.publishingRequests.set(key, { ...row, clientId: toClientId });
@@ -8971,6 +9117,10 @@ export class MemoryStore implements DataStore {
       move(this.storagePacks, true);
       // 133 The app's add-ons go with its plan, like its storage packs.
       move(this.appAddons, true);
+      // 291.12 What renews them too, within the account whose card or PayPal pays it (another account's: stopped, lib/apps/move.ts).
+      for (const [id, sub] of this.yallappSubscriptions) {
+        if (sub.appId === fromAppId && sub.clientId === to.clientId) this.yallappSubscriptions.set(id, { ...sub, appId: toAppId });
+      }
       for (const [id, license] of this.licenses) if (license.appId === toAppId) this.licenses.set(id, { ...license, updatedAt: now });
       // 132 Prime given as a gift, kept by its app.
       const gift = this.primeGifts.get(fromAppId);
@@ -10827,7 +10977,7 @@ export class MemoryStore implements DataStore {
     return found ? clone(found) : null;
   }
 
-  async listTemplateOrders(filter: { clientId?: string; designerId?: string; templateId?: string; licenceId?: string; status?: TemplateOrderStatus }): Promise<TemplateOrder[]> {
+  async listTemplateOrders(filter: { clientId?: string; designerId?: string; templateId?: string; licenceId?: string; status?: TemplateOrderStatus; undelivered?: boolean; startedAfter?: Date; startedBefore?: Date }): Promise<TemplateOrder[]> {
     return [...this.templateOrders.values()]
       .filter(
         (o) =>
@@ -10835,7 +10985,10 @@ export class MemoryStore implements DataStore {
           (!filter.designerId || o.designerId === filter.designerId) &&
           (!filter.templateId || o.templateId === filter.templateId) &&
           (!filter.licenceId || o.licenceId === filter.licenceId) &&
-          (!filter.status || o.status === filter.status),
+          (!filter.status || o.status === filter.status) &&
+          (!filter.undelivered || !o.startsAt) &&
+          (!filter.startedAfter || o.createdAt >= filter.startedAfter) &&
+          (!filter.startedBefore || o.createdAt <= filter.startedBefore),
       )
       .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime() || (a.id < b.id ? 1 : -1))
       .map(clone);

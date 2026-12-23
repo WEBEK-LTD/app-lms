@@ -8,8 +8,9 @@ import { openMailer } from "@/lib/mail";
 import { getPlans } from "@/lib/settings/platform";
 import { runIntegrationChecks } from "@/lib/integrations/schedule";
 import { checkPendingPayments } from "@/lib/payments/pending";
-import { checkDueSubscriptions, remindRenewalsSoon, stopDeletedRenewals } from "@/lib/billing/subscriptions";
-import { sendRenewalSoonMail, subscriptionDeps } from "@/lib/billing/subscription-env";
+import { checkDueSubscriptions, remindRenewalsSoon, stopLeftRenewals } from "@/lib/billing/subscriptions";
+import { renewalDelivery, sendRenewalSoonMail, subscriptionDeps } from "@/lib/billing/subscription-env";
+import { finishUndelivered } from "@/lib/billing/undelivered";
 import { fetchWaitingPhotos } from "@/lib/market/photos";
 import { safeFetcher } from "@/lib/net/safe-fetch";
 import { errorResponse, hasBearerToken, json } from "@/lib/http";
@@ -38,8 +39,11 @@ import { poolParent, yallappFirebase } from "@/lib/firebase/env";
  * (lib/watch). 79.2 Then, when there are any, it moves encrypted values to the
  * current key for a few seconds (lib/jobs/rekey.ts). 80.2 Then a few apps'
  * connections are checked again, each app once a day (lib/integrations/schedule.ts).
- * 80.3 And payments left pending are asked about at their provider (lib/payments/pending.ts);
- * 291.4 subscriptions past their period's end, at Stripe or PayPal (lib/billing/subscriptions.ts).
+ * 80.3 And payments left pending are asked about at their provider (lib/payments/pending.ts), 291.12 Studio
+ * Market templates, Community courses and what clients pay their agency too;
+ * 291.4 subscriptions past their period's end, at Stripe or PayPal (lib/billing/subscriptions.ts),
+ * where renewals that were to stop and still go on are stopped again; 291.12 and what was
+ * paid but not all given is given (lib/billing/undelivered.ts).
  * 115 Then a few picture links from marketplace imports become products' photos (lib/market/photos.ts).
  * 274 In a scheduled call (`x-yallapp-job: scheduled`) those last parts share what is left
  * of the run's 10 seconds (lib/jobs/budget.ts): one that no longer fits waits for the
@@ -95,12 +99,14 @@ export async function POST(request: Request): Promise<Response> {
           : Promise.resolve(null),
       // 80.3 Payments whose provider never called back, asked about.
       pendingPayments: () => budget.part("pending payments", (budgetMs) => checkPendingPayments({ store, now, budgetMs, limit: 20 }), { budgetMs: 5000 }),
+      // 291.12 Payments taken whose delivery stopped half way: what was left is given, and the client told, once.
+      undelivered: () => budget.part("undelivered payments", (budgetMs) => finishUndelivered({ store, now, budgetMs, limit: 10, renewal: renewalDelivery(store, now) }), { budgetMs: 5000 }),
       // 291.4 Renewals whose webhook never came: subscriptions past their period's end, asked about once an hour.
-      // 291 Renewals of deleted apps and accounts the gateway didn't stop at the deletion, tried again.
+      // 291 Renewals left going though they were to stop (a deleted app or account, or 291.12 one the gateway didn't stop when asked), tried again.
       subscriptions: () =>
         budget.part("subscriptions", async () => ({
           ...(await checkDueSubscriptions({ store, now, limit: 5, depsFor: (s) => subscriptionDeps(store, s) })),
-          deleted: await stopDeletedRenewals({ store, now, encryptionKey: encryptionKey(), urls: paymentApiUrls() }),
+          left: await stopLeftRenewals({ store, now, encryptionKey: encryptionKey(), urls: paymentApiUrls() }),
           // 291 A renewal of a year or more, told 7 days before it's charged (once).
           soon: await remindRenewalsSoon({ store, now, baseUrl: appUrl(), mail: (s) => sendRenewalSoonMail(store, s) }),
         })),
@@ -115,9 +121,9 @@ export async function POST(request: Request): Promise<Response> {
     for (const name of rotated(Object.keys(tail) as (keyof typeof tail)[], Math.floor(now.getTime() / 300_000))) {
       (done as Record<string, unknown>)[name] = await tail[name]();
     }
-    const { rekey = null, integrations = null, pendingPayments = null, subscriptions = null, productPhotos = null, communityEvents = null, contracts = null } = done;
+    const { rekey = null, integrations = null, pendingPayments = null, undelivered = null, subscriptions = null, productPhotos = null, communityEvents = null, contracts = null } = done;
     budget.report();
-    return { ...jobs, watch, rekey: rekey && { moved: rekey.moved, failed: rekey.failed, done: rekey.done }, integrations, pendingPayments, subscriptions, productPhotos, communityEvents, contracts, later: budget.later };
+    return { ...jobs, watch, rekey: rekey && { moved: rekey.moved, failed: rekey.failed, done: rekey.done }, integrations, pendingPayments, undelivered, subscriptions, productPhotos, communityEvents, contracts, later: budget.later };
   });
   return json(report);
 }

@@ -685,9 +685,9 @@ mobile/
   `app:payment:<app id>`). Refunds: see below.
   Test runs point `IYZICO_API_URL`, `KASHIER_API_URL` and
   `FAWATERK_API_URL` at fake servers (refused on Netlify).
-  96 Stripe and PayPal (`stripe.ts`, `paypal.ts`) are for a client's own
-  keys only (Yallapp's plans stay on iyzico, Kashier and Fawaterk:
-  `YallappProviderId`). Stripe: the secret key (or a restricted key) as a
+  96 Stripe and PayPal (`stripe.ts`, `paypal.ts`) take a client's own keys,
+  and since 291.3 Yallapp's own accounts too (see "Paying Yallapp through
+  Stripe and PayPal"). Stripe: the secret key (or a restricted key) as a
   Bearer token; test or live by its prefix; `POST /v1/checkout/sessions`
   with one line for the total, `client_reference_id` our reference and
   `expires_at` the hold (31 minutes to 23 hours), read back with
@@ -2238,6 +2238,63 @@ platform, its own API):
   - Shop sales taken on Yallapp's own account have
     `catalog_orders.sale_deleted_at`: gone from the team's list and totals,
     while the shop keeps its order.
+
+## Paying Yallapp through Stripe and PayPal (Phase 291)
+
+- **What is charged.** Dollars, through Yallapp's own Stripe or PayPal
+  account (platform settings `stripe` and `paypal`, secrets encrypted), and
+  pounds through Kashier or Fawaterk where the team offers them
+  (`chargeCurrencyFor`, lib/billing/prices.ts). Nothing is made in Stripe's
+  or PayPal's dashboards beforehand: a payment carries what is bought.
+- **What renews.** A period of 1, 6, 12, 24 or 36 months paid by card is a
+  Stripe subscription; 1 or 12 months with PayPal a PayPal one (`renewsBy`,
+  lib/billing/subscriptions.ts). Lifetime, a coupon's price, an agency's
+  payment and pounds are paid once. Each subscription is a row of
+  `yallapp_subscriptions` (migration `0209`), and each later period the
+  gateway charges is a plan payment of its own, a copy of the first one with
+  `renewal_of`, its token made from the gateway's reference for that period:
+  recorded once however many triggers see it.
+- **Who says a period was paid.** Only the gateway, read back with our keys.
+  A webhook (`POST /api/pay/stripe/yallapp`, signed; `POST
+  /api/pay/paypal/yallapp`, verified by PayPal) or the frequent job's hourly
+  check of a subscription past its period's end only says what to read. At
+  Stripe a paid invoice of a new period (`subscription_cycle`); at PayPal
+  each payment its own list shows after the first, since its count of cycles
+  also goes up for a period it gave up charging. `current_period_end` is the
+  end of what was *paid*: the gateway names the next period before charging
+  it, so that date alone never moves ours.
+- **Paid, then given (291.12, migration `0211`).** The server can stop
+  between a payment being marked paid and what it paid for being given.
+  `payPlanPayment` marks both `paid` and `undelivered_since` in one write;
+  giving everything clears the mark. One left behind is taken up after 5
+  minutes by the next trigger (`claimPlanDelivery`, one at a time) or by the
+  frequent job (lib/billing/undelivered.ts, less and less often for 14
+  days), and each part is given once per payment
+  (`licenses.last_payment_id`, `app_addons.payment_id`, the media packs').
+- **Three days' grace.** A plan or add-on that renews on its own runs 3 days
+  past the paid period (`RENEWAL_GRACE_DAYS`), once and not added up: a
+  gateway charges on the period's last day or some hours later, and tries a
+  declined card again, while the app goes on working.
+- **Stopping.** `stopRenewals` asks the gateway to stop at the end of the
+  paid period, and never fails what asked for it: the client's button, a
+  deleted, moved or suspended app or account, a plan paid another way or
+  going down, an add-on paid again. The row is marked `stop_asked_at` before
+  the gateway is asked; what it didn't take is asked again every 15 minutes
+  until it does (`stopLeftRenewals`).
+- **Another card.** Checkout in setup mode takes the card, then the
+  subscription itself is told to use it (lib/billing/change-card.ts,
+  lib/payments/stripe-card.ts), by the client's return (`GET
+  /api/pay/stripe/card`) or the webhook. Stripe's Customer Portal isn't
+  used: it changes the customer's card, while a subscription started by
+  Checkout has its own, which wins. PayPal's clients choose what pays at
+  PayPal.
+- **A renewal that fails.** The client is emailed once per failure, with
+  Stripe's page for that invoice or, for PayPal, our Plan page. PayPal gives
+  up after one failed period, so nothing is charged twice later.
+- **What the team is told** (lib/watch/payments.ts, Admin › Watching): a
+  payment not given within an hour, a renewal that was to stop and still
+  renews 3 days before its charge, and one over 2 days late with neither a
+  payment nor a failure seen.
 
 ## The plugin and WordPress.org (Phase 76)
 

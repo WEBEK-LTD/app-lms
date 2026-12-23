@@ -188,7 +188,7 @@ describe("52 plans and payments", () => {
   it("uses Kashier for Yallapp's plans until the team chooses another gateway", async () => {
     const { store } = await setupClient();
     expect(await yallappBilling(store, { fresh: true })).toEqual({ planProvider: "kashier", egpPerUsd: null, methods: ["kashier"] });
-    expect(await yallappPlanAccount(store, KEY)).toBeNull();
+    expect(await yallappPlanAccount(store, KEY, { email: "sara@academy.test" })).toBeNull();
     await store.setPlatformSetting("billing", { planProvider: "iyzico", egpPerUsd: 48.5 }, "owner@yallapp.test", NOW);
     expect(await yallappBilling(store, { fresh: true })).toEqual({ planProvider: "iyzico", egpPerUsd: 48.5, methods: ["iyzico"] });
   });

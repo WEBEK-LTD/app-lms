@@ -1,134 +1,47 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { completePlanPayment, deliverPaidPlanPayment, startPlanPayment } from "@/lib/billing/plan-payment";
 import { paypalPlanKey } from "@/lib/billing/paypal-plans";
-import { checkDueSubscriptions, handleYallappPaypalWebhook, renewsBy, stopRenewing, type SubscriptionDeps, type YallappWebhookDeps } from "@/lib/billing/subscriptions";
-import { sha256Hex } from "@/lib/crypto/tokens";
+import { checkDueSubscriptions, handleYallappPaypalWebhook, renewsBy, stopRenewing } from "@/lib/billing/subscriptions";
 import type { PlanPayment } from "@/lib/data/types";
-import type { PaymentAccount } from "@/lib/payments/provider";
-import { paypalIntervalOf, type PaypalWebhookHeaders } from "@/lib/payments/paypal-subscriptions";
-import { PLAN_INFO, plansWith } from "@/lib/plans";
+import { paypalIntervalOf } from "@/lib/payments/paypal-subscriptions";
 import { clearPlatformSettingsCache, encryptSetting, platformSetting } from "@/lib/settings/platform";
-import { fetcherFor, type FakeAnswer, type FakeRequest } from "./fake-stripe-paypal";
 import { days, KEY, licenseOf, NOW, setupClient } from "./helpers";
+import { fakePaypalBilling, PAYPAL, PAYPAL_HEADERS, renewalDeps, saveAccounts, settle, startPaying, webhookDeps } from "./phase291-fakes";
 
 /**
  * 291.5 Yallapp's plans renewed by PayPal, monthly and yearly: the catalog
  * product and billing plan made once through the API and kept, the
- * subscription approved on PayPal's page, each paid cycle extending the
- * license once (the webhook verified by PayPal itself), a suspension
- * emailed once, and cancelling.
+ * subscription approved on PayPal's page, each payment PayPal takes
+ * extending the license once (the webhook verified by PayPal itself), a
+ * suspension emailed once, and cancelling.
  */
 
-const PAYPAL: Extract<PaymentAccount, { provider: "paypal" }> = { provider: "paypal", keys: { clientId: "yallapp-client", secret: "yallapp-secret", sandbox: true } };
-const PLANS = plansWith({ growth: { ...PLAN_INFO.growth, highlights: [...PLAN_INFO.growth.highlights], features: [...PLAN_INFO.growth.features], priceCents: 100000, usdCents: 2000, onRequest: false, billingMonths: 1 } });
-const OFFER = { charged: { cents: 2000, currency: "USD" as const }, shown: { cents: 2000, currency: "USD" as const } };
-const HEADERS: PaypalWebhookHeaders = { transmissionId: "t-1", transmissionTime: NOW.toISOString(), transmissionSig: "sig", certUrl: "https://api.sandbox.paypal.com/cert", authAlgo: "SHA256withRSA" };
-
-/** A fake PayPal: products, plans and one subscription, and the webhook check. */
-function fakePaypalBilling() {
-  const calls: FakeRequest[] = [];
-  const state = {
-    products: 0,
-    plans: [] as Record<string, unknown>[],
-    subscription: null as null | { body: Record<string, unknown>; status: string; cycles: number },
-    verification: "SUCCESS",
-  };
-  const ok = (json: unknown, status = 200): FakeAnswer => ({ status, json });
-  const subscriptionJson = () => {
-    const s = state.subscription!;
-    return {
-      id: "I-SUB1",
-      status: s.status,
-      plan_id: s.body.plan_id,
-      custom_id: s.body.custom_id,
-      billing_info: {
-        cycle_executions: [{ tenure_type: "REGULAR", sequence: 1, cycles_completed: s.cycles }],
-        ...(s.cycles ? { last_payment: { amount: { value: "20.00", currency_code: "USD" } } } : {}),
-        next_billing_time: days(30 * (s.cycles + 1)).toISOString(),
-      },
-    };
-  };
-  const handle = (r: FakeRequest): FakeAnswer => {
-    if (r.path === "/v1/oauth2/token") return ok({ access_token: "A21-token" });
-    if (r.method === "POST" && r.path === "/v1/catalogs/products") {
-      state.products++;
-      return ok({ id: `PROD-${state.products}` }, 201);
-    }
-    if (r.method === "POST" && r.path === "/v1/billing/plans") {
-      state.plans.push(JSON.parse(r.body) as Record<string, unknown>);
-      return ok({ id: `P-${state.plans.length}` }, 201);
-    }
-    if (r.method === "POST" && r.path === "/v1/billing/subscriptions") {
-      state.subscription = { body: JSON.parse(r.body) as Record<string, unknown>, status: "APPROVAL_PENDING", cycles: 0 };
-      return ok({ id: "I-SUB1", status: "APPROVAL_PENDING", links: [{ rel: "approve", href: "https://www.sandbox.paypal.com/webapps/billing/subscriptions?ba_token=BA-1" }] }, 201);
-    }
-    if (r.method === "GET" && r.path === "/v1/billing/subscriptions/I-SUB1" && state.subscription) return ok(subscriptionJson());
-    if (r.method === "POST" && r.path === "/v1/billing/subscriptions/I-SUB1/cancel" && state.subscription) {
-      state.subscription.status = "CANCELLED";
-      return ok({});
-    }
-    if (r.method === "POST" && r.path === "/v1/notifications/verify-webhook-signature") return ok({ verification_status: state.verification });
-    return { status: 404, json: { name: "RESOURCE_NOT_FOUND", message: `No route ${r.method} ${r.path}` } };
-  };
-  return { calls, state, fetcher: fetcherFor(handle, calls) };
-}
-
-async function start(setup: Awaited<ReturnType<typeof setupClient>>, fetcher: typeof fetch) {
-  let token = "";
-  const url = await startPlanPayment({
-    store: setup.store,
-    account: PAYPAL,
-    fetcher,
-    now: NOW,
-    client: setup.client,
-    user: setup.user,
-    plan: PLANS.growth,
-    billing: { city: "Cairo", address: "26 July Street, Zamalek" },
-    ip: "203.0.113.5",
-    callbackUrls: (t) => {
-      token = t;
-      return { returnUrl: `https://yallapp.test/api/pay/plan/${t}`, webhookUrl: null };
-    },
-    offer: OFFER,
-  });
-  return { url, payment: (await setup.store.getPlanPaymentByToken(sha256Hex(token)))! };
+/** Yallapp's account set up, and a plan's first month started on it. */
+async function started() {
+  const setup = await setupClient({ plan: "growth", activeUntil: days(30) });
+  await saveAccounts(setup.store);
+  const paypal = fakePaypalBilling();
+  const { url, payment } = await startPaying(setup, PAYPAL, paypal.fetcher);
+  return { setup, paypal, url, payment };
 }
 
 async function paidFirstMonth() {
-  const setup = await setupClient({ plan: "growth", activeUntil: days(30) });
-  const paypal = fakePaypalBilling();
-  await setup.store.setPlatformSetting("paypal", { clientId: "yallapp-client", secretEncrypted: encryptSetting("paypal", "yallapp-secret", KEY), sandbox: true, webhookId: "8PT597110X687430LKGECATA" }, "admin", NOW);
-  const { url, payment } = await start(setup, paypal.fetcher);
-  paypal.state.subscription!.status = "ACTIVE";
-  paypal.state.subscription!.cycles = 1;
-  const outcome = await completePlanPayment({ store: setup.store, account: PAYPAL, fetcher: paypal.fetcher, now: NOW, payment, encryptionKey: KEY });
+  const begun = await started();
+  const { setup, paypal, payment } = begun;
+  paypal.approve();
+  const outcome = await settle(setup, PAYPAL, paypal.fetcher, payment);
   const subscription = (await setup.store.getYallappSubscriptionByRef("paypal", "I-SUB1"))!;
-  return { setup, paypal, url, payment, outcome, subscription };
+  return { ...begun, outcome, subscription };
 }
 
-function webhookDeps(setup: Awaited<ReturnType<typeof setupClient>>, fetcher: typeof fetch, extra: Partial<SubscriptionDeps> & { delivered?: PlanPayment[] } = {}): YallappWebhookDeps {
-  return {
-    store: setup.store,
-    fetcher,
-    now: NOW,
-    encryptionKey: KEY,
-    deliver: async (payment) => {
-      extra.delivered?.push(payment);
-      return deliverPaidPlanPayment({ store: setup.store, now: NOW, encryptionKey: KEY }, payment);
-    },
-    failed: extra.failed,
-    settleFirst: async () => undefined,
-  };
-}
-
-const sale = (cycle: number) => JSON.stringify({ id: `WH-${cycle}`, event_type: "PAYMENT.SALE.COMPLETED", resource: { id: `SALE-${cycle}`, billing_agreement_id: "I-SUB1", custom: "" } });
+/** PayPal's webhook for a payment it took, as it sends it. */
+const sale = (n: number) => JSON.stringify({ id: `WH-${n}`, event_type: "PAYMENT.SALE.COMPLETED", resource: { id: `SALE-${n}`, billing_agreement_id: "I-SUB1", custom: "" } });
 
 describe("291.5 PayPal renews Yallapp's plans", () => {
   beforeEach(() => clearPlatformSettingsCache());
   afterEach(() => clearPlatformSettingsCache());
 
   it("renews a month or a year; 6, 24 and 36 months and lifetime stay one order", () => {
-    expect([1, 12, 6, 24, 36, 1200].map(paypalIntervalOf)).toEqual(["MONTH", "YEAR", null, null, null, null]);
+    expect([1, 12, 6, 24, 36, 0, 1200].map(paypalIntervalOf)).toEqual(["MONTH", "YEAR", null, null, null, null, null]);
     expect(renewsBy("paypal", 1)).toBe(true);
     expect(renewsBy("paypal", 12)).toBe(true);
     expect(renewsBy("paypal", 24)).toBe(false);
@@ -153,69 +66,116 @@ describe("291.5 PayPal renews Yallapp's plans", () => {
     expect(paypal.calls.find((c) => c.path === "/v1/billing/plans")!.headers["paypal-request-id"]).toMatch(/^yallapp-plan-[0-9a-f]{32}$/);
 
     // The next payment uses the plan kept.
-    await start(setup, paypal.fetcher);
+    await startPaying(setup, PAYPAL, paypal.fetcher);
     expect(paypal.state.products).toBe(1);
     expect(paypal.state.plans).toHaveLength(1);
   });
 
-  it("keeps the subscription once its first cycle is paid", async () => {
+  it("keeps the subscription once its first payment is taken", async () => {
     const { outcome, subscription, payment } = await paidFirstMonth();
     expect(outcome.kind).toBe("paid");
-    expect(subscription).toMatchObject({ provider: "paypal", providerRef: "I-SUB1", firstPaymentId: payment.id, status: "active", amountCents: 2000, currency: "USD" });
+    expect(subscription).toMatchObject({ provider: "paypal", providerRef: "I-SUB1", firstPaymentId: payment.id, status: "active", amountCents: 2000, currency: "USD", currentPeriodEnd: days(31) });
   });
 
-  it("extends the license once per paid cycle; a webhook PayPal didn't sign is refused", async () => {
-    const { setup, paypal } = await paidFirstMonth();
-    const before = (await licenseOf(setup.store, setup.client.id))!.expiresAt!;
+  it("extends the license once per payment PayPal took; a webhook PayPal didn't sign is refused", async () => {
+    const { setup, paypal, subscription } = await paidFirstMonth();
+    const { store, client } = setup;
+    const before = (await licenseOf(store, client.id))!.expiresAt;
     const delivered: PlanPayment[] = [];
-    const deps = webhookDeps(setup, paypal.fetcher, { delivered });
-    paypal.state.subscription!.cycles = 2;
+    const at = days(31);
+    const deps = webhookDeps(store, PAYPAL, paypal.fetcher, { delivered, now: at });
+    paypal.charge("SALE-2", at);
 
     paypal.state.verification = "FAILURE";
-    expect(await handleYallappPaypalWebhook(deps, sale(2), HEADERS)).toMatchObject({ status: 400, body: { error: "invalid_signature" } });
-    expect(await handleYallappPaypalWebhook(deps, sale(2), { ...HEADERS, transmissionSig: null })).toMatchObject({ status: 400 });
+    expect(await handleYallappPaypalWebhook(deps, sale(2), PAYPAL_HEADERS)).toMatchObject({ status: 400, body: { error: "invalid_signature" } });
+    expect(await handleYallappPaypalWebhook(deps, sale(2), { ...PAYPAL_HEADERS, transmissionSig: null })).toMatchObject({ status: 400 });
     expect(delivered).toHaveLength(0);
 
     paypal.state.verification = "SUCCESS";
-    expect(await handleYallappPaypalWebhook(deps, sale(2), HEADERS)).toEqual({ status: 200, body: { received: true, synced: true } });
-    expect(await handleYallappPaypalWebhook(deps, sale(2), HEADERS)).toEqual({ status: 200, body: { received: true, synced: true } });
+    expect(await handleYallappPaypalWebhook(deps, sale(2), PAYPAL_HEADERS)).toEqual({ status: 200, body: { received: true, synced: true } });
+    expect(await handleYallappPaypalWebhook(deps, sale(2), PAYPAL_HEADERS)).toEqual({ status: 200, body: { received: true, synced: true } });
     expect(delivered).toHaveLength(1);
-    expect(delivered[0]).toMatchObject({ paymentId: "I-SUB1:2", paymentProvider: "paypal", amountCents: 2000 });
+    expect(delivered[0]).toMatchObject({ paymentId: "SALE-2", paymentProvider: "paypal", amountCents: 2000, currency: "USD", renewalOf: subscription.id });
     const verify = paypal.calls.filter((c) => c.path === "/v1/notifications/verify-webhook-signature").at(-1)!;
     expect(JSON.parse(verify.body)).toMatchObject({ webhook_id: "8PT597110X687430LKGECATA", transmission_id: "t-1", webhook_event: { id: "WH-2" } });
-    const after = (await licenseOf(setup.store, setup.client.id))!.expiresAt!;
+    const after = (await licenseOf(store, client.id))!.expiresAt;
     expect(after.getUTCMonth()).toBe((before.getUTCMonth() + 1) % 12);
+    expect((await store.getYallappSubscription(subscription.id))!.currentPeriodEnd).toEqual(days(62));
 
-    // A webhook lost: the hourly check counts the cycles paid since.
-    paypal.state.subscription!.cycles = 3;
-    const later = days(70);
-    const sub = (await setup.store.getYallappSubscriptionByRef("paypal", "I-SUB1"))!;
-    await setup.store.updateYallappSubscription(sub.id, { currentPeriodEnd: days(60), updatedAt: days(60) });
-    const result = await checkDueSubscriptions({ store: setup.store, now: later, limit: 5, depsFor: async () => ({ ...webhookDeps(setup, paypal.fetcher, { delivered }), account: PAYPAL, now: later }) });
-    expect(result).toEqual({ checked: 1, renewed: 1, failed: 0 });
-    expect(delivered.map((p) => p.paymentId)).toEqual(["I-SUB1:2", "I-SUB1:3"]);
+    // The next one's webhook lost: the hourly check finds what PayPal took since.
+    paypal.charge("SALE-3", days(62));
+    const later = new Date(days(62).getTime() + 2 * 3_600_000);
+    const run = () => checkDueSubscriptions({ store, now: later, limit: 5, depsFor: async () => renewalDeps(store, PAYPAL, paypal.fetcher, { delivered, now: later }) });
+    expect(await run()).toEqual({ checked: 1, renewed: 1, failed: 0 });
+    expect(await run()).toEqual({ checked: 0, renewed: 0, failed: 0 });
+    expect(delivered.map((p) => p.paymentId)).toEqual(["SALE-2", "SALE-3"]);
+  });
+
+  it("291.12 keeps the end of what was paid while PayPal already names the next period, and finds its payment without any webhook", async () => {
+    const { setup, paypal, subscription } = await paidFirstMonth();
+    const { store, client } = setup;
+    const before = (await licenseOf(store, client.id))!.expiresAt;
+    const delivered: PlanPayment[] = [];
+    const hours = (n: number) => new Date(days(31).getTime() + n * 3_600_000);
+    const paidTo = async () => (await store.getYallappSubscription(subscription.id))!.currentPeriodEnd;
+    const check = (now: Date) => checkDueSubscriptions({ store, now, limit: 5, depsFor: async () => renewalDeps(store, PAYPAL, paypal.fetcher, { delivered, now }) });
+
+    // The payment waits for the client's bank: PayPal is on to the next period, its last payment is still the first one.
+    paypal.state.subscription!.nextBilling = days(62);
+    const updated = JSON.stringify({ event_type: "BILLING.SUBSCRIPTION.UPDATED", resource: { id: "I-SUB1" } });
+    expect(await handleYallappPaypalWebhook(webhookDeps(store, PAYPAL, paypal.fetcher, { delivered, now: hours(1) }), updated, PAYPAL_HEADERS)).toEqual({ status: 200, body: { received: true, synced: true } });
+    expect(await paidTo()).toEqual(days(31));
+    expect(await check(hours(3))).toEqual({ checked: 1, renewed: 0, failed: 0 });
+    expect(await paidTo()).toEqual(days(31));
+    expect((await licenseOf(store, client.id))!.expiresAt).toEqual(before);
+
+    // It came in, and its webhook didn't.
+    paypal.charge("SALE-2", hours(4));
+    expect(await check(hours(5))).toEqual({ checked: 1, renewed: 1, failed: 0 });
+    expect(delivered.map((p) => p.paymentId)).toEqual(["SALE-2"]);
+    expect(await paidTo()).toEqual(days(31, hours(4)));
+    expect((await licenseOf(store, client.id))!.expiresAt.getUTCMonth()).toBe((before.getUTCMonth() + 1) % 12);
+    expect(await check(hours(7))).toEqual({ checked: 0, renewed: 0, failed: 0 });
   });
 
   it("asks for the webhook's ID before taking webhooks", async () => {
     const { setup, paypal } = await paidFirstMonth();
     await setup.store.setPlatformSetting("paypal", { clientId: "yallapp-client", secretEncrypted: encryptSetting("paypal", "yallapp-secret", KEY), sandbox: true, webhookId: null }, "admin", NOW);
-    expect(await handleYallappPaypalWebhook(webhookDeps(setup, paypal.fetcher), sale(2), HEADERS)).toMatchObject({ status: 400, body: { error: "no_webhook_id" } });
+    expect(await handleYallappPaypalWebhook(webhookDeps(setup.store, PAYPAL, paypal.fetcher), sale(2), PAYPAL_HEADERS)).toMatchObject({ status: 400, body: { error: "no_webhook_id" } });
   });
 
   it("emails a suspended subscription once, and stops renewing when asked", async () => {
     const { setup, paypal, subscription } = await paidFirstMonth();
-    const emailed: string[] = [];
-    const deps = webhookDeps(setup, paypal.fetcher, { failed: async (s) => void emailed.push(s.payUrl ?? "") });
+    const emailed: (string | null)[] = [];
+    const deps = webhookDeps(setup.store, PAYPAL, paypal.fetcher, { failed: async (s) => void emailed.push(s.payUrl) });
     paypal.state.subscription!.status = "SUSPENDED";
     const suspended = JSON.stringify({ event_type: "BILLING.SUBSCRIPTION.SUSPENDED", resource: { id: "I-SUB1" } });
-    await handleYallappPaypalWebhook(deps, suspended, HEADERS);
-    await handleYallappPaypalWebhook(deps, suspended, HEADERS);
-    expect(emailed).toEqual(["https://www.sandbox.paypal.com/myaccount/autopay/"]);
+    await handleYallappPaypalWebhook(deps, suspended, PAYPAL_HEADERS);
+    await handleYallappPaypalWebhook(deps, suspended, PAYPAL_HEADERS);
+    // 291.12 Without a link to PayPal, whose pages can't pay it: the email opens our Plan page.
+    expect(emailed).toEqual([null]);
     expect(await setup.store.getYallappSubscription(subscription.id)).toMatchObject({ status: "past_due" });
 
     paypal.state.subscription!.status = "ACTIVE";
     const stopped = await stopRenewing({ store: setup.store, account: PAYPAL, fetcher: paypal.fetcher, now: NOW }, subscription);
     expect(paypal.calls.some((c) => c.method === "POST" && c.path === "/v1/billing/subscriptions/I-SUB1/cancel")).toBe(true);
     expect(stopped).toMatchObject({ status: "canceled", cancelAtPeriodEnd: true });
+    // The paid period runs to its end.
+    expect(stopped.currentPeriodEnd).toEqual(days(31));
+  });
+
+  it("291.12 gives both periods when the first one is only heard of with the second's webhook", async () => {
+    // The client approved it on PayPal's page and never came back, and every webhook before this one was lost.
+    const { setup, paypal, payment } = await started();
+    const { store, client } = setup;
+    paypal.approve();
+    paypal.charge("SALE-2", days(31));
+    const heard = { now: new Date(days(31).getTime() + 60_000) };
+    expect(await handleYallappPaypalWebhook(webhookDeps(store, PAYPAL, paypal.fetcher, heard), sale(2), PAYPAL_HEADERS)).toMatchObject({ status: 200 });
+    const paid = await store.listPlanPayments({ clientId: client.id, status: "paid", limit: 10 });
+    expect(paid.find((p) => p.id === payment.id)).toMatchObject({ status: "paid", undeliveredSince: null });
+    expect(paid.filter((p) => p.renewalOf).map((p) => p.paymentId)).toEqual(["SALE-2"]);
+    // Two months from the day both were given, and the days a renewing plan runs longer.
+    expect((await licenseOf(store, client.id))!.expiresAt.toISOString()).toBe("2027-01-15T23:59:59.999Z");
   });
 });

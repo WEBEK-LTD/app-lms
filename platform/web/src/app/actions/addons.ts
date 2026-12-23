@@ -66,7 +66,7 @@ export async function buyAddonAction(_: FormState, formData: FormData): Promise<
   }
   const details = readBilling(values);
   if (!details.ok) return { errors: details.errors, values };
-  const account = await yallappPlanAccount(store, encryptionKey());
+  const account = await yallappPlanAccount(store, encryptionKey(), context.user);
   if (!account) return { message: "Card payments aren't available right now. Message us on WhatsApp to pay.", values };
   const view = await priceView(store, context.client, { fresh: true });
   let offer = offerFor(addonPriceOf(addon, billing)!, view.display, account.provider, view.egpPerUsd);
@@ -151,7 +151,7 @@ export async function checkAddonCouponAction(_: AddonCouponState, formData: Form
   const now = new Date();
   if (!(await hitRateLimit(store, COUPON_CHECK_LIMIT, context.client.id, now)).allowed) return { error: "Too many coupon codes tried. Try again in an hour." };
   const addon = addonById((await platformSetting(store, "addons"))?.value, String(formData.get("addon") ?? ""));
-  const account = await yallappPlanAccount(store, encryptionKey());
+  const account = await yallappPlanAccount(store, encryptionKey(), context.user);
   if (!addon || !account) return { error: "This coupon code isn't valid." };
   const view = await priceView(store, context.client, { fresh: true });
   const plans = await getPlans(store);

@@ -5,9 +5,8 @@ import { centsFromStripe, stripeErrorOf, stripeRequest, StripeError, type Stripe
  * 6, 12, 24 or 36 months paid through Stripe Checkout in subscription mode
  * (lib/payments/stripe.ts createStripeSession with `recurring`), renewed by
  * Stripe each period. Here: reading an invoice and a subscription back with
- * our key (a webhook only says which one to read), stopping one at the end
- * of its paid period, and Stripe's own billing page where the client
- * changes the card.
+ * our key (a webhook only says which one to read), and stopping one, at the
+ * end of its paid period or at once. The card it charges: stripe-card.ts.
  *
  * Written for the API version stripe.ts names (2025-09-30.clover): an
  * invoice's subscription is under `parent.subscription_details`, a
@@ -50,20 +49,21 @@ export interface StripeInvoice {
   billingReason: string | null;
   /** Stripe's page where the client pays it (a failed renewal's link). */
   hostedUrl: string | null;
-  /** The end of the period it pays for. */
+  /** The period it pays for. */
+  periodStart: Date | null;
   periodEnd: Date | null;
 }
 
-/** An invoice as Stripe has it (GET /v1/invoices/{id}); null when Stripe has none by this ID. */
-export async function getStripeInvoice(keys: StripeKeys, invoiceId: string, options: Options = {}): Promise<StripeInvoice | null> {
-  const { status, json } = await stripeRequest(keys, "GET", `/v1/invoices/${encodeURIComponent(invoiceId)}`, undefined, options);
-  if (status === 404) return null;
-  if (status >= 400 || !json) throw new StripeError(stripeErrorOf(json, `Stripe answered HTTP ${status}.`));
+function invoiceOf(json: Record<string, unknown>, id: string): StripeInvoice {
   const currency = text(json.currency)?.toUpperCase() ?? null;
   const cents = (amount: unknown) => (typeof amount === "number" && currency ? centsFromStripe(amount, currency) : null);
-  const line = record(list(record(json.lines)?.data)[0]);
+  // The line that runs the longest is the period's; others can be before it (what a change made in Stripe's dashboard costs).
+  const period = list(record(json.lines)?.data)
+    .map((line) => record(record(line)?.period))
+    .map((p) => ({ start: dateOf(p?.start), end: dateOf(p?.end) }))
+    .sort((a, b) => (b.end?.getTime() ?? 0) - (a.end?.getTime() ?? 0))[0];
   return {
-    id: text(json.id) ?? invoiceId,
+    id,
     paid: json.status === "paid",
     status: text(json.status),
     amountPaidCents: cents(json.amount_paid),
@@ -73,18 +73,29 @@ export async function getStripeInvoice(keys: StripeKeys, invoiceId: string, opti
     customer: idOf(json.customer),
     billingReason: text(json.billing_reason),
     hostedUrl: text(json.hosted_invoice_url),
-    periodEnd: dateOf(record(line?.period)?.end) ?? dateOf(json.period_end),
+    periodStart: period?.start ?? null,
+    periodEnd: period?.end ?? null,
   };
 }
 
-/** 291.4 A subscription's latest paid invoices' IDs, newest first (GET /v1/invoices?subscription=…&status=paid): the hourly check finds a renewal whose webhook was lost. */
-export async function listPaidStripeInvoices(keys: StripeKeys, subscriptionId: string, options: Options & { limit?: number } = {}): Promise<string[]> {
-  const query = new URLSearchParams({ subscription: subscriptionId, status: "paid", limit: String(options.limit ?? 3) });
+/** An invoice as Stripe has it (GET /v1/invoices/{id}); null when Stripe has none by this ID. */
+export async function getStripeInvoice(keys: StripeKeys, invoiceId: string, options: Options = {}): Promise<StripeInvoice | null> {
+  const { status, json } = await stripeRequest(keys, "GET", `/v1/invoices/${encodeURIComponent(invoiceId)}`, undefined, options);
+  if (status === 404) return null;
+  if (status >= 400 || !json) throw new StripeError(stripeErrorOf(json, `Stripe answered HTTP ${status}.`));
+  return invoiceOf(json, text(json.id) ?? invoiceId);
+}
+
+/** 291.4 A subscription's latest paid invoices, newest first (GET /v1/invoices?subscription=…&status=paid): a year of monthly ones, so the hourly check finds the renewals whose webhooks were lost. */
+export async function listPaidStripeInvoices(keys: StripeKeys, subscriptionId: string, options: Options = {}): Promise<StripeInvoice[]> {
+  const query = new URLSearchParams({ subscription: subscriptionId, status: "paid", limit: "12" });
   const { status, json } = await stripeRequest(keys, "GET", `/v1/invoices?${query.toString()}`, undefined, options);
   if (status >= 400 || !json) throw new StripeError(stripeErrorOf(json, `Stripe answered HTTP ${status}.`));
-  return list(json.data)
-    .map((i) => text(record(i)?.id))
-    .filter((id): id is string => id !== null);
+  return list(json.data).flatMap((i) => {
+    const invoice = record(i);
+    const id = text(invoice?.id);
+    return invoice && id ? [invoiceOf(invoice, id)] : [];
+  });
 }
 
 export interface StripeSubscription {
@@ -101,12 +112,14 @@ export interface StripeSubscription {
 
 function subscriptionOf(json: Record<string, unknown>, fallbackId: string): StripeSubscription {
   const item = record(list(record(json.items)?.data)[0]);
+  const currentPeriodEnd = dateOf(item?.current_period_end) ?? dateOf(json.current_period_end);
+  const cancelAt = dateOf(json.cancel_at);
   return {
     id: text(json.id) ?? fallbackId,
     status: text(json.status) ?? "incomplete",
-    // A cancel date set for the period's end is the same stop.
-    cancelAtPeriodEnd: json.cancel_at_period_end === true || (typeof json.cancel_at === "number" && json.status !== "canceled"),
-    currentPeriodEnd: dateOf(item?.current_period_end) ?? dateOf(json.current_period_end),
+    // A cancel date up to the period's end is the same stop; a later one still charges the periods before it.
+    cancelAtPeriodEnd: json.cancel_at_period_end === true || (json.status !== "canceled" && cancelAt !== null && (currentPeriodEnd === null || cancelAt.getTime() <= currentPeriodEnd.getTime())),
+    currentPeriodEnd,
     customer: idOf(json.customer),
     reference: text(record(json.metadata)?.reference),
   };
@@ -123,26 +136,22 @@ export async function getStripeSubscription(keys: StripeKeys, subscriptionId: st
 /**
  * 291.6 Stops renewing at the end of the paid period (cancel_at_period_end):
  * Stripe charges nothing more and ends the subscription then; what was paid
- * runs to its end.
+ * runs to its end. 291.12 Without an idempotency key: asking twice changes
+ * nothing, and with one Stripe answers for a day what it answered the first
+ * time, an error included, or a stop taken back since.
  */
 export async function stopStripeSubscription(keys: StripeKeys, subscriptionId: string, options: Options = {}): Promise<StripeSubscription> {
-  const { status, json } = await stripeRequest(keys, "POST", `/v1/subscriptions/${encodeURIComponent(subscriptionId)}`, { cancel_at_period_end: true }, { ...options, idempotencyKey: `stop-${subscriptionId}` });
+  const { status, json } = await stripeRequest(keys, "POST", `/v1/subscriptions/${encodeURIComponent(subscriptionId)}`, { cancel_at_period_end: true }, options);
   if (status >= 400 || !json) throw new StripeError(stripeErrorOf(json, "Stripe couldn't stop the renewal."));
   return subscriptionOf(json, subscriptionId);
 }
 
-/**
- * 291.6 Stripe's own billing page for a customer (the Customer Portal),
- * where the client changes the card the renewals are charged to; Stripe
- * sends them back to `returnUrl`. Its look and what it allows are set in
- * Stripe's Dashboard (Settings › Billing › Customer portal).
- */
-export async function stripeBillingPortal(keys: StripeKeys, request: { customer: string; returnUrl: string }, options: Options = {}): Promise<string> {
-  const { status, json } = await stripeRequest(keys, "POST", "/v1/billing_portal/sessions", { customer: request.customer, return_url: request.returnUrl }, options);
-  const url = text(json?.url);
-  if (status >= 400 || !url) throw new StripeError(stripeErrorOf(json, "Stripe couldn't open its billing page."));
-  return url;
+/** 291.12 Ends a subscription now (DELETE), for one whose current period nobody paid: Stripe doesn't charge that period, or stops trying the card for it. */
+export async function cancelStripeSubscription(keys: StripeKeys, subscriptionId: string, options: Options = {}): Promise<StripeSubscription> {
+  const { status, json } = await stripeRequest(keys, "DELETE", `/v1/subscriptions/${encodeURIComponent(subscriptionId)}`, undefined, options);
+  if (status >= 400 || !json) throw new StripeError(stripeErrorOf(json, "Stripe couldn't stop the renewal."));
+  return subscriptionOf(json, subscriptionId);
 }
 
 /** Stripe's events for Yallapp's own account that this phase reads (its webhook endpoint should send these). */
-export const YALLAPP_STRIPE_EVENTS = ["checkout.session.completed", "invoice.paid", "invoice.payment_failed", "customer.subscription.updated", "customer.subscription.deleted"] as const;
+export const YALLAPP_STRIPE_EVENTS = ["checkout.session.completed", "checkout.session.async_payment_succeeded", "invoice.paid", "invoice.payment_failed", "customer.subscription.updated", "customer.subscription.deleted"] as const;

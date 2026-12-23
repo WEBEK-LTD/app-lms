@@ -24,10 +24,16 @@ import { templateText } from "./templates";
  * (GET) and its webhook (POST) to /api/pay/<gateway>/template/<token>, and
  * iyzico's callback (lib/payments/provider-route.ts). The order is found by
  * its link's token, the payment read back with Yallapp's account it started
- * with, and delivered once; then the buyer's receipt.
+ * with, and delivered once; then the buyer's receipt. 291.12 The same for a
+ * buyer who closed the page: Yallapp's Stripe webhook names the order
+ * (lib/payments/settle.ts settleOtherPurchase), and the pending-payments
+ * check finds it (lib/payments/pending.ts).
  */
 
 const MINE = "/studio/market/mine";
+
+/** Paid this long ago and not delivered: the call that took it stopped on the way (two at once don't both deliver). */
+const CUT_SHORT_MS = 2 * 60 * 1000;
 
 export function deliverDeps(store: DataStore, now: Date): DeliverDeps {
   return {
@@ -46,31 +52,58 @@ function notice(outcome: OrderOutcome): string {
   const order = outcome.order;
   if (order.kind === "renew") return `${MINE}?done=renewed`;
   if (!order.appId) return `${MINE}?done=paidLater`;
-  return `${MINE}?done=${order.appliedAt ? "paidApplied" : order.applyError ? "paidNotApplied" : "paidApplied"}`;
+  return `${MINE}?done=${order.appliedAt ? "paidApplied" : "paidNotApplied"}`;
 }
 
 export async function settleTemplatePayment(token: string, trigger: Trigger): Promise<Settled> {
   const store = await getStore();
   const order = await store.getTemplateOrderByToken(sha256Hex(token));
   if (!order) return { status: "not_found", path: MINE };
-  return settleTemplateRecord(store, order, trigger);
+  const settled = await settleTemplateRecord(store, order, trigger);
+  // A webhook (it has a signature to check) shows nobody anything.
+  return settled.status === "already_paid" && !trigger.verify ? afterFirstTrigger(store, order.id) : settled;
 }
 
+/**
+ * 291.12 The buyer comes back while another trigger (Stripe's webhook often
+ * comes first) is giving the template: a moment is left to it, then the page
+ * says how it went. One that stopped on the way is finished by the
+ * pending-payments check, and the page says it's on its way.
+ */
+async function afterFirstTrigger(store: DataStore, id: string): Promise<Settled> {
+  for (let i = 0; i < 10; i++) {
+    const order = await store.getTemplateOrder(id);
+    // Theirs, and on the app it was bought for: or it won't be any more (it stopped there), and they apply it themselves.
+    const onApp = order?.kind === "renew" || !order?.appId || Boolean(order.appliedAt || order.applyError);
+    if (order?.startsAt && (onApp || Date.now() - (order.paidAt ?? order.createdAt).getTime() > CUT_SHORT_MS)) return { status: "already_paid", path: notice({ kind: "already_paid", order }) };
+    await new Promise((resolve) => setTimeout(resolve, 400));
+  }
+  return { status: "pending", path: notice({ kind: "pending" }) };
+}
+
+/** 80.3 An order found by the pending-payments check or by its reference, or by its link's token. 291.12 One paid already is given what is left of it, without its gateway too. */
 export async function settleTemplateRecord(store: DataStore, order: TemplateOrder, trigger: Trigger): Promise<Settled> {
   const failed: Settled = { status: "failed", path: `${MINE}?error=failed` };
   if (order.paymentProvider !== trigger.provider) return failed;
   const account = await yallappAccountFor(store, trigger.provider, encryptionKey());
-  if (!account) return failed;
-  if (trigger.verify && !trigger.verify(account)) return { status: "rejected", path: MINE };
+  if (!account && (order.status !== "paid" || trigger.verify)) return failed;
+  if (account && trigger.verify && !trigger.verify(account)) return { status: "rejected", path: MINE };
   const now = new Date();
-  let outcome = await completeTemplateOrder({ ...deliverDeps(store, now), account, urls: paymentApiUrls() }, order, { providerRef: trigger.providerRef, iyzicoToken: trigger.iyzicoToken });
-  // Paid before, but its delivery was cut short (a few minutes ago at least, so two calls at once don't both deliver): delivered now.
-  if (outcome.kind === "already_paid" && !outcome.order.startsAt && outcome.order.paidAt && now.getTime() - outcome.order.paidAt.getTime() > 2 * 60 * 1000) {
-    outcome = await deliverTemplateOrder(deliverDeps(store, now), outcome.order);
+  try {
+    let outcome: OrderOutcome = account
+      ? await completeTemplateOrder({ ...deliverDeps(store, now), account, urls: paymentApiUrls() }, order, { providerRef: trigger.providerRef, iyzicoToken: trigger.iyzicoToken })
+      : { kind: "already_paid", order };
+    if (outcome.kind === "already_paid" && !outcome.order.startsAt && outcome.order.paidAt && now.getTime() - outcome.order.paidAt.getTime() > CUT_SHORT_MS) {
+      outcome = await deliverTemplateOrder(deliverDeps(store, now), outcome.order);
+    }
+    if (outcome.kind === "paid") await sendTemplateReceipt(store, outcome.order, outcome.licence);
+    return { status: outcome.kind, path: notice(outcome) };
+  } catch (error) {
+    // 291.12 Paid, and something failed while it was given: the rest follows at the next trigger or check.
+    if ((await store.getTemplateOrder(order.id))?.status !== "paid") throw error;
+    console.error("[studio-market] paid, not delivered yet", order.id, error instanceof Error ? error.message : String(error));
+    return { status: "pending", path: notice({ kind: "pending" }) };
   }
-  if (outcome.kind === "paid") await sendTemplateReceipt(store, outcome.order, outcome.licence);
-  const status = outcome.kind === "paid" ? "paid" : outcome.kind === "already_paid" ? "already_paid" : outcome.kind;
-  return { status, path: notice(outcome) };
 }
 
 /** The buyer's receipt, in their language. Never fails the payment. */

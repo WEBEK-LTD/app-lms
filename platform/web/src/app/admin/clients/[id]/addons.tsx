@@ -31,6 +31,13 @@ export async function ClientAddons({ store, clientId, apps, canGrant, notice }: 
       </h2>
       {notice === "given" ? <p role="status" className="m-0 text-sm font-semibold text-success">Add-on given, with no charge. It&apos;s in the audit log.</p> : null}
       {notice === "ended" ? <p role="status" className="m-0 text-sm font-semibold text-success">Add-on ended.</p> : null}
+      {/* 291.12 What renewed it on its own. */}
+      {notice === "ended-stopped" ? <p role="status" className="m-0 text-sm font-semibold text-success">Add-on ended, and its automatic renewal is stopped: the client isn&apos;t charged for it again.</p> : null}
+      {notice === "ended-renewing" ? (
+        <p role="alert" className="m-0 text-sm font-semibold text-danger">
+          Add-on ended, but its automatic renewal isn&apos;t stopped yet: Stripe or PayPal didn&apos;t take it. It&apos;s asked again on its own until it stops: Renewals, on this page, shows when it has.
+        </p>
+      ) : null}
       {notice === "invalid" ? <p role="alert" className="m-0 text-sm font-semibold text-danger">Choose an app, an add-on and how long.</p> : null}
       {owned.length ? (
         <ul className="m-0 flex list-none flex-col gap-2 p-0 text-[13px]">

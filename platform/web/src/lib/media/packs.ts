@@ -1,8 +1,9 @@
 import { newId, randomToken, sha256Hex } from "../crypto/tokens";
-import type { DataStore } from "../data/store";
+import type { DataStore, PackChange } from "../data/store";
 import type { App, Client, License, PaidStoragePack, PaymentProviderId, PlanPayment, StoragePack, StoragePackOffer, StoragePacksSetting, User } from "../data/types";
 import { startCheckout, providerTakes, type PaymentAccount, type ProviderUrls } from "../payments/provider";
 import type { BillingDetails } from "../billing/plan-payment";
+import { RENEWAL_GRACE_DAYS } from "../billing/periods";
 import { formatMoney, offerFor, shownOf, sumOffers, timesOffer, type Offer, type YallappPrice } from "../billing/prices";
 import type { PriceView } from "../plans";
 
@@ -70,9 +71,14 @@ export function monthsLeft(until: Date, now: Date): number {
   return Math.max(1, Math.ceil((until.getTime() - now.getTime()) / (30 * DAY)));
 }
 
-/** What a pack costs until the plan's period ends: a month's price times the months left. */
-export function packPrice(monthly: Offer, until: Date, now: Date): { months: number; offer: Offer } {
-  const months = monthsLeft(until, now);
+/**
+ * What a pack costs until the plan's period ends: a month's price times the
+ * months left. 291.12 `graceDays`: a plan renewed on its own runs a few days
+ * past the period it paid (periods.ts renewingPeriodEnd), which cost nothing:
+ * they aren't another month of the pack (planHasGraceDays says when).
+ */
+export function packPrice(monthly: Offer, until: Date, now: Date, graceDays = false): { months: number; offer: Offer } {
+  const months = monthsLeft(graceDays ? new Date(until.getTime() - RENEWAL_GRACE_DAYS * DAY) : until, now);
   return { months, offer: timesOffer(monthly, months) };
 }
 
@@ -93,6 +99,8 @@ export async function startStoragePayment(deps: {
   client: Client;
   app: Pick<App, "id">;
   license: License;
+  /** 291.12 The plan's end has the days a renewing one runs past its period: not counted in the price. */
+  graceDays?: boolean;
   user: User;
   offer: StoragePackOffer;
   /** 52 The client's currency and the exchange rate: what they saw. */
@@ -104,7 +112,7 @@ export async function startStoragePayment(deps: {
   const { client, user, offer, account, license } = deps;
   const monthly = monthlyOffer(offer, account.provider, deps.view);
   if (!monthly) throw new Error("This storage pack has no card price");
-  const price = packPrice(monthly, license.expiresAt, deps.now);
+  const price = packPrice(monthly, license.expiresAt, deps.now, deps.graceDays);
   const token = randomToken(24);
   const payment: PlanPayment = {
     id: newId(),
@@ -156,37 +164,49 @@ export async function startStoragePayment(deps: {
 }
 
 /**
- * A paid payment's packs: new ones run until `until` (the plan's period
- * end); renewed ones move their end to `until`. Returns the packs.
+ * What a paid payment does to its app's packs: new ones run until `until`
+ * (the plan's period end), renewed ones move their end to it. The packs as
+ * they are then, and 291.12 what to write for that, in the same step that
+ * marks the payment as given (the store's giveLicenseTime with a plan, or
+ * giveStoragePacks): once, however often it's delivered.
  */
-export async function applyPaidPacks(store: DataStore, payment: PlanPayment, until: Date, now: Date): Promise<StoragePack[]> {
-  if (!payment.appId || !payment.storagePacks?.length) return [];
-  const existing = await store.listStoragePacks(payment.appId);
-  const done: StoragePack[] = [];
-  for (const line of payment.storagePacks) {
+export function paidPacks(existing: StoragePack[], payment: Pick<PlanPayment, "id" | "clientId" | "appId" | "storagePacks">, until: Date, now: Date): { packs: StoragePack[]; changes: PackChange[] } {
+  const packs: StoragePack[] = [];
+  const changes: PackChange[] = [];
+  if (!payment.appId) return { packs, changes };
+  for (const line of payment.storagePacks ?? []) {
     const renewed = line.packId ? existing.find((p) => p.id === line.packId) : undefined;
     if (renewed) {
-      const activeUntil = renewed.activeUntil.getTime() > until.getTime() ? renewed.activeUntil : until;
-      await store.updateStoragePack(renewed.id, { activeUntil, paymentId: payment.id, updatedAt: now, endedNoticeAt: null });
-      done.push({ ...renewed, activeUntil, paymentId: payment.id, updatedAt: now, endedNoticeAt: null });
-    } else {
-      const pack: StoragePack = {
-        id: newId(),
-        appId: payment.appId,
-        clientId: payment.clientId,
-        offer: line.offer,
-        gb: line.gb,
-        activeUntil: until,
-        paymentId: payment.id,
-        createdAt: now,
-        updatedAt: now,
-        endedNoticeAt: null,
-      };
-      await store.createStoragePack(pack);
-      done.push(pack);
+      const patch = { activeUntil: renewed.activeUntil.getTime() > until.getTime() ? renewed.activeUntil : until, paymentId: payment.id, updatedAt: now, endedNoticeAt: null };
+      changes.push({ id: renewed.id, patch });
+      packs.push({ ...renewed, ...patch });
+      continue;
     }
+    const pack: StoragePack = {
+      id: newId(),
+      appId: payment.appId,
+      clientId: payment.clientId,
+      offer: line.offer,
+      gb: line.gb,
+      activeUntil: until,
+      paymentId: payment.id,
+      createdAt: now,
+      updatedAt: now,
+      endedNoticeAt: null,
+    };
+    changes.push({ create: pack });
+    packs.push(pack);
   }
-  return done;
+  return { packs, changes };
+}
+
+/** A payment for storage only: its packs, until the plan's period ends. 291.12 Given before (its delivery stopped half way): they are as they were left. */
+export async function givePaidStorage(store: DataStore, payment: PlanPayment, until: Date, now: Date): Promise<StoragePack[]> {
+  if (!payment.appId || !payment.storagePacks?.length) return [];
+  const { packs, changes } = paidPacks(await store.listStoragePacks(payment.appId), payment, until, now);
+  if (await store.giveStoragePacks(payment.id, changes, now)) return packs;
+  const renewed = new Set(payment.storagePacks.map((line) => line.packId));
+  return (await store.listStoragePacks(payment.appId)).filter((p) => p.paymentId === payment.id || renewed.has(p.id));
 }
 
 /** 51 The storage packs renewed with a plan: each pack's line on the payment, and what they add to the plan's price. */

@@ -1,9 +1,9 @@
-import { activateClient, type ActivationOutcome } from "../admin/clients";
+import { givePlanPeriod, type ActivationOutcome } from "../admin/clients";
 import { applyPaidYalla, type YallaApplied } from "../yalla/payment";
 import { newId, randomToken, sha256Hex } from "../crypto/tokens";
 import type { DataStore } from "../data/store";
-import type { App, Client, PlanPayment, StoragePack, User } from "../data/types";
-import { applyPaidPacks } from "../media/packs";
+import type { App, Client, License, PlanPayment, StoragePack, User } from "../data/types";
+import { givePaidStorage, paidPacks } from "../media/packs";
 import { noteMilestones } from "../milestones/record";
 import { PaymentError } from "../payments/errors";
 import { confirmCheckout, PROVIDER_NAME, providerTakes, startCheckout, type PaymentAccount, type ProviderUrls } from "../payments/provider";
@@ -14,11 +14,12 @@ import type { AppAddon } from "../addons/types";
 import { getPlans } from "../settings/platform";
 import { couponClaimLimits, CouponUsedUpError, redemptionOf, type CouponCheck } from "./coupons";
 import { BUNDLE_ONE_USE_ERROR } from "../occasions";
-import { planChangeFor, type PlanChange } from "./plan-change";
+import { currentPlanId, paidPeriods, planChangeFor, type PlanChange } from "./plan-change";
 import type { StorageRenewal } from "../media/packs";
 import { chargedPrice, formatAmount, shownOf, sumOffers, type Money, type Offer } from "./prices";
-import { creditTopUp, topUpPayment } from "../agencies/billing";
-import { afterPlanPaid, recordSubscription, renewsBy } from "./subscriptions";
+import { creditTopUp, linkAgencyPayment, topUpPayment } from "../agencies/ledger";
+import { recordedPayment, takeUpDelivery } from "./delivery";
+import { afterPlanPaid, readNewSubscription, recordSubscription, renewsBy, stopReplacedAddonRenewals } from "./subscriptions";
 import { paypalPlanFor } from "./paypal-plans";
 import type { Agency } from "../data/types";
 
@@ -210,6 +211,13 @@ export type PlanPaymentOutcome =
  * request does, for this payment's reference, amount and currency. The
  * payment turns paid once (payPlanPayment only changes a pending one), so
  * a webhook and a redirect arriving together activate the plan once.
+ *
+ * 291.12 Paid and delivered are two steps, and the server can stop between
+ * them: until everything the payment paid for was given (and the
+ * subscription that renews it kept), it stays marked as undelivered, and a
+ * later trigger or the frequent job (lib/billing/undelivered.ts) finishes
+ * what was left. "pending" then: the client was charged, and nothing is told
+ * to them as done before it is.
  */
 export async function completePlanPayment(
   deps: Deps & {
@@ -222,22 +230,13 @@ export async function completePlanPayment(
   },
 ): Promise<PlanPaymentOutcome> {
   const { payment, account } = deps;
-  if (payment.status !== "pending") return payment.status === "paid" ? { kind: "already_paid" } : { kind: "failed" };
+  if (payment.status === "paid") return finishPlanPayment(deps);
+  if (payment.status !== "pending") return { kind: "failed" };
   const provider = payment.paymentProvider ?? "iyzico";
   if (account.provider !== provider) return { kind: "failed" };
   let result;
   try {
-    result = await confirmCheckout(
-      account,
-      {
-        reference: `plan-${payment.id}`,
-        amountCents: payment.amountCents,
-        currency: payment.currency,
-        providerRef: deps.providerRef ?? payment.providerRef ?? null,
-        ...(deps.iyzicoToken ? { iyzico: { token: deps.iyzicoToken, conversationId: `plan-${payment.id}`, basketId: payment.id } } : {}),
-      },
-      { fetcher: deps.fetcher, urls: deps.urls },
-    );
+    result = await confirmPlanPayment(deps);
   } catch (e) {
     if (e instanceof PaymentError) return { kind: provider === "iyzico" ? "failed" : "pending" };
     throw e;
@@ -250,80 +249,211 @@ export async function completePlanPayment(
     return { kind: "failed" };
   }
   if (!(await deps.store.payPlanPayment(payment.id, result.paymentId, deps.now))) return { kind: "already_paid" };
-  await deps.store.settleCouponRedemption(payment.id, "redeemed", deps.now);
-  const paid: PlanPayment = { ...payment, status: "paid", paymentId: result.paymentId, paidAt: deps.now };
-  const outcome = await deliverPaidPlanPayment(deps, paid);
-  // 291.4 The first period of a subscription the gateway renews: kept, so each renewal extends what it paid for.
-  if (result.subscription && (outcome.kind === "paid" || outcome.kind === "addon_paid")) {
-    await recordSubscription(
-      { store: deps.store, account, fetcher: deps.fetcher, urls: deps.urls, now: deps.now, encryptionKey: deps.encryptionKey },
-      { payment: paid, subscription: result.subscription, appAddonId: outcome.kind === "addon_paid" ? outcome.addon.id : null, appId: outcome.kind === "paid" ? (outcome.activation.app?.id ?? paid.appId) : paid.appId },
-    ).catch((error: unknown) => console.error("[billing] subscription not recorded", paid.id, error instanceof Error ? error.message : String(error)));
+  return deliverConfirmed(deps, { ...payment, status: "paid", paymentId: result.paymentId, paidAt: deps.now, undeliveredSince: deps.now }, result.subscription ?? null);
+}
+
+type CompleteDeps = Parameters<typeof completePlanPayment>[0];
+
+/** The provider's own word on a plan payment. */
+function confirmPlanPayment(deps: CompleteDeps) {
+  const { payment, account } = deps;
+  return confirmCheckout(
+    account,
+    {
+      reference: `plan-${payment.id}`,
+      amountCents: payment.amountCents,
+      currency: payment.currency,
+      providerRef: deps.providerRef ?? payment.providerRef ?? null,
+      ...(deps.iyzicoToken ? { iyzico: { token: deps.iyzicoToken, conversationId: `plan-${payment.id}`, basketId: payment.id } } : {}),
+    },
+    { fetcher: deps.fetcher, urls: deps.urls },
+  );
+}
+
+/**
+ * 291.12 A payment confirmed before whose delivery stopped half way, taken
+ * up by one trigger. One that may renew on its own is read back again from
+ * Stripe or PayPal, which name its subscription; until they answer (or if
+ * they no longer call it paid) it waits, and our team is told (lib/watch).
+ * Without the gateway's account (taken out of the settings since), what was
+ * paid is given all the same.
+ */
+export async function finishPlanPayment(deps: Omit<CompleteDeps, "account"> & { account: PaymentAccount | null }): Promise<PlanPaymentOutcome> {
+  const { payment, account } = deps;
+  if ((account && account.provider !== (payment.paymentProvider ?? "iyzico")) || !(await takeUpDelivery(deps.store, payment, deps.now))) return { kind: "already_paid" };
+  let subscription: SubscriptionRef | null = null;
+  if (account && renewsBy(account.provider, payment.months)) {
+    try {
+      const result = await confirmPlanPayment({ ...deps, account });
+      if (!result.paid) return { kind: "pending" };
+      subscription = result.subscription ?? null;
+    } catch (e) {
+      if (e instanceof PaymentError) return { kind: "pending" };
+      throw e;
+    }
   }
-  return outcome;
+  return deliverConfirmed(deps, payment, subscription);
+}
+
+type SubscriptionRef = { id: string; customer: string | null };
+
+/**
+ * Everything a confirmed payment gives: its coupon counted, 291.4 the
+ * subscription that renews it kept (first, so nothing it charges later is
+ * missed: its renewals wait for this payment, subscriptions.ts), and what it
+ * bought. "pending" when something failed: the rest is given at the next try.
+ */
+async function deliverConfirmed(deps: DeliveryDeps & { account: PaymentAccount | null }, paid: PlanPayment, subscription: SubscriptionRef | null): Promise<PlanPaymentOutcome> {
+  const { store, account } = deps;
+  try {
+    await store.settleCouponRedemption(paid.id, "redeemed", deps.now);
+    const kept = account && subscription ? await recordSubscription({ store, account, now: deps.now }, { payment: paid, subscription }) : null;
+    const outcome = await deliverPaidPlanPayment(deps, paid, { renews: subscription !== null });
+    if (account && kept) {
+      // What each renewal extends, known now: the app the plan went to, or the add-on's own row.
+      const appId = (outcome.kind === "paid" ? outcome.activation.app?.id : null) ?? paid.appId ?? kept.appId;
+      const appAddonId = outcome.kind === "addon_paid" ? outcome.addon.id : null;
+      if (appId !== kept.appId || appAddonId !== kept.appAddonId) await store.updateYallappSubscription(kept.id, { appId, appAddonId, updatedAt: deps.now });
+      await readNewSubscription({ ...deps, account }, (await store.getYallappSubscription(kept.id)) ?? kept, paid);
+    }
+    await store.finishPlanDelivery(paid.id);
+    return outcome;
+  } catch (error) {
+    console.error("[billing] paid, not delivered yet", paid.id, error instanceof Error ? error.message : String(error));
+    return { kind: "pending" };
+  }
+}
+
+/**
+ * 291.12 A payment recorded as paid, with no gateway to read it back from (a
+ * coupon for the whole price, a bank transfer, an agency's balance): gives
+ * what it paid for. Null when something failed: it stays marked as
+ * undelivered and the frequent job goes on with it (undelivered.ts), so it
+ * is never paid or recorded a second time for that.
+ */
+export async function giveRecordedPayment(deps: DeliveryDeps, paid: PlanPayment): Promise<DeliveredPlanPayment | null> {
+  const outcome = await deliverConfirmed({ ...deps, account: null }, paid, null);
+  return outcome.kind === "pending" || outcome.kind === "already_paid" || outcome.kind === "failed" ? null : outcome;
 }
 
 /** What a paid plan payment delivers. */
 export type DeliveredPlanPayment = Exclude<PlanPaymentOutcome, { kind: "already_paid" | "pending" | "failed" }>;
 
+/** What giving a paid payment needs: the gateways' calls are for the subscriptions it replaces, stopped there. */
+export interface DeliveryDeps {
+  store: DataStore;
+  now: Date;
+  encryptionKey: Buffer;
+  fetcher?: typeof fetch;
+  urls?: ProviderUrls;
+}
+
 /**
- * A payment just marked paid (291.4 or a subscription's renewal, paid by the
+ * 291.12 The app a plan payment pays, as it is now. A payment made before
+ * the account's first app is for that app once it's made (creating it writes
+ * the payment's row), or for the only one the account has; null while there
+ * is none (the license waits for it).
+ */
+async function appOfPayment(store: DataStore, payment: Pick<PlanPayment, "clientId" | "appId" | "tokenHash">): Promise<App | null> {
+  const apps = await store.listAppsByClient(payment.clientId);
+  const appId = payment.appId ?? (await store.getPlanPaymentByToken(payment.tokenHash))?.appId ?? null;
+  if (appId) {
+    const app = apps.find((a) => a.id === appId);
+    if (!app) throw new Error("The app this payment pays isn't in the account any more");
+    return app;
+  }
+  // 103R.3 A Studio project is on Studio's own plans, paid for one by one.
+  const regular = apps.filter((a) => a.section !== "studio");
+  if (regular.length > 1) throw new Error("The account has several apps: our team chooses which one this payment pays");
+  return regular[0] ?? null;
+}
+
+/** How a plan was paid, as our team reads it in the client's payment notes. */
+async function paidNote(store: DataStore, payment: PlanPayment): Promise<string> {
+  const amount = formatAmount(payment.amountCents, payment.currency);
+  if (payment.method === "bank_transfer") return `Paid ${amount} by bank transfer${payment.bankReference ? ` (${payment.bankReference})` : ""}, recorded by ${payment.recordedBy ?? "our team"}`;
+  if (payment.method === "agency_balance") {
+    const agency = payment.agencyId ? await store.getAgency(payment.agencyId) : null;
+    return `Paid ${amount} by the agency${agency ? ` ${agency.name}` : ""} from its balance (${payment.recordedBy ?? "its team"})`;
+  }
+  if (payment.amountCents === 0 && !payment.paymentId) {
+    const used = (await store.listCouponRedemptions({ clientId: payment.clientId, deleted: "with" })).find((r) => r.paymentId === payment.id);
+    return used ? `Free with coupon ${used.code} (${formatAmount(used.fullCents, used.currency)} off)` : "Free with a coupon";
+  }
+  return `Paid ${amount} by card (${PROVIDER_NAME[payment.paymentProvider ?? "iyzico"]} ${payment.paymentId})`;
+}
+
+/**
+ * A payment marked paid (291.4 or a subscription's renewal, paid by the
  * gateway on its own): activates or extends the license, or starts or renews
- * what it bought. Called once per payment, after payPlanPayment turned it paid.
+ * what it bought. 291.12 Safe to call again for a payment whose delivery
+ * stopped half way: what it gave already isn't given twice.
  */
 export async function deliverPaidPlanPayment(
-  deps: { store: DataStore; now: Date; encryptionKey: Buffer; /** The gateways' calls, to stop a plan subscription this payment replaces. */ fetcher?: typeof fetch; urls?: ProviderUrls },
+  deps: DeliveryDeps,
   paid: PlanPayment,
+  /** 291.12 Stripe or PayPal charges the next period on its own (a renewal always): the plan or add-on runs a few days past this one. */
+  options: { renews?: boolean } = {},
 ): Promise<DeliveredPlanPayment> {
+  const { store, now } = deps;
   const payment = paid;
-  const provider = payment.paymentProvider ?? "iyzico";
-  // The payment's app: the one it was started for (or the account's first app, which took it).
-  const license = await deps.store.getLicenseForApp(payment.clientId, payment.appId);
+  const renews = options.renews === true || Boolean(payment.renewalOf);
   // 92.5 An agency's top-up: its balance's line, once.
   if (payment.purpose === "topup") {
-    await creditTopUp(deps.store, paid, deps.now);
+    await creditTopUp(store, paid, now);
     return { kind: "topup_paid", payment: paid };
   }
   if (payment.purpose === "storage") {
     // 51 Packs run until the plan's period ends (today, if the plan ended meanwhile: the team sees the payment).
-    const packs = await applyPaidPacks(deps.store, paid, license?.expiresAt ?? deps.now, deps.now);
-    return { kind: "storage_paid", payment: paid, packs };
+    const license = await store.getLicenseForApp(payment.clientId, payment.appId);
+    if (!license) throw new Error("The app this storage was paid for has no plan in the account any more");
+    return { kind: "storage_paid", payment: paid, packs: await givePaidStorage(store, paid, license.expiresAt, now) };
   }
   // 238 Yalla LMS & theme: a year of each product it buys, for the account.
   if (payment.purpose === "yalla") {
-    const applied = await applyPaidYalla(deps.store, paid, deps.now, deps.encryptionKey);
+    const applied = await applyPaidYalla(store, paid, now, deps.encryptionKey);
     return { kind: "yalla_paid", payment: paid, ...applied };
   }
   // 133 An add-on runs for its own period from today (or from its end, when it's renewed).
   if (payment.purpose === "addon") {
-    const addon = await applyPaidAddon(deps.store, paid, deps.now);
+    const addon = await applyPaidAddon(store, paid, now, { renews });
+    // 291.12 Paid again while it renews on its own: the earlier renewal stops, so it isn't charged twice.
+    await stopReplacedAddonRenewals(deps, paid, addon);
     return { kind: "addon_paid", payment: paid, addon };
   }
   // 13.3 An upgrade starts now with the old plan's days credited; a downgrade starts when the paid period ends.
   if (!payment.plan) throw new Error(`Plan payment ${payment.id} has no plan`);
-  const plans = await getPlans(deps.store);
-  const change = planChangeFor(license, plans[payment.plan], payment.months, plans, deps.now);
-  const activation = await activateClient(
-    deps.store,
+  const plans = await getPlans(store);
+  const plan = plans[payment.plan];
+  const how = await paidNote(store, payment);
+  const { change: added, ...activation } = await givePlanPeriod(
+    store,
     {
-      clientId: payment.clientId,
-      appId: payment.appId,
-      plan: change.plan,
-      activeUntil: change.activeUntil,
-      nextPlan: change.nextPlan,
-      nextPlanAt: change.nextPlanAt,
-      paymentNote: `Paid ${formatAmount(payment.amountCents, payment.currency)} by card (${PROVIDER_NAME[provider]} ${payment.paymentId})${payment.renewalOf ? ", renewed on its own" : ""}${noteFor(change, plans)}`,
+      payment,
+      app: () => appOfPayment(store, payment),
+      // 291.12 With what the days left were paid with: an upgrade credits what they cost.
+      changeFor: async (license, app) => planChangeFor(license, plan, payment.months, plans, now, { renews, history: license ? await paidPeriods(store, payment.clientId, app?.id ?? null) : [] }),
+      // 51 Storage packs renewed with the plan run until its new end.
+      packs: async (app, until) => (app && payment.storagePacks?.length ? paidPacks(await store.listStoragePacks(app.id), { ...payment, appId: app.id }, until, now).changes : []),
+      note: (change) => `${how}${change ? `${payment.renewalOf ? ", renewed on its own" : ""}${noteFor(change, plans)}` : ""}`,
+      keepSuspended: Boolean(payment.renewalOf),
     },
     deps.encryptionKey,
-    deps.now,
+    now,
   );
-  // 51 Storage packs renewed with the plan run until its new end.
-  await applyPaidPacks(deps.store, paid, change.activeUntil, deps.now);
+  const appId = activation.app?.id ?? null;
   // 291 Paid another way than the app's plan subscription (or a new one): that one stops renewing. A renewal stops nothing.
-  await afterPlanPaid(deps, paid, activation.app?.id ?? payment.appId);
+  await afterPlanPaid(deps, paid, appId);
+  // 92.6 A plan its agency paid starts the client's payment to the agency that waited for it.
+  await linkAgencyPayment(store, { ...paid, appId }, now);
   // 78 The first payment, or a renewal.
-  await noteMilestones(deps.store, payment.clientId, deps.now);
-  return { kind: "paid", activation, activeUntil: change.activeUntil, payment: paid, change };
+  await noteMilestones(store, payment.clientId, now);
+  return { kind: "paid", activation, activeUntil: activation.license.expiresAt, payment: { ...paid, appId }, change: added ?? changeAdded(activation.license, now) };
+}
+
+/** 291.12 The license as an earlier try of the same payment left it: nothing is added again. */
+function changeAdded(license: License, now: Date): PlanChange {
+  return { kind: "renew", plan: currentPlanId(license, now), activeUntil: license.expiresAt, nextPlan: license.nextPlan ?? null, nextPlanAt: license.nextPlanAt ?? null, creditDays: 0 };
 }
 
 function noteFor(change: PlanChange, plans: Record<Plan, PlanInfo>): string {
@@ -337,69 +467,40 @@ function noteFor(change: PlanChange, plans: Record<Plan, PlanInfo>): string {
 /**
  * A coupon that takes the whole price: no card payment. The payment is
  * recorded as paid with an amount of 0, and the client is activated or their
- * license extended as after a card payment.
+ * license extended as after a card payment. 291.12 Null when it was recorded
+ * and couldn't be given now: the frequent job goes on with it.
  */
-export async function activateWithFreeCoupon(deps: {
-  store: DataStore;
-  client: Client;
-  /** The app whose plan is paid; null before the account's first app. */
-  app?: Pick<App, "id"> | null;
-  plan: PlanInfo;
-  /** 133 The period paid for; the plan's main one without. */
-  period?: PeriodKey;
-  coupon: Extract<CouponCheck, { ok: true }>;
-  /** 52 The full charge the coupon took (its currency is the payment's). */
-  charged: Money;
-  encryptionKey: Buffer;
-  now: Date;
-  /** The client ticked "Show my first name and plan on Yallapp's website" (off by default). */
-  showOnSite?: boolean;
-  /** The gateways' calls, to stop a plan subscription this payment replaces. */
-  fetcher?: typeof fetch;
-  urls?: ProviderUrls;
-}): Promise<Extract<PlanPaymentOutcome, { kind: "paid" }>> {
+export async function activateWithFreeCoupon(
+  deps: DeliveryDeps & {
+    client: Client;
+    /** The app whose plan is paid; null before the account's first app. */
+    app?: Pick<App, "id"> | null;
+    plan: PlanInfo;
+    /** 133 The period paid for; the plan's main one without. */
+    period?: PeriodKey;
+    coupon: Extract<CouponCheck, { ok: true }>;
+    /** 52 The full charge the coupon took (its currency is the payment's). */
+    charged: Money;
+    /** The client ticked "Show my first name and plan on Yallapp's website" (off by default). */
+    showOnSite?: boolean;
+  },
+): Promise<Extract<PlanPaymentOutcome, { kind: "paid" }> | null> {
   const { store, client, plan, coupon, now, charged } = deps;
   if (coupon.amountCents !== 0) throw new Error("This coupon doesn't take the whole price");
   const payment: PlanPayment = {
-    id: newId(),
-    clientId: client.id,
-    appId: deps.app?.id ?? null,
+    ...recordedPayment(client.id, deps.app?.id ?? null, now),
     plan: plan.id,
     months: paymentMonthsOf(deps.period ?? mainPeriodOf(plan)),
     amountCents: 0,
     currency: charged.currency,
-    status: "paid",
-    // Nobody calls back with this token: the payment is complete.
-    tokenHash: sha256Hex(randomToken(24)),
-    paymentId: null,
-    createdAt: now,
-    paidAt: now,
     showOnSite: deps.showOnSite === true ? true : null,
   };
   // 70 Recorded only with its use, while the coupon's limits still allow one (atomic): nothing is activated otherwise.
   if (!(await store.claimCouponRedemption(redemptionOf(coupon, payment, "redeemed", now), couponClaimLimits(coupon.coupon, now, coupon.oneOfCoupons), payment))) {
     throw new CouponUsedUpError(false, coupon.oneOfCoupons ? BUNDLE_ONE_USE_ERROR : undefined);
   }
-  const license = await store.getLicenseForApp(client.id, payment.appId);
-  const plans = await getPlans(store);
-  const change = planChangeFor(license, plan, payment.months, plans, now);
-  const activation = await activateClient(
-    store,
-    {
-      clientId: client.id,
-      appId: payment.appId,
-      plan: change.plan,
-      activeUntil: change.activeUntil,
-      nextPlan: change.nextPlan,
-      nextPlanAt: change.nextPlanAt,
-      paymentNote: `Free with coupon ${coupon.coupon.code} (${formatAmount(coupon.fullCents, charged.currency)} off)${noteFor(change, plans)}`,
-    },
-    deps.encryptionKey,
-    now,
-  );
-  // 291 The app's plan subscription, if any, stops renewing: this period is the coupon's.
-  await afterPlanPaid(deps, payment, activation.app?.id ?? payment.appId);
-  return { kind: "paid", activation, activeUntil: change.activeUntil, payment, change };
+  const outcome = await giveRecordedPayment(deps, payment);
+  return outcome?.kind === "paid" ? outcome : null;
 }
 
 /**

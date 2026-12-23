@@ -155,6 +155,11 @@ describe.skipIf(!url)("92 agencies on MySQL", () => {
     await store.createAgencySale(sale);
     expect(await store.getAgencySaleByToken(sha256Hex(token))).toEqual(sale);
     expect(await store.listAgencySales({ agencyId: agency.id, limit: 5 })).toEqual([sale]);
+    // 291.12 For the pending-payments check.
+    expect(await store.listAgencySales({ agencyId: agency.id, status: "pending", startedAfter: NOW, startedBefore: NOW, limit: 5 })).toEqual([sale]);
+    expect(await store.listAgencySales({ agencyId: agency.id, status: "paid", limit: 5 })).toEqual([]);
+    expect(await store.listAgencySales({ agencyId: agency.id, startedAfter: new Date(NOW.getTime() + 60_000), limit: 5 })).toEqual([]);
+    expect(await store.listAgencySales({ agencyId: agency.id, startedBefore: new Date(NOW.getTime() - 60_000), limit: 5 })).toEqual([]);
     expect(await store.startAgencySale(sale.id, "nope", NOW)).toBe(false);
     expect(await store.settleAgencySale(sale.id, { status: "paid", paymentId: "pi_1" }, NOW)).toBe(true);
     expect(await store.settleAgencySale(sale.id, { status: "cancelled" }, NOW)).toBe(false);

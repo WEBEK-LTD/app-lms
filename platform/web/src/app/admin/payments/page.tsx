@@ -5,7 +5,7 @@ import { releasePayoutAction } from "@/app/actions/admin";
 import { deletePaymentsAction, deleteSalesAction, restorePaymentsAction, restoreSalesAction } from "@/app/actions/admin-payments";
 import { SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
-import { Badge, Notice, formatDateTime } from "@/components/ui";
+import { Notice, formatDateTime } from "@/components/ui";
 import type { PayoutDetails } from "@/lib/catalog/marketplace";
 import { ORDER_STATUS_LABELS, orderNumber, payoutDetails } from "@/lib/catalog/settings";
 import { encryptionKey } from "@/lib/env";
@@ -18,15 +18,19 @@ import { paymentWhat, receiptNumber } from "@/lib/billing/receipt";
 import { getStore } from "@/lib/data";
 import { planName } from "@/lib/plans";
 import { getPlans } from "@/lib/settings/platform";
-import { PAYMENT_STATUS, PAYMENT_TONE } from "./labels";
 import { AdminTitle } from "@/app/admin/title";
 import { EmptyRow, TabLinks } from "@/app/admin/kit";
-import { DeleteAll, TickAll, TickBar, TickRow } from "./tick";
+import { PaymentState } from "./state";
+import { EveryOne, TickAll, TickBar, TickRow } from "./tick";
 
 export const metadata: Metadata = { title: "Payments" };
 export const dynamic = "force-dynamic";
 
 /** The number a finished action put in the address; null without one. */
+/** Rows of each list at first, added by "Show 100 more", and at most. */
+const ROWS = 100;
+const ROWS_MOST = 1000;
+
 function numberIn(value: string | string[] | undefined): number | null {
   return typeof value === "string" && /^\d{1,9}$/.test(value) ? Number(value) : null;
 }
@@ -34,7 +38,8 @@ function numberIn(value: string | string[] | undefined): number | null {
 /**
  * Clients' card payments for their plans, newest first. 291.11 With
  * payments.manage, the ticked ones (or all) are deleted, and `show=deleted`
- * has them to bring back (lib/billing/deleted-payments.ts).
+ * has them to bring back, one, the ticked or all (lib/billing/deleted-payments.ts).
+ * `n`: how many rows are shown, 100 more each time.
  */
 export default async function PaymentsPage({ searchParams }: PageProps<"/admin/payments">) {
   const { adminRole } = await requireAdmin();
@@ -42,17 +47,25 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/admin/p
   const { done } = query;
   const deletedView = query.show === "deleted";
   const manage = can(adminRole, "payments.manage");
+  const rows = Math.min(Math.max(numberIn(query.n) ?? 0, ROWS), ROWS_MOST);
   const store = await getStore();
+  const now = new Date();
   const [payments, plans, sales, paymentCount, deletedPayments, saleCount, deletedSales] = await Promise.all([
-    store.listPlanPayments({ ...(deletedView ? { deleted: "only" as const } : {}), limit: 100 }),
+    store.listPlanPayments({ ...(deletedView ? { deleted: "only" as const } : {}), limit: rows }),
     getPlans(store),
-    store.listMarketplaceOrders(100, { deleted: deletedView }),
+    store.listMarketplaceOrders(rows, { deleted: deletedView }),
     store.countPlanPayments(),
     store.countPlanPayments({ deleted: true }),
     store.countMarketplaceOrders(),
     store.countMarketplaceOrders({ deleted: true }),
   ]);
-  const changed = doneNow({ deleted: numberIn(query.deleted), restored: numberIn(query.restored), deletedSales: numberIn(query.deletedSales), restoredSales: numberIn(query.restoredSales) });
+  const changed = doneNow({
+    deleted: numberIn(query.deleted),
+    restored: numberIn(query.restored),
+    deletedSales: numberIn(query.deletedSales),
+    restoredSales: numberIn(query.restoredSales),
+    given: numberIn(query.given),
+  });
   const shops = new Map<string, string>();
   // 37 Who the team transfers a share to (Kashier or Fawaterk), for those allowed to manage payments.
   const payees = new Map<string, PayoutDetails>();
@@ -74,8 +87,8 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/admin/p
     appNames.set(appId, appLabel(await store.getAppById(appId)));
   }
   const paid = payments.filter((p) => p.status === "paid");
-  // 11.6: the coupon each payment used.
-  const coupons = new Map((await store.listCouponRedemptions({})).map((r) => [r.paymentId, r]));
+  // 11.6: the coupon each payment used (a deleted one's too, in its list).
+  const coupons = new Map((await store.listCouponRedemptions({ deleted: "with" })).map((r) => [r.paymentId, r]));
 
   return (
     <>
@@ -88,7 +101,7 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/admin/p
           <span className="text-[15px] text-muted">
             {deletedView
               ? "What our team deleted: no list, invoice or total counts these. One a client pays after all comes back by itself."
-              : "Tick the ones to delete, like test payments. A payment and its invoice are one record, so both go. Nothing is refunded, the app keeps its plan and a renewal goes on. Keep the ones clients really paid: the accounts need them."}
+              : "Tick the ones to delete, like test payments. A payment and its invoice are one record, so both go. Nothing is refunded, the app keeps its plan, a renewal goes on, and a coupon used on it can be used again. Keep the ones clients really paid: the accounts need them."}
           </span>
         ) : null}
       </div>
@@ -109,12 +122,18 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/admin/p
             />
           ) : null}
           {manage && !deletedView && paymentCount > 0 ? (
-            <DeleteAll
+            <EveryOne
               action={deletePaymentsAction}
+              doing="delete"
               ask={`Delete ${paymentCount === 1 ? "the one payment and its invoice" : `all ${paymentCount} payments and their invoices`}? The apps keep their plans, and you can bring them back from Deleted.`}
             >
               {paymentCount === 1 ? "Delete the payment" : `Delete all ${paymentCount} payments`}
-            </DeleteAll>
+            </EveryOne>
+          ) : null}
+          {manage && deletedView && deletedPayments > 1 ? (
+            <EveryOne action={restorePaymentsAction} doing="restore" ask={`Bring all ${deletedPayments} deleted payments back, and their invoices?`}>
+              Bring all {deletedPayments} payments back
+            </EveryOne>
           ) : null}
         </div>
       ) : null}
@@ -169,7 +188,7 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/admin/p
                       ) : null}
                     </td>
                     <td className="px-4 py-3">
-                      <Badge tone={PAYMENT_TONE[p.status]}>{PAYMENT_STATUS[p.status]}</Badge>
+                      <PaymentState payment={p} now={now} give={manage} />
                     </td>
                     <td className="px-4 py-3">{formatDateTime(p.paidAt ?? p.createdAt)}</td>
                     <td className="px-4 py-3 text-[13px]">
@@ -215,6 +234,11 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/admin/p
           />
         )}
       </div>
+      {rows < ROWS_MOST && Math.max(deletedView ? deletedPayments : paymentCount, deletedView ? deletedSales : saleCount) > rows ? (
+        <Link href={`/admin/payments?${deletedView ? "show=deleted&" : ""}n=${rows + ROWS}`} scroll={false} className="self-start text-sm font-semibold">
+          Show {ROWS} more
+        </Link>
+      ) : null}
       {paid.length && !deletedView ? (
         <p className="m-0 text-sm text-muted">
           {paid.length} paid in this list. Refunds are made in the provider&apos;s merchant panel; then shorten the client&apos;s plan on the Clients page.
@@ -227,16 +251,22 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/admin/p
           <span className="text-[15px] text-muted">
             Orders paid into Yallapp&apos;s account by shops without their own payment account. The payout is released when the shop completes
             the order, or here. With iyzico, iyzico then pays each shop its share; with Kashier or Fawaterk, transfer the share to the IBAN shown.
-            {manage && !deletedView && sales.length ? " Deleting one takes it off this list and Yallapp's totals: the shop keeps its order, and its payout is still released when the shop completes it." : ""}
+            {manage && !deletedView && sales.length ? " Deleting one takes it off this list and Yallapp's totals: the shop keeps its order, and its payout is still released when the shop completes it. A share you still owe a shop (Kashier or Fawaterk) stays yours to transfer: the IBAN is then in Deleted." : ""}
           </span>
         </div>
         {manage && !deletedView && saleCount > 0 ? (
-          <DeleteAll
+          <EveryOne
             action={deleteSalesAction}
+            doing="delete"
             ask={`Delete ${saleCount === 1 ? "the one shop sale" : `all ${saleCount} shop sales`} from this list and Yallapp's totals? The shops keep their orders, and you can bring them back from Deleted.`}
           >
             {saleCount === 1 ? "Delete the sale" : `Delete all ${saleCount} sales`}
-          </DeleteAll>
+          </EveryOne>
+        ) : null}
+        {manage && deletedView && deletedSales > 1 ? (
+          <EveryOne action={restoreSalesAction} doing="restore" ask={`Bring all ${deletedSales} deleted shop sales back to the list and the totals?`}>
+            Bring all {deletedSales} sales back
+          </EveryOne>
         ) : null}
       </div>
       {done === "payout-released" ? (
@@ -341,8 +371,14 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/admin/p
 }
 
 /** What the action just did, said on top. */
-function doneNow(n: { deleted: number | null; restored: number | null; deletedSales: number | null; restoredSales: number | null }): { count: number; text: string } | null {
+function doneNow(n: { deleted: number | null; restored: number | null; deletedSales: number | null; restoredSales: number | null; given: number | null }): { count: number; text: string } | null {
   const nothing = { count: 0, text: "Nothing changed: no row was ticked, or they had changed already." };
+  // 291.12
+  if (n.given !== null) {
+    return n.given
+      ? { count: 1, text: "Marked as given by hand: it isn't given on its own any more." }
+      : { count: 0, text: "Nothing changed: it was given already, or it's being given at this moment. Look again in 5 minutes." };
+  }
   if (n.deleted !== null) return n.deleted ? { count: n.deleted, text: n.deleted === 1 ? "1 payment deleted, and its invoice. The app keeps its plan." : `${n.deleted} payments deleted, and their invoices. The apps keep their plans.` } : nothing;
   if (n.restored !== null) return n.restored ? { count: n.restored, text: n.restored === 1 ? "1 payment is back, and its invoice." : `${n.restored} payments are back, and their invoices.` } : nothing;
   if (n.deletedSales !== null) return n.deletedSales ? { count: n.deletedSales, text: n.deletedSales === 1 ? "1 shop sale deleted from the list and the totals. The shop keeps its order." : `${n.deletedSales} shop sales deleted from the list and the totals. The shops keep their orders.` } : nothing;

@@ -2701,7 +2701,7 @@ export const FAQ: FaqGroup[] = [
       },
       {
         q: "Which currency are the prices in?",
-        a: "US dollars. You can choose another currency on the pricing page to see an approximate price at today's rate; the charge is still in US dollars, and Stripe shows the amount in your currency at checkout.",
+        a: "US dollars. You can choose another currency on the pricing page to see an approximate price at today's rate; the charge is still in US dollars, and Stripe can show the amount in your currency at checkout.",
       },
       {
         q: "Do you have coupons?",

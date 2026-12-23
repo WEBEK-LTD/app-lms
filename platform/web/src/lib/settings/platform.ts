@@ -1,10 +1,11 @@
 import { decrypt, encrypt } from "../crypto/encryption";
 import type { DataStore } from "../data/store";
 import type { PlatformSetting, PlatformSettingKey, PlatformSettingValues, YallappBillingSetting } from "../data/types";
-import { otpSenderConfig, smtpConfig, type OtpSenderConfig, type SmtpConfig } from "../env";
+import { otpSenderConfig, paymentApiUrls, smtpConfig, type OtpSenderConfig, type SmtpConfig } from "../env";
 import type { IyzicoKeys } from "../payments/iyzico";
 import { isYallappLocalProvider, isYallappProvider, type PaymentAccount, type PaymentProviderId, type YallappProviderId } from "../payments/provider";
 import { plansWith, type Plan, type PlanInfo } from "../plans";
+import { isPaymentTester } from "./payment-testers";
 
 /**
  * Settings the team edits in the admin. Each one, when saved, replaces the
@@ -170,14 +171,35 @@ export async function yallappBilling(store: DataStore, options: { fresh?: boolea
   };
 }
 
+/** 291.12 Who is about to pay Yallapp: the email they sign in with. */
+export interface Buyer {
+  email: string | null | undefined;
+}
+
 /**
- * 291.3 Yallapp's accounts clients choose from at checkout, in the order
- * shown: each gateway the team turned on whose account is saved. Empty: no
- * card payments.
+ * 291.12 Whether an account of Yallapp's takes a new payment from this
+ * buyer. One with test keys takes no money, and gives what is "paid" for:
+ * only the team's test accounts pay with it (payment-testers.ts), or anyone
+ * where the gateway itself is a stand-in (local tests; never on the server).
  */
-export async function yallappPlanAccounts(store: DataStore, encryptionKey: Buffer): Promise<PaymentAccount[]> {
+async function takesFrom(store: DataStore, account: PaymentAccount, buyer: Buyer): Promise<boolean> {
+  if (!account.keys.sandbox || paymentApiUrls()[account.provider]) return true;
+  return isPaymentTester((await platformSetting(store, "paymentTesters", { fresh: true }))?.value, buyer.email);
+}
+
+/**
+ * 291.3 Yallapp's accounts this buyer chooses from at checkout, in the order
+ * shown: each gateway the team turned on whose account is saved (291.12 with
+ * live keys, or a test account paying). Empty: no card payments.
+ */
+export async function yallappPlanAccounts(store: DataStore, encryptionKey: Buffer, buyer: Buyer): Promise<PaymentAccount[]> {
   const billing = await yallappBilling(store, { fresh: true });
-  const accounts = await Promise.all(billingMethods(billing).map((m) => yallappAccountFor(store, m, encryptionKey).catch(() => null)));
+  const accounts = await Promise.all(
+    billingMethods(billing).map(async (m) => {
+      const account = await yallappAccountFor(store, m, encryptionKey).catch(() => null);
+      return account && (await takesFrom(store, account, buyer)) ? account : null;
+    }),
+  );
   return accounts.filter((a): a is PaymentAccount => a !== null);
 }
 
@@ -187,15 +209,16 @@ export async function yallappPlanAccounts(store: DataStore, encryptionKey: Buffe
  * offers it; without a choice, the first offered (card through Stripe when
  * it's on); null when the choice isn't offered.
  */
-export async function yallappPlanAccount(store: DataStore, encryptionKey: Buffer, wanted?: string | null): Promise<PaymentAccount | null> {
-  const accounts = await yallappPlanAccounts(store, encryptionKey);
+export async function yallappPlanAccount(store: DataStore, encryptionKey: Buffer, buyer: Buyer, wanted?: string | null): Promise<PaymentAccount | null> {
+  const accounts = await yallappPlanAccounts(store, encryptionKey, buyer);
   if (wanted) return accounts.find((a) => a.provider === wanted) ?? null;
   return accounts[0] ?? null;
 }
 
 /** 291.3 Yallapp's local gateway's account (pounds with Kashier or Fawaterk), for what is paid in pounds only (an agency's balance). */
-export async function yallappLocalAccount(store: DataStore, encryptionKey: Buffer): Promise<PaymentAccount | null> {
-  return yallappAccountFor(store, (await yallappBilling(store, { fresh: true })).planProvider, encryptionKey);
+export async function yallappLocalAccount(store: DataStore, encryptionKey: Buffer, buyer: Buyer): Promise<PaymentAccount | null> {
+  const account = await yallappAccountFor(store, (await yallappBilling(store, { fresh: true })).planProvider, encryptionKey);
+  return account && (await takesFrom(store, account, buyer)) ? account : null;
 }
 
 /** The plans as the team set them in the admin. */

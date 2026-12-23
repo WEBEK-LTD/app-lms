@@ -4,9 +4,12 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { recordAudit } from "@/lib/admin/audit";
 import type { AuditAction } from "@/lib/admin/audit-actions";
+import { renewalsNote } from "@/lib/apps/move";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { readDollarsFirst } from "@/lib/billing/dollars-first";
+import { stopAddonRenewals } from "@/lib/billing/subscriptions";
+import { encryptionKey, paymentApiUrls } from "@/lib/env";
 import type { FormState } from "@/lib/forms";
 import { ICON_NAMES } from "@/components/icon-names";
 import { isIncludedFeature, isPlan, PLAN_FEATURE_IDS, planFamily, type Plan, type PlanFeature } from "@/lib/plans";
@@ -194,16 +197,31 @@ export async function grantAddonAction(formData: FormData): Promise<void> {
   redirect(`${back}?addon=given#addons`);
 }
 
-/** Ends a client's add-on now (it stops counting at once); the payment, if any, stays as it was. */
+/**
+ * Ends a client's add-on now (it stops counting at once); the payment, if any,
+ * stays as it was. 291.12 One that renews on its own stops renewing first: its
+ * next charge would switch the add-on on again. The page says so when the
+ * gateway didn't stop it yet (the frequent job goes on asking).
+ */
 export async function cancelAddonAction(formData: FormData): Promise<void> {
   const admin = await requireAdmin("clients.license");
   const store = await getStore();
   const id = str(formData, "id");
   const addon = await store.getAppAddon(id);
   if (!addon) redirect("/admin/clients");
-  await store.updateAppAddon(id, { status: "cancelled", updatedAt: new Date() });
-  await recordAudit({ actor: admin, action: "addon.cancel", target: { type: "app", id: addon.appId }, clientId: addon.clientId, summary: `Ended ${addon.name}`, before: addon, after: { ...addon, status: "cancelled" } });
+  const now = new Date();
+  const renewals = await stopAddonRenewals({ store, now, encryptionKey: encryptionKey(), urls: paymentApiUrls() }, addon, "the add-on ended by our team");
+  await store.updateAppAddon(id, { status: "cancelled", updatedAt: now });
+  await recordAudit({
+    actor: admin,
+    action: "addon.cancel",
+    target: { type: "app", id: addon.appId },
+    clientId: addon.clientId,
+    summary: `Ended ${addon.name}${renewalsNote(renewals)}`,
+    before: addon,
+    after: { ...addon, status: "cancelled" },
+  });
   refreshSitesSoon([addon.appId]);
   revalidatePath(`/admin/clients/${addon.clientId}`);
-  redirect(`/admin/clients/${addon.clientId}?addon=ended#addons`);
+  redirect(`/admin/clients/${addon.clientId}?addon=${renewals.failed.length ? "ended-renewing" : renewals.stopped.length ? "ended-stopped" : "ended"}#addons`);
 }

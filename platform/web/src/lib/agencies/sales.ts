@@ -1,7 +1,9 @@
 import { openOwnPayment, openOwnPaymentInput, sealOwnPayment, type OwnPaymentInput } from "../catalog/settings";
 import { CATALOG_CURRENCIES, parsePrice } from "../catalog/money";
+import { recordedPayment } from "../billing/delivery";
 import { isPeriodKey, periodLabel, PERIOD_KEYS, type PeriodKey } from "../billing/periods";
 import { currentPlanId, lifetimeLocked } from "../billing/plan-change";
+import { giveRecordedPayment, type DeliveryDeps } from "../billing/plan-payment";
 import { newId, randomToken, sha256Hex } from "../crypto/tokens";
 import type { DataStore } from "../data/store";
 import type { Agency, AgencySale, AgencySaleKind, AgencySales, App, Client, License, PlanPayment, User } from "../data/types";
@@ -10,19 +12,19 @@ import { confirmCheckout, providerTakes, startCheckout, type PaymentAccount, typ
 import { planFitsSection, planPayableFor, planPriceOf, type Plan, type PlanInfo } from "../plans";
 import { getPlans, platformSetting, yallappBilling } from "../settings/platform";
 import { addonBillings, addonById, addonMonthsOf, addonPriceOf, addonsOf, addonText, billingLabel, isAddonBilling } from "../addons/catalog";
-import { applyPaidAddon, paidAddonOf } from "../addons/payment";
+import { paidAddonOf } from "../addons/payment";
 import { addonRefusal, addonRenewable, addonRetired } from "../addons/rules";
 import type { AddonBilling, AddonDef } from "../addons/types";
 import { isLifetimeEnd } from "../billing/periods";
 import { appPlanFrom } from "../entitlements";
-import { applyPaidPacks, cannotBuy, monthsLeft, offerName, packOffers } from "../media/packs";
+import { cannotBuy, monthsLeft, offerName, packOffers } from "../media/packs";
 import { isStudioProject } from "../studio/section";
 import { accountYalla } from "../yalla/access";
 import { yallaCatalog } from "../yalla/catalog";
-import { applyPaidYalla } from "../yalla/payment";
 import { BILLING_MONTHS, yallaPriceAsYallapp } from "../yalla/prices";
 import { isYallaItem, productsOfItem, yallaItemName, type YallaItem } from "../yalla/types";
-import { agencyBilling, BALANCE_CURRENCY, discountFor, ledgerEntry, payPlanFromBalance, type AgencyPayRefusal } from "./billing";
+import { agencyBilling, discountFor, payPlanFromBalance, type AgencyPayRefusal } from "./billing";
+import { BALANCE_CURRENCY, ledgerEntry } from "./ledger";
 import { wholesaleCents } from "./tiers";
 
 /**
@@ -452,35 +454,25 @@ export type AgencyPart = { started: true; payment: PlanPayment | null } | { star
 /**
  * A paid sale's part: a plan from the agency's balance when the team offers
  * balances and it covers the agency's price (otherwise it waits for the
- * agency to pay that app's plan: linkAgencyPayment); an extra from its
- * balance only (payExtraFromBalance).
+ * agency to pay that app's plan: ledger.ts linkAgencyPayment); an extra from
+ * its balance only (payExtraFromBalance). 291.12 The part is paid and the
+ * sale started in one step: two triggers at once pay it once.
  */
-export async function startAgencyPart(deps: { store: DataStore; sale: AgencySale; actor: string; encryptionKey: Buffer; now: Date }): Promise<AgencyPart> {
-  const { store, sale, now } = deps;
+export async function startAgencyPart(deps: DeliveryDeps & { sale: AgencySale; actor: string }): Promise<AgencyPart> {
+  const { sale, actor, ...delivery } = deps;
+  const { store } = deps;
   if (sale.planPaymentId) return { started: true, payment: null };
   if (sale.status !== "paid") return { started: false, refusal: "plan" };
   const [agency, client, app, plans] = await Promise.all([store.getAgency(sale.agencyId), store.getClientById(sale.clientId), sale.appId ? store.getAppById(sale.appId) : null, getPlans(store)]);
   if (!agency) return { started: false, refusal: "paused" };
-  if (sale.kind !== "plan") {
-    const paid = await payExtraFromBalance({ store, agency, client, app, sale, actor: deps.actor, encryptionKey: deps.encryptionKey, now });
-    if (!paid.ok) return { started: false, refusal: paid.refusal };
-    await store.startAgencySale(sale.id, paid.payment.id, now);
-    return { started: true, payment: paid.payment };
-  }
-  const paid = await payPlanFromBalance({
-    store,
-    agency,
-    client,
-    app,
-    plan: (sale.plan && plans[sale.plan]) || null,
-    period: isPeriodKey(sale.period) ? sale.period : null,
-    actor: deps.actor,
-    encryptionKey: deps.encryptionKey,
-    now,
-  });
-  if (!paid.ok) return { started: false, refusal: paid.refusal };
-  await store.startAgencySale(sale.id, paid.payment.id, now);
-  return { started: true, payment: paid.payment };
+  const paid =
+    sale.kind !== "plan"
+      ? await payExtraFromBalance({ ...delivery, agency, client, app, sale, actor })
+      : await payPlanFromBalance({ ...delivery, agency, client, app, plan: (sale.plan && plans[sale.plan]) || null, period: isPeriodKey(sale.period) ? sale.period : null, actor, saleId: sale.id });
+  if (paid.ok) return { started: true, payment: paid.payment };
+  // Started by another trigger meanwhile: nothing was taken for this one.
+  if (paid.refusal === "short" && (await store.getAgencySale(sale.id))?.planPaymentId) return { started: true, payment: null };
+  return { started: false, refusal: paid.refusal };
 }
 
 /** What an extra costs the agency now, and what its payment carries, read again from Yallapp's catalog. */
@@ -531,19 +523,13 @@ async function extraPart(
 /**
  * 92.6b The agency's part of an extra its client paid it for: Yallapp's
  * price less the agency's discount, from its balance (the payment and its
- * line saved together, only while the balance covers it); then the add-on,
- * the storage pack or Yalla LMS starts as after a card payment.
+ * line saved together, only while the balance covers it, 291.12 and the
+ * sale started with them); then the add-on, the storage pack or Yalla LMS
+ * starts as after a card payment.
  */
-export async function payExtraFromBalance(deps: {
-  store: DataStore;
-  agency: Agency;
-  client: Client | null;
-  app: App | null;
-  sale: AgencySale;
-  actor: string;
-  encryptionKey: Buffer;
-  now: Date;
-}): Promise<{ ok: true; payment: PlanPayment } | { ok: false; refusal: AgencyPayRefusal }> {
+export async function payExtraFromBalance(
+  deps: DeliveryDeps & { agency: Agency; client: Client | null; app: App | null; sale: AgencySale; actor: string },
+): Promise<{ ok: true; payment: PlanPayment } | { ok: false; refusal: AgencyPayRefusal }> {
   const { store, agency, client, sale, now } = deps;
   if (sale.kind === "plan") return { ok: false, refusal: "plan" };
   if (!(await agencyBilling(store)).balance) return { ok: false, refusal: "off" };
@@ -555,19 +541,11 @@ export async function payExtraFromBalance(deps: {
   const part = await extraPart(store, { sale, client, app, license, discountBp: await discountFor(store, agency), now });
   if (!part.ok) return part;
   const payment: PlanPayment = {
-    id: newId(),
-    clientId: client.id,
-    appId: app?.id ?? null,
+    ...recordedPayment(client.id, app?.id ?? null, now),
     plan: license?.plan ?? null,
     months: part.months,
     amountCents: part.cost,
     currency: BALANCE_CURRENCY,
-    status: "paid",
-    // Nobody calls back with this token: the payment is complete.
-    tokenHash: sha256Hex(randomToken(24)),
-    paymentId: null,
-    createdAt: now,
-    paidAt: now,
     purpose: sale.kind,
     method: "agency_balance",
     recordedBy: deps.actor,
@@ -575,26 +553,10 @@ export async function payExtraFromBalance(deps: {
     ...part.fields,
   };
   const label = app?.appName?.trim() || client.id;
-  const line = ledgerEntry({ agencyId: agency.id, kind: "charge", amountCents: -part.cost, clientId: client.id, appId: app?.id ?? null, note: `${part.note} for ${label}`, createdBy: deps.actor, createdAt: now });
-  if (part.cost > 0 && !(await store.payFromAgencyBalance(line, payment))) return { ok: false, refusal: "short" };
-  if (part.cost === 0) await store.createPlanPayment(payment);
-  if (sale.kind === "addon") await applyPaidAddon(store, payment, now);
-  else if (sale.kind === "storage") await applyPaidPacks(store, payment, license?.expiresAt ?? now, now);
-  else await applyPaidYalla(store, payment, now, deps.encryptionKey);
+  const line = part.cost > 0 ? ledgerEntry({ agencyId: agency.id, kind: "charge", amountCents: -part.cost, clientId: client.id, appId: app?.id ?? null, note: `${part.note} for ${label}`, createdBy: deps.actor, createdAt: now }) : null;
+  if (!(await store.payFromAgencyBalance(line, payment, sale.id))) return { ok: false, refusal: "short" };
+  await giveRecordedPayment(deps, payment);
   return { ok: true, payment };
-}
-
-/**
- * The agency paid an app's plan (by card, or from its balance on its own):
- * the oldest paid plan sale of that app still waiting for it is started with it.
- */
-export async function linkAgencyPayment(store: DataStore, payment: PlanPayment, now: Date): Promise<AgencySale | null> {
-  if (!payment.agencyId || payment.status !== "paid" || (payment.purpose ?? "plan") !== "plan" || !payment.appId) return null;
-  const waiting = (await store.listAgencySales({ appId: payment.appId, limit: 50 }))
-    .filter((s) => s.agencyId === payment.agencyId && s.kind === "plan" && s.status === "paid" && !s.planPaymentId)
-    .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
-  for (const sale of waiting) if (await store.startAgencySale(sale.id, payment.id, now)) return { ...sale, planPaymentId: payment.id, startedAt: now };
-  return null;
 }
 
 export type SaleSettled = "paid" | "already_paid" | "pending" | "failed" | "rejected" | "not_found";
@@ -635,7 +597,7 @@ export async function settleAgencySale(deps: {
   }
   if (!result.paid) return "pending";
   if (!(await store.settleAgencySale(sale.id, { status: "paid", paymentId: result.paymentId.slice(0, 100) }, deps.now))) return "already_paid";
-  await startAgencyPart({ store, sale: { ...sale, status: "paid", paymentId: result.paymentId, paidAt: deps.now }, actor: `${sale.method} payment`, encryptionKey: deps.encryptionKey, now: deps.now });
+  await startAgencyPart({ store, sale: { ...sale, status: "paid", paymentId: result.paymentId, paidAt: deps.now }, actor: `${sale.method} payment`, encryptionKey: deps.encryptionKey, fetcher: deps.fetcher, urls: deps.urls, now: deps.now });
   return "paid";
 }
 

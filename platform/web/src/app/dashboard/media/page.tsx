@@ -87,7 +87,7 @@ export default async function MediaPage({ searchParams }: PageProps<"/dashboard/
   const [usage, files, account, packsSetting, contact, view] = await Promise.all([
     appStorage(store, app, plans, now),
     store.listMediaFiles(app.id, {}),
-    yallappPlanAccount(store, encryptionKey()),
+    yallappPlanAccount(store, encryptionKey(), context.user),
     platformSetting(store, "storagePacks"),
     getVisitorContact(),
     priceView(store, client),

@@ -3405,7 +3405,7 @@ These four plans are for regular apps. Projects made in Yallapp Studio are paid 
 
 ## Changing plans
 
-On **License & plugin** (called **Plan** for apps without a WordPress site), choose another plan for the current app. A higher plan starts at once, paid by card, and the days left on your current plan are credited. A lower plan starts when your paid period ends, and you can keep your current plan until then.
+On **License & plugin** (called **Plan** for apps without a WordPress site), choose another plan for the current app. A higher plan starts at once, paid by card, and the days left on your current plan are credited. A lower plan starts when your paid period ends, and you can still keep your current plan until you pay for the lower one. Once it's paid, it starts on its day: to stay on your current plan longer, pay for that plan again, and the lower one starts after it with all its time. If your current plan renews on its own, choosing a lower one stops that renewal: pay for the lower plan by the day it starts, or the app pauses until you do.
 
 ## Reminders
 
@@ -3415,7 +3415,7 @@ We email you, and show a notice on your dashboard, 7 days and 1 day before an ap
 
 When prices are shown, you pay on the waiting page before your account is active, and on **License & plugin** (or **Plan**) to renew. Choose your plan and how to pay: by card through Stripe or with PayPal, in US dollars. Enter your billing city and address, and pay on the provider's secure page. You get an email when the payment is confirmed, and a receipt for each payment under **Payments** on the same page. You can also arrange your payment with our team on WhatsApp.
 
-Prices are in US dollars. To see an approximate price in another currency at today's rate, choose it on the pricing page or in your dashboard: the charge is still in US dollars, and Stripe shows the amount in your currency at checkout. The receipt shows the amount charged.
+Prices are in US dollars. To see an approximate price in another currency at today's rate, choose it on the pricing page or in your dashboard: the charge is still in US dollars, and Stripe can show the amount in your currency at checkout. The receipt shows the amount charged.
 
 ## Coupons
 
@@ -3425,7 +3425,7 @@ Have a coupon code? Enter it on the card payment form and select **Apply**. The 
 
 A plan paid by card renews on its own at the end of each period (1, 6, 12, 24 or 36 months) until you stop it. With PayPal, monthly and yearly plans renew on their own; other periods are paid once. A lifetime plan and a payment with a coupon don't renew on their own. Under **Renewing on their own** on **License & plugin** (or **Plan**), you see when each one renews and for how much, with **Stop renewing** and, for a card, **Change the card**. Once you stop, nothing more is charged and the plan runs to the end of what you paid for. A plan or add-on of 12, 24 or 36 months: we email you 7 days before it renews. If a renewal doesn't go through, we email you a link to pay it.
 
-A payment adds its period to the end of your current plan, so no days are lost when you renew early. If the plan isn't renewed, your license becomes inactive and new builds stop.
+A payment adds its period to the end of your current plan, so no days are lost when you renew early. If that plan renews on its own, your payment takes the place of its renewal, so nothing is charged twice. If the plan isn't renewed, your license becomes inactive and new builds stop.
 
 ## Refunds
 

@@ -55,7 +55,8 @@ export function CreateAppForm({ clientId, groups }: { clientId: string; groups: 
 
 const MOVES_ALWAYS = ["The app: its design, Studio project, pages and screens", "Its content, media, settings and languages", "Its builds and store listings", "Its integrations and keys (website, payments, push, stores)"];
 const DATA = "Its data: customers and users, orders, bookings, payments, messages and activity";
-const PLAN = "Its subscription: the plan or license, storage packs and renewal";
+// 291.12 What renews on its own never goes along: it's the card or PayPal of the account the app leaves.
+const PLAN = "Its subscription: the plan or license with its end date, storage packs and add-ons";
 
 /** 132.112 The move's two choices, what moves and what stays as they change, and "Send approval code to the client". */
 export function MoveRequestForm({ clientId, appId, toClientId, toName, ownerEmail }: { clientId: string; appId: string; toClientId: string; toName: string; ownerEmail: string }) {
@@ -83,7 +84,7 @@ export function MoveRequestForm({ clientId, appId, toClientId, toName, ownerEmai
           <input type="checkbox" name="moveSubscription" checked={plan} onChange={(e) => setPlan(e.target.checked)} className="mt-1 h-4 w-4" />
           <span className="flex flex-col gap-0.5">
             <span className="font-semibold">Move the subscription</span>
-            <span className="text-sm text-muted">The plan or license and its renewal go to {toName}&apos;s account. Off: the app arrives there without a plan, like a new app, and this account keeps it.</span>
+            <span className="text-sm text-muted">The plan or license goes to {toName}&apos;s account with its end date. Off: the app arrives there without a plan, like a new app, and this account keeps it.</span>
           </span>
         </label>
       </fieldset>
@@ -108,7 +109,8 @@ export function MoveRequestForm({ clientId, appId, toClientId, toName, ownerEmai
       <p role="note" className="m-0 flex items-start gap-2 rounded-xl bg-peach px-3.5 py-3 text-sm">
         <Icon name="info" size={18} />
         <span>
-          Ask the client before moving data or subscriptions. Nothing is charged or refunded; the owner ({ownerEmail}) gets a 6-digit code by email and approves on their page, or gives you the code.
+          Ask the client before moving data or subscriptions. Nothing is charged or refunded; the owner ({ownerEmail}) gets a 6-digit code by email and approves on their page, or gives you the code. A plan or add-on that renews on its own by
+          card or PayPal stops renewing with the move, so this account isn&apos;t charged for an app it no longer has{plan ? `; ${toName} pays for the next period on the Plan page` : ""}.
         </span>
       </p>
       <SubmitButton className="h-11 self-start px-5" pendingText="Sending…">
@@ -171,7 +173,10 @@ export function PlanMoveForm({ clientId, appId, toAppId }: { clientId: string; a
       <FormMessage message={state.message} ok={state.ok} />
       <p role="note" className="m-0 flex items-start gap-2 rounded-xl bg-peach px-3.5 py-3 text-sm">
         <Icon name="info" size={18} />
-        <span>Ask the client first. Nothing is charged or refunded; the owner gets a 6-digit code by email and approves on their page, or gives you the code.</span>
+        <span>
+          Ask the client first. Nothing is charged or refunded; the owner gets a 6-digit code by email and approves on their page, or gives you the code. If the plan renews on its own by card or PayPal, that goes on for an app of the same account,
+          and stops when the app is another account&apos;s: its owner pays for the next period on the Plan page.
+        </span>
       </p>
       <SubmitButton className="h-11 self-start px-5" pendingText="Sending…">
         <Icon name="send" size={18} />

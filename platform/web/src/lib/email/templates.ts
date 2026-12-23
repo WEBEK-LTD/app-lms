@@ -915,7 +915,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
       APP_NAME,
       { name: "item", description: "What renews", sample: "The Pro plan" },
       { name: "amount", description: "What the renewal charges", sample: "$29" },
-      { name: "pay_url", description: "Where to pay it: Stripe's page for the invoice, or PayPal's automatic payments", sample: "https://invoice.stripe.com/i/acct_1/test_0f8e" },
+      { name: "pay_url", description: "Where to pay it: Stripe's page for the invoice, or the app's Plan page for one through PayPal", sample: "https://invoice.stripe.com/i/acct_1/test_0f8e" },
       { name: "plan_url", description: "The app's Plan page, where the renewal is changed or stopped", sample: "https://yallapp.com.tr/dashboard/license" },
     ],
     subject: "{{app_name}}: the renewal didn't go through",

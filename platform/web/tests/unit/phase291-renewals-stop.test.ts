@@ -4,8 +4,9 @@ import { carryOutAccountDeletion, type AccountPurgeDeps } from "@/lib/account/pu
 import { activateClient } from "@/lib/admin/clients";
 import { deleteApp, purgeApp } from "@/lib/apps/deletion";
 import { recordBankTransfer } from "@/lib/billing/bank-transfer";
+import { LIFETIME_END } from "@/lib/billing/periods";
 import { deliverPaidPlanPayment } from "@/lib/billing/plan-payment";
-import { remindRenewalsSoon, stopDeletedRenewals } from "@/lib/billing/subscriptions";
+import { remindRenewalsSoon, scheduleDowngradeOf, stopLeftRenewals } from "@/lib/billing/subscriptions";
 import { newId } from "@/lib/crypto/tokens";
 import { MemoryStore } from "@/lib/data/memory";
 import type { App, PlanPayment, YallappSubscription } from "@/lib/data/types";
@@ -20,8 +21,8 @@ import { fakeFiles, PASSWORD, seedAccount } from "./phase73-fixtures";
  * 291 Real money: deleting an app or an account stops its renewals at
  * Stripe (a failed stop is tried again and holds back the purge), a plan
  * paid another way stops the plan subscription it replaces (never a renewal
- * of itself), and a plan that renews on its own gets no "renew by card"
- * reminder.
+ * of itself), 291.12 so does a lower plan chosen without paying, and a plan
+ * that renews on its own gets no "renew by card" reminder.
  */
 
 /** A fake Stripe: subscriptions stopped at the end of their period; `down` answers 500 to every call. */
@@ -116,14 +117,29 @@ describe("291 deleting stops the renewals", () => {
     expect(files.calls.mediaApps).toEqual([]);
 
     stripe.state.down = false;
-    expect(await stopDeletedRenewals({ store, now: days(1), encryptionKey: KEY, fetcher: stripe.fetcher })).toEqual({ stopped: 2, failed: 0 });
+    // The purge asked again a moment ago: the job waits its 15 minutes after it.
+    const job = (minutes: number) => stopLeftRenewals({ store, now: new Date(days(9).getTime() + minutes * 60_000), encryptionKey: KEY, fetcher: stripe.fetcher });
+    expect(await job(10)).toEqual({ stopped: 0, failed: 0 });
+    expect(await job(20)).toEqual({ stopped: 2, failed: 0 });
     expect(await renewing(planA)).toBe(false);
     expect(await renewing(planB)).toBe(true);
     // Nothing left to stop: no call to Stripe.
     const before = stripe.calls.length;
-    expect(await stopDeletedRenewals({ store, now: days(1), encryptionKey: KEY, fetcher: stripe.fetcher })).toEqual({ stopped: 0, failed: 0 });
+    expect(await job(40)).toEqual({ stopped: 0, failed: 0 });
     expect(stripe.calls.length).toBe(before);
     expect(await purgeApp(purgeDeps, result.deletion, "daily job")).toBe("purged");
+  });
+
+  it("the job stops what a deletion left renewing when the server stopped before it asked Stripe", async () => {
+    const list = store.listYallappSubscriptions;
+    store.listYallappSubscriptions = async () => {
+      throw new Error("The server stopped");
+    };
+    expect(await deleteA()).toMatchObject({ ok: true });
+    store.listYallappSubscriptions = list;
+    expect(stripe.calls).toEqual([]);
+    expect(await stopLeftRenewals({ store, now: new Date(NOW.getTime() + 60_000), encryptionKey: KEY, fetcher: stripe.fetcher })).toEqual({ stopped: 2, failed: 0 });
+    expect([...stripe.stopped].sort()).toEqual(["sub_addonA", "sub_planA"]);
   });
 
   it("stops every renewal of the account when its deletion is asked, and won't delete it while one still renews", async () => {
@@ -223,6 +239,64 @@ describe("291 a plan paid another way stops the plan subscription it replaces", 
     const outcome = await deliverPaidPlanPayment({ store, now: NOW, encryptionKey: KEY, fetcher: stripe.fetcher }, payment(seed.appA));
     expect(outcome.kind).toBe("paid");
     expect(await store.getYallappSubscription(planA.id)).toMatchObject({ cancelAtPeriodEnd: false });
+  });
+});
+
+describe("291.12 a lower plan chosen without paying now", () => {
+  async function renewingApp() {
+    clearPlatformSettingsCache();
+    const store = new MemoryStore();
+    const seed = await seedAccount(store, NOW, "ada@academy.test");
+    await store.setPlatformSetting("stripe", { secretKeyEncrypted: encryptSetting("stripe", "sk_test_yallapp", KEY), webhookSecretEncrypted: null, sandbox: true }, "admin", NOW);
+    const { license } = await activateClient(store, { clientId: seed.client.id, appId: seed.appA.id, plan: "growth", activeUntil: days(20), paymentNote: "" }, KEY, NOW);
+    const stripe = fakeStripe();
+    const of = { clientId: seed.client.id, appId: seed.appA.id };
+    const plan = subscription({ ...of, providerRef: "sub_planA" });
+    const addon = subscription({ ...of, providerRef: "sub_addonA", purpose: "addon", plan: null, appAddonId: newId() });
+    const other = subscription({ ...of, appId: seed.appB.id, providerRef: "sub_planB" });
+    for (const s of [plan, addon, other]) await store.createYallappSubscription(s);
+    const deps = { store, now: NOW, encryptionKey: KEY, fetcher: stripe.fetcher };
+    const kept = async () => (await store.getLicenseForApp(seed.client.id, seed.appA.id))!;
+    return { store, stripe, license, plan, deps, kept };
+  }
+
+  it("stops the plan's renewal, which would charge the higher plan again, then waits for the end of what was paid", async () => {
+    const { stripe, license, deps, kept } = await renewingApp();
+    expect(await scheduleDowngradeOf(deps, license, "starter")).toEqual({ ok: true, at: days(20), stopped: true });
+    // The add-on and the other app's plan go on renewing.
+    expect([...stripe.stopped]).toEqual(["sub_planA"]);
+    expect(await kept()).toMatchObject({ plan: "growth", expiresAt: days(20), nextPlan: "starter", nextPlanAt: days(20) });
+    // Stopped already: chosen again, there's nothing to stop and nothing to tell the client about it.
+    const calls = stripe.calls.length;
+    expect(await scheduleDowngradeOf(deps, await kept(), "starter")).toEqual({ ok: true, at: days(20), stopped: false });
+    expect(stripe.calls.length).toBe(calls);
+  });
+
+  it("is scheduled all the same when Stripe doesn't stop the renewal, which is asked again until it does", async () => {
+    const { store, stripe, license, plan, deps, kept } = await renewingApp();
+    stripe.state.down = true;
+    expect(await scheduleDowngradeOf(deps, license, "starter")).toEqual({ ok: true, at: days(20), stopped: true });
+    expect(await kept()).toMatchObject({ nextPlan: "starter" });
+    expect(await store.getYallappSubscription(plan.id)).toMatchObject({ cancelAtPeriodEnd: false, stopAskedAt: NOW });
+    const job = (minutes: number) => stopLeftRenewals({ ...deps, now: new Date(NOW.getTime() + minutes * 60_000) });
+    expect(await job(20)).toEqual({ stopped: 0, failed: 1 });
+    stripe.state.down = false;
+    expect(await job(40)).toEqual({ stopped: 1, failed: 0 });
+    expect([...stripe.stopped]).toEqual(["sub_planA"]);
+    expect(await store.getYallappSubscription(plan.id)).toMatchObject({ cancelAtPeriodEnd: true, stopAskedAt: null });
+  });
+
+  it("stops nothing when the change is refused: a higher plan, the same one, a plan that ended or one for life", async () => {
+    const { stripe, license, deps, kept } = await renewingApp();
+    const refused = [
+      await scheduleDowngradeOf(deps, license, "pro"),
+      await scheduleDowngradeOf(deps, license, "growth"),
+      await scheduleDowngradeOf(deps, { ...license, expiresAt: days(-1) }, "starter"),
+      await scheduleDowngradeOf(deps, { ...license, expiresAt: LIFETIME_END }, "starter"),
+    ];
+    expect(refused.map((r) => r.ok)).toEqual([false, false, false, false]);
+    expect(stripe.calls).toEqual([]);
+    expect((await kept()).nextPlan ?? null).toBeNull();
   });
 });
 

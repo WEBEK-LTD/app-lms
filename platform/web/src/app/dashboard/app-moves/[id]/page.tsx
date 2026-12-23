@@ -114,7 +114,8 @@ export default async function AppMovePage({ params, searchParams }: PageProps<"/
                   ))}
                 </div>
                 <span>{t("working.planLeaves", { app: appLabel(app) })}</span>
-                <span>{t("working.planArrives", { app: toApp ? appLabel(toApp) : "" })}</span>
+                {/* 291.12 Within the account what renews it goes with it; to another account it stops. */}
+                <span>{t(request.toClientId === request.fromClientId ? "working.planArrives" : "working.planArrivesOther", { app: toApp ? appLabel(toApp) : "" })}</span>
                 <span>{t("working.invoices")}</span>
               </div>
             ) : (

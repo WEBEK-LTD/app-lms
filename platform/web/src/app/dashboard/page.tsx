@@ -28,6 +28,7 @@ import { OwnerNotices } from "@/components/owner-notices";
 import { TwoStepRecommendation } from "@/components/two-step-settings";
 import { UpgradeHint, UsageMeter, upgradeHref } from "@/components/upgrade";
 import { currentPlanId, scheduledPlan } from "@/lib/billing/plan-change";
+import { planRunsUntil, renewsItself } from "@/lib/billing/renewal-rows";
 import { effectivePlans } from "@/lib/entitlements";
 import { getPlans } from "@/lib/settings/platform";
 import { getVisitorContact } from "@/lib/contact";
@@ -298,10 +299,12 @@ export default async function OverviewPage({ searchParams }: PageProps<"/dashboa
   const done = SETUP_STEPS.filter((step) => status[step]).length;
   const next = nextStep(app, plan, effective);
   const daysLeft = license ? daysUntil(license.expiresAt, now) : 0;
-  // 291 A plan that renews on its own (Stripe or PayPal): the notice says when and for how much, not "renew by card".
+  // 291.12 The plan's own end: a lower one, paid already, may run after it.
+  const planEnds = license ? (planRunsUntil(license, plan, now) ?? license.expiresAt) : null;
+  // 291 A plan that renews on its own (Stripe or PayPal): the notice says when and for how much, not "renew by card". 291.12 By this client's own.
   const renewing =
     license && state !== "expired" && daysLeft <= 14
-      ? ((await store.listYallappSubscriptions({ appId: app.id, limit: 20 })).find((s) => s.purpose === "plan" && s.status === "active" && !s.cancelAtPeriodEnd) ?? null)
+      ? ((await store.listYallappSubscriptions({ clientId: context.client.id, appId: app.id, limit: 50 })).find((s) => s.purpose === "plan" && renewsItself(s)) ?? null)
       : null;
   // 31 The plan's features in the words of what this app sells.
   const features = planFeaturesFor(wordsOf(app).cardPayments);
@@ -438,9 +441,9 @@ export default async function OverviewPage({ searchParams }: PageProps<"/dashboa
                   ? state === "expired"
                     ? t("overview.planEnded", { plan: planName(plan, plans), date: date(license.expiresAt) })
                     : // 133 A plan paid for life has no days to count.
-                      isLifetimeEnd(license.expiresAt)
+                      isLifetimeEnd(planEnds)
                       ? t("addons.planForLife", { plan: planName(plan, plans) })
-                      : t("overview.planDaysLeft", { plan: planName(plan, plans), days: daysLeft })
+                      : t("overview.planDaysLeft", { plan: planName(plan, plans), days: daysUntil(planEnds!, now) })
                   : t("overview.noPlan")}
               </span>
             </div>
@@ -616,7 +619,9 @@ export default async function OverviewPage({ searchParams }: PageProps<"/dashboa
             {license
               ? state === "expired"
                 ? t("overview.endedOn", { date: date(license.expiresAt) })
-                : t("overview.activeUntil", { date: date(license.expiresAt), days: daysLeft })
+                : isLifetimeEnd(license.expiresAt)
+                  ? t("license.forLife")
+                  : t("overview.activeUntil", { date: date(license.expiresAt), days: daysLeft })
               : t("overview.payToActivate")}
           </span>
           {scheduled ? <span className="text-sm text-muted">{t("overview.movesTo", { plan: effective[scheduled.plan].name, date: date(scheduled.at) })}</span> : null}

@@ -3018,6 +3018,11 @@ export interface PaypalPlansSetting {
   plans: Record<string, { productId: string; planId: string; createdAt: string }>;
 }
 
+/** 291.12 The accounts (their sign-in emails, lower case) that can pay with a gateway's test keys: lib/settings/payment-testers.ts. */
+export interface PaymentTestersSetting {
+  emails: string[];
+}
+
 export interface PlatformSettingValues {
   otp: OtpSetting;
   smtp: SmtpSetting;
@@ -3032,6 +3037,8 @@ export interface PlatformSettingValues {
   stripe: YallappStripeSetting;
   paypal: YallappPaypalSetting;
   paypalPlans: PaypalPlansSetting;
+  /** 291.12 Who can pay while an account above has test keys; unset: nobody. */
+  paymentTesters: PaymentTestersSetting;
   /** The team's edits to the plans; plans without one keep the defaults in code. */
   plans: Partial<Record<Plan, PlanSetting>>;
   /** 133 The team's own plan limits (Admin › Plans › Limits; each plan's values are in its edit) and the lifetime offer's note. */
@@ -3142,6 +3149,21 @@ export interface PlanPayment {
    */
   deletedAt?: Date | null;
   deletedBy?: string | null;
+  /**
+   * 291.12 Paid, and what it paid for not given yet: when its delivery last
+   * started. Cleared once everything was given; one left behind (the server
+   * stopped half way) is finished by the next trigger or the frequent job.
+   * Null or missing: delivered, or nothing to deliver.
+   */
+  undeliveredSince?: Date | null;
+  /**
+   * 291.12 When the time it pays for was added to the app's license or
+   * add-on, written in one step with it: a payment whose delivery is tried
+   * again is never added twice, whatever was paid since. The same for the
+   * storage packs or the Yalla LMS it pays for. Null or missing: not added
+   * yet, or an agency's top-up (its balance's line is the mark).
+   */
+  givenAt?: Date | null;
 }
 
 /** 95.2 "bank_transfer": the client paid into Yallapp's bank account and the team recorded it. */
@@ -3189,6 +3211,11 @@ export interface YallappSubscription {
   failedAt: Date | null;
   failedRef: string | null;
   payUrl: string | null;
+  /** 291.12 Asked to stop, and not stopped at the gateway yet: when it was last asked. Tried again until it is; null or missing once it stopped. */
+  stopAskedAt?: Date | null;
+  /** 291.12 Started with the gateway's test keys: it charges no real money, and only test keys know it. Missing: a real one. */
+  sandbox?: boolean;
+  /** When its first period was paid. */
   createdAt: Date;
   updatedAt: Date;
 }
@@ -7346,8 +7373,28 @@ export interface JobRun {
   error: string | null;
 }
 
-/** 151 `build_no_mac`: GitHub had no Mac for a build's iOS job (one per build). */
-export type TeamAlertKind = "build_waiting" | "build_stalled" | "build_no_mac" | "job_missing" | "job_failed" | "crash_spike" | "push_failed" | "health" | "integration" | "mail_slow" | "firebase" | "publishing_full" | "market_payouts";
+/**
+ * 151 `build_no_mac`: GitHub had no Mac for a build's iOS job (one per build).
+ * 291.12 `payment_undelivered`, `renewal_not_stopped` and `renewal_unseen`: what
+ * clients pay Yallapp (lib/watch/payments.ts), one open alert of each.
+ */
+export type TeamAlertKind =
+  | "build_waiting"
+  | "build_stalled"
+  | "build_no_mac"
+  | "job_missing"
+  | "job_failed"
+  | "crash_spike"
+  | "push_failed"
+  | "health"
+  | "integration"
+  | "mail_slow"
+  | "firebase"
+  | "publishing_full"
+  | "market_payouts"
+  | "payment_undelivered"
+  | "renewal_not_stopped"
+  | "renewal_unseen";
 
 /**
  * 78.3 Something the team should look at (lib/watch), in the admin's bell

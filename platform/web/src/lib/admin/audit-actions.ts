@@ -61,6 +61,11 @@ export const AUDIT_ACTIONS = {
   // 291.11 Test payments (an invoice is its payment) and test shop sales taken off, or brought back.
   "payments.delete": "Payments deleted",
   "payments.restore": "Deleted payments brought back",
+  // 291.12 Paid, and given by our team itself.
+  "payments.given": "Payment given by hand",
+  // 291.12 A client's automatic renewal, by our team: stopped at Stripe or PayPal, or closed because it was stopped there.
+  "renewals.stop": "Renewal stopped",
+  "renewals.closed": "Renewal closed as stopped",
   // 47
   "payment.refund": "Payment refunded",
   "settings.save": "Platform setting saved",
@@ -284,6 +289,8 @@ export const AUDIT_TARGETS = {
   donation: "Donation",
   // 291.11 A client's plan payment (its invoice is the same record).
   payment: "Payment",
+  // 291.12 What renews a client's plan or add-on on its own (Stripe or PayPal).
+  renewal: "Renewal",
   setting: "Platform setting",
   plan: "Plan",
   switches: "Switches",

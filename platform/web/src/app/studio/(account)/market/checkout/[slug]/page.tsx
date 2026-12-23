@@ -55,7 +55,7 @@ export default async function CheckoutPage({ params, searchParams }: PageProps<"
   const [designer, version, account, billing] = await Promise.all([
     store.getTemplateDesigner(template.designerId),
     store.getMarketTemplateVersion(template.currentVersionId),
-    yallappPlanAccount(store, encryptionKey()),
+    yallappPlanAccount(store, encryptionKey(), context.user),
     yallappBilling(store),
   ]);
   const text = templateText(template, lang);

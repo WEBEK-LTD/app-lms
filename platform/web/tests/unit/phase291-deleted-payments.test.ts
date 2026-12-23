@@ -40,7 +40,7 @@ vi.mock("next/navigation", () => ({
   },
 }));
 
-const { deletePaymentsAction, deleteSalesAction, restorePaymentsAction, restoreSalesAction } = await import("@/app/actions/admin-payments");
+const { deletePaymentsAction, deleteSalesAction, paymentGivenAction, restorePaymentsAction, restoreSalesAction } = await import("@/app/actions/admin-payments");
 
 async function redirectOf(run: () => Promise<unknown>): Promise<string> {
   try {
@@ -87,7 +87,7 @@ async function twoAccounts() {
   const milestones = async (id: string) => (await store.listClientMilestones(id)).filter((m) => m.kind === "paid" || m.kind === "renewed").map((m) => ({ kind: m.kind, ref: m.ref, at: m.at }));
   const sale = (paidAt: Date) =>
     store.createCatalogOrder({ appId: noor.app.id, tokenHash: randomUUID(), userId: null, status: "completed", lines: [], subtotalCents: 1000, shippingCents: 0, totalCents: 1000, currency: "USD", customer: null, paymentId: null, createdAt: paidAt, paidAt, updatedAt: paidAt, commissionCents: 100, itemTransactionIds: null, payoutApprovedAt: null });
-  return { store, ada, noor, first, renewal, left, noors, milestones, sale };
+  return { store, ada, noor, first, renewal, left, noors, milestones, sale, pay };
 }
 
 describe("291.11 deleted payments on the memory store", () => {
@@ -106,7 +106,7 @@ describe("291.11 deleting payments", () => {
     // What was a renewal is now its first payment.
     expect(await milestones(ada.client.id)).toEqual([{ kind: "paid", ref: "", at: at(30) }]);
     expect(await milestones(noor.client.id)).toEqual([{ kind: "paid", ref: "", at: at(2) }]);
-    await restorePayments(store, [first.id]);
+    await restorePayments(store, { ids: [first.id] });
     expect(await milestones(ada.client.id)).toEqual([
       { kind: "paid", ref: "", at: NOW },
       { kind: "renewed", ref: renewal.id, at: at(30) },
@@ -129,7 +129,7 @@ describe("291.11 deleting payments", () => {
     const [one, two] = [await sale(at(1)), await sale(at(2))];
     expect((await deleteSales(store, { all: true }, at(3))).map((o) => o.id)).toEqual([one.id, two.id]);
     expect([await store.countMarketplaceOrders(), await store.countMarketplaceOrders({ deleted: true })]).toEqual([0, 2]);
-    await restoreSales(store, [two.id]);
+    await restoreSales(store, { ids: [two.id] });
     expect((await store.listMarketplaceOrders(10)).map((o) => o.id)).toEqual([two.id]);
   });
 
@@ -184,11 +184,50 @@ describe("291.11 the admin's actions", () => {
     ]);
   });
 
+  it("291.12 brings every deleted one back at once", async () => {
+    const { store, ada, sale, milestones } = await twoAccounts();
+    const before = await milestones(ada.client.id);
+    await deletePayments(store, { all: "payments" }, BY, at(40));
+    expect(await redirectOf(() => restorePaymentsAction(form({ all: "1" })))).toBe("/admin/payments?show=deleted&restored=4");
+    expect([await store.countPlanPayments(), await store.countPlanPayments({ deleted: true })]).toEqual([4, 0]);
+    expect(await milestones(ada.client.id)).toEqual(before);
+    await sale(at(1));
+    await sale(at(2));
+    await deleteSales(store, { all: true }, at(3));
+    expect(await redirectOf(() => restoreSalesAction(form({ all: "1" })))).toBe("/admin/payments?show=deleted&restoredSales=2");
+    expect(await store.countMarketplaceOrders()).toBe(2);
+  });
+
+  it("291.12 a payment our team gave by hand isn't given again on its own", async () => {
+    const { store, ada, pay } = await twoAccounts();
+    const minutesAgo = (n: number) => new Date(Date.now() - n * 60_000);
+    const waiting = () => store.listUndeliveredPlanPayments({ paidAfter: new Date(0), startedBefore: new Date(Date.now() + 60_000), limit: 10 });
+    const payment = await pay(ada, { paidAt: minutesAgo(90), undeliveredSince: minutesAgo(10) });
+    expect((await waiting()).map((p) => p.id)).toEqual([payment.id]);
+    expect(await redirectOf(() => paymentGivenAction(form({ id: payment.id })))).toBe("/admin/payments?given=1");
+    expect(await waiting()).toEqual([]);
+    const { items: log } = await store.listAuditEntries({ limit: 10, offset: 0 });
+    expect(log.map((e) => [e.action, e.targetId, e.clientId, e.summary])).toEqual([["payments.given", payment.id, ada.client.id, `Gave what YA-${payment.id.slice(0, 8).toUpperCase()} ($29) paid for by hand`]]);
+
+    // Again, one that was never left over, and one being given at this very minute: nothing changes, nothing is logged.
+    expect(await redirectOf(() => paymentGivenAction(form({ id: payment.id })))).toBe("/admin/payments?given=0");
+    expect(await redirectOf(() => paymentGivenAction(form({})))).toBe("/admin/payments?given=0");
+    const trying = await pay(ada, { paidAt: minutesAgo(90), undeliveredSince: minutesAgo(1) });
+    expect(await redirectOf(() => paymentGivenAction(form({ id: trying.id })))).toBe("/admin/payments?given=0");
+    expect((await waiting()).map((p) => p.id)).toEqual([trying.id]);
+    expect((await store.listAuditEntries({ limit: 10, offset: 0 })).items).toHaveLength(1);
+
+    // One deleted from the list is still to give: back to that list.
+    const deleted = await pay(ada, { paidAt: minutesAgo(90), undeliveredSince: minutesAgo(10), deletedAt: minutesAgo(20), deletedBy: BY });
+    expect(await redirectOf(() => paymentGivenAction(form({ id: deleted.id })))).toBe("/admin/payments?show=deleted&given=1");
+    expect(await store.countPlanPayments({ deleted: true })).toBe(1);
+  });
+
   it("is only for those who manage payments", async () => {
     const { store, first } = await twoAccounts();
     for (const role of ["support", "viewer"] as const) {
       state.role = role;
-      for (const run of [deletePaymentsAction, restorePaymentsAction, deleteSalesAction, restoreSalesAction]) expect(await redirectOf(() => run(form({ all: "1", id: [first.id] })))).toBe("/admin?denied=payments.manage");
+      for (const run of [deletePaymentsAction, restorePaymentsAction, deleteSalesAction, restoreSalesAction, paymentGivenAction]) expect(await redirectOf(() => run(form({ all: "1", id: [first.id] })))).toBe("/admin?denied=payments.manage");
     }
     expect(await store.countPlanPayments({ deleted: true })).toBe(0);
   });

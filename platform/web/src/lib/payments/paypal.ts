@@ -1,3 +1,4 @@
+import { sha256Hex } from "../crypto/tokens";
 import { decimalToCents, PaymentError } from "./errors";
 
 /**
@@ -76,8 +77,8 @@ async function send(url: string, init: RequestInit, options: Options): Promise<{
   return { status: response.status, json: json && typeof json === "object" ? json : null };
 }
 
-/** An access token for the REST app (client credentials); null when PayPal refuses the credentials. */
-async function accessToken(keys: PaypalKeys, options: Options): Promise<string | null> {
+/** An access token for the REST app (client credentials) and its life in seconds; null when PayPal refuses the credentials. */
+async function newToken(keys: PaypalKeys, options: Options): Promise<{ token: string; seconds: number } | null> {
   const { status, json } = await send(
     `${paypalBaseUrl(keys, options.baseUrl)}/v1/oauth2/token`,
     {
@@ -94,7 +95,31 @@ async function accessToken(keys: PaypalKeys, options: Options): Promise<string |
   if (status === 401 || status === 400) return null;
   const token = text(json?.access_token);
   if (status >= 400 || !token) throw new PaypalError(errorOf(json, `PayPal answered HTTP ${status}.`));
-  return token;
+  return { token, seconds: typeof json?.expires_in === "number" ? json.expires_in : 0 };
+}
+
+/**
+ * 291.12 PayPal's tokens last hours, and it asks that they be used again
+ * instead of asking for one before each call: kept in this process for as
+ * long as they last, by what answered (a test's own fetch, or the real one),
+ * the address and the app's credentials.
+ */
+const tokens = new WeakMap<Fetch, Map<string, { token: string; until: number }>>();
+/** Not used in its last minute: the call it goes with must still find it good. */
+const TOKEN_MARGIN_S = 60;
+
+async function accessToken(keys: PaypalKeys, options: Options): Promise<{ token: string; kept: boolean; forget: () => void } | null> {
+  const fetcher = options.fetcher ?? fetch;
+  const key = sha256Hex([paypalBaseUrl(keys, options.baseUrl), keys.clientId, keys.secret].join("\n"));
+  const mine = tokens.get(fetcher) ?? new Map<string, { token: string; until: number }>();
+  tokens.set(fetcher, mine);
+  const forget = () => void mine.delete(key);
+  const had = mine.get(key);
+  if (had && had.until > Date.now()) return { token: had.token, kept: true, forget };
+  const fresh = await newToken(keys, options);
+  if (!fresh) return null;
+  if (fresh.seconds > TOKEN_MARGIN_S) mine.set(key, { token: fresh.token, until: Date.now() + (fresh.seconds - TOKEN_MARGIN_S) * 1000 });
+  return { token: fresh.token, kept: false, forget };
 }
 
 async function call(
@@ -104,25 +129,29 @@ async function call(
   body: unknown,
   options: Options & { requestId?: string },
 ): Promise<{ status: number; json: Record<string, unknown> | null }> {
-  const token = await accessToken(keys, options);
-  if (!token) throw new PaypalError("PayPal didn't accept the client ID and secret.");
-  return send(
+  const access = await accessToken(keys, options);
+  if (!access) throw new PaypalError("PayPal didn't accept the client ID and secret.");
+  const answer = await send(
     `${paypalBaseUrl(keys, options.baseUrl)}${path}`,
     {
       method,
       headers: {
-        authorization: `Bearer ${token}`,
+        authorization: `Bearer ${access.token}`,
         accept: "application/json",
         ...(method === "POST" ? { "content-type": "application/json" } : {}),
         ...(options.requestId ? { "paypal-request-id": options.requestId } : {}),
       },
-      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+      ...(body === undefined ? {} : { body: typeof body === "string" ? body : JSON.stringify(body) }),
     },
     options,
   );
+  // A kept token PayPal no longer takes: once more with a new one (nothing was done with the first).
+  if (answer.status !== 401 || !access.kept) return answer;
+  access.forget();
+  return call(keys, method, path, body, options);
 }
 
-/** 291.5 One request to PayPal with these credentials, for lib/payments/paypal-subscriptions.ts (Yallapp's own subscriptions). */
+/** 291.5 One request to PayPal with these credentials, for lib/payments/paypal-subscriptions.ts (Yallapp's own subscriptions). 291.12 A string body is JSON already written, sent as it is. */
 export function paypalRequest(
   keys: PaypalKeys,
   method: "GET" | "POST",
@@ -248,7 +277,7 @@ export async function refundPaypalCapture(
 /** Whether PayPal accepts the client ID and secret (an access token, which changes nothing); null when it couldn't be asked. */
 export async function checkPaypalKeys(keys: PaypalKeys, options: Options = {}): Promise<boolean | null> {
   try {
-    return (await accessToken(keys, options)) !== null;
+    return (await newToken(keys, options)) !== null;
   } catch (e) {
     if (e instanceof PaypalError) return null;
     throw e;

@@ -41,9 +41,9 @@ export async function deletePayments(store: DataStore, what: { ids: string[] } |
   return done;
 }
 
-/** Brings deleted payments back as they were. */
-export async function restorePayments(store: DataStore, ids: string[]): Promise<PlanPayment[]> {
-  const done = await store.setPlanPaymentsDeleted({ ids, deleted: null });
+/** Brings these deleted payments back as they were, or every one. */
+export async function restorePayments(store: DataStore, what: { ids: string[] } | { all: true }): Promise<PlanPayment[]> {
+  const done = await store.setPlanPaymentsDeleted({ ...("ids" in what ? { ids: what.ids } : {}), deleted: null });
   await recountPaid(store, done);
   return done;
 }
@@ -52,8 +52,8 @@ export async function deleteSales(store: DataStore, what: { ids: number[] } | { 
   return store.setMarketplaceSalesDeleted({ ...("ids" in what ? { ids: what.ids } : {}), at: now });
 }
 
-export async function restoreSales(store: DataStore, ids: number[]): Promise<CatalogOrder[]> {
-  return store.setMarketplaceSalesDeleted({ ids, at: null });
+export async function restoreSales(store: DataStore, what: { ids: number[] } | { all: true }): Promise<CatalogOrder[]> {
+  return store.setMarketplaceSalesDeleted({ ...("ids" in what ? { ids: what.ids } : {}), at: null });
 }
 
 /** These accounts' "paid" and "renewed" milestones again, from the payments left. Never fails what called it: the payments are already changed. */

@@ -1779,7 +1779,7 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           q: "Fiyatlar hangi para biriminde?",
-          a: "ABD doları. Günün kuruyla yaklaşık fiyatı görmek için fiyatlar sayfasında başka bir para birimi seçebilirsiniz; tahsilat yine ABD doları olarak yapılır ve Stripe ödeme sırasında tutarı kendi para biriminizde gösterir.",
+          a: "ABD doları. Günün kuruyla yaklaşık fiyatı görmek için fiyatlar sayfasında başka bir para birimi seçebilirsiniz; tahsilat yine ABD doları olarak yapılır ve Stripe ödeme sırasında tutarı kendi para biriminizde gösterebilir.",
         },
         {
           q: "Kuponlarınız var mı?",

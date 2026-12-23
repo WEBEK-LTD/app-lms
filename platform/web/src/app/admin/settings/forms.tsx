@@ -7,6 +7,7 @@ import {
   saveFawaterkSettingAction,
   saveIyzicoSettingAction,
   saveKashierSettingAction,
+  savePaymentTestersAction,
   savePaypalSettingAction,
   saveStripeSettingAction,
   checkMediaGateAction,
@@ -364,6 +365,20 @@ export function FawaterkSettingForm({ sandbox }: { sandbox: boolean }) {
   );
 }
 
+/** 291.12 Keys that weren't saved, as they don't know what clients renew now (lib/billing/renewal-keys.ts): the tick that saves them all the same, shown only then. */
+function ChangeAnyway({ id, error }: { id: string; error?: string }) {
+  if (!error) return null;
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label className="flex cursor-pointer items-center gap-2 text-[15px]">
+        <input type="checkbox" name="anyway" aria-describedby={`${id}-error`} className="h-4 w-4 accent-midnight" />
+        Change it anyway
+      </label>
+      <FieldError id={`${id}-error`} error={error} />
+    </div>
+  );
+}
+
 /** 291.3 Yallapp's own Stripe account: the secret key (its mode from the key) and the webhook endpoint's signing secret. */
 export function StripeSettingForm({ saved }: { saved: boolean }) {
   const [state, action] = useActionState(saveStripeSettingAction, initialFormState);
@@ -378,9 +393,10 @@ export function StripeSettingForm({ saved }: { saved: boolean }) {
         type="password"
         autoComplete="off"
         placeholder="whsec_…"
-        hint={saved ? "Leave it empty to keep the one saved." : "From the webhook endpoint above, in the same mode as the key."}
+        hint={saved ? "Leave it empty to keep the one saved. A key of the other mode (test or live) or of another account needs its own." : "From the webhook endpoint above, in the same mode as the key."}
         error={state.errors?.webhookSecret}
       />
+      <ChangeAnyway id="f-stripe-anyway" error={state.errors?.anyway} />
       <div className="flex justify-end">
         <SubmitButton className="h-10" pendingText="Checking…">
           Save keys
@@ -411,9 +427,46 @@ export function PaypalSettingForm({ clientId, sandbox, webhookId }: { clientId: 
         <input type="checkbox" name="sandbox" defaultChecked={state.values ? state.values.sandbox === "on" : sandbox} className="h-4 w-4 accent-midnight" />
         Sandbox app (test payments)
       </label>
+      <ChangeAnyway id="f-paypal-anyway" error={state.errors?.anyway} />
       <div className="flex justify-end">
         <SubmitButton className="h-10" pendingText="Checking…">
           Save keys
+        </SubmitButton>
+      </div>
+    </form>
+  );
+}
+
+/** 291.12 Who can pay while an account above has test keys. */
+export function PaymentTestersForm({ emails }: { emails: string[] }) {
+  const [state, action] = useActionState(savePaymentTestersAction, initialFormState);
+  const error = state.errors?.emails;
+  return (
+    <form action={action} noValidate className="flex flex-col gap-4">
+      <FormMessage message={state.message} ok={state.ok} />
+      <div className="flex min-w-0 flex-col gap-1.5">
+        <label htmlFor="f-testers-emails" className="text-sm font-semibold">
+          Emails these accounts sign in with
+        </label>
+        <textarea
+          id="f-testers-emails"
+          name="emails"
+          rows={3}
+          spellCheck={false}
+          autoCapitalize="off"
+          className="input min-h-[92px] py-2.5"
+          defaultValue={state.values?.emails ?? emails.join("\n")}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={`f-testers-emails-hint${error ? " f-testers-emails-error" : ""}`}
+        />
+        <p id="f-testers-emails-hint" className="m-0 text-[13px] text-muted">
+          One a line. Leave it empty so nobody can.
+        </p>
+        <FieldError id="f-testers-emails-error" error={error} />
+      </div>
+      <div className="flex justify-end">
+        <SubmitButton className="h-10" pendingText="Saving…">
+          Save accounts
         </SubmitButton>
       </div>
     </form>

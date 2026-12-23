@@ -14,8 +14,9 @@ import type { PlanPayment } from "@/lib/data/types";
 import { planName, planPriceOf, plansInList } from "@/lib/plans";
 import { getPlans, platformSetting } from "@/lib/settings/platform";
 import { BankTransferForm } from "./bank-transfer-form";
-import { SUBSCRIPTION_TONE, subscriptionState } from "../payments/labels";
-import { DeleteAll, TickAll, TickBar, TickRow } from "../payments/tick";
+import { deliveryNote, SUBSCRIPTION_TONE, subscriptionState } from "../payments/labels";
+import { PaymentState } from "../payments/state";
+import { EveryOne, TickAll, TickBar, TickRow } from "../payments/tick";
 import { deletePaymentsAction } from "@/app/actions/admin-payments";
 import { AdminTitle } from "@/app/admin/title";
 import { EmptyRow, tabClass, tabsBox } from "@/app/admin/kit";
@@ -59,6 +60,7 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/admin/i
   const recordedId = typeof query.recorded === "string" ? query.recorded : "";
   const manage = can(adminRole, "payments.manage");
   const store = await getStore();
+  const now = new Date();
   const plans = await getPlans(store);
   const [all, count, deletedCount] = await Promise.all([
     store.listPlanPayments({ status: "paid", limit: 500 }),
@@ -209,13 +211,14 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/admin/i
               ) : null}
             </p>
             {filter === "all" && count > 0 ? (
-              <DeleteAll
+              <EveryOne
+                doing="delete"
                 action={deletePaymentsAction}
                 from="invoices"
                 ask={`Delete ${count === 1 ? "the one invoice and its payment" : `all ${count} invoices and their payments`}? The apps keep their plans, and you can bring them back from Payments, under Deleted.`}
               >
                 {count === 1 ? "Delete the invoice" : `Delete all ${count} invoices`}
-              </DeleteAll>
+              </EveryOne>
             ) : null}
           </div>
         ) : null}
@@ -257,7 +260,15 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/admin/i
                       <Link href={`/admin/clients/${p.clientId}`}>{clients.get(p.clientId)?.name}</Link>
                     </td>
                     <td className="px-4 py-3">{p.appId ? apps.get(p.appId) : <span className="text-muted">Before the first app</span>}</td>
-                    <td className="px-4 py-3">{paymentWhat(p, planName(p.plan, plans))}</td>
+                    <td className="px-4 py-3">
+                      {paymentWhat(p, planName(p.plan, plans))}
+                      {/* 291.12 Every invoice here is paid: one that isn't delivered yet says so. */}
+                      {deliveryNote(p, now) ? (
+                        <span className="mt-1 block">
+                          <PaymentState payment={p} now={now} />
+                        </span>
+                      ) : null}
+                    </td>
                     <td className="px-4 py-3 font-semibold">{formatAmount(p.amountCents, p.currency)}</td>
                     <td className="px-4 py-3 text-[13px]">
                       {paidWith(p)}

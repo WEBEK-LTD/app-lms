@@ -17,14 +17,14 @@ export interface AddonChoice extends PeriodOption {
 /**
  * 133 Paying an add-on: how (one-time, a period, or for life), the billing
  * address and an optional coupon; the card is entered on the provider's
- * page, as for the plans.
+ * page, as for the plans. 291.12 One to renew opens on its own `period`.
  */
-export function AddonBuyForm({ appId, addon, renews, choices, provider }: { appId: string | null; addon: string; renews: string | null; choices: AddonChoice[]; provider: string }) {
+export function AddonBuyForm({ appId, addon, renews, choices, period, provider }: { appId: string | null; addon: string; renews: string | null; choices: AddonChoice[]; period?: string | null; provider: string }) {
   const t = useDashT();
   const known = useKnownText();
   const [state, action] = useActionState(buyAddonAction, initialFormState);
   const [couponState, couponAction, couponPending] = useActionState(checkAddonCouponAction, {} as AddonCouponState);
-  const [billing, setBilling] = useState<string>(state.values?.billing || choices[0]?.key || "");
+  const [billing, setBilling] = useState<string>(state.values?.billing || (choices.find((c) => c.key === period) ?? choices[0])?.key || "");
   const [coupon, setCoupon] = useState(state.values?.coupon ?? "");
   const v = state.values ?? {};
   const applied = couponState.code && couponState.code === coupon.trim().toUpperCase() ? couponState.prices : undefined;

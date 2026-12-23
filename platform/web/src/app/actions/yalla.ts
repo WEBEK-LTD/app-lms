@@ -54,7 +54,7 @@ export async function buyYallaAction(_: FormState, formData: FormData): Promise<
   if (catalog.billing[item] === "once" && products.every((p) => account.owned[p] && account.owned[p]!.activeUntil.getUTCFullYear() >= 2900)) return { message: "You have this for good already.", values };
   const details = readBilling(values);
   if (!details.ok) return { errors: details.errors, values };
-  const gateway = await yallappPlanAccount(store, encryptionKey());
+  const gateway = await yallappPlanAccount(store, encryptionKey(), context.user);
   if (!gateway) return { message: "Card payments aren't available right now. Message us on WhatsApp to pay.", values };
   const view = await priceView(store, context.client, { fresh: true });
   const prices = catalog.prices;

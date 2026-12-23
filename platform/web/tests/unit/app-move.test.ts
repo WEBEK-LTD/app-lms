@@ -129,6 +129,15 @@ describe("132.112 the approval code of a move", () => {
       stays: expect.arrayContaining([expect.stringMatching(/^Past invoices/), expect.stringMatching(/^Its subscription/)]),
     });
   });
+
+  it("291.12 says that what renews on its own stops, whether the plan moves or stays", () => {
+    for (const moveSubscription of [true, false]) {
+      const { moves, stays } = moveSummary({ moveData: true, moveSubscription });
+      const plan = (lines: string[]) => lines.filter((line) => line.startsWith("Its subscription"));
+      expect(plan(moveSubscription ? moves : stays)).toEqual([expect.stringContaining("renewing on its own by card or PayPal stops")]);
+      expect(plan(moveSubscription ? stays : moves)).toEqual([]);
+    }
+  });
 });
 
 describe("132.113 the emails of a move", () => {
@@ -186,6 +195,26 @@ describe("132.113 the emails of a move", () => {
     expect(mail.html).toContain("Past invoices stay where they are.");
     expect(mail.html).not.toContain("Data: ");
     expect(moveMail({ ...input, kind: "approval", lang: "ar", plan: { toApp: "Petal Kids" } }).subject).toBe("انقل خطتك من Petal House إلى Petal Kids");
+  });
+
+  it("291.12 says in each language that a plan renewing on its own stops doing it when the account changes", () => {
+    for (const lang of ["en", "ar", "tr"] as const) {
+      for (const kind of ["approval", "moved_out", "added"] as const) {
+        const plan = { toApp: "Petal Kids" };
+        for (const mail of [moveMail({ ...input, kind, lang }), moveMail({ ...input, kind, lang, subscription: false }), moveMail({ ...input, kind, lang, plan })]) {
+          expect(mail.html).toContain("PayPal");
+          expect(mail.text).toContain("PayPal");
+        }
+        // Another app of the same account: the plan goes on renewing there.
+        const within = moveMail({ ...input, kind, lang, plan, to: input.from });
+        expect(within.html + within.text).not.toContain("PayPal");
+      }
+    }
+    const goes = "with the same end date. If it renews on its own by card or PayPal, that stops with the move, and the new account pays for the next period.";
+    expect(moveMail({ ...input, kind: "approval", lang: "en" }).text).toContain(`Its plan goes to the new account ${goes}`);
+    expect(moveMail({ ...input, kind: "approval", lang: "en", plan: { toApp: "Petal Kids" } }).text).toContain(`Petal Kids gets the plan ${goes}`);
+    expect(moveMail({ ...input, kind: "approval", lang: "en", subscription: false }).text).toContain("The account it leaves keeps the plan. If it renews on its own by card or PayPal, that stops with the move.");
+    expect(moveMail({ ...input, kind: "approval", lang: "en", plan: { toApp: "Petal Kids" }, to: input.from }).text).toContain("Petal Kids gets the plan with the same end date and renewal.");
   });
 
   it("says it's done to both accounts, without a code", () => {

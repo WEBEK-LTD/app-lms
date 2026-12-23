@@ -22,11 +22,10 @@ import { ACCOUNT_STATE_LABEL } from "@/lib/license/status";
 import { comparePlans, formatStorage, hasFeature, isPlan, lowestPlanWith, planFeaturesFor, planName, planOffered, planPrice, plansInOrder, plansOfFamily, STUDIO_ONLY_FEATURES, lifetimeNoteOf, limitDefName, cleanLimitDefs, formatLimit, mainPeriodOf, type Plan, type PlanInfo, type PlanLimitDef } from "@/lib/plans";
 import { isLifetimeEnd, isPeriodKey, paymentMonthsOf, PERIOD_KEYS, type PeriodKey } from "@/lib/billing/periods";
 import { cardPeriods, startingPeriod } from "@/lib/billing/card-plans";
-import { lifetimeLocked } from "@/lib/billing/plan-change";
 import { LifetimeOffer } from "@/components/lifetime-offer";
 import { packOffers, renewablePacks, renewalLabel } from "@/lib/media/packs";
 import { cardPlanOptions } from "@/lib/billing/card-plans";
-import { currentPlanId, planChangeFor, scheduledPlan } from "@/lib/billing/plan-change";
+import { currentPlanId, lifetimeLocked, paidPeriods, planChangeFor, planPaymentRefusal, scheduledIsPaid, scheduledPlan } from "@/lib/billing/plan-change";
 import { appPlan, effectivePlans } from "@/lib/entitlements";
 import { getSwitches } from "@/lib/switches";
 import { PlanPaymentForm, type GatewayOption } from "@/components/plan-payment-form";
@@ -36,6 +35,7 @@ import { addonsPath, licensePath } from "@/lib/studio/section";
 import { getPlans, platformSetting, yallappPlanAccounts } from "@/lib/settings/platform";
 import type { PaymentAccount } from "@/lib/payments/provider";
 import { renewsBy, shownSubscriptions } from "@/lib/billing/subscriptions";
+import { planRunsUntil, renewalPayPath, renewalRows, type RenewalState } from "@/lib/billing/renewal-rows";
 import { priceView } from "@/lib/billing/display";
 import { formatAmount } from "@/lib/billing/prices";
 import { paymentWhat } from "@/lib/billing/receipt";
@@ -90,7 +90,7 @@ function planLines(plan: PlanInfo, { t, num, lang }: DashboardText, limitDefs: P
 
 export default async function LicensePage({ searchParams }: PageProps<"/dashboard/license">) {
   const contact = await getVisitorContact();
-  const { license, state, app, apps, client, licenses } = await requireClient("billing");
+  const { license, state, app, apps, client, licenses, user, staff } = await requireClient("billing");
   const text = await dashboardText();
   const { t, k, lang } = text;
   const date = (d: Date | null | undefined) => formatDate(d, lang);
@@ -107,6 +107,8 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   const effective = plansIn(lang, await effectivePlans(store));
   const currentId: Plan | null = license ? currentPlanId(license, now) : null;
   const scheduled = scheduledPlan(license, now);
+  // 291.12 The next plan when it's paid already: it can't be cancelled, and no third plan is sold until it starts.
+  const nextPaid = license && scheduled && scheduledIsPaid(license, scheduled) ? scheduled : null;
   // 94.1 What you pay for: the plan's limits, what this app uses, what it includes; the account's apps and their plans.
   // 133 With the app's add-ons: their limits are what the app may use.
   const currentPlan = currentId && license ? planFor(lang, (await appPlan(store, license, now)) ?? effective[currentId]) : null;
@@ -126,7 +128,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   const features = app ? planFeaturesFor(wordsOf(app).cardPayments).filter((f) => family === "studio" || !STUDIO_ONLY_FEATURES.includes(f.id)) : [];
   // 52 Paid into Yallapp's account with the gateway the team chose for plans (Kashier, in pounds); prices in the client's currency.
   // 291.3 The client chooses among the ways the team turned on: card (Stripe) and PayPal in dollars, or the local gateway; the first is the default.
-  const gateways = await yallappPlanAccounts(store, encryptionKey());
+  const gateways = await yallappPlanAccounts(store, encryptionKey(), user);
   const yallappAccount = gateways[0] ?? null;
   const view = await priceView(store, client);
   // 92.6 A client under an active agency pays its agency, at its prices: Yallapp's prices and card payment aren't offered here.
@@ -139,16 +141,30 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   const accountApps: AccountAppRow[] = apps.map((a) => {
     const l = licenses.find((x) => x.appId === a.id) ?? null;
     const id = l ? currentPlanId(l, now) : null;
-    return { id: a.id, name: appLabel(a) === "Untitled app" ? k("Untitled app") : appLabel(a), plan: id ? planName(id, effective) : null, until: l ? date(l.expiresAt) : null, price: id ? priceOf(id) : null, current: a.id === app?.id };
+    // 291.12 Until the plan's own end: another one may start before the license's.
+    const end = l ? (planRunsUntil(l, id, now) ?? l.expiresAt) : null;
+    return {
+      id: a.id,
+      name: appLabel(a) === "Untitled app" ? k("Untitled app") : appLabel(a),
+      plan: id ? planName(id, effective) : null,
+      until: end ? (isLifetimeEnd(end) ? t("license.forLife") : date(end)) : null,
+      price: id ? priceOf(id) : null,
+      current: a.id === app?.id,
+    };
   });
   // 133 A lifetime plan is changed by the team: nothing to pay for here.
   const locked = lifetimeLocked(license);
   const switches = await getSwitches(store);
-  const payableWith = (account: PaymentAccount | null) => (account && !locked && !viaAgency ? cardPlanOptions(plans, switches, account.provider, view, family, currentId) : []);
+  const payableWith = (account: PaymentAccount | null) =>
+    account && !locked && !viaAgency ? cardPlanOptions(plans, switches, account.provider, view, family, currentId).filter((p) => !planPaymentRefusal(license, p.id, plans, now)) : [];
   const extras = (await platformSetting(store, "planExtras"))?.value ?? null;
   const limitDefs = cleanLimitDefs(extras);
-  // 291.6 What renews on its own for this app (Stripe and PayPal subscriptions), with what each renews.
-  const subscriptions = app ? shownSubscriptions(await store.listYallappSubscriptions({ appId: app.id, limit: 20 }), now) : [];
+  // 291.6 What renews on its own for this app (Stripe and PayPal subscriptions), with what each renews. 291.12 This client's own: an app
+  // that came from another account never shows the old owner's. Before the first app exists, the account's.
+  const subscriptions = shownSubscriptions(
+    (await store.listYallappSubscriptions({ clientId: client.id, ...(app ? { appId: app.id } : {}), limit: 50 })).filter((s) => s.appId === (app?.id ?? null)),
+    now,
+  );
   const subscriptionItem = new Map(
     await Promise.all(
       subscriptions.map(async (s) => {
@@ -158,35 +174,46 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
       }),
     ),
   );
+  // 291.12 How each stands, until the plan's or the add-on's own end.
+  const renewals = renewalRows(subscriptions, { license, addons: app && subscriptions.some((s) => s.purpose === "addon") ? await store.listAppAddons({ appId: app.id }) : [] }, now);
+  const planRenewals = renewals.filter((r) => r.subscription.purpose === "plan");
+  // One that ended all the same (a charge that never came) is the client's to pay again.
+  const planRenews = state === "active" && planRenewals.some((r) => r.state.kind === "renews");
   // 52 This app's card payments, with their receipts (before the first app exists, the account's).
   const paid = (await store.listPlanPayments({ clientId: client.id, limit: 50 })).filter((p) => p.status === "paid" && clientSeesPayment(p) && p.appId === (app?.id ?? null)).slice(0, 20);
   // 13.3 What paying for each plan does: an upgrade starts today with the old days credited, a downgrade waits for the end of the period.
-  // 133 For each period the plan offers (a lifetime one is "for life").
-  const noteFor = (info: PlanInfo, months: number) => {
-    const change = planChangeFor(license, info, months, plans, now);
-    const until = isLifetimeEnd(change.activeUntil) ? t("license.forLife") : date(change.activeUntil);
-    return change.kind === "upgrade"
-      ? change.creditDays
-        ? t("license.noteUpgradeCredit", { days: change.creditDays, date: until })
-        : t("license.noteUpgrade", { date: until })
-      : change.kind === "downgrade"
-        ? t("license.noteDowngrade", { start: date(change.nextPlanAt), date: until })
-        : change.kind === "renew" && state === "active"
-          ? months === 1
-            ? t("license.noteMonth", { date: until })
-            : months === 12
-              ? t("license.noteYear", { date: until })
-              : t("license.noteUntil", { date: until })
-          : null;
+  // 133 For each period the plan offers (a lifetime one is "for life"). 291.12 The same numbers as the payment gives: the days
+  // left at the price they were paid, and what a renewal on its own adds.
+  const history = state === "active" && gateways.length && !locked && !viaAgency ? await paidPeriods(store, client.id, app?.id ?? null) : [];
+  const noteFor = (info: PlanInfo, months: number, provider: PaymentAccount["provider"]) => {
+    const change = planChangeFor(license, info, months, plans, now, { renews: renewsBy(provider, months), history });
+    const forLife = isLifetimeEnd(change.activeUntil);
+    const until = date(change.activeUntil);
+    if (change.kind === "upgrade") {
+      if (forLife) return t("license.noteUpgradeLife");
+      if (!change.creditDays) return t("license.noteUpgrade", { date: until });
+      return nextPaid
+        ? t("license.noteUpgradeCreditBoth", { days: change.creditDays, plan: planName(currentId, effective), next: effective[nextPaid.plan].name, date: until })
+        : t("license.noteUpgradeCredit", { days: change.creditDays, date: until });
+    }
+    if (change.kind === "downgrade") {
+      const start = date(change.nextPlanAt);
+      return forLife ? t("license.noteDowngradeLife", { start }) : t("license.noteDowngrade", { start, date: until });
+    }
+    if (change.kind !== "renew" || state !== "active") return null;
+    if (forLife) return nextPaid ? t("license.noteLifeDropsNext", { next: effective[nextPaid.plan].name }) : t("license.noteLife");
+    // The next plan, paid already, starts after it.
+    if (change.nextPlan) return t("license.noteBeforeNext", { plan: planName(currentId, effective), start: date(change.nextPlanAt), next: effective[change.nextPlan].name, date: until });
+    return months === 1 ? t("license.noteMonth", { date: until }) : months === 12 ? t("license.noteYear", { date: until }) : t("license.noteUntil", { date: until });
   };
-  const notesOf = (list: ReturnType<typeof payableWith>) => list.map((p) => {
+  const notesOf = (list: ReturnType<typeof payableWith>, provider: PaymentAccount["provider"]) => list.map((p) => {
     const info = plans[p.id];
     return {
       ...p,
       period: p.period ? k(p.period) : null,
       charge: p.charge ? k(p.charge) : p.charge,
-      note: noteFor(info, info.billingMonths),
-      periods: p.periods?.map((x) => ({ ...x, charge: x.charge ? k(x.charge) : x.charge, note: noteFor(info, paymentMonthsOf(x.key)) })),
+      note: noteFor(info, info.billingMonths, provider),
+      periods: p.periods?.map((x) => ({ ...x, charge: x.charge ? k(x.charge) : x.charge, note: noteFor(info, paymentMonthsOf(x.key), provider) })),
     };
   });
   // 51 The app's storage packs renew with the plan, for each plan's months; 52 shown in the client's currency, charged with the plan.
@@ -221,7 +248,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
               : t("license.gatewayPoundsHint", { provider: PROVIDER_NAME[account.provider] }),
       provider: PROVIDER_NAME[account.provider],
       renews: PERIOD_KEYS.filter((key) => renewsBy(account.provider, paymentMonthsOf(key))),
-      plans: notesOf(list),
+      plans: notesOf(list, account.provider),
       storageRenewal: storageRenewalWith(account, list),
     };
   }).filter((g) => g.plans.length);
@@ -242,7 +269,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   const cardsPeriod: PeriodKey | null =
     askedPeriod && periodsOffered.includes(askedPeriod) ? askedPeriod : ([...mainCounts.entries()].sort((a, b) => b[1] - a[1] || PERIOD_KEYS.indexOf(a[0]) - PERIOD_KEYS.indexOf(b[0]))[0]?.[0] ?? null);
   // 133 The plans sold for life, for the lifetime card.
-  const lifetimePlans = shownIds.filter((id) => planOffered(plans[id]) && cardPeriodsOf.get(id)!.some((p) => p.key === "lifetime"));
+  const lifetimePlans = shownIds.filter((id) => planOffered(plans[id]) && cardPeriodsOf.get(id)!.some((p) => p.key === "lifetime") && !planPaymentRefusal(license, id, plans, now));
   const periodWord = (key: PeriodKey) => t(`license.period${key === "lifetime" ? "Lifetime" : key}`);
   const activation = license ? await store.getActivation(license.id) : null;
   const release = latestRelease(await store.listReleases());
@@ -264,6 +291,14 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   };
 
   const payTitle = state === "pending" ? t("license.payByCard") : state === "expired" ? t("license.renewByCard") : t("license.extend");
+  const payText = nextPaid ? t("license.payBeforeNext", { current: planName(currentId, effective), plan: effective[nextPaid.plan].name }) : t("license.payActive");
+  // 291.12 Until when the app has what: two plans in a row, or for life.
+  const lifeNow = isLifetimeEnd(license?.expiresAt);
+  const paidText = nextPaid
+    ? t(lifeNow ? "license.paidThenLife" : "license.paidThen", { plan: planName(currentId, effective), start: date(nextPaid.at), next: effective[nextPaid.plan].name, date: date(license?.expiresAt) })
+    : lifeNow
+      ? t("license.paidLife")
+      : t("license.paid", { date: date(license?.expiresAt) });
   const stateTone = state === "active" ? "success" : state === "expired" ? "danger" : "warn";
   // 132.134 The premium kit: the header with paying as its one main action, the plan in one hero card with its next step,
   // what it includes, changing it, paying, then the payments; every long explanation behind "?".
@@ -274,7 +309,8 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
         title={k(licensePageName(app))}
         description={apps.length > 1 ? richText(t(plugin ? "license.manyApps" : "license.manyAppsPlan", { app: name }), tags) : plugin ? t("license.pluginText") : t("license.planText")}
         actions={
-          payable.length ? (
+          // 291.12 Not for a plan that renews on its own: it would be paid by hand on top.
+          payable.length && !planRenews ? (
             <a href="#renew" className={kit.main}>
               <Icon name="credit_card" size={20} />
               {state === "pending" ? t("license.payByCard") : t("license.renewByCard")}
@@ -290,7 +326,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
       ) : null}
       {payment === "paid" ? (
         <KitCallout tone="success" icon="check_circle" role="status">
-          {t("license.paid", { date: date(license?.expiresAt) })}
+          {paidText}
         </KitCallout>
       ) : null}
       {payment === "failed" ? (
@@ -308,9 +344,18 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
           {t("license.scheduledDone", { app: name, plan: effective[scheduled.plan].name, date: date(scheduled.at) })}
         </KitCallout>
       ) : null}
-      {planChange === "kept" ? (
+      {/* 291.12 It renewed on its own until now: the lower plan is the client's to pay. */}
+      {planChange === "scheduled_stopped" && scheduled ? (
         <KitCallout tone="success" icon="check_circle" role="status">
-          {t("license.kept", { app: name, plan: planName(currentId, effective) })}
+          {t("license.scheduledStopped", { app: name, plan: effective[scheduled.plan].name, date: date(scheduled.at) })}
+        </KitCallout>
+      ) : null}
+      {planChange === "kept" ? (
+        // Its renewal isn't started again by keeping the plan.
+        <KitCallout tone="success" icon="check_circle" role="status">
+          {planRenewals.length && !planRenews
+            ? t("license.keptNoRenewal", { app: name, plan: planName(currentId, effective), date: date(license?.expiresAt) })
+            : t("license.kept", { app: name, plan: planName(currentId, effective) })}
         </KitCallout>
       ) : null}
       {renewal === "stopped" ? (
@@ -318,14 +363,31 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
           {t("license.renewalStopped")}
         </KitCallout>
       ) : null}
-      {renewal === "failed" ? (
-        <KitCallout tone="warn" icon="warning" role="alert">
-          {t("license.renewalStopFailed")}
+      {/* 291.12 The gateway didn't answer: the frequent job goes on asking. */}
+      {renewal === "asked" ? (
+        <KitCallout tone="warn" icon="schedule" role="status">
+          {t("license.renewalAsked")}
         </KitCallout>
       ) : null}
-      {planChange === "refused" || planChange === "switched" ? (
+      {renewal === "card" ? (
+        <KitCallout tone="success" icon="check_circle" role="status">
+          {t("license.cardChanged")}
+        </KitCallout>
+      ) : null}
+      {renewal === "failed" ? (
         <KitCallout tone="warn" icon="warning" role="alert">
-          {planChange === "switched" ? t("license.switched") : t("license.refused")}
+          {t("license.cardNotChanged")}
+        </KitCallout>
+      ) : null}
+      {planChange === "refused" || planChange === "switched" || planChange === "changed" || planChange === "paid" ? (
+        <KitCallout tone="warn" icon="warning" role="alert">
+          {planChange === "switched"
+            ? t("license.switched")
+            : planChange === "changed"
+              ? t("license.changedMeanwhile")
+              : planChange === "paid" && nextPaid
+                ? t("license.nextPaid", { plan: effective[nextPaid.plan].name, date: date(nextPaid.at) })
+                : t("license.refused")}
         </KitCallout>
       ) : null}
 
@@ -454,10 +516,34 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
           }
           helpLabel={t("studioPage.helpSection")}
         >
-          {scheduled && client.status !== "suspended" ? (
+          {nextPaid && client.status !== "suspended" ? (
+            // 291.12 Paid already: nothing to pay by that day, and no "Keep". The current plan paid again goes before it.
+            <div className="flex flex-col gap-0.5 rounded-2xl bg-(--sp-soft) px-4 py-3" data-next-paid={nextPaid.plan}>
+              <span className="text-[15px]">{richText(t("license.movingTo", { plan: effective[nextPaid.plan].name, date: date(nextPaid.at) }), tags)}</span>
+              <span className="text-[13px] text-(--sp-muted)">
+                {lifeNow ? t("license.movingToPaidLife") : t("license.movingToPaid", { date: date(license?.expiresAt) })}
+                {payable.some((p) => p.id === currentId) ? (
+                  <>
+                    {" "}
+                    {richText(t("license.movingToStay", { current: planName(currentId, effective), plan: effective[nextPaid.plan].name }), {
+                      pay: (chunk) => <Link href={licensePath(app, `?plan=${currentId}#renew`)}>{chunk}</Link>,
+                    })}
+                  </>
+                ) : null}
+              </span>
+            </div>
+          ) : scheduled && client.status !== "suspended" ? (
             <form action={cancelScheduledPlanAction} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-(--sp-soft) px-4 py-3">
               <input type="hidden" name="appId" value={app?.id ?? ""} />
-              <span className="text-[15px]">{richText(t("license.movingTo", { plan: effective[scheduled.plan].name, date: date(scheduled.at) }), tags)}</span>
+              <span className="flex min-w-0 flex-[1_1_260px] flex-col gap-0.5">
+                <span className="text-[15px]">{richText(t("license.movingTo", { plan: effective[scheduled.plan].name, date: date(scheduled.at) }), tags)}</span>
+                {/* 291.12 Nobody pays it by itself: the license ends that day. */}
+                <span className="text-[13px] text-(--sp-muted)">
+                  {richText(t("license.movingToUnpaid", { plan: effective[scheduled.plan].name }), {
+                    pay: (chunk) => (payable.some((p) => p.id === scheduled.plan) ? <Link href={licensePath(app, `?plan=${scheduled.plan}#renew`)}>{chunk}</Link> : chunk),
+                  })}
+                </span>
+              </span>
               <SubmitButton variant="secondary" className="h-9 px-3 text-sm">
                 {t("license.keep", { plan: planName(currentId, effective) })}
               </SubmitButton>
@@ -536,7 +622,8 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
                   </ul>
                   <div className="mt-auto pt-1">
                     {isCurrent ? null : active && direction < 0 && !locked ? (
-                      scheduled?.plan === id ? null : (
+                      // 291.12 Nor another lower plan while the next one is paid.
+                      scheduled?.plan === id || nextPaid ? null : (
                         <form action={scheduleDowngradeAction}>
                           <input type="hidden" name="appId" value={app?.id ?? ""} />
                           <input type="hidden" name="plan" value={id} />
@@ -598,7 +685,12 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
       ) : null}
 
       {payable.length ? (
-        <KitSection id="renew" titleId="h-pay" title={payTitle} description={state === "pending" ? t("license.payPending", { app: name }) : t("license.payActive")}>
+        <KitSection
+          id="renew"
+          titleId="h-pay"
+          title={payTitle}
+          description={state === "pending" ? t("license.payPending", { app: name }) : planRenews ? `${t("license.payRenews")} ${payText}` : payText}
+        >
           <PlanPaymentForm
             key={`${selected ?? "none"}:${askedPeriod ?? ""}:${couponFromLink ?? ""}`}
             plans={notes}
@@ -614,61 +706,44 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
         </KitSection>
       ) : null}
 
-      {/* 291.6 What renews on its own: when and for how much, stopping it, and the card it's charged to (Stripe's own page). */}
-      {subscriptions.length ? (
+      {/* 291.6 What renews on its own: when and for how much, stopping it, and the card it's charged to (Stripe's own page).
+          291.12 A failed one is paid on Stripe's page, or on our own form when the gateway has none (PayPal). */}
+      {renewals.length ? (
         <KitSection id="renewals" titleId="h-renewals" title={t("license.renewalsTitle")} help={t("license.renewalsHelp")} helpLabel={t("studioPage.helpSection")} flush>
           <KitList>
-            {subscriptions.map((s) => {
-              const provider = PROVIDER_NAME[s.provider];
-              const amount = formatAmount(s.amountCents, s.currency);
-              const stopped = s.cancelAtPeriodEnd || s.status === "canceled";
-              const meta =
-                s.status === "past_due"
-                  ? t("license.pastDue", { provider })
-                  : stopped
-                    ? s.currentPeriodEnd
-                      ? t("license.stoppedUntil", { date: date(s.currentPeriodEnd) })
-                      : t("license.stoppedNoDate")
-                    : s.currentPeriodEnd
-                      ? t("license.renewsOn", { date: date(s.currentPeriodEnd), amount, provider })
-                      : t("license.renewsEach", { amount, provider });
-              return (
-                <KitRow
-                  key={s.id}
-                  media={<KitThumb icon="sync" size={40} />}
-                  title={<bdi>{subscriptionItem.get(s.id)}</bdi>}
-                  meta={meta}
-                  actions={
-                    stopped ? null : (
-                      <>
-                        {s.status === "past_due" && s.payUrl ? (
-                          <a href={s.payUrl} className={kit.ghost} target="_blank" rel="noopener noreferrer">
-                            <Icon name="open_in_new" size={18} />
-                            {t("license.payNow")}
-                          </a>
-                        ) : null}
-                        {s.provider === "stripe" && s.customerRef ? (
-                          <form action={changeCardAction}>
-                            <input type="hidden" name="subscription" value={s.id} />
-                            <SubmitButton variant="secondary" className="h-9 px-3 text-sm">
-                              <Icon name="credit_card" size={18} />
-                              {t("license.changeCard")}
-                            </SubmitButton>
-                          </form>
-                        ) : null}
-                        <form action={stopRenewingAction}>
+            {renewals.map(({ subscription: s, state: renews }) => (
+              <KitRow
+                key={s.id}
+                data-renewal={renews.kind}
+                media={<KitThumb icon="sync" size={40} />}
+                title={<bdi>{subscriptionItem.get(s.id)}</bdi>}
+                meta={renewalLine(renews, { t, date, amount: formatAmount(s.amountCents, s.currency), provider: PROVIDER_NAME[s.provider] })}
+                actions={
+                  renews.kind === "stopped" || renews.kind === "stopping" ? null : (
+                    <>
+                      {renews.kind === "failed" ? <PayRenewal payUrl={renews.payUrl} path={renewalPayPath(app, s, { plans: payable.map((p) => p.id), viaAgency: Boolean(viaAgency) })} whatsappUrl={contact.whatsappUrl} t={t} /> : null}
+                      {/* The client's own card: our team, in their account, never enters one. */}
+                      {s.provider === "stripe" && s.customerRef && !staff ? (
+                        <form action={changeCardAction}>
                           <input type="hidden" name="subscription" value={s.id} />
                           <SubmitButton variant="secondary" className="h-9 px-3 text-sm">
-                            <Icon name="cancel" size={18} />
-                            {t("license.stopRenewing")}
+                            <Icon name="credit_card" size={18} />
+                            {t("license.changeCard")}
                           </SubmitButton>
                         </form>
-                      </>
-                    )
-                  }
-                />
-              );
-            })}
+                      ) : null}
+                      <form action={stopRenewingAction}>
+                        <input type="hidden" name="subscription" value={s.id} />
+                        <SubmitButton variant="secondary" className="h-9 px-3 text-sm">
+                          <Icon name="cancel" size={18} />
+                          {t("license.stopRenewing")}
+                        </SubmitButton>
+                      </form>
+                    </>
+                  )
+                }
+              />
+            ))}
           </KitList>
         </KitSection>
       ) : null}
@@ -747,5 +822,37 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
         </KitSection>
       ) : null}
     </KitPage>
+  );
+}
+
+/** 291.12 A renewal's line: when it is charged again, or until when the app keeps what it paid for. */
+function renewalLine(state: RenewalState, { t, date, amount, provider }: { t: DashboardText["t"]; date: (d: Date) => string; amount: string; provider: string }): string {
+  if (state.kind === "renews") return state.on ? t("license.renewsOn", { date: date(state.on), amount, provider }) : t("license.renewsEach", { amount, provider });
+  if (state.kind === "failed") return state.payUrl ? t("license.pastDue", { provider }) : t("license.pastDueHere");
+  if (state.kind === "stopping") return t("license.stopping", { provider });
+  if (state.replaced) return t("license.stoppedReplaced");
+  if (!state.until) return t("license.stoppedNoDate");
+  return isLifetimeEnd(state.until) ? t("license.stoppedForLife") : t("license.stoppedUntil", { date: date(state.until) });
+}
+
+/** 291.12 Paying a renewal that failed: the gateway's own page, else our form for the same thing, else a message to us. */
+function PayRenewal({ payUrl, path, whatsappUrl, t }: { payUrl: string | null; path: string | null; whatsappUrl: string; t: DashboardText["t"] }) {
+  if (payUrl) {
+    return (
+      <a href={payUrl} className={kit.ghost} target="_blank" rel="noopener noreferrer">
+        <Icon name="open_in_new" size={18} />
+        {t("license.payNow")}
+      </a>
+    );
+  }
+  return path ? (
+    <Link href={path} className={kit.ghost}>
+      <Icon name="arrow_forward" size={18} />
+      {t("license.payNow")}
+    </Link>
+  ) : (
+    <a href={whatsappUrl} className={kit.ghost}>
+      {t("license.askWhatsapp")}
+    </a>
   );
 }

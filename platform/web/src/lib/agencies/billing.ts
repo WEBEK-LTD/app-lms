@@ -1,14 +1,13 @@
-import { activateClient } from "../admin/clients";
+import { recordedPayment } from "../billing/delivery";
 import { paymentMonthsOf, type PeriodKey } from "../billing/periods";
-import { currentPlanId, lifetimeLocked, planChangeFor } from "../billing/plan-change";
-import { formatAmount, loweredOffer, PRICE_CURRENCY, type Offer } from "../billing/prices";
-import { afterPlanPaid } from "../billing/subscriptions";
-import { newId, randomToken, sha256Hex } from "../crypto/tokens";
+import { currentPlanId, lifetimeLocked, planPaymentRefusal } from "../billing/plan-change";
+import { giveRecordedPayment, type DeliveryDeps } from "../billing/plan-payment";
+import { loweredOffer, type Offer } from "../billing/prices";
 import type { DataStore } from "../data/store";
-import type { ProviderUrls } from "../payments/provider";
-import type { Agency, AgencyBillingSetting, AgencyLedgerEntry, App, Client, PlanPayment } from "../data/types";
+import type { Agency, AgencyBillingSetting, App, Client, PlanPayment } from "../data/types";
 import { mainPeriodOf, planFitsSection, planPayableFor, planPriceOf, type PlanInfo } from "../plans";
 import { getPlans, platformSetting } from "../settings/platform";
+import { BALANCE_CURRENCY, ledgerEntry } from "./ledger";
 import { agencyDiscountBp, loadAgencyTiers, wholesaleCents } from "./tiers";
 
 /**
@@ -25,8 +24,7 @@ import { agencyDiscountBp, loadAgencyTiers, wholesaleCents } from "./tiers";
  * agency, and the client's invoices, receipts and updates leave it out.
  */
 
-/** The balance is kept in the currency the team sets prices in. */
-export const BALANCE_CURRENCY = PRICE_CURRENCY;
+export { BALANCE_CURRENCY, ledgerEntry } from "./ledger";
 
 /** The smallest card top-up, and the largest one (EGP 1,000 and EGP 1,000,000). */
 export const MIN_TOPUP_CENTS = 100_000;
@@ -74,39 +72,36 @@ export async function checkAgencyPays(
   if (!plan) return { ok: false, refusal: "plan" };
   const current = license ? currentPlanId(license, now) : null;
   if (!planFitsSection(plan.id, app.section) || !planPayableFor(plan, current)) return { ok: false, refusal: "plan" };
+  // 291.12 Nor a third plan while a lower one, already paid, waits for its day.
+  if (planPaymentRefusal(license, plan, await getPlans(store), now)) return { ok: false, refusal: "plan" };
   const period = input.period ?? mainPeriodOf(plan);
   const price = planPriceOf(plan, period);
   if (!price) return { ok: false, refusal: "no_price" };
   return { ok: true, price, period };
 }
 
-/** A line of the balance. */
-export function ledgerEntry(input: Omit<AgencyLedgerEntry, "id" | "currency" | "clientId" | "appId" | "planPaymentId"> & Partial<Pick<AgencyLedgerEntry, "clientId" | "appId" | "planPaymentId">>): AgencyLedgerEntry {
-  return { id: newId(), currency: BALANCE_CURRENCY, clientId: null, appId: null, planPaymentId: null, ...input, note: input.note.trim().slice(0, 300) };
-}
-
-export type BalancePayment = { ok: true; payment: PlanPayment; activeUntil: Date } | { ok: false; refusal: AgencyPayRefusal };
+/** Paid from the balance; 291.12 `activeUntil` is null when the plan couldn't be given now (the frequent job goes on with it). */
+export type BalancePayment = { ok: true; payment: PlanPayment; activeUntil: Date | null } | { ok: false; refusal: AgencyPayRefusal };
 
 /**
  * Pays a client's plan from the agency's balance, at the agency's price:
  * the paid payment and its line are saved together, only while the balance
  * covers it, then the app's plan starts or runs on as after a card payment.
+ * 291.12 `saleId`: the client's own payment to the agency it is the part of,
+ * started in the same step, so the agency's part is never paid twice.
  */
-export async function payPlanFromBalance(deps: {
-  store: DataStore;
-  agency: Agency;
-  client: Client | null;
-  app: App | null;
-  plan: PlanInfo | null;
-  period: PeriodKey | null;
-  /** The agency's person who paid (their email). */
-  actor: string;
-  encryptionKey: Buffer;
-  now: Date;
-  /** The gateways' calls, to stop the app's plan subscription this payment replaces. */
-  fetcher?: typeof fetch;
-  urls?: ProviderUrls;
-}): Promise<BalancePayment> {
+export async function payPlanFromBalance(
+  deps: DeliveryDeps & {
+    agency: Agency;
+    client: Client | null;
+    app: App | null;
+    plan: PlanInfo | null;
+    period: PeriodKey | null;
+    /** The agency's person who paid (their email). */
+    actor: string;
+    saleId?: string;
+  },
+): Promise<BalancePayment> {
   const { store, agency, now } = deps;
   if (!(await agencyBilling(store)).balance) return { ok: false, refusal: "off" };
   const check = await checkAgencyPays(store, deps);
@@ -115,92 +110,22 @@ export async function payPlanFromBalance(deps: {
   const app = deps.app!;
   const plan = deps.plan!;
   const amount = wholesaleCents(check.price.egpCents, await discountFor(store, agency));
-  const months = paymentMonthsOf(check.period);
   const payment: PlanPayment = {
-    id: newId(),
-    clientId: client.id,
-    appId: app.id,
+    ...recordedPayment(client.id, app.id, now),
     plan: plan.id,
-    months,
+    months: paymentMonthsOf(check.period),
     amountCents: amount,
     currency: BALANCE_CURRENCY,
-    status: "paid",
-    // Nobody calls back with this token: the payment is complete.
-    tokenHash: sha256Hex(randomToken(24)),
-    paymentId: null,
-    createdAt: now,
-    paidAt: now,
     purpose: "plan",
     method: "agency_balance",
     recordedBy: deps.actor,
     agencyId: agency.id,
   };
   const label = app.appName?.trim() || client.id;
-  const line = ledgerEntry({ agencyId: agency.id, kind: "charge", amountCents: -amount, clientId: client.id, appId: app.id, note: `${plan.name} for ${label}`, createdBy: deps.actor, createdAt: now });
-  if (amount > 0 && !(await store.payFromAgencyBalance(line, payment))) return { ok: false, refusal: "short" };
-  if (amount === 0) await store.createPlanPayment(payment);
-  const plans = await getPlans(store);
-  const license = await store.getLicenseForApp(client.id, app.id);
-  const change = planChangeFor(license, plan, months, plans, now);
-  await activateClient(
-    store,
-    {
-      clientId: client.id,
-      appId: app.id,
-      plan: change.plan,
-      activeUntil: change.activeUntil,
-      nextPlan: change.nextPlan,
-      nextPlanAt: change.nextPlanAt,
-      paymentNote: `Paid ${formatAmount(amount, BALANCE_CURRENCY)} by the agency ${agency.name} from its balance (${deps.actor})`,
-    },
-    deps.encryptionKey,
-    now,
-  );
-  // 291 The app's own plan subscription, if any, stops renewing: the agency pays this plan now.
-  await afterPlanPaid(deps, payment, app.id);
-  return { ok: true, payment, activeUntil: change.activeUntil };
-}
-
-/** A card top-up: the pending payment on the agency's own account; its line is added once the gateway confirms it. */
-export function topUpPayment(input: { agency: Agency; amountCents: number; provider: PlanPayment["paymentProvider"]; now: Date }): { payment: PlanPayment; token: string } {
-  const token = randomToken(24);
-  return {
-    token,
-    payment: {
-      id: newId(),
-      clientId: input.agency.clientId,
-      appId: null,
-      plan: null,
-      months: 0,
-      amountCents: input.amountCents,
-      currency: BALANCE_CURRENCY,
-      status: "pending",
-      tokenHash: sha256Hex(token),
-      paymentId: null,
-      createdAt: input.now,
-      paidAt: null,
-      paymentProvider: input.provider,
-      providerRef: null,
-      purpose: "topup",
-      agencyId: input.agency.id,
-    },
-  };
-}
-
-/** The top-up's line once its card payment is confirmed; false when it was counted already. */
-export async function creditTopUp(store: DataStore, payment: PlanPayment, now: Date): Promise<boolean> {
-  if (payment.purpose !== "topup" || !payment.agencyId) return false;
-  return store.addAgencyLedgerEntry(
-    ledgerEntry({
-      agencyId: payment.agencyId,
-      kind: "topup",
-      amountCents: payment.amountCents,
-      planPaymentId: payment.id,
-      note: `Top-up by card`,
-      createdBy: null,
-      createdAt: now,
-    }),
-  );
+  const line = amount > 0 ? ledgerEntry({ agencyId: agency.id, kind: "charge", amountCents: -amount, clientId: client.id, appId: app.id, note: `${plan.name} for ${label}`, createdBy: deps.actor, createdAt: now }) : null;
+  if (!(await store.payFromAgencyBalance(line, payment, deps.saleId))) return { ok: false, refusal: "short" };
+  const outcome = await giveRecordedPayment(deps, payment);
+  return { ok: true, payment, activeUntil: outcome?.kind === "paid" ? outcome.activeUntil : null };
 }
 
 export { clientSeesPayment } from "./seen";

@@ -1134,6 +1134,10 @@ export const planPayments = mysqlTable(
     // 291.11 Deleted by our team (a test payment): the row stays, so nothing is recorded twice; no list or total counts it.
     deletedAt: time("deleted_at"),
     deletedBy: varchar("deleted_by", { length: 191 }),
+    // 291.12 Paid and not delivered yet: when its delivery last started (null: delivered).
+    undeliveredSince: time("undelivered_since"),
+    // 291.12 When its time was added to the app's license or add-on, in the same transaction (once, however often it's delivered).
+    givenAt: time("given_at"),
   },
   (t) => [
     uniqueIndex("plan_payments_token_unique").on(t.tokenHash),
@@ -1142,6 +1146,8 @@ export const planPayments = mysqlTable(
     index("plan_payments_app_idx").on(t.appId, t.createdAt),
     // 80.3 Payments still pending, oldest first.
     index("plan_payments_pending_idx").on(t.status, t.createdAt),
+    // 291.12 Paid ones whose delivery never finished.
+    index("plan_payments_undelivered_idx").on(t.undeliveredSince),
   ],
 );
 
@@ -1177,6 +1183,10 @@ export const yallappSubscriptions = mysqlTable(
     failedAt: time("failed_at"),
     failedRef: varchar("failed_ref", { length: 191 }),
     payUrl: varchar("pay_url", { length: 1000 }),
+    // 291.12 Asked to stop and not stopped at the gateway yet: when it was last asked (tried again until it is).
+    stopAskedAt: time("stop_asked_at"),
+    // 291.12 Started with the gateway's test keys: it charges no real money.
+    sandbox: boolean("sandbox").notNull().default(false),
     createdAt: time("created_at").notNull(),
     updatedAt: time("updated_at").notNull(),
   },

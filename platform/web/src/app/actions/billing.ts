@@ -22,7 +22,8 @@ import { featureOn, getSwitches } from "@/lib/switches";
 import { revalidatePath } from "next/cache";
 import { recordStaffChange } from "@/lib/admin/audit";
 import { licensePath } from "@/lib/studio/section";
-import { cancelScheduledPlan, currentPlanId, lifetimeLocked, scheduleDowngrade } from "@/lib/billing/plan-change";
+import { cancelScheduledPlan, currentPlanId, lifetimeLocked, NEXT_PLAN_PAID_ERROR, PLAN_CHANGED_ERROR, planPaymentRefusal } from "@/lib/billing/plan-change";
+import { scheduleDowngradeOf } from "@/lib/billing/subscriptions";
 import { isPeriodKey, paymentMonthsOf } from "@/lib/billing/periods";
 import { isPlan, planFitsSection, planPayableFor, planPeriodOr, planPeriods, planPriceOf } from "@/lib/plans";
 
@@ -61,6 +62,9 @@ export async function payPlanAction(_: FormState, formData: FormData): Promise<F
   // 103R A Studio project is paid on a Studio plan the team offers, a regular app on a regular plan; 133 an archived plan only by the apps on it.
   const current = context.license ? currentPlanId(context.license, new Date()) : null;
   if (!planFitsSection(plan.id, context.app?.section) || !planPayableFor(plan, current)) return { errors: { plan: "Choose a plan." }, values };
+  // 291.12 Nor a third plan while a lower one, already paid, waits for its day.
+  const refusal = planPaymentRefusal(context.license, plan, plans, new Date());
+  if (refusal) return { errors: { plan: refusal }, values };
   // 11.5 Switches: card payments can be switched off, for everyone or per plan.
   if (!featureOn(await getSwitches(store), "plan_card_payments", plan.id)) {
     return { message: "Card payments aren't available for this plan. Message us on WhatsApp to pay.", values };
@@ -69,7 +73,7 @@ export async function payPlanAction(_: FormState, formData: FormData): Promise<F
   if (!billing.ok) return { errors: billing.errors, values };
   // 52 Yallapp's account with the gateway the team chose for its plans (Kashier unless set otherwise);
   // 291.3 the way to pay the client chose among those the team turned on (Stripe, PayPal, pounds).
-  const account = await yallappPlanAccount(store, encryptionKey(), gatewayOf(values.gateway));
+  const account = await yallappPlanAccount(store, encryptionKey(), context.user, gatewayOf(values.gateway));
   if (!account) return { message: "Card payments aren't available right now. Message us on WhatsApp to pay.", values };
   const view = await priceView(store, context.client, { fresh: true });
   // 52 Charged in pounds through Kashier wherever the client is; shown in dollars outside Egypt.
@@ -185,12 +189,13 @@ export async function checkCouponAction(_: CouponState, formData: FormData): Pro
   const [{ planProvider: defaultProvider }, view, chosenAccount] = await Promise.all([
     yallappBilling(store, { fresh: true }),
     priceView(store, context.client, { fresh: true }),
-    yallappPlanAccount(store, encryptionKey(), gatewayOf(String(formData.get("gateway") ?? ""))),
+    yallappPlanAccount(store, encryptionKey(), context.user, gatewayOf(String(formData.get("gateway") ?? ""))),
   ]);
   const planProvider = chosenAccount?.provider ?? defaultProvider;
   // 103R The plans of the app's family the clients may see (a regular app's before the first app).
   const current = context.license ? currentPlanId(context.license, now) : null;
-  const plans = cardPlans(await getPlans(store), planProvider, view.egpPerUsd).filter((p) => planFitsSection(p.id, context.app?.section) && planPayableFor(p, current));
+  const all = await getPlans(store);
+  const plans = cardPlans(all, planProvider, view.egpPerUsd).filter((p) => planFitsSection(p.id, context.app?.section) && planPayableFor(p, current) && !planPaymentRefusal(context.license, p, all, now));
   const prices: NonNullable<CouponState["prices"]> = {};
   let firstError: string | undefined;
   // 133 Each period of each plan.
@@ -218,6 +223,9 @@ export async function checkCouponAction(_: CouponState, formData: FormData): Pro
 
 // 13.3 Plan changes without paying now
 
+/** 291.12 What the page says (`?plan_change=`) when a change wasn't made: the next plan is paid already, the plan changed meanwhile, or it isn't possible. */
+const notDone = (error: string) => (error === NEXT_PLAN_PAID_ERROR ? "paid" : error === PLAN_CHANGED_ERROR ? "changed" : "refused");
+
 /** The form names the app it was shown for; never change another app because the switcher moved in another tab. */
 async function contextFor(formData: FormData) {
   const context = await clientFor("billing");
@@ -226,31 +234,34 @@ async function contextFor(formData: FormData) {
   return context;
 }
 
-/** A lower plan from the end of the paid period: no days are lost, nothing is charged now. */
+/**
+ * A lower plan from the end of the paid period: no days are lost, nothing is
+ * charged now. 291.12 A plan that renews on its own stops doing it, and the
+ * page says so (`?plan_change=scheduled_stopped`): the lower plan is the
+ * client's to pay by that day.
+ */
 export async function scheduleDowngradeAction(formData: FormData): Promise<void> {
   const context = await contextFor(formData);
   const to = String(formData.get("plan") ?? "");
   if (!context.license || !isPlan(to) || context.client.status === "suspended") redirect(licensePath(context.app, "#change-plan"));
   if (!planFitsSection(to, context.app?.section)) redirect(licensePath(context.app, "?plan_change=refused#change-plan"));
   const store = await getStore();
-  const result = await scheduleDowngrade(store, context.license, to, new Date());
+  const result = await scheduleDowngradeOf({ store, now: new Date(), encryptionKey: encryptionKey(), urls: paymentApiUrls() }, context.license, to);
   if (result.ok) {
     const plans = await getPlans(store);
-    await recordStaffChange(context, `Scheduled a move to the ${plans[to].name} plan when the current period ends`);
+    await recordStaffChange(context, `Scheduled a move to the ${plans[to].name} plan when the current period ends${result.stopped ? ", and stopped the current plan's automatic renewal" : ""}`);
   }
   revalidatePath("/dashboard", "layout");
-  redirect(licensePath(context.app, `?plan_change=${result.ok ? "scheduled" : "refused"}#change-plan`));
+  redirect(licensePath(context.app, `?plan_change=${!result.ok ? notDone(result.error) : result.stopped ? "scheduled_stopped" : "scheduled"}#change-plan`));
 }
 
-/** Keeps the current plan: drops a scheduled downgrade. */
+/** Keeps the current plan: drops a scheduled downgrade, 291.12 unless it's paid already. */
 export async function cancelScheduledPlanAction(formData: FormData): Promise<void> {
   const context = await contextFor(formData);
-  if (context.license) {
-    await cancelScheduledPlan(await getStore(), context.license, new Date());
-    await recordStaffChange(context, "Kept the current plan (dropped a scheduled plan change)");
-  }
+  const result = context.license ? await cancelScheduledPlan(await getStore(), context.license, new Date()) : null;
+  if (result?.ok) await recordStaffChange(context, "Kept the current plan (dropped a scheduled plan change)");
   revalidatePath("/dashboard", "layout");
-  redirect(licensePath(context.app, "?plan_change=kept#change-plan"));
+  redirect(licensePath(context.app, `?plan_change=${result && !result.ok ? notDone(result.error) : "kept"}#change-plan`));
 }
 
 /** Closes an owner notice on the dashboard (13.2, 13.4). Only the client's own. */

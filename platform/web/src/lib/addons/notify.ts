@@ -4,6 +4,7 @@ import { formatDate } from "@/components/ui";
 import { appLabel } from "../app/label";
 import { paymentLine } from "../billing/plan-mail";
 import { isLifetimeEnd } from "../billing/periods";
+import { renewsItself } from "../billing/renewal-rows";
 import { DEFAULT_CONTACT } from "../contact";
 import type { DataStore } from "../data/store";
 import type { App, Client, OwnerNotice, PlanPayment } from "../data/types";
@@ -116,8 +117,8 @@ export async function remindEndingAddons(deps: NoticeDeps): Promise<OwnerNotice[
     // 138 Every plan includes what it did (publishing): nothing to renew, so no reminder.
     if (addonRetired(addon)) continue;
     if (addon.remindedFor && addon.remindedFor.getTime() === addon.activeUntil.getTime()) continue;
-    // 291 Renewed on its own by Stripe or PayPal: nothing to renew by hand while it does.
-    if ((await store.listYallappSubscriptions({ appId: addon.appId, limit: 50 })).some((s) => s.appAddonId === addon.id && s.status === "active" && !s.cancelAtPeriodEnd)) continue;
+    // 291 Renewed on its own by Stripe or PayPal: nothing to renew by hand while it does. 291.12 By its owner's own, not the account's the app came from.
+    if ((await store.listYallappSubscriptions({ clientId: addon.clientId, appId: addon.appId, limit: 50 })).some((s) => s.appAddonId === addon.id && renewsItself(s))) continue;
     await store.updateAppAddon(addon.id, { remindedFor: addon.activeUntil, updatedAt: now });
     const [app, client] = await Promise.all([store.getAppById(addon.appId), store.getClientById(addon.clientId)]);
     if (!app || !client || client.status !== "active" || app.demo) continue;

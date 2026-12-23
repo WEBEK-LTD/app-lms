@@ -423,5 +423,11 @@ describe("253 New Year: Admin › Occasions", () => {
     vi.unstubAllEnvs();
     send.mockRestore();
     expect(emailTemplate("occasion_website_team")?.body).toContain("webek.org");
+
+    // 291.12 Its payment deleted from our team's lists: the website is still owed.
+    await store.createPlanPayment({ id: "pay-1", clientId: buyer.id, appId: null, plan: BUSINESS, months: 0, amountCents: 3600000, currency: "EGP", status: "paid", tokenHash: "a".repeat(64), paymentId: "in_1", createdAt: NOW, paidAt: NOW });
+    await store.setPlanPaymentsDeleted({ ids: ["pay-1"], deleted: { at: NOW, by: "team@yallapp.test" } });
+    expect(await store.listCouponRedemptions({ clientId: buyer.id })).toEqual([]);
+    expect((await occasionWebsiteBuyers(store, now)).find((b) => b.paymentId === "pay-1")).toMatchObject({ name: "Nour Buyer", status: "in_progress" });
   });
 });

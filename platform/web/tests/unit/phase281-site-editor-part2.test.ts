@@ -122,15 +122,15 @@ describe("281 the header and footer as documents", () => {
 describe("281 the pages with the header and footer", () => {
   // Each page's HTML with nothing published, as it was before part 2 (the same mocks and day); the home page's are part 1's.
   const BEFORE: Record<string, string> = {
-    "home-en": "a2e1e18ba1d8225f29c3090b52f3283d475f7206d03e004ab529de0b0d97b1b1",
-    "home-ar": "96247e264671ca1817e636357a561b30703d7cbeec6e42979202e19c3bad16ba",
-    "home-tr": "60e5f676b1d08080fa8487d4f1c351c37913f1011ec2c6d8b66e599cf01f6e09",
+    "home-en": "eeb8aac82ca411fe34ce6d73d5b814678523e64824da0ed26596672192a85135",
+    "home-ar": "76bbe3a0cab5ca71349ca070282d3580171139c4bc2d2ad11f346ed88bd4f81d",
+    "home-tr": "67e40824d8eddcb27ac8b956c6c05bcdbb119e90a3fe089ae251cb9b632aa564",
     "features-en": "853840d796fada48a8a1eca20a38e6ea66402bc871b008f18c9b6f1bd58c9858",
     "features-ar": "d4c0ebecea9f67f310a87d55d12aa86b4797851733d1cbfff6578ff33647d355",
     "features-tr": "37c16594f3133159f1fb201ed2c24567834148afcb038bdbbc1323d9ce307171",
-    "faq-en": "b01e634d298bb129a20b92f28fe78779ce1a5d6e39f3b49fea5a33ddb2758b60",
-    "faq-ar": "d03671ce955a8f28dacf9fe76f6b7296a28b5e63f62cc830aba171000448ba92",
-    "faq-tr": "fffd24f23725c1d81ca4fe2ccb800f1ace8f2c5d84af763e15de08d99996bf6b",
+    "faq-en": "f8b807eb8e40c3987b2998af485acb7a21496dc3f1e9c2541f83187ac77068f8",
+    "faq-ar": "3d4c622eca84802e3a57b2ff61bf76677e21f14c8b48e50c6b488ec55e2c8759",
+    "faq-tr": "45596dda7113b5bfba5cf0d95f6478f4c575b6c1540f266349a67f888f48c2ea",
     // The root's "page not found": the short footer.
     notFound: "5ea1be16748b81442bba72033753f018f6f39f22dca1a7b2e4033909f39ad7e9",
   };

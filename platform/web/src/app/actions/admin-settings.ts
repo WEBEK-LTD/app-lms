@@ -24,6 +24,7 @@ import { readRate } from "@/lib/billing/prices";
 import { readDollarsFirst } from "@/lib/billing/dollars-first";
 import { PERIOD_KEYS, periodOfMonths, type PeriodMonths } from "@/lib/billing/periods";
 import { cardPlans } from "@/lib/billing/plan-payment";
+import { keysRefusal } from "@/lib/billing/renewal-keys";
 import {
   isAddedPlan,
   isIncludedFeature,
@@ -49,6 +50,7 @@ import {
   type SupportLevel,
 } from "@/lib/plans";
 import { hitRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
+import { readPaymentTesters } from "@/lib/settings/payment-testers";
 import { validTilesUrl } from "@/lib/delivery/settings";
 import { parseCourierHubSetting } from "@/lib/courier-hub/review";
 import { serverUrlOf } from "@/lib/taxi/settings";
@@ -74,6 +76,7 @@ const SETTING_LABELS: Partial<Record<PlatformSettingKey, string>> = {
   stripe: "Yallapp's Stripe account",
   paypal: "Yallapp's PayPal account",
   paypalPlans: "Yallapp's PayPal plans",
+  paymentTesters: "accounts that can pay with test keys",
   paymentProvider: "payment provider",
   billing: "plan payments and exchange rate",
   marketplace: "marketplace commission",
@@ -368,7 +371,11 @@ export async function saveFawaterkSettingAction(_: FormState, formData: FormData
 /**
  * 291.3 Yallapp's own Stripe account: the secret key (test or live, from the
  * key) and the signing secret of the webhook endpoint for its renewals. An
- * empty signing secret keeps the one saved.
+ * empty signing secret keeps the one saved, 291.12 unless it was the other
+ * mode's, or another account's: each has an endpoint, and a secret, of its
+ * own. Keys that don't know what clients renew now
+ * (lib/billing/renewal-keys.ts) are saved only when the team ticks "Change it
+ * anyway", which the log says.
  */
 export async function saveStripeSettingAction(_: FormState, formData: FormData): Promise<FormState> {
   const admin = await requireAdmin("payments.manage");
@@ -379,24 +386,39 @@ export async function saveStripeSettingAction(_: FormState, formData: FormData):
   if (webhookSecret && !validStripeWebhookSecret(webhookSecret)) errors.webhookSecret = "Paste the endpoint's signing secret, starting with whsec_.";
   if (Object.keys(errors).length) return { errors };
   const sandbox = stripeTestKey(secretKey!);
-  const accepted = await checkAccount({ provider: "stripe", keys: { secretKey: secretKey!, sandbox } }, { urls: paymentApiUrls() });
+  const account = { provider: "stripe" as const, keys: { secretKey: secretKey!, sandbox } };
+  const accepted = await checkAccount(account, { urls: paymentApiUrls() });
   if (accepted === false) return { errors: { secretKey: `Stripe didn't accept this ${sandbox ? "test" : "live"} key.` } };
   const key = encryptionKey();
-  const saved = await platformSetting(await getStore(), "stripe", { fresh: true });
+  const store = await getStore();
+  const refusal = await keysRefusal({ store, encryptionKey: key, urls: paymentApiUrls() }, account);
+  if (refusal && formData.get("anyway") !== "on") return { message: refusal, errors: { anyway: "To save them all the same, paste them again and tick this." } };
+  const saved = await platformSetting(store, "stripe", { fresh: true });
+  const otherMode = Boolean(saved && saved.value.sandbox !== sandbox);
+  const kept = otherMode || refusal ? null : (saved?.value.webhookSecretEncrypted ?? null);
   await save(
     "stripe",
     {
       secretKeyEncrypted: encryptSetting("stripe", secretKey!, key),
-      webhookSecretEncrypted: webhookSecret ? encryptSetting("stripe", webhookSecret, key) : (saved?.value.webhookSecretEncrypted ?? null),
+      webhookSecretEncrypted: webhookSecret ? encryptSetting("stripe", webhookSecret, key) : kept,
       sandbox,
     },
     admin,
+    refusal ? { summary: "Saved the Yallapp's Stripe account setting anyway: the keys don't know the automatic renewals going now" } : {},
   );
-  const noSecret = !webhookSecret && !saved?.value.webhookSecretEncrypted ? " Add the webhook's signing secret too: without it, renewals are found by the hourly check only." : "";
+  const noSecret =
+    webhookSecret || kept
+      ? ""
+      : `${saved?.value.webhookSecretEncrypted ? ` The signing secret saved ${otherMode ? `was the ${sandbox ? "live" : "test"} webhook's` : "before isn't kept with other keys"}.` : ""} Add the ${sandbox ? "test" : "live"} webhook's signing secret too: without it, renewals are found by the hourly check only.`;
   return { ok: true, message: `${accepted ? "Stripe account saved" : "Saved. Stripe couldn't be reached to check the key"} (${sandbox ? "test" : "live"} mode).${noSecret}` };
 }
 
-/** 291.3 Yallapp's own PayPal REST app: client ID and secret (sandbox or live), and the webhook's ID. An empty webhook ID keeps the one saved. */
+/**
+ * 291.3 Yallapp's own PayPal REST app: client ID and secret (sandbox or
+ * live), and the webhook's ID. An empty webhook ID keeps the one saved,
+ * 291.12 unless it was another app's or the other mode's. Another account's
+ * keys are refused as Stripe's are while clients renew through this one.
+ */
 export async function savePaypalSettingAction(_: FormState, formData: FormData): Promise<FormState> {
   const admin = await requireAdmin("payments.manage");
   const clientId = pastedKey(formData, "clientId");
@@ -409,13 +431,44 @@ export async function savePaypalSettingAction(_: FormState, formData: FormData):
   if (!secret) errors.secret = "Paste the app's secret.";
   if (webhookId && !/^[A-Z0-9]{8,40}$/i.test(webhookId)) errors.webhookId = "Paste the webhook's ID, like 8PT597110X687430LKGECATA.";
   if (Object.keys(errors).length) return { errors, values };
-  const accepted = await checkAccount({ provider: "paypal", keys: { clientId: clientId!, secret: secret!, sandbox } }, { urls: paymentApiUrls() });
+  const account = { provider: "paypal" as const, keys: { clientId: clientId!, secret: secret!, sandbox } };
+  const accepted = await checkAccount(account, { urls: paymentApiUrls() });
   if (accepted === false) return { errors: { secret: `PayPal didn't accept this ${sandbox ? "sandbox" : "live"} client ID and secret.` }, values };
-  const saved = await platformSetting(await getStore(), "paypal", { fresh: true });
-  const keptWebhook = webhookId || saved?.value.webhookId || null;
-  await save("paypal", { clientId: clientId!, secretEncrypted: encryptSetting("paypal", secret!, encryptionKey()), sandbox, webhookId: keptWebhook }, admin);
-  const noWebhook = keptWebhook ? "" : " Add the webhook's ID too: without it, renewals are found by the hourly check only.";
+  const key = encryptionKey();
+  const store = await getStore();
+  const refusal = await keysRefusal({ store, encryptionKey: key, urls: paymentApiUrls() }, account);
+  if (refusal && formData.get("anyway") !== "on") return { message: refusal, errors: { anyway: "To save them all the same, paste the secret again and tick this." }, values };
+  const saved = await platformSetting(store, "paypal", { fresh: true });
+  const otherApp = Boolean(saved && (saved.value.sandbox !== sandbox || saved.value.clientId !== clientId));
+  // The field shows the saved ID: left as it was, it's the other app's.
+  const typed = otherApp && webhookId === saved?.value.webhookId ? "" : webhookId;
+  const keptWebhook = typed || (otherApp ? null : saved?.value.webhookId) || null;
+  await save(
+    "paypal",
+    { clientId: clientId!, secretEncrypted: encryptSetting("paypal", secret!, key), sandbox, webhookId: keptWebhook },
+    admin,
+    refusal ? { summary: "Saved the Yallapp's PayPal account setting anyway: the keys don't know the automatic renewals going now" } : {},
+  );
+  const noWebhook = keptWebhook
+    ? ""
+    : `${otherApp && saved?.value.webhookId ? " The webhook ID saved was the other app's." : ""} Add this app's webhook ID too: without it, renewals are found by the hourly check only.`;
   return { ok: true, message: `${accepted ? "PayPal account saved" : "Saved. PayPal couldn't be reached to check the keys"}.${noWebhook}`, values: { ...values, webhookId: keptWebhook ?? "" } };
+}
+
+/** 291.12 The accounts that can pay while an account of Yallapp's has test keys: one email a line; empty: nobody. */
+export async function savePaymentTestersAction(_: FormState, formData: FormData): Promise<FormState> {
+  const admin = await requireAdmin("payments.manage");
+  const values = { emails: str(formData, "emails") };
+  const read = readPaymentTesters(values.emails);
+  if (!read.ok) return { errors: { emails: read.error }, values };
+  await save("paymentTesters", read.emails.length ? { emails: read.emails } : null, admin);
+  revalidatePath("/dashboard", "layout");
+  const n = read.emails.length;
+  return {
+    ok: true,
+    message: n ? `Saved. ${n === 1 ? "This account" : `These ${n} accounts`} can pay with test keys.` : "Saved. Nobody can pay with test keys.",
+    values: { emails: read.emails.join("\n") },
+  };
 }
 
 /** 37 "Test connection": a call that changes nothing, with the saved keys of one of Yallapp's accounts. */

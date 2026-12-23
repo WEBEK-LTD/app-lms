@@ -375,6 +375,12 @@ export type ClaimResult = { ok: true; activation: Activation } | { ok: false; ex
 export type UserPatch = Partial<Pick<User, "name" | "passwordHash" | "sessionVersion" | "lastSignInAt" | "language" | "emailVerifiedAt">>;
 export type ClientPatch = Partial<Pick<Client, "whatsapp" | "siteUrl" | "status" | "paymentNote" | "activatedAt" | "country" | "accountManagerId" | "teamNote" | "agencyId">>;
 export type LicensePatch = Partial<Pick<License, "plan" | "expiresAt" | "keyHash" | "keyEncrypted" | "keyLast4" | "nextPlan" | "nextPlanAt">>;
+/** 291.12 A license as it was read: a change worked out from it is written only while these are still so. */
+export type LicenseRead = Pick<License, "id" | "plan" | "expiresAt" | "nextPlan" | "nextPlanAt">;
+/** 291.12 A storage pack given with a payment: a new one, or a renewed one's new end. */
+export type PackChange = { create: StoragePack } | { id: string; patch: StoragePackPatch };
+/** 291.12 What a payment's time did: added now, added before (by an earlier try), or nothing since what it was worked out from changed meanwhile (read it again). */
+export type TimeGiven = "given" | "before" | "changed";
 export type AppPatch = Partial<Omit<App, "id" | "clientId" | "createdAt" | SigningKeyColumn>>;
 
 /**
@@ -491,16 +497,19 @@ export interface DataStore {
    * 92.5 A client's plan paid from the agency's balance, at once: the paid
    * payment and its line (negative), only while the balance in its currency
    * covers it. False, and nothing saved, when it doesn't. Two at the same
-   * moment never take the balance below zero.
+   * moment never take the balance below zero. 291.12 With `saleId`, the
+   * client's sale it pays for is started by it in the same step: false when
+   * it isn't paid, or was started already. No `entry`: it costs the agency
+   * nothing.
    */
-  payFromAgencyBalance(entry: AgencyLedgerEntry, payment: PlanPayment): Promise<boolean>;
+  payFromAgencyBalance(entry: AgencyLedgerEntry | null, payment: PlanPayment, saleId?: string): Promise<boolean>;
   // 92.6 Clients' plans paid to their agency, at its price.
   createAgencySale(sale: AgencySale): Promise<void>;
   getAgencySale(id: string): Promise<AgencySale | null>;
   /** A card payment's sale, by its link token's hash. */
   getAgencySaleByToken(tokenHash: string): Promise<AgencySale | null>;
-  /** Newest first. */
-  listAgencySales(input: { agencyId?: string; clientId?: string; appId?: string; limit: number }): Promise<AgencySale[]>;
+  /** Newest first; 291.12 by status and when they started, for the pending-payments check. */
+  listAgencySales(input: { agencyId?: string; clientId?: string; appId?: string; status?: AgencySale["status"]; startedAfter?: Date; startedBefore?: Date; limit: number }): Promise<AgencySale[]>;
   /** A pending sale turns paid, cancelled or failed once; false when it isn't pending any more. */
   settleAgencySale(id: string, patch: { status: "paid" | "cancelled" | "failed"; paymentId?: string | null; confirmedBy?: string | null }, now: Date): Promise<boolean>;
   /** A paid sale's plan started with the agency's part (`planPaymentId`), once; false when it isn't paid or started already. */
@@ -531,6 +540,17 @@ export interface DataStore {
   listLicensesByClient(clientId: string): Promise<License[]>;
   getLicenseByHash(keyHash: string): Promise<License | null>;
   updateLicense(id: string, patch: LicensePatch, now: Date): Promise<void>;
+  /** 291.12 The same, only while its plan, end and waiting plan are still as they were read; false when something changed them meanwhile (nothing is written). */
+  changeLicense(read: LicenseRead, patch: LicensePatch, now: Date): Promise<boolean>;
+  /**
+   * 291.12 Adds a paid payment's period to its app's license (or makes the
+   * license), with the storage packs it pays for, and marks the payment as
+   * added (`givenAt`), in one step: "given" once per payment, "before" when it
+   * was added already, "changed" when the license isn't as it was read any
+   * more (or was made meanwhile, or the account's first app was, for a license
+   * without one): nothing is written then, and the caller reads it again.
+   */
+  giveLicenseTime(paymentId: string, change: ({ create: License } | { read: LicenseRead; patch: LicensePatch }) & { packs?: PackChange[] }, now: Date): Promise<TimeGiven>;
   /** 68 Licenses of an app whose end date is after `from` and not after `to` (plans that ended meanwhile). */
   listLicensesEndedBetween(from: Date, to: Date): Promise<License[]>;
   /**
@@ -906,8 +926,22 @@ export interface DataStore {
   setMarketplaceSalesDeleted(input: { ids?: number[]; at: Date | null }): Promise<CatalogOrder[]>;
   createPlanPayment(payment: PlanPayment): Promise<void>;
   getPlanPaymentByToken(tokenHash: string): Promise<PlanPayment | null>;
-  /** Pending to paid, once: false when it was no longer pending. 291.11 One deleted while the client was still paying is back: it's real. */
+  /**
+   * Pending to paid, once: false when it was no longer pending. 291.11 One
+   * deleted while the client was still paying is back: it's real. 291.12 What
+   * it paid for is then to deliver (`undeliveredSince`), until finishPlanDelivery.
+   */
   payPlanPayment(id: string, paymentId: string, now: Date): Promise<boolean>;
+  /** 291.12 Takes up a paid payment's delivery that started before `startedBefore` and never finished: true for one caller, which delivers it now. */
+  claimPlanDelivery(id: string, now: Date, startedBefore: Date): Promise<boolean>;
+  /** 291.12 Everything the payment paid for was given. */
+  finishPlanDelivery(id: string): Promise<void>;
+  /**
+   * 291.12 Payments paid after `paidAfter` whose delivery started before
+   * `startedBefore` and never finished, the ones our team deleted too (the
+   * money is real): longest waiting first.
+   */
+  listUndeliveredPlanPayments(input: { paidAfter: Date; startedBefore: Date; limit: number }): Promise<PlanPayment[]>;
   /** Pending to failed. */
   failPlanPayment(id: string): Promise<void>;
   /**
@@ -928,6 +962,13 @@ export interface DataStore {
    * `checkedBefore` (their `updatedAt`): oldest check first.
    */
   listYallappSubscriptionsDue(input: { endedBefore: Date; checkedBefore: Date; limit: number }): Promise<YallappSubscription[]>;
+  /**
+   * 291.12 Subscriptions that still renew though they were to stop: asked
+   * before `askedBefore`, the longest waiting first; and before them the ones
+   * nobody asked yet (the server stopped just before) while the account is
+   * suspended, or their app is deleted or in another account.
+   */
+  listYallappSubscriptionsToStop(input: { askedBefore: Date; limit: number }): Promise<YallappSubscription[]>;
   /** 291 Active subscriptions not stopped, of these months, whose paid period ends between `from` and `to`: soonest first. */
   listYallappSubscriptionsRenewing(input: { from: Date; to: Date; months: number[]; limit: number }): Promise<YallappSubscription[]>;
   /** Newest first; one client's, one app's, or everyone's. */
@@ -2000,7 +2041,8 @@ export interface DataStore {
    * 80.3 Payments still pending (orders, plan payments, donations) that were
    * started between `startedAfter` and `startedBefore` and last asked about
    * `checkedBefore` or earlier (or never), with their provider's reference;
-   * oldest first.
+   * 291.12 the ones never asked about first (oldest first), then the one
+   * asked longest ago: a new payment never waits behind many old ones.
    */
   listPendingPayments(query: { startedAfter: Date; startedBefore: Date; checkedBefore: Date; limit: number }): Promise<PendingPayment[]>;
   /** 80.3 Notes that the provider was just asked about this pending payment. */
@@ -2055,8 +2097,12 @@ export interface DataStore {
   claimCouponRedemption(redemption: CouponRedemption, limits: CouponClaimLimits, payment?: PlanPayment): Promise<boolean>;
   /** Moves a pending redemption (by its plan payment) to redeemed or failed. */
   settleCouponRedemption(paymentId: string, status: "redeemed" | "failed", now: Date): Promise<void>;
-  /** Newest first: a coupon's, a client's, or both. 291.11 Never the use of a payment our team deleted (its use is free again). */
-  listCouponRedemptions(input: { couponId?: string; clientId?: string }): Promise<CouponRedemption[]>;
+  /**
+   * Newest first: a coupon's, a client's, or both. 291.11 Without the uses of
+   * payments our team deleted (those uses are free again); `deleted: "with"`
+   * has them too, for what was bought: receipts, contracts, websites owed.
+   */
+  listCouponRedemptions(input: { couponId?: string; clientId?: string; deleted?: "with" }): Promise<CouponRedemption[]>;
 
   // 11.8 Announcements
   createAnnouncement(announcement: Announcement): Promise<void>;
@@ -2189,12 +2235,16 @@ export interface DataStore {
   /** An app's packs, the latest ending first. */
   listStoragePacks(appId: string): Promise<StoragePack[]>;
   updateStoragePack(id: string, patch: StoragePackPatch): Promise<void>;
+  /** 291.12 The packs of a storage payment, in one step with its mark (`givenAt`): false when they were given before. */
+  giveStoragePacks(paymentId: string, packs: PackChange[], now: Date): Promise<boolean>;
   deleteStoragePack(appId: string, id: string): Promise<void>;
   /** Packs of every app that ended before `now` and whose end the owner wasn't told of yet. */
   listEndedStoragePacks(now: Date, limit: number): Promise<StoragePack[]>;
 
   // 133 Add-ons each app has (lib/addons)
   createAppAddon(addon: AppAddon): Promise<void>;
+  /** 291.12 A paid payment's period added to an add-on (or the add-on made), once per payment, as giveLicenseTime. */
+  giveAddonTime(paymentId: string, change: { create: AppAddon } | { read: Pick<AppAddon, "id" | "activeUntil" | "status">; patch: AppAddonPatch }, now: Date): Promise<TimeGiven>;
   getAppAddon(id: string): Promise<AppAddon | null>;
   /**
    * Add-ons, newest first: an app's or an account's, of one add-on, with a
@@ -2222,6 +2272,8 @@ export interface DataStore {
   listYallaEntitlements(filter: { clientId?: string; endingBefore?: Date; limit?: number }): Promise<YallaEntitlement[]>;
   /** Saves an account's product (one row per account and product: an existing one is replaced). */
   saveYallaEntitlement(entitlement: YallaEntitlement): Promise<void>;
+  /** 291.12 A paid payment's period added to the account's products, once per payment, as giveLicenseTime. `read`: the product's row the new one was worked out from, null when it had none. */
+  giveYallaTime(paymentId: string, changes: { read: Pick<YallaEntitlement, "id" | "activeUntil"> | null; next: YallaEntitlement }[], now: Date): Promise<TimeGiven>;
   /** 251 A code's sites (a row per product and site), the oldest first. */
   listYallaCodeSites(codeId: string): Promise<YallaCodeSite[]>;
   /**
@@ -2580,8 +2632,9 @@ export interface DataStore {
   updateAppMoveRequest(id: string, from: AppMoveStatus, patch: Partial<Pick<AppMoveRequest, "status" | "closedAt" | "closedBy" | "resultAppId" | "note">>): Promise<boolean>;
   /**
    * The app goes to another account with the rows of it that name their
-   * account: its license and storage packs, builds, publishing requests,
-   * owner notices and errors. Plan payments stay with whoever paid them.
+   * account: its license, storage packs, add-ons and Prime gift, builds,
+   * publishing requests, owner notices and errors. Plan payments stay with
+   * whoever paid them.
    */
   moveAppToClient(appId: string, toClientId: string, now: Date): Promise<void>;
   /**
@@ -3042,8 +3095,8 @@ export interface DataStore {
   createTemplateOrder(order: TemplateOrder): Promise<void>;
   getTemplateOrder(id: string): Promise<TemplateOrder | null>;
   getTemplateOrderByToken(tokenHash: string): Promise<TemplateOrder | null>;
-  /** Newest first; by buyer, designer, template, licence or status. */
-  listTemplateOrders(filter: { clientId?: string; designerId?: string; templateId?: string; licenceId?: string; status?: TemplateOrderStatus }): Promise<TemplateOrder[]>;
+  /** Newest first; by buyer, designer, template, licence or status; 291.12 by when they started, and `undelivered`: only those whose licence wasn't given (for the pending-payments check). */
+  listTemplateOrders(filter: { clientId?: string; designerId?: string; templateId?: string; licenceId?: string; status?: TemplateOrderStatus; undelivered?: boolean; startedAfter?: Date; startedBefore?: Date }): Promise<TemplateOrder[]>;
   /** Paid only while it is pending (the gateway's webhook and the buyer's return arriving together: one wins). False otherwise. */
   payTemplateOrder(id: string, paymentId: string | null, now: Date): Promise<boolean>;
   /** Failed only while it is pending. */

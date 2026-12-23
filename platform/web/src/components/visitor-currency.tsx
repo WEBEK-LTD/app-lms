@@ -108,7 +108,7 @@ export function VisitorPrice({ usd, about, className }: { usd: number; about: st
 export interface CurrencyWords {
   /** "Currency". */
   label: string;
-  /** "Charged in US dollars. Stripe shows the amount in your currency at checkout." */
+  /** "Charged in US dollars. Stripe can show the amount in your currency at checkout." */
   usd: string;
   /** "About, at today's rate. …": any other currency, pounds included. */
   other: string;

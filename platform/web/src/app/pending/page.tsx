@@ -74,7 +74,7 @@ export default async function PendingPage({ searchParams }: PageProps<"/pending"
   const deletionOpen = Boolean(await store.getOpenAccountDeletionRequest(context.client.id));
   // 52 Yallapp's gateway for plans (Kashier, in pounds); prices in the client's currency.
   // 60 Only the owner pays; someone on their team sees the state.
-  const yallappAccount = suspended || !contextCan(context, "billing") ? null : await yallappPlanAccount(store, encryptionKey());
+  const yallappAccount = suspended || !contextCan(context, "billing") ? null : await yallappPlanAccount(store, encryptionKey(), context.user);
   const payable = yallappAccount ? cardPlanOptions(await getPlans(store), await getSwitches(store), yallappAccount.provider, await priceView(store, context.client)) : [];
   const whatsapp = `${contact.whatsappUrl}?text=${encodeURIComponent(
     suspended ? t("overview.whatsappSuspended", { email: user.email }) : t("overview.whatsappConfirm", { email: user.email }),

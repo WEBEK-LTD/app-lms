@@ -10,7 +10,7 @@ import { appUrl, encryptionKey, paymentApiUrls } from "../env";
 import { refreshSitesSoon } from "../license/refresh-soon";
 import { pushPlanPayment } from "../owner/push";
 import { pushOwnerSafely } from "../owner/push-env";
-import { settlePlanRecord } from "../payments/settle";
+import { settleOtherPurchase, settlePlanRecord } from "../payments/settle";
 import { getPlans, yallappAccountFor } from "../settings/platform";
 import { sendPlanPaidMail } from "./plan-mail";
 import { deliverPaidPlanPayment, type DeliveredPlanPayment } from "./plan-payment";
@@ -21,7 +21,8 @@ import { renewalDate, renewalsUrl, type SubscriptionDeps, type YallappWebhookDep
  * 291.4 What the subscriptions need on the server: delivering a renewal as
  * a card payment is delivered, the client's email and phone after it (the
  * renewal email with its receipt, or the add-on's), and 291.6 the email
- * when a renewal fails, with the link to pay it.
+ * when a renewal fails, with the link to pay it: Stripe's page for the
+ * invoice, or our own Plan page where there is none (PayPal).
  */
 
 /** A renewal delivered: the client's email and phone, and the app's WordPress site told at once. Never fails the renewal. */
@@ -44,7 +45,7 @@ async function itemOf(store: DataStore, subscription: YallappSubscription, lang:
   return first?.addon?.name ?? "";
 }
 
-/** 291.6 A failed renewal: the client's email with the gateway's page to pay it. */
+/** 291.6 A failed renewal: the client's email with Stripe's page to pay it, or our Plan page when the gateway has none (PayPal). */
 export async function sendRenewalFailedMail(store: DataStore, subscription: YallappSubscription): Promise<void> {
   const client = await store.getClientById(subscription.clientId);
   const user = client ? await store.getUserById(client.userId) : null;
@@ -90,17 +91,24 @@ export async function sendRenewalSoonMail(store: DataStore, subscription: Yallap
   );
 }
 
+/** Giving a paid renewal and telling its client: no gateway is asked, so 291.12 the frequent job finishes one left half way with it (undelivered.ts). */
+export function renewalDelivery(store: DataStore, now: Date): Required<Pick<SubscriptionDeps, "deliver" | "renewed">> {
+  const key = encryptionKey();
+  return {
+    deliver: (payment) => deliverPaidPlanPayment({ store, now, encryptionKey: key, urls: paymentApiUrls() }, payment),
+    renewed: (payment, outcome) => renewedNotice(store, payment, outcome),
+  };
+}
+
 /** The parts every subscription call shares, without the gateway's account. */
 function baseDeps(store: DataStore): Omit<SubscriptionDeps, "account"> {
-  const key = encryptionKey();
   const now = new Date();
   return {
     store,
     urls: paymentApiUrls(),
     now,
-    encryptionKey: key,
-    deliver: (payment) => deliverPaidPlanPayment({ store, now, encryptionKey: key }, payment),
-    renewed: (payment, outcome) => renewedNotice(store, payment, outcome),
+    encryptionKey: encryptionKey(),
+    ...renewalDelivery(store, now),
     failed: (subscription) => sendRenewalFailedMail(store, subscription),
   };
 }
@@ -111,6 +119,8 @@ export async function yallappWebhookDeps(): Promise<YallappWebhookDeps> {
   return {
     ...baseDeps(store),
     settleFirst: (payment, providerRef) => settlePlanRecord(store, payment, { provider: payment.paymentProvider ?? "stripe", providerRef }),
+    // 291.12 A Studio Market template or a Community course, which its own reference names.
+    settleOther: (reference, sessionId) => settleOtherPurchase(store, reference, { provider: "stripe", providerRef: sessionId }),
   };
 }
 
