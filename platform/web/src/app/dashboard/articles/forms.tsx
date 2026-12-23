@@ -5,6 +5,7 @@ import { useActionState, useId, type ReactNode } from "react";
 import { addArticleCategoryAction, renameArticleCategoryAction, saveArticleAction, saveNewsSettingsAction } from "@/app/actions/articles";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 import { useDashT } from "@/components/dashboard-i18n";
 import { FormActions, FormSection } from "@/components/page-kit";
 
@@ -119,6 +120,7 @@ export function ArticleForm({
                   name="categories"
                   value={c.id}
                   defaultChecked={ticked.has(c.id)}
+                  ref={keepChoice}
                   className="h-4 w-4 accent-midnight"
                 />
                 {c.name}

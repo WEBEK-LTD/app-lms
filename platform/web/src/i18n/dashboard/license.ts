@@ -188,7 +188,8 @@ export const en = {
   opening: "Opening the payment page…",
   activateCoupon: "Activate with the coupon",
   couponCovers: "The coupon covers the whole price, so there's no card payment.",
-  cardOn: "You enter your card on {provider}'s secure page. Your plan starts as soon as the payment is confirmed.",
+  // Under a plan's, an add-on's and a Yalla product's payment, new or renewed.
+  cardOn: "You enter your card on {provider}'s secure page. Your payment counts as soon as it's confirmed.",
   // The website's live activity card.
   showOnSite: "Show my first name and plan on Yallapp's website",
   showOnSiteHint: "Only your first name, the initial of your last name, the plan and your country, for a few weeks. Never your email or phone.",
@@ -513,7 +514,7 @@ export const ar: Messages = {
   opening: "بنفتح صفحة الدفع…",
   activateCoupon: "فعّل بكود الخصم",
   couponCovers: "كود الخصم بيغطي السعر كله، فمش محتاج تدفع بالكارت.",
-  cardOn: "هتكتب بيانات الكارت في صفحة {provider} الآمنة. باقتك هتبدأ أول ما الدفع يتأكد.",
+  cardOn: "هتكتب بيانات الكارت في صفحة {provider} الآمنة. الدفع بيتحسب أول ما يتأكد.",
   showOnSite: "اعرض اسمي الأول وباقتي على موقع Yallapp",
   showOnSiteHint: "اسمك الأول وأول حرف من اسم العيلة والباقة وبلدك بس، لكام أسبوع. عمرنا ما بنعرض إيميلك أو رقم تليفونك.",
   receiptTitle: "الإيصال {number}",
@@ -827,7 +828,7 @@ export const tr: Messages = {
   opening: "Ödeme sayfası açılıyor…",
   activateCoupon: "Kuponla etkinleştir",
   couponCovers: "Kupon tüm fiyatı karşılıyor, bu yüzden kartla ödeme yok.",
-  cardOn: "Kartınızı {provider} güvenli sayfasında girersiniz. Ödeme onaylanır onaylanmaz paketiniz başlar.",
+  cardOn: "Kartınızı {provider} güvenli sayfasında girersiniz. Ödemeniz onaylanır onaylanmaz geçerli olur.",
   showOnSite: "Adımı ve paketimi Yallapp'ın web sitesinde göster",
   showOnSiteHint: "Yalnızca adınız, soyadınızın baş harfi, paket ve ülkeniz, birkaç hafta boyunca. E-postanız veya telefonunuz asla gösterilmez.",
   receiptTitle: "Makbuz {number}",
