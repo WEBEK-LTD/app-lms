@@ -25,6 +25,11 @@
 .yf-rows__tbl td.yf-rm{width:1%}
 .yf-cell-i18n{display:grid;gap:4px;min-width:180px}
 .yf-rows>.yl-btn{margin-top:8px}
+/* fields that follow a switch (data-yf-if) */
+.yl-f.is-off{display:none}
+.yl-f[data-yf-if]{animation:yf-if-in .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes yf-if-in{from{opacity:0;transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.yl-f[data-yf-if]{animation:none}}
 /* images */
 .yf-img{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .yf-img img{max-height:64px;max-width:200px;border-radius:8px;border:1px solid var(--line);background:#fff;padding:4px}

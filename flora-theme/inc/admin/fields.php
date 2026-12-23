@@ -11,6 +11,7 @@
  *   label, desc
  *   options     select/seg/multi: value => label.
  *   unit, min, max, step, placeholder, mono, wide, rows (textarea height)
+ *   if          Key of a toggle: the field stays out of sight until that is on.
  *   cols        rows type: [ [ 'key' => 'name', 'label' => …, 'type' => text|number|select|toggle|time|i18n, 'options' => … ], … ]
  *   render      html type: callable( $f ) that echoes safe HTML.
  *
@@ -59,6 +60,7 @@ function yf_field( array $f ) {
 			'placeholder' => '',
 			'unit'        => '',
 			'wide'        => false,
+			'if'          => '',
 		)
 	);
 	$type = $f['type'];
@@ -72,7 +74,9 @@ function yf_field( array $f ) {
 	$ph   = '' !== $f['placeholder'] ? ' placeholder="' . esc_attr( $f['placeholder'] ) . '"' : '';
 	$aria = ' aria-label="' . esc_attr( $f['label'] ) . '"';
 
-	echo '<div class="yl-f' . ( $wide ? ' wide' : '' ) . '" data-k="' . $k . '">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+	$if   = '' !== $f['if'] ? ' data-yf-if="' . esc_attr( yf_field_id( $f['if'] ) ) . '"' : '';
+
+	echo '<div class="yl-f' . ( $wide ? ' wide' : '' ) . ( '' !== $if && ! yf_on( $f['if'] ) ? ' is-off' : '' ) . '" data-k="' . $k . '"' . $if . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 	if ( 'note' !== $type ) {
 		echo $lb; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 	}

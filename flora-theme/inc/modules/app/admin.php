@@ -66,6 +66,7 @@ function yf_app_admin_view() {
 				'type'  => 'image',
 				/* translators: 1: badge name, 2: language name */
 				'label' => sprintf( __( '%1$s (%2$s)', 'yalla-flora' ), $label, $l['native'] ),
+				'if'    => 'appgallery' === $store ? 'app.appgallery' : '',
 			);
 		}
 	}
@@ -145,9 +146,16 @@ function yf_app_admin_view() {
 									'mono'        => true,
 								),
 								array(
+									'key'   => 'app.appgallery',
+									'type'  => 'toggle',
+									'label' => 'Huawei AppGallery',
+									'desc'  => __( 'Off: the site shows the App Store and Google Play only. Switch it on if your app is in Huawei’s store too; its address and badge fields then appear.', 'yalla-flora' ),
+								),
+								array(
 									'key'         => 'app.appgallery_url',
 									'type'        => 'url',
-									'label'       => __( 'AppGallery address (optional)', 'yalla-flora' ),
+									'if'          => 'app.appgallery',
+									'label'       => __( 'AppGallery address', 'yalla-flora' ),
 									'desc'        => __( 'Huawei phones go there; without it they go to Google Play.', 'yalla-flora' ),
 									'placeholder' => 'https://appgallery.huawei.com/app/…',
 									'mono'        => true,

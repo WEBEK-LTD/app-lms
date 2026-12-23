@@ -33,14 +33,20 @@
     root.querySelectorAll('.yl-f').forEach(function (f) {
       var k = (f.getAttribute('data-k') || f.textContent || '').toLowerCase();
       f.hidden = q.length > 1 && k.indexOf(q) === -1;
-      if (!f.hidden) shown++;
+      if (!f.hidden && !f.classList.contains('is-off')) shown++;
     });
     root.querySelectorAll('.yl-sec').forEach(function (sec) {
       var n = sec.nextElementSibling, any = false;
-      while (n && !n.classList.contains('yl-sec')) { if (n.classList.contains('yl-f') && !n.hidden) any = true; n = n.nextElementSibling; }
+      while (n && !n.classList.contains('yl-sec')) { if (n.classList.contains('yl-f') && !n.hidden && !n.classList.contains('is-off')) any = true; n = n.nextElementSibling; }
       sec.hidden = q.length > 1 && !any;
     });
     var nm = root.querySelector('[data-yl-nomatch]'); if (nm) nm.hidden = shown > 0 || q.length < 2;
+  });
+
+  // Fields that follow a switch: out of sight until it is on.
+  root.addEventListener('change', function (e) {
+    if (!e.target.id || !e.target.classList.contains('yl-tg')) return;
+    root.querySelectorAll('[data-yf-if="' + e.target.id + '"]').forEach(function (f) { f.classList.toggle('is-off', !e.target.checked); });
   });
 
   // Confirmations.

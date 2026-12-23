@@ -8,16 +8,22 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Stores the app can be in, in display order: key => brand name.
+ * Stores the app can be in, in display order: key => brand name. Huawei's
+ * AppGallery is a hidden option: it counts once an administrator switches it
+ * on in Flora Admin › App.
  *
+ * @param bool $all Also the stores that are switched off.
  * @return array<string,string>
  */
-function yf_app_stores() {
-	return array(
-		'ios'        => 'App Store',
-		'android'    => 'Google Play',
-		'appgallery' => 'AppGallery',
+function yf_app_stores( $all = false ) {
+	$out = array(
+		'ios'     => 'App Store',
+		'android' => 'Google Play',
 	);
+	if ( $all || yf_on( 'app.appgallery' ) ) {
+		$out['appgallery'] = 'AppGallery';
+	}
+	return $out;
 }
 
 /**
@@ -32,6 +38,7 @@ function yf_app_defaults( $d ) {
 	$d['app.ios_url']        = '';
 	$d['app.ios_id']         = '';
 	$d['app.android_url']    = '';
+	$d['app.appgallery']     = false;
 	$d['app.appgallery_url'] = '';
 	$d['app.soon_ios']       = false;
 	$d['app.soon_android']   = false;
@@ -41,7 +48,7 @@ function yf_app_defaults( $d ) {
 	$d['app.rating_text']    = '';
 	$d['app.downloads_text'] = '';
 	$d['app.banner']         = false;
-	foreach ( array_keys( yf_app_stores() ) as $store ) {
+	foreach ( array_keys( yf_app_stores( true ) ) as $store ) {
 		$d[ 'app.badge_' . $store ] = 0;
 	}
 	return $d;
@@ -85,7 +92,7 @@ function yf_app_links() {
 		'android'    => yf_app_clean_link( 'app.android_url' ),
 		'appgallery' => yf_app_clean_link( 'app.appgallery_url' ),
 	);
-	foreach ( $all as $store => $url ) {
+	foreach ( array_intersect_key( $all, yf_app_stores() ) as $store => $url ) {
 		if ( '' !== $url ) {
 			$out[ $store ] = $url;
 		}

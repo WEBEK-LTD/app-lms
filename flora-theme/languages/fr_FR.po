@@ -13967,3 +13967,9 @@ msgstr "Afficher la section application sur la page d’accueil"
 
 msgid "Switched off, it stays on the /app page and on the pages where you placed it."
 msgstr "Désactivée, elle reste sur la page /app et sur les pages où vous l’avez placée."
+
+msgid "AppGallery address"
+msgstr "Adresse AppGallery"
+
+msgid "Off: the site shows the App Store and Google Play only. Switch it on if your app is in Huawei’s store too; its address and badge fields then appear."
+msgstr "Désactivé : le site n’affiche que l’App Store et Google Play. Activez-le si votre application est aussi dans le store de Huawei ; les champs de son adresse et de son badge apparaissent alors."
