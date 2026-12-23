@@ -924,6 +924,8 @@ export async function savePublishingAction(_: FormState, formData: FormData): Pr
     else {
       patch.googlePlayKeyEncrypted = encrypt(parsed.data.json, key, keyContext.googlePlay(app.id));
       patch.googlePlayClientEmail = parsed.data.clientEmail;
+      // 283.9 What Google said was about the key before this one.
+      if (app.rollout?.playKeyWait) patch.rollout = { ...app.rollout, playKeyWait: null };
     }
   }
 

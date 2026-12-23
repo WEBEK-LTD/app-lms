@@ -15,6 +15,7 @@ import { requireClient } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { appPlan } from "@/lib/entitlements";
 import { hasFeature } from "@/lib/plans";
+import { onGooglePlay, PLAY_CHECK_TEXT, playAutoState, playKeyWait } from "@/lib/publishing/play-auto";
 import { appPublishingEmail } from "@/lib/publishing/service";
 import {
   APP_STORE_CATEGORIES,
@@ -36,6 +37,7 @@ import {
 import { kindOf, suggestedCategories, wordsOf } from "@/lib/app/kinds";
 import { reviewNotesFor, suggestedReviewNotes } from "@/lib/publishing/review-notes";
 import { ChecklistForm, ListingForm } from "./forms";
+import { PlayAuto } from "./play-auto";
 import { ReadySection } from "./ready";
 import { ReviewSection } from "./review-section";
 import { StoreLinks } from "./store-links";
@@ -169,6 +171,18 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
     </KitCallout>
   );
 
+  // 283.7 Google Play connected once, then every build goes there by itself, whoever published the app.
+  const keyWait = playKeyWait(app);
+  const playAuto = (
+    <PlayAuto
+      state={playAutoState(app, request)}
+      account={app.googlePlayClientEmail}
+      managed={app.publishingMode === "managed"}
+      released={onGooglePlay(app, request)}
+      wait={keyWait ? PLAY_CHECK_TEXT[keyWait] : null}
+    />
+  );
+
   const passwords = (
     <KitCallout icon="lock">{richText(t("publishing.passwords"), { email: () => <bdi dir="ltr">{teamEmail}</bdi> })}</KitCallout>
   );
@@ -242,6 +256,7 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
             </ol>
           </KitFold>
         </KitHero>
+        {playAuto}
         <ReviewSection app={app} text={text} managed={false} delivery={deliveryNotes} />
         <ReadySection items={readiness({ app, listing: null, ios: hasFeature(current, "ios"), managed: false, platformUrl: appUrl() })} text={text} />
         <form action={choosePublishingModeAction}>
@@ -478,6 +493,8 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
         <ChecklistForm steps={steps} firebaseBy={request.firebaseBy} yallappFirebase={usesYallappFirebase(app)} />
         {passwords}
       </KitSection>
+
+      {playAuto}
 
       <KitSection
         titleId="h-listing"

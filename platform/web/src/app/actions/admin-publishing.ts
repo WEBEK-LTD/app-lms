@@ -6,9 +6,12 @@ import { appLabel } from "@/lib/app/label";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { ensureDownloadSlug } from "@/lib/download-page/slug";
+import { encryptionKey } from "@/lib/env";
 import type { PublishingRequest, PublishingStatus, PublishingStore, RejectionReason } from "@/lib/data/types";
 import type { FormState } from "@/lib/forms";
 import { notifyPublishingStatus } from "@/lib/publishing/service";
+import { changePlayKey } from "@/lib/publishing/play-connect";
+import { playWait, sentByHand } from "@/lib/publishing/play-uploads";
 import { iosSideEnded } from "@/lib/publishing/review-mode";
 import { isMoreStore, PUBLISHING_STATUS_LABEL, requestStores, STORE_TITLE, trackChangeProblems, trackOf } from "@/lib/publishing/steps";
 import { noteMilestones } from "@/lib/milestones/record";
@@ -112,4 +115,50 @@ export async function savePublishingTeamNotesAction(_: FormState, formData: Form
   });
   revalidatePath("/admin/publishing");
   return { ok: true, message: "Notes saved.", values: { teamNotes } };
+}
+
+/**
+ * 283.9 The Google Play key of an app our team publishes, made for that app
+ * only: saved after Google checked it, checked again, or removed. With it
+ * every new version goes to Google Play by itself.
+ */
+export async function connectPlayForAppAction(_: FormState, formData: FormData): Promise<FormState> {
+  const { admin, store, request } = await requestFrom(formData);
+  const app = request ? await store.getAppById(request.appId) : null;
+  if (!request || !app || request.mode !== "managed") return { message: "This app's publishing request isn't open any more." };
+  const { result, change, answered } = await changePlayKey({ store, key: encryptionKey(), now: new Date(), fetcher: fetch }, app, formData);
+  if (change) {
+    await recordAudit({ actor: admin, action: "publishing.status", target: { type: "app", id: app.id }, clientId: request.clientId, summary: `${change.summary} (${appLabel(app)})`, before: change.before, after: change.after });
+  }
+  if (change || answered) {
+    revalidatePath("/admin/publishing");
+    revalidatePath("/dashboard", "layout");
+  }
+  return result;
+}
+
+/** 283.11 The team sent this version to Google's review by hand: it leaves the list, and the build reads as uploaded, to the client too. */
+export async function markPlaySentAction(_: FormState, formData: FormData): Promise<FormState> {
+  const { admin, store, request } = await requestFrom(formData);
+  const buildId = String(formData.get("buildId") ?? "");
+  const app = request ? await store.getAppById(request.appId) : null;
+  const build = ID.test(buildId) ? await store.getBuild(buildId) : null;
+  if (!request || !app || request.mode !== "managed" || !build || build.appId !== app.id || !playWait(build)) return { message: "This version isn't waiting any more. Open the page again." };
+  const now = new Date();
+  const sent = sentByHand(build);
+  await store.updateBuild(build.id, sent, now);
+  await recordAudit({
+    actor: admin,
+    action: "publishing.status",
+    target: { type: "app", id: app.id },
+    clientId: request.clientId,
+    summary: `Google Play: sent version ${build.versionName} by hand (${appLabel(app)})`,
+    before: { build: build.number, upload: build.stages.upload_play, play: build.release?.play ?? null },
+    after: { build: build.number, upload: sent.stages.upload_play, play: sent.release?.play ?? null },
+  });
+  // 78 It may be the client's first upload to a store.
+  await noteMilestones(store, request.clientId, now);
+  revalidatePath("/admin/publishing");
+  revalidatePath("/dashboard", "layout");
+  return { ok: true, message: `Version ${build.versionName} is marked as sent.` };
 }

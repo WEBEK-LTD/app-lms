@@ -3,7 +3,7 @@ import Link from "@/app/admin/link";
 import type { ReactNode } from "react";
 import { CopyButton } from "@/components/copy-button";
 import { Icon } from "@/components/icon";
-import { Badge, formatDate, formatDateTime } from "@/components/ui";
+import { Badge, btn, formatDate, formatDateTime } from "@/components/ui";
 import { appLabel } from "@/lib/app/label";
 import { appPlanActive } from "@/lib/license/status";
 import { appTypeName } from "@/lib/app/kinds";
@@ -43,7 +43,11 @@ import {
   trackOf,
 } from "@/lib/publishing/steps";
 import { SmtpMissingNotice } from "../smtp-notice";
-import { TeamNotesForm, TrackForm } from "./forms";
+import { PlayKeyForm, PlaySentForm, TeamNotesForm, TrackForm } from "./forms";
+import { causeText } from "@/lib/builds/failures";
+import { adminFileHref } from "@/lib/files";
+import { onGooglePlay, PLAY_CHECK_TEXT, playKeyWait } from "@/lib/publishing/play-auto";
+import { teamSendsPlay, versionsWaiting, type PlayWait } from "@/lib/publishing/play-uploads";
 import { usesYallappFirebase } from "@/lib/firebase/mode";
 import { AdminTitle } from "@/app/admin/title";
 import { EmptyRow, tabClass, tabsBox } from "@/app/admin/kit";
@@ -86,6 +90,19 @@ export default async function PublishingQueuePage({ searchParams }: PageProps<"/
   const paidApps = new Set((await Promise.all(all.map(async (r) => ((await appPlanActive(store, { id: r.appId, clientId: r.clientId }, now)) ? r.appId : null)))).filter((id): id is string => id !== null));
   const waiting = (r: PublishingRequest) => !paidApps.has(r.appId) && !isLiveEverywhere(r);
   const inProgress = (r: PublishingRequest) => !isLiveEverywhere(r) && !waiting(r);
+  // 283.11 The versions that need the team's hands on Google Play, the longest waiting first.
+  const appOf = new Map(everyApp.map((app) => [app.id, app]));
+  const byHand: WaitingVersion[] = (
+    await Promise.all(
+      all.map(async (request) => {
+        const app = appOf.get(request.appId);
+        if (!app || !paidApps.has(app.id) || !teamSendsPlay(app, request)) return [];
+        return versionsWaiting(await store.listBuildsByApp(app.id, 20, "all")).map(({ build, wait }) => ({ app, build, wait }));
+      }),
+    )
+  )
+    .flat()
+    .sort((a, b) => (a.build.finishedAt ?? a.build.createdAt).getTime() - (b.build.finishedAt ?? b.build.createdAt).getTime());
   const requests = all.filter((r) => (tab === "all" ? true : tab === "live" ? isLiveEverywhere(r) : tab === "unpaid" ? waiting(r) : inProgress(r)));
   const rows = await Promise.all(
     requests.map(async (request) => {
@@ -135,6 +152,8 @@ export default async function PublishingQueuePage({ searchParams }: PageProps<"/
           </li>
         ))}
       </ul>
+
+      {byHand.length ? <WaitingVersions versions={byHand} mayManage={mayManage} href={(app) => href({ show: "all", app })} /> : null}
 
       <nav aria-label="Show" className={tabsBox}>
         {TABS.map((t) => (
@@ -249,6 +268,71 @@ export default async function PublishingQueuePage({ searchParams }: PageProps<"/
   );
 }
 
+interface WaitingVersion {
+  app: App;
+  build: Build;
+  wait: PlayWait;
+}
+
+/** 283.11 The versions that need the team on Google Play: why, how the client wants it out, its file, and one press once it's sent. */
+function WaitingVersions({ versions, mayManage, href }: { versions: WaitingVersion[]; mayManage: boolean; href: (appId: string) => string }) {
+  const why = ({ app, build, wait }: WaitingVersion) =>
+    wait === "draft"
+      ? "On Google Play as a draft: send it to review in Play Console."
+      : wait === "failed"
+        ? `The upload failed. ${(build.failure?.stage === "upload_play" ? causeText(build.failure)?.text : null) ?? "Google Play didn't take it: the build's output says why."}`
+        : app.googlePlayKeyEncrypted
+          ? "Made before the app had its key: upload it, or start a new build."
+          : "No Google Play key yet: upload it by hand.";
+  const share = (build: Build) => {
+    const rollout = build.release?.androidRollout;
+    if (rollout === null) return "Internal testing only, as the client chose";
+    return rollout !== undefined && rollout < 1 ? `To ${Math.round(rollout * 100)}% of users first, as the client chose` : null;
+  };
+  return (
+    <section aria-labelledby="h-play-by-hand" className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-5 sm:p-6" data-play-by-hand="">
+      <div className="flex flex-col gap-1">
+        <h2 id="h-play-by-hand" className="m-0 text-[19px] font-bold">
+          To send on Google Play <Badge tone="warn">{versions.length}</Badge>
+        </h2>
+        <p className="m-0 text-sm text-muted">
+          New versions that didn&apos;t go by themselves. In the client&apos;s Play Console: Production › Create new release, upload the file, send it to review. Connect an app&apos;s key and its next versions go by themselves.
+        </p>
+      </div>
+      <ul className="m-0 flex list-none flex-col p-0">
+        {versions.map((v) => {
+          const name = appLabel(v.app);
+          const variant = v.build.variant ?? "app";
+          const released = share(v.build);
+          return (
+            <li key={v.build.id} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line-soft py-3.5 text-sm" data-play-wait={v.wait}>
+              <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-0.5">
+                <span className="font-bold">
+                  <Link href={href(v.app.id)}>{name}</Link>
+                  {variant === "app" ? null : ` (${variant} app)`} · {v.build.versionName} ({v.build.versionCode})
+                </span>
+                <span className="text-muted">{why(v)}</span>
+                <span className="text-xs text-muted">
+                  Ready since {formatDateTime(v.build.finishedAt ?? v.build.createdAt)}
+                  {released ? ` · ${released}` : ""}
+                </span>
+              </div>
+              <div className="flex flex-wrap items-start gap-2">
+                {v.wait === "draft" ? null : (
+                  <a href={adminFileHref(v.build.id, "aab")} className={`${btn.secondary} h-9 px-3.5 text-sm`}>
+                    Download the file<span className="sr-only"> ({name}, {v.build.versionName})</span>
+                  </a>
+                )}
+                {mayManage ? <PlaySentForm appId={v.app.id} buildId={v.build.id} name={name} version={v.build.versionName} /> : null}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 /**
  * 104.8.3 Yallapp Courier's own listing, published from Yallapp's own store
  * accounts: the reviewers' sign-in and notes, in English, for both stores
@@ -322,6 +406,7 @@ function RequestDetail({
   const words = ACCOUNT_STEP_TEXT.en;
   const progress = app ? checklistProgress(request, app) : { done: 0, total: 0, complete: false };
   const missing = app ? listingMissing(app, request.listing) : [];
+  const keyWait = app ? playKeyWait(app) : null;
   const name = appLabel(app);
   return (
     <section aria-label={`${name} (${user?.name ?? "Unknown client"})`} className="flex flex-col gap-5 rounded-2xl border border-line bg-white p-5 sm:p-6">
@@ -456,6 +541,16 @@ function RequestDetail({
                   disabled={!mayManage}
                   current={{ status: track.status, note: track.note ?? "", storeUrl: track.storeUrl ?? "", rejection: track.rejection ?? "" }}
                 />
+                {which === "android" && app ? (
+                  <PlayKeyForm
+                    appId={request.appId}
+                    account={app.googlePlayKeyEncrypted ? (app.googlePlayClientEmail ?? "saved") : null}
+                    wait={keyWait ? PLAY_CHECK_TEXT[keyWait] : null}
+                    packageName={app.androidPackage}
+                    due={onGooglePlay(app, request)}
+                    disabled={!mayManage}
+                  />
+                ) : null}
                 {track.checkedAt && track.storeState ? (
                   <p className="m-0 text-xs text-muted">
                     App Store Connect: {track.storeState} · read {formatDateTime(track.checkedAt)}

@@ -147,6 +147,11 @@ test("the client works through the checklist and the listing details", async () 
   await expect(steps.getByText("An organisation needs a D-U-N-S number")).toBeVisible();
   await expect(steps.getByRole("link", { name: /Google Play Console sign-up/ })).toHaveAttribute("href", "https://play.google.com/console/signup");
   await expect(own.locator("body")).not.toContainText(/password:/i);
+  // 283.9 Our team publishes it, so our team connects Google Play too: nothing for the client to make or upload.
+  const auto = own.getByRole("region", { name: "Automatic updates on Google Play" });
+  await expect(auto).toHaveAttribute("data-play-auto", "team");
+  await expect(auto).toContainText("Nothing for you to do.");
+  await expect(auto.locator("form")).toHaveCount(0);
 
   for (const title of ["Create your Google Play developer account", "Invite our team to Google Play Console", "Join the Apple Developer Program", "Invite our team to App Store Connect"]) {
     await steps.getByRole("checkbox", { name: `Done: ${title}` }).check();
@@ -269,6 +274,17 @@ test("the team moves each store along, and the client is emailed", async () => {
   await card.getByRole("button", { name: "Save notes" }).click();
   await expect(card.getByText("Notes saved.")).toBeVisible();
 
+  // 283.9 On Google Play: the team connects it once, with a key made for this app only; another file isn't taken.
+  const updates = card.locator("[data-play-key]");
+  await expect(updates).toHaveAttribute("data-play-key", "due");
+  await expect(updates).toContainText(`com.franklin${suffix}.app`);
+  await updates.getByLabel("Key file (.json)").setInputFiles({ name: "other.json", mimeType: "application/json", buffer: Buffer.from('{"type":"other"}') });
+  await updates.getByRole("button", { name: "Connect Google Play" }).click();
+  await expect(updates.getByText("This isn't a Google Cloud service account key (JSON).")).toBeVisible();
+  // Until then the client waits for our team, with nothing to do.
+  await own.goto("/dashboard/publishing");
+  await expect(own.getByRole("region", { name: "Automatic updates on Google Play" })).toHaveAttribute("data-play-auto", "team");
+
   await admin.goto("/admin/audit");
   await expect(admin.getByText("Google Play: In review → Live (Franklin Lab)")).toBeVisible();
 
@@ -284,7 +300,7 @@ test("the team moves each store along, and the client is emailed", async () => {
   // 132.171 Each store is a tile; what its state means, our team's note and its link open in the inspector.
   await expect(own.locator('[data-store-tile="android"]')).toContainText("Live");
   await own.locator('[data-store-tile="android"]').click();
-  const play = own.getByRole("region", { name: "Google Play" });
+  const play = own.getByRole("region", { name: "Google Play", exact: true });
   await expect(play).toContainText("Live");
   await expect(play.getByRole("link", { name: "See it on Google Play" })).toHaveAttribute("href", /^https:\/\/play\.google\.com\//);
   await own.locator('[data-store-tile="ios"]').click();
@@ -420,7 +436,9 @@ test("downloads appear only for files the build has, and are signed when clicked
     data: {
       status: "ready",
       stages: { android: "done", upload_play: "failed" },
-      message: "Your Android app is ready, but the upload to Google Play didn't work.",
+      // What the build job says (build/scripts/android.sh).
+      message:
+        "Your Android app is ready, but the upload to Google Play didn't work. Google Play needs the first version uploaded by hand in Play Console; after that, uploads are automatic. Download the App Bundle below and see the Google Play guide.",
       artifacts: [
         { kind: "apk", url: `https://files.yallapp.com.tr/builds/${second.id}/app-release.apk` },
         { kind: "aab", url: `https://files.yallapp.com.tr/builds/${second.id}/app-release.aab` },
@@ -429,7 +447,9 @@ test("downloads appear only for files the build has, and are signed when clicked
   });
   await own.goto("/dashboard/builds");
   await expect(own.getByRole("heading", { name: "Files from build #2 (version 1.0.0)" })).toBeVisible();
-  await expect(own.getByText("Your Android app is ready, but the upload to Google Play didn't work.")).toBeVisible();
+  // 283.11 Our team publishes this app and was told: the client reads that, not what to do about the upload.
+  await expect(own.getByText("Your Android app is ready. Our team has been told and uploads this version to Google Play for you: nothing for you to do.")).toBeVisible();
+  await expect(own.locator("body")).not.toContainText("the upload to Google Play didn't work");
   const aab = own.getByRole("link", { name: "Download Android App Bundle (.aab)" });
   await expect(aab).toHaveAttribute("href", `/api/dashboard/builds/${second.id}/files/aab`);
   const signed = await own.request.get(`/api/dashboard/builds/${second.id}/files/aab`, { maxRedirects: 0 });
@@ -447,6 +467,30 @@ test("downloads appear only for files the build has, and are signed when clicked
   // The new version suggestion follows the ready build.
   await expect(own.getByRole("textbox", { name: "App version" })).toHaveValue("1.0.1");
   await expect.poll(async () => (await mailsTo(client.email)).map((m) => m.subject)).toContain("Franklin Lab: build #2 is ready");
+});
+
+test("283.11 a version that didn't reach Google Play waits for our team, until it's sent by hand", async () => {
+  await expect.poll(async () => (await mailsTo(teamEmail)).map((m) => m.subject).join("\n")).toContain("has a new version, 1.0.0, that didn't reach Google Play (the upload failed)");
+  await admin.goto("/admin/publishing");
+  const waiting = admin.getByRole("region", { name: /^To send on Google Play/ }).getByRole("listitem").filter({ hasText: "Franklin Lab" });
+  await expect(waiting).toHaveAttribute("data-play-wait", "failed");
+  await expect(waiting).toContainText("The upload failed.");
+  await expect(waiting.getByRole("link", { name: "Download the file (Franklin Lab, 1.0.0)" })).toHaveAttribute("href", /^\/api\/admin\/builds\/[0-9a-f-]{36}\/files\/aab$/);
+  // Asked first: pressed by mistake, nothing changes.
+  const sent = waiting.getByRole("button", { name: "Sent to Google Play (Franklin Lab, 1.0.0)" });
+  admin.once("dialog", (dialog) => void dialog.dismiss());
+  await sent.click();
+  await admin.reload();
+  await expect(waiting).toHaveCount(1);
+  admin.once("dialog", (dialog) => void dialog.accept());
+  await sent.click();
+  await expect(waiting).toHaveCount(0);
+  await admin.goto("/admin/audit");
+  await expect(admin.getByText("Google Play: sent version 1.0.0 by hand (Franklin Lab)")).toBeVisible();
+  // For the client the upload is done.
+  await own.goto("/dashboard/builds");
+  await expect(own.getByRole("listitem").filter({ hasText: "Upload to Google Play" }).first()).toContainText("(done)");
+  await expect(own.getByText("Our team has been told and uploads this version")).toHaveCount(0);
 });
 
 test("the team closes a build that stopped, and the client can start again", async () => {
@@ -475,6 +519,12 @@ test("publishing yourself after all tells the team, and the setup's Publishing s
   await own.goto("/dashboard/publishing");
   await own.getByRole("button", { name: "I'll publish it myself" }).click();
   await expect(own.getByText("Saved: you publish Franklin Lab yourself.")).toBeVisible();
+  // 283.7 Now Google Play is the client's to connect: the key's steps, and a file that isn't a key.
+  const auto = own.getByRole("region", { name: "Automatic updates on Google Play" });
+  await expect(auto).toHaveAttribute("data-play-auto", /^(connect|first)$/);
+  await auto.getByLabel("Key file (.json)").setInputFiles({ name: "other.json", mimeType: "application/json", buffer: Buffer.from('{"type":"other"}') });
+  await auto.getByRole("button", { name: "Connect Google Play" }).click();
+  await expect(auto.getByText("This isn't a Google Cloud service account key (JSON).")).toBeVisible();
   await expect.poll(async () => (await mailsTo(teamEmail)).map((m) => m.subject)).toContain(`Publishing: ${client.name} will publish their app themselves`);
   await admin.goto("/admin/publishing");
   await expect(admin.getByRole("link", { name: "Open Franklin Lab" })).toHaveCount(0);

@@ -265,12 +265,17 @@ export interface StagedRelease {
   androidInternal?: boolean;
 }
 
+/** 283.9 Google's answer when it's asked whether an app's Google Play key works (lib/publishing/play-auto.ts). */
+export type PlayKeyCheck = "ok" | "key_refused" | "api_off" | "no_access" | "not_found" | "unreachable";
+
 /** 89.2 The release in progress on each store, as last set. */
 export interface RolloutState {
   android?: { versionName: string; versionCode: number; fraction: number; status: "inProgress" | "halted" | "completed"; at: string } | null;
   ios?: { versionName: string; state: "waiting" | "ACTIVE" | "PAUSED" | "COMPLETE"; at: string } | null;
   /** 138 The publishing team was told the app is still a draft on Google Play (once, until a release goes through). */
   playDraftNotifiedAt?: string | null;
+  /** 283.9 What is left before the app's Google Play key works, as Google last answered; null or missing: nothing, or it wasn't asked. */
+  playKeyWait?: { check: Exclude<PlayKeyCheck, "ok">; at: string } | null;
   /**
    * 138 The Yallapp publishing account the app's owner invites (Admin ›
    * Settings › Publishing accounts): set once, atomically, the first time
@@ -1161,6 +1166,8 @@ export type FailureCode = (typeof FAILURE_CODES)[number];
 export interface BuildFailure {
   code: FailureCode;
   stage?: StageKey;
+  /** 283.11 Set by the platform, never by the pipeline: our team was told and takes care of it, so the client is asked for nothing. */
+  team?: boolean;
   /** The end of the build's output, without secrets: the client may read it. */
   log?: string;
 }
