@@ -2,7 +2,6 @@
 
 import { useActionState, useState } from "react";
 import { savePublishingTeamNotesAction, updatePublishingTrackAction } from "@/app/actions/admin-publishing";
-import { DefaultSelect } from "@/components/default-select";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import type { PublishingStore } from "@/lib/data/types";
 import { initialFormState } from "@/lib/forms";
@@ -77,14 +76,14 @@ export function TrackForm({
             <label htmlFor={`rejection-${id}`} className="text-sm font-semibold">
               {storeTitle} rejection reason
             </label>
-            <DefaultSelect id={`rejection-${id}`} name="rejection" defaultValue={v.rejection} className="input input-sm" aria-describedby={`rejection-${id}-hint`} aria-invalid={e.rejection ? true : undefined}>
+            <select key={v.rejection} id={`rejection-${id}`} name="rejection" defaultValue={v.rejection} className="input input-sm" aria-describedby={`rejection-${id}-hint`} aria-invalid={e.rejection ? true : undefined}>
               <option value="">Choose the reason</option>
               {reasons.map((r) => (
                 <option key={r.id} value={r.id}>
                   {r.label}
                 </option>
               ))}
-            </DefaultSelect>
+            </select>
             <span id={`rejection-${id}-hint`} className="text-xs text-muted">
               The client sees what it means, what to do and where, in their language. Without a reason, say why in the note.
             </span>
