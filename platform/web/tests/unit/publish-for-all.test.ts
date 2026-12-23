@@ -16,7 +16,7 @@ import { FEATURE_SWITCHES, LICENSE_FEATURE_SWITCHES } from "@/lib/switches";
 import { ACCOUNT_STEP_IDS, ACCOUNT_STEP_TEXT, accountStepLines, accountSteps, apnsKeyState } from "@/lib/publishing/account-steps";
 import { accountCounts, accountsOf, DEFAULT_ACCOUNT_LIMIT, moveAppAccount, newAccount, noticeEmailsFor, pickAccount, publishingEmailFor, type AccountDeps } from "@/lib/publishing/accounts";
 import { APP_REVIEW_TEXT, appleWords, keywordsOf, listingFillOf, reasonOf, runAppReviewSubmissions } from "@/lib/publishing/app-review-submit";
-import { notePlayRelease, notifyPublishingTeam } from "@/lib/publishing/service";
+import { notePlayRelease, notifyPublishingTeam, publishingTeamEmail } from "@/lib/publishing/service";
 import { days, KEY, licenseOf, NOW, setupClient } from "./helpers";
 
 const assetUrl = (id: string) => `https://yallapp.com.tr/api/v1/assets/${id}`;
@@ -483,6 +483,20 @@ describe("138.6 the publishing accounts", () => {
       { key: "publishing_request", to: "publishing-a@yallapp.test" },
       { key: "publishing_request", to: "publishing-team@yallapp.test" },
     ]);
+  });
+
+  it("sends them to the addresses saved now, whatever this part of the server read a moment ago", async () => {
+    const { store, make } = await pool([]);
+    const app = await make(1);
+    const to: string[] = [];
+    const send = (async (_: string, email: string) => void to.push(email)) as never;
+    // The settings are read here (and kept for 30 seconds), then the team changes them from another part of the server.
+    await publishingTeamEmail(store);
+    await store.setPlatformSetting("publishing", { teamEmail: "new-team@yallapp.test" }, "team@yallapp.test", NOW);
+    await store.setPlatformSetting("publishingAccounts", { accounts: [ACCOUNTS[1]!] }, "team@yallapp.test", NOW);
+    expect(await publishingTeamEmail(store)).toBe("publishing-team@yallapp.test");
+    await notifyPublishingTeam(store, { user: { name: "Ada", email: "ada@academy.test" }, client: { whatsapp: "+905446731942" }, app, event: "asked us to publish their app" }, send);
+    expect([...new Set(to)]).toEqual(["publishing-b@yallapp.test", "new-team@yallapp.test"]);
   });
 
   it("lists the account's one-time steps, ticked when the platform can tell", () => {

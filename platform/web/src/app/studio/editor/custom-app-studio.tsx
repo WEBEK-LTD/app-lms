@@ -110,11 +110,40 @@ export function CustomAppStudio({
     send();
   }, [values, send]);
 
+  // The app takes the keyboard as it starts and with each change it draws, so a field kept only the first letter typed
+  // in it. Its own focus calls count only once the client is in the phone (a press in it, or Tab). Refused, not given
+  // back after: in between, a colour picker or a phone's keyboard would close.
+  const inPhone = useRef(false);
+  const keepKeyboard = useCallback((phone: HTMLIFrameElement) => {
+    try {
+      const app = phone.contentWindow as (Window & typeof globalThis) | null;
+      if (!app) return;
+      const focus = app.HTMLElement.prototype.focus;
+      app.HTMLElement.prototype.focus = function (options?: FocusOptions) {
+        if (inPhone.current || app.document.hasFocus()) focus.call(this, options);
+      };
+      app.addEventListener("pointerdown", () => (inPhone.current = true), true);
+    } catch {
+      // Not on this origin: left as it is.
+    }
+  }, []);
+  useEffect(() => {
+    const back = (event: FocusEvent) => {
+      if (event.target !== frame.current) inPhone.current = false;
+    };
+    document.addEventListener("focusin", back);
+    return () => document.removeEventListener("focusin", back);
+  }, []);
+
   const set = (id: string, value: unknown) => setValues((v) => ({ ...v, [id]: value }));
   const src = useMemo(() => {
     const at = SCREENS.find((s) => s.id === screen)!.at;
     return `/custom-apps/${slug}/preview/index.html?${new URLSearchParams({ lang: previewLang, theme: "light", at })}`;
   }, [slug, previewLang, screen]);
+  // The frame's page may have loaded before this one was ready for it (onLoad below).
+  useEffect(() => {
+    if (frame.current) keepKeyboard(frame.current);
+  }, [src, keepKeyboard]);
 
   const errors = state.errors ?? {};
   return (
@@ -178,7 +207,10 @@ export function CustomAppStudio({
                 key={src}
                 src={src}
                 title={words.preview}
-                onLoad={() => setTimeout(send, 400)}
+                onLoad={(event) => {
+                  keepKeyboard(event.currentTarget);
+                  setTimeout(send, 400);
+                }}
                 style={{ width: 390, height: 844, border: 0, transform: "scale(0.82)", transformOrigin: "0 0" }}
                 data-custom-app-preview=""
               />
