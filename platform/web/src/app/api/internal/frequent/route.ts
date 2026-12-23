@@ -102,14 +102,11 @@ export async function POST(request: Request): Promise<Response> {
       // 291.12 Payments taken whose delivery stopped half way: what was left is given, and the client told, once.
       undelivered: () => budget.part("undelivered payments", (budgetMs) => finishUndelivered({ store, now, budgetMs, limit: 10, renewal: renewalDelivery(store, now) }), { budgetMs: 5000 }),
       // 291.4 Renewals whose webhook never came: subscriptions past their period's end, asked about once an hour.
+      subscriptions: () => budget.part("subscriptions", (budgetMs) => checkDueSubscriptions({ store, now, budgetMs, limit: 5, depsFor: (s) => subscriptionDeps(store, s) }), { budgetMs: 5000 }),
       // 291 Renewals left going though they were to stop (a deleted app or account, or 291.12 one the gateway didn't stop when asked), tried again.
-      subscriptions: () =>
-        budget.part("subscriptions", async () => ({
-          ...(await checkDueSubscriptions({ store, now, limit: 5, depsFor: (s) => subscriptionDeps(store, s) })),
-          left: await stopLeftRenewals({ store, now, encryptionKey: encryptionKey(), urls: paymentApiUrls() }),
-          // 291 A renewal of a year or more, told 7 days before it's charged (once).
-          soon: await remindRenewalsSoon({ store, now, baseUrl: appUrl(), mail: (s) => sendRenewalSoonMail(store, s) }),
-        })),
+      renewalsToStop: () => budget.part("renewals to stop", (budgetMs) => stopLeftRenewals({ store, now, budgetMs, encryptionKey: encryptionKey(), urls: paymentApiUrls() }), { budgetMs: 5000 }),
+      // 291 A renewal of a year or more, told 7 days before it's charged (once).
+      renewalsSoon: () => budget.part("renewal reminders", () => remindRenewalsSoon({ store, now, baseUrl: appUrl(), mail: (s) => sendRenewalSoonMail(store, s) })),
       // 115 Picture links from marketplace imports fetched into products' photos, a few each run.
       productPhotos: () => budget.part("product photos", (budgetMs) => fetchWaitingPhotos({ store, now: () => new Date(), fetcher: safeFetcher(), budgetMs, limit: 30 }), { budgetMs: 5000 }),
       // 234 Yallapp Community's events: the day-before and hour-before reminders to those going (push and email).
@@ -121,9 +118,9 @@ export async function POST(request: Request): Promise<Response> {
     for (const name of rotated(Object.keys(tail) as (keyof typeof tail)[], Math.floor(now.getTime() / 300_000))) {
       (done as Record<string, unknown>)[name] = await tail[name]();
     }
-    const { rekey = null, integrations = null, pendingPayments = null, undelivered = null, subscriptions = null, productPhotos = null, communityEvents = null, contracts = null } = done;
+    const { rekey = null, integrations = null, pendingPayments = null, undelivered = null, subscriptions = null, renewalsToStop = null, renewalsSoon = null, productPhotos = null, communityEvents = null, contracts = null } = done;
     budget.report();
-    return { ...jobs, watch, rekey: rekey && { moved: rekey.moved, failed: rekey.failed, done: rekey.done }, integrations, pendingPayments, undelivered, subscriptions, productPhotos, communityEvents, contracts, later: budget.later };
+    return { ...jobs, watch, rekey: rekey && { moved: rekey.moved, failed: rekey.failed, done: rekey.done }, integrations, pendingPayments, undelivered, subscriptions, renewalsToStop, renewalsSoon, productPhotos, communityEvents, contracts, later: budget.later };
   });
   return json(report);
 }

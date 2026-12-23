@@ -41,7 +41,7 @@ describe("274 the frequent job's budget", () => {
     const response = await POST(post("frequent"));
     expect(response.status).toBe(200);
     const body = (await response.json()) as { later: string[]; rekey: unknown; contracts: unknown };
-    expect([...body.later].sort()).toEqual(["automatic contracts", "community event reminders", "integrations", "pending payments", "product photos", "rekey", "subscriptions", "undelivered payments"].sort());
+    expect([...body.later].sort()).toEqual(["automatic contracts", "community event reminders", "integrations", "pending payments", "product photos", "rekey", "renewal reminders", "renewals to stop", "subscriptions", "undelivered payments"].sort());
     expect(body.rekey).toBeNull();
     expect(body.contracts).toBeNull();
     expect(log.mock.calls.some(([line]) => typeof line === "string" && line.startsWith("[frequent] time budget used; left for the next run: "))).toBe(true);
@@ -50,11 +50,13 @@ describe("274 the frequent job's budget", () => {
   it("a call without the scheduled mark runs every part", async () => {
     vi.spyOn(console, "log").mockImplementation(() => undefined);
     const { POST } = await import("@/app/api/internal/frequent/route");
-    const body = (await (await POST(post("frequent", false))).json()) as { later: string[]; undelivered: unknown; subscriptions: unknown };
+    const body = (await (await POST(post("frequent", false))).json()) as { later: string[]; undelivered: unknown; subscriptions: unknown; renewalsToStop: unknown; renewalsSoon: unknown };
     expect(body.later).toEqual([]);
     // 291.12 What was paid and not given, and the renewals that were to stop.
     expect(body.undelivered).toEqual({ tried: 0, delivered: 0, failed: 0 });
-    expect(body.subscriptions).toMatchObject({ left: { stopped: 0, failed: 0 } });
+    expect(body.subscriptions).toEqual({ checked: 0, renewed: 0, failed: 0 });
+    expect(body.renewalsToStop).toEqual({ stopped: 0, failed: 0 });
+    expect(body.renewalsSoon).toEqual({ reminded: 0 });
   }, 60_000);
 });
 

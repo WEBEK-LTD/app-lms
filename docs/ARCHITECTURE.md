@@ -2320,6 +2320,10 @@ platform, its own API):
 - **A renewal that fails.** The client is emailed once per failure, with
   Stripe's page for that invoice or, for PayPal, our Plan page. PayPal gives
   up after one failed period, so nothing is charged twice later.
+- **The job's time.** A gateway that doesn't answer takes 20 seconds a call.
+  So of the renewals to check, and of those to stop, a run starts another
+  one only within 5 seconds: one at least, and the rest have their turn in
+  the next runs.
 - **What the team is told** (lib/watch/payments.ts, Admin › Watching): a
   payment not given within an hour, a renewal that was to stop and still
   renews 3 days before its charge, and one over 2 days late with neither a

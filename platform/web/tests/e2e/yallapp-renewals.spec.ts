@@ -81,6 +81,8 @@ test("the team saves Yallapp's Stripe and PayPal accounts, and clients choose fr
   await billing.getByLabel(/^Card through Stripe/).check();
   await billing.getByLabel(/^PayPal, in US dollars/).check();
   await billing.getByLabel(/^Kashier, Fawaterk or iyzico/).uncheck();
+  // The plan's prices need it, for its pounds.
+  await billing.getByLabel("EGP for 1 US dollar").fill("50");
   await billing.getByRole("button", { name: "Save plan payments" }).click();
   await expect(billing.getByText("Plans are paid through Yallapp's Stripe and PayPal accounts.")).toBeVisible();
 
@@ -181,7 +183,8 @@ test("the client stops the renewal: Stripe charges nothing more, and the plan ru
   const until = Date.parse(`${/Won't renew\. It runs until (\d{1,2} \w{3} \d{4})\./.exec(line)?.[1]} UTC`);
   expect(until, line).toBeGreaterThanOrEqual(Date.parse(`${day(sub.periodEnd)} UTC`));
   expect(until, line).toBeLessThanOrEqual(sub.periodEnd.getTime() + 6 * 86_400_000);
-  await expect(renewals().getByRole("button")).toHaveCount(0);
+  // Only the section's own help stays.
+  for (const name of ["Stop renewing", "Change the card"]) await expect(renewals().getByRole("button", { name })).toHaveCount(0);
 });
 
 test("a month through PayPal renews by PayPal, and suspending the account stops it", async ({ request }) => {

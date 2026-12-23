@@ -235,6 +235,36 @@ describe("291.12 a renewal to stop, and keys that don't know it or can't be read
   });
 });
 
+describe("291.12 the job's time while a gateway doesn't answer", () => {
+  it("one is tried, and no other once the time is used: the rest are next, in their turn", async () => {
+    const { store, client, stripe, subscription } = await stripePlan();
+    await store.updateYallappSubscription(subscription.id, { currentPeriodEnd: days(30) });
+    for (const ref of ["sub_2", "sub_3"]) await store.createYallappSubscription({ ...subscription, id: newId(), providerRef: ref, firstPaymentId: newId(), currentPeriodEnd: days(30) });
+    stripe.state.down = true;
+    // Each call takes 20 seconds before it gives up.
+    const time = { at: 0 };
+    const slow = (async (url: string, init?: RequestInit) => {
+      time.at += 20_000;
+      return stripe.fetcher(url, init);
+    }) as unknown as typeof fetch;
+    const clock = () => new Date(time.at);
+    const check = (now: Date, budgetMs?: number) => checkDueSubscriptions({ store, now, limit: 5, budgetMs, clock, depsFor: async () => renewalDeps(store, STRIPE, slow, { now }) });
+    expect(await check(days(32), 5000)).toEqual({ checked: 1, renewed: 0, failed: 1 });
+    expect(await check(after(5, days(32)), 5000)).toEqual({ checked: 1, renewed: 0, failed: 1 });
+    expect(await check(after(10, days(32)), 5000)).toEqual({ checked: 1, renewed: 0, failed: 1 });
+    expect(await check(after(15, days(32)), 5000)).toEqual({ checked: 0, renewed: 0, failed: 0 });
+    // Without a limit on the time: all of them.
+    expect(await check(after(90, days(32)))).toEqual({ checked: 3, renewed: 0, failed: 3 });
+
+    const all = await store.listYallappSubscriptions({ clientId: client.id, limit: 10 });
+    await stopRenewals({ store, now: days(33), encryptionKey: KEY, fetcher: stripe.fetcher }, all, "the client stopped them");
+    const stop = (now: Date) => stopLeftRenewals({ store, now, budgetMs: 5000, clock, encryptionKey: KEY, fetcher: slow });
+    for (const minutes of [20, 25, 30]) expect(await stop(after(minutes, days(33)))).toEqual({ stopped: 0, failed: 1 });
+    // Each waits its 15 minutes from its own last try.
+    expect(await stop(after(34, days(33)))).toEqual({ stopped: 0, failed: 0 });
+  });
+});
+
 describe("291.12 two payments for the same thing", () => {
   it("two plans of one app: the last one paid renews, whichever is given first", async () => {
     for (const order of ["the first one first", "the second one first"]) {

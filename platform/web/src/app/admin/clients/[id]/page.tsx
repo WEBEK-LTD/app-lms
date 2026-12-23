@@ -536,7 +536,7 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
             {list.length === 0 ? (
               <p className="m-0 text-sm text-muted">No payments.</p>
             ) : (
-              <ul className="m-0 flex list-none flex-col gap-1.5 p-0 text-[13px]">
+              <ul className="m-0 flex list-none flex-col gap-3 p-0 text-[13px]">
                 {list.map((p) => (
                   <li key={p.id} className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     <PaymentState payment={p} now={now} give={may("payments.manage")} />

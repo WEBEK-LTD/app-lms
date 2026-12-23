@@ -224,10 +224,12 @@ describe("291 a plan paid another way stops the plan subscription it replaces", 
   });
 
   it("the first period of a new subscription keeps it and stops the earlier one", async () => {
-    const first = payment(seed.appA, { plan: "growth", months: 12, amountCents: 29000, currency: "USD", paymentProvider: "stripe" });
-    const kept = subscription({ clientId: seed.client.id, appId: seed.appA.id, providerRef: "sub_new", firstPaymentId: first.id, months: 12, createdAt: NOW });
+    // Later than the account's payment that is there from the start, which is paid NOW.
+    const at = new Date(NOW.getTime() + 60_000);
+    const first = payment(seed.appA, { plan: "growth", months: 12, amountCents: 29000, currency: "USD", paymentProvider: "stripe", createdAt: at, paidAt: at });
+    const kept = subscription({ clientId: seed.client.id, appId: seed.appA.id, providerRef: "sub_new", firstPaymentId: first.id, months: 12, createdAt: at });
     await store.createYallappSubscription(kept);
-    await deliverPaidPlanPayment({ store, now: NOW, encryptionKey: KEY, fetcher: stripe.fetcher }, first);
+    await deliverPaidPlanPayment({ store, now: at, encryptionKey: KEY, fetcher: stripe.fetcher }, first);
     expect([...stripe.stopped]).toEqual(["sub_planA"]);
   });
 

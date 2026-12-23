@@ -320,19 +320,41 @@ export async function stopAddonRenewals(deps: RenewalStopDeps, addon: Pick<AppAd
 /** 291.12 How long a stop the gateway didn't take waits before it's asked again. */
 export const STOP_AGAIN_MS = 15 * 60_000;
 
+/** 291.12 What one of the frequent job's loops may use: a gateway that doesn't answer takes 20 seconds a call, and the other parts wait for it. */
+interface LoopTime {
+  budgetMs?: number;
+  clock?: () => Date;
+}
+
+/** Whether another one is started: always the first, then while the time lasts. The rest wait for the next run. */
+function timeLeft({ budgetMs, clock = () => new Date() }: LoopTime): () => boolean {
+  const started = clock().getTime();
+  let first = true;
+  return () => {
+    const goesOn = first || budgetMs === undefined || clock().getTime() - started < budgetMs;
+    first = false;
+    return goesOn;
+  };
+}
+
 /**
  * 291 The frequent job: renewals left going though they were to stop.
  * 291.12 Any the gateway didn't stop when it was asked (an app deleted, moved
  * or suspended, a plan or add-on paid another way), and the ones nobody asked
  * yet of an app or account that is deleted, moved or suspended. Tried again
- * until they stop. Never throws.
+ * until they stop, one after the other while the run's time lasts. Never
+ * throws.
  */
-export async function stopLeftRenewals(deps: RenewalStopDeps, limit = 50): Promise<{ stopped: number; failed: number }> {
+export async function stopLeftRenewals(deps: RenewalStopDeps & LoopTime, limit = 50): Promise<{ stopped: number; failed: number }> {
   const done = { stopped: 0, failed: 0 };
+  const goesOn = timeLeft(deps);
   const stop = async (subscriptions: YallappSubscription[], why: string) => {
-    const r = await stopRenewals(deps, subscriptions, why);
-    done.stopped += r.stopped.length;
-    done.failed += r.failed.length;
+    for (const subscription of subscriptions) {
+      if (!goesOn()) return;
+      const r = await stopRenewals(deps, [subscription], why);
+      done.stopped += r.stopped.length;
+      done.failed += r.failed.length;
+    }
   };
   const neverAsked = (subscriptions: YallappSubscription[]) => subscriptions.filter((s) => !s.stopAskedAt);
   const { store } = deps;
@@ -958,22 +980,28 @@ export const CHECK_DUE_EVERY_MS = 60 * 60_000;
  * was lost, or never set up, still extends what it paid for, once. Each is
  * asked about at most once an hour. 291.12 One the keys saved now don't know
  * is over when it was started with test keys; a real one waits for its own
- * keys, and our team is told (lib/watch/payments.ts). Never throws for one
- * subscription.
+ * keys, and our team is told (lib/watch/payments.ts). One after the other
+ * while the run's time lasts. Never throws for one subscription.
  */
-export async function checkDueSubscriptions(deps: {
-  store: DataStore;
-  now: Date;
-  limit: number;
-  /** The calls for a subscription, with Yallapp's account of its gateway (lib/billing/subscription-env.ts); null when that account is gone. */
-  depsFor: (subscription: YallappSubscription) => Promise<SubscriptionDeps | null>;
-}): Promise<{ checked: number; renewed: number; failed: number }> {
+export async function checkDueSubscriptions(
+  deps: {
+    store: DataStore;
+    now: Date;
+    limit: number;
+    /** The calls for a subscription, with Yallapp's account of its gateway (lib/billing/subscription-env.ts); null when that account is gone. */
+    depsFor: (subscription: YallappSubscription) => Promise<SubscriptionDeps | null>;
+  } & LoopTime,
+): Promise<{ checked: number; renewed: number; failed: number }> {
   const { store, now } = deps;
   const before = new Date(now.getTime() - CHECK_DUE_EVERY_MS);
   const due = await store.listYallappSubscriptionsDue({ endedBefore: before, checkedBefore: before, limit: deps.limit });
   const renewed = { count: 0 };
+  const goesOn = timeLeft(deps);
+  let checked = 0;
   let failed = 0;
   for (const subscription of due) {
+    if (!goesOn()) break;
+    checked++;
     try {
       // 291.12 Noted first: one that can't be asked about now waits its hour like the others, and doesn't keep them waiting.
       await store.updateYallappSubscription(subscription.id, { updatedAt: now });
@@ -985,7 +1013,7 @@ export async function checkDueSubscriptions(deps: {
       console.error("[billing] subscription check", subscription.id, error instanceof Error ? error.message : String(error));
     }
   }
-  return { checked: due.length, renewed: renewed.count, failed };
+  return { checked, renewed: renewed.count, failed };
 }
 
 /** One of them, read at its gateway; false when the gateway has none. */
