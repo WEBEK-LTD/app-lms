@@ -8,10 +8,9 @@ import { browserRegion, currencyForRegion } from "../money/regions";
  * browser's region, then remembered) and each price is shown as "about €27":
  * the dollars at the day's rate (lib/money/rates.ts, read from
  * /api/rates/<code>). The charge stays in dollars, and Stripe shows the
- * amount in the visitor's currency at checkout. Pounds are the one
- * exception: the team's own price for paying in pounds (Kashier, Fawaterk)
- * is shown as it is, where a page has it. No server code: client
- * components (components/visitor-currency.tsx) read it.
+ * amount in the visitor's currency at checkout. 291.10 Pounds are no
+ * exception: the team's own price for paying in pounds isn't shown here. No
+ * server code: client components (components/visitor-currency.tsx) read it.
  */
 
 /** Where the browser keeps the visitor's choice. */

@@ -15,9 +15,10 @@ import { LIFETIME_MONTHS } from "./periods";
  * the code. A coupon that takes the whole price activates or extends the
  * plan without a card payment.
  *
- * 52 A coupon lowers what is charged (pounds with Kashier): a percentage
- * of it, or a fixed amount in its currency. The price shown in dollars
- * outside Egypt is lowered in the same proportion (lib/billing/prices.ts).
+ * 52 A coupon lowers what is charged: a percentage of it, or a fixed
+ * amount in its currency (291.13 dollars with Stripe and PayPal, pounds with
+ * Kashier and Fawaterk). A price shown in another currency than the charge
+ * is lowered in the same proportion (lib/billing/prices.ts).
  */
 
 /** iyzico doesn't take card payments under 1.00 in any currency (37 the same minimum is kept for Kashier and Fawaterk); a smaller discounted price is raised to this. */
@@ -176,7 +177,7 @@ export interface CouponFormValues {
   note: string;
   kind: "percent" | "fixed";
   percent: string;
-  /** 52 Off a charge in pounds (Kashier, Fawaterk), and off one in dollars (iyzico). */
+  /** 52 Off a charge in pounds (Kashier, Fawaterk), and off one in dollars (291.13 Stripe and PayPal; iyzico). */
   amountEGP: string;
   amountUSD: string;
   plans: string;
@@ -240,7 +241,12 @@ export function couponStatus(coupon: Coupon, now: Date): { label: string; tone: 
   return { label: "On", tone: "success" };
 }
 
-/** "20% off" or "E£500.00 / $20.00 off". */
+/** 291.13 A fixed amount in pounds with no dollars: refused where dollars are charged (Stripe, PayPal). */
+export function couponPoundsOnly(discount: CouponDiscount): boolean {
+  return discount.kind === "fixed" && discount.amounts.EGP !== undefined && discount.amounts.USD === undefined;
+}
+
+/** "20% off" or "$20.00 / E£500.00 off". */
 export function describeDiscount(discount: CouponDiscount): string {
   if (discount.kind === "percent") return `${discount.percent}% off`;
   const parts = (Object.entries(discount.amounts) as [CatalogCurrency, number][]).map(([currency, cents]) => formatCents(cents, currency));
@@ -266,8 +272,8 @@ export interface CouponInput {
 const ALL_PLANS: Plan[] = [...PLANS];
 /** 133 Every billing period: 1, 6, 12, 24 and 36 months, and 0 for lifetime (and an add-on's one-time payment). */
 const ALL_PERIODS: PeriodMonths[] = [...PERIOD_MONTHS];
-/** 52 What Yallapp charges in: pounds (Kashier, Fawaterk) or dollars (iyzico). */
-const CURRENCIES: CatalogCurrency[] = ["EGP", "USD"];
+/** 52 What Yallapp charges in: 291.13 dollars (Stripe, PayPal, iyzico) or pounds (Kashier, Fawaterk). */
+const CURRENCIES: CatalogCurrency[] = ["USD", "EGP"];
 
 /** The admin's coupon form, checked; or an error per field. Every plan or period ticked is stored as "all". */
 export function readCouponForm(input: {
@@ -299,7 +305,7 @@ export function readCouponForm(input: {
       if (cents === null || cents === 0) errors[`amount${currency}`] = "Enter an amount, like 250 or 99.90.";
       else amounts[currency] = cents;
     }
-    if (!Object.keys(amounts).length && !CURRENCIES.some((c) => errors[`amount${c}`])) errors.amountEGP = "Enter the amount off in at least one currency.";
+    if (!Object.keys(amounts).length && !CURRENCIES.some((c) => errors[`amount${c}`])) errors.amountUSD = "Enter the amount off in at least one currency.";
     discount = { kind: "fixed", amounts };
   } else {
     errors.kind = "Choose a percentage or a fixed amount.";

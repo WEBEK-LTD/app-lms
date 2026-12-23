@@ -6,6 +6,7 @@ import { saveAutoNotificationsAction } from "@/app/actions/campaigns";
 import { editScheduledNotificationAction, saveServiceAccountAction, sendNotificationAction } from "@/app/actions/notifications";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 import { useDashT } from "@/components/dashboard-i18n";
 
 export function SendNotificationForm({ titleMax, bodyMax, zone, today }: { titleMax: number; bodyMax: number; zone: string; today: string }) {
@@ -44,11 +45,11 @@ export function SendNotificationForm({ titleMax, bodyMax, zone, today }: { title
         <legend className="mb-1.5 p-0 text-sm font-semibold">{t("notify.when")}</legend>
         <div className="flex flex-wrap gap-x-5 gap-y-2">
           <label className="flex min-h-11 items-center gap-2 text-[15px]">
-            <input type="radio" name="when" value="now" checked={!later} onChange={() => setLater(false)} className="size-5" />
+            <input type="radio" name="when" value="now" checked={!later} ref={keepChoice} onChange={() => setLater(false)} className="size-5" />
             {t("notify.now")}
           </label>
           <label className="flex min-h-11 items-center gap-2 text-[15px]">
-            <input type="radio" name="when" value="later" checked={later} onChange={() => setLater(true)} className="size-5" />
+            <input type="radio" name="when" value="later" checked={later} ref={keepChoice} onChange={() => setLater(true)} className="size-5" />
             {t("notify.later")}
           </label>
         </div>

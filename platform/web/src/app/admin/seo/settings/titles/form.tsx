@@ -6,6 +6,7 @@ import { saveSeoSiteSectionAction } from "@/app/actions/admin-seo-site";
 import { Icon } from "@/components/icon";
 import { btn } from "@/components/ui";
 import { LANG_INFO, LANGS, type Lang } from "@/i18n/config";
+import { keepChoice } from "@/lib/keep-choice";
 import {
   DEFAULT_BRAND,
   DEFAULT_SEPARATOR,
@@ -121,7 +122,7 @@ export function TitlesForm(props: TitlesFormProps) {
             <div className="flex flex-wrap gap-3">
               <label className="flex w-[150px] flex-col gap-1.5 text-sm font-semibold">
                 Separator
-                <select name={`s.langs.${l}.separator`} value={langs[l].separator || DEFAULT_SEPARATOR} onChange={(e) => setLangField(l, "separator", e.target.value)} className={FIELD}>
+                <select name={`s.langs.${l}.separator`} value={langs[l].separator || DEFAULT_SEPARATOR} ref={keepChoice} onChange={(e) => setLangField(l, "separator", e.target.value)} className={FIELD}>
                   {SEPARATORS.map((s) => (
                     <option key={s} value={s}>
                       {s}
@@ -257,7 +258,7 @@ export function TitlesForm(props: TitlesFormProps) {
             Preview
           </h2>
           <div className="flex flex-wrap items-center gap-2">
-            <select aria-label="Kind of page" value={kind} onChange={(e) => setKind(e.target.value as SeoKind)} className="input h-9 w-auto text-sm">
+            <select aria-label="Kind of page" value={kind} ref={keepChoice} onChange={(e) => setKind(e.target.value as SeoKind)} className="input h-9 w-auto text-sm">
               {SEO_KINDS.map((k) => (
                 <option key={k} value={k}>
                   {KIND_NAMES[k].en}

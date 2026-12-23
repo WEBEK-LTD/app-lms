@@ -1187,7 +1187,7 @@ A template's page shows its pages drawn in phones as your app draws them, in eac
 
 ## 4. Choose a plan and pay
 
-Choose a plan: 1, 3 or 6 months, 1 or 2 years, or lifetime, as the designer offers them. At checkout, choose the app it goes on (one of your Studio apps of a kind it fits) or **Apply it later**, enter a designer's code if you have one, and tick the box that there are no refunds. You pay by card through Kashier, and your card details stay with Kashier. The template is put on your app and the receipt is emailed to you. On the website, you make a free Yallapp account first (or sign in) and come back to the checkout.
+Choose a plan: 1, 3 or 6 months, 1 or 2 years, or lifetime, as the designer offers them. At checkout, choose the app it goes on (one of your Studio apps of a kind it fits) or **Apply it later**, enter a designer's code if you have one, and tick the box that there are no refunds. You pay by card through Stripe, in US dollars, and your card details stay with Stripe. The template is put on your app and the receipt is emailed to you. On the website, you make a free Yallapp account first (or sign in) and come back to the checkout.
 
 A free template is applied from its page in one step, with **Apply to my app**.
 
@@ -1228,7 +1228,7 @@ Guides: [Studio Market: buying, applying and selling templates](/docs/studio-mar
 
 ## 4. اختر خطة وادفع
 
-اختر خطة: 1 أو 3 أو 6 أشهر، أو سنة أو سنتين، أو مدى الحياة، بحسب ما يعرضه المصمّم. وعند الدفع، اختر التطبيق الذي سيُطبَّق عليه (أحد تطبيقاتك في Studio من نوع يناسبه) أو **طبّقه بعدين**، وأدخل رمز المصمّم إن كان لديك، وأشّر على المربع الذي يقرّ بعدم الاسترداد. تدفع بالبطاقة عبر Kashier، وتبقى بيانات بطاقتك لدى Kashier. ويُطبَّق القالب على تطبيقك ويُرسل الإيصال إلى بريدك. وعلى الموقع الإلكتروني، تنشئ أولًا حساب Yallapp مجانيًا (أو تسجّل الدخول) ثم تعود إلى صفحة الدفع.
+اختر خطة: 1 أو 3 أو 6 أشهر، أو سنة أو سنتين، أو مدى الحياة، بحسب ما يعرضه المصمّم. وعند الدفع، اختر التطبيق الذي سيُطبَّق عليه (أحد تطبيقاتك في Studio من نوع يناسبه) أو **طبّقه بعدين**، وأدخل رمز المصمّم إن كان لديك، وأشّر على المربع الذي يقرّ بعدم الاسترداد. تدفع بالبطاقة عبر Stripe بالدولار الأمريكي، وتبقى بيانات بطاقتك لدى Stripe. ويُطبَّق القالب على تطبيقك ويُرسل الإيصال إلى بريدك. وعلى الموقع الإلكتروني، تنشئ أولًا حساب Yallapp مجانيًا (أو تسجّل الدخول) ثم تعود إلى صفحة الدفع.
 
 ويُطبَّق القالب المجاني من صفحته بخطوة واحدة، عبر **طبّقه على تطبيقي**.
 
@@ -1269,7 +1269,7 @@ Bir şablonun sayfası, sayfalarını uygulamanızın çizdiği gibi telefonlard
 
 ## 4. Bir plan seçin ve ödeyin
 
-Tasarımcının sunduğu şekliyle bir plan seçin: 1, 3 veya 6 ay, 1 veya 2 yıl ya da ömür boyu. Ödemede uygulanacağı uygulamayı (uyduğu türden Studio uygulamalarınızdan biri) ya da **Sonra uygula**'yı seçin, varsa bir tasarımcı kodu girin ve iade olmadığını belirten kutuyu işaretleyin. Kashier üzerinden kartla ödersiniz; kart bilgileriniz Kashier'de kalır. Şablon uygulamanıza konur ve makbuz size e-postayla gönderilir. Web sitesinde önce ücretsiz bir Yallapp hesabı açarsınız (ya da giriş yaparsınız) ve ödemeye geri dönersiniz.
+Tasarımcının sunduğu şekliyle bir plan seçin: 1, 3 veya 6 ay, 1 veya 2 yıl ya da ömür boyu. Ödemede uygulanacağı uygulamayı (uyduğu türden Studio uygulamalarınızdan biri) ya da **Sonra uygula**'yı seçin, varsa bir tasarımcı kodu girin ve iade olmadığını belirten kutuyu işaretleyin. Stripe üzerinden, ABD doları olarak kartla ödersiniz; kart bilgileriniz Stripe'ta kalır. Şablon uygulamanıza konur ve makbuz size e-postayla gönderilir. Web sitesinde önce ücretsiz bir Yallapp hesabı açarsınız (ya da giriş yaparsınız) ve ödemeye geri dönersiniz.
 
 Ücretsiz bir şablon sayfasından tek adımda, **Uygulamama uygula** ile uygulanır.
 

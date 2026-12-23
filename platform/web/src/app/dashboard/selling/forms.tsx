@@ -8,6 +8,7 @@ import { FormActions } from "@/components/page-kit";
 import { TimeZonePicker } from "@/components/time-zone-picker";
 import { useDashT, useKnownText } from "@/components/dashboard-i18n";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 import { AreasEditor, ProductPicker, SlotList, slotRowsOf, type AreasStart, type CountryChoice, type ProductChoice } from "./pickers";
 
 /** 131 Store › Delivery & offers: its forms. */
@@ -154,7 +155,7 @@ export function AreasForm({
         <div className="grid gap-3 sm:grid-cols-3">
           {(["flat", "city", "distance"] as const).map((m) => (
             <label key={m} className="flex cursor-pointer items-start gap-3 rounded-xl border border-line-soft p-3">
-              <input type="radio" name="shippingMode" value={m} checked={mode === m} onChange={() => setMode(m)} className="mt-1 h-4 w-4 accent-midnight" />
+              <input type="radio" name="shippingMode" value={m} checked={mode === m} ref={keepChoice} onChange={() => setMode(m)} className="mt-1 h-4 w-4 accent-midnight" />
               <span className="flex flex-col gap-0.5">
                 <span className="text-[15px] font-semibold">{t(m === "flat" ? "selling.modeFlat" : m === "city" ? "selling.modeCity" : "selling.modeDistance")}</span>
                 <span className="text-[13px] text-muted">{t(m === "flat" ? "selling.modeFlatHint" : m === "city" ? "selling.modeCityHint" : "selling.modeDistanceHint")}</span>
@@ -398,7 +399,7 @@ export function AddonsForm({ values: saved, tags, platform }: { values: Record<s
         <legend className="mb-1.5 text-sm font-semibold">{t("shop.addonOfferWith")}</legend>
         {(["all", "categories", "products"] as const).map((k) => (
           <label key={k} className="flex cursor-pointer items-center gap-2 text-sm">
-            <input type="radio" name="offerWith" value={k} checked={offer === k} onChange={() => setOffer(k)} className="h-4 w-4 accent-midnight" />
+            <input type="radio" name="offerWith" value={k} checked={offer === k} ref={keepChoice} onChange={() => setOffer(k)} className="h-4 w-4 accent-midnight" />
             {t(k === "all" ? "shop.addonWithAll" : k === "categories" ? "shop.addonWithCategories" : "shop.addonWithProducts")}
           </label>
         ))}

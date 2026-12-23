@@ -10,6 +10,7 @@ import { btn, Notice } from "@/components/ui";
 import type { DesignerProfileReview } from "@/lib/data/types";
 import type { DesignerChip } from "@/lib/studio-market/catalog";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 import { safePhotoUrl } from "@/lib/studio-market/photo-url";
 
 /**
@@ -123,7 +124,7 @@ export function ProfileForm({ profile, chip, countries, host, pageHref }: { prof
               </label>
               {profile.photoUrl ? (
                 <label className="flex cursor-pointer items-center gap-2 text-sm">
-                  <input type="checkbox" name="removePhoto" checked={remove} onChange={(e) => setRemove(e.target.checked)} className="h-[18px] w-[18px] accent-[var(--color-midnight)]" />
+                  <input type="checkbox" name="removePhoto" checked={remove} ref={keepChoice} onChange={(e) => setRemove(e.target.checked)} className="h-[18px] w-[18px] accent-[var(--color-midnight)]" />
                   {t("marketPage.photoRemove")}
                 </label>
               ) : null}

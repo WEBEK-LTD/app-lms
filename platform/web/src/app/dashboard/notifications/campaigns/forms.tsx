@@ -7,6 +7,7 @@ import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form"
 import { MediaPicker } from "@/components/media-picker";
 import { btn } from "@/components/ui";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 
 export interface CampaignFormValues {
   id: number | null;
@@ -115,7 +116,7 @@ export function CampaignForm({ initial, choices }: { initial: CampaignFormValues
         <legend className="mb-1.5 p-0 text-sm font-semibold">{t("campaigns.opens")}</legend>
         {(["none", "page", "link"] as const).map((value) => (
           <label key={value} className="flex min-h-11 items-center gap-2 text-[15px]">
-            <input type="radio" name="open" value={value} checked={open === value} onChange={() => setOpen(value)} className="size-5" />
+            <input type="radio" name="open" value={value} checked={open === value} ref={keepChoice} onChange={() => setOpen(value)} className="size-5" />
             {t(value === "none" ? "campaigns.openApp" : value === "page" ? "campaigns.openPage" : "campaigns.openLink")}
           </label>
         ))}
@@ -149,7 +150,7 @@ export function CampaignForm({ initial, choices }: { initial: CampaignFormValues
           <legend className="mb-1.5 p-0 text-sm font-semibold">{t("campaigns.who")}</legend>
           {choices.kinds.map((kind) => (
             <label key={kind} className="flex min-h-11 items-center gap-2 text-[15px]">
-              <input type="radio" name="who" value={kind} checked={who === kind} onChange={() => setWho(kind)} className="size-5" />
+              <input type="radio" name="who" value={kind} checked={who === kind} ref={keepChoice} onChange={() => setWho(kind)} className="size-5" />
               {t(KIND_KEYS[kind as keyof typeof KIND_KEYS])}
             </label>
           ))}
@@ -209,7 +210,7 @@ export function CampaignForm({ initial, choices }: { initial: CampaignFormValues
         <legend className="mb-1.5 p-0 text-sm font-semibold">{t("campaigns.when")}</legend>
         {(["draft", "now", "later", "weekly"] as const).map((value) => (
           <label key={value} className="flex min-h-11 items-center gap-2 text-[15px]">
-            <input type="radio" name="when" value={value} checked={when === value} onChange={() => setWhen(value)} className="size-5" />
+            <input type="radio" name="when" value={value} checked={when === value} ref={keepChoice} onChange={() => setWhen(value)} className="size-5" />
             {t(value === "draft" ? "campaigns.saveDraft" : value === "now" ? "campaigns.sendNow" : value === "later" ? "campaigns.later" : "campaigns.weekly")}
           </label>
         ))}

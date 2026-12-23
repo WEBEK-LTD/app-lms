@@ -6,6 +6,7 @@ import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form"
 import { Markdown } from "@/components/markdown";
 import type { AnnouncementFormValues } from "@/lib/announcements";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 
 interface Option {
   id: string;
@@ -153,7 +154,7 @@ export function AnnouncementForm({
         {audienceKinds.map((kind) => (
           <div key={kind.id} className="flex flex-col gap-2">
             <label className="flex cursor-pointer items-center gap-2 text-[15px]">
-              <input type="radio" name="audience" value={kind.id} checked={audience === kind.id} onChange={() => setAudience(kind.id)} className="h-4 w-4 accent-midnight" />
+              <input type="radio" name="audience" value={kind.id} checked={audience === kind.id} ref={keepChoice} onChange={() => setAudience(kind.id)} className="h-4 w-4 accent-midnight" />
               {kind.label}
             </label>
             {audience === kind.id && kind.id === "plan" ? group("plans", plans) : null}

@@ -6,6 +6,7 @@ import { createCouponAction, updateCouponAction } from "@/app/actions/admin-coup
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import type { CouponFormValues } from "@/lib/billing/coupons";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 
 export function CouponForm({
   id,
@@ -45,7 +46,7 @@ export function CouponForm({
             { id: "fixed", label: "A fixed amount" },
           ].map((option) => (
             <label key={option.id} className="flex cursor-pointer items-center gap-2 text-[15px]">
-              <input type="radio" name="kind" value={option.id} checked={kind === option.id} onChange={() => setKind(option.id)} className="h-4 w-4 accent-midnight" />
+              <input type="radio" name="kind" value={option.id} checked={kind === option.id} ref={keepChoice} onChange={() => setKind(option.id)} className="h-4 w-4 accent-midnight" />
               {option.label}
             </label>
           ))}
@@ -55,16 +56,16 @@ export function CouponForm({
           <Field label="Percent off" name="percent" inputMode="numeric" defaultValue={v("percent")} hint="100 makes the plan free: no card payment." error={e.percent} className="max-w-[220px]" />
         ) : (
           <div className="grid gap-4 sm:grid-cols-2">
-            {/* 52 Kashier charges in pounds; dollars only when Yallapp's plans are paid through iyzico. */}
+            {/* 291.13 Dollars first: what a card (Stripe) and PayPal charge. Without them the code is refused there. */}
             <Field
-              label="Off in EGP"
-              name="amountEGP"
+              label="Off in USD"
+              name="amountUSD"
               inputMode="decimal"
-              defaultValue={v("amountEGP")}
-              error={e.amountEGP}
-              hint="Off the charge in pounds. The dollar price shown outside Egypt drops in the same proportion."
+              defaultValue={v("amountUSD")}
+              error={e.amountUSD}
+              hint="Off a payment by card (Stripe) or PayPal. Empty: the code is refused there."
             />
-            <Field label="Off in USD" name="amountUSD" inputMode="decimal" defaultValue={v("amountUSD")} error={e.amountUSD} hint="Only when plans are paid through iyzico, in dollars." />
+            <Field label="Off in EGP (optional)" name="amountEGP" inputMode="decimal" defaultValue={v("amountEGP")} error={e.amountEGP} hint="Off a payment in pounds (Kashier, Fawaterk). Empty: the code is refused there." />
           </div>
         )}
       </fieldset>

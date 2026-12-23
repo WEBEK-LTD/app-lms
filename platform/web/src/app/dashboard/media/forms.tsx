@@ -7,6 +7,7 @@ import { Icon } from "@/components/icon";
 import { kit } from "@/components/studio-page/classes";
 import { useDashT } from "@/components/dashboard-i18n";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 
 /** 51 A file's name, edited in place. */
 export function RenameForm({ id, name }: { id: string; name: string }) {
@@ -59,7 +60,7 @@ export function BuyStorageForm({ appId, options, provider }: { appId: string; op
         <legend className="mb-1.5 text-sm font-semibold">{t("media.pack")}</legend>
         {options.map((o) => (
           <label key={o.id} className={`flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 ${offer === o.id ? "border-(--sp-ink) bg-(--sp-soft)" : "border-(--sp-line)"}`}>
-            <input type="radio" name="offerChoice" value={o.id} checked={offer === o.id} onChange={() => setOffer(o.id)} className="mt-1 h-4 w-4 accent-(--sp-ink)" />
+            <input type="radio" name="offerChoice" value={o.id} checked={offer === o.id} ref={keepChoice} onChange={() => setOffer(o.id)} className="mt-1 h-4 w-4 accent-(--sp-ink)" />
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
               <span className="flex flex-wrap items-baseline justify-between gap-2">
                 <span className="text-[15px] font-bold">{o.label}</span>

@@ -19,7 +19,7 @@ export interface YallaPriceValues {
 const PERIOD_LABEL: Record<string, string> = { year: "A year", month: "A month", once: "Once (for good)" };
 const select = "h-10 w-full rounded-[10px] border border-line-strong bg-white px-2 text-sm";
 
-/** 238 The list prices: dollars, and the pounds charged (empty: the dollars at the team's rate); 251 and what each pays for. */
+/** 238 The list prices: dollars, and the pounds for paying in pounds (empty: the dollars at the team's rate); 251 and what each pays for. */
 export function YallaPricesForm({ prices }: { prices: YallaPriceValues[] }) {
   const [state, action] = useActionState(saveYallaPricesAction, initialFormState);
   const v = state.values ?? {};

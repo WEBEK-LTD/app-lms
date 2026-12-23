@@ -5,6 +5,7 @@ import { checkStoresAction, resendPurchaseNoticeAction, saveStoreBillingAction, 
 import { Field, FormMessage, SubmitButton } from "@/components/form";
 import { useDashT } from "@/components/dashboard-i18n";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 
 /** 100.2 Selling in the app on or off. */
 export function StoreBillingForm({ enabled }: { enabled: boolean }) {
@@ -111,7 +112,7 @@ export function StoreItemForm({ item, currencies, defaultCurrency, formId }: { i
             <label htmlFor={id("kind")} className="text-sm font-semibold">
               {t("inapp.fieldKind")}
             </label>
-            <select id={id("kind")} name="kind" value={kind} onChange={(e) => setKind(e.target.value === "membership" ? "membership" : "course")} className="input">
+            <select id={id("kind")} name="kind" value={kind} ref={keepChoice} onChange={(e) => setKind(e.target.value === "membership" ? "membership" : "course")} className="input">
               <option value="course">{t("inapp.kindCourse")}</option>
               <option value="membership">{t("inapp.kindPlan")}</option>
             </select>

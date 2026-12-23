@@ -7,6 +7,7 @@ import { saveListingAction, saveOfficeAction } from "@/app/actions/listings";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 import { MediaImagesPicker } from "@/components/media-picker";
 import { useDashT } from "@/components/dashboard-i18n";
 import { FormActions, FormSection } from "@/components/page-kit";
@@ -152,6 +153,7 @@ export function ListingForm({
                   name="purposeChoice"
                   value={value}
                   checked={purpose === value}
+                  ref={keepChoice}
                   onChange={() => setPurpose(value)}
                   className="h-4 w-4 accent-midnight"
                 />

@@ -108,7 +108,7 @@ export default async function YallaAdminPage({ searchParams }: PageProps<"/admin
               Prices and periods
             </h2>
             <p className="m-0 text-[13px] text-muted">
-              Clients outside Egypt see the dollars. Yallapp&apos;s gateway charges the pounds: the ones set here, else the dollars at the team&apos;s rate, as for add-ons. A month adds a month from the end; once is for good, with no renewal or reminder. Yalla Exams is sold once it has a published release
+              Clients see the dollars and are charged them by card (Stripe) or PayPal. The pounds are what Kashier or Fawaterk charge: the ones set here, else the dollars at the team&apos;s rate, as for add-ons. A month adds a month from the end; once is for good, with no renewal or reminder. Yalla Exams is sold once it has a published release
               {catalog.latest.yalla_exams ? ` (now ${catalog.latest.yalla_exams.version})` : " (none yet)"}.
             </p>
           </div>

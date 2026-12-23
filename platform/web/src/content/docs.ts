@@ -1386,7 +1386,7 @@ Prices are in US dollars. A card shows **Free**, **From $X/mo** (the lowest pric
 
 ## Buying and applying
 
-Choose a plan: 1, 3 or 6 months, 1 or 2 years, or lifetime, as the designer offers them. On the website, you make a free Yallapp account first (or sign in) and come back to the checkout. At checkout, choose the app it goes on (one of your Studio apps of a kind it fits) or apply it later, enter a designer's code if you have one, and tick the box that there are no refunds. You pay by card through Kashier: your card details stay with Kashier. The template is put on your app and the receipt is emailed to you.
+Choose a plan: 1, 3 or 6 months, 1 or 2 years, or lifetime, as the designer offers them. On the website, you make a free Yallapp account first (or sign in) and come back to the checkout. At checkout, choose the app it goes on (one of your Studio apps of a kind it fits) or apply it later, enter a designer's code if you have one, and tick the box that there are no refunds. You pay by card through Stripe, in US dollars: your card details stay with Stripe. The template is put on your app and the receipt is emailed to you.
 
 **Preview it on my app first** shows the template with your app's name, logo and entries before you take it. A free template is applied from its page in one step.
 

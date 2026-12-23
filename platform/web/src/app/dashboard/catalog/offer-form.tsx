@@ -8,6 +8,7 @@ import { Icon } from "@/components/icon";
 import { FormActions } from "@/components/page-kit";
 import { offerLabel } from "@/lib/catalog/offers";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 import { ProductPicker, type ProductChoice } from "../selling/pickers";
 
 /**
@@ -53,7 +54,7 @@ export function OfferForm({
           <label htmlFor={f("kind")} className="text-sm font-semibold">
             {t("offers.kind")}
           </label>
-          <select id={f("kind")} name="kind" value={kind} onChange={(event) => setKind(event.target.value === "percent" ? "percent" : "free")} className="input input-sm">
+          <select id={f("kind")} name="kind" value={kind} ref={keepChoice} onChange={(event) => setKind(event.target.value === "percent" ? "percent" : "free")} className="input input-sm">
             <option value="free">{t("offers.kindFree")}</option>
             <option value="percent">{t("offers.kindPercent")}</option>
           </select>
@@ -69,7 +70,7 @@ export function OfferForm({
         <label htmlFor={f("scope")} className="text-sm font-semibold">
           {t("offers.scope")}
         </label>
-        <select id={f("scope")} name="scope" value={scope} onChange={(event) => setScope(event.target.value === "products" || event.target.value === "category" ? event.target.value : "all")} className="input input-sm">
+        <select id={f("scope")} name="scope" value={scope} ref={keepChoice} onChange={(event) => setScope(event.target.value === "products" || event.target.value === "category" ? event.target.value : "all")} className="input input-sm">
           <option value="all">{t("offers.scopeAll")}</option>
           <option value="category">{t("offers.scopeCategory")}</option>
           <option value="products">{t("offers.scopeProducts")}</option>

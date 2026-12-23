@@ -7,6 +7,7 @@ import { FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { btn } from "@/components/ui";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 
 /**
  * 106.14 "Rate this template", for an account that got it: 1 to 5 stars
@@ -70,7 +71,7 @@ export function RateForm({ slug, mine, name, designerName }: { slug: string; min
         <div className="flex gap-1" dir="ltr">
           {[1, 2, 3, 4, 5].map((n) => (
             <label key={n} className="cursor-pointer rounded-lg p-0.5 focus-within:outline-2 focus-within:outline-[var(--color-ember)]">
-              <input type="radio" name="stars" value={n} checked={stars === n} onChange={() => setStars(n)} className="sr-only" />
+              <input type="radio" name="stars" value={n} checked={stars === n} ref={keepChoice} onChange={() => setStars(n)} className="sr-only" />
               <Icon name="star" size={32} filled={n <= stars} className={n <= stars ? "text-[#f5a623]" : "opacity-35"} />
               <span className="sr-only">{t("marketPage.star", { count: n })}</span>
             </label>

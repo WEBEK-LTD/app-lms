@@ -207,7 +207,7 @@ export default async function AddonsPage({ searchParams }: PageProps<"/dashboard
               renews={renewing?.id ?? null}
               choices={checkout.choices}
               period={checkout.period}
-              provider={account ? PROVIDER_NAME[account.provider] : "Kashier"}
+              provider={PROVIDER_NAME[account?.provider ?? "stripe"]}
             />
           ) : (
             <p className="m-0 text-sm text-(--sp-muted)">{t("addons.noPrice")}</p>

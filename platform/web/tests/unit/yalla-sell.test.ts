@@ -85,6 +85,16 @@ describe("238 prices and the plan discount", () => {
     expect(offer.charged).toEqual({ cents: 1350000, currency: "EGP" });
     expect(offer.shown).toEqual({ cents: 27000, currency: "USD" });
   });
+
+  it("291.13 charges the dollars by card or PayPal with no pounds and no rate; Kashier needs one of them", () => {
+    const price = { usdCents: 30000, egpCents: null };
+    const usd = { cents: 27000, currency: "USD" };
+    for (const provider of ["stripe", "paypal", "iyzico"] as const) {
+      expect(yallaItemOffer(price, 10, "USD", provider, null), provider).toEqual({ shown: usd, charged: usd, line: null });
+      expect(yallaItemOffer(price, 10, "USD", provider, 50), provider).toEqual({ shown: usd, charged: usd, line: null });
+    }
+    expect(yallaItemOffer(price, 10, "USD", "kashier", null)).toBeNull();
+  });
 });
 
 describe("238 the offer", () => {

@@ -176,7 +176,7 @@ export default async function CheckoutPage({ params, searchParams }: PageProps<"
           initialApp={initialApp}
           renew={renew ? { licenceId: renew.id, app: renewApp ? appLabel(renewApp) : null, from: start === now ? t("studioMarket.fromToday") : formatDate(start, lang) } : null}
           afterEnd={template.afterEnd}
-          provider={account ? PROVIDER_NAME[account.provider] : "Kashier"}
+          provider={PROVIDER_NAME[account?.provider ?? "stripe"]}
           unavailable={unavailable}
           code={codeState}
           sale={quotes.some((q) => q.auto !== null) || Boolean(coupon)}

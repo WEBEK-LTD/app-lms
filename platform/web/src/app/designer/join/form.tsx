@@ -9,6 +9,7 @@ import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
 import { btn } from "@/components/ui";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 
 /**
  * 106.1 "Become a designer", as the owner approved it: four steps in one
@@ -208,7 +209,7 @@ export function JoinForm({ profile, countries, joined, host }: { profile: JoinPr
               <label htmlFor="f-country" className="text-sm font-semibold">
                 {t("studioMarket.countryLabel")}
               </label>
-              <select id="f-country" name="country" value={country} onChange={(e) => setCountry(e.target.value)} className="input" aria-invalid={state.errors?.country ? true : undefined}>
+              <select id="f-country" name="country" value={country} ref={keepChoice} onChange={(e) => setCountry(e.target.value)} className="input" aria-invalid={state.errors?.country ? true : undefined}>
                 {country ? null : <option value="">{t("studioMarket.countryChoose")}</option>}
                 {countries.map((c) => (
                   <option key={c.code} value={c.code}>
@@ -298,7 +299,7 @@ export function JoinForm({ profile, countries, joined, host }: { profile: JoinPr
               {rule("payments", t("studioMarket.rule5"))}
             </ul>
             <label className={`flex cursor-pointer items-start gap-3 rounded-xl bg-white px-4 py-3.5 ${agreed ? "border-2 border-midnight px-[15px] py-[13px]" : "border border-line-strong"}`}>
-              <input type="checkbox" name="terms" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5 h-[22px] w-[22px] flex-none accent-[var(--color-midnight)]" />
+              <input type="checkbox" name="terms" checked={agreed} ref={keepChoice} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5 h-[22px] w-[22px] flex-none accent-[var(--color-midnight)]" />
               <span className="text-[15px] font-semibold">
                 {t("studioMarket.agree")}{" "}
                 <button type="button" onClick={() => setFull((v) => !v)} aria-expanded={full} className="cursor-pointer border-0 bg-transparent p-0 font-semibold text-accent">

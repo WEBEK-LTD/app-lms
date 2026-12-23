@@ -6,6 +6,7 @@ import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form"
 import { Icon } from "@/components/icon";
 import type { OccasionPlans, OccasionRecord, OccasionTemplate, OccasionWebsiteStatus } from "@/lib/data/types";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 import { newOccasion, OCCASION_TEMPLATES, WEBSITE_STATUS_LABELS, WEBSITE_STATUSES } from "@/lib/occasions";
 import type { Plan } from "@/lib/plans";
 
@@ -66,7 +67,7 @@ export function OccasionForm({
             <label htmlFor="f-template" className="text-sm font-semibold">
               Kind
             </label>
-            <select id="f-template" name="template" value={pick.template} onChange={(ev) => choose({ template: ev.target.value as OccasionTemplate })} className="input">
+            <select id="f-template" name="template" value={pick.template} ref={keepChoice} onChange={(ev) => choose({ template: ev.target.value as OccasionTemplate })} className="input">
               {(templates ?? [occasion.template]).map((t) => (
                 <option key={t} value={t}>
                   {OCCASION_TEMPLATES[t].name}
@@ -79,7 +80,7 @@ export function OccasionForm({
             <label htmlFor="f-year" className="text-sm font-semibold">
               Year
             </label>
-            <select id="f-year" name="year" value={pick.year} onChange={(ev) => choose({ year: Number(ev.target.value) })} className="input">
+            <select id="f-year" name="year" value={pick.year} ref={keepChoice} onChange={(ev) => choose({ year: Number(ev.target.value) })} className="input">
               {(years ?? [pick.year]).map((y) => (
                 <option key={y} value={y}>
                   {y}

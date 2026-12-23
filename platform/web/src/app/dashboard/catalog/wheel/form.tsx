@@ -9,6 +9,7 @@ import { FormActions, FormSection } from "@/components/page-kit";
 import { btn } from "@/components/ui";
 import { sliceChances, WHEEL_LIMITS } from "@/lib/catalog/wheel-limits";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 
 type Kind = "percent" | "amount" | "none";
 interface SliceDraft {
@@ -99,7 +100,7 @@ export function WheelForm({ values, currency }: { values: Record<string, string>
                     <label htmlFor={`f-wheel-${s.key}-kind`} className="text-sm font-semibold">
                       {t("wheel.kind")}
                     </label>
-                    <select id={`f-wheel-${s.key}-kind`} name={`slice${n}Kind`} value={s.kind} onChange={(e) => change(s.key, { kind: e.target.value as Kind })} className="input">
+                    <select id={`f-wheel-${s.key}-kind`} name={`slice${n}Kind`} value={s.kind} ref={keepChoice} onChange={(e) => change(s.key, { kind: e.target.value as Kind })} className="input">
                       {KINDS.map((k) => (
                         <option key={k} value={k}>
                           {t(`wheel.kind_${k}`)}
