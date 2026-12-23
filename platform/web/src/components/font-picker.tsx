@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { keepChoice } from "@/lib/keep-choice";
 
 /**
  * 97.1 Choose any free font: type to search the catalog (GET /api/v1/fonts),
@@ -263,7 +264,7 @@ export function FontPicker({
       </div>
       {!arabicOnly && !compact ? (
         <label className="flex cursor-pointer items-center gap-2 text-xs text-muted">
-          <input type="checkbox" checked={arabic} onChange={(e) => setArabic(e.target.checked)} className="h-3.5 w-3.5 accent-midnight" />
+          <input type="checkbox" checked={arabic} ref={keepChoice} onChange={(e) => setArabic(e.target.checked)} className="h-3.5 w-3.5 accent-midnight" />
           {labels.arabicOnly}
         </label>
       ) : null}

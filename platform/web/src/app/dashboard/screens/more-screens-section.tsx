@@ -4,6 +4,7 @@ import { useDashT } from "@/components/dashboard-i18n";
 import { btn } from "@/components/ui";
 import type { DashKey } from "@/i18n/dashboard";
 import { Icon } from "@/components/icon";
+import { keepChoice } from "@/lib/keep-choice";
 import { SCREEN_LIMITS, SETTINGS_ALERTS, type ScreenLooks, type ScreenTexts, type SearchLook, type SettingsAlert, type SettingsLook } from "@/lib/studio/screens";
 
 /** 258 C Settings with all its alerts in the app's order, as the app starts with them. */
@@ -64,7 +65,7 @@ export function MoreScreensSection({
         <p className="m-0 text-sm text-muted">{t("studio.moreScreensText")}</p>
       </div>
       <label className="flex items-start gap-2 text-sm">
-        <input type="checkbox" className="mt-1" data-screen-look="settings-cards" checked={!!settings} onChange={(e) => onSettings(e.target.checked ? newSettingsLook() : null)} />
+        <input type="checkbox" className="mt-1" data-screen-look="settings-cards" checked={!!settings} ref={keepChoice} onChange={(e) => onSettings(e.target.checked ? newSettingsLook() : null)} />
         <span>
           <span className="font-semibold">{t("studio.settingsCards")}</span>
           <span className="block text-muted">{t("studio.settingsCardsHint")}</span>
@@ -108,6 +109,7 @@ export function MoreScreensSection({
           className="mt-1"
           data-screen-look="notifications"
           checked={looks.notifications === "grouped"}
+          ref={keepChoice}
           onChange={(e) => {
             const next: Record<string, string> = { ...looks };
             if (e.target.checked) next.notifications = "grouped";
@@ -123,7 +125,7 @@ export function MoreScreensSection({
       {courses ? (
         <>
           <label className="flex items-start gap-2 text-sm">
-            <input type="checkbox" className="mt-1" data-screen-look="search-page" checked={!!search} onChange={(e) => onSearch(e.target.checked ? { suggestions: [] } : null)} />
+            <input type="checkbox" className="mt-1" data-screen-look="search-page" checked={!!search} ref={keepChoice} onChange={(e) => onSearch(e.target.checked ? { suggestions: [] } : null)} />
             <span>
               <span className="font-semibold">{t("studio.searchPage")}</span>
               <span className="block text-muted">{t("studio.searchPageHint")}</span>

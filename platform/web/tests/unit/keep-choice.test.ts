@@ -10,10 +10,28 @@ import { keepChoice } from "@/lib/keep-choice";
 
 const SRC = join(process.cwd(), "src");
 
-/** The choices kept in state (`checked`, a select's `value`) of the forms sent by their action, and whether each has `ref={keepChoice}`. */
+/** Parts drawn inside another file's form: every choice kept in state in them. */
+const PARTS = ["app/dashboard/screens/", "app/dashboard/selling/pickers.tsx", "app/studio/editor/custom-app-studio.tsx", "components/font-picker.tsx", "components/period-choice.tsx"];
+
+/** With a named choice and no form sent by its action: editors that save by a request of their own, and two pickers with a listener of their own. */
+const NOT_IN_A_FORM = [
+  "app/admin/settings/cards/editor.tsx",
+  "app/admin/site-editor/pages.tsx",
+  "app/dashboard/pages/controls.tsx",
+  "app/dashboard/pages/editor.tsx",
+  "app/dashboard/pages/figma-look.tsx",
+  "app/dashboard/stories/stories-editor.tsx",
+  "app/studio/editor/import-dialog.tsx",
+  "components/currency-picker.tsx",
+  "components/time-zone-picker.tsx",
+];
+
+/** The choices kept in state (`checked`, a select's `value`) that a form's reset can reach, and whether each has `ref={keepChoice}`. */
 function choices(file: string): { where: string; kept: boolean }[] {
   const text = readFileSync(file, "utf8");
-  if (!/useActionState|<form[^>]*\baction=\{/.test(text)) return [];
+  const path = relative(SRC, file);
+  if (NOT_IN_A_FORM.includes(path)) return [];
+  const part = PARTS.some((p) => path.startsWith(p)) && !/<form[^>]*\baction=\{/.test(text);
   const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const attribute = (node: ts.JsxOpeningLikeElement, name: string) => node.attributes.properties.filter(ts.isJsxAttribute).find((a) => a.name.getText(source) === name);
   const inActionForm = (node: ts.Node): boolean => {
@@ -27,9 +45,9 @@ function choices(file: string): { where: string; kept: boolean }[] {
     if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
       const tag = node.tagName.getText(source);
       const inState = tag === "input" ? attribute(node, "checked") : tag === "select" ? attribute(node, "value") : undefined;
-      if (inState && (attribute(node, "name") || inActionForm(node))) {
+      if (inState && (part || attribute(node, "name") || inActionForm(node))) {
         const line = source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1;
-        found.push({ where: `${relative(SRC, file)}:${line}`, kept: attribute(node, "ref")?.initializer?.getText(source) === "{keepChoice}" });
+        found.push({ where: `${path}:${line}`, kept: attribute(node, "ref")?.initializer?.getText(source) === "{keepChoice}" });
       }
     }
     ts.forEachChild(node, visit);
@@ -84,9 +102,9 @@ describe("291.14 keepChoice", () => {
     expect(keepChoice({ form: null } as HTMLInputElement)).toBeUndefined();
   });
 
-  it("is on every choice kept in state of a form sent by its action", () => {
+  it("is on every choice kept in state that a form's reset can reach", () => {
     const all = pages(SRC).flatMap(choices);
-    expect(all.length).toBeGreaterThan(90);
+    expect(all.length).toBeGreaterThan(110);
     expect(all.filter((c) => !c.kept).map((c) => c.where)).toEqual([]);
   });
 });

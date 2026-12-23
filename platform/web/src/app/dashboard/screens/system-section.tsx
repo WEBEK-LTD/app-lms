@@ -3,6 +3,7 @@
 import { useDashT } from "@/components/dashboard-i18n";
 import { MediaPicker } from "@/components/media-picker";
 import type { DashKey } from "@/i18n/dashboard";
+import { keepChoice } from "@/lib/keep-choice";
 import { SYSTEM_LOOKS, SYSTEM_SCREENS, type SystemLook, type SystemScreenKey, type SystemScreenLook, type SystemScreensLook } from "@/lib/studio/premium-chrome";
 
 /**
@@ -65,7 +66,7 @@ export function SystemSection({ value, onChange }: { value: SystemScreensLook | 
       </div>
       <div className="grid gap-2 sm:grid-cols-2">
         <label className={`flex cursor-pointer items-start gap-2 rounded-xl border p-3 ${look === null ? "border-ink" : "border-line"}`}>
-          <input type="radio" name="system_look" checked={look === null} onChange={() => onChange(null)} />
+          <input type="radio" name="system_look" checked={look === null} ref={keepChoice} onChange={() => onChange(null)} />
           <span className="flex flex-col">
             <b>{t("studio.chromeLookClassic")}</b>
             <span className="text-sm text-muted">{t("studio.chromeLookClassicHint")}</span>
@@ -73,7 +74,7 @@ export function SystemSection({ value, onChange }: { value: SystemScreensLook | 
         </label>
         {SYSTEM_LOOKS.map((l) => (
           <label key={l} className={`flex cursor-pointer items-start gap-2 rounded-xl border p-3 ${look === l ? "border-ink" : "border-line"}`}>
-            <input type="radio" name="system_look" checked={look === l} onChange={() => onChange({ ...(value ?? {}), look: l })} />
+            <input type="radio" name="system_look" checked={look === l} ref={keepChoice} onChange={() => onChange({ ...(value ?? {}), look: l })} />
             <span className="flex flex-col">
               <b>{t(LOOK_NAMES[l])}</b>
               <span className="text-sm text-muted">{t(LOOK_HINTS[l])}</span>
@@ -100,7 +101,7 @@ export function SystemSection({ value, onChange }: { value: SystemScreensLook | 
               {SYSTEM_SCREENS.map((key) => (
                 <label key={key} className="flex flex-col gap-1 text-sm">
                   {t(SCREEN_NAMES[key])}
-                  <select className={FIELD} value={value.screens?.[key] ?? ""} onChange={(e) => setScreen(key, e.target.value as SystemScreenLook | "")} data-system-screen={key}>
+                  <select className={FIELD} value={value.screens?.[key] ?? ""} ref={keepChoice} onChange={(e) => setScreen(key, e.target.value as SystemScreenLook | "")} data-system-screen={key}>
                     <option value="">{t("studio.chromeSystemSame")}</option>
                     <option value="classic">{t("studio.chromeLookClassic")}</option>
                     {SYSTEM_LOOKS.filter((l) => l !== value.look).map((l) => (
