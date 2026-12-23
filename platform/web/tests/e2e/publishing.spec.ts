@@ -88,6 +88,9 @@ test("the team sets the publishing email and activates a Pro client", async () =
   await section.getByLabel("Publishing team email").fill("not an email");
   await section.getByRole("button", { name: "Save", exact: true }).click();
   await expect(section.getByText("Enter an email address.")).toBeVisible();
+  // A visitor's page reads the settings just before: the API keeps that copy for 30 seconds, and the emails it sends
+  // the team below (283.11) still go to the address saved here.
+  expect((await admin.request.get("/api/site-pixels")).status()).toBe(200);
   await section.getByLabel("Publishing team email").fill(teamEmail);
   await section.getByRole("button", { name: "Save", exact: true }).click();
   await expect(section.getByText("Saved. Clients now see this address")).toBeVisible();
