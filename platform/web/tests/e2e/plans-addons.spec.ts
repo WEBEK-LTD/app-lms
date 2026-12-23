@@ -259,6 +259,13 @@ test("a client chooses 6 months on the Plan page, pays EGP 650 on Kashier and ge
   await expect(pay.locator('[data-period-choice] [data-period="6"] input')).toBeChecked();
   await expect(pay.getByText("$13 / 6 months")).toBeVisible();
   await expect(pay.locator("[data-charge-line]")).toHaveText(/You'll be charged EGP\s650 \(about \$13\)/);
+  // 291.14 A payment refused for its address keeps the period picked; then back to 6 months.
+  await pay.locator('[data-period-choice] [data-period="12"]').click();
+  await pay.locator('button[type="submit"]').click();
+  await expect(pay.getByLabel("City")).toHaveAttribute("aria-invalid", "true");
+  await expect(pay.locator('[data-period-choice] [data-period="12"] input')).toBeChecked();
+  await pay.locator('[data-period-choice] [data-period="6"]').click();
+  await expect(pay.locator("[data-charge-line]")).toHaveText(/You'll be charged EGP\s650 \(about \$13\)/);
   await pay.getByLabel("City").fill("Cairo");
   await pay.getByLabel("Billing address").fill("12 Tahrir Square, Downtown");
   await pay.getByRole("button", { name: "Pay and activate" }).click();
