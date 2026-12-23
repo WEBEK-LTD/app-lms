@@ -4,10 +4,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { withoutDemo } from "@/lib/admin/overview";
 import { isSetupComplete, newApp, queueBuild } from "@/lib/app/setup";
 import { GET as DOWNLOAD } from "@/app/demo/download/[slug]/route";
-import { demoSecondAppBuild, demoSecondAppVariant, demoDownloadBuild, isDemoApp, listDemoApps, withDemoChecked } from "@/lib/demo/apps";
+import { demoSecondAppBuild, demoSecondAppVariant, demoDownloadBuild, downloadableDemos, downloadableSecondApps, isDemoApp, listDemoApps, withDemoChecked } from "@/lib/demo/apps";
 import { checkoutAccount } from "@/lib/catalog/settings";
 import { MemoryStore } from "@/lib/data/memory";
-import type { App, CatalogOrder } from "@/lib/data/types";
+import type { App, Build, CatalogOrder } from "@/lib/data/types";
 import { artPng } from "@/lib/demo/art";
 import { EMPTY_DRIVER } from "@/lib/rides/settings";
 import { placeDemoOrder } from "@/lib/demo/checkout";
@@ -921,6 +921,103 @@ describe("building a demo app and its public download", () => {
       const download = await DOWNLOAD(new Request(`https://yallapp.com.tr/demo/download/${slug}?app=second`), { params: Promise.resolve({ slug }) });
       expect(download.headers.get("location")).toContain(`/demo/${slug}-staff.apk?expires=`);
     }
+  });
+});
+
+describe("285.7 the demo pages ask for every demo's download at once", { timeout: 40_000 }, () => {
+  afterEach(() => {
+    (globalThis as { __yallappStore?: unknown }).__yallappStore = undefined;
+  });
+
+  /** The store, with the name of each call to it kept. */
+  function counted(store: MemoryStore): { store: MemoryStore; calls: string[] } {
+    const calls: string[] = [];
+    const spy = new Proxy(store, {
+      get(target, key) {
+        const value = Reflect.get(target, key) as unknown;
+        if (typeof value !== "function") return value;
+        return (...args: unknown[]) => {
+          calls.push(String(key));
+          return (value as (...a: unknown[]) => unknown).apply(target, args);
+        };
+      },
+    });
+    return { store: spy, calls };
+  }
+
+  it("answers as each demo's own download does, with one read of the builds instead of one a demo", async () => {
+    const store = new MemoryStore();
+    await setupDemoApps(deps(store));
+    const find = async (id: string) => (await listDemoApps(store)).find((a) => demoIdOf(a) === id)!;
+    let n = 0;
+    const build = async (app: App, input: Partial<Build> = {}) =>
+      store.createBuild({
+        id: `b${++n}`,
+        clientId: app.clientId,
+        appId: app.id,
+        versionName: "1.0.0",
+        status: "ready",
+        stages: { queued: "done", android: "done", ios: "skipped", upload_play: "skipped", upload_testflight: "skipped" },
+        config: {} as never,
+        storeListing: { storeTitle: "", shortDescription: "", fullDescription: "", supportEmail: "", privacyUrl: "" },
+        autoPublish: false,
+        artifacts: [{ kind: "apk", url: `https://files.yallapp.test/b${n}/app.apk` }],
+        message: null,
+        logUrl: null,
+        createdAt: NOW,
+        startedAt: NOW,
+        finishedAt: NOW,
+        updatedAt: NOW,
+        ...input,
+      });
+    const choose = async (id: string, b: Build) => store.updateApp((await find(id)).id, { demoBuildId: b.id }, NOW);
+
+    const shop = await build(await find("store"));
+    await choose("store", shop);
+    // Another demo's build, a failed one, one with no APK, and one that is gone.
+    await choose("booking", shop);
+    await choose("events", await build(await find("events"), { status: "failed", artifacts: [] }));
+    await choose("donations", await build(await find("donations"), { artifacts: [{ kind: "aab", url: "https://files.yallapp.test/x.aab" }] }));
+    await store.updateApp((await find("delivery")).id, { demoBuildId: "gone" }, NOW);
+    // The second apps: the ready one isn't the newest; only customers' builds; the ready one older than the last ten.
+    await build(await find("school"), { variant: "staff" });
+    await build(await find("school"), { variant: "staff", status: "failed", artifacts: [] });
+    await build(await find("food"), { variant: "app" });
+    await build(await find("rides"), { variant: "courier" });
+    for (let i = 0; i < 10; i += 1) await build(await find("rides"), { variant: "courier", status: "failed", artifacts: [] });
+
+    const apps = await listDemoApps(store);
+    expect(apps.length).toBeGreaterThan(30);
+    const main: Record<string, boolean> = {};
+    const second: Record<string, boolean> = {};
+    for (const app of apps) {
+      main[demoIdOf(app)] = (await demoDownloadBuild(store, app)) !== null;
+      second[demoIdOf(app)] = (await demoSecondAppBuild(store, app)) !== null;
+    }
+    const seen = counted(store);
+    expect(await downloadableDemos(seen.store, apps)).toEqual(main);
+    expect(seen.calls).toEqual(["listBuildFiles"]);
+    expect(await downloadableSecondApps(seen.store, apps)).toEqual(second);
+    expect(seen.calls).toEqual(["listBuildFiles", "listBuildFiles"]);
+    expect(Object.keys(main).filter((id) => main[id])).toEqual(["store"]);
+    expect(Object.keys(second).filter((id) => second[id])).toEqual(["school"]);
+
+    // The pages' own reads: the demo account, its apps and the builds, however many demos there are.
+    const { demoDownloads, demoSecondDownloads } = await import("@/site/demo");
+    const page = counted(store);
+    (globalThis as { __yallappStore?: unknown }).__yallappStore = Promise.resolve(page.store);
+    expect(await demoDownloads()).toEqual(main);
+    expect(await demoSecondDownloads()).toEqual(second);
+    expect(page.calls.filter((c) => c === "getBuild" || c === "listBuildsByApp")).toEqual([]);
+    expect(page.calls.filter((c) => c === "listBuildFiles")).toHaveLength(2);
+    expect(page.calls.length).toBeLessThanOrEqual(8);
+  });
+
+  it("without the database every demo waits for its download, as before", async () => {
+    (globalThis as { __yallappStore?: unknown }).__yallappStore = Promise.reject(new Error("no database"));
+    const { demoDownloads, demoSecondDownloads } = await import("@/site/demo");
+    expect(await demoDownloads()).toEqual({});
+    expect(await demoSecondDownloads()).toEqual({});
   });
 });
 

@@ -72,6 +72,7 @@ import type {
   App,
   Asset,
   Build,
+  BuildFiles,
   BuildVariant,
   BuildStatus,
   Client,
@@ -897,6 +898,13 @@ export class MemoryStore implements DataStore {
       .sort((a, b) => b.number - a.number)
       .slice(0, limit)
       .map(clone);
+  }
+
+  async listBuildFiles(which: { ids: readonly string[] } | { appIds: readonly string[]; variants: readonly BuildVariant[] }): Promise<BuildFiles[]> {
+    return [...this.builds.values()]
+      .filter((b) => ("ids" in which ? which.ids.includes(b.id) : which.appIds.includes(b.appId) && which.variants.includes(b.variant ?? "app")))
+      .sort((a, b) => b.number - a.number)
+      .map((b) => clone({ id: b.id, appId: b.appId, variant: b.variant ?? "app", number: b.number, status: b.status, artifacts: b.artifacts }));
   }
 
   async listBuilds(input: { status?: BuildStatus; limit: number; newestFirst?: boolean }): Promise<Build[]> {
