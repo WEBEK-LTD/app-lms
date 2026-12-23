@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DefaultSelect } from "@/components/default-select";
 import { ReadOnly } from "@/components/read-only";
 import { Section } from "@/components/ui";
 import { COMPANY } from "@/lib/company";
@@ -34,10 +35,10 @@ export default async function SeoSocialSettingsPage() {
               <input name="s.twitterHandle" defaultValue={s.twitterHandle ?? ""} placeholder="@yallapp" maxLength={60} dir="ltr" className={input} />
             </Field>
             <Field label="X card" hint="The large image card is what the site uses today.">
-              <select name="s.twitterCard" defaultValue={s.twitterCard ?? "summary_large_image"} className={input}>
+              <DefaultSelect name="s.twitterCard" defaultValue={s.twitterCard ?? "summary_large_image"} className={input}>
                 <option value="summary_large_image">Large image</option>
                 <option value="summary">Small image beside the text</option>
-              </select>
+              </DefaultSelect>
             </Field>
           </div>
           <div className="flex flex-wrap gap-4">

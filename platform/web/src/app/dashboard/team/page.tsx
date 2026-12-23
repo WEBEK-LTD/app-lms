@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cancelInvitationAction, removeMemberAction, resendInvitationAction } from "@/app/actions/team";
+import { DefaultSelect } from "@/components/default-select";
 import { SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { KitCallout, KitDrawer, KitFold, KitHeader, KitMore, KitPage, KitStatus, KitThumb, kit } from "@/components/studio-page";
@@ -297,14 +298,14 @@ export default async function TeamPage({ searchParams }: PageProps<"/dashboard/t
                 <label htmlFor="f-activity-person" className="text-[13px] font-semibold text-(--sp-muted)">
                   {t("team.activityPerson")}
                 </label>
-                <select id="f-activity-person" name="person" defaultValue={person ?? ""} className={`${kit.field} min-w-48`}>
+                <DefaultSelect id="f-activity-person" name="person" defaultValue={person ?? ""} className={`${kit.field} min-w-48`}>
                   <option value="">{t("team.activityEveryone")}</option>
                   {people.map((p) => (
                     <option key={p.id} value={p.id}>
                       {p.name}
                     </option>
                   ))}
-                </select>
+                </DefaultSelect>
               </div>
               <button type="submit" className={kit.quiet}>
                 {t("team.activityShow")}

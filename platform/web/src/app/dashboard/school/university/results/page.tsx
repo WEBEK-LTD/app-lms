@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { publishSectionAction, saveSectionGradesAction } from "@/app/actions/university";
+import { DefaultSelect } from "@/components/default-select";
 import { Badge } from "@/components/ui";
 import { requireClient } from "@/lib/auth/session";
 import { dashboardText } from "@/lib/dashboard-lang";
@@ -99,14 +100,14 @@ export default async function UniversityResultsPage({ searchParams }: { searchPa
                         <label htmlFor={`f-grade-${p!.id}`} className="sr-only">
                           {t("university.gradeFor", { name: p!.name })}
                         </label>
-                        <select id={`f-grade-${p!.id}`} name={`grade_${p!.id}`} defaultValue={e.grade ?? ""} className="input input-sm w-[100px]">
+                        <DefaultSelect id={`f-grade-${p!.id}`} name={`grade_${p!.id}`} defaultValue={e.grade ?? ""} className="input input-sm w-[100px]">
                           <option value="">{t("university.fromMark")}</option>
                           {data.settings.scale.map((g) => (
                             <option key={g.letter} value={g.letter}>
                               {g.letter}
                             </option>
                           ))}
-                        </select>
+                        </DefaultSelect>
                       </td>
                     </tr>
                   ))}

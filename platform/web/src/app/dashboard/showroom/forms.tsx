@@ -4,6 +4,7 @@ import { useActionState, type ReactNode } from "react";
 import { saveShowroomSettingsAction, saveShowroomVehicleAction, showroomInquiryAction, showroomSellAction } from "@/app/actions/showroom";
 import { CurrencyPicker } from "@/components/currency-picker";
 import { useDashT } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { FormActions, FormSection } from "@/components/page-kit";
 import { TimeZonePicker } from "@/components/time-zone-picker";
@@ -39,13 +40,13 @@ function Select({ id, name, label, value, options, error }: { id: string; name: 
       <label htmlFor={id} className="text-sm font-semibold">
         {label}
       </label>
-      <select id={id} name={name} defaultValue={value} className="input">
+      <DefaultSelect id={id} name={name} defaultValue={value} className="input">
         {options.map((o) => (
           <option key={o.value} value={o.value}>
             {o.label}
           </option>
         ))}
-      </select>
+      </DefaultSelect>
       <FieldError id={`${id}-error`} error={error} />
     </div>
   );

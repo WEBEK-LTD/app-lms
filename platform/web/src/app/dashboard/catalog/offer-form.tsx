@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import { addOfferAction, updateOfferAction } from "@/app/actions/catalog";
 import { useDashLang, useDashT } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { FormActions } from "@/components/page-kit";
@@ -83,14 +84,14 @@ export function OfferForm({
             <label htmlFor={f("category")} className="text-sm font-semibold">
               {t("offers.category")}
             </label>
-            <select id={f("category")} name="categoryId" defaultValue={v.categoryId ?? ""} className="input input-sm" aria-invalid={e.categoryId ? true : undefined} aria-describedby={e.categoryId ? `${f("category")}-error` : undefined}>
+            <DefaultSelect id={f("category")} name="categoryId" defaultValue={v.categoryId ?? ""} className="input input-sm" aria-invalid={e.categoryId ? true : undefined} aria-describedby={e.categoryId ? `${f("category")}-error` : undefined}>
               <option value="">{t("offers.categoryChoose")}</option>
               {categories.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.name}
                 </option>
               ))}
-            </select>
+            </DefaultSelect>
           </>
         ) : (
           <p className="m-0 text-sm text-muted">{t("offers.categoryNone")}</p>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/app/admin/link";
 import { makeAgencyAction } from "@/app/actions/admin-agencies";
 import { AdminTitle } from "@/app/admin/title";
+import { DefaultSelect } from "@/components/default-select";
 import { SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { ReadOnly } from "@/components/read-only";
@@ -152,13 +153,13 @@ export default async function AgenciesPage({ searchParams }: PageProps<"/admin/a
             </label>
             <label className="flex flex-col gap-1.5 text-sm font-semibold">
               Tier
-              <select name="tier" className="input" defaultValue={tiers[0]?.key}>
+              <DefaultSelect name="tier" className="input" defaultValue={tiers[0]?.key}>
                 {tiers.map((tier) => (
                   <option key={tier.key} value={tier.key}>
                     {tier.name} · {percentOf(tier.discountBp)} off
                   </option>
                 ))}
-              </select>
+              </DefaultSelect>
             </label>
             <div className="sm:col-span-3">
               <SubmitButton className="h-11">Make it an agency</SubmitButton>

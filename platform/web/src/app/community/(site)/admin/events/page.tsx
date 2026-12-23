@@ -5,6 +5,7 @@ import { cmLinks } from "@/components/community/site/links";
 import { event, events, type CmEvent } from "@/components/community/site/next";
 import { ApiButton, ApiForm, PageNote, When } from "@/components/community/site/next-ui";
 import { CM_WORDS2, type CmWords2 } from "@/components/community/site/words2";
+import { DefaultSelect } from "@/components/default-select";
 
 export const metadata: Metadata = { title: "Events", robots: { index: false } };
 
@@ -23,8 +24,8 @@ function EventFields({ w2, e }: { w2: CmWords2; e?: CmEvent }) {
       <label className="cm-field">{w2.title}<input name="title" required maxLength={140} defaultValue={e?.title ?? ""} /></label>
       <label className="cm-field">{w2.description}<textarea name="description" maxLength={8000} defaultValue={e?.description ?? ""} /></label>
       <div className="cm-row" style={{ gap: 14 }}>
-        <label className="cm-field" style={{ flex: 1 }}>{w2.eventKind}<select name="kind" defaultValue={e?.kind ?? "live"}><option value="live">{w2.live}</option><option value="online">{w2.online}</option><option value="in_person">{w2.inPerson}</option></select></label>
-        <label className="cm-field" style={{ flex: 1 }}>{w2.timeZone}<select name="time_zone" defaultValue={tz}>{ZONES.map((z) => <option key={z} value={z}>{z}</option>)}</select></label>
+        <label className="cm-field" style={{ flex: 1 }}>{w2.eventKind}<DefaultSelect name="kind" defaultValue={e?.kind ?? "live"}><option value="live">{w2.live}</option><option value="online">{w2.online}</option><option value="in_person">{w2.inPerson}</option></DefaultSelect></label>
+        <label className="cm-field" style={{ flex: 1 }}>{w2.timeZone}<DefaultSelect name="time_zone" defaultValue={tz}>{ZONES.map((z) => <option key={z} value={z}>{z}</option>)}</DefaultSelect></label>
         <label className="cm-field" style={{ flex: 1 }}>{w2.startsAt}<input type="datetime-local" name="d:starts_at" required defaultValue={local(e?.starts_at)} /></label>
         <label className="cm-field" style={{ flex: 1 }}>{w2.endsAt}<input type="datetime-local" name="d:ends_at" defaultValue={local(e?.ends_at)} /></label>
       </div>

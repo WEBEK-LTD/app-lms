@@ -6,6 +6,7 @@ import { challenge, challengeEntries, challenges, type Challenge } from "@/compo
 import { ApiButton, ApiForm, PageNote } from "@/components/community/site/next-ui";
 import type { CmWords } from "@/components/community/site/words";
 import { CM_WORDS2, type CmWords2 } from "@/components/community/site/words2";
+import { DefaultSelect } from "@/components/default-select";
 
 export const metadata: Metadata = { title: "Challenges", robots: { index: false } };
 
@@ -24,7 +25,7 @@ function ChallengeFields({ w, w2, c }: { w: CmWords; w2: CmWords2; c?: Challenge
       </div>
       <div className="cm-row" style={{ gap: 14 }}>
         <label className="cm-field" style={{ flex: 1 }}>{w2.rewardPoints}<input type="number" name="n:reward_points" min={0} defaultValue={c?.reward_points ?? 100} /></label>
-        <label className="cm-field" style={{ flex: 1 }}>{w2.rewardBadge}<select name="z:reward_badge" defaultValue={c?.reward_badge ?? ""}><option value="">—</option><option value="gold">{w.badgeGold}</option><option value="green">{w.badgeGreen}</option><option value="blue">{w.badgeBlue}</option></select></label>
+        <label className="cm-field" style={{ flex: 1 }}>{w2.rewardBadge}<DefaultSelect name="z:reward_badge" defaultValue={c?.reward_badge ?? ""}><option value="">—</option><option value="gold">{w.badgeGold}</option><option value="green">{w.badgeGreen}</option><option value="blue">{w.badgeBlue}</option></DefaultSelect></label>
         <label className="cm-field" style={{ flex: 2 }}>{w2.cover}<input type="url" name="cover_url" defaultValue={c?.cover_url ?? ""} placeholder="https://" /></label>
       </div>
     </>

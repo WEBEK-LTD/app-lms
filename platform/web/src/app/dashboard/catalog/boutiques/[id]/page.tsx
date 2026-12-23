@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { deleteBoutiqueAction, deleteBoutiqueStaffAction, setBoutiqueStaffActiveAction } from "@/app/actions/boutiques";
+import { DefaultSelect } from "@/components/default-select";
 import { SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { Badge, btn, Notice, PageHeader, Section } from "@/components/ui";
@@ -117,13 +118,13 @@ export default async function BoutiquePage({ params, searchParams }: { params: P
         <form className="flex flex-wrap items-end gap-2">
           <label className="flex flex-col gap-1.5 text-sm font-semibold">
             {t("boutiques.month")}
-            <select name="month" defaultValue={month} className="input" dir="ltr">
+            <DefaultSelect name="month" defaultValue={month} className="input" dir="ltr">
               {statementMonths(now).map((m) => (
                 <option key={m} value={m}>
                   {m}
                 </option>
               ))}
-            </select>
+            </DefaultSelect>
           </label>
           <button type="submit" className={`${btn.secondary} h-11`}>
             {t("boutiques.show")}

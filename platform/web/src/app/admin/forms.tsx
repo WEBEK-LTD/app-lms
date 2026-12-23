@@ -2,6 +2,7 @@
 
 import { useActionState, useState, type FormEvent } from "react";
 import { activateClientAction, addClientAction, finishReleaseUploadAction, saveClientDetailsAction, startReleaseUploadAction, uploadReleasePartAction } from "@/app/actions/admin";
+import { DefaultSelect } from "@/components/default-select";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { initialFormState, type FormState } from "@/lib/forms";
 import { RELEASE_MAX_BYTES } from "@/lib/releases/limits";
@@ -48,13 +49,13 @@ export function ActivateForm({
         <label htmlFor={id("plan")} className="text-sm font-semibold">
           Plan
         </label>
-        <select id={id("plan")} name="plan" className="input input-sm" defaultValue={state.values?.plan ?? plan}>
+        <DefaultSelect id={id("plan")} name="plan" className="input input-sm" defaultValue={state.values?.plan ?? plan}>
           {(shown ?? plansOfFamily(family)).map((p) => (
             <option key={p} value={p}>
               {planNames[p]}
             </option>
           ))}
-        </select>
+        </DefaultSelect>
         <FieldError id={`${id("plan")}-error`} error={state.errors?.plan} />
       </div>
       <Field
@@ -135,7 +136,7 @@ export function ClientDetailsForm({
         <label htmlFor={`f-country-${clientId}`} className="text-sm font-semibold">
           Country
         </label>
-        <select
+        <DefaultSelect
           id={`f-country-${clientId}`}
           name="country"
           defaultValue={v.country ?? country ?? ""}
@@ -148,7 +149,7 @@ export function ClientDetailsForm({
               {c.name}
             </option>
           ))}
-        </select>
+        </DefaultSelect>
         <span id={`f-country-${clientId}-hint`} className="text-[13px] text-muted">
           The currency of Yallapp&apos;s prices, our support number they see and their receipts&apos; time zone.
         </span>
@@ -273,7 +274,7 @@ export function ReleaseForm() {
         <label htmlFor="f-product" className="text-sm font-semibold">
           Plugin
         </label>
-        <select
+        <DefaultSelect
           id="f-product"
           name="product"
           defaultValue={v.product ?? "yallapp"}
@@ -284,7 +285,7 @@ export function ReleaseForm() {
           <option value="yalla_lms">Yalla LMS</option>
           <option value="yalla_theme">Yalla theme</option>
           <option value="yalla_exams">Yalla Exams</option>
-        </select>
+        </DefaultSelect>
       </div>
       <div className="flex flex-col gap-1.5">
         <label htmlFor="f-file" className="text-sm font-semibold">

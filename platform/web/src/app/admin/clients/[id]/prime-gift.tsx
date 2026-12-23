@@ -2,6 +2,7 @@ import {
   givePrimeGiftAction,
   removePrimeGiftAction,
 } from "@/app/actions/admin-prime-gift";
+import { DefaultSelect } from "@/components/default-select";
 import { SubmitButton } from "@/components/form";
 import { btn } from "@/components/ui";
 import { primeGiftActive } from "@/lib/admin/prime-gift";
@@ -108,7 +109,7 @@ export function PrimeGiftCard({
           <input type="hidden" name="clientId" value={clientId} />
           <label className="flex flex-col gap-1 text-sm font-semibold">
             App
-            <select
+            <DefaultSelect
               name="appId"
               className="input"
               defaultValue={apps.length === 1 ? apps[0]!.id : "all"}
@@ -121,7 +122,7 @@ export function PrimeGiftCard({
                   {appLabel(app)}
                 </option>
               ))}
-            </select>
+            </DefaultSelect>
           </label>
           <label className="flex flex-col gap-1 text-sm font-semibold">
             Last day (optional)

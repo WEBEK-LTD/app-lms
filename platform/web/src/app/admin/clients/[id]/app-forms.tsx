@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { cancelMoveAction, confirmMoveCodeAction, copyAppAction, createAppForClientAction, requestMoveAction, requestPlanMoveAction } from "@/app/actions/admin-apps";
+import { DefaultSelect } from "@/components/default-select";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { initialFormState } from "@/lib/forms";
@@ -29,7 +30,7 @@ export function CreateAppForm({ clientId, groups }: { clientId: string; groups: 
         <label htmlFor="f-app-start" className="text-sm font-semibold">
           Starts from
         </label>
-        <select id="f-app-start" name="start" required defaultValue={state.values?.start ?? ""} className="input input-sm" aria-invalid={state.errors?.start ? true : undefined} aria-describedby={state.errors?.start ? "f-app-start-error" : undefined}>
+        <DefaultSelect id="f-app-start" name="start" required defaultValue={state.values?.start ?? ""} className="input input-sm" aria-invalid={state.errors?.start ? true : undefined} aria-describedby={state.errors?.start ? "f-app-start-error" : undefined}>
           <option value="" disabled>
             Choose a type or a Studio template
           </option>
@@ -42,7 +43,7 @@ export function CreateAppForm({ clientId, groups }: { clientId: string; groups: 
               ))}
             </optgroup>
           ))}
-        </select>
+        </DefaultSelect>
         <FieldError id="f-app-start-error" error={state.errors?.start} />
       </div>
       <Field id="f-app-name" label="App name" name="name" required maxLength={30} defaultValue={state.values?.name} error={state.errors?.name} small />

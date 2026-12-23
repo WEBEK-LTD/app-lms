@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useState } from "react";
 import { savePlanAction, savePlanLimitsAction, saveStoragePacksAction, removeStudioPlanAction, saveStudioPlanAction } from "@/app/actions/admin-settings";
 import { AvailabilityFields, type AvailabilityGroup } from "./availability";
+import { DefaultSelect } from "@/components/default-select";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { btn } from "@/components/ui";
 import { initialFormState, type FormState } from "@/lib/forms";
@@ -576,13 +577,13 @@ function PlanLimitsFields({ plan, state, features, limits, supportLevels, extra,
             <label htmlFor={id("support")} className="text-sm font-semibold">
               Support
             </label>
-            <select id={id("support")} name="support" defaultValue={v("support", plan.support)} className="input input-sm">
+            <DefaultSelect id={id("support")} name="support" defaultValue={v("support", plan.support)} className="input input-sm">
               {supportLevels.map((s) => (
                 <option key={s.id} value={s.id}>
                   {s.label}
                 </option>
               ))}
-            </select>
+            </DefaultSelect>
             <FieldError id={`${id("support")}-error`} error={state.errors?.support} />
           </div>
         </div>

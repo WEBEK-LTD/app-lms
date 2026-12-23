@@ -7,6 +7,7 @@ import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form"
 import { FormActions } from "@/components/page-kit";
 import { TimeZonePicker } from "@/components/time-zone-picker";
 import { useDashT, useKnownText } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import { initialFormState } from "@/lib/forms";
 import { keepChoice } from "@/lib/keep-choice";
 import { AreasEditor, ProductPicker, SlotList, slotRowsOf, type AreasStart, type CountryChoice, type ProductChoice } from "./pickers";
@@ -285,14 +286,14 @@ export function FlashSaleForm({
           <label htmlFor={f("category")} className="text-sm font-semibold">
             {t("selling.flashCategory")}
           </label>
-          <select id={f("category")} name="categoryId" defaultValue={v.categoryId ?? ""} className="input input-sm">
+          <DefaultSelect id={f("category")} name="categoryId" defaultValue={v.categoryId ?? ""} className="input input-sm">
             <option value="">{t("selling.countryNone")}</option>
             {categories.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
         </div>
       ) : null}
       <div className="grid gap-3 sm:grid-cols-2">
@@ -300,10 +301,10 @@ export function FlashSaleForm({
           <label htmlFor={f("kind")} className="text-sm font-semibold">
             {t("selling.flashKind")}
           </label>
-          <select id={f("kind")} name="kind" defaultValue={v.kind ?? "percent"} className="input input-sm">
+          <DefaultSelect id={f("kind")} name="kind" defaultValue={v.kind ?? "percent"} className="input input-sm">
             <option value="percent">{t("selling.flashPercent")}</option>
             <option value="price">{t("selling.flashPrice", { currency })}</option>
-          </select>
+          </DefaultSelect>
         </div>
         <Field label={t("selling.flashValue")} id={f("value")} name="value" inputMode="decimal" defaultValue={v.value} error={e.value} small />
       </div>
@@ -471,14 +472,14 @@ export function BouquetForm({ values: saved, categories, addons, platform }: { v
     categories ? (
       <label className="flex flex-col gap-1.5 text-sm font-semibold">
         {label}
-        <select name={name} defaultValue={v[name] ?? ""} className="input input-sm font-normal" aria-invalid={error ? true : undefined} data-bouquet-select={name}>
+        <DefaultSelect name={name} defaultValue={v[name] ?? ""} className="input input-sm font-normal" aria-invalid={error ? true : undefined} data-bouquet-select={name}>
           <option value="">{t("selling.bouquetChoose")}</option>
           {categories.map((c) => (
             <option key={c.id} value={c.id}>
               {c.name}
             </option>
           ))}
-        </select>
+        </DefaultSelect>
         <FieldError id={`f-${name}-error`} error={error} />
       </label>
     ) : (
@@ -623,14 +624,14 @@ export function TechForm({ values: saved, categories, currency }: { values: Reco
   const select = (name: string, label: string, hint?: string) => (
     <label className="flex flex-col gap-1.5 text-sm font-semibold">
       {label}
-      <select name={name} defaultValue={v[name] ?? ""} aria-invalid={e[name] ? true : undefined} className="input h-10 font-normal">
+      <DefaultSelect name={name} defaultValue={v[name] ?? ""} aria-invalid={e[name] ? true : undefined} className="input h-10 font-normal">
         <option value="">{t("tech.none")}</option>
         {categories.map((c) => (
           <option key={c.id} value={c.id}>
             {c.name}
           </option>
         ))}
-      </select>
+      </DefaultSelect>
       {hint ? <span className="text-[13px] font-normal text-muted">{hint}</span> : null}
       <FieldError id={`f-${name}-error`} error={e[name]} />
     </label>

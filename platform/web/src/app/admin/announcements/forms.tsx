@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { createAnnouncementAction, updateAnnouncementAction } from "@/app/actions/admin-announcements";
+import { DefaultSelect } from "@/components/default-select";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { Markdown } from "@/components/markdown";
 import type { AnnouncementFormValues } from "@/lib/announcements";
@@ -170,10 +171,10 @@ export function AnnouncementForm({
           <label htmlFor="f-severity" className="text-sm font-semibold">
             Style
           </label>
-          <select id="f-severity" name="severity" defaultValue={v("severity")} className="input">
+          <DefaultSelect id="f-severity" name="severity" defaultValue={v("severity")} className="input">
             <option value="info">Information</option>
             <option value="warning">Warning</option>
-          </select>
+          </DefaultSelect>
         </div>
         <Field label="Link" name="linkUrl" defaultValue={v("linkUrl")} placeholder="https://… or /pricing" hint="Optional." error={e.linkUrl} className="sm:col-span-2" />
         <Field label="Link text" name="linkLabel" maxLength={60} defaultValue={v("linkLabel")} placeholder="Learn more" error={e.linkLabel} />

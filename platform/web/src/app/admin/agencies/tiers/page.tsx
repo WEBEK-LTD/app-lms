@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/app/admin/link";
 import { saveAgencyBillingAction, saveAgencyTiersAction } from "@/app/actions/admin-agencies";
 import { AdminTitle } from "@/app/admin/title";
+import { DefaultSelect } from "@/components/default-select";
 import { SubmitButton } from "@/components/form";
 import { ReadOnly } from "@/components/read-only";
 import { can } from "@/lib/admin/permissions";
@@ -64,10 +65,10 @@ export default async function AgencyTiersPage({ searchParams }: PageProps<"/admi
                 </label>
                 <label className="flex flex-col gap-1.5 text-sm font-semibold">
                   White label
-                  <select name={`white_label_${key}`} defaultValue={tier?.whiteLabel ?? "paid"} className="input">
+                  <DefaultSelect name={`white_label_${key}`} defaultValue={tier?.whiteLabel ?? "paid"} className="input">
                     <option value="included">Included</option>
                     <option value="paid">Paid for</option>
-                  </select>
+                  </DefaultSelect>
                 </label>
               </fieldset>
             );

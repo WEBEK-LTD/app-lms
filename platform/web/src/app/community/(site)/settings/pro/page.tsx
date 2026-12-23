@@ -7,6 +7,7 @@ import { myPro, showcase } from "@/components/community/site/next";
 import { ApiButton, PageHead, PageNote } from "@/components/community/site/next-ui";
 import { SitePage } from "@/components/community/site/page";
 import { CM_WORDS2 } from "@/components/community/site/words2";
+import { DefaultSelect } from "@/components/default-select";
 import { proAction } from "../../next-actions";
 
 export const metadata: Metadata = { title: "Pro profile" };
@@ -39,9 +40,9 @@ export default async function ProEditPage({ searchParams }: { searchParams: Prom
         </fieldset>
         <label className="cm-field">{w2.skills}<input name="skills" maxLength={800} defaultValue={p?.skills.join(", ") ?? ""} /></label>
         <label className="cm-field">{w2.availability}
-          <select name="availability" defaultValue={p?.availability ?? "available"}>
+          <DefaultSelect name="availability" defaultValue={p?.availability ?? "available"}>
             <option value="available">{w2.available}</option><option value="busy">{w2.busy}</option><option value="unavailable">{w2.unavailable}</option>
-          </select>
+          </DefaultSelect>
         </label>
         {apps.items.length ? (
           <fieldset className="cm-field cm-radios">

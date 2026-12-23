@@ -1,10 +1,12 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import ts from "typescript";
+import type { ReactElement } from "react";
 import { describe, expect, it } from "vitest";
+import { DefaultSelect } from "@/components/default-select";
 import { keepChoice } from "@/lib/keep-choice";
 
-/** 291.14 A choice kept in state stays as picked when React resets its form after an answer. */
+/** 291.14 A choice stays as picked, and a list shows what was saved, when React resets the form after an answer. */
 
 const SRC = join(process.cwd(), "src");
 
@@ -29,6 +31,22 @@ function choices(file: string): { where: string; kept: boolean }[] {
         const line = source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1;
         found.push({ where: `${relative(SRC, file)}:${line}`, kept: attribute(node, "ref")?.initializer?.getText(source) === "{keepChoice}" });
       }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+  return found;
+}
+
+/** The plain `<select>`s drawn with a `defaultValue` that can change, and nothing to draw them again when it does. */
+function lists(file: string): string[] {
+  const source = ts.createSourceFile(file, readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const found: string[] = [];
+  const visit = (node: ts.Node) => {
+    if ((ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) && node.tagName.getText(source) === "select") {
+      const attribute = (name: string) => node.attributes.properties.filter(ts.isJsxAttribute).find((a) => a.name.getText(source) === name);
+      const value = attribute("defaultValue")?.initializer;
+      if (value && !ts.isStringLiteral(value) && !attribute("key")) found.push(`${relative(SRC, file)}:${source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1}`);
     }
     ts.forEachChild(node, visit);
   };
@@ -70,5 +88,20 @@ describe("291.14 keepChoice", () => {
     const all = pages(SRC).flatMap(choices);
     expect(all.length).toBeGreaterThan(90);
     expect(all.filter((c) => !c.kept).map((c) => c.where)).toEqual([]);
+  });
+});
+
+describe("291.14 a list drawn with a default", () => {
+  it("is drawn again when its default changes: a plain one goes back to the first after an answer", () => {
+    const first = DefaultSelect({ name: "country", defaultValue: "EG" }) as ReactElement<{ defaultValue: string; name: string }>;
+    const saved = DefaultSelect({ name: "country", defaultValue: "JO" }) as ReactElement<{ defaultValue: string; name: string }>;
+    expect(first.type).toBe("select");
+    expect([first.key, saved.key]).toEqual(["EG", "JO"]);
+    expect(saved.props).toEqual({ name: "country", defaultValue: "JO" });
+    expect((DefaultSelect({ name: "month" }) as ReactElement).key).toBe("");
+  });
+
+  it("is a DefaultSelect, or has its own key, everywhere its default can change", () => {
+    expect(pages(SRC).filter((f) => !f.endsWith("default-select.tsx")).flatMap(lists)).toEqual([]);
   });
 });

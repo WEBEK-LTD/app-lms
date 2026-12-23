@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useRef, useState, useTransition } from "react";
 import { countAudienceAction, saveCampaignAction } from "@/app/actions/campaigns";
 import { useDashT } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { MediaPicker } from "@/components/media-picker";
 import { btn } from "@/components/ui";
@@ -125,13 +126,13 @@ export function CampaignForm({ initial, choices }: { initial: CampaignFormValues
             <label htmlFor="f-page" className="text-sm font-semibold">
               {t("campaigns.pageLabel")}
             </label>
-            <select id="f-page" name="page" defaultValue={v("page")} className="input" aria-invalid={state.errors?.page ? true : undefined}>
+            <DefaultSelect id="f-page" name="page" defaultValue={v("page")} className="input" aria-invalid={state.errors?.page ? true : undefined}>
               {choices.pages.map((p) => (
                 <option key={p.slug} value={p.slug}>
                   {p.title}
                 </option>
               ))}
-            </select>
+            </DefaultSelect>
             <FieldError id="f-page-error" error={state.errors?.page} />
           </div>
         ) : null}
@@ -159,14 +160,14 @@ export function CampaignForm({ initial, choices }: { initial: CampaignFormValues
               <label htmlFor="f-course" className="text-sm font-semibold">
                 {t("campaigns.courseLabel")}
               </label>
-              <select id="f-course" name="courseId" defaultValue={v("courseId")} className="input">
+              <DefaultSelect id="f-course" name="courseId" defaultValue={v("courseId")} className="input">
                 <option value="">{t("campaigns.anyCourse")}</option>
                 {choices.courses.map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.title}
                   </option>
                 ))}
-              </select>
+              </DefaultSelect>
             </div>
           ) : null}
           {who === "inactive" ? (
@@ -174,13 +175,13 @@ export function CampaignForm({ initial, choices }: { initial: CampaignFormValues
               <label htmlFor="f-inactive" className="text-sm font-semibold">
                 {t("campaigns.inactiveFor")}
               </label>
-              <select id="f-inactive" name="inactiveDays" defaultValue={v("inactiveDays") || "30"} className="input">
+              <DefaultSelect id="f-inactive" name="inactiveDays" defaultValue={v("inactiveDays") || "30"} className="input">
                 {choices.inactiveDays.map((d) => (
                   <option key={d} value={d}>
                     {t("campaigns.days", { count: d })}
                   </option>
                 ))}
-              </select>
+              </DefaultSelect>
             </div>
           ) : null}
           <FieldError id="f-audience-error" error={state.errors?.audience} />
@@ -224,13 +225,13 @@ export function CampaignForm({ initial, choices }: { initial: CampaignFormValues
                   <label htmlFor="f-weekday" className="text-sm font-semibold">
                     {t("campaigns.day")}
                   </label>
-                  <select id="f-weekday" name="weekday" defaultValue={v("weekday") || "1"} className="input">
+                  <DefaultSelect id="f-weekday" name="weekday" defaultValue={v("weekday") || "1"} className="input">
                     {choices.weekdays.map((name, i) => (
                       <option key={i} value={i}>
                         {name}
                       </option>
                     ))}
-                  </select>
+                  </DefaultSelect>
                 </div>
               )}
               <Field id="f-time" label={t("notify.time")} name="time" type="time" required defaultValue={v("time")} className="min-w-32 flex-1" />

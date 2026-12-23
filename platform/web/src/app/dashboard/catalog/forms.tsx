@@ -28,6 +28,7 @@ import { initialFormState } from "@/lib/forms";
 import { keepChoice } from "@/lib/keep-choice";
 import { MediaImagesPicker } from "@/components/media-picker";
 import { useDashLang, useDashT, useKnownText } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import { formatDate } from "@/i18n/format";
 import { richText } from "@/i18n/rich";
 
@@ -714,13 +715,13 @@ export function FulfilmentForm({ current, currency }: { current: Record<string, 
           <label htmlFor="f-slotStep" className="text-sm font-semibold">
             {t("shop.slotEvery")}
           </label>
-          <select id="f-slotStep" name="slotStep" defaultValue={v.slotStep} className="input input-sm">
+          <DefaultSelect id="f-slotStep" name="slotStep" defaultValue={v.slotStep} className="input input-sm">
             {["10", "15", "20", "30", "60"].map((m) => (
               <option key={m} value={m}>
                 {t("shop.minutesN", { count: m })}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
           <FieldError id="f-slotStep-error" error={e.slotStep} />
         </div>
         <Field label={t("shop.daysAhead")} name="maxDaysAhead" inputMode="numeric" defaultValue={v.maxDaysAhead} hint={t("shop.daysAheadHint")} error={e.maxDaysAhead} small />
@@ -752,10 +753,10 @@ export function CouponForm({ currency, coupon }: { currency: string; coupon?: { 
           <label htmlFor={f("kind")} className="text-sm font-semibold">
             {t("shop.couponKind")}
           </label>
-          <select id={f("kind")} name="kind" defaultValue={v.kind ?? "percent"} className="input input-sm">
+          <DefaultSelect id={f("kind")} name="kind" defaultValue={v.kind ?? "percent"} className="input input-sm">
             <option value="percent">{t("shop.couponPercent")}</option>
             <option value="amount">{t("shop.couponAmount", { currency })}</option>
-          </select>
+          </DefaultSelect>
         </div>
         <Field label={t("shop.couponValue")} id={f("value")} name="value" inputMode="decimal" defaultValue={v.value} error={e.value} small />
       </div>

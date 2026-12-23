@@ -3,6 +3,7 @@ import Link from "@/app/admin/link";
 import { notFound } from "next/navigation";
 import { adjustAgencyBalanceAction, endAgencyAction, moveClientToAgencyAction, recordAgencyTopUpAction, removeClientFromAgencyAction, saveAgencyAction } from "@/app/actions/admin-agencies";
 import { AdminTitle } from "@/app/admin/title";
+import { DefaultSelect } from "@/components/default-select";
 import { SubmitButton } from "@/components/form";
 import { ReadOnly } from "@/components/read-only";
 import { Badge } from "@/components/ui";
@@ -122,13 +123,13 @@ export default async function AgencyAdminPage({ params, searchParams }: PageProp
               </label>
               <label className="flex flex-col gap-1.5 text-sm font-semibold">
                 Tier
-                <select name="tier" defaultValue={tierOf(agency, tiers).key} className="input">
+                <DefaultSelect name="tier" defaultValue={tierOf(agency, tiers).key} className="input">
                   {tiers.map((tier) => (
                     <option key={tier.key} value={tier.key}>
                       {tier.name} · {percentOf(tier.discountBp)} off · white label {tier.whiteLabel === "included" ? "included" : "paid"}
                     </option>
                   ))}
-                </select>
+                </DefaultSelect>
               </label>
               <label className="flex flex-col gap-1.5 text-sm font-semibold">
                 Its own discount (%)
@@ -136,10 +137,10 @@ export default async function AgencyAdminPage({ params, searchParams }: PageProp
               </label>
               <label className="flex flex-col gap-1.5 text-sm font-semibold">
                 Status
-                <select name="status" defaultValue={agency.status} className="input">
+                <DefaultSelect name="status" defaultValue={agency.status} className="input">
                   <option value="active">Active</option>
                   <option value="suspended">Paused: it sees its clients but can&apos;t open their accounts or add any</option>
-                </select>
+                </DefaultSelect>
               </label>
               <label className="flex items-center gap-2.5 text-sm sm:col-span-2">
                 <input type="checkbox" name="noContact" defaultChecked={agency.noContact} />

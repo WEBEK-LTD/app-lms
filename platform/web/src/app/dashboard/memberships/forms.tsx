@@ -5,6 +5,7 @@ import { addMembershipCreditsAction, giveMembershipAction, saveMembershipPlanAct
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { initialFormState } from "@/lib/forms";
 import { useDashT, useKnownText } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import { richText } from "@/i18n/rich";
 import type { DashKey } from "@/i18n/dashboard";
 
@@ -54,13 +55,13 @@ export function MembershipPlanForm({ current, submit, currency }: { current: Rec
           <label htmlFor={`plan-${key}-period`} className="text-sm font-semibold">
             {t("bookings.lasts")}
           </label>
-          <select id={`plan-${key}-period`} name="period" defaultValue={v.period ?? "month"} className="input input-sm">
+          <DefaultSelect id={`plan-${key}-period`} name="period" defaultValue={v.period ?? "month"} className="input input-sm">
             {PERIODS.map((p) => (
               <option key={p.value} value={p.value}>
                 {t(p.label)}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
           <FieldError id={`plan-${key}-period-error`} error={e.period} />
         </div>
         <Field
@@ -109,13 +110,13 @@ export function GiveMembershipForm({ plans }: { plans: { id: number; name: strin
           <label htmlFor="give-plan" className="text-sm font-semibold">
             {t("bookings.plan")}
           </label>
-          <select id="give-plan" name="planId" defaultValue={v.planId ?? String(plans[0]?.id ?? "")} className="input input-sm">
+          <DefaultSelect id="give-plan" name="planId" defaultValue={v.planId ?? String(plans[0]?.id ?? "")} className="input input-sm">
             {plans.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.name}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
           <FieldError id="give-plan-error" error={e.planId} />
         </div>
       </div>

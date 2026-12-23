@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DefaultSelect } from "@/components/default-select";
 import { ReadOnly } from "@/components/read-only";
 import { Notice, Section } from "@/components/ui";
 import { getStore } from "@/lib/data";
@@ -89,14 +90,14 @@ export default async function SeoSitemapSettingsPage() {
                         />
                       </td>
                       <td className="ps-3 py-2">
-                        <select name={`s.kinds.${kind}.changeFrequency`} defaultValue={k?.changeFrequency ?? ""} aria-label={`${KIND_NAMES[kind].en} change frequency`} className="input h-9 w-36 font-normal">
+                        <DefaultSelect name={`s.kinds.${kind}.changeFrequency`} defaultValue={k?.changeFrequency ?? ""} aria-label={`${KIND_NAMES[kind].en} change frequency`} className="input h-9 w-36 font-normal">
                           <option value="">None</option>
                           {CHANGE_FREQUENCIES.map((f) => (
                             <option key={f} value={f}>
                               {f}
                             </option>
                           ))}
-                        </select>
+                        </DefaultSelect>
                       </td>
                     </tr>
                   );
