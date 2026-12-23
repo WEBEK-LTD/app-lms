@@ -25,6 +25,7 @@ import {
 } from "@/app/actions/admin-settings";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 
 type OtpKind = "whatsapp" | "webhook" | "waabek" | "off";
 
@@ -52,7 +53,7 @@ export function OtpSettingForm({
         <legend className="mb-1.5 text-sm font-semibold">Send codes by</legend>
         {options.map((o) => (
           <label key={o.id} className="flex cursor-pointer items-start gap-3">
-            <input type="radio" name="otpKindChoice" value={o.id} checked={kind === o.id} onChange={() => setKind(o.id)} className="mt-1 h-4 w-4 accent-midnight" />
+            <input type="radio" name="otpKindChoice" value={o.id} checked={kind === o.id} ref={keepChoice} onChange={() => setKind(o.id)} className="mt-1 h-4 w-4 accent-midnight" />
             <span className="flex flex-col gap-0.5">
               <span className="text-[15px] font-semibold">{o.title}</span>
               <span className="text-[13px] text-muted">{o.text}</span>

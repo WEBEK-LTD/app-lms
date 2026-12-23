@@ -164,8 +164,13 @@ test("61 a notification sent later waits in Scheduled, can be changed and cancel
   await page.getByLabel("Message").fill("Tulips on Saturday from 9.");
   await page.getByRole("radio", { name: "Later" }).check();
   await expect(page.getByText(/In your app's time zone, Europe\/Istanbul/)).toBeVisible();
-  await page.getByLabel("Date").fill(date);
+  // 291.14 A day that has passed is refused, and Later stays picked: pressing again never sends it at once.
+  await page.getByLabel("Date").fill("2026-01-05");
   await page.getByLabel("Time").fill("09:30");
+  await page.getByRole("button", { name: "Schedule" }).click();
+  await expect(page.locator("#f-when-error")).toBeVisible();
+  await expect(page.getByRole("radio", { name: "Later" })).toBeChecked();
+  await page.getByLabel("Date").fill(date);
   await page.getByRole("button", { name: "Schedule" }).click();
   await expect(page.getByRole("status")).toContainText(`Scheduled for ${date} at 09:30.`);
   await page.keyboard.press("Escape");

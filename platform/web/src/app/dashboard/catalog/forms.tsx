@@ -25,6 +25,7 @@ import { btn } from "@/components/ui";
 import { KitWayRow, KitWaySwitch } from "@/components/studio-page/way-row";
 import { FormActions, FormSection } from "@/components/page-kit";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 import { MediaImagesPicker } from "@/components/media-picker";
 import { useDashLang, useDashT, useKnownText } from "@/components/dashboard-i18n";
 import { formatDate } from "@/i18n/format";
@@ -291,7 +292,7 @@ export function AddonFields({
   return (
     <div className="flex flex-col gap-3" data-addon-fields>
       <label className="flex cursor-pointer items-start gap-3">
-        <input type="checkbox" name="addon" checked={on} onChange={(e) => setOn(e.target.checked)} className="mt-1 h-4 w-4 accent-midnight" />
+        <input type="checkbox" name="addon" checked={on} ref={keepChoice} onChange={(e) => setOn(e.target.checked)} className="mt-1 h-4 w-4 accent-midnight" />
         <span className="flex flex-col gap-0.5">
           <span className="text-[15px] font-semibold">{t("shop.addon")}</span>
           <span className="text-[13px] text-muted">{t("shop.addonHint")}</span>
@@ -302,7 +303,7 @@ export function AddonFields({
           <legend className="mb-1.5 text-sm font-semibold">{t("shop.addonOfferWith")}</legend>
           {(["all", "categories", "products"] as const).map((k) => (
             <label key={k} className="flex cursor-pointer items-center gap-2 text-sm">
-              <input type="radio" name="addonOfferWith" value={k} checked={offer === k} onChange={() => setOffer(k)} className="h-4 w-4 accent-midnight" />
+              <input type="radio" name="addonOfferWith" value={k} checked={offer === k} ref={keepChoice} onChange={() => setOffer(k)} className="h-4 w-4 accent-midnight" />
               {t(k === "all" ? "shop.addonWithAll" : k === "categories" ? "shop.addonWithCategories" : "shop.addonWithProducts")}
             </label>
           ))}

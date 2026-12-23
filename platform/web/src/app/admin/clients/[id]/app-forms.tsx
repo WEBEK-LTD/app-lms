@@ -5,6 +5,7 @@ import { cancelMoveAction, confirmMoveCodeAction, copyAppAction, createAppForCli
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 
 /**
  * 132.111–132.115 The admin's forms for a client's apps: make an app for
@@ -74,14 +75,14 @@ export function MoveRequestForm({ clientId, appId, toClientId, toName, ownerEmai
       <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
         <legend className="mb-1 text-sm font-semibold">What goes with it</legend>
         <label className="flex items-start gap-2.5 rounded-xl border border-line p-3.5">
-          <input type="checkbox" name="moveData" checked={data} onChange={(e) => setData(e.target.checked)} className="mt-1 h-4 w-4" />
+          <input type="checkbox" name="moveData" checked={data} ref={keepChoice} onChange={(e) => setData(e.target.checked)} className="mt-1 h-4 w-4" />
           <span className="flex flex-col gap-0.5">
             <span className="font-semibold">Move the app&apos;s data</span>
             <span className="text-sm text-muted">Customers and users, orders, bookings, messages and activity go to {toName}&apos;s account. Off: they stay in this account, archived and readable.</span>
           </span>
         </label>
         <label className="flex items-start gap-2.5 rounded-xl border border-line p-3.5">
-          <input type="checkbox" name="moveSubscription" checked={plan} onChange={(e) => setPlan(e.target.checked)} className="mt-1 h-4 w-4" />
+          <input type="checkbox" name="moveSubscription" checked={plan} ref={keepChoice} onChange={(e) => setPlan(e.target.checked)} className="mt-1 h-4 w-4" />
           <span className="flex flex-col gap-0.5">
             <span className="font-semibold">Move the subscription</span>
             <span className="text-sm text-muted">The plan or license goes to {toName}&apos;s account with its end date. Off: the app arrives there without a plan, like a new app, and this account keeps it.</span>

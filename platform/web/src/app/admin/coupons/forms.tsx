@@ -6,6 +6,7 @@ import { createCouponAction, updateCouponAction } from "@/app/actions/admin-coup
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import type { CouponFormValues } from "@/lib/billing/coupons";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 
 export function CouponForm({
   id,
@@ -45,7 +46,7 @@ export function CouponForm({
             { id: "fixed", label: "A fixed amount" },
           ].map((option) => (
             <label key={option.id} className="flex cursor-pointer items-center gap-2 text-[15px]">
-              <input type="radio" name="kind" value={option.id} checked={kind === option.id} onChange={() => setKind(option.id)} className="h-4 w-4 accent-midnight" />
+              <input type="radio" name="kind" value={option.id} checked={kind === option.id} ref={keepChoice} onChange={() => setKind(option.id)} className="h-4 w-4 accent-midnight" />
               {option.label}
             </label>
           ))}

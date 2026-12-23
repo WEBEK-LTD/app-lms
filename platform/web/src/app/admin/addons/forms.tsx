@@ -6,6 +6,7 @@ import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form"
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 import { PoundsOnlyMark, poundsHint } from "@/app/admin/plans/forms";
 
 export interface AddonFormValues {
@@ -133,7 +134,7 @@ export function AddonForm({
               <label htmlFor="addon-kind" className="text-sm font-semibold">
                 Type
               </label>
-              <select id="addon-kind" name="kind" value={kind} onChange={(e) => setKind(e.target.value)} className="input input-sm">
+              <select id="addon-kind" name="kind" value={kind} ref={keepChoice} onChange={(e) => setKind(e.target.value)} className="input input-sm">
                 <option value="service">A service our team does</option>
                 <option value="quantity">More of a limit</option>
                 <option value="feature">A feature switched on</option>
@@ -186,7 +187,7 @@ export function AddonForm({
               <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-peach text-accent">
                 <Icon name={icon as IconName} size={22} />
               </span>
-              <select id="addon-icon" name="icon" value={icon} onChange={(e) => setIcon(e.target.value)} className="input input-sm">
+              <select id="addon-icon" name="icon" value={icon} ref={keepChoice} onChange={(e) => setIcon(e.target.value)} className="input input-sm">
                 {iconNames.map((name) => (
                   <option key={name} value={name}>
                     {name.replace(/_/g, " ")}
@@ -250,7 +251,7 @@ export function AddonForm({
           return (
             <div key={b.key} data-addon-billing={b.key} className={`grid items-start gap-3 rounded-lg border px-3 py-2.5 sm:grid-cols-[150px_1fr_1fr] ${b.key === "lifetime" ? "border-ember/40 bg-peach-soft" : "border-line-soft"}`}>
               <label className="flex min-h-10 cursor-pointer items-center gap-2 text-[15px] font-semibold">
-                <input type="checkbox" name={`price_${b.key}_on`} checked={row.on} onChange={(e) => set({ on: e.target.checked })} className="h-4 w-4 accent-midnight" />
+                <input type="checkbox" name={`price_${b.key}_on`} checked={row.on} ref={keepChoice} onChange={(e) => set({ on: e.target.checked })} className="h-4 w-4 accent-midnight" />
                 {b.name}
               </label>
               <Field label={`USD, ${b.name.toLowerCase()}`} name={`price_${b.key}_usd`} inputMode="decimal" value={row.usd} onChange={(e) => set({ usd: e.target.value })} error={state.errors?.[`price_${b.key}_usd`]} small />

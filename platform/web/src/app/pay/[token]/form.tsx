@@ -12,6 +12,7 @@ import { KashierCard } from "./kashier-card";
 import { StripeCard } from "./stripe-card";
 import { AppSheet, useAppSheet } from "./app-sheet";
 import type { PayWords } from "@/lib/catalog/pay-words";
+import { keepChoice } from "@/lib/keep-choice";
 
 /** `{name}` in a text with its value (lib/catalog/pay-words.ts `fill`, without its server imports). */
 const fill = (text: string, values: Record<string, string>) => text.replace(/\{([a-z]+)\}/g, (all, name: string) => values[name] ?? all);
@@ -156,7 +157,7 @@ export function PayForm({
           <legend className="mb-2 p-0 text-sm font-semibold">{w.howPay}</legend>
           {methods.map((m) => (
             <label key={m.method} className="flex cursor-pointer items-center gap-3 rounded-xl border border-line px-4 py-3 text-[15px] has-[:checked]:border-ink">
-              <input type="radio" name="pay-method" checked={method === m.method} onChange={() => setMethod(m.method)} className="size-4" />
+              <input type="radio" name="pay-method" checked={method === m.method} ref={keepChoice} onChange={() => setMethod(m.method)} className="size-4" />
               <span className="font-semibold">{m.name}</span>
             </label>
           ))}

@@ -6,6 +6,7 @@ import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form"
 import { initialFormState } from "@/lib/forms";
 import type { Plan } from "@/lib/plans";
 import type { PeriodKey } from "@/lib/billing/periods";
+import { keepChoice } from "@/lib/keep-choice";
 import { useDashT, useKnownText } from "./dashboard-i18n";
 import { btn } from "./ui";
 import { PeriodChoice } from "./period-choice";
@@ -157,6 +158,7 @@ export function PlanPaymentForm({
                 name="gatewayChoice"
                 value={g.id}
                 checked={gateway === g.id}
+                ref={keepChoice}
                 onChange={() => {
                   setGateway(g.id);
                   // The same plan and period on the new way when it has them.
@@ -187,7 +189,7 @@ export function PlanPaymentForm({
               key={p.id}
               className={`flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 ${plan === p.id ? "border-midnight bg-ivory" : "border-line"}`}
             >
-              <input type="radio" name="planChoice" value={p.id} checked={plan === p.id} onChange={() => choosePlan(p.id)} className="mt-1 h-4 w-4 accent-midnight" />
+              <input type="radio" name="planChoice" value={p.id} checked={plan === p.id} ref={keepChoice} onChange={() => choosePlan(p.id)} className="mt-1 h-4 w-4 accent-midnight" />
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <span className="flex flex-wrap items-baseline justify-between gap-2">
                   <bdi className="text-[15px] font-bold">{p.name}</bdi>

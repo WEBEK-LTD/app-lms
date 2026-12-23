@@ -11,6 +11,7 @@ import { Icon } from "@/components/icon";
 import { btn } from "@/components/ui";
 import type { Pickable } from "@/lib/hosted/pages/pickable";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 import type { CoverView } from "@/lib/studio-market/catalog";
 import { Board, WasPrice } from "./parts";
 import { MarketPhones, TemplatePhone } from "./phone";
@@ -321,7 +322,7 @@ export function ApplyForm({ slug, apps, label }: { slug: string; apps: { id: str
             <Icon name="smartphone" size={16} />
             {t("studioMarket.forLabel")}
             {apps.length > 1 ? (
-              <select name="app" value={chosen} onChange={(e) => selectApp(e.target.value)} aria-label={t("studioMarket.chooseApp")} className="max-w-[200px] cursor-pointer rounded-lg border border-line-strong bg-white px-2 py-1 text-[13px] font-bold text-midnight">
+              <select name="app" value={chosen} ref={keepChoice} onChange={(e) => selectApp(e.target.value)} aria-label={t("studioMarket.chooseApp")} className="max-w-[200px] cursor-pointer rounded-lg border border-line-strong bg-white px-2 py-1 text-[13px] font-bold text-midnight">
                 {apps.map((a) => (
                   <option key={a.id} value={a.id}>
                     {a.name}

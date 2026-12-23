@@ -242,6 +242,33 @@ test("a coupon lowers the client's card payment", async () => {
   await expect(keys).toContainText("Now: not set.");
 });
 
+test("291.13 a coupon's fixed amount is in dollars first; 291.14 refused, it stays a fixed amount; with pounds only it's marked", async () => {
+  const code = `FIXED${suffix.slice(-4).toUpperCase()}`;
+  await admin.goto("/admin/coupons");
+  await admin.getByRole("link", { name: "New coupon" }).click();
+  await admin.getByLabel("Code").fill(code);
+  await admin.getByRole("radio", { name: "A fixed amount" }).check();
+  await admin.getByLabel("Clients can use it").uncheck();
+  await admin.getByRole("button", { name: "Create coupon" }).click();
+  await expect(admin.getByText("Enter the amount off in at least one currency.")).toBeVisible();
+  await expect(admin.getByRole("radio", { name: "A fixed amount" })).toBeChecked();
+  await expect(admin.getByLabel("Clients can use it")).not.toBeChecked();
+  await admin.getByLabel("Off in EGP (optional)").fill("500");
+  await admin.getByRole("button", { name: "Create coupon" }).click();
+  await expect(admin.getByText("Coupon created.")).toBeVisible();
+
+  await admin.goto("/admin/coupons");
+  const row = admin.getByRole("row", { name: new RegExp(code) });
+  await expect(row).toContainText("Pounds only: refused by card (Stripe) and PayPal until you enter its dollars.");
+  await row.getByRole("link", { name: code }).click();
+  await admin.getByLabel("Off in USD").fill("10");
+  await admin.getByRole("button", { name: "Save coupon" }).click();
+  await expect(admin.getByText(`${code} saved.`)).toBeVisible();
+  await admin.goto("/admin/coupons");
+  await expect(row).toContainText(/\$10\S* \/ E£500\S* off/);
+  await expect(row).not.toContainText("Pounds only");
+});
+
 test("the team publishes an announcement; the client sees it, gets the email and dismisses it", async () => {
   // The client, active since the payment, picks their app type to reach the overview.
   await own.goto("/dashboard");

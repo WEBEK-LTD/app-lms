@@ -9,6 +9,7 @@ import { FormActions } from "@/components/page-kit";
 import { formatCents, parsePrice } from "@/lib/catalog/money";
 import type { CatalogCurrency } from "@/lib/data/types";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 
 /** A product (or one of its variants) a deal can be on: `value` is `<product id>` or `<product id>:<variant id>`. */
 export interface GroupDealChoice {
@@ -49,6 +50,7 @@ export function GroupDealForm({ deal, choices, currency }: { deal?: { id: number
             id={f("product")}
             name="product"
             value={product}
+            ref={keepChoice}
             onChange={(event) => setProduct(event.target.value)}
             className="input input-sm"
             aria-invalid={e.product ? true : undefined}

@@ -13,6 +13,7 @@ import { formatDate, formatList } from "@/i18n/format";
 import type { Lang } from "@/i18n/config";
 import { initialFormState } from "@/lib/forms";
 import type { PaymentProviderId, PaymentWebhookReceipt } from "@/lib/data/types";
+import { keepChoice } from "@/lib/keep-choice";
 import type { CheckTone, ConnectionReport, PaymentTestState } from "@/lib/payments/connection";
 import type { SavedKeysView } from "@/lib/payments/owner-keys";
 import { STRIPE_WEBHOOK_EVENTS, stripeKeyMode, type StripeMode } from "@/lib/payments/stripe-keys";
@@ -177,7 +178,7 @@ function GatewayCard({ provider, checked, onChoose, connected, mode }: { provide
       data-gateway={provider}
       data-checked={checked ? "" : undefined}
     >
-      <input type="radio" name="gateway-choice" value={provider} checked={checked} onChange={onChoose} aria-labelledby={`${id}-name`} aria-describedby={`${id}-takes`} className="sr-only" />
+      <input type="radio" name="gateway-choice" value={provider} checked={checked} ref={keepChoice} onChange={onChoose} aria-labelledby={`${id}-name`} aria-describedby={`${id}-takes`} className="sr-only" />
       <span className="flex items-center gap-2">
         <span className="flex h-9 w-9 flex-none items-center justify-center rounded-[10px] bg-(--sp-cell-icon)">
           <Icon name="credit_card" size={20} filled={checked} className={checked ? "text-accent" : "text-(--sp-muted)"} />
@@ -449,7 +450,7 @@ export function PaymentKeysForm({ provider, sandbox, merchantId = "", clientId =
         ) : null}
         {!stripe ? (
           <label key={`test-${choice}`} className="flex cursor-pointer items-start gap-3">
-            <input type="checkbox" name="sandbox" checked={sandboxOn} onChange={(event) => setSandboxOn(event.target.checked)} className="mt-1 h-4 w-4 accent-midnight" />
+            <input type="checkbox" name="sandbox" checked={sandboxOn} ref={keepChoice} onChange={(event) => setSandboxOn(event.target.checked)} className="mt-1 h-4 w-4 accent-midnight" />
             <span className="flex flex-col gap-0.5">
               <span className="text-[15px] font-semibold">{t(TEST_LABEL[choice])}</span>
               <span className="text-[13px] text-(--sp-muted)">{t(TEST_HINT[choice])}</span>

@@ -24,6 +24,7 @@ import { MAIL_PRESETS, SECURITY_LABELS, mailPreset, type MailSecurity } from "@/
 import { initialFormState } from "@/lib/forms";
 import { studioRecoveryAfter, studioWaysAfter, type StudioWayName, type StudioWays } from "@/lib/hosted/studio-ways";
 import type { CountryCodeSource } from "@/lib/hosted/country-code";
+import { keepChoice } from "@/lib/keep-choice";
 import { useDashLang, useDashT, useKnownText } from "@/components/dashboard-i18n";
 import type { DashKey } from "@/i18n/dashboard";
 import { LANG_INFO } from "@/i18n/config";
@@ -222,6 +223,7 @@ export function StudioSignInForm({ current, emailPossible, note = null }: { curr
                 type="checkbox"
                 name={w.name}
                 checked={Boolean(on[w.name]) && !disabled}
+                ref={keepChoice}
                 disabled={disabled}
                 onChange={(e) => toggle(w.name, e.currentTarget.checked)}
                 className="mt-1 h-4 w-4 accent-midnight"
@@ -245,6 +247,7 @@ export function StudioSignInForm({ current, emailPossible, note = null }: { curr
                 name="recovery"
                 value={r}
                 checked={recovery === r}
+                ref={keepChoice}
                 disabled={r === "email" && !emailPossible}
                 onChange={() => {
                   // 160 Usernames checked by a channel make it a password's: its code way goes off.
@@ -665,6 +668,7 @@ function MailServerForm({
               name="sender"
               value={o.value}
               checked={sender === o.value}
+              ref={keepChoice}
               onChange={() => setSender(o.value)}
               className="mt-1 h-4 w-4 accent-midnight"
             />
@@ -683,7 +687,7 @@ function MailServerForm({
             <label htmlFor="f-preset" className="text-sm font-semibold">
               {t("signin.emailService")}
             </label>
-            <select id="f-preset" name="preset" value={presetId} onChange={(event) => choose(event.target.value)} className="input">
+            <select id="f-preset" name="preset" value={presetId} ref={keepChoice} onChange={(event) => choose(event.target.value)} className="input">
               {MAIL_PRESETS.map((p) => (
                 <option key={p.id} value={p.id}>
                   {known(p.name)} ({known(p.hint)})
@@ -758,6 +762,7 @@ function MailServerForm({
                   id="f-security"
                   name="security"
                   value={security}
+                  ref={keepChoice}
                   onChange={(event) => setSecurity(event.target.value)}
                   className="input"
                   aria-invalid={errors.security ? true : undefined}

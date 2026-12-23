@@ -8,6 +8,7 @@ import { useDashT, useKnownText } from "@/components/dashboard-i18n";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
 import { initialFormState, type FormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 import type { CoverView } from "@/lib/studio-market/catalog";
 import { Countdown } from "./countdown";
 import { WasPrice } from "./parts";
@@ -223,7 +224,7 @@ function CheckoutFields({ state, action, ...props }: CheckoutProps & { state: Fo
             <legend className="sr-only">{t("studioMarket.stepPlan")}</legend>
             {props.plans.map((p) => (
               <label key={p.period} data-plan={p.period} className={`mk-panel flex cursor-pointer items-center gap-4 rounded-[18px] px-4 py-4 md:px-5 ${plan === p.period ? "mk-current" : ""}`}>
-                <input type="radio" name="plan" value={p.period} checked={plan === p.period} onChange={() => setPlan(p.period)} className="h-5 w-5 flex-none accent-[var(--color-midnight)]" />
+                <input type="radio" name="plan" value={p.period} checked={plan === p.period} ref={keepChoice} onChange={() => setPlan(p.period)} className="h-5 w-5 flex-none accent-[var(--color-midnight)]" />
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span className="flex flex-wrap items-center gap-2">
                     <b className="text-[16px]">{p.name}</b>
@@ -263,7 +264,7 @@ function CheckoutFields({ state, action, ...props }: CheckoutProps & { state: Fo
                       data-app={a.id}
                       className={`mk-panel flex items-start gap-3 rounded-[18px] px-4 py-4 ${a.problem ? "cursor-not-allowed opacity-55" : "cursor-pointer"} ${app === a.id ? "mk-current" : ""}`}
                     >
-                      <input type="radio" name="app" value={a.id} checked={app === a.id} disabled={Boolean(a.problem)} onChange={() => setApp(a.id)} className="mt-1 h-5 w-5 flex-none accent-[var(--color-midnight)]" />
+                      <input type="radio" name="app" value={a.id} checked={app === a.id} ref={keepChoice} disabled={Boolean(a.problem)} onChange={() => setApp(a.id)} className="mt-1 h-5 w-5 flex-none accent-[var(--color-midnight)]" />
                       <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-midnight text-ivory">
                         <Icon name={a.icon} size={22} filled />
                       </span>
@@ -280,7 +281,7 @@ function CheckoutFields({ state, action, ...props }: CheckoutProps & { state: Fo
                     </label>
                   ))}
                   <label data-app="later" className={`mk-panel flex cursor-pointer items-start gap-3 rounded-[18px] px-4 py-4 ${app === "later" ? "mk-current" : ""}`}>
-                    <input type="radio" name="app" value="later" checked={app === "later"} onChange={() => setApp("later")} className="mt-1 h-5 w-5 flex-none accent-[var(--color-midnight)]" />
+                    <input type="radio" name="app" value="later" checked={app === "later"} ref={keepChoice} onChange={() => setApp("later")} className="mt-1 h-5 w-5 flex-none accent-[var(--color-midnight)]" />
                     <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl border border-[var(--mk-hair)]">
                       <Icon name="schedule" size={22} />
                     </span>
@@ -376,7 +377,7 @@ function CheckoutFields({ state, action, ...props }: CheckoutProps & { state: Fo
           ) : null}
         </ul>
         <label className={`mk-tile flex cursor-pointer items-start gap-3 rounded-[16px] p-4 ${state.errors?.consent ? "ring-2 ring-danger" : ""}`}>
-          <input type="checkbox" name="consent" checked={consent} onChange={(e) => setConsent(e.target.checked)} aria-describedby="consent-hint" className="mt-0.5 h-5 w-5 flex-none accent-[var(--color-midnight)]" />
+          <input type="checkbox" name="consent" checked={consent} ref={keepChoice} onChange={(e) => setConsent(e.target.checked)} aria-describedby="consent-hint" className="mt-0.5 h-5 w-5 flex-none accent-[var(--color-midnight)]" />
           <span className="flex flex-col gap-1">
             <b className="text-[14px] text-[var(--mk-ink)]">{t("studioMarket.consentTitle")}</b>
             <span id="consent-hint" className="mk-muted text-[12.5px]">

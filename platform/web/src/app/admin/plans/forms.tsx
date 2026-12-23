@@ -9,6 +9,7 @@ import { initialFormState, type FormState } from "@/lib/forms";
 import { suggestedPrice } from "@/lib/billing/suggested-prices";
 import { poundsAtRate } from "@/lib/billing/dollars-first";
 import { usdCentsOf } from "@/lib/billing/prices";
+import { keepChoice } from "@/lib/keep-choice";
 
 export interface PlanFormValues {
   id: string;
@@ -223,6 +224,7 @@ function PlanTextFields({ plan, state, highlightsHint = "One line per point on t
                 name={id("pricing-choice")}
                 value={option.value}
                 checked={pricing === option.value}
+                ref={keepChoice}
                 onChange={() => setPricing(option.value)}
                 className="h-4 w-4 accent-midnight"
               />
@@ -258,7 +260,7 @@ function PlanTextFields({ plan, state, highlightsHint = "One line per point on t
           <label htmlFor={id("months")} className="text-sm font-semibold">
             Billed
           </label>
-          <select id={id("months")} name="months" value={months} onChange={(e) => setMonths(e.target.value)} className="input">
+          <select id={id("months")} name="months" value={months} ref={keepChoice} onChange={(e) => setMonths(e.target.value)} className="input">
             <option value="1">Monthly</option>
             <option value="6">Every 6 months</option>
             <option value="12">Yearly</option>
@@ -289,7 +291,7 @@ function PlanTextFields({ plan, state, highlightsHint = "One line per point on t
           return (
             <div key={p.key} data-period-row={p.key} className={`grid items-start gap-3 rounded-lg border px-3 py-2.5 sm:grid-cols-[150px_1fr_1fr] ${p.key === "lifetime" ? "border-ember/40 bg-peach-soft" : "border-line-soft"}`}>
               <label className="flex min-h-10 cursor-pointer items-center gap-2 text-[15px] font-semibold">
-                <input type="checkbox" name={`period_${p.key}_on`} checked={row.on} onChange={(e) => set({ on: e.target.checked })} className="h-4 w-4 accent-midnight" />
+                <input type="checkbox" name={`period_${p.key}_on`} checked={row.on} ref={keepChoice} onChange={(e) => set({ on: e.target.checked })} className="h-4 w-4 accent-midnight" />
                 Offer {p.name.toLowerCase()}
               </label>
               <Field
