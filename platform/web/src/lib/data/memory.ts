@@ -73,6 +73,7 @@ import type {
   Asset,
   Build,
   BuildFiles,
+  BuildHead,
   BuildVariant,
   BuildStatus,
   Client,
@@ -262,7 +263,7 @@ import type { PublishingEvent, PublishingRequest } from "./types";
 import type { ChatConversation, ChatConversationKind, ChatConversationPatch, ChatMember, ChatMemberSource, ChatMessage, ChatParticipant, ChatReport, ChatReportOutcome, ChatSession, ChatUploadInfo } from "./types";
 import type { AppError, ClientMilestone, JobRun, MilestoneKind, ProductDay, RekeyCell, TeamAlert, TeamAlertKind, WatchedJob } from "./types";
 import { candidatesIn, needsRekey } from "../crypto/rekey";
-import type { OwnerDevice, OwnerDevicePatch } from "./types";
+import type { OwnerDevice, OwnerDevicePatch, OwnerPushSounds } from "./types";
 import type { CourierAccount, CourierChallenge, CourierDevice, CourierDevicePatch } from "./types";
 // 114 Email campaigns
 import type { BotPhrase, BotUnmatched, BotUnmatchedStatus } from "../bot/types";
@@ -907,6 +908,19 @@ export class MemoryStore implements DataStore {
       .map((b) => clone({ id: b.id, appId: b.appId, variant: b.variant ?? "app", number: b.number, status: b.status, artifacts: b.artifacts }));
   }
 
+  async listNewestBuilds(appIds: readonly string[], limit: number): Promise<BuildHead[]> {
+    const taken = new Map<string, number>();
+    return [...this.builds.values()]
+      .filter((b) => appIds.includes(b.appId))
+      .sort((a, b) => b.number - a.number)
+      .filter((b) => {
+        const of = `${b.appId}:${b.variant ?? "app"}`;
+        taken.set(of, (taken.get(of) ?? 0) + 1);
+        return taken.get(of)! <= limit;
+      })
+      .map((b) => clone({ id: b.id, appId: b.appId, variant: b.variant ?? "app", number: b.number, versionName: b.versionName, status: b.status, release: b.release ?? null, createdAt: b.createdAt, updatedAt: b.updatedAt }));
+  }
+
   async listBuilds(input: { status?: BuildStatus; limit: number; newestFirst?: boolean }): Promise<Build[]> {
     return [...this.builds.values()]
       .filter((b) => !input.status || b.status === input.status)
@@ -1395,6 +1409,10 @@ export class MemoryStore implements DataStore {
 
   async listAppFirebaseApps(appId: string): Promise<AppFirebaseApp[]> {
     return [...this.appFirebaseApps.values()].filter((row) => row.appId === appId).sort(firebaseAppOrder).map(clone);
+  }
+
+  async listFirebaseAppsOfApps(appIds: readonly string[]): Promise<AppFirebaseApp[]> {
+    return [...this.appFirebaseApps.values()].filter((row) => appIds.includes(row.appId)).sort(firebaseAppOrder).map(clone);
   }
 
   async saveAppFirebaseApp(row: AppFirebaseApp): Promise<void> {
@@ -3365,6 +3383,10 @@ export class MemoryStore implements DataStore {
   async getDeliverySettings(appId: string): Promise<DeliverySettings | null> {
     const settings = this.deliverySettings.get(appId);
     return settings ? clone(settings) : null;
+  }
+
+  async listDeliverySettings(appIds: readonly string[]): Promise<Map<string, DeliverySettings>> {
+    return new Map([...this.deliverySettings].filter(([appId]) => appIds.includes(appId)).map(([appId, settings]) => [appId, clone(settings)]));
   }
 
   async saveDeliverySettings(appId: string, settings: DeliverySettings, now: Date): Promise<void> {
@@ -8084,6 +8106,15 @@ export class MemoryStore implements DataStore {
 
   async listOwnerDevicesOfClient(clientId: string): Promise<OwnerDevice[]> {
     return [...this.ownerDevices.values()].filter((d) => d.clientId === clientId).map(clone);
+  }
+
+  async listPhoneSounds(now: Date): Promise<{ clientId: string; sounds: OwnerPushSounds }[]> {
+    return [...this.ownerDevices.values()].flatMap((d) => {
+      const sounds = d.pushSounds;
+      if (!sounds || !d.pushToken || d.refreshExpiresAt.getTime() <= now.getTime()) return [];
+      const accounts = [...[...this.clients.values()].filter((c) => c.userId === d.userId).map((c) => c.id), ...this.teamMembers.filter((m) => m.userId === d.userId).map((m) => m.clientId)];
+      return accounts.map((clientId) => ({ clientId, sounds: clone(sounds) }));
+    });
   }
 
   // 104.8.2 Yallapp Courier: its accounts, devices and sign-in codes

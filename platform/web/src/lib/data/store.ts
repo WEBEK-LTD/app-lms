@@ -120,7 +120,7 @@ import type { Article, ArticleCategory, ArticleInput, NewsSettings } from "./typ
 import type { CheckInResult, EventInput, EventRecord, EventSettings, EventTicket, TicketClaim, TicketClaimRefusal, TicketType, TicketTypeInput } from "./types";
 // 34 Yallapp sign-in for own API apps
 import type { AppAuthKey, BuildVariant } from "./types";
-import type { BuildFiles } from "./types";
+import type { BuildFiles, BuildHead, OwnerPushSounds } from "./types";
 import type { AppFirebaseApp, FirebaseAppPlatform, FirebaseAppVariant, FirebaseProject, PlatformKeyPurpose, PlatformSigningKey } from "./types";
 // 63
 import type { ProductReview, ProductReviewInput, ProductReviewPatch, ShopWishlistItem, StockAlert } from "./types";
@@ -594,6 +594,8 @@ export interface DataStore {
   listBuildsByApp(appId: string, limit: number, variant?: BuildVariant | "all"): Promise<Build[]>;
   /** 285.7 Many builds' files in one read: the builds with these IDs, or these apps' builds of these kinds; newest first. */
   listBuildFiles(which: { ids: readonly string[] } | { appIds: readonly string[]; variants: readonly BuildVariant[] }): Promise<BuildFiles[]>;
+  /** 274.6 The newest builds of these apps in one read: up to `limit` for each app and variant, the newest first. */
+  listNewestBuilds(appIds: readonly string[], limit: number): Promise<BuildHead[]>;
   /** Oldest first (the pipeline's queue), or newest first with `newestFirst` (the admin's lists). */
   listBuilds(input: { status?: BuildStatus; limit: number; newestFirst?: boolean }): Promise<Build[]>;
   updateBuild(id: string, patch: BuildPatch, now: Date): Promise<void>;
@@ -715,6 +717,8 @@ export interface DataStore {
   countAppFirebaseAppsByProject(): Promise<Record<string, number>>;
   /** The app's registered apps, customers' first, Android before iOS. */
   listAppFirebaseApps(appId: string): Promise<AppFirebaseApp[]>;
+  /** 274.6 Those of several apps in one read. */
+  listFirebaseAppsOfApps(appIds: readonly string[]): Promise<AppFirebaseApp[]>;
   /** Adds the row or replaces the one of its app, variant and platform. */
   saveAppFirebaseApp(row: AppFirebaseApp): Promise<void>;
   deleteAppFirebaseApp(appId: string, variant: FirebaseAppVariant, platform: FirebaseAppPlatform): Promise<void>;
@@ -1310,6 +1314,8 @@ export interface DataStore {
   // 104 Delivery and courier companies
   /** How the company prices and works; null until saved (the defaults apply). */
   getDeliverySettings(appId: string): Promise<DeliverySettings | null>;
+  /** 274.6 Those of several apps in one read, by app; one that never saved them is left out. */
+  listDeliverySettings(appIds: readonly string[]): Promise<Map<string, DeliverySettings>>;
   saveDeliverySettings(appId: string, settings: DeliverySettings, now: Date): Promise<void>;
   /** In the company's order (position, then oldest). */
   listDeliveryServices(appId: string): Promise<DeliveryService[]>;
@@ -2314,6 +2320,12 @@ export interface DataStore {
   deleteOwnerDevicesOfClient(userId: string, clientId: string): Promise<number>;
   /** 60 The devices signed in to a client, of anyone (the owner and the team): for pushes. */
   listOwnerDevicesOfClient(clientId: string): Promise<OwnerDevice[]>;
+  /**
+   * 274.6 The phones that chose their sounds and can get a push now, each
+   * under every account its person owns or is on the team of: which accounts
+   * the end-of-day summary has to look at, without reading each one's people.
+   */
+  listPhoneSounds(now: Date): Promise<{ clientId: string; sounds: OwnerPushSounds }[]>;
 
   // 104.8.2 Yallapp Courier (lib/courier-hub): its accounts, devices and sign-in codes
   getCourierAccount(id: string): Promise<CourierAccount | null>;

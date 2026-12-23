@@ -1,9 +1,9 @@
 import { formatCents } from "../catalog/money";
 import { appAreas } from "../app/areas";
-import { appZone } from "../analytics/zone";
+import { appZone, zoneOf } from "../analytics/zone";
 import { addDays, localToUtc, minutesOf, utcToLocal } from "../bookings/time";
 import type { DataStore } from "../data/store";
-import type { App, CatalogCurrency } from "../data/types";
+import type { App, CatalogCurrency, OwnerPushSounds } from "../data/types";
 import { PUSH_PERMISSION, teamCan } from "../team/permissions";
 import { invalid, notAllowed, notAvailable, type OwnerContext, type OwnerResult } from "./http";
 import { appScope } from "./sales";
@@ -24,6 +24,13 @@ import { devicesFor, pushToOwner, type OwnerPushDeps, type Words } from "./push"
 
 /** Sent within this long after its time (a job that was off doesn't send late at night). */
 const WINDOW_MINUTES = 180;
+
+/** Whether a phone with these sounds gets its summary at this minute of the shop's day. */
+function summaryDue(sounds: OwnerPushSounds, minute: number): boolean {
+  const { on, at } = sounds.summary ?? { on: true, at: OWNER_SUMMARY_AT };
+  const from = minutesOf(at);
+  return on && from !== null && minute >= from && minute < from + WINDOW_MINUTES;
+}
 
 export interface DaySummary {
   date: string;
@@ -113,6 +120,7 @@ function sells(app: App): boolean {
 }
 
 export interface SummaryRunReport {
+  /** The apps with a phone whose time it is. */
   apps: number;
   sent: number;
 }
@@ -120,23 +128,23 @@ export interface SummaryRunReport {
 export async function runDailySummaries(deps: OwnerPushDeps): Promise<SummaryRunReport> {
   const { store, now } = deps;
   const report: SummaryRunReport = { apps: 0, sent: 0 };
-  for (const app of await store.listApps()) {
-    if (app.demo || app.deletedAt || !sells(app)) continue;
+  // 274.6 The accounts with such phones first: an app's people and their phones (five reads) are read only when it's one's time.
+  const soundsOf = new Map<string, OwnerPushSounds[]>();
+  for (const { clientId, sounds } of await store.listPhoneSounds(now)) soundsOf.set(clientId, [...(soundsOf.get(clientId) ?? []), sounds]);
+  if (soundsOf.size === 0) return report;
+  const apps = (await store.listApps()).filter((app) => !app.demo && !app.deletedAt && soundsOf.has(app.clientId) && sells(app));
+  const clients = new Map((await store.listClientsByIds([...new Set(apps.map((app) => app.clientId))])).map((client) => [client.id, client]));
+  for (const app of apps) {
     try {
-      const phones = (await devicesFor(store, app.clientId, "daily_summary", PUSH_PERMISSION.daily_summary, app.id, now)).filter((r) => r.device.pushSounds);
-      if (!phones.length) continue;
-      report.apps += 1;
-      const zone = await appZone(store, app);
+      const zone = zoneOf(app, clients.get(app.clientId) ?? null);
       const local = utcToLocal(now, zone);
       const minute = minutesOf(local.time) ?? 0;
+      if (!soundsOf.get(app.clientId)!.some((sounds) => summaryDue(sounds, minute))) continue;
+      const phones = (await devicesFor(store, app.clientId, "daily_summary", PUSH_PERMISSION.daily_summary, app.id, now)).filter((r) => r.device.pushSounds && summaryDue(r.device.pushSounds, minute));
+      if (!phones.length) continue;
+      report.apps += 1;
       const due: string[] = [];
-      for (const { device } of phones) {
-        const summary = device.pushSounds?.summary ?? { on: true, at: OWNER_SUMMARY_AT };
-        const at = minutesOf(summary.at);
-        if (!summary.on || at === null || minute < at || minute >= at + WINDOW_MINUTES) continue;
-        if (!(await store.claimPrimeSend(`summary:${device.id}:${app.id}:${local.date}`, now))) continue;
-        due.push(device.id);
-      }
+      for (const { device } of phones) if (await store.claimPrimeSend(`summary:${device.id}:${app.id}:${local.date}`, now)) due.push(device.id);
       if (!due.length) continue;
       const s = await daySummary(store, app, zone, local.date);
       // Nothing on a day without orders.

@@ -229,8 +229,14 @@ describe("136 registering a client's apps", () => {
     expect(await syncAppFirebase(w.deps, saved)).toEqual({ state: "ready", changed: false, problem: null });
     expect(w.saved).toHaveLength(3);
     const before = w.google.calls.length;
+    // 274.6 Nor a read of its own: which apps are set up is read for them all at once.
+    const own = [vi.spyOn(w.store, "listAppFirebaseApps"), vi.spyOn(w.store, "getDeliverySettings")];
     expect(await runFirebaseRegistrations(w.deps)).toEqual({ apps: 0, ready: 0, failed: 0 });
     expect(w.google.calls.length).toBe(before);
+    for (const read of own) {
+      expect(read).not.toHaveBeenCalled();
+      read.mockRestore();
+    }
     expect(calls).toBeGreaterThan(0);
   });
 

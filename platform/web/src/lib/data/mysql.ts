@@ -257,7 +257,7 @@ import type { DemoPurgeCounts } from "./types";
 import type { AppLinkTarget, CrashIssue, CrashIssueStatus, CrashReportInput } from "./types";
 import type { ApiWebhook, ApiWebhookEvent, ApiWebhookPatch } from "./types";
 import type { PaymentRefund, RefundKind } from "./types";
-import type { OwnerDevice, OwnerDevicePatch } from "./types";
+import type { OwnerDevice, OwnerDevicePatch, OwnerPushSounds } from "./types";
 import type { TeamActivity, TeamInvitation, TeamInvitationPatch, TeamMember, TeamMemberRow } from "./types";
 import type { AccountDeletionClose, AccountDeletionRequest, AccountDeletionStatus } from "./types";
 import type { CouponClaimLimits, UserSession, UserTwoFactor } from "./types";
@@ -272,6 +272,7 @@ import type {
   Asset,
   Build,
   BuildFiles,
+  BuildHead,
   BuildVariant,
   BuildStatus,
   CatalogCategory,
@@ -1154,6 +1155,24 @@ export class MysqlStore implements DataStore {
     return rows.map((row) => ({ ...row, artifacts: row.artifacts as Artifact[] }));
   }
 
+  async listNewestBuilds(appIds: readonly string[], limit: number): Promise<BuildHead[]> {
+    if (!appIds.length) return [];
+    const b = schema.builds;
+    return this.run((db) => {
+      const placed = db
+        .select({ id: b.id, place: sql<number>`row_number() over (partition by ${b.appId}, ${b.variant} order by ${b.number} desc)`.as("place") })
+        .from(b)
+        .where(inArray(b.appId, [...appIds]))
+        .as("placed");
+      return db
+        .select({ id: b.id, appId: b.appId, variant: b.variant, number: b.number, versionName: b.versionName, status: b.status, release: b.release, createdAt: b.createdAt, updatedAt: b.updatedAt })
+        .from(b)
+        .innerJoin(placed, eq(placed.id, b.id))
+        .where(lte(placed.place, limit))
+        .orderBy(desc(b.number));
+    });
+  }
+
   async listBuilds(input: { status?: BuildStatus; limit: number; newestFirst?: boolean }): Promise<Build[]> {
     const rows = await this.run((db) =>
       db
@@ -1682,6 +1701,13 @@ export class MysqlStore implements DataStore {
   async listAppFirebaseApps(appId: string): Promise<AppFirebaseApp[]> {
     const t = schema.appFirebaseApps;
     const rows = await this.run((db) => db.select().from(t).where(eq(t.appId, appId)));
+    return rows.sort(firebaseAppOrder);
+  }
+
+  async listFirebaseAppsOfApps(appIds: readonly string[]): Promise<AppFirebaseApp[]> {
+    if (!appIds.length) return [];
+    const t = schema.appFirebaseApps;
+    const rows = await this.run((db) => db.select().from(t).where(inArray(t.appId, [...appIds])));
     return rows.sort(firebaseAppOrder);
   }
 
@@ -4345,6 +4371,13 @@ export class MysqlStore implements DataStore {
     const t = schema.deliverySettings;
     const [row] = await this.run((db) => db.select().from(t).where(eq(t.appId, appId)).limit(1));
     return row?.settings ?? null;
+  }
+
+  async listDeliverySettings(appIds: readonly string[]): Promise<Map<string, DeliverySettings>> {
+    if (!appIds.length) return new Map();
+    const t = schema.deliverySettings;
+    const rows = await this.run((db) => db.select({ appId: t.appId, settings: t.settings }).from(t).where(inArray(t.appId, [...appIds])));
+    return new Map(rows.map((row) => [row.appId, row.settings]));
   }
 
   async saveDeliverySettings(appId: string, settings: DeliverySettings, now: Date): Promise<void> {
@@ -10122,6 +10155,18 @@ export class MysqlStore implements DataStore {
   async listOwnerDevicesOfClient(clientId: string): Promise<OwnerDevice[]> {
     const d = schema.ownerDevices;
     return this.run((db) => db.select().from(d).where(eq(d.clientId, clientId)));
+  }
+
+  async listPhoneSounds(now: Date): Promise<{ clientId: string; sounds: OwnerPushSounds }[]> {
+    const d = schema.ownerDevices;
+    const c = schema.clients;
+    const m = schema.teamMembers;
+    const reached = and(isNotNull(d.pushSounds), isNotNull(d.pushToken), gt(d.refreshExpiresAt, now));
+    const [owned, joined] = await Promise.all([
+      this.run((db) => db.select({ clientId: c.id, sounds: d.pushSounds }).from(d).innerJoin(c, eq(c.userId, d.userId)).where(reached)),
+      this.run((db) => db.select({ clientId: m.clientId, sounds: d.pushSounds }).from(d).innerJoin(m, eq(m.userId, d.userId)).where(reached)),
+    ]);
+    return [...owned, ...joined].flatMap(({ clientId, sounds }) => (sounds ? [{ clientId, sounds }] : []));
   }
 
   // 104.8.2 Yallapp Courier: its accounts, devices and sign-in codes
