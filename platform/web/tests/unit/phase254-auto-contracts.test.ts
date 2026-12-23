@@ -50,7 +50,7 @@ async function setup(language: "en" | "ar" | "tr" = "en") {
   const app = { ...newApp(client.id, "https://academy.test", T0), appName: "Nour App" };
   await store.createApp(app);
   const pay = (plan: "growth" | "pro" | "business", months: 1 | 12, amountCents: number, at = now) =>
-    recordBankTransfer(store, { client, app, plan, months, amountCents, currency: "USD", reference: `REF-${newId().slice(0, 6)}`, recordedBy: "admin@yallapp.test" }, KEY, at);
+    recordBankTransfer({ store, now: at, encryptionKey: KEY }, { client, app, plan, months, amountCents, currency: "USD", reference: `REF-${newId().slice(0, 6)}`, recordedBy: "admin@yallapp.test" });
   return {
     store,
     sent,
@@ -171,7 +171,7 @@ describe("254 the automatic contract", () => {
     const second = { ...newApp(s.client.id, "https://two.test", T0), appName: "Nour Shop" };
     await s.store.createApp(second);
     await s.pay("growth", 12, 120_000);
-    await recordBankTransfer(s.store, { client: s.client, app: second, plan: "growth", months: 12, amountCents: 120_000, currency: "USD", reference: "REF-2", recordedBy: "admin@yallapp.test" }, KEY, T0);
+    await recordBankTransfer({ store: s.store, now: T0, encryptionKey: KEY }, { client: s.client, app: second, plan: "growth", months: 12, amountCents: 120_000, currency: "USD", reference: "REF-2", recordedBy: "admin@yallapp.test" });
     expect(await processContractSync(s.deps(), s.client.id)).toBe("created");
     const contract = (await s.store.getAutoContract(s.client.id))!;
     const mailed = s.sent.length;

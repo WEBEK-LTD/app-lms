@@ -17,7 +17,7 @@ import { giveYallaYear, setYallaRenewal } from "@/lib/yalla/payment";
 import { DEFAULT_YALLA_PRICES, yallaBillingOf, yallaBundleOf, yallaPricesOf, yallaSitesOf } from "@/lib/yalla/prices";
 import { cleanYallaRule, featuresWithYallaRules, keepYallaFeatures, legacyYallaRule, planIncludedProducts, yallaItemDiscount, yallaRuleOf } from "@/lib/yalla/rules";
 import { productsOfItem, YALLA_ITEMS, yallaItemName, type YallaProductsSetting } from "@/lib/yalla/types";
-import { days, KEY, NOW, setupClient } from "./helpers";
+import { days, KEY, NOW, paidRow, setupClient } from "./helpers";
 
 /** 251 Licences without an app: the rule table, periods, sites per code, the bundle, Yalla Exams, and day one exactly as 238. */
 
@@ -40,7 +40,7 @@ async function setting(store: { setPlatformSetting: (k: "yallaProducts", v: Yall
 
 async function planless(item: "yalla_lms" | "yalla_theme" | "yalla_exams" | "bundle" | null = "bundle", extra: Partial<Parameters<typeof giveYallaYear>[1]> = {}) {
   const setup = await setupClient({ activate: false });
-  if (item) await giveYallaYear(setup.store, { clientId: setup.client.id, item, now: NOW, encryptionKey: KEY, payment: { id: "pay-1" }, ...extra });
+  if (item) await giveYallaYear(setup.store, { clientId: setup.client.id, item, now: NOW, encryptionKey: KEY, payment: await paidRow(setup.store, setup.client.id, "pay-1", { purpose: "yalla" }), ...extra });
   const code = await setup.store.getYallaCodeOfClient(setup.client.id);
   return { ...setup, code, plain: code ? revealYallaCode(code, KEY) : null };
 }
@@ -181,7 +181,7 @@ describe("251 periods: a year, a month, or once for good", () => {
     const [m] = await monthly.store.listYallaEntitlements({ clientId: monthly.client.id });
     expect(m!.activeUntil.toISOString().slice(0, 10)).toBe("2026-11-12");
     expect(m!.renew).toBe(true);
-    await giveYallaYear(monthly.store, { clientId: monthly.client.id, item: "yalla_lms", now: days(5), encryptionKey: KEY, payment: { id: "pay-2" }, billing: "month" });
+    await giveYallaYear(monthly.store, { clientId: monthly.client.id, item: "yalla_lms", now: days(5), encryptionKey: KEY, payment: await paidRow(monthly.store, monthly.client.id, "pay-2", { purpose: "yalla" }), billing: "month" });
     expect((await monthly.store.listYallaEntitlements({ clientId: monthly.client.id }))[0]!.activeUntil.toISOString().slice(0, 10)).toBe("2026-12-12");
 
     const lifetime = await planless("yalla_theme", { billing: "once" });

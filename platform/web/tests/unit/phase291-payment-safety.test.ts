@@ -69,10 +69,12 @@ async function paypalFirstMonth(options?: Parameters<typeof setupClient>[0]) {
   return { ...setup, paypal, payment, subscription };
 }
 
-/** A payment in pounds confirmed by Kashier: a month of Growth, or what `over` says. */
-function paidBy(clientId: string, appId: string | null, over: Partial<PlanPayment> = {}): PlanPayment {
+/** A payment in pounds confirmed by Kashier, kept and not given yet: a month of Growth, or what `over` says. */
+async function paidBy(store: MemoryStore, clientId: string, appId: string | null, over: Partial<PlanPayment> = {}): Promise<PlanPayment> {
   const id = newId();
-  return { id, clientId, appId, plan: "growth", months: 1, amountCents: 150_000, currency: "EGP", status: "paid", tokenHash: sha256Hex(id), paymentId: `kashier-${id.slice(0, 8)}`, createdAt: NOW, paidAt: NOW, paymentProvider: "kashier", purpose: "plan", ...over };
+  const payment: PlanPayment = { id, clientId, appId, plan: "growth", months: 1, amountCents: 150_000, currency: "EGP", status: "paid", tokenHash: sha256Hex(id), paymentId: `kashier-${id.slice(0, 8)}`, createdAt: NOW, paidAt: NOW, paymentProvider: "kashier", purpose: "plan", ...over };
+  await store.createPlanPayment(payment);
+  return payment;
 }
 
 function stripeEvent(type: string, id: string, now = NOW, over: Record<string, unknown> = {}) {
@@ -83,7 +85,7 @@ function stripeEvent(type: string, id: string, now = NOW, over: Record<string, u
 beforeEach(() => clearPlatformSettingsCache());
 
 describe("291.12 what was paid is delivered, once, when the server stops half way", () => {
-  for (const step of ["updateLicense", "updateClient", "createYallappSubscription"] as const) {
+  for (const step of ["createYallappSubscription", "giveLicenseTime", "updateClient", "finishPlanDelivery"] as const) {
     it(`the first period, stopped at ${step}`, async () => {
       const setup = await buyer();
       const { store, client } = setup;
@@ -105,7 +107,7 @@ describe("291.12 what was paid is delivered, once, when the server stops half wa
     });
   }
 
-  for (const step of ["updateLicense", "updateClient", "updateYallappSubscription"] as const) {
+  for (const step of ["giveLicenseTime", "updateClient", "updateYallappSubscription", "finishPlanDelivery"] as const) {
     it(`a renewal, stopped at ${step}`, async () => {
       const { store, client, stripe } = await stripeFirstMonth();
       stripe.renew("in_2", PERIOD_END + 31 * 86_400);
@@ -144,7 +146,7 @@ describe("291.12 the same payment given again adds nothing", () => {
         const setup = await buyer({ plan: "growth", activeUntil: days(100) });
         const { store, client } = setup;
         const app = await appOf(setup);
-        const payment = paidBy(client.id, app.id, { plan });
+        const payment = await paidBy(store, client.id, app.id, { plan });
         const given: unknown[] = [];
         for (const now of TIMES) {
           await deliverPaidPlanPayment({ store, now, encryptionKey: KEY }, payment, { renews });
@@ -155,7 +157,7 @@ describe("291.12 the same payment given again adds nothing", () => {
         expect(given[2]).toEqual(given[0]);
         expect((await store.getLicenseForApp(client.id, app.id))!.expiresAt.getTime()).toBeGreaterThan(days(30).getTime());
         // The next payment is another one: its period is added.
-        await deliverPaidPlanPayment({ store, now: days(2), encryptionKey: KEY }, paidBy(client.id, app.id, { plan }), { renews });
+        await deliverPaidPlanPayment({ store, now: days(2), encryptionKey: KEY }, await paidBy(store, client.id, app.id, { plan }), { renews });
         expect((await store.getLicenseForApp(client.id, app.id))!.expiresAt.getTime()).toBeGreaterThan((given[0] as { until: Date }).until.getTime() + 27 * 86_400_000);
       });
     }
@@ -164,7 +166,7 @@ describe("291.12 the same payment given again adds nothing", () => {
   it("an account's first plan, before its first app and after it", async () => {
     const setup = await buyer({ activate: false });
     const { store, client } = setup;
-    const payment = paidBy(client.id, null);
+    const payment = await paidBy(store, client.id, null);
     const first = await deliverPaidPlanPayment({ store, now: NOW, encryptionKey: KEY }, payment);
     // The app made since took the license and the payment.
     const app = await appOf(setup);
@@ -182,14 +184,14 @@ describe("291.12 the same payment given again adds nothing", () => {
       const app = await appOf(setup);
       const give = (payment: PlanPayment, now: Date) => deliverPaidPlanPayment({ store, now, encryptionKey: KEY }, payment, { renews });
       const rows = async () => (await store.listAppAddons({ appId: app.id })).map((a) => [a.id, a.activeUntil?.toISOString()]);
-      const bought = paidBy(client.id, app.id, { purpose: "addon", addon: paidAddonOf(PAGES, "1", null) });
+      const bought = await paidBy(store, client.id, app.id, { purpose: "addon", addon: paidAddonOf(PAGES, "1", null) });
       await give(bought, NOW);
       const made = await rows();
       expect(made).toHaveLength(1);
       for (const now of TIMES) await give(bought, now);
       expect(await rows()).toEqual(made);
 
-      const again = paidBy(client.id, app.id, { purpose: "addon", addon: paidAddonOf(PAGES, "1", { id: made[0]![0]! }) });
+      const again = await paidBy(store, client.id, app.id, { purpose: "addon", addon: paidAddonOf(PAGES, "1", { id: made[0]![0]! }) });
       await give(again, days(5));
       const renewed = await rows();
       expect(renewed).toEqual([[made[0]![0], renews ? "2026-12-15T23:59:59.999Z" : "2026-12-12T23:59:59.999Z"]]);
@@ -204,17 +206,17 @@ describe("291.12 the same payment given again adds nothing", () => {
     const { store, client } = setup;
     const app = await appOf(setup);
     const packs = async () => (await store.listStoragePacks(app.id)).map((p) => [p.id, p.gb, p.activeUntil.toISOString()]).sort();
-    const alone = paidBy(client.id, app.id, { purpose: "storage", storagePacks: [50, 50, 100].map((gb) => ({ offer: `gb-${gb}`, gb, cents: 5000, packId: null })) });
+    const alone = await paidBy(store, client.id, app.id, { purpose: "storage", storagePacks: [50, 50, 100].map((gb) => ({ offer: `gb-${gb}`, gb, cents: 5000, packId: null })) });
     for (const now of TIMES) {
       const outcome = await deliverPaidPlanPayment({ store, now, encryptionKey: KEY }, alone);
-      expect(outcome.kind === "storage_paid" && outcome.packs.map((p) => p.gb)).toEqual([50, 50, 100]);
+      expect(outcome.kind === "storage_paid" && outcome.packs.map((p) => p.gb).sort((a, b) => a - b)).toEqual([50, 50, 100]);
       expect(await packs()).toHaveLength(3);
     }
     const before = await packs();
     expect(before.every(([, , until]) => until === days(30).toISOString())).toBe(true);
 
     // With a month of the plan: one of them renewed, and a new one beside it.
-    const withPlan = paidBy(client.id, app.id, { storagePacks: [{ offer: "gb-50", gb: 50, cents: 5000, packId: before[0]![0] as string }, { offer: "gb-50", gb: 50, cents: 5000, packId: null }] });
+    const withPlan = await paidBy(store, client.id, app.id, { storagePacks: [{ offer: "gb-50", gb: 50, cents: 5000, packId: before[0]![0] as string }, { offer: "gb-50", gb: 50, cents: 5000, packId: null }] });
     await deliverPaidPlanPayment({ store, now: NOW, encryptionKey: KEY }, withPlan);
     const given = await packs();
     expect(given).toHaveLength(4);
@@ -342,16 +344,16 @@ describe("291.12 the plan runs until the renewal is charged", () => {
     }
 
     // Paid by hand each time (Kashier): its month, and the next one from its end.
-    const once = await deliverPaidPlanPayment({ store, now: NOW, encryptionKey: KEY }, paidBy(client.id, app.id, { purpose: "addon", addon: paidAddonOf(PAGES, "1", null) }));
+    const once = await deliverPaidPlanPayment({ store, now: NOW, encryptionKey: KEY }, await paidBy(store, client.id, app.id, { purpose: "addon", addon: paidAddonOf(PAGES, "1", null) }));
     if (once.kind !== "addon_paid") throw new Error("not given");
     expect(await until(once.addon.id)).toBe("2026-11-12T23:59:59.999Z");
-    await deliverPaidPlanPayment({ store, now: days(20), encryptionKey: KEY }, paidBy(client.id, app.id, { purpose: "addon", addon: paidAddonOf(PAGES, "1", once.addon) }));
+    await deliverPaidPlanPayment({ store, now: days(20), encryptionKey: KEY }, await paidBy(store, client.id, app.id, { purpose: "addon", addon: paidAddonOf(PAGES, "1", once.addon) }));
     expect(await until(once.addon.id)).toBe("2026-12-12T23:59:59.999Z");
   });
 
   it("a plan paid by hand runs its period to the day; one Stripe renews, 3 days more, once", async () => {
     const byHand = await buyer({ activate: false });
-    await deliverPaidPlanPayment({ store: byHand.store, now: NOW, encryptionKey: KEY }, paidBy(byHand.client.id, null));
+    await deliverPaidPlanPayment({ store: byHand.store, now: NOW, encryptionKey: KEY }, await paidBy(byHand.store, byHand.client.id, null));
     expect(await endOf(byHand.store, byHand.client.id)).toBe("2026-11-12T23:59:59.999Z");
 
     const { store, client, stripe } = await stripeFirstMonth({ activate: false });
@@ -408,14 +410,32 @@ describe("291.12 a webhook or a check lost doesn't lose a payment", () => {
     const paypal = fakePaypalBilling();
     const { payment } = await startPaying(setup, PAYPAL, paypal.fetcher);
     paypal.approve();
-    failOnce(store, "createYallappSubscription");
     await settle(setup, PAYPAL, paypal.fetcher, payment);
+    // Its record lost since.
+    (store as unknown as { yallappSubscriptions: Map<string, YallappSubscription> }).yallappSubscriptions.clear();
     expect(await store.getYallappSubscriptionByRef("paypal", "I-SUB1")).toBeNull();
     paypal.charge("SALE-2", days(31));
     const sale = JSON.stringify({ id: "WH-2", event_type: "PAYMENT.SALE.COMPLETED", resource: { id: "SALE-2", billing_agreement_id: "I-SUB1" } });
     await handleYallappPaypalWebhook(webhookDeps(store, PAYPAL, paypal.fetcher, { now: days(31) }), sale, PAYPAL_HEADERS);
     expect(await store.getYallappSubscriptionByRef("paypal", "I-SUB1")).toMatchObject({ firstPaymentId: payment.id });
     expect(await endOf(store, client.id)).toBe("2027-01-11T23:59:59.999Z");
+  });
+
+  it("a first period nobody gave is given with the renewal PayPal's webhook names, in their order", async () => {
+    const setup = await buyer({ activate: false });
+    const { store, client } = setup;
+    const paypal = fakePaypalBilling();
+    const { payment } = await startPaying(setup, PAYPAL, paypal.fetcher);
+    paypal.approve();
+    failOnce(store, "createYallappSubscription");
+    expect(await settle(setup, PAYPAL, paypal.fetcher, payment)).toEqual({ kind: "pending" });
+    paypal.charge("SALE-2", days(31));
+    const sale = JSON.stringify({ id: "WH-2", event_type: "PAYMENT.SALE.COMPLETED", resource: { id: "SALE-2", billing_agreement_id: "I-SUB1" } });
+    await handleYallappPaypalWebhook(webhookDeps(store, PAYPAL, paypal.fetcher, { now: days(31) }), sale, PAYPAL_HEADERS);
+    const paid = (await store.listPlanPayments({ clientId: client.id, limit: 10 })).map((p) => [p.paymentId, p.givenAt?.getTime(), p.undeliveredSince ?? null]);
+    expect(paid.sort()).toEqual([["I-SUB1", days(31).getTime(), null], ["SALE-2", days(31).getTime(), null]]);
+    // Two months from the day they were given, and the 3 days once.
+    expect(await endOf(store, client.id)).toBe("2027-01-15T23:59:59.999Z");
   });
 
   it("PayPal checks a webhook in the words it was sent", async () => {

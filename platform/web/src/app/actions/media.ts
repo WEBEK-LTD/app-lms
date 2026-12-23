@@ -9,6 +9,7 @@ import { editorSession } from "@/lib/pages/editor-session";
 import type { EditorRefused } from "@/lib/pages/editor-access";
 import type { TeamPermission } from "@/lib/team/permissions";
 import { readBilling } from "@/lib/billing/plan-payment";
+import { planHasGraceDays } from "@/lib/billing/subscriptions";
 import { getStore } from "@/lib/data";
 import type { App, MediaFile, MediaKind } from "@/lib/data/types";
 import { effectivePlans } from "@/lib/entitlements";
@@ -231,6 +232,7 @@ export async function buyStorageAction(_: FormState, formData: FormData): Promis
       client: context.client,
       app: context.app,
       license: context.license,
+      graceDays: await planHasGraceDays(store, context.license),
       user: context.user,
       offer,
       view,

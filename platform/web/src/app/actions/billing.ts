@@ -125,8 +125,9 @@ export async function payPlanAction(_: FormState, formData: FormData): Promise<F
       if (e instanceof CouponUsedUpError) return { errors: { coupon: e.message }, values };
       throw e;
     }
-    await sendPlanPaidMail(store, context.client, outcome);
-    redirect(licensePath(context.app, "?payment=paid"));
+    // 291.12 Recorded and not given yet: the frequent job goes on with it and tells the client then.
+    if (outcome) await sendPlanPaidMail(store, context.client, outcome);
+    redirect(licensePath(context.app, `?payment=${outcome ? "paid" : "pending"}`));
   }
   if (coupon) offer = loweredOffer(offer, coupon.amountCents);
   let url: string;

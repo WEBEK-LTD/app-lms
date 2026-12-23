@@ -220,7 +220,7 @@ describe("291.12 an app moved to another account", () => {
     expect(await performMove(performDeps(store, gateway), request)).toMatchObject({ ok: true });
     stripe.state.down = false;
     stripe.renew("in_2", PERIOD_END + 31 * 86_400);
-    await expect(stripeInvoicePaid(renewalDeps(store, STRIPE, stripe.fetcher, { now: days(31) }), "in_2")).rejects.toThrow("App not found");
+    await expect(stripeInvoicePaid(renewalDeps(store, STRIPE, stripe.fetcher, { now: days(31) }), "in_2")).rejects.toThrow("isn't in the account any more");
     expect(await planEnd(store, lina.id, app.id)).toEqual(paidUntil);
     const charged = (await store.listPlanPayments({ clientId: client.id, limit: 10 })).filter((p) => p.renewalOf === paying.plan.id);
     expect(charged).toMatchObject([{ status: "paid", clientId: client.id, undeliveredSince: days(31) }]);

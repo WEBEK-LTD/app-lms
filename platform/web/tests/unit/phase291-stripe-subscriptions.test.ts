@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { changeCardUrl, checkDueSubscriptions, handleYallappStripeWebhook, renewsBy, stopRenewing, stripeInvoicePaid, type SubscriptionDeps } from "@/lib/billing/subscriptions";
+import { checkDueSubscriptions, handleYallappStripeWebhook, renewsBy, stopRenewing, stripeInvoicePaid, type SubscriptionDeps } from "@/lib/billing/subscriptions";
 import type { PlanPayment } from "@/lib/data/types";
 import { getStripeSession, stripeSignatureHeader } from "@/lib/payments/stripe";
 import { stripeRecurringOf } from "@/lib/payments/stripe-subscriptions";
@@ -11,8 +11,8 @@ import { fakeStripeBilling, PERIOD_END, renewalDeps, saveAccounts, settle, start
 /**
  * 291.4 Yallapp's plans renewed by Stripe: Checkout in subscription mode,
  * each paid invoice extending the license once (read back from Stripe, its
- * webhook signed), stopping at the end of the paid period, and Stripe's
- * billing page for the card. 291.6 The hourly check catches a renewal
+ * webhook signed), and stopping at the end of the paid period (changing the
+ * card: phase291-change-card.test.ts). 291.6 The hourly check catches a renewal
  * whose webhook was lost, 291.12 also while Stripe already names the next
  * period without having charged it.
  */
@@ -181,7 +181,7 @@ describe("291.4 Stripe renews Yallapp's plans", () => {
     expect(await setup.store.getYallappSubscription(subscription.id)).toMatchObject({ status: "active", failedAt: null, failedRef: null, payUrl: null });
   });
 
-  it("stops renewing at the end of the paid period, and opens Stripe's page to change the card", async () => {
+  it("stops renewing at the end of the paid period", async () => {
     const { setup, stripe, subscription } = await paidFirstMonth();
     const deps = depsOf(setup, stripe.fetcher);
     const paidUntil = (await licenseOf(setup.store, setup.client.id))!.expiresAt!.getTime();
@@ -195,10 +195,6 @@ describe("291.4 Stripe renews Yallapp's plans", () => {
     expect(await setup.store.getYallappSubscription(subscription.id)).toMatchObject({ cancelAtPeriodEnd: true });
     // The license keeps what was paid.
     expect((await licenseOf(setup.store, setup.client.id))!.expiresAt!.getTime()).toBe(paidUntil);
-
-    expect(await changeCardUrl(deps, subscription, "https://yallapp.test/dashboard/license")).toBe("https://billing.stripe.test/p/cus_1");
-    const portal = stripe.calls.find((c) => c.path === "/v1/billing_portal/sessions")!;
-    expect(new URLSearchParams(portal.body).get("return_url")).toBe("https://yallapp.test/dashboard/license");
   });
 
   it("reads what was asked for from a session the customer paid in their own currency (Adaptive Pricing)", async () => {

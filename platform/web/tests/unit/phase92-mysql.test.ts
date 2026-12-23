@@ -1,7 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, describe, expect, it } from "vitest";
 import { registerClient } from "@/lib/auth/accounts";
-import { agencyBalance, creditTopUp, ledgerEntry, topUpPayment } from "@/lib/agencies/billing";
+import { agencyBalance } from "@/lib/agencies/billing";
+import { creditTopUp, ledgerEntry, topUpPayment } from "@/lib/agencies/ledger";
 import { addAgencyClient, endAgency } from "@/lib/agencies/service";
 import { newApp } from "@/lib/app/setup";
 import { newId, randomToken, sha256Hex } from "@/lib/crypto/tokens";

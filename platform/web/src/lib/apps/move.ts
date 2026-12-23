@@ -2,7 +2,7 @@ import { randomInt } from "node:crypto";
 import { stopRenewals, type RenewalsStopped, type RenewalStopDeps } from "../billing/subscriptions";
 import { hmacSha256, newId, safeEqual } from "../crypto/tokens";
 import type { DataStore } from "../data/store";
-import type { App, AppMoveRequest, Asset, User, YallappSubscription } from "../data/types";
+import type { App, AppMoveRequest, Asset, PlanPayment, User, YallappSubscription } from "../data/types";
 import { canStillBePaid } from "../payments/payable";
 import { hitRateLimit, RATE_LIMITS } from "../rate-limit";
 import { copiedAppRow } from "./copy";
@@ -51,9 +51,10 @@ export function moveWaiting(request: Pick<AppMoveRequest, "status" | "expiresAt"
   return request.status === "waiting" && request.expiresAt.getTime() > now.getTime();
 }
 
-/** Whether a payment of the app can still be paid, 291.11 one our team deleted too. A checkout left long ago can't: it stops no move. */
+/** Whether a payment of the app can still be paid, 291.11 one our team deleted too, or 291.12 is paid and not given yet. A checkout left long ago can't: it stops no move. */
 async function paymentWaiting(store: DataStore, appId: string, now: Date): Promise<boolean> {
-  return (await store.listPlanPayments({ appId, status: "pending", deleted: "with", limit: 100 })).some((p) => canStillBePaid(p, now));
+  const [pending, paid] = await Promise.all((["pending", "paid"] as const).map((status) => store.listPlanPayments({ appId, status, deleted: "with", limit: 100 }))) as [PlanPayment[], PlanPayment[]];
+  return pending.some((p) => canStillBePaid(p, now)) || paid.some((p) => p.undeliveredSince);
 }
 
 export type MoveRefusal =
@@ -77,7 +78,7 @@ export const MOVE_REFUSALS: Record<MoveRefusal, string> = {
   moved: "This app has moved to another account already; what stayed here is kept to read.",
   waiting: "A move of this app is already waiting for the owner's approval. Cancel it first, or enter its code.",
   payment_pending:
-    "A payment of this app's plan is still pending. Moving it now could put that payment on the wrong account, so nothing was sent. Wait until the payment is paid or has failed, then try again.",
+    "A payment of this app is still pending, or paid and not delivered yet. Moving it now could put that payment on the wrong account, so nothing was sent. Wait until it's delivered or has failed, then try again.",
   too_many: "Too many approval codes for this account in the last hour. Try again later.",
   no_plan: "This app has no plan to move.",
   same_app: "Choose another app: the plan is on this one already.",

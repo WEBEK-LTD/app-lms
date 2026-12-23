@@ -602,20 +602,13 @@ export async function settleAgencySale(deps: {
 }
 
 /** The agency confirms a transfer it received (with its reference, if it has one); the agency's part follows. */
-export async function confirmAgencyTransfer(deps: {
-  store: DataStore;
-  agency: Agency;
-  saleId: string;
-  reference: string;
-  actor: string;
-  encryptionKey: Buffer;
-  now: Date;
-}): Promise<{ ok: true; part: AgencyPart } | { ok: false }> {
-  const sale = await deps.store.getAgencySale(deps.saleId);
-  if (!sale || sale.agencyId !== deps.agency.id || sale.method !== "bank") return { ok: false };
-  const reference = deps.reference.trim().slice(0, 100) || null;
+export async function confirmAgencyTransfer(deps: DeliveryDeps & { agency: Agency; saleId: string; reference: string; actor: string }): Promise<{ ok: true; part: AgencyPart } | { ok: false }> {
+  const { agency, saleId, reference: typed, ...rest } = deps;
+  const sale = await deps.store.getAgencySale(saleId);
+  if (!sale || sale.agencyId !== agency.id || sale.method !== "bank") return { ok: false };
+  const reference = typed.trim().slice(0, 100) || null;
   if (!(await deps.store.settleAgencySale(sale.id, { status: "paid", paymentId: reference, confirmedBy: deps.actor }, deps.now))) return { ok: false };
-  const part = await startAgencyPart({ store: deps.store, sale: { ...sale, status: "paid", paymentId: reference, confirmedBy: deps.actor, paidAt: deps.now }, actor: deps.actor, encryptionKey: deps.encryptionKey, now: deps.now });
+  const part = await startAgencyPart({ ...rest, sale: { ...sale, status: "paid", paymentId: reference, confirmedBy: deps.actor, paidAt: deps.now } });
   return { ok: true, part };
 }
 

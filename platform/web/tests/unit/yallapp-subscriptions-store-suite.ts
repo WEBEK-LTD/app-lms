@@ -1,10 +1,12 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { expect, it } from "vitest";
-import { activateClient } from "@/lib/admin/clients";
+import type { AppAddon } from "@/lib/addons/types";
+import { ledgerEntry } from "@/lib/agencies/ledger";
 import { newApp } from "@/lib/app/setup";
 import { registerClient } from "@/lib/auth/accounts";
 import type { DataStore } from "@/lib/data/store";
-import type { PlanPayment, YallappSubscription } from "@/lib/data/types";
+import type { AgencySale, App, AppDeletion, License, PlanPayment, StoragePack, YallappSubscription } from "@/lib/data/types";
+import type { YallaEntitlement } from "@/lib/yalla/types";
 
 /**
  * 291.4 Yallapp's subscriptions in the store, the same on the memory store
@@ -13,9 +15,11 @@ import type { PlanPayment, YallappSubscription } from "@/lib/data/types";
  * hourly check oldest checked first; and a renewal's payment recorded once
  * per period (its token), marked as a renewal. 291.12 (migration 0211) A
  * paid payment marked until what it paid for was given, taken up by one
- * trigger at a time; the renewals still to stop; and which app a
- * subscription belongs to when an account makes its first app or a plan
- * moves.
+ * trigger at a time; what each payment paid for given once, in the step
+ * that marks it given (a plan's period, its storage, an add-on, Yalla LMS,
+ * an agency's part); the renewals still to stop, those nobody uses too; and
+ * which app a subscription belongs to when an account makes its first app
+ * or a plan moves.
  */
 
 const NOW = new Date("2031-07-01T09:00:00.000Z");
@@ -39,6 +43,7 @@ export function yallappSubscriptionsStoreSuite(store: () => DataStore, { atOnce 
     appId: input.appId,
     provider: "stripe",
     providerRef: `sub_${randomUUID()}`,
+    sandbox: true,
     customerRef: "cus_1",
     firstPaymentId: input.firstPaymentId,
     purpose: "plan",
@@ -280,22 +285,252 @@ export function yallappSubscriptionsStoreSuite(store: () => DataStore, { atOnce 
     expect(await s.listYallappSubscriptions({ appId: elsewhere.id, limit: 10 })).toEqual([]);
   });
 
-  it("291.12 keeps the payment a license's period was added for, once however often it's given", async () => {
-    const { s, client, app } = await clientWithPayment();
-    const key = Buffer.alloc(32, 7);
-    const give = (paymentId: string | null, activeUntil: Date, now: Date) => activateClient(s, { clientId: client.id, appId: app.id, plan: "growth", activeUntil, paymentNote: `Paid ${paymentId}`, paymentId }, key, now);
+  const givenTo = async (s: DataStore, id: string) => (await s.listPlanPayments({ id, deleted: "with", limit: 1 }))[0]?.givenAt ?? null;
+
+  /** Another paid payment of the same app. */
+  const paidPayment = async (s: DataStore, like: PlanPayment): Promise<string> => {
+    const id = randomUUID();
+    await s.createPlanPayment({ ...like, id, tokenHash: randomUUID(), paymentId: `in_${id.slice(0, 8)}` });
+    return id;
+  };
+
+  /** The owner deletes an app: its row waits 7 days. */
+  const deletionOf = (app: App, deletedAt: Date): AppDeletion => ({ id: randomUUID(), appId: app.id, clientId: app.clientId, appName: "Ada", reason: "owner", deletedBy: "ada@renewals.test", deletedAt, purgeAfter: new Date(deletedAt.getTime() + 7 * 86_400_000), status: "waiting", closedAt: null, closedBy: null, pendingBuilds: [] });
+
+  const licenseFor = (clientId: string, appId: string | null, patch: Partial<License> = {}): License => {
+    const id = randomUUID();
+    return { id, clientId, appId, keyHash: createHash("sha256").update(id).digest("hex"), keyEncrypted: "enc", keyLast4: "ABCD", plan: "growth", expiresAt: at(24 * 30), nextPlan: null, nextPlanAt: null, createdAt: NOW, updatedAt: NOW, ...patch };
+  };
+
+  it("291.12 gives a payment's period to its license once: the license made with it, then its end moved as it was read", async () => {
+    const { s, client, app, payment } = await clientWithPayment();
     const license = async () => (await s.getLicenseForApp(client.id, app.id))!;
-    const [first, second] = [randomUUID(), randomUUID()];
-    expect((await give(first, at(24 * 30), NOW)).created).toBe(true);
-    expect(await license()).toMatchObject({ lastPaymentId: first, expiresAt: at(24 * 30) });
-    // Tried again: only what was left is done.
-    await give(first, at(24 * 60), at(1));
-    expect(await license()).toMatchObject({ lastPaymentId: first, expiresAt: at(24 * 30) });
-    await give(second, at(24 * 60), at(2));
-    expect(await license()).toMatchObject({ lastPaymentId: second, expiresAt: at(24 * 60) });
-    expect((await s.getClientById(client.id))!.paymentNote!.match(new RegExp(first, "g"))).toHaveLength(1);
-    // By our team, without a payment: the period changes, the mark stays.
-    await give(null, at(24 * 90), at(3));
-    expect(await license()).toMatchObject({ lastPaymentId: second, expiresAt: at(24 * 90) });
+    const made = licenseFor(client.id, app.id);
+    expect(await s.giveLicenseTime(payment.id, { create: made }, at(1))).toBe("given");
+    expect(await license()).toMatchObject({ id: made.id, plan: "growth", expiresAt: at(24 * 30) });
+    expect(await givenTo(s, payment.id)).toEqual(at(1));
+    // Tried again, by whichever trigger: given before, nothing changes.
+    expect(await s.giveLicenseTime(payment.id, { read: await license(), patch: { expiresAt: at(24 * 60) } }, at(2))).toBe("before");
+    expect(await license()).toMatchObject({ expiresAt: at(24 * 30) });
+
+    // Two payments worked out from the same reading: the second one reads it again.
+    const [second, third] = [await paidPayment(s, payment), await paidPayment(s, payment)];
+    const read = await license();
+    expect(await s.giveLicenseTime(second, { read, patch: { expiresAt: at(24 * 60) } }, at(3))).toBe("given");
+    expect(await s.giveLicenseTime(third, { read, patch: { expiresAt: at(24 * 60) } }, at(3))).toBe("changed");
+    // Nothing of it was written: neither the end nor the mark.
+    expect(await givenTo(s, third)).toBeNull();
+    expect(await license()).toMatchObject({ expiresAt: at(24 * 60) });
+    expect(await s.giveLicenseTime(third, { read: await license(), patch: { plan: "pro", expiresAt: at(24 * 90) } }, at(4))).toBe("given");
+    expect(await license()).toMatchObject({ plan: "pro", expiresAt: at(24 * 90), updatedAt: at(4) });
+
+    // A license made meanwhile isn't made twice, and a payment that isn't there gives nothing.
+    expect(await s.giveLicenseTime(await paidPayment(s, payment), { create: licenseFor(client.id, app.id) }, at(5))).toBe("changed");
+    expect(await s.giveLicenseTime(randomUUID(), { read: await license(), patch: { expiresAt: at(24 * 900) } }, at(5))).toBe("before");
+    expect(await license()).toMatchObject({ id: made.id, expiresAt: at(24 * 90) });
+  });
+
+  it("291.12 gives one period of two asked for at the same moment, and both in the end", async () => {
+    const { s, client, app, payment } = await clientWithPayment();
+    expect(await s.giveLicenseTime(payment.id, { create: licenseFor(client.id, app.id) }, NOW)).toBe("given");
+    const others = await Promise.all([1, 2, 3].map(() => paidPayment(s, payment)));
+    const month = 24 * 30 * 3_600_000;
+    const give = async (id: string) => {
+      for (let i = 0; i < 20; i += 1) {
+        const read = (await s.getLicenseForApp(client.id, app.id))!;
+        const given = await s.giveLicenseTime(id, { read, patch: { expiresAt: new Date(read.expiresAt.getTime() + month) } }, at(1));
+        if (given !== "changed") return given;
+      }
+      throw new Error("Never given");
+    };
+    // Each asked for by two triggers.
+    const answers = await Promise.all([...others, ...others].map(give));
+    expect(answers.filter((a) => a === "given")).toHaveLength(3);
+    expect((await s.getLicenseForApp(client.id, app.id))!.expiresAt).toEqual(at(24 * 120));
+  });
+
+  it("291.12 gives the storage packs paid with a period in the same step, and those paid on their own once", async () => {
+    const { s, client, app, payment } = await clientWithPayment();
+    const packOf = (id: string, until: Date): StoragePack => ({ id, appId: app.id, clientId: client.id, offer: "plus25", gb: 25, activeUntil: until, paymentId: payment.id, createdAt: NOW, updatedAt: NOW, endedNoticeAt: null });
+    const [one, two] = [randomUUID(), randomUUID()];
+    const packs = async () => (await s.listStoragePacks(app.id)).map((p) => [p.id, p.activeUntil.getTime(), p.paymentId]).sort((a, b) => String(a[0]).localeCompare(String(b[0])));
+    expect(await s.giveLicenseTime(payment.id, { create: licenseFor(client.id, app.id), packs: [{ create: packOf(one, at(24 * 30)) }] }, NOW)).toBe("given");
+    expect(await packs()).toEqual([[one, at(24 * 30).getTime(), payment.id]]);
+
+    // The license changed meanwhile: its packs aren't written either.
+    const second = await paidPayment(s, payment);
+    const read = (await s.getLicenseForApp(client.id, app.id))!;
+    const renewed = { id: one, patch: { activeUntil: at(24 * 60), paymentId: second, updatedAt: at(1) } };
+    expect(await s.giveLicenseTime(second, { read: { ...read, expiresAt: at(1) }, patch: { expiresAt: at(24 * 60) }, packs: [renewed] }, at(1))).toBe("changed");
+    expect(await packs()).toEqual([[one, at(24 * 30).getTime(), payment.id]]);
+    expect(await s.giveLicenseTime(second, { read, patch: { expiresAt: at(24 * 60) }, packs: [renewed] }, at(1))).toBe("given");
+    expect(await packs()).toEqual([[one, at(24 * 60).getTime(), second]]);
+
+    // A pack bought on its own.
+    const alone = await paidPayment(s, { ...payment, purpose: "storage" });
+    const bought = [{ create: { ...packOf(two, at(24 * 60)), paymentId: alone } }];
+    expect(await s.giveStoragePacks(alone, bought, at(2))).toBe(true);
+    expect(await s.giveStoragePacks(alone, [{ create: { ...packOf(randomUUID(), at(24 * 60)), paymentId: alone } }], at(3))).toBe(false);
+    expect((await s.listStoragePacks(app.id)).map((p) => p.id).sort()).toEqual([one, two].sort());
+  });
+
+  it("291.12 gives an add-on's period once, and Yalla LMS's products together", async () => {
+    const { s, client, app, payment } = await clientWithPayment();
+    const addon: AppAddon = {
+      id: randomUUID(),
+      clientId: client.id,
+      appId: app.id,
+      addonId: "setup",
+      kind: "service",
+      name: "We set up your store",
+      limit: null,
+      amount: null,
+      feature: null,
+      billing: "12",
+      activeUntil: at(24 * 30),
+      status: "active",
+      paymentId: payment.id,
+      grantedBy: null,
+      taskStatus: "new",
+      taskNote: null,
+      remindedFor: null,
+      createdAt: NOW,
+      updatedAt: NOW,
+    };
+    const kept = async () => (await s.listAppAddons({ appId: app.id })).map((a) => [a.id, a.activeUntil?.getTime(), a.paymentId]);
+    expect(await s.giveAddonTime(payment.id, { create: addon }, NOW)).toBe("given");
+    expect(await s.giveAddonTime(payment.id, { create: { ...addon, id: randomUUID() } }, NOW)).toBe("before");
+    const renewal = await paidPayment(s, { ...payment, purpose: "addon" });
+    const patch = { activeUntil: at(24 * 60), paymentId: renewal, updatedAt: at(1) };
+    // It was cancelled, or its end moved, since it was read.
+    expect(await s.giveAddonTime(renewal, { read: { ...addon, status: "cancelled" }, patch }, at(1))).toBe("changed");
+    expect(await s.giveAddonTime(renewal, { read: { ...addon, activeUntil: at(5) }, patch }, at(1))).toBe("changed");
+    expect(await kept()).toEqual([[addon.id, at(24 * 30).getTime(), payment.id]]);
+    expect(await s.giveAddonTime(renewal, { read: addon, patch }, at(1))).toBe("given");
+    expect(await s.giveAddonTime(renewal, { read: { ...addon, activeUntil: at(24 * 60) }, patch: { ...patch, activeUntil: at(24 * 90) } }, at(2))).toBe("before");
+    expect(await kept()).toEqual([[addon.id, at(24 * 60).getTime(), renewal]]);
+
+    const bundle = await paidPayment(s, { ...payment, appId: null, purpose: "yalla", plan: null });
+    const product = (name: YallaEntitlement["product"], until: Date): YallaEntitlement => ({ id: randomUUID(), clientId: client.id, product: name, activeUntil: until, boughtAs: "bundle", source: "purchase", renew: true, lastPaymentId: bundle, grantedBy: null, remindedFor: null, createdAt: NOW, updatedAt: NOW });
+    const [lms, theme] = [product("yalla_lms", at(24 * 365)), product("yalla_theme", at(24 * 365))];
+    const products = async () => (await s.listYallaEntitlements({ clientId: client.id })).map((e) => [e.product, e.activeUntil.getTime()]).sort();
+    expect(await s.giveYallaTime(bundle, [{ read: null, next: lms }, { read: null, next: theme }], NOW)).toBe("given");
+    expect(await products()).toEqual([["yalla_lms", at(24 * 365).getTime()], ["yalla_theme", at(24 * 365).getTime()]]);
+    expect(await s.giveYallaTime(bundle, [{ read: lms, next: { ...lms, activeUntil: at(24 * 730) } }], at(1))).toBe("before");
+    // One of the two changed meanwhile: neither is given.
+    const again = await paidPayment(s, { ...payment, appId: null, purpose: "yalla", plan: null });
+    const year = [
+      { read: lms, next: { ...lms, activeUntil: at(24 * 730), lastPaymentId: again } },
+      { read: { ...theme, activeUntil: at(3) }, next: { ...theme, activeUntil: at(24 * 730), lastPaymentId: again } },
+    ];
+    expect(await s.giveYallaTime(again, year, at(1))).toBe("changed");
+    expect(await products()).toEqual([["yalla_lms", at(24 * 365).getTime()], ["yalla_theme", at(24 * 365).getTime()]]);
+    expect(await s.giveYallaTime(again, [year[0]!, { read: theme, next: year[1]!.next }], at(1))).toBe("given");
+    expect(await products()).toEqual([["yalla_lms", at(24 * 730).getTime()], ["yalla_theme", at(24 * 730).getTime()]]);
+  });
+
+  it("291.12 changes a license only as it was read", async () => {
+    const { s, client, app, payment } = await clientWithPayment();
+    expect(await s.giveLicenseTime(payment.id, { create: licenseFor(client.id, app.id) }, NOW)).toBe("given");
+    const read = (await s.getLicenseForApp(client.id, app.id))!;
+    expect(await s.changeLicense(read, { nextPlan: "starter", nextPlanAt: read.expiresAt }, at(1))).toBe(true);
+    // Read before the lower plan was chosen: it would undo it.
+    expect(await s.changeLicense(read, { plan: "pro", nextPlan: null, nextPlanAt: null }, at(2))).toBe(false);
+    expect(await s.getLicenseForApp(client.id, app.id)).toMatchObject({ plan: "growth", nextPlan: "starter", nextPlanAt: at(24 * 30) });
+    expect(await s.changeLicense((await s.getLicenseForApp(client.id, app.id))!, { plan: "starter", nextPlan: null, nextPlanAt: null }, at(3))).toBe(true);
+    expect(await s.getLicenseForApp(client.id, app.id)).toMatchObject({ plan: "starter", nextPlan: null, nextPlanAt: null });
+  });
+
+  it("291.12 pays an agency's part of a sale from its balance once: the line, the payment and the sale together", async () => {
+    const { s, client, app } = await clientWithPayment();
+    const { client: own } = await registerClient(s, { name: "Nile Studio", email: `nile-${randomUUID()}@renewals.test`, whatsapp: "+905446731942", siteUrl: "", password: null }, NOW);
+    const agency = (await s.createAgency({ clientId: own.id, name: "Nile Studio", status: "active", tier: "tier_1", discountBp: null, noContact: false }, NOW))!;
+    await s.addAgencyLedgerEntry(ledgerEntry({ agencyId: agency.id, kind: "topup", amountCents: 100_000, note: "Bank", createdBy: "admin@yallapp.test", createdAt: NOW }));
+    const sale: AgencySale = {
+      id: randomUUID(),
+      agencyId: agency.id,
+      clientId: client.id,
+      appId: app.id,
+      kind: "storage",
+      plan: null,
+      item: "plus25",
+      period: "3",
+      renews: null,
+      amountCents: 1_500,
+      currency: "USD",
+      method: "bank",
+      status: "pending",
+      tokenHash: null,
+      providerRef: null,
+      paymentId: null,
+      confirmedBy: null,
+      planPaymentId: null,
+      createdAt: NOW,
+      paidAt: null,
+      startedAt: null,
+    };
+    await s.createAgencySale(sale);
+    const pay = (cents: number) => {
+      const payment: PlanPayment = { id: randomUUID(), clientId: client.id, appId: app.id, plan: "growth", months: 1, amountCents: cents, currency: "EGP", status: "paid", tokenHash: randomUUID(), paymentId: null, createdAt: at(1), paidAt: at(1), purpose: "storage", method: "agency_balance", agencyId: agency.id, undeliveredSince: at(1) };
+      return { payment, entry: ledgerEntry({ agencyId: agency.id, kind: "charge", amountCents: -cents, clientId: client.id, appId: app.id, note: "Storage", createdBy: "boss@studio.test", createdAt: at(1) }) };
+    };
+    const balance = async () => (await s.agencyBalances(agency.id)).EGP ?? 0;
+    // Not before the client paid the agency.
+    const early = pay(10_000);
+    expect(await s.payFromAgencyBalance(early.entry, early.payment, sale.id)).toBe(false);
+    expect(await s.settleAgencySale(sale.id, { status: "paid", paymentId: "TR-1" }, NOW)).toBe(true);
+    // More than the balance holds: nothing is written.
+    const big = pay(100_001);
+    expect(await s.payFromAgencyBalance(big.entry, big.payment, sale.id)).toBe(false);
+    expect(await balance()).toBe(100_000);
+    // Confirmed twice at the same moment: paid once.
+    const tries = [pay(10_000), pay(10_000), pay(10_000)];
+    const paid = await Promise.all(tries.map((t) => s.payFromAgencyBalance(t.entry, t.payment, sale.id)));
+    expect(paid.filter(Boolean)).toHaveLength(1);
+    const { payment } = tries[paid.indexOf(true)]!;
+    expect(await balance()).toBe(90_000);
+    expect(await s.getAgencySale(sale.id)).toMatchObject({ planPaymentId: payment.id, startedAt: at(1) });
+    expect((await s.listPlanPayments({ agencyId: agency.id, limit: 10 })).map((p) => [p.id, p.undeliveredSince?.getTime()])).toEqual([[payment.id, at(1).getTime()]]);
+    expect((await s.listAgencyLedger(agency.id, 10)).filter((l) => l.kind === "charge").map((l) => l.planPaymentId)).toEqual([payment.id]);
+    await s.finishPlanDelivery(payment.id);
+  });
+
+  it("291.12 finds the renewals nobody asked to stop though nobody uses them: the account suspended, the app deleted or in another account", async () => {
+    const { s, client, app, payment } = await clientWithPayment();
+    const base = { clientId: client.id, appId: app.id, firstPaymentId: payment.id };
+    const list = async (clientId: string) => (await s.listYallappSubscriptionsToStop({ askedBefore: NOW, limit: 1000 })).filter((x) => x.clientId === clientId).map((x) => x.id);
+    const live = subscriptionOf(base);
+    const stopped = subscriptionOf(base, { cancelAtPeriodEnd: true });
+    for (const sub of [live, stopped]) await s.createYallappSubscription(sub);
+    expect(await list(client.id)).toEqual([]);
+    await s.updateClient(client.id, { status: "suspended" }, at(1));
+    expect(await list(client.id)).toEqual([live.id]);
+    await s.updateClient(client.id, { status: "active" }, at(2));
+    expect(await list(client.id)).toEqual([]);
+
+    // The app went to another account; who pays its renewal stayed here.
+    const other = await clientWithPayment();
+    const strange = subscriptionOf({ clientId: client.id, appId: other.app.id, firstPaymentId: payment.id });
+    await s.createYallappSubscription(strange);
+    expect(await list(client.id)).toEqual([strange.id]);
+    await s.updateYallappSubscription(strange.id, { status: "canceled" });
+
+    // Being deleted (its row waits 7 days).
+    expect(await s.softDeleteApp(deletionOf(app, at(3)))).toBe(true);
+    expect(await list(client.id)).toEqual([live.id]);
+    await s.updateYallappSubscription(live.id, { status: "canceled" });
+    expect(await list(client.id)).toEqual([]);
+  });
+
+  it("291.12 an app made after the account's only one was deleted takes what was paid in between", async () => {
+    const { s, client, app } = await clientWithPayment();
+    expect(await s.softDeleteApp(deletionOf(app, at(1)))).toBe(true);
+    const payment: PlanPayment = { id: randomUUID(), clientId: client.id, appId: null, plan: "growth", months: 1, amountCents: 2000, currency: "USD", status: "paid", tokenHash: randomUUID(), paymentId: "in_after", createdAt: at(2), paidAt: at(2), paymentProvider: "stripe" };
+    await s.createPlanPayment(payment);
+    expect(await s.giveLicenseTime(payment.id, { create: licenseFor(client.id, null) }, at(2))).toBe("given");
+    const next = newApp(client.id, null, at(3));
+    await s.createApp(next);
+    expect(await s.getLicenseForApp(client.id, next.id)).toMatchObject({ plan: "growth" });
+    expect((await s.listPlanPayments({ id: payment.id, limit: 1 }))[0]!.appId).toBe(next.id);
   });
 }

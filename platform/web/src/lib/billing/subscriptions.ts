@@ -34,7 +34,7 @@ import {
 import { platformSetting, settingContext, yallappAccountFor } from "../settings/platform";
 import { finishCardChange } from "./change-card";
 import { takeUpDelivery } from "./delivery";
-import { LIFETIME_MONTHS, periodMonthsBetween, type PeriodMonths } from "./periods";
+import { LIFETIME_MONTHS, periodMonthsBetween, RENEWAL_GRACE_DAYS, type PeriodMonths } from "./periods";
 import { downgradeRefusal, scheduleDowngrade, type ScheduleResult } from "./plan-change";
 import { formatAmount } from "./prices";
 import type { DeliveredPlanPayment } from "./plan-payment";
@@ -98,6 +98,10 @@ export interface SubscriptionDeps {
 
 const HOUR_MS = 3_600_000;
 const DAY_MS = 24 * HOUR_MS;
+
+/** What is written on a subscription that was charged again, or that stopped. */
+const FAILURE_OVER = { failedAt: null, failedRef: null, payUrl: null };
+const STOPPED = { cancelAtPeriodEnd: true, stopAskedAt: null };
 
 /**
  * 291.4 Whether the gateway renews a payment of these months on its own:
@@ -226,7 +230,7 @@ export async function stopRenewals(deps: RenewalStopDeps, subscriptions: Yallapp
   const { store, now } = deps;
   const done: RenewalsStopped = { stopped: [], failed: [] };
   const renewing = subscriptions.filter(stillRenews);
-  const accounts = new Map<YallappSubscription["provider"], PaymentAccount | null>();
+  const accounts = new Map<YallappSubscription["provider"], Promise<PaymentAccount | null>>();
   try {
     for (const { id } of renewing) await store.updateYallappSubscription(id, { stopAskedAt: now });
   } catch (error) {
@@ -235,8 +239,10 @@ export async function stopRenewals(deps: RenewalStopDeps, subscriptions: Yallapp
   for (const subscription of renewing) {
     const { provider } = subscription;
     try {
-      if (!accounts.has(provider)) accounts.set(provider, deps.encryptionKey ? await yallappAccountFor(store, provider, deps.encryptionKey).catch(() => null) : null);
-      done.stopped.push(await stopOne(deps, accounts.get(provider) ?? null, { ...subscription, stopAskedAt: now }));
+      if (!deps.encryptionKey) throw new Error(`Yallapp's ${PROVIDER_NAME[provider]} account can't be read here`);
+      const account = accounts.get(provider) ?? yallappAccountFor(store, provider, deps.encryptionKey);
+      accounts.set(provider, account);
+      done.stopped.push(await stopOne({ ...deps, encryptionKey: deps.encryptionKey }, await account, { ...subscription, stopAskedAt: now }));
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       console.error(`[billing] renewal not stopped (${why})`, subscription.id, message);
@@ -247,18 +253,18 @@ export async function stopRenewals(deps: RenewalStopDeps, subscriptions: Yallapp
 }
 
 /** One of them, in the account saved now; throws while it isn't stopped there. */
-async function stopOne(deps: RenewalStopDeps, account: PaymentAccount | null, subscription: YallappSubscription): Promise<YallappSubscription> {
+async function stopOne(deps: RenewalStopDeps & { encryptionKey: Buffer }, account: PaymentAccount | null, subscription: YallappSubscription): Promise<YallappSubscription> {
   const gateway = PROVIDER_NAME[subscription.provider];
   if (!account || !knownBy(account, subscription)) {
     // Test keys' own charges nobody: without them there's nothing to stop.
     if (subscription.sandbox) return closeRenewal(deps, subscription);
-    throw new UnknownRenewal(account ? `The ${gateway} keys saved now are test keys` : `Yallapp's ${gateway} account isn't set up here`);
+    throw new UnknownRenewal(account ? `The ${gateway} keys saved now are test keys` : `Yallapp has no ${gateway} account now`);
   }
   try {
     return await stopRenewing({ ...deps, account }, subscription);
   } catch (error) {
     // Already stopped there (its answer to a stop can be an error then), or never known: what it says now is kept.
-    const sub: SubscriptionDeps = { ...deps, encryptionKey: deps.encryptionKey!, account, deliver: givesNothing };
+    const sub: SubscriptionDeps = { ...deps, account, deliver: givesNothing };
     const read = await syncSubscription(sub, subscription, { renew: "record" }).catch(() => undefined);
     if (read === null) {
       if (subscription.sandbox) return closeRenewal(deps, subscription);
@@ -522,9 +528,7 @@ async function recordRenewal(deps: Pick<SubscriptionDeps, "store" | "now">, subs
   await store.updateYallappSubscription(subscription.id, {
     ...(over ? {} : { status: "active" as const }),
     ...(months !== subscription.months ? { months, amountCents: period.amountCents, currency: period.currency } : {}),
-    failedAt: null,
-    failedRef: null,
-    payUrl: null,
+    ...FAILURE_OVER,
     updatedAt: now,
   });
   return { payment, fresh: true };
@@ -561,9 +565,11 @@ export async function renewOnce(
 export async function deliverRenewal(deps: Pick<SubscriptionDeps, "store" | "now" | "deliver" | "renewed">, subscription: YallappSubscription, paid: PlanPayment): Promise<DeliveredPlanPayment> {
   const { store, now } = deps;
   if ((await paymentOf(store, subscription.firstPaymentId))?.undeliveredSince) throw new Error("This subscription's first payment isn't given yet");
-  const { id, appId, appAddonId } = (await store.getYallappSubscription(subscription.id)) ?? subscription;
+  const { id, appId, appAddonId, failedAt, status } = (await store.getYallappSubscription(subscription.id)) ?? subscription;
   const payment: PlanPayment = { ...paid, appId: appId ?? paid.appId, addon: paid.addon ? { ...paid.addon, renews: appAddonId ?? paid.addon.renews } : paid.addon };
   const outcome = await deps.deliver(payment);
+  // The failure it was charged after, when the server stopped before noting that it's over.
+  if (failedAt && paid.paidAt && failedAt.getTime() <= paid.paidAt.getTime()) await store.updateYallappSubscription(id, { ...(status === "canceled" ? {} : { status: "active" as const }), ...FAILURE_OVER, updatedAt: now });
   // The add-on was removed meanwhile: the next period extends the new one.
   if (outcome.kind === "addon_paid" && outcome.addon.id !== appAddonId) await store.updateYallappSubscription(id, { appAddonId: outcome.addon.id, updatedAt: now });
   await store.finishPlanDelivery(paid.id);
@@ -621,9 +627,6 @@ export async function syncSubscription(deps: SubscriptionDeps, subscription: Yal
   }
   return (await deps.store.getYallappSubscription(subscription.id)) ?? next;
 }
-
-const FAILURE_OVER = { failedAt: null, failedRef: null, payUrl: null };
-const STOPPED = { cancelAtPeriodEnd: true, stopAskedAt: null };
 
 /** 291.12 Whether PayPal couldn't take the last payment due: it tries again (still active there), or gave up (suspended). */
 function paypalFailing(read: PaypalSubscription): boolean {
@@ -999,6 +1002,19 @@ async function checkDue(deps: SubscriptionDeps, subscription: YallappSubscriptio
 /** 291.6 The subscriptions an app's page shows: the ones still renewing or stopped with time left, newest first. */
 export function shownSubscriptions(subscriptions: YallappSubscription[], now: Date): YallappSubscription[] {
   return subscriptions.filter((s) => s.status !== "incomplete" && (s.status !== "canceled" || (s.currentPeriodEnd !== null && s.currentPeriodEnd.getTime() > now.getTime())));
+}
+
+/**
+ * 291.12 Whether an app's plan ends a few days past the period that was
+ * paid, as one that renews on its own does (periods.ts renewingPeriodEnd),
+ * stopped since or not: those days cost nothing, and aren't charged for
+ * anything that runs until the plan's end (media/packs.ts packPrice).
+ */
+export async function planHasGraceDays(store: DataStore, license: Pick<License, "clientId" | "appId" | "expiresAt">): Promise<boolean> {
+  return (await planRenewals(store, license.clientId, license.appId ?? null)).some((s) => {
+    const past = s.currentPeriodEnd ? license.expiresAt.getTime() - s.currentPeriodEnd.getTime() : 0;
+    return past > 0 && past <= (RENEWAL_GRACE_DAYS + 1) * DAY_MS;
+  });
 }
 
 /** 291 Renewals of a year or more are told 7 days before they are charged; monthly and 6-monthly ones aren't. */

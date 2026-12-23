@@ -48,6 +48,8 @@ export interface FakeInvoice {
   status: string;
   amount_paid: number;
   billing_reason: string;
+  /** A month before its end when missing. */
+  period_start?: number;
   period_end: number;
   /** sub_1 when missing. */
   subscription?: string;
@@ -79,6 +81,23 @@ export function fakeStripeBilling() {
     metadata: { reference: s.reference },
     items: { data: [{ current_period_end: s.current_period_end }] },
   });
+  const invoiceJson = (id: string, i: FakeInvoice) => {
+    const of = i.subscription ?? "sub_1";
+    const start = new Date(i.period_end * 1000);
+    start.setUTCMonth(start.getUTCMonth() - 1);
+    return {
+      id,
+      status: i.status,
+      amount_paid: i.amount_paid,
+      amount_due: 2000,
+      currency: "usd",
+      customer: customerOf(of),
+      billing_reason: i.billing_reason,
+      hosted_invoice_url: `https://invoice.stripe.test/${id}`,
+      parent: { subscription_details: { subscription: of } },
+      lines: { data: [{ period: { start: i.period_start ?? unix(start), end: i.period_end } }] },
+    };
+  };
   const answer = (r: FakeRequest): FakeAnswer => {
     if (state.down) return { status: 500, json: { error: { message: "Stripe has a problem" } } };
     if (r.method === "POST" && r.path === "/v1/checkout/sessions") {
@@ -117,28 +136,14 @@ export function fakeStripeBilling() {
     }
     if (r.method === "GET" && r.path.startsWith("/v1/invoices?")) {
       const of = new URLSearchParams(r.path.split("?")[1]).get("subscription");
-      const ids = [...state.invoices.entries()].filter(([, i]) => i.status === "paid" && (i.subscription ?? "sub_1") === of).map(([id]) => ({ id }));
-      return ok({ data: ids.reverse() });
+      const paid = [...state.invoices.entries()].filter(([, i]) => i.status === "paid" && (i.subscription ?? "sub_1") === of).map(([id, i]) => invoiceJson(id, i));
+      return ok({ data: paid.reverse() });
     }
     const invoice = /^\/v1\/invoices\/([^/?]+)$/.exec(r.path);
     if (r.method === "GET" && invoice) {
       const found = state.invoices.get(invoice[1]!);
-      if (!found) return { status: 404, json: { error: { message: "No such invoice" } } };
-      const of = found.subscription ?? "sub_1";
-      return ok({
-        id: invoice[1],
-        status: found.status,
-        amount_paid: found.amount_paid,
-        amount_due: 2000,
-        currency: "usd",
-        customer: customerOf(of),
-        billing_reason: found.billing_reason,
-        hosted_invoice_url: `https://invoice.stripe.test/${invoice[1]}`,
-        parent: { subscription_details: { subscription: of } },
-        lines: { data: [{ period: { end: found.period_end } }] },
-      });
+      return found ? ok(invoiceJson(invoice[1]!, found)) : { status: 404, json: { error: { message: "No such invoice" } } };
     }
-    if (r.method === "POST" && r.path === "/v1/billing_portal/sessions") return ok({ url: `https://billing.stripe.test/p/${new URLSearchParams(r.body).get("customer")}` });
     return { status: 404, json: { error: { message: `No route ${r.method} ${r.path}` } } };
   };
   const handle = (r: FakeRequest): FakeAnswer => {
@@ -148,6 +153,8 @@ export function fakeStripeBilling() {
     if (key) answered.set(key, structuredClone(given));
     return given;
   };
+  /** The first period of a subscription, paid. */
+  const firstPaid = (n: string) => void state.invoices.set(n === "1" ? "in_first" : `in_first_${n}`, { status: "paid", amount_paid: 2000, billing_reason: "subscription_create", period_end: PERIOD_END, subscription: `sub_${n}` });
   return {
     calls,
     state,
@@ -157,9 +164,10 @@ export function fakeStripeBilling() {
     /** The client paid this session: its first invoice is paid too. */
     pay(id = "cs_1") {
       sessions.get(id)!.paid = true;
-      const n = id.split("_")[1];
-      state.invoices.set(n === "1" ? "in_first" : `in_first_${n}`, { status: "paid", amount_paid: 2000, billing_reason: "subscription_create", period_end: PERIOD_END, subscription: `sub_${n}` });
+      firstPaid(id.split("_")[1]!);
     },
+    /** sub_1 started before the test, on another session: the period it's in is paid. */
+    startedBefore: () => firstPaid("1"),
     /** A later period of a subscription charged by Stripe. */
     renew(invoiceId: string, periodEnd: number, over: Partial<FakeInvoice> = {}) {
       state.invoices.set(invoiceId, { status: "paid", amount_paid: 2000, billing_reason: "subscription_cycle", period_end: periodEnd, ...over });
@@ -343,7 +351,7 @@ export function renewalDeps(
 export function webhookDeps(store: DataStore, account: PaymentAccount, fetcher: typeof fetch, options: Parameters<typeof renewalDeps>[3] = {}): YallappWebhookDeps {
   return {
     ...renewalDeps(store, account, fetcher, options),
-    settleFirst: async (payment) => completePlanPayment({ store, account, fetcher, now: options.now ?? NOW, payment, encryptionKey: KEY }),
+    settleFirst: async (payment) => ({ status: (await completePlanPayment({ store, account, fetcher, now: options.now ?? NOW, payment, encryptionKey: KEY })).kind }),
   };
 }
 

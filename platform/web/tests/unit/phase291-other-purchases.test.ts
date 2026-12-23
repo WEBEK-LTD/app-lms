@@ -508,7 +508,8 @@ describe("291.12 Yallapp's Stripe webhook, as Stripe sends it", () => {
 
   it.each(KINDS.filter((k) => k.webhooks))("$name: given once with its receipt, and only when Stripe says it's paid", async ({ buy, receipt }) => {
     const b = await buy();
-    expect(await event(b)).toBe(200);
+    // Its word alone gives nothing: Stripe is asked to send it again.
+    expect(await event(b)).toBe(503);
     expect(await b.status()).toBe("pending");
     b.stripe.pay(b.session);
     expect(await event(b, { secret: "whsec_someone_else" })).toBe(400);

@@ -4,7 +4,6 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { agencyBilling, checkAgencyPays, discountFor, payPlanFromBalance, readTopUp, wholesaleOffer } from "@/lib/agencies/billing";
 import { agencyRunBy } from "@/lib/agencies/access";
-import { linkAgencyPayment } from "@/lib/agencies/sales";
 import { cardPlans, readBilling, startPlanPayment, startTopUpPayment } from "@/lib/billing/plan-payment";
 import { priceView } from "@/lib/billing/display";
 import { isPeriodKey } from "@/lib/billing/periods";
@@ -59,8 +58,6 @@ export async function payAgencyPlanAction(formData: FormData): Promise<void> {
   if (method === "balance") {
     const paid = await payPlanFromBalance({ store, agency: run.agency, client, app, plan, period, actor: user.email, encryptionKey: encryptionKey(), now, urls: paymentApiUrls() });
     if (!paid.ok) fail(paid.refusal);
-    // 92.6 A client's payment to the agency waiting for its part starts with it.
-    if (paid.ok) await linkAgencyPayment(store, paid.payment, now);
     await recordTeamActivity(store, { clientId: run.business.client.id, appId: null, actor: user, action: "agency.plan_paid", target: { type: "client", id: client!.id }, summary: `Paid ${plan!.name} for ${app!.appName?.trim() || client!.id} from the balance` }, now);
     revalidatePath("/agency", "layout");
     redirect(`/agency/clients?${new URLSearchParams({ paid: app!.appName?.trim() || plan!.name }).toString()}`);

@@ -109,10 +109,11 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/admin/i
       </div>
 
       {recorded ? (
-        <Notice tone="success" icon="check_circle" role="status">
+        <Notice tone={recorded.undeliveredSince ? "warn" : "success"} icon={recorded.undeliveredSince ? "warning" : "check_circle"} role="status">
           Invoice {receiptNumber(recorded)} recorded: {formatAmount(recorded.amountCents, recorded.currency)} for {recorded.appId ? (apps.get(recorded.appId) ?? "the app") : "the account's first app"}.{" "}
-          {recordedLicense?.expiresAt ? `It's on ${planName(recordedLicense.plan, plans)} until ${formatDate(recordedLicense.expiresAt)}. ` : ""}
-          The client got the invoice by email.{" "}
+          {recorded.undeliveredSince
+            ? "Its plan couldn't be given just now: it's tried again on its own every few minutes, and the client gets the invoice by email then. Don't record it again. "
+            : `${recordedLicense?.expiresAt ? `It's on ${planName(recordedLicense.plan, plans)} until ${formatDate(recordedLicense.expiresAt)}. ` : ""}The client got the invoice by email. `}
           <a href={`/admin/payments/${recorded.id}/pdf`} download>
             Download the PDF
           </a>

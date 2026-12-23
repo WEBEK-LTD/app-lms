@@ -33,6 +33,7 @@ import { formatStorage, lowestPlanWith } from "@/lib/plans";
 import { formatList } from "@/i18n/format";
 import { priceView } from "@/lib/billing/display";
 import { formatMoney } from "@/lib/billing/prices";
+import { planHasGraceDays } from "@/lib/billing/subscriptions";
 import { platformSetting, yallappPlanAccount } from "@/lib/settings/platform";
 import { UpgradeHint } from "@/components/upgrade";
 import { BuyStorageForm, RenameForm } from "./forms";
@@ -96,6 +97,7 @@ export default async function MediaPage({ searchParams }: PageProps<"/dashboard/
   // 92.6b A client under an active agency buys storage from its agency, at its prices (its plan page), never from Yallapp.
   const viaAgency = client.agencyId ? await store.getAgency(client.agencyId).then((a) => (a?.status === "active" ? a : null)) : null;
   const buyBlocked = cannotBuy(license, now);
+  const graceDays = license && offers.length && !viaAgency && !buyBlocked ? await planHasGraceDays(store, license) : false;
   const limit = usage.limitBytes;
   const share = limit === null ? 0 : Math.min(1, usage.share);
   const bigger = usage.plan ? lowestPlanWith(plans, (p) => p.limits.storageGb === null || p.limits.storageGb > (usage.plan?.limits.storageGb ?? 0), usage.plan.id) : null;
@@ -376,7 +378,7 @@ export default async function MediaPage({ searchParams }: PageProps<"/dashboard/
                 appId={app.id}
                 provider={PROVIDER_NAME[account.provider]}
                 options={offers.map(({ offer, monthly }) => {
-                  const price = packPrice(monthly, license.expiresAt, now);
+                  const price = packPrice(monthly, license.expiresAt, now, graceDays);
                   return {
                     id: offer.id,
                     label: offerName(offer),

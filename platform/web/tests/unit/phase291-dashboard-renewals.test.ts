@@ -103,6 +103,7 @@ function subscription(over: Partial<YallappSubscription> & Pick<YallappSubscript
     failedRef: null,
     payUrl: null,
     stopAskedAt: null,
+    sandbox: true,
     createdAt: NOW,
     updatedAt: NOW,
     ...over,
@@ -303,6 +304,7 @@ describe("291.12 a lower plan without paying now", () => {
   it("stops the plan's renewal first, and says the lower plan is the client's to pay", async () => {
     const { store, client, app } = await ada();
     const stripe = fakeStripeBilling();
+    stripe.startedBefore();
     vi.stubGlobal("fetch", stripe.fetcher);
     const sub = subscription({ clientId: client.id, appId: app.id, providerRef: "sub_1" });
     await store.createYallappSubscription(sub);

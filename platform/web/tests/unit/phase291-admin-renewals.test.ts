@@ -137,11 +137,13 @@ const words = (html: string) => html.replace(/<span[^>]*aria-hidden="true"[^>]*>
 
 describe("291.12 our team stops a client's automatic renewal", () => {
   it("stops it at the gateway, says so on the client's page and in the log; again does nothing", async () => {
-    const s = await renewal();
+    // Started with the test keys saved here.
+    const s = await renewal({ sandbox: true });
+    stripe.startedBefore();
     expect(await redirectOf(() => stopRenewalAction(form(s.id)))).toBe(answered(s, "stopped"));
     expect(stripe.stops()).toEqual(["POST sub_1"]);
     expect(await state.store.getYallappSubscription(s.id)).toMatchObject({ cancelAtPeriodEnd: true, stopAskedAt: null });
-    const stopped = ["renewals.stop", "renewal", s.id, client.id, "Stopped the renewal of $20 at Stripe (sub_1)"];
+    const stopped = ["renewals.stop", "renewal", s.id, client.id, "Stopped the renewal of $20 at Stripe (sub_1, test keys)"];
     expect(await log()).toEqual([stopped]);
 
     expect(await redirectOf(() => stopRenewalAction(form(s.id)))).toBe(answered(s, "over"));
@@ -150,13 +152,13 @@ describe("291.12 our team stops a client's automatic renewal", () => {
   });
 
   it("one the gateway didn't stop stays asked to stop, and the page says it's asked again", async () => {
-    const s = await renewal();
+    const s = await renewal({ sandbox: true });
     stripe.state.down = true;
     expect(await redirectOf(() => stopRenewalAction(form(s.id)))).toBe(answered(s, "asked"));
     const now = (await state.store.getYallappSubscription(s.id))!;
     expect(now).toMatchObject({ status: "active", cancelAtPeriodEnd: false });
     expect(now.stopAskedAt).toBeInstanceOf(Date);
-    expect(await log()).toEqual([["renewals.stop", "renewal", s.id, client.id, "Asked to stop the renewal of $20 at Stripe (sub_1): not stopped there yet, asked again until it is"]]);
+    expect(await log()).toEqual([["renewals.stop", "renewal", s.id, client.id, "Asked to stop the renewal of $20 at Stripe (sub_1, test keys): not stopped there yet, asked again until it is"]]);
   });
 
   it("“It's stopped” asks once more, and says each of the three answers", async () => {

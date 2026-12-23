@@ -122,7 +122,7 @@ describe("291.5 PayPal renews Yallapp's plans", () => {
 
     // The payment waits for the client's bank: PayPal is on to the next period, its last payment is still the first one.
     paypal.state.subscription!.nextBilling = days(62);
-    const updated = JSON.stringify({ event_type: "BILLING.SUBSCRIPTION.UPDATED", resource: { id: "I-SUB1" } });
+    const updated = JSON.stringify({ event_type: "BILLING.SUBSCRIPTION.ACTIVATED", resource: { id: "I-SUB1" } });
     expect(await handleYallappPaypalWebhook(webhookDeps(store, PAYPAL, paypal.fetcher, { delivered, now: hours(1) }), updated, PAYPAL_HEADERS)).toEqual({ status: 200, body: { received: true, synced: true } });
     expect(await paidTo()).toEqual(days(31));
     expect(await check(hours(3))).toEqual({ checked: 1, renewed: 0, failed: 0 });

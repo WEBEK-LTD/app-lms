@@ -58,7 +58,9 @@ function subscription(over: Partial<YallappSubscription> & Pick<YallappSubscript
     failedAt: null,
     failedRef: null,
     payUrl: null,
-    createdAt: NOW,
+    sandbox: true,
+    // Started some days ago: what is paid now comes after it.
+    createdAt: days(-10),
     updatedAt: NOW,
     ...over,
   };
@@ -223,14 +225,14 @@ describe("291 a plan paid another way stops the plan subscription it replaces", 
 
   it("the first period of a new subscription keeps it and stops the earlier one", async () => {
     const first = payment(seed.appA, { plan: "growth", months: 12, amountCents: 29000, currency: "USD", paymentProvider: "stripe" });
-    const kept = subscription({ clientId: seed.client.id, appId: seed.appA.id, providerRef: "sub_new", firstPaymentId: first.id, months: 12 });
+    const kept = subscription({ clientId: seed.client.id, appId: seed.appA.id, providerRef: "sub_new", firstPaymentId: first.id, months: 12, createdAt: NOW });
     await store.createYallappSubscription(kept);
     await deliverPaidPlanPayment({ store, now: NOW, encryptionKey: KEY, fetcher: stripe.fetcher }, first);
     expect([...stripe.stopped]).toEqual(["sub_planA"]);
   });
 
   it("a bank transfer recorded by our team stops it too", async () => {
-    await recordBankTransfer(store, { client: seed.client, app: seed.appA, plan: "pro", months: 12, amountCents: 1_500_000, currency: "EGP", reference: "TR-1", recordedBy: "admin@yallapp.test" }, KEY, NOW, { fetcher: stripe.fetcher });
+    await recordBankTransfer({ store, now: NOW, encryptionKey: KEY, fetcher: stripe.fetcher }, { client: seed.client, app: seed.appA, plan: "pro", months: 12, amountCents: 1_500_000, currency: "EGP", reference: "TR-1", recordedBy: "admin@yallapp.test" });
     expect([...stripe.stopped]).toEqual(["sub_planA"]);
   });
 
