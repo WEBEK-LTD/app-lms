@@ -6,6 +6,7 @@ import { MediaPicker } from "@/components/media-picker";
 import { btn } from "@/components/ui";
 import type { DashKey } from "@/i18n/dashboard";
 import { RTL_CODES } from "@/lib/i18n/locales";
+import { keepChoice } from "@/lib/keep-choice";
 import { darkBackground, launchColors } from "@/lib/studio/launch";
 import {
   defaultLaunchBackground,
@@ -179,7 +180,7 @@ export function LaunchSection({ launch, onChange, brand, languages, previewLang 
             </div>
             {editDark ? (
               <label className="flex items-center gap-2 text-sm">
-                <input type="checkbox" checked={darkOwn} onChange={(e) => set({ background_dark: e.target.checked ? null : { ...darkBackground(launch) } })} />
+                <input type="checkbox" checked={darkOwn} ref={keepChoice} onChange={(e) => set({ background_dark: e.target.checked ? null : { ...darkBackground(launch) } })} />
                 {t("studio.launchDarkOwn")}
               </label>
             ) : null}
@@ -227,7 +228,7 @@ export function LaunchSection({ launch, onChange, brand, languages, previewLang 
                 <div className="flex flex-col gap-1.5">
                   <span className="text-sm font-bold">{t("studio.launchTextColor")}</span>
                   <label className="flex items-center gap-2 text-sm">
-                    <input type="checkbox" checked={!bg.text_color} onChange={(e) => setBg({ text_color: e.target.checked ? null : colors.text.toUpperCase() })} />
+                    <input type="checkbox" checked={!bg.text_color} ref={keepChoice} onChange={(e) => setBg({ text_color: e.target.checked ? null : colors.text.toUpperCase() })} />
                     {t("studio.launchTextAuto")}
                   </label>
                   {bg.text_color ? <ColorField label={t("studio.launchTextColor")} value={bg.text_color} fallback={colors.text} onChange={(text_color) => setBg({ text_color })} own={t("studio.launchTextAuto")} /> : null}
@@ -279,7 +280,7 @@ export function LaunchSection({ launch, onChange, brand, languages, previewLang 
           <Box>
             <span className="text-sm font-bold">{t("studio.launchColors")}</span>
             <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" checked={!launch.main_color && !launch.second_color} onChange={(e) => set(e.target.checked ? { main_color: null, second_color: null } : { main_color: brand.main.toUpperCase(), second_color: colors.second.toUpperCase() })} />
+              <input type="checkbox" checked={!launch.main_color && !launch.second_color} ref={keepChoice} onChange={(e) => set(e.target.checked ? { main_color: null, second_color: null } : { main_color: brand.main.toUpperCase(), second_color: colors.second.toUpperCase() })} />
               {t("studio.launchProjectColors")}
             </label>
             {launch.main_color || launch.second_color ? (

@@ -5,6 +5,7 @@ import { useDashT } from "@/components/dashboard-i18n";
 import { CourseScreenDrawing, type CourseScreenPart } from "@/components/studio/course-screens";
 import type { DashKey } from "@/i18n/dashboard";
 import type { PickableEntry } from "@/lib/hosted/pages/pickable";
+import { keepChoice } from "@/lib/keep-choice";
 import {
   CARD_LAYOUTS,
   CARD_PARTS,
@@ -126,7 +127,7 @@ export function CourseScreensSection({
       </div>
       <div className="grid gap-2 sm:grid-cols-2">
         <label className={`flex cursor-pointer items-start gap-2 rounded-xl border p-3 ${look === null ? "border-ink" : "border-line"}`}>
-          <input type="radio" name="course_look" checked={look === null} onChange={() => onChange(null)} data-course-look="" />
+          <input type="radio" name="course_look" checked={look === null} ref={keepChoice} onChange={() => onChange(null)} data-course-look="" />
           <span className="flex flex-col">
             <b>{t("studio.csLookNone")}</b>
             <span className="text-sm text-muted">{t("studio.csLookNoneHint")}</span>
@@ -134,7 +135,7 @@ export function CourseScreensSection({
         </label>
         {COURSE_LOOKS.map((l) => (
           <label key={l} className={`flex cursor-pointer items-start gap-2 rounded-xl border p-3 ${look === l ? "border-ink" : "border-line"}`}>
-            <input type="radio" name="course_look" checked={look === l} onChange={() => pick(l)} data-course-look={l} />
+            <input type="radio" name="course_look" checked={look === l} ref={keepChoice} onChange={() => pick(l)} data-course-look={l} />
             <span className="flex flex-col">
               <b>{t(`studio.csLook_${l}` as DashKey)}</b>
               <span className="text-sm text-muted">{t(`studio.csLookHint_${l}` as DashKey)}</span>
@@ -158,7 +159,7 @@ export function CourseScreensSection({
             )}
             {/* 258 B The main buttons solid, no gradient or glow. */}
             <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" checked={value.buttons === "flat"} onChange={(e) => onChange({ ...value, buttons: e.target.checked ? "flat" : undefined })} data-course-buttons-flat="" />
+              <input type="checkbox" checked={value.buttons === "flat"} ref={keepChoice} onChange={(e) => onChange({ ...value, buttons: e.target.checked ? "flat" : undefined })} data-course-buttons-flat="" />
               {t("studio.csButtonsFlat")}
             </label>
           </div>
@@ -179,7 +180,7 @@ export function CourseScreensSection({
                     {OPTIONS[key].map(([field, list]) => (
                       <label key={field} className="flex flex-col gap-1 text-sm font-bold">
                         {t(`studio.csOpt_${key}_${field}` as DashKey)}
-                        <select className={`${FIELD} font-normal`} value={(saved[field] as string | undefined) ?? ""} onChange={(e) => patch(key, { [field]: e.target.value || undefined })} data-course-option={`${key}.${field}`}>
+                        <select className={`${FIELD} font-normal`} value={(saved[field] as string | undefined) ?? ""} ref={keepChoice} onChange={(e) => patch(key, { [field]: e.target.value || undefined })} data-course-option={`${key}.${field}`}>
                           <option value="">{t("studio.csLooksOwn", { value: t(`studio.csVal_${field}_${own[field]}` as DashKey) })}</option>
                           {list.map((v) => (
                             <option key={v} value={v}>
@@ -204,20 +205,20 @@ export function CourseScreensSection({
                   {/* 258 B The course page's words in grey; the lesson as the ledger. */}
                   {key === "page" ? (
                     <label className="flex items-center gap-2 text-sm">
-                      <input type="checkbox" checked={saved.text === "muted"} onChange={(e) => patch("page", { text: e.target.checked ? "muted" : undefined })} data-course-option="page.text" />
+                      <input type="checkbox" checked={saved.text === "muted"} ref={keepChoice} onChange={(e) => patch("page", { text: e.target.checked ? "muted" : undefined })} data-course-option="page.text" />
                       {t("studio.csTextMuted")}
                     </label>
                   ) : null}
                   {key === "lesson" ? (
                     <label className="flex items-center gap-2 text-sm">
-                      <input type="checkbox" checked={saved.layout === "ledger"} onChange={(e) => patch("lesson", { layout: e.target.checked ? "ledger" : undefined })} data-course-option="lesson.layout" />
+                      <input type="checkbox" checked={saved.layout === "ledger"} ref={keepChoice} onChange={(e) => patch("lesson", { layout: e.target.checked ? "ledger" : undefined })} data-course-option="lesson.layout" />
                       {t("studio.csLessonLedger")}
                     </label>
                   ) : null}
                   {/* 258 C The player's picture with a large play button until it plays. */}
                   {key === "lesson" ? (
                     <label className="flex items-center gap-2 text-sm">
-                      <input type="checkbox" checked={saved.start === "poster"} onChange={(e) => patch("lesson", { start: e.target.checked ? "poster" : undefined })} data-course-option="lesson.start" />
+                      <input type="checkbox" checked={saved.start === "poster"} ref={keepChoice} onChange={(e) => patch("lesson", { start: e.target.checked ? "poster" : undefined })} data-course-option="lesson.start" />
                       {t("studio.csLessonPoster")}
                     </label>
                   ) : null}
@@ -225,7 +226,7 @@ export function CourseScreensSection({
                     <legend className="mb-1.5 text-sm font-bold">{t("studio.csShows")}</legend>
                     {PARTS[key].map((p) => (
                       <label key={p} className="flex items-center gap-1.5 text-sm">
-                        <input type="checkbox" checked={!saved.hide.includes(p)} onChange={(e) => toggle(key, p, e.target.checked)} data-course-part={`${key}.${p}`} />
+                        <input type="checkbox" checked={!saved.hide.includes(p)} ref={keepChoice} onChange={(e) => toggle(key, p, e.target.checked)} data-course-part={`${key}.${p}`} />
                         {t(`studio.csPart_${key}_${p}` as DashKey)}
                       </label>
                     ))}

@@ -319,6 +319,7 @@ export function ScreensForm({ id, pages, order, languages, locked }: { id: strin
                       <input
                         type="checkbox"
                         checked={on}
+                        ref={keepChoice}
                         disabled={locked}
                         onChange={() =>
                           setShown((s) => {
