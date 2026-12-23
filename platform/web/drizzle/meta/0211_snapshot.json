@@ -1,7 +1,7 @@
 {
   "version": "5",
   "dialect": "mysql",
-  "id": "77ca4551-68bb-4eb1-9212-c4ea31c35169",
+  "id": "e5e20419-4901-4712-8fe7-81f62bc548b8",
   "prevId": "0ff6c97a-ce51-471a-8c85-0e3ba00f1d59",
   "tables": {
     "account_deletion_requests": {
@@ -14092,13 +14092,6 @@
           "notNull": false,
           "autoincrement": false
         },
-        "last_payment_id": {
-          "name": "last_payment_id",
-          "type": "varchar(36)",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
         "end_refreshed_for": {
           "name": "end_refreshed_for",
           "type": "datetime(3)",
@@ -19362,6 +19355,13 @@
         },
         "undelivered_since": {
           "name": "undelivered_since",
+          "type": "datetime(3)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "given_at": {
+          "name": "given_at",
           "type": "datetime(3)",
           "primaryKey": false,
           "notNull": false,
@@ -39683,6 +39683,14 @@
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
+        },
+        "sandbox": {
+          "name": "sandbox",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": false
         },
         "created_at": {
           "name": "created_at",
