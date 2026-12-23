@@ -42,11 +42,11 @@ html[dir="rtl"] .rb-app__t { line-height: 1.25; letter-spacing: 0; }
 .rb-app__proof svg { color: var(--rb-apricot-deep); }
 .rb-app__proof + .rb-app__stores { margin-top: 26px; }
 
-/* Store buttons from the app module: the owner's official badges, else text pills (never lookalikes). */
+/* Store buttons from the app module: the owner's official badges, else pills with the store's logo. */
 .rb-app__stores { margin-top: 40px; }
 .rb-app .yf-app-stores { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .rb-app .yf-app-store.yf-btn {
-	display: inline-flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1px; min-height: 62px; padding: 0 24px; border: 0; border-radius: 18px;
+	min-height: 62px; padding: 0 26px 0 20px; border: 0; border-radius: 18px;
 	background: var(--rb-ink); color: #fff; text-decoration: none; line-height: 1.15; box-shadow: 0 14px 26px rgba(43, 22, 51, .18); transition: transform .3s var(--rb-ease), box-shadow .3s;
 }
 .rb-app .yf-app-store.yf-btn small { font: 500 11px var(--rb-sans); opacity: .75; }
@@ -54,10 +54,11 @@ html[dir="rtl"] .rb-app__t { line-height: 1.25; letter-spacing: 0; }
 .rb-app .yf-app-store.yf-btn:hover { transform: translateY(-2px); box-shadow: 0 18px 30px rgba(43, 22, 51, .22); }
 .rb-app .yf-app-store.yf-btn:focus-visible { outline: 3px solid var(--rb-apricot-deep); outline-offset: 3px; }
 /* A coming store: dashed like the sentence's open blanks, nothing to press. */
-.rb-app .yf-app-store.is-soon { justify-content: start; min-height: 62px; padding: 0 24px; border: 2px dashed rgba(122, 104, 134, .5); border-radius: 18px; background: rgba(255, 255, 255, .5); color: var(--rb-ink); }
+.rb-app .yf-app-store.is-soon { min-height: 62px; padding: 0 26px 0 20px; border: 2px dashed rgba(122, 104, 134, .5); border-radius: 18px; background: rgba(255, 255, 255, .5); color: var(--rb-ink); }
 .rb-app .yf-app-store.is-soon small { font: 500 11.5px/1.3 var(--rb-sans); color: var(--rb-ink2); }
 .rb-app .yf-app-store.is-soon small::before { background: var(--rb-apricot-deep); }
 .rb-app .yf-app-store.is-soon b { font: 600 17px/1.2 var(--rb-sans); }
+html[dir="rtl"] .rb-app .yf-app-store:is(.yf-btn, .is-soon) { padding: 0 20px 0 26px; }
 .rb-app .yf-app-store.has-badge { display: inline-block; line-height: 0; }
 .rb-app .yf-app-store__badge { height: 56px; width: auto; }
 

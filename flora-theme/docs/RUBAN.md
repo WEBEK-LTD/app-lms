@@ -368,9 +368,10 @@ The pins in the pictures:
     - **The panel:** rounded, with a lilac-to-apricot glow and two
       concentric rings.
     - **The text:** the owner's title, lead and perks, per language.
-    - **Store buttons:** text buttons, unless the official badge artwork
-      (stage 0's answer) is available. Never draw lookalikes. A coming store
-      is a name with "Coming soon on the", not a link.
+    - **Store buttons:** the owner's official badges when they are uploaded
+      (Flora Admin › App › Store badges), else pills with the store's logo.
+      A coming store is its logo and name with "Coming soon on the", not a
+      link.
     - **The phone:** tilted 7°, showing the phone version of the sentence
       with the current intent. The ribbon wraps round it with a bow.
     - **The notification:** a sample bubble, the owner's text per language.

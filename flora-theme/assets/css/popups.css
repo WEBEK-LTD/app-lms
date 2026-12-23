@@ -222,7 +222,8 @@
 .yf-mk-pop--bar.yf-mk-pop--app .yf-mk-pop__box{overflow:visible}
 .yf-mk-pop__app{align-items:center;gap:14px;flex-wrap:nowrap}
 .yf-mk-pop__stores{display:grid;gap:8px;margin:0;padding:0;list-style:none}
-.yf-mk-pop__stores .yf-app-store.yf-btn{display:grid;gap:1px;justify-items:start;min-block-size:48px;min-inline-size:142px;padding:7px 18px;border:0;border-radius:16px;background:var(--pop-ink);color:var(--pop-field);line-height:1.15;text-align:start;text-decoration:none}
+.yf-mk-pop__stores .yf-app-store.yf-btn{display:grid;justify-content:start;gap:1px 10px;min-block-size:50px;min-inline-size:160px;padding:7px 16px;border:0;border-radius:16px;background:var(--pop-ink);color:var(--pop-field);line-height:1.15;text-align:start;text-decoration:none}
+.yf-mk-pop__stores .yf-app-store__i{inline-size:24px;block-size:24px}
 .yf-mk-pop__stores .yf-app-store small{font-size:10.5px;opacity:.82}
 .yf-mk-pop__stores .yf-app-store b{font-size:15.5px}
 .yf-mk-pop__stores .yf-app-store__badge{block-size:46px;inline-size:auto}

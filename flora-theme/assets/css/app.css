@@ -7,20 +7,19 @@
 /* ── Store buttons ─────────────────────────────────────────────── */
 .yf-app-stores{display:flex;flex-wrap:wrap;gap:12px;margin:0;padding:0;list-style:none}
 .yf-app-stores>li{display:flex;margin:0;padding:0}
-.yf-app-store.yf-btn,.yf-app-store.is-soon{display:inline-grid;grid-auto-flow:row;align-content:center;justify-items:start;gap:1px 12px;min-block-size:58px;padding:8px 24px;line-height:1.15;text-align:start;text-decoration:none;white-space:nowrap}
-.yf-app-store.has-icon{grid-template-columns:auto auto}
-.yf-app-store__i{grid-row:1/span 2;align-self:center}
+.yf-app-store.yf-btn,.yf-app-store.is-soon{display:inline-grid;grid-template-columns:auto auto;align-content:center;justify-content:center;justify-items:start;gap:1px 12px;min-block-size:60px;padding:8px 26px 8px 22px;line-height:1.15;text-align:start;text-decoration:none;white-space:nowrap}
+[dir="rtl"] :is(.yf-app-store.yf-btn,.yf-app-store.is-soon){padding:8px 22px 8px 26px}
+.yf-app-store__i{grid-row:1/span 2;align-self:center;inline-size:28px;block-size:28px;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.yf-app-store.yf-btn:is(:hover,:focus-visible) .yf-app-store__i{transform:scale(1.14) rotate(-5deg)}
 .yf-app-store small{font-size:11.5px;line-height:1.25;letter-spacing:0;text-transform:none;opacity:.82}
 .yf-app-store b{font-size:17px;line-height:1.15;font-weight:600;letter-spacing:0;text-transform:none}
 .yf-app-store.has-badge{display:inline-block;line-height:0}
 .yf-app-store__badge{block-size:54px;inline-size:auto}
 /* A coming store: named, not a link, and it looks like neither a button nor something broken. */
-.yf-app-store.is-soon{justify-content:center;border:1.5px dashed rgba(90,70,80,.36);border-radius:var(--yf-btn-radius,40px);color:var(--yf-ink);cursor:default}
+.yf-app-store.is-soon{border:1.5px dashed rgba(90,70,80,.36);border-radius:var(--yf-btn-radius,40px);color:var(--yf-ink);cursor:default}
 .yf-app-store.is-soon small{display:inline-flex;align-items:center;gap:7px;opacity:1;color:var(--yf-ink-2)}
 .yf-app-store.is-soon small::before{content:"";flex:none;inline-size:6px;block-size:6px;border-radius:50%;background:var(--yf-rose);animation:yf-app-soon 2.4s ease-in-out infinite}
-.yf-app-store.is-soon.has-icon small::before{content:none}
-.yf-app-store.is-soon .yf-app-store__i{animation:yf-app-soon 2.8s ease-in-out infinite}
-[data-yf-section="app"]:has(.is-paused) .yf-app-store__i{animation-play-state:paused}
+[data-yf-section="app"]:has(.is-paused) .yf-app-store small::before{animation-play-state:paused}
 @keyframes yf-app-soon{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
 
 /* ── The manager's note over a preview ─────────────────────────── */
@@ -50,7 +49,8 @@
 .yf-app-page{padding-block-end:clamp(24px,6vw,72px)}
 
 @media (prefers-reduced-motion:reduce){
-	.yf-app-store.is-soon small::before,.yf-app-store.is-soon .yf-app-store__i{animation:none}
+	.yf-app-store.is-soon small::before{animation:none}
+	.yf-app-store.yf-btn:is(:hover,:focus-visible) .yf-app-store__i{transform:none}
 	.yf-app-pause{display:none}
 }
 

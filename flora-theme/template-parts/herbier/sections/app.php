@@ -70,7 +70,7 @@ $cls = 'yf-section hb-app yf-app-is-' . $state . ( '' !== $qr ? ' has-qr' : '' )
 					<?php endif; ?>
 				</p>
 			<?php endif; ?>
-			<?php echo yf_app_store_buttons( array( 'class' => 'hb-app__stores', 'icon' => true ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
+			<?php echo yf_app_store_buttons( array( 'class' => 'hb-app__stores' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 		</div>
 	</div>
 

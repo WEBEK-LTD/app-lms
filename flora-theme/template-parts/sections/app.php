@@ -80,7 +80,7 @@ echo yf_app_preview_note(); // phpcs:ignore WordPress.Security.EscapeOutput.Outp
 				<?php endif; ?>
 			</p>
 		<?php endif; ?>
-		<?php echo yf_app_store_buttons( array( 'class' => 'yf-s-app__stores', 'icon' => true ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
+		<?php echo yf_app_store_buttons( array( 'class' => 'yf-s-app__stores' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 		<?php if ( '' !== $qr ) : ?>
 			<figure class="yf-s-app__ticket">
 				<div class="yf-s-app__ticket-qr"><?php echo $qr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built and escaped by yf_app_qr_svg(). ?></div>

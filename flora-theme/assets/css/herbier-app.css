@@ -38,7 +38,7 @@ html[dir="rtl"] .hb-app :is(.yf-app-store.yf-btn,.yf-app-store.is-soon){padding:
 .hb-app .yf-app-store.is-soon{border:1px solid var(--hb-glass-edge);background:var(--hb-glass);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px var(--hb-hair-2)}
 .hb-app .yf-app-store b{font-size:18px;font-weight:800;letter-spacing:-.01em}
 html[dir="rtl"] .hb-app .yf-app-store b{letter-spacing:0;font-weight:700}
-.hb-app .yf-app-store__i{color:var(--hb-poppy)}
+.hb-app .yf-app-store.is-soon small::before{background:var(--hb-poppy)}
 
 /* ── The wall ──────────────────────────────────────────────────── */
 .hb-app__wall{--n:var(--m);--col:calc(var(--W) / var(--n));--go:calc((var(--x,0) + .5) * var(--col));position:relative;z-index:1;block-size:var(--wall);overflow-x:clip;background:linear-gradient(180deg,#fdfefb,#eef5ea 46%,#d9e8d4)}

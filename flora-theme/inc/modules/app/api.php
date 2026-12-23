@@ -211,12 +211,12 @@ function yf_app_settings_url() {
 
 /**
  * Store buttons: the shop's uploaded official badge for the language when
- * there is one, else a plain text button (never a drawn lookalike). A coming
- * store is a line of text, never a link, and never the "download" badge. In
- * a manager's preview the buttons look finished and lead to the settings.
+ * there is one, else the template's own button with the store's logo. A
+ * coming store shows its logo and name, never a link, and never the
+ * "download" badge. In a manager's preview the buttons look finished and
+ * lead to the settings.
  *
- * @param array $args class (list class), icon (a small download or clock
- *                    symbol in the plain buttons; false by default).
+ * @param array $args class (list class).
  * @return string Safe HTML ('' when nothing is set, outside a preview).
  */
 function yf_app_store_buttons( array $args = array() ) {
@@ -237,23 +237,25 @@ function yf_app_store_buttons( array $args = array() ) {
 		/* translators: on a store button, above the store's name: "Coming soon on / Google Play" */
 		'android' => __( 'Coming soon on', 'yalla-flora' ),
 	);
-	$icon = ! empty( $args['icon'] );
-	$sym  = static function ( $name ) use ( $icon ) {
-		return $icon ? yf_icon( $name, 22, 'yf-app-store__i' ) : '';
-	};
-	$out  = '';
+	$logos = array(
+		'ios'        => 'f-apple',
+		'android'    => 'f-google-play',
+		'appgallery' => 'f-appgallery',
+	);
+	$out   = '';
 	foreach ( yf_app_stores() as $store => $name ) {
-		$cls = 'yf-app-store yf-app-store--' . $store . ( $icon ? ' has-icon' : '' );
+		$cls  = 'yf-app-store yf-app-store--' . $store;
+		$logo = isset( $logos[ $store ] ) ? yf_icon( $logos[ $store ], 28, 'yf-app-store__i' ) : '';
 		if ( isset( $links[ $store ] ) ) {
 			$badge = (int) yf_opt_t( 'app.badge_' . $store, 0 );
 			$img   = $badge ? wp_get_attachment_image( $badge, 'medium', false, array( 'class' => 'yf-app-store__badge', 'alt' => $lines[ $store ] . ' ' . $name, 'loading' => 'lazy' ) ) : '';
 			$out  .= '<li><a class="' . esc_attr( '' !== $img ? 'yf-app-store yf-app-store--' . $store . ' has-badge' : $cls . ' yf-btn' ) . '" href="' . esc_url( $links[ $store ] ) . '" rel="noopener">';
-			$out  .= '' !== $img ? $img : $sym( 'download' ) . '<small>' . esc_html( $lines[ $store ] ) . '</small> <b>' . esc_html( $name ) . '</b>';
+			$out  .= '' !== $img ? $img : $logo . '<small>' . esc_html( $lines[ $store ] ) . '</small> <b>' . esc_html( $name ) . '</b>';
 			$out  .= '</a></li>';
 		} elseif ( in_array( $store, $soon, true ) ) {
-			$out .= '<li><span class="' . esc_attr( $cls ) . ' is-soon">' . $sym( 'schedule' ) . '<small>' . esc_html( $later[ $store ] ) . '</small> <b>' . esc_html( $name ) . '</b></span></li>';
+			$out .= '<li><span class="' . esc_attr( $cls ) . ' is-soon">' . $logo . '<small>' . esc_html( $later[ $store ] ) . '</small> <b>' . esc_html( $name ) . '</b></span></li>';
 		} elseif ( $preview && 'appgallery' !== $store ) {
-			$inner = $sym( 'download' ) . '<small>' . esc_html( $lines[ $store ] ) . '</small> <b>' . esc_html( $name ) . '</b>';
+			$inner = $logo . '<small>' . esc_html( $lines[ $store ] ) . '</small> <b>' . esc_html( $name ) . '</b>';
 			$set   = yf_app_settings_url();
 			$out  .= '<li>' . ( '' !== $set
 				? '<a class="' . esc_attr( $cls ) . ' yf-btn is-preview" href="' . esc_url( $set ) . '">' . $inner . '<span class="screen-reader-text"> ' . esc_html__( '(add its link in Flora Admin)', 'yalla-flora' ) . '</span></a>'

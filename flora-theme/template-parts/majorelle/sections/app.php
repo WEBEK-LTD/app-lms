@@ -81,7 +81,7 @@ echo yf_sec_open( $args, 'mj-app yf-app-is-' . $state ); // phpcs:ignore WordPre
 				<?php endif; ?>
 			</p>
 		<?php endif; ?>
-		<?php echo yf_app_store_buttons( array( 'class' => 'mj-app__stores', 'icon' => true ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
+		<?php echo yf_app_store_buttons( array( 'class' => 'mj-app__stores' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 		<?php if ( '' !== $qr ) : ?>
 			<figure class="mj-app__qr mj-glass">
 				<?php echo $qr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built and escaped by yf_app_qr_svg(). ?>

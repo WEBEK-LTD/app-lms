@@ -27,8 +27,7 @@
 .mj-app .yf-app-store.yf-btn:hover{background:var(--mj-ink);color:#fff;transform:translateY(-3px)}
 .mj-app .yf-app-store.is-soon{min-block-size:64px;padding:8px 26px 8px 22px;border:1px solid rgba(255,255,255,.95);border-radius:22px;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px rgba(28,20,24,.07),inset 0 2px 0 #fff}
 :root[dir="rtl"] .mj-app :is(.yf-app-store.yf-btn,.yf-app-store.is-soon){padding:8px 22px 8px 26px}
-.mj-app .yf-app-store__i{color:var(--mj-brass-lt)}
-.mj-app .is-soon .yf-app-store__i{color:var(--mj-accent)}
+.mj-app .yf-app-store.is-soon small::before{background:var(--mj-accent)}
 .mj-app .yf-app-store b{font-size:18px;font-weight:600}
 .mj-app__qr{display:none}
 @media (min-width:900px) and (hover:hover){
