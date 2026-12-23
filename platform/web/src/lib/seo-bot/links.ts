@@ -198,7 +198,8 @@ export function linkReport(input: {
   }
   // Links to addresses outside the sitemap that answered an error.
   for (const [linked, status] of Object.entries(progress.checked ?? {})) {
-    if (status !== 0 && status < 400) continue;
+    // 282 No answer (0) isn't a broken link.
+    if (status < 400) continue;
     const other = progress.others[linked];
     if (!other) continue;
     broken.push({ target: linked, status, from: other.from, pages: other.pages });
@@ -207,7 +208,8 @@ export function linkReport(input: {
 
   // Orphans: only when every page was read (a part of the site says nothing of what links to a page).
   const orphans: SeoOrphan[] = [];
-  if (progress.done >= progress.total && progress.total > 0) {
+  // 282 Nor when a page went unread: the links on it would be missing.
+  if (progress.done >= progress.total && progress.total > 0 && !progress.noAnswer?.length) {
     for (const page of facts) {
       const key = linkKey(page.lang, page.path);
       if (page.path === "/" || failedKeys.has(key)) continue;
