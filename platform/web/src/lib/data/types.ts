@@ -1137,6 +1137,9 @@ export interface Build {
   updatedAt: Date;
 }
 
+/** 285.7 What says whether a build can be downloaded, without its configuration (most of its size). */
+export type BuildFiles = Pick<Build, "id" | "appId" | "number" | "status" | "artifacts"> & { variant: BuildVariant };
+
 /**
  * 87.2 docs/api/pipeline.yaml FailureCode. 151 The iPhone app's: a bundle ID
  * another Apple account has, the account's distribution certificates all

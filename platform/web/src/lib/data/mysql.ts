@@ -276,6 +276,7 @@ import type {
   Artifact,
   Asset,
   Build,
+  BuildFiles,
   BuildVariant,
   BuildStatus,
   CatalogCategory,
@@ -1254,6 +1255,20 @@ export class MysqlStore implements DataStore {
         .limit(limit),
     );
     return rows.map(toBuild);
+  }
+
+  async listBuildFiles(which: { ids: readonly string[] } | { appIds: readonly string[]; variants: readonly BuildVariant[] }): Promise<BuildFiles[]> {
+    const b = schema.builds;
+    const nothing = "ids" in which ? !which.ids.length : !which.appIds.length || !which.variants.length;
+    if (nothing) return [];
+    const rows = await this.run((db) =>
+      db
+        .select({ id: b.id, appId: b.appId, variant: b.variant, number: b.number, status: b.status, artifacts: b.artifacts })
+        .from(b)
+        .where("ids" in which ? inArray(b.id, [...which.ids]) : and(inArray(b.appId, [...which.appIds]), inArray(b.variant, [...which.variants])))
+        .orderBy(desc(b.number)),
+    );
+    return rows.map((row) => ({ ...row, artifacts: row.artifacts as Artifact[] }));
   }
 
   async listBuilds(input: { status?: BuildStatus; limit: number; newestFirst?: boolean }): Promise<Build[]> {

@@ -8,6 +8,7 @@ import {
   askQuestion,
   bookmark,
   contentInfo,
+  countView,
   deleteAnswer,
   deleteQuestion,
   deleteReply,
@@ -24,6 +25,7 @@ import {
   memberStats,
   publishTutorial,
   qaStats,
+  qaStore,
   replyToAnswer,
   saved,
   search,
@@ -383,6 +385,94 @@ export function communityQaSuite(setup: () => Promise<QaStore>): void {
         ["Nour El Hoda", 25, 1],
         ["Karim Samy", 2, 0],
       ]);
+    });
+  });
+
+  describe("285.8 the pages ask the database few questions", () => {
+    /** The store with the name of each call to it kept, and the calls one read makes. */
+    function counted() {
+      const store = qaStore();
+      const calls: string[] = [];
+      setQaStore(
+        new Proxy(store, {
+          get(target, key) {
+            const value = Reflect.get(target, key) as unknown;
+            if (typeof value !== "function") return value;
+            return (...args: unknown[]) => {
+              calls.push(String(key));
+              return (value as (...a: unknown[]) => unknown).apply(target, args);
+            };
+          },
+        }),
+      );
+      return async <T>(read: () => Promise<T>): Promise<[T, string[]]> => {
+        calls.length = 0;
+        const result = await read();
+        return [result, [...calls]];
+      };
+    }
+
+    it("finds the questions like one in one read, whatever the number of its words, and the ones with only some of a search's words", async () => {
+      const like = await ask("karim", "How do I connect the payment gateway to my store?", { section: "payments" }, later(1));
+      const some = await ask("nour", "Which template suits a bakery store?", { body: "I sell bread and cakes and want photos to come first." }, later(2));
+      await ask("omar", "Best way to split a restaurant menu?", { section: "restaurants", body: "The kitchen wants starters and mains apart." }, later(3));
+      const calls = counted();
+      await listSections({ viewerId: null, lang: "en" });
+      const [similar, similarCalls] = await calls(() => similarQuestions({ title: "Connecting a payment gateway to an online store with cards", viewerId: null, lang: "en" }));
+      expect(similar.map((q) => q.id)).toEqual([like.id]);
+      expect(similarCalls.filter((c) => c === "listQuestions")).toHaveLength(1);
+      // No question has every word: those with some of them, the most first.
+      const [found, foundCalls] = await calls(() => search({ q: "payment gateway bakery", viewerId: null, lang: "en", type: "questions" }));
+      expect(found.questions.map((q) => q.id)).toEqual([like.id, some.id]);
+      expect(foundCalls.filter((c) => c === "listQuestions")).toHaveLength(2);
+      // A word's own % and _ are letters, not patterns.
+      expect((await similarQuestions({ title: "100% _____", viewerId: null, lang: "en" })).map((q) => q.id)).toEqual([]);
+    });
+
+    it("opens a question or a tutorial by its address at once, by its id too, and counts a view apart from reading it", async () => {
+      const q = await ask("karim", "How do I give each template its own product page?");
+      const t = await publishTutorial(TEAM, { title: "Publish your app to Google Play", summary: "From the build to the review.", kind: "article", section: "publishing", level: "beginner", language: "en", body: "word ".repeat(300) }, NOW);
+      const calls = counted();
+      const pages: { record: { id: string; slug: string }; open: (at: string) => Promise<{ id: string }>; byId: string; bySlug: string }[] = [
+        { record: q, open: (at) => getQuestion(at, { viewerId: null, lang: "en" }), byId: "getQuestion", bySlug: "getQuestionBySlug" },
+        { record: t, open: (at) => getTutorial(at, { viewerId: null, lang: "en" }), byId: "getTutorial", bySlug: "getTutorialBySlug" },
+      ];
+      for (const { record, open, byId, bySlug } of pages) {
+        const [bySlugRead, slugCalls] = await calls(() => open(record.slug));
+        expect(bySlugRead.id).toBe(record.id);
+        expect(slugCalls.filter((c) => c === byId || c === bySlug)).toEqual([bySlug]);
+        const [byIdRead, idCalls] = await calls(() => open(record.id));
+        expect(byIdRead.id).toBe(record.id);
+        expect(idCalls.filter((c) => c === byId || c === bySlug)).toEqual([byId]);
+        await expect(open("no-such-address")).rejects.toMatchObject({ code: "not_found" });
+      }
+      await countView("question", q.id);
+      await countView("tutorial", t.id);
+      expect((await getQuestion(q.slug, { viewerId: null, lang: "en" })).viewCount).toBe(1);
+      expect((await getTutorial(t.slug, { viewerId: null, lang: "en" })).viewCount).toBe(1);
+    });
+
+    it("reads the figures, the sections' counts and the most active members once each", async () => {
+      const q = await ask("karim", "Can I link a Shopify store with the app?", { section: "stores", tags: ["Shopify"] }, later(1));
+      await ask("omar", "Why do my store's payments fail?", { section: "payments" }, later(2));
+      const a = await answer("nour", q.id, "Yes, from Integrations.", later(3));
+      await acceptAnswer("karim", a.id, true, "en", later(4));
+      const calls = counted();
+      await listSections({ viewerId: null, lang: "en" });
+      expect(await calls(() => qaStats({ since: later(2) }))).toEqual([{ questions: 2, answeredRate: 50, newCount: 1 }, ["questionFigures"]]);
+      const [sections, sectionCalls] = await calls(() => listSections({ viewerId: null, lang: "en" }));
+      expect(sections.filter((s) => s.count).map((s) => [s.slug, s.count])).toEqual([["stores", 1], ["payments", 1]]);
+      expect(sectionCalls).toEqual(["listSections", "counts"]);
+      const [active, activeCalls] = await calls(() => activeMembers({ days: 7, now: later(10) }));
+      expect(active.map((m) => [m.member.displayName, m.acceptedAnswers])).toEqual([["Nour El Hoda", 1], ["Karim Samy", 0]]);
+      expect(activeCalls.filter((c) => c === "countAnswers")).toEqual([]);
+      expect(activeCalls.filter((c) => c === "acceptedAnswersOf")).toHaveLength(1);
+      // Fewer waiting than asked for are all there are; a full list is counted.
+      const [few, fewCalls] = await calls(() => waitingForAnswer({ viewerId: null, lang: "en", limit: 3 }));
+      expect([few.total, few.items.length, fewCalls.includes("countQuestions")]).toEqual([1, 1, false]);
+      await ask("nour", "Which template suits a bakery store?", { section: "stores" }, later(5));
+      const [full, fullCalls] = await calls(() => waitingForAnswer({ viewerId: null, lang: "en", limit: 1 }));
+      expect([full.total, full.items.length, fullCalls.includes("countQuestions")]).toEqual([2, 1, true]);
     });
   });
 

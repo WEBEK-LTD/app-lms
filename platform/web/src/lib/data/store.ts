@@ -121,6 +121,7 @@ import type { Article, ArticleCategory, ArticleInput, NewsSettings } from "./typ
 import type { CheckInResult, EventInput, EventRecord, EventSettings, EventTicket, TicketClaim, TicketClaimRefusal, TicketType, TicketTypeInput } from "./types";
 // 34 Yallapp sign-in for own API apps
 import type { AppAuthKey, BuildVariant } from "./types";
+import type { BuildFiles } from "./types";
 import type { AppFirebaseApp, FirebaseAppPlatform, FirebaseAppVariant, FirebaseProject, PlatformKeyPurpose, PlatformSigningKey } from "./types";
 // 63
 import type { ProductReview, ProductReviewInput, ProductReviewPatch, ShopWishlistItem, StockAlert } from "./types";
@@ -612,6 +613,8 @@ export interface DataStore {
   /** An app's builds, newest first. */
   /** 104.6 The app's own builds, or the courier app's, or every one ("all"). */
   listBuildsByApp(appId: string, limit: number, variant?: BuildVariant | "all"): Promise<Build[]>;
+  /** 285.7 Many builds' files in one read: the builds with these IDs, or these apps' builds of these kinds; newest first. */
+  listBuildFiles(which: { ids: readonly string[] } | { appIds: readonly string[]; variants: readonly BuildVariant[] }): Promise<BuildFiles[]>;
   /** Oldest first (the pipeline's queue), or newest first with `newestFirst` (the admin's lists). */
   listBuilds(input: { status?: BuildStatus; limit: number; newestFirst?: boolean }): Promise<Build[]>;
   updateBuild(id: string, patch: BuildPatch, now: Date): Promise<void>;

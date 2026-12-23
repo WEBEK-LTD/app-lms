@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { communityApi } from "@/lib/community/site-client";
 import type { MemberRef } from "./data";
 import { apiMember, type ApiMember } from "./source";
@@ -103,10 +104,13 @@ function qs(q: Record<string, string | number | boolean | undefined | null>): st
   return t ? `?${t}` : "";
 }
 
-async function get<T>(path: string): Promise<T | null> {
+/** 285.8 Read once per request: a course's, group's or member's page asks for it twice, for the browser's title and to show it. */
+const read = cache(async (path: string): Promise<unknown> => {
   const r = await communityApi<unknown>("GET", path).catch(() => null);
-  return r && r.status === 200 ? fix<T>(r.body) : null;
-}
+  return r && r.status === 200 ? fix(r.body) : null;
+});
+
+const get = <T>(path: string) => read(path) as Promise<T | null>;
 
 async function page<T>(path: string): Promise<Page<T>> {
   const r = await get<Raw<T>>(path);

@@ -60,6 +60,9 @@ export function demoSecondAppVariant(app: Pick<App, "appType" | "vertical" | "st
   return hasStaffApp(app) ? "staff" : null;
 }
 
+/** How many of a second app's newest builds are looked at for one that can be downloaded. */
+const SECOND_APP_BUILDS = 10;
+
 /**
  * 112.3 The second app /demo/studio offers for a Studio demo whose couriers
  * or drivers have their own app (Sahm Express, Sofra Eats, Masar Rides,
@@ -69,7 +72,7 @@ export function demoSecondAppVariant(app: Pick<App, "appType" | "vertical" | "st
 export async function demoSecondAppBuild(store: DataStore, app: App): Promise<Build | null> {
   const variant = app.demo ? demoSecondAppVariant(app) : null;
   if (!variant) return null;
-  return (await store.listBuildsByApp(app.id, 10, variant)).find((b) => isDownloadableBuild(app, b)) ?? null;
+  return (await store.listBuildsByApp(app.id, SECOND_APP_BUILDS, variant)).find((b) => isDownloadableBuild(app, b)) ?? null;
 }
 
 /** The build /demo offers for an app, when it still can be downloaded. */
@@ -77,4 +80,28 @@ export async function demoDownloadBuild(store: DataStore, app: App): Promise<Bui
   if (!app.demo || !app.demoBuildId) return null;
   const build = await store.getBuild(app.demoBuildId);
   return build && isDownloadableBuild(app, build) ? build : null;
+}
+
+/**
+ * 285.7 Which of these demos can be downloaded now, for the pages that show
+ * every demo: `demoDownloadBuild`'s rule, with their builds in one read of the
+ * database. A read for each of the 31 demos, one after another, kept the demo
+ * pages waiting for about 3 seconds.
+ */
+export async function downloadableDemos(store: DataStore, apps: readonly App[]): Promise<Partial<Record<DemoId, boolean>>> {
+  const chosen = new Map(apps.flatMap((app) => (app.demo && app.demoBuildId ? [[app.id, app.demoBuildId] as const] : [])));
+  const builds = new Map((await store.listBuildFiles({ ids: [...chosen.values()] })).map((b) => [b.id, b]));
+  return Object.fromEntries(apps.map((app) => [demoIdOf(app), isDownloadableBuild(app, builds.get(chosen.get(app.id) ?? "") ?? null)]));
+}
+
+/** 285.7 Which of these demos' second apps can be downloaded now: `demoSecondAppBuild`'s rule, in one read too. */
+export async function downloadableSecondApps(store: DataStore, apps: readonly App[]): Promise<Partial<Record<DemoId, boolean>>> {
+  const variants = new Map(apps.flatMap((app) => (app.demo && demoSecondAppVariant(app) ? [[app.id, demoSecondAppVariant(app)!] as const] : [])));
+  const builds = await store.listBuildFiles({ appIds: [...variants.keys()], variants: [...new Set(variants.values())] });
+  return Object.fromEntries(
+    apps.map((app) => {
+      const newest = builds.filter((b) => b.appId === app.id && b.variant === variants.get(app.id)).slice(0, SECOND_APP_BUILDS);
+      return [demoIdOf(app), newest.some((b) => isDownloadableBuild(app, b))];
+    }),
+  );
 }

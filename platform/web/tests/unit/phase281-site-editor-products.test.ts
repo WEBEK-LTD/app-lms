@@ -54,8 +54,8 @@ const READY: DemoId[] = [DEMO_TYPES[0]!, STUDIO_DEMO_TYPES.includes("school" as 
 vi.mock("@/lib/demo/apps", async (original) => ({
   ...(await original<object>()),
   listDemoApps: async () => READY.map((id) => ({ demoTag: id })),
-  demoDownloadBuild: async () => ({ id: "build" }),
-  demoSecondAppBuild: async () => ({ id: "build-2" }),
+  downloadableDemos: async () => Object.fromEntries(READY.map((id) => [id, true])),
+  downloadableSecondApps: async () => Object.fromEntries(READY.map((id) => [id, true])),
 }));
 vi.mock("@/lib/demo/constants", async (original) => {
   const real = await original<typeof import("@/lib/demo/constants")>();
