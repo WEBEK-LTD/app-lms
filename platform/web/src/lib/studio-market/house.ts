@@ -1,5 +1,6 @@
 import { withProjectLook } from "../fonts/look";
 import { createHash } from "node:crypto";
+import { after } from "next/server";
 import { messagesFor } from "@/i18n";
 import { KINDS } from "../app/kinds";
 import { newApp } from "../app/setup";
@@ -469,11 +470,43 @@ export async function ensureHouseTemplates(deps: HouseDeps): Promise<number> {
   return changed;
 }
 
-/** `ensureHouseTemplates` where the market is read: never in the page's way. */
+/** 270.4 How long a process trusts its last look at Yallapp's own templates before it looks again. */
+export const HOUSE_RECHECK_MS = 10 * 60_000;
+const houseChecked = new WeakMap<DataStore, { at: number; running: Promise<void> | null }>();
+
+/**
+ * `ensureHouseTemplates` where the market is read: never in the page's way. 270.4 Making the
+ * 61 designs takes about half a second the first time in a process, and the check reads the
+ * database each time, so a public page (the market, a designer's page) paid for it on every
+ * answer. Now: while none of them is on the market yet (a new database), the read waits for
+ * them, as before; once they are there, the check runs after the answer (`after`), at most
+ * once in ten minutes for each store, and the page reads what is there.
+ */
 export async function houseTemplatesReady(store: DataStore, blobs: BlobStore, now: Date): Promise<void> {
+  const seen = houseChecked.get(store) ?? { at: -Infinity, running: null };
+  houseChecked.set(store, seen);
+  if (Date.now() - seen.at < HOUSE_RECHECK_MS) return;
+  const run = () =>
+    (seen.running ??= ensureHouseTemplates({ store, blobs, now })
+      .then(() => {
+        seen.at = Date.now();
+      })
+      .catch((error: unknown) => console.error("[studio-market] Yallapp's own templates", error))
+      .finally(() => {
+        seen.running = null;
+      }));
+  let listed = false;
   try {
-    await ensureHouseTemplates({ store, blobs, now });
-  } catch (error) {
-    console.error("[studio-market] Yallapp's own templates", error);
+    listed = (await store.listMarketTemplates({ ids: [...LOOK_OF.keys()].slice(0, 1) })).length > 0;
+  } catch {
+    listed = false;
+  }
+  if (!listed) return run();
+  seen.at = Date.now();
+  try {
+    after(run);
+  } catch {
+    // Outside a request (a script, a test): as before, in line.
+    await run();
   }
 }

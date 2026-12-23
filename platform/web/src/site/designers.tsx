@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import { JsonLdScript } from "@/components/json-ld";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { formatMessage, type Lang } from "@/i18n";
-import { getStore } from "@/lib/data";
 import { breadcrumbLd, NO_INDEX, siteUrl } from "@/lib/seo";
 import { PRODUCT_SECTIONS } from "@/lib/site-editor/products";
 import { publishedSitePage } from "@/lib/site-editor/published";
 import { designerPath } from "@/lib/studio-market/designer-page";
-import { designerProfileLd, publicDesigner } from "@/lib/studio-market/designer-public";
+import { designerProfileLd } from "@/lib/studio-market/designer-public";
 import { MARKET_PATH } from "@/lib/studio-market/public";
 import { designerPage, MarketWrap } from "./designers-sections";
 import { designersText } from "./designers-text";
@@ -32,7 +31,8 @@ const fmt = (lang: Lang, message: string, values?: Record<string, string | numbe
 export { ratingWords } from "./designers-sections";
 
 export async function designerMetadata(lang: Lang, slug: string): Promise<Metadata> {
-  const page = await publicDesigner(await getStore(), slug, lang, new Date());
+  // 270.4 The same read as the page's (one a request, not two).
+  const page = await designerPage(lang, slug);
   if (!page) return { title: templatesText(lang).eyebrow, robots: NO_INDEX };
   const x = designersText(lang);
   const description = (page.bio ? fmt(lang, x.metaDescriptionBio, { bio: page.bio }) : fmt(lang, x.metaDescription, { name: page.designer.name, count: page.cards.length })).replace(/\s+/g, " ").slice(0, 300);
