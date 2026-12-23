@@ -14039,3 +14039,75 @@ msgstr "افتح Flora Admin أولًا"
 
 msgid "After signing in, and when wp-admin is opened, the shop’s managers land here. The WordPress dashboard stays one click away in the WordPress menu."
 msgstr "بعد تسجيل الدخول، وعند فتح wp-admin، يصل مديرو المتجر إلى هنا مباشرة. ولوحة تحكم ووردبريس تبقى على بُعد نقرة من قائمة ووردبريس."
+
+msgid "From your phone {to our bench}"
+msgstr "من هاتفك {إلى طاولتنا}"
+
+msgid "The flower shop, {in your hand.}"
+msgstr "محل الورد، {في يدك.}"
+
+msgid "The greenhouse, {in your pocket.}"
+msgstr "الصوبة، {في جيبك.}"
+
+msgid "Coming soon on the"
+msgstr "قريبًا على"
+
+msgid "Coming soon on"
+msgstr "قريبًا على"
+
+msgid "Only you see this."
+msgstr "يظهر هذا لك وحدك."
+
+msgid "Visitors will, once you add a store link or mark a store as coming soon."
+msgstr "سيراه الزوار حين تضيف رابط متجر أو تضع علامة «قريبًا» على متجر."
+
+msgid "Set up the app"
+msgstr "إعداد التطبيق"
+
+msgid "(add its link in Flora Admin)"
+msgstr "(أضف رابطه في Flora Admin)"
+
+msgid "Pause the movement"
+msgstr "إيقاف الحركة مؤقتًا"
+
+msgid "Coming soon"
+msgstr "قريبًا"
+
+msgid "Coming soon on the App Store"
+msgstr "قريبًا على App Store"
+
+msgid "Coming soon on Google Play"
+msgstr "قريبًا على Google Play"
+
+msgid "Coming soon: %s."
+msgstr "قريبًا: %s."
+
+msgid "See the app section"
+msgstr "عرض قسم التطبيق"
+
+msgid "Copy each address from your app’s page in the store."
+msgstr "انسخ كل رابط من صفحة تطبيقك في المتجر."
+
+msgid "No address yet? Mark the stores your app is on its way to: visitors see the app section with “Coming soon” on their names, and nothing to press. A store with an address above always shows as open."
+msgstr "لا رابط بعد؟ ضع علامة على المتاجر التي سيصل إليها تطبيقك: يرى الزوار قسم التطبيق وعلى أسمائها «قريبًا»، دون أي شيء يُضغط. المتجر الذي له رابط أعلاه يظهر دائمًا مفتوحًا."
+
+msgid "Visitors see nothing about the app yet. You see the app section on the home page, with a note that says so. Add a store address below, or mark a store as coming soon, and everyone sees it."
+msgstr "لا يرى الزوار شيئًا عن التطبيق بعد. أنت ترى قسم التطبيق في الصفحة الرئيسية مع ملاحظة توضح ذلك. أضف رابط متجر أدناه، أو ضع علامة «قريبًا» على متجر، فيراه الجميع."
+
+msgid "Visitors see the app section with “Coming soon” for: %s. The names become buttons, with the QR code and the /app link for phones, once you add a store address below."
+msgstr "يرى الزوار قسم التطبيق مع «قريبًا» على: %s. تصبح الأسماء أزرارًا، مع رمز QR ورابط ‎/app للهواتف، حين تضيف رابط متجر أدناه."
+
+msgid "Your phone app: a phone showing your own gifts, the store buttons, a QR code to scan from a computer, and your perks and screenshots (Flora Admin › App). Visitors see it once a store link is set or a store is marked as coming soon; until then only you do."
+msgstr "تطبيق هاتفك: هاتف يعرض هداياك أنت، وأزرار المتاجر، ورمز QR يُمسح من الحاسوب، ومزاياك ولقطات شاشتك (Flora Admin › التطبيق). يراه الزوار حين يُدخل رابط متجر أو توضع علامة «قريبًا» على متجر؛ وحتى ذلك الحين تراه أنت وحدك."
+
+msgid "A phone lies on the stage and your gifts stand up from its screen, beside the store buttons (Flora Admin › App). Visitors see it once a store link is set or a store is marked as coming soon."
+msgstr "هاتف ممدد على المنصة وهداياك تنهض واقفة من شاشته، بجانب أزرار المتاجر (Flora Admin › التطبيق). يراه الزوار حين يُدخل رابط متجر أو توضع علامة «قريبًا» على متجر."
+
+msgid "The app with its store buttons and QR, and a phone showing the visitor’s sentence, tied with a bow. Visitors see it once a store link is set or a store is marked as coming soon."
+msgstr "التطبيق مع أزرار المتاجر ورمز QR، وهاتف يعرض جملة الزائر، معقود بشريطة. يراه الزوار حين يُدخل رابط متجر أو توضع علامة «قريبًا» على متجر."
+
+msgid "Show the app section on the home page"
+msgstr "إظهار قسم التطبيق في الصفحة الرئيسية"
+
+msgid "Switched off, it stays on the /app page and on the pages where you placed it."
+msgstr "عند إيقافه يبقى في صفحة ‎/app وفي الصفحات التي وضعته فيها."

@@ -14989,3 +14989,75 @@ msgstr ""
 
 msgid "After signing in, and when wp-admin is opened, the shop’s managers land here. The WordPress dashboard stays one click away in the WordPress menu."
 msgstr ""
+
+msgid "From your phone {to our bench}"
+msgstr ""
+
+msgid "The flower shop, {in your hand.}"
+msgstr ""
+
+msgid "The greenhouse, {in your pocket.}"
+msgstr ""
+
+msgid "Coming soon on the"
+msgstr ""
+
+msgid "Coming soon on"
+msgstr ""
+
+msgid "Only you see this."
+msgstr ""
+
+msgid "Visitors will, once you add a store link or mark a store as coming soon."
+msgstr ""
+
+msgid "Set up the app"
+msgstr ""
+
+msgid "(add its link in Flora Admin)"
+msgstr ""
+
+msgid "Pause the movement"
+msgstr ""
+
+msgid "Coming soon"
+msgstr ""
+
+msgid "Coming soon on the App Store"
+msgstr ""
+
+msgid "Coming soon on Google Play"
+msgstr ""
+
+msgid "Coming soon: %s."
+msgstr ""
+
+msgid "See the app section"
+msgstr ""
+
+msgid "Copy each address from your app’s page in the store."
+msgstr ""
+
+msgid "No address yet? Mark the stores your app is on its way to: visitors see the app section with “Coming soon” on their names, and nothing to press. A store with an address above always shows as open."
+msgstr ""
+
+msgid "Visitors see nothing about the app yet. You see the app section on the home page, with a note that says so. Add a store address below, or mark a store as coming soon, and everyone sees it."
+msgstr ""
+
+msgid "Visitors see the app section with “Coming soon” for: %s. The names become buttons, with the QR code and the /app link for phones, once you add a store address below."
+msgstr ""
+
+msgid "Your phone app: a phone showing your own gifts, the store buttons, a QR code to scan from a computer, and your perks and screenshots (Flora Admin › App). Visitors see it once a store link is set or a store is marked as coming soon; until then only you do."
+msgstr ""
+
+msgid "A phone lies on the stage and your gifts stand up from its screen, beside the store buttons (Flora Admin › App). Visitors see it once a store link is set or a store is marked as coming soon."
+msgstr ""
+
+msgid "The app with its store buttons and QR, and a phone showing the visitor’s sentence, tied with a bow. Visitors see it once a store link is set or a store is marked as coming soon."
+msgstr ""
+
+msgid "Show the app section on the home page"
+msgstr ""
+
+msgid "Switched off, it stays on the /app page and on the pages where you placed it."
+msgstr ""

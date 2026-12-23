@@ -13895,3 +13895,75 @@ msgstr "Ouvrir Flora Admin en premier"
 
 msgid "After signing in, and when wp-admin is opened, the shop’s managers land here. The WordPress dashboard stays one click away in the WordPress menu."
 msgstr "Après la connexion, et à l’ouverture de wp-admin, les gérants de la boutique arrivent ici. Le tableau de bord WordPress reste à un clic dans le menu WordPress."
+
+msgid "From your phone {to our bench}"
+msgstr "De votre téléphone {à notre atelier}"
+
+msgid "The flower shop, {in your hand.}"
+msgstr "La boutique de fleurs, {dans votre main.}"
+
+msgid "The greenhouse, {in your pocket.}"
+msgstr "La serre, {dans votre poche.}"
+
+msgid "Coming soon on the"
+msgstr "Bientôt sur l’"
+
+msgid "Coming soon on"
+msgstr "Bientôt sur"
+
+msgid "Only you see this."
+msgstr "Visible par vous uniquement."
+
+msgid "Visitors will, once you add a store link or mark a store as coming soon."
+msgstr "Les visiteurs la verront dès que vous aurez ajouté un lien de store ou marqué un store « bientôt »."
+
+msgid "Set up the app"
+msgstr "Configurer l’application"
+
+msgid "(add its link in Flora Admin)"
+msgstr "(ajoutez son lien dans Flora Admin)"
+
+msgid "Pause the movement"
+msgstr "Mettre l’animation en pause"
+
+msgid "Coming soon"
+msgstr "Bientôt"
+
+msgid "Coming soon on the App Store"
+msgstr "Bientôt sur l’App Store"
+
+msgid "Coming soon on Google Play"
+msgstr "Bientôt sur Google Play"
+
+msgid "Coming soon: %s."
+msgstr "Bientôt : %s."
+
+msgid "See the app section"
+msgstr "Voir la section application"
+
+msgid "Copy each address from your app’s page in the store."
+msgstr "Copiez chaque adresse depuis la page de votre application dans le store."
+
+msgid "No address yet? Mark the stores your app is on its way to: visitors see the app section with “Coming soon” on their names, and nothing to press. A store with an address above always shows as open."
+msgstr "Pas encore d’adresse ? Marquez les stores où votre application arrive : les visiteurs voient la section application avec « Bientôt » sur leurs noms, sans rien à toucher. Un store dont l’adresse figure ci-dessus apparaît toujours comme ouvert."
+
+msgid "Visitors see nothing about the app yet. You see the app section on the home page, with a note that says so. Add a store address below, or mark a store as coming soon, and everyone sees it."
+msgstr "Les visiteurs ne voient encore rien sur l’application. Vous voyez la section application sur la page d’accueil, avec une note qui le dit. Ajoutez l’adresse d’un store ci-dessous, ou marquez un store « bientôt », et tout le monde la voit."
+
+msgid "Visitors see the app section with “Coming soon” for: %s. The names become buttons, with the QR code and the /app link for phones, once you add a store address below."
+msgstr "Les visiteurs voient la section application avec « Bientôt » pour : %s. Les noms deviennent des boutons, avec le QR code et le lien /app pour les téléphones, dès que vous ajoutez l’adresse d’un store ci-dessous."
+
+msgid "Your phone app: a phone showing your own gifts, the store buttons, a QR code to scan from a computer, and your perks and screenshots (Flora Admin › App). Visitors see it once a store link is set or a store is marked as coming soon; until then only you do."
+msgstr "Votre application mobile : un téléphone qui montre vos propres cadeaux, les boutons des stores, un QR code à scanner depuis un ordinateur, vos avantages et vos captures d’écran (Flora Admin › Application). Les visiteurs la voient dès qu’un lien de store est renseigné ou qu’un store est marqué « bientôt » ; d’ici là, elle n’est visible que par vous."
+
+msgid "A phone lies on the stage and your gifts stand up from its screen, beside the store buttons (Flora Admin › App). Visitors see it once a store link is set or a store is marked as coming soon."
+msgstr "Un téléphone est posé sur la scène et vos cadeaux se dressent sur son écran, à côté des boutons des stores (Flora Admin › Application). Les visiteurs voient cette section dès qu’un lien de store est renseigné ou qu’un store est marqué « bientôt »."
+
+msgid "The app with its store buttons and QR, and a phone showing the visitor’s sentence, tied with a bow. Visitors see it once a store link is set or a store is marked as coming soon."
+msgstr "L’application avec ses boutons de store et son QR, et un téléphone qui montre la phrase du visiteur, noué d’un ruban. Les visiteurs voient cette section dès qu’un lien de store est renseigné ou qu’un store est marqué « bientôt »."
+
+msgid "Show the app section on the home page"
+msgstr "Afficher la section application sur la page d’accueil"
+
+msgid "Switched off, it stays on the /app page and on the pages where you placed it."
+msgstr "Désactivée, elle reste sur la page /app et sur les pages où vous l’avez placée."
