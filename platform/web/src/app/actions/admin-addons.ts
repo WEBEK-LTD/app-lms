@@ -8,7 +8,7 @@ import { renewalsNote } from "@/lib/apps/move";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { readDollarsFirst } from "@/lib/billing/dollars-first";
-import { stopAddonRenewals } from "@/lib/billing/subscriptions";
+import { addonRenews, stopAddonRenewals } from "@/lib/billing/subscriptions";
 import { encryptionKey, paymentApiUrls } from "@/lib/env";
 import type { FormState } from "@/lib/forms";
 import { ICON_NAMES } from "@/components/icon-names";
@@ -189,12 +189,14 @@ export async function grantAddonAction(formData: FormData): Promise<void> {
   const addon = addonById((await platformSetting(store, "addons", { fresh: true }))?.value, str(formData, "addon"));
   // 138 Never what every plan includes now (publishing).
   if (!client || !app || app.clientId !== client.id || !addon || addonRetired(addon) || !isAddonBilling(billing)) redirect(`${back}?addon=invalid#addons`);
+  // 291.12 The one the client pays for goes on renewing beside it: the page says so.
+  const paidToo = await addonRenews(store, app, addon.id);
   const given = await grantAddon(store, { client, app, addon, billing, admin: admin.email, now: new Date() });
   await recordAudit({ actor: admin, action: "addon.grant", target: { type: "app", id: app.id }, clientId: client.id, summary: `Gave ${addon.en.name} (${billing === "once" ? "one-time" : billing === "lifetime" ? "lifetime" : `${billing} months`}) with no charge`, before: null, after: given });
   await notifyAddonTask(store, client, app, given);
   refreshSitesSoon([app.id]);
   revalidatePath(back);
-  redirect(`${back}?addon=given#addons`);
+  redirect(`${back}?addon=${paidToo ? "given-renewing" : "given"}#addons`);
 }
 
 /**

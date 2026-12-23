@@ -107,8 +107,11 @@ describe("291.12 the webhook saved with other keys", () => {
   it("Stripe: the signing secret stays with a key of the same mode, and goes with the other mode's", async () => {
     expect((await saveStripeSettingAction(initialFormState, form({ secretKey: TEST }))).message).toMatch(/\(test mode\)\. Add the test webhook's signing secret too/);
     expect((await saveStripeSettingAction(initialFormState, form({ secretKey: TEST, webhookSecret: SECRET }))).message).toBe("Stripe account saved (test mode).");
-    // The same mode's key again (rolled): the secret stays.
-    expect((await saveStripeSettingAction(initialFormState, form({ secretKey: `${TEST}00` }))).message).toBe("Stripe account saved (test mode).");
+    // The same key pasted again, then another of the same mode (rolled, or another account's: nothing tells): the secret stays, and the page says so.
+    expect((await saveStripeSettingAction(initialFormState, form({ secretKey: TEST }))).message).toBe("Stripe account saved (test mode).");
+    expect((await saveStripeSettingAction(initialFormState, form({ secretKey: `${TEST}00` }))).message).toBe(
+      "Stripe account saved (test mode). The webhook's signing secret saved before is kept: if this key is another Stripe account's, paste that account's too.",
+    );
     expect(await secretNow()).toBe(SECRET);
     // Going live: the test endpoint's secret checks nothing Stripe sends now.
     expect((await saveStripeSettingAction(initialFormState, form({ secretKey: LIVE }))).message).toBe(

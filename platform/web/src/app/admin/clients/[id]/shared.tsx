@@ -17,6 +17,7 @@ export const DONE: Record<string, string> = {
   // 51 Storage packs added or removed by the team.
   "storage-added": "Storage pack added.",
   "storage-removed": "Storage pack removed.",
+  "storage-removed-renews": "Storage pack removed. The plan renews on its own with this pack in its price, so it's charged and given again with the next period: to end it, stop that renewal under Payments.",
   "storage-refused": "The storage pack wasn't changed: check the pack and the date.",
   activated: "Activated. The license key was emailed to the client.",
   renewed: "Saved. The client was emailed the new date.",

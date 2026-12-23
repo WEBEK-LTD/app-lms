@@ -26,6 +26,7 @@ import { emailLangOf, sendTemplate } from "@/lib/email/send";
 import { localePath } from "@/i18n/paths";
 import { hitRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
 import { newId } from "@/lib/crypto/tokens";
+import { packRenewsWithPlan } from "@/lib/billing/subscriptions";
 import { effectivePlans } from "@/lib/entitlements";
 import { packOffers } from "@/lib/media/packs";
 import { resolveStorageNotices } from "@/lib/media/usage";
@@ -367,6 +368,8 @@ export async function removeStoragePackAction(formData: FormData): Promise<void>
   if (!app || !ID.test(id)) back(client.id, formData, "done=storage-refused");
   const pack = (await store.listStoragePacks(app!.id)).find((p) => p.id === id);
   if (!pack) back(client.id, formData, "done=storage-refused");
+  // 291.12 Charged with a plan that renews on its own, it comes back with the next period: the page says so.
+  const renews = await packRenewsWithPlan(store, pack!);
   await store.deleteStoragePack(app!.id, id);
   await recordAudit({
     actor: admin,
@@ -375,5 +378,5 @@ export async function removeStoragePackAction(formData: FormData): Promise<void>
     clientId: client.id,
     summary: `Removed a +${pack!.gb} GB storage pack${onApp(app, apps)}`,
   });
-  back(client.id, formData, "done=storage-removed");
+  back(client.id, formData, renews ? "done=storage-removed-renews" : "done=storage-removed");
 }

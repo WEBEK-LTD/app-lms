@@ -49,7 +49,7 @@ const TAB_IDS = ["overview", "apps", "payments", "activity", "errors", "team"] a
 function tabOf(query: Record<string, string | string[] | undefined>): string | null {
   const done = typeof query.done === "string" ? query.done : "";
   if (["manager", "call"].includes(done) || query.manager_error || query.call_error) return "team";
-  if (["moved", "plan-moved", "copied", "copied-media", "storage-added", "storage-removed", "storage-refused", "rerun", "hosted", "unhosted", "wordpress-ready"].includes(done) || query.rerun) return "apps";
+  if (["moved", "plan-moved", "copied", "copied-media", "storage-added", "storage-removed", "storage-removed-renews", "storage-refused", "rerun", "hosted", "unhosted", "wordpress-ready"].includes(done) || query.rerun) return "apps";
   if (query.addon) return "payments";
   return null;
 }

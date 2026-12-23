@@ -26,11 +26,11 @@ import { EveryOne, TickAll, TickBar, TickRow } from "./tick";
 export const metadata: Metadata = { title: "Payments" };
 export const dynamic = "force-dynamic";
 
-/** The number a finished action put in the address; null without one. */
 /** Rows of each list at first, added by "Show 100 more", and at most. */
 const ROWS = 100;
 const ROWS_MOST = 1000;
 
+/** The number a finished action put in the address; null without one. */
 function numberIn(value: string | string[] | undefined): number | null {
   return typeof value === "string" && /^\d{1,9}$/.test(value) ? Number(value) : null;
 }

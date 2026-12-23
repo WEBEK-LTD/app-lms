@@ -30,6 +30,12 @@ export async function ClientAddons({ store, clientId, apps, canGrant, notice }: 
         Add-ons
       </h2>
       {notice === "given" ? <p role="status" className="m-0 text-sm font-semibold text-success">Add-on given, with no charge. It&apos;s in the audit log.</p> : null}
+      {/* 291.12 */}
+      {notice === "given-renewing" ? (
+        <p role="alert" className="m-0 text-sm font-semibold text-danger">
+          Add-on given, with no charge. The client has the same one already, and goes on paying for it: it renews on its own by card or PayPal. If this one takes its place, end that one below, and its renewal stops.
+        </p>
+      ) : null}
       {notice === "ended" ? <p role="status" className="m-0 text-sm font-semibold text-success">Add-on ended.</p> : null}
       {/* 291.12 What renewed it on its own. */}
       {notice === "ended-stopped" ? <p role="status" className="m-0 text-sm font-semibold text-success">Add-on ended, and its automatic renewal is stopped: the client isn&apos;t charged for it again.</p> : null}

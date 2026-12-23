@@ -1,7 +1,7 @@
 import { newId, sha256Hex } from "../crypto/tokens";
 import { decrypt } from "../crypto/encryption";
 import type { DataStore } from "../data/store";
-import type { License, OwnerNotice, PlanPayment, YallappSubscription, YallappSubscriptionStatus } from "../data/types";
+import type { License, OwnerNotice, PlanPayment, StoragePack, YallappSubscription, YallappSubscriptionStatus } from "../data/types";
 import { addonById } from "../addons/catalog";
 import type { AddonBilling, AppAddon, PaidAddon } from "../addons/types";
 import { appLabel } from "../app/label";
@@ -423,7 +423,9 @@ export async function stopReplacedAddonRenewals(
     const once = addonById(sold?.value, addon.addonId)?.repeatable === false;
     const same = (bought: PaidAddon | null | undefined, row: string | null) => row === addon.id || bought?.renews === addon.id || (once && bought?.addonId === addon.addonId);
     const boughtBy = new Map(paid.map((p) => [p.id, p.addon]));
-    const replaced = paid.some((p) => p.purpose === "addon" && same(p.addon, null) && paidBefore(payment, p));
+    // The row a payment started is on the subscription it started.
+    const rowOf = new Map(subscriptions.map((s) => [s.firstPaymentId, s.appAddonId]));
+    const replaced = paid.some((p) => p.purpose === "addon" && same(p.addon, rowOf.get(p.id) ?? null) && paidBefore(payment, p));
     return subscriptions
       .filter((s) => s.clientId === payment.clientId && s.purpose === "addon")
       .filter((s) => (s.firstPaymentId === payment.id ? replaced : same(boughtBy.get(s.firstPaymentId), s.appAddonId) && paidBefore(startOf(s), payment)));
@@ -1015,6 +1017,28 @@ export async function planHasGraceDays(store: DataStore, license: Pick<License, 
     const past = s.currentPeriodEnd ? license.expiresAt.getTime() - s.currentPeriodEnd.getTime() : 0;
     return past > 0 && past <= (RENEWAL_GRACE_DAYS + 1) * DAY_MS;
   });
+}
+
+/**
+ * 291.12 Whether the app's plan renews on its own with this storage pack in
+ * its price: taken off by our team, it's charged and given again with the
+ * next period, until that renewal stops.
+ */
+export async function packRenewsWithPlan(store: DataStore, pack: Pick<StoragePack, "id" | "clientId" | "appId" | "paymentId">): Promise<boolean> {
+  const renewing = (await planRenewals(store, pack.clientId, pack.appId)).filter(stillRenews);
+  if (!renewing.length) return false;
+  // One taken off before comes back as a new pack, made by a renewal.
+  const madeBy = pack.paymentId ? await paymentOf(store, pack.paymentId) : null;
+  const firsts = await Promise.all(renewing.map((s) => paymentOf(store, s.firstPaymentId)));
+  return renewing.some((s, i) => firsts[i]?.storagePacks?.some((line) => line.packId === pack.id || madeBy?.renewalOf === s.id));
+}
+
+/** 291.12 Whether one of the app's add-ons of this kind renews on its own: the client goes on paying for it beside one our team gives. */
+export async function addonRenews(store: DataStore, app: { id: string; clientId: string }, addonId: string): Promise<boolean> {
+  const renewing = (await store.listYallappSubscriptions({ clientId: app.clientId, appId: app.id, limit: 100 })).filter((s) => s.purpose === "addon" && s.appAddonId && stillRenews(s));
+  if (!renewing.length) return false;
+  const theirs = new Set((await store.listAppAddons({ appId: app.id })).filter((a) => a.addonId === addonId).map((a) => a.id));
+  return renewing.some((s) => theirs.has(s.appAddonId!));
 }
 
 /** 291 Renewals of a year or more are told 7 days before they are charged; monthly and 6-monthly ones aren't. */

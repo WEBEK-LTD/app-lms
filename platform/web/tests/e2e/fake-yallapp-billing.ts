@@ -98,6 +98,7 @@ interface StripeInvoice {
   status: "open" | "paid";
   reason: "subscription_create" | "subscription_cycle";
   cents: number;
+  periodStart: Date;
   periodEnd: Date;
 }
 
@@ -143,7 +144,7 @@ export async function startYallappStripe(port: number) {
       keepsCard: false,
     };
     subscriptions.set(subscription.id, subscription);
-    const invoice: StripeInvoice = { id: `in_first${n}fake`, subscription: subscription.id, status: "paid", reason: "subscription_create", cents: subscription.cents, periodEnd: subscription.periodEnd };
+    const invoice: StripeInvoice = { id: `in_first${n}fake`, subscription: subscription.id, status: "paid", reason: "subscription_create", cents: subscription.cents, periodStart: new Date(), periodEnd: subscription.periodEnd };
     invoices.set(invoice.id, invoice);
     Object.assign(session, { subscription: subscription.id, invoice: invoice.id, customer: subscription.customer });
   };
@@ -190,7 +191,7 @@ export async function startYallappStripe(port: number) {
     billing_reason: i.reason,
     hosted_invoice_url: `${base}/i/${i.id}`,
     parent: { subscription_details: { subscription: i.subscription } },
-    lines: { data: [{ period: { end: unix(i.periodEnd) } }] },
+    lines: { data: [{ period: { start: unix(i.periodStart), end: unix(i.periodEnd) } }] },
   });
 
   const api = (call: Call): Answer => {
@@ -255,8 +256,9 @@ export async function startYallappStripe(port: number) {
   /** The period after the last one: Stripe names it on the subscription from its first minute, then charges it. */
   const nextInvoice = (subscriptionId: string, status: StripeInvoice["status"]): StripeInvoice => {
     const s = subscriptions.get(subscriptionId)!;
-    s.periodEnd = monthsLater(s.periodEnd, s.months);
-    const invoice: StripeInvoice = { id: `in_${invoices.size + 1}cycle`, subscription: s.id, status, reason: "subscription_cycle", cents: s.cents, periodEnd: s.periodEnd };
+    const periodStart = s.periodEnd;
+    s.periodEnd = monthsLater(periodStart, s.months);
+    const invoice: StripeInvoice = { id: `in_${invoices.size + 1}cycle`, subscription: s.id, status, reason: "subscription_cycle", cents: s.cents, periodStart, periodEnd: s.periodEnd };
     invoices.set(invoice.id, invoice);
     return invoice;
   };

@@ -552,10 +552,10 @@ describe("291.12 what replaces, moves or stops an app stops its charges", () => 
   it("an add-on paid again stops the renewal of the one before", async () => {
     const { store, client, user, app } = await withApp();
     const stripe = fakeStripeBilling();
-    const buy = async (renews: string | null) => {
+    const buy = async (renews: string | null, now = NOW) => {
       let token = "";
       await startAddonPayment({
-        store, account: STRIPE, fetcher: stripe.fetcher, now: NOW, client, app, license: { plan: "growth" }, user, addon: PAGES, billing: "1",
+        store, account: STRIPE, fetcher: stripe.fetcher, now, client, app, license: { plan: "growth" }, user, addon: PAGES, billing: "1",
         renews: renews ? await store.getAppAddon(renews) : null, offer: OFFER, billingDetails: { city: "Cairo", address: "26 July Street" }, ip: "203.0.113.5",
         callbackUrls: (t) => {
           token = t;
@@ -564,7 +564,7 @@ describe("291.12 what replaces, moves or stops an app stops its charges", () => 
       });
       const payment = (await store.getPlanPaymentByToken(sha256Hex(token)))!;
       stripe.pay(`cs_${stripe.sessions.size}`);
-      return settle({ store }, STRIPE, stripe.fetcher, payment);
+      return settle({ store }, STRIPE, stripe.fetcher, payment, now);
     };
     // The app's own plan renews as sub_1 of another account here: this Stripe starts again at cs_1, so its subscription is taken off first.
     const own = (await store.getYallappSubscriptionByRef("stripe", "sub_1"))!;
@@ -572,7 +572,7 @@ describe("291.12 what replaces, moves or stops an app stops its charges", () => 
     stripe.sessions.set("cs_1", { form: new URLSearchParams(), paid: true });
     const first = await buy(null);
     if (first.kind !== "addon_paid") throw new Error("not paid");
-    await buy(first.addon.id);
+    await buy(first.addon.id, after(5));
     expect(await store.listAppAddons({ appId: app.id })).toHaveLength(1);
     const renewing = (await store.listYallappSubscriptions({ appId: app.id, limit: 10 })).filter((s) => s.purpose === "addon" && !s.cancelAtPeriodEnd);
     expect(renewing.map((s) => s.providerRef)).toEqual(["sub_3"]);

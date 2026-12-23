@@ -24,7 +24,7 @@ import { readRate } from "@/lib/billing/prices";
 import { readDollarsFirst } from "@/lib/billing/dollars-first";
 import { PERIOD_KEYS, periodOfMonths, type PeriodMonths } from "@/lib/billing/periods";
 import { cardPlans } from "@/lib/billing/plan-payment";
-import { keysRefusal } from "@/lib/billing/renewal-keys";
+import { keysRefusal, realRenewals } from "@/lib/billing/renewal-keys";
 import {
   isAddedPlan,
   isIncludedFeature,
@@ -396,6 +396,9 @@ export async function saveStripeSettingAction(_: FormState, formData: FormData):
   const saved = await platformSetting(store, "stripe", { fresh: true });
   const otherMode = Boolean(saved && saved.value.sandbox !== sandbox);
   const kept = otherMode || refusal ? null : (saved?.value.webhookSecretEncrypted ?? null);
+  const before = kept && !webhookSecret ? await yallappAccountFor(store, "stripe", key).catch(() => null) : null;
+  // Another key than the one saved, and no renewal that shows it's the same account's.
+  const maybeOther = before?.provider === "stripe" && before.keys.secretKey !== secretKey && !(await realRenewals(store)).some((s) => s.provider === "stripe");
   await save(
     "stripe",
     {
@@ -408,7 +411,9 @@ export async function saveStripeSettingAction(_: FormState, formData: FormData):
   );
   const noSecret =
     webhookSecret || kept
-      ? ""
+      ? maybeOther
+        ? " The webhook's signing secret saved before is kept: if this key is another Stripe account's, paste that account's too."
+        : ""
       : `${saved?.value.webhookSecretEncrypted ? ` The signing secret saved ${otherMode ? `was the ${sandbox ? "live" : "test"} webhook's` : "before isn't kept with other keys"}.` : ""} Add the ${sandbox ? "test" : "live"} webhook's signing secret too: without it, renewals are found by the hourly check only.`;
   return { ok: true, message: `${accepted ? "Stripe account saved" : "Saved. Stripe couldn't be reached to check the key"} (${sandbox ? "test" : "live"} mode).${noSecret}` };
 }
