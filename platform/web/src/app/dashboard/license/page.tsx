@@ -11,7 +11,6 @@ import { btn, formatDate, formatDateTime } from "@/components/ui";
 import { KitCallout, KitFact, KitFacts, KitHeader, KitHero, KitList, KitNext, KitPage, KitRow, KitSection, KitSettingRow, KitSettings, KitStatus, KitThumb, kit } from "@/components/studio-page";
 import { localePath } from "@/i18n/paths";
 import { richText } from "@/i18n/rich";
-import { countryName } from "@/lib/account/country";
 import { revealLicenseKey } from "@/lib/admin/clients";
 import { requireClient } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
@@ -499,14 +498,6 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
           id="change-plan"
           titleId="h-change-plan"
           title={currentId ? t("license.changePlan") : t("license.plans")}
-          description={
-            // 73 The account's country decides the currency shown (52.9).
-            <span data-country={client.country ?? ""}>
-              {richText(client.country ? t("license.pricesFor", { country: countryName(client.country, lang) }) : t("license.pricesHere"), {
-                account: (chunk) => <Link href="/dashboard/account#h-country">{chunk}</Link>,
-              })}
-            </span>
-          }
           help={
             <>
               {active ? t("license.changeActive") : t("license.changeInactive")}{" "}

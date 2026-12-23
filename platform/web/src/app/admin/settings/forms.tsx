@@ -310,7 +310,7 @@ export function PlanBillingForm({ provider, rate, methods }: { provider: "iyzico
           name="egpPerUsd"
           inputMode="decimal"
           defaultValue={state.values?.egpPerUsd ?? rate}
-          hint="Turns pound prices into the dollar prices shown outside Egypt, rounded to whole dollars. A plan's own dollar price comes first."
+          hint="Works out a price's pounds when you leave them empty, and the dollars of a price saved with pounds only."
           error={state.errors?.egpPerUsd}
         />
       </div>

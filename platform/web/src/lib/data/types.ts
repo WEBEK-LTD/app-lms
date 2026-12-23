@@ -1357,8 +1357,7 @@ export interface HostedNotification {
  */
 export type CatalogCurrency = string;
 
-/** 37 Who takes a card payment: iyzico, Kashier, Fawaterk, Stripe or PayPal. */
-/** 96.1 Stripe and PayPal: only clients' own accounts; Yallapp's plans stay on iyzico, Kashier, Fawaterk, Stripe or PayPal. */
+/** 37 Who takes a card payment: iyzico, Kashier, Fawaterk, and 96.1 Stripe and PayPal (291.3 Yallapp's own plans too). */
 export type PaymentProviderId = "iyzico" | "kashier" | "fawaterk" | "stripe" | "paypal";
 
 /** The gateways Yallapp's own plans can be paid through. 291.3 With Stripe (card, in dollars) and PayPal. */

@@ -105,13 +105,13 @@ test("73 the client's dashboard is light or dark, and the account's country is t
   expect(await pageColor(admin)).toBe(MIDNIGHT);
   await admin.getByRole("button", { name: "Dark mode" }).click();
 
-  // The country: Egypt's prices on the License page.
+  // The country: 291.2 the plans' prices on the License page stay in dollars, in Egypt too.
   const country = own.getByRole("region", { name: "Your country" });
   await country.getByLabel("Country").selectOption("EG");
   await country.getByRole("button", { name: "Save country" }).click();
   await expect(country.getByRole("status")).toContainText("Your country was saved.");
   await own.goto("/dashboard/license");
-  await expect(own.locator("[data-country]")).toContainText("Prices for Egypt.");
+  await expect(own.locator("[data-currency-note]").first()).toContainText("Charged in US dollars.");
   licenseKey = (await own.getByLabel("License key").textContent())!.trim();
   expect(licenseKey).toMatch(/^YALL-/);
   // In Arabic, on Your account.

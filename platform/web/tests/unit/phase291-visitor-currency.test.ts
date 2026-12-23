@@ -3,7 +3,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it } from "vitest";
 import { GET } from "@/app/api/rates/[currency]/route";
 import { CurrencyNote, planAmounts, Price, withPrice } from "@/components/plan-cards";
+import { blackFridayCopyFor, newYearCopyFor } from "@/content/occasions";
 import { messagesFor } from "@/i18n";
+import { LANGS } from "@/i18n/config";
+import { dashboardMessages } from "@/i18n/dashboard";
 import { aboutCents, currencyChoices, firstCurrency, formatVisitorAmount, visitorAmount, type VisitorRate } from "@/lib/billing/visitor-currency";
 import { getStore } from "@/lib/data";
 import { ISO_CURRENCIES } from "@/lib/money/currencies";
@@ -126,6 +129,32 @@ describe("291.2 the pages render dollars, one copy for everyone", () => {
   it("keeps the priced pages one cache key per Egypt-or-not, which no longer changes what's shown", () => {
     expect(PRICED_PAGES).toContain("/pricing");
     expect(PRICED_PAGES).toContain("/ar/lifetime-app-builder");
+  });
+});
+
+describe("291.13 no page says Egypt pays in pounds any more", () => {
+  const pounds = /Egyptian pounds|الجنيه المصري|Mısır lirası/;
+
+  it("not on the offers' pages, whose answer on the currency is dollars", () => {
+    const usd = { en: "US dollars", ar: "بالدولار الأمريكي", tr: "ABD doları" } as const;
+    for (const lang of LANGS) {
+      const friday = blackFridayCopyFor(lang);
+      const newYear = newYearCopyFor(lang);
+      // `noteRate` is shown only when the page is in pounds, never since 291.2.
+      expect(JSON.stringify([friday, { ...newYear, savings: { ...newYear.savings, noteRate: "" } }]), lang).not.toMatch(pounds);
+      expect(friday.faq.items.filter((i) => i.a.startsWith(usd[lang])), lang).toHaveLength(1);
+      expect(friday.plans.text, lang).toContain(usd[lang]);
+    }
+  });
+
+  it("nor on Your account and the plan's page, where only paying in pounds is named so", () => {
+    for (const lang of LANGS) {
+      const { account, license } = dashboardMessages(lang);
+      expect(JSON.stringify(account), lang).not.toMatch(pounds);
+      const { gatewayPounds, ...rest } = license;
+      expect(gatewayPounds, lang).toMatch(pounds);
+      expect(JSON.stringify(rest), lang).not.toMatch(pounds);
+    }
   });
 });
 

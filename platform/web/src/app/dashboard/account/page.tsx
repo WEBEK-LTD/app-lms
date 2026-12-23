@@ -67,7 +67,7 @@ export default async function AccountPage({ searchParams }: PageProps<"/dashboar
             <SignOutEverywhere t={t} look="row" />
           </>
         )}
-        {/* 73 The account's country (52.9): prices, our WhatsApp number, receipts. */}
+        {/* 73 The account's country (52.9): our WhatsApp number, receipts (291.2 not the prices any more). */}
         <KitSettingRow
           titleId="h-country"
           id="h-country-row"
