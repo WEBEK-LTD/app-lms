@@ -6,10 +6,9 @@ import { AccountLink } from "@/components/account-link";
 import { PhoneFrame } from "@/components/device-frame";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
-import { planLimitLinesFor, planStoresLineFor } from "@/components/plan-cards";
+import { CurrencyNote, planLimitLinesFor, planStoresLineFor, Price, withPrice } from "@/components/plan-cards";
 import { newYearCopyFor } from "@/content/occasions";
 import { visitorPriceView } from "@/lib/billing/display";
-import { formatMoney } from "@/lib/billing/prices";
 import { getStore } from "@/lib/data";
 import type { OccasionRecord } from "@/lib/data/types";
 import { effectivePlans } from "@/lib/entitlements";
@@ -22,7 +21,7 @@ import { localePath } from "@/i18n/paths";
 import { CopyCode, NewYearCountdown } from "./new-year-client";
 import { Snow } from "./new-year-motion";
 import { newYearOccasion } from "./new-year-load";
-import { bundleCheckoutPath, bundlePrices, bundleSaved, bundleSavings, newYearValues, planPricingPath, type BundlePrice } from "./new-year-offer";
+import { bundleCheckoutPath, bundlePrices, bundleSavings, newYearValues, planPricingPath, type BundlePrice } from "./new-year-offer";
 import { NEW_YEAR_PATH, type NewYearText } from "./new-year-types";
 import { occasionView, percentText, type OccasionView } from "./offer";
 import { HERO_SCREENS } from "./shape";
@@ -572,16 +571,20 @@ export function Choices({ lang, t, fill, data, view }: { lang: Lang; t: NewYearT
                   <div className="ny-choice-price">
                     <span className="ny-choice-was">
                       <span className="sr-only">{c.was}: </span>
-                      <s dir="ltr">{formatMoney(p.full)}</s> {per}
+                      <s>
+                        <Price money={p.full} lang={lang} />
+                      </s>{" "}
+                      {per}
                     </span>
                     <span className="ny-choice-now">
                       <span className="sr-only">{c.now}: </span>
-                      <span dir="ltr" className="ny-choice-amount" data-count="">
-                        {formatMoney(p.offer)}
+                      {/* 291.2 In the visitor's currency; no count-up, which would rewrite what React keeps. */}
+                      <span className="ny-choice-amount">
+                        <Price money={p.offer} lang={lang} />
                       </span>
                       <span className="ny-choice-per">{per}</span>
                     </span>
-                    <span className="ny-choice-save">{formatMessage(lang, c.save, { amount: bundleSaved(p) })}</span>
+                    <span className="ny-choice-save">{withPrice(formatMessage(lang, c.save, { amount: "{price}" }), <Price money={{ cents: p.full.cents - p.offer.cents, currency: p.full.currency }} lang={lang} />)}</span>
                   </div>
                   <CopyCode code={p.code} label={c.code} copy={c.copy} copied={c.copied} />
                   {view.state === "live" ? (
@@ -617,6 +620,10 @@ export function Choices({ lang, t, fill, data, view }: { lang: Lang; t: NewYearT
             ) : null}
           </p>
         )}
+        {/* 291.2 The visitor's currency for the prices above. */}
+        <div className="ny-note">
+          <CurrencyNote lang={lang} />
+        </div>
         <p className="ny-note">{fill(c.signedOutNote)}</p>
       </div>
     </section>
@@ -707,15 +714,17 @@ export function Savings({ lang, t, data, view }: { lang: Lang; t: NewYearText; d
                       <Icon name={row.icon} size={20} />
                       {row.label}
                     </dt>
-                    <dd dir="ltr">{formatMoney(row.money)}</dd>
+                    <dd>
+                      <Price money={row.money} lang={lang} />
+                    </dd>
                   </div>
                 ))}
               </dl>
               {savings.total ? (
                 <p className="ny-receipt-total ny-rise" style={vars({ "--j": 4 })}>
                   <span>{s.total}</span>
-                  <span dir="ltr" className="ny-receipt-amount" data-count="" data-savings-total={savings.total.cents}>
-                    {formatMoney(savings.total)}
+                  <span className="ny-receipt-amount" data-savings-total={savings.total.cents}>
+                    <Price money={savings.total} lang={lang} />
                   </span>
                 </p>
               ) : null}

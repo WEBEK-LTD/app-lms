@@ -183,6 +183,22 @@ function suite(name: string, make: Make) {
       expect(await store.getOrder(order.id)).toMatchObject({ status: "paid", paidAt: at(1), providerRef: "ref-1" });
       expect(await store.settleOrder(order.id, { status: "failed", at: at(2) })).toBeNull();
     });
+
+    it("291.12 course orders still pending: the ones that reached the gateway, by when they started, oldest first, in every community", async () => {
+      const { store, member } = await make();
+      const m = await member();
+      const add = (minutes: number, providerRef: string | null) =>
+        store.addOrder({ tenantId: randomUUID(), memberId: m, courseId: randomUUID(), amountCents: 1990, currency: "USD", provider: "stripe", providerRef, tokenHash: randomUUID().replace(/-/g, ""), status: "pending", createdAt: at(minutes), paidAt: null });
+      const [late, early] = [await add(20, "cs_2"), await add(10, "cs_1")];
+      const settled = await add(15, "cs_3");
+      await store.settleOrder(settled.id, { status: "paid", at: at(16) });
+      await add(12, null);
+      // The database keeps other runs' orders too: only this member's count.
+      const listed = async (from: number, to: number) => (await store.listPendingOrders({ startedAfter: at(from), startedBefore: at(to) })).filter((o) => o.memberId === m).map((o) => o.id);
+      expect(await listed(0, 30)).toEqual([early.id, late.id]);
+      expect(await listed(10, 10)).toEqual([early.id]);
+      expect(await listed(11, 19)).toEqual([]);
+    });
   });
 }
 

@@ -91,7 +91,7 @@ export default async function WatchingPage() {
       <div className="flex flex-col gap-1.5">
         <AdminTitle>Watching</AdminTitle>
         <span className="text-[15px] text-muted">
-          The platform checks builds, its scheduled jobs, crashes and pushes every 5 minutes. A new problem is emailed to the team once; it closes by itself when it goes.
+          The platform checks builds, its scheduled jobs, crashes, pushes, and clients&apos; payments and renewals every 5 minutes. A new problem is emailed to the team once; it closes by itself when it goes.
         </span>
       </div>
 

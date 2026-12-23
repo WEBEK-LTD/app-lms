@@ -1,12 +1,13 @@
 import { randomUUID } from "node:crypto";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
+import { grantAddon } from "@/lib/addons/payment";
 import { activateClient } from "@/lib/admin/clients";
 import { newApp } from "@/lib/app/setup";
 import { copyApp, type CopyDeps } from "@/lib/apps/copy";
 import { approveMove, checkMoveCode, performMove, performPlanMove, requestAppMove, requestPlanMove, type PerformDeps } from "@/lib/apps/move";
 import { registerClient } from "@/lib/auth/accounts";
 import type { DataStore } from "@/lib/data/store";
-import type { App, AppMoveRequest, Build, MediaFile } from "@/lib/data/types";
+import type { App, AppMoveRequest, Build, MediaFile, YallappSubscription } from "@/lib/data/types";
 import type { MediaStorage } from "@/lib/media/storage";
 
 /**
@@ -351,6 +352,128 @@ export function appTransferStoreSuite(store: () => DataStore) {
     const third: App = { ...newApp(a.client.id, null, NOW, "store"), backend: "hosted" };
     await s.createApp(third);
     expect(await requestPlanMove(deps, { app: busy, toApp: target, by: { id: randomUUID(), email: "x@yallapp.test", name: "X" } })).toEqual({ ok: false, reason: "target_has_plan" });
+  });
+
+  /** 291.12 A shop whose plan and one add-on renew on their own, with nothing set up to reach the gateway. */
+  async function renewingShop(clientId: string) {
+    const s = store();
+    const source = await shop(clientId);
+    const first = (await s.listPlanPayments({ clientId, limit: 1 }))[0]!;
+    const addon = await grantAddon(s, {
+      client: { id: clientId },
+      app: source.app,
+      addon: { id: "pages-10", kind: "quantity", icon: "note_add", en: { name: "+10 pages", description: "" }, limit: "pages", amount: 10, prices: {}, rule: { family: "both", belowTop: false, plans: null }, repeatable: true, active: true, order: 0 },
+      billing: "1",
+      admin: "selin@yallapp.test",
+      now: NOW,
+    });
+    const row = (patch: Partial<YallappSubscription>): YallappSubscription => ({
+      id: randomUUID(),
+      clientId,
+      appId: source.app.id,
+      provider: "stripe",
+      providerRef: `sub_${randomUUID()}`,
+      customerRef: "cus_1",
+      firstPaymentId: first.id,
+      purpose: "plan",
+      plan: "growth",
+      appAddonId: null,
+      months: 1,
+      amountCents: 2000,
+      currency: "USD",
+      status: "active",
+      cancelAtPeriodEnd: false,
+      currentPeriodEnd: new Date(NOW.getTime() + 30 * 86_400_000),
+      failedAt: null,
+      failedRef: null,
+      payUrl: null,
+      createdAt: NOW,
+      updatedAt: NOW,
+      ...patch,
+    });
+    const renewals = { plan: row({}), addon: row({ purpose: "addon", plan: null, appAddonId: addon.id }) };
+    for (const r of [renewals.plan, renewals.addon]) expect(await s.createYallappSubscription(r)).toBe(true);
+    const kept = async () => ({ plan: (await s.getYallappSubscription(renewals.plan.id))!, addon: (await s.getYallappSubscription(renewals.addon.id))! });
+    return { ...source, addon, kept };
+  }
+
+  it("291.12 an app's add-ons and its Prime gift go with it to the other account, or stay with its plan", async () => {
+    const failed = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const s = store();
+    for (const moveSubscription of [true, false]) {
+      const a = await account("Omar Haddad");
+      const b = await account("Lina Farouk");
+      const source = await renewingShop(a.client.id);
+      await s.savePrimeGift({ appId: source.app.id, clientId: a.client.id, until: null, note: null, givenBy: "selin@yallapp.test", createdAt: NOW, updatedAt: NOW });
+      const deps: PerformDeps = { store: s, now: NOW, secret: SECRET, copyBlob: async (key) => `${key}.moved` };
+      const asked = await requestAppMove(deps, { app: source.app, toClientId: b.client.id, moveData: true, moveSubscription, by: { id: randomUUID(), email: "selin@yallapp.test", name: "Selin" } });
+      if (!asked.ok) throw new Error(asked.reason);
+      const approved = await approveMove(deps, asked.request, "owner");
+      if (!approved.ok) throw new Error(approved.reason);
+      const result = await performMove(deps, approved.request);
+      if (!result.ok) throw new Error(result.note);
+      const [appId, clientId] = moveSubscription ? [source.app.id, b.client.id] : [result.done.archive.id, a.client.id];
+      expect(await s.listAppAddons({ appId })).toMatchObject([{ id: source.addon.id, clientId }]);
+      expect(await s.getPrimeGift(appId)).toMatchObject({ clientId });
+      expect(await s.listAppAddons({ clientId: moveSubscription ? a.client.id : b.client.id })).toEqual([]);
+    }
+    failed.mockRestore();
+  });
+
+  it("291.12 what renews a plan goes with it within the account, and never to another account: there it's asked to stop", async () => {
+    const failed = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const s = store();
+    const a = await account("Omar Haddad");
+    const b = await account("Lina Farouk");
+    const source = await renewingShop(a.client.id);
+    const second: App = { ...newApp(a.client.id, null, NOW, "store"), backend: "hosted" };
+    await s.createApp(second);
+    const target: App = { ...newApp(b.client.id, null, NOW, "store"), backend: "hosted" };
+    await s.createApp(target);
+    const deps = { store: s, now: NOW, secret: SECRET, newLicenseKey: async () => {} };
+    const move = async (app: App, toApp: App) => {
+      const asked = await requestPlanMove(deps, { app, toApp, by: { id: randomUUID(), email: "selin@yallapp.test", name: "Selin" } });
+      if (!asked.ok) throw new Error(asked.reason);
+      const approved = await approveMove(deps, asked.request, "owner");
+      if (!approved.ok) throw new Error(approved.reason);
+      const done = await performPlanMove(deps, approved.request);
+      if (!done.ok) throw new Error(done.note);
+      return done;
+    };
+
+    // Within the account: the plan, the add-on and what renews each are the other app's now, and nothing stops.
+    expect((await move(source.app, second)).renewals).toEqual({ stopped: [], failed: [] });
+    for (const r of Object.values(await source.kept())) expect(r).toMatchObject({ clientId: a.client.id, appId: second.id, status: "active", cancelAtPeriodEnd: false });
+    expect((await source.kept()).plan.stopAskedAt ?? null).toBeNull();
+    expect(await s.listAppAddons({ appId: second.id })).toMatchObject([{ id: source.addon.id, clientId: a.client.id }]);
+
+    // To another account: the plan and the add-on go, what renewed them stays with the account that paid, asked to stop.
+    expect((await move(second, target)).renewals.failed).toHaveLength(2);
+    for (const r of Object.values(await source.kept())) expect(r).toMatchObject({ clientId: a.client.id, appId: second.id, stopAskedAt: NOW });
+    expect(await s.getLicenseForApp(b.client.id, target.id)).toMatchObject({ plan: "growth" });
+    expect(await s.listAppAddons({ appId: target.id })).toMatchObject([{ id: source.addon.id, clientId: b.client.id }]);
+    expect(await s.listYallappSubscriptions({ appId: target.id, limit: 10 })).toEqual([]);
+    failed.mockRestore();
+  });
+
+  it("291.12 an app that moves without its plan: what renews the plan goes to the record left behind, asked to stop", async () => {
+    const failed = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const s = store();
+    const a = await account("Omar Haddad");
+    const b = await account("Lina Farouk");
+    const source = await renewingShop(a.client.id);
+    const deps: PerformDeps = { store: s, now: NOW, secret: SECRET, copyBlob: null };
+    const asked = await requestAppMove(deps, { app: source.app, toClientId: b.client.id, moveData: true, moveSubscription: false, by: { id: randomUUID(), email: "selin@yallapp.test", name: "Selin" } });
+    if (!asked.ok) throw new Error(asked.reason);
+    const approved = await approveMove(deps, asked.request, "owner");
+    if (!approved.ok) throw new Error(approved.reason);
+    const result = await performMove(deps, approved.request);
+    if (!result.ok) throw new Error(result.note);
+    expect(result.done.renewals.failed).toHaveLength(2);
+    for (const r of Object.values(await source.kept())) expect(r).toMatchObject({ clientId: a.client.id, appId: result.done.archive.id, stopAskedAt: NOW });
+    expect(await s.listAppAddons({ appId: result.done.archive.id })).toMatchObject([{ id: source.addon.id, clientId: a.client.id }]);
+    expect(await s.listAppAddons({ appId: source.app.id })).toEqual([]);
+    failed.mockRestore();
   });
 
   it("keeps one waiting move per app, its tries and its closing once", async () => {

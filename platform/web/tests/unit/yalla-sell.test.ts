@@ -16,7 +16,7 @@ import { planlessPath } from "@/lib/yalla/paths";
 import { applyPaidYalla, giveYallaYear, setYallaRenewal, startYallaPayment } from "@/lib/yalla/payment";
 import { clampYallaDiscount, DEFAULT_YALLA_PRICES, discounted, planYallaDiscount, yallaItemOffer, yallaPriceAsYallapp, yallaPricesOf } from "@/lib/yalla/prices";
 import { fakeKashier } from "./fake-providers";
-import { days, KEY, NOW, setupClient } from "./helpers";
+import { days, KEY, NOW, paidRow, setupClient } from "./helpers";
 
 /** 238 Yalla LMS & theme sold on their own: codes, prices, the offer, the licence answers, paying, releasing a site. */
 
@@ -31,7 +31,7 @@ function siteInfo(code: string, product: "yalla_lms" | "yalla_theme", site = "ht
 /** An account that signed up and never chose a plan (pending), with Yalla bought for it. */
 async function planless(item: "yalla_lms" | "yalla_theme" | "bundle" | null = "bundle") {
   const setup = await setupClient({ activate: false });
-  if (item) await giveYallaYear(setup.store, { clientId: setup.client.id, item, now: NOW, encryptionKey: KEY, payment: { id: "pay-1" } });
+  if (item) await giveYallaYear(setup.store, { clientId: setup.client.id, item, now: NOW, encryptionKey: KEY, payment: await paidRow(setup.store, setup.client.id, "pay-1", { purpose: "yalla" }) });
   const code = await setup.store.getYallaCodeOfClient(setup.client.id);
   return { ...setup, code, plain: code ? revealYallaCode(code, KEY) : null };
 }
@@ -310,7 +310,7 @@ describe("238 paying", () => {
 
   it("renews from the end of the running year, and a cancelled renewal still runs to its end", async () => {
     const { store, client } = await planless("yalla_lms");
-    await giveYallaYear(store, { clientId: client.id, item: "yalla_lms", now: days(100), encryptionKey: KEY, payment: { id: "pay-2" } });
+    await giveYallaYear(store, { clientId: client.id, item: "yalla_lms", now: days(100), encryptionKey: KEY, payment: await paidRow(store, client.id, "pay-2", { purpose: "yalla" }) });
     const [lms] = await store.listYallaEntitlements({ clientId: client.id });
     expect(lms!.activeUntil.toISOString().slice(0, 10)).toBe("2028-10-12");
     expect(await setYallaRenewal(store, client.id, "yalla_lms", false, NOW)).toBe(true);

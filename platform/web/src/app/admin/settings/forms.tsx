@@ -7,6 +7,9 @@ import {
   saveFawaterkSettingAction,
   saveIyzicoSettingAction,
   saveKashierSettingAction,
+  savePaymentTestersAction,
+  savePaypalSettingAction,
+  saveStripeSettingAction,
   checkMediaGateAction,
   savePlanBillingAction,
   savePublishingSettingAction,
@@ -266,11 +269,29 @@ export function IyzicoSettingForm({ sandbox }: { sandbox: boolean }) {
 }
 
 /** 52 The gateway for Yallapp's own plans and add-ons, and the pound-to-dollar rate for their dollar prices. */
-export function PlanBillingForm({ provider, rate }: { provider: "iyzico" | "kashier" | "fawaterk"; rate: string }) {
+export function PlanBillingForm({ provider, rate, methods }: { provider: "iyzico" | "kashier" | "fawaterk"; rate: string; methods: string[] }) {
   const [state, action] = useActionState(savePlanBillingAction, initialFormState);
+  // 291.3 The ways clients choose from at checkout, as sent last or as saved.
+  const chosen = state.values?.methods !== undefined ? state.values.methods.split(",") : methods;
   return (
     <form action={action} noValidate className="flex flex-col gap-4">
       <FormMessage message={state.message} ok={state.ok} />
+      <fieldset className="m-0 flex flex-col gap-2 border-0 p-0" aria-describedby={state.errors?.methods ? "f-methods-error" : undefined}>
+        <legend className="mb-1 text-sm font-semibold">Clients choose from</legend>
+        <label className="flex cursor-pointer items-center gap-2 text-[15px]">
+          <input type="checkbox" name="methods" value="stripe" defaultChecked={chosen.includes("stripe")} className="h-4 w-4 accent-midnight" />
+          Card through Stripe, in US dollars (renews on its own each period)
+        </label>
+        <label className="flex cursor-pointer items-center gap-2 text-[15px]">
+          <input type="checkbox" name="methods" value="paypal" defaultChecked={chosen.includes("paypal")} className="h-4 w-4 accent-midnight" />
+          PayPal, in US dollars (monthly and yearly renew on their own)
+        </label>
+        <label className="flex cursor-pointer items-center gap-2 text-[15px]">
+          <input type="checkbox" name="methods" value="local" defaultChecked={chosen.includes("local") || chosen.includes(provider)} className="h-4 w-4 accent-midnight" />
+          Kashier, Fawaterk or iyzico, as chosen below (paid by hand each period)
+        </label>
+        <FieldError id="f-methods-error" error={state.errors?.methods} />
+      </fieldset>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
           <label htmlFor="f-plan-provider" className="text-sm font-semibold">
@@ -344,8 +365,116 @@ export function FawaterkSettingForm({ sandbox }: { sandbox: boolean }) {
   );
 }
 
+/** 291.12 Keys that weren't saved, as they don't know what clients renew now (lib/billing/renewal-keys.ts): the tick that saves them all the same, shown only then. */
+function ChangeAnyway({ id, error }: { id: string; error?: string }) {
+  if (!error) return null;
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label className="flex cursor-pointer items-center gap-2 text-[15px]">
+        <input type="checkbox" name="anyway" aria-describedby={`${id}-error`} className="h-4 w-4 accent-midnight" />
+        Change it anyway
+      </label>
+      <FieldError id={`${id}-error`} error={error} />
+    </div>
+  );
+}
+
+/** 291.3 Yallapp's own Stripe account: the secret key (its mode from the key) and the webhook endpoint's signing secret. */
+export function StripeSettingForm({ saved }: { saved: boolean }) {
+  const [state, action] = useActionState(saveStripeSettingAction, initialFormState);
+  return (
+    <form action={action} noValidate className="flex flex-col gap-4">
+      <FormMessage message={state.message} ok={state.ok} />
+      <Field id="f-stripe-secretKey" label="Secret key" name="secretKey" type="password" autoComplete="off" placeholder="sk_live_… or sk_test_…" hint="Test keys (sk_test_…) take test payments only." error={state.errors?.secretKey} />
+      <Field
+        id="f-stripe-webhookSecret"
+        label="Webhook signing secret"
+        name="webhookSecret"
+        type="password"
+        autoComplete="off"
+        placeholder="whsec_…"
+        hint={saved ? "Leave it empty to keep the one saved. A key of the other mode (test or live) or of another account needs its own." : "From the webhook endpoint above, in the same mode as the key."}
+        error={state.errors?.webhookSecret}
+      />
+      <ChangeAnyway id="f-stripe-anyway" error={state.errors?.anyway} />
+      <div className="flex justify-end">
+        <SubmitButton className="h-10" pendingText="Checking…">
+          Save keys
+        </SubmitButton>
+      </div>
+    </form>
+  );
+}
+
+/** 291.3 Yallapp's own PayPal REST app: client ID, secret, sandbox, and the webhook's ID. */
+export function PaypalSettingForm({ clientId, sandbox, webhookId }: { clientId: string; sandbox: boolean; webhookId: string }) {
+  const [state, action] = useActionState(savePaypalSettingAction, initialFormState);
+  return (
+    <form action={action} noValidate className="flex flex-col gap-4">
+      <FormMessage message={state.message} ok={state.ok} />
+      <Field id="f-paypal-clientId" label="Client ID" name="clientId" autoComplete="off" defaultValue={state.values?.clientId ?? clientId} error={state.errors?.clientId} />
+      <Field id="f-paypal-secret" label="Secret" name="secret" type="password" autoComplete="off" error={state.errors?.secret} />
+      <Field
+        id="f-paypal-webhookId"
+        label="Webhook ID"
+        name="webhookId"
+        autoComplete="off"
+        defaultValue={state.values?.webhookId ?? webhookId}
+        hint="Shown next to the webhook on the app's page in PayPal. Without it, renewals are found by the hourly check only."
+        error={state.errors?.webhookId}
+      />
+      <label className="flex cursor-pointer items-center gap-2 text-[15px]">
+        <input type="checkbox" name="sandbox" defaultChecked={state.values ? state.values.sandbox === "on" : sandbox} className="h-4 w-4 accent-midnight" />
+        Sandbox app (test payments)
+      </label>
+      <ChangeAnyway id="f-paypal-anyway" error={state.errors?.anyway} />
+      <div className="flex justify-end">
+        <SubmitButton className="h-10" pendingText="Checking…">
+          Save keys
+        </SubmitButton>
+      </div>
+    </form>
+  );
+}
+
+/** 291.12 Who can pay while an account above has test keys. */
+export function PaymentTestersForm({ emails }: { emails: string[] }) {
+  const [state, action] = useActionState(savePaymentTestersAction, initialFormState);
+  const error = state.errors?.emails;
+  return (
+    <form action={action} noValidate className="flex flex-col gap-4">
+      <FormMessage message={state.message} ok={state.ok} />
+      <div className="flex min-w-0 flex-col gap-1.5">
+        <label htmlFor="f-testers-emails" className="text-sm font-semibold">
+          Emails these accounts sign in with
+        </label>
+        <textarea
+          id="f-testers-emails"
+          name="emails"
+          rows={3}
+          spellCheck={false}
+          autoCapitalize="off"
+          className="input min-h-[92px] py-2.5"
+          defaultValue={state.values?.emails ?? emails.join("\n")}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={`f-testers-emails-hint${error ? " f-testers-emails-error" : ""}`}
+        />
+        <p id="f-testers-emails-hint" className="m-0 text-[13px] text-muted">
+          One a line. Leave it empty so nobody can.
+        </p>
+        <FieldError id="f-testers-emails-error" error={error} />
+      </div>
+      <div className="flex justify-end">
+        <SubmitButton className="h-10" pendingText="Saving…">
+          Save accounts
+        </SubmitButton>
+      </div>
+    </form>
+  );
+}
+
 /** 37 "Test connection" with the saved keys: a call that changes nothing. */
-export function TestPaymentAccountForm({ provider }: { provider: "iyzico" | "kashier" | "fawaterk" }) {
+export function TestPaymentAccountForm({ provider }: { provider: "iyzico" | "kashier" | "fawaterk" | "stripe" | "paypal" }) {
   const [state, action] = useActionState(testPaymentAccountAction, initialFormState);
   return (
     <form action={action} className="flex flex-wrap items-center justify-end gap-3">

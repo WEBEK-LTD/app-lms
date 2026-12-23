@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { newApp } from "@/lib/app/setup";
 import { recordBankTransfer } from "@/lib/billing/bank-transfer";
+import { finishPlanPayment, type DeliveryDeps } from "@/lib/billing/plan-payment";
 import { paidWith, planReceiptRows } from "@/lib/billing/receipt";
 import { DEFAULT_CONTACT } from "@/lib/contact";
 import type { App, PlanPayment } from "@/lib/data/types";
@@ -22,12 +23,19 @@ async function twoApps() {
   return { ...setup, first, second };
 }
 
+/** Recorded and given at once. */
+async function recorded(store: DeliveryDeps["store"], input: Parameters<typeof recordBankTransfer>[1]) {
+  const { payment, outcome } = await recordBankTransfer({ store, now: NOW, encryptionKey: KEY }, input);
+  expect(outcome!.payment).toEqual(payment);
+  return outcome!;
+}
+
 const transfer = { plan: "growth" as const, months: 12 as const, amountCents: 1_500_000, currency: "EGP" as const, reference: "  FT2610261234  ", recordedBy: "team@yallapp.test" };
 
 describe("a bank transfer the team records", () => {
   it("is a paid invoice that activates an app not activated yet, for the period it pays", async () => {
     const { store, client, first, second } = await twoApps();
-    const outcome = await recordBankTransfer(store, { ...transfer, client, app: second }, KEY, NOW);
+    const outcome = await recorded(store, { ...transfer, client, app: second });
     expect(outcome.payment).toMatchObject({
       clientId: client.id,
       appId: second.id,
@@ -55,7 +63,7 @@ describe("a bank transfer the team records", () => {
   it("extends a running plan from its end, like a card payment", async () => {
     const { store, client, first } = await twoApps();
     const before = await store.getLicenseForApp(client.id, first.id);
-    const outcome = await recordBankTransfer(store, { ...transfer, plan: "pro", client, app: first }, KEY, NOW);
+    const outcome = await recorded(store, { ...transfer, plan: "pro", client, app: first });
     expect(outcome.activation.created).toBe(false);
     expect(outcome.change.kind).toBe("renew");
     expect(outcome.activeUntil.getTime()).toBeGreaterThan(before!.expiresAt!.getTime());
@@ -63,16 +71,37 @@ describe("a bank transfer the team records", () => {
 
   it("before the account's first app, activates the account for the app they make first", async () => {
     const { store, client } = await setupClient({ activate: false });
-    const outcome = await recordBankTransfer(store, { ...transfer, client, app: null }, KEY, NOW);
+    const outcome = await recorded(store, { ...transfer, client, app: null });
     expect(outcome.payment.appId).toBeNull();
     expect(outcome.activation.created).toBe(true);
     expect((await store.getLicenseForApp(client.id, null))?.plan).toBe("growth");
     expect((await store.getClientById(client.id))?.status).toBe("active");
   });
 
+  it("291.12 is kept when its plan can't be given at once: tried again on its own, never recorded twice", async () => {
+    const { store, client, second } = await twoApps();
+    const give = store.giveLicenseTime.bind(store);
+    store.giveLicenseTime = async () => {
+      throw new Error("The database stopped answering");
+    };
+    const { payment, outcome } = await recordBankTransfer({ store, now: NOW, encryptionKey: KEY }, { ...transfer, client, app: second });
+    expect(outcome).toBeNull();
+    expect(payment).toMatchObject({ status: "paid", method: "bank_transfer", appId: second.id });
+    expect(await store.listPlanPayments({ clientId: client.id, limit: 5 })).toMatchObject([{ id: payment.id, undeliveredSince: NOW }]);
+    expect(await store.getLicenseForApp(client.id, second.id)).toBeNull();
+    // The frequent job goes on with it.
+    store.giveLicenseTime = give;
+    const later = new Date(NOW.getTime() + 10 * 60_000);
+    const [kept] = await store.listPlanPayments({ clientId: client.id, limit: 1 });
+    const given = await finishPlanPayment({ store, account: null, now: later, payment: kept!, encryptionKey: KEY });
+    expect(given.kind).toBe("paid");
+    expect(await store.getLicenseForApp(client.id, second.id)).toMatchObject({ plan: "growth" });
+    expect((await store.listPlanPayments({ clientId: client.id, limit: 5 })).map((p) => p.undeliveredSince ?? null)).toEqual([null]);
+  });
+
   it("needs an amount", async () => {
     const { store, client, second } = await twoApps();
-    await expect(recordBankTransfer(store, { ...transfer, amountCents: 0, client, app: second }, KEY, NOW)).rejects.toThrow();
+    await expect(recorded(store, { ...transfer, amountCents: 0, client, app: second })).rejects.toThrow();
   });
 });
 

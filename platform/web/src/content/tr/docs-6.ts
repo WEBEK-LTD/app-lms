@@ -226,7 +226,7 @@ Uygulama tek seferlik bağış alır. Aylık bağışlar için abonelikte kayıt
   },
   "plans-and-billing": {
     title: "Planlar, faturalandırma ve kuponlar",
-    description: "Starter, Growth, Pro ve Business planları, plan değiştirme, kartla ödeme, kuponlar, yenilemeler ve iadeler.",
+    description: "Starter, Growth, Pro ve Business planları, plan değiştirme, kartla veya PayPal ile ödeme, kuponlar, yenilemeler ve iadeler.",
     body: `Her uygulamanın kendi planı vardır. Her plan Android uygulamanızı, anlık bildirimleri, kendi markanızı ve dokümantasyonu içerir.
 
 Uygulamanızın **Paket** sayfasındaki **Neye ödüyorsunuz** bölümü, uygulamanın paketini ve fiyatını, bu uygulamanın paket sınırlarından ne kadarını kullandığını (uygulama kullanıcıları, diller, medya alanı), analitiğin ne kadar saklandığını, paketin neleri içerdiğini ve geri kalanının hangi pakette olduğunu gösterir. Birden fazla uygulamanız varsa her birini paketi, fiyatı ve bitiş tarihiyle listeler.
@@ -248,25 +248,27 @@ Bu dört plan normal uygulamalar içindir. Yallapp Studio'da yapılan projeler b
 
 ## Plan değiştirme
 
-**Lisans ve eklenti**'de (WordPress sitesi olmayan uygulamalarda adı **Paket**'tir) mevcut uygulama için başka bir plan seçin. Daha yüksek bir plan hemen başlar, kartla ödenir ve mevcut planınızda kalan günler hesabınıza yansıtılır. Daha düşük bir plan ödenmiş döneminiz bittiğinde başlar ve o zamana kadar mevcut planınızı koruyabilirsiniz.
+**Lisans ve eklenti**'de (WordPress sitesi olmayan uygulamalarda adı **Paket**'tir) mevcut uygulama için başka bir plan seçin. Daha yüksek bir plan hemen başlar, kartla ödenir ve mevcut planınızda kalan günler hesabınıza yansıtılır. Daha düşük bir plan ödenmiş döneminiz bittiğinde başlar; onu ödemediğiniz sürece mevcut planınızı koruyabilirsiniz. Ödendikten sonra gününde başlar: mevcut planınızda daha uzun kalmak için o planı yeniden ödeyin, daha düşük plan ondan sonra tüm süresiyle başlar. Mevcut planınız kendiliğinden yenileniyorsa daha düşük bir plan seçmek bu yenilemeyi durdurur: daha düşük planı en geç başlayacağı gün ödeyin, yoksa uygulama siz ödeyene kadar duraklatılır.
 
 ## Hatırlatmalar
 
 Bir uygulamanın planı bitmeden 7 gün ve 1 gün önce ve bittiği gün, kartla yenileme bağlantısıyla birlikte size e-posta göndeririz ve panelinizde bir uyarı gösteririz. Bir uygulama, uygulama kullanıcısı sınırına yaklaştığında veya ulaştığında da sizi bilgilendiririz.
 
-## Kartla ödeme
+## Kartla veya PayPal ile ödeme
 
-Fiyatlar gösterildiğinde, ödeme sağlayıcımız Kashier'in güvenli sayfasında ödersiniz: hesabınız etkinleşmeden önce bekleme sayfasında, yenilemek için de **Lisans ve eklenti**'de (veya **Paket**'te). Planınızı seçin, fatura şehrinizi ve adresinizi girin ve ödeyin. Ödeme onaylandığında bir e-posta alırsınız; her ödemenin makbuzu aynı sayfada **Ödemeler** altında yer alır. Ödemenizi WhatsApp'tan ekibimizle de ayarlayabilirsiniz.
+Fiyatlar gösterildiğinde, hesabınız etkinleşmeden önce bekleme sayfasında, yenilemek için de **Lisans ve eklenti**'de (veya **Paket**'te) ödersiniz. Planınızı ve ödeme yönteminizi seçin: ABD doları olarak Stripe üzerinden kartla veya PayPal ile. Fatura şehrinizi ve adresinizi girin ve sağlayıcının güvenli sayfasında ödeyin. Ödeme onaylandığında bir e-posta alırsınız; her ödemenin makbuzu aynı sayfada **Ödemeler** altında yer alır. Ödemenizi WhatsApp'tan ekibimizle de ayarlayabilirsiniz.
 
-Fiyatlar Mısır'da Mısır lirası, diğer her yerde ABD doları olarak gösterilir. Her kartla ödeme Mısır lirası olarak tahsil edilir: Mısır dışında form örneğin "EGP 1,500 tahsil edilecek (yaklaşık $30)" der ve bankanız tutarı kendi kuruyla çevirir. Makbuz, lira olarak tahsil edilen tutarı gösterir.
+Fiyatlar ABD dolarıdır. Günün kuruyla başka bir para biriminde yaklaşık fiyatı görmek için onu fiyatlar sayfasında veya panelinizde seçin: tahsilat yine ABD doları olarak yapılır ve Stripe ödeme sırasında tutarı kendi para biriminizde gösterebilir. Makbuz tahsil edilen tutarı gösterir.
 
 ## Kuponlar
 
-Bir kupon kodunuz mu var? Kartla ödeme formuna girin ve **Uygula**'yı seçin. Fiyat siz ödemeden önce güncellenir. Bir kupon bazı planlarla, tarihlerle veya ilk ödemeyle sınırlı olabilir.
+Bir kupon kodunuz mu var? Kartla ödeme formuna girin ve **Uygula**'yı seçin. Fiyat siz ödemeden önce güncellenir. Bir kupon bazı planlarla, tarihlerle veya ilk ödemeyle sınırlı olabilir. Kuponla yapılan bir ödeme tek bir dönemi kapsar: kendiliğinden yenilenmez.
 
 ## Yenilemeler
 
-Bir ödeme, süresini mevcut planınızın sonuna ekler; böylece erken yenilediğinizde hiçbir gün kaybolmaz. Plan yenilenmezse lisansınız etkin olmaktan çıkar ve yeni derlemeler durur.
+Kartla ödenen bir plan, siz durdurana kadar her dönemin sonunda (1, 6, 12, 24 veya 36 ay) kendiliğinden yenilenir. PayPal'da aylık ve yıllık planlar kendiliğinden yenilenir; diğer dönemler bir kez ödenir. Ömür boyu plan ve kuponla yapılan ödeme kendiliğinden yenilenmez. **Lisans ve eklenti**'de (veya **Paket**'te) **Kendiliğinden yenilenenler** altında her birinin ne zaman ve hangi tutarla yenileneceğini, **Yenilemeyi durdur** ve kartla ödenenlerde **Kartı değiştir** ile birlikte görürsünüz. Durdurduğunuzda başka bir ücret alınmaz ve plan ödediğiniz sürenin sonuna kadar devam eder. 12, 24 veya 36 aylık bir plan ya da eklenti yenilenmeden 7 gün önce size e-posta göndeririz. Bir yenileme gerçekleşmezse ödemeniz için bir bağlantıyla size e-posta göndeririz.
+
+Bir ödeme, süresini mevcut planınızın sonuna ekler; böylece erken yenilediğinizde hiçbir gün kaybolmaz. O plan kendiliğinden yenileniyorsa ödemeniz yenilemesinin yerini alır ve hiçbir şey iki kez tahsil edilmez. Plan yenilenmezse lisansınız etkin olmaktan çıkar ve yeni derlemeler durur.
 
 ## İadeler
 

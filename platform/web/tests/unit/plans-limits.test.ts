@@ -145,7 +145,7 @@ describe("13.3 plan changes", () => {
     await setup.store.createApp(app);
     await scheduleDowngrade(setup.store, setup.license!, "starter", NOW);
     const coupon = { ok: true as const, coupon: { id: "c1", code: "FREE" } as never, fullCents: 0, discountCents: 0, amountCents: 0 };
-    const outcome = await activateWithFreeCoupon({ store: setup.store, client: setup.client, app, plan: PLAN_INFO.pro, coupon, charged: { cents: 0, currency: "EGP" }, encryptionKey: KEY, now: NOW });
+    const outcome = (await activateWithFreeCoupon({ store: setup.store, client: setup.client, app, plan: PLAN_INFO.pro, coupon, charged: { cents: 0, currency: "EGP" }, encryptionKey: KEY, now: NOW }))!;
     expect(outcome.change).toMatchObject({ kind: "upgrade", plan: "pro", creditDays: 50 });
     const license = (await setup.store.getLicenseForApp(setup.client.id, app.id))!;
     expect(license).toMatchObject({ plan: "pro", nextPlan: null });

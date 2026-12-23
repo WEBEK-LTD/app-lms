@@ -230,6 +230,8 @@ export interface EngageStore {
   /** Marks a pending order paid or failed; null when it wasn't pending (settled once). */
   settleOrder(id: string, input: { status: "paid" | "failed"; at: Date; providerRef?: string | null }): Promise<CourseOrder | null>;
   setOrderRef(id: string, providerRef: string): Promise<void>;
+  /** 291.12 Orders still pending that reached the gateway (they have its reference), started between two times; oldest first. */
+  listPendingOrders(input: { startedAfter: Date; startedBefore: Date }): Promise<CourseOrder[]>;
 }
 
 const clone = <T>(v: T): T => structuredClone(v);
@@ -494,5 +496,11 @@ export class MemoryEngageStore implements EngageStore {
   async setOrderRef(id: string, providerRef: string) {
     const o = this.orders.get(id);
     if (o) o.providerRef = providerRef;
+  }
+  async listPendingOrders(input: { startedAfter: Date; startedBefore: Date }) {
+    return [...this.orders.values()]
+      .filter((o) => o.status === "pending" && o.providerRef !== null && o.createdAt >= input.startedAfter && o.createdAt <= input.startedBefore)
+      .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime() || a.id.localeCompare(b.id))
+      .map(clone);
   }
 }

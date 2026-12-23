@@ -65,7 +65,7 @@ describe("several apps in the memory store", () => {
 
   it("gives the license and payments made before the first app to that app, and nothing to the next ones", async () => {
     const setup = await setupClient({ activate: false });
-    const free = await activateWithFreeCoupon({
+    const free = (await activateWithFreeCoupon({
       store: setup.store,
       client: setup.client,
       plan: PLANS.starter,
@@ -73,7 +73,7 @@ describe("several apps in the memory store", () => {
       charged: EGP_300,
       encryptionKey: KEY,
       now: NOW,
-    });
+    }))!;
     expect(free.payment.appId).toBeNull();
     expect(free.activation.license.appId).toBeNull();
     expect(await setup.store.getLicenseForApp(setup.client.id, null)).toMatchObject({ id: free.activation.license.id });

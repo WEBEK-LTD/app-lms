@@ -78,13 +78,17 @@ async function priceBusiness(lifetime: boolean) {
   const plan = admin.locator(`section[aria-labelledby="h-${STUDIO}"]`);
   await plan.getByLabel("Name", { exact: true }).first().fill("Business");
   await plan.getByLabel("A price").check();
+  // 291.1 Dollars first; the pounds as before.
+  await plan.getByLabel("Price in USD").fill("20");
   await plan.getByLabel("Price in EGP").fill("1000");
   await plan.getByLabel("Offer 6 months").uncheck();
   await plan.getByLabel("Offer 1 year").check();
-  await plan.getByLabel("EGP for 1 year", { exact: true }).fill("10000");
+  await plan.getByLabel("USD for 1 year", { exact: true }).fill("200");
+  await plan.getByLabel("EGP for 1 year (optional)", { exact: true }).fill("10000");
   if (lifetime) {
     await plan.getByLabel("Offer lifetime").check();
-    await plan.getByLabel("EGP for lifetime", { exact: true }).fill("50000");
+    await plan.getByLabel("USD for lifetime", { exact: true }).fill("1000");
+    await plan.getByLabel("EGP for lifetime (optional)", { exact: true }).fill("50000");
   } else {
     await plan.getByLabel("Offer lifetime").uncheck();
   }
@@ -153,10 +157,11 @@ test("the page shows only the yearly choice until lifetime is priced, then both,
   await expect(page.locator("[data-choices]")).toHaveAttribute("data-choices", "12 lifetime");
   const yearly = page.locator('[data-choice="12"]');
   const lifetime = page.locator('[data-choice="lifetime"]');
-  await expect(yearly).toContainText(/EGP\s10,000/);
-  await expect(yearly.locator(".ny-choice-amount")).toHaveText(/EGP\s8,000/);
+  // 291.2 In dollars, Egypt included (the checkout on Kashier charges the pounds).
+  await expect(yearly).toContainText("$200");
+  await expect(yearly.locator(".ny-choice-amount")).toHaveText("$160");
   await expect(yearly.locator("[data-coupon-code]")).toContainText("NEWYEAR20");
-  await expect(lifetime.locator(".ny-choice-amount")).toHaveText(/EGP\s30,000/);
+  await expect(lifetime.locator(".ny-choice-amount")).toHaveText("$600");
   await expect(lifetime.locator("[data-coupon-code]")).toContainText("NEWYEAR40");
   // The bundle: the website with webek.org, said plainly.
   const website = page.locator("#website");
@@ -177,7 +182,7 @@ test("the page shows only the yearly choice until lifetime is priced, then both,
   const savings = page.locator("#savings");
   await expect(savings.locator("[data-savings]")).toHaveCount(2);
   const yearSaves = savings.locator('[data-savings="12"]');
-  await expect(yearSaves).toContainText(/The code's discount\s*EGP\s2,000/);
+  await expect(yearSaves).toContainText(/The code's discount\s*\$40/);
   await expect(yearSaves).toContainText("WABEK Business, 1 year");
   await expect(yearSaves).toContainText("The website by webek.org, 1 year");
   await expect(savings).toContainText("$1,908 a year (waabek.com)");
@@ -191,7 +196,7 @@ test("the page shows only the yearly choice until lifetime is priced, then both,
   await expect(page.locator("main [data-choice]")).toHaveCount(2);
   const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
   expect(ld.join("")).toContain('"FAQPage"');
-  expect(ld.join("")).toContain('"price":"8000.00"');
+  expect(ld.join("")).toContain('"price":"160.00"');
   // 253 While the offer is on, one plan only: no link to the plans, only "See the offer choices" (hero and closing).
   await expect(page.locator("[data-plan-pricing]")).toHaveCount(0);
   await expect(page.locator('main a[href*="/pricing"]')).toHaveCount(0);

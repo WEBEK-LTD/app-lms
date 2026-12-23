@@ -18,10 +18,13 @@ import { checkTestCode, OTP_TEST_TTL_SECONDS, sendTestCode, type OtpTestTicket }
 import { parseAnyPhone } from "@/lib/hosted/phone";
 import { checkIyzicoKeys } from "@/lib/payments/iyzico";
 import { validKashierMerchantId } from "@/lib/payments/kashier";
-import { checkAccount, isYallappProvider, PROVIDER_NAME } from "@/lib/payments/provider";
+import { checkAccount, isYallappLocalProvider, isYallappProvider, PROVIDER_NAME } from "@/lib/payments/provider";
+import { stripeTestKey, validStripeKey, validStripeWebhookSecret } from "@/lib/payments/stripe-keys";
 import { readRate } from "@/lib/billing/prices";
+import { readDollarsFirst } from "@/lib/billing/dollars-first";
 import { PERIOD_KEYS, periodOfMonths, type PeriodMonths } from "@/lib/billing/periods";
 import { cardPlans } from "@/lib/billing/plan-payment";
+import { keysRefusal, realRenewals } from "@/lib/billing/renewal-keys";
 import {
   isAddedPlan,
   isIncludedFeature,
@@ -47,6 +50,7 @@ import {
   type SupportLevel,
 } from "@/lib/plans";
 import { hitRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
+import { readPaymentTesters } from "@/lib/settings/payment-testers";
 import { validTilesUrl } from "@/lib/delivery/settings";
 import { parseCourierHubSetting } from "@/lib/courier-hub/review";
 import { serverUrlOf } from "@/lib/taxi/settings";
@@ -54,9 +58,10 @@ import { refreshPlanSitesSoon } from "@/lib/license/refresh-soon";
 import { keepYallaFeatures } from "@/lib/yalla/rules";
 import { planHighlights, type HighlightLang } from "@/lib/plan-highlights";
 import { savePlanAvailabilityAction } from "./admin-switches";
+import { packOffers } from "@/lib/media/packs";
 import { checkMediaGate, gateRequest } from "@/lib/media/check";
 import { getMediaStorage, localMediaDisk } from "@/lib/media/storage";
-import { clearPlatformSettingsCache, encryptSetting, getPlans, platformSetting, resolvedOtpSenderConfig, yallappAccountFor } from "@/lib/settings/platform";
+import { clearPlatformSettingsCache, encryptSetting, getPlans, platformSetting, resolvedOtpSenderConfig, yallappAccountFor, yallappBilling } from "@/lib/settings/platform";
 import { hasPixels, parseAdPixels, publicPixels } from "@/lib/ads/pixels";
 
 const str = (formData: FormData, name: string) => String(formData.get(name) ?? "").trim();
@@ -68,6 +73,10 @@ const SETTING_LABELS: Partial<Record<PlatformSettingKey, string>> = {
   iyzico: "Yallapp's iyzico account",
   kashier: "Yallapp's Kashier account",
   fawaterk: "Yallapp's Fawaterk account",
+  stripe: "Yallapp's Stripe account",
+  paypal: "Yallapp's PayPal account",
+  paypalPlans: "Yallapp's PayPal plans",
+  paymentTesters: "accounts that can pay with test keys",
   paymentProvider: "payment provider",
   billing: "plan payments and exchange rate",
   marketplace: "marketplace commission",
@@ -112,7 +121,7 @@ async function save<K extends PlatformSettingKey>(
 export async function resetPlatformSettingAction(formData: FormData): Promise<void> {
   const key = String(formData.get("key")) as PlatformSettingKey;
   // 37 Yallapp's payment accounts and its provider choice are payments settings too.
-  const payments = ["iyzico", "kashier", "fawaterk", "paymentProvider", "marketplace"].includes(key);
+  const payments = ["iyzico", "kashier", "fawaterk", "stripe", "paypal", "paymentProvider", "marketplace"].includes(key);
   const admin = await requireAdmin(payments ? "payments.manage" : "settings.edit");
   if (key === "otp" || key === "smtp" || payments) await save(key, null, admin);
   if (key === "contact") {
@@ -359,6 +368,114 @@ export async function saveFawaterkSettingAction(_: FormState, formData: FormData
   return { ok: true, message: accepted ? "Fawaterk account saved." : "Saved. Fawaterk couldn't be reached to check the key." };
 }
 
+/**
+ * 291.3 Yallapp's own Stripe account: the secret key (test or live, from the
+ * key) and the signing secret of the webhook endpoint for its renewals. An
+ * empty signing secret keeps the one saved, 291.12 unless it was the other
+ * mode's, or another account's: each has an endpoint, and a secret, of its
+ * own. Keys that don't know what clients renew now
+ * (lib/billing/renewal-keys.ts) are saved only when the team ticks "Change it
+ * anyway", which the log says.
+ */
+export async function saveStripeSettingAction(_: FormState, formData: FormData): Promise<FormState> {
+  const admin = await requireAdmin("payments.manage");
+  const secretKey = pastedKey(formData, "secretKey");
+  const webhookSecret = str(formData, "webhookSecret");
+  const errors: Record<string, string> = {};
+  if (!secretKey || !validStripeKey(secretKey)) errors.secretKey = "Paste the secret key, starting with sk_live_ or sk_test_ (or a restricted key, rk_…).";
+  if (webhookSecret && !validStripeWebhookSecret(webhookSecret)) errors.webhookSecret = "Paste the endpoint's signing secret, starting with whsec_.";
+  if (Object.keys(errors).length) return { errors };
+  const sandbox = stripeTestKey(secretKey!);
+  const account = { provider: "stripe" as const, keys: { secretKey: secretKey!, sandbox } };
+  const accepted = await checkAccount(account, { urls: paymentApiUrls() });
+  if (accepted === false) return { errors: { secretKey: `Stripe didn't accept this ${sandbox ? "test" : "live"} key.` } };
+  const key = encryptionKey();
+  const store = await getStore();
+  const refusal = await keysRefusal({ store, encryptionKey: key, urls: paymentApiUrls() }, account);
+  if (refusal && formData.get("anyway") !== "on") return { message: refusal, errors: { anyway: "To save them all the same, paste them again and tick this." } };
+  const saved = await platformSetting(store, "stripe", { fresh: true });
+  const otherMode = Boolean(saved && saved.value.sandbox !== sandbox);
+  const kept = otherMode || refusal ? null : (saved?.value.webhookSecretEncrypted ?? null);
+  const before = kept && !webhookSecret ? await yallappAccountFor(store, "stripe", key).catch(() => null) : null;
+  // Another key than the one saved, and no renewal that shows it's the same account's.
+  const maybeOther = before?.provider === "stripe" && before.keys.secretKey !== secretKey && !(await realRenewals(store)).some((s) => s.provider === "stripe");
+  await save(
+    "stripe",
+    {
+      secretKeyEncrypted: encryptSetting("stripe", secretKey!, key),
+      webhookSecretEncrypted: webhookSecret ? encryptSetting("stripe", webhookSecret, key) : kept,
+      sandbox,
+    },
+    admin,
+    refusal ? { summary: "Saved the Yallapp's Stripe account setting anyway: the keys don't know the automatic renewals going now" } : {},
+  );
+  const noSecret =
+    webhookSecret || kept
+      ? maybeOther
+        ? " The webhook's signing secret saved before is kept: if this key is another Stripe account's, paste that account's too."
+        : ""
+      : `${saved?.value.webhookSecretEncrypted ? ` The signing secret saved ${otherMode ? `was the ${sandbox ? "live" : "test"} webhook's` : "before isn't kept with other keys"}.` : ""} Add the ${sandbox ? "test" : "live"} webhook's signing secret too: without it, renewals are found by the hourly check only.`;
+  return { ok: true, message: `${accepted ? "Stripe account saved" : "Saved. Stripe couldn't be reached to check the key"} (${sandbox ? "test" : "live"} mode).${noSecret}` };
+}
+
+/**
+ * 291.3 Yallapp's own PayPal REST app: client ID and secret (sandbox or
+ * live), and the webhook's ID. An empty webhook ID keeps the one saved,
+ * 291.12 unless it was another app's or the other mode's. Another account's
+ * keys are refused as Stripe's are while clients renew through this one.
+ */
+export async function savePaypalSettingAction(_: FormState, formData: FormData): Promise<FormState> {
+  const admin = await requireAdmin("payments.manage");
+  const clientId = pastedKey(formData, "clientId");
+  const secret = pastedKey(formData, "secret");
+  const webhookId = str(formData, "webhookId");
+  const sandbox = formData.get("sandbox") === "on";
+  const values = { clientId: clientId ?? str(formData, "clientId"), webhookId, sandbox: sandbox ? "on" : "" };
+  const errors: Record<string, string> = {};
+  if (!clientId) errors.clientId = "Paste the app's client ID.";
+  if (!secret) errors.secret = "Paste the app's secret.";
+  if (webhookId && !/^[A-Z0-9]{8,40}$/i.test(webhookId)) errors.webhookId = "Paste the webhook's ID, like 8PT597110X687430LKGECATA.";
+  if (Object.keys(errors).length) return { errors, values };
+  const account = { provider: "paypal" as const, keys: { clientId: clientId!, secret: secret!, sandbox } };
+  const accepted = await checkAccount(account, { urls: paymentApiUrls() });
+  if (accepted === false) return { errors: { secret: `PayPal didn't accept this ${sandbox ? "sandbox" : "live"} client ID and secret.` }, values };
+  const key = encryptionKey();
+  const store = await getStore();
+  const refusal = await keysRefusal({ store, encryptionKey: key, urls: paymentApiUrls() }, account);
+  if (refusal && formData.get("anyway") !== "on") return { message: refusal, errors: { anyway: "To save them all the same, paste the secret again and tick this." }, values };
+  const saved = await platformSetting(store, "paypal", { fresh: true });
+  const otherApp = Boolean(saved && (saved.value.sandbox !== sandbox || saved.value.clientId !== clientId));
+  // The field shows the saved ID: left as it was, it's the other app's.
+  const typed = otherApp && webhookId === saved?.value.webhookId ? "" : webhookId;
+  const keptWebhook = typed || (otherApp ? null : saved?.value.webhookId) || null;
+  await save(
+    "paypal",
+    { clientId: clientId!, secretEncrypted: encryptSetting("paypal", secret!, key), sandbox, webhookId: keptWebhook },
+    admin,
+    refusal ? { summary: "Saved the Yallapp's PayPal account setting anyway: the keys don't know the automatic renewals going now" } : {},
+  );
+  const noWebhook = keptWebhook
+    ? ""
+    : `${otherApp && saved?.value.webhookId ? " The webhook ID saved was the other app's." : ""} Add this app's webhook ID too: without it, renewals are found by the hourly check only.`;
+  return { ok: true, message: `${accepted ? "PayPal account saved" : "Saved. PayPal couldn't be reached to check the keys"}.${noWebhook}`, values: { ...values, webhookId: keptWebhook ?? "" } };
+}
+
+/** 291.12 The accounts that can pay while an account of Yallapp's has test keys: one email a line; empty: nobody. */
+export async function savePaymentTestersAction(_: FormState, formData: FormData): Promise<FormState> {
+  const admin = await requireAdmin("payments.manage");
+  const values = { emails: str(formData, "emails") };
+  const read = readPaymentTesters(values.emails);
+  if (!read.ok) return { errors: { emails: read.error }, values };
+  await save("paymentTesters", read.emails.length ? { emails: read.emails } : null, admin);
+  revalidatePath("/dashboard", "layout");
+  const n = read.emails.length;
+  return {
+    ok: true,
+    message: n ? `Saved. ${n === 1 ? "This account" : `These ${n} accounts`} can pay with test keys.` : "Saved. Nobody can pay with test keys.",
+    values: { emails: read.emails.join("\n") },
+  };
+}
+
 /** 37 "Test connection": a call that changes nothing, with the saved keys of one of Yallapp's accounts. */
 export async function testPaymentAccountAction(_: FormState, formData: FormData): Promise<FormState> {
   await requireAdmin("payments.manage");
@@ -381,27 +498,37 @@ export async function testPaymentAccountAction(_: FormState, formData: FormData)
  */
 export async function savePlanBillingAction(_: FormState, formData: FormData): Promise<FormState> {
   const admin = await requireAdmin("payments.manage");
-  const values = { planProvider: str(formData, "planProvider"), egpPerUsd: str(formData, "egpPerUsd") };
+  // 291.3 The ways clients choose from: Stripe, PayPal and the local gateway ("local").
+  const picked = formData.getAll("methods").map(String).filter((m) => m === "stripe" || m === "paypal" || m === "local");
+  const values = { planProvider: str(formData, "planProvider"), egpPerUsd: str(formData, "egpPerUsd"), methods: picked.join(",") };
   const errors: Record<string, string> = {};
-  if (!isYallappProvider(values.planProvider)) errors.planProvider = "Choose a gateway.";
+  if (!isYallappLocalProvider(values.planProvider)) errors.planProvider = "Choose a gateway.";
+  if (!picked.length) errors.methods = "Choose at least one way to pay.";
   const rate = readRate(values.egpPerUsd);
   if (rate === undefined) errors.egpPerUsd = "Enter how many Egyptian pounds make one US dollar, like 48.5, or leave it empty.";
-  if (Object.keys(errors).length || !isYallappProvider(values.planProvider) || rate === undefined) return { errors, values };
+  if (Object.keys(errors).length || !isYallappLocalProvider(values.planProvider) || rate === undefined) return { errors, values };
   const store = await getStore();
   const provider = values.planProvider;
-  await save("billing", { planProvider: provider, egpPerUsd: rate }, admin);
+  const methods = picked.map((m) => (m === "local" ? provider : m)).filter(isYallappProvider);
+  await save("billing", { planProvider: provider, egpPerUsd: rate, methods }, admin);
   const name = PROVIDER_NAME[provider];
-  const ready = await yallappAccountFor(store, provider, encryptionKey()).catch(() => null);
+  // 291.3 Each chosen way whose account isn't saved yet is left out at checkout.
+  const missing = (await Promise.all(methods.map(async (m) => ((await yallappAccountFor(store, m, encryptionKey()).catch(() => null)) ? null : PROVIDER_NAME[m])))).filter(Boolean);
+  const ready = methods.includes(provider) ? await yallappAccountFor(store, provider, encryptionKey()).catch(() => null) : true;
   const plans = await getPlans(store);
-  // iyzico charges the dollar price: plans without one (by hand or at the rate) can't be paid by card.
-  const unpaid = Object.values(plans).filter((p) => planPriceOf(p) && !cardPlans(plans, provider, rate).some((c) => c.id === p.id)).map((p) => p.name);
+  // iyzico, Stripe and PayPal charge the dollar price: plans none of the chosen ways can charge can't be paid by card.
+  const unpaid = Object.values(plans).filter((p) => planPriceOf(p) && !methods.some((m) => cardPlans(plans, m, rate).some((c) => c.id === p.id))).map((p) => p.name);
   const notes = [
-    ready ? null : `Add Yallapp's ${name} account below: until then, card payments for plans are off.`,
+    ready ? null : `Add Yallapp's ${name} account below: until then, paying through ${name} is off.`,
+    missing.length && missing.some((m) => m !== name) ? `${missing.filter((m) => m !== name).join(" and ")} isn't offered until its account is saved below.` : null,
     unpaid.length ? `${unpaid.join(" and ")} can't be paid by card until they have a dollar price (set the rate, or a dollar price on the Plans page).` : null,
   ].filter(Boolean);
   revalidatePath("/dashboard", "layout");
   await revalidatePlans();
-  return { ok: true, message: `Plans are paid through Yallapp's ${name} account.${notes.length ? ` ${notes.join(" ")}` : ""}`, values };
+  // "Plans are paid through Yallapp's Kashier account." or "… Yallapp's Stripe, PayPal and Kashier accounts."
+  const names = methods.map((m) => PROVIDER_NAME[m]);
+  const offered = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)} accounts` : `${names[0]} account`;
+  return { ok: true, message: `Plans are paid through Yallapp's ${offered}.${notes.length ? ` ${notes.join(" ")}` : ""}`, values };
 }
 
 /** The plan as it is now (defaults with the team's edits), to save a full edit from. */
@@ -445,9 +572,15 @@ const BILLED: Record<string, PeriodMonths> = { "1": 1, "6": 6, "12": 12, "24": 2
 /**
  * A plan's name, texts and price from its form, checked. `emptyHighlights`:
  * "What's included" may be left empty (a Studio plan's is then written from
- * its numbers when it's saved, saveStudioPlanAction).
+ * its numbers when it's saved, saveStudioPlanAction). 291.1 Prices in
+ * dollars first (lib/billing/dollars-first.ts): `before` is the plan as
+ * saved (a price with pounds only may stay as it was), `egpPerUsd` the
+ * team's rate for empty pounds.
  */
-function readPlanTexts(formData: FormData, opts: { emptyHighlights?: boolean } = {}): { values: Record<string, string>; errors: Record<string, string>; texts: PlanTexts } {
+function readPlanTexts(
+  formData: FormData,
+  opts: { emptyHighlights?: boolean; before: PlanInfo; egpPerUsd: number | null },
+): { values: Record<string, string>; errors: Record<string, string>; texts: PlanTexts } {
   const values: Record<string, string> = {};
   for (const name of ["name", "tagline", "highlights", "price", "pricing", "egpPrice", "usdPrice", "months", "badge"]) values[name] = str(formData, name);
   values.featured = formData.get("featured") === "on" ? "on" : "";
@@ -469,18 +602,20 @@ function readPlanTexts(formData: FormData, opts: { emptyHighlights?: boolean } =
     errors.highlights = opts.emptyHighlights ? "Write up to 10 lines, each up to 80 characters, or leave it empty." : "Write 1 to 10 lines, each up to 80 characters.";
   }
   if (!values.price || values.price.length > 30) errors.price = "Enter what the pricing page shows instead of a price, like On request.";
-  // 52 A price in Egyptian pounds (what is charged), and a dollar price by hand or from the rate; or "On request".
+  // 291.1 A price in dollars, with pounds for paying in pounds (empty: the dollars at the rate); or "On request".
   const onRequest = values.pricing === "request";
   if (!onRequest && values.pricing !== "price") errors.pricing = "Choose a price or On request.";
-  const priceCents = values.egpPrice ? parsePrice(values.egpPrice) : null;
-  if (values.egpPrice && (priceCents === null || priceCents === 0)) errors.egpPrice = "Enter a price in Egyptian pounds, like 1500.";
-  else if (!onRequest && priceCents === null) errors.egpPrice = "Enter the price in Egyptian pounds, or choose On request.";
-  const usdCents = values.usdPrice ? parsePrice(values.usdPrice) : null;
-  if (values.usdPrice && (usdCents === null || usdCents === 0)) errors.usdPrice = "Enter a price in US dollars, like 29, or leave it empty to use the rate.";
+  const before = opts.before;
+  const main = readDollarsFirst({ usd: values.usdPrice!, egp: values.egpPrice! }, { saved: { egpCents: before.priceCents, usdCents: before.usdCents }, egpPerUsd: opts.egpPerUsd });
+  if (main.errors.usd) errors.usdPrice = main.errors.usd;
+  if (main.errors.egp) errors.egpPrice = main.errors.egp;
+  if (!onRequest && !main.price && !errors.usdPrice && !errors.egpPrice) errors.usdPrice = "Enter the price in US dollars, or choose On request.";
+  const priceCents = main.price?.egpCents ?? null;
+  const usdCents = main.price?.usdCents ?? null;
   if (!(values.months! in BILLED)) errors.months = "Choose how long the price is for.";
   const billingMonths = BILLED[values.months!] ?? 12;
   const mainKey = periodOfMonths(billingMonths) ?? "12";
-  // 133 The other periods: on or off, with a price in pounds (and dollars) the team typed or kept from the suggestion, or none
+  // 133 The other periods: on or off, with a price (291.1 dollars first) the team typed or kept from the suggestion, or none
   // (then the suggested price, while it's on). Each period the form showed is kept, so one switched off stays off.
   const periods: PlanPeriods = {};
   for (const key of PERIOD_KEYS) {
@@ -488,12 +623,14 @@ function readPlanTexts(formData: FormData, opts: { emptyHighlights?: boolean } =
     const on = values[`period_${key}_on`] === "on";
     const egpText = values[`period_${key}_egp`]!;
     const usdText = values[`period_${key}_usd`]!;
-    const egpCents = egpText ? parsePrice(egpText) : null;
-    const usd = usdText ? parsePrice(usdText) : null;
-    if (egpText && (egpCents === null || egpCents === 0)) errors[`period_${key}_egp`] = "Enter a price in Egyptian pounds, like 1500, or leave it empty.";
-    if (usdText && (usd === null || usd === 0)) errors[`period_${key}_usd`] = "Enter a price in US dollars, like 29, or leave it empty to use the rate.";
-    else if (usd && !egpCents) errors[`period_${key}_egp`] = "Enter the price in Egyptian pounds too: that's what is charged.";
-    if (formData.has(`period_${key}_egp`) || on || egpCents || usd) periods[key] = { on, egpCents: egpCents || null, usdCents: usd || null };
+    // A suggestion kept as it showed (worked out from a price saved with pounds only) may have pounds only too.
+    const suggested = values[`period_${key}_suggested`] === "1";
+    const saved = suggested ? { egpCents: egpText ? parsePrice(egpText) : null, usdCents: null } : (before.periods?.[key] ?? null);
+    const read = readDollarsFirst({ usd: usdText, egp: egpText }, { saved, egpPerUsd: opts.egpPerUsd });
+    if (read.errors.usd) errors[`period_${key}_usd`] = read.errors.usd;
+    if (read.errors.egp) errors[`period_${key}_egp`] = read.errors.egp;
+    const price = read.price;
+    if (formData.has(`period_${key}_egp`) || on || price) periods[key] = { on, egpCents: price?.egpCents ?? null, usdCents: price?.usdCents ?? null };
   }
   const badge = values.badge!;
   if (badge.length > 24) errors.badge = "Use at most 24 characters.";
@@ -550,7 +687,9 @@ export async function savePlanAction(_: FormState, formData: FormData): Promise<
   const admin = await requireAdmin("plans.edit");
   const plan = str(formData, "plan");
   if (!isPlan(plan)) return { message: "Unknown plan." };
-  const { values, errors, texts } = readPlanTexts(formData);
+  const { saved, info } = await currentPlan(plan);
+  const { egpPerUsd } = await yallappBilling(await getStore(), { fresh: true });
+  const { values, errors, texts } = readPlanTexts(formData, { before: info, egpPerUsd });
   // 133 Shown to clients (the form says so with "visibility"); an added plan only with its own name.
   const shownField = formData.get("visibility") === "1";
   const offered = formData.get("offered") === "on";
@@ -559,7 +698,6 @@ export async function savePlanAction(_: FormState, formData: FormData): Promise<
     errors.name = "Give the plan its own name before offering it.";
   }
   if (Object.keys(errors).length) return { errors, values };
-  const { saved, info } = await currentPlan(plan);
   const setting = withTexts(planSettingOf(info), texts);
   if (shownField) setting.offered = offered;
   await save("plans", { ...saved, [plan]: setting }, admin, {
@@ -594,7 +732,9 @@ export async function saveStudioPlanAction(_: FormState, formData: FormData): Pr
   const plan = str(formData, "plan");
   if (!isPlan(plan) || planFamily(plan) !== "studio") return { message: "Unknown plan." };
   const offered = formData.get("offered") === "on";
-  const texts = readPlanTexts(formData, { emptyHighlights: true });
+  const { saved, info } = await currentPlan(plan);
+  const { egpPerUsd } = await yallappBilling(await getStore(), { fresh: true });
+  const texts = readPlanTexts(formData, { emptyHighlights: true, before: info, egpPerUsd });
   const limits = readPlanLimits(formData, plan);
   const values: Record<string, string> = { ...texts.values, ...limits.values, offered: offered ? "on" : "", studioPages: str(formData, "studioPages"), on: formData.getAll("on").map(String).join(",") };
   const errors: Record<string, string> = { ...texts.errors, ...limits.errors };
@@ -604,7 +744,6 @@ export async function saveStudioPlanAction(_: FormState, formData: FormData): Pr
   if (offered && !errors.name && texts.texts.name === PLAN_INFO[plan].name) errors.name = "Give the plan its own name before offering it.";
   if (Object.keys(errors).length) return { errors, values, message: "Check the fields marked below. Nothing was saved." };
 
-  const { saved, info } = await currentPlan(plan);
   // 251 Its Yalla products stay as they were: Admin › Yalla LMS & theme's rule table sets them.
   const numbers = { features: keepYallaFeatures(limits.features, info.features) as PlanFeature[], limits: { ...limits.limits, studioPages: pages ?? null } };
   const written = { ...texts.texts, translations: { ...texts.texts.translations } };
@@ -787,9 +926,12 @@ export async function savePlanLimitsAction(_: FormState, formData: FormData): Pr
   return { ok: true, message: `${setting.name}: features and limits saved. Apps on this plan follow them now.`, values };
 }
 
-/** 51 The storage packs owners can buy: gigabytes, and a month's price (empty: not sold by card); 52 in pounds, with an optional dollar price, like the plans. */
+/** 51 The storage packs owners can buy: gigabytes, and a month's price (empty: not sold by card); 291.1 in dollars first, like the plans. */
 export async function saveStoragePacksAction(_: FormState, formData: FormData): Promise<FormState> {
   const admin = await requireAdmin("plans.edit");
+  const store = await getStore();
+  const before = packOffers((await platformSetting(store, "storagePacks", { fresh: true }))?.value);
+  const { egpPerUsd } = await yallappBilling(store, { fresh: true });
   const values: Record<string, string> = {};
   const errors: Record<string, string> = {};
   const offers: StoragePackOffer[] = [];
@@ -799,12 +941,11 @@ export async function saveStoragePacksAction(_: FormState, formData: FormData): 
     for (const name of ["gb", "egp", "usd"]) values[`${name}${i}`] = str(formData, `${name}${i}`);
     const gb = Number(values[`gb${i}`]);
     if (!/^\d{1,5}$/.test(values[`gb${i}`]!) || gb < 1) errors[`gb${i}`] = "Enter a whole number of gigabytes.";
-    const egpCents = values[`egp${i}`] ? parsePrice(values[`egp${i}`]!) : null;
-    if (values[`egp${i}`] && (egpCents === null || egpCents === 0)) errors[`egp${i}`] = "Enter a monthly price in Egyptian pounds, like 250, or leave it empty.";
-    const usdCents = values[`usd${i}`] ? parsePrice(values[`usd${i}`]!) : null;
-    if (values[`usd${i}`] && (usdCents === null || usdCents === 0)) errors[`usd${i}`] = "Enter a monthly price in US dollars, like 5, or leave it empty to use the rate.";
-    else if (usdCents && !egpCents) errors[`egp${i}`] = "Enter the price in Egyptian pounds too: that's what is charged.";
-    if (/^[a-z0-9]{2,32}$/.test(id)) offers.push({ id, gb, price: egpCents ? { egpCents, usdCents: usdCents || null } : null });
+    // 291.1 Dollars first; pounds optional (empty: the dollars at the rate); a pack saved with pounds only may stay as it was.
+    const read = readDollarsFirst({ usd: values[`usd${i}`]!, egp: values[`egp${i}`]! }, { saved: before.find((o) => o.id === id)?.price ?? null, egpPerUsd, like: { usd: "5", egp: "250" } });
+    if (read.errors.usd) errors[`usd${i}`] = read.errors.usd;
+    if (read.errors.egp) errors[`egp${i}`] = read.errors.egp;
+    if (/^[a-z0-9]{2,32}$/.test(id)) offers.push({ id, gb, price: read.price });
   }
   if (Object.keys(errors).length) return { errors, values };
   if (!offers.length) return { message: "Nothing to save.", values };

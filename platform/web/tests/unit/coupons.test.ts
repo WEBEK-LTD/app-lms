@@ -236,7 +236,7 @@ describe("plan payments with a coupon", () => {
     await setup.store.createCoupon(coupon({ code: "FREEPRO", discount: { kind: "percent", percent: 100 }, maxPerClient: 1 }));
     const check = await findCoupon(setup.store, { code: "FreePro", plan: PLANS.pro, charged: PRO, client: setup.client, now: NOW });
     if (!check.ok) throw new Error(check.error);
-    const outcome = await activateWithFreeCoupon({ store: setup.store, client: setup.client, plan: PLANS.pro, coupon: check, charged: PRO, encryptionKey: KEY, now: NOW });
+    const outcome = (await activateWithFreeCoupon({ store: setup.store, client: setup.client, plan: PLANS.pro, coupon: check, charged: PRO, encryptionKey: KEY, now: NOW }))!;
     expect(outcome.activation.created).toBe(true);
     expect(outcome.payment).toMatchObject({ amountCents: 0, currency: "EGP", status: "paid", paymentId: null, paidAt: NOW });
     expect(await setup.store.listPlanPayments({ clientId: setup.client.id, limit: 5 })).toMatchObject([{ amountCents: 0, status: "paid" }]);

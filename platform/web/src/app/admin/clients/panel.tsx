@@ -23,7 +23,7 @@ import { planName, planNamesOf, plansShown } from "@/lib/plans";
 import { ActivateForm, ClientDetailsForm } from "../forms";
 import { countryOptions } from "@/lib/account/country";
 import { getPlans, platformSetting } from "@/lib/settings/platform";
-import { PAYMENT_STATUS, PAYMENT_TONE } from "../payments/labels";
+import { PaymentState } from "../payments/state";
 import { formatAmount } from "@/lib/billing/prices";
 
 /**
@@ -198,7 +198,7 @@ export async function ClientPanel({ row, now, may }: { row: ClientRow; now: Date
           <ul className="m-0 flex list-none flex-col gap-1 p-0 text-[13px]">
             {payments.map((p) => (
               <li key={p.id} className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                <Badge tone={PAYMENT_TONE[p.status]}>{PAYMENT_STATUS[p.status]}</Badge>
+                <PaymentState payment={p} now={now} />
                 <span>
                   {formatAmount(p.amountCents, p.currency)} · {planName(p.plan, plans)} · {formatDateTime(p.paidAt ?? p.createdAt)}
                 </span>
@@ -255,6 +255,14 @@ export async function ClientPanel({ row, now, may }: { row: ClientRow; now: Date
               </form>
             ) : null}
           </div>
+          {/* 291.12 */}
+          {may.suspend ? (
+            <span className="text-xs text-muted">
+              {client.status === "suspended"
+                ? "Automatic renewals that stopped when it was suspended don't start again when you reinstate it: the client pays for the next period."
+                : "Suspending pauses every app of the account and stops its automatic renewals by card or PayPal. Reinstating doesn't start them again."}
+            </span>
+          ) : null}
         </div>
       ) : null}
     </>

@@ -64,7 +64,7 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
   const [account, catalog, gateway, view, payments, plans] = await Promise.all([
     accountYalla(store, client, now),
     yallaCatalog(store),
-    yallappPlanAccount(store, encryptionKey()),
+    yallappPlanAccount(store, encryptionKey(), context.user),
     priceView(store, client),
     store.listPlanPayments({ clientId: client.id, status: "paid", limit: 50 }),
     effectivePlans(store),

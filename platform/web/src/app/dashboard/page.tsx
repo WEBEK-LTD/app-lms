@@ -28,6 +28,7 @@ import { OwnerNotices } from "@/components/owner-notices";
 import { TwoStepRecommendation } from "@/components/two-step-settings";
 import { UpgradeHint, UsageMeter, upgradeHref } from "@/components/upgrade";
 import { currentPlanId, scheduledPlan } from "@/lib/billing/plan-change";
+import { planRunsUntil, renewsItself } from "@/lib/billing/renewal-rows";
 import { effectivePlans } from "@/lib/entitlements";
 import { getPlans } from "@/lib/settings/platform";
 import { getVisitorContact } from "@/lib/contact";
@@ -42,6 +43,8 @@ import { stabilityOf } from "@/lib/crashes/service";
 import { firstAppGuide, type Guide, type GuideKey } from "@/lib/app/first-app";
 import { readiness } from "@/lib/publishing/readiness";
 import { appUrl } from "@/lib/env";
+import { formatAmount } from "@/lib/billing/prices";
+import { PROVIDER_NAME } from "@/lib/payments/provider";
 import { setGuideAction } from "@/app/actions/guide";
 import { appProblems } from "@/lib/app/problems-load";
 import type { Problem } from "@/lib/app/problems";
@@ -296,6 +299,13 @@ export default async function OverviewPage({ searchParams }: PageProps<"/dashboa
   const done = SETUP_STEPS.filter((step) => status[step]).length;
   const next = nextStep(app, plan, effective);
   const daysLeft = license ? daysUntil(license.expiresAt, now) : 0;
+  // 291.12 The plan's own end: a lower one, paid already, may run after it.
+  const planEnds = license ? (planRunsUntil(license, plan, now) ?? license.expiresAt) : null;
+  // 291 A plan that renews on its own (Stripe or PayPal): the notice says when and for how much, not "renew by card". 291.12 By this client's own.
+  const renewing =
+    license && state !== "expired" && daysLeft <= 14
+      ? ((await store.listYallappSubscriptions({ clientId: context.client.id, appId: app.id, limit: 50 })).find((s) => s.purpose === "plan" && renewsItself(s)) ?? null)
+      : null;
   // 31 The plan's features in the words of what this app sells.
   const features = planFeaturesFor(wordsOf(app).cardPayments);
   // 13.2 App users count on the hosted API only: a WordPress site keeps its own users.
@@ -380,11 +390,13 @@ export default async function OverviewPage({ searchParams }: PageProps<"/dashboa
           {richText(t("overview.expired", { date: date(license!.expiresAt), app: name }), links)}
         </Notice>
       ) : license && daysLeft <= 14 && !notices.some((n) => n.appId === app.id && n.kind.startsWith("plan_ends_")) ? (
-        <Notice icon="schedule">
+        <Notice icon={renewing ? "sync" : "schedule"}>
           {richText(
-            scheduled
-              ? t("overview.endsSoonMoves", { date: date(license.expiresAt), plan: effective[scheduled.plan].name })
-              : t("overview.endsSoon", { date: date(license.expiresAt) }),
+            renewing
+              ? t("overview.renewsOwn", { date: date(renewing.currentPeriodEnd ?? license.expiresAt), amount: formatAmount(renewing.amountCents, renewing.currency), provider: PROVIDER_NAME[renewing.provider], page: licenseName })
+              : scheduled
+                ? t("overview.endsSoonMoves", { date: date(license.expiresAt), plan: effective[scheduled.plan].name })
+                : t("overview.endsSoon", { date: date(license.expiresAt) }),
             links,
           )}
         </Notice>
@@ -429,9 +441,9 @@ export default async function OverviewPage({ searchParams }: PageProps<"/dashboa
                   ? state === "expired"
                     ? t("overview.planEnded", { plan: planName(plan, plans), date: date(license.expiresAt) })
                     : // 133 A plan paid for life has no days to count.
-                      isLifetimeEnd(license.expiresAt)
+                      isLifetimeEnd(planEnds)
                       ? t("addons.planForLife", { plan: planName(plan, plans) })
-                      : t("overview.planDaysLeft", { plan: planName(plan, plans), days: daysLeft })
+                      : t("overview.planDaysLeft", { plan: planName(plan, plans), days: daysUntil(planEnds!, now) })
                   : t("overview.noPlan")}
               </span>
             </div>
@@ -581,7 +593,7 @@ export default async function OverviewPage({ searchParams }: PageProps<"/dashboa
               </span>
             ) : (
               <>
-                {state === "expired" || (license && daysLeft <= 14) ? (
+                {state === "expired" || (license && daysLeft <= 14 && !renewing) ? (
                 <Link href="/dashboard/license#renew" className={`${btn.primary} h-10 px-4 text-sm`}>
                   {t("overview.renew")}
                 </Link>
@@ -607,7 +619,9 @@ export default async function OverviewPage({ searchParams }: PageProps<"/dashboa
             {license
               ? state === "expired"
                 ? t("overview.endedOn", { date: date(license.expiresAt) })
-                : t("overview.activeUntil", { date: date(license.expiresAt), days: daysLeft })
+                : isLifetimeEnd(license.expiresAt)
+                  ? t("license.forLife")
+                  : t("overview.activeUntil", { date: date(license.expiresAt), days: daysLeft })
               : t("overview.payToActivate")}
           </span>
           {scheduled ? <span className="text-sm text-muted">{t("overview.movesTo", { plan: effective[scheduled.plan].name, date: date(scheduled.at) })}</span> : null}

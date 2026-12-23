@@ -1,7 +1,8 @@
+import type { PlanChange } from "../billing/plan-change";
 import { decrypt, encrypt } from "../crypto/encryption";
 import { newId } from "../crypto/tokens";
-import type { DataStore } from "../data/store";
-import type { App, Client, License } from "../data/types";
+import type { DataStore, PackChange } from "../data/store";
+import type { App, Client, License, PlanPayment } from "../data/types";
 import { generateLicenseKey, hashLicenseKey } from "../license/key";
 import { appIsActive } from "../license/status";
 import type { Plan } from "../plans";
@@ -62,12 +63,43 @@ export async function resolveClientApp(store: DataStore, client: Pick<Client, "i
   return apps[0] ?? null;
 }
 
+/** A new license for an app (or for the account's first one), with a key of its own. */
+async function newLicense(
+  store: DataStore,
+  input: Pick<License, "clientId" | "appId" | "plan" | "expiresAt" | "nextPlan" | "nextPlanAt">,
+  encryptionKey: Buffer,
+  now: Date,
+): Promise<{ license: License; licenseKey: string }> {
+  const { key, hash } = await uniqueKey(store);
+  const id = newId();
+  return {
+    licenseKey: key,
+    license: { id, ...input, keyHash: hash, keyEncrypted: encrypt(key, encryptionKey, keyContext(id)), keyLast4: key.slice(-4), createdAt: now, updatedAt: now },
+  };
+}
+
+/** After an app's plan was activated or extended: its account active, with the note; 187 a request to publish the app that waited for its plan (`started`) reaches our team. */
+async function accountActivated(
+  store: DataStore,
+  input: { client: Client; app: App | null; note: string; started: boolean; keepSuspended?: boolean },
+  now: Date,
+): Promise<void> {
+  const { client, app } = input;
+  const note = input.note.trim();
+  const paymentNote = note ? [client.paymentNote, `${now.toISOString().slice(0, 10)}: ${note}${app ? ` (${appLabel(app)})` : ""}`].filter(Boolean).join("\n") : client.paymentNote;
+  await store.updateClient(client.id, { status: input.keepSuspended && client.status === "suspended" ? "suspended" : "active", paymentNote, activatedAt: client.activatedAt ?? now }, now);
+  if (!app || !input.started) return;
+  const { publishingPlanPaid } = await import("../publishing/service");
+  await publishingPlanPaid(store, (await store.getAppById(app.id)) ?? app);
+}
+
 /**
  * Activates or renews one app of a client: sets its plan and end date, and
  * creates its license key on its first activation. Renewing keeps the same
  * key, so the site that already uses it keeps working. The account becomes
  * active with its first activation. `appId` left out: the client's only app
- * (or the license for their first app, before it exists).
+ * (or the license for their first app, before it exists). For our team, and
+ * a demo: 291.12 what a payment pays is added by givePlanPeriod.
  */
 export async function activateClient(
   store: DataStore,
@@ -88,53 +120,83 @@ export async function activateClient(
   if (!client) throw new Error("Client not found");
   const app = await resolveClientApp(store, client, input.appId);
   if (app === undefined) throw new Error("App not found");
-  const note = input.paymentNote.trim();
-  const paymentNote = note
-    ? [client.paymentNote, `${now.toISOString().slice(0, 10)}: ${note}${app ? ` (${appLabel(app)})` : ""}`].filter(Boolean).join("\n")
-    : client.paymentNote;
 
   let license = await store.getLicenseForApp(client.id, app?.id ?? null);
   // 187 Whether the app had a plan running before this one.
   const hadPlan = appIsActive(license, client, now);
+  const created = !license;
+  const next = { nextPlan: input.nextPlan ?? null, nextPlanAt: input.nextPlan ? (input.nextPlanAt ?? null) : null };
   let licenseKey: string;
-  let created = false;
   if (license) {
-    const next = { nextPlan: input.nextPlan ?? null, nextPlanAt: input.nextPlan ? (input.nextPlanAt ?? null) : null };
     await store.updateLicense(license.id, { plan: input.plan, expiresAt: input.activeUntil, ...next }, now);
     license = { ...license, plan: input.plan, expiresAt: input.activeUntil, ...next, updatedAt: now };
     licenseKey = revealLicenseKey(license, encryptionKey);
   } else {
-    const { key, hash } = await uniqueKey(store);
-    const id = newId();
-    license = {
-      id,
-      clientId: client.id,
-      appId: app?.id ?? null,
-      keyHash: hash,
-      keyEncrypted: encrypt(key, encryptionKey, keyContext(id)),
-      keyLast4: key.slice(-4),
-      plan: input.plan,
-      expiresAt: input.activeUntil,
-      nextPlan: null,
-      nextPlanAt: null,
-      createdAt: now,
-      updatedAt: now,
-    };
-    await store.createLicense(license);
-    licenseKey = key;
-    created = true;
+    const made = await newLicense(store, { clientId: client.id, appId: app?.id ?? null, plan: input.plan, expiresAt: input.activeUntil, ...next }, encryptionKey, now);
+    await store.createLicense(made.license);
+    ({ license, licenseKey } = made);
   }
-  await store.updateClient(
-    client.id,
-    { status: "active", paymentNote, activatedAt: client.activatedAt ?? now },
-    now,
-  );
-  // 187 A request to publish the app that waited for its plan reaches our team now.
-  if (app && !hadPlan && input.activeUntil.getTime() > now.getTime()) {
-    const { publishingPlanPaid } = await import("../publishing/service");
-    await publishingPlanPaid(store, (await store.getAppById(app.id)) ?? app);
-  }
+  await accountActivated(store, { client, app, note: input.paymentNote, started: !hadPlan && input.activeUntil.getTime() > now.getTime() }, now);
   return { license, licenseKey, created, app };
+}
+
+/** 291.12 Tries at adding a payment's period while something else keeps changing the app's license. */
+const GIVE_TRIES = 5;
+
+/**
+ * 291.12 A paid period added to its app's license (or the license made with
+ * it), and the storage packs paid with it: once, however often the payment's
+ * delivery is tried and whatever was paid since. The payment is marked as
+ * given in the same step (the store's giveLicenseTime), and what the period
+ * does is worked out again when the license changed since it was read.
+ * `change` is null when an earlier try gave it: only what was left is done
+ * then (the account active, the note, the publishing request).
+ */
+export async function givePlanPeriod(
+  store: DataStore,
+  input: {
+    payment: Pick<PlanPayment, "id" | "clientId" | "tokenHash">;
+    /** The app it pays, found again at each try: the account's first one may have been made meanwhile. */
+    app: () => Promise<App | null>;
+    /** What the period does to the license as it is then (lib/billing/plan-change.ts). */
+    changeFor: (license: License | null, app: App | null) => Promise<PlanChange>;
+    /** 51 What the storage packs paid with it become, until the plan's new end. */
+    packs?: (app: App | null, until: Date) => Promise<PackChange[]>;
+    note: (change: PlanChange | null) => string;
+    /** A renewal charged on its own: an account our team suspended stays suspended. */
+    keepSuspended?: boolean;
+  },
+  encryptionKey: Buffer,
+  now: Date,
+): Promise<ActivationOutcome & { change: PlanChange | null }> {
+  const { payment } = input;
+  for (let attempt = 0; attempt < GIVE_TRIES; attempt += 1) {
+    const app = await input.app();
+    const client = await store.getClientById(payment.clientId);
+    if (!client) throw new Error("Client not found");
+    const appId = app?.id ?? null;
+    const read = await store.getLicenseForApp(client.id, appId);
+    const change = await input.changeFor(read, app);
+    const time = { plan: change.plan, expiresAt: change.activeUntil, nextPlan: change.nextPlan, nextPlanAt: change.nextPlanAt };
+    const packs = (await input.packs?.(app, change.activeUntil)) ?? [];
+    const made = read ? null : await newLicense(store, { clientId: client.id, appId, ...time }, encryptionKey, now);
+    const given = await store.giveLicenseTime(payment.id, made ? { create: made.license, packs } : { read: read!, patch: time, packs }, now);
+    if (given === "changed") continue;
+    if (given === "given") {
+      const license = made?.license ?? { ...read!, ...time, updatedAt: now };
+      await accountActivated(store, { client, app, note: input.note(change), started: !appIsActive(read, client, now) && change.activeUntil.getTime() > now.getTime(), keepSuspended: input.keepSuspended }, now);
+      return { license, licenseKey: made?.licenseKey ?? revealLicenseKey(license, encryptionKey), created: made !== null, app, change };
+    }
+    if (!read) throw new Error("The license this payment paid isn't there any more");
+    // A license made with this payment has its time: its key is new to the client.
+    const givenAt = (await store.getPlanPaymentByToken(payment.tokenHash))?.givenAt;
+    const created = givenAt?.getTime() === read.createdAt.getTime();
+    if (client.status === "pending" || !client.paymentNote?.includes(input.note(null).trim())) {
+      await accountActivated(store, { client, app, note: input.note(null), started: created && read.expiresAt.getTime() > now.getTime(), keepSuspended: input.keepSuspended }, now);
+    }
+    return { license: read, licenseKey: revealLicenseKey(read, encryptionKey), created, app, change: null };
+  }
+  throw new Error("The app's license kept changing while this payment was added to it");
 }
 
 export async function suspendClient(store: DataStore, clientId: string, now: Date): Promise<void> {

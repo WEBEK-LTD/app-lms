@@ -1,7 +1,7 @@
 import { cache, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { currencyNote, periodUnitFor } from "@/components/plan-cards";
+import { CurrencyNote, periodUnitFor, Price } from "@/components/plan-cards";
 import { StoreName, WhatsAppMark } from "@/components/brand-marks";
 import { PhoneFrame } from "@/components/device-frame";
 import { Icon } from "@/components/icon";
@@ -9,7 +9,8 @@ import type { IconName } from "@/components/icon-names";
 import { CheckList, ContactBand, MoreLink } from "@/components/marketing";
 import { getSiteContent } from "@/lib/content/get";
 import { studioPlanChoices } from "@/components/studio-marketing";
-import { cleanLimitDefs, lifetimeNoteOf, plansForSale, type ComparisonValue, type PlanInfo, type PriceView } from "@/lib/plans";
+import { cleanLimitDefs, lifetimeNoteOf, planPriceOf, plansForSale, type ComparisonValue, type PlanInfo, type PriceView } from "@/lib/plans";
+import type { Money } from "@/lib/billing/prices";
 import { periodPrices, periodsAmong, startPeriod } from "@/lib/billing/period-prices";
 import { isPeriodKey, periodUnit, type PeriodKey } from "@/lib/billing/periods";
 import { platformSetting } from "@/lib/settings/platform";
@@ -96,15 +97,25 @@ function Phone({ screen, alt, className = "", priority = false }: { screen: AppS
  * own starting period when none of its plans is sold for that one; null
  * when none of its plans has a price (on request).
  */
-function fromPrice(plans: PlanInfo[], view: PriceView, period: PeriodKey | null): { key: PeriodKey; price: string } | null {
+function fromPrice(plans: PlanInfo[], view: PriceView, period: PeriodKey | null): LowestPrice | null {
   const key = period && periodsAmong(plans, view).includes(period) ? period : startPeriod(plans, view, null);
   return key ? lowestFor(plans, view, key) : null;
 }
 
+/** 146 A lowest price: its period, as rendered, and (291.2) the amount with the team's pounds for the visitor's currency. */
+interface LowestPrice {
+  key: PeriodKey;
+  price: string;
+  money: Money;
+  egp: number | null;
+}
+
 /** 146 The lowest price among the plans for exactly this period; null when none is sold for it. */
-function lowestFor(plans: PlanInfo[], view: PriceView, key: PeriodKey): { key: PeriodKey; price: string } | null {
-  const lowest = plans.flatMap((plan) => periodPrices(plan, view).filter((x) => x.key === key)).sort((a, b) => a.shown.cents - b.shown.cents)[0];
-  return lowest ? { key, price: lowest.price } : null;
+function lowestFor(plans: PlanInfo[], view: PriceView, key: PeriodKey): LowestPrice | null {
+  const lowest = plans
+    .flatMap((plan) => periodPrices(plan, view).filter((x) => x.key === key).map((x) => ({ ...x, plan })))
+    .sort((a, b) => a.shown.cents - b.shown.cents)[0];
+  return lowest ? { key, price: lowest.price, money: lowest.shown, egp: planPriceOf(lowest.plan, key)?.egpCents ?? null } : null;
 }
 
 /** "/ year", "/ 6 months", or "Pay once" for life, in a language. */
@@ -129,7 +140,7 @@ function ProductChoice({
   name: string;
   who: ReactNode;
   tag: ReactNode;
-  from: { key: PeriodKey; price: string } | null;
+  from: LowestPrice | null;
   /** 281 The button to the plans and the link to the details, as the site editor has them. */
   see: ReactNode;
   how: ReactNode;
@@ -152,8 +163,8 @@ function ProductChoice({
           {from ? (
             <>
               <span className="pr-from-label">{p.from}</span>
-              <span dir="ltr" className="pr-from-amt">
-                {from.price}
+              <span className="pr-from-amt">
+                <Price money={from.money} lang={lang} />
               </span>
               <span className="pr-from-per">{perPeriodText(lang, from.key)}</span>
             </>
@@ -477,7 +488,9 @@ export async function PricingPlans({ lang, w, params }: PageSectionProps) {
                         </span>
                         <span className="pr-life-from-price">
                           <span>{m.from}</span>
-                          <b dir="ltr">{lifetimeFrom[product]!.price}</b>
+                          <b>
+                            <Price money={lifetimeFrom[product]!.money} lang={lang} />
+                          </b>
                         </span>
                       </li>
                     ) : null,
@@ -542,9 +555,8 @@ export async function PricingPlans({ lang, w, params }: PageSectionProps) {
             <span>{richText(s.pricingStudio, { link: (chunk) => <a href="#studio">{chunk}</a> })}</span>
           </p>
           <div className="pr-notes" data-pricing-notes="">
-            <p>
-              <span data-currency-note="">{currencyNote(view, lang)}</span> {richText(m.eachApp, { link: wa })}
-            </p>
+            <CurrencyNote lang={lang} />
+            <p>{richText(m.eachApp, { link: wa })}</p>
             <p data-fees="">{richText(m.fees, { link: refund })}</p>
           </div>
         </div>

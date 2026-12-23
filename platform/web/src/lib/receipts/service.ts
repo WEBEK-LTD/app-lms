@@ -55,7 +55,7 @@ export async function planReceiptDocument(store: DataStore, payment: PlanPayment
   const [plans, app, redemptions, contact, lines] = await Promise.all([
     getPlans(store),
     payment.appId ? store.getAppById(payment.appId) : null,
-    store.listCouponRedemptions({ clientId: client.id }),
+    store.listCouponRedemptions({ clientId: client.id, deleted: "with" }),
     platformSetting(store, "contact"),
     invoiceLines(store),
   ]);

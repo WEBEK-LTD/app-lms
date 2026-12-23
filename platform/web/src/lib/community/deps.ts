@@ -4,7 +4,7 @@ import { getStore } from "../data";
 import { appUrl, communityFirebaseProject, encryptionKey, paymentApiUrls, yallappFirebaseEnv } from "../env";
 import { confirmCheckout, startCheckout } from "../payments/provider";
 import { callbackUrls } from "../payments/routes";
-import { yallappBilling, yallappPlanAccount } from "../settings/platform";
+import { yallappAccountFor, yallappBilling, yallappPlanAccount, type Buyer } from "../settings/platform";
 import type { DataStore } from "../data/store";
 import type { CourseCheckoutGateway } from "./engage/checkout";
 import { academyShop } from "./engage/academy-shop";
@@ -72,12 +72,13 @@ export function communityPusher(): CommunityPusher | null {
  * the account for the gateway the team chose for Yallapp's payments, and
  * the pound-to-dollar rate for gateways that charge pounds.
  */
-export function courseCheckoutGateway(platform: DataStore): () => Promise<CourseCheckoutGateway> {
-  return async () => {
-    const [account, billing] = await Promise.all([yallappPlanAccount(platform, encryptionKey()), yallappBilling(platform, { fresh: true })]);
+export function courseCheckoutGateway(platform: DataStore): (buyer: Buyer) => Promise<CourseCheckoutGateway> {
+  return async (buyer) => {
+    const [account, billing] = await Promise.all([yallappPlanAccount(platform, encryptionKey(), buyer), yallappBilling(platform, { fresh: true })]);
     const urls = paymentApiUrls();
     return {
       account,
+      accountFor: (provider) => yallappAccountFor(platform, provider, encryptionKey()),
       egpPerUsd: billing.egpPerUsd,
       start: (a, request, options) => startCheckout(a, request, { urls, ...options }),
       confirm: (a, expected, options) => confirmCheckout(a, expected, { urls, ...options }),

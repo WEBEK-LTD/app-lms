@@ -14,13 +14,13 @@ export interface LegalDefault {
   body: string;
 }
 
-export const LEGAL_UPDATED = "19 October 2026";
+export const LEGAL_UPDATED = "22 December 2026";
 
 export const PRIVACY: LegalDefault = {
   key: "privacy",
   path: "/privacy",
   title: "Privacy policy",
-  updated: "18 December 2026",
+  updated: "22 December 2026",
   body: `## 1. Who we are
 
 Yallapp is based in Cairo, Egypt, and is the data controller for the personal data described here. We work with businesses in many countries, so we follow the data protection laws that apply to the data we handle: Egypt's Personal Data Protection Law (Law No. 151 of 2020), and, where they apply, the EU General Data Protection Regulation (GDPR) and the Turkish Personal Data Protection Law No. 6698 (KVKK). Contact: [{{contact_email}}](mailto:{{contact_email}}).
@@ -74,7 +74,7 @@ Besides the emails about your account, we sometimes email news, tips and offers 
 
 ## 6. Who we share it with
 
-We share data only with providers that help us run Yallapp: hosting (webek.org) for the website, the database, apps without a website and build files, WhatsApp messaging (waabek.com) for sign-in codes, the build service that compiles your apps, and Apple or Google when we publish for you or check your app's in-app purchases. Only if you allow it in our cookie banner, Meta, Google and TikTok receive what their ad tools collect on our website (see section 11). We may also share data with professional advisers or authorities when the law requires it. We send the transfer details to our bank only to pay out designers' earnings. A Studio Market designer's public page and the ratings and replies on Studio Market are public, and anyone can see them. We never sell personal data.
+We share data only with providers that help us run Yallapp: hosting (webek.org) for the website, the database, apps without a website and build files, WhatsApp messaging (waabek.com) for sign-in codes, Stripe and PayPal for your payments to Yallapp in US dollars (by card or with PayPal: they receive your name, email and the amount, and your card details go to them, never to us), the build service that compiles your apps, and Apple or Google when we publish for you or check your app's in-app purchases. Only if you allow it in our cookie banner, Meta, Google and TikTok receive what their ad tools collect on our website (see section 11). We may also share data with professional advisers or authorities when the law requires it. We send the transfer details to our bank only to pay out designers' earnings. A Studio Market designer's public page and the ratings and replies on Studio Market are public, and anyone can see them. We never sell personal data.
 
 ## 7. International transfers
 
@@ -110,7 +110,7 @@ export const TERMS: LegalDefault = {
   key: "terms",
   path: "/terms",
   title: "Terms of service",
-  updated: "28 November 2026",
+  updated: "22 December 2026",
   body: `## 1. About these terms
 
 These terms cover your use of Yallapp: the website at yallapp.com.tr, the client dashboard, the Yallapp WordPress plugin and the mobile apps we build for you. Yallapp is based in Cairo, Egypt. In these terms, “we” and “us” mean Yallapp. By creating an account, you agree to these terms.
@@ -135,7 +135,7 @@ You must give accurate details when you sign up. Your account becomes active aft
 
 ## 5. Plans, payment and renewal
 
-Plans and prices are shown on our pricing page or agreed with our team before you pay. Prices are shown in Egyptian pounds in Egypt and in US dollars elsewhere. Card payments for Yallapp plans are charged in Egyptian pounds through Kashier, wherever you are; the payment page shows the exact amount before you pay, and your bank may convert it at its own rate and fees. You can also arrange payment with our team. Your plan runs for the period you paid for and renews only when you pay for the next period. If your plan is not renewed, your license becomes inactive and your apps stop loading content through the plugin.
+Plans and prices are shown on our pricing page or agreed with our team before you pay. Prices are in US dollars. You can choose another currency to see an approximate price at the day's rate, but the charge is in US dollars. You pay by card through Stripe or with PayPal; the payment page shows the exact amount before you pay, and your bank may convert it at its own rate and fees. You can also arrange payment with our team. A plan paid by card renews on its own at the end of each period, for the same period, until you stop renewing in your dashboard; with PayPal, monthly and yearly plans renew this way and other periods are paid once. You can stop renewing at any time, and your plan runs to the end of the period you paid for. A lifetime plan is paid once and never renews. Other payments, such as with a coupon or arranged with our team, cover one period: your plan renews when you pay for the next one. If your plan is not renewed, your license becomes inactive and your apps stop loading content through the plugin.
 
 ## 6. Cancellation and refunds
 
@@ -198,11 +198,11 @@ export const REFUND: LegalDefault = {
   updated: LEGAL_UPDATED,
   body: `## 1. How payments work
 
-You pay for Yallapp plans by card in your dashboard, charged in Egyptian pounds through Kashier, or as arranged with our team. There are no automatic charges.
+You pay for Yallapp plans in your dashboard in US dollars, by card through Stripe or with PayPal. You can also pay as arranged with our team. A plan paid by card, and a monthly or yearly plan paid with PayPal, renews on its own at the end of each period until you stop renewing; every other payment covers one period, and a lifetime plan is paid once.
 
 ## 2. Cancel within 3 days
 
-You can cancel within 3 days of your account being activated. We refund the full amount you paid for the current period, in Egyptian pounds as it was charged. If your bank converted the payment, the amount you get back depends on its rate.
+You can cancel within 3 days of your account being activated. We refund the full amount you paid for the current period, in the currency it was charged in. If your bank converted the payment, the amount you get back depends on its rate.
 
 ## 3. After 3 days
 
@@ -210,7 +210,9 @@ After the 3-day period, the fee for the current period is non-refundable, includ
 
 ## 4. Renewals
 
-Your plan renews only when you pay for the next period. If you decide not to renew, nothing more is charged.
+A plan that renews on its own is charged again at the end of each period until you stop renewing. You can stop at any time in your dashboard: nothing more is charged, and your plan runs to the end of the period you already paid for. Any other plan renews only when you pay for the next period; if you decide not to renew, nothing more is charged.
+
+For a plan or add-on paid for 12, 24 or 36 months, we email you 7 days before it renews. A charge made by a renewal on its own is not refunded automatically: to ask for it back, contact us first (see section 7) and give a clear reason. We look at each request on its own.
 
 ## 5. Store and third-party fees
 

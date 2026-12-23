@@ -4,13 +4,16 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { recordAudit } from "@/lib/admin/audit";
 import type { AuditAction } from "@/lib/admin/audit-actions";
+import { renewalsNote } from "@/lib/apps/move";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
-import { parsePrice } from "@/lib/catalog/money";
+import { readDollarsFirst } from "@/lib/billing/dollars-first";
+import { addonRenews, stopAddonRenewals } from "@/lib/billing/subscriptions";
+import { encryptionKey, paymentApiUrls } from "@/lib/env";
 import type { FormState } from "@/lib/forms";
 import { ICON_NAMES } from "@/components/icon-names";
 import { isIncludedFeature, isPlan, PLAN_FEATURE_IDS, planFamily, type Plan, type PlanFeature } from "@/lib/plans";
-import { clearPlatformSettingsCache, platformSetting } from "@/lib/settings/platform";
+import { clearPlatformSettingsCache, platformSetting, yallappBilling } from "@/lib/settings/platform";
 import { ADDON_ID, addonById, addonsOf, isAddonBilling, isAddonLimit, isBuiltInAddon, topPlansOf } from "@/lib/addons/catalog";
 import { grantAddon } from "@/lib/addons/payment";
 import { addonRetired } from "@/lib/addons/rules";
@@ -73,23 +76,24 @@ export async function saveAddonAction(_: FormState, formData: FormData): Promise
     if (!isAddonLimit(values.limit)) errors.limit = "Choose the limit it adds to.";
     if (!values.amount || !Number.isFinite(amount) || amount <= 0 || amount > 1_000_000) errors.amount = "Enter how much one adds, like 10.";
   }
-  // The ways to pay: each switched on and priced by the team (pounds charged; dollars shown outside Egypt).
+  // 291.1 The ways to pay: each switched on and priced by the team, in dollars first (lib/billing/dollars-first.ts); pounds optional,
+  // for paying in pounds (empty: the dollars at the rate). A price saved with pounds only, or suggested so, may stay as it was.
+  const current = await setting();
+  const saved = addonById(current, values.original || values.id);
+  const { egpPerUsd } = await yallappBilling(await getStore(), { fresh: true });
   const prices: Partial<Record<(typeof ADDON_BILLINGS)[number], AddonPrice>> = {};
   for (const billing of ADDON_BILLINGS) {
     const on = formData.get(`price_${billing}_on`) === "on";
     const egp = (values[`price_${billing}_egp`] = str(formData, `price_${billing}_egp`));
     const usd = (values[`price_${billing}_usd`] = str(formData, `price_${billing}_usd`));
     values[`price_${billing}_on`] = on ? "on" : "";
-    const egpCents = egp ? parsePrice(egp) : null;
-    const usdCents = usd ? parsePrice(usd) : null;
-    if (egp && (egpCents === null || egpCents === 0)) errors[`price_${billing}_egp`] = "Enter a price in Egyptian pounds, like 500, or leave it empty.";
-    if (usd && (usdCents === null || usdCents === 0)) errors[`price_${billing}_usd`] = "Enter a price in US dollars, like 10, or leave it empty to use the rate.";
-    else if (usdCents && !egpCents) errors[`price_${billing}_egp`] = "Enter the price in Egyptian pounds too: that's what is charged.";
-    if (on || egpCents || usdCents) prices[billing] = { on, egpCents: egpCents || null, usdCents: usdCents || null };
+    const read = readDollarsFirst({ usd, egp }, { saved: saved?.prices[billing] ?? null, egpPerUsd, like: { usd: "10", egp: "500" } });
+    if (read.errors.usd) errors[`price_${billing}_usd`] = read.errors.usd;
+    if (read.errors.egp) errors[`price_${billing}_egp`] = read.errors.egp;
+    if (on || read.price) prices[billing] = { on, egpCents: read.price?.egpCents ?? null, usdCents: read.price?.usdCents ?? null };
   }
   const order = values.order ? Number(values.order) : 0;
   if (!Number.isFinite(order)) errors.order = "Enter a number.";
-  const current = await setting();
   if (!values.original && addonsOf(current).some((a) => a.id === id)) errors.id = "Another add-on has this id.";
   if (Object.keys(errors).length || !kind) return { errors, values, message: "Check the fields marked below. Nothing was saved." };
   const text = (lang: "ar" | "tr") => {
@@ -185,24 +189,41 @@ export async function grantAddonAction(formData: FormData): Promise<void> {
   const addon = addonById((await platformSetting(store, "addons", { fresh: true }))?.value, str(formData, "addon"));
   // 138 Never what every plan includes now (publishing).
   if (!client || !app || app.clientId !== client.id || !addon || addonRetired(addon) || !isAddonBilling(billing)) redirect(`${back}?addon=invalid#addons`);
+  // 291.12 The one the client pays for goes on renewing beside it: the page says so.
+  const paidToo = await addonRenews(store, app, addon.id);
   const given = await grantAddon(store, { client, app, addon, billing, admin: admin.email, now: new Date() });
   await recordAudit({ actor: admin, action: "addon.grant", target: { type: "app", id: app.id }, clientId: client.id, summary: `Gave ${addon.en.name} (${billing === "once" ? "one-time" : billing === "lifetime" ? "lifetime" : `${billing} months`}) with no charge`, before: null, after: given });
   await notifyAddonTask(store, client, app, given);
   refreshSitesSoon([app.id]);
   revalidatePath(back);
-  redirect(`${back}?addon=given#addons`);
+  redirect(`${back}?addon=${paidToo ? "given-renewing" : "given"}#addons`);
 }
 
-/** Ends a client's add-on now (it stops counting at once); the payment, if any, stays as it was. */
+/**
+ * Ends a client's add-on now (it stops counting at once); the payment, if any,
+ * stays as it was. 291.12 One that renews on its own stops renewing first: its
+ * next charge would switch the add-on on again. The page says so when the
+ * gateway didn't stop it yet (the frequent job goes on asking).
+ */
 export async function cancelAddonAction(formData: FormData): Promise<void> {
   const admin = await requireAdmin("clients.license");
   const store = await getStore();
   const id = str(formData, "id");
   const addon = await store.getAppAddon(id);
   if (!addon) redirect("/admin/clients");
-  await store.updateAppAddon(id, { status: "cancelled", updatedAt: new Date() });
-  await recordAudit({ actor: admin, action: "addon.cancel", target: { type: "app", id: addon.appId }, clientId: addon.clientId, summary: `Ended ${addon.name}`, before: addon, after: { ...addon, status: "cancelled" } });
+  const now = new Date();
+  const renewals = await stopAddonRenewals({ store, now, encryptionKey: encryptionKey(), urls: paymentApiUrls() }, addon, "the add-on ended by our team");
+  await store.updateAppAddon(id, { status: "cancelled", updatedAt: now });
+  await recordAudit({
+    actor: admin,
+    action: "addon.cancel",
+    target: { type: "app", id: addon.appId },
+    clientId: addon.clientId,
+    summary: `Ended ${addon.name}${renewalsNote(renewals)}`,
+    before: addon,
+    after: { ...addon, status: "cancelled" },
+  });
   refreshSitesSoon([addon.appId]);
   revalidatePath(`/admin/clients/${addon.clientId}`);
-  redirect(`/admin/clients/${addon.clientId}?addon=ended#addons`);
+  redirect(`/admin/clients/${addon.clientId}?addon=${renewals.failed.length ? "ended-renewing" : renewals.stopped.length ? "ended-stopped" : "ended"}#addons`);
 }

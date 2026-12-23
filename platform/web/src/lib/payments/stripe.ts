@@ -159,7 +159,7 @@ export function stripeForm(params: Record<string, unknown>, prefix = ""): string
 
 async function call(
   keys: StripeKeys,
-  method: "GET" | "POST",
+  method: "GET" | "POST" | "DELETE",
   path: string,
   params: Record<string, unknown> | undefined,
   options: Options & { idempotencyKey?: string },
@@ -186,6 +186,17 @@ async function call(
   return { status: response.status, json: json && typeof json === "object" ? json : null };
 }
 
+/** 291.4 One request to Stripe with these keys, for lib/payments/stripe-subscriptions.ts (Yallapp's own subscriptions). */
+export function stripeRequest(
+  keys: StripeKeys,
+  method: "GET" | "POST" | "DELETE",
+  path: string,
+  params: Record<string, unknown> | undefined,
+  options: Options & { idempotencyKey?: string } = {},
+): Promise<{ status: number; json: Record<string, unknown> | null }> {
+  return call(keys, method, path, params, options);
+}
+
 const record = (value: unknown): Record<string, unknown> | null =>
   value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
 const text = (value: unknown): string | null => (typeof value === "string" && value !== "" ? value : null);
@@ -193,6 +204,10 @@ const text = (value: unknown): string | null => (typeof value === "string" && va
 /** Stripe's own words, with any key in them cut to its last four characters (Stripe masks most of it already). */
 export function scrubStripeText(value: string): string {
   return value.replace(/\b((?:sk|rk|pk)_(?:test|live)_|whsec_)[A-Za-z0-9*+/=]+/g, (whole, prefix: string) => `${prefix}…${whole.slice(-4).replace(/\*/g, "")}`);
+}
+
+export function stripeErrorOf(json: Record<string, unknown> | null, fallback: string): string {
+  return errorOf(json, fallback);
 }
 
 function errorOf(json: Record<string, unknown> | null, fallback: string): string {
@@ -221,6 +236,13 @@ export interface StripeSessionRequest {
    * it's done.
    */
   embedded?: boolean;
+  /**
+   * 291.4 Renewed by Stripe each period: a subscription (Checkout's mode
+   * "subscription"), its price and product carried in the session, so
+   * nothing is made in Stripe's Dashboard beforehand. Stripe renews at most
+   * every 3 years.
+   */
+  recurring?: { interval: "month" | "year"; intervalCount: number } | null;
 }
 
 /** A Checkout Session started: its ID (to read it back), and its page (hosted) or its secret for Stripe.js (144 embedded). */
@@ -243,22 +265,34 @@ export async function createStripeSession(keys: StripeKeys, request: StripeSessi
   if (unitAmount === null) throw new StripeError(`Stripe doesn't take this amount in ${request.currency.toUpperCase()}.`);
   const least = stripeMinimumCents(request.currency);
   if (least !== null && request.amountCents < least) throw new StripeError(`Stripe takes payments of at least ${(least / 100).toFixed(currencyDigits(request.currency))} ${request.currency.toUpperCase()}.`, { tooSmall: true });
+  const recurring = request.recurring ?? null;
+  if (recurring && (recurring.intervalCount < 1 || (recurring.interval === "year" ? recurring.intervalCount > 3 : recurring.intervalCount > 36))) {
+    throw new StripeError("Stripe renews a subscription at most every 3 years.");
+  }
   const { status, json } = await call(
     keys,
     "POST",
     "/v1/checkout/sessions",
     {
-      mode: "payment",
+      mode: recurring ? "subscription" : "payment",
       ...(request.embedded ? { ui_mode: "embedded", return_url: request.returnUrl } : { success_url: request.returnUrl, cancel_url: request.returnUrl }),
       client_reference_id: request.reference,
       ...(request.customerEmail ? { customer_email: request.customerEmail } : {}),
       expires_at: Math.floor(expiresAt.getTime() / 1000),
       metadata: { reference: request.reference },
-      payment_intent_data: { metadata: { reference: request.reference }, description: request.description.slice(0, 500) },
+      // 291.4 A subscription keeps the reference too: each renewal's invoice is traced back to the payment that started it.
+      ...(recurring
+        ? { subscription_data: { metadata: { reference: request.reference }, description: request.description.slice(0, 500) } }
+        : { payment_intent_data: { metadata: { reference: request.reference }, description: request.description.slice(0, 500) } }),
       line_items: [
         {
           quantity: 1,
-          price_data: { currency: request.currency.toLowerCase(), unit_amount: unitAmount, product_data: { name: request.description.slice(0, 250) || request.reference } },
+          price_data: {
+            currency: request.currency.toLowerCase(),
+            unit_amount: unitAmount,
+            product_data: { name: request.description.slice(0, 250) || request.reference },
+            ...(recurring ? { recurring: { interval: recurring.interval, interval_count: recurring.intervalCount } } : {}),
+          },
         },
       ],
     },
@@ -284,6 +318,10 @@ export interface StripePayment {
   currency: string | null;
   /** The PaymentIntent, which a refund names. */
   paymentIntent: string | null;
+  /** 291.4 A subscription's session: the subscription, its first invoice and the customer Stripe made; null for a single payment. */
+  subscription?: string | null;
+  invoice?: string | null;
+  customer?: string | null;
 }
 
 /** A Checkout Session as Stripe has it (GET /v1/checkout/sessions/{id}). */
@@ -292,14 +330,21 @@ export async function getStripeSession(keys: StripeKeys, sessionId: string, opti
   if (status === 404) return { paid: false, reference: null, amountCents: null, currency: null, paymentIntent: null };
   if (status >= 400 || !json) throw new StripeError(errorOf(json, `Stripe answered HTTP ${status}.`));
   const intent = json.payment_intent;
-  const currency = text(json.currency)?.toUpperCase() ?? null;
+  // 291.4 With Adaptive Pricing the customer pays in their own currency; what we asked for (the source currency) is under currency_conversion.
+  const conversion = record(json.currency_conversion);
+  const source = conversion && text(conversion.source_currency) ? conversion : null;
+  const currency = text(source ? source.source_currency : json.currency)?.toUpperCase() ?? null;
+  const total = source ? source.amount_total : json.amount_total;
   return {
     paid: json.payment_status === "paid" && json.status === "complete",
     reference: text(json.client_reference_id) ?? text(record(json.metadata)?.reference),
     // 132.32 Back from Stripe's units to cents.
-    amountCents: typeof json.amount_total === "number" && currency ? centsFromStripe(json.amount_total, currency) : null,
+    amountCents: typeof total === "number" && currency ? centsFromStripe(total, currency) : null,
     currency,
     paymentIntent: text(intent) ?? text(record(intent)?.id),
+    subscription: text(json.subscription) ?? text(record(json.subscription)?.id),
+    invoice: text(json.invoice) ?? text(record(json.invoice)?.id),
+    customer: text(json.customer) ?? text(record(json.customer)?.id),
   };
 }
 

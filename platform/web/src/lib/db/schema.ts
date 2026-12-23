@@ -50,6 +50,7 @@ import type {
   HostedSettings,
   PlatformSettingKey,
   PlanPaymentStatus,
+  YallappSubscriptionStatus,
   PaymentProviderId,
   BookingSetup,
   CourseSetup,
@@ -1060,6 +1061,8 @@ export const catalogOrders = mysqlTable(
     offers: jsonText<OrderOffer[]>("offers"),
     // 289.16 The group deal it was made for when its group completed: the group and the deal (JSON); null: an ordinary order.
     groupBuy: jsonText<OrderGroupBuy>("group_buy"),
+    // 291.11 A sale through Yallapp's account our team took off its list and totals; the shop keeps its order.
+    saleDeletedAt: time("sale_deleted_at"),
   },
   (t) => [
     uniqueIndex("catalog_orders_token_unique").on(t.tokenHash),
@@ -1126,6 +1129,15 @@ export const planPayments = mysqlTable(
     yalla: jsonText<PaidYalla>("yalla"),
     // 92.5 The agency that paid it (a client's plan, or its own top-up); null: none.
     agencyId: id("agency_id").references((): AnyMySqlColumn => agencies.id, { onDelete: "set null" }),
+    // 291.4 A renewal Stripe or PayPal charged on its own: the subscription it renews (null: paid by the client).
+    renewalOf: id("renewal_of"),
+    // 291.11 Deleted by our team (a test payment): the row stays, so nothing is recorded twice; no list or total counts it.
+    deletedAt: time("deleted_at"),
+    deletedBy: varchar("deleted_by", { length: 191 }),
+    // 291.12 Paid and not delivered yet: when its delivery last started (null: delivered).
+    undeliveredSince: time("undelivered_since"),
+    // 291.12 When its time was added to the app's license or add-on, in the same transaction (once, however often it's delivered).
+    givenAt: time("given_at"),
   },
   (t) => [
     uniqueIndex("plan_payments_token_unique").on(t.tokenHash),
@@ -1134,6 +1146,54 @@ export const planPayments = mysqlTable(
     index("plan_payments_app_idx").on(t.appId, t.createdAt),
     // 80.3 Payments still pending, oldest first.
     index("plan_payments_pending_idx").on(t.status, t.createdAt),
+    // 291.12 Paid ones whose delivery never finished.
+    index("plan_payments_undelivered_idx").on(t.undeliveredSince),
+  ],
+);
+
+/**
+ * 291.4 Yallapp's own subscriptions: a plan or an add-on of an app paid by
+ * Stripe or PayPal and renewed by them each period until the client stops
+ * it. One row per subscription at the gateway (its reference unique); each
+ * paid renewal is a plan payment of its own.
+ */
+export const yallappSubscriptions = mysqlTable(
+  "yallapp_subscriptions",
+  {
+    id: id("id").primaryKey(),
+    clientId: id("client_id")
+      .notNull()
+      .references(() => clients.id, { onDelete: "cascade" }),
+    appId: id("app_id").references((): AnyMySqlColumn => apps.id, { onDelete: "set null" }),
+    provider: varchar("provider", { length: 16 }).notNull().$type<"stripe" | "paypal">(),
+    providerRef: varchar("provider_ref", { length: 191 }).notNull(),
+    // Stripe's customer, for its billing page (null with PayPal).
+    customerRef: varchar("customer_ref", { length: 191 }),
+    firstPaymentId: id("first_payment_id").notNull(),
+    purpose: varchar("purpose", { length: 8 }).notNull().$type<"plan" | "addon">(),
+    plan: varchar("plan", { length: 16 }).$type<Plan>(),
+    appAddonId: id("app_addon_id"),
+    months: int("months").notNull().$type<PeriodMonths>(),
+    amountCents: bigint("amount_cents", { mode: "number", unsigned: true }).notNull(),
+    currency: varchar("currency", { length: 3 }).notNull().$type<CatalogCurrency>(),
+    status: varchar("status", { length: 16 }).notNull().$type<YallappSubscriptionStatus>(),
+    cancelAtPeriodEnd: boolean("cancel_at_period_end").notNull().default(false),
+    currentPeriodEnd: time("current_period_end"),
+    // The last failed renewal: when, its reference (emailed once each) and the page to pay it.
+    failedAt: time("failed_at"),
+    failedRef: varchar("failed_ref", { length: 191 }),
+    payUrl: varchar("pay_url", { length: 1000 }),
+    // 291.12 Asked to stop and not stopped at the gateway yet: when it was last asked (tried again until it is).
+    stopAskedAt: time("stop_asked_at"),
+    // 291.12 Started with the gateway's test keys: it charges no real money.
+    sandbox: boolean("sandbox").notNull().default(false),
+    createdAt: time("created_at").notNull(),
+    updatedAt: time("updated_at").notNull(),
+  },
+  (t) => [
+    uniqueIndex("yallapp_subscriptions_ref_unique").on(t.provider, t.providerRef),
+    index("yallapp_subscriptions_client_idx").on(t.clientId, t.createdAt),
+    index("yallapp_subscriptions_app_idx").on(t.appId, t.createdAt),
   ],
 );
 

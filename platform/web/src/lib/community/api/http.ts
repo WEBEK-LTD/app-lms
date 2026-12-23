@@ -47,7 +47,7 @@ export interface CommunityDeps {
   /** 233 Area B's academy, for the course checkout (lib/community/engage/checkout.ts); none: courses can't be bought. */
   courses?: CourseShop | null;
   /** 233 Yallapp's own website checkout (Studio Market's); none: courses can't be bought. */
-  courseCheckout?: (() => Promise<CourseCheckoutGateway>) | null;
+  courseCheckout?: ((buyer: { email: string | null | undefined }) => Promise<CourseCheckoutGateway>) | null;
 }
 
 export type CommunityMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";

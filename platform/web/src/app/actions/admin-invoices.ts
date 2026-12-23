@@ -13,7 +13,7 @@ import { receiptNumber } from "@/lib/billing/receipt";
 import { BILLING_CURRENCIES, parsePrice } from "@/lib/catalog/money";
 import { getStore } from "@/lib/data";
 import type { CatalogCurrency } from "@/lib/data/types";
-import { encryptionKey } from "@/lib/env";
+import { encryptionKey, paymentApiUrls } from "@/lib/env";
 import { fieldErrors, formValues, type FormState } from "@/lib/forms";
 import { refreshSitesSoon } from "@/lib/license/refresh-soon";
 import { PLANS } from "@/lib/plans";
@@ -56,8 +56,8 @@ export async function recordBankTransferAction(_: FormState, formData: FormData)
   if (apps.length > 0 && !app) return { errors: { appId: "Choose one of this client's apps." }, values };
 
   const now = new Date();
-  const outcome = await recordBankTransfer(
-    store,
+  const { payment, outcome } = await recordBankTransfer(
+    { store, now, encryptionKey: encryptionKey(), urls: paymentApiUrls() },
     {
       client,
       app,
@@ -68,8 +68,6 @@ export async function recordBankTransferAction(_: FormState, formData: FormData)
       reference: parsed.data.reference,
       recordedBy: admin.email,
     },
-    encryptionKey(),
-    now,
   );
   const plans = await getPlans(store);
   const user = await store.getUserById(client.userId);
@@ -78,13 +76,13 @@ export async function recordBankTransferAction(_: FormState, formData: FormData)
     action: "payments.bank_transfer",
     target: app ? { type: "app", id: app.id } : { type: "client", id: client.id },
     clientId: client.id,
-    summary: `Recorded a bank transfer of ${formatAmount(amountCents, parsed.data.currency)} (${parsed.data.reference}) from ${user?.name ?? "the client"} for ${app ? appLabel(app) : "the account's first app"}: invoice ${receiptNumber(outcome.payment)}, ${plans[outcome.change.plan].name} until ${outcome.activeUntil.toISOString().slice(0, 10)}`,
-    after: { invoice: receiptNumber(outcome.payment), plan: outcome.change.plan, expiresAt: outcome.activeUntil },
+    summary: `Recorded a bank transfer of ${formatAmount(amountCents, parsed.data.currency)} (${parsed.data.reference}) from ${user?.name ?? "the client"} for ${app ? appLabel(app) : "the account's first app"}: invoice ${receiptNumber(payment)}, ${outcome ? `${plans[outcome.change.plan].name} until ${outcome.activeUntil.toISOString().slice(0, 10)}` : `${plans[parsed.data.plan].name}, not given yet: it's tried again on its own`}`,
+    after: outcome ? { invoice: receiptNumber(payment), plan: outcome.change.plan, expiresAt: outcome.activeUntil } : { invoice: receiptNumber(payment) },
   });
-  // The activation or renewal email with the invoice as a PDF, as after a card payment.
-  await sendPlanPaidMail(store, client, outcome);
+  // The activation or renewal email with the invoice as a PDF, as after a card payment. 291.12 One that couldn't be given now is emailed when the frequent job gives it.
+  if (outcome) await sendPlanPaidMail(store, client, outcome);
   if (app) refreshSitesSoon([app.id]);
   revalidatePath("/admin/invoices");
   revalidatePath(`/admin/clients/${client.id}`);
-  redirect(`/admin/invoices?recorded=${outcome.payment.id}`);
+  redirect(`/admin/invoices?recorded=${payment.id}`);
 }

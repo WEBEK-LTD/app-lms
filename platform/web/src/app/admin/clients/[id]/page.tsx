@@ -30,11 +30,12 @@ import { APP_ERROR_DAYS, APP_ERROR_SOURCE_LABEL } from "@/lib/watch/app-errors";
 import { countryOptions } from "@/lib/account/country";
 import { ClientDetailsForm } from "../../forms";
 import { CallList, ManagerPicker } from "../../calls/parts";
-import { PAYMENT_STATUS, PAYMENT_TONE } from "../../payments/labels";
+import { PaymentState } from "../../payments/state";
 import { AVATAR_TILE } from "../../search-palette";
 import { ClientAddons } from "./addons";
 import { ClientAppsCard, PlanCard } from "./app-sections";
 import { PrimeGiftCard } from "./prime-gift";
+import { ClientRenewals } from "./renewals";
 import { Card, DONE, Facts, RERUN_FAILED, orElse, panel, settled, stateTone } from "./shared";
 import { AppBrowser, Tabs, type AppTile } from "./tabs";
 import { TeamNote } from "./team-note";
@@ -48,7 +49,7 @@ const TAB_IDS = ["overview", "apps", "payments", "activity", "errors", "team"] a
 function tabOf(query: Record<string, string | string[] | undefined>): string | null {
   const done = typeof query.done === "string" ? query.done : "";
   if (["manager", "call"].includes(done) || query.manager_error || query.call_error) return "team";
-  if (["moved", "plan-moved", "copied", "copied-media", "storage-added", "storage-removed", "storage-refused", "rerun", "hosted", "unhosted", "wordpress-ready"].includes(done) || query.rerun) return "apps";
+  if (["moved", "plan-moved", "copied", "copied-media", "storage-added", "storage-removed", "storage-removed-renews", "storage-refused", "rerun", "hosted", "unhosted", "wordpress-ready"].includes(done) || query.rerun) return "apps";
   if (query.addon) return "payments";
   return null;
 }
@@ -126,6 +127,8 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
   const buildsOf = new Map(apps.map((a) => [a.id, settled(store.listBuildsByApp(a.id, 20, "all"))]));
   const loads = {
     payments: settled(store.listPlanPayments({ clientId: client.id, limit: 500 })),
+    // 291.6 What renews on its own through Stripe or PayPal.
+    subscriptions: settled(store.listYallappSubscriptions({ clientId: client.id, limit: 50 })),
     audit: settled(store.listAuditEntries({ clientId: client.id, offset: 0, limit: 20 })),
     // 60 The people who work with the client, read-only.
     team: settled(store.listTeamMembers(client.id)),
@@ -348,7 +351,12 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
                     {client.status === "suspended" ? "Reinstate" : "Suspend"}
                   </SubmitButton>
                 </form>
-                <span className="text-xs text-muted">Suspending pauses every app of the account and its plugin connections.</span>
+                {/* 291.12 Nothing is charged for apps that are paused, and nothing starts again by itself. */}
+                <span className="text-xs text-muted">
+                  {client.status === "suspended"
+                    ? "Reinstating brings its apps back with the same plan dates. Automatic renewals that stopped when it was suspended don't start again: the client pays for the next period on the Plan page."
+                    : "Suspending pauses every app of the account and its plugin connections, and stops its automatic renewals by card or PayPal. Reinstating doesn't start them again: the client pays for the next period on the Plan page."}
+                </span>
               </div>
             ) : null}
           </Card>
@@ -528,15 +536,17 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
             {list.length === 0 ? (
               <p className="m-0 text-sm text-muted">No payments.</p>
             ) : (
-              <ul className="m-0 flex list-none flex-col gap-1.5 p-0 text-[13px]">
+              <ul className="m-0 flex list-none flex-col gap-3 p-0 text-[13px]">
                 {list.map((p) => (
                   <li key={p.id} className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <Badge tone={PAYMENT_TONE[p.status]}>{PAYMENT_STATUS[p.status]}</Badge>
+                    <PaymentState payment={p} now={now} give={may("payments.manage")} />
                     <span>
                       {formatAmount(p.amountCents, p.currency)} · {paymentWhat(p, planName(p.plan, plans))} · {formatDateTime(p.paidAt ?? p.createdAt)}
                       {apps.length > 1 ? ` · ${p.appId ? (appNames.get(p.appId) ?? "Deleted app") : "Before the first app"}` : ""}
                       {/* 95.2 Recorded by the team. */}
                       {p.method === "bank_transfer" ? ` · Bank transfer${p.bankReference ? ` (${p.bankReference})` : ""}` : ""}
+                      {/* 291.4 Charged on its own by the subscription the first payment started. */}
+                      {p.renewalOf ? " · Renewed on its own" : ""}
                     </span>
                     {/* 71 The receipt the client got, as a PDF. */}
                     {p.status === "paid" ? (
@@ -552,6 +562,10 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
           </Card>
         );
       })}
+      {/* 291.6 The subscriptions renewing plans and add-ons on their own: state, next charge, the last failure; 291.12 stopped here by those who manage payments. */}
+      {await panel(client.id, { id: "h-subscriptions", title: "Renewals" }, async () =>
+        ClientRenewals({ list: await loads.subscriptions, plans, appNames, canStop: may("payments.manage"), done: query.renewal, of: query.of }),
+      )}
       {/* 133 The apps' add-ons, and giving one by hand. Called here, not rendered later: a failure stays in its own panel. */}
       {await panel(client.id, { id: "h-client-addons", title: "Add-ons" }, () => ClientAddons({ store, clientId: client.id, apps, canGrant: may("clients.license"), notice: typeof query.addon === "string" ? query.addon : null }))}
     </div>
