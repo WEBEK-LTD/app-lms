@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { saveAccountCountryAction } from "@/app/actions/account";
+import { DefaultSelect } from "@/components/default-select";
 import { useDashT } from "./dashboard-i18n";
 import { FieldError, FormMessage, SubmitButton } from "./form";
 import { initialFormState } from "@/lib/forms";
@@ -22,7 +23,7 @@ export function AccountCountryForm({ current, options, readOnly }: { current: st
         <label htmlFor="f-country" className="text-sm font-semibold">
           {t("account.countryLabel")}
         </label>
-        <select
+        <DefaultSelect
           id="f-country"
           name="country"
           defaultValue={value}
@@ -37,7 +38,7 @@ export function AccountCountryForm({ current, options, readOnly }: { current: st
               {o.name}
             </option>
           ))}
-        </select>
+        </DefaultSelect>
         <FieldError id="f-country-error" error={state.errors?.country} />
       </div>
       {readOnly ? null : (

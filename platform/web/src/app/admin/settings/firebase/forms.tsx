@@ -9,6 +9,7 @@ import {
   updateFirebaseProjectAction,
   type FirebaseCheckState,
 } from "@/app/actions/admin-firebase";
+import { DefaultSelect } from "@/components/default-select";
 import { Field, FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import type { FirebaseProjectStatus } from "@/lib/data/types";
@@ -72,11 +73,11 @@ export function FirebaseProjectForm({ projectId, status, maxApps }: { projectId:
         <label htmlFor={`status-${projectId}`} className="text-sm font-semibold">
           Takes new clients
         </label>
-        <select id={`status-${projectId}`} name="status" defaultValue={state.values?.status ?? status} className="h-10 rounded-[10px] border border-line-strong bg-white px-3 text-sm">
+        <DefaultSelect id={`status-${projectId}`} name="status" defaultValue={state.values?.status ?? status} className="h-10 rounded-[10px] border border-line-strong bg-white px-3 text-sm">
           <option value="open">Open</option>
           <option value="full">Full</option>
           <option value="closed">Closed</option>
-        </select>
+        </DefaultSelect>
       </div>
       <Field small className="w-[140px]" label="Most apps" name="maxApps" id={`max-${projectId}`} inputMode="numeric" defaultValue={state.values?.maxApps ?? String(maxApps)} error={state.errors?.maxApps} />
       <SubmitButton variant="secondary" className="h-10" pendingText="Saving…">

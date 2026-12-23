@@ -78,7 +78,7 @@ export function TrackForm({
             <label htmlFor={`rejection-${id}`} className="text-sm font-semibold">
               {storeTitle} rejection reason
             </label>
-            <select id={`rejection-${id}`} name="rejection" defaultValue={v.rejection} className="input input-sm" aria-describedby={`rejection-${id}-hint`} aria-invalid={e.rejection ? true : undefined}>
+            <select key={v.rejection} id={`rejection-${id}`} name="rejection" defaultValue={v.rejection} className="input input-sm" aria-describedby={`rejection-${id}-hint`} aria-invalid={e.rejection ? true : undefined}>
               <option value="">Choose the reason</option>
               {reasons.map((r) => (
                 <option key={r.id} value={r.id}>

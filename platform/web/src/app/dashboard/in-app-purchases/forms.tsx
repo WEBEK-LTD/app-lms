@@ -4,6 +4,7 @@ import { useActionState, useState } from "react";
 import { checkStoresAction, resendPurchaseNoticeAction, saveStoreBillingAction, saveStoreItemAction, saveStorePriceAction, setStoreItemActiveAction, syncStoresNowAction } from "@/app/actions/store-billing";
 import { Field, FormMessage, SubmitButton } from "@/components/form";
 import { useDashT } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import { initialFormState } from "@/lib/forms";
 import { keepChoice } from "@/lib/keep-choice";
 
@@ -127,13 +128,13 @@ export function StoreItemForm({ item, currencies, defaultCurrency, formId }: { i
           <label htmlFor={id("currency")} className="text-sm font-semibold">
             {t("inapp.fieldCurrency")}
           </label>
-          <select id={id("currency")} name="currency" defaultValue={state.values?.currency || item?.currency || defaultCurrency} className="input">
+          <DefaultSelect id={id("currency")} name="currency" defaultValue={state.values?.currency || item?.currency || defaultCurrency} className="input">
             {currencies.map((c) => (
               <option key={c} value={c}>
                 {c}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
         </div>
       </div>
       {kind === "membership" ? (
@@ -145,10 +146,10 @@ export function StoreItemForm({ item, currencies, defaultCurrency, formId }: { i
               <label htmlFor={id("period")} className="text-sm font-semibold">
                 {t("inapp.fieldPeriod")}
               </label>
-              <select id={id("period")} name="period" defaultValue={state.values?.period || "month"} className="input">
+              <DefaultSelect id={id("period")} name="period" defaultValue={state.values?.period || "month"} className="input">
                 <option value="month">{t("inapp.periodMonth")}</option>
                 <option value="year">{t("inapp.periodYear")}</option>
-              </select>
+              </DefaultSelect>
             </div>
           )}
           <Field id={id("courses")} name="courses" label={t("inapp.fieldCourses")} hint={t("inapp.fieldCoursesHint")} defaultValue={state.values?.courses ?? item?.courseIds.join(", ") ?? ""} required dir="ltr" />

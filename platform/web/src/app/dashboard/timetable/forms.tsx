@@ -5,6 +5,7 @@ import { saveClassTemplateAction } from "@/app/actions/classes";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { initialFormState } from "@/lib/forms";
 import { useDashLang, useDashT } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import { formatDate } from "@/i18n/format";
 
 /** Sunday to Saturday: 1 January 2023 was a Sunday. */
@@ -16,13 +17,13 @@ function Select({ id, label, name, value, options, error }: { id: string; label:
       <label htmlFor={id} className="text-sm font-semibold">
         {label}
       </label>
-      <select id={id} name={name} defaultValue={value} className="input input-sm">
+      <DefaultSelect id={id} name={name} defaultValue={value} className="input input-sm">
         {options.map((o) => (
           <option key={o.value} value={o.value}>
             {o.label}
           </option>
         ))}
-      </select>
+      </DefaultSelect>
       <FieldError id={`${id}-error`} error={error} />
     </div>
   );

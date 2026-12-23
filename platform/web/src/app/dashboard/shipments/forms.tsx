@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { assignShipmentAction, moveShipmentAction } from "@/app/actions/delivery";
 import { FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { useDashT } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import { initialFormState } from "@/lib/forms";
 
 /** 104 Giving a shipment to a courier. */
@@ -19,7 +20,7 @@ export function AssignForm({ shipmentId, couriers, current }: { shipmentId: numb
           <label htmlFor="f-courierId" className="text-sm font-semibold">
             {t("delivery.chooseCourier")}
           </label>
-          <select id="f-courierId" name="courierId" defaultValue={current ? String(current) : ""} className="input" aria-describedby="f-courierId-error">
+          <DefaultSelect id="f-courierId" name="courierId" defaultValue={current ? String(current) : ""} className="input" aria-describedby="f-courierId-error">
             <option value="" disabled>
               —
             </option>
@@ -28,7 +29,7 @@ export function AssignForm({ shipmentId, couriers, current }: { shipmentId: numb
                 {c.label}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
         </div>
         <SubmitButton className="h-11" pendingText={t("common.saving")}>
           {t("delivery.give")}
@@ -51,13 +52,13 @@ export function MoveForm({ shipmentId, steps }: { shipmentId: number; steps: { v
         <label htmlFor="f-status" className="text-sm font-semibold">
           {t("delivery.stage")}
         </label>
-        <select id="f-status" name="status" defaultValue={steps[0]?.value} className="input max-w-[320px]">
+        <DefaultSelect id="f-status" name="status" defaultValue={steps[0]?.value} className="input max-w-[320px]">
           {steps.map((s) => (
             <option key={s.value} value={s.value}>
               {s.label}
             </option>
           ))}
-        </select>
+        </DefaultSelect>
       </div>
       <div className="flex flex-col gap-1.5">
         <label htmlFor="f-note" className="text-sm font-semibold">

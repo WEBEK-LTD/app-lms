@@ -3,6 +3,7 @@
 import { useActionState, useState, useTransition } from "react";
 import { assignCustomAppAction, removeCustomAppAssignmentAction, saveCustomAppAction } from "@/app/actions/admin-custom-apps";
 import { resetCustomAppLookAction } from "@/app/actions/studio-custom-app";
+import { DefaultSelect } from "@/components/default-select";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { btn } from "@/components/ui";
 import { initialFormState, type FormState } from "@/lib/forms";
@@ -80,13 +81,13 @@ export function CustomAppForm({
           <label htmlFor={`slug-${id ?? "new"}`} className="text-sm font-semibold">
             {text.slug}
           </label>
-          <select id={`slug-${id ?? "new"}`} name="slug" defaultValue={v("slug")} className="input" aria-describedby={`slug-${id ?? "new"}-hint`}>
+          <DefaultSelect id={`slug-${id ?? "new"}`} name="slug" defaultValue={v("slug")} className="input" aria-describedby={`slug-${id ?? "new"}-hint`}>
             {slugs.map((slug) => (
               <option key={slug} value={slug}>
                 {slug}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
           <span id={`slug-${id ?? "new"}-hint`} className="text-xs text-muted">
             {text.slugHint}
           </span>
@@ -98,13 +99,13 @@ export function CustomAppForm({
           <label htmlFor={`status-${id ?? "new"}`} className="text-sm font-semibold">
             {text.status}
           </label>
-          <select id={`status-${id ?? "new"}`} name="status" defaultValue={v("status")} className="input" aria-describedby={`status-${id ?? "new"}-hint`}>
+          <DefaultSelect id={`status-${id ?? "new"}`} name="status" defaultValue={v("status")} className="input" aria-describedby={`status-${id ?? "new"}-hint`}>
             {(["active", "draft", "retired"] as const).map((status) => (
               <option key={status} value={status}>
                 {statusLabel[status]}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
           <span id={`status-${id ?? "new"}-hint`} className="text-xs text-muted">
             {text.statusHint}
           </span>

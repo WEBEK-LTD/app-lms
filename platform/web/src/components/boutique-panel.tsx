@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DefaultSelect } from "@/components/default-select";
 import { Icon } from "./icon";
 import type { IconName } from "./icon-names";
 import { Card, field, primary, quiet } from "./partner-pages";
@@ -382,13 +383,13 @@ export function BoutiqueStatementSection({ w, lang, base, month, months, stateme
           <form action={base} className="flex items-center gap-2">
             <input type="hidden" name="tab" value="statement" />
             <input type="hidden" name="lang" value={lang} />
-            <select name="month" defaultValue={month} className={field}>
+            <DefaultSelect name="month" defaultValue={month} className={field}>
               {months.map((m) => (
                 <option key={m} value={m}>
                   {m}
                 </option>
               ))}
-            </select>
+            </DefaultSelect>
             <button className={quiet}>{w.month}</button>
           </form>
           {/* 289.12 The month shown, as a CSV file (the same statement as below). */}

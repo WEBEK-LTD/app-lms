@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { changeContractAction, createContractAction, saveContractPartyAction, saveContractTemplateAction } from "@/app/actions/admin-contracts";
+import { DefaultSelect } from "@/components/default-select";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { initialFormState } from "@/lib/forms";
 import { keepChoice } from "@/lib/keep-choice";
@@ -89,14 +90,14 @@ function TemplateSelect({ templates, value, error }: { templates: TemplateChoice
       <label htmlFor="f-template" className="text-sm font-semibold">
         Template
       </label>
-      <select id="f-template" name="template" defaultValue={value} className={select} aria-invalid={error ? true : undefined}>
+      <DefaultSelect id="f-template" name="template" defaultValue={value} className={select} aria-invalid={error ? true : undefined}>
         {templates.map((t) => (
           <option key={t.id} value={t.id}>
             {t.label}
             {t.draft ? " · Draft, have a lawyer review before sending" : ""}
           </option>
         ))}
-      </select>
+      </DefaultSelect>
       <FieldError id="f-template-error" error={error} />
     </div>
   );

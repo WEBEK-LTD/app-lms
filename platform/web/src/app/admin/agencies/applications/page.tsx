@@ -3,6 +3,7 @@ import Link from "@/app/admin/link";
 import { setAgencyApplicationStatusAction } from "@/app/actions/admin-agencies";
 import { EmptyRow, TabLinks } from "@/app/admin/kit";
 import { AdminTitle } from "@/app/admin/title";
+import { DefaultSelect } from "@/components/default-select";
 import { SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { ReadOnly } from "@/components/read-only";
@@ -165,13 +166,13 @@ function ApplicationCard({
             <input type="hidden" name="show" value={show} />
             <label className="flex flex-col gap-1.5 text-sm font-semibold">
               Status
-              <select name="status" defaultValue={a.status} className="input h-11" aria-label={`Status of ${a.agencyName}'s application`}>
+              <DefaultSelect name="status" defaultValue={a.status} className="input h-11" aria-label={`Status of ${a.agencyName}'s application`}>
                 {APPLICATION_STATUSES.map((s) => (
                   <option key={s} value={s}>
                     {APPLICATION_STATUS_LABEL[s]}
                   </option>
                 ))}
-              </select>
+              </DefaultSelect>
             </label>
             <SubmitButton variant="secondary" className="h-11">
               Save

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { deleteCohortAction, deleteCourseAction } from "@/app/actions/courses";
+import { DefaultSelect } from "@/components/default-select";
 import { SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { Badge, EmptyState, formatDate, PageHeader, Section } from "@/components/ui";
@@ -233,14 +234,14 @@ export default async function CoursePage({ params, searchParams }: PageProps<"/d
                 <label htmlFor="f-course-teacher" className="sr-only">
                   {t("teachers.courseTeacher")}
                 </label>
-                <select id="f-course-teacher" name="teacherId" defaultValue={course.teacherId ? String(course.teacherId) : ""} className="input h-10 min-w-0 flex-[1_1_200px]">
+                <DefaultSelect id="f-course-teacher" name="teacherId" defaultValue={course.teacherId ? String(course.teacherId) : ""} className="input h-10 min-w-0 flex-[1_1_200px]">
                   <option value="">{t("teachers.theAcademy")}</option>
                   {teachers.map((teacher) => (
                     <option key={teacher.id} value={teacher.id}>
                       {teacher.name}
                     </option>
                   ))}
-                </select>
+                </DefaultSelect>
                 <SubmitButton variant="secondary" className="h-10">
                   {t("teachers.setTeacher")}
                 </SubmitButton>

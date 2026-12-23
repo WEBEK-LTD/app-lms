@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { recordBankTransferAction } from "@/app/actions/admin-invoices";
+import { DefaultSelect } from "@/components/default-select";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import type { CatalogCurrency } from "@/lib/data/types";
 import { initialFormState } from "@/lib/forms";
@@ -28,7 +29,7 @@ export function BankTransferForm({
       <label htmlFor={`f-${name}`} className="text-sm font-semibold">
         {label}
       </label>
-      <select
+      <DefaultSelect
         id={`f-${name}`}
         name={name}
         className="input input-sm"
@@ -41,7 +42,7 @@ export function BankTransferForm({
             {o.label}
           </option>
         ))}
-      </select>
+      </DefaultSelect>
       <FieldError id={`f-${name}-error`} error={state.errors?.[name]} />
     </div>
   );

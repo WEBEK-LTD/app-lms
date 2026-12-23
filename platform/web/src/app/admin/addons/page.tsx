@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/app/admin/link";
 import { deleteAddonAction, updateAddonTaskAction } from "@/app/actions/admin-addons";
+import { DefaultSelect } from "@/components/default-select";
 import { SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { ICON_NAMES, type IconName } from "@/components/icon-names";
@@ -302,11 +303,11 @@ function TaskRow({ task, owner, saved }: { task: AppAddon; owner: { app: string;
           <label htmlFor={`task-${task.id}-status`} className="text-sm font-semibold">
             Status
           </label>
-          <select id={`task-${task.id}-status`} name="status" defaultValue={task.taskStatus ?? "new"} className="input input-sm">
+          <DefaultSelect id={`task-${task.id}-status`} name="status" defaultValue={task.taskStatus ?? "new"} className="input input-sm">
             <option value="new">New</option>
             <option value="in_progress">In progress</option>
             <option value="done">Done</option>
-          </select>
+          </DefaultSelect>
         </div>
         <div className="flex min-w-[220px] flex-1 flex-col gap-1.5">
           <label htmlFor={`task-${task.id}-note`} className="text-sm font-semibold">

@@ -5,6 +5,7 @@ import { cmLinks } from "@/components/community/site/links";
 import { ApiButton, ApiForm, PageNote } from "@/components/community/site/next-ui";
 import { communityApi } from "@/lib/community/site-client";
 import { CM_WORDS2 } from "@/components/community/site/words2";
+import { DefaultSelect } from "@/components/default-select";
 import { quizAuthorAction } from "../../next-actions";
 import { PriceForm } from "./amount";
 
@@ -33,9 +34,9 @@ export default async function AdminAcademyPage({ searchParams }: { searchParams:
       <label className="cm-field">{w2.title}<input name="title" required minLength={3} maxLength={160} defaultValue={x?.title ?? ""} /></label>
       <label className="cm-field">{w2.tutorialSummary}<textarea name="summary" maxLength={2000} defaultValue={x?.summary ?? ""} /></label>
       <div className="cm-row" style={{ gap: 14 }}>
-        <label className="cm-field" style={{ flex: 1 }}>{w2.level}<select name="level" defaultValue={x?.level ?? "beginner"}>{(["beginner", "intermediate", "advanced"] as const).map((l) => <option key={l} value={l}>{w[`level_${l}`]}</option>)}</select></label>
-        <label className="cm-field" style={{ flex: 1 }}>{w.language}<select name="language" defaultValue={x?.language ?? "en"}><option value="en">English</option><option value="ar">العربية</option><option value="tr">Türkçe</option></select></label>
-        <label className="cm-field" style={{ flex: 1 }}>{w2.status}<select name="status" defaultValue={x?.status ?? "draft"}><option value="draft">{w2.inReview}</option><option value="published">{w2.published}</option></select></label>
+        <label className="cm-field" style={{ flex: 1 }}>{w2.level}<DefaultSelect name="level" defaultValue={x?.level ?? "beginner"}>{(["beginner", "intermediate", "advanced"] as const).map((l) => <option key={l} value={l}>{w[`level_${l}`]}</option>)}</DefaultSelect></label>
+        <label className="cm-field" style={{ flex: 1 }}>{w.language}<DefaultSelect name="language" defaultValue={x?.language ?? "en"}><option value="en">English</option><option value="ar">العربية</option><option value="tr">Türkçe</option></DefaultSelect></label>
+        <label className="cm-field" style={{ flex: 1 }}>{w2.status}<DefaultSelect name="status" defaultValue={x?.status ?? "draft"}><option value="draft">{w2.inReview}</option><option value="published">{w2.published}</option></DefaultSelect></label>
       </div>
       <label className="cm-field">{w2.cover}<input type="url" name="cover_url" defaultValue={x?.cover_url ?? ""} placeholder="https://" /></label>
       <input type="hidden" name="b:free" value="0" />
@@ -46,7 +47,7 @@ export default async function AdminAcademyPage({ searchParams }: { searchParams:
     <>
       <label className="cm-field">{w2.title}<input name="title" required minLength={3} maxLength={160} defaultValue={l?.title ?? ""} /></label>
       <div className="cm-row" style={{ gap: 14 }}>
-        <label className="cm-field" style={{ flex: 1 }}>{w2.eventKind}<select name="kind" defaultValue={l?.kind ?? "video"}><option value="video">{w.videoKind}</option><option value="article">{w.article}</option></select></label>
+        <label className="cm-field" style={{ flex: 1 }}>{w2.eventKind}<DefaultSelect name="kind" defaultValue={l?.kind ?? "video"}><option value="video">{w.videoKind}</option><option value="article">{w.article}</option></DefaultSelect></label>
         <label className="cm-field" style={{ flex: 2 }}>{w2.videoUrl}<input type="url" name="video_url" defaultValue={l?.video_url ?? ""} placeholder="https://" /></label>
         <label className="cm-field" style={{ flex: 1 }}>{w2.minutes.replace("{n} ", "")}<input type="number" name="n:duration_seconds" min={0} defaultValue={l?.duration_seconds ?? ""} /></label>
       </div>

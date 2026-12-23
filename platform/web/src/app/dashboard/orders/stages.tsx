@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { setOrderStageAction } from "@/app/actions/catalog";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { useDashT, useKnownText } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import type { DashKey } from "@/i18n/dashboard";
 import { initialFormState } from "@/lib/forms";
 
@@ -52,14 +53,14 @@ function StageForm({ stage, props }: { stage: string; props: StageFormProps }) {
             <label htmlFor={f("reason")} className="text-sm font-semibold">
               {t("orders.stageReason")}
             </label>
-            <select id={f("reason")} name="reason" defaultValue={v("reason")} className="input" aria-describedby={`${f("reason")}-error`}>
+            <DefaultSelect id={f("reason")} name="reason" defaultValue={v("reason")} className="input" aria-describedby={`${f("reason")}-error`}>
               <option value="" />
               {(stage === "postponed" ? POSTPONE : FAILED).map((r) => (
                 <option key={r} value={r}>
                   {t(`orders.reason_${r}` as DashKey)}
                 </option>
               ))}
-            </select>
+            </DefaultSelect>
             <FieldError id={`${f("reason")}-error`} error={e("reason")} />
           </div>
         ) : null}
@@ -84,14 +85,14 @@ function StageForm({ stage, props }: { stage: string; props: StageFormProps }) {
                 <label htmlFor={f("slot_id")} className="text-sm font-semibold">
                   {t("orders.stageSlot")}
                 </label>
-                <select id={f("slot_id")} name="slot_id" defaultValue={v("slot_id")} className="input" dir="ltr">
+                <DefaultSelect id={f("slot_id")} name="slot_id" defaultValue={v("slot_id")} className="input" dir="ltr">
                   <option value="">{t("orders.stageSlotAny")}</option>
                   {props.slots.map((s) => (
                     <option key={s.id} value={s.id}>
                       {s.label}
                     </option>
                   ))}
-                </select>
+                </DefaultSelect>
                 <FieldError id={`${f("slot_id")}-error`} error={e("slot_id")} />
               </div>
             ) : null}

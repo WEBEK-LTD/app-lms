@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { addBotPhraseAction, mapBotUnmatchedAction } from "@/app/actions/admin-bot";
+import { DefaultSelect } from "@/components/default-select";
 import { FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { initialFormState } from "@/lib/forms";
 
@@ -23,13 +24,13 @@ export function AddPhraseForm({ intent, label, langs, lang, max }: { intent: str
           <label htmlFor={`${id}-lang`} className="text-sm font-semibold">
             Language
           </label>
-          <select id={`${id}-lang`} name="lang" className="input input-sm" defaultValue={state.values?.lang || lang}>
+          <DefaultSelect id={`${id}-lang`} name="lang" className="input input-sm" defaultValue={state.values?.lang || lang}>
             {langs.map((o) => (
               <option key={o.value} value={o.value}>
                 {o.label}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
         </div>
         <div className="flex min-w-[min(260px,100%)] flex-1 flex-col gap-1.5">
           <label htmlFor={`${id}-text`} className="text-sm font-semibold">
@@ -93,26 +94,26 @@ export function MapForm({ row, intents, intent, langs, lang }: { row: Unmatched;
           <label htmlFor={`${id}-intent`} className="text-sm font-semibold">
             Intent
           </label>
-          <select id={`${id}-intent`} name="intent" className="input input-sm" defaultValue={state.values?.intent ?? intent ?? ""}>
+          <DefaultSelect id={`${id}-intent`} name="intent" className="input input-sm" defaultValue={state.values?.intent ?? intent ?? ""}>
             {intent ? null : <option value="">Choose…</option>}
             {intents.map((o) => (
               <option key={o.value} value={o.value}>
                 {o.label}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
         </div>
         <div className="flex flex-col gap-1.5">
           <label htmlFor={`${id}-lang`} className="text-sm font-semibold">
             Language
           </label>
-          <select id={`${id}-lang`} name="lang" className="input input-sm" defaultValue={state.values?.lang ?? lang}>
+          <DefaultSelect id={`${id}-lang`} name="lang" className="input input-sm" defaultValue={state.values?.lang ?? lang}>
             {langs.map((o) => (
               <option key={o.value} value={o.value}>
                 {o.label}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
         </div>
         <div className="flex min-w-[min(240px,100%)] flex-1 flex-col gap-1.5">
           <label htmlFor={`${id}-text`} className="text-sm font-semibold">

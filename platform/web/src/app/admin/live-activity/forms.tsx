@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { addLiveEntryAction, saveLiveSettingAction } from "@/app/actions/admin-live";
+import { DefaultSelect } from "@/components/default-select";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { initialFormState } from "@/lib/forms";
 import { LIVE_KIND_LABEL, LIVE_KINDS, LIVE_LIMITS, LIVE_PAGES, LIVE_PAGES_LABEL, type LiveActivitySetting } from "@/lib/live-activity/types";
@@ -109,14 +110,14 @@ export function LiveEntryForm({ plans, countries, today }: { plans: Option[]; co
           <label htmlFor="f-plan" className="text-sm font-semibold">
             Plan
           </label>
-          <select id="f-plan" name="plan" className="input input-sm" defaultValue={v.plan ?? ""} aria-invalid={state.errors?.plan ? true : undefined} aria-describedby={state.errors?.plan ? "f-plan-error" : undefined}>
+          <DefaultSelect id="f-plan" name="plan" className="input input-sm" defaultValue={v.plan ?? ""} aria-invalid={state.errors?.plan ? true : undefined} aria-describedby={state.errors?.plan ? "f-plan-error" : undefined}>
             <option value="">Choose…</option>
             {plans.map((p) => (
               <option key={p.value} value={p.value}>
                 {p.label}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
           <FieldError id="f-plan-error" error={state.errors?.plan} />
         </div>
         <Field label="The day they subscribed or agreed" name="agreedOn" type="date" max={today} defaultValue={v.agreedOn ?? today} error={state.errors?.agreedOn} small />
@@ -125,14 +126,14 @@ export function LiveEntryForm({ plans, countries, today }: { plans: Option[]; co
           <label htmlFor="f-country" className="text-sm font-semibold">
             Country (optional)
           </label>
-          <select id="f-country" name="country" className="input input-sm" defaultValue={v.country ?? ""} aria-invalid={state.errors?.country ? true : undefined} aria-describedby={state.errors?.country ? "f-country-error" : undefined}>
+          <DefaultSelect id="f-country" name="country" className="input input-sm" defaultValue={v.country ?? ""} aria-invalid={state.errors?.country ? true : undefined} aria-describedby={state.errors?.country ? "f-country-error" : undefined}>
             <option value="">None</option>
             {countries.map((c) => (
               <option key={c.value} value={c.value}>
                 {c.label}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
           <FieldError id="f-country-error" error={state.errors?.country} />
         </div>
         <Field

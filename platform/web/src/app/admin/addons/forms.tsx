@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { saveAddonAction, saveTopPlansAction } from "@/app/actions/admin-addons";
+import { DefaultSelect } from "@/components/default-select";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
@@ -148,14 +149,14 @@ export function AddonForm({
                 <label htmlFor="addon-limit" className="text-sm font-semibold">
                   Adds to
                 </label>
-                <select id="addon-limit" name="limit" defaultValue={v("limit", addon.limit)} className="input input-sm">
+                <DefaultSelect id="addon-limit" name="limit" defaultValue={v("limit", addon.limit)} className="input input-sm">
                   <option value="">Choose a limit</option>
                   {limits.map((l) => (
                     <option key={l.id} value={l.id}>
                       {l.label}
                     </option>
                   ))}
-                </select>
+                </DefaultSelect>
                 <FieldError id="addon-limit-error" error={state.errors?.limit} />
               </div>
               <Field label="How much one adds" name="amount" inputMode="decimal" defaultValue={v("amount", addon.amount)} hint="Like 10 pages, or 5 for 5 GB." error={state.errors?.amount} small />
@@ -165,14 +166,14 @@ export function AddonForm({
               <label htmlFor="addon-feature" className="text-sm font-semibold">
                 {kind === "feature" ? "Switches on" : "Also switches on (optional)"}
               </label>
-              <select id="addon-feature" name="feature" defaultValue={v("feature", addon.feature)} className="input input-sm">
+              <DefaultSelect id="addon-feature" name="feature" defaultValue={v("feature", addon.feature)} className="input input-sm">
                 <option value="">{kind === "feature" ? "Choose a feature" : "Nothing"}</option>
                 {features.map((f) => (
                   <option key={f.id} value={f.id}>
                     {f.label}
                   </option>
                 ))}
-              </select>
+              </DefaultSelect>
               <span className="text-xs text-muted">
                 {kind === "service" ? "A service opens a task in Tasks and emails the team. It can switch a feature on while it runs." : "While it runs, the app has the feature as if its plan had it."}
               </span>
@@ -291,11 +292,11 @@ export function AddonForm({
             <label htmlFor="addon-family" className="text-sm font-semibold">
               Apps
             </label>
-            <select id="addon-family" name="family" defaultValue={v("family", addon.family)} className="input input-sm">
+            <DefaultSelect id="addon-family" name="family" defaultValue={v("family", addon.family)} className="input input-sm">
               <option value="both">Regular apps and Studio projects</option>
               <option value="regular">Regular apps only</option>
               <option value="studio">Studio projects only</option>
-            </select>
+            </DefaultSelect>
           </div>
           <Field label="Order in the list" name="order" inputMode="numeric" defaultValue={v("order", addon.order)} hint="Lower first." error={state.errors?.order} small />
         </div>
@@ -348,14 +349,14 @@ export function TopPlansForm({ families }: { families: { family: "regular" | "st
             <label htmlFor={`top-${f.family}`} className="text-sm font-semibold">
               {f.label}
             </label>
-            <select id={`top-${f.family}`} name={f.family} defaultValue={state.values?.[f.family] ?? f.value} className="input input-sm">
+            <DefaultSelect id={`top-${f.family}`} name={f.family} defaultValue={state.values?.[f.family] ?? f.value} className="input input-sm">
               <option value="">{f.defaultName ? `Default: ${f.defaultName}` : "Default"}</option>
               {f.plans.map((p) => (
                 <option key={p.id} value={p.id}>
                   {p.name}
                 </option>
               ))}
-            </select>
+            </DefaultSelect>
             <FieldError id={`top-${f.family}-error`} error={state.errors?.[f.family]} />
           </div>
         ))}

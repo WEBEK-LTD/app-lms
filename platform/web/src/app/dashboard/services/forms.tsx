@@ -14,6 +14,7 @@ import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form"
 import { INTAKE_TYPE_LABELS, INTAKE_TYPES } from "@/lib/bookings/intake";
 import { initialFormState } from "@/lib/forms";
 import { useDashLang, useDashT, useKnownText } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import { formatDate } from "@/i18n/format";
 
 /** Sunday to Saturday: 1 January 2023 was a Sunday. */
@@ -34,13 +35,13 @@ function Select({ label, name, value, options, error }: { label: string; name: s
       <label htmlFor={`f-${name}`} className="text-sm font-semibold">
         {label}
       </label>
-      <select id={`f-${name}`} name={name} defaultValue={value} className="input input-sm">
+      <DefaultSelect id={`f-${name}`} name={name} defaultValue={value} className="input input-sm">
         {options.map((o) => (
           <option key={o.value} value={o.value}>
             {o.label}
           </option>
         ))}
-      </select>
+      </DefaultSelect>
       <FieldError id={`f-${name}-error`} error={error} />
     </div>
   );
@@ -290,13 +291,13 @@ export function IntakeFieldForm({ current, submit }: { current: Record<string, s
           <label htmlFor={`${key}-type`} className="text-sm font-semibold">
             {t("bookings.answer")}
           </label>
-          <select id={`${key}-type`} name="type" defaultValue={v.type || "text"} className="input input-sm">
+          <DefaultSelect id={`${key}-type`} name="type" defaultValue={v.type || "text"} className="input input-sm">
             {INTAKE_TYPES.map((type) => (
               <option key={type} value={type}>
                 {known(INTAKE_TYPE_LABELS[type])}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
           <FieldError id={`${key}-type-error`} error={e.type} />
         </div>
       </div>

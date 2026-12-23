@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import { saveDesignerPageAction } from "@/app/actions/designer-page";
 import { useDashT } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import { FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { DesignerAvatar } from "@/components/studio-market/parts";
@@ -182,13 +183,13 @@ export function ProfileForm({ profile, chip, countries, host, pageHref }: { prof
           <label htmlFor="f-country" className="text-sm font-semibold">
             {t("studioMarket.countryLabel")}
           </label>
-          <select id="f-country" name="country" defaultValue={v("country", profile.country)} className="input" aria-invalid={errors.country ? true : undefined}>
+          <DefaultSelect id="f-country" name="country" defaultValue={v("country", profile.country)} className="input" aria-invalid={errors.country ? true : undefined}>
             {countries.map((c) => (
               <option key={c.code} value={c.code}>
                 {c.name}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
           <FieldError id="f-country-error" error={errors.country} />
           <label className="mt-1 flex cursor-pointer items-center gap-2.5 text-[15px]">
             <input type="checkbox" name="showCountry" defaultChecked={state.values ? state.values.showCountry === "on" : profile.showCountry} className="h-5 w-5 accent-[var(--color-midnight)]" />

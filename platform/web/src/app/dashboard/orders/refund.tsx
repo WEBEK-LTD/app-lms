@@ -5,6 +5,7 @@ import { refundDonationAction, refundOrderAction } from "@/app/actions/refunds";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { initialFormState } from "@/lib/forms";
 import { useDashT, useKnownText } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import type { DashKey } from "@/i18n/dashboard";
 
 /** 47 The serializable part of RefundOptions (lib/refunds/service.ts) the form needs. */
@@ -92,13 +93,13 @@ export function RefundForm({ kind, id, label, options }: { kind: "order" | "dona
             <label htmlFor={f("reason")} className="text-sm font-semibold">
               {t("orders.reason")}
             </label>
-            <select id={f("reason")} name="reason" defaultValue={v("reason", "buyer_request")} className="input">
+            <DefaultSelect id={f("reason")} name="reason" defaultValue={v("reason", "buyer_request")} className="input">
               {REASONS.map(([value, text]) => (
                 <option key={value} value={value}>
                   {t(text)}
                 </option>
               ))}
-            </select>
+            </DefaultSelect>
             <FieldError id={`${f("reason")}-error`} error={state.errors?.reason} />
           </div>
         </div>

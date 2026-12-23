@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import { addGroupDealAction, updateGroupDealAction } from "@/app/actions/groups";
 import { useDashLang, useDashT } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { FormActions } from "@/components/page-kit";
@@ -81,10 +82,10 @@ export function GroupDealForm({ deal, choices, currency }: { deal?: { id: number
           <label htmlFor={f("unit")} className="text-sm font-semibold">
             {t("groups.unit")}
           </label>
-          <select id={f("unit")} name="unit" defaultValue={v.unit === "hours" ? "hours" : "days"} className="input input-sm">
+          <DefaultSelect id={f("unit")} name="unit" defaultValue={v.unit === "hours" ? "hours" : "days"} className="input input-sm">
             <option value="days">{t("groups.unitDays")}</option>
             <option value="hours">{t("groups.unitHours")}</option>
-          </select>
+          </DefaultSelect>
         </div>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">

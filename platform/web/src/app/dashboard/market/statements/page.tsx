@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DefaultSelect } from "@/components/default-select";
 import { Icon } from "@/components/icon";
 import { btn, EmptyState, PageHeader, Section } from "@/components/ui";
 import { requireClient } from "@/lib/auth/session";
@@ -53,13 +54,13 @@ export default async function StatementsPage({ searchParams }: { searchParams: P
       <form className="flex flex-wrap items-end gap-3" method="get">
         <label className="flex flex-col gap-1 text-[13px] font-semibold text-ink-3">
           {t("market.stMonth")}
-          <select name="month" defaultValue={month} className="input h-10" dir="ltr">
+          <DefaultSelect name="month" defaultValue={month} className="input h-10" dir="ltr">
             {lastMonths(now).map((m) => (
               <option key={m} value={m}>
                 {m}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
         </label>
         <button type="submit" className={`${btn.secondary} h-10 px-4 text-sm`}>
           {t("market.stShow")}

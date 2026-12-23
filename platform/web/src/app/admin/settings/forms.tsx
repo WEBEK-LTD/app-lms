@@ -23,6 +23,7 @@ import {
   sendTestEmailAction,
   testPaymentAccountAction,
 } from "@/app/actions/admin-settings";
+import { DefaultSelect } from "@/components/default-select";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { initialFormState } from "@/lib/forms";
 import { keepChoice } from "@/lib/keep-choice";
@@ -298,11 +299,11 @@ export function PlanBillingForm({ provider, rate, methods }: { provider: "iyzico
           <label htmlFor="f-plan-provider" className="text-sm font-semibold">
             Gateway for plans
           </label>
-          <select id="f-plan-provider" name="planProvider" defaultValue={state.values?.planProvider ?? provider} className="input">
+          <DefaultSelect id="f-plan-provider" name="planProvider" defaultValue={state.values?.planProvider ?? provider} className="input">
             <option value="kashier">Kashier (charges in EGP)</option>
             <option value="fawaterk">Fawaterk (charges in EGP)</option>
             <option value="iyzico">iyzico (charges the USD price)</option>
-          </select>
+          </DefaultSelect>
           <FieldError id="f-plan-provider-error" error={state.errors?.planProvider} />
         </div>
         <Field

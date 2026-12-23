@@ -4,6 +4,7 @@ import { useActionState, useState } from "react";
 import { saveWheelAction } from "@/app/actions/wheel";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { useDashT } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import { Icon } from "@/components/icon";
 import { FormActions, FormSection } from "@/components/page-kit";
 import { btn } from "@/components/ui";
@@ -163,13 +164,13 @@ export function WheelForm({ values, currency }: { values: Record<string, string>
               <label htmlFor="f-wheel-frequency" className="text-sm font-semibold">
                 {t("wheel.frequency")}
               </label>
-              <select id="f-wheel-frequency" name="frequency" defaultValue={value("frequency")} className="input" aria-describedby="f-wheel-frequency-hint">
+              <DefaultSelect id="f-wheel-frequency" name="frequency" defaultValue={value("frequency")} className="input" aria-describedby="f-wheel-frequency-hint">
                 {FREQUENCIES.map((f) => (
                   <option key={f} value={f}>
                     {t(`wheel.frequency_${f}`)}
                   </option>
                 ))}
-              </select>
+              </DefaultSelect>
               <span id="f-wheel-frequency-hint" className="text-xs text-muted">
                 {t("wheel.frequencyHint")}
               </span>

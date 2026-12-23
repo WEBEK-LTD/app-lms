@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/app/admin/link";
+import { DefaultSelect } from "@/components/default-select";
 import { Icon } from "@/components/icon";
 import { Badge, btn, Card, EmptyState, formatDateTime, Notice } from "@/components/ui";
 import { LANG_INFO, type Lang } from "@/i18n/config";
@@ -48,13 +49,13 @@ function UsAndThem({ data, facts, pick }: { data: SeoKeywordData; facts: readonl
         <form method="get" action="/admin/seo/keywords#us-and-them" className="flex flex-wrap items-end gap-2">
           <label className="flex min-w-[240px] flex-1 flex-col gap-1 text-sm font-semibold">
             Keyword
-            <select name="k" defaultValue={`${chosen.lang}|${chosen.keyword}`} className="input font-normal">
+            <DefaultSelect name="k" defaultValue={`${chosen.lang}|${chosen.keyword}`} className="input font-normal">
               {choices.map((c) => (
                 <option key={`${c.lang}|${c.keyword}`} value={`${c.lang}|${c.keyword}`}>
                   {c.keyword} ({c.lang.toUpperCase()}, {SOURCE_LABEL[c.source]})
                 </option>
               ))}
-            </select>
+            </DefaultSelect>
           </label>
           <button type="submit" className={`${btn.secondary} h-11`}>
             Compare

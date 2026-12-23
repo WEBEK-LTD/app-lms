@@ -3,6 +3,7 @@
 import { startTransition, useActionState, useEffect, useRef, type ReactNode } from "react";
 import { FormMessage } from "@/components/form";
 import { useDashT, useKnownText } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import { Icon } from "@/components/icon";
 import { FormActions } from "@/components/page-kit";
 import { btn } from "@/components/ui";
@@ -98,14 +99,14 @@ export function Choice({
       <label htmlFor={id} className="text-sm font-semibold">
         {label}
       </label>
-      <select id={id} name={name} defaultValue={defaultValue} className="input">
+      <DefaultSelect id={id} name={name} defaultValue={defaultValue} className="input">
         {empty !== undefined ? <option value="">{empty}</option> : null}
         {options.map((o) => (
           <option key={o.value} value={o.value}>
             {o.label}
           </option>
         ))}
-      </select>
+      </DefaultSelect>
     </div>
   );
 }

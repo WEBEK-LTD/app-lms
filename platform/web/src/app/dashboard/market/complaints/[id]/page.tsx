@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DefaultSelect } from "@/components/default-select";
 import { Icon } from "@/components/icon";
 import { btn, formatDateTime, Notice, PageHeader, Section } from "@/components/ui";
 import { DetailLayout } from "@/components/page-kit";
@@ -203,13 +204,13 @@ export default async function ComplaintPage({ params, searchParams }: { params: 
           {active ? (
             <form action={statusComplaintAction} className="flex items-end gap-2">
               <input type="hidden" name="id" value={c.id} />
-              <select name="status" defaultValue={c.status} aria-label={t("market.status")} className="input h-10 flex-1">
+              <DefaultSelect name="status" defaultValue={c.status} aria-label={t("market.status")} className="input h-10 flex-1">
                 {(["open", "in_review", "waiting_for_customer"] as const).map((s) => (
                   <option key={s} value={s}>
                     {t(`market.cs_${s}`)}
                   </option>
                 ))}
-              </select>
+              </DefaultSelect>
               <button type="submit" className={`${btn.secondary} h-10 px-3 text-sm`}>
                 {t("market.saveStatus")}
               </button>
@@ -279,13 +280,13 @@ export default async function ComplaintPage({ params, searchParams }: { params: 
               <label htmlFor="d-to" className={label}>
                 {t("market.refundTo")}
               </label>
-              <select id="d-to" name="to" defaultValue={order.paymentMethod === "cash" ? "wallet" : "payment"} className="input h-10">
+              <DefaultSelect id="d-to" name="to" defaultValue={order.paymentMethod === "cash" ? "wallet" : "payment"} className="input h-10">
                 {(["payment", "wallet", "coupon"] as const).map((to) => (
                   <option key={to} value={to} disabled={to === "payment" && order.paymentMethod === "cash"}>
                     {t(`market.to_${to}`)}
                   </option>
                 ))}
-              </select>
+              </DefaultSelect>
             </div>
             <div className="flex flex-col gap-1">
               <label htmlFor="d-funder" className={label}>

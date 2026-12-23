@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DefaultSelect } from "@/components/default-select";
 import { Icon } from "@/components/icon";
 import { Fragment } from "react";
 import { Badge, btn, EmptyState, PageHeader, Section, formatDateTime } from "@/components/ui";
@@ -85,23 +86,23 @@ export default async function DonationsPage({ searchParams }: { searchParams: Pr
             <label htmlFor="f-campaign" className="text-sm font-semibold">
               {t("donations.campaignFilter")}
             </label>
-            <select id="f-campaign" name="campaign" defaultValue={campaignId ? String(campaignId) : ""} className="input input-sm">
+            <DefaultSelect id="f-campaign" name="campaign" defaultValue={campaignId ? String(campaignId) : ""} className="input input-sm">
               <option value="">{t("donations.allCampaigns")}</option>
               {campaigns.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.title}
                 </option>
               ))}
-            </select>
+            </DefaultSelect>
           </div>
           <div className="flex flex-col gap-1.5">
             <label htmlFor="f-status" className="text-sm font-semibold">
               {t("donations.show")}
             </label>
-            <select id="f-status" name="status" defaultValue={status} className="input input-sm">
+            <DefaultSelect id="f-status" name="status" defaultValue={status} className="input input-sm">
               <option value="paid">{t("donations.paidRefunded")}</option>
               <option value="all">{t("donations.alsoUnpaid")}</option>
-            </select>
+            </DefaultSelect>
           </div>
           <button type="submit" className={`${btn.secondary} h-10`}>
             <Icon name="tune" size={18} />

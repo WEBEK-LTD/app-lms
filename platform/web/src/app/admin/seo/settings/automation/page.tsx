@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DefaultSelect } from "@/components/default-select";
 import { ReadOnly } from "@/components/read-only";
 import { Notice, Section } from "@/components/ui";
 import { LANG_INFO, LANGS } from "@/i18n/config";
@@ -74,13 +75,13 @@ export default async function SeoAutomationSettingsPage() {
             </Field>
           </div>
           <Field label="A new run starts" hint="A run checks every page, reads keywords, makes its changes, then checks links and speed. Run now on the Overview starts one at once.">
-            <select name="s.runEvery" defaultValue={a.runEvery} className={`${input} max-w-[260px]`}>
+            <DefaultSelect name="s.runEvery" defaultValue={a.runEvery} className={`${input} max-w-[260px]`}>
               {(Object.keys(RUN_EVERY_LABEL) as RunEvery[]).map((k) => (
                 <option key={k} value={k}>
                   {RUN_EVERY_LABEL[k]}
                 </option>
               ))}
-            </select>
+            </DefaultSelect>
           </Field>
         </SectionForm>
         <Notice tone="neutral" icon="schedule">
