@@ -48,7 +48,7 @@ function yf_rb_editor_types() {
 		'best'    => array( __( 'Ruban best sellers', 'yalla-flora' ), __( 'The three most sent gifts on hatbox pedestals, then the next six.', 'yalla-flora' ), 'workspace_premium', 'eicon-rating', true ),
 		'shop'    => array( __( 'Ruban all gifts', 'yalla-flora' ), __( 'Every gift in leaf cards, with filter chips, sorting by arrival and the pull tab that loads more.', 'yalla-flora' ), 'storefront', 'eicon-products', true ),
 		'reviews' => array( __( 'Ruban reviews', 'yalla-flora' ), __( 'The shop’s real reviews: the average, the bars and the sources, and the notes as a deck of cards. Hidden with no review.', 'yalla-flora' ), 'star', 'eicon-testimonial', false ),
-		'app'     => array( __( 'Ruban app', 'yalla-flora' ), __( 'The app with its store buttons and QR, and a phone showing the visitor’s sentence, tied with a bow. Hidden without a store link.', 'yalla-flora' ), 'smartphone', 'eicon-device-mobile', true ),
+		'app'     => array( __( 'Ruban app', 'yalla-flora' ), __( 'The app with its store buttons and QR, and a phone showing the visitor’s sentence, tied with a bow. Visitors see it once a store link is set or a store is marked as coming soon.', 'yalla-flora' ), 'smartphone', 'eicon-device-mobile', true ),
 	);
 }
 

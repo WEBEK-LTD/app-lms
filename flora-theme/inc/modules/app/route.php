@@ -2,7 +2,9 @@
 /**
  * The /app smart link (/fr/app, /ar/app through the language prefixes):
  * phones go to their store, desktops see the app section with its QR code.
- * Without any store link the address doesn't exist (404).
+ * While a store is only coming, phones and computers alike see the page.
+ * With nothing set the address doesn't exist (404), except for the shop's
+ * managers, who see the page as it will be.
  *
  * @package YallaFlora
  */
@@ -78,18 +80,20 @@ add_action( 'parse_query', 'yf_app_parse_query' );
  * @return bool
  */
 function yf_app_pre_404( $skip, $q ) {
-	return ( $q instanceof WP_Query && '1' === (string) $q->get( 'yf_app' ) && yf_app_has_store() ) ? true : $skip;
+	return ( $q instanceof WP_Query && '1' === (string) $q->get( 'yf_app' ) && '' !== yf_app_state() ) ? true : $skip;
 }
 add_filter( 'pre_handle_404', 'yf_app_pre_404', 10, 2 );
 
 /**
- * Answers /app: redirect a phone, draw the page for the others, 404 without stores.
+ * Answers /app: redirect a phone to its open store, draw the page for the
+ * others, 404 when there is nothing to say.
  */
 function yf_app_route() {
 	if ( ! yf_app_is_route() ) {
 		return;
 	}
-	if ( ! yf_app_has_store() ) {
+	$state = yf_app_state();
+	if ( '' === $state ) {
 		global $wp_query;
 		$wp_query->set_404();
 		status_header( 404 );
@@ -104,9 +108,12 @@ function yf_app_route() {
 		wp_redirect( $links[ $store ], 302, 'Yalla Flora' ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- the shop's own store link.
 		exit;
 	}
+	if ( 'preview' === $state ) {
+		nocache_headers();
+	}
 	header( 'Vary: User-Agent' );
 	status_header( 200 );
-	yf_app_enqueue();
+	yf_app_section_enqueue();
 	add_filter( 'pre_get_document_title', 'yf_app_document_title', 120 );
 	add_filter( 'body_class', 'yf_app_page_body_class' );
 	get_header();

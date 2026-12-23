@@ -37,6 +37,11 @@ html[dir="rtl"] .rb-app__t { line-height: 1.25; letter-spacing: 0; }
 .rb-app__perks small { color: var(--rb-ink2); font-size: 14.5px; }
 .rb-app__pi { flex: none; width: 42px; height: 42px; border-radius: 50%; background: #fff; display: grid; place-items: center; color: var(--rb-apricot-deep); box-shadow: 0 8px 16px rgba(43, 22, 51, .06); }
 
+.rb-app__proof { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 26px 0 0; font: 600 15px/1.4 var(--rb-sans); color: var(--rb-ink2); }
+.rb-app__proof span { display: inline-flex; align-items: center; gap: 8px; }
+.rb-app__proof svg { color: var(--rb-apricot-deep); }
+.rb-app__proof + .rb-app__stores { margin-top: 26px; }
+
 /* Store buttons from the app module: the owner's official badges, else text pills (never lookalikes). */
 .rb-app__stores { margin-top: 40px; }
 .rb-app .yf-app-stores { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
@@ -48,6 +53,11 @@ html[dir="rtl"] .rb-app__t { line-height: 1.25; letter-spacing: 0; }
 .rb-app .yf-app-store.yf-btn b { font: 600 17px var(--rb-sans); }
 .rb-app .yf-app-store.yf-btn:hover { transform: translateY(-2px); box-shadow: 0 18px 30px rgba(43, 22, 51, .22); }
 .rb-app .yf-app-store.yf-btn:focus-visible { outline: 3px solid var(--rb-apricot-deep); outline-offset: 3px; }
+/* A coming store: dashed like the sentence's open blanks, nothing to press. */
+.rb-app .yf-app-store.is-soon { justify-content: start; min-height: 62px; padding: 0 24px; border: 2px dashed rgba(122, 104, 134, .5); border-radius: 18px; background: rgba(255, 255, 255, .5); color: var(--rb-ink); }
+.rb-app .yf-app-store.is-soon small { font: 500 11.5px/1.3 var(--rb-sans); color: var(--rb-ink2); }
+.rb-app .yf-app-store.is-soon small::before { background: var(--rb-apricot-deep); }
+.rb-app .yf-app-store.is-soon b { font: 600 17px/1.2 var(--rb-sans); }
 .rb-app .yf-app-store.has-badge { display: inline-block; line-height: 0; }
 .rb-app .yf-app-store__badge { height: 56px; width: auto; }
 
@@ -92,7 +102,7 @@ html[dir="rtl"] .rb-ph__ans { font-style: normal; }
 }
 .rb-ph__bar > span { min-width: 0; }
 .rb-ph__bar small { display: block; font: 500 .66em/1.3 var(--rb-sans); opacity: .7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.rb-ph__bar b { display: block; font: 600 .85em/1.3 var(--rb-sans); white-space: nowrap; }
+.rb-ph__bar b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font: 600 .85em/1.24 var(--rb-sans); }
 .rb-ph__bar i { flex: none; width: 3em; height: 3em; border-radius: 50%; background: var(--rb-satin); display: grid; place-items: center; }
 .rb-ph__bar i svg { width: 1.1em; height: 1.1em; }
 
@@ -112,6 +122,19 @@ html[dir="rtl"] .rb-ph__ans { font-style: normal; }
 .rb-qr__svg { display: block; width: 176px; height: 176px; color: var(--rb-ink); }
 .rb-qr b { display: block; margin-top: 10px; font: 600 13.5px var(--rb-sans); color: var(--rb-ink); }
 .rb-qr small { display: block; margin-top: 3px; font: 400 12px var(--rb-sans); color: var(--rb-mute); }
+
+/* The owner's screenshots, when there are any: a row of phones under the scene. */
+.rb-app__shots { grid-column: 1 / -1; display: flex; gap: 22px; margin: 34px 0 0; padding: 14px 10px 56px; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.rb-app__shots li { flex: none; margin: 0; padding: 8px; border-radius: 34px; background: linear-gradient(145deg, #FFFFFF, #E5DAF1); box-shadow: 0 16px 28px rgba(43, 22, 51, .15), inset 0 0 0 1px rgba(255, 255, 255, .9); scroll-snap-align: center; transition: transform .6s var(--rb-spring); }
+.rb-app__shots li:first-child { margin-inline-start: auto; }
+.rb-app__shots li:last-child { margin-inline-end: auto; }
+.rb-app__shots li:nth-child(odd) { transform: rotate(-1.6deg); }
+.rb-app__shots li:nth-child(even) { transform: rotate(1.6deg) translateY(6px); }
+.rb-app__shots li:hover { transform: rotate(0) translateY(-6px); }
+.rb-app__shots img { display: block; width: auto; height: min(54vh, 430px); border-radius: 26px; }
+
+/* The note over a manager's preview sits on the panel's top edge. */
+.rb-app .yf-app-note { --yf-ink: var(--rb-ink); --yf-ink-2: var(--rb-ink2); --yf-rose: var(--rb-apricot-deep); --yf-font-body: var(--rb-sans); margin-bottom: 0; }
 
 /* Reveal: the phone floats in, the notification drops. */
 .rb-app.is-pending .rb-ph { transform: rotate(7deg) translateY(60px); opacity: 0; }
@@ -147,8 +170,9 @@ html[dir="rtl"] .rb-ph__ans { font-style: normal; }
 	.rb-app__perks li { font-size: 15px; }
 	.rb-app__stores { margin-top: 28px; }
 	.rb-app .yf-app-stores { flex-direction: column; }
-	.rb-app .yf-app-store.yf-btn { width: 100%; min-height: 56px; }
-	.rb-app__stage { min-height: 540px; margin-inline: -20px; overflow: hidden; }
+	.rb-app .yf-app-store:is(.yf-btn, .is-soon) { width: 100%; min-height: 56px; }
+	.rb-app__shots { margin-inline: -20px; padding-inline: 20px; gap: 16px; }
+	.rb-app__stage { min-height: 600px; margin: 0 -20px -60px; overflow: hidden; }
 	.rb-app__phw { top: 0; }
 	.rb-qr { display: none; }
 }
@@ -159,4 +183,5 @@ html[dir="rtl"] .rb-ph__ans { font-style: normal; }
 	.rb-app.is-pending .rb-qr { transform: rotate(-4deg); }
 	.rb-app .rb-ph, .rb-app .rb-ph__note, .rb-app .rb-qr { transition: none; }
 	.rb-app.is-in .rb-ph { animation: none; }
+	.rb-app__shots li { transition: none; }
 }

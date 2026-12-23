@@ -1,28 +1,21 @@
 <?php
 /**
  * Ruban home: the app (docs/RUBAN.md §6.18–6.19). A light panel with the
- * owner's heading, lead and perks, the store buttons, the QR for the /app
- * smart link on computers, and a phone showing the sentence with the
- * visitor's answers, wrapped in ribbon and tied with a bow. Hidden without a
- * store link (managers see a hint).
+ * owner's heading, lead and perks, the store buttons (or the coming stores),
+ * the QR for the /app smart link on computers, and a phone showing the
+ * sentence with the visitor's answers, wrapped in ribbon and tied with a bow.
+ * With nothing set only the shop's managers see it, under a note that says so.
  *
  * @package YallaFlora
  */
 
 defined( 'ABSPATH' ) || exit;
 
-if ( ! function_exists( 'yf_rb_app_on' ) ) {
-	return;
-}
-if ( ! yf_rb_app_on() ) {
-	echo yf_rb_admin_hint( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
-		__( 'App section: shows once a store link is set in Flora Admin › App.', 'yalla-flora' ),
-		yf_admin_url( 'app' ),
-		__( 'Open App settings', 'yalla-flora' )
-	);
+if ( ! function_exists( 'yf_rb_app_on' ) || ! yf_rb_app_on() ) {
 	return;
 }
 $rb_a    = yf_rb_app_data();
+$rb_tag  = yf_app_heading_tag();
 $rb_st   = isset( $args['state'] ) && is_array( $args['state'] ) ? $args['state'] : yf_rb_state();
 $rb_hero = yf_rb_hero( $rb_st );
 $rb_hx   = $rb_hero ? yf_rb_product_extra( (int) $rb_hero['id'] ) : array();
@@ -40,10 +33,11 @@ $rb_tint = ! empty( $rb_hx['tint'] ) ? '--t1:' . $rb_hx['tint'][0] . ';--t2:' . 
 	<span class="rb-anchor rb-app-a rb-app-a--2" data-rb-anchor="app:2" aria-hidden="true"></span>
 	<span class="rb-anchor rb-app-a rb-app-a--3" data-rb-anchor="app:3" aria-hidden="true"></span>
 	<span class="rb-anchor rb-app-end" data-rb-anchor="app:4" data-rb-at="0.5,1" aria-hidden="true"></span>
+	<?php echo yf_app_preview_note(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 	<div class="rb-app__in">
 		<div class="rb-app__text<?php echo '' === $rb_a['lead'] && ! $rb_a['perks'] ? ' rb-app__text--bare' : ''; ?>">
 			<p class="rb-kick"><i aria-hidden="true"></i><span><?php echo esc_html( sprintf( /* translators: %s: the app's name */ __( 'The %s app', 'yalla-flora' ), $rb_a['name'] ) ); ?></span></p>
-			<h2 class="rb-h2 rb-app__t" id="app-t"><?php echo yf_rb_two_tone( $rb_a['title'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></h2>
+			<<?php echo tag_escape( $rb_tag ); ?> class="rb-h2 rb-app__t" id="app-t"><?php echo yf_rb_two_tone( $rb_a['title'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></<?php echo tag_escape( $rb_tag ); ?>>
 			<?php if ( '' !== $rb_a['lead'] ) : ?>
 				<p class="rb-app__lead"><?php echo esc_html( $rb_a['lead'] ); ?></p>
 			<?php endif; ?>
@@ -57,6 +51,16 @@ $rb_tint = ! empty( $rb_hx['tint'] ) ? '--t1:' . $rb_hx['tint'][0] . ';--t2:' . 
 						</li>
 					<?php endforeach; ?>
 				</ul>
+			<?php endif; ?>
+			<?php if ( '' !== $rb_a['rating'] || '' !== $rb_a['downloads'] ) : ?>
+				<p class="rb-app__proof">
+					<?php if ( '' !== $rb_a['rating'] ) : ?>
+						<span><?php yf_e_icon( 'star', 17 ); ?><?php echo esc_html( $rb_a['rating'] ); ?></span>
+					<?php endif; ?>
+					<?php if ( '' !== $rb_a['downloads'] ) : ?>
+						<span><?php echo esc_html( $rb_a['downloads'] ); ?></span>
+					<?php endif; ?>
+				</p>
 			<?php endif; ?>
 			<div class="rb-app__stores"><?php echo yf_app_store_buttons( array( 'class' => 'rb-app__sl' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></div>
 		</div>
@@ -100,5 +104,12 @@ $rb_tint = ! empty( $rb_hx['tint'] ) ? '--t1:' . $rb_hx['tint'][0] . ';--t2:' . 
 				</div>
 			<?php endif; ?>
 		</div>
+		<?php if ( $rb_a['shots'] ) : ?>
+			<ul class="rb-app__shots" aria-label="<?php esc_attr_e( 'Screenshots', 'yalla-flora' ); ?>">
+				<?php foreach ( $rb_a['shots'] as $rb_shot ) : ?>
+					<li><?php echo wp_get_attachment_image( $rb_shot, 'medium_large', false, array( 'loading' => 'lazy' ) ); ?></li>
+				<?php endforeach; ?>
+			</ul>
+		<?php endif; ?>
 	</div>
 </section>

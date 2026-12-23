@@ -2,8 +2,9 @@
 /**
  * The shop's phone app: Flora Admin › App, the /app smart link (phones go
  * to their store, desktops see the app section and its QR code), the smart
- * banner on phones and the "app" section. Nothing shows until the shop sets
- * at least one store link.
+ * banner on phones and the "app" section. Visitors see nothing until the shop
+ * sets a store link or marks a store as coming soon; its managers see the
+ * finished section meanwhile, with a note that says so.
  *
  * @package YallaFlora
  */

@@ -5,7 +5,7 @@
  * The page set as the front page draws its own builder layout, or its own
  * Greenhouse sections when it has them (saved with the Yalla Editor);
  * otherwise the Greenhouse home (yf_hb_greenhouse_home()): the BLOOM hero,
- * the Colour Bloom, the corridor, the sun sale and the Index.
+ * the Colour Bloom, the corridor, the sun sale, the app and the Index.
  *
  * @package YallaFlora
  */

@@ -1,9 +1,10 @@
 <?php
 /**
  * Ruban: the app (docs/RUBAN.md §6.18–6.19, §7). Everything comes from the
- * core app module (Flora Admin › App): the store links, the owner's perks,
- * the /app smart link and its QR. The section shows only with a store link;
- * without one, the shop's managers see a hint in its place.
+ * core app module (Flora Admin › App): the store links or the coming stores,
+ * the owner's perks, rating and screenshots, the /app smart link and its QR.
+ * With nothing set, visitors see nothing and the shop's managers see the
+ * finished section with a note that says so (yf_app_state()).
  *
  * Ruban adds three texts per language: the heading, the lead (empty: none)
  * and the sample notification on the phone (empty: hidden). Nothing about
@@ -29,12 +30,12 @@ function yf_rb_app_defaults( $d ) {
 add_filter( 'yf_defaults', 'yf_rb_app_defaults' );
 
 /**
- * Is the app section drawn?
+ * Is the app section drawn for whoever is looking?
  *
  * @return bool
  */
 function yf_rb_app_on() {
-	return function_exists( 'yf_app_has_store' ) && yf_app_has_store();
+	return function_exists( 'yf_app_state' ) && '' !== yf_app_state();
 }
 
 /**
@@ -53,31 +54,78 @@ function yf_rb_app_runs( $runs ) {
 add_filter( 'yf_rb_runs', 'yf_rb_app_runs' );
 
 /**
+ * The section's heading: Design › Ruban, else the theme's words.
+ *
+ * @return string
+ */
+function yf_rb_app_title() {
+	$own = trim( (string) yf_opt_t( 'ruban.app_title', '' ) );
+	/* translators: the app section's heading; the words in {braces} are set in italic. */
+	return '' !== $own ? $own : __( 'Send flowers {from your phone}', 'yalla-flora' );
+}
+
+/**
+ * The same heading where the core "app" section stands on Ruban (/app, a
+ * widget in a page).
+ *
+ * @param string $title Heading.
+ * @return string
+ */
+function yf_rb_app_section_title( $title ) {
+	return yf_rb_active() ? yf_rb_app_title() : $title;
+}
+add_filter( 'yf_app_section_title', 'yf_rb_app_section_title' );
+
+/**
+ * On Ruban the core section is drawn by Ruban's own files, wherever it
+ * stands: the same handles as the home's (yf_rb_assets()), so they load once.
+ *
+ * @param array $files Files.
+ * @return array
+ */
+function yf_rb_app_files( $files ) {
+	if ( ! yf_rb_active() ) {
+		return $files;
+	}
+	wp_enqueue_style( 'yf-rb-app', YF_URI . 'assets/ruban/css/rb-app.css', array( 'yf-rb', 'yf-app' ), YF_VERSION );
+	wp_enqueue_script( 'yf-rb-app', YF_URI . 'assets/ruban/js/rb-app.js', array( 'yf-rb' ), YF_VERSION, true );
+	return array();
+}
+add_filter( 'yf_app_section_files', 'yf_rb_app_files' );
+
+/**
  * What the section shows: texts, perks, stores, the QR and the phone.
  *
  * @return array
  */
 function yf_rb_app_data() {
-	$title = trim( (string) yf_opt_t( 'ruban.app_title', '' ) );
-	$url   = yf_app_url();
-	$short = preg_replace( '#^https?://(www\.)?#i', '', untrailingslashit( $url ) );
-	return array(
-		'name'  => yf_app_name(),
-		/* translators: the app section's heading; the words in {braces} are set in italic. */
-		'title' => '' !== $title ? $title : __( 'Send flowers {from your phone}', 'yalla-flora' ),
-		'lead'  => trim( (string) yf_opt_t( 'ruban.app_lead', '' ) ),
-		'note'  => trim( (string) yf_opt_t( 'ruban.app_note', '' ) ),
-		'perks' => yf_app_perks(),
-		'url'   => $url,
-		'short' => (string) $short,
-		'qr'    => function_exists( 'yf_app_qr_svg' ) ? yf_app_qr_svg(
-			$url,
-			array(
-				'class' => 'rb-qr__svg',
-				'label' => __( 'QR code to download the app', 'yalla-flora' ),
-				'fg'    => '#2B1633',
-			)
-		) : '',
+	$url = yf_app_url();
+	/**
+	 * Filters what Ruban's app section shows.
+	 *
+	 * @param array $data name, title, lead, note, perks, rating, downloads, shots, url, short, qr.
+	 */
+	return (array) apply_filters(
+		'yf_rb_app_data',
+		array(
+			'name'      => yf_app_name(),
+			'title'     => yf_rb_app_title(),
+			'lead'      => trim( (string) yf_opt_t( 'ruban.app_lead', '' ) ),
+			'note'      => trim( (string) yf_opt_t( 'ruban.app_note', '' ) ),
+			'perks'     => yf_app_perks(),
+			'rating'    => trim( (string) yf_opt_t( 'app.rating_text', '' ) ),
+			'downloads' => trim( (string) yf_opt_t( 'app.downloads_text', '' ) ),
+			'shots'     => yf_app_shots(),
+			'url'       => $url,
+			'short'     => yf_app_short_url(),
+			'qr'        => yf_app_section_qr(
+				array(
+					'class' => 'rb-qr__svg',
+					'label' => __( 'QR code to download the app', 'yalla-flora' ),
+					'fg'    => '#2B1633',
+				)
+			),
+		)
 	);
 }
 

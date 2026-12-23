@@ -1,15 +1,15 @@
 <?php
 /**
  * Majorelle home page (docs/LIGHT-STAGE.md §6): the header and footer are
- * the layout; between them the ten stage sections, in the order and with
- * the visibility chosen in Flora Admin › Pages › Majorelle home (setting
- * "mj.home": a list of array( id, on )), plus "page": the front page's own
- * text sections (story, promises, questions…) at the place chosen.
+ * the layout; between them the ten stage sections and the app, in the order
+ * and with the visibility chosen in Flora Admin › Pages › Majorelle home
+ * (setting "mj.home": a list of array( id, on )), plus "page": the front
+ * page's own text sections (story, promises, questions…) at the place chosen.
  *
  * Titles and kickers come from Flora Admin › Pages › Majorelle texts
  * (mj.title_<id>, mj.kick_<id>, mj.lead_<id>, in each language), else from
  * the theme's own words below. %count%, %cats%, %addons% are replaced by
- * live numbers.
+ * live numbers, and %app% by the app's name.
  *
  * @package YallaFlora
  */
@@ -33,6 +33,7 @@ function yf_mj_home_defs() {
 		'catalogue' => array( __( 'All products', 'yalla-flora' ), __( 'Every product with filters that work without reloading.', 'yalla-flora' ) ),
 		'addons'    => array( __( 'Gift add-ons', 'yalla-flora' ), __( 'Little extras on a curved shelf, with the free-gift meter.', 'yalla-flora' ) ),
 		'panels'    => array( __( 'Occasions', 'yalla-flora' ), __( 'Occasions as tilted panels with their counts.', 'yalla-flora' ) ),
+		'app'       => array( __( 'The app', 'yalla-flora' ), __( 'A phone lies on the stage and your gifts stand up from its screen, beside the store buttons (Flora Admin › App). Visitors see it once a store link is set or a store is marked as coming soon.', 'yalla-flora' ) ),
 		'page'      => array( __( 'This page’s own sections', 'yalla-flora' ), __( 'The story, promises, questions and journal of your home page.', 'yalla-flora' ) ),
 	);
 }
@@ -56,6 +57,7 @@ function yf_mj_home_words( $id ) {
 		'catalogue' => array( __( 'The full shop', 'yalla-flora' ), __( 'All %count% gifts. {Every single one.}', 'yalla-flora' ), '' ),
 		'addons'    => array( __( 'Gift add-ons · %addons%', 'yalla-flora' ), __( 'Make it {a little sweeter.}', 'yalla-flora' ), __( 'Small extras that ride along with any bouquet, in the same delivery. One tap and they fly into the basket.', 'yalla-flora' ) ),
 		'panels'    => array( '', __( 'Send it {for a reason.}', 'yalla-flora' ), '' ),
+		'app'       => array( sprintf( /* translators: %s: the app's name */ __( 'The %s app', 'yalla-flora' ), '%app%' ), __( 'The flower shop, {in your hand.}', 'yalla-flora' ), '' ),
 	);
 	$r = $w[ $id ] ?? array( '', '', '' );
 	return array(
@@ -93,7 +95,9 @@ function yf_mj_home_defaults( $d ) {
 add_filter( 'yf_defaults', 'yf_mj_home_defaults' );
 
 /**
- * The home rows in order: array( id, on ).
+ * The home rows in order: array( id, on ). Sections a saved order doesn't
+ * know come at the end, hidden; the app comes in at its place, shown: it
+ * hides itself until the shop has an app to show.
  *
  * @return array[]
  */
@@ -114,12 +118,17 @@ function yf_mj_home_rows() {
 		);
 	}
 	foreach ( array_keys( $defs ) as $id ) {
-		if ( ! isset( $seen[ $id ] ) ) {
-			$rows[] = array(
-				'id' => $id,
-				'on' => ! $saved,
-			);
+		if ( isset( $seen[ $id ] ) ) {
+			continue;
 		}
+		if ( 'app' === $id && $saved && function_exists( 'yf_sections_home_insert' ) ) {
+			$rows = yf_sections_home_insert( $rows, $id, array_keys( $defs ) );
+			continue;
+		}
+		$rows[] = array(
+			'id' => $id,
+			'on' => ! $saved,
+		);
 	}
 	return $rows;
 }
@@ -137,6 +146,7 @@ function yf_mj_home_tokens() {
 			'%count%'  => (string) count( yf_mj_all_ids() ),
 			'%cats%'   => (string) count( yf_mj_cats() ),
 			'%addons%' => (string) ( $addons ? (int) $addons->count : 0 ),
+			'%app%'    => function_exists( 'yf_app_name' ) ? yf_app_name() : (string) get_bloginfo( 'name' ),
 		);
 	}
 	return $t;
@@ -206,6 +216,56 @@ function yf_mj_home() {
 			}
 			continue;
 		}
+		if ( 'app' === $id ) {
+			// The registry's section, drawn by template-parts/majorelle/sections/app.php: the same on the home, on /app and in the editors.
+			if ( function_exists( 'yf_section' ) ) {
+				yf_section( 'app', array_intersect_key( yf_mj_home_section( $id ), array_flip( array( 'title', 'lead' ) ) ), array( 'builder' => 'majorelle' ) );
+			}
+			continue;
+		}
 		yf_mj_section( yf_mj_home_section( $id ), array( 'index' => $i++ ) );
 	}
 }
+
+/**
+ * The app section on this template: the heading it starts with in the
+ * editors (Majorelle texts, else the theme's words).
+ *
+ * @param string $title Heading.
+ * @return string
+ */
+function yf_mj_app_title( $title ) {
+	if ( ! yf_mj_active() ) {
+		return $title;
+	}
+	$own = trim( (string) yf_opt_t( 'mj.title_app', '' ) );
+	return '' !== $own ? $own : yf_mj_home_words( 'app' )['title'];
+}
+add_filter( 'yf_app_section_title', 'yf_mj_app_title' );
+
+/**
+ * Its stylesheet and script.
+ *
+ * @param array $files Files.
+ * @return array
+ */
+function yf_mj_app_files( $files ) {
+	return yf_mj_active() ? array(
+		'css'       => yf_mj_asset( 'css/mj-app.css' ),
+		'js'        => yf_mj_asset( 'js/mj-app.js' ),
+		'css_after' => array( 'yf-app', 'yf-sections', 'yf-mj-stage' ),
+		'js_after'  => array( 'yf-mj' ),
+	) : $files;
+}
+add_filter( 'yf_app_section_files', 'yf_mj_app_files' );
+
+/**
+ * Whether Majorelle's home shows it.
+ *
+ * @param bool $on On.
+ * @return bool
+ */
+function yf_mj_app_on_home( $on ) {
+	return yf_mj_active() ? in_array( 'app', yf_mj_home_visible(), true ) : $on;
+}
+add_filter( 'yf_app_on_home', 'yf_mj_app_on_home' );

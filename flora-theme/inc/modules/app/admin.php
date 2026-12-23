@@ -8,29 +8,39 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Where things stand: the section shows or why not, the /app address, its QR.
+ * Where things stand: who sees the section and why, the /app address, its QR.
  *
  * @param array $f Field.
  */
 function yf_app_admin_status( $f ) {
 	unset( $f );
-	$links = yf_app_links();
-	if ( ! $links ) {
-		echo '<div class="yl-alert" style="margin:0">' . yf_ui_icon( 'info', 17 ) . '<span>' . esc_html__( 'Nothing about the app shows on the site yet: the app section, the /app link and the phone banner appear once you set at least one store link below (App Store, Google Play or AppGallery).', 'yalla-flora' ) . '</span></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	$names = yf_app_stores();
+	$say   = static function ( array $stores ) use ( $names ) {
+		return implode( yf_list_sep(), array_intersect_key( $names, array_flip( $stores ) ) );
+	};
+	$open  = array_keys( yf_app_links() );
+	$soon  = yf_app_soon();
+	$url   = yf_app_url( yf_default_lang() );
+	$see   = '<br><a class="yl-btn" style="margin-block-start:12px;height:34px;font-size:13px" href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . yf_ui_icon( 'external-link', 15 ) . esc_html__( 'See the app section', 'yalla-flora' ) . '</a>';
+	if ( ! $open && ! $soon ) {
+		echo '<div class="yl-alert" style="margin:0">' . yf_ui_icon( 'info', 17 ) . '<span>' . esc_html__( 'Visitors see nothing about the app yet. You see the app section on the home page, with a note that says so. Add a store address below, or mark a store as coming soon, and everyone sees it.', 'yalla-flora' ) . $see . '</span></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 		return;
 	}
-	$names = yf_app_stores();
-	$on    = array();
-	foreach ( array_keys( $links ) as $store ) {
-		$on[] = $names[ $store ];
+	if ( ! $open ) {
+		/* translators: %s: list of stores */
+		echo '<div class="yl-alert" style="margin:0">' . yf_ui_icon( 'info', 17 ) . '<span>' . esc_html( sprintf( __( 'Visitors see the app section with “Coming soon” for: %s. The names become buttons, with the QR code and the /app link for phones, once you add a store address below.', 'yalla-flora' ), $say( $soon ) ) ) . $see . '</span></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+		return;
 	}
-	$url = yf_app_url( yf_default_lang() );
 	echo '<div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap">';
-	echo '<div style="inline-size:132px;flex:0 0 auto;background:#fff;padding:6px;border-radius:8px">' . yf_app_qr_svg( $url, array( 'label' => __( 'QR code of the /app link', 'yalla-flora' ), 'class' => 'yf-app-admin-qr' ) ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo '<div style="inline-size:132px;flex:0 0 auto;background:#fff;padding:6px;border-radius:8px">' . yf_app_qr_svg( $url, array( 'label' => __( 'QR code of the /app link', 'yalla-flora' ), 'class' => 'yf-app-admin-qr', 'fg' => '#1c1418' ) ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	echo '<div style="flex:1;min-inline-size:220px">';
 	/* translators: %s: list of stores */
-	echo '<p style="margin-top:0">' . esc_html( sprintf( __( 'In: %s. The app section and the /app link are on.', 'yalla-flora' ), implode( ', ', $on ) ) ) . '</p>';
-	echo '<p>' . esc_html__( 'Smart link (phones go to their store, computers see the app page):', 'yalla-flora' ) . '</p><ul style="margin:0;padding:0;list-style:none">';
+	echo '<p style="margin-top:0">' . esc_html( sprintf( __( 'In: %s. The app section and the /app link are on.', 'yalla-flora' ), $say( $open ) ) );
+	if ( $soon ) {
+		/* translators: %s: list of stores */
+		echo ' ' . esc_html( sprintf( __( 'Coming soon: %s.', 'yalla-flora' ), $say( $soon ) ) );
+	}
+	echo '</p><p>' . esc_html__( 'Smart link (phones go to their store, computers see the app page):', 'yalla-flora' ) . '</p><ul style="margin:0;padding:0;list-style:none">';
 	foreach ( yf_langs() as $code => $l ) {
 		$u = yf_app_url( $code );
 		echo '<li><a class="mono" href="' . esc_url( $u ) . '" target="_blank" rel="noopener">' . esc_html( $u ) . '</a></li>';
@@ -102,7 +112,7 @@ function yf_app_admin_view() {
 						),
 						array(
 							'title'  => __( 'Store links', 'yalla-flora' ),
-							'desc'   => __( 'Copy each address from your app’s page in the store. Set at least one for anything to show.', 'yalla-flora' ),
+							'desc'   => __( 'Copy each address from your app’s page in the store.', 'yalla-flora' ),
 							'fields' => array(
 								array(
 									'key'         => 'app.ios_url',
@@ -132,6 +142,22 @@ function yf_app_admin_view() {
 									'desc'        => __( 'Huawei phones go there; without it they go to Google Play.', 'yalla-flora' ),
 									'placeholder' => 'https://appgallery.huawei.com/app/…',
 									'mono'        => true,
+								),
+							),
+						),
+						array(
+							'title'  => __( 'Coming soon', 'yalla-flora' ),
+							'desc'   => __( 'No address yet? Mark the stores your app is on its way to: visitors see the app section with “Coming soon” on their names, and nothing to press. A store with an address above always shows as open.', 'yalla-flora' ),
+							'fields' => array(
+								array(
+									'key'   => 'app.soon_ios',
+									'type'  => 'toggle',
+									'label' => __( 'Coming soon on the App Store', 'yalla-flora' ),
+								),
+								array(
+									'key'   => 'app.soon_android',
+									'type'  => 'toggle',
+									'label' => __( 'Coming soon on Google Play', 'yalla-flora' ),
 								),
 							),
 						),

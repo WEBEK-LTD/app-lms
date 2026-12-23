@@ -44,6 +44,7 @@ function yf_sections_home_suggested() {
 		'gift-addons'       => true,
 		'delivery-cities'   => true,
 		'testimonials'      => true,
+		'app'               => true,
 		'promo-duo'         => true,
 		'banner-wide'       => false,
 		'instagram-grid'    => true,
@@ -56,8 +57,49 @@ function yf_sections_home_suggested() {
 }
 
 /**
+ * Takes a section into a home order, shown, right after the section it
+ * follows in the suggested order (or at the end when none of them is there).
+ *
+ * @param array[]  $rows  Rows: array( id, on ).
+ * @param string   $id    Section.
+ * @param string[] $order The suggested order.
+ * @return array[]
+ */
+function yf_sections_home_insert( array $rows, $id, array $order ) {
+	$at  = count( $rows );
+	$ids = array_map(
+		static function ( $r ) {
+			return is_array( $r ) ? (string) ( $r['id'] ?? '' ) : '';
+		},
+		array_values( $rows )
+	);
+	$me  = array_search( $id, $order, true );
+	for ( $i = false === $me ? -1 : $me - 1; $i >= 0; $i-- ) {
+		$p = array_search( $order[ $i ], $ids, true );
+		if ( false !== $p ) {
+			$at = $p + 1;
+			break;
+		}
+	}
+	array_splice(
+		$rows,
+		$at,
+		0,
+		array(
+			array(
+				'id' => $id,
+				'on' => true,
+			),
+		)
+	);
+	return array_values( $rows );
+}
+
+/**
  * The home sections in order with their visibility (saved order first;
- * sections added later are appended, hidden).
+ * sections added later are appended, hidden, unless they are registered with
+ * 'home' => 'auto': those hide themselves until they have something to show,
+ * and take their suggested place).
  *
  * @return array<int,array{id:string,on:bool}>
  */
@@ -85,12 +127,17 @@ function yf_sections_home_rows() {
 			);
 		}
 		foreach ( $all as $id => $def ) {
-			if ( ! isset( $seen[ $id ] ) ) {
-				$rows[] = array(
-					'id' => $id,
-					'on' => false,
-				);
+			if ( isset( $seen[ $id ] ) ) {
+				continue;
 			}
+			if ( 'auto' === ( $def['home'] ?? true ) ) {
+				$rows = yf_sections_home_insert( $rows, $id, array_keys( yf_sections_home_suggested() ) );
+				continue;
+			}
+			$rows[] = array(
+				'id' => $id,
+				'on' => false,
+			);
 		}
 		return $rows;
 	}

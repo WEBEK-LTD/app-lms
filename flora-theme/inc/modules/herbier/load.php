@@ -33,6 +33,7 @@ require YF_HB_DIR . 'assets.php';
 require YF_HB_DIR . 'layout.php';
 require YF_HB_DIR . 'shop.php';
 require YF_HB_DIR . 'sections.php';
+require YF_HB_DIR . 'app.php'; // The app section (module app) as the Greenhouse draws it.
 require YF_HB_DIR . 'woocommerce.php';
 require YF_HB_DIR . 'editors.php';
 

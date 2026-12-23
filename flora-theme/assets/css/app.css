@@ -1,30 +1,60 @@
-/* Yalla Flora — the app section, the /app page and the Android bar (module app).
-   Plain base layout: templates restyle these classes. */
-.yf-s-app__grid{display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:minmax(0,1fr)}
-@media (min-width:900px){.yf-s-app__grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.yf-s-app__shots{grid-column:1/-1}}
-.yf-s-app__name{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-weight:600}
-.yf-s-app__icon{inline-size:56px;block-size:56px;border-radius:14px;object-fit:cover}
-.yf-s-app__lead{max-inline-size:52ch;color:var(--yf-ink-2)}
-.yf-s-app__proof{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0;color:var(--yf-ink-2);font-size:var(--yf-fs-sm)}
-.yf-s-app__rating{display:inline-flex;align-items:center;gap:6px}
-.yf-app-stores{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 0;padding:0;list-style:none}
-.yf-app-store.yf-btn{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.15;padding-block:8px;min-block-size:48px}
-.yf-app-store small{font-size:11px;opacity:.8}
-.yf-app-store b{font-size:16px}
+/* Yalla Flora — what every piece of the app module shares: the store buttons
+   (open, coming, or in a manager's preview), the note over that preview, the
+   scenes' pause button, the /app page and the Android bar. The section
+   itself is drawn by each template's own sheet (app-section.css, mj-app.css,
+   herbier-app.css, rb-app.css), which restyle these through the tokens. */
+
+/* ── Store buttons ─────────────────────────────────────────────── */
+.yf-app-stores{display:flex;flex-wrap:wrap;gap:12px;margin:0;padding:0;list-style:none}
+.yf-app-stores>li{display:flex;margin:0;padding:0}
+.yf-app-store.yf-btn,.yf-app-store.is-soon{display:inline-grid;grid-auto-flow:row;align-content:center;justify-items:start;gap:1px 12px;min-block-size:58px;padding:8px 24px;line-height:1.15;text-align:start;text-decoration:none;white-space:nowrap}
+.yf-app-store.has-icon{grid-template-columns:auto auto}
+.yf-app-store__i{grid-row:1/span 2;align-self:center}
+.yf-app-store small{font-size:11.5px;line-height:1.25;letter-spacing:0;text-transform:none;opacity:.82}
+.yf-app-store b{font-size:17px;line-height:1.15;font-weight:600;letter-spacing:0;text-transform:none}
 .yf-app-store.has-badge{display:inline-block;line-height:0}
-.yf-app-store__badge{block-size:48px;inline-size:auto}
-.yf-s-app__qr{display:none;margin:24px 0 0;max-inline-size:164px}
-.yf-s-app__qr-svg{display:block;inline-size:100%;block-size:auto;color:var(--yf-ink)}
-.yf-s-app__qr figcaption{margin-top:8px;font-size:var(--yf-fs-xs);color:var(--yf-ink-2)}
-@media (min-width:900px) and (hover:hover){.yf-s-app__qr{display:block}}
-.yf-s-app__perks{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-content:start;margin:0;padding:0;list-style:none}
-.yf-s-app__perk-t{margin:8px 0 4px;font-size:var(--yf-fs-md)}
-.yf-s-app__perk-p{margin:0;color:var(--yf-ink-2)}
-.yf-s-app__shots{display:flex;gap:16px;margin:0;padding:0 0 8px;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory}
-.yf-s-app__shots li{flex:0 0 auto;scroll-snap-align:start}
-.yf-s-app__shot{block-size:min(60vh,480px);inline-size:auto;border-radius:18px}
-.yf-s-app-empty{padding:24px;border:1px dashed var(--yf-line-2);text-align:center;color:var(--yf-ink-2)}
-.yf-app-page{padding-block:clamp(24px,6vw,72px)}
+.yf-app-store__badge{block-size:54px;inline-size:auto}
+/* A coming store: named, not a link, and it looks like neither a button nor something broken. */
+.yf-app-store.is-soon{justify-content:center;border:1.5px dashed rgba(90,70,80,.36);border-radius:var(--yf-btn-radius,40px);color:var(--yf-ink);cursor:default}
+.yf-app-store.is-soon small{display:inline-flex;align-items:center;gap:7px;opacity:1;color:var(--yf-ink-2)}
+.yf-app-store.is-soon small::before{content:"";flex:none;inline-size:6px;block-size:6px;border-radius:50%;background:var(--yf-rose);animation:yf-app-soon 2.4s ease-in-out infinite}
+.yf-app-store.is-soon.has-icon small::before{content:none}
+.yf-app-store.is-soon .yf-app-store__i{animation:yf-app-soon 2.8s ease-in-out infinite}
+[data-yf-section="app"]:has(.is-paused) .yf-app-store__i{animation-play-state:paused}
+@keyframes yf-app-soon{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+
+/* ── The manager's note over a preview ─────────────────────────── */
+.yf-app-note{position:relative;z-index:12;box-sizing:border-box;display:flex;align-items:center;gap:12px;inline-size:fit-content;max-inline-size:min(100% - 32px,860px);margin:0 auto 28px;padding:7px;padding-inline-start:20px;border:1px solid var(--yf-line);border-radius:999px;background:rgba(255,255,255,.86);color:var(--yf-ink);box-shadow:0 10px 30px rgba(40,24,34,.08);font:500 13.5px/1.45 var(--yf-font-body);letter-spacing:0;text-align:start}
+.yf-app-note__i{flex:none;opacity:.7}
+.yf-app-note p{margin:0;min-inline-size:0;font:inherit;color:inherit}
+.yf-app-note b{font-weight:700}
+.yf-app-note span{color:var(--yf-ink-2)}
+.yf-app-note .yf-app-note__go,.yf-app-note .yf-app-note__go:hover,.yf-app-note .yf-app-note__go:visited{flex:none;display:inline-flex;align-items:center;gap:7px;min-block-size:42px;padding-inline:18px 14px;border-radius:999px;background:var(--yf-ink);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
+.yf-app-note .yf-app-note__go:hover{transform:translateY(-1px)}
+.yf-app-note .yf-app-note__go:focus-visible{outline:3px solid var(--yf-rose);outline-offset:2px}
+@media (max-width:760px){
+	.yf-app-note{flex-wrap:wrap;border-radius:22px;padding:14px;gap:10px 12px;margin-block-end:22px}
+	.yf-app-note p{flex:1}
+	.yf-app-note .yf-app-note__go{flex:1 0 100%;justify-content:center;min-block-size:46px}
+}
+
+/* ── The scenes' pause button ──────────────────────────────────── */
+.yf-app-pause{display:grid;place-items:center;inline-size:44px;block-size:44px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.82);color:var(--yf-ink);box-shadow:0 8px 20px rgba(40,24,34,.1);cursor:pointer;transition:transform .25s ease}
+.yf-app-pause:hover{transform:scale(1.06)}
+.yf-app-pause:focus-visible{outline:3px solid var(--yf-rose);outline-offset:3px}
+.yf-app-pause i{display:block;inline-size:11px;block-size:12px;background:linear-gradient(currentColor 0 0) 0 0/4px 100% no-repeat,linear-gradient(currentColor 0 0) 100% 0/4px 100% no-repeat}
+.yf-app-pause[aria-pressed="true"] i{background:currentColor;clip-path:polygon(10% 0,100% 50%,10% 100%)}
+.is-still .yf-app-pause,html:not(.yf-app-js) .yf-app-pause{display:none}
+
+/* ── The /app page ─────────────────────────────────────────────── */
+.yf-app-page{padding-block-end:clamp(24px,6vw,72px)}
+
+@media (prefers-reduced-motion:reduce){
+	.yf-app-store.is-soon small::before,.yf-app-store.is-soon .yf-app-store__i{animation:none}
+	.yf-app-pause{display:none}
+}
+
+/* ── The Android bar ───────────────────────────────────────────── */
 .yf-app-bar{position:fixed;inset-inline:12px;bottom:12px;z-index:90;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:var(--yf-paper,#fff);color:var(--yf-ink);box-shadow:0 8px 30px rgba(0,0,0,.16)}
 .yf-app-bar[hidden]{display:none}
 .yf-app-bar__x{display:grid;place-items:center;inline-size:32px;block-size:32px;padding:0;border:0;background:none;color:inherit;cursor:pointer}

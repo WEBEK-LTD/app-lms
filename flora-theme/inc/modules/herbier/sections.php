@@ -21,13 +21,13 @@ defined( 'ABSPATH' ) || exit;
  * @return string[]
  */
 function yf_hb_section_types() {
-	return array( 'bloomhero', 'colourbloom', 'corridor', 'sunsale', 'catalogue', 'hero', 'prose', 'split', 'steps', 'cards', 'products', 'categories', 'occasions', 'quote', 'faq', 'table', 'gallery', 'features', 'zones', 'contact', 'journal', 'newsletter', 'cta', 'legal', 'spectrum' );
+	return array( 'bloomhero', 'colourbloom', 'corridor', 'sunsale', 'app', 'catalogue', 'hero', 'prose', 'split', 'steps', 'cards', 'products', 'categories', 'occasions', 'quote', 'faq', 'table', 'gallery', 'features', 'zones', 'contact', 'journal', 'newsletter', 'cta', 'legal', 'spectrum' );
 }
 
 /**
  * The Greenhouse home (docs/GREENHOUSE.md §6): the BLOOM hero, the Colour
  * Bloom with its families, the corridor, the sun sale (only while a sale
- * runs) and the Index.
+ * runs), the app (only once the shop has one to show) and the Index.
  *
  * @return array[] Sections.
  */
@@ -37,6 +37,7 @@ function yf_hb_greenhouse_home() {
 		array( 'type' => 'colourbloom' ),
 		array( 'type' => 'corridor' ),
 		array( 'type' => 'sunsale' ),
+		array( 'type' => 'app' ),
 		array( 'type' => 'catalogue' ),
 	);
 }
@@ -171,6 +172,15 @@ function yf_hb_section( $type, array $s, array $ctx = array() ) {
 	$type = sanitize_key( $type );
 	if ( ! in_array( $type, yf_hb_section_types(), true ) ) {
 		return '';
+	}
+	if ( 'app' === $type ) {
+		// The registry's section, drawn by template-parts/herbier/sections/app.php: the same on the home, on /app and in the editors.
+		$shared = wp_style_is( 'yf-sections', 'enqueued' );
+		$html   = function_exists( 'yf_get_section' ) ? yf_get_section( 'app', array_intersect_key( $s, array_flip( array( 'title', 'lead' ) ) ), array( 'builder' => 'herbier' ) ) : '';
+		if ( ! $shared ) {
+			wp_dequeue_style( 'yf-sections' ); // Herbier's own files draw it whole.
+		}
+		return $html;
 	}
 	$inner = yf_hb_get_part(
 		'folio/' . $type,

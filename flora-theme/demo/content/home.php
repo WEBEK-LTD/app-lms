@@ -109,6 +109,7 @@ return array(
 		'gift-addons'       => true,
 		'delivery-cities'   => true,
 		'testimonials'      => true,
+		'app'               => true,
 		'promo-duo'         => true,
 		'instagram-grid'    => true,
 		'faq'               => true,
