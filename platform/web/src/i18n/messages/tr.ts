@@ -383,14 +383,18 @@ export const tr: Messages = {
     showroomRent: "Kiralık araçlar",
     showroomRentText: "Günlük ve haftalık fiyat, takvimde boş günler, uygulamada tamamı ya da kaporayla ödeme.",
     showroomPhotos: "Fotoğraflar: kamu malı (CC0), Wikimedia Commons'tan.",
-    showroomLooksTitle: "Üç premium şablon",
-    showroomLooksText: "Diwan, Mizan ya da Layan ile başlayın: ana sayfası, sekmeleri, renkleri ve yazı tipleriyle uygulamanın tamamı, araçlarınıza hazır. İstediğinizi Studio'da değiştirin.",
+    showroomLooksTitle: "Beş premium şablon",
+    showroomLooksText: "Majd, Diwan, Mizan, Layan ya da Raya ile başlayın: ana sayfası, sekmeleri, renkleri ve yazı tipleriyle uygulamanın tamamı, araçlarınıza hazır. İstediğinizi Studio'da değiştirin.",
+    showroomMajd: "Majd",
+    showroomMajdText: "Siyaha yakın zeminde kemik beyazı ve şampanya, yağmurda bir kapak. Gece moduyla açılır.",
     showroomDiwan: "Diwan",
     showroomDiwanText: "Beyaz üzerine mürekkep, keskin köşeler ve bordo bir çizgi.",
     showroomMizan: "Mizan",
     showroomMizanText: "Grafit ve tek bir sinyal kırmızısı, her rakam kendi hücresinde. Gece moduyla açılır.",
     showroomLayan: "Layan",
     showroomLayanText: "Sıcak kum rengi, yumuşak biçimler ve yüzen bir çubuk.",
+    showroomRaya: "Raya",
+    showroomRayaText: "Kalın yazı, tek bir turuncu ve kendiliğinden dönen kapaklar.",
   },
   features: {
     atGlance: "Bir bakışta özellikler",
@@ -829,8 +833,11 @@ export const tr: Messages = {
     title: "{app} · {look}",
     shortA: "{app} demosunun kendisi: uygulamanın tamamı, ücretsiz.",
     shortB: "{app} demosunun başka bir görünümü: uygulamanın tamamı, ücretsiz.",
+    shortOwn: "{app} şablonu: uygulamanın tamamı, ücretsiz.",
     about:
       "Yallapp'in tasarımı. Uyguladığınızda projeniz, bu demodan başlayan yeni bir projenin aldığı her şeyi alır: tüm sayfalar, sekmeler ve çubukları, renkler, yazı tipleri, giriş ve hesap ekranları. İçeriğiniz sizde kalır; önceki tasarımınıza istediğiniz zaman dönebilirsiniz.",
+    aboutOwn:
+      "Yallapp'in tasarımı. Uyguladığınızda projeniz, bu şablondan başlayan yeni bir projenin aldığı her şeyi alır: tüm sayfalar, sekmeler ve çubukları, renkler, yazı tipleri, giriş ve hesap ekranları. İçeriğiniz sizde kalır; önceki tasarımınıza istediğiniz zaman dönebilirsiniz.",
     looks: {
       delivery_a: { name: "İrsaliye", text: "Uygulamanın tamamı Sahm'ın irsaliyesiyle: iri yazılı şehir, hizmetler ve fiyatlarla delikli irsaliye olarak gönderme formu, gönderinin aşamaları." },
       delivery_b: { name: "Canlı rota", text: "Uygulamanın tamamı Sahm'ın canlı rotasıyla: canlı haritada çizilen gönderi, dakikalarıyla bir sayfa, gönderme komutu ve fotoğraflı hizmetler." },
@@ -896,6 +903,14 @@ export const tr: Messages = {
       electronics_b: { name: "NABD, siyah üzerinde limon", text: "Sıcak taş üzerinde neredeyse siyah kartlarda limon yeşiliyle tüm elektronik mağazası: teslimat bölgesi, filtreli arama, lansmanlar, fotoğraflı kategoriler, günün fırsatı, ilk 5, üretici paketi, takas kartı, karşılaştırma ve hizmetler; her sayfa, çubuk, hesap, mağaza, sepet ve siparişler aynı görünümde, neredeyse siyah bir gece ile." },
       electronics_c: { name: "MADAR GRID, bento", text: "Tüm elektronik mağazası cam karolardan bir bento: özellik çipleriyle akıllı ev sahnesi, çok satanın yanında günün fırsatı, küçük karolarda kategoriler, takas ve karşılaştırma; gündüz buzlu beyaz, gece koyu cam, cam bir çubuk." },
       electronics_d: { name: "Renk sahnesi", text: "Her cihaz kendi canlı renginde: kategorilerin hikâye halkaları, mercan, mavi, altın ve zümrüt üzerinde kayan büyük kartlar, renkli karolarda listeler, altın üzerinde takas; gündüz krem, gece mürekkep, her sekmeye bir renk." },
+    },
+    own: {
+      showroom_majd: { app: "Majd Motors", name: "Gece galerisi", text: "Bir gece galerisi olarak tüm otomobil galerisi: başlığın altında yavaşça büyüyen, yağmurda bir otomobilin ekran boyu kapağı, alt kenarında asılı Sıfır, İkinci el ve Kiralık, uzun fotoğraf kartları olarak koleksiyon, italik yazıyla akan markalar, ince çizgiler arasında yeni gelenler, günlük araçlar, aracınızı satma ve randevuyla galeri ziyareti; her sayfa, yüzen çubuk ve giriş ekranı siyaha yakın zeminde kemik beyazı ve şampanya renginde. Gece modunda açılır; gündüzü kemik beyazı ve bronzdur." },
+      showroom_diwan: { app: "Diwan Motors", name: "Gazete", text: "Bir gazete gibi tüm otomobil galerisi: altı çizili sözcükler olarak Sıfır, İkinci el ve Kiralık, adı ve fiyatı klasik serif yazıyla sayfa boyunca haftanın aracı, arama, tek satırda markalar, çizgili satırlarda yeni gelenler, aracınızı satma, günlük kiralama ve test sürüşü, her birinin üstünde mürekkep bir çizgi; her sayfa, düz çubuk ve giriş ekranı beyaz üzerinde mürekkep ve bordoyla, dik köşelerle, siyaha yakın bir gece moduyla." },
+      showroom_mizan: { app: "Mizan Auto", name: "Teknik föy", text: "Grafit ve tek bir sinyal kırmızısıyla, bölümleri numaralı bir teknik föy olarak tüm otomobil galerisi: simgeleriyle üç hücrede Sıfır, İkinci el ve Kiralık, arama, özellikleri kendi satırında öne çıkan araç, her sırada üç marka, satırlar hâlinde yeni gelenler, yan yana kiralama ve satış, kırmızı düğmede test sürüşü; her sayfa, açık sekmenin üstünde çizgili çubuk ve giriş ekranı aynı görünümde. Gece modunda açılır; gündüzü açık gridir." },
+      showroom_layan: { app: "Layan Cars", name: "Sakin salon", text: "Yumuşak ve telaşsız tüm otomobil galerisi: başlıkta bir selam, tek bir hap düğmede Sıfır, İkinci el ve Kiralık, arama, büyük, yuvarlak köşeli bir kartta sizin için seçilen araç, hap şeklinde markalar, yan yana kartlarda yeni gelenler, ardından yumuşak kartlarda satış, kiralama ve test sürüşü; her sayfa, yüzen çubuk ve giriş ekranı kum, espresso ve arduvaz mavisiyle, koyu kahve bir gece moduyla." },
+      showroom_raya: { app: "Raya Auto", name: "Cesur gündüz", text: "Gündüzün cesur tüm otomobil galerisi: iri bir başlık, çipler hâlinde Sıfır, İkinci el ve Kiralık, sonraki kartı görünen ve kendiliğinden dönen üç kapak, kutucuklarda test sürüşü, kiralama ve satış, geniş fotoğraf kartlarında yeni gelenler, ızgarada markalar, koyu bir bantta kiralama, turuncu üzerinde satış, akan bir yazı bandı ve kapanışta test sürüşü; her sayfa, koyu yüzen çubuk ve giriş ekranı porselen, mürekkep ve tek bir turuncuyla, grafit bir gece moduyla." },
+      clothes_maarad: { app: "Maarad", name: "Çok butik, tek mağaza", text: "Birçok butik için tüm giyim mağazası, bölümleri ince çizgiler arasında numaralı: akan kodlar ve vaatler, arama, butik hikâyeleri, kendiliğinden dönen üç kapak, yuvarlak kategoriler, kart ve logo olarak butikler, geri sayımıyla flaş indirim, bilet olarak kodunuz, yeni gelenler, akşam seçkisi, çok satanlar, tüm kategoriler, küçük lüksler ve son bakılanlar; kendi ürün sayfası, butik sayfaları, mağaza, sepet ve siparişler sıcak kâğıt üzerinde mürekkep ve tek bir kırmızıyla, kömür rengi bir gece moduyla." },
     },
   },
   meta: {

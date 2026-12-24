@@ -84,6 +84,7 @@ const PAGES: Record<string, (lang: L) => Promise<ReactNode>> = {
  * templates below; ids the store makes left out). A later change to a page's own content changes these on
  * purpose: print the new ones then.
  * 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and twice more that day, for the three contact numbers and (294.8) the single WhatsApp links, now picked in the browser.
+ * 295.7 And for every template on Studio Market: the car showroom's page (its five templates), the docs' list and Studio's guide (any of Studio's templates, 21 demos), and in Arabic and Turkish the templates themselves (a name with Arabic words is written right to left, and the home is called by its name).
  */
 const BEFORE: Record<string, Record<L, string>> = {
   "solutions": { en: "04b502bafab4b529be59aae7a14336cca2bdf88b17074b0d5f3f01b032cdc996", ar: "c04fa7b419d85fbf7c3949e395e43a82e78e48a886a7b2c2d2526f161b11d84f", tr: "383a17ab4589ca82671e40889b5ce039aab3c6fcedbcf62c7c94d89046b29def" },

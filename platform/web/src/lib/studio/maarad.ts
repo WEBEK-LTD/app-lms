@@ -2,6 +2,7 @@ import type { Action, StudioNode, StudioPage, StudioSides } from "../pages/types
 import type { TemplateProject } from "./academy";
 import { translating } from "./demo-templates";
 import { clothesTabs } from "./demo-designs/clothes-signature";
+import { sigTexts } from "./demo-designs/food-signature-parts";
 import { signatureScreens } from "./demo-designs/signature";
 import { yallappPhoto } from "./photo-food";
 import { productPageOf } from "./product-page";
@@ -623,7 +624,7 @@ export const MAARAD_PROJECT: TemplateProject = {
   screens: maaradScreens,
   pages: (ctx) => {
     const page = maaradProductPage(ctx);
-    return [{ slug: page.slug, title: ctx.w(page.title), studio: page.studio }];
+    return [{ slug: page.slug, ...sigTexts(ctx, { title: page.title }), studio: page.studio }];
   },
 };
 

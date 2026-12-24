@@ -10,10 +10,11 @@ import { contextCan, requireClient } from "@/lib/auth/session";
 import { getBlobStore } from "@/lib/blobs";
 import { getStore } from "@/lib/data";
 import { dashboardText } from "@/lib/dashboard-lang";
-import { coverView, filterCards, flashStrip, marketCatalog, readMarketQuery, type CoverView, type MarketQuery, type TemplateCard } from "@/lib/studio-market/catalog";
+import { coverView, filterCards, flashStrip, marketCatalog, phoneName, readMarketQuery, type CoverView, type MarketQuery, type TemplateCard } from "@/lib/studio-market/catalog";
 import { versionDesign } from "@/lib/studio-market/snapshot";
 import { sampleEntries } from "@/lib/studio/sample-entries";
 import { designersBase } from "@/lib/studio-market/designer-page";
+import { titleDir } from "@/lib/studio-market/title-dir";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await dashboardText()).t("studioMarket.nav") };
@@ -82,7 +83,7 @@ export default async function StudioMarketPage({ searchParams }: PageProps<"/stu
     featuredScreens = version?.pages ?? 0;
     featuredPages = file
       ? file.pages.slice(0, 3).flatMap((p) => {
-          const view = coverView(version!.cover ? { ...version!.cover, page: p.studio } : null, version!.languages, lang, featured.title);
+          const view = coverView(version!.cover ? { ...version!.cover, page: p.studio } : null, version!.languages, lang, phoneName(template!, lang));
           return view ? [view] : [];
         })
       : featured.cover
@@ -135,7 +136,7 @@ export default async function StudioMarketPage({ searchParams }: PageProps<"/stu
               </div>
             ) : null}
             <div className="absolute end-0 top-[278px] flex w-[176px] flex-col bg-white px-4 py-3.5 text-[12.5px] leading-normal text-[#6b6779] shadow-[0_1px_2px_rgba(14,13,36,0.08)]">
-              <b dir="auto" className="text-sm text-[#0e0d24]">
+              <b dir={titleDir(featured.title, lang)} className="text-sm text-[#0e0d24]">
                 {featured.title}
               </b>
               <span dir="auto">{featured.designer.name}</span>
@@ -459,7 +460,7 @@ export default async function StudioMarketPage({ searchParams }: PageProps<"/stu
                       <span className="mk-rank">{String(i + 1).padStart(2, "0")}</span>
                       <span className="h-[62px] w-[46px] flex-none overflow-hidden rounded-[10px] shadow-[0_10px_20px_-12px_rgba(14,13,36,0.5)]">{card.cover ? <PageThumb view={card.cover} width={46} height={62} /> : null}</span>
                       <span className="flex min-w-0 flex-1 flex-col">
-                        <Link href={`/studio/market/t/${card.slug}`} dir="auto" className="truncate text-[17px] font-bold text-[var(--mk-ink)] no-underline after:absolute after:inset-0 hover:text-[var(--mk-ink)]">
+                        <Link href={`/studio/market/t/${card.slug}`} dir={titleDir(card.title, lang)} className="truncate text-[17px] font-bold text-[var(--mk-ink)] no-underline after:absolute after:inset-0 hover:text-[var(--mk-ink)]">
                           {card.title}
                         </Link>
                         <span dir="auto" className="mk-muted truncate text-[13px]">

@@ -8,6 +8,8 @@ import { typeWords } from "./words";
  */
 export const SHOWROOM_WORDS = typeWords({
   en: {
+    // The Cars tab and its page.
+    srCars: "Cars",
     srNew: "New",
     srUsed: "Used",
     srRent: "For rent",
@@ -54,6 +56,7 @@ export const SHOWROOM_WORDS = typeWords({
     pdCsStep3: "Drive it home",
   },
   ar: {
+    srCars: "السيارات",
     srNew: "جديدة",
     srUsed: "مستعملة",
     srRent: "للإيجار",
@@ -97,6 +100,7 @@ export const SHOWROOM_WORDS = typeWords({
     pdCsStep3: "قُدها إلى بيتك",
   },
   tr: {
+    srCars: "Araçlar",
     srNew: "Sıfır",
     srUsed: "İkinci el",
     srRent: "Kiralık",

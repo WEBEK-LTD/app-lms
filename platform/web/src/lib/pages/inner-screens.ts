@@ -125,54 +125,54 @@ export const INNER_SCREENS: readonly InnerScreen[] = [
 
 export const INNER_SCREEN_IDS = INNER_SCREENS.map((s) => s.id);
 
-/** The names, in the editor, of the screens whose top is their own. */
-const NAMES: Record<string, string> = {
-  change_password: "Change password",
-  chat_conversation: "A conversation",
-  shipment: "A shipment",
-  restaurant_menu: "A restaurant's menu",
-  food_order: "An order",
-  market_vendor: "A place's page",
-  market_list: "A list of places",
-  market_order: "An order",
-  market_complaint: "A complaint",
-  ride_follow: "A ride on its way",
-  course: "A course",
-  bundle: "A bundle",
-  lesson: "A lesson",
-  quiz: "A quiz",
-  assignment: "An assignment",
-  live: "A live session",
-  question: "A question",
-  learning_path: "A learning path",
-  teacher_profile: "A teacher's page",
-  parent: "Parent",
-  school_library_book: "A library book",
-  travel_hotel: "A hotel's page",
-  hotel_results: "Hotels found",
-  hotel_map: "Hotels on the map",
-  hotel_rooms: "A hotel's rooms",
-  hotel_checkout: "Booking a stay",
-  flight_results: "Flights found",
-  flight_fares: "A flight's fares",
-  price_calendar: "Prices by date",
-  seat_map: "Choosing seats",
-  flight_extras: "Bags and meals",
-  trip_bundle: "Stay + Flight",
-  trip_checkout: "Booking a trip",
-  travel_trip: "A trip",
-  boarding_pass: "Boarding passes",
-  manage_booking: "Changing a booking",
-  review_stay: "Reviewing a stay",
-  showroom_car: "A car's page",
-  showroom_test_drive: "Booking a test drive",
-  showroom_rental: "Renting a car",
+/** The names of the screens whose top is their own: in the editor, and 295.7 in the reader's language on a template's page (lib/studio-market/catalog.ts `pageName`). */
+const NAMES: Record<string, { en: string; ar: string; tr: string }> = {
+  change_password: t("Change password", "تغيير كلمة المرور", "Şifreyi değiştir"),
+  chat_conversation: t("A conversation", "محادثة", "Bir sohbet"),
+  shipment: t("A shipment", "شحنة", "Bir gönderi"),
+  restaurant_menu: t("A restaurant's menu", "قائمة مطعم", "Bir restoranın menüsü"),
+  food_order: t("An order", "طلب", "Bir sipariş"),
+  market_vendor: t("A place's page", "صفحة مكان", "Bir yerin sayfası"),
+  market_list: t("A list of places", "قائمة أماكن", "Bir yer listesi"),
+  market_order: t("An order", "طلب", "Bir sipariş"),
+  market_complaint: t("A complaint", "شكوى", "Bir şikâyet"),
+  ride_follow: t("A ride on its way", "رحلة في الطريق", "Yoldaki bir yolculuk"),
+  course: t("A course", "دورة", "Bir kurs"),
+  bundle: t("A bundle", "باقة", "Bir paket"),
+  lesson: t("A lesson", "درس", "Bir ders"),
+  quiz: t("A quiz", "اختبار", "Bir sınav"),
+  assignment: t("An assignment", "واجب", "Bir ödev"),
+  live: t("A live session", "حصة مباشرة", "Bir canlı ders"),
+  question: t("A question", "سؤال", "Bir soru"),
+  learning_path: t("A learning path", "مسار تعلم", "Bir öğrenme yolu"),
+  teacher_profile: t("A teacher's page", "صفحة معلم", "Bir öğretmenin sayfası"),
+  parent: t("Parent", "وليّ الأمر", "Veli"),
+  school_library_book: t("A library book", "كتاب من المكتبة", "Kütüphaneden bir kitap"),
+  travel_hotel: t("A hotel's page", "صفحة فندق", "Bir otelin sayfası"),
+  hotel_results: t("Hotels found", "نتائج الفنادق", "Bulunan oteller"),
+  hotel_map: t("Hotels on the map", "الفنادق على الخريطة", "Haritadaki oteller"),
+  hotel_rooms: t("A hotel's rooms", "غرف فندق", "Bir otelin odaları"),
+  hotel_checkout: t("Booking a stay", "حجز إقامة", "Konaklama rezervasyonu"),
+  flight_results: t("Flights found", "نتائج الرحلات الجوية", "Bulunan uçuşlar"),
+  flight_fares: t("A flight's fares", "أسعار رحلة جوية", "Bir uçuşun ücretleri"),
+  price_calendar: t("Prices by date", "الأسعار حسب التاريخ", "Tarihe göre fiyatlar"),
+  seat_map: t("Choosing seats", "اختيار المقاعد", "Koltuk seçimi"),
+  flight_extras: t("Bags and meals", "الأمتعة والوجبات", "Bagaj ve yemek"),
+  trip_bundle: t("Stay + Flight", "إقامة + رحلة جوية", "Konaklama + Uçuş"),
+  trip_checkout: t("Booking a trip", "حجز رحلة", "Seyahat rezervasyonu"),
+  travel_trip: t("A trip", "رحلة", "Bir seyahat"),
+  boarding_pass: t("Boarding passes", "بطاقات الصعود", "Biniş kartları"),
+  manage_booking: t("Changing a booking", "تغيير حجز", "Rezervasyon değişikliği"),
+  review_stay: t("Reviewing a stay", "تقييم إقامة", "Konaklama değerlendirmesi"),
+  showroom_car: t("A car's page", "صفحة سيارة", "Bir aracın sayfası"),
+  showroom_test_drive: t("Booking a test drive", "حجز تجربة قيادة", "Test sürüşü randevusu"),
+  showroom_rental: t("Renting a car", "استئجار سيارة", "Araç kiralama"),
 };
 
-/** A screen's name in the editor and in messages. */
-export function innerScreenName(id: string): string | undefined {
+/** A screen's name in the editor and in messages (English), or in Arabic or Turkish. */
+export function innerScreenName(id: string, lang: "en" | "ar" | "tr" = "en"): string | undefined {
   const s = innerScreen(id);
-  return s ? (s.title?.en ?? NAMES[id] ?? id) : undefined;
+  return s ? ((s.title ?? NAMES[id])?.[lang] ?? id) : undefined;
 }
 
 /** The inner screens this app has. */

@@ -5,7 +5,7 @@ import { newApp } from "@/lib/app/setup";
 import { demoKind, isStoreTemplateDemo, PREMIUM_ACADEMY_DEMO, PREMIUM_ACADEMY_TEMPLATE, STORE_TEMPLATE_DEMOS, STUDIO_DEMO_TYPES } from "@/lib/demo/constants";
 import { DEMO_BRANDS } from "@/lib/demo/content";
 import { demoLayout } from "@/lib/demo/setup";
-import { INNER_SCREENS, innerScreensFor } from "@/lib/pages/inner-screens";
+import { INNER_SCREENS, innerScreenName, innerScreensFor } from "@/lib/pages/inner-screens";
 import { pageScreenOptionsFor } from "@/lib/pages/sources";
 import { LAYOUT_LIMITS, ownPageCount } from "@/lib/pages/types";
 import { parseLayoutContent } from "@/lib/pages/validate";
@@ -34,6 +34,16 @@ describe("120.4 the screens opened from the tabs", () => {
     expect(app).toEqual(INNER_SCREENS.map((s) => [s.id, s.path]));
     // No two at one address, none named like a screen a tab opens.
     expect(new Set(INNER_SCREENS.map((s) => s.path)).size).toBe(INNER_SCREENS.length);
+  });
+
+  it("295.7 have a name in English, Arabic and Turkish each", () => {
+    for (const { id } of INNER_SCREENS) {
+      expect(innerScreenName(id), id).not.toBe(id);
+      expect(innerScreenName(id, "ar"), id).toMatch(/\p{Script=Arabic}/u);
+      expect(innerScreenName(id, "tr"), id).not.toBe(id);
+    }
+    expect(innerScreenName("showroom_car", "tr")).toBe("Bir aracın sayfası");
+    expect(innerScreenName("settings")).toBeUndefined();
   });
 
   it("are offered in Studio for the apps that have them, after the tabs' screens", () => {

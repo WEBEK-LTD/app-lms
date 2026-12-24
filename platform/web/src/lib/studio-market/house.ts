@@ -11,15 +11,14 @@ import { DEFAULT_HOSTED_SETTINGS, designerPageDefaults, type App, type MarketTem
 import { demoClientId } from "../demo/apps";
 import { demoKind, STUDIO_DEMO_TYPES, type StudioDemoId } from "../demo/constants";
 import { DEMO_BRANDS } from "../demo/content";
-import { studioDemoTemplate } from "../demo/picker";
 import { demoStudioScreens } from "../demo/screens";
+import { isDemoItself, startTemplates, templateInfo, type StartTemplate } from "../demo/start-templates";
 import { appUrl } from "../env";
 import { inMainLanguage } from "../pages/builtin";
 import { BUILT_IN_APP_DEFAULTS, defaultLayout } from "../pages/defaults";
 import { itemSourcesFor } from "../pages/sources";
 import type { Appearance, Languages, LayoutContent, StudioNode, StudioPage } from "../pages/types";
 import { appWords } from "../studio/app-words";
-import { mainLookOf, signatureLooksOf } from "../studio/demo-designs";
 import type { SignatureLook } from "../studio/demo-designs/signature";
 import { withDemoFacts } from "../studio/demo-templates";
 import { writeDesignFile, type DesignFile } from "../studio/design-file";
@@ -38,7 +37,12 @@ import { TEMPLATE_LANGS } from "./templates";
  * /start?for=studio (each Studio demo's Signature looks A and B, look A the
  * demo itself) is a published, free template by "Yallapp", found, filtered
  * and applied like any free template (a free licence, My templates, back to
- * the previous design), with no money, plans, payouts or review.
+ * the previous design), with no money, plans, payouts or review. 295.7 So is
+ * every other template /start shows, a whole app of its own that isn't one
+ * of a demo's looks (the car showroom's, Majd the demo itself; Maarad): they
+ * are read from the same list (lib/demo/start-templates.ts), so a template
+ * added to Studio's registry is listed once its words are written
+ * (i18n/messages `marketHouse.own`).
  *
  * - The designer: Yallapp's own designer profile on the demo account (the
  *   account Admin › Demo apps made, platform setting `demo`, left out of the
@@ -49,15 +53,16 @@ import { TEMPLATE_LANGS } from "./templates";
  * - Seeded on read (`ensureHouseTemplates`, where the market's catalog and
  *   its public pages are read), as rows like any template's: a buyer's
  *   licence and the templates on their apps need them. Their ids come from
- *   the demo and look, a version's from its design: the same code finds the
+ *   the demo and look (295.7 a template of its own's from its id in the
+ *   registry), a version's from its design: the same code finds the
  *   same rows, and a demo changed in code makes a new version (on the next
  *   read), which buyers get from My templates as an update. Only these ids
  *   are ever written: never a designer's template.
- * - A version is the project /start makes from the look, as a design file
+ * - A version is the project /start makes from the template, as a design file
  *   (its pages, tabs, bar, colours, fonts and screens' looks) and, next to
  *   it, the rest of its appearance a design file doesn't carry
  *   (`TemplateLook`: corners, cards, its night colours); applied with the
- *   buyer's app's name where the demo writes the app's name (houseFileFor).
+ *   buyer's app's name where the template writes the app's name (houseFileFor).
  */
 
 /** A fixed date: the house designs are made from code, the same each time. */
@@ -70,28 +75,37 @@ export const HOUSE_DESIGNER = { name: "Yallapp", slugs: ["yallapp", "yallapp-stu
 
 export const HOUSE_TAGS: readonly string[] = ["yallapp", "demo"];
 
-export interface HouseLook {
-  demo: StudioDemoId;
-  look: SignatureLook;
+/** One of them: a demo in one of its Signature looks, or 295.7 a template of its own (`look` null), shown with a demo. `id`: its id in Studio's registry. */
+export type HouseTemplate = StartTemplate;
+
+/**
+ * Every template /start?for=studio starts a project from: each demo's looks
+ * in Studio's order (223 C, D, A, B; the main look, the demo itself, first),
+ * then 295.7 the templates of their own, after them all, so the looks keep
+ * their places.
+ */
+export function houseTemplates(): HouseTemplate[] {
+  const all = STUDIO_DEMO_TYPES.flatMap((demo) => startTemplates(demo));
+  return [...all.filter((t) => t.look), ...all.filter((t) => !t.look)];
 }
 
-/** Every Studio demo's looks in Studio's order (223 C, D, A, B; the main look, the demo itself, first): what /start?for=studio starts a project from. */
-export function houseLooks(): HouseLook[] {
-  return STUDIO_DEMO_TYPES.flatMap((demo) => signatureLooksOf(demo).map((look) => ({ demo, look })));
+/** Its template's id: a look's from its demo and letter, 295.7 another's from its own id alone, whatever demo it is shown with. */
+export function houseTemplateId(t: HouseTemplate | { demo: StudioDemoId; look: SignatureLook }): string {
+  return seededUuid(`yallapp:studio-market:template:${t.look ? `${t.demo}:${t.look}` : t.id}`);
 }
 
-export function houseTemplateId(demo: StudioDemoId, look: SignatureLook): string {
-  return seededUuid(`yallapp:studio-market:template:${demo}:${look}`);
+let byId: ReadonlyMap<string, HouseTemplate> | null = null;
+
+function houseById(): ReadonlyMap<string, HouseTemplate> {
+  return (byId ??= new Map(houseTemplates().map((t) => [houseTemplateId(t), t])));
 }
 
-const LOOK_OF = new Map(houseLooks().map((l) => [houseTemplateId(l.demo, l.look), l]));
-
-/** The demo look a template is, when it is one of Yallapp's own; null for a designer's. */
-export function houseLookOf(templateId: string): HouseLook | null {
-  return LOOK_OF.get(templateId) ?? null;
+/** Which of Yallapp's own a template is; null for a designer's. */
+export function houseTemplateOf(templateId: string): HouseTemplate | null {
+  return houseById().get(templateId) ?? null;
 }
 
-// ——— The design: the project /start makes from the look ———
+// ——— The design: the project /start makes from the template ———
 
 /** A demo's languages as a project started from it has them: its own, its first the main one. */
 function demoLanguagesOf(demo: StudioDemoId): Languages {
@@ -117,30 +131,31 @@ function renumbered(page: StudioPage, next: () => string): StudioPage {
 }
 
 /**
- * The project a new Studio project started from the demo's look is
+ * The project a new Studio project started from the template is
  * (lib/demo/start.ts makeFromDemo through lib/studio/new-project.ts
- * makeStudioProject), named `name` (the demo's own when missing): its main
- * colour, sign-in screen and account menu, and its first draft, the look's
- * pages, tabs, bar and look, with the demo's own words where the template
- * asks for the owner's. Its content (its lists' entries) isn't a design.
+ * makeStudioProject), named `name` (its own when missing): its main
+ * colour, sign-in screen and account menu, and its first draft, the
+ * template's pages, tabs, bar and look, with the demo's own words where a
+ * look asks for the owner's. Its content (its lists' entries) isn't a design.
  */
-export function houseProject(demo: StudioDemoId, look: SignatureLook, platform: string, name?: string | null): { app: App; layout: LayoutContent } {
+export function houseProject(t: HouseTemplate, platform: string, name?: string | null): { app: App; layout: LayoutContent } {
+  const { demo } = t;
   const kind = demoKind(demo);
   const brand = DEMO_BRANDS[demo];
-  const appName = name?.trim() || brand.appName;
-  const template = studioDemoTemplate(demo, look);
+  const appName = name?.trim() || houseAppName(t);
+  const template = templateInfo(t);
   const project = template.project ?? null;
   const languages = demoLanguagesOf(demo);
   const lang = wordsLangOf(languages, "en");
   const fresh = newApp("yallapp", null, MADE_AT, kind.engine, kind.vertical);
   const app: App = {
     ...fresh,
-    id: houseTemplateId(demo, look),
+    id: houseTemplateId(t),
     section: "studio",
     backend: "hosted",
     appName,
     primaryColor: project?.primary ?? brand.primaryColor,
-    hostedSettings: { ...DEFAULT_HOSTED_SETTINGS, ...(fresh.hostedSettings ?? {}), studioScreens: demoStudioScreens(demo, platform, template.look) },
+    hostedSettings: { ...DEFAULT_HOSTED_SETTINGS, ...(fresh.hostedSettings ?? {}), studioScreens: project && !template.demo ? project.screens(platform) : demoStudioScreens(demo, platform, template.look) },
     ...(project ? { design: template.id } : {}),
   };
   const ready = inMainLanguage({ ...defaultLayout(app, BUILT_IN_APP_DEFAULTS, MADE_AT), languages });
@@ -154,7 +169,9 @@ export function houseProject(demo: StudioDemoId, look: SignatureLook, platform: 
     picture: (file: string) => `${platform}/design-pictures/${file}`,
   });
   const ids = counter();
-  return { app, layout: { ...layout, pages: layout.pages.map((p) => (p.studio ? { ...p, studio: renumbered(withDemoFacts(demo, p.studio, lang), ids) } : p)) } };
+  // 295.7 A template of its own has its own words, not those of the demo it is shown with, unless it is the demo itself.
+  const words = (page: StudioPage) => (t.look || isDemoItself(t) ? withDemoFacts(demo, page, lang) : page);
+  return { app, layout: { ...layout, pages: layout.pages.map((p) => (p.studio ? { ...p, studio: renumbered(words(p.studio), ids) } : p)) } };
 }
 
 /**
@@ -163,9 +180,10 @@ export function houseProject(demo: StudioDemoId, look: SignatureLook, platform: 
  * night, kept next to the design file and set on the app with it (its free
  * fonts and second colour too, as the file has them). A free font or a
  * colour by night the look doesn't have, the app doesn't keep either: a new
- * project from the look has none.
+ * project from the look has none. 295.7 And how the app opens, for a
+ * template of its own.
  */
-export type TemplateLook = Partial<Pick<Appearance, "template" | "font" | "font_family" | "arabic_font" | "secondary_color" | "corners" | "cards" | "dark_background" | "dark_surface" | "light_background" | "light_surface" | "light_link">>;
+export type TemplateLook = Partial<Pick<Appearance, "template" | "font" | "font_family" | "arabic_font" | "secondary_color" | "corners" | "cards" | "dark_background" | "dark_surface" | "light_background" | "light_surface" | "light_link" | "theme_mode">>;
 
 export interface TemplateLookFile {
   format: "yallapp-template-look";
@@ -198,10 +216,10 @@ export function withTemplateLook(appearance: Appearance, look: TemplateLook): Ap
   return { ...withProjectLook(rest, {}), ...look };
 }
 
-/** The look's project as a design file and its look; null when it doesn't pass the page checker (the tests keep every look passing). */
-export function houseDesign(demo: StudioDemoId, look: SignatureLook, platform: string, name?: string | null): { file: DesignFile; look: TemplateLook } | null {
-  const { app, layout } = houseProject(demo, look, platform, name);
-  const made = layoutDesign(app, layout, DEMO_BRANDS[demo].appName, [], MADE_AT);
+/** The template's project as a design file and its look; null when it doesn't pass the page checker (the tests keep every one passing). */
+export function houseDesign(t: HouseTemplate, platform: string, name?: string | null): { file: DesignFile; look: TemplateLook } | null {
+  const { app, layout } = houseProject(t, platform, name);
+  const made = layoutDesign(app, layout, houseAppName(t), [], MADE_AT);
   if (!made.ok) return null;
   const a = layout.appearance;
   return {
@@ -219,45 +237,52 @@ export function houseDesign(demo: StudioDemoId, look: SignatureLook, platform: s
       ...(a.light_background ? { light_background: a.light_background } : {}),
       ...(a.light_surface ? { light_surface: a.light_surface } : {}),
       ...(a.light_link ? { light_link: a.light_link } : {}),
+      // 295.7 Majd and Mizan open by night, the others as the phone is. No look says it, and their versions stay the ones apps have.
+      ...(t.look ? {} : { theme_mode: a.theme_mode }),
     },
   };
 }
 
 // ——— The listing: texts, kinds, the version ———
 
-/** The kinds a new Studio project of which starts from the look (lib/studio/sections.ts templatesFor), up to three. */
-export function houseKinds(demo: StudioDemoId, look: SignatureLook): string[] {
-  const id = studioDemoTemplate(demo, look).id;
-  return KINDS.filter((k) => templatesFor({ type: k.engine, vertical: k.vertical }).some((t) => t.id === id))
+/** The kinds a new Studio project of which starts from the template (lib/studio/sections.ts templatesFor), up to three. */
+export function houseKinds(t: HouseTemplate): string[] {
+  return KINDS.filter((k) => templatesFor({ type: k.engine, vertical: k.vertical }).some((x) => x.id === t.id))
     .map((k) => k.id)
     .slice(0, MAX_TEMPLATE_KINDS);
 }
 
-/** A look's own name and line in a language (i18n/messages `marketHouse.looks`). */
-function lookWords(lang: (typeof TEMPLATE_LANGS)[number], demo: StudioDemoId, look: SignatureLook): { name: string; text: string } {
-  const looks = messagesFor(lang).marketHouse.looks;
-  return looks[`${demo}_${look}` as keyof typeof looks];
+/** The app it is shown as, its own name and its line in a language (i18n/messages `marketHouse`): a look's, whose app is its demo's, or 295.7 a template of its own's; null while they aren't written. */
+function houseWords(lang: (typeof TEMPLATE_LANGS)[number], t: HouseTemplate): { app: string; name: string; text: string } | null {
+  const { looks, own }: { looks: Partial<Record<string, { name: string; text: string }>>; own: Partial<Record<string, { app: string; name: string; text: string }>> } = messagesFor(lang).marketHouse;
+  const words = t.look ? looks[`${t.demo}_${t.look}`] : own[t.id];
+  return words ? { app: DEMO_BRANDS[t.demo].appName, ...words } : null;
 }
 
-/** The look's title, short line and description in each of the market's languages (i18n/messages `marketHouse`). */
-export function houseTexts(demo: StudioDemoId, look: SignatureLook): MarketTemplate["texts"] {
-  const app = DEMO_BRANDS[demo].appName;
+/** The app the template's design is made for, where it writes one: its demo's, or 295.7 a template of its own's. */
+export function houseAppName(t: HouseTemplate): string {
+  return houseWords("en", t)?.app ?? DEMO_BRANDS[t.demo].appName;
+}
+
+/** The template's title, short line and description in each of the market's languages (i18n/messages `marketHouse`); null while a language has no words for it. */
+export function houseTexts(t: HouseTemplate): MarketTemplate["texts"] | null {
   const out: MarketTemplate["texts"] = {};
   for (const lang of TEMPLATE_LANGS) {
     const m = messagesFor(lang).marketHouse;
-    const own = lookWords(lang, demo, look);
+    const own = houseWords(lang, t);
+    if (!own) return null;
     out[lang] = {
-      title: m.title.replace("{app}", app).replace("{look}", own.name),
-      // 223 The demo itself is its main look (C where it has one); every other look another of its looks.
-      short: (look === mainLookOf(demo) ? m.shortA : m.shortB).replace("{app}", app),
-      description: `${own.text}\n\n${m.about}`,
+      title: m.title.replace("{app}", own.app).replace("{look}", own.name),
+      // 223 The demo itself is its main look (C where it has one); every other look another of its looks. 295.7 A template of its own that is the demo itself (Majd) says so too.
+      short: (isDemoItself(t) ? m.shortA : t.look ? m.shortB : m.shortOwn).replace("{app}", own.app),
+      description: `${own.text}\n\n${t.look || isDemoItself(t) ? m.about : m.aboutOwn}`,
     };
   }
   return out;
 }
 
-/** A look's listing as this code makes it: its template's id, its texts and kinds, and its version (its id from its design). */
-export interface HouseVersion extends HouseLook {
+/** A listing as this code makes it: its template's id on the market, its texts and kinds, and its version (its id from its design). */
+export interface HouseVersion extends HouseTemplate {
   templateId: string;
   slug: string;
   texts: MarketTemplate["texts"];
@@ -271,28 +296,31 @@ export interface HouseVersion extends HouseLook {
 
 const made = new Map<string, HouseVersion[]>();
 
-/** Every look's listing at Yallapp's address (made once a process: the code doesn't change while it runs). */
+/** Every listing at Yallapp's address (made once a process: the code doesn't change while it runs). */
 export function houseVersions(platform: string = appUrl()): HouseVersion[] {
   const known = made.get(platform);
   if (known) return known;
-  const all = houseLooks().flatMap(({ demo, look }): HouseVersion[] => {
-    const design = houseDesign(demo, look, platform);
-    if (!design) {
-      console.error(`[studio-market] Yallapp's ${demo} look ${look} doesn't pass the page checker: not on the market.`);
+  const all = houseTemplates().flatMap((t): HouseVersion[] => {
+    const texts = houseTexts(t);
+    if (!texts) {
+      console.error(`[studio-market] Yallapp's ${t.id} has no words in every language (i18n/messages marketHouse): not on the market.`);
       return [];
     }
-    const templateId = houseTemplateId(demo, look);
+    const design = houseDesign(t, platform);
+    if (!design) {
+      console.error(`[studio-market] Yallapp's ${t.id} doesn't pass the page checker: not on the market.`);
+      return [];
+    }
+    const templateId = houseTemplateId(t);
     const text = writeDesignFile(design.file);
     const hash = createHash("sha256").update(text).update("\n").update(JSON.stringify(design.look)).digest("hex");
-    const texts = houseTexts(demo, look);
     return [
       {
-        demo,
-        look,
+        ...t,
         templateId,
-        slug: designerSlug(`${DEMO_BRANDS[demo].appName} ${lookWords("en", demo, look).name}`),
+        slug: designerSlug(`${houseAppName(t)} ${houseWords("en", t)!.name}`),
         texts,
-        kinds: houseKinds(demo, look),
+        kinds: houseKinds(t),
         versionId: seededUuid(`yallapp:studio-market:version:${templateId}:${hash}`),
         hash,
         text,
@@ -307,17 +335,17 @@ export function houseVersions(platform: string = appUrl()): HouseVersion[] {
 
 /**
  * 190 A version of one of Yallapp's own as it goes on an app: made again
- * with the app's name where the demo writes the app's name (as a project
- * started from the demo with that name has it), when this code still makes
+ * with the app's name where the template writes the app's name (as a project
+ * started from it with that name has it), when this code still makes
  * that version; null otherwise (the version as kept is used).
  */
 export function houseFileFor(version: Pick<MarketTemplateVersion, "id" | "templateId">, appName: string | null | undefined, platform: string = appUrl()): { file: DesignFile; look: TemplateLook } | null {
-  const own = houseLookOf(version.templateId);
+  const own = houseTemplateOf(version.templateId);
   const current = own ? houseVersions(platform).find((v) => v.templateId === version.templateId) : undefined;
   if (!own || !current || current.versionId !== version.id) return null;
   const kept = () => ({ file: structuredClone(current.file), look: { ...current.appearance } });
-  if (!appName?.trim() || appName.trim() === DEMO_BRANDS[own.demo].appName) return kept();
-  return houseDesign(own.demo, own.look, platform, appName) ?? kept();
+  if (!appName?.trim() || appName.trim() === houseAppName(own)) return kept();
+  return houseDesign(own, platform, appName) ?? kept();
 }
 
 // ——— Seeding on read ———
@@ -345,7 +373,7 @@ async function houseDesigner(store: DataStore, clientId: string, now: Date): Pro
   return null;
 }
 
-/** The look's template, made published and free (its version follows); null when no address is free for it. */
+/** The listing's template, made published and free (its version follows); null when no address is free for it. */
 async function createHouseTemplate(deps: HouseDeps, designer: TemplateDesigner, v: HouseVersion): Promise<MarketTemplate | null> {
   const { store, now } = deps;
   for (const slug of [v.slug, `${v.slug}-yallapp`, `${v.slug}-${v.templateId.slice(0, 8)}`]) {
@@ -436,8 +464,8 @@ function houseChanges(template: MarketTemplate, v: HouseVersion, versionId: stri
 }
 
 /**
- * 190 Yallapp's own demos on the market, as this code makes them: each
- * look's template made once, its version the code's (a new one when the
+ * 190 Yallapp's own on the market, as this code makes them: each
+ * listing's template made once, its version the code's (a new one when the
  * demo changed), its texts, kinds and price (free) the code's. Called where
  * the market is read; cheap when nothing changed (one read of the designer
  * and one of the templates). Nothing without the demo account. How many
@@ -464,7 +492,7 @@ export async function ensureHouseTemplates(deps: HouseDeps): Promise<number> {
       if (Object.keys(patch).length && (await deps.store.updateMarketTemplate(template.id, patch, deps.now))) changed += 1;
       else if (!known) changed += 1;
     } catch (error) {
-      console.error(`[studio-market] Yallapp's ${v.demo} look ${v.look}`, error);
+      console.error(`[studio-market] Yallapp's ${v.id}`, error);
     }
   }
   return changed;
@@ -475,13 +503,15 @@ export const HOUSE_RECHECK_MS = 10 * 60_000;
 const houseChecked = new WeakMap<DataStore, { at: number; running: Promise<void> | null }>();
 
 /**
- * `ensureHouseTemplates` where the market is read: never in the page's way. 270.4 Making the
- * 61 designs takes about half a second the first time in a process, and the check reads the
+ * `ensureHouseTemplates` where the market is read: never in the page's way. 270.4 Making all
+ * the designs takes about half a second the first time in a process, and the check reads the
  * database each time, so a public page (the market, a designer's page) paid for it on every
  * answer. Now: while none of them is on the market yet (a new database), the read waits for
  * them, as before; once they are there, the check runs after the answer (`after`), at most
  * once in ten minutes for each store, and the page reads what is there. 270.5 Before the demo
  * account is made there is nothing to trust: every read looks, so they show as soon as it is.
+ * 295.7 A market that has the looks and not yet every template of its own waits too, once: the
+ * first visit to a new one's page would answer "not found", which the host keeps for minutes.
  */
 export async function houseTemplatesReady(store: DataStore, blobs: BlobStore, now: Date): Promise<void> {
   const seen = houseChecked.get(store) ?? { at: -Infinity, running: null };
@@ -498,12 +528,17 @@ export async function houseTemplatesReady(store: DataStore, blobs: BlobStore, no
       .finally(() => {
         seen.running = null;
       }));
+  let complete = false;
   try {
-    listed = (await store.listMarketTemplates({ ids: [...LOOK_OF.keys()].slice(0, 1) })).length > 0;
+    const all = houseTemplates();
+    const [first, ...own] = [all[0]!, ...all.filter((t) => !t.look)].map(houseTemplateId);
+    const there = new Set((await store.listMarketTemplates({ ids: [first!, ...own] })).map((t) => t.id));
+    listed = there.has(first!);
+    complete = listed && own.every((id) => there.has(id));
   } catch {
     listed = false;
   }
-  if (!listed) return run();
+  if (!complete) return run();
   seen.at = Date.now();
   try {
     after(run);

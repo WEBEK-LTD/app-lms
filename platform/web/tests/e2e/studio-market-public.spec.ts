@@ -308,3 +308,40 @@ test("190 Yallapp's own Studio demos: free templates by Yallapp, found by Free a
   for (const prefix of ["", "/ar", "/tr"]) expect(sitemap).toContain(`${prefix}/templates/sahm-express-waybill</loc>`);
   expect(problems).toEqual([]);
 });
+
+test("295.7 the templates that are no demo's look: the car showroom's five and Maarad, found by their kind, each with its page, in each language and in the sitemap", async ({ browser }) => {
+  const showroom = ["majd-motors-the-night-gallery", "diwan-motors-the-gazette", "mizan-auto-the-spec-sheet", "layan-cars-the-quiet-salon", "raya-auto-the-bold-day"];
+  const v = await page(browser);
+  await v.goto("/templates?kind=car_showroom");
+  for (const s of showroom) await expect(v.locator(`[data-template-card="${s}"]`)).toBeVisible();
+  await expect(v.locator('[data-template-card="sofra-eats-editorial-menu"]')).toHaveCount(0);
+  const raya = v.locator('[data-template-card="raya-auto-the-bold-day"]');
+  await expect(raya).toContainText("Raya Auto · The bold day");
+  await expect(raya).toContainText("Yallapp");
+  await expect(raya).toContainText("Free");
+  await raya.locator("a").first().click();
+  await expect(v).toHaveURL(/\/templates\/raya-auto-the-bold-day$/);
+  await expect(v.getByRole("heading", { level: 1, name: "Raya Auto · The bold day" })).toBeVisible();
+  await expect(v.locator("[data-price-tag]")).toHaveText("Free");
+  await expect(v.locator("[data-designer]")).toContainText("Yallapp");
+  // Its phones: the app by its own name, cars on its Cars and Saved pages, and never a screen's id in the code.
+  const stage = v.locator("[data-stage]");
+  await expect(stage.getByText("Raya Auto", { exact: true }).first()).toBeVisible();
+  await expect(stage.locator('[data-studio-screen-entries="6"]')).toHaveCount(2);
+  await expect(stage.locator("[data-studio-screen-placeholder]")).toHaveCount(0);
+  await v.goto("/ar/templates/majd-motors-the-night-gallery");
+  await expect(v.locator("html")).toHaveAttribute("dir", "rtl");
+  const title = v.getByRole("heading", { level: 1, name: "Majd Motors · معرض الليل" });
+  await expect(title).toBeVisible();
+  await expect(title).toHaveAttribute("dir", "rtl");
+  // The phones open in the reader's language.
+  await expect(v.getByRole("button", { name: "عربي", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await v.goto("/tr/templates/maarad-many-boutiques-one-shop");
+  await expect(v.getByRole("heading", { level: 1, name: "Maarad · Çok butik, tek mağaza" })).toBeVisible();
+  await v.goto("/templates?kind=store&q=Maarad");
+  await expect(v.locator('[data-template-card="maarad-many-boutiques-one-shop"]')).toBeVisible();
+
+  const sitemap = await (await v.request.get("/sitemap.xml")).text();
+  for (const s of [...showroom, "maarad-many-boutiques-one-shop"]) for (const prefix of ["", "/ar", "/tr"]) expect(sitemap).toContain(`${prefix}/templates/${s}</loc>`);
+  expect(problems).toEqual([]);
+});

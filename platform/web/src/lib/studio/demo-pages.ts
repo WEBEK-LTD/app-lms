@@ -76,6 +76,8 @@ const TAB_WORDS: Record<string, SectionWord> = {
   Wishlist: "vcWishlist",
   Market: "gcMarket",
   Pieces: "gcPieces",
+  // 295.7 A car showroom's cars.
+  Cars: "srCars",
 };
 
 /** The word over a screen and its icon; a screen that is all its own (the search, the club, the ride map) has none. */

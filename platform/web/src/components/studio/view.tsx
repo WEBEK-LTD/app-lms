@@ -29,6 +29,7 @@ import { LIVE_STATUS_WORDS_EN, LiveStatusCard, type LiveStatusWords } from "./li
 import { scrimCss, toneStyle } from "@/lib/studio/scrim";
 import { SCHOOL_WORDS_EN, SchoolCard, type SchoolWords } from "./school";
 import type { ScreenDrawing } from "@/lib/studio/screen-drawing";
+import { screenEntries } from "@/lib/studio/screen-entries";
 import { AppScreen } from "./app-screens";
 import { CourseScreenDrawing } from "./course-screens";
 // 128 The cover layouts and the live elements.
@@ -36,6 +37,7 @@ import { Cover } from "./covers";
 import { GreetingText, TrackingCard } from "./tracking";
 // 128 The icons that point along the reading direction, mirrored in Arabic.
 import { mirrored } from "./mirrored";
+import { drawnIcon } from "./drawn-icon";
 // 130 The live cards' premium looks.
 import { LiveLookCard, liveLookOf } from "./live-looks";
 // 129 Premium motion & media.
@@ -561,7 +563,7 @@ function Tabs({ look, dark, lang, defaultLang, editing }: ViewProps) {
           <img src={tab.icon_url} alt="" style={{ width: 22, height: 22, objectFit: "contain" }} />
         ) : (
           <span className="material-symbols-rounded" aria-hidden="true">
-            {icon}
+            {drawnIcon(icon)}
           </span>
         );
         // 131.22 The petal's raised bloom: a petal-shaped button in the open colour's gradient, ringed in the page's colour, its name under it.
@@ -1035,7 +1037,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
           <span style={{ display: "flex", alignItems: "center", justifyContent: n.text_align === "start" ? "flex-start" : n.text_align === "end" ? "flex-end" : "center", gap: 8, height: "100%", flexDirection: n.icon_position === "start" ? "row" : "row-reverse", minHeight: 40, paddingInline: n.padding ? 0 : 16 }}>
             {n.icon ? (
               <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: n.icon_size ?? 20, ...mirrored(n.icon, isRtl(lang)) }}>
-                {n.icon}
+                {drawnIcon(n.icon)}
               </span>
             ) : null}
             <span>{text}</span>
@@ -1044,7 +1046,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
       case "icon":
         return (
           <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: n.icon_size ?? 24, display: "block", ...(n.mirror && isRtl(lang) ? { transform: "scaleX(-1)" } : mirrored(n.icon, isRtl(lang))) }}>
-            {n.icon}
+            {n.icon ? drawnIcon(n.icon) : null}
           </span>
         );
       case "image":
@@ -1111,7 +1113,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
               .map((line, i) => (
                 <span key={i} style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
                   <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: n.icon_size ?? 20, color: n.color ? undefined : look.brand, flex: "none" }}>
-                    {n.icon ?? "check_circle"}
+                    {drawnIcon(n.icon ?? "check_circle")}
                   </span>
                   <span>{line}</span>
                 </span>
@@ -1329,7 +1331,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
     const n = p.node;
     // The project's entries; while it has none, the samples its kind gets (never a numbered box when there are some).
     const own = (n.source ? p.pickable.items[n.source] : undefined) ?? [];
-    const entries = own.length ? own : ((n.source ? (p.pickable.samples?.[lang] ?? p.pickable.samples?.en)?.[n.source] : undefined) ?? []);
+    const entries = own.length ? own : samplesInOrder((n.source ? (p.pickable.samples?.[lang] ?? p.pickable.samples?.en)?.[n.source] : undefined) ?? [], n.query?.sort);
     const count = Math.max(1, Math.min(n.query?.limit ?? 4, 6));
     const shown: PickableEntry[] = entries.length ? entries.slice(0, count) : Array.from({ length: count }, (_, i) => ({ id: String(i), title: `[${i + 1}]`, price: p.words.price }));
     const layout = n.layout ?? "grid";
@@ -1405,6 +1407,13 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
       list
     );
   }
+}
+
+/** 295.7 The samples in the order a list by price asks for, as the app's list has them (a showroom's cars by the day under Rent); samples without `amount` as they are. */
+function samplesInOrder(samples: PickableEntry[], sort: string | undefined): PickableEntry[] {
+  if ((sort !== "price_asc" && sort !== "price_desc") || samples.some((s) => typeof s.amount !== "number")) return samples;
+  const dir = sort === "price_asc" ? 1 : -1;
+  return [...samples].sort((a, b) => (a.amount! - b.amount!) * dir);
 }
 
 /** An items element's card for one entry: its bound elements show the entry. */
@@ -1485,11 +1494,13 @@ function Placeholder({ icon, text, dark, map }: { icon: string; text: string; da
  * click selects nothing and a drop lands at the end of the page's
  * elements; on the pointer, a note says so, with the way to its look.
  * Without a drawing yet: the screen's name, that the app draws it, and
- * the way to its look when Studio › Screens has one.
+ * the way to its look when Studio › Screens has one; 295.7 outside the
+ * editor its rows alone.
  */
 function ScreenPart(props: ViewProps) {
   const { page, dark, lang, look, pickable } = props;
-  const part: ScreenPartInfo = props.screenPart ?? { name: page.screen ?? "", drawing: null, looksHref: null, words: { drawnLook: "", drawnOwn: "", open: "", hint: "" } };
+  // 295.7 Outside the editor nothing names the screen: what it lists, else its rows alone, never its id in the code.
+  const part: ScreenPartInfo = props.screenPart ?? { name: "", drawing: null, looksHref: null, words: { drawnLook: "", drawnOwn: "", open: "", hint: "" }, entries: page.screen ? screenEntries(page.screen, pickable, lang) : [] };
   const [hover, setHover] = useState(false);
   const link = (onDark: boolean) =>
     part.looksHref ? (
@@ -1621,16 +1632,18 @@ function ScreenPart(props: ViewProps) {
           </span>
         </span>
       ))}
-      <span style={{ position: "absolute", top: 34, insetInline: 18, display: "flex", justifyContent: "center" }}>
-        <span data-studio-screen-placeholder="" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, maxWidth: 260, padding: "14px 16px", borderRadius: 18, textAlign: "center", background: dark ? "#F4EFE6" : "#0E0D24", color: dark ? "#0E0D24" : "#F4EFE6", boxShadow: "0 8px 20px rgba(14,13,36,0.22)" }}>
-          <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: 22 }}>
-            apps
+      {part.name ? (
+        <span style={{ position: "absolute", top: 34, insetInline: 18, display: "flex", justifyContent: "center" }}>
+          <span data-studio-screen-placeholder="" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, maxWidth: 260, padding: "14px 16px", borderRadius: 18, textAlign: "center", background: dark ? "#F4EFE6" : "#0E0D24", color: dark ? "#0E0D24" : "#F4EFE6", boxShadow: "0 8px 20px rgba(14,13,36,0.22)" }}>
+            <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: 22 }}>
+              apps
+            </span>
+            <b style={{ fontSize: 14, fontWeight: 800 }}>{part.name}</b>
+            {part.words.drawnOwn ? <span style={{ fontSize: 12, lineHeight: 1.4, opacity: 0.85 }}>{part.looksHref ? part.words.drawnLook : part.words.drawnOwn}</span> : null}
+            {part.looksHref ? <span style={{ marginTop: 4 }}>{link(!dark)}</span> : null}
           </span>
-          <b style={{ fontSize: 14, fontWeight: 800 }}>{part.name}</b>
-          {part.words.drawnOwn ? <span style={{ fontSize: 12, lineHeight: 1.4, opacity: 0.85 }}>{part.looksHref ? part.words.drawnLook : part.words.drawnOwn}</span> : null}
-          {part.looksHref ? <span style={{ marginTop: 4 }}>{link(!dark)}</span> : null}
         </span>
-      </span>
+      ) : null}
     </div>
   );
 }

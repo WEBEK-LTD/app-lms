@@ -264,11 +264,13 @@ export async function SolutionLooks(props: PageSectionProps) {
   );
 }
 
-/** 260.8 Diwan, Mizan and Layan: each template's home as the app draws it with the sample cars. */
+/** 260.8 Each of its templates' homes as the app draws it with the sample cars (295.7 Majd's and Raya's too), in the start page's order. */
 const SHOWROOM_TEMPLATES = [
+  { screen: "showroom-majd-home", name: "showroomMajd", text: "showroomMajdText" },
   { screen: "showroom-diwan-home", name: "showroomDiwan", text: "showroomDiwanText" },
   { screen: "showroom-mizan-home", name: "showroomMizan", text: "showroomMizanText" },
   { screen: "showroom-layan-home", name: "showroomLayan", text: "showroomLayanText" },
+  { screen: "showroom-raya-home", name: "showroomRaya", text: "showroomRayaText" },
 ] as const;
 
 export async function SolutionShowroomTemplates(props: PageSectionProps) {
@@ -279,7 +281,8 @@ export async function SolutionShowroomTemplates(props: PageSectionProps) {
   return (
     <Section id="templates">
       <SectionTitle title={t.showroomLooksTitle} text={t.showroomLooksText} />
-      <div className="grid gap-8 [grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))]">
+      {/* The five in one row on a computer. */}
+      <div className="grid gap-8 [grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))]">
         {SHOWROOM_TEMPLATES.map((tpl) => (
           <div key={tpl.screen} className="flex flex-col items-center gap-4 text-center">
             <DeviceFrame screen={tpl.screen} size="sm" alt={alt[tpl.screen]} />

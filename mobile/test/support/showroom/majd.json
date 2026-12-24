@@ -129,6 +129,14 @@
     "target": {
      "type": "page",
      "page_slug": "cars"
+    },
+    "translations": {
+     "ar": {
+      "label": "السيارات"
+     },
+     "tr": {
+      "label": "Araçlar"
+     }
     }
    },
    {
@@ -1709,6 +1717,14 @@
    {
     "slug": "cars",
     "title": "Cars",
+    "translations": {
+     "ar": {
+      "title": "السيارات"
+     },
+     "tr": {
+      "title": "Araçlar"
+     }
+    },
     "studio": {
      "header": {
       "type": "title",
@@ -1716,6 +1732,14 @@
       "buttons": [
        "notifications"
       ],
+      "translations": {
+       "ar": {
+        "title": "السيارات"
+       },
+       "tr": {
+        "title": "Araçlar"
+       }
+      },
       "background": "#F4F1EB",
       "color": "#15120F",
       "dark_background": "#0B0A09",

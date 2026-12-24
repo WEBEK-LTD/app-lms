@@ -194,7 +194,7 @@ describe("260.8 the car showroom's page (/solutions/car-showroom) and its launch
 
   it("shows the real app's pictures, small WebP files, and the CC0 photos", () => {
     const en = solutionFor("en", "car-showroom")!;
-    const shots = [...en.screens, "showroom-mizan-home", "showroom-layan-home"];
+    const shots = [...en.screens, "showroom-mizan-home", "showroom-layan-home", "showroom-majd-home", "showroom-raya-home"];
     let total = 0;
     for (const name of shots) {
       expect(WEBP_SCREENS.has(name), name).toBe(true);

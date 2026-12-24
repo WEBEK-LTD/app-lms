@@ -5,15 +5,18 @@ import type { PictureName } from "../demo/pictures";
 import { formatMinor } from "../market/currency";
 import type { ItemSource } from "../pages/types";
 import { SAMPLE_COURSES, SAMPLE_DELIVERY_SERVICES, SAMPLE_LANGS, SAMPLE_RESTAURANTS, SAMPLE_SCHOOL_NEWS, SAMPLE_VEHICLE_TYPES } from "../samples/content";
+import { carCard } from "../showroom/page-items";
+import { sampleCarInput, SHOWROOM_SAMPLE_CARS } from "../showroom/samples";
 
 /**
  * Studio's canvas: the entries a list of the kinds' own designs (restaurants,
- * delivery services, vehicle types, a school's news, courses) shows while
- * the project has none, and on the templates' and projects' small phones.
- * They are the samples a project of that kind gets (lib/samples/content.ts),
- * drawn as the app's cards draw them (lib/hosted/pages/sources.ts): the
- * same picture, line, price and badge, with the drawn pictures in
- * public/design-pictures. Never offered to pick.
+ * delivery services, vehicle types, a school's news, courses, 295.7 a car
+ * showroom's cars) shows while the project has none, and on the templates'
+ * and projects' small phones. They are the samples a project of that kind
+ * gets (lib/samples/content.ts, lib/showroom/samples.ts), drawn as the app's
+ * cards draw them (lib/hosted/pages/sources.ts): the same picture, line,
+ * price and badge, with the drawn pictures in public/design-pictures (the
+ * cars' own photos in public/showroom-photos). Never offered to pick.
  */
 
 type Entries = Partial<Record<ItemSource, PickableEntry[]>>;
@@ -73,6 +76,12 @@ function entriesIn(lang: (typeof SAMPLE_LANGS)[number], now: Date): Entries {
       line: itemWords(lang).sampleLine,
       enrolled: i === 0,
     })),
+    // 295.7 A car: its year and kilometres, its photo, its price in the riyals it is written in (one for rent's by the day), New, Used or For rent.
+    showroom_cars: SHOWROOM_SAMPLE_CARS.map((s, i) => {
+      const car = sampleCarInput(s, { appId: "", lang, position: i, sample: true, photos: [], money: (sar) => (sar === undefined ? null : sar * 100) });
+      const { title, subtitle, price, badge, tag, line } = carCard(car, "SAR", lang);
+      return { id: `sample-${i + 1}`, title, subtitle, imageUrl: `/showroom-photos/${s.photos[0]}.jpg`, price, badge, tag, line, amount: car.priceCents ?? car.dailyCents };
+    }),
   };
 }
 

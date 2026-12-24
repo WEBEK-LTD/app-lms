@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -8,22 +10,23 @@ import { newApp } from "@/lib/app/setup";
 import type { App } from "@/lib/data/types";
 import { demoKind, type DemoId } from "@/lib/demo/constants";
 import { pickableContent, type Pickable } from "@/lib/hosted/pages/pickable";
-import type { ItemSource, StudioPage } from "@/lib/pages/types";
+import type { ItemsQuery, ItemSource, StudioPage } from "@/lib/pages/types";
 import { seedDemoSamples } from "@/lib/samples/demo";
 import { sampleEntries } from "@/lib/studio/sample-entries";
 import { NOW, days, setupClient } from "./helpers";
 
 /**
  * Studio's canvas draws the kinds' own lists (restaurants, delivery
- * services, vehicle types, a school's news, courses) as the app's cards:
+ * services, vehicle types, a school's news, courses, 295.7 a showroom's
+ * cars) as the app's cards:
  * each entry's picture, line, price and badge; the samples the kind gets
  * while the project has none, never numbered boxes or "Price".
  */
 
 const WORDS = { price: "Price", addPicture: "Add a picture", addVideo: "Add a video", send: "Send", search: "Search", days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds", copy: "Copy" };
-const page = (source: ItemSource): StudioPage => ({ body: { id: "body", type: "column", children: [{ id: "list", type: "items", source, layout: "grid", columns: 2, query: { limit: 4, category_id: null, featured: false, sort: "newest", ids: [] } }] } });
-const draw = (source: ItemSource, pickable: Pickable, lang = "en") =>
-  renderToStaticMarkup(createElement(StudioView, { page: page(source), lang: lang as "en", defaultLang: "en", dark: false, look: { name: "App", logoUrl: null, brand: "#1F7A4D", font: "Cairo", tabs: [], activeTab: null }, pickable, words: WORDS }));
+const page = (source: ItemSource, query: Partial<ItemsQuery>): StudioPage => ({ body: { id: "body", type: "column", children: [{ id: "list", type: "items", source, layout: "grid", columns: 2, query: { limit: 4, category_id: null, featured: false, sort: "newest", ids: [], ...query } }] } });
+const draw = (source: ItemSource, pickable: Pickable, lang = "en", query: Partial<ItemsQuery> = {}) =>
+  renderToStaticMarkup(createElement(StudioView, { page: page(source, query), lang: lang as "en", defaultLang: "en", dark: false, look: { name: "App", logoUrl: null, brand: "#1F7A4D", font: "Cairo", tabs: [], activeTab: null }, pickable, words: WORDS }));
 
 describe("the kinds' lists on the canvas", () => {
   const samples = sampleEntries(NOW);
@@ -42,12 +45,27 @@ describe("the kinds' lists on the canvas", () => {
     expect(courses).toMatch(/TRY\s?[\d,]+\.00|Free/);
     expect(draw("vehicle_types", empty)).toContain("Everyday cars");
     expect(draw("school_news", empty)).toContain("Parents&#x27; evening on Thursday");
-    for (const html of [food, delivery, courses]) {
+    // 295.7 A car showroom's cars, each with its own photo.
+    const cars = draw("showroom_cars", empty);
+    for (const word of ["Porsche 911 Carrera 2", 'src="/showroom-photos/porsche-964.jpg"', "SAR\u00a0465,000", "Used", "New"]) expect(cars).toContain(word);
+    for (const entry of samples.en!.showroom_cars!) expect(existsSync(join(process.cwd(), "public", entry.imageUrl!)), entry.imageUrl!).toBe(true);
+    for (const html of [food, delivery, courses, cars]) {
       expect(html).not.toContain("[1]");
       expect(html).not.toContain(">Price<");
     }
     // In the language being edited.
     expect(draw("restaurants", empty, "ar")).toContain("مصري");
+    expect(draw("showroom_cars", empty, "ar")).toContain("مستعملة");
+  });
+
+  it("295.7 show a showroom's sample cars in the order a list by price asks for, as the app does: the cars by the day are its cheapest", () => {
+    const empty: Pickable = { items: {}, categories: {}, samples };
+    const cheapest = draw("showroom_cars", empty, "en", { sort: "price_asc", limit: 2 });
+    for (const word of ["Audi A4 allroad quattro", "Mercedes-Benz E 300", "For rent"]) expect(cheapest).toContain(word);
+    expect(cheapest.match(/ \/ day/g)).toHaveLength(2);
+    expect(draw("showroom_cars", empty, "en", { sort: "price_desc", limit: 1 })).toContain("300 SL Gullwing");
+    // Samples whose price isn't a number stay in their own order.
+    expect(draw("courses", empty, "en", { sort: "price_asc" })).toBe(draw("courses", empty));
   });
 
   it("show the project's own entries as the app's cards, and never the samples beside them", () => {
