@@ -408,13 +408,14 @@ describe("291.12 a lower plan already paid", () => {
   const WAITING = { plan: "pro", expiresAt: A_YEAR, nextPlan: "growth", nextPlanAt: NOV_4 };
   /** The plan's card on the page, up to the next one. */
   const card = (markup: string, id: Plan) => words(`<div ${markup.split('data-plan="').find((part) => part.startsWith(`${id}"`))!}`);
-  /** The plans on the payment form, each with what paying it does. */
+  /** 296 The plans whose button pays them, each with what paying it does. */
   const notes = (markup: string) =>
     Object.fromEntries(
-      [...markup.matchAll(/<label(?:(?!<\/label>)[\s\S])*?name="planChoice"[\s\S]*?<\/label>/g)].map((m) => {
-        const input = /<input[^>]*name="planChoice"[^>]*>/.exec(m[0])![0];
-        return [/value="(\w+)"/.exec(input)![1], words(/<span class="[^"]*text-ink-2">[\s\S]*?<\/span>/.exec(m[0])?.[0] ?? "")];
-      }),
+      markup
+        .split('<li data-plan="')
+        .slice(1)
+        .filter((part) => part.includes('name="gateway"'))
+        .map((part) => [part.slice(0, part.indexOf('"')), words(/<p[^>]*data-plan-note=""[^>]*>[\s\S]*?<\/p>/.exec(part)?.[0] ?? "")]),
     );
 
   it("the page says it's paid, until when, and how to stay longer; no Keep, no Switch, no third plan", async () => {
@@ -448,8 +449,9 @@ describe("291.12 a lower plan already paid", () => {
     await store.updateLicense((await licenseNow()).id, { expiresAt: NOV_4 }, NOW);
     const page = await html(LicensePage as never);
     expect(words(page)).toContain("Keep Pro");
+    // A lower plan is chosen first and paid for after: nothing to pay today.
     expect(card(page, "starter")).toContain("Switch when this period ends");
-    expect(Object.keys(notes(page))).toEqual(["starter", "growth", "pro", "business"]);
+    expect(Object.keys(notes(page))).toEqual(["growth", "pro", "business"]);
   });
 
   it("Keep and Switch on a page opened before it was paid change nothing, and stop no renewal", async () => {
@@ -476,15 +478,18 @@ describe("291.12 a lower plan already paid", () => {
     await store.createCoupon({ id: newId(), code: "FREE", note: "", discount: { kind: "percent", percent: 100 }, plans: null, periods: null, validFrom: null, validUntil: null, maxRedemptions: null, maxPerClient: null, firstPaymentOnly: false, active: true, createdAt: NOW, updatedAt: NOW, createdBy: "admin" });
     for (const over of [{}, { coupon: "FREE" }] as Record<string, string>[]) expect((await send("starter", over)).errors).toEqual({ plan: NEXT_PLAN_PAID_ERROR });
     expect(await licenseNow()).toMatchObject(WAITING);
-    // The others go on to the address.
-    for (const plan of ["pro", "growth", "business"]) expect((await send(plan, { address: "" })).errors, plan).toEqual({ address: "Enter your billing address." });
+    // The others go on to Stripe's page.
+    const stripe = fakeStripeBilling();
+    vi.stubGlobal("fetch", stripe.fetcher);
+    for (const plan of ["pro", "growth", "business"]) expect(await redirectOf(() => send(plan)), plan).toMatch(/^https:\/\/checkout\.stripe\.test\/cs_/);
+    vi.unstubAllGlobals();
     // Nor does the coupon show it a price.
     const coupon = await checkCouponAction({}, form({ coupon: "FREE", gateway: "stripe" }));
     expect(new Set(Object.keys(coupon.prices!).map((key) => key.split(":")[0]))).toEqual(new Set(["growth", "pro", "business"]));
-    expect(coupon.message).toBe("Coupon applied. The price below is what you pay.");
+    expect(coupon.message).toBe("Coupon applied. The new price is what you pay.");
   });
 
-  it("the form says what each payment does", async () => {
+  it("each plan says what paying for it does", async () => {
     await growthPaid();
     // A month: Pro's 23.6 days and Growth's year, in days of Business at $100 a month.
     expect(notes(await html(LicensePage as never, { period: "1" }))).toEqual({
@@ -499,7 +504,7 @@ describe("291.12 a lower plan already paid", () => {
     });
   });
 
-  it("what the form says is what the payment gives", async () => {
+  it("what a plan says is what the payment gives", async () => {
     const dates = (text: string) => [...text.matchAll(/\d{1,2} \w{3} \d{4}/g)].map((m) => m[0]);
     // Pro ends tomorrow: Stripe charges the month again on 12 November, so it runs to the 15th, and Growth's year after it.
     const TOMORROW: [Date, Date] = [new Date("2026-10-13T23:59:59.999Z"), new Date("2027-10-13T23:59:59.999Z")];

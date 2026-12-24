@@ -440,7 +440,11 @@ export function PlanChooser({
                     <input type="hidden" name="address" value={address} />
                     <input type="hidden" name="showOnSite" value={showOnSite && !brand ? "on" : ""} />
                     <input type="hidden" name="renewStorage" value={offer.storage && storage ? "on" : ""} />
-                    {offer.note ? <p className="m-0 text-[13px] leading-snug font-semibold text-ink-3">{offer.note}</p> : null}
+                    {offer.note ? (
+                      <p className="m-0 text-[13px] leading-snug font-semibold text-ink-3" data-plan-note="">
+                        {offer.note}
+                      </p>
+                    ) : null}
                     {offer.storage ? (
                       <label className="flex cursor-pointer items-start gap-2 text-[13px] leading-snug text-ink-4">
                         <input type="checkbox" checked={storage} ref={keepChoice} onChange={(e) => setStorage(e.target.checked)} className="mt-0.5 h-4 w-4 flex-none accent-ember" />

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { cardPlans, completePlanPayment, extendedUntil, readBilling, startPlanPayment } from "@/lib/billing/plan-payment";
 import { sha256Hex } from "@/lib/crypto/tokens";
 import type { IyzicoKeys } from "@/lib/payments/iyzico";
+import { needsBillingAddress } from "@/lib/payments/provider";
 import { PLAN_INFO, plansWith } from "@/lib/plans";
 import { days, KEY, licenseOf, NOW, setupClient } from "./helpers";
 
@@ -53,12 +54,20 @@ describe("plan payments", () => {
     expect(cardPlans(PLANS).map((p) => p.id)).toEqual(["pro"]);
   });
 
-  it("asks for a billing address", () => {
-    expect(readBilling({ city: "I", address: "short" })).toEqual({
+  it("asks for a billing address where iyzico takes the payment", () => {
+    expect(readBilling({ city: "I", address: "short" }, "iyzico")).toEqual({
       ok: false,
       errors: { city: "Enter your city.", address: "Enter your billing address." },
     });
-    expect(readBilling({ city: "Istanbul", address: "Bağdat Caddesi 1" })).toEqual({ ok: true, billing: { city: "Istanbul", address: "Bağdat Caddesi 1" } });
+    expect(readBilling({ city: "Istanbul", address: "Bağdat Caddesi 1" }, "iyzico")).toEqual({ ok: true, billing: { city: "Istanbul", address: "Bağdat Caddesi 1" } });
+  });
+
+  it("296 asks nothing before every other gateway's page", () => {
+    for (const provider of ["stripe", "paypal", "kashier", "fawaterk"] as const) {
+      expect(needsBillingAddress(provider), provider).toBe(false);
+      expect(readBilling({}, provider), provider).toEqual({ ok: true, billing: { city: "", address: "" } });
+    }
+    expect(needsBillingAddress("iyzico")).toBe(true);
   });
 
   it("extends from the current end, or from today when it ended", () => {

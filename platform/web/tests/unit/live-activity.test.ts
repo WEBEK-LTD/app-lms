@@ -100,10 +100,11 @@ describe("consent: no consent, no card", () => {
     expect(shown[0]).toMatchObject({ name: "Ahmed S.", plan: PLAN_INFO.pro.name, country: "TR" });
   });
 
-  it("the payment form's box is off by default and records the choice on the payment", async () => {
+  it("the box beside the plans is off by default and records the choice on the payment", async () => {
     const { readFileSync } = await import("node:fs");
-    const form = readFileSync(new URL("../../src/components/plan-payment-form.tsx", import.meta.url), "utf8");
-    expect(form).toMatch(/name="showOnSite" defaultChecked=\{state\.values\?\.showOnSite === "on"\}/);
+    const plans = readFileSync(new URL("../../src/components/plan-chooser.tsx", import.meta.url), "utf8");
+    expect(plans).toContain("const [showOnSite, setShowOnSite] = useState(false);");
+    expect(plans).toContain('name="showOnSite" value={showOnSite && !brand ? "on" : ""}');
     const payments = readFileSync(new URL("../../src/lib/billing/plan-payment.ts", import.meta.url), "utf8");
     expect(payments.match(/showOnSite: deps\.showOnSite === true \? true : null/g)).toHaveLength(2);
   });
