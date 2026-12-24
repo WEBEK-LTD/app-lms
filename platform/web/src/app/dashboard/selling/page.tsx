@@ -20,7 +20,7 @@ import type { App, CatalogCoupon, StoreFlashSale } from "@/lib/data/types";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { richText } from "@/i18n/rich";
 import { ourPages } from "@/lib/agencies/current";
-import { ourText } from "@/components/our-text";
+import { pagesText } from "@/components/pages-text";
 import { assetUrl } from "@/lib/assets";
 import { platformDefinition } from "@/lib/hosted/connectors/platforms";
 import { DEFAULT_DELIVERY, DELIVERY_LIMITS, deliveryOf, slotLabel } from "@/lib/selling/delivery";
@@ -232,7 +232,7 @@ export default async function SellingPage({ searchParams }: { searchParams: Prom
   const live = sales.filter((s) => s.active && saleOn(s, now) && unitsLeft(s) !== 0).length;
   // Where each part applies, honestly, per source: a platform's in sight, the others behind "?".
   const sourceNote =
-    source.kind === "catalog" ? t("selling.srcCatalog") : source.kind === "wordpress" ? t("selling.srcWordpress") : source.kind === "own_api" ? ourText(t("selling.srcOwnApi"), { link: (await ourPages(lang))("/developers#store") }) : null;
+    source.kind === "catalog" ? t("selling.srcCatalog") : source.kind === "wordpress" ? t("selling.srcWordpress") : source.kind === "own_api" ? pagesText(t("selling.srcOwnApi"), { link: (await ourPages(lang))("/developers#store") }) : null;
   const statValue = (text: string) => <span className="text-[19px] leading-snug tracking-normal">{text}</span>;
   const more = t("studioPage.more");
   const close = t("common.close");

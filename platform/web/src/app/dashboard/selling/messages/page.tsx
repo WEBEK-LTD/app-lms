@@ -12,7 +12,7 @@ import { occasionName, seedGiftOccasions } from "@/lib/selling/gift-messages";
 import { giftsOf } from "@/lib/selling/gifts";
 import { appLanguagesOf } from "@/lib/selling/store";
 import { ourPages } from "@/lib/agencies/current";
-import { ourText } from "@/components/our-text";
+import { pagesText } from "@/components/pages-text";
 import { OccasionForm, TemplateForm } from "../forms";
 import { SellingTabs } from "../tabs";
 
@@ -186,7 +186,7 @@ export default async function GiftMessagesPage() {
       {/* 131 An app on its own API reads its card messages from there. */}
       {app.backend === "custom_api" ? (
         <KitCallout tone="warn" icon="warning">
-          {ourText(t("selling.messagesOwnApi"), { link: (await ourPages(lang))("/developers#store") })}
+          {pagesText(t("selling.messagesOwnApi"), { link: (await ourPages(lang))("/developers#store") })}
         </KitCallout>
       ) : null}
       {fresh ? <KitCallout icon="info">{t("selling.messagesStarters")}</KitCallout> : null}

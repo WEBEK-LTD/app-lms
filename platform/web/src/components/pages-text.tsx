@@ -12,7 +12,7 @@ type Tags = Record<string, (chunk: string) => ReactNode>;
  * holds them goes; null when it was all there was. `tags` draws the other
  * marked words, on the server and in the browser alike.
  */
-export function ourText(text: string, pages: Record<string, string | null>, { tags, className }: { tags?: Tags; className?: string } = {}): ReactNode {
+export function pagesText(text: string, pages: Record<string, string | null>, { tags, className }: { tags?: Tags; className?: string } = {}): ReactNode {
   let shown = text;
   const links: Tags = {};
   for (const [tag, href] of Object.entries(pages)) {

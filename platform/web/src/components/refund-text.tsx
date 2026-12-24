@@ -2,7 +2,7 @@ import { richText } from "@/i18n/rich";
 import { ourPages, supportContact } from "@/lib/agencies/current";
 import { withoutSentence } from "@/lib/agencies/support";
 import { dashboardText } from "@/lib/dashboard-lang";
-import { ourText } from "./our-text";
+import { pagesText } from "./pages-text";
 
 /**
  * What deleting an app or the account does to its plan, ending with our
@@ -12,7 +12,7 @@ import { ourText } from "./our-text";
 export async function RefundText({ text }: { text: string }) {
   const { t, lang } = await dashboardText();
   const refund = (await ourPages(lang))("/refund");
-  if (refund) return ourText(text, { refund }, { className: "font-semibold" });
+  if (refund) return pagesText(text, { refund }, { className: "font-semibold" });
   const support = await supportContact();
   return (
     <>

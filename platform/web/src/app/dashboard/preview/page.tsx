@@ -23,7 +23,7 @@ import { appLanguageName } from "@/lib/i18n/language-names";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { richText } from "@/i18n/rich";
 import { ourPages } from "@/lib/agencies/current";
-import { ourText } from "@/components/our-text";
+import { pagesText } from "@/components/pages-text";
 import { draftPreviewSupported, missingSteps, previewContentSource, previewWaitingFor } from "@/lib/preview/config";
 import { wordpressPluginConnected } from "@/lib/preview/service";
 import { createPreviewToken, previewAppPath, previewKey } from "@/lib/preview/token";
@@ -149,7 +149,7 @@ export default async function PreviewPage({ searchParams }: PageProps<"/dashboar
                 ),
               })
             : t("preview.wpSignIn")
-          : ourText(t("preview.apiSignIn"), { link: (await ourPages(lang))("/docs/my-own-api#let-the-app-preview-reach-your-api") });
+          : pagesText(t("preview.apiSignIn"), { link: (await ourPages(lang))("/docs/my-own-api#let-the-app-preview-reach-your-api") });
 
   return (
     <div className="flex flex-col gap-6">

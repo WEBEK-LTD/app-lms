@@ -7,7 +7,7 @@ import { releaseSiteAction } from "@/app/actions/dashboard";
 import { CopyButton } from "@/components/copy-button";
 import { Icon } from "@/components/icon";
 import { SubmitButton } from "@/components/form";
-import { ourText } from "@/components/our-text";
+import { pagesText } from "@/components/pages-text";
 import { btn, formatDate, formatDateTime } from "@/components/ui";
 import { KitCallout, KitFact, KitFacts, KitHeader, KitHero, KitList, KitNext, KitPage, KitRow, KitSection, KitSettingRow, KitSettings, KitStatus, KitThumb, kit } from "@/components/studio-page";
 import { richText } from "@/i18n/rich";
@@ -790,7 +790,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
       ) : null}
 
       {plugin ? (
-        <KitSection titleId="h-plugin" title={t("license.plugin")} help={ourText(t("license.pluginUpdates"), { install: ours("/docs/wordpress-plugin"), activate: ours("/docs/wordpress-license") })} helpLabel={t("studioPage.helpSection")}>
+        <KitSection titleId="h-plugin" title={t("license.plugin")} help={pagesText(t("license.pluginUpdates"), { install: ours("/docs/wordpress-plugin"), activate: ours("/docs/wordpress-license") })} helpLabel={t("studioPage.helpSection")}>
           {release ? (
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-col gap-0.5">

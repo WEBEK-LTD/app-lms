@@ -52,7 +52,7 @@ import { readiness, readyToSubmit } from "@/lib/publishing/readiness";
 import { REJECTION_LINK } from "@/lib/publishing/review";
 import { appUrl } from "@/lib/env";
 import { ourPages } from "@/lib/agencies/current";
-import { ourText } from "@/components/our-text";
+import { pagesText } from "@/components/pages-text";
 import { publishingStatusIn } from "@/lib/publishing/status-lang";
 import { richText } from "@/i18n/rich";
 import { formatList } from "@/i18n/format";
@@ -121,7 +121,7 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
   const text = await dashboardText();
   const { t, k, lang } = text;
   const ours = await ourPages(lang);
-  const guides = ourText(t("publishing.selfStep2"), { play: ours("/guides/google-play"), apple: ours("/guides/app-store") });
+  const guides = pagesText(t("publishing.selfStep2"), { play: ours("/guides/google-play"), apple: ours("/guides/app-store") });
   const saving = t("common.saving");
   const name = appLabel(app) === "Untitled app" ? k("Untitled app") : appLabel(app);
   const query = await searchParams;

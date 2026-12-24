@@ -3,7 +3,7 @@
 import { useDashT } from "@/components/dashboard-i18n";
 import { Icon } from "@/components/icon";
 import { useOurPages } from "@/components/our-pages";
-import { ourText } from "@/components/our-text";
+import { pagesText } from "@/components/pages-text";
 import type { DashKey } from "@/i18n/dashboard";
 import { richText } from "@/i18n/rich";
 
@@ -15,7 +15,7 @@ export const PLAY_KEY_GUIDE = "/docs/google-play#let-us-upload-every-update";
 /** `upload`: the last step's words where the file is sent (Setup's by default; 283.7 Publishing's own button). */
 export function PlayKeySteps({ open, upload = "setup.playStep5" }: { open: boolean; upload?: DashKey }) {
   const t = useDashT();
-  const guide = ourText(t("setup.playStepsGuide"), { link: useOurPages()(PLAY_KEY_GUIDE) }, { className: "font-semibold" });
+  const guide = pagesText(t("setup.playStepsGuide"), { link: useOurPages()(PLAY_KEY_GUIDE) }, { className: "font-semibold" });
   const bold = { b: (chunk: string) => <b className="font-semibold text-midnight">{chunk}</b> };
   return (
     <details className="group rounded-xl border border-line-soft bg-sand" open={open} data-play-key-steps>

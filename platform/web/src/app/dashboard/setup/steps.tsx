@@ -27,7 +27,7 @@ import { useDashT, useKnownText } from "@/components/dashboard-i18n";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { useOurPages } from "@/components/our-pages";
-import { ourText } from "@/components/our-text";
+import { pagesText } from "@/components/pages-text";
 import { ApnsKeyFields, type SavedApnsKey } from "@/components/apns-key-fields";
 import type { IconName } from "@/components/icon-names";
 import { btn } from "@/components/ui";
@@ -579,7 +579,7 @@ export function WebsiteStep({
               required
               defaultValue={v(state, "apiBaseUrl", apiBaseUrl)}
               placeholder="https://api.your-site.com/yallapp/v1"
-              hint={ourText(t("setup.yourApiHint"), { link: ours("/guides/custom-api") })}
+              hint={pagesText(t("setup.yourApiHint"), { link: ours("/guides/custom-api") })}
               error={state.errors?.apiBaseUrl}
             />
             <div className="flex flex-col gap-3 rounded-xl border border-line bg-sand p-4">
@@ -1840,7 +1840,7 @@ function OwnFirebaseFiles({ state, saved }: { state: FormState; saved: SavedFire
     <>
       <p className="m-0 flex gap-2 text-sm leading-relaxed text-ink-4">
         <Icon name="notifications" size={20} className="text-muted" />
-        <span>{ourText(t("setup.pushText"), { link: ours("/guides/push-notifications") })}</span>
+        <span>{pagesText(t("setup.pushText"), { link: ours("/guides/push-notifications") })}</span>
       </p>
       {saved.android ? <SavedKey title="google-services.json" detail="Android" store="firebase-android" /> : null}
       <FileInput

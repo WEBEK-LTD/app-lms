@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { DashboardI18n, DocumentLang } from "@/components/dashboard-i18n";
-import { OurPagesProvider } from "@/components/our-pages";
 import { dashboardMessages, knownEnglish } from "@/i18n/dashboard";
 import { WorkingInAccount } from "@/components/working-in-account";
 import { getClientContext } from "@/lib/auth/session";
 import { currentBrand } from "@/lib/agencies/current";
 import { dashboardText } from "@/lib/dashboard-lang";
+import { OurPagesProvider } from "@/components/our-pages";
 import { ShopSampleProvider } from "@/components/studio/shop-sample";
 import { getStore } from "@/lib/data";
 import { currentRates } from "@/lib/money/rates";
@@ -48,10 +48,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function StudioLayout({ children }: { children: React.ReactNode }) {
   const text = await dashboardText();
   const { lang, dir } = text;
+  const brand = await currentBrand();
   // 132.110 Our team in a client's account: the banner on every Studio page (the editor keeps its full height below it).
   const context = await getClientContext();
   const team = Boolean(context?.staff);
-  const brand = await currentBrand();
   return (
     <DashboardI18n lang={lang} messages={dashboardMessages(lang)} knownEnglish={lang === "en" ? {} : knownEnglish()}>
       <DocumentLang lang={lang} />

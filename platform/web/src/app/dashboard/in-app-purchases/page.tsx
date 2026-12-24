@@ -13,7 +13,7 @@ import type { ApiWebhook, StoreBillingItem, StoreProduct, StoreProductSync } fro
 import { REPLACED, webhookStateText, webhookUrl } from "@/lib/hosted/api-webhooks";
 import { richText } from "@/i18n/rich";
 import { ourPages } from "@/lib/agencies/current";
-import { ourText } from "@/components/our-text";
+import { pagesText } from "@/components/pages-text";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { appPlan, effectivePlans } from "@/lib/entitlements";
 import { plansIn } from "@/lib/marketing-lang";
@@ -424,7 +424,7 @@ function ForYourDeveloper({ text, apiBaseUrl, billingUrl, guide, notices }: { te
   const config = `"store_billing": { "base_url": "${billingUrl}", "session": "access_token" }`; // i18n-ok: code
   const course = `"purchase": { "action": "store", "store_product_id": "course_12" }`; // i18n-ok: code
   return (
-    <Section id="developer" title={t("inapp.developerTitle")} titleId="h-inapp-developer" description={ourText(t("inapp.developerHint"), { link: guide })}>
+    <Section id="developer" title={t("inapp.developerTitle")} titleId="h-inapp-developer" description={pagesText(t("inapp.developerHint"), { link: guide })}>
       <div className="flex flex-col gap-4">
         {failed > 0 ? (
           <Notice tone="warn" icon="warning">

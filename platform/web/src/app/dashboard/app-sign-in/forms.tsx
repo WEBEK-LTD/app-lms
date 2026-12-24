@@ -26,7 +26,7 @@ import type { CountryCodeSource } from "@/lib/hosted/country-code";
 import { keepChoice } from "@/lib/keep-choice";
 import { useDashLang, useDashT, useKnownText } from "@/components/dashboard-i18n";
 import { useOurPages } from "@/components/our-pages";
-import { ourText } from "@/components/our-text";
+import { pagesText } from "@/components/pages-text";
 import type { DashKey } from "@/i18n/dashboard";
 import { LANG_INFO } from "@/i18n/config";
 import { richText } from "@/i18n/rich";
@@ -108,7 +108,7 @@ export function DeveloperTokens({
   return (
     <div className="flex flex-col gap-4">
       <p className="m-0 text-[15px] leading-relaxed text-ink-4">
-        {ourText(
+        {pagesText(
           t("signin.devIntro"),
           { link: ours("/docs/my-own-api#let-yallapp-sign-people-in") },
           { tags: { code: () => <code dir="ltr">Authorization: Bearer</code> } }, // i18n-ok: code

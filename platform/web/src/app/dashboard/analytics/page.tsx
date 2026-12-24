@@ -6,7 +6,7 @@ import { Icon } from "@/components/icon";
 import { EmptyState, Notice, PageHeader, Section, btn } from "@/components/ui";
 import { PageGroup } from "@/components/page-kit";
 import { ourPages } from "@/lib/agencies/current";
-import { ourText } from "@/components/our-text";
+import { pagesText } from "@/components/pages-text";
 import { richText } from "@/i18n/rich";
 import { compactIn } from "@/lib/analytics/format";
 import { loadReport, rangeFrom, RANGE_PRESETS, MIN_SEARCH_COUNT, type AnalyticsReport } from "@/lib/analytics/report";
@@ -98,7 +98,7 @@ export default async function AnalyticsPage({ searchParams }: PageProps<"/dashbo
   const { app, client, license } = await requireClient("analytics");
   const text = await dashboardText();
   const { t, k, lang, num } = text;
-  const guide = ourText(t("analytics.guide"), { link: (await ourPages(lang))("/docs/analytics") });
+  const guide = pagesText(t("analytics.guide"), { link: (await ourPages(lang))("/docs/analytics") });
   if (!app) {
     return (
       <div className="flex max-w-[620px] flex-col gap-3">

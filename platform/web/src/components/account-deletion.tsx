@@ -9,7 +9,7 @@ import { ourPages, supportContact } from "@/lib/agencies/current";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import { AccountDeletionForm } from "./account-deletion-form";
-import { ourText } from "./our-text";
+import { pagesText } from "./pages-text";
 import { RefundText } from "./refund-text";
 import { SubmitButton } from "./form";
 import { Icon } from "./icon";
@@ -82,7 +82,7 @@ export async function AccountDeletion({ context, from, done, phones, look = "car
               <RefundText text={t("account.plans", { count: plans })} />
             </li>
           ) : null}
-          <li>{ourText(t("account.kept"), { privacy: ours("/privacy") }, { className: "font-semibold" })}</li>
+          <li>{pagesText(t("account.kept"), { privacy: ours("/privacy") }, { className: "font-semibold" })}</li>
         </ul>
         <p className="m-0 text-[15px] text-ink-3">{t("account.when", { days: DELETION_WAIT_DAYS })}</p>
       </div>
