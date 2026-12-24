@@ -200,6 +200,8 @@ export async function startYallappStripe(port: number) {
     if (!/^Bearer sk_test_/.test(call.headers.authorization ?? "")) return { status: 401, json: { error: { message: "Invalid API Key provided" } } };
     if (method === "GET" && path === "/v1/balance") return ok({ object: "balance" });
     if (method === "POST" && path === "/v1/checkout/sessions") {
+      // 291.17 As on a new Stripe account: Managed Payments is on unless the session says otherwise, and refuses our lines.
+      if (form.get("managed_payments[enabled]") !== "false") return { status: 400, json: { error: { type: "invalid_request_error", message: "Invalid line_items[0]: the product tax code is missing. Set the product's tax_code field to an eligible product tax code." } } };
       const id = `cs_test_${sessions.size + 1}fake`;
       const session: StripeSession = { id, form, done: false, subscription: null, invoice: null, customer: null, card: null };
       sessions.set(id, session);

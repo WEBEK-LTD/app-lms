@@ -154,6 +154,8 @@ export function fakeStripe(options: { secretKey?: string; base?: string; account
     }
     if (path === "/v1/checkout/sessions" && request.method === "POST") {
       const form = new URLSearchParams(request.body);
+      // 291.17 As on a new Stripe account: Managed Payments is on unless the session says otherwise, and refuses our lines.
+      if (form.get("managed_payments[enabled]") !== "false") return { status: 400, json: { error: { type: "invalid_request_error", message: "Invalid line_items[0]: the product tax code is missing. Set the product's tax_code field to an eligible product tax code." } } };
       const id = `cs_test_${sessions.size + 1}abcdef`;
       const session: StripeSession = {
         id,

@@ -1,4 +1,4 @@
-import { stripeErrorOf, stripeRequest, StripeError, type StripeKeys } from "./stripe";
+import { openCheckoutSession, stripeErrorOf, stripeRequest, StripeError, type StripeKeys } from "./stripe";
 
 /**
  * 291.12 Another card for a subscription on Yallapp's Stripe account, the way
@@ -24,10 +24,8 @@ export async function startStripeCardChange(
   request: { customer: string; subscription: string; currency: string; returnUrl: string; cancelUrl: string },
   options: Options = {},
 ): Promise<string> {
-  const { status, json } = await stripeRequest(
+  const { status, json } = await openCheckoutSession(
     keys,
-    "POST",
-    "/v1/checkout/sessions",
     {
       mode: "setup",
       customer: request.customer,
