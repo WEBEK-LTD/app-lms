@@ -361,7 +361,7 @@ test("92.14 at its agency's address the client sets its password and works on it
   await expect(client.frameLocator("iframe[data-testid=app-preview]").locator("flutter-view, flt-glass-pane").first()).toBeAttached();
 
   // "Help with this page" and every "message us" reach the agency; no link to our guides, our prices, our policies or our number.
-  const toUs = /^\/(?:ar\/|tr\/)?(?:docs|guides|developers|pricing|contact|privacy|refund|terms|designers?)\b|yallapp\.com\.tr|wa\.me\/(?!201001112222$)/;
+  const toUs = /^\/(?:ar\/|tr\/)?(?:docs|guides|developers|pricing|contact|privacy|refund|terms|designers?)\b|yallapp\.com\.tr|wa\.me\/(?!201001112222\b)/;
   for (const page of ["/dashboard", "/dashboard/builds", "/dashboard/license", "/dashboard/addons", "/dashboard/setup?step=publishing", "/dashboard/publishing/more-stores", "/dashboard/account"]) {
     await client.goto(page);
     await expect(client.locator('[data-page-help="agency"]'), page).toHaveAttribute("href", "https://wa.me/201001112222");
