@@ -102,6 +102,8 @@ export function fakeStripeBilling() {
     if (state.down) return { status: 500, json: { error: { message: "Stripe has a problem" } } };
     if (r.method === "POST" && r.path === "/v1/checkout/sessions") {
       const form = new URLSearchParams(r.body);
+      // 291.17 As on a new Stripe account: Managed Payments is on unless the session says otherwise, and refuses our lines.
+      if (form.get("managed_payments[enabled]") !== "false") return { status: 400, json: { error: { type: "invalid_request_error", message: "Invalid line_items[0]: the product tax code is missing. Set the product's tax_code field to an eligible product tax code." } } };
       const n = sessions.size + 1;
       sessions.set(`cs_${n}`, { form, paid: false });
       const reference = form.get("subscription_data[metadata][reference]") ?? "";

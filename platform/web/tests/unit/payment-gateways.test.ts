@@ -262,6 +262,40 @@ describe("132.32 Stripe's API version, idempotency and currencies", () => {
     expect(explainPaymentError("stripe", new PaymentError("Stripe takes payments of at least 0.50 USD."))).toBe("Stripe takes payments of at least 0.50 USD.");
   });
 
+  it("291.17 sells in the account's own name: every session is opened outside Managed Payments, which a new account has on by default", async () => {
+    const refused = { status: 400, json: { error: { type: "invalid_request_error", message: "Invalid line_items[0]: the product tax code is missing. Set the product's tax_code field to an eligible product tax code (more details: https://docs.stripe.com/payments/managed-payments/eligibility)." } } };
+    // An account with Managed Payments on by default: our lines carry no tax code, so only a session that turns it off opens.
+    const { fetcher, calls } = fakeFetch({
+      "POST /v1/checkout/sessions": (call) => (new URLSearchParams(call.body).get("managed_payments[enabled]") === "false" ? { json: { id: "cs_test_1", url: "https://checkout.stripe.test/cs_test_1" } } : refused),
+    });
+    const keys = { secretKey: SK_TEST, sandbox: true };
+    const request = { reference: "plan-1", amountCents: 28100, currency: "USD", description: "Studio App Starter, 1 month", customerEmail: null, returnUrl: "https://yallapp.test/back", now: NOW };
+    expect((await createStripeSession(keys, request, { fetcher })).url).toBe("https://checkout.stripe.test/cs_test_1");
+    // One Stripe renews, and the card form inside our own page, the same way.
+    await createStripeSession(keys, { ...request, recurring: { interval: "month", intervalCount: 1 } }, { fetcher });
+    expect(calls).toHaveLength(2);
+    for (const call of calls) expect(new URLSearchParams(call.body).get("managed_payments[enabled]")).toBe("false");
+  });
+
+  it("291.17 opens the session without it where Stripe doesn't know the setting, and tells any other refusal as it is", async () => {
+    const { fetcher, calls } = fakeFetch({
+      "POST /v1/checkout/sessions": (call) =>
+        new URLSearchParams(call.body).has("managed_payments[enabled]")
+          ? { status: 400, json: { error: { type: "invalid_request_error", code: "parameter_unknown", param: "managed_payments", message: "Received unknown parameter: managed_payments" } } }
+          : { json: { id: "cs_test_9", url: "https://checkout.stripe.test/cs_test_9" } },
+    });
+    const keys = { secretKey: SK_TEST, sandbox: true };
+    const request = { reference: "order-9", amountCents: 4550, currency: "USD", description: "Order 1009", customerEmail: null, returnUrl: "https://yallapp.test/back", now: NOW };
+    expect((await createStripeSession(keys, request, { fetcher })).sessionId).toBe("cs_test_9");
+    expect(calls).toHaveLength(2);
+    // Another request, so another idempotency key: Stripe refuses a key used with other parameters.
+    expect(calls.map((c) => c.headers["idempotency-key"])).toEqual([`order-9-${NOW.getTime()}`, `order-9-${NOW.getTime()}-plain`]);
+    // A refusal about anything else is asked once.
+    const other = fakeFetch({ "POST /v1/checkout/sessions": () => ({ status: 400, json: { error: { type: "invalid_request_error", param: "customer_email", message: "Invalid email address: x" } } }) });
+    await expect(createStripeSession(keys, request, { fetcher: other.fetcher })).rejects.toThrow("Invalid email address: x");
+    expect(other.calls).toHaveLength(1);
+  });
+
   it("starts a checkout in lira with the amount as it is (two decimals at Stripe)", async () => {
     const { fetcher, calls } = fakeFetch({ "POST /v1/checkout/sessions": () => ({ json: { id: "cs_test_2", url: "https://checkout.stripe.test/cs_test_2" } }) });
     const request: CheckoutRequest = {
