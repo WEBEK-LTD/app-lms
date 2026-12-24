@@ -186,7 +186,7 @@ const AROUND: Record<string, (lang: L) => Promise<ReactNode> | ReactNode> = {
  * Each page's HTML with nothing published, as it was before this part (the same mocks, day, demo
  * downloads and designer; the designer's new ids made the same), and the pages around them that share
  * their code. A later change to a page's own content changes these on purpose: print the new ones then.
- * 292 Taken again on 24 December 2026: the company under the footer is their only change.
+ * 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and once more that day, for the three contact numbers.
  */
 const BEFORE: Record<string, Record<L, string>> = {
   "yallapp-studio": { en: "57832ffda7d9f1e9bc8949a6dfa14c6759712877b02889d35f7d397594843cf9", ar: "f54e94567f309a0b3a7b73f7d02adfcf5ca904bb0e026e6ec9933295100ed9b6", tr: "768d648a76deff678443987d1a62b9e863efb855532a70d192307a4984c2e534" },

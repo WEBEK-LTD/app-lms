@@ -63,7 +63,7 @@ const PAGES: Record<MarketingPage, (lang: L) => Promise<ReactNode>> = {
  * Each page's HTML with nothing published, as it was before this part (the same mocks and day: the plans as
  * Yallapp ships them; then with every period and lifetime, below). A later change to a page's own content
  * changes these on purpose: print the new ones then.
- * 292 Taken again on 24 December 2026: the company under the footer is their only change.
+ * 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and once more that day, for the three contact numbers.
  */
 const BEFORE: Record<string, Record<L, string>> = {
   pricing: { en: "b894dd9baf6f9d001e39d38382bfebdc50b3a17d11898e93f2a2e94f940da883", ar: "3e4ae66a059cbcfc299eff36e3591f15c20e9c9309f6609abfb3ed12c0d27176", tr: "d7d7bc9032521596a35c7f774e53fed3e92392eb554abe776055296b556079c4" },

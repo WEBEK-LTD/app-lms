@@ -25,10 +25,15 @@ export const DEFAULT_WHATSAPP = "+1 623 887 5265";
 export const DEFAULT_WHATSAPP_EGYPT = "+20 104 256 0010";
 export const DEFAULT_WHATSAPP_TURKIYE = "+90 541 847 79 76";
 
-/** The number for everywhere outside Egypt before Türkiye had its own (294). */
+/** The number for everywhere outside Egypt before Türkiye had its own (294): none of Yallapp's contact numbers since. */
 const BEFORE_TURKIYE = "905446731942";
 
 const digits = (number: string) => number.replace(/\D/g, "");
+
+/** 294 Whether this is the number that the three replaced. */
+export function isReplacedNumber(number: string | null | undefined): boolean {
+  return digits(number ?? "") === BEFORE_TURKIYE;
+}
 
 export function whatsappUrl(number: string): string {
   return `https://wa.me/${digits(number)}`;
@@ -45,7 +50,7 @@ export function whatsappLines(setting: Pick<ContactSetting, "whatsapp" | "whatsa
   const numbers: Record<WhatsAppRegion, string> = {
     egypt: setting.whatsappEgypt?.trim() || DEFAULT_WHATSAPP_EGYPT,
     turkiye: turkiye || DEFAULT_WHATSAPP_TURKIYE,
-    international: !turkiye && digits(setting.whatsapp) === BEFORE_TURKIYE ? DEFAULT_WHATSAPP : setting.whatsapp,
+    international: !turkiye && isReplacedNumber(setting.whatsapp) ? DEFAULT_WHATSAPP : setting.whatsapp,
   };
   const line = (region: WhatsAppRegion): WhatsAppLine => ({ region, url: whatsappUrl(numbers[region]), display: numbers[region] });
   return { egypt: line("egypt"), turkiye: line("turkiye"), international: line("international") };

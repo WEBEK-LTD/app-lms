@@ -354,9 +354,10 @@ mobile/
   (`/shop/<app>/<product>`) to share.
 
 - Platform settings (`platform_settings`): the team sets Yallapp's contact
-  details (72: two WhatsApp numbers, one for customers in Egypt and one for
-  everywhere else, and the email, shown on every page, in the dashboard
-  and in email signatures; saving rebuilds the pages made ahead of time),
+  details (72 and 294: three WhatsApp numbers, for customers in Egypt, in
+  Türkiye and everywhere else, and the email, shown on every page, in the
+  dashboard and in email signatures; saving rebuilds the pages made ahead of
+  time),
   the sign-in code sender, the email server and Yallapp's own payment
   accounts on the admin's Settings pages (95.1: one page each, Payments,
   Email, Sign-in codes, Contact & publishing, Invoices, Store platforms,
@@ -1159,13 +1160,16 @@ app owners sell to their own customers keeps each app's own currency.
   the charge is the same pounds.
 - **Caching.** The pages with prices (`/`, `/pricing`, `/yallapp-studio`, the dashboard) are
   rendered per request (`dynamic = "force-dynamic"`, so Next.js sends
-  `Cache-Control: private, no-cache, no-store`): no CDN or proxy keeps a
-  copy, and the country is read on each request. As a second guard,
-  `next.config.ts` sends `Netlify-Vary: header=X-Yallapp-Client-Country|
-  X-Country|CF-IPCountry|Accept-Language,country=eg` on `/`, `/pricing` and `/yallapp-studio`
-  (`lib/geo-vary.ts`), so Netlify's cache, if turned on for them later,
-  keeps one copy per country. A plain `Vary` can't be added: Next.js
-  replaces it on app pages with its own. Static or ISR pages must never show
+  `Cache-Control: private, no-cache, no-store`): browsers and other proxies
+  keep no copy. Since Phase 268 Netlify's own cache keeps the public ones for
+  five minutes, with the other public pages made per request (`CACHED_PAGES`
+  in `lib/geo-vary.ts`): `next.config.ts` sends them with
+  `Netlify-CDN-Cache-Control` and with `Netlify-Vary: query=…,header=
+  X-Yallapp-Client-Country|X-Country|CF-IPCountry,cookie=yallapp_session|
+  yallapp_manage,country=eg|tr`. So there is a copy for Egypt (pounds, its
+  WhatsApp number), one for Türkiye (Phase 294: its WhatsApp number), one for
+  everywhere else, and signed-in people have their own. A plain `Vary` can't
+  be added: Next.js replaces it on app pages with its own. Static or ISR pages must never show
   a price: a page that needs one reads `priceView` (which makes it dynamic)
   or shows prices from the client side.
 - **Payments.** `payPlanAction` works out the offer on the server (never from
