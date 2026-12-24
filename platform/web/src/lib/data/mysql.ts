@@ -262,7 +262,7 @@ import type { DemoPurgeCounts } from "./types";
 import type { AppLinkTarget, CrashIssue, CrashIssueStatus, CrashReportInput } from "./types";
 import type { ApiWebhook, ApiWebhookEvent, ApiWebhookPatch } from "./types";
 import type { PaymentRefund, RefundKind } from "./types";
-import type { OwnerDevice, OwnerDevicePatch, OwnerPushSounds } from "./types";
+import type { OwnerDevice, OwnerDevicePatch, OwnerPushSounds, OwnerSessionRow } from "./types";
 import type { TeamActivity, TeamInvitation, TeamInvitationPatch, TeamMember, TeamMemberRow } from "./types";
 import type { AccountDeletionClose, AccountDeletionRequest, AccountDeletionStatus } from "./types";
 import type { CouponClaimLimits, UserSession, UserTwoFactor } from "./types";
@@ -538,6 +538,18 @@ export class MysqlStore implements DataStore {
   /** Retries once when a pooled connection was closed while the function was frozen, and 284 a failed connect up to CONNECT_TRIES. */
   private run<T>(operation: (db: Db) => Promise<T>): Promise<T> {
     return withRetry(() => operation(this.db));
+  }
+
+  /**
+   * 274.7 One page of a list and how many there are in all, asking only what
+   * isn't known yet (a function has one connection, so each query waits for
+   * the one before): no rows for a count alone (`limit: 0`), and no count
+   * when the page isn't full, since its rows say it.
+   */
+  private async page<T>(at: { offset: number; limit: number }, rows: (db: Db) => Promise<T[]>, counted: (db: Db) => Promise<{ n: number }[]>): Promise<{ items: T[]; total: number }> {
+    const items = at.limit === 0 ? [] : await this.run(rows);
+    if (at.limit > 0 && items.length < at.limit && (items.length > 0 || at.offset === 0)) return { items, total: at.offset + items.length };
+    return { items, total: Number((await this.run(counted))[0]?.n ?? 0) };
   }
 
   async createUser(input: { email: string; name: string; passwordHash: string | null; now: Date }): Promise<User> {
@@ -1282,7 +1294,7 @@ export class MysqlStore implements DataStore {
         .where(inArray(b.appId, [...appIds]))
         .as("placed");
       return db
-        .select({ id: b.id, appId: b.appId, variant: b.variant, number: b.number, versionName: b.versionName, status: b.status, release: b.release, createdAt: b.createdAt, updatedAt: b.updatedAt })
+        .select({ id: b.id, appId: b.appId, variant: b.variant, number: b.number, versionName: b.versionName, versionCode: b.versionCode, status: b.status, release: b.release, createdAt: b.createdAt, updatedAt: b.updatedAt, finishedAt: b.finishedAt })
         .from(b)
         .innerJoin(placed, eq(placed.id, b.id))
         .where(lte(placed.place, limit))
@@ -2829,6 +2841,8 @@ export class MysqlStore implements DataStore {
     statuses?: CatalogOrderStatus[];
     manualOnly?: boolean;
     awaitingManual?: boolean;
+    paidFrom?: Date;
+    paidBefore?: Date;
     offset: number;
     limit: number;
   }): Promise<{ items: CatalogOrder[]; total: number }> {
@@ -2839,20 +2853,14 @@ export class MysqlStore implements DataStore {
       input.userId !== undefined ? eq(t.userId, input.userId) : undefined,
       statuses && input.awaitingManual ? or(statuses, and(eq(t.status, "pending"), isNotNull(t.manualPayment))) : statuses,
       input.manualOnly ? isNotNull(schema.catalogOrders.manualPayment) : undefined,
+      input.paidFrom ? gte(t.paidAt, input.paidFrom) : undefined,
+      input.paidBefore ? lt(t.paidAt, input.paidBefore) : undefined,
     );
-    const [items, totals] = await Promise.all([
-      this.run((db) =>
-        db
-          .select()
-          .from(schema.catalogOrders)
-          .where(where)
-          .orderBy(desc(schema.catalogOrders.createdAt), desc(schema.catalogOrders.id))
-          .limit(input.limit)
-          .offset(input.offset),
-      ),
-      this.run((db) => db.select({ n: count() }).from(schema.catalogOrders).where(where)),
-    ]);
-    return { items, total: totals[0]?.n ?? 0 };
+    return this.page(
+      input,
+      (db) => db.select().from(t).where(where).orderBy(desc(t.createdAt), desc(t.id)).limit(input.limit).offset(input.offset),
+      (db) => db.select({ n: count() }).from(t).where(where),
+    );
   }
 
   // 47 Refunds
@@ -3002,8 +3010,9 @@ export class MysqlStore implements DataStore {
       input.scope ? (input.scope.kind === "upcoming" ? upcoming : not(upcoming!)) : undefined,
     );
     const past = input.scope?.kind === "past";
-    const [items, totals] = await Promise.all([
-      this.run((db) =>
+    return this.page(
+      input,
+      (db) =>
         db
           .select()
           .from(t)
@@ -3011,10 +3020,8 @@ export class MysqlStore implements DataStore {
           .orderBy(past ? desc(t.startAt) : asc(t.startAt), asc(t.id))
           .limit(input.limit)
           .offset(input.offset),
-      ),
-      this.run((db) => db.select({ n: count() }).from(t).where(where)),
-    ]);
-    return { items, total: totals[0]?.n ?? 0 };
+      (db) => db.select({ n: count() }).from(t).where(where),
+    );
   }
 
   // 27 Classes and memberships
@@ -3500,8 +3507,9 @@ export class MysqlStore implements DataStore {
     );
     // 113.7 Pinned ones first in the app's lists.
     const order = input.order === "created" ? [desc(q.pinned), desc(q.createdAt), desc(q.id)] : [desc(q.updatedAt), desc(q.id)];
-    const [items, [total]] = await Promise.all([
-      this.run((db) =>
+    return this.page(
+      input,
+      (db) =>
         db
           .select(this.questionColumns())
           .from(q)
@@ -3509,10 +3517,8 @@ export class MysqlStore implements DataStore {
           .orderBy(...order)
           .limit(input.limit)
           .offset(input.offset),
-      ),
-      this.run((db) => db.select({ n: count() }).from(q).where(where)),
-    ]);
-    return { items, total: Number(total?.n ?? 0) };
+      (db) => db.select({ n: count() }).from(q).where(where),
+    );
   }
 
   async addCourseAnswer(input: CourseAnswerInput, status: CourseQuestionStatus): Promise<CourseAnswer> {
@@ -4609,6 +4615,8 @@ export class MysqlStore implements DataStore {
     campaignId?: number;
     userId?: number;
     statuses?: DonationStatus[];
+    paidFrom?: Date;
+    paidBefore?: Date;
     offset: number;
     limit: number;
   }): Promise<{ items: Donation[]; total: number }> {
@@ -4618,9 +4626,12 @@ export class MysqlStore implements DataStore {
       input.campaignId !== undefined ? eq(t.campaignId, input.campaignId) : undefined,
       input.userId !== undefined ? eq(t.userId, input.userId) : undefined,
       input.statuses ? inArray(t.status, input.statuses) : undefined,
+      input.paidFrom ? gte(t.paidAt, input.paidFrom) : undefined,
+      input.paidBefore ? lt(t.paidAt, input.paidBefore) : undefined,
     );
-    const [items, totals] = await Promise.all([
-      this.run((db) =>
+    return this.page(
+      input,
+      (db) =>
         db
           .select()
           .from(t)
@@ -4628,10 +4639,8 @@ export class MysqlStore implements DataStore {
           .orderBy(desc(sql`coalesce(${t.paidAt}, ${t.createdAt})`), desc(t.id))
           .limit(input.limit)
           .offset(input.offset),
-      ),
-      this.run((db) => db.select({ n: count() }).from(t).where(where)),
-    ]);
-    return { items, total: totals[0]?.n ?? 0 };
+      (db) => db.select({ n: count() }).from(t).where(where),
+    );
   }
 
   async listCampaignDonorUserIds(appId: string, campaignId: number): Promise<number[]> {
@@ -6686,8 +6695,9 @@ export class MysqlStore implements DataStore {
           : or(like(t.senderName, pattern), like(t.senderPhone, pattern), like(t.recipientName, pattern), like(t.recipientPhone, pattern)),
     );
     const order = query.order === "newest" ? [desc(t.createdAt), desc(t.id)] : [asc(t.createdAt), asc(t.id)];
-    const [items, totals] = await Promise.all([
-      this.run((db) =>
+    return this.page(
+      query,
+      (db) =>
         db
           .select()
           .from(t)
@@ -6695,10 +6705,8 @@ export class MysqlStore implements DataStore {
           .orderBy(...order)
           .limit(query.limit)
           .offset(query.offset),
-      ),
-      this.run((db) => db.select({ n: count() }).from(t).where(where)),
-    ]);
-    return { items, total: totals[0]?.n ?? 0 };
+      (db) => db.select({ n: count() }).from(t).where(where),
+    );
   }
 
   async updateShipment(appId: string, id: number, patch: ShipmentPatch, expect: { statuses?: ShipmentStatus[]; courierId?: number | null } = {}): Promise<boolean> {
@@ -7053,8 +7061,9 @@ export class MysqlStore implements DataStore {
       query.createdSince ? gte(t.createdAt, query.createdSince) : undefined,
     );
     const order = query.order === "oldest" ? [asc(t.createdAt), asc(t.id)] : [desc(t.createdAt), desc(t.id)];
-    const [items, totals] = await Promise.all([
-      this.run((db) =>
+    return this.page(
+      query,
+      (db) =>
         db
           .select(this.marketOrderColumns())
           .from(t)
@@ -7062,10 +7071,8 @@ export class MysqlStore implements DataStore {
           .orderBy(...order)
           .limit(query.limit)
           .offset(query.offset),
-      ),
-      this.run((db) => db.select({ n: count() }).from(t).where(where)),
-    ]);
-    return { items, total: Number(totals[0]?.n ?? 0) };
+      (db) => db.select({ n: count() }).from(t).where(where),
+    );
   }
 
   async updateMarketOrder(appId: string, id: number, patch: MarketOrderPatch, expect: { statuses?: MarketOrderStatus[] } = {}): Promise<boolean> {
@@ -7119,11 +7126,11 @@ export class MysqlStore implements DataStore {
       query.statuses ? inArray(t.status, query.statuses) : undefined,
       query.assignee !== undefined ? eq(t.assignee, query.assignee) : undefined,
     );
-    const [items, totals] = await Promise.all([
-      this.run((db) => db.select().from(t).where(where).orderBy(desc(t.createdAt), desc(t.id)).limit(query.limit).offset(query.offset)),
-      this.run((db) => db.select({ n: count() }).from(t).where(where)),
-    ]);
-    return { items, total: Number(totals[0]?.n ?? 0) };
+    return this.page(
+      query,
+      (db) => db.select().from(t).where(where).orderBy(desc(t.createdAt), desc(t.id)).limit(query.limit).offset(query.offset),
+      (db) => db.select({ n: count() }).from(t).where(where),
+    );
   }
 
   async updateMarketComplaint(appId: string, id: number, patch: MarketComplaintPatch): Promise<boolean> {
@@ -7507,8 +7514,9 @@ export class MysqlStore implements DataStore {
       !search ? undefined : reference ? eq(t.id, Number(reference[1])) : or(like(t.customerName, pattern), like(t.customerPhone, pattern), like(t.restaurantName, pattern)),
     );
     const order = query.order === "newest" ? [desc(t.createdAt), desc(t.id)] : [asc(t.createdAt), asc(t.id)];
-    const [items, totals] = await Promise.all([
-      this.run((db) =>
+    return this.page(
+      query,
+      (db) =>
         db
           .select()
           .from(t)
@@ -7516,10 +7524,8 @@ export class MysqlStore implements DataStore {
           .orderBy(...order)
           .limit(query.limit)
           .offset(query.offset),
-      ),
-      this.run((db) => db.select({ n: count() }).from(t).where(where)),
-    ]);
-    return { items, total: totals[0]?.n ?? 0 };
+      (db) => db.select({ n: count() }).from(t).where(where),
+    );
   }
 
   async updateFoodOrder(appId: string, id: number, patch: FoodOrderPatch, expect: { statuses?: FoodOrderStatus[] } = {}): Promise<boolean> {
@@ -7647,8 +7653,9 @@ export class MysqlStore implements DataStore {
       !search ? undefined : reference ? eq(t.id, Number(reference[1])) : or(like(t.riderName, pattern), like(t.riderPhone, pattern), like(t.driverName, pattern)),
     );
     const order = query.order === "newest" ? [desc(t.createdAt), desc(t.id)] : [asc(t.createdAt), asc(t.id)];
-    const [items, totals] = await Promise.all([
-      this.run((db) =>
+    return this.page(
+      query,
+      (db) =>
         db
           .select()
           .from(t)
@@ -7656,10 +7663,8 @@ export class MysqlStore implements DataStore {
           .orderBy(...order)
           .limit(query.limit)
           .offset(query.offset),
-      ),
-      this.run((db) => db.select({ n: count() }).from(t).where(where)),
-    ]);
-    return { items, total: totals[0]?.n ?? 0 };
+      (db) => db.select({ n: count() }).from(t).where(where),
+    );
   }
 
   async updateRide(appId: string, id: number, patch: RidePatch, expect: { statuses?: RideStatus[]; offeredTo?: number | null; driverId?: number | null } = {}): Promise<boolean> {
@@ -9780,6 +9785,12 @@ export class MysqlStore implements DataStore {
     });
   }
 
+  async countAppOpens(appId: string, day: string): Promise<number> {
+    const t = schema.analyticsEvents;
+    const [row] = await this.run((db) => db.select({ n: count() }).from(t).where(and(eq(t.appId, appId), eq(t.day, day), eq(t.type, "app_open"))));
+    return Number(row?.n ?? 0);
+  }
+
   async countAnalyticsActive(appId: string, fromDay: string, toDay: string): Promise<number> {
     const t = schema.analyticsEvents;
     const rows = await this.run((db) =>
@@ -10439,6 +10450,20 @@ export class MysqlStore implements DataStore {
     return row ?? null;
   }
 
+  async getOwnerSession(by: { id: string } | { refreshHash: string }): Promise<OwnerSessionRow | null> {
+    const d = schema.ownerDevices;
+    const [row] = await this.run((db) =>
+      db
+        .select({ device: d, user: schema.users, own: schema.clients })
+        .from(d)
+        .innerJoin(schema.users, eq(schema.users.id, d.userId))
+        .leftJoin(schema.clients, eq(schema.clients.userId, d.userId))
+        .where("id" in by ? eq(d.id, by.id) : eq(d.refreshHash, by.refreshHash))
+        .limit(1),
+    );
+    return row ?? null;
+  }
+
   async findOwnerDeviceByRefresh(refreshHash: string): Promise<OwnerDevice | null> {
     const d = schema.ownerDevices;
     const [row] = await this.run((db) => db.select().from(d).where(eq(d.refreshHash, refreshHash)).limit(1));
@@ -10645,6 +10670,19 @@ export class MysqlStore implements DataStore {
   async listMembershipsOfUser(userId: string): Promise<TeamMember[]> {
     const m = schema.teamMembers;
     return this.run((db) => db.select().from(m).where(eq(m.userId, userId)).orderBy(asc(m.createdAt), asc(m.clientId)));
+  }
+
+  async listTeamsOfUser(userId: string): Promise<{ member: TeamMember; client: Client; owner: User }[]> {
+    const m = schema.teamMembers;
+    return this.run((db) =>
+      db
+        .select({ member: m, client: schema.clients, owner: schema.users })
+        .from(m)
+        .innerJoin(schema.clients, eq(schema.clients.id, m.clientId))
+        .innerJoin(schema.users, eq(schema.users.id, schema.clients.userId))
+        .where(eq(m.userId, userId))
+        .orderBy(asc(m.createdAt), asc(m.clientId)),
+    );
   }
 
   async saveTeamMember(member: TeamMember): Promise<void> {

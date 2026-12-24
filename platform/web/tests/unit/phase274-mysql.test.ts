@@ -83,7 +83,7 @@ describe.skipIf(!url)("274 on MySQL", () => {
     await store.createBuild(build(other.app, "app", 1));
     const heads = await store.listNewestBuilds([a.app.id, b.app.id], 3);
     const own = async (app: App, variant: "app" | "courier") =>
-      (await store.listBuildsByApp(app.id, 3, variant)).map(({ id, appId, variant: v, number, versionName, status, release, createdAt, updatedAt }) => ({ id, appId, variant: v, number, versionName, status, release: release ?? null, createdAt, updatedAt }));
+      (await store.listBuildsByApp(app.id, 3, variant)).map(({ id, appId, variant: v, number, versionName, versionCode, status, release, createdAt, updatedAt, finishedAt }) => ({ id, appId, variant: v, number, versionName, versionCode, status, release: release ?? null, createdAt, updatedAt, finishedAt }));
     for (const app of [a.app, b.app]) for (const variant of ["app", "courier"] as const) expect(heads.filter((h) => h.appId === app.id && h.variant === variant)).toEqual(await own(app, variant));
     // Three of an app's four, two of each of the other's: nothing of an app not asked for.
     expect(heads).toHaveLength(3 + 2 + 2);

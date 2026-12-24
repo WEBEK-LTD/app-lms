@@ -1140,8 +1140,8 @@ export interface Build {
 /** 285.7 What says whether a build can be downloaded, without its configuration and store texts. */
 export type BuildFiles = Pick<Build, "id" | "appId" | "number" | "status" | "artifacts"> & { variant: BuildVariant };
 
-/** 274.6 What the frequent job looks at in an app's newest builds, without their configuration and store texts. */
-export type BuildHead = Pick<Build, "id" | "appId" | "number" | "versionName" | "status" | "release" | "createdAt" | "updatedAt"> & { variant: BuildVariant };
+/** 274.6 What the frequent job (and 274.7 the bell) looks at in an app's newest builds, without their configuration and store texts. */
+export type BuildHead = Pick<Build, "id" | "appId" | "number" | "versionName" | "versionCode" | "status" | "release" | "createdAt" | "updatedAt" | "finishedAt"> & { variant: BuildVariant };
 
 /**
  * 87.2 docs/api/pipeline.yaml FailureCode. 151 The iPhone app's: a bundle ID
@@ -6700,6 +6700,13 @@ export interface OwnerDevice {
   liveActivity?: OwnerLiveActivity | null;
   createdAt: Date;
   lastSeenAt: Date;
+}
+
+/** 274.7 A device with its person and the account they own, when they own one. */
+export interface OwnerSessionRow {
+  device: OwnerDevice;
+  user: User;
+  own: Client | null;
 }
 
 /** 214 The token that starts a new order's Live Activity on the phone (iOS 17.2 push-to-start), and each order's activity token. */

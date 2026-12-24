@@ -167,5 +167,5 @@ export function questionFilter(filter: QuestionFilter): { status?: CourseQuestio
 
 /** 64 Questions waiting for the business (Today, the lists' counts): open and shown. */
 export async function countOpenQuestions(store: DataStore, appId: string): Promise<number> {
-  return (await store.listCourseQuestions({ appId, ...questionFilter("open"), order: "updated", offset: 0, limit: 1 })).total;
+  return (await store.listCourseQuestions({ appId, ...questionFilter("open"), order: "updated", offset: 0, limit: 0 })).total;
 }
