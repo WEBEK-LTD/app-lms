@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { LEGAL_HISTORY } from "../../src/content/legal-history";
+import { legalChanges } from "../../src/lib/content/legal-diff";
 import { E2E } from "../../playwright.config";
 
 /**
@@ -97,15 +98,15 @@ for (const lang of LANGS) {
     // 106.14 changed it again on 23 November 2026 (the designer's public page and the ratings), the November site audit on 28 November, 287.4 the ad pixels on 18 December, 291.7 Stripe and PayPal on 22 December, and 292 the company that runs Yallapp on 24 December: the latest date.
     await expect(notice).toContainText(`Yallapp's default text for this page was updated on ${latest("en")}. Your saved version doesn't have the changes.`);
 
-    // Review the changes: 18 November's new list item and two changed paragraphs, 23 November's two new list items,
-    // the November site audit's (28 November) new and changed paragraphs, and 18 December's (the ad pixels: a reason, who
-    // receives it, section 11 renamed and rewritten), then 292's three changed ones (who runs Yallapp, transfers from the
-    // UK, the UK's authority); none in the team's version yet.
+    // Review the changes: every paragraph the default has added or changed since (tests/unit/legal-updates.test.ts names each
+    // one, by its date), none in the team's version yet.
+    const since = legalChanges(old.body, versionsOf(lang).at(-1)!.body);
+    expect(since.length).toBeGreaterThanOrEqual(17);
     await notice.getByRole("button", { name: "Review the changes" }).click();
     const changes = admin.getByRole("list", { name: "What the default added or changed" }).getByRole("listitem");
-    await expect(changes).toHaveCount(16);
-    await expect(changes.filter({ hasText: "New paragraph" })).toHaveCount(8);
-    await expect(changes.filter({ hasText: "Changed paragraph" })).toHaveCount(8);
+    await expect(changes).toHaveCount(since.length);
+    await expect(changes.filter({ hasText: "New paragraph" })).toHaveCount(since.filter((c) => c.type === "added").length);
+    await expect(changes.filter({ hasText: "Changed paragraph" })).toHaveCount(since.filter((c) => c.type === "changed").length);
     for (const s of NEW_SENTENCES[lang]) {
       const item = changes.filter({ hasText: s }).first();
       await expect(item).toContainText("Not in your version");
