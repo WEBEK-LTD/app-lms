@@ -486,6 +486,10 @@ main:has(> .contact-glow:last-child) + footer {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
+/* 203.5 /business on a computer opens the home page here: the whole card in view, not its title at the very top. */
+#business-app-title {
+  scroll-margin-top: 128px;
+}
 html:has(.sc) {
   scroll-padding-top: calc(var(--sc-bar, 60px) + 24px);
   background: var(--sf-frame, #0e0d24);
