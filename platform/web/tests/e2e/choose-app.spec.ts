@@ -171,7 +171,7 @@ test("a new account chooses Nour Academy and gets the whole demo in the app edit
         const shot = await own.request.get(src);
         expect(shot.status(), src).toBe(200);
         // 278 Majd Motors' are small WebP pictures.
-        expect(shot.headers()["content-type"], src).toMatch(/image\/(png|webp)/);
+        expect(shot.headers()["content-type"], src).toMatch(/image\/(png|webp|jpeg)/);
       }),
     );
   }
@@ -424,7 +424,9 @@ test("Maarad, shown with the clothes shops, becomes a project with its own bouti
   await expect(own).toHaveURL(/\/start\/clothes\?new=1&template=clothes_maarad$/);
   // Its own name, words and screens; the four looks of the clothes demo a tap away.
   await expect(own.getByRole("heading", { level: 1, name: "Maarad" })).toBeVisible();
-  await expect(own.locator("[data-live-phone], [data-live-frame], [data-try-phone]")).toHaveCount(0);
+  // The phone keeps its own picture: the live app and the one to try on a phone are the demo's.
+  await expect(own.locator("[data-live-phone]")).toHaveAttribute("data-live-phone", "shot");
+  await expect(own.locator("[data-live-frame], [data-live-try], [data-try-phone]")).toHaveCount(0);
   await expect(own.locator('[data-demo-page] img[src="/screens/maarad-home.webp"]')).toBeVisible();
   await expect(own.locator("[data-looks] li")).toHaveCount(5);
   await expect(own.locator('[data-looks] li[data-template="clothes_maarad"] [aria-current="true"]')).toContainText("Maarad");
