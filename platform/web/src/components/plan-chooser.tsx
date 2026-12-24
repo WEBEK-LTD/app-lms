@@ -474,7 +474,7 @@ export function PlanChooser({
                       </span>
                     ) : null}
                     {/* 291.4 Whether it renews on its own, beside the button that starts it. */}
-                    <span className="text-[12px] leading-snug text-muted" data-renews="">
+                    <span className="text-[12px] leading-snug text-balance text-muted" data-renews="">
                       {free ? t("license.couponCovers") : forLife ? t("license.noteLife") : renews ? t("license.renewsShort") : t("license.onceShort")}
                     </span>
                   </form>

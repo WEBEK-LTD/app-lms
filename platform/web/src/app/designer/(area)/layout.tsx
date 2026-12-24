@@ -134,7 +134,8 @@ export default async function DesignerLayout({ children }: { children: React.Rea
           }
         />
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="flex items-center gap-3 bg-midnight px-4 py-2.5 sm:px-8 lg:px-10">
+          {/* `on-dark`: dark in both themes, like the dashboard's own bar. */}
+          <header className="on-dark flex items-center gap-3 bg-midnight px-4 py-2.5 sm:px-8 lg:px-10">
             <nav aria-label={t("studio.section")} className="flex items-center gap-1 overflow-x-auto rounded-[10px] bg-night-2 p-1">
               <Link href="/studio" className="flex h-8 items-center gap-1.5 rounded-lg px-3 text-[13px] whitespace-nowrap text-night-text no-underline hover:bg-night-line hover:text-white">
                 <Icon name="draw" size={18} />

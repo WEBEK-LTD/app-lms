@@ -105,7 +105,8 @@ export default async function AgencyLayout({ children }: { children: React.React
           }
         />
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="flex items-center gap-2.5 bg-midnight px-4 py-3 text-white sm:px-8 lg:px-10" style={{ color: "#FFFFFF" }}>
+          {/* `on-dark`: dark in both themes, like the dashboard's own bar. */}
+          <header className="on-dark flex items-center gap-2.5 bg-midnight px-4 py-3 text-white sm:px-8 lg:px-10" style={{ color: "#FFFFFF" }}>
             <Icon name="business_center" size={20} />
             <span className="text-sm font-semibold tracking-wide">{t("agency.frame")}</span>
           </header>
