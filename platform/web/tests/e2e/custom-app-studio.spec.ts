@@ -106,8 +106,11 @@ test("the client's Studio is Bedo Pro's: the banner, its fields, the real app li
   // A change shows in the phone at once, before saving.
   await client.locator('[data-field="red"] input[type="color"]').fill("#0a7a3b");
   await client.locator('[data-field="bannerOn"] input').check();
-  await client.locator("#f-banner-en").fill("Part 2 intake opens Monday");
+  // Typed letter by letter, as a person does: the phone draws each one and leaves the keyboard in the field.
+  await client.locator("#f-banner-en").pressSequentially("Part 2 intake opens Monday", { delay: 40 });
   await client.waitForTimeout(2500);
+  await expect(client.locator("#f-banner-en")).toHaveValue("Part 2 intake opens Monday");
+  await expect(client.locator("#f-banner-en")).toBeFocused();
   await client.evaluate(() => window.scrollTo(0, 0));
   if (SHOTS) await client.screenshot({ path: `${SHOTS}/studio-bedo-pro-changed.png` });
 
