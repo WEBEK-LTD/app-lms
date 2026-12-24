@@ -42,8 +42,11 @@ const OWN: Record<Lang, string> = {
 /** The privacy policy's default versions, oldest first. */
 const versionsOf = (lang: Lang) => LEGAL_HISTORY[lang === "en" ? "privacy" : `privacy@${lang}`]!;
 
-/** The default's date as it is now: what the notice names, adding the new text sets and /privacy then shows. */
+/** The default's own date as it is now: what adding the new text sets and /privacy then shows. */
 const latest = (lang: Lang) => versionsOf(lang).at(-1)!.updated;
+
+/** The day it went live, which the notice names (lib/content/legal-updates.ts `updatedOn`): the next one when that was after midnight in Türkiye. */
+const wentLive = (lang: Lang) => new Date(versionsOf(lang).at(-1)!.since).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Istanbul" });
 
 /** The privacy policy's default as it was before 18 November 2026. */
 function before18(lang: Lang) {
@@ -96,7 +99,7 @@ for (const lang of LANGS) {
     await admin.goto(editor);
     const notice = admin.locator("[data-legal-update]");
     // 106.14 changed it again on 23 November 2026 (the designer's public page and the ratings), the November site audit on 28 November, 287.4 the ad pixels on 18 December, 291.7 Stripe and PayPal on 22 December, and 292 the company that runs Yallapp on 24 December: the latest date.
-    await expect(notice).toContainText(`Yallapp's default text for this page was updated on ${latest("en")}. Your saved version doesn't have the changes.`);
+    await expect(notice).toContainText(`Yallapp's default text for this page was updated on ${wentLive(lang)}. Your saved version doesn't have the changes.`);
 
     // Review the changes: every paragraph the default has added or changed since (tests/unit/legal-updates.test.ts names each
     // one, by its date), none in the team's version yet.
