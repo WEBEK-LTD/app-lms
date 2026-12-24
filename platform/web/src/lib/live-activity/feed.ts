@@ -1,5 +1,5 @@
 import { countryName } from "../account/country";
-import { KINDS, kindOf } from "../app/kinds";
+import { KINDS, kindOf, publicKindName } from "../app/kinds";
 import type { DataStore } from "../data/store";
 import type { PublishingStore } from "../data/types";
 import { demoClientId } from "../demo/apps";
@@ -121,7 +121,7 @@ async function published(store: DataStore, since: Date, demoId: string | null): 
     const first = events[0]?.store as PublishingStore | undefined;
     if (!first || !STORE_OF[first]) continue;
     const kind = kindOf(app);
-    out.push({ kind: "published", kindName: kind.demo?.name ?? kind.name, store: STORE_OF[first], at: milestone.at });
+    out.push({ kind: "published", kindName: publicKindName(kind), store: STORE_OF[first], at: milestone.at });
   }
   return out;
 }
