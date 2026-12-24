@@ -135,7 +135,7 @@ const TABS = [
   { id: "learning", label: "Your courses", icon: "play_circle", translations: { ar: { label: "دوراتي" } }, target: { type: "page" as const, page_slug: "learning" } },
 ];
 
-function draw(page: StudioPage, part: ScreenPartInfo, opts: { lang?: string; dark?: boolean; courses?: { id: string; title: string }[] } = {}): string {
+function draw(page: StudioPage, part?: ScreenPartInfo, opts: { lang?: string; dark?: boolean; courses?: { id: string; title: string }[] } = {}): string {
   const lang = (opts.lang ?? "en") as "en";
   return renderToStaticMarkup(
     createElement(StudioView, {
@@ -211,6 +211,24 @@ describe("124.8 the screen drawn on the canvas", () => {
     expect(account).toContain("Drawn by the app; choose its look in Screens");
     expect(account).toContain('href="/studio/project/screens#h-account-menu"');
     expect(account).toContain("Open Screens");
+  });
+
+  it("295.7 outside the editor (the market's phones, a version's preview) draws what the screen lists, else its rows alone: never its id in the code", () => {
+    const cars = draw(bare("showroom_cars"));
+    expect(cars).toContain('data-studio-screen-entries="6"');
+    expect(cars).toContain("Porsche 911 Carrera 2");
+    expect(cars).toContain("/showroom-photos/porsche-964.jpg");
+    expect(draw(bare("showroom_saved"), undefined, { lang: "ar" })).toContain("86,000 كم");
+    // The project's own before the samples.
+    const courses = draw(bare("courses"), undefined, { courses: [{ id: "c1", title: "Calligraphy at home" }] });
+    expect(courses).toContain('data-studio-screen-entries="1"');
+    expect(courses).toContain("Calligraphy at home");
+    for (const screen of ["showroom_cars", "showroom_saved", "my_showroom", "showroom_test_drive", "orders", "cart"]) {
+      const html = draw(bare(screen));
+      expect(html, screen).toContain("data-studio-screen=");
+      expect(html, screen).not.toContain("data-studio-screen-placeholder");
+      expect(html, screen).not.toContain(screen);
+    }
   });
 });
 

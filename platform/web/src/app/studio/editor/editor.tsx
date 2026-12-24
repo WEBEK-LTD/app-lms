@@ -11,10 +11,11 @@ import { useDashLang, useDashT, useKnownText } from "@/components/dashboard-i18n
 import { StudioView, type ScreenPartInfo, type StudioEditing, type StudioLook } from "@/components/studio/view";
 import { quickAddOn } from "@/components/studio/quick-add";
 import { screenDrawing, screenLookSection } from "@/lib/studio/screen-drawing";
+import { screenEntries } from "@/lib/studio/screen-entries";
 import { launchPictures, withLaunchPictures, type StudioScreens } from "@/lib/studio/screens";
 import { fontsOfPage, useStudioFonts } from "@/components/studio/fonts";
 import type { DashKey } from "@/i18n/dashboard";
-import type { Pickable, PickableEntry } from "@/lib/hosted/pages/pickable";
+import type { Pickable } from "@/lib/hosted/pages/pickable";
 import type { MarketCanvas } from "@/lib/studio/market-canvas";
 import type { ScreenOption } from "@/lib/pages/sources";
 import { uniqueSlug } from "@/lib/pages/model";
@@ -2317,25 +2318,4 @@ function StartPage({ title, regular, onPick, templates, dark }: { title: string;
       </div>
     </div>
   );
-}
-
-/** 127 The list an app's own screen shows: its item source's entries. */
-const SCREEN_SOURCES: Partial<Record<string, ItemSource>> = {
-  courses: "courses",
-  services: "services",
-  classes: "services",
-  articles: "articles",
-  events: "events",
-  campaigns: "campaigns",
-  send_parcel: "delivery_services",
-  restaurants: "restaurants",
-  ride: "vehicle_types",
-};
-
-/** The entries the app's screen lists: the project's, else the samples in the language edited; none for a screen that lists none. */
-function screenEntries(screen: string, pickable: Pickable, lang: string): PickableEntry[] {
-  const source = SCREEN_SOURCES[screen];
-  if (!source) return [];
-  const own = pickable.items[source] ?? [];
-  return own.length ? own : ((pickable.samples?.[lang] ?? pickable.samples?.en)?.[source] ?? []);
 }
