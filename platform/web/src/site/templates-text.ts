@@ -91,7 +91,7 @@ export interface TemplatesText {
 }
 
 const EN: TemplatesText = {
-  metaTitle: "Studio Market: ready app designs for your Yallapp Studio app",
+  metaTitle: "Studio Market: ready app designs",
   metaDescription: "Whole app designs by independent designers, reviewed by Yallapp's team. Try each one in the demo, then apply it to your Studio app, free or for a month, a year or for good.",
   ogText: "Whole app designs by independent designers, reviewed by our team.",
   eyebrow: "Studio Market",
@@ -170,7 +170,7 @@ const EN: TemplatesText = {
 };
 
 const AR: TemplatesText = {
-  metaTitle: "ماركت Studio: تصاميم تطبيقات جاهزة لتطبيقك في Yallapp Studio",
+  metaTitle: "ماركت Studio: تصاميم تطبيقات جاهزة لتطبيقك",
   metaDescription: "تصاميم تطبيقات كاملة من مصممين مستقلين، يراجعها فريق Yallapp. جرّب كل تصميم في العرض التجريبي، ثم طبّقه على تطبيقك في Studio مجانًا أو لمدة شهر أو سنة أو مدى الحياة.",
   ogText: "تصاميم تطبيقات كاملة من مصممين مستقلين، يراجعها فريقنا.",
   eyebrow: "ماركت Studio",
@@ -249,7 +249,7 @@ const AR: TemplatesText = {
 };
 
 const TR: TemplatesText = {
-  metaTitle: "Studio Market: Yallapp Studio uygulamanız için hazır uygulama tasarımları",
+  metaTitle: "Studio Market: hazır uygulama tasarımları",
   metaDescription: "Bağımsız tasarımcıların bütün uygulama tasarımları, Yallapp ekibince incelenir. Her birini demoda deneyin, sonra Studio uygulamanıza ücretsiz ya da bir ay, bir yıl veya ömür boyu uygulayın.",
   ogText: "Bağımsız tasarımcıların bütün uygulama tasarımları, ekibimizce incelenir.",
   eyebrow: "Studio Market",

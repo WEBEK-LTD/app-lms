@@ -4,6 +4,7 @@ import { DESCRIPTION_MAX, fitDescription, siteMetadata } from "@/lib/seo";
 import { lineFor, planFor } from "@/lib/marketing-lang";
 import { PLAN_INFO } from "@/lib/plans";
 import { storyCopyFor } from "@/content/stories";
+import { templatesText } from "@/site/templates-text";
 
 describe("268 descriptions that fit a search result", () => {
   it("keeps a short one, folds spaces", () => {
@@ -47,6 +48,10 @@ describe("268 titles", () => {
         expect(title.length, title).toBeLessThanOrEqual(60);
       }
     }
+  });
+
+  it("the templates page's own title fits too: it shows until the title the team saved is read", () => {
+    for (const lang of ["en", "ar", "tr"] as const) expect(templatesText(lang).metaTitle.length, templatesText(lang).metaTitle).toBeLessThanOrEqual(50);
   });
 
   it("the stories' titles fit a search result", () => {

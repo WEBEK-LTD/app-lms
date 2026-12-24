@@ -300,9 +300,9 @@ tags:
       (no new orders) or open again.
   - name: Market
     description: |
-      The marketplace: many restaurants, supermarkets and shops in
-      one app (a Yallapp Studio project of the kind `marketplace`, whose plan has the `market` feature,
-      growing the food delivery above). Vendors are of three kinds
+      Many restaurants, supermarkets and shops in one app (a
+      Yallapp Studio project of the kind `marketplace`, whose plan has the
+      `market` feature, growing the food delivery above). Vendors are of three kinds
       (`restaurant`, `grocery`, `shop`); restaurants have menus, groceries and
       shops have departments, aisles and products, some sold by weight. The
       customer finds vendors (`GET /market/vendors`, `GET /market/search`),
