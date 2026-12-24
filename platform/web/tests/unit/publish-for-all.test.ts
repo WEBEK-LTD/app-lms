@@ -16,7 +16,7 @@ import { FEATURE_SWITCHES, LICENSE_FEATURE_SWITCHES } from "@/lib/switches";
 import { ACCOUNT_STEP_IDS, ACCOUNT_STEP_TEXT, accountStepLines, accountSteps, apnsKeyState } from "@/lib/publishing/account-steps";
 import { accountCounts, accountsOf, DEFAULT_ACCOUNT_LIMIT, moveAppAccount, newAccount, noticeEmailsFor, pickAccount, publishingEmailFor, type AccountDeps } from "@/lib/publishing/accounts";
 import { APP_REVIEW_TEXT, appleWords, keywordsOf, listingFillOf, reasonOf, runAppReviewSubmissions } from "@/lib/publishing/app-review-submit";
-import { notePlayRelease, notifyPublishingTeam } from "@/lib/publishing/service";
+import { notePlayRelease, notifyPublishingTeam, publishingTeamEmail } from "@/lib/publishing/service";
 import { days, KEY, licenseOf, NOW, setupClient } from "./helpers";
 
 const assetUrl = (id: string) => `https://yallapp.com.tr/api/v1/assets/${id}`;
@@ -485,27 +485,46 @@ describe("138.6 the publishing accounts", () => {
     ]);
   });
 
+  it("sends them to the addresses saved now, whatever this part of the server read a moment ago", async () => {
+    const { store, make } = await pool([]);
+    const app = await make(1);
+    const to: string[] = [];
+    const send = (async (_: string, email: string) => void to.push(email)) as never;
+    // The settings are read here (and kept for 30 seconds), then the team changes them from another part of the server.
+    await publishingTeamEmail(store);
+    await store.setPlatformSetting("publishing", { teamEmail: "new-team@yallapp.test" }, "team@yallapp.test", NOW);
+    await store.setPlatformSetting("publishingAccounts", { accounts: [ACCOUNTS[1]!] }, "team@yallapp.test", NOW);
+    expect(await publishingTeamEmail(store)).toBe("publishing-team@yallapp.test");
+    await notifyPublishingTeam(store, { user: { name: "Ada", email: "ada@academy.test" }, client: { whatsapp: "+905446731942" }, app, event: "asked us to publish their app" }, send);
+    expect([...new Set(to)]).toEqual(["publishing-b@yallapp.test", "new-team@yallapp.test"]);
+  });
+
   it("lists the account's one-time steps, ticked when the platform can tell", () => {
     // An app with no iPhone app takes no APNs key: that step isn't its.
     const app: App = { ...newApp("client-1", null, NOW, "lms"), id: "app-1", rollout: null };
     expect(accountSteps({ app, builds: [] })).toEqual([
       { id: "play_first_release", state: "todo" },
+      { id: "play_key", state: "todo" },
       { id: "app_privacy", state: "todo" },
     ]);
     expect(apnsKeyState(app)).toBeNull();
     const draft = { stages: {} as BuildStages, release: { androidRollout: 1, iosPhased: false, play: { track: "production" as const, status: "draft" as const } } };
     expect(accountSteps({ app, builds: [draft] })[0]!.state).toBe("todo");
     const out = { stages: { app_review: "done" } as BuildStages, release: { androidRollout: 1, iosPhased: false, play: { track: "production" as const, status: "completed" as const } } };
-    expect(accountSteps({ app, builds: [draft, out] }).map((s) => s.state)).toEqual(["done", "done"]);
-    expect(accountStepLines(accountSteps({ app, builds: [out] }))).toBe("");
+    expect(accountSteps({ app, builds: [draft, out] }).map((s) => s.state)).toEqual(["done", "todo", "done"]);
+    // 283.9 The app's own Google Play key, once: then its updates go out by themselves.
+    expect(accountStepLines(accountSteps({ app, builds: [out] }))).toBe(`- ${ACCOUNT_STEP_TEXT.en.play_key}`);
+    const connected: App = { ...app, googlePlayKeyEncrypted: "sealed" };
+    expect(accountStepLines(accountSteps({ app: connected, builds: [out] }))).toBe("");
 
     // 136.20 An iPhone app whose notifications Yallapp sets up: to do until its APNs key is saved, then done.
-    const iphone: App = { ...app, backend: "hosted", iosBundleId: "com.academy.app", pushSetup: "yallapp" };
+    const iphone: App = { ...connected, backend: "hosted", iosBundleId: "com.academy.app", pushSetup: "yallapp" };
     expect(apnsKeyState(iphone)).toBe("todo");
     expect(accountStepLines(accountSteps({ app: iphone, builds: [out] }))).toBe(`- ${ACCOUNT_STEP_TEXT.en.apns_key}`);
     const keyed: App = { ...iphone, apnsKeyEncrypted: "sealed", apnsKeyId: "ABC123DEFG", apnsTeamId: "TEAM123456" };
     expect(accountSteps({ app: keyed, builds: [out] }).map((s) => [s.id, s.state])).toEqual([
       ["play_first_release", "done"],
+      ["play_key", "done"],
       ["app_privacy", "done"],
       ["apns_key", "done"],
     ]);

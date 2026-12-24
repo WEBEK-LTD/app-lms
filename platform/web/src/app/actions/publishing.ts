@@ -16,6 +16,7 @@ import { encryptionKey } from "@/lib/env";
 import { appPlanActive } from "@/lib/license/status";
 import type { FormState } from "@/lib/forms";
 import { encryptReviewAccount, parseReviewAccountForm, reviewSignInKind } from "@/lib/publishing/review-account";
+import { changePlayKey } from "@/lib/publishing/play-connect";
 import { choosePublishingMode, notifyPublishingTeam } from "@/lib/publishing/service";
 import { APP_STORE_CATEGORIES, applyChecklist, checklistProgress, PLAY_CATEGORIES } from "@/lib/publishing/steps";
 import { sampleTotal, samplesBlockedMessage } from "@/lib/samples/lists";
@@ -181,4 +182,17 @@ export async function saveDownloadPageAction(_: FormState, formData: FormData): 
   revalidatePath(PAGE);
   if (app.downloadSlug) revalidatePath(`/get/${app.downloadSlug}`);
   return { ok: true, message: "Saved. The download page shows your words.", values };
+}
+
+/**
+ * 283.7 Google Play's automatic updates, connected on Publishing by a client
+ * who publishes the app: their key is checked with Google and saved (the
+ * same key as Setup › Publishing's), checked again when asked, or removed.
+ */
+export async function connectPlayAction(_: FormState, formData: FormData): Promise<FormState> {
+  const context = await requireApp();
+  const { result, change, answered } = await changePlayKey({ store: await getStore(), key: encryptionKey(), now: new Date(), fetcher: fetch }, context.app, formData);
+  if (change) await recordStaffChange(context, change.summary, change.before, change.after);
+  if (change || answered) revalidatePath("/", "layout");
+  return result;
 }
