@@ -300,7 +300,7 @@ export function PlanChooser({
                 {ways.map((w) => (
                   <label
                     key={w.id}
-                    className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3.5 py-2.5 text-sm font-bold transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-midnight ${
+                    className={`relative flex cursor-pointer items-center gap-2 rounded-xl border px-3.5 py-2.5 text-sm font-bold transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-midnight ${
                       w.id === way.id ? "border-midnight bg-white text-midnight" : "border-line-strong text-ink-4 hover:border-ink-4"
                     }`}
                   >
@@ -314,7 +314,8 @@ export function PlanChooser({
                         setWayId(w.id);
                         if (coupon.trim() && couponState.code) applyCoupon(coupon, w.id);
                       }}
-                      className="sr-only"
+                      // Over the whole choice, so what is pressed is the radio itself.
+                      className="absolute inset-0 m-0 h-full w-full cursor-pointer opacity-0"
                     />
                     <Icon name={w.id === way.id ? "check_circle" : w.id === "paypal" ? "payments" : "credit_card"} size={18} filled={w.id === way.id} />
                     {w.label}
