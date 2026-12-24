@@ -2660,7 +2660,8 @@ phones that allow announcements, with `link` and `image_url` in the data
 (FCM `notification.image`, Push Kit `android.notification.image`; iPhones
 show the picture in the inbox). `campaign_sends` keeps each send's people,
 phones reached and missed (targets minus accepted); opens are the app's
-`push_open` analytics by notification ID, counted each night. Sends count
+`push_open` analytics by notification ID, counted each night and when a
+page that shows them opens. Sends count
 in the hourly limit of 10 with the app's other notifications; nothing goes
 out once the plan has ended (68). The frequent job sends the due ones,
 each taken by one run (a conditional update); a weekly one is set to the

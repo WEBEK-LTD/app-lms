@@ -154,6 +154,15 @@ test("the app's events arrive, and bad ones are refused", async ({ request }) =>
   expect((await request.post(`/api/v1/apps/${randomUUID()}/events`, { data: {} })).status()).toBe(404);
 });
 
+test("92.15 Builds shows the versions these phones use at once, before Analytics is opened again or a night has passed", async () => {
+  await own.goto("/dashboard/builds");
+  await own.locator("summary", { hasText: "Versions in use (last 7 days)" }).click();
+  const versions = own.getByRole("table", { name: "Versions in use (last 7 days)" });
+  await expect(versions.locator("tr[data-version]")).toHaveCount(2);
+  await expect(versions.locator('tr[data-version="1.2.0"]')).toContainText("50%");
+  await expect(versions.locator('tr[data-version="1.1.0"]')).toContainText("50%");
+});
+
 test("Dashboard › Analytics shows the numbers, compared and split", async () => {
   await own.goto("/dashboard/analytics?range=7");
   await expect(own.getByRole("link", { name: "Last 7 days" })).toHaveAttribute("aria-current", "page");

@@ -22,6 +22,7 @@ import { appIsActive } from "@/lib/license/status";
 import { isStudioProject } from "@/lib/studio/section";
 import { AutoNotificationsForm, EditScheduledForm, ServiceAccountForm, SendNotificationForm } from "./forms";
 import { autoKindsFor, autoOn } from "@/lib/hosted/auto-notifications";
+import { refreshVisitedDays } from "@/lib/analytics/aggregate";
 import { dayOf } from "@/lib/analytics/days";
 import { appZone, zoneLabel } from "@/lib/analytics/zone";
 import { utcToLocal } from "@/lib/bookings/time";
@@ -110,10 +111,22 @@ export default async function NotificationsPage() {
   // 85.3 The automatic ones: on or off, and the last 30 days' people and opens.
   const kinds = autoKindsFor(app);
   const counts = new Map<string, number>();
-  if (kinds.length) {
-    for (const row of await store.listAnalyticsDaily(app.id, dayOf(new Date(now.getTime() - 30 * 86_400_000), zone), dayOf(now, zone), ["auto_sent", "push_open"])) {
-      const key = row.metric === "auto_sent" ? `sent:${row.key}` : row.key;
-      counts.set(key, (counts.get(key) ?? 0) + row.value);
+  // 132.160 What went out in the last 30 days and how many opened it: the phones each one reached, and the phones that opened it (Analytics' numbers).
+  const pushed = new Map<string, number>();
+  const opens = new Map<string, number>();
+  const add = (map: Map<string, number>, key: string, value: number) => map.set(key, (map.get(key) ?? 0) + value);
+  const day = (ago: number) => dayOf(new Date(now.getTime() - ago * 86_400_000), zone);
+  const wentOut = await store.listAnalyticsDaily(app.id, day(90), day(0), ["push_sent", "auto_sent"]);
+  for (const row of wentOut) {
+    if (row.metric === "push_sent") add(pushed, row.key, row.value);
+    else if (row.day >= day(30)) add(counts, `sent:${row.key}`, row.value);
+  }
+  if (sent.length || wentOut.length) {
+    // 92.15 The opens are counted from the app's visits: up to now, not up to last night's count.
+    await refreshVisitedDays(store, app.id, now, zone);
+    for (const row of await store.listAnalyticsDaily(app.id, day(90), day(0), ["push_open"])) {
+      if (row.key.startsWith("id:")) add(opens, row.key.slice(3), row.value);
+      else if (row.day >= day(30)) add(counts, row.key, row.value);
     }
   }
 
@@ -126,13 +139,6 @@ export default async function NotificationsPage() {
   const close = t("common.close");
   const more = t("studioPage.more");
 
-  // 132.160 What went out in the last 30 days and how many opened it: the phones each one reached, and the phones that opened it (Analytics' numbers).
-  const pushed = new Map<string, number>();
-  const opens = new Map<string, number>();
-  for (const row of await store.listAnalyticsDaily(app.id, dayOf(new Date(now.getTime() - 90 * 86_400_000), zone), dayOf(now, zone), ["push_sent", "push_open"])) {
-    if (row.metric === "push_sent") pushed.set(row.key, (pushed.get(row.key) ?? 0) + row.value);
-    else if (row.key.startsWith("id:")) opens.set(row.key.slice(3), (opens.get(row.key.slice(3)) ?? 0) + row.value);
-  }
   const month = now.getTime() - 30 * 86_400_000;
   const recent = sent.filter((n) => n.createdAt.getTime() >= month);
   const reached = recent.reduce((sum, n) => sum + (pushed.get(String(n.id)) ?? 0), 0);
