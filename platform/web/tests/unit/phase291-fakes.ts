@@ -110,8 +110,10 @@ export function fakeStripeBilling() {
     if (state.down) return { status: 500, json: { error: { message: "Stripe has a problem" } } };
     if (r.path.startsWith("/v1/coupons") && state.noCoupons) return { status: 403, json: { error: { type: "invalid_request_error", message: "The provided key 'rk_live_*********abcd' does not have the required permissions for this endpoint." } } };
     if (r.method === "POST" && r.path === "/v1/coupons") {
+      const form = new URLSearchParams(r.body);
+      if (!form.has("amount_off")) return { status: 400, json: { error: { type: "invalid_request_error", message: "You must pass either `percent_off` or `amount_off`." } } };
       const id = `co_${coupons.size + 1}`;
-      coupons.set(id, new URLSearchParams(r.body));
+      coupons.set(id, form);
       return ok({ id, object: "coupon", valid: true });
     }
     if (r.method === "POST" && r.path === "/v1/checkout/sessions") {

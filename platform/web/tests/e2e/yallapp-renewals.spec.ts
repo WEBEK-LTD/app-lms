@@ -1,5 +1,6 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { E2E } from "../../playwright.config";
+import { periodEnd } from "../../src/lib/billing/periods";
 import { LEGAL_COMPANY } from "../../src/lib/company";
 import { startYallappPaypal, startYallappStripe, stripeSignature } from "./fake-yallapp-billing";
 import { expectReceiptAttached, mailsWithFiles } from "./receipts";
@@ -62,11 +63,17 @@ async function stripeSays(request: APIRequestContext, type: string, object: Reco
 
 async function payAMonth(way: "Card, in US dollars" | "PayPal, in US dollars", coupon?: string) {
   await own.goto("/dashboard/license");
+  // 298 The next charge: a period from the day it's paid, whatever time the plan has left.
+  const next = day(periodEnd(null, 1, new Date()));
   const plans = own.locator("[data-plan-chooser]");
   await plans.getByRole("radio", { name: way }).check();
   const growth = plans.locator('[data-plan="growth"]');
   await expect(growth.locator("[data-plan-price]")).toContainText("$20 / month");
-  await expect(growth.getByText("Renews on its own until you cancel it.")).toBeVisible();
+  await expect(growth.locator("[data-renews]")).toHaveText(
+    coupon
+      ? `Next charge: $20 on ${next}, then every month until you cancel it. Each one adds its time, so no days are lost.`
+      : `Renews on its own on ${next} for $20, until you cancel it.`,
+  );
   // 292 Who the money goes to: the name a bank statement shows.
   await expect(plans.getByText(`The payment goes to ${LEGAL_COMPANY.name}, the company that runs Yallapp.`)).toBeVisible();
   if (coupon) {
@@ -75,7 +82,7 @@ async function payAMonth(way: "Card, in US dollars" | "PayPal, in US dollars", c
     await plans.getByRole("button", { name: "Apply" }).click();
     await expect(growth.locator("[data-plan-price]")).toContainText("$10 / month");
     // 298 Said before paying: what comes after the coupon's month.
-    await expect(growth.locator("[data-renews]")).toHaveText("This price is for the first period. After it, $20 / month is charged on its own each time, until you cancel.");
+    await expect(growth.locator("[data-renews]")).toHaveText(`This price is for the first period. On ${next}, $20 is charged, then every month until you cancel.`);
   }
   // 296 Straight to the way's own page.
   await growth.locator('button[type="submit"]').click();
@@ -159,7 +166,7 @@ test("a client pays a month by card, and the plan renews on its own", async () =
   await expect(own.getByRole("status").first()).toContainText("Payment received.");
   await expectRenews(stripe.last().periodEnd, "Stripe");
   // Its own card has nothing to pay; another period of it is a change.
-  await expect(chosen().locator("[data-plan-own]")).toHaveText(`Renews on its own on ${day(stripe.last().periodEnd)}: there's nothing to pay now.`);
+  await expect(chosen().locator("[data-plan-own]")).toContainText(`Renews on its own on ${day(stripe.last().periodEnd)}: there's nothing to pay now.`);
   await expect(chosen().locator('button[type="submit"]')).toHaveCount(0);
   // With a coupon its next period can be paid at the lower price.
   const plans = own.locator("[data-plan-chooser]");

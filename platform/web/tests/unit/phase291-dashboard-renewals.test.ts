@@ -652,7 +652,7 @@ describe("298 cancelling a subscription and bringing it back, from the page", ()
     expect(mails).toEqual([]);
     await store.updateYallappSubscription(own.id, { cancelAtPeriodEnd: true, stopAskedAt: null });
     expect(await press(resumeRenewingAction, own.id)).toBe("/dashboard/license?renewal=busy");
-    expect(callouts(await html(LicensePage as never, { renewal: "busy" }))).toEqual(["The payment gateway didn't answer, so nothing was changed. Try again in a moment."]);
+    expect(callouts(await html(LicensePage as never, { renewal: "busy" }))).toEqual(["We couldn't confirm it with the payment gateway just now. Look here again in a moment: if the subscription isn't back, try once more."]);
     // Over at Stripe since.
     Object.assign(stripe.state, { down: false });
     stripe.state.subscription.status = "canceled";
@@ -764,7 +764,7 @@ describe("291.12 the Plan page's renewals", () => {
     await store.updateYallappSubscription(own.id, { cancelAtPeriodEnd: true, status: "canceled" });
     expect(planLineIn(await html(LicensePage as never))).toEqual({
       state: "stopped",
-      text: "The subscription is cancelled: nothing more is charged, and the app pauses after 4 Nov 2026. To go on after that, subscribe again: the new period starts when this one ends, so no days are lost. Subscribe again",
+      text: "The subscription is cancelled: nothing more is charged, and the app pauses after 4 Nov 2026. To go on after that, subscribe again: you pay that day, and the new period starts when this one ends, so no days are lost. Subscribe again",
       links: ["/dashboard/license?plan=pro&period=1#renew"],
       asks: "",
     });

@@ -214,6 +214,7 @@ export async function startYallappStripe(port: number) {
       return ok({ ...sessionView(session), url: `${base}/pay/${id}` });
     }
     if (method === "POST" && path === "/v1/coupons") {
+      if (!form.has("amount_off")) return { status: 400, json: { error: { type: "invalid_request_error", message: "You must pass either `percent_off` or `amount_off`." } } };
       const id = `co_${coupons.size + 1}fake`;
       coupons.set(id, form);
       return ok({ id, object: "coupon", valid: true });
