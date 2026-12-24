@@ -469,7 +469,7 @@ export interface DataStore {
   listClientsByIds(ids: string[]): Promise<Client[]>;
   getClientByUserId(userId: string): Promise<Client | null>;
   updateClient(id: string, patch: ClientPatch, now: Date): Promise<void>;
-  /** The newest first, at most the newest 500 on MySQL. `ids`: only the accounts with these ids, however old they are. */
+  /** Every account that matches, the newest first. `ids`: only the accounts with these ids. */
   listClients(input: { filter: ClientFilter; query?: string; ids?: string[]; now: Date }): Promise<ClientRow[]>;
 
   // 92 Agencies
