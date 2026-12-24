@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -15,7 +17,8 @@ import { NOW, days, setupClient } from "./helpers";
 
 /**
  * Studio's canvas draws the kinds' own lists (restaurants, delivery
- * services, vehicle types, a school's news, courses) as the app's cards:
+ * services, vehicle types, a school's news, courses, 295.7 a showroom's
+ * cars) as the app's cards:
  * each entry's picture, line, price and badge; the samples the kind gets
  * while the project has none, never numbered boxes or "Price".
  */
@@ -42,12 +45,17 @@ describe("the kinds' lists on the canvas", () => {
     expect(courses).toMatch(/TRY\s?[\d,]+\.00|Free/);
     expect(draw("vehicle_types", empty)).toContain("Everyday cars");
     expect(draw("school_news", empty)).toContain("Parents&#x27; evening on Thursday");
-    for (const html of [food, delivery, courses]) {
+    // 295.7 A car showroom's cars, each with its own photo.
+    const cars = draw("showroom_cars", empty);
+    for (const word of ["Porsche 911 Carrera 2", 'src="/showroom-photos/porsche-964.jpg"', "SAR\u00a0465,000", "Used", "New"]) expect(cars).toContain(word);
+    for (const entry of samples.en!.showroom_cars!) expect(existsSync(join(process.cwd(), "public", entry.imageUrl!)), entry.imageUrl!).toBe(true);
+    for (const html of [food, delivery, courses, cars]) {
       expect(html).not.toContain("[1]");
       expect(html).not.toContain(">Price<");
     }
     // In the language being edited.
     expect(draw("restaurants", empty, "ar")).toContain("مصري");
+    expect(draw("showroom_cars", empty, "ar")).toContain("مستعملة");
   });
 
   it("show the project's own entries as the app's cards, and never the samples beside them", () => {
