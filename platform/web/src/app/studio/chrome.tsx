@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import type { Lang } from "@/i18n/config";
-import { Glyph, STUDIO_COLORS as C, StudioMark } from "./editor/shared";
+import { Glyph, STUDIO_COLORS as C } from "./editor/shared";
+import { StudioMark } from "./mark";
 import { ProjectPhone } from "./phone";
 
 /**

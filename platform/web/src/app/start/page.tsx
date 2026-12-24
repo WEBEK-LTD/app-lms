@@ -7,7 +7,7 @@ import { agencyRunBy } from "@/lib/agencies/access";
 import { getStore } from "@/lib/data";
 import { MAX_APPS_PER_CLIENT } from "@/lib/app/label";
 import { getAdminRole, getClientContext, getCurrentUser, mayUseDashboard, signInPath, teamOutsideClientPath } from "@/lib/auth/session";
-import { dashboardText, type DashboardText } from "@/lib/dashboard-lang";
+import { dashboardText, pageHead, type DashboardText } from "@/lib/dashboard-lang";
 import type { DemoId } from "@/lib/demo/constants";
 import { demoLoop } from "@/lib/demo/loops";
 import { pickerPath, pickerSections } from "@/lib/demo/picker";
@@ -16,7 +16,8 @@ import { StudioTemplates } from "./studio-templates";
 import { Icon } from "@/components/icon";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await dashboardText()).t("start.title"), robots: { index: false } };
+  const text = await dashboardText();
+  return { ...pageHead(text.t("start.title"), text), robots: { index: false } };
 }
 
 /**

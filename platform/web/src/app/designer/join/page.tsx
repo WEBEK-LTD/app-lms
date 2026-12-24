@@ -11,19 +11,18 @@ import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { btn, Notice } from "@/components/ui";
-import { dashboardMessages, knownEnglish } from "@/i18n/dashboard";
 import { localePath } from "@/i18n/paths";
 import { countryOptions } from "@/lib/account/country";
 import { contextCan, getClientContext } from "@/lib/auth/session";
 import { companyNotice } from "@/lib/company";
 import { getVisitorContact } from "@/lib/contact";
 import { getStore } from "@/lib/data";
-import { dashboardText } from "@/lib/dashboard-lang";
+import { browserWords, unbrandedText } from "@/lib/dashboard-lang";
 import { JoinForm } from "./form";
 import "@/components/studio-market/market.css";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: `${(await dashboardText()).t("studioMarket.joinTitle")} · Yallapp`, robots: { index: false } }; // i18n-ok: the brand
+  return { title: `${(await unbrandedText()).t("studioMarket.joinTitle")} · Yallapp`, robots: { index: false } }; // i18n-ok: the brand
 }
 export const dynamic = "force-dynamic";
 
@@ -35,7 +34,8 @@ export const dynamic = "force-dynamic";
  */
 export default async function JoinPage({ searchParams }: PageProps<"/designer/join">) {
   const context = await getClientContext();
-  const { t, lang, dir } = await dashboardText();
+  const text = await unbrandedText();
+  const { t, lang, dir } = text;
   const params = await searchParams;
   const designer = context ? await (await getStore()).getTemplateDesignerByClient(context.client.id) : null;
   const owner = context ? contextCan(context, "billing") : false;
@@ -103,7 +103,7 @@ export default async function JoinPage({ searchParams }: PageProps<"/designer/jo
   }
 
   return (
-    <DashboardI18n lang={lang} messages={dashboardMessages(lang)} knownEnglish={lang === "en" ? {} : knownEnglish()}>
+    <DashboardI18n {...browserWords(text)}>
       <DocumentLang lang={lang} />
       <div lang={lang} dir={dir} data-site-theme="" className="mk mk-bare mk-page min-h-screen">
         <header className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-4 px-4 py-[22px] sm:px-8">

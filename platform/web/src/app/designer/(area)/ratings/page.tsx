@@ -6,13 +6,13 @@ import { RatingLine, Stars } from "@/components/studio-market/parts";
 import { formatDate } from "@/components/ui";
 import { requireClient } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
-import { dashboardText } from "@/lib/dashboard-lang";
+import { unbrandedText } from "@/lib/dashboard-lang";
 import { ratingStats } from "@/lib/studio-market/designer-page";
 import { templateText } from "@/lib/studio-market/templates";
 import { ReplyForm } from "./form";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await dashboardText()).t("marketPage.ratingsTitle") };
+  return { title: (await unbrandedText()).t("marketPage.ratingsTitle") };
 }
 export const dynamic = "force-dynamic";
 
@@ -24,7 +24,7 @@ export const dynamic = "force-dynamic";
  */
 export default async function DesignerRatingsPage() {
   const context = await requireClient("billing");
-  const { t, lang } = await dashboardText();
+  const { t, lang } = await unbrandedText();
   const store = await getStore();
   const designer = await store.getTemplateDesignerByClient(context.client.id);
   if (!designer) redirect("/designer/join");

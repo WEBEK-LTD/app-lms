@@ -1,3 +1,4 @@
+import { brandText, type WordsBrand } from "./agencies/words";
 import type { ClientContext } from "./auth/session";
 import { OWNER_ACCESS, teamCan } from "./team/permissions";
 import { BELL_LIMIT, UPDATE_KIND_LABEL, type UpdateItem, type Updates, type UpdatesReader } from "./updates";
@@ -48,6 +49,8 @@ export interface BellWords {
   k: (english: string) => string;
   date: (at: Date) => string;
   kind: (kind: UpdateItem["kind"]) => string;
+  /** 92.14 The reader's white-labelled agency: our announcements say its name in place of ours. */
+  brand?: WordsBrand | null;
 }
 
 export const ENGLISH_BELL: BellWords = { lang: "en", k: (text) => text, date: updateDate, kind: (kind) => UPDATE_KIND_LABEL[kind] };
@@ -55,14 +58,15 @@ export const ENGLISH_BELL: BellWords = { lang: "en", k: (text) => text, date: up
 /** An item's texts in the dashboard's language: account items are translated, announcements already are (or fall back to English). */
 export function itemWords(item: UpdateItem, words: BellWords): Pick<UpdateItem, "title" | "body" | "summary" | "lang" | "linkLabel"> {
   const account = item.kind === "account";
-  const translated = (text: string) => (account ? words.k(text) : text);
+  const { brand } = words;
+  const translated = (text: string) => (account ? words.k(text) : brand ? brandText(item.lang, text, brand) : text);
   const title = translated(item.title);
   return {
     title,
     body: translated(item.body),
     summary: translated(item.summary),
-    // An account item is in the dashboard's language once its title is.
-    lang: account ? (title !== item.title || words.lang === "en" ? words.lang : "en") : item.lang,
+    // An account item is in the dashboard's language once its title is (its English words with only the brand's name put in aren't).
+    lang: account ? (title !== (brand ? brandText("en", item.title, brand) : item.title) || words.lang === "en" ? words.lang : "en") : item.lang,
     linkLabel: item.linkUrl ? (item.linkLabel ? translated(item.linkLabel) : words.k("Learn more")) : null,
   };
 }

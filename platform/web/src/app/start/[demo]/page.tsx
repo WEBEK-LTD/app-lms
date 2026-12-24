@@ -21,6 +21,7 @@ import { appUrl, signingSecret } from "@/lib/env";
 import { demoGuideFor, screenAltFor } from "@/lib/marketing-lang";
 import { createPreviewToken, previewAppPath, previewKey } from "@/lib/preview/token";
 import { appTypeOn, getSwitches } from "@/lib/switches";
+import { pageHead } from "@/lib/dashboard-words";
 import { demoDownloads } from "@/site/demo";
 import { pickerContext } from "../context";
 import { LivePhone, type LiveApp } from "../live-phone";
@@ -28,8 +29,8 @@ import { BackLink, businessName, cardWords, demoScreens, PickerShell, ProductBad
 
 export async function generateMetadata({ params }: PageProps<"/start/[demo]">): Promise<Metadata> {
   const demo = demoOfSlug((await params).demo);
-  const { t } = await dashboardText();
-  return { title: demo ? DEMO_BRANDS[demo].appName : t("start.title"), robots: { index: false } };
+  const text = await dashboardText();
+  return { ...pageHead(demo ? DEMO_BRANDS[demo].appName : text.t("start.title"), text), robots: { index: false } };
 }
 export const dynamic = "force-dynamic";
 

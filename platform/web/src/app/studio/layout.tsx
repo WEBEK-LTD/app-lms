@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { DashboardI18n, DocumentLang } from "@/components/dashboard-i18n";
-import { dashboardMessages, knownEnglish } from "@/i18n/dashboard";
 import { WorkingInAccount } from "@/components/working-in-account";
 import { getClientContext } from "@/lib/auth/session";
 import { currentBrand } from "@/lib/agencies/current";
@@ -9,6 +8,7 @@ import { dashboardText } from "@/lib/dashboard-lang";
 import { OurPagesProvider } from "@/components/our-pages";
 import { ShopSampleProvider } from "@/components/studio/shop-sample";
 import { getStore } from "@/lib/data";
+import { brandHead, browserWords } from "@/lib/dashboard-words";
 import { currentRates } from "@/lib/money/rates";
 import { shopSampleOf } from "@/lib/studio/shop-sample";
 
@@ -34,6 +34,10 @@ const cairoArabic = localFont({
 const studioFont = `${cairoLatin.style.fontFamily}, ${cairoArabic.style.fontFamily}`;
 
 export async function generateMetadata(): Promise<Metadata> {
+  return { ...brandHead(await dashboardText()), ...(await frameTitle()) };
+}
+
+async function frameTitle(): Promise<Metadata> {
   const { t } = await dashboardText();
   // 92.8 A white-labelled agency's client: its agency's name on the tab.
   const brand = await currentBrand();
@@ -53,7 +57,7 @@ export default async function StudioLayout({ children }: { children: React.React
   const context = await getClientContext();
   const team = Boolean(context?.staff);
   return (
-    <DashboardI18n lang={lang} messages={dashboardMessages(lang)} knownEnglish={lang === "en" ? {} : knownEnglish()}>
+    <DashboardI18n {...browserWords(text)}>
       <DocumentLang lang={lang} />
       {/* 132.4 132.70 Studio's colours are its frame's tokens (`--sf-…`, globals.css), light and dark: every Studio screen is a frame (`StudioScreen`, the editor). */}
       <div style={{ ["--font-studio" as string]: studioFont, ["--team-bar" as string]: team ? "72px" : "0px" }}>

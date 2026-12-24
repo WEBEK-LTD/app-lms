@@ -10,7 +10,7 @@ import { Icon } from "@/components/icon";
 import { DashboardI18n, DocumentLang } from "@/components/dashboard-i18n";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { messagesFor } from "@/i18n";
-import { dashboardMessages, knownEnglish, type DashKey } from "@/i18n/dashboard";
+import type { DashKey } from "@/i18n/dashboard";
 import { en as startWords } from "@/i18n/dashboard/start";
 import { localePath } from "@/i18n/paths";
 import { kindOf } from "@/lib/app/kinds";
@@ -21,7 +21,8 @@ import type { DemoLoop as DemoLoopFiles } from "@/lib/demo/loops";
 import { businessOf, productOf, screensOf } from "@/lib/demo/picker";
 import type { StartTemplate } from "@/lib/demo/start-templates";
 import type { SignatureLook } from "@/lib/studio/demo-designs/signature";
-import { dashboardText, type DashboardText } from "@/lib/dashboard-lang";
+import { brandText } from "@/lib/agencies/words";
+import { browserWords, dashboardText, type DashboardText } from "@/lib/dashboard-lang";
 import { demoGuideFor, screenAltFor } from "@/lib/marketing-lang";
 import { WEBP_SCREENS } from "@/lib/marketing";
 import { DemoLoop } from "./demo-loop";
@@ -74,10 +75,13 @@ export function screenSrc(screen: string): string {
   return `/screens/${screen}.${WEBP_SCREENS.has(screen) ? "webp" : "png"}`;
 }
 
-/** The demo's screens with their descriptions in the dashboard's language. */
-export function demoScreens(text: DashboardText, id: DemoId): { src: string; alt: string }[] {
-  const alt = screenAltFor(text.lang) as Record<string, string>;
-  return screensOf(id).map((s) => ({ src: screenSrc(s), alt: alt[s] ?? DEMO_BRANDS[id].appName }));
+/** The demo's screens with their descriptions in the dashboard's language (the website's, 92.14 in a white-labelled agency's name for its clients). */
+export function demoScreens({ lang, brand }: DashboardText, id: DemoId): { src: string; alt: string }[] {
+  const alts = screenAltFor(lang) as Record<string, string>;
+  return screensOf(id).map((s) => {
+    const alt = alts[s] ?? DEMO_BRANDS[id].appName;
+    return { src: screenSrc(s), alt: brand ? brandText(lang, alt, brand) : alt };
+  });
 }
 
 // ——— 130 The Studio demos' Signature looks, and 295 their other templates ———
@@ -145,7 +149,7 @@ export async function PickerShell({ step, back, children, gap = "gap-8" }: { ste
   const context = await getClientContext();
   const brand = await currentBrand();
   return (
-    <DashboardI18n lang={lang} messages={dashboardMessages(lang)} knownEnglish={lang === "en" ? {} : knownEnglish()}>
+    <DashboardI18n {...browserWords(text)}>
       <DocumentLang lang={lang} />
       <div data-site-theme="" lang={lang} dir={dir} className="picker picker-page min-h-screen font-sans" data-picker-step={step}>
         <div className={`mx-auto box-border flex w-full max-w-[1200px] flex-col ${gap} px-4 pt-7 pb-16 sm:px-6`}>

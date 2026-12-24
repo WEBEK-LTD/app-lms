@@ -7,7 +7,7 @@ import { initialFormState } from "@/lib/forms";
 import type { Plan } from "@/lib/plans";
 import type { PeriodKey } from "@/lib/billing/periods";
 import { keepChoice } from "@/lib/keep-choice";
-import { useDashT, useKnownText } from "./dashboard-i18n";
+import { useDashBrand, useDashT, useKnownText } from "./dashboard-i18n";
 import { PaidTo } from "./paid-to";
 import { btn } from "./ui";
 import { PeriodChoice } from "./period-choice";
@@ -89,6 +89,7 @@ export function PlanPaymentForm({
 }) {
   const t = useDashT();
   const known = useKnownText();
+  const brand = useDashBrand();
   const [state, action] = useActionState(payPlanAction, initialFormState);
   const [couponState, couponAction, couponPending] = useActionState(checkCouponAction, {} as CouponState);
   // 291.3 The way to pay: the one sent last, else the first offered. Its own plans, charges and storage renewal.
@@ -208,7 +209,8 @@ export function PlanPaymentForm({
                 </span>
                 {p.tagline ? (
                   <span dir="auto" className="text-[13px] text-muted">
-                    {p.tagline}
+                    {/* The team's own words (Admin › Plans): 92.14 in the name of the client's agency under white label. */}
+                    {known(p.tagline)}
                   </span>
                 ) : null}
                 {note ? <span className="text-[13px] font-semibold text-ink-2">{note}</span> : null}
@@ -264,14 +266,16 @@ export function PlanPaymentForm({
           </p>
         ) : null}
       </div>
-      {/* The website's live activity card: off unless the client ticks it. */}
-      <label className="flex cursor-pointer items-start gap-2 text-[15px]">
-        <input type="checkbox" name="showOnSite" defaultChecked={state.values?.showOnSite === "on"} className="mt-1 h-4 w-4 accent-midnight" />
-        <span className="flex flex-col gap-0.5">
-          {t("license.showOnSite")}
-          <span className="text-[13px] text-muted">{t("license.showOnSiteHint")}</span>
-        </span>
-      </label>
+      {/* The website's live activity card: off unless the client ticks it. 92.14 A white-labelled agency's client isn't asked: that website is ours. */}
+      {brand ? null : (
+        <label className="flex cursor-pointer items-start gap-2 text-[15px]">
+          <input type="checkbox" name="showOnSite" defaultChecked={state.values?.showOnSite === "on"} className="mt-1 h-4 w-4 accent-midnight" />
+          <span className="flex flex-col gap-0.5">
+            {t("license.showOnSite")}
+            <span className="text-[13px] text-muted">{t("license.showOnSiteHint")}</span>
+          </span>
+        </label>
+      )}
       {charge ? (
         <p data-charge-line="" className="m-0 flex items-start gap-2 rounded-xl bg-ivory px-4 py-3 text-sm font-semibold text-ink-2">
           {charge}

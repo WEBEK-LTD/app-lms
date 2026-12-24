@@ -5,14 +5,18 @@ import type { ReactNode } from "react";
 import { approveConnectAction } from "@/app/actions/yalla-connect";
 import { AuthShell } from "@/components/auth-shell";
 import { btn } from "@/components/ui";
+import type { ClientBrand } from "@/lib/agencies/brand";
+import { currentBrand } from "@/lib/agencies/current";
 import { getClientContext, getCurrentUser } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
-import { dashboardText } from "@/lib/dashboard-lang";
+import { dashboardText, pageHead } from "@/lib/dashboard-lang";
 import type { Lang } from "@/i18n/config";
 import { accountYalla } from "@/lib/yalla/access";
 import { connectPath, parseConnectRequest } from "@/lib/yalla/connect";
 
-export const metadata: Metadata = { title: "Connect", robots: { index: false } };
+export async function generateMetadata(): Promise<Metadata> {
+  return { ...pageHead("Connect", await dashboardText()), robots: { index: false } };
+}
 
 const PRODUCT_NAME = { yalla_lms: "Yalla LMS", yalla_exams: "Yalla Exams" } as const;
 
@@ -48,6 +52,7 @@ export default async function ConnectPage({ params, searchParams }: PageProps<"/
       lang={lang}
       dir={dir}
       title={title}
+      brand={await currentBrand()}
       body={
         <>
           <p className="m-0 text-base leading-relaxed text-ink-4">{t("yalla.connectText", { site: request.siteUrl, product: name })}</p>
@@ -95,9 +100,9 @@ function Line({ children, alert = false }: { children: ReactNode; alert?: boolea
   );
 }
 
-function Card({ lang, dir, title, body }: { lang: Lang; dir: string; title: string; body: ReactNode }) {
+function Card({ lang, dir, title, brand = null, body }: { lang: Lang; dir: string; title: string; brand?: ClientBrand | null; body: ReactNode }) {
   return (
-    <AuthShell footer={false} lang={lang}>
+    <AuthShell footer={false} lang={lang} brand={brand}>
       <main lang={lang} dir={dir} className="flex flex-1 items-center justify-center px-4 pt-6 pb-14 sm:px-6">
         <section className="flex w-full max-w-[520px] flex-col gap-5 rounded-[20px] border border-line bg-white px-5 py-10 sm:px-9">
           <h1 className="m-0 text-[26px] font-extrabold tracking-[-0.5px]">{title}</h1>

@@ -1386,6 +1386,18 @@ dashboard.
   from the `emails` area. A template the team edited in Admin › Emails is
   one English text, sent in every language. Emails to the team and to the
   people using a client's app don't take a language.
+- **An agency's name in the words** (92.14). A client of a white-labelled
+  agency reads the agency's name where the texts say "Yallapp":
+  `dashboardText()` finds the brand (`currentBrand()`, from the account the
+  page has already loaded) and every text comes out in it
+  (`lib/agencies/words.ts`: the name after "a" or "an", Turkish endings,
+  Arabic letters joined to it). A new text that names Yallapp needs nothing
+  while it stays true with an agency's name in it; one that doesn't goes in
+  `src/i18n/dashboard/white-label.ts`, as a text that keeps our name or with
+  words of its own. A text from elsewhere (the website's lists, the
+  database) goes through `brandText`; a page beside the dashboard's and
+  Studio's layouts takes its title from `pageHead`, which also leaves our
+  website's description, link preview and installable app out.
 
 ## The Owner API: Yallapp Business (Phase 58)
 

@@ -55,7 +55,8 @@ import { LeftPanel, NewTag, elementLabel, type LeftTab, type MyTemplate } from "
 import { HistoryPanel } from "./history-panel";
 import { ByHandDialog } from "./by-hand-dialog";
 import { describeStep } from "@/lib/studio/history-labels";
-import { DRAG_TYPE, Glyph, STUDIO_COLORS as C, StudioMark, type DragPayload } from "./shared";
+import { StudioMark } from "../mark";
+import { DRAG_TYPE, Glyph, STUDIO_COLORS as C, type DragPayload } from "./shared";
 import { seedSamplesAction } from "@/app/actions/samples";
 import { applyDemoScreensAction, applyDesignLookAction } from "@/app/actions/studio-screens";
 // 130.21 The system screens' look chosen here.

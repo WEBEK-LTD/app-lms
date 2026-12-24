@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function AccountPage({ searchParams }: PageProps<"/dashboard/account">) {
   const context = await requireClient("dashboard");
-  const { t, k, lang } = await dashboardText();
+  const { t, k, lang, brand } = await dashboardText();
   const me = context.member ?? context.user;
   const query = await searchParams;
   const done = typeof query.deletion === "string" ? query.deletion : null;
@@ -87,8 +87,8 @@ export default async function AccountPage({ searchParams }: PageProps<"/dashboar
         >
           <AccountCountryForm current={context.client.country ?? null} options={countryOptions(lang)} readOnly={context.member !== null} />
         </KitSettingRow>
-        {/* 114 Yallapp's marketing emails, for the signed-in person's own address. */}
-        <MarketingEmails allowed={await marketingAllowed(await getStore(), me.email)} lang={lang} readOnly={context.staff !== null} look="row" />
+        {/* 114 Yallapp's marketing emails, for the signed-in person's own address. 92.14 Not for a white-labelled agency's clients: 92.13 they get none. */}
+        {brand ? null : <MarketingEmails allowed={await marketingAllowed(await getStore(), me.email)} lang={lang} readOnly={context.staff !== null} look="row" />}
         <AccountDeletion context={context} from="account" done={done} phones={phones} look="row" />
       </KitSettings>
     </KitPage>

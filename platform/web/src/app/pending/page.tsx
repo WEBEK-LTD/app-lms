@@ -9,7 +9,7 @@ import { SignOutButton } from "@/components/sign-out";
 import { btn } from "@/components/ui";
 import { PlanPaymentForm } from "@/components/plan-payment-form";
 import { Notice } from "@/components/ui";
-import { dashboardMessages, knownEnglish, type DashKey } from "@/i18n/dashboard";
+import type { DashKey } from "@/i18n/dashboard";
 import { switchBusinessAction } from "@/app/actions/team";
 import { SubmitButton } from "@/components/form";
 import { richText } from "@/i18n/rich";
@@ -17,7 +17,7 @@ import { contextCan, getAdminRole, getClientContext, getCurrentUser, signInPath,
 import { cardPlanOptions } from "@/lib/billing/card-plans";
 import { getSwitches } from "@/lib/switches";
 import { getStore } from "@/lib/data";
-import { dashboardText } from "@/lib/dashboard-lang";
+import { browserWords, dashboardText, pageHead } from "@/lib/dashboard-lang";
 import { encryptionKey } from "@/lib/env";
 import { getPlans, yallappPlanAccount } from "@/lib/settings/platform";
 import { priceView } from "@/lib/billing/display";
@@ -29,7 +29,8 @@ import { WhatsAppMark } from "@/components/brand-marks";
 import { AccountDeletion } from "@/components/account-deletion";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await dashboardText()).t("overview.pendingTitle"), robots: { index: false } };
+  const text = await dashboardText();
+  return { ...pageHead(text.t("overview.pendingTitle"), text), robots: { index: false } };
 }
 
 /** 56 In the dashboard's language: the signed-in person's choice, else the language cookie, else English. */
@@ -85,7 +86,7 @@ export default async function PendingPage({ searchParams }: PageProps<"/pending"
   );
 
   return (
-    <DashboardI18n lang={lang} messages={dashboardMessages(lang)} knownEnglish={lang === "en" ? {} : knownEnglish()}>
+    <DashboardI18n {...browserWords(text)}>
       <DocumentLang lang={lang} />
       <AuthShell
         footer={false}

@@ -20,7 +20,6 @@ import { AppSwitcher } from "@/components/app-switcher";
 import { SectionSwitch } from "@/components/section-switch";
 import { BusinessSwitcher } from "@/components/business-switcher";
 import { UpdatesBell } from "@/components/updates-bell";
-import { dashboardMessages, knownEnglish } from "@/i18n/dashboard";
 import { appLabel, licensePageName, MAX_APPS_PER_CLIENT } from "@/lib/app/label";
 import { appTypeName, contentNavOf, kindOf, usersLabelOf } from "@/lib/app/kinds";
 import { chatSessionKind } from "@/lib/chat/access";
@@ -32,7 +31,7 @@ import type { DashKey } from "@/i18n/dashboard";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { studioAccountPathFor, studioPathFor } from "@/lib/studio/section";
-import { bellWords, dashboardText } from "@/lib/dashboard-lang";
+import { bellWords, brandHead, browserWords, dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import { ShopSampleProvider } from "@/components/studio/shop-sample";
 import { shopSampleOf } from "@/lib/studio/shop-sample";
@@ -43,6 +42,10 @@ import { siteShopApps } from "@/lib/site-orders/shops";
 import { bellData, readerOf } from "@/lib/updates-view";
 
 export async function generateMetadata(): Promise<Metadata> {
+  return { ...brandHead(await dashboardText()), ...(await frameTitle()) };
+}
+
+async function frameTitle(): Promise<Metadata> {
   const { t } = await dashboardText();
   // 92.8 A white-labelled agency's client: its agency's name on the tab.
   const brand = await currentBrand();
@@ -206,7 +209,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     .filter((group) => group.items.length);
 
   return (
-    <DashboardI18n lang={lang} messages={dashboardMessages(lang)} knownEnglish={lang === "en" ? {} : knownEnglish()}>
+    <DashboardI18n {...browserWords(text)}>
       {/* 175 Studio's samples (the gift checkout's) in the shop's currency, places and today. */}
       <ShopSampleProvider value={shopSampleOf(context.app, context.client, await currentRates(await getStore()), now)}>
       <OurPagesProvider whiteLabel={brand !== null}>
