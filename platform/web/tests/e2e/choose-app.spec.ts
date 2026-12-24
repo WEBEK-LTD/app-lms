@@ -390,7 +390,7 @@ test("Masar Rides started in its look B is the horizon", async () => {
   await expect(own.getByRole("heading", { level: 1, name: "Masar Rides" })).toBeVisible();
   // Look A (the demo) chosen, its picture and name; look B a tap away.
   const looks = own.locator("[data-looks]");
-  await expect(looks.getByRole("heading", { name: "Two looks to start from" })).toBeVisible();
+  await expect(looks.getByRole("heading", { name: "Two templates to start from" })).toBeVisible();
   await expect(looks.locator('[data-look="a"] [aria-current="true"]')).toContainText("Living map");
   await expect(looks.locator('[data-look="a"] img')).toHaveAttribute("src", shown("rides-sig-a-home.png"));
   await expect(looks.locator('[data-look="b"] img')).toHaveAttribute("src", shown("rides-sig-b-home.png"));

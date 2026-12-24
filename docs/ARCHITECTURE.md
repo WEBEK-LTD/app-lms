@@ -4203,7 +4203,9 @@ Where the documentation lives, for whoever brings it up to date next:
   and photos in black and white), `studio-templates` (`lib/studio/sections.ts`,
   `lib/studio/premium-designs.ts` with its seven whole designs,
   `lib/studio/premium-landings.ts` with every landing, the demos, their
-  Signature looks (`lib/studio/demo-designs/`) and /start). A look's home picture is
+  Signature looks (`lib/studio/demo-designs/`) and /start, which shows every
+  template for a whole app under the demo it goes with, read from the registry:
+  `lib/demo/start-templates.ts`, 295). A look's home picture is
   `public/screens/<demo's address>-sig-<a|b>-home.png`; the look B ones are
   in `APP_SCREENS` with their words in the three languages.
 - **Elsewhere**: `docs/*.md`, the plugin's `wp-plugin/yallapp/readme.txt`,

@@ -196,7 +196,8 @@ function TemplateChooser({ text, demo, chosen, adding }: { text: DashboardText; 
         </h2>
         <p className="m-0 text-sm text-[var(--pk-ink2)]">{many ? t("start.looksTextMany") : t("start.looksText")}</p>
       </div>
-      <ul className="m-0 grid list-none grid-cols-2 gap-2.5 p-0">
+      {/* On a phone the name stands under its picture, three in a row when they'd leave one alone in two. */}
+      <ul className={`m-0 grid list-none gap-2.5 p-0 sm:grid-cols-2 ${templates.length % 2 ? "grid-cols-3" : "grid-cols-2"}`}>
         {templates.map((template) => {
           const on = template.id === chosen.id;
           const words = templateWords(text, template);
@@ -208,17 +209,16 @@ function TemplateChooser({ text, demo, chosen, adding }: { text: DashboardText; 
                 {night ? <source srcSet={small(night).srcSet} media="(prefers-color-scheme: dark)" /> : null}
                 <img {...small(templateShot(template))} alt="" className="block h-full w-full object-cover object-top" loading="lazy" />
               </picture>
-              <span className="flex min-w-0 flex-col gap-1">
-                {words.label ? <span className="text-[13px] font-bold text-[var(--pk-ink2)]">{words.label}</span> : null}
-                <span className="text-base font-extrabold break-words">{words.name}</span>
-                <span className="mt-1 flex items-center gap-1 text-[13px] font-bold" style={{ color: on ? "var(--pk-accent-text)" : "var(--pk-ink2)" }}>
+              <span className="flex min-w-0 max-w-full flex-1 flex-col gap-1 max-sm:items-center sm:flex-none">
+                <span className="text-base font-extrabold break-words max-sm:text-[13px] max-sm:leading-snug">{words.name}</span>
+                <span className="mt-1 flex items-center gap-1 text-[13px] font-bold max-sm:mt-auto max-sm:pt-1" style={{ color: on ? "var(--pk-accent-text)" : "var(--pk-ink2)" }}>
                   <Icon name={on ? "check_circle" : "radio_button_unchecked"} size={18} />
-                  {on ? t("start.lookChosen") : t("start.lookChoose")}
+                  <span className="max-sm:sr-only">{on ? t("start.lookChosen") : t("start.lookChoose")}</span>
                 </span>
               </span>
             </>
           );
-          const box = "flex h-full items-center gap-3 rounded-2xl p-2.5 no-underline text-[var(--pk-ink)]";
+          const box = "flex h-full items-center gap-3 rounded-2xl p-2.5 text-[var(--pk-ink)] no-underline max-sm:flex-col max-sm:gap-2 max-sm:px-1.5 max-sm:text-center";
           return (
             <li key={template.id} data-look={template.look ?? undefined} data-template={template.id}>
               {on ? (
