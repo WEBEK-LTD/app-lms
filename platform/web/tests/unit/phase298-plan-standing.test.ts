@@ -312,6 +312,23 @@ describe("298 a coupon's payment renews too, at the full price", () => {
     expect(paid).toEqual([1000, 2000]);
   });
 
+  it("Stripe, with a key that can't make coupons: the lowered period is sold once, and nothing renews it", async () => {
+    const { store, user, client, app } = await ada();
+    const stripe = fakeStripeBilling();
+    stripe.state.noCoupons = true;
+    const logged = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const { payment } = await startPaying({ store, user, client }, STRIPE, stripe.fetcher, { appId: app.id, ...(await half(store, client)) });
+    const session = stripe.state.session!.form;
+    expect([session.get("mode"), session.get("line_items[0][price_data][unit_amount]"), session.get("line_items[0][price_data][recurring][interval]"), session.get("discounts[0][coupon]")]).toEqual(["payment", "1000", null, null]);
+    expect(session.get("payment_intent_data[metadata][reference]")).toBe(`plan-${payment.id}`);
+    // Our log says why, without the key.
+    expect(logged.mock.calls.map((c) => c.join(" ")).join(" ")).toMatch(/can't make coupons.*required permissions/);
+    stripe.pay();
+    expect((await settle({ store }, STRIPE, stripe.fetcher, payment)).kind).toBe("paid");
+    expect(await store.listYallappSubscriptions({ clientId: client.id, limit: 5 })).toEqual([]);
+    expect((await store.listPlanPayments({ clientId: client.id, status: "paid", limit: 10 })).map((p) => p.amountCents)).toEqual([1000]);
+  });
+
   it("PayPal: a first cycle at the coupon's price, and the plan's price after it", async () => {
     const { store, user, client, app } = await ada();
     const paypal = fakePaypalBilling();

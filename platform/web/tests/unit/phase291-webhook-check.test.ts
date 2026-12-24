@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { paypalWebhookCheck, stripeWebhookCheck } from "@/lib/billing/webhook-check";
+import { paypalWebhookCheck, stripeCouponsMissing, stripeWebhookCheck } from "@/lib/billing/webhook-check";
 import { YALLAPP_PAYPAL_EVENTS } from "@/lib/payments/paypal-subscriptions";
 import { YALLAPP_STRIPE_EVENTS } from "@/lib/payments/stripe-subscriptions";
 
@@ -51,6 +51,19 @@ describe("Yallapp's own webhook in Stripe", () => {
     expect(await check([], 403)).toBeNull();
     expect(await check([], 500)).toBeNull();
     expect(await stripeWebhookCheck(LIVE, URL_STRIPE, { fetcher: down })).toBeNull();
+  });
+});
+
+describe("298 whether the Stripe key may make coupons", () => {
+  const missing = (status: number, json: unknown = {}) => stripeCouponsMissing(LIVE, { fetcher: answers({ "GET /v1/coupons": { status, json } }) });
+
+  it("says what to change for a restricted key, and nothing otherwise", async () => {
+    expect(await missing(403, { error: { message: "The provided key does not have the required permissions for this endpoint." } })).toBe(
+      "This restricted key can't make coupons in Stripe, so a plan paid with a coupon won't renew on its own: give the key Coupons: Write there.",
+    );
+    expect(await missing(200, { object: "list", data: [] })).toBeNull();
+    expect(await missing(500)).toBeNull();
+    expect(await stripeCouponsMissing(LIVE, { fetcher: down })).toBeNull();
   });
 });
 

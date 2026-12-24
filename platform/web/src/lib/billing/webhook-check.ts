@@ -1,6 +1,6 @@
 import { paypalRequest, PaypalError, type PaypalKeys } from "../payments/paypal";
 import { YALLAPP_PAYPAL_EVENTS } from "../payments/paypal-subscriptions";
-import { listStripeWebhookEndpoints, StripeError, type StripeKeys } from "../payments/stripe";
+import { listStripeWebhookEndpoints, probeStripeCoupons, StripeError, type StripeKeys } from "../payments/stripe";
 import { YALLAPP_STRIPE_EVENTS } from "../payments/stripe-subscriptions";
 
 /**
@@ -48,6 +48,21 @@ export async function stripeWebhookCheck(keys: StripeKeys, url: string, options:
   const missing = on.map((endpoint) => missingFrom(endpoint.events, YALLAPP_STRIPE_EVENTS)).sort((a, b) => a.length - b.length)[0]!;
   if (missing.length) return { ok: false, text: `The webhook endpoint in Stripe doesn't send ${listed(missing)}: add ${missing.length > 1 ? "them" : "it"} there.` };
   return { ok: true, text: `Stripe's webhook endpoint is on, with its ${YALLAPP_STRIPE_EVENTS.length} events.` };
+}
+
+/**
+ * 298 What to change in Stripe when the key saved may not make coupons (a
+ * restricted one): a plan paid with a coupon then covers one period and
+ * doesn't renew on its own. Null when it may, or when Stripe can't say.
+ */
+export async function stripeCouponsMissing(keys: StripeKeys, options: Options = {}): Promise<string | null> {
+  try {
+    const coupons = await probeStripeCoupons(keys, options);
+    return coupons.kind === "forbidden" ? "This restricted key can't make coupons in Stripe, so a plan paid with a coupon won't renew on its own: give the key Coupons: Write there." : null;
+  } catch (e) {
+    if (e instanceof StripeError) return null;
+    throw e;
+  }
 }
 
 /** The webhook saved for Yallapp's own PayPal app, read by its ID (GET /v1/notifications/webhooks/{id}). */

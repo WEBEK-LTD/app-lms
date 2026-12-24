@@ -75,6 +75,8 @@ export function fakeStripeBilling() {
     invoices: new Map<string, FakeInvoice>(),
     /** Every call answers 500, as when Stripe has a problem. */
     down: false,
+    /** 298 A restricted key without "Coupons: Write": Stripe answers 403. */
+    noCoupons: false,
   };
   const customerOf = (id: string) => `cus_${id.split("_")[1]}`;
   const subscriptionJson = (id: string, s: FakeSubscription) => ({
@@ -106,6 +108,7 @@ export function fakeStripeBilling() {
   const totalOf = (form: URLSearchParams) => Number(form.get("line_items[0][price_data][unit_amount]")) - Number(coupons.get(form.get("discounts[0][coupon]") ?? "")?.get("amount_off") ?? 0);
   const answer = (r: FakeRequest): FakeAnswer => {
     if (state.down) return { status: 500, json: { error: { message: "Stripe has a problem" } } };
+    if (r.path.startsWith("/v1/coupons") && state.noCoupons) return { status: 403, json: { error: { type: "invalid_request_error", message: "The provided key 'rk_live_*********abcd' does not have the required permissions for this endpoint." } } };
     if (r.method === "POST" && r.path === "/v1/coupons") {
       const id = `co_${coupons.size + 1}`;
       coupons.set(id, new URLSearchParams(r.body));

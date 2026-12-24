@@ -282,9 +282,10 @@ export interface StripeSessionStarted {
  * 298 What the first period costs less than the ones after it, as a coupon
  * at Stripe that takes it off once: made for this one payment, used once, and
  * over a day after its page. Checkout then shows both prices, and Stripe
- * charges each renewal in full by itself.
+ * charges each renewal in full by itself. Null when the key may not make one:
+ * a restricted key needs "Coupons: Write" of its own beside Checkout's.
  */
-async function firstPeriodDiscount(keys: StripeKeys, request: { off: number; currency: string; coupon: string; reference: string; until: Date; key: string }, options: Options): Promise<string> {
+async function firstPeriodDiscount(keys: StripeKeys, request: { off: number; currency: string; coupon: string; reference: string; until: Date; key: string }, options: Options): Promise<string | null> {
   const { status, json } = await call(
     keys,
     "POST",
@@ -300,6 +301,10 @@ async function firstPeriodDiscount(keys: StripeKeys, request: { off: number; cur
     },
     { ...options, idempotencyKey: request.key },
   );
+  if (status === 403) {
+    console.error("[stripe] this key can't make coupons, so the payment covers its first period only", request.reference, errorOf(json, "HTTP 403"));
+    return null;
+  }
   const id = text(json?.id);
   if (status >= 400 || !id) throw new StripeError(errorOf(json, "Stripe couldn't start the payment."));
   return id;
@@ -317,15 +322,17 @@ export async function createStripeSession(keys: StripeKeys, request: StripeSessi
   if (unitAmount === null) throw new StripeError(`Stripe doesn't take this amount in ${request.currency.toUpperCase()}.`);
   const least = stripeMinimumCents(request.currency);
   if (least !== null && request.amountCents < least) throw new StripeError(`Stripe takes payments of at least ${(least / 100).toFixed(currencyDigits(request.currency))} ${request.currency.toUpperCase()}.`, { tooSmall: true });
-  const recurring = request.recurring ?? null;
-  if (recurring && (recurring.intervalCount < 1 || (recurring.interval === "year" ? recurring.intervalCount > 3 : recurring.intervalCount > 36))) {
+  const every = request.recurring ?? null;
+  if (every && (every.intervalCount < 1 || (every.interval === "year" ? every.intervalCount > 3 : every.intervalCount > 36))) {
     throw new StripeError("Stripe renews a subscription at most every 3 years.");
   }
   // 298 Lowered for its first period: the line is what each period costs, and a coupon takes the rest off once.
-  const after = recurring?.after && recurring.after.amountCents > request.amountCents ? recurring.after : null;
-  const each = after ? stripeAmount(after.amountCents, request.currency) : unitAmount;
-  if (each === null) throw new StripeError(`Stripe doesn't take this amount in ${request.currency.toUpperCase()}.`);
-  const discount = after ? await firstPeriodDiscount(keys, { off: each - unitAmount, currency: request.currency, coupon: after.coupon, reference: request.reference, until: expiresAt, key: `${request.reference}-${now}-coupon` }, options) : null;
+  const after = every?.after && every.after.amountCents > request.amountCents ? every.after : null;
+  const full = after ? stripeAmount(after.amountCents, request.currency) : unitAmount;
+  if (full === null) throw new StripeError(`Stripe doesn't take this amount in ${request.currency.toUpperCase()}.`);
+  const discount = after ? await firstPeriodDiscount(keys, { off: full - unitAmount, currency: request.currency, coupon: after.coupon, reference: request.reference, until: expiresAt, key: `${request.reference}-${now}-coupon` }, options) : null;
+  // No coupon to be had: the lowered period is sold on its own, never renewed at a price Stripe's page doesn't show.
+  const recurring = after && !discount ? null : every;
   const { status, json } = await openCheckoutSession(
     keys,
     {
@@ -344,7 +351,7 @@ export async function createStripeSession(keys: StripeKeys, request: StripeSessi
           quantity: 1,
           price_data: {
             currency: request.currency.toLowerCase(),
-            unit_amount: each,
+            unit_amount: discount ? full : unitAmount,
             product_data: { name: request.description.slice(0, 250) || request.reference },
             ...(recurring ? { recurring: { interval: recurring.interval, interval_count: recurring.intervalCount } } : {}),
           },
@@ -553,6 +560,12 @@ export function thinStripeEvent(event: Record<string, unknown>): boolean {
 
 /** 291.15 What a thin event is answered (400): Stripe shows it beside the event it couldn't deliver. */
 export const THIN_EVENT_REFUSED = { error: "thin_payload", message: "This endpoint sends Thin events, which don't hold the payment. Add it again in Stripe with the payload style Snapshot." } as const;
+
+/** 298 Whether the key may use Stripe's coupons (GET /v1/coupons), which a coupon on a renewing plan needs: a restricted key may not. */
+export async function probeStripeCoupons(keys: StripeKeys, options: Options = {}): Promise<StripeProbe<true>> {
+  const { status, json } = await call(keys, "GET", "/v1/coupons?limit=1", undefined, options);
+  return probeOf(status, json, () => true as const);
+}
 
 /** The account's webhook endpoints in the key's mode (GET /v1/webhook_endpoints). */
 export async function listStripeWebhookEndpoints(keys: StripeKeys, options: Options = {}): Promise<StripeProbe<StripeWebhookEndpoint[]>> {
