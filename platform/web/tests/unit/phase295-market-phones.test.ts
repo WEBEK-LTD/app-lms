@@ -271,7 +271,7 @@ describe("295.9 a designer's template", () => {
   }, 60_000);
 
   it("the words a price list says are the phone's language's, and the editor's notes stay in the editor", async () => {
-    const page = pageOf([node({ type: "pricing", entries: [{ title: "Basic", price_cents: 100_00, highlight: true }, { title: "Empty" }] }), node({ type: "timeline", timeline: { source: "latest_order" }, entries: [{ title: "Sent" }, { title: "Arrived" }] })]);
+    const page = pageOf([node({ type: "pricing", entries: [{ title: "Basic", price: 100_00, highlight: true }, { title: "Empty" }] }), node({ type: "timeline", timeline: { source: "latest_order" }, entries: [{ title: "Sent" }, { title: "Arrived" }] })]);
     const view = designersView(page, "ar");
     const phones = await phonesFor([{ views: [view] }], NOW);
     const html = draw(phones, view);
