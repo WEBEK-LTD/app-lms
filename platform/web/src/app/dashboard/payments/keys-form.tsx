@@ -298,7 +298,7 @@ export function PaymentKeysForm({ provider, sandbox, merchantId = "", clientId =
               <span className="inline-flex items-center gap-1">
                 <Icon name="sensors" size={16} className={receipt?.failedAt && (!receipt.at || receipt.failedAt >= receipt.at) ? "text-danger" : receipt?.at ? "text-success" : "text-(--sp-muted)"} />
                 {receipt?.failedAt && (!receipt.at || receipt.failedAt >= receipt.at)
-                  ? t("gateways.webhookRefused", { at: when(lang, receipt.failedAt) })
+                  ? t(receipt.failure === "thin" ? "gateways.webhookThin" : "gateways.webhookRefused", { at: when(lang, receipt.failedAt) })
                   : receipt?.at
                     ? t("gateways.webhookWorking", { at: when(lang, receipt.at) })
                     : t("gateways.webhookWaiting")}

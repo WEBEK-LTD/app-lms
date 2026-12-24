@@ -158,14 +158,32 @@ export function billingMethods(billing: Pick<YallappBillingSetting, "planProvide
   return METHOD_ORDER.filter((m) => chosen.includes(m));
 }
 
-/** 52 Yallapp's own billing: the gateway for its plans and add-ons (Kashier until set) and the pound-to-dollar rate (none until set). */
+const aRate = (value: unknown): number | null => (typeof value === "number" && Number.isFinite(value) && value > 0 ? value : null);
+
+/**
+ * 291.16 Pounds for one dollar on the day's table (lib/money/rates.ts), the
+ * team's override of it first: what a price saved with pounds only is worth
+ * in dollars while the team's own rate is empty. Null before the first table.
+ */
+export function poundsOfTheDay(settings: Map<PlatformSettingKey, PlatformSetting>): number | null {
+  const overrides = settings.get("rateOverrides") as PlatformSetting<"rateOverrides"> | undefined;
+  const table = settings.get("exchangeRates") as PlatformSetting<"exchangeRates"> | undefined;
+  return aRate(overrides?.value.rates?.EGP) ?? aRate(table?.value.rates?.EGP);
+}
+
+/**
+ * 52 Yallapp's own billing: the gateway for its plans and add-ons (Kashier
+ * until set) and the pound-to-dollar rate: the team's own, 291.16 or the
+ * day's when they left it empty. Without one, a price saved with pounds only
+ * showed in pounds to everyone and couldn't be paid through Stripe or PayPal.
+ */
 export async function yallappBilling(store: DataStore, options: { fresh?: boolean } = {}): Promise<YallappBillingSetting> {
-  const saved = (await platformSetting(store, "billing", options))?.value;
-  const rate = saved?.egpPerUsd;
+  const settings = await platformSettings(store, options);
+  const saved = (settings.get("billing") as PlatformSetting<"billing"> | undefined)?.value;
   const planProvider = saved && isYallappLocalProvider(saved.planProvider) ? saved.planProvider : "kashier";
   return {
     planProvider,
-    egpPerUsd: typeof rate === "number" && Number.isFinite(rate) && rate > 0 ? rate : null,
+    egpPerUsd: aRate(saved?.egpPerUsd) ?? poundsOfTheDay(settings),
     // 291.3 Only gateways Yallapp has: Stripe, PayPal and the local one chosen above.
     methods: billingMethods({ planProvider, methods: Array.isArray(saved?.methods) ? saved.methods.filter(isYallappProvider) : undefined }),
   };
