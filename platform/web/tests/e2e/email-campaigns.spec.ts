@@ -121,7 +121,7 @@ test("sends it; the email unsubscribes in one click", async () => {
   expect(mail!.subject).toBe("Welcome to Yallapp, Nour");
   expect(mail!.headers!["List-Unsubscribe-Post"]).toBe("List-Unsubscribe=One-Click");
   expect(mail!.headers!["List-Unsubscribe"]).toMatch(/\/api\/mail\/unsubscribe\//);
-  expect(mail!.text).toContain(`Yallapp · ${companyLine("en")}`);
+  expect(mail!.text).toContain(companyLine("en"));
   await admin.reload();
   await expect(admin.getByTestId("recipients")).toContainText(client.email);
   const link = /href="([^"]*\/unsubscribe\/[^"]+)"/.exec(mail!.html!)![1]!;

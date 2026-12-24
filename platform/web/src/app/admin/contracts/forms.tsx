@@ -10,7 +10,7 @@ import { keepChoice } from "@/lib/keep-choice";
 const area = "min-h-[96px] w-full rounded-[10px] border border-line-strong bg-white px-3 py-2 text-sm leading-relaxed";
 const select = "h-10 w-full rounded-[10px] border border-line-strong bg-white px-2 text-sm";
 
-/** 252 Yallapp's own side of its contracts: saved in the database, never in the code. */
+/** 252 Yallapp's own side of its contracts, saved in the database; 292 the company's details (lib/company.ts) until then. */
 export function ContractPartyForm({ saved }: { saved: { name: string; registration: string; address: string; email: string } }) {
   const [state, action] = useActionState(saveContractPartyAction, initialFormState);
   const v = state.values ?? saved;

@@ -148,7 +148,7 @@ test("a client outside Egypt sees dollars, pays EGP 1,500 on Kashier and gets a 
   await expect(receipt).toContainText(/Amount charged\s*EGP\s1,500\.00/);
   await expect(receipt).toContainText("About $30.00. Your bank may have converted the charge at its own rate.");
   await expect(receipt).toContainText("Card, through Kashier");
-  await expect(receipt).toContainText(`${LEGAL_COMPANY.name} (Yallapp), company number ${LEGAL_COMPANY.number}`);
+  await expect(receipt).toContainText(`${LEGAL_COMPANY.name}, company number ${LEGAL_COMPANY.number}`);
   await own.close();
 
   await admin.goto("/admin/payments");

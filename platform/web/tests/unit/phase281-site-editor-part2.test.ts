@@ -122,18 +122,19 @@ describe("281 the header and footer as documents", () => {
 
 describe("281 the pages with the header and footer", () => {
   // Each page's HTML with nothing published, as it was before part 2 (the same mocks and day); the home page's are part 1's.
+  // 292 Taken again on 24 December 2026: the company under the footer is their only change.
   const BEFORE: Record<string, string> = {
-    "home-en": "eeb8aac82ca411fe34ce6d73d5b814678523e64824da0ed26596672192a85135",
-    "home-ar": "76bbe3a0cab5ca71349ca070282d3580171139c4bc2d2ad11f346ed88bd4f81d",
-    "home-tr": "67e40824d8eddcb27ac8b956c6c05bcdbb119e90a3fe089ae251cb9b632aa564",
-    "features-en": "853840d796fada48a8a1eca20a38e6ea66402bc871b008f18c9b6f1bd58c9858",
-    "features-ar": "d4c0ebecea9f67f310a87d55d12aa86b4797851733d1cbfff6578ff33647d355",
-    "features-tr": "37c16594f3133159f1fb201ed2c24567834148afcb038bdbbc1323d9ce307171",
-    "faq-en": "f8b807eb8e40c3987b2998af485acb7a21496dc3f1e9c2541f83187ac77068f8",
-    "faq-ar": "3d4c622eca84802e3a57b2ff61bf76677e21f14c8b48e50c6b488ec55e2c8759",
-    "faq-tr": "45596dda7113b5bfba5cf0d95f6478f4c575b6c1540f266349a67f888f48c2ea",
+    "home-en": "f2d240bdffc9d9f0695f6ced2ccd74ae105eca93281ee74009863b7d98f4c49f",
+    "home-ar": "ac1a9245f5d24bfd8b80087f43e640b5b6021103ae9a8f4983bb1405720efa0a",
+    "home-tr": "81d35ebdfdca24270c17772f2e39b4d9de7dabe34717c567767b2f4cae8417c9",
+    "features-en": "68c4538e7195ca2a729de2784953c4c7724ad0e7a7dbbbfc7aae22909616d13a",
+    "features-ar": "a7b1840482efd6a8a731797608a3fec38324e7e2500b95f3182babbbc475938b",
+    "features-tr": "afeee0fda612f0cc5c0765be633b2e7235d51973765289ff1858984289211acc",
+    "faq-en": "2403c50202eedcc1f28f468b74acfc4e8444c82fa6f78f7f8b0d8579363898b0",
+    "faq-ar": "3f24fb8c077021ed6a90217a21068d07808eae81141a38f42d366c7255710198",
+    "faq-tr": "377bde8970eb7800c7fdb96f982ecb6dacbd108918f6ea6c6fdc659b8b306af2",
     // The root's "page not found": the short footer.
-    notFound: "5ea1be16748b81442bba72033753f018f6f39f22dca1a7b2e4033909f39ad7e9",
+    notFound: "1b07c0034bc745fc9046760ad0095e842bf1733106a522c835c305c6c368bea0",
   };
   const pages = async () => {
     const out: Record<string, string> = {};

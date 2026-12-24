@@ -225,7 +225,7 @@ describe("52 plans and payments", () => {
     const rows = Object.fromEntries(planReceiptRows({ payment: paid, planName: "Growth", appName: "Nile Academy", billedTo: { name: "Mona", email: "mona@example.com" }, paidOn: "12 Oct 2026" }));
     expect(rows).toMatchObject({
       Receipt: receiptNumber(paid),
-      "Issued by": `${LEGAL_COMPANY.name} (Yallapp), company number ${LEGAL_COMPANY.number}, ${LEGAL_COMPANY.office}`,
+      "Issued by": `${LEGAL_COMPANY.name}, company number ${LEGAL_COMPANY.number}, ${LEGAL_COMPANY.office}`,
       Plan: "Growth, 1 year",
       "Amount charged": nbsp("EGP 1,500.00"),
       "Price shown": "About $30.00. Your bank may have converted the charge at its own rate.",

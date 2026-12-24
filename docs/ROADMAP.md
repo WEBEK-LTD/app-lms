@@ -5977,7 +5977,7 @@ The owner's decision (21 Dec 2026): Yallapp is paid through Stripe (and PayPal),
 
 ## Phase 292: The company that runs Yallapp
 
-The owner's decision (24 Dec 2026): Yallapp's company is now registered in the United Kingdom (company number 17652807, registered office at 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF); it takes the payments and answers for everything legal. This replaces Phase 32's "Cairo, Egypt" and no registration details, for legal matters: the contact page, llms.txt and the search engines' data still say the team is in Cairo. The company named on the site before Phase 32 was another one, and stays off it.
+The owner's decision (24 Dec 2026): Yallapp's company is now registered in the United Kingdom (YALLAPP LTD, company number 17652807, registered office at 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF); it takes the payments and answers for everything legal. This replaces Phase 32's "Cairo, Egypt" and no registration details, for legal matters: the contact page, llms.txt and the search engines' data still say the team is in Cairo. The company named on the site before Phase 32 was another one, and stays off it.
 
 | Done | What | Tests |
 | --- | --- | --- |
@@ -5986,5 +5986,5 @@ The owner's decision (24 Dec 2026): Yallapp's company is now registered in the U
 | [x] | 292.3 The website's footer: "© 2026 Yallapp" and a line with the company, its number and registered office, in each language, on the missing pages too | `phase281-site-editor-part2.test.ts`, `public.spec.ts` |
 | [x] | 292.4 Receipts of plans and add-ons (the PDF in three languages and the dashboard's page): the company under Yallapp's name, then the lines the team adds in Settings › Invoices | `receipts-pdf.test.ts`, `yallapp-prices.test.ts`, `yallapp-prices.spec.ts` |
 | [x] | 292.5 Yallapp's emails: the signature of every email to clients, and the end of every email campaign, which the team can't remove | `email-templates.test.ts`, `mailing.test.ts`, `email-campaigns.spec.ts` |
-| [x] | 292.6 Contracts: Admin › Contracts › Yallapp's details starts filled in with the company; nothing is sent to clients before the team saves it | `phase252-contracts.test.ts` |
+| [x] | 292.6 Contracts: Admin › Contracts › Yallapp's details starts filled in with the company; nothing is sent to clients before the team saves it | `phase252-contracts.spec.ts` |
 | [ ] | 292.7 A lawyer's reading of the three legal pages, and whether the terms should name a law and a court (they name none, Phase 32.5) | — |

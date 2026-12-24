@@ -23,7 +23,7 @@ export const PRIVACY: LegalDefault = {
   updated: LEGAL_UPDATED,
   body: `## 1. Who we are
 
-Yallapp is run by @@COMPANY@@, a company registered in England and Wales under company number 17652807, with its registered office at 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. @@COMPANY@@ is the data controller for the personal data described here. We follow the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018. We work with businesses in many countries, so we also follow the other data protection laws that apply to the data we handle, such as the EU General Data Protection Regulation (GDPR), the Turkish Personal Data Protection Law No. 6698 (KVKK) and Egypt's Personal Data Protection Law (Law No. 151 of 2020). Contact: [{{contact_email}}](mailto:{{contact_email}}).
+Yallapp is run by YALLAPP LTD, a company registered in England and Wales under company number 17652807, with its registered office at 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. YALLAPP LTD is the data controller for the personal data described here. We follow the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018. We work with businesses in many countries, so we also follow the other data protection laws that apply to the data we handle, such as the EU General Data Protection Regulation (GDPR), the Turkish Personal Data Protection Law No. 6698 (KVKK) and Egypt's Personal Data Protection Law (Law No. 151 of 2020). Contact: [{{contact_email}}](mailto:{{contact_email}}).
 
 Yallapp Community, our public community for app makers at community.yallapp.com.tr, has its own accounts and its own privacy policy: [community.yallapp.com.tr/privacy](https://community.yallapp.com.tr/privacy).
 
@@ -113,7 +113,7 @@ export const TERMS: LegalDefault = {
   updated: LEGAL_UPDATED,
   body: `## 1. About these terms
 
-These terms cover your use of Yallapp: the website at yallapp.com.tr, the client dashboard, the Yallapp WordPress plugin and the mobile apps we build for you. Yallapp is run by @@COMPANY@@, a company registered in England and Wales under company number 17652807, with its registered office at 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. In these terms, “we” and “us” mean @@COMPANY@@. By creating an account, you agree to these terms.
+These terms cover your use of Yallapp: the website at yallapp.com.tr, the client dashboard, the Yallapp WordPress plugin and the mobile apps we build for you. Yallapp is run by YALLAPP LTD, a company registered in England and Wales under company number 17652807, with its registered office at 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. In these terms, “we” and “us” mean YALLAPP LTD. By creating an account, you agree to these terms.
 
 ## 2. Who Yallapp is for
 
@@ -187,7 +187,7 @@ We work with businesses in many countries. If you disagree with something we did
 
 ## 18. Contact
 
-@@COMPANY@@ (Yallapp), 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. Email: [{{contact_email}}](mailto:{{contact_email}}) · WhatsApp: [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (in Egypt), [{{contact_whatsapp}}]({{contact_whatsapp_url}}) (outside Egypt)
+YALLAPP LTD, 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. Email: [{{contact_email}}](mailto:{{contact_email}}) · WhatsApp: [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (in Egypt), [{{contact_whatsapp}}]({{contact_whatsapp_url}}) (outside Egypt)
 `,
 };
 
@@ -198,7 +198,7 @@ export const REFUND: LegalDefault = {
   updated: LEGAL_UPDATED,
   body: `## 1. How payments work
 
-You pay for Yallapp plans in your dashboard in US dollars, by card through Stripe or with PayPal, to @@COMPANY@@, the company that runs Yallapp. You can also pay as arranged with our team. A plan paid by card, and a monthly or yearly plan paid with PayPal, renews on its own at the end of each period until you stop renewing; every other payment covers one period, and a lifetime plan is paid once.
+You pay for Yallapp plans in your dashboard in US dollars, by card through Stripe or with PayPal, to YALLAPP LTD, the company that runs Yallapp. You can also pay as arranged with our team. A plan paid by card, and a monthly or yearly plan paid with PayPal, renews on its own at the end of each period until you stop renewing; every other payment covers one period, and a lifetime plan is paid once.
 
 ## 2. Cancel within 3 days
 

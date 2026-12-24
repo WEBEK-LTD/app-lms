@@ -120,7 +120,7 @@ describe("32 the company details", () => {
     expect(TERMS.body).toContain("within 30 days");
     expect(TERMS.body).toContain("including consumer and data protection rights");
     expect(TERMS.body).not.toMatch(/governed by the laws of/);
-    expect(TERMS.body).toContain(`${LEGAL_COMPANY.name} (Yallapp), ${LEGAL_COMPANY.office}. Email: [{{contact_email}}](mailto:{{contact_email}})`);
+    expect(TERMS.body).toContain(`${LEGAL_COMPANY.name}, ${LEGAL_COMPANY.office}. Email: [{{contact_email}}](mailto:{{contact_email}})`);
   });
 });
 

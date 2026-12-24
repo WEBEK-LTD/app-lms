@@ -1,4 +1,4 @@
-import { COMPANY, LEGAL_COMPANY } from "../company";
+import { LEGAL_COMPANY } from "../company";
 import { yallaItemName } from "../yalla/types";
 import type { CouponRedemption, PlanPayment } from "../data/types";
 import { PROVIDER_NAME } from "../payments/provider";
@@ -50,7 +50,7 @@ export function planReceiptRows(input: {
   const rows: [string, string][] = [
     ["Receipt", receiptNumber(payment)],
     ["Date", input.paidOn],
-    ["Issued by", `${LEGAL_COMPANY.name} (${COMPANY.name}), company number ${LEGAL_COMPANY.number}, ${LEGAL_COMPANY.office}`],
+    ["Issued by", `${LEGAL_COMPANY.name}, company number ${LEGAL_COMPANY.number}, ${LEGAL_COMPANY.office}`],
     ["Billed to", `${input.billedTo.name} (${input.billedTo.email})`],
     ["App", input.appName],
   ];

@@ -179,7 +179,7 @@ describe("114 renderer", () => {
     expect(html).toContain("<!--[if mso]>");
     // The unsubscribe line and the company that runs Yallapp, always.
     expect(html).toContain("{{unsubscribe_link}}");
-    expect(html).toContain(`Yallapp · ${companyLine("en")}`);
+    expect(html).toContain(companyLine("en"));
     // No external stylesheet or script.
     expect(html).not.toMatch(/<script|<link /i);
     // An empty picture isn't sent (only the builder shows a placeholder).
@@ -439,7 +439,7 @@ describe("114 campaigns", () => {
     expect(built.mail.html).toContain(`href="${BASE}/unsubscribe/${token}"`);
     expect(built.mail.text).toContain("read (https://a.test/x)");
     expect(built.mail.text).toContain(`${BASE}/unsubscribe/${token}`);
-    expect(built.mail.text).toContain(`Yallapp · ${companyLine("en")}`);
+    expect(built.mail.text).toContain(companyLine("en"));
     const quiet = buildRecipientMail({ ...c, track: false }, { id: 5, email: "mona@a.test", lang: "en" }, {}, { baseUrl: BASE, secret: SECRET })!;
     expect(quiet.mail.html).not.toContain("/api/mail/click/");
     expect(quiet.mail.html).not.toContain("/api/mail/open/");

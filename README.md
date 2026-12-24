@@ -14,7 +14,7 @@ the regular Starter, Growth, Pro and Business. The website shows it at
 `/yallapp-studio`, its demo at `/demo/studio`, and its plans apart on
 `/pricing`.
 
-Yallapp is run by @@COMPANY@@, registered in England and Wales (company
+Yallapp is run by YALLAPP LTD, registered in England and Wales (company
 number 17652807, `src/lib/company.ts`). The team works from Cairo, Egypt.
 Website: [yallapp.com.tr](https://yallapp.com.tr)
 

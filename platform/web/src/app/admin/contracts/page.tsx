@@ -85,7 +85,7 @@ export default async function ContractsPage({ searchParams }: PageProps<"/admin/
 
       {!partyReady(party) ? (
         <p role="status" className="m-0 rounded-xl bg-warn-bg px-4 py-3 text-sm font-semibold text-warn">
-          Save Yallapp&apos;s legal name and registration below before sending a contract. They are kept in the database, never in the code.
+          Read Yallapp&apos;s details below, which start with the company&apos;s, and save them before sending a contract. No contract goes out until then.
         </p>
       ) : null}
 

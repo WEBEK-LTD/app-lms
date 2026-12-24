@@ -369,12 +369,12 @@ const LEGAL: Record<MailLang, { why: string; unsubscribe: string }> = {
 export function legalFooterHtml(lang: MailLang, dir: Dir, unsubscribeUrl: string, theme: MailTheme = BRAND_THEME): string {
   const t = LEGAL[lang];
   const font = fontStack(theme.font, dir);
-  return `<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="max-width:${theme.width}px;margin:0 auto;"><tr><td class="ya-px" dir="${dir}" style="padding:22px 32px 36px 32px;text-align:center;font-family:${font};font-size:12px;line-height:1.7;color:#7A768C;"><span class="ya-legal">${escapeHtml(t.why)}</span><br /><a href="${attr(unsubscribeUrl)}" target="_blank" rel="noopener noreferrer" class="ya-legal" style="color:#7A768C;text-decoration:underline;">${escapeHtml(t.unsubscribe)}</a><br /><span class="ya-legal">${COMPANY.name} · ${ltrSpans(escapeHtml(companyLine(lang)))}</span></td></tr></table>`;
+  return `<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="max-width:${theme.width}px;margin:0 auto;"><tr><td class="ya-px" dir="${dir}" style="padding:22px 32px 36px 32px;text-align:center;font-family:${font};font-size:12px;line-height:1.7;color:#7A768C;"><span class="ya-legal">${escapeHtml(t.why)}</span><br /><a href="${attr(unsubscribeUrl)}" target="_blank" rel="noopener noreferrer" class="ya-legal" style="color:#7A768C;text-decoration:underline;">${escapeHtml(t.unsubscribe)}</a><br /><span class="ya-legal">${ltrSpans(escapeHtml(companyLine(lang)))}</span></td></tr></table>`;
 }
 
 export function legalFooterText(lang: MailLang, unsubscribeUrl: string): string {
   const t = LEGAL[lang];
-  return `${t.why}\n${t.unsubscribe}: ${unsubscribeUrl}\n${COMPANY.name} · ${companyLine(lang)}`;
+  return `${t.why}\n${t.unsubscribe}: ${unsubscribeUrl}\n${companyLine(lang)}`;
 }
 
 function preheader(text: string): string {

@@ -2,6 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, test, type Browser, type Page } from "@playwright/test";
 import { E2E } from "../../playwright.config";
+import { LEGAL_COMPANY } from "../../src/lib/company";
 
 /**
  * Roadmap 252: contracts. The team saves Yallapp's details, makes a draft
@@ -87,8 +88,12 @@ test("a client signs up, and the team saves Yallapp's details and makes a draft 
 
   await admin.goto("/admin/contracts");
   await expect(admin.getByRole("heading", { name: "Contracts", level: 1 })).toBeVisible();
-  await expect(admin.getByText("Save Yallapp's legal name and registration below")).toBeVisible();
+  await expect(admin.getByText("Read Yallapp's details below, which start with the company's, and save them before sending a contract.")).toBeVisible();
   const party = admin.getByRole("form", { name: "Yallapp's contract details" });
+  // 292 The company that runs Yallapp, until the team saves the details.
+  await expect(party.getByLabel("Legal name")).toHaveValue(LEGAL_COMPANY.name);
+  await expect(party.getByLabel("Registration (trade register, tax number)")).toHaveValue(`Registered in England and Wales, company number ${LEGAL_COMPANY.number}`);
+  await expect(party.getByLabel("Address")).toHaveValue(LEGAL_COMPANY.office);
   await party.getByLabel("Legal name").fill("Yallapp Test Company");
   await party.getByLabel("Registration (trade register, tax number)").fill("Test register 000000");
   await party.getByLabel("Address").fill("Test street 1, Cairo");

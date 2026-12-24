@@ -7,7 +7,7 @@ export const TR_LEGAL: Partial<Record<"privacy" | "terms" | "refund", LegalTrans
     updated: "24 Aralık 2026",
     body: `## 1. Biz kimiz
 
-Yallapp, İngiltere ve Galler'de 17652807 şirket numarasıyla kayıtlı @@COMPANY@@ tarafından işletilir; şirketin kayıtlı adresi 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. @@COMPANY@@, burada açıklanan kişisel verilerin veri sorumlusudur. Birleşik Krallık Genel Veri Koruma Tüzüğü'ne (UK GDPR) ve 2018 tarihli Veri Koruma Yasası'na (Data Protection Act 2018) uyuyoruz. Pek çok ülkede işletmelerle çalışıyoruz; bu yüzden işlediğimiz verilere uygulanan diğer veri koruma yasalarına da uyuyoruz: örneğin AB Genel Veri Koruma Tüzüğü (GDPR), 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve Mısır Kişisel Verilerin Korunması Kanunu (2020 tarihli 151 sayılı Kanun). İletişim: [{{contact_email}}](mailto:{{contact_email}}).
+Yallapp, İngiltere ve Galler'de 17652807 şirket numarasıyla kayıtlı YALLAPP LTD tarafından işletilir; şirketin kayıtlı adresi 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. YALLAPP LTD, burada açıklanan kişisel verilerin veri sorumlusudur. Birleşik Krallık Genel Veri Koruma Tüzüğü'ne (UK GDPR) ve 2018 tarihli Veri Koruma Yasası'na (Data Protection Act 2018) uyuyoruz. Pek çok ülkede işletmelerle çalışıyoruz; bu yüzden işlediğimiz verilere uygulanan diğer veri koruma yasalarına da uyuyoruz: örneğin AB Genel Veri Koruma Tüzüğü (GDPR), 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve Mısır Kişisel Verilerin Korunması Kanunu (2020 tarihli 151 sayılı Kanun). İletişim: [{{contact_email}}](mailto:{{contact_email}}).
 
 Uygulama yapımcıları için herkese açık topluluğumuz Yallapp Community'nin (community.yallapp.com.tr) kendi hesapları ve kendi gizlilik politikası vardır: [community.yallapp.com.tr/privacy](https://community.yallapp.com.tr/privacy).
 
@@ -94,7 +94,7 @@ Değişiklikleri burada yayınlar, önemli olanlar hakkında size e-posta gönde
     updated: "24 Aralık 2026",
     body: `## 1. Bu koşullar hakkında
 
-Bu koşullar Yallapp'i kullanımınızı kapsar: yallapp.com.tr'deki web sitesi, müşteri paneli, Yallapp WordPress eklentisi ve sizin için derlediğimiz mobil uygulamalar. Yallapp, İngiltere ve Galler'de 17652807 şirket numarasıyla kayıtlı @@COMPANY@@ tarafından işletilir; şirketin kayıtlı adresi 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. Bu koşullarda "biz" ifadesi @@COMPANY@@ anlamına gelir. Bir hesap oluşturarak bu koşulları kabul etmiş olursunuz.
+Bu koşullar Yallapp'i kullanımınızı kapsar: yallapp.com.tr'deki web sitesi, müşteri paneli, Yallapp WordPress eklentisi ve sizin için derlediğimiz mobil uygulamalar. Yallapp, İngiltere ve Galler'de 17652807 şirket numarasıyla kayıtlı YALLAPP LTD tarafından işletilir; şirketin kayıtlı adresi 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. Bu koşullarda "biz" ifadesi YALLAPP LTD anlamına gelir. Bir hesap oluşturarak bu koşulları kabul etmiş olursunuz.
 
 ## 2. Yallapp kimler için
 
@@ -168,7 +168,7 @@ Pek çok ülkede işletmelerle çalışıyoruz. Yaptığımız bir şeye itiraz�
 
 ## 18. İletişim
 
-@@COMPANY@@ (Yallapp), 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. E-posta: [{{contact_email}}](mailto:{{contact_email}}) · WhatsApp: [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (Mısır'da), [{{contact_whatsapp}}]({{contact_whatsapp_url}}) (Mısır dışında)
+YALLAPP LTD, 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. E-posta: [{{contact_email}}](mailto:{{contact_email}}) · WhatsApp: [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (Mısır'da), [{{contact_whatsapp}}]({{contact_whatsapp_url}}) (Mısır dışında)
 `,
   },
   refund: {
@@ -176,7 +176,7 @@ Pek çok ülkede işletmelerle çalışıyoruz. Yaptığımız bir şeye itiraz�
     updated: "24 Aralık 2026",
     body: `## 1. Ödemeler nasıl yapılır
 
-Yallapp planlarının ücretini panelinizde ABD doları olarak, Stripe üzerinden kartla veya PayPal ile, Yallapp'i işleten şirkete (@@COMPANY@@) ödersiniz. Ekibimizle kararlaştırdığınız şekilde de ödeyebilirsiniz. Kartla ödenen bir plan ile PayPal ile ödenen aylık veya yıllık bir plan, siz yenilemeyi durdurana kadar her dönemin sonunda kendiliğinden yenilenir; diğer her ödeme tek bir dönemi kapsar, ömür boyu plan ise bir kez ödenir.
+Yallapp planlarının ücretini panelinizde ABD doları olarak, Stripe üzerinden kartla veya PayPal ile, Yallapp'i işleten şirkete (YALLAPP LTD) ödersiniz. Ekibimizle kararlaştırdığınız şekilde de ödeyebilirsiniz. Kartla ödenen bir plan ile PayPal ile ödenen aylık veya yıllık bir plan, siz yenilemeyi durdurana kadar her dönemin sonunda kendiliğinden yenilenir; diğer her ödeme tek bir dönemi kapsar, ömür boyu plan ise bir kez ödenir.
 
 ## 2. 3 gün içinde iptal
 

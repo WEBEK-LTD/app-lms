@@ -33,7 +33,7 @@ export const COMPANY_PLACE = `${COMPANY.city}, ${COMPANY.country}`;
  * pages say the same words (tests/unit/phase292-company.test.ts).
  */
 export const LEGAL_COMPANY = {
-  name: "@@COMPANY@@",
+  name: "YALLAPP LTD",
   number: "17652807",
   office: "167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF",
 } as const;
@@ -46,11 +46,11 @@ export function ltrSpans(html: string): string {
   return html.replace(/\u2066([^\u2066\u2069]*)\u2069/g, '<span dir="ltr">$1</span>');
 }
 
-/** 292 Where the company is registered and its number, then its registered office. */
+/** 292 Where the company is registered and its number, then its registered office: each short enough for a line of a receipt. */
 const REGISTERED: Record<Lang, { at: string; office: string }> = {
-  en: { at: `Registered in England and Wales, company number ${LEGAL_COMPANY.number}`, office: `Registered office: ${LEGAL_COMPANY.office}` },
+  en: { at: `Registered in England and Wales, no. ${LEGAL_COMPANY.number}`, office: `Registered office: ${LEGAL_COMPANY.office}` },
   ar: { at: `مسجّلة في إنجلترا وويلز برقم ${ltr(LEGAL_COMPANY.number)}`, office: `المقر المسجّل: ${ltr(LEGAL_COMPANY.office)}` },
-  tr: { at: `İngiltere ve Galler'de kayıtlı, şirket numarası ${LEGAL_COMPANY.number}`, office: `Kayıtlı adres: ${LEGAL_COMPANY.office}` },
+  tr: { at: `İngiltere ve Galler'de kayıtlı, şirket no. ${LEGAL_COMPANY.number}`, office: `Kayıtlı adres: ${LEGAL_COMPANY.office}` },
 };
 
 /** 292 The company's lines, one each, as under Yallapp's name on its receipts. */

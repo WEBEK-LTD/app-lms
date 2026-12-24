@@ -236,6 +236,15 @@ describe("71 receipts as PDF", () => {
     }
   });
 
+  it("292 cuts an address longer than a line at its spaces, in Arabic too, each part read left to right", async () => {
+    const receipt = plan("ar");
+    const long = ltrSpan(LEGAL_COMPANY.office);
+    expect(receipt.seller.lines.some((line) => line.includes(long))).toBe(true);
+    const text = (await pdfAllText(await renderReceiptPdf(receipt))).normalize("NFKC");
+    // Every word of it whole: none is cut in the middle at the end of a line.
+    for (const word of LEGAL_COMPANY.office.split(" ")) expect(text, word).toContain(word);
+  });
+
   it("shows the lines the team set for invoices, and nothing else", async () => {
     const lines = parseInvoiceLines("Yallapp Yazılım Ltd.\n\n  Tax no. 1234567890 \n");
     expect(lines).toEqual({ ok: true, lines: ["Yallapp Yazılım Ltd.", "Tax no. 1234567890"] });

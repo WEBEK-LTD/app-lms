@@ -1,10 +1,8 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
-import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { CM_PRIVACY } from "@/components/community/site/privacy-words";
 import { PRIVACY, REFUND, TERMS } from "@/content/legal";
 import { LOCALIZED } from "@/content/localized";
-import { LANGS, type Lang } from "@/i18n/config";
+import { LANGS } from "@/i18n/config";
 import { COMPANY, companyLine, companyLines, companyNotice, LEGAL_COMPANY, ltrSpans } from "@/lib/company";
 import { LEGAL_KEYS, legalDefault } from "@/lib/content/legal-updates";
 import { EMAIL_TEMPLATES, renderTemplate } from "@/lib/email/templates";
@@ -17,27 +15,15 @@ import { organizationLd } from "@/lib/seo";
  * on the receipts and in the emails, in every language.
  */
 
-const root = path.resolve(__dirname, "../..");
 const { name, number, office } = LEGAL_COMPANY;
 /** The page's words without the invisible marks around Latin words in Arabic. */
 const plain = (text: string) => text.replace(/[\u2066\u2069\u200e\u200f]/g, "");
 
-function sources(dir: string): string[] {
-  return readdirSync(dir).flatMap((entry) => {
-    const file = path.join(dir, entry);
-    return statSync(file).isDirectory() ? sources(file) : /\.(ts|tsx|css|json|md)$/.test(entry) ? [file] : [];
-  });
-}
-
 describe("292 the company that runs Yallapp", () => {
-  it("is written as the register has it, with no placeholder left", () => {
-    expect(name).toMatch(/^[A-Z0-9][A-Z0-9 .,&'()-]+ (LTD|LTD\.|LIMITED)$/);
+  it("is written as its owner gave it on 24 December 2026", () => {
+    expect(name).toBe("YALLAPP LTD");
     expect(number).toBe("17652807");
     expect(office).toBe("167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF");
-    const token = ["@", "@"].join("");
-    for (const file of [...sources(path.join(root, "src")), ...sources(path.join(root, "tests"))]) {
-      expect(readFileSync(file, "utf8").includes(`${token}COMPANY${token}`), path.relative(root, file)).toBe(false);
-    }
   });
 
   it("is on the privacy policy, the terms and the refund policy in every language, in the same words", () => {
@@ -84,12 +70,11 @@ describe("292 the company that runs Yallapp", () => {
 
   it("writes the emails' marks as elements, not as invisible characters", () => {
     expect(ltrSpans("أ \u2066W1W 5PF\u2069 ب \u206617652807\u2069")).toBe('أ <span dir="ltr">W1W 5PF</span> ب <span dir="ltr">17652807</span>');
-    const words: Record<Lang, string> = { en: `company number ${number}`, ar: "برقم", tr: `şirket numarası ${number}` };
     for (const lang of LANGS) {
       const template = lang === "en" ? EMAIL_TEMPLATES.find((t) => t.key === "password_reset")! : localizedDefault("password_reset", lang)!;
       const mail = renderTemplate(template, { name: "Ada", link: "https://x.test/r", yallapp_whatsapp: "+90 544 673 19 42" }, lang);
       expect(mail.text, lang).toContain(companyLine(lang));
-      expect(mail.html, lang).toContain(words[lang]);
+      expect(mail.html, lang).toContain(number);
       expect(mail.html, lang).toContain(office);
       expect(mail.html, lang).not.toMatch(/[\u2066\u2069]/);
     }
