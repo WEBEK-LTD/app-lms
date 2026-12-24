@@ -336,6 +336,7 @@ describe("293.10 Arabic counts on the plan cards", () => {
       "10,000 مستخدم للتطبيق",
     ]);
     expect(dashboardTextFor("tr").t("license.lineUsers", { count: 10_000 })).toBe("10.000 uygulama kullanıcısı");
+    expect(dashboardTextFor("en").t("license.lineUsers", { count: 10_000 })).toBe("10,000 app users");
   });
 
   it("fit the card with any number", () => {
