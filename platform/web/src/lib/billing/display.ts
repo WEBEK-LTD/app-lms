@@ -2,7 +2,6 @@ import "server-only";
 import { headers } from "next/headers";
 import type { Client } from "../data/types";
 import type { DataStore } from "../data/store";
-import { getCurrentUser } from "../auth/session";
 import { visitorCountry } from "../geo";
 import type { PriceView } from "../plans";
 import { yallappBilling } from "../settings/platform";
@@ -27,9 +26,7 @@ export async function priceView(
   return { display: displayCurrencyFor(), egpPerUsd: billing.egpPerUsd, country: country ?? null };
 }
 
-/** 52 The public pages' view: a signed-in client's account country first, then the request's. */
-export async function visitorPriceView(store: DataStore): Promise<PriceView & { country: string | null }> {
-  const user = await getCurrentUser();
-  const client = user ? await store.getClientByUserId(user.id) : null;
-  return priceView(store, client);
+/** 52 The public pages' view: 294.8 the same for everyone, so nothing here reads the visitor's account or country (lib/geo-vary.ts). */
+export async function visitorPriceView(store: DataStore): Promise<PriceView> {
+  return { display: displayCurrencyFor(), egpPerUsd: (await yallappBilling(store)).egpPerUsd };
 }

@@ -236,7 +236,7 @@ Choose **New project**. It takes three steps:
 
 The project's dashboard opens, with the same pages as a regular app of its kind. You can design and try before you choose a plan. Publishing needs one of Studio's plans.
 
-You can also start from one of Studio's 20 demos, in any of its looks, with all its pages, photos and entries, and try each one live first: see [Ready sections, templates and Studio's demos](/docs/studio-templates).
+You can also start from any of Studio's templates for a whole app, with all its pages, photos and entries, and try Studio's 21 demos live first: see [Ready sections, templates and Studio's demos](/docs/studio-templates).
 
 A shop can start from Leqaa, Studio's flower shop, with its gift checkout, delivery days and times, card messages and flash sales, which every store app can use: see [Delivery days, gifts and flash sales](/docs/delivery-and-offers). Its story, **Flower shop app**, is among the stories on [Yallapp Studio](/yallapp-studio).
 
@@ -1256,10 +1256,10 @@ In a store project, **Sign-in and account** has **Checkout**: how your store's c
     slug: "studio-templates",
     section: "Your app",
     title: "Ready sections, templates and Studio's demos",
-    description: "Add ready-made sections and whole pages in Yallapp Studio, keep your own templates and designs, use the seven premium whole designs, and start from one of Studio's 20 demos in any of its looks, trying each one live before you choose.",
+    description: "Add ready-made sections and whole pages in Yallapp Studio, keep your own templates and designs, use the seven premium whole designs, and start from any of Studio's templates for a whole app, trying its 21 demos live before you choose.",
     steps: false,
     figures: ["safra-explore", "travel-sig-b-home", "rawaq-home", "teachers-sig-b-home"],
-    body: `You don't have to build every page from single elements. In the [Studio editor](/docs/studio-elements), **Ready sections** adds a whole part of a page, **Templates** a whole page, and **Whole designs** every page at once. And a new project can start as one of Studio's demos, in either of its two looks, with all its pages, photos and entries.
+    body: `You don't have to build every page from single elements. In the [Studio editor](/docs/studio-elements), **Ready sections** adds a whole part of a page, **Templates** a whole page, and **Whole designs** every page at once. And a new project can start from any of Studio's templates for a whole app, a demo in any of its looks or a template of its own, with all its pages, photos and entries.
 
 ## Ready sections
 
@@ -1271,7 +1271,7 @@ Drag a section onto the page, or click it to add it at the end. Each one is made
 
 ## Templates
 
-**Templates** starts the open page from a whole page; its elements are replaced, and **Undo** brings them back. Your kind of project's templates come first: its demo, marked **Recommended** (like **Our demo: Sofra Eats**), then the demo's two Signature looks, each the whole app in that look, then the kind's other templates, like **Food, photo first**, **Market, photo tiles**, **Courier in the city**, **Ride at night**, **Taxi map**, **Today at school**, **Real teachers** or **Premium academy**. An academy starts with Ufuq Academy's two looks, **Night cinema** and **Gold ring**. A shop, other than a restaurant or café, starts with Leqaa's two looks, **Rose hour** and **Botanical press**, marked **New**. **Brand**, **Contact** and **Blank page** fit every project.
+**Templates** starts the open page from a whole page; its elements are replaced, and **Undo** brings them back. Your kind of project's templates come first: its demo, marked **Recommended** (like **Our demo: Sofra Eats**), then the demo's Signature looks, each the whole app in that look, then the kind's other templates, like **Food, photo first**, **Market, photo tiles**, **Courier in the city**, **Ride at night**, **Taxi map**, **Today at school**, **Real teachers** or **Premium academy**. An academy starts with Ufuq Academy's two looks, **Night cinema** and **Gold ring**. A shop, other than a restaurant or café, starts with Leqaa's two looks, **Rose hour** and **Botanical press**, marked **New**. **Brand**, **Contact** and **Blank page** fit every project.
 
 Seven landing pages, each marked **New**, fit every project too: home pages in your project's own main colour with a night made for each, made for your kind of project (its photos, words, screens and list). The live card shows only the person's own course, child, order, parcel or ride, when they're signed in. Nothing is made up: the numbers, quotes and promises are yours to write, in [brackets].
 
@@ -1321,12 +1321,13 @@ Each demo is a real app made in Studio, in English, Arabic and Turkish, light an
 - **Nakhla School**, a school: the school gate's photo with the children to switch between and the family's greeting, the school's news running, today at school for the chosen child and the forms to sign.
 - **Safra**, a travel company: the resort's photo with Explore, Trips, Flights and Saved, the person's next trip as a boarding pass, the company's hotels with their price a night and its flights.
 - **Leqaa**, a flower shop in Cairo: the five occasions as full-screen stories with their rings on a frosted card over their foot, Send today with the shop's cut-off and the delivery days, the flash sale, the collections as a bento, what's loved most, Build your bouquet and kind words; Home, Bouquets, Send, Orders and Account on the petal bar, every page under the petal header, with the petal account and the gift checkout. Its shop runs on the real settings: the gift checkout, same-day delivery until a cut-off, delivery times, Greater Cairo priced by the distance, card messages by occasion, a flash sale and a code shown in the app.
+- **Majd Motors**, a car showroom: a car in the rain edge to edge with New, Used and For rent over its foot, the collection as tall photo cards, the makes running by, what just arrived, the cars by the day, selling your car and the showroom by appointment; it opens at night. It has no looks: it is one of the showroom's five templates, below.
 
 Each demo's earlier home is also a template for its kind of project, so any project can start a page like it.
 
-## Two looks for every demo
+## The looks of each demo
 
-Every demo has two Signature looks. Look A is the demo itself; look B is another whole app, with its own home, pages, tabs, bar, colours, font, sign-in screen and account menu. Both are real templates: either one starts a real project.
+Each of these demos has two Signature looks, and Nakhla School three. Look A is the demo itself; every other look is another whole app, with its own home, pages, tabs, bar, colours, font, sign-in screen and account menu. All of them are real templates: any of them starts a real project.
 
 - **Sofra Eats**: **Editorial menu**, and **Bento table** (the order in a gold ring, the cuisines as a photo bento, a turned band of dishes and a dark floating pill).
 - **Zad**: **Market arches**, and **Night aisle** (the aisle's photo with the order as a slim pill and the minutes to the door, the departments as stories and the places as a deck).
@@ -1334,7 +1335,7 @@ Every demo has two Signature looks. Look A is the demo itself; look B is another
 - **Masar Rides**: **Living map**, and **Horizon** (the city tilted to the horizon, "Where to?" large with the person's name, the driver's minutes and the fares).
 - **Lamha Taxi**: **Two-ink cab**, and **Glance radar** (the free taxis' count large, a radar of the taxis around, the classes and a dock).
 - **Safra**: **Cover story**, and **Bento atlas** (the next trip's days over its legs, the stays as a bento, a stay and a flight at one price, and the departures).
-- **Nakhla School**: **Morning edition**, and **Family passes** (the chosen child's day as a pass, the school bus, the forms to sign and the news).
+- **Nakhla School**: **Morning edition**, **Family passes** (the chosen child's day as a pass, the school bus, the forms to sign and the news), and **The crest** (the school's building under a palm-green shade with the greeting, the chosen child's day, the school bus live, the family's shortcuts, the news and the forms to sign, in green and brass).
 - **Rawaq Academy**: **Faculty index**, and **On air** (the teachers in a full-screen slider, the teachers in rings and the popular courses in a grid).
 - **Ufuq Academy**: **Night cinema**, and **Gold ring** (the course in a gold ring, the streak with this week's days, the live class and the picked courses in a list, with a dock).
 - **Leqaa**: **Rose hour**, in blush and plum, and **Botanical press** (the petal header over the page, "Who are the flowers for?" with the occasions as chips, the edit as numbered cards, Send today as a ticket, the flash sale on forest green, the collections as arches, a filmstrip from the atelier, the price list and the bouquet's three steps, in sage and forest with peach, the petal bar as a forest capsule).
@@ -1354,10 +1355,19 @@ Studio also has a demo for ten kinds of shop. Each one is a real shop app in Eng
 - **Nova**: mobiles
 - **Nawah**: computers and gaming
 
+## Templates of their own
+
+Some templates aren't a look of a demo. Each is a whole app too, light and dark, and a project starts from it in the same way.
+
+- **The car showroom** has five: **Majd**, Majd Motors itself, a night gallery in bone and champagne; **Diwan**, a gazette in ink and claret on white, with ruled lines and square corners; **Mizan**, a spec sheet in graphite and one red with its sections numbered, which opens at night; **Layan**, soft sand cards and a floating bar; and **Raya**, bold and by day, with covers that turn by themselves and one orange.
+- **Maarad** is a clothes shop for many boutiques: their stories, cards and logos on its home, a page for each of them, and a product page of its own.
+
+Every look and every one of these is also on [Studio Market](/templates) as Yallapp's own free template, to apply to a Studio app you already have.
+
 ## Starting from a demo
 
-1. Open [Choose your app](/start), or select **New project** in Studio. **Studio** at the top shows Studio's demos, dark with gold, apart from the App editor's. Each card shows look A in front, playing its loop, and look B behind it with **2 looks**.
-2. Choose one to see its page: three of its screens, its pages, what comes with it (its courses, dishes, places, car types, classes or hotels), its languages, and **Two looks to start from**, each look's home with its name. **Look A** is chosen first; **Choose this look** takes the other.
+1. Open [Choose your app](/start), or select **New project** in Studio. **Studio** at the top, dark with gold, shows every template it has, each with its home's picture and its name, on a card for each kind of app; the App editor's demos are apart, below. The buttons over the templates, like **Fashion** or **Cars**, show only the templates for one kind of business, and **All** brings the rest back.
+2. Choose a template to see its page: its screens, its pages, what comes with it (its courses, dishes, places, car types, classes or hotels), its languages, and every template of that kind of app: **Two looks to start from**, or more, each home with its name. The one you came with is marked **Chosen**; **Choose this look** takes another.
 3. Select **Start with this app**, then **Make it yours**: your app's name, your logo, and your colour, taken from the logo. The phone beside it shows your app as you go, in the look you chose ("In the look: Look B · Horizon"). Select **Create my app**.
 
 Your project opens in Studio's editor, made from that look: its pages, tabs, bar, sign-in screen, account menu, premium headers and the look of the app's own screens. **Your first steps** shows what's left: put in your own entries, your photos on the home page, and the stores. **Tap anything in the app to change it**. The demo's entries are marked **From** the demo in your lists, and **Remove the demo's things** takes them all away when yours are in.
@@ -1366,7 +1376,7 @@ Your project opens in Studio's editor, made from that look: its pages, tabs, bar
 
 On a demo's page the middle phone runs the real demo app, as a guest on its home, in your dashboard's language when the demo has it, light or dark as the page. On a computer it starts by itself; on a phone, select **Try it live**. **Open the live app full size** opens it on its own. **Try it on your phone** gives the demo's download, with a number and code to sign in.
 
-Every card on the choosing page plays a short silent loop of its demo, in its look A, while you see it: its home, one other tab, and back. Phones set to reduce motion show the picture only.
+On the choosing page, one template of each kind plays a short silent loop while you see it: its home, one other tab, and back. Phones set to reduce motion show the picture only.
 `,
   }),
   // 106.13 Studio Market, for owners and designers.
@@ -1521,7 +1531,7 @@ In Firebase, open **Project settings › Service accounts** and choose **Generat
 
 ## Campaigns: to the people you choose
 
-On **App notifications › Campaigns** (apps connected to a platform, or without a website), a campaign goes to everyone or to some of your customers: people who bought something, a course's students, members with an active membership, or people who haven't opened the app for a while. You can narrow it to the language the app shows on their phone, iPhones or Android phones, and the country they sign in from. Add a picture from your Media and choose what it opens: the app, one of its pages or a web page. Send it now, at a date and time, or every week on a day and time; save it as a draft to send later. Each campaign shows how many people it went to, the phones the push reached and missed, and how many opened it (counted each night). Campaigns come with every plan and count with your other notifications, up to 10 an hour. Apps on WordPress have campaigns too, under **Campaigns** in the dashboard's menu: they go to everyone, and your website puts them in the app's inbox, pushes them and sends back how many phones they reached (Yallapp plugin 0.4.12 or later).
+On **App notifications › Campaigns** (apps connected to a platform, or without a website), a campaign goes to everyone or to some of your customers: people who bought something, a course's students, members with an active membership, or people who haven't opened the app for a while. You can narrow it to the language the app shows on their phone, iPhones or Android phones, and the country they sign in from. Add a picture from your Media and choose what it opens: the app, one of its pages or a web page. Send it now, at a date and time, or every week on a day and time; save it as a draft to send later. Each campaign shows how many people it went to, the phones the push reached and missed, and how many opened it. Campaigns come with every plan and count with your other notifications, up to 10 an hour. Apps on WordPress have campaigns too, under **Campaigns** in the dashboard's menu: they go to everyone, and your website puts them in the app's inbox, pushes them and sends back how many phones they reached (Yallapp plugin 0.4.12 or later).
 
 ## Automatic notifications
 
@@ -2797,7 +2807,7 @@ On the **Products** page (or the page where you set your prices: **Courses**, **
 - **iyzico**: your **API key** and **Secret key**, from the iyzico merchant panel under Settings. Prices in TRY, USD or EUR.
 - **Kashier**: your **Merchant ID** (MID-…), **Payment API key** and **Secret key**, from the Kashier dashboard under Integrate now. Prices in EGP, USD or EUR.
 - **Fawaterk**: your **API key**, from the Fawaterk dashboard under Integrations. Prices in EGP, USD, SAR, AED or EUR.
-- **Stripe**: your **Publishable key** and **Secret key** (or a restricted key, rk_…), from the Stripe Dashboard under Developers › API keys: both test keys (pk_test_…, sk_test_…) for test payments, or both live keys (pk_live_…, sk_live_…) for real ones. Then, under Developers › Webhooks, add an endpoint with the address the page shows and the events it lists, and paste its **Webhook signing secret** (whsec_…): Stripe tells Yallapp the moment a payment goes through. Prices in TRY, USD, EUR, EGP, SAR or AED.
+- **Stripe**: your **Publishable key** and **Secret key** (or a restricted key, rk_…), from the Stripe Dashboard under Developers › API keys: both test keys (pk_test_…, sk_test_…) for test payments, or both live keys (pk_live_…, sk_live_…) for real ones. Then, under Developers › Webhooks, add an endpoint with the address the page shows and the events it lists (if Stripe asks for a payload style, choose **Snapshot**, not Thin), and paste its **Webhook signing secret** (whsec_…): Stripe tells Yallapp the moment a payment goes through. Prices in TRY, USD, EUR, EGP, SAR or AED.
 - **PayPal**: the **Client ID** and **Secret** of a REST app you create in the PayPal Developer Dashboard under Apps & Credentials. Prices in USD or EUR. Customers pay with their PayPal account or a card on PayPal's page.
 
 Set your prices in a currency your provider takes: the **Card payments** box warns you when they don't match.
@@ -3417,13 +3427,13 @@ We email you, and show a notice on your dashboard, 7 days and 1 day before an ap
 
 ## Paying by card or PayPal
 
-When prices are shown, you pay on the waiting page before your account is active, and on **License & plugin** (or **Plan**) to renew. Choose your plan and how to pay: by card through Stripe or with PayPal, in US dollars. Enter your billing city and address, and pay on the provider's secure page. You get an email when the payment is confirmed, and a receipt for each payment under **Payments** on the same page. You can also arrange your payment with our team on WhatsApp.
+When prices are shown, you pay on the waiting page before your account is active, and on **License & plugin** (or **Plan**) to renew. Choose the period and how to pay: by card through Stripe or with PayPal, in US dollars. Then press your plan: its button opens the provider's secure page, where you pay. You get an email when the payment is confirmed, and a receipt for each payment under **Payments** on the same page. You can also arrange your payment with our team on WhatsApp.
 
 Prices are in US dollars. To see an approximate price in another currency at today's rate, choose it on the pricing page or in your dashboard: the charge is still in US dollars, and Stripe can show the amount in your currency at checkout. The receipt shows the amount charged.
 
 ## Coupons
 
-Have a coupon code? Enter it on the card payment form and select **Apply**. The price updates before you pay. A coupon can be limited to some plans, dates or a first payment. A payment with a coupon covers one period: it doesn't renew on its own.
+Have a coupon code? Open **Have a coupon code?** under the plans, enter it and select **Apply**. The plans show their new price before you pay. A coupon can be limited to some plans, dates or a first payment. A payment with a coupon covers one period: it doesn't renew on its own.
 
 ## Renewals
 
@@ -3489,7 +3499,7 @@ The bell at the top of your dashboard shows what our team sends you (updates, an
 
 ## Getting help
 
-- **WhatsApp**: the **Support** link in your dashboard, the fastest way to reach us. We have two numbers, one for customers in Egypt and one for everywhere else: the dashboard opens the one for your account's country, and the [Contact](/contact) page shows both
+- **WhatsApp**: the **Support** link in your dashboard, the fastest way to reach us. We have three numbers, one for customers in Egypt, one for customers in Türkiye and one for everywhere else: the dashboard opens the one for your account's country, and the [Contact](/contact) page shows them all
 - **Email**: for anything you'd rather put in writing
 - This documentation, for step-by-step answers
 - **Yallapp Community**: ask other app makers and share what you built, at [community.yallapp.com.tr](https://community.yallapp.com.tr)

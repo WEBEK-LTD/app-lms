@@ -198,6 +198,24 @@ export async function refreshAnalytics(store: AnalyticsStore, appId: string, now
 }
 
 /**
+ * 92.15 The same for a page that shows a number of its own from the totals
+ * (a notification's opens, the versions in use) and not the report: only the
+ * days with visits that came since they were counted, today's included. A
+ * day nobody opened the app has none of these numbers, so it's left to the
+ * report, which counts it for its weekly and monthly users: counting a new
+ * app's empty week too made its first opening about ninety queries, not
+ * thirteen.
+ */
+export async function refreshVisitedDays(store: AnalyticsStore, appId: string, now: Date, zone = "UTC"): Promise<void> {
+  const today = dayOf(now, zone);
+  const visited = (await store.listAnalyticsEventDays(appId, addDays(today, -RAW_RETENTION_DAYS + 1))).filter((day) => day <= today);
+  if (visited.length === 0) return;
+  const marks = await store.listAnalyticsDaily(appId, visited[0]!, today, ["done", "counted", "dirty"]);
+  const marked = (day: string, metric: "done" | "counted" | "dirty") => marks.some((r) => r.day === day && r.metric === metric && r.value > 0);
+  for (const day of visited) if (!marked(day, day < today ? "done" : "counted") || marked(day, "dirty")) await aggregateDay(store, appId, day, now, zone);
+}
+
+/**
  * The nightly count (POST /api/internal/daily): every app with events in the
  * last week gets its finished days counted, then raw events older than 90
  * days (72: 40 before) are deleted in batches. Stops before `budgetMs`; what is left is counted when

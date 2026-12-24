@@ -37,7 +37,7 @@ export default async function SeoSchemaSettingsPage() {
             <Field label="Contact email" hint="Empty: the support email in the admin's Settings.">
               <input name="s.email" type="email" defaultValue={s.email ?? ""} maxLength={200} dir="ltr" className={input} />
             </Field>
-            <Field label="Contact phone" hint="With the country code, like +90 555 000 00 00. Set, it replaces the two support numbers (Egypt's and the international one) with this one.">
+            <Field label="Contact phone" hint="With the country code, like +90 555 000 00 00. Set, it replaces the support numbers (Egypt's, Türkiye's and the international one) with this one.">
               <input name="s.phone" type="tel" defaultValue={s.phone ?? ""} maxLength={30} dir="ltr" className={input} />
             </Field>
           </div>
@@ -62,7 +62,7 @@ export default async function SeoSchemaSettingsPage() {
           </div>
         </SectionForm>
         <Notice tone="neutral" icon="info">
-          Never company registration details: no registration or tax number and no legal address go in the structured data, only the city (Cairo).
+          Never company registration details: no registration or tax number and no legal address go in the structured data, only the city the team works from (Cairo).
         </Notice>
       </Section>
     </ReadOnly>

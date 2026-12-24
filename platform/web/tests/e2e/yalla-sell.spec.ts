@@ -93,8 +93,6 @@ test("someone without a plan buys the bundle on Kashier and sees their code", as
   await bundle.getByRole("link", { name: "Buy" }).click();
   await expect(own).toHaveURL(/\/dashboard\/yalla\?buy=bundle#buy$/);
   const buy = own.locator("#buy");
-  await buy.getByLabel("City").fill("Mansoura");
-  await buy.getByLabel("Billing address").fill("5 University Street, Mansoura");
   await expect(buy.locator("[data-charge-line]")).toHaveText(/You'll be charged EGP\s20,000 \(about \$400\)/);
   await buy.getByRole("button", { name: "Pay $400" }).click();
   await expect(own.getByText("Total 20000.00 EGP")).toBeVisible();

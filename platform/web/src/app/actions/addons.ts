@@ -65,10 +65,10 @@ export async function buyAddonAction(_: FormState, formData: FormData): Promise<
     const refusal = addonRefusal(addon, { plans: await getPlans(store), plan, family: isStudioProject(app) ? "studio" : "regular", owned, setting, now });
     if (refusal) return { message: refusal === "owned" ? "This app has this add-on already. Renew it below." : "This add-on isn't available for this app.", values };
   }
-  const details = readBilling(values);
-  if (!details.ok) return { errors: details.errors, values };
   const account = await yallappPlanAccount(store, encryptionKey(), context.user);
   if (!account) return { message: "Card payments aren't available right now. Message us on WhatsApp to pay.", values };
+  const details = readBilling(values, account.provider);
+  if (!details.ok) return { errors: details.errors, values };
   const view = await priceView(store, context.client, { fresh: true });
   let offer = offerFor(addonPriceOf(addon, billing)!, view.display, account.provider, view.egpPerUsd);
   if (!offer || !providerTakes(account.provider, offer.charged.currency)) return { message: "This add-on can't be paid by card right now. Message us on WhatsApp to pay.", values };
@@ -183,5 +183,5 @@ export async function checkAddonCouponAction(_: AddonCouponState, formData: Form
     prices[billing] = { price: formatMoney(lowered.shown), was: formatMoney(offer.shown), free: check.amountCents === 0, charge: lowered.line };
   }
   if (!Object.keys(prices).length) return { error: firstError ?? "This coupon code isn't valid." };
-  return { code: code.toUpperCase(), prices, message: "Coupon applied. The price below is what you pay." };
+  return { code: code.toUpperCase(), prices, message: "Coupon applied. The new price is what you pay." };
 }

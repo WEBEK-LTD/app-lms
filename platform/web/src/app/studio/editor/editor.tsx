@@ -8,13 +8,15 @@ import { discardLayoutDraftAction, publishLayoutAction, restoreLayoutVersionActi
 import { shareMediaAction } from "@/app/actions/media";
 import type { LayoutHistoryEntry } from "@/lib/pages/layout";
 import { useDashLang, useDashT, useKnownText } from "@/components/dashboard-i18n";
+import { useOurPages } from "@/components/our-pages";
 import { StudioView, type ScreenPartInfo, type StudioEditing, type StudioLook } from "@/components/studio/view";
 import { quickAddOn } from "@/components/studio/quick-add";
 import { screenDrawing, screenLookSection } from "@/lib/studio/screen-drawing";
+import { screenEntries } from "@/lib/studio/screen-entries";
 import { launchPictures, withLaunchPictures, type StudioScreens } from "@/lib/studio/screens";
 import { fontsOfPage, useStudioFonts } from "@/components/studio/fonts";
 import type { DashKey } from "@/i18n/dashboard";
-import type { Pickable, PickableEntry } from "@/lib/hosted/pages/pickable";
+import type { Pickable } from "@/lib/hosted/pages/pickable";
 import type { MarketCanvas } from "@/lib/studio/market-canvas";
 import type { ScreenOption } from "@/lib/pages/sources";
 import { uniqueSlug } from "@/lib/pages/model";
@@ -36,7 +38,6 @@ import { PREMIUM_MAPS, type PremiumMapWords } from "@/lib/studio/premium-maps";
 import { CLIPBOARD_KEY, forPaste, readCopied, readStyle, STYLE_CLIPBOARD_KEY, styleOf, stylePatch } from "@/lib/studio/clipboard";
 import { findNode, studioPageOpeners } from "@/lib/studio/tree";
 import { formatList } from "@/i18n/format";
-import { localePath } from "@/i18n/paths";
 import { applyTextStyle, textStylesOf, textStyleUse } from "@/lib/studio/text-styles";
 import { forTablet, tabletPatch } from "@/lib/studio/tablet";
 import { automaticSize, backToAutomatic, byHand, sizedByHand } from "@/lib/studio/auto-size";
@@ -55,7 +56,8 @@ import { LeftPanel, NewTag, elementLabel, type LeftTab, type MyTemplate } from "
 import { HistoryPanel } from "./history-panel";
 import { ByHandDialog } from "./by-hand-dialog";
 import { describeStep } from "@/lib/studio/history-labels";
-import { DRAG_TYPE, Glyph, STUDIO_COLORS as C, StudioMark, type DragPayload } from "./shared";
+import { StudioMark } from "../mark";
+import { DRAG_TYPE, Glyph, STUDIO_COLORS as C, type DragPayload } from "./shared";
 import { seedSamplesAction } from "@/app/actions/samples";
 import { applyDemoScreensAction, applyDesignLookAction } from "@/app/actions/studio-screens";
 // 130.21 The system screens' look chosen here.
@@ -161,6 +163,7 @@ export function StudioEditor(props: StudioEditorProps) {
   const fontLabels = { arabicOnly: t("common.fontsArabicOnly"), none: t("common.fontsNone"), sample: t("common.fontsSample"), hint: t("common.fontsHint", { count: props.fontCount }) };
   const known = useKnownText();
   const dashLang = useDashLang();
+  const guide = useOurPages()("/docs/studio-elements");
   // 124.11 The main colour and the screens' looks a whole design brings are the app's: kept here once saved.
   const [brand, setBrand] = useState(props.app.brand);
   const [studioScreens, setStudioScreens] = useState<StudioScreens | null>(props.studioScreens ?? null);
@@ -1730,11 +1733,13 @@ export function StudioEditor(props: StudioEditorProps) {
           </a>
         ) : null}
         {/* 129.30 The editor's help: every element and its settings, in the dashboard's language. */}
-        <a href={localePath(dashLang, "/docs/studio-elements")} target="_blank" rel="noopener" title={t("studio.help")} className="flex h-[38px] items-center gap-1.5 rounded-[10px] px-2.5 text-sm font-semibold no-underline" style={{ color: C.barMuted }}>
-          <Glyph name="help" size={18} />
-          <span className="max-2xl:sr-only">{t("studio.help")}</span>
-          <span className="sr-only">{t("common.opensInNewTab")}</span>
-        </a>
+        {guide ? (
+          <a href={guide} target="_blank" rel="noopener" title={t("studio.help")} className="flex h-[38px] items-center gap-1.5 rounded-[10px] px-2.5 text-sm font-semibold no-underline" style={{ color: C.barMuted }}>
+            <Glyph name="help" size={18} />
+            <span className="max-2xl:sr-only">{t("studio.help")}</span>
+            <span className="sr-only">{t("common.opensInNewTab")}</span>
+          </a>
+        ) : null}
         {props.phoneQr ? (
           <div className="relative">
             <button
@@ -2317,25 +2322,4 @@ function StartPage({ title, regular, onPick, templates, dark }: { title: string;
       </div>
     </div>
   );
-}
-
-/** 127 The list an app's own screen shows: its item source's entries. */
-const SCREEN_SOURCES: Partial<Record<string, ItemSource>> = {
-  courses: "courses",
-  services: "services",
-  classes: "services",
-  articles: "articles",
-  events: "events",
-  campaigns: "campaigns",
-  send_parcel: "delivery_services",
-  restaurants: "restaurants",
-  ride: "vehicle_types",
-};
-
-/** The entries the app's screen lists: the project's, else the samples in the language edited; none for a screen that lists none. */
-function screenEntries(screen: string, pickable: Pickable, lang: string): PickableEntry[] {
-  const source = SCREEN_SOURCES[screen];
-  if (!source) return [];
-  const own = pickable.items[source] ?? [];
-  return own.length ? own : ((pickable.samples?.[lang] ?? pickable.samples?.en)?.[source] ?? []);
 }

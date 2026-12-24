@@ -296,18 +296,22 @@ function readBody(value: string | undefined, field: string, errors: Record<strin
   return body;
 }
 
-/** The clients (their account email and name) an announcement is for, now. */
-export async function audienceRecipients(
-  store: Pick<DataStore, "listClients">,
-  audience: AnnouncementAudience,
-  now: Date,
-): Promise<{ clientId: string; email: string; name: string }[]> {
-  const recipients: { clientId: string; email: string; name: string }[] = [];
+export interface AnnouncementRecipient {
+  clientId: string;
+  email: string;
+  name: string;
+  /** 92 The agency the client is under. */
+  agencyId: string | null;
+}
+
+/** The clients (their account email and name) in an audience, now; 92.13 an announcement goes to `announcementRecipients` (lib/agencies/quiet.ts). */
+export async function audienceRecipients(store: Pick<DataStore, "listClients">, audience: AnnouncementAudience, now: Date): Promise<AnnouncementRecipient[]> {
+  const recipients: AnnouncementRecipient[] = [];
   for (const row of await store.listClients({ filter: "all", now })) {
     const licenses = row.apps.flatMap((entry) => (entry.license ? [entry.license] : []));
     const apps = row.apps.flatMap((entry) => (entry.app ? [entry.app] : []));
     if (inAudience(audience, { state: clientAccountState(row.client, licenses, now), license: null, app: null, licenses, apps })) {
-      recipients.push({ clientId: row.client.id, email: row.user.email, name: row.user.name });
+      recipients.push({ clientId: row.client.id, email: row.user.email, name: row.user.name, agencyId: row.client.agencyId ?? null });
     }
   }
   return recipients;

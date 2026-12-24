@@ -7,6 +7,7 @@ import { marketingAllowed } from "@/lib/mailing/consent";
 import { COUNTRY_MESSAGES, countryName, countryOptions } from "@/lib/account/country";
 import { SignOutEverywhere, TwoStepSettings } from "@/components/two-step-settings";
 import { KitCallout, KitHeader, KitHero, KitPage, KitSettingRow, KitSettings, KitStatus } from "@/components/studio-page";
+import { currentBrand } from "@/lib/agencies/current";
 import { requireClient } from "@/lib/auth/session";
 import { dashboardText } from "@/lib/dashboard-lang";
 import type { DashKey } from "@/i18n/dashboard";
@@ -26,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function AccountPage({ searchParams }: PageProps<"/dashboard/account">) {
   const context = await requireClient("dashboard");
-  const { t, k, lang } = await dashboardText();
+  const { t, k, lang, brand } = await dashboardText();
   const me = context.member ?? context.user;
   const query = await searchParams;
   const done = typeof query.deletion === "string" ? query.deletion : null;
@@ -63,7 +64,8 @@ export default async function AccountPage({ searchParams }: PageProps<"/dashboar
           </div>
         ) : (
           <>
-            <TwoStepSettings user={me} from="dashboard" t={t} lang={lang} setup={query.setup === "1"} look="row" />
+            {/* 92.14 In their authenticator app, the white-labelled agency's name for its clients; the agency's own people, in a client's account from its panel, keep ours. */}
+            <TwoStepSettings user={me} from="dashboard" t={t} lang={lang} setup={query.setup === "1"} look="row" issuer={context.agency ? undefined : (await currentBrand())?.name} />
             <SignOutEverywhere t={t} look="row" />
           </>
         )}
@@ -85,8 +87,8 @@ export default async function AccountPage({ searchParams }: PageProps<"/dashboar
         >
           <AccountCountryForm current={context.client.country ?? null} options={countryOptions(lang)} readOnly={context.member !== null} />
         </KitSettingRow>
-        {/* 114 Yallapp's marketing emails, for the signed-in person's own address. */}
-        <MarketingEmails allowed={await marketingAllowed(await getStore(), me.email)} lang={lang} readOnly={context.staff !== null} look="row" />
+        {/* 114 Yallapp's marketing emails, for the signed-in person's own address. 92.14 Not for a white-labelled agency's clients: 92.13 they get none. */}
+        {brand ? null : <MarketingEmails allowed={await marketingAllowed(await getStore(), me.email)} lang={lang} readOnly={context.staff !== null} look="row" />}
         <AccountDeletion context={context} from="account" done={done} phones={phones} look="row" />
       </KitSettings>
     </KitPage>

@@ -394,6 +394,8 @@ describe("106.1 the market and who may do what", () => {
     const card = catalog.cards[0]!;
     expect(card).toMatchObject({ title: "Rosé Atelier", free: true, isNew: true, kinds: [{ id: "store" }] });
     expect(card.cover?.look.brand).toBe("#1F5A3E");
+    // 295.7 A designer's template is called by its title in its phones.
+    expect(card.cover?.look.name).toBe("Rosé Atelier");
     expect(filterCards(catalog.cards, readMarketQuery({ q: "rosé" }))).toHaveLength(1);
     expect(filterCards(catalog.cards, readMarketQuery({ q: "nūr" }))).toHaveLength(1);
     expect(filterCards(catalog.cards, readMarketQuery({ kind: "food" }))).toHaveLength(0);

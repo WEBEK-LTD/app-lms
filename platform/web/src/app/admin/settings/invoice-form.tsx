@@ -27,7 +27,7 @@ export function InvoiceSettingForm({ lines }: { lines: string[] }) {
           aria-describedby={`f-invoice-lines-hint${error ? " f-invoice-lines-error" : ""}`}
         />
         <p id="f-invoice-lines-hint" className="m-0 text-[13px] text-muted">
-          One per line, at most {INVOICE_LINES_MAX}, as they should appear: the company&apos;s legal name, its address, its tax or registration number. Leave it empty to show none.
+          One per line, at most {INVOICE_LINES_MAX}, as they should appear under the company&apos;s name, number and registered office, which are there without them: a VAT number, for example. Leave it empty to add none.
         </p>
         <FieldError id="f-invoice-lines-error" error={error} />
       </div>

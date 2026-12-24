@@ -134,7 +134,7 @@ export function TravelPartsForm({
         </div>
       </div>
       <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))]">
-        <div className="flex flex-col gap-3.5 rounded-[20px] bg-midnight p-5 text-white">
+        <div className="on-dark flex flex-col gap-3.5 rounded-[20px] bg-midnight p-5 text-white">
           <div className="flex items-center justify-between">
             <span className="text-base font-extrabold">The app&apos;s tabs, live</span>
             <span className="text-[13px] font-extrabold text-[#c9a063]" data-travel-mode={mode ?? "none"}>

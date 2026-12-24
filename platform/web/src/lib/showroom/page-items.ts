@@ -1,7 +1,7 @@
 import { assetUrl as publicAssetUrl } from "../assets";
 import { centsToDecimal, formatCents } from "../catalog/money";
 import type { DataStore } from "../data/store";
-import type { ShowroomVehicle } from "../data/types";
+import type { CatalogCurrency, ShowroomVehicle } from "../data/types";
 import type { Item } from "../hosted/pages/items";
 import type { ItemsQuery } from "../pages/types";
 import { shownVehicles, vehicleTitle } from "./catalog";
@@ -22,8 +22,11 @@ const PER_DAY: Record<"en" | "ar" | "tr", string> = { en: " / day", ar: " / يو
 
 const langOf = (lang: string): "en" | "ar" | "tr" => (lang === "ar" || lang === "tr" ? lang : "en");
 
+/** What of a car its card shows. */
+type CardCar = Pick<ShowroomVehicle, "make" | "model" | "year" | "trim" | "listing" | "condition" | "status" | "mileageKm" | "engine" | "horsepower" | "transmission" | "priceCents" | "dailyCents">;
+
 /** The car's line under its name: the year, the kilometres of a used car, the trim. */
-function lineOf(v: ShowroomVehicle, lang: "en" | "ar" | "tr"): string {
+function lineOf(v: CardCar, lang: "en" | "ar" | "tr"): string {
   const km = { en: "km", ar: "كم", tr: "km" }[lang];
   const parts = [String(v.year)];
   if (v.condition === "used" && v.mileageKm > 0) parts.push(`${new Intl.NumberFormat("en-US").format(v.mileageKm)} ${km}`);
@@ -32,11 +35,28 @@ function lineOf(v: ShowroomVehicle, lang: "en" | "ar" | "tr"): string {
 }
 
 /** The car's specs in a line (a card's `line`): the engine, its horsepower, the gearbox. */
-function specsOf(v: ShowroomVehicle, lang: "en" | "ar" | "tr"): string | null {
+function specsOf(v: CardCar, lang: "en" | "ar" | "tr"): string | null {
   const hp = { en: "hp", ar: "حصان", tr: "hp" }[lang];
   const gearbox = { automatic: { en: "Automatic", ar: "أوتوماتيك", tr: "Otomatik" }, manual: { en: "Manual", ar: "عادي", tr: "Manuel" } }[v.transmission][lang];
   const parts = [v.engine?.trim() || null, v.horsepower ? `${v.horsepower} ${hp}` : null, gearbox].filter((p): p is string => !!p);
   return parts.length ? parts.join(" · ") : null;
+}
+
+/** What the car costs: its price, or a car for rent's by the day. */
+const priceOf = (v: Pick<ShowroomVehicle, "listing" | "priceCents" | "dailyCents">): number | null => (v.listing === "sale" ? v.priceCents : v.dailyCents);
+
+/** The words of a car's card in the app's language: the lists' below, and 295.7 the samples' on Studio's phones (lib/studio/sample-entries.ts). */
+export function carCard(v: CardCar, currency: CatalogCurrency, lang: string): { title: string; subtitle: string; price: string | null; badge: string; tag: string; line: string | null } {
+  const l = langOf(lang);
+  const cents = priceOf(v);
+  return {
+    title: vehicleTitle(v),
+    subtitle: lineOf(v, l),
+    price: cents === null ? null : `${formatCents(cents, currency, l)}${v.listing === "rent" ? PER_DAY[l] : ""}`,
+    badge: BADGES[v.status === "sold" ? "sold" : v.listing === "rent" ? "rent" : v.condition][l],
+    tag: v.make,
+    line: specsOf(v, l),
+  };
 }
 
 /**
@@ -52,32 +72,30 @@ export async function showroomPageItems(appId: string, query: ItemsQuery, deps: 
   const lang = langOf(deps.lang ?? "en");
   const [saved, all] = await Promise.all([deps.store.getShowroomSettings(appId), deps.store.listShowroomVehicles(appId)]);
   const currency = showroomSettingsOf(saved).currency;
-  const price = (v: ShowroomVehicle) => (v.listing === "sale" ? v.priceCents : v.dailyCents);
   const shown = shownVehicles(all, deps.now ?? new Date()).sort((a, b) => Number(b.featured) - Number(a.featured) || a.position - b.position || b.id - a.id);
   if (query.sort === "price_asc" || query.sort === "price_desc") {
     const dir = query.sort === "price_asc" ? 1 : -1;
-    shown.sort((a, b) => ((price(a) ?? Number.MAX_SAFE_INTEGER) - (price(b) ?? Number.MAX_SAFE_INTEGER)) * dir);
+    shown.sort((a, b) => ((priceOf(a) ?? Number.MAX_SAFE_INTEGER) - (priceOf(b) ?? Number.MAX_SAFE_INTEGER)) * dir);
   }
   const byId = new Map(shown.map((v) => [String(v.id), v]));
   const list = query.ids.length > 0 ? query.ids.map((id) => byId.get(id)).filter((v) => v !== undefined) : shown.filter((v) => !query.featured || v.featured);
   const limit = Math.max(0, Math.min(MAX_ITEMS, Math.floor(query.limit)));
   return list.slice(0, limit).map((v) => {
     const id = String(v.id);
-    const cents = price(v);
-    const formatted = cents === null ? null : `${formatCents(cents, currency, lang)}${v.listing === "rent" ? PER_DAY[lang] : ""}`;
-    const badge = v.status === "sold" ? "sold" : v.listing === "rent" ? "rent" : v.condition;
+    const cents = priceOf(v);
+    const card = carCard(v, currency, lang);
     return {
       source: "showroom_cars",
       id,
-      title: vehicleTitle(v),
-      subtitle: lineOf(v, lang),
+      title: card.title,
+      subtitle: card.subtitle,
       image_url: v.photos[0] ? assetUrl(v.photos[0]) : null,
-      price_label: formatted,
+      price_label: card.price,
       // 161 As an amount and a currency: the hosted API adds it in the customer's.
-      ...(cents === null || formatted === null ? {} : { price: { amount: centsToDecimal(cents, currency), currency, formatted } }),
-      badge: BADGES[badge][lang],
-      tag: v.make,
-      line: specsOf(v, lang),
+      ...(cents === null || card.price === null ? {} : { price: { amount: centsToDecimal(cents, currency), currency, formatted: card.price } }),
+      badge: card.badge,
+      tag: card.tag,
+      line: card.line,
       action: { type: "item", item: { source: "showroom_cars", id } },
     };
   });

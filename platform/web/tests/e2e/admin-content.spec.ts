@@ -201,19 +201,21 @@ test("a coupon lowers the client's card payment", async () => {
   const couponUrl = admin.url();
 
   await own.reload();
-  await expect(own.getByRole("heading", { name: "Pay by card" })).toBeVisible();
+  const plans = own.locator("[data-plan-chooser]");
+  await expect(own.getByRole("heading", { name: "Choose your plan" })).toBeVisible();
   await own.getByLabel("City").fill("Izmir");
   await own.getByLabel("Billing address").fill("Kordon Boyu 5, Konak");
+  await plans.getByRole("button", { name: "Have a coupon code?" }).click();
   await own.getByLabel("Coupon code").fill("NOT-A-COUPON");
   await own.getByRole("button", { name: "Apply" }).click();
   await expect(own.getByText("This coupon code isn't valid.")).toBeVisible();
   await own.getByLabel("Coupon code").fill(code.toLowerCase());
   await own.getByRole("button", { name: "Apply" }).click();
-  await expect(own.getByText("Coupon applied. The price below is what you pay.")).toBeVisible();
-  await expect(own.locator("#renew").getByText("$3,600")).toBeVisible();
+  await expect(own.getByText("Coupon applied. The new price is what you pay.")).toBeVisible();
+  await expect(plans.locator('[data-plan="pro"] [data-plan-price]')).toContainText("$3,600");
   // Applying the coupon keeps the address.
   await expect(own.getByLabel("City")).toHaveValue("Izmir");
-  await own.getByRole("button", { name: "Pay and activate" }).click();
+  await plans.locator('[data-plan="pro"]').getByRole("button", { name: "Choose Pro" }).click();
   await expect(own.getByText("Total 3600.00")).toBeVisible();
   await own.getByRole("button", { name: "Pay with test card" }).click();
   await expect(own).toHaveURL(/\/dashboard\/license\?payment=paid$/);

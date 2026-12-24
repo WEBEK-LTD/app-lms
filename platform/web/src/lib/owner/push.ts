@@ -1,7 +1,8 @@
 import type { Lang } from "@/i18n/config";
 import { formatDate } from "@/i18n/format";
 import { getDashT, knownTranslator, type DashKey, type DashT } from "@/i18n/dashboard";
-import { announcementText, audienceRecipients, isLive } from "../announcements";
+import { announcementRecipients } from "../agencies/quiet";
+import { announcementText, isLive } from "../announcements";
 import { appLabel } from "../app/label";
 import { appAreas } from "../app/areas";
 import { formatCents } from "../catalog/money";
@@ -457,7 +458,7 @@ export async function pushStartedAnnouncements(deps: OwnerPushDeps): Promise<{ a
     if (announcement.pushedAt || !isLive(announcement, now)) continue;
     if (!(await store.claimAnnouncementPush(announcement.id, now))) continue;
     if (now.getTime() - announcement.startsAt.getTime() > LATE_START_MS) continue;
-    const clientIds = (await audienceRecipients(store, announcement.audience, now)).map((r) => r.clientId);
+    const clientIds = (await announcementRecipients(store, announcement, now)).map((r) => r.clientId);
     phones += await pushAnnouncement(deps, announcement, clientIds);
     announcements += 1;
   }

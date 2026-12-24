@@ -18,7 +18,7 @@ import { OwnerOnly } from "@/components/owner-only";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { richText } from "@/i18n/rich";
 import type { DashKey } from "@/i18n/dashboard";
-import { getVisitorContact } from "@/lib/contact";
+import { supportContact } from "@/lib/agencies/current";
 import { getStore } from "@/lib/data";
 import type { MediaFile, MediaKind } from "@/lib/data/types";
 import { effectivePlans } from "@/lib/entitlements";
@@ -28,7 +28,7 @@ import { cannotBuy, cardOffers, offerName, packOffers, packPrice } from "@/lib/m
 import { formatBytes } from "@/lib/media/quota";
 import { getMediaStorage } from "@/lib/media/storage";
 import { appStorage } from "@/lib/media/usage";
-import { PROVIDER_NAME } from "@/lib/payments/provider";
+import { needsBillingAddress, PROVIDER_NAME } from "@/lib/payments/provider";
 import { formatStorage, lowestPlanWith } from "@/lib/plans";
 import { formatList } from "@/i18n/format";
 import { priceView } from "@/lib/billing/display";
@@ -85,12 +85,12 @@ export default async function MediaPage({ searchParams }: PageProps<"/dashboard/
   const plans = plansIn(lang, await effectivePlans(store));
   const storage = getMediaStorage();
   // 52 Packs are paid like the plans (the plans' gateway, in pounds) and shown in the client's currency.
-  const [usage, files, account, packsSetting, contact, view] = await Promise.all([
+  const [usage, files, account, packsSetting, support, view] = await Promise.all([
     appStorage(store, app, plans, now),
     store.listMediaFiles(app.id, {}),
     yallappPlanAccount(store, encryptionKey(), context.user),
     platformSetting(store, "storagePacks"),
-    getVisitorContact(),
+    supportContact(),
     priceView(store, client),
   ]);
   const offers = cardOffers(packOffers(packsSetting?.value), account?.provider ?? null, view);
@@ -377,6 +377,7 @@ export default async function MediaPage({ searchParams }: PageProps<"/dashboard/
               <BuyStorageForm
                 appId={app.id}
                 provider={PROVIDER_NAME[account.provider]}
+                needsAddress={needsBillingAddress(account.provider)}
                 options={offers.map(({ offer, monthly }) => {
                   const price = packPrice(monthly, license.expiresAt, now, graceDays);
                   return {
@@ -393,7 +394,7 @@ export default async function MediaPage({ searchParams }: PageProps<"/dashboard/
             <p className="m-0 text-[15px] text-(--sp-muted)">
               {richText(t("media.byTeam", { packs: formatList(lang, packOffers(packsSetting?.value).map(offerName)) }), {
                 link: (chunk) => (
-                  <a href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  <a href={support.url} target="_blank" rel="noopener noreferrer">
                     {chunk}
                   </a>
                 ),

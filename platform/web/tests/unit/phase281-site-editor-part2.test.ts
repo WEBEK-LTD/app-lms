@@ -6,6 +6,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vites
 import { MemoryStore } from "@/lib/data/memory";
 import { LANGS } from "@/i18n/config";
 import { messagesFor } from "@/i18n";
+import { companyNotice } from "@/lib/company";
 import { siteNavFor } from "@/lib/site-nav";
 import { checkSiteDocument, newSection } from "@/lib/site-editor/document";
 import { addressProblem, customPagePath, newPageDocument, PAGE_LAYOUTS, pageH1, RESERVED_SLUGS, slugify } from "@/lib/site-editor/custom-pages";
@@ -121,18 +122,19 @@ describe("281 the header and footer as documents", () => {
 
 describe("281 the pages with the header and footer", () => {
   // Each page's HTML with nothing published, as it was before part 2 (the same mocks and day); the home page's are part 1's.
+  // 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and twice more that day, for the three contact numbers and (294.8) the single WhatsApp links, now picked in the browser.
   const BEFORE: Record<string, string> = {
-    "home-en": "eeb8aac82ca411fe34ce6d73d5b814678523e64824da0ed26596672192a85135",
-    "home-ar": "76bbe3a0cab5ca71349ca070282d3580171139c4bc2d2ad11f346ed88bd4f81d",
-    "home-tr": "67e40824d8eddcb27ac8b956c6c05bcdbb119e90a3fe089ae251cb9b632aa564",
-    "features-en": "853840d796fada48a8a1eca20a38e6ea66402bc871b008f18c9b6f1bd58c9858",
-    "features-ar": "d4c0ebecea9f67f310a87d55d12aa86b4797851733d1cbfff6578ff33647d355",
-    "features-tr": "37c16594f3133159f1fb201ed2c24567834148afcb038bdbbc1323d9ce307171",
-    "faq-en": "f8b807eb8e40c3987b2998af485acb7a21496dc3f1e9c2541f83187ac77068f8",
-    "faq-ar": "3d4c622eca84802e3a57b2ff61bf76677e21f14c8b48e50c6b488ec55e2c8759",
-    "faq-tr": "45596dda7113b5bfba5cf0d95f6478f4c575b6c1540f266349a67f888f48c2ea",
+    "home-en": "d3c75349e36f3473ddfa6588e3b8f859e675bad4d377d72e190e9af1de0ecfbb",
+    "home-ar": "1e483d22d6aa7e79d15de30a00f431a7c6f029702900c892e5007f97670537dc",
+    "home-tr": "36690ecfd096989937fb2e62ff9df62ef9c9ee68f86d865cff7c442c7267b576",
+    "features-en": "48184e0818fc74be5748a76c16706a127d527222e234b4f0ad4bef9d6850d334",
+    "features-ar": "8d30830732caf680c9d765b57748af1b735eadfe53fabf87c8f8215cc9a10526",
+    "features-tr": "87d332b4c4f8a994a823addc2a62efeec295e5de2f98dc4500561c53078c58d1",
+    "faq-en": "efe90568c95c484405a7644358c66dcc0175e2dfb29f485a22542b4e8226fcd2",
+    "faq-ar": "edf855ebd1e4f88f23faff2cc0c3bac2eef26b43f0467d2cf3329b5c0ab908a2",
+    "faq-tr": "f0953aff9071ed5294e9ffdbec18fbc654fafabf44b5cd61dc4fa66dfcc6e1d5",
     // The root's "page not found": the short footer.
-    notFound: "5ea1be16748b81442bba72033753f018f6f39f22dca1a7b2e4033909f39ad7e9",
+    notFound: "90c5e42e9bfb3362f1f988c87a68684af39ae84ef32d30d949f064f600ac8d22",
   };
   const pages = async () => {
     const out: Record<string, string> = {};
@@ -193,7 +195,7 @@ describe("281 the pages with the header and footer", () => {
       expect(bottom).not.toContain('href="/terms"');
       // Data-driven parts stay: the WhatsApp number, the company line, the languages.
       expect(bottom).toContain("data-whatsapp=");
-      expect(bottom).toContain("Yallapp · Cairo, Egypt");
+      expect(bottom.replace(/<!-- -->|<\/?span[^>]*>/g, "")).toContain(companyNotice("en"));
       expect(page).not.toContain("data-se-id");
     }
     // Arabic has the label in code (no Arabic of its own given), the links in Arabic.

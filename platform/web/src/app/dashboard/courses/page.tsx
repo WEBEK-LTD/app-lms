@@ -15,8 +15,7 @@ import { dashboardText } from "@/lib/dashboard-lang";
 import { richText } from "@/i18n/rich";
 import { courseStage, isTeachersApp } from "@/lib/teachers/service";
 import { SampleEntries, type SampleQuery } from "@/components/samples";
-import { DEMO_BRANDS } from "@/lib/demo/content";
-import { startedFromDemo } from "@/lib/demo/start";
+import { startedFromDemo, startedFromName } from "@/lib/demo/start";
 import type { DashKey } from "@/i18n/dashboard";
 import { CoursesAnchors, CoursesTabs } from "./tabs";
 import { CoursesBrowser, type CourseRowData } from "./courses-browser";
@@ -54,7 +53,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
   const lessons = setup.courses.reduce((sum, c) => sum + lessonsOf(c).length, 0);
   const has = setup.courses.length > 0;
   const demo = startedFromDemo(app);
-  const sampleLabel = demo ? { label: t("start.first.from", { demo: DEMO_BRANDS[demo].appName }), demo } : { label: t("samples.badge"), demo: null };
+  const sampleLabel = demo ? { label: t("start.first.from", { demo: startedFromName(app, t) ?? "" }), demo } : { label: t("samples.badge"), demo: null };
   const rows: CourseRowData[] = setup.courses.map((c) => {
     const stage = courseStage(c);
     return {

@@ -1,5 +1,5 @@
 import type { IconName } from "@/components/icon-names";
-import { demoSlugOfKind, KINDS, kindById } from "./app/kinds";
+import { demoSlugOfKind, KINDS, kindById, publicKindName } from "./app/kinds";
 import { ALL_STORES_TEXT, MORE_ANDROID_STORES_TEXT, PUBLISHED_STORES_TEXT } from "./stores";
 
 /** "a, b and c" (or "a, b or c"). */
@@ -1894,7 +1894,7 @@ const STUDIO_SOLUTION_COPY: SolutionCopy[] = [
       },
       {
         q: "Is a car showroom app a Yallapp Studio project?",
-        a: "Yes. It is made in Yallapp Studio, starts from one of three premium templates, Diwan, Mizan or Layan, and has Studio's own plans.",
+        a: "Yes. It is made in Yallapp Studio, starts from one of five premium templates, Majd, Diwan, Mizan, Layan or Raya, and has Studio's own plans.",
       },
     ],
   },
@@ -2425,7 +2425,7 @@ export const STEPS: Step[] = [
     icon: "link",
     text: "Choose your app type and where its content comes from: your website, an online platform, your own API, or nothing at all.",
     details: [
-      listText(KINDS.map((k) => k.name), "or"),
+      listText(KINDS.map(publicKindName), "or"),
       "WordPress plugin, Shopify, ikas, Ticimax, IdeaSoft, Wix, Salla, Zid, Teachable, Thinkific or SimplyBook.me",
       "No website? Add products, courses, services or listings in the dashboard",
     ],
@@ -2705,7 +2705,7 @@ export const FAQ: FaqGroup[] = [
       },
       {
         q: "Do you have coupons?",
-        a: "Sometimes. Enter the code on the card payment form and the price updates before you pay.",
+        a: "Sometimes. Enter the code under the plans in your dashboard, and their prices update before you pay.",
       },
       {
         q: "What happens when my plan ends?",

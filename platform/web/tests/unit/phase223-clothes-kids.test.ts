@@ -14,6 +14,7 @@ import type { SignatureLook } from "@/lib/studio/demo-designs/signature";
 import type { SectionContext } from "@/lib/studio/sections";
 import { allNodes } from "@/lib/studio/tree";
 import { lookColour } from "@/lib/demo/picker";
+import { startTemplateOf, templateColour } from "@/lib/demo/start-templates";
 import { DEMO_BRANDS } from "@/lib/demo/content";
 import { withDemoFacts } from "@/lib/studio/demo-templates";
 import { readFileSync as readSource } from "node:fs";
@@ -202,7 +203,10 @@ describe("223 Lujain's and Toota's templates C and D", () => {
     const page = readSource(join(ROOT, "src", "app", "start", "[demo]", "make", "page.tsx"), "utf8");
     expect(page).toContain("swatchesFor(colour)");
     expect(page).not.toContain("swatchesFor(brand.primaryColor)");
-    expect(readSource(join(ROOT, "src", "app", "actions", "start.ts"), "utf8")).toContain("lookColour(demo, look)");
+    // 295 The action asks for the colour of the template the address names, and a look's is the look's.
+    expect(templateColour(startTemplateOf(CLOTHES_DEMO, { look: "d" })!)).toBe("#9C5F3C");
+    expect(templateColour(startTemplateOf(KIDS_DEMO, { look: "d" })!)).toBe("#5D6F4E");
+    for (const file of [page, readSource(join(ROOT, "src", "app", "actions", "start.ts"), "utf8")]) expect(file).toContain("chosen ? templateColour(chosen) : lookColour(demo, null)");
   });
 
   it("names the demo in Arabic in its Arabic header: لُجين and توتة, every look", () => {

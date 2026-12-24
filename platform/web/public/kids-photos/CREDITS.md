@@ -1,6 +1,6 @@
 # Photo credits
 
-209 Toota's (the kids' clothes shop demo's) photos, for its looks A and B. All come from StockSnap (found through Openverse, `source=stocksnap`) and are dedicated to the public domain (CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/); each file's StockSnap page has the terms. They were given a light colour grade so the grids look alike, cut to 4:5 around the part the approved designs show and resized to 720 × 900; the wide ones used as banners (baby-flatlay.jpg, balloons.jpg, birthday-cake.jpg, cupcake.jpg, girl-desk.jpg, white-dresses.jpg) were only resized to 900 wide. The shop, its clothes and its prices they illustrate in the demo are fictional.
+Toota's (the kids' clothes shop demo's) photos, for its looks A and B. All come from StockSnap (found through Openverse, `source=stocksnap`) and are dedicated to the public domain (CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/); each file's StockSnap page has the terms. They were given a light colour grade so the grids look alike, cut to 4:5 around the part the approved designs show and resized to 720 × 900; the wide ones used as banners (baby-flatlay.jpg, balloons.jpg, birthday-cake.jpg, cupcake.jpg, girl-desk.jpg, white-dresses.jpg) were only resized to 900 wide. The shop, its clothes and its prices they illustrate in the demo are fictional.
 
 - **baby-flatlay.jpg**: "Baby Clothes" by Matt Bango, CC0 1.0. https://stocksnap.io/photo/baby-clothes-Q2NLOOVQBU
 - **baby-legs.jpg**: "Child Baby" by Matt Bango, CC0 1.0. https://stocksnap.io/photo/child-baby-CVWOE7B8EK

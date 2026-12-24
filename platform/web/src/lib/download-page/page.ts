@@ -7,6 +7,7 @@ import type { App, Build, DownloadPageLang, DownloadPageSettings } from "../data
 import { storeLinks } from "../links/fallback";
 import { publishedLayout } from "../pages/layout";
 import { pickLanguage } from "../pages/translate";
+import { deviceOf, type Device } from "./device";
 import { SLUG_PATTERN } from "./slug";
 import { DOWNLOAD_LANGS } from "./words";
 
@@ -50,19 +51,7 @@ export async function loadDownloadPage(store: DataStore, slug: string): Promise<
 
 // The visitor ----------------------------------------------------------------
 
-export type Device = "ios" | "android" | "other";
-
-/** Link previews and search engines see the page, whatever phone they say they are. */
-const BOT = /bot\b|bot\/|crawler|spider|slurp|facebookexternalhit|facebot|whatsapp|telegram|slack|discord|linkedin|skype|embedly|preview|lighthouse|headless/i;
-
-/** The visitor's phone, from its User-Agent: an iPhone or iPad, an Android phone, or anything else. */
-export function deviceOf(userAgent: string | null | undefined): Device {
-  const ua = userAgent ?? "";
-  if (!ua || BOT.test(ua)) return "other";
-  if (/iPhone|iPad|iPod/.test(ua)) return "ios";
-  if (/Android/.test(ua)) return "android";
-  return "other";
-}
+export { deviceOf, type Device };
 
 /** The store page a phone goes straight to: its own store, when the app is live there; null: the page. */
 export function storeFor(device: Device, links: StoreLinksView): string | null {

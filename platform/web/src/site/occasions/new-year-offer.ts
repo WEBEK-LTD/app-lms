@@ -107,10 +107,15 @@ export function planPricingPath(lang: Lang, planId: string | null): string | nul
 /** 253 The website's pages at most (webek.org's Premium Design plan, the owner's figure): one value for every language. */
 export const WEBSITE_PAGES = 12;
 
-/** The placeholders of the page's words. */
+/**
+ * The placeholders of the page's words: `{plan}` after "Yallapp Studio" (293
+ * a plan the team named "Studio App Business" isn't "Yallapp Studio Studio
+ * App Business"), `{planName}` for its whole name.
+ */
 export function newYearValues(lang: Lang, occasion: OccasionRecord, planName: string): Record<string, string> {
   return {
-    plan: planName,
+    plan: planName.replace(/^(?:Yallapp )?Studio (?=\S)/i, ""),
+    planName,
     yearly: formatNumber(lang, occasion.percent),
     lifetime: formatNumber(lang, occasion.lifetimePercent ?? 0),
     codeYearly: occasion.couponCode,

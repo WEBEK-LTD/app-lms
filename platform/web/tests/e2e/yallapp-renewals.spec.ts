@@ -1,5 +1,6 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { E2E } from "../../playwright.config";
+import { LEGAL_COMPANY } from "../../src/lib/company";
 import { startYallappPaypal, startYallappStripe, stripeSignature } from "./fake-yallapp-billing";
 import { expectReceiptAttached, mailsWithFiles } from "./receipts";
 
@@ -34,13 +35,15 @@ async function stripeSays(request: APIRequestContext, type: string, object: Reco
 
 async function payAMonth(way: "Card, in US dollars" | "PayPal, in US dollars") {
   await own.goto("/dashboard/license");
-  const form = own.locator("#renew");
-  await form.getByRole("radio", { name: way }).check();
-  await expect(form.getByText("$20 / month")).toBeVisible();
-  await expect(form.getByText("Renews on its own each period until you stop it.")).toBeVisible();
-  await form.getByLabel("City").fill("Beirut");
-  await form.getByLabel("Billing address").fill("Hamra Street 24");
-  await form.getByRole("button", { name: /Pay/ }).last().click();
+  const plans = own.locator("[data-plan-chooser]");
+  await plans.getByRole("radio", { name: way }).check();
+  const growth = plans.locator('[data-plan="growth"]');
+  await expect(growth.locator("[data-plan-price]")).toContainText("$20 / month");
+  await expect(growth.getByText("Renews on its own until you stop it.")).toBeVisible();
+  // 292 Who the money goes to: the name a bank statement shows.
+  await expect(plans.getByText(`The payment goes to ${LEGAL_COMPANY.name}, the company that runs Yallapp.`)).toBeVisible();
+  // 296 Straight to the way's own page.
+  await growth.locator('button[type="submit"]').click();
 }
 
 test.beforeAll(async ({ browser }) => {

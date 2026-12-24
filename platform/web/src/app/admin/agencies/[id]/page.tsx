@@ -144,7 +144,7 @@ export default async function AgencyAdminPage({ params, searchParams }: PageProp
               </label>
               <label className="flex items-center gap-2.5 text-sm sm:col-span-2">
                 <input type="checkbox" name="noContact" defaultChecked={agency.noContact} />
-                Don&apos;t contact its clients: no offers or marketing emails from Yallapp to them
+                Don&apos;t contact its clients: no offers, announcements or marketing emails from Yallapp to them, only updates and maintenance notices
               </label>
               <label className="flex items-center gap-2.5 text-sm sm:col-span-2">
                 <input type="checkbox" name="whiteLabelOn" defaultChecked={agency.whiteLabelOn === true} data-admin-white-label="" />

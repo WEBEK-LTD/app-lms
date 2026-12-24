@@ -131,7 +131,7 @@ export const NEW_YEAR_TR: NewYearText = {
     signUp: "Hesap oluşturun",
     none: "Yallapp Studio {plan} için bu kampanyada henüz fiyat yok. Bize yazın, fiyat belli olunca haber verelim.",
     noneLink: "Yallapp Studio {plan} paketini normal fiyatıyla görün",
-    signedOutNote: "Yeni misiniz? Hesabınızı oluşturun, Yallapp Studio'da bir proje başlatın ve Paket sayfasında {plan} seçin: kodu orada yazın ya da buraya dönüp düğmeye basın.",
+    signedOutNote: "Yeni misiniz? Hesabınızı oluşturun, Yallapp Studio'da bir proje başlatın ve Paket sayfasında {planName} seçin: kodu orada yazın ya da buraya dönüp düğmeye basın.",
   },
   steps: {
     title: "Nasıl işler",
@@ -151,7 +151,7 @@ export const NEW_YEAR_TR: NewYearText = {
       "Her kod hesap başına bir kez, kullandığınız ödemede. Yıllık paket normal fiyatla yenilenir.",
       "WABEK Business (WhatsApp kampanyaları, ekip gelen kutusu, otomasyon ve giriş kodları) Yallapp paketiniz sürdükçe dahildir: yıllık seçenekte bir yıl, ömür boyu seçenekte ömür boyu.",
       "Web sitesi webek.org iş birliğiyle sizin için yapılır: alan adı ve barındırma ilk yıl ücretsizdir, sonra Yallapp aboneliğiniz sürdükçe webek.org'da %50 indirimle yenilenir.",
-      "Fiyatlar, Yallapp'ın belirlediği paket fiyatlarıdır ve ABD doları olarak tahsil edilir; ödeme formu ödemeden önce tam olarak ne ödeyeceğinizi gösterir.",
+      "Fiyatlar, Yallapp'ın belirlediği paket fiyatlarıdır ve ABD doları olarak tahsil edilir; ödeme sayfası ödemeden önce tam olarak ne ödeyeceğinizi gösterir.",
     ],
   },
   faq: {

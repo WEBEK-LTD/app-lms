@@ -2,6 +2,7 @@
 
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { countryOfNumber } from "@/lib/account/country";
 import { NEXT_COOKIE, safeNext } from "@/lib/apps/move-link";
 import { authenticate, registerClient } from "@/lib/auth/accounts";
 import { hashPassword } from "@/lib/auth/password";
@@ -74,8 +75,9 @@ async function signUp(formData: FormData, lang: Lang): Promise<FormState> {
     return { errors: { email: "This email can't be used for a client account." }, values };
   }
   try {
-    // 52 The country the sign-up came from: Yallapp's prices show in its currency.
-    const { user, client } = await registerClient(store, { ...parsed.data, country: countryFromHeaders(await headers()) }, now);
+    // 52 The country the sign-up came from; 294.8 when the request doesn't say, the one of the WhatsApp number they gave, else none.
+    const country = countryFromHeaders(await headers()) ?? countryOfNumber(parsed.data.whatsapp);
+    const { user, client } = await registerClient(store, { ...parsed.data, country }, now);
     // 78 The sign-up, with where it came from.
     await recordSignUp(store, client, signupSourceFrom(formData));
     await startSession(user);

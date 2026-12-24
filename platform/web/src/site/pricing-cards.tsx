@@ -3,12 +3,12 @@ import { AccountLink } from "@/components/account-link";
 import { StoreMarks } from "@/components/brand-marks";
 import { Icon } from "@/components/icon";
 import { planAmounts, planLimitLinesFor, planPriceFor, planStoresLineFor, Price, storageText, withPrice } from "@/components/plan-cards";
-import { choiceLabels, pagesText } from "@/components/studio-marketing";
+import { pagesText, studioCardLines } from "@/components/studio-marketing";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import type { Contact } from "@/lib/contact";
 import { periodPrices } from "@/lib/billing/period-prices";
 import type { PeriodKey } from "@/lib/billing/periods";
-import { hasFeature, planStores, STUDIO_PLAN_CHOICES, type PlanInfo, type PriceView } from "@/lib/plans";
+import { hasFeature, planStores, type PlanInfo, type PriceView } from "@/lib/plans";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { richText } from "@/i18n/rich";
@@ -36,25 +36,23 @@ interface Line {
   included?: boolean;
 }
 
-/** A card's lines in order: the regular plan's highlights; a Studio plan's pages, phones, choices, highlights and storage. */
+/** A card's lines in order: the regular plan's highlights; a Studio plan's pages, phones, choices, other lines and storage, each said once. */
 export function cardLines(lang: Lang, plan: PlanInfo, family: Family): Line[] {
   if (family === "regular") return plan.highlights.map((text) => ({ text }));
   const words = messagesFor(lang).plans;
-  const choices = choiceLabels(lang);
-  const on = (id: string) => (plan.features as readonly string[]).includes(id);
+  const { included, other } = studioCardLines(lang, plan);
   return [
     { text: pagesText(lang, plan) },
     { text: hasFeature(plan, "ios") ? words.androidIos : words.android },
-    ...STUDIO_PLAN_CHOICES.filter((id) => choices[id] && on(id)).map((id) => ({ text: choices[id]!.label, included: true })),
-    ...plan.highlights.map((text) => ({ text })),
+    ...included.map((text) => ({ text, included: true })),
+    ...other.map((text) => ({ text })),
     { text: formatMessage(lang, words.storage, { size: storageText(lang, plan.limits.storageGb) }) },
   ];
 }
 
 /** The Studio choices a plan doesn't include. */
 export function missingChoices(lang: Lang, plan: PlanInfo): string[] {
-  const choices = choiceLabels(lang);
-  return STUDIO_PLAN_CHOICES.filter((id) => choices[id] && !(plan.features as readonly string[]).includes(id)).map((id) => choices[id]!.label);
+  return studioCardLines(lang, plan).missing;
 }
 
 function Tick({ off = false }: { off?: boolean }) {
@@ -250,7 +248,7 @@ export function RegularPlanCards({ plans, view, lang, period }: { plans: PlanInf
 export function StudioPlanCards({ plans, view, lang, period, contact }: { plans: PlanInfo[]; view: PriceView; lang: Lang; period: PeriodKey | null; contact: Contact }) {
   const s = messagesFor(lang).studio;
   const wa = (chunk: string): ReactNode => (
-    <WhatsAppLink lines={contact.lines} country={contact.country}>
+    <WhatsAppLink lines={contact.lines}>
       {chunk}
     </WhatsAppLink>
   );

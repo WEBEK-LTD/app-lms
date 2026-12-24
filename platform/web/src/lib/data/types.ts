@@ -100,8 +100,10 @@ export interface Client {
   activatedAt: Date | null;
   /**
    * 52 The account's country (ISO 3166-1 alpha-2): set from the request at
-   * sign-up and from the billing country on the payment form. It decides
-   * the currency Yallapp's prices are shown in, before the request's own.
+   * sign-up (294.8 from the WhatsApp number when the request doesn't say)
+   * and from the billing country on the payment form. It decides which of
+   * Yallapp's WhatsApp numbers is the account's own, before the request's
+   * country (lib/account/country.ts).
    */
   country?: string | null;
   /** 125 The account manager Yallapp chose from its own team (a user with a `StaffProfile` marked account manager); null for none. */
@@ -763,6 +765,8 @@ export interface AppWhatsappSender {
 export interface FirstSteps {
   /** The demo's id (lib/demo/constants.ts DemoId). */
   demo: string;
+  /** 295 The template it started from when that isn't the demo's own (Raya, Maarad: lib/demo/start-templates.ts), whose name is said then. */
+  template?: string;
   startedAt: string;
   /** Steps marked done by hand: `photos`. */
   done: string[];
@@ -1140,8 +1144,8 @@ export interface Build {
 /** 285.7 What says whether a build can be downloaded, without its configuration and store texts. */
 export type BuildFiles = Pick<Build, "id" | "appId" | "number" | "status" | "artifacts"> & { variant: BuildVariant };
 
-/** 274.6 What the frequent job looks at in an app's newest builds, without their configuration and store texts. */
-export type BuildHead = Pick<Build, "id" | "appId" | "number" | "versionName" | "status" | "release" | "createdAt" | "updatedAt"> & { variant: BuildVariant };
+/** 274.6 What the frequent job (and 274.7 the bell) looks at in an app's newest builds, without their configuration and store texts. */
+export type BuildHead = Pick<Build, "id" | "appId" | "number" | "versionName" | "versionCode" | "status" | "release" | "createdAt" | "updatedAt" | "finishedAt"> & { variant: BuildVariant };
 
 /**
  * 87.2 docs/api/pipeline.yaml FailureCode. 151 The iPhone app's: a bundle ID
@@ -2220,8 +2224,8 @@ export interface PaymentWebhookReceipt {
   livemode?: boolean | null;
   /** When one was refused since (ISO); null: none since the last good one. */
   failedAt?: string | null;
-  /** Why: its signature didn't match, or no signing secret was saved to check it. */
-  failure?: "signature" | "no_secret" | null;
+  /** Why: its signature didn't match, no signing secret was saved to check it, or 291.15 Stripe sends it as a Thin event, without the payment. */
+  failure?: "signature" | "no_secret" | "thin" | null;
 }
 
 /** 96.1 The client's own PayPal REST app: its client ID (not a secret) and secret. */
@@ -2994,7 +2998,7 @@ export interface PaymentProviderSetting {
 export interface YallappBillingSetting {
   /** 291.3 The local gateway: Kashier or Fawaterk (pounds), or iyzico. */
   planProvider: YallappLocalProviderId;
-  /** Egyptian pounds for one US dollar; null: only prices with their own dollar figure show in dollars. */
+  /** Egyptian pounds for one US dollar, for prices saved with pounds only; null: 291.16 the day's rate (lib/settings/platform.ts yallappBilling). */
   egpPerUsd: number | null;
   /**
    * 291.3 The gateways clients choose from at checkout: Stripe (card, in
@@ -3069,10 +3073,12 @@ export interface PlatformSettingValues {
 }
 
 export interface ContactSetting {
-  /** As shown, like +90 544 673 19 42. 72 The number for customers outside Egypt (and wherever the country isn't known). */
+  /** As shown, like +1 623 887 5265. 72 The number for customers outside Egypt, 294 and outside Türkiye (and wherever the country isn't known). */
   whatsapp: string;
   /** 72 The number for customers in Egypt, as shown, like +20 104 256 0010. Missing in settings saved before Phase 72: the default. */
   whatsappEgypt?: string;
+  /** 294 The number for customers in Türkiye, as shown, like +90 541 847 79 76. Missing in settings saved before Phase 294: the default. */
+  whatsappTurkiye?: string;
   email: string;
 }
 
@@ -6702,6 +6708,13 @@ export interface OwnerDevice {
   lastSeenAt: Date;
 }
 
+/** 274.7 A device with its person and the account they own, when they own one. */
+export interface OwnerSessionRow {
+  device: OwnerDevice;
+  user: User;
+  own: Client | null;
+}
+
 /** 214 The token that starts a new order's Live Activity on the phone (iOS 17.2 push-to-start), and each order's activity token. */
 export interface OwnerLiveActivity {
   start: string | null;
@@ -8808,7 +8821,7 @@ export interface Agency {
   tier: string;
   /** Its own discount in basis points (2500 = 25%) instead of its tier's; null: its tier's. */
   discountBp: number | null;
-  /** We don't send its clients our offers or marketing emails. */
+  /** We don't send its clients our offers, announcements or marketing emails (lib/agencies/quiet.ts). */
   noContact: boolean;
   createdAt: Date;
   updatedAt: Date;
@@ -8856,6 +8869,15 @@ export type AgencyInput = Omit<Agency, "id" | "createdAt" | "updatedAt" | "ended
 export type AgencyPatch = Partial<Pick<Agency, "name" | "status" | "tier" | "discountBp" | "noContact" | "endedAt" | "sales" | "brand" | "whiteLabelOn" | "domainLive" | "messaging">>;
 /** 92.9 The agency's addresses: each one belongs to one agency at most. */
 export type AgencyAddressPatch = Partial<Pick<Agency, "domain" | "subdomain">>;
+
+/** 92.13 Someone in the accounts under some agencies (listAgencyPeople): an account's owner, or one of its team. */
+export interface AgencyPerson {
+  email: string;
+  /** On the account's team; false: its owner. */
+  team: boolean;
+  /** One of the team who has an account of their own too, under none of those agencies. */
+  ownAccount: boolean;
+}
 
 /**
  * 92.6 What an agency charges its clients and how they pay it: its own

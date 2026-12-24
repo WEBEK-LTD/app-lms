@@ -1,12 +1,10 @@
 import type { DashKey } from "@/i18n/dashboard";
 import { formatDate } from "@/i18n/format";
 import { addDays, dayOf } from "../analytics/days";
-import { appZone } from "../analytics/zone";
-import type { AppAreas } from "../app/areas";
+import { zoneOf } from "../analytics/zone";
 import { localToUtc } from "../bookings/time";
 import { parseCoupon } from "../catalog/coupons";
 import { catalogSettings } from "../catalog/settings";
-import type { DataStore } from "../data/store";
 import type {
   App,
   CatalogCoupon,
@@ -26,7 +24,7 @@ import {
   type OwnerContext,
   type OwnerResult,
 } from "./http";
-import { mainCurrency, saleEvents, type SaleEvent } from "./prime";
+import { mainCurrency, saleEvents, type SaleEvent, type SalesRead } from "./prime";
 import { appScope, money, ownerAreas } from "./sales";
 import { recordTeamActivity, type TeamAction } from "../team/activity";
 
@@ -97,16 +95,15 @@ const sumIn = (events: readonly SaleEvent[], currency: string) =>
 
 /** The goal's progress now: the sales of its period so far in the app's main currency. */
 export async function goalProgress(
-  store: DataStore,
+  sales: SalesRead,
   app: App,
-  areas: AppAreas,
   goal: PrimeAlertSetting,
   zone: string,
   now: Date,
 ) {
   const period = goal.period ?? "day";
   const range = periodOf(period, dayOf(now, zone), zone);
-  const events = await saleEvents(store, app, areas, range.start, now);
+  const events = await sales(range.start, now);
   const currency = mainCurrency(events) ?? catalogSettings(app).currency;
   const current = sumIn(events, currency);
   const target = goal.amountCents ?? 0;
@@ -120,25 +117,29 @@ export async function goalProgress(
   };
 }
 
-/** `Today.goal`: the person's goal on this Prime app, or null without one. */
+/** The person's sales goal on this app, when they set one. */
+export async function goalOf(
+  ctx: OwnerContext,
+  app: App,
+): Promise<PrimeAlertSetting | null> {
+  const saved = await ctx.deps.store.getPrimeAlerts(ctx.user.id, app.id);
+  return (
+    saved?.alerts.find(
+      (a) => a.kind === "sales_goal" && a.on && (a.amountCents ?? 0) > 0,
+    ) ?? null
+  );
+}
+
+/** `Today.goal`: how far the person's goal on this Prime app is, or null without one. */
 export async function todayGoalJson(
   ctx: OwnerContext,
   app: App,
-  areas: AppAreas,
+  sales: SalesRead,
+  goal: PrimeAlertSetting | null,
+  zone: string,
 ) {
-  const saved = await ctx.deps.store.getPrimeAlerts(ctx.user.id, app.id);
-  const goal = saved?.alerts.find(
-    (a) => a.kind === "sales_goal" && a.on && (a.amountCents ?? 0) > 0,
-  );
   if (!goal) return null;
-  const p = await goalProgress(
-    ctx.deps.store,
-    app,
-    areas,
-    goal,
-    await appZone(ctx.deps.store, app),
-    ctx.deps.now,
-  );
+  const p = await goalProgress(sales, app, goal, zone, ctx.deps.now);
   return {
     period: p.period,
     target: money(p.target, p.currency),
@@ -166,7 +167,7 @@ export async function getPrimeCustomers(
   if (period !== "week" && period !== "month")
     throw invalid({ period: "The request isn't valid." });
   const { store, now } = ctx.deps;
-  const zone = await appZone(store, app);
+  const zone = zoneOf(app, ctx.client);
   const today = dayOf(now, zone);
   const span = period === "week" ? 7 : 30;
   const start = localToUtc(addDays(today, -(span - 1)), "00:00", zone);
@@ -274,7 +275,7 @@ export async function getPrimeProducts(
   if (period !== "week" && period !== "month")
     throw invalid({ period: "The request isn't valid." });
   const { store, now } = ctx.deps;
-  const zone = await appZone(store, app);
+  const zone = zoneOf(app, ctx.client);
   const today = dayOf(now, zone);
   const span = period === "week" ? 7 : 30;
   const start = localToUtc(addDays(today, -(span - 1)), "00:00", zone);

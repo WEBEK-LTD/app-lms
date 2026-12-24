@@ -28,7 +28,7 @@ import type {
 import type { CatalogOrderLine } from "./types";
 import { cancelledVendors } from "./vendor-parts";
 import type { ProductReview, ProductReviewInput, ProductReviewPatch, ShopWishlistItem, StockAlert } from "./types";
-import type { Agency, AgencyAddressPatch, AgencyApplication, AgencyApplicationStatus, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencySale, Client as AgencyClient } from "./types";
+import type { Agency, AgencyAddressPatch, AgencyApplication, AgencyApplicationStatus, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencyPerson, AgencySale, Client as AgencyClient } from "./types";
 import type { MarketDiscount, MarketDiscountKind } from "./types";
 import type { YallaCode, YallaCodePatch, YallaCodeSite, YallaDownload, YallaEntitlement, YallaGrant, YallaProduct, YallaSiteBind } from "../yalla/types";
 import type { Contract, ContractCode, ContractEvent, ContractFilter, ContractSignature, ContractStatus, ContractSync, ContractTemplate, ContractTemplateReview, ContractVersion, ContractVersionStatus } from "../contracts/types";
@@ -267,7 +267,7 @@ import type { PublishingEvent, PublishingRequest } from "./types";
 import type { ChatConversation, ChatConversationKind, ChatConversationPatch, ChatMember, ChatMemberSource, ChatMessage, ChatParticipant, ChatReport, ChatReportOutcome, ChatSession, ChatUploadInfo } from "./types";
 import type { AppError, ClientMilestone, JobRun, MilestoneKind, ProductDay, RekeyCell, TeamAlert, TeamAlertKind, WatchedJob } from "./types";
 import { candidatesIn, needsRekey } from "../crypto/rekey";
-import type { OwnerDevice, OwnerDevicePatch, OwnerPushSounds } from "./types";
+import type { OwnerDevice, OwnerDevicePatch, OwnerPushSounds, OwnerSessionRow } from "./types";
 import type { CourierAccount, CourierChallenge, CourierDevice, CourierDevicePatch } from "./types";
 // 114 Email campaigns
 import type { BotPhrase, BotUnmatched, BotUnmatchedStatus } from "../bot/types";
@@ -542,6 +542,20 @@ export class MemoryStore implements DataStore {
       .map(clone);
   }
 
+  async listAgencyPeople(agencyIds: string[]): Promise<AgencyPerson[]> {
+    const under = (client: Client) => !!client.agencyId && agencyIds.includes(client.agencyId);
+    const people: AgencyPerson[] = [];
+    for (const client of [...this.clients.values()].filter(under)) {
+      const owner = this.users.get(client.userId);
+      if (owner) people.push({ email: owner.email, team: false, ownAccount: false });
+      for (const { user } of await this.listTeamMembers(client.id)) {
+        const own = await this.getClientByUserId(user.id);
+        people.push({ email: user.email, team: true, ownAccount: own !== null && !under(own) });
+      }
+    }
+    return people;
+  }
+
   // 92.5 An agency's balance, line by line.
   private agencyLedger: AgencyLedgerEntry[] = [];
 
@@ -691,10 +705,11 @@ export class MemoryStore implements DataStore {
     return { client: clone(client), user: clone(user), license: longest ? clone(longest) : null, apps };
   }
 
-  async listClients(input: { filter: ClientFilter; query?: string; now: Date }): Promise<ClientRow[]> {
+  async listClients(input: { filter: ClientFilter; query?: string; ids?: string[]; now: Date }): Promise<ClientRow[]> {
     const query = input.query?.trim().toLowerCase();
     const rows: ClientRow[] = [];
     for (const client of this.clients.values()) {
+      if (input.ids && !input.ids.includes(client.id)) continue;
       const row = this.rowFor(client);
       if (!row) continue;
       if (input.filter !== "all" && clientAccountState(row.client, row.license ? [row.license] : [], input.now) !== input.filter) continue;
@@ -994,7 +1009,7 @@ export class MemoryStore implements DataStore {
         taken.set(of, (taken.get(of) ?? 0) + 1);
         return taken.get(of)! <= limit;
       })
-      .map((b) => clone({ id: b.id, appId: b.appId, variant: b.variant ?? "app", number: b.number, versionName: b.versionName, status: b.status, release: b.release ?? null, createdAt: b.createdAt, updatedAt: b.updatedAt }));
+      .map((b) => clone({ id: b.id, appId: b.appId, variant: b.variant ?? "app", number: b.number, versionName: b.versionName, versionCode: b.versionCode, status: b.status, release: b.release ?? null, createdAt: b.createdAt, updatedAt: b.updatedAt, finishedAt: b.finishedAt }));
   }
 
   async listBuilds(input: { status?: BuildStatus; limit: number; newestFirst?: boolean }): Promise<Build[]> {
@@ -2259,6 +2274,8 @@ export class MemoryStore implements DataStore {
     statuses?: CatalogOrderStatus[];
     manualOnly?: boolean;
     awaitingManual?: boolean;
+    paidFrom?: Date;
+    paidBefore?: Date;
     offset: number;
     limit: number;
   }): Promise<{ items: CatalogOrder[]; total: number }> {
@@ -2268,7 +2285,9 @@ export class MemoryStore implements DataStore {
           o.appId === input.appId &&
           (input.userId === undefined || o.userId === input.userId) &&
           (!input.statuses || input.statuses.includes(o.status) || (input.awaitingManual === true && o.status === "pending" && Boolean(o.manualPayment))) &&
-          (!input.manualOnly || Boolean(o.manualPayment)),
+          (!input.manualOnly || Boolean(o.manualPayment)) &&
+          (!input.paidFrom || Boolean(o.paidAt && o.paidAt >= input.paidFrom)) &&
+          (!input.paidBefore || Boolean(o.paidAt && o.paidAt < input.paidBefore)),
       )
       .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime() || b.id - a.id);
     return { items: all.slice(input.offset, input.offset + input.limit).map(clone), total: all.length };
@@ -3546,6 +3565,8 @@ export class MemoryStore implements DataStore {
     campaignId?: number;
     userId?: number;
     statuses?: DonationStatus[];
+    paidFrom?: Date;
+    paidBefore?: Date;
     offset: number;
     limit: number;
   }): Promise<{ items: Donation[]; total: number }> {
@@ -3555,7 +3576,9 @@ export class MemoryStore implements DataStore {
           d.appId === input.appId &&
           (input.campaignId === undefined || d.campaignId === input.campaignId) &&
           (input.userId === undefined || d.userId === input.userId) &&
-          (!input.statuses || input.statuses.includes(d.status)),
+          (!input.statuses || input.statuses.includes(d.status)) &&
+          (!input.paidFrom || Boolean(d.paidAt && d.paidAt >= input.paidFrom)) &&
+          (!input.paidBefore || Boolean(d.paidAt && d.paidAt < input.paidBefore)),
       )
       .sort((a, b) => (b.paidAt ?? b.createdAt).getTime() - (a.paidAt ?? a.createdAt).getTime() || b.id - a.id);
     return { items: all.slice(input.offset, input.offset + input.limit).map(clone), total: all.length };
@@ -7664,6 +7687,10 @@ export class MemoryStore implements DataStore {
     return this.analyticsEvents.filter((e) => e.appId === appId && e.day === day).map((e) => ({ ...e, at: new Date(e.at) }));
   }
 
+  async countAppOpens(appId: string, day: string): Promise<number> {
+    return this.analyticsEvents.filter((e) => e.appId === appId && e.day === day && e.type === "app_open").length;
+  }
+
   async countAnalyticsActive(appId: string, fromDay: string, toDay: string): Promise<number> {
     return new Set(this.analyticsEvents.filter((e) => e.appId === appId && e.day >= fromDay && e.day <= toDay).map((e) => e.installId)).size;
   }
@@ -8301,6 +8328,12 @@ export class MemoryStore implements DataStore {
     return device ? clone(device) : null;
   }
 
+  async getOwnerSession(by: { id: string } | { refreshHash: string }): Promise<OwnerSessionRow | null> {
+    const device = "id" in by ? await this.getOwnerDevice(by.id) : await this.findOwnerDeviceByRefresh(by.refreshHash);
+    const user = device ? await this.getUserById(device.userId) : null;
+    return device && user ? { device, user, own: await this.getClientByUserId(user.id) } : null;
+  }
+
   async findOwnerDeviceByRefresh(refreshHash: string): Promise<OwnerDevice | null> {
     for (const device of this.ownerDevices.values()) if (device.refreshHash === refreshHash) return clone(device);
     return null;
@@ -8495,6 +8528,16 @@ export class MemoryStore implements DataStore {
       .filter((m) => m.userId === userId)
       .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
       .map(clone);
+  }
+
+  async listTeamsOfUser(userId: string): Promise<{ member: TeamMember; client: Client; owner: User }[]> {
+    const rows: { member: TeamMember; client: Client; owner: User }[] = [];
+    for (const member of await this.listMembershipsOfUser(userId)) {
+      const client = await this.getClientById(member.clientId);
+      const owner = client ? await this.getUserById(client.userId) : null;
+      if (client && owner) rows.push({ member, client, owner });
+    }
+    return rows;
   }
 
   async saveTeamMember(member: TeamMember): Promise<void> {
@@ -9868,8 +9911,8 @@ export class MemoryStore implements DataStore {
 
   /** Every table holding rows, but the records that outlive what they name (no foreign keys in MySQL). */
   private tables(): { rows(): Record<string, unknown>[]; remove(match: (row: Record<string, unknown>) => boolean): void }[] {
-    // 106.11 The designers' ledger and payouts are kept like sales (no foreign key in MySQL either), whoever's account goes.
-    const kept = new Set<unknown>([this.appDeletions, this.keptBilling, this.accountDeletions, this.auditEntries, this.deletedApps, this.apps, this.platformSettings, this.designerLedger, this.designerPayouts, this.agencyLedger, this.agencySales]);
+    // 106.11 The designers' ledger and payouts are kept like sales (no foreign key in MySQL either), whoever's account goes; 92.13 a campaign's list too.
+    const kept = new Set<unknown>([this.appDeletions, this.keptBilling, this.accountDeletions, this.auditEntries, this.deletedApps, this.apps, this.platformSettings, this.designerLedger, this.designerPayouts, this.agencyLedger, this.agencySales, this.mailRecipients]);
     const tables: { rows(): Record<string, unknown>[]; remove(match: (row: Record<string, unknown>) => boolean): void }[] = [];
     const isRow = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !(value instanceof Map) && !(value instanceof Set);
     for (const key of Object.keys(this) as (keyof this)[]) {

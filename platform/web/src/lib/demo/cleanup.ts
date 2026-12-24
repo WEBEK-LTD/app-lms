@@ -1,5 +1,8 @@
+import { DEFAULT_CONTACT } from "../contact";
+import { whatsappLines } from "../contact-lines";
 import type { DataStore } from "../data/store";
 import type { App, DemoPurgeCounts, ListingInquiry } from "../data/types";
+import { platformSetting } from "../settings/platform";
 import { listDemoApps } from "./apps";
 import { DEMO_RETENTION_HOURS, DEMO_SIGN_IN, DEMO_USER_NAME, BEAUTY_DEMO, CLOTHES_DEMO, KIDS_DEMO, TOYS_DEMO, MOBILES_DEMO, COMPUTERS_DEMO, ELECTRONICS_DEMO, demoIdOf, FLOWER_SHOP_DEMO, SHOWROOM_DEMO } from "./constants";
 import { refreshClothesSale } from "./clothes-entries";
@@ -29,6 +32,7 @@ import { seedShowroomVisitor } from "./showroom";
  * demo's orders; 278 the car showroom's rentals, test drives, cars offered
  * and questions) is deleted a day later
  * by the daily job, and their phones are signed out after a day without use.
+ * 294 The support number they show stays Yallapp's own as it is now.
  */
 
 export interface DemoCleanupReport {
@@ -40,6 +44,23 @@ export interface DemoCleanupReport {
 
 const total = (counts: DemoPurgeCounts) => Object.values(counts).reduce((sum, n) => sum + n, 0);
 
+/**
+ * 294 A demo app gives Yallapp's own international WhatsApp number as its
+ * support number, and Majd Motors as its showroom's, saved when the team
+ * last refreshed the demos (setup.ts). Once Admin › Settings › Contact
+ * details has another number, the demos follow it within a day.
+ */
+async function followContactNumber(store: DataStore, app: App, number: string, now: Date): Promise<App> {
+  if (demoIdOf(app) === SHOWROOM_DEMO) {
+    const showroom = await store.getShowroomSettings(app.id);
+    if (showroom && showroom.whatsapp !== number) await store.saveShowroomSettings(app.id, { ...showroom, whatsapp: number }, now);
+  }
+  if (!app.hostedSettings || app.hostedSettings.supportWhatsapp === number) return app;
+  const hostedSettings = { ...app.hostedSettings, supportWhatsapp: number };
+  await store.updateApp(app.id, { hostedSettings }, now);
+  return { ...app, hostedSettings };
+}
+
 /** The daily job's part: only the demo account's demo apps, never another app. */
 export async function cleanDemoActivity(store: DataStore, now: Date): Promise<DemoCleanupReport> {
   const before = new Date(now.getTime() - DEMO_RETENTION_HOURS * 3_600_000);
@@ -47,7 +68,9 @@ export async function cleanDemoActivity(store: DataStore, now: Date): Promise<De
   const apps = (await listDemoApps(store, { fresh: true })).filter((app) => app.demo === true);
   // Every demo app's in one go: a query per kind of row, not one per kind and app.
   report.deleted += total(await store.purgeDemoActivity(apps.map((app) => app.id), before));
-  for (const app of apps) {
+  const number = whatsappLines((await platformSetting(store, "contact"))?.value ?? DEFAULT_CONTACT).international.display;
+  for (const demo of apps) {
+    const app = await followContactNumber(store, demo, number, now);
     // 110.5 What the visitor made as the school's teacher and as the academy's demo teacher; the school day dated from today.
     const id = demoIdOf(app);
     if (id === "school") report.deleted += await refreshSchoolDay(store, app, now);

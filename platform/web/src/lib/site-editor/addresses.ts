@@ -28,6 +28,8 @@ export const RESERVED_SLUGS: ReadonlySet<string> = new Set([
   "api",
   "app-builder",
   "black-friday",
+  // 203.5 Yallapp Business on the phone's own store.
+  "business",
   // 290 The business cards an NFC card opens.
   "card",
   "community",

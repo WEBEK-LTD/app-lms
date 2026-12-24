@@ -255,8 +255,8 @@ tags:
       Roadmap 112.3: these screens are in the company's second app made for
       couriers (build config `role: courier`) only; its customers' app has
       none. `DeliveryConfig.courier_app` says where they were before:
-      `same`, in the company's app, shown only to couriers, which apps built
-      before 112.3 still do; `bundle`, in the second app;
+      `same`, in the company's app, shown only to couriers, which older
+      apps still do; `bundle`, in the second app;
       `yallapp_courier`, in the shared Yallapp Courier app, while the
       company's app has none.
 
@@ -303,7 +303,7 @@ tags:
     description: |
       Roadmap 115. The marketplace: many restaurants, supermarkets and shops in
       one app (a Yallapp Studio project of the kind `marketplace`, whose plan has the `market` feature,
-      growing 105.1's food delivery). Vendors are of three kinds
+      growing the food delivery above). Vendors are of three kinds
       (`restaurant`, `grocery`, `shop`); restaurants have menus, groceries and
       shops have departments, aisles and products, some sold by weight. The
       customer finds vendors (`GET /market/vendors`, `GET /market/search`),
@@ -405,7 +405,7 @@ tags:
       Roadmap 112.3: these screens are in the company's second app made for
       drivers (build config `role: driver`) only; its riders' app has none.
       `RidesConfig.driver_app` says where they were before: `same`, in the
-      company's app, shown only to drivers, which apps built before 112.3
+      company's app, shown only to drivers, which older apps
       still do; `bundle`, in the second app.
   - name: Taxi
     description: |
@@ -648,9 +648,9 @@ tags:
       | `campaign` | `<base>/campaign/12` | the campaign (Charity & donations) | a number |
       | `page` | `<base>/page/offers` | a page built in the dashboard | its slug |
 
-      The same table, with examples, is `docs/api/app-links.json`; the app,
-      the platform and the plugin follow it. A link of a kind the app type
-      doesn't have, or that doesn't match, opens the app's home.
+      The app, the platform and the plugin follow this table
+      (`docs/api/app-links.json`). A link of a kind the app type doesn't have,
+      or that doesn't match, opens the app's home.
 
       The phone checks that the domain trusts the app with two files the
       domain serves at its root, as JSON (`application/json`), without a
@@ -3015,7 +3015,7 @@ paths:
       description: >-
         Published courses. A private course (WordPress's Private visibility, which the LMS
         uses to hide a course from its catalog) is never listed, not even to its students:
-        they find it in `GET /me/courses` (50).
+        they find it in `GET /me/courses`.
       security: [{}, { bearerAuth: [] }]
       parameters:
         - $ref: '#/components/parameters/DisplayCurrency'
@@ -3061,7 +3061,7 @@ paths:
         A private course opens only for the students enrolled in it (bought, free or added by
         an administrator) and for whoever may read it on the website (its author, editors and
         administrators); anyone else gets `404 not_found`, as for a course that doesn't
-        exist (50). A course with a password on the website (roadmap 62) shows in the catalog
+        exist. A course with a password on the website (roadmap 62) shows in the catalog
         and opens as `password_protected`; see `CourseDetail`.
       security: [{}, { bearerAuth: [] }]
       parameters:
@@ -3158,7 +3158,7 @@ paths:
         with its lessons, quizzes, assignments and live classes in order. Items the student
         can't open are returned with `locked` set and no content. A private course's
         curriculum is `404 not_found` for whoever can't open the course (`GET
-        /courses/{course_id}`, 50). A course with a password on the website (62) has no topics
+        /courses/{course_id}`). A course with a password on the website has no topics
         for a student who isn't in it.
       security: [{}, { bearerAuth: [] }]
       parameters:
@@ -3212,7 +3212,7 @@ paths:
       operationId: enrollFree
       summary: Enroll in a free course
       description: >-
-        A course with a password on the website (62) is `403 enrollment_disabled`: the student
+        A course with a password on the website is `403 enrollment_disabled`: the student
         joins it on the website, where its password is entered.
         A course that needs a membership the student doesn't have (90.3,
         `CourseDetail.membership`) is `403 membership_required`.
@@ -3234,7 +3234,7 @@ paths:
       tags: [Learning]
       operationId: listMyCourses
       summary: List the student's courses
-      description: Private courses the student is enrolled in are listed too (50).
+      description: Private courses the student is enrolled in are listed too.
       parameters:
         - name: status
           in: query
@@ -3264,7 +3264,7 @@ paths:
       operationId: getLearningTime
       summary: The time the student spent learning this week
       description: >-
-        123 The last seven days to today (oldest first, in the academy's time zone), each
+        The last seven days to today (oldest first, in the academy's time zone), each
         with the minutes the student spent in lessons, the seven days' total against the
         seven before them, and the whole of it. The app counts the time
         (`POST /me/learning-time`).
@@ -3280,7 +3280,7 @@ paths:
       operationId: addLearningTime
       summary: Add the time spent in a lesson
       description: >-
-        123 The seconds the app counted while a lesson of the course was open and the app in
+        The seconds the app counted while a lesson of the course was open and the app in
         front, sent about once a minute and when the lesson closes; added to today's, at most
         a day's worth for each course.
       requestBody:
@@ -3351,7 +3351,7 @@ paths:
       description: >-
         Fails with `feature_disabled` when the LMS has no wishlist (`features.wishlist` is
         false). A course the student can't open (a private one they aren't in) is `404
-        not_found` (62).
+        not_found`.
       parameters:
         - $ref: '#/components/parameters/CourseId'
       responses:
@@ -3381,8 +3381,8 @@ paths:
       description: >-
         Free-preview lessons are public; everything else requires enrollment. A lesson of a
         private course is `404 not_found`, free previews included, for whoever can't open the
-        course (`GET /courses/{course_id}`, 50); so is a lesson of a course with a password on
-        the website for a student who isn't in it (62).
+        course (`GET /courses/{course_id}`); so is a lesson of a course with a password on
+        the website for a student who isn't in it.
       security: [{}, { bearerAuth: [] }]
       parameters:
         - $ref: '#/components/parameters/LessonId'
@@ -4064,7 +4064,7 @@ paths:
         135.5 Every currency with a day's rate, for the app's currency picker (the shop's
         own first, then the customer's region's, then these): named in the
         `Accept-Language` language. Send the one picked as `X-Currency` (or `?currency=`).
-        Rates are read once a day by Yallapp, never per request. 149 Only the app's own
+        Rates are read once a day by Yallapp, never per request. Only the app's own
         currencies when the owner chose some (`Config.customer_currency`), the shop's first;
         the shop's alone when the owner turned prices in the customer's currency off.
       security: [{}, { bearerAuth: [] }]
@@ -4182,7 +4182,7 @@ paths:
           schema: { type: number, minimum: 0 }
         - name: max_price
           in: query
-          description: "209 212 Products at this price or under (their price now), in the shop's currency (`GET /store/filters` `price.currency`), as WooCommerce's: a Studio product list's limit (\"Gifts under 100\") and the listing filters' highest price, with `min_price`."
+          description: "209 Products at this price or under (their price now), in the shop's currency (`GET /store/filters` `price.currency`), as WooCommerce's: a Studio product list's limit (\"Gifts under 100\") and the listing filters' highest price, with `min_price` (roadmap 212)."
           schema: { type: number, minimum: 0 }
         - name: brand
           in: query
@@ -6284,7 +6284,7 @@ paths:
       tags: [Donations]
       operationId: listMyDonations
       summary: List the signed-in user's donations
-      description: Confirmed donations started from the app while signed in, newest first, each with its receipt; 47 refunded ones too, with `refunded_total`.
+      description: Confirmed donations started from the app while signed in, newest first, each with its receipt; refunded ones too, with `refunded_total`.
       parameters:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PerPage'
@@ -10025,8 +10025,7 @@ paths:
       operationId: searchTaxiPlaces
       summary: Places for where to
       description: |
-        The same as `GET /maps/places`, kept for the taxi apps built before
-        roadmap 112.
+        The same as `GET /maps/places`, kept for older taxi apps.
         Places matching what the rider typed, near them first, from the
         company's Google Maps (Places) or OpenStreetMap search server
         (`TaxiConfig.map.search`). A Google place comes without its position:
@@ -10131,9 +10130,9 @@ paths:
       description: |
         Places matching what the person typed, near them first, on the
         app's map: the company's Google Maps (Places) or OpenStreetMap
-        search server, or the platform's search server, or 112.6 MapTiler's
+        search server, or the platform's search server, or MapTiler's
         geocoding with the tiles' key (`search` in
-        `TaxiConfig.map`, `DeliveryConfig.map`, `FoodConfig.map`, 131
+        `TaxiConfig.map`, `DeliveryConfig.map`, `FoodConfig.map`, or
         `StoreConfig.shipping.map` for a shop priced by distance). A Google
         place comes without its position: ask `GET /maps/places/{place_id}`
         when the person picks it. `feature_disabled` (403) when the app's map
@@ -10324,7 +10323,7 @@ paths:
       tags: [Teachers]
       operationId: followTeacher
       summary: Follow a teacher
-      description: The student gets a push (`new_course`) when a new course of the teacher is published. 123 On WordPress too, for any course's teacher (`Instructor.following`).
+      description: The student gets a push (`new_course`) when a new course of the teacher is published. On WordPress too, for any course's teacher (`Instructor.following`).
       parameters:
         - $ref: '#/components/parameters/TeacherId'
       responses:
@@ -14533,7 +14532,7 @@ components:
                 style:
                   type: string
                   enum: [classic, photo, card, minimal, premium, band]
-                  description: "`classic`: the app's own. `photo`: the form over a full-screen photo. `card`: the photo on top, the form in a card over it. `minimal`: the logo and the form, centred. `premium` (123): the welcome large over the photo (or the app's colours when there is none), the form on a card at the foot with its button in gold. `band` (258): the welcome and the logo in white on a band of the app's main colour at the top, the form on the page under it."
+                  description: "`classic`: the app's own. `photo`: the form over a full-screen photo. `card`: the photo on top, the form in a card over it. `minimal`: the logo and the form, centred. `premium` (roadmap 123): the welcome large over the photo (or the app's colours when there is none), the form on a card at the foot with its button in gold. `band` (roadmap 258): the welcome and the logo in white on a band of the app's main colour at the top, the form on the page under it."
                 image_url: { type: [string, 'null'], format: uri, description: "The photo of `photo`, `card` and `premium`." }
                 title: { type: object, additionalProperties: { type: string, maxLength: 60 }, description: 'Instead of "Welcome", per language code.', example: { en: Welcome to Safra, ar: أهلًا بك في سفرة } }
                 subtitle: { type: object, additionalProperties: { type: string, maxLength: 140 }, description: 'The line under it, per language code.' }
@@ -14965,8 +14964,8 @@ components:
                 and branding. Hiding YouTube's branding may break YouTube's
                 terms, and YouTube can block the videos from playing in the
                 app: the owner turns it on in the Yallapp dashboard at their own
-                risk. Missing means false (apps built before roadmap 72 always
-                hid the branding).
+                risk. Missing means false (apps built before it always hid the
+                branding).
         links:
           type: object
           description: |
@@ -14997,7 +14996,7 @@ components:
         showroom: { $ref: '#/components/schemas/ShowroomConfig', description: 'Roadmap 260. Present for car showroom apps.' }
         community: { type: object, description: "Roadmap 235. Present (empty for now) for Community apps: the app's own community is the Community API under this app, https://yallapp.com.tr/api/app/{app_id}/community/v1 (docs/api/community.yaml); a customer gets its token with POST /auth/app there." }
         taxi:
-          description: Roadmap 105.9. Ride apps' map (live taxi apps, and 112.1 ride hailing apps too); null or missing for other apps.
+          description: Roadmap 105.9. Ride apps' map (live taxi apps, and ride hailing apps too since roadmap 112.1); null or missing for other apps.
           oneOf:
             - $ref: '#/components/schemas/TaxiConfig'
             - type: 'null'
@@ -16118,10 +16117,9 @@ components:
     LinkResolution:
       type: object
       description: |
-        48 What an address on the site is (`GET /links/resolve`). The kinds
-        and the screens they open are in `docs/api/app-links.json`
-        (`resolved_kinds`); a kind this app type has no screen for opens the
-        in-app browser, like null.
+        48 What an address on the site is (`GET /links/resolve`), of the kinds
+        below (`docs/api/app-links.json`). A kind this app type has no screen
+        for opens the in-app browser, like null.
       required: [kind, id]
       properties:
         kind:
@@ -17391,7 +17389,7 @@ components:
 
     ShopPaused:
       type: [object, 'null']
-      description: "Release 16 (Yallapp Business's Pause the shop): not taking new orders for now, until `until` (null: until the shop reopens), with the reason it gave; null when it takes orders. Checkout answers 409 `shop_paused` (a shop), `restaurant_closed` or `vendor_closed` (a place) meanwhile."
+      description: "214 Yallapp Business's Pause the shop: not taking new orders for now, until `until` (null: until the shop reopens), with the reason it gave; null when it takes orders. Checkout answers 409 `shop_paused` (a shop), `restaurant_closed` or `vendor_closed` (a place) meanwhile."
       required: [until, reason, since]
       properties:
         until: { type: [string, 'null'], format: date-time }
@@ -19845,7 +19843,7 @@ components:
         prefix: { type: [string, 'null'], maxLength: 8 }
         suffix: { type: [string, 'null'], maxLength: 8 }
         highlight: { type: boolean, default: false }
-        size: { type: string, enum: [small, wide, tall, large, full], default: small, description: "For a bento tile: one cell, two across, two down, two by two, or 129 across every column." }
+        size: { type: string, enum: [small, wide, tall, large, full], default: small, description: "For a bento tile: one cell, two across, two down, two by two, or (roadmap 129) across every column." }
         gradient: { $ref: '#/components/schemas/StudioGradient' }
         color: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$' }
         action: { $ref: '#/components/schemas/Action' }
@@ -20192,7 +20190,8 @@ components:
       description: |
         128 For `map_header`: a drawn map (water, roads and parks in the
         app's light or dark colours; its land the element's `background`,
-        128.10 by night its `dark_background`, missing the dark map's own)
+        by night (roadmap 128.10) its `dark_background`, missing the dark
+        map's own)
         with `markers` at their places in percent from the start and the
         top, each its `icon` (a taxi when missing) in `accent` on a tile of
         `chip`, and with `me` the person's dot a little under the middle.
@@ -20500,7 +20499,7 @@ components:
         title: { type: string }
         subtitle: { type: [string, 'null'], example: 'Maadi · 185 m²' }
         image_url: { type: [string, 'null'], format: uri }
-        price_label: { type: [string, 'null'], description: Display text only. Never a purchase button on iOS. In the shop's currency (161 kept for older apps; `price` has it in the customer's)., example: 'EGP 4,250,000' }
+        price_label: { type: [string, 'null'], description: Display text only. Never a purchase button on iOS. In the shop's currency (kept for older apps since roadmap 161; `price` has it in the customer's)., example: 'EGP 4,250,000' }
         price: { $ref: '#/components/schemas/ItemPrice' }
         badge: { type: [string, 'null'], example: Negotiable }
         rating: { type: [number, 'null'], minimum: 0, maximum: 5, description: "128.8 A course's average rating, for a card's `rating` element; null or missing without one.", example: 4.9 }
@@ -22541,7 +22540,7 @@ components:
         image_url: { type: [string, 'null'], format: uri, description: 'The main photo. While the app requires photos (the default), every product customers see has one.' }
         images:
           type: array
-          description: 'All the photos, the main one first (a dish has at most one). Added in 115; may be missing from older servers.'
+          description: 'All the photos, the main one first (a dish has at most one). May be missing from older servers (roadmap 115).'
           items: { type: string, format: uri }
         brand: { type: [string, 'null'] }
         price: { $ref: '#/components/schemas/Money' }
@@ -22552,7 +22551,7 @@ components:
         in_stock: { type: boolean }
         choices:
           type: array
-          description: A dish's choices (size, extras), as 105.1's.
+          description: Its choices (size, extras), as a dish's (105.1).
           items: { $ref: '#/components/schemas/DishChoiceGroup' }
         tags:
           type: array
@@ -23109,7 +23108,7 @@ components:
 
     TaxiConfig:
       type: object
-      description: A ride app's map and live database (roadmap 105.9; 112.1 ride hailing apps too). Its rides are `Config.rides`.
+      description: A ride app's map and live database (roadmap 105.9; ride hailing apps too since roadmap 112.1). Its rides are `Config.rides`.
       required: [map, live, nearby_every_seconds]
       properties:
         map:

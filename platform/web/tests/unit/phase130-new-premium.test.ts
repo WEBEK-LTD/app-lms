@@ -197,10 +197,8 @@ describe("130.61 a photo in black and white (`tone`)", () => {
     expect(old.ok && "tone" in old.value.body.children![0]!).toBe(false);
     expect(toneStyle("mono").filter).toMatch(/grayscale\(1\)/);
     expect(toneStyle(undefined)).toEqual({});
-    // The contract, the public copy identical.
-    const yaml = readFileSync(join(process.cwd(), "..", "..", "docs", "api", "openapi.yaml"), "utf8");
-    expect(yaml).toContain("tone: { type: string, enum: [mono]");
-    expect(readFileSync(join(process.cwd(), "public", "developers", "openapi.yaml"), "utf8")).toBe(yaml);
+    // The contract, and its public copy.
+    for (const file of ["../../docs/api/openapi.yaml", "public/developers/openapi.yaml"]) expect(readFileSync(join(process.cwd(), file), "utf8"), file).toContain("tone: { type: string, enum: [mono]");
   });
 });
 

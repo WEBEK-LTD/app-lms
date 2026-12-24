@@ -71,7 +71,7 @@ export const BLACK_FRIDAY_EN: OccasionText = {
   plans: {
     eyebrow: "What you get for less",
     title: "Every plan, {percent}% off",
-    text: "The normal price, struck through, and what you pay with the code. These are the prices the payment form charges, in US dollars.",
+    text: "The normal price, struck through, and what you pay with the code. These are the prices you're charged, in US dollars.",
     titleOver: "The plans, at today's prices",
     textOver: "The offer is over, so these are the normal prices. Each plan says what it includes.",
     switchLabel: "Kind of plan",
@@ -278,7 +278,7 @@ export const BLACK_FRIDAY_EN: OccasionText = {
       "Once per account: each account can use the code once, whichever app it pays for.",
       "The days: from {from} to {to}, Istanbul time, from 00:00 on the first day to 23:59 on the last.",
       "How to use it: on your app's Plan page (License & plugin for a WordPress site), choose the plan, enter {code} in the coupon box, select Apply, and check the new price before you pay.",
-      "Card payments: the code works on the card payment form. Storage packs paid with the plan keep their own price.",
+      "Card payments: the code works under the plans in your dashboard. Storage packs paid with the plan keep their own price.",
       "After the days: the code is refused from the end of {to}. A plan paid with it keeps its whole paid period.",
     ],
     over: "This year's offer ran {days}, Istanbul time. Its code no longer works, and the plans are at their normal prices.",

@@ -1,4 +1,4 @@
-import { COMPANY_PLACE, COMPANY } from "../company";
+import { COMPANY, COMPANY_PLACE, companyOn, LEGAL_COMPANY } from "../company";
 import { yallaItemName } from "../yalla/types";
 import type { CouponRedemption, PlanPayment } from "../data/types";
 import { PROVIDER_NAME } from "../payments/provider";
@@ -38,6 +38,11 @@ export function receiptNumber(payment: Pick<PlanPayment, "id">): string {
   return `YA-${payment.id.replace(/-/g, "").slice(0, 8).toUpperCase()}`;
 }
 
+/** 292 The company as the seller, with its number and registered office; 292.10 for a payment before it took over, the seller its receipt had then. */
+function issuedBy(paidAt: Date): string {
+  return companyOn(paidAt) ? `${LEGAL_COMPANY.name}, company number ${LEGAL_COMPANY.number}, ${LEGAL_COMPANY.office}` : `${COMPANY.name}, ${COMPANY_PLACE}`;
+}
+
 export function planReceiptRows(input: {
   payment: PlanPayment;
   planName: string;
@@ -50,7 +55,7 @@ export function planReceiptRows(input: {
   const rows: [string, string][] = [
     ["Receipt", receiptNumber(payment)],
     ["Date", input.paidOn],
-    ["Issued by", `${COMPANY.name}, ${COMPANY_PLACE}`],
+    ["Issued by", issuedBy(payment.paidAt ?? payment.createdAt)],
     ["Billed to", `${input.billedTo.name} (${input.billedTo.email})`],
     ["App", input.appName],
   ];

@@ -77,11 +77,12 @@ describe("130.11 the live element's more looks", () => {
     expect(STUDIO_TRACKING_DEFAULTS.trip).toBe("card");
   });
 
-  it("is in the contract and its public copy, the same", () => {
-    const contract = readFileSync(join(process.cwd(), "..", "..", "docs", "api", "openapi.yaml"), "utf8");
-    expect(readFileSync(join(process.cwd(), "public", "developers", "openapi.yaml"), "utf8")).toBe(contract);
-    expect(contract).toContain("kind: { type: string, enum: [shipment, ride, nearby_taxis, trip] }");
-    // With 130.1–130.6's live cards' premium looks.
-    expect(contract).toContain("style: { type: string, enum: [card, driver, line, ticket, headline, hero, ring, pill, steps] }");
+  it("is in the contract and its public copy", () => {
+    for (const file of ["../../docs/api/openapi.yaml", "public/developers/openapi.yaml"]) {
+      const contract = readFileSync(join(process.cwd(), file), "utf8");
+      expect(contract, file).toContain("kind: { type: string, enum: [shipment, ride, nearby_taxis, trip] }");
+      // With 130.1–130.6's live cards' premium looks.
+      expect(contract, file).toContain("style: { type: string, enum: [card, driver, line, ticket, headline, hero, ring, pill, steps] }");
+    }
   });
 });

@@ -5,6 +5,7 @@ import { ItemRow, Stat, StatRow, Thumb } from "@/components/page-kit";
 import { FilterList } from "@/components/page-kit-client";
 import { btn, EmptyState, Notice, PageHeader, Section } from "@/components/ui";
 import { formatDate } from "@/i18n/format";
+import { refreshVisitedDays } from "@/lib/analytics/aggregate";
 import { appZone } from "@/lib/analytics/zone";
 import { utcToLocal } from "@/lib/bookings/time";
 import { requireClient } from "@/lib/auth/session";
@@ -37,6 +38,8 @@ export default async function CampaignsPage({ searchParams }: { searchParams: Pr
   const store = await getStore();
   const now = new Date();
   const [campaigns, zone] = await Promise.all([store.listNotificationCampaigns(app.id, CAMPAIGN_LIMITS.kept), appZone(store, app)]);
+  // 92.15 The opens are counted from the app's visits: up to now, not up to last night's count.
+  if (campaigns.some((c) => c.lastSentAt)) await refreshVisitedDays(store, app.id, now, zone);
   const stats = await campaignStats(store, app, campaigns, now);
   const weekdays = new Intl.DateTimeFormat(lang === "en" ? "en-GB" : lang, { weekday: "long", timeZone: "UTC" });
 

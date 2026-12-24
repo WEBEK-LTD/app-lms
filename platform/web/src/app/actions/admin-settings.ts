@@ -18,17 +18,19 @@ import { checkTestCode, OTP_TEST_TTL_SECONDS, sendTestCode, type OtpTestTicket }
 import { parseAnyPhone } from "@/lib/hosted/phone";
 import { checkIyzicoKeys } from "@/lib/payments/iyzico";
 import { validKashierMerchantId } from "@/lib/payments/kashier";
-import { checkAccount, isYallappLocalProvider, isYallappProvider, PROVIDER_NAME } from "@/lib/payments/provider";
+import { checkAccount, isYallappLocalProvider, isYallappProvider, PROVIDER_NAME, type PaymentAccount } from "@/lib/payments/provider";
 import { stripeTestKey, validStripeKey, validStripeWebhookSecret } from "@/lib/payments/stripe-keys";
-import { readRate } from "@/lib/billing/prices";
-import { readDollarsFirst } from "@/lib/billing/dollars-first";
+import { egpRateText, readRate } from "@/lib/billing/prices";
+import { poundsOnly, readDollarsFirst } from "@/lib/billing/dollars-first";
 import { PERIOD_KEYS, periodOfMonths, type PeriodMonths } from "@/lib/billing/periods";
 import { cardPlans } from "@/lib/billing/plan-payment";
 import { keysRefusal, realRenewals } from "@/lib/billing/renewal-keys";
+import { PAYPAL_WEBHOOK_PATH, paypalWebhookCheck, STRIPE_WEBHOOK_PATH, stripeWebhookCheck, type OwnWebhookCheck } from "@/lib/billing/webhook-check";
 import {
   isAddedPlan,
   isIncludedFeature,
   isPlan,
+  linesToSave,
   planFamily,
   PLAN_FEATURE_IDS,
   MAX_ANALYTICS_MONTHS,
@@ -36,6 +38,7 @@ import {
   PLAN_TEXT_LANGS,
   planPriceOf,
   planSettingOf,
+  planPeriods,
   plansWith,
   STUDIO_PLANS,
   STUDIO_PLANS_SHOWN,
@@ -415,7 +418,9 @@ export async function saveStripeSettingAction(_: FormState, formData: FormData):
         ? " The webhook's signing secret saved before is kept: if this key is another Stripe account's, paste that account's too."
         : ""
       : `${saved?.value.webhookSecretEncrypted ? ` The signing secret saved ${otherMode ? `was the ${sandbox ? "live" : "test"} webhook's` : "before isn't kept with other keys"}.` : ""} Add the ${sandbox ? "test" : "live"} webhook's signing secret too: without it, renewals are found by the hourly check only.`;
-  return { ok: true, message: `${accepted ? "Stripe account saved" : "Saved. Stripe couldn't be reached to check the key"} (${sandbox ? "test" : "live"} mode).${noSecret}` };
+  // 291.15 A step missed in Stripe is said now, while its page is open.
+  const webhook = accepted ? await webhookOf(account, null) : null;
+  return { ok: true, message: `${accepted ? "Stripe account saved" : "Saved. Stripe couldn't be reached to check the key"} (${sandbox ? "test" : "live"} mode).${noSecret}${webhook && !webhook.ok ? ` ${webhook.text}` : ""}` };
 }
 
 /**
@@ -457,7 +462,8 @@ export async function savePaypalSettingAction(_: FormState, formData: FormData):
   const noWebhook = keptWebhook
     ? ""
     : `${otherApp && saved?.value.webhookId ? " The webhook ID saved was the other app's." : ""} Add this app's webhook ID too: without it, renewals are found by the hourly check only.`;
-  return { ok: true, message: `${accepted ? "PayPal account saved" : "Saved. PayPal couldn't be reached to check the keys"}.${noWebhook}`, values: { ...values, webhookId: keptWebhook ?? "" } };
+  const webhook = accepted ? await webhookOf(account, keptWebhook) : null;
+  return { ok: true, message: `${accepted ? "PayPal account saved" : "Saved. PayPal couldn't be reached to check the keys"}.${noWebhook}${webhook && !webhook.ok ? ` ${webhook.text}` : ""}`, values: { ...values, webhookId: keptWebhook ?? "" } };
 }
 
 /** 291.12 The accounts that can pay while an account of Yallapp's has test keys: one email a line; empty: nobody. */
@@ -476,19 +482,35 @@ export async function savePaymentTestersAction(_: FormState, formData: FormData)
   };
 }
 
-/** 37 "Test connection": a call that changes nothing, with the saved keys of one of Yallapp's accounts. */
+/** 291.15 What Stripe or PayPal says of the webhook for Yallapp's own renewals, with these keys; null when there's nothing to say. */
+async function webhookOf(account: PaymentAccount, webhookId: string | null): Promise<OwnWebhookCheck | null> {
+  const urls = paymentApiUrls();
+  if (account.provider === "stripe") return stripeWebhookCheck(account.keys, `${appUrl()}${STRIPE_WEBHOOK_PATH}`, { baseUrl: urls.stripe });
+  if (account.provider === "paypal" && webhookId) return paypalWebhookCheck(account.keys, webhookId, `${appUrl()}${PAYPAL_WEBHOOK_PATH}`, { baseUrl: urls.paypal });
+  return null;
+}
+
+/** 37 "Test connection": a call that changes nothing, with the saved keys of one of Yallapp's accounts, 291.15 and the webhook in Stripe or PayPal. */
 export async function testPaymentAccountAction(_: FormState, formData: FormData): Promise<FormState> {
   await requireAdmin("payments.manage");
   const provider = str(formData, "provider");
   if (!isYallappProvider(provider)) return { message: "Unknown provider." };
   const name = PROVIDER_NAME[provider];
-  const account = await yallappAccountFor(await getStore(), provider, encryptionKey()).catch(() => null);
+  const store = await getStore();
+  const account = await yallappAccountFor(store, provider, encryptionKey()).catch(() => null);
   if (!account) return { message: `Save Yallapp's ${name} account first.` };
   const accepted = await checkAccount(account, { urls: paymentApiUrls() });
   if (accepted === null) return { message: `${name} couldn't be reached. Try again in a moment.` };
-  return accepted
-    ? { ok: true, message: `Connected: ${name} accepts the saved ${account.keys.sandbox ? "test" : "live"} keys.` }
-    : { message: `${name} didn't accept the saved keys. Save them again.` };
+  if (!accepted) return { message: `${name} didn't accept the saved keys. Save them again.` };
+  const connected = `Connected: ${name} accepts the saved ${account.keys.sandbox ? "test" : "live"} keys.`;
+  // 291.15 A webhook saved here that isn't right there: renewals would come an hour late.
+  const stripe = provider === "stripe" ? (await platformSetting(store, "stripe", { fresh: true }))?.value : null;
+  const paypal = provider === "paypal" ? (await platformSetting(store, "paypal", { fresh: true }))?.value : null;
+  const webhook = await webhookOf(account, paypal?.webhookId ?? null);
+  if (webhook && !webhook.ok) return { message: `${connected} ${webhook.text}` };
+  if (stripe && !stripe.webhookSecretEncrypted) return { message: `${connected} ${webhook ? `${webhook.text} ` : ""}Paste its signing secret here too: without it, its events are refused.` };
+  if (paypal && !paypal.webhookId) return { message: `${connected} Paste the webhook's ID here too: without it, its events are refused.` };
+  return { ok: true, message: `${connected}${webhook ? ` ${webhook.text}` : ""}` };
 }
 
 /**
@@ -511,17 +533,23 @@ export async function savePlanBillingAction(_: FormState, formData: FormData): P
   const provider = values.planProvider;
   const methods = picked.map((m) => (m === "local" ? provider : m)).filter(isYallappProvider);
   await save("billing", { planProvider: provider, egpPerUsd: rate, methods }, admin);
+  // 291.16 Left empty, the day's rate stands in for the team's.
+  const used = rate ?? (await yallappBilling(store, { fresh: true })).egpPerUsd;
   const name = PROVIDER_NAME[provider];
   // 291.3 Each chosen way whose account isn't saved yet is left out at checkout.
   const missing = (await Promise.all(methods.map(async (m) => ((await yallappAccountFor(store, m, encryptionKey()).catch(() => null)) ? null : PROVIDER_NAME[m])))).filter(Boolean);
   const ready = methods.includes(provider) ? await yallappAccountFor(store, provider, encryptionKey()).catch(() => null) : true;
   const plans = await getPlans(store);
   // iyzico, Stripe and PayPal charge the dollar price: plans none of the chosen ways can charge can't be paid by card.
-  const unpaid = Object.values(plans).filter((p) => planPriceOf(p) && !methods.some((m) => cardPlans(plans, m, rate).some((c) => c.id === p.id))).map((p) => p.name);
+  const unpaid = Object.values(plans).filter((p) => planPriceOf(p) && !methods.some((m) => cardPlans(plans, m, used).some((c) => c.id === p.id))).map((p) => p.name);
+  // 291.16 At the day's rate, a price saved with pounds only is another amount of dollars as the pound moves.
+  const moving = rate === null && used !== null ? Object.values(plans).filter((p) => planPeriods(p).some((period) => poundsOnly(period.price))).map((p) => p.name) : [];
+  const list = new Intl.ListFormat("en", { style: "long", type: "conjunction" });
   const notes = [
     ready ? null : `Add Yallapp's ${name} account below: until then, paying through ${name} is off.`,
     missing.length && missing.some((m) => m !== name) ? `${missing.filter((m) => m !== name).join(" and ")} isn't offered until its account is saved below.` : null,
-    unpaid.length ? `${unpaid.join(" and ")} can't be paid by card until they have a dollar price (set the rate, or a dollar price on the Plans page).` : null,
+    moving.length ? `No rate typed, so the day's is used: ${egpRateText(used!)}. The dollar prices of ${list.format(moving)} move with it, since they're saved in pounds only: to keep them still, type a rate here, or enter their dollars on the Plans page.` : null,
+    unpaid.length ? `${list.format(unpaid)} can't be paid by card until they have a dollar price (set the rate, or a dollar price on the Plans page).` : null,
   ].filter(Boolean);
   revalidatePath("/dashboard", "layout");
   await revalidatePlans();
@@ -574,8 +602,9 @@ const BILLED: Record<string, PeriodMonths> = { "1": 1, "6": 6, "12": 12, "24": 2
  * "What's included" may be left empty (a Studio plan's is then written from
  * its numbers when it's saved, saveStudioPlanAction). 291.1 Prices in
  * dollars first (lib/billing/dollars-first.ts): `before` is the plan as
- * saved (a price with pounds only may stay as it was), `egpPerUsd` the
- * team's rate for empty pounds.
+ * saved (a price with pounds only may stay as it was; 293.8 lines the team
+ * didn't touch are kept as they were saved), `egpPerUsd` the team's rate for
+ * empty pounds.
  */
 function readPlanTexts(
   formData: FormData,
@@ -597,7 +626,8 @@ function readPlanTexts(
   const errors: Record<string, string> = {};
   if (!values.name || values.name.length > 30) errors.name = "Enter a name of up to 30 characters.";
   if (values.tagline!.length > 80) errors.tagline = "Use at most 80 characters.";
-  const highlights = values.highlights!.split("\n").map((l) => l.trim()).filter(Boolean);
+  const linesOf = (lang: HighlightLang, name: string) => linesToSave(opts.before, lang, values[name]!.split("\n").map((l) => l.trim()).filter(Boolean));
+  const highlights = linesOf("en", "highlights");
   if ((highlights.length === 0 && !opts.emptyHighlights) || highlights.length > 10 || highlights.some((h) => h.length > 80)) {
     errors.highlights = opts.emptyHighlights ? "Write up to 10 lines, each up to 80 characters, or leave it empty." : "Write 1 to 10 lines, each up to 80 characters.";
   }
@@ -640,7 +670,7 @@ function readPlanTexts(
     const tagline = values[`${lang}Tagline`]!;
     const price = values[`${lang}Price`]!;
     const ownBadge = values[`${lang}Badge`]!;
-    const lines = values[`${lang}Highlights`]!.split("\n").map((l) => l.trim()).filter(Boolean);
+    const lines = linesOf(lang, `${lang}Highlights`);
     if (name.length > 30) errors[`${lang}Name`] = "Use at most 30 characters.";
     if (tagline.length > 80) errors[`${lang}Tagline`] = "Use at most 80 characters.";
     if (lines.length > 10 || lines.some((h) => h.length > 80)) errors[`${lang}Highlights`] = "Write up to 10 lines, each up to 80 characters.";
@@ -711,7 +741,7 @@ export async function savePlanAction(_: FormState, formData: FormData): Promise<
   return { ok: true, message: shownField && !offered ? `${setting.name} saved. It's hidden: clients don't see it.` : `${setting.name} saved. The pricing page shows it now.` };
 }
 
-/** Whether a "What's included" is still the one written from the plan's numbers, or left empty: then it's written again from the new ones. */
+/** Whether a "What's included" is still the one written from the plan's numbers, or left empty: then it goes on being written from them. */
 function writtenHighlights(lines: string[] | undefined, lang: HighlightLang, before: PlanInfo): boolean {
   if (!lines?.length) return true;
   const was = planHighlights(lang, before);
@@ -723,8 +753,9 @@ function writtenHighlights(lines: string[] | undefined, lang: HighlightLang, bef
  * it's offered to Studio projects, its name, texts and price, its features
  * and limits with the Studio pages a project may have, and what it offers.
  * Everything is checked first; nothing is saved while a field is wrong.
- * "What's included" left empty, or as it was written, is written from the
- * plan's numbers (lib/plan-highlights.ts), in Arabic and Turkish too.
+ * "What's included" left empty, or as it was written, isn't kept: it's
+ * written from the plan's numbers each time the plan is read (293,
+ * lib/plan-highlights.ts), in Arabic and Turkish too.
  * Clients see and pay only offered plans.
  */
 export async function saveStudioPlanAction(_: FormState, formData: FormData): Promise<FormState> {
@@ -746,13 +777,16 @@ export async function saveStudioPlanAction(_: FormState, formData: FormData): Pr
 
   // 251 Its Yalla products stay as they were: Admin › Yalla LMS & theme's rule table sets them.
   const numbers = { features: keepYallaFeatures(limits.features, info.features) as PlanFeature[], limits: { ...limits.limits, studioPages: pages ?? null } };
-  const written = { ...texts.texts, translations: { ...texts.texts.translations } };
-  if (writtenHighlights(texts.texts.highlights, "en", info)) written.highlights = planHighlights("en", numbers);
+  const own = { ...texts.texts, translations: { ...texts.texts.translations } };
+  if (writtenHighlights(texts.texts.highlights, "en", info)) own.highlights = [];
   for (const lang of PLAN_TEXT_LANGS) {
-    const own = texts.texts.translations[lang];
-    if (writtenHighlights(own?.highlights, lang, info)) written.translations[lang] = { ...own, highlights: planHighlights(lang, numbers) };
+    const text = { ...own.translations[lang] };
+    if (!text.highlights || !writtenHighlights(text.highlights, lang, info)) continue;
+    delete text.highlights;
+    if (Object.keys(text).length) own.translations[lang] = text;
+    else delete own.translations[lang];
   }
-  const setting: PlanSetting = { ...withTexts(planSettingOf(info), written), offered, features: numbers.features, limits: numbers.limits };
+  const setting: PlanSetting = { ...withTexts(planSettingOf(info), own), offered, features: numbers.features, limits: numbers.limits };
   // 133 The team's own limits.
   if (Object.keys(limits.extraLimits).length) setting.extraLimits = limits.extraLimits;
   else delete setting.extraLimits;
@@ -973,12 +1007,13 @@ export async function resetPlanAction(formData: FormData): Promise<void> {
   refreshPlanSitesSoon(plan);
 }
 
-/** Yallapp's WhatsApp numbers (72: outside Egypt and in Egypt) and email, shown across the website, the dashboard and emails. */
+/** Yallapp's WhatsApp numbers (72 in Egypt, 294 in Türkiye, and everywhere else) and email, shown across the website, the dashboard and emails. */
 export async function saveContactAction(_: FormState, formData: FormData): Promise<FormState> {
   const admin = await requireAdmin("settings.edit");
-  const values = { whatsapp: str(formData, "whatsapp"), whatsappEgypt: str(formData, "whatsappEgypt"), email: str(formData, "email") };
+  const values = { whatsapp: str(formData, "whatsapp"), whatsappTurkiye: str(formData, "whatsappTurkiye"), whatsappEgypt: str(formData, "whatsappEgypt"), email: str(formData, "email") };
   const errors: Record<string, string> = {};
-  if (!parseAnyPhone(values.whatsapp, "+90") || !values.whatsapp.startsWith("+")) errors.whatsapp = "Enter the number with its country code, like +90 544 673 19 42.";
+  if (!parseAnyPhone(values.whatsapp, "+1") || !values.whatsapp.startsWith("+")) errors.whatsapp = "Enter the number with its country code, like +1 623 887 5265.";
+  if (!parseAnyPhone(values.whatsappTurkiye, "+90") || !values.whatsappTurkiye.startsWith("+")) errors.whatsappTurkiye = "Enter the number with its country code, like +90 541 847 79 76.";
   if (!parseAnyPhone(values.whatsappEgypt, "+20") || !values.whatsappEgypt.startsWith("+")) errors.whatsappEgypt = "Enter the number with its country code, like +20 104 256 0010.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email) || values.email.length > 191) errors.email = "Enter an email address.";
   if (Object.keys(errors).length) return { errors, values };

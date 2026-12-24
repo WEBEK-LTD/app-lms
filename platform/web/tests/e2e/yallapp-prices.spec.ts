@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { E2E } from "../../playwright.config";
+import { companyOn, LEGAL_COMPANY } from "../../src/lib/company";
 import { startFakeKashier, type FakeGateway } from "./fake-gateways";
 
 /**
@@ -54,9 +55,20 @@ test("the team adds Yallapp's Kashier account, the rate, and Growth's price in p
   await k.getByRole("button", { name: "Save keys" }).click();
   await expect(k.getByText("Kashier account saved.")).toBeVisible();
 
+  await billing.getByLabel("Gateway for plans").selectOption("fawaterk");
+  await billing.getByLabel(/^PayPal, in US dollars/).check();
   await billing.getByLabel("EGP for 1 US dollar").fill("fifty");
   await billing.getByRole("button", { name: "Save plan payments" }).click();
   await expect(billing.getByText("Enter how many Egyptian pounds make one US dollar, like 48.5, or leave it empty.")).toBeVisible();
+  // 291.14 A refused save keeps every choice; 291.16 the local gateways' list is there only while its way is ticked.
+  await expect(billing.getByLabel("Gateway for plans")).toHaveValue("fawaterk");
+  await expect(billing.getByLabel(/^PayPal, in US dollars/)).toBeChecked();
+  await billing.getByLabel(/^Kashier, Fawaterk or iyzico/).uncheck();
+  await expect(billing.getByLabel("Gateway for plans")).toHaveCount(0);
+  await billing.getByLabel(/^Kashier, Fawaterk or iyzico/).check();
+  await expect(billing.getByLabel("Gateway for plans")).toHaveValue("fawaterk");
+  await billing.getByLabel("Gateway for plans").selectOption("kashier");
+  await billing.getByLabel(/^PayPal, in US dollars/).uncheck();
   await billing.getByLabel("EGP for 1 US dollar").fill("50");
   await billing.getByRole("button", { name: "Save plan payments" }).click();
   await expect(billing.getByText("Plans are paid through Yallapp's Kashier account.")).toBeVisible();
@@ -81,10 +93,10 @@ test("the team adds Yallapp's Kashier account, the rate, and Growth's price in p
 test("291.2 the pricing page shows dollars for everyone, Egypt included, and each visitor chooses their currency", async ({ browser }) => {
   const egypt = await browser.newPage({ extraHTTPHeaders: { ...extraHTTPHeaders, "x-country": "EG" }, locale: "en-US" });
   const response = await egypt.goto("/pricing");
-  // 270 Browsers keep nothing; Netlify's cache keeps it 5 minutes, one copy per Egypt-or-not and per signed-in cookie.
-  // 285 And per search, filter and pricing period (`CACHE_VARY_QUERY`).
+  // 270 Browsers keep nothing; Netlify's cache keeps it 5 minutes, 294.8 one copy for every country, per signed-in cookie,
+  // 285 and per search, filter and pricing period (`CACHE_VARY_QUERY`).
   expect(response!.headers()["cache-control"]).toMatch(/private.*no-store|no-store.*private/);
-  expect(response!.headers()["netlify-vary"]).toBe("query=q|kind|price|sort|designer|period|demo|download,header=X-Yallapp-Client-Country|X-Country|CF-IPCountry,cookie=yallapp_session|yallapp_manage,country=eg");
+  expect(response!.headers()["netlify-vary"]).toBe("query=q|kind|price|sort|designer|period|demo|download,cookie=yallapp_session|yallapp_manage");
   expect(response!.headers()["netlify-cdn-cache-control"]).toBe("public, durable, s-maxage=300, stale-while-revalidate=86400");
   const cards = egypt.locator("[data-pricing-plans]");
   await expect(cards).toHaveAttribute("data-currency", "USD");
@@ -125,13 +137,13 @@ test("a client outside Egypt sees dollars, pays EGP 1,500 on Kashier and gets a 
   // 121 Active from the start: the first plan is paid on the Plan page.
   await own.goto("/dashboard/license");
 
-  await expect(own.getByRole("heading", { name: "Pay by card" })).toBeVisible();
-  await expect(own.locator("#renew").getByText("$30 / year")).toBeVisible();
-  await expect(own.locator("[data-charge-line]")).toHaveText(CHARGE_LINE);
+  await expect(own.getByRole("heading", { name: "Choose your plan" })).toBeVisible();
+  const growth = own.locator('[data-plan-chooser] [data-plan="growth"]');
+  await expect(growth.locator("[data-plan-price]")).toContainText("$30 / year");
+  await expect(growth.locator("[data-charge-line]")).toHaveText(CHARGE_LINE);
   await expect(own.getByText("You enter your card on Kashier's secure page.")).toBeVisible();
-  await own.getByLabel("City").fill("London");
-  await own.getByLabel("Billing address").fill("221B Baker Street, Marylebone");
-  await own.getByRole("button", { name: "Pay and activate" }).click();
+  // 296 The plan's button goes straight to Kashier's page: no address first.
+  await growth.getByRole("button", { name: "Choose Growth" }).click();
   await expect(own.getByText("Total 1500.00 EGP")).toBeVisible();
   // Kashier was asked for pounds, not dollars.
   expect(kashier.started!.at(-1)).toMatchObject({ amount: "1500.00", currency: "EGP" });
@@ -147,7 +159,8 @@ test("a client outside Egypt sees dollars, pays EGP 1,500 on Kashier and gets a 
   await expect(receipt).toContainText(/Amount charged\s*EGP\s1,500\.00/);
   await expect(receipt).toContainText("About $30.00. Your bank may have converted the charge at its own rate.");
   await expect(receipt).toContainText("Card, through Kashier");
-  await expect(receipt).toContainText("Yallapp, Cairo, Egypt");
+  // 292 The company, 292.10 on a payment from its day on.
+  await expect(receipt).toContainText(companyOn(new Date()) ? `${LEGAL_COMPANY.name}, company number ${LEGAL_COMPANY.number}` : "Yallapp, Cairo, Egypt");
   await own.close();
 
   await admin.goto("/admin/payments");

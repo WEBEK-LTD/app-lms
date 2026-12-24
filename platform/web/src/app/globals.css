@@ -172,8 +172,11 @@ html {
  * 154 The header over a night hero (components/site-chrome.tsx `night`, the
  * pricing page): the night itself behind it, its words, lists and buttons
  * in their dark-mode colours, and the reversed logo, in both themes.
+ * 296 The dashboard's plans (components/plan-chooser.tsx) are a band in the
+ * same colours, in both themes.
  */
-.site-head-night {
+.site-head-night,
+.night-band {
   color-scheme: dark;
   --color-white: #161530;
   --color-ivory: #0e0d24;
@@ -194,8 +197,64 @@ html {
   --color-peach-soft: #1d1b3b;
   --color-cream: #1f1c2e;
   --color-step: #2a2843;
+}
+.site-head-night {
   background-color: #0e0d24;
   border-bottom-color: rgb(255 255 255 / 0.07);
+}
+/* What the dark theme swaps besides, for the band's saved prices, notes and refusals. */
+.night-band {
+  --color-success: #5ccf95;
+  --color-success-bg: #12301f;
+  --color-warn: #f2ad6b;
+  --color-warn-bg: #33240f;
+  --color-danger: #ff8f86;
+  --color-danger-bg: #3a1716;
+  color: var(--color-midnight);
+}
+/* 296 Its cards rise one after the other, a price changes with its period, and the circles in its corner are drawn once. */
+.plan-rise {
+  animation: plan-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.plan-swap {
+  animation: plan-swap 0.28s ease-out backwards;
+}
+.plan-rings circle {
+  stroke-dasharray: 1;
+  animation: plan-ring 1.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.plan-rings circle:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.plan-rings circle:nth-child(3) {
+  animation-delay: 0.24s;
+}
+.plan-rings circle:nth-child(4) {
+  animation-delay: 0.36s;
+}
+@keyframes plan-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes plan-swap {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+@keyframes plan-ring {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plan-rise,
+  .plan-swap,
+  .plan-rings circle {
+    animation: none;
+  }
 }
 /* The pricing page's 1200 px column (site/pricing.css `.pr-wrap`). */
 .site-head-night > div {
@@ -485,6 +544,10 @@ main:has(> .contact-glow:last-child) + footer {
   font-size: 14.5px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+}
+/* 203.5 /business on a computer opens the home page here: the whole card in view, not its title at the very top. */
+#business-app-title {
+  scroll-margin-top: 128px;
 }
 html:has(.sc) {
   scroll-padding-top: calc(var(--sc-bar, 60px) + 24px);

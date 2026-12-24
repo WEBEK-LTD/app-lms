@@ -407,6 +407,8 @@ describe("132.34 Test connection: Stripe", () => {
     const receipt = async (r: ConnectionInput["receipt"]) => codes(await testConnection(connection(stripeInput(), { receipt: r }), { fetcher: fakeFetch(stripeRoutes()).fetcher })).at(-1);
     expect(await receipt({ at: "2026-10-12T09:00:00.000Z", event: "checkout.session.completed", failedAt: "2026-10-12T09:30:00.000Z", failure: "signature" })).toBe("fail:webhookBadSecret");
     expect(await receipt({ at: null, event: null, failedAt: "2026-10-12T09:30:00.000Z", failure: "no_secret" })).toBe("fail:webhookNoSecret");
+    // 291.15 An endpoint that sends Stripe's Thin events.
+    expect(await receipt({ at: null, event: null, failedAt: "2026-10-12T09:30:00.000Z", failure: "thin" })).toBe("fail:webhookThin");
     expect(await receipt({ at: "2026-10-12T09:00:00.000Z", event: "checkout.session.completed", livemode: true })).toBe("warn:webhookOtherMode");
     expect(await receipt(null)).toBe("info:webhookNone");
   });
@@ -554,6 +556,24 @@ describe("132.31 Stripe's webhook endpoint and 132.33 the last webhook", () => {
     expect(await handleStripeWebhook(d, app.id, bytes(body), signed(body, WHSEC, new Date(NOW.getTime() - 10 * 60_000)))).toEqual({ status: 400, body: { error: "invalid_signature" } });
     expect(settled).toEqual([]);
     expect(await receiptOf()).toMatchObject({ at: null, failedAt: NOW.toISOString(), failure: "signature" });
+  });
+
+  it("291.15 refuses an endpoint's Thin events, which don't say what was paid, and says so on the page", async () => {
+    await makeShop();
+    const { deps: d, settled } = deps();
+    const thin = JSON.stringify({
+      id: "evt_test_65R9Ijk8dKEYZcXeRWn16R9A7j1FSQ3w3TGDPLLGSM4CW0",
+      object: "v2.core.event",
+      type: "v1.checkout.session.completed",
+      livemode: false,
+      created: "2026-10-12T10:00:00.000Z",
+      related_object: { id: "cs_test_42", type: "checkout.session", url: "/v1/checkout/sessions/cs_test_42" },
+    });
+    expect(await handleStripeWebhook(d, app.id, bytes(thin), signed(thin))).toEqual({ status: 400, body: { error: "thin_payload", message: expect.stringContaining("payload style Snapshot") } });
+    expect(settled).toEqual([]);
+    expect(await receiptOf()).toMatchObject({ at: null, failedAt: NOW.toISOString(), failure: "thin" });
+    // Not signed by the endpoint: said to be that, whatever it holds.
+    expect(await handleStripeWebhook(d, app.id, bytes(thin), signed(thin, "whsec_SomebodyElsesSecret1234"))).toEqual({ status: 400, body: { error: "invalid_signature" } });
   });
 
   it("ignores another mode's events, and answers 404 for an app not on Stripe", async () => {

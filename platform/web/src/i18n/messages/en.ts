@@ -121,7 +121,6 @@ export const en = {
     trademarks:
       "Google Play, the App Store, WordPress, Shopify and the other names and logos on this site are trademarks of their owners. Yallapp is not affiliated with the stores and platforms it works with.",
     whatsappLine: "WhatsApp: {number} · yallapp.com.tr",
-    legalLine: "© {year} Yallapp · Cairo, Egypt",
     termsShort: "Terms",
     privacyShort: "Privacy",
     support: "Support",
@@ -138,9 +137,10 @@ export const en = {
     createAccount: "Create an account",
     goToDashboard: "Go to your dashboard",
     step: "Step {n}: ",
-    /** 72 The labels of Yallapp's two WhatsApp numbers. */
+    /** 72, 294 The labels of Yallapp's WhatsApp numbers: where each one is for. */
     inEgypt: "In Egypt",
-    outsideEgypt: "Outside Egypt",
+    inTurkiye: "In Türkiye",
+    international: "International",
   },
   home: {
     publishTo: "Publish to",
@@ -385,7 +385,7 @@ export const en = {
     studioTitle: "Made in Yallapp Studio",
     studioText: "These apps are Yallapp Studio projects: design every page freely, with Studio's own plans.",
     studioButton: "See Yallapp Studio",
-    // 260.8 The car showroom's page: its kinds of car with photos, and its three templates.
+    // 260.8 The car showroom's page: its kinds of car with photos, and its templates (295.7 all five).
     showroomKindsTitle: "New, used and for rent",
     showroomKindsText: "Every car you have in one app, each kind with its own way to buy or rent it.",
     showroomNew: "New cars",
@@ -395,14 +395,18 @@ export const en = {
     showroomRent: "Cars for rent",
     showroomRentText: "A price by the day and by the week, the free days on a calendar, paid in the app in full or by deposit.",
     showroomPhotos: "Photos: public domain (CC0), from Wikimedia Commons.",
-    showroomLooksTitle: "Three premium templates",
-    showroomLooksText: "Start from Diwan, Mizan or Layan: the whole app, its home, tabs, colours and fonts, ready for your cars. Change any of it in Studio.",
+    showroomLooksTitle: "Five premium templates",
+    showroomLooksText: "Start from Majd, Diwan, Mizan, Layan or Raya: the whole app, its home, tabs, colours and fonts, ready for your cars. Change any of it in Studio.",
+    showroomMajd: "Majd",
+    showroomMajdText: "Bone and champagne on near-black, under a cover in the rain. It opens at night.",
     showroomDiwan: "Diwan",
     showroomDiwanText: "Ink on white, square corners and a claret line.",
     showroomMizan: "Mizan",
     showroomMizanText: "Graphite and one signal red, every figure in its own cell. It opens at night.",
     showroomLayan: "Layan",
     showroomLayanText: "Warm sand, soft shapes and a floating bar.",
+    showroomRaya: "Raya",
+    showroomRayaText: "Bold type, one orange and covers that turn by themselves.",
   },
   features: {
     atGlance: "Features at a glance",
@@ -477,7 +481,7 @@ export const en = {
     el7: "Ready-made sections, and templates for each kind of business",
     el8: "Undo, copies and page layers, saved as you go",
     appsTitle: "Apps made in Studio",
-    appsText: "Real screens of Studio's demo apps, drawn by the app itself: each demo in its two looks, in light and dark mode.",
+    appsText: "Real screens of Studio's demo apps, drawn by the app itself: each demo in its looks, in light and dark mode.",
     kindsTitle: "What you can make in Studio",
     kindsText: "Every kind of app Yallapp makes, and project types only Studio offers.",
     onlyStudio: "Only in Studio",
@@ -545,6 +549,8 @@ export const en = {
     choiceUniversity: "Universities: registration, results and the GPA",
     choiceMotion: "Motion in the editor",
     choiceTemplates: "Templates",
+    /** 293 The same choice as a line on a plan's card. */
+    choiceTemplatesLine: "Pages saved as your own templates",
     choicePages: "How many Studio pages a project has",
     pages: "{count, plural, =1{1 Studio page per project} other{{count} Studio pages per project}}",
     /** 146 A Studio plan's card: the choices it doesn't include, folded. */
@@ -560,9 +566,9 @@ export const en = {
     homeLink: "Discover Yallapp Studio",
     demoEyebrow: "Yallapp Studio demo",
     demoTitle: "See what a Studio project looks like",
-    demoIntro: "Install the Studio demo apps (a parcel company, food delivery, a multi-vendor app, rides, a live taxi app, a school, academies and a travel company) and try them with the demo number: as a customer, a student or a parent, then as the company's courier, restaurant, driver or teacher. Each one comes in two looks, in light and dark mode. The demo apps of regular apps are on the Demo page.",
-    looksTitle: "Two looks to start from",
-    looksText: "Every Studio demo comes in two looks, each in light and dark mode. A project can start from either one.",
+    demoIntro: "Install the Studio demo apps (a parcel company, food delivery, a multi-vendor app, rides, a live taxi app, a school, academies and a travel company) and try them with the demo number: as a customer, a student or a parent, then as the company's courier, restaurant, driver or teacher. Each one comes in two looks or more, in light and dark mode. The demo apps of regular apps are on the Demo page.",
+    looksTitle: "Looks to start from",
+    looksText: "Each look is a whole app of its own, in light and dark mode. A project can start from any of them.",
     lookA: "Look A",
     lookB: "Look B",
     lookC: "Look C",
@@ -579,14 +585,14 @@ export const en = {
     metaTitle: "Yallapp Studio",
     metaDescription: "Design your app freely in Yallapp Studio: apps for delivery companies, food delivery, rides and taxis, academies with many teachers, schools, universities.",
     demoMetaTitle: "Yallapp Studio demo",
-    demoMetaDescription: "Screens from Yallapp Studio's demo apps in their two looks, in light and dark mode: delivery, food delivery, multi-vendor, rides and taxis, schools, academies and travel, and the editor behind them.",
+    demoMetaDescription: "Screens from Yallapp Studio's demo apps in all their looks, in light and dark mode: delivery, food delivery, multi-vendor, rides and taxis, schools, academies and travel, and the editor behind them.",
   },
   contact: {
     whatsappTitle: "WhatsApp",
     whatsappText: "The fastest way to reach us: plans, payment, account activation and support.",
     emailTitle: "Email",
     emailText: "For anything you'd rather put in writing, including refund requests.",
-    basedIn: "Based in Cairo, Egypt",
+    basedIn: "Our team is in Cairo, Egypt",
     worldwide: "We work with businesses in many countries, online.",
     client: "Already a client? <signIn>Sign in</signIn> to your dashboard for your app, builds and downloads, or read the <docs>documentation</docs>.",
   },
@@ -846,13 +852,16 @@ export const en = {
     faqTitle: "Questions and answers.",
     faqText: "Getting started, content sources, the five app stores, notifications, payments, languages, plans, Yallapp Studio and Yallapp Courier.",
   },
-  // 190 Yallapp's own Studio demos on Studio Market, free (lib/studio-market/house.ts): each look's title, short line and description, on /templates and in the dashboard's market.
+  // 190 Yallapp's own Studio demos on Studio Market, free (lib/studio-market/house.ts): each look's title, short line and description, on /templates and in the dashboard's market. 295.7 `own`: the templates that aren't a demo's look, each by its id in Studio's registry with the app it is shown as; a new one is listed once its words are here in the three languages.
   marketHouse: {
     title: "{app} · {look}",
     shortA: "The {app} demo itself: the whole app, free.",
     shortB: "Another look of the {app} demo: the whole app, free.",
+    shortOwn: "The {app} template: the whole app, free.",
     about:
       "Made by Yallapp. Applying it gives your project what a new project from this demo starts with: every page, the tabs and their bar, the colours, the fonts and the sign-in and account screens. Your own content stays yours, and you can go back to your previous design at any time.",
+    aboutOwn:
+      "Made by Yallapp. Applying it gives your project what a new project from this template starts with: every page, the tabs and their bar, the colours, the fonts and the sign-in and account screens. Your own content stays yours, and you can go back to your previous design at any time.",
     looks: {
       delivery_a: { name: "Waybill", text: "The whole app as Sahm's waybill: the city set large, the send form as a perforated waybill with the services and prices, the shipment's stages." },
       delivery_b: { name: "Live route", text: "The whole app as Sahm's live route: the shipment drawn on a living map, a sheet with its minutes, a command to send and the services as photos." },
@@ -919,6 +928,14 @@ export const en = {
       electronics_c: { name: "MADAR GRID, the bento", text: "The whole electronics shop as a bento of glass tiles: the smart-home scene with its spec chips, the deal of the day beside the best seller, the categories as small tiles, trade-in and compare; frosted white by day, dark glass by night, a glass bar." },
       electronics_d: { name: "The colour stage", text: "The whole electronics shop with every device on its own saturated colour: story circles of the categories, big snapping cards on coral, blue, gold and emerald, the lists set on colour tiles, trade-in on gold; cream by day, ink by night, a colour for each tab." },
     },
+    own: {
+      showroom_majd: { app: "Majd Motors", name: "The night gallery", text: "The whole car showroom as a night gallery: an edge-to-edge cover, a car in the rain growing slowly under the headline, with New, Used and For rent hanging over its foot, the collection as tall photo cards, the makes running by in italics, what just arrived on thin lines, the cars by the day, selling your car and the showroom by appointment; every page, the floating bar and the sign-in screen in bone and champagne on near-black. It opens at night, with a day in bone and bronze." },
+      showroom_diwan: { app: "Diwan Motors", name: "The gazette", text: "The whole car showroom as a gazette: New, Used and For rent as underlined words, the car of the week across the page with its name and price in a classic serif, the search, the makes on one line, what just arrived as ruled rows, selling your car, renting by the day and the test drive, an ink rule over each; every page, the flat bar and the sign-in screen in ink and claret on white with square corners, with a near-black night." },
+      showroom_mizan: { app: "Mizan Auto", name: "The spec sheet", text: "The whole car showroom as a spec sheet in graphite and one signal red, its sections numbered: New, Used and For rent as three cells with their icons, the search, the featured car with its specs on a line of their own, the makes three across, what just arrived as rows, renting and selling side by side and the test drive on a red button; every page, the bar with a line over the open tab and the sign-in screen in the look. It opens at night, with a light grey day." },
+      showroom_layan: { app: "Layan Cars", name: "The quiet salon", text: "The whole car showroom, soft and unhurried: a greeting in the header, New, Used and For rent in one pill, the search, the car chosen for you on a large rounded card, the makes as pills, what just arrived as cards side by side, then selling, renting and the test drive as soft cards; every page, the floating bar and the sign-in screen in sand, espresso and slate blue, with a dark brown night." },
+      showroom_raya: { app: "Raya Auto", name: "The bold day", text: "The whole car showroom, bold and by day: a large headline, New, Used and For rent as chips, three covers that turn by themselves with the next one peeking, the test drive, renting and selling as tiles, what just arrived as wide photo cards, the makes as a grid, renting on an ink band, selling on orange, a running band of words and the test drive to close; every page, the dark floating bar and the sign-in screen in porcelain, ink and one orange, with a graphite night." },
+      clothes_maarad: { app: "Maarad", name: "Many boutiques, one shop", text: "The whole clothes shop for many boutiques, its sections numbered between thin lines: the codes and promises running by, the search, the boutiques' stories, three covers that turn by themselves, the categories in circles, the boutiques as cards and as logos, the flash sale with its countdown, your code as a ticket, new arrivals, the evening edit, the best sellers, every category, little luxuries and what was seen lately; its own product page, the boutiques' pages, the shop, the cart and orders in ink on warm paper with one red, with a charcoal night." },
+    },
   },
   meta: {
     defaultTitle: "Yallapp: an app for your shop, school or delivery company",
@@ -938,7 +955,7 @@ export const en = {
     demoTitle: "Try a demo app on your phone",
     demoDescription: "Try a real Yallapp app on your Android phone with sample content: an academy, a shop, a café, a clinic, a gym, real estate, news, events or a charity.",
     contactTitle: "Contact us on WhatsApp or by email",
-    contactDescription: "Talk to the Yallapp team on WhatsApp or by email. Yallapp is based in Cairo, Egypt, and works with businesses in many countries.",
+    contactDescription: "Talk to the Yallapp team on WhatsApp or by email. Our team is in Cairo, Egypt, and works with businesses in many countries.",
     faqTitle: "FAQ: answers about building your app",
     faqDescription: "Answers about Yallapp: getting started, content sources, the five app stores, notifications, payments, languages, plans, Studio and Yallapp Courier.",
     docsTitle: "Documentation",

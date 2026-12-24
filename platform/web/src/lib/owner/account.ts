@@ -1,6 +1,7 @@
 import { shopFeaturesOn } from "../selling/shop-features";
 import { isLang } from "@/i18n/config";
 import { contextFor } from "./auth";
+import { accountCountry } from "../account/country";
 import { appLabel } from "../app/label";
 import { chatAvailable } from "../chat/access";
 import { planOfLicense } from "../entitlements";
@@ -124,7 +125,9 @@ async function businessesJson(ctx: OwnerContext, plans: Record<Plan, PlanInfo>) 
   const { store, now } = ctx.deps;
   return Promise.all(
     ctx.businesses.map(async (b) => {
-      const [apps, licenses] = await Promise.all([store.listAppsByClient(b.client.id), store.listLicensesByClient(b.client.id)]);
+      // 274.7 The business the phone works on is read already (`contextFor`).
+      const here = b.client.id === ctx.client.id;
+      const [apps, licenses] = here ? [ctx.apps, ctx.licenses] : await Promise.all([store.listAppsByClient(b.client.id), store.listLicensesByClient(b.client.id)]);
       const theirs = apps.filter((a) => b.access.appIds === null || b.access.role === "owner" || b.access.appIds.includes(a.id));
       const name = businessName(b.owner, theirs);
       return {
@@ -143,8 +146,8 @@ export async function meJson(ctx: OwnerContext) {
   const { store, baseUrl } = ctx.deps;
   const active = ctx.client.status === "active";
   const [plans, contact] = await Promise.all([getPlans(store), platformSetting(store, "contact")]);
-  // 72 The number for the account's country (Egypt's in Egypt), and both for the help screen.
-  const support = contactFrom(contact?.value ?? DEFAULT_CONTACT, ctx.client.country || null);
+  // 72, 294 The number for the account's country (Egypt's in Egypt, Türkiye's in Türkiye), and all of them for the help screen, which puts that one first.
+  const support = contactFrom(contact?.value ?? DEFAULT_CONTACT, accountCountry(ctx.client));
   const businesses = await businessesJson(ctx, plans);
   return {
     user: { id: ctx.user.id, name: ctx.user.name, email: ctx.user.email, language: isLang(ctx.user.language) ? ctx.user.language : null },
@@ -161,6 +164,7 @@ export async function meJson(ctx: OwnerContext) {
       dashboard: `${baseUrl}/dashboard`,
       support_whatsapp: support.whatsappUrl,
       support_whatsapp_egypt: support.lines.egypt.url,
+      support_whatsapp_turkiye: support.lines.turkiye.url,
       support_whatsapp_international: support.lines.international.url,
       support_email: support.email,
     },

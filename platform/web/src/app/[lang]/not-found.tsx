@@ -1,6 +1,7 @@
 import { LocalizedNotFound, type NotFoundText } from "@/components/localized-not-found";
 import { languageLabels } from "@/components/site-chrome";
-import { formatMessage, LANGS, messagesFor, type Lang } from "@/i18n";
+import { LANGS, messagesFor, type Lang } from "@/i18n";
+import { companyNotice, legalLine } from "@/lib/company";
 import { siteNavFor } from "@/lib/site-nav";
 
 /**
@@ -22,7 +23,8 @@ export default function NotFound() {
           text: m.notFound.text,
           home: m.notFound.home,
           guides: m.notFound.guides,
-          legalLine: formatMessage(lang, m.footer.legalLine, { year: String(new Date().getFullYear()) }),
+          legalLine: legalLine(),
+          company: companyNotice(lang),
         },
       ];
     }),

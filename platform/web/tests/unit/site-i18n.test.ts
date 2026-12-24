@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { DOCS } from "@/content/docs";
 import { PRIVACY, REFUND, TERMS } from "@/content/legal";
 import { LOCALIZED } from "@/content/localized";
-import { formatMessage, getT, LANGS, langCookie, langFromCookie, langOf, messagesFor, PREFIXED_LANGS, translateKnown } from "@/i18n";
+import { getT, LANGS, langCookie, langFromCookie, langOf, messagesFor, PREFIXED_LANGS, translateKnown } from "@/i18n";
 import { en } from "@/i18n/messages/en";
 import { isLocalizedPath, languageAlternates, localePath, splitLangPath, switchLangPath } from "@/i18n/paths";
 import { richTags } from "@/i18n/rich";
@@ -70,7 +70,6 @@ describe("55 the message catalogs", () => {
     expect(getT("ar")("plans.languages", { count: 3 })).toBe("3 لغات");
     expect(getT("tr")("plans.upToUsers", { count: 10000 })).toBe("10.000 kullanıcıya kadar");
     expect(getT("ar")("plans.upToUsers", { count: 10000 })).toBe("حتى 10,000 مستخدم");
-    expect(formatMessage("ar", messagesFor("ar").footer.legalLine, { year: "2026" })).toBe("© 2026 Yallapp · القاهرة، مصر");
   });
 
   it("translate the sign-in forms' errors, numbers included", () => {

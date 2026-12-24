@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { activateClient } from "@/lib/admin/clients";
 import { registerClient } from "@/lib/auth/accounts";
+import { companyLine } from "@/lib/company";
 import { MemoryStore } from "@/lib/data/memory";
 import type { App } from "@/lib/data/types";
 import type { Mail, Mailer } from "@/lib/mail";
@@ -23,6 +24,7 @@ import {
   startMailCampaign,
 } from "@/lib/mailing/campaigns";
 import { marketingAllowed, recipientOfToken, resubscribe, setMarketingAllowed, unsubscribeRecipient } from "@/lib/mailing/consent";
+import { contactOf } from "@/lib/mailing/contacts";
 import { applyMergeTags, firstNameOf, unknownMergeTags } from "@/lib/mailing/merge";
 import { mirrorArrows, renderContent, renderDoc, renderHtmlMode, side } from "@/lib/mailing/render";
 import { htmlToText, safeUrl, sanitizeCss, sanitizeHtml } from "@/lib/mailing/sanitize";
@@ -176,9 +178,9 @@ describe("114 renderer", () => {
     expect(html).toContain("@media only screen and (max-width:620px)");
     expect(html).toContain("prefers-color-scheme:dark");
     expect(html).toContain("<!--[if mso]>");
-    // The unsubscribe line and Yallapp's place, always.
+    // The unsubscribe line and the company that runs Yallapp, always.
     expect(html).toContain("{{unsubscribe_link}}");
-    expect(html).toContain("Yallapp · Cairo, Egypt");
+    expect(html).toContain(companyLine("en"));
     // No external stylesheet or script.
     expect(html).not.toMatch(/<script|<link /i);
     // An empty picture isn't sent (only the builder shows a placeholder).
@@ -438,7 +440,7 @@ describe("114 campaigns", () => {
     expect(built.mail.html).toContain(`href="${BASE}/unsubscribe/${token}"`);
     expect(built.mail.text).toContain("read (https://a.test/x)");
     expect(built.mail.text).toContain(`${BASE}/unsubscribe/${token}`);
-    expect(built.mail.text).toContain("Yallapp · Cairo, Egypt");
+    expect(built.mail.text).toContain(companyLine("en"));
     const quiet = buildRecipientMail({ ...c, track: false }, { id: 5, email: "mona@a.test", lang: "en" }, {}, { baseUrl: BASE, secret: SECRET })!;
     expect(quiet.mail.html).not.toContain("/api/mail/click/");
     expect(quiet.mail.html).not.toContain("/api/mail/open/");
@@ -585,6 +587,68 @@ describe("114 sending", () => {
     await runMailCampaigns(deps(store, mailer, clock));
     expect(sent).toHaveLength(1);
     expect((await store.countMailRecipients(c.id)).skipped).toBe(1);
+  });
+
+  /** An email whose link and words are the person's own account's. */
+  const personal = { contents: { en: content({ subject: "News", mode: "html", doc: null, html: '<p>{{name}}, <a href="{{sign_in_link}}">open {{app_name|your app}}</a>. Plan: {{plan|none}}</p>' }) }, track: false };
+
+  it("92.13 skips an account or a contact deleted, or someone off an account's team, since the list was made, each with the reason", async () => {
+    const store = new MemoryStore();
+    const [, shop, cafe] = await people(store, [{ email: "first@a.test" }, { email: "gone@a.test", plan: "pro", appType: "store" }, { email: "cafe@a.test", plan: "pro", appType: "store" }]);
+    for (const email of ["left@a.test", "stays@a.test"]) {
+      const member = await store.createUser({ email, name: email.split("@")[0]!, passwordHash: null, now: NOW });
+      await store.saveTeamMember({ clientId: cafe!.client.id, userId: member.id, role: "staff", areas: [], appIds: null, addedBy: "cafe@a.test", createdAt: NOW, updatedAt: NOW });
+    }
+    const removed = contactOf({ email: "removed@x.test", name: "Layla", company: null, lang: "en", country: null, tags: [] }, { source: "event", sourceNote: null, addedBy: "admin@yallapp.test", now: NOW });
+    await store.addMailContacts([removed]);
+    const c = campaign({ ...personal, audience: { people: "both", includeTeam: true }, perMinute: 1 });
+    await store.saveMailCampaign(c);
+    await startMailCampaign(store, c, NOW);
+    const { sent, mailer } = fakeMailer();
+    const clock = { now: NOW };
+    expect((await runMailCampaigns(deps(store, mailer, clock))).sent).toBe(1);
+    expect((await store.countMailRecipients(c.id)).queued).toBe(5);
+
+    await store.deleteUserAccount(shop!.user.id);
+    await store.deleteTeamMember(cafe!.client.id, (await store.getUserByEmail("left@a.test"))!.id);
+    await store.deleteMailContact(removed.id);
+    await store.saveMailCampaign({ ...(await store.getMailCampaign(c.id))!, perMinute: 600 });
+    clock.now = new Date(NOW.getTime() + 61_000);
+    expect(await runMailCampaigns(deps(store, mailer, clock))).toMatchObject({ sent: 2, skipped: 3, failed: 0 });
+    const rows = (await store.listMailRecipients(c.id, { offset: 0, limit: 10 })).items;
+    const how = (email: string) => rows.filter((r) => r.email === email).map((r) => [r.status, r.error]);
+    expect(how("gone@a.test")).toEqual([["skipped", "account deleted"]]);
+    expect(how("left@a.test")).toEqual([["skipped", "no longer on the account's team"]]);
+    expect(how("removed@x.test")).toEqual([["skipped", "no longer a contact"]]);
+    expect(sent.map((m) => m.to)).toEqual(["first@a.test", "cafe@a.test", "stays@a.test"]);
+    expect(sent[2]!.html).toContain(`<p>stays, <a href="${BASE}/sign-in">open cafe App</a>. Plan: Pro</p>`);
+  });
+
+  it("92.13 whoever stops matching the campaign's filters meanwhile still gets the whole email", async () => {
+    const store = new MemoryStore();
+    const [, ada] = await people(store, [
+      { email: "first@a.test", plan: "pro", lastSignIn: days(-90) },
+      { email: "ada@a.test", plan: "pro", appType: "store", lastSignIn: days(-90) },
+    ]);
+    const lead = contactOf({ email: "lead@x.test", name: "Layla Saad", company: "Saad Trading", lang: "en", country: null, tags: ["lead"] }, { source: "event", sourceNote: null, addedBy: "admin@yallapp.test", now: NOW });
+    await store.addMailContacts([lead]);
+    const c = campaign({ ...personal, audience: cleanAudience({ people: "both", inactiveForDays: 30, contactTags: ["lead"] }), perMinute: 1 });
+    await store.saveMailCampaign(c);
+    await startMailCampaign(store, c, NOW);
+    const { sent, mailer } = fakeMailer();
+    const clock = { now: NOW };
+    await runMailCampaigns(deps(store, mailer, clock));
+    expect(sent.map((m) => m.to)).toEqual(["first@a.test"]);
+    // Ada signs in, and the team tags the contact as something else.
+    await store.updateUser(ada!.user.id, { lastSignInAt: NOW }, NOW);
+    await store.updateMailContact(lead.id, { tags: ["customer"], updatedAt: NOW });
+    for (const minute of [1, 2]) {
+      clock.now = new Date(NOW.getTime() + minute * 61_000);
+      await runMailCampaigns(deps(store, mailer, clock));
+    }
+    expect(sent.map((m) => m.to)).toEqual(["first@a.test", "ada@a.test", "lead@x.test"]);
+    expect(sent[1]!.html).toContain(`<p>ada Person, <a href="${BASE}/sign-in">open ada App</a>. Plan: Pro</p>`);
+    expect(sent[2]!.html).toContain(`<p>Layla Saad, <a href="${BASE}/sign-up">open your app</a>. Plan: none</p>`);
   });
 
   it("a scheduled campaign starts when its time comes; paused waits; cancelled skips the rest", async () => {

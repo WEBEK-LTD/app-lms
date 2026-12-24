@@ -6,7 +6,7 @@ import { saveAddonsAction, saveAreasAction, saveBouquetAction, saveCheckoutModeA
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { FormActions } from "@/components/page-kit";
 import { TimeZonePicker } from "@/components/time-zone-picker";
-import { useDashT, useKnownText } from "@/components/dashboard-i18n";
+import { useDashBrand, useDashT, useKnownText } from "@/components/dashboard-i18n";
 import { DefaultSelect } from "@/components/default-select";
 import { initialFormState } from "@/lib/forms";
 import { keepChoice } from "@/lib/keep-choice";
@@ -14,8 +14,9 @@ import { AreasEditor, ProductPicker, SlotList, slotRowsOf, type AreasStart, type
 
 /** 131 Store › Delivery & offers: its forms. */
 
-/** A platform tag for the gift add-ons, as an example (a tag, not words). */
+/** A platform tag for the gift add-ons, as an example (a tag, not words); 92.14 without our name for a white-labelled agency's client. */
 const TAG_EXAMPLE = "yallapp-addon";
+const TAG_EXAMPLE_NO_NAME = "app-addon";
 
 function Check({ name, label, hint, defaultChecked, value }: { name: string; label: string; hint?: string; defaultChecked: boolean; value?: string }) {
   return (
@@ -386,6 +387,7 @@ export function TemplateForm({ occasionId, template, languages }: { occasionId: 
 /** 131 A connected platform's gift add-ons: its product numbers, a category, a tag, and what they go with. */
 export function AddonsForm({ values: saved, tags, platform }: { values: Record<string, string>; tags: boolean; platform: string }) {
   const t = useDashT();
+  const whiteLabel = useDashBrand() !== null;
   const [state, action] = useActionState(saveAddonsAction, initialFormState);
   const v = { ...saved, ...state.values };
   const e = state.errors ?? {};
@@ -395,7 +397,7 @@ export function AddonsForm({ values: saved, tags, platform }: { values: Record<s
       <FormMessage message={state.message} ok={state.ok} />
       <Field label={t("selling.addonIds", { platform })} name="addonProductIds" dir="ltr" defaultValue={v.addonProductIds} hint={t("selling.addonIdsHint")} small />
       <Field label={t("selling.addonCategory", { platform })} name="addonCategoryId" dir="ltr" inputMode="numeric" defaultValue={v.addonCategoryId} hint={t("selling.addonCategoryHint")} error={e.addonCategoryId} small />
-      {tags ? <Field label={t("selling.addonTag", { platform })} name="addonTag" dir="ltr" maxLength={40} defaultValue={v.addonTag} placeholder={TAG_EXAMPLE} hint={t("selling.addonTagHint", { platform })} error={e.addonTag} small /> : null}
+      {tags ? <Field label={t("selling.addonTag", { platform })} name="addonTag" dir="ltr" maxLength={40} defaultValue={v.addonTag} placeholder={whiteLabel ? TAG_EXAMPLE_NO_NAME : TAG_EXAMPLE} hint={t("selling.addonTagHint", { platform })} error={e.addonTag} small /> : null}
       <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
         <legend className="mb-1.5 text-sm font-semibold">{t("shop.addonOfferWith")}</legend>
         {(["all", "categories", "products"] as const).map((k) => (

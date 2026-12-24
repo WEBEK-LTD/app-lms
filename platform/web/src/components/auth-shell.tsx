@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { DEFAULT_LANG, messagesFor, type Lang } from "@/i18n";
 import type { ClientBrand } from "@/lib/agencies/brand";
 import { localePath } from "@/i18n/paths";
+import { AgencyMark } from "./agency-mark";
 import { LogoLink } from "./brand";
 import { MiniFooter } from "./site-chrome";
 import { ThemeSwitch } from "./theme-switch";
@@ -31,14 +32,7 @@ export function AuthShell({
       <header className="mx-auto flex w-full max-w-[1160px] flex-wrap items-center justify-between gap-4 px-4 py-[22px] sm:px-6">
         {brand ? (
           <a href={localePath(lang, "/sign-in")} className="flex rounded-md no-underline" data-brand="agency">
-            {brand.logoUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element -- the agency's own picture, served by our assets route
-              <img src={brand.logoUrl} alt={brand.name} className="h-8 w-auto max-w-[200px] object-contain" />
-            ) : (
-              <span className="text-[22px] font-extrabold tracking-[-0.4px]" style={{ color: brand.colour }}>
-                {brand.name}
-              </span>
-            )}
+            <AgencyMark brand={brand} large />
           </a>
         ) : (
           <LogoLink href={localePath(lang, "/")} adaptive alt={messagesFor(lang).nav.logoHome} />

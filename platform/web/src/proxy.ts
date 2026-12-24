@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { framedBySelf, newNonce, noncePolicy, themeScriptHash } from "./lib/csp-nonce";
-import { agencyPage } from "./lib/agencies/host-pages";
+import { agencyFile, agencyPage } from "./lib/agencies/host-pages";
 import { FORWARDED_HOST, trustedForwardedHost } from "./lib/forwarded-host";
 
 export { FORWARDED_HOST };
@@ -29,10 +29,10 @@ export function isCommunityRequest(headers: Headers, secret: string | undefined 
  * 92.9 An agency's address (its domain or ready address, through our
  * proxy): its clients sign in and work there. The rest of our site (its
  * home, prices, sign-up) is Yallapp's, so it goes to signing in
- * (lib/agencies/host-pages.ts lists what stays).
+ * (lib/agencies/host-pages.ts lists what stays, and what those pages load).
  */
 export function agencyHostRedirect(pathname: string): string | null {
-  if (isPublicFile(pathname) || agencyPage(pathname)) return null;
+  if (isPublicFile(pathname) || agencyFile(pathname) || agencyPage(pathname)) return null;
   const lang = /^\/(ar|tr)(?:\/|$)/.exec(pathname)?.[1];
   return lang ? `/${lang}/sign-in` : "/sign-in";
 }
@@ -80,6 +80,8 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   if (agencyHost) {
     const to = agencyHostRedirect(request.nextUrl.pathname);
     if (to) return NextResponse.redirect(new URL(to, request.url), 307);
+    // 92.14 What its pages load goes on as at our address, with its own headers (next.config.ts): this policy would keep the app preview out of its frame.
+    if (agencyFile(request.nextUrl.pathname)) return NextResponse.next();
   }
   // A visitor's own X-Yallapp-Host goes no further than here.
   if (!community && !agencyHost) headers.delete(FORWARDED_HOST);

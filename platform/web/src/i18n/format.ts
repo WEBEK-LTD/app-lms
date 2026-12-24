@@ -125,12 +125,12 @@ function patternOf(message: string): { regex: RegExp; names: string[] } | null {
 
 /**
  * The translation of a known English message (an error a server action
- * returns, possibly with names or numbers in it): `source` and `target` are
- * the same part of the English and the other catalog. Other texts stay as
- * they are.
+ * returns, possibly with names or numbers in it), or null when it isn't one:
+ * `source` and `target` are the same part of the English and the other
+ * catalog.
  */
-export function translateFrom(lang: Lang, source: object, target: object, english: string, mapValue: (value: string) => string = (v) => v): string {
-  if (lang === "en" || !english) return english;
+export function findTranslation(lang: Lang, source: object, target: object, english: string, mapValue: (value: string) => string = (v) => v): string | null {
+  if (!english) return null;
   const from = source instanceof Map ? (source as Map<string, string>) : flattenMessages(source);
   const to = target instanceof Map ? (target as Map<string, string>) : flattenMessages(target);
   for (const [key, message] of from) if (message === english) return to.get(key) ?? english;
@@ -145,5 +145,10 @@ export function translateFrom(lang: Lang, source: object, target: object, englis
       return formatMessage(lang, translated, values);
     }
   }
-  return english;
+  return null;
+}
+
+/** The same, where a text that isn't known stays as it is. */
+export function translateFrom(lang: Lang, source: object, target: object, english: string, mapValue?: (value: string) => string): string {
+  return lang === "en" ? english : (findTranslation(lang, source, target, english, mapValue) ?? english);
 }

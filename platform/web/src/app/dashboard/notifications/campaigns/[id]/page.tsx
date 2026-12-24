@@ -7,6 +7,7 @@ import { DetailLayout, ItemList, ItemRow, Thumb } from "@/components/page-kit";
 import { Notice, PageHeader, Section } from "@/components/ui";
 import { formatDate } from "@/i18n/format";
 import { richText } from "@/i18n/rich";
+import { refreshVisitedDays } from "@/lib/analytics/aggregate";
 import { appZone } from "@/lib/analytics/zone";
 import { utcToLocal } from "@/lib/bookings/time";
 import { requireClient } from "@/lib/auth/session";
@@ -33,8 +34,10 @@ export default async function CampaignPage({ params, searchParams }: { params: P
   if (!campaign) notFound();
   const { notice } = await searchParams;
   const now = new Date();
-  const [zone, sends, stats, choices] = await Promise.all([
-    appZone(store, app),
+  const zone = await appZone(store, app);
+  // 92.15 The opens are counted from the app's visits: up to now, not up to last night's count.
+  if (campaign.lastSentAt) await refreshVisitedDays(store, app.id, now, zone);
+  const [sends, stats, choices] = await Promise.all([
     store.listCampaignSends(app.id, [campaign.id]),
     campaignStats(store, app, [campaign], now),
     campaignChoices(store, app, lang, now),

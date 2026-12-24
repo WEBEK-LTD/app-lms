@@ -72,6 +72,37 @@ export function jobBudget(job: string, totalMs: number, clock: () => number = Da
   };
 }
 
+/** 274.8 How long each part of a run took, said in the log when the run is slow: its total time alone doesn't say where it went. */
+export interface PartTimes {
+  /** The part that has just ended: the time since the one before it did. */
+  done(name: string): void;
+  /** The run in one line, its slowest parts first, when it took `minMs` or more (null otherwise). Parts under 50 ms are counted together. */
+  line(job: string, minMs?: number): string | null;
+}
+
+/** A run this long says where its time went. */
+export const SLOW_RUN_MS = 3_000;
+
+export function partTimes(clock: () => number = Date.now): PartTimes {
+  const start = clock();
+  let last = start;
+  const took = new Map<string, number>();
+  return {
+    done(name) {
+      const now = clock();
+      took.set(name, (took.get(name) ?? 0) + now - last);
+      last = now;
+    },
+    line(job, minMs = SLOW_RUN_MS) {
+      const total = clock() - start;
+      if (total < minMs) return null;
+      const slow = [...took].filter(([, ms]) => ms >= 50).sort((a, b) => b[1] - a[1]);
+      const rest = total - slow.reduce((sum, [, ms]) => sum + ms, 0);
+      return `[${job}] took ${total} ms: ${[...slow.map(([name, ms]) => `${name} ${ms}`), `the rest ${rest}`].join(", ")}`;
+    },
+  };
+}
+
 /** The list starting at its `n`th item (wrapping around): parts that share a budget take turns being first. */
 export function rotated<T>(list: readonly T[], n: number): T[] {
   if (list.length === 0) return [];

@@ -469,7 +469,7 @@ function StoryPreview({ draft, languages, brand }: { draft: Draft; languages: { 
         </select>
       </div>
       <p className="m-0 text-xs font-semibold text-muted">{t("stories.previewStory")}</p>
-      <div dir={rtl ? "rtl" : "ltr"} className="relative mx-auto aspect-[9/16] w-full max-w-[260px] overflow-hidden rounded-[28px] bg-[#1F2A37] text-white shadow-lg">
+      <div dir={rtl ? "rtl" : "ltr"} className="on-dark relative mx-auto aspect-[9/16] w-full max-w-[260px] overflow-hidden rounded-[28px] bg-[#1F2A37] text-white shadow-lg">
         {draft.kind === "video" && draft.videoUrl ? (
           <video src={draft.videoUrl} poster={draft.imageUrl || undefined} muted loop autoPlay playsInline className="absolute inset-0 h-full w-full object-cover" />
         ) : draft.imageUrl ? (

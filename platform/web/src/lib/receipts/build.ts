@@ -6,10 +6,10 @@ import { formatAmount } from "../billing/prices";
 import { receiptNumber } from "../billing/receipt";
 import { formatCents } from "../catalog/money";
 import { orderNumber } from "../catalog/settings";
-import { COMPANY } from "../company";
+import { COMPANY, companyLines, companyOn } from "../company";
 import type { App, CatalogOrder, ContactSetting, CouponRedemption, Donation, PaymentProviderId, PlanPayment } from "../data/types";
 import { donationReference } from "../donations/service";
-import { whatsappLines } from "../contact-lines";
+import { regionOrder, whatsappLines, type WhatsAppRegion } from "../contact-lines";
 import { PROVIDER_NAME } from "../payments/provider";
 import { formatDate } from "@/i18n/format";
 import type { Lang } from "@/i18n/config";
@@ -24,9 +24,11 @@ import { receiptWord, type ReceiptWordKey } from "./words";
  * donation to a charity. Amounts are written as everywhere else
  * (`formatAmount` for Yallapp's prices, `formatCents` for a business's), the
  * date in the account's or app's time zone. No tax lines: the system has
- * none. Yallapp's details are its name, city, website and the contact
- * details set in the admin, with the lines the team adds there for invoices
- * (Settings › Invoices); nothing is made up.
+ * none. Yallapp's details are its name, 292 the company that runs it (its
+ * name, number and registered office), the lines the team adds in the admin
+ * for invoices (Settings › Invoices), its website and contact details.
+ * 292.10 A payment from before the company took over keeps the seller it had
+ * then: Yallapp's name and city, with the same other lines.
  */
 
 type W = (key: ReceiptWordKey, values?: Record<string, string>) => string;
@@ -47,20 +49,26 @@ function provider(id: PaymentProviderId | null | undefined): string {
   return PROVIDER_NAME[id ?? "iyzico"];
 }
 
-/** Yallapp as the seller of its plans: its name and city, the team's lines for invoices, its website and contact details. */
-export function yallappSeller(lang: Lang, contact: ContactSetting, invoiceLines: string[]): ReceiptParty {
+/** 72, 294 Each of Yallapp's WhatsApp numbers with where it's for. */
+const NUMBER_WORD = { egypt: "whatsappEgypt", turkiye: "whatsappTurkiye", international: "whatsappInternational" } as const satisfies Record<WhatsAppRegion, ReceiptWordKey>;
+
+/**
+ * Yallapp as the seller of its plans: its name, 292 its company, the team's lines for invoices, its website and contact details.
+ * 292.10 `on` is the receipt's own date (when it was paid, or the payout's day): before the company, its city as receipts had it then.
+ * 294.10 `country` is the payer's: its own number of ours comes first.
+ */
+export function yallappSeller(lang: Lang, contact: ContactSetting, invoiceLines: string[], on: Date | string, country?: string | null): ReceiptParty {
   const w = wordsFor(lang);
+  const typed = invoiceLines.map((l) => l.trim()).filter(Boolean);
+  const numbers = whatsappLines(contact);
   return {
     label: w("from"),
     name: COMPANY.name,
     lines: [
-      ...invoiceLines.map((l) => l.trim()).filter(Boolean),
-      w("place"),
+      ...(companyOn(on) ? [...companyLines(lang), ...typed] : [...typed, w("place")]),
       ltrSpan(COMPANY.website.replace(/^https:\/\//, "")),
       ltrSpan(contact.email),
-      // 72 Both of Yallapp's WhatsApp numbers, each with where it's for.
-      w("whatsappEgypt", { number: ltrSpan(whatsappLines(contact).egypt.display) }),
-      w("whatsappOutside", { number: ltrSpan(contact.whatsapp) }),
+      ...regionOrder(lang, country).map((region) => w(NUMBER_WORD[region], { number: ltrSpan(numbers[region].display) })),
     ],
   };
 }
@@ -116,6 +124,8 @@ export interface PlanReceiptInput {
   zone: string;
   contact: ContactSetting;
   invoiceLines: string[];
+  /** 294.10 The account's country, for which of our numbers comes first; the language's own without it. */
+  country?: string | null;
 }
 
 /** 133 The receipt's word for a plan payment's period. */
@@ -132,6 +142,7 @@ function addonDetailKey(billing: NonNullable<PlanPayment["addon"]>["billing"]): 
 export function planReceipt(input: PlanReceiptInput): ReceiptDocument {
   const { lang, payment } = input;
   const w = wordsFor(lang);
+  const paidAt = payment.paidAt ?? payment.createdAt;
   const number = receiptNumber(payment);
   const fmt = (cents: number) => money(formatAmount(cents, payment.currency, EXACT));
   const packCents = (payment.storagePacks ?? []).reduce((sum, p) => sum + p.cents, 0);
@@ -169,9 +180,9 @@ export function planReceipt(input: PlanReceiptInput): ReceiptDocument {
     lang,
     title: w("receipt"),
     numberLine: `${w("number")} ${ltrSpan(number)}`,
-    headerLines: [`${w("date")}: ${receiptDate(lang, payment.paidAt ?? payment.createdAt, input.zone)}`],
+    headerLines: [`${w("date")}: ${receiptDate(lang, paidAt, input.zone)}`],
     status: statusOf(w, { refunded: false, refundedCents: 0, demo: false }),
-    seller: yallappSeller(lang, input.contact, input.invoiceLines),
+    seller: yallappSeller(lang, input.contact, input.invoiceLines, paidAt, input.country),
     buyer: { label: w("billedTo"), name: input.billedTo.name, lines: [ltrSpan(input.billedTo.email)] },
     facts: input.appName ? [[w("app"), input.appName]] : [],
     columns: { item: w("item"), quantity: w("quantity"), amount: w("amount") },

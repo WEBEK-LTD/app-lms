@@ -1,7 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { DOCS } from "../../src/content/docs";
+import { companyNotice, LEGAL_COMPANY } from "../../src/lib/company";
 
-const PAGES: { path: string; heading: RegExp; footer: boolean }[] = [
+/** 292.11 "small": the footer of the sign-in, sign-up and password pages, without the company's registered office. */
+const PAGES: { path: string; heading: RegExp; footer: true | "small" }[] = [
   { path: "/", heading: /Your business, as your own mobile app\./, footer: true },
   { path: "/solutions", heading: /An app for the way your business works/, footer: true },
   { path: "/solutions/academy", heading: /Your academy, in your students' pockets/, footer: true },
@@ -35,9 +37,9 @@ const PAGES: { path: string; heading: RegExp; footer: boolean }[] = [
   { path: "/terms", heading: /Terms of service/, footer: true },
   { path: "/privacy", heading: /Privacy policy/, footer: true },
   { path: "/refund", heading: /Refund policy/, footer: true },
-  { path: "/sign-in", heading: /Sign in/, footer: true },
-  { path: "/sign-up", heading: /Create your account/, footer: false },
-  { path: "/forgot-password", heading: /Reset your password/, footer: true },
+  { path: "/sign-in", heading: /Sign in/, footer: "small" },
+  { path: "/sign-up", heading: /Create your account/, footer: "small" },
+  { path: "/forgot-password", heading: /Reset your password/, footer: "small" },
   { path: "/this-page-does-not-exist", heading: /We can't find this page/, footer: true },
 ];
 
@@ -52,8 +54,22 @@ for (const width of [360, 1280]) {
         await expect(tab.getByRole("heading", { level: 1, name: page.heading })).toBeVisible();
         const overflow = await tab.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         expect(overflow).toBeLessThanOrEqual(0);
-        if (page.footer) await expect(tab.getByRole("contentinfo")).toContainText(`© ${new Date().getFullYear()} Yallapp · Cairo, Egypt`);
+        const footer = tab.getByRole("contentinfo");
+        await expect(footer).toContainText(`© ${new Date().getFullYear()} Yallapp`);
+        // 292 The company that runs Yallapp, with its number.
+        await expect(footer).toContainText(companyNotice("en", { office: page.footer !== "small" }));
       });
+    }
+
+    // 292.11 The same line on the sign-in and sign-up pages in the other languages.
+    for (const lang of ["ar", "tr"] as const) {
+      for (const path of ["/sign-in", "/sign-up"]) {
+        test(`/${lang}${path} names the company without horizontal scroll`, async ({ page: tab }) => {
+          await tab.goto(`/${lang}${path}`);
+          await expect(tab.getByRole("contentinfo")).toContainText(companyNotice(lang, { office: false }));
+          expect(await tab.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+        });
+      }
     }
   });
 }
@@ -148,10 +164,20 @@ test("the landing page has the plans, the steps and the full footer", async ({ p
   await expect(page.locator("[data-classic-kinds] a")).toHaveCount(11);
 
   const footer = page.getByRole("contentinfo");
-  await expect(footer).toContainText(`© ${new Date().getFullYear()} Yallapp · Cairo, Egypt`);
+  await expect(footer).toContainText(`© ${new Date().getFullYear()} Yallapp`);
+  // 292 The company that runs Yallapp, with its number and registered office.
+  await expect(footer).toContainText(companyNotice("en"));
   await expect(footer).toContainText("are trademarks of their owners");
-  await expect(footer).not.toContainText(/WEBEK|England|16326894|London/);
-  await expect(footer.getByRole("link", { name: "+90 544 673 19 42" })).toHaveAttribute("href", "https://wa.me/905446731942");
+  await expect(footer).not.toContainText(/16326894|Shelton/);
+  // 72, 294 The three support numbers, each with where it's for.
+  for (const [number, link, place] of [
+    ["+1 623 887 5265", "https://wa.me/16238875265", "International"],
+    ["+90 541 847 79 76", "https://wa.me/905418477976", "In Türkiye"],
+    ["+20 104 256 0010", "https://wa.me/201042560010", "In Egypt"],
+  ] as const) {
+    await expect(footer.getByRole("link", { name: number })).toHaveAttribute("href", link);
+    await expect(footer.getByRole("link", { name: number })).toContainText(place);
+  }
   await expect(footer.getByRole("link", { name: "Refund policy" })).toHaveAttribute("href", "/refund");
   await expect(footer.getByRole("link", { name: "Documentation" })).toHaveAttribute("href", "/docs");
 });
@@ -187,17 +213,17 @@ test("the public site follows dark mode, and (73) the sign-in page too", async (
   await dark.close();
 });
 
-test("the contact page and the legal pages name Yallapp in Cairo, Egypt", async ({ page }) => {
+test("the contact page says where the team is, and the legal pages name the company that runs Yallapp", async ({ page }) => {
   await page.goto("/contact");
-  await expect(page.getByRole("main")).toContainText("Based in Cairo, Egypt");
-  await expect(page.getByRole("main")).not.toContainText(/WEBEK|England|16326894|Shelton/);
+  await expect(page.getByRole("main")).toContainText("Our team is in Cairo, Egypt");
   await page.goto("/terms");
   await expect(page.getByRole("heading", { name: "17. Disputes and your rights" })).toBeVisible();
   // 77 The business is responsible for its app's chat.
   await expect(page.getByRole("heading", { name: "11. Chat in your app" })).toBeVisible();
-  await expect(page.getByRole("main")).not.toContainText(/England|WEBEK/);
+  await expect(page.getByRole("main")).toContainText(`a company registered in England and Wales under company number ${LEGAL_COMPANY.number}`);
+  await expect(page.getByRole("main")).not.toContainText(/16326894|Shelton/);
   await page.goto("/privacy");
-  await expect(page.getByRole("main")).toContainText("Yallapp is based in Cairo, Egypt, and is the data controller");
+  await expect(page.getByRole("main")).toContainText(`${LEGAL_COMPANY.name} is the data controller`);
 });
 
 test("the phones on the landing page have thin bezels that scale with their size", async ({ page }) => {
@@ -376,7 +402,7 @@ test("103R the Studio demo has its own page; the regular demo stays as it is", a
   // 131.20 And Leqaa, the flower shop: ten; 208 and Lujain, the clothes shop: eleven; 209 210 211 and the nine other shop types: twenty.
   // 278 Majd Motors has no looks of its own (its template Majd): still twenty.
   await expect(page.locator("[data-studio-looks]")).toHaveCount(20);
-  await expect(page.getByRole("heading", { level: 3, name: "Two looks to start from" }).first()).toBeVisible();
+  await expect(page.getByRole("heading", { level: 3, name: "Looks to start from" }).first()).toBeVisible();
   await expect(page.locator('[data-studio-looks="food-delivery"] figcaption')).toHaveText(["Look A · Dark", "Look B · Light", "Look B · Dark"]);
   // Studio's own project types as demo apps, signed in to with the shared demo number.
   await expect(page.getByTestId("demo-phone")).toHaveText("+1 202 555 0123");
@@ -453,18 +479,18 @@ test("130.49 a Studio kind's solution page shows its demo as it is now, in its t
   for (const screen of ["delivery-send", "school-today", "school-homework"]) await expect(page.locator(`main img[src*="${screen}.png"]`)).toHaveCount(0);
 });
 
-test("260.8 the car showroom's page shows the app's own screens, its photos, its three templates and (278) its demo, in each language", async ({ page }) => {
+test("260.8 the car showroom's page shows the app's own screens, its photos, its five templates and (278) its demo, in each language", async ({ page }) => {
   await page.goto("/solutions/car-showroom");
   for (const screen of ["showroom-diwan-home", "showroom-cars", "showroom-car", "showroom-rent"]) await expect(page.locator(`main img[src*="${screen}.webp"]`).first()).toBeVisible();
   const templates = page.locator("#templates");
-  await expect(templates.getByRole("heading", { level: 3 })).toHaveText(["Diwan", "Mizan", "Layan"]);
-  for (const screen of ["showroom-diwan-home", "showroom-mizan-home", "showroom-layan-home"]) await expect(templates.locator(`img[src*="${screen}.webp"]`)).toHaveCount(1);
+  await expect(templates.getByRole("heading", { level: 3 })).toHaveText(["Majd", "Diwan", "Mizan", "Layan", "Raya"]);
+  for (const screen of ["showroom-majd-home", "showroom-diwan-home", "showroom-mizan-home", "showroom-layan-home", "showroom-raya-home"]) await expect(templates.locator(`img[src*="${screen}.webp"]`)).toHaveCount(1);
   await expect(page.locator('main img[src*="showroom-photos"]')).toHaveCount(3);
   // 278 Its demo app now: the page's demo box leads to Majd Motors on Studio's demo page.
   await expect(page.locator('main a[href="/demo/studio#car-showroom"]')).toHaveCount(1);
   await page.goto("/ar/solutions/car-showroom");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("معرضك مفتوح على هاتف كل عميل");
-  await expect(page.locator("#templates").getByRole("heading", { level: 3 })).toHaveText(["ديوان", "ميزان", "ليان"]);
+  await expect(page.locator("#templates").getByRole("heading", { level: 3 })).toHaveText(["مجد", "ديوان", "ميزان", "ليان", "راية"]);
   await page.goto("/tr/solutions/car-showroom");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Galeriniz, her müşterinin telefonunda açık");
 });
@@ -606,7 +632,7 @@ test("search engines get the sitemap, robots.txt, canonical addresses, link prev
   await page.goto("/");
   const home = await ld();
   expect(home.map((d) => d["@type"])).toEqual(["Organization", "WebSite", "SoftwareApplication"]);
-  expect(home[0].address).toEqual({ "@type": "PostalAddress", addressLocality: "Cairo", addressCountry: "EG" });
+  expect(home[0].location).toEqual({ "@type": "Place", name: "The Yallapp team", address: { "@type": "PostalAddress", addressLocality: "Cairo", addressCountry: "EG" } });
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /localhost:\d+\/?$/);
   await page.goto("/faq");
   const faqLd = await ld();

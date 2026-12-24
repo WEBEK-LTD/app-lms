@@ -68,7 +68,7 @@ function Chips<T extends string>({ label, options, value, onChange, word, name, 
       {hideLabel ? null : <span className="text-sm font-bold">{label}</span>}
       <div className="flex flex-wrap gap-1.5">
         {options.map((o) => (
-          <button key={o} type="button" role="radio" aria-checked={value === o} data-launch={`${name}-${o}`} onClick={() => onChange(o)} className={`h-8 rounded-lg px-2.5 text-[13px] ${value === o ? "bg-[#F0F2FF] font-bold text-[#3D63FF] ring-1 ring-[#3D63FF]" : "bg-[#F3F4F8] text-muted"}`}>
+          <button key={o} type="button" role="radio" aria-checked={value === o} data-launch={`${name}-${o}`} onClick={() => onChange(o)} className={`h-8 rounded-lg px-2.5 text-[13px] ${value === o ? "bg-[#F0F2FF] font-bold text-[#3D63FF] ring-1 ring-[#3D63FF] in-dark:bg-info-bg in-dark:text-info" : "bg-[#F3F4F8] text-muted in-dark:bg-sand"}`}>
             {word(o)}
           </button>
         ))}
@@ -85,7 +85,7 @@ function ColorField({ label, value, fallback, onChange, own }: { label: string; 
         <span className="font-semibold">{label}</span>
       </label>
       {value ? (
-        <button type="button" className="text-[13px] text-[#3D63FF] underline" onClick={() => onChange(null)}>
+        <button type="button" className="text-[13px] text-[#3D63FF] underline in-dark:text-info" onClick={() => onChange(null)}>
           {own}
         </button>
       ) : (
@@ -150,7 +150,7 @@ export function LaunchSection({ launch, onChange, brand, languages, previewLang 
                   aria-checked={launch.look === look}
                   data-launch={`look-${look}`}
                   onClick={() => onChange(withLook(launch, look))}
-                  className={`h-16 rounded-xl text-[13px] ${launch.look === look ? "border-2 border-[#3D63FF] bg-[#FAF7F1] font-bold" : "border border-line text-muted"}`}
+                  className={`h-16 rounded-xl text-[13px] ${launch.look === look ? "border-2 border-[#3D63FF] bg-sand font-bold" : "border border-line text-muted"}`}
                 >
                   {t(`studio.launch_${look}` as DashKey)}
                 </button>

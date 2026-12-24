@@ -1,7 +1,7 @@
 import { isDay } from "../analytics/days";
 import { loadReport, rangeFrom, type Kpis } from "../analytics/report";
 import { analyticsKeep } from "../analytics/retention";
-import { appZone } from "../analytics/zone";
+import { zoneOf } from "../analytics/zone";
 import { BUILD_STATUS_LABEL } from "../builds/view";
 import { appPlan, effectivePlans } from "../entitlements";
 import { artifactLinks } from "../files";
@@ -35,7 +35,7 @@ export async function analytics(ctx: OwnerContext, params: Record<string, string
   const preset = q.get("range");
   if (preset !== null && !["7", "30", "90", "custom"].includes(preset)) throw invalid({ range: "The request isn't valid." });
   if (preset === "custom" && (!isDay(q.get("from")) || !isDay(q.get("to")))) throw invalid({ from: "The request isn't valid." });
-  const zone = await appZone(store, app);
+  const zone = zoneOf(app, ctx.client);
   // 72 Not before the first day the app's plan keeps.
   const kept = analyticsKeep(await appPlan(store, license, now), now, zone, await effectivePlans(store));
   const range = rangeFrom({ range: preset, from: q.get("from"), to: q.get("to") }, now, zone, kept.from);
@@ -99,18 +99,19 @@ function scheduledJson(ctx: OwnerContext, n: ScheduledNotification, zone: string
 export async function listScheduled(ctx: OwnerContext, params: Record<string, string>): Promise<OwnerResult> {
   const { app } = appScope(ctx, params.app_id, "notifications");
   const { store } = ctx.deps;
-  const [zone, items] = await Promise.all([appZone(store, app), store.listScheduledNotifications(app.id, [...LISTED_STATUSES])]);
+  const zone = zoneOf(app, ctx.client);
+  const items = await store.listScheduledNotifications(app.id, [...LISTED_STATUSES]);
   return { status: 200, body: { time_zone: zone, max: SCHEDULED_MAX, items: items.map((n) => scheduledJson(ctx, n, zone)) } };
 }
 
-async function scheduledAnswer(ctx: OwnerContext, app: Parameters<typeof appZone>[1], result: ScheduleResult | null, status: number): Promise<OwnerResult> {
+function scheduledAnswer(ctx: OwnerContext, app: Parameters<typeof zoneOf>[0], result: ScheduleResult | null, status: number): OwnerResult {
   if (!result) throw notFound();
   if (!result.ok) {
     if (result.inactive) throw new OwnerError(403, "plan_not_active", result.message ?? "");
     if (result.errors) throw invalid(result.errors);
     throw new OwnerError(409, status === 201 ? "too_many_scheduled" : "already_sent", result.message ?? "The request isn't valid.");
   }
-  return { status, body: scheduledJson(ctx, result.notification, await appZone(ctx.deps.store, app)) };
+  return { status, body: scheduledJson(ctx, result.notification, zoneOf(app, ctx.client)) };
 }
 
 export async function schedule(ctx: OwnerContext, params: Record<string, string>): Promise<OwnerResult> {

@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { bidiRuns, ltrSpan } from "@/lib/arabic-shape";
 import { formatAmount } from "@/lib/billing/prices";
 import { formatCents } from "@/lib/catalog/money";
+import { companyLines, LEGAL_COMPANY, LEGAL_COMPANY_SINCE } from "@/lib/company";
 import { DEFAULT_CONTACT } from "@/lib/contact";
 import type { App, CatalogOrder, Donation, PlanPayment } from "@/lib/data/types";
 import { donationReceipt, orderReceipt, planReceipt, receiptDate, receiptFilename } from "@/lib/receipts/build";
@@ -31,6 +32,8 @@ async function keep(name: string, pdf: Buffer): Promise<void> {
 const squash = (text: string) => text.normalize("NFKC").replace(/\s+/g, "");
 
 const PAID_AT = new Date("2026-10-21T11:05:00Z");
+/** 292.10 The first day the seller is the company: a payment of PAID_AT keeps "Cairo, Egypt". */
+const PAID_TO_COMPANY = new Date(`${LEGAL_COMPANY_SINCE}T11:05:00Z`);
 
 const planPayment: PlanPayment = {
   id: "0f8e2c1a-1111-4222-8333-944455556666",
@@ -53,10 +56,10 @@ const planPayment: PlanPayment = {
   storagePacks: [{ offer: "s25", gb: 25, cents: 30_000, packId: null }],
 };
 
-function plan(lang: (typeof LANGS)[number], invoiceLines: string[] = []) {
+function plan(lang: (typeof LANGS)[number], invoiceLines: string[] = [], paidAt = PAID_AT) {
   return planReceipt({
     lang,
-    payment: planPayment,
+    payment: { ...planPayment, createdAt: paidAt, paidAt },
     planName: "Growth",
     appName: lang === "ar" ? "أكاديمية النور" : "Ada Academy",
     billedTo: lang === "ar" ? { name: "أحمد المصري", email: "ahmed@example.com" } : { name: "Ada Lovelace", email: "ada@academy.test" },
@@ -185,7 +188,10 @@ describe("71 receipts as PDF", () => {
       "Yallapp",
       "Cairo,Egypt",
       "info@yallapp.com.tr",
-      "WhatsApp+905446731942",
+      // 72, 294 The three numbers, each with where it's for.
+      "WhatsApp+16238875265(international)",
+      "WhatsApp+905418477976(inTürkiye)",
+      "WhatsApp+201042560010(inEgypt)",
       "Receipt",
       "No.YA-0F8E2C1A",
       "21October2026",
@@ -233,6 +239,29 @@ describe("71 receipts as PDF", () => {
     for (const part of ["Makbuz", "Ödendi", "Alıcı", "Growth paketi", "1 yıl", "Kupon WELCOME10", "Toplam", "Kart, Kashier üzerinden", "Kahire, Mısır", "Ekim"]) {
       expect(text, part).toContain(squash(part));
     }
+  });
+
+  it("292 names the company, its number and its registered office on a payment of its time, in each language", async () => {
+    for (const lang of LANGS) {
+      const pdf = await renderReceiptPdf(plan(lang, [], PAID_TO_COMPANY));
+      await keep(`plan-company-${lang}.pdf`, pdf);
+      const text = squash((await pdfAllText(pdf)).replace(/[\u2066\u2069]/g, ""));
+      for (const part of [LEGAL_COMPANY.name, LEGAL_COMPANY.number, LEGAL_COMPANY.office]) expect(text, `${lang} ${part}`).toContain(squash(part));
+      if (lang !== "ar") for (const line of companyLines(lang)) expect(text, `${lang} ${line}`).toContain(squash(line));
+      else expect(text).toContain(squash("المقر المسجّل"));
+      expect(text, lang).not.toMatch(/Cairo|القاهرة|Kahire/);
+      // No tax lines the team didn't give.
+      if (lang === "en") expect(text).not.toMatch(/VAT|Tax/i);
+    }
+  });
+
+  it("292 cuts an address longer than a line at its spaces, in Arabic too, each part read left to right", async () => {
+    const receipt = plan("ar", [], PAID_TO_COMPANY);
+    const long = ltrSpan(LEGAL_COMPANY.office);
+    expect(receipt.seller.lines.some((line) => line.includes(long))).toBe(true);
+    const text = (await pdfAllText(await renderReceiptPdf(receipt))).normalize("NFKC");
+    // Every word of it whole: none is cut in the middle at the end of a line.
+    for (const word of LEGAL_COMPANY.office.split(" ")) expect(text, word).toContain(word);
   });
 
   it("shows the lines the team set for invoices, and nothing else", async () => {

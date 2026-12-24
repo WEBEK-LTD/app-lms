@@ -287,8 +287,8 @@ Bir mağaza projesinde **Giriş ve hesap** sayfasında **Ödeme** bölümü vard
   },
   "studio-templates": {
     title: "Hazır bölümler, şablonlar ve Studio'nun demoları",
-    description: "Yallapp Studio'da hazır bölümler ve tüm sayfalar ekleyin, kendi şablonlarınızı ve tasarımlarınızı saklayın, yedi premium tüm tasarımı kullanın ve Studio'nun 20 demosundan biriyle, görünümlerinden hangisiyle isterseniz başlayın; seçmeden önce her birini canlı deneyin.",
-    body: `Her sayfayı tek tek öğelerden kurmanız gerekmez. [Studio düzenleyicisi](/docs/studio-elements)'nde **Hazır bölümler** bir sayfanın bütün bir bölümünü, **Şablonlar** bütün bir sayfayı, **Tüm tasarımlar** da tüm sayfaları birden ekler. Yeni bir proje de tüm sayfaları, fotoğrafları ve kayıtlarıyla, iki görünümünden biriyle Studio'nun demolarından biri olarak başlayabilir.
+    description: "Yallapp Studio'da hazır bölümler ve tüm sayfalar ekleyin, kendi şablonlarınızı ve tasarımlarınızı saklayın, yedi premium tüm tasarımı kullanın ve Studio'nun hazır uygulama şablonlarından herhangi biriyle başlayın; seçmeden önce 21 demosunu canlı deneyin.",
+    body: `Her sayfayı tek tek öğelerden kurmanız gerekmez. [Studio düzenleyicisi](/docs/studio-elements)'nde **Hazır bölümler** bir sayfanın bütün bir bölümünü, **Şablonlar** bütün bir sayfayı, **Tüm tasarımlar** da tüm sayfaları birden ekler. Yeni bir proje de tüm sayfaları, fotoğrafları ve kayıtlarıyla Studio'nun hazır uygulama şablonlarından herhangi biriyle başlayabilir: görünümlerinden biriyle bir demo ya da başlı başına bir şablon.
 
 ## Hazır bölümler
 
@@ -300,7 +300,7 @@ Bir bölümü sayfaya sürükleyin ya da sonuna eklemek için tıklayın. Her bi
 
 ## Şablonlar
 
-**Şablonlar** açık sayfayı bütün bir sayfadan başlatır; öğeleri değişir, **Geri al** onları geri getirir. Önce proje türünüzün şablonları gelir: **Önerilen** olarak işaretli demosu (örneğin **Demomuz: Sofra Eats**), sonra demonun her biri o görünümde uygulamanın tamamı olan iki Signature görünümü, sonra türün diğer şablonları; örneğin **Önce fotoğraf: yemek**, **Fotoğraflı pazar**, **Şehirde kurye**, **Gece yolculuğu**, **Taksi haritası**, **Bugün okulda**, **Gerçek öğretmenler** ya da **Premium akademi**. Bir akademi Ufuq Academy'nin iki görünümüyle başlar: **Gece sineması** ve **Altın halka**. Restoran ya da kafe olmayan bir mağaza, **Yeni** işaretli Leqaa'nın iki görünümüyle başlar: **Gül saati** ve **Botanik baskı**. **Marka**, **İletişim** ve **Boş sayfa** her projeye uyar.
+**Şablonlar** açık sayfayı bütün bir sayfadan başlatır; öğeleri değişir, **Geri al** onları geri getirir. Önce proje türünüzün şablonları gelir: **Önerilen** olarak işaretli demosu (örneğin **Demomuz: Sofra Eats**), sonra demonun her biri o görünümde uygulamanın tamamı olan Signature görünümleri, sonra türün diğer şablonları; örneğin **Önce fotoğraf: yemek**, **Fotoğraflı pazar**, **Şehirde kurye**, **Gece yolculuğu**, **Taksi haritası**, **Bugün okulda**, **Gerçek öğretmenler** ya da **Premium akademi**. Bir akademi Ufuq Academy'nin iki görünümüyle başlar: **Gece sineması** ve **Altın halka**. Restoran ya da kafe olmayan bir mağaza, **Yeni** işaretli Leqaa'nın iki görünümüyle başlar: **Gül saati** ve **Botanik baskı**. **Marka**, **İletişim** ve **Boş sayfa** her projeye uyar.
 
 Her biri **Yeni** işaretli yedi ana sayfa da her projeye uyar: projenizin ana renginde, her biri için tasarlanmış bir geceyle, proje türünüz için yapılmış sayfalar (fotoğrafları, sözleri, ekranları ve listesi). Canlı kart yalnızca kişinin kendi kursunu, çocuğunu, siparişini, paketini ya da yolculuğunu, giriş yapmışken gösterir. Hiçbir şey uydurulmaz: sayıları, yorumları ve vaatleri [köşeli parantez] içinde siz yazarsınız.
 
@@ -350,12 +350,13 @@ Her demo Studio'da yapılmış gerçek bir uygulamadır; İngilizce, Arapça ve 
 - **Nakhla School**, bir okul: aralarında geçilen çocuklar ve ailenin selamlamasıyla okul kapısının fotoğrafı, kayan okul haberleri, seçilen çocuk için bugün okulda ve imzalanacak formlar.
 - **Safra**, bir seyahat şirketi: Keşfet, Seyahatler, Uçuşlar ve Kaydedilenler ile tatil köyünün fotoğrafı, biniş kartı olarak kişinin sıradaki seyahati, gecelik fiyatlarıyla şirketin otelleri ve uçuşları.
 - **Leqaa**, Kahire'de bir çiçekçi: tam ekran hikâyeler olarak beş vesile ve altlarında buzlu bir kartta halkaları, mağazanın son sipariş saati ve teslimat günleriyle Bugün gönder, flaş indirim, bento olarak koleksiyonlar, en sevilenler, Buketinizi oluşturun ve güzel sözler; taç yaprağı çubukta Ana sayfa, Buketler, Gönder, Siparişler ve Hesap, her sayfa taç yaprağı üst bilginin altında, taç yaprağı hesap ve hediye ödemesiyle. Mağazası gerçek ayarlarla çalışır: hediye ödemesi, son sipariş saatine kadar aynı gün teslimat, teslimat saatleri, mesafeye göre fiyatlanan Büyük Kahire, vesileye göre kart mesajları, bir flaş indirim ve uygulamada gösterilen bir kod.
+- **Majd Motors**, bir otomobil galerisi: ekran boyu yağmurda bir otomobil ve alt kenarında Sıfır, İkinci el ve Kiralık, uzun fotoğraf kartları olarak koleksiyon, akan markalar, yeni gelenler, günlük araçlar, aracınızı satma ve randevuyla galeri ziyareti; gece modunda açılır. Görünümleri yoktur: galerinin aşağıdaki beş şablonundan biridir.
 
 Her demonun önceki ana sayfası kendi proje türü için de bir şablondur; böylece her proje onun gibi bir sayfa başlatabilir.
 
-## Her demo için iki görünüm
+## Her demonun görünümleri
 
-Her demonun iki Signature görünümü vardır. A görünümü demonun kendisidir; B görünümü kendi ana sayfası, sayfaları, sekmeleri, çubuğu, renkleri, yazı tipi, giriş ekranı ve hesap menüsüyle başka bir tam uygulamadır. İkisi de gerçek şablondur: hangisi olursa gerçek bir proje başlatır.
+Bu demoların her birinin iki, Nakhla School'un üç Signature görünümü vardır. A görünümü demonun kendisidir; diğer her görünüm kendi ana sayfası, sayfaları, sekmeleri, çubuğu, renkleri, yazı tipi, giriş ekranı ve hesap menüsüyle başka bir tam uygulamadır. Hepsi gerçek şablondur: hangisi olursa gerçek bir proje başlatır.
 
 - **Sofra Eats**: **Editoryal menü** ve **Bento sofra** (altın bir halkada sipariş, fotoğraf bentosu olarak mutfaklar, eğik bir yemek şeridi ve koyu yüzen bir kapsül).
 - **Zad**: **Pazar kemerleri** ve **Gece reyonu** (ince bir kapsülde sipariş ve kapıya kalan dakikalarla reyonun fotoğrafı, hikâye olarak reyonlar ve deste halinde yerler).
@@ -363,7 +364,7 @@ Her demonun iki Signature görünümü vardır. A görünümü demonun kendisidi
 - **Masar Rides**: **Canlı harita** ve **Ufuk** (ufka doğru eğilen şehir, kişinin adıyla büyük "Nereye?", sürücünün dakikaları ve ücretler).
 - **Lamha Taxi**: **İki renkli taksi** ve **Bir bakışta radar** (büyük yazılmış boş taksi sayısı, çevredeki taksilerin radarı, sınıflar ve bir dok).
 - **Safra**: **Kapak hikâyesi** ve **Bento atlası** (aşamalarının üstünde sıradaki seyahatin günleri, bento olarak konaklamalar, tek fiyata konaklama ve uçuş ve kalkışlar).
-- **Nakhla School**: **Sabah baskısı** ve **Aile kartları** (bir kart olarak seçilen çocuğun günü, okul servisi, imzalanacak formlar ve haberler).
+- **Nakhla School**: **Sabah baskısı**, **Aile kartları** (bir kart olarak seçilen çocuğun günü, okul servisi, imzalanacak formlar ve haberler) ve **Okul arması** (palmiye yeşili bir gölge altında selamıyla okul binası, seçilen çocuğun günü, canlı okul servisi, ailenin kısayolları, haberler ve imzalanacak formlar; yeşil ve pirinç renginde).
 - **Rawaq Academy**: **Öğretmen dizini** ve **Yayında** (tam ekran bir kaydırıcıda öğretmenler, halkalarda öğretmenler ve ızgarada popüler kurslar).
 - **Ufuq Academy**: **Gece sineması** ve **Altın halka** (altın bir halkada kurs, bu haftanın günleriyle seri, canlı ders ve bir listede seçilen kurslar, bir dokla).
 - **Leqaa**: pembe ve mürdüm rengi **Gül saati** ve **Botanik baskı** (sayfanın üstünde taç yaprağı üst bilgi, çipler halinde vesilelerle “Çiçekler kime?”, numaralı kartlarda seçki, bilet olarak Bugün gönder, orman yeşilinde flaş indirim, kemerler halinde koleksiyonlar, atölyeden bir film şeridi, fiyat listesi ve buketin üç adımı; adaçayı ve orman yeşili, şeftaliyle; orman renginde bir kapsül olarak taç yaprağı çubuk).
@@ -383,10 +384,19 @@ Studio'da on mağaza türü için de birer demo var. Her biri İngilizce, Arapç
 - **Nova**: cep telefonları
 - **Nawah**: bilgisayar ve oyun
 
+## Başlı başına şablonlar
+
+Bazı şablonlar bir demonun görünümü değildir. Her biri de açık ve koyu, bütün bir uygulamadır ve bir proje ondan aynı şekilde başlar.
+
+- **Otomobil galerisinin** beş şablonu var: Majd Motors'un kendisi olan **Majd**, kemik beyazı ve şampanya renginde bir gece galerisi; **Diwan**, beyaz üzerinde mürekkep ve bordoyla, çizgili ve dik köşeli bir gazete; **Mizan**, grafit ve tek bir kırmızıyla, bölümleri numaralı, gece modunda açılan bir teknik föy; **Layan**, yumuşak kum rengi kartlar ve yüzen bir çubuk; ve **Raya**, kendiliğinden dönen kapaklar ve tek bir turuncuyla gündüzün cesur bir galeri.
+- **Maarad**, birçok butik için bir giyim mağazasıdır: ana sayfasında butiklerin hikâyeleri, kartları ve logoları, her biri için bir sayfa ve kendi ürün sayfası.
+
+Her görünüm ve bu şablonların her biri [Studio Market](/templates)'te de Yallapp'ın kendi ücretsiz şablonudur; mevcut bir Studio uygulamanıza uygulayabilirsiniz.
+
 ## Bir demoyla başlamak
 
-1. [Uygulamanı seç](/start) sayfasını açın ya da Studio'da **Yeni proje**'yi seçin. Üstteki **Studio**, Uygulama düzenleyicisininkilerden ayrı olarak, altın renkli koyu kartlarla Studio'nun demolarını gösterir. Her kart önde döngüsünü oynatan A görünümünü, arkasında da **2 görünüm** ile B görünümünü gösterir.
-2. Sayfasını görmek için birini seçin: üç ekranı, sayfaları, onunla gelenler (kursları, yemekleri, yerleri, araç türleri, sınıfları ya da otelleri), dilleri ve **Başlayabileceğiniz iki görünüm**: her görünümün adıyla ana sayfası. Önce **Görünüm A** seçilidir; **Bu görünümü seç** diğerini alır.
+1. [Uygulamanı seç](/start) sayfasını açın ya da Studio'da **Yeni proje**'yi seçin. Üstteki **Studio**, altın renkli koyu kartlarla bütün şablonlarını gösterir: her uygulama türü için bir kart, her şablon ana sayfasının resmi ve adıyla; Uygulama düzenleyicisinin demoları ayrı olarak alttadır. Şablonların üstündeki düğmeler, **Moda** ya da **Otomobil** gibi, yalnızca tek bir iş türünün şablonlarını gösterir; **Tümü** kalanları geri getirir.
+2. Sayfasını görmek için bir şablon seçin: ekranları, sayfaları, onunla gelenler (kursları, yemekleri, yerleri, araç türleri, sınıfları ya da otelleri), dilleri ve o uygulama türünün bütün şablonları: **Başlayabileceğiniz iki görünüm** ya da daha fazlası, her biri ana sayfası ve adıyla. Seçtiğiniz **Seçildi** olarak işaretlidir; **Bu görünümü seç** başkasını alır.
 3. **Bu uygulamayla başla**'yı, ardından **Kendinizin yapın**'ı seçin: uygulamanızın adı, logonuz ve logodan alınan renginiz. Yanındaki telefon siz ilerledikçe uygulamanızı seçtiğiniz görünümde gösterir ("Görünüm: Görünüm B · Ufuk"). **Uygulamamı oluştur**'u seçin.
 
 Projeniz Studio'nun düzenleyicisinde o görünümden yapılmış olarak açılır: sayfaları, sekmeleri, çubuğu, giriş ekranı, hesap menüsü, premium üst bilgileri ve uygulamanın kendi ekranlarının görünümü. **İlk adımlarınız** kalanları gösterir: kendi kayıtlarınızı ekleyin, ana sayfada kendi fotoğraflarınız ve mağazalar. **Değiştirmek için uygulamada herhangi bir şeye dokunun**. Demonun kayıtları listelerinizde demodan geldikleri belirtilerek görünür; sizinkiler girince **Demonun şeylerini kaldır** hepsini birden kaldırır.
@@ -395,7 +405,7 @@ Projeniz Studio'nun düzenleyicisinde o görünümden yapılmış olarak açıl�
 
 Bir demonun sayfasında ortadaki telefon gerçek demo uygulamasını çalıştırır: ana sayfasında bir misafir olarak, demo o dildeyse panelinizin dilinde, sayfa gibi açık ya da koyu. Bilgisayarda kendiliğinden başlar; telefonda **Canlı deneyin**'i seçin. **Canlı uygulamayı tam boyutta açın** onu kendi başına açar. **Telefonunuzda deneyin** size giriş için bir numara ve kodla demonun indirmesini verir.
 
-Seçim sayfasındaki her kart, siz onu görürken demosunun A görünümünde kısa ve sessiz bir döngüsünü oynatır: ana sayfası, başka bir sekme ve geri. Hareketi azaltılmış telefonlar yalnızca resmi gösterir.
+Seçim sayfasında her türden bir şablon, siz onu görürken kısa ve sessiz bir döngü oynatır: ana sayfası, başka bir sekme ve geri. Hareketi azaltılmış telefonlar yalnızca resmi gösterir.
 `,
   },
   travel: {

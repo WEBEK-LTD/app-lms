@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { LEGAL_HISTORY } from "../../src/content/legal-history";
+import { legalChanges } from "../../src/lib/content/legal-diff";
 import { E2E } from "../../playwright.config";
 
 /**
@@ -38,12 +39,15 @@ const OWN: Record<Lang, string> = {
   tr: "Kendi notumuz: bu sayfayı avukatımız inceledi.",
 };
 
-/** The privacy policy's default as it was before 18 November 2026. */
-/** 291.7 The default's date since Stripe and PayPal were named: what adding the new text sets and /privacy then shows. */
-const LATEST: Record<Lang, string> = { en: "22 December 2026", ar: "22 ديسمبر 2026", tr: "22 Aralık 2026" };
+/** The privacy policy's default versions, oldest first. */
+const versionsOf = (lang: Lang) => LEGAL_HISTORY[lang === "en" ? "privacy" : `privacy@${lang}`]!;
 
+/** The default's date as it is now: what the notice names, adding the new text sets and /privacy then shows. */
+const latest = (lang: Lang) => versionsOf(lang).at(-1)!.updated;
+
+/** The privacy policy's default as it was before 18 November 2026. */
 function before18(lang: Lang) {
-  const versions = LEGAL_HISTORY[lang === "en" ? "privacy" : `privacy@${lang}`]!;
+  const versions = versionsOf(lang);
   return versions.filter((v) => Date.parse(v.since) < Date.parse("2026-11-18T00:00:00Z")).at(-1)!;
 }
 
@@ -91,17 +95,18 @@ for (const lang of LANGS) {
 
     await admin.goto(editor);
     const notice = admin.locator("[data-legal-update]");
-    // 106.14 changed it again on 23 November 2026 (the designer's public page and the ratings), the November site audit on 28 November, 287.4 the ad pixels on 18 December, and 291.7 Stripe and PayPal on 22 December: the latest date.
-    await expect(notice).toContainText("Yallapp's default text for this page was updated on 22 December 2026. Your saved version doesn't have the changes.");
+    // 106.14 changed it again on 23 November 2026 (the designer's public page and the ratings), the November site audit on 28 November, 287.4 the ad pixels on 18 December, 291.7 Stripe and PayPal on 22 December, and 292 the company that runs Yallapp on 24 December: the latest date.
+    await expect(notice).toContainText(`Yallapp's default text for this page was updated on ${latest("en")}. Your saved version doesn't have the changes.`);
 
-    // Review the changes: 18 November's new list item and two changed paragraphs, 23 November's two new list items,
-    // the November site audit's (28 November) new and changed paragraphs, and 18 December's (the ad pixels: a reason, who
-    // receives it, section 11 renamed and rewritten); none in the team's version yet.
+    // Review the changes: every paragraph the default has added or changed since (tests/unit/legal-updates.test.ts names each
+    // one, by its date), none in the team's version yet.
+    const since = legalChanges(old.body, versionsOf(lang).at(-1)!.body);
+    expect(since.length).toBeGreaterThanOrEqual(17);
     await notice.getByRole("button", { name: "Review the changes" }).click();
     const changes = admin.getByRole("list", { name: "What the default added or changed" }).getByRole("listitem");
-    await expect(changes).toHaveCount(13);
-    await expect(changes.filter({ hasText: "New paragraph" })).toHaveCount(8);
-    await expect(changes.filter({ hasText: "Changed paragraph" })).toHaveCount(5);
+    await expect(changes).toHaveCount(since.length);
+    await expect(changes.filter({ hasText: "New paragraph" })).toHaveCount(since.filter((c) => c.type === "added").length);
+    await expect(changes.filter({ hasText: "Changed paragraph" })).toHaveCount(since.filter((c) => c.type === "changed").length);
     for (const s of NEW_SENTENCES[lang]) {
       const item = changes.filter({ hasText: s }).first();
       await expect(item).toContainText("Not in your version");
@@ -114,7 +119,7 @@ for (const lang of LANGS) {
     const text = admin.getByLabel("Text", { exact: true });
     for (const s of NEW_SENTENCES[lang]) await expect(text).toHaveValue(new RegExp(s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
     await expect(text).toHaveValue(new RegExp(OWN[lang].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-    await expect(admin.getByLabel("Last updated")).toHaveValue(LATEST[lang]);
+    await expect(admin.getByLabel("Last updated")).toHaveValue(latest(lang));
     // Not published yet.
     await page.goto(publicPath);
     await expect(page.locator("main")).not.toContainText(NEW_SENTENCES[lang][1]!);
@@ -131,7 +136,7 @@ for (const lang of LANGS) {
     const main = page.locator("main");
     for (const s of NEW_SENTENCES[lang]) await expect(main).toContainText(s);
     await expect(main).toContainText(OWN[lang]);
-    await expect(main).toContainText(LATEST[lang]);
+    await expect(main).toContainText(latest(lang));
     // 106.14 What the designer's page and the ratings make public.
     await expect(main).toContainText("yallapp.com.tr/designers/");
 

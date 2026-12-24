@@ -256,13 +256,13 @@ Bir uygulamanın planı bitmeden 7 gün ve 1 gün önce ve bittiği gün, kartla
 
 ## Kartla veya PayPal ile ödeme
 
-Fiyatlar gösterildiğinde, hesabınız etkinleşmeden önce bekleme sayfasında, yenilemek için de **Lisans ve eklenti**'de (veya **Paket**'te) ödersiniz. Planınızı ve ödeme yönteminizi seçin: ABD doları olarak Stripe üzerinden kartla veya PayPal ile. Fatura şehrinizi ve adresinizi girin ve sağlayıcının güvenli sayfasında ödeyin. Ödeme onaylandığında bir e-posta alırsınız; her ödemenin makbuzu aynı sayfada **Ödemeler** altında yer alır. Ödemenizi WhatsApp'tan ekibimizle de ayarlayabilirsiniz.
+Fiyatlar gösterildiğinde, hesabınız etkinleşmeden önce bekleme sayfasında, yenilemek için de **Lisans ve eklenti**'de (veya **Paket**'te) ödersiniz. Dönemi ve ödeme yönteminizi seçin: ABD doları olarak Stripe üzerinden kartla veya PayPal ile. Ardından planınıza basın: düğmesi, ödeyeceğiniz sağlayıcının güvenli sayfasını açar. Ödeme onaylandığında bir e-posta alırsınız; her ödemenin makbuzu aynı sayfada **Ödemeler** altında yer alır. Ödemenizi WhatsApp'tan ekibimizle de ayarlayabilirsiniz.
 
 Fiyatlar ABD dolarıdır. Günün kuruyla başka bir para biriminde yaklaşık fiyatı görmek için onu fiyatlar sayfasında veya panelinizde seçin: tahsilat yine ABD doları olarak yapılır ve Stripe ödeme sırasında tutarı kendi para biriminizde gösterebilir. Makbuz tahsil edilen tutarı gösterir.
 
 ## Kuponlar
 
-Bir kupon kodunuz mu var? Kartla ödeme formuna girin ve **Uygula**'yı seçin. Fiyat siz ödemeden önce güncellenir. Bir kupon bazı planlarla, tarihlerle veya ilk ödemeyle sınırlı olabilir. Kuponla yapılan bir ödeme tek bir dönemi kapsar: kendiliğinden yenilenmez.
+Bir kupon kodunuz mu var? Planların altındaki **Kupon kodunuz var mı?** bölümünü açın, kodu girin ve **Uygula**'yı seçin. Planlar siz ödemeden önce yeni fiyatlarını gösterir. Bir kupon bazı planlarla, tarihlerle veya ilk ödemeyle sınırlı olabilir. Kuponla yapılan bir ödeme tek bir dönemi kapsar: kendiliğinden yenilenmez.
 
 ## Yenilemeler
 
@@ -322,7 +322,7 @@ Yallapp haberlerini, yeni özellikleri ve planlı bakımları panelinizin **Duyu
 
 ## Yardım alma
 
-- **WhatsApp**: panelinizdeki **Destek** bağlantısı, bize ulaşmanın en hızlı yolu. İki numaramız var: biri Mısır'daki müşteriler için, diğeri başka her yer için. Panel, hesabınızın ülkesine ait numarayı açar; [İletişim](/contact) sayfası ikisini de gösterir
+- **WhatsApp**: panelinizdeki **Destek** bağlantısı, bize ulaşmanın en hızlı yolu. Üç numaramız var: biri Türkiye'deki müşteriler, biri Mısır'daki müşteriler, biri de diğer ülkeler için. Panel, hesabınızın ülkesine ait numarayı açar; [İletişim](/contact) sayfası hepsini gösterir
 - **E-posta**: yazılı olarak iletmeyi tercih ettiğiniz her şey için
 - Adım adım yanıtlar için bu dokümantasyon
 - **Yallapp Community**: diğer uygulama yapımcılarına sorun ve yaptığınızı paylaşın: [community.yallapp.com.tr](https://community.yallapp.com.tr)

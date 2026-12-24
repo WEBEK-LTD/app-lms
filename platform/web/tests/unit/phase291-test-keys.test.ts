@@ -2,9 +2,13 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AdminRole } from "@/lib/admin/permissions";
 import { can } from "@/lib/admin/permissions";
 import { settingsSummary } from "@/app/admin/settings/summary";
+import { PAYPAL_WEBHOOK_PATH, STRIPE_WEBHOOK_PATH } from "@/lib/billing/webhook-check";
 import { MemoryStore } from "@/lib/data/memory";
 import type { PlatformSettingValues } from "@/lib/data/types";
+import { appUrl } from "@/lib/env";
 import { initialFormState } from "@/lib/forms";
+import { YALLAPP_PAYPAL_EVENTS } from "@/lib/payments/paypal-subscriptions";
+import { YALLAPP_STRIPE_EVENTS } from "@/lib/payments/stripe-subscriptions";
 import { isPaymentTester, PAYMENT_TESTERS_MAX, readPaymentTesters } from "@/lib/settings/payment-testers";
 import { clearPlatformSettingsCache, decryptSetting, platformSetting, platformSettings } from "@/lib/settings/platform";
 import { KEY, NOW } from "./helpers";
@@ -49,8 +53,13 @@ beforeEach(() => {
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
   vi.stubEnv("ENCRYPTION_KEY", KEY.toString("base64"));
-  // Stripe and PayPal accept every key asked about.
-  vi.stubGlobal("fetch", async () => Response.json({ access_token: "token", expires_in: 3600 }));
+  // Stripe and PayPal accept every key asked about, 291.15 and have the webhook as the steps say.
+  vi.stubGlobal("fetch", async (input: string | URL | Request) => {
+    const { pathname } = new URL(String(input instanceof Request ? input.url : input));
+    if (pathname === "/v1/webhook_endpoints") return Response.json({ data: [{ id: "we_1", url: `${appUrl()}${STRIPE_WEBHOOK_PATH}`, status: "enabled", enabled_events: YALLAPP_STRIPE_EVENTS }] });
+    if (pathname.startsWith("/v1/notifications/webhooks/")) return Response.json({ url: `${appUrl()}${PAYPAL_WEBHOOK_PATH}`, event_types: YALLAPP_PAYPAL_EVENTS.map((name) => ({ name })) });
+    return Response.json({ access_token: "token", expires_in: 3600 });
+  });
 });
 
 describe("291.12 the accounts that can pay with test keys", () => {

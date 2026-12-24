@@ -3,7 +3,7 @@ import { catalogSettings, isOwnPayment, paymentContext } from "../catalog/settin
 import type { DataStore } from "../data/store";
 import type { CatalogOrder, Donation, OwnPayment, PaymentProviderId, PaymentWebhookReceipt } from "../data/types";
 import type { Settled, Trigger } from "./settle";
-import { verifyStripeSignature } from "./stripe";
+import { THIN_EVENT_REFUSED, thinStripeEvent, verifyStripeSignature } from "./stripe";
 
 /**
  * 132.31 Stripe's webhook, and 132.33 the last webhook each gateway sent.
@@ -25,7 +25,7 @@ import { verifyStripeSignature } from "./stripe";
  */
 
 /** What a webhook came to: signed by the account's secret (with its event), or refused. */
-export type WebhookOutcome = { ok: true; event: string | null; livemode?: boolean | null } | { ok: false; failure: "signature" | "no_secret" };
+export type WebhookOutcome = { ok: true; event: string | null; livemode?: boolean | null } | { ok: false; failure: "signature" | "no_secret" | "thin" };
 
 const NOTE_EVERY_MS = 60_000;
 
@@ -124,6 +124,11 @@ export async function handleStripeWebhook(deps: StripeWebhookDeps, appId: string
     event = null;
   }
   if (!event) return { status: 400, body: { error: "invalid_body" } };
+  // 291.15 An endpoint added with Stripe's Thin payloads never says what was paid: refused, so Stripe and the payments page both show it.
+  if (thinStripeEvent(event)) {
+    await noteWebhook(deps.store, app.id, "stripe", { ok: false, failure: "thin" }, deps.now);
+    return { status: 400, body: THIN_EVENT_REFUSED };
+  }
   const type = text(event.type);
   const livemode = typeof event.livemode === "boolean" ? event.livemode : null;
   await noteWebhook(deps.store, app.id, "stripe", { ok: true, event: type, livemode }, deps.now);

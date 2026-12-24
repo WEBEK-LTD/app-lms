@@ -78,7 +78,10 @@ test.afterAll(async () => {
 });
 
 test("card payment shows once the team sets the account and a card price", async () => {
-  await expect(own.getByRole("heading", { name: "Pay by card" })).toHaveCount(0);
+  // 296 Until then the plans are asked for on WhatsApp.
+  await expect(own.getByRole("heading", { name: "Choose your plan" })).toBeVisible();
+  await expect(own.locator('[data-plan-chooser] input[name="gateway"]')).toHaveCount(0);
+  await expect(own.locator("[data-plan-chooser]").getByRole("link", { name: "Ask us on WhatsApp" }).first()).toBeVisible();
 
   await admin.goto("/admin/settings/payments");
   const iyzico = admin.getByRole("region", { name: "Yallapp's iyzico account" });
@@ -101,19 +104,23 @@ test("card payment shows once the team sets the account and a card price", async
   await expect(pro.getByText("Pro saved.")).toBeVisible();
 
   await own.reload();
-  await expect(own.getByRole("heading", { name: "Pay by card" })).toBeVisible();
-  // 121 On the Plan page, in the payment form (the plans above show the price too).
-  await expect(own.locator("#renew").getByText("$96 / year")).toBeVisible();
+  // 121 On the Plan page.
+  const card = own.locator('[data-plan-chooser] [data-plan="pro"]');
+  await expect(card.locator("[data-plan-price]")).toContainText("$96 / year");
+  await expect(card.getByRole("button", { name: "Choose Pro" })).toBeVisible();
   // Charged in the currency shown: nothing to convert.
   await expect(own.locator("[data-charge-line]")).toHaveCount(0);
 });
 
 test("a new client pays by card and is activated", async () => {
-  await own.getByRole("button", { name: "Pay and activate" }).click();
+  // iyzico's checkout needs the city and the address (296: asked for only with it), and says so where they are.
+  const pay = own.locator('[data-plan-chooser] [data-plan="pro"]').getByRole("button", { name: "Choose Pro" });
+  await pay.click();
   await expect(own.getByText("Enter your billing address.")).toBeVisible();
+  await expect(own.getByLabel("City")).toBeFocused();
   await own.getByLabel("City").fill("Ankara");
   await own.getByLabel("Billing address").fill("Atatürk Bulvarı 10, Çankaya");
-  await own.getByRole("button", { name: "Pay and activate" }).click();
+  await pay.click();
   await expect(own.getByText("Total 96.00")).toBeVisible();
   await own.getByRole("button", { name: "Pay with test card" }).click();
 
@@ -122,7 +129,7 @@ test("a new client pays by card and is activated", async () => {
   await expect(own.getByLabel("License key")).toBeVisible();
   const year = new Date().getUTCFullYear() + 1;
   await expect(own.getByRole("main")).toContainText(String(year));
-  await expect(own.getByRole("heading", { name: "Extend by card" })).toBeVisible();
+  await expect(own.getByRole("heading", { name: "Change or extend your plan" })).toBeVisible();
 });
 
 test("71 the receipt downloads as a PDF and came with the activation email", async () => {
@@ -176,7 +183,7 @@ test("291.11 the team deletes the invoice with its payment, brings it back, then
 
   // Gone from the client's page; the plan it paid for stays.
   await own.goto("/dashboard/license");
-  await expect(own.getByRole("heading", { name: "Extend by card" })).toBeVisible();
+  await expect(own.getByRole("heading", { name: "Change or extend your plan" })).toBeVisible();
   await expect(own.getByRole("link", { name: "Download PDF" })).toHaveCount(0);
 
   // Payments › Deleted has it, to bring back.

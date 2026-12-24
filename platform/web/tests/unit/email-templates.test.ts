@@ -2,6 +2,7 @@ import { readdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { companyLine } from "@/lib/company";
 import { MemoryStore } from "@/lib/data/memory";
 import { renderEmail, sendTemplate } from "@/lib/email/send";
 import { EMAIL_TEMPLATES, emailTemplate, placeholderErrors, readTemplateForm, renderTemplate, sampleValues } from "@/lib/email/templates";
@@ -10,8 +11,8 @@ import { clearPlatformSettingsCache } from "@/lib/settings/platform";
 import { NOW } from "./helpers";
 
 const t = (key: string) => emailTemplate(key)!;
-const SIGNATURE = "\n\nYallapp\nhttps://yallapp.com.tr · WhatsApp +90 544 673 19 42\nYallapp · Cairo, Egypt";
-const WHATSAPP = { yallapp_whatsapp: "+90 544 673 19 42" };
+const SIGNATURE = `\n\nYallapp\nhttps://yallapp.com.tr · WhatsApp +1 623 887 5265\n${companyLine("en")}`;
+const WHATSAPP = { yallapp_whatsapp: "+1 623 887 5265" };
 
 describe("email templates", () => {
   it("send today's emails until the team edits them", () => {

@@ -4,6 +4,7 @@ import { isPeriodKey, isPeriodMonths, paymentMonthsOf, periodOfMonths, periodUni
 import { suggestedPrice } from "./billing/suggested-prices";
 import { APP_STORES, MORE_STORES_AUTO_TEXT, PUBLISHED_STORES, PUBLISHED_STORES_TEXT, STORE_FACTS, storesFor, type AppStore } from "./stores";
 import { RAW_RETENTION_DAYS } from "./analytics/types";
+import { linesNow, planHighlights, writtenByCode, type HighlightLang } from "./plan-highlights";
 
 /**
  * Yallapp's plans (roadmap 9.2 and 13.1): four tiers, each with features and
@@ -231,6 +232,15 @@ export interface PlanInfo {
   limits: PlanLimits;
   /** Bullet points on the pricing page. */
   highlights: string[];
+  /** 293 A Studio plan's languages whose bullet points are written from its numbers as they are now (lib/plan-highlights.ts), not by the team. */
+  writtenIn?: HighlightLang[];
+  /**
+   * 293.8 The bullet points as the team saved them, in each language where
+   * one of our standard lines among them says something else by now (its
+   * number changed) or nothing (the plan doesn't have it): what a save of
+   * the plan keeps (`planSettingOf`), so nothing is lost when it's changed back.
+   */
+  savedLines?: Partial<Record<HighlightLang, string[]>>;
   /** Shown on the pricing page when there's no fixed price, e.g. "On request". */
   price: string;
   period: string | null;
@@ -310,7 +320,21 @@ export type PlanSetting = Pick<PlanInfo, "name" | "tagline" | "features" | "high
    * has it until the team saves the plan again.
    */
   courierAppKnown?: true;
+  /**
+   * 293 A Studio plan saved knowing that lines written from its numbers
+   * aren't kept: it has only the lines the team wrote. An edit from before
+   * kept the written ones too; they're known by their words (`writtenByCode`).
+   */
+  linesKnown?: true;
 };
+
+/**
+ * 293 Taglines a plan came with before. An edit keeps every text the form
+ * showed, so this one, from when clients published by themselves, went on
+ * showing (in English in every language) after 138 changed it: it was never
+ * the team's.
+ */
+const EARLIER_TAGLINES: Record<string, Plan> = { "An Android app, published by you with our guides": "starter" };
 
 const BASE_LIMITS: PlanLimits = { appUsers: null, languages: null, sources: null, storageGb: 2, analyticsMonths: 3, teamMembers: 1, support: "email", accountManager: false, customFeatures: false };
 
@@ -903,6 +927,51 @@ function featuresOf(edit: PlanSetting, base: PlanInfo): PlanFeature[] {
   return withIncludedFeatures([...saved, ...later, ...(secondApp ? (["courier_app"] as const) : [])]) as PlanFeature[];
 }
 
+function taglineOf(edit: PlanSetting, base: PlanInfo): string {
+  const from = typeof edit.tagline === "string" ? EARLIER_TAGLINES[edit.tagline] : undefined;
+  return from ? PLAN_INFO[from].tagline : (edit.tagline ?? base.tagline);
+}
+
+const LINE_LANGS = ["en", ...PLAN_TEXT_LANGS] as const satisfies readonly HighlightLang[];
+
+/** A plan's bullet points in a language, without a fallback to another. */
+const linesIn = (plan: Pick<PlanInfo, "highlights" | "translations">, lang: HighlightLang): string[] => (lang === "en" ? plan.highlights : (plan.translations?.[lang]?.highlights ?? []));
+const sameLines = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((line, i) => line === b[i]);
+
+/** 293 The languages in which a Studio plan's lines aren't the team's: left empty, or kept from the plan's old numbers. */
+function writtenLangs(plan: PlanInfo, edit: PlanSetting): HighlightLang[] {
+  const kept = (lang: HighlightLang) => (lang === "en" ? (Array.isArray(edit.highlights) ? edit.highlights : []) : linesIn(plan, lang));
+  return LINE_LANGS.filter((lang) => !kept(lang).length || (edit.linesKnown !== true && writtenByCode(lang, kept(lang))));
+}
+
+/**
+ * 293 A plan with its bullet points as its numbers and features are now, in
+ * each language: a Studio plan's that the team didn't write (`writtenIn`)
+ * written from them; 293.8 in the ones it did, on any plan, our standard
+ * lines follow them and the team's own stay (lib/plan-highlights.ts
+ * `linesNow`).
+ */
+export function withLinesNow(plan: PlanInfo): PlanInfo {
+  const { savedLines, ...next } = plan;
+  const saved: PlanInfo["savedLines"] = {};
+  for (const lang of LINE_LANGS) {
+    const written = plan.writtenIn?.includes(lang);
+    const kept = savedLines?.[lang] ?? linesIn(plan, lang);
+    const lines = written ? planHighlights(lang, plan) : linesNow(lang, plan, kept).map((l) => l.text);
+    if (!written && !sameLines(lines, kept)) saved[lang] = kept;
+    if (sameLines(lines, linesIn(next, lang))) continue;
+    if (lang === "en") next.highlights = lines;
+    else next.translations = { ...next.translations, [lang]: { ...next.translations?.[lang], highlights: lines } };
+  }
+  return Object.keys(saved).length ? { ...next, savedLines: saved } : next;
+}
+
+/** 293.8 The bullet points to save for ones typed in the plan's form: as they were saved, while the typed ones are still what the form showed. */
+export function linesToSave(plan: PlanInfo, lang: HighlightLang, typed: string[]): string[] {
+  const saved = plan.savedLines?.[lang];
+  return saved && sameLines(typed, linesIn(plan, lang)) ? [...saved] : typed;
+}
+
 export function plansWith(settings: Partial<Record<Plan, PlanSetting>> | null | undefined): Record<Plan, PlanInfo> {
   const merge = (plan: Plan): PlanInfo => {
     const base = PLAN_INFO[plan];
@@ -926,12 +995,12 @@ export function plansWith(settings: Partial<Record<Plan, PlanSetting>> | null | 
     const periods = cleanPlanPeriods(edit.periods);
     const extraLimits = cleanExtraLimits(edit.extraLimits);
     const translations = cleanPlanTranslations(edit.translations);
-    return {
+    const info: PlanInfo = {
       ...base,
       ...price,
       period,
       name: edit.name || base.name,
-      tagline: edit.tagline ?? base.tagline,
+      tagline: taglineOf(edit, base),
       highlights: Array.isArray(edit.highlights) && edit.highlights.length ? edit.highlights : base.highlights,
       features: featuresOf(edit, base),
       limits: cleanLimits(edit.limits, base.limits),
@@ -948,12 +1017,29 @@ export function plansWith(settings: Partial<Record<Plan, PlanSetting>> | null | 
       // 133 Only a plan of the same family it could have been copied from.
       ...(isPlan(edit.copiedFrom) && edit.copiedFrom !== plan && planFamily(edit.copiedFrom) === planFamily(plan) ? { copiedFrom: edit.copiedFrom } : {}),
     };
+    const writtenIn = planFamily(plan) === "studio" ? writtenLangs(info, edit) : [];
+    return withLinesNow(writtenIn.length ? { ...info, writtenIn } : info);
   };
   return Object.fromEntries(PLANS.map((plan) => [plan, merge(plan)])) as Record<Plan, PlanInfo>;
 }
 
-/** A full edit of a plan, as the admin saves it. */
+/** 293 A plan's bullet points to keep in a language: the team's as it saved them; none where they're written from its numbers. */
+const linesToKeep = (plan: PlanInfo, lang: HighlightLang): string[] => (plan.writtenIn?.includes(lang) ? [] : [...(plan.savedLines?.[lang] ?? linesIn(plan, lang))]);
+
+/** 293 A plan's texts in Arabic and Turkish without the lines written from its numbers. */
+function ownTranslations(plan: PlanInfo): PlanTranslations | undefined {
+  const own: PlanTranslations = {};
+  for (const lang of PLAN_TEXT_LANGS) {
+    const text: PlanText = { ...plan.translations?.[lang], highlights: linesToKeep(plan, lang) };
+    if (!text.highlights!.length) delete text.highlights;
+    if (Object.keys(text).length) own[lang] = text;
+  }
+  return Object.keys(own).length ? own : undefined;
+}
+
+/** A full edit of a plan, as the admin saves it: 293 its lines as the team wrote them, a Studio plan's only where it did. */
 export function planSettingOf(plan: PlanInfo): PlanSetting {
+  const translations = ownTranslations(plan);
   return {
     version: 2,
     name: plan.name,
@@ -962,13 +1048,14 @@ export function planSettingOf(plan: PlanInfo): PlanSetting {
     knownFeatures: [...PLAN_FEATURE_IDS],
     courierAppKnown: true,
     limits: { ...plan.limits },
-    highlights: [...plan.highlights],
+    highlights: linesToKeep(plan, "en"),
+    ...(planFamily(plan.id) === "studio" ? { linesKnown: true as const } : {}),
     price: plan.price,
     priceCents: plan.priceCents,
     usdCents: plan.usdCents,
     onRequest: plan.onRequest,
     billingMonths: plan.billingMonths,
-    ...(plan.translations ? { translations: plan.translations } : {}),
+    ...(translations ? { translations } : {}),
     ...(plan.offered !== undefined ? { offered: plan.offered } : {}),
     // 133
     ...(plan.periods ? { periods: plan.periods } : {}),

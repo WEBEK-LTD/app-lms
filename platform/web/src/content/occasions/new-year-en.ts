@@ -131,7 +131,7 @@ export const NEW_YEAR_EN: NewYearText = {
     signUp: "Create an account",
     none: "Yallapp Studio {plan} has no price for this offer yet. Message us and we'll tell you as soon as it does.",
     noneLink: "See Yallapp Studio {plan} at its usual price",
-    signedOutNote: "New here? Create your account, start a project in Yallapp Studio, and choose {plan} on its Plan page: type the code there, or come back here and press the button.",
+    signedOutNote: "New here? Create your account, start a project in Yallapp Studio, and choose {planName} on its Plan page: type the code there, or come back here and press the button.",
   },
   steps: {
     title: "How it works",
@@ -151,7 +151,7 @@ export const NEW_YEAR_EN: NewYearText = {
       "Each code once per account, on the payment you make with it. A year renews at the usual price.",
       "WABEK Business (WhatsApp campaigns, team inbox, automation and sign-in codes) is included for as long as your Yallapp plan: a year with the yearly choice, for life with the lifetime one.",
       "The website is built for you in partnership with webek.org: its domain and hosting are free for the first year, then renew at webek.org at 50% off while you stay subscribed to Yallapp.",
-      "Prices are the plan's as Yallapp sets them, charged in US dollars; the payment form shows exactly what you pay before you pay.",
+      "Prices are the plan's as Yallapp sets them, charged in US dollars; the payment page shows exactly what you pay before you pay.",
     ],
   },
   faq: {

@@ -10,9 +10,8 @@ import { richText } from "@/i18n/rich";
 import { getStore } from "@/lib/data";
 import type { App } from "@/lib/data/types";
 import { dashboardText } from "@/lib/dashboard-lang";
-import { DEMO_BRANDS } from "@/lib/demo/content";
 import { demoItems } from "@/lib/demo/picker";
-import { FIRST_STEPS, firstStepsView, type FirstStep } from "@/lib/demo/start";
+import { FIRST_STEPS, firstStepsView, startedFromName, type FirstStep } from "@/lib/demo/start";
 import { LIST_PAGE, sampleTotal } from "@/lib/samples/lists";
 import { studioPathFor } from "@/lib/studio/section";
 
@@ -32,7 +31,7 @@ export async function FirstSteps({ app, editor }: { app: App; editor: "/dashboar
   const { t } = await dashboardText();
   const studio = editor === "/studio/editor";
   const inSection = (path: string) => (studio ? (studioPathFor(path) ?? path) : path);
-  const demo = DEMO_BRANDS[view.demo].appName;
+  const demo = startedFromName(app, t) ?? "";
   const items = demoItems(view.demo);
   const done = FIRST_STEPS.filter((s) => view.done[s]).length;
   const current = FIRST_STEPS.find((s) => !view.done[s]) ?? null;

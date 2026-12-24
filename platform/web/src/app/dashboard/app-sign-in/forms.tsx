@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useActionState, useEffect, useState } from "react";
 import {
   removeAppWhatsappAction,
@@ -26,9 +25,10 @@ import { studioRecoveryAfter, studioWaysAfter, type StudioWayName, type StudioWa
 import type { CountryCodeSource } from "@/lib/hosted/country-code";
 import { keepChoice } from "@/lib/keep-choice";
 import { useDashLang, useDashT, useKnownText } from "@/components/dashboard-i18n";
+import { useOurPages } from "@/components/our-pages";
+import { pagesText } from "@/components/pages-text";
 import type { DashKey } from "@/i18n/dashboard";
 import { LANG_INFO } from "@/i18n/config";
-import { localePath } from "@/i18n/paths";
 import { richText } from "@/i18n/rich";
 import { KitFold } from "@/components/studio-page";
 
@@ -85,6 +85,7 @@ export function DeveloperTokens({
   const t = useDashT();
   const known = useKnownText();
   const lang = useDashLang();
+  const ours = useOurPages();
   const [token, tokenAction] = useActionState(testTokenAction, {} as TestTokenState);
   const [key, keyAction] = useActionState(replaceSigningKeyAction, initialFormState);
   const [copied, setCopied] = useState<string | null>(null);
@@ -107,10 +108,11 @@ export function DeveloperTokens({
   return (
     <div className="flex flex-col gap-4">
       <p className="m-0 text-[15px] leading-relaxed text-ink-4">
-        {richText(t("signin.devIntro"), {
-          code: () => <code dir="ltr">Authorization: Bearer</code>, // i18n-ok: code
-          link: (chunk) => <Link href={localePath(lang, "/docs/my-own-api") + "#let-yallapp-sign-people-in"}>{chunk}</Link>,
-        })}
+        {pagesText(
+          t("signin.devIntro"),
+          { link: ours("/docs/my-own-api#let-yallapp-sign-people-in") },
+          { tags: { code: () => <code dir="ltr">Authorization: Bearer</code> } }, // i18n-ok: code
+        )}
       </p>
       <dl className="m-0 grid gap-x-4 gap-y-2 text-[15px] sm:grid-cols-[180px_1fr]">
         {rows.map((r) => (

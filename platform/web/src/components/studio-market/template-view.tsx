@@ -57,6 +57,12 @@ function useDemo(): DemoState {
 
 const LANG_NAMES: Record<string, string> = { en: "EN", ar: "عربي", tr: "TR" }; // i18n-ok
 
+/** 295.7 The language the phones open in: the reader's where the template has it (as its cards are drawn), else its first. */
+function phoneLang(pages: DemoPage[], languages: string[]): string {
+  const own = pages[0]?.view.lang;
+  return own && languages.includes(own) ? own : (languages[0] ?? "en");
+}
+
 /** `startMine` (106.13, from the website's "Preview it on my app first"): the demo opens with the buyer's first app that fits. */
 export function TemplateDemo({ pages, languages, samples, mine, startOpen, startMine = false, title, children }: { pages: DemoPage[]; languages: string[]; samples: Pickable; mine: MineApp[]; startOpen: boolean; startMine?: boolean; title: string; children: ReactNode }) {
   const [open, setOpen] = useState<{ mine: string | null; page: number } | null>(startOpen ? { mine: startMine ? (mine[0]?.id ?? null) : null, page: 0 } : null);
@@ -103,7 +109,7 @@ export function TemplateStage({ crumbs, intro }: { crumbs: ReactNode; intro: Rea
   const t = useDashT();
   const { pages, languages, open } = useDemo();
   const [dark, setDark] = useState(false);
-  const [lang, setLang] = useState(languages[0] ?? "en");
+  const [lang, setLang] = useState(() => phoneLang(pages, languages));
   const shown = pages.slice(0, 3);
   // On the stage: the second page, the first in the middle, the third.
   const order = shown.length === 3 ? [1, 0, 2] : shown.length === 2 ? [1, 0] : [0];
@@ -196,7 +202,7 @@ function DemoDialog({ title, start, mine, onClose }: { title: string; start: num
   const { pages, languages, samples } = useDemo();
   const [index, setIndex] = useState(Math.min(start, pages.length - 1));
   const [dark, setDark] = useState(false);
-  const [lang, setLang] = useState(languages[0] ?? "en");
+  const [lang, setLang] = useState(() => phoneLang(pages, languages));
   const close = useRef<HTMLButtonElement>(null);
   const page = pages[index];
   useEffect(() => {

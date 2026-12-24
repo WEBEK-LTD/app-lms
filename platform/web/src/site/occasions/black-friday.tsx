@@ -11,12 +11,13 @@ import { WhatsAppLink } from "@/components/whatsapp-link";
 import { blackFridayCopyFor } from "@/content/occasions";
 import { formatMoney } from "@/lib/billing/prices";
 import { visitorPriceView } from "@/lib/billing/display";
-import { getVisitorContact, type Contact } from "@/lib/contact";
+import { getContact, type Contact } from "@/lib/contact";
 import { getStore } from "@/lib/data";
 import type { OccasionRecord, PaymentProviderId } from "@/lib/data/types";
 import { effectivePlans } from "@/lib/entitlements";
 import { ALL_SOLUTIONS, screenSrc, STUDIO_SOLUTIONS, type AppScreen } from "@/lib/marketing";
 import { allSolutionsFor, planFor, screenAltFor } from "@/lib/marketing-lang";
+import { linesBeside } from "@/lib/plan-highlights";
 import { hasFeature, plansForSale, type PlanInfo, type PriceView } from "@/lib/plans";
 import type { JsonLd } from "@/lib/seo";
 import { yallappBilling } from "@/lib/settings/platform";
@@ -479,6 +480,8 @@ function PlanCard({ lang, t, plan, price, on, family, percent }: { lang: Lang; t
           { icon: "smartphone" as const, text: hasFeature(plan, "ios") ? m.androidIos : m.android },
           { icon: "photo_library" as const, text: formatMessage(lang, m.storage, { size: storageText(lang, plan.limits.storageGb) }) },
         ];
+  // 293 Its lines about anything the ones above don't say.
+  const other = linesBeside(lang, plan, ["phones", "storage", "publish", "stores"]).slice(0, 5);
   return (
     <li
       data-plan={plan.id}
@@ -545,9 +548,9 @@ function PlanCard({ lang, t, plan, price, on, family, percent }: { lang: Lang; t
             {planStoresLineFor(lang, plan)}
           </li>
         </ul>
-        {plan.highlights.length ? (
+        {other.length ? (
           <ul className="bf-plan-highlights">
-            {plan.highlights.slice(0, 5).map((item) => (
+            {other.map((item) => (
               <li key={item}>
                 <Icon name="check" size={16} />
                 {item}
@@ -588,7 +591,7 @@ export function Plans({ lang, t, view, fill, regular, studio, prices, contact }:
       <p className="bf-note-card" data-studio-on-request="">
         <Icon name="forum" size={22} />
         <span>{t.plans.studioNone}</span>
-        <WhatsAppLink lines={contact.lines} country={contact.country} className="bf-note-link">
+        <WhatsAppLink lines={contact.lines} className="bf-note-link">
           WhatsApp
         </WhatsAppLink>
       </p>
@@ -925,7 +928,7 @@ export function Final({ lang, t, view, fill }: { lang: Lang; t: OccasionText; vi
 /** What the page needs from the store, read once per request. */
 async function pageData(lang: Lang, now: Date) {
   const store = await getStore();
-  const [occasion, all, priceView, billing, contact] = await Promise.all([blackFridayOccasion(now), effectivePlans(store), visitorPriceView(store), yallappBilling(store), getVisitorContact()]);
+  const [occasion, all, priceView, billing, contact] = await Promise.all([blackFridayOccasion(now), effectivePlans(store), visitorPriceView(store), yallappBilling(store), getContact()]);
   // 133 The plans for sale, in the team's order.
   const regular = plansForSale(all, "regular").map((plan) => planFor(lang, plan));
   const studio = plansForSale(all, "studio").map((plan) => planFor(lang, plan));

@@ -61,7 +61,7 @@ describe("231 the Community's privacy policy", () => {
     }
   });
 
-  it("says what the code keeps, and no payments, tracking or company registration details", () => {
+  it("says what the code keeps, and no payments or tracking", () => {
     const text = JSON.stringify(CM_PRIVACY.en).toLowerCase();
     for (const kept of ["email address", "username", "member id", "profile picture", "questions, answers", "proof of identity", "device's name and platform"]) expect(text).toContain(kept);
     expect(text).toContain("no tracking, analytics or advertising");
@@ -69,7 +69,8 @@ describe("231 the Community's privacy policy", () => {
     for (const lang of CM_LANGS) {
       const all = JSON.stringify([CM_PRIVACY[lang], CM_DELETE[lang]]);
       expect(all).not.toMatch(/\b(?:price|buy now|checkout|subscribe)\b/i);
-      expect(all).not.toMatch(/\b(?:company number|registration number|vat|tax id|mersis)\b/i);
+      // 292 The company that runs it is named (phase292-company.test.ts); no tax numbers.
+      expect(all).not.toMatch(/\b(?:vat|tax id|mersis)\b/i);
     }
   });
 

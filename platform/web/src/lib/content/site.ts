@@ -45,7 +45,7 @@ const PAGE_HEADER: ContentField[] = [
 ];
 
 const CONTACT_HINT =
-  "{{contact_email}}, {{contact_whatsapp}} and {{contact_whatsapp_url}} (the WhatsApp number outside Egypt), {{contact_whatsapp_egypt}} and {{contact_whatsapp_egypt_url}} (in Egypt) show the contact details from Settings.";
+  "{{contact_email}}, {{contact_whatsapp}} and {{contact_whatsapp_url}} (the international WhatsApp number), {{contact_whatsapp_turkiye}} and {{contact_whatsapp_turkiye_url}} (in Türkiye), {{contact_whatsapp_egypt}} and {{contact_whatsapp_egypt_url}} (in Egypt) show the contact details from Settings.";
 
 const MARKDOWN_HINT =
   "Markdown: a blank line between paragraphs, ## for a heading, - for a list, **bold**, *italic*, `code` and [a link](https://…). HTML isn't allowed.";
@@ -492,7 +492,7 @@ const PLACEHOLDER_IN_TEXT = /\{\{([^{}]*)\}\}/g;
 function withoutCode(value: string): string {
   return value.replace(/^[ \t]*(```|~~~)[^\n]*\n[\s\S]*?(^[ \t]*\1[ \t]*$|(?![\s\S]))/gm, "").replace(/`[^`\n]*`/g, "");
 }
-const CONTACT_VALUES = ["contact_email", "contact_whatsapp", "contact_whatsapp_url", "contact_whatsapp_egypt", "contact_whatsapp_egypt_url"];
+const CONTACT_VALUES = ["contact_email", "contact_whatsapp", "contact_whatsapp_url", "contact_whatsapp_turkiye", "contact_whatsapp_turkiye_url", "contact_whatsapp_egypt", "contact_whatsapp_egypt_url"];
 
 /** Checks the admin's form for a page; the fields to save, or an error per field. */
 export function readContentForm(

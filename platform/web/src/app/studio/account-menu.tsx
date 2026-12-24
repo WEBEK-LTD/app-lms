@@ -8,7 +8,7 @@ import { StoreMark } from "@/components/brand-marks";
 import { isStudioProject } from "@/lib/studio/section";
 import { pathPermission } from "@/lib/team/permissions";
 import { CloseOnNavigate } from "./close-on-navigate";
-import { localePath } from "@/i18n/paths";
+import { StudioHelpLink } from "./help-link";
 import { contextCan, getClientContext } from "@/lib/auth/session";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { Glyph, STUDIO_COLORS as C } from "./editor/shared";
@@ -106,10 +106,7 @@ export async function StudioAccountMenu({ look = "bar" }: { look?: "bar" | "avat
             {t("studio.regularApps")}
           </button>
         </form>
-        <a href={localePath(lang, "/docs/yallapp-studio")} className={item} style={{ color: ink }}>
-          <Glyph name="help" size={18} />
-          {t("studio.help")}
-        </a>
+        <StudioHelpLink className={item} style={{ color: ink }} />
         {/* 203 Yallapp Business on the App Store and Google Play (lib/business-app.ts). */}
         <div className="mt-0.5 flex flex-col gap-1.5 px-3 pt-2 pb-1.5" style={{ borderTop: line }} data-studio-business-app="">
           <span className="text-xs font-bold" style={{ color: C.muted }}>

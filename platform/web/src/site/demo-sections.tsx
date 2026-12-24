@@ -7,7 +7,7 @@ import { Icon } from "@/components/icon";
 import { CheckList, MoreLink, Section, SectionTitle } from "@/components/marketing";
 import { QrCode } from "@/components/qr-code";
 import { Notice } from "@/components/ui";
-import { getContact, getVisitorContact } from "@/lib/contact";
+import { getContact } from "@/lib/contact";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import { getStore } from "@/lib/data";
 import { downloadableDemos, downloadableSecondApps, listDemoApps } from "@/lib/demo/apps";
@@ -265,7 +265,7 @@ export function DemoStudioEditor(props: PageSectionProps) {
 /** Start a project, or ask on WhatsApp (the number follows the visitor's country). */
 export async function DemoStudioTry(props: PageSectionProps) {
   const { lang, w, v } = props;
-  const contact = await getVisitorContact();
+  const contact = await getContact();
   const lp = (path: string) => localePath(lang, path);
   return (
     <Section>
@@ -275,7 +275,7 @@ export async function DemoStudioTry(props: PageSectionProps) {
           <Icon name="dashboard_customize" size={20} />
           {w("start")}
         </AccountLink>
-        <WhatsAppLink lines={contact.lines} country={contact.country} className={STUDIO_BUTTONS.secondary}>
+        <WhatsAppLink lines={contact.lines} className={STUDIO_BUTTONS.secondary}>
           <WhatsAppMark size={20} />
           {w("whatsapp")}
         </WhatsAppLink>

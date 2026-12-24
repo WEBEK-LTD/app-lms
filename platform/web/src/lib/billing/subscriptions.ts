@@ -9,7 +9,7 @@ import type { Plan } from "../plans";
 import { PaymentError } from "../payments/errors";
 import { PaypalError, type PaypalKeys } from "../payments/paypal";
 import { PROVIDER_NAME, type PaymentAccount, type ProviderUrls } from "../payments/provider";
-import { verifyStripeSignature } from "../payments/stripe";
+import { THIN_EVENT_REFUSED, thinStripeEvent, verifyStripeSignature } from "../payments/stripe";
 import { keepCardOfNextPayment } from "../payments/stripe-card";
 import {
   cancelStripeSubscription,
@@ -899,6 +899,8 @@ export async function handleYallappStripeWebhook(deps: YallappWebhookDeps, body:
     event = null;
   }
   if (!event) return { status: 400, body: { error: "invalid_body" } };
+  // 291.15 An endpoint added with Stripe's Thin payloads: refused, so Stripe shows why (Admin › Settings › Payments says to choose Snapshot).
+  if (thinStripeEvent(event)) return { status: 400, body: THIN_EVENT_REFUSED };
   const type = text(event.type);
   // An event of the other mode (a test endpoint with live keys): what it names can't be read with these keys.
   if (typeof event.livemode === "boolean" && event.livemode === saved.sandbox) return { status: 200, body: { received: true, ignored: "other_mode" } };

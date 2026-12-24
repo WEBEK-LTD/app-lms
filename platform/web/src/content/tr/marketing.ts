@@ -621,7 +621,7 @@ export const TR_MARKETING: MarketingTranslation = {
         { q: "Depozito nasıl işler?", a: "Rezervasyonla birlikte uygulamada mı, teslim alırken galeride mi ödeneceğini ya da hiç alınmayacağını siz seçersiniz. Depozito iade edilir: her kiralama ne zaman iade edileceğini gösterir, siz de kendi ödeme hesabınızdan iade edersiniz." },
         { q: "Bir araç aynı günler için iki kez kiralanabilir mi?", a: "Hayır. Bir araç aynı gün iki kez kiralanmaz ve iade günü bir sonraki teslim için boş kalır. Henüz ödenmemiş bir rezervasyon aracı 30 dakika tutar." },
         { q: "Müşteriler kiralamayı iptal edebilir mi?", a: "Evet, teslimden önce belirlediğiniz saat sınırına kadar; ödedikleri her şey kendilerine iade edilir." },
-        { q: "Otomobil galerisi uygulaması bir Yallapp Studio projesi mi?", a: "Evet. Yallapp Studio'da yapılır, üç premium şablondan biriyle başlar: Diwan, Mizan ya da Layan. Studio'nun kendi paketleri vardır." },
+        { q: "Otomobil galerisi uygulaması bir Yallapp Studio projesi mi?", a: "Evet. Yallapp Studio'da yapılır, beş premium şablondan biriyle başlar: Majd, Diwan, Mizan, Layan ya da Raya. Studio'nun kendi paketleri vardır." },
       ],
     },
     delivery: {
@@ -1783,7 +1783,7 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           q: "Kuponlarınız var mı?",
-          a: "Bazen. Kodu kartla ödeme formuna girin; fiyat ödemeden önce güncellenir.",
+          a: "Bazen. Kodu panelinizde planların altına girin; fiyatları ödemeden önce güncellenir.",
         },
         {
           q: "Paketim bittiğinde ne olur?",

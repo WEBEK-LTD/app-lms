@@ -1,11 +1,12 @@
 import { announcementsFor, announcementText, type AudienceSubject } from "./announcements";
+import { announcementsReaching } from "./agencies/quiet";
 import { clientSeesPayment } from "./agencies/seen";
 import { appLabel } from "./app/label";
 import { formatAmount } from "./billing/prices";
 import { paymentWhat } from "./billing/receipt";
 import { inlineText, parseMarkdown, type Block } from "./content/markdown";
 import type { DataStore } from "./data/store";
-import type { Announcement, App, Build, OwnerNotice, PlanPayment } from "./data/types";
+import type { Announcement, App, BuildHead, OwnerNotice, PlanPayment } from "./data/types";
 import type { AccountTopic, UpdateKind } from "./updates-words";
 import { planName, type Plan } from "./plans";
 import { getPlans } from "./settings/platform";
@@ -123,7 +124,7 @@ function localLink(url: string | null): string | null {
 export interface AccountSources {
   apps: Pick<App, "id" | "appName">[];
   notices: OwnerNotice[];
-  builds: Build[];
+  builds: Pick<BuildHead, "id" | "appId" | "status" | "versionName" | "versionCode" | "finishedAt">[];
   payments: PlanPayment[];
   /** The plans' names as the team set them (the defaults when left out). */
   planNames?: Record<Plan, string>;
@@ -242,6 +243,8 @@ export function buildUpdates(input: UpdatesInput, now: Date): Updates {
 export interface UpdatesReader {
   userId: string;
   clientId: string;
+  /** 92.13 The agency the client is under: our offers and announcements may not be for its clients (lib/agencies/quiet.ts). */
+  agencyId?: string | null;
   apps: App[];
   subject: AudienceSubject;
   lang: string;
@@ -259,10 +262,10 @@ export async function loadUpdates(store: DataStore, reader: UpdatesReader, now: 
   // 60 A member limited to some apps sees those apps' notices (and the account's own).
   const appIds = new Set(reader.apps.map((a) => a.id));
   const [announcements, notices, payments, builds, plans] = await Promise.all([
-    store.listAnnouncements(),
+    store.listAnnouncements().then((all) => announcementsReaching(store, reader, all)),
     sees.notices ? store.listOwnerNotices({ clientId: reader.clientId, limit: 50 }).then((list) => list.filter((n) => !n.appId || appIds.has(n.appId))) : [],
     sees.payments ? store.listPlanPayments({ clientId: reader.clientId, limit: 20 }).then((list) => list.filter(clientSeesPayment)) : [],
-    sees.builds ? Promise.all(reader.apps.map((a) => store.listBuildsByApp(a.id, 10, "all"))).then((lists) => lists.flat()) : [],
+    sees.builds ? store.listNewestBuilds([...appIds], 10) : [],
     getPlans(store),
   ]);
   const planNames = Object.fromEntries(Object.entries(plans).map(([id, info]) => [id, info.name])) as Record<Plan, string>;

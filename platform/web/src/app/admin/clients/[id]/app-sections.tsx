@@ -7,6 +7,7 @@ import { BuildCause } from "@/app/admin/builds/build-cause";
 import { SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { Notice, btn, formatDate, formatDateTime } from "@/components/ui";
+import { startGroups } from "@/lib/admin/app-starts";
 import { shownLicenseKey } from "@/lib/admin/clients";
 import { contentSource } from "@/lib/admin/labels";
 import { appLabel, usesPlugin } from "@/lib/app/label";
@@ -22,7 +23,7 @@ import { formatLimit, planName, planNamesOf, plansShown, type Plan, type PlanInf
 import { currentPlanId, scheduledPlan } from "@/lib/billing/plan-change";
 import { effectivePlans } from "@/lib/entitlements";
 import { getSwitches, appTypeOn } from "@/lib/switches";
-import { appTypeName, wordsOf, KINDS } from "@/lib/app/kinds";
+import { appTypeName, wordsOf } from "@/lib/app/kinds";
 import { BarList, KpiTiles, RetentionTiles } from "@/components/analytics-report";
 import { loadReport, rangeFrom } from "@/lib/analytics/report";
 import { appZone } from "@/lib/analytics/zone";
@@ -53,11 +54,8 @@ import { travelSettingsOf } from "@/lib/travel/settings";
 import { FLIGHT_SOURCES, HOTEL_SOURCES } from "@/lib/travel/sources";
 import { LANGUAGE_NAMES } from "@/lib/pages/types";
 import { TravelPartsForm } from "./travel-form";
-import { type StartGroup, CreateAppForm } from "./app-forms";
+import { CreateAppForm } from "./app-forms";
 import { moveWaiting } from "@/lib/apps/move";
-import { DEMO_TYPES, STUDIO_DEMO_TYPES, demoKind } from "@/lib/demo/constants";
-import { DEMO_BRANDS } from "@/lib/demo/content";
-import { STUDIO_ONLY_KINDS } from "@/lib/studio/section";
 import { Card, Facts, USERS_PER_PAGE, isoDate } from "./shared";
 
 /**
@@ -524,17 +522,6 @@ export function adapterVersions(app: App | null): string {
   return list.length ? ` · ${list.join(", ")}` : "";
 }
 
-/** 132.111 What a new app for the client starts from: our demos (both products), an empty app or an empty Studio project of a kind. */
-export function startGroups(switches: Awaited<ReturnType<typeof getSwitches>> | null): StartGroup[] {
-  const on = (engine: Parameters<typeof appTypeOn>[1]) => (switches ? appTypeOn(switches, engine, null) : true);
-  return [
-    { label: "App editor demos", options: DEMO_TYPES.filter((d) => on(demoKind(d).engine)).map((d) => ({ value: `demo:${d}`, label: `${DEMO_BRANDS[d].appName} (${demoKind(d).name})` })) },
-    { label: "Yallapp Studio templates", options: STUDIO_DEMO_TYPES.filter((d) => on(demoKind(d).engine)).map((d) => ({ value: `demo:${d}`, label: `${DEMO_BRANDS[d].appName} (${demoKind(d).name})` })) },
-    { label: "Empty app", options: KINDS.filter((k) => !STUDIO_ONLY_KINDS.has(k.id) && on(k.engine)).map((k) => ({ value: `kind:${k.id}`, label: k.name })) },
-    { label: "Empty Studio project", options: KINDS.filter((k) => on(k.engine)).map((k) => ({ value: `studio:${k.id}`, label: k.name })) },
-  ].filter((g) => g.options.length);
-}
-
 /** 132.111–132.115 The client's apps with what the team can do with each, and "Create an app for this client". */
 export async function ClientAppsCard({ client, apps, licenses, may }: { client: Client; apps: App[]; licenses: License[]; may: { edit: boolean; transfer: boolean; copy: boolean } }) {
   const store = await getStore();
@@ -599,7 +586,7 @@ export async function ClientAppsCard({ client, apps, licenses, may }: { client: 
         <details className="border-t border-line-soft pt-3.5" open={apps.length === 0}>
           <summary className="cursor-pointer text-sm font-semibold">Create an app for this client</summary>
           <div className="pt-3">
-            <CreateAppForm clientId={client.id} groups={startGroups(switches)} />
+            <CreateAppForm clientId={client.id} groups={startGroups((engine) => (switches ? appTypeOn(switches, engine, null) : true))} />
           </div>
         </details>
       ) : null}

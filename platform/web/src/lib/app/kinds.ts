@@ -126,7 +126,7 @@ export interface KindInfo {
   /** 21 Its own demo app on /demo (/demo/download/<slug>); the engine's default kind uses the engine's demo. */
   demo?: {
     slug: string;
-    /** 115.15 What /demo calls it when its own name mustn't appear on public pages ("Multi-vendor", not "Marketplace"). */
+    /** 115.15 What public pages call it when its own name mustn't appear there ("Multi-vendor", not "Marketplace"): `publicKindName`. */
     name?: string;
   };
   /** 21 The dashboard's words for its content and its app users, when they differ from the engine's. */
@@ -1533,6 +1533,11 @@ export function ownContentWords(app: Pick<App, "appType"> & { vertical?: AppVert
 /** The Website step's title for the engine's dashboard-managed content. */
 export function ownContentTitle(appType: AppType): string {
   return ENGINES[appType].ownContent.choice.title ?? NO_WEBSITE;
+}
+
+/** What public pages call a kind: its own name, or the one they use instead (72, 293: never "Marketplace"). */
+export function publicKindName(kind: Pick<KindInfo, "name" | "demo">): string {
+  return kind.demo?.name ?? kind.name;
 }
 
 export function kindById(id: unknown): KindInfo | null {

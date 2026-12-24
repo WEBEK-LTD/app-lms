@@ -253,10 +253,10 @@ test("a card payment for one app doesn't change the other", async () => {
   await switchTo("Maple Bookings (Bookings · Active)");
   const bookingsUntil = await activeUntil();
 
-  await expect(own.getByRole("heading", { name: "Extend by card" })).toBeVisible();
+  await expect(own.getByRole("heading", { name: "Change or extend your plan" })).toBeVisible();
   await own.getByLabel("City").fill("Izmir");
   await own.getByLabel("Billing address").fill("Kordon Boyu 5, Konak");
-  await own.getByRole("button", { name: "Pay by card" }).click();
+  await own.locator('[data-plan-chooser] [data-plan="starter"] button[type="submit"]').click();
   await expect(own.getByText("Total 6.00")).toBeVisible();
   await own.getByRole("button", { name: "Pay with test card" }).click();
   await expect(own).toHaveURL(/\/dashboard\/license\?payment=paid$/);

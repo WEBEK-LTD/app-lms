@@ -63,18 +63,20 @@ const PAGES: Record<MarketingPage, (lang: L) => Promise<ReactNode>> = {
  * Each page's HTML with nothing published, as it was before this part (the same mocks and day: the plans as
  * Yallapp ships them; then with every period and lifetime, below). A later change to a page's own content
  * changes these on purpose: print the new ones then.
+ * 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and twice more that day, for the three contact numbers and (294.8) the single WhatsApp links, now picked in the browser.
  */
 const BEFORE: Record<string, Record<L, string>> = {
-  pricing: { en: "fcd01d9aaf3815512cd372f60703c341a31886f899f5330f8baf9c095c54f9a1", ar: "67ac3ca1e0ed4b19e0c56088d7610542c10dadfbd757548c824ecf6a5729fb1a", tr: "10edcc4d8bd243a9627a9e1275b8f4e2e0d358fb63b534be5fff9e9e5bc426d7" },
-  features: { en: "853840d796fada48a8a1eca20a38e6ea66402bc871b008f18c9b6f1bd58c9858", ar: "d4c0ebecea9f67f310a87d55d12aa86b4797851733d1cbfff6578ff33647d355", tr: "37c16594f3133159f1fb201ed2c24567834148afcb038bdbbc1323d9ce307171" },
-  "how-it-works": { en: "213a160eb6f671c3e76aed08aae12b324520d623ff1be84e01dd1a7028b397ef", ar: "2cb2399914318de5170ee90e8773966bc053654c200da68d5b0d4bc72a932b6d", tr: "d1af7e6f70fbd09307442cae4a135b24c3e555dfae0c442c67509b7808b457b7" },
-  integrations: { en: "ccd0bc3e6256df141f52849d54964522bb5687d204f0b190377d516258fa5d19", ar: "29b1767db1b9981246d54a751fe28f21a29f0b7cb828c9468bcf67f09d2544f2", tr: "63fd95d0b73184bdd49a7830e24b51a1d685bee74364effb328662d30e5016d7" },
-  contact: { en: "c24cec8a51faecbaaac1896d1e5b3e1be8b7eee3b330c5e1e05e2cd7b46e9d1c", ar: "8746e125258d0af59a1efa03a51d4a0788869d0c2bfee8f574ca7730ef4901ae", tr: "f1cc1af3c13b743ce8c7fa4da5f07339da5acff28fe20381dc7dd53bedfe900f" },
-  faq: { en: "f8b807eb8e40c3987b2998af485acb7a21496dc3f1e9c2541f83187ac77068f8", ar: "3d4c622eca84802e3a57b2ff61bf76677e21f14c8b48e50c6b488ec55e2c8759", tr: "45596dda7113b5bfba5cf0d95f6478f4c575b6c1540f266349a67f888f48c2ea" },
+  pricing: { en: "b60e16d8201eae0c829c2c1ba73a0bfb12f756eebb68590b4b34028ed7584b8c", ar: "eb74d79a767ec53f87abded700c3a5d50ef7ad3aa14e0a1b71f5db474fa7e024", tr: "eca975a93c9731361acf1acca7c1609ccdd8515d746a421b230539de24e7d937" },
+  features: { en: "48184e0818fc74be5748a76c16706a127d527222e234b4f0ad4bef9d6850d334", ar: "8d30830732caf680c9d765b57748af1b735eadfe53fabf87c8f8215cc9a10526", tr: "87d332b4c4f8a994a823addc2a62efeec295e5de2f98dc4500561c53078c58d1" },
+  "how-it-works": { en: "dd3ef1994b0e65c5f95a1abc4aa0a26c42e91d767d318f3e5b0896c55c757820", ar: "c23f41db06916f733157be5280c30564cb3ee51360ec971a4c0944be97754bce", tr: "f40c15b78ca15e981ba2af5bcbc69776a0a3cf0c5624b012b9e09cc9dd6911a4" },
+  integrations: { en: "39ec84cc197d0413f877aee7d309d04270b9d10d7dee7c622b41e1128d6f7784", ar: "74a36cfd4d617f80d5e14027c5d54c75171b25979a837a090b748a603a7584da", tr: "7621f6894b8df0f25bed8b2105203e08b6e241f4b649297788d7173924cb1cea" },
+  contact: { en: "1dc2a2fafaf53b9bd6fd2aef8858003140784c23fb6ca58e419ab72bf29d79fa", ar: "b33b856aef4cddff17f42d2ec58c34058bb38a45188146fd0df96c1fedd01a39", tr: "b1e0634f9d915b4ba64c945f86353b89d234443523c6dcf9eb53cf9abfea0873" },
+  faq: { en: "efe90568c95c484405a7644358c66dcc0175e2dfb29f485a22542b4e8226fcd2", ar: "edf855ebd1e4f88f23faff2cc0c3bac2eef26b43f0467d2cf3329b5c0ab908a2", tr: "f0953aff9071ed5294e9ffdbec18fbc654fafabf44b5cd61dc4fa66dfcc6e1d5" },
   // The pricing page with every period and lifetime on sale (`?period=` none, 12 and lifetime).
-  "periods-": { en: "1375ce0198fed9afd0a2051fec1323359ecb63844083dd14ea810e10a4e34932", ar: "399f59bc6463d9f318761421a903859753de1df715e478e7166884134d55adc7", tr: "56a978ed20c39521dab00b14292a48495fd79ce9af5feb0edbc487713a8bb607" },
-  "periods-12": { en: "f6d0f27e2c741d585809bdcdf5b006dd5e2685310fb73b4287cbe9f46dc3eac0", ar: "eaaa0d6521e1d808dad693ed2550744590b9b58f1abb9df6b6b9ff49514d2d85", tr: "1be25cd6a1c40704166feecc9ecd10eb78e18e2531875129d603e0e459dc11c9" },
-  "periods-lifetime": { en: "3e37aee3fcd0f364109d40b78d632159d0d889b10804f3cbab3ba7ab644561c4", ar: "3a0eb8cf05581177ef7eb09f4f1115e0134df4bfa6bb064a07c3649e2799918a", tr: "e9e5b4188e2ea4c91e9b67e2729104663af55d6c4f6eb24275446c514630b8bf" },
+  // 293 Taken again on 24 December 2026: the Studio plan's card says its app users, languages and support, and its missing choice as it is ("Pages saved as your own templates"), are their only changes.
+  "periods-": { en: "b12480397172e6ce5575f0fd68d8b6ee68687180b6668997144a5745e9463f48", ar: "072032f7c52956c9ac381ed239f1c5c09289e1ce355362ffd809f1f6f5249ccb", tr: "2f7f5159c5433138ca4d268788633c39f6c18ea0ca0487d5d15ec9d0cf4b0eb4" },
+  "periods-12": { en: "479871f9afaea86c4db69113e62f3889649fcd317d61e7c24ef0b58564149056", ar: "814ada0d6ced567b26f308923d613e2ed3e3acb5668b7dd1cf025961f240a833", tr: "52481a5aaccf8686334dd961250062e88465e160aa2b5fba78b7fa4164e86259" },
+  "periods-lifetime": { en: "b55f25f24d0eb6b01ec9e5ea42b0521df78264d6bae8c027a78ea3cab9aba29e", ar: "c6b1375ce29fa3d156edc6079b3871dc9055ac0f9818e8adcd1b48bc4187a10b", tr: "fc592f414f930486bc1c2f4f00f3165e63306276188945a93e8b4ad96a04dbb8" },
 };
 
 /** Plans with every period and lifetime, typed as the team would in Admin › Plans (none of them Yallapp's prices). */
@@ -255,6 +257,7 @@ describe("281 part 3: the pages from a published document", () => {
     const page = await html(await ContactPage({ lang: "en" }));
     expect(page).toContain("Message us");
     expect(page).toContain('data-whatsapp="egypt"');
+    expect(page).toContain('data-whatsapp="turkiye"');
     expect(page).toContain('data-whatsapp="international"');
     expect(page).toMatch(/href="mailto:[^"]+"/);
     await publish("contact", null);

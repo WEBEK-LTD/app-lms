@@ -23,7 +23,6 @@ import {
   sendTestEmailAction,
   testPaymentAccountAction,
 } from "@/app/actions/admin-settings";
-import { DefaultSelect } from "@/components/default-select";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { initialFormState } from "@/lib/forms";
 import { keepChoice } from "@/lib/keep-choice";
@@ -270,52 +269,65 @@ export function IyzicoSettingForm({ sandbox }: { sandbox: boolean }) {
   );
 }
 
-/** 52 The gateway for Yallapp's own plans and add-ons, and the pound-to-dollar rate for their dollar prices. */
-export function PlanBillingForm({ provider, rate, methods }: { provider: "iyzico" | "kashier" | "fawaterk"; rate: string; methods: string[] }) {
+/**
+ * 52 How Yallapp's own plans and add-ons are paid, and the pound-to-dollar
+ * rate for their dollar prices; `dayRate` is the one used while the team's
+ * is empty (291.16).
+ */
+export function PlanBillingForm({ provider, rate, dayRate, methods }: { provider: "iyzico" | "kashier" | "fawaterk"; rate: string; dayRate: string | null; methods: string[] }) {
   const [state, action] = useActionState(savePlanBillingAction, initialFormState);
   // 291.3 The ways clients choose from at checkout, as sent last or as saved.
   const chosen = state.values?.methods !== undefined ? state.values.methods.split(",") : methods;
+  // 291.16 The list of local gateways is the third way's own: shown while it's ticked, since Stripe and PayPal aren't in it.
+  const [local, setLocal] = useState(chosen.includes("local") || chosen.includes(provider));
+  const [gateway, setGateway] = useState<string>(provider);
   return (
     <form action={action} noValidate className="flex flex-col gap-4">
       <FormMessage message={state.message} ok={state.ok} />
       <fieldset className="m-0 flex flex-col gap-2 border-0 p-0" aria-describedby={state.errors?.methods ? "f-methods-error" : undefined}>
         <legend className="mb-1 text-sm font-semibold">Clients choose from</legend>
         <label className="flex cursor-pointer items-center gap-2 text-[15px]">
-          <input type="checkbox" name="methods" value="stripe" defaultChecked={chosen.includes("stripe")} className="h-4 w-4 accent-midnight" />
+          <input type="checkbox" name="methods" value="stripe" defaultChecked={chosen.includes("stripe")} className="h-4 w-4 shrink-0 accent-midnight" />
           Card through Stripe, in US dollars (renews on its own each period)
         </label>
         <label className="flex cursor-pointer items-center gap-2 text-[15px]">
-          <input type="checkbox" name="methods" value="paypal" defaultChecked={chosen.includes("paypal")} className="h-4 w-4 accent-midnight" />
+          <input type="checkbox" name="methods" value="paypal" defaultChecked={chosen.includes("paypal")} className="h-4 w-4 shrink-0 accent-midnight" />
           PayPal, in US dollars (monthly and yearly renew on their own)
         </label>
         <label className="flex cursor-pointer items-center gap-2 text-[15px]">
-          <input type="checkbox" name="methods" value="local" defaultChecked={chosen.includes("local") || chosen.includes(provider)} className="h-4 w-4 accent-midnight" />
-          Kashier, Fawaterk or iyzico, as chosen below (paid by hand each period)
+          <input type="checkbox" name="methods" value="local" checked={local} ref={keepChoice} onChange={(e) => setLocal(e.target.checked)} className="h-4 w-4 shrink-0 accent-midnight" />
+          Kashier, Fawaterk or iyzico (paid by hand each period)
         </label>
+        {local ? (
+          <div className="ms-6 flex flex-col gap-1.5 sm:max-w-sm">
+            <label htmlFor="f-plan-provider" className="text-sm font-semibold">
+              Gateway for plans
+            </label>
+            <select id="f-plan-provider" name="planProvider" value={gateway} ref={keepChoice} onChange={(e) => setGateway(e.target.value)} aria-describedby="f-plan-provider-hint" className="input">
+              <option value="kashier">Kashier (charges in EGP)</option>
+              <option value="fawaterk">Fawaterk (charges in EGP)</option>
+              <option value="iyzico">iyzico (charges the USD price)</option>
+            </select>
+            <span id="f-plan-provider-hint" className="text-xs text-muted">
+              For this way only: Stripe and PayPal aren&apos;t in the list, their own ticks above turn them on.
+            </span>
+            <FieldError id="f-plan-provider-error" error={state.errors?.planProvider} />
+          </div>
+        ) : (
+          <input type="hidden" name="planProvider" value={gateway} />
+        )}
         <FieldError id="f-methods-error" error={state.errors?.methods} />
       </fieldset>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="f-plan-provider" className="text-sm font-semibold">
-            Gateway for plans
-          </label>
-          <DefaultSelect id="f-plan-provider" name="planProvider" defaultValue={state.values?.planProvider ?? provider} className="input">
-            <option value="kashier">Kashier (charges in EGP)</option>
-            <option value="fawaterk">Fawaterk (charges in EGP)</option>
-            <option value="iyzico">iyzico (charges the USD price)</option>
-          </DefaultSelect>
-          <FieldError id="f-plan-provider-error" error={state.errors?.planProvider} />
-        </div>
-        <Field
-          id="f-egp-per-usd"
-          label="EGP for 1 US dollar"
-          name="egpPerUsd"
-          inputMode="decimal"
-          defaultValue={state.values?.egpPerUsd ?? rate}
-          hint="Works out a price's pounds when you leave them empty, and the dollars of a price saved with pounds only."
-          error={state.errors?.egpPerUsd}
-        />
-      </div>
+      <Field
+        id="f-egp-per-usd"
+        label="EGP for 1 US dollar"
+        name="egpPerUsd"
+        inputMode="decimal"
+        className="sm:max-w-md"
+        defaultValue={state.values?.egpPerUsd ?? rate}
+        hint={`Works out a price's pounds when you leave them empty, and the dollars of a price saved with pounds only. ${dayRate ? `Left empty, the day's rate is used (${dayRate} now), and those dollars move with it.` : "Left empty, the day's rate is used once Settings › Currencies has one."}`}
+        error={state.errors?.egpPerUsd}
+      />
       <div className="flex justify-end">
         <SubmitButton className="h-10" pendingText="Saving…">
           Save plan payments
@@ -387,7 +399,7 @@ export function StripeSettingForm({ saved }: { saved: boolean }) {
   return (
     <form action={action} noValidate className="flex flex-col gap-4">
       <FormMessage message={state.message} ok={state.ok} />
-      <Field id="f-stripe-secretKey" label="Secret key" name="secretKey" type="password" autoComplete="off" placeholder="sk_live_… or sk_test_…" hint="Test keys (sk_test_…) take test payments only." error={state.errors?.secretKey} />
+      <Field id="f-stripe-secretKey" label="Secret key" name="secretKey" type="password" autoComplete="off" placeholder="sk_live_… or sk_test_…" hint="Test keys (sk_test_…) take test payments only. The publishable key isn't needed: clients pay on Stripe's own page." error={state.errors?.secretKey} />
       <Field
         id="f-stripe-webhookSecret"
         label="Webhook signing secret"
@@ -493,21 +505,29 @@ export function TestPaymentAccountForm({ provider }: { provider: "iyzico" | "kas
   );
 }
 
-export function ContactForm({ whatsapp, whatsappEgypt, email }: { whatsapp: string; whatsappEgypt: string; email: string }) {
+export function ContactForm({ whatsapp, whatsappTurkiye, whatsappEgypt, email }: { whatsapp: string; whatsappTurkiye: string; whatsappEgypt: string; email: string }) {
   const [state, action] = useActionState(saveContactAction, initialFormState);
   const v = (name: string, fallback: string) => state.values?.[name] ?? fallback;
   return (
     <form action={action} noValidate className="flex flex-col gap-4">
       <FormMessage message={state.message} ok={state.ok} />
       <div className="grid gap-4 sm:grid-cols-2">
-        {/* 72 Two support numbers: customers in Egypt get the Egyptian one, everyone else (and anyone whose country isn't known) the other. */}
+        {/* 72, 294 Three support numbers: customers in Egypt and in Türkiye get their own, everyone else (and anyone whose country isn't known) the international one. */}
         <Field
-          label="WhatsApp number (outside Egypt)"
+          label="WhatsApp number (international)"
           name="whatsapp"
           type="tel"
           defaultValue={v("whatsapp", whatsapp)}
-          hint="For customers outside Egypt, and wherever the country isn't known. As it should look, with the country code."
+          hint="For every country but Egypt and Türkiye, and wherever the country isn't known. As it should look, with the country code."
           error={state.errors?.whatsapp}
+        />
+        <Field
+          label="WhatsApp number (in Türkiye)"
+          name="whatsappTurkiye"
+          type="tel"
+          defaultValue={v("whatsappTurkiye", whatsappTurkiye)}
+          hint="For customers in Türkiye. As it should look, with the country code."
+          error={state.errors?.whatsappTurkiye}
         />
         <Field
           label="WhatsApp number (in Egypt)"

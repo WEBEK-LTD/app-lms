@@ -947,7 +947,7 @@ Each person signs in with their own email and password, on the website and in Ya
 Under **People on the team**, **Change access** applies at once. **Remove**, then **Yes, remove**, signs them out at once, on the website and on every phone. **Activity** shows who did what.
 
 **Getting help**
-- **Support** in your dashboard opens WhatsApp, the fastest way to reach us. We have one number for customers in Egypt and one for everywhere else; the dashboard opens the one for your account's country.
+- **Support** in your dashboard opens WhatsApp, the fastest way to reach us. We have a number for customers in Egypt, one for customers in Türkiye and one for everywhere else; the dashboard opens the one for your account's country.
 - Email, for anything you'd rather put in writing.
 - The guides in /docs, for step-by-step answers.
 
@@ -970,7 +970,7 @@ Guides: [Your team](/docs/team) and [Your account and support](/docs/account-and
 ضمن **أعضاء الفريق** يُطبَّق **تغيير الصلاحيات** فورًا. ويُخرجه **إزالة** ثم **نعم، أزِله** فورًا، من الموقع ومن كل هاتف. ويعرض **النشاط** من فعل ماذا.
 
 **الحصول على المساعدة**
-- يفتح **الدعم** في لوحة التحكم WhatsApp، وهو أسرع طريق للوصول إلينا. لدينا رقم لعملاء مصر وآخر لبقية العالم، وتفتح لوحة التحكم الرقم المناسب لبلد حسابك.
+- يفتح **الدعم** في لوحة التحكم WhatsApp، وهو أسرع طريق للوصول إلينا. لدينا رقم لعملاء مصر ورقم لعملاء تركيا ورقم لباقي الدول، وتفتح لوحة التحكم الرقم المناسب لبلد حسابك.
 - البريد الإلكتروني، لما تفضّل كتابته.
 - الأدلة في /docs، لإجابات خطوة بخطوة.
 
@@ -993,7 +993,7 @@ Her kişi web sitesinde ve Yallapp Business'ta kendi e-posta ve şifresiyle giri
 **Ekipteki kişiler** altında **Erişimi değiştir** hemen uygulanır. **Çıkar**, ardından **Evet, çıkar**, kişinin web sitesindeki ve tüm telefonlardaki oturumunu hemen kapatır. **Etkinlik**, kimin ne yaptığını gösterir.
 
 **Yardım almak**
-- Paneldeki **Destek**, bize ulaşmanın en hızlı yolu olan WhatsApp'ı açar. Mısır'daki müşteriler için bir, diğer her yer için bir numaramız var; panel hesabınızın ülkesine uygun olanı açar.
+- Paneldeki **Destek**, bize ulaşmanın en hızlı yolu olan WhatsApp'ı açar. Türkiye'deki müşteriler, Mısır'daki müşteriler ve diğer ülkeler için birer numaramız var; panel hesabınızın ülkesine uygun olanı açar.
 - Yazılı iletmeyi tercih ettiğiniz her şey için e-posta.
 - Adım adım yanıtlar için /docs'taki rehberler.
 

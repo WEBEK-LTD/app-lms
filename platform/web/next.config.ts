@@ -95,8 +95,7 @@ const nextConfig: NextConfig = {
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
         ],
       },
-      // 52 Prices follow the visitor's country (pounds in Egypt, dollars elsewhere): caches keep a copy per country.
-      // 268 Netlify's cache keeps the pages made per request for a few minutes (src/lib/geo-vary.ts).
+      // 268 Netlify's cache keeps the public pages made per request for a few minutes, 294.8 one copy for every country (src/lib/geo-vary.ts).
       ...CACHED_PAGES.map((source) => ({ source, headers: cachedPageHeaders() })),
       // 67 Deploy previews and branch deploys stay out of search engines; production never gets this.
       ...deployRobotsHeaders(),

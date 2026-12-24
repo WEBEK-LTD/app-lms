@@ -2,6 +2,7 @@ import "server-only";
 import { cookies } from "next/headers";
 import { cache } from "react";
 import { LANG_COOKIE, preferredLang, type Lang } from "@/i18n/config";
+import { currentBrand } from "./agencies/current";
 import { getCurrentUser } from "./auth/session";
 import { dashboardTextFor, type DashboardText } from "./dashboard-words";
 
@@ -31,6 +32,25 @@ export const dashboardLang = cache(async (): Promise<Lang> => {
   return preferredLang(user?.language, cookie);
 });
 
-export { bellWords, dashboardTextFor, SHORT_DATE, type DashboardText } from "./dashboard-words";
+export { bellWords, brandHead, browserWords, dashboardTextFor, frameHead, pageHead, SHORT_DATE, type DashboardText } from "./dashboard-words";
 
-export const dashboardText = cache(async (): Promise<DashboardText> => dashboardTextFor(await dashboardLang()));
+/**
+ * 92.14 Gives the same object twice only while React renders a page: there it
+ * remembers a `cache`'s answer; in a server action or a route handler it
+ * forgets it at once.
+ */
+const kept = cache(() => ({}));
+
+/**
+ * The words of a client's page, 92.14 in the name of the client's agency when
+ * it is white-labelled (our team and the agency's people working in the
+ * account read them as the client does). The account the page has already
+ * loaded says whose client it is. In a server action or a download it would
+ * be loaded a second time, so the words there are in our own name: the texts
+ * they use don't say it, but for the bell's, which take the brand from the
+ * account in hand (app/actions/updates.ts).
+ */
+export const dashboardText = cache(async (): Promise<DashboardText> => dashboardTextFor(await dashboardLang(), kept() === kept() ? await currentBrand() : null));
+
+/** The same words in our own name on a page that isn't a client's: an agency's own panel, the designers', an invitation. */
+export const unbrandedText = cache(async (): Promise<DashboardText> => dashboardTextFor(await dashboardLang()));

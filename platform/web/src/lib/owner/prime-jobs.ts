@@ -12,7 +12,7 @@ import { marketOrderReference } from "../market/json";
 import { orderNumber } from "../catalog/settings";
 import { rideReference } from "../rides/service";
 import type { CatalogCurrency } from "../data/types";
-import { mainCurrency, saleEvents } from "./prime";
+import { mainCurrency, saleEvents, salesOf, type SalesRead } from "./prime";
 import { pushMorningBrief, pushPrimeAlert, type OwnerPushDeps, type Words } from "./push";
 import { isPrimeLicense } from "./sales";
 import { goalProgress } from "./prime-plus";
@@ -173,10 +173,10 @@ async function findings(store: DataStore, app: App, alert: PrimeAlertSetting, zo
 }
 
 /** Yesterday in a line: sales, orders, the busiest hour and the best seller. */
-async function brief(store: DataStore, app: App, zone: string, date: string) {
+async function brief(sales: SalesRead, zone: string, date: string) {
   const start = localToUtc(addDays(date, -1), "00:00", zone);
   const end = localToUtc(date, "00:00", zone);
-  const events = await saleEvents(store, app, appAreas(app), start, end);
+  const events = await sales(start, end);
   const currency = mainCurrency(events);
   const mine = currency ? events.filter((e) => e.currency === currency) : [];
   const hours = new Map<number, number>();
@@ -242,7 +242,7 @@ async function alertsFor(deps: OwnerPushDeps, app: App, row: PrimeAlerts, zone: 
 /** 132 The sales goal reached: pushed once in its period (kept on the person's alerts). */
 async function goalFor(deps: OwnerPushDeps, app: App, row: PrimeAlerts, alert: PrimeAlertSetting, zone: string): Promise<number> {
   if ((alert.amountCents ?? 0) <= 0) return 0;
-  const p = await goalProgress(deps.store, app, appAreas(app), alert, zone, deps.now);
+  const p = await goalProgress(salesOf(deps.store, app, appAreas(app)), app, alert, zone, deps.now);
   if (!p.reached || alert.reachedFor === p.key) return 0;
   if (!(await deps.store.claimPrimeSend(`goal:${row.userId}:${app.id}:${p.period}:${p.key}`, deps.now))) return 0;
   await pushPrimeAlert(
@@ -263,7 +263,7 @@ async function briefFor(deps: OwnerPushDeps, app: App, row: PrimeAlerts, zone: s
   const nowMinute = minutesOf(utcToLocal(deps.now, zone).time) ?? 0;
   if (at === null || nowMinute < at || nowMinute >= at + BRIEF_WINDOW_MINUTES) return 0;
   if (!(await deps.store.claimPrimeSend(`brief:${row.userId}:${app.id}:${date}`, deps.now))) return 0;
-  const b = await brief(deps.store, app, zone, date);
+  const b = await brief(salesOf(deps.store, app, appAreas(app)), zone, date);
   await pushMorningBrief(deps, app, row.userId, (w) => ({ title: w.t("owner.prime.briefTitle"), body: briefLine(w.t, b) }));
   return 1;
 }
@@ -277,6 +277,6 @@ function briefLine(t: DashT, b: Brief): string {
 }
 
 /** 125 Today's morning brief card on a Prime app: yesterday in the line the push sends, in the person's language. */
-export async function morningBriefJson(store: DataStore, app: App, zone: string, date: string, t: DashT): Promise<{ title: string; text: string }> {
-  return { title: t("owner.prime.briefTitle"), text: briefLine(t, await brief(store, app, zone, date)) };
+export async function morningBriefJson(sales: SalesRead, zone: string, date: string, t: DashT): Promise<{ title: string; text: string }> {
+  return { title: t("owner.prime.briefTitle"), text: briefLine(t, await brief(sales, zone, date)) };
 }

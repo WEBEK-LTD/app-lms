@@ -17,7 +17,7 @@ import { parseStudioScreens, studioScreensOn, type StudioScreens } from "../stud
 import { isStudioProject } from "../studio/section";
 import { appKindId, templateFits } from "./kinds";
 import { versionDesign } from "./snapshot";
-import { houseFileFor, houseLookOf, readTemplateLook, withTemplateLook, type TemplateLook } from "./house";
+import { houseFileFor, houseTemplateOf, readTemplateLook, withTemplateLook, type TemplateLook } from "./house";
 
 /**
  * 106.1 A template on a buyer's app. Applying it keeps the app's design as
@@ -151,7 +151,7 @@ async function loadVersion(deps: MarketDeps, versionId: string | null, app: Pick
   if (house) return { version, ...house };
   const file = await versionDesign(deps.blobs, version);
   if (!file) return null;
-  return { version, file, look: houseLookOf(version.templateId) ? await readTemplateLook(deps.blobs, version) : null };
+  return { version, file, look: houseTemplateOf(version.templateId) ? await readTemplateLook(deps.blobs, version) : null };
 }
 
 /** Saves the app's design as it is now, to go back to; its file store key. */

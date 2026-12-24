@@ -1,6 +1,6 @@
 # Photo credits
 
-211 Nova's (the mobiles shop demo's) photos, for its looks A and B. All come from StockSnap (found through Openverse, `source=stocksnap`) and are dedicated to the public domain (CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/); each file's StockSnap page has the terms. They were cut to 4:5 around the device and resized to 720 × 900; the `-wide` ones, used as banners, were only resized to 900 wide. The shop, its devices, their brands (Veyra, Orbit, Lumen) and their prices are fictional.
+Nova's (the mobiles shop demo's) photos, for its looks A and B. All come from StockSnap (found through Openverse, `source=stocksnap`) and are dedicated to the public domain (CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/); each file's StockSnap page has the terms. They were cut to 4:5 around the device and resized to 720 × 900; the `-wide` ones, used as banners, were only resized to 900 wide. The shop, its devices, their brands (Veyra, Orbit, Lumen) and their prices are fictional.
 
 - **box-1.jpg**: "Phone Cellphone" by Thorn Yang, CC0 1.0. https://stocksnap.io/photo/phone-cellphone-FAGBZK62M3
 - **box-1-wide.jpg**: "Phone Cellphone" by Thorn Yang, CC0 1.0. https://stocksnap.io/photo/phone-cellphone-FAGBZK62M3

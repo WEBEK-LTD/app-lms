@@ -1,6 +1,6 @@
 # Photo credits
 
-210 Rukn's (the furniture shop demo's) photos, for its looks A (RUKN) and B (KANAF). All come from StockSnap (found through Openverse, `source=stocksnap`) and are dedicated to the public domain (CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/); each file's StockSnap page has the terms. They were cut to 4:5 around the piece the approved designs show and resized to 720 × 900; the wide ones used as heroes, rooms and the set (`hero-*`, `room-*`, `set-najd`) were only resized to 900 wide. Some photos give more than one cut (a sofa and its armchair from one room). The shop, its furniture, names and prices they illustrate in the demo are fictional.
+Rukn's (the furniture shop demo's) photos, for its looks A (RUKN) and B (KANAF). All come from StockSnap (found through Openverse, `source=stocksnap`) and are dedicated to the public domain (CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/); each file's StockSnap page has the terms. They were cut to 4:5 around the piece the approved designs show and resized to 720 × 900; the wide ones used as heroes, rooms and the set (`hero-*`, `room-*`, `set-najd`) were only resized to 900 wide. Some photos give more than one cut (a sofa and its armchair from one room). The shop, its furniture, names and prices they illustrate in the demo are fictional.
 
 - **armchair.jpg**: "House Interior" by Tim Wright, CC0 1.0. https://stocksnap.io/photo/house-interior-XCOZ3XTV7M
 - **bed-bright.jpg**: "Bedroom Bed" by Mary Whitney, CC0 1.0. https://stocksnap.io/photo/bedroom-bed-XWI13131WH

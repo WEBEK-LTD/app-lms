@@ -8,7 +8,7 @@ import { StudioDifferences } from "@/components/studio-marketing";
 import { StudioHeroVideo } from "@/components/studio-hero-video";
 import { kindById } from "@/lib/app/kinds";
 import { visitorPriceView } from "@/lib/billing/display";
-import { getVisitorContact } from "@/lib/contact";
+import { getContact } from "@/lib/contact";
 import { getStore } from "@/lib/data";
 import { effectivePlans } from "@/lib/entitlements";
 import { planFor, screenAltFor, solutionsFor } from "@/lib/marketing-lang";
@@ -235,7 +235,7 @@ export function StudioDifferencesSection(props: PageSectionProps) {
 
 /** 217 The home page's night band, the same on every page that shows Studio's plans. */
 export async function StudioPlansSection({ lang, w }: PageSectionProps) {
-  const [contact, { plans, view }] = await Promise.all([getVisitorContact(), studioPlans(lang)]);
+  const [contact, { plans, view }] = await Promise.all([getContact(), studioPlans(lang)]);
   return <StudioPlansBand lang={lang} plans={plans} view={view} contact={contact} id="plans" head={{ title: w("title"), text: w("text") }} link={{ href: localePath(lang, "/pricing"), label: w("link") }} />;
 }
 

@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { DashboardI18n, DocumentLang } from "@/components/dashboard-i18n";
-import { dashboardMessages, knownEnglish } from "@/i18n/dashboard";
+import { WorkingAsAgency } from "@/components/working-as-agency";
 import { WorkingInAccount } from "@/components/working-in-account";
 import { getClientContext } from "@/lib/auth/session";
-import { clientBrand } from "@/lib/agencies/brand";
+import { currentBrand } from "@/lib/agencies/current";
 import { dashboardText } from "@/lib/dashboard-lang";
+import { OurPagesProvider } from "@/components/our-pages";
 import { ShopSampleProvider } from "@/components/studio/shop-sample";
 import { getStore } from "@/lib/data";
+import { browserWords, frameHead } from "@/lib/dashboard-words";
 import { currentRates } from "@/lib/money/rates";
 import { shopSampleOf } from "@/lib/studio/shop-sample";
 
@@ -33,11 +35,8 @@ const cairoArabic = localFont({
 const studioFont = `${cairoLatin.style.fontFamily}, ${cairoArabic.style.fontFamily}`;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await dashboardText();
-  // 92.8 A white-labelled agency's client: its agency's name on the tab.
-  const context = await getClientContext();
-  const brand = context ? await clientBrand(await getStore(), context.client) : null;
-  return { title: { default: t("studio.title"), template: brand ? `%s · ${brand.name}` : "%s · Yallapp Studio" }, robots: { index: false } };
+  const text = await dashboardText();
+  return { ...frameHead(text.t("studio.title"), "Yallapp Studio", text), robots: { index: false } };
 }
 
 /**
@@ -48,21 +47,25 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function StudioLayout({ children }: { children: React.ReactNode }) {
   const text = await dashboardText();
   const { lang, dir } = text;
-  // 132.110 Our team in a client's account: the banner on every Studio page (the editor keeps its full height below it).
+  const brand = await currentBrand();
+  // 132.110 Our team in a client's account, 92.14 or its agency: the banner on every Studio page (the editor keeps its full height below it).
   const context = await getClientContext();
-  const team = Boolean(context?.staff);
+  const visiting = Boolean(context?.staff || context?.agency);
   return (
-    <DashboardI18n lang={lang} messages={dashboardMessages(lang)} knownEnglish={lang === "en" ? {} : knownEnglish()}>
+    <DashboardI18n {...browserWords(text)}>
       <DocumentLang lang={lang} />
       {/* 132.4 132.70 Studio's colours are its frame's tokens (`--sf-…`, globals.css), light and dark: every Studio screen is a frame (`StudioScreen`, the editor). */}
-      <div style={{ ["--font-studio" as string]: studioFont, ["--team-bar" as string]: team ? "72px" : "0px" }}>
-        {context && team ? (
+      <div style={{ ["--font-studio" as string]: studioFont, ["--team-bar" as string]: visiting ? "72px" : "0px" }}>
+        {context && visiting ? (
           <div lang={lang} dir={dir} className="box-border flex min-h-[72px] items-center bg-[#0E0D24] px-3 sm:px-4" style={{ fontFamily: "var(--font-studio), 'Cairo', system-ui, sans-serif" }}>
-            <WorkingInAccount context={context} text={text} className="w-full py-2" />
+            {context.staff ? <WorkingInAccount context={context} text={text} className="w-full py-2" /> : <WorkingAsAgency context={context} text={text} className="w-full py-2" />}
           </div>
         ) : null}
         {/* 175 Studio's samples (the gift checkout's) in the shop's currency, places and today. */}
-        <ShopSampleProvider value={context ? shopSampleOf(context.app, context.client, await currentRates(await getStore()), new Date()) : null}>{children}</ShopSampleProvider>
+        <ShopSampleProvider value={context ? shopSampleOf(context.app, context.client, await currentRates(await getStore()), new Date()) : null}>
+          {/* 92.14 The editor's help: none of our guides for a white-labelled agency's client. */}
+          <OurPagesProvider whiteLabel={brand !== null}>{children}</OurPagesProvider>
+        </ShopSampleProvider>
       </div>
     </DashboardI18n>
   );

@@ -12,7 +12,8 @@ import { appUrl, encryptionKey, googlePubSubTopic } from "@/lib/env";
 import type { ApiWebhook, StoreBillingItem, StoreProduct, StoreProductSync } from "@/lib/data/types";
 import { REPLACED, webhookStateText, webhookUrl } from "@/lib/hosted/api-webhooks";
 import { richText } from "@/i18n/rich";
-import { localePath } from "@/i18n/paths";
+import { ourPages } from "@/lib/agencies/current";
+import { pagesText } from "@/components/pages-text";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { appPlan, effectivePlans } from "@/lib/entitlements";
 import { plansIn } from "@/lib/marketing-lang";
@@ -258,7 +259,7 @@ export default async function InAppPurchasesPage() {
         )}
       </Section>
       {products.length > 0 && keys.apple ? <Notice icon="info">{t("inapp.appleReview")}</Notice> : null}
-      {source === "own_api" ? <ForYourDeveloper text={{ t, k, date }} apiBaseUrl={app.apiBaseUrl ?? ""} billingUrl={billingBaseUrl(appUrl(), app.id)} guide={localePath(lang, "/docs/my-own-api") + "#sell-in-the-app"} notices={notices} /> : null}
+      {source === "own_api" ? <ForYourDeveloper text={{ t, k, date }} apiBaseUrl={app.apiBaseUrl ?? ""} billingUrl={billingBaseUrl(appUrl(), app.id)} guide={(await ourPages(lang))("/docs/my-own-api#sell-in-the-app")} notices={notices} /> : null}
     </div>
   );
 }
@@ -417,13 +418,13 @@ function ListedItems({
 }
 
 /** 100.7 What the client's API answers for selling in the app, and the purchase notices it was sent. */
-function ForYourDeveloper({ text, apiBaseUrl, billingUrl, guide, notices }: { text: { t: T; k: K; date: DateText }; apiBaseUrl: string; billingUrl: string; guide: string; notices: ApiWebhook[] }) {
+function ForYourDeveloper({ text, apiBaseUrl, billingUrl, guide, notices }: { text: { t: T; k: K; date: DateText }; apiBaseUrl: string; billingUrl: string; guide: string | null; notices: ApiWebhook[] }) {
   const { t, k, date } = text;
   const failed = notices.filter((n) => n.status === "failed" && n.lastError !== REPLACED).length;
   const config = `"store_billing": { "base_url": "${billingUrl}", "session": "access_token" }`; // i18n-ok: code
   const course = `"purchase": { "action": "store", "store_product_id": "course_12" }`; // i18n-ok: code
   return (
-    <Section id="developer" title={t("inapp.developerTitle")} titleId="h-inapp-developer" description={richText(t("inapp.developerHint"), { link: (chunk) => <Link href={guide}>{chunk}</Link> })}>
+    <Section id="developer" title={t("inapp.developerTitle")} titleId="h-inapp-developer" description={pagesText(t("inapp.developerHint"), { link: guide })}>
       <div className="flex flex-col gap-4">
         {failed > 0 ? (
           <Notice tone="warn" icon="warning">

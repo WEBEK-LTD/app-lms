@@ -505,6 +505,20 @@ export interface StripeWebhookEndpoint {
   events: string[];
 }
 
+/**
+ * 291.15 Whether a signed event came as Stripe's "Thin" payload (a
+ * `v2.core.event`, offered beside "Snapshot" when an endpoint is added): it
+ * says what happened and where to read it, never the payment itself, which
+ * is what our endpoints read. Such an endpoint has to be added again with
+ * Snapshot (docs.stripe.com/event-destinations).
+ */
+export function thinStripeEvent(event: Record<string, unknown>): boolean {
+  return event.object === "v2.core.event";
+}
+
+/** 291.15 What a thin event is answered (400): Stripe shows it beside the event it couldn't deliver. */
+export const THIN_EVENT_REFUSED = { error: "thin_payload", message: "This endpoint sends Thin events, which don't hold the payment. Add it again in Stripe with the payload style Snapshot." } as const;
+
 /** The account's webhook endpoints in the key's mode (GET /v1/webhook_endpoints). */
 export async function listStripeWebhookEndpoints(keys: StripeKeys, options: Options = {}): Promise<StripeProbe<StripeWebhookEndpoint[]>> {
   const { status, json } = await call(keys, "GET", "/v1/webhook_endpoints?limit=100", undefined, options);

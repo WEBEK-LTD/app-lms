@@ -1943,7 +1943,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get whatsappInEgypt => 'داخل مصر';
 
   @override
-  String get whatsappOutsideEgypt => 'خارج مصر';
+  String get whatsappInTurkiye => 'داخل تركيا';
+
+  @override
+  String get whatsappInternational => 'باقي الدول';
 
   @override
   String get chat => 'المحادثات';

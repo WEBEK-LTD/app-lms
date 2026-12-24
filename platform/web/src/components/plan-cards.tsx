@@ -68,7 +68,7 @@ export function planLimitLinesFor(lang: Lang, plan: PlanInfo): { icon: IconName;
   const users = plan.limits.appUsers;
   const languages = plan.limits.languages;
   return [
-    { icon: "group", text: users === null ? m.unlimitedUsers : formatMessage(lang, m.upToUsers, { count: formatNumber(lang, users) }) },
+    { icon: "group", text: users === null ? m.unlimitedUsers : formatMessage(lang, m.upToUsers, { count: users }) },
     { icon: "language", text: languages === null ? m.allLanguages : formatMessage(lang, m.languages, { count: languages }) },
     { icon: "smartphone", text: hasFeature(plan, "ios") ? m.androidIos : m.android },
     { icon: "photo_library", text: formatMessage(lang, m.storage, { size: storageText(lang, plan.limits.storageGb) }) },

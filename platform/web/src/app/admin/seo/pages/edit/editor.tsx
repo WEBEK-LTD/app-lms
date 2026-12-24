@@ -315,12 +315,12 @@ export function PageEditor(props: EditorProps) {
             style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
           >
             <div className="flex items-center gap-2.5">
-              <span aria-hidden="true" className="flex size-7 shrink-0 items-center justify-center rounded-full border border-[#dadce0] bg-[#f1f3f4] text-[12px] font-bold text-[#202124]">
+              <span aria-hidden="true" className="flex size-7 shrink-0 items-center justify-center rounded-full border border-[#dadce0] bg-[#f1f3f4] text-[12px] font-bold text-[#202124] in-dark:border-[#3c4043] in-dark:bg-[#303134] in-dark:text-[#dadce0]">
                 {crumb.site.slice(0, 1).toUpperCase()}
               </span>
               <span className="flex min-w-0 flex-col leading-tight">
-                <span className="truncate text-[14px] text-[#202124]">{crumb.site}</span>
-                <span className="truncate text-[12px] text-[#4d5156]" dir="ltr">
+                <span className="truncate text-[14px] text-[#202124] in-dark:text-[#dadce0]">{crumb.site}</span>
+                <span className="truncate text-[12px] text-[#4d5156] in-dark:text-[#bfbfbf]" dir="ltr">
                   {[`https://${crumb.site}`, ...crumb.trail].join(" › ")}
                 </span>
               </span>
@@ -328,12 +328,12 @@ export function PageEditor(props: EditorProps) {
             <p
               dir={props.dir}
               lang={props.lang}
-              className={`m-0 mt-2 text-[#1a0dab] ${device === "mobile" ? "text-[16px] leading-[22px]" : "text-[20px] leading-[26px]"}`}
+              className={`m-0 mt-2 text-[#1a0dab] in-dark:text-[#99c3ff] ${device === "mobile" ? "text-[16px] leading-[22px]" : "text-[20px] leading-[26px]"}`}
               style={device === "mobile" ? { display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" } : undefined}
             >
               {device === "mobile" ? shownTitle : fittedTitle.text}
             </p>
-            <p dir={props.dir} lang={props.lang} className="m-0 mt-1 text-[14px] leading-[22px] text-[#4d5156]">
+            <p dir={props.dir} lang={props.lang} className="m-0 mt-1 text-[14px] leading-[22px] text-[#4d5156] in-dark:text-[#bfbfbf]">
               {fittedDescription.text}
             </p>
           </div>

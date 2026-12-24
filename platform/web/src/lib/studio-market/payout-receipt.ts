@@ -133,7 +133,7 @@ export function payoutReceiptFilename(payout: Pick<DesignerPayout, "id">): strin
   return `yallapp-payout-${payoutNumber(payout)}.pdf`;
 }
 
-export function payoutReceipt(input: { lang: Lang; payout: DesignerPayout; designer: Pick<TemplateDesigner, "name">; contact: ContactSetting; invoiceLines: string[] }): ReceiptDocument {
+export function payoutReceipt(input: { lang: Lang; payout: DesignerPayout; designer: Pick<TemplateDesigner, "name">; contact: ContactSetting; invoiceLines: string[]; /** 294.10 The designer's account's country. */ country?: string | null }): ReceiptDocument {
   const { lang, payout } = input;
   const w = WORDS[lang] ?? WORDS.en;
   const month = payoutMonth(payout.period, lang);
@@ -145,7 +145,8 @@ export function payoutReceipt(input: { lang: Lang; payout: DesignerPayout; desig
     numberLine: `${w.number} ${ltrSpan(number)}`,
     headerLines: payout.sentOn ? [`${w.date}: ${payoutDay(payout.sentOn, lang)}`] : [],
     status: { label: w.sent, tone: "paid" },
-    seller: yallappSeller(lang, input.contact, input.invoiceLines),
+    // 292.10 Who paid it on the day the bank sent it.
+    seller: yallappSeller(lang, input.contact, input.invoiceLines, payout.sentOn ?? new Date(), input.country),
     buyer: { label: w.paidTo, name: payout.payeeName, lines: [input.designer.name, payout.bankName, ltrSpan(payout.accountHint)] },
     facts: [
       [w.month, month],

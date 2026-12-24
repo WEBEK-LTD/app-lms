@@ -354,9 +354,10 @@ mobile/
   (`/shop/<app>/<product>`) to share.
 
 - Platform settings (`platform_settings`): the team sets Yallapp's contact
-  details (72: two WhatsApp numbers, one for customers in Egypt and one for
-  everywhere else, and the email, shown on every page, in the dashboard
-  and in email signatures; saving rebuilds the pages made ahead of time),
+  details (72 and 294: three WhatsApp numbers, for customers in Egypt, in
+  Türkiye and everywhere else, and the email, shown on every page, in the
+  dashboard and in email signatures; saving rebuilds the pages made ahead of
+  time),
   the sign-in code sender, the email server and Yallapp's own payment
   accounts on the admin's Settings pages (95.1: one page each, Payments,
   Email, Sign-in codes, Contact & publishing, Invoices, Store platforms,
@@ -812,7 +813,7 @@ mobile/
 - Coupons (`coupons`, `coupon_redemptions`, 11.6): a percentage or an
   amount per currency off a plan's card payment, limited to plans, billing
   periods, dates, uses in total and per client, or a first payment. The
-  client enters the code on the card payment form; the server works out the
+  client enters the code under the plans (296); the server works out the
   price from the plan and the coupon each time (never below iyzico's 1.00
   minimum) and charges that. A coupon for the whole price activates or
   extends the plan without iyzico, recorded as a paid payment of 0. Each
@@ -1053,9 +1054,9 @@ fingerprinting; reports show totals only.
   with `FLAG_SECURE` and can't tell). Academies see "Screenshots taken" per
   lesson (metric `screenshot`, key `lesson:<id>` or `other`). One invalid event fails the
   batch (400); events older than 7 days or 10 minutes ahead are skipped and
-  counted in `dropped`. The country comes from the request (`x-nf-geo` or
-  `x-country` on Netlify, or our proxy's `X-Yallapp-Client-Country` with its
-  secret); the IP is used only as a rate-limit key.
+  counted in `dropped`. The country comes from the request (`lib/geo.ts`,
+  under Phase 52: Netlify's, or our proxy's with its secret; "Unknown" when
+  nobody looked the visitor up); the IP is used only as a rate-limit key.
 - **Storage** (`lib/analytics`, migration `0035_analytics`).
   `analytics_events` keeps raw events for 90 days (72: 40 before), without
   the search text. `analytics_daily` (app, day, metric, key, label, value)
@@ -1146,26 +1147,37 @@ app owners sell to their own customers keeps each app's own currency.
   but no longer read (72). Edits from before
   Phase 52 named a currency: pounds stay the price, dollars become the
   shown dollar price, other currencies are dropped.
-- **The visitor's country** (`lib/geo.ts`), first that answers: our reverse
-  proxy's `X-Yallapp-Client-Country` (trusted only with
-  `X-Yallapp-Proxy-Secret`; the proxy looks the visitor up with
-  `mod_maxminddb`, because Netlify sees the proxy's own country), Netlify's
-  `x-nf-geo` (JSON, base64 or plain) and `x-country`, Cloudflare's
-  `cf-ipcountry` (if a Cloudflare zone is ever put in front), then the region
-  of the browser's preferred language (`Accept-Language: ar-EG`); none:
-  dollars. A signed-in client's account country (`clients.country`, saved
-  from the request at sign-up) comes before the request's
-  (`lib/billing/display.ts`). Spoofing a header only changes what is shown:
-  the charge is the same pounds.
+- **The visitor's country** (`lib/geo.ts`). Straight to Netlify: its
+  `x-nf-geo` (JSON, base64 or plain) and `x-country`, then Cloudflare's
+  `cf-ipcountry` (if a Cloudflare zone is ever put in front). Through our
+  reverse proxy, known by `X-Yallapp-Proxy-Secret` (Phase 294.8): its
+  `X-Yallapp-Client-Country`, which it looks up with `mod_maxminddb` (not on
+  the server yet: 52.8), else Netlify's `x-nf-geo` when that was about the
+  visitor, else unknown. Netlify goes by the first `X-Forwarded-For` address
+  (measured on the live site, 24 December 2026), so the lookup was about the
+  visitor when that is the address in the proxy's `X-Yallapp-Client-Ip`; of
+  the proxy itself it would say Finland for everyone. The region of the
+  browser's language (`Accept-Language: ar-EG`) counts only where there is no
+  proxy and no Netlify (`visitorCountry`). An account's country
+  (`clients.country`) is saved at sign-up: the request's, else the one of the
+  WhatsApp number given (`countryOfNumber` in `lib/account/country.ts`), else
+  none; it comes before the request's. A header a visitor makes up changes
+  only what they are shown themselves: no price depends on the country (291.2)
+  and no cached page reads it.
 - **Caching.** The pages with prices (`/`, `/pricing`, `/yallapp-studio`, the dashboard) are
   rendered per request (`dynamic = "force-dynamic"`, so Next.js sends
-  `Cache-Control: private, no-cache, no-store`): no CDN or proxy keeps a
-  copy, and the country is read on each request. As a second guard,
-  `next.config.ts` sends `Netlify-Vary: header=X-Yallapp-Client-Country|
-  X-Country|CF-IPCountry|Accept-Language,country=eg` on `/`, `/pricing` and `/yallapp-studio`
-  (`lib/geo-vary.ts`), so Netlify's cache, if turned on for them later,
-  keeps one copy per country. A plain `Vary` can't be added: Next.js
-  replaces it on app pages with its own. Static or ISR pages must never show
+  `Cache-Control: private, no-cache, no-store`): browsers and other proxies
+  keep no copy. Since Phase 268 Netlify's own cache keeps the public ones for
+  five minutes, with the other public pages made per request (`CACHED_PAGES`
+  in `lib/geo-vary.ts`): `next.config.ts` sends them with
+  `Netlify-CDN-Cache-Control` and with `Netlify-Vary: query=…,cookie=
+  yallapp_session|yallapp_manage`. So there is one copy for every country
+  (Phase 294.8; one each for Egypt, Türkiye and the rest before), and
+  signed-in people have their own: the prices are in dollars for everyone,
+  and the visitor's own currency and WhatsApp number are chosen in the
+  browser. A cached page must never read the visitor's country, or whoever
+  opened it first decides for everyone. A plain `Vary` can't
+  be added: Next.js replaces it on app pages with its own. Static or ISR pages must never show
   a price: a page that needs one reads `priceView` (which makes it dynamic)
   or shows prices from the client side.
 - **Payments.** `payPlanAction` works out the offer on the server (never from
@@ -1386,6 +1398,18 @@ dashboard.
   from the `emails` area. A template the team edited in Admin › Emails is
   one English text, sent in every language. Emails to the team and to the
   people using a client's app don't take a language.
+- **An agency's name in the words** (92.14). A client of a white-labelled
+  agency reads the agency's name where the texts say "Yallapp":
+  `dashboardText()` finds the brand (`currentBrand()`, from the account the
+  page has already loaded) and every text comes out in it
+  (`lib/agencies/words.ts`: the name after "a" or "an", Turkish endings,
+  Arabic letters joined to it). A new text that names Yallapp needs nothing
+  while it stays true with an agency's name in it; one that doesn't goes in
+  `src/i18n/dashboard/white-label.ts`, as a text that keeps our name or with
+  words of its own. A text from elsewhere (the website's lists, the
+  database) goes through `brandText`; a page beside the dashboard's and
+  Studio's layouts takes its title from `pageHead`, which also leaves our
+  website's description, link preview and installable app out.
 
 ## The Owner API: Yallapp Business (Phase 58)
 
@@ -1953,20 +1977,25 @@ download.
   drawing order in the PDF's text map, so readers that copy or search the
   text get them in reading order.
 - **What it says** (`lib/receipts/build.ts`, words in
-  `lib/receipts/words.ts`): the seller (Yallapp's name, "Cairo, Egypt", the
-  website and the contact details of Admin › Settings, plus the lines the
-  team writes in Settings › Invoices, the `invoice` platform setting; a
+  `lib/receipts/words.ts`): the seller (Yallapp's name, the company that
+  runs it with its number and registered office (`lib/company.ts`), the
+  lines the team adds in Settings › Invoices, the `invoice` platform
+  setting, the website and the contact details of Admin › Settings; a
   business's app name, support email and WhatsApp), the buyer, the number
   (`YA-…`, the order's, `D-…`), the date and time in the app's time zone
   (`appZone`), the items, subtotal, shipping or delivery fee, a coupon, the
   total, refunds and the status, the provider and its reference, and the
   dollar price a client saw. Amounts are written as on the dashboard
   (`formatAmount` for Yallapp's prices, `formatCents` for a business's). No
-  tax lines and no registration details that aren't set. Yallapp's receipts
-  follow the client's language (`users.language`; the dashboard's language
-  for its own download); a business's follow the `lang` asked for when the
-  app has it, else the app's main language (a customer's own language isn't
-  kept with an order).
+  tax lines and no registration details that aren't set. A receipt is made
+  again at each download, so Yallapp's keep the seller of their own date
+  (`companyOn` in `lib/company.ts`): the company from the UTC day
+  `LEGAL_COMPANY_SINCE` on, and "Cairo, Egypt", as they said then, for a
+  payment or a designer's payout before it. Yallapp's receipts follow the
+  client's language (`users.language`; the dashboard's language for its own
+  download); a business's follow the `lang` asked for when the app has it,
+  else the app's main language (a customer's own language isn't kept with
+  an order).
 - **Who may download** (`lib/receipts/service.ts`, each answer
   `application/pdf`, `attachment`, `private, no-store`): the dashboard's
   `/dashboard/license/receipts/<id>/pdf` gives only the account's own paid
@@ -2039,25 +2068,42 @@ download.
   pending for less than an hour) in all and for the client, and saves the
   use with its payment in the same transaction, or nothing.
 
-## Two support numbers, no marketplace, the video sites' own players and analytics kept by plan (Phase 72)
+## The support numbers, no marketplace, the video sites' own players and analytics kept by plan (Phase 72)
 
-- **Two WhatsApp numbers** (`lib/contact-lines.ts`, `lib/contact.ts`). The
-  contact setting has `whatsapp` (customers outside Egypt, and wherever the
-  country isn't known) and `whatsappEgypt` (a setting saved before has none:
-  the default, +20 104 256 0010). Where there's room both show with their
-  labels (the footer's contact column, the Contact page, the legal pages'
-  `{{contact_whatsapp_egypt}}` and `{{contact_whatsapp}}`, emails'
-  `{{yallapp_whatsapp}}`, Yallapp Business's help screen, the JSON-LD
-  `contactPoint`s with `areaServed`). Where one fits, the number follows the
-  visitor's country as Phase 52 finds it: `getVisitorContact()` on pages
-  rendered per request (a signed-in client's account country, then the
-  request's), and on pages built ahead of time the `WhatsAppLink` client
-  component renders the international number and switches to Egypt's in a
-  browser in Cairo's time zone or with an Egyptian language region, so those
-  pages stay static. The Owner API's `links.support_whatsapp` follows the
-  account's country and `support_whatsapp_egypt` and
-  `support_whatsapp_international` carry both. Demo apps keep one support
-  number (the international one), as the apps show one.
+- **Three WhatsApp numbers** (`lib/contact-lines.ts`, `lib/contact.ts`;
+  Phase 72's two, and Phase 294's own for Türkiye). The contact setting has
+  `whatsappEgypt` (+20 104 256 0010 until saved), `whatsappTurkiye`
+  (+90 541 847 79 76 until saved) and `whatsapp` for every other country and
+  wherever the country isn't known (+1 623 887 5265 until saved). A setting
+  saved before a number existed gets that number's default; one from before
+  Phase 294 that still has the old number for everywhere outside Egypt gets
+  the new international one too, with no change to the database, and once
+  the form is saved again it is what the team wrote. Where there's room all
+  three show with where each is for, the page's language's own country first,
+  or the account's own where it's known (294.10, `regionOrder`: receipts, the
+  emails to an account's owner, Yallapp Business's help screen)
+  (`whatsappList`: the footer's contact column, the Contact page; the legal
+  pages' `{{contact_whatsapp}}`, `{{contact_whatsapp_turkiye}}` and
+  `{{contact_whatsapp_egypt}}`, emails' `{{yallapp_whatsapp}}`, receipts,
+  Yallapp Business's help screen, the JSON-LD `contactPoint`s with
+  `areaServed`). Where one fits, a public page leaves it to the browser
+  (294.8): the `WhatsAppLink` client component renders the international
+  number and switches once the page has loaded, by the time zone
+  (`browserRegion`): Cairo's is Egypt's number, Istanbul's Türkiye's, any
+  other place's the international one, whatever the browser's language; only
+  a browser whose time zone doesn't say where it is (`UTC`, `Etc/…`) goes by
+  its language's region (294.9). So every button of a page opens the same
+  number, static pages stay static and Netlify keeps one copy of the others.
+  The signed-in pages (the dashboard, Studio's console, the designers' and
+  agencies' areas) and Yallapp's own card use `getVisitorContact()`: the
+  account's country, then the request's, then the country of the account's
+  own WhatsApp number. The Owner API's
+  `links.support_whatsapp` follows the account's country (or its number's), and
+  `support_whatsapp_egypt`, `support_whatsapp_turkiye` and
+  `support_whatsapp_international` carry them all. Demo apps keep one
+  support number (the international one), as the apps show one. The WABEK
+  number that sends sign-in codes and team alerts is another matter: it is
+  not a contact number and isn't set here.
 - **No marketplace.** Yallapp never collects payments for its clients:
   every shop, academy, event, gym or charity takes payments in its own
   provider account. `checkoutAccount` returns only the shop's own account
@@ -2172,8 +2218,9 @@ download.
   line on the License page ("Prices for Egypt", or for where they are when
   it isn't set). Countries are the ISO codes `libphonenumber-js` knows,
   named in the dashboard's language with `Intl.DisplayNames`. It feeds
-  `priceView` (pounds or dollars), `getVisitorContact` (the WhatsApp number)
-  and the receipts' time zone, as before.
+  `getVisitorContact` (the WhatsApp number), which of our numbers comes first
+  in receipts and emails (294.10) and the receipts' time zone; no longer the
+  prices, in dollars for every country since 291.2.
 
 ## The license key belongs to WordPress apps (Phase 75)
 
@@ -2659,7 +2706,8 @@ phones that allow announcements, with `link` and `image_url` in the data
 (FCM `notification.image`, Push Kit `android.notification.image`; iPhones
 show the picture in the inbox). `campaign_sends` keeps each send's people,
 phones reached and missed (targets minus accepted); opens are the app's
-`push_open` analytics by notification ID, counted each night. Sends count
+`push_open` analytics by notification ID, counted each night and when a
+page that shows them opens. Sends count
 in the hourly limit of 10 with the app's other notifications; nothing goes
 out once the plan has ended (68). The frequent job sends the due ones,
 each taken by one run (a conditional update); a weekly one is set to the
@@ -4192,7 +4240,12 @@ Where the documentation lives, for whoever brings it up to date next:
   and Delivery & offers' `delivery-and-offers` (131.54).
 - **The developer docs**: `src/content/docs-developer.ts` (the `my-own-api`
   guide) and `/developers`, made from `docs/api/openapi.yaml` through
-  `src/content/api-reference.json`.
+  `src/content/api-reference.json`. The page and the contract developers
+  download (`public/developers/openapi.yaml`, made by
+  `lib/public-contract.ts`) leave out what only the team has: the phases of
+  the roadmap and its own files (293.9). After a change of the contract,
+  `UPDATE_API_REFERENCE=1 npx vitest run tests/unit/api-reference.test.ts`
+  writes both; the tests fail until it has.
 - **Studio's articles**: `studio-elements` (every element of
   `lib/studio/elements.ts` and the inspector), `studio-premium-elements`
   (the photo-first elements, the premium library, the maps' looks, the live
@@ -4202,7 +4255,9 @@ Where the documentation lives, for whoever brings it up to date next:
   and photos in black and white), `studio-templates` (`lib/studio/sections.ts`,
   `lib/studio/premium-designs.ts` with its seven whole designs,
   `lib/studio/premium-landings.ts` with every landing, the demos, their
-  Signature looks (`lib/studio/demo-designs/`) and /start). A look's home picture is
+  Signature looks (`lib/studio/demo-designs/`) and /start, which shows every
+  template for a whole app under the demo it goes with, read from the registry:
+  `lib/demo/start-templates.ts`, 295). A look's home picture is
   `public/screens/<demo's address>-sig-<a|b>-home.png`; the look B ones are
   in `APP_SCREENS` with their words in the three languages.
 - **Elsewhere**: `docs/*.md`, the plugin's `wp-plugin/yallapp/readme.txt`,

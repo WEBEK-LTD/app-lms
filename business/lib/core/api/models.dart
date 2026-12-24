@@ -145,6 +145,7 @@ class MeLinks {
     required this.dashboard,
     this.supportWhatsapp,
     this.supportWhatsappEgypt,
+    this.supportWhatsappTurkiye,
     this.supportWhatsappInternational,
     this.supportEmail,
   });
@@ -153,6 +154,7 @@ class MeLinks {
     dashboard: str(json, 'dashboard'),
     supportWhatsapp: optStr(json, 'support_whatsapp'),
     supportWhatsappEgypt: optStr(json, 'support_whatsapp_egypt'),
+    supportWhatsappTurkiye: optStr(json, 'support_whatsapp_turkiye'),
     supportWhatsappInternational: optStr(
       json,
       'support_whatsapp_international',
@@ -163,17 +165,19 @@ class MeLinks {
   final String dashboard;
 
   /// Yallapp's WhatsApp for the account's country (72: Egypt's number in
-  /// Egypt, else the international one).
+  /// Egypt, 294 Türkiye's in Türkiye, else the international one): one of
+  /// the three below, listed first on the help screen (294.10).
   final String? supportWhatsapp;
 
-  /// 72 Both numbers, shown with their labels on the help screen; null on
-  /// older servers.
+  /// 72 The numbers, shown with their labels on the help screen; null on
+  /// older servers (294 Türkiye's on ones before it had its own).
   final String? supportWhatsappEgypt;
+  final String? supportWhatsappTurkiye;
   final String? supportWhatsappInternational;
   final String? supportEmail;
 
-  /// 72 Both numbers are known: the help screen lists each with its label.
-  bool get bothWhatsapp =>
+  /// 72 The numbers are known: the help screen lists each with its label.
+  bool get allWhatsapp =>
       supportWhatsappEgypt != null && supportWhatsappInternational != null;
 }
 

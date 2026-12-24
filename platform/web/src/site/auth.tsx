@@ -14,6 +14,7 @@ import { checkResetToken } from "@/lib/auth/reset";
 import { getStore } from "@/lib/data";
 import { brandOfRequest } from "@/lib/agencies/address";
 import type { ClientBrand } from "@/lib/agencies/brand";
+import { brandHead } from "@/lib/agencies/head";
 import { agencyAddressDomain } from "@/lib/env";
 import { trustedForwardedHost } from "@/lib/forwarded-host";
 import { NO_INDEX } from "@/lib/seo";
@@ -39,11 +40,11 @@ async function addressBrand(): Promise<ClientBrand | null> {
   return brandOfRequest(await getStore(), requested, agencyAddressDomain()).catch(() => null);
 }
 
-/** 92.9 authMetadata, with the agency's name on the tab at its address. */
+/** 92.9 authMetadata, with the agency's name on the tab at its address, 92.14 its icon, and nothing of our website: no description, link preview or address of ours. */
 export async function brandedAuthMetadata(lang: Lang, page: "signIn" | "forgot" | "reset" | "code", path: string): Promise<Metadata> {
   const metadata = authMetadata(lang, page, path);
   const brand = await addressBrand();
-  return brand ? { ...metadata, title: { absolute: `${String(metadata.title)} · ${brand.name}` } } : metadata;
+  return brand ? { ...metadata, ...brandHead({ brand }), alternates: null, title: { absolute: `${String(metadata.title)} · ${brand.name}` } } : metadata;
 }
 
 function Back({ lang, href, label }: { lang: Lang; href: string; label: string }) {
@@ -81,8 +82,8 @@ export async function SignUpPage({ lang }: { lang: Lang }) {
     { title: m.next3Title, text: m.next3Text },
   ];
   return (
+    // 292.11 With the small footer too: who runs Yallapp, where the account is made. An agency's address never serves this page (host-pages.ts).
     <AuthShell
-      footer={false}
       lang={lang}
       aside={
         <span className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px] text-muted">

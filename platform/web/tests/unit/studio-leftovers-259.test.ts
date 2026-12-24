@@ -14,7 +14,7 @@ import { designPages, type DesignFile } from "@/lib/studio/design-file";
 import { applyWholeDesign } from "@/lib/studio/designs";
 import { mayDeleteOwn } from "@/lib/studio/own-designs";
 import { sampleEntries } from "@/lib/studio/sample-entries";
-import { houseDesign, houseLooks } from "@/lib/studio-market/house";
+import { houseDesign, houseTemplates } from "@/lib/studio-market/house";
 import { NOW } from "./helpers";
 
 /** 259 The Studio review's leftovers, checked here (the editor's own in studio-editor-259.test.ts). */
@@ -84,15 +84,15 @@ describe("259 the header's menu button opens one of the draft's pages", () => {
 
   it("every house design passes the checker with it, its menu page among its pages", () => {
     let menus = 0;
-    for (const { demo, look } of houseLooks()) {
-      const made = houseDesign(demo, look, "https://yallapp.test");
-      expect(made, `${demo} ${look}`).not.toBeNull();
+    for (const t of houseTemplates()) {
+      const made = houseDesign(t, "https://yallapp.test");
+      expect(made, t.id).not.toBeNull();
       const slugs = new Set(made!.file.pages.map((p) => p.slug));
       for (const p of made!.file.pages) {
         const menu = p.studio.header?.menu_page;
         if (!menu) continue;
         menus += 1;
-        expect(slugs, `${demo} ${look} ${p.slug}`).toContain(menu);
+        expect(slugs, `${t.id} ${p.slug}`).toContain(menu);
       }
     }
     expect(menus).toBeGreaterThanOrEqual(29);

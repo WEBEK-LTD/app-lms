@@ -1,24 +1,25 @@
-Copyright (c) 2026 Webek LTD. All rights reserved.
+Copyright (c) 2026 YALLAPP LTD. All rights reserved.
 
 PROPRIETARY SOURCE CODE NOTICE
 
 1. Ownership
 
-   The original source code, documentation, designs and other materials in
-   this repository that were created by or for Webek LTD (the "Webek
-   Materials") are the property of Webek LTD and are protected by copyright
-   and other intellectual property laws. Yallapp is a product of Webek LTD.
+   Yallapp's original source code, documentation, designs and other
+   materials in this repository (the "Yallapp Materials") are the property of
+   YALLAPP LTD and are protected by copyright and other intellectual property
+   laws. Yallapp is a product of YALLAPP LTD, a company registered in England
+   and Wales (company number 17652807).
 
 2. No licence granted
 
    This repository is publicly visible so that its contents can be viewed.
    Public visibility does not grant any licence or other right, express or
-   implied, in the Webek Materials, beyond what the hosting service's terms
+   implied, in the Yallapp Materials, beyond what the hosting service's terms
    require for public repositories (for example, viewing them and forking
    them on GitHub). Except as set out in sections 4 and 5, no one may, without
-   the prior written permission of Webek LTD:
+   the prior written permission of YALLAPP LTD:
 
-   (a) copy, reproduce or download the Webek Materials for any use;
+   (a) copy, reproduce or download the Yallapp Materials for any use;
    (b) modify, adapt, translate or create derivative works of them;
    (c) distribute, publish, sublicense, sell, rent or otherwise make them
        available to anyone;
@@ -27,18 +28,18 @@ PROPRIETARY SOURCE CODE NOTICE
        person, company or project;
    (e) incorporate them into any other software or product; or
    (f) present them, or any part of them, as the work or property of anyone
-       other than Webek LTD.
+       other than YALLAPP LTD.
 
-   All rights not expressly granted in writing by Webek LTD are reserved.
+   All rights not expressly granted in writing by YALLAPP LTD are reserved.
 
 3. Permission requests
 
-   To ask for permission or a licence, contact Webek LTD:
+   To ask for permission or a licence, contact YALLAPP LTD:
 
-   Email:   info@webek.org
-   Website: https://webek.org
+   Email:   info@yallapp.com.tr
+   Website: https://yallapp.com.tr
 
-   Permission is valid only if it is given in writing by Webek LTD.
+   Permission is valid only if it is given in writing by YALLAPP LTD.
 
 4. The Yallapp WordPress plugin and Yallapp customers
 
@@ -52,7 +53,7 @@ PROPRIETARY SOURCE CODE NOTICE
 5. Third-party components
 
    This repository also contains, refers to or is built with components that
-   Webek LTD does not own, including software packages installed through npm,
+   YALLAPP LTD does not own, including software packages installed through npm,
    pub, Composer and Bundler, fonts (with their licences, for example the SIL
    Open Font License files next to them), Google Material Symbols, the Apple
    root certificate used to check App Store data, and generated bundles that
@@ -64,6 +65,6 @@ PROPRIETARY SOURCE CODE NOTICE
 
 6. No warranty
 
-   The Webek Materials are made visible "as is", without warranty of any
-   kind. To the extent the law allows, Webek LTD is not liable for any use of
+   The Yallapp Materials are made visible "as is", without warranty of any
+   kind. To the extent the law allows, YALLAPP LTD is not liable for any use of
    them.

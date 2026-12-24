@@ -83,12 +83,19 @@ These are the parts on our servers and consoles.
       first, then live (staging and live keys differ).
 - [ ] **Settings › Yallapp's Fawaterk account:** the API key with
       **Staging key** on, then **Test connection**.
-- [ ] **Settings › Yallapp's plan payments (Phase 52):** the gateway for
-      Yallapp's own plans and add-ons is **Kashier** unless changed here;
-      everyone is charged in Egyptian pounds. Enter **EGP for 1 US dollar**
-      (the exchange rate that turns pound prices into the dollar prices shown
-      outside Egypt) and review it when the pound moves. Leave it empty only
-      if every plan has its own dollar price.
+- [ ] **Settings › Yallapp's Stripe account and PayPal account (Phase 291):**
+      follow the numbered steps on the page: each lists what to choose in
+      Stripe or PayPal, with the address and the events ready to copy (in
+      Stripe: **Your account**, the payload style **Snapshot**, a **Webhook
+      endpoint**). Save the keys with the webhook's signing secret or ID, then
+      **Test connection**: it says whether anything is missing there.
+- [ ] **Settings › Yallapp's plan payments (Phases 52 and 291):** tick the ways
+      clients choose from: card through Stripe and PayPal (in US dollars), or
+      Kashier, Fawaterk or iyzico; until it's saved, **Kashier** alone. Enter
+      **EGP for 1 US dollar** if a price is saved in pounds only: it gives that
+      price its dollars, for everyone. Left empty, the day's rate is used
+      (Settings › Currencies), and those dollars move with the pound; a price
+      with its own dollars never changes.
 - [ ] **Kashier and Fawaterk test payments, before going live:** with test
       keys, pay a plan and a shop order with their test cards and check that
       each is confirmed (the plan activates, the order shows on **Orders**).
@@ -109,14 +116,15 @@ These are the parts on our servers and consoles.
       (`/api/pay/kashier/…` and `/api/pay/fawaterk/…`). If Fawaterk's
       dashboard asks for a webhook address, leave it empty: each invoice
       carries its own, and the customer's return confirms the payment too.
-- [ ] **Settings › Contact (Phase 72):** the two WhatsApp numbers (outside
-      Egypt: +90 544 673 19 42; in Egypt: +20 104 256 0010, the default until
-      saved) and the email shown on the website, the dashboard and emails.
-      Open the form and save once so both numbers are stored. If the team
-      edited the Terms, Privacy or Refund pages in **Website content**, add
-      the Egyptian number there too ({{contact_whatsapp_egypt}}) and the
-      new payments paragraph of the Terms (each business uses its own
-      payment provider account; Yallapp isn't a party to those sales).
+- [ ] **Settings › Contact (Phases 72 and 294):** the three WhatsApp numbers
+      (international: +1 623 887 5265; in Türkiye: +90 541 847 79 76; in
+      Egypt: +20 104 256 0010, the defaults until saved) and the email shown
+      on the website, the dashboard and emails. If the team edited the Terms,
+      Privacy or Refund pages in **Website content**, add the Egyptian and
+      Turkish numbers there too ({{contact_whatsapp_egypt}},
+      {{contact_whatsapp_turkiye}}) and the new payments paragraph of the
+      Terms (each business uses its own payment provider account; Yallapp
+      isn't a party to those sales).
 - [ ] **No marketplace (Phase 72):** shops that sold through Yallapp's
       account now take no payments until they add their own keys on their
       Products page: tell them. Release and refund the marketplace orders
@@ -400,13 +408,18 @@ Nothing to set on Netlify: the preview is served from the site's own files
       plan payments, then Plans), as in section 2.
 - [ ] **The visitor's country through the reverse proxy:** install
       `mod_maxminddb` and the GeoLite2 Country database (with `geoipupdate`)
-      on the server, reinstall `platform/web/deploy/apache-proxy.conf`, and
-      check that a visit from Egypt shows pounds and one from elsewhere
-      dollars. Until then the proxy sends no country and prices follow the
-      browser's language region (Arabic set to Egypt shows pounds), else
-      dollars.
+      on the server and reinstall `platform/web/deploy/apache-proxy.conf`
+      (what is there on 24 December 2026 sends no country, and lets a
+      visitor's own country header through). Then check that a new event from
+      a phone in Egypt counts for Egypt in Dashboard › Analytics › Countries.
+      Nothing on the website waits for it: prices are in dollars for everyone
+      (291.2) and the public pages pick the WhatsApp number in the browser
+      (294.8). Until then the country in analytics and on new accounts is
+      Netlify's when it looked up the visitor, else "Unknown" (a new account
+      then takes its WhatsApp number's).
 - [ ] Clients who signed up before Phase 52 have no country saved: their
-      dashboard follows the request's country like a visitor's.
+      dashboard's WhatsApp number follows the request's country, then (294.8)
+      their own WhatsApp number's.
 
 ## 7i. Plugin 0.4.3 (Phases 47 to 53)
 
@@ -993,11 +1006,21 @@ stores under the same accounts as Yallapp Business, through the workflow
 
 - [ ] No migration. Deploy as usual: PDFKit is installed from
       `package.json` and the fonts are already in `src/app/fonts/og`.
-- [ ] **Admin › Settings › Invoices**: if Yallapp's receipts should show the
-      company's legal details, write them there, one per line (legal name,
-      address, tax or registration number), exactly as registered. Until
-      then they show "Yallapp", "Cairo, Egypt", the website and the contact
-      details of the same page. Nothing else is printed about the company.
+- [ ] Yallapp's receipts show the company that runs it, its number and its
+      registered office on their own (`src/lib/company.ts`, Phase 292), with
+      the website and the contact details of Admin › Settings. In
+      **Admin › Settings › Invoices** write only what should appear besides,
+      one per line, such as a VAT number once the company has one: a line
+      there shows on every receipt, the earlier payments' too.
+- [ ] The day the company takes over is 24 December 2026, on the legal pages
+      and in `LEGAL_COMPANY_SINCE` (`src/lib/company.ts`): receipts of
+      payments before it keep "Cairo, Egypt". If this goes live on a later
+      day, change that constant and the dates of the legal pages together
+      (`LEGAL_UPDATED` in `src/content/legal.ts`, `updated` in
+      `src/content/ar/legal.ts` and `src/content/tr/legal.ts`, and
+      `src/components/community/site/privacy-words.ts`), then run
+      `node scripts/legal-history.mjs`; `phase292-company.test.ts` fails
+      while they differ. Once live, the day stays as it is.
 - [ ] Decide with the accountant whether these receipts are enough or a
       tax invoice is needed (Egypt's e-receipt, Turkey's e-Arşiv): they
       have no tax lines (ROADMAP 71.10).

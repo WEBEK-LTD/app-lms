@@ -144,22 +144,32 @@ void main() {
     );
   });
 
-  test('72 the help links: both WhatsApp numbers, or the one an older server sends', () {
-    final both = MeLinks.fromJson({
+  test('72, 294 the help links: the WhatsApp numbers, or the ones an older server sends', () {
+    final all = MeLinks.fromJson({
       'dashboard': 'https://yallapp.com.tr/dashboard',
       'support_whatsapp': 'https://wa.me/201042560010',
       'support_whatsapp_egypt': 'https://wa.me/201042560010',
-      'support_whatsapp_international': 'https://wa.me/905446731942',
+      'support_whatsapp_turkiye': 'https://wa.me/905418477976',
+      'support_whatsapp_international': 'https://wa.me/16238875265',
       'support_email': 'info@yallapp.com.tr',
     });
-    expect(both.bothWhatsapp, isTrue);
-    expect(both.supportWhatsappEgypt, 'https://wa.me/201042560010');
-    expect(both.supportWhatsappInternational, 'https://wa.me/905446731942');
+    expect(all.allWhatsapp, isTrue);
+    expect(all.supportWhatsappEgypt, 'https://wa.me/201042560010');
+    expect(all.supportWhatsappTurkiye, 'https://wa.me/905418477976');
+    expect(all.supportWhatsappInternational, 'https://wa.me/16238875265');
+    // A server from before Türkiye had its own number: the other two.
+    final two = MeLinks.fromJson({
+      'dashboard': 'https://yallapp.com.tr/dashboard',
+      'support_whatsapp_egypt': 'https://wa.me/201042560010',
+      'support_whatsapp_international': 'https://wa.me/16238875265',
+    });
+    expect(two.allWhatsapp, isTrue);
+    expect(two.supportWhatsappTurkiye, isNull);
     final older = MeLinks.fromJson({
       'dashboard': 'https://yallapp.com.tr/dashboard',
-      'support_whatsapp': 'https://wa.me/905446731942',
+      'support_whatsapp': 'https://wa.me/16238875265',
     });
-    expect(older.bothWhatsapp, isFalse);
-    expect(older.supportWhatsapp, 'https://wa.me/905446731942');
+    expect(older.allWhatsapp, isFalse);
+    expect(older.supportWhatsapp, 'https://wa.me/16238875265');
   });
 }
