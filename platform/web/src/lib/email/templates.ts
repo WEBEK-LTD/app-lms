@@ -938,12 +938,12 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
       { name: "amount", description: "What the renewal charges, with its currency", sample: "$290" },
       { name: "renew_date", description: "The day it is charged", sample: "29 Dec 2026" },
       { name: "provider", description: "Who charges it: Stripe or PayPal", sample: "Stripe" },
-      { name: "plan_url", description: "The app's Plan page, where the renewal is stopped or the card changed", sample: "https://yallapp.com.tr/dashboard/license" },
+      { name: "plan_url", description: "The app's Plan page, where the subscription is cancelled or the card changed", sample: "https://yallapp.com.tr/dashboard/license" },
     ],
     subject: "{{app_name}}: {{item}} renews on {{renew_date}}",
     body:
       "Hello {{name}},\n\n{{item}} of {{app_name}} renews on its own on {{renew_date}}: {{amount}} will be charged through {{provider}}. There's nothing to do to keep it.\n\n" +
-      "To stop the renewal or change the card, before that day: {{plan_url}}" +
+      "To cancel it or change the card, before that day: {{plan_url}}" +
       SIGNATURE,
   },
   {

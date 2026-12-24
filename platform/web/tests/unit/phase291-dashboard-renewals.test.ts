@@ -188,6 +188,18 @@ const words = (markup: string) =>
 /** The rows of the Plan page's renewals: their state with their words and links. */
 const renewalRowsIn = (markup: string) =>
   [...markup.matchAll(/<li data-renewal="(\w+)"[\s\S]*?<\/li>/g)].map((m) => ({ state: m[1], text: words(m[0]), links: [...m[0].matchAll(/href="([^"]+)"/g)].map((l) => l[1]!.replaceAll("&amp;", "&")) }));
+/** 298 The plan's own subscription at the top of the Plan page: how it stands, its words, its links and its buttons' forms. */
+const planLineIn = (markup: string) => {
+  const from = markup.indexOf('<div id="subscription"');
+  if (from < 0) return null;
+  // To its own closing tag.
+  let depth = 0;
+  const end = [...markup.slice(from).matchAll(/<(\/?)div\b[^>]*>/g)].find((m) => (depth += m[1] ? -1 : 1) === 0)!;
+  const line = markup.slice(from, from + end.index);
+  // The confirmation is in a dialog, closed.
+  const shown = line.replace(/<dialog[\s\S]*?<\/dialog>/g, " ");
+  return { state: /data-plan-subscription="(\w+)"/.exec(line)![1], text: words(shown), links: [...shown.matchAll(/href="([^"]+)"/g)].map((l) => l[1]!.replaceAll("&amp;", "&")), asks: words([...line.matchAll(/<dialog[\s\S]*?<\/dialog>/g)].map((m) => m[0]).join(" ")) };
+};
 const callouts = (markup: string) => [...markup.matchAll(/<div role="(?:status|alert)"[\s\S]*?<\/div>/g)].map((m) => words(m[0]));
 
 beforeEach(() => {
@@ -319,9 +331,12 @@ describe("291.12 a lower plan without paying now", () => {
     expect(words(page)).toContain("Moving to Growth on 4 Nov 2026. It isn't paid yet: pay for Growth by that day, or the app pauses then until you do.");
     expect(page).toContain('href="/dashboard/license?plan=growth#renew"');
 
-    // Keeping Pro doesn't start its renewal again.
+    // Keeping Pro doesn't start its renewal again: 298 the client brings its subscription back.
+    expect(planLineIn(page)).toBeNull();
     expect(await redirectOf(() => cancelScheduledPlanAction(form({ appId: app.id })))).toBe("/dashboard/license?plan_change=kept#change-plan");
-    expect(callouts(await html(LicensePage as never, { plan_change: "kept" }))).toEqual(["Nour stays on Pro, but it doesn't renew on its own any more: pay for Pro by 4 Nov 2026, or the app pauses then until you do."]);
+    const kept = await html(LicensePage as never, { plan_change: "kept" });
+    expect(callouts(kept)).toEqual(["Nour stays on Pro. Its renewal stopped when you chose the other plan: bring the subscription back to go on after 4 Nov 2026."]);
+    expect(planLineIn(kept)).toMatchObject({ state: "stopped", text: expect.stringContaining("Bring the subscription back") });
   });
 
   it("a PayPal renewal is over at once there, and the plan runs to its own end all the same", async () => {
@@ -348,7 +363,7 @@ describe("291.12 a lower plan without paying now", () => {
     expect(await down("growth")).toBe("/dashboard/license?plan_change=scheduled_stopped#change-plan");
     expect(await licenseNow()).toMatchObject({ nextPlan: "growth" });
     expect(await store.getYallappSubscription(sub.id)).toMatchObject({ cancelAtPeriodEnd: false, stopAskedAt: NOW });
-    expect(renewalRowsIn(await html(LicensePage as never)).map((r) => r.state)).toEqual(["stopping"]);
+    expect(planLineIn(await html(LicensePage as never))!.state).toBe("stopping");
   });
 
   it("a plan paid by hand: as before, nothing asked of a gateway", async () => {
@@ -595,30 +610,84 @@ describe("291.12 the Plan page's renewals", () => {
     const none = await html(LicensePage as never);
     expect(renewalRowsIn(none)).toEqual([]);
     expect(none).not.toContain("$99");
-    // Nothing renews it: paying is the page's main action.
-    expect(words(none)).toContain("Renew by card");
+    // Nothing renews it, and it ends in more than two weeks: nothing to cancel, and nobody is asked to renew.
+    expect(planLineIn(none)).toEqual({ state: "once", text: "It doesn't renew on its own: nothing more is charged, and there's nothing to cancel.", links: [], asks: "" });
+    expect(words(none)).not.toContain("Renew the plan");
+    expect(words(none)).toContain("Active until 4 Nov 2026");
+    expect(words(none)).toContain("Extend Pro");
 
     const own = subscription({ clientId: client.id, appId: app.id });
     await store.createYallappSubscription(own);
     const renews = await html(LicensePage as never);
-    expect(renewalRowsIn(renews)).toEqual([{ state: "renews", text: "The Pro plan Renews on 1 Nov 2026 ($40), through Stripe Change the card Stop renewing", links: [] }]);
-    expect(words(renews)).not.toContain("Renew by card");
-    expect(words(renews)).toContain("Your plan renews on its own, so there's nothing to pay now. A payment here takes that renewal's place.");
+    expect(renewalRowsIn(renews)).toEqual([]);
+    expect(planLineIn(renews)).toEqual({
+      state: "renews",
+      text: "It renews on its own, through Stripe, until you cancel it. Change the card Cancel subscription",
+      links: [],
+      asks: "Cancel the subscription? The Pro plan keeps working until 4 Nov 2026, and nothing more is charged. You can bring the subscription back with one press until 1 Nov 2026. Cancel subscription Keep the subscription",
+    });
+    expect(words(renews)).toContain("Renews on 1 Nov 2026 $40 / month");
+    for (const asked of ["Renew the plan", "Extend Pro", "Renew Pro"]) expect(words(renews), asked).not.toContain(asked);
+    expect(words(renews)).toContain("Change your plan Your plan renews on its own, so there's nothing to pay now. To change it, press another plan or period: its payment takes that renewal's place, and no days are lost.");
+    expect(words(renews)).toContain("Renews on its own on 1 Nov 2026: there's nothing to pay now.");
 
+    // Cancelled: the license's end, not the gateway's period (1 November), and the way back.
     await store.updateYallappSubscription(own.id, { cancelAtPeriodEnd: true });
     const stopped = await html(LicensePage as never, { renewal: "stopped" });
-    expect(callouts(stopped)).toEqual(["Done: it won't renew again, and runs to the end of what you paid for."]);
-    // The license's end, not the gateway's period (1 November).
-    expect(renewalRowsIn(stopped)).toEqual([{ state: "stopped", text: "The Pro plan Won't renew. It runs until 4 Nov 2026.", links: [] }]);
-    expect(words(stopped)).toContain("Renew by card");
+    expect(callouts(stopped)).toEqual(["Done: the subscription is cancelled. It won't renew again, and what you paid for runs to its end."]);
+    expect(renewalRowsIn(stopped)).toEqual([]);
+    expect(planLineIn(stopped)).toEqual({
+      state: "stopped",
+      text: "The subscription is cancelled: nothing more is charged, and the app pauses after 4 Nov 2026. Bringing it back charges nothing now: it renews on 1 Nov 2026 for $40. Bring the subscription back",
+      links: [],
+      asks: "",
+    });
+    expect(words(stopped)).toContain("Active until 4 Nov 2026");
+    expect(words(stopped)).not.toContain("Extend Pro");
+  });
+
+  it("298 asks to renew only in the last two weeks of a plan nothing renews, or once it ended", async () => {
+    const { store } = await ada({ activeUntil: days(14) });
+    const soon = await html(LicensePage as never);
+    expect(planLineIn(soon)).toEqual({
+      state: "once",
+      text: "It ends on 26 Oct 2026 and doesn't renew on its own. Renew it before then, or the app pauses. Renew the plan",
+      links: ["/dashboard/license?plan=pro#renew"],
+      asks: "",
+    });
+    await store.updateLicense((await licenseNow()).id, { expiresAt: days(-1) }, NOW);
+    const ended = await html(LicensePage as never);
+    expect(planLineIn(ended)).toBeNull();
+    expect(words(ended)).toContain("Renew the plan");
+    expect(words(ended)).toContain("Renew Pro");
+    // For life: nothing to say.
+    await store.updateLicense((await licenseNow()).id, { expiresAt: LIFETIME_END }, NOW);
+    expect(planLineIn(await html(LicensePage as never))).toBeNull();
+  });
+
+  it("298 one cancelled at PayPal is subscribed to again, as it can't be brought back", async () => {
+    const { store, client, app } = await ada();
+    const own = subscription({ clientId: client.id, appId: app.id, provider: "paypal", providerRef: "I-SUB1", customerRef: null });
+    await store.createYallappSubscription(own);
+    const renews = planLineIn(await html(LicensePage as never))!;
+    expect(renews.text).toBe("It renews on its own, through PayPal, until you cancel it. Cancel subscription");
+    expect(renews.asks).toContain("PayPal doesn't reopen a cancelled subscription: to go on after that, you subscribe again.");
+    await store.updateYallappSubscription(own.id, { cancelAtPeriodEnd: true, status: "canceled" });
+    expect(planLineIn(await html(LicensePage as never))).toEqual({
+      state: "stopped",
+      text: "The subscription is cancelled: nothing more is charged, and the app pauses after 4 Nov 2026. To go on after that, subscribe again: the new period starts when this one ends, so no days are lost. Subscribe again",
+      links: ["/dashboard/license?plan=pro&period=1#renew"],
+      asks: "",
+    });
   });
 
   it("a plan that ended although it renews on its own is paid as any other", async () => {
     const { store, client, app } = await ada({ activeUntil: days(-1) });
     await store.createYallappSubscription(subscription({ clientId: client.id, appId: app.id, currentPeriodEnd: days(-4) }));
     const page = await html(LicensePage as never);
-    expect(renewalRowsIn(page).map((r) => r.text)).toEqual(["The Pro plan Renews each period ($40), through Stripe Change the card Stop renewing"]);
-    expect(words(page)).toContain("Renew by card");
+    expect(planLineIn(page)).toMatchObject({ state: "renews", text: "Renews each period ($40), through Stripe Change the card Cancel subscription" });
+    expect(words(page)).toContain("Renew the plan");
+    expect(words(page)).toContain("Renew Pro");
     expect(words(page)).not.toContain("nothing to pay now");
   });
 
@@ -629,10 +698,11 @@ describe("291.12 the Plan page's renewals", () => {
     await store.createYallappSubscription(subscription({ clientId: client.id, appId: app.id, createdAt: days(-1), payUrl: "https://invoice.stripe.test/in_2", ...failed }));
     await store.createYallappSubscription(subscription({ clientId: client.id, appId: app.id, provider: "paypal", customerRef: null, createdAt: days(-2), ...failed }));
     await store.createYallappSubscription(subscription({ clientId: client.id, appId: app.id, provider: "paypal", customerRef: null, purpose: "addon", plan: null, appAddonId: "ad-1", createdAt: days(-3), ...failed }));
-    expect(renewalRowsIn(await html(LicensePage as never))).toEqual([
-      { state: "failed", text: "The Pro plan The last renewal didn't go through. Stripe tries again; pay it now to keep it. Pay now Change the card Stop renewing", links: ["https://invoice.stripe.test/in_2"] },
-      { state: "failed", text: "The Pro plan The last renewal didn't go through. Pay it now to keep it. Pay now Stop renewing", links: ["/dashboard/license?plan=pro&period=1#renew"] },
-      { state: "failed", text: "Add-ons The last renewal didn't go through. Pay it now to keep it. Pay now Stop renewing", links: ["/dashboard/addons?renew=ad-1#buy"] },
+    const page = await html(LicensePage as never);
+    expect(planLineIn(page)).toMatchObject({ state: "failed", text: "The last renewal didn't go through. Stripe tries again; pay it now to keep it. Pay now Change the card Cancel subscription", links: ["https://invoice.stripe.test/in_2"] });
+    expect(renewalRowsIn(page.replace(/<dialog[\s\S]*?<\/dialog>/g, " "))).toEqual([
+      { state: "failed", text: "The Pro plan The last renewal didn't go through. Pay it now to keep it. Pay now Cancel subscription", links: ["/dashboard/license?plan=pro&period=1#renew"] },
+      { state: "failed", text: "Add-ons The last renewal didn't go through. Pay it now to keep it. Pay now Cancel subscription", links: ["/dashboard/addons?renew=ad-1#buy"] },
     ]);
   });
 
@@ -640,26 +710,29 @@ describe("291.12 the Plan page's renewals", () => {
     const { store, client, app } = await ada();
     await store.createYallappSubscription(subscription({ clientId: client.id, appId: app.id, stopAskedAt: NOW }));
     const asked = await html(LicensePage as never, { renewal: "asked" });
-    expect(renewalRowsIn(asked)).toEqual([{ state: "stopping", text: "The Pro plan Being stopped: we're waiting for Stripe to confirm. There's nothing more to do.", links: [] }]);
+    expect(planLineIn(asked)).toEqual({ state: "stopping", text: "Being stopped: we're waiting for Stripe to confirm. There's nothing more to do.", links: [], asks: "" });
     expect(callouts(asked)).toEqual(["The payment gateway didn't answer just now. We keep asking until the renewal stops, so there's nothing more to do."]);
     expect(callouts(await html(LicensePage as never, { renewal: "card" }))).toEqual(["Done: the next renewals are charged to the new card."]);
     expect(callouts(await html(LicensePage as never, { renewal: "failed" }))).toEqual(["The card wasn't changed. Try again in a moment, or message us on WhatsApp."]);
   });
 
-  it("our team in the client's account stops a renewal, and never enters a card", async () => {
+  it("our team in the client's account cancels a renewal, never enters a card, and 298 doesn't bring a charge back", async () => {
     const { store, client, app, user } = await ada();
-    await store.createYallappSubscription(subscription({ clientId: client.id, appId: app.id }));
+    const own = subscription({ clientId: client.id, appId: app.id });
+    await store.createYallappSubscription(own);
     state.staff = { ...user, id: "staff-1", email: "team@yallapp.test" };
-    expect(renewalRowsIn(await html(LicensePage as never)).map((r) => r.text)).toEqual(["The Pro plan Renews on 1 Nov 2026 ($40), through Stripe Stop renewing"]);
+    expect(planLineIn(await html(LicensePage as never))!.text).toBe("It renews on its own, through Stripe, until you cancel it. Cancel subscription");
+    await store.updateYallappSubscription(own.id, { cancelAtPeriodEnd: true });
+    expect(words(await html(LicensePage as never))).not.toContain("Bring the subscription back");
   });
 
   it("before the first app, a plan paid for it shows its renewal; another app's never does", async () => {
     const { store, client, app } = await ada();
     await store.createYallappSubscription(subscription({ clientId: client.id, appId: app.id }));
     state.appId = null;
-    expect(renewalRowsIn(await html(LicensePage as never))).toEqual([]);
+    expect(planLineIn(await html(LicensePage as never))).toBeNull();
     await store.createYallappSubscription(subscription({ clientId: client.id, appId: null, plan: "growth", amountCents: 2000 }));
-    expect(renewalRowsIn(await html(LicensePage as never)).map((r) => r.text)).toEqual(["The Growth plan Renews on 1 Nov 2026 ($20), through Stripe Change the card Stop renewing"]);
+    expect(planLineIn(await html(LicensePage as never))).toMatchObject({ state: "renews", text: "The Growth plan: Renews on 1 Nov 2026 ($20), through Stripe Change the card Cancel subscription" });
   });
 });
 

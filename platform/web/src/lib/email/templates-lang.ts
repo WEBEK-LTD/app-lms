@@ -214,7 +214,7 @@ const AR: Record<ClientEmailKey, TemplateText> = {
     subject: "{{app_name}}: يتجدد {{item}} في {{renew_date}}",
     body:
       "مرحبًا {{name}}،\n\nيتجدد {{item}} الخاص بتطبيق {{app_name}} تلقائيًا في {{renew_date}}، وسيُخصم مبلغ {{amount}} عبر {{provider}}. لا يلزمك فعل شيء للإبقاء عليه.\n\n" +
-      "لإيقاف التجديد أو تغيير البطاقة قبل ذلك اليوم: {{plan_url}}" +
+      "لإلغاء الاشتراك أو تغيير البطاقة قبل ذلك اليوم: {{plan_url}}" +
       SIGNATURE_AR,
   },
   subscription_cancelled: {
@@ -551,7 +551,7 @@ const TR: Record<ClientEmailKey, TemplateText> = {
     subject: "{{app_name}}: {{item}} {{renew_date}} tarihinde yenileniyor",
     body:
       "Merhaba {{name}},\n\n{{app_name}} uygulamasının {{item}} {{renew_date}} tarihinde kendiliğinden yenilenir: {{provider}} üzerinden {{amount}} tahsil edilecek. Devam etmesi için bir şey yapmanıza gerek yok.\n\n" +
-      "Yenilemeyi durdurmak ya da kartı değiştirmek için, o günden önce: {{plan_url}}" +
+      "Aboneliği iptal etmek ya da kartı değiştirmek için, o günden önce: {{plan_url}}" +
       SIGNATURE_TR,
   },
   subscription_cancelled: {

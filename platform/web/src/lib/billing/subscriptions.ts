@@ -1206,7 +1206,7 @@ export async function remindRenewalsSoon(deps: {
         kind: "renewal_soon",
         dedupeKey: `renewal_soon:${subscription.id}:${subscription.currentPeriodEnd.toISOString()}`.slice(0, 100),
         title: `${appLabel(app)} renews on its own on ${day}`,
-        body: `${formatAmount(subscription.amountCents, subscription.currency)} will be charged through ${subscription.provider === "stripe" ? "Stripe" : "PayPal"} on ${day}. To stop the renewal or change the card, do it before then.`,
+        body: `${formatAmount(subscription.amountCents, subscription.currency)} will be charged through ${subscription.provider === "stripe" ? "Stripe" : "PayPal"} on ${day}. To cancel it or change the card, do it before then.`,
         linkUrl: renewalsUrl(deps.baseUrl, app.id, subscription.purpose),
         linkLabel: "See your renewals",
         tone: "info",

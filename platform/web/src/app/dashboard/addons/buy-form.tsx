@@ -13,6 +13,8 @@ import { initialFormState } from "@/lib/forms";
 export interface AddonChoice extends PeriodOption {
   /** The charge line when the charge isn't in the shown currency. */
   charge: string | null;
+  /** 298 Said before paying: whether it renews on its own, and after a period paid with a coupon, at what price. */
+  renews: { plain: string; coupon: string } | null;
 }
 
 /**
@@ -34,6 +36,8 @@ export function AddonBuyForm({ appId, addon, renews, choices, period, provider, 
   const chosen = choices.find((c) => c.key === billing);
   const free = Boolean(lowered?.free);
   const charge = free ? null : lowered ? lowered.charge : chosen?.charge;
+  // 298 What comes after this payment.
+  const after = free || !chosen?.renews ? null : lowered ? chosen.renews.coupon : chosen.renews.plain;
   const couponError = state.errors?.coupon ?? (couponState.code === undefined ? couponState.error : undefined);
   const applyCoupon = () => {
     const data = new FormData();
@@ -94,6 +98,11 @@ export function AddonBuyForm({ appId, addon, renews, choices, period, provider, 
       {charge ? (
         <p data-charge-line="" className="m-0 flex items-start gap-2 rounded-xl bg-ivory px-4 py-3 text-sm font-semibold text-ink-2">
           {charge}
+        </p>
+      ) : null}
+      {after ? (
+        <p data-renews="" className="m-0 text-[13px] leading-snug text-muted">
+          {after}
         </p>
       ) : null}
       <SubmitButton className="h-11" pendingText={free ? t("license.activating") : t("license.opening")}>

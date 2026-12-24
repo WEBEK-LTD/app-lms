@@ -153,7 +153,7 @@ describe("296 choosing a plan", () => {
       expect(sent(plans[plan]!), plan).toEqual({ appId: app.id, plan, period: "1", gateway: "stripe", coupon: "", city: "", address: "", showOnSite: "", renewStorage: "" });
       expect(words(plans[plan]!), plan).toContain(`$${usd} / month`);
       expect(words(plans[plan]!), plan).toContain(`Choose ${PLAN_INFO[plan].name}`);
-      expect(words(plans[plan]!), plan).toContain("Renews on its own until you stop it.");
+      expect(words(plans[plan]!), plan).toContain("Renews on its own until you cancel it.");
     }
     // No second form: neither a list of plans to choose from again, nor an address, nor a way to pay when there is one.
     for (const gone of ["planChoice", "data-pay-address", 'name="way"', "data-lifetime-offer", "Pay and activate"]) expect(page, gone).not.toContain(gone);
@@ -223,7 +223,7 @@ describe("296 choosing a plan", () => {
     await client({ plan: "growth" });
     const plans = cards(await html(LicensePage as never));
     expect(words(plans.growth!)).toContain("Current plan");
-    expect(words(plans.growth!)).toContain(`Renew ${PLAN_INFO.growth.name}`);
+    expect(words(plans.growth!)).toContain(`Extend ${PLAN_INFO.growth.name}`);
     expect(words(plans.pro!)).toContain(`Upgrade to ${PLAN_INFO.pro.name}`);
     expect(words(plans.pro!)).toContain("Upgrade: starts today");
     expect(words(plans.starter!)).toContain("Switch when this period ends");

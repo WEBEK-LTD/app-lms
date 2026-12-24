@@ -482,8 +482,9 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
             </KitFact>
           ) : null}
         </KitFacts>
-        {/* 92.6 A client of an agency pays the agency: only what Yallapp's own account still renews is shown here. */}
-        {viaAgency && standing.kind === "once" ? null : (
+        {/* 92.6 A client of an agency pays the agency: only what Yallapp's own account still renews is shown here. Nor is renewing asked
+            for while the app moves to another plan. */}
+        {standing.kind === "once" && (viaAgency || scheduled) ? null : (
           <PlanSubscription
             standing={standing}
             item={planSubscription ? (subscriptionItem.get(planSubscription.id) ?? "") : ""}

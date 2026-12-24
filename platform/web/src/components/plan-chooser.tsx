@@ -439,7 +439,7 @@ export function PlanChooser({
                 ))}
               </ul>
               <div className="mt-auto flex flex-col gap-2.5 empty:hidden">
-                {plan.action === "none" ? null : own ? (
+                {own ? (
                   <div className="flex flex-col gap-2.5" data-plan-own="">
                     <p className="m-0 flex items-start gap-2 text-[13px] leading-snug font-semibold text-ink-3">
                       <Icon name={own.back ? "event_busy" : "sync"} size={17} className="mt-px flex-none text-ember" />
@@ -454,7 +454,7 @@ export function PlanChooser({
                       </form>
                     ) : null}
                   </div>
-                ) : waits ? (
+                ) : plan.action === "none" ? null : waits ? (
                   // 13.3 Down a plan: nothing to pay now, and no day lost.
                   <form action={scheduleDowngradeAction}>
                     <input type="hidden" name="appId" value={appId ?? ""} />

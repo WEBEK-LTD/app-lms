@@ -56,7 +56,6 @@ describe("291.4 Stripe renews Yallapp's plans", () => {
     expect(renewsBy("stripe", 12)).toBe(true);
     expect(renewsBy("stripe", 0)).toBe(false);
     expect(renewsBy("stripe", 1200)).toBe(false);
-    expect(renewsBy("stripe", 1, { coupon: true })).toBe(false);
     expect(renewsBy("stripe", 1, { agency: true })).toBe(false);
     expect(renewsBy("kashier", 1)).toBe(false);
     expect(renewsBy("paypal", 6)).toBe(false);

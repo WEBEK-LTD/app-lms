@@ -3433,11 +3433,17 @@ Prices are in US dollars. To see an approximate price in another currency at tod
 
 ## Coupons
 
-Have a coupon code? Open **Have a coupon code?** under the plans, enter it and select **Apply**. The plans show their new price before you pay. A coupon can be limited to some plans, dates or a first payment. A payment with a coupon covers one period: it doesn't renew on its own.
+Have a coupon code? Open **Have a coupon code?** under the plans, enter it and select **Apply**. The plans show their new price before you pay. A coupon can be limited to some plans, dates or a first payment. A coupon lowers the first payment. If the plan renews on its own, it renews at its full price, shown under the plan before you pay.
 
 ## Renewals
 
-A plan paid by card renews on its own at the end of each period (1, 6, 12, 24 or 36 months) until you stop it. With PayPal, monthly and yearly plans renew on their own; other periods are paid once. A lifetime plan and a payment with a coupon don't renew on their own. Under **Renewing on their own** on **License & plugin** (or **Plan**), you see when each one renews and for how much, with **Stop renewing** and, for a card, **Change the card**. Once you stop, nothing more is charged and the plan runs to the end of what you paid for. A plan or add-on of 12, 24 or 36 months: we email you 7 days before it renews. If a renewal doesn't go through, we email you a link to pay it.
+A plan paid by card renews on its own at the end of each period (1, 6, 12, 24 or 36 months) until you cancel it. With PayPal, monthly and yearly plans renew on their own; other periods are paid once. A lifetime plan is paid once and doesn't renew. At the top of **License & plugin** (or **Plan**), you see when your plan renews and for how much, with **Cancel subscription** and, for a card, **Change the card**. The add-ons that renew are further down the page, under **Renewing on their own**. A plan or add-on of 12, 24 or 36 months: we email you 7 days before it renews. We do the same before the first renewal at the full price after a coupon. If a renewal doesn't go through, we email you a link to pay it.
+
+## Cancelling
+
+Press **Cancel subscription** at the top of **License & plugin** (or **Plan**). Nothing more is charged, and the plan runs to the end of what you paid for. If you change your mind before that day, press **Bring the subscription back**: nothing is charged then, and the plan renews as before. PayPal doesn't reopen a cancelled subscription: press **Subscribe again** instead, and the new period starts when the current one ends.
+
+## Paying early
 
 A payment adds its period to the end of your current plan, so no days are lost when you renew early. If that plan renews on its own, your payment takes the place of its renewal, so nothing is charged twice. If the plan isn't renewed, your license becomes inactive and new builds stop.
 

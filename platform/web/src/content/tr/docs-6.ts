@@ -262,11 +262,17 @@ Fiyatlar ABD dolarıdır. Günün kuruyla başka bir para biriminde yaklaşık f
 
 ## Kuponlar
 
-Bir kupon kodunuz mu var? Planların altındaki **Kupon kodunuz var mı?** bölümünü açın, kodu girin ve **Uygula**'yı seçin. Planlar siz ödemeden önce yeni fiyatlarını gösterir. Bir kupon bazı planlarla, tarihlerle veya ilk ödemeyle sınırlı olabilir. Kuponla yapılan bir ödeme tek bir dönemi kapsar: kendiliğinden yenilenmez.
+Bir kupon kodunuz mu var? Planların altındaki **Kupon kodunuz var mı?** bölümünü açın, kodu girin ve **Uygula**'yı seçin. Planlar siz ödemeden önce yeni fiyatlarını gösterir. Bir kupon bazı planlarla, tarihlerle veya ilk ödemeyle sınırlı olabilir. Kupon ilk ödemeyi düşürür. Plan kendiliğinden yenileniyorsa, siz ödemeden önce planın altında gösterilen tam fiyatıyla yenilenir.
 
 ## Yenilemeler
 
-Kartla ödenen bir plan, siz durdurana kadar her dönemin sonunda (1, 6, 12, 24 veya 36 ay) kendiliğinden yenilenir. PayPal'da aylık ve yıllık planlar kendiliğinden yenilenir; diğer dönemler bir kez ödenir. Ömür boyu plan ve kuponla yapılan ödeme kendiliğinden yenilenmez. **Lisans ve eklenti**'de (veya **Paket**'te) **Kendiliğinden yenilenenler** altında her birinin ne zaman ve hangi tutarla yenileneceğini, **Yenilemeyi durdur** ve kartla ödenenlerde **Kartı değiştir** ile birlikte görürsünüz. Durdurduğunuzda başka bir ücret alınmaz ve plan ödediğiniz sürenin sonuna kadar devam eder. 12, 24 veya 36 aylık bir plan ya da eklenti yenilenmeden 7 gün önce size e-posta göndeririz. Bir yenileme gerçekleşmezse ödemeniz için bir bağlantıyla size e-posta göndeririz.
+Kartla ödenen bir plan, siz iptal edene kadar her dönemin sonunda (1, 6, 12, 24 veya 36 ay) kendiliğinden yenilenir. PayPal'da aylık ve yıllık planlar kendiliğinden yenilenir; diğer dönemler bir kez ödenir. Ömür boyu plan bir kez ödenir ve yenilenmez. **Lisans ve eklenti**'nin (veya **Paket**'in) en üstünde planınızın ne zaman ve hangi tutarla yenileneceğini, **Aboneliği iptal et** ve kartla ödenenlerde **Kartı değiştir** ile birlikte görürsünüz. Yenilenen eklentiler aynı sayfada aşağıda, **Kendiliğinden yenilenenler** altındadır. 12, 24 veya 36 aylık bir plan ya da eklenti yenilenmeden 7 gün önce size e-posta göndeririz. Kupondan sonra tam fiyatla yapılacak ilk yenilemeden önce de aynısını yaparız. Bir yenileme gerçekleşmezse ödemeniz için bir bağlantıyla size e-posta göndeririz.
+
+## Aboneliği iptal etme
+
+**Lisans ve eklenti**'nin (veya **Paket**'in) en üstünde **Aboneliği iptal et**'e basın. Başka bir ücret alınmaz ve plan ödediğiniz sürenin sonuna kadar devam eder. O günden önce fikrinizi değiştirirseniz **Aboneliği geri getir**'e basın: o anda ücret alınmaz ve plan eskisi gibi yenilenir. PayPal iptal edilen bir aboneliği yeniden açmaz: bunun yerine **Yeniden abone ol**'a basın; yeni dönem mevcut dönem bitince başlar.
+
+## Erken ödeme
 
 Bir ödeme, süresini mevcut planınızın sonuna ekler; böylece erken yenilediğinizde hiçbir gün kaybolmaz. O plan kendiliğinden yenileniyorsa ödemeniz yenilemesinin yerini alır ve hiçbir şey iki kez tahsil edilmez. Plan yenilenmezse lisansınız etkin olmaktan çıkar ve yeni derlemeler durur.
 

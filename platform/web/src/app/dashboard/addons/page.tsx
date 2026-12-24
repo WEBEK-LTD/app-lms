@@ -14,11 +14,11 @@ import { addonTotals } from "@/lib/addons/effects";
 import { getPlans, platformSetting, yallappPlanAccount } from "@/lib/settings/platform";
 import { priceView } from "@/lib/billing/display";
 import { formatMoney, offerFor, shownPrice } from "@/lib/billing/prices";
-import { isLifetimeEnd, periodOfMonths, shownPeriods, type PeriodKey } from "@/lib/billing/periods";
+import { isLifetimeEnd, periodOfMonths, periodUnit, shownPeriods, type PeriodKey } from "@/lib/billing/periods";
 import { addonRenewal, renewalRows, type RenewalState } from "@/lib/billing/renewal-rows";
-import { shownSubscriptions } from "@/lib/billing/subscriptions";
+import { renewsBy, shownSubscriptions } from "@/lib/billing/subscriptions";
 import { needsBillingAddress, PROVIDER_NAME } from "@/lib/payments/provider";
-import { addonBillings, addonsOf, addonText } from "@/lib/addons/catalog";
+import { addonBillings, addonEnds, addonMonthsOf, addonsOf, addonText } from "@/lib/addons/catalog";
 import { addonRefusal, addonRenewable, addonRetired, addonRunning } from "@/lib/addons/rules";
 import type { AddonBilling, AddonDef, AppAddon } from "@/lib/addons/types";
 import { addonsPath, licensePath } from "@/lib/studio/section";
@@ -75,7 +75,16 @@ export default async function AddonsPage({ searchParams }: PageProps<"/dashboard
     const periods = shownPeriods(priced.filter((p) => p.billing !== "once").map((p) => ({ key: p.billing as PeriodKey, shown: p.shown })));
     return priced.map((p) => {
       const period = periods.find((x) => x.key === p.billing);
-      return { key: p.billing, price: period?.price ?? formatMoney(p.shown), perMonth: period?.perMonth ?? null, saving: period?.saving ?? null, charge: p.charge ? text.k(p.charge) : null };
+      const price = period?.price ?? formatMoney(p.shown);
+      const renews = account && p.billing !== "once" && addonEnds(p.billing) && renewsBy(account.provider, addonMonthsOf(p.billing));
+      return {
+        key: p.billing,
+        price,
+        perMonth: period?.perMonth ?? null,
+        saving: period?.saving ?? null,
+        charge: p.charge ? text.k(p.charge) : null,
+        renews: renews ? { plain: t("license.renewsShort"), coupon: t("license.couponRenews", { price, unit: text.k(periodUnit(p.billing as PeriodKey)) }) } : null,
+      };
     });
   };
   const offered = defs.filter((d) => addonRefusal(d, { plans, plan, family, owned, setting, now }) === null);
