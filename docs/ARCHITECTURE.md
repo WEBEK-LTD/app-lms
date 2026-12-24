@@ -812,7 +812,7 @@ mobile/
 - Coupons (`coupons`, `coupon_redemptions`, 11.6): a percentage or an
   amount per currency off a plan's card payment, limited to plans, billing
   periods, dates, uses in total and per client, or a first payment. The
-  client enters the code on the card payment form; the server works out the
+  client enters the code under the plans (296); the server works out the
   price from the plan and the coupon each time (never below iyzico's 1.00
   minimum) and charges that. A coupon for the whole price activates or
   extends the plan without iyzico, recorded as a paid payment of 0. Each

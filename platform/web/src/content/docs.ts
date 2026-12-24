@@ -3417,13 +3417,13 @@ We email you, and show a notice on your dashboard, 7 days and 1 day before an ap
 
 ## Paying by card or PayPal
 
-When prices are shown, you pay on the waiting page before your account is active, and on **License & plugin** (or **Plan**) to renew. Choose your plan and how to pay: by card through Stripe or with PayPal, in US dollars. Enter your billing city and address, and pay on the provider's secure page. You get an email when the payment is confirmed, and a receipt for each payment under **Payments** on the same page. You can also arrange your payment with our team on WhatsApp.
+When prices are shown, you pay on the waiting page before your account is active, and on **License & plugin** (or **Plan**) to renew. Choose the period and how to pay: by card through Stripe or with PayPal, in US dollars. Then press your plan: its button opens the provider's secure page, where you pay. You get an email when the payment is confirmed, and a receipt for each payment under **Payments** on the same page. You can also arrange your payment with our team on WhatsApp.
 
 Prices are in US dollars. To see an approximate price in another currency at today's rate, choose it on the pricing page or in your dashboard: the charge is still in US dollars, and Stripe can show the amount in your currency at checkout. The receipt shows the amount charged.
 
 ## Coupons
 
-Have a coupon code? Enter it on the card payment form and select **Apply**. The price updates before you pay. A coupon can be limited to some plans, dates or a first payment. A payment with a coupon covers one period: it doesn't renew on its own.
+Have a coupon code? Open **Have a coupon code?** under the plans, enter it and select **Apply**. The plans show their new price before you pay. A coupon can be limited to some plans, dates or a first payment. A payment with a coupon covers one period: it doesn't renew on its own.
 
 ## Renewals
 

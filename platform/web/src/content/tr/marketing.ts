@@ -1783,7 +1783,7 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           q: "Kuponlarınız var mı?",
-          a: "Bazen. Kodu kartla ödeme formuna girin; fiyat ödemeden önce güncellenir.",
+          a: "Bazen. Kodu panelinizde planların altına girin; fiyatları ödemeden önce güncellenir.",
         },
         {
           q: "Paketim bittiğinde ne olur?",

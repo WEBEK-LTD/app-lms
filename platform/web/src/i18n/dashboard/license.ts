@@ -55,17 +55,17 @@ export const en = {
   // 291.12 The next plan is paid already, or something else changed the plan between opening the page and pressing.
   nextPaid: "{plan} is already paid and starts on {date}, so nothing was changed.",
   changedMeanwhile: "Your plan changed in the meantime, so nothing was done. Check it below and try again.",
-  notActivatedPay: "This app isn't activated yet. Pay its plan by card below, or <whatsapp>message us on WhatsApp</whatsapp> to activate it. You get its license key as soon as it's active.",
+  notActivatedPay: "This app isn't activated yet. Choose its plan below and pay for it, or <whatsapp>message us on WhatsApp</whatsapp> to activate it. You get its license key as soon as it's active.",
   notActivated: "This app isn't activated yet. <whatsapp>Message us on WhatsApp</whatsapp> to activate it. You get its license key as soon as it's active.",
   // 75 Apps without a WordPress site: no license key, no plugin.
   manyAppsPlan: "The plan of <b>{app}</b>. Each app has its own plan.",
-  notActivatedPayPlan: "This app isn't activated yet. Pay its plan by card below, or <whatsapp>message us on WhatsApp</whatsapp> to activate it.",
+  notActivatedPayPlan: "This app isn't activated yet. Choose its plan below and pay for it, or <whatsapp>message us on WhatsApp</whatsapp> to activate it.",
   notActivatedPlan: "This app isn't activated yet. <whatsapp>Message us on WhatsApp</whatsapp> to activate it.",
   expiredPayPlan:
-    "Your plan ended on {date}. The app is paused, and your app users see that you can bring it back. Renew it by card below, or <whatsapp>message us on WhatsApp</whatsapp> to renew.",
+    "Your plan ended on {date}. The app is paused, and your app users see that you can bring it back. Renew it below, or <whatsapp>message us on WhatsApp</whatsapp> to renew.",
   expiredPlan: "Your plan ended on {date}. The app is paused, and your app users see that you can bring it back. <whatsapp>Message us on WhatsApp</whatsapp> to renew.",
   expiredPay:
-    "Your plan ended on {date}. The app is paused: the plugin reports the license as expired, and your app users see that you can bring it back. Renew it by card below, or <whatsapp>message us on WhatsApp</whatsapp> to renew.",
+    "Your plan ended on {date}. The app is paused: the plugin reports the license as expired, and your app users see that you can bring it back. Renew it below, or <whatsapp>message us on WhatsApp</whatsapp> to renew.",
   expired:
     "Your plan ended on {date}. The app is paused: the plugin reports the license as expired, and your app users see that you can bring it back. <whatsapp>Message us on WhatsApp</whatsapp> to renew.",
   license: "License",
@@ -393,16 +393,16 @@ export const ar: Messages = {
   refused: "مينفعش تعمل التغيير ده دلوقتي. اختار باقة أقل طول ما باقتك شغالة، أو ادفع لباقة من تحت.",
   nextPaid: "باقة {plan} مدفوعة خلاص وهتبدأ يوم {date}، فمفيش حاجة اتغيّرت.",
   changedMeanwhile: "باقتك اتغيّرت في الوقت ده، فالتغيير ما اتعملش. راجعها تحت وجرّب تاني.",
-  notActivatedPay: "التطبيق ده لسه ما اتفعّلش. ادفع باقته بالكارت تحت، أو <whatsapp>راسلنا على WhatsApp</whatsapp> عشان نفعّله. هتاخد مفتاح ترخيصه أول ما يتفعّل.",
+  notActivatedPay: "التطبيق ده لسه ما اتفعّلش. اختار باقته من تحت وادفعها، أو <whatsapp>راسلنا على WhatsApp</whatsapp> عشان نفعّله. هتاخد مفتاح ترخيصه أول ما يتفعّل.",
   notActivated: "التطبيق ده لسه ما اتفعّلش. <whatsapp>راسلنا على WhatsApp</whatsapp> عشان نفعّله. هتاخد مفتاح ترخيصه أول ما يتفعّل.",
   manyAppsPlan: "باقة <b>{app}</b>. كل تطبيق ليه باقته.",
-  notActivatedPayPlan: "التطبيق ده لسه ما اتفعّلش. ادفع باقته بالكارت تحت، أو <whatsapp>راسلنا على WhatsApp</whatsapp> عشان نفعّله.",
+  notActivatedPayPlan: "التطبيق ده لسه ما اتفعّلش. اختار باقته من تحت وادفعها، أو <whatsapp>راسلنا على WhatsApp</whatsapp> عشان نفعّله.",
   notActivatedPlan: "التطبيق ده لسه ما اتفعّلش. <whatsapp>راسلنا على WhatsApp</whatsapp> عشان نفعّله.",
   expiredPayPlan:
-    "باقتك خلصت يوم {date}. التطبيق واقف مؤقتًا، ومستخدمين تطبيقك شايفين إنك تقدر ترجّعه. جدّدها بالكارت تحت، أو <whatsapp>راسلنا على WhatsApp</whatsapp> عشان تجدد.",
+    "باقتك خلصت يوم {date}. التطبيق واقف مؤقتًا، ومستخدمين تطبيقك شايفين إنك تقدر ترجّعه. جدّدها من تحت، أو <whatsapp>راسلنا على WhatsApp</whatsapp> عشان تجدد.",
   expiredPlan: "باقتك خلصت يوم {date}. التطبيق واقف مؤقتًا، ومستخدمين تطبيقك شايفين إنك تقدر ترجّعه. <whatsapp>راسلنا على WhatsApp</whatsapp> عشان تجدد.",
   expiredPay:
-    "باقتك خلصت يوم {date}. التطبيق واقف مؤقتًا: الإضافة بتقول إن الترخيص خلص، ومستخدمين تطبيقك شايفين إنك تقدر ترجّعه. جدّدها بالكارت تحت، أو <whatsapp>راسلنا على WhatsApp</whatsapp> عشان تجدد.",
+    "باقتك خلصت يوم {date}. التطبيق واقف مؤقتًا: الإضافة بتقول إن الترخيص خلص، ومستخدمين تطبيقك شايفين إنك تقدر ترجّعه. جدّدها من تحت، أو <whatsapp>راسلنا على WhatsApp</whatsapp> عشان تجدد.",
   expired:
     "باقتك خلصت يوم {date}. التطبيق واقف مؤقتًا: الإضافة بتقول إن الترخيص خلص، ومستخدمين تطبيقك شايفين إنك تقدر ترجّعه. <whatsapp>راسلنا على WhatsApp</whatsapp> عشان تجدد.",
   license: "الترخيص",
@@ -713,16 +713,16 @@ export const tr: Messages = {
   refused: "Bu paket değişikliği şu anda yapılamaz. Paketiniz etkinken daha düşük bir paket seçin ya da aşağıdan bir paket için ödeme yapın.",
   nextPaid: "{plan} paketi zaten ödendi ve {date} tarihinde başlıyor, bu yüzden hiçbir şey değişmedi.",
   changedMeanwhile: "Paketiniz bu arada değişti, bu yüzden işlem yapılmadı. Aşağıdan kontrol edip yeniden deneyin.",
-  notActivatedPay: "Bu uygulama henüz etkinleştirilmedi. Paketini aşağıdan kartla ödeyin ya da etkinleştirmek için <whatsapp>WhatsApp'tan bize yazın</whatsapp>. Etkinleşir etkinleşmez lisans anahtarını alırsınız.",
+  notActivatedPay: "Bu uygulama henüz etkinleştirilmedi. Paketini aşağıdan seçip ödeyin ya da etkinleştirmek için <whatsapp>WhatsApp'tan bize yazın</whatsapp>. Etkinleşir etkinleşmez lisans anahtarını alırsınız.",
   notActivated: "Bu uygulama henüz etkinleştirilmedi. Etkinleştirmek için <whatsapp>WhatsApp'tan bize yazın</whatsapp>. Etkinleşir etkinleşmez lisans anahtarını alırsınız.",
   manyAppsPlan: "<b>{app}</b> uygulamasının paketi. Her uygulamanın kendi paketi vardır.",
-  notActivatedPayPlan: "Bu uygulama henüz etkinleştirilmedi. Paketini aşağıdan kartla ödeyin ya da etkinleştirmek için <whatsapp>WhatsApp'tan bize yazın</whatsapp>.",
+  notActivatedPayPlan: "Bu uygulama henüz etkinleştirilmedi. Paketini aşağıdan seçip ödeyin ya da etkinleştirmek için <whatsapp>WhatsApp'tan bize yazın</whatsapp>.",
   notActivatedPlan: "Bu uygulama henüz etkinleştirilmedi. Etkinleştirmek için <whatsapp>WhatsApp'tan bize yazın</whatsapp>.",
   expiredPayPlan:
-    "Paketiniz {date} tarihinde sona erdi. Uygulama duraklatıldı ve uygulama kullanıcılarınız onu geri getirebileceğinizi görüyor. Aşağıdan kartla yenileyin ya da yenilemek için <whatsapp>WhatsApp'tan bize yazın</whatsapp>.",
+    "Paketiniz {date} tarihinde sona erdi. Uygulama duraklatıldı ve uygulama kullanıcılarınız onu geri getirebileceğinizi görüyor. Aşağıdan yenileyin ya da yenilemek için <whatsapp>WhatsApp'tan bize yazın</whatsapp>.",
   expiredPlan: "Paketiniz {date} tarihinde sona erdi. Uygulama duraklatıldı ve uygulama kullanıcılarınız onu geri getirebileceğinizi görüyor. Yenilemek için <whatsapp>WhatsApp'tan bize yazın</whatsapp>.",
   expiredPay:
-    "Paketiniz {date} tarihinde sona erdi. Uygulama duraklatıldı: eklenti lisansı süresi dolmuş olarak bildiriyor ve uygulama kullanıcılarınız onu geri getirebileceğinizi görüyor. Aşağıdan kartla yenileyin ya da yenilemek için <whatsapp>WhatsApp'tan bize yazın</whatsapp>.",
+    "Paketiniz {date} tarihinde sona erdi. Uygulama duraklatıldı: eklenti lisansı süresi dolmuş olarak bildiriyor ve uygulama kullanıcılarınız onu geri getirebileceğinizi görüyor. Aşağıdan yenileyin ya da yenilemek için <whatsapp>WhatsApp'tan bize yazın</whatsapp>.",
   expired:
     "Paketiniz {date} tarihinde sona erdi. Uygulama duraklatıldı: eklenti lisansı süresi dolmuş olarak bildiriyor ve uygulama kullanıcılarınız onu geri getirebileceğinizi görüyor. Yenilemek için <whatsapp>WhatsApp'tan bize yazın</whatsapp>.",
   license: "Lisans",

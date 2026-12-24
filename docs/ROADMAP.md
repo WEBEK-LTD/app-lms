@@ -6028,3 +6028,15 @@ The owner (24 Dec 2026), about /start?new=1&for=studio: not all the templates ar
 | [x] | 295.4 What the app starts with: Maarad brings its own sample shops (it got the clothes demo's products and no boutique); the first steps and the lists say "From Maarad"; Safra's second look, Bento atlas, starts with its hotels and flights (it had none: its home lists them nowhere) | `phase295-start-templates.test.ts`, `samples.test.ts` |
 | [x] | 295.5 The pictures at the size they are shown (next/image, about 25 KB each; the files are 540 or 1080 pixels wide), on this page and beside a demo. The showrooms have their pictures in the Branding step too | `choose-app.spec.ts` |
 | [x] | 295.6 The help page (Ready sections, templates and Studio's demos), the community's tutorial and answer say it as it is now, in English, Arabic and Turkish | `docs.test.ts`, `community-starter-content.test.ts` |
+
+## Phase 296: The plans and paying for one, in one place
+
+The owner (24 Dec 2026), with two pictures of a Studio project's Plan page: choosing a plan should open Stripe's page. The page had a payment form (the plans as a list, a city, an address, "Pay and activate"), then the same plans again as cards whose buttons only led back up to that form, and Lifetime twice. The plans should look as premium as the Lifetime band.
+
+| Done | What | Tests |
+| --- | --- | --- |
+| [x] | 296.1 One section for the plans (`components/plan-chooser.tsx`): the period (a month to three years, and lifetime, each with what it saves), the way to pay when there is more than one, and each plan with its price, what it holds and one button that opens the payment page. The second form and the Lifetime cards below it are gone; lifetime is the last of the periods. Dark in both themes, as the Lifetime band was; the prices change without a jump, and nothing moves for people who ask for less motion | `phase296-plan-chooser.test.ts`, `phase291-dashboard-renewals.test.ts` |
+| [x] | 296.2 A city and an address are asked for only where the gateway refuses a payment without them (iyzico, `needsBillingAddress`); Stripe and PayPal ask on their own page. The same for add-ons, storage packs, Yalla LMS codes, an agency's bills and its clients' | `plan-payment.test.ts`, `phase296-plan-chooser.test.ts` |
+| [x] | 296.3 What each button does is on its card: Upgrade starts today with the days credited, Renew adds to the end, a lower plan waits for the end of the paid period, a plan no gateway can take is asked for on WhatsApp. A coupon is typed once under the plans and every price shows what it makes of it | `phase296-plan-chooser.test.ts` |
+| [x] | 296.4 The waiting page of an account that isn't active yet has the same section, with every way to pay the team turned on; a client of an active agency isn't offered Yallapp's payment there | `phase296-plan-chooser.test.ts` |
+| [x] | 296.5 The help page, the occasions' small print and the questions on the pricing page say it as it is now, in English, Arabic and Turkish | `docs.test.ts` |
