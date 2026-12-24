@@ -96,6 +96,16 @@ describe("110.2 sample content", () => {
     expect(JSON.stringify(CONTENT)).not.toMatch(/\bAI\b|artificial intelligence|ذكاء اصطناعي|yapay zek/i);
   });
 
+  it("295.9 names a restaurant of the food demo as its menu is in every language, whatever the demo's order", () => {
+    const [koshary, grill, pizza] = CONTENT.SAMPLE_RESTAURANTS.restaurants;
+    expect([koshary, grill, pizza].map((r) => [r!.name.en, r!.name.tr, r!.sections[0]!.dishes[0]!.name.en])).toEqual([
+      ["Bayt El Koshary", "Bayt El Koshary", "Koshary"],
+      ["Sahara Grill", "Sahara Grill", "Mixed grill"],
+      ["Forno Zamalek", "Forno Zamalek", "Margherita"],
+    ]);
+    expect([koshary, grill, pizza].map((r) => r!.address.en)).toEqual(["14 Sherif Street, Downtown Cairo", "52 Mosaddak Street, Dokki", "9 Brazil Street, Zamalek"]);
+  });
+
   it("comes in the app's main language, English for any other", () => {
     expect(sampleLang("ar")).toBe("ar");
     expect(sampleLang("tr")).toBe("tr");
