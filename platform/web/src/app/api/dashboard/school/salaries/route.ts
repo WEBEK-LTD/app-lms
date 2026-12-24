@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { contextCan, getClientContext, mayUseDashboard } from "@/lib/auth/session";
-import { dashboardText } from "@/lib/dashboard-lang";
+import { ourText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import { appUrl } from "@/lib/env";
 import { isMonth, payslipsCsv } from "@/lib/school/salaries";
@@ -24,7 +24,7 @@ export async function GET(request: Request): Promise<Response> {
   const store = await getStore();
   const asked = new URL(request.url).searchParams.get("month") ?? "";
   const month = isMonth(asked) ? asked : schoolToday(schoolSettingsOf(await store.getSchoolSettings(app.id), app), new Date()).slice(0, 7);
-  const csv = payslipsCsv(await store.listSchoolPayslips(app.id, { month }), (await dashboardText()).k);
+  const csv = payslipsCsv(await store.listSchoolPayslips(app.id, { month }), (await ourText()).k);
   // A byte order mark, so spreadsheets read names in any language correctly.
   return new Response(`﻿${csv}`, {
     headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": `attachment; filename="salaries-${month}.csv"`, "cache-control": "no-store" },

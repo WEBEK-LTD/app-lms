@@ -8,7 +8,7 @@ import { KitTable } from "@/components/studio-page/table";
 import { updateIcon } from "@/components/update-look";
 import { UpdatesSeen } from "@/components/updates-seen";
 import { requireClient } from "@/lib/auth/session";
-import { dashboardText, type DashboardText } from "@/lib/dashboard-lang";
+import { bellWords, dashboardText, type DashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import { loadUpdates, type UpdateItem } from "@/lib/updates";
 import { itemWords, readerOf } from "@/lib/updates-view";
@@ -16,14 +16,6 @@ import { itemWords, readerOf } from "@/lib/updates-view";
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await dashboardText()).t("nav.updates") };
 }
-
-const KIND_KEY = {
-  update: "nav.kindUpdate",
-  announcement: "nav.kindAnnouncement",
-  maintenance: "nav.kindMaintenance",
-  offer: "nav.kindOffer",
-  account: "nav.kindAccount",
-} as const;
 
 /** 132.143 Each kind's pill, and its icon's colour on the kit's tile (light and dark). */
 const KIND_TONE = { update: "info", announcement: "info", maintenance: "warn", offer: "success", account: "neutral" } as const;
@@ -67,7 +59,7 @@ export default async function UpdatesPage() {
   const context = await requireClient("dashboard");
   const text = await dashboardText();
   const { t, num } = text;
-  const words = { lang: text.lang, k: text.k, date: (at: Date) => text.date(at), kind: (kind: UpdateItem["kind"]) => t(KIND_KEY[kind]) };
+  const words = bellWords(text);
   const updates = await loadUpdates(await getStore(), readerOf(context, text.lang), new Date());
   const unread = updates.all.filter((item) => item.unread).map((item) => item.key);
   const kinds = [...new Set(updates.all.map((item) => item.kind))];

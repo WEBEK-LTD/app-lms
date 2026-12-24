@@ -72,7 +72,7 @@ const PART_TONES: Record<CatalogVendorPartStatus, "neutral" | "info" | "success"
 
 export default async function OrdersPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const { app, licenses } = await requireClient("orders");
-  const { t, k, lang, num } = await dashboardText();
+  const { t, k, lang, num, brand } = await dashboardText();
   // 272 A WordPress app's orders: its website's WooCommerce orders, read-only.
   if (app?.backend === "wordpress" && (await siteShopApps(await getStore(), [app], licenses)).length) {
     return <SiteOrdersView app={app} page={Math.max(1, Number.parseInt((await searchParams).page ?? "1", 10) || 1)} />;
@@ -356,7 +356,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
                                     {t(`orders.stage_${e.stage}`)}
                                     {e.reason ? ` · ${t(`orders.reason_${e.reason}`)}` : ""}
                                   </span>
-                                  <span className="text-[13px] text-(--sp-muted)">{t("orders.stageBy", { by: e.by?.name ?? "Yallapp", when: formatDateTime(new Date(e.at), lang, zone) })}</span>
+                                  <span className="text-[13px] text-(--sp-muted)">{t("orders.stageBy", { by: e.by?.name ?? brand?.name ?? "Yallapp", when: formatDateTime(new Date(e.at), lang, zone) })}</span>
                                   {e.date ? <span>{t("orders.stageDayLine", { day: `${deliveryDayLabel(e.date, lang)}${e.slot ? ` · ${slotLabel(e.slot)}` : ""}` })}</span> : null}
                                   {e.next ? <span>{t("orders.stageNextLine", { step: t(`orders.next_${e.next}`) })}</span> : null}
                                   {e.courier ? (

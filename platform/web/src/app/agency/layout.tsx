@@ -8,13 +8,12 @@ import { Icon } from "@/components/icon";
 import { SignOutButton } from "@/components/sign-out";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { WorkingInAccount } from "@/components/working-in-account";
-import { dashboardMessages, knownEnglish } from "@/i18n/dashboard";
 import { getVisitorContact } from "@/lib/contact";
-import { dashboardText } from "@/lib/dashboard-lang";
+import { browserWords, ourText } from "@/lib/dashboard-lang";
 import { loadAgencyPage } from "./load";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await dashboardText();
+  const { t } = await ourText();
   return { title: { default: t("agency.frame"), template: "%s · Yallapp" }, robots: { index: false } };
 }
 
@@ -25,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * "Your own apps" goes to the agency's own account.
  */
 export default async function AgencyLayout({ children }: { children: React.ReactNode }) {
-  const [{ context, agency, tierName }, contact, text] = await Promise.all([loadAgencyPage(), getVisitorContact(), dashboardText()]);
+  const [{ context, agency, tierName }, contact, text] = await Promise.all([loadAgencyPage(), getVisitorContact(), ourText()]);
   const { t, lang, dir } = text;
   const me = context.staff ?? context.member ?? context.user;
   const groups: DashboardNavGroup[] = [
@@ -52,7 +51,7 @@ export default async function AgencyLayout({ children }: { children: React.React
     },
   ];
   return (
-    <DashboardI18n lang={lang} messages={dashboardMessages(lang)} knownEnglish={lang === "en" ? {} : knownEnglish()}>
+    <DashboardI18n {...browserWords(text)}>
       <DocumentLang lang={lang} />
       <div lang={lang} dir={dir} data-site-theme="" data-agency-frame="" className="flex min-h-screen flex-col bg-ivory md:flex-row">
         <a

@@ -37,7 +37,7 @@ describe("56 the dashboard's catalogs", () => {
 
   it("write Yallapp and the stores' names in Latin letters, and no other language's script by mistake", () => {
     for (const [key, message] of flattenMessages(dashboardMessages("ar"))) {
-      expect(message, key).not.toMatch(/يالاب|ياللاب|جوجل بلاي|واتساب/);
+      expect(message, key).not.toMatch(/يالاب|ياللاب|يا?لا [اآأ]ب|جوجل بلاي|واتساب/);
     }
     for (const [key, message] of flattenMessages(dashboardMessages("tr"))) expect(message, key).not.toMatch(/[؀-ۿ]/);
   });

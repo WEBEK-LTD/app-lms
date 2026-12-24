@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { DashboardI18n, DocumentLang } from "@/components/dashboard-i18n";
-import { dashboardMessages, knownEnglish } from "@/i18n/dashboard";
 import { WorkingInAccount } from "@/components/working-in-account";
 import { getClientContext } from "@/lib/auth/session";
 import { clientBrand } from "@/lib/agencies/brand";
-import { dashboardText } from "@/lib/dashboard-lang";
+import { browserWords, dashboardText } from "@/lib/dashboard-lang";
 import { ShopSampleProvider } from "@/components/studio/shop-sample";
 import { getStore } from "@/lib/data";
 import { currentRates } from "@/lib/money/rates";
@@ -52,7 +51,7 @@ export default async function StudioLayout({ children }: { children: React.React
   const context = await getClientContext();
   const team = Boolean(context?.staff);
   return (
-    <DashboardI18n lang={lang} messages={dashboardMessages(lang)} knownEnglish={lang === "en" ? {} : knownEnglish()}>
+    <DashboardI18n {...browserWords(text)}>
       <DocumentLang lang={lang} />
       {/* 132.4 132.70 Studio's colours are its frame's tokens (`--sf-…`, globals.css), light and dark: every Studio screen is a frame (`StudioScreen`, the editor). */}
       <div style={{ ["--font-studio" as string]: studioFont, ["--team-bar" as string]: team ? "72px" : "0px" }}>

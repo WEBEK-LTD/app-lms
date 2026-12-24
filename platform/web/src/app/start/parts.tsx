@@ -1,14 +1,16 @@
 /* eslint-disable @next/next/no-img-element -- the demos' own screenshots, in the approved phone frames. */
 import { WorkingInAccount } from "@/components/working-in-account";
+import { currentBrand } from "@/lib/agencies/current";
 import { getClientContext } from "@/lib/auth/session";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+import { AgencyMark } from "@/components/agency-mark";
 import { LogoLink } from "@/components/brand";
 import { Icon } from "@/components/icon";
 import { DashboardI18n, DocumentLang } from "@/components/dashboard-i18n";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { messagesFor } from "@/i18n";
-import { dashboardMessages, knownEnglish, type DashKey } from "@/i18n/dashboard";
+import type { DashKey } from "@/i18n/dashboard";
 import { en as startWords } from "@/i18n/dashboard/start";
 import { en as studioWords } from "@/i18n/dashboard/studio";
 import { localePath } from "@/i18n/paths";
@@ -19,7 +21,7 @@ import { DEMO_BRANDS } from "@/lib/demo/content";
 import type { DemoLoop as DemoLoopFiles } from "@/lib/demo/loops";
 import { businessOf, hasLookShot, lookShotName, productOf, screensOf, startLooks } from "@/lib/demo/picker";
 import type { SignatureLook } from "@/lib/studio/demo-designs/signature";
-import { dashboardText, type DashboardText } from "@/lib/dashboard-lang";
+import { browserWords, dashboardText, type DashboardText } from "@/lib/dashboard-lang";
 import { demoGuideFor, screenAltFor } from "@/lib/marketing-lang";
 import { WEBP_SCREENS } from "@/lib/marketing";
 import { DemoLoop } from "./demo-loop";
@@ -155,14 +157,22 @@ export async function PickerShell({ step, back, children, gap = "gap-8" }: { ste
   const { lang, dir } = text;
   // 132.110 Our team choosing an app in a client's account: whose account it is.
   const context = await getClientContext();
+  const brand = await currentBrand();
   return (
-    <DashboardI18n lang={lang} messages={dashboardMessages(lang)} knownEnglish={lang === "en" ? {} : knownEnglish()}>
+    <DashboardI18n {...browserWords(text)}>
       <DocumentLang lang={lang} />
       <div data-site-theme="" lang={lang} dir={dir} className="picker picker-page min-h-screen font-sans" data-picker-step={step}>
         <div className={`mx-auto box-border flex w-full max-w-[1200px] flex-col ${gap} px-4 pt-7 pb-16 sm:px-6`}>
           {context ? <WorkingInAccount context={context} text={text} app={false} /> : null}
           <header className="flex flex-wrap items-center gap-4">
-            {back ?? <LogoLink href={localePath(lang, "/")} adaptive height={26} alt={messagesFor(lang).nav.logoHome} />}
+            {back ?? (brand ? (
+              // 92.14 A white-labelled agency's client: its agency's logo, and never our website.
+              <Link href="/dashboard" className="flex flex-none rounded-md" data-brand="agency">
+                <AgencyMark brand={brand} />
+              </Link>
+            ) : (
+              <LogoLink href={localePath(lang, "/")} adaptive height={26} alt={messagesFor(lang).nav.logoHome} />
+            ))}
             <div className="grow" />
             <Steps text={text} step={step} />
             <ThemeSwitch label={messagesFor(lang).nav.darkMode} />

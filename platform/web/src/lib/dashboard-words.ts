@@ -1,6 +1,7 @@
 import { LANG_INFO, type Lang } from "@/i18n/config";
 import { formatDate, formatNumber } from "@/i18n/format";
-import { getDashT, knownTranslator, type DashT } from "@/i18n/dashboard";
+import { dashboardMessages, getDashT, knownEnglishFor, knownTranslator, type DashT } from "@/i18n/dashboard";
+import type { DashBrand } from "./agencies/words";
 import type { BellWords } from "./updates-view";
 
 /**
@@ -18,18 +19,31 @@ export interface DashboardText {
   date: (date: Date, options?: Intl.DateTimeFormatOptions) => string;
   /** "1,234", Turkish "1.234": Latin digits in every language. */
   num: (value: number, options?: Intl.NumberFormatOptions) => string;
+  /** 92.14 The white-labelled agency whose client reads this: `t` and `k` say its name in place of ours. Null for everyone else. */
+  brand: DashBrand | null;
 }
 
 export const SHORT_DATE: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" };
 
-export function dashboardTextFor(lang: Lang): DashboardText {
+export function dashboardTextFor(lang: Lang, brand: DashBrand | null = null): DashboardText {
   return {
     lang,
     dir: LANG_INFO[lang].dir,
-    t: getDashT(lang),
-    k: knownTranslator(lang),
+    t: getDashT(lang, brand),
+    k: knownTranslator(lang, brand),
     date: (date, options = SHORT_DATE) => formatDate(lang, date, options),
     num: (value, options) => formatNumber(lang, value, options),
+    brand,
+  };
+}
+
+/** What `DashboardI18n` gives the browser of these words (components/dashboard-i18n.tsx), and no more of the brand than its frame shows. */
+export function browserWords({ lang, brand }: Pick<DashboardText, "lang" | "brand">) {
+  return {
+    lang,
+    messages: dashboardMessages(lang, brand),
+    knownEnglish: knownEnglishFor(lang, brand),
+    brand: brand ? { name: brand.name, supportWhatsapp: brand.supportWhatsapp, logoUrl: brand.logoUrl, colour: brand.colour } : null,
   };
 }
 
@@ -43,6 +57,6 @@ const KIND_KEY = {
 
 /** 57 The bell's words in the dashboard's language. */
 export function bellWords(text: DashboardText): BellWords {
-  return { lang: text.lang, k: text.k, date: (at) => text.date(at), kind: (kind) => text.t(KIND_KEY[kind]) };
+  return { lang: text.lang, k: text.k, date: (at) => text.date(at), kind: (kind) => text.t(KIND_KEY[kind]), brand: text.brand };
 }
 

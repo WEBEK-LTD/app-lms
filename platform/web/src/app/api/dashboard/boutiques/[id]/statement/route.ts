@@ -4,7 +4,7 @@ import { boutiqueStatementCsv, boutiqueStatementFilename, boutiqueStatementHeade
 import { getBoutique, loadBoutiqueStatement } from "@/lib/catalog/boutiques";
 import { catalogSettings } from "@/lib/catalog/settings";
 import { getStore } from "@/lib/data";
-import { dashboardText } from "@/lib/dashboard-lang";
+import { ourText } from "@/lib/dashboard-lang";
 import { appUrl } from "@/lib/env";
 import { monthBounds } from "@/lib/market/panel-pages";
 
@@ -29,5 +29,5 @@ export async function GET(request: Request, ctx: RouteContext<"/api/dashboard/bo
   const { from, to, month } = monthBounds(new URL(request.url).searchParams.get("month"), new Date());
   const statement = await loadBoutiqueStatement(store, app.id, boutique.id, from, to);
   const about = { store: app.appName ?? "", boutique: boutique.name, month, currency: catalogSettings(app).currency };
-  return new Response(boutiqueStatementCsv(statement, about, ownerStatementWords((await dashboardText()).t)), { headers: boutiqueStatementHeaders(boutiqueStatementFilename(boutique, month)) });
+  return new Response(boutiqueStatementCsv(statement, about, ownerStatementWords((await ourText()).t)), { headers: boutiqueStatementHeaders(boutiqueStatementFilename(boutique, month)) });
 }

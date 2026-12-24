@@ -8,7 +8,7 @@ import { itemWord } from "@/lib/analytics/words";
 import { zoneOf } from "@/lib/analytics/zone";
 import { contextCan, getClientContext, mayUseDashboard } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
-import { dashboardText } from "@/lib/dashboard-lang";
+import { ourText } from "@/lib/dashboard-lang";
 import { appUrl } from "@/lib/env";
 
 /**
@@ -33,7 +33,7 @@ export async function GET(request: Request): Promise<Response> {
   const kept = analyticsKeep(await appPlan(store, context.license, now), now, zone, await effectivePlans(store));
   const range = rangeFrom({ range: query.get("range"), from: query.get("from"), to: query.get("to") }, now, zone, kept.from);
   const report = await loadReport(store, app.id, range, now, zone);
-  const text = await dashboardText();
+  const text = await ourText();
   // A byte order mark, so spreadsheets read titles in any language correctly.
   return new Response(`﻿${reportCsv(localizedReport(report, text), itemWord, csvWords(text))}`, {
     headers: {

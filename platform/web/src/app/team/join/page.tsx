@@ -4,16 +4,16 @@ import { AuthShell } from "@/components/auth-shell";
 import { DashboardI18n, DocumentLang } from "@/components/dashboard-i18n";
 import { btn } from "@/components/ui";
 import { messagesFor, type Lang } from "@/i18n";
-import { LANG_INFO } from "@/i18n/config";
-import { dashboardMessages, getDashT, knownEnglish, type DashKey } from "@/i18n/dashboard";
+import type { DashKey } from "@/i18n/dashboard";
 import { localePath } from "@/i18n/paths";
+import { clientBrand } from "@/lib/agencies/brand";
 import { getStore } from "@/lib/data";
-import { dashboardText } from "@/lib/dashboard-lang";
+import { browserWords, dashboardLang, dashboardTextFor, ourText } from "@/lib/dashboard-lang";
 import { businessName, invitationForToken } from "@/lib/team/service";
 import { JoinForm } from "./form";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await dashboardText()).t("team.join.metaTitle"), robots: { index: false } };
+  return { title: (await ourText()).t("team.join.metaTitle"), robots: { index: false } };
 }
 
 /**
@@ -21,17 +21,19 @@ export async function generateMetadata(): Promise<Metadata> {
  * invitation's language: who invited whom to which business and as what,
  * then joining with a new password, or with the password of the Yallapp
  * account the email already has. Expired, used and unknown links say so.
+ * 92.14 Under the name of the business's agency when it is white-labelled:
+ * whoever opens the link may have no account, or one of another business.
  */
 export default async function JoinTeamPage({ searchParams }: PageProps<"/team/join">) {
   const raw = (await searchParams).token;
   const token = typeof raw === "string" ? raw : "";
   const store = await getStore();
   const check = await invitationForToken(store, token, new Date());
-  const fallback = (await dashboardText()).lang;
-  const lang: Lang = check.ok && ["en", "ar", "tr"].includes(check.invitation.lang) ? (check.invitation.lang as Lang) : fallback;
-  const t = getDashT(lang);
+  const lang: Lang = check.ok && ["en", "ar", "tr"].includes(check.invitation.lang) ? (check.invitation.lang as Lang) : await dashboardLang();
+  const brand = check.ok ? await clientBrand(store, check.client) : null;
+  const text = dashboardTextFor(lang, brand);
+  const { t, dir } = text;
   const site = messagesFor(lang).auth;
-  const dir = LANG_INFO[lang].dir;
 
   let body: React.ReactNode;
   if (!check.ok) {
@@ -100,9 +102,9 @@ export default async function JoinTeamPage({ searchParams }: PageProps<"/team/jo
     );
   }
   return (
-    <DashboardI18n lang={lang} messages={dashboardMessages(lang)} knownEnglish={lang === "en" ? {} : knownEnglish()}>
+    <DashboardI18n {...browserWords(text)}>
       <DocumentLang lang={lang} />
-      <AuthShell footer={false} lang={lang}>
+      <AuthShell footer={false} lang={lang} brand={brand}>
         <main lang={lang} dir={dir} className="flex flex-1 items-center justify-center px-4 pt-6 pb-14 sm:px-6">
           <section className="flex w-full max-w-[520px] flex-col gap-5 rounded-[20px] border border-line bg-white px-5 py-10 sm:px-9">{body}</section>
         </main>

@@ -8,7 +8,7 @@ import { whiteLabelOn } from "@/lib/agencies/brand";
 import { agencyMailServer, agencyMailTarget, agencyOtpSender, agencyWhatsapp } from "@/lib/agencies/messaging";
 import { loadAgencyTiers } from "@/lib/agencies/tiers";
 import { getCurrentUser } from "@/lib/auth/session";
-import { dashboardText } from "@/lib/dashboard-lang";
+import { ourText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import type { DataStore } from "@/lib/data/store";
 import type { AgencyMessaging, User } from "@/lib/data/types";
@@ -103,7 +103,7 @@ export async function testAgencyMailAction(_: FormState, formData: FormData): Pr
   if (!target) return { ok: false, message: "noServer", values };
   const now = new Date();
   if (!(await hitRateLimit(agent.store, RATE_LIMITS.agencyMailTest, agency.id, now)).allowed) return { ok: false, message: "testBusy", values };
-  const { t } = await dashboardText();
+  const { t } = await ourText();
   const name = agency.brand?.name || agency.name;
   try {
     await sendThroughServer(target, {

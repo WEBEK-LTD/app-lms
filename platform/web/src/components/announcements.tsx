@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { dismissAnnouncementAction } from "@/app/actions/announcements";
 import { announcementsReaching } from "@/lib/agencies/quiet";
+import { brandText } from "@/lib/agencies/words";
+import type { Lang } from "@/i18n/config";
 import { announcementsFor, announcementText } from "@/lib/announcements";
 import type { ClientContext } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
@@ -20,9 +22,12 @@ export async function clientAnnouncements(context: Pick<ClientContext, "client" 
   return announcementsFor(all, { state: context.account, license: null, app: null, licenses: context.licenses, apps: context.apps }, dismissed, new Date());
 }
 
+/** 92.14 What our team wrote, as this reader's dashboard says it: a white-labelled agency's name in place of ours. */
+const inBrand = (written: string, lang: Lang, { brand }: DashboardText) => (brand ? brandText(lang, written, brand) : written);
+
 function AnnouncementLink({ announcement, text }: { announcement: Announcement; text: DashboardText }) {
   if (!announcement.linkUrl) return null;
-  const label = announcement.linkLabel ?? text.t("common.learnMore");
+  const label = announcement.linkLabel ? inBrand(announcement.linkLabel, "en", text) : text.t("common.learnMore");
   return announcement.linkUrl.startsWith("/") ? (
     <Link href={announcement.linkUrl} className="flex items-center gap-1 self-start font-semibold">
       {label}
@@ -43,7 +48,8 @@ const BODY = "flex flex-col gap-2 text-[15px] leading-relaxed text-ink-2 [&_ol]:
 export async function AnnouncementCard({ announcement, dismissible = false }: { announcement: Announcement; dismissible?: boolean }) {
   const words = await dashboardText();
   const warning = announcement.severity === "warning";
-  const text = announcementText(announcement, words.lang);
+  const written = announcementText(announcement, words.lang);
+  const text = { lang: written.lang, title: inBrand(written.title, written.lang, words), body: inBrand(written.body, written.lang, words) };
   const dir = text.lang === "ar" ? "rtl" : "ltr";
   return (
     <section

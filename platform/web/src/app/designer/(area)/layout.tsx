@@ -9,16 +9,15 @@ import { Icon } from "@/components/icon";
 import { SignOutButton } from "@/components/sign-out";
 import { DesignerAvatar } from "@/components/studio-market/parts";
 import { ThemeSwitch } from "@/components/theme-switch";
-import { dashboardMessages, knownEnglish } from "@/i18n/dashboard";
 import { requireClient } from "@/lib/auth/session";
 import { getVisitorContact } from "@/lib/contact";
 import { getStore } from "@/lib/data";
-import { dashboardText } from "@/lib/dashboard-lang";
+import { browserWords, ourText } from "@/lib/dashboard-lang";
 import { designerChip } from "@/lib/studio-market/catalog";
 import "@/components/studio-market/market.css";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await dashboardText();
+  const { t } = await ourText();
   return { title: { default: t("studioMarket.designerArea"), template: "%s · Yallapp" }, robots: { index: false } };
 }
 
@@ -34,7 +33,8 @@ export default async function DesignerLayout({ children }: { children: React.Rea
   const store = await getStore();
   const designer = await store.getTemplateDesignerByClient(context.client.id);
   if (!designer) redirect("/designer/join");
-  const { t, lang, dir } = await dashboardText();
+  const text = await ourText();
+  const { t, lang, dir } = text;
   const contact = await getVisitorContact();
   const me = context.member ?? context.user;
   const notes = (await store.listMarketTemplates({ designerId: designer.id, statuses: ["changes_requested"] })).length;
@@ -82,7 +82,7 @@ export default async function DesignerLayout({ children }: { children: React.Rea
     },
   ];
   return (
-    <DashboardI18n lang={lang} messages={dashboardMessages(lang)} knownEnglish={lang === "en" ? {} : knownEnglish()}>
+    <DashboardI18n {...browserWords(text)}>
       <DocumentLang lang={lang} />
       <div lang={lang} dir={dir} data-site-theme="" className="flex min-h-screen flex-col bg-ivory md:flex-row">
         <a href="#main" className="sr-only z-50 rounded-[10px] bg-midnight px-4 py-2.5 font-semibold text-white focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:text-white">

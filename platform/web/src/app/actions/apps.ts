@@ -7,7 +7,7 @@ import { redirect } from "next/navigation";
 import { appLabel } from "@/lib/app/label";
 import { APP_DELETION_MESSAGES, deleteApp } from "@/lib/apps/deletion";
 import { APP_COOKIE, clientFor } from "@/lib/auth/session";
-import { dashboardText } from "@/lib/dashboard-lang";
+import { ourText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import { encryptionKey, licenseRefreshTestUrl, paymentApiUrls } from "@/lib/env";
 import type { FormState } from "@/lib/forms";
@@ -29,7 +29,7 @@ export async function deleteAppAction(_: FormState, formData: FormData): Promise
   const id = String(formData.get("appId") ?? "");
   const app = context.apps.find((a) => a.id === id) ?? null;
   if (!app) return { message: APP_DELETION_MESSAGES.gone, values };
-  const { k } = await dashboardText();
+  const { k } = await ourText();
   const shownName = appLabel(app) === "Untitled app" ? k("Untitled app") : appLabel(app);
   // What the plugin's site needs to hear of it, read while the license can still be read.
   const license = await store.getLicenseForApp(app.clientId, app.id);

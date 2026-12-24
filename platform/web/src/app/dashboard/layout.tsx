@@ -18,7 +18,6 @@ import { AppSwitcher } from "@/components/app-switcher";
 import { SectionSwitch } from "@/components/section-switch";
 import { BusinessSwitcher } from "@/components/business-switcher";
 import { UpdatesBell } from "@/components/updates-bell";
-import { dashboardMessages, knownEnglish } from "@/i18n/dashboard";
 import { appLabel, licensePageName, MAX_APPS_PER_CLIENT } from "@/lib/app/label";
 import { appTypeName, contentNavOf, kindOf, usersLabelOf } from "@/lib/app/kinds";
 import { chatSessionKind } from "@/lib/chat/access";
@@ -31,7 +30,7 @@ import { getVisitorContact } from "@/lib/contact";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { studioAccountPathFor, studioPathFor } from "@/lib/studio/section";
-import { bellWords, dashboardText } from "@/lib/dashboard-lang";
+import { bellWords, browserWords, dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import { ShopSampleProvider } from "@/components/studio/shop-sample";
 import { shopSampleOf } from "@/lib/studio/shop-sample";
@@ -207,7 +206,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     .filter((group) => group.items.length);
 
   return (
-    <DashboardI18n lang={lang} messages={dashboardMessages(lang)} knownEnglish={lang === "en" ? {} : knownEnglish()}>
+    <DashboardI18n {...browserWords(text)}>
       {/* 175 Studio's samples (the gift checkout's) in the shop's currency, places and today. */}
       <ShopSampleProvider value={shopSampleOf(context.app, context.client, await currentRates(await getStore()), now)}>
       <DocumentLang lang={lang} />

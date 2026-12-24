@@ -3635,7 +3635,7 @@ export const ar: Messages = {
   pictures: "الصور",
   picturesHint: "اسحب صورة على الموبايل، أو دوس عليها تتضاف بعد اللي انت مختاره.",
   picturesMine: "صورك",
-  picturesYallapp: "صور يلا آب",
+  picturesYallapp: "صور Yallapp",
   picturesNone: "لسه مفيش صور.",
   picturesUpload: "ارفعها من الميديا",
   picturesLoading: "بنحمّل الصور…",

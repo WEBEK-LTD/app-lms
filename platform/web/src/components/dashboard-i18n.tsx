@@ -3,15 +3,17 @@
 import { createContext, useContext, useEffect, useMemo, type ReactNode } from "react";
 import type { Lang } from "@/i18n/config";
 import { setDocumentLang } from "./html-shell";
-import { flattenMessages, formatDate, formatMessage, formatNumber, lookup, translateFrom } from "@/i18n/format";
+import { findTranslation, flattenMessages, formatDate, formatMessage, formatNumber, lookup } from "@/i18n/format";
 import type { DashboardMessages, DashT } from "@/i18n/dashboard";
-import { nestedValue } from "@/i18n/dashboard/nested";
+import { isKnownKey, nestedValue } from "@/i18n/dashboard/nested";
+import { brandText, type DashBrand } from "@/lib/agencies/words";
 
 /**
  * 56 The dashboard's language in client components. The dashboard layout
  * (and /pending) wraps the page in `DashboardI18n` with the person's language
  * and that language's catalog (one language, sent with the page, not in the
- * scripts), so `useDashT()` gives `t("area.key")` like the server's.
+ * scripts; `browserWords()` in lib/dashboard-words.ts makes both), so
+ * `useDashT()` gives `t("area.key")` like the server's.
  * Shared components (form.tsx) use `useKnownText()` and `useOptionalDashT()`,
  * which do nothing outside the dashboard: the admin and the website are
  * unchanged.
@@ -21,6 +23,7 @@ interface DashboardI18nValue {
   lang: Lang;
   t: DashT;
   known: (english: string) => string;
+  brand: DashBrand | null;
 }
 
 const Context = createContext<DashboardI18nValue | null>(null);
@@ -29,21 +32,27 @@ export function DashboardI18n({
   lang,
   messages,
   knownEnglish,
+  brand = null,
   children,
 }: {
   lang: Lang;
   messages: DashboardMessages;
-  /** The English `known` texts by key (only for Arabic and Turkish): server messages are matched against them. */
+  /** The English `known` texts that server messages are matched against, by key: in English, only the ones a brand changed. */
   knownEnglish: Record<string, string>;
+  /** 92.14 The client's white-labelled agency; the messages already say its name. */
+  brand?: DashBrand | null;
   children: ReactNode;
 }) {
   const value = useMemo<DashboardI18nValue>(() => {
     const t: DashT = (key, values) => formatMessage(lang, lookup(messages, key), values);
-    if (lang === "en") return { lang, t, known: (english) => english };
-    const source = new Map(Object.entries(knownEnglish));
-    const target = new Map([...flattenMessages(messages)].filter(([key]) => source.has(key)));
-    return { lang, t, known: (english) => translateFrom(lang, source, target, english, nestedValue(lang, source, target)) };
-  }, [lang, messages, knownEnglish]);
+    if (lang === "en" && !brand) return { lang, t, known: identity, brand };
+    const target = new Map([...flattenMessages(messages)].filter(([key]) => isKnownKey(key)));
+    const source = new Map(lang === "en" ? target : []);
+    for (const [key, text] of Object.entries(knownEnglish)) source.set(key, text);
+    const nested = nestedValue(lang, source, target);
+    const known = (english: string) => findTranslation(lang, source, target, english, nested) ?? (brand ? brandText("en", english, brand) : english);
+    return { lang, t, known, brand };
+  }, [lang, messages, knownEnglish, brand]);
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }
 
@@ -57,6 +66,11 @@ export function useDashT(): DashT {
 /** `t`, or null outside the dashboard (the admin, the website). */
 export function useOptionalDashT(): DashT | null {
   return useContext(Context)?.t ?? null;
+}
+
+/** 92.14 The client's white-labelled agency (its logo, or its name in its colour), or null: ours. */
+export function useDashBrand(): DashBrand | null {
+  return useContext(Context)?.brand ?? null;
 }
 
 /** The dashboard's language ("en" outside it). */
