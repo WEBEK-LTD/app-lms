@@ -336,7 +336,7 @@
   ]
  },
  "navigation": {
-  "version": "draft.c25ee6480ea46dcf~t5a4d9627.ar.c7f04688579",
+  "version": "draft.75f82ac1060635a5~t5a4d9627.ar.c7f04688579",
   "tabs": [
    {
     "id": "home",
@@ -472,7 +472,7 @@
    },
    {
     "slug": "product",
-    "title": "Product page",
+    "title": "صفحة المنتج",
     "updated_at": "2027-03-01T08:00:00.000Z",
     "screen": "product"
    }
@@ -4139,7 +4139,7 @@
   },
   "product": {
    "slug": "product",
-   "title": "Product page",
+   "title": "صفحة المنتج",
    "updated_at": "2027-03-01T08:00:00.000Z",
    "show_title": false,
    "blocks": [],
