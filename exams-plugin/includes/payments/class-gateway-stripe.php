@@ -3,7 +3,10 @@
  * Stripe Checkout (hosted page), through the Stripe API with the secret key.
  *
  * start(): POST /v1/checkout/sessions (mode payment, one line for the exam,
- * client_reference_id = our order) with an Idempotency-Key per order.
+ * client_reference_id = our order) with an Idempotency-Key per order. The
+ * site's owner is the seller: Stripe's Managed Payments, on by default in some
+ * new accounts, is turned off for the session (it refuses every exam without
+ * a product tax code).
  * confirm(): GET the session; it must be paid, for our order, for the same
  * amount and currency.
  * webhook(): the Stripe-Signature header (t=…,v1=HMAC-SHA256 of "t.body"
@@ -28,6 +31,7 @@ final class Gateway_Stripe extends Gateway {
 
 	const KEY       = 'stripe';
 	const API       = 'https://api.stripe.com/v1';
+	const VERSION   = '2025-09-30.clover';
 	const TOLERANCE = 300;
 	const EXAM_KEYS = array(
 		'on'       => 'stripe_on',
@@ -57,7 +61,7 @@ final class Gateway_Stripe extends Gateway {
 		return array( 'checkout.stripe.com' );
 	}
 
-	private function call( $method, $path, $form = null, $idem = '' ) {
+	private function call( $method, $path, $form = null, $idem = '', $version = '' ) {
 		$args = array( 'headers' => array( 'Authorization' => 'Bearer ' . self::secret() ) );
 		if ( null !== $form ) {
 			$args['form'] = $form;
@@ -65,7 +69,30 @@ final class Gateway_Stripe extends Gateway {
 		if ( '' !== $idem ) {
 			$args['headers']['Idempotency-Key'] = $idem;
 		}
+		if ( '' !== $version ) {
+			$args['headers']['Stripe-Version'] = $version;
+		}
 		return Http::json( 'Stripe', $method, self::API . $path, $args );
+	}
+
+	/**
+	 * Opens a Checkout Session with Managed Payments off. Stripe reads that
+	 * choice from its 2025-03-31 version on, so the request names a version,
+	 * whatever the account's default is. An account Stripe doesn't let choose
+	 * is asked once more without it, with a key of its own.
+	 *
+	 * @param array  $form Session form.
+	 * @param string $idem Idempotency key.
+	 * @return array|WP_Error
+	 */
+	private function open_session( array $form, $idem ) {
+		$off = $form + array( 'managed_payments' => array( 'enabled' => 'false' ) );
+		$res = $this->call( 'POST', '/checkout/sessions', $off, $idem, self::VERSION );
+		$why = is_wp_error( $res ) ? (array) $res->get_error_data() : array();
+		if ( 400 === (int) ( $why['status'] ?? 0 ) && 0 === strpos( (string) ( $why['param'] ?? '' ), 'managed_payments' ) ) {
+			return $this->call( 'POST', '/checkout/sessions', $form, $idem . '-plain', self::VERSION );
+		}
+		return $res;
 	}
 
 	/**
@@ -116,7 +143,7 @@ final class Gateway_Stripe extends Gateway {
 		if ( ! $this->ready() ) {
 			return new WP_Error( 'yalla_exams_gateway', $this->missing() );
 		}
-		$res = $this->call( 'POST', '/checkout/sessions', self::session_form( $order, $item, $back, $cancel ), 'yalla-exams-order-' . (int) $order['id'] . '-' . md5( (string) $order['amount'] . $order['currency'] ) );
+		$res = $this->open_session( self::session_form( $order, $item, $back, $cancel ), 'yalla-exams-order-' . (int) $order['id'] . '-' . md5( (string) $order['amount'] . $order['currency'] ) );
 		if ( is_wp_error( $res ) ) {
 			return $res;
 		}
