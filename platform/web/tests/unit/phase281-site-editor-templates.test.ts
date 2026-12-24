@@ -85,6 +85,7 @@ const PAGES: Record<string, (lang: L) => Promise<ReactNode>> = {
  * purpose: print the new ones then.
  * 292 Taken again on 24 December 2026: the company under the footer is their only change.
  * 295.7 The car showroom's page (its five templates), and the docs' list and Studio's guide (any of Studio's templates, 21 demos) taken again: nothing else on them changed.
+ * And the templates in Arabic and Turkish: a name with Arabic words is written right to left, and the home is called by its name there.
  */
 const BEFORE: Record<string, Record<L, string>> = {
   "solutions": { en: "fce808d9c2655b2ad79087b0fb35f5be6a8459f3849ffcd80942d47fa8294bbb", ar: "7363361b995844f58755259d29be23b929ef4d2243ef061f797806696079ff38", tr: "0e87a916afedbd2aca1540cae451c4292fd09f862c93776b76e2fec3c91c53b4" },
@@ -92,10 +93,10 @@ const BEFORE: Record<string, Record<L, string>> = {
   "solution:school": { en: "053adcace42318d9bf9eb81a933271bd187c23152a1fbd635fdb50304d8d98e2", ar: "2ed0368f93d15919dea3d207b25dc7946043a5abcd0860c01847e99c31ed3421", tr: "6324a5e5705e00b0842f814fc2b5a05fc1f1166a8a0ae717ca58aa07ec42571d" },
   "solution:delivery": { en: "42bf605dd0873c4d3d8cd4905c233bdf5fa53159ce42b2003dee822a408e89ed", ar: "16e81b6fb360ea3e90afea50709f848ac8bfffdf650a216a05ca0891a1874351", tr: "bd3578c93eadbfbd1c0c4cacf63bf0847f77c190a22c1c919f57ff50358fd298" },
   "solution:car-showroom": { en: "8a2f7c12ed993f9b2087bbb4f2a3a1807a15840a8c6d998eff04b89fc53bd304", ar: "841bb640cfecc362dec7ff5e873bbb6040c7dbfce1ebdaef01820e88d7c785c9", tr: "7f783f49952b03680f2ffc075a44672024ac0bd949618a6db1e07ac75ae4036a" },
-  "templates": { en: "11fdb93daa1b3499019ace1588a3981adcffe4b99f08f279abb19fef7abe4176", ar: "eea441126880d175039fae2f4e1e1d4858d34eeaf5ad4d0c4c917fbe58ae429e", tr: "ec105edf352bf4f4576f893e99007afb024a9454eea732f13fb13edfedcab436" },
+  "templates": { en: "11fdb93daa1b3499019ace1588a3981adcffe4b99f08f279abb19fef7abe4176", ar: "41ae749e2ed7cef92b38f97ef909c634657be14e8cdec982d5499b08eb4eab91", tr: "ec105edf352bf4f4576f893e99007afb024a9454eea732f13fb13edfedcab436" },
   "templates?q": { en: "23e5e0dd5316973a4df2f8871427251e64b9df3ab3ab3fcef29cad45451a6bbc", ar: "c044d5a17002f97c7bbec269a179f2f330de0e7675ef6818faaa8bf31ada35f0", tr: "3144f7f08a91e2ab69dc9ab4e591874fdd48e20a2000dffc3b6a8f806293c897" },
-  "template:peony-house": { en: "63d7d83baae326036eeae4124a77fa39e955949b4345b26a859eb97d8523f6af", ar: "067739579d9d0f96e64c0c07136d0f75009aee8a2ac07d14121e8ceddf334452", tr: "8ddbd05f92244ded3532317c10a3ae7890c9003a7d83d5610204eef9ff048013" },
-  "template:quiet-market": { en: "d00da7121dbc98a1b6465a891f85eb4462b22a6924ac59e6b57c56d64f444442", ar: "c16afb281fecda0b227f08c2b6a9570c41fffdbf95602eb67e6b401a21731a4b", tr: "df4e689253196d4bb86c3f9f1257b84b85ff9baade56fb231aa7d4f0415f2ff2" },
+  "template:peony-house": { en: "63d7d83baae326036eeae4124a77fa39e955949b4345b26a859eb97d8523f6af", ar: "4f45f7be028d24fb71bea53bd2cd3cf05b2e1abaa2ba3c77dfe50e7e3887d5a4", tr: "fd6f842441cfa7ee5a78d7e859787e14c8d60605846fb389a017754439cc9333" },
+  "template:quiet-market": { en: "d00da7121dbc98a1b6465a891f85eb4462b22a6924ac59e6b57c56d64f444442", ar: "dc845a021c333856c97e50bf09e3c8bb0abcc06f0c8ba851cb3bc440f7c511f0", tr: "f13baa51de92c51ec4667aac784e65b6620b9f85d3e8724b55c277b5ec6876f2" },
   "story:school": { en: "6938b33e1d6173a9c0d60bf98246bae6dd6cf1c678081bc15eeba581e20a664b", ar: "698990ddea206e9063118d657f07cf2b0dcd8d21b841525ba7fa2befae41931e", tr: "9e747c4df20a26b74ca66e98e4ea2204e42de64252dc6a8766da6626d584d9ee" },
   "story:car-showroom": { en: "9f8e55640193d32dac9f3e1ab22bc697b31fef6ba843fc49c87d25b160ed97db", ar: "10e9c14e92c4e0dab93ca4343de45184c506b5cb440ed4f20171d21356f81c50", tr: "6f201713534a7e26497ab32a4dd473f629b286abbcd0abd9f2625c097134cbd6" },
   "docs": { en: "66d892ef2e0e967a956d743b91c5ce9a3ce38d93eaf3952cc996e95cd2007233", ar: "641f9c772441bb68f0b22b50f1566628f6a25c692f05e014484c73463c9a9885", tr: "7b69adf57bdad55560b49f1fd4af275f33102b1c314425458e9043741f682097" },
