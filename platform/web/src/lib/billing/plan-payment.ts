@@ -6,7 +6,7 @@ import type { App, Client, License, PlanPayment, StoragePack, User } from "../da
 import { givePaidStorage, paidPacks } from "../media/packs";
 import { noteMilestones } from "../milestones/record";
 import { PaymentError } from "../payments/errors";
-import { confirmCheckout, PROVIDER_NAME, providerTakes, startCheckout, type PaymentAccount, type ProviderUrls } from "../payments/provider";
+import { confirmCheckout, needsBillingAddress, PROVIDER_NAME, providerTakes, startCheckout, type PaymentAccount, type ProviderUrls } from "../payments/provider";
 import { mainPeriodOf, planPriceOf, type Plan, type PlanInfo } from "../plans";
 import { paymentMonthsOf, periodLabel, type PeriodKey } from "./periods";
 import { applyPaidAddon } from "../addons/payment";
@@ -56,13 +56,20 @@ export function cardPlans(plans: Record<Plan, PlanInfo>, provider?: PaymentAccou
   });
 }
 
-export function readBilling(input: Record<string, unknown>): { ok: true; billing: BillingDetails } | { ok: false; errors: Record<string, string> } {
+/**
+ * The city and billing address typed before the payment page. 296 Asked for
+ * only when the gateway needs them (needsBillingAddress): every other one
+ * takes the buyer straight to its page.
+ */
+export function readBilling(input: Record<string, unknown>, provider: PaymentAccount["provider"]): { ok: true; billing: BillingDetails } | { ok: false; errors: Record<string, string> } {
   const text = (name: string, max: number) => (typeof input[name] === "string" ? (input[name] as string).trim().slice(0, max) : "");
   const errors: Record<string, string> = {};
   const city = text("city", 60);
   const address = text("address", 300);
-  if (city.length < 2) errors.city = "Enter your city.";
-  if (address.length < 8) errors.address = "Enter your billing address.";
+  if (needsBillingAddress(provider)) {
+    if (city.length < 2) errors.city = "Enter your city.";
+    if (address.length < 8) errors.address = "Enter your billing address.";
+  }
   return Object.keys(errors).length ? { ok: false, errors } : { ok: true, billing: { city, address } };
 }
 

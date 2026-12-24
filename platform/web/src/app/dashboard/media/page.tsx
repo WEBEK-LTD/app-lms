@@ -28,7 +28,7 @@ import { cannotBuy, cardOffers, offerName, packOffers, packPrice } from "@/lib/m
 import { formatBytes } from "@/lib/media/quota";
 import { getMediaStorage } from "@/lib/media/storage";
 import { appStorage } from "@/lib/media/usage";
-import { PROVIDER_NAME } from "@/lib/payments/provider";
+import { needsBillingAddress, PROVIDER_NAME } from "@/lib/payments/provider";
 import { formatStorage, lowestPlanWith } from "@/lib/plans";
 import { formatList } from "@/i18n/format";
 import { priceView } from "@/lib/billing/display";
@@ -377,6 +377,7 @@ export default async function MediaPage({ searchParams }: PageProps<"/dashboard/
               <BuyStorageForm
                 appId={app.id}
                 provider={PROVIDER_NAME[account.provider]}
+                needsAddress={needsBillingAddress(account.provider)}
                 options={offers.map(({ offer, monthly }) => {
                   const price = packPrice(monthly, license.expiresAt, now, graceDays);
                   return {

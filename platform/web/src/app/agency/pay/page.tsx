@@ -13,7 +13,8 @@ import { formatAmount } from "@/lib/billing/prices";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import { planFitsSection, planPayableFor, planPeriods } from "@/lib/plans";
-import { getPlans } from "@/lib/settings/platform";
+import { needsBillingAddress } from "@/lib/payments/provider";
+import { getPlans, yallappBilling } from "@/lib/settings/platform";
 import { loadAgencyPage } from "../load";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -49,13 +50,14 @@ export default async function AgencyPayPage({ searchParams }: PageProps<"/agency
   const app = appId ? await store.getAppById(appId) : null;
   const client = app ? await store.getClientById(app.clientId) : null;
   if (!app || !client || client.agencyId !== agency.id || !mayAct) redirect("/agency/clients");
-  const [billing, balance, discountBp, plans, license, owner] = await Promise.all([
+  const [billing, balance, discountBp, plans, license, owner, gateway] = await Promise.all([
     agencyBilling(store),
     agencyBalance(store, agency.id),
     discountFor(store, agency),
     getPlans(store),
     store.getLicenseForApp(client.id, app.id),
     store.getUserById(client.userId),
+    yallappBilling(store),
   ]);
   if (!billing.balance && !billing.perApp) redirect("/agency/billing");
   const now = new Date();
@@ -127,7 +129,7 @@ export default async function AgencyPayPage({ searchParams }: PageProps<"/agency
                 </label>
               ) : null}
             </fieldset>
-            {billing.perApp ? (
+            {billing.perApp && needsBillingAddress(gateway.planProvider) ? (
               <div className="mt-4 grid max-w-2xl gap-4 border-t border-(--sp-line) pt-4 sm:grid-cols-2">
                 <span className="text-[13px] font-semibold text-(--sp-muted) sm:col-span-2">{t("agency.cardFields")}</span>
                 <Field label={t("agency.city")} name="city" autoComplete="address-level2" />

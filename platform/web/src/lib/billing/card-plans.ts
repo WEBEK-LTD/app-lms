@@ -1,4 +1,3 @@
-import type { CardPeriod, CardPlan } from "@/components/plan-payment-form";
 import type { PaymentProviderId, SwitchesSetting } from "../data/types";
 import { planFitsSection, planPayableFor, planPeriods, planPrice, POUNDS_VIEW, type Plan, type PlanFamily, type PlanInfo, type PriceView } from "../plans";
 import { featureOn } from "../switches";
@@ -6,6 +5,33 @@ import { cardPlans } from "./plan-payment";
 import { offerFor, shownPrice } from "./prices";
 import { periodUnit, shownPeriods, type PeriodKey } from "./periods";
 export { periodPrices, periodsAmong, startPeriod } from "./period-prices";
+
+/** 133 One of a plan's billing periods a gateway can charge: its price, per month and the saving, worked out from the team's prices. */
+export interface CardPeriod {
+  key: PeriodKey;
+  /** "EGP 1,500". */
+  price: string;
+  /** "month", "6 months", "year", "2 years", "3 years" or "lifetime" (English; the page translates it). */
+  unit: string;
+  /** "EGP 250": per month; null for a month or lifetime. */
+  perMonth: string | null;
+  /** Whole percent saved against the shortest period. */
+  saving: number | null;
+  /** 52 "You'll be charged EGP 1,500 (about $30); your bank may convert it.", when the charge isn't in the shown currency. */
+  charge: string | null;
+}
+
+export interface CardPlan {
+  id: Plan;
+  name: string;
+  price: string;
+  period: string | null;
+  tagline: string;
+  /** 52 The charge line of its main period. */
+  charge?: string | null;
+  /** 133 The periods the plan offers; one, or none for a plan from before. */
+  periods?: CardPeriod[];
+}
 
 /**
  * The plans clients can pay by card, ready for the payment form; without the ones the team switched card payments off for (11.5), 37 or that

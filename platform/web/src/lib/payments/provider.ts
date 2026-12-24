@@ -65,6 +65,11 @@ export function providerTakes(provider: PaymentProviderId, currency: string): bo
   return (PROVIDER_CURRENCIES[provider] as string[]).includes(currency);
 }
 
+/** 296 iyzico's checkout is refused without the buyer's city and address; the others ask for what they need on their own page. */
+export function needsBillingAddress(provider: PaymentProviderId): boolean {
+  return provider === "iyzico";
+}
+
 /** 135.4 The currencies to name in a sentence: all of a short list; the first 8 and "+N" of a long one (Stripe's 150, PayPal's 24). */
 export function takenCurrencies(provider: PaymentProviderId): string[] {
   const list = PROVIDER_CURRENCIES[provider];

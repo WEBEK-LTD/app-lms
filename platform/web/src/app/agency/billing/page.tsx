@@ -8,7 +8,7 @@ import { formatAmount } from "@/lib/billing/prices";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import type { AgencyLedgerKind } from "@/lib/data/types";
-import { providerTakes } from "@/lib/payments/provider";
+import { needsBillingAddress, providerTakes } from "@/lib/payments/provider";
 import { yallappBilling } from "@/lib/settings/platform";
 import { loadAgencyPage } from "../load";
 
@@ -118,8 +118,12 @@ export default async function AgencyBillingPage({ searchParams }: PageProps<"/ag
         <KitSection title={t("agency.topUp")} titleId="agency-topup" description={t("agency.topUpHint")}>
           <form action={topUpAgencyAction} className="grid max-w-2xl gap-4 sm:grid-cols-2" data-agency-topup="">
             <Field label={t("agency.amount")} name="amount" inputMode="decimal" required dir="ltr" placeholder="5000" />
-            <Field label={t("agency.city")} name="city" required autoComplete="address-level2" />
-            <Field label={t("agency.address")} name="address" required autoComplete="street-address" className="sm:col-span-2" />
+            {needsBillingAddress(gateway.planProvider) ? (
+              <>
+                <Field label={t("agency.city")} name="city" required autoComplete="address-level2" />
+                <Field label={t("agency.address")} name="address" required autoComplete="street-address" className="sm:col-span-2" />
+              </>
+            ) : null}
             <div className="sm:col-span-2">
               <SubmitButton>
                 <Icon name="credit_card" size={18} />

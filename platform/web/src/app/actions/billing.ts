@@ -69,12 +69,12 @@ export async function payPlanAction(_: FormState, formData: FormData): Promise<F
   if (!featureOn(await getSwitches(store), "plan_card_payments", plan.id)) {
     return { message: "Card payments aren't available for this plan. Message us on WhatsApp to pay.", values };
   }
-  const billing = readBilling(values);
-  if (!billing.ok) return { errors: billing.errors, values };
   // 52 Yallapp's account with the gateway the team chose for its plans (Kashier unless set otherwise);
   // 291.3 the way to pay the client chose among those the team turned on (Stripe, PayPal, pounds).
   const account = await yallappPlanAccount(store, encryptionKey(), context.user, gatewayOf(values.gateway));
   if (!account) return { message: "Card payments aren't available right now. Message us on WhatsApp to pay.", values };
+  const billing = readBilling(values, account.provider);
+  if (!billing.ok) return { errors: billing.errors, values };
   const view = await priceView(store, context.client, { fresh: true });
   // 52 Charged in pounds through Kashier wherever the client is; shown in dollars outside Egypt.
   let offer = offerFor(price, view.display, account.provider, view.egpPerUsd);
@@ -164,8 +164,11 @@ export interface CouponState {
   error?: string;
   /** "20% off" and the price per plan with the coupon. */
   message?: string;
-  /** 52 In the client's currency; `charge`: the line about the charge in pounds, when the price shows in dollars. 133 By "plan:period". */
-  prices?: Record<string, { price: string; was: string; free: boolean; charge: string | null }>;
+  /**
+   * 52 In the client's currency; `charge`: the line about the charge in pounds, when the price shows in dollars. 133 By "plan:period".
+   * 296 `usd`: both in US cents, for the currency the client looks at; null for a price in pounds.
+   */
+  prices?: Record<string, { price: string; was: string; usd: { price: number; was: number } | null; free: boolean; charge: string | null }>;
 }
 
 /** 291.3 The way to pay sent by the form (a gateway's id), or null for the default one. */
@@ -210,7 +213,8 @@ export async function checkCouponAction(_: CouponState, formData: FormData): Pro
         continue;
       }
       const lowered = loweredOffer(offer, check.amountCents);
-      prices[`${plan.id}:${key}`] = { price: formatMoney(lowered.shown), was: formatMoney(offer.shown), free: check.amountCents === 0, charge: lowered.line };
+      const usd = lowered.shown.currency === "USD" && offer.shown.currency === "USD" ? { price: lowered.shown.cents, was: offer.shown.cents } : null;
+      prices[`${plan.id}:${key}`] = { price: formatMoney(lowered.shown), was: formatMoney(offer.shown), usd, free: check.amountCents === 0, charge: lowered.line };
     }
   }
   if (!Object.keys(prices).length) return { error: firstError ?? "This coupon code isn't valid." };
@@ -218,7 +222,7 @@ export async function checkCouponAction(_: CouponState, formData: FormData): Pro
   return {
     code: code.toUpperCase(),
     prices,
-    message: `Coupon applied${applies.length < plans.length ? ` to ${applies.join(" and ")}` : ""}. The price below is what you pay.`,
+    message: `Coupon applied${applies.length < plans.length ? ` to ${applies.join(" and ")}` : ""}. The new price is what you pay.`,
   };
 }
 
