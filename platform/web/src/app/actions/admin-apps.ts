@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { demoStart } from "@/lib/admin/app-starts";
 import { recordAudit } from "@/lib/admin/audit";
 import { KINDS, kindById } from "@/lib/app/kinds";
 import { appLabel, MAX_APPS_PER_CLIENT } from "@/lib/app/label";
@@ -13,8 +14,7 @@ import { sendMoveApproval } from "@/lib/apps/move-notify";
 import { requireAdmin, startManaging } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import type { App } from "@/lib/data/types";
-import { ALL_DEMO_TYPES, demoKind, type DemoId } from "@/lib/demo/constants";
-import { DEMO_BRANDS } from "@/lib/demo/content";
+import { demoKind } from "@/lib/demo/constants";
 import { DEMO_NAME_MAX, makeFromDemo } from "@/lib/demo/start";
 import { appPlan } from "@/lib/entitlements";
 import { signingSecret } from "@/lib/env";
@@ -65,13 +65,11 @@ async function clientApp(clientId: string, appId: string | null): Promise<App | 
 
 // 132.111 Making an app for a client
 
-/** What a new app starts from: a demo (`demo:<id>`), an empty app (`kind:<id>`) or an empty Studio project (`studio:<id>`). */
-export type AppStart = `demo:${DemoId}` | `kind:${string}` | `studio:${string}`;
-
 /**
- * Makes an app in the client's account as they would (from a demo, or an
- * empty app or Studio project of a kind), then opens it as the client: in
- * the editor, the dashboard working in their account.
+ * Makes an app in the client's account as they would (from a demo or one of
+ * Studio's templates, or an empty app or Studio project of a kind:
+ * lib/admin/app-starts.ts), then opens it as the client: in the editor, the
+ * dashboard working in their account.
  */
 export async function createAppForClientAction(_: FormState, formData: FormData): Promise<FormState> {
   const admin = await requireAdmin("clients.edit");
@@ -91,13 +89,13 @@ export async function createAppForClientAction(_: FormState, formData: FormData)
   const owner = await store.getUserById(client.userId);
   const lang: Lang = isLang(owner?.language) ? owner.language : "en";
   const languages = startLanguages(lang, (await appDefaults(store)).languages);
+  const fromDemo = demoStart(values.start);
   let made: { app: App; open: string };
-  if (how === "demo" && (ALL_DEMO_TYPES as readonly string[]).includes(id)) {
-    const demo = id as DemoId;
+  if (fromDemo) {
     // The account's first app may have its plan already; an added app has none until it's paid.
     const license = apps.length ? null : (await store.listLicensesByClient(clientId)).find((l) => l.appId === null) ?? null;
-    if (!appTypeOn(switches, demoKind(demo).engine, license?.plan ?? null)) return { errors: { start: "This kind of app is switched off for new apps." }, values };
-    made = await makeFromDemo(store, { clientId, plan: await appPlan(store, license, now), lang }, { demo, name: values.name, colour: DEMO_BRANDS[demo].primaryColor, logoAssetId: null, iconAssetId: null }, now);
+    if (!appTypeOn(switches, demoKind(fromDemo.demo).engine, license?.plan ?? null)) return { errors: { start: "This kind of app is switched off for new apps." }, values };
+    made = await makeFromDemo(store, { clientId, plan: await appPlan(store, license, now), lang }, { ...fromDemo, name: values.name, logoAssetId: null, iconAssetId: null }, now);
   } else if (how === "kind" || how === "studio") {
     const kind = kindById(id);
     if (!kind || !KINDS.includes(kind)) return { errors: { start: "Choose what the app starts from." }, values };

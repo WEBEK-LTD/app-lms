@@ -84,13 +84,13 @@ const PAGES: Record<string, (lang: L) => Promise<ReactNode>> = {
  * templates below; ids the store makes left out). A later change to a page's own content changes these on
  * purpose: print the new ones then.
  * 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and twice more that day, for the three contact numbers and (294.8) the single WhatsApp links, now picked in the browser.
- * 295.7 And for every template on Studio Market: the car showroom's page (its five templates), the docs' list and Studio's guide (any of Studio's templates, 21 demos), and in Arabic and Turkish the templates themselves (a name with Arabic words is written right to left, and the home is called by its name).
+ * 295.7 And for every template on Studio Market: the car showroom's page (its five templates), the docs' list and Studio's guide (any of Studio's templates, 21 demos), and in Arabic and Turkish the templates themselves (a name with Arabic words is written right to left, and the home is called by its name). 295.8 And for Studio's words about its demos' looks: some have more than two.
  */
 const BEFORE: Record<string, Record<L, string>> = {
   "solutions": { en: "04b502bafab4b529be59aae7a14336cca2bdf88b17074b0d5f3f01b032cdc996", ar: "c04fa7b419d85fbf7c3949e395e43a82e78e48a886a7b2c2d2526f161b11d84f", tr: "383a17ab4589ca82671e40889b5ce039aab3c6fcedbcf62c7c94d89046b29def" },
   "solution:academy": { en: "d9f80dca15ee063fb7a8c101c7502d8d2db56780289157b6042e75a1877294c4", ar: "f609eb68db1a2decad1b30336cee8bacbe7a3b88d55b37e7ad3b717a67ed73c7", tr: "c020b8947cb722b83085cfbb372354de734a1593ad6cac58b392e223376ca628" },
-  "solution:school": { en: "9f0c3dea9b45a622599f154bc22af170f5c37b52bd39c5ac75bd326af03e0884", ar: "8b156d4f16a3664087d375c718fb085d1d3208e273adb11deaef32a55b038940", tr: "3640c090ec416d3c5d5222ba52f76f6b4d5a226a3108eb96233f3cf25f8c101a" },
-  "solution:delivery": { en: "f748ac6a4a5a952a73fb025087b3b7f815b2ce8b92b8b66d69745bb922399aee", ar: "a12a3eb80fccd2194786c445a77f034af1000bd389b5490c1e7352e5e5d90448", tr: "5a37b41f0618e5d207944d46aab881f22d52269ef1f4df0ad1ec329b26faf51a" },
+  "solution:school": { en: "f6edec9e28e1f1f589b49096960df4a1bf462def09ec8a6be0b71b2fa55d61fc", ar: "ffcfdc891d7ef3ba35c96f019a8e18b14377a2c607962428d529697b24e1607f", tr: "f75de872dabce450c0cc34c389118971e9c594385c1d9ef0c75e79b94a8665de" },
+  "solution:delivery": { en: "31cff6099660dbb19bef66edf160c3deb89d3b7be0a23b6eb002c95e12040d0c", ar: "a8152fd042cae1f355a79c249a3bfd573a30f49440c42ca311a206ee46090799", tr: "59da328de0fc849cfaad374d7de45bc139320ddabb3d5557c46bcaa1cc633594" },
   "solution:car-showroom": { en: "3e7eac1f84cb6df060b697f7d96c0fd604ba27be3cfb3523721d55fb13c252fc", ar: "ad83c4396a529f8d698ff3b6448f14dabe065192e5ba03720769fadb2fcfae4a", tr: "c99d78fa71fe87445420ff2abb95e81776303dc0a1dd0c912d0bbd95b4a2df21" },
   "templates": { en: "11525cd32a0858f238dced4529a5b63b42cd2546df5b7fbbe9ac6ce7c095dc8a", ar: "36cde8c6742f6c726a42da4fd44bc9c8d0c66ac2629076c59e5e9167ef0f9c46", tr: "9ba7569785a023b7d498f6ded5b22f95571203bbb550abc37d7fadb0a254c3ec" },
   "templates?q": { en: "1cd66e4c41524642c82e6547c5ccf6883af023e6a066975407a22ceaa1e8362b", ar: "2a3ef32125cfd7f5deace5de8d44b7743c66d799c87014d745e62547e90a1fb3", tr: "57b2462e6db5fc35de66a124a64c5604c4b60e3a36cffefa3c21eb01bad4acfe" },

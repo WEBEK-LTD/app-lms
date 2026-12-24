@@ -1271,7 +1271,7 @@ Drag a section onto the page, or click it to add it at the end. Each one is made
 
 ## Templates
 
-**Templates** starts the open page from a whole page; its elements are replaced, and **Undo** brings them back. Your kind of project's templates come first: its demo, marked **Recommended** (like **Our demo: Sofra Eats**), then the demo's two Signature looks, each the whole app in that look, then the kind's other templates, like **Food, photo first**, **Market, photo tiles**, **Courier in the city**, **Ride at night**, **Taxi map**, **Today at school**, **Real teachers** or **Premium academy**. An academy starts with Ufuq Academy's two looks, **Night cinema** and **Gold ring**. A shop, other than a restaurant or café, starts with Leqaa's two looks, **Rose hour** and **Botanical press**, marked **New**. **Brand**, **Contact** and **Blank page** fit every project.
+**Templates** starts the open page from a whole page; its elements are replaced, and **Undo** brings them back. Your kind of project's templates come first: its demo, marked **Recommended** (like **Our demo: Sofra Eats**), then the demo's Signature looks, each the whole app in that look, then the kind's other templates, like **Food, photo first**, **Market, photo tiles**, **Courier in the city**, **Ride at night**, **Taxi map**, **Today at school**, **Real teachers** or **Premium academy**. An academy starts with Ufuq Academy's two looks, **Night cinema** and **Gold ring**. A shop, other than a restaurant or café, starts with Leqaa's two looks, **Rose hour** and **Botanical press**, marked **New**. **Brand**, **Contact** and **Blank page** fit every project.
 
 Seven landing pages, each marked **New**, fit every project too: home pages in your project's own main colour with a night made for each, made for your kind of project (its photos, words, screens and list). The live card shows only the person's own course, child, order, parcel or ride, when they're signed in. Nothing is made up: the numbers, quotes and promises are yours to write, in [brackets].
 
@@ -1325,9 +1325,9 @@ Each demo is a real app made in Studio, in English, Arabic and Turkish, light an
 
 Each demo's earlier home is also a template for its kind of project, so any project can start a page like it.
 
-## Two looks for every demo
+## The looks of each demo
 
-Every demo has two Signature looks. Look A is the demo itself; look B is another whole app, with its own home, pages, tabs, bar, colours, font, sign-in screen and account menu. Both are real templates: either one starts a real project.
+Each of these demos has two Signature looks, and Nakhla School three. Look A is the demo itself; every other look is another whole app, with its own home, pages, tabs, bar, colours, font, sign-in screen and account menu. All of them are real templates: any of them starts a real project.
 
 - **Sofra Eats**: **Editorial menu**, and **Bento table** (the order in a gold ring, the cuisines as a photo bento, a turned band of dishes and a dark floating pill).
 - **Zad**: **Market arches**, and **Night aisle** (the aisle's photo with the order as a slim pill and the minutes to the door, the departments as stories and the places as a deck).
@@ -1335,7 +1335,7 @@ Every demo has two Signature looks. Look A is the demo itself; look B is another
 - **Masar Rides**: **Living map**, and **Horizon** (the city tilted to the horizon, "Where to?" large with the person's name, the driver's minutes and the fares).
 - **Lamha Taxi**: **Two-ink cab**, and **Glance radar** (the free taxis' count large, a radar of the taxis around, the classes and a dock).
 - **Safra**: **Cover story**, and **Bento atlas** (the next trip's days over its legs, the stays as a bento, a stay and a flight at one price, and the departures).
-- **Nakhla School**: **Morning edition**, and **Family passes** (the chosen child's day as a pass, the school bus, the forms to sign and the news).
+- **Nakhla School**: **Morning edition**, **Family passes** (the chosen child's day as a pass, the school bus, the forms to sign and the news), and **The crest** (the school's building under a palm-green shade with the greeting, the chosen child's day, the school bus live, the family's shortcuts, the news and the forms to sign, in green and brass).
 - **Rawaq Academy**: **Faculty index**, and **On air** (the teachers in a full-screen slider, the teachers in rings and the popular courses in a grid).
 - **Ufuq Academy**: **Night cinema**, and **Gold ring** (the course in a gold ring, the streak with this week's days, the live class and the picked courses in a list, with a dock).
 - **Leqaa**: **Rose hour**, in blush and plum, and **Botanical press** (the petal header over the page, "Who are the flowers for?" with the occasions as chips, the edit as numbered cards, Send today as a ticket, the flash sale on forest green, the collections as arches, a filmstrip from the atelier, the price list and the bouquet's three steps, in sage and forest with peach, the petal bar as a forest capsule).

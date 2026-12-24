@@ -187,18 +187,19 @@ const AROUND: Record<string, (lang: L) => Promise<ReactNode> | ReactNode> = {
  * downloads and designer; the designer's new ids made the same), and the pages around them that share
  * their code. A later change to a page's own content changes these on purpose: print the new ones then.
  * 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and twice more that day, for the three contact numbers and (294.8) the single WhatsApp links, now picked in the browser.
+ * 295.8 And for Studio's words about its demos' looks: some have more than two.
  */
 const BEFORE: Record<string, Record<L, string>> = {
-  "yallapp-studio": { en: "04d12b9e4c408fc474c59158fcb819d9d3005eb8fea8211e621663129f2c89b2", ar: "42898ee71af3b89b9b2a615ad2b0763e6e7b8deba208b5165b1009cd48e5dd9e", tr: "0662b98e6a74ffeef12fc144ecdb9d6a7dfa5508a2a643e066088841c17db504" },
+  "yallapp-studio": { en: "12f6d3922959b6e8ad6879156494374732ce70bbffe4ec84b34104fa3ab6eab4", ar: "362d2b18714e23df27abbcda827e5ae461ea4ccb0ce03caf0766891c66b20d8d", tr: "a17742e17ec404326d3372a3af6e6baf6d14ea2f63064a4c7706d54196f2f38c" },
   "yallapp-courier": { en: "e9994bf18ac63161105e029a5c059b12b034c4397838831011deb59de229b02f", ar: "ca264ad02451a93e92ce79f2afb790b5d54b5d3f199317d39dfd113b65fd1693", tr: "704051617d3fefaecdca7c0857758a87aff647ec7d61adb0c57b0195af2db9e2" },
   "yallapp-community": { en: "d5a4367cf8d01318e4b462ad2b4f0155e1beb34d97bcd036b1cd6529d79d1e3b", ar: "0be23e921c279e3830965f7a0bf5787ace7bd5c984a599ea208689e3e7994d68", tr: "4aa50fc930b56be9131b09f371651d62be688a0ac4a997170729bd9eba6ef382" },
   demo: { en: "39c234979724fb9acb405560423869beb9567b93576a2d11096fdc713ff5a315", ar: "ad060977869e5acb2807fe4017551617a96313c242f7d370ff45d578a9c0bf46", tr: "7d94cd4e48ef45c00e45b3d50d6eb9e5fcefc065dbcefc29895f7ff56d8e5465" },
-  "demo-studio": { en: "f02e75c1d86a957fc66e24604fd23b9003c78057f6ecb92bbb6269f388de46cb", ar: "4b4395e6febe8d0b133bbc9f947bd5f7bac832b2f0abba17204be56b84eb1d29", tr: "1450c87e9ede225cad579bbd083b9e3e9b8d46bf5c6acd5ee309623d915acdfd" },
+  "demo-studio": { en: "6f902f451fcab171c6c9dadffd5ade6a3446510f390aa81d0a881757baae78f8", ar: "e25d4bb8ee82b9435af991566e7c664c73abe1e2fd75da4a4c5418096be80bc1", tr: "59ed7bb6961cfe7a9e979fe07003c3b63265dc34c86e2e4b65361cc89e98bed1" },
   designers: { en: "8fa9ff214c3ea586c6a9e6a0f423f06d4c38e6b67064d030fcfccc94c016447d", ar: "4a48184eda4c523070765a711cf051266db1b955a534692f0d89866ba2dbb23a", tr: "747270921d3aae33377fa6681bc9041997affa0cd9262d8fff0e032017bed18b" },
   developers: { en: "a7d3fa468b0424335a1d9a7c09327028b3d1a9cccaf066dde4a84803d0fe2769", ar: "a9369786b20ebf880b7241e686345d40d0cbda24b2a48fea041acf106453a7bd", tr: "5c08c35b546134d69e2c12cbd05f679fd1a6cc37c371f5b708cc9c0865a5b8c7" },
   compare: { en: "b0d23ce981cd201c79803298e754d2ce3bca13a7dc178dc4bec21a26f625b044", ar: "0a8c1a73bc4180cc4f36f6dd2568dd5caceabf74593b9ecdcf56c489cd225334", tr: "0ae4393cc8cfd43aeafa539ec3c3ad9396053810bdc745054c3b75e2527c9092" },
   "demo-unavailable": { en: "d7798042401fa578b812be22a6e1f2418bce4d04c7b6275a8c013c99f248d4a0", ar: "1bf46b0e09200ee3cf1c812841fece9e907b06b23d92bed1716424ca0a6385a9", tr: "8c31aee473d7d0584bde6ee1d25ae54ed0971ef508e3f302f644fca003e28662" },
-  "demo-studio-unavailable": { en: "7a8806e0313c6ab32b500ab7ac3e58bdca3ce85ff8a75b4f7bf4ca06604a1a2d", ar: "fdfcdeee1988522a52057ce3cb94d33d2d9c15a0b23052b34c18437ed73090fb", tr: "3ee82519f76b61015453057edd2cf183a69c3f5ddaf322234b77a1fb34c591cc" },
+  "demo-studio-unavailable": { en: "83fec39d77bc8ebfa8ed59acedd7c867cd1272d81e070b9d6103c2f95d77d028", ar: "279e88ba9e372b1d63e71a8fbb02fe43949e5214a37dcc3dabe74185261d2802", tr: "94963c2b473d2bd953a595c7d1aee8d1b882cac54d5a99fb1cffe6e364519c79" },
   "compare-one": { en: "9a9e2e55bc19d97a4d424fb36247e32b9222a906a05af44246b5e40448fa1ebb", ar: "b09f44ef82584e9603e18159ac204e12eed247b5de75647e6fe870e842938397", tr: "a200b5688e176c3a0eebdcbc71a6dbee0c2c41c1f89443f0f677ce94dfe0ea97" },
   "compare-duo": { en: "26fd776f0d4e43c7856fc1db0d6b3dec4e40cc309b3d5b0ee76610217b154239", ar: "2ba322ab0c7a0488b83859a04c880edd22b35976a0043c5390279fe4014a5422", tr: "acb07d5a73e673a27563d82063902b4d05336c22449aded7cf95a930fee434e3" },
 };
