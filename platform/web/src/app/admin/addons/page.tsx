@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/app/admin/link";
 import { deleteAddonAction, updateAddonTaskAction } from "@/app/actions/admin-addons";
+import { DefaultSelect } from "@/components/default-select";
 import { SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { ICON_NAMES, type IconName } from "@/components/icon-names";
@@ -16,7 +17,7 @@ import { addonsOf, billingLabel, isBuiltInAddon, topPlansOf } from "@/lib/addons
 import { addonRetired, topPlanOf } from "@/lib/addons/rules";
 import { ADDON_BILLINGS, BUILT_IN_ADDON_LIMITS, type AddonDef, type AppAddon } from "@/lib/addons/types";
 import { cleanLimitDefs, isIncludedFeature, PLAN_FEATURES, plansInOrder, plansShown } from "@/lib/plans";
-import { getPlans, platformSetting } from "@/lib/settings/platform";
+import { getPlans, platformSetting, yallappBilling } from "@/lib/settings/platform";
 import { AddonForm, TopPlansForm, type AddonFormValues } from "./forms";
 import { AdminTitle } from "@/app/admin/title";
 import { EmptyRow } from "@/app/admin/kit";
@@ -47,11 +48,13 @@ export default async function AddonsAdminPage({ searchParams }: PageProps<"/admi
   const query = await searchParams;
   const tab = query.tab === "tasks" ? "tasks" : query.tab === "top" ? "top" : "addons";
   const store = await getStore();
-  const [setting, plans, editsSetting, extras] = await Promise.all([
+  const [setting, plans, editsSetting, extras, billing] = await Promise.all([
     platformSetting(store, "addons", { fresh: true }),
     getPlans(store),
     platformSetting(store, "plans", { fresh: true }),
     platformSetting(store, "planExtras", { fresh: true }),
+    // 291.1 The team's rate, for empty pounds and prices saved with pounds only.
+    yallappBilling(store, { fresh: true }),
   ]);
   const addons = addonsOf(setting?.value);
   // 133 A built-in add-on the team hasn't saved yet: its prices are Yallapp's suggestions.
@@ -153,7 +156,7 @@ export default async function AddonsAdminPage({ searchParams }: PageProps<"/admi
               </div>
               <AddonForm
                 key={editing === "new" ? "new" : editing.id}
-                addon={formValues(editing === "new" ? null : editing, editing !== "new" && suggested(editing))}
+                addon={formValues(editing === "new" ? null : editing, editing !== "new" && suggested(editing), billing.egpPerUsd)}
                 iconNames={ICON_NAMES}
                 limits={[...BUILT_IN_ADDON_LIMITS.map((id) => ({ id, label: LIMIT_LABEL[id] })), ...limitDefs.map((d) => ({ id: `x:${d.id}`, label: `${d.name} (your own limit)` }))]}
                 features={PLAN_FEATURES.filter((f) => !isIncludedFeature(f.id)).map((f) => ({ id: f.id, label: f.label }))}
@@ -240,7 +243,8 @@ function pricesOf(a: AddonDef, suggested: boolean): string {
   const list = ADDON_BILLINGS.flatMap((b) => {
     const p = a.prices[b];
     if (!p?.on) return [];
-    return [`${billingLabel(b)}: ${p.egpCents ? formatMoney({ cents: p.egpCents, currency: "EGP" }) : "no price yet"}`];
+    // 291.1 Dollars first; a price saved with pounds only says so.
+    return [`${billingLabel(b)}: ${p.usdCents ? formatMoney({ cents: p.usdCents, currency: "USD" }) : p.egpCents ? `${formatMoney({ cents: p.egpCents, currency: "EGP" })} (pounds only)` : "no price yet"}`];
   });
   return list.length ? `${list.join(" · ")}${suggested ? " (suggested prices)" : ""}` : "Not priced";
 }
@@ -253,7 +257,7 @@ function ruleOf(a: AddonDef, plans: Awaited<ReturnType<typeof getPlans>>): strin
   return parts.join(", ");
 }
 
-function formValues(a: AddonDef | null, suggestedPrices = false): AddonFormValues {
+function formValues(a: AddonDef | null, suggestedPrices: boolean, egpPerUsd: number | null): AddonFormValues {
   return {
     original: a?.id ?? "",
     id: a?.id ?? "",
@@ -275,6 +279,7 @@ function formValues(a: AddonDef | null, suggestedPrices = false): AddonFormValue
     active: a?.active ?? false,
     order: a ? String(a.order) : "",
     suggestedPrices,
+    egpPerUsd,
     prices: Object.fromEntries(ADDON_BILLINGS.map((b) => [b, { on: a?.prices[b]?.on ?? false, egp: a?.prices[b]?.egpCents ? centsToDecimal(a.prices[b]!.egpCents!) : "", usd: a?.prices[b]?.usdCents ? centsToDecimal(a.prices[b]!.usdCents!) : "" }])),
   };
 }
@@ -298,11 +303,11 @@ function TaskRow({ task, owner, saved }: { task: AppAddon; owner: { app: string;
           <label htmlFor={`task-${task.id}-status`} className="text-sm font-semibold">
             Status
           </label>
-          <select id={`task-${task.id}-status`} name="status" defaultValue={task.taskStatus ?? "new"} className="input input-sm">
+          <DefaultSelect id={`task-${task.id}-status`} name="status" defaultValue={task.taskStatus ?? "new"} className="input input-sm">
             <option value="new">New</option>
             <option value="in_progress">In progress</option>
             <option value="done">Done</option>
-          </select>
+          </DefaultSelect>
         </div>
         <div className="flex min-w-[220px] flex-1 flex-col gap-1.5">
           <label htmlFor={`task-${task.id}-note`} className="text-sm font-semibold">

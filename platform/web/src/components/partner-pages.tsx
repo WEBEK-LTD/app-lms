@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { DefaultSelect } from "@/components/default-select";
 import { Icon } from "./icon";
 import type { IconName } from "./icon-names";
 import { BulkPhotos, PhotoDrop } from "./partner-photo";
@@ -459,10 +460,10 @@ export function DeliverySection({
         </fieldset>
         {row(
           w.feeKind,
-          <select name="fee_kind" defaultValue={values.fee_kind} className={field}>
+          <DefaultSelect name="fee_kind" defaultValue={values.fee_kind} className={field}>
             <option value="fixed">{w.fixed}</option>
             <option value="per_km">{w.perKm}</option>
-          </select>,
+          </DefaultSelect>,
         )}
         {row(w.fee, <input name="fee" inputMode="decimal" defaultValue={values.fee} className={field} dir="ltr" placeholder={fromMinor(0, currencyDecimals(currency))} />)}
         {row(w.perKmFee, <input name="per_km" inputMode="decimal" defaultValue={values.per_km} className={field} dir="ltr" />)}
@@ -570,13 +571,13 @@ export function StatementSection({ w, lang, base, month, statement, months }: { 
           <form action={base} className="flex items-center gap-2">
             <input type="hidden" name="tab" value="statements" />
             <input type="hidden" name="lang" value={lang} />
-            <select name="month" defaultValue={month} className={field}>
+            <DefaultSelect name="month" defaultValue={month} className={field}>
               {months.map((m) => (
                 <option key={m} value={m}>
                   {m}
                 </option>
               ))}
-            </select>
+            </DefaultSelect>
             <button className={quiet}>{w.month}</button>
           </form>
           {["csv", "xlsx", "pdf"].map((f) => (

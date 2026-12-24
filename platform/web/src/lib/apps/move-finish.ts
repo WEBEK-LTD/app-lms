@@ -7,15 +7,16 @@ import { getBlobStore } from "../blobs";
 import { newId } from "../crypto/tokens";
 import { getStore } from "../data";
 import type { AppMoveRequest, User } from "../data/types";
-import { encryptionKey, signingSecret } from "../env";
-import { performMove, performPlanMove } from "./move";
+import { encryptionKey, paymentApiUrls, signingSecret } from "../env";
+import { performMove, performPlanMove, renewalsNote } from "./move";
 import { sendMoveDone } from "./move-notify";
 
 /**
  * 132.112 Finishing an approved move (by the owner on their page, or the
  * code typed by our team): the move or the plan move, the "done" emails to
  * both accounts and an entry in each account's audit log, in the name of
- * the team member who asked (or typed the code).
+ * the team member who asked (or typed the code), 291.12 with the automatic
+ * renewals it stopped.
  */
 
 type Actor = Pick<User, "id" | "email">;
@@ -54,18 +55,19 @@ export async function finishMove(admin: Actor | null, request: AppMoveRequest, b
   const now = new Date();
   const actor = admin ?? { id: request.requestedBy, email: request.requestedByEmail };
   const who = by === "owner" ? "approved by the owner on their page" : `the code given by the owner, typed by ${by}`;
+  const gateway = { encryptionKey: encryptionKey(), urls: paymentApiUrls() };
   if (request.kind === "plan") {
-    const done = await performPlanMove({ store, now, secret: signingSecret(), newLicenseKey: async (clientId, appId) => void (await regenerateLicenseKey(store, clientId, encryptionKey(), now, appId)) }, request);
+    const done = await performPlanMove({ store, now, secret: signingSecret(), newLicenseKey: async (clientId, appId) => void (await regenerateLicenseKey(store, clientId, encryptionKey(), now, appId)), gateway }, request);
     if (!done.ok) {
       await auditBoth(actor, "app.moved", [request.fromClientId, request.toClientId], { type: "app", id: request.appId }, `Moving a plan stopped: ${done.note}`);
       return done;
     }
     await sendMoveDone(store, { request, app: done.from, toApp: done.to, now });
-    await auditBoth(actor, "app.moved", [request.fromClientId, request.toClientId], { type: "app", id: done.to.id }, `Moved the plan of ${appLabel(done.from)} to ${appLabel(done.to)} (${who})`, { fromAppId: done.from.id, toAppId: done.to.id });
+    await auditBoth(actor, "app.moved", [request.fromClientId, request.toClientId], { type: "app", id: done.to.id }, `Moved the plan of ${appLabel(done.from)} to ${appLabel(done.to)} (${who})${renewalsNote(done.renewals)}`, { fromAppId: done.from.id, toAppId: done.to.id });
     revalidateClients(request.fromClientId, request.toClientId);
     return { ok: true, appId: done.to.id };
   }
-  const result = await performMove({ store, now, secret: signingSecret(), copyBlob }, request);
+  const result = await performMove({ store, now, secret: signingSecret(), copyBlob, gateway }, request);
   if (!result.ok) {
     await auditBoth(actor, "app.moved", [request.fromClientId, request.toClientId], { type: "app", id: request.appId }, `Moving the app stopped: ${result.note}`);
     return result;
@@ -77,7 +79,7 @@ export async function finishMove(admin: Actor | null, request: AppMoveRequest, b
     "app.moved",
     [request.fromClientId, request.toClientId],
     { type: "app", id: result.done.app.id },
-    `Moved ${appLabel(result.done.app)} from ${await ownerName(request.fromClientId)}'s account to ${await ownerName(request.toClientId)}'s (${choices}; ${who})`,
+    `Moved ${appLabel(result.done.app)} from ${await ownerName(request.fromClientId)}'s account to ${await ownerName(request.toClientId)}'s (${choices}; ${who})${renewalsNote(result.done.renewals)}`,
     { moveData: request.moveData, moveSubscription: request.moveSubscription, archiveAppId: result.done.archive.id },
   );
   revalidateClients(request.fromClientId, request.toClientId);

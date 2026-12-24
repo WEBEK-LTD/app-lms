@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PLANS as EVERY_PLAN } from "@/lib/plans";
-import { checkCoupon, couponFormValues, couponPrice, CouponUsedUpError, findCoupon, MIN_CARD_CENTS, readCouponForm } from "@/lib/billing/coupons";
+import { checkCoupon, couponFormValues, couponPoundsOnly, couponPrice, CouponUsedUpError, findCoupon, MIN_CARD_CENTS, readCouponForm } from "@/lib/billing/coupons";
 import { activateWithFreeCoupon, completePlanPayment, startPlanPayment } from "@/lib/billing/plan-payment";
 import { sha256Hex } from "@/lib/crypto/tokens";
 import type { Coupon, CouponRedemption } from "@/lib/data/types";
@@ -166,7 +166,16 @@ describe("the admin's coupon form", () => {
         maxPerClient: "Enter a whole number, or leave it empty for no limit.",
       },
     });
-    expect(form({ code: "FIXED", kind: "fixed" })).toEqual({ ok: false, errors: { amountEGP: "Enter the amount off in at least one currency." } });
+    // 291.13 Said under the dollars, the first of the two.
+    expect(form({ code: "FIXED", kind: "fixed" })).toEqual({ ok: false, errors: { amountUSD: "Enter the amount off in at least one currency." } });
+  });
+
+  it("291.13 marks a fixed amount with pounds and no dollars: a card (Stripe) or PayPal, charged in dollars, refuses it", () => {
+    expect(couponPoundsOnly({ kind: "fixed", amounts: { EGP: 50000 } })).toBe(true);
+    expect(couponPoundsOnly({ kind: "fixed", amounts: { EGP: 50000, USD: 1000 } })).toBe(false);
+    expect(couponPoundsOnly({ kind: "fixed", amounts: { USD: 1000 } })).toBe(false);
+    expect(couponPoundsOnly({ kind: "percent", percent: 20 })).toBe(false);
+    expect(couponPrice({ kind: "fixed", amounts: { EGP: 50000 } }, USD(20000))).toBeNull();
   });
 
   it("shows a saved coupon as it reads it", () => {
@@ -236,7 +245,7 @@ describe("plan payments with a coupon", () => {
     await setup.store.createCoupon(coupon({ code: "FREEPRO", discount: { kind: "percent", percent: 100 }, maxPerClient: 1 }));
     const check = await findCoupon(setup.store, { code: "FreePro", plan: PLANS.pro, charged: PRO, client: setup.client, now: NOW });
     if (!check.ok) throw new Error(check.error);
-    const outcome = await activateWithFreeCoupon({ store: setup.store, client: setup.client, plan: PLANS.pro, coupon: check, charged: PRO, encryptionKey: KEY, now: NOW });
+    const outcome = (await activateWithFreeCoupon({ store: setup.store, client: setup.client, plan: PLANS.pro, coupon: check, charged: PRO, encryptionKey: KEY, now: NOW }))!;
     expect(outcome.activation.created).toBe(true);
     expect(outcome.payment).toMatchObject({ amountCents: 0, currency: "EGP", status: "paid", paymentId: null, paidAt: NOW });
     expect(await setup.store.listPlanPayments({ clientId: setup.client.id, limit: 5 })).toMatchObject([{ amountCents: 0, status: "paid" }]);

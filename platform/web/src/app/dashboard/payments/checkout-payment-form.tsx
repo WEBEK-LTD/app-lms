@@ -8,6 +8,7 @@ import type { IconName } from "@/components/icon-names";
 import { useDashT } from "@/components/dashboard-i18n";
 import { KitStatus } from "@/components/studio-page";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 
 /** 134 One way customers may pay, as the page words it. */
 export interface CheckoutChoice {
@@ -63,6 +64,7 @@ export function CheckoutPaymentForm({ choices, current, demo, savable }: { choic
                   name="checkoutPayment"
                   value={c.value}
                   checked={on}
+                  ref={keepChoice}
                   disabled={c.blocked !== null}
                   onChange={() => setChosen(c.value)}
                   aria-labelledby={`${id}-name`}

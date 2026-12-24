@@ -28,6 +28,7 @@ const DONE_TAB: Record<string, string> = {
   "user-deleted": "users",
   "storage-added": "storage",
   "storage-removed": "storage",
+  "storage-removed-renews": "storage",
   "storage-refused": "storage",
 };
 

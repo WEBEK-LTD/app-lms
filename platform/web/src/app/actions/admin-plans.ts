@@ -176,11 +176,11 @@ export async function archivePlanAction(formData: FormData): Promise<void> {
   redirect(back(plan, `&archived=${archive ? 1 : 0}`));
 }
 
-/** Whether any client was ever on the plan: a license on it now or next, or a payment for it. */
+/** Whether any client was ever on the plan: a license on it now or next, or a payment for it (291.11 a deleted one too: it can come back, and what it started renews this plan). */
 async function planEverUsed(plan: Plan): Promise<boolean> {
   const store = await getStore();
   if ((await store.listLicenses()).some((l) => l.plan === plan || l.nextPlan === plan)) return true;
-  return (await store.listPlanPayments({ limit: 100_000 })).some((p) => p.plan === plan);
+  return (await store.listPlanPayments({ deleted: "with", limit: 100_000 })).some((p) => p.plan === plan);
 }
 
 /** Removes a plan the team added, while no client was ever on it: otherwise it can only be archived. */

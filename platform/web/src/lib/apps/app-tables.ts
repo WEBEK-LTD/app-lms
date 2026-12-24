@@ -157,6 +157,8 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   storage_packs: "plan",
   // 133 An app's add-ons are bought for it like its storage packs: never copied, moved with the subscription.
   app_addons: "plan",
+  // 291.4 The subscription renewing the app's plan or an add-on at Stripe or PayPal: the payer's card, never copied.
+  yallapp_subscriptions: "plan",
   kept_billing_records: "plan",
   app_deletions: "plan",
   // 132 Prime given as a gift moves with the subscription.

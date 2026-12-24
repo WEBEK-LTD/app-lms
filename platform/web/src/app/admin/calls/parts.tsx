@@ -1,5 +1,6 @@
 import Link from "@/app/admin/link";
 import { setAccountManagerAction, updateCallAction } from "@/app/actions/admin-account-managers";
+import { DefaultSelect } from "@/components/default-select";
 import { SubmitButton } from "@/components/form";
 import { Badge } from "@/components/ui";
 import type { CallRow } from "@/lib/admin/calls";
@@ -106,14 +107,14 @@ export function ManagerPicker({ clientId, current, managers, edit }: { clientId:
       <input type="hidden" name="back" value={`/admin/clients/${clientId}`} />
       <label className="flex flex-col gap-1 text-sm font-semibold">
         Account manager
-        <select name="managerId" defaultValue={chosen?.id ?? ""} className="input input-sm w-auto">
+        <DefaultSelect name="managerId" defaultValue={chosen?.id ?? ""} className="input input-sm w-auto">
           <option value="">None</option>
           {managers.map((m) => (
             <option key={m.id} value={m.id}>
               {m.name} ({m.email})
             </option>
           ))}
-        </select>
+        </DefaultSelect>
       </label>
       <SubmitButton variant="secondary" className="h-9 px-3 text-sm">
         Save

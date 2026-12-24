@@ -3,10 +3,14 @@
 import { useActionState, useEffect, useState } from "react";
 import { savePlanAction, savePlanLimitsAction, saveStoragePacksAction, removeStudioPlanAction, saveStudioPlanAction } from "@/app/actions/admin-settings";
 import { AvailabilityFields, type AvailabilityGroup } from "./availability";
+import { DefaultSelect } from "@/components/default-select";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { btn } from "@/components/ui";
 import { initialFormState, type FormState } from "@/lib/forms";
 import { suggestedPrice } from "@/lib/billing/suggested-prices";
+import { poundsAtRate } from "@/lib/billing/dollars-first";
+import { usdCentsOf } from "@/lib/billing/prices";
+import { keepChoice } from "@/lib/keep-choice";
 
 export interface PlanFormValues {
   id: string;
@@ -21,6 +25,8 @@ export interface PlanFormValues {
   months: string;
   /** 52 The dollar price at the exchange rate, for the hint ("$30 at the rate"); empty without a rate. */
   usdAtRate: string;
+  /** 291.1 The team's rate (pounds for one dollar): empty pounds are the dollars at it. */
+  egpPerUsd: number | null;
   /** 62 The texts in Arabic and Turkish (optional). */
   arName: string;
   arTagline: string;
@@ -71,6 +77,29 @@ function cents(text: string): number | null {
 const decimal = (c: number) => (c / 100).toFixed(2);
 
 const pounds = (c: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "EGP", currencyDisplay: "code", maximumFractionDigits: c % 100 === 0 ? 0 : 2 }).format(c / 100);
+const dollars = (c: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: c % 100 === 0 ? 0 : 2 }).format(c / 100);
+
+/**
+ * 291.1 Under a price's pounds field: what empty pounds come to (the
+ * dollars at the team's rate), or that there's no rate to work them out.
+ */
+export function poundsHint(usd: string, egpPerUsd: number | null): string {
+  const usdCents = cents(usd);
+  const at = usdCents ? poundsAtRate(usdCents, egpPerUsd) : null;
+  if (at) return `For paying in pounds (Kashier, Fawaterk). Empty: ${pounds(at)}, the dollars at the rate.`;
+  return egpPerUsd ? "For paying in pounds (Kashier, Fawaterk). Empty: the dollars at the rate." : "For paying in pounds (Kashier, Fawaterk). No exchange rate is set (Settings › Payments): enter it here.";
+}
+
+/** 291.1 A price saved with pounds only (before dollars came first): its dollars at the rate, marked until the team saves them. */
+export function PoundsOnlyMark({ egp, egpPerUsd, small = false }: { egp: string; egpPerUsd: number | null; small?: boolean }) {
+  const c = cents(egp);
+  const usd = c ? usdCentsOf({ egpCents: c, usdCents: null }, egpPerUsd) : null;
+  return (
+    <span className={`flex flex-wrap items-center gap-2 rounded-lg bg-warn-bg px-2.5 py-1.5 font-semibold text-warn ${small ? "text-xs" : "text-[13px]"}`} data-pounds-only="">
+      {usd !== null ? `Saved in pounds only: ${dollars(usd)} at the rate until you enter the dollar price.` : "Saved in pounds only: enter the dollar price."}
+    </span>
+  );
+}
 
 const TEXT_LANGS = [
   { code: "ar", name: "Arabic", dir: "rtl" },
@@ -127,24 +156,30 @@ function PlanTextFields({ plan, state, highlightsHint = "One line per point on t
     ),
   );
   const mainKey = PERIODS.find((p) => String(p.months) === months)?.key ?? "12";
+  // 291.1 Dollars lead: a price counts once it has dollars (or, saved before 291.1, pounds only).
+  const has = (usd: string, egp: string) => Boolean(cents(usd) || cents(egp));
   // 133 The plan's own monthly and yearly prices as typed (the main price, or a period priced here), which the suggested ones are worked out from.
   const own = (key: "1" | "12", currency: "egp" | "usd") => {
-    if (key === mainKey) return pricing === "price" && cents(mainEgp) ? cents(currency === "egp" ? mainEgp : mainUsd) : null;
+    if (key === mainKey) return pricing === "price" && has(mainUsd, mainEgp) ? cents(currency === "egp" ? mainEgp : mainUsd) : null;
     const row = others[key]!;
-    return !row.suggested && row.on && cents(row.egp) ? cents(row[currency]) : null;
+    return !row.suggested && row.on && has(row.usd, row.egp) ? cents(row[currency]) : null;
   };
   const rows: Record<string, PeriodRow> = Object.fromEntries(
     PERIODS.map((p) => {
       const row = others[p.key]!;
-      const egp = row.suggested ? suggestedPrice({ month: own("1", "egp"), year: own("12", "egp") }, p.key, "EGP") : null;
-      if (!egp) return [p.key, { ...row, suggested: false }];
+      if (!row.suggested) return [p.key, row];
       const usd = suggestedPrice({ month: own("1", "usd"), year: own("12", "usd") }, p.key, "USD");
-      return [p.key, { ...row, egp: decimal(egp), usd: usd ? decimal(usd) : "", suggested: true }];
+      const egp = suggestedPrice({ month: own("1", "egp"), year: own("12", "egp") }, p.key, "EGP");
+      if (!usd && !egp) return [p.key, { ...row, suggested: false }];
+      return [p.key, { ...row, usd: usd ? decimal(usd) : "", egp: egp ? decimal(egp) : "", suggested: true }];
     }),
   );
-  // Every period with a price in pounds, the main one included, for the maths.
+  // Every period with a price, the main one included, for the maths: in dollars, or in pounds while the main price has pounds only.
+  const inUsd = Boolean(cents(mainUsd)) || !cents(mainEgp);
+  const money = inUsd ? dollars : pounds;
   const priced = PERIODS.flatMap((p) => {
-    const c = p.key === mainKey ? cents(mainEgp) : rows[p.key]?.on ? cents(rows[p.key]!.egp) : null;
+    const row = p.key === mainKey ? { usd: mainUsd, egp: mainEgp, on: true } : rows[p.key]!;
+    const c = row.on ? cents(inUsd ? row.usd : row.egp) : null;
     return c ? [{ ...p, cents: c }] : [];
   });
   const reference = priced.filter((p) => p.months > 0).sort((a, b) => a.months - b.months)[0];
@@ -152,11 +187,13 @@ function PlanTextFields({ plan, state, highlightsHint = "One line per point on t
     const p = priced.find((x) => x.key === key);
     if (!p) return null;
     if (!p.months) return "Paid once, never renewed.";
-    const month = p.months > 1 ? `${pounds(Math.round(p.cents / p.months))} a month` : null;
+    const month = p.months > 1 ? `${money(Math.round(p.cents / p.months))} a month` : null;
     const full = reference && reference.key !== p.key ? (reference.cents * p.months) / reference.months : null;
     const saving = full && full > p.cents ? Math.floor(((full - p.cents) / full) * 100) : 0;
     return [month, saving >= 1 ? `saves ${saving}% against ${reference!.name.toLowerCase()}` : null].filter(Boolean).join(" · ") || null;
   };
+  // 291.1 Saved with pounds only and not changed since: marked until the team enters dollars.
+  const mainPoundsOnly = pricing === "price" && !cents(mainUsd) && Boolean(cents(mainEgp)) && mainEgp === plan.egpPrice && !plan.usdPrice;
   return (
     <>
       <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
@@ -171,7 +208,7 @@ function PlanTextFields({ plan, state, highlightsHint = "One line per point on t
         <span className="text-[13px] text-muted">{highlightsHint}</span>
         <FieldError id={`${id("highlights")}-error`} error={state.errors?.highlights} />
       </div>
-      {/* 52 A price in pounds (charged through Kashier), shown in dollars outside Egypt; or the price text ("On request"). */}
+      {/* 291.1 A price in dollars, with pounds for paying in pounds (empty: the dollars at the rate); or the price text ("On request"). */}
       {/* The choice is sent from state: React resets the form's own radios after each submit. */}
       <input type="hidden" name="pricing" value={pricing} />
       <div className="flex flex-col gap-4 rounded-xl border border-line-soft bg-sand/40 p-4">
@@ -188,6 +225,7 @@ function PlanTextFields({ plan, state, highlightsHint = "One line per point on t
                 name={id("pricing-choice")}
                 value={option.value}
                 checked={pricing === option.value}
+                ref={keepChoice}
                 onChange={() => setPricing(option.value)}
                 className="h-4 w-4 accent-midnight"
               />
@@ -199,30 +237,31 @@ function PlanTextFields({ plan, state, highlightsHint = "One line per point on t
       </fieldset>
       <div className="grid gap-4 sm:grid-cols-[1fr_1fr_130px]">
         <Field
-          id={id("egpPrice")}
-          label="Price in EGP"
-          name="egpPrice"
-          inputMode="decimal"
-          value={mainEgp}
-          onChange={(e) => setMainEgp(e.target.value)}
-          hint="Charged to everyone; shown in Egypt."
-          error={state.errors?.egpPrice}
-        />
-        <Field
           id={id("usdPrice")}
-          label="Price in USD (optional)"
+          label="Price in USD"
           name="usdPrice"
           inputMode="decimal"
           value={mainUsd}
           onChange={(e) => setMainUsd(e.target.value)}
-          hint={plan.usdAtRate ? `Shown outside Egypt. Empty: ${plan.usdAtRate} at the rate.` : "Shown outside Egypt. Empty: the EGP price at the rate."}
+          placeholder={mainPoundsOnly && plan.usdAtRate ? plan.usdAtRate.replace(/[$,]/g, "") : undefined}
+          hint="The price everyone sees and is charged by card."
           error={state.errors?.usdPrice}
+        />
+        <Field
+          id={id("egpPrice")}
+          label="Price in EGP (optional)"
+          name="egpPrice"
+          inputMode="decimal"
+          value={mainEgp}
+          onChange={(e) => setMainEgp(e.target.value)}
+          hint={poundsHint(mainUsd, plan.egpPerUsd)}
+          error={state.errors?.egpPrice}
         />
         <div className="flex flex-col gap-1.5">
           <label htmlFor={id("months")} className="text-sm font-semibold">
             Billed
           </label>
-          <select id={id("months")} name="months" value={months} onChange={(e) => setMonths(e.target.value)} className="input">
+          <select id={id("months")} name="months" value={months} ref={keepChoice} onChange={(e) => setMonths(e.target.value)} className="input">
             <option value="1">Monthly</option>
             <option value="6">Every 6 months</option>
             <option value="12">Yearly</option>
@@ -232,8 +271,9 @@ function PlanTextFields({ plan, state, highlightsHint = "One line per point on t
           </select>
         </div>
       </div>
+      {mainPoundsOnly ? <PoundsOnlyMark egp={mainEgp} egpPerUsd={plan.egpPerUsd} /> : null}
       {maths(mainKey) ? <p className="m-0 -mt-2 text-[13px] text-muted" data-period-maths={mainKey}>{maths(mainKey)}</p> : null}
-      {/* 133 The other periods clients can choose: each switched on and priced here. Without a price in pounds, a period isn't offered. */}
+      {/* 133 The other periods clients can choose: each switched on and priced here. 291.1 Without a price, a period isn't offered. */}
       <fieldset className="m-0 flex flex-col gap-3 rounded-xl border border-line-soft bg-white/60 p-3.5" data-plan-periods="">
         <legend className="px-1 text-sm font-semibold">Other billing periods</legend>
         <p className="m-0 text-[13px] text-muted">
@@ -245,26 +285,19 @@ function PlanTextFields({ plan, state, highlightsHint = "One line per point on t
           // Toggling keeps the suggestion; typing a price makes the row the team's own, with the other price as it showed.
           const set = (patch: Partial<PeriodRow>) =>
             setOthers((all) => ({ ...all, [p.key]: { ...all[p.key]!, ...("egp" in patch || "usd" in patch ? { egp: row.egp, usd: row.usd, suggested: false } : {}), ...patch } }));
-          const status = !row.on ? "Off" : cents(row.egp) ? maths(p.key) : "No price yet: not offered";
+          const status = !row.on ? "Off" : has(row.usd, row.egp) ? maths(p.key) : "No price yet: not offered";
+          const saved = plan.periods[p.key];
+          // 291.1 Saved with pounds only and not changed since.
+          const poundsOnly = row.on && !row.suggested && !cents(row.usd) && Boolean(cents(row.egp)) && Boolean(saved) && !saved!.suggested && row.egp === saved!.egp && !saved!.usd;
           return (
             <div key={p.key} data-period-row={p.key} className={`grid items-start gap-3 rounded-lg border px-3 py-2.5 sm:grid-cols-[150px_1fr_1fr] ${p.key === "lifetime" ? "border-ember/40 bg-peach-soft" : "border-line-soft"}`}>
               <label className="flex min-h-10 cursor-pointer items-center gap-2 text-[15px] font-semibold">
-                <input type="checkbox" name={`period_${p.key}_on`} checked={row.on} onChange={(e) => set({ on: e.target.checked })} className="h-4 w-4 accent-midnight" />
+                <input type="checkbox" name={`period_${p.key}_on`} checked={row.on} ref={keepChoice} onChange={(e) => set({ on: e.target.checked })} className="h-4 w-4 accent-midnight" />
                 Offer {p.name.toLowerCase()}
               </label>
               <Field
-                id={id(`period-${p.key}-egp`)}
-                label={`EGP for ${p.name.toLowerCase()}`}
-                name={`period_${p.key}_egp`}
-                inputMode="decimal"
-                value={row.egp}
-                onChange={(e) => set({ egp: e.target.value })}
-                error={state.errors?.[`period_${p.key}_egp`]}
-                small
-              />
-              <Field
                 id={id(`period-${p.key}-usd`)}
-                label={`USD for ${p.name.toLowerCase()} (optional)`}
+                label={`USD for ${p.name.toLowerCase()}`}
                 name={`period_${p.key}_usd`}
                 inputMode="decimal"
                 value={row.usd}
@@ -272,7 +305,23 @@ function PlanTextFields({ plan, state, highlightsHint = "One line per point on t
                 error={state.errors?.[`period_${p.key}_usd`]}
                 small
               />
+              <Field
+                id={id(`period-${p.key}-egp`)}
+                label={`EGP for ${p.name.toLowerCase()} (optional)`}
+                name={`period_${p.key}_egp`}
+                inputMode="decimal"
+                value={row.egp}
+                onChange={(e) => set({ egp: e.target.value })}
+                placeholder={cents(row.usd) && poundsAtRate(cents(row.usd)!, plan.egpPerUsd) ? decimal(poundsAtRate(cents(row.usd)!, plan.egpPerUsd)!) : undefined}
+                error={state.errors?.[`period_${p.key}_egp`]}
+                small
+              />
               {row.suggested ? <input type="hidden" name={`period_${p.key}_suggested`} value="1" /> : null}
+              {poundsOnly ? (
+                <span className="sm:col-span-3">
+                  <PoundsOnlyMark egp={row.egp} egpPerUsd={plan.egpPerUsd} small />
+                </span>
+              ) : null}
               {status || row.suggested ? (
                 <span className="flex flex-wrap items-center gap-2 text-[13px] text-muted sm:col-span-3">
                   {row.suggested ? (
@@ -349,15 +398,15 @@ function PlanTextFields({ plan, state, highlightsHint = "One line per point on t
 export interface StoragePackValues {
   id: string;
   gb: string;
-  /** 52 A month's price in pounds (charged) and, optionally, in dollars (shown outside Egypt). */
+  /** 291.1 A month's price in dollars and, optionally, in pounds (for paying in pounds; empty: the dollars at the rate). */
   egpPrice: string;
   usdPrice: string;
   /** 52 The dollar price at the exchange rate, for the hint; empty without a rate or a price. */
   usdAtRate: string;
 }
 
-/** 51 The storage packs owners buy for their Media library: size and a month's price each, 52 in pounds like the plans. */
-export function StoragePacksForm({ offers }: { offers: StoragePackValues[] }) {
+/** 51 The storage packs owners buy for their Media library: size and a month's price each, 291.1 in dollars first like the plans. */
+export function StoragePacksForm({ offers, egpPerUsd }: { offers: StoragePackValues[]; egpPerUsd: number | null }) {
   const [state, action] = useActionState(saveStoragePacksAction, initialFormState);
   const v = (name: string, fallback: string) => state.values?.[name] ?? fallback;
   return (
@@ -369,25 +418,31 @@ export function StoragePacksForm({ offers }: { offers: StoragePackValues[] }) {
           <input type="hidden" name={`id${i}`} value={o.id} />
           <Field id={`pack-${o.id}-gb`} label="Gigabytes" name={`gb${i}`} inputMode="numeric" defaultValue={v(`gb${i}`, o.gb)} error={state.errors?.[`gb${i}`]} small />
           <Field
-            id={`pack-${o.id}-egp`}
-            label="Monthly price in EGP"
-            name={`egp${i}`}
-            inputMode="decimal"
-            defaultValue={v(`egp${i}`, o.egpPrice)}
-            hint="What everyone is charged. Empty: not sold by card (add it by hand on the client's page)."
-            error={state.errors?.[`egp${i}`]}
-            small
-          />
-          <Field
             id={`pack-${o.id}-usd`}
-            label="Monthly price in USD (optional)"
+            label="Monthly price in USD"
             name={`usd${i}`}
             inputMode="decimal"
             defaultValue={v(`usd${i}`, o.usdPrice)}
-            hint={o.usdAtRate ? `Shown outside Egypt. Empty: ${o.usdAtRate} at the exchange rate.` : "Shown outside Egypt. Empty: the EGP price at the exchange rate in Settings."}
+            placeholder={!o.usdPrice && o.usdAtRate ? o.usdAtRate.replace(/[$,]/g, "") : undefined}
+            hint="What everyone sees and is charged by card. Empty, with the pounds: not sold by card (add it by hand on the client's page)."
             error={state.errors?.[`usd${i}`]}
             small
           />
+          <Field
+            id={`pack-${o.id}-egp`}
+            label="Monthly price in EGP (optional)"
+            name={`egp${i}`}
+            inputMode="decimal"
+            defaultValue={v(`egp${i}`, o.egpPrice)}
+            hint={egpPerUsd ? "For paying in pounds. Empty: the dollars at the exchange rate." : "For paying in pounds. No exchange rate is set (Settings › Payments): enter it here."}
+            error={state.errors?.[`egp${i}`]}
+            small
+          />
+          {o.egpPrice && !o.usdPrice ? (
+            <span className="sm:col-span-3">
+              <PoundsOnlyMark egp={o.egpPrice} egpPerUsd={egpPerUsd} small />
+            </span>
+          ) : null}
         </fieldset>
       ))}
       <div className="flex justify-end">
@@ -522,13 +577,13 @@ function PlanLimitsFields({ plan, state, features, limits, supportLevels, extra,
             <label htmlFor={id("support")} className="text-sm font-semibold">
               Support
             </label>
-            <select id={id("support")} name="support" defaultValue={v("support", plan.support)} className="input input-sm">
+            <DefaultSelect id={id("support")} name="support" defaultValue={v("support", plan.support)} className="input input-sm">
               {supportLevels.map((s) => (
                 <option key={s.id} value={s.id}>
                   {s.label}
                 </option>
               ))}
-            </select>
+            </DefaultSelect>
             <FieldError id={`${id("support")}-error`} error={state.errors?.support} />
           </div>
         </div>

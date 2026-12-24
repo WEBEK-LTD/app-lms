@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { rescheduleAppointmentAction } from "@/app/actions/bookings";
+import { DefaultSelect } from "@/components/default-select";
 import { SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { btn, EmptyState, Notice, PageHeader, Section } from "@/components/ui";
@@ -114,14 +115,14 @@ export default async function MoveAppointmentPage({ params, searchParams }: { pa
               <label htmlFor="f-staff" className="text-sm font-semibold">
                 {t("bookings.moveWho", { kind })}
               </label>
-              <select id="f-staff" name="staff" defaultValue={staffParam ?? ""} className="input h-11 min-w-48">
+              <DefaultSelect id="f-staff" name="staff" defaultValue={staffParam ?? ""} className="input h-11 min-w-48">
                 <option value="">{t("bookings.moveAnyone")}</option>
                 {times.staff.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.name}
                   </option>
                 ))}
-              </select>
+              </DefaultSelect>
             </div>
             <button type="submit" className={`${btn.secondary} h-11`}>
               {t("bookings.moveShow")}

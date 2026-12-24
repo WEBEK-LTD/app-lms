@@ -77,6 +77,42 @@ export function periodEnd(currentEnd: Date | null, months: number, now: Date): D
   return end;
 }
 
+/**
+ * 291.12 The months between two dates a gateway names as one period, for a
+ * period Yallapp sells (a month started on the 31st can end up to three days
+ * short of its month); null for any other length.
+ */
+export function periodMonthsBetween(start: Date, end: Date): PeriodMonths | null {
+  const most = 3.5 * 86_400_000;
+  return (
+    PERIOD_MONTHS.find((months) => {
+      if (months === LIFETIME_MONTHS) return false;
+      const due = new Date(start);
+      due.setUTCMonth(due.getUTCMonth() + months);
+      if (due.getUTCDate() !== start.getUTCDate()) due.setUTCDate(0);
+      return Math.abs(due.getTime() - end.getTime()) <= most;
+    }) ?? null
+  );
+}
+
+/** 291.12 The days a plan or add-on that renews on its own runs past the period it paid. */
+export const RENEWAL_GRACE_DAYS = 3;
+
+/**
+ * 291.12 The end of a period Stripe or PayPal renews on its own: `end`, and
+ * at least RENEWAL_GRACE_DAYS after the day it is charged again. The next
+ * charge comes on the period's last day or a few hours after it (Stripe
+ * waits about an hour), and after a short month up to three days later (one
+ * started on the 31st: 28 February, then 31 March), so without them an app
+ * would stop while its renewal is on its way. They are given once: later
+ * periods are added after them.
+ */
+export function renewingPeriodEnd(end: Date, months: number, now: Date): Date {
+  if (months === LIFETIME_MONTHS || isLifetimeEnd(end)) return end;
+  const covered = new Date(periodEnd(null, months, now).getTime() + RENEWAL_GRACE_DAYS * 86_400_000);
+  return covered.getTime() > end.getTime() ? covered : end;
+}
+
 // The words, in English: the website, the admin and the receipts' rows.
 
 const LABEL: Record<PeriodKey, string> = { "1": "1 month", "6": "6 months", "12": "1 year", "24": "2 years", "36": "3 years", lifetime: "Lifetime" };

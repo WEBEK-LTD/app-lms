@@ -9,7 +9,7 @@ import { APP_DELETION_MESSAGES, deleteApp } from "@/lib/apps/deletion";
 import { APP_COOKIE, clientFor } from "@/lib/auth/session";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
-import { encryptionKey, licenseRefreshTestUrl } from "@/lib/env";
+import { encryptionKey, licenseRefreshTestUrl, paymentApiUrls } from "@/lib/env";
 import type { FormState } from "@/lib/forms";
 import { refreshSiteOf } from "@/lib/license/refresh";
 import { isStudioProject } from "@/lib/studio/section";
@@ -34,7 +34,7 @@ export async function deleteAppAction(_: FormState, formData: FormData): Promise
   // What the plugin's site needs to hear of it, read while the license can still be read.
   const license = await store.getLicenseForApp(app.clientId, app.id);
   const activation = license ? await store.getActivation(license.id) : null;
-  const result = await deleteApp({ store, now: new Date() }, context, { app, shownName, name: values.name, password: String(formData.get("password") ?? "") });
+  const result = await deleteApp({ store, now: new Date(), encryptionKey: encryptionKey(), urls: paymentApiUrls() }, context, { app, shownName, name: values.name, password: String(formData.get("password") ?? "") });
   if (!result.ok) return { message: result.message, errors: result.errors, values };
   after(async () => {
     await refreshSiteOf({ store, key: encryptionKey(), testSiteUrl: licenseRefreshTestUrl() }, app, license, activation);

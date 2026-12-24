@@ -60,6 +60,27 @@ test("the team edits a client's details", async () => {
   await expect(panel.getByText("Details saved.")).toBeVisible();
   await page.reload();
   await expect(panel).toContainText("+905440000010");
+
+  // 291.14 The country's list shows what was saved (it went back to the one before), so saving again keeps it.
+  const country = panel.getByLabel("Country", { exact: true });
+  const save = async () => {
+    const answered = page.waitForResponse((r) => r.request().method() === "POST" && r.ok());
+    await panel.getByRole("button", { name: "Save details" }).click();
+    await answered;
+  };
+  await panel.getByText("Edit details").click();
+  const before = await country.inputValue();
+  await country.selectOption("JO");
+  await save();
+  await expect(panel.getByText("Details saved.")).toBeVisible();
+  await expect(country).toHaveValue("JO");
+  await save();
+  await page.reload();
+  await expect(country).toHaveValue("JO");
+  await panel.getByText("Edit details").click();
+  await country.selectOption(before);
+  await save();
+  await expect(country).toHaveValue(before);
 });
 
 test("the team sets up a pending client's app from their dashboard", async () => {

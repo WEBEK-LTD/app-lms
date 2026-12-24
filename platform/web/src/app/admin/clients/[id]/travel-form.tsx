@@ -5,6 +5,7 @@ import { setTravelPartsAction } from "@/app/actions/admin-clients";
 import { FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 
 /**
  * 126 Admin › client › Travel, as the approved Admin board: Hotels and
@@ -35,7 +36,7 @@ const NOTES = {
 function Toggle({ name, label, on, onChange }: { name: string; label: string; on: boolean; onChange: (on: boolean) => void }) {
   return (
     <label className="relative inline-flex h-8 w-14 shrink-0 cursor-pointer items-center">
-      <input type="checkbox" name={name} checked={on} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" aria-label={label} />
+      <input type="checkbox" name={name} checked={on} ref={keepChoice} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" aria-label={label} />
       <span className="absolute inset-0 rounded-full bg-[#c9c2b4] transition peer-checked:bg-midnight peer-focus-visible:ring-2 peer-focus-visible:ring-midnight peer-focus-visible:ring-offset-2" />
       <span className="absolute start-1 h-6 w-6 rounded-full bg-white transition-[inset-inline-start] peer-checked:start-7" />
     </label>
@@ -48,7 +49,7 @@ function Sources({ name, legend, sources, chosen, onPick, faded }: { name: strin
       <legend className="mb-2 text-xs font-extrabold tracking-[0.1em] text-muted uppercase">{legend}</legend>
       {sources.map((s) => (
         <label key={s.id} className={`flex items-center gap-3 rounded-[14px] border bg-white px-3.5 py-3 ${s.id === chosen ? "border-2 border-midnight" : "border-line"} ${s.connected ? "cursor-pointer" : "cursor-not-allowed"}`}>
-          <input type="radio" name={name} value={s.id} checked={s.id === chosen} disabled={!s.connected} onChange={() => onPick(s.id)} className="h-4 w-4 shrink-0 accent-midnight" />
+          <input type="radio" name={name} value={s.id} checked={s.id === chosen} ref={keepChoice} disabled={!s.connected} onChange={() => onPick(s.id)} className="h-4 w-4 shrink-0 accent-midnight" />
           <span className="flex min-w-0 flex-1 flex-col">
             <span className="text-sm font-extrabold">{s.title}</span>
             <span className="text-[12.5px] text-muted">{s.text}</span>

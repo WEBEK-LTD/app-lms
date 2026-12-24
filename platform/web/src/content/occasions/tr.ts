@@ -71,7 +71,7 @@ export const BLACK_FRIDAY_TR: OccasionText = {
   plans: {
     eyebrow: "Daha azına neler alırsınız",
     title: "Tüm paketlerde %{percent} indirim",
-    text: "Üstü çizili normal fiyat ve kodla ödediğiniz tutar, kendi para biriminizde. Ödeme formunun tahsil ettiği fiyatlar bunlardır.",
+    text: "Üstü çizili normal fiyat ve kodla ödediğiniz tutar. Ödeme formunun ABD doları olarak tahsil ettiği fiyatlar bunlardır.",
     titleOver: "Bugünkü fiyatlarıyla paketler",
     textOver: "Kampanya sona erdi; bunlar normal fiyatlar. Her paket neler içerdiğini gösterir.",
     switchLabel: "Paket türü",
@@ -306,7 +306,7 @@ export const BLACK_FRIDAY_TR: OccasionText = {
       { q: "İki uygulama için kullanabilir miyim?", a: "Hayır. Her hesap, hangi uygulama için öderse ödesin, kodu bir kez kullanabilir. Diğer uygulamalarınız normal fiyatıyla ödenir." },
       { q: "Kodu nasıl kullanırım?", a: "Uygulamanızın Paket sayfasında (WordPress siteleri için Lisans ve eklenti) paketi seçin, Kupon kodu kutusuna {code} yazın ve Uygula'yı seçin. Kartla ödemeden önce fiyat güncellenir." },
       { q: "Ne zaman bitiyor?", a: "İstanbul saatiyle {to} günü 23:59'da. Sonrasında kod reddedilir ve paketler normal fiyatlarına döner." },
-      { q: "Hangi para biriminde öderim?", a: "Fiyatlar Mısır'da Mısır lirası, diğer her yerde ABD doları olarak gösterilir. Ödeme sayfası, ödemeden önce tahsil edilecek tutarı tam olarak gösterir; kartınız başka bir para birimindeyse tutarı bankanız dönüştürür." },
+      { q: "Hangi para biriminde öderim?", a: "ABD doları. Günün kuruyla yaklaşık fiyatı görmek için paketlerin altında başka bir para birimi seçebilirsiniz; tahsilat yine ABD doları olarak yapılır ve Stripe ödeme sırasında tutarı kendi para biriminizde gösterebilir." },
       { q: "Ödemeden önce uygulamamı deneyebilir miyim?", a: "Evet. Hesabınızı açın, uygulamanızı kurun ve bir paket seçmeden önce tarayıcınızda ve telefonunuzda önizleyin; bir Studio projesi de önce tasarlanıp denenebilir. Derlemek ve yayımlamak için bir paket gerekir." },
       { q: "Web sitesine ihtiyacım var mı?", a: "Hayır. Uygulamanız içeriğini web sitenizden, Shopify gibi bir platformdan, kendi API'nizden ya da web siteniz yoksa Yallapp panelinden alabilir." },
       { q: "Uygulamam mağazalara ne zaman çıkar?", a: "Kurulum tamamlandığında bir derleme genellikle 15 ila 45 dakika sürer. Google ve Apple incelemeleri, gönderdikten sonra genellikle birkaç gün sürer." },

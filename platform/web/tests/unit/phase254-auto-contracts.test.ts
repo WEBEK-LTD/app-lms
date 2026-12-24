@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { newApp } from "@/lib/app/setup";
 import { registerClient } from "@/lib/auth/accounts";
 import { recordBankTransfer } from "@/lib/billing/bank-transfer";
+import { deletePayments, restorePayments } from "@/lib/billing/deleted-payments";
 import { processContractSync, requestContractSync, requestDailyContractChecks, runDueContractSyncs, sendToCurrentSubscribers, setAutoContractNote, subscribersWithoutContract } from "@/lib/contracts/auto";
 import { accountServices, servicesFields, servicesKey } from "@/lib/contracts/services";
 import { CONTRACT_REFUSALS, signingView, versionIntact, type ContractDeps, type Mail } from "@/lib/contracts/service";
@@ -49,7 +50,7 @@ async function setup(language: "en" | "ar" | "tr" = "en") {
   const app = { ...newApp(client.id, "https://academy.test", T0), appName: "Nour App" };
   await store.createApp(app);
   const pay = (plan: "growth" | "pro" | "business", months: 1 | 12, amountCents: number, at = now) =>
-    recordBankTransfer(store, { client, app, plan, months, amountCents, currency: "USD", reference: `REF-${newId().slice(0, 6)}`, recordedBy: "admin@yallapp.test" }, KEY, at);
+    recordBankTransfer({ store, now: at, encryptionKey: KEY }, { client, app, plan, months, amountCents, currency: "USD", reference: `REF-${newId().slice(0, 6)}`, recordedBy: "admin@yallapp.test" });
   return {
     store,
     sent,
@@ -162,6 +163,30 @@ describe("254 the automatic contract", () => {
     expect(versions[1]!.body).toContain("the Pro plan");
     expect(versions[1]!.body).toContain("1 month");
     expect((await s.store.getAutoContract(s.client.id))!.status).toBe("sent");
+  });
+
+  it("291.12 stays as it is when our team deletes a payment from its lists, and when it brings it back", async () => {
+    const s = await setup();
+    await s.party();
+    const second = { ...newApp(s.client.id, "https://two.test", T0), appName: "Nour Shop" };
+    await s.store.createApp(second);
+    await s.pay("growth", 12, 120_000);
+    await recordBankTransfer({ store: s.store, now: T0, encryptionKey: KEY }, { client: s.client, app: second, plan: "growth", months: 12, amountCents: 120_000, currency: "USD", reference: "REF-2", recordedBy: "admin@yallapp.test" });
+    expect(await processContractSync(s.deps(), s.client.id)).toBe("created");
+    const contract = (await s.store.getAutoContract(s.client.id))!;
+    const mailed = s.sent.length;
+    const payments = await s.store.listPlanPayments({ clientId: s.client.id, limit: 10 });
+    const deleted = payments.find((p) => p.appId === second.id)!;
+    await deletePayments(s.store, { ids: [deleted.id] }, "admin@yallapp.test", T0);
+    s.at(24 * 60);
+    await requestDailyContractChecks(s.deps());
+    expect(await runDueContractSyncs(s.deps())).toMatchObject({ new_version: 0 });
+    await restorePayments(s.store, { ids: [deleted.id] });
+    s.at(48 * 60);
+    await requestDailyContractChecks(s.deps());
+    expect(await runDueContractSyncs(s.deps())).toMatchObject({ new_version: 0 });
+    expect(await s.store.listContractVersions(contract.id)).toHaveLength(1);
+    expect(s.sent).toHaveLength(mailed);
   });
 
   it("keeps a failure for the team (never throws) and makes it on the retry", async () => {

@@ -17,13 +17,17 @@ const IYZICO_PATHS: Record<PaymentKind, string> = { plan: "/api/pay/plan", order
  * webhook: iyzico posts its token to the callback; Kashier and Fawaterk
  * send the customer back (GET) and post their webhook (POST) to
  * /api/pay/<provider>/<kind>/<token>. The token is the payment link's own.
- * 96.1 Stripe and PayPal only send the customer back there (GET).
+ * 96.1 Stripe and PayPal only send the customer back there (GET): they take
+ * no webhook address per payment. 291.12 Yallapp's own accounts have one
+ * webhook each for all their payments (lib/billing/subscriptions.ts), and a
+ * shop's Stripe may have its own; every payment whose customer doesn't come
+ * back is also asked about by the pending-payments check (pending.ts).
  */
 export function callbackUrls(base: string, kind: PaymentKind, provider: PaymentProviderId, token: string): { returnUrl: string; webhookUrl: string | null } {
   const t = encodeURIComponent(token);
   if (provider === "iyzico") return { returnUrl: `${base}${IYZICO_PATHS[kind]}/${t}`, webhookUrl: null };
   const url = `${base}/api/pay/${provider}/${kind}/${t}`;
-  // 96.1 Stripe and PayPal send the customer back; their payments are read back then, and by the pending-payments check (no webhook).
+  // 96.1 Stripe and PayPal send the customer back; their payments are read back then (no webhook here).
   return { returnUrl: url, webhookUrl: provider === "stripe" || provider === "paypal" ? null : url };
 }
 

@@ -63,6 +63,7 @@ import { authLookOf, followedLook, withOwnScreens } from "@/lib/studio/sign-in-l
 import { CourseScreensSection } from "./course-screens-section";
 import type { CourseScreens } from "@/lib/studio/course-screens";
 import type { PickableEntry } from "@/lib/hosted/pages/pickable";
+import { keepChoice } from "@/lib/keep-choice";
 import { ScreenTextState, ScreenWordsProvider } from "./screen-text-state";
 import type { WordForms } from "@/lib/pages/template-translations";
 
@@ -516,7 +517,7 @@ export function ScreensEditor({
             </div>
           ) : null}
           <label className="flex cursor-pointer items-center gap-2.5 text-[15px]">
-            <input type="checkbox" checked={look.show_logo} onChange={(e) => setLook((l) => ({ ...l, show_logo: e.target.checked }))} className="h-4 w-4 accent-midnight" />
+            <input type="checkbox" checked={look.show_logo} ref={keepChoice} onChange={(e) => setLook((l) => ({ ...l, show_logo: e.target.checked }))} className="h-4 w-4 accent-midnight" />
             {t("studio.showLogo")}
           </label>
         </section>
@@ -579,7 +580,7 @@ export function ScreensEditor({
           ) : null}
           {/* 258 C The entries' icons on soft tiles, the groups' headings in small capitals. */}
           <label className="flex items-start gap-2 text-sm" hidden={!grouping}>
-            <input type="checkbox" data-menu-list="tiles" className="mt-1" checked={listTiles} onChange={(e) => setListTiles(e.target.checked)} />
+            <input type="checkbox" data-menu-list="tiles" className="mt-1" checked={listTiles} ref={keepChoice} onChange={(e) => setListTiles(e.target.checked)} />
             <span>
               <span className="font-semibold">{t("studio.menuListTiles")}</span>
               <span className="block text-muted">{t("studio.menuListTilesHint")}</span>
@@ -641,7 +642,7 @@ export function ScreensEditor({
                       ))}
                       <label className="flex flex-col gap-1 text-sm">
                         <span className="font-semibold">{t("studio.itemIcon")}</span>
-                        <select className="h-10 rounded-[10px] border border-line-strong px-2" value={e.icon ?? ""} onChange={(ev) => patch(e.uid, { icon: ev.target.value || null })}>
+                        <select className="h-10 rounded-[10px] border border-line-strong px-2" value={e.icon ?? ""} ref={keepChoice} onChange={(ev) => patch(e.uid, { icon: ev.target.value || null })}>
                           <option value="">{t("studio.appIcon")}</option>
                           {PAGE_ICONS.map((name) => (
                             <option key={name} value={name}>
@@ -664,7 +665,7 @@ export function ScreensEditor({
                           </label>
                           <label className="flex flex-col gap-1 text-sm">
                             <span className="font-semibold">{t("studio.linkPage")}</span>
-                            <select className="h-10 rounded-[10px] border border-line-strong px-2" value={e.page_slug ?? ""} onChange={(ev) => patch(e.uid, { page_slug: ev.target.value || null, url: ev.target.value ? null : e.url })}>
+                            <select className="h-10 rounded-[10px] border border-line-strong px-2" value={e.page_slug ?? ""} ref={keepChoice} onChange={(ev) => patch(e.uid, { page_slug: ev.target.value || null, url: ev.target.value ? null : e.url })}>
                               <option value="">{t("studio.noPage")}</option>
                               {pages.map((p) => (
                                 <option key={p.slug} value={p.slug}>
@@ -729,6 +730,7 @@ export function ScreensEditor({
                     type="checkbox"
                     data-screen-look={key}
                     checked={looks[key] === SCREEN_LOOKS[key]}
+                    ref={keepChoice}
                     onChange={(e) => {
                       const next: Record<string, string> = { ...looks };
                       if (e.target.checked) next[key] = SCREEN_LOOKS[key];
@@ -745,6 +747,7 @@ export function ScreensEditor({
                   type="checkbox"
                   data-screen-look="catalog-sheet"
                   checked={looks.catalog === "sheet"}
+                  ref={keepChoice}
                   onChange={(e) => {
                     const next: Record<string, string> = { ...looks };
                     if (e.target.checked) next.catalog = "sheet";
@@ -760,6 +763,7 @@ export function ScreensEditor({
                   type="checkbox"
                   data-screen-look="my-courses-sheet"
                   checked={looks.my_courses === "sheet"}
+                  ref={keepChoice}
                   onChange={(e) => {
                     const next: Record<string, string> = { ...looks };
                     if (e.target.checked) next.my_courses = "sheet";
@@ -809,7 +813,7 @@ export function ScreensEditor({
               <legend className="mb-1.5 text-sm font-bold">{t("studio.courseCardShows")}</legend>
               {COURSE_CARD_FACTS.map((f) => (
                 <label key={f} className="flex items-center gap-2 text-sm">
-                  <input type="checkbox" checked={!card.hide.includes(f)} onChange={(e) => setCard({ ...card, hide: e.target.checked ? card.hide.filter((x) => x !== f) : [...card.hide, f] })} />
+                  <input type="checkbox" checked={!card.hide.includes(f)} ref={keepChoice} onChange={(e) => setCard({ ...card, hide: e.target.checked ? card.hide.filter((x) => x !== f) : [...card.hide, f] })} />
                   {t(`studio.courseFact_${f}` as DashKey)}
                 </label>
               ))}
@@ -843,12 +847,12 @@ export function ScreensEditor({
               </div>
             ))}
             <label className="flex items-center gap-2 text-sm font-bold">
-              <input type="checkbox" data-course-page="look-premium" checked={coursePage.look === "premium"} onChange={(e) => setCoursePage({ ...coursePage, look: e.target.checked ? "premium" : undefined })} />
+              <input type="checkbox" data-course-page="look-premium" checked={coursePage.look === "premium"} ref={keepChoice} onChange={(e) => setCoursePage({ ...coursePage, look: e.target.checked ? "premium" : undefined })} />
               {t("studio.coursePagePremium")}
             </label>
             <label className="flex flex-col gap-1 text-sm font-bold">
               {t("studio.coursePageFirst")}
-              <select className="h-10 rounded-lg border border-line-strong px-2 font-normal" value={coursePage.first_tab ?? ""} onChange={(e) => setCoursePage({ ...coursePage, first_tab: (e.target.value || undefined) as CoursePageLook["first_tab"] })}>
+              <select className="h-10 rounded-lg border border-line-strong px-2 font-normal" value={coursePage.first_tab ?? ""} ref={keepChoice} onChange={(e) => setCoursePage({ ...coursePage, first_tab: (e.target.value || undefined) as CoursePageLook["first_tab"] })}>
                 <option value="">{t("studio.coursePageFirstAuto")}</option>
                 {COURSE_PAGE_TABS.map((tab) => (
                   <option key={tab} value={tab}>
@@ -861,7 +865,7 @@ export function ScreensEditor({
               <legend className="mb-1.5 text-sm font-bold">{t("studio.coursePageShows")}</legend>
               {COURSE_PAGE_FACTS.map((f) => (
                 <label key={f} className="flex items-center gap-2 text-sm">
-                  <input type="checkbox" checked={!coursePage.hide.includes(f)} onChange={(e) => setCoursePage({ ...coursePage, hide: e.target.checked ? coursePage.hide.filter((x) => x !== f) : [...coursePage.hide, f] })} />
+                  <input type="checkbox" checked={!coursePage.hide.includes(f)} ref={keepChoice} onChange={(e) => setCoursePage({ ...coursePage, hide: e.target.checked ? coursePage.hide.filter((x) => x !== f) : [...coursePage.hide, f] })} />
                   {t(`studio.coursePageFact_${f}` as DashKey)}
                 </label>
               ))}

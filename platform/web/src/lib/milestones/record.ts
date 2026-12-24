@@ -96,16 +96,23 @@ export function milestonesOf(facts: ClientFacts): ClientMilestone[] {
     add("store_live", app.id, app.id, earliest([...events.filter((e) => e.status === "live").map((e) => e.at), ...liveTracks]));
   }
 
+  rows.push(...paidMilestones(client.id, facts.payments));
+  return rows;
+}
+
+/** The "paid" and "renewed" milestones of an account's payments. */
+export function paidMilestones(clientId: string, payments: PlanPayment[]): ClientMilestone[] {
   // Paid: plans paid with money (a coupon that took the whole price, or storage packs alone, aren't).
-  const paid = facts.payments
+  const paid = payments
     .filter((p) => p.status === "paid" && p.paidAt && p.amountCents > 0 && (p.purpose ?? "plan") === "plan")
     .sort((a, b) => a.paidAt!.getTime() - b.paidAt!.getTime());
-  if (paid[0]) add("paid", "", paid[0].appId, paid[0].paidAt);
+  const row = (kind: "paid" | "renewed", ref: string, payment: PlanPayment): ClientMilestone => ({ clientId, kind, ref, appId: payment.appId, at: payment.paidAt!, source: null });
+  const rows = paid[0] ? [row("paid", "", paid[0])] : [];
   // A renewal: a later payment of an app's plan (an account's second app's first payment isn't one).
   const seen = new Set<string>();
   for (const payment of paid) {
     const key = payment.appId ?? "";
-    if (seen.has(key)) add("renewed", payment.id, payment.appId, payment.paidAt);
+    if (seen.has(key)) rows.push(row("renewed", payment.id, payment));
     seen.add(key);
   }
   return rows;

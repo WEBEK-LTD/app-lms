@@ -4,6 +4,7 @@ import { DELETION_WAIT_DAYS, requestAccountDeletion, type DeletionDeps } from "@
 import { carryOutAccountDeletion, deletionDueAt, runAccountDeletions, type AccountPurgeDeps } from "@/lib/account/purge";
 import { buildFolderRemover, folderDeletePayload, folderDeleteUrl } from "@/lib/apps/build-files";
 import { APP_DELETION_MESSAGES, APP_RESTORE_DAYS, appDeletionRefusal, deleteApp, purgeApp, restoreApp, runAppPurges, sameAppName } from "@/lib/apps/deletion";
+import { deletePayments } from "@/lib/billing/deleted-payments";
 import { APP_DELETED_BEFORE_START, takeQueuedBuilds } from "@/lib/builds/queue";
 import { hashLicenseKey } from "@/lib/license/key";
 import { MemoryStore } from "@/lib/data/memory";
@@ -256,6 +257,21 @@ describe("73 deleting an account is carried out, keeping the billing records", (
     expect(sent).toEqual([{ key: "account_deletion_done", to: "ada@academy.test", lang: "tr" }]);
     // Run again: nothing to do.
     expect(await runAccountDeletions(purgeDeps(days(8)))).toEqual({ deleted: 0, failed: 0 });
+  });
+
+  it("291.12 also keeps a paid payment our team had deleted from its lists, with its coupon", async () => {
+    const second = { ...seed.payment, id: "pay-deleted", tokenHash: "f".repeat(64), paymentId: "in_2", amountCents: 99_900 };
+    await store.createPlanPayment(second);
+    await store.claimCouponRedemption(
+      { couponId: "c-1", paymentId: second.id, clientId: seed.client.id, code: "WELCOME", plan: "growth", fullCents: 149_900, discountCents: 50_000, currency: "EGP", status: "redeemed", createdAt: NOW, redeemedAt: NOW },
+      { maxRedemptions: null, maxPerClient: null, pendingSince: NOW },
+    );
+    await deletePayments(store, { ids: [second.id] }, "team@yallapp.test", NOW);
+    const request = await ask();
+    expect(await carryOutAccountDeletion(purgeDeps(NOW), request.id, "admin@yallapp.test")).toMatchObject({ ok: true, kept: 2 });
+    const kept = await store.listKeptBillingRecords({ clientId: seed.client.id, limit: 10 });
+    expect(kept.map((k) => [k.id, k.amountCents]).sort()).toEqual([[seed.payment.id, 150_000], [second.id, 99_900]].sort());
+    expect(kept.find((k) => k.id === second.id)!.details).toMatchObject({ payment: { deletedBy: "team@yallapp.test" }, coupon: { code: "WELCOME" } });
   });
 
   it("is carried out at once by our team's Delete now, and stops untouched when the media server is down", async () => {

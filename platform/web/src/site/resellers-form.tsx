@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState, useEffect, useRef, type ReactNode } from "react";
 import { agencyApplyAction } from "@/app/actions/agency-apply";
+import { DefaultSelect } from "@/components/default-select";
 import { SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import type { ApplyField, ApplyState } from "@/lib/agencies/apply";
@@ -99,7 +100,7 @@ export function ResellersForm({
           <input {...control("phone", true)} type="tel" className="input" autoComplete="tel" dir="ltr" required maxLength={32} defaultValue={v.phone} />
         </Row>
         <Row field="country" label={w.country} error={fieldError("country")}>
-          <select {...control("country")} className="input" autoComplete="country" required defaultValue={v.country ?? ""}>
+          <DefaultSelect {...control("country")} className="input" autoComplete="country" required defaultValue={v.country ?? ""}>
             <option value="" disabled>
               {w.countryPick}
             </option>
@@ -108,7 +109,7 @@ export function ResellersForm({
                 {c.name}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
         </Row>
         <Row field="website" label={w.website} error={fieldError("website")}>
           <input {...control("website")} type="text" inputMode="url" className="input" autoComplete="url" dir="ltr" maxLength={255} defaultValue={v.website} />
@@ -116,7 +117,7 @@ export function ResellersForm({
       </div>
 
       <Row field="clients" label={w.clients} error={fieldError("clients")}>
-        <select {...control("clients")} className="input" required defaultValue={v.clients ?? ""}>
+        <DefaultSelect {...control("clients")} className="input" required defaultValue={v.clients ?? ""}>
           <option value="" disabled>
             {w.clientsPick}
           </option>
@@ -125,7 +126,7 @@ export function ResellersForm({
               {w.counts[count]}
             </option>
           ))}
-        </select>
+        </DefaultSelect>
       </Row>
 
       <Row field="message" label={w.message} error={fieldError("message")} hint={w.messageHint}>

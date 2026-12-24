@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/app/admin/link";
 import { Icon } from "@/components/icon";
 import { ReadOnly } from "@/components/read-only";
-import { Notice, formatDate, formatDateTime } from "@/components/ui";
+import { Badge, Notice, formatDate, formatDateTime } from "@/components/ui";
 import { can } from "@/lib/admin/permissions";
 import { appLabel } from "@/lib/app/label";
 import { requireAdmin } from "@/lib/auth/session";
@@ -14,6 +14,10 @@ import type { PlanPayment } from "@/lib/data/types";
 import { planName, planPriceOf, plansInList } from "@/lib/plans";
 import { getPlans, platformSetting } from "@/lib/settings/platform";
 import { BankTransferForm } from "./bank-transfer-form";
+import { deliveryNote, SUBSCRIPTION_TONE, subscriptionState } from "../payments/labels";
+import { PaymentState } from "../payments/state";
+import { EveryOne, TickAll, TickBar, TickRow } from "../payments/tick";
+import { deletePaymentsAction } from "@/app/actions/admin-payments";
 import { AdminTitle } from "@/app/admin/title";
 import { EmptyRow, tabClass, tabsBox } from "@/app/admin/kit";
 
@@ -25,10 +29,18 @@ const FILTERS = [
   { id: "card", label: "Card" },
   { id: "bank", label: "Bank transfer" },
   { id: "coupon", label: "Coupon" },
+  // 291.6 Charged on their own by a Stripe or PayPal subscription.
+  { id: "renewal", label: "Renewed on its own" },
 ] as const;
 type Filter = (typeof FILTERS)[number]["id"];
 
-function methodOf(p: PlanPayment): Exclude<Filter, "all"> {
+function shows(p: PlanPayment, filter: Filter): boolean {
+  if (filter === "all") return true;
+  if (filter === "renewal") return Boolean(p.renewalOf);
+  return methodOf(p) === filter;
+}
+
+function methodOf(p: PlanPayment): Exclude<Filter, "all" | "renewal"> {
   if (p.method === "bank_transfer") return "bank";
   return p.amountCents === 0 ? "coupon" : "card";
 }
@@ -37,6 +49,8 @@ function methodOf(p: PlanPayment): Exclude<Filter, "all"> {
  * 95.2 Every invoice of Yallapp's plans and storage packs (paid by card,
  * covered by a coupon, or a bank transfer the team recorded), with the PDF
  * the client got; and a new invoice for a client who paid by bank transfer.
+ * 291.11 With payments.manage, the ticked ones (or all) are deleted: an
+ * invoice is its payment, brought back from Payments › Deleted.
  */
 export default async function InvoicesPage({ searchParams }: PageProps<"/admin/invoices">) {
   const { adminRole } = await requireAdmin();
@@ -44,10 +58,19 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/admin/i
   const filter: Filter = FILTERS.some((f) => f.id === query.method) ? (query.method as Filter) : "all";
   const email = typeof query.client === "string" ? query.client.trim().toLowerCase() : "";
   const recordedId = typeof query.recorded === "string" ? query.recorded : "";
+  const manage = can(adminRole, "payments.manage");
   const store = await getStore();
+  const now = new Date();
   const plans = await getPlans(store);
-  const all = await store.listPlanPayments({ status: "paid", limit: 500 });
-  const invoices = filter === "all" ? all : all.filter((p) => methodOf(p) === filter);
+  const [all, count, deletedCount] = await Promise.all([
+    store.listPlanPayments({ status: "paid", limit: 500 }),
+    store.countPlanPayments({ status: "paid" }),
+    store.countPlanPayments({ status: "paid", deleted: true }),
+  ]);
+  const deletedNow = typeof query.deleted === "string" && /^\d{1,9}$/.test(query.deleted) ? Number(query.deleted) : null;
+  const invoices = all.filter((p) => shows(p, filter));
+  // 291.6 The subscription each invoice started or renewed, with its state now.
+  const subscriptions = new Map((await store.listYallappSubscriptions({ limit: 500 })).map((s) => [s.firstPaymentId, s]));
 
   // Who each invoice is for.
   const clients = new Map<string, { name: string; email: string }>();
@@ -81,18 +104,30 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/admin/i
       <div className="flex flex-col gap-1.5">
         <AdminTitle>Invoices</AdminTitle>
         <span className="text-[15px] text-muted">
-          Every invoice of Yallapp&apos;s plans and storage packs: paid by card, covered by a coupon, or a bank transfer the team recorded. Each is the PDF the client got by email and finds on their Plan page.
+          Every invoice of Yallapp&apos;s plans and storage packs: paid by card, covered by a coupon, or a bank transfer the team recorded. Renewals a Stripe or PayPal subscription charged on its own show its state. Each is the PDF the client got by email and finds on their Plan page.
         </span>
       </div>
 
       {recorded ? (
-        <Notice tone="success" icon="check_circle" role="status">
+        <Notice tone={recorded.undeliveredSince ? "warn" : "success"} icon={recorded.undeliveredSince ? "warning" : "check_circle"} role="status">
           Invoice {receiptNumber(recorded)} recorded: {formatAmount(recorded.amountCents, recorded.currency)} for {recorded.appId ? (apps.get(recorded.appId) ?? "the app") : "the account's first app"}.{" "}
-          {recordedLicense?.expiresAt ? `It's on ${planName(recordedLicense.plan, plans)} until ${formatDate(recordedLicense.expiresAt)}. ` : ""}
-          The client got the invoice by email.{" "}
+          {recorded.undeliveredSince
+            ? "Its plan couldn't be given just now: it's tried again on its own every few minutes, and the client gets the invoice by email then. Don't record it again. "
+            : `${recordedLicense?.expiresAt ? `It's on ${planName(recordedLicense.plan, plans)} until ${formatDate(recordedLicense.expiresAt)}. ` : ""}The client got the invoice by email. `}
           <a href={`/admin/payments/${recorded.id}/pdf`} download>
             Download the PDF
           </a>
+        </Notice>
+      ) : null}
+
+      {deletedNow !== null ? (
+        <Notice tone={deletedNow ? "success" : "info"} icon={deletedNow ? "check_circle" : "info"} role="status">
+          {deletedNow === 0
+            ? "Nothing changed: no invoice was ticked, or they had changed already."
+            : deletedNow === 1
+              ? "1 invoice deleted, and its payment. The app keeps its plan."
+              : `${deletedNow} invoices deleted, and their payments. The apps keep their plans.`}{" "}
+          {deletedNow ? <Link href="/admin/payments?show=deleted">See what was deleted</Link> : null}
         </Notice>
       ) : null}
 
@@ -105,7 +140,7 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/admin/i
             For a client who paid into Yallapp&apos;s bank account. Record it once the money has arrived: the invoice is made as paid.
           </p>
         </div>
-        <ReadOnly when={!can(adminRole, "payments.manage")} what="record payments">
+        <ReadOnly when={!manage} what="record payments">
           <form method="get" className="flex flex-wrap items-end gap-2.5">
             <div className="flex min-w-[260px] flex-1 flex-col gap-1.5">
               <label htmlFor="f-client" className="text-sm font-semibold">
@@ -163,6 +198,31 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/admin/i
             ))}
           </nav>
         </div>
+        {manage && (count > 0 || deletedCount > 0) ? (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="m-0 max-w-[760px] flex-[1_1_320px] text-sm text-muted">
+              Tick the ones to delete, like test invoices. An invoice and its payment are one record, so both go. Nothing is refunded, the app keeps its plan and a renewal goes on. Keep the ones clients really paid: the accounts need them.
+              {deletedCount ? (
+                <>
+                  {" "}
+                  <Link href="/admin/payments?show=deleted" className="font-semibold">
+                    Deleted ({deletedCount})
+                  </Link>
+                </>
+              ) : null}
+            </p>
+            {filter === "all" && count > 0 ? (
+              <EveryOne
+                doing="delete"
+                action={deletePaymentsAction}
+                from="invoices"
+                ask={`Delete ${count === 1 ? "the one invoice and its payment" : `all ${count} invoices and their payments`}? The apps keep their plans, and you can bring them back from Payments, under Deleted.`}
+              >
+                {count === 1 ? "Delete the invoice" : `Delete all ${count} invoices`}
+              </EveryOne>
+            ) : null}
+          </div>
+        ) : null}
         <div className="relative overflow-x-auto rounded-2xl border border-line bg-white">
           {invoices.length === 0 ? (
             <EmptyRow>No invoices{filter === "all" ? "" : " of this kind"} yet.</EmptyRow>
@@ -170,6 +230,11 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/admin/i
             <table className="w-full min-w-[860px] border-collapse text-sm">
               <thead>
                 <tr className="bg-sand text-left text-muted">
+                  {manage ? (
+                    <th scope="col" className="w-10 py-3 ps-4">
+                      <TickAll form="tick-invoices" label="Tick every invoice shown" />
+                    </th>
+                  ) : null}
                   <th scope="col" className="px-4 py-3 font-semibold">Invoice</th>
                   <th scope="col" className="px-4 py-3 font-semibold">Date</th>
                   <th scope="col" className="px-4 py-3 font-semibold">Client</th>
@@ -185,17 +250,40 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/admin/i
               <tbody>
                 {invoices.map((p) => (
                   <tr key={p.id} data-invoice={methodOf(p)} className="border-t border-line-soft">
+                    {manage ? (
+                      <td className="py-3 ps-4">
+                        <TickRow form="tick-invoices" value={p.id} label={`Tick ${receiptNumber(p)} (${clients.get(p.clientId)?.name}, ${formatAmount(p.amountCents, p.currency)})`} />
+                      </td>
+                    ) : null}
                     <td className="px-4 py-3 font-mono">{receiptNumber(p)}</td>
                     <td className="px-4 py-3">{formatDateTime(p.paidAt ?? p.createdAt)}</td>
                     <td className="px-4 py-3">
                       <Link href={`/admin/clients/${p.clientId}`}>{clients.get(p.clientId)?.name}</Link>
                     </td>
                     <td className="px-4 py-3">{p.appId ? apps.get(p.appId) : <span className="text-muted">Before the first app</span>}</td>
-                    <td className="px-4 py-3">{paymentWhat(p, planName(p.plan, plans))}</td>
+                    <td className="px-4 py-3">
+                      {paymentWhat(p, planName(p.plan, plans))}
+                      {/* 291.12 Every invoice here is paid: one that isn't delivered yet says so. */}
+                      {deliveryNote(p, now) ? (
+                        <span className="mt-1 block">
+                          <PaymentState payment={p} now={now} />
+                        </span>
+                      ) : null}
+                    </td>
                     <td className="px-4 py-3 font-semibold">{formatAmount(p.amountCents, p.currency)}</td>
                     <td className="px-4 py-3 text-[13px]">
                       {paidWith(p)}
                       {p.recordedBy ? <span className="block text-xs text-muted">Recorded by {p.recordedBy}</span> : null}
+                      {(() => {
+                        const sub = subscriptions.get(p.renewalOf ?? p.id);
+                        if (!sub) return null;
+                        return (
+                          <span className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-muted">
+                            {p.renewalOf ? "Renewed on its own · " : "Started renewals · "}
+                            <Badge tone={SUBSCRIPTION_TONE[subscriptionState(sub)]}>{subscriptionState(sub)}</Badge>
+                          </span>
+                        );
+                      })()}
                     </td>
                     <td className="px-4 py-3">
                       <a href={`/admin/payments/${p.id}/pdf`} download className="flex items-center gap-1 font-semibold whitespace-nowrap">
@@ -209,6 +297,16 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/admin/i
             </table>
           )}
         </div>
+        {manage ? (
+          <TickBar
+            form="tick-invoices"
+            action={deletePaymentsAction}
+            from="invoices"
+            doing="delete"
+            one="Delete this invoice and its payment? The app keeps its plan, and you can bring it back from Payments, under Deleted."
+            many="Delete {n} invoices and their payments? The apps keep their plans, and you can bring them back from Payments, under Deleted."
+          />
+        ) : null}
       </section>
     </>
   );

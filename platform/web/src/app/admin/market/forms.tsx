@@ -9,6 +9,7 @@ import { MarketPhones, TemplatePhone } from "@/components/studio-market/phone";
 import { btn } from "@/components/ui";
 import type { Pickable } from "@/lib/hosted/pages/pickable";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 import type { CoverView } from "@/lib/studio-market/catalog";
 
 /** 106.1 Admin › Studio Market › Review queue: the template drawn page by page, light or dark, in its languages. */
@@ -95,6 +96,7 @@ export function DecisionForm({ id, checks, next, mayDecide }: { id: string; chec
               value={c.key}
               disabled={!mayDecide}
               checked={ticked.has(c.key)}
+              ref={keepChoice}
               onChange={() =>
                 setTicked((s) => {
                   const n = new Set(s);

@@ -85,7 +85,7 @@ describe("80.3 payments left pending", () => {
 
   function recording() {
     const asked: string[] = [];
-    const settle: Settlers = {
+    const settle: Partial<Settlers> = {
       order: async (_store, o, trigger) => {
         asked.push(`order ${o.id} ${JSON.stringify(trigger)}`);
         return { status: o.id === 2 ? "paid" : "pending", path: "/" };
@@ -131,6 +131,25 @@ describe("80.3 payments left pending", () => {
     expect(asked).toEqual([`order ${ids.get("ref-1")} {"provider":"iyzico","iyzicoToken":"ref-1"}`, `order ${ids.get("ref-6")} {"provider":"kashier","providerRef":"ref-6"}`]);
     asked.length = 0;
     expect(await checkPendingPayments({ store, now: after(61), settle })).toMatchObject({ checked: 3 });
+  });
+
+  it("291.12 a group order, whose link works for a day, for as long as a payment started that late can be paid", async () => {
+    const store = new MemoryStore();
+    const HOUR = 60;
+    const group: Partial<CatalogOrder> = { groupBuy: { groupId: 1, dealId: 1 } };
+    await store.createCatalogOrder(order(1, "iyzico", 27 * HOUR, NOW));
+    await store.createCatalogOrder({ ...order(2, "iyzico", 27 * HOUR, NOW), ...group });
+    await store.createCatalogOrder({ ...order(3, "kashier", 72 * HOUR, NOW), ...group });
+    await store.createCatalogOrder({ ...order(4, "iyzico", 29 * HOUR, NOW), ...group });
+    const asked: (string | null | undefined)[] = [];
+    const settle: Partial<Settlers> = {
+      order: async (_store, o) => {
+        asked.push(o.providerRef);
+        return { status: "pending", path: "/" };
+      },
+    };
+    expect(await checkPendingPayments({ store, now: NOW, settle })).toEqual({ checked: 2, paid: 0, skipped: 2 });
+    expect(asked).toEqual(["ref-3", "ref-2"]);
   });
 
   it("stops after its time budget", async () => {

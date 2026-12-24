@@ -16,7 +16,7 @@ import { activateLicense, parseSiteInfo } from "@/lib/license/service";
 import { checkMediaGate, gateRequest, type GateRequest } from "@/lib/media/check";
 import { handleMediaRequest, MediaDisk } from "@/lib/media/disk";
 import { cancelStaleUploads, cleanName, completeUpload, deleteMedia, kindOf, mediaLink, parseMediaLink, resolveMedia, startUpload } from "@/lib/media/files";
-import { applyPaidPacks, cannotBuy, cardOffers, monthlyOffer, monthsLeft, packOffers, packPrice, renewablePacks, renewalLabel, startStoragePayment } from "@/lib/media/packs";
+import { paidPacks, cannotBuy, cardOffers, monthlyOffer, monthsLeft, packOffers, packPrice, renewablePacks, renewalLabel, startStoragePayment } from "@/lib/media/packs";
 import { activePacks, fits, formatBytes, GB, storageLimitBytes, storageState } from "@/lib/media/quota";
 import { MEDIA_CHUNK_BYTES, MEDIA_CHUNK_MAX_BYTES, mediaPolicy, mediaSignature, mediaTokenDigest, parseRange, signMediaUrl, storageKeyOf, verifyMediaRequest } from "@/lib/media/signing";
 import { mediaStorageWith, type MediaStorage } from "@/lib/media/storage";
@@ -644,6 +644,9 @@ describe("storage packs, bought by card (51)", () => {
       offer: { charged: { cents: 175000, currency: "EGP" }, shown: { cents: 3500, currency: "USD" }, line: nbsp("You'll be charged EGP 1,750 (about $35); your bank may convert it.") },
     });
     expect(packPrice(monthlyOffer(OFFERS[0]!, "kashier", { display: "EGP", egpPerUsd: 50 })!, days(200), NOW).offer).toMatchObject({ shown: { cents: 175000, currency: "EGP" }, line: null });
+    // 291.12 A plan that renews on its own ends 3 days past the period paid: they aren't another month of the pack.
+    expect(packPrice(monthly, days(33), NOW).months).toBe(2);
+    expect(packPrice(monthly, days(33), NOW, true).months).toBe(1);
     expect(cannotBuy(null, NOW)).toContain("come with a plan");
     expect(cannotBuy({ expiresAt: new Date(NOW.getTime() + 3600_000) }, NOW)).toContain("ends today");
     expect(cannotBuy({ expiresAt: days(30) }, NOW)).toBeNull();
@@ -773,12 +776,9 @@ describe("storage packs, bought by card (51)", () => {
     const setup = await setupClient({ plan: "starter", activeUntil: days(90) });
     const app = { ...newApp(setup.client.id, null, NOW, "lms"), backend: "hosted" as const, appName: "Lale Academy" };
     await setup.store.createApp(app);
-    await applyPaidPacks(
-      setup.store,
-      { id: "pay-1", clientId: setup.client.id, appId: app.id, plan: "starter", months: 1, amountCents: 1, currency: "EGP", status: "paid", tokenHash: "x", paymentId: "1", createdAt: NOW, paidAt: NOW, storagePacks: [{ offer: "plus25", gb: 25, cents: 1, packId: null }] },
-      days(10),
-      NOW,
-    );
+    const pack = { id: "pay-1", clientId: setup.client.id, appId: app.id, plan: "starter" as const, months: 1 as const, amountCents: 1, currency: "EGP" as const, status: "paid" as const, tokenHash: "x", paymentId: "1", createdAt: NOW, paidAt: NOW, storagePacks: [{ offer: "plus25", gb: 25, cents: 1, packId: null }] };
+    await setup.store.createPlanPayment(pack);
+    expect(await setup.store.giveStoragePacks(pack.id, paidPacks([], pack, days(10), NOW).changes, NOW)).toBe(true);
     const dir = tempDir();
     const storage = mediaStorageWith({ mode: "fs", base: `${BASE}/media`, secret: SECRET, dir });
     const started = await startUpload({ store: setup.store, storage, now: NOW, limitBytes: 27 * GB, chunkBytes: 1 }, { appId: app.id, name: "Course.mp4", size: 4 * GB, contentType: "video/mp4" });

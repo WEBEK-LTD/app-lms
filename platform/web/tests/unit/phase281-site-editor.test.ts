@@ -320,9 +320,9 @@ describe("281 the home page", () => {
   // The home page's HTML with nothing published, as it was before Phase 281 (the same mocks and day).
   // A later change to the home page's own content changes these on purpose: print the new ones then.
   const BEFORE: Record<string, string> = {
-    en: "d0d2e8a6d77e46f59f890a82b03fd1a70c5b7fc52e86728b05fcb6eedc64271b",
-    ar: "a6afa305191123136dcdeda8ab18e506846aac5bbd5f03dc5eadd68ce3b52125",
-    tr: "2a4780167edead8d75b3133d1548fd90e983ec49757342d7e824b8bf1bf1758e",
+    en: "eeb8aac82ca411fe34ce6d73d5b814678523e64824da0ed26596672192a85135",
+    ar: "76bbe3a0cab5ca71349ca070282d3580171139c4bc2d2ad11f346ed88bd4f81d",
+    tr: "67e40824d8eddcb27ac8b956c6c05bcdbb119e90a3fe089ae251cb9b632aa564",
   };
   beforeAll(() => {
     vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-16T09:00:00Z") });

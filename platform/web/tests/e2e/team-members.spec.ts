@@ -185,10 +185,16 @@ test("the owner invites a Staff member with only Orders & kitchen", async () => 
   // 132.142 Inviting is the page's main action: its form opens in a drawer.
   await own.getByRole("button", { name: "Invite someone" }).click();
   const invite = own.getByRole("region", { name: "Invite someone" });
+  // 291.14 An invite refused for its email keeps the role and what was ticked.
   await invite.getByLabel("Name").fill(staff.name);
-  await invite.getByLabel("Email").fill(staff.email);
+  await invite.getByLabel("Email").fill("not-an-email");
   await invite.getByRole("radio", { name: /Staff/ }).check();
   await invite.getByRole("checkbox", { name: "Orders & kitchen" }).check();
+  await invite.getByRole("button", { name: "Send invitation" }).click();
+  await expect(invite.getByLabel("Email")).toHaveAttribute("aria-invalid", "true");
+  await expect(invite.getByRole("radio", { name: /Staff/ })).toBeChecked();
+  await expect(invite.getByRole("checkbox", { name: "Orders & kitchen" })).toBeChecked();
+  await invite.getByLabel("Email").fill(staff.email);
   await invite.getByRole("button", { name: "Send invitation" }).click();
   await expect(invite.getByRole("status")).toContainText(`Invitation sent to ${staff.email}.`);
   await own.reload();

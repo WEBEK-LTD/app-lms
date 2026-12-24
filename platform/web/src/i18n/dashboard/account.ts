@@ -38,10 +38,10 @@ export const en = {
   pendingLink: "Delete my account",
   // 73 The account's country (52.9).
   countryTitle: "Your country",
-  countryText: "Yallapp's prices are shown for your country: Egyptian pounds in Egypt, US dollars elsewhere. It also decides which of our WhatsApp numbers you see, and the time zone of your receipts.",
+  countryText: "It decides which of our WhatsApp numbers you see, and the time zone of your receipts. Yallapp's prices are in US dollars in every country.",
   countryLabel: "Country",
   countryChoose: "Choose your country",
-  countryNone: "Your account has no country yet, so prices follow where you open the dashboard from.",
+  countryNone: "Your account has no country yet, so our WhatsApp number follows where you open the dashboard from.",
   countrySave: "Save country",
   known: {
     member: "Only the owner of this business can delete its Yallapp account. Ask them to remove you from the team, which signs you out of it everywhere.",
@@ -92,10 +92,10 @@ export const ar: Messages = {
   requested: "{count, plural, =0 {أُرسل طلبك.} other {أُرسل طلبك، وسُجّل الخروج من Yallapp Business على هواتفك ({count}).}}",
   pendingLink: "حذف حسابي",
   countryTitle: "بلدك",
-  countryText: "تُعرض أسعار Yallapp حسب بلدك: بالجنيه المصري في مصر، وبالدولار الأمريكي في غيرها. ويحدّد أيضًا أيّ رقمَي WhatsApp لدينا تراه، والمنطقة الزمنية في إيصالاتك.",
+  countryText: "يحدّد أيّ رقمَي WhatsApp لدينا تراه، والمنطقة الزمنية في إيصالاتك. أما أسعار Yallapp فبالدولار الأمريكي في كل البلدان.",
   countryLabel: "البلد",
   countryChoose: "اختر بلدك",
-  countryNone: "لم يُحدَّد بلد لحسابك بعد، لذا تتبع الأسعار المكان الذي تفتح منه لوحة التحكم.",
+  countryNone: "لم يُحدَّد بلد لحسابك بعد، لذا يتبع رقم WhatsApp لدينا المكان الذي تفتح منه لوحة التحكم.",
   countrySave: "حفظ البلد",
   known: {
     member: "لا يستطيع حذف حساب هذا النشاط في Yallapp إلا مالكه. اطلب منه إزالتك من الفريق، فيُسجَّل خروجك منه في كل مكان.",
@@ -145,10 +145,10 @@ export const tr: Messages = {
   requested: "{count, plural, =0 {İsteğiniz gönderildi.} other {İsteğiniz gönderildi ve {count} telefonun Yallapp Business oturumu kapatıldı.}}",
   pendingLink: "Hesabımı sil",
   countryTitle: "Ülkeniz",
-  countryText: "Yallapp fiyatları ülkenize göre gösterilir: Mısır'da Mısır lirası, diğer yerlerde ABD doları. Hangi WhatsApp numaramızı göreceğinizi ve makbuzlarınızın saat dilimini de belirler.",
+  countryText: "Hangi WhatsApp numaramızı göreceğinizi ve makbuzlarınızın saat dilimini belirler. Yallapp fiyatları her ülkede ABD dolarıdır.",
   countryLabel: "Ülke",
   countryChoose: "Ülkenizi seçin",
-  countryNone: "Hesabınızda henüz bir ülke yok; bu yüzden fiyatlar paneli açtığınız yere göre gösterilir.",
+  countryNone: "Hesabınızda henüz bir ülke yok; bu yüzden WhatsApp numaramız paneli açtığınız yere göre gösterilir.",
   countrySave: "Ülkeyi kaydet",
   known: {
     member: "Bu işletmenin Yallapp hesabını yalnızca sahibi silebilir. Sizi ekipten çıkarmasını isteyin; bu, her yerdeki oturumunuzu kapatır.",

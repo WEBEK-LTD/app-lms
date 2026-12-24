@@ -15,7 +15,7 @@ Fiyatlar ABD doları cinsindendir. Kartta **Ücretsiz**, **Başlangıç $X/ay** 
 
 ## Satın almak ve uygulamak
 
-Bir plan seçin: tasarımcının sunduğuna göre 1, 3 veya 6 ay, 1 veya 2 yıl ya da ömür boyu. Web sitesinde önce ücretsiz bir Yallapp hesabı açar (veya giriş yapar) ve ödeme sayfasına dönersiniz. Ödeme sayfasında şablonun gideceği uygulamayı (uyduğu türden Studio uygulamalarınızdan biri) seçin ya da daha sonra uygulayın, varsa tasarımcının kodunu girin ve iade olmadığını onaylayan kutuyu işaretleyin. Kartla Kashier üzerinden ödersiniz: kart bilgileriniz Kashier'de kalır. Şablon uygulamanıza konur ve makbuz e-postayla gelir.
+Bir plan seçin: tasarımcının sunduğuna göre 1, 3 veya 6 ay, 1 veya 2 yıl ya da ömür boyu. Web sitesinde önce ücretsiz bir Yallapp hesabı açar (veya giriş yapar) ve ödeme sayfasına dönersiniz. Ödeme sayfasında şablonun gideceği uygulamayı (uyduğu türden Studio uygulamalarınızdan biri) seçin ya da daha sonra uygulayın, varsa tasarımcının kodunu girin ve iade olmadığını onaylayan kutuyu işaretleyin. Kartla Stripe üzerinden, ABD doları olarak ödersiniz: kart bilgileriniz Stripe'ta kalır. Şablon uygulamanıza konur ve makbuz e-postayla gelir.
 
 **Önce uygulamamda gör**, şablonu almadan önce uygulamanızın adı, logosu ve kayıtlarıyla gösterir. Ücretsiz bir şablon sayfasından tek adımda uygulanır.
 

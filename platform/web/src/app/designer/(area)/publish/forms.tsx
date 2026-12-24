@@ -11,6 +11,7 @@ import { ConfirmSubmit } from "@/components/studio-market/confirm";
 import { PageThumb, TemplatePhone } from "@/components/studio-market/phone";
 import { btn } from "@/components/ui";
 import { initialFormState, type FormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 import type { CoverView } from "@/lib/studio-market/catalog";
 
 /**
@@ -89,7 +90,7 @@ function ProjectCards({ projects, current }: { projects: ProjectChoice[]; curren
               <b className="truncate text-[15px]">{p.name}</b>
               <span className="text-xs text-muted">{p.meta}</span>
             </span>
-            <input type="radio" name="app" value={p.id} checked={on} onChange={() => setChosen(p.id)} className="h-5 w-5 flex-none accent-[var(--color-midnight)]" />
+            <input type="radio" name="app" value={p.id} checked={on} ref={keepChoice} onChange={() => setChosen(p.id)} className="h-5 w-5 flex-none accent-[var(--color-midnight)]" />
           </label>
         );
       })}
@@ -318,6 +319,7 @@ export function ScreensForm({ id, pages, order, languages, locked }: { id: strin
                       <input
                         type="checkbox"
                         checked={on}
+                        ref={keepChoice}
                         disabled={locked}
                         onChange={() =>
                           setShown((s) => {
@@ -372,6 +374,7 @@ export function KindsForm({ id, kinds, chosen, tags, locked }: { id: string; kin
                       name="kind"
                       value={kind.id}
                       checked={on}
+                      ref={keepChoice}
                       onChange={() =>
                         setPicked((s) => {
                           const next = new Set(s);
@@ -445,7 +448,7 @@ export function PlansForm({ id, locked, free, plans }: { id: string; locked: boo
               <b className="text-[15px] text-[var(--mk-ink)]">{t("studioMarket.freeTemplate")}</b>
               <span className="text-[13px] text-muted">{t("studioMarket.freeTemplateText")}</span>
             </span>
-            <input type="checkbox" name="free" role="switch" checked={isFree} disabled={locked} onChange={(e) => setFree(e.target.checked)} className="h-6 w-10 flex-none cursor-pointer accent-[var(--color-success)]" />
+            <input type="checkbox" name="free" role="switch" checked={isFree} ref={keepChoice} disabled={locked} onChange={(e) => setFree(e.target.checked)} className="h-6 w-10 flex-none cursor-pointer accent-[var(--color-success)]" />
           </label>
           {isFree ? null : (
             <fieldset disabled={locked} className="m-0 flex min-w-0 flex-col gap-2 border-0 p-0">
@@ -457,7 +460,7 @@ export function PlansForm({ id, locked, free, plans }: { id: string; locked: boo
                 return (
                   <div key={p} data-plan-row={p} className={`flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[14px] px-3.5 py-3 ${offered[p] ? "mk-current" : "border border-line"}`}>
                     <label className="flex min-w-[150px] flex-1 cursor-pointer items-center gap-3">
-                      <input type="checkbox" name="offer" value={p} checked={offered[p] ?? false} onChange={(e) => setOffered((o) => ({ ...o, [p]: e.target.checked }))} className="h-5 w-5 flex-none accent-[var(--color-midnight)]" />
+                      <input type="checkbox" name="offer" value={p} checked={offered[p] ?? false} ref={keepChoice} onChange={(e) => setOffered((o) => ({ ...o, [p]: e.target.checked }))} className="h-5 w-5 flex-none accent-[var(--color-midnight)]" />
                       <span className="flex flex-col">
                         <b className="text-[15px]">{name(p)}</b>
                         <span className="text-xs text-muted">{months === null ? t("studioMarket.lifeHint") : cents ? t("studioMarket.perMonth", { price: usd(Math.round(cents / months), lang) }) : " "}</span>
@@ -515,7 +518,7 @@ export function AfterEndForm({ id, value, locked }: { id: string; value: "keep" 
   const [chosen, setChosen] = useState(value);
   const option = (v: "keep" | "restore", icon: IconName, title: string, text: string) => (
     <label className={`flex cursor-pointer items-start gap-3 rounded-[14px] p-4 ${chosen === v ? "border-2 border-midnight bg-sand p-[15px]" : "border border-line bg-white"}`}>
-      <input type="radio" name="afterEnd" value={v} checked={chosen === v} disabled={locked} onChange={() => setChosen(v)} className="mt-0.5 h-5 w-5 flex-none accent-[var(--color-midnight)]" />
+      <input type="radio" name="afterEnd" value={v} checked={chosen === v} ref={keepChoice} disabled={locked} onChange={() => setChosen(v)} className="mt-0.5 h-5 w-5 flex-none accent-[var(--color-midnight)]" />
       <span className="flex flex-col gap-1">
         <span className="flex items-center gap-2 text-[15px] font-bold">
           <Icon name={icon} size={20} className="text-accent" />
@@ -560,7 +563,7 @@ export function SendForm({ id, checks, ready, note }: { id: string; checks: { la
         ))}
       </ul>
       <label className={`flex cursor-pointer items-start gap-3 rounded-xl px-4 py-3.5 ${rights ? "border-2 border-midnight px-[15px] py-[13px]" : "border border-line-strong"}`}>
-        <input type="checkbox" name="rights" checked={rights} onChange={(e) => setRights(e.target.checked)} className="mt-0.5 h-5 w-5 flex-none accent-[var(--color-midnight)]" />
+        <input type="checkbox" name="rights" checked={rights} ref={keepChoice} onChange={(e) => setRights(e.target.checked)} className="mt-0.5 h-5 w-5 flex-none accent-[var(--color-midnight)]" />
         <span className="text-sm">{t("studioMarket.rights")}</span>
       </label>
       <div className="flex flex-col gap-1.5">

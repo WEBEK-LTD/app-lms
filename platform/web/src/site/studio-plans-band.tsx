@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { currencyNote } from "@/components/plan-cards";
+import { CurrencyNote } from "@/components/plan-cards";
 import type { Contact } from "@/lib/contact";
 import type { PlanInfo, PriceView } from "@/lib/plans";
 import { messagesFor, type Lang } from "@/i18n";
@@ -57,9 +57,9 @@ export function StudioPlansBand({
         </div>
         <StudioPlanCards plans={plans} view={view} lang={lang} period={null} contact={contact} />
         {plans.length ? (
-          <p className="pr-notes" data-currency-note="">
-            {currencyNote(view, lang)}
-          </p>
+          <div className="pr-notes" data-currency-note="">
+            <CurrencyNote lang={lang} />
+          </div>
         ) : null}
       </div>
     </section>

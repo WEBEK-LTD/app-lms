@@ -9,6 +9,7 @@ import { SitePage } from "@/components/community/site/page";
 import { sections } from "@/components/community/site/source";
 import { ago } from "@/components/community/site/words";
 import { CM_WORDS2 } from "@/components/community/site/words2";
+import { DefaultSelect } from "@/components/default-select";
 
 export const metadata: Metadata = { title: "Write a tutorial" };
 
@@ -31,7 +32,7 @@ export default async function WriteTutorialPage({ searchParams }: { searchParams
         <div className="cm-row" style={{ gap: 14 }}>
           <label className="cm-field" style={{ flex: 1 }}>{w.section}<select name="section" required>{all.map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}</select></label>
           <label className="cm-field" style={{ flex: 1 }}>{w2.level}<select name="level" defaultValue="beginner">{(["beginner", "intermediate", "advanced"] as const).map((l) => <option key={l} value={l}>{w[`level_${l}`]}</option>)}</select></label>
-          <label className="cm-field" style={{ flex: 1 }}>{w.language}<select name="language" defaultValue={lang}><option value="en">English</option><option value="ar">العربية</option><option value="tr">Türkçe</option></select></label>
+          <label className="cm-field" style={{ flex: 1 }}>{w.language}<DefaultSelect name="language" defaultValue={lang}><option value="en">English</option><option value="ar">العربية</option><option value="tr">Türkçe</option></DefaultSelect></label>
         </div>
         <fieldset className="cm-field cm-radios">
           <label><input type="radio" name="kind" value="article" defaultChecked /> {w.article}</label>

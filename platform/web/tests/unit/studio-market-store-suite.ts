@@ -203,12 +203,19 @@ export function studioMarketStoreSuite(store: () => DataStore, elsewhere: (s: Da
     };
     await s.createTemplateOrder(order);
     expect(await s.getTemplateOrderByToken(order.tokenHash)).toMatchObject({ id: order.id, grossCents: 2400, designerCents: 1800, yallappCents: 600, egpPerUsd: 50, status: "pending" });
+    // 291.12 For the pending-payments check: by when they started, and the paid ones whose licence wasn't given.
+    const listed = async (filter: Parameters<DataStore["listTemplateOrders"]>[0]) => (await s.listTemplateOrders({ designerId: designer.id, ...filter })).map((o) => o.id);
+    expect(await listed({ status: "pending", startedAfter: NOW, startedBefore: NOW })).toEqual([order.id]);
+    expect(await listed({ status: "pending", startedAfter: days(1) })).toEqual([]);
+    expect(await listed({ status: "pending", startedBefore: days(-1) })).toEqual([]);
     // Paid once: the webhook and the buyer's return together.
     expect(await s.payTemplateOrder(order.id, "TX-1", days(1))).toBe(true);
     expect(await s.payTemplateOrder(order.id, "TX-2", days(1))).toBe(false);
     expect(await s.failTemplateOrder(order.id)).toBe(false);
     expect(await s.getTemplateOrder(order.id)).toMatchObject({ status: "paid", paymentId: "TX-1", paidAt: days(1) });
+    expect(await listed({ status: "paid", undelivered: true })).toEqual([order.id]);
     expect(await s.markTemplateOrderDelivered(order.id, days(1), days(91))).toBe(true);
+    expect(await listed({ status: "paid", undelivered: true })).toEqual([]);
     expect(await s.markTemplateOrderDelivered(order.id, days(2), days(92))).toBe(false);
     expect(await s.updateTemplateOrder(order.id, { licenceId: order.id, appliedAt: days(1) })).toBe(true);
     expect(await s.getTemplateOrder(order.id)).toMatchObject({ licenceId: order.id, startsAt: days(1), endsAt: days(91), appliedAt: days(1) });

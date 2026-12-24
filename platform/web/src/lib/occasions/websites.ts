@@ -34,7 +34,8 @@ export interface OccasionWebsiteBuyer {
 export async function occasionWebsiteBuyers(store: DataStore, occasion: OccasionRecord): Promise<OccasionWebsiteBuyer[]> {
   if (!isBundleOccasion(occasion)) return [];
   const uses: CouponRedemption[] = [];
-  for (const couponId of occasionCouponIds(occasion)) uses.push(...(await store.listCouponRedemptions({ couponId })));
+  // 291.11 Also when our team deleted the payment from its lists: the website is still owed.
+  for (const couponId of occasionCouponIds(occasion)) uses.push(...(await store.listCouponRedemptions({ couponId, deleted: "with" })));
   const redeemed = uses.filter((r) => r.status === "redeemed").sort((a, b) => (b.redeemedAt?.getTime() ?? 0) - (a.redeemedAt?.getTime() ?? 0));
   const rows: OccasionWebsiteBuyer[] = [];
   for (const r of redeemed) {
@@ -61,7 +62,7 @@ export async function occasionWebsiteBuyers(store: DataStore, occasion: Occasion
  * client is owed a website. Never fails the payment.
  */
 export async function notifyWebsiteOwed(store: DataStore, client: Pick<Client, "id" | "userId">, payment: Pick<PlanPayment, "id" | "plan" | "months">): Promise<boolean> {
-  const use = (await store.listCouponRedemptions({ clientId: client.id })).find((r) => r.paymentId === payment.id && r.status === "redeemed");
+  const use = (await store.listCouponRedemptions({ clientId: client.id, deleted: "with" })).find((r) => r.paymentId === payment.id && r.status === "redeemed");
   if (!use) return false;
   const occasion = (await occasionsOf(store, { fresh: true })).find((o) => isBundleOccasion(o) && occasionCouponIds(o).includes(use.couponId));
   if (!occasion) return false;

@@ -85,6 +85,20 @@ function of28(lang: Lang) {
   return found;
 }
 
+/** 291 What 22 December 2026 added: Stripe and PayPal, for payments to Yallapp, in section 6's paragraph. */
+const OF_DEC22: Record<Lang, string> = {
+  en: "Stripe and PayPal for your payments to Yallapp in US dollars",
+  ar: "وStripe وPayPal لمدفوعاتك إلى Yallapp بالدولار الأمريكي",
+  tr: "Yallapp'e ABD doları olarak yaptığınız ödemeler için Stripe ve PayPal",
+};
+
+/** The privacy policy's default of 18 December 2026 (the ad pixels, before 22 December's payment providers). */
+function ofDec18(lang: Lang) {
+  const found = legalVersions("privacy", lang).find((v) => v.body.includes(OF_DEC18[lang].heading) && !v.body.includes(OF_DEC22[lang]));
+  if (!found) throw new Error("no 18 December version");
+  return found;
+}
+
 /** The privacy policy's default before 18 November 2026. */
 function before18(lang: Lang) {
   const versions = legalVersions("privacy", lang);
@@ -153,7 +167,7 @@ describe("the diff", () => {
   });
 
   it.each(LANGS)("finds 18 December 2026's ad pixels: a reason, who receives the data, and section 11 rewritten (%s)", (lang) => {
-    const changes = legalChanges(of28(lang).body, legalDefault("privacy", lang).body);
+    const changes = legalChanges(of28(lang).body, ofDec18(lang).body);
     expect(changes.map((c) => [c.type, (c.section ?? "").slice(0, 5)])).toEqual([
       ["added", "## 4."],
       ["changed", "## 6."],
@@ -168,6 +182,13 @@ describe("the diff", () => {
     expect(shared.type === "changed" && shared.added.map((x) => x.text).join(" ")).toContain(OF_DEC18[lang].shared);
     expect(shared.type === "changed" && shared.removed).toEqual([]);
     expect(heading.type === "changed" && heading.to).toBe(OF_DEC18[lang].heading);
+  });
+
+  it.each(LANGS)("finds 22 December 2026's payment providers: Stripe and PayPal in section 6 (%s)", (lang) => {
+    const changes = legalChanges(ofDec18(lang).body, legalDefault("privacy", lang).body);
+    expect(changes.map((c) => [c.type, (c.section ?? "").slice(0, 5)])).toEqual([["changed", "## 6."]]);
+    const [shared] = changes as [LegalChange];
+    expect(shared.type === "changed" && shared.added.map((x) => x.text).join(" ")).toContain(OF_DEC22[lang]);
   });
 
   it("splits a text into headings, list items and paragraphs, a wrapped line staying with its paragraph", () => {
@@ -196,7 +217,7 @@ describe("the notice's detection", () => {
     const old = before18(lang);
     const update = legalUpdateFor("privacy", lang, savedOn({ title: old.title, updated: old.updated, body: old.body }));
     expect(update).not.toBeNull();
-    expect(update!.updatedOn).toBe("18 December 2026");
+    expect(update!.updatedOn).toBe("22 December 2026");
     expect(update!.updated).toBe(legalDefault("privacy", lang).updated);
     expect(update!.baseUpdated).toBe(old.updated);
     // 106.11's three and 106.14's two list items (its section 6 sentence is in the paragraph 106.11 changed), and 28 November's three, and 18 December's five more.

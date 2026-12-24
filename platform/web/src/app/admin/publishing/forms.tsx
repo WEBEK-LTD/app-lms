@@ -7,6 +7,7 @@ import { ConfirmSubmit } from "@/components/studio-market/confirm";
 import { btn } from "@/components/ui";
 import type { PublishingStore } from "@/lib/data/types";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 
 /** What each store's link looks like (42: the extra stores had the App Store's). */
 const LINK_PLACEHOLDER: Record<PublishingStore, string> = {
@@ -51,7 +52,7 @@ export function TrackForm({
           <label htmlFor={`status-${id}`} className="text-sm font-semibold">
             {storeTitle} status
           </label>
-          <select id={`status-${id}`} name="status" value={status} onChange={(event) => setStatus(event.target.value)} className="input input-sm" aria-invalid={e.status ? true : undefined}>
+          <select id={`status-${id}`} name="status" value={status} ref={keepChoice} onChange={(event) => setStatus(event.target.value)} className="input input-sm" aria-invalid={e.status ? true : undefined}>
             {statuses.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.label}
@@ -77,7 +78,7 @@ export function TrackForm({
             <label htmlFor={`rejection-${id}`} className="text-sm font-semibold">
               {storeTitle} rejection reason
             </label>
-            <select id={`rejection-${id}`} name="rejection" defaultValue={v.rejection} className="input input-sm" aria-describedby={`rejection-${id}-hint`} aria-invalid={e.rejection ? true : undefined}>
+            <select key={v.rejection} id={`rejection-${id}`} name="rejection" defaultValue={v.rejection} className="input input-sm" aria-describedby={`rejection-${id}-hint`} aria-invalid={e.rejection ? true : undefined}>
               <option value="">Choose the reason</option>
               {reasons.map((r) => (
                 <option key={r.id} value={r.id}>

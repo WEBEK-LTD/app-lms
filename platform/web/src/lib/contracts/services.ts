@@ -71,10 +71,11 @@ export async function accountServices(store: DataStore, clientId: string, now: D
   const [licenses, apps, payments, addons, entitlements, uses] = await Promise.all([
     store.listLicensesByClient(clientId),
     store.listAppsByClient(clientId),
-    store.listPlanPayments({ clientId, status: "paid", limit: 1000 }),
+    // 291.11 Also the ones our team deleted from its lists: the app keeps what they paid for, so nothing new is sent to sign.
+    store.listPlanPayments({ clientId, status: "paid", deleted: "with", limit: 1000 }),
     store.listAppAddons({ clientId, limit: 500 }),
     store.listYallaEntitlements({ clientId }),
-    store.listCouponRedemptions({ clientId }),
+    store.listCouponRedemptions({ clientId, deleted: "with" }),
   ]);
   const planPayments = payments.filter((p) => (p.purpose ?? "plan") === "plan" && p.plan).sort((a, b) => (b.paidAt?.getTime() ?? 0) - (a.paidAt?.getTime() ?? 0));
   const appName = (id: string | null) => (id ? appLabel(apps.find((a) => a.id === id)) : null);

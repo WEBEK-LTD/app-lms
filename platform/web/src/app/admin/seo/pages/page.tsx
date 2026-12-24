@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/app/admin/link";
+import { DefaultSelect } from "@/components/default-select";
 import { Icon } from "@/components/icon";
 import { btn, EmptyState } from "@/components/ui";
 import { LANG_INFO, LANGS, type Lang } from "@/i18n/config";
@@ -96,47 +97,47 @@ export default async function SeoPagesPage({ searchParams }: PageProps<"/admin/s
         </label>
         <label className="flex min-w-[140px] flex-[1_1_140px] flex-col gap-1 text-sm font-semibold">
           Language
-          <select name="lang" defaultValue={lang ?? ""} className="input font-normal">
+          <DefaultSelect name="lang" defaultValue={lang ?? ""} className="input font-normal">
             <option value="">All</option>
             {LANGS.map((l) => (
               <option key={l} value={l}>
                 {LANG_INFO[l].name}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
         </label>
         <label className="flex min-w-[150px] flex-[1_1_150px] flex-col gap-1 text-sm font-semibold">
           Kind
-          <select name="kind" defaultValue={kind ?? ""} className="input font-normal">
+          <DefaultSelect name="kind" defaultValue={kind ?? ""} className="input font-normal">
             <option value="">All</option>
             {kinds.map((k) => (
               <option key={k} value={k}>
                 {KIND_LABEL[k] ?? k}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
         </label>
         <label className="flex min-w-[150px] flex-[1_1_150px] flex-col gap-1 text-sm font-semibold">
           Issues
-          <select name="issues" defaultValue={issues ?? ""} className="input font-normal">
+          <DefaultSelect name="issues" defaultValue={issues ?? ""} className="input font-normal">
             <option value="">Any</option>
             {Object.entries(ISSUE_FILTERS).map(([k, label]) => (
               <option key={k} value={k}>
                 {label}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
         </label>
         <label className="flex min-w-[150px] flex-[1_1_150px] flex-col gap-1 text-sm font-semibold">
           State
-          <select name="state" defaultValue={state ?? ""} className="input font-normal">
+          <DefaultSelect name="state" defaultValue={state ?? ""} className="input font-normal">
             <option value="">Any</option>
             {Object.entries(STATES).map(([k, label]) => (
               <option key={k} value={k}>
                 {label}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
         </label>
         <div className="flex gap-2">
           <button type="submit" className={`${btn.primary} h-11`}>

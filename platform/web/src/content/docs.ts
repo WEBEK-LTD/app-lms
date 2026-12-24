@@ -1386,7 +1386,7 @@ Prices are in US dollars. A card shows **Free**, **From $X/mo** (the lowest pric
 
 ## Buying and applying
 
-Choose a plan: 1, 3 or 6 months, 1 or 2 years, or lifetime, as the designer offers them. On the website, you make a free Yallapp account first (or sign in) and come back to the checkout. At checkout, choose the app it goes on (one of your Studio apps of a kind it fits) or apply it later, enter a designer's code if you have one, and tick the box that there are no refunds. You pay by card through Kashier: your card details stay with Kashier. The template is put on your app and the receipt is emailed to you.
+Choose a plan: 1, 3 or 6 months, 1 or 2 years, or lifetime, as the designer offers them. On the website, you make a free Yallapp account first (or sign in) and come back to the checkout. At checkout, choose the app it goes on (one of your Studio apps of a kind it fits) or apply it later, enter a designer's code if you have one, and tick the box that there are no refunds. You pay by card through Stripe, in US dollars: your card details stay with Stripe. The template is put on your app and the receipt is emailed to you.
 
 **Preview it on my app first** shows the template with your app's name, logo and entries before you take it. A free template is applied from its page in one step.
 
@@ -3075,7 +3075,7 @@ Each plan includes storage: **2 GB** on Starter, **20 GB** on Growth, **100 GB**
 
 ## More storage
 
-Select **Buy more storage** on Media and choose a pack, such as **+25 GB** or **+100 GB**. You pay by card a month's price for each month left in your plan's period, and the pack runs until the plan's period ends. When you renew your plan by card, the payment page offers to renew your packs with it. Paying another way? Message us on WhatsApp and we add the pack.
+Select **Buy more storage** on Media and choose a pack, such as **+25 GB** or **+100 GB**. You pay by card a month's price for each month left in your plan's period, and the pack runs until the plan's period ends. When you renew your plan by card, the payment page offers to renew your packs with it, and a plan that renews on its own then renews those packs with it each period. A pack bought while your plan renews on its own isn't part of that renewal: it ends with the current period, and you buy it again then. Paying another way? Message us on WhatsApp and we add the pack.
 
 If a pack ends while your files take more than your storage, nothing is deleted and everything keeps playing, but new uploads wait until you delete files or add storage. We tell you by email and on your dashboard.
 `,
@@ -3386,7 +3386,7 @@ The app takes one-off donations. Monthly donations need a card saved for a subsc
     slug: "plans-and-billing",
     section: "Account and billing",
     title: "Plans, billing and coupons",
-    description: "The Starter, Growth, Pro and Business plans, changing plans, paying by card, coupons, renewals and refunds.",
+    description: "The Starter, Growth, Pro and Business plans, changing plans, paying by card or PayPal, coupons, renewals and refunds.",
     steps: false,
     body: `Each app has its own plan. Every plan includes your Android app, push notifications, your own branding and the documentation.
 
@@ -3409,25 +3409,27 @@ These four plans are for regular apps. Projects made in Yallapp Studio are paid 
 
 ## Changing plans
 
-On **License & plugin** (called **Plan** for apps without a WordPress site), choose another plan for the current app. A higher plan starts at once, paid by card, and the days left on your current plan are credited. A lower plan starts when your paid period ends, and you can keep your current plan until then.
+On **License & plugin** (called **Plan** for apps without a WordPress site), choose another plan for the current app. A higher plan starts at once, paid by card, and the days left on your current plan are credited. A lower plan starts when your paid period ends, and you can still keep your current plan until you pay for the lower one. Once it's paid, it starts on its day: to stay on your current plan longer, pay for that plan again, and the lower one starts after it with all its time. If your current plan renews on its own, choosing a lower one stops that renewal: pay for the lower plan by the day it starts, or the app pauses until you do.
 
 ## Reminders
 
 We email you, and show a notice on your dashboard, 7 days and 1 day before an app's plan ends and on the day it ends, with a link to renew by card. When an app nears or reaches its app users limit, you hear from us too.
 
-## Paying by card
+## Paying by card or PayPal
 
-When prices are shown, you pay on the secure page of our payment provider, Kashier: on the waiting page before your account is active, and on **License & plugin** (or **Plan**) to renew. Choose your plan, enter your billing city and address, and pay. You get an email when the payment is confirmed, and a receipt for each payment under **Payments** on the same page. You can also arrange your payment with our team on WhatsApp.
+When prices are shown, you pay on the waiting page before your account is active, and on **License & plugin** (or **Plan**) to renew. Choose your plan and how to pay: by card through Stripe or with PayPal, in US dollars. Enter your billing city and address, and pay on the provider's secure page. You get an email when the payment is confirmed, and a receipt for each payment under **Payments** on the same page. You can also arrange your payment with our team on WhatsApp.
 
-Prices are shown in Egyptian pounds in Egypt and in US dollars everywhere else. Every card payment is charged in Egyptian pounds: outside Egypt the form says, for example, "You'll be charged EGP 1,500 (about $30)", and your bank converts the amount at its own rate. The receipt shows the amount charged in pounds.
+Prices are in US dollars. To see an approximate price in another currency at today's rate, choose it on the pricing page or in your dashboard: the charge is still in US dollars, and Stripe can show the amount in your currency at checkout. The receipt shows the amount charged.
 
 ## Coupons
 
-Have a coupon code? Enter it on the card payment form and select **Apply**. The price updates before you pay. A coupon can be limited to some plans, dates or a first payment.
+Have a coupon code? Enter it on the card payment form and select **Apply**. The price updates before you pay. A coupon can be limited to some plans, dates or a first payment. A payment with a coupon covers one period: it doesn't renew on its own.
 
 ## Renewals
 
-A payment adds its period to the end of your current plan, so no days are lost when you renew early. If the plan isn't renewed, your license becomes inactive and new builds stop.
+A plan paid by card renews on its own at the end of each period (1, 6, 12, 24 or 36 months) until you stop it. With PayPal, monthly and yearly plans renew on their own; other periods are paid once. A lifetime plan and a payment with a coupon don't renew on their own. Under **Renewing on their own** on **License & plugin** (or **Plan**), you see when each one renews and for how much, with **Stop renewing** and, for a card, **Change the card**. Once you stop, nothing more is charged and the plan runs to the end of what you paid for. A plan or add-on of 12, 24 or 36 months: we email you 7 days before it renews. If a renewal doesn't go through, we email you a link to pay it.
+
+A payment adds its period to the end of your current plan, so no days are lost when you renew early. If that plan renews on its own, your payment takes the place of its renewal, so nothing is charged twice. If the plan isn't renewed, your license becomes inactive and new builds stop.
 
 ## Refunds
 
@@ -3605,7 +3607,7 @@ Only the owner can delete an app. Open the app in the dashboard, go to **App set
 
 - The app stops at once for the people who use it: its content, sign-in and notifications stop, and the Yallapp plugin on a WordPress site loses its license.
 - Its settings, pages, content, customers with their orders, bookings and messages, its Media files, builds and statistics are deleted.
-- Its plan ends with it: nothing renews or is charged. Payments already made are refunded only as the [Refund policy](/refund) says, and we keep their records for billing.
+- Its plan ends with it: if it renews on its own by card or PayPal, it stops renewing (with its add-ons), and nothing more is charged. Payments already made are refunded only as the [Refund policy](/refund) says, and we keep their records for billing.
 - Its listings on Google Play, the App Store and the other stores stay, under your own developer accounts: remove or unpublish them there.
 
 If you'll ever update the app on Google Play again, download the Android upload key from **Builds & downloads** first (see [Builds and downloads](/docs/builds)). Changed your mind? Write to us within 7 days and we can restore the app as it was. After that, it's gone for good with its files.
@@ -3614,7 +3616,7 @@ If you'll ever update the app on Google Play again, download the Android upload 
 
 **Delete your Yallapp account**, on **Your account**, deletes your account with all its apps and their data. Type your email address and your password, say why you're leaving if you like, and select **Delete my account**. Every phone signed in to Yallapp Business with your account is signed out at once.
 
-Your account is deleted 7 days after you ask, and we email you when it's done. Until then, **Cancel the request** on the same page keeps it as it is. Your team loses access. Your apps stay in the stores until you remove them there, and we keep only the billing records the law requires and a record of your request.
+Plans and add-ons that renew on their own by card or PayPal stop renewing as soon as you ask, so nothing more is charged. Your account is deleted 7 days after you ask, and we email you when it's done. Until then, **Cancel the request** on the same page keeps it as it is (renew your plans on **License & plugin** when they end, as they no longer renew on their own). Your team loses access. Your apps stay in the stores until you remove them there, and we keep only the billing records the law requires and a record of your request.
 
 Only the owner can delete the account. Someone on your team asks you to remove them from the team; to delete their own sign-in as well, they follow [Delete your account](/delete-account).
 `,

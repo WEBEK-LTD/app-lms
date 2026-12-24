@@ -117,7 +117,7 @@ export async function saveAgencyGatewayAction(formData: FormData): Promise<void>
 export async function confirmAgencyTransferAction(formData: FormData): Promise<void> {
   const { user, store, run } = await agencyPerson();
   const now = new Date();
-  const result = await confirmAgencyTransfer({ store, agency: run.agency, saleId: text(formData, "saleId", 36), reference: text(formData, "reference", 100), actor: user.email, encryptionKey: encryptionKey(), now });
+  const result = await confirmAgencyTransfer({ store, agency: run.agency, saleId: text(formData, "saleId", 36), reference: text(formData, "reference", 100), actor: user.email, encryptionKey: encryptionKey(), urls: paymentApiUrls(), now });
   if (!result.ok) back({ error: "sale" });
   await recordTeamActivity(store, { clientId: run.business.client.id, appId: null, actor: user, action: "agency.transfer_confirmed", target: { type: "client", id: run.business.client.id }, summary: "Confirmed a client's transfer" }, now);
   revalidatePath("/agency", "layout");
@@ -129,7 +129,7 @@ export async function payAgencyPartAction(formData: FormData): Promise<void> {
   const { user, store, run } = await agencyPerson();
   const sale = await store.getAgencySale(text(formData, "saleId", 36));
   if (!sale || sale.agencyId !== run.agency.id || saleState(sale) !== "waiting") back({ error: "sale" });
-  const part = await startAgencyPart({ store, sale: sale!, actor: user.email, encryptionKey: encryptionKey(), now: new Date() });
+  const part = await startAgencyPart({ store, sale: sale!, actor: user.email, encryptionKey: encryptionKey(), urls: paymentApiUrls(), now: new Date() });
   revalidatePath("/agency", "layout");
   back(part.started ? { part: "started" } : { error: "part", reason: part.refusal });
 }

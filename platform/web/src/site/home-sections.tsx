@@ -7,7 +7,7 @@ import { BrowserFrame, DASHBOARD_PATHS, DeviceFrame } from "@/components/device-
 import { Icon } from "@/components/icon";
 import { StoreMarks, WhatsAppMark, WorksWithStrip } from "@/components/brand-marks";
 import { Chip, Comparison, ContactBand, FeatureIcon, MoreLink, Section, SectionTitle } from "@/components/marketing";
-import { currencyNote, PlanCards } from "@/components/plan-cards";
+import { CurrencyNote, PlanCards } from "@/components/plan-cards";
 import { HomeReviews } from "@/components/home-reviews";
 import { APP_STORES } from "@/lib/stores";
 import { getStore } from "@/lib/data";
@@ -88,7 +88,7 @@ export const homeData = cache(async (lang: Lang) => {
   const contact = await getVisitorContact();
   // 32 The same plans as the pricing page.
   const store = await getStore();
-  // 52 Prices in the visitor's currency: pounds in Egypt, dollars elsewhere.
+  // 52 Prices in the visitor's currency: 291.2 dollars as rendered, converted in the browser.
   const [all, view] = await Promise.all([effectivePlans(store), visitorPriceView(store)]);
   // 133 The plans for sale, in the team's order.
   const plans = plansForSale(all, "regular").map((plan) => planFor(lang, plan));
@@ -538,9 +538,9 @@ export async function HomePlans(props: HomeSectionProps) {
       <div data-reveal="">
         <PlanCards plans={plans} view={view} headingLevel={3} lang={lang} />
       </div>
-      <p data-currency-note="" className="m-0 text-[15px] text-ink-4">
-        {currencyNote(view, lang)}
-      </p>
+      <div data-currency-note="" className="text-ink-4">
+        <CurrencyNote lang={lang} />
+      </div>
       <MoreLink href={lp("/pricing")}>{w("more")}</MoreLink>
     </Section>
   );

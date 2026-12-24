@@ -3,11 +3,13 @@
 import { useActionState, useState } from "react";
 import { addOfferAction, updateOfferAction } from "@/app/actions/catalog";
 import { useDashLang, useDashT } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { FormActions } from "@/components/page-kit";
 import { offerLabel } from "@/lib/catalog/offers";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 import { ProductPicker, type ProductChoice } from "../selling/pickers";
 
 /**
@@ -53,7 +55,7 @@ export function OfferForm({
           <label htmlFor={f("kind")} className="text-sm font-semibold">
             {t("offers.kind")}
           </label>
-          <select id={f("kind")} name="kind" value={kind} onChange={(event) => setKind(event.target.value === "percent" ? "percent" : "free")} className="input input-sm">
+          <select id={f("kind")} name="kind" value={kind} ref={keepChoice} onChange={(event) => setKind(event.target.value === "percent" ? "percent" : "free")} className="input input-sm">
             <option value="free">{t("offers.kindFree")}</option>
             <option value="percent">{t("offers.kindPercent")}</option>
           </select>
@@ -69,7 +71,7 @@ export function OfferForm({
         <label htmlFor={f("scope")} className="text-sm font-semibold">
           {t("offers.scope")}
         </label>
-        <select id={f("scope")} name="scope" value={scope} onChange={(event) => setScope(event.target.value === "products" || event.target.value === "category" ? event.target.value : "all")} className="input input-sm">
+        <select id={f("scope")} name="scope" value={scope} ref={keepChoice} onChange={(event) => setScope(event.target.value === "products" || event.target.value === "category" ? event.target.value : "all")} className="input input-sm">
           <option value="all">{t("offers.scopeAll")}</option>
           <option value="category">{t("offers.scopeCategory")}</option>
           <option value="products">{t("offers.scopeProducts")}</option>
@@ -82,14 +84,14 @@ export function OfferForm({
             <label htmlFor={f("category")} className="text-sm font-semibold">
               {t("offers.category")}
             </label>
-            <select id={f("category")} name="categoryId" defaultValue={v.categoryId ?? ""} className="input input-sm" aria-invalid={e.categoryId ? true : undefined} aria-describedby={e.categoryId ? `${f("category")}-error` : undefined}>
+            <DefaultSelect id={f("category")} name="categoryId" defaultValue={v.categoryId ?? ""} className="input input-sm" aria-invalid={e.categoryId ? true : undefined} aria-describedby={e.categoryId ? `${f("category")}-error` : undefined}>
               <option value="">{t("offers.categoryChoose")}</option>
               {categories.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.name}
                 </option>
               ))}
-            </select>
+            </DefaultSelect>
           </>
         ) : (
           <p className="m-0 text-sm text-muted">{t("offers.categoryNone")}</p>

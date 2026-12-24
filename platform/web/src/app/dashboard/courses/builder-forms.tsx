@@ -5,6 +5,7 @@ import { addStudentsAction, gradeSubmissionAction, renameTopicAction, saveAssign
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { MediaPickButton } from "@/components/media-picker";
 import { useDashT } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import { initialFormState } from "@/lib/forms";
 import type { RubricCriterion } from "@/lib/data/types";
 import { FormSaveBar } from "@/components/manage-kit-client";
@@ -210,14 +211,14 @@ export function CohortSelect({ id, cohorts, value }: { id: string; cohorts: { id
       <label htmlFor={id} className="text-sm font-semibold">
         {t("lms.cohort")}
       </label>
-      <select id={id} name="cohortId" defaultValue={value ?? ""} className="input input-sm">
+      <DefaultSelect id={id} name="cohortId" defaultValue={value ?? ""} className="input input-sm">
         <option value="">{t("lms.noCohort")}</option>
         {cohorts.map((c) => (
           <option key={c.id} value={c.id}>
             {c.name}
           </option>
         ))}
-      </select>
+      </DefaultSelect>
     </div>
   );
 }

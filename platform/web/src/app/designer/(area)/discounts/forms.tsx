@@ -7,6 +7,7 @@ import { FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { WasPrice } from "@/components/studio-market/parts";
 import { initialFormState, type FormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 import { discountedCents, reachesFloor } from "@/lib/studio-market/discounts";
 import { formatUsd, ltr, readUsd } from "@/lib/studio-market/plans";
 
@@ -97,7 +98,7 @@ function DiscountFields({ kind, plans, zone, state, onCancel }: { kind: Kind; pl
         <div className="flex flex-wrap gap-2">
           {(["percent", "amount"] as const).map((type) => (
             <label key={type} className={`flex cursor-pointer items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-semibold ${offType === type ? "border-2 border-midnight bg-sand px-[13px] py-[9px]" : "border border-line bg-white"}`}>
-              <input type="radio" name="offType" value={type} checked={offType === type} onChange={() => setOffType(type)} className="h-4 w-4 accent-[var(--color-midnight)]" />
+              <input type="radio" name="offType" value={type} checked={offType === type} ref={keepChoice} onChange={() => setOffType(type)} className="h-4 w-4 accent-[var(--color-midnight)]" />
               {t(type === "percent" ? "marketDiscounts.offPercentChoice" : "marketDiscounts.offAmountChoice")}
             </label>
           ))}
@@ -154,7 +155,7 @@ function DiscountFields({ kind, plans, zone, state, onCancel }: { kind: Kind; pl
       <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
         <legend className="mb-1 text-sm font-semibold">{t("marketDiscounts.plansLabel")}</legend>
         <label className="flex cursor-pointer items-center gap-2.5 text-sm">
-          <input type="checkbox" name="allPlans" checked={all} onChange={(e) => setAll(e.target.checked)} className="h-[18px] w-[18px] accent-[var(--color-midnight)]" />
+          <input type="checkbox" name="allPlans" checked={all} ref={keepChoice} onChange={(e) => setAll(e.target.checked)} className="h-[18px] w-[18px] accent-[var(--color-midnight)]" />
           {t("marketDiscounts.allPlans")}
         </label>
         {all ? null : (
@@ -166,6 +167,7 @@ function DiscountFields({ kind, plans, zone, state, onCancel }: { kind: Kind; pl
                   name="plan"
                   value={p.period}
                   checked={chosen.includes(p.period)}
+                  ref={keepChoice}
                   onChange={(e) => setChosen((c) => (e.target.checked ? [...c, p.period] : c.filter((x) => x !== p.period)))}
                   className="h-[18px] w-[18px] accent-[var(--color-midnight)]"
                 />

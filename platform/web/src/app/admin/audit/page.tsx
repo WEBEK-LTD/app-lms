@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/app/admin/link";
+import { DefaultSelect } from "@/components/default-select";
 import { Icon } from "@/components/icon";
 import { btn, formatDateTime } from "@/components/ui";
 import { AUDIT_ACTIONS, AUDIT_TARGETS, auditActionLabel } from "@/lib/admin/audit-actions";
@@ -71,25 +72,25 @@ export default async function AuditPage({ searchParams }: PageProps<"/admin/audi
         </label>
         <label className="flex min-w-[180px] flex-1 flex-col gap-1 text-sm font-semibold">
           Action
-          <select name="action" defaultValue={filters.action} className="input input-sm font-normal">
+          <DefaultSelect name="action" defaultValue={filters.action} className="input input-sm font-normal">
             <option value="">Any</option>
             {Object.entries(AUDIT_ACTIONS).map(([key, label]) => (
               <option key={key} value={key}>
                 {label}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
         </label>
         <label className="flex min-w-[150px] flex-1 flex-col gap-1 text-sm font-semibold">
           Target
-          <select name="target" defaultValue={filters.target} className="input input-sm font-normal">
+          <DefaultSelect name="target" defaultValue={filters.target} className="input input-sm font-normal">
             <option value="">Any</option>
             {Object.entries(AUDIT_TARGETS).map(([key, label]) => (
               <option key={key} value={key}>
                 {label}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
         </label>
         <label className="flex min-w-[150px] flex-1 flex-col gap-1 text-sm font-semibold">
           Target ID

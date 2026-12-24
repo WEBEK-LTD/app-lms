@@ -14,7 +14,9 @@ import { addonTotals } from "@/lib/addons/effects";
 import { getPlans, platformSetting, yallappPlanAccount } from "@/lib/settings/platform";
 import { priceView } from "@/lib/billing/display";
 import { formatMoney, offerFor, shownPrice } from "@/lib/billing/prices";
-import { isLifetimeEnd, shownPeriods, type PeriodKey } from "@/lib/billing/periods";
+import { isLifetimeEnd, periodOfMonths, shownPeriods, type PeriodKey } from "@/lib/billing/periods";
+import { addonRenewal, renewalRows, type RenewalState } from "@/lib/billing/renewal-rows";
+import { shownSubscriptions } from "@/lib/billing/subscriptions";
 import { PROVIDER_NAME } from "@/lib/payments/provider";
 import { addonBillings, addonsOf, addonText } from "@/lib/addons/catalog";
 import { addonRefusal, addonRenewable, addonRetired, addonRunning } from "@/lib/addons/rules";
@@ -35,11 +37,13 @@ const TASK_KEY = { new: "addons.taskNew", in_progress: "addons.taskInProgress", 
  * 133 Dashboard › Add-ons (and in Studio's frame, /studio/project/addons):
  * what the team offers this app on top of its plan (services, more of a
  * limit, a feature), bought by card with the same period choice and
- * checkout as the plans; what the app has, until when, and Renew.
+ * checkout as the plans; what the app has, until when, and Renew (291.12
+ * not for one Stripe or PayPal renews: it says when, and leads to its
+ * renewal on the Plan page).
  */
 export default async function AddonsPage({ searchParams }: PageProps<"/dashboard/addons">) {
   const contact = await getVisitorContact();
-  const { app, client, license } = await requireClient("billing");
+  const { app, client, license, user } = await requireClient("billing");
   const text = await dashboardText();
   const { t, lang } = text;
   const query = await searchParams;
@@ -48,13 +52,15 @@ export default async function AddonsPage({ searchParams }: PageProps<"/dashboard
   const setting = (await platformSetting(store, "addons"))?.value;
   const defs = addonsOf(setting);
   const owned = app ? await store.listAppAddons({ appId: app.id }) : [];
+  // 291.12 How each of them renews on its own, by this client's own subscriptions.
+  const renewals = app && owned.length ? renewalRows(shownSubscriptions(await store.listYallappSubscriptions({ clientId: client.id, appId: app.id, limit: 50 }), now), { license, addons: owned }, now) : [];
   const plan = license ? await appPlan(store, license, now) : null;
   const plans = await getPlans(store);
   const family = app?.section === "studio" ? "studio" : "regular";
   // 92.6b A client under an active agency buys add-ons from its agency, at its prices (its plan page), never from Yallapp.
   const viaAgency = client.agencyId ? await store.getAgency(client.agencyId).then((a) => (a?.status === "active" ? a : null)) : null;
   const agencyPay = `${licensePath(app)}#agency-pay`;
-  const account = viaAgency ? null : await yallappPlanAccount(store, encryptionKey());
+  const account = viaAgency ? null : await yallappPlanAccount(store, encryptionKey(), user);
   const view = await priceView(store, client);
   const defOf = (id: string) => defs.find((d) => d.id === id) ?? null;
   // The ways to pay each add-on, in the client's currency, with per month and the saving.
@@ -75,9 +81,13 @@ export default async function AddonsPage({ searchParams }: PageProps<"/dashboard
   const offered = defs.filter((d) => addonRefusal(d, { plans, plan, family, owned, setting, now }) === null);
   const ownedDefs = defs.filter((d) => !offered.includes(d) && d.active && owned.some((o) => o.addonId === d.id && addonRunning(o, now)));
   // What the checkout is for: a new add-on (?addon=) or one to renew (?renew=).
-  const renewing = typeof query.renew === "string" ? (owned.find((o) => o.id === query.renew && addonRenewable(o)) ?? null) : null;
+  // 291.12 One that renews on its own isn't paid by hand on top.
+  const renewing = typeof query.renew === "string" ? (owned.find((o) => o.id === query.renew && addonRenewable(o) && addonRenewal(renewals, o, now)?.kind !== "renews") ?? null) : null;
   const buying = renewing ? defOf(renewing.addonId) : typeof query.addon === "string" ? (offered.find((d) => d.id === query.addon) ?? null) : null;
-  const checkout = buying && account ? { addon: buying, renews: renewing, choices: choicesOf(buying, Boolean(renewing)) } : null;
+  // The period its renewal failed for, or the one it was bought for.
+  const failed = renewing ? renewals.find((r) => r.state.kind === "failed" && r.subscription.appAddonId === renewing.id) : undefined;
+  const period = failed ? periodOfMonths(failed.subscription.months) : (renewing?.billing ?? null);
+  const checkout = buying && account ? { addon: buying, renews: renewing, choices: choicesOf(buying, Boolean(renewing)), period } : null;
   const name = (a: Pick<AddonDef, "en" | "ar" | "tr"> | null, fallback: string) => (a ? addonText(a, lang).name : fallback);
   const billingWord = (b: AddonBilling) => t(BILLING_KEY[b]);
   const { payment } = query;
@@ -196,7 +206,8 @@ export default async function AddonsPage({ searchParams }: PageProps<"/dashboard
               addon={checkout.addon.id}
               renews={renewing?.id ?? null}
               choices={checkout.choices}
-              provider={account ? PROVIDER_NAME[account.provider] : "Kashier"}
+              period={checkout.period}
+              provider={PROVIDER_NAME[account?.provider ?? "stripe"]}
             />
           ) : (
             <p className="m-0 text-sm text-(--sp-muted)">{t("addons.noPrice")}</p>
@@ -208,7 +219,19 @@ export default async function AddonsPage({ searchParams }: PageProps<"/dashboard
         <KitSection titleId="h-my-addons" title={t("addons.yours")} flush>
           <KitList>
             {owned.map((o) => (
-              <OwnedRow key={o.id} owned={o} def={defOf(o.addonId)} now={now} t={t} lang={lang} name={name(defOf(o.addonId), o.name)} billing={billingWord(o.billing)} renewHref={viaAgency ? agencyPay : addonsPath(app, `?renew=${o.id}#buy`)} />
+              <OwnedRow
+                key={o.id}
+                owned={o}
+                def={defOf(o.addonId)}
+                now={now}
+                t={t}
+                lang={lang}
+                name={name(defOf(o.addonId), o.name)}
+                billing={billingWord(o.billing)}
+                renewHref={viaAgency ? agencyPay : addonsPath(app, `?renew=${o.id}#buy`)}
+                renewal={addonRenewal(renewals, o, now)}
+                renewalHref={licensePath(app, "#renewals")}
+              />
             ))}
           </KitList>
         </KitSection>
@@ -280,6 +303,8 @@ function OwnedRow({
   name,
   billing,
   renewHref,
+  renewal,
+  renewalHref,
 }: {
   owned: AppAddon;
   def: AddonDef | null;
@@ -289,15 +314,20 @@ function OwnedRow({
   name: string;
   billing: string;
   renewHref: string;
+  /** 291.12 How Stripe or PayPal renews it; null when nothing does. */
+  renewal: RenewalState | null;
+  /** Its renewal on the Plan page, where it is stopped or the card changed. */
+  renewalHref: string;
 }) {
   const running = addonRunning(owned, now);
+  const renews = renewal?.kind === "renews" ? (renewal.on ? t("addons.renewsOn", { date: formatDate(renewal.on, lang) }) : t("addons.renewsOwn")) : null;
   const until = owned.activeUntil === null ? t("addons.noEnd") : isLifetimeEnd(owned.activeUntil) ? t("license.forLife") : running ? t("addons.until", { date: formatDate(owned.activeUntil, lang) }) : t("addons.ended", { date: formatDate(owned.activeUntil, lang) });
   return (
     <KitRow
       data-owned-addon={owned.addonId}
       media={<KitThumb icon={(def?.icon ?? "widgets") as IconName} />}
       title={<bdi>{name}</bdi>}
-      meta={[billing, until, owned.grantedBy ? t("addons.given") : null].filter(Boolean).join(" · ")}
+      meta={[billing, renews ?? until, renewal?.kind === "failed" ? t("addons.renewFailed") : null, owned.grantedBy ? t("addons.given") : null].filter(Boolean).join(" · ")}
       aside={
         <>
           <KitStatus tone={running ? "success" : "neutral"}>{running ? t("addons.active") : t("addons.inactive")}</KitStatus>
@@ -307,7 +337,12 @@ function OwnedRow({
         </>
       }
       actions={
-        addonRenewable(owned) ? (
+        renews ? (
+          <Link href={renewalHref} className={kit.row}>
+            <Icon name="sync" size={16} />
+            {t("addons.manageRenewal")}
+          </Link>
+        ) : addonRenewable(owned) ? (
           <Link href={renewHref} className={kit.row}>
             <Icon name="history" size={16} />
             {t("addons.renew")}

@@ -242,7 +242,7 @@ test("a card payment for one app doesn't change the other", async () => {
   const starter = admin.getByRole("region", { name: "Starter" });
   await starter.getByLabel("A price").check();
   await starter.getByLabel("Price in EGP").fill("300");
-  await starter.getByLabel("Price in USD (optional)").fill("6");
+  await starter.getByLabel("Price in USD").fill("6");
   await starter.getByLabel("Billed").selectOption("1");
   await starter.getByRole("button", { name: "Save plan" }).click();
   await expect(starter.getByText("Starter saved.")).toBeVisible();

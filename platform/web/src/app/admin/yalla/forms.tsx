@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { saveYallaCatalogAction, saveYallaPricesAction, saveYallaRulesAction } from "@/app/actions/admin-yalla";
+import { DefaultSelect } from "@/components/default-select";
 import { Field, FormMessage, SubmitButton } from "@/components/form";
 import { initialFormState } from "@/lib/forms";
 
@@ -19,7 +20,7 @@ export interface YallaPriceValues {
 const PERIOD_LABEL: Record<string, string> = { year: "A year", month: "A month", once: "Once (for good)" };
 const select = "h-10 w-full rounded-[10px] border border-line-strong bg-white px-2 text-sm";
 
-/** 238 The list prices: dollars, and the pounds charged (empty: the dollars at the team's rate); 251 and what each pays for. */
+/** 238 The list prices: dollars, and the pounds for paying in pounds (empty: the dollars at the team's rate); 251 and what each pays for. */
 export function YallaPricesForm({ prices }: { prices: YallaPriceValues[] }) {
   const [state, action] = useActionState(saveYallaPricesAction, initialFormState);
   const v = state.values ?? {};
@@ -46,13 +47,13 @@ export function YallaPricesForm({ prices }: { prices: YallaPriceValues[] }) {
             <label htmlFor={`f-${p.item}_billing`} className="text-sm font-semibold">
               Pays for
             </label>
-            <select id={`f-${p.item}_billing`} name={`${p.item}_billing`} defaultValue={v[`${p.item}_billing`] ?? p.billing} className={select} aria-invalid={state.errors?.[`${p.item}_billing`] ? true : undefined}>
+            <DefaultSelect id={`f-${p.item}_billing`} name={`${p.item}_billing`} defaultValue={v[`${p.item}_billing`] ?? p.billing} className={select} aria-invalid={state.errors?.[`${p.item}_billing`] ? true : undefined}>
               {Object.entries(PERIOD_LABEL).map(([value, label]) => (
                 <option key={value} value={value}>
                   {label}
                 </option>
               ))}
-            </select>
+            </DefaultSelect>
             {state.errors?.[`${p.item}_billing`] ? <span className="text-xs text-danger">{state.errors[`${p.item}_billing`]}</span> : null}
           </div>
         </div>
@@ -113,11 +114,11 @@ function RuleCell({ plan, item, label, kind, percent, error, pctError }: { plan:
       <label className="sr-only" htmlFor={`r-${key}`}>
         {label}
       </label>
-      <select id={`r-${key}`} name={key} defaultValue={kind} onChange={(e) => setChosen(e.target.value)} className={select} aria-invalid={error ? true : undefined}>
+      <DefaultSelect id={`r-${key}`} name={key} defaultValue={kind} onChange={(e) => setChosen(e.target.value)} className={select} aria-invalid={error ? true : undefined}>
         <option value="included">Included</option>
         <option value="discount">Discount</option>
         <option value="none">None (list price)</option>
-      </select>
+      </DefaultSelect>
       {chosen === "discount" ? (
         <span className="flex items-center gap-1.5">
           <label className="sr-only" htmlFor={`p-${key}`}>

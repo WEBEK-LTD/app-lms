@@ -85,7 +85,8 @@ test("someone without a plan buys the bundle on Kashier and sees their code", as
   await expect(own.getByRole("heading", { name: "Downloads and codes", level: 1 })).toBeVisible();
   await expect(own.getByText("You don't need a Yallapp plan for these.")).toBeVisible();
   const bundle = own.locator('[data-yalla-item="bundle"]');
-  await expect(bundle).toContainText(/EGP\s20,000/);
+  // 291.2 In dollars, Egypt included; Kashier charges the pounds, said at the checkout.
+  await expect(bundle).toContainText("$400");
   await expect(own.getByText("Your code appears here after your first purchase.")).toBeVisible();
   await shot(own, "dashboard-before");
 
@@ -94,7 +95,8 @@ test("someone without a plan buys the bundle on Kashier and sees their code", as
   const buy = own.locator("#buy");
   await buy.getByLabel("City").fill("Mansoura");
   await buy.getByLabel("Billing address").fill("5 University Street, Mansoura");
-  await buy.getByRole("button", { name: /Pay EGP\s20,000/ }).click();
+  await expect(buy.locator("[data-charge-line]")).toHaveText(/You'll be charged EGP\s20,000 \(about \$400\)/);
+  await buy.getByRole("button", { name: "Pay $400" }).click();
   await expect(own.getByText("Total 20000.00 EGP")).toBeVisible();
   expect(kashier.started!.at(-1)).toMatchObject({ amount: "20000.00", currency: "EGP" });
   await own.getByRole("button", { name: "Pay with test card" }).click();

@@ -6,6 +6,7 @@ import { FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { initialFormState } from "@/lib/forms";
 import { useDashT, useKnownText } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 
 export function StartBuildForm({
   suggestedVersion,
@@ -235,7 +236,7 @@ export function StagedReleaseForm({ current, shares }: { current: { androidPerce
         <label htmlFor="f-androidPercent" className="text-sm font-semibold">
           {t("builds.stagedAndroid")}
         </label>
-        <select id="f-androidPercent" name="androidPercent" defaultValue={state.values?.androidPercent ?? current.androidPercent} className="input input-sm max-w-[320px]" aria-describedby="f-androidPercent-hint">
+        <DefaultSelect id="f-androidPercent" name="androidPercent" defaultValue={state.values?.androidPercent ?? current.androidPercent} className="input input-sm max-w-[320px]" aria-describedby="f-androidPercent-hint">
           <option value="">{t("builds.stagedAndroidEveryone")}</option>
           {shares.map((share) => (
             <option key={share} value={String(share)}>
@@ -243,7 +244,7 @@ export function StagedReleaseForm({ current, shares }: { current: { androidPerce
             </option>
           ))}
           <option value="internal">{t("builds.stagedAndroidInternal")}</option>
-        </select>
+        </DefaultSelect>
         <span id="f-androidPercent-hint" className="text-xs text-muted">
           {t("builds.stagedAndroidHint")}
         </span>

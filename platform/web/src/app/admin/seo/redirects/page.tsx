@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { addRedirectAction, deleteRedirectAction, saveRedirectAction, straightenRedirectAction } from "@/app/actions/admin-seo-redirects";
+import { DefaultSelect } from "@/components/default-select";
 import { Icon } from "@/components/icon";
 import { btn, Card, EmptyState, formatDate, formatDateTime } from "@/components/ui";
 import { LANG_INFO, LANGS } from "@/i18n/config";
@@ -29,21 +30,21 @@ function RedirectFields({ value }: { value?: SeoRedirect }) {
       </label>
       <label className="flex flex-col gap-1 text-sm font-semibold">
         Language
-        <select name="lang" defaultValue={value?.lang ?? "all"} className="input font-normal">
+        <DefaultSelect name="lang" defaultValue={value?.lang ?? "all"} className="input font-normal">
           <option value="all">Every language</option>
           {LANGS.map((l) => (
             <option key={l} value={l}>
               {LANG_INFO[l].name}
             </option>
           ))}
-        </select>
+        </DefaultSelect>
       </label>
       <label className="flex flex-col gap-1 text-sm font-semibold">
         Kind
-        <select name="code" defaultValue={String(value?.code ?? 301)} className="input font-normal">
+        <DefaultSelect name="code" defaultValue={String(value?.code ?? 301)} className="input font-normal">
           <option value="301">301 · for good</option>
           <option value="302">302 · for now</option>
-        </select>
+        </DefaultSelect>
       </label>
       <label className="flex flex-col gap-1 text-sm font-semibold sm:col-span-2 lg:col-span-4">
         Note <span className="font-normal text-muted">(optional, for the team)</span>

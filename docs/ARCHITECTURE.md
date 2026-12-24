@@ -685,9 +685,9 @@ mobile/
   `app:payment:<app id>`). Refunds: see below.
   Test runs point `IYZICO_API_URL`, `KASHIER_API_URL` and
   `FAWATERK_API_URL` at fake servers (refused on Netlify).
-  96 Stripe and PayPal (`stripe.ts`, `paypal.ts`) are for a client's own
-  keys only (Yallapp's plans stay on iyzico, Kashier and Fawaterk:
-  `YallappProviderId`). Stripe: the secret key (or a restricted key) as a
+  96 Stripe and PayPal (`stripe.ts`, `paypal.ts`) take a client's own keys,
+  and since 291.3 Yallapp's own accounts too (see "Paying Yallapp through
+  Stripe and PayPal"). Stripe: the secret key (or a restricted key) as a
   Bearer token; test or live by its prefix; `POST /v1/checkout/sessions`
   with one line for the total, `client_reference_id` our reference and
   `expires_at` the hold (31 minutes to 23 hours), read back with
@@ -2220,6 +2220,117 @@ platform, its own API):
   the client's language. It needs the `payments.manage` permission and is
   in the audit log (`payments.bank_transfer`). There are no unpaid
   invoices: a transfer is recorded once the money is in the account.
+- **Deleting (291.11).** Admin › Payments and Invoices delete the ticked
+  rows or all of them (`lib/billing/deleted-payments.ts`, `payments.manage`,
+  asked first, `payments.delete` in the audit log). An invoice has no row of
+  its own, so it goes with its payment. Nothing is removed from the
+  database: `plan_payments.deleted_at` and `deleted_by` (migration `0210`)
+  mark the row, and Payments › Deleted brings it back
+  (`payments.restore`).
+  - Left out: the admin's and the client's lists, invoices and receipts,
+    revenue, coupon uses, and the client's "first payment" and "renewed"
+    milestones, which are counted again.
+  - Untouched: the license, the storage or add-on it paid for, and a Stripe
+    or PayPal subscription, which goes on renewing from its first payment
+    even when that one is deleted (`deleted: "with"`). Nothing is refunded.
+  - Deleting the client's account later still keeps the paid ones for the
+    accounts, deleted from the list or not.
+  - A pending payment deleted while its page is still open at the gateway
+    can still be paid: it is then delivered, and comes back by itself.
+  - Shop sales taken on Yallapp's own account have
+    `catalog_orders.sale_deleted_at`: gone from the team's list and totals,
+    while the shop keeps its order.
+
+## Paying Yallapp through Stripe and PayPal (Phase 291)
+
+- **What is charged.** Dollars, through Yallapp's own Stripe or PayPal
+  account (platform settings `stripe` and `paypal`, secrets encrypted), and
+  pounds through Kashier or Fawaterk where the team offers them
+  (`chargeCurrencyFor`, lib/billing/prices.ts). Nothing is made in Stripe's
+  or PayPal's dashboards beforehand: a payment carries what is bought.
+- **What renews.** A period of 1, 6, 12, 24 or 36 months paid by card is a
+  Stripe subscription; 1 or 12 months with PayPal a PayPal one (`renewsBy`,
+  lib/billing/subscriptions.ts). Lifetime, a coupon's price, an agency's
+  payment and pounds are paid once. Each subscription is a row of
+  `yallapp_subscriptions` (migration `0209`), and each later period the
+  gateway charges is a plan payment of its own, a copy of the first one with
+  `renewal_of`, its token made from the gateway's reference for that period:
+  recorded once however many triggers see it.
+- **Who says a period was paid.** Only the gateway, read back with our keys.
+  A webhook (`POST /api/pay/stripe/yallapp`, signed; `POST
+  /api/pay/paypal/yallapp`, verified by PayPal) or the frequent job's hourly
+  check of a subscription past its period's end only says what to read. At
+  Stripe a paid invoice of a new period (`subscription_cycle`); at PayPal
+  each payment its own list shows after the first, since its count of cycles
+  also goes up for a period it gave up charging. `current_period_end` is the
+  end of what was *paid*: the gateway names the next period before charging
+  it, so that date alone never moves ours.
+- **Paid, then given (291.12, migration `0211`).** The server can stop
+  between a payment being marked paid and what it paid for being given
+  (lib/billing/delivery.ts). Marking it `paid` also marks
+  `undelivered_since`, in one write (`payPlanPayment`, and a coupon, a bank
+  transfer or a renewal is recorded with both); giving everything clears the
+  mark. One left behind is taken up after 5 minutes by the next trigger
+  (`claimPlanDelivery`, one at a time) or by the frequent job
+  (lib/billing/undelivered.ts, less and less often for 14 days). What it
+  paid for is added once: the store's `giveLicenseTime`, `giveAddonTime`,
+  `giveStoragePacks` and `giveYallaTime` set the payment's `given_at` in the
+  same transaction that moves the end, and only if the license or add-on is
+  still as it was read ("changed": read again, tried again).
+- **Periods in their order.** What the gateway charged is recorded first (all
+  the periods found, each once), then the kept end moves, then each is given;
+  a renewal waits while its subscription's first payment isn't given yet. A
+  period's length comes from the invoice, so a plan our team made yearly at
+  Stripe gives a year.
+- **Three days' grace.** A plan or add-on that renews on its own runs 3 days
+  past the paid period (`RENEWAL_GRACE_DAYS`), once and not added up: a
+  gateway charges on the period's last day or some hours later, and tries a
+  declined card again, while the app goes on working.
+- **Stopping.** `stopRenewals` asks the gateway to stop at the end of the
+  paid period, and never fails what asked for it: the client's button, a
+  deleted, moved or suspended app or account, a plan paid another way or
+  going down, an add-on paid again, our team on the client's page. The row
+  is marked `stop_asked_at` before the gateway is asked; what it didn't take
+  is asked again every 15 minutes until it does (`stopLeftRenewals`).
+  - Stripe names the next period from its first minute and charges it about
+    an hour later, even one asked to stop at the period's end: a
+    subscription in a period nobody paid, or failing, is cancelled at once
+    instead. PayPal cancels at once, and its payments are read once more,
+    for nobody asks about a cancelled one later.
+  - Of two payments for the same plan, or the same add-on an app has once,
+    the last one paid renews, whichever is given first.
+- **Which keys know it (`yallapp_subscriptions.sandbox`).** Started with test
+  keys, it charges nobody: it closes when other keys are saved. A real one
+  that the keys saved now don't know (test keys, or another account's) may
+  still charge the client there, so it stays asked to stop until its own keys
+  are back or our team presses "It's stopped". Keys that can't be read, or a
+  gateway that doesn't answer, never close anything. New keys are first tried
+  on the renewals going (lib/billing/renewal-keys.ts) and refused when they
+  don't know them, unless the team ticks "Change it anyway".
+- **Test keys (`paymentTesters`).** They take no money but give what is paid
+  for, so while an account has test keys only the emails listed in Admin ›
+  Settings › Payments can pay through it (`yallappPlanAccounts`).
+- **Another card.** Checkout in setup mode takes the card, then the
+  subscription itself is told to use it (lib/billing/change-card.ts,
+  lib/payments/stripe-card.ts), by the client's return (`GET
+  /api/pay/stripe/card`) or the webhook. Stripe's Customer Portal isn't
+  used: it changes the customer's card, while a subscription started by
+  Checkout has its own, which wins. PayPal's clients choose what pays at
+  PayPal.
+- **A renewal that fails.** The client is emailed once per failure, with
+  Stripe's page for that invoice or, for PayPal, our Plan page. PayPal gives
+  up after one failed period, so nothing is charged twice later.
+- **The job's time.** A gateway that doesn't answer takes 20 seconds a call.
+  So of the renewals to check, and of those to stop, a run starts another
+  one only within 5 seconds: one at least, and the rest have their turn in
+  the next runs.
+- **What the team is told** (lib/watch/payments.ts, Admin › Watching): a
+  payment not given within an hour, a renewal that was to stop and still
+  renews 3 days before its charge, and one over 2 days late with neither a
+  payment nor a failure seen. "Given by hand" beside a payment, and "Stop
+  renewing" and "It's stopped" on the client's page
+  (app/actions/admin-payments.ts), close each; all three are in the audit
+  log.
 
 ## The plugin and WordPress.org (Phase 76)
 

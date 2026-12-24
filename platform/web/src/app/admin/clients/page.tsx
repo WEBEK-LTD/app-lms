@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/app/admin/link";
 import { manageClientAction } from "@/app/actions/admin";
+import { DefaultSelect } from "@/components/default-select";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
 import { Notice, formatDate } from "@/components/ui";
@@ -370,47 +371,47 @@ export default async function ClientsPage({ searchParams }: PageProps<"/admin/cl
               <label className="flex items-center gap-1.5 text-[13px] text-ink-3">
                 <Icon name="sell" size={17} />
                 <span className="sr-only">Plan</span>
-                <select name="plan" defaultValue={filters.plan ?? ""} className={selectStyle}>
+                <DefaultSelect name="plan" defaultValue={filters.plan ?? ""} className={selectStyle}>
                   <option value="">Every plan</option>
                   {planChoices.map((p) => (
                     <option key={p} value={p}>
                       {planName(p, plans)}
                     </option>
                   ))}
-                </select>
+                </DefaultSelect>
               </label>
               <label className="flex items-center gap-1.5 text-[13px] text-ink-3">
                 <Icon name="apps" size={17} />
                 <span className="sr-only">App type</span>
-                <select name="type" defaultValue={filters.type ?? ""} className={selectStyle}>
+                <DefaultSelect name="type" defaultValue={filters.type ?? ""} className={selectStyle}>
                   <option value="">Every app type</option>
                   {typeChoices.map(([id, name]) => (
                     <option key={id} value={id}>
                       {name}
                     </option>
                   ))}
-                </select>
+                </DefaultSelect>
               </label>
               <label className="flex items-center gap-1.5 text-[13px] text-ink-3">
                 <Icon name="public" size={17} />
                 <span className="sr-only">Country</span>
-                <select name="country" defaultValue={filters.country?.toUpperCase() ?? ""} className={selectStyle}>
+                <DefaultSelect name="country" defaultValue={filters.country?.toUpperCase() ?? ""} className={selectStyle}>
                   <option value="">Every country</option>
                   {countryChoices.map((c) => (
                     <option key={c} value={c}>
                       {countryName(c)}
                     </option>
                   ))}
-                </select>
+                </DefaultSelect>
               </label>
               <label className="flex items-center gap-1.5 text-[13px] text-ink-3">
                 <Icon name="deployed_code" size={17} />
                 <span className="sr-only">Studio or regular</span>
-                <select name="family" defaultValue={filters.family ?? ""} className={selectStyle}>
+                <DefaultSelect name="family" defaultValue={filters.family ?? ""} className={selectStyle}>
                   <option value="">Studio and regular</option>
                   <option value="studio">Studio projects</option>
                   <option value="regular">Regular apps</option>
-                </select>
+                </DefaultSelect>
               </label>
               <button type="submit" aria-label="Search" className="flex h-9 cursor-pointer items-center gap-1.5 rounded-[10px] border border-line bg-white px-3 text-[13px] font-semibold text-midnight hover:border-midnight">
                 <Icon name="search" size={17} />

@@ -3,7 +3,7 @@ import Link from "@/app/admin/link";
 import { Icon } from "@/components/icon";
 import { Badge, btn, formatDate } from "@/components/ui";
 import { requireAdmin } from "@/lib/auth/session";
-import { couponStatus, describeDiscount } from "@/lib/billing/coupons";
+import { couponPoundsOnly, couponStatus, describeDiscount } from "@/lib/billing/coupons";
 import { getStore } from "@/lib/data";
 import { getPlans } from "@/lib/settings/platform";
 import { AdminTitle } from "@/app/admin/title";
@@ -59,7 +59,11 @@ export default async function CouponsPage() {
                     <th scope="row" className="px-4 py-3 text-left font-mono font-semibold">
                       <Link href={`/admin/coupons/${c.id}`}>{c.code}</Link>
                     </th>
-                    <td className="px-4 py-3">{describeDiscount(c.discount)}</td>
+                    <td className="px-4 py-3">
+                      {describeDiscount(c.discount)}
+                      {/* 291.13 Made while plans were charged in pounds: it has no dollars to take off. */}
+                      {couponPoundsOnly(c.discount) ? <span className="block text-xs font-semibold text-warn">Pounds only: refused by card (Stripe) and PayPal until you enter its dollars.</span> : null}
+                    </td>
                     <td className="px-4 py-3">{c.plans ? c.plans.map((p) => plans[p].name).join(", ") : "All plans"}</td>
                     <td className="px-4 py-3">
                       {c.validFrom || c.validUntil ? `${c.validFrom ? formatDate(c.validFrom) : "Now"} to ${c.validUntil ? formatDate(c.validUntil) : "no end"}` : "Always"}

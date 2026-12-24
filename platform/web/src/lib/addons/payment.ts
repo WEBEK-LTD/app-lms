@@ -1,12 +1,14 @@
 import { newId, randomToken, sha256Hex } from "../crypto/tokens";
-import type { DataStore } from "../data/store";
+import type { DataStore, TimeGiven } from "../data/store";
 import type { App, Client, License, PlanPayment, User } from "../data/types";
 import type { BillingDetails } from "../billing/plan-payment";
 import { couponClaimLimits, CouponUsedUpError, redemptionOf, type CouponCheck } from "../billing/coupons";
-import { LIFETIME_END, periodEnd } from "../billing/periods";
+import { LIFETIME_END, periodEnd, renewingPeriodEnd } from "../billing/periods";
 import { shownOf, type Offer } from "../billing/prices";
 import { startCheckout, type PaymentAccount, type ProviderUrls } from "../payments/provider";
 import { platformSetting } from "../settings/platform";
+import { renewsBy } from "../billing/subscriptions";
+import { paypalPlanFor } from "../billing/paypal-plans";
 import { addonById, addonEnds, addonMonthsOf, addonPriceOf, billingLabel } from "./catalog";
 import type { AddonBilling, AddonDef, AppAddon, PaidAddon } from "./types";
 
@@ -116,6 +118,17 @@ export async function startAddonPayment(deps: {
   };
   const name = `Yallapp ${addon.en.name} (${billingLabel(deps.billing).toLowerCase()})`.slice(0, 200);
   const { returnUrl, webhookUrl } = deps.callbackUrls(token);
+  // 291.4 A period Stripe (291.5 or PayPal, monthly and yearly) renews on its own until stopped; one-time, lifetime and a coupon's price are paid once.
+  const recurring =
+    addonEnds(deps.billing) && renewsBy(account.provider, payment.months, { coupon: Boolean(coupon) })
+      ? {
+          months: payment.months,
+          paypalPlanId:
+            account.provider === "paypal"
+              ? await paypalPlanFor(deps.store, account, { item: `addon-${addon.id}`, name, months: payment.months, cents: payment.amountCents, currency: payment.currency }, { fetcher: deps.fetcher, urls: deps.urls, now: deps.now })
+              : null,
+        }
+      : null;
   const started = await startCheckout(
     account,
     {
@@ -136,6 +149,7 @@ export async function startAddonPayment(deps: {
       returnUrl,
       webhookUrl,
       iyzico: { conversationId: `plan-${payment.id}`, basketId: payment.id, shipping: false },
+      recurring,
     },
     { fetcher: deps.fetcher, urls: deps.urls },
   );
@@ -148,71 +162,61 @@ export async function startAddonPayment(deps: {
   return started.url;
 }
 
-/** A coupon covered the whole price: the add-on starts at once, recorded as a payment of 0 with the coupon's use. */
-export async function addonWithFreeCoupon(deps: {
-  store: DataStore;
-  client: Client;
-  app: Pick<App, "id">;
-  license: Pick<License, "plan">;
-  addon: AddonDef;
-  billing: AddonBilling;
-  renews: AppAddon | null;
-  coupon: Extract<CouponCheck, { ok: true }>;
-  currency: PlanPayment["currency"];
-  now: Date;
-}): Promise<{ payment: PlanPayment; addon: AppAddon }> {
-  const { store, coupon, now } = deps;
-  if (coupon.amountCents !== 0) throw new Error("This coupon doesn't take the whole price");
-  const payment: PlanPayment = {
-    id: newId(),
-    clientId: deps.client.id,
-    appId: deps.app.id,
-    plan: deps.license.plan,
-    months: addonMonthsOf(deps.billing),
-    amountCents: 0,
-    currency: deps.currency,
-    status: "paid",
-    tokenHash: sha256Hex(randomToken(24)),
-    paymentId: null,
-    createdAt: now,
-    paidAt: now,
-    purpose: "addon",
-    addon: paidAddonOf(deps.addon, deps.billing, deps.renews),
-  };
-  if (!(await store.claimCouponRedemption(redemptionOf(coupon, payment, "redeemed", now), couponClaimLimits(coupon.coupon, now), payment))) throw new CouponUsedUpError(false);
-  return { payment, addon: await applyPaidAddon(store, payment, now, deps.addon) };
-}
+/** 291.12 Tries at adding a payment's period while something else changes the add-on. */
+const GIVE_TRIES = 5;
 
 /**
  * A paid add-on payment: renews the add-on it names (from its end, or from
- * today when it ended) or starts a new one. The add-on's definition is read
- * from the payment's own copy when the team removed it since.
+ * today when it ended) or starts a new one. 291.12 Once per payment, however
+ * often it's delivered: the payment is marked as given in the same step (the
+ * store's giveAddonTime), and one given before is returned as it is now.
+ * `renews`: the gateway charges the next period on its own, so this one runs
+ * a few days longer (lib/billing/periods.ts renewingPeriodEnd).
  */
-export async function applyPaidAddon(store: DataStore, payment: PlanPayment, now: Date, def?: AddonDef): Promise<AppAddon> {
+export async function applyPaidAddon(store: DataStore, payment: PlanPayment, now: Date, options: { renews?: boolean } = {}): Promise<AppAddon> {
   const paid = payment.addon;
-  if (!paid || !payment.appId) throw new Error("This payment isn't for an add-on of an app");
-  if (paid.renews) {
-    const current = await store.getAppAddon(paid.renews);
-    if (current && current.appId === payment.appId) {
-      const activeUntil = addonEndFor(paid.billing, current.activeUntil, now);
-      await store.updateAppAddon(current.id, { activeUntil, status: "active", paymentId: payment.id, updatedAt: now });
-      return { ...current, activeUntil, status: "active", paymentId: payment.id, updatedAt: now };
+  const { appId } = payment;
+  if (!paid || !appId) throw new Error("This payment isn't for an add-on of an app");
+  const endOf = (end: Date | null) => (end && options.renews && addonEnds(paid.billing) ? renewingPeriodEnd(end, payment.months, now) : end);
+  for (let attempt = 0; attempt < GIVE_TRIES; attempt += 1) {
+    const read = paid.renews ? await store.getAppAddon(paid.renews) : null;
+    let addon: AppAddon;
+    let given: TimeGiven;
+    if (read && read.appId === appId) {
+      const patch = { activeUntil: endOf(addonEndFor(paid.billing, read.activeUntil, now)), status: "active" as const, paymentId: payment.id, updatedAt: now };
+      addon = { ...read, ...patch };
+      given = await store.giveAddonTime(payment.id, { read, patch }, now);
+    } else {
+      const made = newAppAddon({ client: { id: payment.clientId }, appId, addon: await boughtAddon(store, paid), billing: paid.billing, paymentId: payment.id, grantedBy: null, now });
+      addon = { ...made, activeUntil: endOf(made.activeUntil) };
+      given = await store.giveAddonTime(payment.id, { create: addon }, now);
     }
+    if (given === "given") return addon;
+    if (given === "changed") continue;
+    // Given by an earlier try: its own row, or the one it renewed, whatever was paid for it since.
+    const rows = await store.listAppAddons({ appId });
+    const had = rows.find((a) => a.paymentId === payment.id) ?? rows.find((a) => a.id === paid.renews) ?? rows.find((a) => a.addonId === paid.addonId);
+    if (!had) throw new Error("The add-on this payment paid isn't there any more");
+    return had;
   }
-  const definition = def ?? (await addonFromSettings(store, paid.addonId));
-  // What the client paid for: the payment's own copy (an edit since doesn't change it), else the add-on as it is;
-  // without either (the team removed it, before 133 kept copies), a service for the team to look at.
+  throw new Error("The add-on kept changing while this payment was added to it");
+}
+
+/**
+ * The add-on a payment bought: its own copy on the payment (an edit since
+ * doesn't change it), else the add-on as it is; without either (the team
+ * removed it, before 133 kept copies), a service for the team to look at.
+ */
+async function boughtAddon(store: DataStore, paid: PaidAddon): Promise<AddonDef> {
+  const definition = await addonFromSettings(store, paid.addonId);
   const kind = paid.kind ?? definition?.kind ?? "service";
   const base: AddonDef = definition ?? { id: paid.addonId, kind, icon: "widgets", en: { name: paid.name, description: "" }, prices: {}, rule: { family: "both", belowTop: false, plans: null }, repeatable: false, active: false, order: 0 };
-  const bought: AddonDef = {
+  return {
     ...base,
     kind,
     en: { ...base.en, name: paid.name || base.en.name },
     ...(paid.kind ? { limit: paid.limit ?? undefined, amount: paid.amount ?? undefined, feature: paid.feature ?? undefined } : {}),
   };
-  const addon = newAppAddon({ client: { id: payment.clientId }, appId: payment.appId, addon: bought, billing: paid.billing, paymentId: payment.id, grantedBy: null, now });
-  await store.createAppAddon(addon);
-  return addon;
 }
 
 async function addonFromSettings(store: DataStore, id: string): Promise<AddonDef | null> {

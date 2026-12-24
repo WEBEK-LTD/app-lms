@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { changeAdminRoleAction, removeAdminAction, resetTeamTwoStepAction, setTeamTwoStepAction } from "@/app/actions/admin-team";
+import { DefaultSelect } from "@/components/default-select";
 import { SubmitButton } from "@/components/form";
 import { Badge, Notice, formatDate, formatDateTime } from "@/components/ui";
 import { ADMIN_ROLES, can, ROLE_DESCRIPTIONS, ROLE_LABELS } from "@/lib/admin/permissions";
@@ -109,13 +110,13 @@ export default async function TeamPage({ searchParams }: PageProps<"/admin/team"
                           <input type="hidden" name="userId" value={m.userId!} />
                           <label>
                             <span className="sr-only">Role of {m.email}</span>
-                            <select name="role" defaultValue={m.role} className="input input-sm w-auto">
+                            <DefaultSelect name="role" defaultValue={m.role} className="input input-sm w-auto">
                               {ADMIN_ROLES.map((r) => (
                                 <option key={r} value={r}>
                                   {ROLE_LABELS[r]}
                                 </option>
                               ))}
-                            </select>
+                            </DefaultSelect>
                           </label>
                           <SubmitButton variant="secondary" className="h-9 px-3 text-sm">
                             <span>

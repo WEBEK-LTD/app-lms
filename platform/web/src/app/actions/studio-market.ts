@@ -152,7 +152,7 @@ export async function checkoutTemplateAction(_: FormState, formData: FormData): 
   const renew = renewId ? await store.getTemplateLicence(renewId) : null;
   if (renewId && (!renew || renew.clientId !== context.client.id)) return { message: CHECKOUT_MESSAGES.renewal, values };
   if (context.client.status === "suspended") return { message: CHECKOUT_MESSAGES.unavailable, values };
-  const account = await yallappPlanAccount(store, encryptionKey());
+  const account = await yallappPlanAccount(store, encryptionKey(), context.user);
   if (!account) return { message: CHECKOUT_MESSAGES.unavailable, values };
   if (!(await hitRateLimit(store, RATE_LIMITS.planPayment, `template:${context.client.id}`, now)).allowed) return { message: CHECKOUT_MESSAGES.busy, values };
   const started = await startTemplateCheckout(

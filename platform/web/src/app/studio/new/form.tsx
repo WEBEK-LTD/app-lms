@@ -9,6 +9,7 @@ import { StudioView } from "@/components/studio/view";
 import type { Pickable } from "@/lib/hosted/pages/pickable";
 import type { DashKey } from "@/i18n/dashboard";
 import { kindById } from "@/lib/app/kinds";
+import { keepChoice } from "@/lib/keep-choice";
 import { templatesFor } from "@/lib/studio/sections";
 import { appWords } from "@/lib/studio/app-words";
 import { kindOfChoice, templateAfterChoice, type PresetChoice } from "@/lib/studio/new-choices";
@@ -148,6 +149,7 @@ export function NewProjectForm({ studioKinds, kinds, error, samples, shopSection
           name="kindChoice"
           value={k.id}
           checked={on}
+          ref={keepChoice}
           disabled={k.soon}
           // 128.11 Named by its visible name, its line under it as its description.
           aria-labelledby={`kind-${key}`}
@@ -249,6 +251,7 @@ export function NewProjectForm({ studioKinds, kinds, error, samples, shopSection
                       name="kindChoice"
                       value={k.id}
                       checked={on}
+                      ref={keepChoice}
                       aria-labelledby={`kind-all-${k.id}`}
                       onChange={() => {
                         setKindId(k.id);

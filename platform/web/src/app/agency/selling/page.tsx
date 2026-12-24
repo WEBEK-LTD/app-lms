@@ -9,6 +9,7 @@ import {
   saveAgencyGatewayAction,
   saveAgencyPricesAction,
 } from "@/app/actions/agency-sales";
+import { DefaultSelect } from "@/components/default-select";
 import { Field, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { KitCallout, KitEmpty, KitHeader, KitList, KitPage, KitRow, KitSection, KitStatus, kit } from "@/components/studio-page";
@@ -239,13 +240,13 @@ export default async function AgencySellingPage({ searchParams }: PageProps<"/ag
         <form action={saveAgencyPricesAction} className="flex flex-col gap-4" data-agency-prices="">
           <label className="flex w-fit flex-col gap-1.5 text-[13px] font-semibold text-(--sp-muted)">
             {t("agency.currency")}
-            <select name="currency" defaultValue={currency} disabled={!mayAct} className="h-10 rounded-lg border border-(--sp-line) bg-(--sp-surface) px-3 text-[15px] text-(--sp-ink)">
+            <DefaultSelect name="currency" defaultValue={currency} disabled={!mayAct} className="h-10 rounded-lg border border-(--sp-line) bg-(--sp-surface) px-3 text-[15px] text-(--sp-ink)">
               {BILLING_CURRENCIES.map((c) => (
                 <option key={c} value={c}>
                   {c}
                 </option>
               ))}
-            </select>
+            </DefaultSelect>
           </label>
           <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
             {rows.map((row) => (
@@ -342,14 +343,14 @@ export default async function AgencySellingPage({ searchParams }: PageProps<"/ag
         <form action={saveAgencyGatewayAction} className="mt-3 grid max-w-2xl gap-4 sm:grid-cols-2" data-agency-gateway="">
           <label className="flex flex-col gap-1.5 text-[13px] font-semibold text-(--sp-muted) sm:col-span-2">
             {t("agency.provider")}
-            <select name="provider" defaultValue={gateway ?? "none"} disabled={!mayAct} className="h-10 w-fit rounded-lg border border-(--sp-line) bg-(--sp-surface) px-3 text-[15px] text-(--sp-ink)">
+            <DefaultSelect name="provider" defaultValue={gateway ?? "none"} disabled={!mayAct} className="h-10 w-fit rounded-lg border border-(--sp-line) bg-(--sp-surface) px-3 text-[15px] text-(--sp-ink)">
               <option value="none">{t("agency.gatewayNone")}</option>
               {AGENCY_GATEWAYS.map((g) => (
                 <option key={g} value={g}>
                   {PROVIDER_NAME[g]}
                 </option>
               ))}
-            </select>
+            </DefaultSelect>
           </label>
           <span className="text-[13px] text-(--sp-muted) sm:col-span-2">{t("agency.keysHint")}</span>
           <Field label={t("agency.keySecret")} name="secretKey" dir="ltr" autoComplete="off" placeholder={saved?.provider === "stripe" ? (maskKey(saved.secretKey) ?? "") : saved?.provider === "kashier" ? (maskKey(saved.secretKey) ?? "") : saved?.provider === "paypal" ? (maskKey(saved.secret) ?? "") : ""} disabled={!mayAct} />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { copyAgencyAppAction } from "@/app/actions/agency-copy";
+import { DefaultSelect } from "@/components/default-select";
 import { Field, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { KitCallout, KitEmpty, KitHeader, KitList, KitPage, KitRow, KitSection, KitThumb, kit } from "@/components/studio-page";
@@ -75,14 +76,14 @@ export default async function AgencyTemplatesPage({ searchParams }: PageProps<"/
             <Field label={t("agency.copyName")} name="name" defaultValue={t("agency.copyDefaultName", { name: name(source) }).slice(0, 60)} maxLength={60} required />
             <label className="flex flex-col gap-1.5 text-[13px] font-semibold text-(--sp-muted)">
               {t("agency.copyTo")}
-              <select name="toClientId" defaultValue={source.clientId === agency.clientId ? (overview.clients[0]?.client.id ?? agency.clientId) : agency.clientId} className="h-10 rounded-lg border border-(--sp-line) bg-(--sp-surface) px-3 text-[15px] font-normal text-(--sp-ink)">
+              <DefaultSelect name="toClientId" defaultValue={source.clientId === agency.clientId ? (overview.clients[0]?.client.id ?? agency.clientId) : agency.clientId} className="h-10 rounded-lg border border-(--sp-line) bg-(--sp-surface) px-3 text-[15px] font-normal text-(--sp-ink)">
                 <option value={agency.clientId}>{t("agency.copyToTemplates")}</option>
                 {overview.clients.map((row) => (
                   <option key={row.client.id} value={row.client.id}>
                     {row.owner.name} ({row.owner.email})
                   </option>
                 ))}
-              </select>
+              </DefaultSelect>
             </label>
             <div>
               <SubmitButton>

@@ -6,6 +6,7 @@ import type { FormState } from "@/app/community/(site)/actions";
 import { answerAction, askAction, replyAction, reportAction, similarAction } from "@/app/community/(site)/actions";
 import { cmLinks } from "./links";
 import type { CmWords } from "./words";
+import { keepChoice } from "@/lib/keep-choice";
 
 export function Note({ state }: { state: FormState }) {
   if (!state?.error && !state?.ok) return null;
@@ -35,7 +36,7 @@ export function AskForm({ w, sections, section: initial }: { w: CmWords; section
       <p className="cm-muted" style={{ marginTop: 6 }}>{w.askIntro}</p>
       <label className="cm-field">
         {w.section}
-        <select name="section" required value={section} onChange={(e) => setSection(e.target.value)}>
+        <select name="section" required value={section} ref={keepChoice} onChange={(e) => setSection(e.target.value)}>
           <option value="" disabled>{w.chooseSection}</option>
           {sections.map((s) => (
             <option key={s.slug} value={s.slug}>{s.name}</option>
