@@ -97,6 +97,7 @@ export function readerOf(context: Pick<ClientContext, "user" | "staff" | "client
   return {
     userId: (context.staff ?? context.member ?? context.user).id,
     clientId: context.client.id,
+    agencyId: context.client.agencyId ?? null,
     apps: context.apps,
     // The whole account: a plan or app type audience matches when any of its apps does.
     subject: { state: context.account, license: null, app: null, licenses: context.licenses, apps: context.apps },

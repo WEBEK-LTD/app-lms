@@ -6,7 +6,8 @@ import { deleteAnnouncementAction, emailAnnouncementAction, endAnnouncementActio
 import { SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { Notice, formatDateTime } from "@/components/ui";
-import { announcementFormValues, audienceOptions, audienceRecipients, describeAudience, isLive } from "@/lib/announcements";
+import { announcementRecipients } from "@/lib/agencies/quiet";
+import { announcementFormValues, audienceOptions, describeAudience, isLive } from "@/lib/announcements";
 import { ReadOnly } from "@/components/read-only";
 import { can } from "@/lib/admin/permissions";
 import { requireAdmin } from "@/lib/auth/session";
@@ -34,7 +35,7 @@ export default async function AnnouncementPage({ params, searchParams }: PagePro
   if (!announcement) notFound();
   const { done } = await searchParams;
   const now = new Date();
-  const [plans, recipients] = await Promise.all([getPlans(store), audienceRecipients(store, announcement.audience, now)]);
+  const [plans, recipients] = await Promise.all([getPlans(store), announcementRecipients(store, announcement, now)]);
   const planNames = planNamesOf(plans);
   const notice = typeof done === "string" ? doneNotice(done) : null;
   return (

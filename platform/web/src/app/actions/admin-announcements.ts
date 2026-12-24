@@ -2,7 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { audienceRecipients, isLive, readAnnouncementForm, sendInBatches } from "@/lib/announcements";
+import { announcementRecipients } from "@/lib/agencies/quiet";
+import { isLive, readAnnouncementForm, sendInBatches } from "@/lib/announcements";
 import { pushAnnouncement } from "@/lib/owner/push";
 import { pushOwnerSafely } from "@/lib/owner/push-env";
 import { recordAudit } from "@/lib/admin/audit";
@@ -44,7 +45,7 @@ function refresh() {
 /** Emails an announcement to its audience now, in batches, with the "Announcement" template. */
 async function emailAudience(announcement: Announcement, now: Date): Promise<{ sent: number; failed: number }> {
   const store = await getStore();
-  const recipients = await audienceRecipients(store, announcement.audience, now);
+  const recipients = await announcementRecipients(store, announcement, now);
   const link = announcement.linkUrl ? (announcement.linkUrl.startsWith("/") ? `${appUrl()}${announcement.linkUrl}` : announcement.linkUrl) : null;
   const result = await sendInBatches(recipients, async (r) => {
     await sendTemplate("announcement", r.email, {
@@ -72,7 +73,7 @@ export async function createAnnouncementAction(_: FormState, formData: FormData)
   // 58 Live now: to the phones of the clients it is for (Yallapp Business), who turned updates from Yallapp on.
   if (live) {
     const store = await getStore();
-    const clientIds = (await audienceRecipients(store, announcement.audience, now)).map((r) => r.clientId);
+    const clientIds = (await announcementRecipients(store, announcement, now)).map((r) => r.clientId);
     await pushOwnerSafely((d) => pushAnnouncement(d, announcement, clientIds), store);
   }
   let done = "created";

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { dismissAnnouncementAction } from "@/app/actions/announcements";
+import { announcementsReaching } from "@/lib/agencies/quiet";
 import { announcementsFor, announcementText } from "@/lib/announcements";
 import type { ClientContext } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
@@ -12,7 +13,9 @@ import { dashboardText, type DashboardText } from "@/lib/dashboard-lang";
 /** A client's live announcements (for the whole account), and the ones still on their banner. */
 export async function clientAnnouncements(context: Pick<ClientContext, "client" | "licenses" | "apps" | "account">) {
   const store = await getStore();
-  const [all, dismissed] = await Promise.all([store.listAnnouncements(), store.listDismissedAnnouncementIds(context.client.id)]);
+  const [every, dismissed] = await Promise.all([store.listAnnouncements(), store.listDismissedAnnouncementIds(context.client.id)]);
+  // 92.13 Our offers aren't for the clients of an agency we don't contact.
+  const all = await announcementsReaching(store, context.client, every);
   // The whole account: a plan or app type audience matches when any of its apps does.
   return announcementsFor(all, { state: context.account, license: null, app: null, licenses: context.licenses, apps: context.apps }, dismissed, new Date());
 }
