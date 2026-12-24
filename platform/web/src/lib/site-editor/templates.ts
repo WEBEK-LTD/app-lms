@@ -106,7 +106,7 @@ export const TEMPLATE_WIDGETS: readonly WidgetInfo[] = [
   section("solution", "solutionShowroomKinds", "The car showroom's cars", "directions_car", [], "Only on the car showroom's page: its new, used and rented cars, with their photos."),
   section("solution", "solutionInApp", "This solution's features", "check_circle", [line("inApp", "First title"), line("forYou", "Second title")], SOLUTION),
   section("solution", "solutionLooks", "This solution's looks", "palette", [], "Only on Yallapp Studio's kinds: the kind's demo in its two Signature looks."),
-  section("solution", "solutionShowroomTemplates", "The car showroom's templates", "view_carousel", [], "Only on the car showroom's page: its three templates."),
+  section("solution", "solutionShowroomTemplates", "The car showroom's templates", "view_carousel", [], "Only on the car showroom's page: its templates."),
   section(
     "solution",
     "solutionSources",

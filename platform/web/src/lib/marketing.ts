@@ -1894,7 +1894,7 @@ const STUDIO_SOLUTION_COPY: SolutionCopy[] = [
       },
       {
         q: "Is a car showroom app a Yallapp Studio project?",
-        a: "Yes. It is made in Yallapp Studio, starts from one of three premium templates, Diwan, Mizan or Layan, and has Studio's own plans.",
+        a: "Yes. It is made in Yallapp Studio, starts from one of five premium templates, Majd, Diwan, Mizan, Layan or Raya, and has Studio's own plans.",
       },
     ],
   },
