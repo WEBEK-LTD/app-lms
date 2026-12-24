@@ -24,6 +24,8 @@ import type { SeoRedirect } from "./types";
 
 const CACHE_MS = 60_000;
 export const REDIRECT_WAIT_MS = 250;
+/** 282.8 For an answer that stays for minutes (`kept` below): redirects read in the last seconds, and a slow database waited for longer. */
+export const KEPT_ANSWER = { maxAgeMs: 5_000, waitMs: 3_000 } as const;
 
 let cache: { at: number; list: SeoRedirect[] } | null = null;
 let loading: Promise<SeoRedirect[]> | null = null;
@@ -47,9 +49,9 @@ function load(store: () => Promise<DataStore>, now: number): Promise<SeoRedirect
 }
 
 /** Every redirect, from the cache or the database; null when the database didn't answer in time (a stale copy is used then, when there is one). */
-export async function seoRedirects(options: { store?: () => Promise<DataStore>; now?: number; waitMs?: number } = {}): Promise<SeoRedirect[] | null> {
+export async function seoRedirects(options: { store?: () => Promise<DataStore>; now?: number; waitMs?: number; maxAgeMs?: number } = {}): Promise<SeoRedirect[] | null> {
   const now = options.now ?? Date.now();
-  if (cache && now - cache.at < CACHE_MS) return cache.list;
+  if (cache && now - cache.at < (options.maxAgeMs ?? CACHE_MS)) return cache.list;
   const stale = cache?.list ?? null;
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
@@ -79,8 +81,8 @@ const countHit = perRequest((id: number): void => {
 });
 
 /** The address a missing page redirects to, if any. */
-export async function redirectFor(lang: Lang, path: string): Promise<{ to: string; permanent: boolean; id: number } | null> {
-  const list = await seoRedirects();
+export async function redirectFor(lang: Lang, path: string, options: { waitMs?: number; maxAgeMs?: number } = {}): Promise<{ to: string; permanent: boolean; id: number } | null> {
+  const list = await seoRedirects(options);
   const found = list ? findRedirect(list, lang, path) : null;
   return found ? { to: redirectTarget(found, lang), permanent: found.code === 301, id: found.id } : null;
 }
@@ -89,11 +91,19 @@ export async function redirectFor(lang: Lang, path: string): Promise<{ to: strin
  * Where a public page would answer "not found": the redirect for its address
  * when there is one, else "not found". `path` is the English address (its
  * language apart).
+ *
+ * 282.8 `kept`: for the pages made ahead of time (`generateStaticParams`:
+ * the articles, the solutions and the comparisons). Next.js can't turn such a
+ * page into one made per request, so asking for the request there answers
+ * "server error" to visitors and to Google. Its answer is kept as the page
+ * itself is: made again after the route's `revalidate`, and at once when the
+ * team saves a redirect for the address (app/actions/admin-seo-redirects.ts).
+ * A hit is counted each time the answer is made, not on each visit.
  */
-export async function redirectOrNotFound(lang: Lang, path: string): Promise<never> {
-  // The answer follows the redirects saved now: a missing address is never kept as a static page.
-  await connection();
-  const found = await redirectFor(lang, path);
+export async function redirectOrNotFound(lang: Lang, path: string, { kept = false }: { kept?: boolean } = {}): Promise<never> {
+  // The answer follows the redirects saved now: elsewhere, a missing address is never kept as a static page.
+  if (!kept) await connection();
+  const found = await redirectFor(lang, path, kept ? KEPT_ANSWER : {});
   if (!found) notFound();
   countHit(found.id);
   if (found.permanent) permanentRedirect(found.to);

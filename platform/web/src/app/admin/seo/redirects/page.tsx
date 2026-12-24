@@ -73,7 +73,7 @@ export default async function SeoRedirectsPage() {
     <>
       <p className="m-0 max-w-[860px] text-sm leading-relaxed text-muted">
         A redirect sends an old or mistyped address to a live page, where the site would otherwise show &quot;page not found&quot;. It works within a minute. Next.js answers 301 with 308
-        and 302 with 307, which search engines read the same way.
+        and 302 with 307, which search engines read the same way. Visits to an old help article, solution or comparison are counted at most once every 5 minutes.
       </p>
 
       {edit ? (
