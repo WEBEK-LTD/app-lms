@@ -20,8 +20,9 @@ function fromMiddle(el: Element): number {
 }
 
 function drawNext() {
-  if (drawing || !waiting.size) return;
-  const [next] = [...waiting].map((el) => ({ el, far: fromMiddle(el) })).sort((a, b) => a.far - b.far);
+  if (drawing) return;
+  const next = [...waiting].map((el) => ({ el, far: fromMiddle(el) })).sort((a, b) => a.far - b.far)[0];
+  if (!next) return;
   drawing = next.el;
   waiting.delete(next.el);
   draws.get(next.el)?.();
