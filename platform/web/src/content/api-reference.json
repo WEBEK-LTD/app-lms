@@ -519,6 +519,100 @@
       ]
     },
     {
+      "name": "Courses",
+      "description": "Learning paths of courses managed in Yallapp, the student's points, badges and place on a course's leaderboard, and their own notes and bookmarks.",
+      "endpoints": [
+        {
+          "id": "listLearningPaths",
+          "method": "GET",
+          "path": "/learning-paths",
+          "summary": "The academy's learning paths",
+          "description": "Courses managed in Yallapp taken one after another, each with the signed-in student's progress (empty for visitors). In a path taken in order (`in_order`) a course the student isn't in waits for the one before it (`locked`, enrolling answers `prerequisites_not_met`).",
+          "access": "optional"
+        },
+        {
+          "id": "getLearningPath",
+          "method": "GET",
+          "path": "/learning-paths/{path_id}",
+          "summary": "A learning path with the student's progress",
+          "description": null,
+          "access": "optional"
+        },
+        {
+          "id": "getMyAchievements",
+          "method": "GET",
+          "path": "/me/achievements",
+          "summary": "The student's points, streak and badges",
+          "description": "When the academy turned points and badges on (`features.gamification`; `feature_disabled` 403 otherwise). Points: 10 for each lesson completed, up to 20 for each quiz passed (its best score), up to 20 for each assignment done (its grade) and 5 for each day of learning that follows another (a streak). `streak_days` is the streak going on (to today or yesterday, in the academy's time zone). Every badge comes, earned or not, with its Material Symbols icon.",
+          "access": "signed-in"
+        },
+        {
+          "id": "getCourseLeaderboard",
+          "method": "GET",
+          "path": "/courses/{course_id}/leaderboard",
+          "summary": "A course's leaderboard",
+          "description": "The course's students (or with `scope=cohort` the signed-in student's cohort) by their points in the course, the top 20 and the student's own row, with first names and an initial only. For its students and its teacher; `feature_disabled` (403) unless the academy turned points and badges on.",
+          "access": "signed-in"
+        },
+        {
+          "id": "listCourseNotes",
+          "method": "GET",
+          "path": "/courses/{course_id}/notes",
+          "summary": "The student's notes and bookmarks in a course",
+          "description": "Their own only, in the course's order of lessons. Enrolled students.",
+          "access": "signed-in"
+        },
+        {
+          "id": "listLessonNotes",
+          "method": "GET",
+          "path": "/lessons/{lesson_id}/notes",
+          "summary": "The student's notes on a lesson",
+          "description": "Private to the student, oldest first; with whether they bookmarked it.",
+          "access": "signed-in"
+        },
+        {
+          "id": "addLessonNote",
+          "method": "POST",
+          "path": "/lessons/{lesson_id}/notes",
+          "summary": "Write a note on a lesson",
+          "description": "Up to 2000 characters, and optionally the place in the video it was written at (`position_seconds`); up to 100 notes on a lesson (`too_many_notes` 409).",
+          "access": "signed-in"
+        },
+        {
+          "id": "bookmarkLesson",
+          "method": "PUT",
+          "path": "/lessons/{lesson_id}/bookmark",
+          "summary": "Bookmark a lesson",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "unbookmarkLesson",
+          "method": "DELETE",
+          "path": "/lessons/{lesson_id}/bookmark",
+          "summary": "Take a lesson's bookmark away",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "editLessonNote",
+          "method": "PATCH",
+          "path": "/notes/{note_id}",
+          "summary": "Change a note",
+          "description": "The student's own (anyone else's is 404).",
+          "access": "signed-in"
+        },
+        {
+          "id": "deleteLessonNote",
+          "method": "DELETE",
+          "path": "/notes/{note_id}",
+          "summary": "Delete a note",
+          "description": null,
+          "access": "signed-in"
+        }
+      ]
+    },
+    {
       "name": "Commerce",
       "description": "Free enrollment, checkout hand-off and the student's orders.",
       "endpoints": [

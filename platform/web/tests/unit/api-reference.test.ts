@@ -47,6 +47,24 @@ describe("the API reference on /developers", () => {
     expect(made.tags.flatMap((t) => t.endpoints).find((e) => e.path === "/courses" && e.method === "GET")?.access).toBe("optional");
   });
 
+  it("297.3 leaves none out: every tag an endpoint uses is declared, and each is in its group", () => {
+    type Operation = { operationId?: string; tags?: string[] };
+    const { tags, paths, webhooks } = parsed as { tags: { name: string; description?: string }[]; paths: Record<string, object>; webhooks: Record<string, object> };
+    const operations = [...Object.entries(paths), ...Object.entries(webhooks)].flatMap(([at, item]) =>
+      Object.entries(item).filter(([method]) => /^(?:get|put|post|delete|options|head|patch|trace)$/.test(method)).map(([method, operation]) => ({ at: `${method.toUpperCase()} ${at}`, ...(operation as Operation) })),
+    );
+    expect(operations.length).toBeGreaterThan(450);
+
+    const declared = tags.map((t) => t.name);
+    expect(new Set(declared).size, "a tag declared twice").toBe(declared.length);
+    const undeclared = operations.flatMap((o) => (o.tags?.length ? o.tags : ["no tag"]).filter((t) => !declared.includes(t)).map((t) => `${o.at}: ${t}`));
+    expect(undeclared, "declare the tag, with its description, under `tags` in docs/api/openapi.yaml: the page shows only those").toEqual([]);
+    expect(tags.filter((t) => !t.description?.trim()).map((t) => t.name), "tags without a description").toEqual([]);
+
+    const shown = buildApiReference(parsed).tags.flatMap((t) => t.endpoints.map((e) => `${t.name}: ${e.id}`));
+    expect(shown.sort()).toEqual(operations.map((o) => `${o.tags![0]}: ${o.operationId}`).sort());
+  });
+
   it("293.7 leaves out the phases of the team's plan the contract names, in each language", () => {
     expect(withoutPhases("Roadmap 99.4. For a `form` block.\n\nRoadmap 68: it keeps working.")).toBe("For a `form` block.\n\nIt keeps working.");
     expect(withoutPhases("Roadmap 118 (apps with `Config.auth`). After a code. 113.6 In a school, (`Action.web`, roadmap 122) opens it.")).toBe("Apps with `Config.auth`. After a code. In a school, (`Action.web`) opens it.");

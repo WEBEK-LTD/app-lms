@@ -142,6 +142,8 @@ tags:
     description: Roadmap 112.5. Assignments of courses managed in Yallapp, the student's work handed in and its grade, and the files sent with it.
   - name: Live classes
     description: Roadmap 112.5. Live classes of courses managed in Yallapp, with their meeting links and recordings.
+  - name: Courses
+    description: Roadmap 113.7. Learning paths of courses managed in Yallapp, the student's points, badges and place on a course's leaderboard, and their own notes and bookmarks.
   - name: Commerce
     description: Free enrollment, checkout hand-off and the student's orders.
   - name: Notifications
@@ -3654,7 +3656,7 @@ paths:
       tags: [Courses]
       operationId: addLessonNote
       summary: Write a note on a lesson
-      description: Roadmap 113.7. Up to 2000 characters, with the place in the video it was written at maybe; up to 100 notes on a lesson (`too_many_notes` 409).
+      description: Roadmap 113.7. Up to 2000 characters, and optionally the place in the video it was written at (`position_seconds`); up to 100 notes on a lesson (`too_many_notes` 409).
       parameters:
         - $ref: '#/components/parameters/LessonId'
       requestBody:
