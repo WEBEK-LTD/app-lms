@@ -143,6 +143,7 @@ test("the team saves Yallapp's Stripe and PayPal accounts, and clients choose fr
   await admin.getByRole("link", { name: "New coupon" }).click();
   await admin.getByLabel("Code").fill(CODE);
   await admin.getByLabel("Percent off").fill("50");
+  await admin.getByRole("checkbox", { name: "Growth", exact: true }).check();
   await admin.getByRole("button", { name: "Create coupon" }).click();
   await expect(admin.getByText("Coupon created.")).toBeVisible();
   couponUrl = admin.url();
