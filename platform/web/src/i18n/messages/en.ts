@@ -847,13 +847,16 @@ export const en = {
     faqTitle: "Questions and answers.",
     faqText: "Getting started, content sources, the five app stores, notifications, payments, languages, plans, Yallapp Studio and Yallapp Courier.",
   },
-  // 190 Yallapp's own Studio demos on Studio Market, free (lib/studio-market/house.ts): each look's title, short line and description, on /templates and in the dashboard's market.
+  // 190 Yallapp's own Studio demos on Studio Market, free (lib/studio-market/house.ts): each look's title, short line and description, on /templates and in the dashboard's market. 295.7 `own`: the templates that aren't a demo's look, each by its id in Studio's registry with the app it is shown as; a new one is listed once its words are here in the three languages.
   marketHouse: {
     title: "{app} · {look}",
     shortA: "The {app} demo itself: the whole app, free.",
     shortB: "Another look of the {app} demo: the whole app, free.",
+    shortOwn: "The {app} template: the whole app, free.",
     about:
       "Made by Yallapp. Applying it gives your project what a new project from this demo starts with: every page, the tabs and their bar, the colours, the fonts and the sign-in and account screens. Your own content stays yours, and you can go back to your previous design at any time.",
+    aboutOwn:
+      "Made by Yallapp. Applying it gives your project what a new project from this template starts with: every page, the tabs and their bar, the colours, the fonts and the sign-in and account screens. Your own content stays yours, and you can go back to your previous design at any time.",
     looks: {
       delivery_a: { name: "Waybill", text: "The whole app as Sahm's waybill: the city set large, the send form as a perforated waybill with the services and prices, the shipment's stages." },
       delivery_b: { name: "Live route", text: "The whole app as Sahm's live route: the shipment drawn on a living map, a sheet with its minutes, a command to send and the services as photos." },
@@ -919,6 +922,14 @@ export const en = {
       electronics_b: { name: "NABD, lime on black", text: "The whole electronics shop in lime on near-black cards over warm stone: where it delivers, the search with its filters, the launches, the categories as photos, the deal of the day, the top five, the creator's bundle, the trade-in card, compare and the services; every page, the bar, the account, the shop, the cart and orders in the look, with a near-black night." },
       electronics_c: { name: "MADAR GRID, the bento", text: "The whole electronics shop as a bento of glass tiles: the smart-home scene with its spec chips, the deal of the day beside the best seller, the categories as small tiles, trade-in and compare; frosted white by day, dark glass by night, a glass bar." },
       electronics_d: { name: "The colour stage", text: "The whole electronics shop with every device on its own saturated colour: story circles of the categories, big snapping cards on coral, blue, gold and emerald, the lists set on colour tiles, trade-in on gold; cream by day, ink by night, a colour for each tab." },
+    },
+    own: {
+      showroom_majd: { app: "Majd Motors", name: "The night gallery", text: "The whole car showroom as a night gallery: an edge-to-edge cover, a car in the rain growing slowly under the headline, with New, Used and For rent hanging over its foot, the collection as tall photo cards, the makes running by in italics, what just arrived on thin lines, the cars by the day, selling your car and the showroom by appointment; every page, the floating bar and the sign-in screen in bone and champagne on near-black. It opens at night, with a day in bone and bronze." },
+      showroom_diwan: { app: "Diwan Motors", name: "The gazette", text: "The whole car showroom as a gazette: New, Used and For rent as underlined words, the car of the week across the page with its name and price in a classic serif, the search, the makes on one line, what just arrived as ruled rows, selling your car, renting by the day and the test drive, an ink rule over each; every page, the flat bar and the sign-in screen in ink and claret on white with square corners, with a near-black night." },
+      showroom_mizan: { app: "Mizan Auto", name: "The spec sheet", text: "The whole car showroom as a spec sheet in graphite and one signal red, its sections numbered: New, Used and For rent as three cells with their icons, the search, the featured car with its specs on a line of their own, the makes three across, what just arrived as rows, renting and selling side by side and the test drive on a red button; every page, the bar with a line over the open tab and the sign-in screen in the look. It opens at night, with a light grey day." },
+      showroom_layan: { app: "Layan Cars", name: "The quiet salon", text: "The whole car showroom, soft and unhurried: a greeting in the header, New, Used and For rent in one pill, the search, the car chosen for you on a large rounded card, the makes as pills, what just arrived as cards side by side, then selling, renting and the test drive as soft cards; every page, the floating bar and the sign-in screen in sand, espresso and slate blue, with a dark brown night." },
+      showroom_raya: { app: "Raya Auto", name: "The bold day", text: "The whole car showroom, bold and by day: a large headline, New, Used and For rent as chips, three covers that turn by themselves with the next one peeking, the test drive, renting and selling as tiles, what just arrived as wide photo cards, the makes as a grid, renting on an ink band, selling on orange, a running band of words and the test drive to close; every page, the dark floating bar and the sign-in screen in porcelain, ink and one orange, with a graphite night." },
+      clothes_maarad: { app: "Maarad", name: "Many boutiques, one shop", text: "The whole clothes shop for many boutiques, its sections numbered between thin lines: the codes and promises running by, the search, the boutiques' stories, three covers that turn by themselves, the categories in circles, the boutiques as cards and as logos, the flash sale with its countdown, your code as a ticket, new arrivals, the evening edit, the best sellers, every category, little luxuries and what was seen lately; its own product page, the boutiques' pages, the shop, the cart and orders in ink on warm paper with one red, with a charcoal night." },
     },
   },
   meta: {
