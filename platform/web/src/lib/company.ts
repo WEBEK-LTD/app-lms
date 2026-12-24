@@ -1,15 +1,8 @@
 import type { Lang } from "@/i18n/config";
 
-/**
- * 32 How Yallapp presents itself on its pages and to search engines: its
- * name and the city its team works from. The company behind it is below.
- */
+/** 32 How Yallapp presents itself on its pages and to search engines. The company behind it is below. */
 export const COMPANY = {
   name: "Yallapp",
-  city: "Cairo",
-  country: "Egypt",
-  /** ISO 3166-1 alpha-2, for structured data. */
-  countryCode: "EG",
   website: "https://yallapp.com.tr",
   /** Other names people search Yallapp by, for search engines (WebSite alternateName). */
   alternateNames: ["Yalla App", "Yallapp app", "Yallapp App Builder", "يلا اب", "يلا آب", "يلا أب"],
@@ -21,8 +14,8 @@ export const COMPANY = {
   ],
 } as const;
 
-/** "Cairo, Egypt". */
-export const COMPANY_PLACE = `${COMPANY.city}, ${COMPANY.country}`;
+/** 292.10 What receipts said after Yallapp's name before the company took over (LEGAL_COMPANY_SINCE), and still say for those payments. */
+export const FORMER_PLACE = "Cairo, Egypt";
 
 /**
  * 292 The company that runs Yallapp, as the UK's register (Companies House)
@@ -36,6 +29,8 @@ export const LEGAL_COMPANY = {
   name: "YALLAPP LTD",
   number: "17652807",
   office: "167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF",
+  /** 292.14 The same office in its parts, for search engines (lib/seo.ts); the country as ISO 3166-1 alpha-2. */
+  address: { street: "167-169 Great Portland Street, Fifth Floor", city: "London", postcode: "W1W 5PF", countryCode: "GB" },
 } as const;
 
 /**
@@ -78,7 +73,12 @@ export function companyLines(lang: Lang): string[] {
   return [lang === "ar" ? ltr(LEGAL_COMPANY.name) : LEGAL_COMPANY.name, REGISTERED[lang].at, REGISTERED[lang].office];
 }
 
-/** 292 The same on one line, for the emails' signature. */
+/** 292.14 "Registered office: 167-169 Great Portland Street, …", under the company's name on the contact page. */
+export function registeredOffice(lang: Lang): string {
+  return REGISTERED[lang].office;
+}
+
+/** 292 The company's lines on one line, for the emails' signature. */
 export function companyLine(lang: Lang): string {
   return companyLines(lang).join(" · ");
 }

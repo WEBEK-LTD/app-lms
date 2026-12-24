@@ -213,9 +213,11 @@ test("the public site follows dark mode, and (73) the sign-in page too", async (
   await dark.close();
 });
 
-test("the contact page says where the team is, and the legal pages name the company that runs Yallapp", async ({ page }) => {
+test("the contact page and the legal pages name the company that runs Yallapp", async ({ page }) => {
   await page.goto("/contact");
-  await expect(page.getByRole("main")).toContainText("Our team is in Cairo, Egypt");
+  await expect(page.getByRole("main")).toContainText(LEGAL_COMPANY.name);
+  await expect(page.getByRole("main")).toContainText(LEGAL_COMPANY.office);
+  await expect(page.getByRole("main")).not.toContainText("Cairo");
   await page.goto("/terms");
   await expect(page.getByRole("heading", { name: "17. Disputes and your rights" })).toBeVisible();
   // 77 The business is responsible for its app's chat.

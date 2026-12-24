@@ -62,7 +62,7 @@ export default async function SeoSchemaSettingsPage() {
           </div>
         </SectionForm>
         <Notice tone="neutral" icon="info">
-          Never company registration details: no registration or tax number and no legal address go in the structured data, only the city the team works from (Cairo).
+          The company in the structured data is YALLAPP LTD with its registered office in London, as in the footer of the website. No registration or tax number goes in it.
         </Notice>
       </Section>
     </ReadOnly>

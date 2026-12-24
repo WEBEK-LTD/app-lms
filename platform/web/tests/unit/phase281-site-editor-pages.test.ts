@@ -63,14 +63,14 @@ const PAGES: Record<MarketingPage, (lang: L) => Promise<ReactNode>> = {
  * Each page's HTML with nothing published, as it was before this part (the same mocks and day: the plans as
  * Yallapp ships them; then with every period and lifetime, below). A later change to a page's own content
  * changes these on purpose: print the new ones then.
- * 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and twice more that day, for the three contact numbers and (294.8) the single WhatsApp links, now picked in the browser.
+ * 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and twice more that day, for the three contact numbers and (294.8) the single WhatsApp links, now picked in the browser. 292.14 The contact page's again, for the company and its office in place of the team's city.
  */
 const BEFORE: Record<string, Record<L, string>> = {
   pricing: { en: "b60e16d8201eae0c829c2c1ba73a0bfb12f756eebb68590b4b34028ed7584b8c", ar: "eb74d79a767ec53f87abded700c3a5d50ef7ad3aa14e0a1b71f5db474fa7e024", tr: "eca975a93c9731361acf1acca7c1609ccdd8515d746a421b230539de24e7d937" },
   features: { en: "48184e0818fc74be5748a76c16706a127d527222e234b4f0ad4bef9d6850d334", ar: "8d30830732caf680c9d765b57748af1b735eadfe53fabf87c8f8215cc9a10526", tr: "87d332b4c4f8a994a823addc2a62efeec295e5de2f98dc4500561c53078c58d1" },
   "how-it-works": { en: "dd3ef1994b0e65c5f95a1abc4aa0a26c42e91d767d318f3e5b0896c55c757820", ar: "c23f41db06916f733157be5280c30564cb3ee51360ec971a4c0944be97754bce", tr: "f40c15b78ca15e981ba2af5bcbc69776a0a3cf0c5624b012b9e09cc9dd6911a4" },
   integrations: { en: "39ec84cc197d0413f877aee7d309d04270b9d10d7dee7c622b41e1128d6f7784", ar: "74a36cfd4d617f80d5e14027c5d54c75171b25979a837a090b748a603a7584da", tr: "7621f6894b8df0f25bed8b2105203e08b6e241f4b649297788d7173924cb1cea" },
-  contact: { en: "1dc2a2fafaf53b9bd6fd2aef8858003140784c23fb6ca58e419ab72bf29d79fa", ar: "b33b856aef4cddff17f42d2ec58c34058bb38a45188146fd0df96c1fedd01a39", tr: "b1e0634f9d915b4ba64c945f86353b89d234443523c6dcf9eb53cf9abfea0873" },
+  contact: { en: "3aa20a10104f1028d27addf88db989bb231861d68fc0f8659ddd1421fe592447", ar: "5f70dd47ebb218959218c968c770d162cf05868c898fd86481fe916da4d03405", tr: "42a0db5cb5b52b198fa4f90d3ee174a9f2b10ba2289383568f38389e61d34cd0" },
   faq: { en: "af53c75363e346d15337eef726684c6700073b9b9575ea20dff639e3b0351828", ar: "fc85b746e1e1e484b48f329ed8b72e6ac08d9e7e11c6b6f985c6ff694ac03d03", tr: "57240329c38d599ef3bc1d77e3f7b0d053829716c14b6a5cf9838c8a2b5a6139" },
   // The pricing page with every period and lifetime on sale (`?period=` none, 12 and lifetime).
   // 293 Taken again on 24 December 2026: the Studio plan's card says its app users, languages and support, and its missing choice as it is ("Pages saved as your own templates"), are their only changes.

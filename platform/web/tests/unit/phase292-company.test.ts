@@ -12,7 +12,7 @@ import { dashboardMessages, knownEnglish } from "@/i18n/dashboard";
 import { formatDate } from "@/i18n/format";
 import { ltrSpan } from "@/lib/arabic-shape";
 import { planReceiptRows } from "@/lib/billing/receipt";
-import { COMPANY, companyLine, companyLines, companyNotice, companyOn, LEGAL_COMPANY, LEGAL_COMPANY_SINCE, ltrSpans } from "@/lib/company";
+import { companyLine, companyLines, companyNotice, companyOn, LEGAL_COMPANY, LEGAL_COMPANY_SINCE, ltrSpans, registeredOffice } from "@/lib/company";
 import { DEFAULT_CONTACT } from "@/lib/contact";
 import { whatsappLines } from "@/lib/contact-lines";
 import { LEGAL_KEYS, legalDefault, legalVersions } from "@/lib/content/legal-updates";
@@ -114,42 +114,35 @@ describe("292 the company that runs Yallapp", () => {
     expect(line("en", { provider: "Stripe" })).toContain("The payment goes to YALLAPP LTD, the company that runs Yallapp.");
   });
 
-  it("stays out of the search engines' data, which says where the team is only (280.3)", () => {
-    const ld = JSON.stringify(ORGANIZATION);
-    expect(ld).toContain(COMPANY.city);
-    for (const part of [name, number, office]) expect(ld).not.toContain(part);
+  it("gives search engines its name and its registered office, never its number (280.3, 292.14)", () => {
+    const { street, city, postcode, countryCode } = LEGAL_COMPANY.address;
+    expect(office).toBe(`${street}, ${city}, England, ${postcode}`);
+    expect(ORGANIZATION).toMatchObject({ legalName: name, address: { "@type": "PostalAddress", streetAddress: street, addressLocality: city, postalCode: postcode, addressCountry: countryCode } });
+    expect(ORGANIZATION).not.toHaveProperty("location");
+    expect(JSON.stringify(ORGANIZATION)).not.toContain(number);
   });
 });
 
-/** A sentence that makes a place Yallapp's headquarters, or the one it is based in. */
-const HEADQUARTERS = /headquarter|\bHQ\b|\bbased in\b|(?:head|main) office|مقر(?![رو])|(?:المركز|المكتب) الرئيسي|merkez/i;
-const CAIRO = /Cairo|القاهرة|Kahire/;
-
-describe("292.12 the team is in Cairo, the company's registered office in London", () => {
+describe("292.14 the website places Yallapp at the company's office in London, not in Cairo", () => {
   const strings = (value: unknown): string[] => (typeof value === "string" ? [value] : value && typeof value === "object" ? Object.values(value).flatMap(strings) : []);
   const sentences = (...texts: string[]) => texts.flatMap((text) => plain(text).split(/(?<=[.!?؟])\s+|\n/));
 
-  it("says so on the contact page and in its description, in every language", () => {
-    const team: Record<Lang, RegExp> = { en: /^Our team is in Cairo, Egypt\b/, ar: /^فريقنا في القاهرة، مصر/, tr: /^Ekibimiz Kahire, Mısır'da/ };
+  it("on the contact page and in its description, in every language", () => {
+    const place: Record<Lang, RegExp> = { en: /^Our company is in London, England\b/, ar: /^شركتنا في لندن، إنجلترا/, tr: /^Şirketimiz Londra, İngiltere'de/ };
     for (const lang of LANGS) {
-      const m = messagesFor(lang);
-      expect(m.contact.basedIn, lang).toMatch(team[lang]);
-      expect(sentences(m.meta.contactDescription)[1], lang).toMatch(team[lang]);
+      expect(plain(registeredOffice(lang)), lang).toContain(office);
+      expect(companyNotice(lang), lang).toContain(registeredOffice(lang));
+      expect(sentences(messagesFor(lang).meta.contactDescription)[1], lang).toMatch(place[lang]);
     }
   });
 
-  it("never calls Cairo the headquarters: the website's words, its legal texts, /llms.txt", () => {
+  it("in the website's words, its legal texts and /llms.txt, Cairo is only in the samples and the demo apps", () => {
     for (const lang of LANGS) {
       const texts = [...strings(messagesFor(lang)), ...LEGAL_KEYS.map((key) => legalDefault(key, lang).body), ...(lang === "tr" ? [] : [llmsText(lang, "https://yallapp.com.tr")])];
-      const about = sentences(...texts).filter((s) => CAIRO.test(s));
-      expect(about.length, lang).toBeGreaterThan(1);
-      expect(about.filter((s) => HEADQUARTERS.test(s)), lang).toEqual([]);
+      const about = sentences(...texts.map((text) => text.replace(/\(https?:[^)]*\)/g, ""))).filter((s) => /Cairo|القاهرة|Kahire/.test(s));
+      expect(about.length, lang).toBeGreaterThan(0);
+      expect(about.filter((s) => /Yallapp|\bteam\b|\bour\b|فريق|مقر|شركتنا|ekib|merkez/i.test(s)), lang).toEqual([]);
     }
-  });
-
-  it("gives search engines Cairo as the team's place, not as the company's address", () => {
-    expect(ORGANIZATION).not.toHaveProperty("address");
-    expect(ORGANIZATION.location).toEqual({ "@type": "Place", name: "The Yallapp team", address: { "@type": "PostalAddress", addressLocality: "Cairo", addressCountry: "EG" } });
   });
 });
 

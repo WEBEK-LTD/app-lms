@@ -6,10 +6,11 @@ import { JsonLdScript } from "@/components/json-ld";
 import { MarkdownBlocks } from "@/components/markdown";
 import { MoreLink, Section } from "@/components/marketing";
 import { WhatsAppMark } from "@/components/brand-marks";
+import { OfficeText } from "@/components/company-notice";
 import { getSiteContent } from "@/lib/content/get";
 import { headingId } from "@/lib/content/markdown";
 import { parseFaq } from "@/lib/content/site";
-import { COMPANY } from "@/lib/company";
+import { LEGAL_COMPANY, registeredOffice } from "@/lib/company";
 import { getContact, type Contact } from "@/lib/contact";
 import { whatsappList } from "@/lib/contact-lines";
 import { blocksText, faqLd } from "@/lib/seo";
@@ -79,7 +80,7 @@ export async function ContactChannels({ lang, w }: PageSectionProps) {
   );
 }
 
-/** Where the team is, and the way in for clients. The company's own address, its registered office in London, is under the footer. */
+/** The company with its registered office, as under the footer (292.14), and the way in for clients. */
 export function ContactCompany({ lang, w }: PageSectionProps) {
   const m = messagesFor(lang).contact;
   return (
@@ -88,8 +89,10 @@ export function ContactCompany({ lang, w }: PageSectionProps) {
         <div className="flex flex-[1_1_320px] gap-4 rounded-2xl border border-line bg-white p-6">
           <Icon name="location_on" size={26} className="flex-none" />
           <div className="flex flex-col gap-1 text-[15px]">
-            <h2 className="m-0 text-lg font-bold">{COMPANY.name}</h2>
-            <span>{w("place")}</span>
+            <h2 className="m-0 text-lg font-bold">{LEGAL_COMPANY.name}</h2>
+            <span>
+              <OfficeText text={w("place")} />
+            </span>
             <span className="text-ink-4">{w("worldwide")}</span>
           </div>
         </div>
@@ -182,7 +185,7 @@ export async function contactWords(lang: Lang): Promise<Record<string, Record<st
   return {
     contactTitle: titleWords(text),
     contactChannels: { whatsappTitle: m.whatsappTitle, whatsappText: m.whatsappText, emailTitle: m.emailTitle, emailText: m.emailText },
-    contactCompany: { place: m.basedIn, worldwide: m.worldwide },
+    contactCompany: { place: registeredOffice(lang), worldwide: m.worldwide },
   };
 }
 

@@ -319,11 +319,11 @@ describe("281 the widgets on the page", () => {
 describe("281 the home page", () => {
   // The home page's HTML with nothing published, as it was before Phase 281 (the same mocks and day).
   // A later change to the home page's own content changes these on purpose: print the new ones then.
-  // 292 Taken again on 24 December 2026: the company under the footer and (292.12) the team's place in its structured data.
+  // 292 Taken again on 24 December 2026: the company under the footer and (292.12, 292.14) in its structured data.
   const BEFORE: Record<string, string> = {
-    en: "d3c75349e36f3473ddfa6588e3b8f859e675bad4d377d72e190e9af1de0ecfbb",
-    ar: "1e483d22d6aa7e79d15de30a00f431a7c6f029702900c892e5007f97670537dc",
-    tr: "36690ecfd096989937fb2e62ff9df62ef9c9ee68f86d865cff7c442c7267b576",
+    en: "690e5ddb74df6fc27d76819225f82d79c406bff025acdb233bb1d260ec54058d",
+    ar: "9ee97c4965c9d70b4b91ee09eb01cec569d1e99a5c4052dc61b9c00a941377bb",
+    tr: "64f1fd0b407d154bf9e87b8836a8904324bfcad68764c2e3dd3a2afb7216ca0a",
   };
   beforeAll(() => {
     vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-16T09:00:00Z") });

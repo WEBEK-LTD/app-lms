@@ -203,7 +203,7 @@ export const MARKETING_WIDGETS: readonly WidgetInfo[] = [
     [line("whatsappTitle", "WhatsApp: title", 60), text("whatsappText", "WhatsApp: text", 300), line("emailTitle", "Email: title", 60), text("emailText", "Email: text", 300)],
     "The WhatsApp numbers and the email address come from Admin › Settings › Contact details. The links stay as they are.",
   ),
-  section("contact", "contactCompany", "Where we are", "location_on", [line("place", "Where the team is", 120), line("worldwide", "Line under it", 200)], "The company's name comes from the site's company details."),
+  section("contact", "contactCompany", "Where we are", "location_on", [line("place", "The company's address", 120), line("worldwide", "Line under it", 200)], "The company's name comes from the site's company details."),
 
   // FAQ.
   titleBand("faq", "faqTitle", "FAQ"),

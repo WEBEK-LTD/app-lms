@@ -122,11 +122,11 @@ describe("281 the header and footer as documents", () => {
 
 describe("281 the pages with the header and footer", () => {
   // Each page's HTML with nothing published, as it was before part 2 (the same mocks and day); the home page's are part 1's.
-  // 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and twice more that day, for the three contact numbers and (294.8) the single WhatsApp links, now picked in the browser.
+  // 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and twice more that day, for the three contact numbers and (294.8) the single WhatsApp links, now picked in the browser. 292.14 The home pages' again, for the company's address in their structured data.
   const BEFORE: Record<string, string> = {
-    "home-en": "d3c75349e36f3473ddfa6588e3b8f859e675bad4d377d72e190e9af1de0ecfbb",
-    "home-ar": "1e483d22d6aa7e79d15de30a00f431a7c6f029702900c892e5007f97670537dc",
-    "home-tr": "36690ecfd096989937fb2e62ff9df62ef9c9ee68f86d865cff7c442c7267b576",
+    "home-en": "690e5ddb74df6fc27d76819225f82d79c406bff025acdb233bb1d260ec54058d",
+    "home-ar": "9ee97c4965c9d70b4b91ee09eb01cec569d1e99a5c4052dc61b9c00a941377bb",
+    "home-tr": "64f1fd0b407d154bf9e87b8836a8904324bfcad68764c2e3dd3a2afb7216ca0a",
     "features-en": "48184e0818fc74be5748a76c16706a127d527222e234b4f0ad4bef9d6850d334",
     "features-ar": "8d30830732caf680c9d765b57748af1b735eadfe53fabf87c8f8215cc9a10526",
     "features-tr": "87d332b4c4f8a994a823addc2a62efeec295e5de2f98dc4500561c53078c58d1",

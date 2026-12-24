@@ -274,7 +274,7 @@ describe("32 structured data", () => {
     expect(JSON.parse(text)).toEqual({ name: "</script><script>alert(1)</script> &  " });
   });
 
-  it("describes Yallapp, its team in Cairo, with the contact details (72, 294: a number for Egypt, one for Türkiye and one for everywhere else)", () => {
+  it("describes Yallapp, the company that runs it, with the contact details (72, 294: a number for Egypt, one for Türkiye and one for everywhere else)", () => {
     expect(organizationLd(BASE, { email: "hello@yallapp.test", lines: whatsappLines({ whatsapp: "+1 623 000 0000", whatsappEgypt: "+20 100 000 0000", whatsappTurkiye: "+90 541 000 00 00" }) })).toEqual({
       "@context": "https://schema.org",
       "@type": "Organization",
@@ -291,8 +291,9 @@ describe("32 structured data", () => {
         "https://www.instagram.com/ya.ll.app/",
         "https://www.linkedin.com/company/yallapp/",
       ],
-      // 292.12 The team's place, not the company's address.
-      location: { "@type": "Place", name: "The Yallapp team", address: { "@type": "PostalAddress", addressLocality: "Cairo", addressCountry: "EG" } },
+      // 292.14 The company that runs it, at its registered office.
+      legalName: "YALLAPP LTD",
+      address: { "@type": "PostalAddress", streetAddress: "167-169 Great Portland Street, Fifth Floor", addressLocality: "London", postalCode: "W1W 5PF", addressCountry: "GB" },
       contactPoint: [
         {
           "@type": "ContactPoint",

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LANG_INFO, LANGS, type Lang } from "@/i18n/config";
 import { messagesFor } from "@/i18n";
 import { languageAlternates, localePath } from "@/i18n/paths";
-import { COMPANY } from "./company";
+import { COMPANY, LEGAL_COMPANY } from "./company";
 import type { WhatsAppLines } from "./contact-lines";
 import { inlineText, type Block } from "./content/markdown";
 import { planShownPrice, POUNDS_VIEW, type PlanInfo, type PriceView } from "./plans";
@@ -213,12 +213,11 @@ export function jsonLdText(data: JsonLd | JsonLd[]): string {
 }
 
 /**
- * Yallapp, with the city its team works from and the contact details from the
- * admin's Settings: 72, 294 its support numbers, Egypt's and Türkiye's with
- * their country, and the one for everywhere (no area: any). 292.12 The city is
- * the team's place, not an `address`, which search engines show as the
- * company's own; that one (its registered office, in London) stays out of
- * here, like its number (280.3).
+ * Yallapp, with the contact details from the admin's Settings: 72, 294 its
+ * support numbers, Egypt's and Türkiye's with their country, and the one for
+ * everywhere (no area: any). 292.14 Its `address` is the registered office of
+ * the company that runs it, in London; no registration or tax number is given
+ * here (280.3).
  */
 export function organizationLd(base: string, contact: { email: string; lines: WhatsAppLines }): JsonLd {
   return {
@@ -233,7 +232,14 @@ export function organizationLd(base: string, contact: { email: string; lines: Wh
     slogan: "Your business, as your own mobile app.",
     knowsAbout: [...BRAND_KEYWORDS],
     sameAs: [...COMPANY.profiles],
-    location: { "@type": "Place", name: `The ${COMPANY.name} team`, address: { "@type": "PostalAddress", addressLocality: COMPANY.city, addressCountry: COMPANY.countryCode } },
+    legalName: LEGAL_COMPANY.name,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: LEGAL_COMPANY.address.street,
+      addressLocality: LEGAL_COMPANY.address.city,
+      postalCode: LEGAL_COMPANY.address.postcode,
+      addressCountry: LEGAL_COMPANY.address.countryCode,
+    },
     contactPoint: [
       {
         "@type": "ContactPoint",
