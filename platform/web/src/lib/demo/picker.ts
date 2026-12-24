@@ -246,15 +246,16 @@ export function regularPageCount(engine: AppType, slugs: readonly string[]): num
 /**
  * The pages an app started from the demo gets, ready: its design's pages
  * and the app's own screens its engine opens (the App editor), or its
- * template's whole project, a page around each screen (Studio).
+ * template's whole project, a page around each screen (Studio); 295 or
+ * another of its templates' (./start-templates.ts).
  */
-export function demoPageCount(id: DemoId): number {
+export function demoPageCount(id: DemoId, template?: TemplateInfo): number {
   if (!isStudioDemo(id)) return regularPageCount(demoKind(id).engine, demoDesign(id).pages.map((p) => p.slug));
   const kind = demoKind(id);
   const name = DEMO_BRANDS[id].appName;
   const app: App = { ...newApp("demo", null, MADE_AT, kind.engine, kind.vertical), section: "studio", backend: "hosted", appName: name };
   const ready = defaultLayout(app, BUILT_IN_APP_DEFAULTS, MADE_AT);
-  const layout = startLayout(app, studioDemoTemplate(id), ready, MADE_AT, {
+  const layout = startLayout(app, template ?? studioDemoTemplate(id), ready, MADE_AT, {
     brand: DEMO_BRANDS[id].primaryColor,
     source: itemSourcesFor(app)[0] ?? null,
     app: name,
@@ -320,13 +321,17 @@ export function lookOf(id: DemoId, value: unknown): SignatureLook | null {
 }
 // ——— end 130 ———
 
-/** Where the picker goes: the first step, a demo's page, its "Make it yours". `adding` keeps an account that has apps on the picker; 130 `look` a Studio demo's chosen look. */
-export function pickerPath(step: { demo?: DemoId; make?: boolean; adding?: boolean; product?: PickerProduct | null; look?: SignatureLook | null } = {}): string {
+/**
+ * Where the picker goes: the first step, a demo's page, its "Make it yours". `adding` keeps an account that has apps on the picker;
+ * 130 `look` a Studio demo's chosen look, 295 `template` a template that isn't one (Raya, Maarad: ./start-templates.ts).
+ */
+export function pickerPath(step: { demo?: DemoId; make?: boolean; adding?: boolean; product?: PickerProduct | null; look?: SignatureLook | null; template?: string | null } = {}): string {
   const base = step.demo ? `/start/${slugOf(step.demo)}${step.make ? "/make" : ""}` : "/start";
   const query = new URLSearchParams();
   if (step.adding) query.set("new", "1");
   if (step.product && !step.demo) query.set("for", step.product);
   if (step.look && step.demo) query.set("look", step.look);
+  if (step.template && step.demo) query.set("template", step.template);
   const text = query.toString();
   return text ? `${base}?${text}` : base;
 }

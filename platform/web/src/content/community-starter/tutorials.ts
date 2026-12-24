@@ -35,7 +35,7 @@ Your account is active at once: there is nothing to wait for.
 
 ## 2. Tell us what your business does
 
-The first page asks **What does your business do?** and shows three steps across the top: **Choose**, **Try it** and **Make it yours**. **Yallapp Studio** comes first: bigger apps for couriers, drivers, schools and many shops, with every screen designed your way, on the Studio plans. Each card is a real app made for that kind of business. The app editor's types, quick and simple with ready pages you fill in, are under **Other app types** below them. Prefer to start empty? Choose **Start an empty Studio project** or **Start from an empty app**.
+The first page asks **What does your business do?** and shows three steps across the top: **Choose**, **Try it** and **Make it yours**. **Yallapp Studio** comes first: bigger apps for couriers, drivers, schools and many shops, with every screen designed your way, on the Studio plans. Every template it has is there with its picture, each a real app made for that kind of business, and the buttons over them show one kind only. The app editor's types, quick and simple with ready pages you fill in, are under **Other app types** below them. Prefer to start empty? Choose **Start an empty Studio project** or **Start from an empty app**.
 
 ![What does your business do?](/community/starter/start-business.jpg)
 
@@ -88,7 +88,7 @@ Guides: [Create your account](/docs/create-account), [Yallapp Studio](/docs/yall
 
 ## 2. أخبرنا بنشاطك التجاري
 
-تسألك الصفحة الأولى **شغلك إيه؟** وتعرض في أعلاها ثلاث خطوات: **اختار** و**جرّب** و**خلّيه بتاعك**. يأتي **Yallapp Studio** أولًا: تطبيقات أكبر للمناديب والسائقين والمدارس والمتاجر الكثيرة، تُصمَّم فيها كل شاشة كما تريد، على باقات Studio. وكل بطاقة تطبيق حقيقي صُنع لذلك النوع من الأنشطة. أما أنواع محرر التطبيق، السريعة والسهلة بصفحاتها الجاهزة التي تملؤها، فتجدها تحت **أنواع تطبيقات تانية** أسفلها. وإن فضّلت البدء فارغًا فاختر **ابدأ مشروع Studio فاضي** أو **ابدأ بتطبيق فاضي**.
+تسألك الصفحة الأولى **شغلك إيه؟** وتعرض في أعلاها ثلاث خطوات: **اختار** و**جرّب** و**خلّيه بتاعك**. يأتي **Yallapp Studio** أولًا: تطبيقات أكبر للمناديب والسائقين والمدارس والمتاجر الكثيرة، تُصمَّم فيها كل شاشة كما تريد، على باقات Studio. وتجد كل قوالبه بصورها، وكلٌّ منها تطبيق حقيقي صُنع لذلك النوع من الأنشطة، والأزرار فوقها تعرض نوعًا واحدًا فقط. أما أنواع محرر التطبيق، السريعة والسهلة بصفحاتها الجاهزة التي تملؤها، فتجدها تحت **أنواع تطبيقات تانية** أسفلها. وإن فضّلت البدء فارغًا فاختر **ابدأ مشروع Studio فاضي** أو **ابدأ بتطبيق فاضي**.
 
 ![شغلك إيه؟](/community/starter/start-business.jpg)
 
@@ -141,7 +141,7 @@ Hesabınız hemen etkin olur: beklenecek bir şey yoktur.
 
 ## 2. İşletmenizin ne yaptığını söyleyin
 
-İlk sayfa **İşletmeniz ne yapıyor?** diye sorar ve üstte üç adım gösterir: **Seçin**, **Deneyin** ve **Kendinizin yapın**. Önce **Yallapp Studio** gelir: kuryeler, sürücüler, okullar ve birçok mağaza için, her ekranı istediğiniz gibi tasarlanan daha büyük uygulamalar; Studio paketlerinde. Her kart, o işletme türü için yapılmış gerçek bir uygulamadır. Uygulama düzenleyicisinin hazır sayfalarını doldurduğunuz hızlı ve basit türleri ise altta **Diğer uygulama türleri** bölümündedir. Boş başlamayı mı tercih edersiniz? **Boş bir Studio projesiyle başla** ya da **Boş bir uygulamayla başla**'yı seçin.
+İlk sayfa **İşletmeniz ne yapıyor?** diye sorar ve üstte üç adım gösterir: **Seçin**, **Deneyin** ve **Kendinizin yapın**. Önce **Yallapp Studio** gelir: kuryeler, sürücüler, okullar ve birçok mağaza için, her ekranı istediğiniz gibi tasarlanan daha büyük uygulamalar; Studio paketlerinde. Bütün şablonları resimleriyle oradadır; her biri o işletme türü için yapılmış gerçek bir uygulamadır ve üstlerindeki düğmeler yalnızca tek bir türü gösterir. Uygulama düzenleyicisinin hazır sayfalarını doldurduğunuz hızlı ve basit türleri ise altta **Diğer uygulama türleri** bölümündedir. Boş başlamayı mı tercih edersiniz? **Boş bir Studio projesiyle başla** ya da **Boş bir uygulamayla başla**'yı seçin.
 
 ![İşletmeniz ne yapıyor?](/community/starter/start-business.jpg)
 

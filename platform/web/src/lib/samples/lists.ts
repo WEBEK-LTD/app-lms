@@ -91,8 +91,8 @@ export function listsForSources(app: Pick<App, "appType" | "backend" | "connecto
  * alike (`source` anywhere in it). 115.14 A marketplace's `market` element
  * shows its places: the restaurants' list (Zad's places and Zad Market).
  */
-/** 128 The list the app's screens of delivery and rides show, which a page drawn around them needs filled. */
-const SCREEN_LISTS: Partial<Record<string, string>> = { send_parcel: "delivery_services", ride: "vehicle_types" };
+/** 128 The list the app's screens of delivery and rides show, which a page drawn around them needs filled; 295 and travel's, whose second look lists its hotels nowhere else. */
+const SCREEN_LISTS: Partial<Record<string, string>> = { send_parcel: "delivery_services", ride: "vehicle_types", stays: "hotels", hotel_results: "hotels" };
 
 export function sourcesIn(value: unknown, found = new Set<string>()): Set<string> {
   if (Array.isArray(value)) {

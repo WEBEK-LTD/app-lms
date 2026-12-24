@@ -385,8 +385,8 @@ Studio'da on mağaza türü için de birer demo var. Her biri İngilizce, Arapç
 
 ## Bir demoyla başlamak
 
-1. [Uygulamanı seç](/start) sayfasını açın ya da Studio'da **Yeni proje**'yi seçin. Üstteki **Studio**, Uygulama düzenleyicisininkilerden ayrı olarak, altın renkli koyu kartlarla Studio'nun demolarını gösterir. Her kart önde döngüsünü oynatan A görünümünü, arkasında da **2 görünüm** ile B görünümünü gösterir.
-2. Sayfasını görmek için birini seçin: üç ekranı, sayfaları, onunla gelenler (kursları, yemekleri, yerleri, araç türleri, sınıfları ya da otelleri), dilleri ve **Başlayabileceğiniz iki görünüm**: her görünümün adıyla ana sayfası. Önce **Görünüm A** seçilidir; **Bu görünümü seç** diğerini alır.
+1. [Uygulamanı seç](/start) sayfasını açın ya da Studio'da **Yeni proje**'yi seçin. Üstteki **Studio**, altın renkli koyu kartlarla bütün şablonlarını gösterir: her uygulama türü için bir kart, her şablon ana sayfasının resmi ve adıyla; Uygulama düzenleyicisinin demoları ayrı olarak alttadır. Şablonların üstündeki düğmeler, **Moda** ya da **Otomobil** gibi, yalnızca tek bir iş türünün şablonlarını gösterir; **Tümü** kalanları geri getirir.
+2. Sayfasını görmek için bir şablon seçin: ekranları, sayfaları, onunla gelenler (kursları, yemekleri, yerleri, araç türleri, sınıfları ya da otelleri), dilleri ve o uygulama türünün bütün şablonları: **Başlayabileceğiniz iki görünüm** ya da daha fazlası, her biri ana sayfası ve adıyla. Seçtiğiniz **Seçildi** olarak işaretlidir; **Bu görünümü seç** başkasını alır.
 3. **Bu uygulamayla başla**'yı, ardından **Kendinizin yapın**'ı seçin: uygulamanızın adı, logonuz ve logodan alınan renginiz. Yanındaki telefon siz ilerledikçe uygulamanızı seçtiğiniz görünümde gösterir ("Görünüm: Görünüm B · Ufuk"). **Uygulamamı oluştur**'u seçin.
 
 Projeniz Studio'nun düzenleyicisinde o görünümden yapılmış olarak açılır: sayfaları, sekmeleri, çubuğu, giriş ekranı, hesap menüsü, premium üst bilgileri ve uygulamanın kendi ekranlarının görünümü. **İlk adımlarınız** kalanları gösterir: kendi kayıtlarınızı ekleyin, ana sayfada kendi fotoğraflarınız ve mağazalar. **Değiştirmek için uygulamada herhangi bir şeye dokunun**. Demonun kayıtları listelerinizde demodan geldikleri belirtilerek görünür; sizinkiler girince **Demonun şeylerini kaldır** hepsini birden kaldırır.
@@ -395,7 +395,7 @@ Projeniz Studio'nun düzenleyicisinde o görünümden yapılmış olarak açıl�
 
 Bir demonun sayfasında ortadaki telefon gerçek demo uygulamasını çalıştırır: ana sayfasında bir misafir olarak, demo o dildeyse panelinizin dilinde, sayfa gibi açık ya da koyu. Bilgisayarda kendiliğinden başlar; telefonda **Canlı deneyin**'i seçin. **Canlı uygulamayı tam boyutta açın** onu kendi başına açar. **Telefonunuzda deneyin** size giriş için bir numara ve kodla demonun indirmesini verir.
 
-Seçim sayfasındaki her kart, siz onu görürken demosunun A görünümünde kısa ve sessiz bir döngüsünü oynatır: ana sayfası, başka bir sekme ve geri. Hareketi azaltılmış telefonlar yalnızca resmi gösterir.
+Seçim sayfasında her türden bir şablon, siz onu görürken kısa ve sessiz bir döngü oynatır: ana sayfası, başka bir sekme ve geri. Hareketi azaltılmış telefonlar yalnızca resmi gösterir.
 `,
   },
   travel: {

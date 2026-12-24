@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import type { DashKey } from "@/i18n/dashboard";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { DEMO_BRANDS } from "@/lib/demo/content";
-import { demoFacts, demoOfSlug, lookColour, lookOf, pickerPath, productOf, slugOf, startLooks } from "@/lib/demo/picker";
+import { demoFacts, demoOfSlug, lookColour, pickerPath, productOf, slugOf } from "@/lib/demo/picker";
 import { DEMO_NAME_MAX, demoLanguages } from "@/lib/demo/start";
+import { isDemoItself, startTemplateOf, templateColour, templatePages, templatePath, templateShot } from "@/lib/demo/start-templates";
 import { swatchesFor } from "@/lib/brand-colour";
 import { appLanguageName } from "@/lib/i18n/language-names";
 import { pickerContext } from "../../context";
-import { BackLink, demoScreens, lookShots, PickerShell } from "../../parts";
+import { BackLink, demoScreens, PickerShell, templateWords } from "../../parts";
 import { MakeForm } from "./form";
 
 export async function generateMetadata({ params }: PageProps<"/start/[demo]/make">): Promise<Metadata> {
@@ -31,15 +32,17 @@ export default async function MakePage({ params, searchParams }: PageProps<"/sta
   const { t, lang } = text;
   const query = await searchParams;
   const brand = DEMO_BRANDS[demo];
-  const facts = demoFacts(demo);
   const product = productOf(demo);
   const error = ERRORS.find((e) => e === query.error) ?? null;
-  // 130 A Studio demo's chosen look (223 its main look unless another was chosen), its picture in the preview.
-  const look = startLooks(demo).length ? (lookOf(demo, query.look) ?? startLooks(demo)[0]!) : null;
-  const lookShot = look ? lookShots(text, demo).find((s) => s.look === look)! : null;
+  // 130 A Studio demo's chosen template (223 its main look unless another was chosen), its picture in the preview.
+  const chosen = startTemplateOf(demo, query);
+  const words = chosen ? templateWords(text, chosen) : null;
+  // 295 One that isn't a look of the demo (Raya, Maarad) goes by its own name.
+  const name = chosen && words && !chosen.look && !isDemoItself(chosen) ? words.name : brand.appName;
+  const facts = { ...demoFacts(demo), ...(chosen ? { pages: templatePages(chosen) } : {}) };
   const list = new Intl.ListFormat(lang === "ar" ? "ar" : lang, { style: "long", type: "conjunction" });
-  // 223 The look's own colour first and by default (a project from look D starts in D's colour).
-  const colour = lookColour(demo, look);
+  // 223 The template's own colour first and by default (a project from look D starts in D's colour).
+  const colour = chosen ? templateColour(chosen) : lookColour(demo, null);
   const swatches = swatchesFor(colour);
   const colourNames: Record<string, string> = {
     "#1F5C4A": t("start.colours.forest"),
@@ -49,11 +52,15 @@ export default async function MakePage({ params, searchParams }: PageProps<"/sta
     "#B8913A": t("start.colours.gold"),
   };
   return (
-    <PickerShell step={3} back={<BackLink href={pickerPath({ demo, adding, look })} label={brand.appName} />}>
+    <PickerShell step={3} back={<BackLink href={chosen ? templatePath(chosen, { adding }) : pickerPath({ demo, adding })} label={name} />}>
       <MakeForm
-        demo={{ slug: slugOf(demo), name: brand.appName, colour, product }}
-        screen={lookShot?.src ?? demoScreens(text, demo)[0]!.src}
-        look={look ? { id: look, words: t("start.lookOf", { look: lookShot!.name ? `${lookShot!.label} · ${lookShot!.name}` : lookShot!.label }) } : null}
+        demo={{ slug: slugOf(demo), name, colour, product }}
+        screen={chosen ? templateShot(chosen) : demoScreens(text, demo)[0]!.src}
+        template={
+          chosen && words
+            ? { ...(chosen.look ? { field: "look", value: chosen.look } : { field: "template", value: chosen.id }), words: words.label ? t("start.lookOf", { look: `${words.label} · ${words.name}` }) : t("start.templateOf", { template: words.name }) }
+            : null
+        }
         swatches={swatches.map((hex, i) => ({ hex, name: i === 0 ? t("start.colours.demo") : (colourNames[hex] ?? hex) }))}
         maxName={DEMO_NAME_MAX}
         error={error ? t(`start.errors.${error}` as DashKey) : null}

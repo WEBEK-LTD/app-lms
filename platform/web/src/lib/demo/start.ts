@@ -19,7 +19,9 @@ import { appWords } from "../studio/app-words";
 import { isStudioDemo, demoKind, type DemoId } from "./constants";
 import { DEMO_BRANDS } from "./content";
 import { demoItems, studioDemoTemplate } from "./picker";
+import { isDemoItself, startTemplateOf, startTemplates, templateInfo } from "./start-templates";
 import type { SignatureLook } from "../studio/demo-designs/signature";
+import type { DashKey } from "@/i18n/dashboard";
 import { pushSetupForNewApp } from "../firebase/env";
 
 /**
@@ -43,6 +45,8 @@ export interface DemoStart {
   iconAssetId: string | null;
   /** 130 A Studio demo's Signature look to start from (its whole app in that look); missing, the demo itself (223 its main look: C where it has one, else A). */
   look?: SignatureLook;
+  /** 295 Or a template shown with the demo that isn't one of its looks (the showroom's Raya, the clothes shop's Maarad). */
+  template?: string;
 }
 
 export interface DemoMaker {
@@ -87,8 +91,24 @@ export function startedFromDemo(app: Pick<App, "hostedSettings">): DemoId | null
   return demo && demo in DEMO_BRANDS ? (demo as DemoId) : null;
 }
 
+/** What the app started from is called ("From Lujain · change"): the demo's app, or 295 the template's own name when it isn't the demo's ("Maarad"), in the dashboard's language. */
+export function startedFromName(app: Pick<App, "hostedSettings">, t: (key: DashKey) => string): string | null {
+  const demo = startedFromDemo(app);
+  if (!demo) return null;
+  const template = ownTemplate(startTemplates(demo).find((x) => x.id === firstStepsOf(app)?.template));
+  return template ? t(`studio.tpl_${template}` as DashKey) : DEMO_BRANDS[demo].appName;
+}
+
+/** 295 A template's id when it goes by its own name: neither the demo itself nor one of its looks. */
+function ownTemplate(t: ReturnType<typeof startTemplateOf> | undefined): string | null {
+  return t && !t.look && !isDemoItself(t) ? t.id : null;
+}
+
 export async function makeFromDemo(store: DataStore, maker: DemoMaker, input: DemoStart, now: Date): Promise<DemoMade> {
-  const steps: FirstSteps = { demo: input.demo, startedAt: now.toISOString(), done: [], hiddenAt: null };
+  const chosen = startTemplateOf(input.demo, input);
+  // 295 A template of its own (Maarad) brings its own entries and words, not the demo's.
+  const template = ownTemplate(chosen);
+  const steps: FirstSteps = { demo: input.demo, ...(template ? { template } : {}), startedAt: now.toISOString(), done: [], hiddenAt: null };
   const brand = DEMO_BRANDS[input.demo];
   // What the owner chose, and their first steps; the branding is done when the icon is made.
   const own: Partial<App> = {
@@ -113,11 +133,11 @@ export async function makeFromDemo(store: DataStore, maker: DemoMaker, input: De
         name: input.name,
         kind: demoKind(input.demo),
         source: "catalog",
-        template: studioDemoTemplate(input.demo, input.look),
+        template: template ? templateInfo({ id: template }) : studioDemoTemplate(input.demo, input.look),
         words: appWords(lang, input.name),
         lang,
         languages,
-        fromDemo: input.demo,
+        fromDemo: template ? null : input.demo,
         // The owner's colour in the pages the template draws, not the demo's.
         extra: { primaryColor: input.colour, splashColor: brand.splashColor, logoAssetId: input.logoAssetId, ...(input.iconAssetId ? { brandingDoneAt: now } : {}) },
       },
