@@ -536,6 +536,17 @@ test("92.9 the agency chooses its ready address and asks for its domain; our tea
   await forged.context().close();
 });
 
+test("297.2 the agency's panel says in its own menu that a page isn't there", async () => {
+  for (const path of ["/agency/nope", "/agency/clients/nope/deeper"]) {
+    expect((await own.goto(path))?.status(), path).toBe(404);
+    await expect(own.getByRole("heading", { level: 1, name: "This page isn't here" }), path).toBeVisible();
+    await expect(own.getByRole("navigation").getByRole("link", { name: "Your brand" }), path).toBeVisible();
+    await expect(own.getByRole("contentinfo"), path).toHaveCount(0);
+  }
+  await own.getByRole("link", { name: "Back to the overview" }).click();
+  await expect(own).toHaveURL(/\/agency$/);
+});
+
 test("92.14 at its agency's address the client sets its password and works on its app, with the app's preview, and no page leads it to Yallapp", async ({ browser }) => {
   test.setTimeout(180_000);
   const atAgency = { ...extraHTTPHeaders, "x-yallapp-host": `nile-${suffix}.clients.e2e.test`, "x-yallapp-proxy-secret": E2E.proxySecret };
@@ -584,9 +595,18 @@ test("92.14 at its agency's address the client sets its password and works on it
     expect(await linksToUs(), page).toEqual([]);
   }
   expect(sentAway).toEqual([]);
-  // Our website isn't at this address: signed in, its pages lead back to the dashboard.
-  await client.goto("/docs/google-play");
-  await expect(client).toHaveURL(/\/dashboard$/);
+  // 297.2 A page that isn't there is said in the same frames, in the agency's name: our website's "page not found" says ours.
+  for (const path of ["/dashboard/nope", "/studio/nope", "/start/nope/deeper"]) {
+    expect((await client.goto(path))?.status(), path).toBe(404);
+    await expect(client.getByRole("heading", { level: 1, name: "This page isn't here" }), path).toBeVisible();
+    await expect(client, path).toHaveTitle(/Nile Apps/);
+    expect(await client.locator("body").innerText(), path).not.toMatch(/yallapp/i);
+  }
+  // Our website isn't at this address, nor anything below signing in: signed in, they lead back to the dashboard.
+  for (const path of ["/docs/google-play", "/sign-in/nope", "/pending/nope", "/ar/dashboard/nope"]) {
+    await client.goto(path);
+    await expect(client, path).toHaveURL(/\/dashboard$/);
+  }
   await client.context().close();
 });
 
