@@ -63,18 +63,19 @@ const PAGES: Record<MarketingPage, (lang: L) => Promise<ReactNode>> = {
  * Each page's HTML with nothing published, as it was before this part (the same mocks and day: the plans as
  * Yallapp ships them; then with every period and lifetime, below). A later change to a page's own content
  * changes these on purpose: print the new ones then.
+ * 292 Taken again on 24 December 2026: the company under the footer is their only change.
  */
 const BEFORE: Record<string, Record<L, string>> = {
-  pricing: { en: "fcd01d9aaf3815512cd372f60703c341a31886f899f5330f8baf9c095c54f9a1", ar: "67ac3ca1e0ed4b19e0c56088d7610542c10dadfbd757548c824ecf6a5729fb1a", tr: "10edcc4d8bd243a9627a9e1275b8f4e2e0d358fb63b534be5fff9e9e5bc426d7" },
-  features: { en: "853840d796fada48a8a1eca20a38e6ea66402bc871b008f18c9b6f1bd58c9858", ar: "d4c0ebecea9f67f310a87d55d12aa86b4797851733d1cbfff6578ff33647d355", tr: "37c16594f3133159f1fb201ed2c24567834148afcb038bdbbc1323d9ce307171" },
-  "how-it-works": { en: "213a160eb6f671c3e76aed08aae12b324520d623ff1be84e01dd1a7028b397ef", ar: "2cb2399914318de5170ee90e8773966bc053654c200da68d5b0d4bc72a932b6d", tr: "d1af7e6f70fbd09307442cae4a135b24c3e555dfae0c442c67509b7808b457b7" },
-  integrations: { en: "ccd0bc3e6256df141f52849d54964522bb5687d204f0b190377d516258fa5d19", ar: "29b1767db1b9981246d54a751fe28f21a29f0b7cb828c9468bcf67f09d2544f2", tr: "63fd95d0b73184bdd49a7830e24b51a1d685bee74364effb328662d30e5016d7" },
-  contact: { en: "c24cec8a51faecbaaac1896d1e5b3e1be8b7eee3b330c5e1e05e2cd7b46e9d1c", ar: "8746e125258d0af59a1efa03a51d4a0788869d0c2bfee8f574ca7730ef4901ae", tr: "f1cc1af3c13b743ce8c7fa4da5f07339da5acff28fe20381dc7dd53bedfe900f" },
-  faq: { en: "f8b807eb8e40c3987b2998af485acb7a21496dc3f1e9c2541f83187ac77068f8", ar: "3d4c622eca84802e3a57b2ff61bf76677e21f14c8b48e50c6b488ec55e2c8759", tr: "45596dda7113b5bfba5cf0d95f6478f4c575b6c1540f266349a67f888f48c2ea" },
+  pricing: { en: "77b2e3103ef1e3e86e9992674c45e514f510e4184e0a3884840bd030588852d9", ar: "d272c79cd0ba6042c7e86745d7ab907b486f2b1b625e656823859c139e851944", tr: "5b52b3968266c0a37132e7c11e4d04b5eaac717d2765dcf7213fbe7810339215" },
+  features: { en: "b700f5018354baf0cdce82ad5e495f552fdcd9228de7fdeb239e9422bc927473", ar: "41f2ddfd1613b49ee4ed8d2e3e0d8c63eeb821226b844aa9b3a5f11788937089", tr: "5495486fa8610074a52cc3bf278d5a47b6ab8bb0f533f986cbdba37df2e2c0a9" },
+  "how-it-works": { en: "2094da1e28c6c37e7e33e85aa411eeb35c3d737d9a2f2957c7a381e246e0fe28", ar: "5caa39128c7619d2fb0824ddb41f64d8b9aaf538bf457fb03e5112caf0145da9", tr: "2816e133bb7d8386bbbbb253393c8fce55786fdf6cb0bae0fd552d918eaac58f" },
+  integrations: { en: "c12c41410c28b261af5c460ce123242c317c6df6d3cbd399c1f65a0fe0bbdc17", ar: "b16f4e4ff3ee024ce32f92e3d8147da25e0c6f1967f0c08c0a1a2746c5b7d039", tr: "967b3f2067990118a30e4fbfb914af14e561a605dd540d37c7323572ecdfac7a" },
+  contact: { en: "3c3389111c8c653039bc25db9d5e8b02d854765f6760c8642ae06cfe38c188a2", ar: "f26ff510f8ed6eb4353495628118acdd91df197559a0eb192ea0f955e9052535", tr: "c7bf7c833a22e72316f46876b0343f60685c9ed82b982a3e4b517cfbfb6e5d50" },
+  faq: { en: "361f2602dd4c44881560727ae7535120ba8248cefccf736bcbdb14529d42825d", ar: "13e399a2b01db766435efa7319e7cb9e0c95598a448ed28e01ab0201555b03c3", tr: "582f6cd1b3aacf959001538298cb1eec79406bad185d228f8d202080d3b228a8" },
   // The pricing page with every period and lifetime on sale (`?period=` none, 12 and lifetime).
-  "periods-": { en: "1375ce0198fed9afd0a2051fec1323359ecb63844083dd14ea810e10a4e34932", ar: "399f59bc6463d9f318761421a903859753de1df715e478e7166884134d55adc7", tr: "56a978ed20c39521dab00b14292a48495fd79ce9af5feb0edbc487713a8bb607" },
-  "periods-12": { en: "f6d0f27e2c741d585809bdcdf5b006dd5e2685310fb73b4287cbe9f46dc3eac0", ar: "eaaa0d6521e1d808dad693ed2550744590b9b58f1abb9df6b6b9ff49514d2d85", tr: "1be25cd6a1c40704166feecc9ecd10eb78e18e2531875129d603e0e459dc11c9" },
-  "periods-lifetime": { en: "3e37aee3fcd0f364109d40b78d632159d0d889b10804f3cbab3ba7ab644561c4", ar: "3a0eb8cf05581177ef7eb09f4f1115e0134df4bfa6bb064a07c3649e2799918a", tr: "e9e5b4188e2ea4c91e9b67e2729104663af55d6c4f6eb24275446c514630b8bf" },
+  "periods-": { en: "16ca5eb3b59d3e5e8e5d0f4022a1ae07437423742e0f8ce7702fe9d4f45398cd", ar: "f1f45e4a16f329d8e629350d2185a274a6e97a2bf0f43c8ed34baeb2b3d0c833", tr: "c8df0307c87bced159c72c6ddbd4585adf785d26b1292d339882c2dcb7540f35" },
+  "periods-12": { en: "88cea4d4e3bd31049be5671b9b00467c827e3b50c61bbc5c392c4a3881425a51", ar: "db9dabd4837bd3723f266009e059315aa3c54b54b7876de0e9a684615487e784", tr: "e402939b032bc06e486ee1223df12fd0f3babaa98245961a1eb3a171edb15c72" },
+  "periods-lifetime": { en: "11ac7f1e82de53671598d43a553ffb869b123bc8bca0588ec163abd4e0d81aba", ar: "7ece8d3482b00cb3681db9f1d0093a747044ef1df4ea6c8bd41df406bd208154", tr: "d20c7ef6c38e99d4fb905a530dce2e96ec4af5575f507836f3dc0439f7de1f4b" },
 };
 
 /** Plans with every period and lifetime, typed as the team would in Admin › Plans (none of them Yallapp's prices). */
