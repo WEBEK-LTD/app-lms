@@ -15,12 +15,12 @@ import { countryOptions } from "@/lib/account/country";
 import { contextCan, getClientContext } from "@/lib/auth/session";
 import { getVisitorContact } from "@/lib/contact";
 import { getStore } from "@/lib/data";
-import { browserWords, ourText } from "@/lib/dashboard-lang";
+import { browserWords, unbrandedText } from "@/lib/dashboard-lang";
 import { JoinForm } from "./form";
 import "@/components/studio-market/market.css";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: `${(await ourText()).t("studioMarket.joinTitle")} · Yallapp`, robots: { index: false } }; // i18n-ok: the brand
+  return { title: `${(await unbrandedText()).t("studioMarket.joinTitle")} · Yallapp`, robots: { index: false } }; // i18n-ok: the brand
 }
 export const dynamic = "force-dynamic";
 
@@ -32,7 +32,7 @@ export const dynamic = "force-dynamic";
  */
 export default async function JoinPage({ searchParams }: PageProps<"/designer/join">) {
   const context = await getClientContext();
-  const text = await ourText();
+  const text = await unbrandedText();
   const { t, lang, dir } = text;
   const params = await searchParams;
   const designer = context ? await (await getStore()).getTemplateDesignerByClient(context.client.id) : null;

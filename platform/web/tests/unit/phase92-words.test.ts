@@ -288,21 +288,27 @@ describe("92.14 where the words are taken from", () => {
   /** The dashboard's keys a file names, with the ones it makes from a part ("overview.stage" + …) left out. */
   const keysIn = (path: string): string[] => [...source(path).matchAll(/["'`]([a-zA-Z]+(?:\.[A-Za-z0-9_]+)+)["'`]/g)].map((m) => m[1]!).filter((key) => texts("en").has(key));
 
-  it("a server action or a download never loads the account again for them", () => {
-    // React remembers the account for a page only: there `dashboardText()` would ask the database for all of it once more.
-    const asking = [...files("src/app/actions"), ...files("src/app/api")].filter((path) => /\bdashboardText\(\)/.test(source(path)));
-    expect(asking).toEqual([]);
-  });
-
-  it("the agency's own panel and the designers' area name us only in texts that stay ours", () => {
-    // Their layouts and the designers' way in use `ourText()`, never an agency's words.
-    const pages = [...files("src/app/agency"), ...files("src/app/designer")].filter((path) => /\bdashboardText\(\)/.test(source(path)));
-    expect(pages.length).toBeGreaterThan(10);
-    const changed = pages.flatMap((path) =>
+  /** The files that take them from `dashboardText()`, with each text of theirs that a brand would change. */
+  function changedIn(...areas: string[]): { read: number; changed: string[] } {
+    const paths = areas.flatMap((area) => files(area)).filter((path) => /\bdashboardText\(\)/.test(source(path)));
+    const changed = paths.flatMap((path) =>
       keysIn(path)
         .filter((key) => LANGS.some((lang) => texts(lang).get(key) !== texts(lang, byEmail("Acme")).get(key)))
         .map((key) => `${relative("src/app", path)} ${key}`),
     );
+    return { read: paths.length, changed };
+  }
+
+  it("server actions and downloads, whose words are in our name, use no text that says it", () => {
+    const { read, changed } = changedIn("src/app/actions", "src/app/api");
+    expect(read).toBeGreaterThan(10);
+    expect(changed).toEqual([]);
+  });
+
+  it("the agency's own panel and the designers' area name us only in texts that stay ours", () => {
+    // Their layouts and the designers' way in use `unbrandedText()`, never an agency's words.
+    const { read, changed } = changedIn("src/app/agency", "src/app/designer");
+    expect(read).toBeGreaterThan(10);
     expect(changed).toEqual([]);
   });
 

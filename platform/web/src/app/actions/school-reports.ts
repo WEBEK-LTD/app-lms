@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { recordStaffChange } from "@/lib/admin/audit";
 import { clientFor, mayUseDashboard, type ClientContext } from "@/lib/auth/session";
-import { ourText } from "@/lib/dashboard-lang";
+import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import type { App, SchoolReportKind } from "@/lib/data/types";
 import { SCHOOL_REPORT_KINDS } from "@/lib/data/types";
@@ -276,7 +276,7 @@ export async function addSuggestedTemplateAction(formData: FormData): Promise<vo
   const kind = String(formData.get("kind") ?? "") as SchoolReportKind;
   if (!SCHOOL_REPORT_KINDS.includes(kind)) return;
   if ((await store.listSchoolReportTemplates(context.app.id)).length >= REPORT_LIMITS.templates) return;
-  const { t } = await ourText();
+  const { t } = await dashboardText();
   const words =
     kind === "student"
       ? { name: t("reports.suggestedStudent"), labels: [t("reports.fieldLevel"), t("reports.fieldBehaviour"), t("reports.fieldAttendance"), t("reports.fieldStrengths"), t("reports.fieldNext")] }

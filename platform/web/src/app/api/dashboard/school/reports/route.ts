@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { contextCan, getClientContext, mayUseDashboard } from "@/lib/auth/session";
-import { ourText } from "@/lib/dashboard-lang";
+import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import { appUrl } from "@/lib/env";
 import { classGradebook, gradebookCsv, reportPeriod } from "@/lib/school/report-cards";
@@ -27,7 +27,7 @@ export async function GET(request: Request): Promise<Response> {
   const book = await classGradebook(store, app, klass.id, period);
   const name = klass.name.normalize("NFKD").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60).toLowerCase() || "class";
   // A byte order mark, so spreadsheets read names in any language correctly.
-  return new Response(`﻿${gradebookCsv(book, (await ourText()).k)}`, {
+  return new Response(`﻿${gradebookCsv(book, (await dashboardText()).k)}`, {
     headers: {
       "content-type": "text/csv; charset=utf-8",
       "content-disposition": `attachment; filename="grades-${name}-${period.from}-${period.to}.csv"`,

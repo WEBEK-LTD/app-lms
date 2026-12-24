@@ -10,7 +10,7 @@ import { inMainLanguage } from "@/lib/pages/builtin";
 import { STUDIO_ONLY_KINDS, isStudioProject, studioPathFor } from "@/lib/studio/section";
 import { applyProjectTemplate, leaveProjectTemplate, projectTemplateOf } from "@/lib/studio/project-templates";
 import { appWords } from "@/lib/studio/app-words";
-import { dashboardLang } from "@/lib/dashboard-lang";
+import { dashboardText } from "@/lib/dashboard-lang";
 import { checkApi, type ApiCheckResult } from "@/lib/app/api-check";
 import { listingLanguages, parseListingExtras } from "@/lib/app/listing-languages";
 import { versionSettingsProblems } from "@/lib/app/version-policy";
@@ -657,7 +657,7 @@ export async function saveBrandingAction(_: FormState, formData: FormData): Prom
   // 258 Or the same one again, when the owner asks for it (its pages and screens as new).
   if (project && (project.id !== context.app.design || formData.get("reapply") === "1")) {
     // 132.40 In the project's main language when Studio has words in it, else the dashboard's.
-    const lang = wordsLangOf((await store.getAppLayout(context.app.id))?.draft.languages, await dashboardLang());
+    const lang = wordsLangOf((await store.getAppLayout(context.app.id))?.draft.languages, (await dashboardText()).lang);
     const app = { ...context.app, ...patch };
     const words = { w: appWords(lang, app.appName ?? ""), lang };
     const saved = await applyProjectTemplate(store, app, project, now, words, { mode, look: { template: parsed.data.template, ...lookFont(parsed.data.font) } });

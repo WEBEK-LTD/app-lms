@@ -11,7 +11,7 @@ import { authenticate } from "@/lib/auth/accounts";
 import { hashPassword } from "@/lib/auth/password";
 import { actorOf, chooseBusiness, clientFor, getCurrentUser, mayUseDashboard, requestIp, type ClientContext } from "@/lib/auth/session";
 import { afterPassword } from "@/lib/auth/sign-in";
-import { dashboardLang } from "@/lib/dashboard-lang";
+import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import { DuplicateEmailError } from "@/lib/data/store";
 import { sendTemplate } from "@/lib/email/send";
@@ -67,7 +67,7 @@ export interface InviteState extends FormState {
 
 export async function inviteMemberAction(_: InviteState, formData: FormData): Promise<InviteState> {
   const context = await requireTeamOwner();
-  const lang = await dashboardLang();
+  const { lang } = await dashboardText();
   const store = await getStore();
   const values = { name: String(formData.get("name") ?? ""), email: String(formData.get("email") ?? "") };
   const result = await inviteMember(

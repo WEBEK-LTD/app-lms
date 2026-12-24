@@ -8,12 +8,12 @@ import type { DashKey } from "@/i18n/dashboard";
 import { localePath } from "@/i18n/paths";
 import { clientBrand } from "@/lib/agencies/brand";
 import { getStore } from "@/lib/data";
-import { browserWords, dashboardLang, dashboardTextFor, ourText } from "@/lib/dashboard-lang";
+import { browserWords, dashboardLang, dashboardTextFor, unbrandedText } from "@/lib/dashboard-lang";
 import { businessName, invitationForToken } from "@/lib/team/service";
 import { JoinForm } from "./form";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await ourText()).t("team.join.metaTitle"), robots: { index: false } };
+  return { title: (await unbrandedText()).t("team.join.metaTitle"), robots: { index: false } };
 }
 
 /**

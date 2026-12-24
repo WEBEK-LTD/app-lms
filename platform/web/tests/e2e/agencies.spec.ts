@@ -37,6 +37,64 @@ async function mailsTo(email: string): Promise<SentMail[]> {
   return mails.filter((m) => m.to === email).sort((a, b) => a.sentAt.localeCompare(b.sentAt));
 }
 
+/** Every page of a client's dashboard, Studio and "choose your app" with an address of its own, read from the code: a new page is covered as it comes. */
+async function clientPages(): Promise<string[]> {
+  const pages: string[] = [];
+  for (const area of ["dashboard", "studio", "start"]) {
+    for (const file of await readdir(path.resolve("src/app", area), { recursive: true })) {
+      const route = path.posix.join("/", area, file.split(path.sep).join("/"));
+      if (route.endsWith("/page.tsx") && !route.includes("[")) pages.push(route.slice(0, -"/page.tsx".length).replace(/\/\([^)]+\)/g, ""));
+    }
+  }
+  return pages.sort();
+}
+
+/** Our own products as people find them outside the dashboard, in its three languages: the only names of ours that a branded page may say. */
+const OUR_PRODUCTS = [
+  "Yallapp (?:Business|Courier|plugin|API)|the Yallapp (?:box|app)\\b|› Yallapp",
+  "(?:إضافة|بلاجين|صندوق|API بتاع) Yallapp|تطبيق Yallapp من لوحة",
+  "Yallapp (?:eklentisi|kutusu|uygulaması)",
+].join("|");
+
+/**
+ * What the client reads on each page as the server sends it (its texts, title,
+ * and the words of its fields, pictures and buttons), with our name in it:
+ * "/dashboard/team: Sign in to Yallapp". Asked for by the signed-in page
+ * itself, four at a time; a page that sends them elsewhere is read once.
+ */
+async function sayingYallapp(page: Page, pages: string[]): Promise<{ read: string[]; named: string[] }> {
+  return page.evaluate(
+    async ({ pages, ours }) => {
+      const waiting = [...pages];
+      const read = new Set<string>();
+      const named: string[] = [];
+      const next = async (): Promise<void> => {
+        const path = waiting.shift();
+        if (!path) return;
+        const response = await fetch(path, { headers: { accept: "text/html" } });
+        const at = new URL(response.url).pathname;
+        if (response.status !== 200) named.push(`${path}: answered ${response.status}`);
+        else if (!read.has(at)) {
+          read.add(at);
+          const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+          for (const part of doc.querySelectorAll("script, style, template")) part.remove();
+          const texts = [doc.title];
+          const walk = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+          while (walk.nextNode()) texts.push(walk.currentNode.nodeValue ?? "");
+          for (const part of doc.querySelectorAll("[alt], [title], [placeholder], [aria-label], [value]")) {
+            for (const name of ["alt", "title", "placeholder", "aria-label", "value"]) texts.push(part.getAttribute(name) ?? "");
+          }
+          for (const text of texts) if (/Yallapp/.test(text.replace(new RegExp(ours, "g"), ""))) named.push(`${at}: ${text.trim()}`);
+        }
+        return next();
+      };
+      await Promise.all([next(), next(), next(), next()]);
+      return { read: [...read].sort(), named: [...new Set(named)].sort() };
+    },
+    { pages, ours: OUR_PRODUCTS },
+  );
+}
+
 async function freshPage(browser: Browser): Promise<Page> {
   return (await browser.newContext({ extraHTTPHeaders })).newPage();
 }
@@ -278,6 +336,50 @@ test("92.8 the agency sets its brand (white label is part of Gold), and its clie
   await expect(own).toHaveURL(/\/dashboard\/setup/);
   await expect(own).toHaveTitle(/· Nile Apps$/);
   await own.locator("[data-working-as-agency]").getByRole("button", { name: "Back to your agency" }).click();
+  await expect(own).toHaveURL(/\/agency$/);
+});
+
+test("92.14 every page its client opens says the agency's name where it said ours, in the three languages", async () => {
+  test.setTimeout(420_000);
+  await own.goto("/agency/clients");
+  await own.getByRole("button", { name: `Open ${customer.name}'s dashboard` }).click();
+  await expect(own).toHaveURL(/\/dashboard$/);
+  const pages = await clientPages();
+  // The app editor's pages, with the client's store open.
+  const editor = await sayingYallapp(own, pages);
+  expect(editor.read.length).toBeGreaterThan(40);
+  expect(editor.read).toContain("/dashboard/license");
+  expect(editor.named).toEqual([]);
+
+  // Studio's, with a project of its own: its start, its editor and its pages.
+  await own.goto("/start?new=1&for=studio");
+  await expect(own.locator('[data-brand="agency"]')).toContainText("Nile Apps");
+  await own.locator('[data-section="studio"] a[data-demo="rides"]').click();
+  await own.getByRole("link", { name: "Start with this app" }).click();
+  await own.getByLabel("Your app's name").fill("Cairo Rides");
+  await own.getByRole("button", { name: "Create my app" }).click();
+  await expect(own).toHaveURL(/\/studio\/editor\?from=demo$/);
+  await expect(own.locator('[data-brand="agency"]').first()).toContainText("Nile Apps");
+  const studioPages = await sayingYallapp(own, pages);
+  expect(studioPages.read.length).toBeGreaterThan(40);
+  expect(studioPages.named).toEqual([]);
+
+  // In Arabic and Turkish, the pages whose texts name us most.
+  const most = ["/studio", "/studio/editor", "/studio/project/setup", "/studio/project/publishing", "/studio/project/license", "/studio/project/builds", "/studio/project/notifications", "/studio/project/app-sign-in", "/studio/project/payments", "/studio/team", "/studio/account", "/start?new=1"];
+  for (const [language, updates] of [
+    ["العربية", "مستجدات Nile Apps"],
+    ["Türkçe", "Nile Apps'tan haberler"],
+  ] as const) {
+    await own.goto("/studio/account");
+    await own.locator("[data-dashboard-languages]").getByRole("button", { name: language }).click();
+    // The name joined to its sentence as the language joins it.
+    await expect(own.locator('[data-studio-account] a[href="/studio/project/announcements"]')).toContainText(updates);
+    expect((await sayingYallapp(own, most)).named, language).toEqual([]);
+  }
+  await own.goto("/studio/account");
+  await own.locator("[data-dashboard-languages]").getByRole("button", { name: "English" }).click();
+  await expect(own.locator('html[lang="en"]')).toBeAttached();
+  await own.locator("[data-working-as-agency]").getByRole("button").click();
   await expect(own).toHaveURL(/\/agency$/);
 });
 

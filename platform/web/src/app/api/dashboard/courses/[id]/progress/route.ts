@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { contextCan, getClientContext, mayUseDashboard } from "@/lib/auth/session";
 import { courseReport, courseReportCsv } from "@/lib/courses/report";
 import { courseSetup } from "@/lib/courses/setup";
-import { ourText } from "@/lib/dashboard-lang";
+import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import { appUrl } from "@/lib/env";
 
@@ -24,7 +24,7 @@ export async function GET(_: Request, { params }: RouteContext<"/api/dashboard/c
   const rows = await courseReport(await getStore(), app, course);
   const name = course.title.normalize("NFKD").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60).toLowerCase() || "course";
   // A byte order mark, so spreadsheets read names in any language correctly.
-  return new Response(`﻿${courseReportCsv(course, rows, (await ourText()).k)}`, {
+  return new Response(`﻿${courseReportCsv(course, rows, (await dashboardText()).k)}`, {
     headers: {
       "content-type": "text/csv; charset=utf-8",
       "content-disposition": `attachment; filename="students-${name}.csv"`,

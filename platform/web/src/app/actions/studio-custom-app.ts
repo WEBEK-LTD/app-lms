@@ -14,7 +14,7 @@ import { checkLook, editorOf, lookImageFolder, lookImageKey, lookImageNames, loo
 import { getStore } from "@/lib/data";
 import type { FormState } from "@/lib/forms";
 import { imageSize, imageType } from "@/lib/images";
-import { ourText } from "@/lib/dashboard-lang";
+import { dashboardText } from "@/lib/dashboard-lang";
 
 /**
  * 257 Studio for an app built from a custom app: the client's changes to the
@@ -47,7 +47,7 @@ async function clientApp(): Promise<{ ok: true; context: ClientContext; app: App
   const app = context.app;
   const store = await getStore();
   const customApp = await customAppOf(store, app);
-  if (!customApp) return { ok: false, state: { message: (await ourText()).t("customLook.errNoCustomApp") } };
+  if (!customApp) return { ok: false, state: { message: (await dashboardText()).t("customLook.errNoCustomApp") } };
   return { ok: true, context, app, store, customApp };
 }
 
@@ -56,7 +56,7 @@ export async function saveCustomAppLookAction(_: FormState, formData: FormData):
   const found = await clientApp();
   if (!found.ok) return found.state;
   const { context, app, store, customApp } = found;
-  const { t } = await ourText();
+  const { t } = await dashboardText();
   let input: Record<string, unknown> = {};
   try {
     const parsed = JSON.parse(String(formData.get("values") ?? "{}"));
@@ -109,7 +109,7 @@ export async function uploadCustomAppLogoAction(_: FormState, formData: FormData
   const found = await clientApp();
   if (!found.ok) return found.state;
   const { app, store, customApp } = found;
-  const { t } = await ourText();
+  const { t } = await dashboardText();
   const file = formData.get("image");
   if (!(file instanceof File) || file.size === 0) return { message: t("customLook.errImage") };
   if (file.size > LOGO_BYTES) return { message: t("customLook.errImageSize") };

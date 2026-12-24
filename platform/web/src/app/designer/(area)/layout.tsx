@@ -12,12 +12,12 @@ import { ThemeSwitch } from "@/components/theme-switch";
 import { requireClient } from "@/lib/auth/session";
 import { getVisitorContact } from "@/lib/contact";
 import { getStore } from "@/lib/data";
-import { browserWords, ourText } from "@/lib/dashboard-lang";
+import { browserWords, unbrandedText } from "@/lib/dashboard-lang";
 import { designerChip } from "@/lib/studio-market/catalog";
 import "@/components/studio-market/market.css";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await ourText();
+  const { t } = await unbrandedText();
   return { title: { default: t("studioMarket.designerArea"), template: "%s · Yallapp" }, robots: { index: false } };
 }
 
@@ -33,7 +33,7 @@ export default async function DesignerLayout({ children }: { children: React.Rea
   const store = await getStore();
   const designer = await store.getTemplateDesignerByClient(context.client.id);
   if (!designer) redirect("/designer/join");
-  const text = await ourText();
+  const text = await unbrandedText();
   const { t, lang, dir } = text;
   const contact = await getVisitorContact();
   const me = context.member ?? context.user;

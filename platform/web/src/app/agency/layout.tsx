@@ -9,11 +9,11 @@ import { SignOutButton } from "@/components/sign-out";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { WorkingInAccount } from "@/components/working-in-account";
 import { getVisitorContact } from "@/lib/contact";
-import { browserWords, ourText } from "@/lib/dashboard-lang";
+import { browserWords, unbrandedText } from "@/lib/dashboard-lang";
 import { loadAgencyPage } from "./load";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await ourText();
+  const { t } = await unbrandedText();
   return { title: { default: t("agency.frame"), template: "%s · Yallapp" }, robots: { index: false } };
 }
 
@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * "Your own apps" goes to the agency's own account.
  */
 export default async function AgencyLayout({ children }: { children: React.ReactNode }) {
-  const [{ context, agency, tierName }, contact, text] = await Promise.all([loadAgencyPage(), getVisitorContact(), ourText()]);
+  const [{ context, agency, tierName }, contact, text] = await Promise.all([loadAgencyPage(), getVisitorContact(), unbrandedText()]);
   const { t, lang, dir } = text;
   const me = context.staff ?? context.member ?? context.user;
   const groups: DashboardNavGroup[] = [

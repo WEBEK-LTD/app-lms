@@ -4,7 +4,7 @@ import { Icon } from "@/components/icon";
 import { btn, Notice } from "@/components/ui";
 import { submitJoinAction } from "@/app/actions/joining";
 import type { DashKey } from "@/i18n/dashboard";
-import { ourText } from "@/lib/dashboard-lang";
+import { unbrandedText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import type { ApplicationField } from "@/lib/data/types";
 import { JOIN_DAYS } from "@/lib/market/joining-forms";
@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   // 115.12 The joining forms' links are shared by the owner, never listed.
-  return { title: (await ourText()).t("market.joinTitle"), robots: { index: false, follow: false } };
+  return { title: (await unbrandedText()).t("market.joinTitle"), robots: { index: false, follow: false } };
 }
 
 const field = "input w-full";
@@ -111,7 +111,7 @@ function Question({ q, t }: { q: ApplicationField; t: (key: DashKey) => string }
 /** 115.12 The page a place fills in to join a marketplace, by the link its owner shares. */
 export default async function JoinPage({ params, searchParams }: { params: Promise<{ token: string }>; searchParams: Promise<{ error?: string; sent?: string }> }) {
   const { token } = await params;
-  const { t } = await ourText();
+  const { t } = await unbrandedText();
   const store = await getStore();
   const form = await store.findMarketApplicationFormByToken(token);
   if (!form) notFound();

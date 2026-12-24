@@ -35,14 +35,22 @@ export const dashboardLang = cache(async (): Promise<Lang> => {
 export { bellWords, browserWords, dashboardTextFor, SHORT_DATE, type DashboardText } from "./dashboard-words";
 
 /**
+ * 92.14 Gives the same object twice only while React renders a page: there it
+ * remembers a `cache`'s answer; in a server action or a route handler it
+ * forgets it at once.
+ */
+const kept = cache(() => ({}));
+
+/**
  * The words of a client's page, 92.14 in the name of the client's agency when
  * it is white-labelled (our team and the agency's people working in the
- * account read them as the client does). The client's account, which the page
- * has already asked for, says whose they are: only for a page, since React
- * remembers nothing between two calls in a server action or a route handler,
- * where this would load the account again (`ourText()` there).
+ * account read them as the client does). The account the page has already
+ * loaded says whose client it is. In a server action or a download it would
+ * be loaded a second time, so the words there are in our own name: the texts
+ * they use don't say it, but for the bell's, which take the brand from the
+ * account in hand (app/actions/updates.ts).
  */
-export const dashboardText = cache(async (): Promise<DashboardText> => dashboardTextFor(await dashboardLang(), await currentBrand()));
+export const dashboardText = cache(async (): Promise<DashboardText> => dashboardTextFor(await dashboardLang(), kept() === kept() ? await currentBrand() : null));
 
-/** The same words in our own name: for our own pages (the designers', someone who isn't a client yet), and where nothing names us and no account is loaded (server actions, downloads). */
-export const ourText = cache(async (): Promise<DashboardText> => dashboardTextFor(await dashboardLang()));
+/** The same words in our own name on a page that isn't a client's: an agency's own panel, the designers', an invitation. */
+export const unbrandedText = cache(async (): Promise<DashboardText> => dashboardTextFor(await dashboardLang()));

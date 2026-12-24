@@ -13,7 +13,7 @@ import { detectDialect, matchAll, matchOne } from "@/lib/bot/match";
 import { normalizeText } from "@/lib/bot/normalize";
 import { hmacSha256, safeEqual } from "@/lib/crypto/tokens";
 import { getStore } from "@/lib/data";
-import { dashboardLang } from "@/lib/dashboard-lang";
+import { dashboardText } from "@/lib/dashboard-lang";
 import { appPlan } from "@/lib/entitlements";
 import { sessionSecret } from "@/lib/env";
 import { hitRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
@@ -85,7 +85,7 @@ export async function botUnderstandAction(step: string, typed: string): Promise<
     reply = found.kind === "none" ? { ...NONE, dialect } : { kind: found.kind, intents: found.kind === "sure" ? [found.intent] : found.intents, negated: [], dialect, ticket: null };
   }
   if (reply.kind !== "none") return reply;
-  const lang = await dashboardLang();
+  const { lang } = await dashboardText();
   const id = await store.addBotUnmatched({
     step,
     text,
@@ -136,7 +136,7 @@ export async function botCreateAction(answers: unknown): Promise<{ error: BotCre
     if (!asset || asset.clientId !== context.client.id || asset.kind !== "logo") return { error: "logo" };
   }
   const now = new Date();
-  const lang = await dashboardLang();
+  const { lang } = await dashboardText();
   let open: string;
   try {
     const made = await makeFromAnswers(

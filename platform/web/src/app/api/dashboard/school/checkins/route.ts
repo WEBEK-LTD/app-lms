@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { contextCan, getClientContext, mayUseDashboard } from "@/lib/auth/session";
-import { ourText } from "@/lib/dashboard-lang";
+import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import { appUrl } from "@/lib/env";
 import { isCheckinRole, monthCsv, monthReport } from "@/lib/school/checkin";
@@ -31,7 +31,7 @@ export async function GET(request: Request): Promise<Response> {
   const csv = monthCsv(
     report.rows,
     (r) => (r.role === "student" ? (r.person.classId ? (className.get(r.person.classId) ?? "") : "") : [r.person.jobTitle, r.person.department].filter(Boolean).join(" · ")),
-    (await ourText()).k,
+    (await dashboardText()).k,
   );
   // A byte order mark, so spreadsheets read names in any language correctly.
   return new Response(`﻿${csv}`, {
