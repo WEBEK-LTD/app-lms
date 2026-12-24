@@ -47,6 +47,12 @@ describe("92.13 the announcement form while some agencies' clients aren't contac
       id: "a0000000-0000-4000-8000-000000009213",
       title: "News",
       body: "Text.",
+      severity: "info",
+      showAsBanner: false,
+      titleAr: null,
+      bodyAr: null,
+      titleTr: null,
+      bodyTr: null,
       linkUrl: null,
       linkLabel: null,
       audience: { kind: "all" },
@@ -58,8 +64,6 @@ describe("92.13 the announcement form while some agencies' clients aren't contac
       emailedAt: null,
       emailedCount: 0,
       kind,
-      banner: false,
-      translations: null,
     });
   const saved = () => AnnouncementPage({ params: Promise.resolve({ id: "a0000000-0000-4000-8000-000000009213" }), searchParams: Promise.resolve({}) } as never);
 

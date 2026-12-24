@@ -324,9 +324,11 @@ export function PlanChooser({
               {way.hint ? <span className="text-[13px] text-muted">{way.hint}</span> : null}
             </fieldset>
           ) : null}
-          <div className="text-ink-4" data-currency-note="">
-            {currency}
-          </div>
+          {plans.some((p) => p.prices.length) ? (
+            <div className="text-ink-4" data-currency-note="">
+              {currency}
+            </div>
+          ) : null}
         </div>
         {way?.needsAddress ? (
           <div className="grid max-w-[660px] gap-4 sm:grid-cols-[180px_1fr]" data-pay-address="">
@@ -339,7 +341,12 @@ export function PlanChooser({
 
       {failed && !plans.some((p) => p.id === failedPlan) ? <FormMessage message={failed} /> : null}
 
-      <ul className="m-0 grid list-none gap-4 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(238px,100%),1fr))]">
+      {plans.length ? null : (
+        <a href={supportUrl} className={`${btn.secondary} min-h-12 w-fit px-5 text-[15px]`}>
+          {t("license.askWhatsapp")}
+        </a>
+      )}
+      <ul className="m-0 grid list-none gap-4 p-0 empty:hidden [grid-template-columns:repeat(auto-fit,minmax(min(238px,100%),1fr))]">
         {plans.map((plan, index) => {
           // 133 The period chosen when the plan has it, else its own main one.
           const price = plan.prices.find((p) => p.key === period) ?? plan.prices.find((p) => p.key === start) ?? plan.prices[0] ?? null;
