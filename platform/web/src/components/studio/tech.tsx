@@ -1,6 +1,7 @@
 import type { Pickable, PickableEntry } from "@/lib/hosted/pages/pickable";
 import type { StudioNode } from "@/lib/pages/types";
 import { APP_WORDS, type AppWordsLang } from "@/lib/studio/app-words";
+import { specCounts } from "@/lib/studio/list-entries";
 import { isSpecKey, specLabel, type SpecKey } from "@/lib/selling/specs";
 
 /**
@@ -105,12 +106,8 @@ export function CompareCanvas({ node, pickable, dark, lang, title, color }: { no
 
 export function SpecFilterCanvas({ node, pickable, dark, lang, title, color }: { node: StudioNode; pickable: Pickable; dark: boolean; lang: string; title: string | null; color?: string }) {
   const key = isSpecKey(node.tech?.spec) ? node.tech.spec : "ram";
-  const counts = new Map<string, number>();
-  for (const e of pickable.items.products ?? []) {
-    const v = e.specs?.find((s) => s.key === key)?.value;
-    if (v) counts.set(v, (counts.get(v) ?? 0) + 1);
-  }
-  const own = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, node.tech?.rows ?? 8);
+  // 295.9 Counted already where the products here aren't all the shop's.
+  const own = (pickable.commerce?.specCounts?.[key] ?? specCounts(pickable.items.products ?? [], key)).slice(0, node.tech?.rows ?? 8);
   const values = own.length ? own : ["[1]", "[2]", "[3]", "[4]"].map((v) => [v, 0] as [string, number]);
   const p = palette(dark, node.tech?.accent ?? color);
   const label = specLabel({ key, label: key }, lang);
