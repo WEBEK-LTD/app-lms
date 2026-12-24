@@ -8,6 +8,7 @@ import type { Plan } from "@/lib/plans";
 import type { PeriodKey } from "@/lib/billing/periods";
 import { keepChoice } from "@/lib/keep-choice";
 import { useDashT, useKnownText } from "./dashboard-i18n";
+import { PaidTo } from "./paid-to";
 import { btn } from "./ui";
 import { PeriodChoice } from "./period-choice";
 
@@ -285,6 +286,7 @@ export function PlanPaymentForm({
       ) : null}
       <span className="text-xs leading-normal text-muted">
         {free ? t("license.couponCovers") : t("license.cardOn", { provider: providerName })}
+        {free ? null : <PaidTo provider={providerName} />}
       </span>
     </form>
   );

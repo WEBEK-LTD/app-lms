@@ -3,6 +3,7 @@
 import { startTransition, useActionState, useState } from "react";
 import { buyAddonAction, checkAddonCouponAction, type AddonCouponState } from "@/app/actions/addons";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
+import { PaidTo } from "@/components/paid-to";
 import { PeriodChoice, type PeriodOption } from "@/components/period-choice";
 import { useDashT, useKnownText } from "@/components/dashboard-i18n";
 import { btn } from "@/components/ui";
@@ -95,7 +96,10 @@ export function AddonBuyForm({ appId, addon, renews, choices, period, provider }
       <SubmitButton className="h-11" pendingText={free ? t("license.activating") : t("license.opening")}>
         {free ? t("addons.addWithCoupon") : renews ? t("addons.payRenew") : t("addons.pay")}
       </SubmitButton>
-      <span className="text-xs leading-normal text-muted">{free ? t("license.couponCovers") : t("license.cardOn", { provider })}</span>
+      <span className="text-xs leading-normal text-muted">
+        {free ? t("license.couponCovers") : t("license.cardOn", { provider })}
+        {free ? null : <PaidTo provider={provider} />}
+      </span>
     </form>
   );
 }

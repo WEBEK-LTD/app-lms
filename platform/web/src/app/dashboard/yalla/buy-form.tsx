@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { buyYallaAction } from "@/app/actions/yalla";
 import { Field, FormMessage, SubmitButton } from "@/components/form";
 import { useDashT } from "@/components/dashboard-i18n";
+import { PaidTo } from "@/components/paid-to";
 import { initialFormState } from "@/lib/forms";
 
 /**
@@ -37,7 +38,10 @@ export function YallaBuyForm({ item, price, charge, provider }: { item: string; 
       <SubmitButton className="h-11" pendingText={t("license.opening")}>
         {t("yalla.pay", { price })}
       </SubmitButton>
-      <span className="text-xs leading-normal text-muted">{t("license.cardOn", { provider })}</span>
+      <span className="text-xs leading-normal text-muted">
+        {t("license.cardOn", { provider })}
+        <PaidTo provider={provider} />
+      </span>
     </form>
   );
 }

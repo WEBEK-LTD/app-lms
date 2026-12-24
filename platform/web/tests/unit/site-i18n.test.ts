@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { DOCS } from "@/content/docs";
 import { PRIVACY, REFUND, TERMS } from "@/content/legal";
 import { LOCALIZED } from "@/content/localized";
-import { formatMessage, getT, LANGS, langCookie, langFromCookie, langOf, messagesFor, PREFIXED_LANGS, translateKnown } from "@/i18n";
+import { getT, LANGS, langCookie, langFromCookie, langOf, messagesFor, PREFIXED_LANGS, translateKnown } from "@/i18n";
 import { en } from "@/i18n/messages/en";
 import { isLocalizedPath, languageAlternates, localePath, splitLangPath, switchLangPath } from "@/i18n/paths";
 import { richTags } from "@/i18n/rich";

@@ -1,8 +1,13 @@
+import { createElement, type ComponentProps } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { CM_PRIVACY } from "@/components/community/site/privacy-words";
+import { DashboardI18n } from "@/components/dashboard-i18n";
+import { PaidTo } from "@/components/paid-to";
 import { PRIVACY, REFUND, TERMS } from "@/content/legal";
 import { LOCALIZED } from "@/content/localized";
-import { LANGS } from "@/i18n/config";
+import { LANGS, type Lang } from "@/i18n/config";
+import { dashboardMessages, knownEnglish } from "@/i18n/dashboard";
 import { COMPANY, companyLine, companyLines, companyNotice, LEGAL_COMPANY, ltrSpans } from "@/lib/company";
 import { LEGAL_KEYS, legalDefault } from "@/lib/content/legal-updates";
 import { EMAIL_TEMPLATES, renderTemplate } from "@/lib/email/templates";
@@ -78,6 +83,21 @@ describe("292 the company that runs Yallapp", () => {
       expect(mail.html, lang).toContain(office);
       expect(mail.html, lang).not.toMatch(/[\u2066\u2069]/);
     }
+  });
+
+  it("is named beside a payment to Yallapp by Stripe or PayPal, not by another provider", () => {
+    const line = (lang: Lang, props: ComponentProps<typeof PaidTo>) => {
+      const shell: ComponentProps<typeof DashboardI18n> = { lang, messages: dashboardMessages(lang), knownEnglish: lang === "en" ? {} : knownEnglish(), children: createElement(PaidTo, props) };
+      return renderToStaticMarkup(createElement(DashboardI18n, shell));
+    };
+    for (const lang of LANGS) {
+      for (const provider of ["Stripe", "PayPal"]) {
+        expect(line(lang, { provider }), `${lang} ${provider}`).toContain(name);
+        expect(line(lang, { provider, say: "media.paidTo" }), `${lang} ${provider}`).toContain(name);
+      }
+      for (const provider of ["iyzico", "Kashier", "Fawaterk"]) expect(line(lang, { provider }), `${lang} ${provider}`).not.toContain(name);
+    }
+    expect(line("en", { provider: "Stripe" })).toContain("The payment goes to YALLAPP LTD, the company that runs Yallapp.");
   });
 
   it("stays out of the search engines' data, which has the city only", () => {
