@@ -7,6 +7,7 @@ import type { IconName } from "@/components/icon-names";
 import type { CoverView, DesignerCard, DesignerChip, TemplateCard } from "@/lib/studio-market/catalog";
 import { formatUsd, ltr, type PriceTag } from "@/lib/studio-market/plans";
 import { safePhotoUrl } from "@/lib/studio-market/photo-url";
+import { titleDir } from "@/lib/studio-market/title-dir";
 import { Countdown } from "./countdown";
 import { TemplatePhone } from "./phone";
 import "./market.css";
@@ -125,6 +126,7 @@ export function Board({ children, className = "", style }: { children: React.Rea
 /** `designerBase`: where the designer's name goes (106.14: their public page /designers/<slug>, in the website's language). */
 export function TemplateCardView({ card, rank, phone = 170, height, pool, base = "/studio/market/t", designerBase = "/designers" }: { card: TemplateCard; rank?: number; phone?: number; height?: number; pool?: string; base?: string; designerBase?: string }) {
   const t = useDashT();
+  const lang = useDashLang();
   const known = useKnownText();
   const kind = card.kinds[0];
   return (
@@ -158,7 +160,7 @@ export function TemplateCardView({ card, rank, phone = 170, height, pool, base =
       </div>
       <div className="mk-card-cap">
         <div className="flex items-baseline justify-between gap-2">
-          <Link href={`${base}/${card.slug}`} dir="auto" className="mk-card-name min-w-0 truncate after:absolute after:inset-0">
+          <Link href={`${base}/${card.slug}`} dir={titleDir(card.title, lang)} className="mk-card-name min-w-0 truncate after:absolute after:inset-0">
             {card.title}
           </Link>
           <span className="mk-muted flex-none text-[13px] font-semibold whitespace-nowrap">{t("studioMarket.applies", { count: card.applies })}</span>

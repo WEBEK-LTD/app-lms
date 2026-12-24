@@ -18,12 +18,13 @@ import { dashboardText } from "@/lib/dashboard-lang";
 import { appUrl, encryptionKey } from "@/lib/env";
 import { pickableContent } from "@/lib/hosted/pages/pickable";
 import { formatList } from "@/i18n";
-import { automaticDiscounts, designerChip, coverView } from "@/lib/studio-market/catalog";
+import { automaticDiscounts, designerChip, coverView, phoneName } from "@/lib/studio-market/catalog";
 import { marketPrice } from "@/lib/studio-market/discounts";
 import { bestValuePlan, knowLines, planChoices, planPrices, priceWords, soonestFlashEnd } from "@/lib/studio-market/listing";
 import { templateFits, templateKinds } from "@/lib/studio-market/kinds";
 import { versionDesign } from "@/lib/studio-market/snapshot";
 import { templateText } from "@/lib/studio-market/templates";
+import { titleDir } from "@/lib/studio-market/title-dir";
 import { sampleEntries } from "@/lib/studio/sample-entries";
 import { RatingLine } from "@/components/studio-market/parts";
 import { safePhotoUrl } from "@/lib/studio-market/photo-url";
@@ -94,7 +95,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps<"
 
   const pageTitle = (p: (typeof file.pages)[number]) => (p.translations?.[lang as "ar"]?.title as string | undefined) || p.title;
   const pages: DemoPage[] = file.pages.flatMap((p) => {
-    const view = coverView(version.cover ? { ...version.cover, page: p.studio } : { page: p.studio, lang: file.languages.default, font: file.look?.font ?? "Cairo", brand: file.look?.primary_color ?? "#0E0D24", accent: file.look?.secondary_color ?? null, tabs: file.look?.tabs ?? [] }, version.languages, lang, text.title);
+    const view = coverView(version.cover ? { ...version.cover, page: p.studio } : { page: p.studio, lang: file.languages.default, font: file.look?.font ?? "Cairo", brand: file.look?.primary_color ?? "#0E0D24", accent: file.look?.secondary_color ?? null, tabs: file.look?.tabs ?? [] }, version.languages, lang, phoneName(template, lang));
     return view ? [{ slug: p.slug, title: pageTitle(p), view }] : [];
   });
   // "Preview it on my app first": the app's name and logo, and its own entries when Yallapp keeps its content.
@@ -131,7 +132,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps<"
   const intro = (
     <>
       <span className="mk-eyebrow">{kinds.map((x) => k(x.name)).join(" · ")}</span>
-      <h1 dir="auto" className={`mk-display mk-gradtext m-0 break-words ${text.title.length > 16 ? "text-[42px] md:text-[60px] lg:text-[68px]" : "text-[54px] md:text-[80px] lg:text-[96px]"}`}>
+      <h1 dir={titleDir(text.title, lang)} className={`mk-display mk-gradtext m-0 break-words ${text.title.length > 16 ? "text-[42px] md:text-[60px] lg:text-[68px]" : "text-[54px] md:text-[80px] lg:text-[96px]"}`}>
         {text.title}
       </h1>
       <div className="flex flex-wrap items-center gap-2.5 text-[15px]">
@@ -345,11 +346,11 @@ export default async function TemplatePage({ params, searchParams }: PageProps<"
           {others.map((x) => {
             const v = otherVersions.find((o) => o.id === x.currentVersionId);
             const title = templateText(x, lang).title;
-            const cover = v ? coverView(v.cover, v.languages, lang, title) : null;
+            const cover = v ? coverView(v.cover, v.languages, lang, phoneName(x, lang)) : null;
             return (
               <Link key={x.id} href={`/studio/market/t/${x.slug}`} className="flex items-center gap-2 rounded-full border border-[var(--mk-hair)] py-1.5 ps-1.5 pe-3 text-[var(--mk-ink)] no-underline hover:border-[var(--mk-ink)] hover:text-[var(--mk-ink)]">
                 <span className="block h-9 w-[26px] flex-none overflow-hidden rounded-md">{cover ? <PageThumb view={cover} width={26} height={36} /> : null}</span>
-                <b dir="auto" className="max-w-[160px] truncate text-[13px]">
+                <b dir={titleDir(title, lang)} className="max-w-[160px] truncate text-[13px]">
                   {title}
                 </b>
               </Link>

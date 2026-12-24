@@ -324,9 +324,18 @@ test("295.7 the templates that are no demo's look: the car showroom's five and M
   await expect(v.getByRole("heading", { level: 1, name: "Raya Auto · The bold day" })).toBeVisible();
   await expect(v.locator("[data-price-tag]")).toHaveText("Free");
   await expect(v.locator("[data-designer]")).toContainText("Yallapp");
+  // Its phones: the app by its own name, cars on its Cars and Saved pages, and never a screen's id in the code.
+  const stage = v.locator("[data-stage]");
+  await expect(stage.getByText("Raya Auto", { exact: true }).first()).toBeVisible();
+  await expect(stage.locator('[data-studio-screen-entries="6"]')).toHaveCount(2);
+  await expect(stage.locator("[data-studio-screen-placeholder]")).toHaveCount(0);
   await v.goto("/ar/templates/majd-motors-the-night-gallery");
   await expect(v.locator("html")).toHaveAttribute("dir", "rtl");
-  await expect(v.getByRole("heading", { level: 1, name: "Majd Motors · معرض الليل" })).toBeVisible();
+  const title = v.getByRole("heading", { level: 1, name: "Majd Motors · معرض الليل" });
+  await expect(title).toBeVisible();
+  await expect(title).toHaveAttribute("dir", "rtl");
+  // The phones open in the reader's language.
+  await expect(v.getByRole("button", { name: "عربي", exact: true })).toHaveAttribute("aria-pressed", "true");
   await v.goto("/tr/templates/maarad-many-boutiques-one-shop");
   await expect(v.getByRole("heading", { level: 1, name: "Maarad · Çok butik, tek mağaza" })).toBeVisible();
   await v.goto("/templates?kind=store&q=Maarad");

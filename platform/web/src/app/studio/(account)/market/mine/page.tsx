@@ -18,6 +18,7 @@ import { getStore } from "@/lib/data";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { formatList } from "@/i18n";
 import { buyerLicences, type LicenceRow, type LicenceState } from "@/lib/studio-market/catalog";
+import { titleDir } from "@/lib/studio-market/title-dir";
 import { appKindId, templateFits } from "@/lib/studio-market/kinds";
 import { sampleEntries } from "@/lib/studio/sample-entries";
 import { en as words } from "@/i18n/dashboard/studio-market";
@@ -248,7 +249,7 @@ export default async function MyTemplatesPage({ searchParams }: PageProps<"/stud
         {thumb(r)}
         <div className="flex min-w-0 flex-col gap-0.5">
           <span className="flex items-center gap-2">
-            <Link href={`/studio/market/t/${r.template.slug}`} dir="auto" className="text-[15px] font-bold text-midnight no-underline hover:text-midnight">
+            <Link href={`/studio/market/t/${r.template.slug}`} dir={titleDir(r.card.title, lang)} className="text-[15px] font-bold text-midnight no-underline hover:text-midnight">
               {r.card.title}
             </Link>
             {now.getTime() - r.licence.createdAt.getTime() < 3 * 24 * 60 * 60 * 1000 ? <span className="rounded-xl bg-peach px-2 py-0.5 text-xs font-bold text-midnight">{t("studioMarket.newBadge")}</span> : null}
@@ -324,7 +325,7 @@ export default async function MyTemplatesPage({ searchParams }: PageProps<"/stud
                 <div className="flex items-start gap-3">
                   {thumb(r)}
                   <div className="flex min-w-0 flex-1 flex-col gap-1">
-                    <b dir="auto" className="truncate text-base">{r.card.title}</b>
+                    <b dir={titleDir(r.card.title, lang)} className="truncate text-base">{r.card.title}</b>
                     <span className="text-[13px] text-muted">{r.card.designer.name}</span>
                     <span className="self-start">{badge(r.state)}</span>
                   </div>

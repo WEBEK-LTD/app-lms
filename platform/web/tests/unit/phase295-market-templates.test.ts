@@ -25,6 +25,7 @@ import { ensureHouseTemplates, HOUSE_DESIGNER, houseAppName, houseKinds, houseTe
 import { templateFits } from "@/lib/studio-market/kinds";
 import { publicTemplate, publicTemplateSlugs, templateSitemapEntries } from "@/lib/studio-market/public";
 import { TEMPLATE_LANGS } from "@/lib/studio-market/templates";
+import { titleDir } from "@/lib/studio-market/title-dir";
 
 /**
  * 295.7 Studio Market and /templates list every template /start shows, from
@@ -213,6 +214,32 @@ describe("295.7 on the market", () => {
       // Majd and Raya show the two cars for rent on their home, each by the day.
       if (t.id === "showroom_majd" || t.id === "showroom_raya") expect(home.match(/SAR\u00a0[\d,]+ \/ day/g), t.id).toHaveLength(2);
     }
+  });
+
+  it("their phones call the app by its name, not by the template's title, and never write a screen's id in the code", async () => {
+    await demoAccount();
+    const cards = (await marketCatalog(store, "tr", NOW, blobs)).cards;
+    for (const t of houseTemplates()) expect(cards.find((c) => c.id === houseTemplateId(t))!.cover!.look.name, t.id).toBe(houseAppName(t));
+    const words = { price: "Price", addPicture: "Add a picture", addVideo: "Add a video", send: "Send", search: "Search", days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds", copy: "Copy" };
+    const pickable = { items: {}, categories: {}, samples: sampleEntries(NOW) };
+    for (const v of houseVersions().filter((x) => !x.look)) {
+      const { look, defaultLang } = cards.find((c) => c.id === v.templateId)!.cover!;
+      for (const p of v.file.pages) {
+        const html = renderToStaticMarkup(createElement(StudioView, { page: p.studio, lang: "tr", defaultLang, dark: false, look, pickable, words }));
+        if (p.studio.screen) expect(html, `${v.id} ${p.slug}`).not.toContain(`>${p.studio.screen}<`);
+        // The Cars page lists cars, and Saved the ones a person kept.
+        if (p.studio.screen === "showroom_cars" || p.studio.screen === "showroom_saved") expect(html, `${v.id} ${p.slug}`).toContain('data-studio-screen-entries="6"');
+      }
+    }
+  });
+
+  it("a name with Arabic words runs right to left on an Arabic page, even after a Latin one", () => {
+    const { en, ar, tr } = houseTexts(template("showroom_majd"))!;
+    expect(titleDir(ar!.title, "ar")).toBe("rtl");
+    expect(titleDir(en!.title, "ar")).toBe("auto");
+    expect(titleDir(en!.title, "en")).toBe("auto");
+    expect(titleDir(tr!.title, "tr")).toBe("auto");
+    expect(titleDir(ar!.title, "en")).toBe("auto");
   });
 
   it("a market with the looks alone, as the live one: each is made once by two readers at once, the looks' rows untouched", async () => {

@@ -11,7 +11,7 @@ import { templateText } from "./templates";
 import { offeredPlans, type PriceTag } from "./plans";
 import { marketPrice } from "./discounts";
 import { getBlobStore, type BlobStore } from "../blobs";
-import { houseTemplatesReady } from "./house";
+import { houseAppName, houseTemplateOf, houseTemplatesReady } from "./house";
 
 /**
  * 106 What the market's pages show: the templates' cards (their cover page
@@ -49,7 +49,17 @@ export interface CoverView {
   defaultLang: LanguageCode;
 }
 
-/** The cover page as a phone draws it, in the reader's language when the template has it. */
+/**
+ * 295.7 What the app is called in a template's phones, where a page's bar writes no title of its own: one of Yallapp's
+ * own, the app its design is made for ("Raya Auto", not "Raya Auto · The bold day"), as an app made from it is called
+ * by its own name; a designer's, the template's title.
+ */
+export function phoneName(template: Pick<MarketTemplate, "id" | "texts" | "slug">, lang: string): string {
+  const own = houseTemplateOf(template.id);
+  return own ? houseAppName(own) : templateText(template, lang).title;
+}
+
+/** The cover page as a phone draws it, in the reader's language when the template has it; `name`: `phoneName`. */
 export function coverView(cover: MarketTemplateCover | null, languages: readonly string[], lang: string, name: string): CoverView | null {
   if (!cover || !cover.page) return null;
   const tabs = (cover.tabs ?? []) as LayoutTab[];
@@ -119,7 +129,7 @@ export function templateCard(
     wasCents,
     flashEndsAt: flashEndsAt?.toISOString() ?? null,
     designer: designerChip(designer),
-    cover: version ? coverView(version.cover, version.languages, lang, text.title) : null,
+    cover: version ? coverView(version.cover, version.languages, lang, phoneName(template, lang)) : null,
     applies: counts.all,
     recent: counts.recent,
     publishedAt: template.publishedAt?.toISOString() ?? null,
@@ -316,6 +326,6 @@ export async function sellerTemplates(store: DataStore, designer: TemplateDesign
   return templates.map((template) => {
     const text = templateText(template, lang);
     const version = versionOf.get(template.currentVersionId ?? template.reviewVersionId ?? "");
-    return { template, title: text.title, kinds: kindsOf(template), cover: version ? coverView(version.cover, version.languages, lang, text.title) : null, applies: counts[template.id] ?? 0 };
+    return { template, title: text.title, kinds: kindsOf(template), cover: version ? coverView(version.cover, version.languages, lang, phoneName(template, lang)) : null, applies: counts[template.id] ?? 0 };
   });
 }

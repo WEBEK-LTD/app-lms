@@ -19,7 +19,7 @@ import { getStore } from "@/lib/data";
 import { kindNameFor } from "@/lib/marketing-lang";
 import { breadcrumbLd, siteUrl } from "@/lib/seo";
 import { fillItem } from "@/lib/site-editor/templates";
-import { automaticDiscounts, coverView, designerChip, filterCards, flashStrip, marketCatalog, readMarketQuery, type MarketQuery, type TemplateCard } from "@/lib/studio-market/catalog";
+import { automaticDiscounts, coverView, designerChip, filterCards, flashStrip, marketCatalog, phoneName, readMarketQuery, type MarketQuery, type TemplateCard } from "@/lib/studio-market/catalog";
 import { designerPath, designersBase, publicProfile } from "@/lib/studio-market/designer-page";
 import { templateRatings } from "@/lib/studio-market/designer-public";
 import { marketPrice } from "@/lib/studio-market/discounts";
@@ -29,6 +29,7 @@ import { safePhotoUrl } from "@/lib/studio-market/photo-url";
 import { continueHref, MARKET_PATH, marketItemListLd, marketNextPath, publicTemplate, templatePath, templateProductLd } from "@/lib/studio-market/public";
 import { versionDesign } from "@/lib/studio-market/snapshot";
 import { templateText } from "@/lib/studio-market/templates";
+import { titleDir } from "@/lib/studio-market/title-dir";
 import { sampleEntries } from "@/lib/studio/sample-entries";
 import { ratingWords } from "./designers";
 import { designersText } from "./designers-text";
@@ -351,7 +352,7 @@ export async function TemplatesFeatured(props: PageSectionProps) {
         <div className="mk-panel grid items-center gap-6 overflow-hidden rounded-[28px] px-5 py-6 md:grid-cols-[minmax(0,1fr)_300px] md:gap-12 md:px-12 md:py-10">
           <div className="flex flex-col gap-4">
             <span className="mk-eyebrow">{w("eyebrow")}</span>
-            <h2 id="h-featured" dir="auto" className="mk-h2">
+            <h2 id="h-featured" dir={titleDir(featured.title, lang)} className="mk-h2">
               {featured.title}
             </h2>
             {featured.short ? (
@@ -442,7 +443,7 @@ export async function TemplatesPopular(props: PageSectionProps) {
             <span className="mk-rank">{String(i + 1).padStart(2, "0")}</span>
             <span className="h-[62px] w-[46px] flex-none overflow-hidden rounded-[10px] shadow-[0_10px_20px_-12px_rgba(14,13,36,0.5)]">{card.cover ? <PageThumb view={card.cover} width={46} height={62} /> : null}</span>
             <span className="flex min-w-0 flex-1 flex-col">
-              <Link href={lp(templatePath(card.slug))} dir="auto" className="truncate text-[17px] font-bold text-[var(--mk-ink)] no-underline after:absolute after:inset-0 hover:text-[var(--mk-ink)]">
+              <Link href={lp(templatePath(card.slug))} dir={titleDir(card.title, props.lang)} className="truncate text-[17px] font-bold text-[var(--mk-ink)] no-underline after:absolute after:inset-0 hover:text-[var(--mk-ink)]">
                 {card.title}
               </Link>
               <span dir="auto" className="mk-muted truncate text-[13px]">
@@ -576,7 +577,7 @@ export const templateData = cache(async (lang: Lang, slug: string, at: number) =
   const { ratings, stats } = await templateRatings(store, template, text.title);
   const pageTitle = (p: (typeof file.pages)[number]) => (p.translations?.[lang as "ar"]?.title as string | undefined) || p.title;
   const pages: DemoPage[] = file.pages.flatMap((p) => {
-    const view = coverView(version.cover ? { ...version.cover, page: p.studio } : { page: p.studio, lang: file.languages.default, font: file.look?.font ?? "Cairo", brand: file.look?.primary_color ?? "#0E0D24", accent: file.look?.secondary_color ?? null, tabs: file.look?.tabs ?? [] }, version.languages, lang, text.title);
+    const view = coverView(version.cover ? { ...version.cover, page: p.studio } : { page: p.studio, lang: file.languages.default, font: file.look?.font ?? "Cairo", brand: file.look?.primary_color ?? "#0E0D24", accent: file.look?.secondary_color ?? null, tabs: file.look?.tabs ?? [] }, version.languages, lang, phoneName(template, lang));
     return view ? [{ slug: p.slug, title: pageTitle(p), view }] : [];
   });
   const languages = version.languages.filter((l): l is "en" | "ar" | "tr" => l === "en" || l === "ar" || l === "tr");
@@ -619,7 +620,7 @@ export async function TemplateHero(props: PageSectionProps) {
   const intro = (
     <>
       <span className="mk-eyebrow">{kinds.map((k) => k.name).join(" · ")}</span>
-      <h1 dir="auto" className={`mk-display mk-gradtext m-0 break-words ${text.title.length > 16 ? "text-[42px] md:text-[60px] lg:text-[68px]" : "text-[54px] md:text-[80px] lg:text-[96px]"}`}>
+      <h1 dir={titleDir(text.title, lang)} className={`mk-display mk-gradtext m-0 break-words ${text.title.length > 16 ? "text-[42px] md:text-[60px] lg:text-[68px]" : "text-[54px] md:text-[80px] lg:text-[96px]"}`}>
         {text.title}
       </h1>
       <div className="flex flex-wrap items-center gap-2.5 text-[15px]">
@@ -824,11 +825,11 @@ export async function TemplateDetails(props: PageSectionProps) {
                 {others.map((o) => {
                   const ov = otherVersions.find((one) => one.id === o.currentVersionId);
                   const title = templateText(o, lang).title;
-                  const cover = ov ? coverView(ov.cover, ov.languages, lang, title) : null;
+                  const cover = ov ? coverView(ov.cover, ov.languages, lang, phoneName(o, lang)) : null;
                   return (
                     <Link key={o.id} href={lp(templatePath(o.slug))} className="flex items-center gap-2 rounded-full border border-[var(--mk-hair)] py-1.5 ps-1.5 pe-3 text-[var(--mk-ink)] no-underline hover:border-[var(--mk-ink)] hover:text-[var(--mk-ink)]">
                       <span className="block h-9 w-[26px] flex-none overflow-hidden rounded-md">{cover ? <PageThumb view={cover} width={26} height={36} /> : null}</span>
-                      <b dir="auto" className="max-w-[160px] truncate text-[13px]">
+                      <b dir={titleDir(title, lang)} className="max-w-[160px] truncate text-[13px]">
                         {title}
                       </b>
                     </Link>
