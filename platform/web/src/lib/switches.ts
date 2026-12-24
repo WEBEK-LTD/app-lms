@@ -1,7 +1,7 @@
 import type { DataStore } from "./data/store";
 import type { App, SwitchesSetting } from "./data/types";
 import { platformDefinitions } from "./hosted/connectors/registry";
-import { isIncludedFeature, PLAN_FEATURE_IDS, PLAN_FEATURES, PLANS, STUDIO_ONLY_FEATURES, type Plan, type PlanFeature, type PlanInfo } from "./plans";
+import { isIncludedFeature, PLAN_FEATURE_IDS, PLAN_FEATURES, PLANS, STUDIO_ONLY_FEATURES, withLinesNow, type Plan, type PlanFeature, type PlanInfo } from "./plans";
 import { platformSetting } from "./settings/platform";
 import { APP_TYPES, ENGINES, isAppType } from "./app/kinds";
 import { STUDIO_ONLY_KINDS } from "./studio/section";
@@ -127,10 +127,13 @@ export function licenseFeatures<T extends PlanFeature>(features: readonly T[], s
   return features.filter((f) => isIncludedFeature(f) || featureOn(setting, f, plan));
 }
 
-/** The plans as the license API reports them: license features without the switched-off ones. */
+/** The plans as the license API reports them: license features without the switched-off ones, and 293.8 their lines without what those say. */
 export function plansWithSwitches(plans: Record<Plan, PlanInfo>, setting: SwitchesSetting | null | undefined): Record<Plan, PlanInfo> {
   const result = { ...plans };
-  for (const plan of PLANS) result[plan] = { ...plans[plan], features: licenseFeatures(plans[plan].features, setting, plan) };
+  for (const plan of PLANS) {
+    const features = licenseFeatures(plans[plan].features, setting, plan);
+    result[plan] = features.length === plans[plan].features.length ? { ...plans[plan], features } : withLinesNow({ ...plans[plan], features });
+  }
   return result;
 }
 

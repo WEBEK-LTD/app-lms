@@ -158,9 +158,10 @@ describe("130.23 the defaults", () => {
   });
 
   it("writes the system look into the demo-design registry and the contract", () => {
-    const contract = readFileSync(join(__dirname, "../../../../docs/api/openapi.yaml"), "utf8");
-    expect(contract).toContain("130.21 The premium look of the app's own system screens");
-    expect(contract).toContain("style: { type: string, enum: [large, glass, photo, brand, search, petal, masthead, band]");
-    expect(readFileSync(join(__dirname, "../../public/developers/openapi.yaml"), "utf8")).toBe(contract);
+    for (const file of ["../../../../docs/api/openapi.yaml", "../../public/developers/openapi.yaml"]) {
+      const contract = readFileSync(join(__dirname, file), "utf8");
+      expect(contract, file).toContain("The premium look of the app's own system screens");
+      expect(contract, file).toContain("style: { type: string, enum: [large, glass, photo, brand, search, petal, masthead, band]");
+    }
   });
 });

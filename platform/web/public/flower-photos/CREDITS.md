@@ -1,6 +1,6 @@
 # Photo credits
 
-131.20 Leqaa's (the flower shop demo's) photos. All come from Wikimedia Commons, were cropped to 4:5 and resized to 800 × 1000, and are dedicated to the public domain (CC0 1.0) or in it; each file's Commons page has the terms. No photo shows a face. The shop, its bouquets and its prices they illustrate in the demo are fictional. The chocolate box and the greeting card (add-ons) have no photo: no fitting free one was found, so the looks draw them as tiles.
+Leqaa's (the flower shop demo's) photos. All come from Wikimedia Commons, were cropped to 4:5 and resized to 800 × 1000, and are dedicated to the public domain (CC0 1.0) or in it; each file's Commons page has the terms. No photo shows a face. The shop, its bouquets and its prices they illustrate in the demo are fictional. The chocolate box and the greeting card (add-ons) have no photo: no fitting free one was found, so the looks draw them as tiles.
 
 - **atelier.jpg**: "Flowers to buy.jpg" by Kurt Kaiser, CC0 1.0. https://commons.wikimedia.org/wiki/File:Flowers_to_buy.jpg
 - **baby-breath.jpg**: "White floral bouquet in sunlight (Unsplash).jpg" by chun myeon chunmyeon, CC0 1.0. https://commons.wikimedia.org/wiki/File:White_floral_bouquet_in_sunlight_(Unsplash).jpg

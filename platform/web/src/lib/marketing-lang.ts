@@ -25,6 +25,7 @@ import {
   type Solution,
   type Step,
 } from "./marketing";
+import { linesNow } from "./plan-highlights";
 import { DEFAULT_REGULAR_PLANS, PLAN_INFO, planFamily, type DefaultRegularPlan, type PlanInfo } from "./plans";
 
 /**
@@ -164,11 +165,12 @@ export function numberWordFor(lang: Lang, n: number): string {
  * 268 A line the team wrote in English in Admin › Plans, in the language when
  * it's one of the default plans' lines (the four regular plans' built-in
  * translations, line by line) or one of the few lines written often; else
- * the English, until the team writes the language's own.
+ * the English, until the team writes the language's own. 293.8 The lines
+ * about what a plan has are said from the plan instead (`linesFor`).
  */
 const EXTRA_LINES: Record<Exclude<Lang, "en">, Record<string, string>> = {
-  ar: { "We publish to Google Play & App Store": "ننشر لك على Google Play وApp Store", "Ready-made page templates": "قوالب صفحات جاهزة" },
-  tr: { "We publish to Google Play & App Store": "Google Play ve App Store'da sizin için yayınlarız", "Ready-made page templates": "Hazır sayfa şablonları" },
+  ar: { "Ready-made page templates": "قوالب صفحات جاهزة" },
+  tr: { "Ready-made page templates": "Hazır sayfa şablonları" },
 };
 
 const lineMaps = new Map<Lang, Map<string, string>>();
@@ -190,11 +192,24 @@ export function lineFor(lang: Lang, line: string): string {
 }
 
 /**
+ * 293.8 A plan's lines in a language the team didn't write them in, each from
+ * its English one: our standard lines say what the plan has, in the
+ * language's words; one with a built-in translation has it (`lineFor`); the
+ * team's own stays in English. 133 A copy with none of ours left shows the
+ * lines of the plan it came from (`source`), as the copy is, never English.
+ */
+function linesFor(lang: Exclude<Lang, "en">, plan: PlanInfo, source?: readonly string[]): string[] {
+  const lines = linesNow("en", plan, plan.highlights, { to: lang }).map((l) => (l.ours ? l : { text: lineFor(lang, l.text), ours: lineFor(lang, l.text) !== l.text }));
+  const shown = source && lines.length && !lines.some((l) => l.ours) ? linesNow(lang, plan, source) : lines;
+  return shown.map((l) => l.text);
+}
+
+/**
  * A plan's words in a language. 62 What the team wrote in that language in
  * Admin › Plans comes first (name, tagline, highlights, price text); else the
- * default tagline and highlights are translated (built in); else the English
- * the team wrote. Plan names stay as they are unless the team names them in
- * the language.
+ * default tagline is translated (built in) and the highlights line by line
+ * (293.8 `linesFor`); else the English the team wrote. Plan names stay as they
+ * are unless the team names them in the language.
  */
 export function planFor(lang: Lang, plan: PlanInfo): PlanInfo {
   if (lang === "en") return plan;
@@ -205,13 +220,12 @@ export function planFor(lang: Lang, plan: PlanInfo): PlanInfo {
   const x = source ? translation(lang)?.plans[source] : undefined;
   const copied = source !== undefined && source !== plan.id;
   const base = PLAN_INFO[source ?? plan.id];
-  const sameHighlights = plan.highlights.length === base.highlights.length && plan.highlights.every((h, i) => h === base.highlights[i]);
   return {
     ...plan,
     name: own.name ?? plan.name,
     // A copy without its own translation shows the translation of the plan it came from, never the English.
     tagline: own.tagline ?? (x && (copied || plan.tagline === base.tagline) ? x.tagline : plan.tagline),
-    highlights: own.highlights?.length ? own.highlights : x && (copied || sameHighlights) ? x.highlights : plan.highlights.map((line) => lineFor(lang, line)),
+    highlights: own.highlights?.length ? own.highlights : linesFor(lang, plan, copied ? x?.highlights : undefined),
     price: own.price ?? plan.price,
     // 133 The badge in the language, when the team wrote one.
     ...(own.badge ? { badge: own.badge } : {}),

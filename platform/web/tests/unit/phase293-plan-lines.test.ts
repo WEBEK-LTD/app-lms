@@ -213,7 +213,7 @@ describe("293 the lines written from a Studio plan's numbers", () => {
     // A written list the team took a line out of is the team's from then on.
     const shorter = plans.studio_2.highlights.filter((l) => l !== "Motion in the editor");
     expect(plansWith({ studio_2: { ...saved, highlights: shorter } }).studio_2.highlights).toEqual(shorter);
-    // A regular plan's list is always its own.
+    // A regular plan's list is never written from its numbers: it's kept as saved (293.8 what our lines in it say: phase293-own-lines.test.ts).
     expect(plansWith({ growth: planSettingOf(PLAN_INFO.growth) }).growth).not.toHaveProperty("writtenIn");
     expect(planSettingOf(PLAN_INFO.growth).highlights).toEqual(PLAN_INFO.growth.highlights);
   });
@@ -277,9 +277,13 @@ describe("293 each card says a thing once", () => {
     const card = html(plans.studio_2);
     expect(card).toContain("20 Studio pages per project");
     for (const gone of ["pages per project</li>", "GB of media storage", "Projects: ", "The iOS app", "Android and iOS apps"]) expect(card.replace("20 Studio pages per project</li>", ""), gone).not.toContain(gone);
-    const own = plansWith({ studio_2: { ...planSettingOf(plans.studio_2), highlights: ["Projects: two of any kind", "20 GB of media storage"] } }).studio_2;
-    for (const line of ["Projects: two of any kind", "20 GB of media storage"]) expect(html(own)).toContain(line);
-    expect(texts("en", own)).toEqual(expect.arrayContaining(["Projects: two of any kind", "20 GB of media storage"]));
+    const lines = ["Projects: two of any kind", "20 GB of media storage, more when you need it"];
+    const own = plansWith({ studio_2: { ...planSettingOf(plans.studio_2), highlights: [lines[0]!, "20 GB of media storage", lines[1]!] } }).studio_2;
+    for (const line of lines) expect(html(own)).toContain(line);
+    expect(texts("en", own)).toEqual(expect.arrayContaining(lines));
+    // 293.8 Ours among them is said once, by the card.
+    for (const said of [html(own).split("<"), texts("en", own)]) expect(said.join("\n")).not.toMatch(/20 GB of media storage$/m);
+    expect(texts("en", own).filter((l) => l.includes("20 GB"))).toEqual([lines[1], "20 GB for videos and files"]);
   });
 
   it("names a kind of project the card has no choice for", () => {

@@ -1,6 +1,6 @@
 # Photo credits
 
-209 Velours's (the cosmetics shop demo's) photos, for its looks A (VELOURS) and B (NAQA LAB). All come from StockSnap (found through Openverse, `source=stocksnap`) and are dedicated to the public domain (CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/); each file's StockSnap page has the terms. They were cut to 4:5 around the part the approved designs show and resized to 720 × 900; the wide ones used as banners were cut to 900 × 560. The shop, its brands, its products and its prices they illustrate in the demo are fictional; no brand name or logo shows in them.
+Velours's (the cosmetics shop demo's) photos, for its looks A (VELOURS) and B (NAQA LAB). All come from StockSnap (found through Openverse, `source=stocksnap`) and are dedicated to the public domain (CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/); each file's StockSnap page has the terms. They were cut to 4:5 around the part the approved designs show and resized to 720 × 900; the wide ones used as banners were cut to 900 × 560. The shop, its brands, its products and its prices they illustrate in the demo are fictional; no brand name or logo shows in them.
 
 - **argan.jpg**: "Blonde Hair" by Snufkin, CC0 1.0. https://stocksnap.io/photo/blonde-hair-2A6E9NMC3B
 - **balm-stick.jpg**: "Woman Lipstick" by Burst, CC0 1.0. https://stocksnap.io/photo/woman-lipstick-UUW7JAWUU1

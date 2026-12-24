@@ -209,7 +209,7 @@ export const ar: Messages = {
     limits: "حدود باقة {plan}",
     publishTo: "النشر على",
     stores: "متاجر التطبيقات في باقة {plan}",
-    storesLine: "{count, plural, =4{4 متاجر} =5{5 متاجر} other{{count} متجرًا}} · {who}",
+    storesLine: "{count, plural, few{{count} متاجر} other{{count} متجرًا}} · {who}",
     weePublish: "ننشر نيابةً عنك",
     /** 138 Every plan: we publish on Google Play and the App Store (Google Play only without the iOS app). */
     weePublishPlayApple: "ننشر نيابةً عنك على Google Play وApp Store",
@@ -219,7 +219,7 @@ export const ar: Messages = {
     startWith: "ابدأ بباقة {plan}",
     onRequest: "حسب الطلب",
     unlimitedUsers: "عدد غير محدود من المستخدمين",
-    upToUsers: "حتى {count} مستخدم",
+    upToUsers: "{count, plural, =1{مستخدم واحد} =2{حتى مستخدمَين} few{حتى {count} مستخدمين} many{حتى {count} مستخدمًا} other{حتى {count} مستخدم}}",
     allLanguages: "جميع اللغات",
     languages: "{count, plural, =1{لغة واحدة} =2{لغتان} few{{count} لغات} other{{count} لغة}}",
     androidIos: "Android وiOS",

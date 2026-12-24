@@ -228,11 +228,12 @@ describe("228 on the hosted API: Lujain's demo", () => {
 
 describe("228 in the contract and the app", () => {
   it("is in the contract, and the app draws each element and the page for every product", () => {
-    const api = readFileSync(join(ROOT, "../../docs/api/openapi.yaml"), "utf8");
-    expect(api).toContain(`listing_filters, ${STUDIO_PRODUCT_TYPES.join(", ")}]`);
-    expect(api).toContain("price_alerts, product, edit_profile");
-    expect(api).toContain("product_part:");
-    expect(readFileSync(join(ROOT, "public/developers/openapi.yaml"), "utf8")).toBe(api);
+    for (const file of ["../../docs/api/openapi.yaml", "public/developers/openapi.yaml"]) {
+      const api = readFileSync(join(ROOT, file), "utf8");
+      expect(api, file).toContain(`listing_filters, ${STUDIO_PRODUCT_TYPES.join(", ")}]`);
+      expect(api, file).toContain("price_alerts, product, edit_profile");
+      expect(api, file).toContain("product_part:");
+    }
     const models = readFileSync(join(ROOT, "../../mobile/lib/core/api/models/page_models.dart"), "utf8");
     for (const type of STUDIO_PRODUCT_TYPES) expect(models).toContain(`  ${type.replace(/_([a-z])/g, (_, c: string) => c.toUpperCase())},`);
     const screen = readFileSync(join(ROOT, "../../mobile/lib/modules/store/screens/product_screen.dart"), "utf8");

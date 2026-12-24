@@ -29,6 +29,7 @@ import {
   isAddedPlan,
   isIncludedFeature,
   isPlan,
+  linesToSave,
   planFamily,
   PLAN_FEATURE_IDS,
   MAX_ANALYTICS_MONTHS,
@@ -574,8 +575,9 @@ const BILLED: Record<string, PeriodMonths> = { "1": 1, "6": 6, "12": 12, "24": 2
  * "What's included" may be left empty (a Studio plan's is then written from
  * its numbers when it's saved, saveStudioPlanAction). 291.1 Prices in
  * dollars first (lib/billing/dollars-first.ts): `before` is the plan as
- * saved (a price with pounds only may stay as it was), `egpPerUsd` the
- * team's rate for empty pounds.
+ * saved (a price with pounds only may stay as it was; 293.8 lines the team
+ * didn't touch are kept as they were saved), `egpPerUsd` the team's rate for
+ * empty pounds.
  */
 function readPlanTexts(
   formData: FormData,
@@ -597,7 +599,8 @@ function readPlanTexts(
   const errors: Record<string, string> = {};
   if (!values.name || values.name.length > 30) errors.name = "Enter a name of up to 30 characters.";
   if (values.tagline!.length > 80) errors.tagline = "Use at most 80 characters.";
-  const highlights = values.highlights!.split("\n").map((l) => l.trim()).filter(Boolean);
+  const linesOf = (lang: HighlightLang, name: string) => linesToSave(opts.before, lang, values[name]!.split("\n").map((l) => l.trim()).filter(Boolean));
+  const highlights = linesOf("en", "highlights");
   if ((highlights.length === 0 && !opts.emptyHighlights) || highlights.length > 10 || highlights.some((h) => h.length > 80)) {
     errors.highlights = opts.emptyHighlights ? "Write up to 10 lines, each up to 80 characters, or leave it empty." : "Write 1 to 10 lines, each up to 80 characters.";
   }
@@ -640,7 +643,7 @@ function readPlanTexts(
     const tagline = values[`${lang}Tagline`]!;
     const price = values[`${lang}Price`]!;
     const ownBadge = values[`${lang}Badge`]!;
-    const lines = values[`${lang}Highlights`]!.split("\n").map((l) => l.trim()).filter(Boolean);
+    const lines = linesOf(lang, `${lang}Highlights`);
     if (name.length > 30) errors[`${lang}Name`] = "Use at most 30 characters.";
     if (tagline.length > 80) errors[`${lang}Tagline`] = "Use at most 80 characters.";
     if (lines.length > 10 || lines.some((h) => h.length > 80)) errors[`${lang}Highlights`] = "Write up to 10 lines, each up to 80 characters.";

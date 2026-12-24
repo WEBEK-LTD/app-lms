@@ -83,17 +83,16 @@ function copyOf(from: Plan, saved: Partial<Record<Plan, PlanSetting>>, name: str
   const copy: PlanSetting = { ...setting, name: name.slice(0, 30), offered: false, order, featured: false, copiedFrom: source.copiedFrom ?? from };
   delete copy.archived;
   delete copy.badge;
-  // The tagline and what's included in Arabic and Turkish as the source shows them (the team's own, or the built-in
-  // translation), never English put in their place; the name and badge are left for the team to write (two plans
-  // with one name would be confusing).
+  // The tagline in Arabic and Turkish as the source shows it (the team's own, or the built-in translation), never
+  // English put in its place; the name and badge are left for the team to write (two plans with one name would be
+  // confusing). 293.8 What's included only where the team wrote it in the language: else it's said from the copy's own
+  // lines and numbers (`planFor`), so it follows what the team corrects in English.
   const translations: NonNullable<PlanSetting["translations"]> = {};
   for (const lang of PLAN_TEXT_LANGS) {
-    const own = source.translations?.[lang] ?? {};
+    const own = setting.translations?.[lang] ?? {};
     const shown = planFor(lang, source);
     const tagline = own.tagline ?? (shown.tagline !== source.tagline ? shown.tagline : undefined);
-    // 293 Lines written from the source's numbers are written from the copy's.
-    const highlights = source.writtenIn?.includes(lang) ? undefined : own.highlights?.length ? own.highlights : shown.highlights.join("\n") !== source.highlights.join("\n") ? shown.highlights : undefined;
-    const text = { ...(tagline ? { tagline } : {}), ...(highlights?.length ? { highlights: [...highlights] } : {}), ...(own.price ? { price: own.price } : {}) };
+    const text = { ...(tagline ? { tagline } : {}), ...(own.highlights ? { highlights: own.highlights } : {}), ...(own.price ? { price: own.price } : {}) };
     if (Object.keys(text).length) translations[lang] = text;
   }
   if (Object.keys(translations).length) copy.translations = translations;

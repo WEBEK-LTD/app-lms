@@ -15,7 +15,9 @@ Read `README.md`, `docs/ROADMAP.md` and `docs/ARCHITECTURE.md` first.
   the run before it. After a small push, re-run the pull request's first full
   run before merging.
 - The plugin and the app must match `docs/api/openapi.yaml`. Change the
-  contract first, then the code, in the same change.
+  contract first, then the code, in the same change. The copy developers
+  download and the list on `/developers` are made from it, in `platform/web`:
+  `UPDATE_API_REFERENCE=1 npx vitest run tests/unit/api-reference.test.ts`.
 - Commits are made as `WEBEK LTD <info@webek.org>` (set it in each new
   clone: `git config user.name "WEBEK LTD"` and
   `git config user.email info@webek.org`). Commit messages, pull request

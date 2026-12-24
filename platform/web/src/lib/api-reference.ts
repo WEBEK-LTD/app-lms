@@ -2,7 +2,8 @@
  * The endpoint list on /developers, made from the app contract
  * (docs/api/openapi.yaml). The page reads src/content/api-reference.json,
  * which tests/unit/api-reference.test.ts keeps equal to what this function
- * makes from the contract: after a contract change, run
+ * makes from the contract, with the copy of the contract developers download
+ * (lib/public-contract.ts): after a contract change, run
  * `UPDATE_API_REFERENCE=1 npx vitest run tests/unit/api-reference.test.ts`.
  */
 
@@ -42,26 +43,64 @@ const tidy = (value: string): string =>
     .filter(Boolean)
     .join("\n\n");
 
-/** A phase of the team's plan, as the contract's texts name it: "roadmap 118", "roadmap 100.7", or its number alone ("113.6"). */
-const PHASE = String.raw`(?:roadmap \d{2,3}(?:\.\d{1,2})?|\d{2,3}\.\d{1,2})`;
-const START = String.raw`(^|[.!?)\x60] |\n\n)`;
+/**
+ * A phase of the team's plan as the contract's texts name it, by its word
+ * ("roadmap 118", "roadmap 105.1.6") or its number alone ("113.6",
+ * "105.4.7b"; a whole one, "131 The delivery day…" or "258 B The main…",
+ * only where a sentence starts). A number alone is a phase only before what
+ * a note is about, so "12.5 km", "200 MB" and "409 `taken`" stay. A space
+ * may be a line break: the contract's file wraps its texts
+ * (lib/public-contract.ts), and writes a quote as \".
+ */
+const WORD = String.raw`[Rr]oadmap\s+\d{2,3}(?:\.\d{1,3}){0,2}(?:[a-z]\b)?`;
+const PART = String.raw`(?:[3-9]\d|[1-3]\d\d)(?:\.\d{1,3}){1,2}(?:[a-z]\b)?`;
+/** One, or two of them: "129.11–129.20", "129.4 and 129.7". */
+const PHASE = String.raw`(?:${WORD}|${PART})(?:(?:–|\s+and\s+)(?:${WORD}|${PART}))?`;
+/** Below 400 and none of 2xx's and 3xx's: an HTTP code isn't a phase. */
+const WHOLE = String.raw`(?:[1-9]\d|1\d\d|20[7-9]|2[1-9]\d|309|3[1-9]\d)(?:\s+[BC])?`;
+/** The start of a text, a sentence or a paragraph, and what a note starts with there. */
+const START = String.raw`(^|[.!?)\x60]\s+|\n\s*\n\s*)`;
+const NOTE = String.raw`(?=\\?["\x60A-Z])(?![KMG]B\b)`;
+/** What follows a number alone inside a sentence: "; 105.1 `restaurants` are …", "or 113.6 a school's rule", "; 129.5 for a masonry `gallery`". */
+const INSIDE = String.raw`(?=\x60|(?:an?|the|for|with|and\s+the|or\s+an?)\s)`;
 const capital = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
+
+const PHASES: [RegExp, string | ((...found: string[]) => string)][] = [
+  // "always null since roadmap 242;", "… it keeps working (roadmap 68).", "(`Action.web`, roadmap 122)".
+  [new RegExp(String.raw`\s+since\s+${PHASE}(?=[;,.)])`, "g"), ""],
+  [new RegExp(String.raw`\s*\(${PHASE}\)`, "g"), ""],
+  [new RegExp(String.raw`,?\s+${WORD}(?=\))`, "g"), ""],
+  // "(roadmap 160: also for …)", "(128.10; elsewhere …)", "(113.1 or a bundle's)", "and roadmap 259's `/auth/review`".
+  [new RegExp(String.raw`\((?:${PHASE}[,;:]\s+(?!\d)|${WORD}\s+|${PART}\s+${INSIDE})`, "g"), "("],
+  [new RegExp(String.raw`\b${PHASE}'{1,2}s\s+`, "g"), ""],
+  // "Roadmap 118 (apps with …). After a code…", "Roadmap 118.", "113.6 In a school…", "131 The delivery day…", "Since 112.3 only …".
+  [new RegExp(String.raw`${START}${WORD}\s+\(([^()]+)\)\.\s+`, "g"), (_, start, inside) => `${start}${capital(inside!)}. `],
+  [new RegExp(String.raw`${START}${WORD}\.?\s*$`, "g"), "$1"],
+  [new RegExp(String.raw`${START}(?:${WORD}[.:,]?\s+|(?:${PHASE}|${WHOLE})[.:,]?\s+${NOTE}|Since\s+${PHASE},?\s+)+(.)`, "g"), (_, start, next) => `${start}${next!.toUpperCase()}`],
+  // "(409), roadmap 113.7 unless it allows …", "or 113.6 a school's rule", "; 104 `delivery_services` are …".
+  [new RegExp(String.raw`(\b(?:and|or)\s+|[;,]\s+)(?:${WORD}\s+|${PART}\s+${INSIDE}|${WHOLE}\s+(?=\x60))`, "g"), "$1"],
+];
 
 /**
  * 293.7 The contract says which phase of the team's plan each part came
- * with ("Roadmap 118.", "(roadmap 68)", "113.6 In a school…"). The website
- * leaves them out: they mean nothing to the developers who read it.
+ * with. What developers read leaves them out: they mean nothing to them. A
+ * phase named in another way fails api-reference.test.ts: write it like one
+ * of these.
  */
 export function withoutPhases(text: string): string {
-  return text
-    .replace(new RegExp(String.raw` ?\(${PHASE}\)`, "gi"), "")
-    .replace(new RegExp(String.raw`,? ${PHASE}(?=\))`, "gi"), "")
-    .replace(new RegExp(String.raw`\(${PHASE}, `, "gi"), "(")
-    .replace(new RegExp(String.raw`\b${PHASE}'s `, "gi"), "")
-    .replace(new RegExp(String.raw`${START}${PHASE} \(([^()]+)\)\. `, "gi"), (_, start: string, inside: string) => `${start}${capital(inside)}. `)
-    .replace(new RegExp(String.raw`${START}${PHASE}[.:,]? (.)`, "gi"), (_, start: string, next: string) => `${start}${next.toUpperCase()}`)
-    .replace(new RegExp(String.raw`, ${PHASE} `, "gi"), ", ");
+  return PHASES.reduce((done, [found, instead]) => (typeof instead === "string" ? done.replace(found, instead) : done.replace(found, instead)), text);
 }
+
+/** A file of the team's own, as the contract's texts point to it: "docs/api/platform.yaml", "platform.yaml". */
+const OUR_FILE = String.raw`\x60?(?:docs/[\w./-]+\w|(?:platform|owner|community|pipeline)\.yaml)\x60?`;
+
+/** 293.9 The same text without the files only the team has: "(docs/api/platform.yaml)", "(`LicenseStatus.app_links` in `docs/api/platform.yaml`)". */
+export function withoutPaths(text: string): string {
+  return text.replace(new RegExp(String.raw`\s*\(${OUR_FILE}\)`, "g"), "").replace(new RegExp(String.raw`(?:,\s+|\s+in\s+)${OUR_FILE}(?=\))`, "g"), "");
+}
+
+/** A text of the contract as developers read it, on /developers and in the file they download. */
+export const forDevelopers = (text: string): string => withoutPaths(withoutPhases(text));
 
 function access(operation: Obj, defaultSecurity: unknown): ApiEndpoint["access"] {
   const security = Array.isArray(operation.security) ? operation.security : Array.isArray(defaultSecurity) ? defaultSecurity : [];
@@ -75,7 +114,7 @@ export function buildApiReference(contract: unknown): ApiReference {
   const info = obj(root.info);
   const tags: ApiTag[] = (Array.isArray(root.tags) ? root.tags : []).map((t) => ({
     name: str(obj(t).name),
-    description: withoutPhases(tidy(str(obj(t).description))),
+    description: forDevelopers(tidy(str(obj(t).description))),
     endpoints: [],
   }));
   const byName = new Map(tags.map((t) => [t.name, t]));
@@ -86,7 +125,7 @@ export function buildApiReference(contract: unknown): ApiReference {
       const tagName = str((Array.isArray(operation.tags) ? operation.tags : [])[0]);
       const tag = byName.get(tagName);
       if (!tag) continue;
-      const description = withoutPhases(tidy(str(operation.description)));
+      const description = forDevelopers(tidy(str(operation.description)));
       tag.endpoints.push({
         id: str(operation.operationId),
         method: method.toUpperCase(),
@@ -104,7 +143,7 @@ export function buildApiReference(contract: unknown): ApiReference {
       if (!Object.keys(operation).length) continue;
       const tag = byName.get(str((Array.isArray(operation.tags) ? operation.tags : [])[0]));
       if (!tag) continue;
-      const description = withoutPhases(tidy(str(operation.description)));
+      const description = forDevelopers(tidy(str(operation.description)));
       tag.endpoints.push({
         id: str(operation.operationId),
         method: method.toUpperCase(),

@@ -63,12 +63,12 @@ const SUPPORT_KEY = {
 } as const;
 
 /** The few lines that tell the tiers apart, on a plan card; 133 with its page limit and the team's own limits. */
-function planLines(plan: PlanInfo, { t, num, lang }: DashboardText, limitDefs: PlanLimitDef[] = []): string[] {
+function planLines(plan: PlanInfo, { t, lang }: DashboardText, limitDefs: PlanLimitDef[] = []): string[] {
   const { appUsers, languages, storageGb, analyticsMonths } = plan.limits;
   const extra = limitDefs.filter((d) => plan.extraLimits && d.id in plan.extraLimits).map((d) => t("license.lineExtra", { name: limitDefName(d, lang), value: formatLimit(plan.extraLimits![d.id] ?? null, t("license.unlimited")) }));
   return [
     hasFeature(plan, "ios") ? t("license.lineAndroidIos") : t("license.lineAndroid"),
-    appUsers === null ? t("license.lineUsersUnlimited") : t("license.lineUsers", { count: num(appUsers) }),
+    appUsers === null ? t("license.lineUsersUnlimited") : t("license.lineUsers", { count: appUsers }),
     languages === null ? t("license.lineLanguagesAll") : t("license.lineLanguages", { count: languages }),
     // 51
     storageGb === null ? t("license.lineStorageUnlimited") : t("license.lineStorage", { size: formatStorage(storageGb) }),

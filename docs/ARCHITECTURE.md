@@ -4192,7 +4192,12 @@ Where the documentation lives, for whoever brings it up to date next:
   and Delivery & offers' `delivery-and-offers` (131.54).
 - **The developer docs**: `src/content/docs-developer.ts` (the `my-own-api`
   guide) and `/developers`, made from `docs/api/openapi.yaml` through
-  `src/content/api-reference.json`.
+  `src/content/api-reference.json`. The page and the contract developers
+  download (`public/developers/openapi.yaml`, made by
+  `lib/public-contract.ts`) leave out what only the team has: the phases of
+  the roadmap and its own files (293.9). After a change of the contract,
+  `UPDATE_API_REFERENCE=1 npx vitest run tests/unit/api-reference.test.ts`
+  writes both; the tests fail until it has.
 - **Studio's articles**: `studio-elements` (every element of
   `lib/studio/elements.ts` and the inspector), `studio-premium-elements`
   (the photo-first elements, the premium library, the maps' looks, the live

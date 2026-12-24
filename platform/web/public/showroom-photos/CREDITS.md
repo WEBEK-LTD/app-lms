@@ -1,6 +1,6 @@
 # Photo credits
 
-260 The car showroom templates' and sample cars' photos (Diwan, Mizan and Layan). All come from Wikimedia Commons (photos first published on Unsplash), were resized to at most 760 pixels across, and are dedicated to the public domain (CC0 1.0); each file's Commons page has the terms. The showrooms, prices, mileages and people in the templates and samples are fictional.
+The car showroom templates' and sample cars' photos (Diwan, Mizan and Layan). All come from Wikimedia Commons (photos first published on Unsplash), were resized to at most 760 pixels across, and are dedicated to the public domain (CC0 1.0); each file's Commons page has the terms. The showrooms, prices, mileages and people in the templates and samples are fictional.
 
 - **audi-allroad.jpg**: "White audi suv (Unsplash).jpg" by Mika Matin mikamatin, CC0 1.0. https://commons.wikimedia.org/wiki/File:White_audi_suv_(Unsplash).jpg
 - **bmw-m4.jpg**: "White BMW by the sidewalk (Unsplash).jpg" by Lance Anderson lanceanderson, CC0 1.0. https://commons.wikimedia.org/wiki/File:White_BMW_by_the_sidewalk_(Unsplash).jpg
@@ -19,6 +19,6 @@
 
 The three marks (**mark-diwan.png** the pointed arch over a claret plinth, **mark-mizan.png** the M of two posts and a balance beam with its red tick, **mark-layan.png** a plain L in one soft stroke, redrawn so it can't read as a J) were drawn for Yallapp; they are the templates' launch screen marks until the owner sets the app's own icon.
 
-266 The two premium templates' marks (**mark-majd.png** a champagne diamond over a horizon line, on the night; **mark-raya.png** an ink pole with a signal-orange pennant, on porcelain) were drawn for Yallapp in the same way, as Majd's and Raya's launch screen marks until the owner sets the app's own icon. Majd and Raya use only the photos above.
+The two premium templates' marks (**mark-majd.png** a champagne diamond over a horizon line, on the night; **mark-raya.png** an ink pole with a signal-orange pennant, on porcelain) were drawn for Yallapp in the same way, as Majd's and Raya's launch screen marks until the owner sets the app's own icon. Majd and Raya use only the photos above.
 
-The car showroom designs' two pictures each (public/design-pictures/car-showroom-gazette-1.jpg and -2.jpg, car-showroom-telemetry-*, car-showroom-salon-*) are 16:9 crops of mercedes-silhouette, gullwing, camaro, porsche-rain, porsche-964 and interior-day above, under the same CC0 1.0 terms.
+The car showroom designs' two pictures each (/design-pictures/car-showroom-gazette-1.jpg and -2.jpg, car-showroom-telemetry-*, car-showroom-salon-*) are 16:9 crops of mercedes-silhouette, gullwing, camaro, porsche-rain, porsche-964 and interior-day above, under the same CC0 1.0 terms.

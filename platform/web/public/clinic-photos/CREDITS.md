@@ -1,6 +1,6 @@
 # Photo credits
 
-247.8 The Clinic designs' photos (Studio's whole designs for a clinic project). All come from Wikimedia Commons, were cropped to 16:10 and resized to 1200 × 750, and are dedicated to the public domain (CC0 1.0) or in the public domain (works of the United States government); each file's Commons page has the terms. No patient's face shows in them.
+The Clinic designs' photos (Studio's whole designs for a clinic project). All come from Wikimedia Commons, were cropped to 16:10 and resized to 1200 × 750, and are dedicated to the public domain (CC0 1.0) or in the public domain (works of the United States government); each file's Commons page has the terms. No patient's face shows in them.
 
 - **consultation.jpg**: "Stethoscope A.jpg" by US Air Force, Public domain. https://commons.wikimedia.org/wiki/File:Stethoscope_A.jpg
 - **dental-chair.jpg**: "Dentist (Unsplash).jpg" by Daniel Frank fr3nks, CC0 1.0. https://commons.wikimedia.org/wiki/File:Dentist_(Unsplash).jpg
