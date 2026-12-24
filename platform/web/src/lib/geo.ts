@@ -3,10 +3,20 @@ import { trustedProxySecret } from "./env";
 
 /**
  * The visitor's country, from the request as it arrived (44 analytics, 52
- * Yallapp's prices). In order: our reverse proxy's `X-Yallapp-Client-Country`
- * (only with its shared secret), Netlify's `x-nf-geo` (JSON, base64 or
- * plain) and `x-country`, then Cloudflare's `cf-ipcountry`. The IP itself is
- * never kept. "XX" and "T1" (unknown, Tor) count as no country.
+ * Yallapp's prices, 72 its WhatsApp number on the signed-in pages).
+ *
+ * - Straight to Netlify: its `x-nf-geo` (JSON, base64 or plain) and
+ *   `x-country`, then Cloudflare's `cf-ipcountry`.
+ * - 294.8 Through our reverse proxy (yallapp.com.tr on host.webek.org, known
+ *   by its shared secret): its `X-Yallapp-Client-Country`, when it sends one.
+ *   Netlify's lookup only when it was about the visitor: it goes by the first
+ *   `X-Forwarded-For` address (measured on the live site, 24 December 2026),
+ *   so that has to be the address the proxy names as the visitor's. Else the
+ *   country is unknown: a lookup of the proxy's own address would put every
+ *   visitor in the proxy's country, and the other two headers say nothing
+ *   there that a visitor couldn't have typed.
+ *
+ * The IP itself is never kept. "XX" and "T1" (unknown, Tor) count as no country.
  */
 
 const COUNTRY = /^[A-Z]{2}$/;
@@ -29,17 +39,24 @@ function geoCountry(header: string): string | null {
   return null;
 }
 
+/** Whether our reverse proxy sent the request: it carries the secret only the two know. */
+function fromOurProxy(list: Headers, proxySecret: string | undefined): boolean {
+  const sent = list.get("x-yallapp-proxy-secret");
+  return Boolean(proxySecret && sent && safeEqual(sent, proxySecret));
+}
+
+/** Whether Netlify looked up the visitor, not the proxy between them: the address it went by is the one the proxy names. */
+function lookedUpTheVisitor(list: Headers): boolean {
+  const visitor = list.get("x-yallapp-client-ip")?.trim();
+  return Boolean(visitor) && list.get("x-forwarded-for")?.split(",")[0]?.trim() === visitor;
+}
+
 export function countryFromHeaders(list: Headers, proxySecret: string | undefined = trustedProxySecret()): string | null {
-  if (proxySecret) {
-    const sent = list.get("x-yallapp-proxy-secret");
-    if (sent && safeEqual(sent, proxySecret)) {
-      const proxied = valid(list.get("x-yallapp-client-country"));
-      if (proxied) return proxied;
-    }
-  }
   const geo = list.get("x-nf-geo");
-  const fromGeo = geo ? geoCountry(geo) : null;
-  return fromGeo ?? valid(list.get("x-country")) ?? valid(list.get("cf-ipcountry"));
+  if (fromOurProxy(list, proxySecret)) {
+    return valid(list.get("x-yallapp-client-country")) ?? (geo && lookedUpTheVisitor(list) ? geoCountry(geo) : null);
+  }
+  return (geo ? geoCountry(geo) : null) ?? valid(list.get("x-country")) ?? valid(list.get("cf-ipcountry"));
 }
 
 /**
@@ -69,12 +86,12 @@ export function acceptLanguageRegion(header: string | null | undefined): string 
   return null;
 }
 
-/** 52 The country for prices: the host's (or our proxy's), else the browser's language region; null when neither says. */
+/** 72 The country for what the server picks itself: the host's (or our proxy's), else the browser's language region; null when neither says. */
 export function visitorCountry(list: Headers, proxySecret: string | undefined = trustedProxySecret()): string | null {
   const country = countryFromHeaders(list, proxySecret);
   if (country) return country;
-  // 268 On Netlify (its geolocation header there) an unknown country stays unknown: the cached pages
-  // are kept per Egypt or not by that geolocation, never by the browser's language.
-  if (list.has("x-nf-geo")) return null;
+  // 268 On Netlify (its geolocation header there), 294.8 and through our proxy, a country nobody
+  // knows stays unknown: a browser's language says "en-US" in most of the world.
+  if (list.has("x-nf-geo") || fromOurProxy(list, proxySecret)) return null;
   return acceptLanguageRegion(list.get("accept-language"));
 }

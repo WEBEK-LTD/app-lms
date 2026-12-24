@@ -3,9 +3,10 @@ import type { ContactSetting } from "./data/types";
 /**
  * 72 Yallapp's WhatsApp support numbers, 294 three of them (the owner's, 24
  * December 2026): one for customers in Egypt, one for customers in Türkiye
- * and one for everywhere else. Shared by the server and the browser (no
- * secrets here): the server picks by the visitor's country when it knows it,
- * and pages built ahead of time pick in the browser (`WhatsAppLink`).
+ * and one for all other countries. Shared by the server and the browser (no
+ * secrets here): the public pages pick in the browser (`WhatsAppLink`), the
+ * signed-in ones on the server, by the account (lib/contact.ts
+ * `getVisitorContact`).
  */
 
 export type WhatsAppRegion = "egypt" | "turkiye" | "international";
@@ -68,17 +69,25 @@ const ORDER: Record<string, readonly WhatsAppRegion[]> = {
 };
 const EVERYWHERE_FIRST: readonly WhatsAppRegion[] = ["international", "turkiye", "egypt"];
 
+/** The order the three are listed in: 294.10 the reader's own first where their account says where they are (`country`), then the language's. */
+export function regionOrder(lang: string, country?: string | null): readonly WhatsAppRegion[] {
+  const order = ORDER[lang] ?? EVERYWHERE_FIRST;
+  if (!country) return order;
+  const own = regionOf(country);
+  return [own, ...order.filter((region) => region !== own)];
+}
+
 /** The three numbers as a page or an email lists them, each with where it's for. */
-export function whatsappList(lines: WhatsAppLines, labels: WhatsAppLabels, lang = "en"): (WhatsAppLine & { label: string })[] {
-  return (ORDER[lang] ?? EVERYWHERE_FIRST).map((region) => ({ ...lines[region], label: labels[LABEL[region]] }));
+export function whatsappList(lines: WhatsAppLines, labels: WhatsAppLabels, lang = "en", country?: string | null): (WhatsAppLine & { label: string })[] {
+  return regionOrder(lang, country).map((region) => ({ ...lines[region], label: labels[LABEL[region]] }));
 }
 
 /**
  * The numbers on one line, each with where it's for, for emails and other
  * plain text: "+1 623 887 5265 (International) · +90 541 847 79 76 (In Türkiye) · +20 104 256 0010 (In Egypt)".
  */
-export function allWhatsApp(lines: WhatsAppLines, labels: WhatsAppLabels, lang = "en"): string {
-  return whatsappList(lines, labels, lang)
+export function allWhatsApp(lines: WhatsAppLines, labels: WhatsAppLabels, lang = "en", country?: string | null): string {
+  return whatsappList(lines, labels, lang, country)
     .map((line) => `${line.display} (${line.label})`)
     .join(" · ");
 }
@@ -95,16 +104,23 @@ export function whatsappFor(lines: WhatsAppLines, country: string | null | undef
   return lines[regionOf(country)];
 }
 
-const REGION_OF_ZONE: Record<string, WhatsAppRegion> = { "Africa/Cairo": "egypt", "Europe/Istanbul": "turkiye", "Asia/Istanbul": "turkiye" };
+/** Cairo's and Istanbul's time zones, by each name a browser may give them. */
+const REGION_OF_ZONE: Record<string, WhatsAppRegion> = { "Africa/Cairo": "egypt", Egypt: "egypt", "Europe/Istanbul": "turkiye", "Asia/Istanbul": "turkiye", Turkey: "turkiye" };
+
+/** A time zone named after a place ("Europe/Berlin", "America/Argentina/Ushuaia"); "UTC", "GMT", "Etc/GMT-3" or "+03:00" don't say where. */
+const PLACE = /^(?!Etc\/)[A-Za-z_]+\/./;
 
 /**
- * In the browser, for a page built ahead of time (no country from the
- * request): the region of its time zone (Cairo's or Istanbul's), else of the
- * country its preferred language names (Phase 52's last hint, `ar-EG`, `tr-TR`).
+ * In the browser: where its time zone is, Cairo, Istanbul or 294.9 anywhere
+ * else (a Turkish browser in Berlin is in Germany: the international number).
+ * Only without one that names a place, the country that its preferred
+ * language names (Phase 52's last hint, `ar-EG`, `tr-TR`).
  */
 export function browserRegion(timeZone: string | undefined, languages: readonly string[]): WhatsAppRegion {
-  const byZone = REGION_OF_ZONE[timeZone ?? ""];
+  const zone = timeZone ?? "";
+  const byZone = REGION_OF_ZONE[zone];
   if (byZone) return byZone;
+  if (PLACE.test(zone)) return "international";
   for (const tag of languages) {
     const country = tag.split("-").slice(1).find((part) => /^[A-Za-z]{2}$/.test(part));
     if (country) return regionOf(country);

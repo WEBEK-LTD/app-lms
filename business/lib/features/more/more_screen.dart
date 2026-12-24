@@ -12,6 +12,7 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/l10n.dart';
 import '../../core/widgets/states.dart';
 import '../../core/api/models.dart';
+import '../../l10n/app_localizations.dart';
 import '../account/apps_screen.dart';
 import '../team/team_screen.dart';
 import '../shell/home_shell.dart';
@@ -375,14 +376,7 @@ class MoreScreen extends ConsumerWidget {
           group([
             // 72, 294 Yallapp's numbers, each with where it's for.
             if (me.links.allWhatsapp) ...[
-              for (final (url, place) in [
-                (
-                  me.links.supportWhatsappInternational,
-                  l10n.whatsappInternational,
-                ),
-                (me.links.supportWhatsappTurkiye, l10n.whatsappInTurkiye),
-                (me.links.supportWhatsappEgypt, l10n.whatsappInEgypt),
-              ])
+              for (final (url, place) in _numbers(me.links, l10n))
                 if (url != null)
                   tile(
                     AppIcons.whatsapp,
@@ -477,6 +471,20 @@ class MoreScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// 72, 294 Yallapp's WhatsApp numbers with where each is for, 294.10 the one
+/// for the account's country first.
+List<(String?, String)> _numbers(MeLinks links, AppLocalizations l10n) {
+  final all = [
+    (links.supportWhatsappInternational, l10n.whatsappInternational),
+    (links.supportWhatsappTurkiye, l10n.whatsappInTurkiye),
+    (links.supportWhatsappEgypt, l10n.whatsappInEgypt),
+  ];
+  return [
+    ...all.where((number) => number.$1 == links.supportWhatsapp),
+    ...all.where((number) => number.$1 != links.supportWhatsapp),
+  ];
 }
 
 class _BiometricTile extends ConsumerStatefulWidget {

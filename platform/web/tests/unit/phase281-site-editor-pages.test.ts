@@ -63,10 +63,10 @@ const PAGES: Record<MarketingPage, (lang: L) => Promise<ReactNode>> = {
  * Each page's HTML with nothing published, as it was before this part (the same mocks and day: the plans as
  * Yallapp ships them; then with every period and lifetime, below). A later change to a page's own content
  * changes these on purpose: print the new ones then.
- * 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and once more that day, for the three contact numbers.
+ * 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and twice more that day, for the three contact numbers and (294.8) the single WhatsApp links, now picked in the browser.
  */
 const BEFORE: Record<string, Record<L, string>> = {
-  pricing: { en: "b894dd9baf6f9d001e39d38382bfebdc50b3a17d11898e93f2a2e94f940da883", ar: "3e4ae66a059cbcfc299eff36e3591f15c20e9c9309f6609abfb3ed12c0d27176", tr: "d7d7bc9032521596a35c7f774e53fed3e92392eb554abe776055296b556079c4" },
+  pricing: { en: "b60e16d8201eae0c829c2c1ba73a0bfb12f756eebb68590b4b34028ed7584b8c", ar: "eb74d79a767ec53f87abded700c3a5d50ef7ad3aa14e0a1b71f5db474fa7e024", tr: "eca975a93c9731361acf1acca7c1609ccdd8515d746a421b230539de24e7d937" },
   features: { en: "48184e0818fc74be5748a76c16706a127d527222e234b4f0ad4bef9d6850d334", ar: "8d30830732caf680c9d765b57748af1b735eadfe53fabf87c8f8215cc9a10526", tr: "87d332b4c4f8a994a823addc2a62efeec295e5de2f98dc4500561c53078c58d1" },
   "how-it-works": { en: "dd3ef1994b0e65c5f95a1abc4aa0a26c42e91d767d318f3e5b0896c55c757820", ar: "c23f41db06916f733157be5280c30564cb3ee51360ec971a4c0944be97754bce", tr: "f40c15b78ca15e981ba2af5bcbc69776a0a3cf0c5624b012b9e09cc9dd6911a4" },
   integrations: { en: "39ec84cc197d0413f877aee7d309d04270b9d10d7dee7c622b41e1128d6f7784", ar: "74a36cfd4d617f80d5e14027c5d54c75171b25979a837a090b748a603a7584da", tr: "7621f6894b8df0f25bed8b2105203e08b6e241f4b649297788d7173924cb1cea" },
@@ -74,9 +74,9 @@ const BEFORE: Record<string, Record<L, string>> = {
   faq: { en: "3136766151c2ada0073475479ed77281f65984425072482a90c642c6296a7eda", ar: "a57555a26b7bc954dfa5cab3ca1d92dec78008bd99183ae145f0aa2ed18171ff", tr: "f0e5180326f88c59afa7e6ebb85fd986b1fa3966260de6c8341f5002676c2648" },
   // The pricing page with every period and lifetime on sale (`?period=` none, 12 and lifetime).
   // 293 Taken again on 24 December 2026: the Studio plan's card says its app users, languages and support, and its missing choice as it is ("Pages saved as your own templates"), are their only changes.
-  "periods-": { en: "8f3919184c5a97f1f7961f592be206c152267f330a391f3b8232799d852b7288", ar: "3d85502f598106201228dd7b6c1d28b5fbeb329b032da79d29f2572f80fe499d", tr: "00da2c64ab1b662fb6813ded9e6679d57d54ffdc5deba8e9e922248be2919512" },
-  "periods-12": { en: "1588e49a73e6280e000495561f4cb7a1a1c70cdf873a124349fade1cb2e99813", ar: "ca9484992239a86e61619b62feb82bb840d429167a0565bbcbc881633a0bf971", tr: "89b6aa9b1f0964cc64697d01234c9b39da7c53cc4a1711053dce9fd7e18b8c58" },
-  "periods-lifetime": { en: "18699887288aa14c2fe256d207fb821917477604fea59b6377ffed89b9bb4ff4", ar: "1b72d57bb0601d38b833a67287bc04ed55b1589d5765046795cbd219edc90605", tr: "efff9ecc53a0763866afb2aa789f6e930054a768296d668830028ed785e853ce" },
+  "periods-": { en: "b12480397172e6ce5575f0fd68d8b6ee68687180b6668997144a5745e9463f48", ar: "072032f7c52956c9ac381ed239f1c5c09289e1ce355362ffd809f1f6f5249ccb", tr: "2f7f5159c5433138ca4d268788633c39f6c18ea0ca0487d5d15ec9d0cf4b0eb4" },
+  "periods-12": { en: "479871f9afaea86c4db69113e62f3889649fcd317d61e7c24ef0b58564149056", ar: "814ada0d6ced567b26f308923d613e2ed3e3acb5668b7dd1cf025961f240a833", tr: "52481a5aaccf8686334dd961250062e88465e160aa2b5fba78b7fa4164e86259" },
+  "periods-lifetime": { en: "b55f25f24d0eb6b01ec9e5ea42b0521df78264d6bae8c027a78ea3cab9aba29e", ar: "c6b1375ce29fa3d156edc6079b3871dc9055ac0f9818e8adcd1b48bc4187a10b", tr: "fc592f414f930486bc1c2f4f00f3165e63306276188945a93e8b4ad96a04dbb8" },
 };
 
 /** Plans with every period and lifetime, typed as the team would in Admin › Plans (none of them Yallapp's prices). */

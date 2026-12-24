@@ -83,7 +83,7 @@ const PAGES: Record<string, (lang: L) => Promise<ReactNode>> = {
  * Each page's HTML with nothing published, as it was before this part (the same mocks and day, the two
  * templates below; ids the store makes left out). A later change to a page's own content changes these on
  * purpose: print the new ones then.
- * 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and once more that day, for the three contact numbers.
+ * 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and twice more that day, for the three contact numbers and (294.8) the single WhatsApp links, now picked in the browser.
  */
 const BEFORE: Record<string, Record<L, string>> = {
   "solutions": { en: "04b502bafab4b529be59aae7a14336cca2bdf88b17074b0d5f3f01b032cdc996", ar: "c04fa7b419d85fbf7c3949e395e43a82e78e48a886a7b2c2d2526f161b11d84f", tr: "383a17ab4589ca82671e40889b5ce039aab3c6fcedbcf62c7c94d89046b29def" },
@@ -95,15 +95,15 @@ const BEFORE: Record<string, Record<L, string>> = {
   "templates?q": { en: "1cd66e4c41524642c82e6547c5ccf6883af023e6a066975407a22ceaa1e8362b", ar: "2a3ef32125cfd7f5deace5de8d44b7743c66d799c87014d745e62547e90a1fb3", tr: "57b2462e6db5fc35de66a124a64c5604c4b60e3a36cffefa3c21eb01bad4acfe" },
   "template:peony-house": { en: "0f9fbeb49f0ac547382172f6e701ce6ce72598ab2f0817ef269da9c68d75f201", ar: "31834d7a5eebf24de3188ee94b9a9800ed2921c556cf5d5d742143882bc73e4c", tr: "4f82c1ac841eecbbcfd0c1ee8be2641b8c650ba77b14db74a274fbc37500a576" },
   "template:quiet-market": { en: "3b9301a875227e1ea6734b240091f8c4d880f4ab81fa1b32fba24c3d433321fd", ar: "bfcd59c803608a84e04b4afe18084e985811dfce5cb4ce0a8a254993ce0cb309", tr: "a5f56938a8c7d6562c54fac5711f6d69075c21cb760f345c4dbd39b50b827970" },
-  "story:school": { en: "bc74ff922cbe9b91df300759f04c4e55a3d46e62156cb48fd78e9bc05371c193", ar: "942e9fdecac2ae930972b6928b011d02349a86f17a69c65a992e6e087a6f00ef", tr: "95ed75b2032af46a07f58f2728ef36684aa6fedb6233ece09c1ac0eac6ab98d7" },
-  "story:car-showroom": { en: "b091749553c420c3d586785d24134036620f79e83a42089916e81b6dc40d8756", ar: "b6508a18a48a3f2b06c42b12c4ab14a7e5338fa334d9a2794850be4da731e319", tr: "e9a230a4e540669a19cf97abf9cc921db8a81088bdd37db52b3e1ae33b340166" },
+  "story:school": { en: "f6bdf52cb98fe2116e2696e7636abee64cab19f98202efaea09ca72368d6a99c", ar: "46a004a9c04b9a13d8b5ab918cd8407c713e326ce8b4753492598e5c01aa8981", tr: "4f0aae9ae8ab620ad60fbadc625dc064a67e59408f1134e1bb4737e8a3a3b60f" },
+  "story:car-showroom": { en: "85131d6f5601bcc3696eabfe7edf03f5f1f8c2643be3765680213f5d3910121c", ar: "a27eec8cb3e8375545e3e1a025214badcd43790778060e57531ea3a02579690a", tr: "cc433ecce74564cd5cbcc4d512edca6a0a4a81eaa4f0899fb931063d5665ca55" },
   "docs": { en: "bea8a619f1b34f9e7b640d087bc76d42e61fd4e613f11ee8c1b04eb5dae86a69", ar: "88f8d38ef6b11e34ce7de391494e8b4e6324770acdaa02580ec858a0d796cef6", tr: "5bb508dc759d75b05298b77d206a36ad5a4ff6a97d445d1368ce41ed39cdfb5b" },
   "doc:getting-started": { en: "a45d958b55df9be7c343f5c294a0f7a0872d5456244fa309ddd1ee84ef3449a6", ar: "8033f04af95eda43aba4d0cda9faea7357228cdca0187fcb20efed65af2118cb", tr: "5df5055df469804c28aefd90e25e694a80167020513ed311280861b64d25368c" },
   "doc:create-account": { en: "b92511adb9c0de50f60bc6be23f96412138d1e553f37e89ae231bbc19537d15b", ar: "59026b48f578a884c3e402536a823d7b54d1bcb8418fff5f2162f72a9d0cd2a2", tr: "9020c1b5a02b6c3ef8677d748c051073604741d711473cf880d3b8b4b14ae9a1" },
   "doc:yallapp-business": { en: "4094a97b40171352933051937b0934a8c3f8c205867c4ebe8ba7249d8fb4a1f5", ar: "e735f02ca7683761b58c0e6b479083ee063b8a88dddc20cf6d4e910c9eeeb8d0", tr: "2c9d9ad153b460c5138be2833d923136bb71cfe0af86978514fb593305adfd89" },
   "doc:yallapp-studio": { en: "02f1807266ce93dfead16ec3823bcae5dc490a8d4fa21145fae7baf23a3845ed", ar: "cdc8ecc6abd462795779438b3da31d0ad9ee3d7df2d5287d161b7f7097298754", tr: "10551d6a73f51ead7fe8037ca3ae2b704ecc2ce6ddd8e4ad03530f0fa0bf9dfd" },
-  "occasion:black-friday": { en: "c0abb4f16b44594121cab545f273a9c86053dfa423f72c833d41509d20759aee", ar: "70d0f4ec126c5380f516e5b56eca4b086055c7908052a2770f85a1cb2ccdffe7", tr: "9b9290faf4a2c53660dca804cb3df6cdf54181d23bab9e82b680239219f04685" },
-  "occasion:black-friday@live": { en: "65b6476124a518e54ce89d1685ca75503ca4851a7a16d69f369d626d1db72192", ar: "5cba3854a3083ecd52d769953599766ffff391c79ab6b17267f2977574c271d0", tr: "b1002abfb48b38e3477ef9721defc7f7c4a0c56be984901711983f6f0897cd45" },
+  "occasion:black-friday": { en: "399a7502df1e000d1198d3a2a43edd61aeba677101a970fc218ec6bc0a19d3e1", ar: "482c15a978522d955177ab6e618566fbeb3f0b9ace9dbe15ebbccd37286f9d34", tr: "375bd3d3f1644f4f134ee13b6f8bb942ac11843278850919b92434dcfa8aef49" },
+  "occasion:black-friday@live": { en: "6963c09622b1d38cc58d0ec965c83cd9142f722ac22dbd724c810f6c6a64a2b1", ar: "7055aa44a8b64116fd34aa651a2b53b2047517e5dbb70b18dc79a9b5fff88503", tr: "24b513b2a17e3bc70740932f756b4d40ef1036bbe2d1b232033e728a675f97f7" },
   "occasion:new-year": { en: "cb82443e38de02d58aa52b3e14d568fe46c9c8832565cb76adcfe4947b6e3d1a", ar: "ac0b3d4b9049b275537b7d84a12b9a4e3a8b0d98f0f874429c33ea7885e52eb8", tr: "587687229cb5ee8b4fdcd65589e55e2a523d442bfeefaae32ecbe3365120a103" },
   "occasion:new-year@upcoming": { en: "cb82443e38de02d58aa52b3e14d568fe46c9c8832565cb76adcfe4947b6e3d1a", ar: "ac0b3d4b9049b275537b7d84a12b9a4e3a8b0d98f0f874429c33ea7885e52eb8", tr: "587687229cb5ee8b4fdcd65589e55e2a523d442bfeefaae32ecbe3365120a103" },
   "occasion:new-year@live": { en: "91b32e6e202af97dcd7c6c782871b04b83c90d26cf578f8e5ef000d7a0e2f1fd", ar: "ba61b63afa7b6c77dae3171e53eadaa7636fa2c28b02c4d3fd2262460526b540", tr: "2e6a14f0371e28273b45bcff66584f8e7052cb42d9f7d1043e750c6aa140eb96" },

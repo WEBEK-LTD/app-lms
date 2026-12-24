@@ -1,4 +1,5 @@
 import "server-only";
+import { accountCountry } from "../account/country";
 import { appLabel } from "../app/label";
 import { appZone, DEFAULT_ZONE, zoneOfPhone } from "../analytics/zone";
 import { orderNumber } from "../catalog/settings";
@@ -72,6 +73,7 @@ export async function planReceiptDocument(store: DataStore, payment: PlanPayment
     zone,
     contact: contact?.value ?? DEFAULT_CONTACT,
     invoiceLines: lines,
+    country: accountCountry(client),
   });
   return document;
 }

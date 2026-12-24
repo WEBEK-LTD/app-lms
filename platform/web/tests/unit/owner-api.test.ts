@@ -224,6 +224,16 @@ describe("58 the Owner API", () => {
       expect((me.body.apps as unknown as { name: string }[]).map((a) => a.name).sort()).toEqual(["Gala Nights", "Leyla Shop", "Moda Café", "Nile Clinic", "Nour Academy"]);
     });
 
+    it("294.10 gives the account's own WhatsApp number of ours, which the help screen puts first: its country's, else its own number's", async () => {
+      const support = async () => (await call("GET", "/me", { token: (await signIn()).access_token })).body.links as unknown as Record<string, string>;
+      // No country yet: the account's +90 number.
+      expect(await support()).toMatchObject({ support_whatsapp: "https://wa.me/905418477976", support_whatsapp_turkiye: "https://wa.me/905418477976", support_whatsapp_egypt: "https://wa.me/201042560010", support_whatsapp_international: "https://wa.me/16238875265" });
+      await store.updateClient(client.id, { country: "EG" }, NOW);
+      expect((await support()).support_whatsapp).toBe("https://wa.me/201042560010");
+      await store.updateClient(client.id, { country: "SA" }, NOW);
+      expect((await support()).support_whatsapp).toBe("https://wa.me/16238875265");
+    });
+
     it("refuses a wrong password in the request's language, and counts with the website's limits", async () => {
       const wrong = await call("POST", "/auth/sign-in", { body: { email: "leyla@cafe.test", password: "nope", device: { name: "Pixel", platform: "android" } }, lang: "ar" });
       expect(wrong).toMatchObject({ status: 401, body: { code: "invalid_credentials", message: "البريد الإلكتروني أو كلمة المرور غير صحيحة." } });

@@ -21,7 +21,7 @@ import { LEGAL_COMPANY } from "@/lib/company";
 import { sha256Hex } from "@/lib/crypto/tokens";
 import type { Coupon } from "@/lib/data/types";
 import { acceptLanguageRegion, countryFromHeaders, visitorCountry } from "@/lib/geo";
-import { CACHE_SECONDS, CACHED_PAGES, COUNTRY_VARY_HEADERS, PRICED_PAGES } from "@/lib/geo-vary";
+import { CACHE_SECONDS, CACHED_PAGES, pageVaryHeaders, PRICED_PAGES } from "@/lib/geo-vary";
 import type { PaymentAccount } from "@/lib/payments/provider";
 import { callbackUrls } from "@/lib/payments/routes";
 import { PLAN_INFO, planPrice, planPriceOf, plansWith } from "@/lib/plans";
@@ -64,6 +64,38 @@ describe("52 the visitor's currency", () => {
     expect(visitorCountry(new Headers({ "accept-language": "ar-EG" }), undefined)).toBe("EG");
     expect(visitorCountry(new Headers({ "accept-language": "ar-EG", "x-country": "US" }), undefined)).toBe("US");
     expect(visitorCountry(new Headers(), undefined)).toBeNull();
+  });
+
+  it("294.8 through our reverse proxy: its own word, or Netlify's about the visitor's address, never a lookup of the proxy itself", () => {
+    const secret = "s".repeat(32);
+    const geo = (code: string) => Buffer.from(JSON.stringify({ country: { code } })).toString("base64");
+    const proxied = (more: Record<string, string>) => new Headers({ "x-yallapp-proxy-secret": secret, "x-yallapp-client-ip": "41.33.0.7", ...more });
+    // Netlify looked up the proxy (in Finland), or nobody can tell whom: unknown, and no other header or the browser's language stands in for it.
+    for (const more of [
+      { "x-nf-geo": geo("FI") },
+      { "x-nf-geo": geo("FI"), "x-forwarded-for": "95.217.96.219" },
+      { "x-nf-geo": geo("FI"), "x-forwarded-for": "95.217.96.219, 41.33.0.7" },
+      { "x-nf-geo": geo("TR"), "x-forwarded-for": "78.180.0.1, 41.33.0.7" },
+      { "x-country": "FI", "cf-ipcountry": "FI" },
+      { "accept-language": "ar-EG,ar;q=0.9" },
+      {},
+    ]) {
+      expect(countryFromHeaders(proxied(more), secret), JSON.stringify(more)).toBeNull();
+      expect(visitorCountry(proxied({ "accept-language": "tr-TR", ...more }), secret), JSON.stringify(more)).toBeNull();
+    }
+    // An address without the proxy's own word for it says nothing either.
+    expect(countryFromHeaders(new Headers({ "x-yallapp-proxy-secret": secret, "x-nf-geo": geo("FI"), "x-forwarded-for": "95.217.96.219" }), secret)).toBeNull();
+    // Netlify looked up the visitor the proxy names.
+    expect(countryFromHeaders(proxied({ "x-nf-geo": geo("EG"), "x-forwarded-for": "41.33.0.7, 95.217.96.219" }), secret)).toBe("EG");
+    expect(visitorCountry(proxied({ "x-nf-geo": geo("EG"), "x-forwarded-for": "41.33.0.7" }), secret)).toBe("EG");
+    // The proxy's own word comes first.
+    expect(countryFromHeaders(proxied({ "x-yallapp-client-country": "tr", "x-nf-geo": geo("FI") }), secret)).toBe("TR");
+    expect(countryFromHeaders(proxied({ "x-yallapp-client-country": "XX", "x-nf-geo": geo("FI") }), secret)).toBeNull();
+    // Without its secret, or with a wrong one, it's a visitor who came straight to Netlify.
+    for (const sent of [{}, { "x-yallapp-proxy-secret": "w".repeat(32) }]) {
+      expect(countryFromHeaders(new Headers({ ...sent, "x-yallapp-client-country": "EG", "x-yallapp-client-ip": "41.33.0.7", "x-nf-geo": geo("DE") }), secret)).toBe("DE");
+      expect(countryFromHeaders(new Headers({ ...sent, "x-yallapp-client-country": "EG" }), secret)).toBeNull();
+    }
   });
 });
 
@@ -239,19 +271,19 @@ describe("52 plans and payments", () => {
   });
 });
 
-describe("52 caches keep one copy per country", () => {
-  it("keys Netlify's cache on the country headers, the session and Egypt-or-not on the pages that show prices", async () => {
+describe("52 caches keep one copy for every country", () => {
+  it("294.8 keys Netlify's cache on the address and the session alone on the pages that show prices", async () => {
     const rules = await nextConfig.headers!();
     for (const page of PRICED_PAGES) {
       const rule = rules.find((r) => r.source === page);
       expect(rule, page).toBeDefined();
       expect(rule!.headers).toEqual([
-        { key: "Netlify-Vary", value: "query=q|kind|price|sort|designer|period|demo|download,header=X-Yallapp-Client-Country|X-Country|CF-IPCountry,cookie=yallapp_session|yallapp_manage,country=eg|tr" },
+        { key: "Netlify-Vary", value: "query=q|kind|price|sort|designer|period|demo|download,cookie=yallapp_session|yallapp_manage" },
         { key: "Netlify-CDN-Cache-Control", value: `public, durable, s-maxage=${CACHE_SECONDS}, stale-while-revalidate=86400` },
       ]);
     }
-    // Every header the country is read from on Netlify is in the key (its own geolocation through country=eg|tr: Egypt, 294 Türkiye, or neither).
-    expect(COUNTRY_VARY_HEADERS).toEqual(["X-Yallapp-Client-Country", "X-Country", "CF-IPCountry"]);
+    // Nothing about the visitor's country: the prices are dollars for all (291.2), and the browser picks the WhatsApp number.
+    expect(pageVaryHeaders()[0]!.value).not.toMatch(/country|header=/i);
   });
 
   it("268 every public page made per request is cached, in every language", async () => {

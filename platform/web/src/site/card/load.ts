@@ -12,7 +12,8 @@ import type { BusinessCard } from "@/lib/cards/types";
  * 290 What the cards' pages read for a request: the visitor's language
  * (for addresses without one) and the cards, Yallapp's with the contact
  * details of Admin › Settings where it has none of its own (the WhatsApp
- * number for the visitor's country, as everywhere on the site).
+ * number for the visitor's country as the server knows it: every link on the
+ * card, its QR code and the saved contact give the same one).
  */
 
 /** The language of /card and /card/{slug}: the visitor's choice, else their browser's. */

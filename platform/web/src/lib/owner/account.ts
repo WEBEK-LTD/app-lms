@@ -1,6 +1,7 @@
 import { shopFeaturesOn } from "../selling/shop-features";
 import { isLang } from "@/i18n/config";
 import { contextFor } from "./auth";
+import { accountCountry } from "../account/country";
 import { appLabel } from "../app/label";
 import { chatAvailable } from "../chat/access";
 import { planOfLicense } from "../entitlements";
@@ -145,8 +146,8 @@ export async function meJson(ctx: OwnerContext) {
   const { store, baseUrl } = ctx.deps;
   const active = ctx.client.status === "active";
   const [plans, contact] = await Promise.all([getPlans(store), platformSetting(store, "contact")]);
-  // 72, 294 The number for the account's country (Egypt's in Egypt, Türkiye's in Türkiye), and all of them for the help screen.
-  const support = contactFrom(contact?.value ?? DEFAULT_CONTACT, ctx.client.country || null);
+  // 72, 294 The number for the account's country (Egypt's in Egypt, Türkiye's in Türkiye), and all of them for the help screen, which puts that one first.
+  const support = contactFrom(contact?.value ?? DEFAULT_CONTACT, accountCountry(ctx.client));
   const businesses = await businessesJson(ctx, plans);
   return {
     user: { id: ctx.user.id, name: ctx.user.name, email: ctx.user.email, language: isLang(ctx.user.language) ? ctx.user.language : null },

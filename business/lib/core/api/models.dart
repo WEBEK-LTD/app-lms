@@ -165,7 +165,8 @@ class MeLinks {
   final String dashboard;
 
   /// Yallapp's WhatsApp for the account's country (72: Egypt's number in
-  /// Egypt, 294 Türkiye's in Türkiye, else the international one).
+  /// Egypt, 294 Türkiye's in Türkiye, else the international one): one of
+  /// the three below, listed first on the help screen (294.10).
   final String? supportWhatsapp;
 
   /// 72 The numbers, shown with their labels on the help screen; null on

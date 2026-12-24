@@ -9,7 +9,7 @@ import { orderNumber } from "../catalog/settings";
 import { COMPANY, companyLines } from "../company";
 import type { App, CatalogOrder, ContactSetting, CouponRedemption, Donation, PaymentProviderId, PlanPayment } from "../data/types";
 import { donationReference } from "../donations/service";
-import { whatsappLines } from "../contact-lines";
+import { regionOrder, whatsappLines, type WhatsAppRegion } from "../contact-lines";
 import { PROVIDER_NAME } from "../payments/provider";
 import { formatDate } from "@/i18n/format";
 import type { Lang } from "@/i18n/config";
@@ -47,8 +47,14 @@ function provider(id: PaymentProviderId | null | undefined): string {
   return PROVIDER_NAME[id ?? "iyzico"];
 }
 
-/** Yallapp as the seller of its plans: its name, 292 its company, the team's lines for invoices, its website and contact details. */
-export function yallappSeller(lang: Lang, contact: ContactSetting, invoiceLines: string[]): ReceiptParty {
+/** 72, 294 Each of Yallapp's WhatsApp numbers with where it's for. */
+const NUMBER_WORD = { egypt: "whatsappEgypt", turkiye: "whatsappTurkiye", international: "whatsappInternational" } as const satisfies Record<WhatsAppRegion, ReceiptWordKey>;
+
+/**
+ * Yallapp as the seller of its plans: its name, 292 its company, the team's lines for invoices, its website and contact details.
+ * 294.10 `country` is the payer's: its own number of ours comes first.
+ */
+export function yallappSeller(lang: Lang, contact: ContactSetting, invoiceLines: string[], country?: string | null): ReceiptParty {
   const w = wordsFor(lang);
   const numbers = whatsappLines(contact);
   return {
@@ -59,10 +65,7 @@ export function yallappSeller(lang: Lang, contact: ContactSetting, invoiceLines:
       ...invoiceLines.map((l) => l.trim()).filter(Boolean),
       ltrSpan(COMPANY.website.replace(/^https:\/\//, "")),
       ltrSpan(contact.email),
-      // 72, 294 Yallapp's WhatsApp numbers, each with where it's for.
-      w("whatsappInternational", { number: ltrSpan(numbers.international.display) }),
-      w("whatsappTurkiye", { number: ltrSpan(numbers.turkiye.display) }),
-      w("whatsappEgypt", { number: ltrSpan(numbers.egypt.display) }),
+      ...regionOrder(lang, country).map((region) => w(NUMBER_WORD[region], { number: ltrSpan(numbers[region].display) })),
     ],
   };
 }
@@ -118,6 +121,8 @@ export interface PlanReceiptInput {
   zone: string;
   contact: ContactSetting;
   invoiceLines: string[];
+  /** 294.10 The account's country, for which of our numbers comes first; the language's own without it. */
+  country?: string | null;
 }
 
 /** 133 The receipt's word for a plan payment's period. */
@@ -173,7 +178,7 @@ export function planReceipt(input: PlanReceiptInput): ReceiptDocument {
     numberLine: `${w("number")} ${ltrSpan(number)}`,
     headerLines: [`${w("date")}: ${receiptDate(lang, payment.paidAt ?? payment.createdAt, input.zone)}`],
     status: statusOf(w, { refunded: false, refundedCents: 0, demo: false }),
-    seller: yallappSeller(lang, input.contact, input.invoiceLines),
+    seller: yallappSeller(lang, input.contact, input.invoiceLines, input.country),
     buyer: { label: w("billedTo"), name: input.billedTo.name, lines: [ltrSpan(input.billedTo.email)] },
     facts: input.appName ? [[w("app"), input.appName]] : [],
     columns: { item: w("item"), quantity: w("quantity"), amount: w("amount") },

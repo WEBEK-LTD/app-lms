@@ -1054,9 +1054,9 @@ fingerprinting; reports show totals only.
   with `FLAG_SECURE` and can't tell). Academies see "Screenshots taken" per
   lesson (metric `screenshot`, key `lesson:<id>` or `other`). One invalid event fails the
   batch (400); events older than 7 days or 10 minutes ahead are skipped and
-  counted in `dropped`. The country comes from the request (`x-nf-geo` or
-  `x-country` on Netlify, or our proxy's `X-Yallapp-Client-Country` with its
-  secret); the IP is used only as a rate-limit key.
+  counted in `dropped`. The country comes from the request (`lib/geo.ts`,
+  under Phase 52: Netlify's, or our proxy's with its secret; "Unknown" when
+  nobody looked the visitor up); the IP is used only as a rate-limit key.
 - **Storage** (`lib/analytics`, migration `0035_analytics`).
   `analytics_events` keeps raw events for 90 days (72: 40 before), without
   the search text. `analytics_daily` (app, day, metric, key, label, value)
@@ -1147,28 +1147,36 @@ app owners sell to their own customers keeps each app's own currency.
   but no longer read (72). Edits from before
   Phase 52 named a currency: pounds stay the price, dollars become the
   shown dollar price, other currencies are dropped.
-- **The visitor's country** (`lib/geo.ts`), first that answers: our reverse
-  proxy's `X-Yallapp-Client-Country` (trusted only with
-  `X-Yallapp-Proxy-Secret`; the proxy looks the visitor up with
-  `mod_maxminddb`, because Netlify sees the proxy's own country), Netlify's
-  `x-nf-geo` (JSON, base64 or plain) and `x-country`, Cloudflare's
-  `cf-ipcountry` (if a Cloudflare zone is ever put in front), then the region
-  of the browser's preferred language (`Accept-Language: ar-EG`); none:
-  dollars. A signed-in client's account country (`clients.country`, saved
-  from the request at sign-up) comes before the request's
-  (`lib/billing/display.ts`). Spoofing a header only changes what is shown:
-  the charge is the same pounds.
+- **The visitor's country** (`lib/geo.ts`). Straight to Netlify: its
+  `x-nf-geo` (JSON, base64 or plain) and `x-country`, then Cloudflare's
+  `cf-ipcountry` (if a Cloudflare zone is ever put in front). Through our
+  reverse proxy, known by `X-Yallapp-Proxy-Secret` (Phase 294.8): its
+  `X-Yallapp-Client-Country`, which it looks up with `mod_maxminddb` (not on
+  the server yet: 52.8), else Netlify's `x-nf-geo` when that was about the
+  visitor, else unknown. Netlify goes by the first `X-Forwarded-For` address
+  (measured on the live site, 24 December 2026), so the lookup was about the
+  visitor when that is the address in the proxy's `X-Yallapp-Client-Ip`; of
+  the proxy itself it would say Finland for everyone. The region of the
+  browser's language (`Accept-Language: ar-EG`) counts only where there is no
+  proxy and no Netlify (`visitorCountry`). An account's country
+  (`clients.country`) is saved at sign-up: the request's, else the one of the
+  WhatsApp number given (`countryOfNumber` in `lib/account/country.ts`), else
+  none; it comes before the request's. A header a visitor makes up changes
+  only what they are shown themselves: no price depends on the country (291.2)
+  and no cached page reads it.
 - **Caching.** The pages with prices (`/`, `/pricing`, `/yallapp-studio`, the dashboard) are
   rendered per request (`dynamic = "force-dynamic"`, so Next.js sends
   `Cache-Control: private, no-cache, no-store`): browsers and other proxies
   keep no copy. Since Phase 268 Netlify's own cache keeps the public ones for
   five minutes, with the other public pages made per request (`CACHED_PAGES`
   in `lib/geo-vary.ts`): `next.config.ts` sends them with
-  `Netlify-CDN-Cache-Control` and with `Netlify-Vary: query=…,header=
-  X-Yallapp-Client-Country|X-Country|CF-IPCountry,cookie=yallapp_session|
-  yallapp_manage,country=eg|tr`. So there is a copy for Egypt (pounds, its
-  WhatsApp number), one for Türkiye (Phase 294: its WhatsApp number), one for
-  everywhere else, and signed-in people have their own. A plain `Vary` can't
+  `Netlify-CDN-Cache-Control` and with `Netlify-Vary: query=…,cookie=
+  yallapp_session|yallapp_manage`. So there is one copy for every country
+  (Phase 294.8; one each for Egypt, Türkiye and the rest before), and
+  signed-in people have their own: the prices are in dollars for everyone,
+  and the visitor's own currency and WhatsApp number are chosen in the
+  browser. A cached page must never read the visitor's country, or whoever
+  opened it first decides for everyone. A plain `Vary` can't
   be added: Next.js replaces it on app pages with its own. Static or ISR pages must never show
   a price: a page that needs one reads `priceView` (which makes it dynamic)
   or shows prices from the client side.
@@ -2055,20 +2063,26 @@ download.
   Phase 294 that still has the old number for everywhere outside Egypt gets
   the new international one too, with no change to the database, and once
   the form is saved again it is what the team wrote. Where there's room all
-  three show with where each is for, the page's language's own country first
+  three show with where each is for, the page's language's own country first,
+  or the account's own where it's known (294.10, `regionOrder`: receipts, the
+  emails to an account's owner, Yallapp Business's help screen)
   (`whatsappList`: the footer's contact column, the Contact page; the legal
   pages' `{{contact_whatsapp}}`, `{{contact_whatsapp_turkiye}}` and
   `{{contact_whatsapp_egypt}}`, emails' `{{yallapp_whatsapp}}`, receipts,
   Yallapp Business's help screen, the JSON-LD `contactPoint`s with
-  `areaServed`). Where one fits, the number follows the visitor's country as
-  Phase 52 finds it: `getVisitorContact()` on pages rendered per request (a
-  signed-in client's account country, then the request's; Netlify keeps a
-  copy of those pages for Egypt, one for Türkiye and one for the rest,
-  `lib/geo-vary.ts`), and on pages built ahead of time the `WhatsAppLink`
-  client component renders the international number and switches in a browser
-  in Cairo's or Istanbul's time zone or with an Egyptian or Turkish language
-  region, so those pages stay static. The Owner API's
-  `links.support_whatsapp` follows the account's country, and
+  `areaServed`). Where one fits, a public page leaves it to the browser
+  (294.8): the `WhatsAppLink` client component renders the international
+  number and switches once the page has loaded, by the time zone
+  (`browserRegion`): Cairo's is Egypt's number, Istanbul's Türkiye's, any
+  other place's the international one, whatever the browser's language; only
+  a browser whose time zone doesn't say where it is (`UTC`, `Etc/…`) goes by
+  its language's region (294.9). So every button of a page opens the same
+  number, static pages stay static and Netlify keeps one copy of the others.
+  The signed-in pages (the dashboard, Studio's console, the designers' and
+  agencies' areas) and Yallapp's own card use `getVisitorContact()`: the
+  account's country, then the request's, then the country of the account's
+  own WhatsApp number. The Owner API's
+  `links.support_whatsapp` follows the account's country (or its number's), and
   `support_whatsapp_egypt`, `support_whatsapp_turkiye` and
   `support_whatsapp_international` carry them all. Demo apps keep one
   support number (the international one), as the apps show one. The WABEK
@@ -2188,8 +2202,9 @@ download.
   line on the License page ("Prices for Egypt", or for where they are when
   it isn't set). Countries are the ISO codes `libphonenumber-js` knows,
   named in the dashboard's language with `Intl.DisplayNames`. It feeds
-  `priceView` (pounds or dollars), `getVisitorContact` (the WhatsApp number)
-  and the receipts' time zone, as before.
+  `getVisitorContact` (the WhatsApp number), which of our numbers comes first
+  in receipts and emails (294.10) and the receipts' time zone; no longer the
+  prices, in dollars for every country since 291.2.
 
 ## The license key belongs to WordPress apps (Phase 75)
 

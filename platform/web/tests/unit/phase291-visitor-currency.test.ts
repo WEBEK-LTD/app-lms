@@ -126,7 +126,7 @@ describe("291.2 the pages render dollars, one copy for everyone", () => {
     }
   });
 
-  it("keeps the priced pages one cache key per Egypt-or-not, which no longer changes what's shown", () => {
+  it("keeps the priced pages in Netlify's cache (294.8 one copy for every country)", () => {
     expect(PRICED_PAGES).toContain("/pricing");
     expect(PRICED_PAGES).toContain("/ar/lifetime-app-builder");
   });

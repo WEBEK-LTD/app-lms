@@ -1,4 +1,5 @@
 import "server-only";
+import { accountCountry } from "../account/country";
 import { DEFAULT_CONTACT } from "../contact";
 import { allWhatsApp, whatsappLines } from "../contact-lines";
 import { messagesFor } from "@/i18n";
@@ -10,7 +11,7 @@ import { mailDelivered, sendMail } from "../mail";
 import { platformSetting } from "../settings/platform";
 import { appMailTarget, mailerWithFallback, recordOwnMailFailure, sendThroughServer, type MailAttachment, type MailMessage } from "./app-mail";
 import { appLogoUrl } from "../assets";
-import { agencyMailWords, brandForRecipient, type ClientBrand } from "../agencies/brand";
+import { agencyMailWords, clientBrand, clientOfRecipient, type ClientBrand } from "../agencies/brand";
 import { agencyMailTarget, agencyThenPlatformMailer, messagingAgency } from "../agencies/messaging";
 import { dressMail } from "./premium-mail";
 import { emailTemplate, renderTemplate, type EmailTemplateKey, type RenderedEmail, type TemplateText, type TemplateValue } from "./templates";
@@ -39,6 +40,7 @@ export async function templateText(store: DataStore, key: EmailTemplateKey, lang
  * Renders the template with these values (and Yallapp's contact details) without sending it.
  * 56 In Arabic or Turkish, a date written the English way ("31 Mar 2027") is written in that language.
  * 292.9 With `brand` (a white-labelled agency's client), the agency's signature and contact details in place of ours.
+ * 294.10 With the recipient's `country`, its own number of ours before the others.
  */
 export async function renderEmail(
   store: DataStore,
@@ -47,19 +49,20 @@ export async function renderEmail(
   text?: TemplateText,
   lang: Lang = "en",
   brand: ClientBrand | null = null,
+  country: string | null = null,
 ): Promise<RenderedEmail> {
   const contact = (await platformSetting(store, "contact"))?.value ?? DEFAULT_CONTACT;
   const chosen = text ? { ...text, lang } : await templateText(store, key, lang);
   const local = Object.fromEntries(Object.entries(values).map(([name, value]) => [name, typeof value === "string" ? relocalizeDate(chosen.lang, value) : value]));
   const agency = brand ? agencyMailWords(chosen.body, brand) : null;
-  return renderTemplate({ ...chosen, ...(agency ? { body: agency.body } : {}) }, { ...contactValues(contact, chosen.lang), ...agency?.values, ...local }, chosen.lang);
+  return renderTemplate({ ...chosen, ...(agency ? { body: agency.body } : {}) }, { ...contactValues(contact, chosen.lang, country), ...agency?.values, ...local }, chosen.lang);
 }
 
-/** 72, 294 Yallapp's contact details for an email in this language: the WhatsApp numbers, each with where it's for. */
-export function contactValues(contact: ContactSetting, lang: Lang): Record<string, string> {
+/** 72, 294 Yallapp's contact details for an email in this language: the WhatsApp numbers, each with where it's for, 294.10 the one of the recipient's country first. */
+export function contactValues(contact: ContactSetting, lang: Lang, country: string | null = null): Record<string, string> {
   const lines = whatsappLines(contact);
   return {
-    yallapp_whatsapp: allWhatsApp(lines, messagesFor(lang).common, lang),
+    yallapp_whatsapp: allWhatsApp(lines, messagesFor(lang).common, lang, country),
     yallapp_whatsapp_egypt: lines.egypt.display,
     yallapp_whatsapp_turkiye: lines.turkiye.display,
     yallapp_whatsapp_international: lines.international.display,
@@ -81,9 +84,10 @@ export async function sendTemplate(
   options: { app?: App; lang?: Lang; attachments?: MailAttachment[] } = {},
 ): Promise<RenderedEmail> {
   const store = await getStore();
+  const client = options.app ? null : await clientOfRecipient(store, to).catch(() => null);
   // 292.9 A white-labelled agency's client: the agency's signature and help here; its name, logo and colour in sendMail.
-  const brand = options.app ? null : await brandForRecipient(store, to).catch(() => null);
-  const email = await renderEmail(store, key, values, undefined, options.lang, brand);
+  const brand = await clientBrand(store, client).catch(() => null);
+  const email = await renderEmail(store, key, values, undefined, options.lang, brand, accountCountry(client));
   // 71 A receipt's PDF goes with the payment emails.
   const attachments = options.attachments?.length ? { attachments: options.attachments } : {};
   if (options.app) await sendAppMail(store, options.app, { to, ...email, ...attachments });

@@ -3,7 +3,7 @@ import { JsonLdScript } from "@/components/json-ld";
 import { planPriceFor } from "@/components/plan-cards";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { storyCopyFor } from "@/content/stories";
-import { getVisitorContact } from "@/lib/contact";
+import { getContact } from "@/lib/contact";
 import { breadcrumbLd, siteUrl } from "@/lib/seo";
 import { messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
@@ -30,7 +30,7 @@ export const storyData = cache(async (lang: Lang, id: string) => {
   if (!isStoryId(id)) return null;
   const shape = STORIES[id];
   const copy = storyCopyFor(lang);
-  const [contact, { plans, view }] = await Promise.all([getVisitorContact(), studioPlans(lang)]);
+  const [contact, { plans, view }] = await Promise.all([getContact(), studioPlans(lang)]);
   const published = plans.some((plan) => planPriceFor(lang, plan, view).period !== null);
   const demo = shape.demos[0] ? demoHref(lang, shape.demos[0]) : null;
   return { id, shape, t: copy.stories[id], ui: copy.ui, contact, plans, view, published, demo };

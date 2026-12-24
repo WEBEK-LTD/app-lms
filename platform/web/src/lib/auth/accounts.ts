@@ -5,7 +5,7 @@ import { hashPassword, verifyPassword } from "./password";
 
 export async function registerClient(
   store: DataStore,
-  /** 52 `country`: where the sign-up came from (the request's country), for the currency of Yallapp's prices. */
+  /** 52 `country`: where the sign-up came from (the request's country, 294.8 else the WhatsApp number's), for the account's page, our number for it and its time zone. */
   input: { name: string; email: string; whatsapp: string; siteUrl: string; password: string | null; country?: string | null },
   now: Date,
 ): Promise<{ user: User; client: Client }> {

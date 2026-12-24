@@ -248,7 +248,7 @@ export function RegularPlanCards({ plans, view, lang, period }: { plans: PlanInf
 export function StudioPlanCards({ plans, view, lang, period, contact }: { plans: PlanInfo[]; view: PriceView; lang: Lang; period: PeriodKey | null; contact: Contact }) {
   const s = messagesFor(lang).studio;
   const wa = (chunk: string): ReactNode => (
-    <WhatsAppLink lines={contact.lines} country={contact.country}>
+    <WhatsAppLink lines={contact.lines}>
       {chunk}
     </WhatsAppLink>
   );

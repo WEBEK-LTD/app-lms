@@ -401,13 +401,18 @@ Nothing to set on Netlify: the preview is served from the site's own files
       plan payments, then Plans), as in section 2.
 - [ ] **The visitor's country through the reverse proxy:** install
       `mod_maxminddb` and the GeoLite2 Country database (with `geoipupdate`)
-      on the server, reinstall `platform/web/deploy/apache-proxy.conf`, and
-      check that a visit from Egypt shows pounds and one from elsewhere
-      dollars. Until then the proxy sends no country and prices follow the
-      browser's language region (Arabic set to Egypt shows pounds), else
-      dollars.
+      on the server and reinstall `platform/web/deploy/apache-proxy.conf`
+      (what is there on 24 December 2026 sends no country, and lets a
+      visitor's own country header through). Then check that a new event from
+      a phone in Egypt counts for Egypt in Dashboard › Analytics › Countries.
+      Nothing on the website waits for it: prices are in dollars for everyone
+      (291.2) and the public pages pick the WhatsApp number in the browser
+      (294.8). Until then the country in analytics and on new accounts is
+      Netlify's when it looked up the visitor, else "Unknown" (a new account
+      then takes its WhatsApp number's).
 - [ ] Clients who signed up before Phase 52 have no country saved: their
-      dashboard follows the request's country like a visitor's.
+      dashboard's WhatsApp number follows the request's country, then (294.8)
+      their own WhatsApp number's.
 
 ## 7i. Plugin 0.4.3 (Phases 47 to 53)
 

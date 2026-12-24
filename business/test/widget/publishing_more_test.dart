@@ -84,13 +84,17 @@ void main() {
     await tester.pageBack();
     await settle(tester);
 
-    // 72, 294 Yallapp's numbers, each with where it's for.
-    await tester.scrollUntilVisible(find.text('In Egypt'), 200);
+    // 72, 294 Yallapp's numbers, each with where it's for; 294.10 the one of
+    // the account's country (Egypt here) first.
+    await tester.scrollUntilVisible(find.text('In Türkiye'), 200);
     expect(find.text('Talk to us on WhatsApp'), findsNWidgets(3));
+    double top(String place) => tester.getTopLeft(find.text(place)).dy;
+    expect(top('In Egypt'), lessThan(top('International')));
+    expect(top('International'), lessThan(top('In Türkiye')));
     for (final (place, url) in const [
+      ('In Egypt', 'https://wa.me/201000000000'),
       ('International', 'https://wa.me/16230000000'),
       ('In Türkiye', 'https://wa.me/905000000000'),
-      ('In Egypt', 'https://wa.me/201000000000'),
     ]) {
       await tapOn(tester, find.text(place));
       expect(app.opened.last, url);

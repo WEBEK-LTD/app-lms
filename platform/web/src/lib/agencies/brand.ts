@@ -103,13 +103,17 @@ export function publicBase(brand: ClientBrand | null, ours: string): string {
   return brand?.address ? `https://${brand.address}` : ours.replace(/\/+$/, "");
 }
 
-/** The brand of an email's recipient: the owner of an account under a white-labelled agency; null otherwise. */
-export async function brandForRecipient(store: DataStore, to: string): Promise<ClientBrand | null> {
+/** The account whose owner an email goes to; null for anyone else, and for more than one address. */
+export async function clientOfRecipient(store: DataStore, to: string): Promise<Client | null> {
   const email = to.trim().toLowerCase();
   if (!email || email.includes(",")) return null;
   const user = await store.getUserByEmail(email);
-  if (!user) return null;
-  return clientBrand(store, await store.getClientByUserId(user.id));
+  return user ? store.getClientByUserId(user.id) : null;
+}
+
+/** The brand of an email's recipient: the owner of an account under a white-labelled agency; null otherwise. */
+export async function brandForRecipient(store: DataStore, to: string): Promise<ClientBrand | null> {
+  return clientBrand(store, await clientOfRecipient(store, to));
 }
 
 /** Our signature as the templates end with it, before its values are in: our name, our website and numbers, and one line more (292 the company that runs Yallapp; its city before). */

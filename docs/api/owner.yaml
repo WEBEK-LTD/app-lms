@@ -5343,9 +5343,9 @@ components:
               format: uri
               description: >-
                 Yallapp's WhatsApp for this account (roadmap 72, 294): the number
-                for customers in Egypt when the account's country is Egypt, the
-                one for customers in Türkiye when it is Türkiye, else the
-                international one.
+                for customers in Egypt when the account's country (without one,
+                its WhatsApp number's) is Egypt, the one for customers in Türkiye
+                when it is Türkiye, else the international one.
             support_whatsapp_egypt:
               type: [string, 'null']
               format: uri

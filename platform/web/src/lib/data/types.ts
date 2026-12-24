@@ -100,8 +100,10 @@ export interface Client {
   activatedAt: Date | null;
   /**
    * 52 The account's country (ISO 3166-1 alpha-2): set from the request at
-   * sign-up and from the billing country on the payment form. It decides
-   * the currency Yallapp's prices are shown in, before the request's own.
+   * sign-up (294.8 from the WhatsApp number when the request doesn't say)
+   * and from the billing country on the payment form. It decides which of
+   * Yallapp's WhatsApp numbers is the account's own, before the request's
+   * country (lib/account/country.ts).
    */
   country?: string | null;
   /** 125 The account manager Yallapp chose from its own team (a user with a `StaffProfile` marked account manager); null for none. */
