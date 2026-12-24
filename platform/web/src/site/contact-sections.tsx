@@ -9,7 +9,7 @@ import { WhatsAppMark } from "@/components/brand-marks";
 import { getSiteContent } from "@/lib/content/get";
 import { headingId } from "@/lib/content/markdown";
 import { parseFaq } from "@/lib/content/site";
-import { COMPANY, COMPANY_PLACE } from "@/lib/company";
+import { COMPANY } from "@/lib/company";
 import { getContact, type Contact } from "@/lib/contact";
 import { blocksText, faqLd } from "@/lib/seo";
 import { messagesFor, type Lang } from "@/i18n";
@@ -81,7 +81,7 @@ export async function ContactChannels({ lang, w }: PageSectionProps) {
   );
 }
 
-/** Where the company is, and the way in for clients. */
+/** Where the team is, and the way in for clients. The company's own address, its registered office in London, is under the footer. */
 export function ContactCompany({ lang, w }: PageSectionProps) {
   const m = messagesFor(lang).contact;
   return (
@@ -184,7 +184,7 @@ export async function contactWords(lang: Lang): Promise<Record<string, Record<st
   return {
     contactTitle: titleWords(text),
     contactChannels: { whatsappTitle: m.whatsappTitle, whatsappText: m.whatsappText, emailTitle: m.emailTitle, emailText: m.emailText },
-    contactCompany: { place: lang === "en" ? `Based in ${COMPANY_PLACE}` : m.basedIn, worldwide: m.worldwide },
+    contactCompany: { place: m.basedIn, worldwide: m.worldwide },
   };
 }
 

@@ -6,6 +6,7 @@ import { DashboardI18n } from "@/components/dashboard-i18n";
 import { PaidTo } from "@/components/paid-to";
 import { PRIVACY, REFUND, TERMS } from "@/content/legal";
 import { LOCALIZED } from "@/content/localized";
+import { messagesFor } from "@/i18n";
 import { LANGS, type Lang } from "@/i18n/config";
 import { dashboardMessages, knownEnglish } from "@/i18n/dashboard";
 import { formatDate } from "@/i18n/format";
@@ -17,6 +18,7 @@ import { LEGAL_KEYS, legalDefault } from "@/lib/content/legal-updates";
 import type { DesignerPayout, PlanPayment } from "@/lib/data/types";
 import { EMAIL_TEMPLATES, renderTemplate } from "@/lib/email/templates";
 import { localizedDefault } from "@/lib/email/templates-lang";
+import { llmsText } from "@/lib/llms";
 import { planReceipt } from "@/lib/receipts/build";
 import { renderReceiptPdf } from "@/lib/receipts/pdf";
 import { organizationLd } from "@/lib/seo";
@@ -32,6 +34,8 @@ import { pdfAllText } from "./pdf-text";
 const { name, number, office } = LEGAL_COMPANY;
 /** The page's words without the invisible marks around Latin words in Arabic. */
 const plain = (text: string) => text.replace(/[\u2066\u2069\u200e\u200f]/g, "");
+/** What search engines read about Yallapp on its home page. */
+const ORGANIZATION = organizationLd("https://yallapp.com.tr", { email: "info@yallapp.com.tr", whatsapp: "+90 544 673 19 42", whatsappEgypt: "+20 100 000 0000" });
 
 describe("292 the company that runs Yallapp", () => {
   it("is written as its owner gave it on 24 December 2026", () => {
@@ -109,10 +113,42 @@ describe("292 the company that runs Yallapp", () => {
     expect(line("en", { provider: "Stripe" })).toContain("The payment goes to YALLAPP LTD, the company that runs Yallapp.");
   });
 
-  it("stays out of the search engines' data, which has the city only", () => {
-    const ld = JSON.stringify(organizationLd("https://yallapp.com.tr", { email: "info@yallapp.com.tr", whatsapp: "+90 544 673 19 42", whatsappEgypt: "+20 100 000 0000" }));
+  it("stays out of the search engines' data, which says where the team is only (280.3)", () => {
+    const ld = JSON.stringify(ORGANIZATION);
     expect(ld).toContain(COMPANY.city);
-    for (const part of [number, office]) expect(ld).not.toContain(part);
+    for (const part of [name, number, office]) expect(ld).not.toContain(part);
+  });
+});
+
+/** A sentence that makes a place Yallapp's headquarters, or the one it is based in. */
+const HEADQUARTERS = /headquarter|\bHQ\b|\bbased in\b|(?:head|main) office|مقر(?![رو])|(?:المركز|المكتب) الرئيسي|merkez/i;
+const CAIRO = /Cairo|القاهرة|Kahire/;
+
+describe("292.12 the team is in Cairo, the company's registered office in London", () => {
+  const strings = (value: unknown): string[] => (typeof value === "string" ? [value] : value && typeof value === "object" ? Object.values(value).flatMap(strings) : []);
+  const sentences = (...texts: string[]) => texts.flatMap((text) => plain(text).split(/(?<=[.!?؟])\s+|\n/));
+
+  it("says so on the contact page and in its description, in every language", () => {
+    const team: Record<Lang, RegExp> = { en: /^Our team is in Cairo, Egypt\b/, ar: /^فريقنا في القاهرة، مصر/, tr: /^Ekibimiz Kahire, Mısır'da/ };
+    for (const lang of LANGS) {
+      const m = messagesFor(lang);
+      expect(m.contact.basedIn, lang).toMatch(team[lang]);
+      expect(sentences(m.meta.contactDescription)[1], lang).toMatch(team[lang]);
+    }
+  });
+
+  it("never calls Cairo the headquarters: the website's words, its legal texts, /llms.txt", () => {
+    for (const lang of LANGS) {
+      const texts = [...strings(messagesFor(lang)), ...LEGAL_KEYS.map((key) => legalDefault(key, lang).body), ...(lang === "tr" ? [] : [llmsText(lang, "https://yallapp.com.tr")])];
+      const about = sentences(...texts).filter((s) => CAIRO.test(s));
+      expect(about.length, lang).toBeGreaterThan(1);
+      expect(about.filter((s) => HEADQUARTERS.test(s)), lang).toEqual([]);
+    }
+  });
+
+  it("gives search engines Cairo as the team's place, not as the company's address", () => {
+    expect(ORGANIZATION).not.toHaveProperty("address");
+    expect(ORGANIZATION.location).toEqual({ "@type": "Place", name: "The Yallapp team", address: { "@type": "PostalAddress", addressLocality: "Cairo", addressCountry: "EG" } });
   });
 });
 

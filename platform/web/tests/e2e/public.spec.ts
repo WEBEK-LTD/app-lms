@@ -207,7 +207,7 @@ test("the public site follows dark mode, and (73) the sign-in page too", async (
 
 test("the contact page says where the team is, and the legal pages name the company that runs Yallapp", async ({ page }) => {
   await page.goto("/contact");
-  await expect(page.getByRole("main")).toContainText("Based in Cairo, Egypt");
+  await expect(page.getByRole("main")).toContainText("Our team is in Cairo, Egypt");
   await page.goto("/terms");
   await expect(page.getByRole("heading", { name: "17. Disputes and your rights" })).toBeVisible();
   // 77 The business is responsible for its app's chat.
@@ -624,7 +624,7 @@ test("search engines get the sitemap, robots.txt, canonical addresses, link prev
   await page.goto("/");
   const home = await ld();
   expect(home.map((d) => d["@type"])).toEqual(["Organization", "WebSite", "SoftwareApplication"]);
-  expect(home[0].address).toEqual({ "@type": "PostalAddress", addressLocality: "Cairo", addressCountry: "EG" });
+  expect(home[0].location).toEqual({ "@type": "Place", name: "The Yallapp team", address: { "@type": "PostalAddress", addressLocality: "Cairo", addressCountry: "EG" } });
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /localhost:\d+\/?$/);
   await page.goto("/faq");
   const faqLd = await ld();

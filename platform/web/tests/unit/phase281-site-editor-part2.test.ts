@@ -122,11 +122,12 @@ describe("281 the header and footer as documents", () => {
 
 describe("281 the pages with the header and footer", () => {
   // Each page's HTML with nothing published, as it was before part 2 (the same mocks and day); the home page's are part 1's.
-  // 292 Taken again on 24 December 2026: the company under the footer is their only change.
+  // 292 Taken again on 24 December 2026: the company under the footer is their only change; 292.12 on the home page,
+  // the team's place in its structured data too.
   const BEFORE: Record<string, string> = {
-    "home-en": "2616b97611c5999444484f7bfff7612b57befbbbf83bea111cada78187b2966f",
-    "home-ar": "7d4488631652c0361e8d137a2508e1b2a0ccd3632bd6e65b88f97ac2f3d4900a",
-    "home-tr": "cccbbb48ef3af785a79c003d1012053a4ce43b927c27d1532e993555fd5a8273",
+    "home-en": "7934200466964ebf19c2336bbfa04a288720fb50f6ca979a7ca6d876d60d6037",
+    "home-ar": "4fe4a16649a7df44215ddebf504b73f19b3f083b7da6692efb06df852f2336f9",
+    "home-tr": "d117113f1af2decbf021e384f7d9cc639933a76a14685d59642c5b3498e7b35b",
     "features-en": "b700f5018354baf0cdce82ad5e495f552fdcd9228de7fdeb239e9422bc927473",
     "features-ar": "41f2ddfd1613b49ee4ed8d2e3e0d8c63eeb821226b844aa9b3a5f11788937089",
     "features-tr": "5495486fa8610074a52cc3bf278d5a47b6ab8bb0f533f986cbdba37df2e2c0a9",
