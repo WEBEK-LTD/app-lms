@@ -409,7 +409,7 @@ export function linesNow(
 ): { text: string; ours: boolean }[] {
   const now = placedLines(to, plan, said);
   const done = new Set<Place>();
-  return lines.flatMap((line) => {
+  return lines.flatMap((line): { text: string; ours: boolean }[] => {
     const place = placeOf(lang, line, isStudio(plan));
     if (!place) return [{ text: line, ours: false }];
     if (done.has(place)) return [];

@@ -71,7 +71,7 @@ describe("52 the visitor's currency", () => {
     const geo = (code: string) => Buffer.from(JSON.stringify({ country: { code } })).toString("base64");
     const proxied = (more: Record<string, string>) => new Headers({ "x-yallapp-proxy-secret": secret, "x-yallapp-client-ip": "41.33.0.7", ...more });
     // Netlify looked up the proxy (in Finland), or nobody can tell whom: unknown, and no other header or the browser's language stands in for it.
-    for (const more of [
+    const unknown: Record<string, string>[] = [
       { "x-nf-geo": geo("FI") },
       { "x-nf-geo": geo("FI"), "x-forwarded-for": "95.217.96.219" },
       { "x-nf-geo": geo("FI"), "x-forwarded-for": "95.217.96.219, 41.33.0.7" },
@@ -79,7 +79,8 @@ describe("52 the visitor's currency", () => {
       { "x-country": "FI", "cf-ipcountry": "FI" },
       { "accept-language": "ar-EG,ar;q=0.9" },
       {},
-    ]) {
+    ];
+    for (const more of unknown) {
       expect(countryFromHeaders(proxied(more), secret), JSON.stringify(more)).toBeNull();
       expect(visitorCountry(proxied({ "accept-language": "tr-TR", ...more }), secret), JSON.stringify(more)).toBeNull();
     }
@@ -92,7 +93,8 @@ describe("52 the visitor's currency", () => {
     expect(countryFromHeaders(proxied({ "x-yallapp-client-country": "tr", "x-nf-geo": geo("FI") }), secret)).toBe("TR");
     expect(countryFromHeaders(proxied({ "x-yallapp-client-country": "XX", "x-nf-geo": geo("FI") }), secret)).toBeNull();
     // Without its secret, or with a wrong one, it's a visitor who came straight to Netlify.
-    for (const sent of [{}, { "x-yallapp-proxy-secret": "w".repeat(32) }]) {
+    const direct: Record<string, string>[] = [{}, { "x-yallapp-proxy-secret": "w".repeat(32) }];
+    for (const sent of direct) {
       expect(countryFromHeaders(new Headers({ ...sent, "x-yallapp-client-country": "EG", "x-yallapp-client-ip": "41.33.0.7", "x-nf-geo": geo("DE") }), secret)).toBe("DE");
       expect(countryFromHeaders(new Headers({ ...sent, "x-yallapp-client-country": "EG" }), secret)).toBeNull();
     }

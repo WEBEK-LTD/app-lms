@@ -47,7 +47,6 @@ describe("92.13 the announcement form while some agencies' clients aren't contac
       id: "a0000000-0000-4000-8000-000000009213",
       title: "News",
       body: "Text.",
-      tone: "info",
       linkUrl: null,
       linkLabel: null,
       audience: { kind: "all" },
