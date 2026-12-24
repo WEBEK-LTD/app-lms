@@ -83,7 +83,8 @@ export function liveLookOf(node: Pick<StudioNode, "type" | "live_status" | "trac
   return style === "hero" || style === "ring" || style === "pill" || style === "steps" ? style : null;
 }
 
-const ICON: CSSProperties = { fontFamily: "'Material Symbols Rounded'", fontVariationSettings: "'FILL' 1", lineHeight: 1 };
+/** 295.7 With the class of the site's icon font (globals.css), whose family has no name of its own to ask for: without it the icon's name was written instead. */
+const ICON: CSSProperties = { fontVariationSettings: "'FILL' 1", lineHeight: 1 };
 const BIG: CSSProperties = { fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 0.9 };
 
 /** A #RRGGBB colour at `alpha`. */
@@ -148,7 +149,7 @@ export function LiveLookCard({ node, lang, dark, brand, color }: { node: StudioN
           <span style={{ fontSize: 12, color: soft, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{f.pillLine}</span>
         </span>
         <span style={{ height: 38, padding: "0 14px", borderRadius: 19, background: "#FFFFFF", color: "#10201A", display: "flex", alignItems: "center", gap: 6, fontSize: 14, fontWeight: 800, flex: "none" }}>
-          <span aria-hidden="true" style={{ ...ICON, fontSize: 18 }}>
+          <span className="material-symbols-rounded" aria-hidden="true" style={{ ...ICON, fontSize: 18 }}>
             {node.icon ?? (kind === "ride" ? "local_taxi" : "two_wheeler")}
           </span>
           {w.track}
@@ -166,7 +167,7 @@ export function LiveLookCard({ node, lang, dark, brand, color }: { node: StudioN
             <img src={photo} alt="" style={{ width: 70, height: 70, borderRadius: 35, objectFit: "cover" }} />
           ) : (
             <span style={{ width: 70, height: 70, borderRadius: 35, background: alpha(accent, 0.2), display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <span style={{ ...ICON, fontSize: 30, color: accent }}>{node.icon ?? "two_wheeler"}</span>
+              <span className="material-symbols-rounded" style={{ ...ICON, fontSize: 30, color: accent }}>{node.icon ?? "two_wheeler"}</span>
             </span>
           )}
         </span>
@@ -192,7 +193,7 @@ export function LiveLookCard({ node, lang, dark, brand, color }: { node: StudioN
       {minutes}
       {look === "hero" && node.icon ? (
         <span aria-hidden="true" style={{ width: 44, height: 44, borderRadius: 22, background: accent, color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}>
-          <span style={{ ...ICON, fontSize: 22 }}>{node.icon}</span>
+          <span className="material-symbols-rounded" style={{ ...ICON, fontSize: 22 }}>{node.icon}</span>
         </span>
       ) : null}
     </span>

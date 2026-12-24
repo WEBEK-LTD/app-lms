@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { ICON_NAMES } from "@/components/icon-names";
 import { StudioView } from "@/components/studio/view";
 import { messagesFor } from "@/i18n";
 import { registerClient } from "@/lib/auth/accounts";
@@ -229,6 +230,21 @@ describe("295.7 on the market", () => {
         if (p.studio.screen) expect(html, `${v.id} ${p.slug}`).not.toContain(`>${p.studio.screen}<`);
         // The Cars page lists cars, and Saved the ones a person kept.
         if (p.studio.screen === "showroom_cars" || p.studio.screen === "showroom_saved") expect(html, `${v.id} ${p.slug}`).toContain('data-studio-screen-entries="6"');
+      }
+    }
+  });
+
+  it("no page of any of the 67 writes an icon's name: each is drawn with the site's icon font, a courier's on its way too", () => {
+    const words = { price: "Price", addPicture: "Add a picture", addVideo: "Add a video", send: "Send", search: "Search", days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds", copy: "Copy" };
+    const pickable = { items: {}, categories: {}, samples: sampleEntries(NOW) };
+    const icons = new Set<string>(ICON_NAMES);
+    for (const v of houseVersions()) {
+      const look = { name: houseAppName(v), logoUrl: null, brand: "#111111", font: "Inter", tabs: v.file.look!.tabs ?? [], activeTab: null, accent: null };
+      for (const p of v.file.pages) {
+        const html = renderToStaticMarkup(createElement(StudioView, { page: p.studio, lang: "en", defaultLang: "en", dark: false, look, pickable, words }));
+        // Each text with the element it stands in: an icon's name in any but the icon font's is read as a word ("_whe" on the couriers' circle).
+        const written = [...html.matchAll(/<[a-z0-9]+([^>]*)>([^<]+)/g)].filter(([, attributes, text]) => icons.has(text!.trim()) && !attributes!.includes("material-symbols-rounded"));
+        expect(written.map((m) => m[2]), `${v.id} ${p.slug}`).toEqual([]);
       }
     }
   });
