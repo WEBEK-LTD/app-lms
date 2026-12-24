@@ -78,7 +78,7 @@ async function client(options: { methods?: string[]; planProvider?: string; plan
   await store.createApp(app);
   if (options.plan) await activateClient(store, { clientId: of.id, appId: app.id, plan: options.plan, activeUntil: days(23), paymentNote: "" }, KEY, NOW);
   await saveAccounts(store);
-  await store.setPlatformSetting("iyzico", { apiKey: "sandbox-api", secretKeyEncrypted: encryptSetting("iyzico", "sandbox-secret", KEY), sandbox: true } as never, "admin", NOW);
+  await store.setPlatformSetting("iyzico", { apiKeyEncrypted: encryptSetting("iyzico", "sandbox-api", KEY), secretKeyEncrypted: encryptSetting("iyzico", "sandbox-secret", KEY), sandbox: true }, "admin", NOW);
   await store.setPlatformSetting("paymentTesters", { emails: [user.email] }, "admin", NOW);
   await store.setPlatformSetting("billing", { planProvider: options.planProvider ?? "kashier", egpPerUsd: 50, methods: options.methods ?? ["stripe"] } as never, "admin", NOW);
   const priced = (usd: number, featured = false) => ({
