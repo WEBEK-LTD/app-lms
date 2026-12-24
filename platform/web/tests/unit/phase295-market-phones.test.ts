@@ -17,6 +17,7 @@ import { coverView, marketCatalog, pageViews, SHARED_CONTENT, type CoverView, ty
 import { demoContent } from "@/lib/studio-market/demo-contents";
 import { ensureHouseTemplates, houseContent, houseVersions } from "@/lib/studio-market/house";
 import { phoneSaleEnd, type PhoneContent } from "@/lib/studio-market/phone-contents";
+import { phonePicture, withPhonePictures } from "@/lib/studio-market/phone-pictures";
 import { phonesFor, type PhonesData } from "@/lib/studio-market/phones";
 import { publicTemplate } from "@/lib/studio-market/public";
 import { sharedSamples } from "@/lib/studio-market/shared-samples";
@@ -200,6 +201,82 @@ describe("295.9 what a page of phones carries", () => {
   it("a template's page: its own content in the three languages, under 32 KB", () => {
     for (const v of houseVersions()) expect(bytes(phonesOf.get(v.id)!), v.id).toBeLessThan(32_000);
   });
+
+  it("295.11 a card's page: without the other languages, the night and the editor's names, and drawn the same", async () => {
+    vi.useRealTimers();
+    for (const lang of TEMPLATE_LANGS) {
+      const { cards } = await marketCatalog(store, lang, NOW, blobs);
+      const phones = await phonesFor([{ views: cards.map((c) => c.cover) }], NOW);
+      let whole = 0;
+      let sent = 0;
+      for (const card of cards) {
+        const { version } = (await publicTemplate(store, card.slug))!;
+        const page = version.cover!.page as StudioPage;
+        whole += bytes(page);
+        sent += bytes(card.cover!.page);
+        const text = JSON.stringify(card.cover!.page);
+        expect(text, card.slug).not.toMatch(/"dark_|"translations":\{\}/);
+        for (const other of TEMPLATE_LANGS) if (other !== lang) expect(text, card.slug).not.toContain(`"translations":{"${other}"`);
+        vi.useFakeTimers({ now: NOW, toFake: ["Date"] });
+        expect(draw(phones, card.cover!) === draw(phones, { ...card.cover!, page }), `${card.slug} ${lang}`).toBe(true);
+        vi.useRealTimers();
+      }
+      // The 67 pages whole: about 1.4 MB.
+      expect(sent / whole, lang).toBeLessThan(0.85);
+    }
+  }, 120_000);
+});
+
+describe("295.11 the phones' pictures, at the size a phone shows them", () => {
+  const SITE = "https://yallapp.test";
+  /** The width an address asks for; null: the file as it is. */
+  const asked = (url: string) => (url.startsWith("/_next/image?") ? Number(new URLSearchParams(url.split("?")[1]).get("w")) : null);
+
+  it("asks for twice what the phone shows, of the site's own photos only", () => {
+    const at = (url: string, width = 170) => phonePicture(url, SITE, width);
+    for (const url of [`${SITE}/clothes-photos/fence-jeans.jpg`, "/clothes-photos/fence-jeans.jpg"]) {
+      expect(new URLSearchParams(at(url).split("?")[1]).get("url")).toBe("/clothes-photos/fence-jeans.jpg");
+      expect([26, 46, 62, 150, 170, 214, 220, 250, 300].map((width) => asked(at(url, width)))).toEqual([48, 96, 128, 256, 384, 384, 384, 640, 640]);
+    }
+    // An uploaded picture, a customer's site, a drawing, a film, and addresses that only look like the site's.
+    for (const url of [
+      `${SITE}/api/v1/assets/0b7c7d2e-3d0f-4a53-9a8f-0f4a2c0c1f11`,
+      `${SITE}/api/v1/media/a.jpg`,
+      "https://shop.example/clothes-photos/fence-jeans.jpg",
+      `${SITE}.example/a.jpg`,
+      "//shop.example/a.jpg",
+      `${SITE}/logo.svg`,
+      `${SITE}/stories/ride.mp4`,
+      "/_next/static/media/a.jpg",
+      "",
+      "Order by 4 pm, it's there today",
+    ])
+      expect(at(url)).toBe(url);
+    expect(phonePicture("/clothes-photos/fence-jeans.jpg", "", 170)).toContain("/_next/image?");
+  });
+
+  it("changes nothing else of a page or a content", () => {
+    const value = { id: "y1", gap: 0, wide: true, none: null, list: [1, "a", { image_url: "/kids-photos/a.jpg" }], text: "a.jpg" };
+    expect(withPhonePictures(value, SITE, 170)).toEqual({ ...value, list: [1, "a", { image_url: phonePicture("/kids-photos/a.jpg", SITE, 170) }] });
+  });
+
+  it("no phone of the market's list loads a photo of ours whole", async () => {
+    vi.useRealTimers();
+    const { cards } = await marketCatalog(store, "ar", NOW, blobs);
+    const phones = await phonesFor([{ views: cards.map((c) => c.cover) }], NOW);
+    vi.useFakeTimers({ now: NOW, toFake: ["Date"] });
+    const loaded = (width?: number) =>
+      cards.flatMap((card) => {
+        const html = renderToStaticMarkup(createElement(MarketPhones, { phones } as ComponentProps<typeof MarketPhones>, createElement(AppPage, { view: card.cover!, width })));
+        return [...plain(html).matchAll(/(?:src="|url\("?)([^")]+)/g)].map((m) => m[1]!);
+      });
+    // (The sample shops' small drawings aside: `design-pictures/art-…`, 35 KB at most.)
+    const photos = (urls: string[]) => urls.filter((url) => asked(url) === null && /\.(?:jpe?g|png|webp)$/i.test(url) && !url.includes("/design-pictures/art-"));
+    expect(photos(loaded()).length).toBeGreaterThan(200);
+    expect([...new Set(photos(loaded(170)))]).toEqual([]);
+    // 640: the sample photo of an academy's course, which the canvas draws itself.
+    expect(new Set(loaded(170).map(asked).filter(Boolean))).toEqual(new Set([384, 640]));
+  }, 60_000);
 });
 
 /** A page of a designer's own template, whose content nobody has. */

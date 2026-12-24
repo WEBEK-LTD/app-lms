@@ -1,3 +1,4 @@
+import { appUrl } from "../env";
 import type { CoverView } from "./catalog";
 import { SHARED_CONTENT } from "./catalog";
 import { demoContent } from "./demo-contents";
@@ -16,6 +17,8 @@ export interface PhonesData {
   contents: Partial<Record<string, Partial<Record<string, PhoneContent>>>>;
   /** By language. */
   words: Partial<Record<string, PhoneWords>>;
+  /** 295.11 The site's address, which its own pictures' begin with in a design (phone-pictures.ts). */
+  site: string;
 }
 
 /** A page's phones: each in its own language; `langs`: in any of these, as a template's page shows its app. */
@@ -40,7 +43,7 @@ export async function phonesFor(shown: readonly PhonesShown[], now: Date): Promi
         byContent.set(view.content, [...(byContent.get(view.content) ?? []), { page: view.page, drawn: Boolean(view.screen?.drawing), plain: view.screen?.plain ?? null }]);
       }
     }
-  const out: PhonesData = { contents: {}, words: {} };
+  const out: PhonesData = { contents: {}, words: {}, site: appUrl() };
   for (const [lang, byContent] of pages) {
     out.words[lang] = phoneWords(lang, [...byContent.values()].flat().map((p) => p.page));
     for (const [key, drawn] of byContent) {

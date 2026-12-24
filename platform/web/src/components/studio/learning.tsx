@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { StudioNode } from "@/lib/pages/types";
+import { phonePicture } from "@/lib/studio-market/phone-pictures";
 
 /**
  * 123 A `learning` card in the editor's phone, as the app draws it for a
@@ -135,9 +136,9 @@ function RingCard({ dark, color, words, title }: { dark: boolean; color: string 
   );
 }
 
-/** 128.8 The board's gold for fills, and the sample photo of the course they are taking (the app shows the course's own). */
+/** 128.8 The board's gold for fills, and the sample photo of the course they are taking (the app shows the course's own); 295.11 at the canvas's width. */
 const GOLD_FILL = "#E6C26E";
-const SAMPLE_PHOTO = "/stories/academy/academy-evening.jpg";
+const SAMPLE_PHOTO = phonePicture("/stories/academy/academy-evening.jpg", "", 360);
 
 /**
  * 128.8 The photo look (`StudioLearning.style` `photo`): the course they

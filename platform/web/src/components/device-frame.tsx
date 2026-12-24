@@ -34,7 +34,7 @@ export function PhoneFrame({
   className?: string;
   screenClassName?: string;
   island?: boolean;
-} & Omit<React.HTMLAttributes<HTMLDivElement>, "className" | "children">) {
+} & Omit<React.ComponentProps<"div">, "className" | "children">) {
   return (
     <div {...rest} className={`phone max-w-full ${className}`} data-phone-frame="">
       <div className="phone-body">

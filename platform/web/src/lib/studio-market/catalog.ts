@@ -141,13 +141,33 @@ function viewOf(template: PhoneTemplate, cover: MarketTemplateCover, languages: 
   };
 }
 
-/** A version's cover, its home, as a phone draws it. */
+/**
+ * 295.11 A page as a card's phone draws it, by day and in one language: without its texts in the others, its night
+ * colours and what the editor calls its elements. A list of the market sends one for every template it shows.
+ */
+function cardPage(page: StudioPage, lang: string): StudioPage {
+  const cut = (value: unknown, element = false): unknown => {
+    if (Array.isArray(value)) return value.map((v) => cut(v, element));
+    if (!value || typeof value !== "object") return value;
+    return Object.fromEntries(
+      Object.entries(value).flatMap(([key, v]) => {
+        if (key.startsWith("dark_") || (element && key === "name")) return [];
+        if (key !== "translations") return [[key, cut(v, key === "body" || key === "children")]];
+        const own = (v as Record<string, unknown> | null)?.[lang];
+        return own ? [[key, { [lang]: own }]] : [];
+      }),
+    );
+  };
+  return cut(page) as StudioPage;
+}
+
+/** A version's cover, its home, as a card's phone draws it: by day, in the reader's language. */
 export function coverView(template: PhoneTemplate, version: PhoneVersion, lang: string): CoverView | null {
   const { cover, languages } = version;
   if (!cover || !cover.page) return null;
   const view = viewOf(template, cover, languages, lang);
   const screen = phoneScreen(view.page, engineOf(template), null);
-  return { ...view, ...(screen ? { screen } : {}) };
+  return { ...view, page: cardPage(view.page, view.lang), ...(screen ? { screen } : {}) };
 }
 
 export interface PageView {
