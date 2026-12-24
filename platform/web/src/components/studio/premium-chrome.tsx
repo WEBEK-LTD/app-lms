@@ -3,6 +3,7 @@ import type { StudioHeader } from "@/lib/pages/types";
 import type { SystemLook, SystemScreenKey } from "@/lib/studio/premium-chrome";
 import type { SettingsLook } from "@/lib/studio/screens";
 import { chromeWords, type ChromeWords } from "@/lib/studio/premium-chrome-words";
+import { accountEntries, chromeDevices, chromeList, chromeNotes, settingsAlerts, type ChromeEntry } from "@/lib/studio/premium-chrome-samples";
 import { alpha, appPalette, contrast, luminance, mix } from "./app-screens";
 import { canvasPage, type PageColours } from "@/lib/studio/page-colours";
 
@@ -320,16 +321,25 @@ function Toggle({ on, t }: { on: boolean; t: Tone }) {
   );
 }
 
-/** The hero at the top of the account: a photo or the brand under a shade, else a card in the main colour's gradient, with the person and the quick numbers. */
-function ProfileHero({ t, image }: { t: Tone; image: string | null }) {
+/** The hero at the top of the account: a photo or the brand under a shade, else a card in the main colour's gradient, with the person and the quick entries (295.10 the app's first three: a number where it has one, the shop's points, else the icon). */
+function ProfileHero({ t, image, quick }: { t: Tone; image: string | null; quick: ChromeEntry[] }) {
   const { p, w } = t;
   const gradient = `linear-gradient(140deg, ${mix(p.primary, "#000000", 0.28)}, ${p.primary} 60%, ${mix(p.primary, t.accent, 0.45)})`;
-  const stat = (n: string, label: string) => (
-    <span style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
-      <b style={{ fontSize: 18, fontWeight: 800, color: p.text }}>{n}</b>
-      <span style={{ fontSize: 12, color: p.textSecondary }}>{label}</span>
-    </span>
-  );
+  const stat = (e: ChromeEntry, i: number) => {
+    const c = tint(t, i);
+    return (
+      <span data-chrome-quick="" style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+        {e.value ? (
+          <b style={{ height: 36, display: "flex", alignItems: "center", fontSize: 19, fontWeight: 800, color: p.text }}>{e.value}</b>
+        ) : (
+          <span style={{ width: 36, height: 36, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", background: alpha(c, p.dark ? 0.22 : 0.13) }}>
+            <Icon name={e.icon} size={20} color={c} fill />
+          </span>
+        )}
+        <span style={{ maxWidth: "100%", paddingInline: 4, boxSizing: "border-box", fontSize: 12.5, color: p.textSecondary, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{e.label}</span>
+      </span>
+    );
+  };
   const person = (onColour: boolean) => (
     <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
       <span style={{ width: 62, height: 62, borderRadius: 31, flex: "none", display: "flex", alignItems: "center", justifyContent: "center", background: onColour ? "rgba(255,255,255,0.22)" : alpha(p.primary, 0.14), border: `2px solid ${onColour ? "rgba(255,255,255,0.7)" : alpha(p.primary, 0.3)}` }}>
@@ -346,11 +356,12 @@ function ProfileHero({ t, image }: { t: Tone; image: string | null }) {
   );
   const stats = (
     <div style={{ ...cardStyle(t), display: "flex", padding: "14px 6px" }}>
-      {stat("12", w.stats[0])}
-      <span style={{ width: 1, background: p.divider }} />
-      {stat("5", w.stats[1])}
-      <span style={{ width: 1, background: p.divider }} />
-      {stat("340", w.stats[2])}
+      {quick.map((e, i) => (
+        <Fragment key={e.label}>
+          {i ? <span style={{ width: 1, background: p.divider }} /> : null}
+          {stat(e, i)}
+        </Fragment>
+      ))}
     </div>
   );
   // 131.23 The petal: the person in the middle in a double ring over a soft arch of the two colours, a floral line, the numbers hanging over its foot.
@@ -412,6 +423,12 @@ export interface SystemScreenProps {
   /** 258 C Settings as picture cards (Studio › Screens), and the notifications in New and Earlier. */
   settingsLook?: SettingsLook | null;
   grouped?: boolean;
+  /** 295.10 What runs the app (lib/app/kinds.ts `engine`): its account's entries, its notices and its orders are of that kind; missing, a shop's. */
+  app?: string | null;
+  /** The app's screen the page is around: which of the app's lists it is ("my_rides"). */
+  list?: string | null;
+  /** The academy's own first course, which its notices name. */
+  course?: string | null;
 }
 
 /** 258 C Settings' cards, as mobile/lib/modules/shared/account/settings_cards.dart draws them. */
@@ -494,12 +511,88 @@ function SettingsCards({ t, look, lang }: { t: Tone; look: SettingsLook; lang: s
   );
 }
 
+/** 295.10 The settings' appearance as the app has it: its row over the three choices, the phone's own chosen. */
+function Appearance({ t }: { t: Tone }) {
+  const { p, w } = t;
+  return (
+    <div data-settings-appearance="" style={{ padding: "12px 14px 14px", marginInlineStart: -60, display: "flex", flexDirection: "column", gap: 10 }}>
+      <span style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <span style={{ width: 34, height: 34, borderRadius: t.look === "petal" ? "13px 13px 13px 4px" : 11, flex: "none", display: "flex", alignItems: "center", justifyContent: "center", background: alpha(tint(t, 3), p.dark ? 0.22 : 0.13) }}>
+          <Icon name="dark_mode" size={19} color={tint(t, 3)} fill />
+        </span>
+        <span style={{ fontSize: 15, fontWeight: 550, color: p.text }}>{w.appearance}</span>
+      </span>
+      <span style={{ display: "flex", padding: 4, borderRadius: 14, background: alpha(p.text, 0.06) }}>
+        {w.modes.map((mode, i) => (
+          <span key={mode} style={{ flex: 1, height: 32, borderRadius: 11, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: i ? 550 : 700, color: i ? p.textSecondary : p.text, background: i ? undefined : p.surface, boxShadow: i ? undefined : "0 2px 6px rgba(14,13,36,0.12)" }}>
+            {mode}
+          </span>
+        ))}
+      </span>
+    </div>
+  );
+}
+
+/** 295.10 The registered devices: this phone, and one that can be signed out. */
+function Devices({ t, lang }: { t: Tone; lang: string }) {
+  const { p, w } = t;
+  return (
+    <div data-chrome-devices="" style={{ padding: "8px 16px 28px", display: "flex", flexDirection: "column", gap: 12 }}>
+      <span style={{ paddingInline: 6, fontSize: 14, lineHeight: 1.5, color: p.textSecondary }}>{w.devicesNote}</span>
+      <Group t={t}>
+        {chromeDevices(lang).map((d, i) => (
+          <div key={d.name} style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 14px" }}>
+            <span style={{ width: 34, height: 34, borderRadius: t.look === "petal" ? "13px 13px 13px 4px" : 11, flex: "none", display: "flex", alignItems: "center", justifyContent: "center", background: alpha(tint(t, i), p.dark ? 0.22 : 0.13) }}>
+              <Icon name={d.icon} size={19} color={tint(t, i)} fill />
+            </span>
+            <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 2 }}>
+              <span style={{ fontSize: 15, fontWeight: 550, color: p.text }}>{i ? <bdi>{d.name}</bdi> : named(w.thisDevice, d.name)}</span>
+              <span style={{ fontSize: 13, color: p.textSecondary }}>{w.lastUsed.replace("{date}", d.used)}</span>
+            </span>
+            {i ? <Icon name="logout" size={20} color={p.danger} flip={t.rtl} /> : null}
+          </div>
+        ))}
+      </Group>
+    </div>
+  );
+}
+
+/** A phone's name in the app's own sentence, in its own direction. */
+function named(sentence: string, device: string): ReactNode {
+  const [before = "", after = ""] = sentence.split("{device}");
+  return (
+    <>
+      {before}
+      <bdi>{device}</bdi>
+      {after}
+    </>
+  );
+}
+
+/** 295.10 Changing the password: the one now, the new one twice, and the button. */
+function ChangePassword({ t }: { t: Tone }) {
+  const { p, w } = t;
+  return (
+    <div data-chrome-password="" style={{ padding: "8px 20px 28px", display: "flex", flexDirection: "column", gap: 14 }}>
+      <span style={{ fontSize: 14, lineHeight: 1.5, color: p.textSecondary }}>{w.passwordIntro}</span>
+      {w.passwordFields.map((label) => (
+        <span key={label} style={{ ...cardStyle(t), borderRadius: 16, height: 52, padding: "0 16px", display: "flex", alignItems: "center", gap: 10 }}>
+          <span style={{ flex: 1, fontSize: 14.5, color: p.textSecondary }}>{label}</span>
+          <Icon name="visibility" size={20} color={p.textTertiary} />
+        </span>
+      ))}
+      <span style={{ marginTop: 10, height: 52, borderRadius: 26, background: p.primary, color: p.onPrimary, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 15.5, boxShadow: `0 12px 26px ${alpha(p.primary, 0.32)}` }}>{w.rows.password}</span>
+    </div>
+  );
+}
+
 /** 130.21 One of the app's system screens in its premium look, as the app draws it. */
 export function SystemScreen(props: SystemScreenProps) {
   const p = appPalette(props.dark, props.brand, props.accent);
   const w = chromeWords(props.lang);
   const t: Tone = { p, w, look: props.look, rtl: props.lang === "ar", accent: props.accent ?? "#FF5A1F" };
-  const fallback = props.screen === "account" ? w.account : props.screen === "settings" ? w.settings : props.screen === "notifications" ? w.notifications : props.screen === "edit_profile" ? w.editProfile : w.myOrders;
+  const listed = chromeList(props.list, props.app, props.lang);
+  const fallback = props.screen === "account" ? w.account : props.list === "devices" ? w.rows.devices : props.list === "change_password" ? w.rows.password : props.screen === "settings" ? w.settings : props.screen === "notifications" ? w.notifications : props.screen === "edit_profile" ? w.editProfile : listed.title;
   const title = props.title?.trim() || fallback;
   const wash = props.look === "petal" ? `radial-gradient(120% 50% at 50% 0%, ${alpha(p.primary, p.dark ? 0.22 : 0.1)}, transparent 70%), ${p.background}` : props.look === "glass" ? `radial-gradient(120% 60% at 0% 0%, ${alpha(p.primary, p.dark ? 0.35 : 0.18)}, transparent 60%), radial-gradient(90% 50% at 100% 30%, ${alpha(t.accent, p.dark ? 0.25 : 0.14)}, transparent 60%), ${p.background}` : p.background;
   const heroFirst = props.screen === "account" && (props.look === "photo" || props.look === "brand" || props.look === "petal");
@@ -519,15 +612,26 @@ export function SystemScreen(props: SystemScreenProps) {
   ) : null;
   let body: ReactNode;
   switch (props.screen) {
-    case "account":
+    case "account": {
+      // 295.10 As the app groups them: the person's own first, what every app has, then help.
+      const mine = accountEntries(props.app, props.lang);
+      const every: ChromeEntry[] = [
+        { icon: "notifications", label: w.rows.notifications },
+        { icon: "settings", label: w.rows.settings },
+      ];
+      const quick = [...mine.filter((e) => e.value), ...mine.filter((e) => !e.value), ...every].slice(0, 3);
+      const rows = (list: ChromeEntry[], from: number) => list.map((e, i) => <Row key={e.label} t={t} icon={e.icon} i={from + i} title={e.label} value={e.value} />);
       body = (
         <>
-          <ProfileHero t={t} image={props.image} />
+          <ProfileHero t={t} image={props.image} quick={quick} />
           <div style={{ padding: "16px 16px 28px", display: "flex", flexDirection: "column", gap: 16 }}>
-            <Group t={t} title={w.general}>
-              {[<Row key="o" t={t} icon="receipt_long" i={0} title={w.rows.orders} />, <Row key="n" t={t} icon="notifications" i={1} title={w.rows.notifications} />, <Row key="s" t={t} icon="settings" i={2} title={w.rows.settings} />]}
-            </Group>
-            <Group t={t} title={w.support}>
+            {mine.length ? (
+              <Group t={t} title={w.accountAndApp}>
+                {rows(mine, 0)}
+              </Group>
+            ) : null}
+            <Group t={t}>{rows(every, mine.length)}</Group>
+            <Group t={t} title={w.rows.help}>
               {[<Row key="h" t={t} icon="help" i={3} title={w.rows.help} />, <Row key="p" t={t} icon="shield" i={4} title={w.rows.privacy} />, <Row key="t" t={t} icon="description" i={5} title={w.rows.terms} />]}
             </Group>
             <Group t={t}>{[<Row key="x" t={t} icon="logout" i={0} title={w.rows.logOut} danger />]}</Group>
@@ -535,25 +639,36 @@ export function SystemScreen(props: SystemScreenProps) {
         </>
       );
       break;
+    }
     case "settings":
-      body = props.settingsLook ? (
-        <SettingsCards t={t} look={props.settingsLook} lang={props.lang} />
-      ) : (
-        <div style={{ padding: "8px 16px 28px", display: "flex", flexDirection: "column", gap: 16 }}>
-          <Group t={t} title={w.preferences}>
-            {[<Row key="l" t={t} icon="language" i={2} title={w.rows.language} value={w.languageName} />, <Row key="d" t={t} icon="dark_mode" i={3} title={w.rows.darkMode} end={<Toggle on={p.dark} t={t} />} />, <Row key="n" t={t} icon="notifications" i={1} title={w.rows.notifications} end={<Toggle on t={t} />} />]}
-          </Group>
-          <Group t={t} title={w.account}>
-            {[<Row key="v" t={t} icon="devices" i={0} title={w.rows.devices} />, <Row key="pw" t={t} icon="lock" i={4} title={w.rows.password} />, <Row key="a" t={t} icon="info" i={5} title={w.rows.about} />]}
-          </Group>
-          <Group t={t}>{[<Row key="del" t={t} icon="delete" i={0} title={w.rows.deleteAccount} danger />]}</Group>
-        </div>
-      );
+      body =
+        props.list === "devices" ? (
+          <Devices t={t} lang={props.lang} />
+        ) : props.list === "change_password" ? (
+          <ChangePassword t={t} />
+        ) : props.settingsLook ? (
+          <SettingsCards t={t} look={props.settingsLook} lang={props.lang} />
+        ) : (
+          <div style={{ padding: "8px 16px 28px", display: "flex", flexDirection: "column", gap: 16 }}>
+            <Group t={t} title={w.display}>
+              {[<Row key="l" t={t} icon="language" i={2} title={w.rows.language} value={w.languageName} />, <Appearance key="d" t={t} />]}
+            </Group>
+            <Group t={t} title={w.rows.notifications}>
+              {settingsAlerts(props.app, props.lang).map((title, i) => (
+                <Row key={title} t={t} icon="notifications" i={i + 3} title={title} end={<Toggle on t={t} />} />
+              ))}
+            </Group>
+            <Group t={t} title={w.security}>
+              {[<Row key="v" t={t} icon="devices" i={0} title={w.rows.devices} />, <Row key="del" t={t} icon="delete" i={0} title={w.rows.deleteAccount} danger />]}
+            </Group>
+            <span style={{ textAlign: "center", fontSize: 12, color: p.textSecondary }}>{w.cards.version}</span>
+          </div>
+        );
       break;
     case "notifications":
       body = (
         <div style={{ padding: "8px 16px 28px", display: "flex", flexDirection: "column", gap: 10 }}>
-          {w.notes.map(([head, text], i) => (
+          {chromeNotes(props.app, props.lang, props.course).map(({ icon, head, text }, i) => (
             <Fragment key={i}>
             {i === 0 || (props.grouped && i === 2) ? (
               // 258 C In groups: the new ones under New, the rest under Earlier.
@@ -563,7 +678,7 @@ export function SystemScreen(props: SystemScreenProps) {
             ) : null}
             <div key={i} style={{ ...cardStyle(t), display: "flex", gap: 12, padding: 14, alignItems: "flex-start" }}>
               <span style={{ width: 40, height: 40, borderRadius: 14, flex: "none", display: "flex", alignItems: "center", justifyContent: "center", background: alpha(tint(t, i), p.dark ? 0.22 : 0.13) }}>
-                <Icon name={["local_shipping", "waving_hand", "local_offer"][i]!} size={21} color={tint(t, i)} fill />
+                <Icon name={icon} size={21} color={tint(t, i)} fill />
               </span>
               <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 2 }}>
                 <b style={{ fontSize: 15, fontWeight: 700, color: p.text }}>{head}</b>
@@ -602,16 +717,16 @@ export function SystemScreen(props: SystemScreenProps) {
     default:
       body = (
         <div style={{ padding: "8px 16px 28px", display: "flex", flexDirection: "column", gap: 12 }}>
-          {w.orders.map((o, i) => (
+          {listed.rows.map((o, i) => (
             <div key={i} style={{ ...cardStyle(t), display: "flex", gap: 12, padding: 14, alignItems: "center" }}>
               <span style={{ width: 48, height: 48, borderRadius: 16, flex: "none", display: "flex", alignItems: "center", justifyContent: "center", background: `linear-gradient(140deg, ${alpha(tint(t, i), 0.22)}, ${alpha(tint(t, i), 0.08)})` }}>
-                <Icon name={i ? "inventory_2" : "local_shipping"} size={23} color={tint(t, i)} fill />
+                <Icon name={o.icon} size={23} color={tint(t, i)} fill />
               </span>
               <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 2 }}>
                 <b style={{ fontSize: 15, fontWeight: 750, color: p.text }}>{o.title}</b>
                 <span style={{ fontSize: 13, color: p.textSecondary }}>{o.meta}</span>
               </span>
-              <span style={{ padding: "5px 10px", borderRadius: 999, fontSize: 12, fontWeight: 700, background: i ? alpha(p.success, 0.14) : alpha(t.accent, 0.16), color: i ? p.success : t.accent }}>{o.status}</span>
+              <span style={{ padding: "5px 10px", borderRadius: 999, fontSize: 12, fontWeight: 700, background: o.done ? alpha(p.success, 0.14) : alpha(t.accent, 0.16), color: o.done ? p.success : t.accent }}>{o.status}</span>
             </div>
           ))}
         </div>

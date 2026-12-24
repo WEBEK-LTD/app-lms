@@ -1557,6 +1557,9 @@ function ScreenPart(props: ViewProps & { background: string }) {
             top={page.header || page.body.children?.length || props.editing ? 0 : 30}
             settingsLook={part.drawing.settings ?? null}
             grouped={part.drawing.grouped ?? false}
+            app={part.drawing.app ?? null}
+            list={page.screen ?? null}
+            course={courses[0]?.title ?? null}
           />
         ) : part.drawing.screen === "checkout" ? (
           // 131.25 The store's checkout in the gift look (gift-checkout.tsx), drawn with a sample order.

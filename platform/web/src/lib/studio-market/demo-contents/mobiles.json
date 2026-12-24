@@ -57,10 +57,7 @@
   },
   "sales": [{"id":10,"title":"Deal of the day","percentOff":30,"remaining":9,"total":24,"productIds":[620,615,614]}],
   "coupons": [{"code":"NOVA10","percentOff":10}],
-  "tradeIn": {
-   "models": [{"name":"Veyra X2 Pro","storages":[{"label":"128 GB","cents":1250000}]}],
-   "grades": {"like_new":100,"good":85,"fair":65,"broken":30}
-  },
+  "tradeIn": {"model":"Veyra X2 Pro","storages":["128 GB","256 GB","512 GB"],"estimate":"E£12,500","top":"E£14,500"},
   "listingFilter": {
    "name": "Colour",
    "values": [
@@ -77,6 +74,39 @@
     {"label":"Sky"},
     {"label":"Sunset"}
    ]
+  },
+  "productPage": {
+   "id": "638",
+   "price": "E£54,999",
+   "images": ["/mobiles-photos/phone-cam.jpg","/mobiles-photos/phone-vintage.jpg","/mobiles-photos/box-1.jpg"],
+   "choices": [
+    {"name":"Storage","options":[{"label":"256 GB"},{"label":"512 GB"},{"label":"1 TB"}],"chosen":0},
+    {"name":"Colour","options":[{"label":"Titanium"},{"label":"Black","gone":true},{"label":"Silver"},{"label":"Blue"}],"chosen":0},
+    {"name":"Warranty","options":[{"label":"Local"},{"label":"International"}],"chosen":0}
+   ],
+   "text": [
+    "A camera to carry everywhere: a 200 MP main sensor, a 5x periscope and night shots that keep their colour.",
+    "A titanium frame, a 6.7″ display that reaches 2,600 nits outdoors, and a battery that lasts two days of ordinary use."
+   ],
+   "details": [
+    {"label":"Screen","value":"6.7″ OLED, 2,600 nits"},
+    {"label":"Processor","value":"Veyra V9, 3 nm"},
+    {"label":"Memory","value":"12 GB"},
+    {"label":"Storage","value":"256 GB"},
+    {"label":"Main camera","value":"200 MP + 50 MP 5x + 12 MP"},
+    {"label":"Front camera","value":"32 MP"},
+    {"label":"Battery","value":"5,000 mAh"},
+    {"label":"Charging","value":"65 W wired, 25 W wireless"},
+    {"label":"System","value":"Veyra OS 6"},
+    {"label":"Refresh rate","value":"120 Hz LTPO"},
+    {"label":"Water resistance","value":"IP68"},
+    {"label":"Weight","value":"218 g"},
+    {"label":"Warranty","value":"2 years, local agent"}
+   ],
+   "related": ["637","636","635","634","633","632"],
+   "look": [],
+   "returnDays": 14,
+   "installmentsSoon": true
   },
   "specCounts": {"storage":[["256 GB",8],["128 GB",6],["64 GB",2],["512 GB",1]]}
  },
@@ -138,10 +168,7 @@
   },
   "sales": [{"id":10,"title":"عروض اليوم","percentOff":30,"remaining":9,"total":24,"productIds":[620,615,614]}],
   "coupons": [{"code":"NOVA10","percentOff":10}],
-  "tradeIn": {
-   "models": [{"name":"Veyra X2 Pro","storages":[{"label":"128 GB","cents":1250000}]}],
-   "grades": {"like_new":100,"good":85,"fair":65,"broken":30}
-  },
+  "tradeIn": {"model":"Veyra X2 Pro","storages":["128 GB","256 GB","512 GB"],"estimate":"E£12,500","top":"E£14,500"},
   "listingFilter": {
    "name": "اللون",
    "values": [
@@ -158,6 +185,39 @@
     {"label":"سماوي"},
     {"label":"غروب"}
    ]
+  },
+  "productPage": {
+   "id": "638",
+   "price": "E£54,999",
+   "images": ["/mobiles-photos/phone-cam.jpg","/mobiles-photos/phone-vintage.jpg","/mobiles-photos/box-1.jpg"],
+   "choices": [
+    {"name":"السعة","options":[{"label":"256 GB"},{"label":"512 GB"},{"label":"1 TB"}],"chosen":0},
+    {"name":"اللون","options":[{"label":"تيتانيوم"},{"label":"أسود","gone":true},{"label":"فضي"},{"label":"أزرق"}],"chosen":0},
+    {"name":"الضمان","options":[{"label":"محلي"},{"label":"دولي"}],"chosen":0}
+   ],
+   "text": [
+    "كاميرا ترافقك أينما ذهبت: مستشعر رئيسي بدقة 200 MP، وعدسة بيريسكوب بتقريب 5x، ولقطات ليلية تحافظ على ألوانها.",
+    "إطار من التيتانيوم، وشاشة مقاس 6.7″ يصل سطوعها إلى 2,600 nits في الهواء الطلق، وبطارية تدوم يومين من الاستخدام العادي."
+   ],
+   "details": [
+    {"label":"الشاشة","value":"6.7″ OLED, 2,600 nits"},
+    {"label":"المعالج","value":"Veyra V9، 3 nm"},
+    {"label":"الذاكرة","value":"12 GB"},
+    {"label":"السعة","value":"256 GB"},
+    {"label":"الكاميرا الخلفية","value":"200 MP + 50 MP 5x + 12 MP"},
+    {"label":"الكاميرا الأمامية","value":"32 MP"},
+    {"label":"البطارية","value":"5,000 mAh"},
+    {"label":"الشحن","value":"65 W سلكي، 25 W لاسلكي"},
+    {"label":"النظام","value":"Veyra OS 6"},
+    {"label":"معدل التحديث","value":"120 Hz LTPO"},
+    {"label":"مقاومة الماء","value":"IP68"},
+    {"label":"الوزن","value":"218 g"},
+    {"label":"الضمان","value":"سنتان، لدى الوكيل المحلي"}
+   ],
+   "related": ["637","636","635","634","633","632"],
+   "look": [],
+   "returnDays": 14,
+   "installmentsSoon": true
   },
   "specCounts": {"storage":[["256 GB",8],["128 GB",6],["64 GB",2],["512 GB",1]]}
  },
@@ -219,10 +279,7 @@
   },
   "sales": [{"id":10,"title":"Günün fırsatları","percentOff":30,"remaining":9,"total":24,"productIds":[620,615,614]}],
   "coupons": [{"code":"NOVA10","percentOff":10}],
-  "tradeIn": {
-   "models": [{"name":"Veyra X2 Pro","storages":[{"label":"128 GB","cents":1250000}]}],
-   "grades": {"like_new":100,"good":85,"fair":65,"broken":30}
-  },
+  "tradeIn": {"model":"Veyra X2 Pro","storages":["128 GB","256 GB","512 GB"],"estimate":"E£12,500","top":"E£14,500"},
   "listingFilter": {
    "name": "Renk",
    "values": [
@@ -239,6 +296,39 @@
     {"label":"Gök"},
     {"label":"Gün batımı"}
    ]
+  },
+  "productPage": {
+   "id": "638",
+   "price": "E£54,999",
+   "images": ["/mobiles-photos/phone-cam.jpg","/mobiles-photos/phone-vintage.jpg","/mobiles-photos/box-1.jpg"],
+   "choices": [
+    {"name":"Depolama","options":[{"label":"256 GB"},{"label":"512 GB"},{"label":"1 TB"}],"chosen":0},
+    {"name":"Renk","options":[{"label":"Titanyum"},{"label":"Siyah","gone":true},{"label":"Gümüş"},{"label":"Mavi"}],"chosen":0},
+    {"name":"Garanti","options":[{"label":"Yerel"},{"label":"Uluslararası"}],"chosen":0}
+   ],
+   "text": [
+    "Her yere yanınızda taşıyacağınız bir kamera: 200 MP ana sensör, 5x periskop ve renklerini koruyan gece çekimleri.",
+    "Titanyum çerçeve, dış mekânda 2.600 nit parlaklığa ulaşan 6,7″ ekran ve normal kullanımda iki gün dayanan batarya."
+   ],
+   "details": [
+    {"label":"Ekran","value":"6.7″ OLED, 2,600 nits"},
+    {"label":"İşlemci","value":"Veyra V9, 3 nm"},
+    {"label":"Bellek","value":"12 GB"},
+    {"label":"Depolama","value":"256 GB"},
+    {"label":"Arka kamera","value":"200 MP + 50 MP 5x + 12 MP"},
+    {"label":"Ön kamera","value":"32 MP"},
+    {"label":"Batarya","value":"5,000 mAh"},
+    {"label":"Şarj","value":"65 W kablolu, 25 W kablosuz"},
+    {"label":"İşletim sistemi","value":"Veyra OS 6"},
+    {"label":"Yenileme hızı","value":"120 Hz LTPO"},
+    {"label":"Suya dayanıklılık","value":"IP68"},
+    {"label":"Ağırlık","value":"218 g"},
+    {"label":"Garanti","value":"2 yıl, yerel distribütör garantili"}
+   ],
+   "related": ["637","636","635","634","633","632"],
+   "look": [],
+   "returnDays": 14,
+   "installmentsSoon": true
   },
   "specCounts": {"storage":[["256 GB",8],["128 GB",6],["64 GB",2],["512 GB",1]]}
  }

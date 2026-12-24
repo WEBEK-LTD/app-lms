@@ -26,7 +26,8 @@ export type ScreenDrawing =
   | { screen: "course"; look: "premium" | "default"; page: CoursePageLook }
   | { screen: "lesson"; look: "premium" | "default" }
   // 130.21 One of the app's system screens (the account, settings, notifications, editing the profile, the lists) in its premium look, in every kind of app.
-  | { screen: "system"; key: SystemScreenKey; look: SystemLook; image: string | null; settings?: SettingsLook | null; grouped?: boolean }
+  // 295.10 `app`: what runs the app, whose own entries, notices and orders it shows.
+  | { screen: "system"; key: SystemScreenKey; look: SystemLook; image: string | null; settings?: SettingsLook | null; grouped?: boolean; app?: string }
   // 130.52 One of the academy's course screens in Studio's course screens' look (components/studio/course-screens.tsx).
   | { screen: "courses"; part: "card" | "page" | "lesson" | "mine"; look: ResolvedCourseScreens }
   // 131.25 A store's cart and checkout in the gift checkout's look (components/studio/gift-checkout.tsx).
@@ -42,7 +43,7 @@ export function screenDrawing(screen: string | null | undefined, appType: string
   const look = key ? systemLookFor(screens?.system, key) : null;
   // 258 C Settings' cards and the notifications' groups: drawn in the system look, or the large one without it.
   const own = key === "settings" && screens?.settings ? { settings: screens.settings } : key === "notifications" && screens?.looks?.notifications === "grouped" ? { grouped: true } : null;
-  if (key && (look || own)) return { screen: "system", key, look: look ?? "large", image: screens?.system?.image_url ?? screens?.sign_in?.image_url ?? null, ...own };
+  if (key && (look || own)) return { screen: "system", key, look: look ?? "large", image: screens?.system?.image_url ?? screens?.sign_in?.image_url ?? null, ...own, app: appType };
   // 131.25 The cart in the premium gift look, in a store (the commerce side's other styles draw the cart as it is).
   if (screen === "cart" && appType === "store" && screens?.checkout?.look === "gift") return { screen: "checkout", look: screens.checkout };
   if (!screen || appType !== "lms") return null;

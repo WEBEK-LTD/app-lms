@@ -44,6 +44,8 @@ export default async function ScreensPage() {
         color={app.primaryColor ?? "#0E1424"}
         courses={app.appType === "lms"}
         store={app.appType === "store"}
+        // 295.10 Whose own entries the account's drawing shows.
+        appType={app.appType}
         // 181 What each language shows: the owner's own translation, or the template's.
         mainLanguage={layout.languages.default}
         templateWords={screenWordsIn(draftScreensOf(app), screenTextForms(), app.appName)}

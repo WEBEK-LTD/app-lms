@@ -8,10 +8,13 @@
     {"id":"184","title":"Ceramide barrier cream","imageUrl":"/beauty-photos/ceramide.jpg","price":"AED 129","sale":{"was":"AED 159","now":"AED 129","percentOff":19}},
     {"id":"183","title":"Pure squalane face oil","imageUrl":"/beauty-photos/squalane.jpg","price":"AED 74"},
     {"id":"182","title":"Coconut cleansing balm","imageUrl":"/beauty-photos/coconut-balm.jpg","price":"AED 79"},
-    {"id":"181","title":"Gentle oat cleansing bar","imageUrl":"/beauty-photos/oat-bar.jpg","price":"AED 62"},
+    {"id":"175","title":"Velvet cushion foundation SPF 25","imageUrl":"/beauty-photos/foundation.jpg","price":"AED 149","sale":{"was":"AED 199","now":"AED 149","percentOff":25}},
     {"id":"172","title":"Gel nail polish","imageUrl":"/beauty-photos/nail.jpg","price":"AED 58","sale":{"was":"AED 89","now":"AED 58","percentOff":35}},
     {"id":"170","title":"Rose sunset eyeshadow palette","imageUrl":"/beauty-photos/rose-palette.jpg","price":"AED 168","sale":{"was":"AED 240","now":"AED 168","percentOff":30}},
     {"id":"167","title":"Kabuki powder brush","imageUrl":"/beauty-photos/kabuki.jpg","price":"AED 45.50","sale":{"was":"AED 65","now":"AED 45.50","percentOff":30}},
+    {"id":"163","title":"Velvet rose eau de parfum","imageUrl":"/beauty-photos/perfume.jpg","price":"AED 420"},
+    {"id":"158","title":"Mineral bath salts duo","imageUrl":"/beauty-photos/bath-salts.jpg","price":"AED 85"},
+    {"id":"153","title":"Argan hair oil","imageUrl":"/beauty-photos/argan.jpg","price":"AED 92"},
     {"id":"147","title":"Morning routine for combination skin","imageUrl":"/beauty-photos/routine-morning.jpg","price":"AED 385","sale":{"was":"AED 453","now":"AED 385","percentOff":15}},
     {"id":"146","title":"Evening routine for dry skin","imageUrl":"/beauty-photos/routine-dry.jpg","price":"AED 329","sale":{"was":"AED 385","now":"AED 329","percentOff":15}},
     {"id":"145","title":"Clear skin routine for oily skin","imageUrl":"/beauty-photos/routine-oily.jpg","price":"AED 299","sale":{"was":"AED 353","now":"AED 299","percentOff":15}},
@@ -67,7 +70,30 @@
    ]
   },
   "sales": [{"id":3,"title":"Flash deals","percentOff":30,"remaining":7,"total":24,"productIds":[172,170,167]}],
-  "coupons": [{"code":"VELOURS10","percentOff":10}]
+  "coupons": [{"code":"VELOURS10","percentOff":10}],
+  "productPage": {
+   "id": "175",
+   "price": "AED 149",
+   "was": "AED 199",
+   "images": ["/beauty-photos/foundation.jpg","/beauty-photos/shade-face.jpg"],
+   "choices": [
+    {"name":"Shade","options":[{"label":"1N","swatch":"#F3D9C6","gone":true},{"label":"1W","swatch":"#F0D2B8"},{"label":"2C","swatch":"#EDCBB2"},{"label":"2W","swatch":"#E3B898"},{"label":"3N","swatch":"#DDB091"},{"label":"3W","swatch":"#D7A887"},{"label":"4N","swatch":"#C89272"},{"label":"4W","swatch":"#BE8762"},{"label":"5W","swatch":"#B17A5A"},{"label":"6C","swatch":"#8F5C40","gone":true},{"label":"7N","swatch":"#6B412D"},{"label":"8C","swatch":"#4E2E20"}],"chosen":5}
+   ],
+   "text": [
+    "Medium, buildable coverage with a soft velvet finish, in twelve shades, with a sponge and SPF 25.",
+    "Not sure of your shade? The shade finder on the home matches it."
+   ],
+   "details": [
+    {"label":"Brand","value":"Rosé Lab"},
+    {"label":"Skin type","value":"All skin types"},
+    {"label":"Weight","value":"15 g"},
+    {"label":"Coverage","value":"Medium, buildable"},
+    {"label":"Finish","value":"Velvet"},
+    {"label":"Protection","value":"SPF 25"}
+   ],
+   "related": [],
+   "look": ["187","163","158","153"]
+  }
  },
  "ar": {
   "items": {
@@ -78,10 +104,13 @@
     {"id":"184","title":"كريم السيراميد لحاجز البشرة","imageUrl":"/beauty-photos/ceramide.jpg","price":"AED 129","sale":{"was":"AED 159","now":"AED 129","percentOff":19}},
     {"id":"183","title":"زيت السكوالان النقي للوجه","imageUrl":"/beauty-photos/squalane.jpg","price":"AED 74"},
     {"id":"182","title":"بلسم جوز الهند المنظّف","imageUrl":"/beauty-photos/coconut-balm.jpg","price":"AED 79"},
-    {"id":"181","title":"صابونة الشوفان المنظّفة اللطيفة","imageUrl":"/beauty-photos/oat-bar.jpg","price":"AED 62"},
+    {"id":"175","title":"كريم أساس كوشن مخملي SPF 25","imageUrl":"/beauty-photos/foundation.jpg","price":"AED 149","sale":{"was":"AED 199","now":"AED 149","percentOff":25}},
     {"id":"172","title":"طلاء أظافر جل","imageUrl":"/beauty-photos/nail.jpg","price":"AED 58","sale":{"was":"AED 89","now":"AED 58","percentOff":35}},
     {"id":"170","title":"باليت ظلال غروب الورد","imageUrl":"/beauty-photos/rose-palette.jpg","price":"AED 168","sale":{"was":"AED 240","now":"AED 168","percentOff":30}},
     {"id":"167","title":"فرشاة كابوكي للبودرة","imageUrl":"/beauty-photos/kabuki.jpg","price":"AED 45.50","sale":{"was":"AED 65","now":"AED 45.50","percentOff":30}},
+    {"id":"163","title":"عطر الوردة المخملية","imageUrl":"/beauty-photos/perfume.jpg","price":"AED 420"},
+    {"id":"158","title":"ثنائي أملاح الاستحمام المعدنية","imageUrl":"/beauty-photos/bath-salts.jpg","price":"AED 85"},
+    {"id":"153","title":"زيت الأرغان للشعر","imageUrl":"/beauty-photos/argan.jpg","price":"AED 92"},
     {"id":"147","title":"روتين الصباح للبشرة المختلطة","imageUrl":"/beauty-photos/routine-morning.jpg","price":"AED 385","sale":{"was":"AED 453","now":"AED 385","percentOff":15}},
     {"id":"146","title":"روتين المساء للبشرة الجافة","imageUrl":"/beauty-photos/routine-dry.jpg","price":"AED 329","sale":{"was":"AED 385","now":"AED 329","percentOff":15}},
     {"id":"145","title":"روتين البشرة الصافية للبشرة الدهنية","imageUrl":"/beauty-photos/routine-oily.jpg","price":"AED 299","sale":{"was":"AED 353","now":"AED 299","percentOff":15}},
@@ -137,7 +166,30 @@
    ]
   },
   "sales": [{"id":3,"title":"عروض الساعة","percentOff":30,"remaining":7,"total":24,"productIds":[172,170,167]}],
-  "coupons": [{"code":"VELOURS10","percentOff":10}]
+  "coupons": [{"code":"VELOURS10","percentOff":10}],
+  "productPage": {
+   "id": "175",
+   "price": "AED 149",
+   "was": "AED 199",
+   "images": ["/beauty-photos/foundation.jpg","/beauty-photos/shade-face.jpg"],
+   "choices": [
+    {"name":"الدرجة","options":[{"label":"1N","swatch":"#F3D9C6","gone":true},{"label":"1W","swatch":"#F0D2B8"},{"label":"2C","swatch":"#EDCBB2"},{"label":"2W","swatch":"#E3B898"},{"label":"3N","swatch":"#DDB091"},{"label":"3W","swatch":"#D7A887"},{"label":"4N","swatch":"#C89272"},{"label":"4W","swatch":"#BE8762"},{"label":"5W","swatch":"#B17A5A"},{"label":"6C","swatch":"#8F5C40","gone":true},{"label":"7N","swatch":"#6B412D"},{"label":"8C","swatch":"#4E2E20"}],"chosen":5}
+   ],
+   "text": [
+    "تغطية متوسطة قابلة للزيادة بلمسة نهائية مخملية ناعمة، في اثني عشر لونًا، مع إسفنجة وعامل حماية SPF 25.",
+    "لست متأكدة من درجة لونك؟ أداة اختيار اللون في الصفحة الرئيسية تحدّدها لك."
+   ],
+   "details": [
+    {"label":"العلامة التجارية","value":"Rosé Lab"},
+    {"label":"نوع البشرة","value":"جميع أنواع البشرة"},
+    {"label":"الوزن","value":"15 g"},
+    {"label":"التغطية","value":"متوسطة وقابلة للزيادة"},
+    {"label":"اللمسة النهائية","value":"مخملية"},
+    {"label":"الحماية","value":"SPF 25"}
+   ],
+   "related": [],
+   "look": ["187","163","158","153"]
+  }
  },
  "tr": {
   "items": {
@@ -148,10 +200,13 @@
     {"id":"184","title":"Seramidli bariyer kremi","imageUrl":"/beauty-photos/ceramide.jpg","price":"AED 129","sale":{"was":"AED 159","now":"AED 129","percentOff":19}},
     {"id":"183","title":"Saf skualan yüz yağı","imageUrl":"/beauty-photos/squalane.jpg","price":"AED 74"},
     {"id":"182","title":"Hindistan cevizli temizleme balmı","imageUrl":"/beauty-photos/coconut-balm.jpg","price":"AED 79"},
-    {"id":"181","title":"Yulaflı nazik temizleme sabunu","imageUrl":"/beauty-photos/oat-bar.jpg","price":"AED 62"},
+    {"id":"175","title":"Kadife kuşon fondöten SPF 25","imageUrl":"/beauty-photos/foundation.jpg","price":"AED 149","sale":{"was":"AED 199","now":"AED 149","percentOff":25}},
     {"id":"172","title":"Jel oje","imageUrl":"/beauty-photos/nail.jpg","price":"AED 58","sale":{"was":"AED 89","now":"AED 58","percentOff":35}},
     {"id":"170","title":"Gül gün batımı far paleti","imageUrl":"/beauty-photos/rose-palette.jpg","price":"AED 168","sale":{"was":"AED 240","now":"AED 168","percentOff":30}},
     {"id":"167","title":"Kabuki pudra fırçası","imageUrl":"/beauty-photos/kabuki.jpg","price":"AED 45.50","sale":{"was":"AED 65","now":"AED 45.50","percentOff":30}},
+    {"id":"163","title":"Kadife gül eau de parfum","imageUrl":"/beauty-photos/perfume.jpg","price":"AED 420"},
+    {"id":"158","title":"Mineralli banyo tuzu ikilisi","imageUrl":"/beauty-photos/bath-salts.jpg","price":"AED 85"},
+    {"id":"153","title":"Argan saç yağı","imageUrl":"/beauty-photos/argan.jpg","price":"AED 92"},
     {"id":"147","title":"Karma cilt için sabah rutini","imageUrl":"/beauty-photos/routine-morning.jpg","price":"AED 385","sale":{"was":"AED 453","now":"AED 385","percentOff":15}},
     {"id":"146","title":"Kuru cilt için akşam rutini","imageUrl":"/beauty-photos/routine-dry.jpg","price":"AED 329","sale":{"was":"AED 385","now":"AED 329","percentOff":15}},
     {"id":"145","title":"Yağlı cilt için arınma rutini","imageUrl":"/beauty-photos/routine-oily.jpg","price":"AED 299","sale":{"was":"AED 353","now":"AED 299","percentOff":15}},
@@ -207,6 +262,29 @@
    ]
   },
   "sales": [{"id":3,"title":"Saatin fırsatları","percentOff":30,"remaining":7,"total":24,"productIds":[172,170,167]}],
-  "coupons": [{"code":"VELOURS10","percentOff":10}]
+  "coupons": [{"code":"VELOURS10","percentOff":10}],
+  "productPage": {
+   "id": "175",
+   "price": "AED 149",
+   "was": "AED 199",
+   "images": ["/beauty-photos/foundation.jpg","/beauty-photos/shade-face.jpg"],
+   "choices": [
+    {"name":"Ton","options":[{"label":"1N","swatch":"#F3D9C6","gone":true},{"label":"1W","swatch":"#F0D2B8"},{"label":"2C","swatch":"#EDCBB2"},{"label":"2W","swatch":"#E3B898"},{"label":"3N","swatch":"#DDB091"},{"label":"3W","swatch":"#D7A887"},{"label":"4N","swatch":"#C89272"},{"label":"4W","swatch":"#BE8762"},{"label":"5W","swatch":"#B17A5A"},{"label":"6C","swatch":"#8F5C40","gone":true},{"label":"7N","swatch":"#6B412D"},{"label":"8C","swatch":"#4E2E20"}],"chosen":5}
+   ],
+   "text": [
+    "Katmanlanabilen orta kapatıcılık ve yumuşak kadife bitiş; on iki renk seçeneği, sünger ve SPF 25 ile.",
+    "Renginizden emin değil misiniz? Ana sayfadaki renk bulucu size uygun tonu bulur."
+   ],
+   "details": [
+    {"label":"Marka","value":"Rosé Lab"},
+    {"label":"Cilt tipi","value":"Tüm cilt tipleri"},
+    {"label":"Ağırlık","value":"15 g"},
+    {"label":"Kapatıcılık","value":"Orta, katmanlanabilir"},
+    {"label":"Bitiş","value":"Kadifemsi"},
+    {"label":"Koruma","value":"SPF 25"}
+   ],
+   "related": [],
+   "look": ["187","163","158","153"]
+  }
  }
 }

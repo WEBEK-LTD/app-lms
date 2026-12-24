@@ -9,6 +9,8 @@
     {"id":"585","title":"ARCLINE Air 14","imageUrl":"/electronics-photos/laptop-plant.jpg","price":"SAR 4,299 – SAR 5,799","subtitle":"512 GB SSD · 16 GB · 14″ 2.8K, 90 Hz"},
     {"id":"584","title":"ARCLINE Pro 16","imageUrl":"/electronics-photos/laptop-chart.jpg","price":"SAR 8,999 – SAR 11,479","subtitle":"1 TB SSD · 32 GB · 16″ Mini-LED, 120 Hz"},
     {"id":"583","title":"ARCLINE Pro 14","imageUrl":"/electronics-photos/laptop-silver.jpg","price":"SAR 7,299","subtitle":"512 GB SSD · 18 GB · 14″ Mini-LED, 120 Hz"},
+    {"id":"582","title":"ARCLINE Night 15","imageUrl":"/electronics-photos/laptop-night.jpg","price":"SAR 5,799","subtitle":"1 TB SSD · 16 GB · 15.3″ 2.8K"},
+    {"id":"581","title":"ARCLINE Slate 13","imageUrl":"/electronics-photos/laptop-wood.jpg","price":"SAR 3,499","subtitle":"256 GB SSD · 8 GB · 13.6″ IPS"},
     {"id":"578","title":"KOVA S3 · 45 mm","imageUrl":"/electronics-photos/watch-grey.jpg","price":"SAR 1,393.18","subtitle":"1.9″ AMOLED, always on · Up to 3 days · Bluetooth, Wi-Fi, NFC","sale":{"was":"SAR 1,699","now":"SAR 1,393.18","percentOff":18}},
     {"id":"575","title":"LUMORA OLED C5","imageUrl":"/electronics-photos/tv-room.jpg","price":"SAR 6,428 – SAR 12,428","subtitle":"65″ OLED, 4K, HDR · Lumora α8 processor · 120 Hz"},
     {"id":"574","title":"AUREL Studio ANC","imageUrl":"/electronics-photos/hp-studio.jpg","price":"SAR 1,147.18","subtitle":"Up to 40 hours · Bluetooth 5.3, multipoint · 250 g","sale":{"was":"SAR 1,399","now":"SAR 1,147.18","percentOff":18}},
@@ -57,11 +59,35 @@
   },
   "sales": [{"id":9,"title":"Deal of the day","percentOff":18,"remaining":14,"total":40,"productIds":[578,574,570,552]}],
   "coupons": [{"code":"MADAR10","percentOff":10}],
-  "tradeIn": {
-   "models": [{"name":"ZENRA X9 Pro","storages":[{"label":"256 GB","cents":180000}]}],
-   "grades": {"like_new":100,"good":85,"fair":65,"broken":30}
-  },
-  "listingFilter": {"name":"Size","values":[{"label":"55″"},{"label":"65″"},{"label":"77″"}]}
+  "tradeIn": {"model":"ZENRA X9 Pro","storages":["256 GB","512 GB"],"estimate":"SAR 1,800","top":"SAR 2,100"},
+  "listingFilter": {"name":"Size","values":[{"label":"55″"},{"label":"65″"},{"label":"77″"}]},
+  "productPage": {
+   "id": "585",
+   "price": "SAR 4,299",
+   "images": ["/electronics-photos/laptop-plant.jpg","/electronics-photos/laptop-table.jpg","/electronics-photos/laptop-wood.jpg"],
+   "choices": [
+    {"name":"Colour","options":[{"label":"Silver"},{"label":"Space grey"}],"chosen":0},
+    {"name":"Memory and storage","options":[{"label":"16 GB · 512 GB"},{"label":"16 GB · 1 TB"},{"label":"32 GB · 1 TB"}],"chosen":0}
+   ],
+   "text": [
+    "A laptop you forget is in your bag: 1.2 kg, a quiet fanless design and up to 18 hours on a charge, with a sharp 2.8K screen for work and films."
+   ],
+   "details": [
+    {"label":"Screen","value":"14″ 2.8K, 90 Hz"},
+    {"label":"Processor","value":"Arc X2, 10 cores"},
+    {"label":"Graphics","value":"Integrated, 10 cores"},
+    {"label":"Memory","value":"16 GB"},
+    {"label":"Storage","value":"512 GB SSD"},
+    {"label":"Battery","value":"Up to 18 hours"},
+    {"label":"System","value":"Arcline OS"},
+    {"label":"Weight","value":"1.2 kg"},
+    {"label":"Warranty","value":"2 years, agent"}
+   ],
+   "related": ["584","583","582","581"],
+   "look": [],
+   "returnDays": 14,
+   "installmentsSoon": true
+  }
  },
  "ar": {
   "items": {
@@ -73,6 +99,8 @@
     {"id":"585","title":"حاسوب محمول ARCLINE Air 14","imageUrl":"/electronics-photos/laptop-plant.jpg","price":"SAR 4,299 – SAR 5,799","subtitle":"512 GB SSD · 16 GB · 14″ 2.8K, 90 Hz"},
     {"id":"584","title":"حاسوب محمول ARCLINE Pro 16","imageUrl":"/electronics-photos/laptop-chart.jpg","price":"SAR 8,999 – SAR 11,479","subtitle":"1 TB SSD · 32 GB · 16″ Mini-LED، 120 Hz"},
     {"id":"583","title":"حاسوب محمول ARCLINE Pro 14","imageUrl":"/electronics-photos/laptop-silver.jpg","price":"SAR 7,299","subtitle":"512 GB SSD · 18 GB · 14″ Mini-LED، 120 Hz"},
+    {"id":"582","title":"حاسوب محمول ARCLINE Night 15","imageUrl":"/electronics-photos/laptop-night.jpg","price":"SAR 5,799","subtitle":"1 TB SSD · 16 GB · 15.3″ 2.8K"},
+    {"id":"581","title":"حاسوب محمول ARCLINE Slate 13","imageUrl":"/electronics-photos/laptop-wood.jpg","price":"SAR 3,499","subtitle":"256 GB SSD · 8 GB · 13.6″ IPS"},
     {"id":"578","title":"ساعة KOVA S3 مقاس 45 مم","imageUrl":"/electronics-photos/watch-grey.jpg","price":"SAR 1,393.18","subtitle":"1.9″ AMOLED، تعمل دائمًا · حتى 3 أيام · Bluetooth، Wi-Fi، NFC","sale":{"was":"SAR 1,699","now":"SAR 1,393.18","percentOff":18}},
     {"id":"575","title":"شاشة LUMORA OLED C5","imageUrl":"/electronics-photos/tv-room.jpg","price":"SAR 6,428 – SAR 12,428","subtitle":"65″ OLED, 4K, HDR · معالج Lumora α8 · 120 Hz"},
     {"id":"574","title":"سماعة AUREL Studio بعزل الضوضاء","imageUrl":"/electronics-photos/hp-studio.jpg","price":"SAR 1,147.18","subtitle":"حتى 40 ساعة · Bluetooth 5.3، اتصال متعدد … · 250 g","sale":{"was":"SAR 1,399","now":"SAR 1,147.18","percentOff":18}},
@@ -121,11 +149,35 @@
   },
   "sales": [{"id":9,"title":"صفقات اليوم","percentOff":18,"remaining":14,"total":40,"productIds":[578,574,570,552]}],
   "coupons": [{"code":"MADAR10","percentOff":10}],
-  "tradeIn": {
-   "models": [{"name":"ZENRA X9 Pro","storages":[{"label":"256 GB","cents":180000}]}],
-   "grades": {"like_new":100,"good":85,"fair":65,"broken":30}
-  },
-  "listingFilter": {"name":"المقاس","values":[{"label":"55″"},{"label":"65″"},{"label":"77″"}]}
+  "tradeIn": {"model":"ZENRA X9 Pro","storages":["256 GB","512 GB"],"estimate":"SAR 1,800","top":"SAR 2,100"},
+  "listingFilter": {"name":"المقاس","values":[{"label":"55″"},{"label":"65″"},{"label":"77″"}]},
+  "productPage": {
+   "id": "585",
+   "price": "SAR 4,299",
+   "images": ["/electronics-photos/laptop-plant.jpg","/electronics-photos/laptop-table.jpg","/electronics-photos/laptop-wood.jpg"],
+   "choices": [
+    {"name":"اللون","options":[{"label":"فضي"},{"label":"رمادي فلكي"}],"chosen":0},
+    {"name":"الذاكرة والسعة","options":[{"label":"16 GB · 512 GB"},{"label":"16 GB · 1 TB"},{"label":"32 GB · 1 TB"}],"chosen":0}
+   ],
+   "text": [
+    "حاسوب محمول تنسى أنه في حقيبتك: 1.2 كغ، وتصميم هادئ بلا مروحة، وما يصل إلى 18 ساعة بالشحنة الواحدة، مع شاشة 2.8K حادة للعمل والأفلام."
+   ],
+   "details": [
+    {"label":"الشاشة","value":"14″ 2.8K, 90 Hz"},
+    {"label":"المعالج","value":"Arc X2، 10 أنوية"},
+    {"label":"كرت الشاشة","value":"مدمج، 10 أنوية"},
+    {"label":"الذاكرة","value":"16 GB"},
+    {"label":"السعة","value":"512 GB SSD"},
+    {"label":"البطارية","value":"حتى 18 ساعة"},
+    {"label":"النظام","value":"Arcline OS"},
+    {"label":"الوزن","value":"1.2 kg"},
+    {"label":"الضمان","value":"سنتان، لدى الوكيل"}
+   ],
+   "related": ["584","583","582","581"],
+   "look": [],
+   "returnDays": 14,
+   "installmentsSoon": true
+  }
  },
  "tr": {
   "items": {
@@ -137,6 +189,8 @@
     {"id":"585","title":"ARCLINE Air 14 dizüstü","imageUrl":"/electronics-photos/laptop-plant.jpg","price":"SAR 4,299 – SAR 5,799","subtitle":"512 GB SSD · 16 GB · 14″ 2.8K, 90 Hz"},
     {"id":"584","title":"ARCLINE Pro 16 dizüstü","imageUrl":"/electronics-photos/laptop-chart.jpg","price":"SAR 8,999 – SAR 11,479","subtitle":"1 TB SSD · 32 GB · 16″ Mini-LED, 120 Hz"},
     {"id":"583","title":"ARCLINE Pro 14 dizüstü","imageUrl":"/electronics-photos/laptop-silver.jpg","price":"SAR 7,299","subtitle":"512 GB SSD · 18 GB · 14″ Mini-LED, 120 Hz"},
+    {"id":"582","title":"ARCLINE Night 15 dizüstü","imageUrl":"/electronics-photos/laptop-night.jpg","price":"SAR 5,799","subtitle":"1 TB SSD · 16 GB · 15.3″ 2.8K"},
+    {"id":"581","title":"ARCLINE Slate 13 dizüstü","imageUrl":"/electronics-photos/laptop-wood.jpg","price":"SAR 3,499","subtitle":"256 GB SSD · 8 GB · 13.6″ IPS"},
     {"id":"578","title":"KOVA S3 saat, 45 mm","imageUrl":"/electronics-photos/watch-grey.jpg","price":"SAR 1,393.18","subtitle":"1,9″ AMOLED, her zaman açık · 3 güne kadar · Bluetooth, Wi-Fi, NFC","sale":{"was":"SAR 1,699","now":"SAR 1,393.18","percentOff":18}},
     {"id":"575","title":"LUMORA OLED C5 televizyon","imageUrl":"/electronics-photos/tv-room.jpg","price":"SAR 6,428 – SAR 12,428","subtitle":"65″ OLED, 4K, HDR · Lumora α8 işlemci · 120 Hz"},
     {"id":"574","title":"AUREL Studio ANC kulaklık","imageUrl":"/electronics-photos/hp-studio.jpg","price":"SAR 1,147.18","subtitle":"40 saate kadar · Bluetooth 5.3, çoklu bağlan… · 250 g","sale":{"was":"SAR 1,399","now":"SAR 1,147.18","percentOff":18}},
@@ -185,10 +239,34 @@
   },
   "sales": [{"id":9,"title":"Günün fırsatları","percentOff":18,"remaining":14,"total":40,"productIds":[578,574,570,552]}],
   "coupons": [{"code":"MADAR10","percentOff":10}],
-  "tradeIn": {
-   "models": [{"name":"ZENRA X9 Pro","storages":[{"label":"256 GB","cents":180000}]}],
-   "grades": {"like_new":100,"good":85,"fair":65,"broken":30}
-  },
-  "listingFilter": {"name":"Beden","values":[{"label":"55″"},{"label":"65″"},{"label":"77″"}]}
+  "tradeIn": {"model":"ZENRA X9 Pro","storages":["256 GB","512 GB"],"estimate":"SAR 1,800","top":"SAR 2,100"},
+  "listingFilter": {"name":"Boyut","values":[{"label":"55″"},{"label":"65″"},{"label":"77″"}]},
+  "productPage": {
+   "id": "585",
+   "price": "SAR 4,299",
+   "images": ["/electronics-photos/laptop-plant.jpg","/electronics-photos/laptop-table.jpg","/electronics-photos/laptop-wood.jpg"],
+   "choices": [
+    {"name":"Renk","options":[{"label":"Gümüş"},{"label":"Uzay grisi"}],"chosen":0},
+    {"name":"Bellek ve depolama","options":[{"label":"16 GB · 512 GB"},{"label":"16 GB · 1 TB"},{"label":"32 GB · 1 TB"}],"chosen":0}
+   ],
+   "text": [
+    "Çantanızda olduğunu unutacağınız bir dizüstü: 1,2 kg, fansız sessiz tasarım ve tek şarjla 18 saate kadar kullanım; iş ve filmler için keskin 2.8K ekran."
+   ],
+   "details": [
+    {"label":"Ekran","value":"14″ 2.8K, 90 Hz"},
+    {"label":"İşlemci","value":"Arc X2, 10 çekirdek"},
+    {"label":"Ekran kartı","value":"Dahili, 10 çekirdek"},
+    {"label":"Bellek","value":"16 GB"},
+    {"label":"Depolama","value":"512 GB SSD"},
+    {"label":"Batarya","value":"18 saate kadar"},
+    {"label":"İşletim sistemi","value":"Arcline OS"},
+    {"label":"Ağırlık","value":"1.2 kg"},
+    {"label":"Garanti","value":"2 yıl, distribütör garantili"}
+   ],
+   "related": ["584","583","582","581"],
+   "look": [],
+   "returnDays": 14,
+   "installmentsSoon": true
+  }
  }
 }

@@ -23,8 +23,8 @@ export const BEAUTY_CURRENCY: CatalogCurrency = "AED";
 export const BEAUTY_SHIPPING_CENTS = 20_00;
 export const BEAUTY_FREE_SHIPPING_OVER_CENTS = 150_00;
 
-/** Its settings besides money: unopened products back within 14 days. */
-export const BEAUTY_COMMERCE: Pick<CatalogSettings, "returnDays"> = { returnDays: 14 };
+/** Its settings besides money: unopened products back within 14 days, and 295.10 "Complete the routine" from its other shelves on a product's page (looks C and D). */
+export const BEAUTY_COMMERCE: Pick<CatalogSettings, "returnDays" | "fashion"> = { returnDays: 14, fashion: { sizeChart: null, completeLook: true } };
 
 /** The flash sale: a few products at their share off for 30 hours (made again each day), 24 at that price and 17 gone. */
 export const BEAUTY_FLASH_SALE = { title: "Flash deals", titles: { ar: "عروض الساعة", tr: "Saatin fırsatları" }, percent: 30, hours: 30, limit: 24, sold: 17, skus: ["BT-204", "BT-209", "BT-206"] } as const;

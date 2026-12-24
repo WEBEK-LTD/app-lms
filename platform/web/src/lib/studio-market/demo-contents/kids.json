@@ -9,9 +9,11 @@
     {"id":"254","title":"Padded check jacket","imageUrl":"/kids-photos/plaid-jacket.jpg","price":"E£1,450"},
     {"id":"253","title":"Cream cable cardigan","imageUrl":"/kids-photos/cream-knit.jpg","price":"E£1,350"},
     {"id":"252","title":"Hooded terry bathrobe","imageUrl":"/kids-photos/robe-b.jpg","price":"E£483","sale":{"was":"E£690","now":"E£483","percentOff":30}},
+    {"id":"250","title":"Printed bodysuit and sun hat","imageUrl":"/kids-photos/romper-hat.jpg","price":"E£540"},
     {"id":"249","title":"Velvet winter coat","imageUrl":"/kids-photos/girls-coats.jpg","price":"E£1,690"},
     {"id":"248","title":"Grey fleece hoodie","imageUrl":"/kids-photos/grey-hoodie.jpg","price":"E£665","sale":{"was":"E£950","now":"E£665","percentOff":30}},
     {"id":"246","title":"Striped sleepsuit","imageUrl":"/kids-photos/sleep-striped.jpg","price":"E£480"},
+    {"id":"242","title":"Knitted baby blanket","imageUrl":"/kids-photos/knit-blanket.jpg","price":"E£750"},
     {"id":"241","title":"Muslin swaddles, pack of 2","imageUrl":"/kids-photos/foot-muslin.jpg","price":"E£340","sale":{"was":"E£420","now":"E£340","percentOff":19}},
     {"id":"240","title":"Knit footed leggings","imageUrl":"/kids-photos/knit-feet.jpg","price":"E£380"},
     {"id":"239","title":"Baby soft romper","imageUrl":"/kids-photos/baby-legs.jpg","price":"E£450"},
@@ -101,6 +103,24 @@
     {"label":"6–12M"},
     {"label":"11–12Y"}
    ]
+  },
+  "productPage": {
+   "id": "255",
+   "price": "E£820",
+   "images": ["/kids-photos/newborn-knit.jpg","/kids-photos/knit-feet.jpg"],
+   "choices": [
+    {"name":"Size","options":[{"label":"0–3M"},{"label":"3–6M","gone":true}],"chosen":0},
+    {"name":"Colour","options":[{"label":"Oat","swatch":"#E6D8C3"},{"label":"Mint","swatch":"#BFDCCB"}],"chosen":0}
+   ],
+   "text": ["A bodysuit, footed trousers and a knotted hat in the softest organic cotton, for the first weeks at home."],
+   "details": [
+    {"label":"Fabric","value":"Organic Pima cotton"},
+    {"label":"Fit","value":"Soft and roomy"},
+    {"label":"Sizes","value":"0–3M to 3–6M"}
+   ],
+   "related": ["250","246","242","241","240","239"],
+   "look": [],
+   "returnDays": 30
   }
  },
  "ar": {
@@ -113,9 +133,11 @@
     {"id":"254","title":"جاكيت كاروهات مبطّن","imageUrl":"/kids-photos/plaid-jacket.jpg","price":"E£1,450"},
     {"id":"253","title":"كارديغان كريمي بضفائر","imageUrl":"/kids-photos/cream-knit.jpg","price":"E£1,350"},
     {"id":"252","title":"روب حمّام قطني بقبعة","imageUrl":"/kids-photos/robe-b.jpg","price":"E£483","sale":{"was":"E£690","now":"E£483","percentOff":30}},
+    {"id":"250","title":"بودي مطبوع وقبعة شمس","imageUrl":"/kids-photos/romper-hat.jpg","price":"E£540"},
     {"id":"249","title":"معطف شتوي مخملي","imageUrl":"/kids-photos/girls-coats.jpg","price":"E£1,690"},
     {"id":"248","title":"هودي فليس رمادي","imageUrl":"/kids-photos/grey-hoodie.jpg","price":"E£665","sale":{"was":"E£950","now":"E£665","percentOff":30}},
     {"id":"246","title":"لباس نوم مخطّط","imageUrl":"/kids-photos/sleep-striped.jpg","price":"E£480"},
+    {"id":"242","title":"بطانية أطفال محبوكة","imageUrl":"/kids-photos/knit-blanket.jpg","price":"E£750"},
     {"id":"241","title":"أقمطة موسلين، قطعتان","imageUrl":"/kids-photos/foot-muslin.jpg","price":"E£340","sale":{"was":"E£420","now":"E£340","percentOff":19}},
     {"id":"240","title":"بنطال محبوك بقدمين","imageUrl":"/kids-photos/knit-feet.jpg","price":"E£380"},
     {"id":"239","title":"رومبر ناعم للرضّع","imageUrl":"/kids-photos/baby-legs.jpg","price":"E£450"},
@@ -205,6 +227,24 @@
     {"label":"6–12 شهرًا"},
     {"label":"11–12 سنة"}
    ]
+  },
+  "productPage": {
+   "id": "255",
+   "price": "E£820",
+   "images": ["/kids-photos/newborn-knit.jpg","/kids-photos/knit-feet.jpg"],
+   "choices": [
+    {"name":"المقاس","options":[{"label":"0–3 أشهر"},{"label":"3–6 أشهر","gone":true}],"chosen":0},
+    {"name":"اللون","options":[{"label":"شوفاني","swatch":"#E6D8C3"},{"label":"نعناعي","swatch":"#BFDCCB"}],"chosen":0}
+   ],
+   "text": ["بودي وبنطال بقدمين وقبعة معقودة من أنعم القطن العضوي، للأسابيع الأولى في البيت."],
+   "details": [
+    {"label":"القماش","value":"قطن بيما عضوي"},
+    {"label":"القَصّة","value":"ناعمة وواسعة"},
+    {"label":"المقاسات","value":"من 0–3 أشهر إلى 3–6 أشهر"}
+   ],
+   "related": ["250","246","242","241","240","239"],
+   "look": [],
+   "returnDays": 30
   }
  },
  "tr": {
@@ -217,9 +257,11 @@
     {"id":"254","title":"Ekose şişme ceket","imageUrl":"/kids-photos/plaid-jacket.jpg","price":"E£1,450"},
     {"id":"253","title":"Krem saç örgülü hırka","imageUrl":"/kids-photos/cream-knit.jpg","price":"E£1,350"},
     {"id":"252","title":"Kapüşonlu havlu bornoz","imageUrl":"/kids-photos/robe-b.jpg","price":"E£483","sale":{"was":"E£690","now":"E£483","percentOff":30}},
+    {"id":"250","title":"Desenli body ve güneş şapkası","imageUrl":"/kids-photos/romper-hat.jpg","price":"E£540"},
     {"id":"249","title":"Kadife kışlık kaban","imageUrl":"/kids-photos/girls-coats.jpg","price":"E£1,690"},
     {"id":"248","title":"Gri polar kapüşonlu","imageUrl":"/kids-photos/grey-hoodie.jpg","price":"E£665","sale":{"was":"E£950","now":"E£665","percentOff":30}},
     {"id":"246","title":"Çizgili uyku tulumu","imageUrl":"/kids-photos/sleep-striped.jpg","price":"E£480"},
+    {"id":"242","title":"Örgü bebek battaniyesi","imageUrl":"/kids-photos/knit-blanket.jpg","price":"E£750"},
     {"id":"241","title":"Müslin kundak, ikili paket","imageUrl":"/kids-photos/foot-muslin.jpg","price":"E£340","sale":{"was":"E£420","now":"E£340","percentOff":19}},
     {"id":"240","title":"Patikli örgü tayt","imageUrl":"/kids-photos/knit-feet.jpg","price":"E£380"},
     {"id":"239","title":"Yumuşak bebek tulumu","imageUrl":"/kids-photos/baby-legs.jpg","price":"E£450"},
@@ -309,6 +351,24 @@
     {"label":"6–12 ay"},
     {"label":"11–12 yaş"}
    ]
+  },
+  "productPage": {
+   "id": "255",
+   "price": "E£820",
+   "images": ["/kids-photos/newborn-knit.jpg","/kids-photos/knit-feet.jpg"],
+   "choices": [
+    {"name":"Beden","options":[{"label":"0–3 ay"},{"label":"3–6 ay","gone":true}],"chosen":0},
+    {"name":"Renk","options":[{"label":"Yulaf","swatch":"#E6D8C3"},{"label":"Mint","swatch":"#BFDCCB"}],"chosen":0}
+   ],
+   "text": ["En yumuşak organik pamuktan bir body, patikli pantolon ve düğümlü şapka; evdeki ilk haftalar için."],
+   "details": [
+    {"label":"Kumaş","value":"Organik Pima pamuğu"},
+    {"label":"Kalıp","value":"Yumuşak ve bol"},
+    {"label":"Bedenler","value":"0–3 ay – 3–6 ay"}
+   ],
+   "related": ["250","246","242","241","240","239"],
+   "look": [],
+   "returnDays": 30
   }
  }
 }

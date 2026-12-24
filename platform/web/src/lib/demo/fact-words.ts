@@ -8,8 +8,8 @@
  */
 export const FACT_WORDS: Readonly<Record<string, { ar: string; tr: string }>> = {
   "0–12 months": { ar: "0–12 شهرًا", tr: "0–12 ay" },
-  "0–3M to 18–24M": { ar: "من 0–3 شهرًا إلى 18–24 شهرًا", tr: "0–3 ay – 18–24 ay" },
-  "0–3M to 3–6M": { ar: "من 0–3 شهرًا إلى 3–6 شهرًا", tr: "0–3 ay – 3–6 ay" },
+  "0–3M to 18–24M": { ar: "من 0–3 أشهر إلى 18–24 شهرًا", tr: "0–3 ay – 18–24 ay" },
+  "0–3M to 3–6M": { ar: "من 0–3 أشهر إلى 3–6 أشهر", tr: "0–3 ay – 3–6 ay" },
   "0–3M to 6–12M": { ar: "من 0–3 أشهر إلى 6–12 شهرًا", tr: "0–3 ay ile 6–12 ay arası" },
   "1 TB or 2 TB": { ar: "1 TB أو 2 TB", tr: "1 TB veya 2 TB" },
   "1 bath bomb, 1 towel": { ar: "كرة استحمام فوّارة واحدة، منشفة واحدة", tr: "1 banyo bombası, 1 havlu" },
@@ -86,7 +86,7 @@ export const FACT_WORDS: Readonly<Record<string, { ar: string; tr: string }>> = 
   "3–4Y to 7–8Y": { ar: "من 3–4 سنوات إلى 7–8 سنوات", tr: "3–4 yaş – 7–8 yaş" },
   "3–4Y to 9–10Y": { ar: "من 3–4 سنوات إلى 9–10 سنوات", tr: "3–4 yaş – 9–10 yaş" },
   "3–6M to 12–18M": { ar: "من 3–6 أشهر إلى 12–18 شهرًا", tr: "3–6 ay ile 12–18 ay arası" },
-  "3–6M to 18–24M": { ar: "من 3–6 شهرًا إلى 18–24 شهرًا", tr: "3–6 ay – 18–24 ay" },
+  "3–6M to 18–24M": { ar: "من 3–6 أشهر إلى 18–24 شهرًا", tr: "3–6 ay – 18–24 ay" },
   "4 brushes, 1 pouch": { ar: "4 فرش، حقيبة صغيرة واحدة", tr: "4 fırça, 1 kese" },
   "4+ years": { ar: "من عمر 4 سنوات", tr: "4 yaş ve üzeri" },
   "4.3 g each": { ar: "4.3 g لكل سماعة", tr: "Tanesi 4,3 g" },

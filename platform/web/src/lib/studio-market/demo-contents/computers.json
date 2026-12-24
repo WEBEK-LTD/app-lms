@@ -71,6 +71,36 @@
   "coupons": [{"code":"NAWAH10","percentOff":10}],
   "listingFilter": {"name":"Memory","values":[{"label":"32 GB"},{"label":"64 GB"},{"label":"16 GB"}]},
   "pcBuilder": {"parts":["cpu","board","ram","gpu","storage","cooler","psu","case"]},
+  "productPage": {
+   "id": "714",
+   "price": "SAR 6,990",
+   "was": "SAR 7,499",
+   "images": ["/computers-photos/lap-chart.jpg","/computers-photos/lap-glow.jpg"],
+   "choices": [
+    {"name":"Memory","options":[{"label":"32 GB"},{"label":"64 GB"}],"chosen":0},
+    {"name":"Storage","options":[{"label":"1 TB"},{"label":"2 TB"}],"chosen":0}
+   ],
+   "text": [
+    "A 16-inch gaming laptop that stays quiet under load: the N9 and the GX 470 cooled by a vapour chamber, a 165 Hz screen and a keyboard lit key by key.",
+    "Two memory slots and two SSD slots, easy to open."
+   ],
+   "details": [
+    {"label":"Processor","value":"N9 · 16 cores, up to 5.4 GHz"},
+    {"label":"Graphics","value":"GX 470 · 12 GB"},
+    {"label":"Memory","value":"32 GB DDR5"},
+    {"label":"Storage","value":"1 TB SSD"},
+    {"label":"Screen","value":"16″ 2.5K IPS"},
+    {"label":"Refresh rate","value":"165 Hz"},
+    {"label":"Battery","value":"90 Wh · up to 9 hours"},
+    {"label":"Weight","value":"2.3 kg"},
+    {"label":"System","value":"Windows 11"},
+    {"label":"Warranty","value":"3 years, Nawah service"}
+   ],
+   "related": ["713","712","711","710","709","708"],
+   "look": [],
+   "returnDays": 14,
+   "installmentsSoon": true
+  },
   "specCounts": {
    "gpu": [
     ["GX 470 · 12 GB",4],
@@ -164,6 +194,36 @@
   "coupons": [{"code":"NAWAH10","percentOff":10}],
   "listingFilter": {"name":"الذاكرة","values":[{"label":"32 GB"},{"label":"64 GB"},{"label":"16 GB"}]},
   "pcBuilder": {"parts":["cpu","board","ram","gpu","storage","cooler","psu","case"]},
+  "productPage": {
+   "id": "714",
+   "price": "SAR 6,990",
+   "was": "SAR 7,499",
+   "images": ["/computers-photos/lap-chart.jpg","/computers-photos/lap-glow.jpg"],
+   "choices": [
+    {"name":"الذاكرة","options":[{"label":"32 GB"},{"label":"64 GB"}],"chosen":0},
+    {"name":"السعة","options":[{"label":"1 TB"},{"label":"2 TB"}],"chosen":0}
+   ],
+   "text": [
+    "حاسوب ألعاب محمول مقاس 16 بوصة يبقى هادئًا تحت الضغط: معالج N9 وبطاقة GX 470 تبرّدهما حجرة بخار، وشاشة بتردد 165 هرتز، ولوحة مفاتيح مضاءة مفتاحًا مفتاحًا.",
+    "فتحتان للذاكرة وفتحتان لأقراص SSD، ويسهل فتحه."
+   ],
+   "details": [
+    {"label":"المعالج","value":"N9 · 16 نواة، حتى 5.4 GHz"},
+    {"label":"كرت الشاشة","value":"GX 470 · 12 GB"},
+    {"label":"الذاكرة","value":"32 GB DDR5"},
+    {"label":"السعة","value":"1 TB SSD"},
+    {"label":"الشاشة","value":"16″ 2.5K IPS"},
+    {"label":"معدل التحديث","value":"165 Hz"},
+    {"label":"البطارية","value":"90 Wh · حتى 9 ساعات"},
+    {"label":"الوزن","value":"2.3 kg"},
+    {"label":"النظام","value":"Windows 11"},
+    {"label":"الضمان","value":"3 سنوات، خدمة Nawah"}
+   ],
+   "related": ["713","712","711","710","709","708"],
+   "look": [],
+   "returnDays": 14,
+   "installmentsSoon": true
+  },
   "specCounts": {
    "gpu": [
     ["GX 470 · 12 GB",4],
@@ -257,6 +317,36 @@
   "coupons": [{"code":"NAWAH10","percentOff":10}],
   "listingFilter": {"name":"Bellek","values":[{"label":"32 GB"},{"label":"64 GB"},{"label":"16 GB"}]},
   "pcBuilder": {"parts":["cpu","board","ram","gpu","storage","cooler","psu","case"]},
+  "productPage": {
+   "id": "714",
+   "price": "SAR 6,990",
+   "was": "SAR 7,499",
+   "images": ["/computers-photos/lap-chart.jpg","/computers-photos/lap-glow.jpg"],
+   "choices": [
+    {"name":"Bellek","options":[{"label":"32 GB"},{"label":"64 GB"}],"chosen":0},
+    {"name":"Depolama","options":[{"label":"1 TB"},{"label":"2 TB"}],"chosen":0}
+   ],
+   "text": [
+    "Yük altında bile sessiz kalan 16 inç oyun dizüstüsü: buhar odasıyla soğutulan N9 ve GX 470, 165 Hz ekran ve tuş tuş aydınlatılan klavye.",
+    "İki bellek yuvası ve iki SSD yuvası; kolayca açılır."
+   ],
+   "details": [
+    {"label":"İşlemci","value":"N9 · 16 çekirdek, 5,4 GHz'e kadar"},
+    {"label":"Ekran kartı","value":"GX 470 · 12 GB"},
+    {"label":"Bellek","value":"32 GB DDR5"},
+    {"label":"Depolama","value":"1 TB SSD"},
+    {"label":"Ekran","value":"16″ 2.5K IPS"},
+    {"label":"Yenileme hızı","value":"165 Hz"},
+    {"label":"Batarya","value":"90 Wh · 9 saate kadar"},
+    {"label":"Ağırlık","value":"2.3 kg"},
+    {"label":"İşletim sistemi","value":"Windows 11"},
+    {"label":"Garanti","value":"3 yıl, Nawah servisi"}
+   ],
+   "related": ["713","712","711","710","709","708"],
+   "look": [],
+   "returnDays": 14,
+   "installmentsSoon": true
+  },
   "specCounts": {
    "gpu": [
     ["GX 470 · 12 GB",4],
