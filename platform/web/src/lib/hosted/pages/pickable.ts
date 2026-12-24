@@ -63,6 +63,8 @@ export interface PickableEntry {
   groupPrice?: string | null;
   /** 211 A product's specs (Yallapp's catalog), for the tech elements on the canvas; missing: none. */
   specs?: { key: string | null; label: string; value: string }[];
+  /** 295.7 A sample's price as a number, so a list by price shows the samples in its order (a showroom's cars by the day are its cheapest). */
+  amount?: number | null;
 }
 
 /** 131 A store's flash sales, coupons shown in the app and card messages, for Studio's inspector and canvas. */

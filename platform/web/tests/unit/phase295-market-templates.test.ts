@@ -2,7 +2,10 @@ import { createHash } from "node:crypto";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { StudioView } from "@/components/studio/view";
 import { messagesFor } from "@/i18n";
 import { registerClient } from "@/lib/auth/accounts";
 import type { BlobStore } from "@/lib/blobs";
@@ -14,6 +17,7 @@ import { loadLayout } from "@/lib/pages/layout";
 import { clearPlatformSettingsCache } from "@/lib/settings/platform";
 import { appWords } from "@/lib/studio/app-words";
 import { makeStudioProject } from "@/lib/studio/new-project";
+import { sampleEntries } from "@/lib/studio/sample-entries";
 import { TEMPLATES } from "@/lib/studio/sections";
 import { applyTemplate, restorePrevious, updateToLatest, type MarketDeps } from "@/lib/studio-market/apply";
 import { buyerLicences, filterCards, marketCatalog, readMarketQuery } from "@/lib/studio-market/catalog";
@@ -193,6 +197,21 @@ describe("295.7 on the market", () => {
       for (const lang of ["", "/ar", "/tr"]) expect(sitemap.has(`https://yallapp.test${lang}/templates/${v.slug}`), v.slug).toBe(true);
       expect(await publicTemplate(store, v.slug)).toMatchObject({ template: { id: v.templateId, free: true }, designer: { name: HOUSE_DESIGNER.name }, version: { id: v.versionId } });
       expect(cards.find((c) => c.id === v.templateId), v.id).toMatchObject({ title: v.texts.tr!.title, price: { kind: "free" }, cover: expect.objectContaining({ lang: "tr" }) });
+    }
+  });
+
+  it("a showroom's phone is drawn with its sample cars: never an empty box, and under Rent the cars by the day", async () => {
+    await demoAccount();
+    const cards = (await marketCatalog(store, "en", NOW, blobs)).cards;
+    const words = { price: "Price", addPicture: "Add a picture", addVideo: "Add a video", send: "Send", search: "Search", days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds", copy: "Copy" };
+    const pickable = { items: {}, categories: {}, samples: sampleEntries(NOW) };
+    for (const t of own.filter((x) => x.demo === "car_showroom")) {
+      const cover = cards.find((c) => c.id === houseTemplateId(t))!.cover!;
+      const home = renderToStaticMarkup(createElement(StudioView, { page: cover.page, lang: "en", defaultLang: cover.defaultLang, dark: false, look: cover.look, pickable, words }));
+      expect(home, t.id).toContain("/showroom-photos/");
+      for (const empty of ["[1]", ">Price<", "Add a picture"]) expect(home, `${t.id} ${empty}`).not.toContain(empty);
+      // Majd and Raya show the two cars for rent on their home, each by the day.
+      if (t.id === "showroom_majd" || t.id === "showroom_raya") expect(home.match(/SAR\u00a0[\d,]+ \/ day/g), t.id).toHaveLength(2);
     }
   });
 

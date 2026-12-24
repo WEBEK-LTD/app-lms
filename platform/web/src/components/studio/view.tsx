@@ -1329,7 +1329,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
     const n = p.node;
     // The project's entries; while it has none, the samples its kind gets (never a numbered box when there are some).
     const own = (n.source ? p.pickable.items[n.source] : undefined) ?? [];
-    const entries = own.length ? own : ((n.source ? (p.pickable.samples?.[lang] ?? p.pickable.samples?.en)?.[n.source] : undefined) ?? []);
+    const entries = own.length ? own : samplesInOrder((n.source ? (p.pickable.samples?.[lang] ?? p.pickable.samples?.en)?.[n.source] : undefined) ?? [], n.query?.sort);
     const count = Math.max(1, Math.min(n.query?.limit ?? 4, 6));
     const shown: PickableEntry[] = entries.length ? entries.slice(0, count) : Array.from({ length: count }, (_, i) => ({ id: String(i), title: `[${i + 1}]`, price: p.words.price }));
     const layout = n.layout ?? "grid";
@@ -1405,6 +1405,13 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
       list
     );
   }
+}
+
+/** 295.7 The samples in the order a list by price asks for, as the app's list has them (a showroom's cars by the day under Rent); samples without `amount` as they are. */
+function samplesInOrder(samples: PickableEntry[], sort: string | undefined): PickableEntry[] {
+  if ((sort !== "price_asc" && sort !== "price_desc") || samples.some((s) => typeof s.amount !== "number")) return samples;
+  const dir = sort === "price_asc" ? 1 : -1;
+  return [...samples].sort((a, b) => (a.amount! - b.amount!) * dir);
 }
 
 /** An items element's card for one entry: its bound elements show the entry. */

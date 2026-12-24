@@ -27,9 +27,6 @@ function pictureOf(name: PictureName | null | undefined): string | null {
   return file && DESIGN_ART[file] ? `/design-pictures/${file}` : null;
 }
 
-/** The most a list on the canvas shows (components/studio/view.tsx). */
-const MOST = 6;
-
 /** 128.8 The samples' ratings, as courses with reviews show them. */
 const SAMPLE_RATINGS = [4.9, 4.7, 4.8, 4.6];
 
@@ -79,11 +76,11 @@ function entriesIn(lang: (typeof SAMPLE_LANGS)[number], now: Date): Entries {
       line: itemWords(lang).sampleLine,
       enrolled: i === 0,
     })),
-    // 295.7 A car for sale: its year and kilometres, its photo, its price in the riyals it is written in, New or Used.
-    showroom_cars: SHOWROOM_SAMPLE_CARS.slice(0, MOST).map((s, i) => {
+    // 295.7 A car: its year and kilometres, its photo, its price in the riyals it is written in (one for rent's by the day), New, Used or For rent.
+    showroom_cars: SHOWROOM_SAMPLE_CARS.map((s, i) => {
       const car = sampleCarInput(s, { appId: "", lang, position: i, sample: true, photos: [], money: (sar) => (sar === undefined ? null : sar * 100) });
       const { title, subtitle, price, badge, tag, line } = carCard(car, "SAR", lang);
-      return { id: `sample-${i + 1}`, title, subtitle, imageUrl: `/showroom-photos/${s.photos[0]}.jpg`, price, badge, tag, line };
+      return { id: `sample-${i + 1}`, title, subtitle, imageUrl: `/showroom-photos/${s.photos[0]}.jpg`, price, badge, tag, line, amount: car.priceCents ?? car.dailyCents };
     }),
   };
 }
