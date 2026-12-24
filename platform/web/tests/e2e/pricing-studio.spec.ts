@@ -341,6 +341,10 @@ test("each product explained with real screens, how they differ, every feature i
     }
   }
   await page.goto("/pricing?period=12");
+  // 293 The picker's words over the periods take only their own height, with no empty space under them.
+  const [words, tabs] = [(await page.locator(".pr-bar-label").boundingBox())!, (await page.locator("[data-period-tabs]").boundingBox())!];
+  expect(words.height).toBeLessThan(110);
+  expect(tabs.y - (words.y + words.height)).toBeLessThan(40);
   const [monthly, yearly] = [(await page.locator('[data-period-tabs] [data-period="1"]').boundingBox())!, (await page.locator('[data-period-tabs] [data-period="lifetime"]').boundingBox())!];
   expect(yearly.y).toBeGreaterThan(monthly.y + monthly.height - 2);
   await expect(differences).toBeVisible();

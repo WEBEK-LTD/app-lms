@@ -131,7 +131,7 @@ export const NEW_YEAR_EN: NewYearText = {
     signUp: "Create an account",
     none: "Yallapp Studio {plan} has no price for this offer yet. Message us and we'll tell you as soon as it does.",
     noneLink: "See Yallapp Studio {plan} at its usual price",
-    signedOutNote: "New here? Create your account, start a project in Yallapp Studio, and choose {plan} on its Plan page: type the code there, or come back here and press the button.",
+    signedOutNote: "New here? Create your account, start a project in Yallapp Studio, and choose {planName} on its Plan page: type the code there, or come back here and press the button.",
   },
   steps: {
     title: "How it works",

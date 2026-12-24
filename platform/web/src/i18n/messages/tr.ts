@@ -528,6 +528,7 @@ export const tr: Messages = {
     choiceUniversity: "Üniversiteler: ders kaydı, sonuçlar ve not ortalaması",
     choiceMotion: "Düzenleyicide hareket",
     choiceTemplates: "Şablonlar",
+    choiceTemplatesLine: "Sayfaları kendi şablonunuz olarak kaydetme",
     choicePages: "Bir projenin kaç Studio sayfası olduğu",
     pages: "{count, plural, =1{Proje başına 1 Studio sayfası} other{Proje başına {count} Studio sayfası}}",
     /** 146 A Studio plan's card: the choices it doesn't include, folded. */

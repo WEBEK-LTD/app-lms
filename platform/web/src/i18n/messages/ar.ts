@@ -528,8 +528,9 @@ export const ar: Messages = {
     choiceUniversity: "جامعات: التسجيل والنتائج والمعدل التراكمي",
     choiceMotion: "الحركة في المحرر",
     choiceTemplates: "القوالب",
+    choiceTemplatesLine: "حفظ الصفحات كقوالب خاصة بك",
     choicePages: "عدد صفحات Studio في كل مشروع",
-    pages: "{count, plural, =1{صفحة Studio واحدة لكل مشروع} other{{count} صفحات Studio لكل مشروع}}",
+    pages: "{count, plural, =1{صفحة Studio واحدة لكل مشروع} =2{صفحتا Studio لكل مشروع} few{{count} صفحات Studio لكل مشروع} other{{count} صفحة Studio لكل مشروع}}",
     /** 146 A Studio plan's card: the choices it doesn't include, folded. */
     notInPlan: "{count, plural, =1{ميزة أخرى غير متضمَّنة في هذه الباقة} =2{ميزتان غير متضمَّنتين في هذه الباقة} few{{count} ميزات غير متضمَّنة في هذه الباقة} other{{count} ميزة غير متضمَّنة في هذه الباقة}}",
     unlimitedPages: "صفحات Studio بلا حد",

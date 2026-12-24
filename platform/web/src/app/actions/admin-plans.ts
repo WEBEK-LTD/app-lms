@@ -91,7 +91,8 @@ function copyOf(from: Plan, saved: Partial<Record<Plan, PlanSetting>>, name: str
     const own = source.translations?.[lang] ?? {};
     const shown = planFor(lang, source);
     const tagline = own.tagline ?? (shown.tagline !== source.tagline ? shown.tagline : undefined);
-    const highlights = own.highlights?.length ? own.highlights : shown.highlights.join("\n") !== source.highlights.join("\n") ? shown.highlights : undefined;
+    // 293 Lines written from the source's numbers are written from the copy's.
+    const highlights = source.writtenIn?.includes(lang) ? undefined : own.highlights?.length ? own.highlights : shown.highlights.join("\n") !== source.highlights.join("\n") ? shown.highlights : undefined;
     const text = { ...(tagline ? { tagline } : {}), ...(highlights?.length ? { highlights: [...highlights] } : {}), ...(own.price ? { price: own.price } : {}) };
     if (Object.keys(text).length) translations[lang] = text;
   }

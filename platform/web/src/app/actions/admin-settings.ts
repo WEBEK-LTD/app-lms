@@ -711,7 +711,7 @@ export async function savePlanAction(_: FormState, formData: FormData): Promise<
   return { ok: true, message: shownField && !offered ? `${setting.name} saved. It's hidden: clients don't see it.` : `${setting.name} saved. The pricing page shows it now.` };
 }
 
-/** Whether a "What's included" is still the one written from the plan's numbers, or left empty: then it's written again from the new ones. */
+/** Whether a "What's included" is still the one written from the plan's numbers, or left empty: then it goes on being written from them. */
 function writtenHighlights(lines: string[] | undefined, lang: HighlightLang, before: PlanInfo): boolean {
   if (!lines?.length) return true;
   const was = planHighlights(lang, before);
@@ -723,8 +723,9 @@ function writtenHighlights(lines: string[] | undefined, lang: HighlightLang, bef
  * it's offered to Studio projects, its name, texts and price, its features
  * and limits with the Studio pages a project may have, and what it offers.
  * Everything is checked first; nothing is saved while a field is wrong.
- * "What's included" left empty, or as it was written, is written from the
- * plan's numbers (lib/plan-highlights.ts), in Arabic and Turkish too.
+ * "What's included" left empty, or as it was written, isn't kept: it's
+ * written from the plan's numbers each time the plan is read (293,
+ * lib/plan-highlights.ts), in Arabic and Turkish too.
  * Clients see and pay only offered plans.
  */
 export async function saveStudioPlanAction(_: FormState, formData: FormData): Promise<FormState> {
@@ -746,13 +747,16 @@ export async function saveStudioPlanAction(_: FormState, formData: FormData): Pr
 
   // 251 Its Yalla products stay as they were: Admin › Yalla LMS & theme's rule table sets them.
   const numbers = { features: keepYallaFeatures(limits.features, info.features) as PlanFeature[], limits: { ...limits.limits, studioPages: pages ?? null } };
-  const written = { ...texts.texts, translations: { ...texts.texts.translations } };
-  if (writtenHighlights(texts.texts.highlights, "en", info)) written.highlights = planHighlights("en", numbers);
+  const own = { ...texts.texts, translations: { ...texts.texts.translations } };
+  if (writtenHighlights(texts.texts.highlights, "en", info)) own.highlights = [];
   for (const lang of PLAN_TEXT_LANGS) {
-    const own = texts.texts.translations[lang];
-    if (writtenHighlights(own?.highlights, lang, info)) written.translations[lang] = { ...own, highlights: planHighlights(lang, numbers) };
+    const text = { ...own.translations[lang] };
+    if (!text.highlights || !writtenHighlights(text.highlights, lang, info)) continue;
+    delete text.highlights;
+    if (Object.keys(text).length) own.translations[lang] = text;
+    else delete own.translations[lang];
   }
-  const setting: PlanSetting = { ...withTexts(planSettingOf(info), written), offered, features: numbers.features, limits: numbers.limits };
+  const setting: PlanSetting = { ...withTexts(planSettingOf(info), own), offered, features: numbers.features, limits: numbers.limits };
   // 133 The team's own limits.
   if (Object.keys(limits.extraLimits).length) setting.extraLimits = limits.extraLimits;
   else delete setting.extraLimits;

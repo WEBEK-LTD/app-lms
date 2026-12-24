@@ -1629,6 +1629,10 @@ details[open] > summary .pr-chev {
     flex-direction: column;
     align-items: stretch;
   }
+  /* 293 In a column its 220px beside the periods would be an empty height. */
+  .pr-bar-label {
+    flex: none;
+  }
 }
 
 /* ===== Phones ===== */

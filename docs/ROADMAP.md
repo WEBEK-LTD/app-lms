@@ -5993,3 +5993,15 @@ The owner's decision (24 Dec 2026): Yallapp's company is now registered in the U
 | [x] | 292.6 Contracts: Admin › Contracts › Yallapp's details starts filled in with the company; nothing is sent to clients before the team saves it | `phase252-contracts.spec.ts` |
 | [x] | 292.7 Beside a payment by Stripe or PayPal (a plan, storage, an add-on, Yalla LMS), the form says it goes to the company: the name a bank statement shows | `phase292-company.test.ts`, `yallapp-renewals.spec.ts` |
 | [ ] | 292.8 A lawyer's reading of the three legal pages, and whether the terms should name a law and a court (they name none, Phase 32.5) | — |
+
+## Phase 293: The plan cards say what the plans have
+
+Found on the live site on 24 December, in the look after the deploy: a Studio plan's card said two different things (20 Studio pages, then "Up to 10 pages per project"), a plan without rides said "Projects: rides", and New Year's page sold an unlimited plan with "Up to 20 pages per project". The lines a card shows under "What's included" are written by the code from the plan's numbers, then were kept with the plan when it was saved. When the numbers or the words changed they went on saying the old ones, and since the words no longer matched, they were taken for the team's own and never written again. The numbers the team set in Admin › Plans are what an app is held to, and they're right.
+
+| Done | What | Tests |
+| --- | --- | --- |
+| [x] | 293.1 A Studio plan's lines are written from its numbers each time it's read, in English, Arabic and Turkish, wherever it's shown (the pricing page, the home page, Yallapp Studio's page, New Year's and Black Friday's, the dashboard). Every list the code ever wrote is known by its words and numbers, so what was kept before shows today's numbers with nothing to save again; only the team's own lines are kept from now on, and a written list the team changes is the team's from then on (Admin › Plans says so under the field) | `phase293-plan-lines.test.ts`, `plan-highlights.test.ts` |
+| [x] | 293.2 A card says each thing once: a line that repeats the pages, the phones, the storage or a choice above it is left out, so the largest plan's support, which came after the tenth line and was never shown, is there. A plan's missing choice is named as the card names it, and the staff app is for the schools or the academies the plan has | `phase293-plan-lines.test.ts` |
+| [x] | 293.3 The words: "An Android app, published by you with our guides", Starter's line from before 138, is today's line in each language where it was kept; "Ready-made page templates" has its Arabic and Turkish; Studio pages counted the Arabic way (20 صفحة, not 20 صفحات); Android and WhatsApp in Latin letters in the Arabic lines; Turkish numbers as 10.000 | `phase293-plan-lines.test.ts` |
+| [x] | 293.4 New Year's page never says Studio twice ("Yallapp Studio Studio App Business") for a plan the team named with it | `phase293-plan-lines.test.ts` |
+| [x] | 293.5 No empty space in the period picker on phones and tablets (220 px of it in the live page: its card was 390 px tall, 211 now) | `pricing-studio.spec.ts` |

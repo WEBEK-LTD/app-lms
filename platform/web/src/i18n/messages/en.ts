@@ -544,6 +544,8 @@ export const en = {
     choiceUniversity: "Universities: registration, results and the GPA",
     choiceMotion: "Motion in the editor",
     choiceTemplates: "Templates",
+    /** 293 The same choice as a line on a plan's card. */
+    choiceTemplatesLine: "Pages saved as your own templates",
     choicePages: "How many Studio pages a project has",
     pages: "{count, plural, =1{1 Studio page per project} other{{count} Studio pages per project}}",
     /** 146 A Studio plan's card: the choices it doesn't include, folded. */

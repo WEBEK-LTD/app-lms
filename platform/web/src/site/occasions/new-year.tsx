@@ -13,6 +13,7 @@ import { getStore } from "@/lib/data";
 import type { OccasionRecord } from "@/lib/data/types";
 import { effectivePlans } from "@/lib/entitlements";
 import { planFor, screenAltFor } from "@/lib/marketing-lang";
+import { linesBeside } from "@/lib/plan-highlights";
 import { hasFeature, planOffered, type PlanInfo, type PriceView, type SupportLevel } from "@/lib/plans";
 import type { JsonLd } from "@/lib/seo";
 import { yallappBilling } from "@/lib/settings/platform";
@@ -88,7 +89,7 @@ export function newYearOfferLd(base: string, lang: Lang, view: OccasionView, pla
     "@context": "https://schema.org",
     "@type": "Offer",
     url: `${base}${localePath(lang, NEW_YEAR_PATH)}`,
-    name: `Yallapp Studio ${planName}: ${p.key === "12" ? t.choices.yearly : t.choices.lifetime}`,
+    name: `${fill("Yallapp Studio {plan}")}: ${p.key === "12" ? t.choices.yearly : t.choices.lifetime}`,
     description: fill(t.meta.description),
     category: "subscription",
     price: (p.offer.cents / 100).toFixed(2),
@@ -98,7 +99,7 @@ export function newYearOfferLd(base: string, lang: Lang, view: OccasionView, pla
     priceValidUntil: view.occasion.endsOn,
     availability: view.state === "live" ? "https://schema.org/InStock" : "https://schema.org/PreOrder",
     seller: { "@id": `${base}/#organization` },
-    itemOffered: { "@type": "Service", name: `Yallapp Studio ${planName}`, serviceType: "Mobile app builder subscription" },
+    itemOffered: { "@type": "Service", name: fill("Yallapp Studio {plan}"), serviceType: "Mobile app builder subscription" },
   }));
 }
 
@@ -472,12 +473,14 @@ export function Wabek({ t }: { t: NewYearText }) {
 export function Bundle({ lang, t, fill, plan }: { lang: Lang; t: NewYearText; fill: Fill; plan: PlanInfo | null }) {
   const alt = screenAltFor(lang);
   const b = t.bundle;
-  // What the plan really has, as the team set it (Admin › Plans): its highlights and limits, Yalla's products only when it includes them.
+  // What the plan really has, as the team set it (Admin › Plans): its limits, then its lines about anything else (293), Yalla's products only when it includes them.
   const appItems: { icon: IconName; text: string }[] = plan
     ? [
         { icon: "smartphone", text: hasFeature(plan, "ios") ? b.app.ios : b.app.android },
         ...planLimitLinesFor(lang, plan).filter((l) => l.icon !== "smartphone"),
-        ...plan.highlights.slice(0, 4).map((text) => ({ icon: "check" as IconName, text })),
+        ...linesBeside(lang, plan, ["users", "languages", "storage", "phones", "publish", "stores", "support"])
+          .slice(0, 4)
+          .map((text) => ({ icon: "check" as IconName, text })),
       ]
     : [];
   const yallaItems: { icon: IconName; text: string }[] = plan

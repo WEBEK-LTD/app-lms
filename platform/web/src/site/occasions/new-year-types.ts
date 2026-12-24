@@ -6,7 +6,7 @@
  * src/content/occasions/new-year-<lang>.ts; the numbers come from the saved
  * occasion and the plan's prices, through these placeholders:
  *
- *   {plan} Business · {yearly} 20 · {lifetime} 40 · {codeYearly} NEWYEAR20 ·
+ *   {plan} Business (after "Yallapp Studio"), {planName} its whole name · {yearly} 20 · {lifetime} 40 · {codeYearly} NEWYEAR20 ·
  *   {codeLifetime} NEWYEAR40 · {end} 1 January 2027 · {from} 5 December 2026 ·
  *   {year} 2027 · {pages} 12 (the website's pages, new-year-offer.ts `WEBSITE_PAGES`)
  */

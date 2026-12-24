@@ -5,7 +5,8 @@ import type { IconName } from "./icon-names";
 import { PlanPrice, planStoresLineFor, storageText } from "./plan-cards";
 import { WhatsAppLink } from "./whatsapp-link";
 import type { Contact } from "@/lib/contact";
-import { hasFeature, planStores, STUDIO_PLAN_CHOICES, type PlanInfo, type PriceView } from "@/lib/plans";
+import { linesBeside } from "@/lib/plan-highlights";
+import { hasFeature, planStores, STUDIO_PLAN_CHOICES, type PlanFeature, type PlanInfo, type PriceView } from "@/lib/plans";
 import type { PeriodKey } from "@/lib/billing/periods";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
@@ -27,6 +28,25 @@ export function choiceLabels(lang: Lang): Record<string, { label: string; icon: 
     university: { label: m.choiceUniversity, icon: "apartment" },
     studio_motion: { label: m.choiceMotion, icon: "touch_app" },
     studio_templates: { label: m.choiceTemplates, icon: "dashboard_customize" },
+  };
+}
+
+/**
+ * 293 A Studio plan's choices as lines on its card: the ones it includes
+ * (the iOS app is said by "Android and iOS") and the ones it doesn't, then
+ * its other lines (lib/plan-highlights.ts), none of them saying again what
+ * the card's pages, phones, storage, stores and choices already say.
+ */
+export function studioCardLines(lang: Lang, plan: PlanInfo): { included: string[]; missing: string[]; other: string[] } {
+  const m = messagesFor(lang).studio;
+  const choices = choiceLabels(lang);
+  const named = STUDIO_PLAN_CHOICES.filter((id) => choices[id]);
+  const on = (id: PlanFeature) => (plan.features as readonly string[]).includes(id);
+  const line = (id: PlanFeature) => (id === "studio_templates" ? m.choiceTemplatesLine : choices[id]!.label);
+  return {
+    included: named.filter((id) => on(id) && id !== "ios").map(line),
+    missing: named.filter((id) => !on(id)).map(line),
+    other: linesBeside(lang, plan, ["pages", "phones", "storage", "publish", "stores", ...named]),
   };
 }
 
@@ -66,8 +86,6 @@ export function StudioPlans({
 }) {
   const m = messagesFor(lang).studio;
   const words = messagesFor(lang).plans;
-  const choices = choiceLabels(lang);
-  const shownChoices = STUDIO_PLAN_CHOICES.filter((id) => choices[id]);
   const wa = (chunk: string) => (
     <WhatsAppLink lines={contact.lines} country={contact.country}>
       {chunk}
@@ -82,9 +100,8 @@ export function StudioPlans({
           className="-mx-4 my-0 flex list-none snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pt-1 pb-4 sm:mx-0 sm:flex-wrap sm:justify-center sm:gap-5 sm:overflow-visible sm:px-0"
         >
           {plans.map((plan) => {
-            const on = (id: string) => (plan.features as readonly string[]).includes(id);
             // 146 What the plan doesn't include, folded under what it does, so the card stays short.
-            const missing = shownChoices.filter((id) => !on(id));
+            const { included, missing, other } = studioCardLines(lang, plan);
             return (
               <li
                 key={plan.id}
@@ -128,15 +145,15 @@ export function StudioPlans({
                   <span className="text-[13px] font-semibold text-ink-4">{planStoresLineFor(lang, plan)}</span>
                 </div>
                 <ul className="m-0 flex list-none flex-col gap-2.5 border-t border-line-soft p-0 pt-5 text-[15px]">
-                  {shownChoices.filter(on).map((id) => (
-                    <li key={id} className="flex gap-2.5" data-included="">
+                  {included.map((item) => (
+                    <li key={item} className="flex gap-2.5" data-included="">
                       <span className="mt-px flex h-5 w-5 flex-none items-center justify-center rounded-full bg-success-bg text-success">
                         <Icon name="check" size={15} />
                       </span>
-                      <span>{choices[id]!.label}</span>
+                      <span>{item}</span>
                     </li>
                   ))}
-                  {plan.highlights.map((item) => (
+                  {other.map((item) => (
                     <li key={item} className="flex gap-2.5">
                       <span className="mt-px flex h-5 w-5 flex-none items-center justify-center rounded-full bg-success-bg text-success">
                         <Icon name="check" size={15} />
@@ -152,13 +169,13 @@ export function StudioPlans({
                       <Icon name="expand_more" size={18} className="transition-transform group-open:rotate-180" />
                     </summary>
                     <ul className="m-0 mt-2.5 flex list-none flex-col gap-2 p-0">
-                      {missing.map((id) => (
-                        <li key={id} className="flex gap-2.5">
+                      {missing.map((item) => (
+                        <li key={item} className="flex gap-2.5">
                           <span className="mt-px flex h-5 w-5 flex-none items-center justify-center rounded-full bg-sand text-faint">
                             <Icon name="close" size={15} />
                           </span>
                           <span>
-                            {choices[id]!.label}
+                            {item}
                             <span className="sr-only">{formatMessage(lang, messagesFor(lang).pricing.notIncluded, { plan: plan.name })}</span>
                           </span>
                         </li>
