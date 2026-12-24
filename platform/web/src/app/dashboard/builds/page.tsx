@@ -61,13 +61,13 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: (await dashboardText()).t("builds.title") };
 }
 
-/** Our step-by-step guide for each store. */
+/** Our step-by-step guide for each store, by its article (/docs/…). */
 const STORE_GUIDES = [
-  ["/docs/google-play", "builds.guideGoogle"],
-  ["/docs/app-store", "builds.guideApple"],
-  ["/docs/galaxy-store", "builds.guideGalaxy"],
-  ["/docs/huawei-appgallery", "builds.guideHuawei"],
-  ["/docs/xiaomi-getapps", "builds.guideXiaomi"],
+  ["google-play", "builds.guideGoogle"],
+  ["app-store", "builds.guideApple"],
+  ["galaxy-store", "builds.guideGalaxy"],
+  ["huawei-appgallery", "builds.guideHuawei"],
+  ["xiaomi-getapps", "builds.guideXiaomi"],
 ] as const;
 
 const FILES: { kind: ArtifactKind; highlight?: boolean }[] = [{ kind: "apk" }, { kind: "aab" }, { kind: "ipa" }, { kind: "keystore", highlight: true }];
@@ -276,8 +276,8 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
   // 92.14 Whom this client asks, and our guides for the stores: a white-labelled agency's client has its agency, and none.
   const support = await supportContact();
   const ours = await ourPages(lang);
-  const guides = STORE_GUIDES.flatMap(([path, label]) => {
-    const href = ours(path);
+  const guides = STORE_GUIDES.flatMap(([article, label]) => {
+    const href = ours(`/docs/${article}`);
     return href ? [{ href, label }] : [];
   });
   const iphoneRules = wordsOf(app).iphone;

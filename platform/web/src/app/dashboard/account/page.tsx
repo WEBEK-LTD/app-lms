@@ -64,7 +64,8 @@ export default async function AccountPage({ searchParams }: PageProps<"/dashboar
           </div>
         ) : (
           <>
-            <TwoStepSettings user={me} from="dashboard" t={t} lang={lang} setup={query.setup === "1"} look="row" issuer={(await currentBrand())?.name} />
+            {/* 92.14 In their authenticator app, the white-labelled agency's name for its clients; the agency's own people, in a client's account from its panel, keep ours. */}
+            <TwoStepSettings user={me} from="dashboard" t={t} lang={lang} setup={query.setup === "1"} look="row" issuer={context.agency ? undefined : (await currentBrand())?.name} />
             <SignOutEverywhere t={t} look="row" />
           </>
         )}
