@@ -186,7 +186,7 @@ describe("298 bringing a cancelled subscription back", () => {
     expect(await afterStop(store, mine({ currentPeriodEnd: null }), NOW)).toBe("anew");
     // PayPal doesn't open a cancelled one again.
     expect(await afterStop(store, mine({ provider: "paypal" }), NOW)).toBe("anew");
-    // Not another plan's, nor one of an account without an app.
+    // Not another plan's, nor one left without what it pays: this account's plan is its app's.
     expect(await afterStop(store, mine({ plan: "pro" }), NOW)).toBe("anew");
     expect(await afterStop(store, mine({ appId: null }), NOW)).toBe("anew");
   });
@@ -225,6 +225,39 @@ describe("298 bringing a cancelled subscription back", () => {
     expect(await afterStop(store, mine(), days(1))).toBe("replaced");
     // Its own first payment isn't one after it.
     expect(await afterStop(store, mine({ firstPaymentId: payment.id, createdAt: days(1) }), days(1))).toBe("again");
+  });
+
+  it("one paid before the account's first app, which then takes it over", async () => {
+    const { store, user, client } = await setupClient({ activate: false });
+    await saveAccounts(store);
+    clearPlatformSettingsCache();
+    const stripe = fakeStripeBilling();
+    const { payment } = await startPaying({ store, user, client }, STRIPE, stripe.fetcher, { appId: null });
+    stripe.pay();
+    expect((await settle({ store }, STRIPE, stripe.fetcher, payment)).kind).toBe("paid");
+    const own = async () => (await store.listYallappSubscriptions({ clientId: client.id, limit: 5 }))[0]!;
+    const now = days(1);
+    const deps = { store, now, encryptionKey: KEY, fetcher: stripe.fetcher };
+    const read = async () => {
+      const license = await store.getLicenseForApp(client.id, null);
+      const { standing, back } = await appRenewals(store, { clientId: client.id, app: null, state: "active", license, plan: license!.plan, now });
+      return [standing.kind, back.has((await own()).id)];
+    };
+    expect((await own()).appId).toBeNull();
+    expect(await read()).toEqual(["renews", true]);
+    await stopRenewals(deps, [await own()], "asked by the client");
+    expect(await read()).toEqual(["stopped", true]);
+    expect(await renewAgain(deps, await own())).toBe("renews");
+    expect(await read()).toEqual(["renews", true]);
+    // Not in a suspended account, as any other.
+    await store.updateClient(client.id, { status: "suspended" }, now);
+    expect(await afterStop(store, { ...(await own()), cancelAtPeriodEnd: true }, now)).toBe("anew");
+    await store.updateClient(client.id, { status: "active" }, now);
+
+    const app = newApp(client.id, null, now);
+    await store.createApp(app);
+    expect(await own()).toMatchObject({ appId: app.id, status: "active", cancelAtPeriodEnd: false });
+    expect(await afterStop(store, { ...(await own()), cancelAtPeriodEnd: true }, now)).toBe("again");
   });
 
   it("an add-on's, while it runs", async () => {

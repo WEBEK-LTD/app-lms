@@ -899,8 +899,8 @@ export async function stopRenewing(deps: Pick<SubscriptionDeps, "store" | "accou
   return (await deps.store.getYallappSubscription(subscription.id)) ?? { ...subscription, ...patch };
 }
 
-/** What afterStop reads of an app and its account, each once however many of the app's renewals are asked about. */
-export function stopFacts(store: DataStore, clientId: string, appId: string) {
+/** What afterStop reads of an app and its account (`appId` null: what an account paid before its first app), each once however many of the app's renewals are asked about. */
+export function stopFacts(store: DataStore, clientId: string, appId: string | null) {
   const once = <T>(read: () => Promise<T>) => {
     let kept: Promise<T> | null = null;
     return () => (kept ??= read());
@@ -909,12 +909,13 @@ export function stopFacts(store: DataStore, clientId: string, appId: string) {
   return {
     license: once(() => store.getLicenseForApp(clientId, appId)),
     paid: once(() => paidByHand(store, clientId, appId)),
-    addons: once(() => store.listAppAddons({ appId })),
+    addons: once(async () => (appId ? store.listAppAddons({ appId }) : [])),
     sold: once(async () => (await platformSetting(store, "addons", { fresh: true }))?.value),
     /** Whether Yallapp may charge this account for this app on its own: not a suspended one, an active agency's (92.6 it is paid, not Yallapp), one about to be deleted, nor for an app that moved to another account. */
     charged: once(async () => {
-      const [account, app] = [await client(), await store.getAppById(appId)];
-      if (!account || account.status === "suspended" || !app || app.clientId !== clientId || app.movedAt || app.deletedAt) return false;
+      const [account, app] = [await client(), appId ? await store.getAppById(appId) : null];
+      if (!account || account.status === "suspended") return false;
+      if (appId && (!app || app.clientId !== clientId || app.movedAt || app.deletedAt)) return false;
       if (account.agencyId && (await store.getAgency(account.agencyId))?.status === "active") return false;
       return !(await store.getOpenAccountDeletionRequest(clientId));
     }),
@@ -930,9 +931,7 @@ export function stopFacts(store: DataStore, clientId: string, appId: string) {
  * nothing, as it was paid by hand since.
  */
 export async function afterStop(store: DataStore, subscription: YallappSubscription, now: Date, facts?: ReturnType<typeof stopFacts>): Promise<"again" | "anew" | "replaced"> {
-  const { appId, clientId } = subscription;
-  if (!appId) return "anew";
-  const app = facts ?? stopFacts(store, clientId, appId);
+  const app = facts ?? stopFacts(store, subscription.clientId, subscription.appId);
   const [license, paid] = [await app.license(), await app.paid()];
   const since = paid.filter((p) => p.id !== subscription.firstPaymentId && paidBefore(startOf(subscription), p));
   const open =

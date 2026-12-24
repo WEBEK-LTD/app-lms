@@ -59,8 +59,8 @@ const gatewayOf = (subscription: Pick<YallappSubscription, "provider">) => (subs
 
 /** The end of what the client has of it; null when nothing is left. */
 async function runsUntil(store: DataStore, s: YallappSubscription, now: Date): Promise<Date | null> {
-  if (!s.appId) return null;
-  const [license, addons] = s.purpose === "plan" ? [await store.getLicenseForApp(s.clientId, s.appId), []] : [null, await store.listAppAddons({ appId: s.appId })];
+  // An account's plan can be paid before its first app: its license has no app yet either.
+  const [license, addons] = s.purpose === "plan" ? [await store.getLicenseForApp(s.clientId, s.appId), []] : [null, s.appId ? await store.listAppAddons({ appId: s.appId }) : []];
   return renewalRows([s], { license, addons }, now)[0]?.until ?? null;
 }
 
