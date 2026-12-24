@@ -98,13 +98,13 @@ export async function saveMailCampaignAction(input: CampaignInput): Promise<Mail
   return { ok: true, id: campaign.id };
 }
 
-/** How many people the audience reaches now (the live count), and how many of them said no to marketing emails. */
-export async function countMailAudienceAction(audience: MailAudience): Promise<{ count: number; suppressed: number; team: number; contacts: number; everyone: boolean }> {
+/** How many people the audience reaches now (the live count), how many of them said no to marketing emails, and 92.13 how many are clients of an agency we don't contact. */
+export async function countMailAudienceAction(audience: MailAudience): Promise<{ count: number; suppressed: number; agencies: number; team: number; contacts: number; everyone: boolean }> {
   await requireAdmin("view");
   const store = await getStore();
   const clean = cleanAudience(audience);
-  const { people, suppressed } = await resolveAudience(store, clean, { now: new Date(), baseUrl: appUrl() });
-  return { count: people.length, suppressed, team: people.filter((p) => p.team).length, contacts: people.filter((p) => p.contactId).length, everyone: audienceIsEveryone(clean) };
+  const { people, suppressed, agencies } = await resolveAudience(store, clean, { now: new Date(), baseUrl: appUrl() });
+  return { count: people.length, suppressed, agencies, team: people.filter((p) => p.team).length, contacts: people.filter((p) => p.contactId).length, everyone: audienceIsEveryone(clean) };
 }
 
 /** The problems that stop it from going, for the review step. */

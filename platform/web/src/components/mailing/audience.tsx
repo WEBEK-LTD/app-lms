@@ -101,7 +101,7 @@ function Chips<T extends string>({ label, options, value, onChange, testId }: { 
 }
 
 export function AudienceStep({ audience, onChange, segments: initialSegments, segmentId, setSegmentId, options, editable }: { audience: MailAudience; onChange: (a: MailAudience) => void; segments: MailSegment[]; segmentId: string | null; setSegmentId: (id: string | null) => void; options: AudienceOptions; editable: boolean }) {
-  const [count, setCount] = useState<{ count: number; suppressed: number; team: number; contacts: number; everyone: boolean } | null>(null);
+  const [count, setCount] = useState<{ count: number; suppressed: number; agencies: number; team: number; contacts: number; everyone: boolean } | null>(null);
   const [counting, startCount] = useTransition();
   const [segments, setSegments] = useState(initialSegments);
   const [saving, startSave] = useTransition();
@@ -121,7 +121,7 @@ export function AudienceStep({ audience, onChange, segments: initialSegments, se
       <div className="flex min-w-0 flex-col gap-6 rounded-[20px] border border-line bg-white p-5 sm:p-7">
         <div className="flex flex-col gap-1">
           <h2 className="m-0 text-[20px] font-extrabold text-midnight">Who gets it</h2>
-          <p className="m-0 text-[14px] text-muted">Each filter narrows it down. Nothing chosen in a filter means anyone. Addresses that unsubscribed or bounced are always left out.</p>
+          <p className="m-0 text-[14px] text-muted">Each filter narrows it down. Nothing chosen in a filter means anyone. Addresses that unsubscribed or bounced, and clients of agencies we don&apos;t contact, are always left out.</p>
         </div>
         <fieldset className="m-0 flex flex-col gap-2 border-0 p-0" data-testid="audience-people">
           <legend className="mb-2 text-[13px] font-semibold text-ink-3">Send to</legend>
@@ -235,6 +235,7 @@ export function AudienceStep({ audience, onChange, segments: initialSegments, se
               {count.team ? ` · ${count.team} team members` : ""}
               {people !== "accounts" ? <span data-testid="audience-contacts">{` · ${count.contacts.toLocaleString("en")} ${count.contacts === 1 ? "contact" : "contacts"}`}</span> : null}
               {count.suppressed ? ` · ${count.suppressed} left out (unsubscribed or bounced)` : ""}
+              {count.agencies ? <span data-testid="audience-agencies">{` · ${count.agencies} left out (clients of agencies we don't contact)`}</span> : null}
             </span>
           ) : null}
         </div>
