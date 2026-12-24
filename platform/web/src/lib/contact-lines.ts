@@ -1,13 +1,14 @@
 import type { ContactSetting } from "./data/types";
 
 /**
- * 72 Yallapp's two WhatsApp support numbers: one for customers in Egypt and
- * one for everyone else. Shared by the server and the browser (no secrets
- * here): the server picks by the visitor's country when it knows it, and
- * pages built ahead of time pick in the browser (`WhatsAppLink`).
+ * 72 Yallapp's WhatsApp support numbers, 294 three of them (the owner's, 24
+ * December 2026): one for customers in Egypt, one for customers in Türkiye
+ * and one for everywhere else. Shared by the server and the browser (no
+ * secrets here): the server picks by the visitor's country when it knows it,
+ * and pages built ahead of time pick in the browser (`WhatsAppLink`).
  */
 
-export type WhatsAppRegion = "egypt" | "international";
+export type WhatsAppRegion = "egypt" | "turkiye" | "international";
 
 export interface WhatsAppLine {
   region: WhatsAppRegion;
@@ -17,39 +18,71 @@ export interface WhatsAppLine {
   display: string;
 }
 
-export interface WhatsAppLines {
-  egypt: WhatsAppLine;
-  international: WhatsAppLine;
-}
+export type WhatsAppLines = Record<WhatsAppRegion, WhatsAppLine>;
 
 /** The numbers until the team changes them in Admin › Settings › Contact details. */
-export const DEFAULT_WHATSAPP = "+90 544 673 19 42";
+export const DEFAULT_WHATSAPP = "+1 623 887 5265";
 export const DEFAULT_WHATSAPP_EGYPT = "+20 104 256 0010";
+export const DEFAULT_WHATSAPP_TURKIYE = "+90 541 847 79 76";
+
+/** The number for everywhere outside Egypt before Türkiye had its own (294). */
+const BEFORE_TURKIYE = "905446731942";
+
+const digits = (number: string) => number.replace(/\D/g, "");
 
 export function whatsappUrl(number: string): string {
-  return `https://wa.me/${number.replace(/\D/g, "")}`;
-}
-
-/** Both numbers from the setting; one saved before Phase 72 has no Egyptian number yet and gets the default. */
-export function whatsappLines(setting: Pick<ContactSetting, "whatsapp" | "whatsappEgypt">): WhatsAppLines {
-  const egypt = setting.whatsappEgypt?.trim() || DEFAULT_WHATSAPP_EGYPT;
-  return {
-    egypt: { region: "egypt", url: whatsappUrl(egypt), display: egypt },
-    international: { region: "international", url: whatsappUrl(setting.whatsapp), display: setting.whatsapp },
-  };
+  return `https://wa.me/${digits(number)}`;
 }
 
 /**
- * Both numbers on one line, each with where it's for, for emails and other
- * plain text: "+20 104 256 0010 (In Egypt) · +90 544 673 19 42 (Outside Egypt)".
+ * The three numbers from the setting. One saved before a number was there
+ * gets its default: Egypt's before Phase 72, Türkiye's before Phase 294. One
+ * from before 294 with the old number for everywhere outside Egypt gets the
+ * new international one too; saved again in the admin, it is what the team wrote.
  */
-export function bothWhatsApp(lines: WhatsAppLines, labels: { inEgypt: string; outsideEgypt: string }): string {
-  return `${lines.egypt.display} (${labels.inEgypt}) · ${lines.international.display} (${labels.outsideEgypt})`;
+export function whatsappLines(setting: Pick<ContactSetting, "whatsapp" | "whatsappEgypt" | "whatsappTurkiye">): WhatsAppLines {
+  const turkiye = setting.whatsappTurkiye?.trim();
+  const numbers: Record<WhatsAppRegion, string> = {
+    egypt: setting.whatsappEgypt?.trim() || DEFAULT_WHATSAPP_EGYPT,
+    turkiye: turkiye || DEFAULT_WHATSAPP_TURKIYE,
+    international: !turkiye && digits(setting.whatsapp) === BEFORE_TURKIYE ? DEFAULT_WHATSAPP : setting.whatsapp,
+  };
+  const line = (region: WhatsAppRegion): WhatsAppLine => ({ region, url: whatsappUrl(numbers[region]), display: numbers[region] });
+  return { egypt: line("egypt"), turkiye: line("turkiye"), international: line("international") };
 }
 
-/** The region for a country: Egypt's number in Egypt, the international one elsewhere and when the country isn't known. */
+/** Where each number is for, in a language (the dictionaries' `common`). */
+export type WhatsAppLabels = { inEgypt: string; inTurkiye: string; international: string };
+
+const LABEL = { egypt: "inEgypt", turkiye: "inTurkiye", international: "international" } as const satisfies Record<WhatsAppRegion, keyof WhatsAppLabels>;
+
+/** The page's language's own country first; English readers come from everywhere. */
+const ORDER: Record<string, readonly WhatsAppRegion[]> = {
+  ar: ["egypt", "turkiye", "international"],
+  tr: ["turkiye", "egypt", "international"],
+};
+const EVERYWHERE_FIRST: readonly WhatsAppRegion[] = ["international", "turkiye", "egypt"];
+
+/** The three numbers as a page or an email lists them, each with where it's for. */
+export function whatsappList(lines: WhatsAppLines, labels: WhatsAppLabels, lang = "en"): (WhatsAppLine & { label: string })[] {
+  return (ORDER[lang] ?? EVERYWHERE_FIRST).map((region) => ({ ...lines[region], label: labels[LABEL[region]] }));
+}
+
+/**
+ * The numbers on one line, each with where it's for, for emails and other
+ * plain text: "+1 623 887 5265 (International) · +90 541 847 79 76 (In Türkiye) · +20 104 256 0010 (In Egypt)".
+ */
+export function allWhatsApp(lines: WhatsAppLines, labels: WhatsAppLabels, lang = "en"): string {
+  return whatsappList(lines, labels, lang)
+    .map((line) => `${line.display} (${line.label})`)
+    .join(" · ");
+}
+
+const REGION_OF: Record<string, WhatsAppRegion> = { EG: "egypt", TR: "turkiye" };
+
+/** The region for a country: its own number in Egypt and in Türkiye, the international one elsewhere and when the country isn't known. */
 export function regionOf(country: string | null | undefined): WhatsAppRegion {
-  return country?.toUpperCase() === "EG" ? "egypt" : "international";
+  return REGION_OF[country?.toUpperCase() ?? ""] ?? "international";
 }
 
 /** The one number to show where only one fits. */
@@ -57,13 +90,19 @@ export function whatsappFor(lines: WhatsAppLines, country: string | null | undef
   return lines[regionOf(country)];
 }
 
+const REGION_OF_ZONE: Record<string, WhatsAppRegion> = { "Africa/Cairo": "egypt", "Europe/Istanbul": "turkiye", "Asia/Istanbul": "turkiye" };
+
 /**
  * In the browser, for a page built ahead of time (no country from the
- * request): Egypt when the browser's time zone is Cairo's or its preferred
- * language names Egypt as its region (Phase 52's last hint, `ar-EG`).
+ * request): the region of its time zone (Cairo's or Istanbul's), else of the
+ * country its preferred language names (Phase 52's last hint, `ar-EG`, `tr-TR`).
  */
-export function browserInEgypt(timeZone: string | undefined, languages: readonly string[]): boolean {
-  if (timeZone === "Africa/Cairo") return true;
-  const first = languages.find((tag) => tag.split("-").slice(1).some((part) => /^[A-Za-z]{2}$/.test(part)));
-  return Boolean(first && first.split("-").slice(1).some((part) => part.toUpperCase() === "EG"));
+export function browserRegion(timeZone: string | undefined, languages: readonly string[]): WhatsAppRegion {
+  const byZone = REGION_OF_ZONE[timeZone ?? ""];
+  if (byZone) return byZone;
+  for (const tag of languages) {
+    const country = tag.split("-").slice(1).find((part) => /^[A-Za-z]{2}$/.test(part));
+    if (country) return regionOf(country);
+  }
+  return "international";
 }

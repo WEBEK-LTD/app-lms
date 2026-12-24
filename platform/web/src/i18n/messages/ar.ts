@@ -132,7 +132,8 @@ export const ar: Messages = {
     goToDashboard: "انتقل إلى لوحة التحكم",
     step: "الخطوة {n}: ",
     inEgypt: "داخل مصر",
-    outsideEgypt: "خارج مصر",
+    inTurkiye: "داخل تركيا",
+    international: "باقي الدول",
   },
   home: {
     publishTo: "النشر على",

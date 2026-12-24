@@ -3069,10 +3069,12 @@ export interface PlatformSettingValues {
 }
 
 export interface ContactSetting {
-  /** As shown, like +90 544 673 19 42. 72 The number for customers outside Egypt (and wherever the country isn't known). */
+  /** As shown, like +1 623 887 5265. 72 The number for customers outside Egypt, 294 and outside Türkiye (and wherever the country isn't known). */
   whatsapp: string;
   /** 72 The number for customers in Egypt, as shown, like +20 104 256 0010. Missing in settings saved before Phase 72: the default. */
   whatsappEgypt?: string;
+  /** 294 The number for customers in Türkiye, as shown, like +90 541 847 79 76. Missing in settings saved before Phase 294: the default. */
+  whatsappTurkiye?: string;
   email: string;
 }
 

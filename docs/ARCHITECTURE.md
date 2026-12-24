@@ -2040,25 +2040,36 @@ download.
   pending for less than an hour) in all and for the client, and saves the
   use with its payment in the same transaction, or nothing.
 
-## Two support numbers, no marketplace, the video sites' own players and analytics kept by plan (Phase 72)
+## The support numbers, no marketplace, the video sites' own players and analytics kept by plan (Phase 72)
 
-- **Two WhatsApp numbers** (`lib/contact-lines.ts`, `lib/contact.ts`). The
-  contact setting has `whatsapp` (customers outside Egypt, and wherever the
-  country isn't known) and `whatsappEgypt` (a setting saved before has none:
-  the default, +20 104 256 0010). Where there's room both show with their
-  labels (the footer's contact column, the Contact page, the legal pages'
-  `{{contact_whatsapp_egypt}}` and `{{contact_whatsapp}}`, emails'
-  `{{yallapp_whatsapp}}`, Yallapp Business's help screen, the JSON-LD
-  `contactPoint`s with `areaServed`). Where one fits, the number follows the
-  visitor's country as Phase 52 finds it: `getVisitorContact()` on pages
-  rendered per request (a signed-in client's account country, then the
-  request's), and on pages built ahead of time the `WhatsAppLink` client
-  component renders the international number and switches to Egypt's in a
-  browser in Cairo's time zone or with an Egyptian language region, so those
-  pages stay static. The Owner API's `links.support_whatsapp` follows the
-  account's country and `support_whatsapp_egypt` and
-  `support_whatsapp_international` carry both. Demo apps keep one support
-  number (the international one), as the apps show one.
+- **Three WhatsApp numbers** (`lib/contact-lines.ts`, `lib/contact.ts`;
+  Phase 72's two, and Phase 294's own for Türkiye). The contact setting has
+  `whatsappEgypt` (+20 104 256 0010 until saved), `whatsappTurkiye`
+  (+90 541 847 79 76 until saved) and `whatsapp` for every other country and
+  wherever the country isn't known (+1 623 887 5265 until saved). A setting
+  saved before a number existed gets that number's default; one from before
+  Phase 294 that still has the old number for everywhere outside Egypt gets
+  the new international one too, with no change to the database, and once
+  the form is saved again it is what the team wrote. Where there's room all
+  three show with where each is for, the page's language's own country first
+  (`whatsappList`: the footer's contact column, the Contact page; the legal
+  pages' `{{contact_whatsapp}}`, `{{contact_whatsapp_turkiye}}` and
+  `{{contact_whatsapp_egypt}}`, emails' `{{yallapp_whatsapp}}`, receipts,
+  Yallapp Business's help screen, the JSON-LD `contactPoint`s with
+  `areaServed`). Where one fits, the number follows the visitor's country as
+  Phase 52 finds it: `getVisitorContact()` on pages rendered per request (a
+  signed-in client's account country, then the request's; Netlify keeps a
+  copy of those pages for Egypt, one for Türkiye and one for the rest,
+  `lib/geo-vary.ts`), and on pages built ahead of time the `WhatsAppLink`
+  client component renders the international number and switches in a browser
+  in Cairo's or Istanbul's time zone or with an Egyptian or Turkish language
+  region, so those pages stay static. The Owner API's
+  `links.support_whatsapp` follows the account's country, and
+  `support_whatsapp_egypt`, `support_whatsapp_turkiye` and
+  `support_whatsapp_international` carry them all. Demo apps keep one
+  support number (the international one), as the apps show one. The WABEK
+  number that sends sign-in codes and team alerts is another matter: it is
+  not a contact number and isn't set here.
 - **No marketplace.** Yallapp never collects payments for its clients:
   every shop, academy, event, gym or charity takes payments in its own
   provider account. `checkoutAccount` returns only the shop's own account

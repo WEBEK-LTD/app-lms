@@ -145,7 +145,7 @@ export async function meJson(ctx: OwnerContext) {
   const { store, baseUrl } = ctx.deps;
   const active = ctx.client.status === "active";
   const [plans, contact] = await Promise.all([getPlans(store), platformSetting(store, "contact")]);
-  // 72 The number for the account's country (Egypt's in Egypt), and both for the help screen.
+  // 72, 294 The number for the account's country (Egypt's in Egypt, Türkiye's in Türkiye), and all of them for the help screen.
   const support = contactFrom(contact?.value ?? DEFAULT_CONTACT, ctx.client.country || null);
   const businesses = await businessesJson(ctx, plans);
   return {
@@ -163,6 +163,7 @@ export async function meJson(ctx: OwnerContext) {
       dashboard: `${baseUrl}/dashboard`,
       support_whatsapp: support.whatsappUrl,
       support_whatsapp_egypt: support.lines.egypt.url,
+      support_whatsapp_turkiye: support.lines.turkiye.url,
       support_whatsapp_international: support.lines.international.url,
       support_email: support.email,
     },

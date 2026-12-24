@@ -615,6 +615,27 @@ describe("signing in to a demo app", () => {
     expect(await store.findTeacher(app.id, { phone: DEMO_SIGN_IN.e164, email: null })).toMatchObject({ name: "Demo teacher", bio: expect.stringContaining("This is you") });
   });
 
+  it("294 every demo gives Yallapp's own number: the daily job brings them all along once it changes, the showroom's too", async () => {
+    const old = "+90 544 673 19 42";
+    const result = await setupDemoApps({ ...deps(store), contact: { whatsapp: old, email: "info@yallapp.test" } });
+    const numbers = async () => [...new Set((await listDemoApps(store, { fresh: true })).map((app) => app.hostedSettings?.supportWhatsapp))];
+    const showroom = result.apps.find((a) => a.type === "car_showroom")!.appId;
+    expect(await numbers()).toEqual([old]);
+    // Saved in the demos before Yallapp's number changed: the default today, then the one the team writes.
+    await cleanDemoActivity(store, new Date(NOW.getTime() + HOUR));
+    expect(await numbers()).toEqual(["+1 623 887 5265"]);
+    expect((await store.getShowroomSettings(showroom))?.whatsapp).toBe("+1 623 887 5265");
+    await store.setPlatformSetting("contact", { whatsapp: "+44 20 7946 0000", whatsappTurkiye: "+90 541 847 79 76", whatsappEgypt: "+20 104 256 0010", email: "info@yallapp.test" }, "admin@yallapp.test", NOW);
+    clearPlatformSettingsCache();
+    await cleanDemoActivity(store, new Date(NOW.getTime() + 2 * HOUR));
+    expect(await numbers()).toEqual(["+44 20 7946 0000"]);
+    expect((await store.getShowroomSettings(showroom))?.whatsapp).toBe("+44 20 7946 0000");
+    // What people see in the app: the config's support number.
+    const app = (await store.getAppById(result.apps.find((a) => a.type === "store")!.appId))!;
+    const res = await handleHosted(context(app), { method: "GET", path: ["config"], query: new URLSearchParams({ platform: "android", app_version: "1.0.0" }), body: undefined, token: null, headers: new Headers() });
+    expect((res as { body: { site: { support_whatsapp: string } } }).body.site.support_whatsapp).toBe("+44 20 7946 0000");
+  });
+
   it("118.3 Studio's demos open on their own sign-in screen and account menu; the others keep the app's", async () => {
     const result = await setupDemoApps(deps(store));
     const config = async (type: string) => {

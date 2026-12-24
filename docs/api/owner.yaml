@@ -5342,9 +5342,10 @@ components:
               type: [string, 'null']
               format: uri
               description: >-
-                Yallapp's WhatsApp for this account (roadmap 72): the number for
-                customers in Egypt when the account's country is Egypt, else the
-                one for customers outside Egypt.
+                Yallapp's WhatsApp for this account (roadmap 72, 294): the number
+                for customers in Egypt when the account's country is Egypt, the
+                one for customers in Türkiye when it is Türkiye, else the
+                international one.
             support_whatsapp_egypt:
               type: [string, 'null']
               format: uri
@@ -5352,12 +5353,18 @@ components:
                 Roadmap 72: Yallapp's WhatsApp for customers in Egypt, shown with
                 the label "In Egypt" next to `support_whatsapp_international`.
                 Missing on older servers: show `support_whatsapp` alone.
+            support_whatsapp_turkiye:
+              type: [string, 'null']
+              format: uri
+              description: >-
+                Roadmap 294: Yallapp's WhatsApp for customers in Türkiye (label
+                "In Türkiye"). Missing on older servers.
             support_whatsapp_international:
               type: [string, 'null']
               format: uri
               description: >-
-                Roadmap 72: Yallapp's WhatsApp for customers outside Egypt (label
-                "Outside Egypt"). Missing on older servers.
+                Roadmap 72: Yallapp's WhatsApp for customers in every other
+                country (label "International"). Missing on older servers.
             support_email: { type: [string, 'null'] }
 
     AppSummary:

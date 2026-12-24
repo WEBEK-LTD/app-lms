@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Icon } from "./icon";
 import { getContact } from "@/lib/contact";
+import { whatsappList } from "@/lib/contact-lines";
 import { companyNotice, legalLine } from "@/lib/company";
 import { PRODUCT_LINKS, siteNavFor, storyLinksFor, type SitePage } from "@/lib/site-nav";
 import { COMPARE_TEXT } from "@/lib/compare";
@@ -210,13 +211,13 @@ export async function SiteFooter({ full = false, lang = DEFAULT_LANG, doc }: { f
           {full ? (
             <div className="flex flex-[1_1_180px] flex-col gap-3 text-[15px]">
               <FooterHeading>{f.contact}</FooterHeading>
-              {/* 72 Both support numbers, each with where it's for. */}
-              {[contact.lines.egypt, contact.lines.international].map((line) => (
+              {/* 72, 294 The support numbers, each with where it's for. */}
+              {whatsappList(contact.lines, m.common, lang).map((line) => (
                 <a key={line.region} href={line.url} className={`${footerLink} flex items-start gap-2`} data-whatsapp={line.region}>
                   <WhatsAppMark size={18} className="mt-0.5" />
                   <span className="flex flex-col">
                     <bdi dir="ltr">{line.display}</bdi>
-                    <span className="text-[13px] text-night-text/80">{line.region === "egypt" ? m.common.inEgypt : m.common.outsideEgypt}</span>
+                    <span className="text-[13px] text-night-text/80">{line.label}</span>
                   </span>
                 </a>
               ))}
@@ -342,12 +343,12 @@ async function FooterFromDoc({ doc, full, lang, editing }: { doc: SiteDocument; 
         return full ? (
           <div key={section.id} className="flex flex-[1_1_180px] flex-col gap-3 text-[15px]" {...marks(section)}>
             <FooterHeading>{t("heading")}</FooterHeading>
-            {[contact.lines.egypt, contact.lines.international].map((line) => (
+            {whatsappList(contact.lines, m.common, lang).map((line) => (
               <a key={line.region} href={line.url} className={`${footerLink} flex items-start gap-2`} data-whatsapp={line.region}>
                 <WhatsAppMark size={18} className="mt-0.5" />
                 <span className="flex flex-col">
                   <bdi dir="ltr">{line.display}</bdi>
-                  <span className="text-[13px] text-night-text/80">{line.region === "egypt" ? m.common.inEgypt : m.common.outsideEgypt}</span>
+                  <span className="text-[13px] text-night-text/80">{line.label}</span>
                 </span>
               </a>
             ))}

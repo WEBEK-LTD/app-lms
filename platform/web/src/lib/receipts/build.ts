@@ -50,6 +50,7 @@ function provider(id: PaymentProviderId | null | undefined): string {
 /** Yallapp as the seller of its plans: its name, 292 its company, the team's lines for invoices, its website and contact details. */
 export function yallappSeller(lang: Lang, contact: ContactSetting, invoiceLines: string[]): ReceiptParty {
   const w = wordsFor(lang);
+  const numbers = whatsappLines(contact);
   return {
     label: w("from"),
     name: COMPANY.name,
@@ -58,9 +59,10 @@ export function yallappSeller(lang: Lang, contact: ContactSetting, invoiceLines:
       ...invoiceLines.map((l) => l.trim()).filter(Boolean),
       ltrSpan(COMPANY.website.replace(/^https:\/\//, "")),
       ltrSpan(contact.email),
-      // 72 Both of Yallapp's WhatsApp numbers, each with where it's for.
-      w("whatsappEgypt", { number: ltrSpan(whatsappLines(contact).egypt.display) }),
-      w("whatsappOutside", { number: ltrSpan(contact.whatsapp) }),
+      // 72, 294 Yallapp's WhatsApp numbers, each with where it's for.
+      w("whatsappInternational", { number: ltrSpan(numbers.international.display) }),
+      w("whatsappTurkiye", { number: ltrSpan(numbers.turkiye.display) }),
+      w("whatsappEgypt", { number: ltrSpan(numbers.egypt.display) }),
     ],
   };
 }

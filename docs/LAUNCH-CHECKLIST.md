@@ -109,14 +109,15 @@ These are the parts on our servers and consoles.
       (`/api/pay/kashier/…` and `/api/pay/fawaterk/…`). If Fawaterk's
       dashboard asks for a webhook address, leave it empty: each invoice
       carries its own, and the customer's return confirms the payment too.
-- [ ] **Settings › Contact (Phase 72):** the two WhatsApp numbers (outside
-      Egypt: +90 544 673 19 42; in Egypt: +20 104 256 0010, the default until
-      saved) and the email shown on the website, the dashboard and emails.
-      Open the form and save once so both numbers are stored. If the team
-      edited the Terms, Privacy or Refund pages in **Website content**, add
-      the Egyptian number there too ({{contact_whatsapp_egypt}}) and the
-      new payments paragraph of the Terms (each business uses its own
-      payment provider account; Yallapp isn't a party to those sales).
+- [ ] **Settings › Contact (Phases 72 and 294):** the three WhatsApp numbers
+      (international: +1 623 887 5265; in Türkiye: +90 541 847 79 76; in
+      Egypt: +20 104 256 0010, the defaults until saved) and the email shown
+      on the website, the dashboard and emails. If the team edited the Terms,
+      Privacy or Refund pages in **Website content**, add the Egyptian and
+      Turkish numbers there too ({{contact_whatsapp_egypt}},
+      {{contact_whatsapp_turkiye}}) and the new payments paragraph of the
+      Terms (each business uses its own payment provider account; Yallapp
+      isn't a party to those sales).
 - [ ] **No marketplace (Phase 72):** shops that sold through Yallapp's
       account now take no payments until they add their own keys on their
       Products page: tell them. Release and refund the marketplace orders

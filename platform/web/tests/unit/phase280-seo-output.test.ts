@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import type { MetadataRoute } from "next";
+import { whatsappLines } from "@/lib/contact-lines";
 import { getStore } from "@/lib/data";
 import { MemoryStore } from "@/lib/data/memory";
 import { DEFAULT_DESCRIPTION, faqLd, organizationLd, siteMetadata, siteUrl, softwareLd, websiteLd, breadcrumbLd, type JsonLd } from "@/lib/seo";
@@ -22,7 +23,7 @@ const PAGES = [
   { lang: "en", page: { title: "Terms", description: "The terms.", path: "/terms" } },
 ] as const;
 
-const contact = { email: "hello@yallapp.com.tr", whatsapp: "+90 555 000 00 00", whatsappEgypt: "+20 100 000 0000" };
+const contact = { email: "hello@yallapp.com.tr", lines: whatsappLines({ whatsapp: "+1 623 000 0000", whatsappEgypt: "+20 100 000 0000", whatsappTurkiye: "+90 555 000 00 00" }) };
 const homeLd = (): JsonLd[] => [organizationLd(BASE, contact), websiteLd(BASE, "ar"), softwareLd(BASE, Object.values(plansWith(null)), undefined, "ar")];
 
 function settingsWith(patch: (s: SeoSiteSettings) => void): SeoSiteSettings {
@@ -191,14 +192,15 @@ describe("280 SEO settings: structured data", () => {
     expect(applySchema(faqLd([{ question: "Q", answer: "A" }]), site, BASE)).toBeNull();
   });
 
-  it("an email alone replaces the email of both support lines and keeps their numbers", () => {
+  it("an email alone replaces the email of every support line and keeps their numbers", () => {
     const site = settingsWith((s) => {
       s.schema.email = "team@yallapp.com.tr";
     });
     const [org] = applySchema(homeLd(), site, BASE) as JsonLd[];
     expect((org!.contactPoint as JsonLd[]).map((c) => [c.email, c.telephone])).toEqual([
-      ["team@yallapp.com.tr", contact.whatsappEgypt],
-      ["team@yallapp.com.tr", contact.whatsapp],
+      ["team@yallapp.com.tr", "+20 100 000 0000"],
+      ["team@yallapp.com.tr", "+90 555 000 00 00"],
+      ["team@yallapp.com.tr", "+1 623 000 0000"],
     ]);
   });
 });

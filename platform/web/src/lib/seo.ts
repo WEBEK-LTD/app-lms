@@ -3,6 +3,7 @@ import { LANG_INFO, LANGS, type Lang } from "@/i18n/config";
 import { messagesFor } from "@/i18n";
 import { languageAlternates, localePath } from "@/i18n/paths";
 import { COMPANY } from "./company";
+import type { WhatsAppLines } from "./contact-lines";
 import { inlineText, type Block } from "./content/markdown";
 import { planShownPrice, POUNDS_VIEW, type PlanInfo, type PriceView } from "./plans";
 import { searchTitle } from "./search-titles";
@@ -211,9 +212,8 @@ export function jsonLdText(data: JsonLd | JsonLd[]): string {
     .replace(/\u2029/g, "\\u2029");
 }
 
-/** Yallapp, with its city and the contact details from the admin's Settings. */
-/** 72 Yallapp's two support numbers: Egypt's (areaServed EG) and the one for everywhere else. */
-export function organizationLd(base: string, contact: { email: string; whatsapp: string; whatsappEgypt: string }): JsonLd {
+/** Yallapp, with its city and the contact details from the admin's Settings: 72, 294 its support numbers, Egypt's and Türkiye's with their country, and the one for everywhere (no area: any). */
+export function organizationLd(base: string, contact: { email: string; lines: WhatsAppLines }): JsonLd {
   return {
     "@context": CONTEXT,
     "@type": "Organization",
@@ -232,7 +232,7 @@ export function organizationLd(base: string, contact: { email: string; whatsapp:
         "@type": "ContactPoint",
         contactType: "customer support",
         email: contact.email,
-        telephone: contact.whatsappEgypt,
+        telephone: contact.lines.egypt.display,
         url: `${base}/contact`,
         areaServed: "EG",
         availableLanguage: ["English", "Arabic"],
@@ -241,9 +241,16 @@ export function organizationLd(base: string, contact: { email: string; whatsapp:
         "@type": "ContactPoint",
         contactType: "customer support",
         email: contact.email,
-        telephone: contact.whatsapp,
+        telephone: contact.lines.turkiye.display,
         url: `${base}/contact`,
-        areaServed: { "@type": "Place", name: "Outside Egypt" },
+        areaServed: "TR",
+      },
+      {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        email: contact.email,
+        telephone: contact.lines.international.display,
+        url: `${base}/contact`,
         availableLanguage: ["English"],
       },
     ],

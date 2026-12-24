@@ -1954,7 +1954,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get whatsappInEgypt => 'Mısır\'da';
 
   @override
-  String get whatsappOutsideEgypt => 'Mısır dışında';
+  String get whatsappInTurkiye => 'Türkiye\'de';
+
+  @override
+  String get whatsappInternational => 'Diğer ülkeler';
 
   @override
   String get chat => 'Sohbet';

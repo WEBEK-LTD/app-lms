@@ -3574,11 +3574,17 @@ abstract class AppLocalizations {
   /// **'In Egypt'**
   String get whatsappInEgypt;
 
-  /// No description provided for @whatsappOutsideEgypt.
+  /// No description provided for @whatsappInTurkiye.
   ///
   /// In en, this message translates to:
-  /// **'Outside Egypt'**
-  String get whatsappOutsideEgypt;
+  /// **'In Türkiye'**
+  String get whatsappInTurkiye;
+
+  /// No description provided for @whatsappInternational.
+  ///
+  /// In en, this message translates to:
+  /// **'International'**
+  String get whatsappInternational;
 
   /// No description provided for @chat.
   ///

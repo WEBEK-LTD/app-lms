@@ -39,7 +39,7 @@ export async function HomePage({ lang }: { lang: Lang }) {
       <SiteHeader current="home" lang={lang} />
       <JsonLdScript
         data={[
-          organizationLd(base, { email: contact.email, whatsapp: contact.lines.international.display, whatsappEgypt: contact.lines.egypt.display }),
+          organizationLd(base, contact),
           websiteLd(base, lang),
           softwareLd(base, plans, view, lang === "en" ? undefined : lang),
         ]}

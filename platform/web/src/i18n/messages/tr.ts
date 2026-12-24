@@ -132,7 +132,8 @@ export const tr: Messages = {
     goToDashboard: "Panelinize gidin",
     step: "Adım {n}: ",
     inEgypt: "Mısır'da",
-    outsideEgypt: "Mısır dışında",
+    inTurkiye: "Türkiye'de",
+    international: "Diğer ülkeler",
   },
   home: {
     publishTo: "Yayın yeri",

@@ -373,26 +373,24 @@ class MoreScreen extends ConsumerWidget {
           ]),
           SectionTitle(l10n.help),
           group([
-            // 72 Yallapp's two numbers, each with where it's for.
-            if (me.links.bothWhatsapp) ...[
-              tile(
-                AppIcons.whatsapp,
-                l10n.helpWhatsapp,
-                () => openLink(context, ref, me.links.supportWhatsappEgypt),
-                subtitle: l10n.whatsappInEgypt,
-                external: true,
-              ),
-              tile(
-                AppIcons.whatsapp,
-                l10n.helpWhatsapp,
-                () => openLink(
-                  context,
-                  ref,
+            // 72, 294 Yallapp's numbers, each with where it's for.
+            if (me.links.allWhatsapp) ...[
+              for (final (url, place) in [
+                (
                   me.links.supportWhatsappInternational,
+                  l10n.whatsappInternational,
                 ),
-                subtitle: l10n.whatsappOutsideEgypt,
-                external: true,
-              ),
+                (me.links.supportWhatsappTurkiye, l10n.whatsappInTurkiye),
+                (me.links.supportWhatsappEgypt, l10n.whatsappInEgypt),
+              ])
+                if (url != null)
+                  tile(
+                    AppIcons.whatsapp,
+                    l10n.helpWhatsapp,
+                    () => openLink(context, ref, url),
+                    subtitle: place,
+                    external: true,
+                  ),
             ] else if (me.links.supportWhatsapp != null)
               tile(
                 AppIcons.whatsapp,

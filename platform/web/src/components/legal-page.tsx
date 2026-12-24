@@ -22,6 +22,8 @@ export async function LegalPage({ contentKey, path, lang = DEFAULT_LANG }: { con
     contact_whatsapp_url: contact.lines.international.url,
     contact_whatsapp_egypt: contact.lines.egypt.display,
     contact_whatsapp_egypt_url: contact.lines.egypt.url,
+    contact_whatsapp_turkiye: contact.lines.turkiye.display,
+    contact_whatsapp_turkiye_url: contact.lines.turkiye.url,
   });
   const m = messagesFor(lang).legal;
   return (

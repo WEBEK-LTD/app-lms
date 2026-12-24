@@ -130,6 +130,7 @@ export function agencyMailWords(body: string, brand: ClientBrand): { body: strin
       agency_signature: `${brand.name}\n${help}`,
       yallapp_whatsapp: whatsapp,
       yallapp_whatsapp_egypt: whatsapp,
+      yallapp_whatsapp_turkiye: whatsapp,
       yallapp_whatsapp_international: whatsapp,
       yallapp_email: brand.supportEmail ?? whatsapp,
     },

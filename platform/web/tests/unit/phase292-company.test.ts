@@ -9,6 +9,7 @@ import { LOCALIZED } from "@/content/localized";
 import { LANGS, type Lang } from "@/i18n/config";
 import { dashboardMessages, knownEnglish } from "@/i18n/dashboard";
 import { COMPANY, companyLine, companyLines, companyNotice, LEGAL_COMPANY, ltrSpans } from "@/lib/company";
+import { whatsappLines } from "@/lib/contact-lines";
 import { LEGAL_KEYS, legalDefault } from "@/lib/content/legal-updates";
 import { EMAIL_TEMPLATES, renderTemplate } from "@/lib/email/templates";
 import { localizedDefault } from "@/lib/email/templates-lang";
@@ -77,7 +78,7 @@ describe("292 the company that runs Yallapp", () => {
     expect(ltrSpans("أ \u2066W1W 5PF\u2069 ب \u206617652807\u2069")).toBe('أ <span dir="ltr">W1W 5PF</span> ب <span dir="ltr">17652807</span>');
     for (const lang of LANGS) {
       const template = lang === "en" ? EMAIL_TEMPLATES.find((t) => t.key === "password_reset")! : localizedDefault("password_reset", lang)!;
-      const mail = renderTemplate(template, { name: "Ada", link: "https://x.test/r", yallapp_whatsapp: "+90 544 673 19 42" }, lang);
+      const mail = renderTemplate(template, { name: "Ada", link: "https://x.test/r", yallapp_whatsapp: "+1 623 887 5265" }, lang);
       expect(mail.text, lang).toContain(companyLine(lang));
       expect(mail.html, lang).toContain(number);
       expect(mail.html, lang).toContain(office);
@@ -101,7 +102,7 @@ describe("292 the company that runs Yallapp", () => {
   });
 
   it("stays out of the search engines' data, which has the city only", () => {
-    const ld = JSON.stringify(organizationLd("https://yallapp.com.tr", { email: "info@yallapp.com.tr", whatsapp: "+90 544 673 19 42", whatsappEgypt: "+20 100 000 0000" }));
+    const ld = JSON.stringify(organizationLd("https://yallapp.com.tr", { email: "info@yallapp.com.tr", lines: whatsappLines({ whatsapp: "+1 623 887 5265" }) }));
     expect(ld).toContain(COMPANY.city);
     for (const part of [number, office]) expect(ld).not.toContain(part);
   });

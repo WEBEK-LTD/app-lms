@@ -11,6 +11,7 @@ import { headingId } from "@/lib/content/markdown";
 import { parseFaq } from "@/lib/content/site";
 import { COMPANY, COMPANY_PLACE } from "@/lib/company";
 import { getContact, type Contact } from "@/lib/contact";
+import { whatsappList } from "@/lib/contact-lines";
 import { blocksText, faqLd } from "@/lib/seo";
 import { messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
@@ -37,11 +38,8 @@ const channels = (contact: Contact, lang: Lang, w: PageSectionProps["w"]): Chann
       icon: "chat",
       title: w("whatsappTitle"),
       text: w("whatsappText"),
-      // 72 Both numbers, each with where it's for.
-      links: [
-        { href: contact.lines.egypt.url, label: contact.lines.egypt.display, note: all.common.inEgypt, region: "egypt" },
-        { href: contact.lines.international.url, label: contact.lines.international.display, note: all.common.outsideEgypt, region: "international" },
-      ],
+      // 72, 294 The numbers, each with where it's for.
+      links: whatsappList(contact.lines, all.common, lang).map((line) => ({ href: line.url, label: line.display, note: line.label, region: line.region })),
     },
     { id: "email", icon: "mail", title: w("emailTitle"), text: w("emailText"), links: [{ href: `mailto:${contact.email}`, label: contact.email }] },
   ];

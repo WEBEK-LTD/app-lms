@@ -137,11 +137,12 @@ export interface EmailTemplateDefinition {
 export const GLOBAL_PLACEHOLDERS: Placeholder[] = [
   {
     name: "yallapp_whatsapp",
-    description: "Yallapp's two WhatsApp numbers with where each is for (Settings)",
-    sample: "+20 104 256 0010 (In Egypt) · +90 544 673 19 42 (Outside Egypt)",
+    description: "Yallapp's WhatsApp numbers with where each is for (Settings)",
+    sample: "+1 623 887 5265 (International) · +90 541 847 79 76 (In Türkiye) · +20 104 256 0010 (In Egypt)",
   },
   { name: "yallapp_whatsapp_egypt", description: "Yallapp's WhatsApp number in Egypt (Settings)", sample: "+20 104 256 0010" },
-  { name: "yallapp_whatsapp_international", description: "Yallapp's WhatsApp number outside Egypt (Settings)", sample: "+90 544 673 19 42" },
+  { name: "yallapp_whatsapp_turkiye", description: "Yallapp's WhatsApp number in Türkiye (Settings)", sample: "+90 541 847 79 76" },
+  { name: "yallapp_whatsapp_international", description: "Yallapp's WhatsApp number in every other country (Settings)", sample: "+1 623 887 5265" },
   { name: "yallapp_email", description: "Yallapp's email address (Settings)", sample: "info@yallapp.com.tr" },
 ];
 

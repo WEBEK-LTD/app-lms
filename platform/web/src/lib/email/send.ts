@@ -1,10 +1,10 @@
 import "server-only";
 import { DEFAULT_CONTACT } from "../contact";
-import { bothWhatsApp, whatsappLines } from "../contact-lines";
+import { allWhatsApp, whatsappLines } from "../contact-lines";
 import { messagesFor } from "@/i18n";
 import { getStore } from "../data";
 import type { DataStore } from "../data/store";
-import type { App } from "../data/types";
+import type { App, ContactSetting } from "../data/types";
 import { appUrl, encryptionKey } from "../env";
 import { mailDelivered, sendMail } from "../mail";
 import { platformSetting } from "../settings/platform";
@@ -55,12 +55,13 @@ export async function renderEmail(
   return renderTemplate({ ...chosen, ...(agency ? { body: agency.body } : {}) }, { ...contactValues(contact, chosen.lang), ...agency?.values, ...local }, chosen.lang);
 }
 
-/** 72 Yallapp's contact details for an email in this language: both WhatsApp numbers, each with where it's for. */
-export function contactValues(contact: { whatsapp: string; whatsappEgypt?: string; email: string }, lang: Lang): Record<string, string> {
+/** 72, 294 Yallapp's contact details for an email in this language: the WhatsApp numbers, each with where it's for. */
+export function contactValues(contact: ContactSetting, lang: Lang): Record<string, string> {
   const lines = whatsappLines(contact);
   return {
-    yallapp_whatsapp: bothWhatsApp(lines, messagesFor(lang).common),
+    yallapp_whatsapp: allWhatsApp(lines, messagesFor(lang).common, lang),
     yallapp_whatsapp_egypt: lines.egypt.display,
+    yallapp_whatsapp_turkiye: lines.turkiye.display,
     yallapp_whatsapp_international: lines.international.display,
     yallapp_email: contact.email,
   };

@@ -1,13 +1,13 @@
 "use client";
 
 import { useSyncExternalStore, type ReactNode } from "react";
-import { browserInEgypt, regionOf, type WhatsAppLines, type WhatsAppRegion } from "@/lib/contact-lines";
+import { browserRegion, regionOf, type WhatsAppLines, type WhatsAppRegion } from "@/lib/contact-lines";
 
 const noChange = () => () => {};
 
-function browserRegion(): WhatsAppRegion {
+function thisBrowser(): WhatsAppRegion {
   try {
-    return browserInEgypt(Intl.DateTimeFormat().resolvedOptions().timeZone, navigator.languages ?? [navigator.language]) ? "egypt" : "international";
+    return browserRegion(Intl.DateTimeFormat().resolvedOptions().timeZone, navigator.languages ?? [navigator.language]);
   } catch {
     return "international";
   }
@@ -16,12 +16,12 @@ function browserRegion(): WhatsAppRegion {
 /**
  * 72 The region whose WhatsApp number a single button opens: the country
  * the server knew (the account's, or the request's on pages rendered per
- * request), else, on pages built ahead of time, the browser's (Cairo's time
- * zone or an Egyptian language region) once the page has loaded. The
- * international number until then.
+ * request), else, on pages built ahead of time, the browser's (Cairo's or
+ * 294 Istanbul's time zone, or an Egyptian or Turkish language region) once the
+ * page has loaded. The international number until then.
  */
 export function useWhatsAppRegion(country: string | null | undefined): WhatsAppRegion {
-  const browser = useSyncExternalStore(noChange, browserRegion, () => "international" as const);
+  const browser = useSyncExternalStore(noChange, thisBrowser, () => "international" as const);
   return country ? regionOf(country) : browser;
 }
 

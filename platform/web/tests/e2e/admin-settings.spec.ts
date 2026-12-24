@@ -188,12 +188,17 @@ test("the team changes the contact details shown everywhere", async () => {
   await openSettings("contact");
   const contact = page.getByRole("region", { name: "Contact details" });
   await expect(contact).toContainText("Now: the defaults.");
-  // 72 Two numbers: outside Egypt and in Egypt.
+  // 72, 294 Three numbers: international, in Türkiye and in Egypt.
+  await expect(contact.getByLabel("WhatsApp number (international)")).toHaveValue("+1 623 887 5265");
+  await expect(contact.getByLabel("WhatsApp number (in Türkiye)")).toHaveValue("+90 541 847 79 76");
   await expect(contact.getByLabel("WhatsApp number (in Egypt)")).toHaveValue("+20 104 256 0010");
-  await contact.getByLabel("WhatsApp number (outside Egypt)").fill("0544");
+  await contact.getByLabel("WhatsApp number (international)").fill("0623");
+  await contact.getByLabel("WhatsApp number (in Türkiye)").fill("0541");
   await contact.getByRole("button", { name: "Save" }).click();
+  await expect(contact.getByText("Enter the number with its country code, like +1 ")).toBeVisible();
   await expect(contact.getByText("Enter the number with its country code, like +90")).toBeVisible();
-  await contact.getByLabel("WhatsApp number (outside Egypt)").fill("+90 555 111 22 33");
+  await contact.getByLabel("WhatsApp number (international)").fill("+44 20 7946 0000");
+  await contact.getByLabel("WhatsApp number (in Türkiye)").fill("+90 555 111 22 33");
   await contact.getByLabel("WhatsApp number (in Egypt)").fill("+20 100 222 3344");
   await contact.getByLabel("Email").fill("hello@yallapp.test");
   await contact.getByRole("button", { name: "Save" }).click();
@@ -201,6 +206,7 @@ test("the team changes the contact details shown everywhere", async () => {
 
   for (const path of ["/contact", "/terms"]) {
     await page.goto(path);
+    await expect(page.getByRole("link", { name: "+44 20 7946 0000" }).first()).toHaveAttribute("href", "https://wa.me/442079460000");
     await expect(page.getByRole("link", { name: "+90 555 111 22 33" }).first()).toHaveAttribute("href", "https://wa.me/905551112233");
     await expect(page.getByRole("link", { name: "+20 100 222 3344" }).first()).toHaveAttribute("href", "https://wa.me/201002223344");
     await expect(page.getByRole("link", { name: "hello@yallapp.test" }).first()).toBeVisible();
@@ -208,15 +214,18 @@ test("the team changes the contact details shown everywhere", async () => {
   // The contact page says which number is for whom.
   await page.goto("/contact");
   await expect(page.locator('[data-whatsapp="egypt"]').first()).toContainText("In Egypt");
-  await expect(page.locator('[data-whatsapp="international"]').first()).toContainText("Outside Egypt");
+  await expect(page.locator('[data-whatsapp="international"]').first()).toContainText("International");
+  await expect(page.locator('[data-whatsapp="turkiye"]').first()).toContainText("In Türkiye");
   await page.goto("/ar/contact");
   await expect(page.locator('main [data-whatsapp="egypt"]').first()).toContainText("داخل مصر");
+  await expect(page.locator('main [data-whatsapp="turkiye"]').first()).toContainText("داخل تركيا");
+  await expect(page.locator('main [data-whatsapp="international"]').first()).toContainText("باقي الدول");
 
   await openSettings("contact");
   await contact.getByRole("button", { name: "Use the defaults" }).click();
   await expect(contact).toContainText("Now: the defaults.");
   await page.goto("/contact");
-  await expect(page.getByRole("link", { name: "+90 544 673 19 42" }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "+1 623 887 5265" }).first()).toBeVisible();
 });
 
 test("each kind of setting has its own page, listed with what's set now (95.1)", async () => {

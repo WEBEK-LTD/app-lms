@@ -6009,3 +6009,16 @@ Found on the live site on 24 December, in the look after the deploy: a Studio pl
 | [x] | 293.5 No empty space in the period picker on phones and tablets (220 px of it in the live page: its card was 390 px tall, 211 now) | `pricing-studio.spec.ts` |
 | [x] | 293.6 Public pages call the marketplace kind Multi-vendor (متعدد المتاجر, Çok satıcılı), as `/demo` did: the templates, their pages, Yallapp's designer page and How it works said "Marketplace", in English on the Arabic and Turkish pages too (`publicKindName`) | `phase293-plan-lines.test.ts` |
 | [x] | 293.7 The API reference on /developers never names the phases of this plan ("Roadmap 118."), in about 170 of its texts in each language: the contract keeps them for the team, `withoutPhases` leaves them out of the page, and the translations were cleaned | `api-reference.test.ts` |
+
+## Phase 294: Three contact numbers
+
+The owner's request (24 Dec 2026): new contact numbers. International, for every other country: +1 623 887 5265; Türkiye has its own: +90 541 847 79 76; Egypt keeps +20 104 256 0010. They replace +90 544 673 19 42, which was for everywhere outside Egypt since Phase 72 and was on all 609 public pages. No migration: Türkiye's number is one more value in the contact setting of `platform_settings`.
+
+| Done | What | Tests |
+| --- | --- | --- |
+| [x] | 294.1 A third region, Türkiye, beside Egypt and everywhere else (`src/lib/contact-lines.ts`): a visitor sees their own country's number wherever one fits (the header's and pages' WhatsApp buttons, the dashboard's Support), and all three, each with where it's for and the page's language's own country first, where there's room (the footer, Contact, the legal pages, emails, receipts, structured data) | `phase72.test.ts`, `website-seo.test.ts`, `receipts-pdf.test.ts`, `public.spec.ts` |
+| [x] | 294.2 The numbers saved in the admin before today don't hold the new ones back: a contact setting without Türkiye's number that still has the old one for everywhere outside Egypt is read as the new defaults, with nothing changed in the database; Admin › Settings › Contact details has a field for each and shows the same | `phase72.test.ts`, `admin-settings.spec.ts` |
+| [x] | 294.3 The pages Netlify keeps a copy of keep one for Türkiye too (`country=eg\|tr` in `src/lib/geo-vary.ts`): without it, whoever opened a page first decided the number for everyone outside Egypt | `yallapp-prices.test.ts`, `yallapp-prices.spec.ts` |
+| [x] | 294.4 The privacy policy, the terms and the refund policy give the three numbers in English, Arabic and Turkish, and the documentation says there are three | `legal-updates.test.ts` |
+| [x] | 294.5 Yallapp Business: `links.support_whatsapp_turkiye` in the Owner API (contract first), and the help screen lists the three numbers. Phones with an earlier version show the international number and Egypt's, both new, until the next version is on the stores | `models_test.dart`, `publishing_more_test.dart`, `redocly lint` |
+| [x] | 294.6 The demo apps give Yallapp's own number, saved in each when the team last refreshed them (31 apps, and the car showroom's own): the daily job brings them along whenever the number in Settings is another one | `demo-apps.test.ts` |

@@ -150,7 +150,7 @@ describe("92.8 emails to a white-labelled agency's clients", () => {
       for (const lang of ["en", "ar", "tr"] as const) await sendTemplate("two_step_on", `cafe-${tag}@cairo.test`, values, { lang });
       await sendTemplate("two_step_on", `boss-${tag}@studio.test`, values);
       const mails = await Promise.all((await readdir(dir)).map(async (f) => JSON.parse(await readFile(path.join(dir, f), "utf8")) as { to: string; text: string; html: string }));
-      const ours = /YALLAPP|yallapp\.com\.tr ·|yallapp\.com\.tr<\/a> ·|info@yallapp|104 256 0010|673 19 42/;
+      const ours = /YALLAPP|yallapp\.com\.tr ·|yallapp\.com\.tr<\/a> ·|info@yallapp|104 256 0010|847 79 76|887 5265/;
       const clients = mails.filter((m) => m.to.startsWith("cafe-"));
       expect(clients).toHaveLength(3);
       for (const m of clients) {

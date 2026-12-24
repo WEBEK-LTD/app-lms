@@ -1,9 +1,10 @@
 /**
  * The legal pages as the team can edit them in the admin (Website content),
  * in Markdown (lib/content/markdown.ts). {{contact_email}},
- * {{contact_whatsapp}} and {{contact_whatsapp_url}} (72 outside Egypt), {{contact_whatsapp_egypt}} and
- * {{contact_whatsapp_egypt_url}} (in Egypt) show the contact details
- * set in the admin's Settings.
+ * {{contact_whatsapp}} and {{contact_whatsapp_url}} (the international number),
+ * {{contact_whatsapp_turkiye}} and {{contact_whatsapp_turkiye_url}} (294 in Türkiye),
+ * {{contact_whatsapp_egypt}} and {{contact_whatsapp_egypt_url}} (72 in Egypt) show the
+ * contact details set in the admin's Settings.
  */
 
 export interface LegalDefault {
@@ -102,7 +103,7 @@ When they load, Meta, Google and TikTok set their own cookies and receive the pa
 
 ## 12. Changes and contact
 
-We will post changes here and email you about important ones. Questions: [{{contact_email}}](mailto:{{contact_email}}) or WhatsApp [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (in Egypt), [{{contact_whatsapp}}]({{contact_whatsapp_url}}) (outside Egypt).
+We will post changes here and email you about important ones. Questions: [{{contact_email}}](mailto:{{contact_email}}) or WhatsApp [{{contact_whatsapp}}]({{contact_whatsapp_url}}) (international), [{{contact_whatsapp_turkiye}}]({{contact_whatsapp_turkiye_url}}) (in Türkiye), [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (in Egypt).
 `,
 };
 
@@ -163,7 +164,7 @@ On the Pro and Business plans your app can have a chat: the people using your ap
 
 ## 12. Availability and support
 
-We work to keep Yallapp available but can’t promise uninterrupted service. We announce planned maintenance in advance where possible. Support is available on WhatsApp at [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (in Egypt), [{{contact_whatsapp}}]({{contact_whatsapp_url}}) (outside Egypt) and by email at [{{contact_email}}](mailto:{{contact_email}}).
+We work to keep Yallapp available but can’t promise uninterrupted service. We announce planned maintenance in advance where possible. Support is available on WhatsApp at [{{contact_whatsapp}}]({{contact_whatsapp_url}}) (international), [{{contact_whatsapp_turkiye}}]({{contact_whatsapp_turkiye_url}}) (in Türkiye), [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (in Egypt) and by email at [{{contact_email}}](mailto:{{contact_email}}).
 
 ## 13. Ending your account
 
@@ -187,7 +188,7 @@ We work with businesses in many countries. If you disagree with something we did
 
 ## 18. Contact
 
-YALLAPP LTD, 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. Email: [{{contact_email}}](mailto:{{contact_email}}) · WhatsApp: [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (in Egypt), [{{contact_whatsapp}}]({{contact_whatsapp_url}}) (outside Egypt)
+YALLAPP LTD, 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. Email: [{{contact_email}}](mailto:{{contact_email}}) · WhatsApp: [{{contact_whatsapp}}]({{contact_whatsapp_url}}) (international), [{{contact_whatsapp_turkiye}}]({{contact_whatsapp_turkiye_url}}) (in Türkiye), [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (in Egypt)
 `,
 };
 
@@ -224,7 +225,7 @@ If we can’t deliver a working build because of a problem on our side, we will 
 
 ## 7. How to ask for a refund
 
-Message us on WhatsApp at [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (in Egypt), [{{contact_whatsapp}}]({{contact_whatsapp_url}}) (outside Egypt) or email [{{contact_email}}](mailto:{{contact_email}}) from your account email. Once we approve a refund, we send it to your original payment method. Depending on your bank, it takes 5 to 14 business days to reach you.
+Message us on WhatsApp at [{{contact_whatsapp}}]({{contact_whatsapp_url}}) (international), [{{contact_whatsapp_turkiye}}]({{contact_whatsapp_turkiye_url}}) (in Türkiye), [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (in Egypt) or email [{{contact_email}}](mailto:{{contact_email}}) from your account email. Once we approve a refund, we send it to your original payment method. Depending on your bank, it takes 5 to 14 business days to reach you.
 
 ## 8. Your legal rights
 

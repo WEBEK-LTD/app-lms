@@ -2,14 +2,14 @@ import "server-only";
 import { cache } from "react";
 import { headers } from "next/headers";
 import { getCurrentUser } from "./auth/session";
-import { DEFAULT_WHATSAPP, DEFAULT_WHATSAPP_EGYPT, whatsappFor, whatsappLines, type WhatsAppLines } from "./contact-lines";
+import { DEFAULT_WHATSAPP, DEFAULT_WHATSAPP_EGYPT, DEFAULT_WHATSAPP_TURKIYE, whatsappFor, whatsappLines, type WhatsAppLines } from "./contact-lines";
 import { getStore } from "./data";
 import type { ContactSetting } from "./data/types";
 import { visitorCountry } from "./geo";
 import { platformSetting } from "./settings/platform";
 
-/** Yallapp's WhatsApp numbers (72: one for Egypt, one for everywhere else) and email, until the team changes them in the admin. */
-export const DEFAULT_CONTACT: Required<ContactSetting> = { whatsapp: DEFAULT_WHATSAPP, whatsappEgypt: DEFAULT_WHATSAPP_EGYPT, email: "info@yallapp.com.tr" };
+/** Yallapp's WhatsApp numbers (72 one for Egypt, 294 one for Türkiye, one for everywhere else) and email, until the team changes them in the admin. */
+export const DEFAULT_CONTACT: Required<ContactSetting> = { whatsapp: DEFAULT_WHATSAPP, whatsappEgypt: DEFAULT_WHATSAPP_EGYPT, whatsappTurkiye: DEFAULT_WHATSAPP_TURKIYE, email: "info@yallapp.com.tr" };
 
 export interface Contact {
   /** 72 The number for this visitor: by their country when it's known (`getVisitorContact`), else the international one. */
@@ -17,7 +17,7 @@ export interface Contact {
   whatsappDisplay: string;
   /** 72 The country the number was picked for; null when it isn't known (pages built ahead of time pick in the browser). */
   country: string | null;
-  /** 72 Both numbers, to show with their labels where there's room. */
+  /** 72 All the numbers, to show with their labels where there's room. */
   lines: WhatsAppLines;
   email: string;
 }
