@@ -10,12 +10,12 @@ import { kindById } from "@/lib/app/kinds";
 import { getBlobStore } from "@/lib/blobs";
 import { getStore } from "@/lib/data";
 import type { MarketTemplate, TemplateDesigner } from "@/lib/data/types";
-import { coverView, designerChip, type CoverView } from "@/lib/studio-market/catalog";
+import { coverView, designerChip, pageViews } from "@/lib/studio-market/catalog";
+import { phonesFor } from "@/lib/studio-market/phones";
 import { publishedCount, REVIEW_CHECK_LABELS, REVIEW_CHECKS, reviewQueue } from "@/lib/studio-market/review";
 import { versionDesign } from "@/lib/studio-market/snapshot";
 import { templateText } from "@/lib/studio-market/templates";
 import { formatUsd, offeredPlans } from "@/lib/studio-market/plans";
-import { sampleEntries } from "@/lib/studio/sample-entries";
 import { DecisionForm, ReviewPreview } from "./forms";
 import "@/components/studio-market/market.css";
 
@@ -112,13 +112,17 @@ export default async function MarketReviewPage({ searchParams }: PageProps<"/adm
   const version = selected.reviewVersionId ? versions.get(selected.reviewVersionId) : undefined;
   const file = version ? await versionDesign(getBlobStore(), version) : null;
   const text = templateText(selected, "en");
-  const pages = file
-    ? file.pages.flatMap((p) => {
-        const view = coverView(version!.cover ? { ...version!.cover, page: p.studio } : null, version!.languages, "en", text.title);
-        return view ? [{ slug: p.slug, title: p.title, view }] : [];
-      })
-    : [];
+  const pages = file ? pageViews(selected, version!, file, "en") : [];
   const languages = (version?.languages ?? []).filter((l) => l === "en" || l === "ar" || l === "tr");
+  const inLanguages = languages.length ? languages : ["en"];
+  const covers = new Map(
+    queue.map((t) => {
+      const v = t.reviewVersionId ? versions.get(t.reviewVersionId) : undefined;
+      return [t.id, v ? coverView(t, v, "en") : null] as const;
+    }),
+  );
+  // 295.9 What the phones show: the queue's covers in English, the chosen template's pages in each of its languages.
+  const phones = await phonesFor([{ views: [...covers.values()] }, { views: pages.map((p) => p.view), langs: inLanguages }], now);
   const kinds = selected.kinds.map((id) => kindById(id)?.name ?? id);
   const published = await publishedCount(store, designer);
   const kv = (label: string, value: React.ReactNode) => (
@@ -129,7 +133,7 @@ export default async function MarketReviewPage({ searchParams }: PageProps<"/adm
   );
 
   return (
-    <MarketPhones pickable={{ items: {}, categories: {}, samples: sampleEntries(now) }}>
+    <MarketPhones phones={phones}>
       <div className="mk mk-page flex flex-col gap-6">
         {header}
         {done ? (
@@ -150,8 +154,7 @@ export default async function MarketReviewPage({ searchParams }: PageProps<"/adm
             </div>
             {queue.map((t) => {
               const d = designers.get(t.designerId)!;
-              const v = t.reviewVersionId ? versions.get(t.reviewVersionId) : undefined;
-              const cover: CoverView | null = v ? coverView(v.cover, v.languages, "en", templateText(t, "en").title) : null;
+              const cover = covers.get(t.id);
               const on = t.id === selected.id;
               const again = sentBefore.get(t.id);
               return (
@@ -202,7 +205,7 @@ export default async function MarketReviewPage({ searchParams }: PageProps<"/adm
                   The designer&apos;s account
                 </Link>
               </div>
-              {pages.length ? <ReviewPreview pages={pages} languages={languages.length ? languages : ["en"]} samples={{ items: {}, categories: {}, samples: sampleEntries(now) }} /> : <p className="m-0 text-sm text-danger">The sent design can&apos;t be read.</p>}
+              {pages.length ? <ReviewPreview pages={pages} languages={inLanguages} /> : <p className="m-0 text-sm text-danger">The sent design can&apos;t be read.</p>}
               <p className="m-0 text-sm leading-relaxed text-ink-3">
                 {text.short ? <b>“{text.short}” </b> : null}
                 {text.description}

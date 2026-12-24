@@ -5,15 +5,14 @@ import Link from "@/app/admin/link";
 import { decideReviewAction } from "@/app/actions/admin-market";
 import { FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
-import { MarketPhones, TemplatePhone } from "@/components/studio-market/phone";
+import { TemplatePhone } from "@/components/studio-market/phone";
 import { btn } from "@/components/ui";
-import type { Pickable } from "@/lib/hosted/pages/pickable";
 import { initialFormState } from "@/lib/forms";
 import { keepChoice } from "@/lib/keep-choice";
-import type { CoverView } from "@/lib/studio-market/catalog";
+import type { PageView } from "@/lib/studio-market/catalog";
 
 /** 106.1 Admin › Studio Market › Review queue: the template drawn page by page, light or dark, in its languages. */
-export function ReviewPreview({ pages, languages, samples }: { pages: { slug: string; title: string; view: CoverView }[]; languages: string[]; samples: Pickable }) {
+export function ReviewPreview({ pages, languages }: { pages: PageView[]; languages: string[] }) {
   const [dark, setDark] = useState(false);
   const [lang, setLang] = useState(languages[0] ?? "en");
   const [start, setStart] = useState(0);
@@ -21,56 +20,54 @@ export function ReviewPreview({ pages, languages, samples }: { pages: { slug: st
   const shown = pages.slice(start, start + per);
   const seg = (on: boolean) => `inline-flex h-[30px] cursor-pointer items-center gap-1.5 rounded-[9px] border-0 px-[11px] text-[13px] ${on ? "bg-midnight font-bold text-white" : "bg-transparent font-semibold text-ink-4"}`;
   return (
-    <MarketPhones pickable={samples}>
-      <div className="market-board flex flex-col gap-3.5 rounded-2xl border border-line px-[18px] pt-4 pb-[18px]">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div role="group" aria-label="Light or dark" className="inline-flex gap-0.5 rounded-xl border border-line bg-white p-1">
-            <button type="button" aria-pressed={!dark} onClick={() => setDark(false)} className={seg(!dark)}>
-              <Icon name="light_mode" size={16} />
-              Light
-            </button>
-            <button type="button" aria-pressed={dark} onClick={() => setDark(true)} className={seg(dark)}>
-              <Icon name="dark_mode" size={16} />
-              Dark
-            </button>
-          </div>
-          <div className="flex items-center gap-2">
-            {languages.length > 1 ? (
-              <div role="group" aria-label="Language" className="inline-flex gap-0.5 rounded-xl border border-line bg-white p-1">
-                {languages.map((l) => (
-                  <button key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)} className={seg(lang === l)}>
-                    {l.toUpperCase()}
-                  </button>
-                ))}
-              </div>
-            ) : null}
-            <span className="text-[13px] text-muted">{pages.length === 1 ? "1 screen" : `${pages.length} screens`}</span>
-          </div>
+    <div className="market-board flex flex-col gap-3.5 rounded-2xl border border-line px-[18px] pt-4 pb-[18px]">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div role="group" aria-label="Light or dark" className="inline-flex gap-0.5 rounded-xl border border-line bg-white p-1">
+          <button type="button" aria-pressed={!dark} onClick={() => setDark(false)} className={seg(!dark)}>
+            <Icon name="light_mode" size={16} />
+            Light
+          </button>
+          <button type="button" aria-pressed={dark} onClick={() => setDark(true)} className={seg(dark)}>
+            <Icon name="dark_mode" size={16} />
+            Dark
+          </button>
         </div>
-        <div className="flex flex-wrap justify-center gap-3.5">
-          {shown.map((p) => (
-            <figure key={p.slug} className="m-0 flex flex-col items-center gap-1.5">
-              <TemplatePhone view={p.view} width={150} dark={dark} lang={lang} />
-              <figcaption className="max-w-[150px] truncate text-xs text-muted">{p.title}</figcaption>
-            </figure>
+        <div className="flex items-center gap-2">
+          {languages.length > 1 ? (
+            <div role="group" aria-label="Language" className="inline-flex gap-0.5 rounded-xl border border-line bg-white p-1">
+              {languages.map((l) => (
+                <button key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)} className={seg(lang === l)}>
+                  {l.toUpperCase()}
+                </button>
+              ))}
+            </div>
+          ) : null}
+          <span className="text-[13px] text-muted">{pages.length === 1 ? "1 screen" : `${pages.length} screens`}</span>
+        </div>
+      </div>
+      <div className="flex flex-wrap justify-center gap-3.5">
+        {shown.map((p) => (
+          <figure key={p.slug} className="m-0 flex flex-col items-center gap-1.5">
+            <TemplatePhone view={p.view} width={150} dark={dark} lang={lang} />
+            <figcaption className="max-w-[150px] truncate text-xs text-muted">{p.title}</figcaption>
+          </figure>
+        ))}
+      </div>
+      {pages.length > per ? (
+        <div className="flex items-center justify-center gap-1.5">
+          {Array.from({ length: Math.ceil(pages.length / per) }, (_, i) => (
+            <button
+              key={i}
+              type="button"
+              aria-label={`Screens ${i * per + 1} to ${Math.min(pages.length, (i + 1) * per)}`}
+              aria-pressed={start === i * per}
+              onClick={() => setStart(i * per)}
+              className={`h-1.5 cursor-pointer rounded-full border-0 p-0 ${start === i * per ? "w-[18px] bg-midnight" : "w-1.5 bg-line-strong"}`}
+            />
           ))}
         </div>
-        {pages.length > per ? (
-          <div className="flex items-center justify-center gap-1.5">
-            {Array.from({ length: Math.ceil(pages.length / per) }, (_, i) => (
-              <button
-                key={i}
-                type="button"
-                aria-label={`Screens ${i * per + 1} to ${Math.min(pages.length, (i + 1) * per)}`}
-                aria-pressed={start === i * per}
-                onClick={() => setStart(i * per)}
-                className={`h-1.5 cursor-pointer rounded-full border-0 p-0 ${start === i * per ? "w-[18px] bg-midnight" : "w-1.5 bg-line-strong"}`}
-              />
-            ))}
-          </div>
-        ) : null}
-      </div>
-    </MarketPhones>
+      ) : null}
+    </div>
   );
 }
 

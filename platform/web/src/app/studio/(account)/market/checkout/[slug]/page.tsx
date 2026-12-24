@@ -19,10 +19,10 @@ import { appProblem, chargeFor, CHECKOUT_MESSAGES, renewable } from "@/lib/studi
 import { CODE_PROBLEM_MESSAGES, couponProblem, normalizeCode, quotePlan } from "@/lib/studio-market/discounts";
 import type { MarketDiscount } from "@/lib/data/types";
 import { formatList } from "@/i18n";
+import { phonesFor } from "@/lib/studio-market/phones";
 import { formatUsd, ltr, offeredPlans, perMonthCents, periodEnd } from "@/lib/studio-market/plans";
 import { templateText } from "@/lib/studio-market/templates";
 import { templateKinds } from "@/lib/studio-market/kinds";
-import { sampleEntries } from "@/lib/studio/sample-entries";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await dashboardText()).t("studioMarket.checkoutTitle") };
@@ -156,8 +156,10 @@ export default async function CheckoutPage({ params, searchParams }: PageProps<"
   const renewApp = renew?.appId ? (context.apps.find((a) => a.id === renew.appId) ?? null) : null;
   const unavailable = !account || !chargeFor(plans[0]!.cents, account.provider, billing.egpPerUsd) ? CHECKOUT_MESSAGES.unavailable : null;
 
+  const cover = version ? coverView(template, version, lang) : null;
+  const phones = await phonesFor([{ views: [cover] }], now);
   return (
-    <MarketPhones pickable={{ items: {}, categories: {}, samples: sampleEntries(now) }}>
+    <MarketPhones phones={phones}>
       <div className="mk mk-page flex flex-col gap-6">
         <MarketHeader
           back={{ href: page, label: text.title }}
@@ -169,7 +171,7 @@ export default async function CheckoutPage({ params, searchParams }: PageProps<"
           slug={template.slug}
           title={text.title}
           designer={designer?.name ?? ""}
-          cover={version ? coverView(version.cover, version.languages, lang, text.title) : null}
+          cover={cover}
           plans={rows}
           apps={apps}
           initialPlan={initialPlan}

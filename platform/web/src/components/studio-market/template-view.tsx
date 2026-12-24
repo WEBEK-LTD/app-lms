@@ -12,7 +12,8 @@ import { btn } from "@/components/ui";
 import type { Pickable } from "@/lib/hosted/pages/pickable";
 import { initialFormState } from "@/lib/forms";
 import { keepChoice } from "@/lib/keep-choice";
-import type { CoverView } from "@/lib/studio-market/catalog";
+import type { CoverView, PageView } from "@/lib/studio-market/catalog";
+import type { PhonesData } from "@/lib/studio-market/phones";
 import { Board, WasPrice } from "./parts";
 import { MarketPhones, TemplatePhone } from "./phone";
 
@@ -23,24 +24,18 @@ import { MarketPhones, TemplatePhone } from "./phone";
  * the buyer's app's name, logo and entries. Then "Apply to my app".
  */
 
-export interface DemoPage {
-  slug: string;
-  title: string;
-  view: CoverView;
-}
-
 export interface MineApp {
   id: string;
   name: string;
   logoUrl: string | null;
-  /** The app's own entries for the lists (content kept in Yallapp); else the samples. */
+  /** The app's own entries for the lists (content kept in Yallapp); else the template's. */
   pickable: Pickable | null;
 }
 
 interface DemoState {
-  pages: DemoPage[];
+  pages: PageView[];
   languages: string[];
-  samples: Pickable;
+  phones: PhonesData;
   mine: MineApp[];
   open: (mode: { mine: string | null; page?: number }) => void;
   selectedApp: string | null;
@@ -58,19 +53,19 @@ function useDemo(): DemoState {
 const LANG_NAMES: Record<string, string> = { en: "EN", ar: "عربي", tr: "TR" }; // i18n-ok
 
 /** 295.7 The language the phones open in: the reader's where the template has it (as its cards are drawn), else its first. */
-function phoneLang(pages: DemoPage[], languages: string[]): string {
+function phoneLang(pages: PageView[], languages: string[]): string {
   const own = pages[0]?.view.lang;
   return own && languages.includes(own) ? own : (languages[0] ?? "en");
 }
 
-/** `startMine` (106.13, from the website's "Preview it on my app first"): the demo opens with the buyer's first app that fits. */
-export function TemplateDemo({ pages, languages, samples, mine, startOpen, startMine = false, title, children }: { pages: DemoPage[]; languages: string[]; samples: Pickable; mine: MineApp[]; startOpen: boolean; startMine?: boolean; title: string; children: ReactNode }) {
+/** `phones`: what the pages show in every language they are in, and the page's other templates (lib/studio-market/phones.ts). `startMine` (106.13, from the website's "Preview it on my app first"): the demo opens with the buyer's first app that fits. */
+export function TemplateDemo({ pages, languages, phones, mine, startOpen, startMine = false, title, children }: { pages: PageView[]; languages: string[]; phones: PhonesData; mine: MineApp[]; startOpen: boolean; startMine?: boolean; title: string; children: ReactNode }) {
   const [open, setOpen] = useState<{ mine: string | null; page: number } | null>(startOpen ? { mine: startMine ? (mine[0]?.id ?? null) : null, page: 0 } : null);
   const [selectedApp, selectApp] = useState<string | null>(mine[0]?.id ?? null);
-  const value = useMemo<DemoState>(() => ({ pages, languages, samples, mine, open: (mode) => setOpen({ mine: mode.mine, page: mode.page ?? 0 }), selectedApp, selectApp }), [pages, languages, samples, mine, selectedApp]);
+  const value = useMemo<DemoState>(() => ({ pages, languages, phones, mine, open: (mode) => setOpen({ mine: mode.mine, page: mode.page ?? 0 }), selectedApp, selectApp }), [pages, languages, phones, mine, selectedApp]);
   return (
     <Context.Provider value={value}>
-      <MarketPhones pickable={samples}>{children}</MarketPhones>
+      <MarketPhones phones={phones}>{children}</MarketPhones>
       {open ? <DemoDialog title={title} start={open.page} mine={mine.find((m) => m.id === open.mine) ?? null} onClose={() => setOpen(null)} /> : null}
     </Context.Provider>
   );
@@ -199,7 +194,7 @@ export function DemoButton({ className = "" }: { className?: string }) {
 /** Every page in a large phone, one at a time, with the list of pages. */
 function DemoDialog({ title, start, mine, onClose }: { title: string; start: number; mine: MineApp | null; onClose: () => void }) {
   const t = useDashT();
-  const { pages, languages, samples } = useDemo();
+  const { pages, languages, phones } = useDemo();
   const [index, setIndex] = useState(Math.min(start, pages.length - 1));
   const [dark, setDark] = useState(false);
   const [lang, setLang] = useState(() => phoneLang(pages, languages));
@@ -220,7 +215,7 @@ function DemoDialog({ title, start, mine, onClose }: { title: string; start: num
     };
   }, [onClose, pages.length]);
   const view = useCallback(
-    (p: DemoPage): CoverView => (mine ? { ...p.view, look: { ...p.view.look, name: mine.name, logoUrl: mine.logoUrl } } : p.view),
+    (p: PageView): CoverView => (mine ? { ...p.view, look: { ...p.view.look, name: mine.name, logoUrl: mine.logoUrl } } : p.view),
     [mine],
   );
   if (!page) return null;
@@ -261,7 +256,7 @@ function DemoDialog({ title, start, mine, onClose }: { title: string; start: num
               ))}
             </ul>
           </nav>
-          <MarketPhones pickable={mine?.pickable ? { ...mine.pickable, samples: samples.samples } : samples}>
+          <MarketPhones phones={phones} own={mine?.pickable}>
             <Board className="flex flex-col items-center gap-4 px-4 py-6">
               <TemplatePhone view={view(page)} width={300} dark={dark} lang={lang} scroll />
               <div className="flex items-center gap-3">
