@@ -1,0 +1,281 @@
+{
+ "en": {
+  "items": {
+   "products": [
+    {"id":"714","title":"Ofuq 16 Pro","imageUrl":"/computers-photos/lap-chart.jpg","price":"SAR 6,990 – SAR 8,190","subtitle":"1 TB SSD · 32 GB DDR5 · 16″ 2.5K IPS","specs":[{"key":"cpu","label":"Processor","value":"N9 · 16 cores, up to 5.4 GHz"},{"key":"gpu","label":"Graphics","value":"GX 470 · 12 GB"},{"key":"ram","label":"Memory","value":"32 GB DDR5"},{"key":"storage","label":"Storage","value":"1 TB SSD"},{"key":"screen","label":"Screen","value":"16″ 2.5K IPS"},{"key":"refresh","label":"Refresh rate","value":"165 Hz"},{"key":"battery","label":"Battery","value":"90 Wh · up to 9 hours"},{"key":"weight","label":"Weight","value":"2.3 kg"},{"key":"os","label":"System","value":"Windows 11"},{"key":"warranty","label":"Warranty","value":"3 years, Nawah service"}]},
+    {"id":"713","title":"Vanta Blade 15","imageUrl":"/computers-photos/lap-glow.jpg","price":"SAR 6,290 – SAR 6,890","subtitle":"512 GB SSD · 16 GB DDR5 · 15.6″ FHD IPS","specs":[{"key":"cpu","label":"Processor","value":"N7 · 12 cores, up to 5.0 GHz"},{"key":"gpu","label":"Graphics","value":"GX 450 · 8 GB"},{"key":"ram","label":"Memory","value":"16 GB DDR5"},{"key":"storage","label":"Storage","value":"512 GB SSD"},{"key":"screen","label":"Screen","value":"15.6″ FHD IPS"},{"key":"refresh","label":"Refresh rate","value":"240 Hz"},{"key":"battery","label":"Battery","value":"80 Wh · up to 7 hours"},{"key":"weight","label":"Weight","value":"2.0 kg"},{"key":"os","label":"System","value":"Windows 11"},{"key":"warranty","label":"Warranty","value":"3 years, Nawah service"}]},
+    {"id":"712","title":"Kestrel GX 17","imageUrl":"/computers-photos/lap-desk-dark.jpg","price":"SAR 8,990","subtitle":"2 TB SSD · 32 GB DDR5 · 17.3″ QHD IPS"},
+    {"id":"711","title":"Ofuq 14 Air","imageUrl":"/computers-photos/lap-plant.jpg","price":"SAR 4,899 – SAR 5,499","subtitle":"512 GB SSD · 16 GB LPDDR5 · 14″ 2.8K OLED"},
+    {"id":"710","title":"Lumen Slate 13","imageUrl":"/computers-photos/lap-top.jpg","price":"SAR 3,990","subtitle":"512 GB SSD · 16 GB LPDDR5 · 13.3″ FHD IPS"},
+    {"id":"709","title":"Orbit Book 14","imageUrl":"/computers-photos/lap-wood.jpg","price":"SAR 3,190","subtitle":"512 GB SSD · 16 GB DDR5 · 14″ FHD IPS","sale":{"was":"SAR 3,490","now":"SAR 3,190","percentOff":9}},
+    {"id":"708","title":"Nawah Studio 16","imageUrl":"/computers-photos/lap-code.jpg","price":"SAR 7,299 – SAR 8,499","subtitle":"1 TB SSD · 32 GB DDR5 · 16″ 3.2K mini-LED, 100% DCI…"},
+    {"id":"705","title":"Nawah Arena 1440p build","imageUrl":"/computers-photos/setup-purple.jpg","price":"SAR 6,490 – SAR 7,590","subtitle":"2 TB NVMe · 32 GB DDR5 · N7 · 12 cores"},
+    {"id":"703","title":"Nawah Apex 4K build","imageUrl":"/computers-photos/desk-terrarium.jpg","price":"SAR 9,890","subtitle":"4 TB NVMe · 64 GB DDR5 · K9 · 16 cores"},
+    {"id":"702","title":"Nawah Studio workstation","imageUrl":"/computers-photos/desk-coder.jpg","price":"SAR 8,490 – SAR 9,590","subtitle":"2 TB NVMe + 4 TB HDD · 64 GB DDR5 · K9 · 16 cores"},
+    {"id":"701","title":"Lumen 27″ 5K Studio","imageUrl":"/computers-photos/monitor-studio.jpg","price":"SAR 5,990","subtitle":"27″ 5K IPS, 600 nits · 60 Hz · USB-C 96 W, DisplayPort, HD…"},
+    {"id":"700","title":"Vanta 32″ curved 165 Hz","imageUrl":"/computers-photos/desk-mouse.jpg","price":"SAR 2,190","subtitle":"32″ QHD VA, curved 1000R · 165 Hz · DisplayPort, 2 × HDMI","sale":{"was":"SAR 2,490","now":"SAR 2,190","percentOff":12}},
+    {"id":"698","title":"Nawah N7 12-core processor","imageUrl":"/computers-photos/socket-gold.jpg","price":"SAR 1,690","subtitle":"12 cores · 24 threads, up t… · AM-X · DDR5"},
+    {"id":"697","title":"Nawah N5 8-core processor","imageUrl":"/computers-photos/socket-blue.jpg","price":"SAR 899","subtitle":"8 cores · 16 threads, up to… · AM-X · DDR5","sale":{"was":"SAR 1,050","now":"SAR 899","percentOff":14}},
+    {"id":"692","title":"Nawah Swift 32 GB DDR5-6000 kit","imageUrl":"/computers-photos/ram-dark.jpg","price":"SAR 549","subtitle":"32 GB (2 × 16 GB) · DDR5","sale":{"was":"SAR 720","now":"SAR 549","percentOff":24}},
+    {"id":"690","title":"Flux 16 GB DDR5-5600 laptop memory","imageUrl":"/computers-photos/ram-studio.jpg","price":"SAR 279","subtitle":"16 GB · DDR5 SO-DIMM","sale":{"was":"SAR 349","now":"SAR 279","percentOff":20}},
+    {"id":"687","title":"Archive 2 TB portable SSD","imageUrl":"/computers-photos/ssd-kit.jpg","price":"SAR 639.20","subtitle":"2 TB · USB-C 10 Gbps · 58 g","sale":{"was":"SAR 799","now":"SAR 639.20","percentOff":20}},
+    {"id":"685","title":"Orbit pocket drive set","imageUrl":"/computers-photos/usb-kit.jpg","price":"SAR 189","subtitle":"256 GB drive + 128 GB card · USB-A and USB-C"},
+    {"id":"684","title":"Tayyar Pro air cooler","imageUrl":"/computers-photos/cooler.jpg","price":"SAR 303.20","subtitle":"AM-X, LG-18","sale":{"was":"SAR 379","now":"SAR 303.20","percentOff":20}},
+    {"id":"674","title":"Orbit Ergo mouse","imageUrl":"/computers-photos/desk-mouse.jpg","price":"SAR 249","subtitle":"Up to 70 days · USB-C · Bluetooth"},
+    {"id":"673","title":"Orbit Studio headset","imageUrl":"/computers-photos/hp-side.jpg","price":"SAR 279.20","subtitle":"3.5 mm · detachable cable · 260 g","sale":{"was":"SAR 349","now":"SAR 279.20","percentOff":20}},
+    {"id":"669","title":"Madar pro controller","imageUrl":"/computers-photos/pad-white.jpg","price":"SAR 289","subtitle":"Up to 40 hours · Wireless · USB-C","sale":{"was":"SAR 340","now":"SAR 289","percentOff":15}}
+   ]
+  },
+  "lists": {
+   "products|featured|popular": ["714","711","708","705","701","698"],
+   "products|price_asc": ["685","674","690","669"],
+   "products": ["714","713","712","711","710","709"],
+   "products|price_desc": ["703","712","702","708","714"],
+   "products|featured": ["714","711","708","705","701","698"],
+   "products|popular": ["714","713","712","711","710","709"],
+   "products|sale|popular": ["714","709","700","697"]
+  },
+  "categories": {
+   "products": [
+    {"id":"639","name":"Laptops","image_url":"/computers-photos/lap-plant.jpg"},
+    {"id":"640","name":"Gaming laptops","parent_id":"639","image_url":"/computers-photos/lap-chart.jpg"},
+    {"id":"641","name":"Thin & light","parent_id":"639","image_url":"/computers-photos/lap-plant.jpg"},
+    {"id":"642","name":"Creator laptops","parent_id":"639","image_url":"/computers-photos/lap-code.jpg"},
+    {"id":"643","name":"Desktops & builds","image_url":"/computers-photos/desk-coder.jpg"},
+    {"id":"644","name":"Gaming builds","parent_id":"643","image_url":"/computers-photos/setup-purple.jpg"},
+    {"id":"645","name":"Workstations","parent_id":"643","image_url":"/computers-photos/desk-coder.jpg"},
+    {"id":"646","name":"Monitors","image_url":"/computers-photos/monitor-studio.jpg"},
+    {"id":"647","name":"Gaming monitors","parent_id":"646","image_url":"/computers-photos/desk-mouse.jpg"},
+    {"id":"648","name":"Design monitors","parent_id":"646","image_url":"/computers-photos/monitor-studio.jpg"},
+    {"id":"649","name":"PC parts","image_url":"/computers-photos/mb-cpu.jpg"},
+    {"id":"650","name":"Processors","parent_id":"649","image_url":"/computers-photos/socket-gold.jpg"},
+    {"id":"651","name":"Motherboards","parent_id":"649","image_url":"/computers-photos/mb-cpu.jpg"},
+    {"id":"652","name":"Memory","parent_id":"649","image_url":"/computers-photos/ram-dark.jpg"},
+    {"id":"653","name":"Graphics cards","parent_id":"649","image_url":"/computers-photos/heatsink-purple.jpg"},
+    {"id":"654","name":"Storage","parent_id":"649","image_url":"/computers-photos/ssd-kit.jpg"},
+    {"id":"655","name":"Coolers","parent_id":"649","image_url":"/computers-photos/cooler.jpg"},
+    {"id":"656","name":"Power supplies","parent_id":"649","image_url":"/computers-photos/server.jpg"},
+    {"id":"657","name":"Cases","parent_id":"649","image_url":"/computers-photos/usb-ports.jpg"},
+    {"id":"658","name":"Keyboards & mice","image_url":"/computers-photos/desk-mouse.jpg"},
+    {"id":"659","name":"Keyboards","parent_id":"658","image_url":"/computers-photos/kb-rgb.jpg"},
+    {"id":"660","name":"Mice","parent_id":"658","image_url":"/computers-photos/desk-mouse.jpg"},
+    {"id":"661","name":"Audio & streaming","image_url":"/computers-photos/mic-studio.jpg"},
+    {"id":"662","name":"Headsets","parent_id":"661","image_url":"/computers-photos/hp-side.jpg"},
+    {"id":"663","name":"Microphones","parent_id":"661","image_url":"/computers-photos/mic-studio.jpg"},
+    {"id":"664","name":"Gaming gear","image_url":"/computers-photos/arcade.jpg"},
+    {"id":"665","name":"Controllers","parent_id":"664","image_url":"/computers-photos/pad-white.jpg"},
+    {"id":"666","name":"Arcade sticks","parent_id":"664","image_url":"/computers-photos/arcade.jpg"}
+   ]
+  },
+  "sales": [{"id":11,"title":"Hour deals","percentOff":20,"remaining":11,"total":40,"productIds":[692,687,684,673]}],
+  "coupons": [{"code":"NAWAH10","percentOff":10}],
+  "listingFilter": {"name":"Memory","values":[{"label":"32 GB"},{"label":"64 GB"},{"label":"16 GB"}]},
+  "pcBuilder": {"parts":["cpu","board","ram","gpu","storage","cooler","psu","case"]},
+  "specCounts": {
+   "gpu": [
+    ["GX 470 · 12 GB",4],
+    ["GX 450 · 8 GB",3],
+    ["GX 490 · 16 GB",2],
+    ["Integrated Arc graphics",2],
+    ["Integrated graphics",2],
+    ["GX 470 · 12 GB GDDR6X",1]
+   ],
+   "ram": [["32 GB DDR5",5],["16 GB DDR5",3],["16 GB LPDDR5",3],["64 GB DDR5",2],["32 GB (2 × 16 GB)",2],["16 GB",1]],
+   "cpu": [
+    ["N9 · 16 cores, up to 5.4 GHz",2],
+    ["N7 · 12 cores, up to 5.0 GHz",2],
+    ["K9 · 16 cores",2],
+    ["K9 · 16 cores, up to 5.6 GHz",1],
+    ["N5 · 8 cores, up to 4.9 GHz",1],
+    ["N5 · 8 cores, up to 4.6 GHz",1]
+   ],
+   "storage": [["1 TB SSD",4],["512 GB SSD",4],["2 TB SSD",1],["2 TB NVMe",1],["1 TB NVMe",1],["4 TB NVMe",1]]
+  }
+ },
+ "ar": {
+  "items": {
+   "products": [
+    {"id":"714","title":"حاسوب محمول Ofuq 16 Pro","imageUrl":"/computers-photos/lap-chart.jpg","price":"SAR 6,990 – SAR 8,190","subtitle":"1 TB SSD · 32 GB DDR5 · 16″ 2.5K IPS","specs":[{"key":"cpu","label":"المعالج","value":"N9 · 16 نواة، حتى 5.4 GHz"},{"key":"gpu","label":"كرت الشاشة","value":"GX 470 · 12 GB"},{"key":"ram","label":"الذاكرة","value":"32 GB DDR5"},{"key":"storage","label":"السعة","value":"1 TB SSD"},{"key":"screen","label":"الشاشة","value":"16″ 2.5K IPS"},{"key":"refresh","label":"معدل التحديث","value":"165 Hz"},{"key":"battery","label":"البطارية","value":"90 Wh · حتى 9 ساعات"},{"key":"weight","label":"الوزن","value":"2.3 kg"},{"key":"os","label":"النظام","value":"Windows 11"},{"key":"warranty","label":"الضمان","value":"3 سنوات، خدمة Nawah"}]},
+    {"id":"713","title":"حاسوب ألعاب محمول Vanta Blade 15","imageUrl":"/computers-photos/lap-glow.jpg","price":"SAR 6,290 – SAR 6,890","subtitle":"512 GB SSD · 16 GB DDR5 · 15.6″ FHD IPS","specs":[{"key":"cpu","label":"المعالج","value":"N7 · 12 نواة، حتى 5.0 GHz"},{"key":"gpu","label":"كرت الشاشة","value":"GX 450 · 8 GB"},{"key":"ram","label":"الذاكرة","value":"16 GB DDR5"},{"key":"storage","label":"السعة","value":"512 GB SSD"},{"key":"screen","label":"الشاشة","value":"15.6″ FHD IPS"},{"key":"refresh","label":"معدل التحديث","value":"240 Hz"},{"key":"battery","label":"البطارية","value":"80 Wh · حتى 7 ساعات"},{"key":"weight","label":"الوزن","value":"2.0 kg"},{"key":"os","label":"النظام","value":"Windows 11"},{"key":"warranty","label":"الضمان","value":"3 سنوات، خدمة Nawah"}]},
+    {"id":"712","title":"حاسوب ألعاب محمول Kestrel GX 17","imageUrl":"/computers-photos/lap-desk-dark.jpg","price":"SAR 8,990","subtitle":"2 TB SSD · 32 GB DDR5 · 17.3″ QHD IPS"},
+    {"id":"711","title":"حاسوب محمول Ofuq 14 Air","imageUrl":"/computers-photos/lap-plant.jpg","price":"SAR 4,899 – SAR 5,499","subtitle":"512 GB SSD · 16 GB LPDDR5 · 14″ 2.8K OLED"},
+    {"id":"710","title":"حاسوب محمول Lumen Slate 13","imageUrl":"/computers-photos/lap-top.jpg","price":"SAR 3,990","subtitle":"512 GB SSD · 16 GB LPDDR5 · 13.3″ FHD IPS"},
+    {"id":"709","title":"حاسوب محمول Orbit Book 14","imageUrl":"/computers-photos/lap-wood.jpg","price":"SAR 3,190","subtitle":"512 GB SSD · 16 GB DDR5 · 14″ FHD IPS","sale":{"was":"SAR 3,490","now":"SAR 3,190","percentOff":9}},
+    {"id":"708","title":"حاسوب Nawah Studio 16 للمبدعين","imageUrl":"/computers-photos/lap-code.jpg","price":"SAR 7,299 – SAR 8,499","subtitle":"1 TB SSD · 32 GB DDR5 · 16″ 3.2K mini-LED، 100% DCI…"},
+    {"id":"705","title":"تجميعة Nawah Arena بدقة 1440p","imageUrl":"/computers-photos/setup-purple.jpg","price":"SAR 6,490 – SAR 7,590","subtitle":"2 TB NVMe · 32 GB DDR5 · N7 · 12 نواة"},
+    {"id":"703","title":"تجميعة Nawah Apex بدقة 4K","imageUrl":"/computers-photos/desk-terrarium.jpg","price":"SAR 9,890","subtitle":"4 TB NVMe · 64 GB DDR5 · K9 · 16 نواة"},
+    {"id":"702","title":"محطة عمل Nawah Studio","imageUrl":"/computers-photos/desk-coder.jpg","price":"SAR 8,490 – SAR 9,590","subtitle":"2 TB NVMe + 4 TB HDD · 64 GB DDR5 · K9 · 16 نواة"},
+    {"id":"701","title":"شاشة Lumen Studio مقاس 27″ بدقة 5K","imageUrl":"/computers-photos/monitor-studio.jpg","price":"SAR 5,990","subtitle":"27″ 5K IPS, 600 nits · 60 Hz · USB-C 96 W، DisplayPort، HD…"},
+    {"id":"700","title":"شاشة Vanta منحنية مقاس 32″ بتردد 165 هرتز","imageUrl":"/computers-photos/desk-mouse.jpg","price":"SAR 2,190","subtitle":"32″ QHD VA، منحنية 1000R · 165 Hz · DisplayPort، 2 × HDMI","sale":{"was":"SAR 2,490","now":"SAR 2,190","percentOff":12}},
+    {"id":"698","title":"معالج Nawah N7 بـ12 نواة","imageUrl":"/computers-photos/socket-gold.jpg","price":"SAR 1,690","subtitle":"12 نواة · 24 مسارًا، حتى 5.… · AM-X · DDR5"},
+    {"id":"697","title":"معالج Nawah N5 بـ8 أنوية","imageUrl":"/computers-photos/socket-blue.jpg","price":"SAR 899","subtitle":"8 أنوية · 16 مسارًا، حتى 4.… · AM-X · DDR5","sale":{"was":"SAR 1,050","now":"SAR 899","percentOff":14}},
+    {"id":"692","title":"طقم ذاكرة Nawah Swift سعة 32 غيغابايت DDR5-6000","imageUrl":"/computers-photos/ram-dark.jpg","price":"SAR 549","subtitle":"32 GB (2 × 16 GB) · DDR5","sale":{"was":"SAR 720","now":"SAR 549","percentOff":24}},
+    {"id":"690","title":"ذاكرة Flux للحواسيب المحمولة سعة 16 غيغابايت DDR5-5600","imageUrl":"/computers-photos/ram-studio.jpg","price":"SAR 279","subtitle":"16 GB · DDR5 SO-DIMM","sale":{"was":"SAR 349","now":"SAR 279","percentOff":20}},
+    {"id":"687","title":"قرص Archive SSD محمول سعة 2 تيرابايت","imageUrl":"/computers-photos/ssd-kit.jpg","price":"SAR 639.20","subtitle":"2 TB · USB-C 10 Gbps · 58 g","sale":{"was":"SAR 799","now":"SAR 639.20","percentOff":20}},
+    {"id":"685","title":"طقم وحدات تخزين Orbit للجيب","imageUrl":"/computers-photos/usb-kit.jpg","price":"SAR 189","subtitle":"قرص 256 GB + بطاقة 128 GB · USB-A وUSB-C"},
+    {"id":"684","title":"مبرّد هواء Tayyar Pro","imageUrl":"/computers-photos/cooler.jpg","price":"SAR 303.20","subtitle":"AM-X, LG-18","sale":{"was":"SAR 379","now":"SAR 303.20","percentOff":20}},
+    {"id":"674","title":"فأرة Orbit Ergo","imageUrl":"/computers-photos/desk-mouse.jpg","price":"SAR 249","subtitle":"حتى 70 يومًا · USB-C · Bluetooth"},
+    {"id":"673","title":"سماعة رأس Orbit Studio","imageUrl":"/computers-photos/hp-side.jpg","price":"SAR 279.20","subtitle":"3.5 mm · كابل قابل للفصل · 260 g","sale":{"was":"SAR 349","now":"SAR 279.20","percentOff":20}},
+    {"id":"669","title":"ذراع تحكم Madar للمحترفين","imageUrl":"/computers-photos/pad-white.jpg","price":"SAR 289","subtitle":"حتى 40 ساعة · لاسلكي · USB-C","sale":{"was":"SAR 340","now":"SAR 289","percentOff":15}}
+   ]
+  },
+  "lists": {
+   "products|featured|popular": ["714","711","708","705","701","698"],
+   "products|price_asc": ["685","674","690","669"],
+   "products": ["714","713","712","711","710","709"],
+   "products|price_desc": ["703","712","702","708","714"],
+   "products|featured": ["714","711","708","705","701","698"],
+   "products|popular": ["714","713","712","711","710","709"],
+   "products|sale|popular": ["714","709","700","697"]
+  },
+  "categories": {
+   "products": [
+    {"id":"639","name":"اللابتوبات","image_url":"/computers-photos/lap-plant.jpg"},
+    {"id":"640","name":"لابتوبات ألعاب","parent_id":"639","image_url":"/computers-photos/lap-chart.jpg"},
+    {"id":"641","name":"نحيفة وخفيفة","parent_id":"639","image_url":"/computers-photos/lap-plant.jpg"},
+    {"id":"642","name":"لابتوبات للمبدعين","parent_id":"639","image_url":"/computers-photos/lap-code.jpg"},
+    {"id":"643","name":"أجهزة مكتبية وتجميعات","image_url":"/computers-photos/desk-coder.jpg"},
+    {"id":"644","name":"تجميعات ألعاب","parent_id":"643","image_url":"/computers-photos/setup-purple.jpg"},
+    {"id":"645","name":"محطات إبداع","parent_id":"643","image_url":"/computers-photos/desk-coder.jpg"},
+    {"id":"646","name":"الشاشات","image_url":"/computers-photos/monitor-studio.jpg"},
+    {"id":"647","name":"شاشات ألعاب","parent_id":"646","image_url":"/computers-photos/desk-mouse.jpg"},
+    {"id":"648","name":"شاشات للتصميم","parent_id":"646","image_url":"/computers-photos/monitor-studio.jpg"},
+    {"id":"649","name":"القطع والمكونات","image_url":"/computers-photos/mb-cpu.jpg"},
+    {"id":"650","name":"المعالجات","parent_id":"649","image_url":"/computers-photos/socket-gold.jpg"},
+    {"id":"651","name":"اللوحات الأم","parent_id":"649","image_url":"/computers-photos/mb-cpu.jpg"},
+    {"id":"652","name":"الذاكرة","parent_id":"649","image_url":"/computers-photos/ram-dark.jpg"},
+    {"id":"653","name":"كروت الشاشة","parent_id":"649","image_url":"/computers-photos/heatsink-purple.jpg"},
+    {"id":"654","name":"التخزين","parent_id":"649","image_url":"/computers-photos/ssd-kit.jpg"},
+    {"id":"655","name":"التبريد","parent_id":"649","image_url":"/computers-photos/cooler.jpg"},
+    {"id":"656","name":"مزوّدات الطاقة","parent_id":"649","image_url":"/computers-photos/server.jpg"},
+    {"id":"657","name":"الصناديق","parent_id":"649","image_url":"/computers-photos/usb-ports.jpg"},
+    {"id":"658","name":"الكيبورد والماوس","image_url":"/computers-photos/desk-mouse.jpg"},
+    {"id":"659","name":"كيبوردات","parent_id":"658","image_url":"/computers-photos/kb-rgb.jpg"},
+    {"id":"660","name":"ماوس","parent_id":"658","image_url":"/computers-photos/desk-mouse.jpg"},
+    {"id":"661","name":"السماعات والبث","image_url":"/computers-photos/mic-studio.jpg"},
+    {"id":"662","name":"سماعات","parent_id":"661","image_url":"/computers-photos/hp-side.jpg"},
+    {"id":"663","name":"مايكات","parent_id":"661","image_url":"/computers-photos/mic-studio.jpg"},
+    {"id":"664","name":"عالم الألعاب","image_url":"/computers-photos/arcade.jpg"},
+    {"id":"665","name":"أذرع التحكم","parent_id":"664","image_url":"/computers-photos/pad-white.jpg"},
+    {"id":"666","name":"أذرع آركيد","parent_id":"664","image_url":"/computers-photos/arcade.jpg"}
+   ]
+  },
+  "sales": [{"id":11,"title":"صفقات الساعة","percentOff":20,"remaining":11,"total":40,"productIds":[692,687,684,673]}],
+  "coupons": [{"code":"NAWAH10","percentOff":10}],
+  "listingFilter": {"name":"الذاكرة","values":[{"label":"32 GB"},{"label":"64 GB"},{"label":"16 GB"}]},
+  "pcBuilder": {"parts":["cpu","board","ram","gpu","storage","cooler","psu","case"]},
+  "specCounts": {
+   "gpu": [
+    ["GX 470 · 12 GB",4],
+    ["GX 450 · 8 GB",3],
+    ["GX 490 · 16 GB",2],
+    ["رسوميات Arc مدمجة",2],
+    ["رسوميات مدمجة",2],
+    ["GX 470 · 12 GB GDDR6X",1]
+   ],
+   "ram": [["32 GB DDR5",5],["16 GB DDR5",3],["16 GB LPDDR5",3],["64 GB DDR5",2],["32 GB (2 × 16 GB)",2],["16 GB",1]],
+   "cpu": [
+    ["N9 · 16 نواة، حتى 5.4 GHz",2],
+    ["N7 · 12 نواة، حتى 5.0 GHz",2],
+    ["K9 · 16 نواة",2],
+    ["K9 · 16 نواة، حتى 5.6 GHz",1],
+    ["N5 · 8 أنوية، حتى 4.9 GHz",1],
+    ["N5 · 8 أنوية، حتى 4.6 GHz",1]
+   ],
+   "storage": [["1 TB SSD",4],["512 GB SSD",4],["2 TB SSD",1],["2 TB NVMe",1],["1 TB NVMe",1],["4 TB NVMe",1]]
+  }
+ },
+ "tr": {
+  "items": {
+   "products": [
+    {"id":"714","title":"Ofuq 16 Pro dizüstü","imageUrl":"/computers-photos/lap-chart.jpg","price":"SAR 6,990 – SAR 8,190","subtitle":"1 TB SSD · 32 GB DDR5 · 16″ 2.5K IPS","specs":[{"key":"cpu","label":"İşlemci","value":"N9 · 16 çekirdek, 5,4 GHz'e kadar"},{"key":"gpu","label":"Ekran kartı","value":"GX 470 · 12 GB"},{"key":"ram","label":"Bellek","value":"32 GB DDR5"},{"key":"storage","label":"Depolama","value":"1 TB SSD"},{"key":"screen","label":"Ekran","value":"16″ 2.5K IPS"},{"key":"refresh","label":"Yenileme hızı","value":"165 Hz"},{"key":"battery","label":"Batarya","value":"90 Wh · 9 saate kadar"},{"key":"weight","label":"Ağırlık","value":"2.3 kg"},{"key":"os","label":"İşletim sistemi","value":"Windows 11"},{"key":"warranty","label":"Garanti","value":"3 yıl, Nawah servisi"}]},
+    {"id":"713","title":"Vanta Blade 15 oyun dizüstüsü","imageUrl":"/computers-photos/lap-glow.jpg","price":"SAR 6,290 – SAR 6,890","subtitle":"512 GB SSD · 16 GB DDR5 · 15.6″ FHD IPS","specs":[{"key":"cpu","label":"İşlemci","value":"N7 · 12 çekirdek, 5,0 GHz'e kadar"},{"key":"gpu","label":"Ekran kartı","value":"GX 450 · 8 GB"},{"key":"ram","label":"Bellek","value":"16 GB DDR5"},{"key":"storage","label":"Depolama","value":"512 GB SSD"},{"key":"screen","label":"Ekran","value":"15.6″ FHD IPS"},{"key":"refresh","label":"Yenileme hızı","value":"240 Hz"},{"key":"battery","label":"Batarya","value":"80 Wh · 7 saate kadar"},{"key":"weight","label":"Ağırlık","value":"2.0 kg"},{"key":"os","label":"İşletim sistemi","value":"Windows 11"},{"key":"warranty","label":"Garanti","value":"3 yıl, Nawah servisi"}]},
+    {"id":"712","title":"Kestrel GX 17 oyun dizüstüsü","imageUrl":"/computers-photos/lap-desk-dark.jpg","price":"SAR 8,990","subtitle":"2 TB SSD · 32 GB DDR5 · 17.3″ QHD IPS"},
+    {"id":"711","title":"Ofuq 14 Air dizüstü","imageUrl":"/computers-photos/lap-plant.jpg","price":"SAR 4,899 – SAR 5,499","subtitle":"512 GB SSD · 16 GB LPDDR5 · 14″ 2.8K OLED"},
+    {"id":"710","title":"Lumen Slate 13 dizüstü","imageUrl":"/computers-photos/lap-top.jpg","price":"SAR 3,990","subtitle":"512 GB SSD · 16 GB LPDDR5 · 13.3″ FHD IPS"},
+    {"id":"709","title":"Orbit Book 14 dizüstü","imageUrl":"/computers-photos/lap-wood.jpg","price":"SAR 3,190","subtitle":"512 GB SSD · 16 GB DDR5 · 14″ FHD IPS","sale":{"was":"SAR 3,490","now":"SAR 3,190","percentOff":9}},
+    {"id":"708","title":"Nawah Studio 16 dizüstü","imageUrl":"/computers-photos/lap-code.jpg","price":"SAR 7,299 – SAR 8,499","subtitle":"1 TB SSD · 32 GB DDR5 · 16″ 3,2K mini-LED, %100 DCI…"},
+    {"id":"705","title":"Nawah Arena 1440p sistem","imageUrl":"/computers-photos/setup-purple.jpg","price":"SAR 6,490 – SAR 7,590","subtitle":"2 TB NVMe · 32 GB DDR5 · N7 · 12 çekirdek"},
+    {"id":"703","title":"Nawah Apex 4K sistem","imageUrl":"/computers-photos/desk-terrarium.jpg","price":"SAR 9,890","subtitle":"4 TB NVMe · 64 GB DDR5 · K9 · 16 çekirdek"},
+    {"id":"702","title":"Nawah Studio iş istasyonu","imageUrl":"/computers-photos/desk-coder.jpg","price":"SAR 8,490 – SAR 9,590","subtitle":"2 TB NVMe + 4 TB HDD · 64 GB DDR5 · K9 · 16 çekirdek"},
+    {"id":"701","title":"Lumen 27″ 5K Studio monitör","imageUrl":"/computers-photos/monitor-studio.jpg","price":"SAR 5,990","subtitle":"27″ 5K IPS, 600 nits · 60 Hz · USB-C 96 W, DisplayPort, HD…"},
+    {"id":"700","title":"Vanta 32″ kavisli 165 Hz monitör","imageUrl":"/computers-photos/desk-mouse.jpg","price":"SAR 2,190","subtitle":"32″ QHD VA, 1000R kavisli · 165 Hz · DisplayPort, 2 × HDMI","sale":{"was":"SAR 2,490","now":"SAR 2,190","percentOff":12}},
+    {"id":"698","title":"Nawah N7 12 çekirdekli işlemci","imageUrl":"/computers-photos/socket-gold.jpg","price":"SAR 1,690","subtitle":"12 çekirdek · 24 iş parçacı… · AM-X · DDR5"},
+    {"id":"697","title":"Nawah N5 8 çekirdekli işlemci","imageUrl":"/computers-photos/socket-blue.jpg","price":"SAR 899","subtitle":"8 çekirdek · 16 iş parçacığ… · AM-X · DDR5","sale":{"was":"SAR 1,050","now":"SAR 899","percentOff":14}},
+    {"id":"692","title":"Nawah Swift 32 GB DDR5-6000 bellek kiti","imageUrl":"/computers-photos/ram-dark.jpg","price":"SAR 549","subtitle":"32 GB (2 × 16 GB) · DDR5","sale":{"was":"SAR 720","now":"SAR 549","percentOff":24}},
+    {"id":"690","title":"Flux 16 GB DDR5-5600 dizüstü belleği","imageUrl":"/computers-photos/ram-studio.jpg","price":"SAR 279","subtitle":"16 GB · DDR5 SO-DIMM","sale":{"was":"SAR 349","now":"SAR 279","percentOff":20}},
+    {"id":"687","title":"Archive 2 TB taşınabilir SSD","imageUrl":"/computers-photos/ssd-kit.jpg","price":"SAR 639.20","subtitle":"2 TB · USB-C 10 Gbps · 58 g","sale":{"was":"SAR 799","now":"SAR 639.20","percentOff":20}},
+    {"id":"685","title":"Orbit cep sürücü seti","imageUrl":"/computers-photos/usb-kit.jpg","price":"SAR 189","subtitle":"256 GB sürücü + 128 GB kart · USB-A ve USB-C"},
+    {"id":"684","title":"Tayyar Pro hava soğutucu","imageUrl":"/computers-photos/cooler.jpg","price":"SAR 303.20","subtitle":"AM-X, LG-18","sale":{"was":"SAR 379","now":"SAR 303.20","percentOff":20}},
+    {"id":"674","title":"Orbit Ergo fare","imageUrl":"/computers-photos/desk-mouse.jpg","price":"SAR 249","subtitle":"70 güne kadar · USB-C · Bluetooth"},
+    {"id":"673","title":"Orbit Studio kulaklık","imageUrl":"/computers-photos/hp-side.jpg","price":"SAR 279.20","subtitle":"3,5 mm · çıkarılabilir kablo · 260 g","sale":{"was":"SAR 349","now":"SAR 279.20","percentOff":20}},
+    {"id":"669","title":"Madar profesyonel oyun kumandası","imageUrl":"/computers-photos/pad-white.jpg","price":"SAR 289","subtitle":"40 saate kadar · Kablosuz · USB-C","sale":{"was":"SAR 340","now":"SAR 289","percentOff":15}}
+   ]
+  },
+  "lists": {
+   "products|featured|popular": ["714","711","708","705","701","698"],
+   "products|price_asc": ["685","674","690","669"],
+   "products": ["714","713","712","711","710","709"],
+   "products|price_desc": ["703","712","702","708","714"],
+   "products|featured": ["714","711","708","705","701","698"],
+   "products|popular": ["714","713","712","711","710","709"],
+   "products|sale|popular": ["714","709","700","697"]
+  },
+  "categories": {
+   "products": [
+    {"id":"639","name":"Dizüstü bilgisayarlar","image_url":"/computers-photos/lap-plant.jpg"},
+    {"id":"640","name":"Oyun dizüstüleri","parent_id":"639","image_url":"/computers-photos/lap-chart.jpg"},
+    {"id":"641","name":"İnce ve hafif","parent_id":"639","image_url":"/computers-photos/lap-plant.jpg"},
+    {"id":"642","name":"İçerik üretici dizüstüleri","parent_id":"639","image_url":"/computers-photos/lap-code.jpg"},
+    {"id":"643","name":"Masaüstü ve toplamalar","image_url":"/computers-photos/desk-coder.jpg"},
+    {"id":"644","name":"Oyun toplamaları","parent_id":"643","image_url":"/computers-photos/setup-purple.jpg"},
+    {"id":"645","name":"İş istasyonları","parent_id":"643","image_url":"/computers-photos/desk-coder.jpg"},
+    {"id":"646","name":"Monitörler","image_url":"/computers-photos/monitor-studio.jpg"},
+    {"id":"647","name":"Oyun monitörleri","parent_id":"646","image_url":"/computers-photos/desk-mouse.jpg"},
+    {"id":"648","name":"Tasarım monitörleri","parent_id":"646","image_url":"/computers-photos/monitor-studio.jpg"},
+    {"id":"649","name":"Bilgisayar parçaları","image_url":"/computers-photos/mb-cpu.jpg"},
+    {"id":"650","name":"İşlemciler","parent_id":"649","image_url":"/computers-photos/socket-gold.jpg"},
+    {"id":"651","name":"Anakartlar","parent_id":"649","image_url":"/computers-photos/mb-cpu.jpg"},
+    {"id":"652","name":"Bellekler","parent_id":"649","image_url":"/computers-photos/ram-dark.jpg"},
+    {"id":"653","name":"Ekran kartları","parent_id":"649","image_url":"/computers-photos/heatsink-purple.jpg"},
+    {"id":"654","name":"Depolama","parent_id":"649","image_url":"/computers-photos/ssd-kit.jpg"},
+    {"id":"655","name":"Soğutucular","parent_id":"649","image_url":"/computers-photos/cooler.jpg"},
+    {"id":"656","name":"Güç kaynakları","parent_id":"649","image_url":"/computers-photos/server.jpg"},
+    {"id":"657","name":"Kasalar","parent_id":"649","image_url":"/computers-photos/usb-ports.jpg"},
+    {"id":"658","name":"Klavye ve fare","image_url":"/computers-photos/desk-mouse.jpg"},
+    {"id":"659","name":"Klavyeler","parent_id":"658","image_url":"/computers-photos/kb-rgb.jpg"},
+    {"id":"660","name":"Fareler","parent_id":"658","image_url":"/computers-photos/desk-mouse.jpg"},
+    {"id":"661","name":"Ses ve yayın","image_url":"/computers-photos/mic-studio.jpg"},
+    {"id":"662","name":"Kulaklıklar","parent_id":"661","image_url":"/computers-photos/hp-side.jpg"},
+    {"id":"663","name":"Mikrofonlar","parent_id":"661","image_url":"/computers-photos/mic-studio.jpg"},
+    {"id":"664","name":"Oyun ekipmanı","image_url":"/computers-photos/arcade.jpg"},
+    {"id":"665","name":"Oyun kolları","parent_id":"664","image_url":"/computers-photos/pad-white.jpg"},
+    {"id":"666","name":"Arcade kolları","parent_id":"664","image_url":"/computers-photos/arcade.jpg"}
+   ]
+  },
+  "sales": [{"id":11,"title":"Saatin fırsatları","percentOff":20,"remaining":11,"total":40,"productIds":[692,687,684,673]}],
+  "coupons": [{"code":"NAWAH10","percentOff":10}],
+  "listingFilter": {"name":"Bellek","values":[{"label":"32 GB"},{"label":"64 GB"},{"label":"16 GB"}]},
+  "pcBuilder": {"parts":["cpu","board","ram","gpu","storage","cooler","psu","case"]},
+  "specCounts": {
+   "gpu": [
+    ["GX 470 · 12 GB",4],
+    ["GX 450 · 8 GB",3],
+    ["GX 490 · 16 GB",2],
+    ["Dahili Arc grafik",2],
+    ["Dahili grafik",2],
+    ["GX 470 · 12 GB GDDR6X",1]
+   ],
+   "ram": [["32 GB DDR5",5],["16 GB DDR5",3],["16 GB LPDDR5",3],["64 GB DDR5",2],["32 GB (2 × 16 GB)",2],["16 GB",1]],
+   "cpu": [
+    ["N9 · 16 çekirdek, 5,4 GHz'e kadar",2],
+    ["N7 · 12 çekirdek, 5,0 GHz'e kadar",2],
+    ["K9 · 16 çekirdek",2],
+    ["K9 · 16 çekirdek, 5,6 GHz'e kadar",1],
+    ["N5 · 8 çekirdek, 4,9 GHz'e kadar",1],
+    ["N5 · 8 çekirdek, 4,6 GHz'e kadar",1]
+   ],
+   "storage": [["1 TB SSD",4],["512 GB SSD",4],["2 TB SSD",1],["2 TB NVMe",1],["1 TB NVMe",1],["4 TB NVMe",1]]
+  }
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "en": {
+  "items": {
+   "school_news": [
+    {"id":"132","title":"Parents' evening on Thursday","subtitle":"Teachers will meet parents in the classrooms from 17:00 to 19:30. Your child's timetable shows which room to go to.","daysAgo":0},
+    {"id":"131","title":"Science fair projects are due next Friday","subtitle":"Each class shows its projects in the hall on the morning of the fair. Families are welcome from 10:00.","daysAgo":1},
+    {"id":"130","title":"New school bus times from Monday","subtitle":"The morning bus now leaves the last stop ten minutes earlier, at 7:20. The afternoon times stay the same.","daysAgo":3},
+    {"id":"129","title":"Our football team is in the city final","subtitle":"The final is on Saturday at 11:00 at the city stadium. Come and cheer them on!","daysAgo":5},
+    {"id":"128","title":"The library stays open after school","subtitle":"From this week, students can read and do their homework in the library until 17:00, Monday to Thursday.","daysAgo":8},
+    {"id":"127","title":"Winter break dates","subtitle":"The winter break starts on the last Friday of January, and lessons start again two weeks later, on a Monday.","daysAgo":12}
+   ]
+  },
+  "lists": {"school_news":["132","131","130","129","128","127"]},
+  "rows": {
+   "parts": [
+    {"id":"part-1","title":"Timetable","icon":"schedule"},
+    {"id":"part-2","title":"Homework","icon":"assignment"},
+    {"id":"part-3","title":"Grades","icon":"workspace_premium"},
+    {"id":"part-4","title":"Attendance","icon":"fact_check"},
+    {"id":"part-5","title":"Exams","icon":"quiz"},
+    {"id":"part-6","title":"Fees","icon":"payments"}
+   ]
+  }
+ },
+ "ar": {
+  "items": {
+   "school_news": [
+    {"id":"132","title":"لقاء أولياء الأمور يوم الخميس","subtitle":"يلتقي المعلمون أولياء الأمور في الفصول من الخامسة حتى السابعة والنصف مساءً. يبيّن جدول طفلك الفصل الذي تتوجه إليه.","daysAgo":0},
+    {"id":"131","title":"موعد تسليم مشاريع معرض العلوم الجمعة المقبلة","subtitle":"يعرض كل فصل مشاريعه في القاعة صباح يوم المعرض، والأسر مدعوة ابتداءً من العاشرة.","daysAgo":1},
+    {"id":"130","title":"مواعيد جديدة للحافلة المدرسية من الاثنين","subtitle":"تغادر الحافلة الصباحية آخر محطة قبل موعدها السابق بعشر دقائق، في السابعة وعشرين دقيقة. وتبقى مواعيد الظهيرة كما هي.","daysAgo":3},
+    {"id":"129","title":"فريق كرة القدم في المدرسة يتأهل إلى نهائي المدينة","subtitle":"تُقام المباراة النهائية يوم السبت في الحادية عشرة صباحًا في ملعب المدينة. تعالوا لتشجيعهم!","daysAgo":5},
+    {"id":"128","title":"المكتبة مفتوحة بعد انتهاء الدوام","subtitle":"ابتداءً من هذا الأسبوع يمكن للطلاب القراءة وأداء واجباتهم في المكتبة حتى الخامسة مساءً، من الاثنين إلى الخميس.","daysAgo":8},
+    {"id":"127","title":"مواعيد عطلة منتصف العام","subtitle":"تبدأ العطلة يوم آخر جمعة من يناير، وتُستأنف الدروس بعد أسبوعين يوم الاثنين.","daysAgo":12}
+   ]
+  },
+  "lists": {"school_news":["132","131","130","129","128","127"]},
+  "rows": {
+   "parts": [
+    {"id":"part-1","title":"الجدول","icon":"schedule"},
+    {"id":"part-2","title":"الواجبات","icon":"assignment"},
+    {"id":"part-3","title":"الدرجات","icon":"workspace_premium"},
+    {"id":"part-4","title":"الحضور","icon":"fact_check"},
+    {"id":"part-5","title":"الامتحانات","icon":"quiz"},
+    {"id":"part-6","title":"المصروفات","icon":"payments"}
+   ]
+  }
+ },
+ "tr": {
+  "items": {
+   "school_news": [
+    {"id":"132","title":"Perşembe günü veli toplantısı","subtitle":"Öğretmenler velilerle 17.00-19.30 arasında sınıflarda görüşecek. Hangi sınıfa gideceğinizi çocuğunuzun ders programında görebilirsiniz.","daysAgo":0},
+    {"id":"131","title":"Bilim şenliği projeleri gelecek cuma teslim","subtitle":"Her sınıf projelerini şenlik sabahı salonda sergileyecek. Aileler saat 10.00'dan itibaren davetli.","daysAgo":1},
+    {"id":"130","title":"Pazartesiden itibaren yeni servis saatleri","subtitle":"Sabah servisi son duraktan artık on dakika erken, 07.20'de kalkıyor. Öğleden sonraki saatler değişmiyor.","daysAgo":3},
+    {"id":"129","title":"Futbol takımımız şehir finalinde","subtitle":"Final cumartesi saat 11.00'de şehir stadyumunda. Takımımızı desteklemeye gelin!","daysAgo":5},
+    {"id":"128","title":"Kütüphane ders sonrasında da açık","subtitle":"Bu haftadan itibaren öğrenciler pazartesiden perşembeye saat 17.00'ye kadar kütüphanede kitap okuyup ödevlerini yapabilir.","daysAgo":8},
+    {"id":"127","title":"Yarıyıl tatili tarihleri","subtitle":"Yarıyıl tatili ocak ayının son cuma günü başlıyor; dersler iki hafta sonra pazartesi günü yeniden başlıyor.","daysAgo":12}
+   ]
+  },
+  "lists": {"school_news":["132","131","130","129","128","127"]},
+  "rows": {
+   "parts": [
+    {"id":"part-1","title":"Ders programı","icon":"schedule"},
+    {"id":"part-2","title":"Ödevler","icon":"assignment"},
+    {"id":"part-3","title":"Notlar","icon":"workspace_premium"},
+    {"id":"part-4","title":"Devam","icon":"fact_check"},
+    {"id":"part-5","title":"Sınavlar","icon":"quiz"},
+    {"id":"part-6","title":"Ücretler","icon":"payments"}
+   ]
+  }
+ }
+}

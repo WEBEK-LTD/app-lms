@@ -1,0 +1,182 @@
+{
+ "en": {
+  "items": {
+   "products": [
+    {"id":"402","title":"Orchid in a white ceramic pot","imageUrl":"/decor-photos/orchid-planter.jpg","price":"SAR 165","subtitle":"W 14 × D 14 × H 55 cm"},
+    {"id":"401","title":"Blanc dining table","imageUrl":"/decor-photos/dining-table.jpg","price":"SAR 1,190","subtitle":"W 80 × D 80 × H 75 cm"},
+    {"id":"400","title":"Nord dining chair","imageUrl":"/decor-photos/white-chair.jpg","price":"SAR 390","subtitle":"W 46 × D 53 × H 81 cm"},
+    {"id":"399","title":"Reem armchair","imageUrl":"/decor-photos/armchair.jpg","price":"SAR 2,350","subtitle":"W 76 × D 80 × H 86 cm"},
+    {"id":"398","title":"Hudoo lounge chair","imageUrl":"/decor-photos/lounge-chair.jpg","price":"SAR 1,650","subtitle":"W 68 × D 82 × H 100 cm"},
+    {"id":"397","title":"Tufted velvet armchair","imageUrl":"/decor-photos/tufted-chair.jpg","price":"SAR 2,450","subtitle":"W 72 × D 78 × H 105 cm","sale":{"was":"SAR 2,900","now":"SAR 2,450","percentOff":16}},
+    {"id":"396","title":"Ribbed ceramic vase","imageUrl":"/decor-photos/ribbed-vase.jpg","price":"SAR 165","subtitle":"W 14 × D 14 × H 28 cm"},
+    {"id":"395","title":"Blush vase with pampas","imageUrl":"/decor-photos/pink-vase.jpg","price":"SAR 185","subtitle":"W 13 × D 13 × H 22 cm"},
+    {"id":"391","title":"Sage glazed bottle vases","imageUrl":"/decor-photos/sage-jars.jpg","price":"SAR 208","subtitle":"W 15 × D 15 × H 30 cm","sale":{"was":"SAR 260","now":"SAR 208","percentOff":20}},
+    {"id":"390","title":"Rose bud vase","imageUrl":"/decor-photos/rose-vase.jpg","price":"SAR 85","subtitle":"W 10 × D 10 × H 14 cm"},
+    {"id":"383","title":"Patterned ceramic bowls, set of three","imageUrl":"/decor-photos/bowls.jpg","price":"SAR 280","subtitle":"W 15 × D 15 × H 7 cm","sale":{"was":"SAR 350","now":"SAR 280","percentOff":20}},
+    {"id":"378","title":"Duha floor lamp","imageUrl":"/decor-photos/floor-lamp.jpg","price":"SAR 552","subtitle":"W 30 × D 45 × H 155 cm","sale":{"was":"SAR 690","now":"SAR 552","percentOff":20}},
+    {"id":"373","title":"Glass propagation vase","imageUrl":"/decor-photos/plant-glass.jpg","price":"SAR 75","subtitle":"W 12 × D 8 × H 15 cm"},
+    {"id":"372","title":"Hanging glass terrarium","imageUrl":"/decor-photos/terrarium.jpg","price":"SAR 150","subtitle":"W 20 × D 20 × H 20 cm"},
+    {"id":"370","title":"Brass geometric lantern","imageUrl":"/decor-photos/brass-lantern.jpg","price":"SAR 260","subtitle":"W 20 × D 20 × H 26 cm"}
+   ]
+  },
+  "lists": {
+   "products|featured|price_desc": ["399","398"],
+   "products|price_asc": ["373","390"],
+   "products": ["402","401","400","399","398","397"],
+   "products|featured|price_asc": ["372","402","396","395","391","370"],
+   "products|featured|popular": ["402","401","400","399"],
+   "products|popular": ["402","401","400"]
+  },
+  "categories": {
+   "products": [
+    {"id":"341","name":"Living room","image_url":"/decor-photos/armchair.jpg"},
+    {"id":"342","name":"Vases & bowls","parent_id":"341","image_url":"/decor-photos/ribbed-vase.jpg"},
+    {"id":"343","name":"Cushions & throws","parent_id":"341","image_url":"/decor-photos/wave-cushions.jpg"},
+    {"id":"344","name":"Accent chairs","parent_id":"341","image_url":"/decor-photos/armchair.jpg"},
+    {"id":"345","name":"Bedroom","image_url":"/decor-photos/desk-lamp.jpg"},
+    {"id":"346","name":"Bed linen","parent_id":"345","image_url":"/decor-photos/linen-bedding.jpg"},
+    {"id":"347","name":"Table lamps","parent_id":"345","image_url":"/decor-photos/desk-lamp.jpg"},
+    {"id":"348","name":"Mirrors","parent_id":"345","image_url":"/decor-photos/gold-mirror.jpg"},
+    {"id":"349","name":"Dining room","image_url":"/decor-photos/dining-table.jpg"},
+    {"id":"350","name":"Tableware","parent_id":"349","image_url":"/decor-photos/bowls.jpg"},
+    {"id":"351","name":"Pendant lights","parent_id":"349","image_url":"/decor-photos/pendant-macrame.jpg"},
+    {"id":"352","name":"Tables & chairs","parent_id":"349","image_url":"/decor-photos/dining-table.jpg"},
+    {"id":"353","name":"Reading corner","image_url":"/decor-photos/log-table.jpg"},
+    {"id":"354","name":"Floor lamps","parent_id":"353","image_url":"/decor-photos/floor-lamp.jpg"},
+    {"id":"355","name":"Side tables","parent_id":"353","image_url":"/decor-photos/log-table.jpg"},
+    {"id":"356","name":"Storage","parent_id":"353","image_url":"/decor-photos/drawers.jpg"},
+    {"id":"357","name":"Plants & terrariums","image_url":"/decor-photos/terrarium.jpg"},
+    {"id":"358","name":"Potted plants","parent_id":"357","image_url":"/decor-photos/orchid-planter.jpg"},
+    {"id":"359","name":"Terrariums","parent_id":"357","image_url":"/decor-photos/terrarium.jpg"},
+    {"id":"360","name":"Dried stems","parent_id":"357","image_url":"/decor-photos/branch-vase.jpg"},
+    {"id":"361","name":"Seasons","image_url":"/decor-photos/table-setting.jpg"},
+    {"id":"362","name":"Ramadan","parent_id":"361","image_url":"/decor-photos/brass-lantern.jpg"},
+    {"id":"363","name":"New year","parent_id":"361","image_url":"/decor-photos/table-setting.jpg"},
+    {"id":"364","name":"Gifts","image_url":"/decor-photos/flowers-glass.jpg"},
+    {"id":"365","name":"Gift sets","parent_id":"364","image_url":"/decor-photos/flowers-glass.jpg"}
+   ]
+  },
+  "sales": [{"id":6,"title":"Weekend offers","percentOff":20,"remaining":11,"total":20,"productIds":[391,383,378]}],
+  "coupons": [{"code":"SAKAN10","percentOff":10}]
+ },
+ "ar": {
+  "items": {
+   "products": [
+    {"id":"402","title":"أوركيد في أصيص خزفي أبيض","imageUrl":"/decor-photos/orchid-planter.jpg","price":"SAR 165","subtitle":"14 × 14 × 55 سم"},
+    {"id":"401","title":"طاولة طعام بلان","imageUrl":"/decor-photos/dining-table.jpg","price":"SAR 1,190","subtitle":"80 × 80 × 75 سم"},
+    {"id":"400","title":"كرسي طعام نورد","imageUrl":"/decor-photos/white-chair.jpg","price":"SAR 390","subtitle":"46 × 53 × 81 سم"},
+    {"id":"399","title":"كرسي ريم بذراعين","imageUrl":"/decor-photos/armchair.jpg","price":"SAR 2,350","subtitle":"76 × 80 × 86 سم"},
+    {"id":"398","title":"كرسي هدوء للاسترخاء","imageUrl":"/decor-photos/lounge-chair.jpg","price":"SAR 1,650","subtitle":"68 × 82 × 100 سم"},
+    {"id":"397","title":"كرسي مخملي مُبطَّن بالأزرار","imageUrl":"/decor-photos/tufted-chair.jpg","price":"SAR 2,450","subtitle":"72 × 78 × 105 سم","sale":{"was":"SAR 2,900","now":"SAR 2,450","percentOff":16}},
+    {"id":"396","title":"مزهرية خزفية مضلّعة","imageUrl":"/decor-photos/ribbed-vase.jpg","price":"SAR 165","subtitle":"14 × 14 × 28 سم"},
+    {"id":"395","title":"مزهرية وردية مع عشب البامباس","imageUrl":"/decor-photos/pink-vase.jpg","price":"SAR 185","subtitle":"13 × 13 × 22 سم"},
+    {"id":"391","title":"قوارير خضراء مزجّجة","imageUrl":"/decor-photos/sage-jars.jpg","price":"SAR 208","subtitle":"15 × 15 × 30 سم","sale":{"was":"SAR 260","now":"SAR 208","percentOff":20}},
+    {"id":"390","title":"مزهرية زهرة وردية","imageUrl":"/decor-photos/rose-vase.jpg","price":"SAR 85","subtitle":"10 × 10 × 14 سم"},
+    {"id":"383","title":"أوعية خزفية منقوشة، طقم من ثلاثة","imageUrl":"/decor-photos/bowls.jpg","price":"SAR 280","subtitle":"15 × 15 × 7 سم","sale":{"was":"SAR 350","now":"SAR 280","percentOff":20}},
+    {"id":"378","title":"مصباح أرضي ضحى","imageUrl":"/decor-photos/floor-lamp.jpg","price":"SAR 552","subtitle":"30 × 45 × 155 سم","sale":{"was":"SAR 690","now":"SAR 552","percentOff":20}},
+    {"id":"373","title":"مزهرية زجاجية لإكثار النبات","imageUrl":"/decor-photos/plant-glass.jpg","price":"SAR 75","subtitle":"12 × 8 × 15 سم"},
+    {"id":"372","title":"حديقة زجاجية معلّقة","imageUrl":"/decor-photos/terrarium.jpg","price":"SAR 150","subtitle":"20 × 20 × 20 سم"},
+    {"id":"370","title":"فانوس نحاسي هندسي","imageUrl":"/decor-photos/brass-lantern.jpg","price":"SAR 260","subtitle":"20 × 20 × 26 سم"}
+   ]
+  },
+  "lists": {
+   "products|featured|price_desc": ["399","398"],
+   "products|price_asc": ["373","390"],
+   "products": ["402","401","400","399","398","397"],
+   "products|featured|price_asc": ["372","402","396","395","391","370"],
+   "products|featured|popular": ["402","401","400","399"],
+   "products|popular": ["402","401","400"]
+  },
+  "categories": {
+   "products": [
+    {"id":"341","name":"غرفة المعيشة","image_url":"/decor-photos/armchair.jpg"},
+    {"id":"342","name":"مزهريات وأوعية","parent_id":"341","image_url":"/decor-photos/ribbed-vase.jpg"},
+    {"id":"343","name":"وسائد ومفارش","parent_id":"341","image_url":"/decor-photos/wave-cushions.jpg"},
+    {"id":"344","name":"كراسٍ مميزة","parent_id":"341","image_url":"/decor-photos/armchair.jpg"},
+    {"id":"345","name":"غرفة النوم","image_url":"/decor-photos/desk-lamp.jpg"},
+    {"id":"346","name":"مفارش الأسرّة","parent_id":"345","image_url":"/decor-photos/linen-bedding.jpg"},
+    {"id":"347","name":"مصابيح طاولة","parent_id":"345","image_url":"/decor-photos/desk-lamp.jpg"},
+    {"id":"348","name":"مرايا","parent_id":"345","image_url":"/decor-photos/gold-mirror.jpg"},
+    {"id":"349","name":"غرفة الطعام","image_url":"/decor-photos/dining-table.jpg"},
+    {"id":"350","name":"أدوات المائدة","parent_id":"349","image_url":"/decor-photos/bowls.jpg"},
+    {"id":"351","name":"مصابيح معلّقة","parent_id":"349","image_url":"/decor-photos/pendant-macrame.jpg"},
+    {"id":"352","name":"طاولات وكراسٍ","parent_id":"349","image_url":"/decor-photos/dining-table.jpg"},
+    {"id":"353","name":"ركن القراءة","image_url":"/decor-photos/log-table.jpg"},
+    {"id":"354","name":"مصابيح أرضية","parent_id":"353","image_url":"/decor-photos/floor-lamp.jpg"},
+    {"id":"355","name":"طاولات جانبية","parent_id":"353","image_url":"/decor-photos/log-table.jpg"},
+    {"id":"356","name":"تخزين","parent_id":"353","image_url":"/decor-photos/drawers.jpg"},
+    {"id":"357","name":"نباتات وحدائق زجاجية","image_url":"/decor-photos/terrarium.jpg"},
+    {"id":"358","name":"نباتات في أصص","parent_id":"357","image_url":"/decor-photos/orchid-planter.jpg"},
+    {"id":"359","name":"حدائق زجاجية","parent_id":"357","image_url":"/decor-photos/terrarium.jpg"},
+    {"id":"360","name":"أغصان مجففة","parent_id":"357","image_url":"/decor-photos/branch-vase.jpg"},
+    {"id":"361","name":"المواسم","image_url":"/decor-photos/table-setting.jpg"},
+    {"id":"362","name":"رمضان","parent_id":"361","image_url":"/decor-photos/brass-lantern.jpg"},
+    {"id":"363","name":"رأس السنة","parent_id":"361","image_url":"/decor-photos/table-setting.jpg"},
+    {"id":"364","name":"هدايا","image_url":"/decor-photos/flowers-glass.jpg"},
+    {"id":"365","name":"أطقم هدايا","parent_id":"364","image_url":"/decor-photos/flowers-glass.jpg"}
+   ]
+  },
+  "sales": [{"id":6,"title":"عروض نهاية الأسبوع","percentOff":20,"remaining":11,"total":20,"productIds":[391,383,378]}],
+  "coupons": [{"code":"SAKAN10","percentOff":10}]
+ },
+ "tr": {
+  "items": {
+   "products": [
+    {"id":"402","title":"Beyaz seramik saksıda orkide","imageUrl":"/decor-photos/orchid-planter.jpg","price":"SAR 165","subtitle":"G 14 × D 14 × Y 55 cm"},
+    {"id":"401","title":"Blanc yemek masası","imageUrl":"/decor-photos/dining-table.jpg","price":"SAR 1,190","subtitle":"G 80 × D 80 × Y 75 cm"},
+    {"id":"400","title":"Nord yemek sandalyesi","imageUrl":"/decor-photos/white-chair.jpg","price":"SAR 390","subtitle":"G 46 × D 53 × Y 81 cm"},
+    {"id":"399","title":"Reem berjer","imageUrl":"/decor-photos/armchair.jpg","price":"SAR 2,350","subtitle":"G 76 × D 80 × Y 86 cm"},
+    {"id":"398","title":"Hudoo dinlenme koltuğu","imageUrl":"/decor-photos/lounge-chair.jpg","price":"SAR 1,650","subtitle":"G 68 × D 82 × Y 100 cm"},
+    {"id":"397","title":"Kapitone kadife berjer","imageUrl":"/decor-photos/tufted-chair.jpg","price":"SAR 2,450","subtitle":"G 72 × D 78 × Y 105 cm","sale":{"was":"SAR 2,900","now":"SAR 2,450","percentOff":16}},
+    {"id":"396","title":"Fitilli seramik vazo","imageUrl":"/decor-photos/ribbed-vase.jpg","price":"SAR 165","subtitle":"G 14 × D 14 × Y 28 cm"},
+    {"id":"395","title":"Pampaslı pudra vazo","imageUrl":"/decor-photos/pink-vase.jpg","price":"SAR 185","subtitle":"G 13 × D 13 × Y 22 cm"},
+    {"id":"391","title":"Adaçayı sırlı şişe vazolar","imageUrl":"/decor-photos/sage-jars.jpg","price":"SAR 208","subtitle":"G 15 × D 15 × Y 30 cm","sale":{"was":"SAR 260","now":"SAR 208","percentOff":20}},
+    {"id":"390","title":"Gül rengi tek çiçek vazosu","imageUrl":"/decor-photos/rose-vase.jpg","price":"SAR 85","subtitle":"G 10 × D 10 × Y 14 cm"},
+    {"id":"383","title":"Desenli seramik kâseler, üçlü set","imageUrl":"/decor-photos/bowls.jpg","price":"SAR 280","subtitle":"G 15 × D 15 × Y 7 cm","sale":{"was":"SAR 350","now":"SAR 280","percentOff":20}},
+    {"id":"378","title":"Duha lambader","imageUrl":"/decor-photos/floor-lamp.jpg","price":"SAR 552","subtitle":"G 30 × D 45 × Y 155 cm","sale":{"was":"SAR 690","now":"SAR 552","percentOff":20}},
+    {"id":"373","title":"Cam çoğaltma vazosu","imageUrl":"/decor-photos/plant-glass.jpg","price":"SAR 75","subtitle":"G 12 × D 8 × Y 15 cm"},
+    {"id":"372","title":"Asma cam teraryum","imageUrl":"/decor-photos/terrarium.jpg","price":"SAR 150","subtitle":"G 20 × D 20 × Y 20 cm"},
+    {"id":"370","title":"Geometrik pirinç fener","imageUrl":"/decor-photos/brass-lantern.jpg","price":"SAR 260","subtitle":"G 20 × D 20 × Y 26 cm"}
+   ]
+  },
+  "lists": {
+   "products|featured|price_desc": ["399","398"],
+   "products|price_asc": ["373","390"],
+   "products": ["402","401","400","399","398","397"],
+   "products|featured|price_asc": ["372","402","396","395","391","370"],
+   "products|featured|popular": ["402","401","400","399"],
+   "products|popular": ["402","401","400"]
+  },
+  "categories": {
+   "products": [
+    {"id":"341","name":"Oturma odası","image_url":"/decor-photos/armchair.jpg"},
+    {"id":"342","name":"Vazolar ve kâseler","parent_id":"341","image_url":"/decor-photos/ribbed-vase.jpg"},
+    {"id":"343","name":"Yastıklar ve şallar","parent_id":"341","image_url":"/decor-photos/wave-cushions.jpg"},
+    {"id":"344","name":"Berjerler","parent_id":"341","image_url":"/decor-photos/armchair.jpg"},
+    {"id":"345","name":"Yatak odası","image_url":"/decor-photos/desk-lamp.jpg"},
+    {"id":"346","name":"Nevresim","parent_id":"345","image_url":"/decor-photos/linen-bedding.jpg"},
+    {"id":"347","name":"Masa lambaları","parent_id":"345","image_url":"/decor-photos/desk-lamp.jpg"},
+    {"id":"348","name":"Aynalar","parent_id":"345","image_url":"/decor-photos/gold-mirror.jpg"},
+    {"id":"349","name":"Yemek odası","image_url":"/decor-photos/dining-table.jpg"},
+    {"id":"350","name":"Sofra takımları","parent_id":"349","image_url":"/decor-photos/bowls.jpg"},
+    {"id":"351","name":"Sarkıt lambalar","parent_id":"349","image_url":"/decor-photos/pendant-macrame.jpg"},
+    {"id":"352","name":"Masa ve sandalyeler","parent_id":"349","image_url":"/decor-photos/dining-table.jpg"},
+    {"id":"353","name":"Okuma köşesi","image_url":"/decor-photos/log-table.jpg"},
+    {"id":"354","name":"Lambaderler","parent_id":"353","image_url":"/decor-photos/floor-lamp.jpg"},
+    {"id":"355","name":"Yan sehpalar","parent_id":"353","image_url":"/decor-photos/log-table.jpg"},
+    {"id":"356","name":"Depolama","parent_id":"353","image_url":"/decor-photos/drawers.jpg"},
+    {"id":"357","name":"Bitkiler ve teraryumlar","image_url":"/decor-photos/terrarium.jpg"},
+    {"id":"358","name":"Saksı bitkileri","parent_id":"357","image_url":"/decor-photos/orchid-planter.jpg"},
+    {"id":"359","name":"Teraryumlar","parent_id":"357","image_url":"/decor-photos/terrarium.jpg"},
+    {"id":"360","name":"Kuru dallar","parent_id":"357","image_url":"/decor-photos/branch-vase.jpg"},
+    {"id":"361","name":"Mevsimler","image_url":"/decor-photos/table-setting.jpg"},
+    {"id":"362","name":"Ramazan","parent_id":"361","image_url":"/decor-photos/brass-lantern.jpg"},
+    {"id":"363","name":"Yılbaşı","parent_id":"361","image_url":"/decor-photos/table-setting.jpg"},
+    {"id":"364","name":"Hediyeler","image_url":"/decor-photos/flowers-glass.jpg"},
+    {"id":"365","name":"Hediye setleri","parent_id":"364","image_url":"/decor-photos/flowers-glass.jpg"}
+   ]
+  },
+  "sales": [{"id":6,"title":"Hafta sonu fırsatları","percentOff":20,"remaining":11,"total":20,"productIds":[391,383,378]}],
+  "coupons": [{"code":"SAKAN10","percentOff":10}]
+ }
+}

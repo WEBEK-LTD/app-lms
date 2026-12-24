@@ -114,7 +114,8 @@ export function contentFor(content: PhoneContent, pages: readonly PhonePage[]): 
       if (counts.length > (specs[key]?.length ?? 0)) specs[key] = counts;
     } else if (PRODUCT_TYPES.has(n.type)) {
       // The canvas shows the shop's first product, its photos then the next ones', and the next under it (product-page.tsx).
-      keep("products", products.slice(0, n.type === "product_related" ? 7 : 1), n.type === "product_specs");
+      const next = n.type === "product_related" ? Math.min(n.product_part?.rows ?? (n.product_part?.look === "grid" ? 4 : 6), 6) : 0;
+      keep("products", products.slice(0, 1 + next), n.type === "product_specs");
       if (n.type === "product_gallery") keep("products", products.filter((e) => e.imageUrl).slice(0, 4));
     }
     for (const c of n.children ?? []) visit(c);

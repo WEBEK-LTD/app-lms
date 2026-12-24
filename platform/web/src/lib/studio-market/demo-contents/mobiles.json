@@ -1,0 +1,245 @@
+{
+ "en": {
+  "items": {
+   "products": [
+    {"id":"638","title":"Veyra X3 Pro","imageUrl":"/mobiles-photos/phone-cam.jpg","price":"E£52,499 – E£69,999","subtitle":"256 GB · 12 GB · 6.7″ OLED, 2,600 nits","specs":[{"key":"screen","label":"Screen","value":"6.7″ OLED, 2,600 nits"},{"key":"cpu","label":"Processor","value":"Veyra V9, 3 nm"},{"key":"ram","label":"Memory","value":"12 GB"},{"key":"storage","label":"Storage","value":"256 GB"},{"key":"camera","label":"Main camera","value":"200 MP + 50 MP 5x + 12 MP"},{"key":"front_camera","label":"Front camera","value":"32 MP"},{"key":"battery","label":"Battery","value":"5,000 mAh"},{"key":"charging","label":"Charging","value":"65 W wired, 25 W wireless"},{"key":"os","label":"System","value":"Veyra OS 6"},{"key":"refresh","label":"Refresh rate","value":"120 Hz LTPO"},{"key":"water","label":"Water resistance","value":"IP68"},{"key":"weight","label":"Weight","value":"218 g"},{"key":"warranty","label":"Warranty","value":"2 years, local agent"}]},
+    {"id":"637","title":"Orbit Nine 5G","imageUrl":"/mobiles-photos/phone-earbuds.jpg","price":"E£38,499 – E£45,999","subtitle":"256 GB · 12 GB · 6.6″ AMOLED, 120 Hz","specs":[{"key":"screen","label":"Screen","value":"6.6″ AMOLED, 120 Hz"},{"key":"cpu","label":"Processor","value":"Orbit Core 8, 4 nm"},{"key":"ram","label":"Memory","value":"12 GB"},{"key":"storage","label":"Storage","value":"256 GB"},{"key":"camera","label":"Main camera","value":"108 MP + 12 MP + 8 MP"},{"key":"front_camera","label":"Front camera","value":"20 MP"},{"key":"battery","label":"Battery","value":"5,500 mAh"},{"key":"charging","label":"Charging","value":"80 W wired"},{"key":"os","label":"System","value":"Orbit UI 5"},{"key":"refresh","label":"Refresh rate","value":"120 Hz"},{"key":"water","label":"Water resistance","value":"IP67"},{"key":"weight","label":"Weight","value":"196 g"},{"key":"warranty","label":"Warranty","value":"2 years, local agent"}]},
+    {"id":"636","title":"Lumen 12 Pro","imageUrl":"/mobiles-photos/phone-dark.jpg","price":"E£45,900 – E£54,900","subtitle":"512 GB · 16 GB · 6.8″ OLED, matte"},
+    {"id":"635","title":"Veyra X3","imageUrl":"/mobiles-photos/phone-bokeh.jpg","price":"E£40,999 – E£46,999","subtitle":"128 GB · 8 GB · 6.1″ OLED, 2,000 nits"},
+    {"id":"634","title":"Orbit Eight Pro","imageUrl":"/electronics-photos/phone-wood.jpg","price":"E£33,999 – E£37,499","subtitle":"256 GB · 12 GB · 6.7″ AMOLED, curved"},
+    {"id":"633","title":"Lumen 12","imageUrl":"/mobiles-photos/phone-hand-grey.jpg","price":"E£24,999 – E£27,499","subtitle":"128 GB · 8 GB · 6.4″ OLED, 120 Hz"},
+    {"id":"632","title":"Kaira A5","imageUrl":"/mobiles-photos/phone-desk.jpg","price":"E£12,999","subtitle":"128 GB · 6 GB · 6.5″ LCD, 90 Hz"},
+    {"id":"631","title":"Zenta Note 7","imageUrl":"/mobiles-photos/phone-sea.jpg","price":"E£14,999","subtitle":"256 GB · 8 GB · 6.7″ AMOLED, 120 Hz","sale":{"was":"E£16,499","now":"E£14,999","percentOff":9}},
+    {"id":"629","title":"Orbit Eight Pro, certified used","imageUrl":"/mobiles-photos/box-3.jpg","price":"E£24,750","subtitle":"A+ · Like new · 256 GB · 12 GB","sale":{"was":"E£33,999","now":"E£24,750","percentOff":27}},
+    {"id":"628","title":"Lumen 11, certified used","imageUrl":"/mobiles-photos/phone-desk.jpg","price":"E£16,400","subtitle":"A · Excellent · 128 GB · 8 GB","sale":{"was":"E£22,500","now":"E£16,400","percentOff":27}},
+    {"id":"627","title":"Veyra X2 Pro, certified used","imageUrl":"/mobiles-photos/phone-cam.jpg","price":"E£27,900","subtitle":"A+ · Like new · 256 GB · 12 GB","sale":{"was":"E£38,000","now":"E£27,900","percentOff":27}},
+    {"id":"626","title":"Orbit Seven, certified used","imageUrl":"/mobiles-photos/phone-hand-grey.jpg","price":"E£9,900","subtitle":"B · Very good · 128 GB · 8 GB","sale":{"was":"E£15,000","now":"E£9,900","percentOff":34}},
+    {"id":"620","title":"Veyra Watch S","imageUrl":"/mobiles-photos/watch-pink.jpg","price":"E£6,299.30","subtitle":"1.9″ OLED · 36 hours · Bluetooth 5.3, NFC","sale":{"was":"E£8,999","now":"E£6,299.30","percentOff":30}},
+    {"id":"617","title":"Kaira Band 3","imageUrl":"/mobiles-photos/tracker-rail.jpg","price":"E£2,299","subtitle":"1.1″ AMOLED · 14 days · Bluetooth 5.2"},
+    {"id":"616","title":"Lumen Buds Pro","imageUrl":"/electronics-photos/buds-plant.jpg","price":"E£4,299","subtitle":"7 h, 30 h with the case · Bluetooth 5.3, multipoint · 5 g each"},
+    {"id":"615","title":"Veyra Buds 2","imageUrl":"/mobiles-photos/buds-fabric.jpg","price":"E£3,009.30","subtitle":"6 h, 28 h with the case · Bluetooth 5.3 · 4.3 g each","sale":{"was":"E£4,299","now":"E£3,009.30","percentOff":30}},
+    {"id":"614","title":"Orbit Studio headphones","imageUrl":"/mobiles-photos/hp-black.jpg","price":"E£4,549.30","subtitle":"40 h · Bluetooth 5.3, 3.5 mm · 254 g","sale":{"was":"E£6,499","now":"E£4,549.30","percentOff":30}},
+    {"id":"612","title":"Lumen wireless charging pad","imageUrl":"/mobiles-photos/wireless-pad.jpg","price":"E£1,150","subtitle":"USB-C in · 96 g"},
+    {"id":"611","title":"Veyra leather folio case","imageUrl":"/mobiles-photos/case-red.jpg","price":"E£899","subtitle":"Fits the Veyra X3 and X3 Pro · 48 g"},
+    {"id":"610","title":"Veyra USB-C earphones","imageUrl":"/mobiles-photos/flatlay-white.jpg","price":"E£650","subtitle":"USB-C · 12 g"},
+    {"id":"609","title":"Orbit 65 W charger and cable","imageUrl":"/electronics-photos/phone-unbox.jpg","price":"E£1,290","subtitle":"110 g"}
+   ]
+  },
+  "lists": {
+   "products|popular": ["638","637","636","635","634","633"],
+   "products": ["638","637","636","635","634","633"],
+   "products|sale|popular": ["637","631","629","628","627","626"],
+   "products|price_asc": ["610","611","612","609","617","616"],
+   "products|featured": ["629","628","627","626"]
+  },
+  "categories": {
+   "products": [
+    {"id":"590","name":"Phones","image_url":"/mobiles-photos/phone-hand-grey.jpg"},
+    {"id":"591","name":"Flagship phones","parent_id":"590","image_url":"/mobiles-photos/phone-cam.jpg"},
+    {"id":"592","name":"Everyday phones","parent_id":"590","image_url":"/mobiles-photos/phone-hand-grey.jpg"},
+    {"id":"593","name":"Certified used","image_url":"/mobiles-photos/tab-marble.jpg"},
+    {"id":"594","name":"Used phones","parent_id":"593","image_url":"/mobiles-photos/box-3.jpg"},
+    {"id":"595","name":"Used tablets","parent_id":"593","image_url":"/mobiles-photos/tab-marble.jpg"},
+    {"id":"596","name":"Tablets","image_url":"/mobiles-photos/tab-stand.jpg"},
+    {"id":"597","name":"Large tablets","parent_id":"596","image_url":"/mobiles-photos/tab-pen.jpg"},
+    {"id":"598","name":"Compact tablets","parent_id":"596","image_url":"/mobiles-photos/tab-stand.jpg"},
+    {"id":"599","name":"Smart watches","image_url":"/mobiles-photos/tracker-rail.jpg"},
+    {"id":"600","name":"Watches","parent_id":"599","image_url":"/electronics-photos/watch-grey.jpg"},
+    {"id":"601","name":"Fitness bands","parent_id":"599","image_url":"/mobiles-photos/tracker-rail.jpg"},
+    {"id":"602","name":"Audio","image_url":"/mobiles-photos/hp-black.jpg"},
+    {"id":"603","name":"Earbuds","parent_id":"602","image_url":"/electronics-photos/buds-plant.jpg"},
+    {"id":"604","name":"Headphones","parent_id":"602","image_url":"/mobiles-photos/hp-black.jpg"},
+    {"id":"605","name":"Accessories","image_url":"/mobiles-photos/case-red.jpg"},
+    {"id":"606","name":"Chargers","parent_id":"605","image_url":"/mobiles-photos/wireless-pad.jpg"},
+    {"id":"607","name":"Cases","parent_id":"605","image_url":"/mobiles-photos/case-red.jpg"},
+    {"id":"608","name":"Cables & earphones","parent_id":"605","image_url":"/mobiles-photos/flatlay-white.jpg"}
+   ]
+  },
+  "sales": [{"id":10,"title":"Deal of the day","percentOff":30,"remaining":9,"total":24,"productIds":[620,615,614]}],
+  "coupons": [{"code":"NOVA10","percentOff":10}],
+  "tradeIn": {
+   "models": [{"name":"Veyra X2 Pro","storages":[{"label":"128 GB","cents":1250000}]}],
+   "grades": {"like_new":100,"good":85,"fair":65,"broken":30}
+  },
+  "listingFilter": {
+   "name": "Colour",
+   "values": [
+    {"label":"Titanium"},
+    {"label":"Black","swatch":"#111111"},
+    {"label":"Silver","swatch":"#c0c0c0"},
+    {"label":"Blue","swatch":"#1e63d6"},
+    {"label":"Deep blue"},
+    {"label":"Graphite"},
+    {"label":"Green","swatch":"#2e7d32"},
+    {"label":"Grey","swatch":"#9e9e9e"},
+    {"label":"Mint"},
+    {"label":"Midnight"},
+    {"label":"Sky"},
+    {"label":"Sunset"}
+   ]
+  },
+  "specCounts": {"storage":[["256 GB",8],["128 GB",6],["64 GB",2],["512 GB",1]]}
+ },
+ "ar": {
+  "items": {
+   "products": [
+    {"id":"638","title":"Veyra X3 Pro","imageUrl":"/mobiles-photos/phone-cam.jpg","price":"E£52,499 – E£69,999","subtitle":"256 GB · 12 GB · 6.7″ OLED, 2,600 nits","specs":[{"key":"screen","label":"الشاشة","value":"6.7″ OLED, 2,600 nits"},{"key":"cpu","label":"المعالج","value":"Veyra V9، 3 nm"},{"key":"ram","label":"الذاكرة","value":"12 GB"},{"key":"storage","label":"السعة","value":"256 GB"},{"key":"camera","label":"الكاميرا الخلفية","value":"200 MP + 50 MP 5x + 12 MP"},{"key":"front_camera","label":"الكاميرا الأمامية","value":"32 MP"},{"key":"battery","label":"البطارية","value":"5,000 mAh"},{"key":"charging","label":"الشحن","value":"65 W سلكي، 25 W لاسلكي"},{"key":"os","label":"النظام","value":"Veyra OS 6"},{"key":"refresh","label":"معدل التحديث","value":"120 Hz LTPO"},{"key":"water","label":"مقاومة الماء","value":"IP68"},{"key":"weight","label":"الوزن","value":"218 g"},{"key":"warranty","label":"الضمان","value":"سنتان، لدى الوكيل المحلي"}]},
+    {"id":"637","title":"Orbit Nine 5G","imageUrl":"/mobiles-photos/phone-earbuds.jpg","price":"E£38,499 – E£45,999","subtitle":"256 GB · 12 GB · 6.6″ AMOLED, 120 Hz","specs":[{"key":"screen","label":"الشاشة","value":"6.6″ AMOLED, 120 Hz"},{"key":"cpu","label":"المعالج","value":"Orbit Core 8، 4 nm"},{"key":"ram","label":"الذاكرة","value":"12 GB"},{"key":"storage","label":"السعة","value":"256 GB"},{"key":"camera","label":"الكاميرا الخلفية","value":"108 MP + 12 MP + 8 MP"},{"key":"front_camera","label":"الكاميرا الأمامية","value":"20 MP"},{"key":"battery","label":"البطارية","value":"5,500 mAh"},{"key":"charging","label":"الشحن","value":"80 W سلكي"},{"key":"os","label":"النظام","value":"Orbit UI 5"},{"key":"refresh","label":"معدل التحديث","value":"120 Hz"},{"key":"water","label":"مقاومة الماء","value":"IP67"},{"key":"weight","label":"الوزن","value":"196 g"},{"key":"warranty","label":"الضمان","value":"سنتان، لدى الوكيل المحلي"}]},
+    {"id":"636","title":"Lumen 12 Pro","imageUrl":"/mobiles-photos/phone-dark.jpg","price":"E£45,900 – E£54,900","subtitle":"512 GB · 16 GB · 6.8″ OLED، مطفية"},
+    {"id":"635","title":"Veyra X3","imageUrl":"/mobiles-photos/phone-bokeh.jpg","price":"E£40,999 – E£46,999","subtitle":"128 GB · 8 GB · 6.1″ OLED, 2,000 nits"},
+    {"id":"634","title":"Orbit Eight Pro","imageUrl":"/electronics-photos/phone-wood.jpg","price":"E£33,999 – E£37,499","subtitle":"256 GB · 12 GB · 6.7″ AMOLED، منحنية"},
+    {"id":"633","title":"Lumen 12","imageUrl":"/mobiles-photos/phone-hand-grey.jpg","price":"E£24,999 – E£27,499","subtitle":"128 GB · 8 GB · 6.4″ OLED, 120 Hz"},
+    {"id":"632","title":"Kaira A5","imageUrl":"/mobiles-photos/phone-desk.jpg","price":"E£12,999","subtitle":"128 GB · 6 GB · 6.5″ LCD, 90 Hz"},
+    {"id":"631","title":"Zenta Note 7","imageUrl":"/mobiles-photos/phone-sea.jpg","price":"E£14,999","subtitle":"256 GB · 8 GB · 6.7″ AMOLED, 120 Hz","sale":{"was":"E£16,499","now":"E£14,999","percentOff":9}},
+    {"id":"629","title":"Orbit Eight Pro، مستعمل مضمون","imageUrl":"/mobiles-photos/box-3.jpg","price":"E£24,750","subtitle":"A+ · كالجديد · 256 GB · 12 GB","sale":{"was":"E£33,999","now":"E£24,750","percentOff":27}},
+    {"id":"628","title":"Lumen 11، مستعمل مضمون","imageUrl":"/mobiles-photos/phone-desk.jpg","price":"E£16,400","subtitle":"A · ممتاز · 128 GB · 8 GB","sale":{"was":"E£22,500","now":"E£16,400","percentOff":27}},
+    {"id":"627","title":"Veyra X2 Pro، مستعمل مضمون","imageUrl":"/mobiles-photos/phone-cam.jpg","price":"E£27,900","subtitle":"A+ · كالجديد · 256 GB · 12 GB","sale":{"was":"E£38,000","now":"E£27,900","percentOff":27}},
+    {"id":"626","title":"Orbit Seven، مستعمل مضمون","imageUrl":"/mobiles-photos/phone-hand-grey.jpg","price":"E£9,900","subtitle":"B · جيد جدًا · 128 GB · 8 GB","sale":{"was":"E£15,000","now":"E£9,900","percentOff":34}},
+    {"id":"620","title":"ساعة Veyra Watch S الذكية","imageUrl":"/mobiles-photos/watch-pink.jpg","price":"E£6,299.30","subtitle":"1.9″ OLED · 36 ساعة · Bluetooth 5.3، NFC","sale":{"was":"E£8,999","now":"E£6,299.30","percentOff":30}},
+    {"id":"617","title":"سوار Kaira Band 3 الرياضي","imageUrl":"/mobiles-photos/tracker-rail.jpg","price":"E£2,299","subtitle":"1.1″ AMOLED · 14 يومًا · Bluetooth 5.2"},
+    {"id":"616","title":"سماعات Lumen Buds Pro اللاسلكية","imageUrl":"/electronics-photos/buds-plant.jpg","price":"E£4,299","subtitle":"7 ساعات، و30 ساعة مع العلبة · Bluetooth 5.3، اتصال متعدد … · 5 g لكل سماعة"},
+    {"id":"615","title":"سماعات Veyra Buds 2 اللاسلكية","imageUrl":"/mobiles-photos/buds-fabric.jpg","price":"E£3,009.30","subtitle":"6 ساعات، و28 ساعة مع العلبة · Bluetooth 5.3 · 4.3 g لكل سماعة","sale":{"was":"E£4,299","now":"E£3,009.30","percentOff":30}},
+    {"id":"614","title":"سماعات رأس Orbit Studio","imageUrl":"/mobiles-photos/hp-black.jpg","price":"E£4,549.30","subtitle":"40 h · Bluetooth 5.3، 3.5 mm · 254 g","sale":{"was":"E£6,499","now":"E£4,549.30","percentOff":30}},
+    {"id":"612","title":"قاعدة شحن لاسلكي من Lumen","imageUrl":"/mobiles-photos/wireless-pad.jpg","price":"E£1,150","subtitle":"مدخل USB-C · 96 g"},
+    {"id":"611","title":"جراب Veyra الجلدي المطوي","imageUrl":"/mobiles-photos/case-red.jpg","price":"E£899","subtitle":"يناسب Veyra X3 وX3 Pro · 48 g"},
+    {"id":"610","title":"سماعات Veyra السلكية بمنفذ USB-C","imageUrl":"/mobiles-photos/flatlay-white.jpg","price":"E£650","subtitle":"USB-C · 12 g"},
+    {"id":"609","title":"شاحن Orbit بقوة 65 واط مع الكابل","imageUrl":"/electronics-photos/phone-unbox.jpg","price":"E£1,290","subtitle":"110 g"}
+   ]
+  },
+  "lists": {
+   "products|popular": ["638","637","636","635","634","633"],
+   "products": ["638","637","636","635","634","633"],
+   "products|sale|popular": ["637","631","629","628","627","626"],
+   "products|price_asc": ["610","611","612","609","617","616"],
+   "products|featured": ["629","628","627","626"]
+  },
+  "categories": {
+   "products": [
+    {"id":"590","name":"الهواتف","image_url":"/mobiles-photos/phone-hand-grey.jpg"},
+    {"id":"591","name":"الفئة الرائدة","parent_id":"590","image_url":"/mobiles-photos/phone-cam.jpg"},
+    {"id":"592","name":"الفئة المتوسطة","parent_id":"590","image_url":"/mobiles-photos/phone-hand-grey.jpg"},
+    {"id":"593","name":"مستعمل مضمون","image_url":"/mobiles-photos/tab-marble.jpg"},
+    {"id":"594","name":"هواتف مستعملة","parent_id":"593","image_url":"/mobiles-photos/box-3.jpg"},
+    {"id":"595","name":"تابلت مستعمل","parent_id":"593","image_url":"/mobiles-photos/tab-marble.jpg"},
+    {"id":"596","name":"التابلت","image_url":"/mobiles-photos/tab-stand.jpg"},
+    {"id":"597","name":"شاشات كبيرة","parent_id":"596","image_url":"/mobiles-photos/tab-pen.jpg"},
+    {"id":"598","name":"مقاس صغير","parent_id":"596","image_url":"/mobiles-photos/tab-stand.jpg"},
+    {"id":"599","name":"الساعات الذكية","image_url":"/mobiles-photos/tracker-rail.jpg"},
+    {"id":"600","name":"ساعات ذكية","parent_id":"599","image_url":"/electronics-photos/watch-grey.jpg"},
+    {"id":"601","name":"أساور رياضية","parent_id":"599","image_url":"/mobiles-photos/tracker-rail.jpg"},
+    {"id":"602","name":"السماعات","image_url":"/mobiles-photos/hp-black.jpg"},
+    {"id":"603","name":"سماعات لاسلكية","parent_id":"602","image_url":"/electronics-photos/buds-plant.jpg"},
+    {"id":"604","name":"سماعات رأس","parent_id":"602","image_url":"/mobiles-photos/hp-black.jpg"},
+    {"id":"605","name":"الإكسسوارات","image_url":"/mobiles-photos/case-red.jpg"},
+    {"id":"606","name":"الشواحن","parent_id":"605","image_url":"/mobiles-photos/wireless-pad.jpg"},
+    {"id":"607","name":"الجرابات","parent_id":"605","image_url":"/mobiles-photos/case-red.jpg"},
+    {"id":"608","name":"كابلات وسماعات سلكية","parent_id":"605","image_url":"/mobiles-photos/flatlay-white.jpg"}
+   ]
+  },
+  "sales": [{"id":10,"title":"عروض اليوم","percentOff":30,"remaining":9,"total":24,"productIds":[620,615,614]}],
+  "coupons": [{"code":"NOVA10","percentOff":10}],
+  "tradeIn": {
+   "models": [{"name":"Veyra X2 Pro","storages":[{"label":"128 GB","cents":1250000}]}],
+   "grades": {"like_new":100,"good":85,"fair":65,"broken":30}
+  },
+  "listingFilter": {
+   "name": "اللون",
+   "values": [
+    {"label":"تيتانيوم"},
+    {"label":"أسود","swatch":"#111111"},
+    {"label":"فضي","swatch":"#c0c0c0"},
+    {"label":"أزرق","swatch":"#1e63d6"},
+    {"label":"أزرق عميق"},
+    {"label":"غرافيتي"},
+    {"label":"أخضر","swatch":"#2e7d32"},
+    {"label":"رمادي","swatch":"#9e9e9e"},
+    {"label":"نعناعي"},
+    {"label":"منتصف الليل"},
+    {"label":"سماوي"},
+    {"label":"غروب"}
+   ]
+  },
+  "specCounts": {"storage":[["256 GB",8],["128 GB",6],["64 GB",2],["512 GB",1]]}
+ },
+ "tr": {
+  "items": {
+   "products": [
+    {"id":"638","title":"Veyra X3 Pro","imageUrl":"/mobiles-photos/phone-cam.jpg","price":"E£52,499 – E£69,999","subtitle":"256 GB · 12 GB · 6.7″ OLED, 2,600 nits","specs":[{"key":"screen","label":"Ekran","value":"6.7″ OLED, 2,600 nits"},{"key":"cpu","label":"İşlemci","value":"Veyra V9, 3 nm"},{"key":"ram","label":"Bellek","value":"12 GB"},{"key":"storage","label":"Depolama","value":"256 GB"},{"key":"camera","label":"Arka kamera","value":"200 MP + 50 MP 5x + 12 MP"},{"key":"front_camera","label":"Ön kamera","value":"32 MP"},{"key":"battery","label":"Batarya","value":"5,000 mAh"},{"key":"charging","label":"Şarj","value":"65 W kablolu, 25 W kablosuz"},{"key":"os","label":"İşletim sistemi","value":"Veyra OS 6"},{"key":"refresh","label":"Yenileme hızı","value":"120 Hz LTPO"},{"key":"water","label":"Suya dayanıklılık","value":"IP68"},{"key":"weight","label":"Ağırlık","value":"218 g"},{"key":"warranty","label":"Garanti","value":"2 yıl, yerel distribütör garantili"}]},
+    {"id":"637","title":"Orbit Nine 5G","imageUrl":"/mobiles-photos/phone-earbuds.jpg","price":"E£38,499 – E£45,999","subtitle":"256 GB · 12 GB · 6.6″ AMOLED, 120 Hz","specs":[{"key":"screen","label":"Ekran","value":"6.6″ AMOLED, 120 Hz"},{"key":"cpu","label":"İşlemci","value":"Orbit Core 8, 4 nm"},{"key":"ram","label":"Bellek","value":"12 GB"},{"key":"storage","label":"Depolama","value":"256 GB"},{"key":"camera","label":"Arka kamera","value":"108 MP + 12 MP + 8 MP"},{"key":"front_camera","label":"Ön kamera","value":"20 MP"},{"key":"battery","label":"Batarya","value":"5,500 mAh"},{"key":"charging","label":"Şarj","value":"80 W kablolu"},{"key":"os","label":"İşletim sistemi","value":"Orbit UI 5"},{"key":"refresh","label":"Yenileme hızı","value":"120 Hz"},{"key":"water","label":"Suya dayanıklılık","value":"IP67"},{"key":"weight","label":"Ağırlık","value":"196 g"},{"key":"warranty","label":"Garanti","value":"2 yıl, yerel distribütör garantili"}]},
+    {"id":"636","title":"Lumen 12 Pro","imageUrl":"/mobiles-photos/phone-dark.jpg","price":"E£45,900 – E£54,900","subtitle":"512 GB · 16 GB · 6,8″ OLED, mat"},
+    {"id":"635","title":"Veyra X3","imageUrl":"/mobiles-photos/phone-bokeh.jpg","price":"E£40,999 – E£46,999","subtitle":"128 GB · 8 GB · 6.1″ OLED, 2,000 nits"},
+    {"id":"634","title":"Orbit Eight Pro","imageUrl":"/electronics-photos/phone-wood.jpg","price":"E£33,999 – E£37,499","subtitle":"256 GB · 12 GB · 6,7″ AMOLED, kavisli"},
+    {"id":"633","title":"Lumen 12","imageUrl":"/mobiles-photos/phone-hand-grey.jpg","price":"E£24,999 – E£27,499","subtitle":"128 GB · 8 GB · 6.4″ OLED, 120 Hz"},
+    {"id":"632","title":"Kaira A5","imageUrl":"/mobiles-photos/phone-desk.jpg","price":"E£12,999","subtitle":"128 GB · 6 GB · 6.5″ LCD, 90 Hz"},
+    {"id":"631","title":"Zenta Note 7","imageUrl":"/mobiles-photos/phone-sea.jpg","price":"E£14,999","subtitle":"256 GB · 8 GB · 6.7″ AMOLED, 120 Hz","sale":{"was":"E£16,499","now":"E£14,999","percentOff":9}},
+    {"id":"629","title":"Orbit Eight Pro, garantili ikinci el","imageUrl":"/mobiles-photos/box-3.jpg","price":"E£24,750","subtitle":"A+ · Yeni gibi · 256 GB · 12 GB","sale":{"was":"E£33,999","now":"E£24,750","percentOff":27}},
+    {"id":"628","title":"Lumen 11, garantili ikinci el","imageUrl":"/mobiles-photos/phone-desk.jpg","price":"E£16,400","subtitle":"A · Mükemmel · 128 GB · 8 GB","sale":{"was":"E£22,500","now":"E£16,400","percentOff":27}},
+    {"id":"627","title":"Veyra X2 Pro, garantili ikinci el","imageUrl":"/mobiles-photos/phone-cam.jpg","price":"E£27,900","subtitle":"A+ · Yeni gibi · 256 GB · 12 GB","sale":{"was":"E£38,000","now":"E£27,900","percentOff":27}},
+    {"id":"626","title":"Orbit Seven, garantili ikinci el","imageUrl":"/mobiles-photos/phone-hand-grey.jpg","price":"E£9,900","subtitle":"B · Çok iyi · 128 GB · 8 GB","sale":{"was":"E£15,000","now":"E£9,900","percentOff":34}},
+    {"id":"620","title":"Veyra Watch S akıllı saat","imageUrl":"/mobiles-photos/watch-pink.jpg","price":"E£6,299.30","subtitle":"1.9″ OLED · 36 saat · Bluetooth 5.3, NFC","sale":{"was":"E£8,999","now":"E£6,299.30","percentOff":30}},
+    {"id":"617","title":"Kaira Band 3 fitness bandı","imageUrl":"/mobiles-photos/tracker-rail.jpg","price":"E£2,299","subtitle":"1.1″ AMOLED · 14 gün · Bluetooth 5.2"},
+    {"id":"616","title":"Lumen Buds Pro kablosuz kulaklık","imageUrl":"/electronics-photos/buds-plant.jpg","price":"E£4,299","subtitle":"7 sa, kutuyla 30 sa · Bluetooth 5.3, çoklu bağlan… · Tanesi 5 g"},
+    {"id":"615","title":"Veyra Buds 2 kablosuz kulaklık","imageUrl":"/mobiles-photos/buds-fabric.jpg","price":"E£3,009.30","subtitle":"6 sa, kutuyla 28 sa · Bluetooth 5.3 · Tanesi 4,3 g","sale":{"was":"E£4,299","now":"E£3,009.30","percentOff":30}},
+    {"id":"614","title":"Orbit Studio kafa üstü kulaklık","imageUrl":"/mobiles-photos/hp-black.jpg","price":"E£4,549.30","subtitle":"40 h · Bluetooth 5.3, 3,5 mm · 254 g","sale":{"was":"E£6,499","now":"E£4,549.30","percentOff":30}},
+    {"id":"612","title":"Lumen kablosuz şarj pedi","imageUrl":"/mobiles-photos/wireless-pad.jpg","price":"E£1,150","subtitle":"USB-C giriş · 96 g"},
+    {"id":"611","title":"Veyra deri kapaklı kılıf","imageUrl":"/mobiles-photos/case-red.jpg","price":"E£899","subtitle":"Veyra X3 ve X3 Pro ile uyum… · 48 g"},
+    {"id":"610","title":"Veyra USB-C kablolu kulaklık","imageUrl":"/mobiles-photos/flatlay-white.jpg","price":"E£650","subtitle":"USB-C · 12 g"},
+    {"id":"609","title":"Orbit 65 W şarj cihazı ve kablosu","imageUrl":"/electronics-photos/phone-unbox.jpg","price":"E£1,290","subtitle":"110 g"}
+   ]
+  },
+  "lists": {
+   "products|popular": ["638","637","636","635","634","633"],
+   "products": ["638","637","636","635","634","633"],
+   "products|sale|popular": ["637","631","629","628","627","626"],
+   "products|price_asc": ["610","611","612","609","617","616"],
+   "products|featured": ["629","628","627","626"]
+  },
+  "categories": {
+   "products": [
+    {"id":"590","name":"Telefonlar","image_url":"/mobiles-photos/phone-hand-grey.jpg"},
+    {"id":"591","name":"Amiral telefonlar","parent_id":"590","image_url":"/mobiles-photos/phone-cam.jpg"},
+    {"id":"592","name":"Günlük telefonlar","parent_id":"590","image_url":"/mobiles-photos/phone-hand-grey.jpg"},
+    {"id":"593","name":"Garantili ikinci el","image_url":"/mobiles-photos/tab-marble.jpg"},
+    {"id":"594","name":"İkinci el telefonlar","parent_id":"593","image_url":"/mobiles-photos/box-3.jpg"},
+    {"id":"595","name":"İkinci el tabletler","parent_id":"593","image_url":"/mobiles-photos/tab-marble.jpg"},
+    {"id":"596","name":"Tabletler","image_url":"/mobiles-photos/tab-stand.jpg"},
+    {"id":"597","name":"Büyük tabletler","parent_id":"596","image_url":"/mobiles-photos/tab-pen.jpg"},
+    {"id":"598","name":"Kompakt tabletler","parent_id":"596","image_url":"/mobiles-photos/tab-stand.jpg"},
+    {"id":"599","name":"Akıllı saatler","image_url":"/mobiles-photos/tracker-rail.jpg"},
+    {"id":"600","name":"Saatler","parent_id":"599","image_url":"/electronics-photos/watch-grey.jpg"},
+    {"id":"601","name":"Fitness bantları","parent_id":"599","image_url":"/mobiles-photos/tracker-rail.jpg"},
+    {"id":"602","name":"Kulaklıklar","image_url":"/mobiles-photos/hp-black.jpg"},
+    {"id":"603","name":"Kablosuz kulaklıklar","parent_id":"602","image_url":"/electronics-photos/buds-plant.jpg"},
+    {"id":"604","name":"Kafa üstü kulaklıklar","parent_id":"602","image_url":"/mobiles-photos/hp-black.jpg"},
+    {"id":"605","name":"Aksesuarlar","image_url":"/mobiles-photos/case-red.jpg"},
+    {"id":"606","name":"Şarj cihazları","parent_id":"605","image_url":"/mobiles-photos/wireless-pad.jpg"},
+    {"id":"607","name":"Kılıflar","parent_id":"605","image_url":"/mobiles-photos/case-red.jpg"},
+    {"id":"608","name":"Kablolar ve kulaklıklar","parent_id":"605","image_url":"/mobiles-photos/flatlay-white.jpg"}
+   ]
+  },
+  "sales": [{"id":10,"title":"Günün fırsatları","percentOff":30,"remaining":9,"total":24,"productIds":[620,615,614]}],
+  "coupons": [{"code":"NOVA10","percentOff":10}],
+  "tradeIn": {
+   "models": [{"name":"Veyra X2 Pro","storages":[{"label":"128 GB","cents":1250000}]}],
+   "grades": {"like_new":100,"good":85,"fair":65,"broken":30}
+  },
+  "listingFilter": {
+   "name": "Renk",
+   "values": [
+    {"label":"Titanyum"},
+    {"label":"Siyah","swatch":"#111111"},
+    {"label":"Gümüş","swatch":"#c0c0c0"},
+    {"label":"Mavi","swatch":"#1e63d6"},
+    {"label":"Derin mavi"},
+    {"label":"Grafit"},
+    {"label":"Yeşil","swatch":"#2e7d32"},
+    {"label":"Gri","swatch":"#9e9e9e"},
+    {"label":"Mint"},
+    {"label":"Gece yarısı"},
+    {"label":"Gök"},
+    {"label":"Gün batımı"}
+   ]
+  },
+  "specCounts": {"storage":[["256 GB",8],["128 GB",6],["64 GB",2],["512 GB",1]]}
+ }
+}

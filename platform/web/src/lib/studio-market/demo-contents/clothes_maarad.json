@@ -1,0 +1,272 @@
+{
+ "en": {
+  "items": {
+   "products": [
+    {"id":"71","title":"Striped shirt dress","imageUrl":"/clothes-photos/stripe-dress.jpg","price":"SAR 693","sale":{"was":"SAR 990","now":"SAR 693","percentOff":30}},
+    {"id":"70","title":"Polka-dot A-line dress","imageUrl":"/clothes-photos/blue-dot.jpg","price":"SAR 690"},
+    {"id":"69","title":"Cream tiered maxi dress","imageUrl":"/clothes-photos/cream-maxi.jpg","price":"SAR 1,090"},
+    {"id":"68","title":"Little black dress","imageUrl":"/clothes-photos/black-dress.jpg","price":"SAR 1,040"},
+    {"id":"67","title":"Red front-slit midi dress","imageUrl":"/clothes-photos/red-dress.jpg","price":"SAR 960"},
+    {"id":"66","title":"Camel wrap midi dress","imageUrl":"/clothes-photos/camel-dress.jpg","price":"SAR 1,150"},
+    {"id":"65","title":"Black knit sweater dress","imageUrl":"/clothes-photos/knit-dress.jpg","price":"SAR 490","sale":{"was":"SAR 820","now":"SAR 490","percentOff":40}},
+    {"id":"59","title":"Floral kimono abaya","imageUrl":"/clothes-photos/long-floral.jpg","price":"SAR 693","sale":{"was":"SAR 990","now":"SAR 693","percentOff":30}},
+    {"id":"55","title":"Camel faux-fur jacket","imageUrl":"/clothes-photos/fur-jacket.jpg","price":"SAR 602","sale":{"was":"SAR 860","now":"SAR 602","percentOff":30}},
+    {"id":"45","title":"Plaid flannel shirt","imageUrl":"/clothes-photos/flannel.jpg","price":"SAR 240","sale":{"was":"SAR 320","now":"SAR 240","percentOff":25}},
+    {"id":"44","title":"Zip ribbed tank","imageUrl":"/clothes-photos/braids.jpg","price":"SAR 290"},
+    {"id":"40","title":"Black strappy heels","imageUrl":"/clothes-photos/black-heels.jpg","price":"SAR 763","sale":{"was":"SAR 1,090","now":"SAR 763","percentOff":30}},
+    {"id":"31","title":"Round black sunglasses","imageUrl":"/clothes-photos/sunglasses.jpg","price":"SAR 448","sale":{"was":"SAR 640","now":"SAR 448","percentOff":30}},
+    {"id":"29","title":"Rose gold ring","imageUrl":"/clothes-photos/ring.jpg","price":"SAR 320"},
+    {"id":"28","title":"Fine chain necklace","imageUrl":"/clothes-photos/necklace.jpg","price":"SAR 280"},
+    {"id":"27","title":"Stacked bracelets","imageUrl":"/clothes-photos/bracelets.jpg","price":"SAR 210"},
+    {"id":"26","title":"Gold hand chain","imageUrl":"/clothes-photos/hand-jewel.jpg","price":"SAR 260"}
+   ]
+  },
+  "lists": {
+   "products": ["71","70","69","68","67","66"],
+   "products|popular": ["71","70","69","68"],
+   "products|price_asc": ["27","45","26","28","44","29"]
+  },
+  "categories": {
+   "products": [
+    {"id":"1","name":"Dresses","image_url":"/clothes-photos/blue-dot.jpg"},
+    {"id":"2","name":"Midi dresses","parent_id":"1","image_url":"/clothes-photos/stripe-dress.jpg"},
+    {"id":"3","name":"Maxi dresses","parent_id":"1","image_url":"/clothes-photos/cream-maxi.jpg"},
+    {"id":"4","name":"Mini dresses","parent_id":"1","image_url":"/clothes-photos/blue-dot.jpg"},
+    {"id":"5","name":"Abayas","image_url":"/clothes-photos/long-floral.jpg"},
+    {"id":"6","name":"Classic abayas","parent_id":"5","image_url":"/clothes-photos/abaya-sil.jpg"},
+    {"id":"7","name":"Kimono abayas","parent_id":"5","image_url":"/clothes-photos/long-floral.jpg"},
+    {"id":"8","name":"Coats & jackets","image_url":"/clothes-photos/olive-jacket.jpg"},
+    {"id":"9","name":"Trench coats","parent_id":"8","image_url":"/clothes-photos/pink-trench.jpg"},
+    {"id":"10","name":"Wool coats","parent_id":"8","image_url":"/clothes-photos/brown-coat.jpg"},
+    {"id":"11","name":"Jackets","parent_id":"8","image_url":"/clothes-photos/olive-jacket.jpg"},
+    {"id":"12","name":"Tops & knitwear","image_url":"/clothes-photos/fleece.jpg"},
+    {"id":"13","name":"Tops","parent_id":"12","image_url":"/clothes-photos/look.jpg"},
+    {"id":"14","name":"Knitwear","parent_id":"12","image_url":"/clothes-photos/fleece.jpg"},
+    {"id":"15","name":"Denim","image_url":"/clothes-photos/fence-jeans.jpg"},
+    {"id":"16","name":"Jeans","parent_id":"15","image_url":"/clothes-photos/fence-jeans.jpg"},
+    {"id":"17","name":"Shoes","image_url":"/clothes-photos/sneak-white.jpg"},
+    {"id":"18","name":"Heels","parent_id":"17","image_url":"/clothes-photos/nude-heels.jpg"},
+    {"id":"19","name":"Sneakers","parent_id":"17","image_url":"/clothes-photos/sneak-white.jpg"},
+    {"id":"20","name":"Bags","image_url":"/clothes-photos/white-backpack.jpg"},
+    {"id":"21","name":"Handbags","parent_id":"20","image_url":"/clothes-photos/black-bag.jpg"},
+    {"id":"22","name":"Backpacks","parent_id":"20","image_url":"/clothes-photos/white-backpack.jpg"},
+    {"id":"23","name":"Accessories","image_url":"/clothes-photos/ring.jpg"},
+    {"id":"24","name":"Sunglasses","parent_id":"23","image_url":"/clothes-photos/sunglasses.jpg"},
+    {"id":"25","name":"Jewellery","parent_id":"23","image_url":"/clothes-photos/ring.jpg"}
+   ]
+  },
+  "sales": [{"id":1,"title":"Flash sale","percentOff":30,"remaining":7,"total":20,"productIds":[40,31,65,55,59,71]}],
+  "coupons": [{"code":"NEW20","percentOff":20}],
+  "boutiques": [
+   {
+    "id": 1,
+    "name": "Nawar Atelier",
+    "logo": "/maarad/boutique-nawar.png",
+    "cover": "/clothes-photos/black-dress.jpg",
+    "area": "Jeddah"
+   },
+   {
+    "id": 2,
+    "name": "Lina Abayas",
+    "logo": "/maarad/boutique-lina.png",
+    "cover": "/clothes-photos/abaya-road.jpg",
+    "area": "Riyadh"
+   },
+   {
+    "id": 3,
+    "name": "Dar Ward",
+    "logo": "/maarad/boutique-ward.png",
+    "cover": "/clothes-photos/floral-romper.jpg",
+    "area": "Dammam"
+   },
+   {
+    "id": 4,
+    "name": "Rimal Coats",
+    "logo": "/maarad/boutique-rimal.png",
+    "cover": "/clothes-photos/brown-coat.jpg",
+    "area": "Riyadh"
+   },
+   {
+    "id": 5,
+    "name": "Sada Denim",
+    "logo": "/maarad/boutique-sada.png",
+    "cover": "/clothes-photos/fence-jeans.jpg",
+    "area": "Khobar"
+   },
+   {"id":6,"name":"Kohl Studio","logo":"/maarad/boutique-kohl.png","cover":"/clothes-photos/red-pumps.jpg","area":"Jeddah"},
+   {"id":7,"name":"Lulu Jewels","logo":"/maarad/boutique-lulu.png","cover":"/clothes-photos/necklace.jpg","area":"Madinah"}
+  ]
+ },
+ "ar": {
+  "items": {
+   "products": [
+    {"id":"71","title":"فستان قميص مخطّط","imageUrl":"/clothes-photos/stripe-dress.jpg","price":"SAR 693","sale":{"was":"SAR 990","now":"SAR 693","percentOff":30}},
+    {"id":"70","title":"فستان منقّط بقصّة A","imageUrl":"/clothes-photos/blue-dot.jpg","price":"SAR 690"},
+    {"id":"69","title":"فستان ماكسي كريمي بطبقات","imageUrl":"/clothes-photos/cream-maxi.jpg","price":"SAR 1,090"},
+    {"id":"68","title":"الفستان الأسود القصير","imageUrl":"/clothes-photos/black-dress.jpg","price":"SAR 1,040"},
+    {"id":"67","title":"فستان ميدي أحمر بفتحة أمامية","imageUrl":"/clothes-photos/red-dress.jpg","price":"SAR 960"},
+    {"id":"66","title":"فستان ميدي جملي ملفوف","imageUrl":"/clothes-photos/camel-dress.jpg","price":"SAR 1,150"},
+    {"id":"65","title":"فستان كنزة أسود محبوك","imageUrl":"/clothes-photos/knit-dress.jpg","price":"SAR 490","sale":{"was":"SAR 820","now":"SAR 490","percentOff":40}},
+    {"id":"59","title":"عباءة كيمونو مزهّرة","imageUrl":"/clothes-photos/long-floral.jpg","price":"SAR 693","sale":{"was":"SAR 990","now":"SAR 693","percentOff":30}},
+    {"id":"55","title":"جاكيت جملي بفرو صناعي","imageUrl":"/clothes-photos/fur-jacket.jpg","price":"SAR 602","sale":{"was":"SAR 860","now":"SAR 602","percentOff":30}},
+    {"id":"45","title":"قميص فانيلا كاروهات","imageUrl":"/clothes-photos/flannel.jpg","price":"SAR 240","sale":{"was":"SAR 320","now":"SAR 240","percentOff":25}},
+    {"id":"44","title":"توب بلا أكمام مضلّع بسحّاب","imageUrl":"/clothes-photos/braids.jpg","price":"SAR 290"},
+    {"id":"40","title":"كعب أسود بأحزمة","imageUrl":"/clothes-photos/black-heels.jpg","price":"SAR 763","sale":{"was":"SAR 1,090","now":"SAR 763","percentOff":30}},
+    {"id":"31","title":"نظارة شمسية سوداء مستديرة","imageUrl":"/clothes-photos/sunglasses.jpg","price":"SAR 448","sale":{"was":"SAR 640","now":"SAR 448","percentOff":30}},
+    {"id":"29","title":"خاتم ذهب وردي","imageUrl":"/clothes-photos/ring.jpg","price":"SAR 320"},
+    {"id":"28","title":"قلادة بسلسلة رفيعة","imageUrl":"/clothes-photos/necklace.jpg","price":"SAR 280"},
+    {"id":"27","title":"أساور متراكبة","imageUrl":"/clothes-photos/bracelets.jpg","price":"SAR 210"},
+    {"id":"26","title":"سلسلة يد ذهبية","imageUrl":"/clothes-photos/hand-jewel.jpg","price":"SAR 260"}
+   ]
+  },
+  "lists": {
+   "products": ["71","70","69","68","67","66"],
+   "products|popular": ["71","70","69","68"],
+   "products|price_asc": ["27","45","26","28","44","29"]
+  },
+  "categories": {
+   "products": [
+    {"id":"1","name":"فساتين","image_url":"/clothes-photos/blue-dot.jpg"},
+    {"id":"2","name":"ميدي","parent_id":"1","image_url":"/clothes-photos/stripe-dress.jpg"},
+    {"id":"3","name":"ماكسي","parent_id":"1","image_url":"/clothes-photos/cream-maxi.jpg"},
+    {"id":"4","name":"قصيرة","parent_id":"1","image_url":"/clothes-photos/blue-dot.jpg"},
+    {"id":"5","name":"عبايات","image_url":"/clothes-photos/long-floral.jpg"},
+    {"id":"6","name":"كلاسيكية","parent_id":"5","image_url":"/clothes-photos/abaya-sil.jpg"},
+    {"id":"7","name":"كيمونو","parent_id":"5","image_url":"/clothes-photos/long-floral.jpg"},
+    {"id":"8","name":"معاطف وجاكيتات","image_url":"/clothes-photos/olive-jacket.jpg"},
+    {"id":"9","name":"ترنش","parent_id":"8","image_url":"/clothes-photos/pink-trench.jpg"},
+    {"id":"10","name":"صوف","parent_id":"8","image_url":"/clothes-photos/brown-coat.jpg"},
+    {"id":"11","name":"جاكيتات","parent_id":"8","image_url":"/clothes-photos/olive-jacket.jpg"},
+    {"id":"12","name":"بلوزات وتريكو","image_url":"/clothes-photos/fleece.jpg"},
+    {"id":"13","name":"بلوزات","parent_id":"12","image_url":"/clothes-photos/look.jpg"},
+    {"id":"14","name":"تريكو","parent_id":"12","image_url":"/clothes-photos/fleece.jpg"},
+    {"id":"15","name":"دنيم","image_url":"/clothes-photos/fence-jeans.jpg"},
+    {"id":"16","name":"جينز","parent_id":"15","image_url":"/clothes-photos/fence-jeans.jpg"},
+    {"id":"17","name":"أحذية","image_url":"/clothes-photos/sneak-white.jpg"},
+    {"id":"18","name":"كعب عالٍ","parent_id":"17","image_url":"/clothes-photos/nude-heels.jpg"},
+    {"id":"19","name":"سنيكرز","parent_id":"17","image_url":"/clothes-photos/sneak-white.jpg"},
+    {"id":"20","name":"حقائب","image_url":"/clothes-photos/white-backpack.jpg"},
+    {"id":"21","name":"حقائب يد","parent_id":"20","image_url":"/clothes-photos/black-bag.jpg"},
+    {"id":"22","name":"حقائب ظهر","parent_id":"20","image_url":"/clothes-photos/white-backpack.jpg"},
+    {"id":"23","name":"إكسسوارات","image_url":"/clothes-photos/ring.jpg"},
+    {"id":"24","name":"نظارات","parent_id":"23","image_url":"/clothes-photos/sunglasses.jpg"},
+    {"id":"25","name":"مجوهرات","parent_id":"23","image_url":"/clothes-photos/ring.jpg"}
+   ]
+  },
+  "sales": [{"id":1,"title":"تخفيضات سريعة","percentOff":30,"remaining":7,"total":20,"productIds":[40,31,65,55,59,71]}],
+  "coupons": [{"code":"NEW20","percentOff":20}],
+  "boutiques": [
+   {"id":1,"name":"أتيليه نوار","logo":"/maarad/boutique-nawar.png","cover":"/clothes-photos/black-dress.jpg","area":"جدة"},
+   {
+    "id": 2,
+    "name": "عبايات لينا",
+    "logo": "/maarad/boutique-lina.png",
+    "cover": "/clothes-photos/abaya-road.jpg",
+    "area": "الرياض"
+   },
+   {"id":3,"name":"دار ورد","logo":"/maarad/boutique-ward.png","cover":"/clothes-photos/floral-romper.jpg","area":"الدمام"},
+   {
+    "id": 4,
+    "name": "معاطف رمال",
+    "logo": "/maarad/boutique-rimal.png",
+    "cover": "/clothes-photos/brown-coat.jpg",
+    "area": "الرياض"
+   },
+   {"id":5,"name":"سدى دنيم","logo":"/maarad/boutique-sada.png","cover":"/clothes-photos/fence-jeans.jpg","area":"الخبر"},
+   {"id":6,"name":"استوديو كحل","logo":"/maarad/boutique-kohl.png","cover":"/clothes-photos/red-pumps.jpg","area":"جدة"},
+   {
+    "id": 7,
+    "name": "لؤلؤ للمجوهرات",
+    "logo": "/maarad/boutique-lulu.png",
+    "cover": "/clothes-photos/necklace.jpg",
+    "area": "المدينة المنورة"
+   }
+  ]
+ },
+ "tr": {
+  "items": {
+   "products": [
+    {"id":"71","title":"Çizgili gömlek elbise","imageUrl":"/clothes-photos/stripe-dress.jpg","price":"SAR 693","sale":{"was":"SAR 990","now":"SAR 693","percentOff":30}},
+    {"id":"70","title":"Puantiyeli A kesim elbise","imageUrl":"/clothes-photos/blue-dot.jpg","price":"SAR 690"},
+    {"id":"69","title":"Krem katlı maksi elbise","imageUrl":"/clothes-photos/cream-maxi.jpg","price":"SAR 1,090"},
+    {"id":"68","title":"Küçük siyah elbise","imageUrl":"/clothes-photos/black-dress.jpg","price":"SAR 1,040"},
+    {"id":"67","title":"Önden yırtmaçlı kırmızı midi elbise","imageUrl":"/clothes-photos/red-dress.jpg","price":"SAR 960"},
+    {"id":"66","title":"Deve tüyü kruvaze midi elbise","imageUrl":"/clothes-photos/camel-dress.jpg","price":"SAR 1,150"},
+    {"id":"65","title":"Siyah triko kazak elbise","imageUrl":"/clothes-photos/knit-dress.jpg","price":"SAR 490","sale":{"was":"SAR 820","now":"SAR 490","percentOff":40}},
+    {"id":"59","title":"Çiçekli kimono abaya","imageUrl":"/clothes-photos/long-floral.jpg","price":"SAR 693","sale":{"was":"SAR 990","now":"SAR 693","percentOff":30}},
+    {"id":"55","title":"Deve tüyü suni kürk ceket","imageUrl":"/clothes-photos/fur-jacket.jpg","price":"SAR 602","sale":{"was":"SAR 860","now":"SAR 602","percentOff":30}},
+    {"id":"45","title":"Ekose flanel gömlek","imageUrl":"/clothes-photos/flannel.jpg","price":"SAR 240","sale":{"was":"SAR 320","now":"SAR 240","percentOff":25}},
+    {"id":"44","title":"Fermuarlı fitilli atlet","imageUrl":"/clothes-photos/braids.jpg","price":"SAR 290"},
+    {"id":"40","title":"Siyah bantlı topuklu","imageUrl":"/clothes-photos/black-heels.jpg","price":"SAR 763","sale":{"was":"SAR 1,090","now":"SAR 763","percentOff":30}},
+    {"id":"31","title":"Yuvarlak siyah güneş gözlüğü","imageUrl":"/clothes-photos/sunglasses.jpg","price":"SAR 448","sale":{"was":"SAR 640","now":"SAR 448","percentOff":30}},
+    {"id":"29","title":"Rose gold yüzük","imageUrl":"/clothes-photos/ring.jpg","price":"SAR 320"},
+    {"id":"28","title":"İnce zincir kolye","imageUrl":"/clothes-photos/necklace.jpg","price":"SAR 280"},
+    {"id":"27","title":"Kat kat bilezikler","imageUrl":"/clothes-photos/bracelets.jpg","price":"SAR 210"},
+    {"id":"26","title":"Altın el zinciri","imageUrl":"/clothes-photos/hand-jewel.jpg","price":"SAR 260"}
+   ]
+  },
+  "lists": {
+   "products": ["71","70","69","68","67","66"],
+   "products|popular": ["71","70","69","68"],
+   "products|price_asc": ["27","45","26","28","44","29"]
+  },
+  "categories": {
+   "products": [
+    {"id":"1","name":"Elbiseler","image_url":"/clothes-photos/blue-dot.jpg"},
+    {"id":"2","name":"Midi","parent_id":"1","image_url":"/clothes-photos/stripe-dress.jpg"},
+    {"id":"3","name":"Maksi","parent_id":"1","image_url":"/clothes-photos/cream-maxi.jpg"},
+    {"id":"4","name":"Mini","parent_id":"1","image_url":"/clothes-photos/blue-dot.jpg"},
+    {"id":"5","name":"Abayalar","image_url":"/clothes-photos/long-floral.jpg"},
+    {"id":"6","name":"Klasik","parent_id":"5","image_url":"/clothes-photos/abaya-sil.jpg"},
+    {"id":"7","name":"Kimono","parent_id":"5","image_url":"/clothes-photos/long-floral.jpg"},
+    {"id":"8","name":"Mont ve ceketler","image_url":"/clothes-photos/olive-jacket.jpg"},
+    {"id":"9","name":"Trençkotlar","parent_id":"8","image_url":"/clothes-photos/pink-trench.jpg"},
+    {"id":"10","name":"Yün kabanlar","parent_id":"8","image_url":"/clothes-photos/brown-coat.jpg"},
+    {"id":"11","name":"Ceketler","parent_id":"8","image_url":"/clothes-photos/olive-jacket.jpg"},
+    {"id":"12","name":"Bluz ve triko","image_url":"/clothes-photos/fleece.jpg"},
+    {"id":"13","name":"Bluzlar","parent_id":"12","image_url":"/clothes-photos/look.jpg"},
+    {"id":"14","name":"Triko","parent_id":"12","image_url":"/clothes-photos/fleece.jpg"},
+    {"id":"15","name":"Kot ve denim","image_url":"/clothes-photos/fence-jeans.jpg"},
+    {"id":"16","name":"Kot pantolonlar","parent_id":"15","image_url":"/clothes-photos/fence-jeans.jpg"},
+    {"id":"17","name":"Ayakkabılar","image_url":"/clothes-photos/sneak-white.jpg"},
+    {"id":"18","name":"Topuklular","parent_id":"17","image_url":"/clothes-photos/nude-heels.jpg"},
+    {"id":"19","name":"Spor ayakkabılar","parent_id":"17","image_url":"/clothes-photos/sneak-white.jpg"},
+    {"id":"20","name":"Çantalar","image_url":"/clothes-photos/white-backpack.jpg"},
+    {"id":"21","name":"El çantaları","parent_id":"20","image_url":"/clothes-photos/black-bag.jpg"},
+    {"id":"22","name":"Sırt çantaları","parent_id":"20","image_url":"/clothes-photos/white-backpack.jpg"},
+    {"id":"23","name":"Aksesuarlar","image_url":"/clothes-photos/ring.jpg"},
+    {"id":"24","name":"Güneş gözlükleri","parent_id":"23","image_url":"/clothes-photos/sunglasses.jpg"},
+    {"id":"25","name":"Takılar","parent_id":"23","image_url":"/clothes-photos/ring.jpg"}
+   ]
+  },
+  "sales": [{"id":1,"title":"Flaş indirim","percentOff":30,"remaining":7,"total":20,"productIds":[40,31,65,55,59,71]}],
+  "coupons": [{"code":"NEW20","percentOff":20}],
+  "boutiques": [
+   {
+    "id": 1,
+    "name": "Nawar Atelier",
+    "logo": "/maarad/boutique-nawar.png",
+    "cover": "/clothes-photos/black-dress.jpg",
+    "area": "Cidde"
+   },
+   {"id":2,"name":"Lina Abaya","logo":"/maarad/boutique-lina.png","cover":"/clothes-photos/abaya-road.jpg","area":"Riyad"},
+   {
+    "id": 3,
+    "name": "Dar Ward",
+    "logo": "/maarad/boutique-ward.png",
+    "cover": "/clothes-photos/floral-romper.jpg",
+    "area": "Dammam"
+   },
+   {
+    "id": 4,
+    "name": "Rimal Kaban",
+    "logo": "/maarad/boutique-rimal.png",
+    "cover": "/clothes-photos/brown-coat.jpg",
+    "area": "Riyad"
+   },
+   {"id":5,"name":"Sada Denim","logo":"/maarad/boutique-sada.png","cover":"/clothes-photos/fence-jeans.jpg","area":"Hubar"},
+   {"id":6,"name":"Kohl Studio","logo":"/maarad/boutique-kohl.png","cover":"/clothes-photos/red-pumps.jpg","area":"Cidde"},
+   {"id":7,"name":"Lulu Takı","logo":"/maarad/boutique-lulu.png","cover":"/clothes-photos/necklace.jpg","area":"Medine"}
+  ]
+ }
+}
