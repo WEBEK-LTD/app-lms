@@ -206,7 +206,8 @@ describe("71 the dashboard's receipt PDF", () => {
     const theirs = await planPayment(b.client.id, "paid");
     const pending = await planPayment(a.client.id, "pending");
     state.context = contextOf(a.user, a.client);
-    await expectPdf(await dashboardPdf(request(), params({ id: own.id })), ["YA-", "Ada Lovelace", "ada@academy.test", "Kashier", "TX-1"]);
+    // 292.10 With the seller of its own date (NOW is in October 2026), whenever it's downloaded.
+    await expectPdf(await dashboardPdf(request(), params({ id: own.id })), ["YA-", "Ada Lovelace", "ada@academy.test", "Kashier", "TX-1", "Cairo, Egypt"]);
     expect((await dashboardPdf(request(), params({ id: theirs.id }))).status).toBe(404);
     expect((await dashboardPdf(request(), params({ id: pending.id }))).status).toBe(404);
     expect((await dashboardPdf(request(), params({ id: "not-a-payment" }))).status).toBe(404);

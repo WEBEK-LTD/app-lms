@@ -273,7 +273,7 @@ describe("32 structured data", () => {
     expect(JSON.parse(text)).toEqual({ name: "</script><script>alert(1)</script> &  " });
   });
 
-  it("describes Yallapp, in Cairo, with the contact details (72: a number for Egypt and one for everywhere else)", () => {
+  it("describes Yallapp, its team in Cairo, with the contact details (72: a number for Egypt and one for everywhere else)", () => {
     expect(organizationLd(BASE, { email: "hello@yallapp.test", whatsapp: "+90 544 000 00 00", whatsappEgypt: "+20 100 000 0000" })).toEqual({
       "@context": "https://schema.org",
       "@type": "Organization",
@@ -290,7 +290,8 @@ describe("32 structured data", () => {
         "https://www.instagram.com/ya.ll.app/",
         "https://www.linkedin.com/company/yallapp/",
       ],
-      address: { "@type": "PostalAddress", addressLocality: "Cairo", addressCountry: "EG" },
+      // 292.12 The team's place, not the company's address.
+      location: { "@type": "Place", name: "The Yallapp team", address: { "@type": "PostalAddress", addressLocality: "Cairo", addressCountry: "EG" } },
       contactPoint: [
         {
           "@type": "ContactPoint",

@@ -62,7 +62,7 @@ export default async function SeoSchemaSettingsPage() {
           </div>
         </SectionForm>
         <Notice tone="neutral" icon="info">
-          Never company registration details: no registration or tax number and no legal address go in the structured data, only the city (Cairo).
+          Never company registration details: no registration or tax number and no legal address go in the structured data, only the city the team works from (Cairo).
         </Notice>
       </Section>
     </ReadOnly>

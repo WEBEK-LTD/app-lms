@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { designerSignUpAction } from "@/app/actions/designer";
 import { Logo } from "@/components/brand";
+import { CompanyNotice } from "@/components/company-notice";
 import { DashboardI18n, DocumentLang } from "@/components/dashboard-i18n";
 import { DashboardLanguage } from "@/components/dashboard-language";
 import { PhoneFrame } from "@/components/device-frame";
@@ -14,6 +15,7 @@ import { dashboardMessages, knownEnglish } from "@/i18n/dashboard";
 import { localePath } from "@/i18n/paths";
 import { countryOptions } from "@/lib/account/country";
 import { contextCan, getClientContext } from "@/lib/auth/session";
+import { companyNotice } from "@/lib/company";
 import { getVisitorContact } from "@/lib/contact";
 import { getStore } from "@/lib/data";
 import { dashboardText } from "@/lib/dashboard-lang";
@@ -153,6 +155,8 @@ export default async function JoinPage({ searchParams }: PageProps<"/designer/jo
               {t("studioMarket.support")}
             </a>
           </span>
+          {/* 292.11 The company that runs Yallapp, as in the sign-in pages' small footer. */}
+          <CompanyNotice text={companyNotice(lang, { office: false })} className="basis-full" />
         </footer>
       </div>
     </DashboardI18n>

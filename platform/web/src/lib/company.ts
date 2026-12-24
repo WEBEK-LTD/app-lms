@@ -38,6 +38,26 @@ export const LEGAL_COMPANY = {
   office: "167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF",
 } as const;
 
+/**
+ * 292.10 The day the company took over: the date on the legal pages that name
+ * it first. A receipt keeps the seller of its own date, however late it's
+ * made again: before this day, the lines receipts had then (Yallapp, Cairo,
+ * Egypt); from it on, the company's. If those pages go live later than that,
+ * move this day together with their date. Once they are live it stays as it
+ * is, whatever changes on them later: moving it would change the seller on
+ * receipts already given (tests/unit/phase292-company.test.ts).
+ */
+export const LEGAL_COMPANY_SINCE = "2026-12-24";
+
+/**
+ * 292.10 Whether the company had taken over by a document's date: a payment's
+ * moment (by its day in UTC, so its page and its PDF name the same seller in
+ * any time zone), or a day as it's kept ("2026-12-24", a payout's).
+ */
+export function companyOn(date: Date | string): boolean {
+  return (typeof date === "string" ? date : date.toISOString()).slice(0, 10) >= LEGAL_COMPANY_SINCE;
+}
+
 /** Latin words and numbers inside an Arabic line, read left to right as one piece. */
 const ltr = (text: string) => `\u2066${text}\u2069`;
 
@@ -63,12 +83,15 @@ export function companyLine(lang: Lang): string {
   return companyLines(lang).join(" · ");
 }
 
-/** 292 The same as a sentence, under the website's footer. */
-export function companyNotice(lang: Lang): string {
-  const { name, number, office } = LEGAL_COMPANY;
-  if (lang === "ar") return `تدير Yallapp شركة ${ltr(name)}، المسجّلة في إنجلترا وويلز برقم ${ltr(number)}. المقر المسجّل: ${ltr(office)}.`;
-  if (lang === "tr") return `Yallapp, İngiltere ve Galler'de ${number} şirket numarasıyla kayıtlı ${name} tarafından işletilir. Kayıtlı adres: ${office}.`;
-  return `Yallapp is run by ${name}, registered in England and Wales, company number ${number}. Registered office: ${office}.`;
+/** 292 The same in sentences, under the website's footer; 292.11 without the registered office (`office: false`) in the small footers, where a phone has little room. */
+export function companyNotice(lang: Lang, { office = true }: { office?: boolean } = {}): string {
+  const { name, number } = LEGAL_COMPANY;
+  const runBy = {
+    en: `Yallapp is run by ${name}, registered in England and Wales, company number ${number}.`,
+    ar: `تدير Yallapp شركة ${ltr(name)}، المسجّلة في إنجلترا وويلز برقم ${ltr(number)}.`,
+    tr: `Yallapp, İngiltere ve Galler'de ${number} şirket numarasıyla kayıtlı ${name} tarafından işletilir.`,
+  }[lang];
+  return office ? `${runBy} ${REGISTERED[lang].office}.` : runBy;
 }
 
 /** The footer's line, the same in every language: "© 2026 Yallapp". */

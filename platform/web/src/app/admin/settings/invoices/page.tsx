@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { formatDateTime } from "@/components/ui";
+import { formatDate, formatDateTime } from "@/components/ui";
 import { ReadOnly } from "@/components/read-only";
 import { can } from "@/lib/admin/permissions";
 import { requireAdmin } from "@/lib/auth/session";
+import { COMPANY_PLACE, LEGAL_COMPANY_SINCE } from "@/lib/company";
 import { getStore } from "@/lib/data";
 import type { PlatformSetting } from "@/lib/data/types";
 import { platformSettings } from "@/lib/settings/platform";
@@ -22,7 +23,7 @@ export default async function InvoiceSettingsPage() {
       <Section
         id="h-invoice"
         title="Invoices"
-        text="The receipts of plans and storage packs (a PDF in the payment email and in the dashboard) show Yallapp's name, the company that runs it with its number and registered office, the website and the contact details. Add other lines here when they should appear too, such as a VAT number."
+        text={`The receipts of plans and storage packs (a PDF in the payment email and in the dashboard) show Yallapp's name, the company that runs it with its number and registered office, the website and the contact details. A receipt for a payment before ${formatDate(new Date(LEGAL_COMPANY_SINCE))} says ${COMPANY_PLACE} instead of the company, as it did then. Add other lines here when they should appear too, such as a VAT number: they show on every receipt, the earlier ones too.`}
       >
         {invoice ? (
           <p className="m-0 text-sm text-muted">

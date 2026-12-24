@@ -249,7 +249,10 @@ export async function SiteFooter({ full = false, lang = DEFAULT_LANG, doc }: { f
   );
 }
 
-/** Small footer for sign-in and account pages. 55 `languages` adds the language switcher (the sign-in pages in every language). */
+/**
+ * Small footer for sign-in and account pages. 55 `languages` adds the language switcher (the sign-in pages in every language).
+ * 292.11 The company that runs Yallapp under it, as on the website's footer, which has its registered office too.
+ */
 export async function MiniFooter({ lang = DEFAULT_LANG, languages = false }: { lang?: Lang; languages?: boolean }) {
   const contact = await getContact();
   const f = messagesFor(lang).footer;
@@ -265,6 +268,7 @@ export async function MiniFooter({ lang = DEFAULT_LANG, languages = false }: { l
         <Link href={localePath(lang, "/privacy")} className="text-muted">{f.privacyShort}</Link>
         <WhatsAppLink lines={contact.lines} className="text-muted">{f.support}</WhatsAppLink>
       </span>
+      <CompanyNotice text={companyNotice(lang, { office: false })} className="basis-full text-muted" />
     </footer>
   );
 }

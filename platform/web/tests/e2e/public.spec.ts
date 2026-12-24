@@ -2,7 +2,8 @@ import { expect, test } from "@playwright/test";
 import { DOCS } from "../../src/content/docs";
 import { companyNotice, LEGAL_COMPANY } from "../../src/lib/company";
 
-const PAGES: { path: string; heading: RegExp; footer: boolean }[] = [
+/** 292.11 "small": the footer of the sign-in, sign-up and password pages, without the company's registered office. */
+const PAGES: { path: string; heading: RegExp; footer: true | "small" }[] = [
   { path: "/", heading: /Your business, as your own mobile app\./, footer: true },
   { path: "/solutions", heading: /An app for the way your business works/, footer: true },
   { path: "/solutions/academy", heading: /Your academy, in your students' pockets/, footer: true },
@@ -36,9 +37,9 @@ const PAGES: { path: string; heading: RegExp; footer: boolean }[] = [
   { path: "/terms", heading: /Terms of service/, footer: true },
   { path: "/privacy", heading: /Privacy policy/, footer: true },
   { path: "/refund", heading: /Refund policy/, footer: true },
-  { path: "/sign-in", heading: /Sign in/, footer: true },
-  { path: "/sign-up", heading: /Create your account/, footer: false },
-  { path: "/forgot-password", heading: /Reset your password/, footer: true },
+  { path: "/sign-in", heading: /Sign in/, footer: "small" },
+  { path: "/sign-up", heading: /Create your account/, footer: "small" },
+  { path: "/forgot-password", heading: /Reset your password/, footer: "small" },
   { path: "/this-page-does-not-exist", heading: /We can't find this page/, footer: true },
 ];
 
@@ -53,8 +54,22 @@ for (const width of [360, 1280]) {
         await expect(tab.getByRole("heading", { level: 1, name: page.heading })).toBeVisible();
         const overflow = await tab.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         expect(overflow).toBeLessThanOrEqual(0);
-        if (page.footer) await expect(tab.getByRole("contentinfo")).toContainText(`© ${new Date().getFullYear()} Yallapp`);
+        const footer = tab.getByRole("contentinfo");
+        await expect(footer).toContainText(`© ${new Date().getFullYear()} Yallapp`);
+        // 292 The company that runs Yallapp, with its number.
+        await expect(footer).toContainText(companyNotice("en", { office: page.footer !== "small" }));
       });
+    }
+
+    // 292.11 The same line on the sign-in and sign-up pages in the other languages.
+    for (const lang of ["ar", "tr"] as const) {
+      for (const path of ["/sign-in", "/sign-up"]) {
+        test(`/${lang}${path} names the company without horizontal scroll`, async ({ page: tab }) => {
+          await tab.goto(`/${lang}${path}`);
+          await expect(tab.getByRole("contentinfo")).toContainText(companyNotice(lang, { office: false }));
+          expect(await tab.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+        });
+      }
     }
   });
 }
@@ -192,7 +207,7 @@ test("the public site follows dark mode, and (73) the sign-in page too", async (
 
 test("the contact page says where the team is, and the legal pages name the company that runs Yallapp", async ({ page }) => {
   await page.goto("/contact");
-  await expect(page.getByRole("main")).toContainText("Based in Cairo, Egypt");
+  await expect(page.getByRole("main")).toContainText("Our team is in Cairo, Egypt");
   await page.goto("/terms");
   await expect(page.getByRole("heading", { name: "17. Disputes and your rights" })).toBeVisible();
   // 77 The business is responsible for its app's chat.
@@ -609,7 +624,7 @@ test("search engines get the sitemap, robots.txt, canonical addresses, link prev
   await page.goto("/");
   const home = await ld();
   expect(home.map((d) => d["@type"])).toEqual(["Organization", "WebSite", "SoftwareApplication"]);
-  expect(home[0].address).toEqual({ "@type": "PostalAddress", addressLocality: "Cairo", addressCountry: "EG" });
+  expect(home[0].location).toEqual({ "@type": "Place", name: "The Yallapp team", address: { "@type": "PostalAddress", addressLocality: "Cairo", addressCountry: "EG" } });
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /localhost:\d+\/?$/);
   await page.goto("/faq");
   const faqLd = await ld();

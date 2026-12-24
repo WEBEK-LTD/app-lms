@@ -211,8 +211,13 @@ export function jsonLdText(data: JsonLd | JsonLd[]): string {
     .replace(/\u2029/g, "\\u2029");
 }
 
-/** Yallapp, with its city and the contact details from the admin's Settings. */
-/** 72 Yallapp's two support numbers: Egypt's (areaServed EG) and the one for everywhere else. */
+/**
+ * Yallapp, with the city its team works from and the contact details from the
+ * admin's Settings. 72 Its two support numbers: Egypt's (areaServed EG) and
+ * the one for everywhere else. 292.12 The city is the team's place, not an
+ * `address`, which search engines show as the company's own; that one (its
+ * registered office, in London) stays out of here, like its number (280.3).
+ */
 export function organizationLd(base: string, contact: { email: string; whatsapp: string; whatsappEgypt: string }): JsonLd {
   return {
     "@context": CONTEXT,
@@ -226,7 +231,7 @@ export function organizationLd(base: string, contact: { email: string; whatsapp:
     slogan: "Your business, as your own mobile app.",
     knowsAbout: [...BRAND_KEYWORDS],
     sameAs: [...COMPANY.profiles],
-    address: { "@type": "PostalAddress", addressLocality: COMPANY.city, addressCountry: COMPANY.countryCode },
+    location: { "@type": "Place", name: `The ${COMPANY.name} team`, address: { "@type": "PostalAddress", addressLocality: COMPANY.city, addressCountry: COMPANY.countryCode } },
     contactPoint: [
       {
         "@type": "ContactPoint",

@@ -81,8 +81,8 @@ export async function SignUpPage({ lang }: { lang: Lang }) {
     { title: m.next3Title, text: m.next3Text },
   ];
   return (
+    // 292.11 With the small footer too: who runs Yallapp, where the account is made. An agency's address never serves this page (host-pages.ts).
     <AuthShell
-      footer={false}
       lang={lang}
       aside={
         <span className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px] text-muted">

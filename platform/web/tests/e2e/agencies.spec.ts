@@ -2,6 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, test, type Browser, type Page } from "@playwright/test";
 import { E2E } from "../../playwright.config";
+import { LEGAL_COMPANY } from "../../src/lib/company";
 
 /**
  * 92 Agencies: our team makes an account an agency; its owner adds a client
@@ -325,6 +326,13 @@ test("92.9 the agency chooses its ready address and asks for its domain; our tea
     await expect(visitor.locator('[data-brand="agency"]')).toHaveText("Nile Apps");
     await expect(visitor).toHaveTitle("Sign in · Nile Apps");
     await expect(visitor.getByRole("link", { name: "Create an account" })).toHaveCount(0);
+    // 292.11 Our small footer, with the company that runs Yallapp, isn't the agency's: neither here nor on the password page.
+    for (const path of ["/sign-in", "/forgot-password"]) {
+      await visitor.goto(path);
+      await expect(visitor.locator('[data-brand="agency"]')).toHaveText("Nile Apps");
+      await expect(visitor.getByRole("contentinfo")).toHaveCount(0);
+      await expect(visitor.locator("body")).not.toContainText(LEGAL_COMPANY.number);
+    }
     await visitor.goto("/sign-up");
     await expect(visitor).toHaveURL(/\/sign-in$/);
     // 92.9b Its clients' apps' download pages are served there (an address with no app: not found, not the sign-in).
@@ -337,6 +345,7 @@ test("92.9 the agency chooses its ready address and asks for its domain; our tea
   const forged = await (await browser.newContext({ extraHTTPHeaders: { ...extraHTTPHeaders, "x-yallapp-host": domain } })).newPage();
   await forged.goto("/sign-in");
   await expect(forged.locator('[data-brand="agency"]')).toHaveCount(0);
+  await expect(forged.getByRole("contentinfo")).toContainText(LEGAL_COMPANY.name);
   await forged.context().close();
 });
 

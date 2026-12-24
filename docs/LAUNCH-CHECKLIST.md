@@ -1004,7 +1004,17 @@ stores under the same accounts as Yallapp Business, through the workflow
       registered office on their own (`src/lib/company.ts`, Phase 292), with
       the website and the contact details of Admin › Settings. In
       **Admin › Settings › Invoices** write only what should appear besides,
-      one per line, such as a VAT number once the company has one.
+      one per line, such as a VAT number once the company has one: a line
+      there shows on every receipt, the earlier payments' too.
+- [ ] The day the company takes over is 24 December 2026, on the legal pages
+      and in `LEGAL_COMPANY_SINCE` (`src/lib/company.ts`): receipts of
+      payments before it keep "Cairo, Egypt". If this goes live on a later
+      day, change that constant and the dates of the legal pages together
+      (`LEGAL_UPDATED` in `src/content/legal.ts`, `updated` in
+      `src/content/ar/legal.ts` and `src/content/tr/legal.ts`, and
+      `src/components/community/site/privacy-words.ts`), then run
+      `node scripts/legal-history.mjs`; `phase292-company.test.ts` fails
+      while they differ. Once live, the day stays as it is.
 - [ ] Decide with the accountant whether these receipts are enough or a
       tax invoice is needed (Egypt's e-receipt, Turkey's e-Arşiv): they
       have no tax lines (ROADMAP 71.10).

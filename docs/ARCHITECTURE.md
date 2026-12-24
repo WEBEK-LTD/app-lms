@@ -1963,11 +1963,15 @@ download.
   total, refunds and the status, the provider and its reference, and the
   dollar price a client saw. Amounts are written as on the dashboard
   (`formatAmount` for Yallapp's prices, `formatCents` for a business's). No
-  tax lines and no registration details that aren't set. Yallapp's receipts
-  follow the client's language (`users.language`; the dashboard's language
-  for its own download); a business's follow the `lang` asked for when the
-  app has it, else the app's main language (a customer's own language isn't
-  kept with an order).
+  tax lines and no registration details that aren't set. A receipt is made
+  again at each download, so Yallapp's keep the seller of their own date
+  (`companyOn` in `lib/company.ts`): the company from the UTC day
+  `LEGAL_COMPANY_SINCE` on, and "Cairo, Egypt", as they said then, for a
+  payment or a designer's payout before it. Yallapp's receipts follow the
+  client's language (`users.language`; the dashboard's language for its own
+  download); a business's follow the `lang` asked for when the app has it,
+  else the app's main language (a customer's own language isn't kept with
+  an order).
 - **Who may download** (`lib/receipts/service.ts`, each answer
   `application/pdf`, `attachment`, `private, no-store`): the dashboard's
   `/dashboard/license/receipts/<id>/pdf` gives only the account's own paid
