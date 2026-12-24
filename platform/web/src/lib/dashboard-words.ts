@@ -50,6 +50,21 @@ export function pageHead(title: string, text: Pick<DashboardText, "brand">): Met
   return { ...brandHead(text), title: text.brand ? { absolute: `${title} · ${text.brand.name}` } : title };
 }
 
+/**
+ * The head of a frame around pages (the dashboard's, Studio's): its own
+ * title, for a page without one, and what goes after each page's. A
+ * white-labelled client's is whole as it is, "Dashboard · Nile Apps": the
+ * website's own template would add our name to it.
+ */
+export function frameHead(title: string, after: string, text: Pick<DashboardText, "brand">): Metadata {
+  const name = text.brand?.name;
+  return {
+    ...brandHead(text),
+    title: name ? { absolute: title.includes(name) ? title : `${title} · ${name}`, template: `%s · ${name}` } : { default: title, template: `%s · ${after}` },
+    robots: { index: false },
+  };
+}
+
 /** What `DashboardI18n` gives the browser of these words (components/dashboard-i18n.tsx), and no more of the brand than its frame shows. */
 export function browserWords({ lang, brand }: Pick<DashboardText, "lang" | "brand">) {
   return {

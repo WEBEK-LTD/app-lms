@@ -9,7 +9,7 @@ import { dashboardText } from "@/lib/dashboard-lang";
 import { OurPagesProvider } from "@/components/our-pages";
 import { ShopSampleProvider } from "@/components/studio/shop-sample";
 import { getStore } from "@/lib/data";
-import { brandHead, browserWords } from "@/lib/dashboard-words";
+import { browserWords, frameHead } from "@/lib/dashboard-words";
 import { currentRates } from "@/lib/money/rates";
 import { shopSampleOf } from "@/lib/studio/shop-sample";
 
@@ -35,14 +35,8 @@ const cairoArabic = localFont({
 const studioFont = `${cairoLatin.style.fontFamily}, ${cairoArabic.style.fontFamily}`;
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { ...brandHead(await dashboardText()), ...(await frameTitle()) };
-}
-
-async function frameTitle(): Promise<Metadata> {
-  const { t } = await dashboardText();
-  // 92.8 A white-labelled agency's client: its agency's name on the tab.
-  const brand = await currentBrand();
-  return { title: { default: t("studio.title"), template: brand ? `%s · ${brand.name}` : "%s · Yallapp Studio" }, robots: { index: false } };
+  const text = await dashboardText();
+  return frameHead(text.t("studio.title"), "Yallapp Studio", text);
 }
 
 /**
