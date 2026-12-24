@@ -1,6 +1,6 @@
 import { getDashT, type DashKey } from "@/i18n/dashboard";
 import { KINDS, type KindInfo } from "@/lib/app/kinds";
-import { ALL_DEMO_TYPES, DEMO_TYPES, demoKind, type DemoId } from "@/lib/demo/constants";
+import { ALL_DEMO_TYPES, DEMO_TYPES, demoKind, isStudioDemo, type DemoId } from "@/lib/demo/constants";
 import { DEMO_BRANDS } from "@/lib/demo/content";
 import { lookColour } from "@/lib/demo/picker";
 import { startTemplateOf, templateColour, templateShelves, type StartTemplate } from "@/lib/demo/start-templates";
@@ -27,7 +27,7 @@ export function startGroups(on: (engine: KindInfo["engine"]) => boolean): StartG
   const t = getDashT("en");
   // "Lujain (Clothes)": the demo's name and what its business is.
   const named = (id: DemoId) => {
-    const type = shopTypeOfDemo(id);
+    const type = isStudioDemo(id) ? shopTypeOfDemo(id) : null;
     return `${DEMO_BRANDS[id].appName} (${type ? t(`shopTypes.type_${type.id}` as DashKey) : demoKind(id).name})`;
   };
   return [
