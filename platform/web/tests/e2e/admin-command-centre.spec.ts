@@ -47,6 +47,16 @@ test.afterAll(async () => {
   await page.context().close();
 });
 
+/** Ctrl K on a page that has just loaded: pressed again until the page is live and the palette opens (a key pressed before that has no one to read it). */
+async function openPalette() {
+  const dialog = page.getByRole("dialog", { name: "Find a client" });
+  await expect(async () => {
+    await page.keyboard.press("Control+k");
+    await expect(dialog).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 30_000 });
+  return dialog;
+}
+
 test("the list groups clients by what to do next, with the business at a glance", async () => {
   await page.goto("/admin/clients");
   await expect(page.getByRole("heading", { level: 1, name: "Clients" })).toBeVisible();
@@ -81,9 +91,7 @@ test("the list groups clients by what to do next, with the business at a glance"
 test("the search palette finds a client by phone and opens them with Enter", async () => {
   await page.goto("/admin/watching");
   // From any admin page: the header's field, Ctrl K and "/".
-  await page.keyboard.press("Control+k");
-  const dialog = page.getByRole("dialog", { name: "Find a client" });
-  await expect(dialog).toBeVisible();
+  const dialog = await openPalette();
   await expect(dialog).toContainText("Recent clients");
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
@@ -234,8 +242,7 @@ test("light or dark is kept for the team member", async () => {
   await page.reload();
   await expect(html).toHaveAttribute("data-theme", theme);
   // The palette and the list are themed: their text stays readable in the theme.
-  await page.keyboard.press("Control+k");
-  const dialog = page.getByRole("dialog", { name: "Find a client" });
+  const dialog = await openPalette();
   const colors = await dialog.evaluate((el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el).color]);
   expect(colors[0]).not.toBe(colors[1]);
   await page.keyboard.press("Escape");
