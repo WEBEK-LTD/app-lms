@@ -10,7 +10,7 @@ import { renewAgain, stillRenews, stopRenewals } from "@/lib/billing/subscriptio
 import { sendSubscriptionCancelledMail, subscriptionDeps } from "@/lib/billing/subscription-env";
 import { getStore } from "@/lib/data";
 import type { DataStore } from "@/lib/data/store";
-import type { YallappSubscription } from "@/lib/data/types";
+import type { App, YallappSubscription } from "@/lib/data/types";
 import { appUrl, encryptionKey, paymentApiUrls } from "@/lib/env";
 import { PaymentError } from "@/lib/payments/errors";
 import { licensePath } from "@/lib/studio/section";
@@ -22,8 +22,9 @@ import { licensePath } from "@/lib/studio/section";
  * client's own, for one of the apps this person may use.
  */
 
-/** Where the page shows it: 298 the plan's at the top of the page, an add-on's in the list under the plans. */
-const shownAt = (subscription: Pick<YallappSubscription, "purpose">) => (subscription.purpose === "plan" ? "" : "#renewals");
+/** Where the page shows it: 298 the app's own plan at the top, an add-on or a plan that waits for the first regular app in the list under the plans. */
+const shownAt = (app: Pick<App, "id"> | null, subscription: Pick<YallappSubscription, "purpose" | "appId">) =>
+  subscription.purpose === "plan" && subscription.appId === (app?.id ?? null) ? "" : "#renewals";
 
 async function ownSubscription(formData: FormData) {
   const context = await clientFor("billing");
@@ -52,7 +53,7 @@ export async function stopRenewingAction(formData: FormData): Promise<void> {
     await recordStaffChange(context, `${done.failed.length ? "Asked to stop" : "Stopped"} a ${gatewayOf(subscription)} renewal`);
   }
   revalidatePath("/dashboard", "layout");
-  redirect(licensePath(context.app, `?renewal=${outcome}${shownAt(subscription)}`));
+  redirect(licensePath(context.app, `?renewal=${outcome}${shownAt(context.app, subscription)}`));
 }
 
 const gatewayOf = (subscription: Pick<YallappSubscription, "provider">) => (subscription.provider === "stripe" ? "Stripe" : "PayPal");
@@ -72,10 +73,10 @@ async function runsUntil(store: DataStore, s: YallappSubscription, now: Date): P
  */
 export async function resumeRenewingAction(formData: FormData): Promise<void> {
   const { context, store, subscription } = await ownSubscription(formData);
-  if (context.staff) redirect(licensePath(context.app, shownAt(subscription)));
+  if (context.staff) redirect(licensePath(context.app, shownAt(context.app, subscription)));
   const done = stillRenews(subscription) ? "renews" : await renewAgain({ store, now: new Date(), encryptionKey: encryptionKey(), urls: paymentApiUrls() }, subscription);
   revalidatePath("/dashboard", "layout");
-  redirect(licensePath(context.app, `?renewal=${done === "renews" ? "resumed" : done === "over" ? "over" : "busy"}${shownAt(subscription)}`));
+  redirect(licensePath(context.app, `?renewal=${done === "renews" ? "resumed" : done === "over" ? "over" : "busy"}${shownAt(context.app, subscription)}`));
 }
 
 /**
@@ -86,18 +87,18 @@ export async function resumeRenewingAction(formData: FormData): Promise<void> {
  */
 export async function changeCardAction(formData: FormData): Promise<void> {
   const { context, store, subscription } = await ownSubscription(formData);
-  if (context.staff) redirect(licensePath(context.app, shownAt(subscription)));
+  if (context.staff) redirect(licensePath(context.app, shownAt(context.app, subscription)));
   const deps = await subscriptionDeps(store, subscription);
   let url: string | null = null;
   try {
     url = deps
       ? await changeCardUrl(deps, subscription, {
           done: `${appUrl()}/api/pay/stripe/card?session_id={CHECKOUT_SESSION_ID}`,
-          cancelled: `${appUrl()}${licensePath(context.app, shownAt(subscription))}`,
+          cancelled: `${appUrl()}${licensePath(context.app, shownAt(context.app, subscription))}`,
         })
       : null;
   } catch (e) {
     if (!(e instanceof PaymentError)) throw e;
   }
-  redirect(url ?? licensePath(context.app, `?renewal=failed${shownAt(subscription)}`));
+  redirect(url ?? licensePath(context.app, `?renewal=failed${shownAt(context.app, subscription)}`));
 }
