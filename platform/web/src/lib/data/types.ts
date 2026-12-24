@@ -763,6 +763,8 @@ export interface AppWhatsappSender {
 export interface FirstSteps {
   /** The demo's id (lib/demo/constants.ts DemoId). */
   demo: string;
+  /** 295 The template it started from when that isn't the demo's own (Raya, Maarad: lib/demo/start-templates.ts), whose name is said then. */
+  template?: string;
   startedAt: string;
   /** Steps marked done by hand: `photos`. */
   done: string[];

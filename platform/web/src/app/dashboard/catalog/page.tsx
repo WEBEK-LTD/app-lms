@@ -12,8 +12,7 @@ import { servedPrice } from "@/lib/catalog/variants";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { richText } from "@/i18n/rich";
 import { SampleEntries } from "@/components/samples";
-import { DEMO_BRANDS } from "@/lib/demo/content";
-import { startedFromDemo } from "@/lib/demo/start";
+import { startedFromDemo, startedFromName } from "@/lib/demo/start";
 import { CatalogAnchors, CatalogTabs } from "./tabs";
 import { ProductsBrowser, type ProductRowData } from "./products-browser";
 import { isSort, type ProductFilters } from "./product-filters";
@@ -54,7 +53,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
   const fulfilment = fulfilmentOf(app);
   const restaurant = kind === "restaurant";
   const demo = startedFromDemo(app);
-  const sampleLabel = demo ? { label: t("start.first.from", { demo: DEMO_BRANDS[demo].appName }), demo } : { label: t("samples.badge"), demo: null };
+  const sampleLabel = demo ? { label: t("start.first.from", { demo: startedFromName(app, t) ?? "" }), demo } : { label: t("samples.badge"), demo: null };
 
   const has = products.length > 0;
   const shown = products.filter((p) => p.active && p.stock !== 0).length;

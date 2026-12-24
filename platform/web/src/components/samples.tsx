@@ -5,8 +5,7 @@ import { Badge, Notice, btn } from "@/components/ui";
 import { KitCallout, KitDemoLine } from "@/components/studio-page";
 import { getStore } from "@/lib/data";
 import { getClientContext } from "@/lib/auth/session";
-import { DEMO_BRANDS } from "@/lib/demo/content";
-import { startedFromDemo } from "@/lib/demo/start";
+import { startedFromDemo, startedFromName } from "@/lib/demo/start";
 import type { App } from "@/lib/data/types";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { richText } from "@/i18n/rich";
@@ -95,10 +94,11 @@ export async function SampleBadge({ sample }: { sample: boolean | undefined }) {
   const { t } = await dashboardText();
   const app = (await getClientContext())?.app ?? null;
   const demo = app ? startedFromDemo(app) : null;
-  if (demo) {
+  const from = app ? startedFromName(app, t) : null;
+  if (demo && from) {
     return (
       <span data-from-demo={demo}>
-        <Badge tone="info">{t("start.first.from", { demo: DEMO_BRANDS[demo].appName })}</Badge>
+        <Badge tone="info">{t("start.first.from", { demo: from })}</Badge>
       </span>
     );
   }

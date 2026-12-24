@@ -10,8 +10,9 @@ import { getStore } from "@/lib/data";
 import { DEFAULT_HOSTED_SETTINGS } from "@/lib/data/types";
 import { demoKind } from "@/lib/demo/constants";
 import { DEMO_BRANDS } from "@/lib/demo/content";
-import { demoOfSlug, lookColour, lookOf, pickerPath } from "@/lib/demo/picker";
+import { demoOfSlug, lookColour, pickerPath } from "@/lib/demo/picker";
 import { DEMO_NAME_MAX, firstStepsOf, makeFromDemo } from "@/lib/demo/start";
+import { isDemoItself, startTemplateOf, templateColour, templatePath } from "@/lib/demo/start-templates";
 import { appPlan } from "@/lib/entitlements";
 import { appTypeOn, getSwitches } from "@/lib/switches";
 
@@ -42,14 +43,15 @@ export async function startFromDemoAction(formData: FormData): Promise<void> {
   const demo = demoOfSlug(String(formData.get("demo") ?? ""));
   if (!demo) redirect(pickerPath({ adding: context.apps.length > 0 }));
   const adding = context.apps.length > 0;
-  // 130 A Studio demo's chosen look (223 any of its Signature looks; missing, the demo itself: its main look).
-  const look = lookOf(demo, formData.get("look"));
-  const back = (problem: string): never => redirect(`${pickerPath({ demo, make: true, adding, look })}${adding || look ? "&" : "?"}error=${problem}`);
+  // 130 A Studio demo's chosen look (223 any of its Signature looks), or 295 another of its templates; missing, the demo itself.
+  const chosen = startTemplateOf(demo, { look: formData.get("look"), template: formData.get("template") });
+  const step = chosen ? templatePath(chosen, { make: true, adding }) : pickerPath({ demo, make: true, adding });
+  const back = (problem: string): never => redirect(`${step}${step.includes("?") ? "&" : "?"}error=${problem}`);
   const name = String(formData.get("name") ?? "").trim().replace(/\s+/g, " ");
   if (!name || name.length > DEMO_NAME_MAX) back("name");
   if (context.apps.length >= MAX_APPS_PER_CLIENT) back("limit");
   const typed = String(formData.get("colour") ?? "");
-  const colour = /^#[0-9a-f]{6}$/i.test(typed) ? typed.toUpperCase() : lookColour(demo, look);
+  const colour = /^#[0-9a-f]{6}$/i.test(typed) ? typed.toUpperCase() : chosen ? templateColour(chosen) : lookColour(demo, null);
   const logoAssetId = await ownAsset(context.client.id, formData.get("logoAssetId"), "logo");
   const iconAssetId = await ownAsset(context.client.id, formData.get("iconAssetId"), "icon");
   if (logoAssetId === false || iconAssetId === false) back("logo");
@@ -66,11 +68,11 @@ export async function startFromDemoAction(formData: FormData): Promise<void> {
       store,
       // 132.40 In the owner's language: an Arabic or Turkish dashboard's app has it as its main one.
       { clientId: context.client.id, plan: await appPlan(store, license, now), lang: await ownerLang(context) },
-      { demo, name, colour, logoAssetId: logoAssetId || null, iconAssetId: iconAssetId || null, ...(look ? { look } : {}) },
+      { demo, name, colour, logoAssetId: logoAssetId || null, iconAssetId: iconAssetId || null, ...(chosen?.look ? { look: chosen.look } : {}), ...(chosen && !chosen.look ? { template: chosen.id } : {}) },
       now,
     );
     await chooseApp(made.app.id);
-    await recordStaffChange({ ...context, app: made.app }, `Started an app from the ${DEMO_BRANDS[demo].appName} demo`, { appType: null }, { appType: kind.engine, vertical: kind.vertical, section: made.app.section ?? "regular" });
+    await recordStaffChange({ ...context, app: made.app }, `Started an app from the ${DEMO_BRANDS[demo].appName} demo${chosen && !isDemoItself(chosen) ? ` (template ${chosen.id})` : ""}`, { appType: null }, { appType: kind.engine, vertical: kind.vertical, section: made.app.section ?? "regular" });
     open = made.open;
   } catch (error) {
     console.error(`[demo start] ${error instanceof Error ? error.message : String(error)}`);
