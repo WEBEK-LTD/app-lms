@@ -8,6 +8,7 @@ import type { Pickable } from "@/lib/hosted/pages/pickable";
 import type { CoverView } from "@/lib/studio-market/catalog";
 import { phonePickable, withOwnContent } from "@/lib/studio-market/phone-contents";
 import type { PhonesData } from "@/lib/studio-market/phones";
+import { signOutLast } from "@/lib/studio/signed-in";
 import "./market.css";
 
 /**
@@ -76,13 +77,13 @@ function screenPartOf(view: CoverView, lang: string): ScreenPartInfo | undefined
   return screen ? { name: inLang(screen.names, lang) ?? "", drawing: screen.drawing ?? null, looksHref: null, words: { drawnLook: "", drawnOwn: "", open: "", hint: "" }, plain: screen.plain } : undefined;
 }
 
-/** The page itself, as the app draws it (in the browser only, `useMounted`). */
+/** The page itself, as the app draws it for someone signed in, whose app is full (in the browser only, `useMounted`). */
 export function AppPage({ view, dark = false, lang }: { view: CoverView; dark?: boolean; lang?: string }) {
   const { pickable, words } = useContext(Context);
   const shown = lang ?? view.lang;
   const said = inLang(words, shown);
   if (!said) return null;
-  return <StudioView page={view.page} lang={shown as CoverView["lang"]} defaultLang={view.defaultLang} dark={dark} look={view.look} pickable={pickable(view.content, shown)} screenPart={screenPartOf(view, shown)} quickAdd={view.quickAdd} {...said} />;
+  return <StudioView page={signOutLast(view.page)} signedIn lang={shown as CoverView["lang"]} defaultLang={view.defaultLang} dark={dark} look={view.look} pickable={pickable(view.content, shown)} screenPart={screenPartOf(view, shown)} quickAdd={view.quickAdd} {...said} />;
 }
 
 /** The page in a phone `width` wide; `dark` draws its dark look. The phone's screen is scrolled to the page's top. */
@@ -95,9 +96,9 @@ export function TemplatePhone({ view, width, dark = false, lang, className = "",
   return (
     <PhoneFrame aria-hidden="true" className={`mk-phone flex-none ${className}`} style={{ width }} screenClassName={`aspect-[1080/2340] ${dark ? "bg-[#14121F]" : "bg-[#FBF8F2]"}`}>
       {view && mounted ? (
-        <div dir="ltr" className={scroll ? "absolute inset-0 overflow-y-auto overflow-x-hidden" : "absolute inset-0 overflow-hidden"}>
-          {/* Scrolled (the demo): zoomed, so the screen scrolls the page's real height; else scaled, as Studio's home draws a project. */}
-          <div style={scroll ? { width: SCREEN_WIDTH, minHeight: (inner * (2340 / 1080)) / scale, zoom: scale } : { width: SCREEN_WIDTH, minHeight: (inner * (2340 / 1080)) / scale, transform: `scale(${scale})`, transformOrigin: "top left", pointerEvents: "none" }}>
+        <div dir="ltr" className={`absolute inset-0 text-start ${scroll ? "overflow-y-auto overflow-x-hidden" : "overflow-hidden"}`}>
+          {/* As tall as the phone's screen, which a short page fills with its tabs at the foot, and where a bar pinned to the foot stays. Scrolled (the demo): zoomed, so the screen scrolls the page's real height; else scaled, as Studio's home draws a project. */}
+          <div style={{ width: SCREEN_WIDTH, height: (inner * (2340 / 1080)) / scale, ...(scroll ? { zoom: scale } : { overflow: "hidden", transform: `scale(${scale})`, transformOrigin: "top left", pointerEvents: "none" }) }}>
             <AppPage view={view} dark={dark} lang={lang} />
           </div>
         </div>
@@ -111,9 +112,9 @@ export function PageThumb({ view, width, height, dark = false, lang }: { view: C
   const mounted = useMounted();
   const scale = width / SCREEN_WIDTH;
   return (
-    <span aria-hidden="true" dir="ltr" className={`relative block overflow-hidden ${dark ? "bg-[#14121F]" : "bg-[#FBF8F2]"}`} style={{ width, height }}>
+    <span aria-hidden="true" dir="ltr" className={`relative block overflow-hidden text-start ${dark ? "bg-[#14121F]" : "bg-[#FBF8F2]"}`} style={{ width, height }}>
       {mounted ? (
-        <span className="block" style={{ width: SCREEN_WIDTH, minHeight: height / scale, transform: `scale(${scale})`, transformOrigin: "top left", pointerEvents: "none" }}>
+        <span className="block overflow-hidden" style={{ width: SCREEN_WIDTH, height: height / scale, transform: `scale(${scale})`, transformOrigin: "top left", pointerEvents: "none" }}>
           <AppPage view={view} dark={dark} lang={lang} />
         </span>
       ) : null}
