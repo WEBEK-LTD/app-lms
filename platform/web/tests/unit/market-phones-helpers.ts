@@ -16,7 +16,8 @@ import { connectorFor } from "@/lib/hosted/connectors";
 import { courseItem } from "@/lib/hosted/pages";
 import { itemResolver } from "@/lib/hosted/pages/items";
 import { productFallbacks } from "@/lib/hosted/pages/lists";
-import { pickableContent, type Pickable } from "@/lib/hosted/pages/pickable";
+import { pickableContent, readProductPage, type Pickable } from "@/lib/hosted/pages/pickable";
+import type { ProductPage } from "@/lib/hosted/pages/product-page";
 import type { ItemSource, ItemsQuery, StudioNode } from "@/lib/pages/types";
 import * as SAMPLES from "@/lib/samples/content";
 import { houseContent, houseVersions } from "@/lib/studio-market/house";
@@ -71,6 +72,33 @@ function queriesOf(pages: readonly PhonePage[]): { source: ItemSource; query: It
   };
   pages.forEach((p) => visit(p.page.body));
   return [...out.values()];
+}
+
+/** 295.10 The elements their product pages have, by what each asks of the product; none: the app's own product screen. */
+function askedOfProduct(pages: readonly PhonePage[]): Set<string> {
+  const out = new Set<string>();
+  const visit = (n: StudioNode): void => {
+    if (n.type.startsWith("product_")) out.add(`${n.type.slice(8)} ${n.product_part?.look ?? ""}`).add(n.type === "product_related" ? (n.product_part?.related ?? "related") : n.type.slice(8));
+    n.children?.forEach(visit);
+  };
+  pages.forEach((p) => visit(p.page.body));
+  return out;
+}
+
+/** How many of them a product fills. */
+function fills(page: ProductPage, asked: ReadonlySet<string>): number {
+  const has: [string, boolean][] = [
+    ["variants", page.choices.length > 0],
+    ["variants swatches", page.choices.some((c) => c.options.some((o) => o.swatch))],
+    ["gallery stacked", page.images.length > 1],
+    ["gallery thumbs", page.images.length > 1],
+    ["description", page.text.length > 0],
+    ["specs", page.details.length > 0],
+    ["specs dimensions", Boolean(page.size)],
+    ["related", page.related.length > 3],
+    ["complete_look", page.look.length > 1],
+  ];
+  return has.filter(([what, yes]) => yes && asked.has(what)).length;
 }
 
 // ——— The demos' words in Arabic and Turkish ———
@@ -219,8 +247,20 @@ async function rowsOf({ app, store }: Demo, pick: Pickable, lang: Lang): Promise
   return {};
 }
 
+/** 295.10 The product their product pages open on, as its own page in the app says it: the first, as the app lists them, that fills the most of them. */
+async function productPageOf({ app, store }: Demo, pick: Pickable, asked: ReadonlySet<string>, lang: Lang): Promise<ProductPage | null> {
+  if (!asked.size) return null;
+  const connector = connectorFor(app, KEY, { store, assetUrl, platformUrl: BASE })!;
+  let best: ProductPage | null = null;
+  for (const e of pick.items.products ?? []) {
+    const page = await readProductPage(app, connector, e.id, NOW, lang);
+    if (page && (!best || fills(page, asked) > fills(best, asked))) best = page;
+  }
+  return best;
+}
+
 /** All an app's phones could show, in a language, its photos under the platform's addresses. */
-async function contentOf(demo: Demo, queries: ReturnType<typeof queriesOf>, lang: Lang): Promise<PhoneContent> {
+async function contentOf(demo: Demo, queries: ReturnType<typeof queriesOf>, asked: ReadonlySet<string>, lang: Lang): Promise<PhoneContent> {
   const { app, store, english } = demo;
   const t = (text: string) => (english ? say(text, lang) : text);
   const pick = await pickableContent(app, { store, key: KEY, assetUrl, platformUrl: BASE, lang }, NOW);
@@ -248,6 +288,7 @@ async function contentOf(demo: Demo, queries: ReturnType<typeof queriesOf>, lang
     lists,
     categories: Object.fromEntries(Object.entries(pick.categories).map(([source, all]) => [source, all.map((c) => ({ ...c, name: t(c.name) }))])),
     rows: await rowsOf(demo, pick, lang),
+    productPage: await productPageOf(demo, pick, asked, lang),
     ...(shop
       ? {
           // Its name is in each language in every demo.
@@ -288,12 +329,13 @@ export async function demoContentsNow(): Promise<PhoneContents> {
     const raw: { key: string; lang: Lang; demo: Demo; content: PhoneContent }[] = [];
     for (const [key, of] of pages) {
       const queries = queriesOf(of);
+      const asked = askedOfProduct(of);
       for (const lang of PHONE_LANGS) {
         const demo: Demo =
           key === "clothes_maarad"
             ? await maarad(lang, (k) => (existsSync(join(folder, k)) ? readFileSync(join(folder, k)) : null))
             : { app: (await store.getAppById(made.apps.find((a) => a.type === key)!.appId))!, store, blob: (k) => blobs.get(k) ?? null, english: ENGLISH_ONLY.includes(key) };
-        raw.push({ key, lang, demo, content: contentFor(await contentOf(demo, queries, lang), of) });
+        raw.push({ key, lang, demo, content: contentFor(await contentOf(demo, queries, asked, lang), of) });
       }
     }
     // The photos: the site's files with the same bytes.

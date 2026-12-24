@@ -104,7 +104,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps<"
       id: a.id,
       name: appLabel(a),
       logoUrl: a.logoAssetId ? assetUrl(a.logoAssetId) : null,
-      pickable: i < 3 && a.backend === "hosted" ? await pickableContent(a, { store, key: encryptionKey(), assetUrl, platformUrl: appUrl() }, now).catch(() => null) : null,
+      pickable: i < 3 && a.backend === "hosted" ? await pickableContent(a, { store, key: encryptionKey(), assetUrl, platformUrl: appUrl(), productPage: true }, now).catch(() => null) : null,
     })),
   );
   const query = await searchParams;

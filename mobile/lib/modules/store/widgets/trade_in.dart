@@ -22,25 +22,33 @@ import 'tech_widgets.dart';
 /// The trade-in card: what the shop pays at most, and a button that opens
 /// the estimator ([TradeInScreen]).
 class TradeInCard extends ConsumerWidget {
-  const TradeInCard({super.key, required this.rules, this.accent, this.title});
+  const TradeInCard({
+    super.key,
+    required this.rules,
+    this.accent,
+    this.title,
+    this.boxed = false,
+    this.color,
+  });
 
   final TradeInRules rules;
   final Color? accent;
   final String? title;
 
+  /// In a box of the page's, in its [color] ([TechBox]).
+  final bool boxed;
+  final Color? color;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final p = context.palette;
     final tint = accent ?? p.primary;
+    final box = TechBox(p, boxed: boxed, color: color);
     final currency = ref.watch(appConfigProvider).store?.currency ?? '';
     return Container(
       key: const ValueKey('trade-in-card'),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: p.surface,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: p.border),
-      ),
+      padding: boxed ? null : const EdgeInsets.all(16),
+      decoration: box.card,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -67,17 +75,13 @@ class TradeInCard extends ConsumerWidget {
                     fontSize: 16.5,
                     fontWeight: FontWeight.w800,
                     height: 1.3,
-                    color: p.text,
+                    color: box.ink,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   context.l10n.tradeInLine,
-                  style: TextStyle(
-                    fontSize: 13,
-                    height: 1.4,
-                    color: p.textSecondary,
-                  ),
+                  style: TextStyle(fontSize: 13, height: 1.4, color: box.soft),
                 ),
                 const SizedBox(height: 8),
                 Text(
@@ -85,7 +89,7 @@ class TradeInCard extends ConsumerWidget {
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
-                    color: p.text,
+                    color: box.ink,
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -117,10 +121,20 @@ Color _onColor(Color c) =>
 /// The estimator: the device, its storage and its grade, then what it is
 /// worth, and "Start trade-in" (the customer's name and phone, sent).
 class TradeInEstimator extends ConsumerStatefulWidget {
-  const TradeInEstimator({super.key, required this.rules, this.accent});
+  const TradeInEstimator({
+    super.key,
+    required this.rules,
+    this.accent,
+    this.boxed = false,
+    this.color,
+  });
 
   final TradeInRules rules;
   final Color? accent;
+
+  /// In a box of the page's, in its [color] ([TechBox]).
+  final bool boxed;
+  final Color? color;
 
   @override
   ConsumerState<TradeInEstimator> createState() => _TradeInEstimatorState();
@@ -138,6 +152,7 @@ class _TradeInEstimatorState extends ConsumerState<TradeInEstimator> {
   Widget build(BuildContext context) {
     final p = context.palette;
     final tint = widget.accent ?? p.primary;
+    final box = TechBox(p, boxed: widget.boxed, color: widget.color);
     final currency = ref.watch(appConfigProvider).store?.currency ?? '';
     final cents = widget.rules.estimate(_model.name, _storage, _grade) ?? 0;
     final estimate = formatMoney(cents, currency);
@@ -148,7 +163,7 @@ class _TradeInEstimatorState extends ConsumerState<TradeInEstimator> {
         style: TextStyle(
           fontSize: 13.5,
           fontWeight: FontWeight.w700,
-          color: p.textSecondary,
+          color: box.soft,
         ),
       ),
     );
@@ -162,10 +177,10 @@ class _TradeInEstimatorState extends ConsumerState<TradeInEstimator> {
       selectedColor: tint,
       labelStyle: TextStyle(
         fontWeight: FontWeight.w700,
-        color: on ? _onColor(tint) : p.text,
+        color: on ? _onColor(tint) : box.ink,
       ),
-      side: BorderSide(color: on ? tint : p.border),
-      backgroundColor: p.surface,
+      side: BorderSide(color: on ? tint : box.line),
+      backgroundColor: widget.boxed ? Colors.transparent : p.surface,
     );
     if (_sent != null) {
       return Container(
@@ -210,12 +225,8 @@ class _TradeInEstimatorState extends ConsumerState<TradeInEstimator> {
     }
     return Container(
       key: const ValueKey('trade-in-estimator'),
-      padding: const EdgeInsets.fromLTRB(16, 6, 16, 16),
-      decoration: BoxDecoration(
-        color: p.surface,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: p.border),
-      ),
+      padding: widget.boxed ? null : const EdgeInsets.fromLTRB(16, 6, 16, 16),
+      decoration: box.card,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -226,7 +237,7 @@ class _TradeInEstimatorState extends ConsumerState<TradeInEstimator> {
             isExpanded: true,
             decoration: InputDecoration(
               filled: true,
-              fillColor: p.surfaceMuted,
+              fillColor: box.fill,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(16),
                 borderSide: BorderSide.none,
@@ -236,6 +247,12 @@ class _TradeInEstimatorState extends ConsumerState<TradeInEstimator> {
                 vertical: 12,
               ),
             ),
+            iconEnabledColor: box.soft,
+            // The one chosen in the box's colour; the list is on its own.
+            selectedItemBuilder: (_) => [
+              for (final m in widget.rules.models)
+                Text(m.name, style: TextStyle(color: box.ink)),
+            ],
             items: [
               for (final m in widget.rules.models)
                 DropdownMenuItem(value: m.name, child: Text(m.name)),
@@ -276,7 +293,7 @@ class _TradeInEstimatorState extends ConsumerState<TradeInEstimator> {
             ],
           ),
           const SizedBox(height: 16),
-          Divider(color: p.divider, height: 1),
+          Divider(color: box.divider, height: 1),
           const SizedBox(height: 14),
           // 211 The estimate on its own line, the button under it.
           Column(
@@ -287,7 +304,7 @@ class _TradeInEstimatorState extends ConsumerState<TradeInEstimator> {
                 children: [
                   Text(
                     context.l10n.tradeInEstimate,
-                    style: TextStyle(fontSize: 12.5, color: p.textSecondary),
+                    style: TextStyle(fontSize: 12.5, color: box.soft),
                   ),
                   const SizedBox(height: 2),
                   // 211 On one line, smaller when the amount is long.
@@ -301,7 +318,7 @@ class _TradeInEstimatorState extends ConsumerState<TradeInEstimator> {
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w800,
-                        color: p.text,
+                        color: box.ink,
                       ),
                     ),
                   ),
@@ -337,7 +354,7 @@ class _TradeInEstimatorState extends ConsumerState<TradeInEstimator> {
           const SizedBox(height: 10),
           Text(
             context.l10n.tradeInFinal,
-            style: TextStyle(fontSize: 12, color: p.textTertiary),
+            style: TextStyle(fontSize: 12, color: box.faint),
           ),
         ],
       ),

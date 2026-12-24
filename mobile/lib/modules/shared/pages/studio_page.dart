@@ -1682,6 +1682,15 @@ class StudioNodeView extends ConsumerWidget {
 
   String? _ownText() => studioOwnText(node, scope);
 
+  /// 295.10 Whether the page gives it a box: a background, a picture or a
+  /// border of its own.
+  bool get _boxed =>
+      (scope.dark ? node.darkBackground ?? node.background : node.background) !=
+          null ||
+      node.gradient != null ||
+      node.imageBackgroundUrl != null ||
+      (node.borderColor != null && node.borderWidth > 0);
+
   Widget _content(BuildContext context, WidgetRef ref, Color? color) {
     final p = context.palette;
     final align = switch (node.textAlign) {
@@ -2100,7 +2109,12 @@ class StudioNodeView extends ConsumerWidget {
       case StudioNodeType.tradeIn:
       case StudioNodeType.pcBuilder:
         // 211 An electronics shop's parts.
-        return StudioTechView(node: node, title: _text(context), color: color);
+        return StudioTechView(
+          node: node,
+          title: _text(context),
+          color: color,
+          boxed: _boxed,
+        );
       case StudioNodeType.listingFilters:
         // 212 The shop's listing filters.
         return StudioListingFilters(title: _text(context), color: color);

@@ -65,7 +65,7 @@ import { QuizCanvas, SizeFinderCanvas, SwatchesCanvas } from "./shop-helpers";
 // 211 The electronics shops' elements.
 import { CompareCanvas, PcBuilderCanvas, SpecFilterCanvas, SpecTableCanvas, TradeInCanvas } from "./tech";
 // 228 The product page's elements.
-import { ProductPartCanvas } from "./product-page";
+import { headsWithSize, ProductPartCanvas, productPartShows } from "./product-page";
 
 /**
  * 103R A Studio page drawn in the editor's phone, as the app draws it: rows,
@@ -768,6 +768,8 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
   if (node.hidden && !editing) return null;
   // 295.9 A shop with nothing to filter by: the app leaves its filters out (the editor shows sample sizes to design with).
   if (node.type === "listing_filters" && !editing && !props.pickable.commerce?.listingFilter) return null;
+  // 295.10 And what the product on a product's page hasn't: sizes, measures, a set it goes with.
+  if (!editing && node.type.startsWith("product_") && !productPartShows(node, props.pickable, titleIn(node, lang, defaultLang), headsWithSize(props.page))) return null;
   const overlay = node.overlay ? tint(node.overlay.color, node.overlay.opacity) : null;
   const scrim = node.scrim ? scrimCss(node.scrim, isRtl(lang)) : null;
   const decoration = [node.font?.underline ? "underline" : "", node.font?.strike ? "line-through" : ""].filter(Boolean).join(" ");
@@ -928,15 +930,15 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         return <DeliverySlotsCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} color={color} />;
       // 211 A product's specs, two or three products compared, a spec's values, the trade-in estimator, Build your PC.
       case "spec_table":
-        return <SpecTableCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} title={text || null} color={color} />;
+        return <SpecTableCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} title={text || null} color={color} brand={look.brand} />;
       case "compare":
-        return <CompareCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} title={text || null} color={color} />;
+        return <CompareCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} title={text || null} color={color} brand={look.brand} />;
       case "spec_filter":
-        return <SpecFilterCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} title={text || null} color={color} />;
+        return <SpecFilterCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} title={text || null} color={color} brand={look.brand} />;
       case "trade_in":
-        return <TradeInCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} title={text || null} color={color} />;
+        return <TradeInCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} title={text || null} color={color} brand={look.brand} />;
       case "pc_builder":
-        return <PcBuilderCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} title={text || null} color={color} />;
+        return <PcBuilderCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} title={text || null} color={color} brand={look.brand} />;
       // 228 The product page's elements, bound to the shop's first product (else a sample).
       case "product_gallery":
       case "product_title":
@@ -949,7 +951,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
       case "product_reviews":
       case "product_related":
       case "product_delivery":
-        return <ProductPartCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} brand={look.brand} color={color} title={text} second={titleIn(n, lang, defaultLang)} />;
+        return <ProductPartCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} brand={look.brand} color={color} title={text} second={titleIn(n, lang, defaultLang)} sized={n.type === "product_delivery" && headsWithSize(p.page)} />;
       case "listing_filters":
         // 212 The shop's listing filters: its sizes (or colours) as chips, and Filters.
         return <ListingFiltersCanvas pickable={p.pickable} dark={dark} lang={lang} title={text || null} color={color} />;

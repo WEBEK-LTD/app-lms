@@ -58,11 +58,16 @@ class StudioTechView extends ConsumerWidget {
     required this.node,
     required this.title,
     this.color,
+    this.boxed = false,
   });
 
   final StudioNode node;
   final String? title;
   final Color? color;
+
+  /// 295.10 The page has given the element a box: trade-in and Build your
+  /// PC fill it instead of drawing their card in it.
+  final bool boxed;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -179,14 +184,31 @@ class StudioTechView extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   ?_heading(title, ink),
-                  TradeInEstimator(rules: rules, accent: accent),
+                  TradeInEstimator(
+                    rules: rules,
+                    accent: accent,
+                    boxed: boxed,
+                    color: color,
+                  ),
                 ],
               )
-            : TradeInCard(rules: rules, accent: accent, title: title);
+            : TradeInCard(
+                rules: rules,
+                accent: accent,
+                title: title,
+                boxed: boxed,
+                color: color,
+              );
       case StudioNodeType.pcBuilder:
         final rules = store?.pcBuilder;
         if (rules == null) return const SizedBox.shrink();
-        return PcBuilderCard(rules: rules, title: title, accent: accent);
+        return PcBuilderCard(
+          rules: rules,
+          title: title,
+          accent: accent,
+          boxed: boxed,
+          color: color,
+        );
       default:
         return const SizedBox.shrink();
     }

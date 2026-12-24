@@ -392,6 +392,61 @@ void main() {
     });
   }
 
+  // 295.10 On a dark box of the page's, words in its colour: no light card
+  // in it, no dark words on it.
+  testWidgets('trade-in and Build your PC fill the box the page gives them', (
+    tester,
+  ) async {
+    const boxed = {
+      'color': '#F1F3FA',
+      'background': '#0B0B10',
+      'padding': {'top': 16, 'end': 16, 'bottom': 16, 'start': 16},
+    };
+    Map<String, dynamic> node(String id, String type, {String? look}) => {
+      'id': id,
+      'type': type,
+      if (look != null) 'tech': {'look': look},
+    };
+    BoxDecoration? card(WidgetTester tester, String key) =>
+        tester.widget<Container>(find.byKey(ValueKey(key))).decoration
+            as BoxDecoration?;
+    Color? ink(WidgetTester tester, String text) =>
+        tester.widget<Text>(find.text(text)).style?.color;
+    final said = [
+      'What is your old device worth?',
+      'Up to ${formatMoney(180000, 'SAR')}',
+      'Build your PC',
+    ];
+
+    for (final own in [true, false]) {
+      final (app, _) = await open(
+        tester,
+        children: [
+          {...node('card', 'trade_in'), if (own) ...boxed},
+          {...node('full', 'trade_in', look: 'full'), if (own) ...boxed},
+          {...node('pc', 'pc_builder'), if (own) ...boxed},
+        ],
+      );
+      for (final key in [
+        'trade-in-card',
+        'trade-in-estimator',
+        'pc-builder-card',
+      ]) {
+        expect(card(tester, key), own ? isNull : isNotNull, reason: key);
+      }
+      for (final text in said) {
+        expect(
+          ink(tester, text),
+          own ? const Color(0xFFF1F3FA) : isNot(const Color(0xFFF1F3FA)),
+          reason: text,
+        );
+      }
+      expect(tester.takeException(), isNull);
+      app.container.dispose();
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
+  });
+
   testWidgets('not set up: trade-in and Build your PC show nothing', (
     tester,
   ) async {

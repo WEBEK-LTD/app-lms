@@ -1,5 +1,6 @@
 import type { Pickable, PickableEntry } from "@/lib/hosted/pages/pickable";
-import { STUDIO_PRODUCT_LOOKS, type StudioNode, type StudioProductType } from "@/lib/pages/types";
+import type { ProductPage } from "@/lib/hosted/pages/product-page";
+import { STUDIO_PRODUCT_LOOKS, type StudioNode, type StudioPage, type StudioProductType } from "@/lib/pages/types";
 import { APP_WORDS, type AppWordsLang } from "@/lib/studio/app-words";
 import { entriesOf } from "@/lib/studio/list-entries";
 
@@ -9,51 +10,121 @@ import { entriesOf } from "@/lib/studio/list-entries";
  * (mobile/lib/modules/shared/pages/studio_product.dart): the shop's first
  * product (its photo, name, price, sale and specs) stands for the product
  * the page opens on; without one, a sample product in the canvas's
- * language, quieter, as the tech elements' samples.
+ * language, quieter, as the tech elements' samples. 295.10 With what the
+ * app's own page of it says (`Pickable.productPage`), its choices,
+ * description and measures too, and the products that go with it.
  */
 
 type Words = Record<keyof (typeof APP_WORDS)["en"], string>;
 const wordsOf = (lang: string): Words => APP_WORDS[(lang in APP_WORDS ? lang : "en") as AppWordsLang];
 
+interface RelatedProduct {
+  title: string;
+  price: string;
+  imageUrl: string | null;
+}
+
 export interface CanvasProduct {
   own: boolean;
+  /** 295.10 What the app's own page of it says; null where that isn't known. */
+  page: ProductPage | null;
   title: string;
   photos: (string | null)[];
   price: string;
+  /** For a price that says "From …": the lowest; null, when the page opens with a choice made. */
+  from: string | null;
   was: string | null;
   percentOff: number | null;
   rating: number;
   ratingCount: number;
   specs: { label: string; value: string }[];
-  related: { title: string; price: string; imageUrl: string | null }[];
+  related: RelatedProduct[];
+  look: RelatedProduct[];
 }
 
-/** The product the canvas shows: the shop's first, with the others' photos after its own, else a sample. */
+/** The product the canvas shows: the shop's first, with the others' photos after its own, else a sample; 295.10 or the one its page is known of. */
 export function canvasProduct(pickable: Pickable, lang: string): CanvasProduct {
   const w = wordsOf(lang);
   const own = entriesOf(pickable, "products").filter((e) => e.title);
   const samples = pickable.samples?.[lang]?.products ?? pickable.samples?.en?.products ?? [];
   const list: PickableEntry[] = own.length ? own : samples;
-  const first = list[0];
-  const photos = list.map((e) => e.imageUrl ?? null).filter(Boolean).slice(0, 4);
+  const opened = own.find((e) => e.id === pickable.productPage?.id);
+  const page = opened ? pickable.productPage! : null;
+  const first = opened ?? list[0];
+  const card = (e: PickableEntry): RelatedProduct => ({ title: e.title, price: e.sale?.now ?? e.price ?? "", imageUrl: e.imageUrl ?? null });
+  const named = (ids: readonly string[]) => ids.flatMap((id) => own.find((e) => e.id === id) ?? []).map(card);
+  const next = list.slice(1, 7).map(card);
+  const photos = page?.images.length ? page.images : list.flatMap((e) => e.imageUrl ?? []).slice(0, 4);
+  const price = page?.price || (first?.sale?.now ?? first?.price ?? "1,250");
   return {
     own: own.length > 0,
+    page,
     title: (own.length ? first?.title : null) ?? w.pSampleTitle,
     photos: photos.length ? photos : [null, null, null],
-    price: first?.sale?.now ?? first?.price ?? "1,250",
-    was: first?.sale?.was ?? (own.length ? null : "1,490"),
+    price,
+    from: page ? (page.from ?? null) : price,
+    was: (page ? page.was : first?.sale?.was) ?? (own.length ? null : "1,490"),
     percentOff: first?.sale?.percentOff ?? (own.length ? null : 16),
+    // A shop's own page shows its reviews once it has some; the canvas what they will look like.
     rating: first?.rating ?? 4.8,
     ratingCount: 126,
-    specs: first?.specs?.length
-      ? first.specs.map((s) => ({ label: s.label, value: s.value }))
-      : [
-          { label: w.pSampleMaterial, value: w.pSampleMaterialValue },
-          { label: w.pSampleFit, value: w.pSampleFitValue },
-          { label: w.pSampleCare, value: w.pSampleCareValue },
-        ],
-    related: list.slice(1, 7).map((e) => ({ title: e.title, price: e.sale?.now ?? e.price ?? "", imageUrl: e.imageUrl ?? null })),
+    specs: page?.details.length
+      ? page.details
+      : first?.specs?.length
+        ? first.specs.map((s) => ({ label: s.label, value: s.value }))
+        : [
+            { label: w.pSampleMaterial, value: w.pSampleMaterialValue },
+            { label: w.pSampleFit, value: w.pSampleFitValue },
+            { label: w.pSampleCare, value: w.pSampleCareValue },
+          ],
+    related: page ? named(page.related) : next,
+    look: page ? named(page.look) : next,
   };
+}
+
+/** 295.10 Whether a page shows the product's measures as its headline: its delivery lines don't repeat them, as in the app. */
+export function headsWithSize(page: StudioPage): boolean {
+  const has = (n: StudioNode): boolean => (!n.hidden && n.type === "product_specs" && n.product_part?.look === "dimensions") || (n.children ?? []).some(has);
+  return has(page.body);
+}
+
+/** What the app writes under a product about its delivery (mobile studio_product.dart `_deliveryLines`), then the element's own lines. */
+function deliveryLines(page: ProductPage, own: readonly string[], sized: boolean, w: Words): { icon: string; text: string }[] {
+  return [
+    ...(page.returnDays ? [{ icon: "sync", text: w.pReturns.replace("{days}", String(page.returnDays)) }] : []),
+    ...(page.size && !sized ? [{ icon: "straighten", text: `${w.pSizeTitle}: ${page.size}` }] : []),
+    ...(page.made ? [{ icon: "schedule", text: `${w.pMadeToOrder}: ${page.made}` }] : []),
+    ...(page.installmentsSoon ? [{ icon: "credit_card", text: w.installmentsSoon }] : []),
+    ...own.map((text) => ({ icon: "check_circle", text })),
+  ];
+}
+
+const linesOf = (text: string) => text.split("\n").map((l) => l.trim()).filter(Boolean);
+
+/**
+ * 295.10 Whether the app has something to show in a product page's element
+ * for the product its page is open on, as `studioProductShows` there: no
+ * sizes for a plant, no measures for a phone. Outside the editor an element
+ * without it isn't drawn; in it, a sample is, to design with. Its reviews
+ * always are: a demo's shop has none to show yet.
+ */
+export function productPartShows(node: StudioNode, pickable: Pickable, own: string, sized: boolean): boolean {
+  const { page, related, look } = canvasProduct(pickable, "en");
+  if (!page) return true;
+  switch (node.type as StudioProductType) {
+    case "product_variants":
+      return page.choices.length > 0;
+    case "product_description":
+      return page.text.length > 0;
+    case "product_specs":
+      return node.product_part?.look === "dimensions" ? Boolean(page.size) : page.details.length > 0;
+    case "product_related":
+      return (node.product_part?.related === "complete_look" ? look : related).length > 0;
+    case "product_delivery":
+      return deliveryLines(page, linesOf(own), sized, wordsOf("en")).length > 0;
+    default:
+      return true;
+  }
 }
 
 const palette = (dark: boolean, accent?: string | null, color?: string) => ({
@@ -103,9 +174,11 @@ export interface ProductPartProps {
   title: string;
   /** Buy now's words, or the delivery element's own lines. */
   second: string;
+  /** 295.10 Whether the page heads with the product's measures (`headsWithSize`). */
+  sized?: boolean;
 }
 
-export function ProductPartCanvas({ node, pickable, dark, lang, brand, color, title, second }: ProductPartProps) {
+export function ProductPartCanvas({ node, pickable, dark, lang, brand, color, title, second, sized = false }: ProductPartProps) {
   const type = node.type as StudioProductType;
   const w = wordsOf(lang);
   const product = canvasProduct(pickable, lang);
@@ -130,11 +203,13 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, color, ti
         return (
           <span {...mark} style={{ display: "flex", flexDirection: "column", gap: 8, padding: "0 16px" }}>
             <Photo url={product.photos[0] ?? null} dark={dark} radius={radius} style={{ aspectRatio: `${ratio}` }} />
-            <span style={{ display: "flex", gap: 8 }}>
-              {product.photos.slice(0, 4).map((url, i) => (
-                <Photo key={i} url={url} dark={dark} radius={Math.min(radius, 12)} style={{ width: 56, height: 56, outline: i === 0 ? `2px solid ${p.accent}` : undefined, outlineOffset: 2 }} />
-              ))}
-            </span>
+            {product.photos.length > 1 ? (
+              <span style={{ display: "flex", gap: 8 }}>
+                {product.photos.slice(0, 4).map((url, i) => (
+                  <Photo key={i} url={url} dark={dark} radius={Math.min(radius, 12)} style={{ width: 56, height: 56, outline: i === 0 ? `2px solid ${p.accent}` : undefined, outlineOffset: 2 }} />
+                ))}
+              </span>
+            ) : null}
           </span>
         );
       const dots = (
@@ -167,7 +242,7 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, color, ti
       );
     case "product_price": {
       const size = font.size ?? 20;
-      const price = look === "from" ? w.pFrom.replace("{price}", product.price) : product.price;
+      const price = look === "from" && product.from ? w.pFrom.replace("{price}", product.from) : product.price;
       return (
         <span {...mark} style={{ display: "flex", alignItems: "baseline", flexWrap: "wrap", gap: 10, opacity: quiet }}>
           <span style={{ fontSize: size, fontWeight: font.weight ?? 800, color: node.product_part?.accent ?? p.ink }}>{price}</span>
@@ -181,19 +256,67 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, color, ti
       );
     }
     case "product_variants": {
-      const sizes = ["XS", "S", "M", "L", "XL"];
-      const colours = ["#1E1B18", "#C9B79C", "#7A2E2E", "#3F5A4A"];
-      const chosen = 2;
-      const chip = (label: string, on: boolean, gone = false) => (
-        <span key={label} style={{ padding: "8px 14px", borderRadius: 999, fontSize: 13, fontWeight: 700, border: `1.5px solid ${on ? p.accent : p.line}`, background: on ? p.accent : "transparent", color: on ? onAccent(p.accent) : p.ink, opacity: gone ? 0.4 : 1, textDecoration: gone ? "line-through" : undefined }}>
-          {label}
+      const line = `1.5px solid ${p.line}`;
+      const gone = { opacity: 0.4, textDecoration: "line-through" } as const;
+      const chip = (label: string, on: boolean, out = false) => (
+        <span key={label} style={{ padding: "8px 14px", borderRadius: 999, fontSize: 13, fontWeight: 700, border: on ? `1.5px solid ${p.accent}` : line, background: on ? p.accent : "transparent", color: on ? onAccent(p.accent) : p.ink, ...(out ? gone : {}) }}>
+          <bdi>{label}</bdi>
         </span>
       );
+      const cell = (label: string, on: boolean, out = false) => (
+        <span key={label} style={{ minHeight: 44, padding: "4px 2px", display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", lineHeight: 1.2, borderRadius: 10, fontSize: 13, fontWeight: 700, border: on ? `1.5px solid ${p.accent}` : line, background: on ? p.accent : "transparent", color: on ? onAccent(p.accent) : p.ink, ...(out ? gone : {}) }}>
+          <bdi>{label}</bdi>
+        </span>
+      );
+      const options = (of: { label: string; gone?: boolean }[], chosen: number | undefined) =>
+        look === "grid" ? (
+          <span style={{ display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))", gap: 6 }}>{of.map((o, i) => cell(o.label, i === chosen, o.gone))}</span>
+        ) : (
+          <span style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>{of.map((o, i) => chip(o.label, i === chosen, o.gone))}</span>
+        );
+      const guide = (
+        <span style={{ fontSize: 13, fontWeight: 700, color: p.muted, display: "inline-flex", alignItems: "center", gap: 4 }}>
+          <span className="material-symbols-rounded" style={{ fontSize: 18 }}>
+            straighten
+          </span>
+          {w.pSizeGuide}
+        </span>
+      );
+      const heading = (text: string) => <span style={{ fontWeight: 700, fontSize: 15, color: p.ink }}>{text}</span>;
+      // 295.10 The product's own choices, each under its name, as the app draws them: colours it has as swatches, the size guide where the shop's chart has these sizes.
+      const choices = product.page?.choices ?? [];
+      const sizes = new Set((pickable.commerce?.sizeChart?.rows ?? []).map((r) => (r[0] ?? "").trim().toLowerCase()));
+      if (choices.length)
+        return (
+          <span {...mark} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            {choices.map((c) => (
+              <span key={c.name} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                <span style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  {heading(choices.length === 1 && title ? title : c.name)}
+                  {c.options.some((o) => sizes.has(o.label.trim().toLowerCase())) ? guide : null}
+                </span>
+                {c.options.some((o) => o.swatch) ? (
+                  <span style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+                    {c.options.map((o, i) => (
+                      <span key={o.label} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, opacity: o.gone ? 0.4 : 1 }}>
+                        <span style={{ width: 34, height: 34, borderRadius: 999, background: o.swatch ?? p.line, boxShadow: i === c.chosen ? `0 0 0 2px ${dark ? "#000" : "#FFF"}, 0 0 0 4px ${p.accent}` : `inset 0 0 0 1px ${p.line}` }} />
+                        <span style={{ fontSize: 11, fontWeight: i === c.chosen ? 800 : 500, color: i === c.chosen ? p.ink : p.muted }}>{o.label}</span>
+                      </span>
+                    ))}
+                  </span>
+                ) : (
+                  options(c.options, c.chosen)
+                )}
+              </span>
+            ))}
+          </span>
+        );
+      const colours = ["#1E1B18", "#C9B79C", "#7A2E2E", "#3F5A4A"];
       return (
-        <span {...mark} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        <span {...mark} style={{ display: "flex", flexDirection: "column", gap: 12, opacity: product.page ? 0.6 : 1 }}>
           {look === "swatches" ? (
             <span style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-              <span style={{ fontWeight: 700, fontSize: 15, color: p.ink }}>{title || w.pColour}</span>
+              {heading(title || w.pColour)}
               <span style={{ display: "flex", gap: 10 }}>
                 {colours.map((c, i) => (
                   <span key={c} style={{ width: 34, height: 34, borderRadius: 999, background: c, boxShadow: i === 0 ? `0 0 0 2px ${dark ? "#000" : "#FFF"}, 0 0 0 4px ${p.accent}` : `inset 0 0 0 1px ${p.line}` }} />
@@ -203,25 +326,10 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, color, ti
           ) : null}
           <span style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             <span style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span style={{ fontWeight: 700, fontSize: 15, color: p.ink }}>{look === "swatches" ? w.pSize : title || w.pSize}</span>
-              <span style={{ fontSize: 13, fontWeight: 700, color: p.muted, display: "inline-flex", alignItems: "center", gap: 4 }}>
-                <span className="material-symbols-rounded" style={{ fontSize: 18 }}>
-                  straighten
-                </span>
-                {w.pSizeGuide}
-              </span>
+              {heading(look === "swatches" ? w.pSize : title || w.pSize)}
+              {guide}
             </span>
-            {look === "grid" ? (
-              <span style={{ display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))", gap: 6 }}>
-                {sizes.map((s, i) => (
-                  <span key={s} style={{ height: 44, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 10, fontSize: 13, fontWeight: 700, border: `1.5px solid ${i === chosen ? p.accent : p.line}`, background: i === chosen ? p.accent : "transparent", color: i === chosen ? onAccent(p.accent) : p.ink, opacity: i === 4 ? 0.4 : 1, textDecoration: i === 4 ? "line-through" : undefined }}>
-                    {s}
-                  </span>
-                ))}
-              </span>
-            ) : (
-              <span style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>{sizes.map((s, i) => chip(s, i === chosen, i === 4))}</span>
-            )}
+            {options(["XS", "S", "M", "L", "XL"].map((label) => ({ label, gone: label === "XL" })), 2)}
           </span>
         </span>
       );
@@ -269,7 +377,14 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, color, ti
       );
     }
     case "product_description": {
-      const words = <span style={{ fontSize: 14, lineHeight: 1.65, color: p.muted }}>{w.pSampleText}</span>;
+      const said = product.page?.text.length ? product.page.text : [w.pSampleText];
+      const words = (
+        <span style={{ display: "flex", flexDirection: "column", gap: 8, fontSize: 14, lineHeight: 1.65, color: p.muted, opacity: product.page && !product.page.text.length ? 0.6 : 1 }}>
+          {said.map((line, i) => (
+            <span key={i}>{line}</span>
+          ))}
+        </span>
+      );
       if (look === "accordion")
         return (
           <span {...mark} style={{ display: "flex", flexDirection: "column", borderTop: `1px solid ${p.line}`, borderBottom: `1px solid ${p.line}` }}>
@@ -296,7 +411,7 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, color, ti
         return (
           <span {...mark} style={{ display: "flex", flexDirection: "column", gap: 6, opacity: quiet }}>
             <span style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: 1.2, color: p.muted }}>{title || w.pSizeTitle}</span>
-            <span style={{ fontSize: font.size ?? 26, fontWeight: font.weight ?? 800, lineHeight: 1.2, color: p.ink }}>{w.pSampleSize}</span>
+            <span style={{ fontSize: font.size ?? 26, fontWeight: font.weight ?? 800, lineHeight: 1.2, color: p.ink }}>{product.page?.size ?? w.pSampleSize}</span>
             <span style={{ display: "flex", alignItems: "flex-end" }}>
               {tick}
               <span style={{ flex: 1, height: 1.5, background: p.accent }} />
@@ -356,7 +471,8 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, color, ti
       );
     }
     case "product_related": {
-      const shown = product.related.length ? product.related : [1, 2, 3, 4].map(() => ({ title: w.pSampleTitle, price: "1,250", imageUrl: null }));
+      const goes = node.product_part?.related === "complete_look" ? product.look : product.related;
+      const shown = goes.length ? goes : [1, 2, 3, 4].map(() => ({ title: w.pSampleTitle, price: "1,250", imageUrl: null }));
       const items = shown.slice(0, node.product_part?.rows ?? (look === "grid" ? 4 : 6));
       const card = (r: (typeof items)[number], i: number, width?: number) => (
         <span key={i} style={{ display: "flex", flexDirection: "column", gap: 6, width, flex: width ? "none" : undefined }}>
@@ -366,7 +482,7 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, color, ti
         </span>
       );
       return (
-        <span {...mark} style={{ display: "flex", flexDirection: "column", gap: 10, opacity: product.related.length ? 1 : 0.7 }}>
+        <span {...mark} style={{ display: "flex", flexDirection: "column", gap: 10, opacity: goes.length ? 1 : 0.7 }}>
           <span style={{ padding: "0 16px" }}>
             <Heading text={title || (node.product_part?.related === "complete_look" ? w.pCompleteLook : w.pRelated)} ink={p.ink} />
           </span>
@@ -379,12 +495,11 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, color, ti
       );
     }
     case "product_delivery": {
-      const own = second
-        .split("\n")
-        .map((l) => l.trim())
-        .filter(Boolean)
-        .map((l) => ({ icon: "check_circle", text: l }));
-      const lines = [{ icon: "local_shipping", text: w.pDeliveryDays }, { icon: "sync", text: w.pReturns.replace("{days}", "14") }, ...own, ...(own.length ? [] : [{ icon: "lock", text: w.pSecure }])];
+      const own = linesOf(second);
+      const known = product.page ? deliveryLines(product.page, own, sized, w) : [];
+      const lines = known.length
+        ? known
+        : [{ icon: "local_shipping", text: w.pDeliveryDays }, { icon: "sync", text: w.pReturns.replace("{days}", "14") }, ...own.map((text) => ({ icon: "check_circle", text })), ...(own.length ? [] : [{ icon: "lock", text: w.pSecure }])];
       return (
         <span {...mark} style={{ display: "flex", flexDirection: "column", gap: 10, padding: look === "card" ? 14 : 0, borderRadius: look === "card" ? 16 : 0, background: look === "card" ? p.tint : undefined }}>
           {title ? <Heading text={title} ink={p.ink} /> : look === "card" ? <Heading text={w.pDelivery} ink={p.ink} /> : null}
