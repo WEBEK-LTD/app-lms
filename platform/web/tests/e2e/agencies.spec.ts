@@ -343,6 +343,7 @@ test("92.9 the agency chooses its ready address and asks for its domain; our tea
 });
 
 test("92.14 at its agency's address the client sets its password and works on its app, with the app's preview, and no page leads it to Yallapp", async ({ browser }) => {
+  test.setTimeout(180_000);
   const atAgency = { ...extraHTTPHeaders, "x-yallapp-host": `nile-${suffix}.clients.e2e.test`, "x-yallapp-proxy-secret": E2E.proxySecret };
   const client = await (await browser.newContext({ extraHTTPHeaders: atAgency })).newPage();
   const link = /https?:\/\/[^/\s]+(\/\S*reset-password\?token=\S+)/.exec((await mailsTo(customer.email))[0]!.text)![1]!;
@@ -352,6 +353,13 @@ test("92.14 at its agency's address the client sets its password and works on it
   await client.getByRole("button", { name: "Save password and sign in" }).click();
   await expect(client).toHaveURL(/\/dashboard$/);
   await expect(client.locator('[data-brand="agency"]').first()).toContainText("Nile Apps");
+  // Whatever these pages load at this address (pictures, the preview's files, pages asked for ahead) is served here, never sent away to signing in.
+  const sentAway: string[] = [];
+  client.on("response", (response) => {
+    const to = response.headers()["location"];
+    const opened = response.request().isNavigationRequest() && response.frame() === client.mainFrame();
+    if (to && !opened && /\/sign-in$/.test(new URL(to, response.url()).pathname)) sentAway.push(new URL(response.url()).pathname);
+  });
 
   // The app itself in its frame: its files are served at this address too, and it reads the app there.
   const config = client.waitForResponse((r) => /\/api\/preview\/p1\.[^/]+\/config$/.test(new URL(r.url()).pathname), { timeout: 45_000 });
@@ -362,14 +370,20 @@ test("92.14 at its agency's address the client sets its password and works on it
 
   // "Help with this page" and every "message us" reach the agency; no link to our guides, our prices, our policies or our number.
   const toUs = /^\/(?:ar\/|tr\/)?(?:docs|guides|developers|pricing|contact|privacy|refund|terms|designers?)\b|yallapp\.com\.tr|wa\.me\/(?!201001112222\b)/;
+  const linksToUs = async () => (await client.locator("a[href]").evaluateAll((all) => all.map((a) => a.getAttribute("href")!))).filter((href) => toUs.test(href));
   for (const page of ["/dashboard", "/dashboard/builds", "/dashboard/license", "/dashboard/addons", "/dashboard/setup?step=publishing", "/dashboard/publishing/more-stores", "/dashboard/account"]) {
     await client.goto(page);
     await expect(client.locator('[data-page-help="agency"]'), page).toHaveAttribute("href", "https://wa.me/201001112222");
-    const links = await client.locator("a[href]").evaluateAll((all) => all.map((a) => a.getAttribute("href")!));
-    expect(links.filter((href) => toUs.test(href)), page).toEqual([]);
+    expect(await linksToUs(), page).toEqual([]);
   }
   await client.goto("/studio");
   await expect(client.getByRole("link", { name: "Help" }).first()).toHaveAttribute("href", "https://wa.me/201001112222");
+  for (const page of ["/studio/market", "/start?new=1", "/start/clothes"]) {
+    await client.goto(page);
+    await expect(client.locator("h1").first(), page).toBeVisible();
+    expect(await linksToUs(), page).toEqual([]);
+  }
+  expect(sentAway).toEqual([]);
   // Our website isn't at this address: signed in, its pages lead back to the dashboard.
   await client.goto("/docs/google-play");
   await expect(client).toHaveURL(/\/dashboard$/);
