@@ -1,18 +1,27 @@
 import { createElement, type ComponentProps } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { CM_PRIVACY } from "@/components/community/site/privacy-words";
+import { CM_PRIVACY, CM_PRIVACY_UPDATED } from "@/components/community/site/privacy-words";
 import { DashboardI18n } from "@/components/dashboard-i18n";
 import { PaidTo } from "@/components/paid-to";
 import { PRIVACY, REFUND, TERMS } from "@/content/legal";
 import { LOCALIZED } from "@/content/localized";
 import { LANGS, type Lang } from "@/i18n/config";
 import { dashboardMessages, knownEnglish } from "@/i18n/dashboard";
-import { COMPANY, companyLine, companyLines, companyNotice, LEGAL_COMPANY, ltrSpans } from "@/lib/company";
+import { formatDate } from "@/i18n/format";
+import { ltrSpan } from "@/lib/arabic-shape";
+import { planReceiptRows } from "@/lib/billing/receipt";
+import { COMPANY, companyLine, companyLines, companyNotice, companyOn, LEGAL_COMPANY, LEGAL_COMPANY_SINCE, ltrSpans } from "@/lib/company";
+import { DEFAULT_CONTACT } from "@/lib/contact";
 import { LEGAL_KEYS, legalDefault } from "@/lib/content/legal-updates";
+import type { DesignerPayout, PlanPayment } from "@/lib/data/types";
 import { EMAIL_TEMPLATES, renderTemplate } from "@/lib/email/templates";
 import { localizedDefault } from "@/lib/email/templates-lang";
+import { planReceipt } from "@/lib/receipts/build";
+import { renderReceiptPdf } from "@/lib/receipts/pdf";
 import { organizationLd } from "@/lib/seo";
+import { payoutReceipt } from "@/lib/studio-market/payout-receipt";
+import { pdfAllText } from "./pdf-text";
 
 /**
  * 292 The company that runs Yallapp (lib/company.ts), as registered in the
@@ -104,5 +113,120 @@ describe("292 the company that runs Yallapp", () => {
     const ld = JSON.stringify(organizationLd("https://yallapp.com.tr", { email: "info@yallapp.com.tr", whatsapp: "+90 544 673 19 42", whatsappEgypt: "+20 100 000 0000" }));
     expect(ld).toContain(COMPANY.city);
     for (const part of [number, office]) expect(ld).not.toContain(part);
+  });
+});
+
+/** 292.10 The day the company took over, its first moment and the last one before it. */
+const SINCE = new Date(`${LEGAL_COMPANY_SINCE}T00:00:00.000Z`);
+const EVE = new Date(SINCE.getTime() - 1);
+/** What receipts said in the company's place until then. */
+const FORMER: Record<Lang, string> = { en: "Cairo, Egypt", ar: "القاهرة، مصر", tr: "Kahire, Mısır" };
+const day = (at: Date) => at.toISOString().slice(0, 10);
+
+describe("292.10 a receipt keeps the seller of its own date", () => {
+  const payment = (paidAt: Date): PlanPayment => ({
+    id: "0f8e2c1a-1111-4222-8333-944455556666",
+    clientId: "c1",
+    appId: "a1",
+    plan: "growth",
+    months: 12,
+    amountCents: 4_900,
+    currency: "USD",
+    status: "paid",
+    tokenHash: "x",
+    paymentId: "TX-1",
+    createdAt: paidAt,
+    paidAt,
+    paymentProvider: "stripe",
+    providerRef: "s",
+  });
+  const receipt = (lang: Lang, paidAt: Date, invoiceLines: string[] = [], zone = "Europe/Istanbul") =>
+    planReceipt({ lang, payment: payment(paidAt), planName: "Growth", appName: "Ada Academy", billedTo: { name: "Ada", email: "ada@academy.test" }, coupon: null, zone, contact: DEFAULT_CONTACT, invoiceLines });
+  const issuedBy = (paidAt: Date) => Object.fromEntries(planReceiptRows({ payment: payment(paidAt), planName: "Growth", appName: "Ada Academy", billedTo: { name: "Ada", email: "ada@academy.test" }, paidOn: "" }))["Issued by"];
+  const payout = (lang: Lang, sentOn: string, invoiceLines: string[] = []) =>
+    payoutReceipt({
+      lang,
+      payout: { id: "5b0c6d1e-1111-4222-8333-944455556666", period: sentOn.slice(0, 7), status: "sent", amountCents: 30_000, currency: "USD", payeeName: "Nur", bankName: "Ziraat", accountHint: "TR33 •••• 1326", swift: "TCZBTR2A", bankReference: "SWIFT-1", sentOn } as DesignerPayout,
+      designer: { name: "Atelier Kardelen" },
+      contact: DEFAULT_CONTACT,
+      invoiceLines,
+    });
+  const says = (lines: string[]) => plain(lines.join("\n"));
+
+  it("takes over on the day the legal pages are dated, in every language", () => {
+    // Not live yet: move LEGAL_COMPANY_SINCE and the pages' dates together. Live already, and a page changed for another reason:
+    // leave the day (moving it changes the seller on receipts already given) and read that page's date of then here (legalVersions).
+    const why = "LEGAL_COMPANY_SINCE isn't the legal pages' date: read the note in this test before changing either";
+    for (const lang of LANGS) {
+      const written = formatDate(lang, SINCE, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+      for (const key of LEGAL_KEYS) expect(legalDefault(key, lang).updated, `${lang} ${key}: ${why}`).toBe(written);
+      expect(CM_PRIVACY[lang].updated, `${lang} community: ${why}`).toBe(written);
+    }
+    expect(CM_PRIVACY_UPDATED, why).toBe(LEGAL_COMPANY_SINCE);
+  });
+
+  it("counts a moment by its day in UTC, and a day as it's written", () => {
+    expect([companyOn(EVE), companyOn(SINCE), companyOn(day(EVE)), companyOn(LEGAL_COMPANY_SINCE)]).toEqual([false, true, false, true]);
+    expect([companyOn("2026-11-30"), companyOn(new Date("2026-10-21T11:05:00Z")), companyOn("2027-01-01")]).toEqual([false, false, true]);
+  });
+
+  it("says what it said in November on a payment of November, however late it's downloaded", async () => {
+    const november = new Date("2026-11-03T09:30:00Z");
+    for (const lang of LANGS) {
+      const document = receipt(lang, november);
+      expect(document.seller.name, lang).toBe("Yallapp");
+      // The same lines in the same order as before the company.
+      expect(document.seller.lines[0], lang).toBe(FORMER[lang]);
+      expect(document.seller.lines[1], lang).toBe(ltrSpan("yallapp.com.tr"));
+      expect(document.seller.lines, lang).toHaveLength(5);
+      const text = (await pdfAllText(await renderReceiptPdf(document))).replace(/\s+/g, "");
+      expect(text, lang).toContain(FORMER[lang].replace(/\s+/g, ""));
+      for (const part of [name, number, office]) expect(text, `${lang} ${part}`).not.toContain(part.replace(/\s+/g, ""));
+    }
+    expect(issuedBy(november)).toBe("Yallapp, Cairo, Egypt");
+  });
+
+  it("has the company from its day on: the receipt's PDF and its page, in every language", async () => {
+    for (const lang of LANGS) {
+      expect(receipt(lang, EVE).seller.lines[0], lang).toBe(FORMER[lang]);
+      expect(receipt(lang, SINCE).seller.lines.slice(0, 3), lang).toEqual(companyLines(lang));
+      expect(says(receipt(lang, SINCE).seller.lines), lang).not.toContain(FORMER[lang]);
+      const text = (await pdfAllText(await renderReceiptPdf(receipt(lang, SINCE)))).replace(/\s+/g, "");
+      for (const part of [name, number, office]) expect(text, `${lang} ${part}`).toContain(part.replace(/\s+/g, ""));
+    }
+    expect(issuedBy(EVE)).toBe("Yallapp, Cairo, Egypt");
+    expect(issuedBy(SINCE)).toBe(`${name}, company number ${number}, ${office}`);
+  });
+
+  it("names one seller for a payment, on its page and its PDF, in any time zone", () => {
+    // 01:30 in Istanbul on the company's day is still the day before in UTC, and the other way round in New York.
+    for (const zone of ["Europe/Istanbul", "America/New_York", "UTC"]) {
+      for (const at of [new Date(SINCE.getTime() - 90 * 60_000), new Date(SINCE.getTime() + 90 * 60_000)]) {
+        const company = at >= SINCE;
+        expect(says(receipt("en", at, [], zone).seller.lines).includes(name), `${zone} ${at.toISOString()}`).toBe(company);
+        expect(issuedBy(at)!.includes(name), at.toISOString()).toBe(company);
+      }
+    }
+  });
+
+  it("goes by the day the bank sent it on a designer's payout", () => {
+    for (const lang of LANGS) {
+      for (const sentOn of ["2026-12-03", day(EVE)]) {
+        const lines = payout(lang, sentOn).seller.lines;
+        expect(lines[0], `${lang} ${sentOn}`).toBe(FORMER[lang]);
+        for (const part of [name, number, office]) expect(says(lines), `${lang} ${sentOn}`).not.toContain(part);
+      }
+      expect(payout(lang, LEGAL_COMPANY_SINCE).seller.lines.slice(0, 3), lang).toEqual(companyLines(lang));
+    }
+  });
+
+  it("shows the lines the team typed in Settings › Invoices on both", () => {
+    const typed = ["Tax no. 1234567890", "  "];
+    const former = receipt("en", EVE, typed).seller.lines;
+    const now = receipt("en", SINCE, typed).seller.lines;
+    expect(former.slice(0, 2)).toEqual(["Tax no. 1234567890", "Cairo, Egypt"]);
+    expect(now.slice(0, 4)).toEqual([...companyLines("en"), "Tax no. 1234567890"]);
+    expect(former.slice(2)).toEqual(now.slice(4));
+    expect(payout("en", "2026-12-03", typed).seller.lines.slice(0, 2)).toEqual(["Tax no. 1234567890", "Cairo, Egypt"]);
   });
 });

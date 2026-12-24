@@ -145,7 +145,8 @@ export function payoutReceipt(input: { lang: Lang; payout: DesignerPayout; desig
     numberLine: `${w.number} ${ltrSpan(number)}`,
     headerLines: payout.sentOn ? [`${w.date}: ${payoutDay(payout.sentOn, lang)}`] : [],
     status: { label: w.sent, tone: "paid" },
-    seller: yallappSeller(lang, input.contact, input.invoiceLines),
+    // 292.10 Who paid it on the day the bank sent it.
+    seller: yallappSeller(lang, input.contact, input.invoiceLines, payout.sentOn ?? new Date()),
     buyer: { label: w.paidTo, name: payout.payeeName, lines: [input.designer.name, payout.bankName, ltrSpan(payout.accountHint)] },
     facts: [
       [w.month, month],

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { E2E } from "../../playwright.config";
-import { LEGAL_COMPANY } from "../../src/lib/company";
+import { companyOn, LEGAL_COMPANY } from "../../src/lib/company";
 import { startFakeKashier, type FakeGateway } from "./fake-gateways";
 
 /**
@@ -148,7 +148,8 @@ test("a client outside Egypt sees dollars, pays EGP 1,500 on Kashier and gets a 
   await expect(receipt).toContainText(/Amount charged\s*EGP\s1,500\.00/);
   await expect(receipt).toContainText("About $30.00. Your bank may have converted the charge at its own rate.");
   await expect(receipt).toContainText("Card, through Kashier");
-  await expect(receipt).toContainText(`${LEGAL_COMPANY.name}, company number ${LEGAL_COMPANY.number}`);
+  // 292 The company, 292.10 on a payment from its day on.
+  await expect(receipt).toContainText(companyOn(new Date()) ? `${LEGAL_COMPANY.name}, company number ${LEGAL_COMPANY.number}` : "Yallapp, Cairo, Egypt");
   await own.close();
 
   await admin.goto("/admin/payments");
