@@ -300,7 +300,7 @@ Bir bölümü sayfaya sürükleyin ya da sonuna eklemek için tıklayın. Her bi
 
 ## Şablonlar
 
-**Şablonlar** açık sayfayı bütün bir sayfadan başlatır; öğeleri değişir, **Geri al** onları geri getirir. Önce proje türünüzün şablonları gelir: **Önerilen** olarak işaretli demosu (örneğin **Demomuz: Sofra Eats**), sonra demonun her biri o görünümde uygulamanın tamamı olan iki Signature görünümü, sonra türün diğer şablonları; örneğin **Önce fotoğraf: yemek**, **Fotoğraflı pazar**, **Şehirde kurye**, **Gece yolculuğu**, **Taksi haritası**, **Bugün okulda**, **Gerçek öğretmenler** ya da **Premium akademi**. Bir akademi Ufuq Academy'nin iki görünümüyle başlar: **Gece sineması** ve **Altın halka**. Restoran ya da kafe olmayan bir mağaza, **Yeni** işaretli Leqaa'nın iki görünümüyle başlar: **Gül saati** ve **Botanik baskı**. **Marka**, **İletişim** ve **Boş sayfa** her projeye uyar.
+**Şablonlar** açık sayfayı bütün bir sayfadan başlatır; öğeleri değişir, **Geri al** onları geri getirir. Önce proje türünüzün şablonları gelir: **Önerilen** olarak işaretli demosu (örneğin **Demomuz: Sofra Eats**), sonra demonun her biri o görünümde uygulamanın tamamı olan Signature görünümleri, sonra türün diğer şablonları; örneğin **Önce fotoğraf: yemek**, **Fotoğraflı pazar**, **Şehirde kurye**, **Gece yolculuğu**, **Taksi haritası**, **Bugün okulda**, **Gerçek öğretmenler** ya da **Premium akademi**. Bir akademi Ufuq Academy'nin iki görünümüyle başlar: **Gece sineması** ve **Altın halka**. Restoran ya da kafe olmayan bir mağaza, **Yeni** işaretli Leqaa'nın iki görünümüyle başlar: **Gül saati** ve **Botanik baskı**. **Marka**, **İletişim** ve **Boş sayfa** her projeye uyar.
 
 Her biri **Yeni** işaretli yedi ana sayfa da her projeye uyar: projenizin ana renginde, her biri için tasarlanmış bir geceyle, proje türünüz için yapılmış sayfalar (fotoğrafları, sözleri, ekranları ve listesi). Canlı kart yalnızca kişinin kendi kursunu, çocuğunu, siparişini, paketini ya da yolculuğunu, giriş yapmışken gösterir. Hiçbir şey uydurulmaz: sayıları, yorumları ve vaatleri [köşeli parantez] içinde siz yazarsınız.
 
@@ -354,9 +354,9 @@ Her demo Studio'da yapılmış gerçek bir uygulamadır; İngilizce, Arapça ve 
 
 Her demonun önceki ana sayfası kendi proje türü için de bir şablondur; böylece her proje onun gibi bir sayfa başlatabilir.
 
-## Her demo için iki görünüm
+## Her demonun görünümleri
 
-Her demonun iki Signature görünümü vardır. A görünümü demonun kendisidir; B görünümü kendi ana sayfası, sayfaları, sekmeleri, çubuğu, renkleri, yazı tipi, giriş ekranı ve hesap menüsüyle başka bir tam uygulamadır. İkisi de gerçek şablondur: hangisi olursa gerçek bir proje başlatır.
+Bu demoların her birinin iki, Nakhla School'un üç Signature görünümü vardır. A görünümü demonun kendisidir; diğer her görünüm kendi ana sayfası, sayfaları, sekmeleri, çubuğu, renkleri, yazı tipi, giriş ekranı ve hesap menüsüyle başka bir tam uygulamadır. Hepsi gerçek şablondur: hangisi olursa gerçek bir proje başlatır.
 
 - **Sofra Eats**: **Editoryal menü** ve **Bento sofra** (altın bir halkada sipariş, fotoğraf bentosu olarak mutfaklar, eğik bir yemek şeridi ve koyu yüzen bir kapsül).
 - **Zad**: **Pazar kemerleri** ve **Gece reyonu** (ince bir kapsülde sipariş ve kapıya kalan dakikalarla reyonun fotoğrafı, hikâye olarak reyonlar ve deste halinde yerler).
@@ -364,7 +364,7 @@ Her demonun iki Signature görünümü vardır. A görünümü demonun kendisidi
 - **Masar Rides**: **Canlı harita** ve **Ufuk** (ufka doğru eğilen şehir, kişinin adıyla büyük "Nereye?", sürücünün dakikaları ve ücretler).
 - **Lamha Taxi**: **İki renkli taksi** ve **Bir bakışta radar** (büyük yazılmış boş taksi sayısı, çevredeki taksilerin radarı, sınıflar ve bir dok).
 - **Safra**: **Kapak hikâyesi** ve **Bento atlası** (aşamalarının üstünde sıradaki seyahatin günleri, bento olarak konaklamalar, tek fiyata konaklama ve uçuş ve kalkışlar).
-- **Nakhla School**: **Sabah baskısı** ve **Aile kartları** (bir kart olarak seçilen çocuğun günü, okul servisi, imzalanacak formlar ve haberler).
+- **Nakhla School**: **Sabah baskısı**, **Aile kartları** (bir kart olarak seçilen çocuğun günü, okul servisi, imzalanacak formlar ve haberler) ve **Okul arması** (palmiye yeşili bir gölge altında selamıyla okul binası, seçilen çocuğun günü, canlı okul servisi, ailenin kısayolları, haberler ve imzalanacak formlar; yeşil ve pirinç renginde).
 - **Rawaq Academy**: **Öğretmen dizini** ve **Yayında** (tam ekran bir kaydırıcıda öğretmenler, halkalarda öğretmenler ve ızgarada popüler kurslar).
 - **Ufuq Academy**: **Gece sineması** ve **Altın halka** (altın bir halkada kurs, bu haftanın günleriyle seri, canlı ders ve bir listede seçilen kurslar, bir dokla).
 - **Leqaa**: pembe ve mürdüm rengi **Gül saati** ve **Botanik baskı** (sayfanın üstünde taç yaprağı üst bilgi, çipler halinde vesilelerle “Çiçekler kime?”, numaralı kartlarda seçki, bilet olarak Bugün gönder, orman yeşilinde flaş indirim, kemerler halinde koleksiyonlar, atölyeden bir film şeridi, fiyat listesi ve buketin üç adımı; adaçayı ve orman yeşili, şeftaliyle; orman renginde bir kapsül olarak taç yaprağı çubuk).

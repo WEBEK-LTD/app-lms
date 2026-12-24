@@ -5,6 +5,7 @@ import { cancelMoveAction, confirmMoveCodeAction, copyAppAction, createAppForCli
 import { DefaultSelect } from "@/components/default-select";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
+import type { StartGroup } from "@/lib/admin/app-starts";
 import { initialFormState } from "@/lib/forms";
 import { keepChoice } from "@/lib/keep-choice";
 
@@ -13,11 +14,6 @@ import { keepChoice } from "@/lib/keep-choice";
  * them, move one (with what moves and what stays, live as the choices
  * change), the owner's code, copy one, or move only its plan.
  */
-
-export interface StartGroup {
-  label: string;
-  options: { value: string; label: string }[];
-}
 
 /** 132.111 "Create an app for this client": what it starts from and its name. Opens it as the client. */
 export function CreateAppForm({ clientId, groups }: { clientId: string; groups: StartGroup[] }) {
