@@ -176,7 +176,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps<"
       </div>
       <div className="mk-incl grid grid-cols-2 sm:grid-cols-3">
         {included.map(([icon, value, label]) => (
-          <div key={icon} className="flex min-w-0 flex-col gap-3 px-4 py-5 md:px-6 md:py-[26px]">
+          <div key={icon} className="mk-incl-item flex min-w-0 flex-col gap-3 px-4 py-5 md:px-6 md:py-[26px]">
             <span className="mk-tile flex h-12 w-12 items-center justify-center rounded-full text-[var(--mk-accent)]">
               <Icon name={icon} size={24} />
             </span>

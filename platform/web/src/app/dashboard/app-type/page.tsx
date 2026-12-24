@@ -144,13 +144,13 @@ export default async function AppTypePage({ searchParams }: PageProps<"/dashboar
           {types.map((type) => (
             <label
               key={type.id}
-              className="group flex cursor-pointer flex-col gap-3.5 rounded-[20px] border border-line bg-white p-[26px] has-[:checked]:border-2 has-[:checked]:border-midnight has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2"
+              className="flex cursor-pointer flex-col gap-3.5 rounded-[20px] border border-line bg-white p-[26px] has-[:checked]:border-2 has-[:checked]:border-midnight has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 [&:has(:checked)_[data-chosen]]:flex"
             >
               <div className="flex items-center justify-between">
                 <span className={`flex h-[52px] w-[52px] items-center justify-center rounded-[14px] ${type.tile}`}>
                   <Icon name={type.icon} size={26} />
                 </span>
-                <span className="hidden h-6 w-6 items-center justify-center rounded-full bg-midnight text-white group-has-[:checked]:flex">
+                <span data-chosen="" className="hidden h-6 w-6 items-center justify-center rounded-full bg-midnight text-white">
                   <Icon name="check" size={14} />
                 </span>
               </div>

@@ -379,15 +379,11 @@ test("295.9 a template's phones show the demo it is made from: its products with
   await expect(v.locator("[data-template-card] [data-studio-node]").first()).toBeVisible();
   // 295.11 A phone is drawn once it's near the screen, its photos at the size it shows them.
   const cards = v.locator("[data-template-card]");
-  const waiting = cards.filter({ hasNot: v.locator("[data-studio-node]") });
-  expect(await waiting.count()).toBeGreaterThan((await cards.count()) / 2);
-  await v.evaluate(async () => {
-    for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 2) {
-      scrollTo(0, y);
-      await new Promise((next) => setTimeout(next, 50));
-    }
-  });
-  await expect(waiting).toHaveCount(0);
+  expect(await cards.filter({ hasNot: v.locator("[data-studio-node]") }).count()).toBeGreaterThan((await cards.count()) / 2);
+  for (const card of await cards.all()) {
+    await card.locator(".mk-phone").scrollIntoViewIfNeeded();
+    await expect(card.locator("[data-studio-node]").first()).toBeVisible();
+  }
   await expect(cards.locator('img[src*="-photos"]:not([src^="/_next/image?"])')).toHaveCount(0);
   expect(await v.locator("main").innerText()).not.toMatch(empty);
   expect(problems).toEqual([]);

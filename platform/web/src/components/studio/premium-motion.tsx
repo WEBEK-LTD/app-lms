@@ -10,7 +10,7 @@ import { scrimCss, toneStyle } from "@/lib/studio/scrim";
  * computer asks to reduce motion.
  */
 
-/** The keyframes, once per canvas. */
+/** The keyframes: once in the page, however many canvases it draws (the market's phones). */
 export const PREMIUM_MOTION_CSS = `
 @keyframes studio-ken-burns { from { transform: scale(1); } to { transform: scale(1.1); } }
 [data-studio-ken-burns] [data-studio-cover] img, [data-studio-ken-burns] [data-studio-node] > img, [data-studio-ken-burns] > img, [data-studio-ken-burns] [data-studio-banner] > img { animation: studio-ken-burns 8s ease-in-out infinite alternate; transform-origin: center; }
@@ -24,7 +24,11 @@ export const PREMIUM_MOTION_CSS = `
 `;
 
 export function PremiumMotionStyles() {
-  return <style data-studio-premium-motion="">{PREMIUM_MOTION_CSS}</style>;
+  return (
+    <style href="studio-premium-motion" precedence="studio">
+      {PREMIUM_MOTION_CSS}
+    </style>
+  );
 }
 
 /** 129.1 Where a slider's indicator sits: at its top or foot, as far from that edge as the owner set (12 missing). */

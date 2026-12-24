@@ -1,11 +1,12 @@
 "use client";
 
-import { lazy, startTransition, Suspense, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
+import { lazy, Suspense, useMemo, type ReactNode } from "react";
 import { PhoneFrame } from "@/components/device-frame";
 import { fontsOfPage, useStudioFonts } from "@/components/studio/fonts";
 import type { Pickable } from "@/lib/hosted/pages/pickable";
 import type { CoverView } from "@/lib/studio-market/catalog";
 import type { PhonesData } from "@/lib/studio-market/phones";
+import { useNear } from "./near";
 import { PhonesContext, type PhonesShown } from "./phones-context";
 import "./market.css";
 
@@ -18,26 +19,6 @@ import "./market.css";
  * designer's the shared samples) and the canvas's words are given once for
  * the page, each in the languages its phones are in (MarketPhones).
  */
-
-/**
- * 295.11 Whether an element has come near the screen: a screen's height away,
- * above or below. True from then on, so a phone is drawn once, with its
- * pictures and fonts; one the page hides for the other theme, never. False on
- * the server: a page's countdowns and greetings follow the clock, which its
- * drawing wouldn't match. As a transition, so scrolling goes on while the
- * phones are drawn.
- */
-function useNear<T extends Element>(): [RefObject<T | null>, boolean] {
-  const ref = useRef<T>(null);
-  const [near, setNear] = useState(false);
-  useEffect(() => {
-    if (near || !ref.current) return;
-    const watch = new IntersectionObserver((seen) => void (seen.some((e) => e.isIntersecting) && startTransition(() => setNear(true))), { rootMargin: "100% 0%" });
-    watch.observe(ref.current);
-    return () => watch.disconnect();
-  }, [near]);
-  return [ref, near];
-}
 
 /** The width a Studio page is drawn at before it is scaled into the phone. */
 const SCREEN_WIDTH = 360;

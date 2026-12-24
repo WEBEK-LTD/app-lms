@@ -42,7 +42,7 @@ function screenPartOf(view: CoverView, lang: string): ScreenPartInfo | undefined
   return screen ? { name: inLang(screen.names, lang) ?? "", drawing: screen.drawing ?? null, looksHref: null, words: { drawnLook: "", drawnOwn: "", open: "", hint: "" }, plain: screen.plain } : undefined;
 }
 
-/** For someone signed in, whose app is full. In the browser only (phone.tsx `useNear`); 295.11 `width`: its phone's, for the size of its pictures. */
+/** For someone signed in, whose app is full. In the browser only (near.ts); 295.11 `width`: its phone's, for the size of its pictures. */
 export function AppPage({ view, dark = false, lang, width }: { view: CoverView; dark?: boolean; lang?: string; width?: number }) {
   const shown = useContext(PhonesContext);
   const { words, site } = shown.phones;

@@ -386,3 +386,48 @@ describe('295.9 "Preview it on my app first"', () => {
     for (const slug of ["home", "shop", "cart"]) expect(await shown(empty, slug)).toBe(draw(phonesOf.get("clothes_signature_a")!, pagesOf.get("clothes_signature_a")!.en.find((p) => p.slug === slug)!.view, "en"));
   });
 });
+
+describe("295.11 the phones' turns", () => {
+  /** A phone in a page whose screen is 100 by 100, its middle `at` (x, y). */
+  const phone = (x: number, y: number) => ({ getBoundingClientRect: () => ({ left: x - 5, top: y - 5, width: 10, height: 10 }) }) as unknown as Element;
+
+  it("one after another, the nearest first; one scrolled past waits until the visitor is back", async () => {
+    const asked: { rootMargin?: string; scrollMargin?: string }[] = [];
+    let seen: (list: [Element, boolean][]) => void = () => {};
+    vi.stubGlobal("innerWidth", 100);
+    vi.stubGlobal("innerHeight", 100);
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(on: (entries: { target: Element; isIntersecting: boolean }[]) => void, options: { rootMargin?: string }) {
+          asked.push(options);
+          seen = (list) => on(list.map(([target, isIntersecting]) => ({ target, isIntersecting })));
+        }
+        observe() {}
+        unobserve() {}
+      },
+    );
+    vi.resetModules();
+    const { whenNear } = await import("@/components/studio-market/near");
+    const drawn: string[] = [];
+    const [below, shown, beside, far] = [phone(50, 180), phone(50, 40), phone(130, 50), phone(50, 5000)];
+    const done = new Map([["below", below], ["shown", shown], ["beside", beside], ["far", far]].map(([name, el]) => [name as string, whenNear(el as Element, () => void drawn.push(name as string))]));
+    // One watcher for them all: a screen above and below, and a row's width beside.
+    expect(asked).toEqual([{ rootMargin: "100% 0%", scrollMargin: "0% 100%" }]);
+    expect(drawn).toEqual([]);
+    seen([[below, true], [shown, true], [beside, true], [far, false]]);
+    expect(drawn).toEqual(["shown"]);
+    // Scrolled past while the first is drawn: its turn doesn't come.
+    seen([[below, false], [far, true]]);
+    done.get("shown")!();
+    expect(drawn).toEqual(["shown", "beside"]);
+    // Taken off the page before it was drawn: the next one's turn.
+    done.get("beside")!();
+    expect(drawn).toEqual(["shown", "beside", "far"]);
+    done.get("far")!();
+    seen([[below, true]]);
+    expect(drawn).toEqual(["shown", "beside", "far", "below"]);
+    done.get("below")!();
+    vi.unstubAllGlobals();
+  });
+});

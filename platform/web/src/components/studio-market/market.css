@@ -430,20 +430,17 @@
   }
   .mk-page {
     @variant in-dark {
+      z-index: 1;
       &::before {
         content: "";
         position: absolute;
         inset: -40px 0 auto;
         height: 520px;
         pointer-events: none;
-        z-index: 0;
+        z-index: -1;
         background:
           radial-gradient(40% 60% at 85% 0%, rgba(110, 92, 255, 0.22), transparent 70%),
           radial-gradient(45% 55% at 10% 10%, rgba(255, 90, 31, 0.16), transparent 70%);
-      }
-      & > * {
-        position: relative;
-        z-index: 1;
       }
     }
   }
@@ -974,7 +971,7 @@
     border-top: 1px solid var(--mk-hair);
     border-inline-start: 1px solid var(--mk-hair);
   }
-  .mk-incl > * {
+  .mk-incl-item {
     border-bottom: 1px solid var(--mk-hair);
     border-inline-end: 1px solid var(--mk-hair);
   }
@@ -982,11 +979,13 @@
     @variant in-dark {
       border: 0;
       gap: 12px;
-      & > * {
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 20px;
-        background: rgba(255, 255, 255, 0.04);
-      }
+    }
+  }
+  .mk-incl-item {
+    @variant in-dark {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.04);
     }
   }
 
