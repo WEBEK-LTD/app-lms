@@ -44,7 +44,9 @@ export async function createPaypalProduct(keys: PaypalKeys, request: { name: str
 
 /**
  * Makes an active billing plan for a product (POST /v1/billing/plans): one
- * regular cycle a month or a year at this price, renewing until stopped.
+ * regular cycle a month or a year at this price, renewing until stopped;
+ * 298 with `firstCents`, a first period at a coupon's price before it
+ * (PayPal's trial cycle, charged once).
  * PayPal tries a renewal it couldn't take again within the period; 291.12
  * one it still couldn't take suspends the subscription
  * (payment_failure_threshold 1) and isn't added to the next period's charge
@@ -53,12 +55,14 @@ export async function createPaypalProduct(keys: PaypalKeys, request: { name: str
  */
 export async function createPaypalPlan(
   keys: PaypalKeys,
-  request: { productId: string; name: string; months: number; cents: number; currency: string; requestId: string },
+  request: { productId: string; name: string; months: number; cents: number; firstCents?: number | null; currency: string; requestId: string },
   options: Options = {},
 ): Promise<string> {
   const unit = paypalIntervalOf(request.months);
   const value = paypalValue(request.cents, request.currency);
-  if (!unit || value === null) throw new PaypalError("PayPal can't renew this period or amount.");
+  const first = request.firstCents ? paypalValue(request.firstCents, request.currency) : undefined;
+  if (!unit || value === null || first === null) throw new PaypalError("PayPal can't renew this period or amount.");
+  const cycle = (price: string) => ({ frequency: { interval_unit: unit, interval_count: 1 }, pricing_scheme: { fixed_price: { value: price, currency_code: request.currency } } });
   const { status, json } = await paypalRequest(
     keys,
     "POST",
@@ -68,7 +72,8 @@ export async function createPaypalPlan(
       name: request.name.slice(0, 127),
       status: "ACTIVE",
       billing_cycles: [
-        { frequency: { interval_unit: unit, interval_count: 1 }, tenure_type: "REGULAR", sequence: 1, total_cycles: 0, pricing_scheme: { fixed_price: { value, currency_code: request.currency } } },
+        ...(first ? [{ ...cycle(first), tenure_type: "TRIAL", sequence: 1, total_cycles: 1 }] : []),
+        { ...cycle(value), tenure_type: "REGULAR", sequence: first ? 2 : 1, total_cycles: 0 },
       ],
       payment_preferences: { auto_bill_outstanding: false, setup_fee_failure_action: "CANCEL", payment_failure_threshold: 1 },
     },
@@ -114,7 +119,7 @@ export interface PaypalSubscription {
   planId: string | null;
   /** Our reference ("plan-<id>"), its custom_id. */
   reference: string | null;
-  /** The periods billed so far (the regular cycles completed), 291.12 one PayPal gave up charging too: what was paid is in listPaypalPayments. */
+  /** The periods billed so far (298 with the first one at a coupon's price, a cycle of its own), 291.12 one PayPal gave up charging too: what was paid is in listPaypalPayments. */
   cyclesCompleted: number;
   /** The last payment PayPal took for it. */
   lastPaymentCents: number | null;
@@ -137,9 +142,7 @@ export async function getPaypalSubscription(keys: PaypalKeys, subscriptionId: st
   if (status === 404) return null;
   if (status >= 400 || !json) throw new PaypalError(paypalErrorOf(json, `PayPal answered HTTP ${status}.`));
   const info = record(json.billing_info);
-  const regular = list(info?.cycle_executions)
-    .map(record)
-    .find((c) => c?.tenure_type === "REGULAR");
+  const cycles = list(info?.cycle_executions).map((c) => record(c)?.cycles_completed);
   const last = record(info?.last_payment);
   const lastAmount = record(last?.amount);
   return {
@@ -147,7 +150,7 @@ export async function getPaypalSubscription(keys: PaypalKeys, subscriptionId: st
     status: text(json.status) ?? "APPROVAL_PENDING",
     planId: text(json.plan_id),
     reference: text(json.custom_id),
-    cyclesCompleted: typeof regular?.cycles_completed === "number" ? regular.cycles_completed : 0,
+    cyclesCompleted: cycles.reduce<number>((sum, n) => sum + (typeof n === "number" ? n : 0), 0),
     lastPaymentCents: decimalToCents(lastAmount?.value),
     lastPaymentCurrency: text(lastAmount?.currency_code)?.toUpperCase() ?? null,
     lastPaymentAt: dateOf(last?.time),
@@ -183,6 +186,10 @@ export async function listPaypalPayments(keys: PaypalKeys, subscriptionId: strin
     })
     .sort((a, b) => a.at.getTime() - b.at.getTime());
 }
+
+/** A payment PayPal took, whether or not it was given back since. */
+export const paypalTook = (payment: Pick<PaypalSubscriptionPayment, "status">): boolean =>
+  payment.status === "COMPLETED" || payment.status === "PARTIALLY_REFUNDED" || payment.status === "REFUNDED";
 
 /**
  * 291.6 Stops a subscription (POST …/cancel): PayPal charges nothing more;

@@ -150,7 +150,7 @@ test("with Fawaterk chosen, the client extends the plan there", async () => {
   await own.goto("/dashboard/license");
   const plans = own.getByRole("region", { name: "Change or extend your plan" });
   await expect(plans).toContainText("You enter your card on Fawaterk's secure page.");
-  await plans.locator('[data-plan="pro"]').getByRole("button", { name: "Renew Pro" }).click();
+  await plans.locator('[data-plan="pro"]').getByRole("button", { name: "Extend Pro" }).click();
   await expect(own.getByText("Total 12000.00")).toBeVisible();
   await own.getByRole("button", { name: "Pay with test card" }).click();
   await expect(own).toHaveURL(/\/dashboard\/license\?payment=paid$/);

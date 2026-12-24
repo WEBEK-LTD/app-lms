@@ -6,7 +6,7 @@ import { checkKashierKeys, createKashierSession, getKashierSessionPayment, type 
 import { checkPaypalKeys, confirmPaypalOrder, createPaypalOrder, PAYPAL_CURRENCIES, type PaypalKeys } from "./paypal";
 import { checkStripeKeys, createStripeSession, getStripeIntent, getStripeSession, STRIPE_CURRENCIES, type StripeKeys } from "./stripe";
 import { stripeRecurringOf } from "./stripe-subscriptions";
-import { createPaypalSubscription, getPaypalSubscription } from "./paypal-subscriptions";
+import { createPaypalSubscription, getPaypalSubscription, listPaypalPayments, paypalTook } from "./paypal-subscriptions";
 
 /**
  * 37 One interface for the card payment providers: iyzico (Turkey), Kashier
@@ -149,8 +149,10 @@ export interface CheckoutRequest {
    * plans and add-ons): Stripe as a subscription (1 to 36 months); 291.5
    * PayPal with the billing plan made for it (`paypalPlanId`, 1 or 12
    * months). The other gateways ignore it: their payment is a single one.
+   * 298 `after`: what each later period costs when a coupon lowers this one
+   * (PayPal's plan has both prices itself).
    */
-  recurring?: { months: number; paypalPlanId?: string | null } | null;
+  recurring?: { months: number; paypalPlanId?: string | null; after?: { amountCents: number; coupon: string } | null } | null;
 }
 
 export interface StartedCheckout {
@@ -180,6 +182,7 @@ export async function startCheckout(account: PaymentAccount, request: CheckoutRe
   // 96.1 Stripe: a Checkout Session; PayPal: an order the customer approves. One line with the total (their pages show it).
   if (account.provider === "stripe") {
     const embedded = request.stripeEmbedded === true;
+    const every = request.recurring ? stripeRecurringOf(request.recurring.months) : null;
     const { sessionId, url, clientSecret, expiresAt } = await createStripeSession(
       account.keys,
       {
@@ -192,7 +195,7 @@ export async function startCheckout(account: PaymentAccount, request: CheckoutRe
         expiresAt: request.pageExpiresAt ?? null,
         embedded,
         // 291.4 A period Stripe renews: Checkout in subscription mode.
-        recurring: request.recurring ? stripeRecurringOf(request.recurring.months) : null,
+        recurring: every && { ...every, after: request.recurring?.after ?? null },
       },
       { fetcher: options.fetcher, baseUrl: options.urls?.stripe },
     );
@@ -315,6 +318,8 @@ export interface ExpectedPayment {
   providerRef: string | null;
   /** iyzico: the token its callback brought, and our IDs as sent. */
   iyzico?: { token: string; conversationId: string; basketId: string };
+  /** 298 PayPal's subscriptions: when its first payment can have been taken, from its start to now. */
+  between?: { from: Date; to: Date };
 }
 
 export type Confirmation =
@@ -363,11 +368,15 @@ export async function confirmCheckout(account: PaymentAccount, expected: Expecte
   }
   // 291.5 A PayPal subscription (I-…): active, ours, and its first period paid at this amount.
   if (account.provider === "paypal" && expected.providerRef?.startsWith("I-")) {
-    const subscription = await getPaypalSubscription(account.keys, expected.providerRef, { fetcher: options.fetcher, baseUrl: options.urls?.paypal });
+    const request = { fetcher: options.fetcher, baseUrl: options.urls?.paypal };
+    const subscription = await getPaypalSubscription(account.keys, expected.providerRef, request);
     if (!subscription || subscription.cyclesCompleted < 1 || subscription.lastPaymentCents === null) return { paid: false, reason: "unpaid" };
-    if (subscription.reference !== expected.reference || subscription.lastPaymentCents !== expected.amountCents || subscription.lastPaymentCurrency !== expected.currency) {
-      return { paid: false, reason: "mismatch" };
+    let first: { amountCents: number | null; currency: string | null } = { amountCents: subscription.lastPaymentCents, currency: subscription.lastPaymentCurrency };
+    // 298 Read for the first time once PayPal had charged another period (nothing of the first one reached us): after a coupon's, that one cost more.
+    if (expected.between && subscription.cyclesCompleted > 1 && first.amountCents !== expected.amountCents) {
+      first = (await listPaypalPayments(account.keys, subscription.id, expected.between, request)).find(paypalTook) ?? first;
     }
+    if (subscription.reference !== expected.reference || first.amountCents !== expected.amountCents || first.currency !== expected.currency) return { paid: false, reason: "mismatch" };
     return { paid: true, paymentId: subscription.id.slice(0, 64), transactionIds: [], subscription: { id: subscription.id, customer: null } };
   }
   if (account.provider === "paypal") {

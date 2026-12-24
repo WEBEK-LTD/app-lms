@@ -3136,7 +3136,9 @@ export class MemoryStore implements DataStore {
       .map(clone);
   }
 
-  async listYallappSubscriptionsRenewing(input: { from: Date; to: Date; months: number[]; limit: number }): Promise<YallappSubscription[]> {
+  async listYallappSubscriptionsRenewing(input: { from: Date; to: Date; months: number[]; raised?: boolean; limit: number }): Promise<YallappSubscription[]> {
+    const raised = (s: YallappSubscription) =>
+      s.currentPeriodEnd!.getTime() <= s.createdAt.getTime() + (s.months * 31 + 3) * 86_400_000 && (this.planPayments.get(s.firstPaymentId)?.amountCents ?? s.amountCents) < s.amountCents;
     return [...this.yallappSubscriptions.values()]
       .filter(
         (s) =>
@@ -3145,7 +3147,8 @@ export class MemoryStore implements DataStore {
           input.months.includes(s.months) &&
           s.currentPeriodEnd !== null &&
           s.currentPeriodEnd.getTime() > input.from.getTime() &&
-          s.currentPeriodEnd.getTime() <= input.to.getTime(),
+          s.currentPeriodEnd.getTime() <= input.to.getTime() &&
+          (!input.raised || raised(s)),
       )
       .sort((a, b) => a.currentPeriodEnd!.getTime() - b.currentPeriodEnd!.getTime())
       .slice(0, input.limit)

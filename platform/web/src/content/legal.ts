@@ -16,6 +16,8 @@ export interface LegalDefault {
 }
 
 export const LEGAL_UPDATED = "24 December 2026";
+/** 298 The terms and the refund policy say how a subscription is cancelled and what a coupon lowers. */
+export const TERMS_UPDATED = "25 December 2026";
 
 export const PRIVACY: LegalDefault = {
   key: "privacy",
@@ -111,7 +113,7 @@ export const TERMS: LegalDefault = {
   key: "terms",
   path: "/terms",
   title: "Terms of service",
-  updated: LEGAL_UPDATED,
+  updated: TERMS_UPDATED,
   body: `## 1. About these terms
 
 These terms cover your use of Yallapp: the website at yallapp.com.tr, the client dashboard, the Yallapp WordPress plugin and the mobile apps we build for you. Yallapp is run by YALLAPP LTD, a company registered in England and Wales under company number 17652807, with its registered office at 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. In these terms, “we” and “us” mean YALLAPP LTD. By creating an account, you agree to these terms.
@@ -136,7 +138,7 @@ You must give accurate details when you sign up. Your account becomes active aft
 
 ## 5. Plans, payment and renewal
 
-Plans and prices are shown on our pricing page or agreed with our team before you pay. Prices are in US dollars. You can choose another currency to see an approximate price at the day's rate, but the charge is in US dollars. You pay by card through Stripe or with PayPal; the payment page shows the exact amount before you pay, and your bank may convert it at its own rate and fees. You can also arrange payment with our team. A plan paid by card renews on its own at the end of each period, for the same period, until you stop renewing in your dashboard; with PayPal, monthly and yearly plans renew this way and other periods are paid once. You can stop renewing at any time, and your plan runs to the end of the period you paid for. A lifetime plan is paid once and never renews. Other payments, such as with a coupon or arranged with our team, cover one period: your plan renews when you pay for the next one. If your plan is not renewed, your license becomes inactive and your apps stop loading content through the plugin.
+Plans and prices are shown on our pricing page or agreed with our team before you pay. Prices are in US dollars. You can choose another currency to see an approximate price at the day's rate, but the charge is in US dollars. You pay by card through Stripe or with PayPal; the payment page shows the exact amount before you pay, and your bank may convert it at its own rate and fees. You can also arrange payment with our team. A plan paid by card renews on its own at the end of each period, for the same period, until you cancel the subscription in your dashboard; with PayPal, monthly and yearly plans renew this way and other periods are paid once. We show you the day and the amount of the next charge before you pay: it comes one period after the day you pay, even if your plan still had time left. That time is kept and added to your plan. You can cancel at any time, and your plan runs to the end of the period you paid for. A coupon lowers the price of the first period: after it, the plan renews at its full price, which we show you before you pay. A lifetime plan is paid once and never renews. Other payments, such as those arranged with our team, cover one period: your plan renews when you pay for the next one. If your plan is not renewed, your license becomes inactive and your apps stop loading content through the plugin.
 
 ## 6. Cancellation and refunds
 
@@ -196,10 +198,10 @@ export const REFUND: LegalDefault = {
   key: "refund",
   path: "/refund",
   title: "Refund policy",
-  updated: LEGAL_UPDATED,
+  updated: TERMS_UPDATED,
   body: `## 1. How payments work
 
-You pay for Yallapp plans in your dashboard in US dollars, by card through Stripe or with PayPal, to YALLAPP LTD, the company that runs Yallapp. You can also pay as arranged with our team. A plan paid by card, and a monthly or yearly plan paid with PayPal, renews on its own at the end of each period until you stop renewing; every other payment covers one period, and a lifetime plan is paid once.
+You pay for Yallapp plans in your dashboard in US dollars, by card through Stripe or with PayPal, to YALLAPP LTD, the company that runs Yallapp. You can also pay as arranged with our team. A plan paid by card, and a monthly or yearly plan paid with PayPal, renews on its own at the end of each period until you cancel the subscription; every other payment covers one period, and a lifetime plan is paid once.
 
 ## 2. Cancel within 3 days
 
@@ -211,9 +213,9 @@ After the 3-day period, the fee for the current period is non-refundable, includ
 
 ## 4. Renewals
 
-A plan that renews on its own is charged again at the end of each period until you stop renewing. You can stop at any time in your dashboard: nothing more is charged, and your plan runs to the end of the period you already paid for. Any other plan renews only when you pay for the next period; if you decide not to renew, nothing more is charged.
+A plan that renews on its own is charged again at the end of each period until you cancel the subscription. We show you the day and the amount of the next charge before you pay: it comes one period after the day you pay, even if your plan still had time left. That time is kept and added to your plan. You can cancel it at any time in your dashboard: nothing more is charged, and your plan runs to the end of the period you already paid for. After a period paid with a coupon, it renews at the plan's full price. Any other plan renews only when you pay for the next period; if you decide not to renew, nothing more is charged.
 
-For a plan or add-on paid for 12, 24 or 36 months, we email you 7 days before it renews. A charge made by a renewal on its own is not refunded automatically: to ask for it back, contact us first (see section 7) and give a clear reason. We look at each request on its own.
+For a plan or add-on paid for 12, 24 or 36 months, we email you 7 days before it renews. We do the same before the first renewal at the full price after a coupon. A charge made by a renewal on its own is not refunded automatically: to ask for it back, contact us first (see section 7) and give a clear reason. We look at each request on its own.
 
 ## 5. Store and third-party fees
 

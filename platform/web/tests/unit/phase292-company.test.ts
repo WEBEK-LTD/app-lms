@@ -15,7 +15,7 @@ import { planReceiptRows } from "@/lib/billing/receipt";
 import { COMPANY, companyLine, companyLines, companyNotice, companyOn, LEGAL_COMPANY, LEGAL_COMPANY_SINCE, ltrSpans } from "@/lib/company";
 import { DEFAULT_CONTACT } from "@/lib/contact";
 import { whatsappLines } from "@/lib/contact-lines";
-import { LEGAL_KEYS, legalDefault } from "@/lib/content/legal-updates";
+import { LEGAL_KEYS, legalDefault, legalVersions } from "@/lib/content/legal-updates";
 import type { DesignerPayout, PlanPayment } from "@/lib/data/types";
 import { EMAIL_TEMPLATES, renderTemplate } from "@/lib/email/templates";
 import { localizedDefault } from "@/lib/email/templates-lang";
@@ -191,12 +191,12 @@ describe("292.10 a receipt keeps the seller of its own date", () => {
   const says = (lines: string[]) => plain(lines.join("\n"));
 
   it("takes over on the day the legal pages are dated, in every language", () => {
-    // Not live yet: move LEGAL_COMPANY_SINCE and the pages' dates together. Live already, and a page changed for another reason:
-    // leave the day (moving it changes the seller on receipts already given) and read that page's date of then here (legalVersions).
-    const why = "LEGAL_COMPANY_SINCE isn't the legal pages' date: read the note in this test before changing either";
+    // The version that names the company first, whatever changed on the page since. Not live yet: move LEGAL_COMPANY_SINCE and that
+    // version's date together. Live already: leave the day (moving it changes the seller on receipts already given).
+    const why = "LEGAL_COMPANY_SINCE isn't the date of the legal pages that name the company first: read the note in this test before changing either";
     for (const lang of LANGS) {
       const written = formatDate(lang, SINCE, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-      for (const key of LEGAL_KEYS) expect(legalDefault(key, lang).updated, `${lang} ${key}: ${why}`).toBe(written);
+      for (const key of LEGAL_KEYS) expect(legalVersions(key, lang).find((v) => v.body.includes(LEGAL_COMPANY.name))?.updated, `${lang} ${key}: ${why}`).toBe(written);
       expect(CM_PRIVACY[lang].updated, `${lang} community: ${why}`).toBe(written);
     }
     expect(CM_PRIVACY_UPDATED, why).toBe(LEGAL_COMPANY_SINCE);

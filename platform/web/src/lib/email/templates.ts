@@ -89,6 +89,7 @@ export type EmailTemplateKey =
   | "renewal_failed"
   // 291 A yearly (or longer) renewal by Stripe or PayPal, 7 days before it is charged
   | "renewal_soon"
+  | "subscription_cancelled"
   // 133 Add-ons
   | "addon_added"
   | "addon_ends_soon"
@@ -929,7 +930,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
   {
     key: "renewal_soon",
     name: "Renewal in 7 days",
-    description: "To a client 7 days before Stripe or PayPal renews a plan or add-on of one of their apps paid for 12, 24 or 36 months (once per renewal).",
+    description: "To a client 7 days before Stripe or PayPal renews a plan or add-on of one of their apps paid for 12, 24 or 36 months (once per renewal), or any one that started with a coupon, before its first renewal at the full price.",
     placeholders: [
       NAME,
       APP_NAME,
@@ -937,12 +938,30 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
       { name: "amount", description: "What the renewal charges, with its currency", sample: "$290" },
       { name: "renew_date", description: "The day it is charged", sample: "29 Dec 2026" },
       { name: "provider", description: "Who charges it: Stripe or PayPal", sample: "Stripe" },
-      { name: "plan_url", description: "The app's Plan page, where the renewal is stopped or the card changed", sample: "https://yallapp.com.tr/dashboard/license" },
+      { name: "plan_url", description: "The app's Plan page, where the subscription is cancelled or the card changed", sample: "https://yallapp.com.tr/dashboard/license" },
     ],
     subject: "{{app_name}}: {{item}} renews on {{renew_date}}",
     body:
       "Hello {{name}},\n\n{{item}} of {{app_name}} renews on its own on {{renew_date}}: {{amount}} will be charged through {{provider}}. There's nothing to do to keep it.\n\n" +
-      "To stop the renewal or change the card, before that day: {{plan_url}}" +
+      "To cancel it or change the card, before that day: {{plan_url}}" +
+      SIGNATURE,
+  },
+  {
+    key: "subscription_cancelled",
+    name: "Subscription cancelled",
+    description: "To a client when a plan or add-on that Stripe or PayPal renews is cancelled on the dashboard, by them or by our team in their account.",
+    placeholders: [
+      NAME,
+      APP_NAME,
+      { name: "item", description: "What was cancelled", sample: "The Pro plan" },
+      { name: "provider", description: "Who charged it: Stripe or PayPal", sample: "Stripe" },
+      { name: "until_line", description: "Until when it runs, and a blank line; empty when nothing of it is left", sample: "It runs until 31 Mar 2027.\n\n" },
+      { name: "plan_url", description: "The app's Plan page, where it is brought back or paid again", sample: "https://yallapp.com.tr/dashboard/license" },
+    ],
+    subject: "{{app_name}}: the subscription is cancelled",
+    body:
+      "Hello {{name}},\n\n{{item}} of {{app_name}} won't renew again: nothing more is charged for it through {{provider}}.\n\n{{until_line}}" +
+      "If you change your mind: {{plan_url}}" +
       SIGNATURE,
   },
   // 133 Add-ons

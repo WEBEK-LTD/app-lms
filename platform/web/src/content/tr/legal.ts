@@ -91,7 +91,7 @@ Değişiklikleri burada yayınlar, önemli olanlar hakkında size e-posta gönde
   },
   terms: {
     title: "Hizmet koşulları",
-    updated: "24 Aralık 2026",
+    updated: "25 Aralık 2026",
     body: `## 1. Bu koşullar hakkında
 
 Bu koşullar Yallapp'i kullanımınızı kapsar: yallapp.com.tr'deki web sitesi, müşteri paneli, Yallapp WordPress eklentisi ve sizin için derlediğimiz mobil uygulamalar. Yallapp, İngiltere ve Galler'de 17652807 şirket numarasıyla kayıtlı YALLAPP LTD tarafından işletilir; şirketin kayıtlı adresi 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. Bu koşullarda "biz" ifadesi YALLAPP LTD anlamına gelir. Bir hesap oluşturarak bu koşulları kabul etmiş olursunuz.
@@ -116,7 +116,7 @@ Kaydolurken doğru bilgiler vermelisiniz. Hesabınız, planınızı onayladıkta
 
 ## 5. Planlar, ödeme ve yenileme
 
-Planlar ve fiyatlar fiyatlandırma sayfamızda gösterilir ya da ödeme yapmadan önce ekibimizle kararlaştırılır. Fiyatlar ABD dolarıdır. Günün kuruyla yaklaşık fiyatı görmek için başka bir para birimi seçebilirsiniz, ancak tahsilat ABD doları olarak yapılır. Stripe üzerinden kartla veya PayPal ile ödersiniz; ödeme sayfası ödemeden önce tam tutarı gösterir ve bankanız tutarı kendi kuru ve ücretleriyle çevirebilir. Ödemeyi ekibimizle de ayarlayabilirsiniz. Kartla ödenen bir plan, siz panelinizden yenilemeyi durdurana kadar her dönemin sonunda aynı dönem için kendiliğinden yenilenir; PayPal'da aylık ve yıllık planlar bu şekilde yenilenir, diğer dönemler bir kez ödenir. Yenilemeyi istediğiniz zaman durdurabilirsiniz; planınız ödediğiniz dönemin sonuna kadar devam eder. Ömür boyu plan bir kez ödenir ve hiç yenilenmez. Kuponla veya ekibimizle kararlaştırılarak yapılan diğer ödemeler tek bir dönemi kapsar: planınız bir sonraki dönem için ödeme yaptığınızda yenilenir. Planınız yenilenmezse lisansınız etkin olmaktan çıkar ve uygulamalarınız eklenti üzerinden içerik yüklemeyi durdurur.
+Planlar ve fiyatlar fiyatlandırma sayfamızda gösterilir ya da ödeme yapmadan önce ekibimizle kararlaştırılır. Fiyatlar ABD dolarıdır. Günün kuruyla yaklaşık fiyatı görmek için başka bir para birimi seçebilirsiniz, ancak tahsilat ABD doları olarak yapılır. Stripe üzerinden kartla veya PayPal ile ödersiniz; ödeme sayfası ödemeden önce tam tutarı gösterir ve bankanız tutarı kendi kuru ve ücretleriyle çevirebilir. Ödemeyi ekibimizle de ayarlayabilirsiniz. Kartla ödenen bir plan, siz panelinizden aboneliği iptal edene kadar her dönemin sonunda aynı dönem için kendiliğinden yenilenir; PayPal'da aylık ve yıllık planlar bu şekilde yenilenir, diğer dönemler bir kez ödenir. Bir sonraki tahsilatın gününü ve tutarını ödemeden önce size gösteririz: planınızda hâlâ süre olsa bile, ödeme yaptığınız günden bir dönem sonradır. Kalan süre korunur ve planınıza eklenir. Aboneliği istediğiniz zaman iptal edebilirsiniz; planınız ödediğiniz dönemin sonuna kadar devam eder. Kupon ilk dönemin fiyatını düşürür: sonrasında plan, ödemeden önce size gösterdiğimiz tam fiyatıyla yenilenir. Ömür boyu plan bir kez ödenir ve hiç yenilenmez. Ekibimizle kararlaştırılanlar gibi diğer ödemeler tek bir dönemi kapsar: planınız bir sonraki dönem için ödeme yaptığınızda yenilenir. Planınız yenilenmezse lisansınız etkin olmaktan çıkar ve uygulamalarınız eklenti üzerinden içerik yüklemeyi durdurur.
 
 ## 6. İptal ve iadeler
 
@@ -173,10 +173,10 @@ YALLAPP LTD, 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5P
   },
   refund: {
     title: "İade politikası",
-    updated: "24 Aralık 2026",
+    updated: "25 Aralık 2026",
     body: `## 1. Ödemeler nasıl yapılır
 
-Yallapp planlarının ücretini panelinizde ABD doları olarak, Stripe üzerinden kartla veya PayPal ile, Yallapp'i işleten şirkete (YALLAPP LTD) ödersiniz. Ekibimizle kararlaştırdığınız şekilde de ödeyebilirsiniz. Kartla ödenen bir plan ile PayPal ile ödenen aylık veya yıllık bir plan, siz yenilemeyi durdurana kadar her dönemin sonunda kendiliğinden yenilenir; diğer her ödeme tek bir dönemi kapsar, ömür boyu plan ise bir kez ödenir.
+Yallapp planlarının ücretini panelinizde ABD doları olarak, Stripe üzerinden kartla veya PayPal ile, Yallapp'i işleten şirkete (YALLAPP LTD) ödersiniz. Ekibimizle kararlaştırdığınız şekilde de ödeyebilirsiniz. Kartla ödenen bir plan ile PayPal ile ödenen aylık veya yıllık bir plan, siz aboneliği iptal edene kadar her dönemin sonunda kendiliğinden yenilenir; diğer her ödeme tek bir dönemi kapsar, ömür boyu plan ise bir kez ödenir.
 
 ## 2. 3 gün içinde iptal
 
@@ -188,9 +188,9 @@ Hesabınız etkinleştirildikten sonraki 3 gün içinde iptal edebilirsiniz. Mev
 
 ## 4. Yenilemeler
 
-Kendiliğinden yenilenen bir planın ücreti, siz yenilemeyi durdurana kadar her dönemin sonunda yeniden tahsil edilir. İstediğiniz zaman panelinizden durdurabilirsiniz: başka bir ücret alınmaz ve planınız ödediğiniz dönemin sonuna kadar devam eder. Diğer planlar yalnızca bir sonraki dönem için ödeme yaptığınızda yenilenir; yenilememeye karar verirseniz başka bir ücret alınmaz.
+Kendiliğinden yenilenen bir planın ücreti, siz aboneliği iptal edene kadar her dönemin sonunda yeniden tahsil edilir. Bir sonraki tahsilatın gününü ve tutarını ödemeden önce size gösteririz: planınızda hâlâ süre olsa bile, ödeme yaptığınız günden bir dönem sonradır. Kalan süre korunur ve planınıza eklenir. Aboneliği istediğiniz zaman panelinizden iptal edebilirsiniz: başka bir ücret alınmaz ve planınız ödediğiniz dönemin sonuna kadar devam eder. Kuponla ödenen bir dönemden sonra plan tam fiyatıyla yenilenir. Diğer planlar yalnızca bir sonraki dönem için ödeme yaptığınızda yenilenir; yenilememeye karar verirseniz başka bir ücret alınmaz.
 
-12, 24 veya 36 ay için ödenen bir plan ya da eklenti için, yenilenmeden 7 gün önce size e-posta göndeririz. Kendiliğinden yenilemeyle alınan bir ücret otomatik olarak iade edilmez: geri istemek için önce bizimle iletişime geçin (bölüm 7'ye bakın) ve açık bir neden belirtin. Her talebi ayrı ayrı değerlendiririz.
+12, 24 veya 36 ay için ödenen bir plan ya da eklenti için, yenilenmeden 7 gün önce size e-posta göndeririz. Kupondan sonra tam fiyatla yapılacak ilk yenilemeden önce de aynısını yaparız. Kendiliğinden yenilemeyle alınan bir ücret otomatik olarak iade edilmez: geri istemek için önce bizimle iletişime geçin (bölüm 7'ye bakın) ve açık bir neden belirtin. Her talebi ayrı ayrı değerlendiririz.
 
 ## 5. Mağaza ve üçüncü taraf ücretleri
 

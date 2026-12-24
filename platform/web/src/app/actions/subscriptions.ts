@@ -5,20 +5,25 @@ import { revalidatePath } from "next/cache";
 import { recordStaffChange } from "@/lib/admin/audit";
 import { clientFor } from "@/lib/auth/session";
 import { changeCardUrl } from "@/lib/billing/change-card";
-import { stillRenews, stopRenewals } from "@/lib/billing/subscriptions";
-import { subscriptionDeps } from "@/lib/billing/subscription-env";
+import { renewalRows } from "@/lib/billing/renewal-rows";
+import { renewAgain, stillRenews, stopRenewals } from "@/lib/billing/subscriptions";
+import { sendSubscriptionCancelledMail, subscriptionDeps } from "@/lib/billing/subscription-env";
 import { getStore } from "@/lib/data";
+import type { DataStore } from "@/lib/data/store";
 import type { YallappSubscription } from "@/lib/data/types";
 import { appUrl, encryptionKey, paymentApiUrls } from "@/lib/env";
 import { PaymentError } from "@/lib/payments/errors";
 import { licensePath } from "@/lib/studio/section";
 
 /**
- * 291.6 The client's renewals on the Plan page: stop one renewing (it runs
- * to the end of what was paid), or change the card Stripe charges (on
- * Stripe's own page). Only a subscription of the client's own, for one of the
- * apps this person may use.
+ * 291.6 The client's renewals on the Plan page: cancel one (it runs to the
+ * end of what was paid), 298 bring it back while that runs, or change the
+ * card Stripe charges (on Stripe's own page). Only a subscription of the
+ * client's own, for one of the apps this person may use.
  */
+
+/** Where the page shows it: 298 the plan's at the top of the page, an add-on's in the list under the plans. */
+const shownAt = (subscription: Pick<YallappSubscription, "purpose">) => (subscription.purpose === "plan" ? "" : "#renewals");
 
 async function ownSubscription(formData: FormData) {
   const context = await clientFor("billing");
@@ -31,21 +36,46 @@ async function ownSubscription(formData: FormData) {
 }
 
 /**
- * Stops a renewal at the end of the paid period. 291.12 When the gateway
- * doesn't answer it isn't left to the client to try again before they're
- * charged: the frequent job goes on asking until it's stopped, and the page
- * says so (`?renewal=asked`).
+ * Stops a renewal at the end of the paid period, and 298 emails the client
+ * that it's cancelled. 291.12 When the gateway doesn't answer it isn't left
+ * to the client to try again before they're charged: the frequent job goes on
+ * asking until it's stopped, and the page says so (`?renewal=asked`).
  */
 export async function stopRenewingAction(formData: FormData): Promise<void> {
   const { context, store, subscription } = await ownSubscription(formData);
   let outcome: "stopped" | "asked" = "stopped";
   if (stillRenews(subscription)) {
-    const done = await stopRenewals({ store, now: new Date(), encryptionKey: encryptionKey(), urls: paymentApiUrls() }, [subscription], "asked by the client");
+    const now = new Date();
+    const done = await stopRenewals({ store, now, encryptionKey: encryptionKey(), urls: paymentApiUrls() }, [subscription], "asked by the client");
     if (done.failed.length) outcome = "asked";
-    await recordStaffChange(context, `${done.failed.length ? "Asked to stop" : "Stopped"} a ${subscription.provider === "stripe" ? "Stripe" : "PayPal"} renewal`);
+    else await sendSubscriptionCancelledMail(store, subscription, await runsUntil(store, subscription, now)).catch((error: unknown) => console.error("[billing] cancellation email failed", subscription.id, error instanceof Error ? error.message : String(error)));
+    await recordStaffChange(context, `${done.failed.length ? "Asked to stop" : "Stopped"} a ${gatewayOf(subscription)} renewal`);
   }
   revalidatePath("/dashboard", "layout");
-  redirect(licensePath(context.app, `?renewal=${outcome}#renewals`));
+  redirect(licensePath(context.app, `?renewal=${outcome}${shownAt(subscription)}`));
+}
+
+const gatewayOf = (subscription: Pick<YallappSubscription, "provider">) => (subscription.provider === "stripe" ? "Stripe" : "PayPal");
+
+/** The end of what the client has of it; null when nothing is left. */
+async function runsUntil(store: DataStore, s: YallappSubscription, now: Date): Promise<Date | null> {
+  if (!s.appId) return null;
+  const [license, addons] = s.purpose === "plan" ? [await store.getLicenseForApp(s.clientId, s.appId), []] : [null, await store.listAppAddons({ appId: s.appId })];
+  return renewalRows([s], { license, addons }, now)[0]?.until ?? null;
+}
+
+/**
+ * 298 Brings a cancelled subscription back while what was paid still runs:
+ * nothing is charged now, and it renews at the end of that period. Our team
+ * working in the client's account doesn't: a charge is the client's to ask
+ * for.
+ */
+export async function resumeRenewingAction(formData: FormData): Promise<void> {
+  const { context, store, subscription } = await ownSubscription(formData);
+  if (context.staff) redirect(licensePath(context.app, shownAt(subscription)));
+  const done = stillRenews(subscription) ? "renews" : await renewAgain({ store, now: new Date(), encryptionKey: encryptionKey(), urls: paymentApiUrls() }, subscription);
+  revalidatePath("/dashboard", "layout");
+  redirect(licensePath(context.app, `?renewal=${done === "renews" ? "resumed" : done === "over" ? "over" : "busy"}${shownAt(subscription)}`));
 }
 
 /**
@@ -56,18 +86,18 @@ export async function stopRenewingAction(formData: FormData): Promise<void> {
  */
 export async function changeCardAction(formData: FormData): Promise<void> {
   const { context, store, subscription } = await ownSubscription(formData);
-  if (context.staff) redirect(licensePath(context.app, "#renewals"));
+  if (context.staff) redirect(licensePath(context.app, shownAt(subscription)));
   const deps = await subscriptionDeps(store, subscription);
   let url: string | null = null;
   try {
     url = deps
       ? await changeCardUrl(deps, subscription, {
           done: `${appUrl()}/api/pay/stripe/card?session_id={CHECKOUT_SESSION_ID}`,
-          cancelled: `${appUrl()}${licensePath(context.app, "#renewals")}`,
+          cancelled: `${appUrl()}${licensePath(context.app, shownAt(subscription))}`,
         })
       : null;
   } catch (e) {
     if (!(e instanceof PaymentError)) throw e;
   }
-  redirect(url ?? licensePath(context.app, "?renewal=failed#renewals"));
+  redirect(url ?? licensePath(context.app, `?renewal=failed${shownAt(subscription)}`));
 }

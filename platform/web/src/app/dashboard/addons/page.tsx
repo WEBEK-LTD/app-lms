@@ -14,11 +14,11 @@ import { addonTotals } from "@/lib/addons/effects";
 import { getPlans, platformSetting, yallappPlanAccount } from "@/lib/settings/platform";
 import { priceView } from "@/lib/billing/display";
 import { formatMoney, offerFor, shownPrice } from "@/lib/billing/prices";
-import { isLifetimeEnd, periodOfMonths, shownPeriods, type PeriodKey } from "@/lib/billing/periods";
+import { isLifetimeEnd, nextCharge, periodEnd, periodOfMonths, periodUnit, shownPeriods, type PeriodKey } from "@/lib/billing/periods";
 import { addonRenewal, renewalRows, type RenewalState } from "@/lib/billing/renewal-rows";
-import { shownSubscriptions } from "@/lib/billing/subscriptions";
+import { renewsBy, shownSubscriptions } from "@/lib/billing/subscriptions";
 import { needsBillingAddress, PROVIDER_NAME } from "@/lib/payments/provider";
-import { addonBillings, addonsOf, addonText } from "@/lib/addons/catalog";
+import { addonBillings, addonEnds, addonMonthsOf, addonsOf, addonText } from "@/lib/addons/catalog";
 import { addonRefusal, addonRenewable, addonRetired, addonRunning } from "@/lib/addons/rules";
 import type { AddonBilling, AddonDef, AppAddon } from "@/lib/addons/types";
 import { addonsPath, licensePath } from "@/lib/studio/section";
@@ -64,9 +64,9 @@ export default async function AddonsPage({ searchParams }: PageProps<"/dashboard
   const view = await priceView(store, client);
   const defOf = (id: string) => defs.find((d) => d.id === id) ?? null;
   // The ways to pay each add-on, in the client's currency, with per month and the saving.
-  const choicesOf = (addon: AddonDef, onlyPeriods = false): AddonChoice[] => {
+  const choicesOf = (addon: AddonDef, renewed: AppAddon | null = null): AddonChoice[] => {
     if (viaAgency) return [];
-    const billings = addonBillings(addon).filter((b) => !onlyPeriods || (b.billing !== "once" && b.billing !== "lifetime"));
+    const billings = addonBillings(addon).filter((b) => !renewed || (b.billing !== "once" && b.billing !== "lifetime"));
     const priced = billings.flatMap((b) => {
       const offer = account ? offerFor(b.price, view.display, account.provider, view.egpPerUsd) : null;
       if (account && !offer) return [];
@@ -75,7 +75,20 @@ export default async function AddonsPage({ searchParams }: PageProps<"/dashboard
     const periods = shownPeriods(priced.filter((p) => p.billing !== "once").map((p) => ({ key: p.billing as PeriodKey, shown: p.shown })));
     return priced.map((p) => {
       const period = periods.find((x) => x.key === p.billing);
-      return { key: p.billing, price: period?.price ?? formatMoney(p.shown), perMonth: period?.perMonth ?? null, saving: period?.saving ?? null, charge: p.charge ? text.k(p.charge) : null };
+      const price = period?.price ?? formatMoney(p.shown);
+      const months = addonMonthsOf(p.billing);
+      const renews = account && p.billing !== "once" && addonEnds(p.billing) && renewsBy(account.provider, months);
+      // 298 The gateway's next charge, counted from today: one paid again before it ends has its time added after it.
+      const next = nextCharge(months, renewed?.activeUntil ? periodEnd(renewed.activeUntil, months, now) : null, now);
+      const after = { price, unit: text.k(periodUnit(p.billing as PeriodKey)), date: formatDate(next.on, lang) };
+      return {
+        key: p.billing,
+        price,
+        perMonth: period?.perMonth ?? null,
+        saving: period?.saving ?? null,
+        charge: p.charge ? text.k(p.charge) : null,
+        renews: renews ? { plain: t(next.ahead ? "license.renewsAhead" : "license.renewsNext", after), coupon: t("license.couponRenews", after) } : null,
+      };
     });
   };
   const offered = defs.filter((d) => addonRefusal(d, { plans, plan, family, owned, setting, now }) === null);
@@ -87,7 +100,7 @@ export default async function AddonsPage({ searchParams }: PageProps<"/dashboard
   // The period its renewal failed for, or the one it was bought for.
   const failed = renewing ? renewals.find((r) => r.state.kind === "failed" && r.subscription.appAddonId === renewing.id) : undefined;
   const period = failed ? periodOfMonths(failed.subscription.months) : (renewing?.billing ?? null);
-  const checkout = buying && account ? { addon: buying, renews: renewing, choices: choicesOf(buying, Boolean(renewing)), period } : null;
+  const checkout = buying && account ? { addon: buying, renews: renewing, choices: choicesOf(buying, renewing), period } : null;
   const name = (a: Pick<AddonDef, "en" | "ar" | "tr"> | null, fallback: string) => (a ? addonText(a, lang).name : fallback);
   const billingWord = (b: AddonBilling) => t(BILLING_KEY[b]);
   const { payment } = query;

@@ -25,7 +25,7 @@ import { poundsOnly, readDollarsFirst } from "@/lib/billing/dollars-first";
 import { PERIOD_KEYS, periodOfMonths, type PeriodMonths } from "@/lib/billing/periods";
 import { cardPlans } from "@/lib/billing/plan-payment";
 import { keysRefusal, realRenewals } from "@/lib/billing/renewal-keys";
-import { PAYPAL_WEBHOOK_PATH, paypalWebhookCheck, STRIPE_WEBHOOK_PATH, stripeWebhookCheck, type OwnWebhookCheck } from "@/lib/billing/webhook-check";
+import { PAYPAL_WEBHOOK_PATH, paypalWebhookCheck, STRIPE_WEBHOOK_PATH, stripeCouponsMissing, stripeWebhookCheck, type OwnWebhookCheck } from "@/lib/billing/webhook-check";
 import {
   isAddedPlan,
   isIncludedFeature,
@@ -482,10 +482,13 @@ export async function savePaymentTestersAction(_: FormState, formData: FormData)
   };
 }
 
-/** 291.15 What Stripe or PayPal says of the webhook for Yallapp's own renewals, with these keys; null when there's nothing to say. */
+/** 291.15 What Stripe or PayPal says of the webhook for Yallapp's own renewals, with these keys, 298 and of what the key may do; null when there's nothing to say. */
 async function webhookOf(account: PaymentAccount, webhookId: string | null): Promise<OwnWebhookCheck | null> {
   const urls = paymentApiUrls();
-  if (account.provider === "stripe") return stripeWebhookCheck(account.keys, `${appUrl()}${STRIPE_WEBHOOK_PATH}`, { baseUrl: urls.stripe });
+  if (account.provider === "stripe") {
+    const [webhook, coupons] = await Promise.all([stripeWebhookCheck(account.keys, `${appUrl()}${STRIPE_WEBHOOK_PATH}`, { baseUrl: urls.stripe }), stripeCouponsMissing(account.keys, { baseUrl: urls.stripe })]);
+    return coupons ? { ok: false, text: webhook && !webhook.ok ? `${webhook.text} ${coupons}` : coupons } : webhook;
+  }
   if (account.provider === "paypal" && webhookId) return paypalWebhookCheck(account.keys, webhookId, `${appUrl()}${PAYPAL_WEBHOOK_PATH}`, { baseUrl: urls.paypal });
   return null;
 }

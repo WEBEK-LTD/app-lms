@@ -1787,7 +1787,7 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           q: "Paketim bittiğinde ne olur?",
-          a: "Kartla ya da PayPal ile aylık veya yıllık ödenen bir paket, siz panelinizden yenilemeyi durdurana kadar her dönem kendiliğinden yenilenir; durdurduğunuzda ödediğiniz sürenin sonuna kadar devam eder. Diğer paketleri panelinizden yenileyin: her ödeme süresini mevcut paketinizin sonuna ekler; böylece hiçbir gün kaybolmaz. Paket yenilenmezse lisans pasif olur ve yeni derlemeler durur.",
+          a: "Kartla ya da PayPal ile aylık veya yıllık ödenen bir paket, siz panelinizden aboneliği iptal edene kadar her dönem kendiliğinden yenilenir; iptal ettiğinizde ödediğiniz sürenin sonuna kadar devam eder. Diğer paketleri panelinizden yenileyin: her ödeme süresini mevcut paketinizin sonuna ekler; böylece hiçbir gün kaybolmaz. Paket yenilenmezse lisans pasif olur ve yeni derlemeler durur.",
         },
         {
           q: "Kendi videolarımı ve görsellerimi yükleyebilir miyim?",

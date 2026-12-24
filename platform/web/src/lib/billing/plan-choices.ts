@@ -1,12 +1,14 @@
 import { analyticsEventsKeepText, analyticsKeepText, planAmounts } from "@/components/plan-cards";
-import type { ChooserPrice, ChooserWay } from "@/components/plan-chooser";
+import type { ChooserMoney, ChooserOffer, ChooserPrice, ChooserWay } from "@/components/plan-chooser";
+import { formatDate } from "@/components/ui";
 import type { DashboardText } from "../dashboard-words";
+import { renewalLabel, type StorageRenewal } from "../media/packs";
 import { needsBillingAddress, PROVIDER_NAME, type PaymentProviderId } from "../payments/provider";
-import { formatLimit, formatStorage, hasFeature, limitDefName, type Plan, type PlanInfo, type PlanLimitDef, type PriceView } from "../plans";
+import { formatLimit, formatStorage, hasFeature, limitDefName, planPriceOf, type Plan, type PlanInfo, type PlanLimitDef, type PriceView } from "../plans";
 import type { CardPlan } from "./card-plans";
 import { periodPrices, periodsAmong, startPeriod } from "./period-prices";
-import { paymentMonthsOf, PERIOD_KEYS, type PeriodKey, type PeriodMonths } from "./periods";
-import type { Money } from "./prices";
+import { nextCharge, paymentMonthsOf, type PeriodKey } from "./periods";
+import { formatMoney, offerFor, sumOffers, type Money, type Offer } from "./prices";
 import { renewsBy } from "./subscriptions";
 
 /**
@@ -73,33 +75,55 @@ export function chooserPeriods(plans: PlanInfo[], view: PriceView, asked: Period
   return { periods, start: startPeriod(plans, view, asked) };
 }
 
+/** What paying a plan's period does to an app that has a plan already. */
+export interface AppOffer {
+  /** 13.3 "Upgrade: starts today, …"; 298 `noteOnce` when nothing renews it (a coupon for the whole price). */
+  note: string | null;
+  noteOnce: string | null;
+  /** Until when the app has a plan then. */
+  until: Date;
+  /** 51 The storage packs that can renew with it. */
+  storage: StorageRenewal | null;
+  /** 298 Why this period isn't sold now; null when it is. */
+  wait: string | null;
+}
+
 /**
  * 291.3 A way to pay, with what it charges for each plan's period (dollars
- * with Stripe and PayPal, pounds with the local ones), 291.4 the periods it
- * renews on its own, and what a payment does to the app's plan (`noteFor`)
- * and can renew with it (`storageFor`).
+ * with Stripe and PayPal, pounds with the local ones), 298 when it charges
+ * the next one on its own and how much, and what a payment does to the app's
+ * plan and renews with it (`appOffer`; none before the first app).
  */
 export function chooserWay(
   provider: PaymentProviderId,
   plans: CardPlan[],
-  { t, k }: Pick<DashboardText, "t" | "k">,
-  { noteFor, storageFor }: { noteFor?: (plan: Plan, months: PeriodMonths) => string | null; storageFor?: (period: PeriodKey) => string | null } = {},
+  { t, k, lang }: Pick<DashboardText, "t" | "k" | "lang">,
+  input: { plans: Record<Plan, PlanInfo>; view: PriceView; now: Date; appOffer?: (plan: Plan, period: PeriodKey) => AppOffer },
 ): ChooserWay {
   const name = PROVIDER_NAME[provider];
+  const { view, now } = input;
+  const shown = ({ shown: money }: Pick<Offer, "shown">): ChooserMoney => ({ usd: money.currency === "USD" ? money.cents : null, text: formatMoney(money) });
+  const offerOf = (id: Plan, key: PeriodKey, charge: string | null): ChooserOffer => {
+    const app = input.appOffer?.(id, key) ?? null;
+    const months = paymentMonthsOf(key);
+    const price = planPriceOf(input.plans[id], key);
+    const full = price && renewsBy(provider, months) ? offerFor(price, view.display, provider, view.egpPerUsd) : null;
+    const next = nextCharge(months, app?.until ?? null, now);
+    return {
+      charge: charge ? k(charge) : null,
+      note: app?.note ?? null,
+      noteOnce: app?.noteOnce ?? null,
+      storage: app?.storage ? k(renewalLabel(app.storage)) : null,
+      again: full && { on: formatDate(next.on, lang), ahead: next.ahead, price: shown(full), withStorage: app?.storage ? shown(sumOffers([full, app.storage.offer])) : null },
+      wait: app?.wait ?? null,
+    };
+  };
   return {
     id: provider,
     label: provider === "stripe" ? t("license.gatewayStripe") : provider === "paypal" ? t("license.gatewayPaypal") : provider === "iyzico" ? t("license.gatewayLocal", { provider: name }) : t("license.gatewayPounds"),
     hint: provider === "stripe" ? t("license.gatewayStripeHint") : provider === "paypal" ? t("license.gatewayPaypalHint") : provider === "iyzico" ? null : t("license.gatewayPoundsHint", { provider: name }),
     provider: name,
     needsAddress: needsBillingAddress(provider),
-    renews: PERIOD_KEYS.filter((key) => renewsBy(provider, paymentMonthsOf(key))),
-    offers: Object.fromEntries(
-      plans.flatMap((p) =>
-        (p.periods ?? []).map((x) => [
-          `${p.id}:${x.key}`,
-          { charge: x.charge ? k(x.charge) : null, note: noteFor?.(p.id, paymentMonthsOf(x.key)) ?? null, storage: storageFor?.(x.key) ?? null },
-        ]),
-      ),
-    ),
+    offers: Object.fromEntries(plans.flatMap((p) => (p.periods ?? []).map((x) => [`${p.id}:${x.key}`, offerOf(p.id, x.key, x.charge)]))),
   };
 }
