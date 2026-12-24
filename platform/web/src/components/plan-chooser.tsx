@@ -544,10 +544,11 @@ export function PlanChooser({
                     <button
                       type="button"
                       onClick={() => setCouponOpen(true)}
-                      className="flex w-fit cursor-pointer items-center gap-2 border-0 bg-transparent p-0 text-sm font-bold text-midnight underline decoration-ember decoration-2 underline-offset-4 hover:text-ember"
+                      className="flex w-fit cursor-pointer items-center gap-2 border-0 bg-transparent p-0 text-sm font-bold text-midnight hover:text-ember"
                     >
                       <Icon name="sell" size={18} className="text-ember" />
-                      {t("license.haveCoupon")}
+                      {/* The words alone: a line under the button would run under the icon too. */}
+                      <span className="underline decoration-ember decoration-2 underline-offset-4">{t("license.haveCoupon")}</span>
                     </button>
                   )}
                 </div>

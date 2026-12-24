@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { DashboardI18n, DocumentLang } from "@/components/dashboard-i18n";
+import { WorkingAsAgency } from "@/components/working-as-agency";
 import { WorkingInAccount } from "@/components/working-in-account";
 import { getClientContext } from "@/lib/auth/session";
 import { currentBrand } from "@/lib/agencies/current";
@@ -53,17 +54,17 @@ export default async function StudioLayout({ children }: { children: React.React
   const text = await dashboardText();
   const { lang, dir } = text;
   const brand = await currentBrand();
-  // 132.110 Our team in a client's account: the banner on every Studio page (the editor keeps its full height below it).
+  // 132.110 Our team in a client's account, 92.14 or its agency: the banner on every Studio page (the editor keeps its full height below it).
   const context = await getClientContext();
-  const team = Boolean(context?.staff);
+  const visiting = Boolean(context?.staff || context?.agency);
   return (
     <DashboardI18n {...browserWords(text)}>
       <DocumentLang lang={lang} />
       {/* 132.4 132.70 Studio's colours are its frame's tokens (`--sf-…`, globals.css), light and dark: every Studio screen is a frame (`StudioScreen`, the editor). */}
-      <div style={{ ["--font-studio" as string]: studioFont, ["--team-bar" as string]: team ? "72px" : "0px" }}>
-        {context && team ? (
+      <div style={{ ["--font-studio" as string]: studioFont, ["--team-bar" as string]: visiting ? "72px" : "0px" }}>
+        {context && visiting ? (
           <div lang={lang} dir={dir} className="box-border flex min-h-[72px] items-center bg-[#0E0D24] px-3 sm:px-4" style={{ fontFamily: "var(--font-studio), 'Cairo', system-ui, sans-serif" }}>
-            <WorkingInAccount context={context} text={text} className="w-full py-2" />
+            {context.staff ? <WorkingInAccount context={context} text={text} className="w-full py-2" /> : <WorkingAsAgency context={context} text={text} className="w-full py-2" />}
           </div>
         ) : null}
         {/* 175 Studio's samples (the gift checkout's) in the shop's currency, places and today. */}

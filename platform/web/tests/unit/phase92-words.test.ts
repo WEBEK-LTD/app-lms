@@ -7,6 +7,7 @@ import { OTHER_WORDS, staysOurs } from "@/i18n/dashboard/catalogs";
 import { flattenMessages } from "@/i18n/format";
 import { richTags } from "@/i18n/rich";
 import { brandText, brandWords, nameInWords, type DashBrand, type WordsBrand } from "@/lib/agencies/words";
+import { agencyTabIcon } from "@/lib/agencies/head";
 import { bellWords, brandHead, browserWords, dashboardTextFor, pageHead } from "@/lib/dashboard-words";
 import { icuArguments, parseIcu } from "@/lib/i18n/icu";
 import type { UpdateItem } from "@/lib/updates";
@@ -265,12 +266,21 @@ describe("92.14 texts from shared code for a white-labelled agency's client", ()
 
   it("are on the browser's tab beside the dashboard's layouts, where the website's own template would add our name, with nothing of our website in the page's head", () => {
     const nile = dashboardTextFor("en", { ...NILE, logoUrl: null, colour: "#0A7C66" });
-    const none = { description: null, openGraph: null, twitter: null, manifest: null };
+    const icon = agencyTabIcon({ name: "Nile Apps", colour: "#0A7C66" });
+    const none = { description: null, openGraph: null, twitter: null, manifest: null, icons: { icon: [{ url: icon, type: "image/svg+xml", sizes: "any" }] } };
     expect(brandHead(nile)).toEqual({ applicationName: "Nile Apps", ...none });
     expect(pageHead("Choose your app", nile)).toEqual({ title: { absolute: "Choose your app · Nile Apps" }, applicationName: "Nile Apps", ...none });
     // Everyone else's pages say the website's own.
     expect(brandHead(dashboardTextFor("en"))).toEqual({});
     expect(pageHead("Choose your app", dashboardTextFor("en"))).toEqual({ title: "Choose your app" });
+  });
+
+  it("the tab's icon is the agency's first letter on its colour, read on a dark one and a light one, whatever its name starts with", () => {
+    const svg = (name: string, colour: string) => decodeURIComponent(agencyTabIcon({ name, colour }).replace("data:image/svg+xml,", ""));
+    expect(svg("nile apps", "#0A7C66")).toMatch(/fill="#0A7C66".*fill="#ffffff".*>N<\/text>/);
+    expect(svg("نيل", "#F6E27A")).toMatch(/fill="#F6E27A".*fill="#0e0d24".*>ن<\/text>/);
+    // Neither a name nor a colour can write anything else into it.
+    expect(svg("<script>", '#fff" onload="x')).toMatch(/fill="#5B3FD6".*><\/text><\/svg>$/);
   });
 
   it("are in the bell too: our announcements in the agency's name, an account's own lines in the dashboard's language", () => {

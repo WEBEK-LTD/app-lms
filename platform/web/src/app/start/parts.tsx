@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- the demos' own screenshots, in the approved phone frames. */
+import { WorkingAsAgency } from "@/components/working-as-agency";
 import { WorkingInAccount } from "@/components/working-in-account";
 import { currentBrand } from "@/lib/agencies/current";
 import { getClientContext } from "@/lib/auth/session";
@@ -145,7 +146,7 @@ function Steps({ text, step }: { text: DashboardText; step: 1 | 2 | 3 }) {
 export async function PickerShell({ step, back, children, gap = "gap-8" }: { step: 1 | 2 | 3; back?: ReactNode; children: ReactNode; gap?: string }) {
   const text = await dashboardText();
   const { lang, dir } = text;
-  // 132.110 Our team choosing an app in a client's account: whose account it is.
+  // 132.110 Our team choosing an app in a client's account, 92.14 or its agency: whose account it is.
   const context = await getClientContext();
   const brand = await currentBrand();
   return (
@@ -154,6 +155,7 @@ export async function PickerShell({ step, back, children, gap = "gap-8" }: { ste
       <div data-site-theme="" lang={lang} dir={dir} className="picker picker-page min-h-screen font-sans" data-picker-step={step}>
         <div className={`mx-auto box-border flex w-full max-w-[1200px] flex-col ${gap} px-4 pt-7 pb-16 sm:px-6`}>
           {context ? <WorkingInAccount context={context} text={text} app={false} /> : null}
+          {context ? <WorkingAsAgency context={context} text={text} /> : null}
           <header className="flex flex-wrap items-center gap-4">
             {back ?? (brand ? (
               // 92.14 A white-labelled agency's client: its agency's logo, and never our website.

@@ -452,6 +452,23 @@ test("92.14 every page its client opens says the agency's name where it said our
   await client.context().close();
 });
 
+test("92.14 the agency's person has the way back in its client's Studio and in \"New app\" too", async () => {
+  await own.goto("/agency/clients");
+  await own.getByRole("button", { name: `Open ${customer.name}'s dashboard` }).click();
+  await expect(own).toHaveURL(/\/dashboard$/);
+  const banner = own.locator("[data-working-as-agency]");
+  for (const page of ["/start?new=1", "/studio"]) {
+    await own.goto(page);
+    await expect(banner, page).toHaveCount(1);
+    await expect(banner, page).toContainText(`You're in ${customer.name}'s account for ${studio.agency}`);
+  }
+  await banner.getByRole("button", { name: "Back to your agency" }).click();
+  await expect(own).toHaveURL(/\/agency$/);
+  // In its own account there is nobody to go back from.
+  await own.goto("/studio");
+  await expect(banner).toHaveCount(0);
+});
+
 test("92.9 the agency chooses its ready address and asks for its domain; our team sets the domain up; its clients sign in there in its brand", async ({ browser }) => {
   const ready = `nile-${suffix}`;
   const domain = `apps-${suffix}.nile.test`;
@@ -523,6 +540,12 @@ test("92.14 at its agency's address the client sets its password and works on it
   test.setTimeout(180_000);
   const atAgency = { ...extraHTTPHeaders, "x-yallapp-host": `nile-${suffix}.clients.e2e.test`, "x-yallapp-proxy-secret": E2E.proxySecret };
   const client = await (await browser.newContext({ extraHTTPHeaders: atAgency })).newPage();
+  // The sign-in page says the agency's name and shows its icon; no description, link preview or address of ours in its head.
+  await client.goto("/sign-in");
+  await expect(client).toHaveTitle("Sign in · Nile Apps");
+  await expect(client.locator('head link[rel="icon"]')).toHaveCount(1);
+  await expect(client.locator('head link[rel="icon"]')).toHaveAttribute("href", /^data:image\/svg\+xml,/);
+  await expect(client.locator('head meta[name="description"], head meta[property^="og:"], head meta[name^="twitter:"], head link[rel="canonical"], head link[rel="alternate"], head link[rel="manifest"]')).toHaveCount(0);
   const link = /https?:\/\/[^/\s]+(\/\S*reset-password\?token=\S+)/.exec((await mailsTo(customer.email))[0]!.text)![1]!;
   await client.goto(link);
   await client.getByLabel("New password", { exact: true }).fill(customer.password);

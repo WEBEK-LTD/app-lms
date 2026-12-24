@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LANG_INFO, type Lang } from "@/i18n/config";
 import { formatDate, formatNumber } from "@/i18n/format";
 import { dashboardMessages, getDashT, knownEnglishFor, knownTranslator, type DashT } from "@/i18n/dashboard";
+import { brandHead } from "./agencies/head";
 import type { DashBrand } from "./agencies/words";
 import type { BellWords } from "./updates-view";
 
@@ -38,15 +39,7 @@ export function dashboardTextFor(lang: Lang, brand: DashBrand | null = null): Da
   };
 }
 
-/**
- * 92.14 What a client's page says of itself to the browser: for a
- * white-labelled agency's client its agency's name, and nothing of our
- * website (its description, its link preview, the app it installs as).
- * Everyone else's page says the website's own (app/layout.tsx).
- */
-export function brandHead({ brand }: Pick<DashboardText, "brand">): Metadata {
-  return brand ? { applicationName: brand.name, description: null, openGraph: null, twitter: null, manifest: null } : {};
-}
+export { brandHead };
 
 /**
  * The same with its title, for a page beside the dashboard's and Studio's
