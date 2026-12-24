@@ -83,12 +83,15 @@ export function companyLine(lang: Lang): string {
   return companyLines(lang).join(" · ");
 }
 
-/** 292 The same as a sentence, under the website's footer. */
-export function companyNotice(lang: Lang): string {
-  const { name, number, office } = LEGAL_COMPANY;
-  if (lang === "ar") return `تدير Yallapp شركة ${ltr(name)}، المسجّلة في إنجلترا وويلز برقم ${ltr(number)}. المقر المسجّل: ${ltr(office)}.`;
-  if (lang === "tr") return `Yallapp, İngiltere ve Galler'de ${number} şirket numarasıyla kayıtlı ${name} tarafından işletilir. Kayıtlı adres: ${office}.`;
-  return `Yallapp is run by ${name}, registered in England and Wales, company number ${number}. Registered office: ${office}.`;
+/** 292 The same in sentences, under the website's footer; 292.11 without the registered office (`office: false`) in the small footers, where a phone has little room. */
+export function companyNotice(lang: Lang, { office = true }: { office?: boolean } = {}): string {
+  const { name, number } = LEGAL_COMPANY;
+  const runBy = {
+    en: `Yallapp is run by ${name}, registered in England and Wales, company number ${number}.`,
+    ar: `تدير Yallapp شركة ${ltr(name)}، المسجّلة في إنجلترا وويلز برقم ${ltr(number)}.`,
+    tr: `Yallapp, İngiltere ve Galler'de ${number} şirket numarasıyla kayıtlı ${name} tarafından işletilir.`,
+  }[lang];
+  return office ? `${runBy} ${REGISTERED[lang].office}.` : runBy;
 }
 
 /** The footer's line, the same in every language: "© 2026 Yallapp". */
