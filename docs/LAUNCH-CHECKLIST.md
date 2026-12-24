@@ -88,7 +88,9 @@ These are the parts on our servers and consoles.
       Stripe or PayPal, with the address and the events ready to copy (in
       Stripe: **Your account**, the payload style **Snapshot**, a **Webhook
       endpoint**). Save the keys with the webhook's signing secret or ID, then
-      **Test connection**: it says whether anything is missing there.
+      **Test connection**: it says whether anything is missing there. A
+      restricted key (`rk_…`) needs **Coupons: Write** too: without it a plan
+      paid with a coupon covers that one period and doesn't renew (Phase 298).
 - [ ] **Settings › Yallapp's plan payments (Phases 52 and 291):** tick the ways
       clients choose from: card through Stripe and PayPal (in US dollars), or
       Kashier, Fawaterk or iyzico; until it's saved, **Kashier** alone. Enter
@@ -96,6 +98,12 @@ These are the parts on our servers and consoles.
       price its dollars, for everyone. Left empty, the day's rate is used
       (Settings › Currencies), and those dollars move with the pound; a price
       with its own dollars never changes.
+- [ ] **A subscription from start to end (roadmap 298.8):** make a coupon for
+      99% in **Admin › Coupons**, pay a month of a plan with it on an account
+      of your own, then on **Plan** check the day it renews and the full price,
+      press **Cancel subscription**, and bring it back. Leave it running one
+      month to see the first renewal at the full price, or cancel it again.
+      The money goes back from Stripe's dashboard.
 - [ ] **Kashier and Fawaterk test payments, before going live:** with test
       keys, pay a plan and a shop order with their test cards and check that
       each is confirmed (the plan activates, the order shows on **Orders**).
