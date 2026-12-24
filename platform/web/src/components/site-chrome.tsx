@@ -11,6 +11,7 @@ import { AccountLink } from "./account-link";
 import { Logo, LogoLink } from "./brand";
 import { StoreMarks, WhatsAppMark } from "./brand-marks";
 import { BusinessAppButtons } from "./business-app";
+import { CompanyNotice } from "./company-notice";
 import { WhatsAppLink } from "./whatsapp-link";
 import { LanguageList } from "./language-switcher";
 import { SiteNav } from "./site-nav";
@@ -31,11 +32,6 @@ export function languageLabels(lang: Lang): { label: string; menu: string; list:
   const m = messagesFor(lang).lang;
   const name = { en: "English", ar: "العربية", tr: "Türkçe" }[lang];
   return { label: m.label, menu: formatMessage(lang, m.menu, { name }), list: m.list };
-}
-
-/** 292 The company that runs Yallapp, under the website's footer: its name, number and registered office, as UK law asks. */
-function CompanyNotice({ lang }: { lang: Lang }) {
-  return <p className="m-0 text-[13px] leading-relaxed text-night-text">{companyNotice(lang)}</p>;
 }
 
 /**
@@ -245,7 +241,7 @@ export async function SiteFooter({ full = false, lang = DEFAULT_LANG, doc }: { f
             <WhatsAppLink lines={contact.lines} className="text-night-text no-underline hover:text-white hover:underline" text={f.whatsappLine} />
           )}
         </div>
-        <CompanyNotice lang={lang} />
+        <CompanyNotice text={companyNotice(lang)} className="text-night-text" />
       </div>
     </footer>
     {full ? <LiveActivity lang={lang} /> : null}
@@ -414,7 +410,7 @@ async function FooterFromDoc({ doc, full, lang, editing }: { doc: SiteDocument; 
             <WhatsAppLink lines={contact.lines} className="text-night-text no-underline hover:text-white hover:underline" text={text("whatsappLine", f.whatsappLine)} />
           )}
         </div>
-        <CompanyNotice lang={lang} />
+        <CompanyNotice text={companyNotice(lang)} className="text-night-text" />
       </div>
     </footer>
     {full ? <LiveActivity lang={lang} /> : null}

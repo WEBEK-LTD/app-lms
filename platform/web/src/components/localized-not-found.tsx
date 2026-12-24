@@ -6,6 +6,7 @@ import type { SiteNavEntry } from "@/lib/site-nav";
 import { DEFAULT_LANG, isPrefixedLang, type Lang } from "@/i18n/config";
 import { localePath } from "@/i18n/paths";
 import { LogoLink } from "./brand";
+import { CompanyNotice } from "./company-notice";
 import { Icon } from "./icon";
 import { LanguageList, type LanguageLabels } from "./language-switcher";
 import { SiteNav, type SiteNavLabels } from "./site-nav";
@@ -64,7 +65,7 @@ export function LocalizedNotFound({ texts }: { texts: Record<Lang, NotFoundText>
         <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm sm:px-6">
           <span>{t.legalLine}</span>
           <LanguageList lang={lang} labels={t.languages} tone="dark" />
-          <p className="m-0 w-full text-[13px] leading-relaxed">{t.company}</p>
+          <CompanyNotice text={t.company} className="w-full" />
         </div>
       </footer>
     </div>

@@ -124,17 +124,17 @@ describe("281 the pages with the header and footer", () => {
   // Each page's HTML with nothing published, as it was before part 2 (the same mocks and day); the home page's are part 1's.
   // 292 Taken again on 24 December 2026: the company under the footer is their only change.
   const BEFORE: Record<string, string> = {
-    "home-en": "f2d240bdffc9d9f0695f6ced2ccd74ae105eca93281ee74009863b7d98f4c49f",
-    "home-ar": "ac1a9245f5d24bfd8b80087f43e640b5b6021103ae9a8f4983bb1405720efa0a",
-    "home-tr": "81d35ebdfdca24270c17772f2e39b4d9de7dabe34717c567767b2f4cae8417c9",
-    "features-en": "68c4538e7195ca2a729de2784953c4c7724ad0e7a7dbbbfc7aae22909616d13a",
-    "features-ar": "a7b1840482efd6a8a731797608a3fec38324e7e2500b95f3182babbbc475938b",
-    "features-tr": "afeee0fda612f0cc5c0765be633b2e7235d51973765289ff1858984289211acc",
-    "faq-en": "2403c50202eedcc1f28f468b74acfc4e8444c82fa6f78f7f8b0d8579363898b0",
-    "faq-ar": "3f24fb8c077021ed6a90217a21068d07808eae81141a38f42d366c7255710198",
-    "faq-tr": "377bde8970eb7800c7fdb96f982ecb6dacbd108918f6ea6c6fdc659b8b306af2",
+    "home-en": "2616b97611c5999444484f7bfff7612b57befbbbf83bea111cada78187b2966f",
+    "home-ar": "7d4488631652c0361e8d137a2508e1b2a0ccd3632bd6e65b88f97ac2f3d4900a",
+    "home-tr": "cccbbb48ef3af785a79c003d1012053a4ce43b927c27d1532e993555fd5a8273",
+    "features-en": "b700f5018354baf0cdce82ad5e495f552fdcd9228de7fdeb239e9422bc927473",
+    "features-ar": "41f2ddfd1613b49ee4ed8d2e3e0d8c63eeb821226b844aa9b3a5f11788937089",
+    "features-tr": "5495486fa8610074a52cc3bf278d5a47b6ab8bb0f533f986cbdba37df2e2c0a9",
+    "faq-en": "361f2602dd4c44881560727ae7535120ba8248cefccf736bcbdb14529d42825d",
+    "faq-ar": "13e399a2b01db766435efa7319e7cb9e0c95598a448ed28e01ab0201555b03c3",
+    "faq-tr": "582f6cd1b3aacf959001538298cb1eec79406bad185d228f8d202080d3b228a8",
     // The root's "page not found": the short footer.
-    notFound: "1b07c0034bc745fc9046760ad0095e842bf1733106a522c835c305c6c368bea0",
+    notFound: "f796ca2a93fa8b54fb407926d920d1c53d8cd9d1892083574c96e535af181edf",
   };
   const pages = async () => {
     const out: Record<string, string> = {};
@@ -195,7 +195,7 @@ describe("281 the pages with the header and footer", () => {
       expect(bottom).not.toContain('href="/terms"');
       // Data-driven parts stay: the WhatsApp number, the company line, the languages.
       expect(bottom).toContain("data-whatsapp=");
-      expect(bottom).toContain(companyNotice("en"));
+      expect(bottom.replace(/<!-- -->|<\/?span[^>]*>/g, "")).toContain(companyNotice("en"));
       expect(page).not.toContain("data-se-id");
     }
     // Arabic has the label in code (no Arabic of its own given), the links in Arabic.
