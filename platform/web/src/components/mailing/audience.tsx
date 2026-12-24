@@ -135,7 +135,7 @@ export function AudienceStep({ audience, onChange, segments: initialSegments, se
                 className={`flex cursor-pointer flex-col items-start gap-0.5 rounded-[14px] border px-4 py-3 text-start ${people === p.value ? "border-midnight bg-midnight text-ivory" : "border-line bg-white text-midnight hover:border-line-strong"}`}
               >
                 <span className="text-[14px] font-bold">{p.label}</span>
-                <span className={`text-[12.5px] ${people === p.value ? "text-night-muted" : "text-muted"}`}>{p.hint}</span>
+                <span className={`text-[12.5px] ${people === p.value ? "text-ivory/70" : "text-muted"}`}>{p.hint}</span>
               </button>
             ))}
           </div>
@@ -220,7 +220,7 @@ export function AudienceStep({ audience, onChange, segments: initialSegments, se
         </Field>
       </div>
       <aside className="flex flex-col gap-4 lg:sticky lg:top-20">
-        <div className="flex flex-col gap-2 rounded-[20px] border border-line bg-midnight p-6 text-ivory">
+        <div className="on-dark flex flex-col gap-2 rounded-[20px] border border-line bg-midnight p-6 text-ivory">
           <span className="text-[13px] font-semibold text-night-muted">This campaign reaches</span>
           <span className="flex items-baseline gap-2">
             <span className="text-[44px] leading-none font-extrabold tabular-nums" data-testid="audience-count">

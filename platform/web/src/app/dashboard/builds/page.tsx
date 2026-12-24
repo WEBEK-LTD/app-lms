@@ -670,7 +670,7 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
           {clientSeesFailureLog(current) && current.failure?.log ? (
             <KitFold summary={t("builds.failureLog")} icon="code" data-failure-log="">
               <p className="m-0 text-xs text-(--sp-muted)">{t("builds.failureLogText")}</p>
-              <pre dir="ltr" className="m-0 max-h-[360px] overflow-auto rounded-xl bg-midnight p-3 text-xs leading-relaxed whitespace-pre-wrap text-white">
+              <pre dir="ltr" className="on-dark m-0 max-h-[360px] overflow-auto rounded-xl bg-midnight p-3 text-xs leading-relaxed whitespace-pre-wrap text-white">
                 {current.failure.log}
               </pre>
             </KitFold>
@@ -790,7 +790,7 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
                     {clientSeesFailureLog(build) && build.failure?.log ? (
                       <KitFold summary={t("builds.failureLog")} icon="code">
                         <p className="m-0 text-xs text-(--sp-muted)">{t("builds.failureLogText")}</p>
-                        <pre dir="ltr" className="m-0 max-h-[320px] overflow-auto rounded-xl bg-midnight p-3 text-xs leading-relaxed whitespace-pre-wrap text-white">
+                        <pre dir="ltr" className="on-dark m-0 max-h-[320px] overflow-auto rounded-xl bg-midnight p-3 text-xs leading-relaxed whitespace-pre-wrap text-white">
                           {build.failure.log}
                         </pre>
                       </KitFold>

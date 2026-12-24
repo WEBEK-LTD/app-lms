@@ -16,7 +16,7 @@ export function BuildCause({ build }: { build: Pick<Build, "failure"> }) {
       {build.failure?.log ? (
         <details className="mt-1">
           <summary className="cursor-pointer text-muted">What the build printed</summary>
-          <pre dir="ltr" className="m-0 mt-1 max-h-[240px] overflow-auto rounded-lg bg-midnight p-2 text-[11px] leading-relaxed whitespace-pre-wrap text-white">
+          <pre dir="ltr" className="on-dark m-0 mt-1 max-h-[240px] overflow-auto rounded-lg bg-midnight p-2 text-[11px] leading-relaxed whitespace-pre-wrap text-white">
             {build.failure.log}
           </pre>
         </details>
