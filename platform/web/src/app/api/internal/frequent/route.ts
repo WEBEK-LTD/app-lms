@@ -20,7 +20,7 @@ import { contractDeps } from "@/lib/contracts/auto-env";
 import { communityDeps } from "@/lib/community/deps";
 import { runEventReminders } from "@/lib/community/engage/events";
 import { runRekey } from "@/lib/jobs/rekey";
-import { FREQUENT_BUDGET_MS, isScheduledCall, jobBudget, rotated } from "@/lib/jobs/budget";
+import { FREQUENT_BUDGET_MS, isScheduledCall, jobBudget, partTimes, rotated } from "@/lib/jobs/budget";
 import { ownerPushDeps } from "@/lib/owner/push-env";
 import { recordJobRun } from "@/lib/watch/runs";
 import { alertFailedScheduledPushes, runWatch } from "@/lib/watch/watch";
@@ -56,6 +56,8 @@ export async function POST(request: Request): Promise<Response> {
   }
   // 274 A scheduled run within FREQUENT_BUDGET_MS (lib/jobs/budget.ts), counted from the start; a call by hand or a test does everything.
   const budget = jobBudget("frequent", isScheduledCall(request) ? FREQUENT_BUDGET_MS : Number.POSITIVE_INFINITY);
+  // 274.8 How long each part takes, logged when the run is slow.
+  const times = partTimes();
   const store = await getStore();
   const now = new Date();
   // 78.3 Recorded as a run; then the watch: builds, the other jobs, crashes and failed pushes.
@@ -79,6 +81,7 @@ export async function POST(request: Request): Promise<Response> {
       firebase: await firebaseJobDeps(store),
       // 239 Release uploads left unfinished for an hour: their parts removed.
       releaseUploads: getBlobStore(),
+      times,
       // 212 "It's back" emailed too, when the app's email goes out.
       stockMail: async (app, to, mail) => {
         if (app.demo || !(await appMailDelivered(store, app))) return;
@@ -86,7 +89,9 @@ export async function POST(request: Request): Promise<Response> {
       },
     });
     await alertFailedScheduledPushes(store, jobs.notifications.failed, now, teamMail);
+    times.done("failed notifications");
     const watch = await runWatch({ store, now, mail: teamMail, jobs: ["daily", "webhooks", "pipeline"], dispatch: dispatchSet(), crashes: true });
+    times.done("watch");
     // 274 The parts below share what is left of the run's budget: one that no longer fits waits for the next run (logged).
     // Each run starts with the next of them, so none waits behind the others for good.
     const tail = {
@@ -117,9 +122,12 @@ export async function POST(request: Request): Promise<Response> {
     const done: { [K in keyof typeof tail]?: Awaited<ReturnType<(typeof tail)[K]>> } = {};
     for (const name of rotated(Object.keys(tail) as (keyof typeof tail)[], Math.floor(now.getTime() / 300_000))) {
       (done as Record<string, unknown>)[name] = await tail[name]();
+      times.done(name);
     }
     const { rekey = null, integrations = null, pendingPayments = null, undelivered = null, subscriptions = null, renewalsToStop = null, renewalsSoon = null, productPhotos = null, communityEvents = null, contracts = null } = done;
     budget.report();
+    const slow = times.line("frequent");
+    if (slow) console.log(slow);
     return { ...jobs, watch, rekey: rekey && { moved: rekey.moved, failed: rekey.failed, done: rekey.done }, integrations, pendingPayments, undelivered, subscriptions, renewalsToStop, renewalsSoon, productPhotos, communityEvents, contracts, later: budget.later };
   });
   return json(report);

@@ -87,6 +87,22 @@ describe("270.4 Yallapp's own templates, checked out of the page's way", () => {
     expect(inRequest.later).toHaveLength(2);
   });
 
+  it("270.5 before the demo account is made: nothing is trusted, and they show on the first read after it", async () => {
+    const fresh = new MemoryStore();
+    const here = async () => (await fresh.listMarketTemplates({ ids: houseVersions().map((v) => v.templateId) })).length;
+    clearPlatformSettingsCache();
+    inRequest.on = true;
+    await houseTemplatesReady(fresh, blobs, NOW);
+    expect(await here()).toBe(0);
+    const { client } = await registerClient(fresh, { name: "Yallapp demos", email: "demos@house-check.test", whatsapp: "+905446731942", siteUrl: "", password: null }, NOW);
+    await fresh.setPlatformSetting("demo", { clientId: client.id }, "team@yallapp.test", NOW);
+    clearPlatformSettingsCache();
+    // At once, not ten minutes later.
+    await houseTemplatesReady(fresh, blobs, NOW);
+    expect(await here()).toBe(houseVersions().length);
+    expect(inRequest.later).toHaveLength(0);
+  });
+
   it("outside a request (a script, a test), the check runs in line, as before", async () => {
     await houseTemplatesReady(store, blobs, NOW);
     vi.setSystemTime(new Date(NOW.getTime() + HOUSE_RECHECK_MS + 1000));

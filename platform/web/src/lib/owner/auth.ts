@@ -1,6 +1,7 @@
 import { getDashT, knownTranslator } from "@/i18n/dashboard";
 import { adminRoleOf } from "../admin/team";
 import { authenticate } from "../auth/accounts";
+import { activeFromStart } from "../auth/activation";
 import { checkSecondStep, hasTwoStep } from "../auth/two-step";
 import { newId, safeEqual } from "../crypto/tokens";
 import type { Client, OwnerDevice, User } from "../data/types";
@@ -131,12 +132,12 @@ export async function refresh(deps: OwnerDeps, req: OwnerRequest) {
   const sent = bodyObject(req.body).refresh_token;
   if (typeof sent !== "string" || !sent) throw invalid({ refresh_token: "The request isn't valid." });
   const hash = refreshHash(sent);
-  const device = hash ? await deps.store.findOwnerDeviceByRefresh(hash) : null;
-  if (!hash || !device || !safeEqual(device.refreshHash, hash)) throw invalidToken();
-  const user = await deps.store.getUserById(device.userId);
+  const session = hash ? await deps.store.getOwnerSession({ refreshHash: hash }) : null;
+  if (!hash || !session || !safeEqual(session.device.refreshHash, hash)) throw invalidToken();
+  const { device, user, own } = session;
   // 60 Only while they still work on the device's business (a removed member is signed out).
-  const client = user ? ((await businessFor(deps.store, user, device.clientId))?.client ?? null) : null;
-  if (device.refreshExpiresAt.getTime() <= deps.now.getTime() || !user || !client || user.sessionVersion !== device.sessionVersion) {
+  const client = own?.id === device.clientId ? await activeFromStart(deps.store, own, new Date()) : ((await businessFor(deps.store, user, device.clientId))?.client ?? null);
+  if (device.refreshExpiresAt.getTime() <= deps.now.getTime() || !client || user.sessionVersion !== device.sessionVersion) {
     await deps.store.deleteOwnerDevice(device.userId, device.id);
     throw invalidToken();
   }
@@ -150,14 +151,15 @@ export async function refresh(deps: OwnerDeps, req: OwnerRequest) {
 /** `widget`: 214 the home-screen widget's own token (`GET /widget` only), else the access token. */
 export async function authenticateRequest(deps: OwnerDeps, req: OwnerRequest, widget = false): Promise<OwnerContext> {
   const deviceId = widget ? readWidgetToken(req.token, widgetKey(deps.signingSecret), deps.now) : readAccessToken(req.token, accessKey(deps.signingSecret), deps.now);
-  const device = deviceId ? await deps.store.getOwnerDevice(deviceId) : null;
-  if (!device) throw invalidToken();
-  const user = await deps.store.getUserById(device.userId);
+  // 274.7 The device, its person and their own account, in one read.
+  const session = deviceId ? await deps.store.getOwnerSession({ id: deviceId }) : null;
+  if (!session) throw invalidToken();
+  const { device, user, own } = session;
   // 60 The device's business: the person's own, or a team they're still on (removed: signed out at once).
   // 98.1 Read once for the request: the context needs the person's businesses too.
-  const businesses = user ? await businessesOf(deps.store, user) : [];
+  const businesses = await businessesOf(deps.store, user, own);
   const business = businesses.find((b) => b.client.id === device.clientId) ?? null;
-  if (!user || !business || user.sessionVersion !== device.sessionVersion || device.refreshExpiresAt.getTime() <= deps.now.getTime()) {
+  if (!business || user.sessionVersion !== device.sessionVersion || device.refreshExpiresAt.getTime() <= deps.now.getTime()) {
     await deps.store.deleteOwnerDevice(device.userId, device.id);
     throw invalidToken();
   }

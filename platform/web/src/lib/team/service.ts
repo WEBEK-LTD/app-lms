@@ -41,20 +41,18 @@ export function businessName(owner: Pick<User, "name">, apps: Pick<App, "appName
   return named ?? owner.name;
 }
 
-/** Every business the person works on: their own first, then the teams they joined, in that order. */
-export async function businessesOf(store: DataStore, user: Pick<User, "id"> | User): Promise<Business[]> {
+/** Every business the person works on: their own first, then the teams they joined, in that order. `known`: 274.7 their own account, already read. */
+export async function businessesOf(store: DataStore, user: Pick<User, "id"> | User, known?: Client | null): Promise<Business[]> {
   const out: Business[] = [];
-  const found = await store.getClientByUserId(user.id);
+  const found = known === undefined ? await store.getClientByUserId(user.id) : known;
   // 121 An account still waiting from before is active now.
   const own = found ? await activeFromStart(store, found, new Date()) : null;
   // 98.1 The person's own business: they are its owner (no second read when the caller has their record).
   const self = own ? ("sessionVersion" in user ? user : await store.getUserById(own.userId)) : null;
   if (own && self) out.push({ client: own, owner: self, access: OWNER_ACCESS, member: null });
-  for (const member of await store.listMembershipsOfUser(user.id)) {
-    const theirs = await store.getClientById(member.clientId);
-    const client = theirs ? await activeFromStart(store, theirs, new Date()) : null;
-    const owner = client ? await store.getUserById(client.userId) : null;
-    if (client && owner && owner.id !== user.id) out.push({ client, owner, access: memberAccess(member), member });
+  for (const { member, client: theirs, owner } of await store.listTeamsOfUser(user.id)) {
+    const client = await activeFromStart(store, theirs, new Date());
+    if (owner.id !== user.id) out.push({ client, owner, access: memberAccess(member), member });
   }
   return out;
 }

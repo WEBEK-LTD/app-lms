@@ -165,7 +165,7 @@ export async function getDaySummary(ctx: OwnerContext, params: Record<string, st
   const { app } = appScope(ctx, params.app_id);
   if (!sells(app)) throw notAvailable();
   if (!teamCan(ctx.access, "analytics", app.id)) throw notAllowed();
-  const zone = await appZone(ctx.deps.store, app);
+  const zone = zoneOf(app, ctx.client);
   const today = utcToLocal(ctx.deps.now, zone).date;
   const date = ctx.req.query.get("date") ?? today;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date > today || date < addDays(today, -60)) throw invalid({ date: "Choose a day in the last 60 days." });

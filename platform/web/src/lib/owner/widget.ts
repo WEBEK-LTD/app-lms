@@ -1,5 +1,5 @@
 import { addDays, dayOf } from "../analytics/days";
-import { appZone } from "../analytics/zone";
+import { zoneOf } from "../analytics/zone";
 import { appAreas } from "../app/areas";
 import { localToUtc } from "../bookings/time";
 import { ORDER_STATUS_LABELS, orderNumber } from "../catalog/settings";
@@ -111,7 +111,7 @@ async function widgetFor(ctx: OwnerContext, deps: OwnerDeps, req: OwnerRequest):
   };
   const { areas } = appScope(ctx, app.id);
   const { store } = deps;
-  const zone = await appZone(store, app);
+  const zone = zoneOf(app, ctx.client);
   const dayStart = localToUtc(day.date, "00:00", zone);
   const weekStart = localToUtc(addDays(day.date, -(WIDGET_DAYS - 1)), "00:00", zone);
   const end = localToUtc(addDays(day.date, 1), "00:00", zone);

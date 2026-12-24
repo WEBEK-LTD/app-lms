@@ -7,7 +7,7 @@ import { runAppReleaseBuilds } from "@/lib/builds/app-release";
 import { runBuildRetention } from "@/lib/builds/retention";
 import { MemoryStore } from "@/lib/data/memory";
 import type { App, Build } from "@/lib/data/types";
-import { isScheduledCall, jobBudget, rotated } from "@/lib/jobs/budget";
+import { isScheduledCall, jobBudget, partTimes, rotated } from "@/lib/jobs/budget";
 import { DAILY_LEASE_MS, finished, runDailySteps, type DailyStep } from "@/lib/jobs/daily-steps";
 import { runFrequentJobs } from "@/lib/jobs/frequent";
 import { recordAllMilestones, recordMilestonesFrom } from "@/lib/milestones/record";
@@ -92,6 +92,27 @@ describe("274 the time budget", () => {
     expect(rotated(["a", "b", "c"], 4)).toEqual(["b", "c", "a"]);
     expect(rotated(["a", "b", "c"], -1)).toEqual(["c", "a", "b"]);
     expect(rotated([], 3)).toEqual([]);
+  });
+});
+
+describe("274.8 where a slow run's time went", () => {
+  it("in one line, the slowest parts first, and nothing for a quick run", () => {
+    let now = 1_000;
+    const times = partTimes(() => now);
+    const took = (name: string, ms: number) => {
+      now += ms;
+      times.done(name);
+    };
+    took("setup", 700);
+    took("campaigns", 20);
+    expect(times.line("frequent")).toBeNull();
+    took("watch", 1_900);
+    took("library", 30);
+    took("order updates", 400);
+    // A part that runs twice is one figure.
+    took("watch", 100);
+    expect(times.line("frequent")).toBe("[frequent] took 3150 ms: watch 2000, setup 700, order updates 400, the rest 50");
+    expect(times.line("frequent", 5_000)).toBeNull();
   });
 });
 

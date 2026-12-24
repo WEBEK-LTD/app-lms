@@ -124,7 +124,9 @@ async function businessesJson(ctx: OwnerContext, plans: Record<Plan, PlanInfo>) 
   const { store, now } = ctx.deps;
   return Promise.all(
     ctx.businesses.map(async (b) => {
-      const [apps, licenses] = await Promise.all([store.listAppsByClient(b.client.id), store.listLicensesByClient(b.client.id)]);
+      // 274.7 The business the phone works on is read already (`contextFor`).
+      const here = b.client.id === ctx.client.id;
+      const [apps, licenses] = here ? [ctx.apps, ctx.licenses] : await Promise.all([store.listAppsByClient(b.client.id), store.listLicensesByClient(b.client.id)]);
       const theirs = apps.filter((a) => b.access.appIds === null || b.access.role === "owner" || b.access.appIds.includes(a.id));
       const name = businessName(b.owner, theirs);
       return {

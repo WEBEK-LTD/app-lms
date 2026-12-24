@@ -40,6 +40,7 @@ import type { ListableBlobStore } from "../blobs";
 import { expireUploads } from "../releases/upload";
 import { runStoreGroups, type GroupJobReport } from "../catalog/groups";
 import { boutiquesOn } from "../market/plan";
+import type { PartTimes } from "./budget";
 import { PAYABLE_HOURS } from "../payments/payable";
 import { notifyDeps } from "../delivery/flow";
 
@@ -138,8 +139,14 @@ export async function runFrequentJobs(deps: {
   firebase?: { registrations: FirebaseDeps; projects: ProjectDeps | null; mail?: TeamMail | null } | null;
   /** 239 Where release uploads wait in parts (Blobs); left out, nothing is cleaned up. */
   releaseUploads?: ListableBlobStore;
+  /** 274.8 How long each part takes, for the log of a slow run. */
+  times?: PartTimes;
 }): Promise<FrequentReport> {
+  const done = (part: string) => deps.times?.done(part);
+  // What was read before the first part: the team's settings, the mail account, Yallapp's Firebase.
+  done("setup");
   const notifications = await runScheduledNotifications({ store: deps.store, key: deps.key, now: deps.now, send: deps.send });
+  done("scheduled notifications");
   let campaigns: CampaignRunReport = { sent: 0, waiting: 0, failed: 0 };
   try {
     campaigns = await runCampaigns({ store: deps.store, key: deps.key, now: deps.now, send: deps.send, platformUrl: deps.platformUrl ?? appUrl(), site: deps.refresh });
@@ -147,12 +154,14 @@ export async function runFrequentJobs(deps: {
     // One campaign that can't go out never stops the rest of the job.
     console.error("[frequent] campaigns", error instanceof Error ? error.message : String(error));
   }
+  done("campaigns");
   let automatic: AutoRunReport = {};
   try {
     automatic = await runAutoNotifications({ store: deps.store, key: deps.key, now: deps.now, send: deps.send });
   } catch (error) {
     console.error("[frequent] automatic notifications", error instanceof Error ? error.message : String(error));
   }
+  done("automatic notifications");
   let announcements = { announcements: 0, phones: 0 };
   try {
     announcements = await pushStartedAnnouncements(deps.ownerPush);
@@ -160,6 +169,7 @@ export async function runFrequentJobs(deps: {
     // Pushes to owners never fail the job's other work.
     console.error("[frequent] announcements", error instanceof Error ? error.message : String(error));
   }
+  done("announcements");
   let ended: EndedRefreshResult = { ended: 0, asked: 0, sent: 0 };
   try {
     ended = await refreshEndedSites({ store: deps.store, key: deps.key, now: deps.now, ...deps.refresh });
@@ -167,6 +177,7 @@ export async function runFrequentJobs(deps: {
     // A site that isn't told now still pauses on its own (the plugin compares the end date) and at its next check.
     console.error("[frequent] ended plans", error instanceof Error ? error.message : String(error));
   }
+  done("ended plans");
   // 87.4 The automatic builds of the latest saves that are due.
   let builds = { queued: 0, nothing: 0, later: 0 };
   try {
@@ -174,6 +185,7 @@ export async function runFrequentJobs(deps: {
   } catch (error) {
     console.error("[frequent] automatic builds", error instanceof Error ? error.message : String(error));
   }
+  done("automatic builds");
   // 139 The store screenshots made from the apps, when what shows on them changed.
   let screenshots = { queued: 0, same: 0, stalled: 0 };
   try {
@@ -181,6 +193,7 @@ export async function runFrequentJobs(deps: {
   } catch (error) {
     console.error("[frequent] store screenshots", error instanceof Error ? error.message : String(error));
   }
+  done("store screenshots");
   // 138 Yallapp's own app updated: a few active apps a run get their new build.
   let appRelease: AppReleaseReport = { queued: 0, waiting: 0, refused: 0 };
   try {
@@ -195,6 +208,7 @@ export async function runFrequentJobs(deps: {
   } catch (error) {
     console.error("[frequent] app release builds", error instanceof Error ? error.message : String(error));
   }
+  done("app release builds");
   // 140 A build still queued after 10 minutes, with no run of the build workflow going: GitHub is asked again.
   let pipeline: AskAgainReport = { waiting: 0, asked: false };
   if (deps.startPipeline && deps.pipelineRuns) {
@@ -203,6 +217,7 @@ export async function runFrequentJobs(deps: {
     } catch (error) {
       console.error("[frequent] build pipeline", error instanceof Error ? error.message : String(error));
     }
+    done("build pipeline");
   }
   // 138 iPhone builds on TestFlight sent to App Review, once Apple has processed them.
   let appReview: AppReviewReport = { looked: 0, submitted: 0, waiting: 0, blocked: 0, skipped: 0 };
@@ -218,6 +233,7 @@ export async function runFrequentJobs(deps: {
   } catch (error) {
     console.error("[frequent] app review", error instanceof Error ? error.message : String(error));
   }
+  done("app review");
   // 88.3 What the App Store says about the versions in review.
   let reviews: ReviewSyncReport = { checked: 0, changed: 0, failed: 0 };
   try {
@@ -225,6 +241,7 @@ export async function runFrequentJobs(deps: {
   } catch (error) {
     console.error("[frequent] review statuses", error instanceof Error ? error.message : String(error));
   }
+  done("review statuses");
   // 91.2 Order updates from the connected platforms.
   let orders: OrderWatchReport = { checked: 0, told: 0, ended: 0 };
   try {
@@ -232,6 +249,7 @@ export async function runFrequentJobs(deps: {
   } catch (error) {
     console.error("[frequent] order updates", error instanceof Error ? error.message : String(error));
   }
+  done("order updates");
   // 212 Products customers wait for, back in stock: each of them told once.
   let stock = { apps: 0, looked: 0, told: 0 };
   try {
@@ -246,6 +264,7 @@ export async function runFrequentJobs(deps: {
   } catch (error) {
     console.error("[frequent] back in stock", error instanceof Error ? error.message : String(error));
   }
+  done("back in stock");
   // 289.17 The shops' lives put live or cancelled: the customers who asked to be reminded, each told once.
   let lives: LiveReminderResult = { lives: 0, told: 0, phones: 0, cancelled: 0 };
   try {
@@ -253,6 +272,7 @@ export async function runFrequentJobs(deps: {
   } catch (error) {
     console.error("[frequent] live reminders", error instanceof Error ? error.message : String(error));
   }
+  done("live reminders");
   // 100.2 The in-app products waiting for Google Play or the App Store.
   let storeProducts: StoreProductsRunReport = { apps: 0, done: 0, failed: 0 };
   try {
@@ -262,6 +282,7 @@ export async function runFrequentJobs(deps: {
   } catch (error) {
     console.error("[frequent] store products", error instanceof Error ? error.message : String(error));
   }
+  done("store products");
   // 100.3 Purchases: access waiting for the source, refunds, memberships past their paid period.
   let storePurchases: PurchasesRunReport = { delivered: 0, refunds: 0, ended: 0, failed: 0 };
   try {
@@ -277,6 +298,7 @@ export async function runFrequentJobs(deps: {
   } catch (error) {
     console.error("[frequent] store purchases", error instanceof Error ? error.message : String(error));
   }
+  done("store purchases");
   // 105.2 Rides nobody looked at lately, moved on with time.
   let rides = { looked: 0, moved: 0 };
   try {
@@ -284,6 +306,7 @@ export async function runFrequentJobs(deps: {
   } catch (error) {
     console.error("[frequent] rides", error instanceof Error ? error.message : String(error));
   }
+  done("rides");
   // 115.21 Marketplaces: orders for later reach their vendor when their preparation should start.
   let market = { apps: 0, released: 0 };
   try {
@@ -291,6 +314,7 @@ export async function runFrequentJobs(deps: {
   } catch (error) {
     console.error("[frequent] marketplace", error instanceof Error ? error.message : String(error));
   }
+  done("marketplace");
   // 113.11 The library's reminders: a book due soon, a book overdue.
   let library = { looked: 0, told: 0 };
   try {
@@ -298,6 +322,7 @@ export async function runFrequentJobs(deps: {
   } catch (error) {
     console.error("[frequent] library", error instanceof Error ? error.message : String(error));
   }
+  done("library");
   // 113.8 Schools: the day-before reminders of exams.
   let school = { exams: 0, slips: 0 };
   try {
@@ -305,6 +330,7 @@ export async function runFrequentJobs(deps: {
   } catch (error) {
     console.error("[frequent] school", error instanceof Error ? error.message : String(error));
   }
+  done("school");
   // 114 Email campaigns whose time came start, and a few of their emails go.
   let mail: MailRunReport | null = null;
   if (deps.mail) {
@@ -313,6 +339,7 @@ export async function runFrequentJobs(deps: {
     } catch (error) {
       console.error("[frequent] email campaigns", error instanceof Error ? error.message : String(error));
     }
+    done("email campaigns");
   }
   // 125 Prime's smart alerts and morning briefs, each once.
   let prime: PrimeRunReport = { people: 0, alerts: 0, briefs: 0 };
@@ -321,6 +348,7 @@ export async function runFrequentJobs(deps: {
   } catch (error) {
     console.error("[frequent] prime", error instanceof Error ? error.message : String(error));
   }
+  done("prime");
   // 214 Each phone's end-of-day summary at its time, once a day.
   let summaries: SummaryRunReport = { apps: 0, sent: 0 };
   try {
@@ -328,12 +356,14 @@ export async function runFrequentJobs(deps: {
   } catch (error) {
     console.error("[frequent] daily summaries", error instanceof Error ? error.message : String(error));
   }
+  done("daily summaries");
   // 131 The deliveries asked for in the apps of connected shops are kept 60 days.
   try {
     await deps.store.deleteStoreDeliveriesBefore(new Date(deps.now.getTime() - 60 * 86_400_000));
   } catch (error) {
     console.error("[frequent] store deliveries", error instanceof Error ? error.message : String(error));
   }
+  done("store deliveries");
   // 136 Yallapp's Firebase: the pool's next project when it runs low, then the apps not set up yet, each a step further.
   let firebase: FrequentReport["firebase"];
   if (deps.firebase) {
@@ -344,6 +374,7 @@ export async function runFrequentJobs(deps: {
       } catch (error) {
         console.error("[frequent] firebase projects", error instanceof Error ? error.message : String(error));
       }
+      done("firebase projects");
     }
     let registrations: FirebaseRunReport = { apps: 0, ready: 0, failed: 0 };
     try {
@@ -351,6 +382,7 @@ export async function runFrequentJobs(deps: {
     } catch (error) {
       console.error("[frequent] firebase apps", error instanceof Error ? error.message : String(error));
     }
+    done("firebase apps");
     firebase = { registrations, projects };
     // Apps wait for room and the platform can't make a project (no organization or folder set): the one time a person is needed.
     if (registrations.waiting && !deps.firebase.projects) {
@@ -386,6 +418,7 @@ export async function runFrequentJobs(deps: {
   } catch (error) {
     console.error("[frequent] group buying", error instanceof Error ? error.message : String(error));
   }
+  done("group buying");
   // 239 Release uploads abandoned for over an hour: their parts removed.
   let releaseUploads: { expired: number } | undefined;
   if (deps.releaseUploads) {
@@ -394,6 +427,7 @@ export async function runFrequentJobs(deps: {
     } catch (error) {
       console.error("[frequent] release uploads", error instanceof Error ? error.message : String(error));
     }
+    done("release uploads");
   }
   return { notifications, announcements, ended, campaigns, automatic, builds, screenshots, reviews, appReview, appRelease, pipeline, orders, stock, storeProducts, storePurchases, rides, market, library, school, mail, prime, summaries, ...(lives.lives > 0 ? { lives } : {}), ...(firebase ? { firebase } : {}), ...(releaseUploads ? { releaseUploads } : {}), ...(groups ? { groups } : {}) };
 }
