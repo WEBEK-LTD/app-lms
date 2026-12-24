@@ -1,7 +1,8 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { MemoryStore } from "@/lib/data/memory";
 import { stepSeoBot, type SeoBotDeps } from "@/lib/seo-bot/bot";
 import { ownReadBase, ownSiteFetch } from "@/lib/seo-bot/own-fetch";
+import { seoBotDeps } from "@/lib/seo-bot/run";
 import { LINK_MAX_STALLS, noAnswerWhy } from "@/lib/seo-bot/stages";
 import type { SeoPageFacts } from "@/lib/seo-bot/types";
 import { NOW } from "./helpers";
@@ -9,6 +10,13 @@ import { seoPage } from "./seo-bot-helpers";
 
 const BASE = "https://yallapp.com.tr";
 const OWN = "https://6a1b2c--yallapp.netlify.app";
+/** Netlify's `URL`, the site's main address: the only one of its addresses it sets where the site runs. */
+const MAIN = "https://yallapp.netlify.app";
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+});
 
 function site(answer: (url: string) => Response | Promise<Response>) {
   const facts: SeoPageFacts[] = [
@@ -32,13 +40,34 @@ function site(answer: (url: string) => Response | Promise<Response>) {
   return { store, deps };
 }
 
-describe("282 SEO links: our pages read from this deploy's own address", () => {
-  it("takes DEPLOY_URL, else DEPLOY_PRIME_URL, and nothing that isn't a plain https address", () => {
-    expect(ownReadBase({ DEPLOY_URL: `${OWN}/`, DEPLOY_PRIME_URL: "https://main--yallapp.netlify.app" })).toBe(OWN);
-    expect(ownReadBase({ DEPLOY_PRIME_URL: "https://main--yallapp.netlify.app" })).toBe("https://main--yallapp.netlify.app");
-    expect(ownReadBase({ DEPLOY_URL: "http://x.test" })).toBeNull();
-    expect(ownReadBase({ DEPLOY_URL: "https://x.test/path" })).toBeNull();
+describe("282 SEO links: our pages read from Netlify, not through the server in front of it", () => {
+  it("takes DEPLOY_URL, else DEPLOY_PRIME_URL, else URL, and nothing that isn't a plain https address of Netlify's", () => {
+    const prime = "https://main--yallapp.netlify.app";
+    expect(ownReadBase({ DEPLOY_URL: `${OWN}/`, DEPLOY_PRIME_URL: prime, URL: MAIN })).toBe(OWN);
+    expect(ownReadBase({ DEPLOY_PRIME_URL: prime, URL: MAIN })).toBe(prime);
+    expect(ownReadBase({ DEPLOY_URL: "", DEPLOY_PRIME_URL: "http://localhost:8888", URL: `${MAIN}/` })).toBe(MAIN);
+    expect(ownReadBase({ DEPLOY_URL: "http://x.netlify.app" })).toBeNull();
+    expect(ownReadBase({ DEPLOY_URL: "https://x.netlify.app/path" })).toBeNull();
+    expect(ownReadBase({ APP_URL: BASE })).toBeNull();
     expect(ownReadBase({})).toBeNull();
+  });
+
+  it("doesn't take URL when it is the public address: that one goes through the server in front", () => {
+    for (const url of [BASE, `${BASE}/`, "https://www.yallapp.com.tr"]) expect(ownReadBase({ URL: url })).toBeNull();
+  });
+
+  it("is how the app's own bot reads them, with the variables the live site has: APP_URL and URL, no DEPLOY_URL", async () => {
+    vi.stubEnv("APP_URL", BASE);
+    vi.stubEnv("URL", MAIN);
+    vi.stubEnv("DEPLOY_URL", undefined);
+    vi.stubEnv("DEPLOY_PRIME_URL", undefined);
+    const asked: string[] = [];
+    vi.stubGlobal("fetch", async (url: string) => (asked.push(url), new Response("")));
+    const deps = seoBotDeps(new MemoryStore());
+    expect(deps.base).toBe(BASE);
+    await deps.siteFetch!(BASE);
+    await deps.siteFetch!(`${BASE}/ar/pricing`);
+    expect(asked).toEqual([MAIN, `${MAIN}/ar/pricing`]);
   });
 
   it("reads an address of ours from it, and any other address as given", async () => {
@@ -97,6 +126,35 @@ describe("282 SEO links: a check that couldn't read the site", () => {
     const { store, deps } = site(() => new Response("", { status: 403 }));
     const step = await calls(deps);
     const run = (await store.getSeoRun(step.run!.id))!;
+    expect(run.links).toBeNull();
+    expect(run.summary.notes).toContainEqual(expect.stringContaining("(HTTP 403)"));
+    logged.mockRestore();
+  });
+
+  it("reads every page from Netlify's address on the live site, where the public one refuses the bot", async () => {
+    const { store, deps } = site(() => page());
+    const asked: string[] = [];
+    const live = async (url: string) => (asked.push(url), url.startsWith(BASE) ? new Response("", { status: 403 }) : page());
+    deps.siteFetch = ownSiteFetch(BASE, ownReadBase({ APP_URL: BASE, URL: MAIN }), live);
+    const step = await calls(deps);
+    const run = (await store.getSeoRun(step.run!.id))!;
+    expect(asked).toHaveLength(8);
+    expect(asked.every((url) => url.startsWith(MAIN))).toBe(true);
+    expect(run.links?.pagesRead).toBe(8);
+    expect(run.links?.pagesFailed).toEqual([]);
+    expect(run.summary.notes.some((n) => n.includes("link check"))).toBe(false);
+  });
+
+  it("gives up with a note when Netlify's URL is the public address itself and it refuses the bot", async () => {
+    const logged = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const { store, deps } = site(() => page());
+    const asked: string[] = [];
+    deps.siteFetch = ownSiteFetch(BASE, ownReadBase({ APP_URL: BASE, URL: BASE }), async (url) => (asked.push(url), new Response("", { status: 403 })));
+    const step = await calls(deps);
+    const run = (await store.getSeoRun(step.run!.id))!;
+    // The first batch of 6 pages, once a call.
+    expect(asked).toHaveLength(6 * LINK_MAX_STALLS);
+    expect(asked.every((url) => url.startsWith(BASE))).toBe(true);
     expect(run.links).toBeNull();
     expect(run.summary.notes).toContainEqual(expect.stringContaining("(HTTP 403)"));
     logged.mockRestore();

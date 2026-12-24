@@ -62,7 +62,7 @@ export const DEFAULT_DESCRIPTION =
  * so these are never the public address. Netlify sets `URL` to one of them,
  * since the domain isn't added in Netlify.
  */
-function isNetlifyAddress(url: string): boolean {
+export function isNetlifyAddress(url: string): boolean {
   try {
     return /\.netlify\.(app|com)$/i.test(new URL(url).hostname);
   } catch {
