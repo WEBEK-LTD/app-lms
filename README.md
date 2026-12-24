@@ -68,14 +68,14 @@ npm run test:e2e
 
 ## Copyright and License
 
-Copyright (c) 2026 Webek LTD. All rights reserved.
+Copyright (c) 2026 YALLAPP LTD. All rights reserved.
 
 Yallapp's original source code, documentation and designs in this
-repository belong to Webek LTD and are protected by intellectual property
+repository belong to YALLAPP LTD and are protected by intellectual property
 law. The repository is public so that it can be viewed; this does not grant
 a licence to use it. Copying, modifying, distributing, reusing in another
 project or product, or any commercial or personal use of this code, in whole
-or in part, needs the prior written permission of Webek LTD. See
+or in part, needs the prior written permission of YALLAPP LTD. See
 [`LICENSE`](LICENSE) for the full terms.
 
 Exceptions:
@@ -88,7 +88,7 @@ Exceptions:
 - Third-party packages, fonts, icons and other components keep their own
   licences, which this notice does not change.
 
-For permission or a licence, contact Webek LTD:
+For permission or a licence, contact YALLAPP LTD:
 
-- Email: info@webek.org
-- Website: [https://webek.org](https://webek.org)
+- Email: info@yallapp.com.tr
+- Website: [https://yallapp.com.tr](https://yallapp.com.tr)
