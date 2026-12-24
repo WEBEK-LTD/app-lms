@@ -1,8 +1,9 @@
 import { newId, sha256Hex } from "../crypto/tokens";
 import { decrypt } from "../crypto/encryption";
 import type { DataStore } from "../data/store";
-import type { License, OwnerNotice, PlanPayment, StoragePack, YallappSubscription, YallappSubscriptionStatus } from "../data/types";
+import type { Coupon, License, OwnerNotice, PlanPayment, StoragePack, YallappSubscription, YallappSubscriptionStatus } from "../data/types";
 import { addonById } from "../addons/catalog";
+import { addonRunning } from "../addons/rules";
 import type { AddonBilling, AppAddon, PaidAddon } from "../addons/types";
 import { appLabel } from "../app/label";
 import type { Plan } from "../plans";
@@ -16,6 +17,7 @@ import {
   getStripeInvoice,
   getStripeSubscription,
   listPaidStripeInvoices,
+  resumeStripeSubscription,
   stopStripeSubscription,
   stripeRecurringOf,
   type StripeInvoice,
@@ -34,8 +36,8 @@ import {
 import { platformSetting, settingContext, yallappAccountFor } from "../settings/platform";
 import { finishCardChange } from "./change-card";
 import { takeUpDelivery } from "./delivery";
-import { LIFETIME_MONTHS, periodMonthsBetween, RENEWAL_GRACE_DAYS, type PeriodMonths } from "./periods";
-import { downgradeRefusal, scheduleDowngrade, type ScheduleResult } from "./plan-change";
+import { isLifetimeEnd, LIFETIME_MONTHS, PERIOD_MONTHS, periodMonthsBetween, RENEWAL_GRACE_DAYS, type PeriodMonths } from "./periods";
+import { currentPlanId, downgradeRefusal, lifetimeLocked, scheduledPlan, scheduleDowngrade, type ScheduleResult } from "./plan-change";
 import { formatAmount } from "./prices";
 import type { DeliveredPlanPayment } from "./plan-payment";
 
@@ -60,9 +62,13 @@ import type { DeliveredPlanPayment } from "./plan-payment";
  * PayPal itself) only say what to read, and an hourly check asks about each
  * subscription past the end of what was paid. The client stops renewing on
  * the dashboard (Stripe: at the end of the paid period; PayPal: cancelled, the
- * paid period still runs), and changes the card on Stripe's page
- * (change-card.ts). Pounds (Kashier, Fawaterk) and iyzico stay paid by hand
- * each period.
+ * paid period still runs), 298 takes a Stripe stop back while that period runs
+ * (renewAgain), and changes the card on Stripe's page (change-card.ts).
+ * Pounds (Kashier, Fawaterk) and iyzico stay paid by hand each period.
+ *
+ * 298 A coupon lowers the first period only: each one after it is charged in
+ * full, which the client reads before paying, and in an email 7 days before
+ * the first full charge.
  *
  * 291.12 What was charged is kept first and given after (`undeliveredSince`,
  * delivery.ts), in the periods' order: a renewal waits for the first payment.
@@ -106,13 +112,29 @@ const STOPPED = { cancelAtPeriodEnd: true, stopAskedAt: null };
 /**
  * 291.4 Whether the gateway renews a payment of these months on its own:
  * Stripe every 1, 6, 12, 24 or 36 months; PayPal every month or year. Never
- * lifetime, a coupon's price (it is for one period) or an agency's payment.
+ * lifetime or an agency's payment. 298 One lowered by a coupon renews too, at
+ * the full price (couponRenewal).
  */
-export function renewsBy(provider: PaymentAccount["provider"], months: number, options: { coupon?: boolean; agency?: boolean } = {}): boolean {
-  if (options.coupon || options.agency || months === LIFETIME_MONTHS) return false;
+export function renewsBy(provider: PaymentAccount["provider"], months: number, options: { agency?: boolean } = {}): boolean {
+  if (options.agency || months === LIFETIME_MONTHS) return false;
   if (provider === "stripe") return stripeRecurringOf(months) !== null;
   if (provider === "paypal") return paypalIntervalOf(months) !== null;
   return false;
+}
+
+/**
+ * 298 A payment lowered by a coupon, renewed: the coupon is for the period
+ * paid now, and each one after it costs `amountCents`. Null without a coupon,
+ * and for one that takes the whole price (nothing is paid by card for it).
+ */
+export function couponRenewal(coupon: { coupon: Pick<Coupon, "code">; amountCents: number; discountCents: number } | undefined, paidCents: number): { amountCents: number; coupon: string } | null {
+  return coupon && coupon.amountCents > 0 ? { amountCents: paidCents + coupon.discountCents, coupon: coupon.coupon.code } : null;
+}
+
+/** 298 What each renewal of a first payment costs: what was paid, and what its coupon took off it. */
+async function renewalCents(store: DataStore, payment: PlanPayment): Promise<number> {
+  const used = (await store.listCouponRedemptions({ clientId: payment.clientId, deleted: "with" })).find((r) => r.paymentId === payment.id);
+  return payment.amountCents + (used?.discountCents ?? 0);
 }
 
 const stripeStatus = (status: string): YallappSubscriptionStatus =>
@@ -155,7 +177,7 @@ export async function recordSubscription(
     plan: payment.plan,
     appAddonId: input.appAddonId ?? payment.addon?.renews ?? null,
     months: payment.months,
-    amountCents: payment.amountCents,
+    amountCents: await renewalCents(deps.store, payment),
     currency: payment.currency,
     status: "active",
     cancelAtPeriodEnd: false,
@@ -856,6 +878,74 @@ export async function stopRenewing(deps: Pick<SubscriptionDeps, "store" | "accou
   return (await deps.store.getYallappSubscription(subscription.id)) ?? { ...subscription, ...patch };
 }
 
+/**
+ * 298 What a client can do about a renewal that was stopped, while what they
+ * paid for runs. "again": take the stop back (renewAgain): Stripe's, before
+ * the end of the period that runs, for what the app has now; not while a
+ * lower plan waits for its day (a renewal would take its place). "anew":
+ * pay for it again; PayPal never opens a cancelled one again. "replaced":
+ * nothing, as it was paid by hand since.
+ */
+export async function afterStop(store: DataStore, subscription: YallappSubscription, now: Date): Promise<"again" | "anew" | "replaced"> {
+  const { appId, clientId } = subscription;
+  if (!appId) return "anew";
+  const [client, license, paid] = await Promise.all([store.getClientById(clientId), store.getLicenseForApp(clientId, appId), paidByHand(store, clientId, appId)]);
+  const since = paid.filter((p) => p.id !== subscription.firstPaymentId && paidBefore(startOf(subscription), p));
+  const open =
+    subscription.provider === "stripe" &&
+    subscription.status === "active" &&
+    subscription.cancelAtPeriodEnd &&
+    !subscription.stopAskedAt &&
+    subscription.currentPeriodEnd !== null &&
+    subscription.currentPeriodEnd.getTime() > now.getTime() &&
+    client !== null &&
+    client.status !== "suspended" &&
+    license !== null &&
+    license.expiresAt.getTime() > now.getTime() &&
+    // 92.6 Its agency is paid, not Yallapp.
+    !(client.agencyId && (await store.getAgency(client.agencyId))?.status === "active");
+  if (subscription.purpose === "plan") {
+    if (since.some((p) => (p.purpose ?? "plan") === "plan")) return "replaced";
+    return open && !lifetimeLocked(license) && currentPlanId(license, now) === subscription.plan && !scheduledPlan(license, now) ? "again" : "anew";
+  }
+  const addon = (await store.listAppAddons({ appId })).find((a) => a.id === subscription.appAddonId);
+  if (!addon) return "anew";
+  const once = addonById((await platformSetting(store, "addons", { fresh: true }))?.value, addon.addonId)?.repeatable === false;
+  if (since.some((p) => p.purpose === "addon" && (p.addon?.renews === addon.id || (once && p.addon?.addonId === addon.addonId)))) return "replaced";
+  return open && addonRunning(addon, now) && addon.activeUntil !== null && !isLifetimeEnd(addon.activeUntil) ? "again" : "anew";
+}
+
+/**
+ * 298 Takes a stop back at Stripe, asked by the client: the subscription
+ * renews again from the end of the period that runs, at its price and on its
+ * card, and nothing is charged now. "over" when it can't be (afterStop, or
+ * Stripe says it ended), "unreachable" when Stripe didn't do it now: nothing
+ * changed.
+ */
+export async function renewAgain(deps: RenewalStopDeps, subscription: YallappSubscription): Promise<"renews" | "over" | "unreachable"> {
+  const { store, now } = deps;
+  if (!deps.encryptionKey || (await afterStop(store, subscription, now)) !== "again") return "over";
+  const account = await yallappAccountFor(store, "stripe", deps.encryptionKey);
+  if (account?.provider !== "stripe" || !knownBy(account, subscription)) return "over";
+  const request = { fetcher: deps.fetcher, baseUrl: deps.urls?.stripe };
+  let read: StripeSubscription | null;
+  try {
+    read = await resumeStripeSubscription(account.keys, subscription.providerRef, request).catch((error: unknown) => {
+      if (!(error instanceof PaymentError)) throw error;
+      console.error("[billing] renewal not started again", subscription.id, error.message);
+      // It may be over there, or done with its answer lost: what Stripe says now is what counts.
+      return getStripeSubscription(account.keys, subscription.providerRef, request);
+    });
+  } catch (error) {
+    if (!(error instanceof PaymentError)) throw error;
+    return "unreachable";
+  }
+  if (!read) return "over";
+  const kept = await keepStripeState(deps, subscription, read);
+  if (kept.status === "canceled") return "over";
+  return kept.status === "active" && !kept.cancelAtPeriodEnd ? "renews" : "unreachable";
+}
+
 // 291.4 The webhooks of Yallapp's own Stripe and PayPal accounts.
 
 export interface WebhookAnswer {
@@ -1071,8 +1161,9 @@ export async function addonRenews(store: DataStore, app: { id: string; clientId:
   return renewing.some((s) => theirs.has(s.appAddonId!));
 }
 
-/** 291 Renewals of a year or more are told 7 days before they are charged; monthly and 6-monthly ones aren't. */
+/** 291 Renewals of a year or more are told 7 days before they are charged; monthly and 6-monthly ones aren't, 298 but for the first one after a coupon's price. */
 export const REMINDED_RENEWAL_MONTHS = [12, 24, 36];
+const SHORT_RENEWAL_MONTHS = PERIOD_MONTHS.filter((m) => m !== LIFETIME_MONTHS && !REMINDED_RENEWAL_MONTHS.includes(m));
 export const RENEWAL_REMINDER_DAYS = 7;
 
 /** The day a renewal is charged, as the notice and the email write it ("29 Dec 2026"). */
@@ -1082,7 +1173,8 @@ export function renewalDate(date: Date): string {
 
 /**
  * 291 The frequent job: 7 days before Stripe or PayPal renews a plan or
- * add-on paid for 12, 24 or 36 months, a dashboard notice and an email
+ * add-on paid for 12, 24 or 36 months, 298 or for less with a coupon the
+ * first time it's charged in full, a dashboard notice and an email
  * (`mail`, in the client's language) with the amount, the day and the plan
  * page where it is stopped or the card changed. Once per renewal: the
  * notice's key is the subscription and its period's end, so a stopped one
@@ -1096,7 +1188,11 @@ export async function remindRenewalsSoon(deps: {
   mail: (subscription: YallappSubscription, notice: OwnerNotice) => Promise<void>;
 }): Promise<{ reminded: number }> {
   const { store, now } = deps;
-  const soon = await store.listYallappSubscriptionsRenewing({ from: now, to: new Date(now.getTime() + RENEWAL_REMINDER_DAYS * 86_400_000), months: REMINDED_RENEWAL_MONTHS, limit: deps.limit ?? 50 });
+  const within = { from: now, to: new Date(now.getTime() + RENEWAL_REMINDER_DAYS * 86_400_000), limit: deps.limit ?? 50 };
+  const soon = [
+    ...(await store.listYallappSubscriptionsRenewing({ ...within, months: REMINDED_RENEWAL_MONTHS })),
+    ...(await store.listYallappSubscriptionsRenewing({ ...within, months: SHORT_RENEWAL_MONTHS, raised: true })),
+  ];
   let reminded = 0;
   for (const subscription of soon) {
     try {
@@ -1111,7 +1207,7 @@ export async function remindRenewalsSoon(deps: {
         dedupeKey: `renewal_soon:${subscription.id}:${subscription.currentPeriodEnd.toISOString()}`.slice(0, 100),
         title: `${appLabel(app)} renews on its own on ${day}`,
         body: `${formatAmount(subscription.amountCents, subscription.currency)} will be charged through ${subscription.provider === "stripe" ? "Stripe" : "PayPal"} on ${day}. To stop the renewal or change the card, do it before then.`,
-        linkUrl: renewalsUrl(deps.baseUrl, app.id),
+        linkUrl: renewalsUrl(deps.baseUrl, app.id, subscription.purpose),
         linkLabel: "See your renewals",
         tone: "info",
         createdAt: now,
@@ -1136,7 +1232,7 @@ export async function remindRenewalsSoon(deps: {
   return { reminded };
 }
 
-/** The dashboard's Plan page at its renewals, for one app (through /dashboard/open, which picks the app). */
-export function renewalsUrl(baseUrl: string, appId: string | null): string {
-  return `${baseUrl.replace(/\/+$/, "")}/dashboard/open?${new URLSearchParams({ ...(appId ? { app: appId } : {}), to: "renewals" }).toString()}`;
+/** The dashboard's Plan page at what renews, for one app (through /dashboard/open, which picks the app): 298 the plan's own subscription at its top, or an add-on's in the list. */
+export function renewalsUrl(baseUrl: string, appId: string | null, purpose: YallappSubscription["purpose"]): string {
+  return `${baseUrl.replace(/\/+$/, "")}/dashboard/open?${new URLSearchParams({ ...(appId ? { app: appId } : {}), to: purpose === "plan" ? "subscription" : "renewals" }).toString()}`;
 }

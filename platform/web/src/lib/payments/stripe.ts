@@ -263,9 +263,11 @@ export interface StripeSessionRequest {
    * 291.4 Renewed by Stripe each period: a subscription (Checkout's mode
    * "subscription"), its price and product carried in the session, so
    * nothing is made in Stripe's Dashboard beforehand. Stripe renews at most
-   * every 3 years.
+   * every 3 years. 298 `after`: what each period after the first one costs,
+   * when the first is lowered by a coupon of ours (`coupon`: its code, which
+   * Stripe's page names).
    */
-  recurring?: { interval: "month" | "year"; intervalCount: number } | null;
+  recurring?: { interval: "month" | "year"; intervalCount: number; after?: { amountCents: number; coupon: string } | null } | null;
 }
 
 /** A Checkout Session started: its ID (to read it back), and its page (hosted) or its secret for Stripe.js (144 embedded). */
@@ -274,6 +276,33 @@ export interface StripeSessionStarted {
   url: string | null;
   clientSecret: string | null;
   expiresAt: Date;
+}
+
+/**
+ * 298 What the first period costs less than the ones after it, as a coupon
+ * at Stripe that takes it off once: made for this one payment, used once, and
+ * over a day after its page. Checkout then shows both prices, and Stripe
+ * charges each renewal in full by itself.
+ */
+async function firstPeriodDiscount(keys: StripeKeys, request: { off: number; currency: string; coupon: string; reference: string; until: Date; key: string }, options: Options): Promise<string> {
+  const { status, json } = await call(
+    keys,
+    "POST",
+    "/v1/coupons",
+    {
+      name: request.coupon.slice(0, 40),
+      amount_off: request.off,
+      currency: request.currency.toLowerCase(),
+      duration: "once",
+      max_redemptions: 1,
+      redeem_by: Math.floor(request.until.getTime() / 1000) + 24 * 3600,
+      metadata: { reference: request.reference },
+    },
+    { ...options, idempotencyKey: request.key },
+  );
+  const id = text(json?.id);
+  if (status >= 400 || !id) throw new StripeError(errorOf(json, "Stripe couldn't start the payment."));
+  return id;
 }
 
 /** Creates a Checkout Session, hosted on Stripe's page or (144) embedded in ours. */
@@ -292,6 +321,11 @@ export async function createStripeSession(keys: StripeKeys, request: StripeSessi
   if (recurring && (recurring.intervalCount < 1 || (recurring.interval === "year" ? recurring.intervalCount > 3 : recurring.intervalCount > 36))) {
     throw new StripeError("Stripe renews a subscription at most every 3 years.");
   }
+  // 298 Lowered for its first period: the line is what each period costs, and a coupon takes the rest off once.
+  const after = recurring?.after && recurring.after.amountCents > request.amountCents ? recurring.after : null;
+  const each = after ? stripeAmount(after.amountCents, request.currency) : unitAmount;
+  if (each === null) throw new StripeError(`Stripe doesn't take this amount in ${request.currency.toUpperCase()}.`);
+  const discount = after ? await firstPeriodDiscount(keys, { off: each - unitAmount, currency: request.currency, coupon: after.coupon, reference: request.reference, until: expiresAt, key: `${request.reference}-${now}-coupon` }, options) : null;
   const { status, json } = await openCheckoutSession(
     keys,
     {
@@ -310,12 +344,13 @@ export async function createStripeSession(keys: StripeKeys, request: StripeSessi
           quantity: 1,
           price_data: {
             currency: request.currency.toLowerCase(),
-            unit_amount: unitAmount,
+            unit_amount: each,
             product_data: { name: request.description.slice(0, 250) || request.reference },
             ...(recurring ? { recurring: { interval: recurring.interval, interval_count: recurring.intervalCount } } : {}),
           },
         },
       ],
+      ...(discount ? { discounts: [{ coupon: discount }] } : {}),
     },
     // 144 Its own key when embedded, so Stripe's page can follow at once if the form won't start.
     { ...options, idempotencyKey: `${request.reference}-${now}${request.embedded ? "-embedded" : ""}` },

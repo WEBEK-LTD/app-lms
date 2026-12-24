@@ -27,5 +27,5 @@ export async function GET(request: Request): Promise<Response> {
       if (!(e instanceof PaymentError)) throw e;
     }
   }
-  return to(licensePath(context.app, `?renewal=${changed ? "card" : "failed"}#renewals`));
+  return to(licensePath(context.app, `?renewal=${changed ? "card" : "failed"}`));
 }

@@ -149,8 +149,10 @@ export interface CheckoutRequest {
    * plans and add-ons): Stripe as a subscription (1 to 36 months); 291.5
    * PayPal with the billing plan made for it (`paypalPlanId`, 1 or 12
    * months). The other gateways ignore it: their payment is a single one.
+   * 298 `after`: what each later period costs when a coupon lowers this one
+   * (PayPal's plan has both prices itself).
    */
-  recurring?: { months: number; paypalPlanId?: string | null } | null;
+  recurring?: { months: number; paypalPlanId?: string | null; after?: { amountCents: number; coupon: string } | null } | null;
 }
 
 export interface StartedCheckout {
@@ -180,6 +182,7 @@ export async function startCheckout(account: PaymentAccount, request: CheckoutRe
   // 96.1 Stripe: a Checkout Session; PayPal: an order the customer approves. One line with the total (their pages show it).
   if (account.provider === "stripe") {
     const embedded = request.stripeEmbedded === true;
+    const every = request.recurring ? stripeRecurringOf(request.recurring.months) : null;
     const { sessionId, url, clientSecret, expiresAt } = await createStripeSession(
       account.keys,
       {
@@ -192,7 +195,7 @@ export async function startCheckout(account: PaymentAccount, request: CheckoutRe
         expiresAt: request.pageExpiresAt ?? null,
         embedded,
         // 291.4 A period Stripe renews: Checkout in subscription mode.
-        recurring: request.recurring ? stripeRecurringOf(request.recurring.months) : null,
+        recurring: every && { ...every, after: request.recurring?.after ?? null },
       },
       { fetcher: options.fetcher, baseUrl: options.urls?.stripe },
     );

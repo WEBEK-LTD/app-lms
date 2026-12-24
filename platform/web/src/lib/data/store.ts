@@ -979,8 +979,13 @@ export interface DataStore {
    * suspended, or their app is deleted or in another account.
    */
   listYallappSubscriptionsToStop(input: { askedBefore: Date; limit: number }): Promise<YallappSubscription[]>;
-  /** 291 Active subscriptions not stopped, of these months, whose paid period ends between `from` and `to`: soonest first. */
-  listYallappSubscriptionsRenewing(input: { from: Date; to: Date; months: number[]; limit: number }): Promise<YallappSubscription[]>;
+  /**
+   * 291 Active subscriptions not stopped, of these months, whose paid period
+   * ends between `from` and `to`: soonest first. 298 `raised`: only the ones
+   * in their first period that cost less than what they renew for (a coupon's
+   * price).
+   */
+  listYallappSubscriptionsRenewing(input: { from: Date; to: Date; months: number[]; raised?: boolean; limit: number }): Promise<YallappSubscription[]>;
   /** Newest first; one client's, one app's, or everyone's. */
   listPlanPayments(input: {
     clientId?: string;

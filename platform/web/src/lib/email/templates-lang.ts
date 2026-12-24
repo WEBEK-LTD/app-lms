@@ -42,6 +42,7 @@ export type ClientEmailKey = Extract<
   // 291.6
   | "renewal_failed"
   | "renewal_soon"
+  | "subscription_cancelled"
   | "yalla_bought"
   | "yalla_ends_soon"
   | "chat_expiring"
@@ -214,6 +215,13 @@ const AR: Record<ClientEmailKey, TemplateText> = {
     body:
       "مرحبًا {{name}}،\n\nيتجدد {{item}} الخاص بتطبيق {{app_name}} تلقائيًا في {{renew_date}}، وسيُخصم مبلغ {{amount}} عبر {{provider}}. لا يلزمك فعل شيء للإبقاء عليه.\n\n" +
       "لإيقاف التجديد أو تغيير البطاقة قبل ذلك اليوم: {{plan_url}}" +
+      SIGNATURE_AR,
+  },
+  subscription_cancelled: {
+    subject: "{{app_name}}: أُلغي الاشتراك",
+    body:
+      "مرحبًا {{name}}،\n\nلن يتجدد {{item}} الخاص بتطبيق {{app_name}} بعد الآن، ولن يُخصم أي مبلغ آخر مقابله عبر {{provider}}.\n\n{{until_line}}" +
+      "إن غيّرت رأيك: {{plan_url}}" +
       SIGNATURE_AR,
   },
   addon_ends_soon: {
@@ -544,6 +552,13 @@ const TR: Record<ClientEmailKey, TemplateText> = {
     body:
       "Merhaba {{name}},\n\n{{app_name}} uygulamasının {{item}} {{renew_date}} tarihinde kendiliğinden yenilenir: {{provider}} üzerinden {{amount}} tahsil edilecek. Devam etmesi için bir şey yapmanıza gerek yok.\n\n" +
       "Yenilemeyi durdurmak ya da kartı değiştirmek için, o günden önce: {{plan_url}}" +
+      SIGNATURE_TR,
+  },
+  subscription_cancelled: {
+    subject: "{{app_name}}: abonelik iptal edildi",
+    body:
+      "Merhaba {{name}},\n\n{{app_name}} uygulamasının {{item}} artık yenilenmeyecek: {{provider}} üzerinden bunun için başka ücret alınmaz.\n\n{{until_line}}" +
+      "Fikrinizi değiştirirseniz: {{plan_url}}" +
       SIGNATURE_TR,
   },
   addon_ends_soon: {

@@ -4,7 +4,7 @@ import { isPlan } from "@/lib/plans";
 import { isPeriodKey } from "@/lib/billing/periods";
 
 /**
- * GET /dashboard/open?app=<id>&to=renew|change-plan|renewals|users|app-sign-in|media|builds|chat|addons: the links in the
+ * GET /dashboard/open?app=<id>&to=renew|change-plan|subscription|renewals|users|app-sign-in|media|builds|chat|addons: the links in the
  * owner emails and dashboard notices (13.2, 13.4). Opens the dashboard on
  * that app (only one of the signed-in client's own) and goes to the page.
  */
@@ -27,7 +27,10 @@ export async function GET(request: Request): Promise<Response> {
       return go(`/dashboard/license${query}#renew`);
     case "change-plan":
       return go(`/dashboard/license${query}#change-plan`);
-    // 291.6 From the "renewal failed" email: the plan page's renewals.
+    // 298 From the emails about a plan's renewal: its subscription, at the top of the plan page.
+    case "subscription":
+      return go("/dashboard/license#subscription");
+    // 291.6 The same for an add-on's: the plan page's renewals.
     case "renewals":
       return go("/dashboard/license#renewals");
     // 19 From the "own WhatsApp number failed" email.

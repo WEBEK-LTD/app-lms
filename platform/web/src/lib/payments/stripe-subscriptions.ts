@@ -5,8 +5,9 @@ import { centsFromStripe, stripeErrorOf, stripeRequest, StripeError, type Stripe
  * 6, 12, 24 or 36 months paid through Stripe Checkout in subscription mode
  * (lib/payments/stripe.ts createStripeSession with `recurring`), renewed by
  * Stripe each period. Here: reading an invoice and a subscription back with
- * our key (a webhook only says which one to read), and stopping one, at the
- * end of its paid period or at once. The card it charges: stripe-card.ts.
+ * our key (a webhook only says which one to read), stopping one, at the end
+ * of its paid period or at once, and 298 taking such a stop back. The card it
+ * charges: stripe-card.ts.
  *
  * Written for the API version stripe.ts names (2025-09-30.clover): an
  * invoice's subscription is under `parent.subscription_details`, a
@@ -143,6 +144,18 @@ export async function getStripeSubscription(keys: StripeKeys, subscriptionId: st
 export async function stopStripeSubscription(keys: StripeKeys, subscriptionId: string, options: Options = {}): Promise<StripeSubscription> {
   const { status, json } = await stripeRequest(keys, "POST", `/v1/subscriptions/${encodeURIComponent(subscriptionId)}`, { cancel_at_period_end: true }, options);
   if (status >= 400 || !json) throw new StripeError(stripeErrorOf(json, "Stripe couldn't stop the renewal."));
+  return subscriptionOf(json, subscriptionId);
+}
+
+/**
+ * 298 Takes back a stop at the end of the paid period (cancel_at_period_end:
+ * false), while that period runs: the subscription renews again as before.
+ * Stripe refuses it for one that is over. Without an idempotency key, as the
+ * stop.
+ */
+export async function resumeStripeSubscription(keys: StripeKeys, subscriptionId: string, options: Options = {}): Promise<StripeSubscription> {
+  const { status, json } = await stripeRequest(keys, "POST", `/v1/subscriptions/${encodeURIComponent(subscriptionId)}`, { cancel_at_period_end: false }, options);
+  if (status >= 400 || !json) throw new StripeError(stripeErrorOf(json, "Stripe couldn't start the renewal again."));
   return subscriptionOf(json, subscriptionId);
 }
 

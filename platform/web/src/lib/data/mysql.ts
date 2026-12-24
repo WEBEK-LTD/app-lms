@@ -4043,13 +4043,21 @@ export class MysqlStore implements DataStore {
     )) as YallappSubscription[];
   }
 
-  async listYallappSubscriptionsRenewing(input: { from: Date; to: Date; months: number[]; limit: number }): Promise<YallappSubscription[]> {
+  async listYallappSubscriptionsRenewing(input: { from: Date; to: Date; months: number[]; raised?: boolean; limit: number }): Promise<YallappSubscription[]> {
     const t = schema.yallappSubscriptions;
+    const first = schema.planPayments;
+    // Its first period ends within its months (and a few days: a month has up to 31).
+    const raised = input.raised
+      ? and(
+          sql`${t.currentPeriodEnd} <= DATE_ADD(${t.createdAt}, INTERVAL (${t.months} * 31 + 3) DAY)`,
+          sql`EXISTS (SELECT 1 FROM ${first} WHERE ${first.id} = ${t.firstPaymentId} AND ${first.amountCents} < ${t.amountCents})`,
+        )
+      : undefined;
     return (await this.run((db) =>
       db
         .select()
         .from(t)
-        .where(and(eq(t.status, "active"), eq(t.cancelAtPeriodEnd, false), inArray(t.months, input.months as PeriodMonths[]), gt(t.currentPeriodEnd, input.from), lte(t.currentPeriodEnd, input.to)))
+        .where(and(eq(t.status, "active"), eq(t.cancelAtPeriodEnd, false), inArray(t.months, input.months as PeriodMonths[]), gt(t.currentPeriodEnd, input.from), lte(t.currentPeriodEnd, input.to), raised))
         .orderBy(asc(t.currentPeriodEnd))
         .limit(input.limit),
     )) as YallappSubscription[];

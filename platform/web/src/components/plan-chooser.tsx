@@ -2,6 +2,7 @@
 
 import { Fragment, startTransition, useActionState, useEffect, useRef, useState, type ReactNode } from "react";
 import { checkCouponAction, payPlanAction, scheduleDowngradeAction, type CouponState } from "@/app/actions/billing";
+import { resumeRenewingAction } from "@/app/actions/subscriptions";
 import type { PeriodKey } from "@/lib/billing/periods";
 import { initialFormState } from "@/lib/forms";
 import { keepChoice } from "@/lib/keep-choice";
@@ -48,6 +49,13 @@ export interface ChooserPlan {
   lifetimeLabel: string;
   /** A quieter button: the plan the app is on already. */
   quiet: boolean;
+  /**
+   * 298 The app's plan when Stripe or PayPal renews it (or did, until the
+   * client cancelled): for that period and that way to pay there's nothing to
+   * pay, only what comes next, or the subscription to bring back (`back`: its
+   * ID). Another period or way takes its place.
+   */
+  own?: { period: PeriodKey; way: string; text: string; back: string | null } | null;
   /**
    * What the button does: pays the plan (a message to us when no way to pay
    * takes it), moves to a lower plan at the end of the period with nothing to
@@ -353,15 +361,18 @@ export function PlanChooser({
           const price = plan.prices.find((p) => p.key === period) ?? plan.prices.find((p) => p.key === start) ?? plan.prices[0] ?? null;
           const key = price ? `${plan.id}:${price.key}` : "";
           const offer = way?.offers[key] ?? null;
-          const lowered = applied?.[key];
+          // 298 What renews this plan already, for the period and the way to pay chosen.
+          const own = plan.own && price && plan.own.period === price.key && (!way || plan.own.way === way.id) ? plan.own : null;
+          const lowered = own ? undefined : applied?.[key];
           const free = Boolean(lowered?.free);
           const forLife = price?.key === "lifetime";
           // A lower plan waits for the end of the period, unless it's bought for life.
           const waits = plan.action === "atEnd" && !(forLife && offer);
           // 52 The charge line, with the coupon's when one is applied.
           const charge = free ? null : lowered ? lowered.charge : (offer?.charge ?? null);
-          // 291.4 Never with a coupon: its price is for one period.
-          const renews = Boolean(way && price && way.renews.includes(price.key) && !lowered);
+          // 291.4 298 With a coupon too: its price is the first period's, and the full one is charged after it.
+          const renews = Boolean(way && price && way.renews.includes(price.key));
+          const label = forLife ? plan.lifetimeLabel : plan.own && price ? t("license.switchTo", { what: plan.own.period === price.key ? (way?.provider ?? "") : t(PERIOD_LABEL[price.key]) }) : plan.label;
           return (
             <li
               key={plan.id}
@@ -428,7 +439,22 @@ export function PlanChooser({
                 ))}
               </ul>
               <div className="mt-auto flex flex-col gap-2.5 empty:hidden">
-                {plan.action === "none" ? null : waits ? (
+                {plan.action === "none" ? null : own ? (
+                  <div className="flex flex-col gap-2.5" data-plan-own="">
+                    <p className="m-0 flex items-start gap-2 text-[13px] leading-snug font-semibold text-ink-3">
+                      <Icon name={own.back ? "event_busy" : "sync"} size={17} className="mt-px flex-none text-ember" />
+                      <span className="min-w-0">{own.text}</span>
+                    </p>
+                    {own.back ? (
+                      <form action={resumeRenewingAction}>
+                        <input type="hidden" name="subscription" value={own.back} />
+                        <SubmitButton variant="main" className="min-h-12 w-full px-3 py-2 text-[15px] leading-snug" pendingText={t("license.bringingBack")} disabled={paying}>
+                          {t("license.bringBack")}
+                        </SubmitButton>
+                      </form>
+                    ) : null}
+                  </div>
+                ) : waits ? (
                   // 13.3 Down a plan: nothing to pay now, and no day lost.
                   <form action={scheduleDowngradeAction}>
                     <input type="hidden" name="appId" value={appId ?? ""} />
@@ -467,7 +493,7 @@ export function PlanChooser({
                       disabled={paying}
                     >
                       {free ? null : <Icon name={forLife ? "diamond" : "lock"} size={17} filled />}
-                      {free ? t("license.activateCoupon") : forLife ? plan.lifetimeLabel : plan.label}
+                      {free ? t("license.activateCoupon") : label}
                     </SubmitButton>
                     {charge ? (
                       <span data-charge-line="" className="text-[12px] leading-snug font-semibold text-ink-3">
@@ -476,7 +502,18 @@ export function PlanChooser({
                     ) : null}
                     {/* 291.4 Whether it renews on its own, beside the button that starts it. */}
                     <span className="text-[12px] leading-snug text-balance text-muted" data-renews="">
-                      {free ? t("license.couponCovers") : forLife ? t("license.noteLife") : renews ? t("license.renewsShort") : t("license.onceShort")}
+                      {free ? (
+                        t("license.couponCovers")
+                      ) : forLife ? (
+                        t("license.noteLife")
+                      ) : renews && lowered ? (
+                        // 298 Said before paying: what is charged after the coupon's period.
+                        <PerMonth message={t("license.couponRenews", { price: "{price}", unit: price.unit })} money={price.money} about={about} />
+                      ) : renews ? (
+                        t("license.renewsShort")
+                      ) : (
+                        t("license.onceShort")
+                      )}
                     </span>
                   </form>
                 ) : (
@@ -584,7 +621,7 @@ export function PlanChooser({
   );
 }
 
-/** "$83.25 a month", the amount in the client's currency. */
+/** "$83.25 a month", or 298 what is charged after a coupon's period, with the amount in the client's currency. */
 function PerMonth({ message, money, about }: { message: string; money: ChooserMoney; about: string }) {
   const parts = message.split("{price}");
   return (
