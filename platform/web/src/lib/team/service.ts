@@ -1,5 +1,6 @@
 import type { Lang } from "@/i18n/config";
 import { adminRoleOf, isBootstrapOwner } from "../admin/team";
+import { appBrand, type ClientBrand } from "../agencies/brand";
 import { appLabel } from "../app/label";
 import { activeFromStart } from "../auth/activation";
 import { newId, randomToken, sha256Hex } from "../crypto/tokens";
@@ -74,7 +75,8 @@ export async function businessFor(store: DataStore, user: Pick<User, "id">, clie
 // Invitations
 
 export interface TeamMail {
-  (to: string, values: Record<string, string>, lang: Lang): Promise<unknown>;
+  /** 297.4 `brand` is the client's white-labelled agency: whoever it invites may have no account to find it by. */
+  (to: string, values: Record<string, string>, lang: Lang, brand: ClientBrand | null): Promise<unknown>;
 }
 
 export interface TeamDeps {
@@ -113,7 +115,8 @@ async function sendInvitation(deps: TeamDeps, invitation: TeamInvitation, token:
   const link = joinLink(deps.baseUrl, token);
   const lang = (["en", "ar", "tr"].includes(invitation.lang) ? invitation.lang : "en") as Lang;
   const words = deps.words(lang);
-  await deps.mail(invitation.email, { name: invitation.name, inviter: inviter.name, business, role: words.role(invitation.role), link, expires: words.date(invitation.expiresAt) }, lang).catch((error: unknown) =>
+  const brand = await appBrand(deps.store, invitation).catch(() => null);
+  await deps.mail(invitation.email, { name: invitation.name, inviter: inviter.name, business, role: words.role(invitation.role), link, expires: words.date(invitation.expiresAt) }, lang, brand).catch((error: unknown) =>
     console.error("[mail] team invitation failed", error instanceof Error ? error.message : String(error)),
   );
   return link;

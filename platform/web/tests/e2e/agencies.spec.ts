@@ -59,13 +59,16 @@ const OUR_PRODUCTS = [
   "(?:إضافة|بلاجين|صندوق|API بتاع) Yallapp|تطبيق Yallapp من لوحة",
   "Yallapp (?:eklentisi|kutusu|uygulaması)",
 ].join("|");
-/** And one sentence: who processes the phones' notification codes, where the law asks for the company itself. */
-const OUR_SENTENCES = [setupEn, setupAr, setupTr].map((words) => words.pushYallappPrivacy);
+/**
+ * And one sentence: who processes the phones' notification codes, where the law asks for the company itself.
+ * 297.4 And one address: the email of ours a client invites to its store accounts, while no publishing account of ours has one without our name (none is saved here).
+ */
+const OUR_SENTENCES = [...[setupEn, setupAr, setupTr].map((words) => words.pushYallappPrivacy), "info@yallapp.com.tr"];
 
 /**
  * What the client reads on each page as the server sends it (its texts, what
  * its head tells the browser, and the words of its fields, pictures and
- * buttons), with our name in it:
+ * buttons), with our name, 297.4 our website or our logo in it:
  * "/dashboard/team: Sign in to Yallapp". Asked for by the signed-in page
  * itself, four at a time; a page that sends them elsewhere is read once, and
  * one that isn't for this kind of app is its "Page not found".
@@ -87,13 +90,14 @@ async function sayingYallapp(page: Page, pages: string[]): Promise<{ read: strin
           const doc = new DOMParser().parseFromString(await response.text(), "text/html");
           for (const part of doc.querySelectorAll("script, style, template")) part.remove();
           if (doc.querySelector("link[rel=manifest]")) named.push(`${at}: installs as our app`);
+          for (const picture of doc.querySelectorAll('img[src*="/brand/yallapp"]')) named.push(`${at}: ${picture.getAttribute("src")}`);
           const texts = [doc.title, ...[...doc.querySelectorAll("meta[content]")].map((meta) => meta.getAttribute("content") ?? "")];
           const walk = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
           while (walk.nextNode()) texts.push(walk.currentNode.nodeValue ?? "");
           for (const part of doc.querySelectorAll("[alt], [title], [placeholder], [aria-label], [value]")) {
             for (const name of ["alt", "title", "placeholder", "aria-label", "value"]) texts.push(part.getAttribute(name) ?? "");
           }
-          for (const text of texts.map((all) => all.trim())) if (/Yallapp/.test(text.replace(new RegExp(ours, "g"), "")) && !sentences.includes(text)) named.push(`${at}: ${text}`);
+          for (const text of texts.map((all) => all.trim())) if (/Yallapp|yallapp\.com\.tr/.test(text.replace(new RegExp(ours, "g"), "")) && !sentences.includes(text)) named.push(`${at}: ${text}`);
         }
         return next();
       };
@@ -578,6 +582,18 @@ test("92.14 at its agency's address the client sets its password and works on it
   await expect(client.locator("iframe[data-testid=app-preview]")).toHaveAttribute("src", /^\/preview-app\/index\.html\?token=p1\./);
   expect((await config).status()).toBe(200);
   await expect(client.frameLocator("iframe[data-testid=app-preview]").locator("flutter-view, flt-glass-pane").first()).toBeAttached();
+  // 297.4 Its link for the team and its QR code for a phone are at the agency's address too (its domain, live since 92.9).
+  const preview = new RegExp(`^https://apps-${suffix}\\.nile\\.test/preview-app/index\\.html\\?token=p1\\.`);
+  await expect(client.locator("[data-preview-share] input")).toHaveValue(preview);
+  await expect(client.locator("[data-qr]").first()).toHaveAttribute("data-qr", preview);
+  // And the icons a browser asks for by itself are the agency's here, a picture each; ours at our address.
+  for (const icon of ["/favicon.ico", "/apple-touch-icon.png"]) {
+    const [here, atOurs] = await Promise.all([client.request.get(icon), own.request.get(icon)]);
+    expect(here.headers()["content-type"], icon).toBe("image/png");
+    expect((await here.body()).subarray(1, 4).toString(), icon).toBe("PNG");
+    expect(atOurs.status(), icon).toBe(200);
+    expect((await here.body()).equals(await atOurs.body()), icon).toBe(false);
+  }
 
   // "Help with this page" and every "message us" reach the agency; no link to our guides, our prices, our policies or our number.
   const toUs = /^\/(?:ar\/|tr\/)?(?:docs|guides|developers|pricing|contact|privacy|refund|terms|designers?)\b|yallapp\.com\.tr|wa\.me\/(?!201001112222\b)/;
@@ -601,6 +617,7 @@ test("92.14 at its agency's address the client sets its password and works on it
     await expect(client.getByRole("heading", { level: 1, name: "This page isn't here" }), path).toBeVisible();
     await expect(client, path).toHaveTitle(/Nile Apps/);
     expect(await client.locator("body").innerText(), path).not.toMatch(/yallapp/i);
+    await expect(client.locator('img[src*="/brand/yallapp"]'), path).toHaveCount(0);
   }
   // Our website isn't at this address, nor anything below signing in: signed in, they lead back to the dashboard.
   for (const path of ["/docs/google-play", "/sign-in/nope", "/pending/nope", "/ar/dashboard/nope"]) {

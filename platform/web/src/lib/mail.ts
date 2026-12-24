@@ -45,7 +45,8 @@ export async function sendMail(input: Mail, options: { fromName?: string; brand?
     text: input.text.replaceAll(WHATSAPP_PLACEHOLDER, numbers),
     html: input.html?.replaceAll(WHATSAPP_PLACEHOLDER, numbers),
   };
-  const mail = brand ? rebrandMail(dressMail(filled, mailBrandOf(brand)), brand, appUrl()) : dressMail(filled, yallappBrand(appUrl()));
+  // 297.4 The agency's words and links first: the line an inbox shows under the subject is the text's start, and half a link of ours in it could not be moved any more.
+  const mail = brand ? dressMail(rebrandMail(filled, brand, appUrl()), mailBrandOf(brand)) : dressMail(filled, yallappBrand(appUrl()));
   // Its name on the sender, and the answers to its own address.
   const fromName = brand ? brand.name : options.fromName;
   if (brand?.supportEmail && !mail.replyTo) mail.replyTo = brand.supportEmail;

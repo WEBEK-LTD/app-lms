@@ -11,7 +11,7 @@ import { mailDelivered, sendMail } from "../mail";
 import { platformSetting } from "../settings/platform";
 import { appMailTarget, mailerWithFallback, recordOwnMailFailure, sendThroughServer, type MailAttachment, type MailMessage } from "./app-mail";
 import { appLogoUrl } from "../assets";
-import { agencyMailWords, clientBrand, clientOfRecipient, type ClientBrand } from "../agencies/brand";
+import { agencyMailWords, brandForRecipient, clientOfRecipient, type ClientBrand } from "../agencies/brand";
 import { agencyMailTarget, agencyThenPlatformMailer, messagingAgency } from "../agencies/messaging";
 import { dressMail } from "./premium-mail";
 import { emailTemplate, renderTemplate, type EmailTemplateKey, type RenderedEmail, type TemplateText, type TemplateValue } from "./templates";
@@ -54,7 +54,7 @@ export async function renderEmail(
   const contact = (await platformSetting(store, "contact"))?.value ?? DEFAULT_CONTACT;
   const chosen = text ? { ...text, lang } : await templateText(store, key, lang);
   const local = Object.fromEntries(Object.entries(values).map(([name, value]) => [name, typeof value === "string" ? relocalizeDate(chosen.lang, value) : value]));
-  const agency = brand ? agencyMailWords(chosen.body, brand) : null;
+  const agency = brand ? agencyMailWords(chosen.body, brand, chosen.lang) : null;
   return renderTemplate({ ...chosen, ...(agency ? { body: agency.body } : {}) }, { ...contactValues(contact, chosen.lang, country), ...agency?.values, ...local }, chosen.lang);
 }
 
@@ -75,18 +75,19 @@ export function contactValues(contact: ContactSetting, lang: Lang, country: stri
  * the email goes to one of that app's users: through the app's own email
  * server when its owner set one (Yallapp's server steps in once when it
  * fails), else from Yallapp's address with the app's name. Emails to owners
- * and the team leave `app` out.
+ * and the team leave `app` out. 297.4 `brand` is for one about someone else's
+ * account (an invitation to a client's team): that account's agency.
  */
 export async function sendTemplate(
   key: EmailTemplateKey,
   to: string,
   values: Record<string, TemplateValue>,
-  options: { app?: App; lang?: Lang; attachments?: MailAttachment[] } = {},
+  options: { app?: App; lang?: Lang; attachments?: MailAttachment[]; brand?: ClientBrand | null } = {},
 ): Promise<RenderedEmail> {
   const store = await getStore();
   const client = options.app ? null : await clientOfRecipient(store, to).catch(() => null);
   // 292.9 A white-labelled agency's client: the agency's signature and help here; its name, logo and colour in sendMail.
-  const brand = await clientBrand(store, client).catch(() => null);
+  const brand = options.app ? null : (options.brand ?? (await brandForRecipient(store, to, client).catch(() => null)));
   const email = await renderEmail(store, key, values, undefined, options.lang, brand, accountCountry(client));
   // 71 A receipt's PDF goes with the payment emails.
   const attachments = options.attachments?.length ? { attachments: options.attachments } : {};

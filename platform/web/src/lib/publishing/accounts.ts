@@ -1,3 +1,4 @@
+import { appBrand } from "../agencies/brand";
 import type { DataStore } from "../data/store";
 import type { App, PublishingAccount, PublishingAccountsSetting } from "../data/types";
 import { newId } from "../crypto/tokens";
@@ -111,7 +112,10 @@ export async function publishingEmailFor(deps: AccountDeps, app: Pick<App, "id">
   const current = accounts.find((a) => a.id === appAccountId(fresh));
   if (current) return { email: current.email, account: current };
   if (deps.assign === false || accounts.length === 0) return fallback();
-  const pick = pickAccount(accounts, accountCounts(await store.listApps()));
+  const counts = accountCounts(await store.listApps());
+  // 297.4 A white-labelled agency's client reads this address in its steps: one that doesn't say Yallapp, while one has room.
+  const unnamed = (await appBrand(store, fresh)) ? accounts.filter((a) => !/yallapp/i.test(a.email)) : [];
+  const pick = pickAccount(unnamed, counts) ?? pickAccount(accounts, counts);
   if (!pick) {
     // Every account is full: one alert for the team, and the team email meanwhile.
     await raiseAlert(

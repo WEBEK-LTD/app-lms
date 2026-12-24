@@ -34,7 +34,7 @@ export default async function PublishingAccountsPage() {
       <Section
         id="h-publishing-accounts"
         title="Publishing accounts"
-        text="Each app's owner sees one of these emails on their Publishing page and invites it as admin to Google Play Console and App Store Connect. A new app goes to the active account with the fewest apps, under its limit, and stays on it; move an app on the Publishing page. Every notice about an app's publishing goes to its account and to the publishing team email."
+        text="Each app's owner sees one of these emails on their Publishing page and invites it as admin to Google Play Console and App Store Connect. A new app goes to the active account with the fewest apps, under its limit, and stays on it; move an app on the Publishing page. The client of a white-labelled agency reads it too, so their app goes first to an account whose email doesn't say Yallapp. Every notice about an app's publishing goes to its account and to the publishing team email."
       >
         <p className="m-0 text-sm text-muted" data-next-account="">
           {accounts.length === 0

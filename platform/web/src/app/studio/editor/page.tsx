@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { publicBase } from "@/lib/agencies/brand";
+import { currentBrand } from "@/lib/agencies/current";
 import { assetUrl } from "@/lib/assets";
 import { requireClient } from "@/lib/auth/session";
 import { currentPlanId } from "@/lib/billing/plan-change";
@@ -81,6 +83,8 @@ export default async function StudioEditorPage({ searchParams }: PageProps<"/stu
   const demo = ownDemo ?? studioDemoOf({ type: app.appType, vertical: app.vertical ?? null });
   const sources = plan ? allowedSources(app, plan) : itemSourcesFor(app);
   const query = await searchParams;
+  // 297.4 The preview's links, for the phone and the team: at a white-labelled agency's address for its clients.
+  const previewBase = publicBase(await currentBrand(), appUrl());
   // 108.2 The project's own fonts, with their files: a design exported takes the ones it uses.
   const ownFonts = await Promise.all(
     (await store.listOwnFonts(app.id)).map(async (font) => ({
@@ -115,8 +119,8 @@ export default async function StudioEditorPage({ searchParams }: PageProps<"/stu
       previewHref={app.backend === "hosted" ? "/studio/project/preview?pages=draft" : "/studio/project/preview"}
       // 132.61 The same preview on the phone, by its QR code (the link lasts an hour, as on the Preview page).
       // 132.71 And a week-long link of the same preview for the team.
-      shareUrl={`${appUrl()}${previewAppPath(createPreviewToken({ appId: app.id, draft: draftPreviewSupported(app) }, previewKey(signingSecret()), now, 7 * 86_400))}`}
-      phoneQr={<QrCode value={`${appUrl()}${previewAppPath(createPreviewToken({ appId: app.id, draft: draftPreviewSupported(app) }, previewKey(signingSecret()), now))}`} label={t("preview.qr", { app: app.appName ?? t("setup.yourApp") })} size={168} />}
+      shareUrl={`${previewBase}${previewAppPath(createPreviewToken({ appId: app.id, draft: draftPreviewSupported(app) }, previewKey(signingSecret()), now, 7 * 86_400))}`}
+      phoneQr={<QrCode value={`${previewBase}${previewAppPath(createPreviewToken({ appId: app.id, draft: draftPreviewSupported(app) }, previewKey(signingSecret()), now))}`} label={t("preview.qr", { app: app.appName ?? t("setup.yourApp") })} size={168} />}
       fontCount={FREE_FONT_COUNT}
       startSlug={typeof query.page === "string" ? query.page : null}
       // 174.5 A jump from What's missing to the element still to write, and the store's facts its placeholders stand for.

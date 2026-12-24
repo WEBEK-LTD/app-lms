@@ -1,6 +1,8 @@
 import { generateKeyPairSync } from "node:crypto";
 import { describe, expect, it } from "vitest";
+import { addAgencyClient } from "@/lib/agencies/service";
 import { newApp, queueBuild } from "@/lib/app/setup";
+import { registerClient } from "@/lib/auth/accounts";
 import { APP_RELEASE_BUILDS_PER_HOUR, appReleaseOf, behindAppRelease, CLIENT_APP_RELEASE, runAppReleaseBuilds } from "@/lib/builds/app-release";
 import { buildChanges } from "@/lib/builds/auto";
 import { applyPipelineStatus, buildSummary, pipelineStatusSchema } from "@/lib/builds/pipeline";
@@ -455,6 +457,29 @@ describe("138.6 the publishing accounts", () => {
     expect((await publishingEmailFor(deps, one)).email).toBe("publishing-b@yallapp.test");
     // Notices go to the app's account and the team.
     expect(await noticeEmailsFor(deps, one)).toEqual(["publishing-b@yallapp.test", "publishing-team@yallapp.test"]);
+  });
+
+  it("297.4 gives a white-labelled agency's client an account whose email doesn't say Yallapp, while one has room", async () => {
+    const accounts = [{ ...ACCOUNTS[0]!, limit: 5 }, { ...newAccount("store-team@mail.test", NOW), id: "acc-n", limit: 2 }];
+    const given = async (whose: "white label" | "agency" | "ours") => {
+      const { store, deps } = await pool(accounts);
+      const { client: own } = await registerClient(store, { name: "Nile Studio", email: "boss@studio.test", whatsapp: "+905446731942", siteUrl: "", password: null }, NOW);
+      const agency = (await store.createAgency({ clientId: own.id, name: "Nile Studio", status: "active", tier: whose === "white label" ? "tier_2" : "tier_1", discountBp: null, noContact: false }, NOW))!;
+      await store.updateAgency(agency.id, { brand: { name: "Nile Apps", logoAssetId: null, colour: "#0A7C66", supportWhatsapp: "201001112222", supportEmail: null } }, NOW);
+      const who = { name: "Cairo Café", email: "cafe@cairo.test", whatsapp: "+201001234567", siteUrl: "" };
+      const { client } = whose === "ours" ? await registerClient(store, { ...who, password: null }, NOW) : await addAgencyClient(store, agency, who, NOW);
+      const emails: string[] = [];
+      for (const i of [1, 2, 3]) {
+        const app = completeApp(client.id, { id: `20000000-0000-4000-8000-00000000000${i}` });
+        await store.createApp(app);
+        emails.push((await publishingEmailFor(deps, app)).email);
+      }
+      return emails;
+    };
+    // The one without our name as long as it has room, then ours: the publishing team still has to get in.
+    expect(await given("white label")).toEqual(["store-team@mail.test", "store-team@mail.test", "publishing-a@yallapp.test"]);
+    // Everyone else: the account with the fewest apps, as before.
+    for (const whose of ["agency", "ours"] as const) expect(await given(whose), whose).toEqual(["publishing-a@yallapp.test", "store-team@mail.test", "publishing-a@yallapp.test"]);
   });
 
   it("falls back to the team email and opens one alert when every account is full", async () => {
