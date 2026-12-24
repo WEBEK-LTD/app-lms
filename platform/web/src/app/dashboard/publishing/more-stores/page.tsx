@@ -8,7 +8,7 @@ import { requireClient } from "@/lib/auth/session";
 import { XIAOMI_DEFAULT_RELEASE_NOTES, XIAOMI_RELEASE_NOTES_MAX } from "@/lib/publishing/more-stores";
 import { GalaxyStoreForm, HuaweiForm, XiaomiForm } from "./forms";
 import { dashboardText } from "@/lib/dashboard-lang";
-import { localePath } from "@/i18n/paths";
+import { ourPages } from "@/lib/agencies/current";
 import { richText } from "@/i18n/rich";
 import { PublishingTabs } from "../tabs";
 
@@ -29,6 +29,7 @@ export default async function MoreStoresPage() {
   if (!app) redirect("/dashboard/app-type");
   const keys = hasStoreKeys(app);
   const { t, k, lang } = await dashboardText();
+  const galaxyGuide = (await ourPages(lang))("/docs/galaxy-store");
   const builds = { link: (chunk: string) => <Link href="/dashboard/builds">{chunk}</Link> };
   const external = (href: string) => ({
     link: (chunk: string) => (
@@ -58,9 +59,11 @@ export default async function MoreStoresPage() {
           <li>{richText(t("stores.galaxyStep2"), builds)}</li>
           <li>{t("stores.galaxyStep3")}</li>
         </ol>
-        <p className="m-0 text-sm">
-          <Link href={localePath(lang, "/docs/galaxy-store")}>{t("stores.galaxyGuide")}</Link>
-        </p>
+        {galaxyGuide ? (
+          <p className="m-0 text-sm">
+            <Link href={galaxyGuide}>{t("stores.galaxyGuide")}</Link>
+          </p>
+        ) : null}
         <GalaxyStoreForm
           saved={keys.galaxy ? { contentId: app.galaxyContentId ?? "", serviceAccountId: app.galaxyServiceAccountId ?? "" } : null}
         />

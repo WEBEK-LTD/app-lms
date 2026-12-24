@@ -8,6 +8,7 @@ import { formatMessage, messagesFor } from "@/i18n";
 import type { DashKey } from "@/i18n/dashboard";
 import { richText } from "@/i18n/rich";
 import { dashboardText, type DashboardText } from "@/lib/dashboard-lang";
+import { currentBrand } from "@/lib/agencies/current";
 import { getStore } from "@/lib/data";
 import type { DataStore } from "@/lib/data/store";
 import { demoAppOfType } from "@/lib/demo/apps";
@@ -239,7 +240,9 @@ function TemplateChooser({ text, demo, chosen, adding }: { text: DashboardText; 
 }
 
 /** The demo's download, as /demo offers it: the QR code, the Android download, and the number and code to sign in. */
-function TryOnPhone({ text, demo, ready }: { text: DashboardText; demo: DemoId; ready: boolean }) {
+async function TryOnPhone({ text, demo, ready }: { text: DashboardText; demo: DemoId; ready: boolean }) {
+  // 92.14 Our own demo app, downloaded from our website: not for a white-labelled agency's client (the phone above runs it live).
+  if (await currentBrand()) return null;
   const { t, lang } = text;
   const m = messagesFor(lang).demo;
   const slug = slugOf(demo);

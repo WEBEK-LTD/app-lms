@@ -5,10 +5,12 @@ import { localePath } from "@/i18n/paths";
 import { DELETION_WAIT_DAYS, deletionRefusal, MESSAGES, runningPlans } from "@/lib/account/deletion";
 import { deletionDueAt } from "@/lib/account/purge";
 import type { ClientContext } from "@/lib/auth/session";
-import { getContact } from "@/lib/contact";
+import { ourPages, supportContact } from "@/lib/agencies/current";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import { AccountDeletionForm } from "./account-deletion-form";
+import { pagesText } from "./pages-text";
+import { RefundText } from "./refund-text";
 import { SubmitButton } from "./form";
 import { Icon } from "./icon";
 import { Notice } from "./ui";
@@ -23,7 +25,7 @@ import { KitFold, KitSettingRow } from "./studio-page";
  */
 export async function AccountDeletion({ context, from, done, phones, look = "card" }: { context: ClientContext; from: "account" | "pending"; done: string | null; phones: number; look?: "card" | "row" }) {
   const { t, k, date, lang } = await dashboardText();
-  const [open, contact] = await Promise.all([(await getStore()).getOpenAccountDeletionRequest(context.client.id), getContact()]);
+  const [open, support, ours] = await Promise.all([(await getStore()).getOpenAccountDeletionRequest(context.client.id), supportContact(), ourPages(lang)]);
   const refusal = deletionRefusal(context);
   const plans = runningPlans(context, new Date()).length;
   const link = (href: string) =>
@@ -75,14 +77,18 @@ export async function AccountDeletion({ context, from, done, phones, look = "car
           <li>{t("account.teamAccess")}</li>
           <li>{t("account.stores")}</li>
           {from === "account" ? <li>{richText(t("account.keepFiles"), { builds: link("/dashboard/builds") })}</li> : null}
-          {plans ? <li data-plans={plans}>{richText(t("account.plans", { count: plans }), { refund: link(localePath(lang, "/refund")) })}</li> : null}
-          <li>{richText(t("account.kept"), { privacy: link(localePath(lang, "/privacy")) })}</li>
+          {plans ? (
+            <li data-plans={plans}>
+              <RefundText text={t("account.plans", { count: plans })} />
+            </li>
+          ) : null}
+          <li>{pagesText(t("account.kept"), { privacy: ours("/privacy") }, { className: "font-semibold" })}</li>
         </ul>
         <p className="m-0 text-[15px] text-ink-3">{t("account.when", { days: DELETION_WAIT_DAYS })}</p>
       </div>
       <AccountDeletionForm from={from} email={context.user.email} />
       <p className="m-0 text-sm text-muted">
-        {richText(t("account.forgot", { email: contact.email }), { reset: link(localePath(lang, "/forgot-password")) })}
+        {richText(support.email ? t("account.forgot", { email: support.email }) : t("account.forgotReset"), { reset: link(localePath(lang, "/forgot-password")) })}
       </p>
     </>
   );

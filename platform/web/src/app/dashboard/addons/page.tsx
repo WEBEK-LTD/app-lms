@@ -22,7 +22,7 @@ import { addonBillings, addonsOf, addonText } from "@/lib/addons/catalog";
 import { addonRefusal, addonRenewable, addonRetired, addonRunning } from "@/lib/addons/rules";
 import type { AddonBilling, AddonDef, AppAddon } from "@/lib/addons/types";
 import { addonsPath, licensePath } from "@/lib/studio/section";
-import { getVisitorContact } from "@/lib/contact";
+import { supportContact } from "@/lib/agencies/current";
 import { AddonBuyForm, type AddonChoice } from "./buy-form";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -42,8 +42,8 @@ const TASK_KEY = { new: "addons.taskNew", in_progress: "addons.taskInProgress", 
  * renewal on the Plan page).
  */
 export default async function AddonsPage({ searchParams }: PageProps<"/dashboard/addons">) {
-  const contact = await getVisitorContact();
   const { app, client, license, user } = await requireClient("billing");
+  const support = await supportContact();
   const text = await dashboardText();
   const { t, lang } = text;
   const query = await searchParams;
@@ -275,7 +275,7 @@ export default async function AddonsPage({ searchParams }: PageProps<"/dashboard
                         {t("addons.choose")}
                       </Link>
                     ) : (
-                      <a href={contact.whatsappUrl} className={kit.row}>
+                      <a href={support.url} className={kit.row}>
                         {t("license.askWhatsapp")}
                       </a>
                     )

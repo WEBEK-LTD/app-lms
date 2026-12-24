@@ -76,6 +76,11 @@ describe("70 TOTP codes (RFC 6238)", () => {
     expect(uri.host).toBe("totp");
     expect(decodeURIComponent(uri.pathname)).toBe("/Yallapp:ada+test@academy.test");
     expect(Object.fromEntries(uri.searchParams)).toEqual({ secret: "JBSWY3DPEHPK3PXP", issuer: "Yallapp", algorithm: "SHA1", digits: "6", period: "30" });
+    // 92.14 A white-labelled agency's name for its clients, as authenticator apps read it: no colon, a space as %20.
+    expect(otpauthUri("JBSWY3DPEHPK3PXP", "ada@academy.test", "Nile Apps: Cairo")).toBe(
+      "otpauth://totp/Nile%20Apps%20Cairo:ada%40academy.test?secret=JBSWY3DPEHPK3PXP&issuer=Nile%20Apps%20Cairo&algorithm=SHA1&digits=6&period=30",
+    );
+    expect(new URL(otpauthUri("JBSWY3DPEHPK3PXP", "ada@academy.test", "نايل أبس")).searchParams.get("issuer")).toBe("نايل أبس");
     const codes = newRecoveryCodes();
     expect(codes).toHaveLength(10);
     expect(new Set(codes).size).toBe(10);

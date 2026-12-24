@@ -89,11 +89,17 @@ export function matchTotp(secret: string, code: string, now: Date): number | nul
   return found;
 }
 
-/** The address authenticator apps read from the QR code. */
+/**
+ * The address authenticator apps read from the QR code. `issuer` is the name
+ * the app lists the code under: ours, 92.14 or a white-labelled agency's for
+ * its clients. It can't hold a colon (that ends it in the label), and a space
+ * is written %20: some of these apps show a "+" as it is.
+ */
 export function otpauthUri(secret: string, account: string, issuer = "Yallapp"): string {
-  const label = `${encodeURIComponent(issuer)}:${encodeURIComponent(account)}`;
-  const query = new URLSearchParams({ secret, issuer, algorithm: "SHA1", digits: String(TOTP_DIGITS), period: String(TOTP_PERIOD_SECONDS) });
-  return `otpauth://totp/${label}?${query.toString()}`;
+  const name = issuer.replace(/:/g, " ").replace(/\s+/g, " ").trim();
+  const label = `${encodeURIComponent(name)}:${encodeURIComponent(account)}`;
+  const query = new URLSearchParams({ secret, issuer: name, algorithm: "SHA1", digits: String(TOTP_DIGITS), period: String(TOTP_PERIOD_SECONDS) });
+  return `otpauth://totp/${label}?${query.toString().replace(/\+/g, "%20")}`;
 }
 
 /** The secret in groups of four, easier to type by hand. */

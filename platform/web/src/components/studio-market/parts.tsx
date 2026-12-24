@@ -122,8 +122,8 @@ export function Board({ children, className = "", style }: { children: React.Rea
  * pool in dark. Lifts and tilts its phone on hover; "View template" fades in.
  */
 /** `base`: where a card opens its template (106.13: the website's /templates, in its language). */
-/** `designerBase`: where the designer's name goes (106.14: their public page /designers/<slug>, in the website's language). */
-export function TemplateCardView({ card, rank, phone = 170, height, pool, base = "/studio/market/t", designerBase = "/designers" }: { card: TemplateCard; rank?: number; phone?: number; height?: number; pool?: string; base?: string; designerBase?: string }) {
+/** `designerBase`: where the designer's name goes (106.14: their public page /designers/<slug>, in the website's language); 92.14 null leaves the name without a link. */
+export function TemplateCardView({ card, rank, phone = 170, height, pool, base = "/studio/market/t", designerBase = "/designers" }: { card: TemplateCard; rank?: number; phone?: number; height?: number; pool?: string; base?: string; designerBase?: string | null }) {
   const t = useDashT();
   const known = useKnownText();
   const kind = card.kinds[0];
@@ -165,7 +165,7 @@ export function TemplateCardView({ card, rank, phone = 170, height, pool, base =
         </div>
         <span className="mk-card-by">
           <DesignerAvatar designer={card.designer} />
-          {card.designer.page ? (
+          {card.designer.page && designerBase ? (
             <Link href={`${designerBase}/${card.designer.slug}`} dir="auto" data-designer-link={card.designer.slug} className="relative z-[1] truncate text-inherit underline-offset-2 hover:text-[var(--mk-ink)] hover:underline">
               {card.designer.name}
             </Link>

@@ -6,8 +6,8 @@ import { removeMoreStoreKeyAction, saveGalaxyStoreAction, saveHuaweiAction, save
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { initialFormState, type FormState } from "@/lib/forms";
-import { useDashLang, useDashT } from "@/components/dashboard-i18n";
-import { localePath } from "@/i18n/paths";
+import { useDashT } from "@/components/dashboard-i18n";
+import { useOurPages } from "@/components/our-pages";
 import { richText } from "@/i18n/rich";
 
 /** 35, 36, 42 The forms of the "More Android stores" page. */
@@ -125,7 +125,7 @@ export function HuaweiForm({
   saved: { appId: string | null; agconnect: boolean; push: boolean; clientId: string | null };
 }) {
   const t = useDashT();
-  const lang = useDashLang();
+  const guide = useOurPages()("/docs/huawei-appgallery");
   const [state, action] = useActionState(saveHuaweiAction, initialFormState);
   const e = state.errors ?? {};
   const muted = { muted: (chunk: string) => <span className="font-normal text-muted">{chunk}</span> };
@@ -199,9 +199,11 @@ export function HuaweiForm({
 
       <div className="flex flex-wrap items-center gap-3">
         <SubmitButton className="h-10">{t("stores.saveHuawei")}</SubmitButton>
-        <Link href={localePath(lang, "/docs/huawei-appgallery")} className="text-sm font-semibold">
-          {t("stores.howAppGallery")}
-        </Link>
+        {guide ? (
+          <Link href={guide} className="text-sm font-semibold">
+            {t("stores.howAppGallery")}
+          </Link>
+        ) : null}
       </div>
     </form>
   );
@@ -216,7 +218,7 @@ export function XiaomiForm({
   notes: { current: string; fallback: string; max: number };
 }) {
   const t = useDashT();
-  const lang = useDashLang();
+  const guide = useOurPages()("/docs/xiaomi-getapps");
   const [state, action] = useActionState(saveXiaomiAction, initialFormState);
   const e = state.errors ?? {};
   return (
@@ -277,9 +279,11 @@ export function XiaomiForm({
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <SubmitButton className="h-10">{t("stores.saveXiaomi")}</SubmitButton>
-          <Link href={localePath(lang, "/docs/xiaomi-getapps")} className="text-sm font-semibold">
-            {t("stores.howXiaomi")}
-          </Link>
+          {guide ? (
+            <Link href={guide} className="text-sm font-semibold">
+              {t("stores.howXiaomi")}
+            </Link>
+          ) : null}
         </div>
       </fieldset>
     </form>

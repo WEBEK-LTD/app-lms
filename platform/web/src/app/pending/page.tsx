@@ -22,7 +22,8 @@ import { encryptionKey } from "@/lib/env";
 import { getPlans, yallappPlanAccount } from "@/lib/settings/platform";
 import { priceView } from "@/lib/billing/display";
 import { PROVIDER_NAME } from "@/lib/payments/provider";
-import { getVisitorContact } from "@/lib/contact";
+import { currentBrand, supportContact } from "@/lib/agencies/current";
+import { askWith } from "@/lib/agencies/support";
 import { appLabel } from "@/lib/app/label";
 import { WhatsAppMark } from "@/components/brand-marks";
 import { AccountDeletion } from "@/components/account-deletion";
@@ -33,7 +34,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** 56 In the dashboard's language: the signed-in person's choice, else the language cookie, else English. */
 export default async function PendingPage({ searchParams }: PageProps<"/pending">) {
-  const contact = await getVisitorContact();
   const user = await getCurrentUser();
   if (!user) redirect(await signInPath());
   // 132.110 Our team in a client's account sets it up from the dashboard, whatever its state; outside one, the admin says why.
@@ -42,6 +42,8 @@ export default async function PendingPage({ searchParams }: PageProps<"/pending"
   const { t, k, lang, dir } = text;
   const signOut = t("nav.signOut");
   const context = await getClientContext();
+  // 92.14 Our team, or the client's white-labelled agency.
+  const support = await supportContact();
   if (!context) {
     // A user without a client profile (for example a former super admin): nowhere else to send them.
     return (
@@ -52,7 +54,7 @@ export default async function PendingPage({ searchParams }: PageProps<"/pending"
             <h1 className="m-0 text-[28px] font-extrabold tracking-[-0.5px]">{t("overview.noProfile")}</h1>
             <p className="m-0 text-base leading-relaxed text-ink-4">{t("overview.noProfileText")}</p>
             <div className="flex flex-wrap gap-3">
-              <a href={contact.whatsappUrl} className={`${btn.primary} h-[50px] flex-[1_1_220px]`}>
+              <a href={support.url} className={`${btn.primary} h-[50px] flex-[1_1_220px]`}>
                 <WhatsAppMark size={20} />
                 {t("overview.messageWhatsapp")}
               </a>
@@ -76,9 +78,11 @@ export default async function PendingPage({ searchParams }: PageProps<"/pending"
   // 60 Only the owner pays; someone on their team sees the state.
   const yallappAccount = suspended || !contextCan(context, "billing") ? null : await yallappPlanAccount(store, encryptionKey(), context.user);
   const payable = yallappAccount ? cardPlanOptions(await getPlans(store), await getSwitches(store), yallappAccount.provider, await priceView(store, context.client)) : [];
-  const whatsapp = `${contact.whatsappUrl}?text=${encodeURIComponent(
+  const ask = askWith(
+    support,
     suspended ? t("overview.whatsappSuspended", { email: user.email }) : t("overview.whatsappConfirm", { email: user.email }),
-  )}`;
+    `${suspended ? t("overview.stateSuspended") : t("overview.pendingTitle")} · ${user.email}`,
+  );
 
   return (
     <DashboardI18n lang={lang} messages={dashboardMessages(lang)} knownEnglish={lang === "en" ? {} : knownEnglish()}>
@@ -86,6 +90,7 @@ export default async function PendingPage({ searchParams }: PageProps<"/pending"
       <AuthShell
         footer={false}
         lang={lang}
+        brand={await currentBrand()}
         aside={
           <span lang={lang} dir={dir} className="flex flex-wrap items-center gap-1 text-sm text-muted">
             <span className="break-all" dir="ltr">
@@ -158,8 +163,8 @@ export default async function PendingPage({ searchParams }: PageProps<"/pending"
             ) : null}
 
             <div className="flex flex-wrap gap-3">
-              <a href={whatsapp} className={`${btn.primary} h-[50px] flex-[1_1_220px] text-base`}>
-                <WhatsAppMark size={20} />
+              <a href={ask} className={`${btn.primary} h-[50px] flex-[1_1_220px] text-base`}>
+                {support.by === "email" ? <Icon name="mail" size={20} /> : <WhatsAppMark size={20} />}
                 {t("overview.messageWhatsapp")}
               </a>
               {/* The page is dynamic, so going to it again reads the account's state from the server. */}

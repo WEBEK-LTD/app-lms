@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { KitCallout, KitFold, KitGroup, KitHeader, KitPage, KitSection, KitSettingRow, KitSettings, KitStatus, kit } from "@/components/studio-page";
-import { localePath } from "@/i18n/paths";
 import { richText } from "@/i18n/rich";
 import { dashboardText, type DashboardText } from "@/lib/dashboard-lang";
 import { requireClient } from "@/lib/auth/session";
@@ -18,14 +17,12 @@ import { chosenEmailSignIn, chosenSignInMethods, emailSignInNote, emailSignInPos
 import { signedInPath } from "@/lib/app/api-check";
 import { jwksUrl, tokenIssuer, yallappSignsIn } from "@/lib/hosted/app-auth";
 import { hostedApiUrl } from "@/lib/hosted/urls";
+import { ourPages } from "@/lib/agencies/current";
 import { AppMailForms, AppSignInForm, AppWhatsappForms, DeveloperTokens, ResendWebhookForm, SignInMethodsForm, SignInProviderForm, StudioSignInForm } from "./forms";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await dashboardText()).t("signin.title") };
 }
-
-const GUIDE_DOC = "/docs/my-own-api";
-const GUIDE_SIGN_IN = "#the-sign-in-flow-simply";
 
 /** 19 What an own API's /config said at the last API check, in words. */
 function advertised(signIn: NonNullable<NonNullable<App["hostedSettings"]>["apiSignIn"]>, { t }: DashboardText): string[] {
@@ -55,8 +52,9 @@ function ProviderSection({ app, text }: { app: App; text: DashboardText }) {
 }
 
 /** 34 For the developer of the own API: the keys, the claims to check, a test token. */
-function DeveloperSection({ app, webhooks, text }: { app: App; webhooks: ApiWebhook[]; text: DashboardText }) {
+async function DeveloperSection({ app, webhooks, text }: { app: App; webhooks: ApiWebhook[]; text: DashboardText }) {
   const { t, k, lang } = text;
+  const guide = (await ourPages(lang))("/docs/my-own-api#account-deletion-notices");
   const path = signedInPath(app.appType);
   return (
     <KitSection titleId="h-developer" title={t("signin.forDeveloper")}>
@@ -92,17 +90,20 @@ function DeveloperSection({ app, webhooks, text }: { app: App; webhooks: ApiWebh
             ))}
           </ul>
         )}
-        <Link href={localePath(lang, "/docs/my-own-api") + "#account-deletion-notices"} className="text-sm font-semibold underline">
-          {t("signin.checkNotice")}
-        </Link>
+        {guide ? (
+          <Link href={guide} className="text-sm font-semibold underline">
+            {t("signin.checkNotice")}
+          </Link>
+        ) : null}
       </div>
     </KitSection>
   );
 }
 
 /** 19 Own API apps: the API decides how people sign in; this shows what it said at the last check. */
-function CustomApiSignIn({ app, text }: { app: App; text: DashboardText }) {
+async function CustomApiSignIn({ app, text }: { app: App; text: DashboardText }) {
   const { t, lang } = text;
+  const guide = (await ourPages(lang))("/docs/my-own-api#the-sign-in-flow-simply");
   const config = { config: () => <code>GET /config</code> }; // i18n-ok: code
   const saved = app.hostedSettings?.apiSignIn ?? null;
   const current = saved && app.apiBaseUrl && saved.baseUrl === app.apiBaseUrl.replace(/\/+$/, "") ? saved : null;
@@ -124,9 +125,11 @@ function CustomApiSignIn({ app, text }: { app: App; text: DashboardText }) {
                 <Link href="/dashboard/setup?step=website" className={kit.row}>
                   {t("signin.checkApi")}
                 </Link>
-                <Link href={localePath(lang, GUIDE_DOC) + GUIDE_SIGN_IN} className={kit.row}>
-                  {t("signin.guideSignIn")}
-                </Link>
+                {guide ? (
+                  <Link href={guide} className={kit.row}>
+                    {t("signin.guideSignIn")}
+                  </Link>
+                ) : null}
               </>
             }
           >

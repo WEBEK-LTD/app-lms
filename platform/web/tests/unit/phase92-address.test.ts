@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { agencyAddresses, agencyForHost, brandOfRequest, readAgencyDomain, readAgencySubdomain, suggestSubdomain } from "@/lib/agencies/address";
+import { agencyPage } from "@/lib/agencies/host-pages";
 import { agencyProxyConf } from "@/lib/agencies/proxy-conf";
 import { registerClient } from "@/lib/auth/accounts";
 import { MemoryStore } from "@/lib/data/memory";
@@ -120,6 +121,40 @@ describe("92.9 our proxy at an agency's address", () => {
     const forged = await proxy(at("/", { "x-yallapp-host": "apps.nile.studio" }));
     expect(forged.headers.get("location")).toBeNull();
     expect(forged.headers.get("x-middleware-request-x-yallapp-host")).toBeNull();
+  });
+
+  // 92.14 A client's dashboard, Studio and first app there load and open these too (tests/unit/phase92-client-links.test.ts finds each one in the code).
+  const FILES = [
+    "/preview-app/index.html",
+    "/preview-app/canvaskit/canvaskit.wasm",
+    "/preview-app/assets/AssetManifest.bin",
+    "/preview-app/assets/shaders/ink_sparkle.frag",
+    "/preview-app/assets/NOTICES",
+    "/custom-apps/bedo-pro/preview/index.html",
+    "/custom-apps/bedo-pro/preview/assets/AssetManifest.bin",
+    "/m/3f0d5a52-6f0b-4a8e-9a43-2f6b8f1f0a11",
+    "/receipts/9f8e7d6c5b/pdf",
+    "/receipts/orders/3f0d5a52-1-abc",
+    "/a/3f0d5a52-6f0b-4a8e-9a43-2f6b8f1f0a11/transcript/abc123/pdf",
+    "/partner/3f0d5a52-6f0b-4a8e-9a43-2f6b8f1f0a11",
+    "/loops/meal-studio.mp4",
+    "/screens/premium-home.webp",
+    "/brand/yallapp-icon-dark-rounded.svg",
+    "/favicon.ico",
+  ];
+  const CLOSED = ["/", "/pricing", "/docs", "/docs/google-play", "/ar/docs/google-play", "/contact", "/templates", "/get", "/getting-started", "/sign-up", "/community", "/demo", "/demo/download/sofra", "/preview-app", "/custom-apps/bedo-pro", "/m", "/receipts", "/a", "/partner", "/privacy", "/designers/x", "/admin"];
+
+  it("lets through what those pages load and open, and nothing more of our site", async () => {
+    vi.stubEnv("TRUSTED_PROXY_SECRET", SECRET);
+    expect(FILES.filter((path) => agencyHostRedirect(path) !== null)).toEqual([]);
+    expect(CLOSED.filter((path) => agencyHostRedirect(path) === null)).toEqual([]);
+    const preview = await proxy(at("/preview-app/index.html?token=p1", agencyHeaders));
+    expect(preview.headers.get("location")).toBeNull();
+    // In a frame of the dashboard with its own scripts, as at our address: the pages' policy would stop both.
+    expect(preview.headers.get("content-security-policy")).toBeNull();
+    expect((await proxy(at("/dashboard/preview", agencyHeaders))).headers.get("content-security-policy")).toContain("frame-ancestors 'none'");
+    // Our emails' links to these stay at our address, as before.
+    expect(FILES.filter(agencyPage)).toEqual([]);
   });
 
   it("writes the proxy's file for a domain, without the secret, and lets only the agency's origin through as ours", () => {

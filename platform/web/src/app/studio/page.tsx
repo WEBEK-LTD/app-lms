@@ -2,9 +2,8 @@ import { sampleEntries } from "@/lib/studio/sample-entries";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { openRegularAppsAction } from "@/app/actions/studio-projects";
-import { localePath } from "@/i18n/paths";
-import { getClientContext, requireClient } from "@/lib/auth/session";
-import { clientBrand } from "@/lib/agencies/brand";
+import { requireClient } from "@/lib/auth/session";
+import { currentBrand } from "@/lib/agencies/current";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import { effectivePlans } from "@/lib/entitlements";
@@ -12,13 +11,13 @@ import { studioProjectCard } from "@/lib/studio/projects";
 import { isStudioProject } from "@/lib/studio/section";
 import { StudioAccountMenu } from "./account-menu";
 import { ago, C, Glyph, StudioBar, StudioScreen } from "./chrome";
+import { StudioHelpLink } from "./help-link";
 import { ProjectsGrid, type ProjectCardView } from "./projects-grid";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await dashboardText();
   // 92.8 Beside Studio's layout, its title template doesn't reach here: a white-labelled agency's client sees its name.
-  const context = await getClientContext();
-  const brand = context ? await clientBrand(await getStore(), context.client) : null;
+  const brand = await currentBrand();
   return { title: brand ? { absolute: `${t("studio.homeTitle")} · ${brand.name}` } : t("studio.homeTitle") };
 }
 export const dynamic = "force-dynamic";
@@ -72,10 +71,7 @@ export default async function StudioHomePage() {
           </Link>
         </nav>
         <div className="flex-[1_1_20px]" />
-        <a href={localePath(lang, "/docs/yallapp-studio")} className="flex items-center gap-1.5 text-sm no-underline" style={{ color: C.barText }}>
-          <Glyph name="help" size={18} />
-          {t("studio.help")}
-        </a>
+        <StudioHelpLink className="flex items-center gap-1.5 text-sm no-underline" style={{ color: C.barText }} />
         {/* 132.51 Who is signed in, as a menu: the language, the account, the team, signing out. */}
         <StudioAccountMenu />
       </StudioBar>

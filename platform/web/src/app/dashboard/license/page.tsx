@@ -7,9 +7,9 @@ import { releaseSiteAction } from "@/app/actions/dashboard";
 import { CopyButton } from "@/components/copy-button";
 import { Icon } from "@/components/icon";
 import { SubmitButton } from "@/components/form";
+import { pagesText } from "@/components/pages-text";
 import { btn, formatDate, formatDateTime } from "@/components/ui";
 import { KitCallout, KitFact, KitFacts, KitHeader, KitHero, KitList, KitNext, KitPage, KitRow, KitSection, KitSettingRow, KitSettings, KitStatus, KitThumb, kit } from "@/components/studio-page";
-import { localePath } from "@/i18n/paths";
 import { richText } from "@/i18n/rich";
 import { revealLicenseKey } from "@/lib/admin/clients";
 import { requireClient } from "@/lib/auth/session";
@@ -46,7 +46,7 @@ import { usesRestRoute } from "@/lib/app/rest-base";
 import { UsageSection, type AccountAppRow } from "./usage";
 import { AgencyPay } from "./agency-pay";
 import { PROVIDER_NAME } from "@/lib/payments/provider";
-import { getVisitorContact } from "@/lib/contact";
+import { ourPages, supportContact } from "@/lib/agencies/current";
 import { appLabel, licensePageName, usesPlugin } from "@/lib/app/label";
 import { siteMatch, siteRunsLine } from "@/lib/app/site-match";
 
@@ -88,10 +88,12 @@ function planLines(plan: PlanInfo, { t, num, lang }: DashboardText, limitDefs: P
 }
 
 export default async function LicensePage({ searchParams }: PageProps<"/dashboard/license">) {
-  const contact = await getVisitorContact();
   const { license, state, app, apps, client, licenses, user, staff } = await requireClient("billing");
   const text = await dashboardText();
   const { t, k, lang } = text;
+  // 92.14 Whom this client asks, and our own pages: a white-labelled agency's client has its agency, and none.
+  const support = await supportContact();
+  const ours = await ourPages(lang);
   const date = (d: Date | null | undefined) => formatDate(d, lang);
   const { released, payment, plan: wanted, plan_change: planChange, period: wantedPeriod, coupon: linkCoupon, sale: saleParam, reason: saleReason, renewal } = await searchParams;
   // 253 A code from an occasion's link ("Get the offer"), applied on the payment form; the server checks it again on payment.
@@ -284,10 +286,9 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   const name = appLabel(app) === "Untitled app" ? k("Untitled app") : appLabel(app);
   const tags = {
     b: (chunk: string) => <strong className="text-ink-2">{chunk}</strong>,
-    whatsapp: (chunk: string) => <a href={contact.whatsappUrl}>{chunk}</a>,
-    install: (chunk: string) => <Link href={localePath(lang, "/docs/wordpress-plugin")}>{chunk}</Link>,
-    activate: (chunk: string) => <Link href={localePath(lang, "/docs/wordpress-license")}>{chunk}</Link>,
+    whatsapp: (chunk: string) => <a href={support.url}>{chunk}</a>,
   };
+  const pricing = ours("/pricing");
 
   const payTitle = state === "pending" ? t("license.payByCard") : state === "expired" ? t("license.renewByCard") : t("license.extend");
   const payText = nextPaid ? t("license.payBeforeNext", { current: planName(currentId, effective), plan: effective[nextPaid.plan].name }) : t("license.payActive");
@@ -502,7 +503,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
             <>
               {active ? t("license.changeActive") : t("license.changeInactive")}{" "}
               {/* 103R The pricing page shows the regular plans only. */}
-              {family === "regular" ? <Link href={localePath(lang, "/pricing")}>{t("license.compare")}</Link> : null}
+              {family === "regular" && pricing ? <Link href={pricing}>{t("license.compare")}</Link> : null}
             </>
           }
           helpLabel={t("studioPage.helpSection")}
@@ -635,7 +636,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
                         )}
                       </Link>
                     ) : (
-                      <a href={contact.whatsappUrl} className={`${kit.quiet} w-full`}>
+                      <a href={support.url} className={`${kit.quiet} w-full`}>
                         {t("license.askWhatsapp")}
                       </a>
                     )}
@@ -664,7 +665,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
             includes: planLines(effective[id], text).slice(0, 6),
             cta: payable.some((p) => p.id === id)
               ? { href: licensePath(app, `?plan=${id}&period=lifetime#renew`), label: t("license.lifetimeChoose", { plan: effective[id].name }) }
-              : { href: contact.whatsappUrl, label: t("license.askWhatsapp") },
+              : { href: support.url, label: t("license.askWhatsapp") },
           }))}
         />
       ) : null}
@@ -712,7 +713,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
                 actions={
                   renews.kind === "stopped" || renews.kind === "stopping" ? null : (
                     <>
-                      {renews.kind === "failed" ? <PayRenewal payUrl={renews.payUrl} path={renewalPayPath(app, s, { plans: payable.map((p) => p.id), viaAgency: Boolean(viaAgency) })} whatsappUrl={contact.whatsappUrl} t={t} /> : null}
+                      {renews.kind === "failed" ? <PayRenewal payUrl={renews.payUrl} path={renewalPayPath(app, s, { plans: payable.map((p) => p.id), viaAgency: Boolean(viaAgency) })} supportUrl={support.url} t={t} /> : null}
                       {/* The client's own card: our team, in their account, never enters one. */}
                       {s.provider === "stripe" && s.customerRef && !staff ? (
                         <form action={changeCardAction}>
@@ -789,7 +790,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
       ) : null}
 
       {plugin ? (
-        <KitSection titleId="h-plugin" title={t("license.plugin")} help={richText(t("license.pluginUpdates"), tags)} helpLabel={t("studioPage.helpSection")}>
+        <KitSection titleId="h-plugin" title={t("license.plugin")} help={pagesText(t("license.pluginUpdates"), { install: ours("/docs/wordpress-plugin"), activate: ours("/docs/wordpress-license") })} helpLabel={t("studioPage.helpSection")}>
           {release ? (
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-col gap-0.5">
@@ -826,8 +827,8 @@ function renewalLine(state: RenewalState, { t, date, amount, provider }: { t: Da
   return isLifetimeEnd(state.until) ? t("license.stoppedForLife") : t("license.stoppedUntil", { date: date(state.until) });
 }
 
-/** 291.12 Paying a renewal that failed: the gateway's own page, else our form for the same thing, else a message to us. */
-function PayRenewal({ payUrl, path, whatsappUrl, t }: { payUrl: string | null; path: string | null; whatsappUrl: string; t: DashboardText["t"] }) {
+/** 291.12 Paying a renewal that failed: the gateway's own page, else our form for the same thing, else a message to us (92.14 or to the client's agency). */
+function PayRenewal({ payUrl, path, supportUrl, t }: { payUrl: string | null; path: string | null; supportUrl: string; t: DashboardText["t"] }) {
   if (payUrl) {
     return (
       <a href={payUrl} className={kit.ghost} target="_blank" rel="noopener noreferrer">
@@ -842,7 +843,7 @@ function PayRenewal({ payUrl, path, whatsappUrl, t }: { payUrl: string | null; p
       {t("license.payNow")}
     </Link>
   ) : (
-    <a href={whatsappUrl} className={kit.ghost}>
+    <a href={supportUrl} className={kit.ghost}>
       {t("license.askWhatsapp")}
     </a>
   );

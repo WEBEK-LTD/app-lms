@@ -13,7 +13,7 @@ import { getStore } from "@/lib/data";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { effectivePlans } from "@/lib/entitlements";
 import { encryptionKey } from "@/lib/env";
-import { getVisitorContact } from "@/lib/contact";
+import { supportContact } from "@/lib/agencies/current";
 import { appLabel } from "@/lib/app/label";
 import { licenseState } from "@/lib/license/status";
 import { PROVIDER_NAME } from "@/lib/payments/provider";
@@ -53,8 +53,8 @@ const SOURCE = { plan: "yalla.sourcePlan", addon: "yalla.sourceAddon", purchase:
  * read from their licences; its receipts.
  */
 export default async function YallaPage({ searchParams }: PageProps<"/dashboard/yalla">) {
-  const contact = await getVisitorContact();
   const context = await requireClient("billing");
+  const support = await supportContact();
   const { client, licenses } = context;
   const text = await dashboardText();
   const { t, lang } = text;
@@ -261,8 +261,8 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
           ) : (
             <p className="m-0 text-sm text-(--sp-muted)">
               {t("yalla.noPrice")}{" "}
-              <a href={contact.whatsappUrl} className="font-semibold underline">
-                WhatsApp
+              <a href={support.url} className="font-semibold underline">
+                {support.by === "email" ? support.email : "WhatsApp"}
               </a>
             </p>
           )}

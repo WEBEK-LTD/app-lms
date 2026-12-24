@@ -5,6 +5,7 @@ import type { IconName } from "@/components/icon-names";
 import { MarketPhones, PageThumb, TemplatePhone } from "@/components/studio-market/phone";
 import { DesignerAvatar, PriceTagView, TemplateCardView } from "@/components/studio-market/parts";
 import { countryName } from "@/lib/account/country";
+import { ourPages } from "@/lib/agencies/current";
 import { contextCan, requireClient } from "@/lib/auth/session";
 import { getBlobStore } from "@/lib/blobs";
 import { getStore } from "@/lib/data";
@@ -44,6 +45,10 @@ export default async function StudioMarketPage({ searchParams }: PageProps<"/stu
   const catalog = await marketCatalog(store, lang, now);
   const owner = contextCan(context, "billing");
   const [designer, mine] = await Promise.all([store.getTemplateDesignerByClient(context.client.id), owner ? store.listTemplateLicences({ clientId: context.client.id }) : Promise.resolve([])]);
+  // 92.14 The designers' own pages and their area are on our website: a white-labelled agency's client gets the names without them.
+  const ours = await ourPages(lang);
+  const designerPages = ours("/designers") && designersBase(lang);
+  const designerArea = ours("/designer");
   const filtering = Boolean(query.q || query.kind || query.price !== "all" || typeof params.sort === "string" || designerSlug);
   const shown = filterCards(catalog.cards, query).filter((c) => !designerSlug || c.designer.slug === designerSlug);
 
@@ -282,7 +287,7 @@ export default async function StudioMarketPage({ searchParams }: PageProps<"/stu
     <div className="-mx-5 flex gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 lg:grid-cols-4">
       {cards.map((card, i) => (
         <div key={card.id} className="w-[236px] flex-none md:w-auto">
-          <TemplateCardView card={card} rank={options.ranks ? i + 1 : undefined} pool={options.pool} designerBase={designersBase(lang)} />
+          <TemplateCardView card={card} rank={options.ranks ? i + 1 : undefined} pool={options.pool} designerBase={designerPages} />
         </div>
       ))}
     </div>
@@ -319,7 +324,7 @@ export default async function StudioMarketPage({ searchParams }: PageProps<"/stu
           {shown.length ? (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {shown.map((card) => (
-                <TemplateCardView key={card.id} card={card} designerBase={designersBase(lang)} />
+                <TemplateCardView key={card.id} card={card} designerBase={designerPages} />
               ))}
             </div>
           ) : (
@@ -487,7 +492,7 @@ export default async function StudioMarketPage({ searchParams }: PageProps<"/stu
         )}
         {filters}
         {body}
-        {owner ? (
+        {owner && designerArea ? (
           <section aria-label={t("studioMarket.ctaTitle")} className="mk-sec pt-16 md:pt-[104px]">
             <div className="mk-in">
               <div className="mk-panel relative flex flex-col gap-6 overflow-hidden px-[22px] py-[30px] md:flex-row md:items-center md:gap-12 md:p-14">
@@ -496,7 +501,7 @@ export default async function StudioMarketPage({ searchParams }: PageProps<"/stu
                   <h2 className="mk-h2">{t("studioMarket.ctaTitle")}</h2>
                   <p className="mk-lead m-0 md:text-[17px]">{t("studioMarket.ctaText")}</p>
                 </div>
-                <Link href="/designer" className="mk-btn mk-btn-ember mk-btn-lg">
+                <Link href={designerArea} className="mk-btn mk-btn-ember mk-btn-lg">
                   {t(designer ? "studioMarket.yourDesignerArea" : "studioMarket.becomeDesigner")}
                   <Icon name="arrow_forward" size={20} />
                 </Link>

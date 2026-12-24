@@ -21,9 +21,26 @@ const card = "flex max-w-[720px] flex-col gap-3.5 rounded-2xl border border-line
  * person's language, Admin › Your account in English): off with "Set up",
  * the setup with its QR code (drawn here, lib/qr.ts) and the key as text,
  * or on with new recovery codes and turning it off. Always the signed-in
- * person's own account.
+ * person's own account. 92.14 `issuer`: the name in their authenticator app,
+ * a white-labelled agency's for its clients, else ours.
  */
-export async function TwoStepSettings({ user, from, t, lang, setup, look = "card" }: { user: User; from: "admin" | "dashboard"; t: DashT; lang: Lang; setup: boolean; look?: "card" | "row" }) {
+export async function TwoStepSettings({
+  user,
+  from,
+  t,
+  lang,
+  setup,
+  look = "card",
+  issuer,
+}: {
+  user: User;
+  from: "admin" | "dashboard";
+  t: DashT;
+  lang: Lang;
+  setup: boolean;
+  look?: "card" | "row";
+  issuer?: string;
+}) {
   const store = await getStore();
   const status = await twoStepStatus(store, user.id);
   const secret = setup && status.waiting ? await waitingSecret(store, user.id, encryptionKey()) : null;
@@ -45,7 +62,7 @@ export async function TwoStepSettings({ user, from, t, lang, setup, look = "card
   const setupBlock = secret ? (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-start gap-5">
-        <QrCode value={otpauthUri(secret, user.email)} label={t("security.qrLabel")} size={176} />
+        <QrCode value={otpauthUri(secret, user.email, issuer)} label={t("security.qrLabel")} size={176} />
         <div className="flex min-w-0 flex-[1_1_260px] flex-col gap-2">
           <p className="m-0 text-[15px] font-semibold">{t("security.scan")}</p>
           <p className="m-0 text-sm text-ink-3">{t("security.manual")}</p>
