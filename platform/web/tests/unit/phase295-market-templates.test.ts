@@ -20,7 +20,7 @@ import { makeStudioProject } from "@/lib/studio/new-project";
 import { sampleEntries } from "@/lib/studio/sample-entries";
 import { TEMPLATES } from "@/lib/studio/sections";
 import { applyTemplate, restorePrevious, updateToLatest, type MarketDeps } from "@/lib/studio-market/apply";
-import { buyerLicences, filterCards, marketCatalog, readMarketQuery } from "@/lib/studio-market/catalog";
+import { buyerLicences, filterCards, marketCatalog, pageName, readMarketQuery } from "@/lib/studio-market/catalog";
 import { ensureHouseTemplates, HOUSE_DESIGNER, houseAppName, houseKinds, houseTemplateId, houseTemplates, houseTexts, houseVersions, type HouseTemplate } from "@/lib/studio-market/house";
 import { templateFits } from "@/lib/studio-market/kinds";
 import { publicTemplate, publicTemplateSlugs, templateSitemapEntries } from "@/lib/studio-market/public";
@@ -231,6 +231,22 @@ describe("295.7 on the market", () => {
         if (p.studio.screen === "showroom_cars" || p.studio.screen === "showroom_saved") expect(html, `${v.id} ${p.slug}`).toContain('data-studio-screen-entries="6"');
       }
     }
+  });
+
+  it("their pages are named in the reader's language, every template's: a tab's page, the home, and the ones around a screen whose top is its own", () => {
+    for (const v of houseVersions()) for (const p of v.file.pages) expect(pageName(p, "ar"), `${v.id} ${p.slug}`).toMatch(/\p{Script=Arabic}/u);
+    const raya = houseVersions().find((v) => v.id === "showroom_raya")!.file;
+    const names = (lang: string) => raya.pages.map((p) => pageName(p, lang));
+    expect(names("en")).toEqual(raya.pages.map((p) => p.title));
+    expect(names("ar")).toEqual(expect.arrayContaining(["الرئيسية", "السيارات", "صفحة سيارة", "حجز تجربة قيادة"]));
+    expect(names("tr")).toEqual(expect.arrayContaining(["Ana sayfa", "Araçlar", "Bir aracın sayfası", "Test sürüşü randevusu"]));
+    // One its designer named otherwise keeps that name.
+    const car = raya.pages.find((p) => p.studio.screen === "showroom_car")!;
+    expect(pageName({ ...car, title: "Our cars" }, "ar")).toBe("Our cars");
+    // The tab and the bar say it too, in the design itself (they said Cars on an Arabic phone); Maarad's product page has its name as well.
+    expect(raya.look!.tabs!.find((t) => t.id === "cars")).toMatchObject({ label: "Cars", translations: { ar: { label: "السيارات" }, tr: { label: "Araçlar" } } });
+    expect(raya.pages.find((p) => p.slug === "cars")!.studio.header).toMatchObject({ title: "Cars", translations: { ar: { title: "السيارات" }, tr: { title: "Araçlar" } } });
+    expect(houseVersions().find((v) => v.id === "clothes_maarad")!.file.pages.find((p) => p.slug === "product")).toMatchObject({ title: "Product page", translations: { ar: { title: "صفحة المنتج" }, tr: { title: "Ürün sayfası" } } });
   });
 
   it("a name with Arabic words runs right to left on an Arabic page, even after a Latin one", () => {

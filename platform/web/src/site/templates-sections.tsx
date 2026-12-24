@@ -19,7 +19,7 @@ import { getStore } from "@/lib/data";
 import { kindNameFor } from "@/lib/marketing-lang";
 import { breadcrumbLd, siteUrl } from "@/lib/seo";
 import { fillItem } from "@/lib/site-editor/templates";
-import { automaticDiscounts, coverView, designerChip, filterCards, flashStrip, marketCatalog, phoneName, readMarketQuery, type MarketQuery, type TemplateCard } from "@/lib/studio-market/catalog";
+import { automaticDiscounts, coverView, designerChip, filterCards, flashStrip, marketCatalog, pageName, phoneName, readMarketQuery, type MarketQuery, type TemplateCard } from "@/lib/studio-market/catalog";
 import { designerPath, designersBase, publicProfile } from "@/lib/studio-market/designer-page";
 import { templateRatings } from "@/lib/studio-market/designer-public";
 import { marketPrice } from "@/lib/studio-market/discounts";
@@ -575,10 +575,9 @@ export const templateData = cache(async (lang: Lang, slug: string, at: number) =
   // 106.14 The designer's photo and line once the team approved them; the buyers' ratings with the designer's answers.
   const profile = publicProfile(designer);
   const { ratings, stats } = await templateRatings(store, template, text.title);
-  const pageTitle = (p: (typeof file.pages)[number]) => (p.translations?.[lang as "ar"]?.title as string | undefined) || p.title;
   const pages: DemoPage[] = file.pages.flatMap((p) => {
     const view = coverView(version.cover ? { ...version.cover, page: p.studio } : { page: p.studio, lang: file.languages.default, font: file.look?.font ?? "Cairo", brand: file.look?.primary_color ?? "#0E0D24", accent: file.look?.secondary_color ?? null, tabs: file.look?.tabs ?? [] }, version.languages, lang, phoneName(template, lang));
-    return view ? [{ slug: p.slug, title: pageTitle(p), view }] : [];
+    return view ? [{ slug: p.slug, title: pageName(p, lang), view }] : [];
   });
   const languages = version.languages.filter((l): l is "en" | "ar" | "tr" => l === "en" || l === "ar" || l === "tr");
   const others = designerTemplates.filter((o) => o.id !== template.id).slice(0, 3);

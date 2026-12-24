@@ -1,4 +1,4 @@
-import type { Appearance, LayoutTab, StudioHeader, StudioNode, StudioPage, TabBarStyle } from "../pages/types";
+import type { Appearance, LayoutTab, StudioHeader, StudioNode, StudioPage, TabBarStyle, Translations } from "../pages/types";
 import type { AppFont } from "../build-config/types";
 import { newNodeId } from "./elements";
 import { ACCOUNT_ITEMS, type StudioScreens } from "./screens";
@@ -236,7 +236,7 @@ export interface TemplateProject {
   /** 258 B Its tabs' pages made over (their headers, the elements over their screens), made with `ctx`. */
   tab_page?: (slug: string, page: StudioPage, ctx: SectionContext) => StudioPage;
   /** 258 B Pages of its own its tabs open (Bedo Pro's Exam centre), made with `ctx` in its words. */
-  pages?: (ctx: SectionContext) => { slug: string; title: string; studio: StudioPage }[];
+  pages?: (ctx: SectionContext) => { slug: string; title: string; translations?: Translations; studio: StudioPage }[];
 }
 
 /** The owner's website as an https address without a trailing slash, or null. */

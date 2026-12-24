@@ -18,7 +18,7 @@ import { dashboardText } from "@/lib/dashboard-lang";
 import { appUrl, encryptionKey } from "@/lib/env";
 import { pickableContent } from "@/lib/hosted/pages/pickable";
 import { formatList } from "@/i18n";
-import { automaticDiscounts, designerChip, coverView, phoneName } from "@/lib/studio-market/catalog";
+import { automaticDiscounts, designerChip, coverView, pageName, phoneName } from "@/lib/studio-market/catalog";
 import { marketPrice } from "@/lib/studio-market/discounts";
 import { bestValuePlan, knowLines, planChoices, planPrices, priceWords, soonestFlashEnd } from "@/lib/studio-market/listing";
 import { templateFits, templateKinds } from "@/lib/studio-market/kinds";
@@ -93,10 +93,9 @@ export default async function TemplatePage({ params, searchParams }: PageProps<"
   const profile = publicProfile(designer);
   const designerHref = chip.page && designerTemplates.length ? designerPath(designer.slug) : `/studio/market?designer=${designer.slug}`;
 
-  const pageTitle = (p: (typeof file.pages)[number]) => (p.translations?.[lang as "ar"]?.title as string | undefined) || p.title;
   const pages: DemoPage[] = file.pages.flatMap((p) => {
     const view = coverView(version.cover ? { ...version.cover, page: p.studio } : { page: p.studio, lang: file.languages.default, font: file.look?.font ?? "Cairo", brand: file.look?.primary_color ?? "#0E0D24", accent: file.look?.secondary_color ?? null, tabs: file.look?.tabs ?? [] }, version.languages, lang, phoneName(template, lang));
-    return view ? [{ slug: p.slug, title: pageTitle(p), view }] : [];
+    return view ? [{ slug: p.slug, title: pageName(p, lang), view }] : [];
   });
   // "Preview it on my app first": the app's name and logo, and its own entries when Yallapp keeps its content.
   const mine: MineApp[] = await Promise.all(

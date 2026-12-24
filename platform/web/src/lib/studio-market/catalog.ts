@@ -3,6 +3,9 @@ import type { DataStore } from "../data/store";
 import type { LanguageCode, LayoutTab, StudioPage, TabBarStyle } from "../pages/types";
 import type { StudioLook } from "@/components/studio/view";
 import { kindById } from "../app/kinds";
+import { innerScreenName } from "../pages/inner-screens";
+import { APP_WORDS } from "../studio/app-words";
+import type { DesignFile } from "../studio/design-file";
 import { designerInitials, designerTint } from "./designers";
 import { pageOpen, ratingStats, type RatingStats } from "./designer-page";
 import { designerPhotoUrl } from "./house-photo";
@@ -57,6 +60,19 @@ export interface CoverView {
 export function phoneName(template: Pick<MarketTemplate, "id" | "texts" | "slug">, lang: string): string {
   const own = houseTemplateOf(template.id);
   return own ? houseAppName(own) : templateText(template, lang).title;
+}
+
+/**
+ * 295.7 A page's name on its template's page, in the reader's language: its own in it, else Studio's for the two kinds
+ * of page a design names in its main language alone, the home and a page around a screen whose top is its own ("A car's
+ * page"), while nobody renamed them.
+ */
+export function pageName(page: DesignFile["pages"][number], lang: string): string {
+  const own = page.translations?.[lang as LanguageCode]?.title as string | undefined;
+  if (own || (lang !== "ar" && lang !== "tr")) return own || page.title;
+  const screen = page.studio.screen;
+  if (screen && page.title === innerScreenName(screen)) return innerScreenName(screen, lang)!;
+  return page.slug === "home" && page.title === APP_WORDS.en.tabHome ? APP_WORDS[lang].tabHome : page.title;
 }
 
 /** The cover page as a phone draws it, in the reader's language when the template has it; `name`: `phoneName`. */
