@@ -57,20 +57,20 @@ describe("285 Search titles long enough", () => {
 
 describe("285 the cached pages keep a copy per search and filter", () => {
   it("keys Netlify's cache on every address part the market, pricing and demo pages read", async () => {
-    const { CACHE_VARY_QUERY, countryVaryHeaders } = await import("@/lib/geo-vary");
+    const { CACHE_VARY_QUERY, pageVaryHeaders } = await import("@/lib/geo-vary");
     const { isFiltered } = await import("@/site/templates-sections");
     for (const key of ["q", "kind", "price", "sort", "designer"]) {
       expect(isFiltered({ [key]: "x" }), key).toBe(true);
       expect(CACHE_VARY_QUERY, key).toContain(key);
     }
     for (const key of ["period", "demo", "download"]) expect(CACHE_VARY_QUERY, key).toContain(key);
-    expect(countryVaryHeaders()[0]!.value.startsWith(`query=${CACHE_VARY_QUERY.join("|")},`)).toBe(true);
+    expect(pageVaryHeaders()[0]!.value.startsWith(`query=${CACHE_VARY_QUERY.join("|")},`)).toBe(true);
   });
 
   it("Netlify's Next.js runtime keeps those parts in the key it sends", async () => {
     const { setVaryHeaders } = await import("@netlify/plugin-nextjs/dist/run/headers.js" as string);
-    const { countryVaryHeaders } = await import("@/lib/geo-vary");
-    const headers = new Headers({ "netlify-vary": countryVaryHeaders()[0]!.value });
+    const { pageVaryHeaders } = await import("@/lib/geo-vary");
+    const headers = new Headers({ "netlify-vary": pageVaryHeaders()[0]!.value });
     setVaryHeaders(headers, new Request("https://yallapp.com.tr/templates?q=menu"), { basePath: "" });
     const query = headers.get("netlify-vary")!.split(",").find((d) => d.startsWith("query="))!;
     expect(query.split("=")[1]!.split("|")).toEqual(expect.arrayContaining(["_rsc", "q", "kind", "price", "sort", "designer"]));

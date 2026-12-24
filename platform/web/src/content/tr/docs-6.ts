@@ -322,7 +322,7 @@ Yallapp haberlerini, yeni özellikleri ve planlı bakımları panelinizin **Duyu
 
 ## Yardım alma
 
-- **WhatsApp**: panelinizdeki **Destek** bağlantısı, bize ulaşmanın en hızlı yolu. İki numaramız var: biri Mısır'daki müşteriler için, diğeri başka her yer için. Panel, hesabınızın ülkesine ait numarayı açar; [İletişim](/contact) sayfası ikisini de gösterir
+- **WhatsApp**: panelinizdeki **Destek** bağlantısı, bize ulaşmanın en hızlı yolu. Üç numaramız var: biri Türkiye'deki müşteriler, biri Mısır'daki müşteriler, biri de diğer ülkeler için. Panel, hesabınızın ülkesine ait numarayı açar; [İletişim](/contact) sayfası hepsini gösterir
 - **E-posta**: yazılı olarak iletmeyi tercih ettiğiniz her şey için
 - Adım adım yanıtlar için bu dokümantasyon
 - **Yallapp Community**: diğer uygulama yapımcılarına sorun ve yaptığınızı paylaşın: [community.yallapp.com.tr](https://community.yallapp.com.tr)

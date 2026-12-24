@@ -259,6 +259,15 @@ describe("290 Yallapp's built-in card", () => {
     expect(withBuiltIn([jane, own]).find((c) => c.id === YALLAPP_CARD_ID)!.title.en).toBe("Ours");
   });
 
+  it("294 shows the site's number on Yallapp's card when it was saved with the one that the three replaced, and leaves a person's card alone", () => {
+    const old = "+90 544 673 19 42";
+    const jane = { ...saved(), phone: old, whatsapp: old };
+    const cards = withBuiltIn([{ ...builtInYallappCard(), phone: old, whatsapp: "905446731942" }, jane]);
+    expect(cards.find((c) => c.id === YALLAPP_CARD_ID)).toMatchObject({ phone: null, whatsapp: null });
+    expect(cards.find((c) => c.id === jane.id)).toMatchObject({ phone: old, whatsapp: old });
+    expect(withBuiltIn([{ ...builtInYallappCard(), whatsapp: "+1 623 887 5265" }])[0]).toMatchObject({ phone: null, whatsapp: "+1 623 887 5265" });
+  });
+
   it("holds only what the site says already: its texts, its story pages and its official profiles", () => {
     const card = builtInYallappCard();
     expect(card).toMatchObject({ id: "yallapp", slug: "yallapp", kind: "company", published: true, name: { en: "Yallapp" }, website: "https://yallapp.com.tr", whatsapp: null, email: null, phone: null, bookingUrl: null });

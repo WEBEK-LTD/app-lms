@@ -1004,12 +1004,13 @@ export async function resetPlanAction(formData: FormData): Promise<void> {
   refreshPlanSitesSoon(plan);
 }
 
-/** Yallapp's WhatsApp numbers (72: outside Egypt and in Egypt) and email, shown across the website, the dashboard and emails. */
+/** Yallapp's WhatsApp numbers (72 in Egypt, 294 in Türkiye, and everywhere else) and email, shown across the website, the dashboard and emails. */
 export async function saveContactAction(_: FormState, formData: FormData): Promise<FormState> {
   const admin = await requireAdmin("settings.edit");
-  const values = { whatsapp: str(formData, "whatsapp"), whatsappEgypt: str(formData, "whatsappEgypt"), email: str(formData, "email") };
+  const values = { whatsapp: str(formData, "whatsapp"), whatsappTurkiye: str(formData, "whatsappTurkiye"), whatsappEgypt: str(formData, "whatsappEgypt"), email: str(formData, "email") };
   const errors: Record<string, string> = {};
-  if (!parseAnyPhone(values.whatsapp, "+90") || !values.whatsapp.startsWith("+")) errors.whatsapp = "Enter the number with its country code, like +90 544 673 19 42.";
+  if (!parseAnyPhone(values.whatsapp, "+1") || !values.whatsapp.startsWith("+")) errors.whatsapp = "Enter the number with its country code, like +1 623 887 5265.";
+  if (!parseAnyPhone(values.whatsappTurkiye, "+90") || !values.whatsappTurkiye.startsWith("+")) errors.whatsappTurkiye = "Enter the number with its country code, like +90 541 847 79 76.";
   if (!parseAnyPhone(values.whatsappEgypt, "+20") || !values.whatsappEgypt.startsWith("+")) errors.whatsappEgypt = "Enter the number with its country code, like +20 104 256 0010.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email) || values.email.length > 191) errors.email = "Enter an email address.";
   if (Object.keys(errors).length) return { errors, values };

@@ -93,10 +93,10 @@ test("the team adds Yallapp's Kashier account, the rate, and Growth's price in p
 test("291.2 the pricing page shows dollars for everyone, Egypt included, and each visitor chooses their currency", async ({ browser }) => {
   const egypt = await browser.newPage({ extraHTTPHeaders: { ...extraHTTPHeaders, "x-country": "EG" }, locale: "en-US" });
   const response = await egypt.goto("/pricing");
-  // 270 Browsers keep nothing; Netlify's cache keeps it 5 minutes, one copy per Egypt-or-not and per signed-in cookie.
-  // 285 And per search, filter and pricing period (`CACHE_VARY_QUERY`).
+  // 270 Browsers keep nothing; Netlify's cache keeps it 5 minutes, 294.8 one copy for every country, per signed-in cookie,
+  // 285 and per search, filter and pricing period (`CACHE_VARY_QUERY`).
   expect(response!.headers()["cache-control"]).toMatch(/private.*no-store|no-store.*private/);
-  expect(response!.headers()["netlify-vary"]).toBe("query=q|kind|price|sort|designer|period|demo|download,header=X-Yallapp-Client-Country|X-Country|CF-IPCountry,cookie=yallapp_session|yallapp_manage,country=eg");
+  expect(response!.headers()["netlify-vary"]).toBe("query=q|kind|price|sort|designer|period|demo|download,cookie=yallapp_session|yallapp_manage");
   expect(response!.headers()["netlify-cdn-cache-control"]).toBe("public, durable, s-maxage=300, stale-while-revalidate=86400");
   const cards = egypt.locator("[data-pricing-plans]");
   await expect(cards).toHaveAttribute("data-currency", "USD");

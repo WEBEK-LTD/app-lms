@@ -14,6 +14,7 @@ import { ltrSpan } from "@/lib/arabic-shape";
 import { planReceiptRows } from "@/lib/billing/receipt";
 import { COMPANY, companyLine, companyLines, companyNotice, companyOn, LEGAL_COMPANY, LEGAL_COMPANY_SINCE, ltrSpans } from "@/lib/company";
 import { DEFAULT_CONTACT } from "@/lib/contact";
+import { whatsappLines } from "@/lib/contact-lines";
 import { LEGAL_KEYS, legalDefault } from "@/lib/content/legal-updates";
 import type { DesignerPayout, PlanPayment } from "@/lib/data/types";
 import { EMAIL_TEMPLATES, renderTemplate } from "@/lib/email/templates";
@@ -35,7 +36,7 @@ const { name, number, office } = LEGAL_COMPANY;
 /** The page's words without the invisible marks around Latin words in Arabic. */
 const plain = (text: string) => text.replace(/[\u2066\u2069\u200e\u200f]/g, "");
 /** What search engines read about Yallapp on its home page. */
-const ORGANIZATION = organizationLd("https://yallapp.com.tr", { email: "info@yallapp.com.tr", whatsapp: "+90 544 673 19 42", whatsappEgypt: "+20 100 000 0000" });
+const ORGANIZATION = organizationLd("https://yallapp.com.tr", { email: "info@yallapp.com.tr", lines: whatsappLines({ whatsapp: "+1 623 887 5265" }) });
 
 describe("292 the company that runs Yallapp", () => {
   it("is written as its owner gave it on 24 December 2026", () => {
@@ -90,7 +91,7 @@ describe("292 the company that runs Yallapp", () => {
     expect(ltrSpans("أ \u2066W1W 5PF\u2069 ب \u206617652807\u2069")).toBe('أ <span dir="ltr">W1W 5PF</span> ب <span dir="ltr">17652807</span>');
     for (const lang of LANGS) {
       const template = lang === "en" ? EMAIL_TEMPLATES.find((t) => t.key === "password_reset")! : localizedDefault("password_reset", lang)!;
-      const mail = renderTemplate(template, { name: "Ada", link: "https://x.test/r", yallapp_whatsapp: "+90 544 673 19 42" }, lang);
+      const mail = renderTemplate(template, { name: "Ada", link: "https://x.test/r", yallapp_whatsapp: "+1 623 887 5265" }, lang);
       expect(mail.text, lang).toContain(companyLine(lang));
       expect(mail.html, lang).toContain(number);
       expect(mail.html, lang).toContain(office);
@@ -214,7 +215,8 @@ describe("292.10 a receipt keeps the seller of its own date", () => {
       // The same lines in the same order as before the company.
       expect(document.seller.lines[0], lang).toBe(FORMER[lang]);
       expect(document.seller.lines[1], lang).toBe(ltrSpan("yallapp.com.tr"));
-      expect(document.seller.lines, lang).toHaveLength(5);
+      // Its place, website and email, and 294 the three numbers.
+      expect(document.seller.lines, lang).toHaveLength(6);
       const text = (await pdfAllText(await renderReceiptPdf(document))).replace(/\s+/g, "");
       expect(text, lang).toContain(FORMER[lang].replace(/\s+/g, ""));
       for (const part of [name, number, office]) expect(text, `${lang} ${part}`).not.toContain(part.replace(/\s+/g, ""));

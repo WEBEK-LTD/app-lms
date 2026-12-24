@@ -13,7 +13,7 @@ import { APP_STORES } from "@/lib/stores";
 import { getStore } from "@/lib/data";
 import { effectivePlans } from "@/lib/entitlements";
 import { visitorPriceView } from "@/lib/billing/display";
-import { getVisitorContact } from "@/lib/contact";
+import { getContact } from "@/lib/contact";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import { getSiteContent } from "@/lib/content/get";
 import { contentPage, titleWithWords } from "@/lib/content/site";
@@ -85,7 +85,7 @@ const START_WORDS = { en: startEn, ar: startAr, tr: startTr } as const;
 
 /** What the home page's sections read: the contact details, and the plans with their prices in the visitor's currency (52). Once per render. */
 export const homeData = cache(async (lang: Lang) => {
-  const contact = await getVisitorContact();
+  const contact = await getContact();
   // 32 The same plans as the pricing page.
   const store = await getStore();
   // 52 Prices in the visitor's currency: 291.2 dollars as rendered, converted in the browser.
@@ -177,7 +177,6 @@ export async function HomeHero({ lang, w, v, editing }: HomeSectionProps) {
           <div className="flex flex-wrap gap-3">
             <WhatsAppLink
               lines={contact.lines}
-              country={contact.country}
               className="hero-cta flex h-[54px] items-center gap-2.5 rounded-[14px] bg-ember px-6 text-base font-bold text-midnight no-underline shadow-[0_18px_40px_-16px_rgba(255,90,31,0.8)] transition-transform hover:-translate-y-px hover:text-midnight"
             >
               <WhatsAppMark size={20} />

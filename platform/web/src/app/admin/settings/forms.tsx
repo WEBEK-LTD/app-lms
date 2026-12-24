@@ -399,7 +399,7 @@ export function StripeSettingForm({ saved }: { saved: boolean }) {
   return (
     <form action={action} noValidate className="flex flex-col gap-4">
       <FormMessage message={state.message} ok={state.ok} />
-      <Field id="f-stripe-secretKey" label="Secret key" name="secretKey" type="password" autoComplete="off" placeholder="sk_live_… or sk_test_…" hint="Test keys (sk_test_…) take test payments only." error={state.errors?.secretKey} />
+      <Field id="f-stripe-secretKey" label="Secret key" name="secretKey" type="password" autoComplete="off" placeholder="sk_live_… or sk_test_…" hint="Test keys (sk_test_…) take test payments only. The publishable key isn't needed: clients pay on Stripe's own page." error={state.errors?.secretKey} />
       <Field
         id="f-stripe-webhookSecret"
         label="Webhook signing secret"
@@ -505,21 +505,29 @@ export function TestPaymentAccountForm({ provider }: { provider: "iyzico" | "kas
   );
 }
 
-export function ContactForm({ whatsapp, whatsappEgypt, email }: { whatsapp: string; whatsappEgypt: string; email: string }) {
+export function ContactForm({ whatsapp, whatsappTurkiye, whatsappEgypt, email }: { whatsapp: string; whatsappTurkiye: string; whatsappEgypt: string; email: string }) {
   const [state, action] = useActionState(saveContactAction, initialFormState);
   const v = (name: string, fallback: string) => state.values?.[name] ?? fallback;
   return (
     <form action={action} noValidate className="flex flex-col gap-4">
       <FormMessage message={state.message} ok={state.ok} />
       <div className="grid gap-4 sm:grid-cols-2">
-        {/* 72 Two support numbers: customers in Egypt get the Egyptian one, everyone else (and anyone whose country isn't known) the other. */}
+        {/* 72, 294 Three support numbers: customers in Egypt and in Türkiye get their own, everyone else (and anyone whose country isn't known) the international one. */}
         <Field
-          label="WhatsApp number (outside Egypt)"
+          label="WhatsApp number (international)"
           name="whatsapp"
           type="tel"
           defaultValue={v("whatsapp", whatsapp)}
-          hint="For customers outside Egypt, and wherever the country isn't known. As it should look, with the country code."
+          hint="For every country but Egypt and Türkiye, and wherever the country isn't known. As it should look, with the country code."
           error={state.errors?.whatsapp}
+        />
+        <Field
+          label="WhatsApp number (in Türkiye)"
+          name="whatsappTurkiye"
+          type="tel"
+          defaultValue={v("whatsappTurkiye", whatsappTurkiye)}
+          hint="For customers in Türkiye. As it should look, with the country code."
+          error={state.errors?.whatsappTurkiye}
         />
         <Field
           label="WhatsApp number (in Egypt)"

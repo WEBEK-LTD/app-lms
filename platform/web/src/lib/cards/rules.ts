@@ -117,7 +117,7 @@ export function cardImage(value: string): string | null {
   return httpsUrl(raw);
 }
 
-/** A phone number with its country code, as typed ("+90 544 673 19 42"), or null. */
+/** A phone number with its country code, as typed ("+90 541 847 79 76"), or null. */
 export function cardPhone(value: string): string | null {
   const raw = value.trim().replace(/\s+/g, " ");
   if (!raw.startsWith("+") || !/^\+[\d\s().-]+$/.test(raw)) return null;

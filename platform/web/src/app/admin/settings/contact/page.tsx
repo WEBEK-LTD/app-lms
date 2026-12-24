@@ -3,6 +3,7 @@ import { ReadOnly } from "@/components/read-only";
 import { can } from "@/lib/admin/permissions";
 import { requireAdmin } from "@/lib/auth/session";
 import { DEFAULT_CONTACT } from "@/lib/contact";
+import { whatsappLines } from "@/lib/contact-lines";
 import { getStore } from "@/lib/data";
 import type { PlatformSetting } from "@/lib/data/types";
 import { platformSettings } from "@/lib/settings/platform";
@@ -18,17 +19,20 @@ export default async function ContactSettingsPage() {
   const settings = await platformSettings(await getStore(), { fresh: true });
   const contact = settings.get("contact") as PlatformSetting<"contact"> | undefined;
   const publishing = settings.get("publishing") as PlatformSetting<"publishing"> | undefined;
+  // As the website shows them now (294 a setting saved before Türkiye had its own number included).
+  const lines = whatsappLines(contact?.value ?? DEFAULT_CONTACT);
   return (
     <ReadOnly when={!can(adminRole, "settings.edit")} what="change platform settings">
       <Section
         id="h-contact"
         title="Contact details"
-        text="How clients reach Yallapp: shown on every page of the website, in the dashboard and in emails. People in Egypt get the Egyptian WhatsApp number, everyone else the other one; where there's room both are shown with their labels."
+        text="How clients reach Yallapp: shown on every page of the website, in the dashboard and in emails. People in Egypt and in Türkiye get their own WhatsApp number, everyone else the international one; where there's room all of them are shown, each with where it's for."
       >
         <SavedBy setting={contact} settingKey="contact" reset="Use the defaults" fallback="the defaults." />
         <ContactForm
-          whatsapp={contact?.value.whatsapp ?? DEFAULT_CONTACT.whatsapp}
-          whatsappEgypt={contact?.value.whatsappEgypt || DEFAULT_CONTACT.whatsappEgypt}
+          whatsapp={lines.international.display}
+          whatsappTurkiye={lines.turkiye.display}
+          whatsappEgypt={lines.egypt.display}
           email={contact?.value.email ?? DEFAULT_CONTACT.email}
         />
       </Section>

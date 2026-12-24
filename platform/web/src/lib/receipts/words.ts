@@ -71,7 +71,8 @@ const en = {
   place: "Cairo, Egypt",
   whatsapp: "WhatsApp {number}",
   whatsappEgypt: "WhatsApp {number} (in Egypt)",
-  whatsappOutside: "WhatsApp {number} (outside Egypt)",
+  whatsappTurkiye: "WhatsApp {number} (in Türkiye)",
+  whatsappInternational: "WhatsApp {number} (international)",
 };
 
 export type ReceiptWords = typeof en;
@@ -139,7 +140,8 @@ const ar: ReceiptWords = {
   place: "القاهرة، مصر",
   whatsapp: "واتساب {number}",
   whatsappEgypt: "واتساب {number} (داخل مصر)",
-  whatsappOutside: "واتساب {number} (خارج مصر)",
+  whatsappTurkiye: "واتساب {number} (داخل تركيا)",
+  whatsappInternational: "واتساب {number} (باقي الدول)",
 };
 
 const tr: ReceiptWords = {
@@ -205,7 +207,8 @@ const tr: ReceiptWords = {
   place: "Kahire, Mısır",
   whatsapp: "WhatsApp {number}",
   whatsappEgypt: "WhatsApp {number} (Mısır'da)",
-  whatsappOutside: "WhatsApp {number} (Mısır dışında)",
+  whatsappTurkiye: "WhatsApp {number} (Türkiye'de)",
+  whatsappInternational: "WhatsApp {number} (diğer ülkeler)",
 };
 
 const WORDS: Record<Lang, ReceiptWords> = { en, ar, tr };

@@ -87,7 +87,7 @@ export function StudioPlans({
   const m = messagesFor(lang).studio;
   const words = messagesFor(lang).plans;
   const wa = (chunk: string) => (
-    <WhatsAppLink lines={contact.lines} country={contact.country}>
+    <WhatsAppLink lines={contact.lines}>
       {chunk}
     </WhatsAppLink>
   );
@@ -207,7 +207,6 @@ export function StudioPlans({
           <p className="m-0 flex-1 text-[16px] leading-relaxed text-ink-2">{richText(m.plansOnRequest, { link: wa })}</p>
           <WhatsAppLink
             lines={contact.lines}
-            country={contact.country}
             className="flex h-[50px] flex-none items-center justify-center gap-2 rounded-xl bg-midnight px-5 text-[15px] font-bold text-white no-underline transition-transform hover:-translate-y-px hover:text-white"
           >
             <WhatsAppMark size={20} />

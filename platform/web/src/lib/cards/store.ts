@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { getBlobStore } from "../blobs";
+import { isReplacedNumber } from "../contact-lines";
 import { getStore } from "../data";
 import { readPublicFile } from "../demo/public-file";
 import { platformSetting } from "../settings/platform";
@@ -16,9 +17,15 @@ import { builtInYallappCard } from "./yallapp";
  * When the database can't be read (a build), the built-in card alone.
  */
 
+/** 294 Yallapp's own card, saved with the number that its three contact numbers replaced, has none of its own again: it shows Admin › Settings' for the visitor's country. */
+function withoutReplacedNumber(card: BusinessCard): BusinessCard {
+  if (card.id !== YALLAPP_CARD_ID) return card;
+  return { ...card, phone: isReplacedNumber(card.phone) ? null : card.phone, whatsapp: isReplacedNumber(card.whatsapp) ? null : card.whatsapp };
+}
+
 /** The saved cards and the built-in one, in their order. */
 export function withBuiltIn(saved: readonly BusinessCard[]): BusinessCard[] {
-  return inOrder(saved.some((c) => c.id === YALLAPP_CARD_ID) ? saved : [builtInYallappCard(), ...saved]);
+  return inOrder(saved.some((c) => c.id === YALLAPP_CARD_ID) ? saved.map(withoutReplacedNumber) : [builtInYallappCard(), ...saved]);
 }
 
 /** The saved list alone (`fresh` reads the database, for the admin). */

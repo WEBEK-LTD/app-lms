@@ -86,7 +86,7 @@ Yüklendiklerinde Meta, Google ve TikTok kendi çerezlerini yerleştirir ve web 
 
 ## 12. Değişiklikler ve iletişim
 
-Değişiklikleri burada yayınlar, önemli olanlar hakkında size e-posta göndeririz. Sorularınız için: [{{contact_email}}](mailto:{{contact_email}}) veya WhatsApp [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (Mısır'da), [{{contact_whatsapp}}]({{contact_whatsapp_url}}) (Mısır dışında).
+Değişiklikleri burada yayınlar, önemli olanlar hakkında size e-posta göndeririz. Sorularınız için: [{{contact_email}}](mailto:{{contact_email}}) veya WhatsApp [{{contact_whatsapp_turkiye}}]({{contact_whatsapp_turkiye_url}}) (Türkiye'de), [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (Mısır'da), [{{contact_whatsapp}}]({{contact_whatsapp_url}}) (diğer ülkeler).
 `,
   },
   terms: {
@@ -144,7 +144,7 @@ Pro ve Business planlarında uygulamanızda sohbet olabilir: uygulamanızı kull
 
 ## 12. Erişilebilirlik ve destek
 
-Yallapp'i erişilebilir tutmak için çalışırız ancak kesintisiz hizmet sözü veremeyiz. Planlı bakımları mümkün olduğunda önceden duyururuz. Destek, WhatsApp'ta [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (Mısır'da) ve [{{contact_whatsapp}}]({{contact_whatsapp_url}}) (Mısır dışında) numaralarından ve e-postayla [{{contact_email}}](mailto:{{contact_email}}) adresinden sağlanır.
+Yallapp'i erişilebilir tutmak için çalışırız ancak kesintisiz hizmet sözü veremeyiz. Planlı bakımları mümkün olduğunda önceden duyururuz. Destek, WhatsApp'ta [{{contact_whatsapp_turkiye}}]({{contact_whatsapp_turkiye_url}}) (Türkiye'de), [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (Mısır'da) ve [{{contact_whatsapp}}]({{contact_whatsapp_url}}) (diğer ülkeler) numaralarından ve e-postayla [{{contact_email}}](mailto:{{contact_email}}) adresinden sağlanır.
 
 ## 13. Hesabınızın sona ermesi
 
@@ -168,7 +168,7 @@ Pek çok ülkede işletmelerle çalışıyoruz. Yaptığımız bir şeye itiraz�
 
 ## 18. İletişim
 
-YALLAPP LTD, 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. E-posta: [{{contact_email}}](mailto:{{contact_email}}) · WhatsApp: [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (Mısır'da), [{{contact_whatsapp}}]({{contact_whatsapp_url}}) (Mısır dışında)
+YALLAPP LTD, 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. E-posta: [{{contact_email}}](mailto:{{contact_email}}) · WhatsApp: [{{contact_whatsapp_turkiye}}]({{contact_whatsapp_turkiye_url}}) (Türkiye'de), [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (Mısır'da), [{{contact_whatsapp}}]({{contact_whatsapp_url}}) (diğer ülkeler)
 `,
   },
   refund: {
@@ -202,7 +202,7 @@ Bizim tarafımızdaki bir sorun nedeniyle çalışan bir derleme teslim edemezse
 
 ## 7. İade nasıl istenir
 
-Hesabınızın e-posta adresinden bize WhatsApp'ta [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (Mısır'da) veya [{{contact_whatsapp}}]({{contact_whatsapp_url}}) (Mısır dışında) numarasından yazın veya [{{contact_email}}](mailto:{{contact_email}}) adresine e-posta gönderin. Bir iadeyi onayladığımızda, iadeyi orijinal ödeme yönteminize göndeririz. Bankanıza bağlı olarak size ulaşması 5 ila 14 iş günü sürer.
+Hesabınızın e-posta adresinden bize WhatsApp'ta [{{contact_whatsapp_turkiye}}]({{contact_whatsapp_turkiye_url}}) (Türkiye'de), [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (Mısır'da) veya [{{contact_whatsapp}}]({{contact_whatsapp_url}}) (diğer ülkeler) numarasından yazın veya [{{contact_email}}](mailto:{{contact_email}}) adresine e-posta gönderin. Bir iadeyi onayladığımızda, iadeyi orijinal ödeme yönteminize göndeririz. Bankanıza bağlı olarak size ulaşması 5 ila 14 iş günü sürer.
 
 ## 8. Yasal haklarınız
 

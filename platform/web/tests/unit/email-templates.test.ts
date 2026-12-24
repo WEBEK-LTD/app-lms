@@ -11,8 +11,8 @@ import { clearPlatformSettingsCache } from "@/lib/settings/platform";
 import { NOW } from "./helpers";
 
 const t = (key: string) => emailTemplate(key)!;
-const SIGNATURE = `\n\nYallapp\nhttps://yallapp.com.tr · WhatsApp +90 544 673 19 42\n${companyLine("en")}`;
-const WHATSAPP = { yallapp_whatsapp: "+90 544 673 19 42" };
+const SIGNATURE = `\n\nYallapp\nhttps://yallapp.com.tr · WhatsApp +1 623 887 5265\n${companyLine("en")}`;
+const WHATSAPP = { yallapp_whatsapp: "+1 623 887 5265" };
 
 describe("email templates", () => {
   it("send today's emails until the team edits them", () => {

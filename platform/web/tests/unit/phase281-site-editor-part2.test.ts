@@ -122,20 +122,19 @@ describe("281 the header and footer as documents", () => {
 
 describe("281 the pages with the header and footer", () => {
   // Each page's HTML with nothing published, as it was before part 2 (the same mocks and day); the home page's are part 1's.
-  // 292 Taken again on 24 December 2026: the company under the footer is their only change; 292.12 on the home page,
-  // the team's place in its structured data too.
+  // 292 Taken again on 24 December 2026: the company under the footer is their only change; 294 and twice more that day, for the three contact numbers and (294.8) the single WhatsApp links, now picked in the browser.
   const BEFORE: Record<string, string> = {
-    "home-en": "7934200466964ebf19c2336bbfa04a288720fb50f6ca979a7ca6d876d60d6037",
-    "home-ar": "4fe4a16649a7df44215ddebf504b73f19b3f083b7da6692efb06df852f2336f9",
-    "home-tr": "d117113f1af2decbf021e384f7d9cc639933a76a14685d59642c5b3498e7b35b",
-    "features-en": "b700f5018354baf0cdce82ad5e495f552fdcd9228de7fdeb239e9422bc927473",
-    "features-ar": "41f2ddfd1613b49ee4ed8d2e3e0d8c63eeb821226b844aa9b3a5f11788937089",
-    "features-tr": "5495486fa8610074a52cc3bf278d5a47b6ab8bb0f533f986cbdba37df2e2c0a9",
-    "faq-en": "361f2602dd4c44881560727ae7535120ba8248cefccf736bcbdb14529d42825d",
-    "faq-ar": "13e399a2b01db766435efa7319e7cb9e0c95598a448ed28e01ab0201555b03c3",
-    "faq-tr": "582f6cd1b3aacf959001538298cb1eec79406bad185d228f8d202080d3b228a8",
+    "home-en": "1c33e5f091707cb6d4881e2b97914537112b6409573a1b2557297afc64efe7b2",
+    "home-ar": "b2505379cb146c8d89a27b849aeee0a611f9134730276bb8482458ca9e19b753",
+    "home-tr": "1197f2211ec111e92c7a059b13a337fd11c47140929ea252498de1ffab08eaa7",
+    "features-en": "48184e0818fc74be5748a76c16706a127d527222e234b4f0ad4bef9d6850d334",
+    "features-ar": "8d30830732caf680c9d765b57748af1b735eadfe53fabf87c8f8215cc9a10526",
+    "features-tr": "87d332b4c4f8a994a823addc2a62efeec295e5de2f98dc4500561c53078c58d1",
+    "faq-en": "3136766151c2ada0073475479ed77281f65984425072482a90c642c6296a7eda",
+    "faq-ar": "a57555a26b7bc954dfa5cab3ca1d92dec78008bd99183ae145f0aa2ed18171ff",
+    "faq-tr": "f0e5180326f88c59afa7e6ebb85fd986b1fa3966260de6c8341f5002676c2648",
     // The root's "page not found": the short footer.
-    notFound: "f796ca2a93fa8b54fb407926d920d1c53d8cd9d1892083574c96e535af181edf",
+    notFound: "90c5e42e9bfb3362f1f988c87a68684af39ae84ef32d30d949f064f600ac8d22",
   };
   const pages = async () => {
     const out: Record<string, string> = {};

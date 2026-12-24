@@ -94,8 +94,8 @@ const OF_DEC22: Record<Lang, string> = {
   tr: "Yallapp'e ABD doları olarak yaptığınız ödemeler için Stripe ve PayPal",
 };
 
-/** 292 What 24 December 2026 changed: the company that runs Yallapp (section 1), transfers from the UK (section 7) and the UK's law and authority (section 10). */
-const DEC24_CHANGES = 3;
+/** 292 What 24 December 2026 changed: the company that runs Yallapp (section 1), transfers from the UK (section 7), the UK's law and authority (section 10), and 294 Türkiye's own WhatsApp number (section 12). */
+const DEC24_CHANGES = 4;
 /** All that has been added since 18 November 2026, seen from a version before 23 November. */
 const SINCE_NOV18 = OF28_CHANGES + DEC18_MORE + DEC24_CHANGES;
 
@@ -205,15 +205,16 @@ describe("the diff", () => {
     expect(shared.type === "changed" && shared.added.map((x) => x.text).join(" ")).toContain(OF_DEC22[lang]);
   });
 
-  it.each(LANGS)("finds 24 December 2026's company: who runs Yallapp, transfers from the UK, the UK's authority (%s)", (lang) => {
+  it.each(LANGS)("finds 24 December 2026's company and numbers: who runs Yallapp, transfers from the UK, the UK's authority, Türkiye's WhatsApp (%s)", (lang) => {
     const changes = legalChanges(ofDec22(lang).body, legalDefault("privacy", lang).body);
-    expect(changes.map((c) => [c.type, (c.section ?? "").slice(0, 5)])).toEqual([["changed", "## 1."], ["changed", "## 7."], ["changed", "## 10"]]);
+    expect(changes.map((c) => [c.type, (c.section ?? "").slice(0, 5)])).toEqual([["changed", "## 1."], ["changed", "## 7."], ["changed", "## 10"], ["changed", "## 12"]]);
     expect(changes).toHaveLength(DEC24_CHANGES);
-    const [company, transfers, authority] = changes as [LegalChange, LegalChange, LegalChange];
+    const [company, transfers, authority, numbers] = changes as [LegalChange, LegalChange, LegalChange, LegalChange];
     const added = (c: LegalChange) => (c.type === "changed" ? c.added.map((x) => x.text).join(" ") : "");
     for (const part of [LEGAL_COMPANY.name, LEGAL_COMPANY.number, LEGAL_COMPANY.office]) expect(added(company)).toContain(part);
     expect(added(transfers)).toContain("UK GDPR");
     expect(added(authority)).toContain("ico.org.uk");
+    expect(added(numbers)).toContain("[{{contact_whatsapp_turkiye}}]({{contact_whatsapp_turkiye_url}})");
   });
 
   it("splits a text into headings, list items and paragraphs, a wrapped line staying with its paragraph", () => {

@@ -5,7 +5,7 @@ import { appUrl, encryptionKey, isProduction, mailCaptureDir } from "./env";
 import { dressMail, yallappBrand } from "./email/premium-mail";
 import { brandForRecipient, mailBrandOf, rebrandMail, type ClientBrand } from "./agencies/brand";
 import { DEFAULT_CONTACT } from "./contact";
-import { bothWhatsApp, whatsappLines } from "./contact-lines";
+import { allWhatsApp, whatsappLines } from "./contact-lines";
 import { writeCaptureFile } from "./capture-file";
 import { fromWithName, sendThroughServer, type MailAttachment } from "./email/app-mail";
 import { agencyMailTarget } from "./agencies/messaging";
@@ -37,8 +37,8 @@ export async function sendMail(input: Mail, options: { fromName?: string; brand?
   const contact = (await platformSetting(store, "contact"))?.value ?? DEFAULT_CONTACT;
   // 92.8 An email to a client of a white-labelled agency (one from Yallapp, not from an app): in the agency's name, logo and colour, its own help.
   const brand = options.fromName ? null : options.brand !== undefined ? options.brand : await brandForRecipient(store, input.to).catch(() => null);
-  // 72 Both numbers, each with where it's for.
-  const numbers = brand ? [brand.supportWhatsapp ? `+${brand.supportWhatsapp}` : null, brand.supportEmail].filter(Boolean).join(" · ") : bothWhatsApp(whatsappLines(contact), { inEgypt: "In Egypt", outsideEgypt: "Outside Egypt" });
+  // 72, 294 The numbers, each with where it's for.
+  const numbers = brand ? [brand.supportWhatsapp ? `+${brand.supportWhatsapp}` : null, brand.supportEmail].filter(Boolean).join(" · ") : allWhatsApp(whatsappLines(contact), { inEgypt: "In Egypt", inTurkiye: "In Türkiye", international: "International" });
   // 200 Every email premium: one not dressed yet (Yallapp's own) in Yallapp's logo and colour.
   const filled = {
     ...input,

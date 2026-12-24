@@ -1139,7 +1139,8 @@ class FakeOwnerApi with _FakeStudio, _FakeBoutiques implements OwnerApi {
         dashboard: 'https://yallapp.com.tr/dashboard',
         supportWhatsapp: 'https://wa.me/201000000000',
         supportWhatsappEgypt: 'https://wa.me/201000000000',
-        supportWhatsappInternational: 'https://wa.me/905000000000',
+        supportWhatsappTurkiye: 'https://wa.me/905000000000',
+        supportWhatsappInternational: 'https://wa.me/16230000000',
         supportEmail: 'info@yallapp.com.tr',
       ),
     );

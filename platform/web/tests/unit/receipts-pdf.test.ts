@@ -188,7 +188,10 @@ describe("71 receipts as PDF", () => {
       "Yallapp",
       "Cairo,Egypt",
       "info@yallapp.com.tr",
-      "WhatsApp+905446731942",
+      // 72, 294 The three numbers, each with where it's for.
+      "WhatsApp+16238875265(international)",
+      "WhatsApp+905418477976(inTürkiye)",
+      "WhatsApp+201042560010(inEgypt)",
       "Receipt",
       "No.YA-0F8E2C1A",
       "21October2026",

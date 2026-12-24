@@ -86,7 +86,7 @@ export const AR_LEGAL: Partial<Record<"privacy" | "terms" | "refund", LegalTrans
 
 ## 12. التغييرات والتواصل
 
-سننشر التغييرات هنا ونراسلك بالبريد الإلكتروني بشأن المهمّ منها. للأسئلة: [{{contact_email}}](mailto:{{contact_email}}) أو WhatsApp ‏[{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (داخل مصر)، ‏[{{contact_whatsapp}}]({{contact_whatsapp_url}}) (خارج مصر).
+سننشر التغييرات هنا ونراسلك بالبريد الإلكتروني بشأن المهمّ منها. للأسئلة: [{{contact_email}}](mailto:{{contact_email}}) أو WhatsApp ‏[{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (داخل مصر)، ‏[{{contact_whatsapp_turkiye}}]({{contact_whatsapp_turkiye_url}}) (داخل تركيا)، ‏[{{contact_whatsapp}}]({{contact_whatsapp_url}}) (باقي الدول).
 `,
   },
   terms: {
@@ -144,7 +144,7 @@ Yallapp Community (community.yallapp.com.tr) مجتمعنا العام لصان�
 
 ## 12. التوفّر والدعم
 
-نعمل على إبقاء Yallapp متاحًا لكننا لا نستطيع أن نعد بخدمة دون انقطاع. ونعلن عن الصيانة المخطط لها مسبقًا حيثما أمكن. والدعم متاح على WhatsApp على [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (داخل مصر)، ‏[{{contact_whatsapp}}]({{contact_whatsapp_url}}) (خارج مصر) وبالبريد الإلكتروني على [{{contact_email}}](mailto:{{contact_email}}).
+نعمل على إبقاء Yallapp متاحًا لكننا لا نستطيع أن نعد بخدمة دون انقطاع. ونعلن عن الصيانة المخطط لها مسبقًا حيثما أمكن. والدعم متاح على WhatsApp على [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (داخل مصر)، ‏[{{contact_whatsapp_turkiye}}]({{contact_whatsapp_turkiye_url}}) (داخل تركيا)، ‏[{{contact_whatsapp}}]({{contact_whatsapp_url}}) (باقي الدول) وبالبريد الإلكتروني على [{{contact_email}}](mailto:{{contact_email}}).
 
 ## 13. إنهاء حسابك
 
@@ -168,7 +168,7 @@ Yallapp Community (community.yallapp.com.tr) مجتمعنا العام لصان�
 
 ## 18. التواصل
 
-\u2066YALLAPP LTD\u2069، \u2066167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF\u2069. البريد الإلكتروني: [{{contact_email}}](mailto:{{contact_email}}) · WhatsApp: ‏[{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (داخل مصر)، ‏[{{contact_whatsapp}}]({{contact_whatsapp_url}}) (خارج مصر)
+\u2066YALLAPP LTD\u2069، \u2066167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF\u2069. البريد الإلكتروني: [{{contact_email}}](mailto:{{contact_email}}) · WhatsApp: ‏[{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (داخل مصر)، ‏[{{contact_whatsapp_turkiye}}]({{contact_whatsapp_turkiye_url}}) (داخل تركيا)، ‏[{{contact_whatsapp}}]({{contact_whatsapp_url}}) (باقي الدول)
 `,
   },
   refund: {
@@ -202,7 +202,7 @@ Yallapp Community (community.yallapp.com.tr) مجتمعنا العام لصان�
 
 ## 7. كيف تطلب الاسترداد
 
-راسلنا على WhatsApp على [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (داخل مصر)، ‏[{{contact_whatsapp}}]({{contact_whatsapp_url}}) (خارج مصر) أو بالبريد الإلكتروني على [{{contact_email}}](mailto:{{contact_email}}) من البريد الإلكتروني لحسابك. وبعد الموافقة على الاسترداد، نرسله إلى وسيلة الدفع الأصلية. وبحسب مصرفك، يستغرق وصوله إليك من 5 إلى 14 يوم عمل.
+راسلنا على WhatsApp على [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (داخل مصر)، ‏[{{contact_whatsapp_turkiye}}]({{contact_whatsapp_turkiye_url}}) (داخل تركيا)، ‏[{{contact_whatsapp}}]({{contact_whatsapp_url}}) (باقي الدول) أو بالبريد الإلكتروني على [{{contact_email}}](mailto:{{contact_email}}) من البريد الإلكتروني لحسابك. وبعد الموافقة على الاسترداد، نرسله إلى وسيلة الدفع الأصلية. وبحسب مصرفك، يستغرق وصوله إليك من 5 إلى 14 يوم عمل.
 
 ## 8. حقوقك القانونية
 

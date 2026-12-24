@@ -137,9 +137,10 @@ export const en = {
     createAccount: "Create an account",
     goToDashboard: "Go to your dashboard",
     step: "Step {n}: ",
-    /** 72 The labels of Yallapp's two WhatsApp numbers. */
+    /** 72, 294 The labels of Yallapp's WhatsApp numbers: where each one is for. */
     inEgypt: "In Egypt",
-    outsideEgypt: "Outside Egypt",
+    inTurkiye: "In Türkiye",
+    international: "International",
   },
   home: {
     publishTo: "Publish to",

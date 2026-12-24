@@ -100,8 +100,10 @@ export interface Client {
   activatedAt: Date | null;
   /**
    * 52 The account's country (ISO 3166-1 alpha-2): set from the request at
-   * sign-up and from the billing country on the payment form. It decides
-   * the currency Yallapp's prices are shown in, before the request's own.
+   * sign-up (294.8 from the WhatsApp number when the request doesn't say)
+   * and from the billing country on the payment form. It decides which of
+   * Yallapp's WhatsApp numbers is the account's own, before the request's
+   * country (lib/account/country.ts).
    */
   country?: string | null;
   /** 125 The account manager Yallapp chose from its own team (a user with a `StaffProfile` marked account manager); null for none. */
@@ -3071,10 +3073,12 @@ export interface PlatformSettingValues {
 }
 
 export interface ContactSetting {
-  /** As shown, like +90 544 673 19 42. 72 The number for customers outside Egypt (and wherever the country isn't known). */
+  /** As shown, like +1 623 887 5265. 72 The number for customers outside Egypt, 294 and outside Türkiye (and wherever the country isn't known). */
   whatsapp: string;
   /** 72 The number for customers in Egypt, as shown, like +20 104 256 0010. Missing in settings saved before Phase 72: the default. */
   whatsappEgypt?: string;
+  /** 294 The number for customers in Türkiye, as shown, like +90 541 847 79 76. Missing in settings saved before Phase 294: the default. */
+  whatsappTurkiye?: string;
   email: string;
 }
 

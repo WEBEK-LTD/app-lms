@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { runAnalyticsNightly } from "@/lib/analytics/aggregate";
 import { rangeFrom } from "@/lib/analytics/report";
@@ -6,10 +8,12 @@ import { RAW_RETENTION_DAYS, type AnalyticsEventRow } from "@/lib/analytics/type
 import { hidesVideoBranding, choosesVideoBranding } from "@/lib/app/video-branding";
 import { newApp } from "@/lib/app/setup";
 import { checkoutAccount, encryptOwnPayment, paymentsSetUp } from "@/lib/catalog/settings";
-import { bothWhatsApp, browserInEgypt, DEFAULT_WHATSAPP, DEFAULT_WHATSAPP_EGYPT, regionOf, whatsappFor, whatsappLines } from "@/lib/contact-lines";
+import { DEFAULT_CONTACT } from "@/lib/contact";
+import { allWhatsApp, browserRegion, DEFAULT_WHATSAPP, DEFAULT_WHATSAPP_EGYPT, DEFAULT_WHATSAPP_TURKIYE, regionOf, regionOrder, whatsappFor, whatsappLines, whatsappList } from "@/lib/contact-lines";
 import { MemoryStore } from "@/lib/data/memory";
 import { DEFAULT_CATALOG_SETTINGS, DEFAULT_HOSTED_SETTINGS, type App, type License } from "@/lib/data/types";
 import { contactValues } from "@/lib/email/send";
+import { GLOBAL_PLACEHOLDERS } from "@/lib/email/templates";
 import { LogSender } from "@/lib/hosted/otp-sender";
 import { handleHosted, type HostedContext } from "@/lib/hosted/service";
 import { activateLicense, checkLicense, parseSiteInfo } from "@/lib/license/service";
@@ -19,46 +23,125 @@ import { expectContract } from "./contract";
 import { KEY, NOW, setupClient } from "./helpers";
 import { expectPlatformContract } from "./platform-contract";
 
-describe("72 two WhatsApp support numbers", () => {
-  it("keeps the old number for outside Egypt and adds Egypt's, also for settings saved before", () => {
-    const lines = whatsappLines({ whatsapp: "+90 544 673 19 42" });
-    expect(lines.egypt).toEqual({ region: "egypt", url: "https://wa.me/201042560010", display: "+20 104 256 0010" });
-    expect(lines.international).toEqual({ region: "international", url: "https://wa.me/905446731942", display: "+90 544 673 19 42" });
-    expect(DEFAULT_WHATSAPP).toBe("+90 544 673 19 42");
-    expect(DEFAULT_WHATSAPP_EGYPT).toBe("+20 104 256 0010");
-    expect(whatsappLines({ whatsapp: "+90 1", whatsappEgypt: "+20 100 000 0001" }).egypt.url).toBe("https://wa.me/201000000001");
+describe("72, 294 three WhatsApp support numbers", () => {
+  it("are the ones the owner gave: international, Türkiye's and Egypt's", () => {
+    expect([DEFAULT_WHATSAPP, DEFAULT_WHATSAPP_TURKIYE, DEFAULT_WHATSAPP_EGYPT]).toEqual(["+1 623 887 5265", "+90 541 847 79 76", "+20 104 256 0010"]);
+    const lines = whatsappLines(DEFAULT_CONTACT);
+    expect(lines).toEqual({
+      egypt: { region: "egypt", url: "https://wa.me/201042560010", display: "+20 104 256 0010" },
+      turkiye: { region: "turkiye", url: "https://wa.me/905418477976", display: "+90 541 847 79 76" },
+      international: { region: "international", url: "https://wa.me/16238875265", display: "+1 623 887 5265" },
+    });
   });
 
-  it("picks Egypt's number in Egypt and the international one elsewhere or when the country isn't known", () => {
-    const lines = whatsappLines({ whatsapp: DEFAULT_WHATSAPP, whatsappEgypt: DEFAULT_WHATSAPP_EGYPT });
-    expect(regionOf("EG")).toBe("egypt");
-    expect(regionOf("eg")).toBe("egypt");
-    expect(regionOf("TR")).toBe("international");
-    expect(regionOf(null)).toBe("international");
+  it("a setting saved before Türkiye had its own number gets the new ones, however the old one was written", () => {
+    for (const whatsapp of ["+90 544 673 19 42", "+905446731942", "+90 (544) 673-19-42"]) {
+      for (const setting of [{ whatsapp }, { whatsapp, whatsappEgypt: "+20 104 256 0010" }, { whatsapp, whatsappTurkiye: " " }]) {
+        expect(whatsappLines(setting), JSON.stringify(setting)).toEqual(whatsappLines(DEFAULT_CONTACT));
+      }
+    }
+  });
+
+  it("keeps what the team wrote: other numbers from before, and all of them once saved again", () => {
+    // Another number from before 294: it stays the international one, and Türkiye gets its default.
+    expect(whatsappLines({ whatsapp: "+44 20 7946 0000", whatsappEgypt: "+20 100 000 0001" })).toMatchObject({
+      international: { url: "https://wa.me/442079460000" },
+      turkiye: { url: "https://wa.me/905418477976" },
+      egypt: { url: "https://wa.me/201000000001" },
+    });
+    // The old number put back on purpose, with Türkiye's own next to it.
+    expect(whatsappLines({ whatsapp: "+90 544 673 19 42", whatsappTurkiye: "+90 541 847 79 76" }).international.display).toBe("+90 544 673 19 42");
+    expect(whatsappLines({ whatsapp: "+1 623 887 5265", whatsappTurkiye: "+90 555 000 00 01" }).turkiye.url).toBe("https://wa.me/905550000001");
+  });
+
+  it("picks the number of Egypt and of Türkiye there, and the international one elsewhere or when the country isn't known", () => {
+    const lines = whatsappLines(DEFAULT_CONTACT);
+    expect([regionOf("EG"), regionOf("eg"), regionOf("TR"), regionOf("tr")]).toEqual(["egypt", "egypt", "turkiye", "turkiye"]);
+    for (const country of ["GB", "US", "SA", "DE", "", null, undefined]) expect(regionOf(country), String(country)).toBe("international");
     expect(whatsappFor(lines, "EG").display).toBe("+20 104 256 0010");
-    expect(whatsappFor(lines, "GB").display).toBe("+90 544 673 19 42");
-    expect(whatsappFor(lines, undefined).display).toBe("+90 544 673 19 42");
+    expect(whatsappFor(lines, "TR").display).toBe("+90 541 847 79 76");
+    expect(whatsappFor(lines, "GB").display).toBe("+1 623 887 5265");
+    expect(whatsappFor(lines, undefined).display).toBe("+1 623 887 5265");
   });
 
-  it("tells Egypt in the browser by Cairo's time zone or an Egyptian language region", () => {
-    expect(browserInEgypt("Africa/Cairo", ["en-US"])).toBe(true);
-    expect(browserInEgypt("Europe/Istanbul", ["ar-EG", "ar"])).toBe(true);
-    expect(browserInEgypt("Europe/Istanbul", ["ar", "en-GB", "ar-EG"])).toBe(false);
-    expect(browserInEgypt("Europe/Istanbul", ["tr-TR"])).toBe(false);
-    expect(browserInEgypt(undefined, [])).toBe(false);
+  it("tells Egypt and Türkiye in the browser by their time zone, whatever the language", () => {
+    for (const languages of [["en-US"], ["ar-EG", "ar"], ["tr-TR", "tr"], ["zh-Hant-TW"], []]) {
+      for (const zone of ["Africa/Cairo", "Egypt"]) expect(browserRegion(zone, languages), `${zone} ${languages}`).toBe("egypt");
+      for (const zone of ["Europe/Istanbul", "Asia/Istanbul", "Turkey"]) expect(browserRegion(zone, languages), `${zone} ${languages}`).toBe("turkiye");
+    }
   });
 
-  it("writes both numbers with their labels in emails, in each language", () => {
+  it("294.9 gives a browser anywhere else the international number, a Turkish one in Berlin and an Egyptian one in London too", () => {
+    for (const languages of [["tr-TR", "tr"], ["ar-EG", "ar"], ["en-US"], []]) {
+      for (const zone of ["Europe/Berlin", "Europe/London", "Asia/Riyadh", "Asia/Dubai", "America/New_York", "America/Argentina/Ushuaia", "America/Port-au-Prince"]) {
+        expect(browserRegion(zone, languages), `${zone} ${languages}`).toBe("international");
+      }
+    }
+  });
+
+  it("294.9 goes by the language's region only when the time zone doesn't say where the browser is", () => {
+    for (const zone of [undefined, "", "UTC", "GMT", "Etc/UTC", "Etc/GMT-3", "+03:00"]) {
+      expect(browserRegion(zone, ["ar-EG", "ar"]), zone).toBe("egypt");
+      expect(browserRegion(zone, ["tr-TR", "tr"]), zone).toBe("turkiye");
+      expect(browserRegion(zone, ["ar", "en-GB", "ar-EG"]), zone).toBe("international");
+      expect(browserRegion(zone, ["ar", "tr"]), zone).toBe("international");
+      expect(browserRegion(zone, []), zone).toBe("international");
+    }
+  });
+
+  it("294.10 lists the number of the reader's own country first when it's known, then in the language's order", () => {
+    expect(regionOrder("en", "EG")).toEqual(["egypt", "international", "turkiye"]);
+    expect(regionOrder("en", "TR")).toEqual(["turkiye", "international", "egypt"]);
+    expect(regionOrder("en", "DE")).toEqual(["international", "turkiye", "egypt"]);
+    expect(regionOrder("ar", "TR")).toEqual(["turkiye", "egypt", "international"]);
+    expect(regionOrder("ar", "SA")).toEqual(["international", "egypt", "turkiye"]);
+    expect(regionOrder("tr", "de")).toEqual(["international", "turkiye", "egypt"]);
+    expect(regionOrder("tr", "eg")).toEqual(["egypt", "turkiye", "international"]);
+    // Without one, the language's own country first, as everywhere the reader isn't known.
+    for (const country of [undefined, null, ""]) {
+      expect(regionOrder("en", country)).toEqual(["international", "turkiye", "egypt"]);
+      expect(regionOrder("ar", country)).toEqual(["egypt", "turkiye", "international"]);
+      expect(regionOrder("tr", country)).toEqual(["turkiye", "egypt", "international"]);
+    }
+    // Each keeps the label of where it's for.
+    expect(whatsappList(whatsappLines(DEFAULT_CONTACT), { inEgypt: "a", inTurkiye: "b", international: "c" }, "ar", "SA").map((l) => [l.display, l.label])).toEqual([
+      ["+1 623 887 5265", "c"],
+      ["+20 104 256 0010", "a"],
+      ["+90 541 847 79 76", "b"],
+    ]);
+    expect(contactValues(DEFAULT_CONTACT, "en", "EG").yallapp_whatsapp).toBe("+20 104 256 0010 (In Egypt) · +1 623 887 5265 (International) · +90 541 847 79 76 (In Türkiye)");
+  });
+
+  it("writes the numbers with where each is for in emails, in each language, its own country first", () => {
     const contact = { whatsapp: DEFAULT_WHATSAPP, email: "info@yallapp.test" };
     expect(contactValues(contact, "en")).toEqual({
-      yallapp_whatsapp: "+20 104 256 0010 (In Egypt) · +90 544 673 19 42 (Outside Egypt)",
+      yallapp_whatsapp: "+1 623 887 5265 (International) · +90 541 847 79 76 (In Türkiye) · +20 104 256 0010 (In Egypt)",
       yallapp_whatsapp_egypt: "+20 104 256 0010",
-      yallapp_whatsapp_international: "+90 544 673 19 42",
+      yallapp_whatsapp_turkiye: "+90 541 847 79 76",
+      yallapp_whatsapp_international: "+1 623 887 5265",
       yallapp_email: "info@yallapp.test",
     });
-    expect(contactValues(contact, "ar").yallapp_whatsapp).toBe("+20 104 256 0010 (داخل مصر) · +90 544 673 19 42 (خارج مصر)");
-    expect(contactValues(contact, "tr").yallapp_whatsapp).toBe("+20 104 256 0010 (Mısır'da) · +90 544 673 19 42 (Mısır dışında)");
-    expect(bothWhatsApp(whatsappLines(contact), { inEgypt: "a", outsideEgypt: "b" })).toBe("+20 104 256 0010 (a) · +90 544 673 19 42 (b)");
+    expect(contactValues(contact, "ar").yallapp_whatsapp).toBe("+20 104 256 0010 (داخل مصر) · +90 541 847 79 76 (داخل تركيا) · +1 623 887 5265 (باقي الدول)");
+    expect(contactValues(contact, "tr").yallapp_whatsapp).toBe("+90 541 847 79 76 (Türkiye'de) · +20 104 256 0010 (Mısır'da) · +1 623 887 5265 (Diğer ülkeler)");
+    expect(allWhatsApp(whatsappLines(contact), { inEgypt: "a", inTurkiye: "b", international: "c" })).toBe("+1 623 887 5265 (c) · +90 541 847 79 76 (b) · +20 104 256 0010 (a)");
+  });
+
+  it("every value an email can use has a sample in the admin's email editor", () => {
+    const known = GLOBAL_PLACEHOLDERS.map((p) => p.name);
+    for (const name of Object.keys(contactValues(DEFAULT_CONTACT, "en"))) expect(known, name).toContain(name);
+    const samples = Object.fromEntries(GLOBAL_PLACEHOLDERS.map((p) => [p.name, p.sample]));
+    expect(samples).toMatchObject(contactValues(DEFAULT_CONTACT, "en"));
+  });
+
+  it("the old number is nowhere in what the website, the emails and the app say", () => {
+    const roots = ["src", "../../business/lib"];
+    const found = roots.flatMap((root) =>
+      readdirSync(root, { recursive: true, withFileTypes: true })
+        .filter((f) => f.isFile() && /\.(tsx?|dart|arb)$/.test(f.name))
+        .map((f) => join(f.parentPath, f.name))
+        .filter((file) => /\+90 544 673 19 42/.test(readFileSync(file, "utf8"))),
+    );
+    expect(found).toEqual([]);
   });
 });
 

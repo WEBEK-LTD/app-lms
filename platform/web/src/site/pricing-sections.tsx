@@ -16,7 +16,7 @@ import { isPeriodKey, periodUnit, type PeriodKey } from "@/lib/billing/periods";
 import { platformSetting } from "@/lib/settings/platform";
 import { getStore } from "@/lib/data";
 import { effectivePlans } from "@/lib/entitlements";
-import { getVisitorContact } from "@/lib/contact";
+import { getContact } from "@/lib/contact";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import { visitorPriceView } from "@/lib/billing/display";
 import { planFor, screenAltFor } from "@/lib/marketing-lang";
@@ -355,7 +355,7 @@ function answerOf(lang: Lang, text: string, tags: Record<string, (chunk: string)
  * (52), the billing periods (133) and the one the visitor chose (`?period=`).
  */
 export const pricingData = cache(async (lang: Lang, asked: string | null) => {
-  const contact = await getVisitorContact();
+  const contact = await getContact();
   const store = await getStore();
   const [all, view, extras] = await Promise.all([effectivePlans(store), visitorPriceView(store), platformSetting(store, "planExtras")]);
   // 133 The regular plans for sale, in the team's order (an archived or hidden one isn't).
@@ -412,7 +412,7 @@ export async function PricingPlans({ lang, w, params }: PageSectionProps) {
   const s = messagesFor(lang).studio;
   const lp = (path: string) => localePath(lang, path);
   const wa = (chunk: string) => (
-    <WhatsAppLink lines={contact.lines} country={contact.country}>
+    <WhatsAppLink lines={contact.lines}>
       {chunk}
     </WhatsAppLink>
   );
@@ -720,7 +720,7 @@ export async function PricingFaq({ lang, w, params }: PageSectionProps) {
       <div className="pr-faq-side">
         <span className="pr-eyebrow is-day">{w("eyebrow")}</span>
         <h2 id="pricing-faq-title">{w("title")}</h2>
-        <WhatsAppLink lines={contact.lines} country={contact.country} className="pr-faq-wa">
+        <WhatsAppLink lines={contact.lines} className="pr-faq-wa">
           <WhatsAppMark size={18} />
           {w("whatsapp")}
         </WhatsAppLink>

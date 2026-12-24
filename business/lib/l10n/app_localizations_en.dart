@@ -1952,7 +1952,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatsappInEgypt => 'In Egypt';
 
   @override
-  String get whatsappOutsideEgypt => 'Outside Egypt';
+  String get whatsappInTurkiye => 'In Türkiye';
+
+  @override
+  String get whatsappInternational => 'International';
 
   @override
   String get chat => 'Chat';

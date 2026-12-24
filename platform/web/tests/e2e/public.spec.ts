@@ -169,7 +169,15 @@ test("the landing page has the plans, the steps and the full footer", async ({ p
   await expect(footer).toContainText(companyNotice("en"));
   await expect(footer).toContainText("are trademarks of their owners");
   await expect(footer).not.toContainText(/16326894|Shelton/);
-  await expect(footer.getByRole("link", { name: "+90 544 673 19 42" })).toHaveAttribute("href", "https://wa.me/905446731942");
+  // 72, 294 The three support numbers, each with where it's for.
+  for (const [number, link, place] of [
+    ["+1 623 887 5265", "https://wa.me/16238875265", "International"],
+    ["+90 541 847 79 76", "https://wa.me/905418477976", "In Türkiye"],
+    ["+20 104 256 0010", "https://wa.me/201042560010", "In Egypt"],
+  ] as const) {
+    await expect(footer.getByRole("link", { name: number })).toHaveAttribute("href", link);
+    await expect(footer.getByRole("link", { name: number })).toContainText(place);
+  }
   await expect(footer.getByRole("link", { name: "Refund policy" })).toHaveAttribute("href", "/refund");
   await expect(footer.getByRole("link", { name: "Documentation" })).toHaveAttribute("href", "/docs");
 });

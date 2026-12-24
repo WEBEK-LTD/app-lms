@@ -3489,7 +3489,7 @@ The bell at the top of your dashboard shows what our team sends you (updates, an
 
 ## Getting help
 
-- **WhatsApp**: the **Support** link in your dashboard, the fastest way to reach us. We have two numbers, one for customers in Egypt and one for everywhere else: the dashboard opens the one for your account's country, and the [Contact](/contact) page shows both
+- **WhatsApp**: the **Support** link in your dashboard, the fastest way to reach us. We have three numbers, one for customers in Egypt, one for customers in Türkiye and one for everywhere else: the dashboard opens the one for your account's country, and the [Contact](/contact) page shows them all
 - **Email**: for anything you'd rather put in writing
 - This documentation, for step-by-step answers
 - **Yallapp Community**: ask other app makers and share what you built, at [community.yallapp.com.tr](https://community.yallapp.com.tr)
