@@ -1,7 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- the demos' own screenshots, in the approved phone frames. */
 import { WorkingInAccount } from "@/components/working-in-account";
 import { currentBrand } from "@/lib/agencies/current";
-import { brandText } from "@/lib/agencies/words";
 import { getClientContext } from "@/lib/auth/session";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
@@ -22,6 +21,7 @@ import { DEMO_BRANDS } from "@/lib/demo/content";
 import type { DemoLoop as DemoLoopFiles } from "@/lib/demo/loops";
 import { businessOf, hasLookShot, lookShotName, productOf, screensOf, startLooks } from "@/lib/demo/picker";
 import type { SignatureLook } from "@/lib/studio/demo-designs/signature";
+import { brandText } from "@/lib/agencies/words";
 import { browserWords, dashboardText, type DashboardText } from "@/lib/dashboard-lang";
 import { demoGuideFor, screenAltFor } from "@/lib/marketing-lang";
 import { WEBP_SCREENS } from "@/lib/marketing";
