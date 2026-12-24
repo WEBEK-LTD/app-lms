@@ -55,7 +55,17 @@ final class Http {
 		$data = '' === trim( $raw ) ? array() : json_decode( $raw, true );
 		if ( $code < 200 || $code >= 300 ) {
 			/* translators: 1: service name 2: HTTP status 3: the service's reason */
-			return new WP_Error( 'yalla_exams_api', trim( sprintf( __( '%1$s answered %2$d. %3$s', 'yalla-exams' ), $name, $code, self::reason( $data ) ) ), array( 'status' => $code ) );
+			$why = trim( sprintf( __( '%1$s answered %2$d. %3$s', 'yalla-exams' ), $name, $code, self::reason( $data ) ) );
+			// Which part of the request the service refused, when it says so (Stripe).
+			$param = $data['error']['param'] ?? '';
+			return new WP_Error(
+				'yalla_exams_api',
+				$why,
+				array(
+					'status' => $code,
+					'param'  => is_string( $param ) ? mb_substr( sanitize_text_field( $param ), 0, 100 ) : '',
+				)
+			);
 		}
 		return is_array( $data ) ? $data : array( 'raw' => mb_substr( sanitize_text_field( $raw ), 0, 200 ) );
 	}

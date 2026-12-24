@@ -4,7 +4,7 @@ Tags: exams, quiz, tests, question bank, lms
 Requires at least: 6.3
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: Proprietary
 
 Exams, quizzes and tests for WordPress, on their own or inside Yalla LMS.
@@ -65,6 +65,12 @@ deleted" in Exams › Exam settings › General. Exams, questions and results ar
 shared with Yalla LMS and are only erased when Yalla LMS is not on the site.
 
 == Changelog ==
+
+= 1.0.5 =
+* Selling an exam with Stripe works on new Stripe accounts. Some have "Managed
+  Payments" on by default, and Stripe then refused every exam ("the product tax
+  code is missing"). The payment page now opens with it off: the site's owner is
+  the seller, as before.
 
 = 1.0.4 =
 * Import from Quiz Maker brings everything over: fill in the blanks, dropdown blanks
