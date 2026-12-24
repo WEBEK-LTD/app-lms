@@ -52,7 +52,7 @@ export async function solutionMetadata(lang: Lang, id: string): Promise<Metadata
 export async function SolutionPage({ lang, id }: { lang: Lang; id: string }) {
   const s = solutionFor(lang, id);
   // 277 An old address: its redirect (Admin › SEO › Redirects), else not found.
-  if (!s) return redirectOrNotFound(lang, `/solutions/${id}`);
+  if (!s) return redirectOrNotFound(lang, `/solutions/${id}`, { kept: true });
   const m = messagesFor(lang);
   const ld = (
     <>

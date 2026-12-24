@@ -28,7 +28,7 @@ export async function compareOneMetadata(lang: Lang, name: string): Promise<Meta
   }
   const c = competitor(name);
   // 277 An old address: its redirect (Admin › SEO › Redirects), else not found.
-  if (!c) return redirectOrNotFound(lang, `/compare/${name}`);
+  if (!c) return redirectOrNotFound(lang, `/compare/${name}`, { kept: true });
   const m = COMPARE_TEXT[lang];
   return seoPageMetadata(lang, { title: fill(lang, m.vsMetaTitle, { name: c.name }), description: fill(lang, m.vsMetaDescription, { name: c.name }), path: `/compare/${c.id}` });
 }
@@ -57,7 +57,7 @@ function wins(c: Competitor): { label: Record<Lang, string>; id: string }[] {
 export async function CompareOnePage({ lang, name }: { lang: Lang; name: string }) {
   if (name === DUO_SLUG) return <DuoPage lang={lang} />;
   const c = competitor(name);
-  if (!c) return redirectOrNotFound(lang, `/compare/${name}`);
+  if (!c) return redirectOrNotFound(lang, `/compare/${name}`, { kept: true });
   const m = COMPARE_TEXT[lang];
   const lead = leadOver(c);
   const list = wins(c);

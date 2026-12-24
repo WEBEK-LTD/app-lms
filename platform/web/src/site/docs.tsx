@@ -111,7 +111,7 @@ export async function docMetadata(lang: Lang, slug: string): Promise<Metadata> {
 export async function DocPage({ lang, slug }: { lang: Lang; slug: string }) {
   const article = docBySlug(slug);
   // 277 An old address: its redirect (Admin › SEO › Redirects), else not found.
-  if (!article) return redirectOrNotFound(lang, `/docs/${slug}`);
+  if (!article) return redirectOrNotFound(lang, `/docs/${slug}`, { kept: true });
   // 281 part 5: the articles' template (src/site/docs-sections.tsx), as published in the site editor or as in code.
   return (
     <DocFrame lang={lang} item={article.slug}>
