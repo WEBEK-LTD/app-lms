@@ -1215,6 +1215,14 @@ are separate.
   rendered: `/`, `/pricing`, `/yallapp-studio` and their `/ar`, `/tr` versions are dynamic
   (prices, Phase 52, and `lib/geo-vary.ts` lists them), the others are
   static. Pages never redirect by the browser's languages.
+- **A page that isn't there, behind sign-in** (297.2). Each area says it in
+  its own menu and language, never on the website's page: a `[...missing]`
+  page that only calls `notFound()`, under the area's layout (so signing in
+  comes first), and the area's `not-found.tsx`
+  (`components/dashboard-not-found.tsx`). A new area needs both. The
+  dashboard's stand in `src/app/(missing)/dashboard`, apart from its pages:
+  below a `loading.tsx` an answer starts before the page is known, always
+  with 200.
 - **Paths** (`src/i18n/paths.ts`). `localePath(lang, href)` gives a link in a
   language (paths that aren't site pages, like `/dashboard`, stay as they
   are, with any `?` and `#`), `switchLangPath(path, lang)` the same page in
@@ -1410,6 +1418,15 @@ dashboard.
   database) goes through `brandText`; a page beside the dashboard's and
   Studio's layouts takes its title from `pageHead`, which also leaves our
   website's description, link preview and installable app out.
+- **An agency's name in emails and links** (92.8, 297.4;
+  `lib/agencies/brand.ts`). An email takes the brand of its reader's account
+  or, for a colleague without one, of the teams they are on; one about
+  someone else's account (an invitation to a client's team) is given it
+  (`sendTemplate`'s `brand`). `agencyMailWords` rewords the templates'
+  sentences about us, `rebrandMail` the name, the logo and the links to the
+  pages an agency's address serves (`host-pages.ts`). A link shown in the
+  dashboard to be opened elsewhere (the preview on a phone, an app's
+  download page) starts with `publicBase(brand, appUrl())`, not `appUrl()`.
 
 ## The Owner API: Yallapp Business (Phase 58)
 
