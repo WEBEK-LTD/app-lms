@@ -306,7 +306,7 @@ test("changing plans: a lower plan from the end of the period, an upgrade by car
   await expect(admin.getByRole("status")).toBeVisible();
 
   await own.goto("/dashboard/license");
-  const change = own.getByRole("region", { name: "Change plan" });
+  const change = own.getByRole("region", { name: "Change or extend your plan" });
   await expect(change.locator('[data-plan="pro"]')).toContainText("Current plan");
   await change.locator('[data-plan="growth"]').getByRole("button", { name: "Switch when this period ends" }).click();
   await expect(own.getByRole("status").first()).toContainText("moves to Growth on");
@@ -336,17 +336,17 @@ test("changing plans: a lower plan from the end of the period, an upgrade by car
   await expect(business.getByText("Business saved.")).toBeVisible();
 
   await own.goto("/dashboard/license");
-  await own.getByRole("region", { name: "Change plan" }).locator('[data-plan="business"]').getByRole("link", { name: "Upgrade to Business" }).click();
-  await expect(own).toHaveURL(/\/dashboard\/license\?plan=business#renew$/);
+  const higher = change.locator('[data-plan="business"]');
   // Pro has no card price: its 100 days carry over one for one.
-  await expect(own.getByText(/Upgrade: starts today, with (99|100) days credited/)).toBeVisible();
-  await own.getByLabel("City").fill("Izmir");
-  await own.getByLabel("Billing address").fill("Kordon Boyu 9, Konak");
-  await own.getByRole("button", { name: "Pay by card" }).click();
+  await expect(higher.getByText(/Upgrade: starts today, with (99|100) days credited/)).toBeVisible();
+  // iyzico's checkout needs the city and the address (296: asked for only with it).
+  await change.getByLabel("City").fill("Izmir");
+  await change.getByLabel("Billing address").fill("Kordon Boyu 9, Konak");
+  await higher.getByRole("button", { name: "Upgrade to Business" }).click();
   await expect(own.getByText("Total 9000.00")).toBeVisible();
   await own.getByRole("button", { name: "Pay with test card" }).click();
   await expect(own).toHaveURL(/\/dashboard\/license\?payment=paid$/);
-  await expect(own.getByRole("region", { name: "Change plan" }).locator('[data-plan="business"]')).toContainText("Current plan");
+  await expect(higher).toContainText("Current plan");
 
   // Put the settings back.
   await admin.goto("/admin/plans?plan=business");

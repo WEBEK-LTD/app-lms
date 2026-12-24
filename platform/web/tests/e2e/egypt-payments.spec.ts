@@ -120,14 +120,14 @@ test("the team adds Yallapp's Kashier and Fawaterk accounts", async () => {
 
 test("a new client pays the plan in Egyptian pounds on Kashier", async () => {
   await signUp(own, client, "+20 100 123 4567");
-  await expect(own.getByRole("heading", { name: "Pay by card" })).toBeVisible();
-  // 121 On the Plan page, in the payment form (the plans above show the price too). 291.2 In dollars, Egypt included; Kashier charges the pounds, said under it.
-  await expect(own.locator("#renew").getByText("$240 / year")).toBeVisible();
-  await expect(own.locator("#renew [data-charge-line]")).toHaveText(/You'll be charged EGP\s12,000 \(about \$240\)/);
+  await expect(own.getByRole("heading", { name: "Choose your plan" })).toBeVisible();
+  // 121 On the Plan page. 291.2 In dollars, Egypt included; Kashier charges the pounds, said under the plan's button.
+  const pro = own.locator('[data-plan-chooser] [data-plan="pro"]');
+  await expect(pro.locator("[data-plan-price]")).toContainText("$240 / year");
+  await expect(pro.locator("[data-charge-line]")).toHaveText(/You'll be charged EGP\s12,000 \(about \$240\)/);
   await expect(own.getByText("You enter your card on Kashier's secure page.")).toBeVisible();
-  await own.getByLabel("City").fill("Cairo");
-  await own.getByLabel("Billing address").fill("12 Tahrir Street, Downtown");
-  await own.getByRole("button", { name: "Pay and activate" }).click();
+  // 296 The plan's button goes straight to Kashier's page: no address first.
+  await pro.getByRole("button", { name: "Choose Pro" }).click();
   await expect(own.getByText("Total 12000.00")).toBeVisible();
   await own.getByRole("button", { name: "Pay with test card" }).click();
 
@@ -148,11 +148,9 @@ test("with Fawaterk chosen, the client extends the plan there", async () => {
   await expect(billing.getByText("Plans are paid through Yallapp's Fawaterk account.")).toBeVisible();
 
   await own.goto("/dashboard/license");
-  const renew = own.getByRole("region", { name: "Extend by card or change plan" });
-  await expect(renew).toContainText("You enter your card on Fawaterk's secure page.");
-  await renew.getByLabel("City").fill("Giza");
-  await renew.getByLabel("Billing address").fill("5 Pyramids Road, Haram");
-  await renew.getByRole("button", { name: "Pay by card" }).click();
+  const plans = own.getByRole("region", { name: "Change or extend your plan" });
+  await expect(plans).toContainText("You enter your card on Fawaterk's secure page.");
+  await plans.locator('[data-plan="pro"]').getByRole("button", { name: "Renew Pro" }).click();
   await expect(own.getByText("Total 12000.00")).toBeVisible();
   await own.getByRole("button", { name: "Pay with test card" }).click();
   await expect(own).toHaveURL(/\/dashboard\/license\?payment=paid$/);
