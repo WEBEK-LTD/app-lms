@@ -72,9 +72,10 @@ const BEFORE: Record<string, Record<L, string>> = {
   contact: { en: "c24cec8a51faecbaaac1896d1e5b3e1be8b7eee3b330c5e1e05e2cd7b46e9d1c", ar: "8746e125258d0af59a1efa03a51d4a0788869d0c2bfee8f574ca7730ef4901ae", tr: "f1cc1af3c13b743ce8c7fa4da5f07339da5acff28fe20381dc7dd53bedfe900f" },
   faq: { en: "f8b807eb8e40c3987b2998af485acb7a21496dc3f1e9c2541f83187ac77068f8", ar: "3d4c622eca84802e3a57b2ff61bf76677e21f14c8b48e50c6b488ec55e2c8759", tr: "45596dda7113b5bfba5cf0d95f6478f4c575b6c1540f266349a67f888f48c2ea" },
   // The pricing page with every period and lifetime on sale (`?period=` none, 12 and lifetime).
-  "periods-": { en: "1375ce0198fed9afd0a2051fec1323359ecb63844083dd14ea810e10a4e34932", ar: "399f59bc6463d9f318761421a903859753de1df715e478e7166884134d55adc7", tr: "56a978ed20c39521dab00b14292a48495fd79ce9af5feb0edbc487713a8bb607" },
-  "periods-12": { en: "f6d0f27e2c741d585809bdcdf5b006dd5e2685310fb73b4287cbe9f46dc3eac0", ar: "eaaa0d6521e1d808dad693ed2550744590b9b58f1abb9df6b6b9ff49514d2d85", tr: "1be25cd6a1c40704166feecc9ecd10eb78e18e2531875129d603e0e459dc11c9" },
-  "periods-lifetime": { en: "3e37aee3fcd0f364109d40b78d632159d0d889b10804f3cbab3ba7ab644561c4", ar: "3a0eb8cf05581177ef7eb09f4f1115e0134df4bfa6bb064a07c3649e2799918a", tr: "e9e5b4188e2ea4c91e9b67e2729104663af55d6c4f6eb24275446c514630b8bf" },
+  // 293 Taken again on 24 December 2026: the Studio plan's card says its app users, languages and support, and its missing choice as it is ("Pages saved as your own templates"), are their only changes.
+  "periods-": { en: "fd77a885f5a4e91f47e1bd3dca15e8214580c4d4467e48549a7cd49cb9ef616d", ar: "1afb610e2478232b6fa796c64af8e8a6b3744ba6590f1671c88a5a23f4566621", tr: "6233ba71a07bcb72a985ed6c6c2e4d655cade9468d88504b014d4ad8e26a036b" },
+  "periods-12": { en: "dd605e7d85bae6e729c9cd912a9a657c1850b26ce26e6112e6fd8682c7cadc3e", ar: "539ecf737621c3bec2d3da5b43be3f1af1d24cb12afead3dac164ff69f23fbfc", tr: "7d964b26b7464db4c3b1581a894f89fc64e09c1cf09d1ca0f767ef9ee65ba25d" },
+  "periods-lifetime": { en: "5a9aea2daa23720758525981f64a31712467d38d756521fc06bf53178fbb39a8", ar: "0c588f6722a40cd1b143d89ac8786c3dca46032cc3f9223fe329443efa80c8b3", tr: "aee3b5232259ead01212e9175ba56d098c17258e59eb41e8b5f6e4e001fd7570" },
 };
 
 /** Plans with every period and lifetime, typed as the team would in Admin › Plans (none of them Yallapp's prices). */

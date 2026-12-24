@@ -131,7 +131,7 @@ export const NEW_YEAR_TR: NewYearText = {
     signUp: "Hesap oluşturun",
     none: "Yallapp Studio {plan} için bu kampanyada henüz fiyat yok. Bize yazın, fiyat belli olunca haber verelim.",
     noneLink: "Yallapp Studio {plan} paketini normal fiyatıyla görün",
-    signedOutNote: "Yeni misiniz? Hesabınızı oluşturun, Yallapp Studio'da bir proje başlatın ve Paket sayfasında {plan} seçin: kodu orada yazın ya da buraya dönüp düğmeye basın.",
+    signedOutNote: "Yeni misiniz? Hesabınızı oluşturun, Yallapp Studio'da bir proje başlatın ve Paket sayfasında {planName} seçin: kodu orada yazın ya da buraya dönüp düğmeye basın.",
   },
   steps: {
     title: "Nasıl işler",

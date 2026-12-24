@@ -691,7 +691,7 @@ export function StudioPlanForm({
             key={`texts-${state.ok ? (state.round ?? 0) : 0}`}
             plan={texts}
             state={state}
-            highlightsHint="One line per point. Empty: written from the plan's numbers when you save, and again when they change, until you write your own."
+            highlightsHint="One line per point. Empty: written from the plan's numbers, always as they are now, until you write your own."
           />
         </div>
         <div className={panel}>

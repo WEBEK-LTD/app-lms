@@ -17,6 +17,7 @@ import type { OccasionRecord, PaymentProviderId } from "@/lib/data/types";
 import { effectivePlans } from "@/lib/entitlements";
 import { ALL_SOLUTIONS, screenSrc, STUDIO_SOLUTIONS, type AppScreen } from "@/lib/marketing";
 import { allSolutionsFor, planFor, screenAltFor } from "@/lib/marketing-lang";
+import { linesBeside } from "@/lib/plan-highlights";
 import { hasFeature, plansForSale, type PlanInfo, type PriceView } from "@/lib/plans";
 import type { JsonLd } from "@/lib/seo";
 import { yallappBilling } from "@/lib/settings/platform";
@@ -479,6 +480,8 @@ function PlanCard({ lang, t, plan, price, on, family, percent }: { lang: Lang; t
           { icon: "smartphone" as const, text: hasFeature(plan, "ios") ? m.androidIos : m.android },
           { icon: "photo_library" as const, text: formatMessage(lang, m.storage, { size: storageText(lang, plan.limits.storageGb) }) },
         ];
+  // 293 Its lines about anything the ones above don't say.
+  const other = linesBeside(lang, plan, ["phones", "storage", "publish", "stores"]).slice(0, 5);
   return (
     <li
       data-plan={plan.id}
@@ -545,9 +548,9 @@ function PlanCard({ lang, t, plan, price, on, family, percent }: { lang: Lang; t
             {planStoresLineFor(lang, plan)}
           </li>
         </ul>
-        {plan.highlights.length ? (
+        {other.length ? (
           <ul className="bf-plan-highlights">
-            {plan.highlights.slice(0, 5).map((item) => (
+            {other.map((item) => (
               <li key={item}>
                 <Icon name="check" size={16} />
                 {item}

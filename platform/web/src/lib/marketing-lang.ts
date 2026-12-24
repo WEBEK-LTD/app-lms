@@ -162,8 +162,8 @@ export function numberWordFor(lang: Lang, n: number): string {
  * the English, until the team writes the language's own.
  */
 const EXTRA_LINES: Record<Exclude<Lang, "en">, Record<string, string>> = {
-  ar: { "We publish to Google Play & App Store": "ننشر لك على Google Play وApp Store" },
-  tr: { "We publish to Google Play & App Store": "Google Play ve App Store'da sizin için yayınlarız" },
+  ar: { "We publish to Google Play & App Store": "ننشر لك على Google Play وApp Store", "Ready-made page templates": "قوالب صفحات جاهزة" },
+  tr: { "We publish to Google Play & App Store": "Google Play ve App Store'da sizin için yayınlarız", "Ready-made page templates": "Hazır sayfa şablonları" },
 };
 
 const lineMaps = new Map<Lang, Map<string, string>>();

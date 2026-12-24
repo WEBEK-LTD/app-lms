@@ -4,6 +4,7 @@ import { isPeriodKey, isPeriodMonths, paymentMonthsOf, periodOfMonths, periodUni
 import { suggestedPrice } from "./billing/suggested-prices";
 import { APP_STORES, MORE_STORES_AUTO_TEXT, PUBLISHED_STORES, PUBLISHED_STORES_TEXT, STORE_FACTS, storesFor, type AppStore } from "./stores";
 import { RAW_RETENTION_DAYS } from "./analytics/types";
+import { planHighlights, writtenByCode, type HighlightLang } from "./plan-highlights";
 
 /**
  * Yallapp's plans (roadmap 9.2 and 13.1): four tiers, each with features and
@@ -231,6 +232,8 @@ export interface PlanInfo {
   limits: PlanLimits;
   /** Bullet points on the pricing page. */
   highlights: string[];
+  /** 293 A Studio plan's languages whose bullet points are written from its numbers as they are now (lib/plan-highlights.ts), not by the team. */
+  writtenIn?: HighlightLang[];
   /** Shown on the pricing page when there's no fixed price, e.g. "On request". */
   price: string;
   period: string | null;
@@ -310,7 +313,21 @@ export type PlanSetting = Pick<PlanInfo, "name" | "tagline" | "features" | "high
    * has it until the team saves the plan again.
    */
   courierAppKnown?: true;
+  /**
+   * 293 A Studio plan saved knowing that lines written from its numbers
+   * aren't kept: it has only the lines the team wrote. An edit from before
+   * kept the written ones too; they're known by their words (`writtenByCode`).
+   */
+  linesKnown?: true;
 };
+
+/**
+ * 293 Taglines a plan came with before. An edit keeps every text the form
+ * showed, so this one, from when clients published by themselves, went on
+ * showing (in English in every language) after 138 changed it: it was never
+ * the team's.
+ */
+const EARLIER_TAGLINES: Record<string, Plan> = { "An Android app, published by you with our guides": "starter" };
 
 const BASE_LIMITS: PlanLimits = { appUsers: null, languages: null, sources: null, storageGb: 2, analyticsMonths: 3, teamMembers: 1, support: "email", accountManager: false, customFeatures: false };
 
@@ -903,6 +920,32 @@ function featuresOf(edit: PlanSetting, base: PlanInfo): PlanFeature[] {
   return withIncludedFeatures([...saved, ...later, ...(secondApp ? (["courier_app"] as const) : [])]) as PlanFeature[];
 }
 
+function taglineOf(edit: PlanSetting, base: PlanInfo): string {
+  const from = typeof edit.tagline === "string" ? EARLIER_TAGLINES[edit.tagline] : undefined;
+  return from ? PLAN_INFO[from].tagline : (edit.tagline ?? base.tagline);
+}
+
+/**
+ * 293 A Studio plan with the lines the team didn't write (left empty, or
+ * kept from the plan's old numbers) written from the numbers it has now, in
+ * each language.
+ */
+function withWrittenLines(plan: PlanInfo, edit: PlanSetting): PlanInfo {
+  const written = (lang: HighlightLang, lines: readonly string[] | undefined) => !Array.isArray(lines) || !lines.length || (edit.linesKnown !== true && writtenByCode(lang, lines));
+  const writtenIn: HighlightLang[] = [];
+  const next: PlanInfo = { ...plan };
+  if (written("en", edit.highlights)) {
+    next.highlights = planHighlights("en", plan);
+    writtenIn.push("en");
+  }
+  for (const lang of PLAN_TEXT_LANGS) {
+    if (!written(lang, plan.translations?.[lang]?.highlights)) continue;
+    next.translations = { ...next.translations, [lang]: { ...next.translations?.[lang], highlights: planHighlights(lang, plan) } };
+    writtenIn.push(lang);
+  }
+  return writtenIn.length ? { ...next, writtenIn } : next;
+}
+
 export function plansWith(settings: Partial<Record<Plan, PlanSetting>> | null | undefined): Record<Plan, PlanInfo> {
   const merge = (plan: Plan): PlanInfo => {
     const base = PLAN_INFO[plan];
@@ -926,12 +969,12 @@ export function plansWith(settings: Partial<Record<Plan, PlanSetting>> | null | 
     const periods = cleanPlanPeriods(edit.periods);
     const extraLimits = cleanExtraLimits(edit.extraLimits);
     const translations = cleanPlanTranslations(edit.translations);
-    return {
+    const info: PlanInfo = {
       ...base,
       ...price,
       period,
       name: edit.name || base.name,
-      tagline: edit.tagline ?? base.tagline,
+      tagline: taglineOf(edit, base),
       highlights: Array.isArray(edit.highlights) && edit.highlights.length ? edit.highlights : base.highlights,
       features: featuresOf(edit, base),
       limits: cleanLimits(edit.limits, base.limits),
@@ -948,12 +991,26 @@ export function plansWith(settings: Partial<Record<Plan, PlanSetting>> | null | 
       // 133 Only a plan of the same family it could have been copied from.
       ...(isPlan(edit.copiedFrom) && edit.copiedFrom !== plan && planFamily(edit.copiedFrom) === planFamily(plan) ? { copiedFrom: edit.copiedFrom } : {}),
     };
+    return planFamily(plan) === "studio" ? withWrittenLines(info, edit) : info;
   };
   return Object.fromEntries(PLANS.map((plan) => [plan, merge(plan)])) as Record<Plan, PlanInfo>;
 }
 
-/** A full edit of a plan, as the admin saves it. */
+/** 293 A plan's texts in Arabic and Turkish without the lines written from its numbers. */
+function ownTranslations(plan: PlanInfo): PlanTranslations | undefined {
+  if (!plan.translations || !plan.writtenIn?.length) return plan.translations;
+  const own: PlanTranslations = {};
+  for (const lang of PLAN_TEXT_LANGS) {
+    const text = { ...plan.translations[lang] };
+    if (plan.writtenIn.includes(lang)) delete text.highlights;
+    if (Object.keys(text).length) own[lang] = text;
+  }
+  return Object.keys(own).length ? own : undefined;
+}
+
+/** A full edit of a plan, as the admin saves it: 293 a Studio plan's lines only where the team wrote them. */
 export function planSettingOf(plan: PlanInfo): PlanSetting {
+  const translations = ownTranslations(plan);
   return {
     version: 2,
     name: plan.name,
@@ -962,13 +1019,14 @@ export function planSettingOf(plan: PlanInfo): PlanSetting {
     knownFeatures: [...PLAN_FEATURE_IDS],
     courierAppKnown: true,
     limits: { ...plan.limits },
-    highlights: [...plan.highlights],
+    highlights: plan.writtenIn?.includes("en") ? [] : [...plan.highlights],
+    ...(planFamily(plan.id) === "studio" ? { linesKnown: true as const } : {}),
     price: plan.price,
     priceCents: plan.priceCents,
     usdCents: plan.usdCents,
     onRequest: plan.onRequest,
     billingMonths: plan.billingMonths,
-    ...(plan.translations ? { translations: plan.translations } : {}),
+    ...(translations ? { translations } : {}),
     ...(plan.offered !== undefined ? { offered: plan.offered } : {}),
     // 133
     ...(plan.periods ? { periods: plan.periods } : {}),
