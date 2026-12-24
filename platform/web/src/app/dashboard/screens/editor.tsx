@@ -944,7 +944,8 @@ function SystemAccountPhone({ look, dark, lang, brand, accent, image, testId }: 
   return (
     <ScaledPhone width={390}>
       <div className="relative aspect-[9/19] overflow-hidden rounded-[54px] border-[12px] border-midnight" data-testid={testId} data-header={`system-${look}`} data-dark={dark ? "" : undefined} dir={lang === "ar" ? "rtl" : "ltr"}>
-        <div className="flex flex-col">
+        {/* The screen fills the phone: under a short one the page behind showed, dark in the dashboard's dark theme. */}
+        <div className="absolute inset-0 flex flex-col">
           <SystemScreen screen="account" look={look} dark={dark} lang={lang} brand={brand} accent={accent} image={image} title={null} hidesTitle={false} top={44} />
         </div>
       </div>
