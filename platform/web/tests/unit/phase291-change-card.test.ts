@@ -35,6 +35,8 @@ function fakeStripe() {
     const [path, query] = r.path.split("?");
     const form = new URLSearchParams(r.body);
     if (r.method === "POST" && path === "/v1/checkout/sessions") {
+      // 291.17 A new Stripe account's Managed Payments, on unless the session says otherwise, doesn't take a session in setup mode.
+      if (form.get("managed_payments[enabled]") !== "false") return { status: 400, json: { error: { type: "invalid_request_error", message: "Managed Payments doesn't support this session." } } };
       const id = `cs_test_${sessions.size + 1}`;
       sessions.set(id, { mode: form.get("mode")!, status: "open", customer: form.get("customer"), subscription: form.get("metadata[subscription_id]"), intent: null });
       return ok({ id, url: `https://checkout.stripe.test/${id}` });
@@ -115,6 +117,7 @@ describe("291.12 changing the card a renewal is charged to", () => {
       cancel_url: BACK.cancelled,
       "metadata[subscription_id]": "sub_1",
       "setup_intent_data[metadata][subscription_id]": "sub_1",
+      "managed_payments[enabled]": "false",
     });
   });
 

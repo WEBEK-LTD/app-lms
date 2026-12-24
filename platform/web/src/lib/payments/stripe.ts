@@ -201,6 +201,29 @@ const record = (value: unknown): Record<string, unknown> | null =>
   value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
 const text = (value: unknown): string | null => (typeof value === "string" && value !== "" ? value : null);
 
+/**
+ * 291.17 Opens a Checkout Session, always outside Stripe's Managed Payments
+ * (docs.stripe.com/payments/managed-payments/set-up). New Stripe accounts can
+ * have it on by default: Stripe then sells in the account's place, takes a fee
+ * of its own, sells digital products only and refuses a line without a product
+ * tax code ("Invalid line_items[0]: the product tax code is missing"). Here the
+ * account's own business sells, whatever that setting says: its name is on the
+ * receipt and the terms, and its orders, renewals and refunds are its own.
+ * Stripe takes the parameter from version 2025-03-31.basil on; if it ever
+ * answers that it doesn't know it, the session is opened without it.
+ */
+export async function openCheckoutSession(
+  keys: StripeKeys,
+  params: Record<string, unknown>,
+  options: Options & { idempotencyKey?: string } = {},
+): Promise<{ status: number; json: Record<string, unknown> | null }> {
+  const path = "/v1/checkout/sessions";
+  const opened = await call(keys, "POST", path, { ...params, managed_payments: { enabled: false } }, options);
+  if (opened.status !== 400 || !text(record(opened.json?.error)?.param)?.startsWith("managed_payments")) return opened;
+  // Stripe keeps one answer per idempotency key: another request, another key.
+  return call(keys, "POST", path, params, { ...options, ...(options.idempotencyKey ? { idempotencyKey: `${options.idempotencyKey}-plain` } : {}) });
+}
+
 /** Stripe's own words, with any key in them cut to its last four characters (Stripe masks most of it already). */
 export function scrubStripeText(value: string): string {
   return value.replace(/\b((?:sk|rk|pk)_(?:test|live)_|whsec_)[A-Za-z0-9*+/=]+/g, (whole, prefix: string) => `${prefix}…${whole.slice(-4).replace(/\*/g, "")}`);
@@ -269,10 +292,8 @@ export async function createStripeSession(keys: StripeKeys, request: StripeSessi
   if (recurring && (recurring.intervalCount < 1 || (recurring.interval === "year" ? recurring.intervalCount > 3 : recurring.intervalCount > 36))) {
     throw new StripeError("Stripe renews a subscription at most every 3 years.");
   }
-  const { status, json } = await call(
+  const { status, json } = await openCheckoutSession(
     keys,
-    "POST",
-    "/v1/checkout/sessions",
     {
       mode: recurring ? "subscription" : "payment",
       ...(request.embedded ? { ui_mode: "embedded", return_url: request.returnUrl } : { success_url: request.returnUrl, cancel_url: request.returnUrl }),
