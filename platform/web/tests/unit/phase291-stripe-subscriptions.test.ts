@@ -153,6 +153,22 @@ describe("291.4 Stripe renews Yallapp's plans", () => {
     expect(delivered).toHaveLength(1);
   });
 
+  it("291.15 refuses a Thin event with what to change in Stripe, and reads nothing", async () => {
+    const { setup, stripe } = await paidFirstMonth();
+    await saveAccounts(setup.store);
+    stripe.renew("in_2", NEXT_END);
+    const delivered: PlanPayment[] = [];
+    const deps = webhookDeps(setup.store, STRIPE, stripe.fetcher, { delivered });
+    const calls = stripe.calls.length;
+    const body = Buffer.from(JSON.stringify({ id: "evt_thin", object: "v2.core.event", type: "v1.invoice.paid", livemode: false, related_object: { id: "in_2", type: "invoice", url: "/v1/invoices/in_2" } }));
+    expect(await handleYallappStripeWebhook(deps, body, stripeSignatureHeader(body, WHSEC, Math.floor(NOW.getTime() / 1000)))).toEqual({
+      status: 400,
+      body: { error: "thin_payload", message: expect.stringContaining("payload style Snapshot") },
+    });
+    expect(delivered).toHaveLength(0);
+    expect(stripe.calls.length).toBe(calls);
+  });
+
   it("asks for the signing secret before taking webhooks", async () => {
     const { setup, stripe } = await paidFirstMonth();
     const deps = webhookDeps(setup.store, STRIPE, stripe.fetcher);

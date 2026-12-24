@@ -18,13 +18,14 @@ import { checkTestCode, OTP_TEST_TTL_SECONDS, sendTestCode, type OtpTestTicket }
 import { parseAnyPhone } from "@/lib/hosted/phone";
 import { checkIyzicoKeys } from "@/lib/payments/iyzico";
 import { validKashierMerchantId } from "@/lib/payments/kashier";
-import { checkAccount, isYallappLocalProvider, isYallappProvider, PROVIDER_NAME } from "@/lib/payments/provider";
+import { checkAccount, isYallappLocalProvider, isYallappProvider, PROVIDER_NAME, type PaymentAccount } from "@/lib/payments/provider";
 import { stripeTestKey, validStripeKey, validStripeWebhookSecret } from "@/lib/payments/stripe-keys";
-import { readRate } from "@/lib/billing/prices";
-import { readDollarsFirst } from "@/lib/billing/dollars-first";
+import { egpRateText, readRate } from "@/lib/billing/prices";
+import { poundsOnly, readDollarsFirst } from "@/lib/billing/dollars-first";
 import { PERIOD_KEYS, periodOfMonths, type PeriodMonths } from "@/lib/billing/periods";
 import { cardPlans } from "@/lib/billing/plan-payment";
 import { keysRefusal, realRenewals } from "@/lib/billing/renewal-keys";
+import { PAYPAL_WEBHOOK_PATH, paypalWebhookCheck, STRIPE_WEBHOOK_PATH, stripeWebhookCheck, type OwnWebhookCheck } from "@/lib/billing/webhook-check";
 import {
   isAddedPlan,
   isIncludedFeature,
@@ -36,6 +37,7 @@ import {
   PLAN_TEXT_LANGS,
   planPriceOf,
   planSettingOf,
+  planPeriods,
   plansWith,
   STUDIO_PLANS,
   STUDIO_PLANS_SHOWN,
@@ -415,7 +417,9 @@ export async function saveStripeSettingAction(_: FormState, formData: FormData):
         ? " The webhook's signing secret saved before is kept: if this key is another Stripe account's, paste that account's too."
         : ""
       : `${saved?.value.webhookSecretEncrypted ? ` The signing secret saved ${otherMode ? `was the ${sandbox ? "live" : "test"} webhook's` : "before isn't kept with other keys"}.` : ""} Add the ${sandbox ? "test" : "live"} webhook's signing secret too: without it, renewals are found by the hourly check only.`;
-  return { ok: true, message: `${accepted ? "Stripe account saved" : "Saved. Stripe couldn't be reached to check the key"} (${sandbox ? "test" : "live"} mode).${noSecret}` };
+  // 291.15 A step missed in Stripe is said now, while its page is open.
+  const webhook = accepted ? await webhookOf(account, null) : null;
+  return { ok: true, message: `${accepted ? "Stripe account saved" : "Saved. Stripe couldn't be reached to check the key"} (${sandbox ? "test" : "live"} mode).${noSecret}${webhook && !webhook.ok ? ` ${webhook.text}` : ""}` };
 }
 
 /**
@@ -457,7 +461,8 @@ export async function savePaypalSettingAction(_: FormState, formData: FormData):
   const noWebhook = keptWebhook
     ? ""
     : `${otherApp && saved?.value.webhookId ? " The webhook ID saved was the other app's." : ""} Add this app's webhook ID too: without it, renewals are found by the hourly check only.`;
-  return { ok: true, message: `${accepted ? "PayPal account saved" : "Saved. PayPal couldn't be reached to check the keys"}.${noWebhook}`, values: { ...values, webhookId: keptWebhook ?? "" } };
+  const webhook = accepted ? await webhookOf(account, keptWebhook) : null;
+  return { ok: true, message: `${accepted ? "PayPal account saved" : "Saved. PayPal couldn't be reached to check the keys"}.${noWebhook}${webhook && !webhook.ok ? ` ${webhook.text}` : ""}`, values: { ...values, webhookId: keptWebhook ?? "" } };
 }
 
 /** 291.12 The accounts that can pay while an account of Yallapp's has test keys: one email a line; empty: nobody. */
@@ -476,19 +481,35 @@ export async function savePaymentTestersAction(_: FormState, formData: FormData)
   };
 }
 
-/** 37 "Test connection": a call that changes nothing, with the saved keys of one of Yallapp's accounts. */
+/** 291.15 What Stripe or PayPal says of the webhook for Yallapp's own renewals, with these keys; null when there's nothing to say. */
+async function webhookOf(account: PaymentAccount, webhookId: string | null): Promise<OwnWebhookCheck | null> {
+  const urls = paymentApiUrls();
+  if (account.provider === "stripe") return stripeWebhookCheck(account.keys, `${appUrl()}${STRIPE_WEBHOOK_PATH}`, { baseUrl: urls.stripe });
+  if (account.provider === "paypal" && webhookId) return paypalWebhookCheck(account.keys, webhookId, `${appUrl()}${PAYPAL_WEBHOOK_PATH}`, { baseUrl: urls.paypal });
+  return null;
+}
+
+/** 37 "Test connection": a call that changes nothing, with the saved keys of one of Yallapp's accounts, 291.15 and the webhook in Stripe or PayPal. */
 export async function testPaymentAccountAction(_: FormState, formData: FormData): Promise<FormState> {
   await requireAdmin("payments.manage");
   const provider = str(formData, "provider");
   if (!isYallappProvider(provider)) return { message: "Unknown provider." };
   const name = PROVIDER_NAME[provider];
-  const account = await yallappAccountFor(await getStore(), provider, encryptionKey()).catch(() => null);
+  const store = await getStore();
+  const account = await yallappAccountFor(store, provider, encryptionKey()).catch(() => null);
   if (!account) return { message: `Save Yallapp's ${name} account first.` };
   const accepted = await checkAccount(account, { urls: paymentApiUrls() });
   if (accepted === null) return { message: `${name} couldn't be reached. Try again in a moment.` };
-  return accepted
-    ? { ok: true, message: `Connected: ${name} accepts the saved ${account.keys.sandbox ? "test" : "live"} keys.` }
-    : { message: `${name} didn't accept the saved keys. Save them again.` };
+  if (!accepted) return { message: `${name} didn't accept the saved keys. Save them again.` };
+  const connected = `Connected: ${name} accepts the saved ${account.keys.sandbox ? "test" : "live"} keys.`;
+  // 291.15 A webhook saved here that isn't right there: renewals would come an hour late.
+  const stripe = provider === "stripe" ? (await platformSetting(store, "stripe", { fresh: true }))?.value : null;
+  const paypal = provider === "paypal" ? (await platformSetting(store, "paypal", { fresh: true }))?.value : null;
+  const webhook = await webhookOf(account, paypal?.webhookId ?? null);
+  if (webhook && !webhook.ok) return { message: `${connected} ${webhook.text}` };
+  if (stripe && !stripe.webhookSecretEncrypted) return { message: `${connected} ${webhook ? `${webhook.text} ` : ""}Paste its signing secret here too: without it, its events are refused.` };
+  if (paypal && !paypal.webhookId) return { message: `${connected} Paste the webhook's ID here too: without it, its events are refused.` };
+  return { ok: true, message: `${connected}${webhook ? ` ${webhook.text}` : ""}` };
 }
 
 /**
@@ -511,17 +532,23 @@ export async function savePlanBillingAction(_: FormState, formData: FormData): P
   const provider = values.planProvider;
   const methods = picked.map((m) => (m === "local" ? provider : m)).filter(isYallappProvider);
   await save("billing", { planProvider: provider, egpPerUsd: rate, methods }, admin);
+  // 291.16 Left empty, the day's rate stands in for the team's.
+  const used = rate ?? (await yallappBilling(store, { fresh: true })).egpPerUsd;
   const name = PROVIDER_NAME[provider];
   // 291.3 Each chosen way whose account isn't saved yet is left out at checkout.
   const missing = (await Promise.all(methods.map(async (m) => ((await yallappAccountFor(store, m, encryptionKey()).catch(() => null)) ? null : PROVIDER_NAME[m])))).filter(Boolean);
   const ready = methods.includes(provider) ? await yallappAccountFor(store, provider, encryptionKey()).catch(() => null) : true;
   const plans = await getPlans(store);
   // iyzico, Stripe and PayPal charge the dollar price: plans none of the chosen ways can charge can't be paid by card.
-  const unpaid = Object.values(plans).filter((p) => planPriceOf(p) && !methods.some((m) => cardPlans(plans, m, rate).some((c) => c.id === p.id))).map((p) => p.name);
+  const unpaid = Object.values(plans).filter((p) => planPriceOf(p) && !methods.some((m) => cardPlans(plans, m, used).some((c) => c.id === p.id))).map((p) => p.name);
+  // 291.16 At the day's rate, a price saved with pounds only is another amount of dollars as the pound moves.
+  const moving = rate === null && used !== null ? Object.values(plans).filter((p) => planPeriods(p).some((period) => poundsOnly(period.price))).map((p) => p.name) : [];
+  const list = new Intl.ListFormat("en", { style: "long", type: "conjunction" });
   const notes = [
     ready ? null : `Add Yallapp's ${name} account below: until then, paying through ${name} is off.`,
     missing.length && missing.some((m) => m !== name) ? `${missing.filter((m) => m !== name).join(" and ")} isn't offered until its account is saved below.` : null,
-    unpaid.length ? `${unpaid.join(" and ")} can't be paid by card until they have a dollar price (set the rate, or a dollar price on the Plans page).` : null,
+    moving.length ? `No rate typed, so the day's is used: ${egpRateText(used!)}. The dollar prices of ${list.format(moving)} move with it, since they're saved in pounds only: to keep them still, type a rate here, or enter their dollars on the Plans page.` : null,
+    unpaid.length ? `${list.format(unpaid)} can't be paid by card until they have a dollar price (set the rate, or a dollar price on the Plans page).` : null,
   ].filter(Boolean);
   revalidatePath("/dashboard", "layout");
   await revalidatePlans();

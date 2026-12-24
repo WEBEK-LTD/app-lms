@@ -83,12 +83,19 @@ These are the parts on our servers and consoles.
       first, then live (staging and live keys differ).
 - [ ] **Settings › Yallapp's Fawaterk account:** the API key with
       **Staging key** on, then **Test connection**.
-- [ ] **Settings › Yallapp's plan payments (Phase 52):** the gateway for
-      Yallapp's own plans and add-ons is **Kashier** unless changed here;
-      everyone is charged in Egyptian pounds. Enter **EGP for 1 US dollar**
-      (the exchange rate that turns pound prices into the dollar prices shown
-      outside Egypt) and review it when the pound moves. Leave it empty only
-      if every plan has its own dollar price.
+- [ ] **Settings › Yallapp's Stripe account and PayPal account (Phase 291):**
+      follow the numbered steps on the page: each lists what to choose in
+      Stripe or PayPal, with the address and the events ready to copy (in
+      Stripe: **Your account**, the payload style **Snapshot**, a **Webhook
+      endpoint**). Save the keys with the webhook's signing secret or ID, then
+      **Test connection**: it says whether anything is missing there.
+- [ ] **Settings › Yallapp's plan payments (Phases 52 and 291):** tick the ways
+      clients choose from: card through Stripe and PayPal (in US dollars), or
+      Kashier, Fawaterk or iyzico; until it's saved, **Kashier** alone. Enter
+      **EGP for 1 US dollar** if a price is saved in pounds only: it gives that
+      price its dollars, for everyone. Left empty, the day's rate is used
+      (Settings › Currencies), and those dollars move with the pound; a price
+      with its own dollars never changes.
 - [ ] **Kashier and Fawaterk test payments, before going live:** with test
       keys, pay a plan and a shop order with their test cards and check that
       each is confirmed (the plan activates, the order shows on **Orders**).

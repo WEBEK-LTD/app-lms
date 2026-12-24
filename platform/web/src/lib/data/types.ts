@@ -2220,8 +2220,8 @@ export interface PaymentWebhookReceipt {
   livemode?: boolean | null;
   /** When one was refused since (ISO); null: none since the last good one. */
   failedAt?: string | null;
-  /** Why: its signature didn't match, or no signing secret was saved to check it. */
-  failure?: "signature" | "no_secret" | null;
+  /** Why: its signature didn't match, no signing secret was saved to check it, or 291.15 Stripe sends it as a Thin event, without the payment. */
+  failure?: "signature" | "no_secret" | "thin" | null;
 }
 
 /** 96.1 The client's own PayPal REST app: its client ID (not a secret) and secret. */
@@ -2994,7 +2994,7 @@ export interface PaymentProviderSetting {
 export interface YallappBillingSetting {
   /** 291.3 The local gateway: Kashier or Fawaterk (pounds), or iyzico. */
   planProvider: YallappLocalProviderId;
-  /** Egyptian pounds for one US dollar; null: only prices with their own dollar figure show in dollars. */
+  /** Egyptian pounds for one US dollar, for prices saved with pounds only; null: 291.16 the day's rate (lib/settings/platform.ts yallappBilling). */
   egpPerUsd: number | null;
   /**
    * 291.3 The gateways clients choose from at checkout: Stripe (card, in

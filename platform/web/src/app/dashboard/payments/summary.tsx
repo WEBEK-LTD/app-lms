@@ -56,7 +56,7 @@ export async function PaymentsSummary({ app, currency }: { app: App; currency: C
     : !usesWebhook
       ? { value: t("gateways.tileWebhookNotUsed"), hint: t("gateways.sumWebhookNone", { provider: name! }), tone: "neutral" }
       : refused
-        ? { value: t("gateways.tileWebhookRefused"), hint: t("gateways.tileCheckSecret", { at: at(receipt!.failedAt!) }), tone: "warn" }
+        ? { value: t("gateways.tileWebhookRefused"), hint: t(receipt!.failure === "thin" ? "gateways.tileThin" : "gateways.tileCheckSecret", { at: at(receipt!.failedAt!) }), tone: "warn" }
         : receipt?.at
           ? { value: t("gateways.tileWebhookOk"), hint: t("gateways.tileLastOne", { at: at(receipt.at) }), tone: "success" }
           : { value: t("gateways.tileWebhookWaiting"), hint: t("gateways.tileNextPayment"), tone: "neutral" };

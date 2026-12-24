@@ -74,6 +74,7 @@ export const CHECK_CODES = [
   "webhookBadSignature",
   "webhookBadSecret",
   "webhookNoSecret",
+  "webhookThin",
   "webhookOtherMode",
   "webhookNone",
   "webhookAuto",
@@ -169,6 +170,7 @@ function receiptChecks(provider: PaymentProviderId, receipt: PaymentWebhookRecei
   const name = PROVIDER_NAME[provider];
   if (receipt?.failedAt && (!receipt.at || receipt.failedAt >= receipt.at)) {
     if (receipt.failure === "no_secret") return [check("fail", "webhookNoSecret", { at: receipt.failedAt })];
+    if (receipt.failure === "thin") return [check("fail", "webhookThin", { at: receipt.failedAt })];
     return [provider === "stripe" ? check("fail", "webhookBadSecret", { at: receipt.failedAt }) : check("fail", "webhookBadSignature", { provider: name, at: receipt.failedAt })];
   }
   if (receipt?.at) {

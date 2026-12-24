@@ -88,6 +88,12 @@ test("135.6 Admin › Settings › Currencies reads the day's rates, with their 
   await expect(admin.locator("[data-rates-date]")).toHaveText("2026-11-16");
   await expect(admin.getByRole("link", { name: "Rates By Exchange Rate API" })).toHaveAttribute("href", "https://www.exchangerate-api.com");
   await expect(admin.getByRole("row", { name: /Kuwaiti Dinar KWD 3 0\.306/ })).toBeVisible();
+
+  // 291.16 No rate typed for Yallapp's own plans: this day's pounds stand in, and the page says so.
+  await admin.goto("/admin/settings/payments");
+  const billing = admin.getByRole("region", { name: "Yallapp's plan payments" });
+  await expect(billing).toContainText("No rate typed, so the day's is used: 1 US dollar = 48.5 Egyptian pounds (Settings › Currencies).");
+  await expect(billing.getByLabel("EGP for 1 US dollar")).toHaveValue("");
 });
 
 test("135.1–135.3 a Studio store sells in Kuwaiti dinars, then in yen, with their digits", async ({ request }) => {
