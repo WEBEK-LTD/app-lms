@@ -910,7 +910,7 @@ export class MysqlStore implements DataStore {
     let last: { createdAt: Date; id: string } | null = null;
     for (;;) {
       const after: { createdAt: Date; id: string } | null = last;
-      const base = await this.run((db) =>
+      const base: { client: Client; user: User }[] = await this.run((db) =>
         db
           .select({ client: schema.clients, user: schema.users })
           .from(schema.clients)
