@@ -9,12 +9,14 @@ import type { ClientBrand } from "@/lib/agencies/brand";
 import { currentBrand } from "@/lib/agencies/current";
 import { getClientContext, getCurrentUser } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
-import { dashboardText } from "@/lib/dashboard-lang";
+import { dashboardText, pageTitle } from "@/lib/dashboard-lang";
 import type { Lang } from "@/i18n/config";
 import { accountYalla } from "@/lib/yalla/access";
 import { connectPath, parseConnectRequest } from "@/lib/yalla/connect";
 
-export const metadata: Metadata = { title: "Connect", robots: { index: false } };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: pageTitle("Connect", await dashboardText()), robots: { index: false } };
+}
 
 const PRODUCT_NAME = { yalla_lms: "Yalla LMS", yalla_exams: "Yalla Exams" } as const;
 

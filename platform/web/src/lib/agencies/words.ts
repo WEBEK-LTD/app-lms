@@ -66,11 +66,12 @@ export function brandWords(lang: Lang, text: string, brandName: string): string 
 
 // ——— English ———
 
-/** "an Acme plan", "a Nile Apps plan", "a Unity plan", "an SMS plan". */
+/** "an Acme plan", "a Nile Apps plan", "a Unity plan", "an SMS plan", "a UAE plan". */
 function startsWithVowelSound(name: string): boolean {
   const word = name.match(/[\p{L}\p{N}]+/u)?.[0] ?? "";
-  if (/^\d/.test(word)) return /^(?:8|11|18)/.test(word);
-  // Said letter by letter: "an SMS", "a B2B".
+  if (/^\d/.test(word)) return /^(?:8|1[18](?!\d))/.test(word);
+  // Said letter by letter: "an SMS", "a B2B", "a UK".
+  if (/^U[A-Z]{1,2}$/.test(word)) return false;
   if (/^[A-Z0-9]+$/.test(word) && (word.length === 1 || !/[AEIOUY]/.test(word))) return /^[AEFHILMNORSX]/.test(word);
   if (/^(?:uni|us[aeiu]|ut[eio]|eu|ewe|one|once)/i.test(word)) return false;
   return /^(?:[aeiouàáâäãåèéêëìíîïòóôöõùúûü]|hour|honest|honou?r|heir)/i.test(word);

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { cache } from "react";
 import { AuthShell } from "@/components/auth-shell";
 import { DashboardI18n, DocumentLang } from "@/components/dashboard-i18n";
 import { btn } from "@/components/ui";
@@ -8,12 +9,29 @@ import type { DashKey } from "@/i18n/dashboard";
 import { localePath } from "@/i18n/paths";
 import { clientBrand } from "@/lib/agencies/brand";
 import { getStore } from "@/lib/data";
-import { browserWords, dashboardLang, dashboardTextFor, unbrandedText } from "@/lib/dashboard-lang";
+import { browserWords, dashboardLang, dashboardTextFor, pageTitle } from "@/lib/dashboard-lang";
 import { businessName, invitationForToken } from "@/lib/team/service";
 import { JoinForm } from "./form";
 
-export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await unbrandedText()).t("team.join.metaTitle"), robots: { index: false } };
+/**
+ * The invitation a link is for, and the words of its page: in its language,
+ * 92.14 under the name of the business's agency when it is white-labelled
+ * (whoever opens the link may have no account, or one of another business).
+ * Read once for the tab's title and the page.
+ */
+const invited = cache(async (token: string) => {
+  const store = await getStore();
+  const check = await invitationForToken(store, token, new Date());
+  const lang: Lang = check.ok && ["en", "ar", "tr"].includes(check.invitation.lang) ? (check.invitation.lang as Lang) : await dashboardLang();
+  const brand = check.ok ? await clientBrand(store, check.client) : null;
+  return { check, brand, text: dashboardTextFor(lang, brand) };
+});
+
+const tokenIn = ({ token }: Awaited<PageProps<"/team/join">["searchParams"]>) => (typeof token === "string" ? token : "");
+
+export async function generateMetadata({ searchParams }: PageProps<"/team/join">): Promise<Metadata> {
+  const { text } = await invited(tokenIn(await searchParams));
+  return { title: pageTitle(text.t("team.join.metaTitle"), text), robots: { index: false } };
 }
 
 /**
@@ -21,18 +39,11 @@ export async function generateMetadata(): Promise<Metadata> {
  * invitation's language: who invited whom to which business and as what,
  * then joining with a new password, or with the password of the Yallapp
  * account the email already has. Expired, used and unknown links say so.
- * 92.14 Under the name of the business's agency when it is white-labelled:
- * whoever opens the link may have no account, or one of another business.
  */
 export default async function JoinTeamPage({ searchParams }: PageProps<"/team/join">) {
-  const raw = (await searchParams).token;
-  const token = typeof raw === "string" ? raw : "";
-  const store = await getStore();
-  const check = await invitationForToken(store, token, new Date());
-  const lang: Lang = check.ok && ["en", "ar", "tr"].includes(check.invitation.lang) ? (check.invitation.lang as Lang) : await dashboardLang();
-  const brand = check.ok ? await clientBrand(store, check.client) : null;
-  const text = dashboardTextFor(lang, brand);
-  const { t, dir } = text;
+  const token = tokenIn(await searchParams);
+  const { check, brand, text } = await invited(token);
+  const { t, lang, dir } = text;
   const site = messagesFor(lang).auth;
 
   let body: React.ReactNode;
@@ -50,7 +61,7 @@ export default async function JoinTeamPage({ searchParams }: PageProps<"/team/jo
     );
   } else {
     const { invitation, owner, apps, existing } = check;
-    const inviter = (await store.getUserById(invitation.invitedBy))?.name ?? owner.name;
+    const inviter = (await (await getStore()).getUserById(invitation.invitedBy))?.name ?? owner.name;
     const business = businessName(owner, invitation.appIds ? apps.filter((a) => invitation.appIds!.includes(a.id)) : apps);
     const hasPassword = Boolean(existing?.passwordHash);
     // 60 An account without a password sets it by email first: the link never sets one.

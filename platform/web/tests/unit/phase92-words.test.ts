@@ -7,7 +7,7 @@ import { OTHER_WORDS, staysOurs } from "@/i18n/dashboard/catalogs";
 import { flattenMessages } from "@/i18n/format";
 import { richTags } from "@/i18n/rich";
 import { brandText, brandWords, nameInWords, type DashBrand, type WordsBrand } from "@/lib/agencies/words";
-import { bellWords, browserWords, dashboardTextFor } from "@/lib/dashboard-words";
+import { bellWords, browserWords, dashboardTextFor, pageTitle } from "@/lib/dashboard-words";
 import { icuArguments, parseIcu } from "@/lib/i18n/icu";
 import type { UpdateItem } from "@/lib/updates";
 import { itemWords } from "@/lib/updates-view";
@@ -43,13 +43,15 @@ describe("92.14 the agency's name in a sentence", () => {
   it("in English, with its own a or an and its own 's", () => {
     const say = (name: string, text: string) => brandWords("en", text, name);
     expect(say("Nile Apps", "News from Yallapp")).toBe("News from Nile Apps");
-    expect(["Nile Apps", "Acme", "Unity Labs", "SMS House", "B2B Studio", "8 Colours"].map((name) => say(name, "You need a Yallapp plan"))).toEqual([
+    expect(["Nile Apps", "Acme", "Unity Labs", "UAE Apps", "SMS House", "B2B Studio", "8 Colours", "180 Degrees"].map((name) => say(name, "You need a Yallapp plan"))).toEqual([
       "You need a Nile Apps plan",
       "You need an Acme plan",
       "You need a Unity Labs plan",
+      "You need a UAE Apps plan",
       "You need an SMS House plan",
       "You need a B2B Studio plan",
       "You need an 8 Colours plan",
+      "You need a 180 Degrees plan",
     ]);
     expect(say("Acme", "A Yallapp plan")).toBe("An Acme plan");
     expect(["Acme", "Nile Apps", "Joe's"].map((name) => say(name, "Yallapp's translation"))).toEqual(["Acme's translation", "Nile Apps' translation", "Joe's translation"]);
@@ -259,6 +261,12 @@ describe("92.14 texts from shared code for a white-labelled agency's client", ()
     const known = Object.entries(knownEnglishFor("en", brand));
     expect(known.length).toBeGreaterThan(20);
     for (const [key, english] of known) expect(brandText("en", english, byEmail("Acme")) !== english || key in OTHER_WORDS, `${key}: ${english}`).toBe(true);
+  });
+
+  it("are on the browser's tab beside the dashboard's layouts, where the website's own template would add our name", () => {
+    const nile: DashBrand = { ...NILE, logoUrl: null, colour: "#0A7C66" };
+    expect(pageTitle("Choose your app", dashboardTextFor("en", nile))).toEqual({ absolute: "Choose your app · Nile Apps" });
+    expect(pageTitle("Choose your app", dashboardTextFor("en"))).toBe("Choose your app");
   });
 
   it("are in the bell too: our announcements in the agency's name, an account's own lines in the dashboard's language", () => {

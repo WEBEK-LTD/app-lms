@@ -37,6 +37,16 @@ export function dashboardTextFor(lang: Lang, brand: DashBrand | null = null): Da
   };
 }
 
+/**
+ * 92.14 The title of a client's page beside the dashboard's and Studio's
+ * layouts, which name the agency on the tab themselves: "Choose your app ·
+ * Nile Apps" for a white-labelled agency's client; for everyone else the
+ * website's own template adds our name.
+ */
+export function pageTitle(title: string, { brand }: Pick<DashboardText, "brand">): string | { absolute: string } {
+  return brand ? { absolute: `${title} · ${brand.name}` } : title;
+}
+
 /** What `DashboardI18n` gives the browser of these words (components/dashboard-i18n.tsx), and no more of the brand than its frame shows. */
 export function browserWords({ lang, brand }: Pick<DashboardText, "lang" | "brand">) {
   return {

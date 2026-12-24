@@ -32,7 +32,7 @@ export const dashboardLang = cache(async (): Promise<Lang> => {
   return preferredLang(user?.language, cookie);
 });
 
-export { bellWords, browserWords, dashboardTextFor, SHORT_DATE, type DashboardText } from "./dashboard-words";
+export { bellWords, browserWords, dashboardTextFor, pageTitle, SHORT_DATE, type DashboardText } from "./dashboard-words";
 
 /**
  * 92.14 Gives the same object twice only while React renders a page: there it
