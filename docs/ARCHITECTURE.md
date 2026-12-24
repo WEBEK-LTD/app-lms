@@ -1953,9 +1953,10 @@ download.
   drawing order in the PDF's text map, so readers that copy or search the
   text get them in reading order.
 - **What it says** (`lib/receipts/build.ts`, words in
-  `lib/receipts/words.ts`): the seller (Yallapp's name, "Cairo, Egypt", the
-  website and the contact details of Admin › Settings, plus the lines the
-  team writes in Settings › Invoices, the `invoice` platform setting; a
+  `lib/receipts/words.ts`): the seller (Yallapp's name, the company that
+  runs it with its number and registered office (`lib/company.ts`), the
+  lines the team adds in Settings › Invoices, the `invoice` platform
+  setting, the website and the contact details of Admin › Settings; a
   business's app name, support email and WhatsApp), the buyer, the number
   (`YA-…`, the order's, `D-…`), the date and time in the app's time zone
   (`appZone`), the items, subtotal, shipping or delivery fee, a coupon, the

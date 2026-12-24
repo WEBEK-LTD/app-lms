@@ -21,6 +21,8 @@ export interface NotFoundText {
   home: string;
   guides: string;
   legalLine: string;
+  /** 292 The company that runs Yallapp (lib/company.ts). */
+  company: string;
 }
 
 /**
@@ -62,6 +64,7 @@ export function LocalizedNotFound({ texts }: { texts: Record<Lang, NotFoundText>
         <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm sm:px-6">
           <span>{t.legalLine}</span>
           <LanguageList lang={lang} labels={t.languages} tone="dark" />
+          <p className="m-0 w-full text-[13px] leading-relaxed">{t.company}</p>
         </div>
       </footer>
     </div>

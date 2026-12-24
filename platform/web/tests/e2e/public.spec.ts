@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { DOCS } from "../../src/content/docs";
+import { companyNotice, LEGAL_COMPANY } from "../../src/lib/company";
 
 const PAGES: { path: string; heading: RegExp; footer: boolean }[] = [
   { path: "/", heading: /Your business, as your own mobile app\./, footer: true },
@@ -52,7 +53,7 @@ for (const width of [360, 1280]) {
         await expect(tab.getByRole("heading", { level: 1, name: page.heading })).toBeVisible();
         const overflow = await tab.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         expect(overflow).toBeLessThanOrEqual(0);
-        if (page.footer) await expect(tab.getByRole("contentinfo")).toContainText(`© ${new Date().getFullYear()} Yallapp · Cairo, Egypt`);
+        if (page.footer) await expect(tab.getByRole("contentinfo")).toContainText(`© ${new Date().getFullYear()} Yallapp`);
       });
     }
   });
@@ -148,9 +149,11 @@ test("the landing page has the plans, the steps and the full footer", async ({ p
   await expect(page.locator("[data-classic-kinds] a")).toHaveCount(11);
 
   const footer = page.getByRole("contentinfo");
-  await expect(footer).toContainText(`© ${new Date().getFullYear()} Yallapp · Cairo, Egypt`);
+  await expect(footer).toContainText(`© ${new Date().getFullYear()} Yallapp`);
+  // 292 The company that runs Yallapp, with its number and registered office.
+  await expect(footer).toContainText(companyNotice("en"));
   await expect(footer).toContainText("are trademarks of their owners");
-  await expect(footer).not.toContainText(/WEBEK|England|16326894|London/);
+  await expect(footer).not.toContainText(/16326894|Shelton/);
   await expect(footer.getByRole("link", { name: "+90 544 673 19 42" })).toHaveAttribute("href", "https://wa.me/905446731942");
   await expect(footer.getByRole("link", { name: "Refund policy" })).toHaveAttribute("href", "/refund");
   await expect(footer.getByRole("link", { name: "Documentation" })).toHaveAttribute("href", "/docs");
@@ -187,17 +190,17 @@ test("the public site follows dark mode, and (73) the sign-in page too", async (
   await dark.close();
 });
 
-test("the contact page and the legal pages name Yallapp in Cairo, Egypt", async ({ page }) => {
+test("the contact page says where the team is, and the legal pages name the company that runs Yallapp", async ({ page }) => {
   await page.goto("/contact");
   await expect(page.getByRole("main")).toContainText("Based in Cairo, Egypt");
-  await expect(page.getByRole("main")).not.toContainText(/WEBEK|England|16326894|Shelton/);
   await page.goto("/terms");
   await expect(page.getByRole("heading", { name: "17. Disputes and your rights" })).toBeVisible();
   // 77 The business is responsible for its app's chat.
   await expect(page.getByRole("heading", { name: "11. Chat in your app" })).toBeVisible();
-  await expect(page.getByRole("main")).not.toContainText(/England|WEBEK/);
+  await expect(page.getByRole("main")).toContainText(`a company registered in England and Wales under company number ${LEGAL_COMPANY.number}`);
+  await expect(page.getByRole("main")).not.toContainText(/16326894|Shelton/);
   await page.goto("/privacy");
-  await expect(page.getByRole("main")).toContainText("Yallapp is based in Cairo, Egypt, and is the data controller");
+  await expect(page.getByRole("main")).toContainText(`${LEGAL_COMPANY.name} is the data controller`);
 });
 
 test("the phones on the landing page have thin bezels that scale with their size", async ({ page }) => {

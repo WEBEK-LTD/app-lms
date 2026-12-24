@@ -6,7 +6,7 @@ import { formatAmount } from "../billing/prices";
 import { receiptNumber } from "../billing/receipt";
 import { formatCents } from "../catalog/money";
 import { orderNumber } from "../catalog/settings";
-import { COMPANY } from "../company";
+import { COMPANY, companyLines } from "../company";
 import type { App, CatalogOrder, ContactSetting, CouponRedemption, Donation, PaymentProviderId, PlanPayment } from "../data/types";
 import { donationReference } from "../donations/service";
 import { whatsappLines } from "../contact-lines";
@@ -24,9 +24,9 @@ import { receiptWord, type ReceiptWordKey } from "./words";
  * donation to a charity. Amounts are written as everywhere else
  * (`formatAmount` for Yallapp's prices, `formatCents` for a business's), the
  * date in the account's or app's time zone. No tax lines: the system has
- * none. Yallapp's details are its name, city, website and the contact
- * details set in the admin, with the lines the team adds there for invoices
- * (Settings › Invoices); nothing is made up.
+ * none. Yallapp's details are its name, 292 the company that runs it (its
+ * name, number and registered office), the lines the team adds in the admin
+ * for invoices (Settings › Invoices), its website and contact details.
  */
 
 type W = (key: ReceiptWordKey, values?: Record<string, string>) => string;
@@ -47,15 +47,15 @@ function provider(id: PaymentProviderId | null | undefined): string {
   return PROVIDER_NAME[id ?? "iyzico"];
 }
 
-/** Yallapp as the seller of its plans: its name and city, the team's lines for invoices, its website and contact details. */
+/** Yallapp as the seller of its plans: its name, 292 its company, the team's lines for invoices, its website and contact details. */
 export function yallappSeller(lang: Lang, contact: ContactSetting, invoiceLines: string[]): ReceiptParty {
   const w = wordsFor(lang);
   return {
     label: w("from"),
     name: COMPANY.name,
     lines: [
+      ...companyLines(lang),
       ...invoiceLines.map((l) => l.trim()).filter(Boolean),
-      w("place"),
       ltrSpan(COMPANY.website.replace(/^https:\/\//, "")),
       ltrSpan(contact.email),
       // 72 Both of Yallapp's WhatsApp numbers, each with where it's for.

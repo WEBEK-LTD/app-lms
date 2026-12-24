@@ -6,6 +6,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vites
 import { MemoryStore } from "@/lib/data/memory";
 import { LANGS } from "@/i18n/config";
 import { messagesFor } from "@/i18n";
+import { companyNotice } from "@/lib/company";
 import { siteNavFor } from "@/lib/site-nav";
 import { checkSiteDocument, newSection } from "@/lib/site-editor/document";
 import { addressProblem, customPagePath, newPageDocument, PAGE_LAYOUTS, pageH1, RESERVED_SLUGS, slugify } from "@/lib/site-editor/custom-pages";
@@ -193,7 +194,7 @@ describe("281 the pages with the header and footer", () => {
       expect(bottom).not.toContain('href="/terms"');
       // Data-driven parts stay: the WhatsApp number, the company line, the languages.
       expect(bottom).toContain("data-whatsapp=");
-      expect(bottom).toContain("Yallapp · Cairo, Egypt");
+      expect(bottom).toContain(companyNotice("en"));
       expect(page).not.toContain("data-se-id");
     }
     // Arabic has the label in code (no Arabic of its own given), the links in Arabic.

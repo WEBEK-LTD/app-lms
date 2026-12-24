@@ -17,6 +17,7 @@ import {
   usdCentsOf,
 } from "@/lib/billing/prices";
 import { planReceiptRows, receiptNumber } from "@/lib/billing/receipt";
+import { LEGAL_COMPANY } from "@/lib/company";
 import { sha256Hex } from "@/lib/crypto/tokens";
 import type { Coupon } from "@/lib/data/types";
 import { acceptLanguageRegion, countryFromHeaders, visitorCountry } from "@/lib/geo";
@@ -224,7 +225,7 @@ describe("52 plans and payments", () => {
     const rows = Object.fromEntries(planReceiptRows({ payment: paid, planName: "Growth", appName: "Nile Academy", billedTo: { name: "Mona", email: "mona@example.com" }, paidOn: "12 Oct 2026" }));
     expect(rows).toMatchObject({
       Receipt: receiptNumber(paid),
-      "Issued by": "Yallapp, Cairo, Egypt",
+      "Issued by": `${LEGAL_COMPANY.name} (Yallapp), company number ${LEGAL_COMPANY.number}, ${LEGAL_COMPANY.office}`,
       Plan: "Growth, 1 year",
       "Amount charged": nbsp("EGP 1,500.00"),
       "Price shown": "About $30.00. Your bank may have converted the charge at its own rate.",

@@ -1,4 +1,5 @@
 import type { Lang } from "@/i18n/config";
+import { companyLine } from "../company";
 import type { EmailTemplateKey, TemplateText } from "./templates";
 
 /**
@@ -10,8 +11,8 @@ import type { EmailTemplateKey, TemplateText } from "./templates";
  * left out: they stay in English or in the app's own words.
  */
 
-const SIGNATURE_AR = "\n\nYallapp\nhttps://yallapp.com.tr · WhatsApp {{yallapp_whatsapp}}\nYallapp · القاهرة، مصر";
-const SIGNATURE_TR = "\n\nYallapp\nhttps://yallapp.com.tr · WhatsApp {{yallapp_whatsapp}}\nYallapp · Kahire, Mısır";
+const SIGNATURE_AR = `\n\nYallapp\nhttps://yallapp.com.tr · WhatsApp {{yallapp_whatsapp}}\n${companyLine("ar")}`;
+const SIGNATURE_TR = `\n\nYallapp\nhttps://yallapp.com.tr · WhatsApp {{yallapp_whatsapp}}\n${companyLine("tr")}`;
 
 export type ClientEmailKey = Extract<
   EmailTemplateKey,

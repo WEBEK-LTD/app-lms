@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { bidiRuns, ltrSpan } from "@/lib/arabic-shape";
 import { formatAmount } from "@/lib/billing/prices";
 import { formatCents } from "@/lib/catalog/money";
+import { companyLines, LEGAL_COMPANY } from "@/lib/company";
 import { DEFAULT_CONTACT } from "@/lib/contact";
 import type { App, CatalogOrder, Donation, PlanPayment } from "@/lib/data/types";
 import { donationReceipt, orderReceipt, planReceipt, receiptDate, receiptFilename } from "@/lib/receipts/build";
@@ -183,7 +184,7 @@ describe("71 receipts as PDF", () => {
     const text = squash(await pdfAllText(pdf));
     for (const part of [
       "Yallapp",
-      "Cairo,Egypt",
+      ...companyLines("en"),
       "info@yallapp.com.tr",
       "WhatsApp+905446731942",
       "Receipt",
@@ -211,15 +212,15 @@ describe("71 receipts as PDF", () => {
     // The amounts as everywhere else: "EGP 1,500", "EGP 300", "EGP 1,620".
     expect(formatAmount(150_000, "EGP").replace(/\s/g, " ")).toBe("EGP 1,500");
     for (const cents of [150_000, 30_000, 180_000, 162_000]) expect(text).toContain(squash(formatAmount(cents, "EGP")));
-    // No tax lines and no registration details the team didn't give.
-    expect(text).not.toMatch(/VAT|Tax|Registration/i);
+    // No tax lines the team didn't give.
+    expect(text).not.toMatch(/VAT|Tax/i);
   });
 
   it("writes it in Arabic, right to left, with the letters joined and readable as text", async () => {
     const pdf = await renderReceiptPdf(plan("ar"));
     await keep("plan-ar.pdf", pdf);
     const text = squash(await pdfAllText(pdf));
-    for (const part of ["إيصال", "مدفوع", "إلى", "أحمد المصري", "أكاديمية النور", "التطبيق", "باقة", "سنة واحدة", "الإجمالي", "القسيمة", "بطاقة، عبر", "القاهرة، مصر", "حوالي", "أكتوبر"]) {
+    for (const part of ["إيصال", "مدفوع", "إلى", "أحمد المصري", "أكاديمية النور", "التطبيق", "باقة", "سنة واحدة", "الإجمالي", "القسيمة", "بطاقة، عبر", "المقر المسجّل", LEGAL_COMPANY.name, LEGAL_COMPANY.number, LEGAL_COMPANY.office, "حوالي", "أكتوبر"]) {
       expect(text, part).toContain(squash(part));
     }
     // Latin and numbers stay as they are inside the Arabic.
@@ -230,7 +231,7 @@ describe("71 receipts as PDF", () => {
     const pdf = await renderReceiptPdf(plan("tr"));
     await keep("plan-tr.pdf", pdf);
     const text = squash(await pdfAllText(pdf));
-    for (const part of ["Makbuz", "Ödendi", "Alıcı", "Growth paketi", "1 yıl", "Kupon WELCOME10", "Toplam", "Kart, Kashier üzerinden", "Kahire, Mısır", "Ekim"]) {
+    for (const part of ["Makbuz", "Ödendi", "Alıcı", "Growth paketi", "1 yıl", "Kupon WELCOME10", "Toplam", "Kart, Kashier üzerinden", ...companyLines("tr"), "Ekim"]) {
       expect(text, part).toContain(squash(part));
     }
   });

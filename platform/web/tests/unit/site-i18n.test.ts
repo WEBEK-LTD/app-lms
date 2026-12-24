@@ -70,7 +70,6 @@ describe("55 the message catalogs", () => {
     expect(getT("ar")("plans.languages", { count: 3 })).toBe("3 لغات");
     expect(getT("tr")("plans.upToUsers", { count: 10000 })).toBe("10.000 kullanıcıya kadar");
     expect(getT("ar")("plans.upToUsers", { count: 10000 })).toBe("حتى 10,000 مستخدم");
-    expect(formatMessage("ar", messagesFor("ar").footer.legalLine, { year: "2026" })).toBe("© 2026 Yallapp · القاهرة، مصر");
   });
 
   it("translate the sign-in forms' errors, numbers included", () => {

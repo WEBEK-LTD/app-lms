@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { activateClient } from "@/lib/admin/clients";
 import { registerClient } from "@/lib/auth/accounts";
+import { companyLine } from "@/lib/company";
 import { MemoryStore } from "@/lib/data/memory";
 import type { App } from "@/lib/data/types";
 import type { Mail, Mailer } from "@/lib/mail";
@@ -176,9 +177,9 @@ describe("114 renderer", () => {
     expect(html).toContain("@media only screen and (max-width:620px)");
     expect(html).toContain("prefers-color-scheme:dark");
     expect(html).toContain("<!--[if mso]>");
-    // The unsubscribe line and Yallapp's place, always.
+    // The unsubscribe line and the company that runs Yallapp, always.
     expect(html).toContain("{{unsubscribe_link}}");
-    expect(html).toContain("Yallapp · Cairo, Egypt");
+    expect(html).toContain(`Yallapp · ${companyLine("en")}`);
     // No external stylesheet or script.
     expect(html).not.toMatch(/<script|<link /i);
     // An empty picture isn't sent (only the builder shows a placeholder).
@@ -438,7 +439,7 @@ describe("114 campaigns", () => {
     expect(built.mail.html).toContain(`href="${BASE}/unsubscribe/${token}"`);
     expect(built.mail.text).toContain("read (https://a.test/x)");
     expect(built.mail.text).toContain(`${BASE}/unsubscribe/${token}`);
-    expect(built.mail.text).toContain("Yallapp · Cairo, Egypt");
+    expect(built.mail.text).toContain(`Yallapp · ${companyLine("en")}`);
     const quiet = buildRecipientMail({ ...c, track: false }, { id: 5, email: "mona@a.test", lang: "en" }, {}, { baseUrl: BASE, secret: SECRET })!;
     expect(quiet.mail.html).not.toContain("/api/mail/click/");
     expect(quiet.mail.html).not.toContain("/api/mail/open/");

@@ -331,7 +331,7 @@ export function Builder({
                   <DropLine active={drop?.i === blocks.length && drop.col === undefined} />
                 </div>
               ) : null}
-              <p className="m-0 border-t border-dashed border-line px-6 py-4 text-center text-[11.5px] text-muted">The unsubscribe line and “Yallapp · Cairo, Egypt” are added under every email.</p>
+              <p className="m-0 border-t border-dashed border-line px-6 py-4 text-center text-[11.5px] text-muted">The unsubscribe line and the company that runs Yallapp, with its number and registered office, are added under every email.</p>
             </div>
           </div>
           <aside aria-label="Settings" className="border-line max-lg:border-t lg:border-s lg:overflow-y-auto lg:max-h-[1100px]" data-testid="properties">

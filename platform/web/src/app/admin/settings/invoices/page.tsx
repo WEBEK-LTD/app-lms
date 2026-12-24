@@ -22,7 +22,7 @@ export default async function InvoiceSettingsPage() {
       <Section
         id="h-invoice"
         title="Invoices"
-        text="The receipts of plans and storage packs (a PDF in the payment email and in the dashboard) show Yallapp's name, Cairo, Egypt, the website and the contact details. Add the company's legal details here when they should appear too."
+        text="The receipts of plans and storage packs (a PDF in the payment email and in the dashboard) show Yallapp's name, the company that runs it with its number and registered office, the website and the contact details. Add other lines here when they should appear too, such as a VAT number."
       >
         {invoice ? (
           <p className="m-0 text-sm text-muted">

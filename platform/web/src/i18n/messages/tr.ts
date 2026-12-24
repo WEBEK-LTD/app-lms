@@ -115,7 +115,6 @@ export const tr: Messages = {
     trademarks:
       "Google Play, App Store, WordPress, Shopify ve bu sitedeki diğer adlar ve logolar sahiplerinin ticari markalarıdır. Yallapp, birlikte çalıştığı mağaza ve platformlarla bağlantılı değildir.",
     whatsappLine: "WhatsApp: {number} · yallapp.com.tr",
-    legalLine: "© {year} Yallapp · Kahire, Mısır",
     termsShort: "Şartlar",
     privacyShort: "Gizlilik",
     support: "Destek",

@@ -115,7 +115,6 @@ export const ar: Messages = {
     trademarks:
       "Google Play وApp Store وWordPress وShopify وسائر الأسماء والشعارات الواردة في هذا الموقع علامات تجارية مملوكة لأصحابها. لا يرتبط Yallapp بالمتاجر والمنصات التي يعمل معها.",
     whatsappLine: "WhatsApp: {number} · yallapp.com.tr",
-    legalLine: "© {year} Yallapp · القاهرة، مصر",
     termsShort: "الشروط",
     privacyShort: "الخصوصية",
     support: "الدعم",

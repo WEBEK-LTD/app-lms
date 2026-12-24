@@ -121,7 +121,6 @@ export const en = {
     trademarks:
       "Google Play, the App Store, WordPress, Shopify and the other names and logos on this site are trademarks of their owners. Yallapp is not affiliated with the stores and platforms it works with.",
     whatsappLine: "WhatsApp: {number} · yallapp.com.tr",
-    legalLine: "© {year} Yallapp · Cairo, Egypt",
     termsShort: "Terms",
     privacyShort: "Privacy",
     support: "Support",

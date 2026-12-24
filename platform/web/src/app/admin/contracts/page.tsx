@@ -9,6 +9,7 @@ import { ReadOnly } from "@/components/read-only";
 import { Badge, btn, formatDate } from "@/components/ui";
 import { can } from "@/lib/admin/permissions";
 import { requireAdmin } from "@/lib/auth/session";
+import { LEGAL_COMPANY } from "@/lib/company";
 import { NOT_SIGNED, partyReady, yallappParty } from "@/lib/contracts/service";
 import { CONTRACT_STATUSES, type ContractStatus } from "@/lib/contracts/types";
 import { getStore } from "@/lib/data";
@@ -27,6 +28,9 @@ const RETRIED: Record<string, string> = {
   cancelled: "The account's contract was cancelled: nothing was made.",
   failed: "It failed again. The error is below.",
 };
+
+/** 292 What the form starts with until the team saves Yallapp's side of its contracts. */
+const COMPANY_PARTY = { name: LEGAL_COMPANY.name, registration: `Registered in England and Wales, company number ${LEGAL_COMPANY.number}`, address: LEGAL_COMPANY.office };
 
 const FILTERS = [{ id: "all", label: "All" }, { id: "not_signed", label: "Not signed" }, ...CONTRACT_STATUSES.map((s) => ({ id: s, label: STATUS_LABEL[s] }))] as const;
 
@@ -205,7 +209,8 @@ export default async function ContractsPage({ searchParams }: PageProps<"/admin/
             </h2>
             <p className="m-0 text-[13px] text-muted">Yallapp&apos;s side on every new contract and new version. Each version keeps the details it was sent with.</p>
           </div>
-          <ContractPartyForm saved={party} />
+          {/* 292 Until the team saves its own, the form starts with the company's details; no contract is sent before they're saved. */}
+          <ContractPartyForm saved={party.name || party.registration || party.address ? party : { ...party, ...COMPANY_PARTY }} />
         </section>
       </ReadOnly>
     </>
