@@ -287,15 +287,15 @@ export function PlanBillingForm({ provider, rate, dayRate, methods }: { provider
       <fieldset className="m-0 flex flex-col gap-2 border-0 p-0" aria-describedby={state.errors?.methods ? "f-methods-error" : undefined}>
         <legend className="mb-1 text-sm font-semibold">Clients choose from</legend>
         <label className="flex cursor-pointer items-center gap-2 text-[15px]">
-          <input type="checkbox" name="methods" value="stripe" defaultChecked={chosen.includes("stripe")} className="h-4 w-4 accent-midnight" />
+          <input type="checkbox" name="methods" value="stripe" defaultChecked={chosen.includes("stripe")} className="h-4 w-4 shrink-0 accent-midnight" />
           Card through Stripe, in US dollars (renews on its own each period)
         </label>
         <label className="flex cursor-pointer items-center gap-2 text-[15px]">
-          <input type="checkbox" name="methods" value="paypal" defaultChecked={chosen.includes("paypal")} className="h-4 w-4 accent-midnight" />
+          <input type="checkbox" name="methods" value="paypal" defaultChecked={chosen.includes("paypal")} className="h-4 w-4 shrink-0 accent-midnight" />
           PayPal, in US dollars (monthly and yearly renew on their own)
         </label>
         <label className="flex cursor-pointer items-center gap-2 text-[15px]">
-          <input type="checkbox" name="methods" value="local" checked={local} ref={keepChoice} onChange={(e) => setLocal(e.target.checked)} className="h-4 w-4 accent-midnight" />
+          <input type="checkbox" name="methods" value="local" checked={local} ref={keepChoice} onChange={(e) => setLocal(e.target.checked)} className="h-4 w-4 shrink-0 accent-midnight" />
           Kashier, Fawaterk or iyzico (paid by hand each period)
         </label>
         {local ? (
