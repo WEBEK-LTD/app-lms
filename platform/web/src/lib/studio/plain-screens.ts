@@ -16,9 +16,8 @@ import type { ItemSource } from "../pages/types";
 export type PlainRows = ItemSource | ScreenRows;
 
 export type PlainScreen =
-  /** Two by two, as the app lists products and cars; `search`: under the app's search field. */
-  | { look: "cards"; from: PlainRows; most: number; search?: true }
-  | { look: "rows"; from: PlainRows; most: number; search?: true }
+  /** Two by two, as the app lists products and cars, or a row each; `search`: under the app's search field. */
+  | { look: "cards" | "rows"; from: PlainRows; most: number; search?: true }
   /** One entry large, then what it holds. */
   | { look: "one"; from: PlainRows; rows?: PlainRows; most?: number }
   | { look: "chat" }

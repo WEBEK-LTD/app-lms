@@ -15,14 +15,16 @@ const MONO = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
  */
 export function Timeline(p: PremiumProps) {
   const steps = <Steps {...p} />;
-  // 132.187 Following the person's newest order: a sample order out for delivery, and a note that the app shows theirs.
+  // 132.187 Following the person's newest order: a sample order out for delivery, and for the editor a note that the app shows theirs.
   if (p.node.timeline?.source !== "latest_order") return steps;
   return (
     <span data-studio-timeline-source="latest_order" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-      <span style={{ alignSelf: "flex-start", display: "inline-flex", alignItems: "center", gap: 5, padding: "3px 10px", borderRadius: 999, background: alpha(p.brand, 0.12), color: p.brand, fontSize: 11, fontWeight: 800 }}>
-        <Icon name="local_shipping" size={14} rtl={p.lang === "ar"} />
-        {p.words.orderNote}
-      </span>
+      {p.editing ? (
+        <span style={{ alignSelf: "flex-start", display: "inline-flex", alignItems: "center", gap: 5, padding: "3px 10px", borderRadius: 999, background: alpha(p.brand, 0.12), color: p.brand, fontSize: 11, fontWeight: 800 }}>
+          <Icon name="local_shipping" size={14} rtl={p.lang === "ar"} />
+          {p.words.orderNote}
+        </span>
+      ) : null}
       {steps}
     </span>
   );

@@ -766,6 +766,8 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
   const { node, dark, editing, lang, defaultLang, look, parentDir } = props;
   // 107.2 A hidden element shows only in the editor, faded.
   if (node.hidden && !editing) return null;
+  // 295.9 A shop with nothing to filter by: the app leaves its filters out (the editor shows sample sizes to design with).
+  if (node.type === "listing_filters" && !editing && !props.pickable.commerce?.listingFilter) return null;
   const overlay = node.overlay ? tint(node.overlay.color, node.overlay.opacity) : null;
   const scrim = node.scrim ? scrimCss(node.scrim, isRtl(lang)) : null;
   const decoration = [node.font?.underline ? "underline" : "", node.font?.strike ? "line-through" : ""].filter(Boolean).join(" ");
