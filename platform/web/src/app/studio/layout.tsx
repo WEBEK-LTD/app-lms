@@ -4,9 +4,10 @@ import { DashboardI18n, DocumentLang } from "@/components/dashboard-i18n";
 import { WorkingInAccount } from "@/components/working-in-account";
 import { getClientContext } from "@/lib/auth/session";
 import { clientBrand } from "@/lib/agencies/brand";
-import { browserWords, dashboardText } from "@/lib/dashboard-lang";
+import { dashboardText } from "@/lib/dashboard-lang";
 import { ShopSampleProvider } from "@/components/studio/shop-sample";
 import { getStore } from "@/lib/data";
+import { browserWords } from "@/lib/dashboard-words";
 import { currentRates } from "@/lib/money/rates";
 import { shopSampleOf } from "@/lib/studio/shop-sample";
 
