@@ -9,7 +9,7 @@ import type { DashKey } from "@/i18n/dashboard";
 import { localePath } from "@/i18n/paths";
 import { clientBrand } from "@/lib/agencies/brand";
 import { getStore } from "@/lib/data";
-import { browserWords, dashboardLang, dashboardTextFor, pageTitle } from "@/lib/dashboard-lang";
+import { browserWords, dashboardLang, dashboardTextFor, pageHead } from "@/lib/dashboard-lang";
 import { businessName, invitationForToken } from "@/lib/team/service";
 import { JoinForm } from "./form";
 
@@ -31,7 +31,7 @@ const tokenIn = ({ token }: Awaited<PageProps<"/team/join">["searchParams"]>) =>
 
 export async function generateMetadata({ searchParams }: PageProps<"/team/join">): Promise<Metadata> {
   const { text } = await invited(tokenIn(await searchParams));
-  return { title: pageTitle(text.t("team.join.metaTitle"), text), robots: { index: false } };
+  return { ...pageHead(text.t("team.join.metaTitle"), text), robots: { index: false } };
 }
 
 /**

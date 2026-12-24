@@ -17,7 +17,7 @@ import { contextCan, getAdminRole, getClientContext, getCurrentUser, signInPath,
 import { cardPlanOptions } from "@/lib/billing/card-plans";
 import { getSwitches } from "@/lib/switches";
 import { getStore } from "@/lib/data";
-import { browserWords, dashboardText, pageTitle } from "@/lib/dashboard-lang";
+import { browserWords, dashboardText, pageHead } from "@/lib/dashboard-lang";
 import { encryptionKey } from "@/lib/env";
 import { getPlans, yallappPlanAccount } from "@/lib/settings/platform";
 import { priceView } from "@/lib/billing/display";
@@ -29,7 +29,7 @@ import { AccountDeletion } from "@/components/account-deletion";
 
 export async function generateMetadata(): Promise<Metadata> {
   const text = await dashboardText();
-  return { title: pageTitle(text.t("overview.pendingTitle"), text), robots: { index: false } };
+  return { ...pageHead(text.t("overview.pendingTitle"), text), robots: { index: false } };
 }
 
 /** 56 In the dashboard's language: the signed-in person's choice, else the language cookie, else English. */

@@ -14,9 +14,9 @@ export function StudioMark() {
   return (
     <>
       {brand?.logoUrl ? (
-        <img src={brand.logoUrl} alt={brand.name} className="h-7 w-auto max-w-[130px] rounded-md bg-white object-contain px-1.5 py-0.5" />
+        <img src={brand.logoUrl} alt={brand.name} data-brand="agency" className="h-7 w-auto max-w-[130px] rounded-md bg-white object-contain px-1.5 py-0.5" />
       ) : brand ? (
-        <span dir="auto" className="max-w-[170px] truncate text-[17px] font-extrabold tracking-[0.2px]">
+        <span dir="auto" data-brand="agency" className="max-w-[170px] truncate text-[17px] font-extrabold tracking-[0.2px]">
           {brand.name}
         </span>
       ) : (

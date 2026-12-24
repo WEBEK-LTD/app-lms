@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { DashKey } from "@/i18n/dashboard";
-import { dashboardText, pageTitle } from "@/lib/dashboard-lang";
+import { dashboardText, pageHead } from "@/lib/dashboard-lang";
 import { DEMO_BRANDS } from "@/lib/demo/content";
 import { demoFacts, demoOfSlug, lookColour, lookOf, pickerPath, productOf, slugOf, startLooks } from "@/lib/demo/picker";
 import { DEMO_NAME_MAX, demoLanguages } from "@/lib/demo/start";
@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: PageProps<"/start/[demo]/make
   const demo = demoOfSlug((await params).demo);
   const text = await dashboardText();
   const title = text.t("start.makeTitle");
-  return { title: pageTitle(demo ? `${title} · ${DEMO_BRANDS[demo].appName}` : title, text), robots: { index: false } };
+  return { ...pageHead(demo ? `${title} · ${DEMO_BRANDS[demo].appName}` : title, text), robots: { index: false } };
 }
 export const dynamic = "force-dynamic";
 

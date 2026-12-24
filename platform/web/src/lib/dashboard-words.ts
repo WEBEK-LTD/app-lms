@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { LANG_INFO, type Lang } from "@/i18n/config";
 import { formatDate, formatNumber } from "@/i18n/format";
 import { dashboardMessages, getDashT, knownEnglishFor, knownTranslator, type DashT } from "@/i18n/dashboard";
@@ -38,13 +39,22 @@ export function dashboardTextFor(lang: Lang, brand: DashBrand | null = null): Da
 }
 
 /**
- * 92.14 The title of a client's page beside the dashboard's and Studio's
- * layouts, which name the agency on the tab themselves: "Choose your app ·
- * Nile Apps" for a white-labelled agency's client; for everyone else the
- * website's own template adds our name.
+ * 92.14 What a client's page says of itself to the browser: for a
+ * white-labelled agency's client its agency's name, and nothing of our
+ * website (its description, its link preview, the app it installs as).
+ * Everyone else's page says the website's own (app/layout.tsx).
  */
-export function pageTitle(title: string, { brand }: Pick<DashboardText, "brand">): string | { absolute: string } {
-  return brand ? { absolute: `${title} · ${brand.name}` } : title;
+export function brandHead({ brand }: Pick<DashboardText, "brand">): Metadata {
+  return brand ? { applicationName: brand.name, description: null, openGraph: null, twitter: null, manifest: null } : {};
+}
+
+/**
+ * The same with its title, for a page beside the dashboard's and Studio's
+ * layouts, which name the agency on the tab themselves: "Choose your app ·
+ * Nile Apps"; for everyone else the website's own template adds our name.
+ */
+export function pageHead(title: string, text: Pick<DashboardText, "brand">): Metadata {
+  return { ...brandHead(text), title: text.brand ? { absolute: `${title} · ${text.brand.name}` } : title };
 }
 
 /** What `DashboardI18n` gives the browser of these words (components/dashboard-i18n.tsx), and no more of the brand than its frame shows. */

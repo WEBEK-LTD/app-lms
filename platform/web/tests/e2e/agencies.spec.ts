@@ -2,6 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, test, type Browser, type Page } from "@playwright/test";
 import { E2E } from "../../playwright.config";
+import { ar as setupAr, en as setupEn, tr as setupTr } from "../../src/i18n/dashboard/setup";
 
 /**
  * 92 Agencies: our team makes an account an agency; its owner adds a client
@@ -55,16 +56,20 @@ const OUR_PRODUCTS = [
   "(?:إضافة|بلاجين|صندوق|API بتاع) Yallapp|تطبيق Yallapp من لوحة",
   "Yallapp (?:eklentisi|kutusu|uygulaması)",
 ].join("|");
+/** And one sentence: who processes the phones' notification codes, where the law asks for the company itself. */
+const OUR_SENTENCES = [setupEn, setupAr, setupTr].map((words) => words.pushYallappPrivacy);
 
 /**
- * What the client reads on each page as the server sends it (its texts, title,
- * and the words of its fields, pictures and buttons), with our name in it:
+ * What the client reads on each page as the server sends it (its texts, what
+ * its head tells the browser, and the words of its fields, pictures and
+ * buttons), with our name in it:
  * "/dashboard/team: Sign in to Yallapp". Asked for by the signed-in page
- * itself, four at a time; a page that sends them elsewhere is read once.
+ * itself, four at a time; a page that sends them elsewhere is read once, and
+ * one that isn't for this kind of app is its "Page not found".
  */
 async function sayingYallapp(page: Page, pages: string[]): Promise<{ read: string[]; named: string[] }> {
   return page.evaluate(
-    async ({ pages, ours }) => {
+    async ({ pages, ours, sentences }) => {
       const waiting = [...pages];
       const read = new Set<string>();
       const named: string[] = [];
@@ -73,25 +78,26 @@ async function sayingYallapp(page: Page, pages: string[]): Promise<{ read: strin
         if (!path) return;
         const response = await fetch(path, { headers: { accept: "text/html" } });
         const at = new URL(response.url).pathname;
-        if (response.status !== 200) named.push(`${path}: answered ${response.status}`);
+        if (![200, 404].includes(response.status)) named.push(`${path}: answered ${response.status}`);
         else if (!read.has(at)) {
           read.add(at);
           const doc = new DOMParser().parseFromString(await response.text(), "text/html");
           for (const part of doc.querySelectorAll("script, style, template")) part.remove();
-          const texts = [doc.title];
+          if (doc.querySelector("link[rel=manifest]")) named.push(`${at}: installs as our app`);
+          const texts = [doc.title, ...[...doc.querySelectorAll("meta[content]")].map((meta) => meta.getAttribute("content") ?? "")];
           const walk = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
           while (walk.nextNode()) texts.push(walk.currentNode.nodeValue ?? "");
           for (const part of doc.querySelectorAll("[alt], [title], [placeholder], [aria-label], [value]")) {
             for (const name of ["alt", "title", "placeholder", "aria-label", "value"]) texts.push(part.getAttribute(name) ?? "");
           }
-          for (const text of texts) if (/Yallapp/.test(text.replace(new RegExp(ours, "g"), ""))) named.push(`${at}: ${text.trim()}`);
+          for (const text of texts.map((all) => all.trim())) if (/Yallapp/.test(text.replace(new RegExp(ours, "g"), "")) && !sentences.includes(text)) named.push(`${at}: ${text}`);
         }
         return next();
       };
       await Promise.all([next(), next(), next(), next()]);
       return { read: [...read].sort(), named: [...new Set(named)].sort() };
     },
-    { pages, ours: OUR_PRODUCTS },
+    { pages, ours: OUR_PRODUCTS, sentences: OUR_SENTENCES },
   );
 }
 
@@ -339,49 +345,61 @@ test("92.8 the agency sets its brand (white label is part of Gold), and its clie
   await expect(own).toHaveURL(/\/agency$/);
 });
 
-test("92.14 every page its client opens says the agency's name where it said ours, in the three languages", async () => {
+test("92.14 every page its client opens says the agency's name where it said ours, in the three languages", async ({ browser }) => {
   test.setTimeout(420_000);
-  await own.goto("/agency/clients");
-  await own.getByRole("button", { name: `Open ${customer.name}'s dashboard` }).click();
-  await expect(own).toHaveURL(/\/dashboard$/);
-  // With "New app": choosing one, a demo's page and its "Make it yours".
+  // The client itself, by the link of "Forgot password?" (the one in its first email stays unused).
+  const client = await freshPage(browser);
+  const before = (await mailsTo(customer.email)).length;
+  await client.goto("/forgot-password");
+  await client.getByLabel("Email").fill(customer.email);
+  await client.getByRole("button", { name: "Send reset link" }).click();
+  await expect.poll(async () => (await mailsTo(customer.email)).length).toBeGreaterThan(before);
+  await client.goto(/https?:\/\/[^/\s]+(\/\S*reset-password\?token=\S+)/.exec((await mailsTo(customer.email)).at(-1)!.text)![1]!);
+  await client.getByLabel("New password", { exact: true }).fill("cairo-strong-password-1");
+  await client.getByLabel("Repeat the new password").fill("cairo-strong-password-1");
+  await client.getByRole("button", { name: "Save password and sign in" }).click();
+  await expect(client).toHaveURL(/\/dashboard$/);
+  await expect(client.locator('[data-brand="agency"]').first()).toContainText("Nile Apps");
+
+  // The app editor's pages, with its store open; and "New app": choosing one, a demo's page and its "Make it yours".
   const pages = [...(await clientPages()), "/start?new=1", "/start/rides?new=1", "/start/rides/make?new=1"];
-  // The app editor's pages, with the client's store open.
-  const editor = await sayingYallapp(own, pages);
+  const editor = await sayingYallapp(client, pages);
   expect(editor.read.length).toBeGreaterThan(40);
-  expect(editor.read).toEqual(expect.arrayContaining(["/dashboard/license", "/dashboard/setup", "/start", "/start/rides", "/start/rides/make"]));
+  expect(editor.read).toEqual(expect.arrayContaining(["/dashboard/license", "/dashboard/team", "/dashboard/setup", "/start", "/start/rides", "/start/rides/make"]));
   expect.soft(editor.named).toEqual([]);
 
   // Studio's, with a project of its own: its start, its editor and its pages.
-  await own.goto("/start?new=1&for=studio");
-  await expect(own.locator('[data-brand="agency"]')).toContainText("Nile Apps");
-  await own.locator('[data-section="studio"] a[data-demo="rides"]').click();
-  await own.getByRole("link", { name: "Start with this app" }).click();
-  await own.getByLabel("Your app's name").fill("Cairo Rides");
-  await own.getByRole("button", { name: "Create my app" }).click();
-  await expect(own).toHaveURL(/\/studio\/editor\?from=demo$/);
-  await expect(own.locator('[data-brand="agency"]').first()).toContainText("Nile Apps");
-  const studioPages = await sayingYallapp(own, pages);
+  await client.goto("/start?new=1&for=studio");
+  await expect(client.locator('[data-brand="agency"]').first()).toContainText("Nile Apps");
+  await client.goto("/start/rides/make?new=1");
+  await client.getByLabel("Your app's name").fill("Cairo Rides");
+  await client.getByRole("button", { name: "Create my app" }).click();
+  await expect(client).toHaveURL(/\/studio\/editor\?from=demo$/);
+  await expect(client.locator('[data-brand="agency"]').first()).toContainText("Nile Apps");
+  const studioPages = await sayingYallapp(client, pages);
   expect(studioPages.read.length).toBeGreaterThan(40);
   expect.soft(studioPages.named).toEqual([]);
 
-  // In Arabic and Turkish, the pages whose texts name us most.
+  // In Arabic and Turkish, the pages whose texts name us most. The language is chosen in the account's menu on Studio's bar.
+  const account = client.locator("[data-studio-account]");
+  const speak = async (language: string, lang: string) => {
+    await client.goto("/studio/account");
+    await account.locator("summary").click();
+    await account.locator("[data-dashboard-languages]").getByRole("button", { name: language }).click();
+    await expect(client.locator("html")).toHaveAttribute("lang", lang);
+  };
   const most = ["/studio", "/studio/editor", "/studio/project/setup", "/studio/project/publishing", "/studio/project/license", "/studio/project/builds", "/studio/project/notifications", "/studio/project/app-sign-in", "/studio/project/payments", "/studio/team", "/studio/account", "/start?new=1"];
-  for (const [language, updates] of [
-    ["العربية", "مستجدات Nile Apps"],
-    ["Türkçe", "Nile Apps'tan haberler"],
+  for (const [language, lang, updates] of [
+    ["العربية", "ar", "مستجدات Nile Apps"],
+    ["Türkçe", "tr", "Nile Apps'tan haberler"],
   ] as const) {
-    await own.goto("/studio/account");
-    await own.locator("[data-dashboard-languages]").getByRole("button", { name: language }).click();
+    await speak(language, lang);
     // The name joined to its sentence as the language joins it.
-    await expect(own.locator('[data-studio-account] a[href="/studio/project/announcements"]')).toContainText(updates);
-    expect.soft((await sayingYallapp(own, most)).named, language).toEqual([]);
+    await expect(account.locator('a[href="/studio/project/announcements"]')).toContainText(updates);
+    expect.soft((await sayingYallapp(client, most)).named, language).toEqual([]);
   }
-  await own.goto("/studio/account");
-  await own.locator("[data-dashboard-languages]").getByRole("button", { name: "English" }).click();
-  await expect(own.locator('html[lang="en"]')).toBeAttached();
-  await own.locator("[data-working-as-agency]").getByRole("button").click();
-  await expect(own).toHaveURL(/\/agency$/);
+  await speak("English", "en");
+  await client.context().close();
 });
 
 test("92.9 the agency chooses its ready address and asks for its domain; our team sets the domain up; its clients sign in there in its brand", async ({ browser }) => {

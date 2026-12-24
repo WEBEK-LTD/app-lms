@@ -7,7 +7,7 @@ import { OTHER_WORDS, staysOurs } from "@/i18n/dashboard/catalogs";
 import { flattenMessages } from "@/i18n/format";
 import { richTags } from "@/i18n/rich";
 import { brandText, brandWords, nameInWords, type DashBrand, type WordsBrand } from "@/lib/agencies/words";
-import { bellWords, browserWords, dashboardTextFor, pageTitle } from "@/lib/dashboard-words";
+import { bellWords, brandHead, browserWords, dashboardTextFor, pageHead } from "@/lib/dashboard-words";
 import { icuArguments, parseIcu } from "@/lib/i18n/icu";
 import type { UpdateItem } from "@/lib/updates";
 import { itemWords } from "@/lib/updates-view";
@@ -263,10 +263,14 @@ describe("92.14 texts from shared code for a white-labelled agency's client", ()
     for (const [key, english] of known) expect(brandText("en", english, byEmail("Acme")) !== english || key in OTHER_WORDS, `${key}: ${english}`).toBe(true);
   });
 
-  it("are on the browser's tab beside the dashboard's layouts, where the website's own template would add our name", () => {
-    const nile: DashBrand = { ...NILE, logoUrl: null, colour: "#0A7C66" };
-    expect(pageTitle("Choose your app", dashboardTextFor("en", nile))).toEqual({ absolute: "Choose your app · Nile Apps" });
-    expect(pageTitle("Choose your app", dashboardTextFor("en"))).toBe("Choose your app");
+  it("are on the browser's tab beside the dashboard's layouts, where the website's own template would add our name, with nothing of our website in the page's head", () => {
+    const nile = dashboardTextFor("en", { ...NILE, logoUrl: null, colour: "#0A7C66" });
+    const none = { description: null, openGraph: null, twitter: null, manifest: null };
+    expect(brandHead(nile)).toEqual({ applicationName: "Nile Apps", ...none });
+    expect(pageHead("Choose your app", nile)).toEqual({ title: { absolute: "Choose your app · Nile Apps" }, applicationName: "Nile Apps", ...none });
+    // Everyone else's pages say the website's own.
+    expect(brandHead(dashboardTextFor("en"))).toEqual({});
+    expect(pageHead("Choose your app", dashboardTextFor("en"))).toEqual({ title: "Choose your app" });
   });
 
   it("are in the bell too: our announcements in the agency's name, an account's own lines in the dashboard's language", () => {

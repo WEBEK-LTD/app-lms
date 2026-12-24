@@ -322,6 +322,25 @@ export const OTHER_WORDS: Partial<Record<DashKey, Partial<Record<Lang, string>>>
     ar: "بيانات الكارت بتروح لمزوّد الدفع ({provider})، وإحنا مبنحتفظش بيها.",
     tr: "Kart bilgileri ödeme sağlayıcısına ({provider}) gider; biz onları saklamayız.",
   },
+  // Who left a rating without a name: someone of another business, on another agency's apps or ours.
+  "marketPage.someone": { en: "A user", ar: "مستخدم", tr: "Bir kullanıcı" },
+
+  // The contracts' page is in everyone's menu, and most of an agency's clients have none with us: only a contract itself says whose it is.
+  "contracts.description": {
+    en: "Your contracts: read them, sign them and download the signed copies.",
+    ar: "عقودك: اقرأها ووقّعها ونزّل النسخ الموقّعة.",
+    tr: "Sözleşmeleriniz: okuyun, imzalayın ve imzalı kopyalarını indirin.",
+  },
+  "contracts.emptyText": {
+    en: "When a contract is sent to you, it shows here and in your email.",
+    ar: "حين يُرسَل إليك عقد، يظهر هنا وفي بريدك الإلكتروني.",
+    tr: "Size bir sözleşme gönderildiğinde burada ve e-postanızda görünür.",
+  },
+  "contracts.readOnly": {
+    en: "A contract can't be changed here. Each change is a new version that you sign again; signed versions stay here.",
+    ar: "لا يمكن تغيير العقد من هنا. وكل تغيير نسخة جديدة توقّعها من جديد، وتبقى النسخ الموقّعة هنا.",
+    tr: "Sözleşmeler buradan değiştirilemez. Her değişiklik yeniden imzaladığınız yeni bir sürümdür; imzalı sürümler burada kalır.",
+  },
 
   // Our two phone apps keep their names; the agency didn't make them.
   "owner.intro": {

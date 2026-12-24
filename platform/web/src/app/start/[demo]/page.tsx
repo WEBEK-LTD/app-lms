@@ -19,7 +19,7 @@ import { appUrl, signingSecret } from "@/lib/env";
 import { demoGuideFor } from "@/lib/marketing-lang";
 import { createPreviewToken, previewAppPath, previewKey } from "@/lib/preview/token";
 import { appTypeOn, getSwitches } from "@/lib/switches";
-import { pageTitle } from "@/lib/dashboard-words";
+import { pageHead } from "@/lib/dashboard-words";
 import { demoDownloads } from "@/site/demo";
 import { pickerContext } from "../context";
 import { LivePhone, type LiveApp } from "../live-phone";
@@ -28,7 +28,7 @@ import { BackLink, businessName, cardWords, demoScreens, lookShots, PickerShell,
 export async function generateMetadata({ params }: PageProps<"/start/[demo]">): Promise<Metadata> {
   const demo = demoOfSlug((await params).demo);
   const text = await dashboardText();
-  return { title: pageTitle(demo ? DEMO_BRANDS[demo].appName : text.t("start.title"), text), robots: { index: false } };
+  return { ...pageHead(demo ? DEMO_BRANDS[demo].appName : text.t("start.title"), text), robots: { index: false } };
 }
 export const dynamic = "force-dynamic";
 

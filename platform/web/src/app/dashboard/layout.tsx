@@ -30,7 +30,7 @@ import { getVisitorContact } from "@/lib/contact";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { studioAccountPathFor, studioPathFor } from "@/lib/studio/section";
-import { bellWords, browserWords, dashboardText } from "@/lib/dashboard-lang";
+import { bellWords, brandHead, browserWords, dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import { ShopSampleProvider } from "@/components/studio/shop-sample";
 import { shopSampleOf } from "@/lib/studio/shop-sample";
@@ -41,6 +41,10 @@ import { siteShopApps } from "@/lib/site-orders/shops";
 import { bellData, readerOf } from "@/lib/updates-view";
 
 export async function generateMetadata(): Promise<Metadata> {
+  return { ...brandHead(await dashboardText()), ...(await frameTitle()) };
+}
+
+async function frameTitle(): Promise<Metadata> {
   const { t } = await dashboardText();
   // 92.8 A white-labelled agency's client: its agency's name on the tab.
   const context = await getClientContext();
