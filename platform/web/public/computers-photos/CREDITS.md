@@ -1,6 +1,6 @@
 # Photo credits
 
-211 Nawah's (the computers and gaming shop demo's) photos, for its looks A (NAWAH) and B (SILICA). All come from StockSnap (found through Openverse, `source=stocksnap`) and are dedicated to the public domain (CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/); each file's StockSnap page has the terms. They were resized to 900 wide (the two wide banners to 1200 wide). The shop, its brands (VANTA, ORBIT, KESTREL, LUMEN, ECHO, NAWAH), its products and its prices they illustrate in the demo are fictional.
+Nawah's (the computers and gaming shop demo's) photos, for its looks A (NAWAH) and B (SILICA). All come from StockSnap (found through Openverse, `source=stocksnap`) and are dedicated to the public domain (CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/); each file's StockSnap page has the terms. They were resized to 900 wide (the two wide banners to 1200 wide). The shop, its brands (VANTA, ORBIT, KESTREL, LUMEN, ECHO, NAWAH), its products and its prices they illustrate in the demo are fictional.
 
 - **arcade.jpg**: "Fun Games" by George Becker, CC0 1.0. https://stocksnap.io/photo/fun-games-NRI5VQ95W0
 - **chair-mesh.jpg**: "Man Smiling" by Bruce Mars, CC0 1.0. https://stocksnap.io/photo/man-smiling-M56YIGPICM

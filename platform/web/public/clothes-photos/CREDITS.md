@@ -1,6 +1,6 @@
 # Photo credits
 
-206 Lujain's (the clothes shop demo's) photos, for its looks A and B. All come from StockSnap (found through Openverse, `source=stocksnap`) and are dedicated to the public domain (CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/); each file's StockSnap page has the terms. They were cut to 4:5 around the part the approved designs show and resized to 720 × 900; the wide ones used as banners were only resized to 900 wide. The shop, its clothes and its prices they illustrate in the demo are fictional.
+Lujain's (the clothes shop demo's) photos, for its looks A and B. All come from StockSnap (found through Openverse, `source=stocksnap`) and are dedicated to the public domain (CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/); each file's StockSnap page has the terms. They were cut to 4:5 around the part the approved designs show and resized to 720 × 900; the wide ones used as banners were only resized to 900 wide. The shop, its clothes and its prices they illustrate in the demo are fictional.
 
 - **abaya-desert.jpg**: "Woman Throwing" by The Lazy Artist Gallery, CC0 1.0. https://stocksnap.io/photo/woman-throwing-CKCXLX7LWS
 - **abaya-road.jpg**: "Woman Black" by Eneida Nieves, CC0 1.0. https://stocksnap.io/photo/woman-black-Y1TZOX3ZU6

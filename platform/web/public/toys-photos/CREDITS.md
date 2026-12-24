@@ -1,6 +1,6 @@
 # Photo credits
 
-209 Toot's (the toy shop demo's) photos, for its looks A (Toot) and B (Mukaab). All come from StockSnap (found through Openverse, `source=stocksnap`) and are dedicated to the public domain (CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/); each file's StockSnap page has the terms. They were cut to 4:5 around the part the approved designs show and resized to 720 × 900; the wide ones used as banners (`-wide`, and the banners only used wide) were only resized to 900 wide. The shop, its toys and their prices they illustrate in the demo are fictional.
+Toot's (the toy shop demo's) photos, for its looks A (Toot) and B (Mukaab). All come from StockSnap (found through Openverse, `source=stocksnap`) and are dedicated to the public domain (CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/); each file's StockSnap page has the terms. They were cut to 4:5 around the part the approved designs show and resized to 720 × 900; the wide ones used as banners (`-wide`, and the banners only used wide) were only resized to 900 wide. The shop, its toys and their prices they illustrate in the demo are fictional.
 
 - **backgammon.jpg**: "Backgammon Boardgame" by donterase, CC0 1.0. https://stocksnap.io/photo/backgammon-boardgame-6DDCC9ZELA
 - **bead-maze.jpg**: "Cube Art" by Markus Spiske, CC0 1.0. https://stocksnap.io/photo/cube-art-1YCIVH0U1K

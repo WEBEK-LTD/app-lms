@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { checkApi, configProblems, isPrivateAddress } from "@/lib/app/api-check";
 import { buildConfigFor, newApp, stepStatus, websiteReady } from "@/lib/app/setup";
@@ -176,13 +174,5 @@ describe("Website step", () => {
     const [row] = await store.listSetupRequests();
     expect(row!.app.setupNote).toBe("Shopify today");
     expect(row!.client.id).toBe(client.id);
-  });
-});
-
-describe("developer contract", () => {
-  it("public/developers/openapi.yaml is an exact copy of docs/api/openapi.yaml", () => {
-    const docs = readFileSync(path.resolve(__dirname, "../../../../docs/api/openapi.yaml"), "utf8");
-    const copy = readFileSync(path.resolve(__dirname, "../../public/developers/openapi.yaml"), "utf8");
-    expect(copy).toBe(docs);
   });
 });

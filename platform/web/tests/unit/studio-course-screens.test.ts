@@ -193,13 +193,14 @@ describe("the academies' Signature looks", () => {
 
 describe("the contract", () => {
   it("has Config.screens.courses with the same values, in both copies", () => {
-    const contract = readFileSync(join(__dirname, "../../../../docs/api/openapi.yaml"), "utf8");
-    expect(readFileSync(join(__dirname, "../../public/developers/openapi.yaml"), "utf8")).toBe(contract);
     const enums = [COURSE_LOOKS, CARD_LAYOUTS, CARD_RATIOS, CARD_PARTS, PAGE_HEROES, PAGE_BARS, PAGE_PARTS, LESSON_PLAYERS, LESSON_PROGRESS, LESSON_PARTS, MINE_LAYOUTS, MINE_PROGRESS, MINE_PARTS];
-    const block = contract.slice(contract.indexOf("130.52 Studio's course screens"), contract.indexOf("            launch:"));
-    for (const list of enums) expect(block, list.join(",")).toContain(`enum: [${list.join(", ")}]`);
-    expect(block).toContain("minimum: 0, maximum: 90");
-    expect(block).toContain("maxLength: 24");
-    expect(block).toContain("maxLength: 60");
+    for (const file of ["../../../../docs/api/openapi.yaml", "../../public/developers/openapi.yaml"]) {
+      const contract = readFileSync(join(__dirname, file), "utf8");
+      const block = contract.slice(contract.indexOf("Studio's course screens"), contract.indexOf("            launch:"));
+      for (const list of enums) expect(block, `${file} ${list.join(",")}`).toContain(`enum: [${list.join(", ")}]`);
+      expect(block, file).toContain("minimum: 0, maximum: 90");
+      expect(block, file).toContain("maxLength: 24");
+      expect(block, file).toContain("maxLength: 60");
+    }
   });
 });

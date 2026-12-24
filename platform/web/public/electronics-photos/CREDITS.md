@@ -1,6 +1,6 @@
 # Photo credits
 
-211 Madar's (the electronics shop demo's) photos, for its looks A and B. All come from StockSnap (found through Openverse, `source=stocksnap`) and are dedicated to the public domain (CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/); each file's StockSnap page has the terms. They were cut to 4:5 around the device and resized to 720 × 900; the `w-` ones, used as banners, were cut to 3:2 at 900 × 600. Photos showing a readable real brand were left out or retouched, as noted. The shop, its brands, its products and its prices they illustrate in the demo are fictional.
+Madar's (the electronics shop demo's) photos, for its looks A and B. All come from StockSnap (found through Openverse, `source=stocksnap`) and are dedicated to the public domain (CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/); each file's StockSnap page has the terms. They were cut to 4:5 around the device and resized to 720 × 900; the `w-` ones, used as banners, were cut to 3:2 at 900 × 600. Photos showing a readable real brand were left out or retouched, as noted. The shop, its brands, its products and its prices they illustrate in the demo are fictional.
 
 - **buds-carpet.jpg**: "Headphones Desk" by FOCA Stock, CC0 1.0. https://stocksnap.io/photo/headphones-desk-IJNKVI0ELP
 - **buds-plant.jpg**: "Headphones Desk" by Birch Landing Home, CC0 1.0. https://stocksnap.io/photo/headphones-desk-HW0F1MGKHV

@@ -305,7 +305,8 @@ describe("131.21–131.27 the flower shop's signature chrome, for every app", ()
     // One CheckoutLook schema for both sides: the commerce side's fields, and the premium look by day and by night.
     expect(contract).toContain('look: { type: string, enum: [gift], description: "131.25 The premium gift checkout in five steps; it implies `mode: gift`." }');
     expect(contract).toContain("dark_accent: { type: [string, 'null']");
-    expect(readFileSync(join(ROOT, "public/developers/openapi.yaml"), "utf8")).toBe(contract);
+    // 293.9 And in the copy developers download, without the phase.
+    expect(readFileSync(join(ROOT, "public/developers/openapi.yaml"), "utf8")).toContain('look: { type: string, enum: [gift], description: "The premium gift checkout in five steps; it implies `mode: gift`." }');
   });
 
   it("keeps the gift checkout's look as saved (known looks only, the gift checkout on with it), serves it to the app and draws it on the cart's page", () => {

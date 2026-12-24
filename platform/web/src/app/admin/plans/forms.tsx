@@ -130,7 +130,15 @@ export function PlanForm({ plan }: { plan: PlanFormValues }) {
 }
 
 /** A plan's name, texts and price, in its own form or in a Studio plan's one form. */
-function PlanTextFields({ plan, state, highlightsHint = "One line per point on the pricing page." }: { plan: PlanFormValues; state: RoundState; highlightsHint?: string }) {
+function PlanTextFields({
+  plan,
+  state,
+  highlightsHint = "One line per point on the pricing page. Our standard lines (“Up to 1,000 app users”, “Email support”) always say what the plan has now; your own stay as you write them.",
+}: {
+  plan: PlanFormValues;
+  state: RoundState;
+  highlightsHint?: string;
+}) {
   const v = (name: keyof PlanFormValues & string, fallback: string) => state.values?.[name] ?? fallback;
   const id = (name: string) => `${plan.id}-${name}`;
   const [pricing, setPricing] = useState(v("pricing", plan.pricing));
@@ -691,7 +699,7 @@ export function StudioPlanForm({
             key={`texts-${state.ok ? (state.round ?? 0) : 0}`}
             plan={texts}
             state={state}
-            highlightsHint="One line per point. Empty: written from the plan's numbers, always as they are now, until you write your own."
+            highlightsHint="One line per point. Empty: written from the plan's numbers, always as they are now, until you write your own. Our standard lines you leave in yours still follow the numbers; your own stay as you write them."
           />
         </div>
         <div className={panel}>

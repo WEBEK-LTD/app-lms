@@ -458,7 +458,7 @@ export const ar: Messages = {
   askWhatsapp: "اسألنا على WhatsApp",
   lineAndroidIos: "تطبيق Android وتطبيق iOS",
   lineAndroid: "تطبيق Android",
-  lineUsers: "{count} مستخدم للتطبيق",
+  lineUsers: "{count, plural, zero{{count} مستخدم للتطبيق} one{مستخدم واحد للتطبيق} two{مستخدمَين للتطبيق} few{{count} مستخدمين للتطبيق} many{{count} مستخدم للتطبيق} other{{count} مستخدم للتطبيق}}",
   lineUsersUnlimited: "مستخدمين للتطبيق من غير حد",
   lineLanguages: "{count, plural, zero{{count} لغة للتطبيق} one{لغة واحدة للتطبيق} two{لغتين للتطبيق} few{{count} لغات للتطبيق} many{{count} لغة للتطبيق} other{{count} لغة للتطبيق}}",
   lineLanguagesAll: "كل لغات التطبيق",

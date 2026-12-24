@@ -61,14 +61,14 @@ describe("268 plan lines the team wrote in English", () => {
     expect(lineFor("en", "Up to 1,000 app users")).toBe("Up to 1,000 app users");
     expect(lineFor("ar", "Up to 1,000 app users")).not.toBe("Up to 1,000 app users");
     expect(lineFor("tr", "Full page editor")).not.toBe("Full page editor");
-    expect(lineFor("ar", "We publish to Google Play & App Store")).toContain("Google Play");
+    expect(lineFor("ar", "Ready-made page templates")).toBe("قوالب صفحات جاهزة");
     expect(lineFor("ar", "A line nobody translated")).toBe("A line nobody translated");
   });
 
   it("a plan whose lines the team changed shows each known line in the language", () => {
-    const edited = { ...PLAN_INFO.growth, highlights: ["Up to 1,000 app users", "Something new"] };
-    const ar = planFor("ar", edited);
-    expect(ar.highlights[0]).toBe(lineFor("ar", "Up to 1,000 app users"));
-    expect(ar.highlights[1]).toBe("Something new");
+    const edited = { ...PLAN_INFO.growth, highlights: ["Up to 1,000 app users", "Something new", "Automatic store updates", "We publish to Google Play & App Store"] };
+    // 293.8 With the plan's own numbers and today's words (phase293-own-lines.test.ts).
+    expect(planFor("ar", edited).highlights).toEqual(["حتى 10,000 مستخدم للتطبيق", "Something new", "تحديثات المتاجر تلقائيًا", "ننشر على Google Play وApp Store نيابةً عنك"]);
+    expect(planFor("tr", edited).highlights).toEqual(["10.000 uygulama kullanıcısına kadar", "Something new", "Otomatik mağaza güncellemeleri", "Google Play ve App Store'da sizin için biz yayımlarız"]);
   });
 });
