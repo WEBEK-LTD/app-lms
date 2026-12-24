@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { newApp } from "@/lib/app/setup";
 import { sha256Hex } from "@/lib/crypto/tokens";
 import type { DataStore } from "@/lib/data/store";
@@ -306,6 +306,51 @@ describe("214 the end-of-day summary", () => {
     // 23:00 (20:00 UTC): the first phone.
     expect((await run(at("2026-10-13T20:05:00Z"))).sent).toBe(1);
     expect(sent.at(-1)!.targets).toEqual(["token-11111111-1111-4111-8111-111111111111"]);
+  });
+
+  it("274.6 reads an account's people only when it's the time of one of their phones, the team's too", async () => {
+    const { store, client } = await setupClient({ plan: "pro" });
+    const app = await shopWith(store, client.id);
+    await store.updateApp(app.id, { demo: false }, NOW);
+    const manager = await store.createUser({ email: "manager@yallapp.test", name: "Manager", passwordHash: null, now: NOW });
+    await store.saveTeamMember({ clientId: client.id, userId: manager.id, role: "manager", areas: [], appIds: null, addedBy: "owner@yallapp.test", createdAt: NOW, updatedAt: NOW });
+    const phone = (id: string, over: Partial<OwnerDevice>): OwnerDevice => ({
+      id,
+      userId: manager.id,
+      clientId: client.id,
+      name: id,
+      platform: "ios",
+      appVersion: null,
+      language: "en",
+      refreshHash: sha256Hex(id),
+      refreshExpiresAt: days(60),
+      sessionVersion: manager.sessionVersion,
+      pushToken: `token-${id}`,
+      pushProvider: "fcm",
+      pushPreferences: null,
+      pushSounds: { ...defaultPushSounds(), summary: { on: true, at: "21:30" } },
+      createdAt: NOW,
+      lastSeenAt: NOW,
+      ...over,
+    });
+    await store.createOwnerDevice(phone("44444444-4444-4444-8444-444444444444", {}));
+    // No push token, never chose its sounds, and signed out: none of them counts.
+    await store.createOwnerDevice(phone("55555555-5555-4555-8555-555555555555", { pushToken: null }));
+    await store.createOwnerDevice(phone("66666666-6666-4666-8666-666666666666", { pushSounds: null }));
+    await store.createOwnerDevice(phone("77777777-7777-4777-8777-777777777777", { refreshExpiresAt: NOW }));
+    expect((await store.listPhoneSounds(NOW)).map((p) => [p.clientId, p.sounds.summary])).toEqual([[client.id, { on: true, at: "21:30" }]]);
+    await paid(store, app, new Date("2026-10-13T08:00:00Z"), 45000, "Roses");
+    const targets: unknown[] = [];
+    const send = (async (_a, to) => {
+      targets.push(...to);
+      return { sent: to.length, invalidTokens: [] };
+    }) as typeof sendPush;
+    const people = vi.spyOn(store, "listTeamMembers");
+    // Noon in Istanbul: nobody's time.
+    expect(await runDailySummaries({ store, now: new Date("2026-10-13T09:00:00Z"), account: ACCOUNT, send })).toEqual({ apps: 0, sent: 0 });
+    expect(people).not.toHaveBeenCalled();
+    expect(await runDailySummaries({ store, now: new Date("2026-10-13T18:35:00Z"), account: ACCOUNT, send })).toEqual({ apps: 1, sent: 1 });
+    expect(targets).toEqual(["token-44444444-4444-4444-8444-444444444444"]);
   });
 });
 

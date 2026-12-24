@@ -1,7 +1,8 @@
 import type { DataStore } from "../data/store";
-import type { App, Build, BuildVariant, Client, License } from "../data/types";
+import type { App, Build, BuildHead, BuildVariant, Client, License } from "../data/types";
 import { currentPlanId } from "../billing/plan-change";
 import { effectivePlans } from "../entitlements";
+import { accountsOfApps } from "../jobs/accounts";
 import { appIsActive } from "../license/status";
 import { bumpPatch } from "../semver";
 import type { PreflightDeps } from "./preflight";
@@ -224,6 +225,9 @@ async function queuedLastHour(store: DataStore, now: Date): Promise<number> {
 
 const VARIANTS: readonly BuildVariant[] = ["app", "courier", "vendor", "staff"];
 
+/** How many of each app's newest builds are looked at. */
+const NEWEST_BUILDS = 20;
+
 /**
  * The frequent job: a few apps a run, until every active app that built
  * successfully before is on the current release. Only apps whose client is
@@ -236,23 +240,28 @@ export async function runAppReleaseBuilds(deps: AppReleaseDeps): Promise<AppRele
   const report: AppReleaseReport = { queued: 0, waiting: 0, refused: 0 };
   let room = (deps.perHour ?? APP_RELEASE_BUILDS_PER_HOUR) - (await queuedLastHour(store, now));
   const plans = await effectivePlans(store);
-  // 274 Every app's account and license in two reads, not two reads per app every five minutes.
+  // 274 Every app's account and license in two reads, 274.6 and their newest builds in one: five reads an app every five minutes.
   const apps = (await store.listApps()).filter((app) => !app.deletedAt && !app.demo);
-  const [clients, licenses] = await Promise.all([store.listClientsByIds(apps.map((app) => app.clientId)), apps.length ? store.listLicenses() : Promise.resolve([])]);
-  const clientOf = new Map(clients.map((client) => [client.id, client]));
-  const licenseOf = new Map<string, License>();
-  for (const license of licenses) if (license.appId && !licenseOf.has(`${license.clientId}:${license.appId}`)) licenseOf.set(`${license.clientId}:${license.appId}`, license);
-  for (const app of apps) {
-    const client = clientOf.get(app.clientId) ?? null;
-    const license = client ? (licenseOf.get(`${client.id}:${app.id}`) ?? null) : null;
-    if (!client || !license || !appIsActive(license, client, now) || !plans[currentPlanId(license, now)]) continue;
+  const accountOf = await accountsOfApps(store, apps);
+  const active = apps.flatMap((app) => {
+    const { client, license } = accountOf(app);
+    return client && license && appIsActive(license, client, now) && plans[currentPlanId(license, now)] ? [{ app, client, license }] : [];
+  });
+  const buildsOf = new Map<string, BuildHead[]>();
+  for (const build of await store.listNewestBuilds(active.map(({ app }) => app.id), NEWEST_BUILDS)) {
+    const list = buildsOf.get(build.appId);
+    if (list) list.push(build);
+    else buildsOf.set(build.appId, [build]);
+  }
+  for (const { app, client, license } of active) {
+    const all = buildsOf.get(app.id) ?? [];
     // One build at a time for the app, whichever of its apps.
-    if (isInProgress((await store.listBuildsByApp(app.id, 1, "all"))[0] ?? null, now)) {
+    if (isInProgress(all[0] ?? null, now)) {
       report.waiting += 1;
       continue;
     }
     for (const variant of VARIANTS) {
-      const builds = await store.listBuildsByApp(app.id, 20, variant);
+      const builds = all.filter((b) => b.variant === variant);
       const newest = builds[0];
       // 142 The newest build of both apps decides: one started for a single platform left the other on its release.
       const both = builds.find((b) => !buildOnly(b)) ?? newest;
@@ -260,7 +269,8 @@ export async function runAppReleaseBuilds(deps: AppReleaseDeps): Promise<AppRele
       if (!newest || !both || !builds.some((b) => b.status === "ready") || !behindAppRelease(both, current)) continue;
       const tried = newest.release?.appReleaseTried;
       if (tried && tried.release === current && now.getTime() - Date.parse(tried.at) < APP_RELEASE_RETRY_HOURS * HOUR) continue;
-      if (room <= 0) {
+      // 274.6 Asked again just before: the owner may have started one since the read above.
+      if (room <= 0 || isInProgress((await store.listBuildsByApp(app.id, 1, "all"))[0] ?? null, now)) {
         report.waiting += 1;
         break;
       }

@@ -79,10 +79,13 @@ async function bundleSettings(store: DataStore, app: App): Promise<DeliverySetti
 /** Whether the app is fully set up: every app of its bundle ready in its project, and its files saved. Reads no file and calls nobody. */
 export async function firebaseSetUp(store: DataStore, app: App): Promise<boolean> {
   if (!usesYallappFirebase(app) || !app.firebaseProjectId) return false;
-  const settings = await bundleSettings(store, app);
+  return allSetUp(app, await bundleSettings(store, app), await store.listAppFirebaseApps(app.id));
+}
+
+/** The same, from the bundle's delivery settings and the app's registered apps. */
+function allSetUp(app: App, settings: DeliverySettings | null, rows: readonly AppFirebaseApp[]): boolean {
   const wanted = wantedFirebaseApps(app, settings);
   if (wanted.length === 0) return false;
-  const rows = await store.listAppFirebaseApps(app.id);
   const ready = wanted.every((w) => rows.some((r) => r.variant === w.variant && r.platform === w.platform && r.identifier === w.identifier && r.firebaseProjectId === app.firebaseProjectId && r.status === "ready"));
   if (!ready) return false;
   if (wanted.some((w) => w.platform === "android") && !app.firebaseAndroidAssetId) return false;
@@ -320,9 +323,14 @@ export interface FirebaseRunReport {
 export async function runFirebaseRegistrations(deps: FirebaseDeps, options: { budgetMs?: number } = {}): Promise<FirebaseRunReport> {
   const report: FirebaseRunReport = { apps: 0, ready: 0, failed: 0 };
   const until = Date.now() + (options.budgetMs ?? 8000);
-  for (const app of await deps.store.listApps()) {
+  const apps = (await deps.store.listApps()).filter((app) => !app.deletedAt && usesYallappFirebase(app));
+  // 274.6 Which of them are set up already, in two reads for them all, not one or two an app every five minutes.
+  const placed = apps.filter((app) => app.firebaseProjectId);
+  const [rows, settings] = await Promise.all([deps.store.listFirebaseAppsOfApps(placed.map((app) => app.id)), deps.store.listDeliverySettings(placed.filter(mayHaveSecondApps).map((app) => app.id))]);
+  const done = new Set(placed.filter((app) => allSetUp(app, mayHaveSecondApps(app) ? deliverySettingsOf(settings.get(app.id) ?? null) : null, rows.filter((row) => row.appId === app.id))).map((app) => app.id));
+  for (const app of apps) {
     if (Date.now() > until) break;
-    if (app.deletedAt || !usesYallappFirebase(app) || (await firebaseSetUp(deps.store, app))) continue;
+    if (done.has(app.id)) continue;
     report.apps++;
     try {
       const result = await syncAppFirebase({ ...deps, budgetMs: Math.min(deps.budgetMs ?? 4000, Math.max(0, until - Date.now())) }, app, { retryFailed: false });

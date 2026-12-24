@@ -1,4 +1,4 @@
-import { appZone } from "../analytics/zone";
+import { appZone, zoneOf } from "../analytics/zone";
 import { platformDefinition } from "./connectors/platforms";
 import { dayOf } from "../analytics/days";
 import { appAreas } from "../app/areas";
@@ -8,8 +8,9 @@ import { appLang } from "../bookings/reschedule";
 import { utcToLocal } from "../bookings/time";
 import type { DataStore } from "../data/store";
 import { orderNumber } from "../catalog/settings";
-import type { App, BookingAppointment, CatalogOrder, HostedDevice, OrderStageEntry } from "../data/types";
+import type { App, BookingAppointment, CatalogOrder, Client, HostedDevice, License, OrderStageEntry } from "../data/types";
 import { deliveryDayLabel, slotLabel } from "../selling/delivery";
+import { accountsOfApps } from "../jobs/accounts";
 import { appIsActive } from "../license/status";
 import { NOTIFICATION_BODY_MAX, NOTIFICATION_TITLE_MAX, serviceAccountOf } from "./notify";
 import { pushTarget, sendPush } from "./push";
@@ -525,6 +526,10 @@ export async function notifyPlatformOrder(
 /** The app may send notifications now: its client is active and its licence lets it run (289.17 also the live reminders). */
 export async function appMayNotify(store: DataStore, app: App, now: Date): Promise<boolean> {
   const [client, license] = await Promise.all([store.getClientById(app.clientId), store.getLicenseForApp(app.clientId, app.id)]);
+  return mayNotify(client, license, now);
+}
+
+function mayNotify(client: Client | null, license: License | null, now: Date): client is Client {
   return client?.status === "active" && appIsActive(license, client, now);
 }
 
@@ -538,11 +543,20 @@ export async function runAutoNotifications(deps: AutoDeps): Promise<AutoRunRepor
     if (n > 0) report[kind] = (report[kind] ?? 0) + n;
   };
   const hour = 3_600_000;
-  for (const app of await store.listApps()) {
-    const kinds = autoKindsFor(app).filter((k) => autoOn(app, k));
-    if (kinds.length === 0 || app.demo || !(await appMayNotify(store, app, now))) continue;
-    const zone = await appZone(store, app);
-    const lang = await appLang(store, app.id);
+  const withKinds = (await store.listApps()).flatMap((app) => {
+    const kinds = app.demo ? [] : autoKindsFor(app).filter((k) => autoOn(app, k));
+    return kinds.length ? [{ app, kinds }] : [];
+  });
+  // 274.6 Their accounts and licenses in two reads, not two or three an app every five minutes.
+  const accountOf = await accountsOfApps(store, withKinds.map(({ app }) => app));
+  const active = withKinds.flatMap(({ app, kinds }) => {
+    const { client, license } = accountOf(app);
+    return mayNotify(client, license, now) ? [{ app, kinds, zone: zoneOf(app, client) }] : [];
+  });
+  for (const { app, kinds, zone } of active) {
+    // 274.6 The app's language is read once there is something to tell.
+    let read: Promise<Lang> | undefined;
+    const langOf = () => (read ??= appLang(store, app.id));
     try {
       if (kinds.includes("appointment_reminder")) {
         const { items } = await store.listBookingAppointments({
@@ -554,6 +568,7 @@ export async function runAutoNotifications(deps: AutoDeps): Promise<AutoRunRepor
           limit: 500,
         });
         const due = items.filter((a): a is BookingAppointment & { userId: number } => a.userId !== null);
+        const lang = due.length ? await langOf() : "en";
         const sent = await notifyAuto(
           deps,
           app,
@@ -584,6 +599,7 @@ export async function runAutoNotifications(deps: AutoDeps): Promise<AutoRunRepor
       if (kinds.includes("membership_ending")) {
         const until = now.getTime() + AUTO_TIMING.membershipDays * 24 * hour;
         const ending = (await store.listMemberships({ appId: app.id, limit: 2000 })).filter((m) => m.status === "active" && m.endsAt !== null && m.endsAt.getTime() > now.getTime() && m.endsAt.getTime() <= until);
+        const lang = ending.length ? await langOf() : "en";
         const sent = await notifyAuto(
           deps,
           app,
@@ -601,6 +617,7 @@ export async function runAutoNotifications(deps: AutoDeps): Promise<AutoRunRepor
         const events = (await store.listEvents(app.id)).filter((e) => e.status === "published" && e.startAt.getTime() > now.getTime() && e.startAt.getTime() <= until);
         for (const event of events) {
           const holders = new Set((await store.listTickets({ appId: app.id, eventId: event.id })).filter((t) => t.status === "valid" && t.userId !== null).map((t) => t.userId!));
+          const lang = await langOf();
           const sent = await notifyAuto(
             deps,
             app,
@@ -661,13 +678,9 @@ export async function runAutoNotifications(deps: AutoDeps): Promise<AutoRunRepor
   }
   // Carts left: every store app's at once, oldest first.
   const carts = await store.listLeftHostedCarts(new Date(now.getTime() - AUTO_TIMING.cartDays * 24 * hour), new Date(now.getTime() - AUTO_TIMING.cartHours * hour), 200);
-  const apps = new Map<string, App | null>();
+  const withCarts = new Map(active.filter(({ kinds }) => kinds.includes("cart_left")).map(({ app }) => [app.id, app]));
   for (const cart of carts) {
-    if (!apps.has(cart.appId)) {
-      const app = await store.getAppById(cart.appId);
-      apps.set(cart.appId, app && !app.demo && autoKindsFor(app).includes("cart_left") && autoOn(app, "cart_left") && (await appMayNotify(store, app, now)) ? app : null);
-    }
-    const app = apps.get(cart.appId);
+    const app = withCarts.get(cart.appId);
     if (!app || !(await store.markHostedCartReminded(app.id, cart.userId, cart.updatedAt, now))) continue;
     add("cart_left", (await notifyAuto(deps, app, "cart_left", [{ userId: cart.userId, ref: `cart:${cart.updatedAt.toISOString()}`, values: {} }])).people);
   }

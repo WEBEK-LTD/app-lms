@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { cache, type ReactNode } from "react";
 import Link from "next/link";
 import { AccountLink } from "@/components/account-link";
 import { WhatsAppMark } from "@/components/brand-marks";
@@ -10,8 +10,8 @@ import { Notice } from "@/components/ui";
 import { getContact, getVisitorContact } from "@/lib/contact";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import { getStore } from "@/lib/data";
-import { demoDownloadBuild, demoSecondAppBuild, listDemoApps } from "@/lib/demo/apps";
-import { DEMO_RETENTION_HOURS, DEMO_SIGN_IN, DEMO_SLUGS, DEMO_TYPES, demoIdOf, demoKind, FLOWER_SHOP_DEMO, isStoreTemplateDemo, isStudioDemo, STORE_TEMPLATE_LABELS, PREMIUM_ACADEMY_DEMO, STUDIO_DEMO_TYPES, type DemoId } from "@/lib/demo/constants";
+import { downloadableDemos, downloadableSecondApps, listDemoApps } from "@/lib/demo/apps";
+import { DEMO_RETENTION_HOURS, DEMO_SIGN_IN, DEMO_SLUGS, DEMO_TYPES, demoKind, FLOWER_SHOP_DEMO, isStoreTemplateDemo, isStudioDemo, STORE_TEMPLATE_LABELS, PREMIUM_ACADEMY_DEMO, STUDIO_DEMO_TYPES, type DemoId } from "@/lib/demo/constants";
 import { DEMO_BRANDS, DEMO_SECOND_APP_STEP } from "@/lib/demo/content";
 import { staffAppNameOf } from "@/lib/school/staff-app";
 import { appUrl } from "@/lib/env";
@@ -33,12 +33,12 @@ import { templatesText } from "./templates-text";
  * try in each, their screens, looks and downloads stay where they are.
  */
 
+/** 285.7 The demo apps, read once for a page. */
+const demoApps = cache(async () => listDemoApps(await getStore()));
+
 async function downloads(): Promise<Partial<Record<DemoId, boolean>>> {
   try {
-    const store = await getStore();
-    const out: Partial<Record<DemoId, boolean>> = {};
-    for (const app of await listDemoApps(store)) out[demoIdOf(app)] = (await demoDownloadBuild(store, app)) !== null;
-    return out;
+    return await downloadableDemos(await getStore(), await demoApps());
   } catch {
     // Without the database (as during a build) every demo shows "Coming soon".
     return {};
@@ -51,10 +51,7 @@ export const demoDownloads = downloads;
 /** 112.3 Which Studio demos' couriers' or drivers' apps can be downloaded now. */
 export async function demoSecondDownloads(): Promise<Partial<Record<DemoId, boolean>>> {
   try {
-    const store = await getStore();
-    const out: Partial<Record<DemoId, boolean>> = {};
-    for (const app of await listDemoApps(store)) out[demoIdOf(app)] = (await demoSecondAppBuild(store, app)) !== null;
-    return out;
+    return await downloadableSecondApps(await getStore(), await demoApps());
   } catch {
     return {};
   }

@@ -123,6 +123,8 @@ export interface QuestionFilter {
   ids?: readonly string[];
   /** Every word in the title or body (lower case, already split). */
   words?: readonly string[];
+  /** 285.8 At least one of these words in the title or body. */
+  anyWords?: readonly string[];
   excludeAuthorIds?: readonly string[];
 }
 
@@ -135,6 +137,8 @@ export interface TutorialFilter {
   authorId?: string;
   ids?: readonly string[];
   words?: readonly string[];
+  /** 285.8 At least one of these words in the title, summary or body. */
+  anyWords?: readonly string[];
 }
 
 export interface QaStore {
@@ -147,8 +151,10 @@ export interface QaStore {
   listTags(filter?: { ids?: readonly string[]; slugs?: readonly string[]; prefix?: string; limit?: number }): Promise<TagRecord[]>;
   /** The tag with this address, made when there is none. */
   ensureTag(slug: string, name: string, now: Date): Promise<TagRecord>;
-  /** Published questions by section id and by tag id; published tutorials by section id. */
-  counts(): Promise<{ questionSections: Record<string, number>; tags: Record<string, number>; tutorialSections: Record<string, number> }>;
+  /** Published questions by section id or by tag id, or published tutorials by section id. */
+  counts(of: "questionSections" | "tags" | "tutorialSections"): Promise<Record<string, number>>;
+  /** 285.8 The published questions in one read: how many, how many without an answer, how many asked since then. */
+  questionFigures(since: Date): Promise<{ all: number; unanswered: number; since: number }>;
 
   // Questions
   /** Made with its address, or the address with "-2", "-3"… when taken. */
@@ -172,6 +178,8 @@ export interface QaStore {
   /** Oldest first. */
   listAnswers(questionIds: readonly string[], filter?: { statuses?: readonly ContentStatus[]; orAuthorId?: string | null }): Promise<AnswerRecord[]>;
   countAnswers(filter: { authorId: string; statuses?: readonly ContentStatus[]; accepted?: boolean }): Promise<number>;
+  /** 285.8 These members' published answers that were accepted, by member id (none: missing). */
+  acceptedAnswersOf(memberIds: readonly string[]): Promise<Record<string, number>>;
   /** A member's last answers, newest first, whatever their status. */
   answersBy(authorId: string, limit: number): Promise<AnswerRecord[]>;
   createReply(r: ReplyRecord): Promise<ReplyRecord>;
@@ -210,7 +218,7 @@ export interface QaStore {
   /** Takes back the points this reason gave for this ref (a vote taken back). */
   removePoints(memberId: string, reason: PointReason, ref: string): Promise<number>;
   pointsOf(memberIds: readonly string[]): Promise<Record<string, number>>;
-  /** Points earned since a date, the most first (only those above 0). */
+  /** Points earned since a date by this community's members, the most first (only those above 0). */
   topEarners(since: Date, limit: number): Promise<{ memberId: string; points: number }[]>;
   /** The member's last question, answer or reply. */
   lastActivityOf(memberId: string): Promise<Date | null>;

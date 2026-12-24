@@ -144,16 +144,17 @@ const TAB: Record<FeedTab, { filter?: qa.QuestionFilterName; sort?: qa.QuestionS
 };
 
 
-export async function siteStats(): Promise<SiteStats> {
+/** 285.8 Once per request, like the sections below: the frame around every page shows it and the home page too. */
+export const siteStats = cache(async (): Promise<SiteStats> => {
   const since = new Date(Date.now() - 24 * 3600 * 1000);
   const q = await inQa(() => qa.qaStats({ since }));
   return { members: 0, answeredRate: q.answeredRate, apps: 0, newQuestions: q.newCount };
-}
+});
 
-export async function sections(lang: CmLang, viewerId: string | null): Promise<Section[]> {
+export const sections = cache(async (lang: CmLang, viewerId: string | null): Promise<Section[]> => {
   const list = await inQa(() => qa.listSections({ kind: "qa", viewerId, lang }));
   return list.map((s, i) => ({ slug: s.slug, name: s.name, icon: s.icon, sort: i, questionCount: s.count, followed: s.followed }));
-}
+});
 
 export async function questions(q: { viewerId: string | null; lang: CmLang; tab: FeedTab; section?: string; tag?: string; author?: string; cursor?: string; limit?: number }): Promise<Page<QuestionSummary>> {
   const { tab, ...rest } = q;
@@ -169,10 +170,17 @@ function slugOf(value: string): string {
   }
 }
 
+/** 285.8 Read once per request: a question's or a tutorial's page asks for it twice, for the browser's title and to show it. */
+const readQuestion = cache((slug: string, viewerId: string | null, lang: CmLang) => orNull(inQa(() => qa.getQuestion(slug, { viewerId, lang }))));
+const readTutorial = cache((slug: string, viewerId: string | null, lang: CmLang) => orNull(inQa(() => qa.getTutorial(slug, { viewerId, lang }))));
+
+/** With `countView`, this visit is counted and in the views shown. */
 export async function question(idOrSlug: string, o: { viewerId: string | null; lang: CmLang; countView?: boolean }): Promise<QuestionDetail | null> {
-  const q = await orNull(inQa(() => qa.getQuestion(slugOf(idOrSlug), o)));
+  const q = await readQuestion(slugOf(idOrSlug), o.viewerId, o.lang);
   if (!q) return null;
-  return { ...questionOf(q), body: q.body, myVote: q.myVote, mine: q.canAccept, answers: q.answers.map(answerOf) };
+  const counted = o.countView === true && q.status === "published";
+  if (counted) await inQa(() => qa.countView("question", q.id));
+  return { ...questionOf(q), views: q.viewCount + (counted ? 1 : 0), body: q.body, myVote: q.myVote, mine: q.canAccept, answers: q.answers.map(answerOf) };
 }
 
 export async function similar(q: { title: string; section?: string; limit?: number; viewerId: string | null; lang: CmLang }): Promise<QuestionSummary[]> {
@@ -190,8 +198,10 @@ export async function tutorials(q: { viewerId: string | null; lang: CmLang; sect
 }
 
 export async function tutorial(slug: string, o: { viewerId: string | null; lang: CmLang; countView?: boolean }): Promise<TutorialDetail | null> {
-  const t = await orNull(inQa(() => qa.getTutorial(slugOf(slug), o)));
-  return t ? { ...tutorialOf(t), body: t.body, videoUrl: t.videoUrl } : null;
+  const t = await readTutorial(slugOf(slug), o.viewerId, o.lang);
+  if (!t) return null;
+  if (o.countView) await inQa(() => qa.countView("tutorial", t.id));
+  return { ...tutorialOf(t), body: t.body, videoUrl: t.videoUrl };
 }
 
 export async function search(q: { q: string; viewerId: string | null; lang: CmLang; limit?: number }): Promise<{ questions: QuestionSummary[]; tutorials: TutorialSummary[]; members: MemberRef[] }> {
@@ -297,17 +307,22 @@ export async function communityViewer(): Promise<Viewer | null> {
     role: me.community_role ?? null, lang: me.language, unread: me.unread_notifications, linkSuggestion: me.link_suggestion?.available === true };
 }
 
-export async function profile(handle: string, o: { viewerId: string | null; lang: CmLang }): Promise<Profile | null> {
+export function profile(handle: string, o: { viewerId: string | null; lang: CmLang }): Promise<Profile | null> {
+  return readProfile(handle, o.viewerId, o.lang);
+}
+
+/** 285.8 Once per request too: a member's page asks for them for the browser's title and to show them. */
+const readProfile = cache(async (handle: string, viewerId: string | null, lang: CmLang): Promise<Profile | null> => {
   const r = await communityApi<ApiProfile>("GET", `/members/${memberPath(handle)}`);
   if (r.status !== 200) return null;
   const p = r.body;
   const [apps, asked] = await Promise.all([
     communityApi<{ items: ApiApp[] }>("GET", `/members/${memberPath(p.username)}/apps`),
-    inQa(() => qa.listQuestions({ viewerId: o.viewerId, lang: o.lang, author: p.id, sort: "newest", limit: 6 })).catch(() => ({ items: [], nextCursor: null })),
+    inQa(() => qa.listQuestions({ viewerId, lang, author: p.id, sort: "newest", limit: 6 })).catch(() => ({ items: [], nextCursor: null })),
   ]);
   const [answered, wrote] = await Promise.all([
-    inQa(() => qa.listQuestions({ viewerId: o.viewerId, lang: o.lang, answeredBy: p.id, sort: "newest", limit: 6 })).catch(() => ({ items: [], nextCursor: null })),
-    inQa(() => qa.listTutorials({ viewerId: o.viewerId, lang: o.lang, author: p.id, limit: 6 })).catch(() => ({ items: [], nextCursor: null })),
+    inQa(() => qa.listQuestions({ viewerId, lang, answeredBy: p.id, sort: "newest", limit: 6 })).catch(() => ({ items: [], nextCursor: null })),
+    inQa(() => qa.listTutorials({ viewerId, lang, author: p.id, limit: 6 })).catch(() => ({ items: [], nextCursor: null })),
   ]);
   const rel = p.relationship;
   return {
@@ -328,7 +343,7 @@ export async function profile(handle: string, o: { viewerId: string | null; lang
     questionsCount: p.counts.questions,
     linked: p.yallapp_linked === true,
     relation: {
-      self: o.viewerId === p.id,
+      self: viewerId === p.id,
       following: rel?.following ?? false,
       friend: rel?.friend ?? "none",
       friendRequestId: rel?.friend_request_id ?? null,
@@ -339,7 +354,7 @@ export async function profile(handle: string, o: { viewerId: string | null; lang
     tutorials: wrote.items.map(tutorialOf),
     answersCount: p.counts.answers,
   };
-}
+});
 
 export async function memberList(handle: string, list: "followers" | "following" | "friends", o: { viewerId: string | null; cursor?: string }): Promise<Page<MemberRef>> {
   const q = o.cursor ? `?cursor=${encodeURIComponent(o.cursor)}` : "";
