@@ -275,8 +275,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
           }
         />
         <div className="flex min-w-0 flex-1 flex-col">
-          {/* 103R.3 The regular apps and Yallapp Studio, switched from a dark bar like Studio's own; 106 and Studio Market. */}
-          <header className="flex items-center gap-3 bg-midnight px-4 py-2.5 sm:px-8 lg:px-10">
+          {/* 103R.3 The regular apps and Yallapp Studio, switched from a dark bar like Studio's own, in both themes; 106 and Studio Market. */}
+          <header className="on-dark flex items-center gap-3 bg-midnight px-4 py-2.5 sm:px-8 lg:px-10">
             <SectionSwitch label={t("studio.section")} words={{ regular: t("studio.regularApps"), studio: t("studio.title") }} />
           </header>
           <main id="main" tabIndex={-1} className="min-w-0 flex-1 px-4 pt-6 pb-16 outline-none sm:px-8 sm:pt-8 lg:px-10">

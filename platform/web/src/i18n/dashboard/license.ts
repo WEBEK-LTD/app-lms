@@ -475,7 +475,7 @@ export const ar: Messages = {
   lineUsersUnlimited: "مستخدمين للتطبيق من غير حد",
   lineLanguages: "{count, plural, zero{{count} لغة للتطبيق} one{لغة واحدة للتطبيق} two{لغتين للتطبيق} few{{count} لغات للتطبيق} many{{count} لغة للتطبيق} other{{count} لغة للتطبيق}}",
   lineLanguagesAll: "كل لغات التطبيق",
-  lineStorage: "{size} للفيديوهات والملفات",
+  lineStorage: "مساحة {size} للفيديوهات والملفات",
   lineStorageUnlimited: "مساحة من غير حد للفيديوهات والملفات",
   lineAnalytics: "الإحصائيات بتتحفظ {kept}، والأحداث المفردة {days}",
   lineAnalyticsForever: "الإحصائيات بتتحفظ لحد ما التطبيق يتمسح، والأحداث المفردة {days}",

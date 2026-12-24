@@ -461,7 +461,7 @@ export function PlanChooser({
                     {failed && failedPlan === plan.id ? <FormMessage message={failed} /> : null}
                     <SubmitButton
                       variant={plan.quiet && !forLife ? "secondary" : "main"}
-                      className="min-h-12 w-full px-3 py-2 text-[15px] leading-snug"
+                      className="min-h-12 w-full px-3 py-2 text-[15px] leading-snug text-balance"
                       pendingText={free ? t("license.activating") : t("license.opening")}
                       disabled={paying}
                     >
