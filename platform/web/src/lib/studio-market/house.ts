@@ -480,22 +480,24 @@ const houseChecked = new WeakMap<DataStore, { at: number; running: Promise<void>
  * database each time, so a public page (the market, a designer's page) paid for it on every
  * answer. Now: while none of them is on the market yet (a new database), the read waits for
  * them, as before; once they are there, the check runs after the answer (`after`), at most
- * once in ten minutes for each store, and the page reads what is there.
+ * once in ten minutes for each store, and the page reads what is there. 270.5 Before the demo
+ * account is made there is nothing to trust: every read looks, so they show as soon as it is.
  */
 export async function houseTemplatesReady(store: DataStore, blobs: BlobStore, now: Date): Promise<void> {
   const seen = houseChecked.get(store) ?? { at: -Infinity, running: null };
   houseChecked.set(store, seen);
   if (Date.now() - seen.at < HOUSE_RECHECK_MS) return;
+  let listed = false;
   const run = () =>
     (seen.running ??= ensureHouseTemplates({ store, blobs, now })
-      .then(() => {
-        seen.at = Date.now();
+      .then((made) => {
+        // 270.5 None made and none there: the demo account doesn't exist yet. The next read looks again.
+        if (listed || made > 0) seen.at = Date.now();
       })
       .catch((error: unknown) => console.error("[studio-market] Yallapp's own templates", error))
       .finally(() => {
         seen.running = null;
       }));
-  let listed = false;
   try {
     listed = (await store.listMarketTemplates({ ids: [...LOOK_OF.keys()].slice(0, 1) })).length > 0;
   } catch {

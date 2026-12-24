@@ -5,8 +5,7 @@ import { inAppFigures } from "../analytics/sales";
 import { storeBillingSource } from "../store-billing/access";
 import { formatDate } from "@/i18n/format";
 import { addDays, dayOf, isDay } from "../analytics/days";
-import { refreshAnalytics } from "../analytics/aggregate";
-import { appZone } from "../analytics/zone";
+import { zoneOf } from "../analytics/zone";
 import { appAreas, type AppAreas } from "../app/areas";
 import { changeAppointmentStatus, nextAppointmentStatuses } from "../bookings/appointments";
 import { canReschedule, rescheduleAppointment, rescheduleTimes } from "../bookings/reschedule";
@@ -41,8 +40,8 @@ import { bodyObject, intParam, invalid, iso, notAllowed, notAvailable, notFound,
 import { allowedAreas, APP_AREA_PERMISSION, teamCan } from "../team/permissions";
 import { currentPlanId } from "../billing/plan-change";
 import { isPlan, planFamily } from "../plans";
-import { saleEvents, todayCompare } from "./prime";
-import { todayGoalJson } from "./prime-plus";
+import { compareFrom, salesOf, salesWithin, todayCompare, type SaleKind, type SalesRead } from "./prime";
+import { goalOf, periodOf, todayGoalJson } from "./prime-plus";
 import { recordAppointmentStatus, recordOrderStatus, recordRefund } from "../team/activity";
 import { orderSources, siteGroupsOf, siteOrderJson } from "./site-orders";
 
@@ -118,8 +117,8 @@ function addTo(totals: Map<string, number>, currency: string, cents: number) {
 const totalsJson = (totals: Map<string, number>) => [...totals].map(([currency, cents]) => money(cents, currency));
 
 /** The app's day: its date and the instants it starts and ends, in the zone Analytics uses. */
-async function todayOf(ctx: OwnerContext, app: App) {
-  const zone = await appZone(ctx.deps.store, app);
+function todayOf(ctx: OwnerContext, app: App) {
+  const zone = zoneOf(app, ctx.client);
   const date = dayOf(ctx.deps.now, zone);
   return { zone, date, start: localToUtc(date, "00:00", zone), end: localToUtc(addDays(date, 1), "00:00", zone) };
 }
@@ -130,7 +129,7 @@ const PAID: CatalogOrderStatus[] = ["processing", "completed", "cancelled", "ref
 export async function today(ctx: OwnerContext, params: Record<string, string>): Promise<OwnerResult> {
   const { app, areas } = appScope(ctx, params.app_id);
   const { store, now } = ctx.deps;
-  const day = await todayOf(ctx, app);
+  const day = todayOf(ctx, app);
   const counts: Record<string, number | null> = {};
   const sales = new Map<string, number>();
   const given = new Map<string, number>();
@@ -141,15 +140,15 @@ export async function today(ctx: OwnerContext, params: Record<string, string>): 
     const paid = await store.sumPaidCatalogOrders(app.id, day.start, day.end);
     for (const total of paid.totals) addTo(sales, total.currency, total.cents);
     counts.orders = paid.count;
-    const waiting = (await store.listCatalogOrders({ appId: app.id, statuses: ["processing"], offset: 0, limit: 1 })).total;
+    const waiting = (await store.listCatalogOrders({ appId: app.id, statuses: ["processing"], offset: 0, limit: 0 })).total;
     if (waiting) needs.push({ kind: "orders_in_progress", count: waiting, title: ctx.t("owner.needs.ordersInProgress", { count: waiting }), notice_id: null });
     // 132 Orders waiting for a bank transfer or the owner's own method: the owner marks them paid.
-    const unpaid = (await store.listCatalogOrders({ appId: app.id, statuses: [], awaitingManual: true, offset: 0, limit: 1 })).total;
+    const unpaid = (await store.listCatalogOrders({ appId: app.id, statuses: [], awaitingManual: true, offset: 0, limit: 0 })).total;
     if (unpaid) needs.push({ kind: "orders_awaiting_payment", count: unpaid, title: ctx.t("owner.needs.awaitingPayment", { count: unpaid }), notice_id: null });
   }
   if (areas.appointments) {
-    counts.appointments = (await store.listBookingAppointments({ appId: app.id, statuses: ["pending", "approved"], startFrom: day.start, startBefore: day.end, offset: 0, limit: 1 })).total;
-    const pending = (await store.listBookingAppointments({ appId: app.id, statuses: ["pending"], scope: { kind: "upcoming", now }, offset: 0, limit: 1 })).total;
+    counts.appointments = (await store.listBookingAppointments({ appId: app.id, statuses: ["pending", "approved"], startFrom: day.start, startBefore: day.end, offset: 0, limit: 0 })).total;
+    const pending = (await store.listBookingAppointments({ appId: app.id, statuses: ["pending"], scope: { kind: "upcoming", now }, offset: 0, limit: 0 })).total;
     if (pending) needs.push({ kind: "appointments_to_confirm", count: pending, title: ctx.t("owner.needs.toConfirm", { count: pending }), notice_id: null });
   }
   if (areas.events) {
@@ -182,12 +181,14 @@ export async function today(ctx: OwnerContext, params: Record<string, string>): 
     if (open) needs.push({ kind: "questions_to_answer", count: open, title: ctx.t("owner.needs.questions", { count: open }), notice_id: null });
   }
   if (areas.appUsers) counts.new_users = await store.countHostedUsersCreated(app.id, day.start, day.end);
+  // 125 A Prime app's sales are compared, summed up and measured against the person's goal: 274.7 one read of them all.
+  const goal = areas.prime ? await goalOf(ctx, app) : null;
+  const from = goal ? periodOf(goal.period ?? "day", day.date, day.zone).start : day.start;
+  const sold = areas.prime ? await salesWithin(store, app, ownerAreas(ctx, app), from < compareFrom(day) ? from : compareFrom(day), day.end) : salesOf(store, app, areas);
   // 125 The Studio apps sell through their engines: their own orders today, and what waits.
-  await engineToday(ctx, app, areas, day, { counts, sales, needs });
-  // 44 Opens today, from the app's own usage statistics (counted at read, like Analytics).
-  await refreshAnalytics(store, app.id, now, [], day.zone);
-  const sessions = await store.listAnalyticsDaily(app.id, day.date, day.date, ["sessions"]);
-  counts.app_opens = sessions.reduce((sum, row) => sum + row.value, 0);
+  await engineToday(ctx, app, areas, day, sold, { counts, sales, needs });
+  // 44 Opens today, from the app's own usage events (274.7 counted on their own: the day's other totals are Analytics').
+  counts.app_opens = await store.countAppOpens(app.id, day.date);
   // The owner notices still open on the dashboard's overview for this app (60 for those with the app's settings).
   for (const notice of teamCan(ctx.access, "settings", app.id) ? await store.listOwnerNotices({ clientId: ctx.client.id, appId: app.id, open: true, limit: 10 }) : []) {
     needs.push({ kind: "notice", count: 1, title: ctx.k(notice.title), notice_id: notice.id });
@@ -195,10 +196,10 @@ export async function today(ctx: OwnerContext, params: Record<string, string>): 
   // 125 A Prime app compares today with the same weekday last week.
   const compare = areas.prime
     ? {
-        compare: await todayCompare(ctx, app, ownerAreas(ctx, app), day),
-        morning_brief: await morningBriefJson(ctx.deps.store, app, day.zone, day.date, ctx.t),
+        compare: await todayCompare(ctx, sold, day),
+        morning_brief: await morningBriefJson(sold, day.zone, day.date, ctx.t),
         // 132 The person's sales goal and how far it is.
-        goal: await todayGoalJson(ctx, app, ownerAreas(ctx, app)),
+        goal: await todayGoalJson(ctx, app, sold, goal, day.zone),
       }
     : {};
   return { status: 200, body: { date: day.date, time_zone: day.zone, sales: totalsJson(sales), donations: totalsJson(given), in_app_sales: totalsJson(inApp), counts, needs_you: needs, ...compare } };
@@ -219,36 +220,37 @@ async function engineToday(
   app: App,
   areas: AppAreas,
   day: { start: Date; end: Date },
+  sales: SalesRead,
   out: { counts: Record<string, number | null>; sales: Map<string, number>; needs: Need[] },
 ): Promise<void> {
   const { store } = ctx.deps;
   const need = (kind: string, count: number, title: string) => {
     if (count > 0) out.needs.push({ kind, count, title, notice_id: null });
   };
-  const sold = (events: { cents: number; currency: string }[], name: string) => {
+  const sold = async (kind: SaleKind, name: string) => {
+    const events = await sales(day.start, day.end, kind);
     for (const e of events) addTo(out.sales, e.currency, e.cents);
     out.counts[name] = events.length;
     out.counts.orders = (out.counts.orders ?? 0) + events.length;
   };
   if (areas.foodOrders) {
-    const placed = await saleEvents(store, app, { ...NO_SALES, foodOrders: true }, day.start, day.end);
-    sold(placed, "food_orders");
-    const fresh = (await store.listFoodOrders({ appId: app.id, statuses: ["placed"], order: "newest", offset: 0, limit: 1 })).total;
+    await sold("foodOrders", "food_orders");
+    const fresh = (await store.listFoodOrders({ appId: app.id, statuses: ["placed"], order: "newest", offset: 0, limit: 0 })).total;
     need("food_orders_new", fresh, ctx.t("owner.needs.foodOrders", { count: fresh }));
   }
   if (areas.shipments) {
-    if (app.connector?.kind === "deliveries") sold(await saleEvents(store, app, { ...NO_SALES, shipments: true }, day.start, day.end), "shipments");
-    const waiting = (await store.listShipments({ appId: app.id, statuses: ["pending"], order: "oldest", offset: 0, limit: 1 })).total;
+    if (app.connector?.kind === "deliveries") await sold("shipments", "shipments");
+    const waiting = (await store.listShipments({ appId: app.id, statuses: ["pending"], order: "oldest", offset: 0, limit: 0 })).total;
     need("shipments_waiting", waiting, ctx.t("owner.needs.shipments", { count: waiting }));
   }
   if (areas.rides) {
-    sold(await saleEvents(store, app, { ...NO_SALES, rides: true }, day.start, day.end), "rides");
-    const searching = (await store.listRides({ appId: app.id, statuses: ["searching"], order: "oldest", offset: 0, limit: 1 })).total;
+    await sold("rides", "rides");
+    const searching = (await store.listRides({ appId: app.id, statuses: ["searching"], order: "oldest", offset: 0, limit: 0 })).total;
     need("rides_searching", searching, ctx.t("owner.needs.rides", { count: searching }));
   }
   if (areas.market) {
-    sold(await saleEvents(store, app, { ...NO_SALES, market: true }, day.start, day.end), "market_orders");
-    const waiting = (await store.listMarketComplaints({ appId: app.id, statuses: ["open", "in_review"], limit: 1, offset: 0 })).total;
+    await sold("market", "market_orders");
+    const waiting = (await store.listMarketComplaints({ appId: app.id, statuses: ["open", "in_review"], limit: 0, offset: 0 })).total;
     need("complaints_waiting", waiting, ctx.t("owner.needs.complaints", { count: waiting }));
   }
   if (areas.school) {
@@ -262,8 +264,6 @@ async function engineToday(
     need("school_leave", leave.length, ctx.t("owner.needs.leave", { count: leave.length }));
   }
 }
-
-const NO_SALES = { orders: false, appointments: false, donations: false, foodOrders: false, rides: false, market: false, shipments: false };
 
 // Orders
 

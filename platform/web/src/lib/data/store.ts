@@ -295,7 +295,7 @@ import type { YallaCode, YallaCodePatch, YallaCodeSite, YallaDownload, YallaEnti
 import type { Contract, ContractCode, ContractEvent, ContractFilter, ContractSignature, ContractStatus, ContractSync, ContractTemplate, ContractTemplateReview, ContractVersion, ContractVersionStatus } from "../contracts/types";
 // 10.7 Listings
 // 58 Yallapp Business
-import type { OwnerDevice, OwnerDevicePatch } from "./types";
+import type { OwnerDevice, OwnerDevicePatch, OwnerSessionRow } from "./types";
 // 114 Email campaigns
 import type { MailCampaign, MailCampaignStatus, MailContact, MailEvent, MailEventStats, MailRecipient, MailRecipientStatus, MailRun, MailSegment, MailSuppression, MailTemplate } from "../mailing/types";
 // The website's live activity card
@@ -1210,6 +1210,8 @@ export interface DataStore {
    * Newest first; `statuses` limits the list (the app shows paid orders only).
    * 96.2 `manualOnly`: only those to pay by bank transfer or the owner's own
    * method; `awaitingManual`: those still waiting for it too, besides `statuses`.
+   * 274.7 `paidFrom`, `paidBefore`: only those paid in that time. With
+   * `limit: 0` only the total is asked for.
    */
   listCatalogOrders(input: {
     appId: string;
@@ -1217,6 +1219,8 @@ export interface DataStore {
     statuses?: CatalogOrderStatus[];
     manualOnly?: boolean;
     awaitingManual?: boolean;
+    paidFrom?: Date;
+    paidBefore?: Date;
     offset: number;
     limit: number;
   }): Promise<{ items: CatalogOrder[]; total: number }>;
@@ -1372,12 +1376,14 @@ export interface DataStore {
    * wasn't pending.
    */
   payDonation(appId: string, id: number, paymentId: string, now: Date, options?: { count?: boolean }): Promise<boolean>;
-  /** Newest first; by campaign, app user or status. */
+  /** Newest first; by campaign, app user or status, 274.7 or when they were paid. */
   listDonations(input: {
     appId: string;
     campaignId?: number;
     userId?: number;
     statuses?: DonationStatus[];
+    paidFrom?: Date;
+    paidBefore?: Date;
     offset: number;
     limit: number;
   }): Promise<{ items: Donation[]; total: number }>;
@@ -2206,6 +2212,8 @@ export interface DataStore {
   insertAnalyticsEvents(events: AnalyticsEventRow[]): Promise<void>;
   /** The raw events of one app and day. */
   listAnalyticsEvents(appId: string, day: string): Promise<AnalyticsEventRow[]>;
+  /** 274.7 How many times the app was opened on a day, from its raw events (the day's `sessions`, without counting the rest). */
+  countAppOpens(appId: string, day: string): Promise<number>;
   /** Distinct installs with any event from `fromDay` to `toDay` (both included). */
   countAnalyticsActive(appId: string, fromDay: string, toDay: string): Promise<number>;
   /** Of the installs first opened on `cohortDay`, how many have an event on `day`. */
@@ -2385,6 +2393,8 @@ export interface DataStore {
   // 58 Yallapp Business: devices signed in with the dashboard's account (lib/owner)
   createOwnerDevice(device: OwnerDevice): Promise<void>;
   getOwnerDevice(id: string): Promise<OwnerDevice | null>;
+  /** 274.7 A device (by its ID, or by its current refresh token's hash) with its person and their own account (null when they only work on others'), in one read: every request's sign-in check. */
+  getOwnerSession(by: { id: string } | { refreshHash: string }): Promise<OwnerSessionRow | null>;
   /** The device whose current refresh token has this hash. */
   findOwnerDeviceByRefresh(refreshHash: string): Promise<OwnerDevice | null>;
   /**
@@ -2452,6 +2462,8 @@ export interface DataStore {
   getTeamMember(clientId: string, userId: string): Promise<TeamMember | null>;
   /** Every client a person is a member of (not their own), in the order they joined. */
   listMembershipsOfUser(userId: string): Promise<TeamMember[]>;
+  /** 274.7 The same, each with the client and its owner, in one read. */
+  listTeamsOfUser(userId: string): Promise<{ member: TeamMember; client: Client; owner: User }[]>;
   /** Adds or replaces a member (client and user are the key). */
   saveTeamMember(member: TeamMember): Promise<void>;
   /** False when they weren't a member. */

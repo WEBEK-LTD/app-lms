@@ -3,7 +3,7 @@ import { minorToCents } from "../money/currencies";
 import type { Lang } from "@/i18n/config";
 import { formatDate } from "@/i18n/format";
 import { addDays, dayOf } from "../analytics/days";
-import { appZone } from "../analytics/zone";
+import { zoneOf } from "../analytics/zone";
 import type { AppAreas } from "../app/areas";
 import { localToUtc, minutesOf, utcToLocal } from "../bookings/time";
 import type { DataStore } from "../data/store";
@@ -22,8 +22,14 @@ import { appScope, money, ownerAreas } from "./sales";
  * them: lib/owner/prime-jobs.ts), and the morning brief.
  */
 
+/** What sells in an app, as its areas are named. */
+export type SaleKind = "orders" | "appointments" | "donations" | "foodOrders" | "rides" | "market" | "shipments";
+type SaleAreas = Pick<AppAreas, SaleKind>;
+const NO_SALES: SaleAreas = { orders: false, appointments: false, donations: false, foodOrders: false, rides: false, market: false, shipments: false };
+
 /** One sale, whatever sold it. */
 export interface SaleEvent {
+  kind: SaleKind;
   at: Date;
   cents: number;
   currency: string;
@@ -44,16 +50,47 @@ const inRange = (at: Date | null | undefined, from: Date, to: Date) => Boolean(a
 const who = (userId: number | null, phone?: string | null) => (userId !== null ? `u${userId}` : phone ? `p${phone}` : null);
 
 /** Every sale of the app in [from, to), by what it has. */
-export async function saleEvents(store: DataStore, app: App, areas: Pick<AppAreas, "orders" | "appointments" | "donations" | "foodOrders" | "rides" | "market" | "shipments">, from: Date, to: Date): Promise<SaleEvent[]> {
+export async function saleEvents(store: DataStore, app: App, areas: SaleAreas, from: Date, to: Date): Promise<SaleEvent[]> {
+  return (await readSales(store, app, areas, from, to)).events;
+}
+
+/** The sales of a period, of one kind when it is given. */
+export type SalesRead = (from: Date, to: Date, kind?: SaleKind) => Promise<SaleEvent[]>;
+
+/** Each period read from the store when it is asked for. */
+export function salesOf(store: DataStore, app: App, areas: SaleAreas): SalesRead {
+  return (from, to, kind) => saleEvents(store, app, kind ? { ...NO_SALES, [kind]: areas[kind] } : areas, from, to);
+}
+
+/**
+ * 274.7 Several periods of [from, to) from one read, for a screen that
+ * compares them (Today: today, last week's day, yesterday and the goal's
+ * period). When there are more rows than one read takes, each period is
+ * read on its own, so none is cut short by the others.
+ */
+export async function salesWithin(store: DataStore, app: App, areas: SaleAreas, from: Date, to: Date): Promise<SalesRead> {
+  const { events, cut } = await readSales(store, app, areas, from, to);
+  if (cut) return salesOf(store, app, areas);
+  return async (a, b, kind) => events.filter((e) => inRange(e.at, a, b) && (!kind || e.kind === kind));
+}
+
+/** `cut`: there may be more than was read (a full page of a kind). */
+async function readSales(store: DataStore, app: App, areas: SaleAreas, from: Date, to: Date): Promise<{ events: SaleEvent[]; cut: boolean }> {
   const out: SaleEvent[] = [];
-  const kind = app.connector?.kind ?? "";
+  const connector = app.connector?.kind ?? "";
+  let cut = false;
+  const all = <T>(items: T[]): T[] => {
+    cut ||= items.length >= READ_MAX;
+    return items;
+  };
   if (areas.orders) {
-    const { items } = await store.listCatalogOrders({ appId: app.id, statuses: ["processing", "completed", "refunded"], offset: 0, limit: READ_MAX });
-    for (const o of items) {
+    const { items } = await store.listCatalogOrders({ appId: app.id, statuses: ["processing", "completed", "refunded"], paidFrom: from, paidBefore: to, offset: 0, limit: READ_MAX });
+    for (const o of all(items)) {
       if (!inRange(o.paidAt, from, to)) continue;
       const cents = o.totalCents - (o.refundedCents ?? 0);
       if (cents <= 0 && o.status === "refunded") continue;
       out.push({
+        kind: "orders",
         at: o.paidAt!,
         cents,
         currency: o.currency,
@@ -66,43 +103,43 @@ export async function saleEvents(store: DataStore, app: App, areas: Pick<AppArea
   }
   if (areas.appointments) {
     const { items } = await store.listBookingAppointments({ appId: app.id, statuses: ["approved", "completed"], startFrom: from, startBefore: to, offset: 0, limit: READ_MAX });
-    for (const a of items) out.push({ at: a.startAt, cents: a.priceCents, currency: a.currency, names: [a.serviceName], customer: who(a.userId, a.customerPhone), customerName: a.customerName });
+    for (const a of all(items)) out.push({ kind: "appointments", at: a.startAt, cents: a.priceCents, currency: a.currency, names: [a.serviceName], customer: who(a.userId, a.customerPhone), customerName: a.customerName });
   }
   if (areas.donations) {
-    const { items } = await store.listDonations({ appId: app.id, statuses: ["paid", "refunded"], offset: 0, limit: READ_MAX });
+    const { items } = await store.listDonations({ appId: app.id, statuses: ["paid", "refunded"], paidFrom: from, paidBefore: to, offset: 0, limit: READ_MAX });
     // An anonymous donor's name stays theirs.
-    for (const d of items) if (inRange(d.paidAt, from, to)) out.push({ at: d.paidAt!, cents: d.amountCents - (d.refundedCents ?? 0), currency: d.currency, names: [d.campaignTitle], customer: who(d.userId), customerName: d.anonymous ? null : d.donorName });
+    for (const d of all(items)) if (inRange(d.paidAt, from, to)) out.push({ kind: "donations", at: d.paidAt!, cents: d.amountCents - (d.refundedCents ?? 0), currency: d.currency, names: [d.campaignTitle], customer: who(d.userId), customerName: d.anonymous ? null : d.donorName });
   }
   if (areas.foodOrders) {
     const statuses = [...FOOD_ACTIVE.filter((s) => s !== "awaiting_payment"), "delivered" as const];
     const { items } = await store.listFoodOrders({ appId: app.id, statuses, since: from, until: to, order: "newest", offset: 0, limit: READ_MAX });
-    for (const o of items) out.push({ at: o.createdAt, cents: o.totalCents, currency: o.currency, names: [o.restaurantName], customer: who(o.userId, o.customerPhone), customerName: o.customerName });
+    for (const o of all(items)) out.push({ kind: "foodOrders", at: o.createdAt, cents: o.totalCents, currency: o.currency, names: [o.restaurantName], customer: who(o.userId, o.customerPhone), customerName: o.customerName });
   }
   if (areas.rides) {
     const { items } = await store.listRides({ appId: app.id, statuses: ["completed"], updatedSince: from, order: "newest", offset: 0, limit: READ_MAX });
-    for (const r of items) {
+    for (const r of all(items)) {
       const done = r.timeline.findLast((s) => s.status === "completed");
       const at = done ? new Date(done.at) : r.updatedAt;
-      if (inRange(at, from, to) && r.finalCents !== null) out.push({ at, cents: r.finalCents, currency: r.currency, names: [r.vehicleTypeName], customer: who(r.userId, r.riderPhone), customerName: r.riderName });
+      if (inRange(at, from, to) && r.finalCents !== null) out.push({ kind: "rides", at, cents: r.finalCents, currency: r.currency, names: [r.vehicleTypeName], customer: who(r.userId, r.riderPhone), customerName: r.riderName });
     }
   }
   if (areas.market) {
     const { items } = await store.listMarketOrders({ appId: app.id, createdSince: from, order: "newest", limit: READ_MAX, offset: 0 });
-    for (const o of items) {
+    for (const o of all(items)) {
       if (!inRange(o.createdAt, from, to) || ["awaiting_payment", "rejected", "cancelled"].includes(o.status)) continue;
       // 135.2 The marketplace keeps minor units (fils, yen): as cents, like every other sale.
-      out.push({ at: o.createdAt, cents: minorToCents(o.money.total, currencyDecimals(o.currency)), currency: o.currency, names: [o.vendorName], customer: who(o.userId, o.customerPhone), customerName: o.customerName });
+      out.push({ kind: "market", at: o.createdAt, cents: minorToCents(o.money.total, currencyDecimals(o.currency)), currency: o.currency, names: [o.vendorName], customer: who(o.userId, o.customerPhone), customerName: o.customerName });
     }
   }
   // A delivery company's shipments (a food company's courier jobs are its food orders' already).
-  if (areas.shipments && kind === "deliveries") {
+  if (areas.shipments && connector === "deliveries") {
     const { items } = await store.listShipments({ appId: app.id, since: from, order: "newest", offset: 0, limit: READ_MAX });
-    for (const s of items) {
+    for (const s of all(items)) {
       if (!inRange(s.createdAt, from, to) || s.status === "awaiting_payment" || s.status === "cancelled") continue;
-      out.push({ at: s.createdAt, cents: s.priceCents, currency: s.currency, names: [s.serviceName ?? s.packageSize], customer: who(s.userId, s.senderPhone), customerName: s.senderName });
+      out.push({ kind: "shipments", at: s.createdAt, cents: s.priceCents, currency: s.currency, names: [s.serviceName ?? s.packageSize], customer: who(s.userId, s.senderPhone), customerName: s.senderName });
     }
   }
-  return out;
+  return { events: out, cut };
 }
 
 /** The currency most sales are in (ties: alphabetical), or null with none. */
@@ -127,11 +164,15 @@ function weekdayName(lang: Lang, date: string, style: "long" | "short" = "long")
 
 // Today's comparison
 
+const WEEK_MS = 7 * 86_400_000;
+
+/** The first moment `todayCompare` looks at: the day's start, a week before. */
+export const compareFrom = (day: { start: Date }) => new Date(day.start.getTime() - WEEK_MS);
+
 /** 125 `Today.compare` for a Prime app: today so far against the same weekday last week up to the same time. */
-export async function todayCompare(ctx: OwnerContext, app: App, areas: AppAreas, day: { date: string; start: Date }) {
-  const { store, now } = ctx.deps;
-  const week = 7 * 86_400_000;
-  const [today, before] = await Promise.all([saleEvents(store, app, areas, day.start, now), saleEvents(store, app, areas, new Date(day.start.getTime() - week), new Date(now.getTime() - week))]);
+export async function todayCompare(ctx: OwnerContext, sales: SalesRead, day: { date: string; start: Date }) {
+  const { now } = ctx.deps;
+  const [today, before] = await Promise.all([sales(day.start, now), sales(compareFrom(day), new Date(now.getTime() - WEEK_MS))]);
   const currency = mainCurrency([...today, ...before]);
   return {
     sales_change_pct: changePct(sumIn(today, currency), sumIn(before, currency)),
@@ -159,7 +200,7 @@ export async function getPrimeInsights(ctx: OwnerContext, params: Record<string,
   const period = ctx.req.query.get("period") || "week";
   if (period !== "week" && period !== "month") throw invalid({ period: "The request isn't valid." });
   const { store, now } = ctx.deps;
-  const zone = await appZone(store, app);
+  const zone = zoneOf(app, ctx.client);
   const span = period === "week" ? 7 : 30;
   const today = dayOf(now, zone);
   const firstDay = addDays(today, -(span - 1));
