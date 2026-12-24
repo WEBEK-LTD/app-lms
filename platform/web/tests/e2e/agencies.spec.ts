@@ -350,7 +350,7 @@ test("92.14 every page its client opens says the agency's name where it said our
   const editor = await sayingYallapp(own, pages);
   expect(editor.read.length).toBeGreaterThan(40);
   expect(editor.read).toEqual(expect.arrayContaining(["/dashboard/license", "/dashboard/setup", "/start", "/start/rides", "/start/rides/make"]));
-  expect(editor.named).toEqual([]);
+  expect.soft(editor.named).toEqual([]);
 
   // Studio's, with a project of its own: its start, its editor and its pages.
   await own.goto("/start?new=1&for=studio");
@@ -363,7 +363,7 @@ test("92.14 every page its client opens says the agency's name where it said our
   await expect(own.locator('[data-brand="agency"]').first()).toContainText("Nile Apps");
   const studioPages = await sayingYallapp(own, pages);
   expect(studioPages.read.length).toBeGreaterThan(40);
-  expect(studioPages.named).toEqual([]);
+  expect.soft(studioPages.named).toEqual([]);
 
   // In Arabic and Turkish, the pages whose texts name us most.
   const most = ["/studio", "/studio/editor", "/studio/project/setup", "/studio/project/publishing", "/studio/project/license", "/studio/project/builds", "/studio/project/notifications", "/studio/project/app-sign-in", "/studio/project/payments", "/studio/team", "/studio/account", "/start?new=1"];
@@ -375,7 +375,7 @@ test("92.14 every page its client opens says the agency's name where it said our
     await own.locator("[data-dashboard-languages]").getByRole("button", { name: language }).click();
     // The name joined to its sentence as the language joins it.
     await expect(own.locator('[data-studio-account] a[href="/studio/project/announcements"]')).toContainText(updates);
-    expect((await sayingYallapp(own, most)).named, language).toEqual([]);
+    expect.soft((await sayingYallapp(own, most)).named, language).toEqual([]);
   }
   await own.goto("/studio/account");
   await own.locator("[data-dashboard-languages]").getByRole("button", { name: "English" }).click();
