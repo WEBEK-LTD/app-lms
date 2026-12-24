@@ -112,6 +112,30 @@ export async function brandForRecipient(store: DataStore, to: string): Promise<C
   return clientBrand(store, await store.getClientByUserId(user.id));
 }
 
+/** Our signature as the templates end with it, before its values are in: our name, our website and numbers, and one line more (292 the company that runs Yallapp; its city before). */
+const OUR_SIGNATURE = /Yallapp\nhttps:\/\/yallapp\.com\.tr · WhatsApp \{\{yallapp_whatsapp\}\}(?:\n[^\n]+)?/;
+
+/**
+ * 292.9 A template's words for a client of this agency: the agency's own
+ * signature (its name, its address, where it helps) in place of ours, and its
+ * email or number wherever the words give Yallapp's.
+ */
+export function agencyMailWords(body: string, brand: ClientBrand): { body: string; values: Record<string, string> } {
+  const number = brand.supportWhatsapp ? `+${brand.supportWhatsapp}` : null;
+  const whatsapp = number ?? brand.supportEmail ?? "";
+  const help = [brand.address ? `https://${brand.address}` : null, number ? `WhatsApp ${number}` : null, brand.supportEmail].filter(Boolean).join(" · ");
+  return {
+    body: body.replace(OUR_SIGNATURE, "{{agency_signature}}"),
+    values: {
+      agency_signature: `${brand.name}\n${help}`,
+      yallapp_whatsapp: whatsapp,
+      yallapp_whatsapp_egypt: whatsapp,
+      yallapp_whatsapp_international: whatsapp,
+      yallapp_email: brand.supportEmail ?? whatsapp,
+    },
+  };
+}
+
 /** The brand as an email's header: its logo (or name) and colour. */
 export function mailBrandOf(brand: ClientBrand): MailBrand {
   return { name: brand.name, logoUrl: brand.logoUrl, colour: brand.colour };
