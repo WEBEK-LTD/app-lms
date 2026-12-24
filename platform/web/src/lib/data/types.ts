@@ -8817,7 +8817,7 @@ export interface Agency {
   tier: string;
   /** Its own discount in basis points (2500 = 25%) instead of its tier's; null: its tier's. */
   discountBp: number | null;
-  /** We don't send its clients our offers or marketing emails. */
+  /** We don't send its clients our offers, announcements or marketing emails (lib/agencies/quiet.ts). */
   noContact: boolean;
   createdAt: Date;
   updatedAt: Date;
@@ -8865,6 +8865,15 @@ export type AgencyInput = Omit<Agency, "id" | "createdAt" | "updatedAt" | "ended
 export type AgencyPatch = Partial<Pick<Agency, "name" | "status" | "tier" | "discountBp" | "noContact" | "endedAt" | "sales" | "brand" | "whiteLabelOn" | "domainLive" | "messaging">>;
 /** 92.9 The agency's addresses: each one belongs to one agency at most. */
 export type AgencyAddressPatch = Partial<Pick<Agency, "domain" | "subdomain">>;
+
+/** 92.13 Someone in the accounts under some agencies (listAgencyPeople): an account's owner, or one of its team. */
+export interface AgencyPerson {
+  email: string;
+  /** On the account's team; false: its owner. */
+  team: boolean;
+  /** One of the team who has an account of their own too, under none of those agencies. */
+  ownAccount: boolean;
+}
 
 /**
  * 92.6 What an agency charges its clients and how they pay it: its own

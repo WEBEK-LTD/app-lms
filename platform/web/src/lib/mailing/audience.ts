@@ -7,11 +7,13 @@
  * mailed (unsubscribed, bounced, complained) are left out, also when they
  * belong to another account or are a contact: an unsubscribe is the
  * address's, everywhere. 92.13 So are the clients of an agency whose
- * clients we don't contact (lib/agencies/quiet.ts), as a contact too.
+ * clients we don't contact and their staff (lib/agencies/quiet.ts), as a
+ * contact too.
  */
 
 import { quietAgencyIds } from "../agencies/quiet";
 import type { ClientRow, DataStore } from "../data/store";
+import type { Client } from "../data/types";
 import { accountState } from "../license/status";
 import { planName, type Plan, type PlanInfo } from "../plans";
 import { cleanTags } from "./contacts";
@@ -133,25 +135,43 @@ export interface ResolvedAudience {
   agencies: number;
 }
 
+/**
+ * 92.13 Whether an address gets no campaign now, as the client of an agency
+ * whose clients we don't contact, or their staff: `client` is the account it
+ * would get it with, as its owner or one of its team, or null for a contact.
+ * An owner under such an agency never does. Someone on such an account's
+ * team doesn't as a contact, unless they have an account of their own
+ * elsewhere, which gets campaigns like any other.
+ */
+export async function quietAddresses(store: DataStore): Promise<(email: string, client: Pick<Client, "agencyId"> | null) => boolean> {
+  const agencies = await quietAgencyIds(store);
+  if (!agencies.size) return () => false;
+  const owners = new Set<string>();
+  const staff = new Set<string>();
+  for (const person of await store.listAgencyPeople([...agencies])) {
+    const email = person.email.trim().toLowerCase();
+    if (!person.team) owners.add(email);
+    else if (!person.ownAccount) staff.add(email);
+  }
+  return (email, client) => owners.has(email) || (client ? !!client.agencyId && agencies.has(client.agencyId) : staff.has(email));
+}
+
 export async function resolveAudience(store: DataStore, audience: MailAudience, options: ResolveOptions): Promise<ResolvedAudience> {
   const base = options.baseUrl.replace(/\/+$/, "");
   const signIn = `${base}/sign-in`;
   const who = audiencePeople(audience);
   const only = audience.emails?.length ? new Set(audience.emails.map((e) => e.trim().toLowerCase())) : null;
   const byEmail = new Map<string, AudiencePerson>();
-  const quiet = await quietAgencyIds(store);
-  const isQuiet = (row: ClientRow) => !!row.client.agencyId && quiet.has(row.client.agencyId);
-  const rows = who !== "contacts" || quiet.size ? await store.listClients({ filter: "all", now: options.now }) : [];
-  // The addresses of those agencies' clients, and the ones of them the audience would have had.
-  const quietEmails = new Set(rows.filter(isQuiet).map((row) => row.user.email.trim().toLowerCase()));
+  const leftOut = await quietAddresses(store);
+  // The ones left out that the audience would have had.
   const left = new Set<string>();
   if (who !== "contacts") {
-    for (const row of rows) {
+    for (const row of await store.listClients({ filter: "all", now: options.now })) {
       if (!accountMatches(row, audience, options.now)) continue;
       const add = (person: { id: string; email: string; name: string; language?: string | null }, team: boolean) => {
         const email = person.email.trim().toLowerCase();
         if (!email.includes("@") || byEmail.has(email) || (only && !only.has(email))) return;
-        if (quietEmails.has(email) || isQuiet(row)) {
+        if (leftOut(email, row.client)) {
           left.add(email);
           return;
         }
@@ -169,7 +189,7 @@ export async function resolveAudience(store: DataStore, audience: MailAudience, 
       const email = contact.email.trim().toLowerCase();
       // An address that's an account too is listed once, as the account.
       if (!email.includes("@") || byEmail.has(email) || (only && !only.has(email)) || !contactMatches(contact, audience)) continue;
-      if (quietEmails.has(email)) {
+      if (leftOut(email, null)) {
         left.add(email);
         continue;
       }

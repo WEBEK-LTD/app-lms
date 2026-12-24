@@ -1,19 +1,24 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { announcementRecipients, announcementsReaching, quietAgencyIds } from "@/lib/agencies/quiet";
 import { addAgencyClient } from "@/lib/agencies/service";
 import { registerClient } from "@/lib/auth/accounts";
 import { MemoryStore } from "@/lib/data/memory";
 import type { Agency, AgencyBrand, Announcement, Client } from "@/lib/data/types";
+import type { Mail } from "@/lib/mail";
 import { cleanAudience, resolveAudience } from "@/lib/mailing/audience";
+import { emptyContent } from "@/lib/mailing/blocks";
+import { runMailCampaigns, startMailCampaign } from "@/lib/mailing/campaigns";
 import { contactOf } from "@/lib/mailing/contacts";
+import type { MailCampaign } from "@/lib/mailing/types";
 import { loadUpdates } from "@/lib/updates";
 import { NOW } from "./helpers";
 
 /**
- * 92.13 "Don't contact its clients" (Admin › Agencies): its clients get no
- * email campaign and no announcement of an offer, in the dashboard, by email
- * or on their phone. The same where the clients see the agency's own brand,
- * never Yallapp's. Service news still reaches them.
+ * 92.13 "Don't contact its clients" (Admin › Agencies): its clients and
+ * their staff get no email campaign, and its clients no Offer or
+ * Announcement of ours, in the dashboard, by email or on their phone. The
+ * same where the clients see the agency's own brand, never Yallapp's.
+ * Service news (an update, maintenance) still reaches them.
  */
 
 const BRAND: AgencyBrand = { name: "Nile Apps", logoAssetId: null, colour: "#0A7C66", supportWhatsapp: "201001112222", supportEmail: null };
@@ -63,6 +68,13 @@ describe("92.13 an agency whose clients we don't contact", () => {
     const { people, agencies } = await resolveAudience(store, cleanAudience(audience), { now: NOW, baseUrl: BASE });
     return { emails: people.map((p) => p.email).sort(), agencies };
   };
+  /** Someone on the client's team, with an account of their own or not. */
+  const staffOf = async (client: Client, email: string) => {
+    const user = (await store.getUserByEmail(email)) ?? (await store.createUser({ email, name: email.split("@")[0]!, passwordHash: null, now: NOW }));
+    await store.saveTeamMember({ clientId: client.id, userId: user.id, role: "staff", areas: [], appIds: null, addedBy: "owner@a.test", createdAt: NOW, updatedAt: NOW });
+  };
+  /** One of the team's contacts (Admin › Email campaigns › Contacts). */
+  const contact = (email: string) => contactOf({ email, name: "", company: null, lang: "en", country: null, tags: [] }, { source: "customer", sourceNote: null, addedBy: "admin@yallapp.test", now: NOW });
 
   beforeEach(async () => {
     store = new MemoryStore();
@@ -93,7 +105,6 @@ describe("92.13 an agency whose clients we don't contact", () => {
     const accounts = ["direct@a.test", "nile@a.test", "plain@a.test", "reached@a.test"];
     expect(await reach({})).toEqual({ emails: accounts, agencies: 1 });
     // A contact of the team's with a client's address isn't a way around it.
-    const contact = (email: string) => contactOf({ email, name: "", company: null, lang: "en", country: null, tags: [] }, { source: "customer", sourceNote: null, addedBy: "admin@yallapp.test", now: NOW });
     await store.addMailContacts([contact("cafe@a.test"), contact("lead@x.test")]);
     expect(await reach({ people: "contacts" })).toEqual({ emails: ["lead@x.test"], agencies: 1 });
     expect(await reach({ people: "both" })).toEqual({ emails: [...accounts, "lead@x.test"].sort(), agencies: 1 });
@@ -105,16 +116,110 @@ describe("92.13 an agency whose clients we don't contact", () => {
     expect(await reach({})).toEqual({ emails: [...accounts, "cafe@a.test"].sort(), agencies: 0 });
   });
 
-  it("keeps our offers from its clients, by email, on their phones and in the dashboard; service news reaches them", async () => {
+  it("leaves out a client whose account isn't among the newest ones, too", async () => {
+    // MySQL's list of accounts stops at the newest 500 (DataStore.listClients): here at the newest two.
+    const all = store.listClients.bind(store);
+    vi.spyOn(store, "listClients").mockImplementation(async (input) => (await all(input)).slice(0, 2));
+    for (const [i, email] of ["new1@a.test", "new2@a.test"].entries()) await registerClient(store, { name: email, email, whatsapp: "+201001234567", siteUrl: "", password: null }, new Date(NOW.getTime() + (i + 1) * 60_000));
+    expect((await store.listClients({ filter: "all", now: NOW })).map((row) => row.user.email)).toEqual(["new2@a.test", "new1@a.test"]);
+    await store.addMailContacts([contact("cafe@a.test"), contact("lead@x.test")]);
+    expect(await reach({ people: "contacts" })).toEqual({ emails: ["lead@x.test"], agencies: 1 });
+    expect(await reach({ people: "both" })).toEqual({ emails: ["lead@x.test", "new1@a.test", "new2@a.test"], agencies: 1 });
+  });
+
+  it("leaves out its clients' staff as contacts too; one with an account of their own elsewhere still gets campaigns", async () => {
+    const other = await agencyOf("other@a.test", { noContact: true });
+    await clientOf(other, "bakery@a.test");
+    await account("chef@a.test");
+    // The bakery's owner helps at the cafe: their own account is with such an agency too.
+    for (const email of ["waiter@a.test", "chef@a.test", "bakery@a.test"]) await staffOf(cafe, email);
+    await staffOf(direct, "cashier@a.test");
+    await staffOf(direct, "waiter@a.test");
+    await store.addMailContacts(["waiter@a.test", "chef@a.test", "bakery@a.test", "cashier@a.test", "lead@x.test"].map(contact));
+
+    expect(await reach({ people: "contacts" })).toEqual({ emails: ["cashier@a.test", "chef@a.test", "lead@x.test"], agencies: 2 });
+    const owners = ["chef@a.test", "direct@a.test", "nile@a.test", "other@a.test"];
+    expect(await reach({})).toEqual({ emails: owners, agencies: 2 });
+    expect(await reach({ people: "both" })).toEqual({ emails: [...owners, "cashier@a.test", "lead@x.test"].sort(), agencies: 3 });
+    // With the accounts' teams: the waiter works for a client of ours too, and gets it as theirs.
+    const { people } = await resolveAudience(store, cleanAudience({ people: "both", includeTeam: true }), { now: NOW, baseUrl: BASE });
+    expect(people.map((p) => p.email).sort()).toEqual([...owners, "cashier@a.test", "lead@x.test", "waiter@a.test"].sort());
+    expect(people.find((p) => p.email === "waiter@a.test")).toMatchObject({ clientId: direct.id, team: true });
+    expect(people.find((p) => p.email === "chef@a.test")).toMatchObject({ team: false });
+  });
+
+  it("turned on while a campaign is going out, skips its clients and their staff from the next round, with the reason", async () => {
+    await store.updateAgency(agency.id, { noContact: false }, NOW);
+    await staffOf(cafe, "waiter@a.test");
+    await store.addMailContacts([contact("waiter@a.test"), contact("lead@x.test")]);
+    const campaign: MailCampaign = {
+      id: "c0000000-0000-4000-8000-000000009213",
+      name: "News",
+      status: "draft",
+      archived: false,
+      audience: cleanAudience({ people: "both" }),
+      segmentId: null,
+      fromName: null,
+      replyTo: null,
+      contents: { en: { ...emptyContent("en"), subject: "News", mode: "html", doc: null, html: '<p>Hello {{first_name|there}}, <a href="{{sign_in_link}}">open Yallapp</a></p>' } },
+      defaultLang: "en",
+      track: false,
+      perMinute: 1,
+      scheduledAt: null,
+      timeZone: null,
+      recipients: 0,
+      createdBy: "admin@yallapp.test",
+      createdAt: NOW,
+      updatedAt: NOW,
+      startedAt: null,
+      finishedAt: null,
+    };
+    await store.saveMailCampaign(campaign);
+    await startMailCampaign(store, campaign, NOW);
+    const sent: Mail[] = [];
+    let minutes = 0;
+    const aMinuteOfIt = async () => {
+      const now = new Date(NOW.getTime() + minutes * 61_000);
+      minutes += 1;
+      return runMailCampaigns({ store, now: () => now, baseUrl: BASE, secret: "test-signing-secret-0123456789abcdef0123456789", budgetMs: 10_000, mailer: async () => ({ send: async (mail) => void sent.push(mail), close() {} }) });
+    };
+    const rows = async () => (await store.listMailRecipients(campaign.id, { offset: 0, limit: 20 })).items.map((r) => [r.email, r.status, r.error]).sort();
+
+    // Everyone was listed; the first one got it before the team turned the option on.
+    await aMinuteOfIt();
+    expect(sent.map((m) => m.to)).toEqual(["direct@a.test"]);
+    expect((await rows()).map(([email]) => email)).toEqual(["cafe@a.test", "direct@a.test", "lead@x.test", "nile@a.test", "waiter@a.test"]);
+    await store.updateAgency(agency.id, { noContact: true }, NOW);
+
+    const reports = [await aMinuteOfIt(), await aMinuteOfIt(), await aMinuteOfIt(), await aMinuteOfIt()];
+    expect(reports.reduce((sum, r) => sum + r.skipped, 0)).toBe(2);
+    const reason = "under an agency whose clients we don't contact";
+    expect(await rows()).toEqual([
+      ["cafe@a.test", "skipped", reason],
+      ["direct@a.test", "sent", null],
+      ["lead@x.test", "sent", null],
+      ["nile@a.test", "sent", null],
+      ["waiter@a.test", "skipped", reason],
+    ]);
+    expect(sent.map((m) => m.to).sort()).toEqual(["direct@a.test", "lead@x.test", "nile@a.test"]);
+    for (const mail of sent) expect(mail.html, mail.to).toMatch(/href="https:\/\/yallapp\.test\/sign-(in|up)">open Yallapp/);
+    expect((await store.getMailCampaign(campaign.id))!.status).toBe("sent");
+  });
+
+  it("keeps our offers and announcements from its clients, by email, on their phones and in the dashboard; service news reaches them", async () => {
     const offer = announcement("a-offer", "offer");
+    const news = announcement("a-news", "announcement");
     const update = announcement("a-update", "update");
     const maintenance = announcement("a-maintenance", "maintenance");
     const to = async (a: Announcement) => (await announcementRecipients(store, a, NOW)).map((r) => r.email).sort();
-    expect(await to(offer)).toEqual(["direct@a.test", "nile@a.test"]);
-    for (const a of [update, maintenance, announcement("a-news", "announcement")]) expect(await to(a)).toEqual(["cafe@a.test", "direct@a.test", "nile@a.test"]);
+    for (const a of [offer, news]) expect(await to(a), a.kind).toEqual(["direct@a.test", "nile@a.test"]);
+    for (const a of [update, maintenance]) expect(await to(a), a.kind).toEqual(["cafe@a.test", "direct@a.test", "nile@a.test"]);
 
-    const all = [offer, update, maintenance];
+    const all = [offer, news, update, maintenance];
     expect((await announcementsReaching(store, cafe, all)).map((a) => a.id)).toEqual(["a-update", "a-maintenance"]);
+    // Each kind on its own, as the first one read may be the only one.
+    expect(await announcementsReaching(store, cafe, [news])).toEqual([]);
+    expect(await announcementsReaching(store, cafe, [offer])).toEqual([]);
     expect(await announcementsReaching(store, direct, all)).toEqual(all);
 
     // The bell and the phone's list of updates.
@@ -124,9 +229,9 @@ describe("92.13 an agency whose clients we don't contact", () => {
       return (await loadUpdates(store, reader, NOW)).all.map((item) => item.key).sort();
     };
     expect(await bell(cafe)).toEqual(["announcement:a-maintenance", "announcement:a-update"]);
-    expect(await bell(direct)).toEqual(["announcement:a-maintenance", "announcement:a-offer", "announcement:a-update"]);
+    expect(await bell(direct)).toEqual(["announcement:a-maintenance", "announcement:a-news", "announcement:a-offer", "announcement:a-update"]);
     await store.updateAgency(agency.id, { noContact: false }, NOW);
-    expect(await bell(cafe)).toContain("announcement:a-offer");
+    expect(await bell(cafe)).toEqual(["announcement:a-maintenance", "announcement:a-news", "announcement:a-offer", "announcement:a-update"]);
   });
 
   it("92.14 leaves our own links out of the service news of a white-labelled agency's clients, and keeps its words", async () => {

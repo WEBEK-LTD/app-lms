@@ -1,5 +1,5 @@
 // 106 Studio Market
-import type { Agency, AgencyAddressPatch, AgencyApplication, AgencyApplicationStatus, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencySale } from "./types";
+import type { Agency, AgencyAddressPatch, AgencyApplication, AgencyApplicationStatus, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencyPerson, AgencySale } from "./types";
 import type {
   MarketRating,
   MarketRatingSummary,
@@ -469,7 +469,8 @@ export interface DataStore {
   listClientsByIds(ids: string[]): Promise<Client[]>;
   getClientByUserId(userId: string): Promise<Client | null>;
   updateClient(id: string, patch: ClientPatch, now: Date): Promise<void>;
-  listClients(input: { filter: ClientFilter; query?: string; now: Date }): Promise<ClientRow[]>;
+  /** The newest first, at most the newest 500 on MySQL. `ids`: only the accounts with these ids, however old they are. */
+  listClients(input: { filter: ClientFilter; query?: string; ids?: string[]; now: Date }): Promise<ClientRow[]>;
 
   // 92 Agencies
   /** Marks an account as an agency; null when it is one already. */
@@ -488,6 +489,8 @@ export interface DataStore {
   getAgencyBySubdomain(subdomain: string): Promise<Agency | null>;
   /** The accounts under an agency, oldest first. */
   listAgencyClients(agencyId: string): Promise<Client[]>;
+  /** 92.13 Everyone in the accounts under these agencies, in any order: all of them, however many accounts there are (listClients stops at the newest). */
+  listAgencyPeople(agencyIds: string[]): Promise<AgencyPerson[]>;
   /** 92.5 An agency's balance, line by line, newest first. */
   listAgencyLedger(agencyId: string, limit: number): Promise<AgencyLedgerEntry[]>;
   /** 92.5 What an agency has, by currency (the sum of its lines). */

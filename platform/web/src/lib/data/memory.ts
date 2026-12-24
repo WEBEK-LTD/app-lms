@@ -28,7 +28,7 @@ import type {
 import type { CatalogOrderLine } from "./types";
 import { cancelledVendors } from "./vendor-parts";
 import type { ProductReview, ProductReviewInput, ProductReviewPatch, ShopWishlistItem, StockAlert } from "./types";
-import type { Agency, AgencyAddressPatch, AgencyApplication, AgencyApplicationStatus, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencySale, Client as AgencyClient } from "./types";
+import type { Agency, AgencyAddressPatch, AgencyApplication, AgencyApplicationStatus, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencyPerson, AgencySale, Client as AgencyClient } from "./types";
 import type { MarketDiscount, MarketDiscountKind } from "./types";
 import type { YallaCode, YallaCodePatch, YallaCodeSite, YallaDownload, YallaEntitlement, YallaGrant, YallaProduct, YallaSiteBind } from "../yalla/types";
 import type { Contract, ContractCode, ContractEvent, ContractFilter, ContractSignature, ContractStatus, ContractSync, ContractTemplate, ContractTemplateReview, ContractVersion, ContractVersionStatus } from "../contracts/types";
@@ -542,6 +542,20 @@ export class MemoryStore implements DataStore {
       .map(clone);
   }
 
+  async listAgencyPeople(agencyIds: string[]): Promise<AgencyPerson[]> {
+    const under = (client: Client) => !!client.agencyId && agencyIds.includes(client.agencyId);
+    const people: AgencyPerson[] = [];
+    for (const client of [...this.clients.values()].filter(under)) {
+      const owner = this.users.get(client.userId);
+      if (owner) people.push({ email: owner.email, team: false, ownAccount: false });
+      for (const { user } of await this.listTeamMembers(client.id)) {
+        const own = await this.getClientByUserId(user.id);
+        people.push({ email: user.email, team: true, ownAccount: own !== null && !under(own) });
+      }
+    }
+    return people;
+  }
+
   // 92.5 An agency's balance, line by line.
   private agencyLedger: AgencyLedgerEntry[] = [];
 
@@ -691,10 +705,11 @@ export class MemoryStore implements DataStore {
     return { client: clone(client), user: clone(user), license: longest ? clone(longest) : null, apps };
   }
 
-  async listClients(input: { filter: ClientFilter; query?: string; now: Date }): Promise<ClientRow[]> {
+  async listClients(input: { filter: ClientFilter; query?: string; ids?: string[]; now: Date }): Promise<ClientRow[]> {
     const query = input.query?.trim().toLowerCase();
     const rows: ClientRow[] = [];
     for (const client of this.clients.values()) {
+      if (input.ids && !input.ids.includes(client.id)) continue;
       const row = this.rowFor(client);
       if (!row) continue;
       if (input.filter !== "all" && clientAccountState(row.client, row.license ? [row.license] : [], input.now) !== input.filter) continue;
@@ -9896,8 +9911,8 @@ export class MemoryStore implements DataStore {
 
   /** Every table holding rows, but the records that outlive what they name (no foreign keys in MySQL). */
   private tables(): { rows(): Record<string, unknown>[]; remove(match: (row: Record<string, unknown>) => boolean): void }[] {
-    // 106.11 The designers' ledger and payouts are kept like sales (no foreign key in MySQL either), whoever's account goes.
-    const kept = new Set<unknown>([this.appDeletions, this.keptBilling, this.accountDeletions, this.auditEntries, this.deletedApps, this.apps, this.platformSettings, this.designerLedger, this.designerPayouts, this.agencyLedger, this.agencySales]);
+    // 106.11 The designers' ledger and payouts are kept like sales (no foreign key in MySQL either), whoever's account goes; 92.13 a campaign's list too.
+    const kept = new Set<unknown>([this.appDeletions, this.keptBilling, this.accountDeletions, this.auditEntries, this.deletedApps, this.apps, this.platformSettings, this.designerLedger, this.designerPayouts, this.agencyLedger, this.agencySales, this.mailRecipients]);
     const tables: { rows(): Record<string, unknown>[]; remove(match: (row: Record<string, unknown>) => boolean): void }[] = [];
     const isRow = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !(value instanceof Map) && !(value instanceof Set);
     for (const key of Object.keys(this) as (keyof this)[]) {

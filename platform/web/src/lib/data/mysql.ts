@@ -28,7 +28,7 @@ import type {
 } from "./types";
 // 106.12 Studio Market discounts
 import type { MarketDiscount, MarketDiscountKind } from "./types";
-import type { Agency, AgencyAddressPatch, AgencyApplication, AgencyApplicationStatus, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencySale } from "./types";
+import type { Agency, AgencyAddressPatch, AgencyApplication, AgencyApplicationStatus, AgencyInput, AgencyLedgerEntry, AgencyPatch, AgencyPerson, AgencySale } from "./types";
 import type { CatalogOrderLine } from "./types";
 import type { StoreWheel, StoreWheelSpin } from "./types";
 import type { StoreLive, StoreLiveReminder } from "./types";
@@ -39,7 +39,7 @@ import { createHash } from "node:crypto";
 import { and, asc, count, desc, eq, getTableColumns, getTableName, gt, gte, inArray, is, isNotNull, isNull, like, lt, lte, ne, not, or, sql, type SQL } from "drizzle-orm";
 import type { PeriodMonths } from "../billing/periods";
 import { drizzle, type MySql2Database } from "drizzle-orm/mysql2";
-import { getTableConfig, MySqlTable as MySqlTableClass, type AnyMySqlColumn, type MySqlTable } from "drizzle-orm/mysql-core";
+import { alias, getTableConfig, MySqlTable as MySqlTableClass, type AnyMySqlColumn, type MySqlTable } from "drizzle-orm/mysql-core";
 import { APP_TABLES, type AppTableRole } from "../apps/app-tables";
 import mysql from "mysql2/promise";
 import type { DatabaseConfig } from "../env";
@@ -690,6 +690,31 @@ export class MysqlStore implements DataStore {
     return this.run((db) => db.select().from(schema.clients).where(eq(schema.clients.agencyId, agencyId)).orderBy(asc(schema.clients.createdAt), asc(schema.clients.id)));
   }
 
+  async listAgencyPeople(agencyIds: string[]): Promise<AgencyPerson[]> {
+    if (agencyIds.length === 0) return [];
+    const c = schema.clients;
+    const m = schema.teamMembers;
+    const owner = alias(schema.users, "owner");
+    const member = alias(schema.users, "member");
+    const own = alias(schema.clients, "own");
+    // A line per person on a team, and one for an account without a team; its owner is on each of its lines.
+    const rows = await this.run((db) =>
+      db
+        .select({ clientId: c.id, owner: owner.email, member: member.email, ownId: own.id, ownAgencyId: own.agencyId })
+        .from(c)
+        .innerJoin(owner, eq(owner.id, c.userId))
+        .leftJoin(m, eq(m.clientId, c.id))
+        .leftJoin(member, eq(member.id, m.userId))
+        .leftJoin(own, eq(own.userId, m.userId))
+        .where(inArray(c.agencyId, agencyIds)),
+    );
+    const owners = new Map(rows.map((row) => [row.clientId, row.owner]));
+    return [
+      ...[...owners.values()].map((email) => ({ email, team: false, ownAccount: false })),
+      ...rows.flatMap((row) => (row.member === null ? [] : [{ email: row.member, team: true, ownAccount: row.ownId !== null && !(row.ownAgencyId !== null && agencyIds.includes(row.ownAgencyId)) }])),
+    ];
+  }
+
   async listAgencyLedger(agencyId: string, limit: number): Promise<AgencyLedgerEntry[]> {
     const t = schema.agencyLedger;
     return this.run((db) => db.select().from(t).where(eq(t.agencyId, agencyId)).orderBy(desc(t.createdAt), desc(t.id)).limit(limit));
@@ -871,7 +896,8 @@ export class MysqlStore implements DataStore {
     return rows;
   }
 
-  async listClients(input: { filter: ClientFilter; query?: string; now: Date }): Promise<ClientRow[]> {
+  async listClients(input: { filter: ClientFilter; query?: string; ids?: string[]; now: Date }): Promise<ClientRow[]> {
+    if (input.ids?.length === 0) return [];
     const query = input.query?.trim();
     const pattern = query ? `%${query.replace(/[\\%_]/g, (c) => `\\${c}`)}%` : null;
     const base = await this.run((db) =>
@@ -881,6 +907,7 @@ export class MysqlStore implements DataStore {
         .innerJoin(schema.users, eq(schema.users.id, schema.clients.userId))
         .where(
           and(
+            input.ids ? inArray(schema.clients.id, input.ids) : undefined,
             // 121 An account active from the start waits for activation too while it has no plan: the state is read below.
             input.filter === "pending" ? ne(schema.clients.status, "suspended") : undefined,
             input.filter === "active" || input.filter === "expired" ? eq(schema.clients.status, "active") : undefined,
@@ -895,7 +922,7 @@ export class MysqlStore implements DataStore {
           ),
         )
         .orderBy(desc(schema.clients.createdAt))
-        .limit(500),
+        .limit(input.ids?.length ?? 500),
     );
     if (base.length === 0) return [];
     const ids = base.map((row) => row.client.id);

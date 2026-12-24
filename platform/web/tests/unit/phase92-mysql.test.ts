@@ -8,6 +8,8 @@ import { newApp } from "@/lib/app/setup";
 import { newId, randomToken, sha256Hex } from "@/lib/crypto/tokens";
 import type { AgencyApplication, AgencySale, PlanPayment } from "@/lib/data/types";
 import { createPool, MysqlStore } from "@/lib/data/mysql";
+import { cleanAudience, resolveAudience } from "@/lib/mailing/audience";
+import { contactOf } from "@/lib/mailing/contacts";
 
 /**
  * 92 Agencies on MySQL or MariaDB (migrations 0198, 92.5's 0199, 92.6's 0200, 92.8's 0201, 92.9's 0202, 92.10's 0203 and 92.11's 0204): one agency per account,
@@ -178,6 +180,35 @@ describe.skipIf(!url)("92 agencies on MySQL", () => {
     expect(await store.getAgencySale(sale.id)).toBeNull();
     expect(await store.getAgencySale(yalla.id)).toBeNull();
   });
+
+  it("92.13 leaves out an agency's clients and staff as our contacts, however many newer accounts there are", async () => {
+    const run = randomUUID().slice(0, 8);
+    const { client: own } = await account("Quiet");
+    const agency = (await store.createAgency({ clientId: own.id, name: "Quiet Studio", status: "active", tier: "tier_1", discountBp: null, noContact: true }, NOW))!;
+    const cafe = `cafe-${run}@mysql.test`;
+    const waiter = `waiter-${run}@mysql.test`;
+    const lead = `lead-${run}@mysql.test`;
+    const { client } = await addAgencyClient(store, agency, { name: "Cafe", email: cafe, whatsapp: "+201001234568", siteUrl: "" }, NOW);
+    const member = await store.createUser({ email: waiter, name: "Waiter", passwordHash: null, now: NOW });
+    await store.saveTeamMember({ clientId: client.id, userId: member.id, role: "staff", areas: [], appIds: null, addedBy: cafe, createdAt: NOW, updatedAt: NOW });
+    await store.addMailContacts([cafe, waiter, lead].map((email) => contactOf({ email, name: "", company: null, lang: "en", country: null, tags: [run] }, { source: "customer", sourceNote: null, addedBy: "team@mysql.test", now: NOW })));
+    const later = new Date(NOW.getTime() + 60_000);
+    try {
+      // As many newer accounts as the list of accounts has: the cafe isn't on it any more.
+      for (let i = 0; i < 500; i++) {
+        const user = await store.createUser({ email: `newer-${i}-${run}@mysql.test`, name: "Newer", passwordHash: null, now: later });
+        await store.createClient({ userId: user.id, whatsapp: "+201001234567", siteUrl: "", now: later });
+      }
+      expect((await store.listClients({ filter: "all", now: later })).map((row) => row.client.id)).not.toContain(client.id);
+      const { people, agencies } = await resolveAudience(store, cleanAudience({ people: "contacts", contactTags: [run] }), { now: later, baseUrl: "https://yallapp.test" });
+      expect({ emails: people.map((p) => p.email), agencies }).toEqual({ emails: [lead], agencies: 2 });
+      // Its own account is still read whole when a campaign's round asks for it.
+      expect((await store.listClients({ filter: "all", ids: [client.id], now: later })).map((row) => row.user.email)).toEqual([cafe]);
+    } finally {
+      await pool.query("DELETE FROM users WHERE email LIKE ?", [`%-${run}@mysql.test`]);
+      await pool.query("DELETE FROM mail_contacts WHERE email LIKE ?", [`%-${run}@mysql.test`]);
+    }
+  }, 60_000);
 
   it("92.11 keeps the resellers page's applications: newest first, by status, counted, and their status changed", async () => {
     const tag = randomUUID().slice(0, 8);

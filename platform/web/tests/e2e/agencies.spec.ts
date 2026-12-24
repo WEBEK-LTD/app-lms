@@ -188,6 +188,53 @@ test("the agency adds a client, opens its dashboard and goes back", async () => 
   await expect(own).toHaveURL(/\/agency$/);
 });
 
+test("92.13 with \"Don't contact its clients\" on, an announcement of ours isn't for them and the form says so; a maintenance notice reaches them", async () => {
+  const dontContact = async (on: boolean) => {
+    await admin.goto(agencyUrl);
+    await admin.getByRole("checkbox", { name: /^Don't contact its clients/ }).setChecked(on);
+    await admin.locator("[data-admin-agency-form]").getByRole("button", { name: "Save" }).click();
+    await expect(admin).toHaveURL(/done=saved/);
+    await expect(admin.getByRole("checkbox", { name: /^Don't contact its clients/ })).toBeChecked({ checked: on });
+  };
+  await dontContact(true);
+  const [news, maintenance] = [`Our news ${suffix}`, `Planned work ${suffix}`];
+  const published: string[] = [];
+  for (const [title, kind] of [[news, "Announcement"], [maintenance, "Maintenance"]] as const) {
+    await admin.goto("/admin/announcements/new");
+    await expect(admin.locator("[data-quiet-agencies]")).toHaveText(/^Clients of \d+ (agency|agencies) we don't contact get only an Update or Maintenance, not an Announcement or Offer\.$/);
+    await admin.getByLabel("Title", { exact: true }).fill(title);
+    await admin.getByLabel("Message", { exact: true }).fill("The text.");
+    await admin.getByRole("radio", { name: "All clients" }).check();
+    await admin.getByRole("radio", { name: kind, exact: true }).check();
+    await admin.getByRole("radio", { name: /^Bell only/ }).check();
+    await admin.getByRole("button", { name: "Publish announcement" }).click();
+    await expect(admin.getByText("Announcement published.")).toBeVisible();
+    published.push(admin.url().replace(/\?.*$/, ""));
+  }
+
+  const rows = (title: string) => own.locator("[data-update]").filter({ hasText: title });
+  await own.goto("/agency/clients");
+  await own.getByRole("button", { name: `Open ${customer.name}'s dashboard` }).click();
+  await expect(own).toHaveURL(/\/dashboard$/);
+  await own.goto("/dashboard/announcements");
+  await expect(rows(maintenance)).toHaveCount(1);
+  await expect(rows(news)).toHaveCount(0);
+  // Off again: the announcement is theirs too.
+  await dontContact(false);
+  await own.goto("/dashboard/announcements");
+  await expect(rows(maintenance)).toHaveCount(1);
+  await expect(rows(news)).toHaveCount(1);
+  await own.locator("[data-working-as-agency]").getByRole("button", { name: "Back to your agency" }).click();
+  await expect(own).toHaveURL(/\/agency$/);
+
+  // Deleted, so the other specs' clients don't meet them.
+  for (const url of published) {
+    await admin.goto(url);
+    await admin.getByRole("button", { name: "Delete" }).click();
+    await expect(admin.getByText("Announcement deleted.")).toBeVisible();
+  }
+});
+
 test("92.5 our team turns the balance on and records a bank top-up; the agency reads its balance and statement", async () => {
   await admin.goto("/admin/agencies/tiers");
   const billing = admin.locator("[data-admin-agency-billing]");

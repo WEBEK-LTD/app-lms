@@ -7,12 +7,16 @@ import { clientBrandOf, whiteLabelOn } from "./brand";
 import { linkForClient } from "./support";
 import { loadAgencyTiers } from "./tiers";
 
+/** The kinds that market Yallapp; an update or maintenance is service news. */
+const markets = (a: Pick<Announcement, "kind">) => a.kind === "offer" || a.kind === "announcement";
+
 /**
  * 92.13 Agencies whose clients get nothing that markets Yallapp: no email
- * campaign, and no announcement of an offer, in their dashboard, by email
- * or on their phone. The team turned "Don't contact its clients" on for the
- * agency, or its clients see its own brand and never Yallapp's (white
- * label). Service news (an update, maintenance) still reaches them.
+ * campaign (their staff neither), and no Offer or Announcement, in their
+ * dashboard, by email or on their phone. The team turned "Don't contact its
+ * clients" on for the agency, or its clients see its own brand and never
+ * Yallapp's (white label). Service news (an update, maintenance) still
+ * reaches them.
  */
 function quiet(agency: Agency, tiers: readonly AgencyTier[]): boolean {
   if (agency.status === "ended") return false;
@@ -39,24 +43,24 @@ function withoutOurLinks(a: Announcement): Announcement {
 }
 
 /**
- * The announcements this client may see: our offers left out for a client of
- * such an agency, and 92.14 under white label our service news without its
- * links to our own website.
+ * The announcements this client may see: the ones that market Yallapp left
+ * out for a client of such an agency, and 92.14 under white label our service
+ * news without its links to our own website.
  */
 export async function announcementsReaching(store: DataStore, client: Pick<Client, "agencyId">, all: Announcement[]): Promise<Announcement[]> {
-  if (!client.agencyId || !all.some((a) => a.kind === "offer" || withoutOurLinks(a) !== a)) return all;
+  if (!client.agencyId || !all.some((a) => markets(a) || withoutOurLinks(a) !== a)) return all;
   const agency = await store.getAgency(client.agencyId);
   if (!agency) return all;
   const tiers = await loadAgencyTiers(store);
   if (!quiet(agency, tiers)) return all;
-  const news = all.filter((a) => a.kind !== "offer");
+  const news = all.filter((a) => !markets(a));
   return whiteLabelled(agency, tiers) ? news.map(withoutOurLinks) : news;
 }
 
 /** The clients an announcement goes to, by email and on their phones, now. */
 export async function announcementRecipients(store: DataStore, announcement: Pick<Announcement, "audience" | "kind">, now: Date): Promise<AnnouncementRecipient[]> {
   const recipients = await audienceRecipients(store, announcement.audience, now);
-  if (announcement.kind !== "offer") return recipients;
+  if (!markets(announcement)) return recipients;
   const left = await quietAgencyIds(store);
   return left.size ? recipients.filter((r) => !r.agencyId || !left.has(r.agencyId)) : recipients;
 }

@@ -133,7 +133,8 @@ describe("92.14 what the words of a page ask the database", () => {
       body: "Yallapp has new screens.",
       audience: { kind: "all" },
       severity: "info",
-      kind: "announcement",
+      // 92.13 Service news: what markets Yallapp doesn't reach a white-labelled client.
+      kind: "update",
       showAsBanner: false,
       titleAr: null,
       bodyAr: null,

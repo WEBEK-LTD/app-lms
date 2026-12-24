@@ -9,7 +9,9 @@
  * it's marked failed as "interrupted". So nobody gets a campaign twice.
  * Each campaign keeps to its rate (emails a minute). A failure is tried
  * again twice, 5 and 10 minutes later; a rejected address is not, and it's
- * kept from every later campaign (a bounce).
+ * kept from every later campaign (a bounce). 92.13 Each round reads its
+ * people again first: whoever a campaign may no longer go to is skipped,
+ * and the others' names, plans and links are their own account's as it is.
  */
 
 import { randomUUID } from "node:crypto";
@@ -17,9 +19,9 @@ import type { DataStore } from "../data/store";
 import type { Mail, Mailer } from "../mail";
 import { closeAlerts, raiseAlert, type TeamMail } from "../watch/alerts";
 import type { Plan, PlanInfo } from "../plans";
-import { resolveAudience } from "./audience";
+import { accountValues, contactValues, quietAddresses, resolveAudience } from "./audience";
 import { validDoc } from "./blocks";
-import { applyMergeTags, exampleMergeValues, firstNameOf, unknownMergeTags, type MergeValues } from "./merge";
+import { applyMergeTags, exampleMergeValues, unknownMergeTags, type MergeValues } from "./merge";
 import { htmlSizeKb, renderContent } from "./render";
 import { htmlToText } from "./sanitize";
 import { addOpenPixel, mailLinks, recipientToken, trackLinks } from "./tokens";
@@ -232,6 +234,34 @@ async function listRecipients(deps: MailRunDeps, campaign: MailCampaign): Promis
   return total;
 }
 
+/** Someone a campaign is about to go to: the merge tags' values, or why they're skipped (the report shows it). */
+type PersonNow = { values: MergeValues } | { skipped: string };
+
+/** 92.13 The people of a round, by row, from their own account or contact as it is now. */
+async function peopleNow(deps: MailRunDeps, rows: MailRecipient[]): Promise<Map<number, PersonNow>> {
+  const { store } = deps;
+  const base = deps.baseUrl.replace(/\/+$/, "");
+  const suppressed = new Set(await store.listMailSuppressed(rows.map((r) => r.email)));
+  const leftOut = await quietAddresses(store);
+  const accounts = new Map((await store.listClients({ filter: "all", ids: [...new Set(rows.flatMap((r) => r.clientId ?? []))], now: deps.now() })).map((a) => [a.client.id, a]));
+  const contacts = new Map((await store.findMailContacts(rows.filter((r) => !r.clientId).map((r) => r.email))).map((c) => [c.email.toLowerCase(), c]));
+  const personOf = async (row: MailRecipient): Promise<PersonNow> => {
+    if (suppressed.has(row.email)) return { skipped: "unsubscribed" };
+    const account = row.clientId ? accounts.get(row.clientId) : undefined;
+    if (row.clientId && !account) return { skipped: "account deleted" };
+    if (leftOut(row.email, account?.client ?? null)) return { skipped: "under an agency whose clients we don't contact" };
+    if (account) {
+      if (row.team && !(row.userId && (await store.getTeamMember(account.client.id, row.userId)))) return { skipped: "no longer on the account's team" };
+      return { values: accountValues(account, row, row.lang, `${base}/sign-in`, deps.plans) };
+    }
+    const contact = contacts.get(row.email);
+    return contact ? { values: contactValues(contact, `${base}/sign-up`) } : { skipped: "no longer a contact" };
+  };
+  const people = new Map<number, PersonNow>();
+  for (const row of rows) people.set(row.id, await personOf(row));
+  return people;
+}
+
 /** Moves a draft or a scheduled campaign to sending; false when it had moved already (another run, another admin). */
 export async function startMailCampaign(store: DataStore, campaign: Pick<MailCampaign, "id">, now: Date): Promise<boolean> {
   return store.setMailCampaignStatus(campaign.id, ["draft", "scheduled"], { status: "sending", startedAt: now, recipients: 0, updatedAt: now });
@@ -281,8 +311,6 @@ export async function runMailCampaigns(deps: MailRunDeps): Promise<MailRunReport
       if (campaign.recipients === 0) await listRecipients(deps, campaign);
       await store.expireMailRecipientClaims(campaign.id, deps.now());
       const cache = new Map<MailLang, ReturnType<typeof renderContent>>();
-      const values = new Map<string, MergeValues>();
-      let valuesLoaded = false;
       const run = { startedAt: deps.now(), sent: 0, failed: 0, attempted: 0 };
       // Nothing was due when the run stopped (all sent, or only retries waiting): not slow.
       let nothingDue = false;
@@ -305,23 +333,19 @@ export async function runMailCampaigns(deps: MailRunDeps): Promise<MailRunReport
           for (const row of rows) await store.finishMailRecipient(row.id, claim, { status: fresh?.status === "cancelled" ? "skipped" : "queued", error: fresh?.status === "cancelled" ? "cancelled" : null, nextAttemptAt: null, sentAt: null, attempts: row.attempts });
           break;
         }
-        if (!valuesLoaded) {
-          const { people } = await resolveAudience(store, { ...fresh.audience, emails: undefined }, { now, baseUrl: deps.baseUrl, plans: deps.plans, dropSuppressed: false });
-          for (const p of people) values.set(p.email, p.values);
-          valuesLoaded = true;
-        }
-        const suppressed = new Set(await store.listMailSuppressed(rows.map((r) => r.email)));
+        const people = await peopleNow(deps, rows);
         mailer ??= await deps.mailer();
         const send = mailer;
         // One row: sent, tried again later, failed or skipped. Each row is this run's alone (its claim), so sending
         // several at once never sends one twice.
         const one = async (row: MailRecipient) => {
-          if (suppressed.has(row.email)) {
-            await store.finishMailRecipient(row.id, claim, { status: "skipped", error: "unsubscribed", nextAttemptAt: null, sentAt: null, attempts: row.attempts });
+          const person = people.get(row.id)!;
+          if ("skipped" in person) {
+            await store.finishMailRecipient(row.id, claim, { status: "skipped", error: person.skipped, nextAttemptAt: null, sentAt: null, attempts: row.attempts });
             report.skipped += 1;
             return;
           }
-          const built = buildRecipientMail(fresh, row, values.get(row.email) ?? { name: row.name, first_name: firstNameOf(row.name) }, deps, cache);
+          const built = buildRecipientMail(fresh, row, person.values, deps, cache);
           if (!built) {
             await store.finishMailRecipient(row.id, claim, { status: "failed", error: "No email in a language for this person", nextAttemptAt: null, sentAt: null, attempts: row.attempts });
             report.failed += 1;

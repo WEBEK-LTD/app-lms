@@ -25,7 +25,7 @@ import { appMaySend, checkNotificationText, PLAN_ENDED_MESSAGE } from "./send-no
  * (10 an hour, as before; every plan, as the owner decided on 2026-10-22).
  * Each send keeps how many people it went to and how many phones the push
  * reached or missed; opens come from the app's analytics (`push_open` by
- * notification), counted each night.
+ * notification), which the campaigns' pages bring up to date (92.15).
  *
  * The frequent job (every 5 minutes) sends those whose time came, once each
  * (a conditional update takes it), as the notifications sent later (61) do.
@@ -318,7 +318,7 @@ export interface CampaignStats {
   recipients: number;
   pushed: number;
   failed: number;
-  /** Phones that opened it from the notification (analytics, counted each night). */
+  /** Phones that opened it from the notification (analytics, each day as it was last counted). */
   opened: number;
   lastSentAt: Date | null;
   /** 85.4 Sends a WordPress site hasn't reported yet. */

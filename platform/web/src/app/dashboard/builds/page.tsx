@@ -11,6 +11,9 @@ import { KitInspectorBody, KitInspectorHead } from "@/components/studio-page/par
 import { KitTable } from "@/components/studio-page/table";
 import { formatDate, formatDateTime } from "@/components/ui";
 import { firebaseListsCourierApp, firebaseListsStaffApp, firebaseListsVendorApp, hasStoreKeys, iosBuildAvailable, isSetupComplete, nextStep } from "@/lib/app/setup";
+import { refreshVisitedDays } from "@/lib/analytics/aggregate";
+import { dayOf } from "@/lib/analytics/days";
+import { appZone } from "@/lib/analytics/zone";
 import { failedApiCheck } from "@/lib/app/api-check-notice";
 import { appLabel, licensePageName, usesPlugin } from "@/lib/app/label";
 import { wordsOf } from "@/lib/app/kinds";
@@ -293,8 +296,10 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
   const plan = license ? currentPlanId(license, now) : null;
   const currentPlan = plan ? effective[plan] : null;
   const autoPublish = currentPlan ? hasFeature(currentPlan, "auto_publish") : false;
-  // 89.3 The versions people use (the app's statistics, last 7 days).
-  const inUse = await versionsInUse(store, app, now.toISOString().slice(0, 10));
+  // 89.3 The versions people use (the app's statistics, last 7 days). 92.15 Counted from the app's visits: up to now, not up to last night's count.
+  const zone = await appZone(store, app);
+  await refreshVisitedDays(store, app.id, now, zone);
+  const inUse = await versionsInUse(store, app, dayOf(now, zone));
   const keys = hasStoreKeys(app);
   const plugin = usesPlugin(app);
   // 19 The app's own API failed its last check: builds work, but the app can't load its content.
