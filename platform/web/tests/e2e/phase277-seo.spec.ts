@@ -140,6 +140,66 @@ test("Admin › SEO › Redirects: added, followed with its hits, a chain straig
   expect((await request.get("/older-pricing-page", { maxRedirects: 0 })).status()).toBe(404);
 });
 
+/**
+ * 282.8 The articles, the solutions and the comparisons are made ahead of time: an
+ * address that isn't there among them answered "server error", and so did an old
+ * address with a redirect.
+ */
+test("Admin › SEO › Redirects: an old article, solution or comparison is not found, then follows its redirect as soon as it's saved", async ({ page, request }) => {
+  test.setTimeout(120_000);
+  const status = async (address: string) => (await request.get(address, { maxRedirects: 0 })).status();
+  for (const section of ["/docs", "/solutions", "/compare"]) for (const lang of ["", "/ar", "/tr"]) expect(await status(`${lang}${section}/no-such-page`), `${lang}${section}/no-such-page`).toBe(404);
+  // The pages that are there, still.
+  for (const address of ["/docs/getting-started", "/ar/solutions/store", "/tr/compare/adalo"]) expect(await status(address), address).toBe(200);
+  // A visitor sees the site's own page, not an error.
+  await page.goto("/docs/no-such-page");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("We can't find this page");
+
+  // The answer is kept; a redirect saved for the address takes its place at once, in each language. (New addresses each
+  // time: the kept answers are in the build's folder, so a second run on one build would find the first one's.)
+  const run = Date.now().toString(36);
+  const article = `/docs/old-article-${run}`;
+  await signIn(page);
+  await page.goto("/admin/seo/redirects");
+  for (const [from, to] of [[article, "/docs/getting-started"], [`/solutions/old-solution-${run}`, "/solutions/store"], [`/compare/old-name-${run}`, "/compare"]] as const) {
+    expect(await status(from), from).toBe(404);
+    expect(await status(`/ar${from}`), `/ar${from}`).toBe(404);
+    await page.getByLabel("From").first().fill(from);
+    await page.getByLabel("To").first().fill(to);
+    await page.getByRole("button", { name: "Add", exact: true }).click();
+    await expect(page.getByRole("list", { name: "Redirects" }).getByRole("listitem").filter({ hasText: from }).first()).toBeVisible();
+    for (const lang of ["", "/ar"]) {
+      // Next.js's own server names the page twice the first time it makes a kept redirect (Netlify's adapter leaves the
+      // second out, its augment-next-response): a browser goes there either way, and what is kept names it once.
+      expect(await status(`${lang}${from}`), `${lang}${from}`).toBe(308);
+      const kept = await request.get(`${lang}${from}`, { maxRedirects: 0 });
+      expect(kept.status(), `${lang}${from}, again`).toBe(308);
+      expect(kept.headers().location).toBe(`${lang}${to}`);
+    }
+    await page.goto(`/tr${from}`);
+    await expect(page).toHaveURL(new RegExp(`/tr${to}$`));
+    await page.goto("/admin/seo/redirects");
+  }
+
+  // Counted when the answer is made.
+  const row = page.getByRole("list", { name: "Redirects" }).getByRole("listitem").filter({ hasText: article }).first();
+  await expect
+    .poll(
+      async () => {
+        await page.reload();
+        return row.textContent();
+      },
+      { timeout: 20_000 },
+    )
+    .toContain("last ");
+
+  // Removed, the address is "not found" again.
+  await row.getByText("Change").click();
+  await row.getByRole("button", { name: /^Remove/ }).click();
+  await expect(page.getByRole("status")).toContainText("Redirect removed.");
+  expect(await status(article)).toBe(404);
+});
+
 test("Admin › SEO: Links, Speed, Rankings, Keywords, Settings and the Overview without Search Console or a public address", async ({ page }) => {
   await signIn(page);
   await page.goto("/admin/seo/links");
