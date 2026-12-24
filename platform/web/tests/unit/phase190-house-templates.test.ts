@@ -8,8 +8,8 @@ import { MemoryStore } from "@/lib/data/memory";
 import { designerPageDefaults, type MarketTemplate } from "@/lib/data/types";
 import type { LayoutContent, LayoutPage, LayoutTab, StudioNode, StudioPage } from "@/lib/pages/types";
 import { demoKind, STUDIO_DEMO_TYPES } from "@/lib/demo/constants";
-import { DEMO_BRANDS } from "@/lib/demo/content";
-import { pickerSections, startLooks, studioDemoTemplate } from "@/lib/demo/picker";
+import { pickerSections } from "@/lib/demo/picker";
+import { isDemoItself, startTemplates, templateInfo } from "@/lib/demo/start-templates";
 import { loadLayout } from "@/lib/pages/layout";
 import { clearPlatformSettingsCache } from "@/lib/settings/platform";
 import { appWords } from "@/lib/studio/app-words";
@@ -20,7 +20,7 @@ import { parseStudioScreens } from "@/lib/studio/screens";
 import { applyTemplate, restorePrevious, updateToLatest, type MarketDeps } from "@/lib/studio-market/apply";
 import { buyerLicences, filterCards, marketCatalog, readMarketQuery, sellerTemplates } from "@/lib/studio-market/catalog";
 import { DESIGNER_MESSAGES, joinAsDesigner } from "@/lib/studio-market/designers";
-import { ensureHouseTemplates, HOUSE_DESIGNER, HOUSE_DESIGNER_ID, houseDesign, houseFileFor, houseKinds, houseLookOf, houseLooks, houseTemplateId, houseVersions, readTemplateLook } from "@/lib/studio-market/house";
+import { ensureHouseTemplates, HOUSE_DESIGNER, HOUSE_DESIGNER_ID, houseAppName, houseDesign, houseFileFor, houseKinds, houseTemplateId, houseTemplateOf, houseTemplates, houseVersions, readTemplateLook } from "@/lib/studio-market/house";
 import { kindsForEngine, templateFits } from "@/lib/studio-market/kinds";
 import { publicTemplate, publicTemplateSlugs } from "@/lib/studio-market/public";
 import { reviewQueue } from "@/lib/studio-market/review";
@@ -35,7 +35,9 @@ import { appUrl } from "@/lib/env";
  * demo account's designer profile, no account made for it), seeded on read
  * and kept as the code makes it, found and filtered like any free template,
  * and applied to give a buyer's project what a new project from the demo
- * starts with; no money, plans, payouts or review.
+ * starts with; no money, plans, payouts or review. 295.7 And every template
+ * of its own there (the car showroom's, Maarad): its own rules in
+ * phase295-market-templates.test.ts.
  */
 
 const BLOBS = mkdtempSync(join(tmpdir(), "phase190-"));
@@ -87,28 +89,29 @@ async function demoAccount(): Promise<string> {
   return clientId;
 }
 
-const houseIds = () => houseLooks().map((l) => houseTemplateId(l.demo, l.look));
+const houseIds = () => houseTemplates().map((t) => houseTemplateId(t));
+const lookId = (demo: (typeof STUDIO_DEMO_TYPES)[number], look: "a" | "b") => houseTemplateId({ demo, look });
 
 describe("190 every Studio demo look, made in code", () => {
-  it("is every look /start?for=studio starts a Studio project from: each demo's looks (A and B; 223 a shop type's C and D too)", () => {
-    const fromStart = pickerSections().studio.flatMap((demo) => startLooks(demo).map((look) => `${demo}:${look}`));
-    expect(houseLooks().map((l) => `${l.demo}:${l.look}`).sort()).toEqual([...fromStart].sort());
+  it("is every template /start?for=studio starts a Studio project from: each demo's looks (A and B; 223 a shop type's C and D too), and 295.7 the templates of their own", () => {
+    const fromStart = pickerSections().studio.flatMap((demo) => startTemplates(demo).map((t) => t.id));
+    expect(houseTemplates().map((t) => t.id).sort()).toEqual([...fromStart].sort());
     // 223 Two looks each, and two more (C and D) for each shop type that has them.
-    expect(houseLooks()).toHaveLength(STUDIO_DEMO_TYPES.reduce((n, demo) => n + signatureLooksOf(demo).length, 0));
+    expect(houseTemplates().filter((t) => t.look)).toHaveLength(STUDIO_DEMO_TYPES.reduce((n, demo) => n + signatureLooksOf(demo).length, 0));
     // Every one makes a design that passes the page checker: none is left out.
-    expect(houseVersions().map((v) => `${v.demo}:${v.look}`)).toEqual(houseLooks().map((l) => `${l.demo}:${l.look}`));
+    expect(houseVersions().map((v) => v.id)).toEqual(houseTemplates().map((t) => t.id));
   });
 
-  it("makes the same design each time, a version id of its own per look, and one id per template", () => {
-    for (const { demo, look } of houseLooks()) {
-      expect(JSON.stringify(houseDesign(demo, look, appUrl()))).toBe(JSON.stringify(houseDesign(demo, look, appUrl())));
+  it("makes the same design each time, a version id of its own per template, and one id per template", () => {
+    for (const t of houseTemplates()) {
+      expect(JSON.stringify(houseDesign(t, appUrl()))).toBe(JSON.stringify(houseDesign(t, appUrl())));
     }
     const versions = houseVersions();
     expect(new Set(versions.map((v) => v.versionId)).size).toBe(versions.length);
     expect(new Set(versions.map((v) => v.templateId)).size).toBe(versions.length);
     expect(new Set(versions.map((v) => v.slug)).size).toBe(versions.length);
     for (const v of versions) {
-      expect(houseLookOf(v.templateId)).toEqual({ demo: v.demo, look: v.look });
+      expect(houseTemplateOf(v.templateId)).toEqual({ id: v.id, demo: v.demo, look: v.look });
       expect(v.slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
       // Its cover is its home, in the demo's three languages.
       expect(v.file.pages[0]!.slug).toBe("home");
@@ -118,7 +121,7 @@ describe("190 every Studio demo look, made in code", () => {
       expect(v.file.look?.screens?.sign_in).toBeTruthy();
     }
     // A designer's template is none of them.
-    expect(houseLookOf("00000000-0000-4000-8000-000000000000")).toBeNull();
+    expect(houseTemplateOf("00000000-0000-4000-8000-000000000000")).toBeNull();
   });
 
   it("has its title, short line and description in English, Arabic and Turkish, in the market's limits", () => {
@@ -129,7 +132,7 @@ describe("190 every Studio demo look, made in code", () => {
         const text = v.texts[lang]!;
         expect(text.title.length, `${v.templateId} ${lang}`).toBeLessThanOrEqual(TEMPLATE_LIMITS.title);
         expect(text.short.length).toBeLessThanOrEqual(TEMPLATE_LIMITS.short);
-        expect(text.title.startsWith(`${DEMO_BRANDS[v.demo].appName} · `)).toBe(true);
+        expect(text.title.startsWith(`${houseAppName(v)} · `), text.title).toBe(true);
         expect(`${text.title} ${text.short} ${text.description}`).not.toMatch(/\{|\}/);
       }
       // The website's Arabic (Modern Standard Arabic), never the dashboard's Egyptian.
@@ -138,12 +141,12 @@ describe("190 every Studio demo look, made in code", () => {
     }
   });
 
-  it("fits the kinds a new project of which starts from the look", () => {
-    for (const { demo, look } of houseLooks()) {
-      const kinds = houseKinds(demo, look);
-      expect(kinds).toContain(demoKind(demo).id);
+  it("fits the kinds a new project of which starts from it", () => {
+    for (const t of houseTemplates()) {
+      const kinds = houseKinds(t);
+      expect(kinds).toContain(demoKind(t.demo).id);
       expect(kinds.length).toBeLessThanOrEqual(3);
-      const engine = kindsForEngine(demoKind(demo).engine).map((k) => k.id);
+      const engine = kindsForEngine(demoKind(t.demo).engine).map((k) => k.id);
       expect(kinds.every((k) => engine.includes(k))).toBe(true);
     }
   });
@@ -158,16 +161,16 @@ describe("190 seeded on read, by Yallapp, free", () => {
     expect((await store.listClients({ filter: "all", now: NOW })).length).toBe(clients);
   });
 
-  it("lists every look as a published, free template by Yallapp, on the demo account, with its cover, languages and kinds", async () => {
+  it("lists every one as a published, free template by Yallapp, on the demo account, with its cover, languages and kinds", async () => {
     const demo = await demoAccount();
     const clients = (await store.listClients({ filter: "all", now: NOW })).length;
-    expect(await house()).toBe(houseLooks().length);
+    expect(await house()).toBe(houseTemplates().length);
     // No new account: Yallapp's designer profile is on the demo account.
     expect((await store.listClients({ filter: "all", now: NOW })).length).toBe(clients);
     const designer = (await store.getTemplateDesigner(HOUSE_DESIGNER_ID))!;
     expect(designer).toMatchObject({ clientId: demo, name: "Yallapp", slug: "yallapp", status: "active", bio: null });
     const templates = await store.listMarketTemplates({ ids: houseIds() });
-    expect(templates).toHaveLength(houseLooks().length);
+    expect(templates).toHaveLength(houseTemplates().length);
     for (const t of templates) {
       const v = houseVersions().find((x) => x.templateId === t.id)!;
       expect(t).toMatchObject({ designerId: HOUSE_DESIGNER_ID, clientId: demo, sourceAppId: null, status: "published", free: true, plans: [], kinds: v.kinds, texts: v.texts, slug: v.slug, currentVersionId: v.versionId, reviewVersionId: null, submittedAt: null, publishedAt: null });
@@ -182,9 +185,9 @@ describe("190 seeded on read, by Yallapp, free", () => {
     }
 
     const catalog = await marketCatalog(store, "ar", NOW, blobs);
-    expect(catalog.cards).toHaveLength(houseLooks().length);
-    expect(catalog.designers).toEqual([expect.objectContaining({ id: HOUSE_DESIGNER_ID, name: "Yallapp", templates: houseLooks().length })]);
-    const card = catalog.cards.find((c) => c.id === houseTemplateId("food", "a"))!;
+    expect(catalog.cards).toHaveLength(houseTemplates().length);
+    expect(catalog.designers).toEqual([expect.objectContaining({ id: HOUSE_DESIGNER_ID, name: "Yallapp", templates: houseTemplates().length })]);
+    const card = catalog.cards.find((c) => c.id === lookId("food", "a"))!;
     expect(card).toMatchObject({ title: `Sofra Eats · قائمة بأسلوب المجلات`, free: true, price: { kind: "free" }, designer: { name: "Yallapp" }, kinds: [expect.objectContaining({ id: "food" })] });
     expect(card.cover).toMatchObject({ lang: "ar", defaultLang: "en" });
   });
@@ -195,10 +198,10 @@ describe("190 seeded on read, by Yallapp, free", () => {
     const shown = (params: Record<string, string>) => filterCards(cards, readMarketQuery(params)).map((c) => c.id);
     expect(shown({ price: "free" }).sort()).toEqual(houseIds().sort());
     expect(shown({ price: "paid" })).toEqual([]);
-    expect(shown({ kind: "taxi" }).sort()).toEqual([houseTemplateId("taxi", "a"), houseTemplateId("taxi", "b")].sort());
-    expect(shown({ kind: "store" })).toEqual(expect.arrayContaining([houseTemplateId("flowers", "a"), houseTemplateId("flowers", "b")]));
+    expect(shown({ kind: "taxi" }).sort()).toEqual([lookId("taxi", "a"), lookId("taxi", "b")].sort());
+    expect(shown({ kind: "store" })).toEqual(expect.arrayContaining([lookId("flowers", "a"), lookId("flowers", "b")]));
     expect(shown({ q: "yallapp" })).toHaveLength(houseIds().length);
-    expect(shown({ q: "Leqaa" }).sort()).toEqual([houseTemplateId("flowers", "a"), houseTemplateId("flowers", "b")].sort());
+    expect(shown({ q: "Leqaa" }).sort()).toEqual([lookId("flowers", "a"), lookId("flowers", "b")].sort());
     // Free: no plan to buy.
     for (const t of await store.listMarketTemplates({ ids: houseIds() })) expect(offeredPlans(t)).toEqual([]);
   });
@@ -226,7 +229,7 @@ describe("190 seeded on read, by Yallapp, free", () => {
   it("puts back what the code says: its texts, kinds, price and status; a demo changed in code is a new version buyers get", async () => {
     await demoAccount();
     await house();
-    const id = houseTemplateId("rides", "b");
+    const id = lookId("rides", "b");
     const code = houseVersions().find((v) => v.templateId === id)!;
     // An older version of the demo, as the code made it before.
     const older = { ...(await store.getMarketTemplateVersion(code.versionId))!, id: "1b8a3c9e-0000-4000-8000-000000000001", number: 1 };
@@ -269,7 +272,7 @@ describe("190 seeded on read, by Yallapp, free", () => {
     expect(await store.getMarketTemplate(theirs.id)).toEqual(theirs);
     expect(await store.getTemplateDesigner(joined.designer.id)).toEqual(joined.designer);
     expect((await store.getTemplateDesigner(HOUSE_DESIGNER_ID))!.slug).toBe(HOUSE_DESIGNER.slugs[1]);
-    expect((await store.getMarketTemplate(houseTemplateId("taxi", "a")))!.slug).toBe(`${taken}-yallapp`);
+    expect((await store.getMarketTemplate(lookId("taxi", "a")))!.slug).toBe(`${taken}-yallapp`);
     expect((await sellerTemplates(store, joined.designer, "en")).map((r) => r.template.id)).toEqual([theirs.id]);
   });
 
@@ -292,7 +295,7 @@ describe("190 seeded on read, by Yallapp, free", () => {
     expect(await reviewQueue(store)).toEqual([]);
     const buyer = await account("Buyer");
     const app = await makeStudioProject(store, { clientId: buyer, name: "Ali Taxi", kind: demoKind("taxi"), source: "catalog", template: BLANK, words: appWords("en", "Ali Taxi"), lang: "en", languages: LANGS }, NOW);
-    const template = (await store.getMarketTemplate(houseTemplateId("taxi", "b")))!;
+    const template = (await store.getMarketTemplate(lookId("taxi", "b")))!;
     expect(await applyTemplate(deps(), { clientId: buyer, apps: [app], appId: app.id, template, by: "b@house.test", plan: null })).toMatchObject({ ok: true, licence: { plan: "free", endsAt: null } });
     expect(await store.listTemplateOrders({ designerId: HOUSE_DESIGNER_ID })).toEqual([]);
     expect(await store.listDesignerLedger({ designerId: HOUSE_DESIGNER_ID })).toEqual([]);
@@ -320,21 +323,22 @@ function comparable(layout: LayoutContent): { pages: Map<string, unknown>; tabs:
   };
 }
 
-const LOOK_KEYS = ["template", "font", "font_family", "arabic_font", "secondary_color", "corners", "cards", "dark_background", "dark_surface"] as const;
+const LOOK_KEYS = ["template", "font", "font_family", "arabic_font", "secondary_color", "corners", "cards", "dark_background", "dark_surface", "light_background", "light_surface", "light_link", "theme_mode"] as const;
 const lookOf = (layout: LayoutContent) => Object.fromEntries(LOOK_KEYS.map((k) => [k, layout.appearance[k] ?? null]));
 
 describe("190 applied, a buyer's project starts as a new project from the demo does", () => {
-  it.each(houseLooks().map((l) => [`${l.demo} ${l.look}`, l] as const))("%s: its pages, tabs, bar, colours, fonts and screens' looks", async (_, { demo, look }) => {
+  it.each(houseTemplates().map((t) => [t.id, t] as const))("%s: its pages, tabs, bar, colours, fonts and screens' looks", async (id, t) => {
     await demoAccount();
     await house();
     const buyer = await account("Buyer");
     const name = "Green Valley";
-    const kind = demoKind(demo);
-    // What /start makes from the demo's look (lib/demo/start.ts), named as the buyer's app.
-    const started = await makeStudioProject(store, { clientId: buyer, name, kind, source: "catalog", template: studioDemoTemplate(demo, look), words: appWords("en", name), lang: "en", languages: LANGS, fromDemo: demo }, NOW);
+    const kind = demoKind(t.demo);
+    // What /start makes from it (lib/demo/start.ts), named as the buyer's app: a template of its own has none of the demo's words and entries.
+    const fromDemo = t.look || isDemoItself(t) ? t.demo : null;
+    const started = await makeStudioProject(store, { clientId: buyer, name, kind, source: "catalog", template: templateInfo(t), words: appWords("en", name), lang: "en", languages: LANGS, fromDemo }, NOW);
     // The buyer's own project of the kind, from a blank page, with the template applied.
     const own = await makeStudioProject(store, { clientId: buyer, name, kind, source: "catalog", template: BLANK, words: appWords("en", name), lang: "en", languages: LANGS }, NOW);
-    const template = (await store.getMarketTemplate(houseTemplateId(demo, look)))!;
+    const template = (await store.getMarketTemplate(houseTemplateId(t)))!;
     expect(templateFits(template, own)).toBe(true);
     const done = await applyTemplate(deps(), { clientId: buyer, apps: [started, own], appId: own.id, template, by: "buyer@house.test", plan: null });
     expect(done, done.ok ? "" : `${done.message} ${(done.errors ?? []).join(" ")}`).toMatchObject({ ok: true, licence: { plan: "free" } });
@@ -344,7 +348,7 @@ describe("190 applied, a buyer's project starts as a new project from the demo d
     const a = comparable(want);
     const b = comparable(got);
     // Every page the new project has, the same (the buyer's own other pages stay theirs).
-    for (const [key, page] of a.pages) expect(b.pages.get(key), `${demo} ${look}: ${key}`).toEqual(page);
+    for (const [key, page] of a.pages) expect(b.pages.get(key), `${id}: ${key}`).toEqual(page);
     expect(b.tabs).toEqual(a.tabs);
     expect(got.tab_bar).toEqual(want.tab_bar);
     expect(got.languages).toEqual(want.languages);
@@ -355,7 +359,7 @@ describe("190 applied, a buyer's project starts as a new project from the demo d
     // The screens' looks as the app reads them (the checker keeps a menu's accent only for the night header, which alone shows it).
     expect(after.hostedSettings?.studioScreens).toEqual(parseStudioScreens(reference.hostedSettings?.studioScreens).screens);
     // Its texts name the buyer's app where the demo writes the app's name.
-    if (houseVersions().find((v) => v.templateId === template.id)!.text.includes(`Welcome to ${DEMO_BRANDS[demo].appName}`)) expect(JSON.stringify(got.pages)).toContain(`Welcome to ${name}`);
+    if (houseVersions().find((v) => v.templateId === template.id)!.text.includes(`Welcome to ${houseAppName(t)}`)) expect(JSON.stringify(got.pages)).toContain(`Welcome to ${name}`);
 
     // And back to the design it had before.
     expect(await restorePrevious(deps(), { clientId: buyer, apps: [started, own], applicationId: done.ok ? done.application.id : "", by: "buyer@house.test", plan: null })).toEqual({ ok: true });

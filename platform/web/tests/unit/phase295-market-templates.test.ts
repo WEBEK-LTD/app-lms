@@ -1,0 +1,282 @@
+import { createHash } from "node:crypto";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { messagesFor } from "@/i18n";
+import { registerClient } from "@/lib/auth/accounts";
+import type { BlobStore } from "@/lib/blobs";
+import { MemoryStore } from "@/lib/data/memory";
+import type { App } from "@/lib/data/types";
+import { demoKind, STUDIO_DEMO_TYPES } from "@/lib/demo/constants";
+import { isDemoItself, offeredOnStart, startTemplates, templateInfo } from "@/lib/demo/start-templates";
+import { loadLayout } from "@/lib/pages/layout";
+import { clearPlatformSettingsCache } from "@/lib/settings/platform";
+import { appWords } from "@/lib/studio/app-words";
+import { makeStudioProject } from "@/lib/studio/new-project";
+import { TEMPLATES } from "@/lib/studio/sections";
+import { applyTemplate, restorePrevious, updateToLatest, type MarketDeps } from "@/lib/studio-market/apply";
+import { buyerLicences, filterCards, marketCatalog, readMarketQuery } from "@/lib/studio-market/catalog";
+import { ensureHouseTemplates, HOUSE_DESIGNER, houseAppName, houseKinds, houseTemplateId, houseTemplates, houseTexts, houseVersions, type HouseTemplate } from "@/lib/studio-market/house";
+import { templateFits } from "@/lib/studio-market/kinds";
+import { publicTemplate, publicTemplateSlugs, templateSitemapEntries } from "@/lib/studio-market/public";
+import { TEMPLATE_LANGS } from "@/lib/studio-market/templates";
+
+/**
+ * 295.7 Studio Market and /templates list every template /start shows, from
+ * the same list: the demos' looks, as they were, and those of their own (the
+ * car showroom's five, Majd the demo itself, and Maarad). A template added
+ * to Studio's registry is listed by itself once its words are in i18n/
+ * messages `marketHouse.own` in the three languages; until then these fail.
+ */
+
+const BLOBS = mkdtempSync(join(tmpdir(), "market-templates-"));
+process.env.YALLAPP_BLOBS_DIR = BLOBS;
+afterAll(() => rmSync(BLOBS, { recursive: true, force: true }));
+
+class MemoryBlobs implements BlobStore {
+  files = new Map<string, { data: Buffer; contentType: string }>();
+  async put(key: string, data: Buffer, contentType: string) {
+    this.files.set(key, { data, contentType });
+  }
+  async get(key: string) {
+    return this.files.get(key) ?? null;
+  }
+  async delete(key: string) {
+    this.files.delete(key);
+  }
+}
+
+const NOW = new Date("2026-12-24T10:00:00Z");
+const LATER = new Date("2026-12-25T10:00:00Z");
+const LANGS = { default: "en" as const, available: ["en" as const, "ar" as const, "tr" as const] };
+const BLANK = TEMPLATES.find((t) => t.id === "blank")!;
+const own = houseTemplates().filter((t) => !t.look);
+const template = (id: string): HouseTemplate => houseTemplates().find((t) => t.id === id)!;
+
+let store: MemoryStore;
+let blobs: MemoryBlobs;
+let n = 0;
+const deps = (now = NOW): MarketDeps => ({ store, blobs, now });
+const house = (now = NOW) => ensureHouseTemplates({ store, blobs, now });
+
+beforeEach(() => {
+  store = new MemoryStore();
+  blobs = new MemoryBlobs();
+  clearPlatformSettingsCache();
+  vi.spyOn(console, "error").mockImplementation(() => undefined);
+});
+
+async function account(name: string): Promise<string> {
+  n += 1;
+  const { client } = await registerClient(store, { name, email: `${name.toLowerCase().replace(/\W+/g, "-")}-${n}@market-templates.test`, whatsapp: "+905446731942", siteUrl: "", password: null }, NOW);
+  return client.id;
+}
+
+/** The demo account, as Admin › Demo apps makes it, whose designer lists them. */
+async function demoAccount(): Promise<void> {
+  await store.setPlatformSetting("demo", { clientId: await account("Yallapp demos") }, "team@yallapp.test", NOW);
+  clearPlatformSettingsCache();
+}
+
+async function showroom(clientId: string, name: string): Promise<App> {
+  return makeStudioProject(store, { clientId, name, kind: demoKind("car_showroom"), source: "catalog", template: BLANK, words: appWords("en", name), lang: "en", languages: LANGS }, NOW);
+}
+
+const digest = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex").slice(0, 16);
+
+/**
+ * The looks' listings on yallapp.com.tr as they were on 24 December 2026,
+ * before the templates of their own were listed: each demo's ids, addresses,
+ * versions, kinds and words. Rows on the live database and the apps that
+ * have them go by these ids. A demo whose design or words change on purpose
+ * makes a new version (an update for the apps that have it): put its new
+ * line here. The ids and addresses themselves never change.
+ */
+const LOOKS: Record<string, string> = {
+  delivery: "84ab8258fcb12baa",
+  food: "481c5e59d2fb6f6b",
+  marketplace: "7dfc82b71bdae365",
+  rides: "aae8b4faa8812418",
+  taxi: "f6d240278aae23bc",
+  school: "85a11263bcf02625",
+  instructors: "4234c898f3113139",
+  travel: "680dbc35cd799504",
+  premium_academy: "24ba0f8b26b3a613",
+  flowers: "c84d519599a766de",
+  clothes: "a99594cd846d22ef",
+  beauty: "4101d2a32b610e83",
+  kids: "b728fb9873c9602d",
+  toys: "49a99f5cdf86cda7",
+  decor: "c210472438d7fde1",
+  crochet: "f82cd1e36eae171b",
+  furniture: "5782070bea06e1d9",
+  electronics: "caec4092de0f9901",
+  mobiles: "19453602eef8a7bf",
+  computers: "474dc32fcb8b9457",
+};
+/** Their ids alone, in the market's order. */
+const LOOKS_ORDER = "2f79c2dc59a2f0bb";
+
+describe("295.7 the looks' listings stay as they were", () => {
+  it("each look's id, address, version, kinds and words, in the same order and before the templates of their own", () => {
+    const all = houseVersions("https://yallapp.com.tr");
+    const looks = all.filter((v) => v.look);
+    expect(Object.fromEntries(STUDIO_DEMO_TYPES.flatMap((demo) => {
+      const rows = looks.filter((v) => v.demo === demo).map((v) => [v.look, v.templateId, v.slug, v.versionId, v.kinds, v.texts]);
+      return rows.length ? [[demo, digest(rows)]] : [];
+    }))).toEqual(LOOKS);
+    expect(digest(looks.map((v) => v.templateId))).toBe(LOOKS_ORDER);
+    expect(all.slice(0, looks.length)).toEqual(looks);
+  });
+});
+
+describe("295.7 the templates of their own", () => {
+  it("are listed from /start's own list: every template for a whole app that any account may take", () => {
+    expect(houseTemplates().map((t) => t.id).sort()).toEqual(STUDIO_DEMO_TYPES.flatMap((demo) => startTemplates(demo).map((t) => t.id)).sort());
+    expect(houseTemplates().every((t) => offeredOnStart(templateInfo(t)))).toBe(true);
+    expect(own.map((t) => t.id)).toEqual(expect.arrayContaining(["showroom_majd", "showroom_diwan", "showroom_mizan", "showroom_layan", "showroom_raya", "clothes_maarad"]));
+    // Not a client's own (`sites`), nor the premium academy's first one, the same as its demo's look A.
+    const listed = new Set(houseTemplates().map((t) => t.id));
+    for (const t of TEMPLATES.filter((x) => x.sites)) expect(listed.has(t.id), t.id).toBe(false);
+    expect(listed.has("academy_premium")).toBe(false);
+    // None is left off for want of words or a design that fails the checker.
+    expect(houseVersions().map((v) => v.id)).toEqual(houseTemplates().map((t) => t.id));
+  });
+
+  it("have their words in English, Arabic and Turkish (i18n/messages marketHouse.own), and no words are left of a template that is gone", () => {
+    for (const lang of TEMPLATE_LANGS) {
+      const words: Partial<Record<string, { app: string; name: string; text: string }>> = messagesFor(lang).marketHouse.own;
+      expect(Object.keys(words).sort(), lang).toEqual(own.map((t) => t.id).sort());
+      for (const t of own) {
+        expect(words[t.id]!.app, `${lang} ${t.id}`).toBe(houseAppName(t));
+        expect(words[t.id]!.name && words[t.id]!.text, `${lang} ${t.id}`).toBeTruthy();
+      }
+      const titles = houseVersions().map((v) => v.texts[lang]!.title);
+      expect(new Set(titles).size, lang).toBe(titles.length);
+    }
+    // One without words isn't on the market, and doesn't take the others with it.
+    expect(houseTexts({ id: "showroom_new", demo: "car_showroom", look: null })).toBeNull();
+  });
+
+  it("say what they are: the demo itself (Majd), or a template by its own name", () => {
+    expect(own.filter(isDemoItself).map((t) => t.id)).toEqual(["showroom_majd"]);
+    expect(houseTexts(template("showroom_majd"))!.en!.short).toBe("The Majd Motors demo itself: the whole app, free.");
+    expect(houseTexts(template("showroom_raya"))!.en).toMatchObject({ title: "Raya Auto · The bold day", short: "The Raya Auto template: the whole app, free." });
+    expect(houseTexts(template("showroom_raya"))!.en!.description).toContain("what a new project from this template starts with");
+    expect(houseTexts(template("clothes_maarad"))!.tr!.title).toBe("Maarad · Çok butik, tek mağaza");
+  });
+
+  it("never say marketplace, in their words or on their pages (Multi-vendor, متعدد المتاجر, Çok satıcılı)", () => {
+    for (const v of houseVersions().filter((x) => !x.look)) {
+      for (const lang of TEMPLATE_LANGS) expect(Object.values(v.texts[lang]!).join(" "), `${v.id} ${lang}`).not.toMatch(/market ?place|pazar ?yeri|ماركت ?بليس/i);
+      expect(v.text, v.id).not.toMatch(/marketplace|pazaryeri/i);
+    }
+  });
+
+  it("show under their kind: the showroom's under Car showroom, Maarad under Store", () => {
+    for (const t of own) expect(houseKinds(t), t.id).toEqual([t.id === "clothes_maarad" ? "store" : "car_showroom"]);
+  });
+});
+
+describe("295.7 on the market", () => {
+  it("are found as the looks are: the catalogue, its filters and search, the website's page, the sitemap", async () => {
+    await demoAccount();
+    const cards = (await marketCatalog(store, "tr", NOW, blobs)).cards;
+    const shown = (params: Record<string, string>) => filterCards(cards, readMarketQuery(params)).map((c) => c.id).sort();
+    const showrooms = own.filter((t) => t.demo === "car_showroom");
+    expect(shown({ kind: "car_showroom" })).toEqual(showrooms.map((t) => houseTemplateId(t)).sort());
+    expect(shown({ kind: "store" })).toContain(houseTemplateId(template("clothes_maarad")));
+    expect(shown({ price: "free", q: "raya auto" })).toEqual([houseTemplateId(template("showroom_raya"))]);
+    const sitemap = new Set(templateSitemapEntries("https://yallapp.test", await publicTemplateSlugs(store)).map((entry) => entry.url));
+    for (const v of houseVersions().filter((x) => !x.look)) {
+      for (const lang of ["", "/ar", "/tr"]) expect(sitemap.has(`https://yallapp.test${lang}/templates/${v.slug}`), v.slug).toBe(true);
+      expect(await publicTemplate(store, v.slug)).toMatchObject({ template: { id: v.templateId, free: true }, designer: { name: HOUSE_DESIGNER.name }, version: { id: v.versionId } });
+      expect(cards.find((c) => c.id === v.templateId), v.id).toMatchObject({ title: v.texts.tr!.title, price: { kind: "free" }, cover: expect.objectContaining({ lang: "tr" }) });
+    }
+  });
+
+  it("a market with the looks alone, as the live one: each is made once by two readers at once, the looks' rows untouched", async () => {
+    await demoAccount();
+    await house();
+    const ids = own.map((t) => houseTemplateId(t));
+    for (const id of ids) {
+      store["marketVersions"].delete((await store.getMarketTemplate(id))!.currentVersionId!);
+      store["marketTemplates"].delete(id);
+    }
+    const before = await store.listMarketTemplates({ statuses: ["published"] });
+    expect(before).toHaveLength(houseTemplates().length - own.length);
+    const versions = await store.listMarketTemplateVersions(before.map((t) => t.currentVersionId!));
+
+    await Promise.all([house(LATER), house(LATER), marketCatalog(store, "en", LATER, blobs)]);
+    const after = await store.listMarketTemplates({ statuses: ["published"] });
+    expect(after).toHaveLength(houseTemplates().length);
+    expect(after.filter((t) => !ids.includes(t.id))).toEqual(before);
+    expect(await store.listMarketTemplateVersions(versions.map((v) => v.id))).toEqual(versions);
+    for (const v of houseVersions().filter((x) => !x.look)) {
+      expect(await store.getMarketTemplate(v.templateId)).toMatchObject({ slug: v.slug, currentVersionId: v.versionId, texts: v.texts, free: true, plans: [], publishedAt: null });
+      expect([...store["marketVersions"].values()].filter((x) => x.templateId === v.templateId).map((x) => x.id)).toEqual([v.versionId]);
+    }
+    expect(await store.listTemplateDesigners()).toHaveLength(1);
+    expect(await house(LATER)).toBe(0);
+  });
+});
+
+describe("295.7 applied to an app", () => {
+  it("opens as its template opens: Majd by night, Layan as the phone is, the app's own way again after going back", async () => {
+    await demoAccount();
+    await house();
+    const buyer = await account("Buyer");
+    const app = await showroom(buyer, "Nile Cars");
+    const mode = async () => (await loadLayout(store, (await store.getAppById(app.id))!, NOW)).draft.appearance.theme_mode;
+    const before = await mode();
+    const put = async (id: string) => {
+      const listing = (await store.getMarketTemplate(houseTemplateId(template(id))))!;
+      const done = await applyTemplate(deps(), { clientId: buyer, apps: [(await store.getAppById(app.id))!], appId: app.id, template: listing, by: "buyer@market-templates.test", plan: null });
+      expect(done, done.ok ? "" : done.message).toMatchObject({ ok: true, licence: { plan: "free", endsAt: null } });
+      return done.ok ? done.application.id : "";
+    };
+    const majd = await put("showroom_majd");
+    expect(await mode()).toBe("dark");
+    expect(await restorePrevious(deps(), { clientId: buyer, apps: [(await store.getAppById(app.id))!], applicationId: majd, by: "buyer@market-templates.test", plan: null })).toEqual({ ok: true });
+    expect(await mode()).toBe(before);
+    await put("showroom_mizan");
+    expect(await mode()).toBe("dark");
+    await put("showroom_layan");
+    expect(await mode()).toBe("system");
+  });
+
+  it("fits its own kind alone: a showroom's isn't for a store, nor Maarad for a showroom", async () => {
+    await demoAccount();
+    await house();
+    const buyer = await account("Buyer");
+    const cars = await showroom(buyer, "Nile Cars");
+    const shop = await makeStudioProject(store, { clientId: buyer, name: "Dina's Closet", kind: demoKind("clothes"), source: "catalog", template: BLANK, words: appWords("en", "Dina's Closet"), lang: "en", languages: LANGS }, NOW);
+    for (const t of own) {
+      const listing = (await store.getMarketTemplate(houseTemplateId(t)))!;
+      expect(templateFits(listing, cars), t.id).toBe(t.demo === "car_showroom");
+      expect(templateFits(listing, shop), t.id).toBe(t.id === "clothes_maarad");
+    }
+  });
+
+  it("is in My templates with its version, and its next one is an update", async () => {
+    await demoAccount();
+    await house();
+    const code = houseVersions().find((v) => v.id === "showroom_raya")!;
+    // The version this code made before.
+    const older = { ...(await store.getMarketTemplateVersion(code.versionId))!, id: "1b8a3c9e-0000-4000-8000-000000000295", number: 1 };
+    store["marketVersions"].delete(code.versionId);
+    await store.createMarketTemplateVersion(older);
+    await store.updateMarketTemplate(code.templateId, { currentVersionId: older.id }, NOW);
+    const buyer = await account("Buyer");
+    const app = await showroom(buyer, "Nile Cars");
+    expect(await applyTemplate(deps(), { clientId: buyer, apps: [app], appId: app.id, template: (await store.getMarketTemplate(code.templateId))!, by: "buyer@market-templates.test", plan: null })).toMatchObject({ ok: true, licence: { versionId: older.id } });
+    expect((await buyerLicences(store, buyer, [app], "ar", NOW))[0]).toMatchObject({ card: { title: code.texts.ar!.title }, update: false, state: "active" });
+
+    expect(await house(LATER)).toBe(1);
+    const [row] = await buyerLicences(store, buyer, [app], "ar", LATER);
+    expect(row).toMatchObject({ update: true, state: "active", renewable: false });
+    expect(await updateToLatest(deps(LATER), { clientId: buyer, apps: [app], applicationId: row!.application!.id, template: (await store.getMarketTemplate(code.templateId))!, by: "buyer@market-templates.test", plan: null })).toMatchObject({ ok: true });
+    expect((await store.getTemplateLicence(row!.licence.id))!.versionId).toBe(code.versionId);
+  });
+});

@@ -3,7 +3,7 @@ import { demoIdOf, STUDIO_DEMO_TYPES } from "@/lib/demo/constants";
 import { startLooks } from "@/lib/demo/picker";
 import { mainLookOf, mainTemplateOf, signatureDesigns, signatureLooksOf } from "@/lib/studio/demo-designs";
 import { SIGNATURE_LOOKS, signatureTemplateId } from "@/lib/studio/demo-designs/signature";
-import { houseLooks } from "@/lib/studio-market/house";
+import { houseTemplates } from "@/lib/studio-market/house";
 import { SHOP_TYPES, shopTypeOfDesign, shopTypeTemplate } from "@/lib/studio/shop-types";
 import { TEMPLATES } from "@/lib/studio/sections";
 import { LOOK_SHOT_KEYS, lookScreen } from "@/site/look-shots";
@@ -26,7 +26,7 @@ describe("223 the looks' order", () => {
       expect(looks).toEqual(demo === "school" ? ["a", ...order.filter((l) => l !== "a")] : order);
       expect(looks[0] ?? "a").toBe(mainLookOf(demo));
       expect(startLooks(demo)).toEqual(looks);
-      expect(houseLooks().filter((h) => h.demo === demo).map((h) => h.look)).toEqual(looks);
+      expect(houseTemplates().filter((h) => h.demo === demo && h.look).map((h) => h.look)).toEqual(looks);
     }
   });
 

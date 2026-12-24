@@ -5,13 +5,13 @@ import type { BlobStore } from "@/lib/blobs";
 import { createPool, MysqlStore } from "@/lib/data/mysql";
 import { demoClientId } from "@/lib/demo/apps";
 import { clearPlatformSettingsCache } from "@/lib/settings/platform";
-import { ensureHouseTemplates, HOUSE_DESIGNER_ID, houseLooks, houseTemplateId, houseVersions } from "@/lib/studio-market/house";
+import { ensureHouseTemplates, HOUSE_DESIGNER_ID, houseTemplateId, houseTemplates, houseVersions } from "@/lib/studio-market/house";
 import { marketCatalog } from "@/lib/studio-market/catalog";
 import { NOW } from "./helpers";
 
 /**
  * 190 Yallapp's own Studio demos on MySQL or MariaDB: the designer on the
- * demo account (its foreign key), each look's template and version made
+ * demo account (its foreign key), each one's template and version made
  * once even when two servers read the market at once, and a demo changed in
  * code numbered after the last version. Runs only with
  * YALLAPP_TEST_DATABASE_URL (a database with the migrations applied).
@@ -37,7 +37,7 @@ describe.skipIf(!url)("190 Yallapp's own demos on MySQL", () => {
   const otherPool = createPool({ url: url!, ssl: "disabled" });
   const other = new MysqlStore(otherPool);
   const blobs = new MemoryBlobs();
-  const ids = houseLooks().map((l) => houseTemplateId(l.demo, l.look));
+  const ids = houseTemplates().map((t) => houseTemplateId(t));
   let before: string | null = null;
 
   beforeAll(async () => {
@@ -57,7 +57,7 @@ describe.skipIf(!url)("190 Yallapp's own demos on MySQL", () => {
 
   const count = async (sql: string, args: unknown[] = []) => Number(((await pool.query(sql, args))[0] as { n: number }[])[0]!.n);
 
-  it("makes each look once, from two servers at once, on the demo account, with no account made", async () => {
+  it("makes each one once, from two servers at once, on the demo account, with no account made", async () => {
     const { client } = await registerClient(store, { name: "Yallapp demos", email: `demos-${randomUUID().slice(0, 8)}@house.test`, whatsapp: "+905446731942", siteUrl: "", password: null }, NOW);
     await store.setPlatformSetting("demo", { clientId: client.id }, "team@yallapp.test", NOW);
     clearPlatformSettingsCache();

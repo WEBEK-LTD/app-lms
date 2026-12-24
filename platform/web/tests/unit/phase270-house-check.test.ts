@@ -7,7 +7,7 @@ import { ensureHouseTemplates, HOUSE_RECHECK_MS, houseTemplatesReady, houseVersi
 
 /**
  * 270.4 The designers' page and the market were slow (4 s on a fresh answer): every read made
- * Yallapp's 61 own designs and checked them in the database before the page. Now the check waits
+ * Yallapp's own designs and checked them in the database before the page. Now the check waits
  * only on a database that has none of them yet; otherwise it runs after the answer, at most once
  * in ten minutes for each store.
  */
@@ -85,6 +85,28 @@ describe("270.4 Yallapp's own templates, checked out of the page's way", () => {
     vi.setSystemTime(new Date(NOW.getTime() + HOUSE_RECHECK_MS + 1000));
     await houseTemplatesReady(store, blobs, NOW);
     expect(inRequest.later).toHaveLength(2);
+  });
+
+  it("295.7 a market that has the looks and not yet the templates of their own: the read waits for them, once", async () => {
+    await ensureHouseTemplates({ store, blobs, now: NOW });
+    const added = houseVersions().filter((v) => !v.look);
+    for (const v of added) {
+      store["marketVersions"].delete(v.versionId);
+      store["marketTemplates"].delete(v.templateId);
+    }
+    inRequest.on = true;
+    // Two visitors at once: both wait for the one check, and see them all.
+    await Promise.all([houseTemplatesReady(store, blobs, NOW), houseTemplatesReady(store, blobs, NOW)]);
+    expect(added.length).toBeGreaterThan(0);
+    expect(await houseCount()).toBe(houseVersions().length);
+    expect(inRequest.later).toHaveLength(0);
+    // Then as ever: not looked at again for ten minutes, and after the answer.
+    const reads = vi.spyOn(store, "listMarketTemplates");
+    await houseTemplatesReady(store, blobs, NOW);
+    expect(reads).not.toHaveBeenCalled();
+    vi.setSystemTime(new Date(NOW.getTime() + HOUSE_RECHECK_MS + 1000));
+    await houseTemplatesReady(store, blobs, NOW);
+    expect(inRequest.later).toHaveLength(1);
   });
 
   it("270.5 before the demo account is made: nothing is trusted, and they show on the first read after it", async () => {
