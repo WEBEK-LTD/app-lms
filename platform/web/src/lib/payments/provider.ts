@@ -1,10 +1,12 @@
-import type { CatalogCurrency, PaymentProviderId, YallappProviderId } from "../data/types";
+import type { CatalogCurrency, PaymentProviderId, YallappLocalProviderId, YallappProviderId } from "../data/types";
 import { PaymentError } from "./errors";
 import { createFawaterkInvoice, getFawaterkInvoice, checkFawaterkKeys, type FawaterkKeys } from "./fawaterk";
 import { checkIyzicoKeys, initializeCheckoutForm, retrieveCheckoutForm, type IyzicoKeys } from "./iyzico";
 import { checkKashierKeys, createKashierSession, getKashierSessionPayment, type KashierKeys } from "./kashier";
 import { checkPaypalKeys, confirmPaypalOrder, createPaypalOrder, PAYPAL_CURRENCIES, type PaypalKeys } from "./paypal";
 import { checkStripeKeys, createStripeSession, getStripeIntent, getStripeSession, STRIPE_CURRENCIES, type StripeKeys } from "./stripe";
+import { stripeRecurringOf } from "./stripe-subscriptions";
+import { createPaypalSubscription, getPaypalSubscription } from "./paypal-subscriptions";
 
 /**
  * 37 One interface for the card payment providers: iyzico (Turkey), Kashier
@@ -15,13 +17,16 @@ import { checkStripeKeys, createStripeSession, getStripeIntent, getStripeSession
  * is only a trigger. 47 Refunds: refund.ts.
  */
 
-export type { PaymentProviderId, YallappProviderId };
+export type { PaymentProviderId, YallappLocalProviderId, YallappProviderId };
 
 /** Every gateway a client can take payments with (their own account). */
 export const PAYMENT_PROVIDERS: PaymentProviderId[] = ["iyzico", "kashier", "fawaterk", "stripe", "paypal"];
 
-/** 96.1 The gateways Yallapp's own plans can be paid through. */
-export const YALLAPP_PROVIDERS: YallappProviderId[] = ["iyzico", "kashier", "fawaterk"];
+/** 96.1 The gateways Yallapp's own plans can be paid through; 291.3 with Stripe and PayPal, in dollars. */
+export const YALLAPP_PROVIDERS: YallappProviderId[] = ["iyzico", "kashier", "fawaterk", "stripe", "paypal"];
+
+/** 291.3 The local gateways among them: Kashier and Fawaterk (pounds), iyzico. */
+export const YALLAPP_LOCAL_PROVIDERS: YallappLocalProviderId[] = ["iyzico", "kashier", "fawaterk"];
 
 export const PROVIDER_NAME: Record<PaymentProviderId, string> = { iyzico: "iyzico", kashier: "Kashier", fawaterk: "Fawaterk", stripe: "Stripe", paypal: "PayPal" };
 
@@ -49,6 +54,11 @@ export function isPaymentProvider(value: unknown): value is PaymentProviderId {
 /** 96.1 One of the gateways for Yallapp's own plans. */
 export function isYallappProvider(value: unknown): value is YallappProviderId {
   return typeof value === "string" && (YALLAPP_PROVIDERS as string[]).includes(value);
+}
+
+/** 291.3 One of Yallapp's local gateways (the billing setting's `planProvider`). */
+export function isYallappLocalProvider(value: unknown): value is YallappLocalProviderId {
+  return typeof value === "string" && (YALLAPP_LOCAL_PROVIDERS as string[]).includes(value);
 }
 
 export function providerTakes(provider: PaymentProviderId, currency: string): boolean {
@@ -129,6 +139,13 @@ export interface CheckoutRequest {
   pageExpiresAt?: Date | null;
   /** 144 Stripe: its card form inside our payment page (Embedded Checkout) instead of its own page; the other providers ignore it. */
   stripeEmbedded?: boolean;
+  /**
+   * 291.4 Renewed by the gateway each `months` until stopped (Yallapp's own
+   * plans and add-ons): Stripe as a subscription (1 to 36 months); 291.5
+   * PayPal with the billing plan made for it (`paypalPlanId`, 1 or 12
+   * months). The other gateways ignore it: their payment is a single one.
+   */
+  recurring?: { months: number; paypalPlanId?: string | null } | null;
 }
 
 export interface StartedCheckout {
@@ -169,11 +186,22 @@ export async function startCheckout(account: PaymentAccount, request: CheckoutRe
         returnUrl: request.returnUrl,
         expiresAt: request.pageExpiresAt ?? null,
         embedded,
+        // 291.4 A period Stripe renews: Checkout in subscription mode.
+        recurring: request.recurring ? stripeRecurringOf(request.recurring.months) : null,
       },
       { fetcher: options.fetcher, baseUrl: options.urls?.stripe },
     );
     if (embedded && clientSecret) return { url: request.returnUrl, providerRef: sessionId, expiresAt, stripeClientSecret: clientSecret };
     return { url: url!, providerRef: sessionId, expiresAt };
+  }
+  // 291.5 A month or a year PayPal renews: a subscription on the plan made for it, approved on PayPal's page.
+  if (account.provider === "paypal" && request.recurring?.paypalPlanId) {
+    const { subscriptionId, url } = await createPaypalSubscription(
+      account.keys,
+      { planId: request.recurring.paypalPlanId, reference: request.reference, email: request.customer.email || null, returnUrl: request.returnUrl },
+      { fetcher: options.fetcher, baseUrl: options.urls?.paypal },
+    );
+    return { url, providerRef: subscriptionId, expiresAt: null };
   }
   if (account.provider === "paypal") {
     const { orderId, url } = await createPaypalOrder(
@@ -285,7 +313,13 @@ export interface ExpectedPayment {
 }
 
 export type Confirmation =
-  | { paid: true; paymentId: string; transactionIds: string[] }
+  | {
+      paid: true;
+      paymentId: string;
+      transactionIds: string[];
+      /** 291.4 Paid as the first period of a subscription the gateway renews: its ID, and Stripe's customer (for its billing page). */
+      subscription?: { id: string; customer: string | null };
+    }
   /** "unpaid": not (yet) paid; "mismatch": paid, but not this payment (another reference, amount or currency). */
   | { paid: false; reason: "unpaid" | "mismatch" };
 
@@ -316,7 +350,20 @@ export async function confirmCheckout(account: PaymentAccount, expected: Expecte
     const session = await getStripeSession(account.keys, expected.providerRef, { fetcher: options.fetcher, baseUrl: options.urls?.stripe });
     if (!session.paid) return { paid: false, reason: "unpaid" };
     if (session.reference !== expected.reference || session.amountCents !== expected.amountCents || session.currency !== expected.currency) return { paid: false, reason: "mismatch" };
+    // 291.4 A subscription's session: its first invoice is the payment (each renewal's invoice is another one).
+    if (session.subscription) {
+      return { paid: true, paymentId: (session.invoice ?? session.subscription).slice(0, 64), transactionIds: [], subscription: { id: session.subscription, customer: session.customer ?? null } };
+    }
     return { paid: true, paymentId: (session.paymentIntent ?? expected.providerRef).slice(0, 64), transactionIds: [] };
+  }
+  // 291.5 A PayPal subscription (I-…): active, ours, and its first period paid at this amount.
+  if (account.provider === "paypal" && expected.providerRef?.startsWith("I-")) {
+    const subscription = await getPaypalSubscription(account.keys, expected.providerRef, { fetcher: options.fetcher, baseUrl: options.urls?.paypal });
+    if (!subscription || subscription.cyclesCompleted < 1 || subscription.lastPaymentCents === null) return { paid: false, reason: "unpaid" };
+    if (subscription.reference !== expected.reference || subscription.lastPaymentCents !== expected.amountCents || subscription.lastPaymentCurrency !== expected.currency) {
+      return { paid: false, reason: "mismatch" };
+    }
+    return { paid: true, paymentId: subscription.id.slice(0, 64), transactionIds: [], subscription: { id: subscription.id, customer: null } };
   }
   if (account.provider === "paypal") {
     if (!expected.providerRef) return { paid: false, reason: "unpaid" };

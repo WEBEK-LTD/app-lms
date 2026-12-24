@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { and, asc, desc, eq, gt, gte, inArray, isNull, lt, lte, ne, or, sql, type SQL } from "drizzle-orm";
+import { and, asc, desc, eq, gt, gte, inArray, isNotNull, isNull, lt, lte, ne, or, sql, type SQL } from "drizzle-orm";
 import type { MySql2Database } from "drizzle-orm/mysql2";
 import { orderedId, sha256Hex } from "../../crypto/tokens";
 import {
@@ -380,5 +380,14 @@ export class MysqlEngageStore implements EngageStore {
   }
   async setOrderRef(id: string, providerRef: string) {
     await this.db.update(communityCourseOrders).set({ providerRef }).where(eq(communityCourseOrders.id, id));
+  }
+  async listPendingOrders(input: { startedAfter: Date; startedBefore: Date }) {
+    const t = communityCourseOrders;
+    const rows = await this.db
+      .select()
+      .from(t)
+      .where(and(eq(t.status, "pending"), isNotNull(t.providerRef), gte(t.createdAt, input.startedAfter), lte(t.createdAt, input.startedBefore)))
+      .orderBy(asc(t.createdAt), asc(t.id));
+    return rows.map(orderOf);
   }
 }

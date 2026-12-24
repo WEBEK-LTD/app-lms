@@ -310,7 +310,7 @@ Her plan depolama alanı içerir: Starter'da **2 GB**, Growth'ta **20 GB**, Pro'
 
 ## Daha fazla depolama
 
-Medya'da **Daha fazla depolama satın al**'ı seçin ve **+25 GB** veya **+100 GB** gibi bir paket seçin. Plan döneminizde kalan her ay için bir aylık fiyatı kartla ödersiniz ve paket, plan döneminiz bitene kadar geçerlidir. Planınızı kartla yenilediğinizde, ödeme sayfası paketlerinizi de birlikte yenilemeyi önerir. Başka bir yolla mı ödüyorsunuz? Bize WhatsApp'tan yazın, paketi biz ekleriz.
+Medya'da **Daha fazla depolama satın al**'ı seçin ve **+25 GB** veya **+100 GB** gibi bir paket seçin. Plan döneminizde kalan her ay için bir aylık fiyatı kartla ödersiniz ve paket, plan döneminiz bitene kadar geçerlidir. Planınızı kartla yenilediğinizde, ödeme sayfası paketlerinizi de birlikte yenilemeyi önerir; kendiliğinden yenilenen bir plan da bu paketleri her dönem kendisiyle birlikte yeniler. Planınız kendiliğinden yenilenirken satın aldığınız bir paket bu yenilemeye dahil değildir: mevcut dönemle biter, o zaman yeniden satın alırsınız. Başka bir yolla mı ödüyorsunuz? Bize WhatsApp'tan yazın, paketi biz ekleriz.
 
 Dosyalarınız depolama alanınızdan fazla yer kaplarken bir paket sona ererse hiçbir şey silinmez ve her şey oynatılmaya devam eder, ancak yeni yüklemeler siz dosya silene veya alan ekleyene kadar bekler. Bunu size e-postayla ve panelinizde bildiririz.
 `,

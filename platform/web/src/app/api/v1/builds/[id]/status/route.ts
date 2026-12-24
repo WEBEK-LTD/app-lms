@@ -5,7 +5,7 @@ import { notifyBuildFinished } from "@/lib/builds/notify";
 import { errorResponse, json, readJson } from "@/lib/http";
 import { authorizePipeline } from "@/lib/pipeline-auth";
 import { noteMilestones } from "@/lib/milestones/record";
-import { notePlayRelease } from "@/lib/publishing/service";
+import { notePlayRelease, notePlayUpload } from "@/lib/publishing/service";
 import { teamMail } from "@/lib/watch/env";
 import { alertNoMac } from "@/lib/watch/watch";
 
@@ -35,7 +35,14 @@ export async function POST(request: Request, { params }: RouteContext<"/api/v1/b
   if (parsed.data.play) await notePlayRelease(store, result.build, new Date()).catch((error: unknown) => console.error("[publishing] play draft notice", error instanceof Error ? error.message : String(error)));
   // Finished just now: the client is emailed, and the team too when it failed.
   const finished = result.build.status !== build.status && (result.build.status === "ready" || result.build.status === "failed");
-  if (finished) await notifyBuildFinished(store, result.build).catch(() => undefined);
+  if (finished) {
+    // 283.11 An app our team publishes, and its new version isn't on Google Play: the team is told to upload it, and the client that it does.
+    const told = await notePlayUpload(store, result.build, new Date()).catch((error: unknown) => {
+      console.error("[publishing] play upload notice", error instanceof Error ? error.message : String(error));
+      return result.build;
+    });
+    await notifyBuildFinished(store, told).catch(() => undefined);
+  }
   // 151 GitHub had no Mac for the iOS job: the team's one alert for this build (never built again by itself).
   if (finished) await alertNoMac(store, result.build, new Date(), teamMail).catch(() => undefined);
   // 78 The first build, the first that worked, the first upload to a store.

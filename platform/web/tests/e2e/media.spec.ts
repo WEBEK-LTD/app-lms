@@ -74,7 +74,7 @@ test.afterAll(async () => {
   await admin.goto("/admin/plans?family=packs");
   const packs = admin.getByRole("form", { name: "Storage packs" });
   await packs.getByLabel("Monthly price in EGP").first().fill("");
-  await packs.getByLabel("Monthly price in USD (optional)").first().fill("");
+  await packs.getByLabel("Monthly price in USD").first().fill("");
   await packs.getByRole("button", { name: "Save storage packs" }).click();
   await expect(packs.getByText("Storage packs saved.")).toBeVisible();
   await admin.goto("/admin/settings/payments");
@@ -266,13 +266,13 @@ test("the owner buys a storage pack by card, then uploads", async () => {
   await account.getByLabel("Secret key").fill("kashier-media-secret");
   await account.getByRole("button", { name: "Save keys" }).click();
   await expect(account.getByText("Kashier account saved.")).toBeVisible();
-  // 52 A pack's monthly price is set like a plan's: pounds charged, dollars shown outside Egypt.
+  // 52 A pack's monthly price is set like a plan's: 291.1 dollars first, pounds for paying in pounds.
   await admin.goto("/admin/plans?family=packs");
   const packs = admin.getByRole("form", { name: "Storage packs" });
-  await packs.getByLabel("Monthly price in USD (optional)").first().fill("5");
-  await packs.getByRole("button", { name: "Save storage packs" }).click();
-  await expect(packs.getByText("Enter the price in Egyptian pounds too: that's what is charged.")).toBeVisible();
   await packs.getByLabel("Monthly price in EGP").first().fill("250");
+  await packs.getByRole("button", { name: "Save storage packs" }).click();
+  await expect(packs.getByText("Enter the price in US dollars, like 5.")).toBeVisible();
+  await packs.getByLabel("Monthly price in USD").first().fill("5");
   await packs.getByRole("button", { name: "Save storage packs" }).click();
   await expect(packs.getByText("Storage packs saved.")).toBeVisible();
 
@@ -330,7 +330,7 @@ test("renewing the plan by card renews the pack with it", async () => {
   const starter = admin.getByRole("region", { name: "Starter" });
   await starter.getByLabel("A price").check();
   await starter.getByLabel("Price in EGP").fill("1000");
-  await starter.getByLabel("Price in USD (optional)").fill("20");
+  await starter.getByLabel("Price in USD").fill("20");
   await starter.getByLabel("Billed").selectOption("1");
   await starter.getByRole("button", { name: "Save plan" }).click();
   await expect(starter.getByText("Starter saved.")).toBeVisible();

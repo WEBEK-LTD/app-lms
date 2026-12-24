@@ -6,6 +6,7 @@ import { checkContractCodeAction, requestContractCodeAction, signContractAction,
 import { Icon } from "@/components/icon";
 import { btn } from "@/components/ui";
 import type { Lang } from "@/i18n/config";
+import { keepChoice } from "@/lib/keep-choice";
 
 /**
  * 252 The signing page's two steps: confirm the email with a 6-digit code,
@@ -273,6 +274,7 @@ export function SignStep({ token, hash, lang, words, fontFamily }: { token: stri
                 name="how"
                 value={tab.id}
                 checked={method === tab.id}
+                ref={keepChoice}
                 onChange={() => {
                   setMethod(tab.id);
                   setDrawnWith("");

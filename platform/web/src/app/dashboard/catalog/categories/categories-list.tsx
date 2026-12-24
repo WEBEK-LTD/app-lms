@@ -6,6 +6,7 @@ import { deleteCategoryAction, renameCategoryAction, reorderCategoriesAction } f
 import { SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { useDashT } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import { SortableList, SortControls } from "@/components/manage-kit-client";
 import { sameCategoryName } from "@/lib/catalog/category-names";
 
@@ -83,7 +84,7 @@ export function CategoriesList({ categories, restaurant, subs = false }: { categ
               {subs ? (
                 <label className="flex min-w-0 items-center gap-2 text-[13px] font-semibold text-muted">
                   {t("shopTypes.parent")}
-                  <select name="parent" defaultValue={c.parentId ?? ""} disabled={categories.some((o) => o.parentId === c.id)} onChange={(e) => e.currentTarget.form?.requestSubmit()} className="input input-sm min-w-0 flex-1 font-normal" data-category-parent="">
+                  <DefaultSelect name="parent" defaultValue={c.parentId ?? ""} disabled={categories.some((o) => o.parentId === c.id)} onChange={(e) => e.currentTarget.form?.requestSubmit()} className="input input-sm min-w-0 flex-1 font-normal" data-category-parent="">
                     <option value="">{t("shopTypes.parentNone")}</option>
                     {categories
                       .filter((o) => o.id !== c.id && !o.parentId)
@@ -92,7 +93,7 @@ export function CategoriesList({ categories, restaurant, subs = false }: { categ
                           {o.name}
                         </option>
                       ))}
-                  </select>
+                  </DefaultSelect>
                 </label>
               ) : null}
               {/* 175 Its names in the app's other languages, served to customers in theirs. */}

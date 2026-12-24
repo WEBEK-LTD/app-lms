@@ -6,6 +6,7 @@ import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form"
 import { initialFormState } from "@/lib/forms";
 import type { Plan } from "@/lib/plans";
 import type { PeriodKey } from "@/lib/billing/periods";
+import { keepChoice } from "@/lib/keep-choice";
 import { useDashT, useKnownText } from "./dashboard-i18n";
 import { btn } from "./ui";
 import { PeriodChoice } from "./period-choice";
@@ -41,16 +42,33 @@ export interface CardPlan {
   periods?: CardPeriod[];
 }
 
+/**
+ * 291.3 One way to pay the client can choose: card (Stripe) or PayPal in
+ * dollars, or pounds (Kashier, Fawaterk), each with its own plans and
+ * charges; 291.4 the periods it renews on its own.
+ */
+export interface GatewayOption {
+  id: string;
+  label: string;
+  hint: string | null;
+  /** "Stripe", "PayPal", "Kashier": whose secure page the card is entered on. */
+  provider: string;
+  renews: PeriodKey[];
+  plans: CardPlan[];
+  storageRenewal: Partial<Record<string, string>>;
+}
+
 /** Plan choice, billing address and an optional coupon; the card itself is entered on the provider's page (37 iyzico, Kashier, Fawaterk, Stripe or PayPal). */
 export function PlanPaymentForm({
-  plans,
+  plans: plansAll,
   current,
   currentPeriod = null,
   cta,
   appId,
   provider,
-  storageRenewal = {},
+  storageRenewal: storageRenewalAll = {},
   initialCoupon = null,
+  gateways = [],
 }: {
   plans: CardPlan[];
   current: Plan | null;
@@ -65,11 +83,19 @@ export function PlanPaymentForm({
   storageRenewal?: Partial<Record<string, string>>;
   /** 253 A code from the link that opened the page (an occasion's "Get the offer"): filled in and applied at once, checked on the server like a typed one. */
   initialCoupon?: string | null;
+  /** 291.3 The ways to pay the team turned on, the first the default; without them, `plans` with `provider`. */
+  gateways?: GatewayOption[];
 }) {
   const t = useDashT();
   const known = useKnownText();
   const [state, action] = useActionState(payPlanAction, initialFormState);
   const [couponState, couponAction, couponPending] = useActionState(checkCouponAction, {} as CouponState);
+  // 291.3 The way to pay: the one sent last, else the first offered. Its own plans, charges and storage renewal.
+  const [gateway, setGateway] = useState<string>(() => (gateways.some((g) => g.id === state.values?.gateway) ? state.values!.gateway! : (gateways[0]?.id ?? "")));
+  const way = gateways.find((g) => g.id === gateway) ?? null;
+  const plans = way?.plans ?? plansAll;
+  const storageRenewal = way?.storageRenewal ?? storageRenewalAll;
+  const providerName = way?.provider ?? provider;
   const [plan, setPlan] = useState<string>(state.values?.plan || current || plans[plans.length - 1]?.id || "");
   const chosen = plans.find((p) => p.id === plan);
   // 133 The period: the one sent last, else the one asked for, else the plan's main one.
@@ -97,9 +123,11 @@ export function PlanPaymentForm({
   const charge = free ? null : withCoupon ? withCoupon.charge : (periodNow?.charge ?? chosen?.charge);
   const couponError = state.errors?.coupon ?? (couponState.code === undefined ? couponState.error : undefined);
   // Not a form submission: React would empty the address fields afterwards.
-  const applyCoupon = (code = coupon) => {
+  const applyCoupon = (code = coupon, via = gateway) => {
     const data = new FormData();
     data.set("coupon", code);
+    // 291.3 The coupon's prices with the way to pay chosen (dollars or pounds).
+    data.set("gateway", via);
     startTransition(() => couponAction(data));
   };
   // 253 The link's code is applied once, as if the client had pressed Apply.
@@ -118,6 +146,35 @@ export function PlanPaymentForm({
       <input type="hidden" name="plan" value={plan} />
       <input type="hidden" name="period" value={period} />
       <input type="hidden" name="appId" value={appId ?? ""} />
+      <input type="hidden" name="gateway" value={gateway} />
+      {/* 291.3 How to pay, when the team offers more than one way. */}
+      {gateways.length > 1 ? (
+        <fieldset className="m-0 flex flex-col gap-2.5 border-0 p-0">
+          <legend className="mb-1.5 text-sm font-semibold">{t("license.payWith")}</legend>
+          {gateways.map((g) => (
+            <label key={g.id} className={`flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 ${gateway === g.id ? "border-midnight bg-ivory" : "border-line"}`}>
+              <input
+                type="radio"
+                name="gatewayChoice"
+                value={g.id}
+                checked={gateway === g.id}
+                ref={keepChoice}
+                onChange={() => {
+                  setGateway(g.id);
+                  // The same plan and period on the new way when it has them.
+                  if (!g.plans.some((p) => p.id === plan)) setPlan(g.plans[g.plans.length - 1]?.id ?? "");
+                  if (coupon.trim() && couponState.code) applyCoupon(coupon, g.id);
+                }}
+                className="mt-1 h-4 w-4 accent-midnight"
+              />
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="text-[15px] font-bold">{g.label}</span>
+                {g.hint ? <span className="text-[13px] text-muted">{g.hint}</span> : null}
+              </span>
+            </label>
+          ))}
+        </fieldset>
+      ) : null}
       <fieldset className="m-0 flex flex-col gap-2.5 border-0 p-0">
         <legend className="mb-1.5 text-sm font-semibold">{t("license.plan")}</legend>
         {plans.map((p) => {
@@ -132,7 +189,7 @@ export function PlanPaymentForm({
               key={p.id}
               className={`flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 ${plan === p.id ? "border-midnight bg-ivory" : "border-line"}`}
             >
-              <input type="radio" name="planChoice" value={p.id} checked={plan === p.id} onChange={() => choosePlan(p.id)} className="mt-1 h-4 w-4 accent-midnight" />
+              <input type="radio" name="planChoice" value={p.id} checked={plan === p.id} ref={keepChoice} onChange={() => choosePlan(p.id)} className="mt-1 h-4 w-4 accent-midnight" />
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <span className="flex flex-wrap items-baseline justify-between gap-2">
                   <bdi className="text-[15px] font-bold">{p.name}</bdi>
@@ -222,8 +279,12 @@ export function PlanPaymentForm({
       <SubmitButton className="h-11" pendingText={free ? t("license.activating") : t("license.opening")}>
         {free ? t("license.activateCoupon") : cta}
       </SubmitButton>
+      {/* 291.4 Whether this period renews on its own with this way to pay (never with a coupon: its price is for one period). */}
+      {way && !free && period ? (
+        <span className="text-[13px] font-semibold text-ink-2">{way.renews.includes(period as PeriodKey) && !applied?.[key] ? t("license.renewsOwn") : t("license.paidOnce")}</span>
+      ) : null}
       <span className="text-xs leading-normal text-muted">
-        {free ? t("license.couponCovers") : t("license.cardOn", { provider })}
+        {free ? t("license.couponCovers") : t("license.cardOn", { provider: providerName })}
       </span>
     </form>
   );

@@ -7,8 +7,10 @@ import { saveListingAction, saveOfficeAction } from "@/app/actions/listings";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 import { MediaImagesPicker } from "@/components/media-picker";
 import { useDashT } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import { FormActions, FormSection } from "@/components/page-kit";
 import { LISTING_IMAGE_MAX_BYTES, LISTING_IMAGES_MAX } from "@/lib/listings/forms";
 
@@ -61,13 +63,13 @@ function Select({
       <label htmlFor={id} className="text-sm font-semibold">
         {label}
       </label>
-      <select id={id} name={name} defaultValue={defaultValue} className="input" aria-invalid={error ? true : undefined} aria-describedby={describedBy}>
+      <DefaultSelect id={id} name={name} defaultValue={defaultValue} className="input" aria-invalid={error ? true : undefined} aria-describedby={describedBy}>
         {options.map((o) => (
           <option key={o.value} value={o.value}>
             {o.label}
           </option>
         ))}
-      </select>
+      </DefaultSelect>
       {hint ? (
         <span id={`${id}-hint`} className="text-xs text-muted">
           {hint}
@@ -152,6 +154,7 @@ export function ListingForm({
                   name="purposeChoice"
                   value={value}
                   checked={purpose === value}
+                  ref={keepChoice}
                   onChange={() => setPurpose(value)}
                   className="h-4 w-4 accent-midnight"
                 />

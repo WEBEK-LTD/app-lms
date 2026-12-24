@@ -64,7 +64,7 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
   const [account, catalog, gateway, view, payments, plans] = await Promise.all([
     accountYalla(store, client, now),
     yallaCatalog(store),
-    yallappPlanAccount(store, encryptionKey()),
+    yallappPlanAccount(store, encryptionKey(), context.user),
     priceView(store, client),
     store.listPlanPayments({ clientId: client.id, status: "paid", limit: 50 }),
     effectivePlans(store),
@@ -257,7 +257,7 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
           description={renewingEnd && buying.billing !== "once" ? t("yalla.renewText", { date: formatDate(renewingEnd, lang) }) : t(BUY_TEXT[buying.billing])}
         >
           {checkoutOffer ? (
-            <YallaBuyForm item={buying.item} price={formatAmount(checkoutOffer.shown.cents, checkoutOffer.shown.currency)} charge={checkoutOffer.line ? text.k(checkoutOffer.line) : null} provider={gateway ? PROVIDER_NAME[gateway.provider] : "Kashier"} />
+            <YallaBuyForm item={buying.item} price={formatAmount(checkoutOffer.shown.cents, checkoutOffer.shown.currency)} charge={checkoutOffer.line ? text.k(checkoutOffer.line) : null} provider={PROVIDER_NAME[gateway?.provider ?? "stripe"]} />
           ) : (
             <p className="m-0 text-sm text-(--sp-muted)">
               {t("yalla.noPrice")}{" "}

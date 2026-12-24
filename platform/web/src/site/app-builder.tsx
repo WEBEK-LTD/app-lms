@@ -9,7 +9,7 @@ import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
 import { JsonLdScript } from "@/components/json-ld";
 import { MarketingPage, MoreLink, Section, SectionTitle } from "@/components/marketing";
-import { currencyNote } from "@/components/plan-cards";
+import { CurrencyNote, Price } from "@/components/plan-cards";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { periodPrices } from "@/lib/billing/period-prices";
@@ -18,7 +18,8 @@ import { COMPETITORS } from "@/lib/compare";
 import { screenSrc, type AppScreen } from "@/lib/marketing";
 import { screenAltFor } from "@/lib/marketing-lang";
 import { STORY_LINKS } from "@/lib/site-nav";
-import { lifetimeNoteOf, type PlanInfo } from "@/lib/plans";
+import { lifetimeNoteOf, planPriceOf, type PlanInfo } from "@/lib/plans";
+import type { Money } from "@/lib/billing/prices";
 import { faqLd } from "@/lib/seo";
 import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 import { APP_STORES } from "@/lib/stores";
@@ -361,12 +362,15 @@ interface LifetimePlan {
   name: string;
   tagline: string;
   price: string;
+  /** 291.2 The amount, with the team's pounds for it, for the visitor's currency. */
+  money: Money;
+  egp: number | null;
 }
 
 function forLife(plans: PlanInfo[], view: Parameters<typeof periodPrices>[1]): LifetimePlan[] {
   return plans.flatMap((plan) => {
     const life = periodPrices(plan, view).find((p) => p.key === "lifetime");
-    return life ? [{ id: plan.id, name: plan.name, tagline: plan.tagline, price: life.price }] : [];
+    return life ? [{ id: plan.id, name: plan.name, tagline: plan.tagline, price: life.price, money: life.shown, egp: planPriceOf(plan, "lifetime")?.egpCents ?? null }] : [];
   });
 }
 
@@ -463,8 +467,8 @@ export async function LifetimePage({ lang }: { lang: Lang }) {
                         </span>
                       </div>
                       <div className="relative flex flex-col gap-1">
-                        <b className="text-[36px] leading-none font-extrabold tracking-[-1px]" dir="ltr">
-                          {p.price}
+                        <b className="text-[36px] leading-none font-extrabold tracking-[-1px]">
+                          <Price money={p.money} lang={lang} />
                         </b>
                         <span className={`text-[14px] font-semibold ${g.product === "studio" ? "text-night-text" : "text-ink-4"}`}>{w.payOnce}</span>
                       </div>
@@ -479,7 +483,9 @@ export async function LifetimePage({ lang }: { lang: Lang }) {
                 </ul>
               </div>
             ))}
-            <p className="m-0 text-[14px] text-muted">{currencyNote(view, lang)}</p>
+            <div className="text-muted">
+              <CurrencyNote lang={lang} />
+            </div>
           </div>
         ) : (
           <div className="ab-rise flex flex-col items-start gap-4 rounded-[24px] border border-line bg-ivory p-6 sm:p-8" data-lifetime-none="">

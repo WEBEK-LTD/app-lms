@@ -10,12 +10,14 @@ import { MediaImagesPicker } from "@/components/media-picker";
 import { useDashLang, useDashT } from "@/components/dashboard-i18n";
 import { SaveBar, SortableList, useDirtyForm, useLeaveGuard } from "@/components/manage-kit-client";
 import { CopyButton } from "@/components/copy-button";
+import { DefaultSelect } from "@/components/default-select";
 import { parsePrice } from "@/lib/catalog/money";
 import { initialFormState } from "@/lib/forms";
 import { richText } from "@/i18n/rich";
 import { AddonFields, Check, DetailsFields, OptionGroupsEditor, VariantsEditor, type ProductFormValues } from "./forms";
 import { productWords, PRODUCT_LANGS } from "@/lib/catalog/product-langs";
 import type { ProductTranslations } from "@/lib/data/types";
+import { keepChoice } from "@/lib/keep-choice";
 
 /** One card of the editor: its heading, a line about it, and its fields. */
 function Card({ id, icon, title, description, children }: { id: string; icon: IconName; title: string; description?: ReactNode; children: ReactNode }) {
@@ -473,7 +475,7 @@ export function ProductEditor({
               </span>
             </div>
             <label className="flex cursor-pointer items-start gap-3">
-              <input type="checkbox" name="active" checked={active} onChange={(e) => setActive(e.target.checked)} className="mt-1 h-4 w-4 accent-midnight" />
+              <input type="checkbox" name="active" checked={active} ref={keepChoice} onChange={(e) => setActive(e.target.checked)} className="mt-1 h-4 w-4 accent-midnight" />
               <span className="flex flex-col gap-0.5">
                 <span className="text-[15px] font-semibold">{t("shop.show")}</span>
                 <span className="text-[13px] text-muted">{t("shop.showHint")}</span>
@@ -499,14 +501,14 @@ export function ProductEditor({
               <h2 id="p-boutique-title" className="m-0 text-[17px] font-extrabold">
                 {t("boutiques.productBoutique")}
               </h2>
-              <select name="vendorId" defaultValue={product.vendorId != null ? String(product.vendorId) : ""} aria-label={t("boutiques.productBoutique")} aria-describedby="p-boutique-hint" className="input">
+              <DefaultSelect name="vendorId" defaultValue={product.vendorId != null ? String(product.vendorId) : ""} aria-label={t("boutiques.productBoutique")} aria-describedby="p-boutique-hint" className="input">
                 <option value="">{t("boutiques.storeOwn")}</option>
                 {boutiques.map((b) => (
                   <option key={b.id} value={String(b.id)}>
                     {b.name}
                   </option>
                 ))}
-              </select>
+              </DefaultSelect>
               <span id="p-boutique-hint" className="text-[13px] text-muted">
                 {t("boutiques.productBoutiqueHint")}
               </span>

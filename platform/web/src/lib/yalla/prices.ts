@@ -1,4 +1,4 @@
-import { offerFor, type DisplayCurrency, type Offer, type YallappPrice } from "../billing/prices";
+import { chargeCurrencyFor, offerFor, type DisplayCurrency, type Offer, type YallappPrice } from "../billing/prices";
 import type { PaymentProviderId } from "../data/types";
 import type { PeriodMonths } from "../billing/periods";
 import type { YallaBilling, YallaItem, YallaItemPrice, YallaProduct, YallaProductsSetting } from "./types";
@@ -83,9 +83,9 @@ export function discounted(cents: number, percent: number): number {
 }
 
 /**
- * As a Yallapp price (pounds charged, dollars shown), after the discount:
- * the team's pounds, else the dollars at `egpPerUsd`; null when neither
- * can be charged (no pounds set and no rate).
+ * As a Yallapp price (its dollars and its pounds), after the discount: the
+ * pounds are the team's, else the dollars at `egpPerUsd`; null when there
+ * are none (no pounds set and no rate), so it can't be charged in pounds.
  */
 export function yallaPriceAsYallapp(price: YallaItemPrice, percent: number, egpPerUsd: number | null | undefined): YallappPrice | null {
   const usd = discounted(price.usdCents, percent);
@@ -96,6 +96,11 @@ export function yallaPriceAsYallapp(price: YallaItemPrice, percent: number, egpP
 
 /** What a client sees and pays for an item with Yallapp's gateway; null when it can't be charged right now. */
 export function yallaItemOffer(price: YallaItemPrice, percent: number, display: DisplayCurrency, provider: PaymentProviderId, egpPerUsd: number | null | undefined): Offer | null {
+  // 291.13 Shown and charged in dollars (Stripe, PayPal, iyzico): sold without pounds or a rate.
+  if (display === "USD" && chargeCurrencyFor(provider) === "USD") {
+    const usd = { cents: discounted(price.usdCents, percent), currency: "USD" as const };
+    return { shown: usd, charged: usd, line: null };
+  }
   const yallapp = yallaPriceAsYallapp(price, percent, egpPerUsd);
   return yallapp ? offerFor(yallapp, display, provider, egpPerUsd) : null;
 }

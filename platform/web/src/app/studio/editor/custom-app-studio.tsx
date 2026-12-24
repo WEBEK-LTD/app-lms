@@ -4,6 +4,7 @@ import { useActionState, useCallback, useEffect, useMemo, useRef, useState } fro
 import { Icon } from "@/components/icon";
 import { saveCustomAppLookAction, uploadCustomAppLogoAction } from "@/app/actions/studio-custom-app";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 import { STUDIO_COLORS as C } from "./shared";
 
 /**
@@ -291,7 +292,7 @@ function FieldEditor({ field, value, fallback, errors, words, onChange }: { fiel
     case "toggle":
       return (
         <label className="flex items-center gap-2.5" data-field={field.id}>
-          <input type="checkbox" checked={value === true} onChange={(e) => onChange(e.target.checked)} className="h-5 w-5" />
+          <input type="checkbox" checked={value === true} ref={keepChoice} onChange={(e) => onChange(e.target.checked)} className="h-5 w-5" />
           {label}
         </label>
       );
@@ -323,7 +324,7 @@ function FieldEditor({ field, value, fallback, errors, words, onChange }: { fiel
               return (
                 <li key={row.id} className="flex items-center gap-2 rounded-lg px-3 py-2" style={box} data-section={row.id}>
                   <label className="flex flex-1 items-center gap-2 text-sm">
-                    <input type="checkbox" checked={row.visible} onChange={(e) => onChange(list.map((r) => (r.id === row.id ? { ...r, visible: e.target.checked } : r)))} className="h-4 w-4" />
+                    <input type="checkbox" checked={row.visible} ref={keepChoice} onChange={(e) => onChange(list.map((r) => (r.id === row.id ? { ...r, visible: e.target.checked } : r)))} className="h-4 w-4" />
                     {item?.label ?? row.id}
                   </label>
                   <button type="button" disabled={i === 0} onClick={() => move(i, -1)} aria-label={`${words.moveUp}: ${item?.label ?? row.id}`} className="grid h-8 w-8 place-items-center rounded-full disabled:opacity-30">
@@ -347,7 +348,7 @@ function FieldEditor({ field, value, fallback, errors, words, onChange }: { fiel
           <legend className="mb-1">{label}</legend>
           {field.items.map((item) => (
             <label key={item.id} className="flex items-center gap-2.5 text-sm" data-toggle={item.id}>
-              <input type="checkbox" checked={map[item.id] !== false} onChange={(e) => onChange({ ...map, [item.id]: e.target.checked })} className="h-5 w-5" />
+              <input type="checkbox" checked={map[item.id] !== false} ref={keepChoice} onChange={(e) => onChange({ ...map, [item.id]: e.target.checked })} className="h-5 w-5" />
               {item.label}
             </label>
           ))}

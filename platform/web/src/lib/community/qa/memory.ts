@@ -49,17 +49,17 @@ export class MemoryQaStore implements QaStore {
     this.tags.set(tag.id, tag);
     return { ...tag };
   }
-  async counts() {
-    const questionSections: Record<string, number> = {};
-    const tags: Record<string, number> = {};
-    const tutorialSections: Record<string, number> = {};
-    for (const q of this.questions.values()) {
-      if (q.status !== "published") continue;
-      questionSections[q.sectionId] = (questionSections[q.sectionId] ?? 0) + 1;
-      for (const t of q.tagIds) tags[t] = (tags[t] ?? 0) + 1;
-    }
-    for (const t of this.tutorials.values()) if (t.status === "published") tutorialSections[t.sectionId] = (tutorialSections[t.sectionId] ?? 0) + 1;
-    return { questionSections, tags, tutorialSections };
+  async counts(of: "questionSections" | "tags" | "tutorialSections") {
+    const out: Record<string, number> = {};
+    const questions = [...this.questions.values()].filter((q) => q.status === "published");
+    const ids =
+      of === "tutorialSections" ? [...this.tutorials.values()].filter((t) => t.status === "published").map((t) => t.sectionId) : of === "tags" ? questions.flatMap((q) => q.tagIds) : questions.map((q) => q.sectionId);
+    for (const id of ids) out[id] = (out[id] ?? 0) + 1;
+    return out;
+  }
+  async questionFigures(since: Date) {
+    const shown = [...this.questions.values()].filter((q) => q.status === "published");
+    return { all: shown.length, unanswered: shown.filter((q) => q.answerCount === 0).length, since: shown.filter((q) => q.createdAt >= since).length };
   }
 
   async createQuestion(q: QuestionRecord) {
@@ -107,6 +107,10 @@ export class MemoryQaStore implements QaStore {
     if (f.words?.length) {
       const text = low(`${q.title} ${q.body}`);
       if (!f.words.every((w) => text.includes(w))) return false;
+    }
+    if (f.anyWords) {
+      const text = low(`${q.title} ${q.body}`);
+      if (!f.anyWords.some((w) => text.includes(w))) return false;
     }
     return true;
   }
@@ -164,6 +168,12 @@ export class MemoryQaStore implements QaStore {
   async countAnswers(filter: { authorId: string; statuses?: readonly ContentStatus[]; accepted?: boolean }) {
     const accepted = new Set([...this.questions.values()].map((q) => q.acceptedAnswerId).filter(Boolean));
     return [...this.answers.values()].filter((a) => a.authorId === filter.authorId && (!filter.statuses || filter.statuses.includes(a.status)) && (filter.accepted === undefined || accepted.has(a.id) === filter.accepted)).length;
+  }
+  async acceptedAnswersOf(memberIds: readonly string[]) {
+    const accepted = new Set([...this.questions.values()].map((q) => q.acceptedAnswerId).filter(Boolean));
+    const out: Record<string, number> = {};
+    for (const a of this.answers.values()) if (memberIds.includes(a.authorId) && a.status === "published" && accepted.has(a.id)) out[a.authorId] = (out[a.authorId] ?? 0) + 1;
+    return out;
   }
   async answersBy(authorId: string, limit: number) {
     return [...this.answers.values()]
@@ -249,7 +259,8 @@ export class MemoryQaStore implements QaStore {
       (!f.kind || t.kind === f.kind) &&
       (!f.authorId || t.authorId === f.authorId) &&
       (!f.ids || f.ids.includes(t.id)) &&
-      (!f.words?.length || f.words.every((w) => low(`${t.title} ${t.summary} ${t.body}`).includes(w)))
+      (!f.words?.length || f.words.every((w) => low(`${t.title} ${t.summary} ${t.body}`).includes(w))) &&
+      (!f.anyWords || f.anyWords.some((w) => low(`${t.title} ${t.summary} ${t.body}`).includes(w)))
     );
   }
   async listTutorials(filter: TutorialFilter, page: { offset: number; limit: number }) {

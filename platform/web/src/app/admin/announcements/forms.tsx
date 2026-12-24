@@ -2,10 +2,12 @@
 
 import { useActionState, useState } from "react";
 import { createAnnouncementAction, updateAnnouncementAction } from "@/app/actions/admin-announcements";
+import { DefaultSelect } from "@/components/default-select";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { Markdown } from "@/components/markdown";
 import type { AnnouncementFormValues } from "@/lib/announcements";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 
 interface Option {
   id: string;
@@ -153,7 +155,7 @@ export function AnnouncementForm({
         {audienceKinds.map((kind) => (
           <div key={kind.id} className="flex flex-col gap-2">
             <label className="flex cursor-pointer items-center gap-2 text-[15px]">
-              <input type="radio" name="audience" value={kind.id} checked={audience === kind.id} onChange={() => setAudience(kind.id)} className="h-4 w-4 accent-midnight" />
+              <input type="radio" name="audience" value={kind.id} checked={audience === kind.id} ref={keepChoice} onChange={() => setAudience(kind.id)} className="h-4 w-4 accent-midnight" />
               {kind.label}
             </label>
             {audience === kind.id && kind.id === "plan" ? group("plans", plans) : null}
@@ -169,10 +171,10 @@ export function AnnouncementForm({
           <label htmlFor="f-severity" className="text-sm font-semibold">
             Style
           </label>
-          <select id="f-severity" name="severity" defaultValue={v("severity")} className="input">
+          <DefaultSelect id="f-severity" name="severity" defaultValue={v("severity")} className="input">
             <option value="info">Information</option>
             <option value="warning">Warning</option>
-          </select>
+          </DefaultSelect>
         </div>
         <Field label="Link" name="linkUrl" defaultValue={v("linkUrl")} placeholder="https://… or /pricing" hint="Optional." error={e.linkUrl} className="sm:col-span-2" />
         <Field label="Link text" name="linkLabel" maxLength={60} defaultValue={v("linkLabel")} placeholder="Learn more" error={e.linkLabel} />

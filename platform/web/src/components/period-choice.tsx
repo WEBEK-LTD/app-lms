@@ -1,6 +1,7 @@
 "use client";
 
 import type { PeriodKey } from "@/lib/billing/periods";
+import { keepChoice } from "@/lib/keep-choice";
 import { Icon } from "./icon";
 import { useDashT } from "./dashboard-i18n";
 
@@ -50,7 +51,7 @@ export function PeriodChoice({ name, periods, value, onChange, legend }: { name:
                     : "border-line"
               }`}
             >
-              <input type="radio" name={name} value={p.key} checked={on} onChange={() => onChange(p.key)} className="sr-only" />
+              <input type="radio" name={name} value={p.key} checked={on} ref={keepChoice} onChange={() => onChange(p.key)} className="sr-only" />
               <span className="flex items-center gap-1.5 text-sm font-bold">
                 {lifetime ? <Icon name="diamond" size={16} filled className="text-ember" /> : on ? <Icon name="check_circle" size={16} filled className="text-midnight" /> : null}
                 {t(LABEL_KEY[p.key])}

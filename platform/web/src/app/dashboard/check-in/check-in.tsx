@@ -7,6 +7,7 @@ import { btn } from "@/components/ui";
 import { QrScanner } from "./scanner";
 import type { CheckInOutcome } from "@/lib/events/check-in";
 import { useDashLang, useDashT } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import { formatDate } from "@/i18n/format";
 
 const TONE: Record<CheckInOutcome, "ok" | "stop" | "warn"> = {
@@ -87,14 +88,14 @@ export function CheckIn({ events, timeZone }: { events: { id: number; label: str
           <label htmlFor="f-event" className="text-sm font-semibold">
             {t("events.atTheDoor")}
           </label>
-          <select id="f-event" name="eventId" defaultValue={events[0] ? String(events[0].id) : ""} className="input">
+          <DefaultSelect id="f-event" name="eventId" defaultValue={events[0] ? String(events[0].id) : ""} className="input">
             <option value="">{t("events.anyEvent")}</option>
             {events.map((e) => (
               <option key={e.id} value={e.id}>
                 {e.label}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
           <span className="text-xs text-muted">{t("events.otherRefused")}</span>
         </div>
         <div className="flex flex-col gap-1.5">

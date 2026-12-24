@@ -8,7 +8,6 @@ import {
   agencyPrice,
   cancelAgencySale,
   confirmAgencyTransfer,
-  linkAgencyPayment,
   payExtraFromBalance,
   readAgencyPrices,
   saleMethods,
@@ -167,8 +166,7 @@ describe("92.6 clients pay their agency", () => {
     const plan = (await getPlans(store)).pro;
     const paid = await payPlanFromBalance({ store, agency, client, app, plan, period: "12", actor: boss.email, encryptionKey: KEY, now: days(1) });
     expect(paid.ok).toBe(true);
-    const linked = await linkAgencyPayment(store, paid.ok ? paid.payment : null!, days(1));
-    expect(linked?.id).toBe(sale.id);
+    expect(await store.getAgencySale(sale.id)).toMatchObject({ planPaymentId: paid.ok ? paid.payment.id : null });
     expect(saleState((await store.getAgencySale(sale.id))!)).toBe("started");
     expect((await store.getLicenseForApp(client.id, app.id))?.plan).toBe("pro");
     // The client never sees what its agency paid.

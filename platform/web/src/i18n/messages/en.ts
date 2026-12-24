@@ -241,8 +241,11 @@ export const en = {
     keepYears: "{count, plural, =1{1 year} other{{count} years}}",
     keepForever: "Until the app is deleted",
     keepDays: "{count} days",
-    currencyEgp: "Prices in Egyptian pounds (EGP). Card payments go through Kashier.",
-    currencyUsd: "Prices in US dollars. Card payments go through Kashier and are charged in Egyptian pounds (EGP); your bank converts the amount.",
+    /** 291.2 The visitor's currency: the select, "about" before a converted price, and the line under the select. */
+    currencyLabel: "Currency",
+    currencyAbout: "about",
+    currencyLineUsd: "Charged in US dollars. Stripe can show the amount in your currency at checkout.",
+    currencyLineOther: "About, at today's rate. Charged in US dollars; Stripe can show the amount in your currency at checkout.",
     /** 133 Billing periods and the lifetime offer. */
     periods: "Billing period",
     period1: "Monthly",
@@ -674,7 +677,7 @@ export const en = {
     whenTitle: "How long it takes",
     when: "We delete your account within {days} days of your request and email you when it's done. Until then you can cancel the request from your dashboard. Once deleted, it can't be brought back.",
     plans:
-      "Deleting your account ends your apps' plans. Plans renew only when you pay, so nothing more is charged; payments already made are refunded only as the <refund>Refund policy</refund> says.",
+      "Deleting your account ends your apps' plans. Plans that renew on their own by card or PayPal stop renewing as soon as you ask, so nothing more is charged. Payments already made are refunded only as the <refund>Refund policy</refund> says.",
     courierTitle: "Couriers on Yallapp Courier",
     courierIntro: "For couriers who sign in to the Yallapp Courier app with their mobile number or email.",
     courierApp:

@@ -40,7 +40,7 @@ import type { ListableBlobStore } from "../blobs";
 import { expireUploads } from "../releases/upload";
 import { runStoreGroups, type GroupJobReport } from "../catalog/groups";
 import { boutiquesOn } from "../market/plan";
-import { PAYABLE_HOURS } from "../payments/pending";
+import { PAYABLE_HOURS } from "../payments/payable";
 import { notifyDeps } from "../delivery/flow";
 
 /**
@@ -97,7 +97,7 @@ export interface FrequentReport {
   mail: MailRunReport | null;
   /** 125 Prime: the people whose smart alerts were checked, the alerts pushed and the morning briefs sent. */
   prime: PrimeRunReport;
-  /** 214 The end-of-day summaries: the apps with a phone that wants one, and the phones it went to. */
+  /** 214 The end-of-day summaries: the apps with a phone whose time it is, and the phones it went to. */
   summaries?: SummaryRunReport;
   /** 136 Yallapp's Firebase, when it's set up: apps registered further, and the pool's next project being made. */
   firebase?: { registrations: FirebaseRunReport; projects: ProjectRunReport | null };

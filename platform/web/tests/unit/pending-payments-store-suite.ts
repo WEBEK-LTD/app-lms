@@ -8,7 +8,8 @@ import type { PendingPayment } from "@/lib/data/types";
 /**
  * 80.3 Payments still pending, the same on the memory store and on MySQL or
  * MariaDB (migration 0059): started in the window, with a provider
- * reference, not asked about lately; oldest first; noted when asked.
+ * reference, not asked about lately; noted when asked; 291.12 the ones never
+ * asked about first (oldest first), then the one asked longest ago.
  */
 
 // Far in the past, so other tests' payments (started at their own times) stay out of the window.
@@ -68,6 +69,10 @@ export function pendingPaymentsStoreSuite(store: () => DataStore) {
     expect((await list({ ...window, checkedBefore: at(30) })).map((p) => p.kind)).toEqual(["plan", "order"]);
     // Started outside the window.
     expect(await list({ ...window, startedAfter: at(11) })).toEqual([]);
+    // 291.12 A new one doesn't wait behind the ones asked about before; then the one asked longest ago.
+    const [older, newer] = [await order(40), await order(41)];
+    await s.markPaymentChecked("plan", plan.id, at(35));
+    expect((await list({ ...window, checkedBefore: at(50) })).map((p) => p.record.id)).toEqual([older.id, newer.id, due.id, plan.id]);
     expect((await s.getCatalogOrder(app.id, due.id))?.providerCheckedAt).toEqual(at(30));
   });
 }

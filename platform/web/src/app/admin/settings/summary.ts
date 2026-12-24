@@ -1,7 +1,8 @@
 import "server-only";
 import type { PlatformSetting, PlatformSettingKey } from "@/lib/data/types";
 import { appUrl, blobsMode, buildPipelineToken, dataMode, mediaBaseUrl, mediaMode, otpSenderConfig, smtpConfig, superAdminEmails } from "@/lib/env";
-import { isYallappProvider, PROVIDER_NAME } from "@/lib/payments/provider";
+import { isYallappLocalProvider, PROVIDER_NAME } from "@/lib/payments/provider";
+import { billingMethods } from "@/lib/settings/platform";
 import type { SettingsPageHref } from "./pages";
 import { pixelNames, publicPixels } from "@/lib/ads/pixels";
 
@@ -56,8 +57,11 @@ export interface PageState {
 export function settingsSummary(settings: Map<PlatformSettingKey, PlatformSetting>, firebase: PageState = { now: "Not read.", attention: false }): Record<SettingsPageHref, PageState> {
   const get = <K extends PlatformSettingKey>(key: K) => settings.get(key) as PlatformSetting<K> | undefined;
   const billing = get("billing");
-  const provider = billing && isYallappProvider(billing.value.planProvider) ? billing.value.planProvider : "kashier";
-  const account = get(provider);
+  const provider = billing && isYallappLocalProvider(billing.value.planProvider) ? billing.value.planProvider : "kashier";
+  // 291.3 The ways clients choose from whose account is saved.
+  const offered = billingMethods({ planProvider: provider, methods: billing?.value.methods }).filter((m) => get(m));
+  // 291.12 With test keys, only the accounts listed for it can pay that way.
+  const testing = offered.filter((m) => get(m)!.value.sandbox);
   const smtp = get("smtp");
   const envSmtp = smtpConfig();
   const otp = get("otp");
@@ -68,10 +72,12 @@ export function settingsSummary(settings: Map<PlatformSettingKey, PlatformSettin
   const otpNow = otp ? `${otp.value.kind === "waabek" ? "waabek" : otp.value.kind === "whatsapp" ? "WhatsApp Cloud API" : "Webhook"}, set here` : otpFallback();
   return {
     "/admin/settings/payments": {
-      now: account
-        ? `Plans are paid through ${PROVIDER_NAME[provider]} (${account.value.sandbox ? "test keys" : "live keys"}).`
-        : `${PROVIDER_NAME[provider]} is the gateway for plans, but Yallapp's account isn't set: card payments for plans are off.`,
-      attention: !account,
+      now: !offered.length
+        ? `${PROVIDER_NAME[provider]} is the gateway for plans, but Yallapp's account isn't set: card payments for plans are off.`
+        : testing.length
+          ? `Plans are paid through ${offered.map((m) => PROVIDER_NAME[m]).join(", ")}. ${testing.map((m) => PROVIDER_NAME[m]).join(" and ")} ${testing.length === 1 ? "has" : "have"} test keys: clients can't pay that way.`
+          : `Plans are paid through ${offered.map((m) => PROVIDER_NAME[m]).join(", ")} (live keys).`,
+      attention: !offered.length || testing.length > 0,
     },
     "/admin/settings/email": {
       now: smtp ? `${smtp.value.host}, as ${smtp.value.from}, set here.` : envSmtp ? `${envSmtp.host}, from the Netlify variables.` : "Not set: emails are not sent.",

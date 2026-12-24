@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { addReviewAction, saveReviewsSettingAction } from "@/app/actions/admin-reviews";
+import { DefaultSelect } from "@/components/default-select";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { initialFormState } from "@/lib/forms";
 
@@ -23,14 +24,14 @@ function Select({ name, label, options, value, error, empty }: { name: string; l
       <label htmlFor={id} className="text-sm font-semibold">
         {label}
       </label>
-      <select id={id} name={name} className="input input-sm" defaultValue={value ?? ""} aria-invalid={error ? true : undefined} aria-describedby={error ? `${id}-error` : undefined}>
+      <DefaultSelect id={id} name={name} className="input input-sm" defaultValue={value ?? ""} aria-invalid={error ? true : undefined} aria-describedby={error ? `${id}-error` : undefined}>
         {empty !== undefined ? <option value="">{empty}</option> : null}
         {options.map((o) => (
           <option key={o.value} value={o.value}>
             {o.label}
           </option>
         ))}
-      </select>
+      </DefaultSelect>
       <FieldError id={`${id}-error`} error={error} />
     </div>
   );

@@ -1,7 +1,7 @@
 import type { DataStore } from "../data/store";
 import type { App, PublishingAccount, PublishingAccountsSetting } from "../data/types";
 import { newId } from "../crypto/tokens";
-import { platformSetting } from "../settings/platform";
+import { platformSetting, platformSettings } from "../settings/platform";
 import { closeAlerts, raiseAlert, type TeamMail } from "../watch/alerts";
 
 /**
@@ -146,8 +146,14 @@ export async function moveAppAccount(store: DataStore, appId: string, accountId:
   return true;
 }
 
-/** Where an app's publishing notices go: its account's email and the team email, each once. */
+/**
+ * Where an app's publishing notices go: its account's email and the team
+ * email, each once. As they're saved now: each part of the server keeps its
+ * own copy of the settings for 30 seconds, and a notice sent to an address
+ * the team just replaced is one nobody reads.
+ */
 export async function noticeEmailsFor(deps: AccountDeps, app: Pick<App, "id">): Promise<string[]> {
+  await platformSettings(deps.store, { fresh: true });
   const team = await deps.teamEmail();
   const { email } = await publishingEmailFor(deps, app);
   return [...new Set([email, team].map((e) => e.toLowerCase()))];

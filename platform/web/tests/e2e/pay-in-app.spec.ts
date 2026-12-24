@@ -207,22 +207,25 @@ test("from the app's browser sheet: back to the app from the done, failed, pendi
   await elsewhere.context().close();
 
   // Cancelled by the owner: the closed note leads back too.
+  // In a tab of its own: the paid page above goes back to the app by itself after 600 ms, and would stop this one's loading.
   const second = await payLink(request);
-  await sheet.goto(`${second}/app`);
-  await fillAndPlace(sheet);
-  const secondNumber = /Your order (\S+) is waiting/.exec((await sheet.locator("main").textContent()) ?? "")![1]!;
+  const again = await sheet.context().newPage();
+  await sheet.close();
+  await again.goto(`${second}/app`);
+  await fillAndPlace(again);
+  const secondNumber = /Your order (\S+) is waiting/.exec((await again.locator("main").textContent()) ?? "")![1]!;
   await owner.reload();
   const row = owner.getByRole("region", { name: "Waiting for payment" }).getByRole("listitem").filter({ has: owner.getByRole("button", { name: new RegExp(`^Order ${secondNumber}\\b`) }) });
   await row.getByRole("button", { name: new RegExp(`^Order ${secondNumber}\\b`) }).click();
   await row.getByRole("button", { name: "Cancel order" }).click();
   await expect.poll(async () => (await statusOf(request, second)).state).toBe("closed");
-  await sheet.goto(second);
-  await expect(sheet.getByRole("heading", { name: "Order closed" })).toBeVisible();
-  await expect(backLink(sheet)).toHaveAttribute("href", /&result=closed$/);
+  await again.goto(second);
+  await expect(again.getByRole("heading", { name: "Order closed" })).toBeVisible();
+  await expect(backLink(again)).toHaveAttribute("href", /&result=closed$/);
   // The first payment's cookie is kept to its own pages: this one has its own.
-  const paths = (await sheet.context().cookies()).filter((c) => c.name === "yallapp_app_pay").map((c) => c.path);
+  const paths = (await again.context().cookies()).filter((c) => c.name === "yallapp_app_pay").map((c) => c.path);
   expect(paths.sort()).toEqual([`/pay/${token}`, `/pay/${new URL(second).pathname.split("/")[2]}`].sort());
-  await sheet.context().close();
+  await again.context().close();
 });
 
 test("/app and /status refuse what isn't a payment link", async ({ request }) => {

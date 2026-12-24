@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { removeAgencyMailAction, removeAgencyWhatsappAction, saveAgencyMailAction, saveAgencyWhatsappAction, testAgencyMailAction, testAgencyWhatsappAction } from "@/app/actions/agency-messaging";
 import { useDashT, useKnownText } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import { Field, FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { kit } from "@/components/studio-page/classes";
@@ -76,23 +77,23 @@ export function AgencyMailForms({ saved, allowPlain, disabled, mayRemove }: { sa
             <label htmlFor="f-port" className={label}>
               {t("agency.msgPort")}
             </label>
-            <select id="f-port" name="port" defaultValue={v("port", "465")} className="input" aria-invalid={error("port") ? true : undefined}>
+            <DefaultSelect id="f-port" name="port" defaultValue={v("port", "465")} className="input" aria-invalid={error("port") ? true : undefined}>
               {["465", "587", "2525", "25"].map((port) => (
                 <option key={port} value={port}>
                   {port}
                 </option>
               ))}
-            </select>
+            </DefaultSelect>
           </div>
           <div className="flex min-w-0 flex-col gap-1.5">
             <label htmlFor="f-security" className={label}>
               {t("agency.msgSecurity")}
             </label>
-            <select id="f-security" name="security" defaultValue={v("security", "ssl")} className="input" aria-invalid={error("security") ? true : undefined}>
+            <DefaultSelect id="f-security" name="security" defaultValue={v("security", "ssl")} className="input" aria-invalid={error("security") ? true : undefined}>
               <option value="ssl">SSL/TLS</option>
               <option value="starttls">STARTTLS</option>
               {allowPlain ? <option value="none">{t("agency.msgSecurityNone")}</option> : null}
-            </select>
+            </DefaultSelect>
           </div>
           <Field label={t("agency.msgUsername")} name="username" dir="ltr" autoComplete="off" defaultValue={v("username")} error={error("username")} maxLength={191} required />
           <Field

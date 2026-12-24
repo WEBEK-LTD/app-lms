@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import { savePayoutDetailsAction } from "@/app/actions/designer-money";
 import { useDashT } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import { FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { initialFormState } from "@/lib/forms";
@@ -76,14 +77,14 @@ export function PayoutDetailsForm({ saved, countries, defaultCountry }: { saved:
       <label htmlFor={`pd-${name}`} className="text-sm font-semibold">
         {label}
       </label>
-      <select id={`pd-${name}`} name={name} defaultValue={value} className="input" aria-invalid={e[name] ? true : undefined} aria-describedby={e[name] ? `pd-${name}-error` : undefined}>
+      <DefaultSelect id={`pd-${name}`} name={name} defaultValue={value} className="input" aria-invalid={e[name] ? true : undefined} aria-describedby={e[name] ? `pd-${name}-error` : undefined}>
         <option value="">{t("marketMoney.chooseCountry")}</option>
         {countries.map((c) => (
           <option key={c.code} value={c.code}>
             {c.name}
           </option>
         ))}
-      </select>
+      </DefaultSelect>
       <FieldError id={`pd-${name}-error`} error={e[name]} />
     </div>
   );

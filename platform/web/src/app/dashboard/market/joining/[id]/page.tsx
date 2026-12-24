@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DefaultSelect } from "@/components/default-select";
 import { Icon } from "@/components/icon";
 import { Badge, btn, Notice, PageHeader, Section } from "@/components/ui";
 import { newJoinLinkAction, questionAction, saveJoinFormAction } from "@/app/actions/joining";
@@ -29,13 +30,13 @@ function QuestionFields({ q, t }: { q?: ApplicationField; t: (key: DashKey) => s
       </label>
       <label className={label}>
         {t("market.qKind")}
-        <select name="kind" defaultValue={q?.kind ?? "text"} className="input h-10">
+        <DefaultSelect name="kind" defaultValue={q?.kind ?? "text"} className="input h-10">
           {APPLICATION_FIELD_KINDS.map((k) => (
             <option key={k} value={k}>
               {t(`market.qk_${k}` as DashKey)}
             </option>
           ))}
-        </select>
+        </DefaultSelect>
       </label>
       <label className={`${label} sm:col-span-2`}>
         {t("market.qHelp")}

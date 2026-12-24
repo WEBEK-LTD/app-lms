@@ -11,7 +11,7 @@ import { revealYallaCode } from "@/lib/yalla/codes";
 import { approveConnect, claimYallaGrant, connectPath, GRANT_TTL_MS, parseConnectRequest } from "@/lib/yalla/connect";
 import { checkYallaDownload, YALLA_DOWNLOAD_TTL_SECONDS, yallaDownloadUrl } from "@/lib/yalla/download";
 import { giveYallaYear } from "@/lib/yalla/payment";
-import { days, KEY, NOW, setupClient } from "./helpers";
+import { days, KEY, NOW, paidRow, setupClient } from "./helpers";
 
 /** 251 The security of licences without an app: signed download links, who sees a code, the connect grant, the rate limits. */
 
@@ -54,7 +54,7 @@ function contextOf(client: Client, user: User, licenses: License[] = [], who: Pa
 async function buyer(item: "yalla_lms" | "bundle" = "bundle") {
   const setup = await setupClient({ activate: false });
   state.store = setup.store;
-  await giveYallaYear(setup.store, { clientId: setup.client.id, item, now: NOW, encryptionKey: KEY, payment: { id: "pay-1" } });
+  await giveYallaYear(setup.store, { clientId: setup.client.id, item, now: NOW, encryptionKey: KEY, payment: await paidRow(setup.store, setup.client.id, "pay-1", { purpose: "yalla" }) });
   const code = (await setup.store.getYallaCodeOfClient(setup.client.id))!;
   await setup.store.createRelease({ id: "r-lms", product: "yalla_lms", version: "1.4.2", changelog: "- Fixes", requiresWp: "6.0", requiresPhp: "7.4", testedWp: "6.8", blobKey: "plugin/yalla-lms-1.4.2.zip", size: 3, sha256: "x".repeat(64), published: true, createdAt: NOW });
   state.blobs.set("plugin/yalla-lms-1.4.2.zip", Buffer.from("zip"));

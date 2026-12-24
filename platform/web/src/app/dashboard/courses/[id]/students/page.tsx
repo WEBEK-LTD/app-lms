@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { setStudentCohortAction } from "@/app/actions/courses";
+import { DefaultSelect } from "@/components/default-select";
 import { SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { Badge, btn, formatDate, PageHeader, Section } from "@/components/ui";
@@ -123,14 +124,14 @@ export default async function CourseStudentsPage({ params, searchParams }: PageP
                           <label htmlFor={`f-cohort-${r.userId}`} className="sr-only">
                             {t("lms.cohort")}
                           </label>
-                          <select id={`f-cohort-${r.userId}`} name="cohortId" defaultValue={r.cohortId ? String(r.cohortId) : ""} className="input h-8 py-0 text-xs">
+                          <DefaultSelect id={`f-cohort-${r.userId}`} name="cohortId" defaultValue={r.cohortId ? String(r.cohortId) : ""} className="input h-8 py-0 text-xs">
                             <option value="">{t("lms.noCohort")}</option>
                             {cohorts.map((c) => (
                               <option key={c.id} value={c.id}>
                                 {c.name}
                               </option>
                             ))}
-                          </select>
+                          </DefaultSelect>
                           <SubmitButton variant="secondary" className="h-8 px-2 text-xs">
                             {t("lms.moveToCohort")}
                           </SubmitButton>

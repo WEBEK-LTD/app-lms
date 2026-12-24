@@ -569,7 +569,7 @@ export interface GroupJobReport {
   cancelled: number;
 }
 
-/** How long a group order whose payment started may still be paid by its provider (lib/payments/pending.ts `PAYABLE_HOURS`). */
+/** How long a group order whose payment started may still be paid by its provider (lib/payments/payable.ts `PAYABLE_HOURS`). */
 export type PayableHours = (provider: NonNullable<CatalogOrder["paymentProvider"]>) => number;
 
 /**

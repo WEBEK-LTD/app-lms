@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DefaultSelect } from "@/components/default-select";
 import { Icon } from "@/components/icon";
 import { btn, Notice, PageHeader, Section } from "@/components/ui";
 import { addServiceAreaAction, removeServiceAreaAction, saveCourierTermsAction, saveMarketSettingsAction, setMarketplaceAction } from "@/app/actions/market";
@@ -128,14 +129,14 @@ export default async function MarketSettingsPage({ searchParams }: { searchParam
           <div className="grid gap-3 sm:grid-cols-2">
             <label className={label}>
               {t("market.sGateway")}
-              <select name="gateway" defaultValue={v.gateway} className="input h-10">
+              <DefaultSelect name="gateway" defaultValue={v.gateway} className="input h-10">
                 <option value="">{t("market.sNoGateway")}</option>
                 {MARKET_GATEWAYS.map((g) => (
                   <option key={g} value={g}>
                     {PROVIDER_NAME[g]}
                   </option>
                 ))}
-              </select>
+              </DefaultSelect>
             </label>
             <label className={label}>
               {t("market.sCashMax")}
@@ -198,10 +199,10 @@ export default async function MarketSettingsPage({ searchParams }: { searchParam
           <div className="grid gap-3 sm:grid-cols-2">
             <label className={label}>
               {t("market.sVendorApp")}
-              <select name="vendor_app" defaultValue={v.vendor_app} className="input h-10">
+              <DefaultSelect name="vendor_app" defaultValue={v.vendor_app} className="input h-10">
                 <option value="same">{t("market.sVendorSame")}</option>
                 <option value="bundle">{t("market.sVendorBundle")}</option>
-              </select>
+              </DefaultSelect>
             </label>
             <Toggle name="require_photos" on={v.require_photos} hint={t("market.sRequirePhotosHint")}>
               {t("market.sRequirePhotos")}
@@ -287,10 +288,10 @@ export default async function MarketSettingsPage({ searchParams }: { searchParam
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <label className={label}>
               {t("market.cCustomerFee")}
-              <select name="customer_fee" defaultValue={c.customer_fee} className="input h-10">
+              <DefaultSelect name="customer_fee" defaultValue={c.customer_fee} className="input h-10">
                 <option value="delivery_prices">{t("market.cDeliveryPrices")}</option>
                 <option value="percent">{t("market.cPercent")}</option>
-              </select>
+              </DefaultSelect>
             </label>
             <label className={label}>
               {t("market.cPercentValue")}
@@ -310,12 +311,12 @@ export default async function MarketSettingsPage({ searchParams }: { searchParam
             </label>
             <label className={label}>
               {t("market.cVendorCharge")}
-              <select name="vendor_charge" defaultValue={c.vendor_charge} className="input h-10">
+              <DefaultSelect name="vendor_charge" defaultValue={c.vendor_charge} className="input h-10">
                 <option value="none">{t("market.cNone")}</option>
                 <option value="fixed">{t("market.cFixed")}</option>
                 <option value="percent">{t("market.cVendorPercent")}</option>
                 <option value="per_km">{t("market.cPerKm")}</option>
-              </select>
+              </DefaultSelect>
             </label>
             <label className={label}>
               {t("market.cVendorChargeValue")}

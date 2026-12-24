@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { activateClient } from "@/lib/admin/clients";
-import { agencyBalance, agencyBilling, clientSeesPayment, creditTopUp, ledgerEntry, payPlanFromBalance, readAdjustment, readTopUp, topUpPayment, wholesaleOffer } from "@/lib/agencies/billing";
+import { agencyBalance, agencyBilling, clientSeesPayment, payPlanFromBalance, readAdjustment, readTopUp, wholesaleOffer } from "@/lib/agencies/billing";
+import { creditTopUp, ledgerEntry, topUpPayment } from "@/lib/agencies/ledger";
 import { addAgencyClient } from "@/lib/agencies/service";
 import { wholesaleCents } from "@/lib/agencies/tiers";
 import { newApp } from "@/lib/app/setup";

@@ -6,6 +6,7 @@ import { appLabel } from "@/lib/app/label";
 import { moveWaiting, MOVE_MAX_ATTEMPTS, MOVE_REFUSALS, planMoveRefusal } from "@/lib/apps/move";
 import { can } from "@/lib/admin/permissions";
 import { requireAdmin } from "@/lib/auth/session";
+import { stillRenews } from "@/lib/billing/subscriptions";
 import { getStore } from "@/lib/data";
 import { getPlans } from "@/lib/settings/platform";
 import { accountOf, AccountSearch, AppLine, clientAndApp, DialogBox } from "../app-parts";
@@ -38,6 +39,9 @@ export default async function MovePlanPage({ params, searchParams }: PageProps<"
   const account = (await accountOf(query.to)) ?? { client, user };
   const apps = (await store.listAppsByClient(account.client.id)).filter((a) => a.id !== app.id && !a.movedAt);
   const licensed = new Set((await store.listLicensesByClient(account.client.id)).map((l) => l.appId));
+  // 291.12 What Stripe or PayPal renews on its own (the plan, its add-ons): it goes on for another app of the account, and stops for another account's.
+  const renewing = (await store.listYallappSubscriptions({ appId: app.id, limit: 100 })).filter((s) => s.clientId === client.id && stillRenews(s)).length > 0;
+  const other = account.client.id !== client.id;
   const toApp = typeof query.toApp === "string" ? (apps.find((a) => a.id === query.toApp) ?? null) : null;
   const refusal = toApp ? await planMoveRefusal(store, app, toApp) : null;
   const open = await store.getOpenAppMoveRequest(app.id);
@@ -62,8 +66,13 @@ export default async function MovePlanPage({ params, searchParams }: PageProps<"
               {name(license.plan)}, active until {formatDate(license.expiresAt)}
             </span>
             <span className="text-sm text-muted">
-              {license.nextPlan && license.nextPlanAt ? `Renewal: moves to ${name(license.nextPlan)} on ${formatDate(license.nextPlanAt)}.` : "Renewal: as now, by card or by the team; nothing renews by itself."}{" "}
-              {appLabel(app)} goes back to having no plan, like a new app; the app it goes to gets the same end date and renewal, with the storage packs bought with it. Past invoices stay where they are. A website that had activated the license is released, and the license key is replaced.
+              {license.nextPlan && license.nextPlanAt ? `It moves to ${name(license.nextPlan)} on ${formatDate(license.nextPlanAt)}. ` : ""}
+              {!renewing
+                ? "Renewal: by card or by the team; nothing renews on its own."
+                : other
+                  ? `Stripe or PayPal renews it on its own now: that stops, because ${user.name} pays it. ${account.user.name} pays from the next period on.`
+                  : "Stripe or PayPal renews it on its own, and goes on renewing it for the app it goes to."}{" "}
+              {appLabel(app)} goes back to having no plan, like a new app; the app it goes to gets the same end date, with the add-ons and storage packs bought with it. Past invoices stay where they are. A website that had activated the license is released, and the license key is replaced.
             </span>
           </div>
         ) : (

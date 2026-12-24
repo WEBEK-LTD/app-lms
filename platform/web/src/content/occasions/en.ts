@@ -71,7 +71,7 @@ export const BLACK_FRIDAY_EN: OccasionText = {
   plans: {
     eyebrow: "What you get for less",
     title: "Every plan, {percent}% off",
-    text: "The normal price, struck through, and what you pay with the code, in your currency. These are the prices the payment form charges.",
+    text: "The normal price, struck through, and what you pay with the code. These are the prices the payment form charges, in US dollars.",
     titleOver: "The plans, at today's prices",
     textOver: "The offer is over, so these are the normal prices. Each plan says what it includes.",
     switchLabel: "Kind of plan",
@@ -306,7 +306,7 @@ export const BLACK_FRIDAY_EN: OccasionText = {
       { q: "Can I use it for two apps?", a: "No. Each account can use the code once, whichever app it pays for. Your other apps are paid at their normal price." },
       { q: "How do I use the code?", a: "On your app's Plan page (License & plugin for a WordPress site), choose the plan, enter {code} in the coupon box and select Apply. The price updates before you pay by card." },
       { q: "When does it end?", a: "At 23:59 on {to}, Istanbul time. After that the code is refused and the plans are at their normal price." },
-      { q: "Which currency will I pay in?", a: "Prices show in Egyptian pounds in Egypt and in US dollars everywhere else. The payment page shows the exact amount charged before you pay, and your bank converts it if your card is in another currency." },
+      { q: "Which currency will I pay in?", a: "US dollars. You can choose another currency under the plans to see an approximate price at today's rate; the charge is still in US dollars, and Stripe can show the amount in your currency at checkout." },
       { q: "Can I try my app before I pay?", a: "Yes. Create your account, set your app up and preview it in your browser and on your phone before you choose a plan; a Studio project can be designed and tried first too. A plan is needed to build and publish." },
       { q: "Do I need a website?", a: "No. Your app can take its content from your website, a platform such as Shopify, your own API, or the Yallapp dashboard if you have no website." },
       { q: "How long until my app is in the stores?", a: "Once the setup is complete, a build usually takes 15 to 45 minutes. Google's and Apple's reviews usually take a few days after you submit." },

@@ -9,6 +9,7 @@ import { MemoryStore } from "@/lib/data/memory";
 import type { App, Build } from "@/lib/data/types";
 import { isScheduledCall, jobBudget, rotated } from "@/lib/jobs/budget";
 import { DAILY_LEASE_MS, finished, runDailySteps, type DailyStep } from "@/lib/jobs/daily-steps";
+import { runFrequentJobs } from "@/lib/jobs/frequent";
 import { recordAllMilestones, recordMilestonesFrom } from "@/lib/milestones/record";
 import { runDailyNotices } from "@/lib/notices";
 import { runWatch } from "@/lib/watch/watch";
@@ -214,8 +215,58 @@ describe("274 one read, not one per app or account", () => {
     expect(calls.get("getLicenseForApp")).toBeUndefined();
     expect(calls.get("listClientsByIds")).toBe(1);
     expect(calls.get("listLicenses")).toBe(1);
-    // Each active app's builds are still looked at.
-    expect(calls.get("listBuildsByApp")).toBe(12 * 5);
+    // 274.6 And every app's newest builds: one read, not five an app.
+    expect(calls.get("listNewestBuilds")).toBe(1);
+    expect(calls.get("listBuildsByApp")).toBeUndefined();
+  });
+
+  it("274.6 the frequent job asks as many questions for 12 accounts as for 3", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const run = async (accounts: number) => {
+      const base = new MemoryStore();
+      const apps = await seedAccounts(base, accounts, 1);
+      for (const [i, app] of apps.entries()) await base.updateApp(app.id, { backend: "hosted", connector: { kind: "catalog" } as App["connector"], pushSetup: "yallapp", appType: i % 2 ? "store" : "booking" }, NOW);
+      const { store, calls } = counted(base);
+      await runFrequentJobs({ store, key: KEY, now: NOW, ownerPush: { store, now: NOW, account: null } });
+      // The appointments due are each business's own.
+      calls.delete("listBookingAppointments");
+      return { asked: [...calls].sort(), total: [...calls.values()].reduce((n, x) => n + x, 0) };
+    };
+    const few = await run(3);
+    expect(await run(12)).toEqual(few);
+    expect(few.total).toBeLessThan(60);
+  });
+
+  it("274.6 a build the owner starts while the release builds are looked at is waited for", async () => {
+    const base = new MemoryStore();
+    const [app] = await seedAccounts(base, 1, 1);
+    const build = (over: Partial<Build>): Omit<Build, "number" | "versionCode"> => ({
+      id: randomUUID(),
+      clientId: app!.clientId,
+      appId: app!.id,
+      versionName: "1.0.0",
+      status: "ready",
+      stages: { queued: "done", android: "done", ios: "done", upload_play: "skipped", upload_testflight: "skipped", app_review: "skipped" },
+      config: {} as Build["config"],
+      storeListing: { storeTitle: "", shortDescription: "", fullDescription: "", supportEmail: "", privacyUrl: "" },
+      autoPublish: true,
+      artifacts: [],
+      message: null,
+      logUrl: null,
+      createdAt: NOW,
+      startedAt: null,
+      finishedAt: null,
+      updatedAt: NOW,
+      ...over,
+    });
+    await base.createBuild(build({}));
+    const seen = await base.listNewestBuilds([app!.id], 20);
+    await base.createBuild(build({ status: "queued", versionName: "1.0.1" }));
+    // The grouped read came just before the owner's press.
+    const store = new Proxy(base, { get: (target, prop, receiver) => (prop === "listNewestBuilds" ? async () => seen : Reflect.get(target, prop, receiver)) });
+    const queue = vi.fn(async () => ({ ok: true }));
+    expect(await runAppReleaseBuilds({ store, now: NOW, assetUrl: (id) => id, start: async () => undefined, queue })).toEqual({ queued: 0, waiting: 1, refused: 0 });
+    expect(queue).not.toHaveBeenCalled();
   });
 
   it("the crash watch reads today's totals of every app at once", async () => {

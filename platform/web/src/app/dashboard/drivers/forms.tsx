@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { saveDriverAction } from "@/app/actions/rides";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { useDashT } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import { FormActions } from "@/components/page-kit";
 import { initialFormState } from "@/lib/forms";
 
@@ -44,14 +45,14 @@ export function DriverForm({
           <label htmlFor={`f-type${suffix}`} className="text-sm font-semibold">
             {t("rides.vehicleTypeOf")}
           </label>
-          <select id={`f-type${suffix}`} name="vehicleTypeId" defaultValue={value("vehicleTypeId")} className="input">
+          <DefaultSelect id={`f-type${suffix}`} name="vehicleTypeId" defaultValue={value("vehicleTypeId")} className="input">
             <option value="">{t("rides.noType")}</option>
             {types.map((type) => (
               <option key={type.id} value={type.id}>
                 {type.name}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
           <FieldError id={`f-type${suffix}-error`} error={state.errors?.vehicleTypeId} />
         </div>
         <Field id={`f-car${suffix}`} label={t("rides.carModel")} name="carModel" defaultValue={value("carModel")} maxLength={40} error={state.errors?.carModel} />

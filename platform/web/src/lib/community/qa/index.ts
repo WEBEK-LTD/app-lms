@@ -20,6 +20,7 @@ export {
   listTags,
   listQuestions,
   getQuestion,
+  countView,
   similarQuestions,
   askQuestion,
   editQuestion,

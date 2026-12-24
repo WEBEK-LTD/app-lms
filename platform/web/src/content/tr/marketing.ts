@@ -1775,11 +1775,11 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           q: "Nasıl öderim?",
-          a: "Fiyat gösterildiğinde panelinizden kartla ya da doğrudan WhatsApp'tan ekibimizle ayarlayarak. Ödeme onaylanır onaylanmaz hesabınızı etkinleştiririz.",
+          a: "Fiyat gösterildiğinde panelinizden: ABD doları olarak Stripe üzerinden kartla veya PayPal ile. Ödemeyi WhatsApp'tan ekibimizle de ayarlayabilirsiniz. Ödeme onaylanır onaylanmaz hesabınızı etkinleştiririz.",
         },
         {
           q: "Fiyatlar hangi para biriminde?",
-          a: "Mısır'da Mısır lirası, diğer her yerde ABD doları. Kartla ödemeler Kashier üzerinden yapılır ve nerede olursanız olun Mısır lirası olarak tahsil edilir: ödeme sayfası ödemeden önce tam tutarı lira olarak gösterir, bankanız da kendi kuruyla dönüştürür.",
+          a: "ABD doları. Günün kuruyla yaklaşık fiyatı görmek için fiyatlar sayfasında başka bir para birimi seçebilirsiniz; tahsilat yine ABD doları olarak yapılır ve Stripe ödeme sırasında tutarı kendi para biriminizde gösterebilir.",
         },
         {
           q: "Kuponlarınız var mı?",
@@ -1787,7 +1787,7 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           q: "Paketim bittiğinde ne olur?",
-          a: "Panelinizden yenileyin. Her ödeme süresini mevcut paketinizin sonuna ekler; böylece hiçbir gün kaybolmaz. Paket yenilenmezse lisans pasif olur ve yeni derlemeler durur.",
+          a: "Kartla ya da PayPal ile aylık veya yıllık ödenen bir paket, siz panelinizden yenilemeyi durdurana kadar her dönem kendiliğinden yenilenir; durdurduğunuzda ödediğiniz sürenin sonuna kadar devam eder. Diğer paketleri panelinizden yenileyin: her ödeme süresini mevcut paketinizin sonuna ekler; böylece hiçbir gün kaybolmaz. Paket yenilenmezse lisans pasif olur ve yeni derlemeler durur.",
         },
         {
           q: "Kendi videolarımı ve görsellerimi yükleyebilir miyim?",
@@ -1795,7 +1795,7 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           q: "İptal edebilir miyim?",
-          a: "Hesabınız etkinleştirildikten sonraki 3 gün içinde iptal ederek tam iade alabilirsiniz. Bankanıza bağlı olarak iadeler 5 ila 14 iş günü sürer. [İade politikamıza](/refund) bakın.",
+          a: "Paketinizin yenilenmesini istediğiniz zaman panelinizden durdurabilirsiniz; ödediğiniz sürenin sonuna kadar devam eder. Hesabınız etkinleştirildikten sonraki 3 gün içinde iptal ederek tam iade alabilirsiniz. Bankanıza bağlı olarak iadeler 5 ila 14 iş günü sürer. [İade politikamıza](/refund) bakın.",
         },
       ],
     },

@@ -39,6 +39,7 @@ import { FontPicker } from "@/components/font-picker";
 import type { AppType, AppVertical, AutoScreenshots, AutoShot, ShotDevice, ShotScreen, SignInMethod } from "@/lib/data/types";
 import { codeDeliveryText, emailOffWarning } from "@/lib/hosted/sign-in-methods";
 import { initialFormState, type FormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 import type { Appearance, LayoutContent } from "@/lib/pages/types";
 import { richText } from "@/i18n/rich";
 import { DesignThumb } from "../pages/preview";
@@ -261,6 +262,7 @@ function PlatformFields({
                 name="platformChoice"
                 value={p.id}
                 checked={platform.id === p.id}
+                ref={keepChoice}
                 onChange={() => setSelected(p.id)}
                 className="h-4 w-4 accent-midnight"
               />
@@ -438,6 +440,7 @@ export function WebsiteStep({
                 name="backendChoice"
                 value={b.id}
                 checked={choice === b.id}
+                ref={keepChoice}
                 onChange={() => setChoice(b.id)}
                 className="mt-1 h-4 w-4 accent-midnight"
               />
@@ -934,6 +937,7 @@ export function BrandingStep({
                       name="designChoice"
                       value={d.id}
                       checked={checked}
+                      ref={keepChoice}
                       onChange={() => chooseDesign(d.id)}
                       className="m-0 h-[18px] w-[18px] flex-none accent-midnight"
                     />
@@ -946,7 +950,7 @@ export function BrandingStep({
           </div>
           {again ? (
             <label className="flex cursor-pointer items-center gap-2 text-sm">
-              <input type="checkbox" name="reapply" value="1" checked={reapply} onChange={(e) => setReapply(e.target.checked)} className="m-0 h-[18px] w-[18px] accent-midnight" />
+              <input type="checkbox" name="reapply" value="1" checked={reapply} ref={keepChoice} onChange={(e) => setReapply(e.target.checked)} className="m-0 h-[18px] w-[18px] accent-midnight" />
               {t("setup.designReapply")}
             </label>
           ) : null}
@@ -955,7 +959,7 @@ export function BrandingStep({
               <legend className="mb-1 p-0 text-sm font-semibold">{t("setup.designTake")}</legend>
               {(["all", "look"] as const).map((mode) => (
                 <label key={mode} className="flex cursor-pointer items-center gap-2 text-sm">
-                  <input type="radio" name="designModeChoice" value={mode} checked={designMode === mode} onChange={() => setDesignMode(mode)} className="m-0 h-[18px] w-[18px] accent-midnight" />
+                  <input type="radio" name="designModeChoice" value={mode} checked={designMode === mode} ref={keepChoice} onChange={() => setDesignMode(mode)} className="m-0 h-[18px] w-[18px] accent-midnight" />
                   {mode === "all" ? t("setup.designTakeAll") : t("setup.designTakeLook")}
                 </label>
               ))}
@@ -968,7 +972,7 @@ export function BrandingStep({
             <label htmlFor="f-template" className="text-sm font-semibold">
               {t("setup.template")}
             </label>
-            <select id="f-template" className="input input-sm" value={template} onChange={(e) => setTemplate(e.target.value)}>
+            <select id="f-template" className="input input-sm" value={template} ref={keepChoice} onChange={(e) => setTemplate(e.target.value)}>
               {TEMPLATES.map((option) => (
                 <option key={option.id} value={option.id}>
                   {t("setup.templateOption", { name: t(option.label), text: t(option.text) })}
@@ -1470,7 +1474,7 @@ export function ListingStep({
             <label htmlFor="f-listingLanguage" className="text-sm font-semibold">
               {t("setup.listingLanguage")}
             </label>
-            <select key={answerKey} id="f-listingLanguage" name="listingLanguage" value={language} onChange={(event) => setLanguage(event.target.value)} className="input max-w-[320px]" aria-describedby="f-listingLanguage-hint">
+            <select key={answerKey} id="f-listingLanguage" name="listingLanguage" value={language} ref={keepChoice} onChange={(event) => setLanguage(event.target.value)} className="input max-w-[320px]" aria-describedby="f-listingLanguage-hint">
               {languages.map((item) => (
                 <option key={item.code} value={item.code}>
                   {item.name}
@@ -1518,6 +1522,7 @@ export function ListingStep({
               type="checkbox"
               name="autoScreenshots"
               checked={autoShots}
+              ref={keepChoice}
               onChange={(event) => setAutoShots(event.target.checked)}
               aria-describedby="f-autoScreenshots-text f-autoScreenshots-rules"
               className="mt-1 h-4 w-4 cursor-pointer accent-midnight"
@@ -1580,7 +1585,7 @@ export function ListingStep({
           />
           </div>
           <label className="flex cursor-pointer items-start gap-3">
-            <input key={answerKey} type="checkbox" name="frameScreenshots" checked={framed} onChange={(event) => setFramed(event.target.checked)} className="mt-1 h-4 w-4 accent-midnight" />
+            <input key={answerKey} type="checkbox" name="frameScreenshots" checked={framed} ref={keepChoice} onChange={(event) => setFramed(event.target.checked)} className="mt-1 h-4 w-4 accent-midnight" />
             <span className="flex flex-col gap-0.5">
               <span className="text-sm font-semibold">{t("setup.frameShots")}</span>
               <span className="text-xs text-muted">{t("setup.frameShotsText")}</span>
@@ -1772,7 +1777,7 @@ function FirebaseFields({ state, saved }: { state: FormState; saved: SavedFireba
             key={c.id}
             className="flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-white p-3.5 has-[:checked]:border-2 has-[:checked]:border-midnight has-[:checked]:p-[13px] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2"
           >
-            <input type="radio" name="pushSetupChoice" value={c.id} checked={choice === c.id} onChange={() => setChoice(c.id)} className="mt-1 h-4 w-4 accent-midnight" />
+            <input type="radio" name="pushSetupChoice" value={c.id} checked={choice === c.id} ref={keepChoice} onChange={() => setChoice(c.id)} className="mt-1 h-4 w-4 accent-midnight" />
             <span className="flex flex-col gap-0.5">
               <span className="text-[15px] font-bold">{t(c.title)}</span>
               <span className="text-sm text-ink-4">{t(c.text)}</span>
@@ -1920,6 +1925,7 @@ export function PublishingStep({
                 name="publishingModeChoice"
                 value={c.id}
                 checked={mode === c.id}
+                ref={keepChoice}
                 onChange={() => setMode(c.id)}
                 className="mt-1 h-4 w-4 accent-midnight"
               />

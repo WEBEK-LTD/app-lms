@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { DefaultSelect } from "@/components/default-select";
 import { KitCallout, KitEmpty, KitHeader, KitList, KitPage, KitRow, KitSection, KitStatus, KitThumb, kit } from "@/components/studio-page";
 import { KitSegments } from "@/components/studio-page/parts";
 import { appLabel } from "@/lib/app/label";
@@ -146,11 +147,11 @@ export default async function AppCommunityPage({ searchParams }: { searchParams:
         <form action={settingsAction} className="flex max-w-[640px] flex-col gap-4">
           <label className="flex flex-col gap-1.5 text-[14px] font-semibold">
             {t("appCommunity.groupsPolicy")}
-            <select name="groups_create_policy" defaultValue={s?.groups_create_policy ?? "everyone"} className={kit.field}>
+            <DefaultSelect name="groups_create_policy" defaultValue={s?.groups_create_policy ?? "everyone"} className={kit.field}>
               <option value="everyone">{t("appCommunity.groupsEveryone")}</option>
               <option value="badge_holders">{t("appCommunity.groupsBadge")}</option>
               <option value="chosen">{t("appCommunity.groupsChosen")}</option>
-            </select>
+            </DefaultSelect>
           </label>
           <label className="flex items-center gap-2 text-[14px] font-semibold">
             <input type="checkbox" name="spam_enabled" value="1" defaultChecked={s?.spam_filter.enabled ?? true} />

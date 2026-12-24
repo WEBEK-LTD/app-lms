@@ -27,7 +27,7 @@ export async function yallaOfferResponse(request: Request): Promise<Response> {
   const now = new Date();
   const client = code ? await yallaClientOfCode(store, code) : null;
   const [account, catalog, billing] = await Promise.all([client ? accountYalla(store, client, now) : null, yallaCatalog(store), yallappBilling(store)]);
-  const offer = yallaOffer(account, catalog.prices, displayCurrencyFor(client?.country ?? null), billing.egpPerUsd, { items: catalog.items, billing: catalog.billing, bundle: catalog.bundle });
+  const offer = yallaOffer(account, catalog.prices, displayCurrencyFor(), billing.egpPerUsd, { items: catalog.items, billing: catalog.billing, bundle: catalog.bundle });
   const base = appUrl().replace(/\/+$/, "");
   return json(yallaOfferBody(offer, (item) => `${base}/dashboard/yalla?buy=${item}`), 200, { "cache-control": "private, no-store" });
 }

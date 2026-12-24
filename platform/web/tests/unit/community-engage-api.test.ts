@@ -277,10 +277,12 @@ describe("233 the academy's checkout (website only, Yallapp's own checkout)", ()
   const shop = (): CourseShop => ({
     price: async (_ctx, id) => (id === "c-paid" ? { title: "Studio from zero", slug: "studio-from-zero", amountMinor: 1900, currency: "USD", free: false } : id === "c-free" ? { title: "Free intro", slug: "intro", amountMinor: 0, currency: "USD", free: true } : null),
     owned: async (_ctx, memberId, courseId) => grants.includes(`${memberId}:${courseId}`),
-    grant: async (_ctx, input) => void grants.push(`${input.memberId}:${input.courseId}`),
+    // Once for a member and a course, as the academy's.
+    grant: async (_ctx, input) => void (grants.includes(`${input.memberId}:${input.courseId}`) || grants.push(`${input.memberId}:${input.courseId}`)),
   });
   const gateway = (provider: "kashier" | "iyzico" = "kashier"): CourseCheckoutGateway => ({
     account: { provider, keys: {} } as never,
+    accountFor: async (p) => ({ provider: p, keys: {} }) as never,
     egpPerUsd: 50,
     start: async (_a, request) => ({ url: `https://pay.example/${request.reference}`, providerRef: `ref-${request.reference}` }) as never,
     confirm: async (_a, expected) => ({ paid: paidRefs.has(expected.reference), paymentId: paidRefs.has(expected.reference) ? "pay-1" : null }) as never,

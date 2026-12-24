@@ -14,8 +14,9 @@ import { productsOfItem, yallaItemName, type PaidYalla, type YallaBilling, type 
  * gateway, as add-ons are (a `plan_payments` row with purpose "yalla", no
  * app and no plan, the item and its discount kept on it). Once the provider
  * confirms it (once: `payPlanPayment` takes a payment only once), each
- * product runs a year from the later of today and its end, and an account
- * without an app gets its own code.
+ * product runs a year from the later of today and its end (291.12 added in
+ * the step that marks the payment as given), and an account without an app
+ * gets its own code.
  */
 
 export const YALLA_MONTHS = 12;
@@ -98,51 +99,64 @@ export interface YallaApplied {
   code: YallaCode | null;
 }
 
+/** 291.12 Tries at adding a payment's period while something else changes the account's products. */
+const GIVE_TRIES = 5;
+
 /**
  * Gives an account a year of each product of an item (251 or the item's
  * period: a month, or for good), from the later of today and that
  * product's end: a paid payment (`payment`) or the team's grant
- * (`grantedBy`). A payment already applied to a product (its
- * `lastPaymentId`) isn't applied again, so a replay changes nothing.
+ * (`grantedBy`). 291.12 A payment is given once, in one step for all its
+ * products, however often it's tried and whatever was paid since.
  */
 export async function giveYallaYear(
   store: DataStore,
   input: { clientId: string; item: YallaItem; now: Date; encryptionKey: Buffer; payment?: Pick<PlanPayment, "id"> | null; grantedBy?: string | null; billing?: YallaBilling; products?: readonly YallaProduct[] },
 ): Promise<YallaApplied> {
-  const { clientId, item, now } = input;
-  const billing = input.billing ?? "year";
-  const months = BILLING_MONTHS[billing];
-  const current = await store.listYallaEntitlements({ clientId });
-  const out: YallaEntitlement[] = [];
+  const { clientId, item, now, payment } = input;
+  const months = BILLING_MONTHS[input.billing ?? "year"];
   const products = input.products?.length ? productsOfItem(item, input.products) : productsOfItem(item);
-  for (const product of products) {
-    const had = current.find((e) => e.product === product) ?? null;
-    if (input.payment && had?.lastPaymentId === input.payment.id) {
-      out.push(had);
-      continue;
+  let entitlements: YallaEntitlement[] = [];
+  for (let attempt = 0; ; attempt += 1) {
+    if (attempt === GIVE_TRIES) throw new Error("The account's products kept changing while this payment was added to them");
+    const current = await store.listYallaEntitlements({ clientId });
+    const changes = products.map((product) => {
+      const read = current.find((e) => e.product === product) ?? null;
+      const activeUntil = periodEnd(read && read.activeUntil > now ? read.activeUntil : null, months, now);
+      const next: YallaEntitlement = {
+        id: read?.id ?? newId(),
+        clientId,
+        product: product as YallaProduct,
+        activeUntil,
+        boughtAs: item === "bundle" ? "bundle" : "single",
+        source: input.grantedBy ? "grant" : "purchase",
+        // 251 Bought for good: nothing to renew, and no reminder.
+        renew: isLifetimeEnd(activeUntil) ? false : input.grantedBy ? (read?.renew ?? false) : true,
+        lastPaymentId: payment?.id ?? read?.lastPaymentId ?? null,
+        grantedBy: input.grantedBy ?? null,
+        remindedFor: null,
+        createdAt: read?.createdAt ?? now,
+        updatedAt: now,
+      };
+      return { read, next };
+    });
+    if (!payment) {
+      for (const { next } of changes) await store.saveYallaEntitlement(next);
+    } else {
+      const given = await store.giveYallaTime(payment.id, changes, now);
+      if (given === "changed") continue;
+      if (given === "before") {
+        entitlements = current.filter((e) => products.some((product) => product === e.product));
+        break;
+      }
     }
-    const next: YallaEntitlement = {
-      id: had?.id ?? newId(),
-      clientId,
-      product: product as YallaProduct,
-      activeUntil: periodEnd(had && had.activeUntil > now ? had.activeUntil : null, months, now),
-      boughtAs: item === "bundle" ? "bundle" : "single",
-      source: input.grantedBy ? "grant" : "purchase",
-      // 251 Bought for good: nothing to renew, and no reminder.
-      renew: isLifetimeEnd(periodEnd(had && had.activeUntil > now ? had.activeUntil : null, months, now)) ? false : input.grantedBy ? (had?.renew ?? false) : true,
-      lastPaymentId: input.payment?.id ?? had?.lastPaymentId ?? null,
-      grantedBy: input.grantedBy ?? null,
-      remindedFor: null,
-      createdAt: had?.createdAt ?? now,
-      updatedAt: now,
-    };
-    await store.saveYallaEntitlement(next);
-    out.push(next);
+    entitlements = changes.map((c) => c.next);
+    break;
   }
   // One code per account: an account with an app uses its app's code; one without gets its own.
   const licenses = await store.listLicensesByClient(clientId);
   const code = licenses.length ? await store.getYallaCodeOfClient(clientId) : await ensureYallaCode(store, clientId, input.encryptionKey, now);
-  return { entitlements: out, code };
+  return { entitlements, code };
 }
 
 /** A paid purpose-"yalla" payment: what it bought. */

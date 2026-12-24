@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { saveAppDefaultsAction } from "@/app/actions/app-defaults";
+import { DefaultSelect } from "@/components/default-select";
 import { FormMessage, SubmitButton } from "@/components/form";
 import { initialFormState } from "@/lib/forms";
 import { CARD_LABELS, CORNER_LABELS, TEMPLATE_LABELS, THEME_MODE_LABELS } from "@/lib/pages/labels";
@@ -15,13 +16,13 @@ function Select({ name, label, value, options }: { name: string; label: string; 
       <label htmlFor={`f-defaults-${name}`} className="text-sm font-semibold">
         {label}
       </label>
-      <select id={`f-defaults-${name}`} name={name} defaultValue={value} className="input input-sm">
+      <DefaultSelect id={`f-defaults-${name}`} name={name} defaultValue={value} className="input input-sm">
         {options.map((o) => (
           <option key={o.id} value={o.id}>
             {o.label}
           </option>
         ))}
-      </select>
+      </DefaultSelect>
     </div>
   );
 }

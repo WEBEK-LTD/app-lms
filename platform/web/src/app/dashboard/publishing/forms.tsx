@@ -6,6 +6,7 @@ import { FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { initialFormState } from "@/lib/forms";
 import { useDashLang, useDashT, useKnownText } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 
 export interface ChecklistStepView {
   id: string;
@@ -128,7 +129,7 @@ function Select({ name, label, options, value, error, hint }: { name: string; la
       <label htmlFor={id} className="text-sm font-semibold">
         {label}
       </label>
-      <select
+      <DefaultSelect
         id={id}
         name={name}
         defaultValue={value}
@@ -142,7 +143,7 @@ function Select({ name, label, options, value, error, hint }: { name: string; la
             {known(option)}
           </option>
         ))}
-      </select>
+      </DefaultSelect>
       {hint ? (
         <span id={`${id}-hint`} className="text-xs text-muted">
           {hint}

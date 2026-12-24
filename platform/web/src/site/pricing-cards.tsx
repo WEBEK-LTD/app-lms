@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { AccountLink } from "@/components/account-link";
 import { StoreMarks } from "@/components/brand-marks";
 import { Icon } from "@/components/icon";
-import { planLimitLinesFor, planPriceFor, planStoresLineFor, storageText } from "@/components/plan-cards";
+import { planAmounts, planLimitLinesFor, planPriceFor, planStoresLineFor, Price, storageText, withPrice } from "@/components/plan-cards";
 import { choiceLabels, pagesText } from "@/components/studio-marketing";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import type { Contact } from "@/lib/contact";
@@ -92,14 +92,14 @@ function CardPrice({ plan, view, lang, period }: { plan: PlanInfo; view: PriceVi
   const m = messagesFor(lang).plans;
   const shown = planPriceFor(lang, plan, view, period);
   const chosen = period ? periodPrices(plan, view).find((p) => p.key === period) : null;
+  // 291.2 In the visitor's currency once they choose one.
+  const amounts = planAmounts(plan, view, period);
   return (
     <div className="pr-plan-money">
       <div className="pr-plan-price" data-plan-price="">
         {shown.period ? (
           <>
-            <span dir="ltr" className="pr-amt">
-              {shown.price}
-            </span>
+            <span className="pr-amt">{amounts ? <Price money={amounts.price} lang={lang} /> : shown.price}</span>
             <span className="pr-per">{formatMessage(lang, m.perPeriod, { period: shown.period })}</span>
           </>
         ) : (
@@ -112,7 +112,7 @@ function CardPrice({ plan, view, lang, period }: { plan: PlanInfo; view: PriceVi
         </div>
       ) : chosen && (chosen.perMonth || chosen.saving) ? (
         <div className="pr-plan-sub" data-per-month="">
-          {chosen.perMonth ? <span dir="auto">{formatMessage(lang, m.perMonth, { price: chosen.perMonth })}</span> : null}
+          {chosen.perMonth && amounts?.perMonth ? <span dir="auto">{withPrice(m.perMonth, <Price money={amounts.perMonth.money} lang={lang} />)}</span> : null}
           {chosen.saving ? <span className="pr-save">{formatMessage(lang, m.save, { percent: chosen.saving })}</span> : null}
         </div>
       ) : period && !chosen ? (

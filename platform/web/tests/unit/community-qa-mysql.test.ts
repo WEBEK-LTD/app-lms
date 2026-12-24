@@ -53,5 +53,12 @@ describe.skipIf(!url)("235 each community's Q&A on MySQL is its own", () => {
     expect(await other.getQuestion(q.id)).toBeNull();
     expect(await other.getQuestionBySlug("how-to")).toBeNull();
     expect(await other.countQuestions({ statuses: ["published"] })).toBe(0);
+    expect(await other.questionFigures(new Date(0))).toEqual({ all: 0, unanswered: 0, since: 0 });
+    expect(await yallapp.questionFigures(new Date(0))).toEqual({ all: 1, unanswered: 1, since: 1 });
+    expect([await yallapp.counts("questionSections"), await other.counts("questionSections"), await yallapp.counts("tags")]).toEqual([{ "s-y": 1 }, {}, { [tag.id]: 1 }]);
+    // 285.8 The most active members are this community's own, though every community's points are in one table.
+    await yallapp.addPoints({ id: "p-tenant", memberId: "tenant-karim", reason: "answer_accepted", points: 40, ref: "a-1", createdAt: now } as never);
+    expect((await yallapp.topEarners(new Date(now.getTime() - 60_000), 50)).filter((t) => t.memberId === "tenant-karim")).toEqual([{ memberId: "tenant-karim", points: 40 }]);
+    expect(await other.topEarners(new Date(now.getTime() - 60_000), 50)).toEqual([]);
   });
 });

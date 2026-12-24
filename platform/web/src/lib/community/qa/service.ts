@@ -114,9 +114,9 @@ const sectionOf = (s: SectionRecord | undefined, lang: CommunityLang, count = 0,
 export async function listSections(input: { kind?: SectionKind; viewerId: string | null; lang: CommunityLang }): Promise<Section[]> {
   const kind = input.kind ?? "qa";
   const { byId } = await sectionsOf(kind);
-  const counts = await qaStore().counts();
+  const counts = await qaStore().counts(kind === "qa" ? "questionSections" : "tutorialSections");
   const followed = new Set(input.viewerId && kind === "qa" ? await qaStore().followedSectionIds(input.viewerId) : []);
-  return [...byId.values()].map((s) => sectionOf(s, input.lang, (kind === "qa" ? counts.questionSections : counts.tutorialSections)[s.id] ?? 0, followed.has(s.id)));
+  return [...byId.values()].map((s) => sectionOf(s, input.lang, counts[s.id] ?? 0, followed.has(s.id)));
 }
 
 /** The Q&A sections the member follows ("My sections" in the nav). */
@@ -133,7 +133,7 @@ export async function followSection(viewerId: string | null, slug: string, on: b
 
 /** Tags, most used first, or those starting with `q`. */
 export async function listTags(input: { q?: string; section?: string; limit?: number } = {}): Promise<Tag[]> {
-  const counts = await qaStore().counts();
+  const counts = await qaStore().counts("tags");
   const prefix = input.q ? tagOf(input.q).slug : undefined;
   let tags = await qaStore().listTags({ prefix: prefix || undefined });
   if (input.section) {
@@ -143,7 +143,7 @@ export async function listTags(input: { q?: string; section?: string; limit?: nu
   }
   // Only tags on a published question: one made by a held or removed question doesn't show.
   return tags
-    .map((t) => ({ slug: t.slug, name: t.name, count: counts.tags[t.id] ?? 0 }))
+    .map((t) => ({ slug: t.slug, name: t.name, count: counts[t.id] ?? 0 }))
     .filter((t) => t.count > 0)
     .sort((a, b) => b.count - a.count || a.slug.localeCompare(b.slug))
     .slice(0, Math.min(input.limit ?? 30, 100));
@@ -161,8 +161,9 @@ const DELETED = (id: string): Omit<MemberSummary, "rank"> => ({ id, username: ""
 async function membersOf(ids: readonly string[]): Promise<Record<string, MemberSummary>> {
   const unique = [...new Set(ids)];
   if (!unique.length) return {};
-  const [people, points] = await Promise.all([qaHooks().members(unique), qaStore().pointsOf(unique)]);
-  // Area A's rank (from the member's points, which the ledger keeps in step) when it gives one, else the ledger's.
+  const people = await qaHooks().members(unique);
+  // Area A's rank (from the member's points, which the ledger keeps in step) when it gives one, else the ledger's, read only then.
+  const points = unique.every((id) => people[id]?.rank) ? {} : await qaStore().pointsOf(unique);
   return Object.fromEntries(unique.map((id) => [id, { ...(people[id] ?? DELETED(id)), rank: people[id]?.rank ?? rankOf(points[id] ?? 0) }]));
 }
 
@@ -278,15 +279,25 @@ export async function listQuestions(input: ListQuestionsInput): Promise<Page<Que
   return { items: await summaries(records.slice(0, limit), input.viewerId, input.lang), nextCursor: records.length > limit ? cursorOf(offset + limit) : null };
 }
 
-async function findQuestion(idOrSlug: string): Promise<QuestionRecord | null> {
-  return (await qaStore().getQuestion(idOrSlug)) ?? (await qaStore().getQuestionBySlug(idOrSlug));
+/** 285.8 A record by its id or its address, in the order that finds it at once: ids are UUIDs, the website's links are addresses. */
+async function byIdOrSlug<T>(idOrSlug: string, byId: (id: string) => Promise<T | null>, bySlug: (slug: string) => Promise<T | null>): Promise<T | null> {
+  const [first, second] = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(idOrSlug) ? [byId, bySlug] : [bySlug, byId];
+  return (await first(idOrSlug)) ?? (await second(idOrSlug));
 }
+
+const findQuestion = (idOrSlug: string): Promise<QuestionRecord | null> => byIdOrSlug(idOrSlug, (id) => qaStore().getQuestion(id), (slug) => qaStore().getQuestionBySlug(slug));
 
 /** How many of an answer's replies come with it (the newest few); the rest with `listReplies`. */
 const INLINE_REPLIES = 3;
 
 function replyOf(r: ReplyRecord, members: Record<string, MemberSummary>, viewerId: string | null): Reply {
   return { id: r.id, answerId: r.answerId, body: r.body, author: members[r.authorId]!, status: r.status, createdAt: r.createdAt.toISOString(), canEdit: viewerId === r.authorId };
+}
+
+/** One more view of a question or a tutorial: with `countView`, or (285.8) by a page that reads it once for its title and its text. */
+export async function countView(kind: "question" | "tutorial", id: string): Promise<void> {
+  if (kind === "question") await qaStore().addQuestionView(id);
+  else await qaStore().addTutorialView(id);
 }
 
 /** One question with its answers (each with its newest replies); one more view when `countView`. Not found when not shown to the viewer. */
@@ -296,7 +307,7 @@ export async function getQuestion(idOrSlug: string, input: { viewerId: string | 
   // Removed is gone for everyone; pending only for its author.
   if (!q || q.status === "removed" || (q.status !== "published" && q.authorId !== input.viewerId) || hidden.includes(q.authorId)) throw new QaError("not_found", "There's no such question.");
   if (input.countView && q.status === "published") {
-    await qaStore().addQuestionView(q.id);
+    await countView("question", q.id);
     q.viewCount += 1;
   }
   const [summary] = await summaries([q], input.viewerId, input.lang);
@@ -341,11 +352,9 @@ export async function similarQuestions(input: { title: string; body?: string; se
   if (!wanted.length) return [];
   const titleWords = words(input.title).slice(0, 8);
   const hidden = input.viewerId ? await qaHooks().hiddenFor(input.viewerId) : [];
-  const seen = new Map<string, QuestionRecord>();
-  for (const w of titleWords.length ? titleWords : wanted.slice(0, 8)) {
-    for (const q of await qaStore().listQuestions({ statuses: SHOWN, words: [w], excludeAuthorIds: hidden }, "votes", { offset: 0, limit: 60 })) seen.set(q.id, q);
-  }
-  const ranked = [...seen.values()]
+  const anyWords = titleWords.length ? titleWords : wanted.slice(0, 8);
+  const alike = await qaStore().listQuestions({ statuses: SHOWN, anyWords, excludeAuthorIds: hidden }, "votes", { offset: 0, limit: 60 * anyWords.length });
+  const ranked = alike
     .map((q) => ({ q, s: similarity(input, q) }))
     .filter((x) => x.s >= SIMILAR_MIN)
     .sort((a, b) => b.s - a.s || Number(b.q.acceptedAnswerId !== null) - Number(a.q.acceptedAnswerId !== null) || b.q.score - a.q.score)
@@ -737,11 +746,7 @@ export async function search(input: { q: string; type?: SearchType; viewerId: st
   if (want("questions") && wanted.length) {
     const base: QuestionFilter = { statuses: SHOWN, sectionIds: section ? [section.id] : undefined, excludeAuthorIds: hidden };
     let found = await qaStore().listQuestions({ ...base, words: wanted }, "votes", { offset: 0, limit: 100 });
-    if (!found.length && wanted.length > 1) {
-      const any = new Map<string, QuestionRecord>();
-      for (const w of wanted) for (const q of await qaStore().listQuestions({ ...base, words: [w] }, "votes", { offset: 0, limit: 50 })) any.set(q.id, q);
-      found = [...any.values()];
-    }
+    if (!found.length && wanted.length > 1) found = await qaStore().listQuestions({ ...base, anyWords: wanted }, "votes", { offset: 0, limit: 50 * wanted.length });
     questions = found
       .map((q) => ({ q, s: hits(`${q.title} ${q.body}`) + similarity({ title: text }, q) + (q.acceptedAnswerId ? 0.1 : 0) + Math.min(q.score, 50) / 500 }))
       .sort((a, b) => b.s - a.s)
@@ -754,9 +759,8 @@ export async function search(input: { q: string; type?: SearchType; viewerId: st
     const base = { statuses: SHOWN, sectionId: tutorialSection?.id };
     tutorials = await qaStore().listTutorials({ ...base, words: wanted }, { offset: 0, limit });
     if (!tutorials.length && wanted.length > 1) {
-      const any = new Map<string, TutorialRecord>();
-      for (const w of wanted) for (const t of await qaStore().listTutorials({ ...base, words: [w] }, { offset: 0, limit: 50 })) any.set(t.id, t);
-      tutorials = [...any.values()].sort((a, b) => hits(`${b.title} ${b.summary} ${b.body}`) - hits(`${a.title} ${a.summary} ${a.body}`)).slice(0, limit);
+      const any = await qaStore().listTutorials({ ...base, anyWords: wanted }, { offset: 0, limit: 50 * wanted.length });
+      tutorials = any.sort((a, b) => hits(`${b.title} ${b.summary} ${b.body}`) - hits(`${a.title} ${a.summary} ${a.body}`)).slice(0, limit);
     }
   }
   const members = want("members") ? (await qaHooks().searchMembers(text, limit)).filter((m) => !hidden.includes(m.id)) : [];
@@ -776,26 +780,26 @@ export async function waitingForAnswer(input: { viewerId: string | null; lang: C
   const mine = input.viewerId ? await qaStore().followedSectionIds(input.viewerId) : [];
   const hidden = input.viewerId ? await qaHooks().hiddenFor(input.viewerId) : [];
   const filter: QuestionFilter = { statuses: SHOWN, unanswered: true, sectionIds: mine.length ? mine : undefined, excludeAuthorIds: [...hidden, ...(input.viewerId ? [input.viewerId] : [])] };
-  const [records, total] = await Promise.all([qaStore().listQuestions(filter, "newest", { offset: 0, limit: Math.min(input.limit ?? 3, 20) }), qaStore().countQuestions(filter)]);
+  const limit = Math.min(input.limit ?? 3, 20);
+  const records = await qaStore().listQuestions(filter, "newest", { offset: 0, limit });
+  // Fewer than asked for are all there are: no need to count them.
+  const total = records.length < limit ? records.length : await qaStore().countQuestions(filter);
   return { items: await summaries(records, input.viewerId, input.lang), total, inMySections: mine.length > 0 };
 }
 
 /** The home page's figures: the questions, the share with an answer, those asked since a date ("12 new"). */
 export async function qaStats(input: { since: Date }): Promise<{ questions: number; answeredRate: number; newCount: number }> {
-  const [all, unanswered, newCount] = await Promise.all([
-    qaStore().countQuestions({ statuses: SHOWN }),
-    qaStore().countQuestions({ statuses: SHOWN, unanswered: true }),
-    qaStore().countQuestions({ statuses: SHOWN, since: input.since }),
-  ]);
-  return { questions: all, answeredRate: all ? Math.round(((all - unanswered) / all) * 100) : 0, newCount };
+  const { all, unanswered, since } = await qaStore().questionFigures(input.since);
+  return { questions: all, answeredRate: all ? Math.round(((all - unanswered) / all) * 100) : 0, newCount: since };
 }
 
 /** "Most active this week": the members who earned the most points in the last `days`, with their accepted answers. */
 export async function activeMembers(input: { days?: number; limit?: number; now?: Date } = {}): Promise<{ member: MemberSummary; points: number; acceptedAnswers: number }[]> {
   const since = new Date((input.now ?? new Date()).getTime() - (input.days ?? 7) * 86_400_000);
   const top = await qaStore().topEarners(since, Math.min(input.limit ?? 3, 20));
-  const members = await membersOf(top.map((t) => t.memberId));
-  return Promise.all(top.map(async (t) => ({ member: members[t.memberId]!, points: t.points, acceptedAnswers: await qaStore().countAnswers({ authorId: t.memberId, statuses: SHOWN, accepted: true }) })));
+  const ids = top.map((t) => t.memberId);
+  const [members, accepted] = await Promise.all([membersOf(ids), qaStore().acceptedAnswersOf(ids)]);
+  return top.map((t) => ({ member: members[t.memberId]!, points: t.points, acceptedAnswers: accepted[t.memberId] ?? 0 }));
 }
 
 /** What badges (area C's Blue badge) and profiles (area A's "1,240 pts") read of a member's Q&A. */
@@ -830,9 +834,7 @@ export async function pointsOf(memberIds: readonly string[]): Promise<Record<str
 
 // ——— Tutorials ———
 
-async function findTutorial(idOrSlug: string): Promise<TutorialRecord | null> {
-  return (await qaStore().getTutorial(idOrSlug)) ?? (await qaStore().getTutorialBySlug(idOrSlug));
-}
+const findTutorial = (idOrSlug: string): Promise<TutorialRecord | null> => byIdOrSlug(idOrSlug, (id) => qaStore().getTutorial(id), (slug) => qaStore().getTutorialBySlug(slug));
 
 async function tutorialSummaries(records: TutorialRecord[], viewerId: string | null, lang: CommunityLang): Promise<TutorialSummary[]> {
   if (!records.length) return [];
@@ -878,7 +880,7 @@ export async function getTutorial(idOrSlug: string, input: { viewerId: string | 
   const own = !!t && !!input.viewerId && t.authorId === input.viewerId && t.status !== "removed";
   if (!t || (t.status !== "published" && !own)) throw new QaError("not_found", "There's no such tutorial.");
   if (input.countView) {
-    await qaStore().addTutorialView(t.id);
+    await countView("tutorial", t.id);
     t.viewCount += 1;
   }
   const [summary] = await tutorialSummaries([t], input.viewerId, input.lang);

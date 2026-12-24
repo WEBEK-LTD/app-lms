@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import { saveDesignerPageAction } from "@/app/actions/designer-page";
 import { useDashT } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import { FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { DesignerAvatar } from "@/components/studio-market/parts";
@@ -10,6 +11,7 @@ import { btn, Notice } from "@/components/ui";
 import type { DesignerProfileReview } from "@/lib/data/types";
 import type { DesignerChip } from "@/lib/studio-market/catalog";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 import { safePhotoUrl } from "@/lib/studio-market/photo-url";
 
 /**
@@ -123,7 +125,7 @@ export function ProfileForm({ profile, chip, countries, host, pageHref }: { prof
               </label>
               {profile.photoUrl ? (
                 <label className="flex cursor-pointer items-center gap-2 text-sm">
-                  <input type="checkbox" name="removePhoto" checked={remove} onChange={(e) => setRemove(e.target.checked)} className="h-[18px] w-[18px] accent-[var(--color-midnight)]" />
+                  <input type="checkbox" name="removePhoto" checked={remove} ref={keepChoice} onChange={(e) => setRemove(e.target.checked)} className="h-[18px] w-[18px] accent-[var(--color-midnight)]" />
                   {t("marketPage.photoRemove")}
                 </label>
               ) : null}
@@ -181,13 +183,13 @@ export function ProfileForm({ profile, chip, countries, host, pageHref }: { prof
           <label htmlFor="f-country" className="text-sm font-semibold">
             {t("studioMarket.countryLabel")}
           </label>
-          <select id="f-country" name="country" defaultValue={v("country", profile.country)} className="input" aria-invalid={errors.country ? true : undefined}>
+          <DefaultSelect id="f-country" name="country" defaultValue={v("country", profile.country)} className="input" aria-invalid={errors.country ? true : undefined}>
             {countries.map((c) => (
               <option key={c.code} value={c.code}>
                 {c.name}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
           <FieldError id="f-country-error" error={errors.country} />
           <label className="mt-1 flex cursor-pointer items-center gap-2.5 text-[15px]">
             <input type="checkbox" name="showCountry" defaultChecked={state.values ? state.values.showCountry === "on" : profile.showCountry} className="h-5 w-5 accent-[var(--color-midnight)]" />

@@ -95,7 +95,7 @@ test("card payment shows once the team sets the account and a card price", async
   const pro = admin.getByRole("region", { name: "Pro" });
   await pro.getByLabel("A price").check();
   await pro.getByLabel("Price in EGP").fill("4800");
-  await pro.getByLabel("Price in USD (optional)").fill("96");
+  await pro.getByLabel("Price in USD").fill("96");
   await pro.getByLabel("Billed").selectOption("12");
   await pro.getByRole("button", { name: "Save plan" }).click();
   await expect(pro.getByText("Pro saved.")).toBeVisible();
@@ -152,6 +152,67 @@ test("the team sees the payment", async () => {
   await row.getByRole("link", { name: client.name }).click();
   await expect(admin.getByRole("complementary")).toContainText("Card payments");
   await expect(admin.getByRole("complementary")).toContainText("Active");
+});
+
+test("291.11 the team deletes the invoice with its payment, brings it back, then deletes them all", async () => {
+  await admin.goto("/admin/invoices");
+  const invoices = admin.getByRole("region", { name: "All invoices" });
+  const invoice = invoices.getByRole("row", { name: new RegExp(client.name) });
+  const remove = admin.getByRole("button", { name: "Delete 1", exact: true });
+  await expect(remove).toHaveCount(0);
+  await invoice.getByRole("checkbox").check();
+  await expect(invoices.getByText("1 ticked")).toBeVisible();
+  // Asked first: pressed by mistake, nothing changes.
+  admin.once("dialog", (dialog) => void dialog.dismiss());
+  await remove.click();
+  await admin.reload();
+  await expect(invoice).toHaveCount(1);
+  await invoice.getByRole("checkbox").check();
+  admin.once("dialog", (dialog) => void dialog.accept());
+  await remove.click();
+  await expect(admin).toHaveURL(/\/admin\/invoices\?deleted=1$/);
+  await expect(admin.getByText("1 invoice deleted, and its payment. The app keeps its plan.")).toBeVisible();
+  await expect(invoice).toHaveCount(0);
+
+  // Gone from the client's page; the plan it paid for stays.
+  await own.goto("/dashboard/license");
+  await expect(own.getByRole("heading", { name: "Extend by card" })).toBeVisible();
+  await expect(own.getByRole("link", { name: "Download PDF" })).toHaveCount(0);
+
+  // Payments › Deleted has it, to bring back.
+  await admin.getByRole("link", { name: "See what was deleted" }).click();
+  await expect(admin).toHaveURL(/\/admin\/payments\?show=deleted$/);
+  const payment = admin.getByRole("region", { name: "Card payments" }).getByRole("row", { name: new RegExp(client.name) });
+  await expect(payment).toContainText(E2E.settingsAdminEmail);
+  await payment.getByRole("checkbox").check();
+  admin.once("dialog", (dialog) => void dialog.accept());
+  await admin.getByRole("button", { name: "Bring back 1", exact: true }).click();
+  await expect(admin.getByText("1 payment is back, and its invoice.")).toBeVisible();
+  await expect(payment).toHaveCount(0);
+  await own.reload();
+  await expect(own.getByRole("link", { name: "Download PDF" })).toHaveCount(1);
+
+  // Every one at once.
+  await admin.goto("/admin/payments");
+  await expect(payment).toHaveCount(1);
+  const ticked = admin.getByRole("button", { name: /^Delete \d+$/ });
+  await admin.getByRole("checkbox", { name: "Tick every payment shown" }).check();
+  await expect(ticked).toHaveCount(1);
+  await admin.getByRole("button", { name: "Clear" }).click();
+  await expect(ticked).toHaveCount(0);
+  let asked = "";
+  admin.once("dialog", (dialog) => {
+    asked = dialog.message();
+    void dialog.accept();
+  });
+  await admin.getByRole("button", { name: /^Delete (the payment|all \d+ payments)$/ }).click();
+  await expect(admin.getByText(/payments? deleted, and (its invoice|their invoices)\./)).toBeVisible();
+  expect(asked).toContain("you can bring them back from Deleted");
+  await expect(admin.getByRole("region", { name: "Card payments" })).toContainText("No payments yet.");
+  await admin.goto("/admin/invoices");
+  await expect(invoices).toContainText("No invoices yet.");
+  await admin.goto("/admin/audit");
+  await expect(admin.getByText(/^Deleted 1 payment: YA-[0-9A-F]{8} \(\$96\)$/).first()).toBeVisible();
 });
 
 test("the team puts the settings back", async () => {

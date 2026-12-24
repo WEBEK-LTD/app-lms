@@ -2697,11 +2697,11 @@ export const FAQ: FaqGroup[] = [
       },
       {
         q: "How do I pay?",
-        a: "By card in your dashboard when a price is shown, or arranged directly with our team on WhatsApp. We activate your account as soon as the payment is confirmed.",
+        a: "When a price is shown, in your dashboard: by card through Stripe or with PayPal, in US dollars. You can also arrange payment with our team on WhatsApp. We activate your account as soon as the payment is confirmed.",
       },
       {
         q: "Which currency are the prices in?",
-        a: "Egyptian pounds in Egypt, and US dollars everywhere else. Card payments go through Kashier and are charged in Egyptian pounds wherever you are: the payment page shows the exact amount in pounds before you pay, and your bank converts it at its own rate.",
+        a: "US dollars. You can choose another currency on the pricing page to see an approximate price at today's rate; the charge is still in US dollars, and Stripe can show the amount in your currency at checkout.",
       },
       {
         q: "Do you have coupons?",
@@ -2709,7 +2709,7 @@ export const FAQ: FaqGroup[] = [
       },
       {
         q: "What happens when my plan ends?",
-        a: "Renew from your dashboard. A payment adds its period to the end of your current plan, so no days are lost. If the plan isn't renewed, the license becomes inactive and new builds stop.",
+        a: "A plan paid by card, or monthly or yearly with PayPal, renews on its own each period until you stop renewing in your dashboard; once stopped, it runs to the end of what you paid for. Any other plan you renew from your dashboard: a payment adds its period to the end of your current plan, so no days are lost. If the plan isn't renewed, the license becomes inactive and new builds stop.",
       },
       {
         q: "Can I upload my own videos and pictures?",
@@ -2717,7 +2717,7 @@ export const FAQ: FaqGroup[] = [
       },
       {
         q: "Can I cancel?",
-        a: "You can cancel within 3 days of your account being activated for a full refund. Depending on your bank, refunds take 5 to 14 business days. See our [Refund policy](/refund).",
+        a: "You can stop a plan from renewing at any time in your dashboard, and it runs to the end of what you paid for. You can cancel within 3 days of your account being activated for a full refund. Depending on your bank, refunds take 5 to 14 business days. See our [Refund policy](/refund).",
       },
     ],
   },

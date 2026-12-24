@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { addPublishingAccountAction, moveAppAccountAction, removePublishingAccountAction, updatePublishingAccountAction } from "@/app/actions/admin-publishing-accounts";
+import { DefaultSelect } from "@/components/default-select";
 import { Field, FormMessage, SubmitButton } from "@/components/form";
 import { initialFormState } from "@/lib/forms";
 
@@ -66,7 +67,7 @@ export function MoveAccountForm({ appId, current, accounts }: { appId: string; c
         <label htmlFor={`move-${appId}`} className="text-xs font-semibold text-muted">
           Move to
         </label>
-        <select id={`move-${appId}`} name="account" defaultValue={current ?? ""} className="input input-sm">
+        <DefaultSelect id={`move-${appId}`} name="account" defaultValue={current ?? ""} className="input input-sm">
           <option value="" disabled>
             Choose an account
           </option>
@@ -75,7 +76,7 @@ export function MoveAccountForm({ appId, current, accounts }: { appId: string; c
               {a.label}
             </option>
           ))}
-        </select>
+        </DefaultSelect>
       </div>
       <SubmitButton variant="secondary" className="h-9 px-3 text-sm">
         Move

@@ -3,6 +3,7 @@ import Link from "@/app/admin/link";
 import { buildDemoAction, setDemoDownloadAction } from "@/app/actions/admin-demos";
 import { manageClientAction } from "@/app/actions/admin";
 import { BuildBadge } from "@/components/build-status";
+import { DefaultSelect } from "@/components/default-select";
 import { SubmitButton } from "@/components/form";
 import { Card, Notice, formatDateTime } from "@/components/ui";
 import { adminCan, requireAdmin } from "@/lib/auth/session";
@@ -251,14 +252,14 @@ export default async function DemoAppsPage({ searchParams }: PageProps<"/admin/d
                       Public download
                     </label>
                     <div className="flex flex-wrap gap-2.5">
-                      <select id={`download-${type}`} name="buildId" defaultValue={live?.id ?? ""} className="input h-10 min-w-0 flex-1">
+                      <DefaultSelect id={`download-${type}`} name="buildId" defaultValue={live?.id ?? ""} className="input h-10 min-w-0 flex-1">
                         <option value="">None: show &quot;Coming soon&quot;</option>
                         {ready.map((b) => (
                           <option key={b.id} value={b.id}>
                             Build #{b.number} ({b.versionName}), {formatDateTime(b.finishedAt ?? b.createdAt)}
                           </option>
                         ))}
-                      </select>
+                      </DefaultSelect>
                       <SubmitButton className="h-10 px-4 text-sm">Save<span className="sr-only"> the download of {DEMO_BRANDS[type].appName}</span></SubmitButton>
                     </div>
                     <span className="text-sm text-muted">

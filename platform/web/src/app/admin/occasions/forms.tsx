@@ -2,10 +2,12 @@
 
 import { useActionState, useState } from "react";
 import { createOccasionAction, deleteOccasionAction, nextYearOccasionAction, occasionWebsiteAction, updateOccasionAction } from "@/app/actions/admin-occasions";
+import { DefaultSelect } from "@/components/default-select";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import type { OccasionPlans, OccasionRecord, OccasionTemplate, OccasionWebsiteStatus } from "@/lib/data/types";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 import { newOccasion, OCCASION_TEMPLATES, WEBSITE_STATUS_LABELS, WEBSITE_STATUSES } from "@/lib/occasions";
 import type { Plan } from "@/lib/plans";
 
@@ -66,7 +68,7 @@ export function OccasionForm({
             <label htmlFor="f-template" className="text-sm font-semibold">
               Kind
             </label>
-            <select id="f-template" name="template" value={pick.template} onChange={(ev) => choose({ template: ev.target.value as OccasionTemplate })} className="input">
+            <select id="f-template" name="template" value={pick.template} ref={keepChoice} onChange={(ev) => choose({ template: ev.target.value as OccasionTemplate })} className="input">
               {(templates ?? [occasion.template]).map((t) => (
                 <option key={t} value={t}>
                   {OCCASION_TEMPLATES[t].name}
@@ -79,7 +81,7 @@ export function OccasionForm({
             <label htmlFor="f-year" className="text-sm font-semibold">
               Year
             </label>
-            <select id="f-year" name="year" value={pick.year} onChange={(ev) => choose({ year: Number(ev.target.value) })} className="input">
+            <select id="f-year" name="year" value={pick.year} ref={keepChoice} onChange={(ev) => choose({ year: Number(ev.target.value) })} className="input">
               {(years ?? [pick.year]).map((y) => (
                 <option key={y} value={y}>
                   {y}
@@ -126,14 +128,14 @@ export function OccasionForm({
               <label htmlFor="f-plan" className="text-sm font-semibold">
                 Yallapp Studio plan
               </label>
-              <select id="f-plan" name="plan" defaultValue={v("plan")} className="input" aria-describedby={e.plan ? "f-plan-error" : undefined}>
+              <DefaultSelect id="f-plan" name="plan" defaultValue={v("plan")} className="input" aria-describedby={e.plan ? "f-plan-error" : undefined}>
                 <option value="">Choose…</option>
                 {studioPlans.map((p) => (
                   <option key={p.id} value={p.id}>
                     {p.name}
                   </option>
                 ))}
-              </select>
+              </DefaultSelect>
               <span className="text-xs text-muted">The plan the team named Business. Studio&apos;s other plans and the regular apps&apos; plans aren&apos;t in the offer.</span>
               <FieldError id="f-plan-error" error={e.plan} />
             </div>
@@ -218,13 +220,13 @@ export function WebsiteStatusForm({ id, paymentId, status, label }: { id: string
     <form action={action} className="flex flex-wrap items-center gap-2" data-website-form={paymentId}>
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="paymentId" value={paymentId} />
-      <select name="status" defaultValue={status} aria-label={label} className="input h-9 w-auto">
+      <DefaultSelect name="status" defaultValue={status} aria-label={label} className="input h-9 w-auto">
         {WEBSITE_STATUSES.map((s) => (
           <option key={s} value={s}>
             {WEBSITE_STATUS_LABELS[s]}
           </option>
         ))}
-      </select>
+      </DefaultSelect>
       <SubmitButton variant="secondary" className="h-9" pendingText="Saving…">
         Save
       </SubmitButton>

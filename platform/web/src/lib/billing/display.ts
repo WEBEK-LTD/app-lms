@@ -9,11 +9,12 @@ import { yallappBilling } from "../settings/platform";
 import { displayCurrencyFor } from "./prices";
 
 /**
- * 52 How this request shows Yallapp's prices: pounds for Egypt, dollars
- * elsewhere. A signed-in client's account country comes first; otherwise
- * the request's (the host's geo header, then the browser's language
- * region). Pages that call this read the request headers, so they are
- * rendered per request; next.config.ts adds `Vary` for the caches in front.
+ * 52 How this request shows Yallapp's prices. 291.2 In dollars for every
+ * country, Egypt included: the visitor's own currency is chosen and worked
+ * out in the browser (components/visitor-currency.tsx), so a cached page
+ * is the same for everyone. The country (a signed-in client's account
+ * country first, then the request's) is still returned for the callers
+ * that use it.
  */
 export async function priceView(
   store: DataStore,
@@ -23,7 +24,7 @@ export async function priceView(
 ): Promise<PriceView & { country: string | null }> {
   const billing = await yallappBilling(store, options);
   const country = client?.country || visitorCountry(await headers());
-  return { display: displayCurrencyFor(country), egpPerUsd: billing.egpPerUsd, country: country ?? null };
+  return { display: displayCurrencyFor(), egpPerUsd: billing.egpPerUsd, country: country ?? null };
 }
 
 /** 52 The public pages' view: a signed-in client's account country first, then the request's. */

@@ -4,6 +4,7 @@ import { useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useDashT, useKnownText } from "@/components/dashboard-i18n";
 import { Icon } from "@/components/icon";
 import { kit } from "@/components/studio-page/classes";
+import { keepChoice } from "@/lib/keep-choice";
 import { slotProblems } from "@/lib/selling/delivery";
 
 /**
@@ -404,7 +405,7 @@ export function AreasEditor({ start, countries, starters, currency, errors }: { 
   };
   const scopeOption = (value: "all" | "some", icon: "public" | "travel_explore", title: string, hint: string) => (
     <label className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 ${scope === value ? "border-(--sp-ink)" : "border-(--sp-line)"}`}>
-      <input type="radio" name="areasScope" value={value} checked={scope === value} onChange={() => setScope(value)} className="mt-1 h-4 w-4 accent-midnight" />
+      <input type="radio" name="areasScope" value={value} checked={scope === value} ref={keepChoice} onChange={() => setScope(value)} className="mt-1 h-4 w-4 accent-midnight" />
       <span className="flex flex-col gap-0.5">
         <span className="flex items-center gap-1.5 text-[15px] font-semibold">
           <Icon name={icon} size={18} />

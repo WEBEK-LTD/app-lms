@@ -330,7 +330,7 @@ test("changing plans: a lower plan from the end of the period, an upgrade by car
   const business = admin.getByRole("region", { name: "Business" });
   await business.getByLabel("A price").check();
   await business.getByLabel("Price in EGP").fill("9000");
-  await business.getByLabel("Price in USD (optional)").fill("9000");
+  await business.getByLabel("Price in USD").fill("9000");
   await business.getByLabel("Billed").selectOption("12");
   await business.getByRole("button", { name: "Save plan" }).click();
   await expect(business.getByText("Business saved.")).toBeVisible();

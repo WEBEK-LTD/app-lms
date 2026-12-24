@@ -7,6 +7,7 @@ import { Empty, More, PageHead, Who, withCursor } from "@/components/community/s
 import { SitePage } from "@/components/community/site/page";
 import { ago } from "@/components/community/site/words";
 import { CM_WORDS2 } from "@/components/community/site/words2";
+import { DefaultSelect } from "@/components/default-select";
 import { JOB_TYPES } from "./job-form";
 
 export const metadata: Metadata = { title: "Jobs" };
@@ -28,7 +29,7 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
       </PageHead>
       <form className="cm-tabs cm-filter" action={cmLinks.jobs()} role="search">
         <input type="search" name="q" defaultValue={sp.q ?? ""} placeholder={w2.search} aria-label={w2.search} />
-        <select name="type" defaultValue={type ?? ""} aria-label={w2.jobType}><option value="">{w2.allTypes}</option>{JOB_TYPES.map((t) => <option key={t} value={t}>{w2[`jt_${t}`]}</option>)}</select>
+        <DefaultSelect name="type" defaultValue={type ?? ""} aria-label={w2.jobType}><option value="">{w2.allTypes}</option>{JOB_TYPES.map((t) => <option key={t} value={t}>{w2[`jt_${t}`]}</option>)}</DefaultSelect>
         <label className="cm-check"><input type="checkbox" name="remote" value="1" defaultChecked={remote} /> {w2.remote}</label>
         <button type="submit" className="cm-btn g">{w2.search}</button>
       </form>

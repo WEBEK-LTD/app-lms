@@ -626,7 +626,11 @@ describe("133 add-on payments, renewals and reminders", () => {
     expect(await store.listAppAddons({ taskStatus: ["new", "in_progress"] })).toHaveLength(0);
     // A payment for an add-on the team removed since keeps its name for the team.
     const orphan = { id: "p1", clientId: client.id, appId: app.id, plan: "growth", months: 0, amountCents: 100, currency: "EGP", status: "paid", tokenHash: "x", paymentId: "y", createdAt: NOW, paidAt: NOW, purpose: "addon", addon: { addonId: "gone", billing: "once", renews: null, name: "Old service" } } as PlanPayment;
+    await store.createPlanPayment(orphan);
     expect(await applyPaidAddon(store, orphan, NOW)).toMatchObject({ addonId: "gone", name: "Old service", kind: "service", activeUntil: null });
+    // 291.12 Tried again: the same one, not a second.
+    expect(await applyPaidAddon(store, orphan, NOW)).toMatchObject({ addonId: "gone", name: "Old service" });
+    expect((await store.listAppAddons({ appId: app.id })).filter((a) => a.addonId === "gone")).toHaveLength(1);
   });
 
   it("reminds the owner to renew the plan for the period last paid for", async () => {

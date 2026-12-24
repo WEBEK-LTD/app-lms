@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { addBoutiqueStaffAction, saveBoutiqueAction } from "@/app/actions/boutiques";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { useDashT } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import { FormActions, FormSection } from "@/components/page-kit";
 import { initialFormState } from "@/lib/forms";
 
@@ -125,13 +126,13 @@ export function BoutiqueStaffForm({ boutique }: { boutique: number }) {
           <label htmlFor="f-bs-role" className="text-sm font-semibold">
             {t("boutiques.staffRole")}
           </label>
-          <select id="f-bs-role" name="role" defaultValue={state.values?.role ?? "owner"} className="input">
+          <DefaultSelect id="f-bs-role" name="role" defaultValue={state.values?.role ?? "owner"} className="input">
             {(["owner", "manager", "orders"] as const).map((r) => (
               <option key={r} value={r}>
                 {t(`boutiques.role_${r}`)}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
           <FieldError id="f-bs-role-error" error={state.errors?.role} />
         </div>
         <SubmitButton className="h-11" pendingText={t("common.saving")}>

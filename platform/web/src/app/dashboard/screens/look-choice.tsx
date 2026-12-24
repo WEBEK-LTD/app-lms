@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { Icon } from "@/components/icon";
+import { keepChoice } from "@/lib/keep-choice";
 
 /**
  * 132.9 One look to choose from in Studio › Screens: its picture (the
@@ -16,7 +17,7 @@ export function LookChoice({ name, value, checked, onChange, title, hint, pictur
       data-look-choice={testId ?? value}
       data-checked={checked ? "" : undefined}
     >
-      <input type="radio" name={name} value={value} checked={checked} onChange={onChange} className="sr-only" />
+      <input type="radio" name={name} value={value} checked={checked} ref={keepChoice} onChange={onChange} className="sr-only" />
       <span className="relative block">{picture}</span>
       {checked ? (
         // On the card's corner, clear of the picture's own buttons.

@@ -20,7 +20,8 @@ import { revalidatePath } from "next/cache";
 import { recordStaffChange } from "@/lib/admin/audit";
 import { addonById, addonMonthsOf, addonPriceOf, isAddonBilling } from "@/lib/addons/catalog";
 import { addonRefusal, addonRenewable } from "@/lib/addons/rules";
-import { addonWithFreeCoupon, startAddonPayment } from "@/lib/addons/payment";
+import { addonWithFreeCoupon } from "@/lib/addons/free";
+import { startAddonPayment } from "@/lib/addons/payment";
 import { afterAddonPaid } from "@/lib/addons/notify";
 import type { AppAddon } from "@/lib/addons/types";
 import { addonsPath, isStudioProject } from "@/lib/studio/section";
@@ -66,7 +67,7 @@ export async function buyAddonAction(_: FormState, formData: FormData): Promise<
   }
   const details = readBilling(values);
   if (!details.ok) return { errors: details.errors, values };
-  const account = await yallappPlanAccount(store, encryptionKey());
+  const account = await yallappPlanAccount(store, encryptionKey(), context.user);
   if (!account) return { message: "Card payments aren't available right now. Message us on WhatsApp to pay.", values };
   const view = await priceView(store, context.client, { fresh: true });
   let offer = offerFor(addonPriceOf(addon, billing)!, view.display, account.provider, view.egpPerUsd);
@@ -93,15 +94,16 @@ export async function buyAddonAction(_: FormState, formData: FormData): Promise<
   if (coupon && coupon.amountCents === 0) {
     let done: Awaited<ReturnType<typeof addonWithFreeCoupon>>;
     try {
-      done = await addonWithFreeCoupon({ store, client: context.client, app, license, addon, billing, renews, coupon, currency: offer.charged.currency, now });
+      done = await addonWithFreeCoupon({ store, client: context.client, app, license, addon, billing, renews, coupon, currency: offer.charged.currency, now, encryptionKey: encryptionKey(), urls: paymentApiUrls() });
     } catch (e) {
       if (e instanceof CouponUsedUpError) return { errors: { coupon: e.message }, values };
       throw e;
     }
-    await afterAddonPaid(store, context.client, app, done.payment, done.addon);
+    // 291.12 Recorded and not given yet: the frequent job goes on with it and tells the client then.
+    if (done) await afterAddonPaid(store, context.client, app, done.payment, done.addon);
     await recordStaffChange(context, `Added the add-on ${addon.en.name} with a coupon`);
     revalidatePath("/dashboard", "layout");
-    redirect(addonsPath(app, "?payment=paid"));
+    redirect(addonsPath(app, `?payment=${done ? "paid" : "pending"}`));
   }
   if (coupon) offer = loweredOffer(offer, coupon.amountCents);
   let url: string;
@@ -151,7 +153,7 @@ export async function checkAddonCouponAction(_: AddonCouponState, formData: Form
   const now = new Date();
   if (!(await hitRateLimit(store, COUPON_CHECK_LIMIT, context.client.id, now)).allowed) return { error: "Too many coupon codes tried. Try again in an hour." };
   const addon = addonById((await platformSetting(store, "addons"))?.value, String(formData.get("addon") ?? ""));
-  const account = await yallappPlanAccount(store, encryptionKey());
+  const account = await yallappPlanAccount(store, encryptionKey(), context.user);
   if (!addon || !account) return { error: "This coupon code isn't valid." };
   const view = await priceView(store, context.client, { fresh: true });
   const plans = await getPlans(store);

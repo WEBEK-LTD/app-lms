@@ -265,12 +265,17 @@ export interface StagedRelease {
   androidInternal?: boolean;
 }
 
+/** 283.9 Google's answer when it's asked whether an app's Google Play key works (lib/publishing/play-auto.ts). */
+export type PlayKeyCheck = "ok" | "key_refused" | "api_off" | "no_access" | "not_found" | "unreachable";
+
 /** 89.2 The release in progress on each store, as last set. */
 export interface RolloutState {
   android?: { versionName: string; versionCode: number; fraction: number; status: "inProgress" | "halted" | "completed"; at: string } | null;
   ios?: { versionName: string; state: "waiting" | "ACTIVE" | "PAUSED" | "COMPLETE"; at: string } | null;
   /** 138 The publishing team was told the app is still a draft on Google Play (once, until a release goes through). */
   playDraftNotifiedAt?: string | null;
+  /** 283.9 What is left before the app's Google Play key works, as Google last answered; null or missing: nothing, or it wasn't asked. */
+  playKeyWait?: { check: Exclude<PlayKeyCheck, "ok">; at: string } | null;
   /**
    * 138 The Yallapp publishing account the app's owner invites (Admin ›
    * Settings › Publishing accounts): set once, atomically, the first time
@@ -1132,6 +1137,12 @@ export interface Build {
   updatedAt: Date;
 }
 
+/** 285.7 What says whether a build can be downloaded, without its configuration and store texts. */
+export type BuildFiles = Pick<Build, "id" | "appId" | "number" | "status" | "artifacts"> & { variant: BuildVariant };
+
+/** 274.6 What the frequent job looks at in an app's newest builds, without their configuration and store texts. */
+export type BuildHead = Pick<Build, "id" | "appId" | "number" | "versionName" | "status" | "release" | "createdAt" | "updatedAt"> & { variant: BuildVariant };
+
 /**
  * 87.2 docs/api/pipeline.yaml FailureCode. 151 The iPhone app's: a bundle ID
  * another Apple account has, the account's distribution certificates all
@@ -1161,6 +1172,8 @@ export type FailureCode = (typeof FAILURE_CODES)[number];
 export interface BuildFailure {
   code: FailureCode;
   stage?: StageKey;
+  /** 283.11 Set by the platform, never by the pipeline: our team was told and takes care of it, so the client is asked for nothing. */
+  team?: boolean;
   /** The end of the build's output, without secrets: the client may read it. */
   log?: string;
 }
@@ -1357,12 +1370,14 @@ export interface HostedNotification {
  */
 export type CatalogCurrency = string;
 
-/** 37 Who takes a card payment: iyzico, Kashier, Fawaterk, Stripe or PayPal. */
-/** 96.1 Stripe and PayPal: only clients' own accounts; Yallapp's plans stay on iyzico, Kashier, Fawaterk, Stripe or PayPal. */
+/** 37 Who takes a card payment: iyzico, Kashier, Fawaterk, and 96.1 Stripe and PayPal (291.3 Yallapp's own plans too). */
 export type PaymentProviderId = "iyzico" | "kashier" | "fawaterk" | "stripe" | "paypal";
 
-/** The gateways Yallapp's own plans can be paid through. */
-export type YallappProviderId = "iyzico" | "kashier" | "fawaterk";
+/** The gateways Yallapp's own plans can be paid through. 291.3 With Stripe (card, in dollars) and PayPal. */
+export type YallappProviderId = "iyzico" | "kashier" | "fawaterk" | "stripe" | "paypal";
+
+/** 291.3 The gateway of Yallapp's own that charges in its own country: Kashier or Fawaterk (pounds), or iyzico. */
+export type YallappLocalProviderId = "iyzico" | "kashier" | "fawaterk";
 
 export interface CatalogSettings {
   /** 135.1 The shop's one currency (any ISO 4217 code): its prices, orders and dashboard. */
@@ -2657,6 +2672,8 @@ export interface CatalogOrder {
    * lasts that long); null or missing: an ordinary order.
    */
   groupBuy?: OrderGroupBuy | null;
+  /** 291.11 A sale through Yallapp's account our team took off Admin › Payments and its totals (a test sale): the shop keeps its order. Null or missing: counted. */
+  saleDeletedAt?: Date | null;
 }
 
 /** 289.16 The group an order was made for (lib/catalog/groups.ts). */
@@ -2975,9 +2992,47 @@ export interface PaymentProviderSetting {
  * turns their pound prices into the dollar prices shown outside Egypt.
  */
 export interface YallappBillingSetting {
-  planProvider: YallappProviderId;
+  /** 291.3 The local gateway: Kashier or Fawaterk (pounds), or iyzico. */
+  planProvider: YallappLocalProviderId;
   /** Egyptian pounds for one US dollar; null: only prices with their own dollar figure show in dollars. */
   egpPerUsd: number | null;
+  /**
+   * 291.3 The gateways clients choose from at checkout: Stripe (card, in
+   * dollars), PayPal (in dollars) and the local gateway above. Missing (every
+   * setting saved before 291): the local gateway only.
+   */
+  methods?: YallappProviderId[];
+}
+
+/** 291.3 Yallapp's own Stripe account: its secret key and its webhook endpoint's signing secret (test or live, from the key). */
+export interface YallappStripeSetting {
+  secretKeyEncrypted: string;
+  /** Null until the team pastes it: renewals then wait for the pending-payments check. */
+  webhookSecretEncrypted: string | null;
+  sandbox: boolean;
+}
+
+/** 291.3 Yallapp's own PayPal REST app: client ID, secret (encrypted), sandbox, and the webhook's ID (to verify each one with PayPal). */
+export interface YallappPaypalSetting {
+  clientId: string;
+  secretEncrypted: string;
+  sandbox: boolean;
+  /** Null until the team pastes it from PayPal's app page. */
+  webhookId: string | null;
+}
+
+/**
+ * 291.5 The PayPal catalog product and billing plan made for each item,
+ * period and price, by its key (lib/billing/subscriptions.ts paypalPlanKey):
+ * made through PayPal's API when first needed, then kept.
+ */
+export interface PaypalPlansSetting {
+  plans: Record<string, { productId: string; planId: string; createdAt: string }>;
+}
+
+/** 291.12 The accounts (their sign-in emails, lower case) that can pay with a gateway's test keys: lib/settings/payment-testers.ts. */
+export interface PaymentTestersSetting {
+  emails: string[];
 }
 
 export interface PlatformSettingValues {
@@ -2990,6 +3045,12 @@ export interface PlatformSettingValues {
   paymentProvider: PaymentProviderSetting;
   /** 52 The gateway for Yallapp's own plans and add-ons, and the pound-to-dollar rate. */
   billing: YallappBillingSetting;
+  /** 291.3 Yallapp's own Stripe and PayPal accounts; 291.5 the PayPal plans made for them. */
+  stripe: YallappStripeSetting;
+  paypal: YallappPaypalSetting;
+  paypalPlans: PaypalPlansSetting;
+  /** 291.12 Who can pay while an account above has test keys; unset: nobody. */
+  paymentTesters: PaymentTestersSetting;
   /** The team's edits to the plans; plans without one keep the defaults in code. */
   plans: Partial<Record<Plan, PlanSetting>>;
   /** 133 The team's own plan limits (Admin › Plans › Limits; each plan's values are in its edit) and the lifetime offer's note. */
@@ -3090,10 +3151,86 @@ export interface PlanPayment {
    * The client never sees a payment its agency made. Null or missing: none.
    */
   agencyId?: string | null;
+  /** 291.4 A renewal Stripe or PayPal charged on its own: the subscription (yallapp_subscriptions) it renews. Null or missing: paid by the client. */
+  renewalOf?: string | null;
+  /**
+   * 291.11 Deleted by our team (a test payment): when, and who by. The row
+   * stays, so what a gateway charged is never recorded twice and it can be
+   * brought back, but no list, invoice, total or coupon counts it. Null or
+   * missing: not deleted.
+   */
+  deletedAt?: Date | null;
+  deletedBy?: string | null;
+  /**
+   * 291.12 Paid, and what it paid for not given yet: when its delivery last
+   * started. Cleared once everything was given; one left behind (the server
+   * stopped half way) is finished by the next trigger or the frequent job.
+   * Null or missing: delivered, or nothing to deliver.
+   */
+  undeliveredSince?: Date | null;
+  /**
+   * 291.12 When the time it pays for was added to the app's license or
+   * add-on, written in one step with it: a payment whose delivery is tried
+   * again is never added twice, whatever was paid since. The same for the
+   * storage packs or the Yalla LMS it pays for. Null or missing: not added
+   * yet, or an agency's top-up (its balance's line is the mark).
+   */
+  givenAt?: Date | null;
 }
 
 /** 95.2 "bank_transfer": the client paid into Yallapp's bank account and the team recorded it. */
 export type PlanPaymentMethod = "card" | "bank_transfer" | "agency_balance";
+
+/**
+ * 291.4 How a subscription of Yallapp's stands, as Stripe or PayPal last
+ * said: "active" (renews each period), "past_due" (a renewal failed and is
+ * retried; the client was emailed a link to pay), "canceled" (it won't renew
+ * again: stopped, or ended by the gateway), "incomplete" (not paid yet).
+ */
+export type YallappSubscriptionStatus = "active" | "past_due" | "canceled" | "incomplete";
+
+/**
+ * 291.4 A plan or an add-on of an app paid by Stripe or PayPal and renewed by
+ * them each period, until the client stops it. Made when its first payment
+ * is confirmed; each paid renewal is a plan payment of its own (the first
+ * one's copy) that extends the license or the add-on once.
+ */
+export interface YallappSubscription {
+  id: string;
+  clientId: string;
+  appId: string | null;
+  provider: "stripe" | "paypal";
+  /** Stripe's subscription (sub_…) or PayPal's (I-…). */
+  providerRef: string;
+  /** Stripe's customer (cus_…), for its billing page; null with PayPal. */
+  customerRef: string | null;
+  /** The payment that started it: each renewal is its copy. */
+  firstPaymentId: string;
+  purpose: "plan" | "addon";
+  plan: Plan | null;
+  /** An add-on's own row, which each renewal extends; null for a plan. */
+  appAddonId: string | null;
+  months: PeriodMonths;
+  /** What each period charges. */
+  amountCents: number;
+  currency: CatalogCurrency;
+  status: YallappSubscriptionStatus;
+  /** Stopped by the client: it runs to the end of what was paid, then ends. */
+  cancelAtPeriodEnd: boolean;
+  /** When the paid period ends (the next renewal); null until the gateway says. */
+  currentPeriodEnd: Date | null;
+  /** The last failed renewal: when, its reference (Stripe's invoice; emailed once each), and the page to pay it. */
+  failedAt: Date | null;
+  failedRef: string | null;
+  payUrl: string | null;
+  /** 291.12 Asked to stop, and not stopped at the gateway yet: when it was last asked. Tried again until it is; null or missing once it stopped. */
+  stopAskedAt?: Date | null;
+  /** 291.12 Started with the gateway's test keys: it charges no real money, and only test keys know it. Missing: a real one. */
+  sandbox?: boolean;
+  /** When its first period was paid. */
+  createdAt: Date;
+  updatedAt: Date;
+}
 
 // Bookings managed in the dashboard (connector "bookings").
 
@@ -4735,7 +4872,9 @@ export type OwnerNoticeKind =
   // 133 An add-on ends in 7 days (`addon_ends_7:<addon row>:<end>`).
   | "addon_ends_7"
   // 134 A connected store's payment in the app whose order the platform refused (one per payment).
-  | "store_order_attention";
+  | "store_order_attention"
+  // 291 A plan or add-on of 12, 24 or 36 months renews on its own in 7 days (`renewal_soon:<subscription>:<period end>`).
+  | "renewal_soon";
 
 export interface OwnerNotice {
   id: number;
@@ -7246,8 +7385,28 @@ export interface JobRun {
   error: string | null;
 }
 
-/** 151 `build_no_mac`: GitHub had no Mac for a build's iOS job (one per build). */
-export type TeamAlertKind = "build_waiting" | "build_stalled" | "build_no_mac" | "job_missing" | "job_failed" | "crash_spike" | "push_failed" | "health" | "integration" | "mail_slow" | "firebase" | "publishing_full" | "market_payouts";
+/**
+ * 151 `build_no_mac`: GitHub had no Mac for a build's iOS job (one per build).
+ * 291.12 `payment_undelivered`, `renewal_not_stopped` and `renewal_unseen`: what
+ * clients pay Yallapp (lib/watch/payments.ts), one open alert of each.
+ */
+export type TeamAlertKind =
+  | "build_waiting"
+  | "build_stalled"
+  | "build_no_mac"
+  | "job_missing"
+  | "job_failed"
+  | "crash_spike"
+  | "push_failed"
+  | "health"
+  | "integration"
+  | "mail_slow"
+  | "firebase"
+  | "publishing_full"
+  | "market_payouts"
+  | "payment_undelivered"
+  | "renewal_not_stopped"
+  | "renewal_unseen";
 
 /**
  * 78.3 Something the team should look at (lib/watch), in the admin's bell

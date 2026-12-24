@@ -17,6 +17,7 @@ import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form"
 import { initialFormState } from "@/lib/forms";
 import { MediaPickButton } from "@/components/media-picker";
 import { useDashT } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import { FormActions, FormSection } from "@/components/page-kit";
 import { CohortSelect } from "./builder-forms";
 import { FormSaveBar } from "@/components/manage-kit-client";
@@ -145,11 +146,11 @@ export function CourseCompletionFields({ v, e, k }: Part) {
           <label htmlFor={`${k}-complete`} className="text-sm font-semibold">
             {t("learning.completeWhen")}
           </label>
-          <select id={`${k}-complete`} name="completeWhen" defaultValue={v.completeWhen || "all"} className="input input-sm">
+          <DefaultSelect id={`${k}-complete`} name="completeWhen" defaultValue={v.completeWhen || "all"} className="input input-sm">
             <option value="lessons">{t("learning.completeLessons")}</option>
             <option value="quizzes">{t("learning.completeQuizzes")}</option>
             <option value="all">{t("learning.completeAll")}</option>
-          </select>
+          </DefaultSelect>
         </div>
         <Field label={t("learning.minFinalScore")} name="minFinalScore" id={`${k}-min-score`} inputMode="numeric" defaultValue={v.minFinalScore} hint={t("learning.minFinalScoreHint")} error={e.minFinalScore} small />
       </div>

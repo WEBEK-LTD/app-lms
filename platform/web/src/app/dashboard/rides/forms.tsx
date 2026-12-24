@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { assignRideAction, cancelRideAction } from "@/app/actions/rides";
 import { FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { useDashT } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import { initialFormState } from "@/lib/forms";
 
 /** 105.2 Giving a ride to a driver. */
@@ -19,7 +20,7 @@ export function GiveRideForm({ rideId, drivers, current }: { rideId: number; dri
           <label htmlFor="f-driverId" className="text-sm font-semibold">
             {t("rides.chooseDriver")}
           </label>
-          <select id="f-driverId" name="driverId" defaultValue={current ? String(current) : ""} className="input" aria-describedby="f-driverId-error">
+          <DefaultSelect id="f-driverId" name="driverId" defaultValue={current ? String(current) : ""} className="input" aria-describedby="f-driverId-error">
             <option value="" disabled>
               —
             </option>
@@ -28,7 +29,7 @@ export function GiveRideForm({ rideId, drivers, current }: { rideId: number; dri
                 {d.label}
               </option>
             ))}
-          </select>
+          </DefaultSelect>
         </div>
         <SubmitButton className="h-11" pendingText={t("common.saving")}>
           {t("rides.give")}

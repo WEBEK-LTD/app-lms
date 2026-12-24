@@ -4,6 +4,7 @@ import type mysql from "mysql2/promise";
 import {
   communityAnswers,
   communityBookmarks,
+  communityMembers,
   communityPointEvents,
   communityQuestions,
   communityQuestionTags,
@@ -102,19 +103,29 @@ export class MysqlQaStore implements QaStore {
     return tag!;
   }
 
-  async counts() {
-    const [sections, tags, tutorials] = await Promise.all([
-      this.db.select({ id: communityQuestions.sectionId, n: count() }).from(communityQuestions).where(and(eq(communityQuestions.tenantId, this.tenantKey), eq(communityQuestions.status, "published"))).groupBy(communityQuestions.sectionId),
-      this.db
-        .select({ id: communityQuestionTags.tagId, n: count() })
-        .from(communityQuestionTags)
-        .innerJoin(communityQuestions, eq(communityQuestions.id, communityQuestionTags.questionId))
-        .where(and(eq(communityQuestions.tenantId, this.tenantKey), eq(communityQuestions.status, "published")))
-        .groupBy(communityQuestionTags.tagId),
-      this.db.select({ id: communityTutorials.sectionId, n: count() }).from(communityTutorials).where(and(eq(communityTutorials.tenantId, this.tenantKey), eq(communityTutorials.status, "published"))).groupBy(communityTutorials.sectionId),
-    ]);
-    const map = (rows: { id: string; n: number }[]) => Object.fromEntries(rows.map((r) => [r.id, Number(r.n)]));
-    return { questionSections: map(sections), tags: map(tags), tutorialSections: map(tutorials) };
+  async counts(of: "questionSections" | "tags" | "tutorialSections") {
+    const published = (t: typeof communityQuestions | typeof communityTutorials) => and(eq(t.tenantId, this.tenantKey), eq(t.status, "published"));
+    const rows =
+      of === "tutorialSections"
+        ? await this.db.select({ id: communityTutorials.sectionId, n: count() }).from(communityTutorials).where(published(communityTutorials)).groupBy(communityTutorials.sectionId)
+        : of === "tags"
+          ? await this.db
+              .select({ id: communityQuestionTags.tagId, n: count() })
+              .from(communityQuestionTags)
+              .innerJoin(communityQuestions, eq(communityQuestions.id, communityQuestionTags.questionId))
+              .where(published(communityQuestions))
+              .groupBy(communityQuestionTags.tagId)
+          : await this.db.select({ id: communityQuestions.sectionId, n: count() }).from(communityQuestions).where(published(communityQuestions)).groupBy(communityQuestions.sectionId);
+    return Object.fromEntries(rows.map((r) => [r.id, Number(r.n)]));
+  }
+
+  async questionFigures(since: Date) {
+    const q = communityQuestions;
+    const [row] = await this.db
+      .select({ all: count(), unanswered: sql<string | null>`SUM(${eq(q.answerCount, 0)})`, since: sql<string | null>`SUM(${gte(q.createdAt, since)})` })
+      .from(q)
+      .where(and(eq(q.tenantId, this.tenantKey), eq(q.status, "published")));
+    return { all: Number(row?.all ?? 0), unanswered: Number(row?.unanswered ?? 0), since: Number(row?.since ?? 0) };
   }
 
   // ——— Questions ———
@@ -224,6 +235,7 @@ export class MysqlQaStore implements QaStore {
     if (f.ids) where.push(f.ids.length ? inArray(q.id, [...f.ids]) : sql`false`);
     if (f.excludeAuthorIds?.length) where.push(notInArray(q.authorId, [...f.excludeAuthorIds]));
     for (const w of f.words ?? []) where.push(or(like(q.title, likeOf(w)), like(q.body, likeOf(w))));
+    if (f.anyWords) where.push(f.anyWords.length ? or(...f.anyWords.flatMap((w) => [like(q.title, likeOf(w)), like(q.body, likeOf(w))])) : sql`false`);
     return and(...where);
   }
 
@@ -315,6 +327,18 @@ export class MysqlQaStore implements QaStore {
       .from(a)
       .where(and(where, filter.accepted ? acceptedQuery : sql`not ${acceptedQuery}`));
     return Number(row?.n ?? 0);
+  }
+
+  async acceptedAnswersOf(memberIds: readonly string[]): Promise<Record<string, number>> {
+    if (!memberIds.length) return {};
+    const a = communityAnswers;
+    const rows = await this.db
+      .select({ id: a.authorId, n: count() })
+      .from(a)
+      .innerJoin(communityQuestions, eq(communityQuestions.acceptedAnswerId, a.id))
+      .where(and(inArray(a.authorId, [...memberIds]), eq(a.status, "published")))
+      .groupBy(a.authorId);
+    return Object.fromEntries(rows.map((r) => [r.id, Number(r.n)]));
   }
 
   async answersBy(authorId: string, limit: number): Promise<AnswerRecord[]> {
@@ -462,6 +486,7 @@ export class MysqlQaStore implements QaStore {
     if (f.authorId) where.push(eq(t.authorId, f.authorId));
     if (f.ids) where.push(f.ids.length ? inArray(t.id, [...f.ids]) : sql`false`);
     for (const w of f.words ?? []) where.push(or(like(t.title, likeOf(w)), like(t.summary, likeOf(w)), like(t.body, likeOf(w))));
+    if (f.anyWords) where.push(f.anyWords.length ? or(...f.anyWords.flatMap((w) => [like(t.title, likeOf(w)), like(t.summary, likeOf(w)), like(t.body, likeOf(w))])) : sql`false`);
     return and(...where);
   }
 
@@ -518,6 +543,8 @@ export class MysqlQaStore implements QaStore {
     const rows = await this.db
       .select({ memberId: p.memberId, points: total })
       .from(p)
+      // 285.8 This community's members only: the points of every community are in one table.
+      .innerJoin(communityMembers, and(eq(communityMembers.id, p.memberId), eq(communityMembers.tenantId, this.tenantKey)))
       .where(gte(p.createdAt, since))
       .groupBy(p.memberId)
       .having(sql`SUM(${p.points}) > 0`)

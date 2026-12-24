@@ -8,6 +8,7 @@ import { planFitsSection } from "@/lib/plans";
 import { activateClient, endOfDayUtc, regenerateLicenseKey, reinstateClient, resolveClientApp, suspendClient } from "@/lib/admin/clients";
 import { activationEmail, appLabel } from "@/lib/app/label";
 import { httpsSiteAddress, moveToWordpress } from "@/lib/app/wordpress-ready";
+import { renewalsNote } from "@/lib/apps/move";
 import { recordAudit } from "@/lib/admin/audit";
 import type { AdminPermission } from "@/lib/admin/permissions";
 import { registerClient } from "@/lib/auth/accounts";
@@ -26,6 +27,7 @@ import { emailLangOf, sendTemplate } from "@/lib/email/send";
 import { localePath } from "@/i18n/paths";
 import { getPlans } from "@/lib/settings/platform";
 import { refreshSitesSoon } from "@/lib/license/refresh-soon";
+import { stopClientRenewals, stopReplacedPlanRenewals } from "@/lib/billing/subscriptions";
 import { formatDate } from "@/components/ui";
 import { activateSchema, addClientSchema, clientDetailsSchema, releaseSchema } from "@/lib/validation";
 import { parseCountry } from "@/lib/account/country";
@@ -107,6 +109,8 @@ export async function activateClientAction(_: FormState, formData: FormData): Pr
     encryptionKey(),
     now,
   );
+  // 291 Arranged with our team: the app's plan subscription, if any, stops renewing (its paid period still runs), so it isn't charged as well.
+  const renewals = await stopReplacedPlanRenewals({ store, now, encryptionKey: encryptionKey(), urls: paymentApiUrls() }, { clientId: client.id, appId: outcome.app?.id ?? null });
   // 254 A plan the team activated by hand: the automatic contract follows when the account has paid for it.
   await afterPaidForContract(store, client.id);
   const planLabel = (await getPlans(store))[parsed.data.plan].name;
@@ -117,7 +121,7 @@ export async function activateClientAction(_: FormState, formData: FormData): Pr
     action: activated ? "client.activate" : "client.renew",
     target: app ? { type: "app", id: app.id } : { type: "client", id: client.id },
     clientId: client.id,
-    summary: `${activated ? "Activated" : "Saved"} ${user?.name ?? "the client"} on ${planLabel} until ${until}${parsed.data.paymentNote ? ` (${parsed.data.paymentNote})` : ""}${onApp(app)}`,
+    summary: `${activated ? "Activated" : "Saved"} ${user?.name ?? "the client"} on ${planLabel} until ${until}${parsed.data.paymentNote ? ` (${parsed.data.paymentNote})` : ""}${onApp(app)}${renewals.stopped.length ? `; stopped its renewal on its own (${renewals.stopped.length})` : ""}${renewals.failed.length ? `; its renewal on its own couldn't be stopped at ${renewals.failed.map((f) => f.subscription.provider === "stripe" ? "Stripe" : "PayPal").join(", ")}: stop it there` : ""}`,
     before: { status: client.status, plan: before?.plan ?? null, expiresAt: before?.expiresAt ?? null },
     after: { status: "active", plan: parsed.data.plan, expiresAt: activeUntil },
   });
@@ -159,15 +163,18 @@ async function clientIdFrom(formData: FormData, permission: AdminPermission): Pr
 export async function suspendClientAction(formData: FormData): Promise<void> {
   const { id, admin } = await clientIdFrom(formData, "clients.suspend");
   const store = await getStore();
-  await suspendClient(store, id, new Date());
+  const now = new Date();
+  await suspendClient(store, id, now);
   // 31 Each app's WordPress site learns it at once.
   refreshSitesSoon((await store.listAppsByClient(id)).map((a) => a.id));
+  // 291.12 Its card or PayPal isn't charged for apps that are paused. One the gateway doesn't stop now is asked again by the frequent job; reinstating starts none.
+  const renewals = await stopClientRenewals({ store, now, encryptionKey: encryptionKey(), urls: paymentApiUrls() }, id, "suspended");
   await recordAudit({
     actor: admin,
     action: "client.suspend",
     target: { type: "client", id },
     clientId: id,
-    summary: `Suspended ${await clientName(id)}`,
+    summary: `Suspended ${await clientName(id)}${renewalsNote(renewals)}`,
     before: { status: "active" },
     after: { status: "suspended" },
   });

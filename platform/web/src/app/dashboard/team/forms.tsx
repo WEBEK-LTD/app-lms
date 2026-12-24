@@ -6,11 +6,19 @@ import { useDashT } from "@/components/dashboard-i18n";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import type { DashKey } from "@/i18n/dashboard";
 import { initialFormState } from "@/lib/forms";
+import { keepChoice } from "@/lib/keep-choice";
 import { TEAM_AREAS, type MemberRole, type TeamArea } from "@/lib/team/permissions";
 
 export interface TeamAppChoice {
   id: string;
   label: string;
+}
+
+function tick(set: ReadonlySet<string>, id: string, on: boolean): ReadonlySet<string> {
+  const next = new Set(set);
+  if (on) next.add(id);
+  else next.delete(id);
+  return next;
 }
 
 /**
@@ -32,13 +40,16 @@ function AccessFields({
   const t = useDashT();
   const [role, setRole] = useState<MemberRole>(initial.role);
   const [some, setSome] = useState(initial.appIds !== null);
+  // 291.14 What is ticked is kept in state too: a refused invite (a wrong email) no longer clears it.
+  const [areas, setAreas] = useState<ReadonlySet<string>>(() => new Set(initial.areas));
+  const [chosen, setChosen] = useState<ReadonlySet<string>>(() => new Set(initial.appIds ?? []));
   return (
     <>
       <fieldset className="m-0 flex flex-col gap-2 border-0 p-0" aria-describedby={errors?.role ? `${prefix}-role-error` : undefined}>
         <legend className="mb-1.5 text-sm font-semibold">{t("team.role")}</legend>
         {(["manager", "staff"] as const).map((value) => (
           <label key={value} className="flex cursor-pointer items-start gap-2.5 rounded-2xl border border-(--sp-line) bg-(--sp-surface) px-3.5 py-3 has-[:checked]:border-(--sp-ink)">
-            <input type="radio" name="role" value={value} checked={role === value} onChange={() => setRole(value)} className="mt-1" />
+            <input type="radio" name="role" value={value} checked={role === value} ref={keepChoice} onChange={() => setRole(value)} className="mt-1" />
             <span className="flex flex-col gap-0.5">
               <span className="text-sm font-semibold">{t(`team.roles.${value}` as DashKey)}</span>
               <span className="text-[13px] text-(--sp-muted)">{t(`team.roleText.${value}` as DashKey)}</span>
@@ -53,7 +64,7 @@ function AccessFields({
           <div className="grid gap-2 sm:grid-cols-2">
             {TEAM_AREAS.map((area: TeamArea) => (
               <label key={area} className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-2xl border border-(--sp-line) bg-(--sp-surface) px-3.5 py-2 text-sm">
-                <input type="checkbox" name="areas" value={area} defaultChecked={initial.areas.includes(area)} />
+                <input type="checkbox" name="areas" value={area} checked={areas.has(area)} ref={keepChoice} onChange={(e) => setAreas(tick(areas, area, e.target.checked))} />
                 {t(`team.areas.${area}` as DashKey)}
               </label>
             ))}
@@ -65,18 +76,18 @@ function AccessFields({
         <fieldset className="m-0 flex flex-col gap-2 border-0 p-0" aria-describedby={errors?.appIds ? `${prefix}-apps-error` : undefined}>
           <legend className="mb-1.5 text-sm font-semibold">{t("team.apps")}</legend>
           <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm">
-            <input type="radio" name="apps" value="all" checked={!some} onChange={() => setSome(false)} />
+            <input type="radio" name="apps" value="all" checked={!some} ref={keepChoice} onChange={() => setSome(false)} />
             {t("team.allApps")}
           </label>
           <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm">
-            <input type="radio" name="apps" value="some" checked={some} onChange={() => setSome(true)} />
+            <input type="radio" name="apps" value="some" checked={some} ref={keepChoice} onChange={() => setSome(true)} />
             {t("team.someApps")}
           </label>
           {some ? (
             <div className="flex flex-col gap-2 ps-7">
               {apps.map((app) => (
                 <label key={app.id} className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm">
-                  <input type="checkbox" name="appIds" value={app.id} defaultChecked={initial.appIds?.includes(app.id) ?? false} />
+                  <input type="checkbox" name="appIds" value={app.id} checked={chosen.has(app.id)} ref={keepChoice} onChange={(e) => setChosen(tick(chosen, app.id, e.target.checked))} />
                   {app.label}
                 </label>
               ))}

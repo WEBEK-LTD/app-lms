@@ -33,7 +33,7 @@ export interface MoveMailInput {
   to: MoveMailAccount;
   /** The app's customers, orders, bookings and messages go with it. */
   data: boolean;
-  /** Its plan and renewal go with it. */
+  /** Its plan goes with it, 291.12 without what renewed it on its own (the card or PayPal of the account it leaves). */
   subscription: boolean;
   /** The team member moving it. */
   member: string;
@@ -89,7 +89,10 @@ type Words = {
     label: string;
     until: string;
     leaves: string;
+    /** To another app of the same account: what renews it on its own goes with it. */
     arrives: string;
+    /** 291.12 To another account's app: that stops. */
+    arrivesOther: string;
     invoices: string;
   };
 };
@@ -121,8 +124,8 @@ const WORDS: Record<Lang, Words> = {
     stays: "Stays",
     dataMoves: "Its customers, orders, bookings and messages go with the app.",
     dataStays: "Its customers, orders, bookings and messages stay in the account it leaves, archived and readable.",
-    subMoves: "Its plan and its renewal go to the new account.",
-    subStays: "The account it leaves keeps the plan. The app starts in the new account without one.",
+    subMoves: "Its plan goes to the new account with the same end date. If it renews on its own by card or PayPal, that stops with the move, and the new account pays for the next period.",
+    subStays: "The account it leaves keeps the plan. If it renews on its own by card or PayPal, that stops with the move. The app starts in the new account without one.",
     invoices: "Past invoices stay with whoever paid them.",
     codeLabel: "Your approval code",
     expires: "Expires in {minutes} minutes",
@@ -149,6 +152,7 @@ const WORDS: Record<Lang, Words> = {
       until: "Until",
       leaves: "{app} goes back to having no plan, like a new app.",
       arrives: "{toApp} gets the plan with the same end date and renewal.",
+      arrivesOther: "{toApp} gets the plan with the same end date. If it renews on its own by card or PayPal, that stops with the move, and the new account pays for the next period.",
       invoices: "Past invoices stay where they are.",
     },
   },
@@ -178,8 +182,8 @@ const WORDS: Record<Lang, Words> = {
     stays: "تبقى",
     dataMoves: "ينتقل عملاؤه وطلباته وحجوزاته ورسائله مع التطبيق.",
     dataStays: "يبقى عملاؤه وطلباته وحجوزاته ورسائله في الحساب الذي يغادره، مؤرشفةً ومتاحةً للاطلاع.",
-    subMoves: "تنتقل خطته وتجديدها إلى الحساب الجديد.",
-    subStays: "يحتفظ الحساب الذي يغادره بالخطة، ويبدأ التطبيق في الحساب الجديد من دون خطة.",
+    subMoves: "تنتقل خطته إلى الحساب الجديد بتاريخ الانتهاء نفسه. وإن كانت تتجدد تلقائيًا بالبطاقة أو عبر PayPal، فسيتوقف ذلك مع النقل، ويدفع الحساب الجديد عن المدة التالية.",
+    subStays: "يحتفظ الحساب الذي يغادره بالخطة، وإن كانت تتجدد تلقائيًا بالبطاقة أو عبر PayPal، فسيتوقف ذلك مع النقل. ويبدأ التطبيق في الحساب الجديد من دون خطة.",
     invoices: "تبقى الفواتير السابقة لدى من دفعها.",
     codeLabel: "رمز الموافقة",
     expires: "تنتهي صلاحيته خلال {minutes} دقيقة",
@@ -206,6 +210,7 @@ const WORDS: Record<Lang, Words> = {
       until: "حتى",
       leaves: "يعود {app} بلا خطة، مثل أي تطبيق جديد.",
       arrives: "يحصل {toApp} على الخطة بتاريخ الانتهاء والتجديد نفسيهما.",
+      arrivesOther: "يحصل {toApp} على الخطة بتاريخ الانتهاء نفسه. وإن كانت تتجدد تلقائيًا بالبطاقة أو عبر PayPal، فسيتوقف ذلك مع النقل، ويدفع الحساب الجديد عن المدة التالية.",
       invoices: "تبقى الفواتير السابقة في مكانها.",
     },
   },
@@ -235,8 +240,8 @@ const WORDS: Record<Lang, Words> = {
     stays: "Kalır",
     dataMoves: "Müşterileri, siparişleri, randevuları ve mesajları uygulamayla birlikte gider.",
     dataStays: "Müşterileri, siparişleri, randevuları ve mesajları ayrıldığı hesapta arşivlenmiş ve okunabilir olarak kalır.",
-    subMoves: "Planı ve yenilemesi yeni hesaba geçer.",
-    subStays: "Plan, ayrıldığı hesapta kalır. Uygulama yeni hesapta plansız başlar.",
+    subMoves: "Planı, aynı bitiş tarihiyle yeni hesaba geçer. Kartla veya PayPal ile kendiliğinden yenileniyorsa bu, taşımayla birlikte durur ve sonraki dönemi yeni hesap öder.",
+    subStays: "Plan, ayrıldığı hesapta kalır. Kartla veya PayPal ile kendiliğinden yenileniyorsa bu, taşımayla birlikte durur. Uygulama yeni hesapta plansız başlar.",
     invoices: "Geçmiş faturalar, ödeyen kişide kalır.",
     codeLabel: "Onay kodunuz",
     expires: "{minutes} dakika geçerlidir",
@@ -263,6 +268,7 @@ const WORDS: Record<Lang, Words> = {
       until: "Bitiş",
       leaves: "{app}, yeni bir uygulama gibi plansız kalır.",
       arrives: "{toApp}, planı aynı bitiş tarihi ve yenilemeyle alır.",
+      arrivesOther: "{toApp}, planı aynı bitiş tarihiyle alır. Plan kartla veya PayPal ile kendiliğinden yenileniyorsa bu, taşımayla birlikte durur ve sonraki dönemi yeni hesap öder.",
       invoices: "Geçmiş faturalar oldukları yerde kalır.",
     },
   },
@@ -388,6 +394,8 @@ export function moveMail(input: MoveMailInput): MoveMail {
   const plan = input.plan ?? null;
   const values = { app: input.app.name, member: input.member, from: input.from.name, to: input.to.name, minutes, date, toApp: plan?.toApp ?? "" };
   const words = plan ? w.plan : w;
+  // 291.12 One account has one owner, so one email: a plan moving between two of its apps keeps renewing, one going to another account doesn't.
+  const arrives = input.from.email === input.to.email ? w.plan.arrives : w.plan.arrivesOther;
   const subject = fill(words.subject[input.kind], values);
   const title = words.title[input.kind];
   const intro = fill(words.intro[input.kind], values);
@@ -410,7 +418,7 @@ export function moveMail(input: MoveMailInput): MoveMail {
   const pills = plan
     ? // 132.115 A plan moving: the plan and its end, and what each app is after.
       `<div style="padding-top:20px;text-align:${start};" dir="${dir}">${plan.name ? pill(w.plan.label, plan.name, true, font) : ""}${plan.until ? pill(w.plan.until, plan.until, false, font) : ""}</div>` +
-      `<div class="ym-muted" style="padding-top:4px;font-family:${font};font-size:14px;line-height:22px;color:${C.muted};text-align:${start};">${plan.next ? `${esc(plan.next)}<br />` : ""}${esc(fill(w.plan.leaves, values))}<br />${esc(fill(w.plan.arrives, values))}<br />${esc(w.plan.invoices)}</div>`
+      `<div class="ym-muted" style="padding-top:4px;font-family:${font};font-size:14px;line-height:22px;color:${C.muted};text-align:${start};">${plan.next ? `${esc(plan.next)}<br />` : ""}${esc(fill(w.plan.leaves, values))}<br />${esc(fill(arrives, values))}<br />${esc(w.plan.invoices)}</div>`
     : `<div style="padding-top:20px;text-align:${start};" dir="${dir}">${pill(w.data, input.data ? w.moves : w.stays, input.data, font)}${pill(w.subscription, input.subscription ? w.moves : w.stays, input.subscription, font)}</div>` +
       `<div class="ym-muted" style="padding-top:4px;font-family:${font};font-size:14px;line-height:22px;color:${C.muted};text-align:${start};">${esc(input.data ? w.dataMoves : w.dataStays)}<br />${esc(input.subscription ? w.subMoves : w.subStays)}<br />${esc(w.invoices)}</div>`;
 
@@ -491,7 +499,7 @@ export function moveMail(input: MoveMailInput): MoveMail {
     `${w.from}: ${input.from.name} <${input.from.email}>`,
     `${w.to}: ${input.to.name} <${input.to.email}>`,
     ...(plan
-      ? [...(plan.name ? [`${w.plan.label}: ${plan.name}${plan.until ? ` · ${w.plan.until} ${plan.until}` : ""}`] : []), ...(plan.next ? [plan.next] : []), fill(w.plan.leaves, values), fill(w.plan.arrives, values), w.plan.invoices]
+      ? [...(plan.name ? [`${w.plan.label}: ${plan.name}${plan.until ? ` · ${w.plan.until} ${plan.until}` : ""}`] : []), ...(plan.next ? [plan.next] : []), fill(w.plan.leaves, values), fill(arrives, values), w.plan.invoices]
       : [`${w.data}: ${input.data ? w.moves : w.stays}. ${input.data ? w.dataMoves : w.dataStays}`, `${w.subscription}: ${input.subscription ? w.moves : w.stays}. ${input.subscription ? w.subMoves : w.subStays}`, w.invoices]),
     "",
     ...(input.kind === "approval" && input.code ? [`${w.codeLabel}: ${input.code}`, fill(w.expires, values), ""] : []),

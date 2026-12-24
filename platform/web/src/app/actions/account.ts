@@ -9,7 +9,7 @@ import { getContact } from "@/lib/contact";
 import { dashboardLang } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import { sendTemplate } from "@/lib/email/send";
-import { appUrl } from "@/lib/env";
+import { appUrl, encryptionKey, paymentApiUrls } from "@/lib/env";
 import type { FormState } from "@/lib/forms";
 
 /**
@@ -28,6 +28,9 @@ async function deletionDeps(): Promise<DeletionDeps> {
     },
     teamEmail: (await getContact()).email,
     baseUrl: appUrl(),
+    // 291 Its renewals at Stripe and PayPal stop with the request.
+    encryptionKey: encryptionKey(),
+    urls: paymentApiUrls(),
   };
 }
 

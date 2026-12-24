@@ -6,6 +6,7 @@ import { useActionState, type ReactNode } from "react";
 import { saveFlightStatusAction, saveTravelFlightAction, saveTravelHotelAction, saveTravelRoomAction, saveTravelSettingsAction } from "@/app/actions/travel";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { useDashT } from "@/components/dashboard-i18n";
+import { DefaultSelect } from "@/components/default-select";
 import { FormActions, FormSection } from "@/components/page-kit";
 import type { DashKey } from "@/i18n/dashboard";
 import { initialFormState, type FormState } from "@/lib/forms";
@@ -45,13 +46,13 @@ function Select({ id, name, label, value, options, error }: { id: string; name: 
       <label htmlFor={id} className="text-sm font-semibold">
         {label}
       </label>
-      <select id={id} name={name} defaultValue={value} className="input">
+      <DefaultSelect id={id} name={name} defaultValue={value} className="input">
         {options.map((o) => (
           <option key={o.value} value={o.value}>
             {o.label}
           </option>
         ))}
-      </select>
+      </DefaultSelect>
       <FieldError id={`${id}-error`} error={error} />
     </div>
   );

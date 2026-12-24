@@ -12,7 +12,8 @@ export const PLAY_KEY_STEPS: DashKey[] = ["setup.playStep1", "setup.playStep2", 
 /** 283 The docs' part on it: the same anchor in every language. */
 export const PLAY_KEY_GUIDE = "/docs/google-play#let-us-upload-every-update";
 
-export function PlayKeySteps({ open }: { open: boolean }) {
+/** `upload`: the last step's words where the file is sent (Setup's by default; 283.7 Publishing's own button). */
+export function PlayKeySteps({ open, upload = "setup.playStep5" }: { open: boolean; upload?: DashKey }) {
   const t = useDashT();
   const lang = useDashLang();
   const bold = { b: (chunk: string) => <b className="font-semibold text-midnight">{chunk}</b> };
@@ -27,7 +28,7 @@ export function PlayKeySteps({ open }: { open: boolean }) {
         <ol className="m-0 flex list-decimal flex-col gap-2 ps-5 marker:font-semibold marker:text-midnight">
           {PLAY_KEY_STEPS.map((key) => (
             <li key={key} className="ps-1">
-              {richText(t(key), bold)}
+              {richText(t(key === "setup.playStep5" ? upload : key), bold)}
             </li>
           ))}
         </ol>

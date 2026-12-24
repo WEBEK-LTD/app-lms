@@ -32,10 +32,12 @@ import type { Agency, AgencyAddressPatch, AgencyApplication, AgencyApplicationSt
 import type { CatalogOrderLine } from "./types";
 import type { StoreWheel, StoreWheelSpin } from "./types";
 import type { StoreLive, StoreLiveReminder } from "./types";
+import type { YallappSubscription } from "./types";
 import type { StoreGroup, StoreGroupDeal, StoreGroupJoin, StoreGroupMember, StoreGroupMemberOutcome, StoreGroupPlace, StoreGroupStatus } from "./types";
 import { cancelledVendors } from "./vendor-parts";
 import { createHash } from "node:crypto";
 import { and, asc, count, desc, eq, getTableColumns, getTableName, gt, gte, inArray, is, isNotNull, isNull, like, lt, lte, ne, not, or, sql, type SQL } from "drizzle-orm";
+import type { PeriodMonths } from "../billing/periods";
 import { drizzle, type MySql2Database } from "drizzle-orm/mysql2";
 import { getTableConfig, MySqlTable as MySqlTableClass, type AnyMySqlColumn, type MySqlTable } from "drizzle-orm/mysql-core";
 import { APP_TABLES, type AppTableRole } from "../apps/app-tables";
@@ -175,6 +177,9 @@ import type {
   DataStore,
   HostedDevicePatch,
   LicensePatch,
+  LicenseRead,
+  PackChange,
+  TimeGiven,
   ReleasePatch,
   SetupRequestRow,
   SigningKeyColumn,
@@ -257,7 +262,7 @@ import type { DemoPurgeCounts } from "./types";
 import type { AppLinkTarget, CrashIssue, CrashIssueStatus, CrashReportInput } from "./types";
 import type { ApiWebhook, ApiWebhookEvent, ApiWebhookPatch } from "./types";
 import type { PaymentRefund, RefundKind } from "./types";
-import type { OwnerDevice, OwnerDevicePatch } from "./types";
+import type { OwnerDevice, OwnerDevicePatch, OwnerPushSounds } from "./types";
 import type { TeamActivity, TeamInvitation, TeamInvitationPatch, TeamMember, TeamMemberRow } from "./types";
 import type { AccountDeletionClose, AccountDeletionRequest, AccountDeletionStatus } from "./types";
 import type { CouponClaimLimits, UserSession, UserTwoFactor } from "./types";
@@ -271,6 +276,8 @@ import type {
   Artifact,
   Asset,
   Build,
+  BuildFiles,
+  BuildHead,
   BuildVariant,
   BuildStatus,
   CatalogCategory,
@@ -465,6 +472,30 @@ export function retryingPool(pool: mysql.Pool): mysql.Pool {
 
 function errorCode(error: unknown): string | undefined {
   return errorField(error, "code");
+}
+
+/** 291.12 Undoes givePaymentTime's transaction: what the time was added to isn't as it was read any more. */
+class ChangedMeanwhile extends Error {}
+
+/** 291.12 New storage packs, and renewed ones' new ends, within a payment's transaction. */
+async function writePacks(tx: Tx, packs: PackChange[]): Promise<void> {
+  const t = schema.storagePacks;
+  for (const pack of packs) {
+    if ("create" in pack) await tx.insert(t).values(pack.create);
+    else await tx.update(t).set(pack.patch).where(eq(t.id, pack.id));
+  }
+}
+
+/** 291.12 The license, while its plan, end and waiting plan are as they were read. */
+function licenseAsRead(read: LicenseRead) {
+  const t = schema.licenses;
+  return and(
+    eq(t.id, read.id),
+    eq(t.plan, read.plan),
+    eq(t.expiresAt, read.expiresAt),
+    read.nextPlan ? eq(t.nextPlan, read.nextPlan) : isNull(t.nextPlan),
+    read.nextPlanAt ? eq(t.nextPlanAt, read.nextPlanAt) : isNull(t.nextPlanAt),
+  );
 }
 
 /** A string field of the error or of its causes (drizzle wraps mysql2's error in `cause`). */
@@ -669,27 +700,44 @@ export class MysqlStore implements DataStore {
     }
   }
 
-  async payFromAgencyBalance(entry: AgencyLedgerEntry, payment: PlanPayment): Promise<boolean> {
-    if (entry.amountCents >= 0) return false;
+  async payFromAgencyBalance(entry: AgencyLedgerEntry | null, payment: PlanPayment, saleId?: string): Promise<boolean> {
+    const agencyId = entry?.agencyId ?? payment.agencyId;
+    if (!agencyId || (entry && entry.amountCents >= 0)) return false;
     const t = schema.agencyLedger;
-    return this.run((db) =>
-      db.transaction(async (tx) => {
-        // The agency's row is locked until the line is saved: two plans paid at once are counted one after the other.
-        const [agency] = await tx.select({ id: schema.agencies.id }).from(schema.agencies).where(eq(schema.agencies.id, entry.agencyId)).for("update");
-        if (!agency) return false;
-        const [row] = await tx
-          .select({ sum: sql<string | null>`sum(${t.amountCents})` })
-          .from(t)
-          .where(and(eq(t.agencyId, entry.agencyId), eq(t.currency, entry.currency)));
-        if (Number(row?.sum ?? 0) + entry.amountCents < 0) return false;
-        await tx.insert(schema.planPayments).values(payment);
-        await tx.insert(t).values({ ...entry, planPaymentId: payment.id });
-        return true;
-      }),
-    );
+    const s = schema.agencySales;
+    try {
+      return await this.run((db) =>
+        db.transaction(async (tx) => {
+          // The agency's row is locked until the line is saved: two plans paid at once are counted one after the other.
+          const [agency] = await tx.select({ id: schema.agencies.id }).from(schema.agencies).where(eq(schema.agencies.id, agencyId)).for("update");
+          if (!agency) return false;
+          if (entry) {
+            const [row] = await tx
+              .select({ sum: sql<string | null>`sum(${t.amountCents})` })
+              .from(t)
+              .where(and(eq(t.agencyId, agencyId), eq(t.currency, entry.currency)));
+            if (Number(row?.sum ?? 0) + entry.amountCents < 0) return false;
+          }
+          await tx.insert(schema.planPayments).values(payment);
+          if (saleId) {
+            const [started] = await tx
+              .update(s)
+              .set({ planPaymentId: payment.id, startedAt: payment.createdAt })
+              .where(and(eq(s.id, saleId), eq(s.status, "paid"), isNull(s.planPaymentId)));
+            // Started a moment ago by another payment: this one is undone.
+            if (started.affectedRows !== 1) throw new ChangedMeanwhile();
+          }
+          if (entry) await tx.insert(t).values({ ...entry, planPaymentId: payment.id });
+          return true;
+        }),
+      );
+    } catch (error) {
+      if (error instanceof ChangedMeanwhile) return false;
+      throw error;
+    }
   }
 
-// 92.6 Clients' plans paid to their agency.
+  // 92.6 Clients' plans paid to their agency.
 
   async createAgencySale(sale: AgencySale): Promise<void> {
     await this.run((db) => db.insert(schema.agencySales).values(sale));
@@ -705,13 +753,22 @@ export class MysqlStore implements DataStore {
     return rows[0] ?? null;
   }
 
-  async listAgencySales(input: { agencyId?: string; clientId?: string; appId?: string; limit: number }): Promise<AgencySale[]> {
+  async listAgencySales(input: { agencyId?: string; clientId?: string; appId?: string; status?: AgencySale["status"]; startedAfter?: Date; startedBefore?: Date; limit: number }): Promise<AgencySale[]> {
     const t = schema.agencySales;
     return this.run((db) =>
       db
         .select()
         .from(t)
-        .where(and(input.agencyId ? eq(t.agencyId, input.agencyId) : undefined, input.clientId ? eq(t.clientId, input.clientId) : undefined, input.appId ? eq(t.appId, input.appId) : undefined))
+        .where(
+          and(
+            input.agencyId ? eq(t.agencyId, input.agencyId) : undefined,
+            input.clientId ? eq(t.clientId, input.clientId) : undefined,
+            input.appId ? eq(t.appId, input.appId) : undefined,
+            input.status ? eq(t.status, input.status) : undefined,
+            input.startedAfter ? gte(t.createdAt, input.startedAfter) : undefined,
+            input.startedBefore ? lte(t.createdAt, input.startedBefore) : undefined,
+          ),
+        )
         .orderBy(desc(t.createdAt), desc(t.id))
         .limit(input.limit),
     );
@@ -932,6 +989,62 @@ export class MysqlStore implements DataStore {
     await this.run((db) => db.update(schema.licenses).set({ ...patch, updatedAt: now }).where(eq(schema.licenses.id, id)));
   }
 
+  async changeLicense(read: LicenseRead, patch: LicensePatch, now: Date): Promise<boolean> {
+    const [result] = await this.run((db) =>
+      db
+        .update(schema.licenses)
+        .set({ ...patch, updatedAt: now })
+        .where(licenseAsRead(read)),
+    );
+    return result.affectedRows === 1;
+  }
+
+  async giveLicenseTime(paymentId: string, change: ({ create: License } | { read: LicenseRead; patch: LicensePatch }) & { packs?: PackChange[] }, now: Date): Promise<TimeGiven> {
+    return this.givePaymentTime(paymentId, now, async (tx) => {
+      const t = schema.licenses;
+      await writePacks(tx, change.packs ?? []);
+      if ("read" in change) {
+        const [result] = await tx
+          .update(t)
+          .set({ ...change.patch, updatedAt: now })
+          .where(licenseAsRead(change.read));
+        return result.affectedRows === 1;
+      }
+      const { create } = change;
+      if (create.appId === null) {
+        // No unique index covers a license without an app: the account's row, locked, keeps two from being made at once, or one just after the first app (which takes it) was.
+        const a = schema.apps;
+        await tx.select({ id: schema.clients.id }).from(schema.clients).where(eq(schema.clients.id, create.clientId)).for("update");
+        const [had] = await tx.select({ id: t.id }).from(t).where(and(eq(t.clientId, create.clientId), isNull(t.appId))).limit(1);
+        const [app] = await tx.select({ id: a.id }).from(a).where(and(eq(a.clientId, create.clientId), ne(a.section, "studio"), liveApp())).limit(1);
+        if (had || app) return false;
+      }
+      await tx.insert(t).values(create);
+      return true;
+    });
+  }
+
+  /** 291.12 Marks the payment as added and writes what it's added to, both or neither. A row someone else made a moment ago (a unique index refuses the second) counts as changed. */
+  private async givePaymentTime(paymentId: string, now: Date, write: (tx: Tx) => Promise<boolean>): Promise<TimeGiven> {
+    const t = schema.planPayments;
+    try {
+      return await this.run((db) =>
+        db.transaction(async (tx): Promise<TimeGiven> => {
+          const [marked] = await tx
+            .update(t)
+            .set({ givenAt: now })
+            .where(and(eq(t.id, paymentId), isNull(t.givenAt)));
+          if (marked.affectedRows !== 1) return "before";
+          if (!(await write(tx))) throw new ChangedMeanwhile();
+          return "given";
+        }),
+      );
+    } catch (error) {
+      if (error instanceof ChangedMeanwhile || errorCode(error) === "ER_DUP_ENTRY") return "changed";
+      throw error;
+    }
+  }
+
   async listLicensesEndedBetween(from: Date, to: Date): Promise<License[]> {
     const t = schema.licenses;
     return this.run((db) =>
@@ -1007,7 +1120,8 @@ export class MysqlStore implements DataStore {
         // Locks the account's row, so two apps created at once can't both be "the first".
         await tx.select({ id: schema.clients.id }).from(schema.clients).where(eq(schema.clients.id, app.clientId)).for("update");
         // 103R.3 A Studio project is on Studio's own plans: only the first regular app takes what came before it.
-        const [existing] = await tx.select({ n: count() }).from(schema.apps).where(and(eq(schema.apps.clientId, app.clientId), ne(schema.apps.section, "studio")));
+        // 291.12 An app being deleted (its row waits 7 days) isn't there any more: what is paid after it is for the next one.
+        const [existing] = await tx.select({ n: count() }).from(schema.apps).where(and(eq(schema.apps.clientId, app.clientId), ne(schema.apps.section, "studio"), liveApp()));
         await tx.insert(schema.apps).values(app);
         if (app.section === "studio" || Number(existing?.n ?? 0) > 0) return;
         // The account's first app takes what was paid and given before it existed.
@@ -1019,6 +1133,11 @@ export class MysqlStore implements DataStore {
           .update(schema.planPayments)
           .set({ appId: app.id })
           .where(and(eq(schema.planPayments.clientId, app.clientId), isNull(schema.planPayments.appId)));
+        // 291.12 And what renews it: shown on the app's page, stopped with it.
+        await tx
+          .update(schema.yallappSubscriptions)
+          .set({ appId: app.id })
+          .where(and(eq(schema.yallappSubscriptions.clientId, app.clientId), isNull(schema.yallappSubscriptions.appId)));
       }),
     );
   }
@@ -1137,6 +1256,38 @@ export class MysqlStore implements DataStore {
         .limit(limit),
     );
     return rows.map(toBuild);
+  }
+
+  async listBuildFiles(which: { ids: readonly string[] } | { appIds: readonly string[]; variants: readonly BuildVariant[] }): Promise<BuildFiles[]> {
+    const b = schema.builds;
+    const nothing = "ids" in which ? !which.ids.length : !which.appIds.length || !which.variants.length;
+    if (nothing) return [];
+    const rows = await this.run((db) =>
+      db
+        .select({ id: b.id, appId: b.appId, variant: b.variant, number: b.number, status: b.status, artifacts: b.artifacts })
+        .from(b)
+        .where("ids" in which ? inArray(b.id, [...which.ids]) : and(inArray(b.appId, [...which.appIds]), inArray(b.variant, [...which.variants])))
+        .orderBy(desc(b.number)),
+    );
+    return rows.map((row) => ({ ...row, artifacts: row.artifacts as Artifact[] }));
+  }
+
+  async listNewestBuilds(appIds: readonly string[], limit: number): Promise<BuildHead[]> {
+    if (!appIds.length) return [];
+    const b = schema.builds;
+    return this.run((db) => {
+      const placed = db
+        .select({ id: b.id, place: sql<number>`row_number() over (partition by ${b.appId}, ${b.variant} order by ${b.number} desc)`.as("place") })
+        .from(b)
+        .where(inArray(b.appId, [...appIds]))
+        .as("placed");
+      return db
+        .select({ id: b.id, appId: b.appId, variant: b.variant, number: b.number, versionName: b.versionName, status: b.status, release: b.release, createdAt: b.createdAt, updatedAt: b.updatedAt })
+        .from(b)
+        .innerJoin(placed, eq(placed.id, b.id))
+        .where(lte(placed.place, limit))
+        .orderBy(desc(b.number));
+    });
   }
 
   async listBuilds(input: { status?: BuildStatus; limit: number; newestFirst?: boolean }): Promise<Build[]> {
@@ -1667,6 +1818,13 @@ export class MysqlStore implements DataStore {
   async listAppFirebaseApps(appId: string): Promise<AppFirebaseApp[]> {
     const t = schema.appFirebaseApps;
     const rows = await this.run((db) => db.select().from(t).where(eq(t.appId, appId)));
+    return rows.sort(firebaseAppOrder);
+  }
+
+  async listFirebaseAppsOfApps(appIds: readonly string[]): Promise<AppFirebaseApp[]> {
+    if (!appIds.length) return [];
+    const t = schema.appFirebaseApps;
+    const rows = await this.run((db) => db.select().from(t).where(inArray(t.appId, [...appIds])));
     return rows.sort(firebaseAppOrder);
   }
 
@@ -3691,15 +3849,36 @@ export class MysqlStore implements DataStore {
     return result.affectedRows;
   }
 
-  async listMarketplaceOrders(limit: number): Promise<CatalogOrder[]> {
+  async listMarketplaceOrders(limit: number, options: { deleted?: boolean } = {}): Promise<CatalogOrder[]> {
     return this.run((db) =>
       db
         .select()
         .from(schema.catalogOrders)
-        .where(and(isNotNull(schema.catalogOrders.commissionCents), isNotNull(schema.catalogOrders.paidAt)))
+        .where(marketplaceSales(options.deleted))
         .orderBy(desc(schema.catalogOrders.paidAt))
         .limit(limit),
     );
+  }
+
+  async countMarketplaceOrders(options: { deleted?: boolean } = {}): Promise<number> {
+    const [row] = await this.run((db) => db.select({ n: count() }).from(schema.catalogOrders).where(marketplaceSales(options.deleted)));
+    return row?.n ?? 0;
+  }
+
+  async setMarketplaceSalesDeleted(input: { ids?: number[]; at: Date | null }): Promise<CatalogOrder[]> {
+    if (input.ids?.length === 0) return [];
+    const t = schema.catalogOrders;
+    const rows = await this.run((db) =>
+      db
+        .select()
+        .from(t)
+        .where(and(marketplaceSales(input.at === null), input.ids ? inArray(t.id, input.ids) : undefined)),
+    );
+    for (let i = 0; i < rows.length; i += 500) {
+      const ids = rows.slice(i, i + 500).map((r) => r.id);
+      await this.run((db) => db.update(t).set({ saleDeletedAt: input.at }).where(inArray(t.id, ids)));
+    }
+    return rows.map((r) => ({ ...r, saleDeletedAt: input.at }));
   }
 
   async createPlanPayment(payment: PlanPayment): Promise<void> {
@@ -3715,10 +3894,38 @@ export class MysqlStore implements DataStore {
     const [result] = await this.run((db) =>
       db
         .update(schema.planPayments)
-        .set({ status: "paid", paymentId, paidAt: now })
+        // 291.11 One our team deleted while it was still being paid is back: the money is real. 291.12 What it paid for is to deliver now.
+        .set({ status: "paid", paymentId, paidAt: now, deletedAt: null, deletedBy: null, undeliveredSince: now })
         .where(and(eq(schema.planPayments.id, id), eq(schema.planPayments.status, "pending"))),
     );
     return result.affectedRows === 1;
+  }
+
+  async claimPlanDelivery(id: string, now: Date, startedBefore: Date): Promise<boolean> {
+    const t = schema.planPayments;
+    const [result] = await this.run((db) =>
+      db
+        .update(t)
+        .set({ undeliveredSince: now })
+        .where(and(eq(t.id, id), eq(t.status, "paid"), lt(t.undeliveredSince, startedBefore))),
+    );
+    return result.affectedRows === 1;
+  }
+
+  async finishPlanDelivery(id: string): Promise<void> {
+    await this.run((db) => db.update(schema.planPayments).set({ undeliveredSince: null }).where(eq(schema.planPayments.id, id)));
+  }
+
+  async listUndeliveredPlanPayments(input: { paidAfter: Date; startedBefore: Date; limit: number }): Promise<PlanPayment[]> {
+    const t = schema.planPayments;
+    return (await this.run((db) =>
+      db
+        .select()
+        .from(t)
+        .where(and(eq(t.status, "paid"), lt(t.undeliveredSince, input.startedBefore), gt(t.paidAt, input.paidAfter)))
+        .orderBy(asc(t.undeliveredSince))
+        .limit(input.limit),
+    )) as PlanPayment[];
   }
 
   async failPlanPayment(id: string): Promise<void> {
@@ -3730,13 +3937,143 @@ export class MysqlStore implements DataStore {
     );
   }
 
-  async listPlanPayments(input: { clientId?: string; appId?: string; id?: string; status?: PlanPaymentStatus; agencyId?: string; limit: number }): Promise<PlanPayment[]> {
+  async createRenewalPayment(payment: PlanPayment): Promise<boolean> {
+    try {
+      await this.run((db) => db.insert(schema.planPayments).values(payment));
+      return true;
+    } catch (error) {
+      // 291.4 The same period's renewal, recorded by another trigger a moment ago.
+      if (errorCode(error) === "ER_DUP_ENTRY") return false;
+      throw error;
+    }
+  }
+
+  // 291.4 Yallapp's subscriptions
+
+  async createYallappSubscription(subscription: YallappSubscription): Promise<boolean> {
+    try {
+      await this.run((db) => db.insert(schema.yallappSubscriptions).values(subscription));
+      return true;
+    } catch (error) {
+      if (errorCode(error) === "ER_DUP_ENTRY") return false;
+      throw error;
+    }
+  }
+
+  async getYallappSubscription(id: string): Promise<YallappSubscription | null> {
+    const [row] = await this.run((db) => db.select().from(schema.yallappSubscriptions).where(eq(schema.yallappSubscriptions.id, id)).limit(1));
+    return (row as YallappSubscription | undefined) ?? null;
+  }
+
+  async getYallappSubscriptionByRef(provider: YallappSubscription["provider"], providerRef: string): Promise<YallappSubscription | null> {
+    const [row] = await this.run((db) =>
+      db
+        .select()
+        .from(schema.yallappSubscriptions)
+        .where(and(eq(schema.yallappSubscriptions.provider, provider), eq(schema.yallappSubscriptions.providerRef, providerRef)))
+        .limit(1),
+    );
+    return (row as YallappSubscription | undefined) ?? null;
+  }
+
+  async updateYallappSubscription(id: string, patch: Partial<Omit<YallappSubscription, "id" | "clientId" | "provider" | "providerRef" | "createdAt">>): Promise<void> {
+    if (!Object.keys(patch).length) return;
+    await this.run((db) => db.update(schema.yallappSubscriptions).set(patch).where(eq(schema.yallappSubscriptions.id, id)));
+  }
+
+  async listYallappSubscriptionsDue(input: { endedBefore: Date; checkedBefore: Date; limit: number }): Promise<YallappSubscription[]> {
+    const t = schema.yallappSubscriptions;
+    return (await this.run((db) =>
+      db
+        .select()
+        .from(t)
+        .where(and(inArray(t.status, ["active", "past_due"]), or(isNull(t.currentPeriodEnd), lt(t.currentPeriodEnd, input.endedBefore)), lt(t.updatedAt, input.checkedBefore)))
+        .orderBy(asc(t.updatedAt))
+        .limit(input.limit),
+    )) as YallappSubscription[];
+  }
+
+  async listYallappSubscriptionsToStop(input: { askedBefore: Date; limit: number }): Promise<YallappSubscription[]> {
+    const t = schema.yallappSubscriptions;
+    const c = schema.clients;
+    const a = schema.apps;
+    const nobodyUses = or(eq(c.status, "suspended"), isNotNull(a.deletedAt), ne(a.clientId, t.clientId));
+    return (await this.run((db) =>
+      db
+        .select(getTableColumns(t))
+        .from(t)
+        .innerJoin(c, eq(c.id, t.clientId))
+        .leftJoin(a, eq(a.id, t.appId))
+        .where(and(inArray(t.status, ["active", "past_due"]), eq(t.cancelAtPeriodEnd, false), or(lt(t.stopAskedAt, input.askedBefore), and(isNull(t.stopAskedAt), nobodyUses))))
+        .orderBy(asc(t.stopAskedAt))
+        .limit(input.limit),
+    )) as YallappSubscription[];
+  }
+
+  async listYallappSubscriptionsRenewing(input: { from: Date; to: Date; months: number[]; limit: number }): Promise<YallappSubscription[]> {
+    const t = schema.yallappSubscriptions;
+    return (await this.run((db) =>
+      db
+        .select()
+        .from(t)
+        .where(and(eq(t.status, "active"), eq(t.cancelAtPeriodEnd, false), inArray(t.months, input.months as PeriodMonths[]), gt(t.currentPeriodEnd, input.from), lte(t.currentPeriodEnd, input.to)))
+        .orderBy(asc(t.currentPeriodEnd))
+        .limit(input.limit),
+    )) as YallappSubscription[];
+  }
+
+  async listYallappSubscriptions(input: { clientId?: string; appId?: string; limit: number }): Promise<YallappSubscription[]> {
+    return (await this.run((db) =>
+      db
+        .select()
+        .from(schema.yallappSubscriptions)
+        .where(
+          and(
+            input.clientId ? eq(schema.yallappSubscriptions.clientId, input.clientId) : undefined,
+            input.appId ? eq(schema.yallappSubscriptions.appId, input.appId) : undefined,
+          ),
+        )
+        .orderBy(desc(schema.yallappSubscriptions.createdAt))
+        .limit(input.limit),
+    )) as YallappSubscription[];
+  }
+
+  async countPlanPayments(input: { status?: PlanPaymentStatus; deleted?: boolean } = {}): Promise<number> {
+    const t = schema.planPayments;
+    const [row] = await this.run((db) =>
+      db
+        .select({ n: count() })
+        .from(t)
+        .where(and(input.deleted ? isNotNull(t.deletedAt) : isNull(t.deletedAt), input.status ? eq(t.status, input.status) : undefined)),
+    );
+    return row?.n ?? 0;
+  }
+
+  async setPlanPaymentsDeleted(input: { ids?: string[]; status?: PlanPaymentStatus; deleted: { at: Date; by: string } | null }): Promise<PlanPayment[]> {
+    if (input.ids?.length === 0) return [];
+    const t = schema.planPayments;
+    const mark = { deletedAt: input.deleted?.at ?? null, deletedBy: input.deleted?.by.slice(0, 191) ?? null };
+    const rows = (await this.run((db) =>
+      db
+        .select()
+        .from(t)
+        .where(and(input.deleted ? isNull(t.deletedAt) : isNotNull(t.deletedAt), input.ids ? inArray(t.id, input.ids) : undefined, input.status ? eq(t.status, input.status) : undefined)),
+    )) as PlanPayment[];
+    for (let i = 0; i < rows.length; i += 500) {
+      const ids = rows.slice(i, i + 500).map((r) => r.id);
+      await this.run((db) => db.update(t).set(mark).where(inArray(t.id, ids)));
+    }
+    return rows.map((r) => ({ ...r, ...mark }));
+  }
+
+  async listPlanPayments(input: { clientId?: string; appId?: string; id?: string; status?: PlanPaymentStatus; agencyId?: string; deleted?: "only" | "with"; limit: number }): Promise<PlanPayment[]> {
     return (await this.run((db) =>
       db
         .select()
         .from(schema.planPayments)
         .where(
           and(
+            input.deleted === "with" ? undefined : input.deleted === "only" ? isNotNull(schema.planPayments.deletedAt) : isNull(schema.planPayments.deletedAt),
             input.agencyId ? eq(schema.planPayments.agencyId, input.agencyId) : undefined,
             input.clientId ? eq(schema.planPayments.clientId, input.clientId) : undefined,
             input.appId ? eq(schema.planPayments.appId, input.appId) : undefined,
@@ -4330,6 +4667,13 @@ export class MysqlStore implements DataStore {
     const t = schema.deliverySettings;
     const [row] = await this.run((db) => db.select().from(t).where(eq(t.appId, appId)).limit(1));
     return row?.settings ?? null;
+  }
+
+  async listDeliverySettings(appIds: readonly string[]): Promise<Map<string, DeliverySettings>> {
+    if (!appIds.length) return new Map();
+    const t = schema.deliverySettings;
+    const rows = await this.run((db) => db.select({ appId: t.appId, settings: t.settings }).from(t).where(inArray(t.appId, [...appIds])));
+    return new Map(rows.map((row) => [row.appId, row.settings]));
   }
 
   async saveDeliverySettings(appId: string, settings: DeliverySettings, now: Date): Promise<void> {
@@ -7882,17 +8226,20 @@ export class MysqlStore implements DataStore {
         lte(t.createdAt, query.startedBefore),
         or(isNull(t.providerCheckedAt), lte(t.providerCheckedAt, query.checkedBefore)),
       );
+    // NULL sorts first in ascending order: payments never asked about come first.
+    const order = (t: typeof schema.catalogOrders | typeof schema.planPayments | typeof schema.donations) => [asc(t.providerCheckedAt), asc(t.createdAt)];
     const [orders, plans, donations] = await Promise.all([
-      this.run((db) => db.select().from(schema.catalogOrders).where(where(schema.catalogOrders)).orderBy(asc(schema.catalogOrders.createdAt)).limit(query.limit)),
-      this.run((db) => db.select().from(schema.planPayments).where(where(schema.planPayments)).orderBy(asc(schema.planPayments.createdAt)).limit(query.limit)),
-      this.run((db) => db.select().from(schema.donations).where(where(schema.donations)).orderBy(asc(schema.donations.createdAt)).limit(query.limit)),
+      this.run((db) => db.select().from(schema.catalogOrders).where(where(schema.catalogOrders)).orderBy(...order(schema.catalogOrders)).limit(query.limit)),
+      this.run((db) => db.select().from(schema.planPayments).where(where(schema.planPayments)).orderBy(...order(schema.planPayments)).limit(query.limit)),
+      this.run((db) => db.select().from(schema.donations).where(where(schema.donations)).orderBy(...order(schema.donations)).limit(query.limit)),
     ]);
     const all: PendingPayment[] = [
       ...orders.map((record) => ({ kind: "order" as const, record: record as CatalogOrder })),
       ...plans.map((record) => ({ kind: "plan" as const, record: record as PlanPayment })),
       ...donations.map((record) => ({ kind: "donation" as const, record: record as Donation })),
     ];
-    return all.sort((a, b) => a.record.createdAt.getTime() - b.record.createdAt.getTime()).slice(0, query.limit);
+    const asked = (p: PendingPayment) => p.record.providerCheckedAt?.getTime() ?? 0;
+    return all.sort((a, b) => asked(a) - asked(b) || a.record.createdAt.getTime() - b.record.createdAt.getTime()).slice(0, query.limit);
   }
 
   async markPaymentChecked(kind: PendingPayment["kind"], id: string | number, now: Date): Promise<void> {
@@ -7935,7 +8282,7 @@ export class MysqlStore implements DataStore {
       db
         .select()
         .from(schema.planPayments)
-        .where(and(eq(schema.planPayments.status, "paid"), gte(schema.planPayments.paidAt, since))),
+        .where(and(eq(schema.planPayments.status, "paid"), isNull(schema.planPayments.deletedAt), gte(schema.planPayments.paidAt, since))),
     );
   }
 
@@ -7944,7 +8291,7 @@ export class MysqlStore implements DataStore {
       db
         .select()
         .from(schema.catalogOrders)
-        .where(and(isNotNull(schema.catalogOrders.commissionCents), gte(schema.catalogOrders.paidAt, since))),
+        .where(and(isNotNull(schema.catalogOrders.commissionCents), isNull(schema.catalogOrders.saleDeletedAt), gte(schema.catalogOrders.paidAt, since))),
     );
   }
 
@@ -8152,7 +8499,8 @@ export class MysqlStore implements DataStore {
         const group = [...new Set([redemption.couponId, ...(limits.oneOfCoupons ?? [])])].sort();
         const locked = await tx.select({ id: schema.coupons.id }).from(schema.coupons).where(inArray(schema.coupons.id, group)).orderBy(asc(schema.coupons.id)).for("update");
         if (!locked.some((row) => row.id === redemption.couponId)) return false;
-        const counted = or(eq(t.status, "redeemed"), and(eq(t.status, "pending"), gt(t.createdAt, limits.pendingSince)));
+        // 291.11 A use whose payment our team deleted is free again.
+        const counted = and(paymentNotDeleted(), or(eq(t.status, "redeemed"), and(eq(t.status, "pending"), gt(t.createdAt, limits.pendingSince))));
         if (limits.oneOfCoupons?.length) {
           const [held] = await tx.select({ n: count() }).from(t).where(and(inArray(t.couponId, group), eq(t.clientId, redemption.clientId), counted));
           if (Number(held?.n ?? 0) > 0) return false;
@@ -8181,13 +8529,14 @@ export class MysqlStore implements DataStore {
     );
   }
 
-  async listCouponRedemptions(input: { couponId?: string; clientId?: string }): Promise<CouponRedemption[]> {
+  async listCouponRedemptions(input: { couponId?: string; clientId?: string; deleted?: "with" }): Promise<CouponRedemption[]> {
     return this.run((db) =>
       db
         .select()
         .from(schema.couponRedemptions)
         .where(
           and(
+            input.deleted === "with" ? undefined : paymentNotDeleted(),
             input.couponId !== undefined ? eq(schema.couponRedemptions.couponId, input.couponId) : undefined,
             input.clientId !== undefined ? eq(schema.couponRedemptions.clientId, input.clientId) : undefined,
           ),
@@ -9610,6 +9959,14 @@ export class MysqlStore implements DataStore {
     await this.run((db) => db.update(schema.storagePacks).set(patch).where(eq(schema.storagePacks.id, id)));
   }
 
+  async giveStoragePacks(paymentId: string, packs: PackChange[], now: Date): Promise<boolean> {
+    const given = await this.givePaymentTime(paymentId, now, async (tx) => {
+      await writePacks(tx, packs);
+      return true;
+    });
+    return given === "given";
+  }
+
   async deleteStoragePack(appId: string, id: string): Promise<void> {
     const p = schema.storagePacks;
     await this.run((db) => db.delete(p).where(and(eq(p.appId, appId), eq(p.id, id))));
@@ -9618,6 +9975,22 @@ export class MysqlStore implements DataStore {
   // 133 Add-ons each app has
   async createAppAddon(addon: AppAddon): Promise<void> {
     await this.run((db) => db.insert(schema.appAddons).values(addon));
+  }
+
+  async giveAddonTime(paymentId: string, change: { create: AppAddon } | { read: Pick<AppAddon, "id" | "activeUntil" | "status">; patch: AppAddonPatch }, now: Date): Promise<TimeGiven> {
+    return this.givePaymentTime(paymentId, now, async (tx) => {
+      const t = schema.appAddons;
+      if ("create" in change) {
+        await tx.insert(t).values(change.create);
+        return true;
+      }
+      const { read } = change;
+      const [result] = await tx
+        .update(t)
+        .set(change.patch)
+        .where(and(eq(t.id, read.id), eq(t.status, read.status), read.activeUntil ? eq(t.activeUntil, read.activeUntil) : isNull(t.activeUntil)));
+      return result.affectedRows === 1;
+    });
   }
 
   async getAppAddon(id: string): Promise<AppAddon | null> {
@@ -9703,6 +10076,24 @@ export class MysqlStore implements DataStore {
     const e = entitlement;
     const set = { activeUntil: e.activeUntil, boughtAs: e.boughtAs, source: e.source, renew: e.renew, lastPaymentId: e.lastPaymentId, grantedBy: e.grantedBy, remindedFor: e.remindedFor, updatedAt: e.updatedAt };
     await this.run((db) => db.insert(schema.yallaEntitlements).values(entitlement).onDuplicateKeyUpdate({ set }));
+  }
+
+  async giveYallaTime(paymentId: string, changes: { read: Pick<YallaEntitlement, "id" | "activeUntil"> | null; next: YallaEntitlement }[], now: Date): Promise<TimeGiven> {
+    return this.givePaymentTime(paymentId, now, async (tx) => {
+      const t = schema.yallaEntitlements;
+      for (const { read, next } of changes) {
+        if (!read) {
+          await tx.insert(t).values(next);
+          continue;
+        }
+        const [result] = await tx
+          .update(t)
+          .set({ activeUntil: next.activeUntil, boughtAs: next.boughtAs, source: next.source, renew: next.renew, lastPaymentId: next.lastPaymentId, grantedBy: next.grantedBy, remindedFor: next.remindedFor, updatedAt: next.updatedAt })
+          .where(and(eq(t.id, read.id), eq(t.activeUntil, read.activeUntil)));
+        if (result.affectedRows !== 1) return false;
+      }
+      return true;
+    });
   }
 
   // 251 A code's sites, its downloads and the connect page's grants
@@ -10107,6 +10498,18 @@ export class MysqlStore implements DataStore {
   async listOwnerDevicesOfClient(clientId: string): Promise<OwnerDevice[]> {
     const d = schema.ownerDevices;
     return this.run((db) => db.select().from(d).where(eq(d.clientId, clientId)));
+  }
+
+  async listPhoneSounds(now: Date): Promise<{ clientId: string; sounds: OwnerPushSounds }[]> {
+    const d = schema.ownerDevices;
+    const c = schema.clients;
+    const m = schema.teamMembers;
+    const reached = and(isNotNull(d.pushSounds), isNotNull(d.pushToken), gt(d.refreshExpiresAt, now));
+    const [owned, joined] = await Promise.all([
+      this.run((db) => db.select({ clientId: c.id, sounds: d.pushSounds }).from(d).innerJoin(c, eq(c.userId, d.userId)).where(reached)),
+      this.run((db) => db.select({ clientId: m.clientId, sounds: d.pushSounds }).from(d).innerJoin(m, eq(m.userId, d.userId)).where(reached)),
+    ]);
+    return [...owned, ...joined].flatMap(({ clientId, sounds }) => (sounds ? [{ clientId, sounds }] : []));
   }
 
   // 104.8.2 Yallapp Courier: its accounts, devices and sign-in codes
@@ -10994,6 +11397,9 @@ export class MysqlStore implements DataStore {
         await tx.update(s.licenses).set({ clientId: toClientId, updatedAt: now }).where(eq(s.licenses.appId, appId));
         await tx.update(s.builds).set({ clientId: toClientId }).where(eq(s.builds.appId, appId));
         await tx.update(s.storagePacks).set({ clientId: toClientId }).where(eq(s.storagePacks.appId, appId));
+        // 291.12 Its add-ons and its Prime gift too: left with the old account, they were deleted with it, and their reminders went to it.
+        await tx.update(s.appAddons).set({ clientId: toClientId }).where(eq(s.appAddons.appId, appId));
+        await tx.update(s.primeGifts).set({ clientId: toClientId, updatedAt: now }).where(eq(s.primeGifts.appId, appId));
         await tx.update(s.ownerNotices).set({ clientId: toClientId }).where(eq(s.ownerNotices.appId, appId));
         await tx.update(s.appErrors).set({ clientId: toClientId }).where(eq(s.appErrors.appId, appId));
         await tx.update(s.publishingRequests).set({ clientId: toClientId }).where(eq(s.publishingRequests.appId, appId));
@@ -11014,6 +11420,11 @@ export class MysqlStore implements DataStore {
           await tx.update(s.primeGifts).set({ appId: toAppId, clientId: to.clientId, updatedAt: now }).where(eq(s.primeGifts.appId, fromAppId));
           // 133 The app's add-ons go with its plan, like its storage packs.
           await tx.update(s.appAddons).set({ appId: toAppId, clientId: to.clientId }).where(eq(s.appAddons.appId, fromAppId));
+          // 291.12 What renews them too, within the account whose card or PayPal pays it (another account's: stopped, lib/apps/move.ts).
+          await tx
+            .update(s.yallappSubscriptions)
+            .set({ appId: toAppId })
+            .where(and(eq(s.yallappSubscriptions.appId, fromAppId), eq(s.yallappSubscriptions.clientId, to.clientId)));
         } else if (group === "payments") {
           await tx.update(s.planPayments).set({ appId: toAppId }).where(eq(s.planPayments.appId, fromAppId));
         } else if (group === "data") {
@@ -11556,6 +11967,15 @@ export class MysqlStore implements DataStore {
     if (rows.length === 0) return 0;
     const [result] = await this.run((db) => db.insert(schema.clientMilestones).ignore().values(rows));
     return result.affectedRows;
+  }
+
+  async deleteClientMilestones(clientIds: string[], kinds: MilestoneKind[]): Promise<void> {
+    if (clientIds.length === 0 || kinds.length === 0) return;
+    const m = schema.clientMilestones;
+    for (let i = 0; i < clientIds.length; i += 500) {
+      const ids = clientIds.slice(i, i + 500);
+      await this.run((db) => db.delete(m).where(and(inArray(m.clientId, ids), inArray(m.kind, kinds))));
+    }
   }
 
   async listClientMilestones(clientId: string): Promise<ClientMilestone[]> {
@@ -13107,7 +13527,7 @@ export class MysqlStore implements DataStore {
     return row ? this.orderRow(row) : null;
   }
 
-  async listTemplateOrders(filter: { clientId?: string; designerId?: string; templateId?: string; licenceId?: string; status?: TemplateOrderStatus }): Promise<TemplateOrder[]> {
+  async listTemplateOrders(filter: { clientId?: string; designerId?: string; templateId?: string; licenceId?: string; status?: TemplateOrderStatus; undelivered?: boolean; startedAfter?: Date; startedBefore?: Date }): Promise<TemplateOrder[]> {
     const t = schema.studioMarketOrders;
     const where = and(
       filter.clientId ? eq(t.clientId, filter.clientId) : undefined,
@@ -13115,6 +13535,9 @@ export class MysqlStore implements DataStore {
       filter.templateId ? eq(t.templateId, filter.templateId) : undefined,
       filter.licenceId ? eq(t.licenceId, filter.licenceId) : undefined,
       filter.status ? eq(t.status, filter.status) : undefined,
+      filter.undelivered ? isNull(t.startsAt) : undefined,
+      filter.startedAfter ? gte(t.createdAt, filter.startedAfter) : undefined,
+      filter.startedBefore ? lte(t.createdAt, filter.startedBefore) : undefined,
     );
     const rows = await this.run((db) => db.select().from(t).where(where).orderBy(desc(t.createdAt), desc(t.id)));
     return rows.map((r) => this.orderRow(r));
@@ -13963,6 +14386,17 @@ function managerCallOf({ slot: _slot, ...row }: typeof schema.accountManagerCall
 /** 73 Apps that aren't deleted. */
 function liveApp() {
   return isNull(schema.apps.deletedAt);
+}
+
+/** Paid orders sold through Yallapp's account; 291.11 but the ones our team took off the list, or (`deleted`) only those. */
+function marketplaceSales(deleted = false) {
+  const t = schema.catalogOrders;
+  return and(isNotNull(t.commissionCents), isNotNull(t.paidAt), deleted ? isNotNull(t.saleDeletedAt) : isNull(t.saleDeletedAt));
+}
+
+/** 291.11 Coupon uses whose payment our team didn't delete. */
+function paymentNotDeleted() {
+  return sql`not exists (select 1 from ${schema.planPayments} where ${schema.planPayments.id} = ${schema.couponRedemptions.paymentId} and ${schema.planPayments.deletedAt} is not null)`;
 }
 
 /** 73 Licenses of apps that aren't deleted (and those given before the account's first app). */
