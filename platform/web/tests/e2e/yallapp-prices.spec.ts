@@ -55,9 +55,20 @@ test("the team adds Yallapp's Kashier account, the rate, and Growth's price in p
   await k.getByRole("button", { name: "Save keys" }).click();
   await expect(k.getByText("Kashier account saved.")).toBeVisible();
 
+  await billing.getByLabel("Gateway for plans").selectOption("fawaterk");
+  await billing.getByLabel(/^PayPal, in US dollars/).check();
   await billing.getByLabel("EGP for 1 US dollar").fill("fifty");
   await billing.getByRole("button", { name: "Save plan payments" }).click();
   await expect(billing.getByText("Enter how many Egyptian pounds make one US dollar, like 48.5, or leave it empty.")).toBeVisible();
+  // 291.14 A refused save keeps every choice; 291.16 the local gateways' list is there only while its way is ticked.
+  await expect(billing.getByLabel("Gateway for plans")).toHaveValue("fawaterk");
+  await expect(billing.getByLabel(/^PayPal, in US dollars/)).toBeChecked();
+  await billing.getByLabel(/^Kashier, Fawaterk or iyzico/).uncheck();
+  await expect(billing.getByLabel("Gateway for plans")).toHaveCount(0);
+  await billing.getByLabel(/^Kashier, Fawaterk or iyzico/).check();
+  await expect(billing.getByLabel("Gateway for plans")).toHaveValue("fawaterk");
+  await billing.getByLabel("Gateway for plans").selectOption("kashier");
+  await billing.getByLabel(/^PayPal, in US dollars/).uncheck();
   await billing.getByLabel("EGP for 1 US dollar").fill("50");
   await billing.getByRole("button", { name: "Save plan payments" }).click();
   await expect(billing.getByText("Plans are paid through Yallapp's Kashier account.")).toBeVisible();

@@ -20,8 +20,8 @@ import { checkIyzicoKeys } from "@/lib/payments/iyzico";
 import { validKashierMerchantId } from "@/lib/payments/kashier";
 import { checkAccount, isYallappLocalProvider, isYallappProvider, PROVIDER_NAME, type PaymentAccount } from "@/lib/payments/provider";
 import { stripeTestKey, validStripeKey, validStripeWebhookSecret } from "@/lib/payments/stripe-keys";
-import { readRate } from "@/lib/billing/prices";
-import { readDollarsFirst } from "@/lib/billing/dollars-first";
+import { egpRateText, readRate } from "@/lib/billing/prices";
+import { poundsOnly, readDollarsFirst } from "@/lib/billing/dollars-first";
 import { PERIOD_KEYS, periodOfMonths, type PeriodMonths } from "@/lib/billing/periods";
 import { cardPlans } from "@/lib/billing/plan-payment";
 import { keysRefusal, realRenewals } from "@/lib/billing/renewal-keys";
@@ -37,6 +37,7 @@ import {
   PLAN_TEXT_LANGS,
   planPriceOf,
   planSettingOf,
+  planPeriods,
   plansWith,
   STUDIO_PLANS,
   STUDIO_PLANS_SHOWN,
@@ -540,13 +541,14 @@ export async function savePlanBillingAction(_: FormState, formData: FormData): P
   const plans = await getPlans(store);
   // iyzico, Stripe and PayPal charge the dollar price: plans none of the chosen ways can charge can't be paid by card.
   const unpaid = Object.values(plans).filter((p) => planPriceOf(p) && !methods.some((m) => cardPlans(plans, m, used).some((c) => c.id === p.id))).map((p) => p.name);
-  // 291.16 At the day's rate, a price saved with pounds only is another amount of dollars each day.
-  const moving = rate === null && used !== null ? Object.values(plans).filter((p) => p.priceCents && !p.usdCents).map((p) => p.name) : [];
+  // 291.16 At the day's rate, a price saved with pounds only is another amount of dollars as the pound moves.
+  const moving = rate === null && used !== null ? Object.values(plans).filter((p) => planPeriods(p).some((period) => poundsOnly(period.price))).map((p) => p.name) : [];
+  const list = new Intl.ListFormat("en", { style: "long", type: "conjunction" });
   const notes = [
     ready ? null : `Add Yallapp's ${name} account below: until then, paying through ${name} is off.`,
     missing.length && missing.some((m) => m !== name) ? `${missing.filter((m) => m !== name).join(" and ")} isn't offered until its account is saved below.` : null,
-    moving.length ? `No rate typed: the day's is used (1 US dollar = ${used} Egyptian pounds), so the dollar price of ${moving.join(", ")} moves a little each day. To keep it still, type a rate here or save each one's dollars on the Plans page.` : null,
-    unpaid.length ? `${unpaid.join(" and ")} can't be paid by card until they have a dollar price (set the rate, or a dollar price on the Plans page).` : null,
+    moving.length ? `No rate typed, so the day's is used: ${egpRateText(used!)}. The dollar prices of ${list.format(moving)} move with it, since they're saved in pounds only: to keep them still, type a rate here, or enter their dollars on the Plans page.` : null,
+    unpaid.length ? `${list.format(unpaid)} can't be paid by card until they have a dollar price (set the rate, or a dollar price on the Plans page).` : null,
   ].filter(Boolean);
   revalidatePath("/dashboard", "layout");
   await revalidatePlans();

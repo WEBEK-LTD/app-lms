@@ -6,6 +6,7 @@ import { btn, formatDateTime, Notice } from "@/components/ui";
 import { ReadOnly } from "@/components/read-only";
 import { can } from "@/lib/admin/permissions";
 import { requireAdmin } from "@/lib/auth/session";
+import { egpRateText } from "@/lib/billing/prices";
 import { realRenewals, renewalsLeft } from "@/lib/billing/renewal-keys";
 import { PAYPAL_WEBHOOK_PATH, STRIPE_WEBHOOK_PATH } from "@/lib/billing/webhook-check";
 import { getStore } from "@/lib/data";
@@ -14,7 +15,7 @@ import { appUrl } from "@/lib/env";
 import { isYallappLocalProvider, PROVIDER_NAME } from "@/lib/payments/provider";
 import { YALLAPP_PAYPAL_EVENTS } from "@/lib/payments/paypal-subscriptions";
 import { YALLAPP_STRIPE_EVENTS } from "@/lib/payments/stripe-subscriptions";
-import { billingMethods, platformSettings } from "@/lib/settings/platform";
+import { billingMethods, platformSettings, poundsOfTheDay } from "@/lib/settings/platform";
 import { FawaterkSettingForm, IyzicoSettingForm, KashierSettingForm, PaymentTestersForm, PaypalSettingForm, PlanBillingForm, StripeSettingForm, TestPaymentAccountForm } from "../forms";
 import { Section } from "../parts";
 import { WebhookSteps } from "./webhook-steps";
@@ -48,6 +49,14 @@ export default async function PaymentSettingsPage() {
   // 52 Yallapp's own plans: their gateway (Kashier until set) and the pound-to-dollar rate.
   const billing = settings.get("billing") as PlatformSetting<"billing"> | undefined;
   const planProvider = billing && isYallappLocalProvider(billing.value.planProvider) ? billing.value.planProvider : "kashier";
+  // 291.16 The rate in use: the team's, else the day's; the page says which.
+  const typedRate = billing?.value.egpPerUsd || null;
+  const dayRate = poundsOfTheDay(settings);
+  const rateNow = typedRate
+    ? `${egpRateText(typedRate)}.`
+    : dayRate
+      ? `No rate typed, so the day's is used: ${egpRateText(dayRate)} (Settings › Currencies).`
+      : "No exchange rate: only prices with their own dollar figure show in dollars.";
   // 291.3 The ways clients choose from at checkout.
   const methods = billingMethods({ planProvider, methods: billing?.value.methods });
   const offered = methods.filter((m) => accounts[m]);
@@ -68,7 +77,7 @@ export default async function PaymentSettingsPage() {
         <p className="m-0 text-sm text-muted">
           Now: {methods.map((m) => PROVIDER_NAME[m]).join(", ")}
           {billing ? `, set by ${billing.updatedBy}, ${formatDateTime(billing.updatedAt)}` : " (the default)"}.
-          {billing?.value.egpPerUsd ? ` 1 US dollar = ${billing.value.egpPerUsd} Egyptian pounds.` : " No exchange rate: only prices with their own dollar figure show in dollars."}
+          {` ${rateNow}`}
           {/* 291.3 A way whose account isn't saved isn't offered; with none saved, there's no card payment at all. */}
           {methods
             .filter((m) => !accounts[m])
@@ -81,7 +90,7 @@ export default async function PaymentSettingsPage() {
             {testerEmails.length ? `only the ${testerEmails.length === 1 ? "account" : `${testerEmails.length} accounts`} listed below can pay that way` : "nobody can pay that way: no account is listed below"}. Clients can once live keys are saved.
           </Notice>
         ) : null}
-        <PlanBillingForm provider={planProvider} rate={billing?.value.egpPerUsd ? String(billing.value.egpPerUsd) : ""} methods={methods.map((m) => (m === planProvider ? "local" : m))} />
+        <PlanBillingForm provider={planProvider} rate={typedRate ? String(typedRate) : ""} dayRate={dayRate ? String(Number(dayRate.toFixed(4))) : null} methods={methods.map((m) => (m === planProvider ? "local" : m))} />
       </Section>
 
       {/* 291.12 A test payment gives what it pays for: only these accounts can make one. */}

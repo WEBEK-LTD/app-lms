@@ -190,6 +190,11 @@ export function shownOf(offer: Pick<Offer, "charged" | "shown">): Pick<PlanPayme
   return offer.shown.currency === offer.charged.currency ? { shownCents: null, shownCurrency: null } : { shownCents: offer.shown.cents, shownCurrency: offer.shown.currency };
 }
 
+/** 291.16 A rate for the team to read: "1 US dollar = 48.5 Egyptian pounds". */
+export function egpRateText(egpPerUsd: number): string {
+  return `1 US dollar = ${Number(egpPerUsd.toFixed(4))} Egyptian pounds`;
+}
+
 /** The team's exchange rate as typed ("50.5"): pounds for one dollar, or null for none. Undefined when it isn't a rate. */
 export function readRate(text: string): number | null | undefined {
   const value = text.trim().replace(/,/g, "");
