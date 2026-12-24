@@ -10,6 +10,7 @@ import { mailDelivered, sendMail } from "../mail";
 import { platformSetting } from "../settings/platform";
 import { appMailTarget, mailerWithFallback, recordOwnMailFailure, sendThroughServer, type MailAttachment, type MailMessage } from "./app-mail";
 import { appLogoUrl } from "../assets";
+import { agencyMailWords, brandForRecipient, type ClientBrand } from "../agencies/brand";
 import { agencyMailTarget, agencyThenPlatformMailer, messagingAgency } from "../agencies/messaging";
 import { dressMail } from "./premium-mail";
 import { emailTemplate, renderTemplate, type EmailTemplateKey, type RenderedEmail, type TemplateText, type TemplateValue } from "./templates";
@@ -37,6 +38,7 @@ export async function templateText(store: DataStore, key: EmailTemplateKey, lang
 /**
  * Renders the template with these values (and Yallapp's contact details) without sending it.
  * 56 In Arabic or Turkish, a date written the English way ("31 Mar 2027") is written in that language.
+ * 292.9 With `brand` (a white-labelled agency's client), the agency's signature and contact details in place of ours.
  */
 export async function renderEmail(
   store: DataStore,
@@ -44,11 +46,13 @@ export async function renderEmail(
   values: Record<string, TemplateValue>,
   text?: TemplateText,
   lang: Lang = "en",
+  brand: ClientBrand | null = null,
 ): Promise<RenderedEmail> {
   const contact = (await platformSetting(store, "contact"))?.value ?? DEFAULT_CONTACT;
   const chosen = text ? { ...text, lang } : await templateText(store, key, lang);
   const local = Object.fromEntries(Object.entries(values).map(([name, value]) => [name, typeof value === "string" ? relocalizeDate(chosen.lang, value) : value]));
-  return renderTemplate(chosen, { ...contactValues(contact, chosen.lang), ...local }, chosen.lang);
+  const agency = brand ? agencyMailWords(chosen.body, brand) : null;
+  return renderTemplate({ ...chosen, ...(agency ? { body: agency.body } : {}) }, { ...contactValues(contact, chosen.lang), ...agency?.values, ...local }, chosen.lang);
 }
 
 /** 72 Yallapp's contact details for an email in this language: both WhatsApp numbers, each with where it's for. */
@@ -76,11 +80,13 @@ export async function sendTemplate(
   options: { app?: App; lang?: Lang; attachments?: MailAttachment[] } = {},
 ): Promise<RenderedEmail> {
   const store = await getStore();
-  const email = await renderEmail(store, key, values, undefined, options.lang);
+  // 292.9 A white-labelled agency's client: the agency's signature and help here; its name, logo and colour in sendMail.
+  const brand = options.app ? null : await brandForRecipient(store, to).catch(() => null);
+  const email = await renderEmail(store, key, values, undefined, options.lang, brand);
   // 71 A receipt's PDF goes with the payment emails.
   const attachments = options.attachments?.length ? { attachments: options.attachments } : {};
   if (options.app) await sendAppMail(store, options.app, { to, ...email, ...attachments });
-  else await sendMail({ to, ...email, ...attachments });
+  else await sendMail({ to, ...email, ...attachments }, { brand });
   return email;
 }
 

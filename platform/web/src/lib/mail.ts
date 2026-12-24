@@ -3,7 +3,7 @@ import { getStore } from "./data";
 import type { DataStore } from "./data/store";
 import { appUrl, encryptionKey, isProduction, mailCaptureDir } from "./env";
 import { dressMail, yallappBrand } from "./email/premium-mail";
-import { brandForRecipient, mailBrandOf, rebrandMail } from "./agencies/brand";
+import { brandForRecipient, mailBrandOf, rebrandMail, type ClientBrand } from "./agencies/brand";
 import { DEFAULT_CONTACT } from "./contact";
 import { bothWhatsApp, whatsappLines } from "./contact-lines";
 import { writeCaptureFile } from "./capture-file";
@@ -29,13 +29,14 @@ export interface Mail {
  * Sends service email through SMTP. Without SMTP settings the message is
  * printed to the server log in development only; in production it's dropped
  * with a warning that doesn't include the content (it may hold a reset link).
- * Emails from the admin's templates go through `sendTemplate` (lib/email/send.ts).
+ * Emails from the admin's templates go through `sendTemplate` (lib/email/send.ts),
+ * which has already looked for the recipient's agency (`brand`).
  */
-export async function sendMail(input: Mail, options: { fromName?: string } = {}): Promise<void> {
+export async function sendMail(input: Mail, options: { fromName?: string; brand?: ClientBrand | null } = {}): Promise<void> {
   const store = await getStore();
   const contact = (await platformSetting(store, "contact"))?.value ?? DEFAULT_CONTACT;
   // 92.8 An email to a client of a white-labelled agency (one from Yallapp, not from an app): in the agency's name, logo and colour, its own help.
-  const brand = options.fromName ? null : await brandForRecipient(store, input.to).catch(() => null);
+  const brand = options.fromName ? null : options.brand !== undefined ? options.brand : await brandForRecipient(store, input.to).catch(() => null);
   // 72 Both numbers, each with where it's for.
   const numbers = brand ? [brand.supportWhatsapp ? `+${brand.supportWhatsapp}` : null, brand.supportEmail].filter(Boolean).join(" · ") : bothWhatsApp(whatsappLines(contact), { inEgypt: "In Egypt", outsideEgypt: "Outside Egypt" });
   // 200 Every email premium: one not dressed yet (Yallapp's own) in Yallapp's logo and colour.

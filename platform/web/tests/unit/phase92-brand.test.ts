@@ -2,13 +2,17 @@ import { readdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { beforeEach, describe, expect, it } from "vitest";
-import { brandForRecipient, clientBrand, clientBrandOf, readAgencyBrand, rebrandMail, whiteLabelOn } from "@/lib/agencies/brand";
+import { agencyMailWords, brandForRecipient, clientBrand, clientBrandOf, readAgencyBrand, rebrandMail, whiteLabelOn } from "@/lib/agencies/brand";
 import { addAgencyClient } from "@/lib/agencies/service";
 import { DEFAULT_AGENCY_TIERS } from "@/lib/agencies/tiers";
 import { registerClient } from "@/lib/auth/accounts";
+import { LEGAL_COMPANY } from "@/lib/company";
 import { getStore } from "@/lib/data";
 import { MemoryStore } from "@/lib/data/memory";
 import type { Agency, AgencyBrand, Client } from "@/lib/data/types";
+import { sendTemplate } from "@/lib/email/send";
+import { EMAIL_TEMPLATES } from "@/lib/email/templates";
+import { localizedDefault } from "@/lib/email/templates-lang";
 import { sendMail } from "@/lib/mail";
 import { NOW } from "./helpers";
 
@@ -130,5 +134,54 @@ describe("92.8 emails to a white-labelled agency's clients", () => {
       delete process.env.YALLAPP_MAIL_DIR;
       await rm(dir, { recursive: true, force: true });
     }
+  });
+
+  it("292.9 end with the agency's own signature and give its help, never Yallapp's site, numbers, email or company", async () => {
+    const dir = path.join(tmpdir(), `yallapp-2929-mail-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+    process.env.YALLAPP_MAIL_DIR = dir;
+    try {
+      const store = await getStore();
+      const tag = Math.random().toString(36).slice(2, 8);
+      const { client: own } = await registerClient(store, { name: "Nile Studio", email: `boss-${tag}@studio.test`, whatsapp: "+905446731942", siteUrl: "", password: null }, NOW);
+      const agency = (await store.createAgency({ clientId: own.id, name: "Nile Studio", status: "active", tier: "tier_2", discountBp: null, noContact: false }, NOW))!;
+      await store.updateAgency(agency.id, { brand: BRAND }, NOW);
+      await addAgencyClient(store, agency, { name: "Cairo Café", email: `cafe-${tag}@cairo.test`, whatsapp: "+201001234567", siteUrl: "" }, NOW);
+      const values = { name: "Mona", date: "24 Dec 2026", account_url: "https://yallapp.test/dashboard/account" };
+      for (const lang of ["en", "ar", "tr"] as const) await sendTemplate("two_step_on", `cafe-${tag}@cairo.test`, values, { lang });
+      await sendTemplate("two_step_on", `boss-${tag}@studio.test`, values);
+      const mails = await Promise.all((await readdir(dir)).map(async (f) => JSON.parse(await readFile(path.join(dir, f), "utf8")) as { to: string; text: string; html: string }));
+      const ours = /YALLAPP|yallapp\.com\.tr ·|yallapp\.com\.tr<\/a> ·|info@yallapp|104 256 0010|673 19 42/;
+      const clients = mails.filter((m) => m.to.startsWith("cafe-"));
+      expect(clients).toHaveLength(3);
+      for (const m of clients) {
+        expect(m.text).toMatch(/\n\nNile Apps\nWhatsApp \+201001112222 · help@nile\.test$/);
+        expect(m.html).toMatch(/Nile Apps<br>\nWhatsApp \+201001112222 · help@nile\.test/);
+        expect(m.text).not.toMatch(ours);
+        expect(m.html).not.toMatch(ours);
+      }
+      // The agency itself is Yallapp's client.
+      const boss = mails.find((m) => m.to.startsWith("boss-"))!;
+      expect(boss.text).toContain("write to us at info@yallapp.com.tr");
+      expect(boss.text).toContain(`${LEGAL_COMPANY.name} · Registered in England and Wales`);
+    } finally {
+      delete process.env.YALLAPP_MAIL_DIR;
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("292.9 find our signature in every template that has it, in each language, and in one the team saved before", () => {
+    const brand = clientBrandOf({ id: "a1", brand: { ...BRAND, supportEmail: null }, domain: "apps.nile.test", domainLive: true })!;
+    for (const template of EMAIL_TEMPLATES) {
+      for (const lang of ["en", "ar", "tr"] as const) {
+        const body = localizedDefault(template.key, lang)?.body ?? template.body;
+        const { body: words, values } = agencyMailWords(body, brand);
+        expect(words.includes("{{agency_signature}}"), `${template.key} ${lang}`).toBe(body.includes("{{yallapp_whatsapp}}"));
+        expect(words, `${template.key} ${lang}`).not.toMatch(/\{\{yallapp_whatsapp\}\}|YALLAPP LTD/);
+        expect(values.agency_signature).toBe("Nile Apps\nhttps://apps.nile.test · WhatsApp +201001112222");
+        expect(values.yallapp_email).toBe("+201001112222");
+      }
+    }
+    const saved = "Hi {{name}}\n\nYallapp\nhttps://yallapp.com.tr · WhatsApp {{yallapp_whatsapp}}\nYallapp · Cairo, Egypt\n\nP.S. Soon.";
+    expect(agencyMailWords(saved, brand).body).toBe("Hi {{name}}\n\n{{agency_signature}}\n\nP.S. Soon.");
   });
 });
