@@ -304,9 +304,11 @@ function Group({ t, title, children }: { t: Tone; title?: string; children: Reac
       {title ? <span style={{ paddingInline: 6, fontSize: 12.5, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: t.p.textSecondary }}>{title}</span> : null}
       <div style={{ ...cardStyle(t), overflow: "hidden" }}>
         {children.map((c, i) => (
-          <div key={i} style={{ borderTop: i ? `1px solid ${t.p.divider}` : undefined, marginInlineStart: i ? 60 : 0 }}>
+          <Fragment key={i}>
+            {/* 295.10 The line starts under the words, as in the app; the row itself stays in its place. */}
+            {i ? <div aria-hidden="true" style={{ height: 1, marginInlineStart: 60, background: t.p.divider }} /> : null}
             {c}
-          </div>
+          </Fragment>
         ))}
       </div>
     </div>
@@ -515,7 +517,7 @@ function SettingsCards({ t, look, lang }: { t: Tone; look: SettingsLook; lang: s
 function Appearance({ t }: { t: Tone }) {
   const { p, w } = t;
   return (
-    <div data-settings-appearance="" style={{ padding: "12px 14px 14px", marginInlineStart: -60, display: "flex", flexDirection: "column", gap: 10 }}>
+    <div data-settings-appearance="" style={{ padding: "12px 14px 14px", display: "flex", flexDirection: "column", gap: 10 }}>
       <span style={{ display: "flex", alignItems: "center", gap: 12 }}>
         <span style={{ width: 34, height: 34, borderRadius: t.look === "petal" ? "13px 13px 13px 4px" : 11, flex: "none", display: "flex", alignItems: "center", justifyContent: "center", background: alpha(tint(t, 3), p.dark ? 0.22 : 0.13) }}>
           <Icon name="dark_mode" size={19} color={tint(t, 3)} fill />
@@ -584,6 +586,21 @@ function ChangePassword({ t }: { t: Tone }) {
       <span style={{ marginTop: 10, height: 52, borderRadius: 26, background: p.primary, color: p.onPrimary, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 15.5, boxShadow: `0 12px 26px ${alpha(p.primary, 0.32)}` }}>{w.rows.password}</span>
     </div>
   );
+}
+
+/**
+ * 295.10 What stands behind an order's state, as the app has it: green once
+ * it is over; on its way, a shop's on the second colour's light shade and a
+ * ride's, a parcel's or a meal's on the main colour's deep one
+ * (mobile/lib/core/theme/palette.dart `accentSoft`, `primarySoft`); a
+ * donation's amount on nothing.
+ */
+function stateColours(t: Tone, { list, brand }: Pick<SystemScreenProps, "list" | "brand">, done: boolean): CSSProperties {
+  const { p } = t;
+  if (list === "my_donations") return { color: p.text };
+  if (done) return { background: alpha(p.success, 0.14), color: p.success };
+  if (!list || list === "orders") return { background: alpha(t.accent, p.dark ? 0.22 : 0.14), color: p.text };
+  return { background: p.dark ? mix(p.surface, brand, 0.35) : luminance(brand) < 0.2 ? "#24223F" : mix(brand, "#000000", 0.18), color: "#FFFFFF" };
 }
 
 /** 130.21 One of the app's system screens in its premium look, as the app draws it. */
@@ -726,7 +743,9 @@ export function SystemScreen(props: SystemScreenProps) {
                 <b style={{ fontSize: 15, fontWeight: 750, color: p.text }}>{o.title}</b>
                 <span style={{ fontSize: 13, color: p.textSecondary }}>{o.meta}</span>
               </span>
-              <span style={{ padding: "5px 10px", borderRadius: 999, fontSize: 12, fontWeight: 700, background: o.done ? alpha(p.success, 0.14) : alpha(t.accent, 0.16), color: o.done ? p.success : t.accent }}>{o.status}</span>
+              <span data-chrome-state="" style={{ padding: "5px 10px", borderRadius: 999, fontSize: 12, fontWeight: 700, ...stateColours(t, props, o.done) }}>
+                {o.status}
+              </span>
             </div>
           ))}
         </div>
