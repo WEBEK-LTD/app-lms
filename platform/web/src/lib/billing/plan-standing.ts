@@ -71,7 +71,7 @@ export async function appRenewals(
   const addons = app && subscriptions.some((s) => s.purpose === "addon") ? await store.listAppAddons({ appId: app.id }) : [];
   const back = new Set<string>();
   const rows: RenewalRow[] = [];
-  const facts = app ? stopFacts(store, input.clientId, app.id) : undefined;
+  const facts = stopFacts(store, input.clientId, app?.id ?? null);
   for (const row of renewalRows(subscriptions, { license, addons }, now)) {
     const { state, subscription } = row;
     const asked = state.kind === "stopped" ? Boolean(state.until) && !state.replaced : state.kind === "renews";
