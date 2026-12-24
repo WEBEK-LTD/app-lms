@@ -17,7 +17,7 @@ import { getStore } from "@/lib/data";
 import { dashboardText, type DashboardText } from "@/lib/dashboard-lang";
 import { encryptionKey } from "@/lib/env";
 import { latestRelease, yallaLmsCode } from "@/lib/license/service";
-import { ACCOUNT_STATE_LABEL } from "@/lib/license/status";
+import { ACCOUNT_STATE_LABEL, appState } from "@/lib/license/status";
 import { cleanLimitDefs, comparePlans, hasFeature, isPlan, lifetimeNoteOf, lowestPlanWith, planFeaturesFor, planName, planOffered, planPrice, plansInOrder, plansOfFamily, STUDIO_ONLY_FEATURES, type Plan, type PlanInfo } from "@/lib/plans";
 import { isLifetimeEnd, isPeriodKey, nextCharge, paymentMonthsOf, periodOfMonths, periodUnit, type PeriodKey } from "@/lib/billing/periods";
 import { packOffers, renewablePacks } from "@/lib/media/packs";
@@ -131,11 +131,17 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   const limitDefs = cleanLimitDefs(extras);
   // 291.6 What renews on its own for this app (Stripe and PayPal subscriptions), with what each renews: 291.12 this client's own, until
   // the plan's or the add-on's own end. 298 The plan's own is at the top of the page, with how it goes on.
-  const { rows: renewals, standing, back } = await appRenewals(store, { clientId: client.id, app, state, license, plan: currentId, now });
+  const { rows: renewals, standing, back: own } = await appRenewals(store, { clientId: client.id, app, state, license, plan: currentId, now });
+  // A plan paid before the account's first regular app waits for that app, and a Studio project doesn't take it (103R.3): its Plan page
+  // says so, with what renews it, so that it can be cancelled from there.
+  const waiting = app ? (licenses.find((l) => l.appId === null) ?? null) : null;
+  const waitingId = waiting && appState(client, waiting, now) === "active" ? currentPlanId(waiting, now) : null;
+  const early = waiting ? await appRenewals(store, { clientId: client.id, app: null, state: appState(client, waiting, now), license: waiting, plan: waitingId, now }) : null;
+  const back = new Set([...own, ...(early?.back ?? [])]);
   const subscriptionItem = new Map(
     await Promise.all(
-      renewals.map(async ({ subscription: s }) => {
-        if (s.purpose === "plan") return [s.id, t("license.subscriptionPlan", { plan: planName(s.plan, effective) })] as const;
+      [...renewals, ...(early?.rows ?? [])].map(async ({ subscription: s }) => {
+        if (s.purpose === "plan") return [s.id, t(app && !s.appId ? "license.subscriptionWaiting" : "license.subscriptionPlan", { plan: planName(s.plan, effective) })] as const;
         const first = (await store.listPlanPayments({ id: s.firstPaymentId, deleted: "with", limit: 1 }))[0];
         return [s.id, first?.addon?.name ?? t("addons.title")] as const;
       }),
@@ -147,7 +153,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   const ownPlanRow = planSubscription?.plan === currentId;
   const planRenews = state === "active" && standing.kind === "renews";
   // Not one that a newer subscription or payment replaced: nothing of it is left to charge, or to do.
-  const otherRenewals = renewals.filter((r) => r !== planRow && !(r.state.kind === "stopped" && r.state.replaced));
+  const otherRenewals = [...renewals, ...(early?.rows ?? [])].filter((r) => r !== planRow && !(r.state.kind === "stopped" && r.state.replaced));
   // 52 This app's card payments, with their receipts (before the first app exists, the account's).
   const paid = (await store.listPlanPayments({ clientId: client.id, limit: 50 })).filter((p) => p.status === "paid" && clientSeesPayment(p) && p.appId === (app?.id ?? null)).slice(0, 20);
   // 13.3 What paying for each plan does: an upgrade starts today with the old days credited, a downgrade waits for the end of the period.
@@ -520,6 +526,17 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
           />
         )}
       </KitHero>
+
+      {waiting && waitingId && apps.every((a) => a.section === "studio") ? (
+        <KitCallout icon="schedule" role="status">
+          {richText(
+            isLifetimeEnd(waiting.expiresAt)
+              ? t("license.waitingLife", { plan: planName(waitingId, effective) })
+              : t("license.waiting", { plan: planName(waitingId, effective), date: date(waiting.expiresAt) }),
+            { start: (chunk) => <Link href="/start?new=1">{chunk}</Link> },
+          )}
+        </KitCallout>
+      ) : null}
 
       {app ? (
         <UsageSection

@@ -690,6 +690,43 @@ describe("298 cancelling a subscription and bringing it back, from the page", ()
     // The plan itself isn't touched by it.
     expect(planLineIn(page)!.state).toBe("once");
   });
+
+  it("a plan paid before the first regular app, in an account with a Studio project only: said and cancelled on the project's page until that app takes it", async () => {
+    const { store, client } = await setupClient({ activate: false });
+    await activateClient(store, { clientId: client.id, appId: null, plan: "growth", activeUntil: days(23), paymentNote: "" }, KEY, NOW);
+    const project: App = { ...newApp(client.id, null, NOW, "store"), backend: "hosted", siteUrl: null, connector: { kind: "catalog" }, appName: "Sahm", section: "studio" };
+    await store.createApp(project);
+    await saveAccounts(store);
+    clearPlatformSettingsCache();
+    Object.assign(state, { store, clientId: client.id, appId: project.id, staff: null });
+    const own = subscription({ clientId: client.id, appId: null, plan: "growth", amountCents: 2000, providerRef: "sub_1", currentPeriodEnd: new Date(PERIOD_END * 1000) });
+    await store.createYallappSubscription(own);
+    const stripe = fakeStripeBilling();
+    stripe.startedBefore();
+    vi.stubGlobal("fetch", stripe.fetcher);
+    const read = async () => (await html(LicensePage as never)).replace(/<dialog[\s\S]*?<\/dialog>/g, " ");
+
+    const page = await read();
+    expect(callouts(page)).toContain("You also have the Growth plan until 4 Nov 2026. Studio projects have their own plans, so it waits for your first regular app. Create the app");
+    expect(page).toContain('href="/start?new=1"');
+    // The project has no plan of its own: nothing renews at the top of its page.
+    expect(planLineIn(page)).toBeNull();
+    expect(renewalRowsIn(page)).toEqual([expect.objectContaining({ state: "renews", text: expect.stringMatching(/^The Growth plan, for your first regular app Renews on .*Cancel subscription$/) })]);
+
+    expect(await press(stopRenewingAction, own.id)).toBe("/studio/project/license?renewal=stopped#renewals");
+    expect(mails.map((m) => [m.key, m.values.until_line])).toEqual([["subscription_cancelled", "It runs until 4 Nov 2026.\n\n"]]);
+    expect(renewalRowsIn(await read())[0]!.text).toMatch(/It runs until 4 Nov 2026\. Bring the subscription back$/);
+    expect(await press(resumeRenewingAction, own.id)).toBe("/studio/project/license?renewal=resumed#renewals");
+
+    // The first regular app takes it, and its own page says it from then on.
+    const app: App = { ...newApp(client.id, null, NOW, "store"), backend: "hosted", siteUrl: null, connector: { kind: "catalog" }, appName: "Nour" };
+    await store.createApp(app);
+    const after = await read();
+    expect(renewalRowsIn(after)).toEqual([]);
+    expect(after).not.toContain("You also have the Growth plan");
+    state.appId = app.id;
+    expect(planLineIn(await read())!.state).toBe("renews");
+  });
 });
 
 describe("291.12 the Plan page's renewals", () => {
