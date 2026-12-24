@@ -7,7 +7,7 @@ import { solidPng } from "./png";
  * 127 Choosing your app from our real demos, both ways: a new account
  * starts on /start (what does your business do?), sees every demo once in
  * its own product's section (the App editor's light, Yallapp Studio's dark
- * with gold), opens Nour Academy, makes it its own (name, logo, the colour
+ * with gold, 295 with every template it has), opens Nour Academy, makes it its own (name, logo, the colour
  * taken from the logo) and lands in the dashboard's editor with the demo's
  * pages, its courses marked "From Nour Academy" and its first steps; then,
  * in Arabic and dark, "New project" in Studio opens the same page with
@@ -24,15 +24,40 @@ const extraHTTPHeaders = { "x-forwarded-for": "198.51.100.127" };
 let own: Page;
 const problems: string[] = [];
 
-/** The App editor's ten demos and Studio's ten, as the code has them (lib/demo/constants.ts). */
+/** The App editor's ten demos, as the code has them (lib/demo/constants.ts). */
 const EDITOR = ["lms", "store", "restaurant", "booking", "clinic", "fitness", "real_estate", "news", "events", "donations"];
-// 131.20 Leqaa, the flower shop, last.
-// 278 Majd Motors, the car showroom, after Safra (the kinds' order).
-const STUDIO = ["premium_academy", "instructors", "food", "marketplace", "delivery", "rides", "taxi", "school", "travel", "car_showroom", "flowers"];
-// 208 Studio's shop types with a demo (Lujain, the clothes shop): a shop-type card under its section, after the big cards.
-// 209 210 211 Every type has its demo now, in page order (Fashion, Beauty, Home, Kids & toys, Shopping). Kids' clothes is a
-// card in Fashion and a shortcut (data-section-demo) in Kids & toys: each demo has exactly one a[data-demo].
-const SHOP_TYPES = ["clothes", "kids", "beauty", "furniture", "decor", "crochet", "toys", "electronics", "mobiles", "computers"];
+/**
+ * 295 Yallapp Studio's twenty-one demos in the page's order, by what a business does (teaching, food, delivery and rides,
+ * cars, then the shops' sections), with how many templates stand on each one's shelf: its looks, and those that aren't one
+ * (the five showrooms, Maarad with the clothes shop). The shelf's first is the demo itself: its only a[data-demo].
+ */
+const SHELVES: Record<string, number> = {
+  premium_academy: 2,
+  instructors: 2,
+  school: 3,
+  food: 2,
+  marketplace: 2,
+  delivery: 2,
+  rides: 2,
+  taxi: 2,
+  travel: 2,
+  car_showroom: 5,
+  clothes: 5,
+  kids: 4,
+  beauty: 4,
+  decor: 4,
+  crochet: 4,
+  furniture: 4,
+  toys: 4,
+  flowers: 2,
+  electronics: 4,
+  mobiles: 4,
+  computers: 4,
+};
+const STUDIO = Object.keys(SHELVES);
+const TEMPLATES = Object.values(SHELVES).reduce((sum, n) => sum + n, 0);
+/** A picture from public/screens at the size it is shown (next/image). */
+const shown = (file: string) => new RegExp(`^/_next/image\\?url=%2Fscreens%2F${file.replaceAll(".", "\\.")}&w=\\d+&q=75$`);
 
 test.beforeAll(async ({ browser }) => {
   // 128.9 The team has made the demo apps (Admin › Demo apps): the demos' pages run them live.
@@ -73,6 +98,9 @@ async function fitsPhone(page: Page): Promise<void> {
   await page.setViewportSize(size);
 }
 
+/** Studio's shelves in view. */
+const shelvesShown = (page: Page) => page.locator("[data-shelf]").evaluateAll((shelves) => shelves.filter((s) => (s as HTMLElement).offsetParent).map((s) => s.getAttribute("data-shelf")));
+
 const demosIn = (page: Page, section: "editor" | "studio") => page.locator(`[data-section="${section}"] a[data-demo]`).evaluateAll((links) => links.map((a) => a.getAttribute("data-demo")));
 
 test("a new account chooses Nour Academy and gets the whole demo in the app editor", async () => {
@@ -93,42 +121,66 @@ test("a new account chooses Nour Academy and gets the whole demo in the app edit
   expect(order).toEqual(["studio", "classic"]);
   await expect(own.locator('[data-section="studio"]')).toBeVisible();
   await expect(own.locator('[data-section="editor"]')).toBeHidden();
-  await own.getByText("Other app types").click();
+  await own.locator("[data-classic] > summary").click();
   await expect(own.locator('[data-section="editor"]')).toBeVisible();
   // Every demo once, in its own product's section, and nothing else.
   expect(await demosIn(own, "editor")).toEqual(EDITOR);
-  expect(await demosIn(own, "studio")).toEqual([...STUDIO, ...SHOP_TYPES]);
-  expect(await own.locator("a[data-demo]").count()).toBe(EDITOR.length + STUDIO.length + SHOP_TYPES.length);
-  // 208 The big cards, then the shop-type cards; the shop section's shortcuts to the big cards aren't data-demo.
-  expect(await own.locator('[data-section="studio"] a[data-demo]:not([data-shop-type])').evaluateAll((links) => links.map((a) => a.getAttribute("data-demo")))).toEqual(STUDIO);
-  expect(await own.locator('[data-section="studio"] a[data-shop-type][data-demo]').evaluateAll((links) => links.map((a) => a.getAttribute("data-demo")))).toEqual(SHOP_TYPES);
-  // The shortcuts: kids' clothes again under Kids & toys (209), the flower shop and the marketplace under Shopping.
-  expect(await own.locator('[data-section="studio"] a[data-section-demo]').evaluateAll((links) => links.map((a) => a.getAttribute("data-section-demo")))).toEqual(["kids", "flowers", "marketplace"]);
-  await expect(own.locator('[data-shop-section="kids"] a[data-section-demo="kids"]')).toHaveAttribute("href", "/start/kids");
-  for (const id of [...STUDIO, ...SHOP_TYPES]) expect(await own.locator(`a[data-demo="${id}"]`).count(), id).toBe(1);
+  expect(await demosIn(own, "studio")).toEqual(STUDIO);
+  expect(await own.locator("a[data-demo]").count()).toBe(EDITOR.length + STUDIO.length);
   await expect(own.locator('[data-section="editor"]').getByText("10 apps")).toBeVisible();
-  // 208 Studio's count is every demo it offers, each once: its ten, then the ten shop types (209, 210, 211).
-  expect(new Set(SHOP_TYPES).size).toBe(SHOP_TYPES.length);
-  // 278 And Majd Motors: twenty-one.
-  await expect(own.locator('[data-section="studio"]').getByText("21 apps")).toBeVisible();
+  // 295 Each of Studio's with every template an app of its kind can start from, each template once.
+  for (const [id, count] of Object.entries(SHELVES)) await expect(own.locator(`[data-shelf="${id}"] a[data-template]`), id).toHaveCount(count);
+  const templates = await own.locator("a[data-template]").evaluateAll((links) => links.map((a) => a.getAttribute("data-template")));
+  expect(TEMPLATES).toBe(67);
+  expect(templates).toHaveLength(TEMPLATES);
+  expect(new Set(templates).size).toBe(TEMPLATES);
+  await expect(own.locator("[data-template-count]")).toHaveText("67 templates");
+  // All of them are in the page as it comes, before any script.
+  const page = await (await own.request.get("/start")).text();
+  expect(page.match(/ data-template="/g)).toHaveLength(TEMPLATES);
+  // The buttons show one kind of business, and the address keeps it.
+  const kinds = own.getByRole("group", { name: "Show the templates for" });
+  await expect(kinds.getByRole("button", { name: "All 67" })).toHaveAttribute("aria-pressed", "true");
+  await kinds.getByRole("button", { name: "Cars 5" }).click();
+  await expect.poll(() => shelvesShown(own)).toEqual(["car_showroom"]);
+  for (const id of ["majd", "diwan", "mizan", "layan", "raya"]) await expect(own.locator(`a[data-template="showroom_${id}"]`)).toBeVisible();
+  await expect(own).toHaveURL(/\/start\?show=cars$/);
+  await own.reload();
+  await expect.poll(() => shelvesShown(own)).toEqual(["car_showroom"]);
+  // Kids' clothes stand under Fashion and under Kids & toys.
+  await kinds.getByRole("button", { name: "Kids & toys 8" }).click();
+  await expect.poll(() => shelvesShown(own)).toEqual(["kids", "toys"]);
+  await fitsPhone(own);
+  await kinds.getByRole("button", { name: "All 67" }).click();
+  await expect.poll(() => shelvesShown(own)).toEqual(STUDIO);
+  await expect(own).toHaveURL(/\/start$/);
+  await own.locator("[data-classic] > summary").click();
   // Each card says its product, and shows the demo's own screenshot.
   for (const id of EDITOR) await expect(own.locator(`[data-section="editor"] a[data-demo="${id}"]`)).toContainText("App editor");
-  for (const id of STUDIO) await expect(own.locator(`[data-section="studio"] a[data-demo="${id}"]`)).toContainText("STUDIO");
+  await expect(own.locator('[data-section="studio"]').getByText("STUDIO", { exact: true })).toBeVisible();
   await expect(own.locator('a[data-demo="lms"] img')).toHaveAttribute("src", "/screens/academy-home.png");
-  // 130 A Studio card's first phone is its look A (the demo, its own picture), look B beside it.
-  await expect(own.locator('a[data-demo="premium_academy"] img').first()).toHaveAttribute("src", "/screens/premium-academy-sig-a-home.png");
-  // Every card's screenshot is there to load.
-  for (const src of await own.locator("a[data-demo] img").evaluateAll((imgs) => imgs.map((i) => i.getAttribute("src")!))) {
-    const shot = await own.request.get(src);
-    expect(shot.status(), src).toBe(200);
-    // 278 Majd Motors' are small WebP pictures.
-    expect(shot.headers()["content-type"], src).toMatch(/image\/(png|webp)/);
+  // 130 The demo itself is its look A's own picture; 295 at the size it is shown.
+  await expect(own.locator('a[data-demo="premium_academy"] img')).toHaveAttribute("src", shown("premium-academy-sig-a-home.png"));
+  await expect(own.locator('a[data-template="clothes_maarad"] img')).toHaveAttribute("src", shown("maarad-home.webp"));
+  // Every card's and every template's picture is its own, and there to load.
+  const pictures = await own.locator("a[data-demo] img, a[data-template] img").evaluateAll((imgs) => imgs.map((i) => i.getAttribute("src")!));
+  expect(new Set(pictures).size).toBe(EDITOR.length + TEMPLATES);
+  for (let i = 0; i < pictures.length; i += 8) {
+    await Promise.all(
+      pictures.slice(i, i + 8).map(async (src) => {
+        const shot = await own.request.get(src);
+        expect(shot.status(), src).toBe(200);
+        // 278 Majd Motors' are small WebP pictures.
+        expect(shot.headers()["content-type"], src).toMatch(/image\/(png|webp)/);
+      }),
+    );
   }
-  // 128.9 Each card's phone plays the demo's short loop while in view, the screenshot its poster.
-  expect(await own.locator("a[data-demo] video[data-loop]").count()).toBe(EDITOR.length + STUDIO.length);
+  // 128.9 The demo's short loop plays while in view on its card, 295 or over the template it was filmed in; the picture its poster.
+  expect(await own.locator("video[data-loop]").count()).toBe(EDITOR.length + STUDIO.length);
+  for (const id of STUDIO) await expect(own.locator(`[data-shelf="${id}"] video[data-loop]`), id).toHaveCount(1);
   for (const [id, poster, slug] of [
     ["lms", "/screens/academy-home.png", "academy"],
-    ["premium_academy", "/screens/premium-academy-sig-a-home.png", "premium-academy"],
+    ["premium_academy", shown("premium-academy-sig-a-home.png"), "premium-academy"],
   ] as const) {
     const loop = own.locator(`a[data-demo="${id}"] video[data-loop]`);
     await loop.scrollIntoViewIfNeeded();
@@ -147,13 +199,13 @@ test("a new account chooses Nour Academy and gets the whole demo in the app edit
   await own.reload();
   const still = own.locator('a[data-demo="premium_academy"] video[data-loop]');
   await still.scrollIntoViewIfNeeded();
-  await expect(still).toHaveAttribute("poster", "/screens/premium-academy-sig-a-home.png");
+  await expect(still).toHaveAttribute("poster", shown("premium-academy-sig-a-home.png"));
   await own.waitForTimeout(800);
   await expect(still).toHaveAttribute("data-loop", "still");
   await expect(still.locator("source")).toHaveCount(0);
   expect(await still.evaluate((v: HTMLVideoElement) => v.paused && v.autoplay === false)).toBe(true);
   // Nor does the live app start by itself in a demo's phone: it waits for "Try it live".
-  await own.getByText("Other app types").click();
+  await own.locator("[data-classic] > summary").click();
   await own.locator('a[data-demo="lms"]').click();
   await expect(own.locator("[data-live-try]")).toHaveAccessibleName("Try it live");
   await own.waitForTimeout(1500);
@@ -266,7 +318,9 @@ test("in Arabic and dark, Studio's New project opens the same page with Studio c
   // Studio first; the App editor's types folded below it.
   await expect(own.locator('[data-section="studio"]')).toBeVisible();
   await expect(own.locator('[data-section="editor"]')).toBeHidden();
-  expect(await demosIn(own, "studio")).toEqual([...STUDIO, ...SHOP_TYPES]);
+  expect(await demosIn(own, "studio")).toEqual(STUDIO);
+  await expect(own.locator("[data-template-count]")).toHaveText("67 تمبلت");
+  await expect(own.getByRole("group", { name: "اعرض تمبلتات" }).getByRole("button", { name: "العربيات 5" })).toBeVisible();
   // Dark: the page in Midnight, Studio's cards dark with gold.
   await expect.poll(() => own.locator("[data-picker-step]").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(14, 13, 36)");
   await fitsPhone(own);
@@ -324,28 +378,32 @@ test("in Arabic and dark, Studio's New project opens the same page with Studio c
   expect(problems).toEqual([]);
 });
 
-// 130 The Studio demos' two Signature looks.
-test("every Studio demo shows its two looks, and Masar Rides started in its look B is the horizon", async () => {
+// 130 The Studio demos' Signature looks, 295 each a template on /start.
+test("Masar Rides started in its look B is the horizon", async () => {
   await own.goto("/start?new=1&for=studio");
-  // Each Studio card shows both looks.
   // 267 The school has a third look, The crest, between its A and B.
-  // 278 But Majd Motors: no looks of its own (its template Majd), its car beside its home.
-  for (const id of STUDIO.filter((d) => d !== "car_showroom")) await expect(own.locator(`[data-section="studio"] a[data-demo="${id}"] [data-looks]`)).toHaveAttribute("data-looks", id === "school" ? "a c b" : "a b");
-  await expect(own.locator('[data-section="studio"] a[data-demo="car_showroom"] [data-looks]')).toHaveCount(0);
-  await expect(own.locator('[data-section="studio"] a[data-demo="car_showroom"] img').nth(1)).toHaveAttribute("src", "/screens/showroom-majd-car.webp");
-  await expect(own.locator('[data-section="studio"] a[data-demo="school"] [data-looks]')).toHaveText("3 looks");
+  expect(await own.locator('[data-shelf="school"] a[data-template]').evaluateAll((links) => links.map((a) => a.getAttribute("data-template")))).toEqual(["school_signature_a", "school_signature_c", "school_signature_b"]);
+  await expect(own.locator('[data-shelf="school"]')).toContainText("3 templates");
+  // A look opens its demo's page with it chosen; the demo itself, the page as it is.
+  await expect(own.locator('a[data-template="rides_signature_b"]')).toHaveAttribute("href", "/start/rides?new=1&look=b");
   await own.locator('[data-section="studio"] a[data-demo="rides"]').click();
   await expect(own.getByRole("heading", { level: 1, name: "Masar Rides" })).toBeVisible();
   // Look A (the demo) chosen, its picture and name; look B a tap away.
   const looks = own.locator("[data-looks]");
   await expect(looks.getByRole("heading", { name: "Two looks to start from" })).toBeVisible();
   await expect(looks.locator('[data-look="a"] [aria-current="true"]')).toContainText("Living map");
-  await expect(looks.locator('[data-look="a"] img')).toHaveAttribute("src", "/screens/rides-sig-a-home.png");
-  await expect(looks.locator('[data-look="b"] img')).toHaveAttribute("src", "/screens/rides-sig-b-home.png");
+  await expect(looks.locator('[data-look="a"] img')).toHaveAttribute("src", shown("rides-sig-a-home.png"));
+  await expect(looks.locator('[data-look="b"] img')).toHaveAttribute("src", shown("rides-sig-b-home.png"));
   await expect(own.locator("[data-start-look]")).toHaveAttribute("data-start-look", "a");
+  await expect(own.locator("[data-live-frame]")).toHaveCount(1);
   await looks.locator('[data-look="b"] a').click();
   await expect(own).toHaveURL(/\/start\/rides\?new=1&look=b$/);
   await expect(looks.locator('[data-look="b"] [aria-current="true"]')).toContainText("Horizon");
+  // 295 The phones show the look that was chosen, by day and by night, not the demo's live app in look A.
+  await expect(own.locator("[data-chosen-text]")).toContainText("Horizon");
+  await expect(own.locator("[data-live-frame]")).toHaveCount(0);
+  await expect(own.locator('[data-demo-page] img[src="/screens/rides-sig-b-home.png"]')).toBeVisible();
+  await expect(own.locator('[data-demo-page] img[src="/screens/rides-sig-b-home-dark.png"]')).toHaveCount(1);
   await fitsPhone(own);
   await own.getByRole("link", { name: "Start with this app" }).click();
   await expect(own).toHaveURL(/\/start\/rides\/make\?new=1&look=b$/);
@@ -355,5 +413,32 @@ test("every Studio demo shows its two looks, and Masar Rides started in its look
   // Studio's editor, the home the horizon's: "Where to, …?" large over the tilted city.
   await expect(own).toHaveURL(/\/studio\/editor\?from=demo$/);
   await expect(own.getByText("Where to, Omar?").first()).toBeVisible();
+  expect(problems).toEqual([]);
+});
+
+// 295 A template that is no demo's look was nowhere on /start: Maarad, the many boutiques.
+test("Maarad, shown with the clothes shops, becomes a project with its own boutiques", async () => {
+  await own.goto("/start?new=1&for=studio&show=fashion");
+  await expect.poll(() => shelvesShown(own)).toEqual(["clothes", "kids"]);
+  await own.locator('a[data-template="clothes_maarad"]').click();
+  await expect(own).toHaveURL(/\/start\/clothes\?new=1&template=clothes_maarad$/);
+  // Its own name, words and screens; the four looks of the clothes demo a tap away.
+  await expect(own.getByRole("heading", { level: 1, name: "Maarad" })).toBeVisible();
+  await expect(own.locator("[data-live-phone], [data-live-frame], [data-try-phone]")).toHaveCount(0);
+  await expect(own.locator('[data-demo-page] img[src="/screens/maarad-home.webp"]')).toBeVisible();
+  await expect(own.locator("[data-looks] li")).toHaveCount(5);
+  await expect(own.locator('[data-looks] li[data-template="clothes_maarad"] [aria-current="true"]')).toContainText("Maarad");
+  await fitsPhone(own);
+  await own.getByRole("link", { name: "Start with this app" }).click();
+  await expect(own).toHaveURL(/\/start\/clothes\/make\?new=1&template=clothes_maarad$/);
+  await expect(own.getByText("STUDIO · from Maarad")).toBeVisible();
+  await expect(own.locator('[data-template="clothes_maarad"]')).toHaveText("The template: Maarad");
+  await own.getByLabel("Your app's name").fill("Selin Mall");
+  await own.getByRole("button", { name: "Create my app" }).click();
+  await expect(own).toHaveURL(/\/studio\/editor\?from=demo$/);
+  await expect(own.locator("[data-first-steps]")).toContainText("Maarad");
+  // Back leads to the group it was chosen in.
+  await own.goto("/start?new=1&for=studio&show=fashion");
+  await expect(own.locator('[data-show="fashion"]')).toHaveAttribute("aria-pressed", "true");
   expect(problems).toEqual([]);
 });

@@ -295,7 +295,7 @@ function Others({ text, ids, business, adding }: { text: DashboardText; ids: Dem
     return (
       <li key={id} className="flex gap-4 rounded-[24px] p-4" data-demo={id} style={dark ? { background: STUDIO.card, border: `1px solid ${STUDIO.cardLine}` } : { background: "var(--pk-surface)", border: "1px solid var(--pk-line)" }}>
         <div className="h-[224px] w-[104px] shrink-0 overflow-hidden rounded-[20px] border-[5px] border-solid border-[#0E0D24] bg-[#0E0D24]">
-          <img src={shot.src} alt={shot.alt} className="block h-full w-full object-cover object-top" loading="lazy" />
+          <img {...getImageProps({ src: shot.src, alt: shot.alt, width: 94, height: 214 }).props} alt={shot.alt} className="block h-full w-full object-cover object-top" loading="lazy" />
         </div>
         <div className="flex min-w-0 flex-col gap-2">
           <span className="self-start">

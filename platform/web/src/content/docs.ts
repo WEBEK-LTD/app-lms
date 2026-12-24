@@ -1356,8 +1356,8 @@ Studio also has a demo for ten kinds of shop. Each one is a real shop app in Eng
 
 ## Starting from a demo
 
-1. Open [Choose your app](/start), or select **New project** in Studio. **Studio** at the top shows Studio's demos, dark with gold, apart from the App editor's. Each card shows look A in front, playing its loop, and look B behind it with **2 looks**.
-2. Choose one to see its page: three of its screens, its pages, what comes with it (its courses, dishes, places, car types, classes or hotels), its languages, and **Two looks to start from**, each look's home with its name. **Look A** is chosen first; **Choose this look** takes the other.
+1. Open [Choose your app](/start), or select **New project** in Studio. **Studio** at the top, dark with gold, shows every template it has, each with its home's picture and its name, on a card for each kind of app; the App editor's demos are apart, below. The buttons over the templates, like **Fashion** or **Cars**, show only the templates for one kind of business, and **All** brings the rest back.
+2. Choose a template to see its page: its screens, its pages, what comes with it (its courses, dishes, places, car types, classes or hotels), its languages, and every template of that kind of app: **Two looks to start from**, or more, each home with its name. The one you came with is marked **Chosen**; **Choose this look** takes another.
 3. Select **Start with this app**, then **Make it yours**: your app's name, your logo, and your colour, taken from the logo. The phone beside it shows your app as you go, in the look you chose ("In the look: Look B · Horizon"). Select **Create my app**.
 
 Your project opens in Studio's editor, made from that look: its pages, tabs, bar, sign-in screen, account menu, premium headers and the look of the app's own screens. **Your first steps** shows what's left: put in your own entries, your photos on the home page, and the stores. **Tap anything in the app to change it**. The demo's entries are marked **From** the demo in your lists, and **Remove the demo's things** takes them all away when yours are in.
@@ -1366,7 +1366,7 @@ Your project opens in Studio's editor, made from that look: its pages, tabs, bar
 
 On a demo's page the middle phone runs the real demo app, as a guest on its home, in your dashboard's language when the demo has it, light or dark as the page. On a computer it starts by itself; on a phone, select **Try it live**. **Open the live app full size** opens it on its own. **Try it on your phone** gives the demo's download, with a number and code to sign in.
 
-Every card on the choosing page plays a short silent loop of its demo, in its look A, while you see it: its home, one other tab, and back. Phones set to reduce motion show the picture only.
+On the choosing page, one template of each kind plays a short silent loop while you see it: its home, one other tab, and back. Phones set to reduce motion show the picture only.
 `,
   }),
   // 106.13 Studio Market, for owners and designers.

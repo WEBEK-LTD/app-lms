@@ -57,6 +57,15 @@ export default async function StartPage({ searchParams }: PageProps<"/start">) {
         {first ? <div className="text-sm font-bold tracking-[0.18em] text-[var(--pk-accent-text)] uppercase">{t("start.welcome", { name: first })}</div> : null}
         <h1 className="m-0 text-[40px] leading-[1.02] font-extrabold tracking-[-0.035em] break-words sm:text-[56px]">{t("start.title")}</h1>
         <p className="m-0 text-[17px] leading-normal text-[var(--pk-ink2)] sm:text-[19px]">{t("start.text")}</p>
+        {/* 295 With every template on the page it is long: the ways to start after them, a tap away. */}
+        <div className="flex flex-wrap gap-x-5 gap-y-1 text-[15px] font-semibold" data-start-jumps="">
+          <a href="#not-sure" className="text-[var(--pk-ink2)] underline-offset-2 hover:underline">
+            {t("start.notSureTitle")}
+          </a>
+          <a href="#other-types" className="text-[var(--pk-ink2)] underline-offset-2 hover:underline">
+            {t("start.otherTypes")}
+          </a>
+        </div>
       </div>
       {full ? (
         <p role="alert" className="m-0 rounded-2xl bg-[var(--pk-surface)] px-4 py-3 text-[15px] font-semibold">
@@ -65,7 +74,7 @@ export default async function StartPage({ searchParams }: PageProps<"/start">) {
       ) : null}
       <StudioTemplates text={text} adding={adding} />
       {/* The app editor's types stay, smaller and folded under a quiet link below Studio. */}
-      <details className="group flex flex-col" data-classic="" open={classicOpen}>
+      <details id="other-types" className="group flex scroll-mt-6 flex-col" data-classic="" open={classicOpen}>
         <summary className="flex cursor-pointer list-none items-center gap-1.5 self-start text-[15px] font-semibold text-[var(--pk-ink2)] underline-offset-2 hover:underline [&::-webkit-details-marker]:hidden">
           <Icon name="expand_more" size={20} className="transition-transform group-open:rotate-180" />
           {t("start.otherTypes")}
@@ -145,7 +154,7 @@ function EditorSection({ text, ids, adding }: { text: DashboardText; ids: readon
 function NotSure({ text, adding }: { text: DashboardText; adding: boolean }) {
   const { t } = text;
   return (
-    <div className="flex flex-wrap items-center gap-3.5 rounded-[22px] border border-dashed border-[var(--pk-line)] px-[22px] py-[18px]">
+    <div id="not-sure" className="flex scroll-mt-6 flex-wrap items-center gap-3.5 rounded-[22px] border border-dashed border-[var(--pk-line)] px-[22px] py-[18px]">
       <div className="min-w-0 flex-[1_1_260px]">
         <div className="text-base font-bold">{t("start.notSureTitle")}</div>
         <div className="text-sm text-[var(--pk-ink2)]">{t("start.notSureText")}</div>
