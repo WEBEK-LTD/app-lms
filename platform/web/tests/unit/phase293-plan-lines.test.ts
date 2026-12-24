@@ -137,7 +137,7 @@ const KEPT: Record<HighlightLang, Record<StudioId, string[]>> = {
 
 const studio = (features: PlanFeature[]): PlanFeature[] => [...PLAN_INFO.studio_1.features.filter((f) => f !== "courier_app"), ...features];
 /** What those plans had that day, saved the way they were: every text the form showed, the written lines among them. */
-const NOW: Record<StudioId, Pick<PlanSetting, "features" | "limits">> = {
+const NOW: Record<StudioId, Pick<PlanInfo, "features" | "limits">> = {
   studio_1: { features: studio(["ios", "market", "studio_motion", "studio_templates"]), limits: { ...PLAN_INFO.studio_1.limits, studioPages: 4, storageGb: 5, appUsers: 1000, languages: 1, support: "email" } },
   studio_2: {
     features: studio(["ios", "market", "rides", "instructors", "studio_motion", "studio_templates"]),
@@ -199,7 +199,7 @@ describe("293 the lines written from a Studio plan's numbers", () => {
     const saved = planSettingOf(plans.studio_2);
     expect([saved.highlights, saved.translations, saved.linesKnown]).toEqual([[], undefined, true]);
     // The numbers change: the lines follow.
-    const next = plansWith({ studio_2: { ...saved, limits: { ...saved.limits, studioPages: 12 } } }).studio_2;
+    const next = plansWith({ studio_2: { ...saved, limits: { ...plans.studio_2.limits, studioPages: 12 } } }).studio_2;
     expect(next.highlights[0]).toBe("Up to 12 pages per project");
     expect(planFor("tr", next).highlights[0]).toBe("Proje başına 12 sayfaya kadar");
     // The team's lines in one language, with a name in another: kept, and the rest still written.
