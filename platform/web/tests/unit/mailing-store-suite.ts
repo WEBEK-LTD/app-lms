@@ -251,4 +251,63 @@ export function mailingStoreSuite(store: () => DataStore) {
     expect(await s.listAccountEmails([email.toUpperCase(), "no-account@suite.test"])).toEqual([email]);
     expect(await s.listAccountEmails([])).toEqual([]);
   });
+
+  it("92.13 reads just the accounts asked for, each once", async () => {
+    const s = store();
+    const run = randomUUID().slice(0, 8);
+    const account = async (name: string) => {
+      const user = await s.createUser({ email: `${name}-${run}@suite.test`, name, passwordHash: null, now: NOW });
+      return s.createClient({ userId: user.id, whatsapp: "+201001234567", siteUrl: "", now: NOW });
+    };
+    const [first, , third] = [await account("first"), await account("second"), await account("third")];
+    const rows = await s.listClients({ filter: "all", ids: [third.id, first.id, third.id, randomUUID()], now: NOW });
+    expect(rows.map((row) => [row.client.id, row.user.email]).sort()).toEqual([[first.id, `first-${run}@suite.test`], [third.id, `third-${run}@suite.test`]].sort());
+    expect(await s.listClients({ filter: "all", ids: [randomUUID()], now: NOW })).toEqual([]);
+    expect(await s.listClients({ filter: "all", ids: [], now: NOW })).toEqual([]);
+  });
+
+  it("92.13 lists everyone in the accounts under some agencies: their owners and their teams, and who has an account elsewhere", async () => {
+    const s = store();
+    const run = randomUUID().slice(0, 8);
+    const email = (name: string) => `${name}-${run}@suite.test`;
+    const account = async (name: string, agencyId: string | null = null) => {
+      const user = await s.createUser({ email: email(name), name, passwordHash: null, now: NOW });
+      const client = await s.createClient({ userId: user.id, whatsapp: "+201001234567", siteUrl: "", now: NOW });
+      if (agencyId) await s.updateClient(client.id, { agencyId }, NOW);
+      return { user, client };
+    };
+    const agency = async (name: string) => (await s.createAgency({ clientId: (await account(name)).client.id, name, status: "active", tier: "tier_1", discountBp: null, noContact: true }, NOW))!;
+    const [nile, delta, plain] = [await agency("nile"), await agency("delta"), await agency("plain")];
+    const cafe = await account("cafe", nile.id);
+    const bakery = await account("bakery", delta.id);
+    const shop = await account("shop", plain.id);
+    const direct = await account("direct");
+    const waiter = await s.createUser({ email: email("waiter"), name: "Waiter", passwordHash: null, now: NOW });
+    const joins = (clientId: string, userId: string) => s.saveTeamMember({ clientId, userId, role: "staff", areas: [], appIds: null, addedBy: "owner@suite.test", createdAt: NOW, updatedAt: NOW });
+    // At the cafe: one without an account, one with Yallapp's own, one under another agency, and the bakery's owner.
+    for (const user of [waiter, direct.user, shop.user, bakery.user]) await joins(cafe.client.id, user.id);
+    await joins(shop.client.id, waiter.id);
+
+    const people = async (ids: string[]) => (await s.listAgencyPeople(ids)).map((p) => [p.email.split("-")[0], p.team ? "team" : "owner", p.ownAccount]).sort();
+    expect(await people([nile.id])).toEqual([
+      ["bakery", "team", true],
+      ["cafe", "owner", false],
+      ["direct", "team", true],
+      ["shop", "team", true],
+      ["waiter", "team", false],
+    ]);
+    // Both agencies asked for: the bakery's own account isn't elsewhere.
+    expect(await people([nile.id, delta.id, nile.id])).toEqual([
+      ["bakery", "owner", false],
+      ["bakery", "team", false],
+      ["cafe", "owner", false],
+      ["direct", "team", true],
+      ["shop", "team", true],
+      ["waiter", "team", false],
+    ]);
+    // An account without a team is its owner alone; an agency nobody is under, or none asked for, is nobody.
+    expect(await people([delta.id])).toEqual([["bakery", "owner", false]]);
+    expect(await people([randomUUID()])).toEqual([]);
+    expect(await s.listAgencyPeople([])).toEqual([]);
+  });
 }

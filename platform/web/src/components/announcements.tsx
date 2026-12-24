@@ -14,7 +14,7 @@ import { dashboardText, type DashboardText } from "@/lib/dashboard-lang";
 export async function clientAnnouncements(context: Pick<ClientContext, "client" | "licenses" | "apps" | "account">) {
   const store = await getStore();
   const [every, dismissed] = await Promise.all([store.listAnnouncements(), store.listDismissedAnnouncementIds(context.client.id)]);
-  // 92.13 Our offers aren't for the clients of an agency we don't contact.
+  // 92.13 Our offers and announcements aren't for the clients of an agency we don't contact.
   const all = await announcementsReaching(store, context.client, every);
   // The whole account: a plan or app type audience matches when any of its apps does.
   return announcementsFor(all, { state: context.account, license: null, app: null, licenses: context.licenses, apps: context.apps }, dismissed, new Date());

@@ -22,6 +22,7 @@ export function AnnouncementForm({
   appTypes,
   states,
   kinds,
+  quietAgencies,
 }: {
   id?: string;
   announcement: AnnouncementFormValues;
@@ -31,6 +32,8 @@ export function AnnouncementForm({
   states: Option[];
   /** 57 Update, Announcement, Maintenance, Offer. */
   kinds: Option[];
+  /** 92.13 How many agencies have clients we don't contact (lib/agencies/quiet.ts). */
+  quietAgencies: number;
 }) {
   const [state, action] = useActionState(id ? updateAnnouncementAction : createAnnouncementAction, initialFormState);
   const s = state.values;
@@ -130,6 +133,11 @@ export function AnnouncementForm({
               </label>
             ))}
           </div>
+          {quietAgencies ? (
+            <span className="text-xs text-muted" data-quiet-agencies="">
+              Clients of {quietAgencies} {quietAgencies === 1 ? "agency" : "agencies"} we don&apos;t contact get only an Update or Maintenance, not an Announcement or Offer.
+            </span>
+          ) : null}
         </fieldset>
         <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
           <legend className="mb-1 text-sm font-semibold">Where it shows</legend>

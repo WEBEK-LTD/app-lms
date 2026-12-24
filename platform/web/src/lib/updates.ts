@@ -243,7 +243,7 @@ export function buildUpdates(input: UpdatesInput, now: Date): Updates {
 export interface UpdatesReader {
   userId: string;
   clientId: string;
-  /** 92.13 The agency the client is under: our offers may not be for its clients (lib/agencies/quiet.ts). */
+  /** 92.13 The agency the client is under: our offers and announcements may not be for its clients (lib/agencies/quiet.ts). */
   agencyId?: string | null;
   apps: App[];
   subject: AudienceSubject;
