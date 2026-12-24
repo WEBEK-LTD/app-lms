@@ -52,10 +52,10 @@ export async function buyYallaAction(_: FormState, formData: FormData): Promise<
   if (products.some((p) => account.included[p])) return { message: "Your plan includes this already.", values };
   // 251 Bought for good already: nothing more to buy.
   if (catalog.billing[item] === "once" && products.every((p) => account.owned[p] && account.owned[p]!.activeUntil.getUTCFullYear() >= 2900)) return { message: "You have this for good already.", values };
-  const details = readBilling(values);
-  if (!details.ok) return { errors: details.errors, values };
   const gateway = await yallappPlanAccount(store, encryptionKey(), context.user);
   if (!gateway) return { message: "Card payments aren't available right now. Message us on WhatsApp to pay.", values };
+  const details = readBilling(values, gateway.provider);
+  if (!details.ok) return { errors: details.errors, values };
   const view = await priceView(store, context.client, { fresh: true });
   const prices = catalog.prices;
   // 251 The plan's rule for this item (238: the plan's discount on every item).

@@ -283,8 +283,6 @@ test("the owner buys a storage pack by card, then uploads", async () => {
   await expect(buy.getByText("+25 GB")).toBeVisible();
   await expect(buy).toContainText("$5 a month");
   await expect(buy.locator("[data-charge-line]")).toHaveText(/^You'll be charged EGP\s[\d,]+ \(about \$\d+\); your bank may convert it\.$/);
-  await buy.getByLabel("City").fill("Ankara");
-  await buy.getByLabel("Billing address").fill("Atatürk Bulvarı 10, Çankaya");
   await buy.getByRole("button", { name: "Buy storage" }).click();
   await expect(own.getByText(/^Total \d+\.00 EGP$/)).toBeVisible();
   // Kashier was asked for pounds: EGP 250 for each month left.
@@ -339,10 +337,9 @@ test("renewing the plan by card renews the pack with it", async () => {
   const renew = own.getByRole("checkbox", { name: /Renew my storage pack/ });
   await expect(renew).toBeChecked();
   await expect(own.getByText(/^Renew my storage pack \(\+25 GB\) for \$5 \(charged as EGP\s250\)$/)).toBeVisible();
-  await expect(own.locator("[data-charge-line]")).toHaveText(/You'll be charged EGP\s1,000 \(about \$20\)/);
-  await own.getByLabel("City").fill("Ankara");
-  await own.getByLabel("Billing address").fill("Atatürk Bulvarı 10, Çankaya");
-  await own.getByRole("button", { name: "Pay by card" }).click();
+  const plan = own.locator('[data-plan-chooser] [data-plan="starter"]');
+  await expect(plan.locator("[data-charge-line]")).toHaveText(/You'll be charged EGP\s1,000 \(about \$20\)/);
+  await plan.locator('button[type="submit"]').click();
   // The plan and the pack together, in pounds.
   await expect(own.getByText("Total 1250.00 EGP")).toBeVisible();
   await own.getByRole("button", { name: "Pay with test card" }).click();

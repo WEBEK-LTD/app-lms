@@ -2705,7 +2705,7 @@ export const FAQ: FaqGroup[] = [
       },
       {
         q: "Do you have coupons?",
-        a: "Sometimes. Enter the code on the card payment form and the price updates before you pay.",
+        a: "Sometimes. Enter the code under the plans in your dashboard, and their prices update before you pay.",
       },
       {
         q: "What happens when my plan ends?",

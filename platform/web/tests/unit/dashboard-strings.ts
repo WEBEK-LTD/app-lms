@@ -129,8 +129,9 @@ export function dashboardFiles(root: string): string[] {
     // 70 Two-step sign-in (the admin shows them in English).
     "two-step-forms",
     "two-step-settings",
-    "plan-payment-form",
-    // 292 Who the payment goes to, in the four payment forms.
+    // 296 The plans and paying for one.
+    "plan-chooser",
+    // 292 Who the payment goes to, in the payment forms.
     "paid-to",
     "updates-bell",
     "upgrade",

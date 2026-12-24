@@ -7,22 +7,26 @@ import { DashboardI18n, DocumentLang } from "@/components/dashboard-i18n";
 import { Icon } from "@/components/icon";
 import { SignOutButton } from "@/components/sign-out";
 import { btn } from "@/components/ui";
-import { PlanPaymentForm } from "@/components/plan-payment-form";
+import { CurrencyNote } from "@/components/plan-cards";
+import { PlanChooser } from "@/components/plan-chooser";
 import { Notice } from "@/components/ui";
+import { messagesFor } from "@/i18n";
 import type { DashKey } from "@/i18n/dashboard";
 import { switchBusinessAction } from "@/app/actions/team";
 import { SubmitButton } from "@/components/form";
-import { richText } from "@/i18n/rich";
 import { contextCan, getAdminRole, getClientContext, getCurrentUser, signInPath, teamOutsideClientPath } from "@/lib/auth/session";
 import { cardPlanOptions } from "@/lib/billing/card-plans";
+import { chooserPeriods, chooserPrices, chooserWay, planLines } from "@/lib/billing/plan-choices";
 import { getSwitches } from "@/lib/switches";
 import { getStore } from "@/lib/data";
 import { browserWords, dashboardText, pageHead } from "@/lib/dashboard-lang";
 import { encryptionKey } from "@/lib/env";
-import { getPlans, yallappPlanAccount } from "@/lib/settings/platform";
+import { effectivePlans } from "@/lib/entitlements";
+import { plansIn } from "@/lib/marketing-lang";
+import { cleanLimitDefs, lifetimeNoteOf, planOffered, planPrice, plansInOrder, plansOfFamily } from "@/lib/plans";
+import { getPlans, platformSetting, yallappPlanAccounts } from "@/lib/settings/platform";
 import { priceView } from "@/lib/billing/display";
-import { PROVIDER_NAME } from "@/lib/payments/provider";
-import { currentBrand, supportContact } from "@/lib/agencies/current";
+import { currentBrand, ourPages, supportContact } from "@/lib/agencies/current";
 import { askWith } from "@/lib/agencies/support";
 import { appLabel } from "@/lib/app/label";
 import { WhatsAppMark } from "@/components/brand-marks";
@@ -75,10 +79,23 @@ export default async function PendingPage({ searchParams }: PageProps<"/pending"
   const deletionDone = typeof deletion === "string" ? deletion : null;
   const store = await getStore();
   const deletionOpen = Boolean(await store.getOpenAccountDeletionRequest(context.client.id));
-  // 52 Yallapp's gateway for plans (Kashier, in pounds); prices in the client's currency.
-  // 60 Only the owner pays; someone on their team sees the state.
-  const yallappAccount = suspended || !contextCan(context, "billing") ? null : await yallappPlanAccount(store, encryptionKey(), context.user);
-  const payable = yallappAccount ? cardPlanOptions(await getPlans(store), await getSwitches(store), yallappAccount.provider, await priceView(store, context.client)) : [];
+  // 291.3 The ways to pay the team turned on, the first the default; prices in the client's currency.
+  // 60 Only the owner pays; someone on their team sees the state. 92.6 An active agency's client pays its agency, not us.
+  const viaAgency = context.client.agencyId ? (await store.getAgency(context.client.agencyId))?.status === "active" : false;
+  const accounts = suspended || viaAgency || !contextCan(context, "billing") ? [] : await yallappPlanAccounts(store, encryptionKey(), context.user);
+  const [plans, view, switches] = await Promise.all([getPlans(store), priceView(store, context.client), getSwitches(store)]);
+  const ways = accounts.map((a) => chooserWay(a.provider, cardPlanOptions(plans, switches, a.provider, view), text)).filter((w) => Object.keys(w.offers).length);
+  const payable = ways.length > 0;
+  const extras = payable ? ((await platformSetting(store, "planExtras"))?.value ?? null) : null;
+  const effective = payable ? plansIn(lang, await effectivePlans(store)) : plans;
+  const offered = plansInOrder(plansOfFamily("regular"), plans).filter((id) => planOffered(plans[id]));
+  const { periods, start } = chooserPeriods(
+    offered.map((id) => plans[id]),
+    view,
+    null,
+  );
+  const siteWords = messagesFor(lang).plans;
+  const ours = await ourPages(lang);
   const ask = askWith(
     support,
     suspended ? t("overview.whatsappSuspended", { email: user.email }) : t("overview.whatsappConfirm", { email: user.email }),
@@ -102,7 +119,7 @@ export default async function PendingPage({ searchParams }: PageProps<"/pending"
           </span>
         }
       >
-        <main lang={lang} dir={dir} className="flex flex-1 items-center justify-center px-4 pt-6 pb-14 sm:px-6">
+        <main lang={lang} dir={dir} className="flex flex-1 flex-col items-center justify-center gap-6 px-4 pt-6 pb-14 sm:px-6">
           <section className="flex w-full max-w-[560px] flex-col gap-6 rounded-[20px] border border-line bg-white px-5 py-10 sm:px-9">
             <span className="flex h-16 w-16 items-center justify-center rounded-full bg-peach text-accent">
               <Icon name={suspended ? "block" : "hourglass_top"} size={32} />
@@ -110,7 +127,7 @@ export default async function PendingPage({ searchParams }: PageProps<"/pending"
             <div className="flex flex-col gap-2">
               <h1 className="m-0 text-[28px] font-extrabold tracking-[-0.5px]">{suspended ? t("overview.suspendedTitle") : t("overview.waitingTitle")}</h1>
               <p className="m-0 text-base leading-relaxed text-ink-4">
-                {suspended ? t("overview.suspendedText") : payable.length ? t("overview.waitingPayText") : t("overview.waitingText")}
+                {suspended ? t("overview.suspendedText") : payable ? t("overview.waitingPayText") : t("overview.waitingText")}
               </p>
             </div>
 
@@ -143,26 +160,6 @@ export default async function PendingPage({ searchParams }: PageProps<"/pending"
                 {t("overview.paymentPending")}
               </Notice>
             ) : null}
-            {payable.length ? (
-              <div className="flex flex-col gap-3 border-t border-line-soft pt-5">
-                <h2 className="m-0 text-[19px] font-bold">{t("overview.payByCard")}</h2>
-                {context.app ? (
-                  <p className="m-0 text-sm text-muted">
-                    {richText(t("overview.forApp", { app: appLabel(context.app) === "Untitled app" ? k("Untitled app") : appLabel(context.app) }), {
-                      b: (chunk) => <strong className="text-ink-2">{chunk}</strong>,
-                    })}
-                  </p>
-                ) : null}
-                <PlanPaymentForm
-                  plans={payable.map((p) => ({ ...p, period: p.period ? k(p.period) : null, tagline: k(p.tagline), note: p.note ? k(p.note) : p.note, charge: p.charge ? k(p.charge) : p.charge }))}
-                  current={null}
-                  cta={t("overview.payAndActivate")}
-                  appId={context.app?.id ?? null}
-                  provider={yallappAccount ? PROVIDER_NAME[yallappAccount.provider] : "iyzico"}
-                />
-              </div>
-            ) : null}
-
             <div className="flex flex-wrap gap-3">
               <a href={ask} className={`${btn.primary} h-[50px] flex-[1_1_220px] text-base`}>
                 {support.by === "email" ? <Icon name="mail" size={20} /> : <WhatsAppMark size={20} />}
@@ -201,6 +198,39 @@ export default async function PendingPage({ searchParams }: PageProps<"/pending"
               </div>
             </details>
           </section>
+
+          {/* 296 The same plans as on the dashboard's plan page: a plan's button goes to the payment page. */}
+          {payable ? (
+            <div className="w-full max-w-[1120px]">
+              <PlanChooser
+                appId={context.app?.id ?? null}
+                appName={!context.app ? t("license.yourApp") : appLabel(context.app) === "Untitled app" ? k("Untitled app") : appLabel(context.app)}
+                heading={{ title: t("license.chooseTitle"), text: null }}
+                plans={offered.map((id) => ({
+                  id,
+                  name: effective[id].name,
+                  badge: effective[id].featured ? effective[id].badge || siteWords.mostPopular : null,
+                  status: null,
+                  lines: planLines(effective[id], text, cleanLimitDefs(extras)),
+                  prices: chooserPrices(plans[id], view, k),
+                  priceText: k(planPrice(plans[id], view).price),
+                  label: t("license.choose", { plan: effective[id].name }),
+                  lifetimeLabel: t("license.lifetimeChoose", { plan: effective[id].name }),
+                  quiet: false,
+                  action: "pay",
+                }))}
+                periods={periods}
+                start={start}
+                ways={ways}
+                chosen={null}
+                about={siteWords.currencyAbout}
+                currency={<CurrencyNote lang={lang} />}
+                lifetimeNote={lifetimeNoteOf(extras, lang) ?? t("license.lifetimeNote")}
+                compareHref={ours("/pricing")}
+                supportUrl={ask}
+              />
+            </div>
+          ) : null}
         </main>
       </AuthShell>
     </DashboardI18n>

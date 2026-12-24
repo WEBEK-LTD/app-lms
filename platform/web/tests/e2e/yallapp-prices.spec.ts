@@ -137,13 +137,13 @@ test("a client outside Egypt sees dollars, pays EGP 1,500 on Kashier and gets a 
   // 121 Active from the start: the first plan is paid on the Plan page.
   await own.goto("/dashboard/license");
 
-  await expect(own.getByRole("heading", { name: "Pay by card" })).toBeVisible();
-  await expect(own.locator("#renew").getByText("$30 / year")).toBeVisible();
-  await expect(own.locator("[data-charge-line]")).toHaveText(CHARGE_LINE);
+  await expect(own.getByRole("heading", { name: "Choose your plan" })).toBeVisible();
+  const growth = own.locator('[data-plan-chooser] [data-plan="growth"]');
+  await expect(growth.locator("[data-plan-price]")).toContainText("$30 / year");
+  await expect(growth.locator("[data-charge-line]")).toHaveText(CHARGE_LINE);
   await expect(own.getByText("You enter your card on Kashier's secure page.")).toBeVisible();
-  await own.getByLabel("City").fill("London");
-  await own.getByLabel("Billing address").fill("221B Baker Street, Marylebone");
-  await own.getByRole("button", { name: "Pay and activate" }).click();
+  // 296 The plan's button goes straight to Kashier's page: no address first.
+  await growth.getByRole("button", { name: "Choose Growth" }).click();
   await expect(own.getByText("Total 1500.00 EGP")).toBeVisible();
   // Kashier was asked for pounds, not dollars.
   expect(kashier.started!.at(-1)).toMatchObject({ amount: "1500.00", currency: "EGP" });

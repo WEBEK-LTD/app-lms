@@ -249,26 +249,28 @@ test("a client chooses 6 months on the Plan page, pays EGP 650 on Kashier and ge
   const change = own.locator("#change-plan");
   await expect(change.locator("[data-period-tabs] [data-period]")).toHaveCount(6);
   await change.locator('[data-period-tabs] [data-period="6"]').click();
-  // 291.2 Dollars on the plan cards; 291.3 Kashier charges the pounds, said on the payment form.
-  await expect(change.locator(`[data-plan="${PLAN}"]`)).toContainText("$13");
-  await expect(change.locator(`[data-plan="${PLAN}"] [data-per-month]`)).toContainText("Save 9%");
-  await expect(own.locator("[data-lifetime-offer]").locator(`[data-lifetime-plan="${PLAN}"]`)).toContainText("$180");
-  await change.locator(`[data-plan="${PLAN}"]`).getByRole("link", { name: "Choose Scale" }).click();
-  await expect(own).toHaveURL(new RegExp(`plan=${PLAN}&period=6#renew$`));
-  const pay = own.locator("#renew");
-  await expect(pay.locator('[data-period-choice] [data-period="6"] input')).toBeChecked();
-  await expect(pay.getByText("$13 / 6 months")).toBeVisible();
-  await expect(pay.locator("[data-charge-line]")).toHaveText(/You'll be charged EGP\s650 \(about \$13\)/);
-  // 291.14 A payment refused for its address keeps the period picked; then back to 6 months.
-  await pay.locator('[data-period-choice] [data-period="12"]').click();
-  await pay.locator('button[type="submit"]').click();
-  await expect(pay.getByLabel("City")).toHaveAttribute("aria-invalid", "true");
-  await expect(pay.locator('[data-period-choice] [data-period="12"] input')).toBeChecked();
-  await pay.locator('[data-period-choice] [data-period="6"]').click();
-  await expect(pay.locator("[data-charge-line]")).toHaveText(/You'll be charged EGP\s650 \(about \$13\)/);
-  await pay.getByLabel("City").fill("Cairo");
-  await pay.getByLabel("Billing address").fill("12 Tahrir Square, Downtown");
-  await pay.getByRole("button", { name: "Pay and activate" }).click();
+  // 291.2 Dollars on the plan cards; 291.3 Kashier charges the pounds, said under the plan's button.
+  const card = change.locator(`[data-plan="${PLAN}"]`);
+  await expect(card.locator("[data-plan-price]")).toContainText("$13 / 6 months");
+  await expect(card.locator("[data-per-month]")).toContainText("Save 9%");
+  await expect(card.locator("[data-charge-line]")).toHaveText(/You'll be charged EGP\s650 \(about \$13\)/);
+  await expect(own).toHaveURL(/period=6/);
+  // 296 Lifetime is the last of the periods: one place for the plans, no cards of its own below.
+  await expect(own.locator("[data-plan-chooser]")).toHaveCount(1);
+  await change.locator('[data-period-tabs] [data-period="lifetime"]').click();
+  await expect(card.locator("[data-plan-price]")).toContainText("$180");
+  await expect(card.getByRole("button", { name: "Get Scale for life" })).toBeVisible();
+  await change.locator('[data-period-tabs] [data-period="12"]').click();
+  // 291.14 A payment refused (here for its coupon) keeps the period picked; then back to 6 months.
+  await change.getByRole("button", { name: "Have a coupon code?" }).click();
+  await change.getByLabel("Coupon code").fill("NOT-A-CODE");
+  await card.getByRole("button", { name: "Choose Scale" }).click();
+  await expect(change.getByText("This coupon code isn't valid.")).toBeVisible();
+  await expect(change.locator('[data-period-tabs] [data-period="12"]')).toHaveAttribute("aria-pressed", "true");
+  await change.getByLabel("Coupon code").fill("");
+  await change.locator('[data-period-tabs] [data-period="6"]').click();
+  await expect(card.locator("[data-charge-line]")).toHaveText(/You'll be charged EGP\s650 \(about \$13\)/);
+  await card.getByRole("button", { name: "Choose Scale" }).click();
   await expect(own.getByText("Total 650.00 EGP")).toBeVisible();
   expect(kashier.started!.at(-1)).toMatchObject({ amount: "650.00", currency: "EGP" });
   await own.getByRole("button", { name: "Pay with test card" }).click();
@@ -317,8 +319,6 @@ test("the team defines the add-on +10 pages; the client buys it and the app's pa
   const buy = own.locator("#buy");
   await expect(buy.getByRole("heading", { name: "Add +10 pages" })).toBeVisible();
   await expect(buy.locator('[data-period="12"] input')).toBeChecked();
-  await buy.getByLabel("City").fill("Cairo");
-  await buy.getByLabel("Billing address").fill("12 Tahrir Square, Downtown");
   await buy.getByRole("button", { name: "Pay by card" }).click();
   await expect(own.getByText("Total 300.00 EGP")).toBeVisible();
   await own.getByRole("button", { name: "Pay with test card" }).click();
@@ -354,7 +354,7 @@ test("screens of the plans editor, the periods, the lifetime card and the add-on
     await shot(browser, "/pricing", `lifetime-card-en-${scheme}`, { colorScheme: scheme, selector: "#lifetime" });
     await shot(browser, "/ar/pricing", `lifetime-card-ar-${scheme}`, { colorScheme: scheme, selector: "#lifetime" });
     await shot(browser, "/dashboard/addons", `dashboard-addons-en-${scheme}`, { colorScheme: scheme, state: own, selector: "main" });
-    await shot(browser, "/dashboard/license?period=lifetime#change-plan", `dashboard-lifetime-en-${scheme}`, { colorScheme: scheme, state: own, selector: "[data-lifetime-offer]" });
+    await shot(browser, "/dashboard/license?period=lifetime#change-plan", `dashboard-lifetime-en-${scheme}`, { colorScheme: scheme, state: own, selector: "[data-plan-chooser]" });
   }
   // The dashboard in Arabic (Egyptian).
   const ar = await browser.newContext({ storageState: await own.context().storageState(), extraHTTPHeaders });
@@ -362,7 +362,7 @@ test("screens of the plans editor, the periods, the lifetime card and the add-on
   const arState = await ar.newPage();
   for (const scheme of ["light", "dark"] as const) {
     await shot(browser, "/dashboard/addons", `dashboard-addons-ar-${scheme}`, { colorScheme: scheme, state: arState, selector: "main" });
-    await shot(browser, "/dashboard/license", `dashboard-lifetime-ar-${scheme}`, { colorScheme: scheme, state: arState, selector: "[data-lifetime-offer]" });
+    await shot(browser, "/dashboard/license", `dashboard-lifetime-ar-${scheme}`, { colorScheme: scheme, state: arState, selector: "[data-plan-chooser]" });
   }
   await ar.close();
 });

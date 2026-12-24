@@ -28,7 +28,7 @@ const OUR_TEXTS: ReadonlySet<string> = new Set<DashKey>([
   "media.paidTo",
   "setup.pushYallappPrivacy",
   "shopTypes.noticeIntro",
-  // Our own website's list of customers: a white-labelled client isn't asked (components/plan-payment-form.tsx).
+  // Our own website's list of customers: a white-labelled client isn't asked (components/plan-chooser.tsx).
   "license.showOnSite",
   // The plugin's setting, by its name there: "Sent by Yallapp".
   "signin.whatsappWordpress",

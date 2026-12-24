@@ -217,7 +217,7 @@ export async function buyStorageAction(_: FormState, formData: FormData): Promis
   const offers = cardOffers(packOffers((await platformSetting(store, "storagePacks", { fresh: true }))?.value), account.provider, view);
   const offer = offers.find((o) => o.offer.id === values.offer)?.offer;
   if (!offer) return { errors: { offer: "Choose a storage pack." }, values };
-  const billing = readBilling(values);
+  const billing = readBilling(values, account.provider);
   if (!billing.ok) return { errors: billing.errors, values };
   if (!(await hitRateLimit(store, RATE_LIMITS.planPayment, context.client.id, now)).allowed) {
     return { message: "Too many payment attempts. Try again in an hour, or message us on WhatsApp.", values };

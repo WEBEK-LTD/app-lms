@@ -65,11 +65,11 @@ export async function payAgencyPlanAction(formData: FormData): Promise<void> {
 
   const check = await checkAgencyPays(store, { agency: run.agency, client, app, plan, period, now });
   if (!check.ok) return fail(check.refusal);
-  const details = readBilling({ city: text(formData, "city", 60), address: text(formData, "address", 300) });
-  if (!details.ok) return fail("billing");
   // 291.3 An agency's prices and balance are in pounds: always Yallapp's local gateway, never Stripe or PayPal.
   const account = await yallappLocalAccount(store, encryptionKey(), user);
   if (!account) return fail("no_card");
+  const details = readBilling({ city: text(formData, "city", 60), address: text(formData, "address", 300) }, account.provider);
+  if (!details.ok) return fail("billing");
   const view = await priceView(store, run.business.client, { fresh: true });
   const offer = offerFor(check.price, view.display, account.provider, view.egpPerUsd);
   if (!offer || !cardPlans(plans, account.provider, view.egpPerUsd).some((p) => p.id === plan!.id)) return fail("no_card");
@@ -106,10 +106,10 @@ export async function topUpAgencyAction(formData: FormData): Promise<void> {
   if (!(await agencyBilling(store)).balance) fail("off");
   const amount = readTopUp(text(formData, "amount", 20));
   if (amount === null) fail("amount");
-  const details = readBilling({ city: text(formData, "city", 60), address: text(formData, "address", 300) });
-  if (!details.ok) return fail("billing");
   const account = await yallappLocalAccount(store, encryptionKey(), user);
   if (!account || !providerTakes(account.provider, "EGP")) return fail("no_card");
+  const details = readBilling({ city: text(formData, "city", 60), address: text(formData, "address", 300) }, account.provider);
+  if (!details.ok) return fail("billing");
   const now = new Date();
   if (!(await hitRateLimit(store, RATE_LIMITS.planPayment, run.agency.clientId, now)).allowed) fail("busy");
   let url: string;

@@ -16,7 +16,7 @@ import { encryptionKey } from "@/lib/env";
 import { supportContact } from "@/lib/agencies/current";
 import { appLabel } from "@/lib/app/label";
 import { licenseState } from "@/lib/license/status";
-import { PROVIDER_NAME } from "@/lib/payments/provider";
+import { needsBillingAddress, PROVIDER_NAME } from "@/lib/payments/provider";
 import { yallappPlanAccount } from "@/lib/settings/platform";
 import { paymentWhat } from "@/lib/billing/receipt";
 import { accountYalla, includedByLicense, type YallaSource } from "@/lib/yalla/access";
@@ -257,7 +257,13 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
           description={renewingEnd && buying.billing !== "once" ? t("yalla.renewText", { date: formatDate(renewingEnd, lang) }) : t(BUY_TEXT[buying.billing])}
         >
           {checkoutOffer ? (
-            <YallaBuyForm item={buying.item} price={formatAmount(checkoutOffer.shown.cents, checkoutOffer.shown.currency)} charge={checkoutOffer.line ? text.k(checkoutOffer.line) : null} provider={PROVIDER_NAME[gateway?.provider ?? "stripe"]} />
+            <YallaBuyForm
+              item={buying.item}
+              price={formatAmount(checkoutOffer.shown.cents, checkoutOffer.shown.currency)}
+              charge={checkoutOffer.line ? text.k(checkoutOffer.line) : null}
+              provider={PROVIDER_NAME[gateway?.provider ?? "stripe"]}
+              needsAddress={needsBillingAddress(gateway?.provider ?? "stripe")}
+            />
           ) : (
             <p className="m-0 text-sm text-(--sp-muted)">
               {t("yalla.noPrice")}{" "}

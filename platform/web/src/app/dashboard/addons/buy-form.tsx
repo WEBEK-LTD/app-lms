@@ -16,11 +16,12 @@ export interface AddonChoice extends PeriodOption {
 }
 
 /**
- * 133 Paying an add-on: how (one-time, a period, or for life), the billing
- * address and an optional coupon; the card is entered on the provider's
- * page, as for the plans. 291.12 One to renew opens on its own `period`.
+ * 133 Paying an add-on: how (one-time, a period, or for life) and an
+ * optional coupon; the card is entered on the provider's page, as for the
+ * plans. 291.12 One to renew opens on its own `period`. 296 The billing
+ * address only where the gateway asks for it.
  */
-export function AddonBuyForm({ appId, addon, renews, choices, period, provider }: { appId: string | null; addon: string; renews: string | null; choices: AddonChoice[]; period?: string | null; provider: string }) {
+export function AddonBuyForm({ appId, addon, renews, choices, period, provider, needsAddress = false }: { appId: string | null; addon: string; renews: string | null; choices: AddonChoice[]; period?: string | null; provider: string; needsAddress?: boolean }) {
   const t = useDashT();
   const known = useKnownText();
   const [state, action] = useActionState(buyAddonAction, initialFormState);
@@ -51,10 +52,12 @@ export function AddonBuyForm({ appId, addon, renews, choices, period, provider }
       <input type="hidden" name="appId" value={appId ?? ""} />
       <PeriodChoice name="billingChoice" periods={shown} value={billing} onChange={setBilling} legend={t("license.payFor")} />
       <FieldError id="f-billing-error" error={state.errors?.billing} />
-      <div className="grid gap-4 sm:grid-cols-[180px_1fr]">
-        <Field label={t("license.city")} name="city" autoComplete="address-level2" defaultValue={v.city} error={state.errors?.city} small />
-        <Field label={t("license.address")} name="address" autoComplete="street-address" defaultValue={v.address} error={state.errors?.address} small />
-      </div>
+      {needsAddress ? (
+        <div className="grid gap-4 sm:grid-cols-[180px_1fr]">
+          <Field label={t("license.city")} name="city" autoComplete="address-level2" defaultValue={v.city} error={state.errors?.city} small />
+          <Field label={t("license.address")} name="address" autoComplete="street-address" defaultValue={v.address} error={state.errors?.address} small />
+        </div>
+      ) : null}
       <div className="flex flex-col gap-1.5">
         <label htmlFor="f-addon-coupon" className="text-sm font-semibold">
           {t("license.coupon")} <span className="font-normal text-muted">{t("license.optional")}</span>

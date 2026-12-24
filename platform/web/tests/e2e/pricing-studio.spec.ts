@@ -376,18 +376,13 @@ test("a Studio project pays its Studio plan for 2 years on Kashier", async ({ br
   // The project's plan page: Studio's plans, with the periods the pricing page showed (the period passed along).
   await own.goto("/studio/project/license?period=24#change-plan");
   const change = own.locator("#change-plan");
-  await expect(change.locator('[data-period-tabs] [data-period="24"]')).toHaveAttribute("aria-current", "true");
+  await expect(change.locator('[data-period-tabs] [data-period="24"]')).toHaveAttribute("aria-pressed", "true");
   for (const key of ["1", "12", "24", "36", "lifetime"]) await expect(change.locator(`[data-period-tabs] [data-period="${key}"]`)).toHaveCount(1);
   await expect(change.locator('[data-plan="pro"]')).toHaveCount(0);
   const card = change.locator(`[data-plan="${STUDIO}"]`);
   await expect(card).toContainText("$216");
-  await card.getByRole("link", { name: "Choose Studio Pro" }).click();
-  await expect(own).toHaveURL(new RegExp(`plan=${STUDIO}&period=24#renew$`));
-  const pay = own.locator("#renew");
-  await expect(pay.locator('[data-period-choice] [data-period="24"] input')).toBeChecked();
-  await pay.getByLabel("City").fill("Alexandria");
-  await pay.getByLabel("Billing address").fill("3 Corniche Road, Raml Station");
-  await pay.getByRole("button", { name: "Pay and activate" }).click();
+  // 296 Its button goes straight to the payment page.
+  await card.getByRole("button", { name: "Choose Studio Pro" }).click();
   await expect(own.getByText("Total 10800.00 EGP")).toBeVisible();
   expect(kashier.started!.at(-1)).toMatchObject({ amount: "10800.00", currency: "EGP" });
   await own.getByRole("button", { name: "Pay with test card" }).click();

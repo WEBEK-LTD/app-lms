@@ -321,11 +321,11 @@ test("a new client's button opens the checkout with the code applied; a month is
 
   // The server refuses the yearly code on a month, whatever the browser sends.
   await own.goto(`/studio/project/license?plan=${STUDIO}&period=1&coupon=NEWYEAR20#renew`);
-  const pay = own.locator("#renew");
+  // 296 The plans, and the button that pays one.
+  const pay = own.locator("[data-plan-chooser]");
+  const press = () => pay.locator(`[data-plan="${STUDIO}"] button[type="submit"]`).click();
   await expect(pay.locator("#f-coupon")).toHaveValue("NEWYEAR20");
-  await pay.getByLabel("City").fill("Alexandria");
-  await pay.getByLabel("Billing address").fill("3 Corniche Road, Raml Station");
-  await pay.getByRole("button", { name: "Pay and activate" }).click();
+  await press();
   await expect(pay.getByText("This coupon doesn't apply to monthly billing.")).toBeVisible();
   expect(kashier.started ?? []).toHaveLength(0);
 
@@ -336,12 +336,10 @@ test("a new client's button opens the checkout with the code applied; a month is
   await get.click();
   await expect(own).toHaveURL(new RegExp(`/studio/project/license\\?plan=${STUDIO}&period=12&coupon=NEWYEAR20#renew$`));
   await expect(pay.locator("#f-coupon")).toHaveValue("NEWYEAR20");
-  await expect(pay.locator('[data-period-choice] [data-period="12"] input')).toBeChecked();
+  await expect(pay.locator('[data-period-tabs] [data-period="12"]')).toHaveAttribute("aria-pressed", "true");
   await expect(pay.getByText(/^Coupon applied/)).toBeVisible();
-  await expect(pay).toContainText(/EGP\s8,000/);
-  await pay.getByLabel("City").fill("Alexandria");
-  await pay.getByLabel("Billing address").fill("3 Corniche Road, Raml Station");
-  await pay.getByRole("button", { name: "Pay and activate" }).click();
+  await expect(pay.locator(`[data-plan="${STUDIO}"]`)).toContainText(/EGP\s8,000/);
+  await press();
   await expect(own.getByText("Total 8000.00 EGP")).toBeVisible();
   expect(kashier.started!.at(-1)).toMatchObject({ amount: "8000.00", currency: "EGP" });
   await own.getByRole("button", { name: "Pay with test card" }).click();
@@ -349,10 +347,8 @@ test("a new client's button opens the checkout with the code applied; a month is
 
   // The code is used: once per account.
   await own.goto(`/studio/project/license?plan=${STUDIO}&period=12&coupon=NEWYEAR20#renew`);
-  await pay.getByLabel("City").fill("Alexandria");
-  await pay.getByLabel("Billing address").fill("3 Corniche Road, Raml Station");
   const started = kashier.started!.length;
-  await pay.getByRole("button", { name: /^Pay/ }).click();
+  await press();
   await expect(pay.getByText("You've already used this coupon.")).toBeVisible();
   expect(kashier.started!.length).toBe(started);
 
@@ -360,9 +356,7 @@ test("a new client's button opens the checkout with the code applied; a month is
   await own.goto(`/studio/project/license?plan=${STUDIO}&period=lifetime&coupon=NEWYEAR40#renew`);
   await expect(pay.locator("#f-coupon")).toHaveValue("NEWYEAR40");
   await expect(pay.getByText("This offer is once per account, and you've already used its other code.")).toBeVisible();
-  await pay.getByLabel("City").fill("Alexandria");
-  await pay.getByLabel("Billing address").fill("3 Corniche Road, Raml Station");
-  await pay.getByRole("button", { name: /^Pay/ }).click();
+  await press();
   await expect(pay.getByText("This offer is once per account, and you've already used its other code.")).toBeVisible();
   expect(kashier.started!.length).toBe(started);
 });

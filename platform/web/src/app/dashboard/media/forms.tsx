@@ -45,8 +45,8 @@ export interface PackOption {
   charge: string | null;
 }
 
-/** 51 Buying a storage pack by card: the pack, the billing address, then the provider's page. */
-export function BuyStorageForm({ appId, options, provider }: { appId: string; options: PackOption[]; provider: string }) {
+/** 51 Buying a storage pack by card: the pack, then the provider's page (296 with the billing address first, where the gateway asks for it). */
+export function BuyStorageForm({ appId, options, provider, needsAddress = false }: { appId: string; options: PackOption[]; provider: string; needsAddress?: boolean }) {
   const t = useDashT();
   const [state, action] = useActionState(buyStorageAction, initialFormState);
   const [offer, setOffer] = useState(state.values?.offer || options[0]?.id || "");
@@ -75,10 +75,12 @@ export function BuyStorageForm({ appId, options, provider }: { appId: string; op
         ))}
         <FieldError id="f-offer-error" error={state.errors?.offer} />
       </fieldset>
-      <div className="grid gap-4 sm:grid-cols-[180px_1fr]">
-        <Field label={t("license.city")} name="city" autoComplete="address-level2" defaultValue={v.city} error={state.errors?.city} small />
-        <Field label={t("license.address")} name="address" autoComplete="street-address" defaultValue={v.address} error={state.errors?.address} small />
-      </div>
+      {needsAddress ? (
+        <div className="grid gap-4 sm:grid-cols-[180px_1fr]">
+          <Field label={t("license.city")} name="city" autoComplete="address-level2" defaultValue={v.city} error={state.errors?.city} small />
+          <Field label={t("license.address")} name="address" autoComplete="street-address" defaultValue={v.address} error={state.errors?.address} small />
+        </div>
+      ) : null}
       {charge ? (
         <p data-charge-line="" className="m-0 flex items-start gap-2 rounded-xl bg-(--sp-soft) px-4 py-3 text-sm font-semibold text-(--sp-ink-2)">
           {charge}

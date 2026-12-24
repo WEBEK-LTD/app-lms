@@ -71,7 +71,7 @@ export const BLACK_FRIDAY_TR: OccasionText = {
   plans: {
     eyebrow: "Daha azına neler alırsınız",
     title: "Tüm paketlerde %{percent} indirim",
-    text: "Üstü çizili normal fiyat ve kodla ödediğiniz tutar. Ödeme formunun ABD doları olarak tahsil ettiği fiyatlar bunlardır.",
+    text: "Üstü çizili normal fiyat ve kodla ödediğiniz tutar. Sizden ABD doları olarak tahsil edilen fiyatlar bunlardır.",
     titleOver: "Bugünkü fiyatlarıyla paketler",
     textOver: "Kampanya sona erdi; bunlar normal fiyatlar. Her paket neler içerdiğini gösterir.",
     switchLabel: "Paket türü",
@@ -278,7 +278,7 @@ export const BLACK_FRIDAY_TR: OccasionText = {
       "Hesap başına bir kez: her hesap, hangi uygulama için öderse ödesin, kodu bir kez kullanabilir.",
       "Tarihler: İstanbul saatiyle {from} ile {to} arası, ilk gün 00:00'dan son gün 23:59'a kadar.",
       "Nasıl kullanılır: uygulamanızın Paket sayfasında (WordPress siteleri için Lisans ve eklenti) paketi seçin, Kupon kodu kutusuna {code} yazın, Uygula'yı seçin ve ödemeden önce yeni fiyatı kontrol edin.",
-      "Kartla ödeme: kod, kartla ödeme formunda çalışır. Paketle birlikte ödenen depolama paketleri kendi fiyatlarını korur.",
+      "Kartla ödeme: kod, panelinizde planların altında çalışır. Paketle birlikte ödenen depolama paketleri kendi fiyatlarını korur.",
       "Tarihlerden sonra: kod, {to} gününün sonundan itibaren reddedilir. Kodla ödenen paket, ödenen dönemin tamamını korur.",
     ],
     over: "Bu yılın kampanyası İstanbul saatiyle {days} tarihlerinde geçerliydi. Kodu artık çalışmıyor ve paketler normal fiyatlarında.",

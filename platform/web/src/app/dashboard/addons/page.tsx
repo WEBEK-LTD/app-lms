@@ -17,7 +17,7 @@ import { formatMoney, offerFor, shownPrice } from "@/lib/billing/prices";
 import { isLifetimeEnd, periodOfMonths, shownPeriods, type PeriodKey } from "@/lib/billing/periods";
 import { addonRenewal, renewalRows, type RenewalState } from "@/lib/billing/renewal-rows";
 import { shownSubscriptions } from "@/lib/billing/subscriptions";
-import { PROVIDER_NAME } from "@/lib/payments/provider";
+import { needsBillingAddress, PROVIDER_NAME } from "@/lib/payments/provider";
 import { addonBillings, addonsOf, addonText } from "@/lib/addons/catalog";
 import { addonRefusal, addonRenewable, addonRetired, addonRunning } from "@/lib/addons/rules";
 import type { AddonBilling, AddonDef, AppAddon } from "@/lib/addons/types";
@@ -208,6 +208,7 @@ export default async function AddonsPage({ searchParams }: PageProps<"/dashboard
               choices={checkout.choices}
               period={checkout.period}
               provider={PROVIDER_NAME[account?.provider ?? "stripe"]}
+              needsAddress={needsBillingAddress(account?.provider ?? "stripe")}
             />
           ) : (
             <p className="m-0 text-sm text-(--sp-muted)">{t("addons.noPrice")}</p>
