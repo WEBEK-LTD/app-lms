@@ -137,8 +137,8 @@ export function PlanChooser({
   /** Without a `text`: where the button leads, and what paying starts. */
   heading: { title: string; text: string | null; help?: string | null };
   plans: ChooserPlan[];
-  /** The periods at least one plan has, with the most a plan saves on it. */
-  periods: { key: PeriodKey; saving: number | null }[];
+  /** The periods at least one plan has, with the most a plan saves on it; `upTo` when another one saves less. */
+  periods: { key: PeriodKey; saving: number | null; upTo: boolean }[];
   start: PeriodKey | null;
   /** The ways to pay, the first the default; none: plans are asked for on WhatsApp. */
   ways: ChooserWay[];
@@ -264,7 +264,7 @@ export function PlanChooser({
             data-period-tabs=""
             className="grid grid-cols-3 gap-1 rounded-2xl border border-line-soft bg-sand p-1 sm:flex sm:w-fit sm:max-w-full"
           >
-            {periods.map(({ key, saving }) => {
+            {periods.map(({ key, saving, upTo }) => {
               const on = key === period;
               return (
                 <button
@@ -283,7 +283,7 @@ export function PlanChooser({
                   </span>
                   {key === "lifetime" || saving ? (
                     <span data-period-hint="" className={`text-[11px] font-semibold ${on ? "opacity-80" : key === "lifetime" ? "text-ember" : "text-success"}`}>
-                      {key === "lifetime" ? t("license.payOnce") : t("license.save", { percent: saving! })}
+                      {key === "lifetime" ? t("license.payOnce") : t(upTo ? "license.saveUpTo" : "license.save", { percent: saving! })}
                     </span>
                   ) : null}
                 </button>
@@ -332,6 +332,7 @@ export function PlanChooser({
           <div className="grid max-w-[660px] gap-4 sm:grid-cols-[180px_1fr]" data-pay-address="">
             <Field label={t("license.city")} name="city" autoComplete="address-level2" value={city} onChange={(e) => setCity(e.target.value)} error={state.errors?.city} small />
             <Field label={t("license.address")} name="address" autoComplete="street-address" value={address} onChange={(e) => setAddress(e.target.value)} error={state.errors?.address} small />
+            <span className="text-[13px] text-muted sm:col-span-2">{t("license.addressAsked", { provider: way.provider })}</span>
           </div>
         ) : null}
       </div>
@@ -381,12 +382,12 @@ export function PlanChooser({
                     <>
                       <span className="flex flex-wrap items-baseline gap-x-2">
                         {lowered ? (
-                          <s className="text-[17px] font-semibold text-muted" dir="ltr">
-                            {lowered.was}
+                          <s className="text-[17px] font-semibold text-muted">
+                            <Amount money={{ usd: lowered.usd?.was ?? null, text: lowered.was }} about="" />
                           </s>
                         ) : null}
                         <span className="text-[34px] leading-none font-extrabold tracking-[-0.8px] text-midnight">
-                          {lowered ? <bdi dir="ltr">{lowered.price}</bdi> : <Amount money={price.money} about={about} />}
+                          <Amount money={lowered ? { usd: lowered.usd?.price ?? null, text: lowered.price } : price.money} about={about} />
                         </span>
                         {forLife ? (
                           <span className="rounded-full bg-peach px-2 py-0.5 text-[12px] font-bold text-ember">{t("license.payOnce")}</span>
