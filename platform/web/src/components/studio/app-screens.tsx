@@ -72,14 +72,14 @@ export function alpha(c: string, a: number): string {
   const [r, g, b] = hex(c);
   return `rgba(${r},${g},${b},${a})`;
 }
-function luminance(c: string): number {
+export function luminance(c: string): number {
   const ch = hex(c).map((v) => {
     const s = v / 255;
     return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
   });
   return 0.2126 * ch[0]! + 0.7152 * ch[1]! + 0.0722 * ch[2]!;
 }
-function contrast(a: string, b: string): number {
+export function contrast(a: string, b: string): number {
   const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p);
   return (x! + 0.05) / (y! + 0.05);
 }

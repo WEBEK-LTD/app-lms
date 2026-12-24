@@ -1370,7 +1370,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
       <span style={wrap}>
         {shown.map((entry, i) =>
           n.card ? (
-            <span key={entry.id} style={layout === "carousel" ? { flex: "0 0 60%" } : quickAdd ? { display: "flex", flexDirection: "column" } : undefined}>
+            <span key={entry.id} style={layout === "carousel" ? { flex: `0 0 ${typeof n.card.width === "number" ? n.card.width : 160}px` } : quickAdd ? { display: "flex", flexDirection: "column" } : undefined}>
               <CardOf {...p} node={n.card} entry={{ id: entry.id, title: entry.title, price: entry.price ?? "", subtitle: entry.subtitle ?? "", imageUrl: entry.imageUrl ?? null, badge: entry.badge ?? "", rating: entry.rating ?? null, sale: entry.sale ?? null, tag: entry.tag ?? null, enrolled: entry.enrolled === true, line: entry.line ?? null, offer: entry.offer ?? null, groupPrice: entry.groupPrice ?? null }} />
               {quickAdd ? addButton : null}
             </span>

@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { StudioNode } from "@/lib/pages/types";
+import { mix } from "./app-screens";
 
 /**
  * 128 A `school` element in the editor's phone, as the app draws it for a
@@ -36,8 +37,8 @@ export const SCHOOL_WORDS_EN: SchoolWords = {
 };
 
 /** The approved card's colours by day and by night. */
-const DAY = { surface: "#FFFFFF", line: "#DFE5EC", ink2: "#56657A", soft: "#E3ECF6", ok: "#1F7A4D", okBg: "#E3F2E9", warn: "#8A5300", warnBg: "#FBEBD0", gold: "#F2B544" };
-const NIGHT = { surface: "#122033", line: "#22334A", ink2: "#A6B3C3", soft: "#1B2D45", ok: "#74D6A0", okBg: "#12392A", warn: "#F4B860", warnBg: "#3E2D0F", gold: "#F2B544" };
+const DAY = { surface: "#FFFFFF", line: "#DFE5EC", ink: "#0E0D24", ink2: "#56657A", soft: "#E3ECF6", ok: "#1F7A4D", okBg: "#E3F2E9", warn: "#8A5300", warnBg: "#FBEBD0", gold: "#F2B544" };
+const NIGHT = { surface: "#122033", line: "#22334A", ink: "#F4EFE6", ink2: "#A6B3C3", soft: "#1B2D45", ok: "#74D6A0", okBg: "#12392A", warn: "#F4B860", warnBg: "#3E2D0F", gold: "#F2B544" };
 
 function initials(label: string): string {
   const name = label.split("·")[0]!.trim();
@@ -66,11 +67,12 @@ export function SchoolCard({ node, dark, brand, color, words, title }: { node: S
       fontSize: 14,
       fontWeight: on ? 800 : 700,
       background: on ? brand : c.surface,
-      color: on ? "#FFFFFF" : (color ?? undefined),
+      // The chips are cards of their own: the page's ink on them, never the cover's white under them, as in the app.
+      color: on ? "#FFFFFF" : c.ink,
       border: on ? undefined : `1px solid ${c.line}`,
       whiteSpace: "nowrap",
     });
-    const face = (on: boolean): CSSProperties => ({ width: 32, height: 32, borderRadius: 16, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, background: on ? c.gold : c.soft, color: on ? brand : undefined });
+    const face = (on: boolean): CSSProperties => ({ width: 32, height: 32, borderRadius: 16, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, background: on ? c.gold : c.soft, color: on || !dark ? brand : mix(brand, "#FFFFFF", 0.6) });
     return (
       <div style={{ display: "flex", gap: 8 }}>
         {[words.childOne, words.childTwo].map((label, i) => (

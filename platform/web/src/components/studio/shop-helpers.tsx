@@ -35,11 +35,13 @@ interface Ink {
   fill: string;
   onFill: string;
   surface: string;
+  /** What is written on [surface]: the page's own ink there, whatever the element's colour, as in the app. */
+  onSurface: string;
 }
 
 function inkOf(dark: boolean, brand: string, color?: string): Ink {
-  const ink = color ?? (dark ? "#F3F0EA" : "#1E1B18");
-  return { ink, muted: dark ? "rgba(243,240,234,0.7)" : "rgba(30,27,24,0.64)", line: dark ? "#34312C" : "#E4DFD6", fill: brand, onFill: "#FFFFFF", surface: dark ? "#1E1D1A" : "#FFFFFF" };
+  const onSurface = dark ? "#F3F0EA" : "#1E1B18";
+  return { ink: color ?? onSurface, onSurface, muted: dark ? "rgba(243,240,234,0.7)" : "rgba(30,27,24,0.64)", line: dark ? "#34312C" : "#E4DFD6", fill: brand, onFill: "#FFFFFF", surface: dark ? "#1E1D1A" : "#FFFFFF" };
 }
 
 function Button({ label, k }: { label: string; k: Ink }) {
@@ -66,14 +68,14 @@ export function SizeFinderCanvas({ node, pickable, dark, brand, color, title, bu
       </span>
       <span style={{ display: "flex", gap: 6, overflowX: "auto" }}>
         {chart.rows.map((r, i) => (
-          <span key={r[0]} role="button" onClick={() => setAt(i)} style={{ flex: "0 0 auto", padding: "7px 12px", borderRadius: 16, fontSize: 12.5, fontWeight: 700, cursor: "pointer", background: i === at ? k.fill : k.surface, color: i === at ? k.onFill : k.ink, border: `1px solid ${i === at ? k.fill : k.line}` }}>
+          <span key={r[0]} role="button" onClick={() => setAt(i)} style={{ flex: "0 0 auto", padding: "7px 12px", borderRadius: 16, fontSize: 12.5, fontWeight: 700, cursor: "pointer", background: i === at ? k.fill : k.surface, color: i === at ? k.onFill : k.onSurface, border: `1px solid ${i === at ? k.fill : k.line}` }}>
             {r[0]}
           </span>
         ))}
       </span>
       <span style={{ display: "grid", gridTemplateColumns: `repeat(${chart.headers.length - 1}, minmax(0, 1fr))`, gap: 8 }}>
         {chart.headers.slice(1).map((h, i) => (
-          <span key={h} style={{ display: "flex", flexDirection: "column", gap: 2, padding: "10px 12px", borderRadius: 14, background: k.surface }}>
+          <span key={h} style={{ display: "flex", flexDirection: "column", gap: 2, padding: "10px 12px", borderRadius: 14, background: k.surface, color: k.onSurface }}>
             <span style={{ fontSize: 11.5, color: k.muted }}>{h}</span>
             <span style={{ fontSize: 16, fontWeight: 800 }}>
               {row[i + 1]} <span style={{ fontSize: 11, fontWeight: 600, color: k.muted }}>{i === 0 ? chart.unit : ""}</span>
@@ -105,7 +107,7 @@ export function SwatchesCanvas({ node, lang, def, dark, brand, color, title, but
         ))}
       </span>
       {chosen ? (
-        <span style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 12px", borderRadius: 14, background: k.surface }}>
+        <span style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 12px", borderRadius: 14, background: k.surface, color: k.onSurface }}>
           <span style={{ width: 28, height: 28, borderRadius: 28, background: chosen.color ?? "#CCCCCC", flex: "0 0 auto" }} />
           <span style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
             <span style={{ fontWeight: 700, fontSize: 13.5 }}>{entryText(chosen, "title", lang, def)}</span>
@@ -155,7 +157,7 @@ export function QuizCanvas({ node, lang, def, dark, brand, color, title, button 
                   setVotes([...votes, i]);
                   setStep(step + 1);
                 }}
-                style={{ padding: "8px 14px", borderRadius: 18, fontSize: 13, fontWeight: 600, cursor: "pointer", background: k.surface, border: `1px solid ${k.line}` }}
+                style={{ padding: "8px 14px", borderRadius: 18, fontSize: 13, fontWeight: 600, cursor: "pointer", background: k.surface, color: k.onSurface, border: `1px solid ${k.line}` }}
               >
                 {a}
               </span>
