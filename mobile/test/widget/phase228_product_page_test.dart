@@ -5,6 +5,8 @@ import 'package:yallapp/core/api/models/models.dart';
 import 'package:yallapp/core/config/build_config_data.dart';
 import 'package:yallapp/core/routing/app_router.dart';
 import 'package:yallapp/core/routing/paths.dart';
+import 'package:yallapp/modules/lms/courses/community_widgets.dart'
+    show StarRow;
 import 'package:yallapp/modules/store/data/cart_controller.dart';
 import 'package:yallapp/modules/store/screens/cart_screen.dart';
 
@@ -577,6 +579,67 @@ void main() {
         button.style!.shape!.resolve(<WidgetState>{})!
             as RoundedRectangleBorder;
     expect(shape.borderRadius, BorderRadius.circular(30));
+    app.container.dispose();
+  });
+
+  testWidgets('295.10 in the colour a page gives them (white words on a dark '
+      'box by day): the quieter words, the rows, the number, the stars, the '
+      'price', (tester) async {
+    const ink = Color(0xFFF2F5FA);
+    const accent = Color(0xFF5CB8FF);
+    Map<String, dynamic> own([String? look]) => {
+      'color': '#F2F5FA',
+      'product_part': {'accent': '#5CB8FF', 'look': ?look},
+    };
+    final app = await open(
+      tester,
+      nodes: [
+        node('box', 'column', {
+          'background': '#161C27',
+          'children': [
+            node('t', 'product_title', own('rating')),
+            node('p', 'product_price', own('sale')),
+            node('v', 'product_variants', own('chips')),
+            node('q', 'product_quantity', own('stepper')),
+            node('s', 'product_specs', own('table')),
+            node('r', 'product_reviews', own('summary')),
+            node('d', 'product_delivery', own('list')),
+          ],
+        }),
+      ],
+      more: {'rating': 4.3, 'rating_count': 3, 'reviews_preview': preview(3)},
+    );
+    app.container.read(appRouterProvider).push(Paths.product(30));
+    await TestApp.settle(tester, 20);
+    await tester.tap(isoText('M'));
+    await TestApp.settle(tester, 10);
+    Color? colour(Finder text) => tester.widget<Text>(text.first).style!.color;
+    expect(colour(find.text('Fabric')), ink.withValues(alpha: 0.7));
+    expect(colour(isoText('Satin')), ink);
+    final row = tester.widget<Container>(
+      find.ancestor(of: find.text('Fabric'), matching: find.byType(Container)),
+    );
+    expect(
+      (row.decoration! as BoxDecoration).color,
+      ink.withValues(alpha: 0.06),
+    );
+    expect(colour(find.text('1')), ink);
+    expect(
+      colour(
+        find.descendant(
+          of: find.byKey(const ValueKey('product-price')),
+          matching: find.byType(Text),
+        ),
+      ),
+      accent,
+    );
+    final stars = tester.widgetList<StarRow>(find.byType(StarRow));
+    expect(stars, hasLength(2));
+    expect(stars.every((s) => s.color == accent), isTrue);
+    // Over a light accent white words wouldn't read: near black.
+    expect(colour(isoText('M')), const Color(0xFF111111));
+    expect(colour(isoText('S')), ink);
+    expect(tester.takeException(), isNull);
     app.container.dispose();
   });
 }

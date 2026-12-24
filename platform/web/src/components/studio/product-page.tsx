@@ -3,6 +3,9 @@ import type { ProductPage } from "@/lib/hosted/pages/product-page";
 import { STUDIO_PRODUCT_LOOKS, type StudioNode, type StudioPage, type StudioProductType } from "@/lib/pages/types";
 import { APP_WORDS, type AppWordsLang } from "@/lib/studio/app-words";
 import { entriesOf } from "@/lib/studio/list-entries";
+import type { PageColours } from "@/lib/studio/page-colours";
+import { alpha, appPalette, contrast } from "./app-screens";
+import { SpecWords } from "./spec-words";
 
 /**
  * 228 Studio's canvas for the product page's elements (lib/pages/types.ts
@@ -127,24 +130,30 @@ export function productPartShows(node: StudioNode, pickable: Pickable, own: stri
   }
 }
 
-const palette = (dark: boolean, accent?: string | null, color?: string) => ({
-  ink: color ?? (dark ? "#F3F1EE" : "#16130F"),
-  muted: dark ? "#A9A39B" : "#6B645B",
-  line: dark ? "#34302B" : "#E6E1DA",
-  tint: dark ? "#221F1B" : "#F4F1EC",
-  photo: dark ? "#2A2622" : "#ECE7E0",
-  accent: accent ?? (dark ? "#F3F1EE" : "#16130F"),
-});
-
-function onAccent(hex: string): string {
-  const v = hex.replace("#", "");
-  if (v.length !== 6) return "#FFFFFF";
-  const [r, g, b] = [0, 2, 4].map((i) => parseInt(v.slice(i, i + 2), 16));
-  return 0.299 * r! + 0.587 * g! + 0.114 * b! > 150 ? "#111111" : "#FFFFFF";
+/** 295.10 The app's own colours for its words, lines and quiet fills, or those made of the colour the page gives the element (`_Inks` in the app). */
+function inks(dark: boolean, brand: string, color?: string, colours?: PageColours) {
+  const p = appPalette(dark, brand, null, colours);
+  return {
+    ink: color ?? p.text,
+    body: color ? alpha(color, 0.82) : p.body,
+    soft: color ? alpha(color, 0.7) : p.textSecondary,
+    faint: color ? alpha(color, 0.6) : p.textTertiary,
+    line: color ? alpha(color, 0.16) : p.border,
+    fill: color ? alpha(color, 0.06) : p.muted,
+    /** A box of the app's own over the page (the quantity's buttons and pill), whatever the element's colour. */
+    box: { face: p.surface, line: p.border, ink: p.text, muted: p.muted },
+    star: p.star,
+    primary: p.primary,
+  };
 }
 
+const PHOTO = { day: "#ECE7E0", night: "#2A2622" };
+
+/** The words over a fill: white, near black where white wouldn't read (`_on` in the app). */
+const onAccent = (hex: string): string => (contrast("#FFFFFF", hex) >= 2.6 ? "#FFFFFF" : "#111111");
+
 function Photo({ url, dark, radius = 0, style }: { url: string | null; dark: boolean; radius?: number; style?: React.CSSProperties }) {
-  return <span style={{ display: "block", borderRadius: radius, background: url ? `center / cover no-repeat url("${url}")` : palette(dark).photo, ...style }} />;
+  return <span style={{ display: "block", borderRadius: radius, background: url ? `center / cover no-repeat url("${url}")` : dark ? PHOTO.night : PHOTO.day, ...style }} />;
 }
 
 function Stars({ rating, size, color }: { rating: number; size: number; color: string }) {
@@ -169,6 +178,8 @@ export interface ProductPartProps {
   dark: boolean;
   lang: string;
   brand: string;
+  /** The look's own page and card colours. */
+  pageColours?: PageColours;
   color?: string;
   /** Its own title (or Add to cart's words), in the canvas's language; empty, the app's. */
   title: string;
@@ -178,12 +189,15 @@ export interface ProductPartProps {
   sized?: boolean;
 }
 
-export function ProductPartCanvas({ node, pickable, dark, lang, brand, color, title, second, sized = false }: ProductPartProps) {
+export function ProductPartCanvas({ node, pickable, dark, lang, brand, pageColours, color, title, second, sized = false }: ProductPartProps) {
   const type = node.type as StudioProductType;
   const w = wordsOf(lang);
   const product = canvasProduct(pickable, lang);
   const look = node.product_part?.look ?? STUDIO_PRODUCT_LOOKS[type][0];
-  const p = palette(dark, node.product_part?.accent ?? (type === "product_buy" ? brand : null), color);
+  // 295.10 Its own accent, by day or by night, else the app's main colour.
+  const own = (dark ? (node.product_part?.dark_accent ?? node.product_part?.accent) : node.product_part?.accent) ?? null;
+  const p = inks(dark, brand, color, pageColours);
+  const accent = own ?? p.primary;
   const quiet = product.own ? 1 : 0.7;
   const font = node.font ?? {};
   const mark = { "data-studio-product": type, "data-product-look": look } as const;
@@ -206,7 +220,7 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, color, ti
             {product.photos.length > 1 ? (
               <span style={{ display: "flex", gap: 8 }}>
                 {product.photos.slice(0, 4).map((url, i) => (
-                  <Photo key={i} url={url} dark={dark} radius={Math.min(radius, 12)} style={{ width: 56, height: 56, outline: i === 0 ? `2px solid ${p.accent}` : undefined, outlineOffset: 2 }} />
+                  <Photo key={i} url={url} dark={dark} radius={Math.min(radius, 12)} style={{ width: 56, height: 56, outline: i === 0 ? `2px solid ${accent}` : undefined, outlineOffset: 2 }} />
                 ))}
               </span>
             ) : null}
@@ -233,8 +247,8 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, color, ti
         <span {...mark} style={{ display: "flex", flexDirection: "column", gap: 6, opacity: quiet }}>
           <span style={{ fontSize: font.size ?? 22, fontWeight: font.weight ?? 800, lineHeight: 1.3, color: p.ink }}>{product.title}</span>
           {look === "rating" ? (
-            <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, color: p.muted }}>
-              <Stars rating={product.rating} size={16} color={node.product_part?.accent ?? "#E0A100"} />
+            <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, color: p.soft }}>
+              <Stars rating={product.rating} size={16} color={own ?? p.star} />
               {product.rating.toFixed(1)} · {w.pReviewCount.replace("{count}", String(product.ratingCount))}
             </span>
           ) : null}
@@ -245,10 +259,10 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, color, ti
       const price = look === "from" && product.from ? w.pFrom.replace("{price}", product.from) : product.price;
       return (
         <span {...mark} style={{ display: "flex", alignItems: "baseline", flexWrap: "wrap", gap: 10, opacity: quiet }}>
-          <span style={{ fontSize: size, fontWeight: font.weight ?? 800, color: node.product_part?.accent ?? p.ink }}>{price}</span>
+          <span style={{ fontSize: size, fontWeight: font.weight ?? 800, color: own ?? p.ink }}>{price}</span>
           {look === "sale" && product.was ? (
             <>
-              <span style={{ fontSize: size * 0.7, color: p.muted, textDecoration: "line-through" }}>{product.was}</span>
+              <span style={{ fontSize: size * 0.7, color: p.faint, textDecoration: "line-through" }}>{product.was}</span>
               {product.percentOff ? <span style={{ fontSize: 12, fontWeight: 800, padding: "3px 8px", borderRadius: 999, background: "#C62828", color: "#FFFFFF" }}>−{product.percentOff}%</span> : null}
             </>
           ) : null}
@@ -259,12 +273,12 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, color, ti
       const line = `1.5px solid ${p.line}`;
       const gone = { opacity: 0.4, textDecoration: "line-through" } as const;
       const chip = (label: string, on: boolean, out = false) => (
-        <span key={label} style={{ padding: "8px 14px", borderRadius: 999, fontSize: 13, fontWeight: 700, border: on ? `1.5px solid ${p.accent}` : line, background: on ? p.accent : "transparent", color: on ? onAccent(p.accent) : p.ink, ...(out ? gone : {}) }}>
+        <span key={label} style={{ padding: "8px 14px", borderRadius: 999, fontSize: 13, fontWeight: 700, border: on ? `1.5px solid ${accent}` : line, background: on ? accent : "transparent", color: on ? onAccent(accent) : p.ink, ...(out ? gone : {}) }}>
           <bdi>{label}</bdi>
         </span>
       );
       const cell = (label: string, on: boolean, out = false) => (
-        <span key={label} style={{ minHeight: 44, padding: "4px 2px", display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", lineHeight: 1.2, borderRadius: 10, fontSize: 13, fontWeight: 700, border: on ? `1.5px solid ${p.accent}` : line, background: on ? p.accent : "transparent", color: on ? onAccent(p.accent) : p.ink, ...(out ? gone : {}) }}>
+        <span key={label} style={{ minHeight: 44, padding: "4px 2px", display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", lineHeight: 1.2, borderRadius: 10, fontSize: 13, fontWeight: 700, border: on ? `1.5px solid ${accent}` : line, background: on ? accent : "transparent", color: on ? onAccent(accent) : p.ink, ...(out ? gone : {}) }}>
           <bdi>{label}</bdi>
         </span>
       );
@@ -275,7 +289,7 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, color, ti
           <span style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>{of.map((o, i) => chip(o.label, i === chosen, o.gone))}</span>
         );
       const guide = (
-        <span style={{ fontSize: 13, fontWeight: 700, color: p.muted, display: "inline-flex", alignItems: "center", gap: 4 }}>
+        <span style={{ fontSize: 13, fontWeight: 700, color: p.ink, display: "inline-flex", alignItems: "center", gap: 4 }}>
           <span className="material-symbols-rounded" style={{ fontSize: 18 }}>
             straighten
           </span>
@@ -299,8 +313,8 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, color, ti
                   <span style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
                     {c.options.map((o, i) => (
                       <span key={o.label} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, opacity: o.gone ? 0.4 : 1 }}>
-                        <span style={{ width: 34, height: 34, borderRadius: 999, background: o.swatch ?? p.line, boxShadow: i === c.chosen ? `0 0 0 2px ${dark ? "#000" : "#FFF"}, 0 0 0 4px ${p.accent}` : `inset 0 0 0 1px ${p.line}` }} />
-                        <span style={{ fontSize: 11, fontWeight: i === c.chosen ? 800 : 500, color: i === c.chosen ? p.ink : p.muted }}>{o.label}</span>
+                        <span style={{ width: 36, height: 36, borderRadius: 999, background: o.swatch ?? p.box.line, boxShadow: i === c.chosen ? `0 0 0 2.5px ${accent}` : `0 0 0 1px ${p.line}` }} />
+                        <span style={{ fontSize: 11, fontWeight: i === c.chosen ? 800 : 500, color: i === c.chosen ? p.ink : p.soft }}>{o.label}</span>
                       </span>
                     ))}
                   </span>
@@ -319,7 +333,7 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, color, ti
               {heading(title || w.pColour)}
               <span style={{ display: "flex", gap: 10 }}>
                 {colours.map((c, i) => (
-                  <span key={c} style={{ width: 34, height: 34, borderRadius: 999, background: c, boxShadow: i === 0 ? `0 0 0 2px ${dark ? "#000" : "#FFF"}, 0 0 0 4px ${p.accent}` : `inset 0 0 0 1px ${p.line}` }} />
+                  <span key={c} style={{ width: 34, height: 34, borderRadius: 999, background: c, boxShadow: i === 0 ? `0 0 0 2.5px ${accent}` : `0 0 0 1px ${p.line}` }} />
                 ))}
               </span>
             </span>
@@ -336,15 +350,18 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, color, ti
     }
     case "product_quantity": {
       // − as a sign (the site's icon font has "add", not "remove").
+      const pill = look === "pill";
+      const size = pill ? 36 : 44;
+      // At one there is no fewer: its button is faint, as in the app.
       const button = (glyph: "add" | "minus") => (
-        <span className={glyph === "add" ? "material-symbols-rounded" : undefined} style={{ width: 36, height: 36, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 999, border: look === "pill" ? undefined : `1.5px solid ${p.line}`, fontSize: glyph === "add" ? 20 : 22, fontWeight: 600, color: p.ink }}>
+        <span className={glyph === "add" ? "material-symbols-rounded" : undefined} style={{ width: size, height: size, flex: "none", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 12, background: p.box.face, border: `1px solid ${p.box.line}`, fontSize: glyph === "add" ? 18 : 20, fontWeight: 600, color: glyph === "add" ? p.box.ink : alpha(p.box.ink, 0.35) }}>
           {glyph === "add" ? "add" : "−"}
         </span>
       );
       const control = (
-        <span style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: look === "pill" ? "2px 6px" : 0, borderRadius: 999, background: look === "pill" ? p.tint : undefined }}>
+        <span style={{ display: "inline-flex", alignItems: "center", padding: pill ? 4 : 0, borderRadius: 999, background: pill ? p.box.muted : undefined }}>
           {button("minus")}
-          <span style={{ minWidth: 18, textAlign: "center", fontWeight: 800, color: p.ink }}>1</span>
+          <span style={{ width: 40, textAlign: "center", fontSize: 16, fontWeight: 700, color: pill ? p.box.ink : p.ink }}>1</span>
           {button("add")}
         </span>
       );
@@ -357,12 +374,12 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, color, ti
     }
     case "product_buy": {
       const radius = node.radius ?? 14;
-      const filled = { flex: "1 1 0", height: 50, borderRadius: radius, background: p.accent, color: onAccent(p.accent), display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontWeight: 800, fontSize: 15 } as const;
+      const filled = { flex: "1 1 0", height: 52, borderRadius: radius, background: accent, color: onAccent(accent), display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontWeight: 800, fontSize: 15 } as const;
       return (
         <span {...mark} style={{ display: "flex", alignItems: "center", gap: 10 }}>
           {look === "price" ? (
             <span style={{ display: "flex", flexDirection: "column", minWidth: 0, opacity: quiet }}>
-              {product.was ? <span style={{ fontSize: 12, color: p.muted, textDecoration: "line-through" }}>{product.was}</span> : null}
+              {product.was ? <span style={{ fontSize: 12, color: p.faint, textDecoration: "line-through" }}>{product.was}</span> : null}
               <span style={{ fontSize: 18, fontWeight: 800, color: p.ink }}>{product.price}</span>
             </span>
           ) : null}
@@ -379,7 +396,7 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, color, ti
     case "product_description": {
       const said = product.page?.text.length ? product.page.text : [w.pSampleText];
       const words = (
-        <span style={{ display: "flex", flexDirection: "column", gap: 8, fontSize: 14, lineHeight: 1.65, color: p.muted, opacity: product.page && !product.page.text.length ? 0.6 : 1 }}>
+        <span style={{ display: "flex", flexDirection: "column", gap: 8, fontSize: 15, lineHeight: 1.7, color: p.body, opacity: product.page && !product.page.text.length ? 0.6 : 1 }}>
           {said.map((line, i) => (
             <span key={i}>{line}</span>
           ))}
@@ -407,14 +424,14 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, color, ti
     case "product_specs": {
       // 228.8 The product's size as the headline figure over a dimension rule.
       if (look === "dimensions") {
-        const tick = <span style={{ width: 1.5, height: 10, background: p.accent }} />;
+        const tick = <span style={{ width: 1.5, height: 10, background: accent }} />;
         return (
           <span {...mark} style={{ display: "flex", flexDirection: "column", gap: 6, opacity: quiet }}>
-            <span style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: 1.2, color: p.muted }}>{title || w.pSizeTitle}</span>
+            <span style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: 1.2, color: p.soft }}>{title || w.pSizeTitle}</span>
             <span style={{ fontSize: font.size ?? 26, fontWeight: font.weight ?? 800, lineHeight: 1.2, color: p.ink }}>{product.page?.size ?? w.pSampleSize}</span>
             <span style={{ display: "flex", alignItems: "flex-end" }}>
               {tick}
-              <span style={{ flex: 1, height: 1.5, background: p.accent }} />
+              <span style={{ flex: 1, height: 1.5, background: accent }} />
               {tick}
             </span>
           </span>
@@ -428,16 +445,16 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, color, ti
           </span>
           {rows.map((r, i) =>
             look === "list" ? (
-              <span key={i} style={{ fontSize: 13.5, color: p.ink, display: "flex", gap: 8 }}>
-                <span style={{ color: p.accent }}>•</span>
+              <span key={i} style={{ fontSize: 14, lineHeight: 1.45, color: p.ink, display: "flex", gap: 8 }}>
+                <span style={{ color: accent }}>•</span>
                 <span>
-                  <b>{r.label}:</b> {r.value}
+                  <b>{r.label}:</b> <SpecWords text={r.value} />
                 </span>
               </span>
             ) : (
-              <span key={i} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "9px 12px", fontSize: 13, background: i % 2 ? undefined : p.tint, borderRadius: 8 }}>
-                <span style={{ color: p.muted }}>{r.label}</span>
-                <span style={{ fontWeight: 700, color: p.ink, textAlign: "end" }}>{r.value}</span>
+              <span key={i} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "10px 12px", fontSize: 13, background: i % 2 ? undefined : p.fill, borderRadius: 8 }}>
+                <span style={{ color: p.soft }}>{r.label}</span>
+                <SpecWords text={r.value} style={{ fontWeight: 700, color: p.ink, textAlign: "end" }} />
               </span>
             ),
           )}
@@ -452,16 +469,16 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, color, ti
           <span style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <span style={{ fontSize: 34, fontWeight: 800, color: p.ink }}>{product.rating.toFixed(1)}</span>
             <span style={{ display: "flex", flexDirection: "column", gap: 3 }}>
-              <Stars rating={product.rating} size={16} color={node.product_part?.accent ?? "#E0A100"} />
-              <span style={{ fontSize: 12.5, color: p.muted }}>{w.pReviewCount.replace("{count}", String(product.ratingCount))}</span>
+              <Stars rating={product.rating} size={16} color={own ?? p.star} />
+              <span style={{ fontSize: 12.5, color: p.soft }}>{w.pReviewCount.replace("{count}", String(product.ratingCount))}</span>
             </span>
           </span>
           {look === "bars"
             ? shares.map((share, i) => (
-                <span key={i} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: p.muted }}>
+                <span key={i} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: p.soft }}>
                   <span style={{ width: 10 }}>{5 - i}</span>
-                  <span style={{ flex: 1, height: 6, borderRadius: 3, background: p.tint, overflow: "hidden" }}>
-                    <span style={{ display: "block", width: `${share}%`, height: "100%", background: node.product_part?.accent ?? "#E0A100" }} />
+                  <span style={{ flex: 1, height: 6, borderRadius: 3, background: p.line, overflow: "hidden" }}>
+                    <span style={{ display: "block", width: `${share}%`, height: "100%", background: own ?? p.star }} />
                   </span>
                 </span>
               ))
@@ -478,7 +495,7 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, color, ti
         <span key={i} style={{ display: "flex", flexDirection: "column", gap: 6, width, flex: width ? "none" : undefined }}>
           <Photo url={r.imageUrl} dark={dark} radius={14} style={{ aspectRatio: "3 / 4" }} />
           <span style={{ fontSize: 13, fontWeight: 600, color: p.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.title}</span>
-          <span style={{ fontSize: 13, fontWeight: 800, color: node.product_part?.accent ?? p.ink }}>{r.price}</span>
+          <span style={{ fontSize: 13, fontWeight: 800, color: own ?? p.ink }}>{r.price}</span>
         </span>
       );
       return (
@@ -495,17 +512,18 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, color, ti
       );
     }
     case "product_delivery": {
-      const own = linesOf(second);
-      const known = product.page ? deliveryLines(product.page, own, sized, w) : [];
+      const added = linesOf(second);
+      const known = product.page ? deliveryLines(product.page, added, sized, w) : [];
       const lines = known.length
         ? known
-        : [{ icon: "local_shipping", text: w.pDeliveryDays }, { icon: "sync", text: w.pReturns.replace("{days}", "14") }, ...own.map((text) => ({ icon: "check_circle", text })), ...(own.length ? [] : [{ icon: "lock", text: w.pSecure }])];
+        : [{ icon: "local_shipping", text: w.pDeliveryDays }, { icon: "sync", text: w.pReturns.replace("{days}", "14") }, ...added.map((text) => ({ icon: "check_circle", text })), ...(added.length ? [] : [{ icon: "lock", text: w.pSecure }])];
+      // 295.10 In the look `card` the element's own background is the card: the app draws none of its own.
       return (
-        <span {...mark} style={{ display: "flex", flexDirection: "column", gap: 10, padding: look === "card" ? 14 : 0, borderRadius: look === "card" ? 16 : 0, background: look === "card" ? p.tint : undefined }}>
+        <span {...mark} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           {title ? <Heading text={title} ink={p.ink} /> : look === "card" ? <Heading text={w.pDelivery} ink={p.ink} /> : null}
           {lines.map((l, i) => (
             <span key={i} style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 13.5, fontWeight: 600, color: p.ink }}>
-              <span className="material-symbols-rounded" style={{ fontSize: 20, color: node.product_part?.accent ?? p.muted }}>
+              <span className="material-symbols-rounded" style={{ fontSize: 20, color: own ?? p.soft }}>
                 {l.icon}
               </span>
               {l.text}

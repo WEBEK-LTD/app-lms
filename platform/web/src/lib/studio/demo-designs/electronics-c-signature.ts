@@ -184,11 +184,12 @@ function bestTile(ctx: SectionContext): StudioNode {
           corners: { top_start: 0, top_end: 0, bottom_start: TILE_RADIUS, bottom_end: TILE_RADIUS },
           background: K.surface,
           dark_background: K.darkSurface,
-          surface: { glass: 16, tint: 0.5 },
+          // 295.10 Frosted glass is white by day whatever its colour, so its words are the page's graphite ink then.
+          surface: { glass: 16, tint: 0.62 },
           place: { x: 0, y: 72 },
           children: [
-            { id: id(), type: "text", bind: "title", max_lines: 1, color: K.ink, dark_color: K.darkInk, font: { family: PLEX, size: 12, weight: 600 } },
-            { id: id(), type: "text", bind: "price", max_lines: 2, color: K.ink, dark_color: K.darkInk, font: { family: PLEX, size: 14, weight: 700 } },
+            { id: id(), type: "text", bind: "title", max_lines: 1, ...PAGE_INK, font: { family: PLEX, size: 12, weight: 600 } },
+            { id: id(), type: "text", bind: "price", max_lines: 2, ...PAGE_INK, font: { family: PLEX, size: 14, weight: 700 } },
           ],
         },
       ],

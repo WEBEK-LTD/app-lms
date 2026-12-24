@@ -4,6 +4,7 @@ import type { StudioNode } from "@/lib/pages/types";
 import { APP_WORDS, type AppWordsLang } from "@/lib/studio/app-words";
 import { specCounts } from "@/lib/studio/list-entries";
 import { isSpecKey, specLabel, type SpecKey } from "@/lib/selling/specs";
+import { SpecWords } from "./spec-words";
 
 /**
  * 211 Studio's canvas for the electronics shops' elements, drawn as the app
@@ -116,7 +117,7 @@ export function SpecTableCanvas({ node, pickable, dark, lang, title, color }: Te
         <span key={i} style={{ display: "flex", gap: 12, padding: "11px 0", borderTop: i ? `1px solid ${p.line}` : undefined }}>
           <span style={{ flex: 2, fontSize: 13, fontWeight: 500, color: p.muted }}>{r.label}</span>
           <span style={{ flex: 3, fontSize: 13.5, fontWeight: 700, lineHeight: 1.35 }}>
-            <bdi>{r.value}</bdi>
+            <SpecWords text={r.value} />
           </span>
         </span>
       ))}
@@ -155,7 +156,7 @@ export function CompareCanvas({ node, pickable, dark, lang, title, color, brand 
               const value = prod.specs.find((s) => (s.key ?? s.label) === row.key)?.value;
               return (
                 <span key={prod.id} style={{ ...cell(i), fontSize: 13, lineHeight: 1.3, fontWeight: value ? 700 : 400, color: value ? p.ink : p.muted }}>
-                  <bdi>{value ?? "—"}</bdi>
+                  <SpecWords text={value ?? "—"} />
                 </span>
               );
             })}

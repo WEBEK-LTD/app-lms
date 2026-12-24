@@ -217,10 +217,9 @@ class StudioProductView extends ConsumerWidget {
     final c = ProductPageScope.of(context);
     if (c == null) return const SizedBox.shrink();
     final p = context.palette;
-    final accent =
-        parseHexColor(node.productPart.accentFor(dark: scope.dark)) ??
-        p.primary;
-    final ink = color ?? p.text;
+    final own = parseHexColor(node.productPart.accentFor(dark: scope.dark));
+    final accent = own ?? p.primary;
+    final inks = _Inks(p, color);
     final title = (node.text ?? '').trim();
     final look = node.productPart.look;
     switch (node.type) {
@@ -235,8 +234,9 @@ class StudioProductView extends ConsumerWidget {
         return _Title(
           controller: c,
           style: style,
-          ink: ink,
+          inks: inks,
           look: look,
+          star: own,
           align: switch (node.textAlign) {
             StudioTextAlign.center => TextAlign.center,
             StudioTextAlign.end => TextAlign.end,
@@ -244,7 +244,13 @@ class StudioProductView extends ConsumerWidget {
           },
         );
       case StudioNodeType.productPrice:
-        final price = _Price(controller: c, style: style, ink: ink, look: look);
+        final price = _Price(
+          controller: c,
+          style: style,
+          inks: inks,
+          look: look,
+          accent: own,
+        );
         // 289.16 Its group deal under the price: the group price, the open
         // group's seats and time left, Join or Leave, Invite friends.
         final deal = c.product.summary.groupDeal;
@@ -272,25 +278,25 @@ class StudioProductView extends ConsumerWidget {
       case StudioNodeType.productVariants:
         return _Variants(
           controller: c,
-          ink: ink,
+          inks: inks,
           accent: accent,
           look: look,
           title: title,
         );
       case StudioNodeType.productQuantity:
-        return _Quantity(controller: c, ink: ink, look: look);
+        return _Quantity(controller: c, ink: inks.ink, look: look);
       case StudioNodeType.productBuy:
         return _Buy(
           node: node,
           controller: c,
-          ink: ink,
+          inks: inks,
           accent: accent,
           look: look,
         );
       case StudioNodeType.productDescription:
         return _Description(
           controller: c,
-          ink: ink,
+          inks: inks,
           title: title,
           accordion: look == 'accordion',
           line: parseHexColor(
@@ -304,7 +310,7 @@ class StudioProductView extends ConsumerWidget {
         return _Dimensions(
           controller: c,
           style: style,
-          ink: ink,
+          inks: inks,
           title: title,
           accent: accent,
         );
@@ -312,7 +318,7 @@ class StudioProductView extends ConsumerWidget {
         return _Specs(
           controller: c,
           node: node,
-          ink: ink,
+          inks: inks,
           title: title,
           list: look == 'list',
           accent: accent,
@@ -320,33 +326,54 @@ class StudioProductView extends ConsumerWidget {
       case StudioNodeType.productReviews:
         return _Reviews(
           controller: c,
-          ink: ink,
+          inks: inks,
           title: title,
           bars: look == 'bars',
+          star: own,
         );
       case StudioNodeType.productRelated:
         return _Related(
           controller: c,
           node: node,
-          ink: ink,
+          ink: inks.ink,
           title: title,
           grid: look == 'grid',
         );
       case StudioNodeType.productDelivery:
         return _Delivery(
           lines: _deliveryLines(context, ref, node, c),
-          ink: ink,
+          inks: inks,
           title: title.isNotEmpty
               ? title
               : look == 'card'
               ? context.l10n.productDeliveryReturns
               : null,
-          accent: parseHexColor(node.productPart.accentFor(dark: scope.dark)),
+          accent: own,
         );
       default:
         return const SizedBox.shrink();
     }
   }
+}
+
+/// 295.10 An element's words, lines and quiet fills: the app's own colours,
+/// or made of the colour the page gives the element, so white words on a dark
+/// box read by day too, and a table's rows are of the page's own tone.
+class _Inks {
+  _Inks(AppPalette p, Color? color)
+    : ink = color ?? p.text,
+      body = color?.withValues(alpha: 0.82) ?? p.textBody,
+      soft = color?.withValues(alpha: 0.7) ?? p.textSecondary,
+      faint = color?.withValues(alpha: 0.6) ?? p.textTertiary,
+      line = color?.withValues(alpha: 0.16) ?? p.border,
+      fill = color?.withValues(alpha: 0.06) ?? p.surfaceMuted;
+
+  final Color ink;
+  final Color body;
+  final Color soft;
+  final Color faint;
+  final Color line;
+  final Color fill;
 }
 
 /// A heading over a product page element, in its colour.
@@ -358,9 +385,10 @@ Widget _heading(String text, Color ink) => Semantics(
   ),
 );
 
-/// The text colour on [background].
-Color _on(Color background) =>
-    background.computeLuminance() > 0.5 ? Colors.black : Colors.white;
+/// The words over a fill: white, near black where white wouldn't read.
+Color _on(Color background) => contrastRatio(Colors.white, background) >= 2.6
+    ? Colors.white
+    : const Color(0xFF111111);
 
 class _Gallery extends StatelessWidget {
   const _Gallery({
@@ -573,22 +601,25 @@ class _Title extends ConsumerWidget {
   const _Title({
     required this.controller,
     required this.style,
-    required this.ink,
+    required this.inks,
     required this.look,
+    this.star,
     this.align = TextAlign.start,
   });
 
   final ProductPageController controller;
   final TextStyle style;
-  final Color ink;
+  final _Inks inks;
   final String? look;
+
+  /// 295.10 Its own accent, for the stars.
+  final Color? star;
 
   /// 228.8 Its alignment (`StudioNode.text_align`): a polaroid's name centred.
   final TextAlign align;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final p = context.palette;
     final summary = controller.product.summary;
     final rated =
         look == 'rating' && summary.rating != null && summary.ratingCount > 0;
@@ -606,7 +637,7 @@ class _Title extends ConsumerWidget {
               fontSize: 22,
               fontWeight: FontWeight.w800,
               height: 1.3,
-              color: ink,
+              color: inks.ink,
             ).merge(style),
           ),
         ),
@@ -626,10 +657,10 @@ class _Title extends ConsumerWidget {
               spacing: 6,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                StarRow(rating: summary.rating!, size: 16),
+                StarRow(rating: summary.rating!, size: 16, color: star),
                 Text(
                   '${summary.rating!.toStringAsFixed(1)} · ${context.l10n.reviewCount(summary.ratingCount)}',
-                  style: TextStyle(fontSize: 13, color: p.textSecondary),
+                  style: TextStyle(fontSize: 13, color: inks.soft),
                 ),
               ],
             ),
@@ -644,26 +675,29 @@ class _Price extends StatelessWidget {
   const _Price({
     required this.controller,
     required this.style,
-    required this.ink,
+    required this.inks,
     required this.look,
+    this.accent,
   });
 
   final ProductPageController controller;
   final TextStyle style;
-  final Color ink;
+  final _Inks inks;
   final String? look;
+
+  /// 295.10 Its own accent, else its words' colour.
+  final Color? accent;
 
   @override
   Widget build(BuildContext context) {
-    final p = context.palette;
     final c = controller;
     final size = style.fontSize ?? 20;
     final price = c.price;
     final main = TextStyle(
       fontSize: size,
       fontWeight: FontWeight.w800,
-      color: ink,
-    ).merge(style);
+      color: inks.ink,
+    ).merge(style).copyWith(color: accent);
     // "From" the lowest size's price until a size is chosen.
     if (look == 'from' &&
         c.product.variations.isNotEmpty &&
@@ -690,7 +724,7 @@ class _Price extends StatelessWidget {
             semanticsLabel: context.l10n.wasPrice(was),
             style: TextStyle(
               fontSize: size * 0.7,
-              color: p.textTertiary,
+              color: inks.faint,
               decoration: TextDecoration.lineThrough,
             ),
           ),
@@ -705,21 +739,20 @@ class _Price extends StatelessWidget {
 class _Variants extends ConsumerWidget {
   const _Variants({
     required this.controller,
-    required this.ink,
+    required this.inks,
     required this.accent,
     required this.look,
     required this.title,
   });
 
   final ProductPageController controller;
-  final Color ink;
+  final _Inks inks;
   final Color accent;
   final String? look;
   final String title;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final p = context.palette;
     final c = controller;
     final chart = ref.watch(appConfigProvider).store?.sizeChart;
     final choices = c.product.choices;
@@ -736,7 +769,7 @@ class _Variants extends ConsumerWidget {
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
-                    color: ink,
+                    color: inks.ink,
                   ),
                 ),
               ),
@@ -746,7 +779,7 @@ class _Variants extends ConsumerWidget {
                   onPressed: () => showSizeGuide(context, chart),
                   icon: const AppIcon(AppIcons.sizeGuide, size: 18),
                   label: Text(context.l10n.sizeGuide),
-                  style: TextButton.styleFrom(foregroundColor: ink),
+                  style: TextButton.styleFrom(foregroundColor: inks.ink),
                 ),
             ],
           ),
@@ -761,6 +794,9 @@ class _Variants extends ConsumerWidget {
                 for (final o in a.options)
                   SwatchChip(
                     option: o,
+                    ring: accent,
+                    ink: inks.ink,
+                    soft: inks.soft,
                     selected: c.chosen[a.slug] == o.value,
                     soldOut: c.soldOut(a.slug, o.value),
                     onTap: () => c.choose(a.slug, o.value),
@@ -784,8 +820,8 @@ class _Variants extends ConsumerWidget {
                         selected: c.chosen[a.slug] == o.value,
                         soldOut: c.soldOut(a.slug, o.value),
                         accent: accent,
-                        ink: ink,
-                        line: p.border,
+                        ink: inks.ink,
+                        line: inks.line,
                         onTap: () => c.choose(a.slug, o.value),
                       ),
                   ],
@@ -804,8 +840,8 @@ class _Variants extends ConsumerWidget {
                     selected: c.chosen[a.slug] == o.value,
                     soldOut: c.soldOut(a.slug, o.value),
                     accent: accent,
-                    ink: ink,
-                    line: p.border,
+                    ink: inks.ink,
+                    line: inks.line,
                     round: true,
                     onTap: () => c.choose(a.slug, o.value),
                   ),
@@ -906,6 +942,7 @@ class _Quantity extends StatelessWidget {
       max: c.maxQuantity ?? CartController.maxQuantity,
       onChanged: c.setQuantity,
       compact: look == 'pill',
+      color: look == 'pill' ? null : ink,
     );
     if (look == 'pill') {
       return Align(
@@ -945,14 +982,14 @@ class _Buy extends ConsumerWidget {
   const _Buy({
     required this.node,
     required this.controller,
-    required this.ink,
+    required this.inks,
     required this.accent,
     required this.look,
   });
 
   final StudioNode node;
   final ProductPageController controller;
-  final Color ink;
+  final _Inks inks;
   final Color accent;
   final String? look;
 
@@ -979,7 +1016,7 @@ class _Buy extends ConsumerWidget {
       Key? key,
     }) {
       final fill = outlined ? Colors.transparent : accent;
-      final fore = outlined ? ink : _on(accent);
+      final fore = outlined ? inks.ink : _on(accent);
       return Expanded(
         child: SizedBox(
           height: 52,
@@ -995,7 +1032,7 @@ class _Buy extends ConsumerWidget {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(radius),
                 side: outlined
-                    ? BorderSide(color: ink, width: 1.5)
+                    ? BorderSide(color: inks.ink, width: 1.5)
                     : BorderSide.none,
               ),
               padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -1087,7 +1124,7 @@ class _Buy extends ConsumerWidget {
             ? context.l10n.orderingNotOpen
             : context.l10n.notSoldInApp,
         textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 14, color: p.textSecondary),
+        style: TextStyle(fontSize: 14, color: inks.soft),
       ),
     };
     // Pinned at the foot, the page lifts it above the phone's own bar.
@@ -1231,14 +1268,14 @@ Future<void> addProductPageToCart(
 class _Description extends StatefulWidget {
   const _Description({
     required this.controller,
-    required this.ink,
+    required this.inks,
     required this.title,
     required this.accordion,
     this.line,
   });
 
   final ProductPageController controller;
-  final Color ink;
+  final _Inks inks;
   final String title;
   final bool accordion;
   final Color? line;
@@ -1252,7 +1289,6 @@ class _DescriptionState extends State<_Description> {
 
   @override
   Widget build(BuildContext context) {
-    final p = context.palette;
     final product = widget.controller.product;
     final heading = widget.title.isNotEmpty
         ? widget.title
@@ -1261,9 +1297,12 @@ class _DescriptionState extends State<_Description> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if ((product.shortDescriptionHtml ?? '').trim().isNotEmpty)
-          HtmlContent(html: product.shortDescriptionHtml!),
+          HtmlContent(
+            html: product.shortDescriptionHtml!,
+            color: widget.inks.body,
+          ),
         if (product.descriptionHtml.trim().isNotEmpty)
-          HtmlContent(html: product.descriptionHtml),
+          HtmlContent(html: product.descriptionHtml, color: widget.inks.body),
       ],
     );
     if (!widget.accordion) {
@@ -1271,13 +1310,13 @@ class _DescriptionState extends State<_Description> {
         key: const ValueKey('product-description'),
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _heading(heading, widget.ink),
+          _heading(heading, widget.inks.ink),
           const SizedBox(height: 8),
           words,
         ],
       );
     }
-    final line = BorderSide(color: widget.line ?? p.border);
+    final line = BorderSide(color: widget.line ?? widget.inks.line);
     return DecoratedBox(
       key: const ValueKey('product-description-accordion'),
       decoration: BoxDecoration(
@@ -1295,11 +1334,11 @@ class _DescriptionState extends State<_Description> {
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 child: Row(
                   children: [
-                    Expanded(child: _heading(heading, widget.ink)),
+                    Expanded(child: _heading(heading, widget.inks.ink)),
                     AppIcon(
                       _open ? AppIcons.collapse : AppIcons.expand,
                       size: 22,
-                      color: widget.ink,
+                      color: widget.inks.ink,
                     ),
                   ],
                 ),
@@ -1321,20 +1360,19 @@ class _Dimensions extends StatelessWidget {
   const _Dimensions({
     required this.controller,
     required this.style,
-    required this.ink,
+    required this.inks,
     required this.title,
     required this.accent,
   });
 
   final ProductPageController controller;
   final TextStyle style;
-  final Color ink;
+  final _Inks inks;
   final String title;
   final Color accent;
 
   @override
   Widget build(BuildContext context) {
-    final p = context.palette;
     final size = controller.product.dimensions ?? '';
     Widget tick() =>
         SizedBox(width: 1.5, height: 10, child: ColoredBox(color: accent));
@@ -1348,7 +1386,7 @@ class _Dimensions extends StatelessWidget {
             fontSize: 11.5,
             fontWeight: FontWeight.w700,
             letterSpacing: 1.2,
-            color: p.textSecondary,
+            color: inks.soft,
           ),
         ),
         const SizedBox(height: 6),
@@ -1358,7 +1396,7 @@ class _Dimensions extends StatelessWidget {
             fontSize: 26,
             fontWeight: FontWeight.w800,
             height: 1.2,
-            color: ink,
+            color: inks.ink,
           ).merge(style),
         ),
         const SizedBox(height: 8),
@@ -1383,7 +1421,7 @@ class _Specs extends StatelessWidget {
   const _Specs({
     required this.controller,
     required this.node,
-    required this.ink,
+    required this.inks,
     required this.title,
     required this.list,
     required this.accent,
@@ -1391,14 +1429,13 @@ class _Specs extends StatelessWidget {
 
   final ProductPageController controller;
   final StudioNode node;
-  final Color ink;
+  final _Inks inks;
   final String title;
   final bool list;
   final Color accent;
 
   @override
   Widget build(BuildContext context) {
-    final p = context.palette;
     final product = controller.product;
     final rows = [
       for (final s in product.specs) (s.label, s.value),
@@ -1411,7 +1448,7 @@ class _Specs extends StatelessWidget {
       children: [
         _heading(
           title.isNotEmpty ? title : context.l10n.productDetailsTitle,
-          ink,
+          inks.ink,
         ),
         const SizedBox(height: 8),
         for (final (i, (label, value)) in rows.indexed)
@@ -1430,17 +1467,17 @@ class _Specs extends StatelessWidget {
                       style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
                     // 228.8 Kept whole in its own direction ("256 GB", not "GB 256").
-                    TextSpan(text: isolate(value)),
+                    TextSpan(text: specLine(value)),
                   ],
                 ),
-                style: TextStyle(fontSize: 14, color: ink, height: 1.45),
+                style: TextStyle(fontSize: 14, color: inks.ink, height: 1.45),
               ),
             )
           else
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               decoration: BoxDecoration(
-                color: i.isEven ? p.surfaceMuted : null,
+                color: i.isEven ? inks.fill : null,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Row(
@@ -1449,18 +1486,18 @@ class _Specs extends StatelessWidget {
                   Expanded(
                     child: Text(
                       label,
-                      style: TextStyle(fontSize: 13, color: p.textSecondary),
+                      style: TextStyle(fontSize: 13, color: inks.soft),
                     ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      isolate(value),
+                      specLine(value),
                       textAlign: TextAlign.end,
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
-                        color: ink,
+                        color: inks.ink,
                       ),
                     ),
                   ),
@@ -1475,26 +1512,33 @@ class _Specs extends StatelessWidget {
 class _Reviews extends ConsumerWidget {
   const _Reviews({
     required this.controller,
-    required this.ink,
+    required this.inks,
     required this.title,
     required this.bars,
+    this.star,
   });
 
   final ProductPageController controller;
-  final Color ink;
+  final _Inks inks;
   final String title;
   final bool bars;
 
+  /// 295.10 Its own accent, for the stars and the bars.
+  final Color? star;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final p = context.palette;
     final product = controller.product;
     final preview = product.reviewsPreview;
     // The stars' bars, photos and first reviews: the app's own reviews part.
     if (bars && preview != null) {
       return KeyedSubtree(
         key: const ValueKey('product-reviews-bars'),
-        child: ProductReviewsSection(productId: product.id, preview: preview),
+        child: ProductReviewsSection(
+          productId: product.id,
+          preview: preview,
+          star: star,
+        ),
       );
     }
     final summary = product.summary;
@@ -1507,7 +1551,7 @@ class _Reviews extends ConsumerWidget {
       key: const ValueKey('product-reviews-summary'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _heading(title.isNotEmpty ? title : context.l10n.reviews, ink),
+        _heading(title.isNotEmpty ? title : context.l10n.reviews, inks.ink),
         const SizedBox(height: 10),
         Row(
           children: [
@@ -1516,18 +1560,18 @@ class _Reviews extends ConsumerWidget {
               style: TextStyle(
                 fontSize: 32,
                 fontWeight: FontWeight.w800,
-                color: ink,
+                color: inks.ink,
               ),
             ),
             const SizedBox(width: 12),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                StarRow(rating: rating, size: 16),
+                StarRow(rating: rating, size: 16, color: star),
                 const SizedBox(height: 2),
                 Text(
                   context.l10n.reviewCount(count),
-                  style: TextStyle(fontSize: 12.5, color: p.textSecondary),
+                  style: TextStyle(fontSize: 12.5, color: inks.soft),
                 ),
               ],
             ),
@@ -1537,7 +1581,7 @@ class _Reviews extends ConsumerWidget {
           TextButton(
             onPressed: () => context.push(Paths.productReviews(product.id)),
             style: TextButton.styleFrom(
-              foregroundColor: ink,
+              foregroundColor: inks.ink,
               padding: EdgeInsets.zero,
             ),
             child: Text(context.l10n.reviewsSeeAll(count)),
@@ -1670,25 +1714,24 @@ List<_Line> _deliveryLines(
 class _Delivery extends StatelessWidget {
   const _Delivery({
     required this.lines,
-    required this.ink,
+    required this.inks,
     required this.title,
     this.accent,
   });
 
   final List<_Line> lines;
-  final Color ink;
+  final _Inks inks;
   final String? title;
   final Color? accent;
 
   @override
   Widget build(BuildContext context) {
-    final p = context.palette;
     return Column(
       key: const ValueKey('product-delivery'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (title != null) ...[
-          _heading(title!, ink),
+          _heading(title!, inks.ink),
           const SizedBox(height: 10),
         ],
         for (final (i, (icon, text)) in lines.indexed)
@@ -1696,7 +1739,7 @@ class _Delivery extends StatelessWidget {
             padding: EdgeInsets.only(top: i == 0 ? 0 : 10),
             child: Row(
               children: [
-                AppIcon(icon, size: 20, color: accent ?? p.textSecondary),
+                AppIcon(icon, size: 20, color: accent ?? inks.soft),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -1704,7 +1747,7 @@ class _Delivery extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 13.5,
                       fontWeight: FontWeight.w600,
-                      color: ink,
+                      color: inks.ink,
                     ),
                   ),
                 ),

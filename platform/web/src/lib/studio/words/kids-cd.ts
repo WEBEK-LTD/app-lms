@@ -69,7 +69,7 @@ export const KIDS_CD_WORDS = typeWords({
     nrsSets: "Ready sets",
     nrsSizes: "Size by age",
     nrsMonths: "months",
-    nrsYear: "year",
+    nrsYear: "years",
     nrsYears: "years",
     nrsGift: "The baby gift list",
     nrsGiftLine: "Save what you love, and we wrap it with your card.",

@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { PickableEntry } from "@/lib/hosted/pages/pickable";
+import type { PageColours } from "@/lib/studio/page-colours";
 import type { ScreenDrawing } from "@/lib/studio/screen-drawing";
 import type { AccountMenuEntry, CourseCardLook, CoursePageLook, StudioScreens } from "@/lib/studio/screens";
 import { screenWords, type ScreenWords } from "@/lib/studio/screen-words";
@@ -24,6 +25,8 @@ export interface AppScreenProps {
   /** The project's main and second colours, and its name. */
   brand: string;
   accent: string | null;
+  /** 295.10 The look's own page and card colours. */
+  pageColours?: PageColours;
   appName: string;
   /** The open tab's name, which the premium screens take as their large title. */
   tabLabel: string | null;
@@ -55,6 +58,9 @@ interface Palette {
   primary: string;
   onPrimary: string;
   placeholders: string[];
+  /** A quieter fill than the cards', and the colour of long texts. */
+  muted: string;
+  body: string;
 }
 
 function hex(c: string): [number, number, number] {
@@ -90,8 +96,10 @@ function visibleOn(colour: string, on: string): string {
   return c;
 }
 
-export function appPalette(dark: boolean, brand: string, accent: string | null): Palette {
-  const primary = dark ? visibleOn(brand, "#17162E") : brand;
+/** The app's colours by day or by night; 295.10 on the look's own page and cards where it sets them, as the app mixes the rest from those (`_withNight`, `_withDay` there). */
+export function appPalette(dark: boolean, brand: string, accent: string | null, colours?: PageColours | null): Palette {
+  const night = dark && colours?.dark_background ? (colours.dark_surface ?? mix(colours.dark_background, "#FFFFFF", 0.06)) : null;
+  const primary = dark ? visibleOn(brand, night ?? "#17162E") : brand;
   const onPrimary = luminance(primary) > 0.45 ? "#0E0D24" : "#FFFFFF";
   const second = accent ?? "#FF5A1F";
   if (dark) {
@@ -112,8 +120,15 @@ export function appPalette(dark: boolean, brand: string, accent: string | null):
       primary,
       onPrimary,
       placeholders: ["#3A3020", "#1E3A2E", "#2A2840", "#3A2434"],
+      muted: "#1D1C36",
+      body: "#E6E1D8",
+      ...(night
+        ? { background: colours!.dark_background!, surface: night, muted: mix(night, "#FFFFFF", 0.04), segment: mix(night, "#FFFFFF", 0.07), border: mix(night, "#FFFFFF", 0.12), divider: mix(night, "#FFFFFF", 0.07) }
+        : {}),
     };
   }
+  const day = colours?.light_background ? (colours.light_surface ?? "#FFFFFF") : null;
+  const inked = day && luminance(brand) < 0.08;
   return {
     dark,
     background: "#F4EFE6",
@@ -131,6 +146,12 @@ export function appPalette(dark: boolean, brand: string, accent: string | null):
     primary,
     onPrimary,
     placeholders: ["#F2E3C9", "#D7EBE2", "#E6E3EF", "#EEDDE8"],
+    muted: "#FAF7F1",
+    body: "#24223A",
+    ...(day
+      ? { background: colours!.light_background!, surface: day, muted: mix(day, brand, 0.03), segment: mix(colours!.light_background!, brand, 0.035), border: mix(day, brand, 0.1), divider: mix(day, brand, 0.07) }
+      : {}),
+    ...(day && inked ? { text: brand, body: mix(day, brand, 0.9), textSecondary: mix(day, brand, 0.7), textTertiary: mix(day, brand, 0.48) } : {}),
   };
 }
 
@@ -255,7 +276,7 @@ interface Ctx {
 }
 
 export function AppScreen(props: AppScreenProps) {
-  const p = appPalette(props.dark, props.brand, props.accent);
+  const p = appPalette(props.dark, props.brand, props.accent, props.pageColours);
   const ctx: Ctx = { p, w: screenWords(props.lang), rtl: props.lang === "ar", props };
   const d = props.drawing;
   const body =

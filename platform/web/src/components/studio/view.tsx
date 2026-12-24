@@ -951,7 +951,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
       case "product_reviews":
       case "product_related":
       case "product_delivery":
-        return <ProductPartCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} brand={look.brand} color={color} title={text} second={titleIn(n, lang, defaultLang)} sized={n.type === "product_delivery" && headsWithSize(p.page)} />;
+        return <ProductPartCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} brand={look.brand} pageColours={look.pageColours} color={color} title={text} second={titleIn(n, lang, defaultLang)} sized={n.type === "product_delivery" && headsWithSize(p.page)} />;
       case "listing_filters":
         // 212 The shop's listing filters: its sizes (or colours) as chips, and Filters.
         return <ListingFiltersCanvas pickable={p.pickable} dark={dark} lang={lang} title={text || null} color={color} />;
@@ -966,7 +966,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         return <LiveShoppingCanvas dark={dark} lang={lang} title={text || null} color={color} />;
       case "flash_sale":
         // 131 The flash sale: its products at their sale price, the live countdown and the stock bar.
-        return <FlashSaleCanvas node={n} title={text} pickable={p.pickable} dark={dark} brand={look.brand} words={p.commerceWords ?? COMMERCE_WORDS_EN} />;
+        return <FlashSaleCanvas node={n} title={text} pickable={p.pickable} dark={dark} brand={look.brand} pageColours={look.pageColours} words={p.commerceWords ?? COMMERCE_WORDS_EN} />;
       case "learning":
         // 123 The student's card as the app draws it, with sample learning.
         return <LearningCard node={n} dark={dark} color={color ?? null} accent={look.accent ?? null} words={p.learningWords ?? LEARNING_WORDS_EN} title={((lang !== defaultLang ? (n.translations?.[lang]?.title as string | undefined) : undefined) ?? n.title) || null} />;
@@ -1551,6 +1551,7 @@ function ScreenPart(props: ViewProps & { background: string }) {
             lang={lang}
             brand={look.brand}
             accent={look.accent ?? null}
+            pageColours={look.pageColours}
             image={part.drawing.image}
             title={tabLabel}
             hidesTitle={Boolean(page.header)}
@@ -1573,6 +1574,7 @@ function ScreenPart(props: ViewProps & { background: string }) {
             lang={lang}
             brand={look.brand}
             accent={look.accent ?? null}
+            pageColours={look.pageColours}
             courses={courses}
             tabLabel={tabLabel}
             top={page.header || page.body.children?.length || props.editing ? 0 : 30}
@@ -1584,6 +1586,7 @@ function ScreenPart(props: ViewProps & { background: string }) {
           lang={lang}
           brand={look.brand}
           accent={look.accent ?? null}
+          pageColours={look.pageColours}
           appName={look.name}
           tabLabel={tabLabel}
           courses={courses}

@@ -87,11 +87,15 @@ class StarRow extends StatelessWidget {
     required this.rating,
     this.size = 18,
     this.onChanged,
+    this.color,
   });
 
   final double rating;
   final double size;
   final ValueChanged<int>? onChanged;
+
+  /// 295.10 The stars' colour where a design has its own; else the app's.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -109,7 +113,7 @@ class StarRow extends StatelessWidget {
               AppIcon(
                 AppIcons.star,
                 size: size,
-                color: p.star,
+                color: color ?? p.star,
                 filled: rating >= i - 0.25,
               ),
           ],

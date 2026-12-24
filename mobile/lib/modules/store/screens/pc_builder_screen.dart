@@ -510,7 +510,7 @@ class _CandidateTile extends StatelessWidget {
                       if (product.specLine != null) ...[
                         const SizedBox(height: 2),
                         Text(
-                          isolate(product.specLine!),
+                          specLine(product.specLine!),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(

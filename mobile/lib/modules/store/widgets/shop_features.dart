@@ -257,10 +257,14 @@ class ProductReviewsSection extends ConsumerWidget {
     super.key,
     required this.productId,
     required this.preview,
+    this.star,
   });
 
   final int productId;
   final ReviewsPreview preview;
+
+  /// 295.10 The stars' and bars' colour where a design has its own.
+  final Color? star;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -284,7 +288,7 @@ class ProductReviewsSection extends ConsumerWidget {
         SectionHeader(title: l10n.reviews),
         const SizedBox(height: 10),
         if (preview.summary.ratingCount > 0)
-          RatingSummaryCard(summary: preview.summary),
+          RatingSummaryCard(summary: preview.summary, star: star),
         if (preview.photos.isNotEmpty) ...[
           const SizedBox(height: 14),
           Text(

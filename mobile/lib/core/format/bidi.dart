@@ -28,11 +28,23 @@ String ltrRun(String text) =>
 /// 32 GB DDR5 · 16″ 2.5K IPS"), each value kept whole in its own direction,
 /// so in Arabic none spills into the next ("TB SSD · 32 GB DDR5 · 16″ 1"
 /// before). A line without the dot is isolated whole. Unchanged in a
-/// left-to-right app.
+/// left-to-right app. 295.10 A value with Arabic words in it reads from the
+/// right even where a Latin letter comes first ("65 W سلكي، 25 W لاسلكي").
 String specLine(String text) {
   if (!appIsRtl || text.isEmpty) return text;
-  return text.split(' · ').map(isolate).join(' · ');
+  return text
+      .split(' · ')
+      .map(
+        (value) =>
+            _arabicLetter.hasMatch(value) &&
+                directionOfText(value) == TextDirection.ltr
+            ? '\u2067$value\u2069'
+            : isolate(value),
+      )
+      .join(' · ');
 }
+
+final _arabicLetter = RegExp('[\u0621-\u064A]');
 
 /// 161 A sale's or a coupon's share off ("20% off", "خصم 20%", "%20
 /// indirim", an owner's own "−20%") with its number, its sign and its

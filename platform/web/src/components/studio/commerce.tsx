@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import type { Pickable, PickableEntry } from "@/lib/hosted/pages/pickable";
 import type { StudioNode } from "@/lib/pages/types";
+import type { PageColours } from "@/lib/studio/page-colours";
+import { appPalette, contrast, luminance, mix } from "./app-screens";
 
 /**
  * 131 Studio's canvas draws the commerce elements as the app does: the
@@ -144,41 +146,72 @@ function saleOf(node: StudioNode, pickable: Pickable, now: number): { title: str
   return { title: sale?.title ?? null, endsAt, remaining: sale?.remaining ?? (sale ? null : 12), total: sale?.total ?? (sale ? null : 40), entries, sample };
 }
 
-function ProductCard({ e, accent, dark, wide }: { e: SaleEntry; accent: string; dark: boolean; wide?: boolean }) {
+/** 168 The sale's colour for a price where it reads on the card (4.5:1), else the same lighter by night and darker by day (`flashPriceColor` in the app). */
+function priceColour(accent: string, card: string): string {
+  const towards = luminance(card) < 0.5 ? "#FFFFFF" : "#000000";
+  let c = accent;
+  for (let i = 1; i <= 10 && contrast(c, card) < 4.5; i++) c = mix(accent, towards, i / 10);
+  return c;
+}
+
+/** A product on sale as the app's card: `single`, the sale's only one, its photo beside its name and prices. */
+function ProductCard({ e, accent, p, width, single = false }: { e: SaleEntry; accent: string; p: ReturnType<typeof appPalette>; width?: number; single?: boolean }) {
+  const chip = <bdi dir="ltr" style={{ background: accent, color: contrast("#FFFFFF", accent) >= 3 ? "#FFFFFF" : p.text, fontSize: 11, fontWeight: 800, padding: "3px 8px", borderRadius: 999, ...(single ? { alignSelf: "flex-start" } : { position: "absolute", top: 6, insetInlineStart: 6 }) }}>−{e.percentOff}%</bdi>;
+  const photo = (
+    <span style={{ position: "relative", display: "block", flex: "none", borderRadius: 12, overflow: "hidden", background: p.placeholders[0], ...(single ? { width: 116, height: 136 } : { aspectRatio: "1 / 1" }) }}>
+      {e.imageUrl ? (
+        // eslint-disable-next-line @next/next/no-img-element -- the product's own picture, as the app shows it
+        <img src={e.imageUrl} alt="" loading="lazy" draggable={false} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+      ) : null}
+      {single ? null : chip}
+    </span>
+  );
+  const size = single ? 18 : 14;
+  // The price before the sale goes under the new one where both don't fit.
+  const prices = (
+    <span style={{ display: "flex", flexWrap: "wrap", columnGap: 6, alignItems: "center" }}>
+      <bdi style={{ fontSize: size, fontWeight: 800, color: priceColour(accent, p.surface) }}>{e.now}</bdi>
+      <bdi style={{ fontSize: size - 3, color: p.textTertiary, textDecoration: "line-through" }}>{e.was}</bdi>
+    </span>
+  );
+  const card = { display: "flex", minWidth: 0, boxSizing: "border-box", background: p.surface, color: p.text, borderRadius: 16 } as const;
+  if (single)
+    return (
+      <span data-studio-flash-entry={e.id} style={{ ...card, alignItems: "center", gap: 14, padding: 8 }}>
+        {photo}
+        <span style={{ display: "flex", flexDirection: "column", gap: 6, minWidth: 0 }}>
+          {chip}
+          <span style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.3 }}>{e.title}</span>
+          {prices}
+        </span>
+      </span>
+    );
   return (
-    <span data-studio-flash-entry={e.id} style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0, background: dark ? "#22203A" : "#FFFFFF", borderRadius: 14, padding: 6, boxShadow: "0 2px 8px rgba(20,20,40,0.08)", ...(wide ? { flex: "0 0 58%" } : {}) }}>
-      <span style={{ position: "relative", display: "block", aspectRatio: "1 / 1", borderRadius: 10, overflow: "hidden", background: dark ? "#33304F" : "#F6E3E7" }}>
-        {e.imageUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element -- the product's own picture, as the app shows it
-          <img src={e.imageUrl} alt="" loading="lazy" draggable={false} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-        ) : null}
-        <span style={{ position: "absolute", top: 6, insetInlineStart: 6, background: accent, color: "#FFFFFF", fontSize: 10, fontWeight: 800, padding: "2px 7px", borderRadius: 999 }}>−{e.percentOff}%</span>
-      </span>
-      <span style={{ fontSize: 12, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{e.title}</span>
-      <span style={{ display: "flex", gap: 6, alignItems: "baseline", fontSize: 12 }}>
-        <span style={{ fontWeight: 800, color: accent }}>{e.now}</span>
-        <span style={{ textDecoration: "line-through", opacity: 0.55, fontSize: 11 }}>{e.was}</span>
-      </span>
+    <span data-studio-flash-entry={e.id} style={{ ...card, flexDirection: "column", gap: 2, padding: 6, ...(width ? { flex: "none", width } : {}) }}>
+      {photo}
+      <span style={{ marginTop: 4, fontSize: 13, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{e.title}</span>
+      {prices}
     </span>
   );
 }
 
 /** 131 The flash sale element on the canvas. */
-export function FlashSaleCanvas({ node, title, pickable, dark, brand, words }: { node: StudioNode; title: string; pickable: Pickable; dark: boolean; brand: string; words: CommerceWords }) {
+export function FlashSaleCanvas({ node, title, pickable, dark, brand, pageColours, words }: { node: StudioNode; title: string; pickable: Pickable; dark: boolean; brand: string; pageColours?: PageColours; words: CommerceWords }) {
   const now = useNow();
   const accent = node.flash_sale?.accent ?? brand;
   const sale = saleOf(node, pickable, now);
   const look = node.flash_sale?.look ?? "banner";
+  const p = appPalette(dark, brand, null, pageColours);
   const header = (
     <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
-      <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontWeight: 800, fontSize: 16 }}>
-        <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: 20, color: look === "banner" ? "#FFFFFF" : accent }}>
+      <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontWeight: 800, fontSize: 17 }}>
+        <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: 22, color: look === "banner" ? "#FFFFFF" : accent }}>
           bolt
         </span>
         {title || sale.title || words.flash}
       </span>
       {node.flash_sale?.countdown !== false ? (
-        <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11, opacity: 0.9 }}>
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, opacity: 0.9 }}>
           {words.endsIn}
           <Timer endsAt={sale.endsAt} accent={accent} words={words} onDark={look === "banner"} />
         </span>
@@ -187,19 +220,24 @@ export function FlashSaleCanvas({ node, title, pickable, dark, brand, words }: {
   );
   const bar = node.flash_sale?.stock_bar !== false ? <StockBar remaining={sale.remaining} total={sale.total} accent={look === "banner" ? "#FFFFFF" : accent} words={words} /> : null;
   const mark = sale.sample ? <SampleMark words={words} dark={dark} hint={words.saleSample ?? COMMERCE_WORDS_EN.saleSample} /> : null;
+  // 295.10 As in the app: a row to slide of cards of one width, two columns, or the only product as one card the width of the sale.
+  const cards =
+    sale.entries.length === 1 ? (
+      <ProductCard e={sale.entries[0]!} accent={accent} p={p} single />
+    ) : (
+      <span style={look === "grid" ? { display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 } : { display: "flex", gap: 10, minHeight: 236, overflow: "hidden" }}>
+        {sale.entries.map((e) => (
+          <ProductCard key={e.id} e={e} accent={accent} p={p} width={look === "grid" ? undefined : look === "banner" ? 140 : 168} />
+        ))}
+      </span>
+    );
   if (look === "banner") {
     return (
       <span data-studio-flash-sale="banner" style={{ display: "flex", flexDirection: "column", gap: 10, padding: 14, borderRadius: "inherit", color: "#FFFFFF", background: `linear-gradient(135deg, ${accent}, ${shade(accent)})` }}>
         {mark}
         {header}
         {bar}
-        <span style={{ display: "flex", gap: 8, overflow: "hidden" }}>
-          {sale.entries.slice(0, 3).map((e) => (
-            <span key={e.id} style={{ flex: "1 1 0", minWidth: 0, color: dark ? "#FFFFFF" : "#1A1A2E" }}>
-              <ProductCard e={e} accent={accent} dark={dark} />
-            </span>
-          ))}
-        </span>
+        {cards}
       </span>
     );
   }
@@ -208,11 +246,7 @@ export function FlashSaleCanvas({ node, title, pickable, dark, brand, words }: {
       {mark}
       {header}
       {bar}
-      <span style={look === "grid" ? { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 } : { display: "flex", gap: 8, overflow: "hidden" }}>
-        {sale.entries.map((e) => (
-          <ProductCard key={e.id} e={e} accent={accent} dark={dark} wide={look === "carousel"} />
-        ))}
-      </span>
+      {cards}
     </span>
   );
 }

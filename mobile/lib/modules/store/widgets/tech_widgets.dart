@@ -70,7 +70,7 @@ class SpecsTable extends StatelessWidget {
                 Expanded(
                   flex: 3,
                   child: Text(
-                    isolate(s.value),
+                    specLine(s.value),
                     style: TextStyle(
                       fontSize: 13.5,
                       fontWeight: FontWeight.w700,
@@ -296,7 +296,7 @@ class CompareTable extends StatelessWidget {
                   for (final (i, v) in row.values.indexed)
                     cell(
                       Text(
-                        isolate(v ?? '—'),
+                        specLine(v ?? '—'),
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 13,
@@ -550,7 +550,7 @@ class AccessoriesPicker extends StatelessWidget {
                   ),
                   subtitle: Text(
                     [
-                      if (a.specLine != null) isolate(a.specLine!),
+                      if (a.specLine != null) specLine(a.specLine!),
                       isolate(a.sale?.nowFormatted ?? a.price.shown),
                     ].join(' · '),
                     maxLines: 1,

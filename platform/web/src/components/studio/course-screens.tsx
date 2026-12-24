@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type { PickableEntry } from "@/lib/hosted/pages/pickable";
 import { courseScreenWords } from "@/lib/studio/course-screen-words";
 import { courseText, type ResolvedCourseScreens } from "@/lib/studio/course-screens";
+import type { PageColours } from "@/lib/studio/page-colours";
 import { screenWords } from "@/lib/studio/screen-words";
 import { alpha, appPalette, mix, plainPrice } from "./app-screens";
 
@@ -26,6 +27,8 @@ export interface CourseScreenDrawingProps {
   brand: string;
   accent: string | null;
   courses: PickableEntry[];
+  /** 295.10 The look's own page and card colours. */
+  pageColours?: PageColours;
   tabLabel?: string | null;
   /** Room for the status bar when nothing is over the screen. */
   top?: number;
@@ -62,7 +65,7 @@ interface Kit {
 }
 
 function kit(props: CourseScreenDrawingProps): Kit {
-  const p = appPalette(props.dark, props.brand, props.accent);
+  const p = appPalette(props.dark, props.brand, props.accent, props.pageColours);
   let accent = props.design.accent ?? props.accent ?? GOLD;
   // By night a dark accent is lifted until it stands out, as in the app.
   if (props.dark) for (let i = 0; i < 6 && (luminance(accent) + 0.05) / (luminance(p.background) + 0.05) < 3; i++) accent = mix(accent, "#FFFFFF", 0.2);

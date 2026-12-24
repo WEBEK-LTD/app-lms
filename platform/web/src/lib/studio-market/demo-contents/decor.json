@@ -144,7 +144,7 @@
    "id": "401",
    "price": "SAR 1,190",
    "images": ["/decor-photos/dining-table.jpg","/decor-photos/room-dining.jpg"],
-   "choices": [{"name":"المقاس","options":[{"label":"80 × 80 cm"},{"label":"120 × 80 cm"}],"chosen":0}],
+   "choices": [{"name":"المقاس","options":[{"label":"80 × 80 سم"},{"label":"120 × 80 سم"}],"chosen":0}],
    "text": [
     "طاولة مربعة لشخصين إلى أربعة: سطح أبيض مطفأ على هيكل من الفولاذ المصقول بالفرشاة. مصمّمة لركن طعام صغير أو زاوية في المطبخ."
    ],

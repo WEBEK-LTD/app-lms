@@ -79,7 +79,7 @@ const SHADE = "#0E1424";
 export function PremiumHeader(props: PremiumHeaderProps) {
   const { header, dark, rtl } = props;
   const style = header.style!;
-  const p = appPalette(dark, props.brand, props.accent);
+  const p = appPalette(dark, props.brand, props.accent, props.pageColours);
   const accent = props.accent ?? "#FF5A1F";
   const page = canvasPage(dark, props.pageColours);
   const own = dark ? (header.dark_background ?? header.background) : header.background;
@@ -415,6 +415,8 @@ export interface SystemScreenProps {
   lang: string;
   brand: string;
   accent: string | null;
+  /** 295.10 The look's own page and card colours. */
+  pageColours?: PageColours;
   /** The `photo` look's photo; null, the brand's gradient. */
   image: string | null;
   /** The open tab's name, the screen's large title. */
@@ -605,7 +607,7 @@ function stateColours(t: Tone, { list, brand }: Pick<SystemScreenProps, "list" |
 
 /** 130.21 One of the app's system screens in its premium look, as the app draws it. */
 export function SystemScreen(props: SystemScreenProps) {
-  const p = appPalette(props.dark, props.brand, props.accent);
+  const p = appPalette(props.dark, props.brand, props.accent, props.pageColours);
   const w = chromeWords(props.lang);
   const t: Tone = { p, w, look: props.look, rtl: props.lang === "ar", accent: props.accent ?? "#FF5A1F" };
   const listed = chromeList(props.list, props.app, props.lang);

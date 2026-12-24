@@ -891,7 +891,7 @@
            {
             "id": "sig-49",
             "type": "column",
-            "name": "1–2 year",
+            "name": "1–2 years",
             "width": "fill",
             "gap": 6,
             "cross": "center",
@@ -921,7 +921,7 @@
              {
               "id": "sig-52",
               "type": "text",
-              "text": "year",
+              "text": "years",
               "font": {
                "family": "Vazirmatn",
                "size": 10.5
@@ -931,7 +931,7 @@
               "max_lines": 1,
               "translations": {
                "ar": {
-                "text": "سنة"
+                "text": "سنوات"
                },
                "tr": {
                 "text": "yaş"
@@ -2040,7 +2040,7 @@
            {
             "id": "sig-278",
             "type": "column",
-            "name": "1–2 year",
+            "name": "1–2 years",
             "width": "fill",
             "gap": 6,
             "cross": "center",
@@ -2070,7 +2070,7 @@
              {
               "id": "sig-281",
               "type": "text",
-              "text": "year",
+              "text": "years",
               "font": {
                "family": "Vazirmatn",
                "size": 10.5
@@ -2080,7 +2080,7 @@
               "max_lines": 1,
               "translations": {
                "ar": {
-                "text": "سنة"
+                "text": "سنوات"
                },
                "tr": {
                 "text": "yaş"
@@ -3206,7 +3206,7 @@
            {
             "id": "sig-166",
             "type": "column",
-            "name": "1–2 year",
+            "name": "1–2 years",
             "width": "fill",
             "gap": 6,
             "cross": "center",
@@ -3236,7 +3236,7 @@
              {
               "id": "sig-169",
               "type": "text",
-              "text": "year",
+              "text": "years",
               "font": {
                "family": "Vazirmatn",
                "size": 10.5
@@ -3246,7 +3246,7 @@
               "max_lines": 1,
               "translations": {
                "ar": {
-                "text": "سنة"
+                "text": "سنوات"
                },
                "tr": {
                 "text": "yaş"
@@ -4088,7 +4088,7 @@
            {
             "id": "sig-209",
             "type": "column",
-            "name": "1–2 year",
+            "name": "1–2 years",
             "width": "fill",
             "gap": 6,
             "cross": "center",
@@ -4118,7 +4118,7 @@
              {
               "id": "sig-212",
               "type": "text",
-              "text": "year",
+              "text": "years",
               "font": {
                "family": "Vazirmatn",
                "size": 10.5
@@ -4128,7 +4128,7 @@
               "max_lines": 1,
               "translations": {
                "ar": {
-                "text": "سنة"
+                "text": "سنوات"
                },
                "tr": {
                 "text": "yaş"

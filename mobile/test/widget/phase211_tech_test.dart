@@ -520,6 +520,11 @@ void main() {
     // A line without the dot, isolated whole; Arabic words keep theirs.
     expect(specLine('512 GB'), '\u2068512 GB\u2069');
     expect(specLine('ذاكرة 16 GB'), '\u2068ذاكرة 16 GB\u2069');
+    // 295.10 One with Arabic words after a Latin letter reads from the right.
+    expect(
+      specLine('N9 · 65 W سلكي، 25 W لاسلكي'),
+      '\u2068N9\u2069 · \u206765 W سلكي، 25 W لاسلكي\u2069',
+    );
     // The card's bound subtitle draws it so.
     final node = StudioNode.tryParse({
       'id': 's',

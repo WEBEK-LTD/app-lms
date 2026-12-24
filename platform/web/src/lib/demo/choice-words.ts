@@ -1,3 +1,5 @@
+import { measureIn } from "./measures";
+
 /**
  * 228.7 The demo shops' choices in Arabic (MSA) and Turkish: each choice's
  * name and value as the demo writes it in English ("Colour", "Sand",
@@ -24,7 +26,7 @@ export const CHOICE_WORDS: Readonly<Record<string, { ar: string; tr: string }>> 
   "Madar Care: one more year": { ar: "رعاية إضافية: سنة أخرى", tr: "Ek bakım: bir yıl daha" },
   "Screen and liquid cover, 2 years": { ar: "تغطية للشاشة والسوائل، سنتان", tr: "Ekran ve sıvı koruması, 2 yıl" },
   "Body only": { ar: "الهيكل فقط", tr: "Yalnızca gövde" },
-  "With 24–70 mm": { ar: "مع عدسة 24–70 mm", tr: "24–70 mm ile" },
+  "With 24–70 mm": { ar: "مع عدسة 24–70 مم", tr: "24–70 mm ile" },
   // Colours
   Black: { ar: "أسود", tr: "Siyah" },
   White: { ar: "أبيض", tr: "Beyaz" },
@@ -161,7 +163,7 @@ const WORN = /^(?:X{0,3}[SL]|M|\d{2}|\d{1,2}–\d{1,2}[MY])$/;
 export function choiceWordsIn(words: readonly string[], lang: "ar" | "tr"): Record<string, string> | null {
   const out: Record<string, string> = {};
   for (const w of words) {
-    const t = CHOICE_WORDS[w]?.[lang];
+    const t = CHOICE_WORDS[w]?.[lang] ?? measureIn(w, lang);
     if (t) out[w] = t;
   }
   // 295.10 Turkish has a word for the size of clothes alone: a television's inches and a bouquet's stems are its "boyut".

@@ -120,7 +120,7 @@ function viewOf(template: PhoneTemplate, cover: MarketTemplateCover, languages: 
   const own = houseTemplateOf(template.id);
   // 295.9 What the cover doesn't carry of one of Yallapp's designs: its page colours, and Add to cart under its products.
   const design = own ? houseVersions().find((v) => v.templateId === template.id) : undefined;
-  const { light_background, dark_background } = pageColoursOf(design?.appearance ?? {});
+  const pageColours = pageColoursOf(design?.appearance ?? {});
   return {
     page: cover.page as StudioPage,
     lang: (languages.includes(lang) ? lang : cover.lang) as LanguageCode,
@@ -134,7 +134,7 @@ function viewOf(template: PhoneTemplate, cover: MarketTemplateCover, languages: 
       activeTab: tabs[0]?.id ?? null,
       ...(cover.tabBar ? { tabBar: cover.tabBar as TabBarStyle } : {}),
       accent: cover.accent,
-      ...(light_background || dark_background ? { pageColours: { ...(light_background ? { light_background } : {}), ...(dark_background ? { dark_background } : {}) } } : {}),
+      ...(Object.keys(pageColours).length ? { pageColours } : {}),
     },
     content: own ? houseContent(own) : SHARED_CONTENT,
     ...(design && quickAddOn(engineOf(template), design.file.look?.screens?.checkout) ? { quickAdd: true as const } : {}),
