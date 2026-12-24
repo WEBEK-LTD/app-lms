@@ -344,11 +344,12 @@ test("92.14 every page its client opens says the agency's name where it said our
   await own.goto("/agency/clients");
   await own.getByRole("button", { name: `Open ${customer.name}'s dashboard` }).click();
   await expect(own).toHaveURL(/\/dashboard$/);
-  const pages = await clientPages();
+  // With "New app": choosing one, a demo's page and its "Make it yours".
+  const pages = [...(await clientPages()), "/start?new=1", "/start/rides?new=1", "/start/rides/make?new=1"];
   // The app editor's pages, with the client's store open.
   const editor = await sayingYallapp(own, pages);
   expect(editor.read.length).toBeGreaterThan(40);
-  expect(editor.read).toContain("/dashboard/license");
+  expect(editor.read).toEqual(expect.arrayContaining(["/dashboard/license", "/dashboard/setup", "/start", "/start/rides", "/start/rides/make"]));
   expect(editor.named).toEqual([]);
 
   // Studio's, with a project of its own: its start, its editor and its pages.

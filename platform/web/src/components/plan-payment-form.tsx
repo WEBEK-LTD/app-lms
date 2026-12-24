@@ -209,7 +209,8 @@ export function PlanPaymentForm({
                 </span>
                 {p.tagline ? (
                   <span dir="auto" className="text-[13px] text-muted">
-                    {p.tagline}
+                    {/* The team's own words (Admin › Plans): 92.14 in the name of the client's agency under white label. */}
+                    {known(p.tagline)}
                   </span>
                 ) : null}
                 {note ? <span className="text-[13px] font-semibold text-ink-2">{note}</span> : null}

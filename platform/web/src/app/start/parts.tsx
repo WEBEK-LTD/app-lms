@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- the demos' own screenshots, in the approved phone frames. */
 import { WorkingInAccount } from "@/components/working-in-account";
 import { currentBrand } from "@/lib/agencies/current";
+import { brandText } from "@/lib/agencies/words";
 import { getClientContext } from "@/lib/auth/session";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
@@ -74,10 +75,13 @@ export function screenSrc(screen: string): string {
   return `/screens/${screen}.${WEBP_SCREENS.has(screen) ? "webp" : "png"}`;
 }
 
-/** The demo's screens with their descriptions in the dashboard's language. */
-export function demoScreens(text: DashboardText, id: DemoId): { src: string; alt: string }[] {
-  const alt = screenAltFor(text.lang) as Record<string, string>;
-  return screensOf(id).map((s) => ({ src: screenSrc(s), alt: alt[s] ?? DEMO_BRANDS[id].appName }));
+/** The demo's screens with their descriptions in the dashboard's language (the website's, 92.14 in a white-labelled agency's name for its clients). */
+export function demoScreens({ lang, brand }: DashboardText, id: DemoId): { src: string; alt: string }[] {
+  const alts = screenAltFor(lang) as Record<string, string>;
+  return screensOf(id).map((s) => {
+    const alt = alts[s] ?? DEMO_BRANDS[id].appName;
+    return { src: screenSrc(s), alt: brand ? brandText(lang, alt, brand) : alt };
+  });
 }
 
 // ——— 130 The Studio demos' two Signature looks ———
