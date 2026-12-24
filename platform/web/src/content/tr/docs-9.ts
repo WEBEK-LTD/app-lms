@@ -28,7 +28,7 @@ Derleme, kurulum adımları ve uygulama mağazalarında yayınlama ikisinde de a
 
 Projenin paneli, kendi türündeki normal bir uygulamayla aynı sayfalarla açılır. Bir plan seçmeden önce tasarlayıp deneyebilirsin. Yayınlamak için Studio planlarından biri gerekir.
 
-Tüm sayfaları, fotoğrafları ve kayıtlarıyla Studio'nun 20 demosundan biriyle, görünümlerinden hangisiyle istersen, de başlayabilir, her birini önce canlı deneyebilirsin: [Hazır bölümler, şablonlar ve Studio'nun demoları](/docs/studio-templates) sayfasına bak.
+Tüm sayfaları, fotoğrafları ve kayıtlarıyla Studio'nun hazır uygulama şablonlarından herhangi biriyle de başlayabilir, Studio'nun 21 demosunu önce canlı deneyebilirsin: [Hazır bölümler, şablonlar ve Studio'nun demoları](/docs/studio-templates) sayfasına bak.
 
 Bir mağaza, Studio'nun çiçekçisi Leqaa'dan da başlayabilir; hediye ödemesi, teslimat günleri ve saatleri, kart mesajları ve flaş indirimleriyle. Bunları her mağaza uygulaması kullanabilir: [Teslimat günleri, hediyeler ve flaş indirimler](/docs/delivery-and-offers) sayfasına bak. Hikâyesi, **Çiçekçi uygulaması**, [Yallapp Studio](/yallapp-studio) sayfasındaki hikâyeler arasında.
 

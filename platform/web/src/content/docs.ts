@@ -236,7 +236,7 @@ Choose **New project**. It takes three steps:
 
 The project's dashboard opens, with the same pages as a regular app of its kind. You can design and try before you choose a plan. Publishing needs one of Studio's plans.
 
-You can also start from one of Studio's 20 demos, in any of its looks, with all its pages, photos and entries, and try each one live first: see [Ready sections, templates and Studio's demos](/docs/studio-templates).
+You can also start from any of Studio's templates for a whole app, with all its pages, photos and entries, and try Studio's 21 demos live first: see [Ready sections, templates and Studio's demos](/docs/studio-templates).
 
 A shop can start from Leqaa, Studio's flower shop, with its gift checkout, delivery days and times, card messages and flash sales, which every store app can use: see [Delivery days, gifts and flash sales](/docs/delivery-and-offers). Its story, **Flower shop app**, is among the stories on [Yallapp Studio](/yallapp-studio).
 
@@ -1256,10 +1256,10 @@ In a store project, **Sign-in and account** has **Checkout**: how your store's c
     slug: "studio-templates",
     section: "Your app",
     title: "Ready sections, templates and Studio's demos",
-    description: "Add ready-made sections and whole pages in Yallapp Studio, keep your own templates and designs, use the seven premium whole designs, and start from one of Studio's 20 demos in any of its looks, trying each one live before you choose.",
+    description: "Add ready-made sections and whole pages in Yallapp Studio, keep your own templates and designs, use the seven premium whole designs, and start from any of Studio's templates for a whole app, trying its 21 demos live before you choose.",
     steps: false,
     figures: ["safra-explore", "travel-sig-b-home", "rawaq-home", "teachers-sig-b-home"],
-    body: `You don't have to build every page from single elements. In the [Studio editor](/docs/studio-elements), **Ready sections** adds a whole part of a page, **Templates** a whole page, and **Whole designs** every page at once. And a new project can start as one of Studio's demos, in either of its two looks, with all its pages, photos and entries.
+    body: `You don't have to build every page from single elements. In the [Studio editor](/docs/studio-elements), **Ready sections** adds a whole part of a page, **Templates** a whole page, and **Whole designs** every page at once. And a new project can start from any of Studio's templates for a whole app, a demo in any of its looks or a template of its own, with all its pages, photos and entries.
 
 ## Ready sections
 
@@ -1321,6 +1321,7 @@ Each demo is a real app made in Studio, in English, Arabic and Turkish, light an
 - **Nakhla School**, a school: the school gate's photo with the children to switch between and the family's greeting, the school's news running, today at school for the chosen child and the forms to sign.
 - **Safra**, a travel company: the resort's photo with Explore, Trips, Flights and Saved, the person's next trip as a boarding pass, the company's hotels with their price a night and its flights.
 - **Leqaa**, a flower shop in Cairo: the five occasions as full-screen stories with their rings on a frosted card over their foot, Send today with the shop's cut-off and the delivery days, the flash sale, the collections as a bento, what's loved most, Build your bouquet and kind words; Home, Bouquets, Send, Orders and Account on the petal bar, every page under the petal header, with the petal account and the gift checkout. Its shop runs on the real settings: the gift checkout, same-day delivery until a cut-off, delivery times, Greater Cairo priced by the distance, card messages by occasion, a flash sale and a code shown in the app.
+- **Majd Motors**, a car showroom: a car in the rain edge to edge with New, Used and For rent over its foot, the collection as tall photo cards, the makes running by, what just arrived, the cars by the day, selling your car and the showroom by appointment; it opens at night. It has no looks: it is one of the showroom's five templates, below.
 
 Each demo's earlier home is also a template for its kind of project, so any project can start a page like it.
 
@@ -1353,6 +1354,15 @@ Studio also has a demo for ten kinds of shop. Each one is a real shop app in Eng
 - **Madar**: electronics
 - **Nova**: mobiles
 - **Nawah**: computers and gaming
+
+## Templates of their own
+
+Some templates aren't a look of a demo. Each is a whole app too, light and dark, and a project starts from it in the same way.
+
+- **The car showroom** has five: **Majd**, Majd Motors itself, a night gallery in bone and champagne; **Diwan**, a gazette in ink and claret on white, with ruled lines and square corners; **Mizan**, a spec sheet in graphite and one red with its sections numbered, which opens at night; **Layan**, soft sand cards and a floating bar; and **Raya**, bold and by day, with covers that turn by themselves and one orange.
+- **Maarad** is a clothes shop for many boutiques: their stories, cards and logos on its home, a page for each of them, and a product page of its own.
+
+Every look and every one of these is also on [Studio Market](/templates) as Yallapp's own free template, to apply to a Studio app you already have.
 
 ## Starting from a demo
 

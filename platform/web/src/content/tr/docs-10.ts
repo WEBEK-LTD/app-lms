@@ -287,8 +287,8 @@ Bir mağaza projesinde **Giriş ve hesap** sayfasında **Ödeme** bölümü vard
   },
   "studio-templates": {
     title: "Hazır bölümler, şablonlar ve Studio'nun demoları",
-    description: "Yallapp Studio'da hazır bölümler ve tüm sayfalar ekleyin, kendi şablonlarınızı ve tasarımlarınızı saklayın, yedi premium tüm tasarımı kullanın ve Studio'nun 20 demosundan biriyle, görünümlerinden hangisiyle isterseniz başlayın; seçmeden önce her birini canlı deneyin.",
-    body: `Her sayfayı tek tek öğelerden kurmanız gerekmez. [Studio düzenleyicisi](/docs/studio-elements)'nde **Hazır bölümler** bir sayfanın bütün bir bölümünü, **Şablonlar** bütün bir sayfayı, **Tüm tasarımlar** da tüm sayfaları birden ekler. Yeni bir proje de tüm sayfaları, fotoğrafları ve kayıtlarıyla, iki görünümünden biriyle Studio'nun demolarından biri olarak başlayabilir.
+    description: "Yallapp Studio'da hazır bölümler ve tüm sayfalar ekleyin, kendi şablonlarınızı ve tasarımlarınızı saklayın, yedi premium tüm tasarımı kullanın ve Studio'nun hazır uygulama şablonlarından herhangi biriyle başlayın; seçmeden önce 21 demosunu canlı deneyin.",
+    body: `Her sayfayı tek tek öğelerden kurmanız gerekmez. [Studio düzenleyicisi](/docs/studio-elements)'nde **Hazır bölümler** bir sayfanın bütün bir bölümünü, **Şablonlar** bütün bir sayfayı, **Tüm tasarımlar** da tüm sayfaları birden ekler. Yeni bir proje de tüm sayfaları, fotoğrafları ve kayıtlarıyla Studio'nun hazır uygulama şablonlarından herhangi biriyle başlayabilir: görünümlerinden biriyle bir demo ya da başlı başına bir şablon.
 
 ## Hazır bölümler
 
@@ -350,6 +350,7 @@ Her demo Studio'da yapılmış gerçek bir uygulamadır; İngilizce, Arapça ve 
 - **Nakhla School**, bir okul: aralarında geçilen çocuklar ve ailenin selamlamasıyla okul kapısının fotoğrafı, kayan okul haberleri, seçilen çocuk için bugün okulda ve imzalanacak formlar.
 - **Safra**, bir seyahat şirketi: Keşfet, Seyahatler, Uçuşlar ve Kaydedilenler ile tatil köyünün fotoğrafı, biniş kartı olarak kişinin sıradaki seyahati, gecelik fiyatlarıyla şirketin otelleri ve uçuşları.
 - **Leqaa**, Kahire'de bir çiçekçi: tam ekran hikâyeler olarak beş vesile ve altlarında buzlu bir kartta halkaları, mağazanın son sipariş saati ve teslimat günleriyle Bugün gönder, flaş indirim, bento olarak koleksiyonlar, en sevilenler, Buketinizi oluşturun ve güzel sözler; taç yaprağı çubukta Ana sayfa, Buketler, Gönder, Siparişler ve Hesap, her sayfa taç yaprağı üst bilginin altında, taç yaprağı hesap ve hediye ödemesiyle. Mağazası gerçek ayarlarla çalışır: hediye ödemesi, son sipariş saatine kadar aynı gün teslimat, teslimat saatleri, mesafeye göre fiyatlanan Büyük Kahire, vesileye göre kart mesajları, bir flaş indirim ve uygulamada gösterilen bir kod.
+- **Majd Motors**, bir otomobil galerisi: ekran boyu yağmurda bir otomobil ve alt kenarında Sıfır, İkinci el ve Kiralık, uzun fotoğraf kartları olarak koleksiyon, akan markalar, yeni gelenler, günlük araçlar, aracınızı satma ve randevuyla galeri ziyareti; gece modunda açılır. Görünümleri yoktur: galerinin aşağıdaki beş şablonundan biridir.
 
 Her demonun önceki ana sayfası kendi proje türü için de bir şablondur; böylece her proje onun gibi bir sayfa başlatabilir.
 
@@ -382,6 +383,15 @@ Studio'da on mağaza türü için de birer demo var. Her biri İngilizce, Arapç
 - **Madar**: elektronik
 - **Nova**: cep telefonları
 - **Nawah**: bilgisayar ve oyun
+
+## Başlı başına şablonlar
+
+Bazı şablonlar bir demonun görünümü değildir. Her biri de açık ve koyu, bütün bir uygulamadır ve bir proje ondan aynı şekilde başlar.
+
+- **Otomobil galerisinin** beş şablonu var: Majd Motors'un kendisi olan **Majd**, kemik beyazı ve şampanya renginde bir gece galerisi; **Diwan**, beyaz üzerinde mürekkep ve bordoyla, çizgili ve dik köşeli bir gazete; **Mizan**, grafit ve tek bir kırmızıyla, bölümleri numaralı, gece modunda açılan bir teknik föy; **Layan**, yumuşak kum rengi kartlar ve yüzen bir çubuk; ve **Raya**, kendiliğinden dönen kapaklar ve tek bir turuncuyla gündüzün cesur bir galeri.
+- **Maarad**, birçok butik için bir giyim mağazasıdır: ana sayfasında butiklerin hikâyeleri, kartları ve logoları, her biri için bir sayfa ve kendi ürün sayfası.
+
+Her görünüm ve bu şablonların her biri [Studio Market](/templates)'te de Yallapp'ın kendi ücretsiz şablonudur; mevcut bir Studio uygulamanıza uygulayabilirsiniz.
 
 ## Bir demoyla başlamak
 
