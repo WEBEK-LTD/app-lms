@@ -80,7 +80,6 @@ export function badgeSvg(input: { name: string; colour: string; lang: DownloadPa
     })
     .join("");
   const textX = rtl ? width - PAD - (marks.length ? marksWidth + TEXT_GAP : 0) : PAD + (marks.length ? marksWidth + TEXT_GAP : 0);
-  const anchor = rtl ? "end" : "start";
   const font = rtl ? "'Segoe UI', Tahoma, 'Geeza Pro', 'Noto Sans Arabic', Arial, sans-serif" : "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
   const label = escapeXml(words.badgeAlt(input.name.trim()));
   return [
@@ -88,7 +87,8 @@ export function badgeSvg(input: { name: string; colour: string; lang: DownloadPa
     `<title>${label}</title>`,
     `<rect width="${width}" height="${height}" rx="14" fill="${fill}"/>`,
     `<g fill="${ink}">${drawn}</g>`,
-    `<g fill="${ink}" font-family="${font}" text-anchor="${anchor}"${rtl ? ' direction="rtl"' : ""}>`,
+    // A right-to-left line starts at its right: both ways the text starts at textX, and "end" would send the Arabic one out of the badge.
+    `<g fill="${ink}" font-family="${font}" text-anchor="start"${rtl ? ' direction="rtl"' : ""}>`,
     `<text x="${textX}" y="23" font-size="${LINE_SIZE}" font-weight="500" opacity="0.82">${escapeXml(words.badgeLine)}</text>`,
     `<text x="${textX}" y="42" font-size="${NAME_SIZE}" font-weight="700">${escapeXml(name)}</text>`,
     `</g>`,

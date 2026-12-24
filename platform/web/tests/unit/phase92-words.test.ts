@@ -145,7 +145,6 @@ describe("92.14 every text of the dashboard for a white-labelled agency's client
     "security.known.staffOwn",
     "setup.pushYallappPrivacy",
     "setup.teamPartner",
-    "shopTypes.noticeIntro",
     "signin.whatsappWordpress",
   ];
   const KEPT_AREAS = ["agency", "cards", "contracts", "customApps", "marketMoney", "marketPage", "studioMarket", "working"];
@@ -277,11 +276,11 @@ describe("92.14 texts from shared code for a white-labelled agency's client", ()
 
   it("are in the frames' own titles too, which a page without one shows (an old address that sends on): the website's template doesn't add our name", () => {
     const nile = dashboardTextFor("en", { ...NILE, logoUrl: null, colour: "#0A7C66" });
-    expect(frameHead(nile.t("nav.title"), "Yallapp", nile)).toMatchObject({ applicationName: "Nile Apps", title: { absolute: "Dashboard · Nile Apps", template: "%s · Nile Apps" }, robots: { index: false } });
+    expect(frameHead(nile.t("nav.title"), "Yallapp", nile)).toMatchObject({ applicationName: "Nile Apps", title: { absolute: "Dashboard · Nile Apps", template: "%s · Nile Apps" } });
     // Studio's title has the name in it already.
     expect(frameHead(nile.t("studio.title"), "Yallapp Studio", nile).title).toEqual({ absolute: "Nile Apps Studio", template: "%s · Nile Apps" });
     const ours = dashboardTextFor("en");
-    expect(frameHead(ours.t("nav.title"), "Yallapp", ours)).toEqual({ title: { default: "Dashboard", template: "%s · Yallapp" }, robots: { index: false } });
+    expect(frameHead(ours.t("nav.title"), "Yallapp", ours)).toEqual({ title: { default: "Dashboard", template: "%s · Yallapp" } });
     expect(frameHead(ours.t("studio.title"), "Yallapp Studio", ours).title).toEqual({ default: "Yallapp Studio", template: "%s · Yallapp Studio" });
   });
 

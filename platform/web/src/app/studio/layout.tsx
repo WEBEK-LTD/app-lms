@@ -36,7 +36,7 @@ const studioFont = `${cairoLatin.style.fontFamily}, ${cairoArabic.style.fontFami
 
 export async function generateMetadata(): Promise<Metadata> {
   const text = await dashboardText();
-  return frameHead(text.t("studio.title"), "Yallapp Studio", text);
+  return { ...frameHead(text.t("studio.title"), "Yallapp Studio", text), robots: { index: false } };
 }
 
 /**

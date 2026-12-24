@@ -416,7 +416,11 @@ describe("262.6 the badge and its HTML", () => {
     expect(svg).toContain("Linden Shop");
     expect(svg).toContain("Get the app");
     expect(svg).not.toMatch(/<script|on\w+=/i);
-    expect(badgeSvg({ name: "Linden Shop", colour: "#1F6F5C", lang: "ar", links })).toContain(DOWNLOAD_WORDS.ar.badgeLine);
+    const ar = badgeSvg({ name: "Linden Shop", colour: "#1F6F5C", lang: "ar", links });
+    expect(ar).toContain(DOWNLOAD_WORDS.ar.badgeLine);
+    // A right-to-left line starts at its right, inside the badge: anchored by its end it ran out of it.
+    expect(ar).toContain('text-anchor="start" direction="rtl"');
+    expect(Number(/<text x="(\d+)"/.exec(ar)![1])).toBeLessThan(Number(/width="(\d+)"/.exec(ar)![1]));
     expect(badgeSvg({ name: "<b>&", colour: "#1F6F5C", lang: "en", links })).not.toContain("<b>");
     expect(badgeSize("Linden Shop", "en", links).height).toBe(BADGE_HEIGHT);
     expect(badgeName("A very long app name that goes on and on").length).toBeLessThanOrEqual(26);

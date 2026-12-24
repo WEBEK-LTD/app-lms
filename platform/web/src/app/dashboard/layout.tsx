@@ -43,7 +43,7 @@ import { bellData, readerOf } from "@/lib/updates-view";
 
 export async function generateMetadata(): Promise<Metadata> {
   const text = await dashboardText();
-  return frameHead(text.t("nav.title"), "Yallapp", text);
+  return { ...frameHead(text.t("nav.title"), "Yallapp", text), robots: { index: false } };
 }
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {

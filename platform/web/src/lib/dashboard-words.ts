@@ -61,7 +61,6 @@ export function frameHead(title: string, after: string, text: Pick<DashboardText
   return {
     ...brandHead(text),
     title: name ? { absolute: title.includes(name) ? title : `${title} · ${name}`, template: `%s · ${name}` } : { default: title, template: `%s · ${after}` },
-    robots: { index: false },
   };
 }
 

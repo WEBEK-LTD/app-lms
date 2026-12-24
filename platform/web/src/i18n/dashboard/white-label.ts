@@ -23,11 +23,10 @@ const OUR_TEXTS: ReadonlySet<string> = new Set<DashKey>([
   "account.known.staff",
   "security.known.staffOwn",
   "owner.known.useWebsite",
-  // Who is paid, who keeps the phones' notification codes, and who answers for what a shop sells: the law asks for the company itself.
+  // Who is paid, and who keeps the phones' notification codes: the law asks for the company itself.
   "license.paidTo",
   "media.paidTo",
   "setup.pushYallappPrivacy",
-  "shopTypes.noticeIntro",
   // Our own website's list of customers: a white-labelled client isn't asked (components/plan-chooser.tsx).
   "license.showOnSite",
   // The plugin's setting, by its name there: "Sent by Yallapp".
@@ -70,6 +69,13 @@ export const OTHER_WORDS: Partial<Record<DashKey, Partial<Record<Lang, string>>>
   "emails.paidBank": { en: "Paid: {amount} by bank transfer.", ar: "المدفوع: {amount} بتحويل بنكي.", tr: "Ödenen: {amount}, banka havalesiyle." },
   "addons.given": { en: "A gift", ar: "هدية", tr: "Hediye" },
   "account.countryText": { en: "It sets the time zone of your receipts.", ar: "يحدّد المنطقة الزمنية في إيصالاتك.", tr: "Makbuzlarınızın saat dilimini belirler." },
+
+  // Before a shop starts: it answers for what it sells, whoever makes its app.
+  "shopTypes.noticeIntro": {
+    en: "We make the app; you run the shop. You are fully responsible for your app and what it sells.",
+    ar: "إحنا بنعمل التطبيق، وإنت اللي بتدير المتجر. إنت مسؤول مسؤولية كاملة عن تطبيقك وعن اللي بيبيعه.",
+    tr: "Uygulamayı biz yaparız, mağazayı siz yönetirsiniz. Uygulamanızdan ve sattıklarından tamamen siz sorumlusunuz.",
+  },
 
   // Salla and Zid name our app when they ask for the access, and when it is removed.
   "setup.approve": {
