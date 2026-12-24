@@ -98,7 +98,7 @@ These are the parts on our servers and consoles.
       price its dollars, for everyone. Left empty, the day's rate is used
       (Settings › Currencies), and those dollars move with the pound; a price
       with its own dollars never changes.
-- [ ] **A subscription from start to end (roadmap 298.8):** make a coupon for
+- [ ] **A subscription from start to end (roadmap 298.11):** make a coupon for
       99% in **Admin › Coupons**, pay a month of a plan with it on an account
       of your own, then on **Plan** check the day it renews and the full price,
       press **Cancel subscription**, and bring it back. Leave it running one
