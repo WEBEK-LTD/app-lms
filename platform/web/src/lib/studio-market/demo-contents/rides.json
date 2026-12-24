@@ -1,0 +1,32 @@
+{
+ "en": {
+  "items": {
+   "vehicle_types": [
+    {"id":"1","title":"Economy","subtitle":"Everyday cars","imageUrl":"/design-pictures/art-car-teal.png"},
+    {"id":"2","title":"Comfort","subtitle":"Newer cars with more room","imageUrl":"/design-pictures/art-car-dark.png"},
+    {"id":"3","title":"Van","subtitle":"For the family and the luggage"}
+   ]
+  },
+  "lists": {"vehicle_types":["1","2","3"]}
+ },
+ "ar": {
+  "items": {
+   "vehicle_types": [
+    {"id":"1","title":"اقتصادية","subtitle":"سيارات للمشاوير اليومية","imageUrl":"/design-pictures/art-car-teal.png"},
+    {"id":"2","title":"مريحة","subtitle":"سيارات أحدث بمساحة أكبر","imageUrl":"/design-pictures/art-car-dark.png"},
+    {"id":"3","title":"فان","subtitle":"للعائلة والأمتعة"}
+   ]
+  },
+  "lists": {"vehicle_types":["1","2","3"]}
+ },
+ "tr": {
+  "items": {
+   "vehicle_types": [
+    {"id":"1","title":"Ekonomi","subtitle":"Günlük yolculuklar için araçlar","imageUrl":"/design-pictures/art-car-teal.png"},
+    {"id":"2","title":"Konfor","subtitle":"Daha yeni ve geniş araçlar","imageUrl":"/design-pictures/art-car-dark.png"},
+    {"id":"3","title":"Van","subtitle":"Aile ve bagaj için"}
+   ]
+  },
+  "lists": {"vehicle_types":["1","2","3"]}
+ }
+}

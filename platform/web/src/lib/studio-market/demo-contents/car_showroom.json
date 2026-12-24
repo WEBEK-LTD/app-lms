@@ -1,0 +1,68 @@
+{
+ "en": {
+  "items": {
+   "showroom_cars": [
+    {"id":"1","title":"Porsche 911 Carrera 2","subtitle":"1991 · 86,000 km · 964","imageUrl":"/showroom-photos/porsche-964.jpg","price":"SAR 465,000","tag":"Porsche","badge":"Used"},
+    {"id":"2","title":"Mercedes-Benz CLS 400","subtitle":"2018 · 61,000 km","imageUrl":"/showroom-photos/mercedes-silhouette.jpg","price":"SAR 168,000","tag":"Mercedes-Benz","badge":"Used"},
+    {"id":"3","title":"Chevrolet Camaro ZL1","subtitle":"2024","imageUrl":"/showroom-photos/camaro.jpg","price":"SAR 335,000","tag":"Chevrolet","badge":"New"},
+    {"id":"4","title":"Porsche 911 Carrera S","subtitle":"2019 · 38,400 km · PDK","imageUrl":"/showroom-photos/porsche-rain.jpg","price":"SAR 429,000","tag":"Porsche","badge":"Used"},
+    {"id":"5","title":"Porsche 911 Carrera Cabriolet","subtitle":"2011 · 74,000 km","imageUrl":"/showroom-photos/porsche-yellow.jpg","price":"SAR 219,000","tag":"Porsche","badge":"Used"},
+    {"id":"6","title":"BMW M4 Coupe","subtitle":"2021 · 24,000 km · Competition","imageUrl":"/showroom-photos/bmw-m4.jpg","price":"SAR 289,000","tag":"BMW","badge":"Used"},
+    {"id":"8","title":"Mercedes-Benz 300 SL Gullwing","subtitle":"1955","imageUrl":"/showroom-photos/gullwing.jpg","price":"SAR 5,650,000","tag":"Mercedes-Benz","badge":"Used"},
+    {"id":"9","title":"Mercedes-Benz 280 SE","subtitle":"1971 · W108","imageUrl":"/showroom-photos/mercedes-w108.jpg","price":"SAR 245,000","tag":"Mercedes-Benz","badge":"Used"},
+    {"id":"10","title":"Audi A4 allroad quattro","subtitle":"2024","imageUrl":"/showroom-photos/audi-allroad.jpg","price":"SAR 520 / day","tag":"Audi","badge":"For rent"},
+    {"id":"11","title":"Mercedes-Benz E 300","subtitle":"2025","imageUrl":"/showroom-photos/mercedes-e.jpg","price":"SAR 650 / day","tag":"Mercedes-Benz","badge":"For rent"}
+   ]
+  },
+  "lists": {
+   "showroom_cars|price_desc": ["8","1","4","3","6","9"],
+   "showroom_cars": ["1","2","3","4","5","6"],
+   "showroom_cars|price_asc": ["10","11"],
+   "showroom_cars|featured": ["1"]
+  }
+ },
+ "ar": {
+  "items": {
+   "showroom_cars": [
+    {"id":"1","title":"Porsche 911 Carrera 2","subtitle":"1991 · 86,000 كم · 964","imageUrl":"/showroom-photos/porsche-964.jpg","price":"‏465,000 ر.س.‏","tag":"Porsche","badge":"مستعملة"},
+    {"id":"2","title":"Mercedes-Benz CLS 400","subtitle":"2018 · 61,000 كم","imageUrl":"/showroom-photos/mercedes-silhouette.jpg","price":"‏168,000 ر.س.‏","tag":"Mercedes-Benz","badge":"مستعملة"},
+    {"id":"3","title":"Chevrolet Camaro ZL1","subtitle":"2024","imageUrl":"/showroom-photos/camaro.jpg","price":"‏335,000 ر.س.‏","tag":"Chevrolet","badge":"جديدة"},
+    {"id":"4","title":"Porsche 911 Carrera S","subtitle":"2019 · 38,400 كم · PDK","imageUrl":"/showroom-photos/porsche-rain.jpg","price":"‏429,000 ر.س.‏","tag":"Porsche","badge":"مستعملة"},
+    {"id":"5","title":"Porsche 911 Carrera Cabriolet","subtitle":"2011 · 74,000 كم","imageUrl":"/showroom-photos/porsche-yellow.jpg","price":"‏219,000 ر.س.‏","tag":"Porsche","badge":"مستعملة"},
+    {"id":"6","title":"BMW M4 Coupe","subtitle":"2021 · 24,000 كم · Competition","imageUrl":"/showroom-photos/bmw-m4.jpg","price":"‏289,000 ر.س.‏","tag":"BMW","badge":"مستعملة"},
+    {"id":"8","title":"Mercedes-Benz 300 SL Gullwing","subtitle":"1955","imageUrl":"/showroom-photos/gullwing.jpg","price":"‏5,650,000 ر.س.‏","tag":"Mercedes-Benz","badge":"مستعملة"},
+    {"id":"9","title":"Mercedes-Benz 280 SE","subtitle":"1971 · W108","imageUrl":"/showroom-photos/mercedes-w108.jpg","price":"‏245,000 ر.س.‏","tag":"Mercedes-Benz","badge":"مستعملة"},
+    {"id":"10","title":"Audi A4 allroad quattro","subtitle":"2024","imageUrl":"/showroom-photos/audi-allroad.jpg","price":"‏520 ر.س.‏ / يوم","tag":"Audi","badge":"للإيجار"},
+    {"id":"11","title":"Mercedes-Benz E 300","subtitle":"2025","imageUrl":"/showroom-photos/mercedes-e.jpg","price":"‏650 ر.س.‏ / يوم","tag":"Mercedes-Benz","badge":"للإيجار"}
+   ]
+  },
+  "lists": {
+   "showroom_cars|price_desc": ["8","1","4","3","6","9"],
+   "showroom_cars": ["1","2","3","4","5","6"],
+   "showroom_cars|price_asc": ["10","11"],
+   "showroom_cars|featured": ["1"]
+  }
+ },
+ "tr": {
+  "items": {
+   "showroom_cars": [
+    {"id":"1","title":"Porsche 911 Carrera 2","subtitle":"1991 · 86,000 km · 964","imageUrl":"/showroom-photos/porsche-964.jpg","price":"SAR 465.000","tag":"Porsche","badge":"İkinci el"},
+    {"id":"2","title":"Mercedes-Benz CLS 400","subtitle":"2018 · 61,000 km","imageUrl":"/showroom-photos/mercedes-silhouette.jpg","price":"SAR 168.000","tag":"Mercedes-Benz","badge":"İkinci el"},
+    {"id":"3","title":"Chevrolet Camaro ZL1","subtitle":"2024","imageUrl":"/showroom-photos/camaro.jpg","price":"SAR 335.000","tag":"Chevrolet","badge":"Sıfır"},
+    {"id":"4","title":"Porsche 911 Carrera S","subtitle":"2019 · 38,400 km · PDK","imageUrl":"/showroom-photos/porsche-rain.jpg","price":"SAR 429.000","tag":"Porsche","badge":"İkinci el"},
+    {"id":"5","title":"Porsche 911 Carrera Cabriolet","subtitle":"2011 · 74,000 km","imageUrl":"/showroom-photos/porsche-yellow.jpg","price":"SAR 219.000","tag":"Porsche","badge":"İkinci el"},
+    {"id":"6","title":"BMW M4 Coupe","subtitle":"2021 · 24,000 km · Competition","imageUrl":"/showroom-photos/bmw-m4.jpg","price":"SAR 289.000","tag":"BMW","badge":"İkinci el"},
+    {"id":"8","title":"Mercedes-Benz 300 SL Gullwing","subtitle":"1955","imageUrl":"/showroom-photos/gullwing.jpg","price":"SAR 5.650.000","tag":"Mercedes-Benz","badge":"İkinci el"},
+    {"id":"9","title":"Mercedes-Benz 280 SE","subtitle":"1971 · W108","imageUrl":"/showroom-photos/mercedes-w108.jpg","price":"SAR 245.000","tag":"Mercedes-Benz","badge":"İkinci el"},
+    {"id":"10","title":"Audi A4 allroad quattro","subtitle":"2024","imageUrl":"/showroom-photos/audi-allroad.jpg","price":"SAR 520 / gün","tag":"Audi","badge":"Kiralık"},
+    {"id":"11","title":"Mercedes-Benz E 300","subtitle":"2025","imageUrl":"/showroom-photos/mercedes-e.jpg","price":"SAR 650 / gün","tag":"Mercedes-Benz","badge":"Kiralık"}
+   ]
+  },
+  "lists": {
+   "showroom_cars|price_desc": ["8","1","4","3","6","9"],
+   "showroom_cars": ["1","2","3","4","5","6"],
+   "showroom_cars|price_asc": ["10","11"],
+   "showroom_cars|featured": ["1"]
+  }
+ }
+}

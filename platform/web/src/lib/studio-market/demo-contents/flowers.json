@@ -1,0 +1,65 @@
+{
+ "en": {
+  "items": {
+   "products": [
+    {"id":"33","title":"Blush Garden","imageUrl":"/flower-photos/blush-bouquet.jpg","price":"E£1,087.50 – E£2,025","sale":{"was":"E£1,450","now":"E£1,087.50","percentOff":25}},
+    {"id":"32","title":"Velvet Red Roses","imageUrl":"/flower-photos/red-rose.jpg","price":"E£1,590 – E£3,290"},
+    {"id":"31","title":"Morning Tulips","imageUrl":"/flower-photos/tulips.jpg","price":"E£1,100 – E£2,050"},
+    {"id":"30","title":"Ranunculus Cloud","imageUrl":"/flower-photos/ranunculus.jpg","price":"E£2,400 – E£4,500"},
+    {"id":"29","title":"White Serenity","imageUrl":"/flower-photos/white-lilies.jpg","price":"E£1,650 – E£2,950"},
+    {"id":"28","title":"Little Sunshine","imageUrl":"/flower-photos/sunshine.jpg","price":"E£950 – E£1,750"},
+    {"id":"26","title":"Orchid Elegance","imageUrl":"/flower-photos/orchid.jpg","price":"E£2,200"},
+    {"id":"24","title":"Garden Jug","imageUrl":"/flower-photos/garden-jug.jpg","price":"E£2,900"}
+   ]
+  },
+  "lists": {
+   "products|popular": ["33","32","31","30","29","28"],
+   "products": ["33","32","31","30","29","28"],
+   "products|featured|popular": ["33","32","30","26","24"]
+  },
+  "sales": [{"id":1,"title":"Blush hour","percentOff":25,"remaining":4,"total":12,"productIds":[33]}],
+  "coupons": [{"code":"LEQAA10","percentOff":10}]
+ },
+ "ar": {
+  "items": {
+   "products": [
+    {"id":"33","title":"حديقة وردية","imageUrl":"/flower-photos/blush-bouquet.jpg","price":"E£1,087.50 – E£2,025","sale":{"was":"E£1,450","now":"E£1,087.50","percentOff":25}},
+    {"id":"32","title":"ورود حمراء مخملية","imageUrl":"/flower-photos/red-rose.jpg","price":"E£1,590 – E£3,290"},
+    {"id":"31","title":"توليب الصباح","imageUrl":"/flower-photos/tulips.jpg","price":"E£1,100 – E£2,050"},
+    {"id":"30","title":"سحابة الحوذان","imageUrl":"/flower-photos/ranunculus.jpg","price":"E£2,400 – E£4,500"},
+    {"id":"29","title":"سكينة بيضاء","imageUrl":"/flower-photos/white-lilies.jpg","price":"E£1,650 – E£2,950"},
+    {"id":"28","title":"شمس صغيرة","imageUrl":"/flower-photos/sunshine.jpg","price":"E£950 – E£1,750"},
+    {"id":"26","title":"أناقة الأوركيد","imageUrl":"/flower-photos/orchid.jpg","price":"E£2,200"},
+    {"id":"24","title":"إبريق الحديقة","imageUrl":"/flower-photos/garden-jug.jpg","price":"E£2,900"}
+   ]
+  },
+  "lists": {
+   "products|popular": ["33","32","31","30","29","28"],
+   "products": ["33","32","31","30","29","28"],
+   "products|featured|popular": ["33","32","30","26","24"]
+  },
+  "sales": [{"id":1,"title":"ساعة الورد","percentOff":25,"remaining":4,"total":12,"productIds":[33]}],
+  "coupons": [{"code":"LEQAA10","percentOff":10}]
+ },
+ "tr": {
+  "items": {
+   "products": [
+    {"id":"33","title":"Pembe Bahçe","imageUrl":"/flower-photos/blush-bouquet.jpg","price":"E£1,087.50 – E£2,025","sale":{"was":"E£1,450","now":"E£1,087.50","percentOff":25}},
+    {"id":"32","title":"Kadife Kırmızı Güller","imageUrl":"/flower-photos/red-rose.jpg","price":"E£1,590 – E£3,290"},
+    {"id":"31","title":"Sabah Laleleri","imageUrl":"/flower-photos/tulips.jpg","price":"E£1,100 – E£2,050"},
+    {"id":"30","title":"Düğün Çiçeği Bulutu","imageUrl":"/flower-photos/ranunculus.jpg","price":"E£2,400 – E£4,500"},
+    {"id":"29","title":"Beyaz Huzur","imageUrl":"/flower-photos/white-lilies.jpg","price":"E£1,650 – E£2,950"},
+    {"id":"28","title":"Küçük Güneş","imageUrl":"/flower-photos/sunshine.jpg","price":"E£950 – E£1,750"},
+    {"id":"26","title":"Orkide Zarafeti","imageUrl":"/flower-photos/orchid.jpg","price":"E£2,200"},
+    {"id":"24","title":"Bahçe Sürahisi","imageUrl":"/flower-photos/garden-jug.jpg","price":"E£2,900"}
+   ]
+  },
+  "lists": {
+   "products|popular": ["33","32","31","30","29","28"],
+   "products": ["33","32","31","30","29","28"],
+   "products|featured|popular": ["33","32","30","26","24"]
+  },
+  "sales": [{"id":1,"title":"Pembe saat","percentOff":25,"remaining":4,"total":12,"productIds":[33]}],
+  "coupons": [{"code":"LEQAA10","percentOff":10}]
+ }
+}

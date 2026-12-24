@@ -6,7 +6,7 @@ import type { IconName } from "@/components/icon-names";
 import { PageThumb } from "@/components/studio-market/phone";
 import { DesignerAvatar, WasPrice } from "@/components/studio-market/parts";
 import { Countdown } from "@/components/studio-market/countdown";
-import { ApplyForm, DemoButton, PageChips, PlanPicker, TemplateDemo, TemplateStage, type DemoPage, type MineApp, type PlanChoice } from "@/components/studio-market/template-view";
+import { ApplyForm, DemoButton, PageChips, PlanPicker, TemplateDemo, TemplateStage, type MineApp, type PlanChoice } from "@/components/studio-market/template-view";
 import { Notice, formatDate } from "@/components/ui";
 import { countryName } from "@/lib/account/country";
 import { ourPages } from "@/lib/agencies/current";
@@ -19,14 +19,14 @@ import { dashboardText } from "@/lib/dashboard-lang";
 import { appUrl, encryptionKey } from "@/lib/env";
 import { pickableContent } from "@/lib/hosted/pages/pickable";
 import { formatList } from "@/i18n";
-import { automaticDiscounts, designerChip, coverView, pageName, phoneName } from "@/lib/studio-market/catalog";
+import { automaticDiscounts, coverView, designerChip, pageViews } from "@/lib/studio-market/catalog";
 import { marketPrice } from "@/lib/studio-market/discounts";
 import { bestValuePlan, knowLines, planChoices, planPrices, priceWords, soonestFlashEnd } from "@/lib/studio-market/listing";
 import { templateFits, templateKinds } from "@/lib/studio-market/kinds";
+import { phonesFor } from "@/lib/studio-market/phones";
 import { versionDesign } from "@/lib/studio-market/snapshot";
 import { templateText } from "@/lib/studio-market/templates";
 import { titleDir } from "@/lib/studio-market/title-dir";
-import { sampleEntries } from "@/lib/studio/sample-entries";
 import { RatingLine } from "@/components/studio-market/parts";
 import { safePhotoUrl } from "@/lib/studio-market/photo-url";
 import { RatingList } from "@/components/studio-market/ratings";
@@ -97,10 +97,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps<"
   const publicPage = chip.page && designerTemplates.length && ours("/designers");
   const designerHref = publicPage ? designerPath(designer.slug) : `/studio/market?designer=${designer.slug}`;
 
-  const pages: DemoPage[] = file.pages.flatMap((p) => {
-    const view = coverView(version.cover ? { ...version.cover, page: p.studio } : { page: p.studio, lang: file.languages.default, font: file.look?.font ?? "Cairo", brand: file.look?.primary_color ?? "#0E0D24", accent: file.look?.secondary_color ?? null, tabs: file.look?.tabs ?? [] }, version.languages, lang, phoneName(template, lang));
-    return view ? [{ slug: p.slug, title: pageName(p, lang), view }] : [];
-  });
+  const pages = pageViews(template, version, file, lang);
   // "Preview it on my app first": the app's name and logo, and its own entries when Yallapp keeps its content.
   const mine: MineApp[] = await Promise.all(
     apps.slice(0, 5).map(async (a, i) => ({
@@ -112,6 +109,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps<"
   );
   const query = await searchParams;
   const languages = version.languages.filter((l) => l === "en" || l === "ar" || l === "tr");
+  const inLanguages = languages.length ? languages : [file.languages.default];
   const names = languages.map((l) => LANGUAGE_NAMES[lang]?.[l] ?? l);
 
   const crumbs = (
@@ -308,8 +306,14 @@ export default async function TemplatePage({ params, searchParams }: PageProps<"
     </aside>
   );
 
-  const others = designerTemplates.filter((x) => x.id !== template.id).slice(0, 3);
-  const otherVersions = await store.listMarketTemplateVersions(others.flatMap((x) => (x.currentVersionId ? [x.currentVersionId] : [])));
+  const next = designerTemplates.filter((x) => x.id !== template.id).slice(0, 3);
+  const nextVersions = await store.listMarketTemplateVersions(next.flatMap((x) => (x.currentVersionId ? [x.currentVersionId] : [])));
+  const others = next.map((x) => {
+    const v = nextVersions.find((o) => o.id === x.currentVersionId);
+    return { template: x, cover: v ? coverView(x, v, lang) : null };
+  });
+  // 295.9 What its phones show: its own pages in every language they can be shown in, the designer's other templates in the reader's.
+  const phones = await phonesFor([{ views: pages.map((p) => p.view), langs: inLanguages }, { views: others.map((o) => o.cover) }], now);
   const designerCard = (
     <section aria-labelledby="h-designer" className="mk-panel grid overflow-hidden rounded-[28px] md:grid-cols-[240px_minmax(0,1fr)]">
       <div className="mk-mono h-[200px] rounded-none md:h-full md:min-h-[320px]">
@@ -349,10 +353,8 @@ export default async function TemplatePage({ params, searchParams }: PageProps<"
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
-          {others.map((x) => {
-            const v = otherVersions.find((o) => o.id === x.currentVersionId);
+          {others.map(({ template: x, cover }) => {
             const title = templateText(x, lang).title;
-            const cover = v ? coverView(v.cover, v.languages, lang, phoneName(x, lang)) : null;
             return (
               <Link key={x.id} href={`/studio/market/t/${x.slug}`} className="flex items-center gap-2 rounded-full border border-[var(--mk-hair)] py-1.5 ps-1.5 pe-3 text-[var(--mk-ink)] no-underline hover:border-[var(--mk-ink)] hover:text-[var(--mk-ink)]">
                 <span className="block h-9 w-[26px] flex-none overflow-hidden rounded-md">{cover ? <PageThumb view={cover} width={26} height={36} /> : null}</span>
@@ -397,7 +399,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps<"
   );
 
   return (
-    <TemplateDemo pages={pages} languages={languages.length ? languages : [file.languages.default]} samples={{ items: {}, categories: {}, samples: sampleEntries(now) }} mine={mine} startOpen={query.demo === "1" || query.demo === "mine"} startMine={query.demo === "mine"} title={text.title}>
+    <TemplateDemo pages={pages} languages={inLanguages} phones={phones} mine={mine} startOpen={query.demo === "1" || query.demo === "mine"} startMine={query.demo === "mine"} title={text.title}>
       <div className="mk mk-bare">
         <section className="mk-wall mk-sec relative overflow-hidden pt-5 md:pt-7">
           <div className="mk-atmos" aria-hidden="true">

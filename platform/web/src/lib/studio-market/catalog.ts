@@ -2,10 +2,16 @@ import type { App, MarketDiscount, MarketTemplate, MarketTemplateCover, MarketTe
 import type { DataStore } from "../data/store";
 import type { LanguageCode, LayoutTab, StudioPage, TabBarStyle } from "../pages/types";
 import type { StudioLook } from "@/components/studio/view";
+import { quickAddOn } from "@/components/studio/quick-add";
 import { kindById } from "../app/kinds";
+import { demoKind } from "../demo/constants";
 import { innerScreenName } from "../pages/inner-screens";
 import { APP_WORDS } from "../studio/app-words";
 import type { DesignFile } from "../studio/design-file";
+import { pageColoursOf } from "../studio/page-colours";
+import { plainScreen, type PlainScreen } from "../studio/plain-screens";
+import { screenDrawing, type ScreenDrawing } from "../studio/screen-drawing";
+import type { StudioScreens } from "../studio/screens";
 import { designerInitials, designerTint } from "./designers";
 import { pageOpen, ratingStats, type RatingStats } from "./designer-page";
 import { designerPhotoUrl } from "./house-photo";
@@ -14,7 +20,7 @@ import { templateText } from "./templates";
 import { offeredPlans, type PriceTag } from "./plans";
 import { marketPrice } from "./discounts";
 import { getBlobStore, type BlobStore } from "../blobs";
-import { houseAppName, houseTemplateOf, houseTemplatesReady } from "./house";
+import { houseAppName, houseContent, houseTemplateOf, houseTemplatesReady, houseVersions } from "./house";
 
 /**
  * 106 What the market's pages show: the templates' cards (their cover page
@@ -45,12 +51,27 @@ export function designerChip(d: TemplateDesigner): DesignerChip {
   return { id: d.id, name: d.name, slug: d.slug, initials: designerInitials(d.name), bg: tint.bg, fg: tint.fg, country: d.country, photoUrl: designerPhotoUrl(d), page: pageOpen(d) };
 }
 
+/** 295.9 What a phone shows of the app's screen a page is drawn around: the canvas's drawing of it (lib/studio/screen-drawing.ts), else what it lists; `names`: the page's name in each language, for a screen that says it. */
+export interface PhoneScreen {
+  drawing?: ScreenDrawing;
+  plain?: PlainScreen;
+  names?: Partial<Record<string, string>>;
+}
+
 export interface CoverView {
   page: StudioPage;
   look: StudioLook;
   lang: LanguageCode;
   defaultLang: LanguageCode;
+  /** 295.9 Whose content its lists show, one of its page's (phones.ts): a demo's (house.ts `houseContent`), or the shared samples. */
+  content: string;
+  screen?: PhoneScreen;
+  /** 193 Add to cart under each product, as in the app. */
+  quickAdd?: true;
 }
+
+/** 295.9 The shared samples' name among the contents (shared-samples.ts): a designer's template. */
+export const SHARED_CONTENT = "samples";
 
 /**
  * 295.7 What the app is called in a template's phones, where a page's bar writes no title of its own: one of Yallapp's
@@ -75,16 +96,78 @@ export function pageName(page: DesignFile["pages"][number], lang: string): strin
   return page.slug === "home" && page.title === APP_WORDS.en.tabHome ? APP_WORDS[lang].tabHome : page.title;
 }
 
-/** The cover page as a phone draws it, in the reader's language when the template has it; `name`: `phoneName`. */
-export function coverView(cover: MarketTemplateCover | null, languages: readonly string[], lang: string, name: string): CoverView | null {
-  if (!cover || !cover.page) return null;
+/** 295.9 What the app's screen under a page's elements shows in a phone; none under a product page made of its elements, all there is of it. */
+export function phoneScreen(page: StudioPage, engine: string, screens: StudioScreens | null | undefined, nameIn?: (lang: string) => string, languages: readonly string[] = []): PhoneScreen | undefined {
+  if (!page.screen || (page.screen === "product" && page.body.children?.length)) return undefined;
+  const drawing = screenDrawing(page.screen, engine, screens);
+  if (drawing) return { drawing };
+  const plain = plainScreen(page.screen, engine);
+  return { plain, ...(plain.look === "own" && nameIn ? { names: Object.fromEntries(languages.map((l) => [l, nameIn(l)])) } : {}) };
+}
+
+type PhoneTemplate = Pick<MarketTemplate, "id" | "slug" | "texts" | "kinds">;
+type PhoneVersion = Pick<MarketTemplateVersion, "cover" | "languages">;
+
+/** 295.9 What runs the apps a template is for: its lists' content and its screens' drawings follow it. */
+function engineOf(template: PhoneTemplate): string {
+  const own = houseTemplateOf(template.id);
+  return own ? demoKind(own.demo).engine : (kindById(template.kinds[0] ?? "")?.engine ?? "store");
+}
+
+/** A page of a version as a phone draws it, in the reader's language when the template has it. */
+function viewOf(template: PhoneTemplate, cover: MarketTemplateCover, languages: readonly string[], lang: string): Omit<CoverView, "screen"> {
   const tabs = (cover.tabs ?? []) as LayoutTab[];
+  const own = houseTemplateOf(template.id);
+  // 295.9 What the cover doesn't carry of one of Yallapp's designs: its page colours, and Add to cart under its products.
+  const design = own ? houseVersions().find((v) => v.templateId === template.id) : undefined;
+  const { light_background, dark_background } = pageColoursOf(design?.appearance ?? {});
   return {
     page: cover.page as StudioPage,
     lang: (languages.includes(lang) ? lang : cover.lang) as LanguageCode,
     defaultLang: cover.lang as LanguageCode,
-    look: { name, logoUrl: null, brand: cover.brand, font: cover.font, tabs, activeTab: tabs[0]?.id ?? null, ...(cover.tabBar ? { tabBar: cover.tabBar as TabBarStyle } : {}), accent: cover.accent },
+    look: {
+      name: phoneName(template, lang),
+      logoUrl: null,
+      brand: cover.brand,
+      font: cover.font,
+      tabs,
+      activeTab: tabs[0]?.id ?? null,
+      ...(cover.tabBar ? { tabBar: cover.tabBar as TabBarStyle } : {}),
+      accent: cover.accent,
+      ...(light_background || dark_background ? { pageColours: { ...(light_background ? { light_background } : {}), ...(dark_background ? { dark_background } : {}) } } : {}),
+    },
+    content: own ? houseContent(own) : SHARED_CONTENT,
+    ...(design && quickAddOn(engineOf(template), design.file.look?.screens?.checkout) ? { quickAdd: true as const } : {}),
   };
+}
+
+/** A version's cover, its home, as a phone draws it. */
+export function coverView(template: PhoneTemplate, version: PhoneVersion, lang: string): CoverView | null {
+  const { cover, languages } = version;
+  if (!cover || !cover.page) return null;
+  const view = viewOf(template, cover, languages, lang);
+  const screen = phoneScreen(view.page, engineOf(template), null);
+  return { ...view, ...(screen ? { screen } : {}) };
+}
+
+export interface PageView {
+  slug: string;
+  title: string;
+  view: CoverView;
+}
+
+/** 295.9 Every page of a version's design as its phones draw it: its template's page, its demo, the team's review. */
+export function pageViews(template: PhoneTemplate, version: PhoneVersion, file: DesignFile, lang: string): PageView[] {
+  const engine = engineOf(template);
+  const look = file.look;
+  const cover: MarketTemplateCover = version.cover ?? { page: null, lang: file.languages.default, font: look?.font ?? "Cairo", brand: look?.primary_color ?? "#0E0D24", accent: look?.secondary_color ?? null, tabs: look?.tabs ?? [] };
+  const quickAdd = quickAddOn(engine, look?.screens?.checkout);
+  return file.pages.map((p) => {
+    const view = viewOf(template, { ...cover, page: p.studio }, version.languages, lang);
+    const tab = view.look.tabs.find((t) => t.target.type === "page" && t.target.page_slug === p.slug);
+    const screen = phoneScreen(p.studio, engine, look?.screens, (l) => pageName(p, l), version.languages);
+    return { slug: p.slug, title: pageName(p, lang), view: { ...view, look: { ...view.look, activeTab: tab?.id ?? null }, ...(screen ? { screen } : {}), ...(quickAdd ? { quickAdd: true as const } : {}) } };
+  });
 }
 
 export interface TemplateCard {
@@ -145,7 +228,7 @@ export function templateCard(
     wasCents,
     flashEndsAt: flashEndsAt?.toISOString() ?? null,
     designer: designerChip(designer),
-    cover: version ? coverView(version.cover, version.languages, lang, phoneName(template, lang)) : null,
+    cover: version ? coverView(template, version, lang) : null,
     applies: counts.all,
     recent: counts.recent,
     publishedAt: template.publishedAt?.toISOString() ?? null,
@@ -342,6 +425,6 @@ export async function sellerTemplates(store: DataStore, designer: TemplateDesign
   return templates.map((template) => {
     const text = templateText(template, lang);
     const version = versionOf.get(template.currentVersionId ?? template.reviewVersionId ?? "");
-    return { template, title: text.title, kinds: kindsOf(template), cover: version ? coverView(version.cover, version.languages, lang, phoneName(template, lang)) : null, applies: counts[template.id] ?? 0 };
+    return { template, title: text.title, kinds: kindsOf(template), cover: version ? coverView(template, version, lang) : null, applies: counts[template.id] ?? 0 };
   });
 }

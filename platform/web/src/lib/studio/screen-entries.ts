@@ -2,9 +2,9 @@ import type { Pickable, PickableEntry } from "../hosted/pages/pickable";
 import type { ItemSource } from "../pages/types";
 
 /**
- * 127 What an app's own screen lists, for a page drawn around one: in
- * Studio's editor and, 295.7, wherever else a design's page is drawn (the
- * phones of Studio Market and /templates, an earlier version's preview).
+ * 127 What an app's own screen lists, for a page drawn around one in
+ * Studio's editor, under the screen's name there. Everywhere else such a
+ * page is drawn, 295.9 plain-screens.ts says what it shows.
  */
 
 /** The list an app's own screen shows: its item source's entries. */

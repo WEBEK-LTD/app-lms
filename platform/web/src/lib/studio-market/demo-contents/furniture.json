@@ -1,0 +1,182 @@
+{
+ "en": {
+  "items": {
+   "products": [
+    {"id":"523","title":"Najd leather sofa, 3 seats","imageUrl":"/furniture-photos/najd-sofa.jpg","price":"SAR 5,900","subtitle":"W 220 × D 95 × H 82 cm"},
+    {"id":"522","title":"Najd armchair","imageUrl":"/furniture-photos/najd-armchair.jpg","price":"SAR 1,850","subtitle":"W 82 × D 86 × H 84 cm"},
+    {"id":"521","title":"Najd coffee table","imageUrl":"/furniture-photos/coffee-table.jpg","price":"SAR 1,290","subtitle":"W 110 × D 60 × H 40 cm"},
+    {"id":"520","title":"Sadeer sofa, 3 seats","imageUrl":"/furniture-photos/sofa-ivory.jpg","price":"SAR 6,450","subtitle":"W 220 × D 95 × H 82 cm"},
+    {"id":"519","title":"Mada modular sofa","imageUrl":"/furniture-photos/sofa-grey.jpg","price":"SAR 5,200","subtitle":"Made in 14–21 days"},
+    {"id":"518","title":"Layali velvet sofa","imageUrl":"/furniture-photos/sofa-dark.jpg","price":"SAR 6,320","subtitle":"W 240 × D 98 × H 80 cm","sale":{"was":"SAR 7,900","now":"SAR 6,320","percentOff":20}},
+    {"id":"517","title":"Sakoon loveseat","imageUrl":"/furniture-photos/loveseat.jpg","price":"SAR 3,900","subtitle":"W 160 × D 85 × H 80 cm"},
+    {"id":"516","title":"Reem armchair","imageUrl":"/furniture-photos/armchair.jpg","price":"SAR 2,350","subtitle":"W 78 × D 80 × H 88 cm"},
+    {"id":"511","title":"Ghaim upholstered bed","imageUrl":"/furniture-photos/bed-wardrobe.jpg","price":"SAR 4,250","subtitle":"W 196 × D 214 × H 120 cm"},
+    {"id":"506","title":"Marsa sliding wardrobe","imageUrl":"/furniture-photos/wardrobe.jpg","price":"SAR 3,950","subtitle":"W 200 × D 62 × H 236 cm"},
+    {"id":"503","title":"Diwan dining table, 8 seats","imageUrl":"/furniture-photos/dining-classic.jpg","price":"SAR 4,960","subtitle":"W 240 × D 100 × H 76 cm","sale":{"was":"SAR 6,200","now":"SAR 4,960","percentOff":20}},
+    {"id":"493","title":"Dhilal wicker armchair","imageUrl":"/furniture-photos/out-wicker.jpg","price":"SAR 1,160","subtitle":"W 76 × D 78 × H 80 cm","sale":{"was":"SAR 1,450","now":"SAR 1,160","percentOff":20}}
+   ]
+  },
+  "lists": {
+   "products": ["523","522","521","520","519","518"],
+   "products|price_desc": ["518","520","503","523"],
+   "products|featured|price_asc": ["493","516","506","511"],
+   "products|featured|price_desc": ["520","503","523","519","511","506"],
+   "products|featured|popular": ["523","520","519","516","511","506"],
+   "products|popular": ["523","522","521","520","519","518"],
+   "products|featured": ["523","520","519","516"]
+  },
+  "categories": {
+   "products": [
+    {"id":"467","name":"Living room","image_url":"/furniture-photos/najd-armchair.jpg"},
+    {"id":"468","name":"Sofas","parent_id":"467","image_url":"/furniture-photos/najd-sofa.jpg"},
+    {"id":"469","name":"Armchairs","parent_id":"467","image_url":"/furniture-photos/najd-armchair.jpg"},
+    {"id":"470","name":"Coffee & side tables","parent_id":"467","image_url":"/furniture-photos/coffee-table.jpg"},
+    {"id":"471","name":"TV units","parent_id":"467","image_url":"/furniture-photos/tv-unit.jpg"},
+    {"id":"472","name":"Bedroom","image_url":"/furniture-photos/wardrobe.jpg"},
+    {"id":"473","name":"Beds","parent_id":"472","image_url":"/furniture-photos/bed-wardrobe.jpg"},
+    {"id":"474","name":"Wardrobes","parent_id":"472","image_url":"/furniture-photos/wardrobe.jpg"},
+    {"id":"475","name":"Nightstands","parent_id":"472","image_url":"/furniture-photos/nightstand.jpg"},
+    {"id":"476","name":"Dining room","image_url":"/furniture-photos/dining-loft.jpg"},
+    {"id":"477","name":"Dining tables","parent_id":"476","image_url":"/furniture-photos/dining-classic.jpg"},
+    {"id":"478","name":"Dining chairs","parent_id":"476","image_url":"/furniture-photos/dining-loft.jpg"},
+    {"id":"479","name":"Office","image_url":"/furniture-photos/desk-chair.jpg"},
+    {"id":"480","name":"Desks","parent_id":"479","image_url":"/furniture-photos/desk.jpg"},
+    {"id":"481","name":"Office chairs","parent_id":"479","image_url":"/furniture-photos/desk-chair.jpg"},
+    {"id":"482","name":"Outdoor","image_url":"/furniture-photos/out-dining.jpg"},
+    {"id":"483","name":"Outdoor lounge","parent_id":"482","image_url":"/furniture-photos/out-wicker.jpg"},
+    {"id":"484","name":"Outdoor dining","parent_id":"482","image_url":"/furniture-photos/out-dining.jpg"}
+   ]
+  },
+  "sales": [{"id":8,"title":"Weekend offers","percentOff":20,"remaining":11,"total":20,"productIds":[518,503,493]}],
+  "coupons": [{"code":"RUKN10","percentOff":10}],
+  "deliverySlots": {
+   "closedWeekdays": [5],
+   "sameDay": false,
+   "slots": [
+    {"start":"09:00","end":"12:00","full":false},
+    {"start":"13:00","end":"16:00","full":false},
+    {"start":"17:00","end":"21:00","full":false}
+   ]
+  }
+ },
+ "ar": {
+  "items": {
+   "products": [
+    {"id":"523","title":"كنبة نجد الجلدية، 3 مقاعد","imageUrl":"/furniture-photos/najd-sofa.jpg","price":"SAR 5,900","subtitle":"220 × 95 × 82 سم"},
+    {"id":"522","title":"كرسي نجد بذراعين","imageUrl":"/furniture-photos/najd-armchair.jpg","price":"SAR 1,850","subtitle":"82 × 86 × 84 سم"},
+    {"id":"521","title":"طاولة قهوة نجد","imageUrl":"/furniture-photos/coffee-table.jpg","price":"SAR 1,290","subtitle":"110 × 60 × 40 سم"},
+    {"id":"520","title":"كنبة سدير، 3 مقاعد","imageUrl":"/furniture-photos/sofa-ivory.jpg","price":"SAR 6,450","subtitle":"220 × 95 × 82 سم"},
+    {"id":"519","title":"كنبة مدى المعيارية","imageUrl":"/furniture-photos/sofa-grey.jpg","price":"SAR 5,200","subtitle":"يُصنع في 14–21 أيام"},
+    {"id":"518","title":"كنبة ليالي المخملية","imageUrl":"/furniture-photos/sofa-dark.jpg","price":"SAR 6,320","subtitle":"240 × 98 × 80 سم","sale":{"was":"SAR 7,900","now":"SAR 6,320","percentOff":20}},
+    {"id":"517","title":"كنبة سكون لشخصين","imageUrl":"/furniture-photos/loveseat.jpg","price":"SAR 3,900","subtitle":"160 × 85 × 80 سم"},
+    {"id":"516","title":"كرسي ريم بذراعين","imageUrl":"/furniture-photos/armchair.jpg","price":"SAR 2,350","subtitle":"78 × 80 × 88 سم"},
+    {"id":"511","title":"سرير غيم المنجّد","imageUrl":"/furniture-photos/bed-wardrobe.jpg","price":"SAR 4,250","subtitle":"196 × 214 × 120 سم"},
+    {"id":"506","title":"خزانة مرسى بأبواب منزلقة","imageUrl":"/furniture-photos/wardrobe.jpg","price":"SAR 3,950","subtitle":"200 × 62 × 236 سم"},
+    {"id":"503","title":"طاولة طعام ديوان، 8 مقاعد","imageUrl":"/furniture-photos/dining-classic.jpg","price":"SAR 4,960","subtitle":"240 × 100 × 76 سم","sale":{"was":"SAR 6,200","now":"SAR 4,960","percentOff":20}},
+    {"id":"493","title":"كرسي ظلال من الخوص","imageUrl":"/furniture-photos/out-wicker.jpg","price":"SAR 1,160","subtitle":"76 × 78 × 80 سم","sale":{"was":"SAR 1,450","now":"SAR 1,160","percentOff":20}}
+   ]
+  },
+  "lists": {
+   "products": ["523","522","521","520","519","518"],
+   "products|price_desc": ["518","520","503","523"],
+   "products|featured|price_asc": ["493","516","506","511"],
+   "products|featured|price_desc": ["520","503","523","519","511","506"],
+   "products|featured|popular": ["523","520","519","516","511","506"],
+   "products|popular": ["523","522","521","520","519","518"],
+   "products|featured": ["523","520","519","516"]
+  },
+  "categories": {
+   "products": [
+    {"id":"467","name":"غرفة المعيشة","image_url":"/furniture-photos/najd-armchair.jpg"},
+    {"id":"468","name":"كنب","parent_id":"467","image_url":"/furniture-photos/najd-sofa.jpg"},
+    {"id":"469","name":"كراسي بذراعين","parent_id":"467","image_url":"/furniture-photos/najd-armchair.jpg"},
+    {"id":"470","name":"طاولات قهوة وجانبية","parent_id":"467","image_url":"/furniture-photos/coffee-table.jpg"},
+    {"id":"471","name":"وحدات تلفاز","parent_id":"467","image_url":"/furniture-photos/tv-unit.jpg"},
+    {"id":"472","name":"غرفة النوم","image_url":"/furniture-photos/wardrobe.jpg"},
+    {"id":"473","name":"أسرّة","parent_id":"472","image_url":"/furniture-photos/bed-wardrobe.jpg"},
+    {"id":"474","name":"خزائن ملابس","parent_id":"472","image_url":"/furniture-photos/wardrobe.jpg"},
+    {"id":"475","name":"طاولات سرير","parent_id":"472","image_url":"/furniture-photos/nightstand.jpg"},
+    {"id":"476","name":"غرفة الطعام","image_url":"/furniture-photos/dining-loft.jpg"},
+    {"id":"477","name":"طاولات طعام","parent_id":"476","image_url":"/furniture-photos/dining-classic.jpg"},
+    {"id":"478","name":"كراسي طعام","parent_id":"476","image_url":"/furniture-photos/dining-loft.jpg"},
+    {"id":"479","name":"المكتب المنزلي","image_url":"/furniture-photos/desk-chair.jpg"},
+    {"id":"480","name":"مكاتب","parent_id":"479","image_url":"/furniture-photos/desk.jpg"},
+    {"id":"481","name":"كراسي مكتب","parent_id":"479","image_url":"/furniture-photos/desk-chair.jpg"},
+    {"id":"482","name":"الجلسات الخارجية","image_url":"/furniture-photos/out-dining.jpg"},
+    {"id":"483","name":"جلسات خارجية","parent_id":"482","image_url":"/furniture-photos/out-wicker.jpg"},
+    {"id":"484","name":"طاولات خارجية","parent_id":"482","image_url":"/furniture-photos/out-dining.jpg"}
+   ]
+  },
+  "sales": [{"id":8,"title":"عروض نهاية الأسبوع","percentOff":20,"remaining":11,"total":20,"productIds":[518,503,493]}],
+  "coupons": [{"code":"RUKN10","percentOff":10}],
+  "deliverySlots": {
+   "closedWeekdays": [5],
+   "sameDay": false,
+   "slots": [
+    {"start":"09:00","end":"12:00","full":false},
+    {"start":"13:00","end":"16:00","full":false},
+    {"start":"17:00","end":"21:00","full":false}
+   ]
+  }
+ },
+ "tr": {
+  "items": {
+   "products": [
+    {"id":"523","title":"Najd deri kanepe, 3 kişilik","imageUrl":"/furniture-photos/najd-sofa.jpg","price":"SAR 5,900","subtitle":"G 220 × D 95 × Y 82 cm"},
+    {"id":"522","title":"Najd berjer","imageUrl":"/furniture-photos/najd-armchair.jpg","price":"SAR 1,850","subtitle":"G 82 × D 86 × Y 84 cm"},
+    {"id":"521","title":"Najd orta sehpa","imageUrl":"/furniture-photos/coffee-table.jpg","price":"SAR 1,290","subtitle":"G 110 × D 60 × Y 40 cm"},
+    {"id":"520","title":"Sadeer kanepe, 3 kişilik","imageUrl":"/furniture-photos/sofa-ivory.jpg","price":"SAR 6,450","subtitle":"G 220 × D 95 × Y 82 cm"},
+    {"id":"519","title":"Mada modüler kanepe","imageUrl":"/furniture-photos/sofa-grey.jpg","price":"SAR 5,200","subtitle":"14–21 günde yapılır"},
+    {"id":"518","title":"Layali kadife kanepe","imageUrl":"/furniture-photos/sofa-dark.jpg","price":"SAR 6,320","subtitle":"G 240 × D 98 × Y 80 cm","sale":{"was":"SAR 7,900","now":"SAR 6,320","percentOff":20}},
+    {"id":"517","title":"Sakoon ikili koltuk","imageUrl":"/furniture-photos/loveseat.jpg","price":"SAR 3,900","subtitle":"G 160 × D 85 × Y 80 cm"},
+    {"id":"516","title":"Reem berjer","imageUrl":"/furniture-photos/armchair.jpg","price":"SAR 2,350","subtitle":"G 78 × D 80 × Y 88 cm"},
+    {"id":"511","title":"Ghaim döşemeli yatak","imageUrl":"/furniture-photos/bed-wardrobe.jpg","price":"SAR 4,250","subtitle":"G 196 × D 214 × Y 120 cm"},
+    {"id":"506","title":"Marsa sürgülü gardırop","imageUrl":"/furniture-photos/wardrobe.jpg","price":"SAR 3,950","subtitle":"G 200 × D 62 × Y 236 cm"},
+    {"id":"503","title":"Diwan yemek masası, 8 kişilik","imageUrl":"/furniture-photos/dining-classic.jpg","price":"SAR 4,960","subtitle":"G 240 × D 100 × Y 76 cm","sale":{"was":"SAR 6,200","now":"SAR 4,960","percentOff":20}},
+    {"id":"493","title":"Dhilal hasır berjer","imageUrl":"/furniture-photos/out-wicker.jpg","price":"SAR 1,160","subtitle":"G 76 × D 78 × Y 80 cm","sale":{"was":"SAR 1,450","now":"SAR 1,160","percentOff":20}}
+   ]
+  },
+  "lists": {
+   "products": ["523","522","521","520","519","518"],
+   "products|price_desc": ["518","520","503","523"],
+   "products|featured|price_asc": ["493","516","506","511"],
+   "products|featured|price_desc": ["520","503","523","519","511","506"],
+   "products|featured|popular": ["523","520","519","516","511","506"],
+   "products|popular": ["523","522","521","520","519","518"],
+   "products|featured": ["523","520","519","516"]
+  },
+  "categories": {
+   "products": [
+    {"id":"467","name":"Oturma odası","image_url":"/furniture-photos/najd-armchair.jpg"},
+    {"id":"468","name":"Kanepeler","parent_id":"467","image_url":"/furniture-photos/najd-sofa.jpg"},
+    {"id":"469","name":"Berjerler","parent_id":"467","image_url":"/furniture-photos/najd-armchair.jpg"},
+    {"id":"470","name":"Orta ve yan sehpalar","parent_id":"467","image_url":"/furniture-photos/coffee-table.jpg"},
+    {"id":"471","name":"TV üniteleri","parent_id":"467","image_url":"/furniture-photos/tv-unit.jpg"},
+    {"id":"472","name":"Yatak odası","image_url":"/furniture-photos/wardrobe.jpg"},
+    {"id":"473","name":"Yataklar","parent_id":"472","image_url":"/furniture-photos/bed-wardrobe.jpg"},
+    {"id":"474","name":"Gardıroplar","parent_id":"472","image_url":"/furniture-photos/wardrobe.jpg"},
+    {"id":"475","name":"Komodinler","parent_id":"472","image_url":"/furniture-photos/nightstand.jpg"},
+    {"id":"476","name":"Yemek odası","image_url":"/furniture-photos/dining-loft.jpg"},
+    {"id":"477","name":"Yemek masaları","parent_id":"476","image_url":"/furniture-photos/dining-classic.jpg"},
+    {"id":"478","name":"Yemek sandalyeleri","parent_id":"476","image_url":"/furniture-photos/dining-loft.jpg"},
+    {"id":"479","name":"Çalışma odası","image_url":"/furniture-photos/desk-chair.jpg"},
+    {"id":"480","name":"Çalışma masaları","parent_id":"479","image_url":"/furniture-photos/desk.jpg"},
+    {"id":"481","name":"Ofis sandalyeleri","parent_id":"479","image_url":"/furniture-photos/desk-chair.jpg"},
+    {"id":"482","name":"Bahçe ve balkon","image_url":"/furniture-photos/out-dining.jpg"},
+    {"id":"483","name":"Bahçe oturma grupları","parent_id":"482","image_url":"/furniture-photos/out-wicker.jpg"},
+    {"id":"484","name":"Bahçe yemek takımları","parent_id":"482","image_url":"/furniture-photos/out-dining.jpg"}
+   ]
+  },
+  "sales": [{"id":8,"title":"Hafta sonu fırsatları","percentOff":20,"remaining":11,"total":20,"productIds":[518,503,493]}],
+  "coupons": [{"code":"RUKN10","percentOff":10}],
+  "deliverySlots": {
+   "closedWeekdays": [5],
+   "sameDay": false,
+   "slots": [
+    {"start":"09:00","end":"12:00","full":false},
+    {"start":"13:00","end":"16:00","full":false},
+    {"start":"17:00","end":"21:00","full":false}
+   ]
+  }
+ }
+}

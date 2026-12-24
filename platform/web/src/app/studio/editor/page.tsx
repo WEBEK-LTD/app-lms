@@ -34,7 +34,7 @@ import { screenTextForms } from "@/lib/demo/screen-text-forms";
 import { demoDesign } from "@/lib/demo/look";
 import { getDashT } from "@/i18n/dashboard";
 import { LANGS, type Lang } from "@/i18n/config";
-import { canvasWords } from "./canvas-words";
+import { canvasWords } from "@/lib/studio/canvas-words";
 import { StudioEditor } from "./editor";
 import { FirstSteps } from "@/components/first-steps";
 import { shopDemoOf, shopElementsOf, shopTypeOfDesign } from "@/lib/studio/shop-types";

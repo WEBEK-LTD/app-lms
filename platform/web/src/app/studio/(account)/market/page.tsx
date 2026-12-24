@@ -10,9 +10,9 @@ import { contextCan, requireClient } from "@/lib/auth/session";
 import { getBlobStore } from "@/lib/blobs";
 import { getStore } from "@/lib/data";
 import { dashboardText } from "@/lib/dashboard-lang";
-import { coverView, filterCards, flashStrip, marketCatalog, phoneName, readMarketQuery, type CoverView, type MarketQuery, type TemplateCard } from "@/lib/studio-market/catalog";
+import { filterCards, flashStrip, marketCatalog, pageViews, readMarketQuery, type CoverView, type MarketQuery, type TemplateCard } from "@/lib/studio-market/catalog";
+import { phonesFor } from "@/lib/studio-market/phones";
 import { versionDesign } from "@/lib/studio-market/snapshot";
-import { sampleEntries } from "@/lib/studio/sample-entries";
 import { designersBase } from "@/lib/studio-market/designer-page";
 import { titleDir } from "@/lib/studio-market/title-dir";
 
@@ -82,10 +82,9 @@ export default async function StudioMarketPage({ searchParams }: PageProps<"/stu
     const file = version ? await versionDesign(getBlobStore(), version) : null;
     featuredScreens = version?.pages ?? 0;
     featuredPages = file
-      ? file.pages.slice(0, 3).flatMap((p) => {
-          const view = coverView(version!.cover ? { ...version!.cover, page: p.studio } : null, version!.languages, lang, phoneName(template!, lang));
-          return view ? [view] : [];
-        })
+      ? pageViews(template!, version!, file, lang)
+          .slice(0, 3)
+          .map((p) => p.view)
       : featured.cover
         ? [featured.cover]
         : [];
@@ -480,8 +479,9 @@ export default async function StudioMarketPage({ searchParams }: PageProps<"/stu
     );
   }
 
+  const phones = await phonesFor([{ views: catalog.cards.map((c) => c.cover) }, { views: featuredPages }], now);
   return (
-    <MarketPhones pickable={{ items: {}, categories: {}, samples: sampleEntries(now) }}>
+    <MarketPhones phones={phones}>
       <div className="mk mk-bare pb-14 md:pb-24">
         {filtering ? (
           compact

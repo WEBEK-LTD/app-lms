@@ -1,0 +1,71 @@
+{
+ "en": {
+  "items": {
+   "courses": [
+    {"id":"6","title":"Arabic Calligraphy for Beginners","imageUrl":"/stories/academy/academy-evening.jpg","price":"₺1,250","subtitle":"Leila Haddad","tag":"Design"},
+    {"id":"14","title":"UX Design Fundamentals","imageUrl":"/stories/academy/academy-phone.jpg","price":"₺1,450","subtitle":"Deniz Kaya","tag":"Design"},
+    {"id":"22","title":"Excel for Small Business Owners","imageUrl":"/stories/academy/academy-graduation.jpg","price":"Free","subtitle":"Omar Farouk","tag":"Business"},
+    {"id":"29","title":"Product Photography with Your Phone","imageUrl":"/stories/academy/academy-breakfast.jpg","price":"₺890","subtitle":"Emre Aydın","tag":"Photography"},
+    {"id":"36","title":"Social Media Marketing That Sells","imageUrl":"/stories/academy/academy-live.jpg","price":"₺1,100","subtitle":"Yasmin Adel","tag":"Business"},
+    {"id":"42","title":"Everyday English Conversation","imageUrl":"/stories/academy/academy-graduation.jpg","price":"₺650","subtitle":"Hannah Clarke","tag":"Languages"},
+    {"id":"49","title":"Python for Data Analysis","imageUrl":"/stories/academy/academy-desk.jpg","price":"₺1,600","subtitle":"Mert Şahin","tag":"Programming"}
+   ]
+  },
+  "lists": {"courses|popular":["6","14","22","29","36","42"],"courses":["6","14","22","29","36","42","49"]},
+  "categories": {
+   "courses": [
+    {"id":"1","name":"Design"},
+    {"id":"2","name":"Business"},
+    {"id":"3","name":"Languages"},
+    {"id":"4","name":"Photography"},
+    {"id":"5","name":"Programming"}
+   ]
+  }
+ },
+ "ar": {
+  "items": {
+   "courses": [
+    {"id":"6","title":"الخط العربي للمبتدئين","imageUrl":"/stories/academy/academy-evening.jpg","price":"₺1,250","subtitle":"ليلى حداد","tag":"التصميم"},
+    {"id":"14","title":"أساسيات تصميم تجربة المستخدم","imageUrl":"/stories/academy/academy-phone.jpg","price":"₺1,450","subtitle":"دنيز كايا","tag":"التصميم"},
+    {"id":"22","title":"إكسل لأصحاب المشاريع الصغيرة","imageUrl":"/stories/academy/academy-graduation.jpg","price":"مجاني","subtitle":"عمر فاروق","tag":"الأعمال"},
+    {"id":"29","title":"تصوير المنتجات بهاتفك","imageUrl":"/stories/academy/academy-breakfast.jpg","price":"₺890","subtitle":"إمره آيدن","tag":"التصوير"},
+    {"id":"36","title":"تسويق عبر وسائل التواصل يحقق المبيعات","imageUrl":"/stories/academy/academy-live.jpg","price":"₺1,100","subtitle":"ياسمين عادل","tag":"الأعمال"},
+    {"id":"42","title":"محادثة إنجليزية يومية","imageUrl":"/stories/academy/academy-graduation.jpg","price":"₺650","subtitle":"هانا كلارك","tag":"اللغات"},
+    {"id":"49","title":"بايثون لتحليل البيانات","imageUrl":"/stories/academy/academy-desk.jpg","price":"₺1,600","subtitle":"ميرت شاهين","tag":"البرمجة"}
+   ]
+  },
+  "lists": {"courses|popular":["6","14","22","29","36","42"],"courses":["6","14","22","29","36","42","49"]},
+  "categories": {
+   "courses": [
+    {"id":"1","name":"التصميم"},
+    {"id":"2","name":"الأعمال"},
+    {"id":"3","name":"اللغات"},
+    {"id":"4","name":"التصوير"},
+    {"id":"5","name":"البرمجة"}
+   ]
+  }
+ },
+ "tr": {
+  "items": {
+   "courses": [
+    {"id":"6","title":"Yeni Başlayanlar İçin Arap Hat Sanatı","imageUrl":"/stories/academy/academy-evening.jpg","price":"₺1,250","subtitle":"Leila Haddad","tag":"Tasarım"},
+    {"id":"14","title":"Kullanıcı Deneyimi Tasarımının Temelleri","imageUrl":"/stories/academy/academy-phone.jpg","price":"₺1,450","subtitle":"Deniz Kaya","tag":"Tasarım"},
+    {"id":"22","title":"Küçük İşletmeler için Excel","imageUrl":"/stories/academy/academy-graduation.jpg","price":"Ücretsiz","subtitle":"Omar Farouk","tag":"İş dünyası"},
+    {"id":"29","title":"Telefonla Ürün Fotoğrafçılığı","imageUrl":"/stories/academy/academy-breakfast.jpg","price":"₺890","subtitle":"Emre Aydın","tag":"Fotoğrafçılık"},
+    {"id":"36","title":"Satış Getiren Sosyal Medya Pazarlaması","imageUrl":"/stories/academy/academy-live.jpg","price":"₺1,100","subtitle":"Yasmin Adel","tag":"İş dünyası"},
+    {"id":"42","title":"Günlük İngilizce Konuşma","imageUrl":"/stories/academy/academy-graduation.jpg","price":"₺650","subtitle":"Hannah Clarke","tag":"Diller"},
+    {"id":"49","title":"Veri Analizi için Python","imageUrl":"/stories/academy/academy-desk.jpg","price":"₺1,600","subtitle":"Mert Şahin","tag":"Programlama"}
+   ]
+  },
+  "lists": {"courses|popular":["6","14","22","29","36","42"],"courses":["6","14","22","29","36","42","49"]},
+  "categories": {
+   "courses": [
+    {"id":"1","name":"Tasarım"},
+    {"id":"2","name":"İş dünyası"},
+    {"id":"3","name":"Diller"},
+    {"id":"4","name":"Fotoğrafçılık"},
+    {"id":"5","name":"Programlama"}
+   ]
+  }
+ }
+}

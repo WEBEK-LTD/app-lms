@@ -4,11 +4,12 @@ import type { Lang } from "@/i18n";
 
 /**
  * 106.13 The words the dashboard's Studio Market parts say
- * (components/studio-market: the cards, prices, countdowns, the plans, the
- * demo and the phones' own words), for the website's /templates. English
- * and Turkish are the dashboard's own; the website is in Modern Standard
- * Arabic, so its Arabic is written here (the dashboard's is Egyptian).
- * Only these keys are sent with the page.
+ * (components/studio-market: the cards, prices, countdowns, the plans and
+ * the demo), for the website's /templates. English and Turkish are the
+ * dashboard's own; the website is in Modern Standard Arabic, so its Arabic
+ * is written here (the dashboard's is Egyptian). Only these keys are sent
+ * with the page. The words inside the phones are the app's
+ * (lib/studio-market/phone-words.ts).
  */
 
 const KEYS = {
@@ -55,7 +56,6 @@ const KEYS = {
   marketDiscounts: ["flashPill", "salePill", "wasPrice", "endsIn", "endsInDays", "saleEnded"],
   // 106.14 The stars on the cards and the designers' pages.
   marketPage: ["stars", "ratingsCount", "designerPage", "someone"],
-  studio: ["price", "addPicture", "addVideo", "send", "search", "days", "hours", "minutes", "seconds", "copyCode"],
   nav: ["languages"],
 } as const;
 
@@ -65,7 +65,6 @@ export interface MarketWords {
   studioMarket: Words<"studioMarket">;
   marketDiscounts: Words<"marketDiscounts">;
   marketPage: Words<"marketPage">;
-  studio: Words<"studio">;
   nav: Words<"nav">;
 }
 /** Every key is one of the dashboard catalog's (a typo or a removed key fails here). */
@@ -128,18 +127,6 @@ const AR: MarketWords = {
     ratingsCount: "{count, plural, =0 {لا توجد تقييمات بعد} one {تقييم واحد} two {تقييمان} few {{count} تقييمات} other {{count} تقييمًا}}",
     designerPage: "صفحة {name}",
     someone: "أحد مستخدمي Yallapp",
-  },
-  studio: {
-    price: "[السعر]",
-    addPicture: "أضف صورة",
-    addVideo: "أضف عنوان الفيديو",
-    send: "إرسال",
-    search: "بحث",
-    days: "يوم",
-    hours: "ساعة",
-    minutes: "دقيقة",
-    seconds: "ثانية",
-    copyCode: "نسخ",
   },
   nav: { languages: "اللغات" },
 };

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Icon } from "@/components/icon";
+import { quickAddOn } from "@/components/studio/quick-add";
 import { MarketPhones } from "@/components/studio-market/phone";
 import { EmptyState, Notice, btn, formatDate, formatDateTime } from "@/components/ui";
 import { MarketHeader } from "@/components/studio-market/header";
@@ -14,12 +15,13 @@ import { getStore } from "@/lib/data";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { loadLayout } from "@/lib/pages/layout";
 import type { LanguageCode, LayoutPage } from "@/lib/pages/types";
-import type { CoverView } from "@/lib/studio-market/catalog";
+import { pageName, phoneScreen, SHARED_CONTENT, type CoverView } from "@/lib/studio-market/catalog";
 import { kindsForEngine } from "@/lib/studio-market/kinds";
+import { phonesFor } from "@/lib/studio-market/phones";
 import { latestNotes } from "@/lib/studio-market/review";
 import { editable, ownProject, stepsDone, type TemplateStep } from "@/lib/studio-market/templates";
+import { screensConfig } from "@/lib/studio/screens";
 import { isStudioProject } from "@/lib/studio/section";
-import { sampleEntries } from "@/lib/studio/sample-entries";
 import { AfterEndForm, DeleteDraft, KindsForm, PlansForm, ProjectForm, ScreensForm, SendForm, StartForm, StepNumber, StepSection, TextsForm, UpdateForm, type ProjectChoice, type ScreenChoice, type StepState } from "./forms";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -27,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 export const dynamic = "force-dynamic";
 
-/** A project's Studio pages as the app draws them, with its look. */
+/** A project's Studio pages as its template's phones will show them: with its look, its screens' looks and the shared samples (295.9). */
 async function projectViews(app: App, now: Date): Promise<{ pages: ScreenChoice[]; languages: string[] }> {
   const record = await loadLayout(await getStore(), app, now);
   const draft = record.draft;
@@ -42,9 +44,17 @@ async function projectViews(app: App, now: Date): Promise<{ pages: ScreenChoice[
     accent: draft.appearance.secondary_color ?? null,
   });
   const lang = draft.languages.default as LanguageCode;
+  const languages = draft.languages.available.filter((l) => l === "en" || l === "ar" || l === "tr");
+  const { screens } = screensConfig(app);
+  const quickAdd = quickAddOn(app.appType, screens?.checkout) ? { quickAdd: true as const } : {};
   return {
-    pages: draft.pages.filter((p) => p.studio).map((p) => ({ slug: p.slug, title: p.title, view: { page: p.studio!, look: look(p), lang, defaultLang: lang } })),
-    languages: draft.languages.available.filter((l) => l === "en" || l === "ar" || l === "tr"),
+    pages: draft.pages.flatMap((p) => {
+      const { studio } = p;
+      if (!studio) return [];
+      const screen = phoneScreen(studio, app.appType, screens, (l) => pageName({ ...p, studio }, l), languages);
+      return [{ slug: p.slug, title: p.title, view: { page: studio, look: look(p), lang, defaultLang: lang, content: SHARED_CONTENT, ...(screen ? { screen } : {}), ...quickAdd } }];
+    }),
+    languages,
   };
 }
 
@@ -168,8 +178,9 @@ export default async function PublishTemplatePage({ searchParams }: PageProps<"/
       ]
     : [];
 
+  const phones = await phonesFor([{ views: choices.map((c) => c.home) }, { views: views?.pages.map((p) => p.view) ?? [], langs: views?.languages }], now);
   return (
-    <MarketPhones pickable={{ items: {}, categories: {}, samples: sampleEntries(now) }}>
+    <MarketPhones phones={phones}>
       {header}
       {params.error === "project" ? <Notice tone="danger" icon="error" role="alert">{t("studioMarket.known.project")}</Notice> : null}
       {template?.status === "in_review" ? <Notice tone="warn" icon="pending">{t("studioMarket.inReviewNotice")}</Notice> : null}

@@ -344,7 +344,7 @@ describe("92.14 where the words are taken from", () => {
   });
 
   it("the parts shared with the admin, which take only a language, have no text that names us", () => {
-    for (const path of ["src/components/analytics-report.tsx", "src/components/build-status.tsx", "src/components/dashboard.tsx", "src/lib/publishing/status-lang.ts", "src/app/studio/editor/canvas-words.ts"]) {
+    for (const path of ["src/components/analytics-report.tsx", "src/components/build-status.tsx", "src/components/dashboard.tsx", "src/lib/publishing/status-lang.ts", "src/lib/studio/canvas-words.ts"]) {
       const keys = keysIn(path);
       expect(keys.length, path).toBeGreaterThan(3);
       for (const key of keys) for (const lang of LANGS) expect(texts(lang, byEmail("Acme")).get(key), `${path} ${key}`).toBe(texts(lang).get(key));

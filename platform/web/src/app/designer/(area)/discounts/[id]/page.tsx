@@ -6,7 +6,6 @@ import type { IconName } from "@/components/icon-names";
 import { ConfirmSubmit } from "@/components/studio-market/confirm";
 import { MarketHeader } from "@/components/studio-market/header";
 import { WasPrice } from "@/components/studio-market/parts";
-import { MarketPhones } from "@/components/studio-market/phone";
 import { Notice } from "@/components/ui";
 import { formatDate as formatIn, formatList } from "@/i18n";
 import { requireClient } from "@/lib/auth/session";
@@ -17,7 +16,6 @@ import { designerZone, templateDiscounts, type DiscountRow } from "@/lib/studio-
 import { bestAutomatic, type DiscountState } from "@/lib/studio-market/discounts";
 import { formatUsd, ltr, offeredPlans } from "@/lib/studio-market/plans";
 import { templateText } from "@/lib/studio-market/templates";
-import { sampleEntries } from "@/lib/studio/sample-entries";
 import { en } from "@/i18n/dashboard/market-discounts";
 import { CopyCode, NewDiscount, type DiscountPlan } from "../forms";
 
@@ -173,7 +171,7 @@ export default async function TemplateDiscountsPage({ params, searchParams }: Pa
   );
 
   return (
-    <MarketPhones pickable={{ items: {}, categories: {}, samples: sampleEntries(now) }}>
+    <>
       <MarketHeader back={{ href: "/designer/discounts", label: t("marketDiscounts.backAll") }} eyebrow={t("marketDiscounts.title")} title={<bdi>{title}</bdi>} lead={t("marketDiscounts.lead")} />
       {done ? (
         <Notice tone="success" icon="check_circle" role="status">
@@ -210,6 +208,6 @@ export default async function TemplateDiscountsPage({ params, searchParams }: Pa
       {section("drop", "sell", t("marketDiscounts.dropsTitle"), t("marketDiscounts.dropsText"))}
       {section("flash", "bolt", t("marketDiscounts.flashTitle2"), t("marketDiscounts.flashText"))}
       {section("coupon", "confirmation_number", t("marketDiscounts.couponsTitle"), t("marketDiscounts.couponsText"))}
-    </MarketPhones>
+    </>
   );
 }

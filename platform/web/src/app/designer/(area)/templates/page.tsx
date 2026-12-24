@@ -18,8 +18,8 @@ import { marketPrice } from "@/lib/studio-market/discounts";
 import { formatUsd } from "@/lib/studio-market/plans";
 import { latestNotes } from "@/lib/studio-market/review";
 import { stepsDone } from "@/lib/studio-market/templates";
+import { phonesFor } from "@/lib/studio-market/phones";
 import { offeredPlans } from "@/lib/studio-market/plans";
-import { sampleEntries } from "@/lib/studio/sample-entries";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await dashboardText()).t("studioMarket.sellerTitle") };
@@ -174,8 +174,9 @@ export default async function DesignerTemplatesPage({ searchParams }: PageProps<
     ["draft", t("studioMarket.tabDrafts"), count("draft")],
   ];
 
+  const phones = await phonesFor([{ views: shown.map((r) => r.cover) }], now);
   return (
-    <MarketPhones pickable={{ items: {}, categories: {}, samples: sampleEntries(now) }}>
+    <MarketPhones phones={phones}>
       {header}
       {params.sent === "1" ? <Notice tone="success" icon="send" role="status">{t("studioMarket.known.sent")}</Notice> : null}
       {params.deleted === "1" ? <Notice tone="success" icon="check_circle" role="status">{t("studioMarket.known.deleted")}</Notice> : null}

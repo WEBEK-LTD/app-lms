@@ -1250,6 +1250,9 @@ const REGULAR = t3("Regular", "عادي", "Normal");
 const LARGE = t3("Large", "كبير", "Büyük");
 const MEDIUM = t3("Medium", "وسط", "Orta");
 
+/** 295.9 The demo's restaurant by its name, not by its place in the demo's list: that order changed, and a koshary shop was called "Sahara Grill" in English. */
+const demoRestaurant = (name: string) => find(DEMO_RESTAURANTS, "name", name);
+
 /** Food delivery from several restaurants: the demo's three and three more, each with a short menu. */
 export const SAMPLE_RESTAURANTS: { currency: CatalogCurrency; cuisines: Record<string, Tri>; restaurants: SampleRestaurant[] } = {
   currency: "EGP",
@@ -1262,10 +1265,10 @@ export const SAMPLE_RESTAURANTS: { currency: CatalogCurrency; cuisines: Record<s
   },
   restaurants: [
     {
-      name: t3(DEMO_RESTAURANTS[0]!.name, "بيت الكشري", "Bayt El Koshary"),
-      description: t3(DEMO_RESTAURANTS[0]!.description, "كشري وساندويتشات كبدة وأرز باللبن، كما تُصنع في البيت.", "Koşari, ciğer sandviçi ve sütlaç; evde yapıldığı gibi."),
+      name: t3(demoRestaurant("Bayt El Koshary").name, "بيت الكشري", "Bayt El Koshary"),
+      description: t3(demoRestaurant("Bayt El Koshary").description, "كشري وساندويتشات كبدة وأرز باللبن، كما تُصنع في البيت.", "Koşari, ciğer sandviçi ve sütlaç; evde yapıldığı gibi."),
       cuisines: ["egyptian", "desserts"],
-      address: t3(DEMO_RESTAURANTS[0]!.address, "14 شارع شريف، وسط القاهرة", "Şerif Caddesi 14, Kahire Merkez"),
+      address: t3(demoRestaurant("Bayt El Koshary").address, "14 شارع شريف، وسط القاهرة", "Şerif Caddesi 14, Kahire Merkez"),
       prepMinutes: 15,
       minOrderCents: 50_00,
       logo: "dish-soup",
@@ -1289,10 +1292,10 @@ export const SAMPLE_RESTAURANTS: { currency: CatalogCurrency; cuisines: Record<s
       ],
     },
     {
-      name: t3(DEMO_RESTAURANTS[1]!.name, "مشويات الصحراء", "Sahara Grill"),
-      description: t3(DEMO_RESTAURANTS[1]!.description, "كفتة ودجاج ومشويات مشكلة على الفحم، مع السلطات والطحينة.", "Közde köfte, tavuk ve karışık ızgara; salatalar ve tahinle."),
+      name: t3(demoRestaurant("Sahara Grill").name, "مشويات الصحراء", "Sahara Grill"),
+      description: t3(demoRestaurant("Sahara Grill").description, "كفتة ودجاج ومشويات مشكلة على الفحم، مع السلطات والطحينة.", "Közde köfte, tavuk ve karışık ızgara; salatalar ve tahinle."),
       cuisines: ["grill"],
-      address: t3(DEMO_RESTAURANTS[1]!.address, "52 شارع مصدق، الدقي", "Mosaddak Caddesi 52, Dokki"),
+      address: t3(demoRestaurant("Sahara Grill").address, "52 شارع مصدق، الدقي", "Mosaddak Caddesi 52, Dokki"),
       prepMinutes: 25,
       minOrderCents: 100_00,
       logo: "dish-burger",
@@ -1321,10 +1324,10 @@ export const SAMPLE_RESTAURANTS: { currency: CatalogCurrency; cuisines: Record<s
       ],
     },
     {
-      name: t3(DEMO_RESTAURANTS[2]!.name, "فورنو الزمالك", "Forno Zamalek"),
-      description: t3(DEMO_RESTAURANTS[2]!.description, "بيتزا في فرن الحجر وفطير وقطعة من شيء حلو.", "Taş fırında pizza, fatayer ve tatlı bir şeyler."),
+      name: t3(demoRestaurant("Forno Zamalek").name, "فورنو الزمالك", "Forno Zamalek"),
+      description: t3(demoRestaurant("Forno Zamalek").description, "بيتزا في فرن الحجر وفطير وقطعة من شيء حلو.", "Taş fırında pizza, fatayer ve tatlı bir şeyler."),
       cuisines: ["pizza", "desserts"],
-      address: t3(DEMO_RESTAURANTS[2]!.address, "9 شارع البرازيل، الزمالك", "Brezilya Caddesi 9, Zamalek"),
+      address: t3(demoRestaurant("Forno Zamalek").address, "9 شارع البرازيل، الزمالك", "Brezilya Caddesi 9, Zamalek"),
       prepMinutes: 20,
       minOrderCents: 80_00,
       logo: "dish-cheesecake",

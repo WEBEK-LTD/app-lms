@@ -115,7 +115,7 @@ export function GiftCheckout(props: GiftCheckoutProps) {
     </div>
   );
   const chip = (label: string, on: boolean, icon?: string, off = false, extra?: string | null) => (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 6, height: 36, padding: "0 13px", borderRadius: 18, fontSize: 13, fontWeight: 700, whiteSpace: "nowrap", background: on ? tone : "transparent", color: on ? onTone : off ? alpha(ink, 0.35) : ink, border: `1px solid ${on ? tone : line}`, textDecoration: off ? "line-through" : undefined }}>
+    <span key={label} style={{ display: "inline-flex", alignItems: "center", gap: 6, height: 36, padding: "0 13px", borderRadius: 18, fontSize: 13, fontWeight: 700, whiteSpace: "nowrap", background: on ? tone : "transparent", color: on ? onTone : off ? alpha(ink, 0.35) : ink, border: `1px solid ${on ? tone : line}`, textDecoration: off ? "line-through" : undefined }}>
       {icon ? <Icon name={icon} size={15} color={on ? onTone : off ? alpha(ink, 0.35) : tone} /> : null}
       {label}
       {extra ? <span style={{ fontSize: 11.5, opacity: 0.75 }}>{extra}</span> : null}

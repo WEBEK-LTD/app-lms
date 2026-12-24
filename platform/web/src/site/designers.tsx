@@ -71,7 +71,7 @@ export async function DesignerPublicPage({ lang, slug }: { lang: Lang; slug: str
           )}
         />
         <JsonLdScript data={designerProfileLd(base, lang, page)} />
-        <MarketWrap lang={lang} now={now}>
+        <MarketWrap lang={lang} now={now} params={params}>
           <div className="mk mk-bare pb-14 md:pb-24" data-designer-page={designer.slug}>
             {doc ? <SiteSections doc={doc} lang={lang} page="designers" params={params} /> : <BuiltInProductSections page="designers" lang={lang} params={params} types={inside} />}
           </div>

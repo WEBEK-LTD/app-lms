@@ -1,0 +1,32 @@
+{
+ "en": {
+  "items": {
+   "delivery_services": [
+    {"id":"1","title":"Same day","subtitle":"2 to 4 hours","imageUrl":"/design-pictures/art-service-sameday.png"},
+    {"id":"2","title":"Express","subtitle":"Within the hour","imageUrl":"/design-pictures/art-service-express.png","badge":"+E£45"},
+    {"id":"3","title":"Documents","subtitle":"Within 4 hours","imageUrl":"/design-pictures/art-service-documents.png","badge":"+E£15"}
+   ]
+  },
+  "lists": {"delivery_services":["1","2","3"]}
+ },
+ "ar": {
+  "items": {
+   "delivery_services": [
+    {"id":"1","title":"في اليوم نفسه","subtitle":"من ساعتين إلى 4 ساعات","imageUrl":"/design-pictures/art-service-sameday.png"},
+    {"id":"2","title":"سريع","subtitle":"خلال ساعة","imageUrl":"/design-pictures/art-service-express.png","badge":"+E£45"},
+    {"id":"3","title":"مستندات","subtitle":"خلال 4 ساعات","imageUrl":"/design-pictures/art-service-documents.png","badge":"+E£15"}
+   ]
+  },
+  "lists": {"delivery_services":["1","2","3"]}
+ },
+ "tr": {
+  "items": {
+   "delivery_services": [
+    {"id":"1","title":"Aynı gün","subtitle":"2 ila 4 saat","imageUrl":"/design-pictures/art-service-sameday.png"},
+    {"id":"2","title":"Ekspres","subtitle":"Bir saat içinde","imageUrl":"/design-pictures/art-service-express.png","badge":"+E£45"},
+    {"id":"3","title":"Evrak","subtitle":"4 saat içinde","imageUrl":"/design-pictures/art-service-documents.png","badge":"+E£15"}
+   ]
+  },
+  "lists": {"delivery_services":["1","2","3"]}
+ }
+}
