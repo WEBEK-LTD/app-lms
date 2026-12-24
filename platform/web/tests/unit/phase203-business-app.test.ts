@@ -8,6 +8,7 @@ import { STORES } from "@/lib/brands";
 import { BusinessAppSection } from "@/site/business-app";
 import { LANGS, messagesFor } from "@/i18n";
 import { dashboardTextFor } from "@/lib/dashboard-words";
+import { GET } from "@/app/business/route";
 
 const read = (file: string) => readFileSync(new URL(`../../${file}`, import.meta.url), "utf8");
 
@@ -56,6 +57,28 @@ describe("203 Yallapp Business on the App Store and Google Play", () => {
       expect(read(file), file).not.toContain("apps.apple.com");
       expect(read(file), file).not.toContain("play.google.com");
     }
+  });
+
+  it("203.5 opens the phone's own store from one address, /business, and the home page's section elsewhere", () => {
+    const go = (headers: Record<string, string>) => GET(new Request("https://yallapp.com.tr/business", { headers }));
+    const iphone = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
+    const android = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36";
+    const computer = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36";
+    const to = (headers: Record<string, string>) => go(headers).headers.get("location");
+    expect(to({ "user-agent": iphone })).toBe(BUSINESS_APP_STORE_URL);
+    expect(to({ "user-agent": iphone.replace("iPhone;", "iPad;") })).toBe(BUSINESS_APP_STORE_URL);
+    expect(to({ "user-agent": android })).toBe(BUSINESS_APP_PLAY_URL);
+    // A link opened inside another app (Facebook, Instagram) still says the phone.
+    expect(to({ "user-agent": `${iphone} [FBAN/FBIOS;FBAV/480.0]` })).toBe(BUSINESS_APP_STORE_URL);
+    // A computer, a preview WhatsApp draws, no User-Agent: both buttons, in the visitor's language.
+    expect(to({ "user-agent": computer })).toMatch(/^https?:\/\/[^/]+\/#business-app-title$/);
+    expect(to({ "user-agent": computer, "accept-language": "ar-EG,ar;q=0.9,en;q=0.8" })).toMatch(/\/ar#business-app-title$/);
+    expect(to({ "user-agent": computer, "accept-language": "ar-EG", cookie: "a=1; yallapp_lang=tr" })).toMatch(/\/tr#business-app-title$/);
+    expect(to({ "user-agent": "WhatsApp/2.24.1 A" })).toMatch(/\/#business-app-title$/);
+    expect(to({})).toMatch(/\/#business-app-title$/);
+    // Never kept: the next visitor may have the other phone.
+    const answer = go({ "user-agent": iphone });
+    expect([answer.status, answer.headers.get("cache-control"), answer.headers.get("vary")]).toEqual([302, "no-store", "User-Agent"]);
   });
 
   it("words the dashboard's links in each language", () => {
