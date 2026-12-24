@@ -1,8 +1,8 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, test, type Browser, type Page } from "@playwright/test";
-import { E2E } from "../../playwright.config";
 import { ar as setupAr, en as setupEn, tr as setupTr } from "../../src/i18n/dashboard/setup";
+import { E2E } from "../../playwright.config";
 
 /**
  * 92 Agencies: our team makes an account an agency; its owner adds a client
