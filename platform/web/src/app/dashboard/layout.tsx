@@ -11,6 +11,7 @@ import { DashboardLanguage } from "@/components/dashboard-language";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { SignOutButton } from "@/components/sign-out";
 import { MovedAppNotice } from "@/components/moved-app";
+import { OurPagesProvider } from "@/components/our-pages";
 import { ShopPauseNotice } from "@/components/shop-pause";
 import { WorkingInAccount } from "@/components/working-in-account";
 import { WorkingAsAgency } from "@/components/working-as-agency";
@@ -22,12 +23,11 @@ import { dashboardMessages, knownEnglish } from "@/i18n/dashboard";
 import { appLabel, licensePageName, MAX_APPS_PER_CLIENT } from "@/lib/app/label";
 import { appTypeName, contentNavOf, kindOf, usersLabelOf } from "@/lib/app/kinds";
 import { chatSessionKind } from "@/lib/chat/access";
-import { contextCan, getClientContext, requireClient } from "@/lib/auth/session";
-import { clientBrand } from "@/lib/agencies/brand";
+import { contextCan, requireClient } from "@/lib/auth/session";
+import { currentBrand, supportContact } from "@/lib/agencies/current";
 import { needsYallappSignIn, storeBillingSource } from "@/lib/store-billing/access";
 import { pathPermission } from "@/lib/team/permissions";
 import type { DashKey } from "@/i18n/dashboard";
-import { getVisitorContact } from "@/lib/contact";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { studioAccountPathFor, studioPathFor } from "@/lib/studio/section";
@@ -44,13 +44,11 @@ import { bellData, readerOf } from "@/lib/updates-view";
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await dashboardText();
   // 92.8 A white-labelled agency's client: its agency's name on the tab.
-  const context = await getClientContext();
-  const brand = context ? await clientBrand(await getStore(), context.client) : null;
+  const brand = await currentBrand();
   return { title: { default: t("nav.title"), template: `%s · ${brand?.name ?? "Yallapp"}` }, robots: { index: false } };
 }
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const contact = await getVisitorContact();
   const context = await requireClient();
   const { user, member, app, client, licenses, state, businesses } = context;
   // 103R A Yallapp Studio project lives in Studio: its pages open there (the same page in Studio's frame).
@@ -61,7 +59,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     if (target) redirect(target);
   }
   // 92.8 White label: the agency's logo or name, and its help, instead of Yallapp's.
-  const brand = await clientBrand(await getStore(), client);
+  const [brand, support] = await Promise.all([currentBrand(), supportContact()]);
   // 103R The regular apps only: Studio projects have their own home.
   const apps = context.apps.filter((a) => a.section !== "studio");
   // 60 The person signed in: a team member shows as themselves.
@@ -195,7 +193,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         { href: "/dashboard/phones", label: t("owner.nav"), icon: "smartphone" },
         // 66 Who is signed in, and deleting the Yallapp account.
         { href: "/dashboard/account", label: t("account.nav"), icon: "account_circle" },
-        { href: brand?.supportUrl ?? contact.whatsappUrl, label: t("nav.support"), icon: "support_agent", external: true },
+        { href: support.url, label: t("nav.support"), icon: "support_agent", external: true },
       ],
     },
   ];
@@ -210,6 +208,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     <DashboardI18n lang={lang} messages={dashboardMessages(lang)} knownEnglish={lang === "en" ? {} : knownEnglish()}>
       {/* 175 Studio's samples (the gift checkout's) in the shop's currency, places and today. */}
       <ShopSampleProvider value={shopSampleOf(context.app, context.client, await currentRates(await getStore()), now)}>
+      <OurPagesProvider whiteLabel={brand !== null}>
       <DocumentLang lang={lang} />
       {/* 73 Light or dark like the website (globals.css). */}
       <div lang={lang} dir={dir} data-site-theme="" className="flex min-h-screen flex-col bg-ivory md:flex-row">
@@ -287,8 +286,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
           </header>
           <main id="main" tabIndex={-1} className="min-w-0 flex-1 px-4 pt-6 pb-16 outline-none sm:px-8 sm:pt-8 lg:px-10">
             <div className="mx-auto flex max-w-[1120px] flex-col gap-6">
-              {/* 93.2 Help with this page. */}
-              <PageHelp links={helpLinks(lang)} label={t("nav.pageHelp")} />
+              {/* 93.2 Help with this page: our guide on it, 92.14 or the client's agency under white label. */}
+              <PageHelp help={brand ? { ask: support.url } : { links: helpLinks(lang) }} label={t("nav.pageHelp")} />
               {/* 132.110 Our team in a client's account: whose it is, and the way back. */}
               <WorkingInAccount context={context} text={text} />
               {/* 92.3 An agency's person in a client's account: for whom, and the way back. */}
@@ -302,6 +301,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
           </main>
         </div>
       </div>
+      </OurPagesProvider>
       </ShopSampleProvider>
     </DashboardI18n>
   );

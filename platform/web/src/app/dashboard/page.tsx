@@ -14,8 +14,9 @@ import { richText } from "@/i18n/rich";
 import { kindOf, wordsOf } from "@/lib/app/kinds";
 import { siteMatch, siteRunsLine } from "@/lib/app/site-match";
 import { SETUP_STEPS, STEP_LABEL, nextStep, stepStatus, type SetupStep } from "@/lib/app/setup";
-import { contextCan, getClientContext, requireClient, type ClientContext } from "@/lib/auth/session";
-import { clientBrand } from "@/lib/agencies/brand";
+import { contextCan, requireClient, type ClientContext } from "@/lib/auth/session";
+import { currentBrand, supportContact } from "@/lib/agencies/current";
+import { askWords, type SupportContact } from "@/lib/agencies/support";
 import { AppDeletedNotice } from "@/components/app-deletion";
 import { contentNavOf } from "@/lib/app/kinds";
 import { pathPermission } from "@/lib/team/permissions";
@@ -31,7 +32,6 @@ import { currentPlanId, scheduledPlan } from "@/lib/billing/plan-change";
 import { planRunsUntil, renewsItself } from "@/lib/billing/renewal-rows";
 import { effectivePlans } from "@/lib/entitlements";
 import { getPlans } from "@/lib/settings/platform";
-import { getVisitorContact } from "@/lib/contact";
 import { AnnouncementBanner } from "@/components/announcements";
 import { appLabel, licensePageName, usesPlugin } from "@/lib/app/label";
 import { isInProgress, statusExplanation } from "@/lib/builds/view";
@@ -54,8 +54,7 @@ import { hasYallaWithoutApp } from "@/lib/yalla/access";
 export async function generateMetadata(): Promise<Metadata> {
   const title = (await dashboardText()).t("overview.title");
   // 92.8 The layout's title template reaches the pages under it, not this one beside it: a white-labelled agency's client sees its name here too.
-  const context = await getClientContext();
-  const brand = context ? await clientBrand(await getStore(), context.client) : null;
+  const brand = await currentBrand();
   return { title: brand ? { absolute: `${title} · ${brand.name}` } : title };
 }
 
@@ -192,7 +191,7 @@ function stepHref(step: SetupStep): string {
 }
 
 /** The shortcuts that fit the app: its content, its users, its files and help. */
-function shortcuts(app: App, whatsappUrl: string, { t }: DashboardText): { href: string; icon: IconName; title: string; text: string; external?: boolean }[] {
+function shortcuts(app: App, support: SupportContact, { t, lang }: DashboardText): { href: string; icon: IconName; title: string; text: string; external?: boolean }[] {
   const content: Record<string, { href: string; icon: IconName; title: string; text: string }> = {
     catalog: { href: "/dashboard/catalog/new", icon: "inventory_2", title: t("overview.addProduct"), text: t("overview.addProductText") },
     courses: { href: "/dashboard/courses", icon: "school", title: t("overview.addCourse"), text: t("overview.addCourseText") },
@@ -204,7 +203,7 @@ function shortcuts(app: App, whatsappUrl: string, { t }: DashboardText): { href:
     ...(app.connector && content[app.connector.kind] ? [content[app.connector.kind]!] : []),
     ...(app.backend === "hosted" ? [{ href: "/dashboard/notifications", icon: "notifications" as const, title: t("overview.sendNotification"), text: t("overview.sendNotificationText") }] : []),
     { href: "/dashboard/builds", icon: "download", title: t("overview.getFiles"), text: t("overview.getFilesText") },
-    { href: whatsappUrl, icon: "support_agent", title: t("overview.getHelp"), text: t("overview.getHelpText"), external: true },
+    { href: support.url, icon: "support_agent", title: t("overview.getHelp"), text: askWords(support, lang, t("overview.getHelpText")), external: true },
   ];
 }
 
@@ -258,7 +257,6 @@ async function MemberOverview({ context, denied }: { context: ClientContext; den
 }
 
 export default async function OverviewPage({ searchParams }: PageProps<"/dashboard">) {
-  const contact = await getVisitorContact();
   const context = await requireClient("dashboard");
   const { user, app, license, state } = context;
   // 60 A page their role doesn't have sent them here.
@@ -274,6 +272,8 @@ export default async function OverviewPage({ searchParams }: PageProps<"/dashboa
   const canBilling = contextCan(context, "billing");
   const text = await dashboardText();
   const { t, k, lang, date, num } = text;
+  // 92.14 Whom this client asks: our team, or its white-labelled agency.
+  const support = await supportContact();
   const store = await getStore();
   const plans = plansIn(text.lang, await getPlans(store));
   const now = new Date();
@@ -360,7 +360,7 @@ export default async function OverviewPage({ searchParams }: PageProps<"/dashboa
   const links = {
     license: (chunk: string) => <Link href="/dashboard/license">{chunk}</Link>,
     renew: (chunk: string) => <Link href="/dashboard/license#renew">{chunk}</Link>,
-    whatsapp: (chunk: string) => <a href={contact.whatsappUrl}>{chunk}</a>,
+    whatsapp: (chunk: string) => <a href={support.url}>{chunk}</a>,
     link: (chunk: string) => <Link href="/dashboard/payments">{chunk}</Link>,
   };
 
@@ -694,7 +694,7 @@ export default async function OverviewPage({ searchParams }: PageProps<"/dashboa
           {t("overview.shortcuts")}
         </h2>
         <div className="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))]">
-          {shortcuts(app, contact.whatsappUrl, text).map((s) => (
+          {shortcuts(app, support, text).map((s) => (
             <LinkCard key={s.href} {...s} />
           ))}
         </div>
