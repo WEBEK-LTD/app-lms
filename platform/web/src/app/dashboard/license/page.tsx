@@ -19,11 +19,11 @@ import { encryptionKey } from "@/lib/env";
 import { latestRelease, yallaLmsCode } from "@/lib/license/service";
 import { ACCOUNT_STATE_LABEL } from "@/lib/license/status";
 import { cleanLimitDefs, comparePlans, hasFeature, isPlan, lifetimeNoteOf, lowestPlanWith, planFeaturesFor, planName, planOffered, planPrice, plansInOrder, plansOfFamily, STUDIO_ONLY_FEATURES, type Plan, type PlanInfo } from "@/lib/plans";
-import { isLifetimeEnd, isPeriodKey, paymentMonthsOf, periodOfMonths, periodUnit, type PeriodKey } from "@/lib/billing/periods";
-import { packOffers, renewablePacks, renewalLabel } from "@/lib/media/packs";
+import { isLifetimeEnd, isPeriodKey, nextCharge, paymentMonthsOf, periodOfMonths, periodUnit, type PeriodKey } from "@/lib/billing/periods";
+import { packOffers, renewablePacks } from "@/lib/media/packs";
 import { cardPlanOptions } from "@/lib/billing/card-plans";
 import { chooserPeriods, chooserPrices, chooserWay, planLines } from "@/lib/billing/plan-choices";
-import { currentPlanId, lifetimeLocked, paidPeriods, planChangeFor, planPaymentRefusal, scheduledIsPaid, scheduledPlan } from "@/lib/billing/plan-change";
+import { currentPlanId, lifetimeLocked, paidPeriods, planChangeFor, planPaymentRefusal, scheduledIsPaid, scheduledPlan, type PlanChange } from "@/lib/billing/plan-change";
 import { appPlan, effectivePlans } from "@/lib/entitlements";
 import { getSwitches } from "@/lib/switches";
 import { PlanChooser, type ChooserPlan, type ChooserWay } from "@/components/plan-chooser";
@@ -154,8 +154,8 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   // 133 For each period the plan offers (a lifetime one is "for life"). 291.12 The same numbers as the payment gives: the days
   // left at the price they were paid, and what a renewal on its own adds.
   const history = state === "active" && gateways.length && !locked && !viaAgency ? await paidPeriods(store, client.id, app?.id ?? null) : [];
-  const noteFor = (info: PlanInfo, months: number, provider: PaymentAccount["provider"]) => {
-    const change = planChangeFor(license, info, months, plans, now, { renews: renewsBy(provider, months), history });
+  const changeFor = (info: PlanInfo, months: number, renews: boolean) => planChangeFor(license, info, months, plans, now, { renews, history });
+  const noteOf = (change: PlanChange, months: number) => {
     const forLife = isLifetimeEnd(change.activeUntil);
     const until = date(change.activeUntil);
     if (change.kind === "upgrade") {
@@ -180,15 +180,34 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   const offers = packs.length ? packOffers((await platformSetting(store, "storagePacks"))?.value) : [];
   // 133 Each period but lifetime: a pack runs month by month.
   const storageWith = (provider: PaymentAccount["provider"], period: PeriodKey) => {
-    const renewal = packs.length && period !== "lifetime" ? renewablePacks(packs, offers, { provider, view, months: paymentMonthsOf(period), now }) : null;
-    return renewal ? k(renewalLabel(renewal)) : null;
+    return packs.length && period !== "lifetime" ? renewablePacks(packs, offers, { provider, view, months: paymentMonthsOf(period), now }) : null;
   };
-  // 291.3 Each way to pay, with what it does and charges for each plan's period (dollars with Stripe and PayPal, pounds with Kashier), 291.4 and the periods it renews.
+  // 298 A plan that renews on its own isn't moved to a shorter period while it's paid for longer than that: every charge of it would come
+  // on top of time paid already. It's chosen once what's paid ends.
+  const paidUntil = planRenews && ownPlanRow ? planRunsUntil(license, currentId, now) : null;
+  const waitFor = (id: Plan, period: PeriodKey) => {
+    const months = paymentMonthsOf(period);
+    const shorter = id === currentId && planSubscription !== null && months > 0 && months < planSubscription.months;
+    return paidUntil && shorter && nextCharge(months, paidUntil, now).ahead ? t("license.shorterLater", { date: date(paidUntil), unit: k(periodUnit(period)) }) : null;
+  };
+  // 291.3 Each way to pay, with what it does and charges for each plan's period (dollars with Stripe and PayPal, pounds with Kashier), 298 and its next charge.
   const ways: ChooserWay[] = gateways
     .map((account) =>
       chooserWay(account.provider, payableWith(account), text, {
-        noteFor: (id, months) => noteFor(plans[id], months, account.provider),
-        storageFor: (period) => storageWith(account.provider, period),
+        plans,
+        view,
+        now,
+        appOffer: (id, period) => {
+          const months = paymentMonthsOf(period);
+          const change = changeFor(plans[id], months, renewsBy(account.provider, months));
+          return {
+            note: noteOf(change, months),
+            noteOnce: noteOf(changeFor(plans[id], months, false), months),
+            until: change.activeUntil,
+            storage: storageWith(account.provider, period),
+            wait: waitFor(id, period),
+          };
+        },
       }),
     )
     .filter((w) => Object.keys(w.offers).length);
@@ -546,6 +565,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
           start={cardsPeriod}
           ways={ways}
           chosen={asked}
+          subscribed={standing.kind === "renews" || standing.kind === "failed"}
           initialCoupon={couponFromLink}
           about={siteWords.currencyAbout}
           currency={<CurrencyNote lang={lang} />}
@@ -612,7 +632,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
                   ) : (
                     <>
                       {renews.kind === "failed" ? <PayRenewal payUrl={renews.payUrl} path={renewalPayPath(app, s, { plans: payable, viaAgency: Boolean(viaAgency) })} supportUrl={support.url} t={t} /> : null}
-                      <SubscriptionActions subscription={s} item={subscriptionItem.get(s.id) ?? ""} until={until} staff={Boolean(staff)} t={t} date={date} />
+                      <SubscriptionActions subscription={s} item={subscriptionItem.get(s.id) ?? ""} until={until} back={back.has(s.id)} staff={Boolean(staff)} t={t} date={date} />
                     </>
                   )
                 }

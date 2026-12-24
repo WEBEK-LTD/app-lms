@@ -262,7 +262,7 @@ Fiyatlar ABD dolarıdır. Günün kuruyla başka bir para biriminde yaklaşık f
 
 ## Kuponlar
 
-Bir kupon kodunuz mu var? Planların altındaki **Kupon kodunuz var mı?** bölümünü açın, kodu girin ve **Uygula**'yı seçin. Planlar siz ödemeden önce yeni fiyatlarını gösterir. Bir kupon bazı planlarla, tarihlerle veya ilk ödemeyle sınırlı olabilir. Kupon ilk ödemeyi düşürür. Plan kendiliğinden yenileniyorsa, siz ödemeden önce planın altında gösterilen tam fiyatıyla yenilenir.
+Bir kupon kodunuz mu var? Planların altındaki **Kupon kodunuz var mı?** bölümünü açın, kodu girin ve **Uygula**'yı seçin. Planlar siz ödemeden önce yeni fiyatlarını gösterir. Bir kupon bazı planlarla, tarihlerle veya ilk ödemeyle sınırlı olabilir. Kupon ilk ödemeyi düşürür. Plan kendiliğinden yenileniyorsa tam fiyatıyla yenilenir: plan, bu fiyatı ve gününü siz ödemeden önce gösterir.
 
 ## Yenilemeler
 
@@ -274,7 +274,7 @@ Kartla ödenen bir plan, siz iptal edene kadar her dönemin sonunda (1, 6, 12, 2
 
 ## Erken ödeme
 
-Bir ödeme, süresini mevcut planınızın sonuna ekler; böylece erken yenilediğinizde hiçbir gün kaybolmaz. O plan kendiliğinden yenileniyorsa ödemeniz yenilemesinin yerini alır ve hiçbir şey iki kez tahsil edilmez. Plan yenilenmezse lisansınız etkin olmaktan çıkar ve yeni derlemeler durur.
+Bir ödeme, süresini mevcut planınızın sonuna ekler; böylece erken yenilediğinizde hiçbir gün kaybolmaz. O plan kendiliğinden yenileniyorsa ödemeniz yenilemesinin yerini alır ve hiçbir şey iki kez tahsil edilmez. Bir sonraki tahsilat, planınızda hâlâ süre olsa bile, ödeme yaptığınız günden bir dönem sonra gelir: plan, gününü ve tutarını siz ödemeden önce gösterir. Plan yenilenmezse lisansınız etkin olmaktan çıkar ve yeni derlemeler durur.
 
 ## İadeler
 

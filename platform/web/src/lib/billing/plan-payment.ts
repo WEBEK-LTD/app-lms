@@ -12,7 +12,7 @@ import { paymentMonthsOf, periodLabel, type PeriodKey } from "./periods";
 import { applyPaidAddon } from "../addons/payment";
 import type { AppAddon } from "../addons/types";
 import { getPlans } from "../settings/platform";
-import { couponClaimLimits, CouponUsedUpError, redemptionOf, type CouponCheck } from "./coupons";
+import { couponClaimLimits, CouponUsedUpError, PENDING_HOLD_MS, redemptionOf, type CouponCheck } from "./coupons";
 import { BUNDLE_ONE_USE_ERROR } from "../occasions";
 import { currentPlanId, paidPeriods, planChangeFor, type PlanChange } from "./plan-change";
 import type { StorageRenewal } from "../media/packs";
@@ -192,6 +192,8 @@ export async function startPlanPayment(
       webhookUrl,
       iyzico: { conversationId: `plan-${payment.id}`, basketId: payment.id, shipping: false },
       recurring,
+      // 298 A coupon's use is held for an hour: its page can't be paid after that, when the coupon may be on another one.
+      pageExpiresAt: coupon ? new Date(deps.now.getTime() + PENDING_HOLD_MS) : null,
     },
     { fetcher: deps.fetcher, urls: deps.urls },
   );
@@ -281,6 +283,7 @@ function confirmPlanPayment(deps: CompleteDeps) {
       currency: payment.currency,
       providerRef: deps.providerRef ?? payment.providerRef ?? null,
       ...(deps.iyzicoToken ? { iyzico: { token: deps.iyzicoToken, conversationId: `plan-${payment.id}`, basketId: payment.id } } : {}),
+      between: { from: new Date(payment.createdAt.getTime() - 86_400_000), to: deps.now },
     },
     { fetcher: deps.fetcher, urls: deps.urls },
   );

@@ -12,15 +12,15 @@ import { kit } from "./studio-page/classes";
  * once, saying what is kept and until when, whether it can be brought back,
  * and nothing else (no reasons to fill in, nobody to write to).
  */
-export function CancelSubscription({ id, item, until, back, className = `${kit.ghost} h-10` }: {
+export function CancelSubscription({ id, item, until, after, className = `${kit.ghost} h-10` }: {
   /** Our subscription's ID. */
   id: string;
   /** What is cancelled: "The Pro plan", an add-on's name. */
   item: string;
   /** Until when it keeps working; null when nothing of it is left. */
   until: string | null;
-  /** Until when it can be brought back (Stripe); null when it has to be paid again (PayPal). */
-  back: string | null;
+  /** What comes after it: until when it can be brought back, or that it's paid for again to go on. */
+  after: string;
   className?: string;
 }) {
   const t = useDashT();
@@ -51,7 +51,7 @@ export function CancelSubscription({ id, item, until, back, className = `${kit.g
                 {t("license.cancelTitle")}
               </h2>
               <p className="m-0 text-sm leading-relaxed text-(--sp-ink-2)">{until ? t("license.cancelText", { item, date: until }) : t("license.cancelTextNow", { item })}</p>
-              <p className="m-0 text-sm leading-relaxed text-(--sp-muted)">{back ? t("license.cancelBack", { date: back }) : t("license.cancelAnew")}</p>
+              <p className="m-0 text-sm leading-relaxed text-(--sp-muted)">{after}</p>
             </div>
           </div>
           <div className="flex flex-col gap-2 sm:flex-row-reverse">

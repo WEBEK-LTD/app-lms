@@ -68,10 +68,20 @@ export interface ChooserPlan {
 export interface ChooserOffer {
   /** The charge line when the charge isn't in the currency shown. */
   charge: string | null;
-  /** 13.3 What it does to the app's current plan: "Upgrade: starts today, …". */
+  /** 13.3 What it does to the app's current plan: "Upgrade: starts today, …"; 298 `noteOnce` when a coupon takes the whole price. */
   note: string | null;
+  noteOnce: string | null;
   /** 51 The app's storage packs a renewal can include, with their price. */
   storage: string | null;
+  /**
+   * 298 The gateway's next charge for it: its day, the full price (the
+   * coupon's is for the period paid now), alone and with the storage packs
+   * ticked. `ahead`: it comes while the time already paid still runs. Null
+   * when nothing is charged after this period.
+   */
+  again: { on: string; ahead: boolean; price: ChooserMoney; withStorage: ChooserMoney | null } | null;
+  /** 298 In the button's place: why this period isn't sold now. */
+  wait: string | null;
 }
 
 /** 291.3 A way to pay the team turned on: its page is where the button leads. */
@@ -83,8 +93,6 @@ export interface ChooserWay {
   provider: string;
   /** Only a gateway that asks for them (iyzico) needs the city and the billing address first. */
   needsAddress: boolean;
-  /** 291.4 The periods it renews on its own. */
-  renews: PeriodKey[];
   /** By "plan:period": what it can charge. */
   offers: Record<string, ChooserOffer>;
 }
@@ -131,6 +139,7 @@ export function PlanChooser({
   start,
   ways,
   chosen,
+  subscribed = false,
   initialCoupon = null,
   about,
   currency,
@@ -152,6 +161,8 @@ export function PlanChooser({
   ways: ChooserWay[];
   /** A plan asked for by the link that opened the page. */
   chosen: Plan | null;
+  /** 298 Stripe or PayPal renews the app's plan now: whatever is paid here takes that renewal's place. */
+  subscribed?: boolean;
   /** 253 A code from the link (an occasion's "Get the offer"): filled in and applied at once, checked on the server like a typed one. */
   initialCoupon?: string | null;
   /** "about", before an amount in another currency. */
@@ -365,14 +376,19 @@ export function PlanChooser({
           // 298 What renews this plan already, for the period and the way to pay chosen: nothing to pay, unless a coupon lowers its next period.
           const same = Boolean(plan.own && price && plan.own.period === price.key && (!way || plan.own.way === way.id));
           const own = same && !lowered ? plan.own : null;
-          const free = Boolean(lowered?.free);
+          // 51 The storage packs ticked are paid with it: a coupon for the whole plan still leads to the payment page then.
+          const packs = Boolean(offer?.storage && storage);
+          const covered = Boolean(lowered?.free);
+          const free = covered && !packs;
           const forLife = price?.key === "lifetime";
           // A lower plan waits for the end of the period, unless it's bought for life.
           const waits = plan.action === "atEnd" && !(forLife && offer);
           // 52 The charge line, with the coupon's when one is applied.
-          const charge = free ? null : lowered ? lowered.charge : (offer?.charge ?? null);
-          // 291.4 298 With a coupon too: its price is the first period's, and the full one is charged after it.
-          const renews = Boolean(way && price && way.renews.includes(price.key));
+          const charge = covered ? null : lowered ? lowered.charge : (offer?.charge ?? null);
+          const note = covered ? offer?.noteOnce : offer?.note;
+          // 291.4 298 What follows this period, said before paying: the next charge and its day, or that nothing renews it (and that a subscription running now stops).
+          const again = covered ? null : (offer?.again ?? null);
+          const paidOnce = [t(free ? "license.couponCovers" : covered ? "license.couponPlanOnly" : "license.onceShort"), subscribed ? t("license.takesPlace") : ""].join(" ").trim();
           const label = forLife ? plan.lifetimeLabel : plan.own && price && !same ? t("license.switchTo", { what: plan.own.period === price.key ? (way?.provider ?? "") : t(PERIOD_LABEL[price.key]) }) : plan.label;
           return (
             <li
@@ -464,6 +480,11 @@ export function PlanChooser({
                       {t("license.switchAtEnd")}
                     </SubmitButton>
                   </form>
+                ) : offer?.wait ? (
+                  <p className="m-0 flex items-start gap-2 text-[13px] leading-snug font-semibold text-ink-3" data-plan-wait="">
+                    <Icon name="event_available" size={17} className="mt-px flex-none text-ember" />
+                    <span className="min-w-0">{offer.wait}</span>
+                  </p>
                 ) : offer && way && price ? (
                   <form action={pay} onSubmit={() => setPressed(plan.id)} className="flex flex-col gap-2.5">
                     <input type="hidden" name="appId" value={appId ?? ""} />
@@ -475,9 +496,9 @@ export function PlanChooser({
                     <input type="hidden" name="address" value={address} />
                     <input type="hidden" name="showOnSite" value={showOnSite && !brand ? "on" : ""} />
                     <input type="hidden" name="renewStorage" value={offer.storage && storage ? "on" : ""} />
-                    {offer.note ? (
+                    {note ? (
                       <p className="m-0 text-[13px] leading-snug font-semibold text-ink-3" data-plan-note="">
-                        {offer.note}
+                        {note}
                       </p>
                     ) : null}
                     {offer.storage ? (
@@ -503,17 +524,16 @@ export function PlanChooser({
                     ) : null}
                     {/* 291.4 Whether it renews on its own, beside the button that starts it. */}
                     <span className="text-[12px] leading-snug text-balance text-muted" data-renews="">
-                      {free ? (
-                        t("license.couponCovers")
-                      ) : forLife ? (
-                        t("license.noteLife")
-                      ) : renews && lowered ? (
-                        // 298 Said before paying: what is charged after the coupon's period.
-                        <PerMonth message={t("license.couponRenews", { price: "{price}", unit: price.unit })} money={price.money} about={about} />
-                      ) : renews ? (
-                        t("license.renewsShort")
+                      {forLife ? (
+                        t(free ? "license.couponCovers" : "license.noteLife")
+                      ) : again ? (
+                        <PerMonth
+                          message={t(lowered ? "license.couponRenews" : again.ahead ? "license.renewsAhead" : "license.renewsNext", { price: "{price}", unit: price.unit, date: again.on })}
+                          money={(packs && again.withStorage) || again.price}
+                          about={about}
+                        />
                       ) : (
-                        t("license.onceShort")
+                        paidOnce
                       )}
                     </span>
                   </form>
@@ -622,7 +642,7 @@ export function PlanChooser({
   );
 }
 
-/** "$83.25 a month", or 298 what is charged after a coupon's period, with the amount in the client's currency. */
+/** "$83.25 a month", or 298 what is charged next, with the amount in the client's currency. */
 function PerMonth({ message, money, about }: { message: string; money: ChooserMoney; about: string }) {
   const parts = message.split("{price}");
   return (

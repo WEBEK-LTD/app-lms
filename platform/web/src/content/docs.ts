@@ -3433,7 +3433,7 @@ Prices are in US dollars. To see an approximate price in another currency at tod
 
 ## Coupons
 
-Have a coupon code? Open **Have a coupon code?** under the plans, enter it and select **Apply**. The plans show their new price before you pay. A coupon can be limited to some plans, dates or a first payment. A coupon lowers the first payment. If the plan renews on its own, it renews at its full price, shown under the plan before you pay.
+Have a coupon code? Open **Have a coupon code?** under the plans, enter it and select **Apply**. The plans show their new price before you pay. A coupon can be limited to some plans, dates or a first payment. A coupon lowers the first payment. If the plan renews on its own, it renews at its full price: the plan shows that price and its day before you pay.
 
 ## Renewals
 
@@ -3445,7 +3445,7 @@ Press **Cancel subscription** at the top of **License & plugin** (or **Plan**). 
 
 ## Paying early
 
-A payment adds its period to the end of your current plan, so no days are lost when you renew early. If that plan renews on its own, your payment takes the place of its renewal, so nothing is charged twice. If the plan isn't renewed, your license becomes inactive and new builds stop.
+A payment adds its period to the end of your current plan, so no days are lost when you renew early. If that plan renews on its own, your payment takes the place of its renewal, so nothing is charged twice. The next charge comes one period after the day you pay, even if the plan still had time left: the plan shows you its day and amount before you pay. If the plan isn't renewed, your license becomes inactive and new builds stop.
 
 ## Refunds
 

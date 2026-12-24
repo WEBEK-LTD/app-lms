@@ -7,8 +7,20 @@ import { checkCoupon, type CouponCheck } from "@/lib/billing/coupons";
 import { LIFETIME_END } from "@/lib/billing/periods";
 import { appRenewals, planStanding, RENEW_SOON_DAYS } from "@/lib/billing/plan-standing";
 import type { RenewalRow, RenewalState } from "@/lib/billing/renewal-rows";
-import { afterStop, checkDueSubscriptions, couponRenewal, handleYallappStripeWebhook, remindRenewalsSoon, renewAgain, renewalsUrl, stopRenewing } from "@/lib/billing/subscriptions";
-import { sendSubscriptionCancelledMail } from "@/lib/billing/subscription-env";
+import {
+  afterStop,
+  checkDueSubscriptions,
+  couponRenewal,
+  handleYallappPaypalWebhook,
+  handleYallappStripeWebhook,
+  remindRenewalsSoon,
+  renewAgain,
+  renewalsUrl,
+  scheduleDowngradeOf,
+  stopRenewals,
+  stopRenewing,
+} from "@/lib/billing/subscriptions";
+import { sendRenewalSoonMail, sendSubscriptionCancelledMail } from "@/lib/billing/subscription-env";
 import { newId, sha256Hex } from "@/lib/crypto/tokens";
 import { MemoryStore } from "@/lib/data/memory";
 import type { App, Coupon, License, YallappSubscription } from "@/lib/data/types";
@@ -17,7 +29,7 @@ import type { AccountState } from "@/lib/license/status";
 import { stripeSignatureHeader } from "@/lib/payments/stripe";
 import { clearPlatformSettingsCache } from "@/lib/settings/platform";
 import { days, KEY, NOW, setupClient } from "./helpers";
-import { BILLING, fakePaypalBilling, fakeStripeBilling, PAYPAL, PERIOD_END, PLANS, renewalDeps, saveAccounts, settle, startPaying, STRIPE, webhookDeps, WHSEC } from "./phase291-fakes";
+import { BILLING, fakePaypalBilling, fakeStripeBilling, PAYPAL, PAYPAL_HEADERS, PERIOD_END, PLANS, renewalDeps, saveAccounts, settle, startPaying, STRIPE, webhookDeps, WHSEC } from "./phase291-fakes";
 
 /**
  * 298 The plan after it's paid: one answer for how it goes on (renews,
@@ -195,6 +207,13 @@ describe("298 bringing a cancelled subscription back", () => {
         await store.updateClient(client.id, { agencyId: "agency-1" } as never, NOW);
       }),
     ).toBe("anew");
+    // The account is about to be deleted, or the app went to another one and only its record stayed.
+    expect(
+      await at({}, ({ store, client, user }) =>
+        store.createAccountDeletionRequest({ id: newId(), clientId: client.id, userId: user.id, email: user.email, name: user.name, lang: "en", reason: null, status: "pending", requestedAt: NOW, closedAt: null, closedBy: null } as never),
+      ),
+    ).toBe("anew");
+    expect(await at({}, ({ store, app }) => store.updateApp(app.id, { movedAt: NOW }, NOW))).toBe("anew");
   });
 
   it("nothing to bring back once the same was paid by hand after it", async () => {
@@ -250,6 +269,79 @@ describe("298 bringing a cancelled subscription back", () => {
     const calls = stripe.calls.length;
     expect(await renewAgain(deps, { ...own, provider: "paypal" })).toBe("over");
     expect(stripe.calls.length).toBe(calls);
+  });
+
+  describe("while something else happens at the same time", () => {
+    /** A month paid and cancelled the next day; `during` happens while Stripe is asked to renew it again, two days in. */
+    async function broughtBackWhile(during: (x: Awaited<ReturnType<typeof ada>> & { stripe: ReturnType<typeof fakeStripeBilling>; second: () => Promise<unknown> }) => Promise<unknown>) {
+      const made = await ada();
+      const { store, user, client, app } = made;
+      const stripe = fakeStripeBilling();
+      const buyer = { store, user, client };
+      const one = await startPaying(buyer, STRIPE, stripe.fetcher, { appId: app.id });
+      stripe.pay("cs_1");
+      await settle({ store }, STRIPE, stripe.fetcher, one.payment);
+      const [first] = await store.listYallappSubscriptions({ clientId: client.id, limit: 5 });
+      await stopRenewals({ store, now: days(1), encryptionKey: KEY, fetcher: stripe.fetcher }, [first!], "asked by the client");
+      const two = await startPaying(buyer, STRIPE, stripe.fetcher, { appId: app.id, now: days(2) });
+      const second = async () => {
+        stripe.pay("cs_2");
+        return settle({ store }, STRIPE, stripe.fetcher, two.payment, days(2));
+      };
+      const meanwhile = (async (url: string, init?: RequestInit) => {
+        if (init?.method === "POST" && String(init.body).includes("cancel_at_period_end=false")) await during({ ...made, stripe, second });
+        return stripe.fetcher(url, init);
+      }) as typeof fetch;
+      const done = await renewAgain({ store, now: days(2), encryptionKey: KEY, fetcher: meanwhile }, (await store.getYallappSubscription(first!.id))!);
+      // Those Stripe goes on charging: started by a page that was paid, and not to stop.
+      const renewing = () => [...stripe.subscriptions].filter(([id, s]) => stripe.sessions.get(id.replace("sub_", "cs_"))?.paid && s.status === "active" && !s.cancel_at_period_end).map(([id]) => id);
+      return { done, renewing, first: (await store.getYallappSubscription(first!.id))!, second };
+    }
+
+    it("another payment is confirmed: only that one goes on renewing", async () => {
+      const { done, renewing, first } = await broughtBackWhile(({ second }) => second());
+      expect(done).toBe("over");
+      expect(renewing()).toEqual(["sub_2"]);
+      expect(first).toMatchObject({ cancelAtPeriodEnd: true, stopAskedAt: null });
+    });
+
+    it("a lower plan is chosen: the renewal would take its place, so it stays stopped", async () => {
+      const { done, renewing } = await broughtBackWhile(async ({ store, client, app, stripe }) =>
+        scheduleDowngradeOf({ store, now: days(2), encryptionKey: KEY, fetcher: stripe.fetcher }, (await store.getLicenseForApp(client.id, app.id))!, "starter"),
+      );
+      expect([done, renewing()]).toEqual(["over", []]);
+    });
+
+    it("nothing else: it renews, and a payment confirmed later stops it as ever", async () => {
+      const { done, renewing, second } = await broughtBackWhile(async () => undefined);
+      expect([done, renewing()]).toEqual(["renews", ["sub_1"]]);
+      await second();
+      expect(renewing()).toEqual(["sub_2"]);
+    });
+  });
+
+  it("what is said before cancelling: only a renewal that could be brought back then says so", async () => {
+    const asked = async (over: Partial<YallappSubscription>, change?: (x: Awaited<ReturnType<typeof ada>>) => Promise<unknown>) => {
+      const made = await ada();
+      const { store, client, app, mine } = made;
+      const own = mine({ cancelAtPeriodEnd: false, ...over });
+      await store.createYallappSubscription(own);
+      await change?.(made);
+      const read = await appRenewals(store, { clientId: client.id, app, state: "active", license: await store.getLicenseForApp(client.id, app.id), plan: "growth", now: NOW });
+      return [read.standing.kind, read.back.has(own.id)];
+    };
+    expect(await asked({})).toEqual(["renews", true]);
+    // PayPal opens none again; a failed one, or one whose end isn't known, can't be; nor with a lower plan waiting, or under an agency.
+    expect(await asked({ provider: "paypal", providerRef: "I-1" })).toEqual(["renews", false]);
+    expect(await asked({ status: "past_due", failedAt: NOW })).toEqual(["failed", false]);
+    expect(await asked({ currentPeriodEnd: null })).toEqual(["renews", false]);
+    expect(await asked({}, ({ store, license }) => store.updateLicense(license.id, { nextPlan: "starter", nextPlanAt: days(23) }, NOW))).toEqual(["renews", false]);
+    expect(
+      await asked({}, async ({ store, client }) => {
+        vi.spyOn(store, "getAgency").mockResolvedValue({ status: "active" } as never);
+        await store.updateClient(client.id, { agencyId: "agency-1" } as never, NOW);
+      }),
+    ).toEqual(["renews", false]);
   });
 
   it("the page's data: which rows can be brought back, and what took a cancelled one's place", async () => {
@@ -352,6 +444,29 @@ describe("298 a coupon's payment renews too, at the full price", () => {
     expect((paypal.state.plans[1]!.billing_cycles as unknown[]).length).toBe(1);
   });
 
+  it("PayPal: the first payment heard of only after the second charge is still the coupon's, and both periods are given", async () => {
+    const { store, user, client, app } = await ada();
+    const paypal = fakePaypalBilling();
+    const { payment } = await startPaying({ store, user, client }, PAYPAL, paypal.fetcher, { appId: app.id, ...(await half(store, client)) });
+    paypal.approve();
+    paypal.charge("SALE-2", days(31));
+    const body = JSON.stringify({ id: "WH-1", event_type: "PAYMENT.SALE.COMPLETED", resource: { id: "SALE-2", billing_agreement_id: "I-SUB1", custom: `plan-${payment.id}` } });
+    expect((await handleYallappPaypalWebhook(webhookDeps(store, PAYPAL, paypal.fetcher, { now: days(31) }), body, PAYPAL_HEADERS)).status).toBe(200);
+    const [own] = await store.listYallappSubscriptions({ clientId: client.id, limit: 5 });
+    expect(own).toMatchObject({ provider: "paypal", amountCents: 2000, status: "active" });
+    await checkDueSubscriptions({ store, now: days(32), limit: 10, depsFor: async () => renewalDeps(store, PAYPAL, paypal.fetcher, { now: days(32) }) });
+    const paid = (await store.listPlanPayments({ clientId: client.id, status: "paid", limit: 10 })).map((p) => p.amountCents).sort((a, b) => a - b);
+    expect(paid).toEqual([1000, 2000]);
+    // Another amount as the first one is still refused.
+    const other = await ada();
+    const again = fakePaypalBilling();
+    const wrong = await startPaying({ store: other.store, user: other.user, client: other.client }, PAYPAL, again.fetcher, { appId: other.app.id, ...(await half(other.store, other.client)) });
+    again.approve();
+    again.state.payments[0]!.value = "1.00";
+    again.charge("SALE-2", days(31));
+    expect((await settle({ store: other.store }, PAYPAL, again.fetcher, wrong.payment, days(31))).kind).toBe("pending");
+  });
+
   it("an add-on too", async () => {
     const { store, user, client, app, license } = await ada();
     const stripe = fakeStripeBilling();
@@ -396,6 +511,78 @@ describe("298 a coupon's payment renews too, at the full price", () => {
     await store.updateYallappSubscription(own!.id, { currentPeriodEnd: days(62) });
     await remind(days(57));
     expect(mailed).toHaveLength(1);
+  });
+
+  it("paid before the account's first app: told by email alone, once", async () => {
+    const { store, user, client } = await setupClient({ activate: false });
+    await store.createCoupon(HALF);
+    await saveAccounts(store);
+    const stripe = fakeStripeBilling();
+    const { payment } = await startPaying({ store, user, client }, STRIPE, stripe.fetcher, { appId: null, ...(await half(store, client)) });
+    stripe.pay();
+    await settle({ store }, STRIPE, stripe.fetcher, payment);
+    const [own] = await store.listYallappSubscriptions({ clientId: client.id, limit: 5 });
+    expect(own).toMatchObject({ appId: null, amountCents: 2000 });
+    const remind = (now: Date) => remindRenewalsSoon({ store, now, baseUrl: "https://yallapp.test", mail: (s) => sendRenewalSoonMail(store, s) });
+    expect(await remind(days(23))).toEqual({ reminded: 0 });
+    for (const day of [25, 25.1, 26, 27, 29, 30]) await remind(days(day));
+    expect(mails.map((m) => [m.key, m.to])).toEqual([["renewal_soon", user.email]]);
+    expect(mails[0]!.values).toMatchObject({ app_name: "Yallapp", amount: "$20", provider: "Stripe" });
+    expect(await store.listOwnerNotices({ clientId: client.id, limit: 5 })).toEqual([]);
+  });
+
+  describe("the notice of a charge to come", () => {
+    async function told() {
+      const made = await ada();
+      const { store, user, client, app } = made;
+      const stripe = fakeStripeBilling();
+      const { payment } = await startPaying({ store, user, client }, STRIPE, stripe.fetcher, { appId: app.id, ...(await half(store, client)) });
+      stripe.pay();
+      await settle({ store }, STRIPE, stripe.fetcher, payment);
+      await remindRenewalsSoon({ store, now: days(26), baseUrl: "https://yallapp.test", mail: async () => undefined });
+      // Another notice of the app, which has nothing to do with it.
+      await store.createOwnerNotice({ clientId: client.id, appId: app.id, kind: "app_users", dedupeKey: "app_users:1", title: "x", body: "x", linkUrl: null, linkLabel: null, tone: "info", createdAt: days(26), emailedAt: null, dismissedAt: null, resolvedAt: null } as never);
+      const [own] = await store.listYallappSubscriptions({ clientId: client.id, limit: 5 });
+      const open = async () => (await store.listOwnerNotices({ clientId: client.id, open: true, limit: 5 })).map((n) => n.kind).sort();
+      expect(await open()).toEqual(["app_users", "renewal_soon"]);
+      return { ...made, stripe, own: own!, open };
+    }
+    const event = (type: string, object: Record<string, unknown>) => new TextEncoder().encode(JSON.stringify({ id: "evt_1", object: "event", type, data: { object } }));
+    const heard = (store: MemoryStore, stripe: ReturnType<typeof fakeStripeBilling>, now: Date, body: Uint8Array) =>
+      handleYallappStripeWebhook(webhookDeps(store, STRIPE, stripe.fetcher, { now }), body, stripeSignatureHeader(body, WHSEC, Math.floor(now.getTime() / 1000)));
+
+    it("goes once the client cancels", async () => {
+      const { store, stripe, own, open } = await told();
+      await stopRenewals({ store, now: days(27), encryptionKey: KEY, fetcher: stripe.fetcher }, [own], "asked by the client");
+      expect(await open()).toEqual(["app_users"]);
+    });
+
+    it("stays while Stripe hasn't stopped it", async () => {
+      const { store, stripe, own, open } = await told();
+      vi.spyOn(console, "error").mockImplementation(() => undefined);
+      stripe.state.down = true;
+      await stopRenewals({ store, now: days(27), encryptionKey: KEY, fetcher: stripe.fetcher }, [own], "asked by the client");
+      expect(await open()).toEqual(["app_users", "renewal_soon"]);
+    });
+
+    it("goes when it's cancelled on Stripe's own page", async () => {
+      const { store, stripe, open } = await told();
+      stripe.state.subscription.cancel_at_period_end = true;
+      expect((await heard(store, stripe, days(27), event("customer.subscription.updated", { id: "sub_1", object: "subscription" }))).status).toBe(200);
+      expect(await open()).toEqual(["app_users"]);
+    });
+
+    it("goes when it's charged, and when it couldn't be", async () => {
+      const charged = await told();
+      charged.stripe.renew("in_2", PERIOD_END + 31 * 86_400);
+      await heard(charged.store, charged.stripe, days(31), event("invoice.paid", { id: "in_2", object: "invoice" }));
+      expect(await charged.open()).toEqual(["app_users"]);
+      const failed = await told();
+      failed.stripe.renew("in_2", PERIOD_END + 31 * 86_400, { status: "open" });
+      failed.stripe.state.subscription.status = "past_due";
+      await heard(failed.store, failed.stripe, days(31), event("invoice.payment_failed", { id: "in_2", object: "invoice" }));
+      expect(await failed.open()).not.toContain("renewal_soon");
+    });
   });
 
   it("one paid in full is only told of a year or more, as before", async () => {

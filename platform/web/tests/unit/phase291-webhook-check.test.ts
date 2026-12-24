@@ -55,13 +55,14 @@ describe("Yallapp's own webhook in Stripe", () => {
 });
 
 describe("298 whether the Stripe key may make coupons", () => {
-  const missing = (status: number, json: unknown = {}) => stripeCouponsMissing(LIVE, { fetcher: answers({ "GET /v1/coupons": { status, json } }) });
+  const missing = (status: number, json: unknown = {}) => stripeCouponsMissing(LIVE, { fetcher: answers({ "POST /v1/coupons": { status, json } }) });
 
   it("says what to change for a restricted key, and nothing otherwise", async () => {
     expect(await missing(403, { error: { message: "The provided key does not have the required permissions for this endpoint." } })).toBe(
       "This restricted key can't make coupons in Stripe, so a plan paid with a coupon won't renew on its own: give the key Coupons: Write there.",
     );
-    expect(await missing(200, { object: "list", data: [] })).toBeNull();
+    // Asked for a coupon without a discount: a key that may make them is told what's missing, and none is made.
+    expect(await missing(400, { error: { message: "You must pass either `percent_off` or `amount_off`." } })).toBeNull();
     expect(await missing(500)).toBeNull();
     expect(await stripeCouponsMissing(LIVE, { fetcher: down })).toBeNull();
   });

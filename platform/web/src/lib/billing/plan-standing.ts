@@ -5,7 +5,7 @@ import type { Plan } from "../plans";
 import { isLifetimeEnd } from "./periods";
 import { scheduledPlan } from "./plan-change";
 import { planRunsUntil, renewalRows, type RenewalRow } from "./renewal-rows";
-import { afterStop, shownSubscriptions } from "./subscriptions";
+import { afterStop, shownSubscriptions, stopFacts } from "./subscriptions";
 
 /**
  * 298 How the app's plan goes on after the period paid for, in one answer for
@@ -54,7 +54,9 @@ export function planStanding(input: { state: AccountState; license: License | nu
 /**
  * An app's renewals as its Plan page shows them (this client's own; before
  * their first app, the account's), what its plan's standing is, and which of
- * the cancelled ones can be brought back.
+ * them can be brought back: the cancelled ones now, and those that still
+ * renew once they are cancelled, which is what the client is told before they
+ * do.
  */
 export async function appRenewals(
   store: DataStore,
@@ -69,9 +71,11 @@ export async function appRenewals(
   const addons = app && subscriptions.some((s) => s.purpose === "addon") ? await store.listAppAddons({ appId: app.id }) : [];
   const back = new Set<string>();
   const rows: RenewalRow[] = [];
+  const facts = app ? stopFacts(store, input.clientId, app.id) : undefined;
   for (const row of renewalRows(subscriptions, { license, addons }, now)) {
     const { state, subscription } = row;
-    const after = state.kind === "stopped" && state.until && !state.replaced ? await afterStop(store, subscription, now) : null;
+    const asked = state.kind === "stopped" ? Boolean(state.until) && !state.replaced : state.kind === "renews";
+    const after = asked ? await afterStop(store, { ...subscription, cancelAtPeriodEnd: true }, now, facts) : null;
     if (after === "again") back.add(subscription.id);
     rows.push(state.kind === "stopped" && after === "replaced" ? { ...row, state: { ...state, replaced: true } } : row);
   }

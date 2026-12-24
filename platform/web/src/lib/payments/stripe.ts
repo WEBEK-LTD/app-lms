@@ -561,10 +561,15 @@ export function thinStripeEvent(event: Record<string, unknown>): boolean {
 /** 291.15 What a thin event is answered (400): Stripe shows it beside the event it couldn't deliver. */
 export const THIN_EVENT_REFUSED = { error: "thin_payload", message: "This endpoint sends Thin events, which don't hold the payment. Add it again in Stripe with the payload style Snapshot." } as const;
 
-/** 298 Whether the key may use Stripe's coupons (GET /v1/coupons), which a coupon on a renewing plan needs: a restricted key may not. */
+/**
+ * 298 Whether the key may make coupons in Stripe, which a coupon on a
+ * renewing plan needs: a restricted key may not, or may only read them. Asks
+ * for one without a discount (POST /v1/coupons), which Stripe refuses (400),
+ * so nothing is made.
+ */
 export async function probeStripeCoupons(keys: StripeKeys, options: Options = {}): Promise<StripeProbe<true>> {
-  const { status, json } = await call(keys, "GET", "/v1/coupons?limit=1", undefined, options);
-  return probeOf(status, json, () => true as const);
+  const { status, json } = await call(keys, "POST", "/v1/coupons", { duration: "once" }, options);
+  return status === 400 ? { kind: "ok", value: true } : probeOf(status, json, () => true as const);
 }
 
 /** The account's webhook endpoints in the key's mode (GET /v1/webhook_endpoints). */

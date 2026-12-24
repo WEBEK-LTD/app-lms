@@ -3026,7 +3026,7 @@ export interface DataStore {
   listPrimeGifts(clientId: string): Promise<PrimeGift[]>;
   savePrimeGift(gift: PrimeGift): Promise<void>;
   deletePrimeGift(appId: string): Promise<boolean>;
-  /** Takes a push (an item's alert on a day, a person's brief on a day) once: false when it was taken already. */
+  /** Takes a push (an item's alert on a day, a person's brief on a day), 298 or an email no notice marks as sent (lib/billing/subscriptions.ts), once: false when it was taken already. Kept for 3 days. */
   claimPrimeSend(key: string, now: Date): Promise<boolean>;
   /** Taken pushes from before then go. How many. */
   deletePrimeSendsBefore(before: Date): Promise<number>;

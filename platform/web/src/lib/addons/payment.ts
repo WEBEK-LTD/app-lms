@@ -2,7 +2,7 @@ import { newId, randomToken, sha256Hex } from "../crypto/tokens";
 import type { DataStore, TimeGiven } from "../data/store";
 import type { App, Client, License, PlanPayment, User } from "../data/types";
 import type { BillingDetails } from "../billing/plan-payment";
-import { couponClaimLimits, CouponUsedUpError, redemptionOf, type CouponCheck } from "../billing/coupons";
+import { couponClaimLimits, CouponUsedUpError, PENDING_HOLD_MS, redemptionOf, type CouponCheck } from "../billing/coupons";
 import { LIFETIME_END, periodEnd, renewingPeriodEnd } from "../billing/periods";
 import { shownOf, type Offer } from "../billing/prices";
 import { startCheckout, type PaymentAccount, type ProviderUrls } from "../payments/provider";
@@ -158,6 +158,8 @@ export async function startAddonPayment(deps: {
       webhookUrl,
       iyzico: { conversationId: `plan-${payment.id}`, basketId: payment.id, shipping: false },
       recurring,
+      // 298 No longer than the coupon's use is held for it.
+      pageExpiresAt: coupon ? new Date(deps.now.getTime() + PENDING_HOLD_MS) : null,
     },
     { fetcher: deps.fetcher, urls: deps.urls },
   );

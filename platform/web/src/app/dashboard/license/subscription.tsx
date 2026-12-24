@@ -21,8 +21,8 @@ import { PROVIDER_NAME } from "@/lib/payments/provider";
 type T = DashboardText["t"];
 type Day = (d: Date) => string;
 
-/** What a renewing plan or add-on can do: another card, and cancelling it. */
-export function SubscriptionActions({ subscription: s, item, until, staff, t, date }: { subscription: YallappSubscription; item: string; until: Date | null; staff: boolean; t: T; date: Day }) {
+/** What a renewing plan or add-on can do: another card, and cancelling it. `back`: whether it could be brought back then (appRenewals). */
+export function SubscriptionActions({ subscription: s, item, until, back, staff, t, date }: { subscription: YallappSubscription; item: string; until: Date | null; back: boolean; staff: boolean; t: T; date: Day }) {
   return (
     <>
       {/* The client's own card: our team, in their account, never enters one. */}
@@ -35,7 +35,12 @@ export function SubscriptionActions({ subscription: s, item, until, staff, t, da
           </SubmitButton>
         </form>
       ) : null}
-      <CancelSubscription id={s.id} item={item} until={until ? date(until) : null} back={s.provider === "stripe" && s.currentPeriodEnd ? date(s.currentPeriodEnd) : null} />
+      <CancelSubscription
+        id={s.id}
+        item={item}
+        until={until ? date(until) : null}
+        after={back && s.currentPeriodEnd ? t("license.cancelBack", { date: date(s.currentPeriodEnd) }) : t(s.provider === "paypal" ? "license.cancelAnew" : "license.cancelFinal")}
+      />
     </>
   );
 }
@@ -96,7 +101,7 @@ export function PlanSubscription({
   until: Date | null;
   /** The plan the app is on; false for one paid already that starts later. */
   own: boolean;
-  /** Cancelled: whether it can be brought back. */
+  /** Whether it can be brought back: now when it's cancelled, else once it is. */
   again: boolean;
   /** Where a failed renewal is paid when its gateway has no page of its own. */
   payPath: string | null;
@@ -122,7 +127,7 @@ export function PlanSubscription({
     const s = standing.row.subscription;
     const provider = PROVIDER_NAME[s.provider];
     const amount = formatAmount(s.amountCents, s.currency);
-    const manage = <SubscriptionActions subscription={s} item={item} until={until} staff={staff} t={t} date={date} />;
+    const manage = <SubscriptionActions subscription={s} item={item} until={until} back={again} staff={staff} t={t} date={date} />;
     if (standing.kind === "stopped") {
       const text = t("license.cancelled", { date: date(standing.until) });
       // A later charge is the client's to ask for: our team, in their account, doesn't.

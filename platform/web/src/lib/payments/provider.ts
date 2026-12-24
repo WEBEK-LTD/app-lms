@@ -6,7 +6,7 @@ import { checkKashierKeys, createKashierSession, getKashierSessionPayment, type 
 import { checkPaypalKeys, confirmPaypalOrder, createPaypalOrder, PAYPAL_CURRENCIES, type PaypalKeys } from "./paypal";
 import { checkStripeKeys, createStripeSession, getStripeIntent, getStripeSession, STRIPE_CURRENCIES, type StripeKeys } from "./stripe";
 import { stripeRecurringOf } from "./stripe-subscriptions";
-import { createPaypalSubscription, getPaypalSubscription } from "./paypal-subscriptions";
+import { createPaypalSubscription, getPaypalSubscription, listPaypalPayments, paypalTook } from "./paypal-subscriptions";
 
 /**
  * 37 One interface for the card payment providers: iyzico (Turkey), Kashier
@@ -318,6 +318,8 @@ export interface ExpectedPayment {
   providerRef: string | null;
   /** iyzico: the token its callback brought, and our IDs as sent. */
   iyzico?: { token: string; conversationId: string; basketId: string };
+  /** 298 PayPal's subscriptions: when its first payment can have been taken, from its start to now. */
+  between?: { from: Date; to: Date };
 }
 
 export type Confirmation =
@@ -366,11 +368,15 @@ export async function confirmCheckout(account: PaymentAccount, expected: Expecte
   }
   // 291.5 A PayPal subscription (I-…): active, ours, and its first period paid at this amount.
   if (account.provider === "paypal" && expected.providerRef?.startsWith("I-")) {
-    const subscription = await getPaypalSubscription(account.keys, expected.providerRef, { fetcher: options.fetcher, baseUrl: options.urls?.paypal });
+    const request = { fetcher: options.fetcher, baseUrl: options.urls?.paypal };
+    const subscription = await getPaypalSubscription(account.keys, expected.providerRef, request);
     if (!subscription || subscription.cyclesCompleted < 1 || subscription.lastPaymentCents === null) return { paid: false, reason: "unpaid" };
-    if (subscription.reference !== expected.reference || subscription.lastPaymentCents !== expected.amountCents || subscription.lastPaymentCurrency !== expected.currency) {
-      return { paid: false, reason: "mismatch" };
+    let first: { amountCents: number | null; currency: string | null } = { amountCents: subscription.lastPaymentCents, currency: subscription.lastPaymentCurrency };
+    // 298 Read for the first time once PayPal had charged another period (nothing of the first one reached us): after a coupon's, that one cost more.
+    if (expected.between && subscription.cyclesCompleted > 1 && first.amountCents !== expected.amountCents) {
+      first = (await listPaypalPayments(account.keys, subscription.id, expected.between, request)).find(paypalTook) ?? first;
     }
+    if (subscription.reference !== expected.reference || first.amountCents !== expected.amountCents || first.currency !== expected.currency) return { paid: false, reason: "mismatch" };
     return { paid: true, paymentId: subscription.id.slice(0, 64), transactionIds: [], subscription: { id: subscription.id, customer: null } };
   }
   if (account.provider === "paypal") {

@@ -153,7 +153,8 @@ describe("296 choosing a plan", () => {
       expect(sent(plans[plan]!), plan).toEqual({ appId: app.id, plan, period: "1", gateway: "stripe", coupon: "", city: "", address: "", showOnSite: "", renewStorage: "" });
       expect(words(plans[plan]!), plan).toContain(`$${usd} / month`);
       expect(words(plans[plan]!), plan).toContain(`Choose ${PLAN_INFO[plan].name}`);
-      expect(words(plans[plan]!), plan).toContain("Renews on its own until you cancel it.");
+      // 298 With the day and the price of the next charge.
+      expect(words(plans[plan]!), plan).toContain(`Renews on its own on 12 Nov 2026 for $${usd}, until you cancel it.`);
     }
     // No second form: neither a list of plans to choose from again, nor an address, nor a way to pay when there is one.
     for (const gone of ["planChoice", "data-pay-address", 'name="way"', "data-lifetime-offer", "Pay and activate"]) expect(page, gone).not.toContain(gone);

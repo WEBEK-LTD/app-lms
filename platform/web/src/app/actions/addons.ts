@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { clientFor, requestIp } from "@/lib/auth/session";
+import { clientFor, requestIp, TEAM_CANT_PAY } from "@/lib/auth/session";
 import { readBilling } from "@/lib/billing/plan-payment";
 import { COUPON_CHECK_LIMIT, CouponUsedUpError, findCoupon, type CouponCheck } from "@/lib/billing/coupons";
 import { priceView } from "@/lib/billing/display";
@@ -38,6 +38,7 @@ export async function buyAddonAction(_: FormState, formData: FormData): Promise<
   if (!context) redirect("/sign-in");
   const values: Record<string, string> = {};
   for (const name of ["addon", "billing", "renews", "city", "address", "coupon"]) values[name] = String(formData.get(name) ?? "").trim();
+  if (context.staff) return { message: TEAM_CANT_PAY, values };
   if (context.client.status === "suspended") return { message: "This account is suspended. Message us on WhatsApp.", values };
   if (String(formData.get("appId") ?? "") !== (context.app?.id ?? "")) {
     return { message: "You switched to another app in the meantime. Reload the page and check which app you're paying for.", values };

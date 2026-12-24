@@ -187,6 +187,10 @@ export async function listPaypalPayments(keys: PaypalKeys, subscriptionId: strin
     .sort((a, b) => a.at.getTime() - b.at.getTime());
 }
 
+/** A payment PayPal took, whether or not it was given back since. */
+export const paypalTook = (payment: Pick<PaypalSubscriptionPayment, "status">): boolean =>
+  payment.status === "COMPLETED" || payment.status === "PARTIALLY_REFUNDED" || payment.status === "REFUNDED";
+
 /**
  * 291.6 Stops a subscription (POST …/cancel): PayPal charges nothing more;
  * what was paid runs to its end. 291.12 When PayPal says it can't cancel it
