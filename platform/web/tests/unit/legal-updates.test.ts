@@ -243,7 +243,8 @@ describe("the notice's detection", () => {
     const old = before18(lang);
     const update = legalUpdateFor("privacy", lang, savedOn({ title: old.title, updated: old.updated, body: old.body }));
     expect(update).not.toBeNull();
-    expect(update!.updatedOn).toBe(LEGAL_UPDATED);
+    // The day the text reached the site, in Türkiye: the day it is dated, or the next one when that was in the evening.
+    expect([0, 86_400_000]).toContain(Date.parse(`${update!.updatedOn} UTC`) - Date.parse(`${LEGAL_UPDATED} UTC`));
     expect(update!.updated).toBe(legalDefault("privacy", lang).updated);
     expect(update!.baseUpdated).toBe(old.updated);
     // 106.11's three and 106.14's two list items (its section 6 sentence is in the paragraph 106.11 changed), 28 November's three, 18 December's five more and 24 December's three.

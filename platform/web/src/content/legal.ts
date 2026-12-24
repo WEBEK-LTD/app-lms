@@ -16,6 +16,8 @@ export interface LegalDefault {
 }
 
 export const LEGAL_UPDATED = "24 December 2026";
+/** 298 The terms and the refund policy say how a subscription is cancelled and what a coupon lowers. */
+export const TERMS_UPDATED = "25 December 2026";
 
 export const PRIVACY: LegalDefault = {
   key: "privacy",
@@ -111,7 +113,7 @@ export const TERMS: LegalDefault = {
   key: "terms",
   path: "/terms",
   title: "Terms of service",
-  updated: LEGAL_UPDATED,
+  updated: TERMS_UPDATED,
   body: `## 1. About these terms
 
 These terms cover your use of Yallapp: the website at yallapp.com.tr, the client dashboard, the Yallapp WordPress plugin and the mobile apps we build for you. Yallapp is run by YALLAPP LTD, a company registered in England and Wales under company number 17652807, with its registered office at 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. In these terms, “we” and “us” mean YALLAPP LTD. By creating an account, you agree to these terms.
@@ -196,7 +198,7 @@ export const REFUND: LegalDefault = {
   key: "refund",
   path: "/refund",
   title: "Refund policy",
-  updated: LEGAL_UPDATED,
+  updated: TERMS_UPDATED,
   body: `## 1. How payments work
 
 You pay for Yallapp plans in your dashboard in US dollars, by card through Stripe or with PayPal, to YALLAPP LTD, the company that runs Yallapp. You can also pay as arranged with our team. A plan paid by card, and a monthly or yearly plan paid with PayPal, renews on its own at the end of each period until you cancel the subscription; every other payment covers one period, and a lifetime plan is paid once.

@@ -91,7 +91,7 @@ Değişiklikleri burada yayınlar, önemli olanlar hakkında size e-posta gönde
   },
   terms: {
     title: "Hizmet koşulları",
-    updated: "24 Aralık 2026",
+    updated: "25 Aralık 2026",
     body: `## 1. Bu koşullar hakkında
 
 Bu koşullar Yallapp'i kullanımınızı kapsar: yallapp.com.tr'deki web sitesi, müşteri paneli, Yallapp WordPress eklentisi ve sizin için derlediğimiz mobil uygulamalar. Yallapp, İngiltere ve Galler'de 17652807 şirket numarasıyla kayıtlı YALLAPP LTD tarafından işletilir; şirketin kayıtlı adresi 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. Bu koşullarda "biz" ifadesi YALLAPP LTD anlamına gelir. Bir hesap oluşturarak bu koşulları kabul etmiş olursunuz.
@@ -173,7 +173,7 @@ YALLAPP LTD, 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5P
   },
   refund: {
     title: "İade politikası",
-    updated: "24 Aralık 2026",
+    updated: "25 Aralık 2026",
     body: `## 1. Ödemeler nasıl yapılır
 
 Yallapp planlarının ücretini panelinizde ABD doları olarak, Stripe üzerinden kartla veya PayPal ile, Yallapp'i işleten şirkete (YALLAPP LTD) ödersiniz. Ekibimizle kararlaştırdığınız şekilde de ödeyebilirsiniz. Kartla ödenen bir plan ile PayPal ile ödenen aylık veya yıllık bir plan, siz aboneliği iptal edene kadar her dönemin sonunda kendiliğinden yenilenir; diğer her ödeme tek bir dönemi kapsar, ömür boyu plan ise bir kez ödenir.

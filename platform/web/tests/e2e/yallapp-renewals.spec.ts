@@ -31,7 +31,7 @@ const CODE = `FIRST${suffix.slice(-5).toUpperCase()}`;
 
 const day = (date: Date) => date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 /** 298 The plan at the top of its page: its facts, and its subscription's line. */
-const plan = () => own.getByRole("region", { name: "Plan", exact: true });
+const plan = () => own.getByRole("region", { name: "License", exact: true });
 const line = () => plan().locator("[data-plan-subscription]");
 const chosen = () => own.locator('[data-plan-chooser] [data-plan="growth"]');
 
