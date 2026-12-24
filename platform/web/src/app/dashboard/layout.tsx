@@ -3,6 +3,7 @@ import { PageHelp } from "@/components/page-help";
 import { helpLinks } from "@/lib/docs/help";
 import { appProblems } from "@/lib/app/problems-load";
 import Link from "next/link";
+import { AgencyMark } from "@/components/agency-mark";
 import { Logo } from "@/components/brand";
 import { Icon } from "@/components/icon";
 import { DashboardSidebar, type DashboardNavGroup } from "@/components/dashboard-nav";
@@ -221,16 +222,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         <DashboardSidebar
           logo={
             <Link href="/dashboard" className="flex rounded-md" data-brand={brand ? "agency" : "yallapp"}>
-              {brand?.logoUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element -- the agency's own picture, served by our assets route
-                <img src={brand.logoUrl} alt={brand.name} className="h-7 w-auto max-w-[160px] object-contain" />
-              ) : brand ? (
-                <span className="text-[19px] font-extrabold tracking-[-0.3px]" style={{ color: brand.colour }}>
-                  {brand.name}
-                </span>
-              ) : (
-                <Logo height={28} adaptive alt={t("nav.logoAlt")} />
-              )}
+              {brand ? <AgencyMark brand={brand} /> : <Logo height={28} adaptive alt={t("nav.logoAlt")} />}
             </Link>
           }
           actions={<UpdatesBell initial={bell} />}

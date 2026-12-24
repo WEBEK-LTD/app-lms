@@ -10,3 +10,16 @@
 export const AGENCY_PAGE = /^\/(?:(?:ar|tr)\/)?(?:sign-in|forgot-password|reset-password|dashboard|studio|pending|start|team\/join|agency|link-community|contracts\/sign|get\/[^/]+)(?:\/|$)/;
 
 export const agencyPage = (pathname: string): boolean => AGENCY_PAGE.test(pathname);
+
+/**
+ * 92.14 What those pages load and open besides, that the proxy can't tell by
+ * its kind of file (proxy.ts isPublicFile): the app preview in its frame
+ * (/preview-app, and a custom app's in Studio: pages, shaders and fonts), a
+ * Media library picture (/m/<id>), the papers they download (an order's or a
+ * donation's receipt, a transcript, a payslip, a certificate) and a shop's
+ * panel for its boutiques. Our emails' links to these stay at our address.
+ */
+const AGENCY_FILE =
+  /^\/(?:preview-app\/.+|custom-apps\/[^/]+\/preview\/.+|m\/[^/]+|receipts\/(?:orders\/[^/]+|[^/]+\/pdf)|a\/[^/]+\/(?:transcript|payslips|certificate)\/[^/]+\/pdf|partner\/[^/]+)$/;
+
+export const agencyFile = (pathname: string): boolean => AGENCY_FILE.test(pathname);

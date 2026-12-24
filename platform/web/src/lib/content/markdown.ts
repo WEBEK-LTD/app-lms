@@ -206,6 +206,28 @@ export function parseInline(source: string): Inline[] {
   return out;
 }
 
+/** The same Markdown with every link's address passed through `change`; null leaves the link's words alone. */
+export function changeLinks(source: string, change: (href: string) => string | null): string {
+  let out = "";
+  let i = 0;
+  while (i < source.length) {
+    const close = source[i] === "[" ? findClosing(source, i) : -1;
+    const end = close > i && source[close + 1] === "(" ? findClosing(source, close + 1, "(", ")") : -1;
+    if (end > close + 1) {
+      const label = source.slice(i + 1, close);
+      const href = change(source.slice(close + 2, end));
+      out += href === null ? label : `[${label}](${href})`;
+      i = end + 1;
+      continue;
+    }
+    // A backslash and the character it shows as it is stay together.
+    const step = source[i] === "\\" ? 2 : 1;
+    out += source.slice(i, i + step);
+    i += step;
+  }
+  return out;
+}
+
 /** The bracket that closes the one at `start`, allowing nested ones (a link's text, or an address with parentheses). */
 function findClosing(source: string, start: number, open = "[", close = "]"): number {
   let depth = 0;

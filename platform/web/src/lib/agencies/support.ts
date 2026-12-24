@@ -1,6 +1,6 @@
 import type { Lang } from "@/i18n/config";
 import { localePath } from "@/i18n/paths";
-import { askByEmail } from "./ask-words";
+import { agencyPage } from "./host-pages";
 
 /**
  * 92.14 White label inside the dashboard: whom a client asks for help, and
@@ -12,7 +12,7 @@ import { askByEmail } from "./ask-words";
 export interface SupportContact {
   /** Where "message us" leads: a wa.me link, or the mailto: link of an agency that gave only its email. */
   url: string;
-  /** How: the link's words and its icon follow. */
+  /** How: the link's icon follows, and its words (ask-words.ts). */
   by: "whatsapp" | "email";
   /** The email to write to; null for an agency that gave only its WhatsApp number. */
   email: string | null;
@@ -26,11 +26,6 @@ export function yallappSupport(contact: { whatsappUrl: string; email: string }):
 /** The client's agency (its brand has a WhatsApp number, or else an email: brand.ts). */
 export function agencySupport(brand: { supportUrl: string; supportWhatsapp: string | null; supportEmail: string | null }): SupportContact {
   return { url: brand.supportUrl, by: brand.supportWhatsapp ? "whatsapp" : "email", email: brand.supportEmail };
-}
-
-/** A text that says "message us on WhatsApp", true for whoever answers: "by email" when that is all the agency gave. */
-export function askWords(support: Pick<SupportContact, "by">, lang: Lang, text: string): string {
-  return support.by === "email" ? askByEmail(lang, text) : text;
 }
 
 /** The link with the message already written: on WhatsApp its text, in an email its subject and text; an address of any other kind as it is. */
@@ -52,6 +47,26 @@ export function ourPagesFor(lang: Lang, whiteLabel: boolean): OurPages {
   return (path) => (whiteLabel ? null : localePath(lang, path));
 }
 
+/**
+ * Where a link our team wrote (an announcement) takes a white-labelled
+ * agency's client: another site stays, and so does a page it works on, as a
+ * path, so it opens at the address the client is at. Null for our website
+ * and for writing to us. `ours` is the platform's address.
+ */
+export function linkForClient(href: string, ours: string): string | null {
+  if (href.startsWith("#")) return href;
+  let url: URL;
+  try {
+    url = new URL(href, ours);
+  } catch {
+    return null;
+  }
+  if (!/^https?:$/.test(url.protocol) || /(^|\.)(wa\.me|whatsapp\.com)$/.test(url.hostname)) return null;
+  const at = (site: string) => url.hostname === site || url.hostname.endsWith(`.${site}`);
+  if (!at(new URL(ours).hostname) && !at("yallapp.com.tr")) return href;
+  return agencyPage(url.pathname) ? `${url.pathname}${url.search}${url.hash}` : null;
+}
+
 /** The end of a sentence in the dashboard's languages, before a space or the end of the text. */
 const SENTENCE_END = /[.!?؟](?=\s|$)/g;
 
@@ -64,9 +79,4 @@ export function withoutSentence(text: string, tag: string): string {
   const start = ends.filter((end) => end <= from).at(-1) ?? 0;
   const end = ends.find((e) => e > to) ?? text.length;
   return `${text.slice(0, start)}${text.slice(end)}`.trim();
-}
-
-/** A text with a sentence that sends people to one of our pages: as it is when they may go there, else without that sentence. */
-export function withOurPage(text: string, href: string | null, tag = "link"): string {
-  return href === null ? withoutSentence(text, tag) : text;
 }

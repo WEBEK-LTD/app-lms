@@ -1,8 +1,10 @@
 /* eslint-disable @next/next/no-img-element -- the demos' own screenshots, in the approved phone frames. */
 import { WorkingInAccount } from "@/components/working-in-account";
+import { currentBrand } from "@/lib/agencies/current";
 import { getClientContext } from "@/lib/auth/session";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+import { AgencyMark } from "@/components/agency-mark";
 import { LogoLink } from "@/components/brand";
 import { Icon } from "@/components/icon";
 import { DashboardI18n, DocumentLang } from "@/components/dashboard-i18n";
@@ -155,6 +157,7 @@ export async function PickerShell({ step, back, children, gap = "gap-8" }: { ste
   const { lang, dir } = text;
   // 132.110 Our team choosing an app in a client's account: whose account it is.
   const context = await getClientContext();
+  const brand = await currentBrand();
   return (
     <DashboardI18n lang={lang} messages={dashboardMessages(lang)} knownEnglish={lang === "en" ? {} : knownEnglish()}>
       <DocumentLang lang={lang} />
@@ -162,7 +165,14 @@ export async function PickerShell({ step, back, children, gap = "gap-8" }: { ste
         <div className={`mx-auto box-border flex w-full max-w-[1200px] flex-col ${gap} px-4 pt-7 pb-16 sm:px-6`}>
           {context ? <WorkingInAccount context={context} text={text} app={false} /> : null}
           <header className="flex flex-wrap items-center gap-4">
-            {back ?? <LogoLink href={localePath(lang, "/")} adaptive height={26} alt={messagesFor(lang).nav.logoHome} />}
+            {back ?? (brand ? (
+              // 92.14 A white-labelled agency's client: its agency's logo, and never our website.
+              <Link href="/dashboard" className="flex flex-none rounded-md" data-brand="agency">
+                <AgencyMark brand={brand} />
+              </Link>
+            ) : (
+              <LogoLink href={localePath(lang, "/")} adaptive height={26} alt={messagesFor(lang).nav.logoHome} />
+            ))}
             <div className="grow" />
             <Steps text={text} step={step} />
             <ThemeSwitch label={messagesFor(lang).nav.darkMode} />

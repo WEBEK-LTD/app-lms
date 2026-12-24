@@ -27,7 +27,7 @@ import {
   statusExplanation,
   suggestedVersion,
 } from "@/lib/builds/view";
-import { getVisitorContact } from "@/lib/contact";
+import { ourPages, supportContact } from "@/lib/agencies/current";
 import { getStore } from "@/lib/data";
 import type { ArtifactKind, Build } from "@/lib/data/types";
 import { ARTIFACT_LABEL, dashboardFileHref, fileLink } from "@/lib/files";
@@ -44,7 +44,6 @@ import { GoBackForm, RebuildForm, RetryBuildForm, RolloutButtons, StagedReleaseF
 import { APP_REVIEW_TEXT } from "@/lib/publishing/app-review-submit";
 import { versionsInUse } from "@/lib/builds/go-back";
 import { FIRST_SHARES, nextFraction } from "@/lib/publishing/rollout";
-import { localePath } from "@/i18n/paths";
 import { richText } from "@/i18n/rich";
 import type { DashKey } from "@/i18n/dashboard";
 import { dashboardText, type DashboardText } from "@/lib/dashboard-lang";
@@ -61,6 +60,15 @@ import { liveStoreLinks, storeLinkFor } from "@/lib/builds/retention";
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await dashboardText()).t("builds.title") };
 }
+
+/** Our step-by-step guide for each store. */
+const STORE_GUIDES = [
+  ["/docs/google-play", "builds.guideGoogle"],
+  ["/docs/app-store", "builds.guideApple"],
+  ["/docs/galaxy-store", "builds.guideGalaxy"],
+  ["/docs/huawei-appgallery", "builds.guideHuawei"],
+  ["/docs/xiaomi-getapps", "builds.guideXiaomi"],
+] as const;
 
 const FILES: { kind: ArtifactKind; highlight?: boolean }[] = [{ kind: "apk" }, { kind: "aab" }, { kind: "ipa" }, { kind: "keystore", highlight: true }];
 
@@ -265,7 +273,14 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
   const { started, download, queued, back, pages } = await searchParams;
   const text = await dashboardText();
   const { t, k, lang } = text;
-  const contact = await getVisitorContact();
+  // 92.14 Whom this client asks, and our guides for the stores: a white-labelled agency's client has its agency, and none.
+  const support = await supportContact();
+  const ours = await ourPages(lang);
+  const guides = STORE_GUIDES.flatMap(([path, label]) => {
+    const href = ours(path);
+    return href ? [{ href, label }] : [];
+  });
+  const iphoneRules = wordsOf(app).iphone;
   const store = await getStore();
   const plans = plansIn(text.lang, await getPlans(store));
   const builds = await store.listBuildsByApp(app.id, 50);
@@ -315,7 +330,7 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
           ? t("builds.licenseExpired", { page: licenseName })
           : null;
   const disabledReason = licenseProblem ?? (!setupDone ? t("builds.finishSetup") : running ? t("builds.inProgress") : null);
-  const wa = { wa: (chunk: string) => <a href={contact.whatsappUrl}>{chunk}</a> };
+  const wa = { wa: (chunk: string) => <a href={support.url}>{chunk}</a> };
   // 132.59 A Studio project is offered Studio's plans, never the regular ones.
   const autoRebuildTo = lowestPlanWith(effective, (p) => hasFeature(p, "auto_rebuild"), plan, isStudioProject(app) ? "studio" : undefined);
 
@@ -447,10 +462,12 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
                   <Icon name="publish" size={18} />
                   {t("builds.publishing")}
                 </Link>
-                <a href="#h-guides" className={kit.menuItem}>
-                  <Icon name="menu_book" size={18} />
-                  {t("builds.guides")}
-                </a>
+                {guides.length ? (
+                  <a href="#h-guides" className={kit.menuItem}>
+                    <Icon name="menu_book" size={18} />
+                    {t("builds.guides")}
+                  </a>
+                ) : null}
               </KitMore>
             </div>
           </div>
@@ -1019,38 +1036,34 @@ export default async function BuildsPage({ searchParams }: PageProps<"/dashboard
       </KitSettings>
 
       {/* The step-by-step guides for each store, and 31 Apple's rules for what this app sells (nothing for apps that sell nothing), folded. */}
-      <div id="h-guides" className="flex scroll-mt-6 flex-col gap-2">
-        <h2 className="m-0 px-1 text-[13px] font-bold text-(--sp-muted)">{t("builds.stores")}</h2>
-        <KitFold summary={t("builds.guides")} icon="menu_book">
-          <ul className="m-0 flex list-none flex-col gap-1 p-0">
-            {(
-              [
-                ["/docs/google-play", "builds.guideGoogle"],
-                ["/docs/app-store", "builds.guideApple"],
-                ["/docs/galaxy-store", "builds.guideGalaxy"],
-                ["/docs/huawei-appgallery", "builds.guideHuawei"],
-                ["/docs/xiaomi-getapps", "builds.guideXiaomi"],
-              ] as const
-            ).map(([href, label]) => (
-              <li key={href}>
-                <Link href={localePath(lang, href)} className="flex items-center gap-3 rounded-xl px-2 py-2 font-semibold text-(--sp-ink) no-underline hover:bg-(--sp-tile) hover:text-(--sp-ink)">
-                  <Icon name="menu_book" size={18} className="text-(--sp-muted)" />
-                  <span className="min-w-0 flex-1">
-                    {t(label)}
-                    <span className="block text-[13px] font-normal text-(--sp-muted)">{t("builds.stepByStep")}</span>
-                  </span>
-                  <Icon name="chevron_right" size={18} className="text-(--sp-muted)" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </KitFold>
-        {wordsOf(app).iphone ? (
-          <KitFold summary={t("builds.iphoneRules")} icon="phone_iphone">
-            <p className="m-0">{k(wordsOf(app).iphone!)}</p>
-          </KitFold>
-        ) : null}
-      </div>
+      {guides.length || iphoneRules ? (
+        <div id="h-guides" className="flex scroll-mt-6 flex-col gap-2">
+          <h2 className="m-0 px-1 text-[13px] font-bold text-(--sp-muted)">{t("builds.stores")}</h2>
+          {guides.length ? (
+            <KitFold summary={t("builds.guides")} icon="menu_book">
+              <ul className="m-0 flex list-none flex-col gap-1 p-0">
+                {guides.map(({ href, label }) => (
+                  <li key={href}>
+                    <Link href={href} className="flex items-center gap-3 rounded-xl px-2 py-2 font-semibold text-(--sp-ink) no-underline hover:bg-(--sp-tile) hover:text-(--sp-ink)">
+                      <Icon name="menu_book" size={18} className="text-(--sp-muted)" />
+                      <span className="min-w-0 flex-1">
+                        {t(label)}
+                        <span className="block text-[13px] font-normal text-(--sp-muted)">{t("builds.stepByStep")}</span>
+                      </span>
+                      <Icon name="chevron_right" size={18} className="text-(--sp-muted)" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </KitFold>
+          ) : null}
+          {iphoneRules ? (
+            <KitFold summary={t("builds.iphoneRules")} icon="phone_iphone">
+              <p className="m-0">{k(iphoneRules)}</p>
+            </KitFold>
+          ) : null}
+        </div>
+      ) : null}
     </KitPage>
   );
 }

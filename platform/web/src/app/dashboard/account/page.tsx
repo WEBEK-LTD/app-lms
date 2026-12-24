@@ -7,6 +7,7 @@ import { marketingAllowed } from "@/lib/mailing/consent";
 import { COUNTRY_MESSAGES, countryName, countryOptions } from "@/lib/account/country";
 import { SignOutEverywhere, TwoStepSettings } from "@/components/two-step-settings";
 import { KitCallout, KitHeader, KitHero, KitPage, KitSettingRow, KitSettings, KitStatus } from "@/components/studio-page";
+import { currentBrand } from "@/lib/agencies/current";
 import { requireClient } from "@/lib/auth/session";
 import { dashboardText } from "@/lib/dashboard-lang";
 import type { DashKey } from "@/i18n/dashboard";
@@ -63,7 +64,7 @@ export default async function AccountPage({ searchParams }: PageProps<"/dashboar
           </div>
         ) : (
           <>
-            <TwoStepSettings user={me} from="dashboard" t={t} lang={lang} setup={query.setup === "1"} look="row" />
+            <TwoStepSettings user={me} from="dashboard" t={t} lang={lang} setup={query.setup === "1"} look="row" issuer={(await currentBrand())?.name} />
             <SignOutEverywhere t={t} look="row" />
           </>
         )}

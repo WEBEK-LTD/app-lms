@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { richText } from "@/i18n/rich";
-import { localePath } from "@/i18n/paths";
 import { APP_RESTORE_DAYS, appDeletionRefusal } from "@/lib/apps/deletion";
 import type { ClientContext } from "@/lib/auth/session";
 import { contextCan } from "@/lib/auth/session";
@@ -8,6 +7,7 @@ import { dashboardText } from "@/lib/dashboard-lang";
 import { getStore } from "@/lib/data";
 import type { App } from "@/lib/data/types";
 import { AppDeletionForm } from "./app-deletion-form";
+import { RefundText } from "./refund-text";
 import { Icon } from "./icon";
 import { isStudioProject } from "@/lib/studio/section";
 import { Notice } from "./ui";
@@ -20,7 +20,7 @@ import { Notice } from "./ui";
  */
 export async function AppDeletion({ context, app, name }: { context: ClientContext; app: App; name: string }) {
   if (!contextCan(context, "apps")) return null;
-  const { t, k, lang } = await dashboardText();
+  const { t, k } = await dashboardText();
   const refusal = appDeletionRefusal(context);
   const link = (href: string) =>
     function LinkedWords(chunk: string) {
@@ -46,7 +46,9 @@ export async function AppDeletion({ context, app, name }: { context: ClientConte
             <ul className="m-0 flex flex-col gap-2 ps-5 text-[15px] leading-relaxed text-ink-3">
               <li>{t("apps.goesNow")}</li>
               <li>{t("apps.goesData")}</li>
-              <li>{richText(t("apps.goesPlan"), { refund: link(localePath(lang, "/refund")) })}</li>
+              <li>
+                <RefundText text={t("apps.goesPlan")} />
+              </li>
             </ul>
             <h3 className="m-0 mt-1 text-[15px] font-bold">{t("apps.whatStays")}</h3>
             <ul className="m-0 flex flex-col gap-2 ps-5 text-[15px] leading-relaxed text-ink-3">

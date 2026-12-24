@@ -16,7 +16,6 @@ import { siteMatch, siteRunsLine } from "@/lib/app/site-match";
 import { SETUP_STEPS, STEP_LABEL, nextStep, stepStatus, type SetupStep } from "@/lib/app/setup";
 import { contextCan, requireClient, type ClientContext } from "@/lib/auth/session";
 import { currentBrand, supportContact } from "@/lib/agencies/current";
-import { askWords, type SupportContact } from "@/lib/agencies/support";
 import { AppDeletedNotice } from "@/components/app-deletion";
 import { contentNavOf } from "@/lib/app/kinds";
 import { pathPermission } from "@/lib/team/permissions";
@@ -191,7 +190,7 @@ function stepHref(step: SetupStep): string {
 }
 
 /** The shortcuts that fit the app: its content, its users, its files and help. */
-function shortcuts(app: App, support: SupportContact, { t, lang }: DashboardText): { href: string; icon: IconName; title: string; text: string; external?: boolean }[] {
+function shortcuts(app: App, supportUrl: string, { t }: DashboardText): { href: string; icon: IconName; title: string; text: string; external?: boolean }[] {
   const content: Record<string, { href: string; icon: IconName; title: string; text: string }> = {
     catalog: { href: "/dashboard/catalog/new", icon: "inventory_2", title: t("overview.addProduct"), text: t("overview.addProductText") },
     courses: { href: "/dashboard/courses", icon: "school", title: t("overview.addCourse"), text: t("overview.addCourseText") },
@@ -203,7 +202,7 @@ function shortcuts(app: App, support: SupportContact, { t, lang }: DashboardText
     ...(app.connector && content[app.connector.kind] ? [content[app.connector.kind]!] : []),
     ...(app.backend === "hosted" ? [{ href: "/dashboard/notifications", icon: "notifications" as const, title: t("overview.sendNotification"), text: t("overview.sendNotificationText") }] : []),
     { href: "/dashboard/builds", icon: "download", title: t("overview.getFiles"), text: t("overview.getFilesText") },
-    { href: support.url, icon: "support_agent", title: t("overview.getHelp"), text: askWords(support, lang, t("overview.getHelpText")), external: true },
+    { href: supportUrl, icon: "support_agent", title: t("overview.getHelp"), text: t("overview.getHelpText"), external: true },
   ];
 }
 
@@ -694,7 +693,7 @@ export default async function OverviewPage({ searchParams }: PageProps<"/dashboa
           {t("overview.shortcuts")}
         </h2>
         <div className="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))]">
-          {shortcuts(app, support, text).map((s) => (
+          {shortcuts(app, support.url, text).map((s) => (
             <LinkCard key={s.href} {...s} />
           ))}
         </div>

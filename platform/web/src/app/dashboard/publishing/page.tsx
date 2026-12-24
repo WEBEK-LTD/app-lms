@@ -51,7 +51,8 @@ import { deliverySettingsOf } from "@/lib/delivery/settings";
 import { readiness, readyToSubmit } from "@/lib/publishing/readiness";
 import { REJECTION_LINK } from "@/lib/publishing/review";
 import { appUrl } from "@/lib/env";
-import { localePath } from "@/i18n/paths";
+import { ourPages } from "@/lib/agencies/current";
+import { ourText } from "@/components/our-text";
 import { publishingStatusIn } from "@/lib/publishing/status-lang";
 import { richText } from "@/i18n/rich";
 import { formatList } from "@/i18n/format";
@@ -119,6 +120,8 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
   if (!app) redirect("/dashboard/app-type");
   const text = await dashboardText();
   const { t, k, lang } = text;
+  const ours = await ourPages(lang);
+  const guides = ourText(t("publishing.selfStep2"), { play: ours("/guides/google-play"), apple: ours("/guides/app-store") });
   const saving = t("common.saving");
   const name = appLabel(app) === "Untitled app" ? k("Untitled app") : appLabel(app);
   const query = await searchParams;
@@ -241,12 +244,7 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
           <KitFold summary={t("studioPage.howItWorks")} icon="menu_book">
             <ol className="m-0 list-decimal space-y-2 ps-5 text-[15px] leading-relaxed marker:font-bold">
               <li>{richText(t("publishing.selfStep1"), { link: (chunk) => <Link href="/dashboard/builds">{chunk}</Link> })}</li>
-              <li>
-                {richText(t("publishing.selfStep2"), {
-                  play: (chunk) => <Link href={localePath(lang, "/guides/google-play")}>{chunk}</Link>,
-                  apple: (chunk) => <Link href={localePath(lang, "/guides/app-store")}>{chunk}</Link>,
-                })}
-              </li>
+              {guides ? <li>{guides}</li> : null}
               <li>{richText(t("publishing.selfStep3"), { link: (chunk) => <Link href="/dashboard/publishing/more-stores">{chunk}</Link> })}</li>
               <li>
                 {richText(keys.play || keys.appStore ? t("publishing.selfStep4Saved") : t("publishing.selfStep4None"), {

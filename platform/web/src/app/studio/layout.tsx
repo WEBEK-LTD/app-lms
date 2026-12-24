@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { DashboardI18n, DocumentLang } from "@/components/dashboard-i18n";
+import { OurPagesProvider } from "@/components/our-pages";
 import { dashboardMessages, knownEnglish } from "@/i18n/dashboard";
 import { WorkingInAccount } from "@/components/working-in-account";
 import { getClientContext } from "@/lib/auth/session";
-import { clientBrand } from "@/lib/agencies/brand";
+import { currentBrand } from "@/lib/agencies/current";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { ShopSampleProvider } from "@/components/studio/shop-sample";
 import { getStore } from "@/lib/data";
@@ -35,8 +36,7 @@ const studioFont = `${cairoLatin.style.fontFamily}, ${cairoArabic.style.fontFami
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await dashboardText();
   // 92.8 A white-labelled agency's client: its agency's name on the tab.
-  const context = await getClientContext();
-  const brand = context ? await clientBrand(await getStore(), context.client) : null;
+  const brand = await currentBrand();
   return { title: { default: t("studio.title"), template: brand ? `%s · ${brand.name}` : "%s · Yallapp Studio" }, robots: { index: false } };
 }
 
@@ -51,6 +51,7 @@ export default async function StudioLayout({ children }: { children: React.React
   // 132.110 Our team in a client's account: the banner on every Studio page (the editor keeps its full height below it).
   const context = await getClientContext();
   const team = Boolean(context?.staff);
+  const brand = await currentBrand();
   return (
     <DashboardI18n lang={lang} messages={dashboardMessages(lang)} knownEnglish={lang === "en" ? {} : knownEnglish()}>
       <DocumentLang lang={lang} />
@@ -62,7 +63,10 @@ export default async function StudioLayout({ children }: { children: React.React
           </div>
         ) : null}
         {/* 175 Studio's samples (the gift checkout's) in the shop's currency, places and today. */}
-        <ShopSampleProvider value={context ? shopSampleOf(context.app, context.client, await currentRates(await getStore()), new Date()) : null}>{children}</ShopSampleProvider>
+        <ShopSampleProvider value={context ? shopSampleOf(context.app, context.client, await currentRates(await getStore()), new Date()) : null}>
+          {/* 92.14 The editor's help: none of our guides for a white-labelled agency's client. */}
+          <OurPagesProvider whiteLabel={brand !== null}>{children}</OurPagesProvider>
+        </ShopSampleProvider>
       </div>
     </DashboardI18n>
   );

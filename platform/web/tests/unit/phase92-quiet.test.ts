@@ -128,4 +128,34 @@ describe("92.13 an agency whose clients we don't contact", () => {
     await store.updateAgency(agency.id, { noContact: false }, NOW);
     expect(await bell(cafe)).toContain("announcement:a-offer");
   });
+
+  it("92.14 leaves our own links out of the service news of a white-labelled agency's clients, and keeps its words", async () => {
+    const branded = await agencyOf("branded@a.test", { brand: BRAND }, "tier_2");
+    const shop = await clientOf(branded, "shop@a.test");
+    const news = {
+      ...announcement("a-update", "update"),
+      body: "New orders page. Read [how it works](/docs/orders) or [ask us](https://wa.me/15550001111). It is on [your orders](https://yallapp.com.tr/dashboard/orders?tab=new), as [Google asks](https://support.google.com/a(1)).",
+      bodyAr: "صفحة طلبات جديدة: [الدليل](/ar/docs/orders).",
+      linkUrl: "/pricing",
+      linkLabel: "See the plans",
+    };
+    const plain = announcement("a-plain", "maintenance");
+    const [seen, same] = await announcementsReaching(store, shop, [news, plain]);
+    expect(seen).toEqual({
+      ...news,
+      body: "New orders page. Read how it works or ask us. It is on [your orders](/dashboard/orders?tab=new), as [Google asks](https://support.google.com/a(1)).",
+      bodyAr: "صفحة طلبات جديدة: الدليل.",
+      linkUrl: null,
+      linkLabel: null,
+    });
+    // Nothing of ours in it: the same announcement.
+    expect(same).toBe(plain);
+    // Its button to the dashboard or another site stays, with its words.
+    for (const [linkUrl, kept] of [["/dashboard/orders", "/dashboard/orders"], ["https://www.yallapp.com.tr/studio", "/studio"], ["https://support.google.com/x", "https://support.google.com/x"]] as const)
+      expect((await announcementsReaching(store, shop, [{ ...news, linkUrl }]))[0]).toMatchObject({ linkUrl: kept, linkLabel: "See the plans" });
+    for (const linkUrl of ["mailto:team@yallapp.test", "tel:+15550001111", "https://yallapp.com.tr/business", "https://community.yallapp.com.tr/"]) expect((await announcementsReaching(store, shop, [{ ...news, linkUrl }]))[0]!.linkUrl).toBeNull();
+    // An agency we don't contact without white label, and a client of ours: our news as it is.
+    expect(await announcementsReaching(store, cafe, [news])).toEqual([news]);
+    expect(await announcementsReaching(store, direct, [news])).toEqual([news]);
+  });
 });

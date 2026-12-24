@@ -5,7 +5,8 @@ import { BarList, DataTable, KpiTiles, percent, RetentionTiles } from "@/compone
 import { Icon } from "@/components/icon";
 import { EmptyState, Notice, PageHeader, Section, btn } from "@/components/ui";
 import { PageGroup } from "@/components/page-kit";
-import { localePath } from "@/i18n/paths";
+import { ourPages } from "@/lib/agencies/current";
+import { ourText } from "@/components/our-text";
 import { richText } from "@/i18n/rich";
 import { compactIn } from "@/lib/analytics/format";
 import { loadReport, rangeFrom, RANGE_PRESETS, MIN_SEARCH_COUNT, type AnalyticsReport } from "@/lib/analytics/report";
@@ -97,6 +98,7 @@ export default async function AnalyticsPage({ searchParams }: PageProps<"/dashbo
   const { app, client, license } = await requireClient("analytics");
   const text = await dashboardText();
   const { t, k, lang, num } = text;
+  const guide = ourText(t("analytics.guide"), { link: (await ourPages(lang))("/docs/analytics") });
   if (!app) {
     return (
       <div className="flex max-w-[620px] flex-col gap-3">
@@ -333,9 +335,7 @@ export default async function AnalyticsPage({ searchParams }: PageProps<"/dashbo
         <WeeklyForm on={app.weeklySummary !== false} />
       </PageGroup>
 
-      <p className="m-0 text-sm text-muted">
-        {richText(t("analytics.guide"), { link: (chunk) => <Link href={localePath(lang, "/docs/analytics")}>{chunk}</Link> })}
-      </p>
+      {guide ? <p className="m-0 text-sm text-muted">{guide}</p> : null}
     </div>
   );
 }

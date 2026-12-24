@@ -9,6 +9,7 @@ import { Countdown } from "@/components/studio-market/countdown";
 import { ApplyForm, DemoButton, PageChips, PlanPicker, TemplateDemo, TemplateStage, type DemoPage, type MineApp, type PlanChoice } from "@/components/studio-market/template-view";
 import { Notice, formatDate } from "@/components/ui";
 import { countryName } from "@/lib/account/country";
+import { ourPages } from "@/lib/agencies/current";
 import { appLabel } from "@/lib/app/label";
 import { assetUrl } from "@/lib/assets";
 import { contextCan, requireClient } from "@/lib/auth/session";
@@ -90,7 +91,10 @@ export default async function TemplatePage({ params, searchParams }: PageProps<"
   const myRating = owner && !own && licences.length ? await store.getMarketRatingByBuyer(template.id, context.client.id) : null;
   const me = context.member ?? context.user;
   const profile = publicProfile(designer);
-  const designerHref = chip.page && designerTemplates.length ? designerPath(designer.slug) : `/studio/market?designer=${designer.slug}`;
+  // 92.14 The designer's public page is on our website: a white-labelled agency's client gets their templates here instead.
+  const ours = await ourPages(lang);
+  const publicPage = chip.page && designerTemplates.length && ours("/designers");
+  const designerHref = publicPage ? designerPath(designer.slug) : `/studio/market?designer=${designer.slug}`;
 
   const pageTitle = (p: (typeof file.pages)[number]) => (p.translations?.[lang as "ar"]?.title as string | undefined) || p.title;
   const pages: DemoPage[] = file.pages.flatMap((p) => {
@@ -207,15 +211,18 @@ export default async function TemplatePage({ params, searchParams }: PageProps<"
   ) : null;
 
   let action: React.ReactNode;
+  const designerArea = ours(`/designer/publish?id=${template.id}`);
   if (own) {
     action = (
       <Notice tone="info" icon="draw">
         <b>{t("studioMarket.ownTemplate")}</b>
         <br />
         {t("studioMarket.ownTemplateText")}{" "}
-        <Link href={`/designer/publish?id=${template.id}`} className="font-semibold">
-          {t("studioMarket.editInDesigner")}
-        </Link>
+        {designerArea ? (
+          <Link href={designerArea} className="font-semibold">
+            {t("studioMarket.editInDesigner")}
+          </Link>
+        ) : null}
       </Notice>
     );
   } else if (!owner) {

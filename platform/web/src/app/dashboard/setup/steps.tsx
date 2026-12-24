@@ -26,6 +26,8 @@ import { PhoneFrame } from "@/components/device-frame";
 import { useDashT, useKnownText } from "@/components/dashboard-i18n";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
+import { useOurPages } from "@/components/our-pages";
+import { ourText } from "@/components/our-text";
 import { ApnsKeyFields, type SavedApnsKey } from "@/components/apns-key-fields";
 import type { IconName } from "@/components/icon-names";
 import { btn } from "@/components/ui";
@@ -384,6 +386,8 @@ export function WebsiteStep({
   const guard = useFormLeaveGuard(t("common.leaveUnsaved"));
   const known = useKnownText();
   const here = useHere();
+  const ours = useOurPages();
+  const installGuide = ours("/guides/install-plugin");
   const [state, action] = useActionState(saveWebsiteAction, initialFormState as WebsiteFormState);
   const [check, checkAction, checking] = useActionState(checkApiAction, { result: null });
   // 25 "Connect with …" and "Disconnect" for platforms connected through Yallapp's partner app.
@@ -518,7 +522,8 @@ export function WebsiteStep({
                 <Icon name="link_off" size={20} className="text-muted" />
                 <span>
                   {richText(t("setup.notConnected", { page: known("License & plugin") }), {
-                    install: (chunk) => <Link href="/guides/install-plugin">{chunk}</Link>,
+                    // 92.14 The words stay without the link where our guide isn't shown.
+                    install: (chunk) => (installGuide ? <Link href={installGuide}>{chunk}</Link> : chunk),
                     license: (chunk) => <Link href={here("/dashboard/license")}>{chunk}</Link>,
                   })}
                 </span>
@@ -574,7 +579,7 @@ export function WebsiteStep({
               required
               defaultValue={v(state, "apiBaseUrl", apiBaseUrl)}
               placeholder="https://api.your-site.com/yallapp/v1"
-              hint={richText(t("setup.yourApiHint"), { link: (chunk) => <Link href="/guides/custom-api">{chunk}</Link> })}
+              hint={ourText(t("setup.yourApiHint"), { link: ours("/guides/custom-api") })}
               error={state.errors?.apiBaseUrl}
             />
             <div className="flex flex-col gap-3 rounded-xl border border-line bg-sand p-4">
@@ -1830,11 +1835,12 @@ function OwnFirebaseFields({ state, saved }: { state: FormState; saved: SavedFir
 /** The text and the two files of the client's own Firebase project. */
 function OwnFirebaseFiles({ state, saved }: { state: FormState; saved: SavedFirebase }) {
   const t = useDashT();
+  const ours = useOurPages();
   return (
     <>
       <p className="m-0 flex gap-2 text-sm leading-relaxed text-ink-4">
         <Icon name="notifications" size={20} className="text-muted" />
-        <span>{richText(t("setup.pushText"), { link: (chunk) => <Link href="/guides/push-notifications">{chunk}</Link> })}</span>
+        <span>{ourText(t("setup.pushText"), { link: ours("/guides/push-notifications") })}</span>
       </p>
       {saved.android ? <SavedKey title="google-services.json" detail="Android" store="firebase-android" /> : null}
       <FileInput
