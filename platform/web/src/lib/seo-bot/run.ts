@@ -38,7 +38,7 @@ export function seoBotDeps(store: DataStore): SeoBotDeps {
         await submitIndexNow({ store, base: siteUrl() }, paths, BOT_ACTOR).catch((error: unknown) => console.error("[seo] indexnow", error instanceof Error ? error.message : String(error)));
       });
     },
-    // 282 Our own pages from this deploy's Netlify address, not through the server in front of the public one.
+    // 282 Our own pages from Netlify's address of the site, not through the server in front of the public one.
     siteFetch: ownSiteFetch(siteUrl(), ownReadBase()),
     speedFetch: (url, init) => fetch(url, init),
     background: (work) => after(work),
