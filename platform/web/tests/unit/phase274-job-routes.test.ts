@@ -47,6 +47,18 @@ describe("274 the frequent job's budget", () => {
     expect(log.mock.calls.some(([line]) => typeof line === "string" && line.startsWith("[frequent] time budget used; left for the next run: "))).toBe(true);
   }, 60_000);
 
+  it("274.8 says in the log where a slow run's time went, each part by its name", async () => {
+    const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
+    // The clock goes 60 ms further each time it's read: every part takes at least that.
+    let now = Date.now();
+    vi.spyOn(Date, "now").mockImplementation(() => (now += 60));
+    const { POST } = await import("@/app/api/internal/frequent/route");
+    expect((await POST(post("frequent", false))).status).toBe(200);
+    const line = log.mock.calls.map(([l]) => l as unknown).find((l): l is string => typeof l === "string" && l.startsWith("[frequent] took ")) ?? "";
+    expect(line).toMatch(/^\[frequent\] took \d+ ms: .+, the rest \d+$/);
+    for (const part of ["setup", "scheduled notifications", "automatic builds", "order updates", "library", "daily summaries", "group buying", "watch", "pendingPayments", "contracts"]) expect(line, part).toMatch(new RegExp(`\\b${part} \\d+`));
+  }, 60_000);
+
   it("a call without the scheduled mark runs every part", async () => {
     vi.spyOn(console, "log").mockImplementation(() => undefined);
     const { POST } = await import("@/app/api/internal/frequent/route");
