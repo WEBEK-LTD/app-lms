@@ -43,7 +43,7 @@ export default async function AppMovePage({ params, searchParams }: PageProps<"/
   const now = new Date();
 
   const message = (tone: "ok" | "warn", body: string) => (
-    <div role={tone === "ok" ? "status" : "alert"} className={`flex items-start gap-3 rounded-2xl px-5 py-4 text-[15px] leading-relaxed ${tone === "ok" ? "bg-[#E3F2E9] text-[#14532D]" : "bg-[#FFF6F0] text-[#7C2D12]"}`}>
+    <div role={tone === "ok" ? "status" : "alert"} className={`flex items-start gap-3 rounded-2xl px-5 py-4 text-[15px] leading-relaxed ${tone === "ok" ? "bg-[#E3F2E9] text-[#14532D] in-dark:bg-success-bg in-dark:text-success" : "bg-[#FFF6F0] text-[#7C2D12] in-dark:bg-warn-bg in-dark:text-warn"}`}>
       <Icon name={tone === "ok" ? "check_circle" : "warning"} size={22} />
       <span>{body}</span>
     </div>
@@ -99,7 +99,7 @@ export default async function AppMovePage({ params, searchParams }: PageProps<"/
             {shown ? <AppRow app={shown} /> : null}
             <div className="grid gap-3 rounded-2xl border border-line bg-sand p-5 sm:grid-cols-[1fr_auto_1fr] sm:items-center">
               <Party label={t("working.from")} user={fromUser} />
-              <span className="hidden text-2xl font-bold text-[#C2410C] sm:block" aria-hidden="true">
+              <span className="hidden text-2xl font-bold text-accent sm:block" aria-hidden="true">
                 {text.dir === "rtl" ? "←" : "→"}
               </span>
               <Party label={t("working.to")} user={toUser} />
@@ -108,7 +108,7 @@ export default async function AppMovePage({ params, searchParams }: PageProps<"/
               <div className="flex flex-col gap-2 text-[15px] leading-relaxed text-ink-4">
                 <div className="flex flex-wrap gap-2">
                   {planLines.map((line) => (
-                    <span key={line} className="rounded-full bg-[#E3F2E9] px-3.5 py-1.5 text-sm font-bold text-[#14532D]">
+                    <span key={line} className="rounded-full bg-[#E3F2E9] px-3.5 py-1.5 text-sm font-bold text-[#14532D] in-dark:bg-success-bg in-dark:text-success">
                       {line}
                     </span>
                   ))}
@@ -194,5 +194,5 @@ function Party({ label, user }: { label: string; user: User }) {
 }
 
 function Pill({ label, value, moves }: { label: string; value: string; moves: boolean }) {
-  return <span className={`rounded-full px-3.5 py-1.5 text-sm font-bold ${moves ? "bg-[#E3F2E9] text-[#14532D]" : "bg-[#EEEAE2] text-[#3F3C55]"}`}>{`${label}: ${value}`}</span>;
+  return <span className={`rounded-full px-3.5 py-1.5 text-sm font-bold ${moves ? "bg-[#E3F2E9] text-[#14532D] in-dark:bg-success-bg in-dark:text-success" : "bg-[#EEEAE2] text-[#3F3C55] in-dark:bg-step in-dark:text-ink-3"}`}>{`${label}: ${value}`}</span>;
 }

@@ -283,10 +283,10 @@ export function TitlesForm(props: TitlesFormProps) {
         </div>
         <div className="rounded-2xl border border-line bg-sand p-3 sm:p-4">
           <div className="mx-auto max-w-[640px] rounded-xl bg-white p-4" style={{ fontFamily: "Arial, Helvetica, sans-serif" }}>
-            <p dir={dir} lang={lang} className="m-0 text-[20px] leading-[26px] text-[#1a0dab]" data-testid="titles-preview-title">
+            <p dir={dir} lang={lang} className="m-0 text-[20px] leading-[26px] text-[#1a0dab] in-dark:text-[#99c3ff]" data-testid="titles-preview-title">
               {shownTitle}
             </p>
-            <p dir={dir} lang={lang} className="m-0 mt-1 text-[14px] leading-[22px] text-[#4d5156]" data-testid="titles-preview-description">
+            <p dir={dir} lang={lang} className="m-0 mt-1 text-[14px] leading-[22px] text-[#4d5156] in-dark:text-[#bfbfbf]" data-testid="titles-preview-description">
               {shownDescription || "—"}
             </p>
           </div>
