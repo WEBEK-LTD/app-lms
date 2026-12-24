@@ -255,8 +255,8 @@ tags:
       Roadmap 112.3: these screens are in the company's second app made for
       couriers (build config `role: courier`) only; its customers' app has
       none. `DeliveryConfig.courier_app` says where they were before:
-      `same`, in the company's app, shown only to couriers, which apps built
-      before 112.3 still do; `bundle`, in the second app;
+      `same`, in the company's app, shown only to couriers, which older
+      apps still do; `bundle`, in the second app;
       `yallapp_courier`, in the shared Yallapp Courier app, while the
       company's app has none.
 
@@ -303,7 +303,7 @@ tags:
     description: |
       Roadmap 115. The marketplace: many restaurants, supermarkets and shops in
       one app (a Yallapp Studio project of the kind `marketplace`, whose plan has the `market` feature,
-      growing 105.1's food delivery). Vendors are of three kinds
+      growing the food delivery above). Vendors are of three kinds
       (`restaurant`, `grocery`, `shop`); restaurants have menus, groceries and
       shops have departments, aisles and products, some sold by weight. The
       customer finds vendors (`GET /market/vendors`, `GET /market/search`),
@@ -405,7 +405,7 @@ tags:
       Roadmap 112.3: these screens are in the company's second app made for
       drivers (build config `role: driver`) only; its riders' app has none.
       `RidesConfig.driver_app` says where they were before: `same`, in the
-      company's app, shown only to drivers, which apps built before 112.3
+      company's app, shown only to drivers, which older apps
       still do; `bundle`, in the second app.
   - name: Taxi
     description: |
@@ -3015,7 +3015,7 @@ paths:
       description: >-
         Published courses. A private course (WordPress's Private visibility, which the LMS
         uses to hide a course from its catalog) is never listed, not even to its students:
-        they find it in `GET /me/courses` (50).
+        they find it in `GET /me/courses`.
       security: [{}, { bearerAuth: [] }]
       parameters:
         - $ref: '#/components/parameters/DisplayCurrency'
@@ -3061,7 +3061,7 @@ paths:
         A private course opens only for the students enrolled in it (bought, free or added by
         an administrator) and for whoever may read it on the website (its author, editors and
         administrators); anyone else gets `404 not_found`, as for a course that doesn't
-        exist (50). A course with a password on the website (roadmap 62) shows in the catalog
+        exist. A course with a password on the website (roadmap 62) shows in the catalog
         and opens as `password_protected`; see `CourseDetail`.
       security: [{}, { bearerAuth: [] }]
       parameters:
@@ -3158,7 +3158,7 @@ paths:
         with its lessons, quizzes, assignments and live classes in order. Items the student
         can't open are returned with `locked` set and no content. A private course's
         curriculum is `404 not_found` for whoever can't open the course (`GET
-        /courses/{course_id}`, 50). A course with a password on the website (62) has no topics
+        /courses/{course_id}`). A course with a password on the website has no topics
         for a student who isn't in it.
       security: [{}, { bearerAuth: [] }]
       parameters:
@@ -3212,7 +3212,7 @@ paths:
       operationId: enrollFree
       summary: Enroll in a free course
       description: >-
-        A course with a password on the website (62) is `403 enrollment_disabled`: the student
+        A course with a password on the website is `403 enrollment_disabled`: the student
         joins it on the website, where its password is entered.
         A course that needs a membership the student doesn't have (90.3,
         `CourseDetail.membership`) is `403 membership_required`.
@@ -3234,7 +3234,7 @@ paths:
       tags: [Learning]
       operationId: listMyCourses
       summary: List the student's courses
-      description: Private courses the student is enrolled in are listed too (50).
+      description: Private courses the student is enrolled in are listed too.
       parameters:
         - name: status
           in: query
@@ -3264,7 +3264,7 @@ paths:
       operationId: getLearningTime
       summary: The time the student spent learning this week
       description: >-
-        123 The last seven days to today (oldest first, in the academy's time zone), each
+        The last seven days to today (oldest first, in the academy's time zone), each
         with the minutes the student spent in lessons, the seven days' total against the
         seven before them, and the whole of it. The app counts the time
         (`POST /me/learning-time`).
@@ -3280,7 +3280,7 @@ paths:
       operationId: addLearningTime
       summary: Add the time spent in a lesson
       description: >-
-        123 The seconds the app counted while a lesson of the course was open and the app in
+        The seconds the app counted while a lesson of the course was open and the app in
         front, sent about once a minute and when the lesson closes; added to today's, at most
         a day's worth for each course.
       requestBody:
@@ -3351,7 +3351,7 @@ paths:
       description: >-
         Fails with `feature_disabled` when the LMS has no wishlist (`features.wishlist` is
         false). A course the student can't open (a private one they aren't in) is `404
-        not_found` (62).
+        not_found`.
       parameters:
         - $ref: '#/components/parameters/CourseId'
       responses:
@@ -3381,8 +3381,8 @@ paths:
       description: >-
         Free-preview lessons are public; everything else requires enrollment. A lesson of a
         private course is `404 not_found`, free previews included, for whoever can't open the
-        course (`GET /courses/{course_id}`, 50); so is a lesson of a course with a password on
-        the website for a student who isn't in it (62).
+        course (`GET /courses/{course_id}`); so is a lesson of a course with a password on
+        the website for a student who isn't in it.
       security: [{}, { bearerAuth: [] }]
       parameters:
         - $ref: '#/components/parameters/LessonId'
@@ -4064,7 +4064,7 @@ paths:
         135.5 Every currency with a day's rate, for the app's currency picker (the shop's
         own first, then the customer's region's, then these): named in the
         `Accept-Language` language. Send the one picked as `X-Currency` (or `?currency=`).
-        Rates are read once a day by Yallapp, never per request. 149 Only the app's own
+        Rates are read once a day by Yallapp, never per request. Only the app's own
         currencies when the owner chose some (`Config.customer_currency`), the shop's first;
         the shop's alone when the owner turned prices in the customer's currency off.
       security: [{}, { bearerAuth: [] }]
@@ -6284,7 +6284,7 @@ paths:
       tags: [Donations]
       operationId: listMyDonations
       summary: List the signed-in user's donations
-      description: Confirmed donations started from the app while signed in, newest first, each with its receipt; 47 refunded ones too, with `refunded_total`.
+      description: Confirmed donations started from the app while signed in, newest first, each with its receipt; refunded ones too, with `refunded_total`.
       parameters:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PerPage'
@@ -10025,8 +10025,7 @@ paths:
       operationId: searchTaxiPlaces
       summary: Places for where to
       description: |
-        The same as `GET /maps/places`, kept for the taxi apps built before
-        roadmap 112.
+        The same as `GET /maps/places`, kept for older taxi apps.
         Places matching what the rider typed, near them first, from the
         company's Google Maps (Places) or OpenStreetMap search server
         (`TaxiConfig.map.search`). A Google place comes without its position:
@@ -10131,9 +10130,9 @@ paths:
       description: |
         Places matching what the person typed, near them first, on the
         app's map: the company's Google Maps (Places) or OpenStreetMap
-        search server, or the platform's search server, or 112.6 MapTiler's
+        search server, or the platform's search server, or MapTiler's
         geocoding with the tiles' key (`search` in
-        `TaxiConfig.map`, `DeliveryConfig.map`, `FoodConfig.map`, 131
+        `TaxiConfig.map`, `DeliveryConfig.map`, `FoodConfig.map`, or
         `StoreConfig.shipping.map` for a shop priced by distance). A Google
         place comes without its position: ask `GET /maps/places/{place_id}`
         when the person picks it. `feature_disabled` (403) when the app's map
@@ -10324,7 +10323,7 @@ paths:
       tags: [Teachers]
       operationId: followTeacher
       summary: Follow a teacher
-      description: The student gets a push (`new_course`) when a new course of the teacher is published. 123 On WordPress too, for any course's teacher (`Instructor.following`).
+      description: The student gets a push (`new_course`) when a new course of the teacher is published. On WordPress too, for any course's teacher (`Instructor.following`).
       parameters:
         - $ref: '#/components/parameters/TeacherId'
       responses:

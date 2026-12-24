@@ -2,6 +2,7 @@ import "server-only";
 import { LOCALIZED } from "@/content/localized";
 import type { MarketingTranslation } from "@/content/translation-types";
 import type { Lang } from "@/i18n/config";
+import { KINDS, publicKindName } from "./app/kinds";
 import { DEMO_GUIDES, type DemoGuide } from "./demo/content";
 import type { DemoId } from "./demo/constants";
 import {
@@ -86,9 +87,13 @@ export function solutionFor(lang: Lang, id: string): LocalizedSolution | undefin
   return allSolutionsFor(lang).find((s) => s.id === id);
 }
 
-/** A kind's name ("Academy", "News & blog") in a language. */
+/** 293 The kinds public pages call by another name, by their own. */
+const PUBLIC_KIND_NAMES = new Map(KINDS.map((kind) => [kind.name, publicKindName(kind)]));
+
+/** A kind's name ("Academy", "News & blog") on public pages, in a language. */
 export function kindNameFor(lang: Lang, english: string): string {
-  return translation(lang)?.kindNames[english] ?? english;
+  const name = PUBLIC_KIND_NAMES.get(english) ?? english;
+  return translation(lang)?.kindNames[name] ?? name;
 }
 
 export interface LocalizedIntegration extends Integration {

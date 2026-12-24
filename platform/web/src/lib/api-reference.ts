@@ -42,6 +42,27 @@ const tidy = (value: string): string =>
     .filter(Boolean)
     .join("\n\n");
 
+/** A phase of the team's plan, as the contract's texts name it: "roadmap 118", "roadmap 100.7", or its number alone ("113.6"). */
+const PHASE = String.raw`(?:roadmap \d{2,3}(?:\.\d{1,2})?|\d{2,3}\.\d{1,2})`;
+const START = String.raw`(^|[.!?)\x60] |\n\n)`;
+const capital = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
+
+/**
+ * 293.7 The contract says which phase of the team's plan each part came
+ * with ("Roadmap 118.", "(roadmap 68)", "113.6 In a school…"). The website
+ * leaves them out: they mean nothing to the developers who read it.
+ */
+export function withoutPhases(text: string): string {
+  return text
+    .replace(new RegExp(String.raw` ?\(${PHASE}\)`, "gi"), "")
+    .replace(new RegExp(String.raw`,? ${PHASE}(?=\))`, "gi"), "")
+    .replace(new RegExp(String.raw`\(${PHASE}, `, "gi"), "(")
+    .replace(new RegExp(String.raw`\b${PHASE}'s `, "gi"), "")
+    .replace(new RegExp(String.raw`${START}${PHASE} \(([^()]+)\)\. `, "gi"), (_, start: string, inside: string) => `${start}${capital(inside)}. `)
+    .replace(new RegExp(String.raw`${START}${PHASE}[.:,]? (.)`, "gi"), (_, start: string, next: string) => `${start}${next.toUpperCase()}`)
+    .replace(new RegExp(String.raw`, ${PHASE} `, "gi"), ", ");
+}
+
 function access(operation: Obj, defaultSecurity: unknown): ApiEndpoint["access"] {
   const security = Array.isArray(operation.security) ? operation.security : Array.isArray(defaultSecurity) ? defaultSecurity : [];
   if (security.length === 0) return "public";
@@ -54,7 +75,7 @@ export function buildApiReference(contract: unknown): ApiReference {
   const info = obj(root.info);
   const tags: ApiTag[] = (Array.isArray(root.tags) ? root.tags : []).map((t) => ({
     name: str(obj(t).name),
-    description: tidy(str(obj(t).description)),
+    description: withoutPhases(tidy(str(obj(t).description))),
     endpoints: [],
   }));
   const byName = new Map(tags.map((t) => [t.name, t]));
@@ -65,7 +86,7 @@ export function buildApiReference(contract: unknown): ApiReference {
       const tagName = str((Array.isArray(operation.tags) ? operation.tags : [])[0]);
       const tag = byName.get(tagName);
       if (!tag) continue;
-      const description = tidy(str(operation.description));
+      const description = withoutPhases(tidy(str(operation.description)));
       tag.endpoints.push({
         id: str(operation.operationId),
         method: method.toUpperCase(),
@@ -83,7 +104,7 @@ export function buildApiReference(contract: unknown): ApiReference {
       if (!Object.keys(operation).length) continue;
       const tag = byName.get(str((Array.isArray(operation.tags) ? operation.tags : [])[0]));
       if (!tag) continue;
-      const description = tidy(str(operation.description));
+      const description = withoutPhases(tidy(str(operation.description)));
       tag.endpoints.push({
         id: str(operation.operationId),
         method: method.toUpperCase(),

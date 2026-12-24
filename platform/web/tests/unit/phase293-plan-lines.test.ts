@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 import { StudioPlans } from "@/components/studio-marketing";
 import { newYearCopyFor } from "@/content/occasions";
 import { formatMessage, messagesFor } from "@/i18n";
-import { planFor } from "@/lib/marketing-lang";
+import { KINDS, publicKindName } from "@/lib/app/kinds";
+import { kindNameFor, planFor, stepsFor } from "@/lib/marketing-lang";
 import { HIGHLIGHT_LIMITS, linesBeside, planHighlights, writtenByCode, type HighlightLang } from "@/lib/plan-highlights";
 import { PLAN_INFO, planSettingOf, plansWith, POUNDS_VIEW, SUPPORT_LEVELS, type PlanFeature, type PlanInfo, type PlanSetting } from "@/lib/plans";
 import { cardLines, missingChoices } from "@/site/pricing-cards";
@@ -284,6 +285,17 @@ describe("293 each card says a thing once", () => {
   it("names a kind of project the card has no choice for", () => {
     const plan = plansWith({ studio_1: keptEdit("studio_1", { features: studio(["ios", "travel", "car_showroom"]) }) }).studio_1;
     expect(texts("en", plan)).toContain("Projects: travel and car showrooms");
+  });
+});
+
+describe("293.6 the kind public pages never call a marketplace", () => {
+  it("is Multi-vendor among the templates' kinds and on How it works, in each language", () => {
+    expect(LANGS.map((lang) => kindNameFor(lang, "Marketplace"))).toEqual(["Multi-vendor", "متعدد المتاجر", "Çok satıcılı"]);
+    // The others by their own names.
+    expect(KINDS.filter((k) => publicKindName(k) !== k.name).map((k) => k.id)).toEqual(["marketplace"]);
+    expect(kindNameFor("ar", "School")).toBe("مدرسة");
+    for (const lang of LANGS) expect(JSON.stringify(stepsFor(lang)), lang).not.toMatch(/marketplace/i);
+    expect(JSON.stringify(stepsFor("en"))).toContain("Food delivery, Multi-vendor, Ride hailing");
   });
 });
 
