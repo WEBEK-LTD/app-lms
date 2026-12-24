@@ -23,7 +23,7 @@ import { PLAN_INFO, planPriceOf, type Plan } from "@/lib/plans";
 import { clearPlatformSettingsCache, getPlans } from "@/lib/settings/platform";
 import { OWNER_ACCESS } from "@/lib/team/permissions";
 import { days, KEY, NOW, setupClient } from "./helpers";
-import { fakePaypalBilling, fakeStripeBilling, saveAccounts, settle, startPaying, STRIPE } from "./phase291-fakes";
+import { fakePaypalBilling, fakeStripeBilling, PERIOD_END, saveAccounts, settle, startPaying, STRIPE } from "./phase291-fakes";
 
 /**
  * 291.12 What the dashboard says and offers about renewals: "it runs until"
@@ -70,6 +70,12 @@ vi.mock("@/components/two-step-settings", () => ({ TwoStepRecommendation: () => 
 vi.mock("@/components/app-deletion", () => ({ AppDeletedNotice: () => null }));
 vi.mock("@/components/samples", () => ({ AllSamples: () => null }));
 vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: async () => ({ get: () => undefined }) }));
+/** The emails sent: 298 the cancelled subscription's. */
+const mails: { key: string; to: string; values: Record<string, string> }[] = [];
+vi.mock("@/lib/email/send", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/email/send")>()),
+  sendTemplate: async (key: string, to: string, values: Record<string, string>) => void mails.push({ key, to, values }),
+}));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn(), revalidateTag: vi.fn() }));
 vi.mock("next/navigation", async (importOriginal) => ({
   ...(await importOriginal<typeof import("next/navigation")>()),
@@ -79,6 +85,7 @@ vi.mock("next/navigation", async (importOriginal) => ({
 }));
 
 const { scheduleDowngradeAction, cancelScheduledPlanAction, payPlanAction, checkCouponAction } = await import("@/app/actions/billing");
+const { stopRenewingAction, resumeRenewingAction, changeCardAction } = await import("@/app/actions/subscriptions");
 const { default: LicensePage } = await import("@/app/dashboard/license/page");
 const { default: AddonsPage } = await import("@/app/dashboard/addons/page");
 const { default: OverviewPage } = await import("@/app/dashboard/page");
@@ -203,6 +210,7 @@ const planLineIn = (markup: string) => {
 const callouts = (markup: string) => [...markup.matchAll(/<div role="(?:status|alert)"[\s\S]*?<\/div>/g)].map((m) => words(m[0]));
 
 beforeEach(() => {
+  mails.length = 0;
   clearPlatformSettingsCache();
   vi.useFakeTimers({ toFake: ["Date"], now: NOW });
 });
@@ -600,6 +608,87 @@ describe("291.12 the reminders to renew by hand", () => {
     const notices = await remindEndingAddons(deps(mailed) as never);
     expect(notices.map((n) => n.dedupeKey.split(":")[1]).sort()).toEqual(["came", "stopping"]);
     expect(mailed).toEqual(["addon_ends_soon", "addon_ends_soon"]);
+  });
+});
+
+describe("298 cancelling a subscription and bringing it back, from the page", () => {
+  const press = (action: (data: FormData) => Promise<void>, id: string) => redirectOf(() => action(form({ subscription: id })));
+
+  it("cancels the client's own, once, and emails it; then brings it back, charging nothing", async () => {
+    const { store, client, app, user } = await ada();
+    const stripe = fakeStripeBilling();
+    stripe.startedBefore();
+    vi.stubGlobal("fetch", stripe.fetcher);
+    const own = subscription({ clientId: client.id, appId: app.id, providerRef: "sub_1", currentPeriodEnd: new Date(PERIOD_END * 1000) });
+    await store.createYallappSubscription(own);
+    expect(await press(stopRenewingAction, own.id)).toBe("/dashboard/license?renewal=stopped");
+    expect(stripe.stops()).toEqual(["POST sub_1"]);
+    expect(await store.getYallappSubscription(own.id)).toMatchObject({ cancelAtPeriodEnd: true, stopAskedAt: null });
+    expect(mails.map((m) => [m.key, m.to])).toEqual([["subscription_cancelled", user.email]]);
+    expect(mails[0]!.values).toMatchObject({ provider: "Stripe", item: "The Pro plan" });
+    // Pressed again (an old tab): nothing more is asked or sent.
+    expect(await press(stopRenewingAction, own.id)).toBe("/dashboard/license?renewal=stopped");
+    expect([stripe.stops().length, mails.length]).toEqual([1, 1]);
+
+    expect(await press(resumeRenewingAction, own.id)).toBe("/dashboard/license?renewal=resumed");
+    expect(stripe.resumes()).toEqual(["POST sub_1"]);
+    expect(await store.getYallappSubscription(own.id)).toMatchObject({ status: "active", cancelAtPeriodEnd: false });
+    expect(callouts(await html(LicensePage as never, { renewal: "resumed" }))).toEqual(["Done: the subscription is back. It renews on its own when this period ends, and nothing was charged now."]);
+    expect(await press(resumeRenewingAction, own.id)).toBe("/dashboard/license?renewal=resumed");
+    expect(stripe.resumes()).toHaveLength(1);
+  });
+
+  it("Stripe not answering: a cancelling is asked again until it's done, bringing back changes nothing", async () => {
+    const { store, client, app } = await ada();
+    const stripe = fakeStripeBilling();
+    stripe.startedBefore();
+    stripe.state.down = true;
+    vi.stubGlobal("fetch", stripe.fetcher);
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const own = subscription({ clientId: client.id, appId: app.id, providerRef: "sub_1" });
+    await store.createYallappSubscription(own);
+    expect(await press(stopRenewingAction, own.id)).toBe("/dashboard/license?renewal=asked");
+    expect(await store.getYallappSubscription(own.id)).toMatchObject({ cancelAtPeriodEnd: false, stopAskedAt: NOW });
+    expect(mails).toEqual([]);
+    await store.updateYallappSubscription(own.id, { cancelAtPeriodEnd: true, stopAskedAt: null });
+    expect(await press(resumeRenewingAction, own.id)).toBe("/dashboard/license?renewal=busy");
+    expect(callouts(await html(LicensePage as never, { renewal: "busy" }))).toEqual(["The payment gateway didn't answer, so nothing was changed. Try again in a moment."]);
+    // Over at Stripe since.
+    Object.assign(stripe.state, { down: false });
+    stripe.state.subscription.status = "canceled";
+    expect(await press(resumeRenewingAction, own.id)).toBe("/dashboard/license?renewal=over");
+  });
+
+  it("not another client's, and our team in the account neither brings a charge back nor changes a card", async () => {
+    const { store, client, app, user } = await ada();
+    const stripe = fakeStripeBilling();
+    vi.stubGlobal("fetch", stripe.fetcher);
+    const theirs = subscription({ clientId: (await oldOwner(store)).id, appId: app.id, providerRef: "sub_9" });
+    await store.createYallappSubscription(theirs);
+    for (const action of [stopRenewingAction, resumeRenewingAction, changeCardAction]) {
+      expect(await press(action, theirs.id)).toBe("/dashboard/license#renewals");
+      expect(await press(action, "nothing")).toBe("/dashboard/license#renewals");
+    }
+    const own = subscription({ clientId: client.id, appId: app.id, providerRef: "sub_1", cancelAtPeriodEnd: true });
+    await store.createYallappSubscription(own);
+    state.staff = { ...user, id: "staff-1", email: "team@yallapp.test" };
+    for (const action of [resumeRenewingAction, changeCardAction]) expect(await press(action, own.id)).toBe("/dashboard/license");
+    expect(stripe.calls).toEqual([]);
+    expect(await store.getYallappSubscription(own.id)).toMatchObject({ cancelAtPeriodEnd: true });
+  });
+
+  it("an add-on's stays in its list, under its own name, with the same two buttons", async () => {
+    const { store, client, app } = await ada();
+    await store.createAppAddon({ ...newAppAddon({ client, appId: app.id, addon: PAGES_10, billing: "1", paymentId: null, grantedBy: null, now: NOW }), id: "ad-1", activeUntil: days(9) });
+    const own = subscription({ clientId: client.id, appId: app.id, purpose: "addon", plan: null, appAddonId: "ad-1", amountCents: 100, currentPeriodEnd: days(6) });
+    await store.createYallappSubscription(own);
+    const [renews] = renewalRowsIn((await html(LicensePage as never)).replace(/<dialog[\s\S]*?<\/dialog>/g, " "));
+    expect(renews).toMatchObject({ state: "renews", text: expect.stringMatching(/Renews on 18 Oct 2026 \(\$1\), through Stripe Change the card Cancel subscription$/) });
+    await store.updateYallappSubscription(own.id, { cancelAtPeriodEnd: true });
+    const page = await html(LicensePage as never);
+    expect(renewalRowsIn(page)[0]!.text).toMatch(/Won't renew\. It runs until 21 Oct 2026\. Bring the subscription back$/);
+    // The plan itself isn't touched by it.
+    expect(planLineIn(page)!.state).toBe("once");
   });
 });
 

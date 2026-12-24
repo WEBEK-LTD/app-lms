@@ -12,6 +12,7 @@ import { sendSubscriptionCancelledMail } from "@/lib/billing/subscription-env";
 import { newId, sha256Hex } from "@/lib/crypto/tokens";
 import { MemoryStore } from "@/lib/data/memory";
 import type { App, Coupon, License, YallappSubscription } from "@/lib/data/types";
+import { knownTranslator } from "@/i18n/dashboard";
 import type { AccountState } from "@/lib/license/status";
 import { stripeSignatureHeader } from "@/lib/payments/stripe";
 import { clearPlatformSettingsCache } from "@/lib/settings/platform";
@@ -340,7 +341,7 @@ describe("298 a coupon's payment renews too, at the full price", () => {
     const check = { ok: true as const, coupon: { ...HALF, addons: [ADDON.id] } as Coupon, fullCents: 1000, discountCents: 500, amountCents: 500 };
     const offer = { charged: { cents: 500, currency: "USD" as const }, shown: { cents: 500, currency: "USD" as const } };
     const start = (billing: "1" | "once") =>
-      startAddonPayment({ store, account: STRIPE, fetcher: stripe.fetcher, now: NOW, client, app, license, user, addon: ADDON, billing, renews: null, offer, coupon: check, billingDetails: BILLING, ip: "203.0.113.5", callbackUrls: (t) => ({ returnUrl: `https://yallapp.test/${t}`, webhookUrl: null }) } as never);
+      startAddonPayment({ store, account: STRIPE, fetcher: stripe.fetcher, now: NOW, client, app, license, user, addon: ADDON, billing, renews: null, offer, coupon: check, billingDetails: BILLING, ip: "203.0.113.5", callbackUrls: (t: string) => ({ returnUrl: `https://yallapp.test/${t}`, webhookUrl: null }) } as never);
     await start("1");
     const session = stripe.sessions.get("cs_1")!.form;
     expect([session.get("mode"), session.get("line_items[0][price_data][unit_amount]"), stripe.coupons.get(session.get("discounts[0][coupon]")!)?.get("amount_off")]).toEqual(["subscription", "1000", "500"]);
@@ -367,6 +368,13 @@ describe("298 a coupon's payment renews too, at the full price", () => {
     const [notice] = await store.listOwnerNotices({ clientId: client.id, open: true, limit: 5 });
     expect(notice).toMatchObject({ kind: "renewal_soon", linkUrl: `https://yallapp.test/dashboard/open?app=${app.id}&to=subscription` });
     expect(notice!.body).toContain("$20 will be charged through Stripe");
+    // Saved in English, read in the client's language.
+    for (const lang of ["ar", "tr"] as const) {
+      const said = knownTranslator(lang);
+      for (const english of [notice!.title, notice!.body, notice!.linkLabel!]) expect(said(english), english).not.toBe(english);
+      expect(said(notice!.body)).toContain("$20");
+      expect(said(notice!.body)).toContain("Stripe");
+    }
     // The month after it costs what the last one did.
     await store.updateYallappSubscription(own!.id, { currentPeriodEnd: days(62) });
     await remind(days(57));

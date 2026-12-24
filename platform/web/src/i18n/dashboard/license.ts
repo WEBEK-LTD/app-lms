@@ -23,7 +23,6 @@ export const en = {
   stoppedUntil: "Won't renew. It runs until {date}.",
   // 291.12 The date is the end of what the app has; a stopped one a newer plan or payment took over has none.
   stoppedForLife: "Won't renew. You have it for life.",
-  stoppedReplaced: "Won't renew: a newer plan or payment took its place.",
   stoppedNoDate: "Won't renew.",
   stopping: "Being stopped: we're waiting for {provider} to confirm. There's nothing more to do.",
   pastDue: "The last renewal didn't go through. {provider} tries again; pay it now to keep it.",
@@ -395,7 +394,6 @@ export const ar: Messages = {
   renewsEach: "بتتجدد كل مدة ({amount})، عن طريق {provider}",
   stoppedUntil: "مش هتتجدد تاني. شغالة لحد {date}.",
   stoppedForLife: "مش هتتجدد تاني. معاك مدى الحياة.",
-  stoppedReplaced: "مش هتتجدد تاني: فيه باقة أو دفعة أحدث خدت مكانها.",
   stoppedNoDate: "مش هتتجدد تاني.",
   stopping: "بنوقف التجديد: مستنيين {provider} يأكد. مش محتاج تعمل حاجة تاني.",
   pastDue: "آخر تجديد ما تمّش. {provider} هيحاول تاني؛ ادفع دلوقتي عشان تفضل شغالة.",
@@ -742,7 +740,6 @@ export const tr: Messages = {
   renewsEach: "Her dönem yenilenir ({amount}), {provider} üzerinden",
   stoppedUntil: "Yenilenmeyecek. {date} tarihine kadar devam eder.",
   stoppedForLife: "Yenilenmeyecek. Ömür boyu sizin.",
-  stoppedReplaced: "Yenilenmeyecek: yerini daha yeni bir paket ya da ödeme aldı.",
   stoppedNoDate: "Yenilenmeyecek.",
   stopping: "Durduruluyor: {provider} onayını bekliyoruz. Yapmanız gereken başka bir şey yok.",
   pastDue: "Son yenileme gerçekleşmedi. {provider} yeniden deneyecek; devam etmesi için şimdi ödeyin.",

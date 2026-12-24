@@ -361,9 +361,10 @@ export function PlanChooser({
           const price = plan.prices.find((p) => p.key === period) ?? plan.prices.find((p) => p.key === start) ?? plan.prices[0] ?? null;
           const key = price ? `${plan.id}:${price.key}` : "";
           const offer = way?.offers[key] ?? null;
-          // 298 What renews this plan already, for the period and the way to pay chosen.
-          const own = plan.own && price && plan.own.period === price.key && (!way || plan.own.way === way.id) ? plan.own : null;
-          const lowered = own ? undefined : applied?.[key];
+          const lowered = applied?.[key];
+          // 298 What renews this plan already, for the period and the way to pay chosen: nothing to pay, unless a coupon lowers its next period.
+          const same = Boolean(plan.own && price && plan.own.period === price.key && (!way || plan.own.way === way.id));
+          const own = same && !lowered ? plan.own : null;
           const free = Boolean(lowered?.free);
           const forLife = price?.key === "lifetime";
           // A lower plan waits for the end of the period, unless it's bought for life.
@@ -372,7 +373,7 @@ export function PlanChooser({
           const charge = free ? null : lowered ? lowered.charge : (offer?.charge ?? null);
           // 291.4 298 With a coupon too: its price is the first period's, and the full one is charged after it.
           const renews = Boolean(way && price && way.renews.includes(price.key));
-          const label = forLife ? plan.lifetimeLabel : plan.own && price ? t("license.switchTo", { what: plan.own.period === price.key ? (way?.provider ?? "") : t(PERIOD_LABEL[price.key]) }) : plan.label;
+          const label = forLife ? plan.lifetimeLabel : plan.own && price && !same ? t("license.switchTo", { what: plan.own.period === price.key ? (way?.provider ?? "") : t(PERIOD_LABEL[price.key]) }) : plan.label;
           return (
             <li
               key={plan.id}

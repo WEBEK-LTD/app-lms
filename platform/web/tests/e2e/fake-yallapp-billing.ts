@@ -4,9 +4,10 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 /**
  * 291.12 Yallapp's own Stripe and PayPal accounts behind local servers, for
  * yallapp-renewals.spec.ts: Checkout in subscription and setup mode with its
- * subscriptions, cards and invoices, and PayPal's products, plans and
- * subscriptions with the payments it took, each with its hosted page (one
- * button). As at Stripe, a subscription is charged to its own card, and a
+ * subscriptions, cards and invoices, 298 coupons that lower a first charge and
+ * a stop taken back, and PayPal's products, plans and subscriptions with the
+ * payments it took, each with its hosted page (one button). As at Stripe, a
+ * subscription is charged to its own card, and a
  * request sent again with the same idempotency key is answered as the first
  * time. The spec sends the webhooks itself, signed (`stripeSignature`).
  */
@@ -109,6 +110,8 @@ export async function startYallappStripe(port: number) {
   const invoices = new Map<string, StripeInvoice>();
   const cards = new Map<string, Date>();
   const answered = new Map<string, Answer>();
+  /** 298 What each coupon takes off a subscription's first charge. */
+  const coupons = new Map<string, URLSearchParams>();
   const notFound: Answer = { status: 404, json: { error: { message: "No such object" } } };
   const newCard = () => {
     const id = `pm_${cards.size + 1}fake`;
@@ -116,7 +119,9 @@ export async function startYallappStripe(port: number) {
     cards.set(id, new Date(Math.max(Date.now(), ...[...cards.values()].map((d) => d.getTime() + 1000))));
     return id;
   };
-  const total = (form: URLSearchParams) => Number(form.get("line_items[0][price_data][unit_amount]"));
+  const full = (form: URLSearchParams) => Number(form.get("line_items[0][price_data][unit_amount]"));
+  /** What is paid now: the price, less the session's coupon. */
+  const total = (form: URLSearchParams) => full(form) - Number(coupons.get(form.get("discounts[0][coupon]") ?? "")?.get("amount_off") ?? 0);
 
   const complete = (session: StripeSession) => {
     const { form } = session;
@@ -138,13 +143,13 @@ export async function startYallappStripe(port: number) {
       stopping: false,
       periodEnd: monthsLater(new Date(), months),
       months,
-      cents: total(form),
+      cents: full(form),
       reference: form.get("subscription_data[metadata][reference]") ?? "",
       card: session.card,
       keepsCard: false,
     };
     subscriptions.set(subscription.id, subscription);
-    const invoice: StripeInvoice = { id: `in_first${n}fake`, subscription: subscription.id, status: "paid", reason: "subscription_create", cents: subscription.cents, periodStart: new Date(), periodEnd: subscription.periodEnd };
+    const invoice: StripeInvoice = { id: `in_first${n}fake`, subscription: subscription.id, status: "paid", reason: "subscription_create", cents: total(form), periodStart: new Date(), periodEnd: subscription.periodEnd };
     invoices.set(invoice.id, invoice);
     Object.assign(session, { subscription: subscription.id, invoice: invoice.id, customer: subscription.customer });
   };
@@ -202,10 +207,16 @@ export async function startYallappStripe(port: number) {
     if (method === "POST" && path === "/v1/checkout/sessions") {
       // 291.17 As on a new Stripe account: Managed Payments is on unless the session says otherwise, and refuses our lines.
       if (form.get("managed_payments[enabled]") !== "false") return { status: 400, json: { error: { type: "invalid_request_error", message: "Invalid line_items[0]: the product tax code is missing. Set the product's tax_code field to an eligible product tax code." } } };
+      if (form.has("discounts[0][coupon]") && !coupons.has(form.get("discounts[0][coupon]")!)) return { status: 400, json: { error: { type: "invalid_request_error", message: "No such coupon" } } };
       const id = `cs_test_${sessions.size + 1}fake`;
       const session: StripeSession = { id, form, done: false, subscription: null, invoice: null, customer: null, card: null };
       sessions.set(id, session);
       return ok({ ...sessionView(session), url: `${base}/pay/${id}` });
+    }
+    if (method === "POST" && path === "/v1/coupons") {
+      const id = `co_${coupons.size + 1}fake`;
+      coupons.set(id, form);
+      return ok({ id, object: "coupon", valid: true });
     }
     const [, kind, id] = /^\/v1\/(?:checkout\/)?(sessions|subscriptions|invoices)\/([^/]+)$/.exec(path) ?? [];
     if (kind === "sessions" && method === "GET") return sessions.has(id!) ? ok(sessionView(sessions.get(id!)!)) : notFound;
@@ -215,7 +226,7 @@ export async function startYallappStripe(port: number) {
       if (method === "DELETE") subscription.status = "canceled";
       if (method === "POST") {
         if (subscription.status === "canceled") return notFound;
-        if (form.get("cancel_at_period_end") === "true") subscription.stopping = true;
+        if (form.has("cancel_at_period_end")) subscription.stopping = form.get("cancel_at_period_end") === "true";
         if (form.get("default_payment_method")) subscription.card = form.get("default_payment_method")!;
         if (form.get("payment_settings[save_default_payment_method]") === "on_subscription") subscription.keepsCard = true;
       }
@@ -248,7 +259,14 @@ export async function startYallappStripe(port: number) {
       if (session) {
         return session.form.get("mode") === "setup"
           ? { html: page("Stripe", "Give another card. Nothing is charged now.", `/pay/${session.id}/done`, "Save card") }
-          : { html: page("Stripe Checkout", `Total ${(total(session.form) / 100).toFixed(2)}`, `/pay/${session.id}/done`, "Pay with test card") };
+          : {
+              html: page(
+                "Stripe Checkout",
+                `Total ${(total(session.form) / 100).toFixed(2)}${full(session.form) > total(session.form) ? `, then ${(full(session.form) / 100).toFixed(2)} each ${session.form.get("line_items[0][price_data][recurring][interval]")}` : ""}`,
+                `/pay/${session.id}/done`,
+                "Pay with test card",
+              ),
+            };
       }
       const invoice = invoices.get(/^\/i\/([^/]+)$/.exec(call.path)?.[1] ?? "");
       return invoice ? { html: page("Invoice", `Invoice ${invoice.id}: ${(invoice.cents / 100).toFixed(2)} ${invoice.status}`, `/i/${invoice.id}`, "Pay") } : null;
@@ -269,6 +287,7 @@ export async function startYallappStripe(port: number) {
     sessions,
     subscriptions,
     invoices,
+    coupons,
     last: () => [...subscriptions.values()].at(-1)!,
     /** Stripe charged the next period. */
     renew: (subscriptionId: string) => nextInvoice(subscriptionId, "paid"),
@@ -305,16 +324,23 @@ export async function startYallappPaypal(port: number, webhookId: string) {
   let products = 0;
   const missing: Answer = { status: 404, json: { name: "RESOURCE_NOT_FOUND", message: "The specified resource does not exist." } };
   const planOf = (s: PaypalSub) => plans[Number(String(s.body.plan_id).slice(2)) - 1]!;
-  const priceOf = (s: PaypalSub) => (planOf(s).billing_cycles as { pricing_scheme: { fixed_price: { value: string; currency_code: string } }; frequency: { interval_unit: string } }[])[0]!;
+  const cyclesOf = (s: PaypalSub) => planOf(s).billing_cycles as { tenure_type: string; sequence: number; pricing_scheme: { fixed_price: { value: string; currency_code: string } }; frequency: { interval_unit: string } }[];
+  /** The first payment's: a coupon's price is a cycle of its own, before the plan's (298). */
+  const priceOf = (s: PaypalSub) => cyclesOf(s)[0]!;
   const view = (s: PaypalSub): Json => {
     const last = s.payments.at(-1);
+    const cycles = cyclesOf(s);
     return {
       id: s.id,
       status: s.status,
       plan_id: s.body.plan_id,
       custom_id: s.body.custom_id,
       billing_info: {
-        cycle_executions: [{ tenure_type: "REGULAR", sequence: 1, cycles_completed: s.payments.length }],
+        cycle_executions: cycles.map((c, i) => ({
+          tenure_type: c.tenure_type,
+          sequence: c.sequence,
+          cycles_completed: c.tenure_type === "TRIAL" ? Math.min(1, s.payments.length) : Math.max(0, s.payments.length - i),
+        })),
         ...(last ? { last_payment: { amount: { value: last.value, currency_code: "USD" }, time: last.at.toISOString() } } : {}),
         failed_payments_count: 0,
         ...(s.nextBilling ? { next_billing_time: s.nextBilling.toISOString() } : {}),
@@ -358,7 +384,10 @@ export async function startYallappPaypal(port: number, webhookId: string) {
     const subscription = id ? subscriptions.get(id) : undefined;
     if (!subscription) return null;
     const price = priceOf(subscription);
-    if (!done || call.method !== "POST") return { html: page("PayPal", `Total ${price.pricing_scheme.fixed_price.value} each ${price.frequency.interval_unit.toLowerCase()}`, `${call.path}/done`, "Agree and subscribe") };
+    const later = cyclesOf(subscription).at(-1)!;
+    const unit = price.frequency.interval_unit.toLowerCase();
+    const said = later === price ? `Total ${price.pricing_scheme.fixed_price.value} each ${unit}` : `Total ${price.pricing_scheme.fixed_price.value} for the first ${unit}, then ${later.pricing_scheme.fixed_price.value} each ${unit}`;
+    if (!done || call.method !== "POST") return { html: page("PayPal", said, `${call.path}/done`, "Agree and subscribe") };
     subscription.status = "ACTIVE";
     subscription.payments.push({ id: `SALE-${subscription.id}-1`, at: new Date(), value: price.pricing_scheme.fixed_price.value });
     subscription.nextBilling = monthsLater(new Date(), price.frequency.interval_unit === "YEAR" ? 12 : 1);

@@ -146,7 +146,8 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   // The plan the app is on renews by itself; one that ended all the same (a charge that never came) is the client's to pay again.
   const ownPlanRow = planSubscription?.plan === currentId;
   const planRenews = state === "active" && standing.kind === "renews";
-  const otherRenewals = renewals.filter((r) => r !== planRow);
+  // Not one that a newer subscription or payment replaced: nothing of it is left to charge, or to do.
+  const otherRenewals = renewals.filter((r) => r !== planRow && !(r.state.kind === "stopped" && r.state.replaced));
   // 52 This app's card payments, with their receipts (before the first app exists, the account's).
   const paid = (await store.listPlanPayments({ clientId: client.id, limit: 50 })).filter((p) => p.status === "paid" && clientSeesPayment(p) && p.appId === (app?.id ?? null)).slice(0, 20);
   // 13.3 What paying for each plan does: an upgrade starts today with the old days credited, a downgrade waits for the end of the period.
@@ -703,7 +704,6 @@ function renewalLine(state: RenewalState, { t, date, amount, provider }: { t: Da
   if (state.kind === "renews") return state.on ? t("license.renewsOn", { date: date(state.on), amount, provider }) : t("license.renewsEach", { amount, provider });
   if (state.kind === "failed") return state.payUrl ? t("license.pastDue", { provider }) : t("license.pastDueHere");
   if (state.kind === "stopping") return t("license.stopping", { provider });
-  if (state.replaced) return t("license.stoppedReplaced");
   if (!state.until) return t("license.stoppedNoDate");
   return isLifetimeEnd(state.until) ? t("license.stoppedForLife") : t("license.stoppedUntil", { date: date(state.until) });
 }
