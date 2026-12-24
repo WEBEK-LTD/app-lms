@@ -4,7 +4,7 @@ import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { DOCS } from "@/content/docs";
 import { PRIVACY, REFUND, TERMS } from "@/content/legal";
-import { COMPANY_PLACE, legalLine } from "@/lib/company";
+import { LEGAL_COMPANY, legalLine } from "@/lib/company";
 import { contentPage } from "@/lib/content/site";
 import { parseMarkdown } from "@/lib/content/markdown";
 import { EMAIL_TEMPLATES } from "@/lib/email/templates";
@@ -96,10 +96,11 @@ describe("32 the website's menu", () => {
 });
 
 describe("32 the company details", () => {
-  it("say Yallapp, Cairo, Egypt, with no registration number or UK address", () => {
-    expect(legalLine(2027)).toBe("© 2027 Yallapp · Cairo, Egypt");
-    expect(legalLine()).toBe(`© ${new Date().getFullYear()} Yallapp · ${COMPANY_PLACE}`);
-    const old = /WEBEK LTD|England|Wales|16326894|Shelton|London|United Kingdom|UK GDPR|Data Protection Act 2018/;
+  // 292 The company that runs Yallapp now is in phase292-company.test.ts.
+  it("never name the company of before 32", () => {
+    expect(legalLine(2027)).toBe("© 2027 Yallapp");
+    expect(legalLine()).toBe(`© ${new Date().getFullYear()} Yallapp`);
+    const old = /16326894|Shelton/;
     for (const page of [PRIVACY, TERMS, REFUND]) expect(page.body, page.key).not.toMatch(old);
     for (const template of EMAIL_TEMPLATES) expect(template.body, template.key).not.toMatch(old);
     // The source of the public pages and the email footer.
@@ -110,16 +111,16 @@ describe("32 the company details", () => {
   });
 
   it("name the operator and a neutral way to settle disputes in the legal pages", () => {
-    expect(PRIVACY.body).toContain("Yallapp is based in Cairo, Egypt, and is the data controller");
-    expect(PRIVACY.body).toContain("where they apply, the EU General Data Protection Regulation (GDPR) and the Turkish Personal Data Protection Law No. 6698 (KVKK)");
-    expect(TERMS.body).toContain("In these terms, “we” and “us” mean Yallapp.");
+    expect(PRIVACY.body).toContain(`${LEGAL_COMPANY.name} is the data controller`);
+    expect(PRIVACY.body).toContain("such as the EU General Data Protection Regulation (GDPR), the Turkish Personal Data Protection Law No. 6698 (KVKK)");
+    expect(TERMS.body).toContain(`In these terms, “we” and “us” mean ${LEGAL_COMPANY.name}.`);
     expect(TERMS.body).toContain("## 17. Disputes and your rights");
     // 77 The business is responsible for its app's chat.
     expect(TERMS.body).toContain("## 11. Chat in your app");
     expect(TERMS.body).toContain("within 30 days");
     expect(TERMS.body).toContain("including consumer and data protection rights");
     expect(TERMS.body).not.toMatch(/governed by the laws of/);
-    expect(TERMS.body).toContain("Yallapp, Cairo, Egypt. Email: [{{contact_email}}](mailto:{{contact_email}})");
+    expect(TERMS.body).toContain(`${LEGAL_COMPANY.name}, ${LEGAL_COMPANY.office}. Email: [{{contact_email}}](mailto:{{contact_email}})`);
   });
 });
 

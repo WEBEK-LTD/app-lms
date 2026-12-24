@@ -14,16 +14,16 @@ export interface LegalDefault {
   body: string;
 }
 
-export const LEGAL_UPDATED = "22 December 2026";
+export const LEGAL_UPDATED = "24 December 2026";
 
 export const PRIVACY: LegalDefault = {
   key: "privacy",
   path: "/privacy",
   title: "Privacy policy",
-  updated: "22 December 2026",
+  updated: LEGAL_UPDATED,
   body: `## 1. Who we are
 
-Yallapp is based in Cairo, Egypt, and is the data controller for the personal data described here. We work with businesses in many countries, so we follow the data protection laws that apply to the data we handle: Egypt's Personal Data Protection Law (Law No. 151 of 2020), and, where they apply, the EU General Data Protection Regulation (GDPR) and the Turkish Personal Data Protection Law No. 6698 (KVKK). Contact: [{{contact_email}}](mailto:{{contact_email}}).
+Yallapp is run by YALLAPP LTD, a company registered in England and Wales under company number 17652807, with its registered office at 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. YALLAPP LTD is the data controller for the personal data described here. We follow the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018. We work with businesses in many countries, so we also follow the other data protection laws that apply to the data we handle, such as the EU General Data Protection Regulation (GDPR), the Turkish Personal Data Protection Law No. 6698 (KVKK) and Egypt's Personal Data Protection Law (Law No. 151 of 2020). Contact: [{{contact_email}}](mailto:{{contact_email}}).
 
 Yallapp Community, our public community for app makers at community.yallapp.com.tr, has its own accounts and its own privacy policy: [community.yallapp.com.tr/privacy](https://community.yallapp.com.tr/privacy).
 
@@ -78,7 +78,7 @@ We share data only with providers that help us run Yallapp: hosting (webek.org) 
 
 ## 7. International transfers
 
-We are based in Egypt and work with clients in many countries. Some of our providers are in other countries, such as the United States. When personal data moves from one country to another, we use the safeguards the law that applies requires, such as standard contractual clauses under the GDPR and the transfer rules in Article 9 of KVKK, where they apply.
+Our company is in the United Kingdom, our team works from Egypt, and our clients are in many countries. Some of our providers are in other countries, such as the United States. When personal data moves from one country to another, we use the safeguards the law that applies requires, such as standard contractual clauses under the GDPR, the UK's transfer clauses under the UK GDPR and the transfer rules in Article 9 of KVKK, where they apply.
 
 ## 8. How long we keep it
 
@@ -90,7 +90,7 @@ All connections use HTTPS. Publishing credentials and signing keys are encrypted
 
 ## 10. Your rights
 
-You can ask to access, correct or delete your data, restrict or object to how we use it, and receive a copy in a portable format. Where the GDPR or KVKK (Article 11) apply, they give you these rights, including the right to know who your data was shared with. We reply within one month. Email [{{contact_email}}](mailto:{{contact_email}}). To delete your Yallapp account and its apps' data, sign in and ask from your dashboard, or follow [Deleting your Yallapp account](/delete-account) if you can't sign in. You can also complain to the data protection authority of your country, such as the Turkish Personal Data Protection Authority (kvkk.gov.tr) or the authority in your EU country.
+You can ask to access, correct or delete your data, restrict or object to how we use it, and receive a copy in a portable format. Where the UK GDPR, the GDPR or KVKK (Article 11) apply, they give you these rights, including the right to know who your data was shared with. We reply within one month. Email [{{contact_email}}](mailto:{{contact_email}}). To delete your Yallapp account and its apps' data, sign in and ask from your dashboard, or follow [Deleting your Yallapp account](/delete-account) if you can't sign in. You can also complain to the data protection authority of your country, such as the UK's (ico.org.uk), the Turkish Personal Data Protection Authority (kvkk.gov.tr) or the authority in your EU country.
 
 ## 11. Cookies and ad measurement
 
@@ -110,10 +110,10 @@ export const TERMS: LegalDefault = {
   key: "terms",
   path: "/terms",
   title: "Terms of service",
-  updated: "22 December 2026",
+  updated: LEGAL_UPDATED,
   body: `## 1. About these terms
 
-These terms cover your use of Yallapp: the website at yallapp.com.tr, the client dashboard, the Yallapp WordPress plugin and the mobile apps we build for you. Yallapp is based in Cairo, Egypt. In these terms, “we” and “us” mean Yallapp. By creating an account, you agree to these terms.
+These terms cover your use of Yallapp: the website at yallapp.com.tr, the client dashboard, the Yallapp WordPress plugin and the mobile apps we build for you. Yallapp is run by YALLAPP LTD, a company registered in England and Wales under company number 17652807, with its registered office at 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. In these terms, “we” and “us” mean YALLAPP LTD. By creating an account, you agree to these terms.
 
 ## 2. Who Yallapp is for
 
@@ -187,7 +187,7 @@ We work with businesses in many countries. If you disagree with something we did
 
 ## 18. Contact
 
-Yallapp, Cairo, Egypt. Email: [{{contact_email}}](mailto:{{contact_email}}) · WhatsApp: [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (in Egypt), [{{contact_whatsapp}}]({{contact_whatsapp_url}}) (outside Egypt)
+YALLAPP LTD, 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. Email: [{{contact_email}}](mailto:{{contact_email}}) · WhatsApp: [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (in Egypt), [{{contact_whatsapp}}]({{contact_whatsapp_url}}) (outside Egypt)
 `,
 };
 
@@ -198,7 +198,7 @@ export const REFUND: LegalDefault = {
   updated: LEGAL_UPDATED,
   body: `## 1. How payments work
 
-You pay for Yallapp plans in your dashboard in US dollars, by card through Stripe or with PayPal. You can also pay as arranged with our team. A plan paid by card, and a monthly or yearly plan paid with PayPal, renews on its own at the end of each period until you stop renewing; every other payment covers one period, and a lifetime plan is paid once.
+You pay for Yallapp plans in your dashboard in US dollars, by card through Stripe or with PayPal, to YALLAPP LTD, the company that runs Yallapp. You can also pay as arranged with our team. A plan paid by card, and a monthly or yearly plan paid with PayPal, renews on its own at the end of each period until you stop renewing; every other payment covers one period, and a lifetime plan is paid once.
 
 ## 2. Cancel within 3 days
 

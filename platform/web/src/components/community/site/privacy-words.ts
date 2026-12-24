@@ -21,12 +21,12 @@ export type PrivacyText = {
   sections: PrivacySection[];
 };
 
-export const CM_PRIVACY_UPDATED = "2026-11-26";
+export const CM_PRIVACY_UPDATED = "2026-12-24";
 
 const en: PrivacyText = {
   title: "Privacy policy",
   description: "What Yallapp Community keeps about you, why, and how to delete your account.",
-  updated: "26 November 2026",
+  updated: "24 December 2026",
   updatedLabel: "Last updated",
   prevails: "",
   englishVersion: "",
@@ -34,7 +34,7 @@ const en: PrivacyText = {
     {
       h: "1. Who we are",
       p: [
-        "Yallapp Community (community.yallapp.com.tr and the Yallapp Community app) is run by Yallapp, based in Cairo, Egypt. Yallapp is the data controller for the personal data described here. We follow the data protection laws that apply to it: Egypt's Personal Data Protection Law (Law No. 151 of 2020), and, where they apply, the EU General Data Protection Regulation (GDPR) and the Turkish Personal Data Protection Law No. 6698 (KVKK). Contact: {email}.",
+        "Yallapp Community (community.yallapp.com.tr and the Yallapp Community app) is run by YALLAPP LTD, the company behind Yallapp, registered in England and Wales under company number 17652807, with its registered office at 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. It is the data controller for the personal data described here. We follow the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018, and the other data protection laws that apply to that data, such as the EU General Data Protection Regulation (GDPR), the Turkish Personal Data Protection Law No. 6698 (KVKK) and Egypt's Personal Data Protection Law (Law No. 151 of 2020). Contact: {email}.",
         "This policy covers only the Community. Your Yallapp account on yallapp.com.tr, if you have one, is covered by Yallapp's own privacy policy.",
       ],
     },
@@ -96,7 +96,7 @@ const en: PrivacyText = {
     {
       h: "9. Your rights",
       p: [
-        "You can ask to access, correct or delete your data, restrict or object to how we use it, and receive a copy in a portable format. Where the GDPR or KVKK (Article 11) apply, they give you these rights. We reply within one month. Email {email}.",
+        "You can ask to access, correct or delete your data, restrict or object to how we use it, and receive a copy in a portable format. Where the UK GDPR, the GDPR or KVKK (Article 11) apply, they give you these rights. We reply within one month. Email {email}.",
       ],
     },
     {
@@ -115,7 +115,7 @@ const en: PrivacyText = {
 const ar: PrivacyText = {
   title: "سياسة الخصوصية",
   description: "ما يحتفظ به مجتمع Yallapp من بياناتك، ولماذا، وكيف تحذف حسابك.",
-  updated: "26 نوفمبر 2026",
+  updated: "24 ديسمبر 2026",
   updatedLabel: "آخر تحديث",
   prevails: "هذه ترجمة. عند أي اختلاف يُعتمد النص الإنجليزي.",
   englishVersion: "النسخة الإنجليزية",
@@ -123,7 +123,7 @@ const ar: PrivacyText = {
     {
       h: "1. من نحن",
       p: [
-        "يُدار مجتمع Yallapp (موقع community.yallapp.com.tr وتطبيق Yallapp Community) من قِبل Yallapp، ومقرها القاهرة، مصر. وYallapp هي المسؤولة عن البيانات الشخصية الموضحة هنا. ونلتزم بقوانين حماية البيانات التي تنطبق عليها: قانون حماية البيانات الشخصية المصري (القانون رقم 151 لسنة 2020)، وحيثما انطبقت، اللائحة العامة لحماية البيانات في الاتحاد الأوروبي (GDPR) وقانون حماية البيانات الشخصية التركي رقم 6698 (KVKK). للتواصل: {email}.",
+        "يُدار مجتمع Yallapp (موقع community.yallapp.com.tr وتطبيق Yallapp Community) من قِبل شركة \u2066YALLAPP LTD\u2069، وهي الشركة التي تدير Yallapp، ومسجّلة في إنجلترا وويلز برقم \u206617652807\u2069، ومقرها المسجّل \u2066167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF\u2069. وهي المسؤولة عن البيانات الشخصية الموضحة هنا. ونلتزم باللائحة العامة لحماية البيانات في المملكة المتحدة (UK GDPR) وقانون حماية البيانات البريطاني لعام 2018، وبقوانين حماية البيانات الأخرى التي تنطبق على هذه البيانات، مثل اللائحة العامة لحماية البيانات في الاتحاد الأوروبي (GDPR) وقانون حماية البيانات الشخصية التركي رقم 6698 (KVKK) وقانون حماية البيانات الشخصية المصري (القانون رقم 151 لسنة 2020). للتواصل: {email}.",
         "تغطي هذه السياسة المجتمع وحده. أما حسابك في Yallapp على yallapp.com.tr، إن كان لديك حساب، فتغطيه سياسة الخصوصية الخاصة بـYallapp.",
       ],
     },
@@ -185,7 +185,7 @@ const ar: PrivacyText = {
     {
       h: "9. حقوقك",
       p: [
-        "يمكنك أن تطلب الاطلاع على بياناتك أو تصحيحها أو حذفها، أو تقييد استخدامنا لها أو الاعتراض عليه، والحصول على نسخة منها بصيغة قابلة للنقل. وحيثما انطبقت اللائحة العامة لحماية البيانات أو قانون KVKK (المادة 11)، فإنهما يمنحانك هذه الحقوق. نردّ خلال شهر واحد. راسلنا على {email}.",
+        "يمكنك أن تطلب الاطلاع على بياناتك أو تصحيحها أو حذفها، أو تقييد استخدامنا لها أو الاعتراض عليه، والحصول على نسخة منها بصيغة قابلة للنقل. وحيثما انطبقت اللائحة العامة لحماية البيانات (البريطانية أو الأوروبية) أو قانون KVKK (المادة 11)، فإنها تمنحك هذه الحقوق. نردّ خلال شهر واحد. راسلنا على {email}.",
       ],
     },
     {
@@ -204,7 +204,7 @@ const ar: PrivacyText = {
 const tr: PrivacyText = {
   title: "Gizlilik politikası",
   description: "Yallapp Community'nin senin hakkında ne tuttuğu, neden tuttuğu ve hesabını nasıl sileceğin.",
-  updated: "26 Kasım 2026",
+  updated: "24 Aralık 2026",
   updatedLabel: "Son güncelleme",
   prevails: "Bu bir çeviridir. Herhangi bir farklılıkta İngilizce metin geçerlidir.",
   englishVersion: "İngilizce sürüm",
@@ -212,7 +212,7 @@ const tr: PrivacyText = {
     {
       h: "1. Biz kimiz",
       p: [
-        "Yallapp Community (community.yallapp.com.tr ve Yallapp Community uygulaması), merkezi Kahire, Mısır'da bulunan Yallapp tarafından işletilir. Burada açıklanan kişisel verilerin veri sorumlusu Yallapp'tır. Bu verilere uygulanan veri koruma yasalarına uyarız: Mısır Kişisel Verilerin Korunması Kanunu (2020 tarihli 151 sayılı Kanun) ve uygulandığı durumlarda AB Genel Veri Koruma Tüzüğü (GDPR) ile 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK). İletişim: {email}.",
+        "Yallapp Community (community.yallapp.com.tr ve Yallapp Community uygulaması), Yallapp'in arkasındaki şirket olan YALLAPP LTD tarafından işletilir. Şirket, İngiltere ve Galler'de 17652807 şirket numarasıyla kayıtlıdır; kayıtlı adresi 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. Burada açıklanan kişisel verilerin veri sorumlusu bu şirkettir. Birleşik Krallık Genel Veri Koruma Tüzüğü'ne (UK GDPR), 2018 tarihli Veri Koruma Yasası'na (Data Protection Act 2018) ve bu verilere uygulanan diğer veri koruma yasalarına uyarız: örneğin AB Genel Veri Koruma Tüzüğü (GDPR), 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve Mısır Kişisel Verilerin Korunması Kanunu (2020 tarihli 151 sayılı Kanun). İletişim: {email}.",
         "Bu politika yalnızca Community'yi kapsar. yallapp.com.tr'deki Yallapp hesabın, varsa, Yallapp'ın kendi gizlilik politikası kapsamındadır.",
       ],
     },
@@ -274,7 +274,7 @@ const tr: PrivacyText = {
     {
       h: "9. Hakların",
       p: [
-        "Verilerine erişmeyi, onları düzeltmeyi veya silmeyi, kullanımımızı kısıtlamayı ya da itiraz etmeyi ve taşınabilir bir biçimde bir kopyasını almayı isteyebilirsin. GDPR veya KVKK (11. madde) uygulandığında bu hakları sana onlar tanır. Bir ay içinde yanıt veririz. E-posta: {email}.",
+        "Verilerine erişmeyi, onları düzeltmeyi veya silmeyi, kullanımımızı kısıtlamayı ya da itiraz etmeyi ve taşınabilir bir biçimde bir kopyasını almayı isteyebilirsin. UK GDPR, GDPR veya KVKK (11. madde) uygulandığında bu hakları sana onlar tanır. Bir ay içinde yanıt veririz. E-posta: {email}.",
       ],
     },
     {

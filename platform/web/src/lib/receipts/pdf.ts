@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import PDFDocument from "pdfkit";
-import { bidiRuns, hasArabic, mirrored } from "../arabic-shape";
+import { bidiRuns, hasArabic, ltrSpan, mirrored } from "../arabic-shape";
 import type { Lang } from "@/i18n/config";
 
 /**
@@ -195,8 +195,9 @@ export class Layout {
     const out: string[] = [];
     for (const paragraph of text.split("\n")) {
       let line = "";
-      // Spaces inside a left-to-right span (a phone number) don't break the line.
-      for (const word of paragraph.match(/(?:\u2066[^\u2069]*\u2069?|\S)+/g) ?? []) {
+      // Spaces inside a left-to-right span (a phone number) don't break the line, unless it's longer than one (an address).
+      const words = (paragraph.match(/(?:\u2066[^\u2069]*\u2069?|\S)+/g) ?? []).flatMap((word) => this.spanLines(word, width, size, weight));
+      for (const word of words) {
         const candidate = line ? `${line} ${word}` : word;
         if (this.width(candidate, size, weight) <= width) {
           line = candidate;
@@ -214,6 +215,19 @@ export class Layout {
       out.push(line);
     }
     return out;
+  }
+
+  /** 292 A left-to-right span wider than a line, as spans that fit it, cut at its spaces; anything else as it is. */
+  private spanLines(word: string, width: number, size: number, weight: Weight): string[] {
+    const inner = /^\u2066([^\u2066\u2069]* [^\u2066\u2069]*)\u2069$/.exec(word)?.[1];
+    if (!inner || this.width(word, size, weight) <= width) return [word];
+    const lines: string[] = [];
+    for (const part of inner.split(" ")) {
+      const longer = lines.length > 0 ? `${lines.at(-1)} ${part}` : part;
+      if (lines.length > 0 && this.width(ltrSpan(longer), size, weight) <= width) lines[lines.length - 1] = longer;
+      else lines.push(part);
+    }
+    return lines.map(ltrSpan);
   }
 
   /** Draws one line with its baseline at `baseline`; `left` is the page's own left. */

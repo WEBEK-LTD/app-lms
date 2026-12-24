@@ -1,3 +1,4 @@
+import { companyLine, ltrSpans } from "../company";
 import { escapeHtml } from "../content/markdown";
 import { LANG_INFO, type Lang } from "@/i18n/config";
 
@@ -144,8 +145,8 @@ export const GLOBAL_PLACEHOLDERS: Placeholder[] = [
   { name: "yallapp_email", description: "Yallapp's email address (Settings)", sample: "info@yallapp.com.tr" },
 ];
 
-// 32 Yallapp's name and city; no registration number or street address.
-const SIGNATURE = "\n\nYallapp\nhttps://yallapp.com.tr · WhatsApp {{yallapp_whatsapp}}\nYallapp · Cairo, Egypt";
+// 292 The company that runs Yallapp, its number and registered office (32: Yallapp's name and city before).
+const SIGNATURE = `\n\nYallapp\nhttps://yallapp.com.tr · WhatsApp {{yallapp_whatsapp}}\n${companyLine("en")}`;
 
 const NAME: Placeholder = { name: "name", description: "The client's name", sample: "Ada Lovelace" };
 const APP_NAME: Placeholder = { name: "app_name", description: "The app's name (an account can have several apps)", sample: "Ada Academy" };
@@ -1401,12 +1402,12 @@ export function renderTemplate(text: TemplateText, values: Record<string, Templa
   let html = "";
   let last = 0;
   for (const match of text.body.matchAll(PLACEHOLDER)) {
-    html += escapeHtml(text.body.slice(last, match.index)).replace(/\n/g, "<br>\n");
+    html += ltrSpans(escapeHtml(text.body.slice(last, match.index))).replace(/\n/g, "<br>\n");
     const value = values[match[1]!];
     html += value === undefined ? "" : typeof value === "string" ? escapeHtml(value).replace(/\n/g, "<br>\n") : value.html;
     last = match.index + match[0].length;
   }
-  html += escapeHtml(text.body.slice(last)).replace(/\n/g, "<br>\n");
+  html += ltrSpans(escapeHtml(text.body.slice(last))).replace(/\n/g, "<br>\n");
   return {
     subject,
     text: bodyText,

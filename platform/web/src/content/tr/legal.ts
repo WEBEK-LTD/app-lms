@@ -4,10 +4,10 @@ import type { LegalTranslation } from "../translation-types";
 export const TR_LEGAL: Partial<Record<"privacy" | "terms" | "refund", LegalTranslation>> = {
   privacy: {
     title: "Gizlilik politikası",
-    updated: "22 Aralık 2026",
+    updated: "24 Aralık 2026",
     body: `## 1. Biz kimiz
 
-Yallapp'in merkezi Kahire, Mısır'dadır ve burada açıklanan kişisel verilerin veri sorumlusudur. Pek çok ülkede işletmelerle çalışıyoruz; bu yüzden işlediğimiz verilere uygulanan veri koruma yasalarına uyuyoruz: Mısır Kişisel Verilerin Korunması Kanunu (2020 tarihli 151 sayılı Kanun) ve uygulandıkları durumlarda AB Genel Veri Koruma Tüzüğü (GDPR) ile 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK). İletişim: [{{contact_email}}](mailto:{{contact_email}}).
+Yallapp, İngiltere ve Galler'de 17652807 şirket numarasıyla kayıtlı YALLAPP LTD tarafından işletilir; şirketin kayıtlı adresi 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. YALLAPP LTD, burada açıklanan kişisel verilerin veri sorumlusudur. Birleşik Krallık Genel Veri Koruma Tüzüğü'ne (UK GDPR) ve 2018 tarihli Veri Koruma Yasası'na (Data Protection Act 2018) uyuyoruz. Pek çok ülkede işletmelerle çalışıyoruz; bu yüzden işlediğimiz verilere uygulanan diğer veri koruma yasalarına da uyuyoruz: örneğin AB Genel Veri Koruma Tüzüğü (GDPR), 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve Mısır Kişisel Verilerin Korunması Kanunu (2020 tarihli 151 sayılı Kanun). İletişim: [{{contact_email}}](mailto:{{contact_email}}).
 
 Uygulama yapımcıları için herkese açık topluluğumuz Yallapp Community'nin (community.yallapp.com.tr) kendi hesapları ve kendi gizlilik politikası vardır: [community.yallapp.com.tr/privacy](https://community.yallapp.com.tr/privacy).
 
@@ -62,7 +62,7 @@ Verileri yalnızca Yallapp'i çalıştırmamıza yardım eden sağlayıcılarla 
 
 ## 7. Uluslararası aktarımlar
 
-Merkezimiz Mısır'dadır ve pek çok ülkeden müşterilerle çalışırız. Sağlayıcılarımızdan bazıları Amerika Birleşik Devletleri gibi başka ülkelerdedir. Kişisel veriler bir ülkeden diğerine aktarıldığında, uygulanan yasanın gerektirdiği güvenceleri kullanırız; örneğin uygulandıkları durumlarda GDPR kapsamındaki standart sözleşme maddeleri ve KVKK'nın 9. maddesindeki aktarım kuralları.
+Şirketimiz Birleşik Krallık'tadır, ekibimiz Mısır'dan çalışır ve müşterilerimiz pek çok ülkededir. Sağlayıcılarımızdan bazıları Amerika Birleşik Devletleri gibi başka ülkelerdedir. Kişisel veriler bir ülkeden diğerine aktarıldığında, uygulanan yasanın gerektirdiği güvenceleri kullanırız; örneğin uygulandıkları durumlarda GDPR kapsamındaki standart sözleşme maddeleri, UK GDPR kapsamındaki Birleşik Krallık aktarım maddeleri ve KVKK'nın 9. maddesindeki aktarım kuralları.
 
 ## 8. Ne kadar süre saklıyoruz
 
@@ -74,7 +74,7 @@ Tüm bağlantılar HTTPS kullanır. Yayın kimlik bilgileri ve imzalama anahtarl
 
 ## 10. Haklarınız
 
-Verilerinize erişmeyi, bunları düzeltmeyi veya silmeyi, bunları nasıl kullandığımızı kısıtlamayı veya buna itiraz etmeyi ve taşınabilir bir biçimde bir kopyasını almayı talep edebilirsiniz. GDPR veya KVKK (11. madde) uygulandığında, verilerinizin kimlerle paylaşıldığını öğrenme hakkı dahil bu hakları size tanır. Bir ay içinde yanıt veririz. [{{contact_email}}](mailto:{{contact_email}}) adresine yazın. Yallapp hesabınızı ve uygulamalarının verilerini silmek için giriş yapıp panelinizden isteyin ya da giriş yapamıyorsanız [Yallapp hesabınızı silme](/delete-account) sayfasındaki adımları izleyin. Ayrıca ülkenizin veri koruma makamına, örneğin Kişisel Verileri Koruma Kurumu'na (kvkk.gov.tr) veya AB ülkenizdeki makama şikâyette bulunabilirsiniz.
+Verilerinize erişmeyi, bunları düzeltmeyi veya silmeyi, bunları nasıl kullandığımızı kısıtlamayı veya buna itiraz etmeyi ve taşınabilir bir biçimde bir kopyasını almayı talep edebilirsiniz. UK GDPR, GDPR veya KVKK (11. madde) uygulandığında, verilerinizin kimlerle paylaşıldığını öğrenme hakkı dahil bu hakları size tanır. Bir ay içinde yanıt veririz. [{{contact_email}}](mailto:{{contact_email}}) adresine yazın. Yallapp hesabınızı ve uygulamalarının verilerini silmek için giriş yapıp panelinizden isteyin ya da giriş yapamıyorsanız [Yallapp hesabınızı silme](/delete-account) sayfasındaki adımları izleyin. Ayrıca ülkenizin veri koruma makamına, örneğin Birleşik Krallık'taki makama (ico.org.uk), Kişisel Verileri Koruma Kurumu'na (kvkk.gov.tr) veya AB ülkenizdeki makama şikâyette bulunabilirsiniz.
 
 ## 11. Çerezler ve reklam ölçümü
 
@@ -91,10 +91,10 @@ Değişiklikleri burada yayınlar, önemli olanlar hakkında size e-posta gönde
   },
   terms: {
     title: "Hizmet koşulları",
-    updated: "22 Aralık 2026",
+    updated: "24 Aralık 2026",
     body: `## 1. Bu koşullar hakkında
 
-Bu koşullar Yallapp'i kullanımınızı kapsar: yallapp.com.tr'deki web sitesi, müşteri paneli, Yallapp WordPress eklentisi ve sizin için derlediğimiz mobil uygulamalar. Yallapp'in merkezi Kahire, Mısır'dadır. Bu koşullarda "biz" ifadesi Yallapp anlamına gelir. Bir hesap oluşturarak bu koşulları kabul etmiş olursunuz.
+Bu koşullar Yallapp'i kullanımınızı kapsar: yallapp.com.tr'deki web sitesi, müşteri paneli, Yallapp WordPress eklentisi ve sizin için derlediğimiz mobil uygulamalar. Yallapp, İngiltere ve Galler'de 17652807 şirket numarasıyla kayıtlı YALLAPP LTD tarafından işletilir; şirketin kayıtlı adresi 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. Bu koşullarda "biz" ifadesi YALLAPP LTD anlamına gelir. Bir hesap oluşturarak bu koşulları kabul etmiş olursunuz.
 
 ## 2. Yallapp kimler için
 
@@ -168,15 +168,15 @@ Pek çok ülkede işletmelerle çalışıyoruz. Yaptığımız bir şeye itiraz�
 
 ## 18. İletişim
 
-Yallapp, Kahire, Mısır. E-posta: [{{contact_email}}](mailto:{{contact_email}}) · WhatsApp: [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (Mısır'da), [{{contact_whatsapp}}]({{contact_whatsapp_url}}) (Mısır dışında)
+YALLAPP LTD, 167-169 Great Portland Street, Fifth Floor, London, England, W1W 5PF. E-posta: [{{contact_email}}](mailto:{{contact_email}}) · WhatsApp: [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (Mısır'da), [{{contact_whatsapp}}]({{contact_whatsapp_url}}) (Mısır dışında)
 `,
   },
   refund: {
     title: "İade politikası",
-    updated: "22 Aralık 2026",
+    updated: "24 Aralık 2026",
     body: `## 1. Ödemeler nasıl yapılır
 
-Yallapp planlarının ücretini panelinizde ABD doları olarak, Stripe üzerinden kartla veya PayPal ile ödersiniz. Ekibimizle kararlaştırdığınız şekilde de ödeyebilirsiniz. Kartla ödenen bir plan ile PayPal ile ödenen aylık veya yıllık bir plan, siz yenilemeyi durdurana kadar her dönemin sonunda kendiliğinden yenilenir; diğer her ödeme tek bir dönemi kapsar, ömür boyu plan ise bir kez ödenir.
+Yallapp planlarının ücretini panelinizde ABD doları olarak, Stripe üzerinden kartla veya PayPal ile, Yallapp'i işleten şirkete (YALLAPP LTD) ödersiniz. Ekibimizle kararlaştırdığınız şekilde de ödeyebilirsiniz. Kartla ödenen bir plan ile PayPal ile ödenen aylık veya yıllık bir plan, siz yenilemeyi durdurana kadar her dönemin sonunda kendiliğinden yenilenir; diğer her ödeme tek bir dönemi kapsar, ömür boyu plan ise bir kez ödenir.
 
 ## 2. 3 gün içinde iptal
 

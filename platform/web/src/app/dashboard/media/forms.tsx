@@ -4,6 +4,7 @@ import { useActionState, useState } from "react";
 import { buyStorageAction, renameMediaAction } from "@/app/actions/media";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
+import { PaidTo } from "@/components/paid-to";
 import { kit } from "@/components/studio-page/classes";
 import { useDashT } from "@/components/dashboard-i18n";
 import { initialFormState } from "@/lib/forms";
@@ -86,7 +87,10 @@ export function BuyStorageForm({ appId, options, provider }: { appId: string; op
       <SubmitButton className="h-11" pendingText={t("license.opening")}>
         {t("media.buyStorage")}
       </SubmitButton>
-      <span className="text-xs leading-normal text-(--sp-muted)">{t("media.cardOn", { provider })}</span>
+      <span className="text-xs leading-normal text-(--sp-muted)">
+        {t("media.cardOn", { provider })}
+        <PaidTo provider={provider} say="media.paidTo" />
+      </span>
     </form>
   );
 }

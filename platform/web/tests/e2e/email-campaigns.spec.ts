@@ -2,6 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { E2E } from "../../playwright.config";
+import { companyLine } from "../../src/lib/company";
 
 /**
  * 114 Admin › Email campaigns: a campaign built from a template in the
@@ -120,7 +121,7 @@ test("sends it; the email unsubscribes in one click", async () => {
   expect(mail!.subject).toBe("Welcome to Yallapp, Nour");
   expect(mail!.headers!["List-Unsubscribe-Post"]).toBe("List-Unsubscribe=One-Click");
   expect(mail!.headers!["List-Unsubscribe"]).toMatch(/\/api\/mail\/unsubscribe\//);
-  expect(mail!.text).toContain("Yallapp · Cairo, Egypt");
+  expect(mail!.text).toContain(companyLine("en"));
   await admin.reload();
   await expect(admin.getByTestId("recipients")).toContainText(client.email);
   const link = /href="([^"]*\/unsubscribe\/[^"]+)"/.exec(mail!.html!)![1]!;

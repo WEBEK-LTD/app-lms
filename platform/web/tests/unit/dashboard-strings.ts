@@ -130,6 +130,8 @@ export function dashboardFiles(root: string): string[] {
     "two-step-forms",
     "two-step-settings",
     "plan-payment-form",
+    // 292 Who the payment goes to, in the four payment forms.
+    "paid-to",
     "updates-bell",
     "upgrade",
     // 127 The editors' first steps after starting from a demo.

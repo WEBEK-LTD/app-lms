@@ -190,6 +190,7 @@ export const en = {
   couponCovers: "The coupon covers the whole price, so there's no card payment.",
   // Under a plan's, an add-on's and a Yalla product's payment, new or renewed.
   cardOn: "You enter your card on {provider}'s secure page. Your payment counts as soon as it's confirmed.",
+  paidTo: "The payment goes to {company}, the company that runs Yallapp.",
   // The website's live activity card.
   showOnSite: "Show my first name and plan on Yallapp's website",
   showOnSiteHint: "Only your first name, the initial of your last name, the plan and your country, for a few weeks. Never your email or phone.",
@@ -515,6 +516,7 @@ export const ar: Messages = {
   activateCoupon: "فعّل بكود الخصم",
   couponCovers: "كود الخصم بيغطي السعر كله، فمش محتاج تدفع بالكارت.",
   cardOn: "هتكتب بيانات الكارت في صفحة {provider} الآمنة. الدفع بيتحسب أول ما يتأكد.",
+  paidTo: "الفلوس بتوصل لشركة {company} اللي بتدير Yallapp.",
   showOnSite: "اعرض اسمي الأول وباقتي على موقع Yallapp",
   showOnSiteHint: "اسمك الأول وأول حرف من اسم العيلة والباقة وبلدك بس، لكام أسبوع. عمرنا ما بنعرض إيميلك أو رقم تليفونك.",
   receiptTitle: "الإيصال {number}",
@@ -829,6 +831,7 @@ export const tr: Messages = {
   activateCoupon: "Kuponla etkinleştir",
   couponCovers: "Kupon tüm fiyatı karşılıyor, bu yüzden kartla ödeme yok.",
   cardOn: "Kartınızı {provider} güvenli sayfasında girersiniz. Ödemeniz onaylanır onaylanmaz geçerli olur.",
+  paidTo: "Ödeme, Yallapp'i işleten {company} şirketine yapılır.",
   showOnSite: "Adımı ve paketimi Yallapp'ın web sitesinde göster",
   showOnSiteHint: "Yalnızca adınız, soyadınızın baş harfi, paket ve ülkeniz, birkaç hafta boyunca. E-postanız veya telefonunuz asla gösterilmez.",
   receiptTitle: "Makbuz {number}",

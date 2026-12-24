@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Icon } from "./icon";
 import { getContact } from "@/lib/contact";
-import { legalLine } from "@/lib/company";
+import { companyNotice, legalLine } from "@/lib/company";
 import { PRODUCT_LINKS, siteNavFor, storyLinksFor, type SitePage } from "@/lib/site-nav";
 import { COMPARE_TEXT } from "@/lib/compare";
 import { APP_STORES } from "@/lib/stores";
@@ -11,6 +11,7 @@ import { AccountLink } from "./account-link";
 import { Logo, LogoLink } from "./brand";
 import { StoreMarks, WhatsAppMark } from "./brand-marks";
 import { BusinessAppButtons } from "./business-app";
+import { CompanyNotice } from "./company-notice";
 import { WhatsAppLink } from "./whatsapp-link";
 import { LanguageList } from "./language-switcher";
 import { SiteNav } from "./site-nav";
@@ -31,11 +32,6 @@ export function languageLabels(lang: Lang): { label: string; menu: string; list:
   const m = messagesFor(lang).lang;
   const name = { en: "English", ar: "العربية", tr: "Türkçe" }[lang];
   return { label: m.label, menu: formatMessage(lang, m.menu, { name }), list: m.list };
-}
-
-/** The footer's legal line in a language: "© 2026 Yallapp · Cairo, Egypt". */
-function footerLegalLine(lang: Lang): string {
-  return lang === "en" ? legalLine() : formatMessage(lang, messagesFor(lang).footer.legalLine, { year: String(new Date().getFullYear()) });
 }
 
 /**
@@ -235,7 +231,7 @@ export async function SiteFooter({ full = false, lang = DEFAULT_LANG, doc }: { f
         <LanguageList lang={lang} labels={languageLabels(lang)} tone="dark" className="text-[15px]" />
         <div className="flex flex-wrap justify-between gap-3 border-t border-night-line pt-6 text-sm">
           <span>
-            {footerLegalLine(lang)}
+            {legalLine()}
             {/* 287 Opens the cookie banner again, while a pixel is set (nothing in the page until then). */}
             <CookieSettingsButton lang={lang} className="ms-4 text-sm text-night-text hover:text-white hover:underline" />
           </span>
@@ -245,6 +241,7 @@ export async function SiteFooter({ full = false, lang = DEFAULT_LANG, doc }: { f
             <WhatsAppLink lines={contact.lines} className="text-night-text no-underline hover:text-white hover:underline" text={f.whatsappLine} />
           )}
         </div>
+        <CompanyNotice text={companyNotice(lang)} className="text-night-text" />
       </div>
     </footer>
     {full ? <LiveActivity lang={lang} /> : null}
@@ -259,7 +256,7 @@ export async function MiniFooter({ lang = DEFAULT_LANG, languages = false }: { l
   return (
     <footer className="mx-auto flex w-full max-w-[1160px] flex-wrap justify-between gap-x-6 gap-y-3 px-4 py-5 text-sm text-muted sm:px-6">
       <span>
-        {footerLegalLine(lang)}
+        {legalLine()}
         <CookieSettingsButton lang={lang} className="ms-4 text-sm text-muted hover:text-midnight hover:underline" />
       </span>
       {languages ? <LanguageList lang={lang} labels={languageLabels(lang)} /> : null}
@@ -403,7 +400,7 @@ async function FooterFromDoc({ doc, full, lang, editing }: { doc: SiteDocument; 
         <LanguageList lang={lang} labels={languageLabels(lang)} tone="dark" className="text-[15px]" />
         <div className="flex flex-wrap justify-between gap-3 border-t border-night-line pt-6 text-sm">
           <span>
-            {footerLegalLine(lang)}
+            {legalLine()}
             {/* 287 Opens the cookie banner again, while a pixel is set (nothing in the page until then). */}
             <CookieSettingsButton lang={lang} className="ms-4 text-sm text-night-text hover:text-white hover:underline" />
           </span>
@@ -413,6 +410,7 @@ async function FooterFromDoc({ doc, full, lang, editing }: { doc: SiteDocument; 
             <WhatsAppLink lines={contact.lines} className="text-night-text no-underline hover:text-white hover:underline" text={text("whatsappLine", f.whatsappLine)} />
           )}
         </div>
+        <CompanyNotice text={companyNotice(lang)} className="text-night-text" />
       </div>
     </footer>
     {full ? <LiveActivity lang={lang} /> : null}

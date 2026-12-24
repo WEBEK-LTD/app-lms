@@ -993,11 +993,11 @@ stores under the same accounts as Yallapp Business, through the workflow
 
 - [ ] No migration. Deploy as usual: PDFKit is installed from
       `package.json` and the fonts are already in `src/app/fonts/og`.
-- [ ] **Admin › Settings › Invoices**: if Yallapp's receipts should show the
-      company's legal details, write them there, one per line (legal name,
-      address, tax or registration number), exactly as registered. Until
-      then they show "Yallapp", "Cairo, Egypt", the website and the contact
-      details of the same page. Nothing else is printed about the company.
+- [ ] Yallapp's receipts show the company that runs it, its number and its
+      registered office on their own (`src/lib/company.ts`, Phase 292), with
+      the website and the contact details of Admin › Settings. In
+      **Admin › Settings › Invoices** write only what should appear besides,
+      one per line, such as a VAT number once the company has one.
 - [ ] Decide with the accountant whether these receipts are enough or a
       tax invoice is needed (Egypt's e-receipt, Turkey's e-Arşiv): they
       have no tax lines (ROADMAP 71.10).

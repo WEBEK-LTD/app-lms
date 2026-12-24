@@ -172,7 +172,7 @@ export interface ContractEvent {
   createdAt: Date;
 }
 
-/** 252 Yallapp's side of its contracts (Admin › Contracts): never in the code. */
+/** 252 Yallapp's side of its contracts, as saved in Admin › Contracts. */
 export type ContractPartySetting = ContractParty;
 
 export interface ContractFilter {

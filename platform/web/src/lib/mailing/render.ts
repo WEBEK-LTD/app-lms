@@ -7,10 +7,11 @@
  * the browser (the builder's canvas and preview).
  *
  * Every email ends with the line that says why it came, the unsubscribe link
- * and Yallapp's place (COMPANY_PLACE); the admin can't remove it.
+ * and the company that runs Yallapp (292, lib/company.ts); the admin can't
+ * remove it.
  */
 
-import { COMPANY, COMPANY_PLACE } from "../company";
+import { COMPANY, companyLine, ltrSpans } from "../company";
 import { BRAND_THEME } from "./blocks";
 import { escapeHtml, htmlToText, safeUrl, sanitizeHtml } from "./sanitize";
 import type { MailAlign, MailBlock, MailBlockStyle, MailContent, MailDoc, MailFont, MailLang, MailSocialNetwork, MailStore, MailTheme } from "./types";
@@ -364,16 +365,16 @@ const LEGAL: Record<MailLang, { why: string; unsubscribe: string }> = {
   tr: { why: "Bu e-postayı Yallapp kullandığınız için alıyorsunuz.", unsubscribe: "Pazarlama e-postalarından çıkın" },
 };
 
-/** The line every campaign email ends with (why it came, the unsubscribe link, Yallapp's place). */
+/** The lines every campaign email ends with: why it came, the unsubscribe link, and 292 the company that runs Yallapp. */
 export function legalFooterHtml(lang: MailLang, dir: Dir, unsubscribeUrl: string, theme: MailTheme = BRAND_THEME): string {
   const t = LEGAL[lang];
   const font = fontStack(theme.font, dir);
-  return `<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="max-width:${theme.width}px;margin:0 auto;"><tr><td class="ya-px" dir="${dir}" style="padding:22px 32px 36px 32px;text-align:center;font-family:${font};font-size:12px;line-height:1.7;color:#7A768C;"><span class="ya-legal">${escapeHtml(t.why)}</span><br /><a href="${attr(unsubscribeUrl)}" target="_blank" rel="noopener noreferrer" class="ya-legal" style="color:#7A768C;text-decoration:underline;">${escapeHtml(t.unsubscribe)}</a> &nbsp;·&nbsp; <span class="ya-legal" dir="ltr">${COMPANY.name} · ${escapeHtml(COMPANY_PLACE)}</span></td></tr></table>`;
+  return `<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="max-width:${theme.width}px;margin:0 auto;"><tr><td class="ya-px" dir="${dir}" style="padding:22px 32px 36px 32px;text-align:center;font-family:${font};font-size:12px;line-height:1.7;color:#7A768C;"><span class="ya-legal">${escapeHtml(t.why)}</span><br /><a href="${attr(unsubscribeUrl)}" target="_blank" rel="noopener noreferrer" class="ya-legal" style="color:#7A768C;text-decoration:underline;">${escapeHtml(t.unsubscribe)}</a><br /><span class="ya-legal">${ltrSpans(escapeHtml(companyLine(lang)))}</span></td></tr></table>`;
 }
 
 export function legalFooterText(lang: MailLang, unsubscribeUrl: string): string {
   const t = LEGAL[lang];
-  return `${t.why}\n${t.unsubscribe}: ${unsubscribeUrl}\n${COMPANY.name} · ${COMPANY_PLACE}`;
+  return `${t.why}\n${t.unsubscribe}: ${unsubscribeUrl}\n${companyLine(lang)}`;
 }
 
 function preheader(text: string): string {
