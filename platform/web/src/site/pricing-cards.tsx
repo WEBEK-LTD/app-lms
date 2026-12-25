@@ -30,6 +30,12 @@ export const CARD_HIGHLIGHTS = 4;
 
 type Family = "regular" | "studio";
 
+/** 299.10 A plan to mark among the cards, and the words on it. */
+export interface PlanMark {
+  plan: PlanInfo["id"];
+  label: string;
+}
+
 /** A line on a card: its words and, for a Studio choice, that it's one (`data-included`). */
 interface Line {
   text: string;
@@ -133,11 +139,12 @@ function CardPrice({ plan, view, lang, period }: { plan: PlanInfo; view: PriceVi
   );
 }
 
-/** One compact card. */
-function PlanCard({ plan, family, view, lang, period }: { plan: PlanInfo; family: Family; view: PriceView; lang: Lang; period: PeriodKey | null }) {
+/** One compact card. 299.10 `mark`: what it says when it's the plan the page is about ("For this app"); `quiet`: a featured plan beside that one. */
+function PlanCard({ plan, family, view, lang, period, mark, quiet = false }: { plan: PlanInfo; family: Family; view: PriceView; lang: Lang; period: PeriodKey | null; mark?: string; quiet?: boolean }) {
   const m = messagesFor(lang).plans;
   const night = family === "studio";
   const featured = plan.featured === true;
+  const badge = [mark, featured ? plan.badge || m.mostPopular : null].filter(Boolean).join(" · ");
   const lines = cardLines(lang, plan, family);
   const shown = lines.slice(0, CARD_HIGHLIGHTS);
   const rest = lines.slice(CARD_HIGHLIGHTS);
@@ -147,11 +154,11 @@ function PlanCard({ plan, family, view, lang, period }: { plan: PlanInfo; family
   const more = rest.length + limits.length + 1 + missing.length;
   return (
     // 253 An address for each plan's card (/pricing#plan-studio_3): New Year's page links to its one plan.
-    <li id={`plan-${plan.id}`} data-plan={plan.id} className={`pr-plan ${featured ? "is-featured" : ""}`} style={{ scrollMarginTop: 96 }}>
-      {featured ? (
+    <li id={`plan-${plan.id}`} data-plan={plan.id} className={`pr-plan ${badge ? "is-featured" : ""}${mark ? " is-marked" : quiet && featured ? " is-quiet" : ""}`} style={{ scrollMarginTop: 96 }}>
+      {badge ? (
         <span className="pr-plan-badge">
-          <Icon name="star" size={15} filled />
-          {plan.badge || m.mostPopular}
+          <Icon name={mark ? "check_circle" : "star"} size={15} filled />
+          {badge}
         </span>
       ) : null}
       <div className="pr-plan-head">
@@ -225,7 +232,7 @@ function PlanCard({ plan, family, view, lang, period }: { plan: PlanInfo; family
         // 146 The period chosen on the pricing page goes with it to the dashboard's plan cards; a Studio plan is chosen in Studio.
         signedInHref={night ? "/studio" : `/dashboard/license${period ? `?period=${period}` : ""}#change-plan`}
         signedIn={formatMessage(lang, m.choose, { plan: plan.name })}
-        className={`pr-plan-cta ${featured ? "is-primary" : ""}`}
+        className={`pr-plan-cta ${mark || (featured && !quiet) ? "is-primary" : ""}`}
       >
         {formatMessage(lang, m.startWith, { plan: plan.name })}
       </AccountLink>
@@ -244,8 +251,8 @@ export function RegularPlanCards({ plans, view, lang, period }: { plans: PlanInf
   );
 }
 
-/** Studio's own plans on the night band, or on request; then what every Studio plan has, widened to fill the row. */
-export function StudioPlanCards({ plans, view, lang, period, contact }: { plans: PlanInfo[]; view: PriceView; lang: Lang; period: PeriodKey | null; contact: Contact }) {
+/** Studio's own plans on the night band, or on request; then what every Studio plan has, widened to fill the row. 299.10 `mark`: the plan a story's app needs, marked and first on a phone. */
+export function StudioPlanCards({ plans, view, lang, period, contact, mark }: { plans: PlanInfo[]; view: PriceView; lang: Lang; period: PeriodKey | null; contact: Contact; mark?: PlanMark }) {
   const s = messagesFor(lang).studio;
   const wa = (chunk: string): ReactNode => (
     <WhatsAppLink lines={contact.lines}>
@@ -256,7 +263,7 @@ export function StudioPlanCards({ plans, view, lang, period, contact }: { plans:
     <div data-studio-plans="">
       <ul aria-label={s.plansTitle} className="pr-grid">
         {plans.map((plan) => (
-          <PlanCard key={plan.id} plan={plan} family="studio" view={view} lang={lang} period={period} />
+          <PlanCard key={plan.id} plan={plan} family="studio" view={view} lang={lang} period={period} mark={mark?.plan === plan.id ? mark.label : undefined} quiet={Boolean(mark)} />
         ))}
         {plans.length ? null : (
           <li className="pr-plan pr-on-request" data-studio-on-request="">

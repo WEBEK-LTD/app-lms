@@ -26,7 +26,7 @@ import { seoPageMetadata } from "@/lib/seo-bot/overrides";
 import { APP_STORES } from "@/lib/stores";
 import { APP_BUILDER, LIFETIME, type QA } from "./app-builder-text";
 import { pricingData } from "./pricing-sections";
-import { STORIES } from "./story/stories";
+import { shownScreen, STORIES } from "./story/stories";
 import { STORY_IDS, storyPath } from "./story/types";
 import { storyCopyFor } from "@/content/stories";
 
@@ -118,7 +118,7 @@ function studioApps(lang: Lang) {
   const words = storyCopyFor(lang).stories;
   return STORY_LINKS.map((link, i) => {
     const id = STORY_IDS[i]!;
-    return { id, href: storyPath(id), title: words[id].navName, icon: link.icon ?? "widgets", screen: STORIES[id].hero.screens[0] };
+    return { id, href: storyPath(id), title: words[id].navName, icon: link.icon ?? "widgets", screen: shownScreen(STORIES[id], lang, STORIES[id].hero.screens[0]) };
   });
 }
 

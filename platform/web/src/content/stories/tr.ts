@@ -6,6 +6,7 @@ export const STORIES_TR: StoryCopy = {
     studio: "Yallapp Studio",
     tryDemo: "Demoyu deneyin",
     seePlans: "Paketlere bakın",
+    designFirst: "Önce uygulamanızı tasarlayın ve deneyin. Paketinizi, yayınlamaya hazır olduğunuzda seçin.",
     readStory: "Hikâyeyi okuyun",
     scroll: "Başlamak için kaydırın",
     chapter: "Bölüm",
@@ -13,8 +14,12 @@ export const STORIES_TR: StoryCopy = {
     everything: "Yaptığı her şey",
     realScreen: "Demodan gerçek ekranlar",
     plansTitle: "Studio paketleri",
-    plansText: "Bu paket bir Yallapp Studio projesidir. Size uyan paketi seçin, ekip sizinle birlikte kursun.",
+    plansText: "Burada gördüğünüz her şey tek bir Yallapp Studio projesidir.",
     allPlans: "Tüm paketler ve fiyatlar",
+    planAny: "Bu uygulama her Studio paketiyle çalışır.",
+    planNeeds: "Bu uygulama için {plan} paketi gerekir{unit, select, month {: ayda {price}} year {: yılda {price}} none {} other {: {price} / {period}}}.",
+    planWhole: "Burada gördüğünüz tasarımın tamamı{more, select, yes { ve birden fazla dil} other {}} için {plan} paketini seçin.",
+    planMark: "Bu uygulama için",
     compareLabel: "Bu tür uygulamaları yapan şirketlerle karşılaştırma",
     compareChecked: "Kendi sitelerinde yazdığı gibi, Kasım 2026'da kontrol edildi. Teklifleri değişir: bugünkü şartlar için sayfalarına bakın.",
     compareSources: "Her satırın kaynağı",
@@ -33,18 +38,31 @@ export const STORIES_TR: StoryCopy = {
     creditsNone: "Bu sayfa henüz dışarıdan fotoğraf kullanmıyor: içindeki her görsel uygulamanın gerçek bir ekranı.",
     photoBy: "Fotoğraf: {creator}",
     photoSource: "Kaynak",
+    onScreen: "Ekranda: {what}.",
     otherStories: "Yallapp Studio'dan diğer hikâyeler",
+    moreStories: "Diğer {count} hikâyeyi gösterin",
+    allStories: "Tüm hikâyeler",
+    howItWorks: "Nasıl çalışır",
+    compareKinds: "Normal uygulama mı, Studio mu? Yan yana görün",
+    templatesOf: "Bu tasarımla başlayın: ücretsiz {brand} şablonları",
+    templateOf: "Bu hikâyenin Studio Market'teki şablonu",
+    templatesOfKind: "Bu tasarımla başlayın: ücretsiz otomobil galerisi şablonları",
     demoTitle: "Şimdi kendiniz deneyin",
     demoText: "Demoyu telefonunuza kurun ve demo numarasıyla giriş yapın. Hikâyenin her rolünü siz oynarsınız, yaptığınız hiçbir şey gerçek bir kişiye ulaşmaz.",
     solutionLink: "Kısa hâli",
-    fromStudioTitle: "Altı uygulama, altı hikâye",
+    fromStudioTitle: "Studio'da yapılan {count} uygulama, hikâyeleriyle",
     fromStudioText: "Studio'da yapılan her uygulamayla bir günü, sahne sahne, gerçek uygulama ekranlarıyla izleyin; her parçası anlatılmış ve başkalarıyla karşılaştırılmış olarak.",
     storyOfThis: "Hikâyenin tamamı, sahne sahne",
     now: "şimdi",
     startApp: "Studio'da başlatın",
     startTitle: "Studio'da kendinize göre yapın",
-    startText: "Bunun kurulacak bir demosu yok. Bunun yerine Studio'da bir proje başlatın: şablonunu seçin ve hiçbir şey yayınlanmadan önce örnek içerikle görün.",
+    startText: "Tarayıcınızda deneyin: bu hikâyenin şablonu Maarad, Studio Market'te örnek içerikle ücretsiz açılır.",
     realScreenApp: "Uygulamadan gerçek ekranlar",
+    units: {
+      seconds: "sn",
+      minutes: "dk",
+      hours: "sa",
+    },
     art: {
       gate: "Kapı",
       gateNote: "Her 30 saniyede yeni bir kod",
@@ -58,9 +76,13 @@ export const STORIES_TR: StoryCopy = {
       accept: "Kabul et",
       running: "Yaklaşık 20 dk gecikmeli: yoğunluk",
       runningNote: "1 saat sonra kendiliğinden biter",
+      lateBy: "+20 dk",
       weighed: "Hazırlanırken tartılır",
       estimate: "Tahmini",
       perKg: "kg başına",
+      weight: "1,5 kg",
+      kiloPrice: "90,00 E£",
+      estimatePrice: "135,00 E£",
       liveMap: "Haritada canlı",
       registerNames: ["Lina", "Ömer", "Ferida", "Ziyad", "Melek"],
       when: "Ne zaman ulaşsın?",
@@ -295,11 +317,11 @@ export const STORIES_TR: StoryCopy = {
       },
     },
     rides: {
-      navName: "Yolcu taşıma uygulaması",
+      navName: "Yolcu taşıma ve taksi uygulaması",
       metaTitle: "Sürücü uygulamalı yolcu taşıma ve taksi uygulaması",
       metaDescription: "Kahire'de bir gece yolculuğu: etraftaki taksilerle harita, istemeden önce ücret, saniye saniye yaklaşan sürücü ve güvenle eve varış. Bir Yallapp Studio paketi.",
       summary: "Yolcu uygulaması, adınızla sürücü uygulaması ve ekibiniz için Studio.",
-      eyebrow: "Yallapp Studio · Yolcu taşıma paketi",
+      eyebrow: "Yallapp Studio · Yolcu taşıma ve taksi paketi",
       title: "Gece yarısından sonra eve",
       intro: "Saat 23:40, son metro gitti. Ahmed, şarjı bitmek üzere olan telefonu ve uzun bir eve dönüş yoluyla kaldırımda duruyor. Şehrin bir yerinde Hany'nin telefonu arabasının torpidosunda. Sonraki yarım saatte iki uygulama onları buluşturacak ve Ahmed'i kapısına götürecek.",
       cast: "Ahmed yolcu. Hany sürücü. Ekranlar iki demomuzdaki gerçek uygulamalardan: haritada canlı taksi Lamha Taxi ve Masar Rides.",
@@ -451,11 +473,11 @@ export const STORIES_TR: StoryCopy = {
       },
     },
     delivery: {
-      navName: "Teslimat uygulaması",
+      navName: "Teslimat ve kurye uygulaması",
       metaTitle: "Kendi kurye uygulamanızla teslimat uygulaması",
       metaDescription: "Küçük bir dükkânın rafından müşterinin kapısına: paket gönderin, fiyatı görün, kuryeyi canlı izleyin, nakit ya da kart. Bir Yallapp Studio paketi.",
       summary: "Müşteri uygulaması, adınızla kurye uygulaması ve sevk için Studio.",
-      eyebrow: "Yallapp Studio · Teslimat paketi",
+      eyebrow: "Yallapp Studio · Teslimat ve kurye paketi",
       title: "Hany'nin rafından bir yabancının kapısına",
       intro: "Hany mutfak büyüklüğünde bir dükkânda el yapımı deri ürünler satıyor. Bu sabah gece boyunca on iki sipariş gelmiş. Karim iki sokak ötedeki kurye şirketinde çalışıyor. Öğlene kadar her kutu kapısında olacak ve Hany tek bir telefon görüşmesi yapmayacak.",
       cast: "Dükkân Hany'nin. Kurye Karim. Ekranlar teslimat demomuz Sahm Express'in gerçek uygulamalarından.",
@@ -590,7 +612,7 @@ export const STORIES_TR: StoryCopy = {
       eyebrow: "Yallapp Studio · Çok satıcılı paket",
       title: "Kahire'de cuma öğle yemeği",
       intro: "Cuma, öğlenden biraz sonra. Şehirdeki her aile aynı anda acıkıyor. Zamalek'te bir ızgaracı siparişlerle yanıyor, Mühendisin'de bir market elma tartıyor, bir dairede de Fathy ailesi kimin ne istediğine karar veriyor. Hepsini tek bir uygulama bir arada tutuyor.",
-      cast: "Şef Hasan, Bab El Sharq Grill'i işletiyor. Zad Market market. Mona Fathy'nin ailesi aç. Ekranlar çok satıcılı demomuz Zad'ın gerçek uygulamasından.",
+      cast: "Şef Hasan, Bab El Sharq Grill'i işletiyor. Zad Market ise süpermarket. Mona Fathy'nin ailesi aç. Ekranlar çok satıcılı demomuz Zad'ın gerçek uygulamasından.",
       chapters: [
         {
           time: "12:40",
@@ -703,7 +725,7 @@ export const STORIES_TR: StoryCopy = {
           ],
         },
       ],
-      bundleTitle: "Dört uygulama ve bir panel",
+      bundleTitle: "Üç uygulama ve bir panel",
       bundleText: "Müşteriler, işletmeler ve kuryeler adınızla kendi uygulamalarına sahip, işletmelerin bir de web paneli var; hepsi tek bir Studio projesinden.",
       bundleNodes: [
         ["Zad", "Müşteriler"],
@@ -1083,10 +1105,10 @@ export const STORIES_TR: StoryCopy = {
         {
           name: "Yallapp Studio'da tasarlandı",
           title: "İki görünüm ve her uygulama için yeni parçalar",
-          text: "Leqaa iki premium görünümle gelir. Başlıkları, çubukları ve hesap ekranları Studio'da yeni; Studio'da yapılan başka uygulamalar da bunları kullanabilir.",
+          text: "Leqaa iki ücretsiz şablonla gelir. Başlıkları, çubukları ve hesap ekranları Studio'da yeni; Studio'da yapılan başka uygulamalar da bunları kullanabilir.",
           features: [
-            ["Gül saati", "A görünümü: açık pembe kâğıt ve mürdüm mürekkep, tam ekran hikâyeler olarak vesileler ve mum ışığı pembesiyle aydınlanan mürdüm bir gece."],
-            ["Botanik baskı", "B görünümü: adaçayı kâğıt ve orman yeşili mürekkep, şeftali rengiyle; \"Çiçekler kime?\" ve numaralı kartlar halinde seçki."],
+            ["Gül saati", "Açık pembe kâğıt ve mürdüm mürekkep, tam ekran hikâyeler olarak vesileler ve mum ışığı pembesiyle aydınlanan mürdüm bir gece."],
+            ["Botanik baskı", "Adaçayı kâğıt ve orman yeşili mürekkep, şeftali rengiyle; \"Çiçekler kime?\" ve numaralı kartlar halinde seçki."],
             ["Açık ve koyu", "İki görünümün de tasarlanmış bir gecesi var; müşteri seçer."],
             ["Taç yaprağı başlık", "İki rengin yumuşak bir karışımı, ortada ad, ince bir çiçek çizgisi ve kavisli bir taç yaprağı kenarı. Sayfa kaydıkça katlanır."],
             ["Taç yaprağı çubuk", "Yüzen bir çubuk, taç yaprağı biçimli bir yaprağın üstünde açık sekme ve ortada Gönder için yükselen bir çiçek."],
@@ -1147,7 +1169,7 @@ export const STORIES_TR: StoryCopy = {
       navName: "Giyim mağazası uygulaması",
       metaTitle: "Bedenli ve görünümü tamamlayan giyim uygulaması",
       metaDescription: "Lujain ile bir gün: perşembe bir düğün, kategori menüsü, bedenine ve rengine göre bir elbise, beden rehberi ve görünümü tamamlayan topuklular.",
-      summary: "Her birinin stoğuyla bedenler ve renkler, sıra sıra kategori menüsü, beden tablosu, görünümü tamamla ve değişim, dört premium şablonda.",
+      summary: "Her birinin stoğuyla bedenler ve renkler, sıra sıra kategori menüsü, beden tablosu, görünümü tamamla ve değişim, dört ücretsiz şablonda.",
       eyebrow: "Yallapp Studio · Giyim mağazası",
       title: "Perşembe, bakır rengi saten",
       intro: "Noura'nın perşembe bir düğünü var ve giymek istediği hiçbir şey yok. Riyad'da pazartesi akşamı. Telefonuyla geçen birkaç dakika, bedenine uygun bir elbiseye ve yanına yakışan topuklulara böyle dönüşüyor.",
@@ -1169,13 +1191,15 @@ export const STORIES_TR: StoryCopy = {
           time: "21:17",
           kicker: "Elbisenin sayfası",
           title: "Siyahta M kalmamış",
-          text: "İndirimde, bakır rengi saten bir midi elbise. Sayfa açıldığında siyah seçili ve M soluk: siyahta hiç kalmamış. Bakır rengine dokununca M geri geliyor. Bedenlerin yanında Beden rehberi mağazanın tablosunu açıyor: göğüs, bel, kalça ve boy, santimetre olarak."
+          text: "İndirimde, bakır rengi saten bir midi elbise. Sayfa açıldığında siyah seçili ve M soluk: siyahta hiç kalmamış. Bakır rengine dokununca M geri geliyor. Bedenlerin yanında Beden rehberi mağazanın tablosunu açıyor: göğüs, bel, kalça ve boy, santimetre olarak.",
+          shown: "puantiyeli A kesim elbisenin sayfası: M seçili, L tükenmiş, yanında beden rehberi",
         },
         {
           time: "21:20",
           kicker: "Görünümü tamamla",
           title: "Topuklu, el çantası, güneş gözlüğü",
-          text: "Elbisenin altına mağaza diğer kategorilerinin her birinden bir parça koymuş: bantlı siyah topuklu, rugan el çantası, yuvarlak güneş gözlüğü. Fiyatın altındaki satır, 14 gün içinde değişim ve iadenin ücretsiz olduğunu söylüyor."
+          text: "Elbisenin altına mağaza diğer kategorilerinin her birinden bir parça koymuş: bantlı siyah topuklu, rugan el çantası, yuvarlak güneş gözlüğü. Fiyatın altındaki satır, 14 gün içinde değişim ve iadenin ücretsiz olduğunu söylüyor.",
+          shown: "Lujain'in başka bir tasarımı: üst, alt ve ayakkabıdan kurulan bir kombin, ayakkabılar arasında bantlı topuklular",
         },
         {
           time: "21:24",
@@ -1301,15 +1325,15 @@ export const STORIES_TR: StoryCopy = {
         {
           name: "Yallapp Studio'da tasarlandı",
           title: "Dört şablon, her parçası değiştirilebilir",
-          text: "Lujain, yalnızca Studio öğeleriyle kurulmuş dört premium şablonla gelir.",
+          text: "Lujain, yalnızca Studio öğeleriyle kurulmuş dört ücretsiz şablonla gelir.",
           features: [
             [
               "RUNWAY",
-              "C şablonu, demonun kendisi: ekranı kaplayan sezon görünümleri, fildişi ve siyah, tek bir bordo."
+              "Demonun tasarımı: ekranı kaplayan sezon görünümleri, fildişi ve siyah, tek bir bordo."
             ],
             [
               "Kombin kurucu",
-              "D şablonu: üst, alt ve ayakkabıdan kurulan bir kombin, ortada bir dock ve yuvarlak bir sepet düğmesi. LUJAIN ve NOUN, A ve B, duruyor."
+              "Üst, alt ve ayakkabıdan kurulan bir kombin, ortada bir dock ve yuvarlak bir sepet düğmesi. İki tasarım daha var: LUJAIN ve NOUN."
             ],
             [
               "Açık ve koyu",
@@ -1395,7 +1419,7 @@ export const STORIES_TR: StoryCopy = {
       navName: "Kozmetik mağazası uygulaması",
       metaTitle: "Tonlu ve cilt testli kozmetik mağazası uygulaması",
       metaDescription: "Velours ile bir gün: biten bir fondöten, ton bulucu, cilt testi, hazır bir rutin ve her ürünün içeriği ile son kullanma tarihi.",
-      summary: "Her birinin stoğuyla renk renk tonlar, cilt testi, cilt tipine ve markaya göre filtre, içerik ve kullanım, son kullanma tarihiyle orijinal ürünler ve hazır rutinler, dört premium şablonda.",
+      summary: "Her birinin stoğuyla renk renk tonlar, cilt testi, cilt tipine ve markaya göre filtre, içerik ve kullanım, son kullanma tarihiyle orijinal ürünler ve hazır rutinler, dört ücretsiz şablonda.",
       eyebrow: "Yallapp Studio · Kozmetik mağazası",
       title: "Cuma, sıcak bejle",
       intro: "Leyla'nın fondöteni çarşamba günü bitti, kuzeninin nişanı cuma. Dubai'de çarşamba gecesi. Telefonuyla geçen birkaç dakika böyle doğru tona ve cildine uygun bir rutine dönüşüyor.",
@@ -1411,7 +1435,8 @@ export const STORIES_TR: StoryCopy = {
           time: "22:08",
           kicker: "Ton bulucu",
           title: "On iki ton, tek dokunuş",
-          text: "Aşağıda laboratuvarın kartları formüller gibi numaralı. Biri kuşon fondöten, sıcak bej, 3W: sıcak alt tonlu açık ve orta ten, kadınların en çok seçtiği ton. Ona dokunuyor."
+          text: "Aşağıda laboratuvarın kartları formüller gibi numaralı. Biri kuşon fondöten, sıcak bej, 3W: sıcak alt tonlu açık ve orta ten, kadınların en çok seçtiği ton. Ona dokunuyor.",
+          shown: "Velours'un başka bir tasarımı: ruj tonları, seçili olan Fig 07",
         },
         {
           time: "22:11",
@@ -1509,10 +1534,10 @@ export const STORIES_TR: StoryCopy = {
         {
           name: "Yallapp Studio'da tasarlandı",
           title: "Dört şablon, her parçası değiştirilebilir",
-          text: "Velours, yalnızca Studio öğeleriyle kurulmuş dört premium şablonla gelir.",
+          text: "Velours, yalnızca Studio öğeleriyle kurulmuş dört ücretsiz şablonla gelir.",
           features: [
-            ["RİTÜEL KLİNİĞİ", "C şablonu, demonun kendisi: beyaz ve camgöbeği bir klinik, önce cilt testi, adım adım rutin."],
-            ["TON STÜDYOSU", "D şablonu: koyu mürdüm ve parlak, önce ton şeridi. A ve B görünümleri de duruyor."],
+            ["RİTÜEL KLİNİĞİ", "Demonun tasarımı: beyaz ve camgöbeği bir klinik, önce cilt testi, adım adım rutin."],
+            ["TON STÜDYOSU", "Koyu mürdüm ve parlak, önce ton şeridi. İki tasarım daha var: VELOURS ve NAQA LAB."],
             ["Açık ve koyu", "Her şablonun tasarlanmış bir gecesi var."],
             ["Kompakt vitrin", "Seçkiler yaklaşık 210 punto yüksekliğinde kartlarda, sonrakinin ucu görünür."],
             ["Yüzen çubuk", "Ana sayfa, Mağaza, Sepet, Siparişler ve Hesap; açık olan adıyla bir hap."],
@@ -1564,7 +1589,7 @@ export const STORIES_TR: StoryCopy = {
       navName: "Çocuk giyim mağazası uygulaması",
       metaTitle: "Yaşa göre bedenli çocuk giyim uygulaması",
       metaDescription: "Toota ile bir gün: yeni doğan bir yeğen, kartıyla paketlenmiş bir hediye kutusu, yaşa göre beden bulucu ve dört yaşındaki için bir yağmurluk.",
-      summary: "Doğumdan 12 yaşına yaşa göre bedenler, beden bulucu ve tablosu, kız, erkek ve bebek kategorileri, paket ve kartıyla yenidoğan hediyeleri ve hazır takımlar, dört premium şablonda.",
+      summary: "Doğumdan 12 yaşına yaşa göre bedenler, beden bulucu ve tablosu, kız, erkek ve bebek kategorileri, paket ve kartıyla yenidoğan hediyeleri ve hazır takımlar, dört ücretsiz şablonda.",
       eyebrow: "Yallapp Studio · Çocuk giyim mağazası",
       title: "Adam'a bir hediye, Youssef'e bir yağmurluk",
       intro: "Salma'nın kız kardeşi bu sabah bir erkek bebek doğurdu, kendi oğlu Youssef'in yağmurluğu da yağmurlar başlarken küçük geldi. Kahire'de bir çarşamba akşamı. Telefonla geçen birkaç dakika ikisini birden böyle çözüyor.",
@@ -1592,7 +1617,8 @@ export const STORIES_TR: StoryCopy = {
           time: "20:52",
           kicker: "Yenidoğan hediyeleri",
           title: "Paketlenmiş, kartıyla bir kutu",
-          text: "Bebek Adam için ilk yenidoğan kutusu: organik pamuktan bir body, şapka, örgü battaniye ve peluş oyuncak. Sepette mağaza yanına hediye paketi ve tebrik kartı öneriyor. Ödemede \"Dünyaya hoş geldin minik!\" satırına dokunup kendinden bir satır ekliyor."
+          text: "Bebek Adam için ilk yenidoğan kutusu: organik pamuktan bir body, şapka, örgü battaniye ve peluş oyuncak. Sepette mağaza yanına hediye paketi ve tebrik kartı öneriyor. Ödemede \"Dünyaya hoş geldin minik!\" satırına dokunup kendinden bir satır ekliyor.",
+          shown: "katlı pamuklu elbisenin sayfası, yaşa göre bedenleriyle",
         },
         {
           time: "20:58",
@@ -1722,11 +1748,11 @@ export const STORIES_TR: StoryCopy = {
         {
           name: "Yallapp Studio'da tasarlandı",
           title: "Dört şablon, her parçası sizin",
-          text: "Toota, yalnızca Studio'nun öğeleriyle yapılmış dört premium şablonla gelir.",
+          text: "Toota, yalnızca Studio'nun öğeleriyle yapılmış dört ücretsiz şablonla gelir.",
           features: [
             [
               "Masal dünyası ve bebek odası",
-              "C şablonu, demonun kendisi: maskot Tooti, baloncuk yaşlar ve dalgalı kenarlar; D şablonu: keten ve adaçayı, beden cetveli ve bebek hediye listesi. TOOTA ve MINIMO, A ve B, duruyor."
+              "Masal dünyası, demonun tasarımı: maskot Tooti, baloncuk yaşlar ve dalgalı kenarlar. Bebek odası: keten ve adaçayı, beden cetveli ve bebek hediye listesi. İki tasarım daha var: TOOTA ve MINIMO."
             ],
             [
               "Açık ve koyu",
@@ -1812,7 +1838,7 @@ export const STORIES_TR: StoryCopy = {
       navName: "Oyuncak mağazası uygulaması",
       metaTitle: "Yaşa göre alışverişli oyuncak mağazası uygulaması",
       metaDescription: "Toot ile bir gün: cumartesi dördüncü yaş günü, 3–5 yaş oyuncakları, bir ayıcığın güvenliği ve malzemeleri, hediye bulucu, paket ve onun sözleriyle bir kart.",
-      summary: "Yaşa ve oyuncak türüne göre alışveriş, her oyuncağın yaşı, güvenliği ve malzemeleri, hediye bulucu, hediye paketi ve doğum günü kartı, fiyata göre hediyeler; dört premium şablonla.",
+      summary: "Yaşa ve oyuncak türüne göre alışveriş, her oyuncağın yaşı, güvenliği ve malzemeleri, hediye bulucu, hediye paketi ve doğum günü kartı, fiyata göre hediyeler; dört ücretsiz şablonla.",
       eyebrow: "Yallapp Studio · Oyuncak mağazası",
       title: "Dört mum ve bir ayıcık",
       intro: "Hüda'nın yeğeni Adem cumartesi dört yaşına giriyor ve Hüda cuma akşamına kadar işte. Dubai'de çarşamba akşamı. Telefonla geçen birkaç dakika, böylece onun sözleriyle yazılmış bir kartla paketlenmiş bir hediyeye dönüşüyor.",
@@ -1834,7 +1860,8 @@ export const STORIES_TR: StoryCopy = {
           time: "20:46",
           kicker: "Oyuncağın sayfası",
           title: "Doğumdan itibaren, test edilmiş, yıkanabilir",
-          text: "Elde örülmüş kazaklı altın renkli bir ayıcık. Fiyatın altında: Doğumdan itibaren, EN 71'e göre test edildi, hediye paketi var. Güvenliği nedenini söylüyor: işlemeli gözler, düğme ya da küçük parça yok. Ardından malzemeleri, bakımı ve yaşı, boyu ve pilleriyle bir tablo: pil gerekmez."
+          text: "Elde örülmüş kazaklı altın renkli bir ayıcık. Fiyatın altında: Doğumdan itibaren, EN 71'e göre test edildi, hediye paketi var. Güvenliği nedenini söylüyor: işlemeli gözler, düğme ya da küçük parça yok. Ardından malzemeleri, bakımı ve yaşı, boyu ve pilleriyle bir tablo: pil gerekmez.",
+          shown: "Zahr keten tavşanın sayfası: 0 aydan itibaren, güvenliği test edilmiş, organik ve el yapımı",
         },
         {
           time: "20:50",
@@ -1846,7 +1873,8 @@ export const STORIES_TR: StoryCopy = {
           time: "20:54",
           kicker: "Sepet",
           title: "Kraft, pembe ve bir kart",
-          text: "Sepette mağaza biraz daha öneriyor: kraft ve pembe paket, siyah ve altın olan ve sizin sözlerinizle doğum günü kartı. Kraft'ı ve kartı seçiyor, ödemede Doğum günün kutlu olsun, minik!'e dokunup mesajı kendisi tamamlıyor; mağazanın kodu TOOT10 ile."
+          text: "Sepette mağaza biraz daha öneriyor: kraft ve pembe paket, siyah ve altın olan ve sizin sözlerinizle doğum günü kartı. Kraft'ı ve kartı seçiyor, ödemede Doğum günün kutlu olsun, minik!'e dokunup mesajı kendisi tamamlıyor; mağazanın kodu TOOT10 ile.",
+          shown: "hediye paketi seçeneğiyle keten tavşanın sayfası",
         },
         {
           time: "10:15",
@@ -1966,10 +1994,10 @@ export const STORIES_TR: StoryCopy = {
         {
           name: "Yallapp Studio'da tasarlandı",
           title: "Dört şablon, her parçası değiştirilebilir",
-          text: "Toot, yalnızca Studio öğeleriyle kurulmuş dört premium şablonla gelir.",
+          text: "Toot, yalnızca Studio öğeleriyle kurulmuş dört ücretsiz şablonla gelir.",
           features: [
-            ["MACERA HARİTASI", "C şablonu, demonun kendisi: deniz haritası gibi mağaza, adalar olarak kategoriler, kabartmalı kalın kartlar."],
-            ["MONTESSORI", "D şablonu: ahşap ve adaçayı, sakin satırlarda beceriye ve yaşa göre oyuncaklar. A ve B görünümleri de duruyor."],
+            ["MACERA HARİTASI", "Demonun tasarımı: deniz haritası gibi mağaza, adalar olarak kategoriler, kabartmalı kalın kartlar."],
+            ["MONTESSORI", "Ahşap ve adaçayı, sakin satırlarda beceriye ve yaşa göre oyuncaklar. İki tasarım daha var: TOOT ve MUKAAB."],
             ["Açık ve koyu", "Her şablonun tasarlanmış bir gecesi var."],
             [
               "Kompakt vitrin",
@@ -2051,7 +2079,7 @@ export const STORIES_TR: StoryCopy = {
       navName: "Tığ işi mağazası uygulaması",
       metaTitle: "Özel siparişli el yapımı ve tığ işi uygulaması",
       metaDescription: "Ghurza ile bir gün: annesinin renklerinde sipariş edilen bir battaniye, kaç günde yapıldığı, onu ören usta, bir başlangıç seti ve cumartesi atölyesinde bir yer.",
-      summary: "Kendi talep sayfasıyla özel siparişler, her parçanın kaç günde yapıldığı, ustanın hikâyesi, ipler ve aletler, atölyeler ve elle hediye paketi, dört premium şablonda.",
+      summary: "Kendi talep sayfasıyla özel siparişler, her parçanın kaç günde yapıldığı, ustanın hikâyesi, ipler ve aletler, atölyeler ve elle hediye paketi, dört ücretsiz şablonda.",
       eyebrow: "Yallapp Studio · Tığ işi mağazası",
       title: "Zeytin yeşili ve krem, on iki günde",
       intro: "Leyla'nın annesi iki hafta sonra altmış yaşına giriyor ve Leyla ona kimsenin veremeyeceği bir şey vermek istiyor. Maadi'de bir çarşamba akşamı. Telefonla geçen birkaç dakika, annesinin renklerinde elde örülen bir battaniyeye ve kendisi için bir atölye yerine böyle dönüşüyor.",
@@ -2073,7 +2101,8 @@ export const STORIES_TR: StoryCopy = {
           time: "21:41",
           kicker: "Yapım günleri",
           title: "3 ila 4 günde yapılır",
-          text: "Beklerken Atölyeden yeni'deki fitilli atkıyı açıyor. Her kart parçasının kaç günde yapıldığını söylüyor, sayfası da: tarçın, zeytin yeşili ya da kum renginde 3 ila 4 gün. Fiyatın altında mağaza, ustanın yazdığı bir kartla hediye paketini sunuyor."
+          text: "Beklerken Atölyeden yeni'deki fitilli atkıyı açıyor. Her kart parçasının kaç günde yapıldığını söylüyor, sayfası da: tarçın, zeytin yeşili ya da kum renginde 3 ila 4 gün. Fiyatın altında mağaza, ustanın yazdığı bir kartla hediye paketini sunuyor.",
+          shown: "Dafa hırkanın sayfası: 7 ila 10 günde yapılır",
         },
         {
           time: "22:05",
@@ -2151,29 +2180,29 @@ export const STORIES_TR: StoryCopy = {
         {
           name: "Yallapp Studio'da tasarlandı",
           title: "Dört şablon, her parçası değiştirilebilir",
-          text: "Ghurza, yalnızca Studio öğeleriyle kurulmuş dört premium şablonla gelir.",
+          text: "Ghurza, yalnızca Studio öğeleriyle kurulmuş dört ücretsiz şablonla gelir.",
           features: [
-            ["ZANAATKÂR PAZARI", "C şablonu, demonun kendisi: dikişli kâğıt ve hat yazısı başlıklar, her parçayı kimin ve nasıl yaptığı."],
+            ["ZANAATKÂR PAZARI", "Demonun tasarımı: dikişli kâğıt ve hat yazısı başlıklar, her parçayı kimin ve nasıl yaptığı."],
             ["Açık ve koyu", "Her şablonun tasarlanmış bir gecesi var."],
             ["Kompakt vitrin", "Koleksiyonlar yaklaşık 210 nokta yüksekliğinde kartlarda, sonraki görünüyor."],
             ["Yüzen çubuk", "Ana sayfa, Mağaza, Sepet, Siparişler ve Hesap; açık olan vurgulu."],
-            ["SICAK STÜDYO", "D şablonu: gül kurusu, hazır parçalar ya da kitler, haftanın deseni ve ayın atölyeleri. A ve B görünümleri de duruyor."],
+            ["SICAK STÜDYO", "Gül kurusu, hazır parçalar ya da kitler, haftanın deseni ve ayın atölyeleri. İki tasarım daha var: GHURZA ve HABKA."],
             ["Üç dil", "İngilizce, sağdan sola Arapça ve Türkçe."]
           ]
         },
         {
           name: "Ürünlerin geldiği yer",
           title: "Sizin ürünleriniz ya da mağazanızın platformu",
-          text: "Ghurza, Yallapp'ta tutulan ürünlerle ya da zaten sahip olduğunuz online mağazayla çalışır.",
+          text: "Ghurza, Yallapp'te tutulan ürünlerle ya da zaten sahip olduğunuz online mağazayla çalışır.",
           features: [
-            ["Yallapp'taki ürünler", "Bu sayfadaki her şey: kategori içinde kategoriler, yapım günleri ve özel siparişler."],
+            ["Yallapp'teki ürünler", "Bu sayfadaki her şey: kategori içinde kategoriler, yapım günleri ve özel siparişler."],
             ["WordPress ve diğer platformlar", "Kategorileri ve ürünleri uygulamada."],
             ["Sırada", "Bağlı bir platformdan yapım günleri."]
           ]
         }
       ],
       bundleTitle: "Tek uygulama, paneliniz ve varsa mağazanız",
-      bundleText: "Müşterilerin uygulaması tek bir Studio projesinden mağazanın adıyla oluşturulup yayımlanır. Ürünleri Yallapp'tan ya da mağazanın kendi platformundan gelir.",
+      bundleText: "Müşterilerin uygulaması tek bir Studio projesinden mağazanın adıyla oluşturulup yayımlanır. Ürünleri Yallapp'ten ya da mağazanın kendi platformundan gelir.",
       bundleNodes: [
         ["Ghurza", "Müşteriler, Android ve iPhone'da"],
         ["Yallapp Studio", "Mağaza: görünümü, parçaları, özel siparişleri ve atölyeleri"],
@@ -2186,7 +2215,7 @@ export const STORIES_TR: StoryCopy = {
         "Hediye paketi her parçayla sunulur"
       ],
       compareTitle: "Nasıl karşılaştırılır",
-      compareText: "Online mağazalar için uygulama yapan şirketler, kendi sitelerinin anlattığı gibi; Yallapp'ın ve bir ajansa uygulama yaptırmanın yanında.",
+      compareText: "Online mağazalar için uygulama yapan şirketler, kendi sitelerinin anlattığı gibi; Yallapp'in ve bir ajansa uygulama yaptırmanın yanında.",
       finale: {
         title: "On iki gün sonra",
         text: "Battaniye pamuk kâğıda sarılmış, iple bağlanmış olarak geliyor; üstünde Ümmü Yusuf'un el yazısıyla bir kart. Annesi her şeyden önce köşedeki adını buluyor. Cumartesi Zamalek'te Leyla ilk ilmeğini atıyor, sonra söküyor, sonra yeniden atıyor."
@@ -2205,7 +2234,7 @@ export const STORIES_TR: StoryCopy = {
       navName: "Ev dekorasyonu mağazası uygulaması",
       metaTitle: "Ev dekorasyonu uygulaması: odaya göre görünüm",
       metaDescription: "Sakan ile bir gün: yeni bir daire, parça parça alınan bir yemek köşesi, kartıyla hediye gönderilen bir vazo ve Ramazan fenerleri.",
-      summary: "Düzenlenmiş bir odada görünümü satın al, odaya ve tarza göre alışveriş, santimetre ölçüler, kartlı hediye paketi ve mevsim afişleri, dört premium şablonda.",
+      summary: "Düzenlenmiş bir odada görünümü satın al, odaya ve tarza göre alışveriş, santimetre ölçüler, kartlı hediye paketi ve mevsim afişleri, dört ücretsiz şablonda.",
       eyebrow: "Yallapp Studio · Ev dekorasyonu mağazası",
       title: "Cumaya kadar iki kişilik bir köşe",
       intro: "Hessa ve eşi geçen hafta Riyad'da küçük bir daireye taşındı. Yemek köşesi ödünç bir masa ve iki koliden ibaret. Salı akşamı. Telefonla geçen birkaç dakika, yemek yiyecekleri bir köşeye ve kız kardeşine bir hediyeye böyle dönüşüyor.",
@@ -2227,7 +2256,8 @@ export const STORIES_TR: StoryCopy = {
           time: "20:47",
           kicker: "Masanın sayfası",
           title: "80'e 80, sığıyor",
-          text: "Masa ölçüsünü santimetre olarak söylüyor: 80 en, 80 derinlik, 75 yükseklik. Hessa çekmeceden aldığı metreyle köşeyi ölçüyor: 85 santimetre. Sandalye beyaz, siyah ve adaçayı yeşili; siyah bitmek üzere, beyazda kalıyor."
+          text: "Masa ölçüsünü santimetre olarak söylüyor: 80 en, 80 derinlik, 75 yükseklik. Hessa çekmeceden aldığı metreyle köşeyi ölçüyor: 85 santimetre. Sandalye beyaz, siyah ve adaçayı yeşili; siyah bitmek üzere, beyazda kalıyor.",
+          shown: "fitilli seramik vazonun sayfası: 14 × 14 × 28 cm",
         },
         {
           time: "20:52",
@@ -2239,7 +2269,8 @@ export const STORIES_TR: StoryCopy = {
           time: "20:58",
           kicker: "Bir hediye",
           title: "Noura için ikiz vazolar",
-          text: "Kız kardeşi Noura'nın da yeni bir evi var. Hessa meşe tepsideki ikiz vazoları, ardından kartlı hediye paketini ekliyor. Ödemede kartı kendisi yazıyor: \"Yeni evindeki ilk baharın için.\" Mağazanın kodu SAKAN10'u kopyalayıp ödüyor."
+          text: "Kız kardeşi Noura'nın da yeni bir evi var. Hessa meşe tepsideki ikiz vazoları, ardından kartlı hediye paketini ekliyor. Ödemede kartı kendisi yazıyor: \"Yeni evindeki ilk baharın için.\" Mağazanın kodu SAKAN10'u kopyalayıp ödüyor.",
+          shown: "fitilli seramik vazonun sayfası",
         },
         {
           time: "09:15",
@@ -2339,10 +2370,10 @@ export const STORIES_TR: StoryCopy = {
         {
           name: "Yallapp Studio'da tasarlandı",
           title: "Dört şablon, her parçası değiştirilebilir",
-          text: "Sakan, yalnızca Studio öğeleriyle kurulmuş dört premium şablonla gelir.",
+          text: "Sakan, yalnızca Studio öğeleriyle kurulmuş dört ücretsiz şablonla gelir.",
           features: [
-            ["ATHAR", "C şablonu, demonun kendisi: galeri beyazında bir müze duvarı, etiketiyle çerçeveli tek parça, Roma rakamlarıyla salonlar."],
-            ["MAZAJ", "D şablonu: terakota ve kremde bir ruh hali panosu, bantlı polaroidler ve renge göre alışveriş. A ve B görünümleri de duruyor."],
+            ["ATHAR", "Demonun tasarımı: galeri beyazında bir müze duvarı, etiketiyle çerçeveli tek parça, Roma rakamlarıyla salonlar."],
+            ["MAZAJ", "Terakota ve kremde bir ruh hali panosu, bantlı polaroidler ve renge göre alışveriş. İki tasarım daha var: SAKAN ve TEEN."],
             ["Açık ve koyu", "Her şablonun tasarlanmış bir gecesi var."],
             [
               "Kompakt vitrin",
@@ -2365,10 +2396,10 @@ export const STORIES_TR: StoryCopy = {
         {
           name: "Ürünlerin nereden geldiği",
           title: "Ürünleriniz ya da mağazanızın platformu",
-          text: "Sakan, Yallapp'ta tutulan ürünlerle ya da zaten sahip olduğunuz online mağazayla çalışır.",
+          text: "Sakan, Yallapp'te tutulan ürünlerle ya da zaten sahip olduğunuz online mağazayla çalışır.",
           features: [
             [
-              "Yallapp'taki ürünler",
+              "Yallapp'teki ürünler",
               "Bu sayfadaki her şey: oda içinde odalar, stoklu renkler, santimetre ölçüler ve hediye eki."
             ],
             [
@@ -2383,7 +2414,7 @@ export const STORIES_TR: StoryCopy = {
         }
       ],
       bundleTitle: "Tek uygulama, paneliniz ve varsa mağazanız",
-      bundleText: "Müşteri uygulaması tek bir Studio projesinden mağazanın adıyla yapılır ve yayınlanır. Ürünleri Yallapp'tan ya da mağazanın kendi platformundan gelir.",
+      bundleText: "Müşteri uygulaması tek bir Studio projesinden mağazanın adıyla yapılır ve yayınlanır. Ürünleri Yallapp'ten ya da mağazanın kendi platformundan gelir.",
       bundleNodes: [
         [
           "Sakan",
@@ -2405,7 +2436,7 @@ export const STORIES_TR: StoryCopy = {
         "Mevsim afişi kendi kategorisini açar"
       ],
       compareTitle: "Nasıl karşılaştırılır",
-      compareText: "Online mağazalar için uygulama yapan şirketler, kendi sitelerinin anlattığı gibi; Yallapp'ın ve bir ajansa uygulama yaptırmanın yanında.",
+      compareText: "Online mağazalar için uygulama yapan şirketler, kendi sitelerinin anlattığı gibi; Yallapp'in ve bir ajansa uygulama yaptırmanın yanında.",
       finale: {
         title: "Cuma, saat sekiz",
         text: "Masa köşeye beş santimetre payla sığıyor. Orkide iki çiçek daha açmış. Noura ikiz vazoların pencere kenarındaki fotoğrafını gönderiyor, kart onlara yaslanmış."
@@ -2423,7 +2454,7 @@ export const STORIES_TR: StoryCopy = {
       navName: "Mobilya mağazası uygulaması",
       metaTitle: "Teslimat ve kurulumlu mobilya mağazası uygulaması",
       metaDescription: "Rukn ile bir hafta: ilk oturma odası, doğru kumaşta bir kanepe, 240 cm'lik duvara 220 cm, cumartesi teslimat ve kurulum, ölçüye özel bir ünite.",
-      summary: "Odalar ve parçaları, her birinin stokuyla kumaşlar ve renkler, cm ölçüler, müşterinin gününde teslimat ve kurulum, ölçüye özel talepler; dört premium şablonda.",
+      summary: "Odalar ve parçaları, her birinin stokuyla kumaşlar ve renkler, cm ölçüler, müşterinin gününde teslimat ve kurulum, ölçüye özel talepler; dört ücretsiz şablonda.",
       eyebrow: "Yallapp Studio · Mobilya mağazası",
       title: "Duvara tam oturan bir kanepe",
       intro: "Sara, Riyad'daki ilk dairesinin anahtarlarını aldı; oturma odasında bir halıdan başka bir şey yok. Çarşamba akşamı. Telefonuyla geçen bir hafta, doğru kumaşta, seçtiği gün teslim edilip kurulan bir kanepeye böyle dönüşüyor.",
@@ -2445,7 +2476,8 @@ export const STORIES_TR: StoryCopy = {
           time: "20:52",
           kicker: "Kanepenin sayfası",
           title: "Bukle mi, kadife mi",
-          text: "Sadeer kanepe bukle, kadife ya da keten; fildişi, zeytin ya da kum renginde. Zeytin kadifeden son iki tane kalmış. Ekrandan karar veremiyor; mağazadan ücretsiz kumaş örneklerini istiyor: beş örnek, üç günde kapısında."
+          text: "Sadeer kanepe bukle, kadife ya da keten; fildişi, zeytin ya da kum renginde. Zeytin kadifeden son iki tane kalmış. Ekrandan karar veremiyor; mağazadan ücretsiz kumaş örneklerini istiyor: beş örnek, üç günde kapısında.",
+          shown: "Najd deri kanepenin sayfası: 220 cm genişlikte, fildişi, kum ya da antrasit",
         },
         {
           time: "21:05",
@@ -2533,13 +2565,13 @@ export const STORIES_TR: StoryCopy = {
         {
           name: "Yallapp Studio'da tasarlandı",
           title: "Dört şablon, her parçası değiştirilebilir",
-          text: "Rukn, yalnızca Studio öğeleriyle kurulmuş dört premium şablonla gelir.",
+          text: "Rukn, yalnızca Studio öğeleriyle kurulmuş dört ücretsiz şablonla gelir.",
           features: [
-            ["MIZAN", "C şablonu, demonun kendisi: siyah beyaz çizimler gibi mağaza, her parça genişliği, derinliği ve yüksekliğiyle."],
+            ["MIZAN", "Demonun tasarımı: siyah beyaz çizimler gibi mağaza, her parça genişliği, derinliği ve yüksekliğiyle."],
             ["Açık ve koyu", "Her şablonun tasarlanmış bir gecesi var."],
             ["Kompakt vitrin", "Koleksiyonlar yaklaşık 210 nokta yüksekliğinde kartlarda, sonraki kenardan görünür."],
             ["Yüzen çubuk", "Ana sayfa, Mağaza, Sepet, Siparişler ve Hesap; açık olan işaretli."],
-            ["MANZIL", "D şablonu: yulaf ve lacivertte oda oda, üstte bir oda seçici. A ve B görünümleri de duruyor."],
+            ["MANZIL", "Yulaf ve lacivertte oda oda, üstte bir oda seçici. İki tasarım daha var: RUKN ve KANAF."],
             ["Üç dil", "İngilizce, sağdan sola Arapça ve Türkçe."]
           ]
         }
@@ -2577,7 +2609,7 @@ export const STORIES_TR: StoryCopy = {
       navName: "Elektronik mağazası uygulaması",
       metaTitle: "Özellikli, takaslı elektronik mağazası uygulaması",
       metaDescription: "Madar ile bir hafta: yeni bir iş, özelliklerine göre seçilen bir dizüstü, yan yana karşılaştırılan iki telefon, bir yıl daha garanti ve takasa verilen eski bir telefon.",
-      summary: "Her ürünün özellikleri tablo hâlinde, iki ya da üç ürün yan yana, her birinin kendi fiyatıyla renkler ve depolamalar, garanti ve ek koruma, takas ve taksit yakında, dört premium şablonda.",
+      summary: "Her ürünün özellikleri tablo hâlinde, iki ya da üç ürün yan yana, her birinin kendi fiyatıyla renkler ve depolamalar, garanti ve ek koruma, takas ve taksit yakında, dört ücretsiz şablonda.",
       eyebrow: "Yallapp Studio · Elektronik mağazası",
       title: "Pazar, doğru dizüstüyle",
       intro: "Faisal pazar günü yeni bir işe başlıyor ve eski dizüstüsü dayanmayacak. Riyad'da çarşamba akşamı. Telefonuyla geçen birkaç akşam doğru dizüstüye, yeni bir telefona ve takasa verilen eskisine böyle dönüşüyor.",
@@ -2599,7 +2631,8 @@ export const STORIES_TR: StoryCopy = {
           time: "20:51",
           kicker: "Dizüstünün sayfası",
           title: "Reklamları değil, özellikleri okuyun",
-          text: "ARCLINE Air 14. Özellikleri temiz bir tablo, uygulama Türkçeyse Türkçe: ekran, işlemci, bellek, depolama, batarya, ağırlık. 16 GB ve 1 TB seçiyor, fiyat da onunla değişiyor. Fiyatın altında sessiz bir etiket: taksit, yakında."
+          text: "ARCLINE Air 14. Özellikleri temiz bir tablo, uygulama Türkçeyse Türkçe: ekran, işlemci, bellek, depolama, batarya, ağırlık. 16 GB ve 1 TB seçiyor, fiyat da onunla değişiyor. Fiyatın altında sessiz bir etiket: taksit, yakında.",
+          shown: "ZENRA X1 Pro telefonun sayfası",
         },
         {
           time: "21:05",
@@ -2611,7 +2644,8 @@ export const STORIES_TR: StoryCopy = {
           time: "21:12",
           kicker: "Takas",
           title: "Eski telefon ne eder",
-          text: "Takas sayfasında eski telefonunun modelini, depolamasını ve durumunu seçiyor: iyi. Uygulama değerini söylüyor, o da numarasıyla talebi gönderiyor. Talep mağazanın paneline düşüyor ve ekip onu arıyor."
+          text: "Takas sayfasında eski telefonunun modelini, depolamasını ve durumunu seçiyor: iyi. Uygulama değerini söylüyor, o da numarasıyla talebi gönderiyor. Talep mağazanın paneline düşüyor ve ekip onu arıyor.",
+          shown: "gece Madar'ın ana sayfası",
         },
         {
           time: "10:15",
@@ -2646,7 +2680,7 @@ export const STORIES_TR: StoryCopy = {
           features: [
             ["Temiz bir tablo", "Ekran, işlemci, bellek, depolama ve diğerleri; ad ve değer."],
             ["Yan yana", "Sütunlarda iki ya da üç ürün, özellik özellik, ortak olanlar önce."],
-            ["Uygulamanın dilinde", "Yallapp'ın bildiği adlar İngilizce, Arapça ya da Türkçe gösterilir."],
+            ["Uygulamanın dilinde", "Yallapp'in bildiği adlar İngilizce, Arapça ya da Türkçe gösterilir."],
             ["Özelliğe göre filtre", "Mağaza bir özelliğin değerine göre filtrelenir, örneğin 16 GB."],
             ["Editörde de", "Tablo, karşılaştırma ve filtre her mağaza için Studio kitaplığında birer öğe."]
           ]
@@ -2677,10 +2711,10 @@ export const STORIES_TR: StoryCopy = {
         {
           name: "Yallapp Studio'da tasarlandı",
           title: "Dört şablon, her parçası değiştirilebilir",
-          text: "Madar, yalnızca Studio öğeleriyle kurulmuş dört premium şablonla gelir.",
+          text: "Madar, yalnızca Studio öğeleriyle kurulmuş dört ücretsiz şablonla gelir.",
           features: [
-            ["MADAR GRID", "C şablonu, demonun kendisi: koyu cam karolardan bir bento, çok satanın yanında günün fırsatı."],
-            ["Renk sahnesi", "D şablonu: her cihaz kendi canlı renginde, kayan büyük kartlar. A ve B görünümleri de duruyor."],
+            ["MADAR GRID", "Demonun tasarımı: koyu cam karolardan bir bento, çok satanın yanında günün fırsatı."],
+            ["Renk sahnesi", "Her cihaz kendi canlı renginde, kayan büyük kartlar. İki tasarım daha var: MADAR ve NABD."],
             ["Açık ve koyu", "Her şablonun tasarlanmış bir gecesi var."],
             ["Kompakt vitrin", "Lansmanlar yaklaşık 210 nokta yüksekliğinde kartlarda, sonraki görünüyor."],
             ["Yüzen çubuk", "Ana sayfa, Mağaza, Sepet, Siparişler ve Hesap; açık olan yanar."],
@@ -2691,16 +2725,16 @@ export const STORIES_TR: StoryCopy = {
         {
           name: "Ürünler nereden gelir",
           title: "Ürünleriniz ya da mağazanızın platformu",
-          text: "Madar, Yallapp'ta tutulan ürünlerle ya da zaten sahip olduğunuz online mağazayla çalışır.",
+          text: "Madar, Yallapp'te tutulan ürünlerle ya da zaten sahip olduğunuz online mağazayla çalışır.",
           features: [
-            ["Yallapp'taki ürünler", "Bu sayfadaki her şey: özellikler, renkler ve depolamalar, koruma, takas."],
+            ["Yallapp'teki ürünler", "Bu sayfadaki her şey: özellikler, renkler ve depolamalar, koruma, takas."],
             ["WordPress ve diğer platformlar", "Kategorileri, varyasyonları ve stokları uygulamada."],
             ["Sırada", "Bağlı bir platformdan özellikler ve takas."]
           ]
         }
       ],
       bundleTitle: "Tek uygulama, paneliniz ve varsa mağazanız",
-      bundleText: "Müşterilerin uygulaması tek bir Studio projesinden mağazanın adıyla oluşturulup yayımlanır. Ürünleri Yallapp'tan ya da mağazanın kendi platformundan gelir.",
+      bundleText: "Müşterilerin uygulaması tek bir Studio projesinden mağazanın adıyla oluşturulup yayımlanır. Ürünleri Yallapp'ten ya da mağazanın kendi platformundan gelir.",
       bundleNodes: [
         ["Madar", "Müşteriler, Android ve iPhone'da"],
         ["Yallapp Studio", "Mağaza: görünümü, özellikleri, fiyatları ve takas"],
@@ -2713,7 +2747,7 @@ export const STORIES_TR: StoryCopy = {
         "Sipariş rengi, depolaması ve korumasıyla gelir"
       ],
       compareTitle: "Karşılaştırma",
-      compareText: "Online mağazalar için uygulama yapan şirketler, kendi sitelerinin anlattığı gibi, Yallapp'ın ve size bir ajansın uygulama yapmasının yanında.",
+      compareText: "Online mağazalar için uygulama yapan şirketler, kendi sitelerinin anlattığı gibi, Yallapp'in ve size bir ajansın uygulama yapmasının yanında.",
       finale: {
         title: "Pazar, saat dokuzda",
         text: "Dizüstü, özelliklerinin söylediği gibi hızlı ve sessiz. Yeni telefon cebinde; eskisi kapıda geri gitti. Madar'da Khalid gelecek ayın telefonlarını her birinin tablosuyla ekliyor ve Riyad'da bir yerde biri ikisini karşılaştırıyor."
@@ -2731,7 +2765,7 @@ export const STORIES_TR: StoryCopy = {
       navName: "Telefon mağazası uygulaması",
       metaTitle: "Takaslı ve garantili ikinci el telefon uygulaması",
       metaDescription: "Nova ile bir gün: bir dakikada eski telefonun değeri, depolaması, rengi ve garantisiyle yeni bir telefon, iki telefonun karşılaştırması ve mağazaya ulaşan takas.",
-      summary: "Her birinin fiyatıyla depolama ve renk, yerel ya da uluslararası garanti, tabloda özellikler, iki telefonun karşılaştırması, sınıflarıyla garantili ikinci el ve takas, dört premium şablonda.",
+      summary: "Her birinin fiyatıyla depolama ve renk, yerel ya da uluslararası garanti, tabloda özellikler, iki telefonun karşılaştırması, sınıflarıyla garantili ikinci el ve takas, dört ücretsiz şablonda.",
       eyebrow: "Yallapp Studio · Telefon mağazası",
       title: "Eski telefon yenisinin bir kısmını öder",
       intro: "Kerim'in telefonunun arkası çatlak, kamerası geceleri bulanık çekiyor. Kahire'de bir çarşamba akşamı. Aynı telefonla geçen on dakika, eskisinin değeri fiyatından düşülmüş yeni bir telefona böyle dönüşüyor.",
@@ -2747,7 +2781,8 @@ export const STORIES_TR: StoryCopy = {
           time: "20:43",
           kicker: "Ne eder?",
           title: "Eski telefonu, bir dakikadan kısa sürede",
-          text: "Aşağıda, her satırda bir özelliğin ardından, koyu bir kart eski telefonunun ne ettiğini soruyor. Modelini, 256 GB'ını ve çatlak arkası yüzünden Yeni gibi değil İyi'yi seçiyor. Tahmin hemen, mağazanın kendi fiyatlarıyla çıkıyor. Takası başlat'a dokunup adını ve numarasını bırakıyor."
+          text: "Aşağıda, her satırda bir özelliğin ardından, koyu bir kart eski telefonunun ne ettiğini soruyor. Modelini, 256 GB'ını ve çatlak arkası yüzünden Yeni gibi değil İyi'yi seçiyor. Tahmin hemen, mağazanın kendi fiyatlarıyla çıkıyor. Takası başlat'a dokunup adını ve numarasını bırakıyor.",
+          shown: "Nova'nın başka bir tasarımı, gece: hizmetleri arasında anında tahminle takas",
         },
         {
           time: "20:47",
@@ -2765,7 +2800,8 @@ export const STORIES_TR: StoryCopy = {
           time: "21:05",
           kicker: "Kız kardeşi için",
           title: "Garantili ikinci el, A sınıfı",
-          text: "Gece uygulamaya dönüyor; sahne hâlâ siyah. Kız kardeşinin üniversite için telefona ihtiyacı var: menüden garantili ikinci el telefonlar sınıflarını, depolamalarını ve pil sağlıklarını gösteriyor. A sınıfı, %91 pilli ve 12 ay garantili bir Lumen 11. Bağlantıyı ona gönderiyor."
+          text: "Gece uygulamaya dönüyor; sahne hâlâ siyah. Kız kardeşinin üniversite için telefona ihtiyacı var: menüden garantili ikinci el telefonlar sınıflarını, depolamalarını ve pil sağlıklarını gösteriyor. A sınıfı, %91 pilli ve 12 ay garantili bir Lumen 11. Bağlantıyı ona gönderiyor.",
+          shown: "Nova'nın başka bir tasarımı, gece: kategorileri arasında garantili ikinci el de var",
         },
         {
           time: "10:15",
@@ -2834,10 +2870,10 @@ export const STORIES_TR: StoryCopy = {
         {
           name: "Yallapp Studio'da tasarlandı",
           title: "Dört şablon, her parçası değiştirilebilir",
-          text: "Nova, yalnızca Studio öğeleriyle kurulmuş dört premium şablonla gelir.",
+          text: "Nova, yalnızca Studio öğeleriyle kurulmuş dört ücretsiz şablonla gelir.",
           features: [
-            ["LANSMAN", "C şablonu, demonun kendisi: siyah sahnede tek bir telefon, her satırda bir özellik."],
-            ["FIRSAT MERKEZİ", "D şablonu: sıcak pembede hızlı ve yoğun, geri sayımıyla günün fırsatları. A ve B görünümleri de duruyor."],
+            ["LANSMAN", "Demonun tasarımı: siyah sahnede tek bir telefon, her satırda bir özellik."],
+            ["FIRSAT MERKEZİ", "Sıcak pembede hızlı ve yoğun, geri sayımıyla günün fırsatları. İki tasarım daha var: NOVA ve Taş üstünde zümrüt."],
             ["Açık ve koyu", "Her şablonun tasarlanmış bir gecesi var."],
             ["Kompakt vitrin", "Sezonun telefonları yaklaşık 210 nokta yüksekliğinde kartlarda, sıradaki görünür."],
             ["Yüzen çubuk", "Ana sayfa, Mağaza, Sepet, Siparişler ve Hesap; açık olan adıyla bir hap."],
@@ -2889,7 +2925,7 @@ export const STORIES_TR: StoryCopy = {
       navName: "Bilgisayar mağazası uygulaması",
       metaTitle: "Bilgisayar ve oyun mağazası uygulaması: PC topla",
       metaDescription: "Nawah'la bir hafta: parça parça, her parçası kontrol edilerek toplanan bir oyun bilgisayarı, özelliğiyle bulunan bir dizüstü ve yan yana bir karşılaştırma.",
-      summary: "Uyum kontrolüyle PC toplama, işlemci, bellek, depolama ve ekran kartına göre filtreler, tablo halinde özellikler, karşılaştırma ve yapılandırma, dört premium şablonda.",
+      summary: "Uyum kontrolüyle PC toplama, işlemci, bellek, depolama ve ekran kartına göre filtreler, tablo halinde özellikler, karşılaştırma ve yapılandırma, dört ücretsiz şablonda.",
       eyebrow: "Yallapp Studio · Bilgisayar mağazası",
       title: "Parça parça, hepsi uyumlu",
       intro: "Faysal bütün yıl bir oyun bilgisayarı için biriktirdi; kız kardeşi Rim de gelecek ay üniversiteye dizüstüsüz başlıyor. Cidde'de bir perşembe gecesi. Tek bir uygulama birini topladı, ötekini buldu.",
@@ -2924,6 +2960,7 @@ export const STORIES_TR: StoryCopy = {
           kicker: "Yan yana",
           title: "İki dizüstü, tek tablo",
           text: "Ofuq 14 Air'i ve Lumen Slate 13'ü karşılaştırmaya ekliyor. Tek tablo, özellik özellik: Ofuq daha hafif, pili daha uzun. 32 GB bellekle yapılandırıyor, seçtikçe fiyat değişiyor ve fiyatın altında Taksit yakında yazıyor. Tamamını mağazanın koduyla, NAWAH10, ödüyor.",
+          shown: "Orbit Book 14 dizüstünün sayfası, Karşılaştır düğmesiyle",
         },
         {
           time: "11:00",
@@ -2933,7 +2970,7 @@ export const STORIES_TR: StoryCopy = {
           push: {
             app: "Nawah",
             title: "Sipariş 3107",
-            body: "Toplaman kuruldu ve test edildi. Yola çıktı.",
+            body: "Toplamanız kuruldu ve test edildi. Yola çıktı.",
           },
         },
       ],
@@ -2987,10 +3024,10 @@ export const STORIES_TR: StoryCopy = {
         {
           name: "Yallapp Studio'da tasarlandı",
           title: "Dört şablon, her parçası değiştirilebilir",
-          text: "Nawah, yalnızca Studio öğeleriyle kurulmuş dört premium şablonla gelir.",
+          text: "Nawah, yalnızca Studio öğeleriyle kurulmuş dört ücretsiz şablonla gelir.",
           features: [
-            ["Savaş istasyonu", "C şablonu, demonun kendisi: siyah üzerinde neon, köşesi kesik kartlar ve önce Bilgisayarını topla."],
-            ["İş istasyonu", "D şablonu: kurumsal için sade mavi-gri, özellik sayfası, karşılaştırma ve teklif formu. A ve B görünümleri de duruyor."],
+            ["Savaş istasyonu", "Demonun tasarımı: siyah üzerinde neon, köşesi kesik kartlar ve önce Bilgisayarını topla."],
+            ["İş istasyonu", "Kurumsal için sade mavi-gri, özellik sayfası, karşılaştırma ve teklif formu. İki tasarım daha var: NAWAH ve SILICA."],
             ["Açık ve koyu", "Her şablonun tasarlanmış bir gecesi var."],
             ["Kompakt vitrin", "Yaklaşık 210 punto yüksekliğinde kartlar, sonraki kenardan görünür."],
             ["Yüzen çubuk", "Ana sayfa, Mağaza, Sepet, Siparişler ve Hesap."],
@@ -3179,14 +3216,14 @@ export const STORIES_TR: StoryCopy = {
     },
     // 289 Maarad, the multi-boutique fashion app: many boutiques in one app, a dress for Thursday's wedding.
     "fashion-boutiques": {
-      navName: "Moda pazaryeri uygulaması",
-      metaTitle: "Moda pazaryeri uygulaması: birçok butik, tek sepet",
-      metaDescription: "Bir moda pazaryerinde bir gün: küçük bir atölyeden düğün için bir elbise, stoğa geri dönen bir beden, üç butikten tek sepet ve tek ödeme. Bir Yallapp Studio paketi.",
-      summary: "Kendi moda pazaryeriniz: adınızı taşıyan tek uygulamada onlarca butik, her birinin kendi paneli, hepsinin üstünde siz.",
-      eyebrow: "Yallapp Studio · Moda pazaryeri paketi",
+      navName: "Çok butikli moda uygulaması",
+      metaTitle: "Çok butikli moda uygulaması: tek sepet, adınızla",
+      metaDescription: "Çok butikli bir moda uygulamasında bir gün: küçük bir atölyeden düğün elbisesi, stoğa dönen bir beden, üç butikten tek sepet ve tek ödeme. Bir Yallapp Studio paketi.",
+      summary: "Kendi çok butikli moda uygulamanız: adınızı taşıyan tek uygulamada onlarca butik, her birinin kendi paneli, hepsinin üstünde siz.",
+      eyebrow: "Yallapp Studio · Çok butikli moda paketi",
       title: "Her butiğin bir hikâyesi var. Onlara tek bir yuva verin.",
       intro: "Bin küçük butiğin olduğu bir şehirde en güzel elbiseler kimsenin yolunu bilmediği atölyelerde saklanır ve gece yarısından önce kaybolan mesajlarla satılır. Bugün tek isimli tek bir uygulama bunların kırkını aynı çatı altında topluyor. Metrodaki bir sabahla perşembe günkü düğün arasında Salma'ya elbisesini bulacak, Hend'in atölyesine yeni bir müşteri getirecek ve Ömer'in kurduğu pazarın tek bir telefon görüşmesi olmadan büyümesini izlemesini sağlayacak.",
-      cast: "Salma kuzeninin düğünü için bir elbise arıyor. Hend, Nawar adında küçük bir atölyede iki kadınla birlikte elbise dikiyor. Ömer, Nawar'ı ve otuz dokuz butiği daha tek uygulamada buluşturan pazaryeri Maarad'ı yönetiyor. İsimler örnektir; ekranlar örnek butikleriyle gerçek uygulamanındır.",
+      cast: "Salma kuzeninin düğünü için bir elbise arıyor. Hend, Nawar adında küçük bir atölyede iki kadınla birlikte elbise dikiyor. Ömer, Nawar'ı ve otuz dokuz butiği daha tek yerde buluşturan uygulamayı, Maarad'ı yönetiyor. İsimler örnektir; ekranlar örnek butikleriyle gerçek uygulamanındır.",
       chapters: [
         {
           time: "07:40",
@@ -3228,14 +3265,14 @@ export const STORIES_TR: StoryCopy = {
       ],
       interlude: {
         quote: "Küçük bir atölyenin bulunmak için kendi uygulamasına ihtiyacı yok. Bir yuvaya ihtiyacı var.",
-        text: "Her butik adını, logosunu, fiyatlarını ve stoğunu korur. Pazaryeri ona caddeyi, müşterileri ve ödemeyi verir.",
+        text: "Her butik adını, logosunu, fiyatlarını ve stoğunu korur. Maarad ona caddeyi, müşterileri ve ödemeyi verir.",
       },
       statsTitle: "Birçokları için kurulu, tek seferde ödenir",
       stats: [
         "ödeme, birçok butikten bir sepet için",
         "adım, her butik kendi payını kendisi ilerletir",
         "dil, Arapça sağdan sola, uygulamada ve panellerde",
-        "hiçbir satıştan Yallapp'a gider: ödemeler kendi hesabınıza",
+        "her satıştan Yallapp'e: ödemeler kendi hesabınıza yatar",
       ],
       systemsTitle: "Her parça, ayrıntılı",
       systemsText: "Müşteri uygulaması, butiklerin paneli ve sizin paneliniz, bugünkü halleriyle.",
@@ -3273,9 +3310,9 @@ export const STORIES_TR: StoryCopy = {
           ],
         },
         {
-          name: "Siz, pazaryeri",
+          name: "Siz, her butiğin üstünde",
           title: "Her butik, her sipariş, her ay",
-          text: "Pazarı web'de Yallapp panelinizden, telefonunuzda Yallapp Business'tan yönetirsiniz.",
+          text: "Hepsini web'de Yallapp panelinizden, telefonunuzda Yallapp Business'tan yönetirsiniz.",
           features: [
             ["Butikler", "Logosu, kapağı, bölgesi ve ekibiyle dilediğiniz kadar ekleyin."],
             ["Komisyon", "Her butikle anlaştığınız yüzde, sabit tutar veya ikisi."],
@@ -3303,7 +3340,7 @@ export const STORIES_TR: StoryCopy = {
         "Her ayın hesap özeti her butik için yazılır",
       ],
       compareTitle: "Nasıl karşılaştırılır",
-      compareText: "Çok satıcılı pazaryeri yazılımı satan şirketler, kendi sitelerinin anlattığı gibi; Yallapp'ın ve uygulamayı bir ajansa yaptırmanın yanında.",
+      compareText: "Çok satıcılı alışveriş yazılımı satan şirketler, kendi sitelerinin anlattığı gibi; Yallapp'in ve uygulamayı bir ajansa yaptırmanın yanında.",
       finale: {
         title: "Perşembe, 22:00",
         text: "İki şarkı arasında tanımadığı bir kadın Salma'ya elbisesinin nereden olduğunu soruyor. \"Nawar adında küçük bir atölyeden,\" diyor ve göstermek için uygulamayı açıyor. Ertesi sabah Hend'in iki yeni siparişi var. Nedenini bilmiyor. Ömer biliyor.",

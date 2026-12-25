@@ -67,9 +67,9 @@ function section(page: ProductPage, type: string, name: string, icon: IconName, 
   return { type, name, icon, group: "site", pages: [page], single: true, fields, ...(data ? { data } : {}), styles: {}, ...extra };
 }
 
-/** A page's title band (components/marketing.tsx `MarketingPage`). */
-const titleBand = (page: ProductPage, type: string, data?: string) =>
-  section(page, type, "Page title", "title", [line("eyebrow", "Label above the title", 60), line("title", "Title", 160), text("intro", "Introduction", 600)], data);
+/** A page's title band (components/marketing.tsx `MarketingPage`); 299.10 `more`: its own texts under the introduction. */
+const titleBand = (page: ProductPage, type: string, data?: string, more: WidgetField[] = []) =>
+  section(page, type, "Page title", "title", [line("eyebrow", "Label above the title", 60), line("title", "Title", 160), text("intro", "Introduction", 600), ...more], data);
 
 const PLANS = "Studio's plans and prices come from Admin › Plans. Here you change the texts, where the section sits and how it looks, not the prices.";
 const DEMOS = "The demo apps, what to try in each, their screens and whether they can be downloaded come from the site's demo apps and Admin › Demo apps.";
@@ -81,15 +81,13 @@ const SIGN_IN_FIELDS = [line("title", "Title"), text("text", "Text"), text("shar
 
 export const PRODUCT_WIDGETS: readonly WidgetInfo[] = [
   // Yallapp Studio (src/site/studio-sections.tsx).
-  titleBand("yallapp-studio", "studioTitle", "The film beside the title is the team's (the Arabic one on the Arabic page)."),
+  titleBand("yallapp-studio", "studioTitle", "The film beside the title is the team's (the Arabic one on the Arabic page).", [line("start", "First button", 60), line("seeDemo", "Second button", 60), line("note", "Under the buttons", 160)]),
   section(
     "yallapp-studio",
     "studioEditor",
     "The editor",
     "dashboard_customize",
     [
-      line("start", "First button", 60),
-      line("seeDemo", "Second button", 60),
       line("title", "Title"),
       text("text", "Text"),
       line("elementsTitle", "Above the list"),
@@ -103,12 +101,12 @@ export const PRODUCT_WIDGETS: readonly WidgetInfo[] = [
     "studioKinds",
     "Only in Studio",
     "category",
-    [line("title", "Title"), text("text", "Text"), line("badge", "Badge on each kind", 40), line("everyKind", "Above every kind of app")],
-    "The kinds of apps only Studio makes, and every kind's link, come from the site's kinds and solutions.",
+    [line("title", "Title"), text("text", "Text"), line("badge", "Badge on each kind", 40), line("story", "Link to a kind's story", 60), line("demo", "Link to a kind's demo, when it has no story", 60), line("everyKind", "Above every kind of app")],
+    "The kinds of apps only Studio makes, with their stories and demos, and every kind's link, come from the site's kinds, stories and solutions.",
   ),
   section("yallapp-studio", "studioStories", "Story pages", "auto_stories", [line("title", "Title"), text("text", "Text"), line("read", "Link on each story", 60)], "The stories come from the site's story pages."),
-  section("yallapp-studio", "studioDifferences", "How it differs", "compare", [line("title", "Title"), text("text", "Text")], "How Studio and the regular apps differ comes from the site."),
-  section("yallapp-studio", "studioPlans", "Studio plans", "sell", [line("title", "Title"), text("text", "Text", 300), line("link", "Link beside the title", 80)], PLANS),
+  section("yallapp-studio", "studioDifferences", "How it differs", "compare", [line("title", "Title"), text("text", "Text"), line("link", "Link under the table", 80)], "How Studio and the regular apps differ comes from the site."),
+  section("yallapp-studio", "studioPlans", "Studio plans", "sell", [line("title", "Title"), text("text", "Text", 300), line("link", "Link beside the title", 80), line("note", "Above the plans", 160)], PLANS),
 
   // Yallapp Courier (src/site/courier-sections.tsx).
   section(

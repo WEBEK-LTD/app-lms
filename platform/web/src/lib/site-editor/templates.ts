@@ -185,14 +185,21 @@ export const TEMPLATE_WIDGETS: readonly WidgetInfo[] = [
   ),
 
   // ——— A Yallapp Studio story's page (src/site/story-sections.tsx) ———
-  section("story", "storyHero", "This story's opening", "web_asset", [line("seePlans", "Link to the plans", 60)], STORY),
+  section("story", "storyHero", "This story's opening", "web_asset", [line("seePlans", "Link to the plans", 60), line("note", "Under the buttons", 160)], STORY),
   section("story", "storyChapters", "This story's day", "schedule", [], STORY),
   section("story", "storyInterlude", "This story's quote", "format_quote", [], STORY),
   section("story", "storyStats", "This story's numbers", "leaderboard", [], STORY),
   section("story", "storySystems", "This story's systems", "dashboard_customize", [line("eyebrow", "Label above the title", 60)], STORY),
   section("story", "storyBundle", "This story's bundle", "hub", [], STORY),
   section("story", "storyCompare", "This story's comparison", "compare", [text("checked", "Note under the comparison", 300), line("sources", "Sources' title", 80)], `${STORY} The other apps' lines come from their own sites.`),
-  section("story", "storyPlans", "Studio plans", "workspace_premium", [line("title", "Title"), text("text", "Text", 300), line("link", "Link beside the title", 60)], "Plans and prices come from Admin › Plans. Here you change the texts, where the section sits and how it looks, not the prices."),
+  section(
+    "story",
+    "storyPlans",
+    "Studio plans",
+    "workspace_premium",
+    [line("title", "Title"), text("text", "Text", 300), line("link", "Link beside the title", 60), line("note", "Above the plans", 160)],
+    "Plans and prices, and which plan this story's app needs, come from Admin › Plans. Here you change the texts, where the section sits and how it looks, not the prices.",
+  ),
   section(
     "story",
     "storyDemo",

@@ -51,7 +51,7 @@ export const YALLAPP_WORK = [
     story: "rides",
     nav: "storyRides",
     image: "/stories/rides/rides-waiting.jpg",
-    title: { en: "Ride-hailing app", ar: "تطبيق توصيل الركاب", tr: "Yolcu taşıma uygulaması" },
+    title: { en: "Rides and taxis app", ar: "تطبيق توصيل الركاب وسيارات الأجرة", tr: "Yolcu taşıma ve taksi uygulaması" },
     line: { en: "Riders, drivers and the live map", ar: "الراكب والسائق والخريطة المباشرة", tr: "Yolcular, sürücüler ve canlı harita" },
   },
   {

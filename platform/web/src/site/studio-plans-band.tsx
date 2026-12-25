@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { Icon } from "@/components/icon";
+import type { IconName } from "@/components/icon-names";
 import { CurrencyNote } from "@/components/plan-cards";
 import type { Contact } from "@/lib/contact";
 import type { PlanInfo, PriceView } from "@/lib/plans";
 import { messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
-import { StudioPlanCards } from "./pricing-cards";
+import { StudioPlanCards, type PlanMark } from "./pricing-cards";
 import "./pricing.css";
 
 /**
@@ -28,6 +30,8 @@ export function StudioPlansBand({
   id = "studio-plans",
   head,
   link,
+  notes,
+  mark,
 }: {
   lang: Lang;
   plans: PlanInfo[];
@@ -39,6 +43,10 @@ export function StudioPlansBand({
   head?: { title: ReactNode; text: ReactNode };
   /** The link beside the heading; to Yallapp Studio's page when left out. */
   link?: { href: string; label: ReactNode };
+  /** 299.10 Lines over the cards (`BandNote`): on a story which plan its app needs, and that a plan is chosen when publishing. */
+  notes?: ReactNode;
+  /** 299.10 The plan a story's app needs, marked. */
+  mark?: PlanMark;
 }) {
   const s = messagesFor(lang).studio;
   const titleId = `${id}-title`;
@@ -55,7 +63,8 @@ export function StudioPlansBand({
             {link?.label ?? s.homeLink}
           </Link>
         </div>
-        <StudioPlanCards plans={plans} view={view} lang={lang} period={null} contact={contact} />
+        {notes ? <div className="pr-band-notes">{notes}</div> : null}
+        <StudioPlanCards plans={plans} view={view} lang={lang} period={null} contact={contact} mark={mark} />
         {plans.length ? (
           <div className="pr-notes" data-currency-note="">
             <CurrencyNote lang={lang} />
@@ -63,5 +72,15 @@ export function StudioPlansBand({
         ) : null}
       </div>
     </section>
+  );
+}
+
+/** 299.10 A line over the plan cards; `strong`: the answer to which plan. */
+export function BandNote({ icon, strong = false, children }: { icon: IconName; strong?: boolean; children: ReactNode }) {
+  return (
+    <p className={strong ? "is-strong" : undefined}>
+      <Icon name={icon} size={strong ? 24 : 20} />
+      <span>{children}</span>
+    </p>
   );
 }

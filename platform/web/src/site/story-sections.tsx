@@ -1,20 +1,24 @@
-import { cache, type CSSProperties } from "react";
+import { cache, type CSSProperties, type ReactNode } from "react";
+import Link from "next/link";
 import { JsonLdScript } from "@/components/json-ld";
-import { planPriceFor } from "@/components/plan-cards";
+import { periodUnitFor, planAmounts, planPriceFor, Price, withPrice } from "@/components/plan-cards";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { storyCopyFor } from "@/content/stories";
 import { getContact } from "@/lib/contact";
+import { planPrice, type PriceView } from "@/lib/plans";
 import { breadcrumbLd, siteUrl } from "@/lib/seo";
-import { messagesFor, type Lang } from "@/i18n";
+import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { StoryEffects } from "@/site/story/effects";
-import { Bundle, Chapters, Compare, Credits, DemoBand, demoHref, Finale, Hero, Interlude, Stats, Systems, type StoryUiShown } from "@/site/story/page";
+import { Bundle, Chapters, Compare, Credits, DemoBand, Finale, Hero, Interlude, Stats, Systems, type StoryUiShown } from "@/site/story/page";
+import { storyPages, storyPlan, type StoryPlan } from "@/site/story/plan";
 import { STORIES } from "@/site/story/stories";
-import { isStoryId, storyPath } from "@/site/story/types";
+import { alsoRegular, storyDemoHref } from "@/site/story/templates";
+import { isStoryId, storyPath, type StoryUi } from "@/site/story/types";
 import { studioPlans } from "@/site/studio";
-import { StudioPlansBand } from "@/site/studio-plans-band";
+import { BandNote, StudioPlansBand } from "@/site/studio-plans-band";
 import { FrameMain, FramePart, type FrameProps } from "./frame-parts";
-import type { PageSection, PageSectionProps } from "./marketing-frame";
+import { optionalText, type PageSection, type PageSectionProps } from "./marketing-frame";
 
 /**
  * 281 part 5: a Yallapp Studio story's page (src/site/story/page.tsx) in
@@ -32,8 +36,7 @@ export const storyData = cache(async (lang: Lang, id: string) => {
   const copy = storyCopyFor(lang);
   const [contact, { plans, view }] = await Promise.all([getContact(), studioPlans(lang)]);
   const published = plans.some((plan) => planPriceFor(lang, plan, view).period !== null);
-  const demo = shape.demos[0] ? demoHref(lang, shape.demos[0]) : null;
-  return { id, shape, t: copy.stories[id], ui: copy.ui, contact, plans, view, published, demo };
+  return { id, shape, t: copy.stories[id], ui: copy.ui, contact, plans, view, published, demo: storyDemoHref(lang, shape) };
 });
 
 /** The section's story, or none (the page itself says "not found"). */
@@ -49,7 +52,7 @@ function shown(ui: StoryUiShown, own: Partial<StoryUiShown>): StoryUiShown {
 export async function StoryHero(props: PageSectionProps) {
   const data = await storyOf(props);
   if (!data) return null;
-  return <Hero shape={data.shape} t={data.t} ui={shown(data.ui, { seePlans: props.w("seePlans") })} lang={props.lang} demoHref={data.demo} />;
+  return <Hero shape={data.shape} t={data.t} ui={shown(data.ui, { seePlans: props.w("seePlans"), designFirst: optionalText(props, "note") })} lang={props.lang} demoHref={data.demo} />;
 }
 
 export async function StoryChapters(props: PageSectionProps) {
@@ -64,7 +67,7 @@ export async function StoryInterlude(props: PageSectionProps) {
 
 export async function StoryStats(props: PageSectionProps) {
   const data = await storyOf(props);
-  return data ? <Stats shape={data.shape} t={data.t} /> : null;
+  return data ? <Stats shape={data.shape} t={data.t} ui={data.ui} lang={props.lang} /> : null;
 }
 
 export async function StorySystems(props: PageSectionProps) {
@@ -85,20 +88,52 @@ export async function StoryCompare(props: PageSectionProps) {
   return <Compare id={data.id} t={data.t} ui={ui} lang={props.lang} published={data.published} />;
 }
 
-/** The Studio plans (Admin › Plans), with the story pages' own heading and link. */
+/** 299.10 "This app needs Studio App Business: $2,699 a year.", and the plan for the whole design where that is a higher one. */
+function planSentences(lang: Lang, ui: StoryUi, { needs, any, plan, languages }: StoryPlan, view: PriceView): ReactNode {
+  const amounts = planAmounts(needs, view);
+  const unit = amounts ? planPrice(needs, view).period : null;
+  const needed = any ? ui.planAny : formatMessage(lang, ui.planNeeds, { plan: needs.name, unit: unit ?? "none", period: unit ? periodUnitFor(lang, unit) : "" });
+  return (
+    <>
+      {amounts ? withPrice(needed, <Price money={amounts.price} lang={lang} />) : needed}
+      {plan.id === needs.id ? null : ` ${formatMessage(lang, ui.planWhole, { plan: plan.name, more: languages ? "yes" : "no" })}`}
+    </>
+  );
+}
+
+/** The Studio plans (Admin › Plans), with the story pages' own heading and link. 299.10 Over them, the plan this story's app needs, its card marked. */
 export async function StoryPlans(props: PageSectionProps) {
   const data = await storyOf(props);
   if (!data) return null;
   const { lang, w } = props;
+  const { shape, ui, plans, view } = data;
+  const needed = plans.length ? storyPlan(plans, shape.needs, await storyPages(shape)) : null;
+  const note = optionalText(props, "note");
   return (
     <StudioPlansBand
       lang={lang}
-      plans={data.plans}
-      view={data.view}
+      plans={plans}
+      view={view}
       contact={data.contact}
       id="plans"
       head={{ title: w("title"), text: w("text") }}
       link={{ href: localePath(lang, "/pricing"), label: w("link") }}
+      mark={needed ? { plan: needed.plan.id, label: ui.planMark } : undefined}
+      notes={
+        <>
+          {needed ? (
+            <BandNote icon="workspace_premium" strong>
+              {planSentences(lang, ui, needed, view)}
+            </BandNote>
+          ) : null}
+          {note ? <BandNote icon="dashboard_customize">{note}</BandNote> : null}
+          {alsoRegular(shape) ? (
+            <BandNote icon="compare">
+              <Link href={localePath(lang, "/compare/regular-vs-studio")}>{ui.compareKinds}</Link>
+            </BandNote>
+          ) : null}
+        </>
+      }
     />
   );
 }
@@ -178,10 +213,10 @@ export const STORY_SECTION_COMPONENTS: Record<string, PageSection> = {
 export async function storyWords(lang: Lang): Promise<Record<string, Record<string, string>>> {
   const ui = storyCopyFor(lang).ui;
   return {
-    storyHero: { seePlans: ui.seePlans },
+    storyHero: { seePlans: ui.seePlans, note: ui.designFirst },
     storySystems: { eyebrow: ui.everything },
     storyCompare: { checked: ui.compareChecked, sources: ui.compareSources },
-    storyPlans: { title: ui.plansTitle, text: ui.plansText, link: ui.allPlans },
+    storyPlans: { title: ui.plansTitle, text: ui.plansText, link: ui.allPlans, note: ui.designFirst },
     storyDemo: { title: ui.demoTitle, text: ui.demoText, startTitle: ui.startTitle, startText: ui.startText },
     storyFinale: { more: ui.otherStories, solutions: ui.solutionLink },
     storyCredits: { title: ui.creditsTitle, text: ui.creditsText, none: ui.creditsNone },
