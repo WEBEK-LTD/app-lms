@@ -99,7 +99,7 @@ export function contentFor(content: PhoneContent, pages: readonly PhonePage[]): 
     } else if (n.type === "flash_sale") {
       const sale = content.sales?.find((s) => s.id === n.flash_sale?.sale_id) ?? content.sales?.[0];
       if (sale) sales.add(sale.id);
-      const most = (n.flash_sale?.look ?? "banner") === "banner" ? 3 : (n.flash_sale?.limit ?? 6);
+      const most = n.flash_sale?.limit ?? 6;
       keep("products", products.filter((e) => e.sale && (!sale || sale.productIds.includes(Number(e.id)))).slice(0, most));
     } else if (n.type === "coupon" && n.coupon?.bind === "public") {
       const coupon = content.coupons?.find((c) => c.code === n.code) ?? content.coupons?.[0];
