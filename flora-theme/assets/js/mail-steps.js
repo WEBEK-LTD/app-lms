@@ -23,7 +23,7 @@
 		var name, state, tabs, undo, redo, next, room;
 
 		room = h('span', { cls: 'ys-name', 'data-v': S.name });
-		name = h('input', { type: 'text', maxlength: 180, value: S.name, 'aria-label': t('name'), title: t('name_hint'), readonly: S.locked || null, oninput: function () {
+		name = h('input', { type: 'text', cls: 'ym-own', dir: 'auto', maxlength: 180, value: S.name, 'aria-label': t('name'), title: t('name_hint'), readonly: S.locked || null, oninput: function () {
 			room.setAttribute('data-v', name.value);
 			if (name.value.trim() !== '') {
 				S.name = name.value.trim();
@@ -307,9 +307,9 @@
 	/** Every key the studio knows. */
 	function keys() {
 		var list = [
-			[[MOD, 'Z'], 'undo'], [[MOD, 'Shift', 'Z'], 'redo'], [[MOD, 'S'], 'key_save'],
-			[['Enter'], 'key_enter'], [['Esc'], 'key_esc'], [['↑', '↓'], 'key_walk'], [['Alt', '↑ ↓'], 'key_move'],
-			[[MOD, 'D'], 'duplicate'], [['Delete'], 'delete'], [[MOD, 'C'], 'key_copy'], [[MOD, 'X'], 'key_cut'], [[MOD, 'V'], 'key_paste'],
+			[[MOD, 'Z'], 'undo'], [[MOD, t('k_shift'), 'Z'], 'redo'], [[MOD, 'S'], 'key_save'],
+			[[t('k_enter')], 'key_enter'], [[t('k_esc')], 'key_esc'], [['↑', '↓'], 'key_walk'], [['Alt', '↑ ↓'], 'key_move'],
+			[[MOD, 'D'], 'duplicate'], [[t('k_delete')], 'delete'], [[MOD, 'C'], 'key_copy'], [[MOD, 'X'], 'key_cut'], [[MOD, 'V'], 'key_paste'],
 			[[MOD, 'B'], 'fmt_b'], [[MOD, 'I'], 'fmt_e'], [[MOD, 'U'], 'fmt_u'], [[MOD, 'K'], 'fmt_a'], [['?'], 'shortcuts']
 		];
 		K.modal({ title: t('shortcuts'), kids: [h('dl', { cls: 'ys-keys' }, list.map(function (x) {
@@ -775,11 +775,17 @@
 		} };
 	}
 
-	/** A moment of the shop's clock, in words. */
-	function human(x) {
-		var p = x.split(/[-T:]/).map(Number), d = new Date(Date.UTC(p[0], p[1] - 1, p[2], p[3], p[4]));
+	/** A moment of the shop's clock, in words; it always opens a line. */
+	function human(x, hour) {
+		var p = x.split(/[-T:]/).map(Number), d = new Date(Date.UTC(p[0], p[1] - 1, p[2], p[3], p[4])), o = { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' };
+		if (!hour) {
+			o.weekday = o.month = 'long';
+			o.day = 'numeric';
+		}
 		try {
-			return new Intl.DateTimeFormat(C.locale + '-u-nu-latn-ca-gregory', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }).format(d);
+			x = new Intl.DateTimeFormat(C.locale + '-u-nu-latn-ca-gregory', o).format(d);
+			x = /^fr/.test(C.locale) ? x.replace(/(^|\s)1(?= [a-zéû])/, '$11er') : x;
+			return x.charAt(0).toUpperCase() + x.slice(1);
 		} catch (e) {
 			return x.replace('T', ' ');
 		}
@@ -801,7 +807,8 @@
 			if (S.clock().getUTCHours() < 17) {
 				list.push([x, t('tonight')]);
 			}
-			list.push([S.moment(1, '10:00'), t('tomorrow_at', '10:00')], [S.moment(S.nextDay(5), '18:00'), null], [S.moment(S.nextDay(0), '11:00'), null]);
+			x = S.moment(1, '10:00');
+			list.push([x, t('tomorrow_at', human(x, true))], [S.moment(S.nextDay(5), '18:00'), null], [S.moment(S.nextDay(0), '11:00'), null]);
 			O.days.slice(0, 6).forEach(function (o) {
 				var at2 = S.moment(-3, '10:00', o[0]);
 				if (at2 > S.moment(0) && list.length < 6) {

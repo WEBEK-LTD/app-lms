@@ -296,7 +296,7 @@
 		}
 
 		function card(c) {
-			var me = { c: c }, tag = h('div', { cls: 'yc-tags' }), name = h('a', { cls: 'yc-name' }), who = h('p', { cls: 'yc-who' }), body = h('div', { cls: 'yc-body' }), more, handlers;
+			var me = { c: c }, tag = h('div', { cls: 'yc-tags' }), name = h('a', { cls: 'yc-name ym-own', dir: 'auto' }), who = h('p', { cls: 'yc-who' }), body = h('div', { cls: 'yc-body' }), more, handlers;
 			handlers = {
 				results: true,
 				change: change,
@@ -364,8 +364,8 @@
 					body.appendChild(box);
 				} else {
 					body.appendChild(h('dl', { cls: 'yc-nums' }, [
-						figure(t('opened'), K.percent(n.opened, n.sent), n.opened, n.sent),
-						figure(t('clicked'), K.percent(n.clicked, n.sent), n.clicked, n.sent),
+						figure(t('opened_short'), K.percent(n.opened, n.sent), n.opened, n.sent),
+						figure(t('clicked_short'), K.percent(n.clicked, n.sent), n.clicked, n.sent),
 						n.orders ? h('div', {}, [h('dt', { text: tn('orders', n.orders) }), h('dd', { text: n.revenue || num(n.orders) })]) : h('div', {}, [h('dt', { text: t('delivered') }), h('dd', {}, [num(n.sent), n.status === 'canceled' && n.total > n.sent ? h('small', { text: ' / ' + num(n.total) }) : null])])
 					]));
 				}
@@ -539,12 +539,12 @@
 		});
 		max = Math.max(40, Math.min(100, Math.ceil((top + 6) / 20) * 20));
 		[0, max / 2, max].forEach(function (y) {
-			plot.appendChild(h('span', { cls: 'yc-lineat', vars: { '--y': y / max } }, [h('i', { text: num(y) + '%' })]));
+			plot.appendChild(h('span', { cls: 'yc-lineat', vars: { '--y': y / max } }, [h('i', { text: K.hundredth(y) })]));
 		});
 		d.garden.forEach(function (c, i) {
 			var rate = 100 * c.opened / c.sent, a;
 			function show() {
-				K.add(K.empty(tip), [h('b', { text: c.name }), h('span', { text: c.when }), h('dl', {}, [
+				K.add(K.empty(tip), [h('b', { own: c.name }), h('span', { text: c.when }), h('dl', {}, [
 					h('dt', { text: t('delivered') }), h('dd', { text: num(c.sent) }),
 					h('dt', { text: t('opened') }), h('dd', { text: K.percent(c.opened, c.sent) }),
 					h('dt', { text: t('clicked') }), h('dd', { text: K.percent(c.clicked, c.sent) }),
@@ -560,7 +560,7 @@
 			}
 			a = h('a', { cls: 'yc-flower k' + (i % 3) + (rate / max < 0.15 ? ' is-bud' : ''), href: K.safeUrl(c.open), 'aria-label': t('flower', c.name, K.percent(c.opened, c.sent), num(c.sent)), vars: { '--h': (rate / max).toFixed(3), '--s': (0.62 + 0.62 * Math.sqrt(c.sent / big)).toFixed(2), '--n': i }, onpointerenter: show, onfocus: show, onpointerleave: hide, onblur: hide }, [
 				h('span', { cls: 'yc-plant' }, [h('i', { cls: 'yc-stem' }), h('i', { cls: 'yc-leaf' }), h('i', { cls: 'yc-leaf is-r' }), K.bloom(8)]),
-				h('span', { cls: 'yc-label', text: c.name })
+				h('span', { cls: 'yc-label', own: c.name })
 			]);
 			plot.appendChild(a);
 		});
@@ -572,8 +572,8 @@
 				hero,
 				h('span', { text: tn('emails_out', p.sent) }),
 				h('dl', {}, [
-					h('div', {}, [h('dt', { text: t('opened') }), h('dd', { text: p.opened === null ? '–' : num(p.opened) + '%' })]),
-					h('div', {}, [h('dt', { text: t('clicked') }), h('dd', { text: p.clicked === null ? '–' : num(p.clicked, 1) + '%' })]),
+					h('div', {}, [h('dt', { text: t('opened') }), h('dd', { text: p.opened === null ? '–' : K.hundredth(p.opened) })]),
+					h('div', {}, [h('dt', { text: t('clicked') }), h('dd', { text: p.clicked === null ? '–' : K.hundredth(p.clicked, 1) })]),
 					h('div', {}, [h('dt', { text: tn('orders', p.orders) }), h('dd', { text: p.orders ? p.revenue : '0' })])
 				])
 			]),
@@ -598,7 +598,7 @@
 			} }, [icon('ellipsis', 18)]);
 			K.add(K.empty(head), [
 				h('a', { cls: 'yc-back', href: K.safeUrl(C.urls.list) }, [icon('arrow-left', 17), t('all_emails')]),
-				h('div', { cls: 'yc-title' }, [h('h1', { cls: 'yl-h1', text: c.name }), h('div', { cls: 'yc-tags' }, [pill(c), c.repeats ? h('span', { cls: 'yl-tag' }, [icon('repeat-event', 14), t('every_' + c.repeats)]) : null]), h('p', { cls: 'yl-mut', text: [c.when, c.who, c.status === 'canceled' && c.total > c.sent ? t('stopped_at', num(c.sent), num(c.total)) : ''].filter(Boolean).join(' · ') })]),
+				h('div', { cls: 'yc-title' }, [h('h1', { cls: 'yl-h1', own: c.name }), h('div', { cls: 'yc-tags' }, [pill(c), c.repeats ? h('span', { cls: 'yl-tag' }, [icon('repeat-event', 14), t('every_' + c.repeats)]) : null]), h('p', { cls: 'yl-mut', text: [c.when, c.who, c.status === 'canceled' && c.total > c.sent ? t('stopped_at', num(c.sent), num(c.total)) : ''].filter(Boolean).join(' · ') })]),
 				h('div', { cls: 'yc-row' }, [
 					c.status === 'sending' ? h('button', { type: 'button', cls: 'yl-btn', onclick: function () {
 						d2.act('pause');
@@ -694,7 +694,7 @@
 				['leave', t('left'), c.unsubs, num, c.sent && c.unsubs ? K.percent(c.unsubs, c.sent, 1) : t('nobody_left')]
 			].filter(Boolean);
 			function rate(x) {
-				return num(x, x < 10 ? 1 : 0) + '%';
+				return K.hundredth(x, x < 10 ? 1 : 0);
 			}
 			if (tiles.children.length !== list.length) {
 				K.empty(tiles);
@@ -958,7 +958,7 @@
 					light(i, true);
 				}, onpointerleave: function () {
 					light(i, false);
-				} }, [h('a', { href: K.safeUrl(x.url), target: '_blank', rel: 'noopener', title: short(x.url), text: x.name || short(x.url) }), h('span', { cls: 'num', text: tn('clicks', x.n) }), bar(x.n, most)]);
+				} }, [h('a', { href: K.safeUrl(x.url), target: '_blank', rel: 'noopener', title: short(x.url), own: x.name || short(x.url) }), h('span', { cls: 'num', text: tn('clicks', x.n) }), bar(x.n, most)]);
 				side.appendChild(rows[i]);
 			});
 		}
@@ -1042,9 +1042,9 @@
 				box.classList.remove('is-busy');
 				K.empty(body);
 				r.rows.forEach(function (p) {
-					var what = p.status === 'failed' ? ['b', t('failed_one')] : (p.left ? ['w', t('left')] : (p.clicks ? ['ok', t('clicked')] : (p.opens ? ['ok', t('opened')] : (p.status === 'sent' ? ['', t('delivered')] : ['', t('waiting')]))));
+					var what = p.status === 'failed' ? ['b', t('failed_one')] : (p.left ? ['w', t('left_one')] : (p.clicks ? ['ok', t('clicked_one')] : (p.opens ? ['ok', t('opened_one')] : (p.status === 'sent' ? ['', t('delivered_one')] : ['', t('waiting')]))));
 					body.appendChild(h('tr', {}, [
-						h('td', { 'data-label': t('person') }, [h('div', { cls: 'yc-person' }, [h('span', { cls: 'yl-av', text: (p.name || p.email).charAt(0).toUpperCase() }), h('div', {}, [p.user ? h('a', { href: K.safeUrl(p.user) }, [h('b', { text: p.name || p.email })]) : h('b', { text: p.name || p.email }), p.name ? h('span', { text: p.email }) : null])])]),
+						h('td', { 'data-label': t('person') }, [h('div', { cls: 'yc-person' }, [h('span', { cls: 'yl-av', text: (p.name || p.email).charAt(0).toUpperCase() }), h('div', {}, [p.user ? h('a', { href: K.safeUrl(p.user) }, [h('b', { own: p.name || p.email })]) : h('b', { own: p.name || p.email }), p.name ? h('span', { text: p.email }) : null])])]),
 						h('td', { 'data-label': t('language'), text: langName(p.lang) }),
 						h('td', { 'data-label': t('state') }, [h('span', { cls: 'yl-tag ' + what[0], text: what[1] }), p.error ? h('small', { cls: 'yc-why', text: p.error }) : null]),
 						h('td', { cls: 'r num', 'data-label': t('opens'), text: p.opens ? num(p.opens) : '–' }),
@@ -1140,7 +1140,7 @@
 					big(x, design, o);
 				}
 			} });
-			box = h('article', { cls: 'yc-design', id: 'd-' + o.kind + '-' + x.id, vars: { '--n': i % 8 } }, [pic, h('div', { cls: 'yc-design-in' }, [h('div', {}, [h('h3', { text: x.name }), x['for'] || x.when ? h('p', { text: x['for'] || x.when }) : null]), o.more ? o.more(x, box) : null])]);
+			box = h('article', { cls: 'yc-design', id: 'd-' + o.kind + '-' + x.id, vars: { '--n': i % 8 } }, [pic, h('div', { cls: 'yc-design-in' }, [h('div', {}, [h('h3', { own: x.name }), x['for'] || x.when ? h('p', { text: x['for'] || x.when }) : null]), o.more ? o.more(x, box) : null])]);
 			cards.push(draw);
 			K.near(pic, function () {
 				seen = true;
@@ -1187,7 +1187,7 @@
 			use = h('button', { type: 'button', cls: 'yl-btn brand lg wide', onclick: function () {
 				make(o.kind + ':' + x.id, look2 === design.look ? '' : look2, use);
 			} }, [icon('mail', 18), t('use_design')]);
-			m = K.modal({ label: x.name, cls: 'is-big', head: h('h2', { text: x.name }), kids: [stage, h('aside', { cls: 'yc-about' }, [
+			m = K.modal({ label: x.name, cls: 'is-big', head: h('h2', { own: x.name }), kids: [stage, h('aside', { cls: 'yc-about' }, [
 				x['for'] ? h('p', { cls: 'yl-mut', text: x['for'] }) : null,
 				h('div', { cls: 'yc-row' }, [langSeg(design.langs, l, function (v) {
 					l = v;
@@ -1336,11 +1336,11 @@
 					h('td', { cls: 'yc-check' }, [check]),
 					h('td', { 'data-label': t('person') }, [h('button', { type: 'button', cls: 'yc-person', onclick: function () {
 						edit(p);
-					} }, [h('span', { cls: 'yl-av', text: (name || p.email).charAt(0).toUpperCase() }), h('div', {}, [h('b', { text: name || p.email }), name ? h('span', { text: p.email }) : null])])]),
+					} }, [h('span', { cls: 'yl-av', text: (name || p.email).charAt(0).toUpperCase() }), h('div', {}, [h('b', { own: name || p.email }), name ? h('span', { text: p.email }) : null])])]),
 					h('td', { 'data-label': t('state') }, [h('span', { cls: 'yl-tag ' + ({ active: 'ok', pending: 'w', bad: 'b' }[p.status] || ''), text: p.label })]),
 					h('td', { 'data-label': t('language'), text: p.lang ? langName(p.lang) : '–' }),
 					h('td', { cls: 'yl-wrap', 'data-label': t('lists') }, [p.lists.length ? h('span', { cls: 'yc-in-lists' }, p.lists.map(function (x) {
-						return h('i', { text: x });
+						return h('i', { own: x });
 					})) : h('span', { cls: 'yl-faint', text: '–' })]),
 					h('td', { 'data-label': t('from') }, [h('span', { title: p.agreed || null, text: p.from }), h('small', { cls: 'yc-why', text: p.day })])
 				]);
@@ -1460,7 +1460,7 @@
 					state.list = l.id;
 					state.page = 1;
 					load();
-				} }, [icon(l.id ? 'folder' : 'users', 17), h('span', { text: l.name }), h('i', { text: num(l.n) })]), more || h('span', { cls: 'yc-gap' })]);
+				} }, [icon(l.id ? 'folder' : 'users', 17), h('span', { own: l.name }), h('i', { text: num(l.n) })]), more || h('span', { cls: 'yc-gap' })]);
 			}
 		}
 
@@ -1501,7 +1501,7 @@
 					var c = h('input', { type: 'checkbox', value: l.id });
 					c.checked = f['in'].indexOf(l.id) > -1;
 					checks.push(c);
-					return h('label', {}, [c, h('span', { text: l.name })]);
+					return h('label', {}, [c, h('span', { own: l.name })]);
 				}))]) : null,
 				p && p.agreed ? h('p', { cls: 'yl-mut yc-fine', text: t('agreed_how', p.agreed) }) : null,
 				p ? null : h('p', { cls: 'yl-mut yc-fine', text: t('by_hand') }),

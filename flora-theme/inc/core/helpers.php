@@ -229,6 +229,19 @@ function yf_num( $n, $decimals = 0 ) {
 }
 
 /**
+ * A percentage the way the language being read writes it: "12.5%", in French
+ * "12,5 %".
+ *
+ * @param float $n        Number.
+ * @param int   $decimals Decimals.
+ * @return string
+ */
+function yf_percent( $n, $decimals = 0 ) {
+	$n = yf_num( $n, $decimals );
+	return function_exists( 'yf_i18n_reads' ) && 'fr' === yf_i18n_reads() ? str_replace( '.', ',', $n ) . "\xC2\xA0%" : $n . '%';
+}
+
+/**
  * Normalises a phone number to E.164 digits with a leading "+", accepting
  * Arabic-Indic and Persian digits, spaces, dashes and a leading 00.
  *

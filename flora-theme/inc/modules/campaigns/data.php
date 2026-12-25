@@ -218,19 +218,33 @@ function yf_cmp_fetch_coupon( array $a ) {
 }
 
 /**
- * A customer's review.
+ * The language some words are written in, as well as it shows without a
+ * dictionary: by their letters, then by the small words French and English use.
+ *
+ * @param string $t Words.
+ * @return string ar, fr or en.
+ */
+function yf_cmp_lang_of( $t ) {
+	if ( preg_match_all( '/[\x{0600}-\x{06FF}]/u', $t ) > preg_match_all( '/[A-Za-z\x{00C0}-\x{024F}]/u', $t ) ) {
+		return 'ar';
+	}
+	$fr = preg_match_all( '/(?<!\p{L})(?:[cdjlmnst]|qu)[\x{2019}\']\p{L}|(?<!\p{L})(?:les?|la|des?|du|une?|et|est|était|très|avec|pour|merci|je|nous|vous|mes|qui|que|sur|dans|pas|plus|au|aux|ce|cette)(?!\p{L})/iu', $t );
+	$en = preg_match_all( '/(?<!\p{L})(?:the|and|was|were|is|are|very|with|for|thanks?|you|we|my|it|they|to|of|this|that|so|in|not|have|has|had|her|his)(?!\p{L})/iu', $t );
+	return $fr > $en ? 'fr' : 'en';
+}
+
+/**
+ * A customer's review. Left to itself, each language gets one written in it.
  *
  * @param string[] $a r, id ('' = the newest one with five stars and a few words).
- * @return array ok, id, by, city, stars, t (text per language), p (what they bought).
+ * @return array ok, and per language: by, city, stars, t (text), p (what they bought).
  */
 function yf_cmp_fetch_review( array $a ) {
 	if ( ! function_exists( 'yf_reviews' ) ) {
 		return array( 'ok' => 0 );
 	}
 	$want = (string) ( $a[1] ?? '' );
-	$got  = null;
-	$t    = array();
-	$p    = array();
+	$out  = array( 'ok' => 0 );
 	$rows = yf_cmp_each_lang(
 		function ( $l ) {
 			return yf_reviews(
@@ -242,25 +256,34 @@ function yf_cmp_fetch_review( array $a ) {
 		}
 	);
 	foreach ( $rows as $l => $list ) {
+		$got = null;
 		foreach ( $list as $r ) {
 			$len = function_exists( 'mb_strlen' ) ? mb_strlen( $r['text'] ) : strlen( $r['text'] );
-			if ( $got ? $r['id'] === $got['id'] : ( '' !== $want ? $r['id'] === $want : 5 === (int) $r['rating'] && $len > 24 && $len < 260 ) ) {
-				$got     = $r;
-				$t[ $l ] = yf_cmp_plain( $r['text'] );
-				$p[ $l ] = yf_cmp_plain( $r['product_name'] );
-				break;
+			if ( '' !== $want ) {
+				if ( $r['id'] === $want ) {
+					$got = $r;
+					break;
+				}
+			} elseif ( 5 === (int) $r['rating'] && $len > 24 && $len < 260 ) {
+				$own = ( '' !== $r['lang'] ? $r['lang'] : yf_cmp_lang_of( $r['text'] ) ) === $l;
+				if ( $own || ! $got ) {
+					$got = $r;
+				}
+				if ( $own ) {
+					break;
+				}
 			}
 		}
+		if ( $got ) {
+			$out['ok']          = 1;
+			$out['by'][ $l ]    = yf_cmp_plain( $got['author'] );
+			$out['city'][ $l ]  = yf_cmp_plain( $got['city'] );
+			$out['stars'][ $l ] = max( 0, min( 5, (int) $got['rating'] ) );
+			$out['t'][ $l ]     = yf_cmp_plain( $got['text'] );
+			$out['p'][ $l ]     = yf_cmp_plain( $got['product_name'] );
+		}
 	}
-	return $got ? array(
-		'ok'    => 1,
-		'id'    => (string) $got['id'],
-		'by'    => yf_cmp_plain( $got['author'] ),
-		'city'  => yf_cmp_plain( $got['city'] ),
-		'stars' => max( 0, min( 5, (int) $got['rating'] ) ),
-		't'     => $t,
-		'p'     => $p,
-	) : array( 'ok' => 0 );
+	return $out;
 }
 
 /**
@@ -339,7 +362,7 @@ function yf_cmp_base() {
 				'why'   => str_replace( '{site_name}', $site, (string) yf_opt_t( 'cmp.why', '', $l ) ),
 				'unsub' => __( 'Unsubscribe', 'yalla-flora' ),
 				'view'  => __( 'Read it in your browser', 'yalla-flora' ),
-				'units' => array( __( 'days', 'yalla-flora' ), __( 'hours', 'yalla-flora' ), __( 'minutes', 'yalla-flora' ), __( 'seconds', 'yalla-flora' ) ),
+				'units' => array( _x( 'days', 'countdown', 'yalla-flora' ), _x( 'hours', 'countdown', 'yalla-flora' ), _x( 'minutes', 'countdown', 'yalla-flora' ), _x( 'seconds', 'countdown', 'yalla-flora' ) ),
 				'code'  => __( 'Your code', 'yalla-flora' ),
 				'scan'  => __( 'Point your phone’s camera here', 'yalla-flora' ),
 				'app'   => array(

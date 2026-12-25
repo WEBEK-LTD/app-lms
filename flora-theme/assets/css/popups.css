@@ -115,7 +115,7 @@
 .yf-mk-pop--editorial .yf-mk-pop__flower{inset-block-end:-1%;inline-size:88%;block-size:76%;margin-left:-44%}
 .yf-mk-pop--editorial .yf-mk-pop__flower.is-photo{inset-block:14%;block-size:auto;inline-size:62%;margin-left:-31%}
 .yf-mk-pop__word{position:absolute;inset-inline:0;inset-block-start:9%;color:var(--pop-accent);font:var(--pop-word);font-size:min(46vw/(max(var(--len),4)*var(--pop-em)),34dvh);letter-spacing:-.02em;text-align:center;white-space:nowrap;overflow:hidden;opacity:.2}
-:root[dir="rtl"] .yf-mk-pop__word{letter-spacing:0;line-height:1.25}
+:root[dir="rtl"] .yf-mk-pop__word{margin-block-start:-.45em;padding-block:.45em .25em;font-size:min(40vw/(max(var(--len),4)*var(--pop-em)),29dvh);letter-spacing:0;line-height:1.25}
 .yf-mk-pop--editorial .yf-mk-pop__petals i{inline-size:calc(var(--s)*1.7)}
 
 /* ── Corner card: small, the page stays free ── */
@@ -340,6 +340,7 @@ body:not(.mj):not(.hb):not(.rb) .yf-mk-pop--modal:is(.has-art,.has-media){--pop-
 .mj .yf-mk-pop .yf-eyebrow::before{content:"";inline-size:22px;block-size:1px;background:var(--pop-accent)}
 .mj .yf-mk-pop--corner .yf-mk-pop__h .yf-accent{display:inline}
 .mj .yf-mk-pop__word{opacity:1;background:linear-gradient(180deg,#e3245c 0%,rgba(255,138,168,.5) 78%,transparent);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[dir="rtl"] .mj .yf-mk-pop__word{background-image:linear-gradient(180deg,#e3245c 20%,rgba(255,120,156,.72))}
 .mj .yf-mk-pop__halo::before{content:"";position:absolute;left:50%;top:-4%;inline-size:120%;block-size:104%;margin-left:-60%;background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,255,255,.1) 88%);clip-path:polygon(41% 0,59% 0,90% 100%,10% 100%)}
 .mj .yf-mk-pop__halo::after{content:"";position:absolute;left:12%;right:12%;bottom:5%;block-size:13%;border-radius:50%;background:radial-gradient(closest-side,rgba(227,36,92,.32),transparent)}
 .mj .yf-mk-pop__petals i{aspect-ratio:1}
@@ -365,6 +366,7 @@ body:not(.mj):not(.hb):not(.rb) .yf-mk-pop--modal:is(.has-art,.has-media){--pop-
 html[lang^="ar"] .hb .yf-mk-pop :is(.yf-mk-pop__h,.yf-mk-pop__word){font-family:var(--hb-sans);font-weight:700;line-height:1.3}
 .hb .yf-mk-pop .yf-btn--primary{color:var(--hb-on-poppy);font-weight:700}
 .hb .yf-mk-pop__word{color:transparent;-webkit-text-stroke:1.5px rgba(21,32,26,.34);opacity:1}
+html[lang^="ar"] .hb .yf-mk-pop__word{color:var(--hb-poppy);-webkit-text-stroke:0;opacity:.62}
 .hb .yf-mk-pop__halo i{position:absolute;left:50%;top:-2%;inline-size:36%;block-size:64%;margin-left:-18%;border:1px solid rgba(255,122,96,.42);border-radius:50% 50% 46% 46%/58% 58% 42% 42%;background:linear-gradient(180deg,rgba(255,148,122,.5),rgba(255,214,198,.12));transform:rotate(calc((var(--k) - 5)*21deg));transform-origin:50% 100%}
 .hb .yf-mk-pop__halo i:nth-child(1){--k:1}.hb .yf-mk-pop__halo i:nth-child(2){--k:2}.hb .yf-mk-pop__halo i:nth-child(3){--k:3}
 .hb .yf-mk-pop__halo i:nth-child(4){--k:4}.hb .yf-mk-pop__halo i:nth-child(5){--k:5}.hb .yf-mk-pop__halo i:nth-child(6){--k:6}
@@ -404,7 +406,11 @@ html[lang^="ar"] .hb .yf-mk-pop :is(.yf-mk-pop__h,.yf-mk-pop__word){font-family:
 .rb .yf-mk-pop.is-open .yf-mk-pop__fx i:nth-child(2){animation:yf-pop-untie-b 1.15s cubic-bezier(.66,0,.2,1) .12s both}
 .rb .yf-mk-pop.is-open .yf-mk-pop__fx i:nth-child(3){animation:yf-pop-bow .95s ease .12s both}
 .rb .yf-mk-pop:is(.has-art,.has-media):is(.yf-mk-pop--modal,.yf-mk-pop--side) .yf-mk-pop__media::after{content:"";position:absolute;z-index:4;inset-inline:0;inset-block-end:0;block-size:9px;background:var(--rb-satin)}
-@media (min-width:761px){.rb .yf-mk-pop--modal:is(.has-art,.has-media) .yf-mk-pop__media::after{inset-inline:auto 0;inset-block:0;inline-size:9px;block-size:auto;background:linear-gradient(90deg,#ffc09f,#ff9466 30%,#f2693f 64%,#ff9c72)}}
+@media (min-width:761px){
+	.rb .yf-mk-pop.yf-mk-pop--modal.has-media .yf-mk-pop__media::after,.rb .yf-mk-pop--modal.has-art .yf-mk-pop__art::after{inset-inline:auto 0;inset-block:0;inline-size:9px;block-size:auto;background:linear-gradient(90deg,#ffc09f,#ff9466 30%,#f2693f 64%,#ff9c72)}
+	.rb .yf-mk-pop--modal.has-art .yf-mk-pop__art::after{content:"";position:absolute;z-index:1}
+	.rb .yf-mk-pop.yf-mk-pop--modal.has-art:not(.has-media) .yf-mk-pop__media::after{display:none}
+}
 
 /* Heading sizes per layout, over the templates' own */
 body .yf-mk-pop.yf-mk-pop--editorial{--pop-head:var(--pop-head-xl,400 clamp(2.4rem,1.4rem + 3vw,4.4rem)/1.02 var(--yf-font-display))}

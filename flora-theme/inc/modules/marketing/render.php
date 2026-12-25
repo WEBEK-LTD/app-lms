@@ -112,7 +112,7 @@ function yf_marketing_offer_seal_text( array $o ) {
 		case 'first':
 			return $o['amount'] > 0 ? yf_marketing_discount_text( $o['discount'], $o['amount'] ) : '';
 		case 'bxgy':
-			return $o['get_pct'] >= 100 ? __( 'Free', 'yalla-flora' ) : yf_marketing_discount_text( 'percent', $o['get_pct'] );
+			return $o['get_pct'] >= 100 ? _x( 'Free', 'a gift', 'yalla-flora' ) : yf_marketing_discount_text( 'percent', $o['get_pct'] );
 		case 'tiers':
 			$max = 0;
 			foreach ( $o['tiers'] as $t ) {

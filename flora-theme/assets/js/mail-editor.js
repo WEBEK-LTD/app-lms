@@ -1747,6 +1747,9 @@
 		}
 		pen.el.yeTyped = true;
 		pen.shown = R.write(x, true);
+		if (pen.canvas) { // Latin words in an Arabic email run their own way while they are written too.
+			pen.el.dir = Y.way(pen.shown, S.rtl());
+		}
 		keep(x, 'typing' + (pen.id || pen.key) + pen.lang);
 		pen.was = R.selection(pen.el, x);
 		marks();

@@ -96,7 +96,7 @@ class YF_Cmp_Draw {
 		if ( $this->base['fonts'] ) {
 			$f = '';
 			foreach ( yf_cmp_faces( $this->s ) as $x ) {
-				$f .= "@font-face{font-family:'" . $x[0] . "';font-style:" . $x[3] . ';font-weight:' . $x[2] . ';' . ( '' !== $x[4] ? 'font-stretch:' . $x[4] . ';' : '' ) . 'font-display:swap;src:url(' . $this->base['root'] . '/?yf-font=' . $x[1] . ") format('woff2')}\n";
+				$f .= yf_cmp_face_css( $x, $this->base['root'] . '/?yf-font=' . $x[1] ) . "\n";
 			}
 			$out .= '' !== $f ? "<style>\n" . $f . "</style>\n" : '';
 		}
@@ -180,6 +180,22 @@ class YF_Cmp_Draw {
 			}
 		}
 		return '';
+	}
+
+	/**
+	 * The way some words run when it is not the email's own: an Arabic review in
+	 * an English email, or words that are not translated yet.
+	 *
+	 * @param string $t Words (HTML).
+	 * @return string An attribute, or ''.
+	 */
+	private function way( $t ) {
+		$t = (string) preg_replace( '/<[^>]*>|\{[^{}]*\}|&[a-z0-9#]+;/i', '', $t );
+		$n = preg_match_all( '/[\x{0590}-\x{08FF}\x{FB1D}-\x{FEFC}]/u', $t ) - preg_match_all( '/[A-Za-z\x{00C0}-\x{024F}]/u', $t );
+		if ( 0 === $n || ( $n > 0 ) === (bool) $this->s['rtl'] ) {
+			return '';
+		}
+		return $n > 0 ? ' dir="rtl"' : ' dir="ltr"';
 	}
 
 	/**
@@ -552,12 +568,12 @@ class YF_Cmp_Draw {
 		$px          = $this->px( $b['size'] );
 		$tag         = $this->first ? 'h1' : 'h2';
 		$this->first = false;
-		return '<' . $tag . ' class="h f' . $px . '" style="margin:0;padding:0 0 ' . ( $this->s['rtl'] ? '.18' : '.08' ) . 'em;' . $this->hcss( $px, yf_cmp_color( $b['color'], $this->s, $on['ink'] ) ) . ( $b['up'] ? 'text-transform:uppercase;' : '' ) . '">' . $this->words( $t, $on, true ) . '</' . $tag . '>';
+		return '<' . $tag . ' class="h f' . $px . '"' . $this->way( $t ) . ' style="margin:0;padding:0 0 ' . ( $this->s['rtl'] ? '.18' : '.08' ) . 'em;' . $this->hcss( $px, yf_cmp_color( $b['color'], $this->s, $on['ink'] ) ) . ( $b['up'] ? 'text-transform:uppercase;' : '' ) . '">' . $this->words( $t, $on, true ) . '</' . $tag . '>';
 	}
 
 	private function b_text( array $b, $w, array $on, array $c ) {
 		$t = $this->tr( $b['text'] );
-		return '' !== $t ? '<div class="t" style="' . $this->tcss( $b['size'], yf_cmp_color( $b['color'], $this->s, $on['ink2'] ) ) . '">' . $this->words( $t, $on ) . '</div>' : '';
+		return '' !== $t ? '<div class="t"' . $this->way( $t ) . ' style="' . $this->tcss( $b['size'], yf_cmp_color( $b['color'], $this->s, $on['ink2'] ) ) . '">' . $this->words( $t, $on ) . '</div>' : '';
 	}
 
 	private function b_button( array $b, $w, array $on, array $c ) {
@@ -857,7 +873,7 @@ class YF_Cmp_Draw {
 			$this->s['faces'][] = array( 'iserif-i', '400', 'italic', '' );
 		}
 		$side = $this->side( 'start' );
-		$list = array( array( '<div style="' . $face . '">' . str_replace( '<em style="font-style:italic">', '<em style="font-style:normal">', $this->words( $t, $in ) ) . '</div>', 26, $side, '' ) );
+		$list = array( array( '<div' . $this->way( $t ) . ' style="' . $face . '">' . str_replace( '<em style="font-style:italic">', '<em style="font-style:normal">', $this->words( $t, $in ) ) . '</div>', 26, $side, '' ) );
 		if ( '' !== $sign ) {
 			$list[] = array( '<div class="t" style="' . $this->tcss( 15, $in['ink2'], true ) . '">' . yf_cmp_e( $sign ) . '</div>', 0, $side, '' );
 		}
@@ -869,15 +885,13 @@ class YF_Cmp_Draw {
 		if ( ! $x || ! $x['ok'] ) {
 			return '';
 		}
-		$t = $this->tr( $x['t'] );
-		if ( '' === $t ) {
-			$t = (string) reset( $x['t'] );
-		}
+		$l    = isset( $x['t'][ $this->l ] ) ? $this->l : (string) key( $x['t'] );
+		$t    = $x['t'][ $l ];
 		$px   = $this->px( $b['size'] + 8 );
-		$who  = '<strong style="font-weight:' . $this->s['tb'] . ';color:' . $on['ink'] . '">' . yf_cmp_e( $x['by'] ) . '</strong>' . ( '' !== $x['city'] ? ' &middot; ' . yf_cmp_e( $x['city'] ) : '' );
+		$who  = '<strong style="font-weight:' . $this->s['tb'] . ';color:' . $on['ink'] . '">' . yf_cmp_e( $x['by'][ $l ] ) . '</strong>' . ( '' !== $x['city'][ $l ] ? ' &middot; ' . yf_cmp_e( $x['city'][ $l ] ) : '' );
 		$list = array(
-			array( '<div class="t" style="' . $this->tcss( 20, $on['acct'] ) . 'letter-spacing:.14em">' . str_repeat( '&#9733;', $x['stars'] ) . '</div>', 12, $c['a'], '' ),
-			array( '<div class="h f' . $px . '" style="' . $this->hcss( $px, $on['ink'] ) . 'line-height:' . intdiv( $px * ( $this->s['rtl'] ? 150 : 122 ) + 50, 100 ) . 'px">' . yf_cmp_e( $t ) . '</div>', 18, $c['a'], '' ),
+			array( '<div class="t" style="' . $this->tcss( 20, $on['acct'] ) . 'letter-spacing:.14em">' . str_repeat( '&#9733;', $x['stars'][ $l ] ) . '</div>', 12, $c['a'], '' ),
+			array( '<div class="h f' . $px . '"' . $this->way( $t ) . ' style="' . $this->hcss( $px, $on['ink'] ) . 'line-height:' . intdiv( $px * ( $this->s['rtl'] ? 150 : 122 ) + 50, 100 ) . 'px">' . yf_cmp_e( $t ) . '</div>', 18, $c['a'], '' ),
 			array( '<div class="t" style="' . $this->tcss( 15, $on['ink2'] ) . '">' . $who . '</div>', 0, $c['a'], '' ),
 		);
 		return $this->pile( $list );

@@ -69,6 +69,23 @@ function yf_setup() {
 add_action( 'after_setup_theme', 'yf_setup' );
 
 /**
+ * Loads a template's own words beside the theme's. Where both files have a
+ * word, the one loaded first answers: the template's while it dresses the
+ * shop, the theme's otherwise.
+ *
+ * @param string $template Template key.
+ * @param string $file     The template's language file.
+ * @param string $mofile   The theme's own, being loaded.
+ */
+function yf_load_template_words( $template, $file, $mofile ) {
+	$now = yf_settings_raw();
+	if ( ( $now['design.template'] ?? 'atelier' ) !== $template && is_readable( $mofile ) ) {
+		load_textdomain( 'yalla-flora', $mofile );
+	}
+	load_textdomain( 'yalla-flora', $file );
+}
+
+/**
  * Content width for embeds.
  */
 function yf_content_width() {

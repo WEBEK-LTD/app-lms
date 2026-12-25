@@ -282,7 +282,7 @@ function yf_seo_box_render( $obj ) {
 									'1' => __( 'Hide from search results (noindex)', 'yalla-flora' ),
 								);
 							?>
-							<select class="widefat" name="<?php echo esc_attr( $n( 'noindex' ) ); ?>" aria-label="<?php esc_attr_e( 'Index', 'yalla-flora' ); ?>" data-yf-f="noindex">
+							<select class="widefat" name="<?php echo esc_attr( $n( 'noindex' ) ); ?>" aria-label="<?php echo esc_attr_x( 'Index', 'search engines', 'yalla-flora' ); ?>" data-yf-f="noindex">
 								<?php foreach ( $opts as $ov => $ol ) : ?>
 									<option value="<?php echo esc_attr( $ov ); ?>"<?php selected( $v['noindex'], (string) $ov ); ?>><?php echo esc_html( $ol ); ?></option>
 								<?php endforeach; ?>

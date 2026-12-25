@@ -438,7 +438,9 @@ function yf_cmp_csv( $out, array $cells ) {
 function yf_cmp_csv_start( $name ) {
 	nocache_headers();
 	header( 'Content-Type: text/csv; charset=utf-8' );
-	header( 'Content-Disposition: attachment; filename="' . sanitize_file_name( remove_accents( $name ) ) . '.csv"' );
+	$name = sanitize_file_name( remove_accents( $name ) );
+	$name = '' !== $name ? $name : 'email';
+	header( 'Content-Disposition: attachment; filename="' . ( preg_match( '/[^\x20-\x7E]/', $name ) ? 'email' : $name ) . '.csv"; filename*=UTF-8\'\'' . rawurlencode( $name . '.csv' ) );
 	header( 'X-Content-Type-Options: nosniff' );
 	$out = fopen( 'php://output', 'w' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 	fwrite( $out, "\xEF\xBB\xBF" ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- Excel then reads Arabic and accents.

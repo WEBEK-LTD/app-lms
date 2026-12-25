@@ -154,7 +154,7 @@ function yf_cmp_read( $token ) {
 		yf_cmp_personal( $c['mail'][ $lang ]['html'], $who, true ),
 		array(
 			'%%YFT%%' => $p->token,
-			'%%YFU%%' => esc_url( add_query_arg( 'c', $p->token, yf_url( yf_mail_unsub_url( $p->email ), $lang ) ) ),
+			'%%YFU%%' => esc_url( add_query_arg( 'c', $p->token, yf_mail_unsub_url( $p->email, $lang ) ) ),
 		)
 	);
 	nocache_headers();

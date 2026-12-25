@@ -674,7 +674,7 @@ function yf_cmp_send( array $c, array $p, $test = false ) {
 		return __( 'The email has no content.', 'yalla-flora' );
 	}
 	$p['lang'] = $lang;
-	$unsub     = yf_url( yf_mail_unsub_url( $p['email'] ), $lang );
+	$unsub     = yf_mail_unsub_url( $p['email'], $lang );
 	if ( ! $test ) {
 		$unsub = add_query_arg( 'c', $p['token'], $unsub );
 	}

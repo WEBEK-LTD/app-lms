@@ -47,7 +47,7 @@
 .yf-mk-card__l{margin:0;color:var(--ink-2);font-size:13.5px;line-height:1.45}
 .yf-mk-card__meter{display:block;block-size:5px;margin-block:4px;border-radius:99px;background:var(--chip);overflow:hidden}
 .yf-mk-card__meter>span{display:block;block-size:100%;border-radius:inherit;background:var(--brand)}
-.yf-mk-card__stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px;margin:4px 0 0;padding:10px 0 0;border-block-start:1px solid var(--line-2)}
+.yf-mk-card__stats{display:flex;justify-content:space-between;gap:8px 12px;margin:4px 0 0;padding:10px 0 0;border-block-start:1px solid var(--line-2)}
 .yf-mk-card__stats div{display:grid;gap:2px}
 .yf-mk-card__stats dt{color:var(--mut);font-size:12px}
 .yf-mk-card__stats dd{margin:0;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
@@ -168,7 +168,7 @@
 .yf-mk-preview .yf-mk-card__stats{margin:0}
 
 /* leads */
-.yf-mk-leads{padding:16px}
+.yf-mk-leads{margin-block-end:14px;padding:16px}
 .yf-mk-leads__bar{margin-block-end:12px}
 .yf-mk-leads__bar select.yl-field{inline-size:auto;min-inline-size:180px}
 .yf-mk-leads .yl-tbl td a{color:var(--brand)}

@@ -87,7 +87,7 @@ function yf_rb_load_translations( $domain, $mofile ) {
 		return;
 	}
 	$busy = true;
-	load_textdomain( 'yalla-flora', $file );
+	yf_load_template_words( 'ruban', $file, (string) $mofile );
 	$busy = false;
 }
 add_action( 'load_textdomain', 'yf_rb_load_translations', 10, 2 );

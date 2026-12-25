@@ -190,12 +190,12 @@ function yf_cmp_unjson( $s, array $fallback = array() ) {
  */
 function yf_cmp_statuses() {
 	return array(
-		'draft'     => __( 'Draft', 'yalla-flora' ),
-		'scheduled' => __( 'Scheduled', 'yalla-flora' ),
-		'sending'   => __( 'Sending', 'yalla-flora' ),
-		'paused'    => __( 'Paused', 'yalla-flora' ),
-		'sent'      => __( 'Sent', 'yalla-flora' ),
-		'canceled'  => __( 'Stopped', 'yalla-flora' ),
+		'draft'     => _x( 'Draft', 'an email', 'yalla-flora' ),
+		'scheduled' => _x( 'Scheduled', 'an email', 'yalla-flora' ),
+		'sending'   => _x( 'Sending', 'an email', 'yalla-flora' ),
+		'paused'    => _x( 'Paused', 'an email', 'yalla-flora' ),
+		'sent'      => _x( 'Sent', 'an email', 'yalla-flora' ),
+		'canceled'  => _x( 'Stopped', 'an email', 'yalla-flora' ),
 	);
 }
 

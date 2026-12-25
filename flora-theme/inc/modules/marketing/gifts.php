@@ -376,7 +376,7 @@ add_filter( 'woocommerce_store_api_product_quantity_editable', 'yf_gifts_qty_edi
  * @return string
  */
 function yf_gifts_price_html( $html, $item = array() ) {
-	return ! empty( $item['yf_gift'] ) ? '<span class="yf-mk-free">' . esc_html__( 'Free', 'yalla-flora' ) . '</span>' : $html;
+	return ! empty( $item['yf_gift'] ) ? '<span class="yf-mk-free">' . esc_html_x( 'Free', 'a gift', 'yalla-flora' ) . '</span>' : $html;
 }
 add_filter( 'woocommerce_cart_item_price', 'yf_gifts_price_html', 20, 2 );
 add_filter( 'woocommerce_cart_item_subtotal', 'yf_gifts_price_html', 20, 2 );

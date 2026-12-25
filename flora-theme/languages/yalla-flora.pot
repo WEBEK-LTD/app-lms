@@ -9813,10 +9813,6 @@ msgstr ""
 msgid "Any link can open it:"
 msgstr ""
 
-#: inc/modules/marketing/admin-schemas.php:410
-msgid "give a button or link the attribute data-yf-popup=\"ID\" (the ID is on the right)."
-msgstr ""
-
 #: inc/modules/marketing/admin-schemas.php:414
 msgid "Who sees it"
 msgstr ""
@@ -14232,7 +14228,7 @@ msgid "Official badges (optional)"
 msgstr ""
 
 #: inc/modules/app/admin.php:209
-msgid "Without badges, the store buttons are plain text buttons in your colours. To use the official badges, download them from Apple’s and Google’s marketing pages in each language, accepting their terms, and upload them here unchanged. A language without its own badge uses the main language’s."
+msgid "Without badges, each store button carries the store’s own logo, in your colours. To use the official badges, download them from Apple’s and Google’s marketing pages in each language, accepting their terms, and upload them here unchanged. A language without its own badge uses the main language’s."
 msgstr ""
 
 #: inc/modules/app/admin.php:215
@@ -15066,4 +15062,2623 @@ msgid "AppGallery address"
 msgstr ""
 
 msgid "Off: the site shows the App Store and Google Play only. Switch it on if your app is in Huawei’s store too; its address and badge fields then appear."
+msgstr ""
+
+msgid "Email campaigns"
+msgstr ""
+
+msgid "Designs"
+msgstr ""
+
+msgid "Results"
+msgstr ""
+
+msgid "Email studio"
+msgstr ""
+
+msgid "Pace"
+msgstr ""
+
+msgid "A big list leaves little by little, so that mail servers welcome it."
+msgstr ""
+
+msgid "Emails an hour"
+msgstr ""
+
+msgid "Ask your mail provider how many it accepts. 200 suits most hosting; a sending service takes thousands. 0 means no limit."
+msgstr ""
+
+msgid "The site’s clock"
+msgstr ""
+
+msgid "Count opens"
+msgstr ""
+
+msgid "With a tiny invisible picture at the end of each email."
+msgstr ""
+
+msgid "Count clicks"
+msgstr ""
+
+msgid "Links pass through your own site first, so you see which ones people follow."
+msgstr ""
+
+msgid "In every email"
+msgstr ""
+
+msgid "Your own fonts"
+msgstr ""
+
+msgid "Apple Mail and Samsung Mail show them. Gmail and Outlook show the closest letters they have."
+msgstr ""
+
+msgid "Why they receive it"
+msgstr ""
+
+msgid "Under every email, above the unsubscribe link. {site_name} becomes the name of your shop."
+msgstr ""
+
+msgid "It has not run for more than two hours, so scheduled emails wait until someone opens this page."
+msgstr ""
+
+#. translators: %s: time, such as "5 minutes"
+msgid "It works. Emails last left %s ago."
+msgstr ""
+
+msgid "It works. Scheduled emails leave by themselves."
+msgstr ""
+
+msgid "WordPress only looks at its clock when someone visits the shop. For emails that leave to the minute, add this line to the cron jobs of your hosting:"
+msgstr ""
+
+msgid "New email"
+msgstr ""
+
+msgid "This screen needs JavaScript. Switch it on in your browser, then reload the page."
+msgstr ""
+
+#. translators: %s: time, such as "5 minutes"
+msgid "edited %s ago"
+msgstr ""
+
+#. translators: %s: number
+msgid "You can choose up to %s."
+msgstr ""
+
+msgid "No connection. Check your internet, then try again."
+msgstr ""
+
+msgid "They appear in the order you choose them."
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Use"
+msgstr ""
+
+#. translators: %s: number of things chosen
+msgid "Use these %s"
+msgstr ""
+
+msgid "Done"
+msgstr ""
+
+msgid "Add people from a file"
+msgstr ""
+
+msgid "Paste addresses"
+msgstr ""
+
+msgid "The file"
+msgstr ""
+
+msgid "Its columns"
+msgstr ""
+
+msgid "Where they go"
+msgstr ""
+
+#. translators: 1: step, 2: steps in all
+msgid "Step %1$s of %2$s"
+msgstr ""
+
+msgid "Drop the file here, or click to choose it"
+msgstr ""
+
+msgid "Excel (.xlsx), CSV, text, or contacts (.vcf)"
+msgstr ""
+
+msgid "or paste them"
+msgstr ""
+
+msgid "Pasted list"
+msgstr ""
+
+#. translators: %s: number of rows
+msgid "more than %s rows: the first 50,000 are read"
+msgstr ""
+
+msgid "Say what each column holds. The rest is left out."
+msgstr ""
+
+#. translators: %s: column number
+msgid "What column %s holds"
+msgstr ""
+
+msgid "Whole name"
+msgstr ""
+
+msgid "Subscribed or not"
+msgstr ""
+
+msgid "The first row names the columns"
+msgstr ""
+
+msgid "Put them on a list"
+msgstr ""
+
+msgid "No list"
+msgstr ""
+
+msgid "Their language"
+msgstr ""
+
+msgid "For those whose language the file does not say. Each person receives your emails in their own language."
+msgstr ""
+
+msgid "These people agreed to receive emails from my shop"
+msgstr ""
+
+msgid "They bought from you, or asked for news. Writing to bought lists ruins a shop’s reputation with mail servers, and the law forbids it in many countries."
+msgstr ""
+
+msgid "Add them"
+msgstr ""
+
+#. translators: 1: how many added, 2: how many in all
+msgid "Adding %1$s of %2$s"
+msgstr ""
+
+msgid "Try again"
+msgstr ""
+
+msgid "New list"
+msgstr ""
+
+msgid "Someone can be on several lists."
+msgstr ""
+
+msgid "Hotels and restaurants"
+msgstr ""
+
+#. translators: %s: number
+msgid "%s row"
+msgid_plural "%s rows"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of people
+msgid "%s new person added"
+msgid_plural "%s new people added"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of people
+msgid "%s was already in your contacts"
+msgid_plural "%s were already in your contacts"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of addresses
+msgid "%s address was there twice"
+msgid_plural "%s addresses were there twice"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of people
+msgid "%s has unsubscribed before and stays out"
+msgid_plural "%s have unsubscribed before and stay out"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of rows
+msgid "%s row had no complete address"
+msgid_plural "%s rows had no complete address"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: name
+msgid "More for “%s”"
+msgstr ""
+
+#. translators: %s: name
+msgid "Open “%s”"
+msgstr ""
+
+#. translators: %s: name
+msgid "Look at “%s”"
+msgstr ""
+
+msgid "Pause"
+msgstr ""
+
+msgid "Carry on"
+msgstr ""
+
+msgid "Stop"
+msgstr ""
+
+msgid "Rename"
+msgstr ""
+
+msgid "Copied. The copy is a draft."
+msgstr ""
+
+msgid "Back to draft, to change it"
+msgstr ""
+
+#. translators: %s: how many people
+msgid "Send to the %s who did not open it"
+msgstr ""
+
+msgid "Its results go away too. The people who received it keep the email, but its links will only open your home page."
+msgstr ""
+
+msgid "Stop this email?"
+msgstr ""
+
+#. translators: 1: how many received it, 2: how many are left
+msgid "%1$s people already have it. The other %2$s will not receive it, and it cannot be started again."
+msgstr ""
+
+#. translators: 1: how many have it, 2: how many were meant to
+msgid "stopped at %1$s of %2$s"
+msgstr ""
+
+#. translators: 1: name of the email, 2: how many people
+msgid "“%1$s” has reached %2$s people."
+msgstr ""
+
+msgid "any minute now"
+msgstr ""
+
+#. translators: %s: how many in all
+msgid "of %s"
+msgstr ""
+
+msgid "Nobody chosen yet"
+msgstr ""
+
+msgid "Delivered"
+msgstr ""
+
+msgid "Opened"
+msgstr ""
+
+msgid "Not opened"
+msgstr ""
+
+msgid "On their way"
+msgstr ""
+
+msgid "Drafts"
+msgstr ""
+
+msgctxt "emails"
+msgid "Sent"
+msgstr ""
+
+msgid "Show more"
+msgstr ""
+
+msgid "Search emails"
+msgstr ""
+
+#. translators: %s: what was searched
+msgid "Nothing matches “%s”."
+msgstr ""
+
+msgid "Nothing here yet."
+msgstr ""
+
+msgid "Your first email is five minutes away"
+msgstr ""
+
+msgid "Choose a design, put your words in it, say who receives it and when. The flowers, the prices and the languages come from your shop."
+msgstr ""
+
+msgid "Choose a design"
+msgstr ""
+
+msgid "Start from an empty page"
+msgstr ""
+
+msgid "Build it block by block"
+msgstr ""
+
+msgid "Add your customers’ addresses from a file"
+msgstr ""
+
+msgid "Last 30 days"
+msgstr ""
+
+msgid "Your garden"
+msgstr ""
+
+msgid "Each flower is an email. The more people open it, the taller it grows; the more it reaches, the wider it blooms."
+msgstr ""
+
+#. translators: 1: name of the email, 2: percentage who opened it, 3: how many people
+msgid "%1$s: opened by %2$s of %3$s people"
+msgstr ""
+
+msgid "On its way, a few at a time."
+msgstr ""
+
+msgid "Paused. Nobody else receives it until you carry on."
+msgstr ""
+
+msgid "It goes faster while this page is open. You can close it: the rest leaves by itself."
+msgstr ""
+
+msgid "none came back"
+msgstr ""
+
+msgid "none yet from this email"
+msgstr ""
+
+msgid "nobody left"
+msgstr ""
+
+msgid "Why some did not arrive"
+msgstr ""
+
+msgid "The mail server gave no reason."
+msgstr ""
+
+msgid "Opens are an estimate: some mailboxes, such as Apple Mail, open every email by themselves, and others hide its pictures. Clicks and orders are exact. An order counts when it follows a click on this email within seven days."
+msgstr ""
+
+msgid "When they opened it"
+msgstr ""
+
+msgid "Nobody has opened it yet. They show here as they do."
+msgstr ""
+
+msgid "As a table"
+msgstr ""
+
+msgid "As a chart"
+msgstr ""
+
+#. translators: 1: percentage, 2: how many clicks
+msgid "%1$s of the clicks (%2$s)"
+msgstr ""
+
+#. translators: 1: time, 2: "Opened", 3: number
+msgid "The busiest moment was %1$s. %2$s: %3$s. Use the arrow keys to read each step."
+msgstr ""
+
+msgid "By language"
+msgstr ""
+
+msgid "Where they clicked"
+msgstr ""
+
+msgid "Who received it"
+msgstr ""
+
+msgid "Download (CSV)"
+msgstr ""
+
+msgid "Did not arrive"
+msgstr ""
+
+msgid "Waiting"
+msgstr ""
+
+msgid "Person"
+msgstr ""
+
+msgid "State"
+msgstr ""
+
+msgctxt "how many times"
+msgid "Opens"
+msgstr ""
+
+msgid "Search a name or an address"
+msgstr ""
+
+msgid "Nobody here."
+msgstr ""
+
+msgid "Each in its own"
+msgstr ""
+
+msgid "Use this design"
+msgstr ""
+
+msgid "It opens in the studio as a draft. Every word, picture and colour can change."
+msgstr ""
+
+msgid "My designs"
+msgstr ""
+
+msgid "Designs you keep from the studio wait here, ready for the next email."
+msgstr ""
+
+msgid "My design"
+msgstr ""
+
+msgid "New design"
+msgstr ""
+
+msgid "Excel, CSV, a phone’s contacts, or a list you paste. Drop the file here."
+msgstr ""
+
+msgid "Choose a file"
+msgstr ""
+
+msgid "Group people the way you write to them: hotels, weddings, companies."
+msgstr ""
+
+#. translators: %s: name of the list
+msgid "Delete the list “%s”?"
+msgstr ""
+
+msgid "The people on it stay in your contacts."
+msgstr ""
+
+msgid "With those selected"
+msgstr ""
+
+msgid "Put on a list"
+msgstr ""
+
+msgid "Take off this list"
+msgstr ""
+
+#. translators: %s: name of the list
+msgid "Now on “%s”."
+msgstr ""
+
+msgid "They receive no more campaigns. Only they can come back, through the sign-up form or the link in an email they received."
+msgstr ""
+
+msgid "They leave your contacts and every list. Someone who has an account or an order stays in your members and customers."
+msgstr ""
+
+msgid "Add a person"
+msgstr ""
+
+msgid "Add only people who agreed to receive your emails."
+msgstr ""
+
+#. translators: %s: how the person agreed
+msgid "How they agreed: %s"
+msgstr ""
+
+#. translators: %s: email address
+msgid "Select %s"
+msgstr ""
+
+msgid "Select all on this page"
+msgstr ""
+
+msgid "Nobody yet. People who sign up on the shop arrive here by themselves; add the ones you already know from a file."
+msgstr ""
+
+msgid "From anywhere"
+msgstr ""
+
+#. translators: %s: number
+msgid "%s click"
+msgid_plural "%s clicks"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number
+msgid "%s did not arrive"
+msgid_plural "%s did not arrive"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "email delivered"
+msgid_plural "emails delivered"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number
+msgid "%s selected"
+msgid_plural "%s selected"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of people
+msgid "Unsubscribe %s person?"
+msgid_plural "Unsubscribe %s people?"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of people
+msgid "Delete %s contact?"
+msgid_plural "Delete %s contacts?"
+msgstr[0] ""
+msgstr[1] ""
+
+msgctxt "an email"
+msgid "Draft"
+msgstr ""
+
+msgctxt "an email"
+msgid "Scheduled"
+msgstr ""
+
+msgctxt "an email"
+msgid "Sending"
+msgstr ""
+
+msgctxt "an email"
+msgid "Paused"
+msgstr ""
+
+msgctxt "an email"
+msgid "Sent"
+msgstr ""
+
+msgctxt "an email"
+msgid "Stopped"
+msgstr ""
+
+msgid "Untitled email"
+msgstr ""
+
+msgid "You have been signed out. Sign in again in another tab, then try once more: nothing you wrote is lost."
+msgstr ""
+
+msgid "It is no longer there: it may have been deleted in another tab."
+msgstr ""
+
+msgid "It could not be saved. Please try again."
+msgstr ""
+
+msgid "This email is scheduled or has already left, so it cannot be changed any more."
+msgstr ""
+
+msgid "It was changed in another tab or by someone else since you opened it."
+msgstr ""
+
+msgid "The app’s page"
+msgstr ""
+
+msgctxt "places to link to"
+msgid "Categories"
+msgstr ""
+
+msgid "Coupons need WooCommerce."
+msgstr ""
+
+msgid "Write the code people will use, for example ROSES10."
+msgstr ""
+
+msgid "You already have a coupon with this code. Choose it from the list, or write another code."
+msgstr ""
+
+msgid "Write how much it takes off."
+msgstr ""
+
+msgid "A percentage goes up to 100."
+msgstr ""
+
+msgid "Made for an email campaign."
+msgstr ""
+
+msgid "No longer exists"
+msgstr ""
+
+msgid "Member"
+msgstr ""
+
+msgctxt "a person"
+msgid "Contact"
+msgstr ""
+
+msgid "Write the address the test goes to."
+msgstr ""
+
+#. translators: 1: email address, 2: what the mail server said
+msgid "The test to %1$s did not leave: %2$s"
+msgstr ""
+
+#. translators: %s: name of the campaign
+msgid "%s (second try)"
+msgstr ""
+
+msgid "It is on its way. Stop it first, then delete it."
+msgstr ""
+
+msgid "Added by hand in Flora Admin."
+msgstr ""
+
+msgid "This is not a complete email address."
+msgstr ""
+
+msgid "This person unsubscribed. Only they can come back, through the sign-up form or the link in an email they received."
+msgstr ""
+
+msgid "Another contact already has this address."
+msgstr ""
+
+msgid "Give the list a name."
+msgstr ""
+
+#. translators: %s: size, such as "8 MB"
+msgid "The file is larger than your server accepts (%s). Split it in two, or keep only the columns you need."
+msgstr ""
+
+msgid "The file did not arrive. Please try again."
+msgstr ""
+
+msgid "Say which column holds the email addresses."
+msgstr ""
+
+msgid "Confirm that these people agreed to receive your emails."
+msgstr ""
+
+#. translators: 1: user name, 2: file name
+msgid "%1$s confirmed that the people in “%2$s” agreed to receive emails."
+msgstr ""
+
+msgid "%s confirmed that these people agreed to receive emails."
+msgstr ""
+
+msgctxt "date"
+msgid "Sent"
+msgstr ""
+
+msgctxt "date"
+msgid "Opened"
+msgstr ""
+
+msgctxt "date"
+msgid "Unsubscribed"
+msgstr ""
+
+msgid "Error"
+msgstr ""
+
+msgid "contacts"
+msgstr ""
+
+msgid "Came from"
+msgstr ""
+
+msgctxt "date"
+msgid "Since"
+msgstr ""
+
+msgid "Lists"
+msgstr ""
+
+msgid "From a file"
+msgstr ""
+
+msgid "Added by hand"
+msgstr ""
+
+msgid "Sign-up form"
+msgstr ""
+
+msgid "Receives emails"
+msgstr ""
+
+msgid "Has not confirmed yet"
+msgstr ""
+
+msgid "Address refused"
+msgstr ""
+
+#. translators: %s: clock time
+msgid "Your mail server asked to slow down. It carries on at %s."
+msgstr ""
+
+msgid "This hour’s limit is reached. It carries on by itself."
+msgstr ""
+
+#. translators: %s: clock time
+msgid "today, %s"
+msgstr ""
+
+#. translators: %s: clock time
+msgid "tomorrow, %s"
+msgstr ""
+
+#. translators: %s: clock time
+msgid "yesterday, %s"
+msgstr ""
+
+msgid "All members"
+msgstr ""
+
+msgid "All customers"
+msgstr ""
+
+msgid "Newsletter sign-ups"
+msgstr ""
+
+#. translators: %s: how many addresses
+msgid "%s address"
+msgid_plural "%s addresses"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "A deleted list"
+msgstr ""
+
+#. translators: %s: name of an earlier email
+msgid "Opened “%s”"
+msgstr ""
+
+#. translators: %s: name of an earlier email
+msgid "Did not open “%s”"
+msgstr ""
+
+#. translators: %s: name of an earlier email
+msgid "Clicked in “%s”"
+msgstr ""
+
+#. translators: %s: coupon code
+msgid "The code %s"
+msgstr ""
+
+#. translators: the price before a discount, in the plain text of an email: "490 MAD (was 590 MAD)"
+msgid "(was %s)"
+msgstr ""
+
+msgid "Write the subject: it is the first thing people see in their inbox."
+msgstr ""
+
+#. translators: %s: language
+msgid "No subject in %s yet: those people see it in the email’s first language."
+msgstr ""
+
+#. translators: %s: language
+msgid "The subject in %s is long. Phones show about 40 characters of it."
+msgstr ""
+
+msgid "Add the line that follows the subject in the inbox. Without it, mailboxes show the first words of the email."
+msgstr ""
+
+msgid "The countdown has a fixed date, and this email repeats: next time it will already have ended."
+msgstr ""
+
+msgid "The countdown will already have ended when the email leaves. Choose a later moment."
+msgstr ""
+
+msgid "The date in the email will already have passed when it leaves."
+msgstr ""
+
+msgid "The email shows a fixed date, and it repeats: change the date before the next time."
+msgstr ""
+
+msgid "Choose which coupon the email gives, or remove that block."
+msgstr ""
+
+#. translators: %s: coupon code
+msgid "The coupon %s no longer exists."
+msgstr ""
+
+#. translators: %s: coupon code
+msgid "The coupon %s will have ended when the email leaves."
+msgstr ""
+
+msgid "The app block stays empty until a store address is set in Flora Admin › App."
+msgstr ""
+
+msgid "There is no review to show yet, so that block stays out of the email."
+msgstr ""
+
+msgid "The email is still empty: add at least one block with something in it."
+msgstr ""
+
+#. translators: %s: language
+msgid "Nothing is written in %s yet: those people read it in the email’s first language."
+msgstr ""
+
+#. translators: %s: how many pictures
+msgid "%s picture has no description. Some mailboxes hide pictures, and people who cannot see them hear it read out."
+msgid_plural "%s pictures have no description. Some mailboxes hide pictures, and people who cannot see them hear it read out."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The email is very long. Gmail cuts emails above 102 KB and hides the rest behind a link: take a few blocks out."
+msgstr ""
+
+msgid "Choose who receives it."
+msgstr ""
+
+msgid "Nobody matches the people you chose. Widen the choice, or add addresses."
+msgstr ""
+
+msgid "Your shop still sends through the web server, and mailboxes often put that in spam. Fill in your SMTP details in Emails › Sending first."
+msgstr ""
+
+msgid "Set the sender’s address in Emails › Sending: a real mailbox of your shop."
+msgstr ""
+
+msgid "This site cannot be opened from outside, so the pictures and links of the email will not work for the people who receive it."
+msgstr ""
+
+msgid "The site’s clock (WP-Cron) has not run for a while, so scheduled emails would wait. Keep this page open while it sends, or set up the clock in Settings."
+msgstr ""
+
+msgid "This code has ended."
+msgstr ""
+
+#. translators: %s: coupon code
+msgid "%s is ready: it comes off by itself once you add flowers."
+msgstr ""
+
+#. translators: %s: smallest basket a coupon works with
+msgid "On baskets from %s."
+msgstr ""
+
+#. translators: %s: last day a coupon works, e.g. "14 February"
+msgid "Until %s."
+msgstr ""
+
+msgctxt "day and month"
+msgid "j F"
+msgstr ""
+
+#. translators: a moment, see https://www.php.net/date — e.g. "Saturday 14 February, 18:00"
+msgctxt "day and time"
+msgid "l j F, H:i"
+msgstr ""
+
+msgid "Read it in your browser"
+msgstr ""
+
+msgctxt "countdown"
+msgid "days"
+msgstr ""
+
+msgctxt "countdown"
+msgid "hours"
+msgstr ""
+
+msgctxt "countdown"
+msgid "minutes"
+msgstr ""
+
+msgctxt "countdown"
+msgid "seconds"
+msgstr ""
+
+msgid "Your code"
+msgstr ""
+
+msgid "Point your phone’s camera here"
+msgstr ""
+
+msgid "Flowers on a stage"
+msgstr ""
+
+msgid "Countdown"
+msgstr ""
+
+msgid "A date"
+msgstr ""
+
+msgid "Handwritten card"
+msgstr ""
+
+msgid "Links in a row"
+msgstr ""
+
+msgid "Line"
+msgstr ""
+
+msgid "Your own HTML"
+msgstr ""
+
+msgid "No email addresses were found in it."
+msgstr ""
+
+msgid "There is nothing in it."
+msgstr ""
+
+msgid "This file could not be read. Save it as Excel (.xlsx) or CSV and try again."
+msgstr ""
+
+msgid "This is an old Excel file (.xls). Open it in Excel or Google Sheets, save it as .xlsx or CSV, and upload that."
+msgstr ""
+
+msgid "This Excel file could not be read. Save it as CSV and try again."
+msgstr ""
+
+msgid "Your server cannot open Excel files. Save it as CSV and upload that."
+msgstr ""
+
+msgid "Light stage"
+msgstr ""
+
+msgid "Citrus"
+msgstr ""
+
+msgid "Morning sky"
+msgstr ""
+
+msgid "White paper"
+msgstr ""
+
+msgctxt "date"
+msgid "Clicked"
+msgstr ""
+
+msgid "This email has already been sent or is on its way."
+msgstr ""
+
+msgid "Choose the day and the time."
+msgstr ""
+
+msgid "That time has already passed. Choose a later one, or send it now."
+msgstr ""
+
+msgid "The email could not start. Try again in a moment."
+msgstr ""
+
+msgid "The email could not be built:"
+msgstr ""
+
+msgid "Nobody matched the audience when it started, so nothing was sent."
+msgstr ""
+
+msgid "Every minute"
+msgstr ""
+
+msgid "The server stopped while this one was leaving. It may have arrived, so it is not sent twice."
+msgstr ""
+
+msgid "Your mail server asked to slow down. It carries on by itself in half an hour."
+msgstr ""
+
+msgid "Paused: five emails in a row could not leave. Check Emails › Sending, then carry on."
+msgstr ""
+
+msgid "The email has no content."
+msgstr ""
+
+msgid "New season"
+msgstr ""
+
+msgid "Open a season with its newest bouquets"
+msgstr ""
+
+msgid "A gift with a code"
+msgstr ""
+
+msgid "A discount on a ticket people can use at once"
+msgstr ""
+
+msgid "The day is near"
+msgstr ""
+
+msgid "Valentine’s, Mother’s Day, Eid: one date, very large"
+msgstr ""
+
+msgid "Last call"
+msgstr ""
+
+msgid "A clock that really runs, down to the last order"
+msgstr ""
+
+msgid "Everyone’s favourites"
+msgstr ""
+
+msgid "Your best sellers, always up to date"
+msgstr ""
+
+msgid "We miss you"
+msgstr ""
+
+msgid "For those who have not ordered for a while"
+msgstr ""
+
+msgid "A first hello to new members"
+msgstr ""
+
+msgid "Just arrived"
+msgstr ""
+
+msgid "Three or six new bouquets on their plinths"
+msgstr ""
+
+msgid "In their words"
+msgstr ""
+
+msgid "A customer’s review tells it better"
+msgstr ""
+
+msgid "Bring people to your iPhone and Android app"
+msgstr ""
+
+msgid "A few personal words, almost no pictures"
+msgstr ""
+
+msgid "A story"
+msgstr ""
+
+msgid "Pictures and text, like a page of a magazine"
+msgstr ""
+
+msgid "Leaving our {letters}?"
+msgstr ""
+
+#. translators: 1: email address, 2: shop name
+msgid "%1$s will no longer receive news and offers from %2$s. Messages about your orders still arrive."
+msgstr ""
+
+msgid "You are {unsubscribed}"
+msgstr ""
+
+#. translators: 1: email address, 2: shop name
+msgid "%1$s no longer receives news and offers from %2$s. Messages about your orders still arrive."
+msgstr ""
+
+msgid "Good to have you {back}"
+msgstr ""
+
+#. translators: 1: email address, 2: shop name
+msgid "Letters from %2$s will find you at %1$s again."
+msgstr ""
+
+msgid "This link is {incomplete}"
+msgstr ""
+
+msgid "Open it again from the email itself. If it still does not work, reply to that email and we will take you off by hand."
+msgstr ""
+
+msgid "Yes, unsubscribe me"
+msgstr ""
+
+msgid "No, keep my letters"
+msgstr ""
+
+msgid "I changed my mind"
+msgstr ""
+
+msgid "Where a line begins"
+msgstr ""
+
+msgid "In the middle"
+msgstr ""
+
+msgid "Where a line ends"
+msgstr ""
+
+msgid "As it is"
+msgstr ""
+
+msgid "Tall"
+msgstr ""
+
+msgid "Taller"
+msgstr ""
+
+msgid "Wide"
+msgstr ""
+
+msgid "Wider"
+msgstr ""
+
+msgid "Very wide"
+msgstr ""
+
+msgid "Where it leads"
+msgstr ""
+
+msgid "Side"
+msgstr ""
+
+msgid "Like its row"
+msgstr ""
+
+msgid "Space under it"
+msgstr ""
+
+msgid "Nowhere"
+msgstr ""
+
+msgid "Capital letters"
+msgstr ""
+
+msgid "Arabic has none and stays as it is."
+msgstr ""
+
+msgid "What it says"
+msgstr ""
+
+msgid "Look"
+msgstr ""
+
+msgid "Filled"
+msgstr ""
+
+msgid "Outlined"
+msgstr ""
+
+msgid "Underlined"
+msgstr ""
+
+msgctxt "a button"
+msgid "Large"
+msgstr ""
+
+msgid "From side to side"
+msgstr ""
+
+msgid "With an arrow"
+msgstr ""
+
+msgid "The flowers"
+msgstr ""
+
+msgid "Halo"
+msgstr ""
+
+msgctxt "a shape"
+msgid "Sun"
+msgstr ""
+
+msgctxt "a shape"
+msgid "Steps"
+msgstr ""
+
+msgid "Orbit"
+msgstr ""
+
+msgid "Format"
+msgstr ""
+
+msgid "Size of the flowers"
+msgstr ""
+
+msgid "Where they stand"
+msgstr ""
+
+msgid "Colour of the stage"
+msgstr ""
+
+msgid "Colour of the petals"
+msgstr ""
+
+msgid "The page of this bouquet"
+msgstr ""
+
+msgid "Rounded corners"
+msgstr ""
+
+msgid "What it shows"
+msgstr ""
+
+msgid "Read aloud to people who cannot see it, and shown where a mailbox hides pictures."
+msgstr ""
+
+msgid "Like the look"
+msgstr ""
+
+msgid "Round"
+msgstr ""
+
+msgid "A few"
+msgstr ""
+
+msgid "Some"
+msgstr ""
+
+msgid "Many"
+msgstr ""
+
+msgid "Which ones"
+msgstr ""
+
+msgid "One category"
+msgstr ""
+
+msgid "I choose"
+msgstr ""
+
+msgid "They are looked up when the email leaves, so names and prices are always right."
+msgstr ""
+
+msgid "Your choice"
+msgstr ""
+
+msgid "Two by two"
+msgstr ""
+
+msgid "Three by three"
+msgstr ""
+
+msgid "Side to side"
+msgstr ""
+
+msgid "One, very large"
+msgstr ""
+
+msgid "Cut out, on a stage"
+msgstr ""
+
+msgid "The photo"
+msgstr ""
+
+msgid "Button under each"
+msgstr ""
+
+msgid "No button"
+msgstr ""
+
+msgid "Above the discount"
+msgstr ""
+
+msgid "Under the discount"
+msgstr ""
+
+msgid "One tap, and the code is already in their basket."
+msgstr ""
+
+msgid "Say its last day"
+msgstr ""
+
+msgid "Colour of the ticket"
+msgstr ""
+
+msgid "It runs until"
+msgstr ""
+
+msgid "The clock is drawn at the moment the email is opened, so it is right each time."
+msgstr ""
+
+msgid "Above the clock"
+msgstr ""
+
+msgid "Colour of the numbers"
+msgstr ""
+
+msgid "Words beside it"
+msgstr ""
+
+msgid "Very large"
+msgstr ""
+
+msgid "Beside the words"
+msgstr ""
+
+msgid "Colour of the number"
+msgstr ""
+
+msgid "Signed"
+msgstr ""
+
+msgid "Colour of the card"
+msgstr ""
+
+msgid "QR code"
+msgstr ""
+
+msgid "Whoever reads on a computer points their phone at it. Phones do not show it."
+msgstr ""
+
+msgid "Fine"
+msgstr ""
+
+msgid "Bold"
+msgstr ""
+
+msgid "Three dots"
+msgstr ""
+
+msgid "Short"
+msgstr ""
+
+msgid "Scripts, forms and styles from elsewhere are taken out: mailboxes refuse them."
+msgstr ""
+
+msgid "Melts into"
+msgstr ""
+
+msgid "Outlook shows the first colour alone."
+msgstr ""
+
+msgid "Picture behind it"
+msgstr ""
+
+msgid "Outlook shows the colour instead: choose one the words can be read on."
+msgstr ""
+
+msgid "From edge to edge"
+msgstr ""
+
+msgid "The colour fills the whole width of the screen."
+msgstr ""
+
+msgid "Above"
+msgstr ""
+
+msgid "Below"
+msgstr ""
+
+msgid "At the sides"
+msgstr ""
+
+msgid "Between the columns"
+msgstr ""
+
+msgid "Everything in it"
+msgstr ""
+
+msgid "The columns meet"
+msgstr ""
+
+msgid "At the top"
+msgstr ""
+
+msgid "At the bottom"
+msgstr ""
+
+msgid "One under the other on phones"
+msgstr ""
+
+msgid "On phones, the last column first"
+msgstr ""
+
+msgid "Not on phones"
+msgstr ""
+
+msgid "Only computers show it."
+msgstr ""
+
+msgid "First link"
+msgstr ""
+
+msgid "Second link"
+msgstr ""
+
+msgid "Third link"
+msgstr ""
+
+msgid "Fourth link"
+msgstr ""
+
+msgid "Your site has no logo yet, so the name of the shop stands here."
+msgstr ""
+
+msgid "Add the addresses of your app first, in Flora Admin › App. Until then nobody sees this block."
+msgstr ""
+
+msgid "Add your social addresses first, in the shop’s settings. Until then nobody sees this block."
+msgstr ""
+
+msgid "For those who know how to write it. Mailboxes each read HTML their own way: send yourself a test."
+msgstr ""
+
+msgid "Openings"
+msgstr ""
+
+msgid "Offers and dates"
+msgstr ""
+
+msgid "Endings"
+msgstr ""
+
+msgid "A very large title"
+msgstr ""
+
+msgid "Flowers in full bloom"
+msgstr ""
+
+msgid "A gift, and the sun"
+msgstr ""
+
+msgid "One strong colour"
+msgstr ""
+
+msgid "A ribbon around it"
+msgstr ""
+
+msgid "Flowers first, then hello"
+msgstr ""
+
+msgid "On the steps"
+msgstr ""
+
+msgid "One date, very large"
+msgstr ""
+
+msgid "A ticket with a code"
+msgstr ""
+
+msgid "A clock that runs"
+msgstr ""
+
+msgid "Your app"
+msgstr ""
+
+msgid "Four new bouquets"
+msgstr ""
+
+msgid "Three favourites"
+msgstr ""
+
+msgid "Four favourites"
+msgstr ""
+
+msgid "Six on their plinths"
+msgstr ""
+
+msgid "Say it, then a button"
+msgstr ""
+
+msgid "Picture and words"
+msgstr ""
+
+msgid "Words and picture"
+msgstr ""
+
+msgid "Three columns"
+msgstr ""
+
+msgid "A handwritten card"
+msgstr ""
+
+msgid "A customer’s words"
+msgstr ""
+
+msgid "A letter"
+msgstr ""
+
+msgid "One last invitation"
+msgstr ""
+
+msgid "Petals to finish"
+msgstr ""
+
+msgid "This email is no longer there"
+msgstr ""
+
+msgid "It may have been deleted. Your other emails are where you left them."
+msgstr ""
+
+msgid "All emails"
+msgstr ""
+
+msgid "Name of the email"
+msgstr ""
+
+msgid "Only you see this name"
+msgstr ""
+
+msgctxt "the work"
+msgid "Saved"
+msgstr ""
+
+msgid "Not saved. Try again"
+msgstr ""
+
+msgid "Undo"
+msgstr ""
+
+msgid "Redo"
+msgstr ""
+
+msgctxt "a step"
+msgid "Design"
+msgstr ""
+
+msgid "People"
+msgstr ""
+
+msgid "Send"
+msgstr ""
+
+msgid "All designs"
+msgstr ""
+
+msgid "More"
+msgstr ""
+
+msgid "Write an email with it"
+msgstr ""
+
+msgid "Keep as one of my designs"
+msgstr ""
+
+msgid "Copy this design"
+msgstr ""
+
+msgid "It waits in your designs, ready for the next email."
+msgstr ""
+
+msgid "Keep"
+msgstr ""
+
+msgid "Kept in your designs."
+msgstr ""
+
+msgid "Duplicate this email"
+msgstr ""
+
+msgid "Dark studio"
+msgstr ""
+
+msgid "Light studio"
+msgstr ""
+
+#. translators: %s: name of the email
+msgid "Delete “%s”?"
+msgstr ""
+
+msgid "This draft goes away for good."
+msgstr ""
+
+#. translators: %s: name of the design
+msgid "Delete the design “%s”?"
+msgstr ""
+
+msgid "Emails already made from it stay as they are."
+msgstr ""
+
+#. translators: %s: day and time
+msgid "It leaves by itself: %s. Until then you can look at it, or take it back to change it."
+msgstr ""
+
+msgid "This email is scheduled. Take it back to draft to change it."
+msgstr ""
+
+msgid "Back to draft"
+msgstr ""
+
+msgid "Screen"
+msgstr ""
+
+msgid "Both"
+msgstr ""
+
+msgid "Add a language"
+msgstr ""
+
+msgid "This email has changed elsewhere"
+msgstr ""
+
+msgid "Another tab, or someone else, has saved it since you opened it. Which one stays?"
+msgstr ""
+
+msgid "Keep mine"
+msgstr ""
+
+msgid "Open the other one"
+msgstr ""
+
+msgid "Changes from last time"
+msgstr ""
+
+msgid "Some of your last changes never reached the shop. This browser kept them. Bring them back?"
+msgstr ""
+
+msgid "Bring them back"
+msgstr ""
+
+msgid "Leave them out"
+msgstr ""
+
+msgid "The email"
+msgstr ""
+
+#. translators: %s: number of the row
+msgid "Row %s"
+msgstr ""
+
+#. translators: %s: widths of its columns, such as "50 / 50"
+msgid "A row of %s"
+msgstr ""
+
+#. translators: %s: number of the column
+msgid "Column %s"
+msgstr ""
+
+msgid "The end of the email"
+msgstr ""
+
+msgid "Add a row here"
+msgstr ""
+
+msgid "What comes first?"
+msgstr ""
+
+msgid "Drag anything onto the page, or begin with one of these."
+msgstr ""
+
+msgid "Choose a ready section"
+msgstr ""
+
+msgid "Drag to move it"
+msgstr ""
+
+#. translators: %s: name of the block
+msgid "Move “%s”: drag it, or use the arrow keys"
+msgstr ""
+
+msgid "Choose its row"
+msgstr ""
+
+msgid "Copied. Paste it here or in another email."
+msgstr ""
+
+msgid "An email this long would be cut off. Take a row out first."
+msgstr ""
+
+msgid "Empty"
+msgstr ""
+
+msgid "now"
+msgstr ""
+
+msgid "Crossed out"
+msgstr ""
+
+msgid "Colour of the words"
+msgstr ""
+
+msgid "Numbered list"
+msgstr ""
+
+msgid "Their name"
+msgstr ""
+
+msgid "Hello, with their first name"
+msgstr ""
+
+msgid "Address of the link"
+msgstr ""
+
+msgid "Remove the link"
+msgstr ""
+
+msgid "Its own colour"
+msgstr ""
+
+msgid "Another colour"
+msgstr ""
+
+msgid "Space above"
+msgstr ""
+
+msgid "Space below"
+msgstr ""
+
+msgid "Width of the columns"
+msgstr ""
+
+msgid "Drop a block here"
+msgstr ""
+
+msgid "Write a title"
+msgstr ""
+
+msgid "Write here"
+msgstr ""
+
+msgid "Nobody sees this block yet"
+msgstr ""
+
+msgid "On its way…"
+msgstr ""
+
+msgid "Choose the bouquets"
+msgstr ""
+
+msgid "Choose a coupon"
+msgstr ""
+
+msgid "Say when it ends"
+msgstr ""
+
+msgid "Choose the day"
+msgstr ""
+
+msgid "Choose a review"
+msgstr ""
+
+msgid "Add the addresses of your app first"
+msgstr ""
+
+msgid "Add your social addresses first"
+msgstr ""
+
+msgid "Write the first link"
+msgstr ""
+
+msgid "Write your HTML"
+msgstr ""
+
+msgid "Choose the flowers"
+msgstr ""
+
+msgid "Blocks"
+msgstr ""
+
+msgid "Layers"
+msgstr ""
+
+msgid "From your shop"
+msgstr ""
+
+msgid "Space and more"
+msgstr ""
+
+msgid "Drag one into the email, or click it: it goes after what is chosen."
+msgstr ""
+
+msgid "A ready section"
+msgstr ""
+
+msgid "Ready sections"
+msgstr ""
+
+#. translators: %s: name of the section
+msgid "Add “%s”"
+msgstr ""
+
+msgctxt "typefaces"
+msgid "Letters"
+msgstr ""
+
+msgid "Back to the look’s own"
+msgstr ""
+
+msgid "Take the colours of a bouquet"
+msgstr ""
+
+msgid "Whose colours?"
+msgstr ""
+
+#. translators: %s: name of the bouquet
+msgid "The email now wears the colours of %s."
+msgstr ""
+
+msgid "Accent words"
+msgstr ""
+
+msgid "Slanted"
+msgstr ""
+
+msgctxt "weight of letters"
+msgid "Light"
+msgstr ""
+
+msgid "Coloured"
+msgstr ""
+
+msgid "The words of a title marked with the flower."
+msgstr ""
+
+msgid "Cards and pictures"
+msgstr ""
+
+msgid "No colour"
+msgstr ""
+
+msgid "Chosen by the look"
+msgstr ""
+
+msgid "Around the email"
+msgstr ""
+
+msgid "Tint"
+msgstr ""
+
+msgid "Main colour"
+msgstr ""
+
+msgid "Words on buttons"
+msgstr ""
+
+msgid "Nothing yet. Add a section or a block."
+msgstr ""
+
+msgid "Click anything in the email to change it. Here is what belongs to the whole of it."
+msgstr ""
+
+msgid "In the inbox"
+msgstr ""
+
+msgid "Six to nine words. {first_name} puts their name in it."
+msgstr ""
+
+msgid "No subject yet"
+msgstr ""
+
+msgid "The line after it"
+msgstr ""
+
+msgid "Most inboxes show it beside the subject."
+msgstr ""
+
+msgid "A reason to open it"
+msgstr ""
+
+#. translators: %s: email address
+msgid "It leaves from %s."
+msgstr ""
+
+msgid "Each person receives it in their own language. A text you leave empty shows the first language that has one."
+msgstr ""
+
+msgid "An email needs one language at least."
+msgstr ""
+
+msgid "Falling petals"
+msgstr ""
+
+msgid "Petals drift over the flowers in Apple Mail and Samsung Mail. Other mailboxes show the picture, still."
+msgstr ""
+
+msgid "Its place"
+msgstr ""
+
+msgid "Ground"
+msgstr ""
+
+msgid "Space"
+msgstr ""
+
+msgid "A last word"
+msgstr ""
+
+msgid "Opening hours, a phone number, a thank you."
+msgstr ""
+
+msgid "You have not added any social address yet."
+msgstr ""
+
+msgid "Always there"
+msgstr ""
+
+msgid "Your name and address, why they receive it, and the link to unsubscribe. The law asks for them, and mailboxes trust emails that have them."
+msgstr ""
+
+msgid "Change these words"
+msgstr ""
+
+msgid "From the shop"
+msgstr ""
+
+msgid "Where should it lead?"
+msgstr ""
+
+msgid "Search bouquets, categories and pages"
+msgstr ""
+
+msgid "Search bouquets"
+msgstr ""
+
+msgid "Search coupons"
+msgstr ""
+
+msgid "Which flowers?"
+msgstr ""
+
+msgid "Which bouquets?"
+msgstr ""
+
+msgid "Which coupon?"
+msgstr ""
+
+msgid "Whose words?"
+msgstr ""
+
+msgid "Another picture"
+msgstr ""
+
+msgid "Change the bouquets"
+msgstr ""
+
+msgid "Your best flowers"
+msgstr ""
+
+msgid "Chosen by themselves"
+msgstr ""
+
+msgid "No bouquet found with a picture that can be cut out."
+msgstr ""
+
+msgid "No coupon that still works. Make a new one."
+msgstr ""
+
+msgid "No reviews yet. Customers’ words appear here once you publish them."
+msgstr ""
+
+msgid "sold out"
+msgstr ""
+
+msgid "Take it out"
+msgstr ""
+
+msgid "In a day"
+msgstr ""
+
+msgid "In 3 days"
+msgstr ""
+
+msgid "In a week"
+msgstr ""
+
+msgid "New coupon"
+msgstr ""
+
+msgid "Short, and easy to type on a phone."
+msgstr ""
+
+msgid "What it gives"
+msgstr ""
+
+msgid "A percentage"
+msgstr ""
+
+msgid "An amount"
+msgstr ""
+
+msgid "How much"
+msgstr ""
+
+msgid "Last day"
+msgstr ""
+
+msgid "From an order of"
+msgstr ""
+
+msgid "Once for each customer"
+msgstr ""
+
+msgid "Make it"
+msgstr ""
+
+#. translators: %s: coupon code
+msgid "The coupon %s works from now on."
+msgstr ""
+
+msgid "no longer works"
+msgstr ""
+
+msgid "not found in your shop"
+msgstr ""
+
+msgid "Your name stands where each person’s own will be. Links lead nowhere here."
+msgstr ""
+
+msgid "Send yourself a test"
+msgstr ""
+
+msgid "It arrives exactly as it will for everyone. Open it on your phone too."
+msgstr ""
+
+msgid "Up to five addresses, with a comma between them."
+msgstr ""
+
+msgid "In"
+msgstr ""
+
+msgid "Send the test"
+msgstr ""
+
+#. translators: %s: email addresses
+msgid "On its way to %s. If it does not come, look in the spam folder."
+msgstr ""
+
+msgid "Open the sending settings"
+msgstr ""
+
+msgid "Keyboard shortcuts"
+msgstr ""
+
+msgid "Save now"
+msgstr ""
+
+msgid "Write in what is chosen"
+msgstr ""
+
+msgid "Out of the text, then to its row"
+msgstr ""
+
+msgid "The block before or after"
+msgstr ""
+
+msgid "Move it up or down"
+msgstr ""
+
+msgid "Cut"
+msgstr ""
+
+msgid "Paste, in another email too"
+msgstr ""
+
+msgid "Hold Shift with the arrow keys on a slider to go ten by ten. Double-click it to go back."
+msgstr ""
+
+msgid "Who receives it?"
+msgstr ""
+
+msgid "Choose as many as you like. Someone who is in several receives it once, and whoever unsubscribed never does."
+msgstr ""
+
+msgid "Members"
+msgstr ""
+
+msgid "Have an account in the shop"
+msgstr ""
+
+msgid "Customers"
+msgstr ""
+
+msgid "Have ordered, with or without an account"
+msgstr ""
+
+msgid "Sign-ups"
+msgstr ""
+
+msgid "Asked for your news in a form or a popup"
+msgstr ""
+
+msgid "All contacts"
+msgstr ""
+
+msgid "Everyone in People, from files too"
+msgstr ""
+
+msgid "One person, or a few"
+msgstr ""
+
+msgid "Write a name to find someone, or an address."
+msgstr ""
+
+msgid "Name or address"
+msgstr ""
+
+#. translators: %s: name or address
+msgid "Take %s off"
+msgstr ""
+
+msgid "Your lists"
+msgstr ""
+
+msgid "Addresses from a file, or groups you made in People."
+msgstr ""
+
+msgid "Add a file of addresses"
+msgstr ""
+
+msgid "Excel, CSV, contacts, or pasted"
+msgstr ""
+
+msgid "From an earlier email"
+msgstr ""
+
+msgid "Write again to those who did not open it, or to those it interested."
+msgstr ""
+
+msgid "Which email"
+msgstr ""
+
+msgid "Opened it"
+msgstr ""
+
+msgid "Did not open it"
+msgstr ""
+
+msgid "Clicked"
+msgstr ""
+
+msgid "Among them, only…"
+msgstr ""
+
+msgid "By their orders"
+msgstr ""
+
+msgid "Have ordered"
+msgstr ""
+
+msgid "Have ordered more than once"
+msgstr ""
+
+msgid "Have never ordered"
+msgstr ""
+
+msgid "Have ordered lately"
+msgstr ""
+
+msgid "Have not ordered for a while"
+msgstr ""
+
+msgid "In the last"
+msgstr ""
+
+msgid "Not in the last"
+msgstr ""
+
+msgid "Who read"
+msgstr ""
+
+msgid "Give people a rest"
+msgstr ""
+
+msgid "Leaves out whoever has just received another of your emails."
+msgstr ""
+
+#. translators: %s: language
+msgid "in %s"
+msgstr ""
+
+#. translators: %s: time, such as "about 2 hours"
+msgid "All of it takes %s"
+msgstr ""
+
+msgid "On to sending"
+msgstr ""
+
+msgid "Ready to leave?"
+msgstr ""
+
+msgid "Say when, and let the shop look it over once more."
+msgstr ""
+
+msgid "It leaves as soon as you say so"
+msgstr ""
+
+msgid "Later"
+msgstr ""
+
+msgid "Choose the day and the hour"
+msgstr ""
+
+#. translators: %s: time zone, such as "Africa/Casablanca"
+msgid "The shop’s own time (%s)."
+msgstr ""
+
+msgid "Tonight"
+msgstr ""
+
+#. translators: %s: hour, such as "10:00"
+msgid "Tomorrow, %s"
+msgstr ""
+
+#. translators: %s: name of an occasion
+msgid "Three days before %s"
+msgstr ""
+
+msgid "Again"
+msgstr ""
+
+msgid "Once"
+msgstr ""
+
+msgid "Every week"
+msgstr ""
+
+msgid "Every month"
+msgstr ""
+
+msgid "Each time, bouquets and prices are looked up afresh, and new people receive it too."
+msgstr ""
+
+msgid "Before it leaves"
+msgstr ""
+
+msgid "Look again"
+msgstr ""
+
+msgid "Everything is in order"
+msgstr ""
+
+msgid "Words, links, pictures, people and sending: all looked over."
+msgstr ""
+
+msgid "Fix it"
+msgstr ""
+
+msgid "Choose people"
+msgstr ""
+
+msgid "Send yourself a test first"
+msgstr ""
+
+msgid "What you see on your own phone is what they will see."
+msgstr ""
+
+msgctxt "a button"
+msgid "Schedule"
+msgstr ""
+
+msgid "Once it has left, it cannot be called back."
+msgstr ""
+
+msgid "Yes, send it"
+msgstr ""
+
+msgid "Not yet"
+msgstr ""
+
+msgid "You can watch it leave, pause it, and see who opens it."
+msgstr ""
+
+msgid "It is waiting for its hour"
+msgstr ""
+
+#. translators: 1: day and time, 2: how many people, such as "340 people"
+msgid "It leaves by itself: %1$s, to %2$s. Until then you can still take it back."
+msgstr ""
+
+msgid "Another email"
+msgstr ""
+
+#. translators: %s: number
+msgid "%s person"
+msgid_plural "%s people"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: the number itself stands above it
+msgid "person receives it"
+msgid_plural "people receive it"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number
+msgid "and %s more"
+msgid_plural "and %s more"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of people
+msgid "%s left out by your choices"
+msgid_plural "%s left out by your choices"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of people
+msgid "%s is resting"
+msgid_plural "%s are resting"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of people
+msgid "%s unsubscribed and stays out"
+msgid_plural "%s unsubscribed and stay out"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of addresses
+msgid "%s address no longer exists"
+msgid_plural "%s addresses no longer exist"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of addresses
+msgid "%s address is not complete"
+msgid_plural "%s addresses are not complete"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of people
+msgid "Send to %s person"
+msgid_plural "Send to %s people"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of people
+msgid "Schedule for %s person"
+msgid_plural "Schedule for %s people"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of people
+msgid "Send it to %s person now?"
+msgid_plural "Send it to %s people now?"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Corner card"
+msgstr ""
+
+msgid "Your ad or your own photo; portrait works best. Without one, your flowers stand there."
+msgstr ""
+
+msgid "Photo for phones"
+msgstr ""
+
+msgid "Optional, taller than wide. Empty: the same picture."
+msgstr ""
+
+msgid "Without a photo"
+msgstr ""
+
+msgid "Your flowers"
+msgstr ""
+
+msgid "Words only"
+msgstr ""
+
+msgid "Which flowers"
+msgstr ""
+
+msgid "Empty: your best seller."
+msgstr ""
+
+msgid "Words in {braces} stand out. For a picture ad this is what screen readers say."
+msgstr ""
+
+msgid "Choose the picture of your ad."
+msgstr ""
+
+msgid "It shows once the app has a store link: Flora Admin › App."
+msgstr ""
+
+msgid "Seasonal letter"
+msgstr ""
+
+msgid "Code for a first order"
+msgstr ""
+
+msgid "Today’s picks"
+msgstr ""
+
+msgid "Occasion announcement"
+msgstr ""
+
+msgid "Get the app"
+msgstr ""
+
+msgid "Ready popups"
+msgstr ""
+
+msgid "Finished popups in English, French and Arabic. They arrive switched off: change the words, the picture and when they open, then switch on the ones you want."
+msgstr ""
+
+#. translators: %s: number of popups
+msgid "Add %s ready popup"
+msgid_plural "Add %s ready popups"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of popups
+msgid "%s ready popup added. It is switched off until you switch it on."
+msgid_plural "%s ready popups added. They are switched off until you switch them on."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Picture ad"
+msgstr ""
+
+msgid "Your finished artwork; the whole picture is the link."
+msgstr ""
+
+msgid "The app on a phone, with its store buttons."
+msgstr ""
+
+msgid "Campaign (test)"
+msgstr ""
+
+msgctxt "a line"
+msgid "Bold"
+msgstr ""
+
+msgctxt "a step"
+msgid "People"
+msgstr ""
+
+msgctxt "a step"
+msgid "Send"
+msgstr ""
+
+msgctxt "after a number"
+msgid "days"
+msgstr ""
+
+msgctxt "a short label"
+msgid "Opened"
+msgstr ""
+
+msgctxt "a short label"
+msgid "Clicked"
+msgstr ""
+
+msgctxt "one person"
+msgid "Delivered"
+msgstr ""
+
+msgctxt "one person"
+msgid "Opened"
+msgstr ""
+
+msgctxt "one person"
+msgid "Clicked"
+msgstr ""
+
+msgctxt "one person"
+msgid "Unsubscribed"
+msgstr ""
+
+msgctxt "several people"
+msgid "Unsubscribed"
+msgstr ""
+
+msgctxt "one person"
+msgid "Did not arrive"
+msgstr ""
+
+msgctxt "before noon"
+msgid "am"
+msgstr ""
+
+msgctxt "after noon"
+msgid "pm"
+msgstr ""
+
+msgctxt "before noon"
+msgid "AM"
+msgstr ""
+
+msgctxt "after noon"
+msgid "PM"
+msgstr ""
+
+#. translators: %s: number
+msgid "%s year"
+msgid_plural "%s years"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number
+msgid "%s month"
+msgid_plural "%s months"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number
+msgid "%s week"
+msgid_plural "%s weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number
+msgid "%s hour"
+msgid_plural "%s hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number
+msgid "%s minute"
+msgid_plural "%s minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number
+msgid "%s second"
+msgid_plural "%s seconds"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Size"
+msgstr ""
+
+msgid "Small"
+msgstr ""
+
+msgid "Picture"
+msgstr ""
+
+msgid "Arrangement"
+msgstr ""
+
+msgid "Pictures"
+msgstr ""
+
+msgid "HTML"
+msgstr ""
+
+msgid "Row"
+msgstr ""
+
+msgid "Choose a picture"
+msgstr ""
+
+msgid "Lines"
+msgstr ""
+
+msgid "You must be logged in to checkout."
+msgstr ""
+
+msgctxt "an email"
+msgid "From"
+msgstr ""
+
+msgctxt "a key"
+msgid "Shift"
+msgstr ""
+
+msgctxt "a key"
+msgid "Enter"
+msgstr ""
+
+msgctxt "a key"
+msgid "Esc"
+msgstr ""
+
+msgctxt "a key"
+msgid "Delete"
+msgstr ""
+
+msgctxt "seconds"
+msgid "s"
+msgstr ""
+
+msgctxt "kind of popup"
+msgid "Type"
+msgstr ""
+
+msgctxt "kind of redirect"
+msgid "Type"
+msgstr ""
+
+msgid "No dates set"
+msgstr ""
+
+msgid "Switch them on when you like"
+msgstr ""
+
+msgid "copy “Open with” from beside the save button, and give it to any button or link as an attribute."
+msgstr ""
+
+msgctxt "how much falls"
+msgid "Light"
+msgstr ""
+
+msgctxt "how much falls"
+msgid "Medium"
+msgstr ""
+
+msgctxt "a customer’s order"
+msgid "Order"
+msgstr ""
+
+msgctxt "visitors"
+msgid "Signed in"
+msgstr ""
+
+msgctxt "the words of a section"
+msgid "Story"
+msgstr ""
+
+msgctxt "a gift"
+msgid "Free"
+msgstr ""
+
+msgctxt "search engines"
+msgid "Index"
+msgstr ""
+
+msgctxt "motion"
+msgid "Full"
+msgstr ""
+
+msgctxt "a popup, an offer"
+msgid "Off"
 msgstr ""

@@ -669,15 +669,15 @@ function yf_cmp_privacy_export( $email ) {
 					'value' => $r->name,
 				),
 				array(
-					'name'  => __( 'Sent', 'yalla-flora' ),
+					'name'  => _x( 'Sent', 'date', 'yalla-flora' ),
 					'value' => $r->sent_at . ' UTC',
 				),
 				array(
-					'name'  => __( 'Opened', 'yalla-flora' ),
+					'name'  => _x( 'Opened', 'date', 'yalla-flora' ),
 					'value' => $r->opened_at ? $r->opened_at . ' UTC' : '–',
 				),
 				array(
-					'name'  => __( 'Clicked', 'yalla-flora' ),
+					'name'  => _x( 'Clicked', 'date', 'yalla-flora' ),
 					'value' => $r->clicked_at ? $r->clicked_at . ' UTC' : '–',
 				),
 			),

@@ -12,6 +12,9 @@
  --opens:#b3264f;--clicks:#2a6fc9;
  --p1:#e2587f;--p2:#f4a3ba;--p3:#f0b440;--stem:#4c9a6c;--leaf:#5fae80;
 }
+/* a name somebody gave runs its own way and stands where the page's words stand */
+:where(.yl-root .ym-own){text-align:left}
+:where(.yl-root[dir=rtl] .ym-own){text-align:right}
 .ym-hide{position:absolute!important;inline-size:1px!important;block-size:1px!important;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
 
 /* ------------------------------------------------------------ live previews */

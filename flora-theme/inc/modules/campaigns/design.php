@@ -430,6 +430,17 @@ function yf_cmp_line( $s, $max = 300 ) {
 }
 
 /**
+ * French puts a space before ? ! : ; and inside « »: one that never breaks the
+ * line, so that the mark does not fall alone onto the next one.
+ *
+ * @param string $t French words.
+ * @return string
+ */
+function yf_cmp_french( $t ) {
+	return (string) preg_replace( array( '/ ([?!:;»])/u', '/« /u' ), array( "\xC2\xA0$1", "«\xC2\xA0" ), $t );
+}
+
+/**
  * Cleans a value against its field.
  *
  * @param array $f Field: type, default, limits.
@@ -448,6 +459,7 @@ function yf_cmp_field_clean( array $f, $v ) {
 			foreach ( array_keys( yf_all_langs() ) as $l ) {
 				$t = is_array( $v ) ? ( $v[ $l ] ?? '' ) : '';
 				$t = 'rich' === $type ? yf_cmp_rich( $t ) : yf_cmp_line( $t );
+				$t = 'fr' === $l ? yf_cmp_french( $t ) : $t;
 				if ( '' !== $t ) {
 					$out[ $l ] = $t;
 				}

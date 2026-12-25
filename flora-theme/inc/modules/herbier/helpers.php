@@ -485,11 +485,11 @@ function yf_hb_load_translations( $domain, $mofile ) {
 	$locale = basename( (string) $mofile, '.mo' );
 	$locale = (string) preg_replace( '/^yalla-flora-/', '', $locale );
 	$file   = YF_DIR . 'languages/herbier-' . $locale . '.mo';
-	if ( false !== strpos( (string) $mofile, 'herbier-' ) || ! is_readable( $file ) ) {
+	if ( preg_match( '/^(herbier|ruban)-/', $locale ) || ! is_readable( $file ) ) {
 		return;
 	}
 	$busy = true;
-	load_textdomain( 'yalla-flora', $file );
+	yf_load_template_words( 'herbier', $file, (string) $mofile );
 	$busy = false;
 }
 add_action( 'load_textdomain', 'yf_hb_load_translations', 10, 2 );

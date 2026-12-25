@@ -381,7 +381,7 @@ function yf_layout_nl_links() {
 				$code = 'confirmed';
 			} else {
 				if ( function_exists( 'yf_mail_unsub_url' ) ) { // The page that asks first: mail scanners open every link.
-					wp_safe_redirect( yf_url( yf_mail_unsub_url( $row->email ), $row->lang ) );
+					wp_safe_redirect( yf_mail_unsub_url( $row->email, $row->lang ) );
 					exit;
 				}
 				$wpdb->update( $table, array( 'status' => 'unsubscribed', 'updated_at' => $now ), array( 'id' => (int) $row->id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery

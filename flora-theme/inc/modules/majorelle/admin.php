@@ -105,7 +105,7 @@ function yf_mj_admin_tabs() {
 						'label'   => __( 'Motion', 'yalla-flora' ),
 						'desc'    => __( 'Calm keeps reveals and hovers and drops parallax, flights and the liquid slides. Visitors who ask their device for less motion always get the still version.', 'yalla-flora' ),
 						'options' => array(
-							'full' => __( 'Full', 'yalla-flora' ),
+							'full' => _x( 'Full', 'motion', 'yalla-flora' ),
 							'calm' => __( 'Calm', 'yalla-flora' ),
 							'off'  => __( 'Off', 'yalla-flora' ),
 						),

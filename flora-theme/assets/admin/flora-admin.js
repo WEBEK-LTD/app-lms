@@ -15,6 +15,10 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
   }
 
+  // On a phone the tabs slide sideways: the open one comes into view.
+  var openTab = root.querySelector('.yl-tabs a.on');
+  if (openTab && openTab.parentNode.scrollWidth > openTab.parentNode.clientWidth) openTab.scrollIntoView({ block: 'nearest', inline: 'center' });
+
   // Light or dark, remembered in this browser while the saved setting stays the same.
   var base = root.dataset.ylTheme || 'dark', pick = base;
   try { var s = JSON.parse(localStorage.getItem('yf-admin-theme') || 'null'); if (s && s.base === base) pick = s.theme; } catch (e) {}

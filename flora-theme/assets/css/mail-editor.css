@@ -242,7 +242,7 @@
 .ys-bar[dir=rtl] .ys-grip{padding:0 5px 0 11px}
 .ys-grip:hover{background:var(--brand-soft)}.ys-grip:active{cursor:grabbing}
 .ys-grip .yl-ic{color:var(--mut)}
-.ys-grip b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ys-grip b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.7}
 .ys-bar .ys-grip+.ys-tool{margin-inline-start:4px}
 .ys-gap{flex:none;align-self:stretch;inline-size:1px;margin:6px 4px;background:var(--line)}
 .ys-pull{z-index:3;display:grid;place-items:end center;pointer-events:auto;touch-action:none;cursor:ns-resize;outline:0}
@@ -648,7 +648,7 @@
  .ys-who{min-block-size:72px}
  .ys-keys{grid-template-columns:minmax(0,1fr)}
  .ys-moment .ys-line{flex-wrap:wrap}.yl-root .ys-moment .yl-field{flex:1 1 130px}
- .ys-check{flex-wrap:wrap}.ys-check>.yl-btn{margin-inline-start:auto}
+ .ys-check,.ys-tryout{flex-wrap:wrap}.yl-root .ys-check p,.yl-root .ys-tryout p{flex:1 1 70%}.ys-check>.yl-btn,.ys-tryout>.yl-btn{margin-inline-start:auto}
  .ys-check.is-fine{flex-wrap:nowrap}
  .ys-top-z>.ys-tool[aria-haspopup]{margin-inline-start:0}
  .yl-root .ys-title p{font-size:15px}

@@ -228,7 +228,7 @@ function yf_cmp_unsub_page( $state, $email, $self, $still = false ) {
 	$faces = '';
 	$files = yf_cmp_font_files();
 	foreach ( yf_cmp_faces( $s ) as $x ) {
-		$faces .= "@font-face{font-family:'" . $x[0] . "';font-style:" . $x[3] . ';font-weight:' . $x[2] . ';' . ( '' !== $x[4] ? 'font-stretch:' . $x[4] . ';' : '' ) . 'font-display:swap;src:url(' . esc_url( yf_asset( $files[ $x[1] ] ) ) . ") format('woff2')}";
+		$faces .= yf_cmp_face_css( $x, esc_url( yf_asset( $files[ $x[1] ] ) ) );
 	}
 	$em    = 'italic' === $s['he'] ? 'font-style:italic' : ( 'light' === $s['he'] ? 'font-weight:' . (int) $s['hh'] : 'color:' . $on['big'] );
 	$pic   = esc_url( yf_asset( 'mail/petals.png' ) );
@@ -268,7 +268,7 @@ body{margin:0;min-height:100vh;overflow-x:hidden;color:<?php echo $on['ink']; ?>
 h1{margin:0 0 .34em;font:<?php echo (int) $s['hw']; ?> clamp(<?php echo (int) ( 58 * $s['hk'] / 100 ); ?>px,<?php echo number_format( 7.6 * $s['hk'] / 100, 2, '.', '' ); ?>vw,<?php echo (int) ( 128 * $s['hk'] / 100 ); ?>px)/<?php echo number_format( max( $s['rtl'] ? 118 : 94, (int) $s['hl'] - 4 ) / 100, 2, '.', '' ); ?> <?php echo $s['hf']; ?>;<?php echo $s['hs'] ? 'font-stretch:' . (int) $s['hs'] . '%;' : ''; ?>letter-spacing:<?php echo number_format( $s['ht'] / 100, 2, '.', '' ); ?>em;text-wrap:balance}
 em{font-style:normal;<?php echo $em; ?>}
 p{margin:0 0 34px;max-width:27em;color:<?php echo $on['ink2']; ?>}
-bdi{color:<?php echo $on['ink']; ?>;overflow-wrap:anywhere}
+bdi{color:<?php echo $on['ink']; ?>;display:inline-block;max-width:100%;overflow-wrap:anywhere}
 .do{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin:0}
 button,.go{display:inline-flex;align-items:center;min-height:58px;padding:10px 32px;border:0;border-radius:<?php echo (int) $s['br']; ?>px;background:<?php echo $s['btn']; ?>;color:<?php echo $s['btnt']; ?>;font:<?php echo (int) $s['tb']; ?> 17px/1.2 <?php echo $s['tf']; ?>;text-decoration:none;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 button:hover,.go:hover{transform:translateY(-3px)}

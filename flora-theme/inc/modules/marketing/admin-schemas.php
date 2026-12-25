@@ -375,7 +375,7 @@ function yf_mk_schema( $type, $kind = '' ) {
 					'title'  => __( 'Content', 'yalla-flora' ),
 					'fields' => array(
 						array( 'key' => 'title', 'type' => 'text', 'label' => __( 'Internal name', 'yalla-flora' ), 'desc' => __( 'Only you see it.', 'yalla-flora' ) ),
-						array( 'key' => 'type', 'type' => 'select', 'label' => __( 'Type', 'yalla-flora' ), 'options' => $types, 'default' => 'promo' ),
+						array( 'key' => 'type', 'type' => 'select', 'label' => _x( 'Type', 'kind of popup', 'yalla-flora' ), 'options' => $types, 'default' => 'promo' ),
 						array( 'key' => 'layout', 'type' => 'look', 'label' => __( 'Layout', 'yalla-flora' ), 'options' => $layouts, 'default' => 'modal' ),
 						array( 'key' => 'image', 'type' => 'image', 'label' => __( 'Photo', 'yalla-flora' ), 'desc' => __( 'Your ad or your own photo; portrait works best. Without one, your flowers stand there.', 'yalla-flora' ), 'show' => array( 'type', array( 'ad', 'promo', 'coupon', 'newsletter', 'announcement', 'exit_cart' ) ) ),
 						array( 'key' => 'image_m', 'type' => 'image', 'label' => __( 'Photo for phones', 'yalla-flora' ), 'desc' => __( 'Optional, taller than wide. Empty: the same picture.', 'yalla-flora' ), 'show' => array( 'type', array( 'ad' ) ) ),
@@ -407,11 +407,11 @@ function yf_mk_schema( $type, $kind = '' ) {
 					'title'  => __( 'When it opens', 'yalla-flora' ),
 					'fields' => array(
 						array( 'key' => 'trigger', 'type' => 'select', 'label' => __( 'Opens', 'yalla-flora' ), 'options' => array( 'delay' => __( 'After a few seconds', 'yalla-flora' ), 'scroll' => __( 'After scrolling down', 'yalla-flora' ), 'exit' => __( 'When leaving (computers)', 'yalla-flora' ), 'cart' => __( 'After adding to the basket', 'yalla-flora' ), 'click' => __( 'On a click only', 'yalla-flora' ) ), 'default' => 'delay' ),
-						array( 'key' => 'delay', 'type' => 'number', 'min' => 0, 'max' => 600, 'label' => __( 'Seconds', 'yalla-flora' ), 'unit' => 's', 'default' => 6, 'show' => array( 'trigger', array( 'delay' ) ) ),
+						array( 'key' => 'delay', 'type' => 'number', 'min' => 0, 'max' => 600, 'label' => __( 'Seconds', 'yalla-flora' ), 'unit' => _x( 's', 'seconds', 'yalla-flora' ), 'default' => 6, 'show' => array( 'trigger', array( 'delay' ) ) ),
 						array( 'key' => 'scroll', 'type' => 'number', 'min' => 5, 'max' => 100, 'label' => __( 'Down the page', 'yalla-flora' ), 'unit' => '%', 'default' => 40, 'show' => array( 'trigger', array( 'scroll' ) ) ),
 						array( 'key' => 'frequency', 'type' => 'seg', 'label' => __( 'How often', 'yalla-flora' ), 'options' => array( 'every' => __( 'Every visit', 'yalla-flora' ), 'session' => __( 'Once a visit', 'yalla-flora' ), 'days' => __( 'Every few days', 'yalla-flora' ), 'closed' => __( 'Until closed', 'yalla-flora' ) ), 'default' => 'session' ),
 						array( 'key' => 'days', 'type' => 'number', 'min' => 1, 'max' => 365, 'label' => __( 'Days between', 'yalla-flora' ), 'unit' => __( 'days', 'yalla-flora' ), 'default' => 7, 'show' => array( 'frequency', array( 'days' ) ) ),
-						array( 'type' => 'note', 'label' => __( 'Any link can open it:', 'yalla-flora' ), 'desc' => __( 'give a button or link the attribute data-yf-popup="ID" (the ID is on the right).', 'yalla-flora' ) ),
+						array( 'type' => 'note', 'label' => __( 'Any link can open it:', 'yalla-flora' ), 'desc' => __( 'copy “Open with” from beside the save button, and give it to any button or link as an attribute.', 'yalla-flora' ) ),
 					),
 				),
 				array(
@@ -421,7 +421,7 @@ function yf_mk_schema( $type, $kind = '' ) {
 						array( 'key' => 'page_ids', 'type' => 'posts', 'source' => 'page', 'label' => __( 'Chosen pages', 'yalla-flora' ), 'max' => 20 ),
 						array( 'key' => 'devices', 'type' => 'multi', 'label' => __( 'Devices', 'yalla-flora' ), 'options' => array( 'desktop' => __( 'Computers', 'yalla-flora' ), 'tablet' => __( 'Tablets', 'yalla-flora' ), 'mobile' => __( 'Phones', 'yalla-flora' ) ), 'default' => array( 'desktop', 'tablet', 'mobile' ) ),
 						array( 'key' => 'langs', 'type' => 'multi', 'label' => __( 'Languages', 'yalla-flora' ), 'desc' => __( 'None ticked: every language.', 'yalla-flora' ), 'options' => $langs ),
-						array( 'key' => 'auth', 'type' => 'seg', 'label' => __( 'Accounts', 'yalla-flora' ), 'options' => array( 'any' => __( 'Everyone', 'yalla-flora' ), 'out' => __( 'Signed out', 'yalla-flora' ), 'in' => __( 'Signed in', 'yalla-flora' ) ), 'default' => 'any' ),
+						array( 'key' => 'auth', 'type' => 'seg', 'label' => __( 'Accounts', 'yalla-flora' ), 'options' => array( 'any' => __( 'Everyone', 'yalla-flora' ), 'out' => __( 'Signed out', 'yalla-flora' ), 'in' => _x( 'Signed in', 'visitors', 'yalla-flora' ) ), 'default' => 'any' ),
 						array( 'key' => 'visitor', 'type' => 'seg', 'label' => __( 'Visitors', 'yalla-flora' ), 'options' => array( 'any' => __( 'Everyone', 'yalla-flora' ), 'new' => __( 'First visit', 'yalla-flora' ), 'returning' => __( 'Returning', 'yalla-flora' ) ), 'default' => 'any' ),
 						array( 'key' => 'cart_min', 'type' => 'money', 'min' => 0, 'label' => __( 'Basket from', 'yalla-flora' ), 'desc' => __( '0 for any.', 'yalla-flora' ) ),
 						array( 'key' => 'cart_max', 'type' => 'money', 'min' => 0, 'label' => __( 'Basket up to', 'yalla-flora' ), 'desc' => __( '0 for any.', 'yalla-flora' ) ),

@@ -271,9 +271,20 @@ function yf_restore_lang() {
 /* ------------------------------------------------------------ dates */
 
 /**
+ * The language words are written in right now: the visitor's on the shop, the
+ * reader's own in the admin, and the one yf_switch_lang() chose in between.
+ * yf_lang() alone does not tell: in the admin it stays the shop's main language.
+ *
+ * @return string Two letters.
+ */
+function yf_i18n_reads() {
+	return yf_i18n_scope() || yf_i18n_switched() ? yf_lang() : substr( (string) determine_locale(), 0, 2 );
+}
+
+/**
  * Month and weekday names in the theme's own translations.
  *
- * @return array{F:string[],M:string[],l:string[],D:string[]}
+ * @return array{F:string[],M:string[],l:string[],D:string[],a:string[],A:string[]}
  */
 function yf_i18n_date_names() {
 	return array(
@@ -281,16 +292,19 @@ function yf_i18n_date_names() {
 		'M' => array( __( 'Jan', 'yalla-flora' ), __( 'Feb', 'yalla-flora' ), __( 'Mar', 'yalla-flora' ), __( 'Apr', 'yalla-flora' ), __( 'May', 'yalla-flora' ), __( 'Jun', 'yalla-flora' ), __( 'Jul', 'yalla-flora' ), __( 'Aug', 'yalla-flora' ), __( 'Sep', 'yalla-flora' ), __( 'Oct', 'yalla-flora' ), __( 'Nov', 'yalla-flora' ), __( 'Dec', 'yalla-flora' ) ),
 		'l' => array( __( 'Sunday', 'yalla-flora' ), __( 'Monday', 'yalla-flora' ), __( 'Tuesday', 'yalla-flora' ), __( 'Wednesday', 'yalla-flora' ), __( 'Thursday', 'yalla-flora' ), __( 'Friday', 'yalla-flora' ), __( 'Saturday', 'yalla-flora' ) ),
 		'D' => array( __( 'Sun', 'yalla-flora' ), __( 'Mon', 'yalla-flora' ), __( 'Tue', 'yalla-flora' ), __( 'Wed', 'yalla-flora' ), __( 'Thu', 'yalla-flora' ), __( 'Fri', 'yalla-flora' ), __( 'Sat', 'yalla-flora' ) ),
+		'a' => array( _x( 'am', 'before noon', 'yalla-flora' ), _x( 'pm', 'after noon', 'yalla-flora' ) ),
+		'A' => array( _x( 'AM', 'before noon', 'yalla-flora' ), _x( 'PM', 'after noon', 'yalla-flora' ) ),
 	);
 }
 
 /**
- * Dates in the page's language without WordPress's language packs: when
- * the visitor reads French or Arabic and WordPress itself has no
+ * Dates in the reader's language without WordPress's language packs: when
+ * a visitor or an admin reads French or Arabic and WordPress itself has no
  * translation of its month names, every wp_date() / date_i18n() (delivery
- * day, receipts, account, emails) spells months and weekdays with the
- * theme's translations. With a language pack installed WordPress's own
- * names are kept.
+ * day, receipts, account, emails) spells months, weekdays and the halves of
+ * the day with the theme's translations. With a language pack installed
+ * WordPress's own names are kept. French reads the hours up to 24 and has
+ * a "1er" of the month.
  *
  * @param string            $date   Formatted date.
  * @param string            $format Format.
@@ -300,7 +314,11 @@ function yf_i18n_date_names() {
  */
 function yf_i18n_wp_date( $date, $format, $ts, $tz ) {
 	static $busy = false;
-	if ( $busy || 'en' === yf_lang() || ! preg_match( '/(?<!\\\\)[FMlD]/', (string) $format ) ) {
+	if ( $busy || ! preg_match( '/(?<!\\\\)[FMlDaA]/', (string) $format ) ) {
+		return $date;
+	}
+	$lang = yf_i18n_reads();
+	if ( 'fr' !== $lang && 'ar' !== $lang ) {
 		return $date;
 	}
 	// "December 11, 2026" is English word order: French and Arabic put the day
@@ -316,7 +334,25 @@ function yf_i18n_wp_date( $date, $format, $ts, $tz ) {
 		'M jS'    => 'j M',
 		'M j'     => 'j M',
 	);
+	if ( 'fr' === $lang ) {
+		$order += array(
+			'g:i a' => 'H:i',
+			'g:i A' => 'H:i',
+			'h:i a' => 'H:i',
+			'h:i A' => 'H:i',
+			'g:ia'  => 'H:i',
+			'g:iA'  => 'H:i',
+		);
+	}
 	$format = strtr( (string) $format, $order );
+	try {
+		$dt = ( new DateTimeImmutable( '@' . (int) $ts ) )->setTimezone( $tz instanceof DateTimeZone ? $tz : wp_timezone() );
+	} catch ( Exception $e ) {
+		return $date;
+	}
+	if ( 'fr' === $lang && '1' === $dt->format( 'j' ) ) {
+		$format = (string) preg_replace( '/(?<!\\\\)j(?= [FM])/', 'j\\\\e\\\\r', $format ); // Le 1er janvier.
+	}
 	if ( 'January' !== __( 'January' ) ) { // phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- WordPress's own string: is its language pack loaded?
 		$busy = true;
 		$date = wp_date( $format, (int) $ts, $tz instanceof DateTimeZone ? $tz : null );
@@ -324,11 +360,6 @@ function yf_i18n_wp_date( $date, $format, $ts, $tz ) {
 		return $date;
 	}
 	$names = yf_i18n_date_names();
-	try {
-		$dt = ( new DateTimeImmutable( '@' . (int) $ts ) )->setTimezone( $tz instanceof DateTimeZone ? $tz : wp_timezone() );
-	} catch ( Exception $e ) {
-		return $date;
-	}
 	$out = '';
 	$len = strlen( (string) $format );
 	for ( $i = 0; $i < $len; $i++ ) {
@@ -341,6 +372,8 @@ function yf_i18n_wp_date( $date, $format, $ts, $tz ) {
 			$out .= addcslashes( $names[ $c ][ (int) $dt->format( 'n' ) - 1 ], '\\A..Za..z' );
 		} elseif ( 'l' === $c || 'D' === $c ) {
 			$out .= addcslashes( $names[ $c ][ (int) $dt->format( 'w' ) ], '\\A..Za..z' );
+		} elseif ( 'a' === $c || 'A' === $c ) {
+			$out .= addcslashes( $names[ $c ][ (int) $dt->format( 'G' ) < 12 ? 0 : 1 ], '\\A..Za..z' );
 		} else {
 			$out .= $c;
 		}
@@ -351,6 +384,59 @@ function yf_i18n_wp_date( $date, $format, $ts, $tz ) {
 	return $date;
 }
 add_filter( 'wp_date', 'yf_i18n_wp_date', 10, 4 );
+
+/**
+ * "5 minutes", "2 days": how long, in the reader's language, where WordPress
+ * has no language pack of its own to say it.
+ *
+ * @param string $since What WordPress says.
+ * @param int    $diff  Seconds.
+ * @return string
+ */
+function yf_i18n_time_diff( $since, $diff ) {
+	$lang = yf_i18n_reads();
+	if ( ( 'fr' !== $lang && 'ar' !== $lang ) || 'January' !== __( 'January' ) ) { // phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- WordPress's own string: is its language pack loaded?
+		return $since;
+	}
+	$diff = max( 1, (int) $diff );
+	foreach ( array( YEAR_IN_SECONDS, MONTH_IN_SECONDS, WEEK_IN_SECONDS, DAY_IN_SECONDS, HOUR_IN_SECONDS, MINUTE_IN_SECONDS, 1 ) as $i => $unit ) {
+		if ( $diff >= $unit ) {
+			break;
+		}
+	}
+	$n = max( 1, (int) round( $diff / $unit ) );
+	switch ( $i ) {
+		case 0:
+			/* translators: %s: number */
+			$says = _n( '%s year', '%s years', $n, 'yalla-flora' );
+			break;
+		case 1:
+			/* translators: %s: number */
+			$says = _n( '%s month', '%s months', $n, 'yalla-flora' );
+			break;
+		case 2:
+			/* translators: %s: number */
+			$says = _n( '%s week', '%s weeks', $n, 'yalla-flora' );
+			break;
+		case 3:
+			/* translators: %s: number */
+			$says = _n( '%s day', '%s days', $n, 'yalla-flora' );
+			break;
+		case 4:
+			/* translators: %s: number */
+			$says = _n( '%s hour', '%s hours', $n, 'yalla-flora' );
+			break;
+		case 5:
+			/* translators: %s: number */
+			$says = _n( '%s minute', '%s minutes', $n, 'yalla-flora' );
+			break;
+		default:
+			/* translators: %s: number */
+			$says = _n( '%s second', '%s seconds', $n, 'yalla-flora' );
+	}
+	return sprintf( $says, $n );
+}
+add_filter( 'human_time_diff', 'yf_i18n_time_diff', 10, 2 );
 
 /* ------------------------------------------------ WooCommerce's own words */
 

@@ -504,7 +504,7 @@ function yf_cmp_find_links( $q ) {
 		}
 	}
 	foreach ( yf_cmp_find_cats( $q ) as $c ) {
-		$add( __( 'Categories', 'yalla-flora' ), $c['name'], $c['url'] );
+		$add( _x( 'Categories', 'places to link to', 'yalla-flora' ), $c['name'], $c['url'] );
 	}
 	foreach ( '' !== $q ? yf_cmp_find_products( $q ) : array() as $p ) {
 		$add( __( 'Bouquets', 'yalla-flora' ), $p['name'], get_permalink( $p['id'] ), $p['img'] );
@@ -709,7 +709,7 @@ function yf_cmp_do_who( array $in ) {
 			'per' => 8,
 		)
 	)['rows'] as $r ) {
-		$put( $r['email'], $r['first'], $r['last'], __( 'Contact', 'yalla-flora' ) );
+		$put( $r['email'], $r['first'], $r['last'], _x( 'Contact', 'a person', 'yalla-flora' ) );
 	}
 	// What begins with the letters written comes before what only holds them.
 	$low  = mb_strtolower( $q );
@@ -1269,7 +1269,7 @@ function yf_cmp_export() {
 		}
 		$show = isset( $_GET['show'] ) ? sanitize_key( wp_unslash( $_GET['show'] ) ) : 'all';
 		$out  = yf_cmp_csv_start( $c['name'] );
-		yf_cmp_csv( $out, array( __( 'Email', 'yalla-flora' ), __( 'Name', 'yalla-flora' ), __( 'Language', 'yalla-flora' ), __( 'Sent', 'yalla-flora' ), __( 'Opened', 'yalla-flora' ), __( 'Clicks', 'yalla-flora' ), __( 'Unsubscribed', 'yalla-flora' ), __( 'Error', 'yalla-flora' ) ) );
+		yf_cmp_csv( $out, array( __( 'Email', 'yalla-flora' ), __( 'Name', 'yalla-flora' ), __( 'Language', 'yalla-flora' ), _x( 'Sent', 'date', 'yalla-flora' ), _x( 'Opened', 'date', 'yalla-flora' ), __( 'Clicks', 'yalla-flora' ), _x( 'Unsubscribed', 'date', 'yalla-flora' ), __( 'Error', 'yalla-flora' ) ) );
 		for ( $page = 1; ; $page++ ) {
 			$got = yf_cmp_report_people( $id, $show, '', $page, 1000 );
 			foreach ( $got['rows'] as $r ) {
@@ -1282,7 +1282,7 @@ function yf_cmp_export() {
 		exit;
 	}
 	$out = yf_cmp_csv_start( __( 'contacts', 'yalla-flora' ) . '-' . wp_date( 'Y-m-d' ) );
-	yf_cmp_csv( $out, array( __( 'Email', 'yalla-flora' ), __( 'First name', 'yalla-flora' ), __( 'Last name', 'yalla-flora' ), __( 'Language', 'yalla-flora' ), __( 'Status', 'yalla-flora' ), __( 'From', 'yalla-flora' ), __( 'Since', 'yalla-flora' ), __( 'Lists', 'yalla-flora' ) ) );
+	yf_cmp_csv( $out, array( __( 'Email', 'yalla-flora' ), __( 'First name', 'yalla-flora' ), __( 'Last name', 'yalla-flora' ), __( 'Language', 'yalla-flora' ), __( 'Status', 'yalla-flora' ), __( 'Came from', 'yalla-flora' ), _x( 'Since', 'date', 'yalla-flora' ), __( 'Lists', 'yalla-flora' ) ) );
 	$args = array(
 		'show' => isset( $_GET['show'] ) ? sanitize_key( wp_unslash( $_GET['show'] ) ) : '',
 		'list' => isset( $_GET['list'] ) ? absint( $_GET['list'] ) : 0,

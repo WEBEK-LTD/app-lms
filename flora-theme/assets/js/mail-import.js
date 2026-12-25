@@ -148,7 +148,7 @@
 				}))
 			]);
 			K.add(K.empty(body), [steps(2), err ? h('div', { cls: 'yl-alert b', role: 'alert' }, [icon('triangle-alert', 17), h('span', { text: err })]) : null,
-				h('p', { cls: 'yc-imp-say' }, [h('b', { text: file ? file.name : t('pasted') }), ' · ', got.more ? t('rows_over', num(got.n)) : tn('rows_in', got.n)]),
+				h('p', { cls: 'yc-imp-say' }, [h('b', { dir: 'auto', text: file ? file.name : t('pasted') }), ' · ', got.more ? t('rows_over', num(got.n)) : tn('rows_in', got.n)]),
 				h('p', { cls: 'yl-mut', text: t('cols_text') }), h('div', { cls: 'yl-tbl-wrap' }, [table]),
 				K.toggle({ label: t('has_head'), value: head, go: function (v) {
 					head = v;

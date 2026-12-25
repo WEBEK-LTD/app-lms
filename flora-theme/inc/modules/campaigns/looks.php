@@ -9,6 +9,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// Arabic letters and the spaces between them, for unicode-range.
+const YF_CMP_ARABIC = 'U+20,U+A0,U+600-6FF,U+750-77F,U+8A0-8FF,U+200C-200F,U+2010-2011,U+FB50-FDFF,U+FE70-FEFF';
+
 /**
  * The looks.
  *
@@ -241,6 +244,7 @@ function yf_cmp_shop_look() {
  *   track   Letter spacing of a heading, in hundredths of an em.
  *   lh      Line height of a heading, in percent.
  *   ar      The Arabic face that goes with it.
+ *   only    the signs its files are for (they hold a stray Latin letter).
  *   files   file key, weight, style, stretch for @font-face.
  *
  * @return array<string,array>
@@ -397,6 +401,7 @@ function yf_cmp_fonts() {
 			'w'     => 300,
 			'b'     => 600,
 			'lh'    => 128,
+			'only'  => YF_CMP_ARABIC,
 			'files' => array( array( 'readex', '160 700', 'normal', '' ) ),
 		),
 		'alexandria' => array(
@@ -409,6 +414,7 @@ function yf_cmp_fonts() {
 			'w'     => 400,
 			'b'     => 700,
 			'lh'    => 132,
+			'only'  => YF_CMP_ARABIC,
 			'files' => array( array( 'alexandria', '400', 'normal', '' ), array( 'alexandria-b', '700', 'normal', '' ) ),
 		),
 		'almarai'    => array(
@@ -421,6 +427,7 @@ function yf_cmp_fonts() {
 			'w'     => 400,
 			'b'     => 800,
 			'lh'    => 132,
+			'only'  => YF_CMP_ARABIC,
 			'files' => array( array( 'almarai', '400', 'normal', '' ), array( 'almarai-b', '800', 'normal', '' ) ),
 		),
 		'plex'       => array(
@@ -433,6 +440,7 @@ function yf_cmp_fonts() {
 			'w'     => 400,
 			'b'     => 600,
 			'lh'    => 134,
+			'only'  => YF_CMP_ARABIC,
 			'files' => array( array( 'plex', '400', 'normal', '' ), array( 'plex-b', '600', 'normal', '' ) ),
 		),
 		'arabic'     => array(
@@ -576,20 +584,31 @@ function yf_cmp_color( $v, array $s, $else = '' ) {
  * The files of a style's faces, each once, with the family they belong to.
  *
  * @param array $s Style.
- * @return array[] family, file key, weight, style, stretch.
+ * @return array[] family, file key, weight, style, stretch, signs.
  */
 function yf_cmp_faces( array $s ) {
-	$out  = array();
-	$name = array();
+	$out = array();
+	$of  = array();
 	foreach ( yf_cmp_fonts() as $f ) {
 		foreach ( $f['files'] as $x ) {
-			$name[ $x[0] ] = $f['name'];
+			$of[ $x[0] ] = $f;
 		}
 	}
 	foreach ( $s['faces'] as $x ) {
-		$out[ $x[0] ] = array_merge( array( $name[ $x[0] ] ), $x );
+		$out[ $x[0] ] = array_merge( array( $of[ $x[0] ]['name'] ), $x, array( $of[ $x[0] ]['only'] ?? '' ) );
 	}
 	return array_values( $out );
+}
+
+/**
+ * The style rule of a face.
+ *
+ * @param array  $x   From yf_cmp_faces().
+ * @param string $url Where its file is.
+ * @return string CSS.
+ */
+function yf_cmp_face_css( array $x, $url ) {
+	return "@font-face{font-family:'" . $x[0] . "';font-style:" . $x[3] . ';font-weight:' . $x[2] . ';' . ( '' !== $x[4] ? 'font-stretch:' . $x[4] . ';' : '' ) . 'font-display:swap;src:url(' . $url . ") format('woff2')" . ( '' !== $x[5] ? ';unicode-range:' . $x[5] : '' ) . '}';
 }
 
 /**

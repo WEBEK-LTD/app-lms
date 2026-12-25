@@ -216,7 +216,7 @@ function yf_mk_when( $status, array $item ) {
 			if ( $start || $end ) {
 				return trim( ( $start ? yf_marketing_date( $start ) : __( 'Now', 'yalla-flora' ) ) . ' → ' . ( $end ? yf_marketing_date( $end ) : __( 'no end', 'yalla-flora' ) ) );
 			}
-			return __( 'Switched off', 'yalla-flora' );
+			return __( 'No dates set', 'yalla-flora' );
 	}
 }
 
@@ -270,7 +270,7 @@ function yf_mk_list_screen( $type ) {
 			'live'      => __( 'Running now', 'yalla-flora' ),
 			'scheduled' => __( 'Waiting for their start', 'yalla-flora' ),
 			'ended'     => __( 'Past their end', 'yalla-flora' ),
-			'off'       => __( 'Switched off', 'yalla-flora' ),
+			'off'       => __( 'Switch them on when you like', 'yalla-flora' ),
 		);
 		foreach ( $counts as $k => $n ) :
 			?>
@@ -316,14 +316,14 @@ function yf_mk_list_screen( $type ) {
 					<?php endforeach; ?>
 					<?php if ( $sum['meter'] ) : ?>
 						<?php $pct = $sum['meter'][1] ? min( 100, round( 100 * $sum['meter'][0] / $sum['meter'][1] ) ) : 0; ?>
-						<span class="yf-mk-card__meter" role="img" aria-label="<?php echo esc_attr( $pct . '%' ); ?>"><span style="inline-size:<?php echo esc_attr( (string) $pct ); ?>%"></span></span>
+						<span class="yf-mk-card__meter" role="img" aria-label="<?php echo esc_attr( yf_percent( $pct ) ); ?>"><span style="inline-size:<?php echo esc_attr( (string) $pct ); ?>%"></span></span>
 					<?php endif; ?>
 					<?php if ( ! empty( $sum['stats'] ) ) : ?>
 						<dl class="yf-mk-card__stats">
 							<div><dt><?php esc_html_e( 'Views', 'yalla-flora' ); ?></dt><dd><?php echo esc_html( yf_num( $sum['stats']['views'] ) ); ?></dd></div>
 							<div><dt><?php esc_html_e( 'Clicks', 'yalla-flora' ); ?></dt><dd><?php echo esc_html( yf_num( $sum['stats']['clicks'] ) ); ?></dd></div>
 							<div><dt><?php esc_html_e( 'Conversions', 'yalla-flora' ); ?></dt><dd><?php echo esc_html( yf_num( $sum['stats']['conversions'] ) ); ?></dd></div>
-							<div><dt><?php esc_html_e( 'Rate', 'yalla-flora' ); ?></dt><dd><?php echo esc_html( $sum['stats']['views'] ? yf_num( 100 * $sum['stats']['conversions'] / $sum['stats']['views'], 1 ) . '%' : '—' ); ?></dd></div>
+							<div><dt><?php esc_html_e( 'Rate', 'yalla-flora' ); ?></dt><dd><?php echo esc_html( $sum['stats']['views'] ? yf_percent( 100 * $sum['stats']['conversions'] / $sum['stats']['views'], 1 ) : '—' ); ?></dd></div>
 						</dl>
 					<?php endif; ?>
 					<p class="yf-mk-card__when"><?php yf_ui_e_icon( 'calendar-days', 15 ); ?><span><?php echo esc_html( yf_mk_when( $status, $item ) ); ?></span></p>
@@ -523,14 +523,14 @@ function yf_mk_edit_screen( $type, $id, $kind ) {
 							<div><dt><?php esc_html_e( 'ID', 'yalla-flora' ); ?></dt><dd><code><?php echo esc_html( $id ); ?></code></dd></div>
 						<?php endif; ?>
 						<?php if ( 'flash' === $type && ! $is_new ) : ?>
-							<div><dt><?php esc_html_e( 'Shortcode', 'yalla-flora' ); ?></dt><dd><code class="yf-mk-copy" data-mk-copy tabindex="0" role="button" title="<?php esc_attr_e( 'Copy', 'yalla-flora' ); ?>">[yf_flash_sale id="<?php echo esc_html( $id ); ?>"]</code></dd></div>
+							<div><dt><?php esc_html_e( 'Shortcode', 'yalla-flora' ); ?></dt><dd><code class="yf-mk-copy" dir="ltr" data-mk-copy tabindex="0" role="button" title="<?php esc_attr_e( 'Copy', 'yalla-flora' ); ?>">[yf_flash_sale id="<?php echo esc_html( $id ); ?>"]</code></dd></div>
 							<div><dt><?php esc_html_e( 'Sold at this price', 'yalla-flora' ); ?></dt><dd><?php echo esc_html( yf_num( yf_flash_sold( $id ) ) . ( $item['limit'] ? ' / ' . yf_num( $item['limit'] ) : '' ) ); ?></dd></div>
 						<?php endif; ?>
 						<?php if ( 'popups' === $type && ! $is_new ) : ?>
-							<div><dt><?php esc_html_e( 'Open with', 'yalla-flora' ); ?></dt><dd><code class="yf-mk-copy" data-mk-copy tabindex="0" role="button" title="<?php esc_attr_e( 'Copy', 'yalla-flora' ); ?>">data-yf-popup="<?php echo esc_html( $id ); ?>"</code></dd></div>
+							<div><dt><?php esc_html_e( 'Open with', 'yalla-flora' ); ?></dt><dd><code class="yf-mk-copy" dir="ltr" data-mk-copy tabindex="0" role="button" title="<?php esc_attr_e( 'Copy', 'yalla-flora' ); ?>">data-yf-popup="<?php echo esc_html( $id ); ?>"</code></dd></div>
 						<?php endif; ?>
 						<?php if ( 'offers' === $type && ! $is_new ) : ?>
-							<div><dt><?php esc_html_e( 'Banner shortcode', 'yalla-flora' ); ?></dt><dd><code class="yf-mk-copy" data-mk-copy tabindex="0" role="button" title="<?php esc_attr_e( 'Copy', 'yalla-flora' ); ?>">[yf_offer_banner id="<?php echo esc_html( $id ); ?>"]</code></dd></div>
+							<div><dt><?php esc_html_e( 'Banner shortcode', 'yalla-flora' ); ?></dt><dd><code class="yf-mk-copy" dir="ltr" data-mk-copy tabindex="0" role="button" title="<?php esc_attr_e( 'Copy', 'yalla-flora' ); ?>">[yf_offer_banner id="<?php echo esc_html( $id ); ?>"]</code></dd></div>
 						<?php endif; ?>
 						<?php if ( ! empty( $item['updated'] ) ) : ?>
 							<div><dt><?php esc_html_e( 'Last saved', 'yalla-flora' ); ?></dt><dd><?php echo esc_html( yf_marketing_date( (int) $item['updated'] ) ); ?></dd></div>

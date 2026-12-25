@@ -47,17 +47,19 @@ function yf_mail_is_unsub( $email ) {
  * Unsubscribe link for an address.
  *
  * @param string $email Email.
+ * @param string $lang  Language the page opens in ('' = the one links are built in).
  * @return string
  */
-function yf_mail_unsub_url( $email ) {
+function yf_mail_unsub_url( $email, $lang = '' ) {
 	$email = strtolower( trim( (string) $email ) );
-	return add_query_arg(
+	$url   = add_query_arg(
 		array(
 			'yf-unsub' => rawurlencode( $email ),
 			'k'        => yf_mail_unsub_key( $email ),
 		),
 		home_url( '/' )
 	);
+	return '' !== (string) $lang && function_exists( 'yf_url' ) ? yf_url( $url, $lang ) : $url;
 }
 
 /**
@@ -229,7 +231,7 @@ function yf_mail_cart_reminders() {
 					array(
 						'customer_name' => $r->first_name,
 						'link'          => add_query_arg( 'yf-cart', $r->token, function_exists( 'yf_url' ) ? yf_url( home_url( '/' ), $r->lang ) : home_url( '/' ) ),
-						'unsubscribe'   => yf_mail_unsub_url( $r->email ),
+						'unsubscribe'   => yf_mail_unsub_url( $r->email, $r->lang ),
 					),
 					$r->lang
 				);

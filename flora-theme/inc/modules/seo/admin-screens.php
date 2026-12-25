@@ -106,8 +106,8 @@ function yf_seo_redirect_modal() {
 					<input class="yl-field mono" name="target" dir="ltr" placeholder="/fr/roses/" aria-label="<?php esc_attr_e( 'New address', 'yalla-flora' ); ?>">
 				</div>
 				<div class="yl-f">
-					<div class="lb"><b><?php esc_html_e( 'Type', 'yalla-flora' ); ?></b></div>
-					<select class="yl-field" name="code" aria-label="<?php esc_attr_e( 'Type', 'yalla-flora' ); ?>">
+					<div class="lb"><b><?php echo esc_html_x( 'Type', 'kind of redirect', 'yalla-flora' ); ?></b></div>
+					<select class="yl-field" name="code" aria-label="<?php echo esc_attr_x( 'Type', 'kind of redirect', 'yalla-flora' ); ?>">
 						<?php foreach ( yf_seo_redirect_codes() as $c => $l ) : ?>
 							<option value="<?php echo (int) $c; ?>"><?php echo esc_html( $l ); ?></option>
 						<?php endforeach; ?>
@@ -181,7 +181,7 @@ function yf_seo_screen_redirects() {
 					<thead><tr>
 						<th><?php esc_html_e( 'Old address', 'yalla-flora' ); ?></th>
 						<th><?php esc_html_e( 'New address', 'yalla-flora' ); ?></th>
-						<th><?php esc_html_e( 'Type', 'yalla-flora' ); ?></th>
+						<th><?php echo esc_html_x( 'Type', 'kind of redirect', 'yalla-flora' ); ?></th>
 						<th class="r"><?php esc_html_e( 'Hits', 'yalla-flora' ); ?></th>
 						<th><?php esc_html_e( 'Last hit', 'yalla-flora' ); ?></th>
 						<th></th>

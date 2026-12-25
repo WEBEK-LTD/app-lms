@@ -114,7 +114,7 @@ function yf_admin_dashboard() {
 					<p class="yl-mut"><?php esc_html_e( 'Nothing booked yet.', 'yalla-flora' ); ?></p>
 				<?php else : ?>
 					<div class="yl-tbl-wrap"><table class="yl-tbl">
-						<thead><tr><th><?php esc_html_e( 'Order', 'yalla-flora' ); ?></th><th><?php esc_html_e( 'Time', 'yalla-flora' ); ?></th><th><?php esc_html_e( 'Recipient', 'yalla-flora' ); ?></th><th><?php esc_html_e( 'Area', 'yalla-flora' ); ?></th></tr></thead>
+						<thead><tr><th><?php echo esc_html_x( 'Order', 'a customer’s order', 'yalla-flora' ); ?></th><th><?php esc_html_e( 'Time', 'yalla-flora' ); ?></th><th><?php esc_html_e( 'Recipient', 'yalla-flora' ); ?></th><th><?php esc_html_e( 'Area', 'yalla-flora' ); ?></th></tr></thead>
 						<tbody>
 						<?php
 						foreach ( $block[1] as $o ) :

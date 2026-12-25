@@ -405,7 +405,7 @@ function yf_mail_review_request( $order_id ) {
 	}
 	$vars                = yf_mail_order_vars( $order );
 	$vars['link']        = $link;
-	$vars['unsubscribe'] = yf_mail_unsub_url( $to );
+	$vars['unsubscribe'] = yf_mail_unsub_url( $to, $lang );
 	if ( yf_mail( $to, 'review_request', $vars, $lang ) ) {
 		$order->update_meta_data( '_yf_review_sent', time() );
 		$order->save();

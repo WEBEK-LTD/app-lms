@@ -124,7 +124,7 @@
 		}
 		Object.keys(C.kit.fonts).forEach(function (f) {
 			C.kit.fonts[f].files.forEach(function (x) {
-				css += "@font-face{font-family:'" + C.kit.fonts[f].name + "';font-style:" + x[2] + ';font-weight:' + x[1] + ';' + (x[3] ? 'font-stretch:' + x[3] + ';' : '') + 'font-display:swap;src:url(' + K.data.base.root + '/?yf-font=' + x[0] + ") format('woff2')}";
+				css += Y.face([C.kit.fonts[f].name].concat(x, C.kit.fonts[f].only || ''), K.data.base.root + '/?yf-font=' + x[0]);
 			});
 		});
 		document.head.appendChild(h('style', { id: 'ys-faces', text: css }));
@@ -427,7 +427,7 @@
 	}
 
 	function productRow(x) {
-		return [x.img ? h('img', { src: K.safeUrl(x.img), alt: '', loading: 'lazy' }) : h('span', { cls: 'ys-noimg' }, [icon('flower', 22)]), h('span', { cls: 'yl-grow' }, [h('b', { text: x.name }), h('small', { text: (x.price || '') + (x.off ? ' · ' + t('sold_out') : '') })])];
+		return [x.img ? h('img', { src: K.safeUrl(x.img), alt: '', loading: 'lazy' }) : h('span', { cls: 'ys-noimg' }, [icon('flower', 22)]), h('span', { cls: 'yl-grow' }, [h('b', { own: x.name }), h('small', { text: (x.price || '') + (x.off ? ' · ' + t('sold_out') : '') })])];
 	}
 
 	function product(o) {
@@ -709,11 +709,11 @@
 
 	function review(o) {
 		function row(x) {
-			return [h('span', { cls: 'yl-grow' }, [h('b', { text: x.by + (x.city ? ' · ' + x.city : '') }), h('small', { cls: 'ys-stars', text: '★★★★★'.slice(0, x.stars) }), h('small', { text: x.text })])];
+			return [h('span', { cls: 'yl-grow' }, [h('b', { own: x.by + (x.city ? ' · ' + x.city : '') }), h('small', { cls: 'ys-stars', text: '★★★★★'.slice(0, x.stars) }), h('small', { own: x.text })])];
 		}
 		var me = chosen({ label: o.label, hint: o.hint, show: function () {
-			var id = o.get(), x = id ? K.data.get['r|' + id] : null;
-			return [x && x.ok ? h('button', { type: 'button', cls: 'ys-pickme', onclick: ask }, row({ by: x.by, city: x.city, stars: x.stars, text: S.say(x.t, C.lang) || x.t[Object.keys(x.t)[0]] || '' })) : K.button({ icon: 'star', text: t('choose_review'), cls: 'yl-btn wide', go: ask })];
+			var id = o.get(), x = id ? K.data.get['r|' + id] : null, l = x && x.ok ? (x.t[C.lang] !== undefined ? C.lang : Object.keys(x.t)[0]) : '';
+			return [x && x.ok ? h('button', { type: 'button', cls: 'ys-pickme', onclick: ask }, row({ by: x.by[l], city: x.city[l], stars: x.stars[l], text: x.t[l] })) : K.button({ icon: 'star', text: t('choose_review'), cls: 'yl-btn wide', go: ask })];
 		} });
 		function ask() {
 			K.pick({ what: 'reviews', title: t('which_review'), none: t('no_reviews'), picked: [o.get()], row: row, go: function (r) {

@@ -51,11 +51,25 @@
 		}
 	}
 
+	/** 52 → "52%", and "52 %" for who reads French. */
+	function hundredth(n, digits) {
+		try {
+			return new Intl.NumberFormat(C.locale + '-u-nu-latn', { style: 'percent', maximumFractionDigits: digits || 0 }).format(n / 100);
+		} catch (e) {
+			return num(n, digits) + '%';
+		}
+	}
+
 	function percent(part, all, digits) {
-		return all ? num(100 * part / all, digits === undefined ? (100 * part / all < 10 ? 1 : 0) : digits) + '%' : '–';
+		return all ? hundredth(100 * part / all, digits === undefined ? (100 * part / all < 10 ? 1 : 0) : digits) : '–';
 	}
 
 	/* -------------------------------------------------------- the document */
+
+	/** "E-mail" is one word: in French it must not break at its hyphen. */
+	function whole(x) {
+		return C.locale.slice(0, 2) === 'fr' ? String(x).replace(/\b(e)-(mail)/gi, '$1\u2011$2') : x;
+	}
 
 	function h(tag, attrs, kids) {
 		var e = document.createElement(tag);
@@ -65,9 +79,13 @@
 				return;
 			}
 			if (k === 'text') {
+				e.textContent = whole(v);
+			} else if (k === 'own') { // A name somebody gave: it runs its own way, whatever the page's.
 				e.textContent = v;
+				e.dir = 'auto';
+				e.classList.add('ym-own');
 			} else if (k === 'cls') {
-				e.className = v;
+				e.className = (e.className ? e.className + ' ' : '') + v;
 			} else if (k === 'vars') {
 				Object.keys(v).forEach(function (x) {
 					e.style.setProperty(x, v[x]);
@@ -606,7 +624,7 @@
 	/** Asks for a name. */
 	function askName(o) {
 		return new Promise(function (done) {
-			var got = null, input = h('input', { type: 'text', cls: 'yl-field', value: o.value || '', maxlength: 180, 'aria-label': o.title, placeholder: o.hint || '' }), m;
+			var got = null, input = h('input', { type: 'text', cls: 'yl-field ym-own', dir: 'auto', value: o.value || '', maxlength: 180, 'aria-label': o.title, placeholder: o.hint || '' }), m;
 			function ok(e) {
 				if (e) {
 					e.preventDefault();
@@ -1004,7 +1022,7 @@
 	}
 
 	window.yfKit = {
-		C: C, t: t, tn: tn, num: num, percent: percent, h: h, add: add, empty: empty, icon: icon, button: button, clone: clone, later: later, keep: keep, go: go, safeUrl: safeUrl,
+		C: C, t: t, tn: tn, num: num, percent: percent, hundredth: hundredth, h: h, add: add, empty: empty, icon: icon, button: button, clone: clone, later: later, keep: keep, go: go, safeUrl: safeUrl,
 		post: post, data: data, need: need, hear: hear, forget: forget, Preview: Preview, finish: finish, me: me, near: near,
 		modal: modal, ask: ask, askName: askName, menu: menu, closeMenu: closeMenu, svg: svg, bloom: bloom, burst: burst, say: say, wrong: wrong, working: working, seg: seg, toggle: toggle, pick: pick, media: media, countUp: countUp,
 		root: root, calm: calm, rtl: root.getAttribute('dir') === 'rtl',

@@ -6200,7 +6200,7 @@ msgstr "النشرة البريدية والإبرازات الهادئة."
 
 #: inc/modules/layout/admin.php:49 inc/modules/seo/admin-screens.php:109 inc/modules/seo/admin-screens.php:110 inc/modules/seo/admin-screens.php:184 inc/modules/marketing/admin-schemas.php:377
 msgid "Type"
-msgstr "الطباعة"
+msgstr "الخطوط"
 
 #: inc/modules/layout/admin.php:53
 msgid "Fonts"
@@ -7059,7 +7059,7 @@ msgstr "مثل %s"
 
 #: inc/modules/seo/metabox.php:285
 msgid "Index"
-msgstr "الفهرسة"
+msgstr "الفهرس"
 
 #. translators: %s: main language
 #: inc/modules/seo/metabox.php:293 inc/modules/seo/metabox.php:298
@@ -9142,7 +9142,7 @@ msgstr "المُباع بهذا السعر"
 
 #: inc/modules/marketing/admin.php:529
 msgid "Open with"
-msgstr "يُفتح عند"
+msgstr "يُفتح بـ"
 
 #: inc/modules/marketing/admin.php:532
 msgid "Banner shortcode"
@@ -9683,7 +9683,7 @@ msgstr "خصم 100% يعني مجانًا. تُمنح المنتجات الأر�
 
 #: inc/modules/marketing/admin-schemas.php:280
 msgid "% off"
-msgstr "خصم %"
+msgstr "% خصم"
 
 #: inc/modules/marketing/admin-schemas.php:291
 msgid "Tiers"
@@ -9905,10 +9905,6 @@ msgstr "عدد الأيام بين المرات"
 msgid "Any link can open it:"
 msgstr "يمكن لأي رابط فتحها:"
 
-#: inc/modules/marketing/admin-schemas.php:410
-msgid "give a button or link the attribute data-yf-popup=\"ID\" (the ID is on the right)."
-msgstr "أضف إلى زر أو رابط السمة data-yf-popup=\"ID\" (المعرّف موجود على اليسار)."
-
 #: inc/modules/marketing/admin-schemas.php:414
 msgid "Who sees it"
 msgstr "من يراها"
@@ -10094,7 +10090,7 @@ msgstr "مع: %s"
 #. translators: %d: seconds
 #: inc/modules/marketing/admin-schemas.php:720
 msgid "after %ds"
-msgstr "بعد %d ثانية"
+msgstr "بعد %d ث"
 
 #. translators: %d: percent
 #: inc/modules/marketing/admin-schemas.php:722
@@ -12603,7 +12599,7 @@ msgstr "متوسط"
 
 #: inc/modules/festive/settings.php:446
 msgid "Rich"
-msgstr "غني"
+msgstr "غزيرة"
 
 #: inc/modules/festive/settings.php:457
 msgid "Whole site"
@@ -13258,8 +13254,8 @@ msgid "Official badges (optional)"
 msgstr "الشارات الرسمية (اختياري)"
 
 #: inc/modules/app/admin.php:209
-msgid "Without badges, the store buttons are plain text buttons in your colours. To use the official badges, download them from Apple’s and Google’s marketing pages in each language, accepting their terms, and upload them here unchanged. A language without its own badge uses the main language’s."
-msgstr "بدون شارات، تكون أزرار المتاجر أزرارًا نصية بسيطة بألوانك. لاستخدام الشارات الرسمية، حمّلها من صفحات التسويق لدى Apple وGoogle بكل لغة مع قبول شروطهما، وارفعها هنا دون تعديل. اللغة التي ليس لها شارة خاصة تستخدم شارة اللغة الرئيسية."
+msgid "Without badges, each store button carries the store’s own logo, in your colours. To use the official badges, download them from Apple’s and Google’s marketing pages in each language, accepting their terms, and upload them here unchanged. A language without its own badge uses the main language’s."
+msgstr "بدون شارات، يحمل زر كل متجر شعاره الخاص بألوان موقعك. لاستخدام الشارات الرسمية، حمّلها من صفحات التسويق لدى Apple وGoogle بكل لغة مع قبول شروطهما، وارفعها هنا دون تعديل. اللغة التي ليس لها شارة خاصة تستخدم شارة اللغة الرئيسية."
 
 #: inc/modules/app/admin.php:215
 msgid "Phone banner"
@@ -14117,3 +14113,2761 @@ msgstr "رابط AppGallery"
 
 msgid "Off: the site shows the App Store and Google Play only. Switch it on if your app is in Huawei’s store too; its address and badge fields then appear."
 msgstr "مغلق: يعرض الموقع App Store وGoogle Play فقط. شغّله إن كان تطبيقك في متجر Huawei أيضًا، فتظهر خانة رابطه وشارته."
+
+msgid "Email campaigns"
+msgstr "الحملات البريدية"
+
+msgid "Designs"
+msgstr "التصاميم"
+
+msgid "Results"
+msgstr "النتائج"
+
+msgid "Email studio"
+msgstr "استوديو الرسائل"
+
+msgid "Pace"
+msgstr "وتيرة الإرسال"
+
+msgid "A big list leaves little by little, so that mail servers welcome it."
+msgstr "القائمة الكبيرة تُرسل على دفعات صغيرة، فتستقبلها خوادم البريد بترحيب."
+
+msgid "Emails an hour"
+msgstr "عدد الرسائل في الساعة"
+
+msgid "Ask your mail provider how many it accepts. 200 suits most hosting; a sending service takes thousands. 0 means no limit."
+msgstr "اسأل مزوّد البريد عن العدد الذي يقبله. 200 تناسب معظم الاستضافات، وخدمات الإرسال تقبل الآلاف. 0 يعني بلا حد."
+
+msgid "The site’s clock"
+msgstr "ساعة الموقع"
+
+msgid "Count opens"
+msgstr "عدّ مرات الفتح"
+
+msgid "With a tiny invisible picture at the end of each email."
+msgstr "بصورة صغيرة غير مرئية في آخر كل رسالة."
+
+msgid "Count clicks"
+msgstr "عدّ النقرات"
+
+msgid "Links pass through your own site first, so you see which ones people follow."
+msgstr "تمر الروابط عبر موقعك أولًا، فترى أيها يتبعه الناس."
+
+msgid "In every email"
+msgstr "في كل رسالة"
+
+msgid "Your own fonts"
+msgstr "خطوطك الخاصة"
+
+msgid "Apple Mail and Samsung Mail show them. Gmail and Outlook show the closest letters they have."
+msgstr "تظهر في Apple Mail وSamsung Mail. أما Gmail وOutlook فيعرضان أقرب خط متوفر لديهما."
+
+msgid "Why they receive it"
+msgstr "سبب وصول الرسالة إليهم"
+
+msgid "Under every email, above the unsubscribe link. {site_name} becomes the name of your shop."
+msgstr "أسفل كل رسالة، فوق رابط إلغاء الاشتراك. يتحول {site_name} إلى اسم متجرك."
+
+msgid "It has not run for more than two hours, so scheduled emails wait until someone opens this page."
+msgstr "لم تعمل منذ أكثر من ساعتين، لذلك تنتظر الرسائل المجدولة حتى يفتح أحد هذه الصفحة."
+
+#. translators: %s: time, such as "5 minutes"
+msgid "It works. Emails last left %s ago."
+msgstr "تعمل. آخر رسائل أُرسلت منذ %s."
+
+msgid "It works. Scheduled emails leave by themselves."
+msgstr "تعمل. الرسائل المجدولة تُرسل تلقائيًا."
+
+msgid "WordPress only looks at its clock when someone visits the shop. For emails that leave to the minute, add this line to the cron jobs of your hosting:"
+msgstr "لا ينظر WordPress إلى ساعته إلا عندما يزور أحد المتجر. لتُرسل الرسائل في دقيقتها، أضف هذا السطر إلى مهام Cron في استضافتك:"
+
+msgid "New email"
+msgstr "رسالة جديدة"
+
+msgid "This screen needs JavaScript. Switch it on in your browser, then reload the page."
+msgstr "تحتاج هذه الشاشة إلى JavaScript. فعّله في متصفحك، ثم أعد تحميل الصفحة."
+
+#. translators: %s: time, such as "5 minutes"
+msgid "edited %s ago"
+msgstr "عُدّلت منذ %s"
+
+#. translators: %s: number
+msgid "You can choose up to %s."
+msgstr "يمكنك اختيار %s كحد أقصى."
+
+msgid "No connection. Check your internet, then try again."
+msgstr "لا يوجد اتصال. تحقق من الإنترنت، ثم حاول مرة أخرى."
+
+msgid "They appear in the order you choose them."
+msgstr "تظهر بالترتيب الذي تختارها به."
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Use"
+msgstr "استخدام"
+
+#. translators: %s: number of things chosen
+msgid "Use these %s"
+msgstr "استخدام المختار (%s)"
+
+msgid "Done"
+msgstr "تم"
+
+msgid "Add people from a file"
+msgstr "إضافة أشخاص من ملف"
+
+msgid "Paste addresses"
+msgstr "لصق عناوين"
+
+msgid "The file"
+msgstr "الملف"
+
+msgid "Its columns"
+msgstr "أعمدته"
+
+msgid "Where they go"
+msgstr "وجهتهم"
+
+#. translators: 1: step, 2: steps in all
+msgid "Step %1$s of %2$s"
+msgstr "الخطوة %1$s من %2$s"
+
+msgid "Drop the file here, or click to choose it"
+msgstr "أفلت الملف هنا، أو انقر لاختياره"
+
+msgid "Excel (.xlsx), CSV, text, or contacts (.vcf)"
+msgstr "ملف Excel (xlsx) أو CSV أو نص، أو جهات اتصال (vcf)"
+
+msgid "or paste them"
+msgstr "أو الصقها"
+
+msgid "Pasted list"
+msgstr "قائمة ملصقة"
+
+#. translators: %s: number of rows
+msgid "more than %s rows: the first 50,000 are read"
+msgstr "أكثر من %s صف: تُقرأ أول 50,000 منها"
+
+msgid "Say what each column holds. The rest is left out."
+msgstr "حدّد ما يحتويه كل عمود. وما عدا ذلك يُستبعد."
+
+#. translators: %s: column number
+msgid "What column %s holds"
+msgstr "محتوى العمود %s"
+
+msgid "Whole name"
+msgstr "الاسم الكامل"
+
+msgid "Subscribed or not"
+msgstr "مشترك أم لا"
+
+msgid "The first row names the columns"
+msgstr "الصف الأول يحمل أسماء الأعمدة"
+
+msgid "Put them on a list"
+msgstr "إضافتهم إلى قائمة"
+
+msgid "No list"
+msgstr "بلا قائمة"
+
+msgid "Their language"
+msgstr "لغتهم"
+
+msgid "For those whose language the file does not say. Each person receives your emails in their own language."
+msgstr "لمن لا يذكر الملف لغتهم. يستلم كل شخص رسائلك بلغته."
+
+msgid "These people agreed to receive emails from my shop"
+msgstr "هؤلاء الأشخاص وافقوا على استلام رسائل من متجري"
+
+msgid "They bought from you, or asked for news. Writing to bought lists ruins a shop’s reputation with mail servers, and the law forbids it in many countries."
+msgstr "اشتروا منك أو طلبوا أخبارك. مراسلة القوائم المشتراة تفسد سمعة المتجر لدى خوادم البريد، ويمنعها القانون في بلدان كثيرة."
+
+msgid "Add them"
+msgstr "إضافتهم"
+
+#. translators: 1: how many added, 2: how many in all
+msgid "Adding %1$s of %2$s"
+msgstr "جارٍ إضافة %1$s من %2$s"
+
+msgid "Try again"
+msgstr "إعادة المحاولة"
+
+msgid "New list"
+msgstr "قائمة جديدة"
+
+msgid "Someone can be on several lists."
+msgstr "يمكن أن يكون الشخص في أكثر من قائمة."
+
+msgid "Hotels and restaurants"
+msgstr "فنادق ومطاعم"
+
+#. translators: %s: number
+msgid "%s row"
+msgid_plural "%s rows"
+msgstr[0] "لا صفوف"
+msgstr[1] "صف واحد"
+msgstr[2] "صفان"
+msgstr[3] "%s صفوف"
+msgstr[4] "%s صفًا"
+msgstr[5] "%s صف"
+
+#. translators: %s: number of people
+msgid "%s new person added"
+msgid_plural "%s new people added"
+msgstr[0] "لم يُضف أحد جديد"
+msgstr[1] "أُضيف شخص جديد واحد"
+msgstr[2] "أُضيف شخصان جديدان"
+msgstr[3] "أُضيف %s أشخاص جدد"
+msgstr[4] "أُضيف %s شخصًا جديدًا"
+msgstr[5] "أُضيف %s شخص جديد"
+
+#. translators: %s: number of people
+msgid "%s was already in your contacts"
+msgid_plural "%s were already in your contacts"
+msgstr[0] "لا أحد منهم كان في جهات اتصالك"
+msgstr[1] "شخص واحد كان في جهات اتصالك من قبل"
+msgstr[2] "شخصان كانا في جهات اتصالك من قبل"
+msgstr[3] "%s أشخاص كانوا في جهات اتصالك من قبل"
+msgstr[4] "%s شخصًا كانوا في جهات اتصالك من قبل"
+msgstr[5] "%s شخص كانوا في جهات اتصالك من قبل"
+
+#. translators: %s: number of addresses
+msgid "%s address was there twice"
+msgid_plural "%s addresses were there twice"
+msgstr[0] "لا عناوين مكررة"
+msgstr[1] "عنوان واحد كان مكررًا"
+msgstr[2] "عنوانان كانا مكررين"
+msgstr[3] "%s عناوين كانت مكررة"
+msgstr[4] "%s عنوانًا كان مكررًا"
+msgstr[5] "%s عنوان كان مكررًا"
+
+#. translators: %s: number of people
+msgid "%s has unsubscribed before and stays out"
+msgid_plural "%s have unsubscribed before and stay out"
+msgstr[0] "لا أحد ألغى اشتراكه من قبل"
+msgstr[1] "شخص واحد ألغى اشتراكه من قبل، ولن يُضاف"
+msgstr[2] "شخصان ألغيا اشتراكهما من قبل، ولن يُضافا"
+msgstr[3] "%s أشخاص ألغوا اشتراكهم من قبل، ولن يُضافوا"
+msgstr[4] "%s شخصًا ألغوا اشتراكهم من قبل، ولن يُضافوا"
+msgstr[5] "%s شخص ألغوا اشتراكهم من قبل، ولن يُضافوا"
+
+#. translators: %s: number of rows
+msgid "%s row had no complete address"
+msgid_plural "%s rows had no complete address"
+msgstr[0] "كل الصفوف بعناوين كاملة"
+msgstr[1] "صف واحد بلا عنوان كامل"
+msgstr[2] "صفان بلا عنوان كامل"
+msgstr[3] "%s صفوف بلا عنوان كامل"
+msgstr[4] "%s صفًا بلا عنوان كامل"
+msgstr[5] "%s صف بلا عنوان كامل"
+
+#. translators: %s: name
+msgid "More for “%s”"
+msgstr "المزيد من خيارات «%s»"
+
+#. translators: %s: name
+msgid "Open “%s”"
+msgstr "فتح «%s»"
+
+#. translators: %s: name
+msgid "Look at “%s”"
+msgstr "معاينة «%s»"
+
+msgid "Pause"
+msgstr "إيقاف مؤقت"
+
+msgid "Carry on"
+msgstr "متابعة الإرسال"
+
+msgid "Stop"
+msgstr "إيقاف نهائي"
+
+msgid "Rename"
+msgstr "إعادة التسمية"
+
+msgid "Copied. The copy is a draft."
+msgstr "تم النسخ. النسخة محفوظة كمسودة."
+
+msgid "Back to draft, to change it"
+msgstr "إعادتها إلى المسودات لتعديلها"
+
+#. translators: %s: how many people
+msgid "Send to the %s who did not open it"
+msgstr "إرسال إلى من لم يفتحوها (%s)"
+
+msgid "Its results go away too. The people who received it keep the email, but its links will only open your home page."
+msgstr "ستُحذف نتائجها أيضًا. تبقى الرسالة لدى من استلموها، لكن روابطها لن تفتح سوى صفحتك الرئيسية."
+
+msgid "Stop this email?"
+msgstr "هل تريد إيقاف هذه الرسالة نهائيًا؟"
+
+#. translators: 1: how many received it, 2: how many are left
+msgid "%1$s people already have it. The other %2$s will not receive it, and it cannot be started again."
+msgstr "وصلت بالفعل إلى %1$s. أما الباقون (%2$s) فلن تصلهم، ولا يمكن استئناف إرسالها."
+
+#. translators: 1: how many have it, 2: how many were meant to
+msgid "stopped at %1$s of %2$s"
+msgstr "توقفت عند %1$s من %2$s"
+
+#. translators: 1: name of the email, 2: how many people
+msgid "“%1$s” has reached %2$s people."
+msgstr "وصلت «%1$s» إلى كل المستلمين (%2$s)."
+
+msgid "any minute now"
+msgstr "في أي لحظة الآن"
+
+#. translators: %s: how many in all
+msgid "of %s"
+msgstr "من %s"
+
+msgid "Nobody chosen yet"
+msgstr "لم يُختر أحد بعد"
+
+msgid "Delivered"
+msgstr "وصلت"
+
+msgid "Opened"
+msgstr "فتحوها"
+
+msgid "Not opened"
+msgstr "لم يفتحوها"
+
+msgid "On their way"
+msgstr "في الطريق"
+
+msgid "Drafts"
+msgstr "المسودات"
+
+msgctxt "emails"
+msgid "Sent"
+msgstr "المُرسَلة"
+
+msgid "Show more"
+msgstr "عرض المزيد"
+
+msgid "Search emails"
+msgstr "البحث في الرسائل"
+
+#. translators: %s: what was searched
+msgid "Nothing matches “%s”."
+msgstr "لا شيء يطابق «%s»."
+
+msgid "Nothing here yet."
+msgstr "لا شيء هنا بعد."
+
+msgid "Your first email is five minutes away"
+msgstr "رسالتك الأولى على بُعد خمس دقائق"
+
+msgid "Choose a design, put your words in it, say who receives it and when. The flowers, the prices and the languages come from your shop."
+msgstr "اختر تصميمًا، واكتب كلماتك، وحدّد من يستلمها ومتى. الزهور والأسعار واللغات تأتي من متجرك."
+
+msgid "Choose a design"
+msgstr "اختر تصميمًا"
+
+msgid "Start from an empty page"
+msgstr "ابدأ من صفحة فارغة"
+
+msgid "Build it block by block"
+msgstr "ابنِها قطعة قطعة"
+
+msgid "Add your customers’ addresses from a file"
+msgstr "أضف عناوين عملائك من ملف"
+
+msgid "Last 30 days"
+msgstr "آخر 30 يومًا"
+
+msgid "Your garden"
+msgstr "حديقتك"
+
+msgid "Each flower is an email. The more people open it, the taller it grows; the more it reaches, the wider it blooms."
+msgstr "كل زهرة رسالة. كلما فتحها عدد أكبر طالت ساقها، وكلما وصلت إلى أشخاص أكثر اتسعت بتلاتها."
+
+#. translators: 1: name of the email, 2: percentage who opened it, 3: how many people
+msgid "%1$s: opened by %2$s of %3$s people"
+msgstr "%1$s: فتحها %2$s من المستلمين (%3$s)"
+
+msgid "On its way, a few at a time."
+msgstr "في الطريق، على دفعات صغيرة."
+
+msgid "Paused. Nobody else receives it until you carry on."
+msgstr "متوقفة مؤقتًا. لن تصل إلى أحد آخر حتى تتابع الإرسال."
+
+msgid "It goes faster while this page is open. You can close it: the rest leaves by itself."
+msgstr "الإرسال أسرع ما دامت هذه الصفحة مفتوحة. يمكنك إغلاقها، فالباقي يُرسل تلقائيًا."
+
+msgid "none came back"
+msgstr "لم تُرفض أي رسالة"
+
+msgid "none yet from this email"
+msgstr "لا طلبات من هذه الرسالة بعد"
+
+msgid "nobody left"
+msgstr "لم يغادر أحد"
+
+msgid "Why some did not arrive"
+msgstr "لماذا لم تصل بعض الرسائل"
+
+msgid "The mail server gave no reason."
+msgstr "لم يذكر خادم البريد السبب."
+
+msgid "Opens are an estimate: some mailboxes, such as Apple Mail, open every email by themselves, and others hide its pictures. Clicks and orders are exact. An order counts when it follows a click on this email within seven days."
+msgstr "أرقام الفتح تقديرية: بعض البرامج مثل Apple Mail يفتح كل رسالة من تلقاء نفسه، وبعضها يخفي الصور. أما النقرات والطلبات فدقيقة. يُحسب الطلب إذا جاء بعد نقرة في هذه الرسالة خلال سبعة أيام."
+
+msgid "When they opened it"
+msgstr "متى فتحوها"
+
+msgid "Nobody has opened it yet. They show here as they do."
+msgstr "لم يفتحها أحد بعد. سيظهر كل فتح هنا فور حدوثه."
+
+msgid "As a table"
+msgstr "كجدول"
+
+msgid "As a chart"
+msgstr "كرسم بياني"
+
+#. translators: 1: percentage, 2: how many clicks
+msgid "%1$s of the clicks (%2$s)"
+msgstr "%1$s من النقرات (%2$s)"
+
+#. translators: 1: time, 2: "Opened", 3: number
+msgid "The busiest moment was %1$s. %2$s: %3$s. Use the arrow keys to read each step."
+msgstr "كانت اللحظة الأكثر نشاطًا %1$s. %2$s: %3$s. استخدم مفاتيح الأسهم لقراءة كل خطوة."
+
+msgid "By language"
+msgstr "حسب اللغة"
+
+msgid "Where they clicked"
+msgstr "أين نقروا"
+
+msgid "Who received it"
+msgstr "من استلمها"
+
+msgid "Download (CSV)"
+msgstr "تنزيل (CSV)"
+
+msgid "Did not arrive"
+msgstr "لم تصل"
+
+msgid "Waiting"
+msgstr "في الانتظار"
+
+msgid "Person"
+msgstr "الشخص"
+
+msgid "State"
+msgstr "الحالة"
+
+msgctxt "how many times"
+msgid "Opens"
+msgstr "مرات الفتح"
+
+msgid "Search a name or an address"
+msgstr "ابحث باسم أو عنوان"
+
+msgid "Nobody here."
+msgstr "لا أحد هنا."
+
+msgid "Each in its own"
+msgstr "كل تصميم بمظهره"
+
+msgid "Use this design"
+msgstr "استخدام هذا التصميم"
+
+msgid "It opens in the studio as a draft. Every word, picture and colour can change."
+msgstr "يفتح في الاستوديو كمسودة، ويمكن تغيير كل كلمة وصورة ولون فيه."
+
+msgid "My designs"
+msgstr "تصاميمي"
+
+msgid "Designs you keep from the studio wait here, ready for the next email."
+msgstr "التصاميم التي تحتفظ بها من الاستوديو تنتظرك هنا، جاهزة للرسالة التالية."
+
+msgid "My design"
+msgstr "تصميمي"
+
+msgid "New design"
+msgstr "تصميم جديد"
+
+msgid "Excel, CSV, a phone’s contacts, or a list you paste. Drop the file here."
+msgstr "ملف Excel أو CSV أو جهات اتصال الهاتف، أو قائمة تلصقها. أفلت الملف هنا."
+
+msgid "Choose a file"
+msgstr "اختيار ملف"
+
+msgid "Group people the way you write to them: hotels, weddings, companies."
+msgstr "اجمع الناس بالطريقة التي تراسلهم بها: فنادق، أعراس، شركات."
+
+#. translators: %s: name of the list
+msgid "Delete the list “%s”?"
+msgstr "هل تريد حذف القائمة «%s»؟"
+
+msgid "The people on it stay in your contacts."
+msgstr "يبقى أصحابها في جهات اتصالك."
+
+msgid "With those selected"
+msgstr "إجراء على المحددين"
+
+msgid "Put on a list"
+msgstr "إضافة إلى قائمة"
+
+msgid "Take off this list"
+msgstr "إزالة من هذه القائمة"
+
+#. translators: %s: name of the list
+msgid "Now on “%s”."
+msgstr "أُضيفوا إلى «%s»."
+
+msgid "They receive no more campaigns. Only they can come back, through the sign-up form or the link in an email they received."
+msgstr "لن تصلهم أي حملات بعد الآن. هم وحدهم من يمكنهم العودة، عبر نموذج الاشتراك أو الرابط في رسالة استلموها."
+
+msgid "They leave your contacts and every list. Someone who has an account or an order stays in your members and customers."
+msgstr "يخرجون من جهات اتصالك ومن كل القوائم. ومن لديه حساب أو طلب يبقى ضمن الأعضاء والعملاء."
+
+msgid "Add a person"
+msgstr "إضافة شخص"
+
+msgid "Add only people who agreed to receive your emails."
+msgstr "أضف فقط من وافقوا على استلام رسائلك."
+
+#. translators: %s: how the person agreed
+msgid "How they agreed: %s"
+msgstr "كيف تمت الموافقة: %s"
+
+#. translators: %s: email address
+msgid "Select %s"
+msgstr "تحديد %s"
+
+msgid "Select all on this page"
+msgstr "تحديد كل من في هذه الصفحة"
+
+msgid "Nobody yet. People who sign up on the shop arrive here by themselves; add the ones you already know from a file."
+msgstr "لا أحد بعد. من يشترك في المتجر يصل إلى هنا تلقائيًا، وأضف من تعرفهم من ملف."
+
+msgid "From anywhere"
+msgstr "من أي مصدر"
+
+#. translators: %s: number
+msgid "%s click"
+msgid_plural "%s clicks"
+msgstr[0] "لا نقرات"
+msgstr[1] "نقرة واحدة"
+msgstr[2] "نقرتان"
+msgstr[3] "%s نقرات"
+msgstr[4] "%s نقرة"
+msgstr[5] "%s نقرة"
+
+#. translators: %s: number
+msgid "%s did not arrive"
+msgid_plural "%s did not arrive"
+msgstr[0] "وصلت كلها"
+msgstr[1] "رسالة واحدة لم تصل"
+msgstr[2] "رسالتان لم تصلا"
+msgstr[3] "%s رسائل لم تصل"
+msgstr[4] "%s رسالة لم تصل"
+msgstr[5] "%s رسالة لم تصل"
+
+msgid "email delivered"
+msgid_plural "emails delivered"
+msgstr[0] "رسالة وصلت"
+msgstr[1] "رسالة وصلت"
+msgstr[2] "رسالة وصلت"
+msgstr[3] "رسائل وصلت"
+msgstr[4] "رسالة وصلت"
+msgstr[5] "رسالة وصلت"
+
+#. translators: %s: number
+msgid "%s selected"
+msgid_plural "%s selected"
+msgstr[0] "لم يُحدَّد أحد"
+msgstr[1] "شخص واحد محدد"
+msgstr[2] "شخصان محددان"
+msgstr[3] "%s أشخاص محددين"
+msgstr[4] "%s شخصًا محددًا"
+msgstr[5] "%s شخص محدد"
+
+#. translators: %s: number of people
+msgid "Unsubscribe %s person?"
+msgid_plural "Unsubscribe %s people?"
+msgstr[0] "هل تريد إلغاء الاشتراك؟"
+msgstr[1] "هل تريد إلغاء اشتراك شخص واحد؟"
+msgstr[2] "هل تريد إلغاء اشتراك شخصين؟"
+msgstr[3] "هل تريد إلغاء اشتراك %s أشخاص؟"
+msgstr[4] "هل تريد إلغاء اشتراك %s شخصًا؟"
+msgstr[5] "هل تريد إلغاء اشتراك %s شخص؟"
+
+#. translators: %s: number of people
+msgid "Delete %s contact?"
+msgid_plural "Delete %s contacts?"
+msgstr[0] "هل تريد الحذف؟"
+msgstr[1] "هل تريد حذف جهة اتصال واحدة؟"
+msgstr[2] "هل تريد حذف جهتي اتصال؟"
+msgstr[3] "هل تريد حذف %s جهات اتصال؟"
+msgstr[4] "هل تريد حذف %s جهة اتصال؟"
+msgstr[5] "هل تريد حذف %s جهة اتصال؟"
+
+msgctxt "an email"
+msgid "Draft"
+msgstr "مسودة"
+
+msgctxt "an email"
+msgid "Scheduled"
+msgstr "مجدولة"
+
+msgctxt "an email"
+msgid "Sending"
+msgstr "جارٍ إرسالها"
+
+msgctxt "an email"
+msgid "Paused"
+msgstr "متوقفة مؤقتًا"
+
+msgctxt "an email"
+msgid "Sent"
+msgstr "أُرسلت"
+
+msgctxt "an email"
+msgid "Stopped"
+msgstr "أُوقفت"
+
+msgid "Untitled email"
+msgstr "رسالة بلا عنوان"
+
+msgid "You have been signed out. Sign in again in another tab, then try once more: nothing you wrote is lost."
+msgstr "انتهت جلستك. سجّل الدخول من جديد في تبويب آخر، ثم حاول مرة أخرى: لن يضيع شيء مما كتبته."
+
+msgid "It is no longer there: it may have been deleted in another tab."
+msgstr "لم يعد موجودًا: ربما حُذف في تبويب آخر."
+
+msgid "It could not be saved. Please try again."
+msgstr "تعذّر الحفظ. يُرجى المحاولة مرة أخرى."
+
+msgid "This email is scheduled or has already left, so it cannot be changed any more."
+msgstr "هذه الرسالة مجدولة أو أُرسلت بالفعل، فلا يمكن تعديلها بعد الآن."
+
+msgid "It was changed in another tab or by someone else since you opened it."
+msgstr "عُدّل في تبويب آخر أو على يد شخص آخر منذ أن فتحته."
+
+msgid "The app’s page"
+msgstr "صفحة التطبيق"
+
+msgctxt "places to link to"
+msgid "Categories"
+msgstr "الفئات"
+
+msgid "Coupons need WooCommerce."
+msgstr "تحتاج القسائم إلى WooCommerce."
+
+msgid "Write the code people will use, for example ROSES10."
+msgstr "اكتب الرمز الذي سيستخدمه الناس، مثل ROSES10."
+
+msgid "You already have a coupon with this code. Choose it from the list, or write another code."
+msgstr "لديك بالفعل قسيمة بهذا الرمز. اخترها من القائمة، أو اكتب رمزًا آخر."
+
+msgid "Write how much it takes off."
+msgstr "اكتب مقدار الخصم."
+
+msgid "A percentage goes up to 100."
+msgstr "لا تتجاوز النسبة 100."
+
+msgid "Made for an email campaign."
+msgstr "أُنشئت لحملة بريدية."
+
+msgid "No longer exists"
+msgstr "لم يعد موجودًا"
+
+msgid "Member"
+msgstr "عضو"
+
+msgctxt "a person"
+msgid "Contact"
+msgstr "جهة اتصال"
+
+msgid "Write the address the test goes to."
+msgstr "اكتب العنوان الذي تصل إليه رسالة الاختبار."
+
+#. translators: 1: email address, 2: what the mail server said
+msgid "The test to %1$s did not leave: %2$s"
+msgstr "لم تُرسل رسالة الاختبار إلى %1$s: %2$s"
+
+#. translators: %s: name of the campaign
+msgid "%s (second try)"
+msgstr "%s (محاولة ثانية)"
+
+msgid "It is on its way. Stop it first, then delete it."
+msgstr "إنها في الطريق. أوقفها أولًا، ثم احذفها."
+
+msgid "Added by hand in Flora Admin."
+msgstr "أُضيف يدويًا في Flora Admin."
+
+msgid "This is not a complete email address."
+msgstr "هذا ليس عنوان بريد إلكتروني كاملًا."
+
+msgid "This person unsubscribed. Only they can come back, through the sign-up form or the link in an email they received."
+msgstr "ألغى هذا الشخص اشتراكه. هو وحده من يمكنه العودة، عبر نموذج الاشتراك أو الرابط في رسالة استلمها."
+
+msgid "Another contact already has this address."
+msgstr "جهة اتصال أخرى تحمل هذا العنوان بالفعل."
+
+msgid "Give the list a name."
+msgstr "امنح القائمة اسمًا."
+
+#. translators: %s: size, such as "8 MB"
+msgid "The file is larger than your server accepts (%s). Split it in two, or keep only the columns you need."
+msgstr "الملف أكبر مما يقبله خادمك (%s). قسّمه إلى ملفين، أو أبقِ فقط الأعمدة التي تحتاجها."
+
+msgid "The file did not arrive. Please try again."
+msgstr "لم يصل الملف. يُرجى المحاولة مرة أخرى."
+
+msgid "Say which column holds the email addresses."
+msgstr "حدّد العمود الذي يحتوي على عناوين البريد."
+
+msgid "Confirm that these people agreed to receive your emails."
+msgstr "أكّد أن هؤلاء الأشخاص وافقوا على استلام رسائلك."
+
+#. translators: 1: user name, 2: file name
+msgid "%1$s confirmed that the people in “%2$s” agreed to receive emails."
+msgstr "أكّد %1$s أن الأشخاص في «%2$s» وافقوا على استلام الرسائل."
+
+msgid "%s confirmed that these people agreed to receive emails."
+msgstr "أكّد %s أن هؤلاء الأشخاص وافقوا على استلام الرسائل."
+
+msgctxt "date"
+msgid "Sent"
+msgstr "أُرسلت في"
+
+msgctxt "date"
+msgid "Opened"
+msgstr "فُتحت في"
+
+msgctxt "date"
+msgid "Unsubscribed"
+msgstr "أُلغي الاشتراك في"
+
+msgid "Error"
+msgstr "الخطأ"
+
+msgid "contacts"
+msgstr "جهات-الاتصال"
+
+msgid "Came from"
+msgstr "المصدر"
+
+msgctxt "date"
+msgid "Since"
+msgstr "منذ"
+
+msgid "Lists"
+msgstr "القوائم"
+
+msgid "From a file"
+msgstr "من ملف"
+
+msgid "Added by hand"
+msgstr "أُضيف يدويًا"
+
+msgid "Sign-up form"
+msgstr "نموذج الاشتراك"
+
+msgid "Receives emails"
+msgstr "يستلم الرسائل"
+
+msgid "Has not confirmed yet"
+msgstr "لم يؤكد بعد"
+
+msgid "Address refused"
+msgstr "عنوان مرفوض"
+
+#. translators: %s: clock time
+msgid "Your mail server asked to slow down. It carries on at %s."
+msgstr "طلب خادم البريد التمهّل. يُستأنف الإرسال في %s."
+
+msgid "This hour’s limit is reached. It carries on by itself."
+msgstr "بلغنا حد هذه الساعة. يُستأنف الإرسال تلقائيًا."
+
+#. translators: %s: clock time
+msgid "today, %s"
+msgstr "اليوم، %s"
+
+#. translators: %s: clock time
+msgid "tomorrow, %s"
+msgstr "غدًا، %s"
+
+#. translators: %s: clock time
+msgid "yesterday, %s"
+msgstr "أمس، %s"
+
+msgid "All members"
+msgstr "كل الأعضاء"
+
+msgid "All customers"
+msgstr "كل العملاء"
+
+msgid "Newsletter sign-ups"
+msgstr "المشتركون في النشرة"
+
+#. translators: %s: how many addresses
+msgid "%s address"
+msgid_plural "%s addresses"
+msgstr[0] "لا عناوين"
+msgstr[1] "عنوان واحد"
+msgstr[2] "عنوانان"
+msgstr[3] "%s عناوين"
+msgstr[4] "%s عنوانًا"
+msgstr[5] "%s عنوان"
+
+msgid "A deleted list"
+msgstr "قائمة محذوفة"
+
+#. translators: %s: name of an earlier email
+msgid "Opened “%s”"
+msgstr "فتحوا «%s»"
+
+#. translators: %s: name of an earlier email
+msgid "Did not open “%s”"
+msgstr "لم يفتحوا «%s»"
+
+#. translators: %s: name of an earlier email
+msgid "Clicked in “%s”"
+msgstr "نقروا في «%s»"
+
+#. translators: %s: coupon code
+msgid "The code %s"
+msgstr "الرمز %s"
+
+#. translators: the price before a discount, in the plain text of an email: "490 MAD (was 590 MAD)"
+msgid "(was %s)"
+msgstr "(كان %s)"
+
+msgid "Write the subject: it is the first thing people see in their inbox."
+msgstr "اكتب الموضوع: إنه أول ما يراه الناس في بريدهم."
+
+#. translators: %s: language
+msgid "No subject in %s yet: those people see it in the email’s first language."
+msgstr "الموضوع غير مكتوب بعد (%s): سيراه أصحاب هذه اللغة باللغة الأولى للرسالة."
+
+#. translators: %s: language
+msgid "The subject in %s is long. Phones show about 40 characters of it."
+msgstr "الموضوع (%s) طويل. تعرض الهواتف نحو 40 حرفًا منه."
+
+msgid "Add the line that follows the subject in the inbox. Without it, mailboxes show the first words of the email."
+msgstr "أضف السطر الذي يلي الموضوع في صندوق البريد. من دونه تعرض برامج البريد أول كلمات الرسالة."
+
+msgid "The countdown has a fixed date, and this email repeats: next time it will already have ended."
+msgstr "للعد التنازلي موعد ثابت وهذه الرسالة تتكرر: في المرة التالية سيكون قد انتهى."
+
+msgid "The countdown will already have ended when the email leaves. Choose a later moment."
+msgstr "سيكون العد التنازلي قد انتهى عند إرسال الرسالة. اختر موعدًا لاحقًا له."
+
+msgid "The date in the email will already have passed when it leaves."
+msgstr "سيكون التاريخ المذكور في الرسالة قد مضى عند إرسالها."
+
+msgid "The email shows a fixed date, and it repeats: change the date before the next time."
+msgstr "تعرض الرسالة تاريخًا ثابتًا وهي تتكرر: غيّر التاريخ قبل المرة التالية."
+
+msgid "Choose which coupon the email gives, or remove that block."
+msgstr "اختر القسيمة التي تقدّمها الرسالة، أو احذف تلك القطعة."
+
+#. translators: %s: coupon code
+msgid "The coupon %s no longer exists."
+msgstr "لم تعد القسيمة %s موجودة."
+
+#. translators: %s: coupon code
+msgid "The coupon %s will have ended when the email leaves."
+msgstr "ستكون القسيمة %s قد انتهت عند إرسال الرسالة."
+
+msgid "The app block stays empty until a store address is set in Flora Admin › App."
+msgstr "تبقى قطعة التطبيق فارغة حتى تضيف رابط أحد المتاجر في Flora Admin › التطبيق."
+
+msgid "There is no review to show yet, so that block stays out of the email."
+msgstr "لا توجد مراجعة لعرضها بعد، لذلك لا تظهر تلك القطعة في الرسالة."
+
+msgid "The email is still empty: add at least one block with something in it."
+msgstr "الرسالة ما زالت فارغة: أضف قطعة واحدة على الأقل فيها شيء."
+
+#. translators: %s: language
+msgid "Nothing is written in %s yet: those people read it in the email’s first language."
+msgstr "لم يُكتب شيء بعد (%s): سيقرؤها أصحاب هذه اللغة باللغة الأولى للرسالة."
+
+#. translators: %s: how many pictures
+msgid "%s picture has no description. Some mailboxes hide pictures, and people who cannot see them hear it read out."
+msgid_plural "%s pictures have no description. Some mailboxes hide pictures, and people who cannot see them hear it read out."
+msgstr[0] "لكل الصور وصف."
+msgstr[1] "صورة واحدة بلا وصف. بعض برامج البريد يخفي الصور، ومن لا يستطيع رؤيتها يسمع وصفها."
+msgstr[2] "صورتان بلا وصف. بعض برامج البريد يخفي الصور، ومن لا يستطيع رؤيتها يسمع وصفها."
+msgstr[3] "%s صور بلا وصف. بعض برامج البريد يخفي الصور، ومن لا يستطيع رؤيتها يسمع وصفها."
+msgstr[4] "%s صورة بلا وصف. بعض برامج البريد يخفي الصور، ومن لا يستطيع رؤيتها يسمع وصفها."
+msgstr[5] "%s صورة بلا وصف. بعض برامج البريد يخفي الصور، ومن لا يستطيع رؤيتها يسمع وصفها."
+
+msgid "The email is very long. Gmail cuts emails above 102 KB and hides the rest behind a link: take a few blocks out."
+msgstr "الرسالة طويلة جدًا. يقطع Gmail الرسائل التي تتجاوز 102 كيلوبايت ويخفي الباقي خلف رابط: احذف بعض القطع."
+
+msgid "Choose who receives it."
+msgstr "اختر من يستلمها."
+
+msgid "Nobody matches the people you chose. Widen the choice, or add addresses."
+msgstr "لا أحد يطابق اختيارك. وسّع الاختيار، أو أضف عناوين."
+
+msgid "Your shop still sends through the web server, and mailboxes often put that in spam. Fill in your SMTP details in Emails › Sending first."
+msgstr "ما زال متجرك يرسل عبر خادم الموقع، وكثيرًا ما تضع برامج البريد هذه الرسائل في المزعجة. أدخل بيانات SMTP أولًا في رسائل البريد › الإرسال."
+
+msgid "Set the sender’s address in Emails › Sending: a real mailbox of your shop."
+msgstr "حدّد عنوان المُرسِل في رسائل البريد › الإرسال: صندوق بريد حقيقي لمتجرك."
+
+msgid "This site cannot be opened from outside, so the pictures and links of the email will not work for the people who receive it."
+msgstr "لا يمكن فتح هذا الموقع من الخارج، لذلك لن تعمل صور الرسالة وروابطها لدى من يستلمونها."
+
+msgid "The site’s clock (WP-Cron) has not run for a while, so scheduled emails would wait. Keep this page open while it sends, or set up the clock in Settings."
+msgstr "لم تعمل ساعة الموقع (WP-Cron) منذ فترة، لذلك قد تتأخر الرسائل المجدولة. أبقِ هذه الصفحة مفتوحة أثناء الإرسال، أو اضبط الساعة في الإعدادات."
+
+msgid "This code has ended."
+msgstr "انتهت صلاحية هذا الرمز."
+
+#. translators: %s: coupon code
+msgid "%s is ready: it comes off by itself once you add flowers."
+msgstr "الرمز %s جاهز: يُخصم تلقائيًا بمجرد إضافة الزهور."
+
+#. translators: %s: smallest basket a coupon works with
+msgid "On baskets from %s."
+msgstr "للطلبات من %s فأكثر."
+
+#. translators: %s: last day a coupon works, e.g. "14 February"
+msgid "Until %s."
+msgstr "حتى %s."
+
+msgctxt "day and month"
+msgid "j F"
+msgstr "j F"
+
+#. translators: a moment, see https://www.php.net/date — e.g. "Saturday 14 February, 18:00"
+msgctxt "day and time"
+msgid "l j F, H:i"
+msgstr "l j F، H:i"
+
+msgid "Read it in your browser"
+msgstr "اقرأها في المتصفح"
+
+msgctxt "countdown"
+msgid "days"
+msgstr "أيام"
+
+msgctxt "countdown"
+msgid "hours"
+msgstr "ساعات"
+
+msgctxt "countdown"
+msgid "minutes"
+msgstr "دقائق"
+
+msgctxt "countdown"
+msgid "seconds"
+msgstr "ثوانٍ"
+
+msgid "Your code"
+msgstr "رمزك"
+
+msgid "Point your phone’s camera here"
+msgstr "وجّه كاميرا هاتفك إلى هنا"
+
+msgid "Flowers on a stage"
+msgstr "زهور على منصة"
+
+msgid "Countdown"
+msgstr "عد تنازلي"
+
+msgid "A date"
+msgstr "تاريخ"
+
+msgid "Handwritten card"
+msgstr "بطاقة بخط اليد"
+
+msgid "Links in a row"
+msgstr "روابط في صف"
+
+msgid "Line"
+msgstr "خط فاصل"
+
+msgid "Your own HTML"
+msgstr "HTML خاص بك"
+
+msgid "No email addresses were found in it."
+msgstr "لم نجد فيه أي عناوين بريد إلكتروني."
+
+msgid "There is nothing in it."
+msgstr "لا يوجد فيه شيء."
+
+msgid "This file could not be read. Save it as Excel (.xlsx) or CSV and try again."
+msgstr "تعذّرت قراءة هذا الملف. احفظه بصيغة Excel (xlsx) أو CSV ثم حاول مرة أخرى."
+
+msgid "This is an old Excel file (.xls). Open it in Excel or Google Sheets, save it as .xlsx or CSV, and upload that."
+msgstr "هذا ملف Excel قديم (xls). افتحه في Excel أو Google Sheets، واحفظه بصيغة xlsx أو CSV، ثم ارفعه."
+
+msgid "This Excel file could not be read. Save it as CSV and try again."
+msgstr "تعذّرت قراءة ملف Excel هذا. احفظه بصيغة CSV ثم حاول مرة أخرى."
+
+msgid "Your server cannot open Excel files. Save it as CSV and upload that."
+msgstr "لا يستطيع خادمك فتح ملفات Excel. احفظ الملف بصيغة CSV ثم ارفعه."
+
+msgid "Light stage"
+msgstr "مسرح الضوء"
+
+msgid "Citrus"
+msgstr "حمضيات"
+
+msgid "Morning sky"
+msgstr "سماء الصباح"
+
+msgid "White paper"
+msgstr "ورق أبيض"
+
+msgctxt "date"
+msgid "Clicked"
+msgstr "نُقر فيها في"
+
+msgid "This email has already been sent or is on its way."
+msgstr "أُرسلت هذه الرسالة بالفعل أو هي في الطريق."
+
+msgid "Choose the day and the time."
+msgstr "اختر اليوم والساعة."
+
+msgid "That time has already passed. Choose a later one, or send it now."
+msgstr "مضى هذا الموعد. اختر موعدًا لاحقًا، أو أرسلها الآن."
+
+msgid "The email could not start. Try again in a moment."
+msgstr "تعذّر بدء الإرسال. حاول مرة أخرى بعد لحظات."
+
+msgid "The email could not be built:"
+msgstr "تعذّر إعداد الرسالة:"
+
+msgid "Nobody matched the audience when it started, so nothing was sent."
+msgstr "لم يطابق أحد الجمهور المختار عند البدء، فلم يُرسل شيء."
+
+msgid "Every minute"
+msgstr "كل دقيقة"
+
+msgid "The server stopped while this one was leaving. It may have arrived, so it is not sent twice."
+msgstr "توقف الخادم أثناء إرسال هذه الرسالة. ربما وصلت، لذلك لا تُرسل مرتين."
+
+msgid "Your mail server asked to slow down. It carries on by itself in half an hour."
+msgstr "طلب خادم البريد التمهّل. يُستأنف الإرسال تلقائيًا بعد نصف ساعة."
+
+msgid "Paused: five emails in a row could not leave. Check Emails › Sending, then carry on."
+msgstr "توقف مؤقت: تعذّر إرسال خمس رسائل متتالية. راجع رسائل البريد › الإرسال، ثم تابع."
+
+msgid "The email has no content."
+msgstr "الرسالة بلا محتوى."
+
+msgid "New season"
+msgstr "موسم جديد"
+
+msgid "Open a season with its newest bouquets"
+msgstr "افتتح موسمًا بأحدث باقاته"
+
+msgid "A gift with a code"
+msgstr "هدية برمز"
+
+msgid "A discount on a ticket people can use at once"
+msgstr "خصم على تذكرة يستعملها الناس فورًا"
+
+msgid "The day is near"
+msgstr "اليوم يقترب"
+
+msgid "Valentine’s, Mother’s Day, Eid: one date, very large"
+msgstr "عيد الحب، عيد الأم، العيد: تاريخ واحد، كبير جدًا"
+
+msgid "Last call"
+msgstr "آخر نداء"
+
+msgid "A clock that really runs, down to the last order"
+msgstr "ساعة تعمل حقًا، حتى آخر طلب"
+
+msgid "Everyone’s favourites"
+msgstr "المفضّلة لدى الجميع"
+
+msgid "Your best sellers, always up to date"
+msgstr "أكثر باقاتك مبيعًا، محدّثة دائمًا"
+
+msgid "We miss you"
+msgstr "اشتقنا إليك"
+
+msgid "For those who have not ordered for a while"
+msgstr "لمن لم يطلبوا منذ فترة"
+
+msgid "A first hello to new members"
+msgstr "أول تحية للأعضاء الجدد"
+
+msgid "Just arrived"
+msgstr "وصلت للتو"
+
+msgid "Three or six new bouquets on their plinths"
+msgstr "ثلاث باقات جديدة أو ست على منصاتها"
+
+msgid "In their words"
+msgstr "بكلماتهم"
+
+msgid "A customer’s review tells it better"
+msgstr "مراجعة عميل تقولها أفضل"
+
+msgid "Bring people to your iPhone and Android app"
+msgstr "ادعُ الناس إلى تطبيقك على iPhone وAndroid"
+
+msgid "A few personal words, almost no pictures"
+msgstr "كلمات شخصية قليلة، وصور شبه معدومة"
+
+msgid "A story"
+msgstr "حكاية"
+
+msgid "Pictures and text, like a page of a magazine"
+msgstr "صور ونص، كصفحة من مجلة"
+
+msgid "Leaving our {letters}?"
+msgstr "هل تغادر {رسائلنا}؟"
+
+#. translators: 1: email address, 2: shop name
+msgid "%1$s will no longer receive news and offers from %2$s. Messages about your orders still arrive."
+msgstr "لن تصل إلى %1$s أخبار وعروض %2$s بعد الآن. أما رسائل طلباتك فتستمر في الوصول."
+
+msgid "You are {unsubscribed}"
+msgstr "تم {إلغاء اشتراكك}"
+
+#. translators: 1: email address, 2: shop name
+msgid "%1$s no longer receives news and offers from %2$s. Messages about your orders still arrive."
+msgstr "لم تعد أخبار وعروض %2$s تصل إلى %1$s. أما رسائل طلباتك فتستمر في الوصول."
+
+msgid "Good to have you {back}"
+msgstr "سعداء {بعودتك}"
+
+#. translators: 1: email address, 2: shop name
+msgid "Letters from %2$s will find you at %1$s again."
+msgstr "ستصلك رسائل %2$s على %1$s من جديد."
+
+msgid "This link is {incomplete}"
+msgstr "هذا الرابط {غير مكتمل}"
+
+msgid "Open it again from the email itself. If it still does not work, reply to that email and we will take you off by hand."
+msgstr "افتحه مرة أخرى من الرسالة نفسها. إن لم يعمل، فردّ على تلك الرسالة وسنلغي اشتراكك بأنفسنا."
+
+msgid "Yes, unsubscribe me"
+msgstr "نعم، ألغِ اشتراكي"
+
+msgid "No, keep my letters"
+msgstr "لا، أبقِ رسائلي"
+
+msgid "I changed my mind"
+msgstr "غيّرت رأيي"
+
+msgid "Where a line begins"
+msgstr "عند بداية السطر"
+
+msgid "In the middle"
+msgstr "في الوسط"
+
+msgid "Where a line ends"
+msgstr "عند نهاية السطر"
+
+msgid "As it is"
+msgstr "كما هي"
+
+msgid "Tall"
+msgstr "طويلة"
+
+msgid "Taller"
+msgstr "أطول"
+
+msgid "Wide"
+msgstr "عريضة"
+
+msgid "Wider"
+msgstr "أعرض"
+
+msgid "Very wide"
+msgstr "عريضة جدًا"
+
+msgid "Where it leads"
+msgstr "إلى أين يقود"
+
+msgid "Side"
+msgstr "الجهة"
+
+msgid "Like its row"
+msgstr "مثل صفه"
+
+msgid "Space under it"
+msgstr "المسافة أسفله"
+
+msgid "Nowhere"
+msgstr "بلا رابط"
+
+msgid "Capital letters"
+msgstr "أحرف كبيرة"
+
+msgid "Arabic has none and stays as it is."
+msgstr "لا توجد في العربية، فتبقى كما هي."
+
+msgid "What it says"
+msgstr "ما يقوله"
+
+msgid "Look"
+msgstr "المظهر"
+
+msgid "Filled"
+msgstr "ممتلئ"
+
+msgid "Outlined"
+msgstr "بإطار"
+
+msgid "Underlined"
+msgstr "بخط تحته"
+
+msgctxt "a button"
+msgid "Large"
+msgstr "كبير"
+
+msgid "From side to side"
+msgstr "بالعرض الكامل"
+
+msgid "With an arrow"
+msgstr "مع سهم"
+
+msgid "The flowers"
+msgstr "الزهور"
+
+msgid "Halo"
+msgstr "هالة"
+
+msgctxt "a shape"
+msgid "Sun"
+msgstr "شمس"
+
+msgctxt "a shape"
+msgid "Steps"
+msgstr "درجات"
+
+msgid "Orbit"
+msgstr "مدار"
+
+msgid "Format"
+msgstr "المقاس"
+
+msgid "Size of the flowers"
+msgstr "حجم الزهور"
+
+msgid "Where they stand"
+msgstr "موضعها"
+
+msgid "Colour of the stage"
+msgstr "لون المنصة"
+
+msgid "Colour of the petals"
+msgstr "لون البتلات"
+
+msgid "The page of this bouquet"
+msgstr "صفحة هذه الباقة"
+
+msgid "Rounded corners"
+msgstr "زوايا مستديرة"
+
+msgid "What it shows"
+msgstr "ما الذي تُظهره"
+
+msgid "Read aloud to people who cannot see it, and shown where a mailbox hides pictures."
+msgstr "تُقرأ بصوت عالٍ لمن لا يستطيع رؤيتها، وتظهر حيث تُخفي برامج البريد الصور."
+
+msgid "Like the look"
+msgstr "كما في المظهر"
+
+msgid "Round"
+msgstr "دائرية"
+
+msgid "A few"
+msgstr "قليلة"
+
+msgid "Some"
+msgstr "متوسطة"
+
+msgid "Many"
+msgstr "كثيرة"
+
+msgid "Which ones"
+msgstr "أي الباقات"
+
+msgid "One category"
+msgstr "فئة واحدة"
+
+msgid "I choose"
+msgstr "أختارها بنفسي"
+
+msgid "They are looked up when the email leaves, so names and prices are always right."
+msgstr "تُجلب لحظة إرسال الرسالة، فتكون الأسماء والأسعار صحيحة دائمًا."
+
+msgid "Your choice"
+msgstr "اختيارك"
+
+msgid "Two by two"
+msgstr "باقتان في الصف"
+
+msgid "Three by three"
+msgstr "ثلاث في الصف"
+
+msgid "Side to side"
+msgstr "جنبًا إلى جنب"
+
+msgid "One, very large"
+msgstr "واحدة، كبيرة جدًا"
+
+msgid "Cut out, on a stage"
+msgstr "مقصوصة على منصة"
+
+msgid "The photo"
+msgstr "الصورة كما هي"
+
+msgid "Button under each"
+msgstr "زر أسفل كل باقة"
+
+msgid "No button"
+msgstr "بلا زر"
+
+msgid "Above the discount"
+msgstr "فوق الخصم"
+
+msgid "Under the discount"
+msgstr "تحت الخصم"
+
+msgid "One tap, and the code is already in their basket."
+msgstr "نقرة واحدة، ويصبح الرمز في سلتهم."
+
+msgid "Say its last day"
+msgstr "ذكر آخر يوم له"
+
+msgid "Colour of the ticket"
+msgstr "لون التذكرة"
+
+msgid "It runs until"
+msgstr "يعمل حتى"
+
+msgid "The clock is drawn at the moment the email is opened, so it is right each time."
+msgstr "تُرسم الساعة لحظة فتح الرسالة، فتكون صحيحة في كل مرة."
+
+msgid "Above the clock"
+msgstr "فوق الساعة"
+
+msgid "Colour of the numbers"
+msgstr "لون الأرقام"
+
+msgid "Words beside it"
+msgstr "كلمات بجانبه"
+
+msgid "Very large"
+msgstr "كبير جدًا"
+
+msgid "Beside the words"
+msgstr "بجانب الكلمات"
+
+msgid "Colour of the number"
+msgstr "لون الرقم"
+
+msgid "Signed"
+msgstr "التوقيع"
+
+msgid "Colour of the card"
+msgstr "لون البطاقة"
+
+msgid "QR code"
+msgstr "رمز QR"
+
+msgid "Whoever reads on a computer points their phone at it. Phones do not show it."
+msgstr "من يقرأ على الحاسوب يوجّه هاتفه إليه. ولا يظهر على الهواتف."
+
+msgid "Fine"
+msgstr "رفيع"
+
+msgid "Bold"
+msgstr "عريض"
+
+msgid "Three dots"
+msgstr "ثلاث نقاط"
+
+msgid "Short"
+msgstr "قصير"
+
+msgid "Scripts, forms and styles from elsewhere are taken out: mailboxes refuse them."
+msgstr "تُزال منه السكربتات والنماذج والأنماط القادمة من مواقع أخرى، لأن برامج البريد ترفضها."
+
+msgid "Melts into"
+msgstr "يذوب في"
+
+msgid "Outlook shows the first colour alone."
+msgstr "يعرض Outlook اللون الأول فقط."
+
+msgid "Picture behind it"
+msgstr "صورة خلفه"
+
+msgid "Outlook shows the colour instead: choose one the words can be read on."
+msgstr "يعرض Outlook اللون بدلًا منها: اختر لونًا تُقرأ الكلمات فوقه."
+
+msgid "From edge to edge"
+msgstr "من الحافة إلى الحافة"
+
+msgid "The colour fills the whole width of the screen."
+msgstr "يملأ اللون عرض الشاشة كاملًا."
+
+msgid "Above"
+msgstr "فوق"
+
+msgid "Below"
+msgstr "تحت"
+
+msgid "At the sides"
+msgstr "على الجانبين"
+
+msgid "Between the columns"
+msgstr "بين الأعمدة"
+
+msgid "Everything in it"
+msgstr "كل ما فيه"
+
+msgid "The columns meet"
+msgstr "محاذاة الأعمدة"
+
+msgid "At the top"
+msgstr "من الأعلى"
+
+msgid "At the bottom"
+msgstr "من الأسفل"
+
+msgid "One under the other on phones"
+msgstr "تحت بعضها على الهواتف"
+
+msgid "On phones, the last column first"
+msgstr "على الهواتف، العمود الأخير أولًا"
+
+msgid "Not on phones"
+msgstr "ليس على الهواتف"
+
+msgid "Only computers show it."
+msgstr "تعرضه الحواسيب فقط."
+
+msgid "First link"
+msgstr "الرابط الأول"
+
+msgid "Second link"
+msgstr "الرابط الثاني"
+
+msgid "Third link"
+msgstr "الرابط الثالث"
+
+msgid "Fourth link"
+msgstr "الرابط الرابع"
+
+msgid "Your site has no logo yet, so the name of the shop stands here."
+msgstr "لا يوجد شعار لموقعك بعد، لذلك يظهر اسم المتجر هنا."
+
+msgid "Add the addresses of your app first, in Flora Admin › App. Until then nobody sees this block."
+msgstr "أضف روابط تطبيقك أولًا في Flora Admin › التطبيق. لن يرى أحد هذه القطعة قبل ذلك."
+
+msgid "Add your social addresses first, in the shop’s settings. Until then nobody sees this block."
+msgstr "أضف حساباتك على مواقع التواصل أولًا في إعدادات المتجر. لن يرى أحد هذه القطعة قبل ذلك."
+
+msgid "For those who know how to write it. Mailboxes each read HTML their own way: send yourself a test."
+msgstr "لمن يعرف كتابته. كل برنامج بريد يقرأ HTML بطريقته: أرسل رسالة اختبار إلى نفسك."
+
+msgid "Openings"
+msgstr "افتتاحيات"
+
+msgid "Offers and dates"
+msgstr "عروض ومواعيد"
+
+msgid "Endings"
+msgstr "خواتيم"
+
+msgid "A very large title"
+msgstr "عنوان كبير جدًا"
+
+msgid "Flowers in full bloom"
+msgstr "زهور في أوج تفتّحها"
+
+msgid "A gift, and the sun"
+msgstr "هدية وشمس"
+
+msgid "One strong colour"
+msgstr "لون واحد قوي"
+
+msgid "A ribbon around it"
+msgstr "شريطة تلفّها"
+
+msgid "Flowers first, then hello"
+msgstr "الزهور أولًا ثم التحية"
+
+msgid "On the steps"
+msgstr "على الدرجات"
+
+msgid "One date, very large"
+msgstr "تاريخ واحد كبير جدًا"
+
+msgid "A ticket with a code"
+msgstr "تذكرة برمز"
+
+msgid "A clock that runs"
+msgstr "ساعة تعمل"
+
+msgid "Your app"
+msgstr "تطبيقك"
+
+msgid "Four new bouquets"
+msgstr "أربع باقات جديدة"
+
+msgid "Three favourites"
+msgstr "ثلاث باقات مفضّلة"
+
+msgid "Four favourites"
+msgstr "أربع باقات مفضّلة"
+
+msgid "Six on their plinths"
+msgstr "ست على منصاتها"
+
+msgid "Say it, then a button"
+msgstr "كلمة ثم زر"
+
+msgid "Picture and words"
+msgstr "صورة وكلمات"
+
+msgid "Words and picture"
+msgstr "كلمات وصورة"
+
+msgid "Three columns"
+msgstr "ثلاثة أعمدة"
+
+msgid "A handwritten card"
+msgstr "بطاقة مكتوبة بخط اليد"
+
+msgid "A customer’s words"
+msgstr "كلمات عميل"
+
+msgid "A letter"
+msgstr "رسالة شخصية"
+
+msgid "One last invitation"
+msgstr "دعوة أخيرة"
+
+msgid "Petals to finish"
+msgstr "بتلات للختام"
+
+msgid "This email is no longer there"
+msgstr "هذه الرسالة لم تعد موجودة"
+
+msgid "It may have been deleted. Your other emails are where you left them."
+msgstr "ربما حُذفت. رسائلك الأخرى في مكانها."
+
+msgid "All emails"
+msgstr "كل الرسائل"
+
+msgid "Name of the email"
+msgstr "اسم الرسالة"
+
+msgid "Only you see this name"
+msgstr "أنت وحدك ترى هذا الاسم"
+
+msgctxt "the work"
+msgid "Saved"
+msgstr "محفوظ"
+
+msgid "Not saved. Try again"
+msgstr "لم يُحفظ. أعد المحاولة"
+
+msgid "Undo"
+msgstr "تراجع"
+
+msgid "Redo"
+msgstr "إعادة"
+
+msgctxt "a step"
+msgid "Design"
+msgstr "التصميم"
+
+msgid "People"
+msgstr "جهات الاتصال"
+
+msgid "Send"
+msgstr "إرسال"
+
+msgid "All designs"
+msgstr "كل التصاميم"
+
+msgid "More"
+msgstr "المزيد"
+
+msgid "Write an email with it"
+msgstr "إنشاء رسالة بهذا التصميم"
+
+msgid "Keep as one of my designs"
+msgstr "الاحتفاظ به ضمن تصاميمي"
+
+msgid "Copy this design"
+msgstr "نسخ هذا التصميم"
+
+msgid "It waits in your designs, ready for the next email."
+msgstr "ينتظرك ضمن تصاميمك، جاهزًا للرسالة التالية."
+
+msgid "Keep"
+msgstr "احتفاظ"
+
+msgid "Kept in your designs."
+msgstr "حُفظ ضمن تصاميمك."
+
+msgid "Duplicate this email"
+msgstr "تكرار هذه الرسالة"
+
+msgid "Dark studio"
+msgstr "استوديو داكن"
+
+msgid "Light studio"
+msgstr "استوديو فاتح"
+
+#. translators: %s: name of the email
+msgid "Delete “%s”?"
+msgstr "هل تريد حذف «%s»؟"
+
+msgid "This draft goes away for good."
+msgstr "ستُحذف هذه المسودة نهائيًا."
+
+#. translators: %s: name of the design
+msgid "Delete the design “%s”?"
+msgstr "هل تريد حذف التصميم «%s»؟"
+
+msgid "Emails already made from it stay as they are."
+msgstr "الرسائل التي أُنشئت منه تبقى كما هي."
+
+#. translators: %s: day and time
+msgid "It leaves by itself: %s. Until then you can look at it, or take it back to change it."
+msgstr "تُرسل تلقائيًا: %s. حتى ذلك الحين يمكنك الاطلاع عليها، أو إعادتها إلى المسودات لتعديلها."
+
+msgid "This email is scheduled. Take it back to draft to change it."
+msgstr "هذه الرسالة مجدولة. أعدها إلى المسودات لتعديلها."
+
+msgid "Back to draft"
+msgstr "إعادة إلى المسودات"
+
+msgid "Screen"
+msgstr "الشاشة"
+
+msgid "Both"
+msgstr "كلاهما"
+
+msgid "Add a language"
+msgstr "إضافة لغة"
+
+msgid "This email has changed elsewhere"
+msgstr "تغيّرت هذه الرسالة في مكان آخر"
+
+msgid "Another tab, or someone else, has saved it since you opened it. Which one stays?"
+msgstr "حفظها تبويب آخر، أو شخص آخر، بعد أن فتحتها. أي نسخة تبقى؟"
+
+msgid "Keep mine"
+msgstr "الاحتفاظ بنسختي"
+
+msgid "Open the other one"
+msgstr "فتح النسخة الأخرى"
+
+msgid "Changes from last time"
+msgstr "تغييرات من المرة السابقة"
+
+msgid "Some of your last changes never reached the shop. This browser kept them. Bring them back?"
+msgstr "بعض تغييراتك الأخيرة لم تصل إلى المتجر، واحتفظ بها هذا المتصفح. هل تريد استعادتها؟"
+
+msgid "Bring them back"
+msgstr "استعادتها"
+
+msgid "Leave them out"
+msgstr "تجاهلها"
+
+msgid "The email"
+msgstr "الرسالة"
+
+#. translators: %s: number of the row
+msgid "Row %s"
+msgstr "الصف %s"
+
+#. translators: %s: widths of its columns, such as "50 / 50"
+msgid "A row of %s"
+msgstr "صف %s"
+
+#. translators: %s: number of the column
+msgid "Column %s"
+msgstr "العمود %s"
+
+msgid "The end of the email"
+msgstr "نهاية الرسالة"
+
+msgid "Add a row here"
+msgstr "إضافة صف هنا"
+
+msgid "What comes first?"
+msgstr "بماذا تبدأ؟"
+
+msgid "Drag anything onto the page, or begin with one of these."
+msgstr "اسحب أي شيء إلى الصفحة، أو ابدأ بواحد من هذه."
+
+msgid "Choose a ready section"
+msgstr "اختر قسمًا جاهزًا"
+
+msgid "Drag to move it"
+msgstr "اسحب لتحريكه"
+
+#. translators: %s: name of the block
+msgid "Move “%s”: drag it, or use the arrow keys"
+msgstr "تحريك «%s»: اسحبه، أو استخدم مفاتيح الأسهم"
+
+msgid "Choose its row"
+msgstr "تحديد صفه"
+
+msgid "Copied. Paste it here or in another email."
+msgstr "تم النسخ. الصقه هنا أو في رسالة أخرى."
+
+msgid "An email this long would be cut off. Take a row out first."
+msgstr "رسالة بهذا الطول ستُقطع. احذف صفًا أولًا."
+
+msgid "Empty"
+msgstr "فارغ"
+
+msgid "now"
+msgstr "الآن"
+
+msgid "Accent"
+msgstr "إبراز"
+
+msgid "Crossed out"
+msgstr "يتوسطه خط"
+
+msgid "Colour of the words"
+msgstr "لون الكلمات"
+
+msgid "Numbered list"
+msgstr "قائمة مرقّمة"
+
+msgid "Their name"
+msgstr "اسم المستلم"
+
+msgid "Hello, with their first name"
+msgstr "تحية بالاسم الأول"
+
+msgid "Address of the link"
+msgstr "عنوان الرابط"
+
+msgid "Remove the link"
+msgstr "إزالة الرابط"
+
+msgid "Its own colour"
+msgstr "لونه الأصلي"
+
+msgid "Another colour"
+msgstr "لون آخر"
+
+msgid "Space above"
+msgstr "المسافة فوقه"
+
+msgid "Space below"
+msgstr "المسافة تحته"
+
+msgid "Width of the columns"
+msgstr "عرض الأعمدة"
+
+msgid "Drop a block here"
+msgstr "أفلت قطعة هنا"
+
+msgid "Write a title"
+msgstr "اكتب عنوانًا"
+
+msgid "Write here"
+msgstr "اكتب هنا"
+
+msgid "Nobody sees this block yet"
+msgstr "لا يرى أحد هذه القطعة بعد"
+
+msgid "On its way…"
+msgstr "في الطريق…"
+
+msgid "Choose the bouquets"
+msgstr "اختر الباقات"
+
+msgid "Choose a coupon"
+msgstr "اختر قسيمة"
+
+msgid "Say when it ends"
+msgstr "حدّد موعد الانتهاء"
+
+msgid "Choose the day"
+msgstr "اختر اليوم"
+
+msgid "Choose a review"
+msgstr "اختيار تقييم"
+
+msgid "Add the addresses of your app first"
+msgstr "أضف روابط تطبيقك أولًا"
+
+msgid "Add your social addresses first"
+msgstr "أضف حساباتك على مواقع التواصل أولًا"
+
+msgid "Write the first link"
+msgstr "اكتب الرابط الأول"
+
+msgid "Write your HTML"
+msgstr "اكتب HTML الخاص بك"
+
+msgid "Choose the flowers"
+msgstr "اختر الزهور"
+
+msgid "Blocks"
+msgstr "القطع"
+
+msgid "Layers"
+msgstr "الطبقات"
+
+msgid "From your shop"
+msgstr "من متجرك"
+
+msgid "Space and more"
+msgstr "مسافات والمزيد"
+
+msgid "Drag one into the email, or click it: it goes after what is chosen."
+msgstr "اسحب قطعة إلى الرسالة أو انقر عليها، فتُضاف بعد القطعة المحددة."
+
+msgid "A ready section"
+msgstr "قسم جاهز"
+
+msgid "Ready sections"
+msgstr "أقسام جاهزة"
+
+#. translators: %s: name of the section
+msgid "Add “%s”"
+msgstr "إضافة «%s»"
+
+msgctxt "typefaces"
+msgid "Letters"
+msgstr "الخطوط"
+
+msgid "Back to the look’s own"
+msgstr "العودة إلى ما يحدده المظهر"
+
+msgid "Take the colours of a bouquet"
+msgstr "أخذ ألوان باقة"
+
+msgid "Whose colours?"
+msgstr "ألوان أي باقة؟"
+
+#. translators: %s: name of the bouquet
+msgid "The email now wears the colours of %s."
+msgstr "ترتدي الرسالة الآن ألوان %s."
+
+msgid "Accent words"
+msgstr "الكلمات المميزة"
+
+msgid "Slanted"
+msgstr "مائل"
+
+msgctxt "weight of letters"
+msgid "Light"
+msgstr "خفيف"
+
+msgid "Coloured"
+msgstr "ملوّن"
+
+msgid "The words of a title marked with the flower."
+msgstr "كلمات العنوان المعلَّمة بالزهرة."
+
+msgid "Cards and pictures"
+msgstr "البطاقات والصور"
+
+msgid "No colour"
+msgstr "بلا لون"
+
+msgid "Chosen by the look"
+msgstr "يختاره المظهر"
+
+msgid "Around the email"
+msgstr "حول الرسالة"
+
+msgid "Tint"
+msgstr "لمسة لون"
+
+msgid "Main colour"
+msgstr "اللون الرئيسي"
+
+msgid "Words on buttons"
+msgstr "كلمات الأزرار"
+
+msgid "Nothing yet. Add a section or a block."
+msgstr "لا شيء بعد. أضف قسمًا أو قطعة."
+
+msgid "Click anything in the email to change it. Here is what belongs to the whole of it."
+msgstr "انقر على أي شيء في الرسالة لتغييره. وهنا ما يخص الرسالة كلها."
+
+msgid "In the inbox"
+msgstr "في صندوق البريد"
+
+msgid "Six to nine words. {first_name} puts their name in it."
+msgstr "من ست إلى تسع كلمات. يضع {first_name} اسم المستلم فيه."
+
+msgid "No subject yet"
+msgstr "لا موضوع بعد"
+
+msgid "The line after it"
+msgstr "السطر الذي يليه"
+
+msgid "Most inboxes show it beside the subject."
+msgstr "تعرضه معظم صناديق البريد بجانب الموضوع."
+
+msgid "A reason to open it"
+msgstr "سبب لفتحها"
+
+#. translators: %s: email address
+msgid "It leaves from %s."
+msgstr "تُرسل من %s."
+
+msgid "Each person receives it in their own language. A text you leave empty shows the first language that has one."
+msgstr "يستلمها كل شخص بلغته. والنص الذي تتركه فارغًا يظهر بأول لغة كُتب بها."
+
+msgid "An email needs one language at least."
+msgstr "تحتاج الرسالة إلى لغة واحدة على الأقل."
+
+msgid "Falling petals"
+msgstr "بتلات متساقطة"
+
+msgid "Petals drift over the flowers in Apple Mail and Samsung Mail. Other mailboxes show the picture, still."
+msgstr "تنساب البتلات فوق الزهور في Apple Mail وSamsung Mail. أما البرامج الأخرى فتعرض الصورة ثابتة."
+
+msgid "Its place"
+msgstr "موضعه"
+
+msgid "Ground"
+msgstr "الخلفية"
+
+msgid "Space"
+msgstr "المسافات"
+
+msgid "A last word"
+msgstr "كلمة أخيرة"
+
+msgid "Opening hours, a phone number, a thank you."
+msgstr "مواعيد العمل، رقم هاتف، كلمة شكر."
+
+msgid "You have not added any social address yet."
+msgstr "لم تضف أي حساب على مواقع التواصل بعد."
+
+msgid "Always there"
+msgstr "موجود دائمًا"
+
+msgid "Your name and address, why they receive it, and the link to unsubscribe. The law asks for them, and mailboxes trust emails that have them."
+msgstr "اسمك وعنوانك، وسبب وصول الرسالة إليهم، ورابط إلغاء الاشتراك. يطلبها القانون، وتثق برامج البريد بالرسائل التي تحتوي عليها."
+
+msgid "Change these words"
+msgstr "تغيير هذه الكلمات"
+
+msgid "From the shop"
+msgstr "من المتجر"
+
+msgid "Where should it lead?"
+msgstr "إلى أين يقود؟"
+
+msgid "Search bouquets, categories and pages"
+msgstr "ابحث في الباقات والفئات والصفحات"
+
+msgid "Search bouquets"
+msgstr "ابحث في الباقات"
+
+msgid "Search coupons"
+msgstr "ابحث في القسائم"
+
+msgid "Which flowers?"
+msgstr "أي زهور؟"
+
+msgid "Which bouquets?"
+msgstr "أي باقات؟"
+
+msgid "Which coupon?"
+msgstr "أي قسيمة؟"
+
+msgid "Whose words?"
+msgstr "كلمات من؟"
+
+msgid "Another picture"
+msgstr "صورة أخرى"
+
+msgid "Change the bouquets"
+msgstr "تغيير الباقات"
+
+msgid "Your best flowers"
+msgstr "أجمل زهورك"
+
+msgid "Chosen by themselves"
+msgstr "تُختار تلقائيًا"
+
+msgid "No bouquet found with a picture that can be cut out."
+msgstr "لا توجد باقة بصورة يمكن قصّ خلفيتها."
+
+msgid "No coupon that still works. Make a new one."
+msgstr "لا توجد قسيمة سارية. أنشئ واحدة جديدة."
+
+msgid "No reviews yet. Customers’ words appear here once you publish them."
+msgstr "لا مراجعات بعد. تظهر كلمات العملاء هنا بمجرد نشرها."
+
+msgid "sold out"
+msgstr "نفدت"
+
+msgid "Take it out"
+msgstr "إزالتها"
+
+msgid "In a day"
+msgstr "بعد يوم"
+
+msgid "In 3 days"
+msgstr "بعد 3 أيام"
+
+msgid "In a week"
+msgstr "بعد أسبوع"
+
+msgid "New coupon"
+msgstr "قسيمة جديدة"
+
+msgid "Short, and easy to type on a phone."
+msgstr "قصير وسهل الكتابة على الهاتف."
+
+msgid "What it gives"
+msgstr "ما الذي تمنحه"
+
+msgid "A percentage"
+msgstr "نسبة مئوية"
+
+msgid "An amount"
+msgstr "مبلغ"
+
+msgid "How much"
+msgstr "المقدار"
+
+msgid "Last day"
+msgstr "آخر يوم"
+
+msgid "From an order of"
+msgstr "للطلبات من"
+
+msgid "Once for each customer"
+msgstr "مرة واحدة لكل عميل"
+
+msgid "Make it"
+msgstr "إنشاؤها"
+
+#. translators: %s: coupon code
+msgid "The coupon %s works from now on."
+msgstr "القسيمة %s سارية من الآن."
+
+msgid "no longer works"
+msgstr "لم تعد سارية"
+
+msgid "not found in your shop"
+msgstr "غير موجودة في متجرك"
+
+msgid "Your name stands where each person’s own will be. Links lead nowhere here."
+msgstr "يظهر اسمك حيث سيظهر اسم كل مستلم. والروابط لا تقود إلى مكان هنا."
+
+msgid "Send yourself a test"
+msgstr "أرسل رسالة اختبار إلى نفسك"
+
+msgid "It arrives exactly as it will for everyone. Open it on your phone too."
+msgstr "تصل تمامًا كما ستصل إلى الجميع. افتحها على هاتفك أيضًا."
+
+msgid "Up to five addresses, with a comma between them."
+msgstr "خمسة عناوين كحد أقصى، تفصل بينها فاصلة."
+
+msgid "In"
+msgstr "اللغة"
+
+msgid "Send the test"
+msgstr "إرسال الاختبار"
+
+#. translators: %s: email addresses
+msgid "On its way to %s. If it does not come, look in the spam folder."
+msgstr "في الطريق إلى %s. إن لم تصل، فابحث في مجلد الرسائل المزعجة."
+
+msgid "Open the sending settings"
+msgstr "فتح إعدادات الإرسال"
+
+msgid "Keyboard shortcuts"
+msgstr "اختصارات لوحة المفاتيح"
+
+msgid "Save now"
+msgstr "الحفظ الآن"
+
+msgid "Write in what is chosen"
+msgstr "الكتابة في القطعة المحددة"
+
+msgid "Out of the text, then to its row"
+msgstr "الخروج من النص، ثم إلى صفه"
+
+msgid "The block before or after"
+msgstr "القطعة السابقة أو التالية"
+
+msgid "Move it up or down"
+msgstr "نقلها إلى الأعلى أو الأسفل"
+
+msgid "Cut"
+msgstr "قص"
+
+msgid "Paste, in another email too"
+msgstr "لصق، وفي رسالة أخرى أيضًا"
+
+msgid "Hold Shift with the arrow keys on a slider to go ten by ten. Double-click it to go back."
+msgstr "اضغط Shift مع مفاتيح الأسهم على شريط التمرير للتحرك عشرًا عشرًا. وانقر عليه مرتين للعودة إلى القيمة الأصلية."
+
+msgid "Who receives it?"
+msgstr "من يستلمها؟"
+
+msgid "Choose as many as you like. Someone who is in several receives it once, and whoever unsubscribed never does."
+msgstr "اختر ما تشاء من المجموعات. من يوجد في أكثر من واحدة يستلمها مرة واحدة، ومن ألغى اشتراكه لا يستلمها أبدًا."
+
+msgid "Members"
+msgstr "الأعضاء"
+
+msgid "Have an account in the shop"
+msgstr "لديهم حساب في المتجر"
+
+msgid "Customers"
+msgstr "العملاء"
+
+msgid "Have ordered, with or without an account"
+msgstr "طلبوا من قبل، بحساب أو من دونه"
+
+msgid "Sign-ups"
+msgstr "المشتركون"
+
+msgid "Asked for your news in a form or a popup"
+msgstr "طلبوا أخبارك عبر نموذج أو نافذة منبثقة"
+
+msgid "All contacts"
+msgstr "كل جهات الاتصال"
+
+msgid "Everyone in People, from files too"
+msgstr "كل من في جهات الاتصال، ومن الملفات أيضًا"
+
+msgid "One person, or a few"
+msgstr "شخص واحد أو بضعة أشخاص"
+
+msgid "Write a name to find someone, or an address."
+msgstr "اكتب اسمًا للعثور على شخص، أو اكتب عنوانًا."
+
+msgid "Name or address"
+msgstr "اسم أو عنوان"
+
+#. translators: %s: name or address
+msgid "Take %s off"
+msgstr "إزالة %s"
+
+msgid "Your lists"
+msgstr "قوائمك"
+
+msgid "Addresses from a file, or groups you made in People."
+msgstr "عناوين من ملف، أو مجموعات أنشأتها في جهات الاتصال."
+
+msgid "Add a file of addresses"
+msgstr "إضافة ملف عناوين"
+
+msgid "Excel, CSV, contacts, or pasted"
+msgstr "ملف Excel أو CSV أو جهات اتصال، أو نص ملصق"
+
+msgid "From an earlier email"
+msgstr "من رسالة سابقة"
+
+msgid "Write again to those who did not open it, or to those it interested."
+msgstr "راسل من جديد من لم يفتحوها، أو من أثارت اهتمامهم."
+
+msgid "Which email"
+msgstr "أي رسالة"
+
+msgid "Opened it"
+msgstr "فتحوها"
+
+msgid "Did not open it"
+msgstr "لم يفتحوها"
+
+msgid "Clicked"
+msgstr "نقروا"
+
+msgid "Among them, only…"
+msgstr "من بينهم، فقط…"
+
+msgid "By their orders"
+msgstr "حسب طلباتهم"
+
+msgid "Have ordered"
+msgstr "طلبوا من قبل"
+
+msgid "Have ordered more than once"
+msgstr "طلبوا أكثر من مرة"
+
+msgid "Have never ordered"
+msgstr "لم يطلبوا قط"
+
+msgid "Have ordered lately"
+msgstr "طلبوا مؤخرًا"
+
+msgid "Have not ordered for a while"
+msgstr "لم يطلبوا منذ فترة"
+
+msgid "In the last"
+msgstr "خلال آخر"
+
+msgid "Not in the last"
+msgstr "ليس خلال آخر"
+
+msgid "Who read"
+msgstr "لغة القراءة"
+
+msgid "Give people a rest"
+msgstr "لا تُثقل على أحد"
+
+msgid "Leaves out whoever has just received another of your emails."
+msgstr "يستبعد من وصلته للتو رسالة أخرى من رسائلك."
+
+#. translators: %s: language
+msgid "in %s"
+msgstr "%s"
+
+#. translators: %s: time, such as "about 2 hours"
+msgid "All of it takes %s"
+msgstr "يستغرق الإرسال كله %s"
+
+msgid "On to sending"
+msgstr "إلى الإرسال"
+
+msgid "Ready to leave?"
+msgstr "جاهزة للإرسال؟"
+
+msgid "Say when, and let the shop look it over once more."
+msgstr "حدّد الموعد، ودع المتجر يراجعها مرة أخيرة."
+
+msgid "It leaves as soon as you say so"
+msgstr "تُرسل فور موافقتك"
+
+msgid "Later"
+msgstr "لاحقًا"
+
+msgid "Choose the day and the hour"
+msgstr "اختر اليوم والساعة"
+
+#. translators: %s: time zone, such as "Africa/Casablanca"
+msgid "The shop’s own time (%s)."
+msgstr "بتوقيت المتجر (%s)."
+
+msgid "Tonight"
+msgstr "الليلة"
+
+#. translators: %s: hour, such as "10:00"
+msgid "Tomorrow, %s"
+msgstr "غدًا، %s"
+
+#. translators: %s: name of an occasion
+msgid "Three days before %s"
+msgstr "قبل %s بثلاثة أيام"
+
+msgid "Again"
+msgstr "التكرار"
+
+msgid "Once"
+msgstr "مرة واحدة"
+
+msgid "Every week"
+msgstr "كل أسبوع"
+
+msgid "Every month"
+msgstr "كل شهر"
+
+msgid "Each time, bouquets and prices are looked up afresh, and new people receive it too."
+msgstr "في كل مرة تُجلب الباقات والأسعار من جديد، وتصل إلى الأشخاص الجدد أيضًا."
+
+msgid "Before it leaves"
+msgstr "قبل الإرسال"
+
+msgid "Look again"
+msgstr "مراجعة من جديد"
+
+msgid "Everything is in order"
+msgstr "كل شيء على ما يرام"
+
+msgid "Words, links, pictures, people and sending: all looked over."
+msgstr "الكلمات والروابط والصور والأشخاص والإرسال: تمت مراجعتها كلها."
+
+msgid "Fix it"
+msgstr "إصلاح"
+
+msgid "Choose people"
+msgstr "اختيار المستلمين"
+
+msgid "Send yourself a test first"
+msgstr "أرسل اختبارًا إلى نفسك أولًا"
+
+msgid "What you see on your own phone is what they will see."
+msgstr "ما تراه على هاتفك هو ما سيرونه."
+
+msgctxt "a button"
+msgid "Schedule"
+msgstr "جدولة"
+
+msgid "Once it has left, it cannot be called back."
+msgstr "بعد إرسالها لا يمكن استرجاعها."
+
+msgid "Yes, send it"
+msgstr "نعم، أرسلها"
+
+msgid "Not yet"
+msgstr "ليس بعد"
+
+msgid "You can watch it leave, pause it, and see who opens it."
+msgstr "يمكنك متابعة إرسالها، وإيقافها مؤقتًا، ومعرفة من يفتحها."
+
+msgid "It is waiting for its hour"
+msgstr "تنتظر موعدها"
+
+#. translators: 1: day and time, 2: how many people, such as "340 people"
+msgid "It leaves by itself: %1$s, to %2$s. Until then you can still take it back."
+msgstr "تُرسل تلقائيًا: %1$s (%2$s). ويمكنك إعادتها إلى المسودات حتى ذلك الحين."
+
+msgid "Another email"
+msgstr "رسالة أخرى"
+
+#. translators: %s: number
+msgid "%s person"
+msgid_plural "%s people"
+msgstr[0] "لا أحد"
+msgstr[1] "شخص واحد"
+msgstr[2] "شخصان"
+msgstr[3] "%s أشخاص"
+msgstr[4] "%s شخصًا"
+msgstr[5] "%s شخص"
+
+#. translators: the number itself stands above it
+msgid "person receives it"
+msgid_plural "people receive it"
+msgstr[0] "شخص يستلمها"
+msgstr[1] "شخص يستلمها"
+msgstr[2] "شخص يستلمها"
+msgstr[3] "أشخاص يستلمونها"
+msgstr[4] "شخصًا يستلمونها"
+msgstr[5] "شخص يستلمونها"
+
+#. translators: %s: number
+msgid "and %s more"
+msgid_plural "and %s more"
+msgstr[0] "ولا أحد غيرهم"
+msgstr[1] "وواحد آخر"
+msgstr[2] "واثنان آخران"
+msgstr[3] "و%s آخرون"
+msgstr[4] "و%s آخرون"
+msgstr[5] "و%s آخرون"
+
+#. translators: %s: number of people
+msgid "%s left out by your choices"
+msgid_plural "%s left out by your choices"
+msgstr[0] "لم تستبعد اختياراتك أحدًا"
+msgstr[1] "شخص واحد استبعدته اختياراتك"
+msgstr[2] "شخصان استبعدتهما اختياراتك"
+msgstr[3] "%s أشخاص استبعدتهم اختياراتك"
+msgstr[4] "%s شخصًا استبعدتهم اختياراتك"
+msgstr[5] "%s شخص استبعدتهم اختياراتك"
+
+#. translators: %s: number of people
+msgid "%s is resting"
+msgid_plural "%s are resting"
+msgstr[0] "لا أحد راسلته للتو"
+msgstr[1] "شخص واحد راسلته للتو"
+msgstr[2] "شخصان راسلتهما للتو"
+msgstr[3] "%s أشخاص راسلتهم للتو"
+msgstr[4] "%s شخصًا راسلتهم للتو"
+msgstr[5] "%s شخص راسلتهم للتو"
+
+#. translators: %s: number of people
+msgid "%s unsubscribed and stays out"
+msgid_plural "%s unsubscribed and stay out"
+msgstr[0] "لا أحد ألغى اشتراكه"
+msgstr[1] "شخص واحد ألغى اشتراكه، ولن تصله"
+msgstr[2] "شخصان ألغيا اشتراكهما، ولن تصلهما"
+msgstr[3] "%s أشخاص ألغوا اشتراكهم، ولن تصلهم"
+msgstr[4] "%s شخصًا ألغوا اشتراكهم، ولن تصلهم"
+msgstr[5] "%s شخص ألغوا اشتراكهم، ولن تصلهم"
+
+#. translators: %s: number of addresses
+msgid "%s address no longer exists"
+msgid_plural "%s addresses no longer exist"
+msgstr[0] "كل العناوين موجودة"
+msgstr[1] "عنوان واحد لم يعد موجودًا"
+msgstr[2] "عنوانان لم يعودا موجودين"
+msgstr[3] "%s عناوين لم تعد موجودة"
+msgstr[4] "%s عنوانًا لم يعد موجودًا"
+msgstr[5] "%s عنوان لم يعد موجودًا"
+
+#. translators: %s: number of addresses
+msgid "%s address is not complete"
+msgid_plural "%s addresses are not complete"
+msgstr[0] "كل العناوين كاملة"
+msgstr[1] "عنوان واحد غير كامل"
+msgstr[2] "عنوانان غير كاملين"
+msgstr[3] "%s عناوين غير كاملة"
+msgstr[4] "%s عنوانًا غير كامل"
+msgstr[5] "%s عنوان غير كامل"
+
+#. translators: %s: number of people
+msgid "Send to %s person"
+msgid_plural "Send to %s people"
+msgstr[0] "إرسال"
+msgstr[1] "إرسال إلى شخص واحد"
+msgstr[2] "إرسال إلى شخصين"
+msgstr[3] "إرسال إلى %s أشخاص"
+msgstr[4] "إرسال إلى %s شخصًا"
+msgstr[5] "إرسال إلى %s شخص"
+
+#. translators: %s: number of people
+msgid "Schedule for %s person"
+msgid_plural "Schedule for %s people"
+msgstr[0] "جدولة"
+msgstr[1] "جدولة لشخص واحد"
+msgstr[2] "جدولة لشخصين"
+msgstr[3] "جدولة لعدد %s أشخاص"
+msgstr[4] "جدولة لعدد %s شخصًا"
+msgstr[5] "جدولة لعدد %s شخص"
+
+#. translators: %s: number of people
+msgid "Send it to %s person now?"
+msgid_plural "Send it to %s people now?"
+msgstr[0] "هل تريد إرسالها الآن؟"
+msgstr[1] "هل تريد إرسالها الآن إلى شخص واحد؟"
+msgstr[2] "هل تريد إرسالها الآن إلى شخصين؟"
+msgstr[3] "هل تريد إرسالها الآن إلى %s أشخاص؟"
+msgstr[4] "هل تريد إرسالها الآن إلى %s شخصًا؟"
+msgstr[5] "هل تريد إرسالها الآن إلى %s شخص؟"
+
+msgid "Corner card"
+msgstr "بطاقة في الزاوية"
+
+msgid "Your ad or your own photo; portrait works best. Without one, your flowers stand there."
+msgstr "إعلانك أو صورتك الخاصة، والصور الطولية أنسب. من دونها تقف زهورك مكانها."
+
+msgid "Photo for phones"
+msgstr "صورة للهواتف"
+
+msgid "Optional, taller than wide. Empty: the same picture."
+msgstr "اختيارية، ارتفاعها أكبر من عرضها. إذا تُركت فارغة: الصورة نفسها."
+
+msgid "Without a photo"
+msgstr "من دون صورة"
+
+msgid "Your flowers"
+msgstr "زهورك"
+
+msgid "Words only"
+msgstr "كلمات فقط"
+
+msgid "Which flowers"
+msgstr "أي زهور"
+
+msgid "Empty: your best seller."
+msgstr "إذا تُرك فارغًا: الأكثر مبيعًا لديك."
+
+msgid "Words in {braces} stand out. For a picture ad this is what screen readers say."
+msgstr "الكلمات بين {قوسين} تبرز عن غيرها. وفي الإعلان المصوّر، هذا ما تنطقه برامج قراءة الشاشة."
+
+msgid "Choose the picture of your ad."
+msgstr "اختر صورة إعلانك."
+
+msgid "It shows once the app has a store link: Flora Admin › App."
+msgstr "تظهر بمجرد إضافة رابط متجر للتطبيق: Flora Admin › التطبيق."
+
+msgid "Seasonal letter"
+msgstr "رسالة الموسم"
+
+msgid "Code for a first order"
+msgstr "رمز للطلب الأول"
+
+msgid "Today’s picks"
+msgstr "اختيارات اليوم"
+
+msgid "Occasion announcement"
+msgstr "إعلان عن مناسبة"
+
+msgid "Get the app"
+msgstr "تحميل التطبيق"
+
+msgid "Ready popups"
+msgstr "نوافذ منبثقة جاهزة"
+
+msgid "Finished popups in English, French and Arabic. They arrive switched off: change the words, the picture and when they open, then switch on the ones you want."
+msgstr "نوافذ منبثقة مكتملة بالإنجليزية والفرنسية والعربية. تُضاف غير مفعّلة: غيّر الكلمات والصورة وموعد ظهورها، ثم فعّل ما تريده منها."
+
+#. translators: %s: number of popups
+msgid "Add %s ready popup"
+msgid_plural "Add %s ready popups"
+msgstr[0] "لا نوافذ جاهزة لإضافتها"
+msgstr[1] "إضافة نافذة جاهزة واحدة"
+msgstr[2] "إضافة نافذتين جاهزتين"
+msgstr[3] "إضافة %s نوافذ جاهزة"
+msgstr[4] "إضافة %s نافذة جاهزة"
+msgstr[5] "إضافة %s نافذة جاهزة"
+
+#. translators: %s: number of popups
+msgid "%s ready popup added. It is switched off until you switch it on."
+msgid_plural "%s ready popups added. They are switched off until you switch them on."
+msgstr[0] "لم تُضف أي نافذة."
+msgstr[1] "أُضيفت نافذة جاهزة واحدة، وتبقى غير مفعّلة حتى تفعّلها."
+msgstr[2] "أُضيفت نافذتان جاهزتان، وتبقيان غير مفعّلتين حتى تفعّلهما."
+msgstr[3] "أُضيفت %s نوافذ جاهزة، وتبقى غير مفعّلة حتى تفعّلها."
+msgstr[4] "أُضيفت %s نافذة جاهزة، وتبقى غير مفعّلة حتى تفعّلها."
+msgstr[5] "أُضيفت %s نافذة جاهزة، وتبقى غير مفعّلة حتى تفعّلها."
+
+msgid "Picture ad"
+msgstr "إعلان مصوّر"
+
+msgid "Your finished artwork; the whole picture is the link."
+msgstr "تصميمك الجاهز، والصورة كلها رابط."
+
+msgid "The app on a phone, with its store buttons."
+msgstr "التطبيق على هاتف، مع أزرار متاجره."
+
+msgid "Campaign (test)"
+msgstr "حملة (اختبار)"
+
+msgctxt "a line"
+msgid "Bold"
+msgstr "سميك"
+
+msgctxt "a step"
+msgid "People"
+msgstr "المستلمون"
+
+msgctxt "a step"
+msgid "Send"
+msgstr "الإرسال"
+
+msgctxt "after a number"
+msgid "days"
+msgstr "يوم"
+
+msgctxt "a short label"
+msgid "Opened"
+msgstr "فتحوها"
+
+msgctxt "a short label"
+msgid "Clicked"
+msgstr "نقروا"
+
+msgctxt "one person"
+msgid "Delivered"
+msgstr "استلمها"
+
+msgctxt "one person"
+msgid "Opened"
+msgstr "فتحها"
+
+msgctxt "one person"
+msgid "Clicked"
+msgstr "نقر"
+
+msgctxt "one person"
+msgid "Unsubscribed"
+msgstr "ألغى الاشتراك"
+
+msgctxt "several people"
+msgid "Unsubscribed"
+msgstr "ألغوا الاشتراك"
+
+msgctxt "one person"
+msgid "Did not arrive"
+msgstr "لم تصله"
+
+msgctxt "before noon"
+msgid "am"
+msgstr "ص"
+
+msgctxt "after noon"
+msgid "pm"
+msgstr "م"
+
+msgctxt "before noon"
+msgid "AM"
+msgstr "ص"
+
+msgctxt "after noon"
+msgid "PM"
+msgstr "م"
+
+#. translators: %s: number
+msgid "%s year"
+msgid_plural "%s years"
+msgstr[0] "%s سنة"
+msgstr[1] "سنة واحدة"
+msgstr[2] "سنتين"
+msgstr[3] "%s سنوات"
+msgstr[4] "%s سنة"
+msgstr[5] "%s سنة"
+
+#. translators: %s: number
+msgid "%s month"
+msgid_plural "%s months"
+msgstr[0] "%s شهر"
+msgstr[1] "شهر واحد"
+msgstr[2] "شهرين"
+msgstr[3] "%s أشهر"
+msgstr[4] "%s شهرًا"
+msgstr[5] "%s شهر"
+
+#. translators: %s: number
+msgid "%s week"
+msgid_plural "%s weeks"
+msgstr[0] "%s أسبوع"
+msgstr[1] "أسبوع واحد"
+msgstr[2] "أسبوعين"
+msgstr[3] "%s أسابيع"
+msgstr[4] "%s أسبوعًا"
+msgstr[5] "%s أسبوع"
+
+#. translators: %s: number
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] "%s يوم"
+msgstr[1] "يوم واحد"
+msgstr[2] "يومين"
+msgstr[3] "%s أيام"
+msgstr[4] "%s يومًا"
+msgstr[5] "%s يوم"
+
+#. translators: %s: number
+msgid "%s hour"
+msgid_plural "%s hours"
+msgstr[0] "%s ساعة"
+msgstr[1] "ساعة واحدة"
+msgstr[2] "ساعتين"
+msgstr[3] "%s ساعات"
+msgstr[4] "%s ساعة"
+msgstr[5] "%s ساعة"
+
+#. translators: %s: number
+msgid "%s minute"
+msgid_plural "%s minutes"
+msgstr[0] "%s دقيقة"
+msgstr[1] "دقيقة واحدة"
+msgstr[2] "دقيقتين"
+msgstr[3] "%s دقائق"
+msgstr[4] "%s دقيقة"
+msgstr[5] "%s دقيقة"
+
+#. translators: %s: number
+msgid "%s second"
+msgid_plural "%s seconds"
+msgstr[0] "%s ثانية"
+msgstr[1] "ثانية واحدة"
+msgstr[2] "ثانيتين"
+msgstr[3] "%s ثوانٍ"
+msgstr[4] "%s ثانية"
+msgstr[5] "%s ثانية"
+
+msgid "Size"
+msgstr "الحجم"
+
+msgid "Small"
+msgstr "صغير"
+
+msgid "Picture"
+msgstr "الصورة"
+
+msgid "Arrangement"
+msgstr "طريقة العرض"
+
+msgid "Pictures"
+msgstr "الصور"
+
+msgid "HTML"
+msgstr "HTML"
+
+msgid "Row"
+msgstr "الصف"
+
+msgid "Choose a picture"
+msgstr "اختيار صورة"
+
+msgid "Lines"
+msgstr "الخطوط الفاصلة"
+
+msgid "You must be logged in to checkout."
+msgstr "يجب تسجيل الدخول لإتمام الطلب."
+
+msgctxt "an email"
+msgid "From"
+msgstr "المُرسِل"
+
+msgctxt "a key"
+msgid "Shift"
+msgstr "Shift"
+
+msgctxt "a key"
+msgid "Enter"
+msgstr "Enter"
+
+msgctxt "a key"
+msgid "Esc"
+msgstr "Esc"
+
+msgctxt "a key"
+msgid "Delete"
+msgstr "Delete"
+
+msgctxt "seconds"
+msgid "s"
+msgstr "ث"
+
+msgctxt "kind of popup"
+msgid "Type"
+msgstr "النوع"
+
+msgctxt "kind of redirect"
+msgid "Type"
+msgstr "النوع"
+
+msgid "No dates set"
+msgstr "بلا تواريخ"
+
+msgid "Switch them on when you like"
+msgstr "فعّلها متى شئت"
+
+msgid "copy “Open with” from beside the save button, and give it to any button or link as an attribute."
+msgstr "انسخ «يُفتح بـ» من جوار زر الحفظ، وأضفه سمةً إلى أي زر أو رابط."
+
+msgctxt "how much falls"
+msgid "Light"
+msgstr "خفيفة"
+
+msgctxt "how much falls"
+msgid "Medium"
+msgstr "متوسطة"
+
+msgctxt "a customer’s order"
+msgid "Order"
+msgstr "الطلب"
+
+msgctxt "visitors"
+msgid "Signed in"
+msgstr "المسجَّل دخولهم"
+
+msgctxt "the words of a section"
+msgid "Story"
+msgstr "القصة"
+
+msgctxt "a gift"
+msgid "Free"
+msgstr "مجانًا"
+
+msgctxt "search engines"
+msgid "Index"
+msgstr "الفهرسة"
+
+msgctxt "motion"
+msgid "Full"
+msgstr "كاملة"
+
+msgctxt "a popup, an offer"
+msgid "Off"
+msgstr "متوقف"

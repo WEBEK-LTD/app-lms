@@ -43,7 +43,7 @@ function yf_app_admin_status( $f ) {
 	echo '</p><p>' . esc_html__( 'Smart link (phones go to their store, computers see the app page):', 'yalla-flora' ) . '</p><ul style="margin:0;padding:0;list-style:none">';
 	foreach ( yf_langs() as $code => $l ) {
 		$u = yf_app_url( $code );
-		echo '<li><a class="mono" href="' . esc_url( $u ) . '" target="_blank" rel="noopener">' . esc_html( $u ) . '</a></li>';
+		echo '<li><a class="mono" dir="ltr" href="' . esc_url( $u ) . '" target="_blank" rel="noopener">' . esc_html( $u ) . '</a></li>';
 	}
 	echo '</ul><p>' . esc_html__( 'The QR code opens the link in the language of the page it is printed on. Use the one here for flyers and cards.', 'yalla-flora' ) . '</p></div></div>';
 }
@@ -249,7 +249,7 @@ function yf_app_admin_view() {
 					'sections' => array(
 						array(
 							'title'  => __( 'Official badges (optional)', 'yalla-flora' ),
-							'desc'   => __( 'Without badges, the store buttons are plain text buttons in your colours. To use the official badges, download them from Apple’s and Google’s marketing pages in each language, accepting their terms, and upload them here unchanged. A language without its own badge uses the main language’s.', 'yalla-flora' ),
+							'desc'   => __( 'Without badges, each store button carries the store’s own logo, in your colours. To use the official badges, download them from Apple’s and Google’s marketing pages in each language, accepting their terms, and upload them here unchanged. A language without its own badge uses the main language’s.', 'yalla-flora' ),
 							'fields' => $badges,
 						),
 					),

@@ -43,6 +43,14 @@
 		return Array.from(String(s)).length;
 	}
 
+	/** The way some words run ("rtl", "ltr"), or '' when it is the page's own. */
+	function way(t, rtl) {
+		var n;
+		t = String(t).replace(/<[^>]*>|\{[^{}]*\}|&[a-z0-9#]+;/gi, '');
+		n = (t.match(/[\u0590-\u08FF\uFB1D-\uFEFC]/g) || []).length - (t.match(/[A-Za-z\u00C0-\u024F]/g) || []).length;
+		return !n || (n > 0) === !!rtl ? '' : (n > 0 ? 'rtl' : 'ltr');
+	}
+
 	function rgb(hex) {
 		return [parseInt(hex.substr(1, 2), 16), parseInt(hex.substr(3, 2), 16), parseInt(hex.substr(5, 2), 16)];
 	}
@@ -154,18 +162,23 @@
 
 	/** The files of the faces, each once, with their family. */
 	function faces(s) {
-		var name = {}, out = {}, k;
+		var of = {}, out = {}, k;
 		for (k in KIT.fonts) {
 			KIT.fonts[k].files.forEach(function (x) {
-				name[x[0]] = KIT.fonts[k].name;
+				of[x[0]] = KIT.fonts[k];
 			});
 		}
 		s.faces.forEach(function (x) {
-			out[x[0]] = [name[x[0]]].concat(x);
+			out[x[0]] = [of[x[0]].name].concat(x, of[x[0]].only || '');
 		});
 		return Object.keys(out).map(function (x) {
 			return out[x];
 		});
+	}
+
+	/** The style rule of a face. */
+	function faceCss(x, url) {
+		return "@font-face{font-family:'" + x[0] + "';font-style:" + x[3] + ';font-weight:' + x[2] + ';' + (x[4] !== '' ? 'font-stretch:' + x[4] + ';' : '') + 'font-display:swap;src:url(' + url + ") format('woff2')" + (x[5] !== '' ? ';unicode-range:' + x[5] : '') + '}';
 	}
 
 	/** The width of each column of a row. */
@@ -225,7 +238,7 @@
 			if (this.base.fonts) {
 				f = '';
 				faces(this.s).forEach(function (x) {
-					f += "@font-face{font-family:'" + x[0] + "';font-style:" + x[3] + ';font-weight:' + x[2] + ';' + (x[4] !== '' ? 'font-stretch:' + x[4] + ';' : '') + 'font-display:swap;src:url(' + me.base.root + '/?yf-font=' + x[1] + ") format('woff2')}\n";
+					f += faceCss(x, me.base.root + '/?yf-font=' + x[1]) + '\n';
 				});
 				out += f !== '' ? '<style>\n' + f + '</style>\n' : '';
 			}
@@ -322,6 +335,11 @@
 		tcss: function (px, hex, strong) {
 			var s = this.s;
 			return 'font-family:' + s.tf + ';font-size:' + px + 'px;line-height:' + idiv(px * (s.rtl ? 180 : 158) + 50, 100) + 'px;font-weight:' + (strong ? s.tb : s.tw) + ';color:' + hex + ';';
+		},
+
+		way: function (t) {
+			t = way(t, this.s.rtl);
+			return t && ' dir="' + t + '"';
 		},
 
 		words: function (html, on, head) {
@@ -572,7 +590,7 @@
 			px = this.px(b.size);
 			tag = this.first ? 'h1' : 'h2';
 			this.first = false;
-			return '<' + tag + ' class="h f' + px + '"' + this.live('text') + ' style="margin:0;padding:0 0 ' + (this.s.rtl ? '.18' : '.08') + 'em;' + this.hcss(px, color(b.color, this.s, on.ink)) + (b.up ? 'text-transform:uppercase;' : '') + '">' + this.words(t, on, true) + '</' + tag + '>';
+			return '<' + tag + ' class="h f' + px + '"' + this.live('text') + this.way(this.tr(b.text)) + ' style="margin:0;padding:0 0 ' + (this.s.rtl ? '.18' : '.08') + 'em;' + this.hcss(px, color(b.color, this.s, on.ink)) + (b.up ? 'text-transform:uppercase;' : '') + '">' + this.words(t, on, true) + '</' + tag + '>';
 		},
 
 		b_text: function (b, w, on) {
@@ -580,7 +598,7 @@
 			if (t === '' && this.edit) {
 				t = '<span data-ye-ph="1">' + esc(this.edit.text) + '</span>';
 			}
-			return t !== '' ? '<div class="t"' + this.live('text') + ' style="' + this.tcss(b.size, color(b.color, this.s, on.ink2)) + '">' + this.words(t, on) + '</div>' : '';
+			return t !== '' ? '<div class="t"' + this.live('text') + this.way(this.tr(b.text)) + ' style="' + this.tcss(b.size, color(b.color, this.s, on.ink2)) + '">' + this.words(t, on) + '</div>' : '';
 		},
 
 		b_button: function (b, w, on) {
@@ -862,7 +880,7 @@
 				s.faces.push(['iserif-i', '400', 'italic', '']);
 			}
 			side = this.side('start');
-			list = [['<div' + this.live('text') + ' style="' + face + '">' + this.words(t, inn).split('<em style="font-style:italic">').join('<em style="font-style:normal">') + '</div>', 26, side, '']];
+			list = [['<div' + this.live('text') + this.way(this.tr(b.text)) + ' style="' + face + '">' + this.words(t, inn).split('<em style="font-style:italic">').join('<em style="font-style:normal">') + '</div>', 26, side, '']];
 			if (sign !== '') {
 				list.push(['<div class="t" style="' + this.tcss(15, inn.ink2, true) + '">' + esc(sign) + '</div>', 0, side, '']);
 			}
@@ -870,19 +888,17 @@
 		},
 
 		b_review: function (b, w, on, c) {
-			var x = this.need('r|' + b.rv), t, px, who;
+			var x = this.need('r|' + b.rv), l, t, px, who;
 			if (!x || !x.ok) {
 				return '';
 			}
-			t = this.tr(x.t);
-			if (t === '') {
-				t = String(x.t[Object.keys(x.t)[0]] || '');
-			}
+			l = x.t[this.l] !== undefined ? this.l : Object.keys(x.t)[0];
+			t = x.t[l];
 			px = this.px(b.size + 8);
-			who = '<strong style="font-weight:' + this.s.tb + ';color:' + on.ink + '">' + esc(x.by) + '</strong>' + (x.city !== '' ? ' &middot; ' + esc(x.city) : '');
+			who = '<strong style="font-weight:' + this.s.tb + ';color:' + on.ink + '">' + esc(x.by[l]) + '</strong>' + (x.city[l] !== '' ? ' &middot; ' + esc(x.city[l]) : '');
 			return this.pile([
-				['<div class="t" style="' + this.tcss(20, on.acct) + 'letter-spacing:.14em">' + repeat('&#9733;', x.stars) + '</div>', 12, c.a, ''],
-				['<div class="h f' + px + '" style="' + this.hcss(px, on.ink) + 'line-height:' + idiv(px * (this.s.rtl ? 150 : 122) + 50, 100) + 'px">' + esc(t) + '</div>', 18, c.a, ''],
+				['<div class="t" style="' + this.tcss(20, on.acct) + 'letter-spacing:.14em">' + repeat('&#9733;', x.stars[l]) + '</div>', 12, c.a, ''],
+				['<div class="h f' + px + '"' + this.way(t) + ' style="' + this.hcss(px, on.ink) + 'line-height:' + idiv(px * (this.s.rtl ? 150 : 122) + 50, 100) + 'px">' + esc(t) + '</div>', 18, c.a, ''],
 				['<div class="t" style="' + this.tcss(15, on.ink2) + '">' + who + '</div>', 0, c.a, '']
 			]);
 		},
@@ -998,6 +1014,8 @@
 		dark: dark,
 		on: onGround,
 		widths: widths,
+		way: way,
+		face: faceCss,
 		esc: esc
 	};
 }));

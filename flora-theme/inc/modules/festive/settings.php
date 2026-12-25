@@ -441,8 +441,8 @@ function yf_festive_fathers_rules() {
  */
 function yf_festive_intensities() {
 	return array(
-		'light'  => __( 'Light', 'yalla-flora' ),
-		'medium' => __( 'Medium', 'yalla-flora' ),
+		'light'  => _x( 'Light', 'how much falls', 'yalla-flora' ),
+		'medium' => _x( 'Medium', 'how much falls', 'yalla-flora' ),
 		'rich'   => __( 'Rich', 'yalla-flora' ),
 	);
 }

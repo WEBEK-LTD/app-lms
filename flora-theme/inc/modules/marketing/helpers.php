@@ -218,7 +218,7 @@ function yf_marketing_status_labels() {
 		'live'      => __( 'Live', 'yalla-flora' ),
 		'scheduled' => __( 'Scheduled', 'yalla-flora' ),
 		'ended'     => __( 'Ended', 'yalla-flora' ),
-		'off'       => __( 'Off', 'yalla-flora' ),
+		'off'       => _x( 'Off', 'a popup, an offer', 'yalla-flora' ),
 	);
 }
 

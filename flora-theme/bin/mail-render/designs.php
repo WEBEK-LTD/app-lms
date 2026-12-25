@@ -66,7 +66,26 @@ $value = function ( array $f ) use ( $pick, $words, $ids, $pics, $codes ) {
 };
 
 // Pictures are not drawn: only the HTML is compared, so they get made-up addresses.
-$had   = array();
+// Nor does every shop have reviews: these two are made up as well.
+$three = array( 'en' => 'en', 'fr' => 'fr', 'ar' => 'ar' );
+$had   = array(
+	'r|'      => array(
+		'ok'    => 1,
+		'by'    => array( 'en' => 'Test & co', 'fr' => 'Essai', 'ar' => 'تجربة' ),
+		'city'  => array( 'en' => '', 'fr' => 'Ville "x"', 'ar' => 'مدينة' ),
+		'stars' => array( 'en' => 5, 'fr' => 4, 'ar' => 5 ),
+		't'     => array( 'en' => 'It’s <good>.', 'fr' => 'Très bien, l’équipe !', 'ar' => 'جميل جداً، شكراً.' ),
+		'p'     => $three,
+	),
+	'r|woo-1' => array(
+		'ok'    => 1,
+		'by'    => array_fill_keys( $three, 'Test' ),
+		'city'  => array_fill_keys( $three, '' ),
+		'stars' => array_fill_keys( $three, 5 ),
+		't'     => array_fill_keys( $three, 'وصلت الباقة في الموعد.' ),
+		'p'     => $three,
+	),
+);
 $fetch = function ( $k ) use ( &$had ) {
 	if ( ! isset( $had[ $k ] ) ) {
 		$a = explode( '|', $k );
