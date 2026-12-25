@@ -19,7 +19,7 @@ class PremiumCtaBar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final tones = PremiumTones.of(context, dark: dark, node: node);
+    final tones = PremiumTones.of(context, dark: dark, node: node).onCard;
     final brand =
         parseHexColor(
           dark ? (node.darkBackground ?? node.background) : node.background,

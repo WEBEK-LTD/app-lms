@@ -72,7 +72,7 @@ class PremiumTimeline extends StatelessWidget {
             )
           : icon == null
           ? null
-          : Icon(symbolByName(icon), size: 14, color: tones.muted),
+          : Icon(symbolByName(icon), size: 14, color: tones.onCard.muted),
     );
 
     TextStyle date(int i, {double size = 12}) => TextStyle(
@@ -84,6 +84,7 @@ class PremiumTimeline extends StatelessWidget {
 
     Widget words(int i, StudioEntry e, {bool across = false}) {
       final card = o.activeCard && i == active && !across;
+      final on = card ? tones.onCard : tones;
       final chip = e.label ?? '';
       return Semantics(
         label: said(i),
@@ -124,7 +125,7 @@ class PremiumTimeline extends StatelessWidget {
               style: TextStyle(
                 fontSize: card ? 18 : (across ? 14 : 15),
                 fontWeight: FontWeight.w800,
-                color: tones.ink,
+                color: on.ink,
               ),
             ),
             if (card && e.value != null) ...[
@@ -136,7 +137,7 @@ class PremiumTimeline extends StatelessWidget {
                   value: (e.value!.clamp(0, 100)) / 100,
                   minHeight: 5,
                   color: tones.brand,
-                  backgroundColor: tones.track,
+                  backgroundColor: on.track,
                 ),
               ),
               const SizedBox(height: 4),
@@ -148,7 +149,7 @@ class PremiumTimeline extends StatelessWidget {
                 style: TextStyle(
                   fontSize: across ? 12 : 13,
                   height: 1.45,
-                  color: tones.muted,
+                  color: on.muted,
                 ),
               ),
             ],

@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import type { LanguageCode, StudioNode, StudioSurface } from "@/lib/pages/types";
 import type { PageColours } from "@/lib/studio/page-colours";
 import { appPalette } from "../app-screens";
-import { alpha } from "../inks";
+import { alpha, contrast } from "../inks";
 import { mirrored } from "../mirrored";
 
 /**
@@ -53,11 +53,28 @@ export interface PremiumProps {
   editing: boolean;
 }
 
-/** The premium cards' colours as the app has them (`PremiumTones`): from its palette, by night the template's own cards' too; the words in the element's own colour where it has one, its small print quieter. */
+/**
+ * The premium cards' colours as the app has them (`PremiumTones`): from its
+ * palette, by night the template's own cards' too; the words in the
+ * element's own colour where it has one, its small print and its lines
+ * quieter. `onCard`: the same for what is written on `card`, in the
+ * element's colour only where it reads there (white meant for the dark page
+ * behind would be lost on a white card).
+ */
 export function tones(props: Pick<PremiumProps, "dark" | "brand" | "accent" | "pageColours" | "color">) {
-  const { dark } = props;
+  const { dark, color } = props;
   const p = appPalette(dark, props.brand, props.accent ?? null, props.pageColours);
-  return { card: p.surface, edge: p.border, ink: props.color ?? p.text, muted: props.color ? alpha(props.color, 0.7) : p.textSecondary, track: dark ? "rgba(255,255,255,0.12)" : "rgba(14,13,36,0.08)", gold: p.star, accent: p.accent };
+  const inked = (own: string | null | undefined) => ({
+    card: p.surface,
+    edge: p.border,
+    ink: own ?? p.text,
+    muted: own ? alpha(own, 0.7) : p.textSecondary,
+    track: own ? alpha(own, 0.14) : dark ? "rgba(255,255,255,0.12)" : "rgba(14,13,36,0.08)",
+    gold: p.star,
+    accent: p.accent,
+  });
+  const own = inked(color);
+  return { ...own, onCard: color && contrast(color, p.surface) < 3 ? inked(null) : own };
 }
 
 /** A soft, wide shadow for the premium cards. */

@@ -86,7 +86,9 @@ class _PremiumPricingState extends ConsumerState<PremiumPricing> {
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
-                              color: yearly == on ? tones.ink : tones.muted,
+                              color: yearly == on
+                                  ? tones.onCard.ink
+                                  : tones.muted,
                             ),
                           ),
                         ),
@@ -105,7 +107,7 @@ class _PremiumPricingState extends ConsumerState<PremiumPricing> {
             yearly: yearly,
             currency: premium?.currency ?? 'TRY',
             radius: node.radius > 0 ? node.radius : 22,
-            tones: tones,
+            tones: tones.onCard,
           ),
         ],
       ],

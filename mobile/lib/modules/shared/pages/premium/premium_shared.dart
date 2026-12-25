@@ -11,52 +11,42 @@ import '../../../../core/theme/palette.dart';
 /// the element first shows on the screen (numbers counting up, bars
 /// filling), still on phones set to reduce motion.
 class PremiumTones {
-  const PremiumTones({
-    required this.card,
-    required this.edge,
-    required this.ink,
-    required this.muted,
-    required this.track,
-    required this.gold,
-    required this.brand,
-    required this.accent,
-    required this.dark,
-  });
+  const PremiumTones._(this._palette, this._own, this.dark);
 
   /// 295.10 With [node], in the element's own colour where it has one: its
-  /// words in it, its small print quieter (white steps on a dark tile, by
-  /// day too).
+  /// words in it, its small print and its lines quieter (white steps on a
+  /// dark tile, by day too).
   factory PremiumTones.of(
     BuildContext context, {
     required bool dark,
     StudioNode? node,
-  }) {
-    final p = context.palette;
-    final own = parseHexColor(
-      dark ? (node?.darkColor ?? node?.color) : node?.color,
-    );
-    return PremiumTones(
-      card: p.surface,
-      edge: p.border,
-      ink: own ?? p.text,
-      muted: own?.withValues(alpha: 0.7) ?? p.textSecondary,
-      track: dark ? const Color(0x1FFFFFFF) : const Color(0x140E0D24),
-      gold: p.star,
-      brand: p.primary,
-      accent: p.accent,
-      dark: dark,
-    );
-  }
+  }) => PremiumTones._(
+    context.palette,
+    parseHexColor(dark ? (node?.darkColor ?? node?.color) : node?.color),
+    dark,
+  );
 
-  final Color card;
-  final Color edge;
-  final Color ink;
-  final Color muted;
-  final Color track;
-  final Color gold;
-  final Color brand;
-  final Color accent;
+  final AppPalette _palette;
+  final Color? _own;
   final bool dark;
+
+  Color get card => _palette.surface;
+  Color get edge => _palette.border;
+  Color get ink => _own ?? _palette.text;
+  Color get muted => _own?.withValues(alpha: 0.7) ?? _palette.textSecondary;
+  Color get track =>
+      _own?.withValues(alpha: 0.14) ??
+      (dark ? const Color(0x1FFFFFFF) : const Color(0x140E0D24));
+  Color get gold => _palette.star;
+  Color get brand => _palette.primary;
+  Color get accent => _palette.accent;
+
+  /// The same for what is written on [card]: the element's own colour only
+  /// where it reads there (white meant for the dark page behind would be
+  /// lost on a white card), else the app's.
+  PremiumTones get onCard => contrastRatio(ink, card) >= 3
+      ? this
+      : PremiumTones._(_palette, null, dark);
 
   /// A soft, wide shadow under the cards by day; none by night.
   List<BoxShadow> get shadow => dark

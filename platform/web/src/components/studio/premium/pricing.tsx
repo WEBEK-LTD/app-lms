@@ -17,13 +17,13 @@ export function Pricing(p: PremiumProps) {
     <span data-studio-pricing="" style={{ display: "flex", flexDirection: "column", gap: node.gap ?? 12 }}>
       {node.pricing?.yearly ? (
         <span role="presentation" style={{ alignSelf: "center", display: "flex", padding: 4, borderRadius: 999, background: t.track, fontSize: 13, fontWeight: 700 }}>
-          <span style={{ padding: "6px 16px", borderRadius: 999, background: t.card, color: t.ink, boxShadow: CARD_SHADOW }}>{words.monthly}</span>
+          <span style={{ padding: "6px 16px", borderRadius: 999, background: t.card, color: t.onCard.ink, boxShadow: CARD_SHADOW }}>{words.monthly}</span>
           <span style={{ padding: "6px 16px", color: t.muted }}>{words.yearly}</span>
         </span>
       ) : null}
       {(node.entries ?? []).map((e, i) => {
         const hot = e.highlight === true;
-        const ink = hot ? inkOn(mix(brand, t.accent, 0.5)) : t.ink;
+        const ink = hot ? inkOn(mix(brand, t.accent, 0.5)) : t.onCard.ink;
         const price = planPrice(e.price, node.pricing);
         const features = entryText(e, "text", lang, defaultLang)
           .split("\n")

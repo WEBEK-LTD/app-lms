@@ -43,18 +43,18 @@ class PremiumProfileCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final tones = PremiumTones.of(context, dark: dark, node: node);
+    final own = PremiumTones.of(context, dark: dark, node: node);
     final premium = node.premium;
     final square = premium?.squarePhoto ?? false;
     final cover = premium?.coverUrl;
     final photo = node.imageUrl;
     final name = node.title ?? '';
     final role = node.text ?? '';
-    final background =
-        parseHexColor(
-          dark ? (node.darkBackground ?? node.background) : node.background,
-        ) ??
-        tones.card;
+    final painted = parseHexColor(
+      dark ? (node.darkBackground ?? node.background) : node.background,
+    );
+    final tones = painted == null ? own.onCard : own;
+    final background = painted ?? tones.card;
     final ink = tones.ink;
     final pad = node.padding ?? const StudioSides();
     final radius = BorderRadius.circular(node.radius > 0 ? node.radius : 26);

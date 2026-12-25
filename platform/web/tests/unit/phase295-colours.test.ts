@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { appPalette } from "@/components/studio/app-screens";
 import { alpha, contrast } from "@/components/studio/inks";
 import { COMMERCE_WORDS_EN, FlashSaleCanvas } from "@/components/studio/commerce";
+import { PREMIUM_WORDS_EN, PremiumElement } from "@/components/studio/premium";
 import { ProductPartCanvas } from "@/components/studio/product-page";
 import { SpecWords } from "@/components/studio/spec-words";
 import type { Pickable } from "@/lib/hosted/pages/pickable";
@@ -159,5 +160,58 @@ describe("295.10 a flash sale's cards", () => {
     const html = flash("#B3124D", false, one);
     expect(html).toContain("width:116px;height:136px");
     expect(html).not.toContain("width:168px");
+  });
+});
+
+describe("295.10 a premium element in its own colour (the app's: mobile/test/widget/phase295_premium_inks_test.dart)", () => {
+  const drawn = (node: Partial<StudioNode>, color: string | null, dark = false) =>
+    renderToStaticMarkup(
+      createElement(PremiumElement, { node: { id: "n", ...node } as StudioNode, dark, brand: "#1D2B4F", accent: "#B3261E", lang: "en", defaultLang: "en", words: PREMIUM_WORDS_EN, color: color ?? undefined, editing: false } as unknown as ComponentProps<typeof PremiumElement>),
+    );
+  /** The colour the words are in: their own, else the nearest around them. */
+  const inkOf = (html: string, words: string) => {
+    const before = html.slice(0, html.indexOf(`>${words}<`));
+    expect(before.length, words).toBeLessThan(html.length - 1);
+    const open: string[] = [];
+    for (const m of `${before}>`.matchAll(/<(\/?)([a-z]+)([^>]*)>/g)) {
+      if (m[1]) open.pop();
+      else if (m[2] !== "img") open.push(m[3]!);
+    }
+    return open.reverse().map((tag) => /(?:^|[";])color:([^;"]+)/.exec(tag)?.[1]).find(Boolean);
+  };
+  const steps: Partial<StudioNode> = {
+    type: "timeline",
+    timeline: { card: true },
+    entries: [{ title: "Placed" }, { title: "On its way", text: "Karim is close", highlight: true, value: 40 }, { title: "At the door" }],
+  } as Partial<StudioNode>;
+  const cards: [Partial<StudioNode>, string, string | null][] = [
+    [steps, "On its way", "Karim is close"],
+    [{ type: "stats", stats: { style: "cards" }, entries: [{ value: 7, title: "On the road" }] } as Partial<StudioNode>, "7", "On the road"],
+    [{ type: "bento", entries: [{ title: "Track it", text: "Minute by minute", size: "wide" }] } as Partial<StudioNode>, "Track it", "Minute by minute"],
+    [{ type: "pricing", entries: [{ title: "Weekly boxes", text: "Pause any week" }] } as Partial<StudioNode>, "Weekly boxes", null],
+    [{ type: "cta_bar", title: "SAR 240\nFor two", text: "Book" } as Partial<StudioNode>, "SAR 240", "For two"],
+  ];
+  const day = appPalette(false, "#1D2B4F", "#B3261E");
+
+  it("white: on the page behind it in it, on the app's white cards in the app's", () => {
+    expect(inkOf(drawn(steps, "#FFFFFF"), "Placed")).toBe("#FFFFFF");
+    const plain = drawn({ type: "stats", entries: [{ value: 12, title: "Orders today" }] } as Partial<StudioNode>, "#FFFFFF");
+    expect(inkOf(plain, "12")).toBe("#FFFFFF");
+    expect(inkOf(plain, "Orders today")).toBe(alpha("#FFFFFF", 0.7));
+    expect(day.surface).toBe("#FFFFFF");
+    for (const [node, title, text] of cards) {
+      expect(inkOf(drawn(node, "#FFFFFF"), title), title).toBe(day.text);
+      if (text) expect(inkOf(drawn(node, "#FFFFFF"), text), text).toBe(day.textSecondary);
+    }
+  });
+
+  it("a colour that reads on the card stays on it, and without one the app's words", () => {
+    for (const [node, title, text] of cards) {
+      expect(inkOf(drawn(node, "#1B4332"), title), title).toBe("#1B4332");
+      if (text) expect(inkOf(drawn(node, "#1B4332"), text), text).toBe(alpha("#1B4332", 0.7));
+      expect(inkOf(drawn(node, null), title), title).toBe(day.text);
+      // By night too: a dark colour is lost on the night's cards.
+      expect(inkOf(drawn(node, "#1B4332", true), title), title).toBe(appPalette(true, "#1D2B4F", "#B3261E").text);
+    }
   });
 });

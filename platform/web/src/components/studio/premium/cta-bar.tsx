@@ -13,7 +13,7 @@ import { Icon, Placeholder, tones, type PremiumProps } from "./shared";
 export function CtaBar(p: PremiumProps) {
   const { node, dark, brand, words, lang } = p;
   const rtl = lang === "ar";
-  const t = tones(p);
+  const t = tones(p).onCard;
   const label = own(p, "title");
   const button = own(p, "text");
   const background = (dark ? (node.dark_background ?? node.background) : node.background) ?? brand;

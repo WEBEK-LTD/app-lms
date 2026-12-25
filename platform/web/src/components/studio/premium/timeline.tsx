@@ -59,7 +59,7 @@ function Steps(p: PremiumProps) {
         zIndex: 1,
       }}
     >
-      {done(i) ? <Icon name={i === active ? (icon ?? "radio_button_checked") : "check"} size={16} rtl={rtl} /> : icon ? <Icon name={icon} size={14} color={t.muted} rtl={rtl} /> : null}
+      {done(i) ? <Icon name={i === active ? (icon ?? "radio_button_checked") : "check"} size={16} rtl={rtl} /> : icon ? <Icon name={icon} size={14} color={t.onCard.muted} rtl={rtl} /> : null}
     </span>
   );
   if (o.style === "bars")
@@ -97,6 +97,7 @@ function Steps(p: PremiumProps) {
     <span data-studio-timeline="vertical" style={{ display: "flex", flexDirection: "column" }}>
       {entries.map((e, i) => {
         const card = o.card && i === active;
+        const on = card ? t.onCard : t;
         const chip = entryText(e, "label", lang, defaultLang);
         const share = Math.max(0, Math.min(100, e.value ?? 0));
         const words = (
@@ -105,13 +106,13 @@ function Steps(p: PremiumProps) {
             {card && chip ? (
               <span style={{ alignSelf: "flex-start", padding: "3px 10px", borderRadius: 999, background: alpha(brand, 0.14), color: brand, fontSize: 11, fontWeight: 800, letterSpacing: 1 }}>{chip}</span>
             ) : null}
-            <b style={{ fontSize: card ? 18 : 15, color: t.ink }}>{entryText(e, "title", lang, defaultLang)}</b>
+            <b style={{ fontSize: card ? 18 : 15, color: on.ink }}>{entryText(e, "title", lang, defaultLang)}</b>
             {card && e.value !== undefined && e.value !== null ? (
-              <span style={{ height: 5, borderRadius: 3, background: t.track, overflow: "hidden", margin: "4px 0" }}>
+              <span style={{ height: 5, borderRadius: 3, background: on.track, overflow: "hidden", margin: "4px 0" }}>
                 <span style={{ display: "block", height: "100%", width: `${share}%`, background: brand }} />
               </span>
             ) : null}
-            <span style={{ fontSize: 13, lineHeight: 1.45, color: t.muted }}>{entryText(e, "text", lang, defaultLang)}</span>
+            <span style={{ fontSize: 13, lineHeight: 1.45, color: on.muted }}>{entryText(e, "text", lang, defaultLang)}</span>
           </>
         );
         return (

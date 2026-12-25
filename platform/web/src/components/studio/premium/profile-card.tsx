@@ -24,13 +24,14 @@ export const SOCIAL_ICONS: Record<SocialNetwork, string> = {
  */
 export function ProfileCard(p: PremiumProps & { front: ReactNode }) {
   const { node, dark, brand, lang, defaultLang } = p;
-  const t = tones(p);
   const square = node.profile?.shape === "square";
   const cover = node.profile?.cover_url;
   const own = (field: "title" | "text") => (lang !== defaultLang && (node.translations?.[lang]?.[field] as string | undefined)) || node[field] || "";
   const name = own("title");
   const role = own("text");
-  const background = (dark ? (node.dark_background ?? node.background) : node.background) ?? t.card;
+  const painted = dark ? (node.dark_background ?? node.background) : node.background;
+  const t = painted ? tones(p) : tones(p).onCard;
+  const background = painted ?? t.card;
   const pad = node.padding ?? {};
   return (
     <span data-studio-profile-card="" style={{ display: "flex", flexDirection: "column", borderRadius: node.radius ?? 26, overflow: "hidden", background, border: `1px solid ${t.edge}`, boxShadow: dark ? undefined : CARD_SHADOW, color: t.ink }}>

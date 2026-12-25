@@ -13,7 +13,7 @@ const SPAN = { small: [1, 1], wide: [2, 1], tall: [1, 2], large: [2, 2], full: [
  */
 export function Bento(p: PremiumProps) {
   const { node, dark, brand, lang, defaultLang } = p;
-  const t = tones(p);
+  const t = tones(p).onCard;
   const columns = Math.max(1, Math.min(4, node.columns ?? 2));
   const radius = node.radius ?? 22;
   return (

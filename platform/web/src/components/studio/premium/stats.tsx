@@ -11,8 +11,8 @@ import { CARD_SHADOW, Icon, tones, type PremiumProps } from "./shared";
  */
 export function Stats(p: PremiumProps) {
   const { node, dark, brand, accent, lang, defaultLang } = p;
-  const t = tones(p);
   const cards = node.stats?.style === "cards";
+  const t = cards ? tones(p).onCard : tones(p);
   const entries = node.entries ?? [];
   const size = node.font?.size ?? 28;
   const big = size >= 40;
