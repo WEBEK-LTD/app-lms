@@ -8,6 +8,7 @@ import '../../../core/api/models/models.dart';
 import '../../../core/auth/auth_controller.dart';
 import '../../../core/format/bidi.dart';
 import '../../../core/format/dates.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/widgets/common.dart';
 import '../../../core/widgets/studio_screen_scope.dart';
@@ -59,7 +60,10 @@ class PriceAlertsScreen extends ConsumerWidget {
                       children: [
                         Eyebrow(l.travelAlertsEyebrow, color: t.goldText),
                         if (!StudioScreenScope.hidesTitleOf(context))
-                          Text(l.travelTabAlerts, style: t.serif(28)),
+                          Text(
+                            l.travelTabAlerts,
+                            style: t.serif(28).roomFor(l.travelTabAlerts),
+                          ),
                       ],
                     ),
                   ),
@@ -271,10 +275,12 @@ class _Lead extends ConsumerWidget {
                     children: [
                       Text(
                         a.priceFormatted ?? l.travelNothingOnSale,
-                        style: t.serif(
-                          a.priceFormatted == null ? 20 : 34,
-                          color: Colors.white,
-                        ),
+                        style: t
+                            .serif(
+                              a.priceFormatted == null ? 20 : 34,
+                              color: Colors.white,
+                            )
+                            .roomFor(a.priceFormatted ?? l.travelNothingOnSale),
                       ),
                       Text(
                         alertSubtitle(context, a),
@@ -652,7 +658,10 @@ class _NewAlertSheetState extends ConsumerState<_NewAlertSheet> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(l.travelNewAlert, style: t.serif(24)),
+              Text(
+                l.travelNewAlert,
+                style: t.serif(24).roomFor(l.travelNewAlert),
+              ),
               const SizedBox(height: 12),
               TravelSegments<String>(
                 t: t,

@@ -10,6 +10,7 @@ import '../../../core/api/models/models.dart';
 import '../../../core/auth/auth_controller.dart';
 import '../../../core/format/bidi.dart';
 import '../../../core/format/dates.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/routing/paths.dart';
 import '../../../core/widgets/common.dart';
@@ -1005,7 +1006,7 @@ class _HotelPage extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: 6),
-              Text(hotel.name, style: t.serif(28)),
+              Text(hotel.name, style: t.serif(28).roomFor(hotel.name)),
               const SizedBox(height: 14),
               if (hotel.score != null)
                 TravelCard(

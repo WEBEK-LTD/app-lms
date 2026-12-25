@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { STUDIO_TRACKING_DEFAULTS, type StudioNode } from "@/lib/pages/types";
 import { inkOn, luminance, mix, readableOn } from "./inks";
+import { leadingFor } from "./leading";
 import { NearbyMore, ownGreeting, RideHeadline, TripCard } from "./tracking-more";
 
 /**
@@ -152,8 +153,14 @@ export function TrackingCard({ node, lang, dark, brand, second, color }: { node:
 }
 
 /** A `greeting`: good morning or good evening with the person's first name (a sample here). */
-export function GreetingText({ lang, sample, own }: { lang: string; sample?: string | null; own?: string | null }) {
+export function GreetingText({ lang, sample, own, leading }: { lang: string; sample?: string | null; own?: string | null; leading?: number | null }) {
   // 130.11 Its own words, with the sample's first name for `{name}`.
   if (own) return <span data-studio-greeting="own">{ownGreeting(own, lang)}</span>;
-  return <span data-studio-greeting="">{sample ?? liveWords(lang).greeting}</span>;
+  // 295.16 The app's words: the element's line knows only its own.
+  const hello = sample ?? liveWords(lang).greeting;
+  return (
+    <span data-studio-greeting="" style={{ lineHeight: leadingFor(leading, hello) }}>
+      {hello}
+    </span>
+  );
 }

@@ -14,6 +14,7 @@ import '../../../core/auth/auth_controller.dart';
 import '../../../core/config/build_config.dart';
 import '../../../core/format/bidi.dart';
 import '../../../core/format/dates.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
 import '../../../core/routing/paths.dart';
@@ -1234,7 +1235,11 @@ class TripsScreen extends ConsumerWidget {
                 if (!StudioScreenScope.hidesTitleOf(context)) ...[
                   Text(
                     hotelsOnly ? l.travelTabBookings : l.travelTabTrips,
-                    style: t.serif(28),
+                    style: t
+                        .serif(28)
+                        .roomFor(
+                          hotelsOnly ? l.travelTabBookings : l.travelTabTrips,
+                        ),
                   ),
                   const SizedBox(height: 12),
                 ],
@@ -1664,11 +1669,13 @@ class TripView extends ConsumerWidget {
                           const SizedBox(height: 8),
                           Text(
                             city,
-                            style: t.serif(
-                              40,
-                              weight: FontWeight.w700,
-                              color: Colors.white,
-                            ),
+                            style: t
+                                .serif(
+                                  40,
+                                  weight: FontWeight.w700,
+                                  color: Colors.white,
+                                )
+                                .roomFor(city),
                           ),
                           const SizedBox(height: 10),
                           Wrap(

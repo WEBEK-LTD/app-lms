@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../api/models/models.dart';
+import '../format/leading.dart';
 import '../l10n/l10n.dart';
 import '../theme/palette.dart';
 import '../widgets/common.dart';
@@ -647,7 +648,7 @@ class _Words extends StatelessWidget {
             height: 1.15,
             color: d.c.text,
             letterSpacing: d.spacing(d.title, spacing),
-          ),
+          ).roomFor(d.title),
         ),
         if (d.subtitle case final line?) ...[
           const SizedBox(height: 8),
@@ -850,7 +851,7 @@ class _Cinema extends StatelessWidget {
                       fontWeight: FontWeight.w800,
                       color: c.text,
                       letterSpacing: d.spacing(d.title, -0.8),
-                    ),
+                    ).roomFor(d.title),
                   ),
                   if (d.subtitle case final line?) ...[
                     const SizedBox(height: 14),
@@ -1217,7 +1218,7 @@ class _Editorial extends StatelessWidget {
                         fontWeight: FontWeight.w800,
                         color: c.text,
                         letterSpacing: d.spacing(d.title, -1),
-                      ),
+                      ).roomFor(d.title),
                     ),
                     if (d.subtitle case final line?) ...[
                       const SizedBox(height: 10),
@@ -1401,7 +1402,7 @@ class _Crest extends StatelessWidget {
                   fontWeight: FontWeight.w800,
                   letterSpacing: d.spacing(name, 10),
                   color: c.text,
-                ),
+                ).roomFor(name),
               ),
               if (d.subtitle != null) ...[
                 const SizedBox(height: 10),

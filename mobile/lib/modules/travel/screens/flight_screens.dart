@@ -10,6 +10,7 @@ import '../../../core/api/models/models.dart';
 import '../../../core/auth/auth_controller.dart';
 import '../../../core/format/bidi.dart';
 import '../../../core/format/dates.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/routing/paths.dart';
 import '../../../core/widgets/common.dart';
@@ -126,7 +127,7 @@ class _PriceCalendarScreenState extends ConsumerState<PriceCalendarScreen> {
                           child: Text(
                             monthLabel(_month),
                             textAlign: TextAlign.center,
-                            style: t.serif(20),
+                            style: t.serif(20).roomFor(monthLabel(_month)),
                           ),
                         ),
                         TravelIconButton(

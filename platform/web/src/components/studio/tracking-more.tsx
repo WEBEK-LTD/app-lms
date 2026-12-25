@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { StudioNode } from "@/lib/pages/types";
+import { leadingFor } from "./leading";
 
 /**
  * 130.11 The live element's more looks in the editor's phone, as the app
@@ -241,7 +242,7 @@ function TripTicket({ w, dark, accent }: { w: MoreWords; dark: boolean; accent: 
       <span style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.2em", textTransform: "uppercase", color: accent }}>
         {w.next} · {w.inDays}
       </span>
-      <span style={{ fontSize: 64, fontWeight: 800, lineHeight: 0.92, letterSpacing: "-0.02em", marginTop: 8 }}>{w.city}</span>
+      <span style={{ fontSize: 64, fontWeight: 800, lineHeight: leadingFor(0.92, w.city), letterSpacing: "-0.02em", marginTop: 8 }}>{w.city}</span>
       <span style={{ fontSize: 15, fontWeight: 600, marginTop: 8, opacity: 0.92 }}>{w.stay}</span>
       <span style={{ marginTop: 18, borderRadius: 24, background: card, color: ink, overflow: "hidden", boxShadow: dark ? "0 24px 50px rgba(0,0,0,0.55)" : "0 24px 48px rgba(14,20,36,0.18)" }}>
         <span dir="ltr" style={{ display: "flex", alignItems: "center", gap: 10, padding: "14px 16px 0" }}>
@@ -285,8 +286,8 @@ export function NearbyMore({ node, lang, accent }: { node: StudioNode; lang: str
   if (node.tracking?.style === "headline") {
     const size = node.font?.size ?? 44;
     return (
-      <span data-studio-tracking="nearby-headline" style={{ fontSize: size, fontWeight: node.font?.weight ?? 800, lineHeight: 1.02, letterSpacing: "-0.04em" }}>
-        <span style={{ display: "inline-block", background: accent, color: "#1C2541", borderRadius: size * 0.2, padding: `0 ${size * 0.14}px`, marginInlineEnd: size * 0.2 }}>8</span>
+      <span data-studio-tracking="nearby-headline" style={{ fontSize: size, fontWeight: node.font?.weight ?? 800, lineHeight: leadingFor(1.02, w.freeAround), letterSpacing: "-0.04em" }}>
+        <span style={{ display: "inline-block", lineHeight: 1.15, background: accent, color: "#1C2541", borderRadius: size * 0.2, padding: `0 ${size * 0.14}px`, marginInlineEnd: size * 0.2 }}>8</span>
         {w.freeAround}
       </span>
     );

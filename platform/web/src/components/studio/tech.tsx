@@ -8,6 +8,7 @@ import type { PageColours } from "@/lib/studio/page-colours";
 import { appPalette } from "./app-screens";
 import { besideInk, inkOn, readableOn } from "./inks";
 import { SpecWords } from "./spec-words";
+import { Lines } from "./lines";
 
 /**
  * 211 Studio's canvas for the electronics shops' elements, drawn as the app
@@ -143,7 +144,7 @@ export function CompareCanvas(props: TechProps) {
         {products.map((prod, i) => (
           <span key={prod.id} style={{ ...cell(i), justifyContent: "flex-start" }}>
             <Photo url={prod.imageUrl} size={76} dark={dark} />
-            <span style={{ marginTop: 8, fontSize: 13, fontWeight: 700, lineHeight: 1.25, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{prod.title}</span>
+            <Lines lines={2} style={{ marginTop: 8, fontSize: 13, fontWeight: 700, lineHeight: 1.25 }}>{prod.title}</Lines>
             {prod.price ? <span style={{ marginTop: 4, fontSize: 12.5, fontWeight: 800, color: besideInk(accent, p.ink) }}>{prod.price}</span> : null}
           </span>
         ))}

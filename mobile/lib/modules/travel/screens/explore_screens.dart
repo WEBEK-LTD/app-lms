@@ -7,6 +7,7 @@ import '../../../core/api/models/models.dart';
 import '../../../core/auth/auth_controller.dart';
 import '../../../core/format/bidi.dart';
 import '../../../core/format/dates.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/l10n/currency.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
@@ -70,7 +71,9 @@ Widget brandMark(
           ),
       ],
     ),
-    style: t.serif(26, weight: FontWeight.w700, color: color),
+    style: t
+        .serif(26, weight: FontWeight.w700, color: color)
+        .roomFor('$name ${word ?? ''}'),
   );
 }
 
@@ -175,7 +178,13 @@ class _BothExploreState extends ConsumerState<_BothExplore> {
                               ),
                             ],
                           ),
-                          const SizedBox(height: 70),
+                          // 295.16 An Arabic title is taller: it ends where
+                          // the others do, clear of the search under it.
+                          SizedBox(
+                            height: hasArabicLetters(l.travelExploreTitle)
+                                ? 40
+                                : 70,
+                          ),
                           Eyebrow(
                             greeting(context, user?.name),
                             color: const Color(0xFFF3E8D4),
@@ -183,12 +192,14 @@ class _BothExploreState extends ConsumerState<_BothExplore> {
                           const SizedBox(height: 10),
                           Text(
                             l.travelExploreTitle,
-                            style: t.serif(
-                              38,
-                              weight: FontWeight.w700,
-                              color: Colors.white,
-                              height: 1.1,
-                            ),
+                            style: t
+                                .serif(
+                                  38,
+                                  weight: FontWeight.w700,
+                                  color: Colors.white,
+                                  height: 1.1,
+                                )
+                                .roomFor(l.travelExploreTitle),
                           ),
                         ],
                       ),
@@ -344,7 +355,10 @@ class _DestinationCard extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(d.city, style: t.serif(19, color: Colors.white)),
+                      Text(
+                        d.city,
+                        style: t.serif(19, color: Colors.white).roomFor(d.city),
+                      ),
                       Text(
                         line,
                         style: t.ui(
@@ -659,7 +673,9 @@ class StaysHomeScreen extends ConsumerWidget {
                     ),
                   ],
                 ),
-                style: t.serif(36, weight: FontWeight.w700, height: 1.1),
+                style: t
+                    .serif(36, weight: FontWeight.w700, height: 1.1)
+                    .roomFor(l.travelStaysTitle),
               ),
             ),
             const SizedBox(height: 16),
@@ -862,7 +878,12 @@ class FeaturedHotelCard extends ConsumerWidget {
                       color: const Color(0xFFF3E8D4),
                     ),
                     const SizedBox(height: 4),
-                    Text(hotel.name, style: t.serif(23, color: Colors.white)),
+                    Text(
+                      hotel.name,
+                      style: t
+                          .serif(23, color: Colors.white)
+                          .roomFor(hotel.name),
+                    ),
                     const SizedBox(height: 6),
                     Row(
                       children: [
@@ -1019,12 +1040,14 @@ class FlightsHomeScreen extends ConsumerWidget {
                         ),
                       ],
                     ),
-                    style: t.serif(
-                      34,
-                      weight: FontWeight.w700,
-                      color: Colors.white,
-                      height: 1.1,
-                    ),
+                    style: t
+                        .serif(
+                          34,
+                          weight: FontWeight.w700,
+                          color: Colors.white,
+                          height: 1.1,
+                        )
+                        .roomFor(l.travelFlightsTitle),
                   ),
                 ),
                 const SizedBox(height: 18),

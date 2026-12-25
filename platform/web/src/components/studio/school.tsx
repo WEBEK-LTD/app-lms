@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { StudioNode } from "@/lib/pages/types";
 import { mix } from "./inks";
+import { leadingFor } from "./leading";
 
 /**
  * 128 A `school` element in the editor's phone, as the app draws it for a
@@ -52,7 +53,7 @@ export function SchoolCard({ node, dark, brand, color, words, title }: { node: S
     return (
       <div style={{ color: color ?? "#FFFFFF" }}>
         <div style={{ fontSize: 13, fontWeight: 700, color: "#F2D58A" }}>{words.date}</div>
-        <div style={{ fontSize: 28, lineHeight: 1.08, fontWeight: 800, letterSpacing: "-0.02em", marginTop: 4 }}>{words.hello}</div>
+        <div style={{ fontSize: 28, lineHeight: leadingFor(1.08, words.hello), fontWeight: 800, letterSpacing: "-0.02em", marginTop: 4 }}>{words.hello}</div>
       </div>
     );
   }

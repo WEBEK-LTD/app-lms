@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/api/models/models.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/palette.dart';
 import '../../../core/widgets/buttons.dart';
@@ -154,7 +155,7 @@ class _OwnFrame extends StatelessWidget {
                   ? FontWeight.w900
                   : FontWeight.w800,
               color: style == SignInLookStyle.photo ? p.text : ink,
-            ),
+            ).roomFor(title),
           ),
         ),
         if (subtitle != null && subtitle!.isNotEmpty) ...[

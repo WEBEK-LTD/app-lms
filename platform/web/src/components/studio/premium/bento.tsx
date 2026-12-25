@@ -1,6 +1,7 @@
 import { entryText } from "@/lib/studio/premium-content";
 import { alpha, contrast, inkOn, mix } from "../inks";
 import { CARD_SHADOW, Icon, tones, type PremiumProps } from "./shared";
+import { leadingFor } from "../leading";
 
 /** 129.17 How many cells a tile takes across and down. */
 const SPAN = { small: [1, 1], wide: [2, 1], tall: [1, 2], large: [2, 2], full: [99, 1] } as const;
@@ -65,7 +66,7 @@ export function Bento(p: PremiumProps) {
             ) : null}
             {chip ? <span data-studio-tile-chip="" style={{ position: "absolute", top: 12, insetInlineEnd: 12, padding: "4px 10px", borderRadius: 999, background: chipColour, color: contrast("#0E0D24", chipColour) >= 4.5 ? "#0E0D24" : "#FFFFFF", fontSize: 11, fontWeight: 800 }}>{chip}</span> : null}
             <span style={glass ? { position: "relative", alignSelf: "flex-start", display: "flex", flexDirection: "column", gap: 2, padding: (e.size ?? "small") === "small" ? "6px 10px" : "8px 12px", borderRadius: 16, background: "rgba(20,18,32,0.42)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", border: "1px solid rgba(255,255,255,0.18)", color: "#FFFFFF" } : { position: "relative", display: "flex", flexDirection: "column", gap: 4 }}>
-              <b style={{ fontSize: e.size === "large" ? 20 : 15, lineHeight: 1.2 }}>{entryText(e, "title", lang, defaultLang)}</b>
+              <b style={{ fontSize: e.size === "large" ? 20 : 15, lineHeight: leadingFor(1.2, entryText(e, "title", lang, defaultLang), 1.35) }}>{entryText(e, "title", lang, defaultLang)}</b>
               {entryText(e, "text", lang, defaultLang) ? <span style={{ fontSize: 12, opacity: filled || glass ? 0.88 : 1, color: filled || glass ? undefined : t.muted }}>{entryText(e, "text", lang, defaultLang)}</span> : null}
             </span>
             {label ? (

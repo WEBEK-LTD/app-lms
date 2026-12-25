@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../../core/api/models/models.dart';
+import '../../../../core/format/leading.dart';
 import '../../../../core/theme/palette.dart';
 import '../../../../core/theme/symbol_names.dart';
 import '../../../../core/widgets/common.dart';
@@ -254,7 +255,7 @@ class _Tile extends ConsumerWidget {
                               height: 1.2,
                               fontWeight: FontWeight.w800,
                               color: ink,
-                            ),
+                            ).roomFor(e.title, least: 1.35),
                           ),
                           if ((e.text ?? '').isNotEmpty)
                             Text(
@@ -342,7 +343,7 @@ class _Tile extends ConsumerWidget {
                 height: 1.2,
                 fontWeight: FontWeight.w800,
                 color: Colors.white,
-              ),
+              ).roomFor(e.title, least: 1.35),
             ),
             if ((e.text ?? '').isNotEmpty)
               Text(

@@ -5,6 +5,8 @@ import { ICON_NAMES } from "@/components/icon-names";
 import { AppPage } from "@/components/studio-market/app-page";
 import { MarketPhones } from "@/components/studio-market/phone";
 import { contrast, inkOn, readableOn, visibleOn } from "@/components/studio/inks";
+import { ARABIC_SCRIPT, leadingFor } from "@/components/studio/leading";
+import { BadgeText } from "@/components/studio/premium/badge-text";
 import { registerClient } from "@/lib/auth/accounts";
 import { makeDaysLine } from "@/lib/catalog/product-details";
 import { MemoryStore } from "@/lib/data/memory";
@@ -70,6 +72,24 @@ describe("295.10 the words over a fill", () => {
   });
 });
 
+describe("295.16 the room of a line", () => {
+  it("is as designed for Latin letters, and never under 1.5 of the size for Arabic", () => {
+    expect(leadingFor(0.92, "Bali")).toBe(0.92);
+    expect(leadingFor(0.92, "بالي")).toBe(1.5);
+    expect(leadingFor(1.6, "بالي")).toBe(1.6);
+    // A card of a fixed height.
+    expect(leadingFor(1.05, "خصم حتى 40%", 1.35)).toBe(1.35);
+    // Without a height of its own, the font's.
+    expect(leadingFor(null, "بالي")).toBeUndefined();
+  });
+
+  it("keeps the tails of Arabic letters inside the gradient that paints them", () => {
+    const words = (text: string) => renderToStaticMarkup(createElement(BadgeText, { node: { id: "a", type: "badge_text", text, badge: { style: "text" } }, lang: "ar", defaultLang: "ar", dark: false, brand: "#1D2B4F", accent: "#C99B4A" } as never));
+    expect(words("مجموعة العيد")).toMatch(/padding-block:0\.05em 0\.28em/);
+    expect(words("New in")).not.toContain("padding-block");
+  });
+});
+
 describe("295.10 every page of our templates", () => {
   it("writes no word in the colour of what it is on", () => {
     expect(pages.length).toBeGreaterThan(2000);
@@ -82,6 +102,23 @@ describe("295.10 every page of our templates", () => {
         if (fill && ink && contrast(fill, ink) < 2.6) unread.push(`${at}: ${ink} on ${fill} "${text}"`);
       }
     expect(unread).toEqual([]);
+  });
+
+  it("295.16 gives a line of Arabic letters its room", () => {
+    // Under 1.25 of the size, the tails of ي ج ح ع م stand on what follows. A map's names and small words alone in a chip may sit tighter.
+    const tight = new Map<string, string>();
+    for (const { at, html } of pages) {
+      if (!at.endsWith(" ar")) continue;
+      const lines: [line: string, size: string][] = [["", "16"]];
+      for (const [, end, tag, attrs, closed, text] of html.matchAll(/<(\/?)([a-z0-9]+)((?:\s[^\s=>]+(?:="[^"]*")?)*)\s*(\/?)>([^<]*)/gi)) {
+        if (end) lines.pop();
+        else if (!closed) lines.push([attrs!.includes("data-studio-map-label") ? "" : (/[";]line-height:([^;"]+)/.exec(attrs!)?.[1] ?? lines.at(-1)![0]), /[";]font-size:([\d.]+)px/.exec(attrs!)?.[1] ?? lines.at(-1)![1]]);
+        const [line, size] = lines.at(-1)!;
+        if (ARABIC_SCRIPT.test(text!) && line && Number(line) < 1.25 && Number(size) > 15) tight.set(text!.trim(), `${at} ${size}/${line} <${tag}>`);
+      }
+      expect(lines, at).toHaveLength(1);
+    }
+    expect([...tight]).toEqual([]);
   });
 
   it("draws only icons the site's font has", () => {

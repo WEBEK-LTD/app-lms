@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../core/api/models/models.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/gate/app_gate.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_icons.dart';
@@ -590,7 +591,7 @@ class CourseSectionTitle extends StatelessWidget {
                 height: 1.14,
                 letterSpacing: arabic ? 0 : -0.6,
                 color: p.text,
-              )
+              ).roomFor(title)
             : TextStyle(
                 fontSize: 19,
                 fontWeight: FontWeight.w800,

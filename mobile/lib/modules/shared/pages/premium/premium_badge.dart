@@ -4,6 +4,7 @@ import 'dart:ui' show ImageFilter;
 import 'package:flutter/material.dart';
 
 import '../../../../core/api/models/models.dart';
+import '../../../../core/format/leading.dart';
 import '../../../../core/theme/palette.dart';
 import '../../../../core/theme/symbol_names.dart';
 import 'premium_shared.dart';
@@ -62,13 +63,20 @@ class PremiumBadge extends StatelessWidget {
               const SizedBox(width: 6),
             ],
             Flexible(
-              child: Text(
-                text,
-                style: TextStyle(
-                  fontSize: size,
-                  height: 1.15,
-                  fontWeight: FontWeight.w900,
-                  color: Colors.white,
+              // 295.16 The gradient paints inside this box only: the tail of
+              // an Arabic letter (ي) needs its room in it.
+              child: Padding(
+                padding: EdgeInsets.only(
+                  bottom: hasArabicLetters(text) ? size * 0.13 : 0,
+                ),
+                child: Text(
+                  text,
+                  style: TextStyle(
+                    fontSize: size,
+                    height: 1.15,
+                    fontWeight: FontWeight.w900,
+                    color: Colors.white,
+                  ).roomFor(text),
                 ),
               ),
             ),

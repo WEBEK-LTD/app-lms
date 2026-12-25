@@ -5,6 +5,7 @@ import type { ScreenDrawing } from "@/lib/studio/screen-drawing";
 import type { AccountMenuEntry, CourseCardLook, CoursePageLook, StudioScreens } from "@/lib/studio/screens";
 import { screenWords, type ScreenWords } from "@/lib/studio/screen-words";
 import { alpha, inkOn, luminance, mix, readableOn, visibleOn } from "./inks";
+import { Lines } from "./lines";
 
 /**
  * 124.8 The app's own screens in Studio's canvas, as the app draws them
@@ -218,7 +219,6 @@ function card(p: Palette, radius = 16): CSSProperties {
   return { background: p.surface, border: `1px solid ${p.dark ? p.border : p.border}`, borderRadius: radius };
 }
 
-const clamp = (lines: number): CSSProperties => ({ display: "-webkit-box", WebkitLineClamp: lines, WebkitBoxOrient: "vertical", overflow: "hidden" });
 const one: CSSProperties = { whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" };
 
 /** A price without its zero cents ("₺1,450.00" → "₺1,450"); null without one. */
@@ -516,7 +516,7 @@ function CourseCard({ ctx, course, index, look }: { ctx: Ctx; course: PickableEn
               {lessons ? <span style={one}>{lessons}</span> : null}
             </span>
           ) : null}
-          <span style={{ marginTop: 4, fontSize: 15, fontWeight: 700, lineHeight: 1.35, color: p.text, ...clamp(2) }}>{course.title}</span>
+          <Lines lines={2} style={{ marginTop: 4, fontSize: 15, fontWeight: 700, lineHeight: 1.35, color: p.text }}>{course.title}</Lines>
           {teacher ? (
             <span style={{ marginTop: 6, display: "flex", alignItems: "center", gap: 6 }}>
               <Avatar size={22} p={p} />
@@ -535,7 +535,7 @@ function CourseCard({ ctx, course, index, look }: { ctx: Ctx; course: PickableEn
         <Picture url={course.imageUrl} seed={index} p={p} style={{ position: "absolute", inset: 0 }} />
         <span style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.8))" }} />
         <div style={{ position: "absolute", insetInline: 14, bottom: 14, color: "#FFFFFF", display: "flex", flexDirection: "column", gap: 6 }}>
-          <span style={{ fontSize: 19, fontWeight: 800, lineHeight: 1.3, ...clamp(2) }}>{course.title}</span>
+          <Lines lines={2} style={{ fontSize: 19, fontWeight: 800, lineHeight: 1.3 }}>{course.title}</Lines>
           <span style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 12.5 }}>
             <span style={{ flex: 1, opacity: 0.9, ...one }}>{[teacher, lessons].filter(Boolean).join(" · ")}</span>
             {price ? <b style={{ background: "rgba(255,255,255,.95)", color: "#15131A", borderRadius: 10, padding: "5px 10px", fontSize: 13, fontWeight: 800 }}>{price}</b> : null}
@@ -549,7 +549,7 @@ function CourseCard({ ctx, course, index, look }: { ctx: Ctx; course: PickableEn
     return (
       <div style={{ ...card(p), padding: 10, display: "flex", flexDirection: "column" }}>
         <Picture url={course.imageUrl} seed={index} p={p} radius={radius} style={{ width: "100%", aspectRatio: "16 / 9" }} />
-        <span style={{ marginTop: 10, fontSize: 16, fontWeight: 700, lineHeight: 1.35, ...clamp(2) }}>{course.title}</span>
+        <Lines lines={2} style={{ marginTop: 10, fontSize: 16, fontWeight: 700, lineHeight: 1.35 }}>{course.title}</Lines>
         {teacher || lessons ? <span style={{ marginTop: 4, fontSize: 12.5, color: p.textSecondary, ...one }}>{[teacher, lessons].filter(Boolean).join(" · ")}</span> : null}
         <span style={{ marginTop: 8, display: "flex", alignItems: "center" }}>
           <span style={{ flex: 1 }}>{priceLabel()}</span>
@@ -566,7 +566,7 @@ function CourseCard({ ctx, course, index, look }: { ctx: Ctx; course: PickableEn
       <Picture url={course.imageUrl} seed={index} p={p} radius={radius} style={{ width: size, height: size }} />
       <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column" }}>
         {rich && rating ? <span style={{ marginBottom: 4 }}>{rating}</span> : null}
-        <span style={{ fontSize: rich ? 16 : 15, fontWeight: 700, lineHeight: 1.4, ...clamp(2) }}>{course.title}</span>
+        <Lines lines={2} style={{ fontSize: rich ? 16 : 15, fontWeight: 700, lineHeight: 1.4 }}>{course.title}</Lines>
         {rich && teacher ? (
           <span style={{ marginTop: 6, display: "flex", alignItems: "center", gap: 6 }}>
             <Avatar size={20} p={p} />
@@ -641,7 +641,7 @@ function PremiumMyCourses({ ctx }: { ctx: Ctx }) {
               <Picture url={c.imageUrl} seed={i} p={p} radius={16} style={{ flex: "1 1 0", minHeight: 0, width: "100%" }} />
               <div style={{ marginTop: 10, display: "flex", alignItems: "flex-end", gap: 6 }}>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: 14, fontWeight: 700, lineHeight: 1.3, ...clamp(2) }}>{c.title}</div>
+                  <Lines as="div" lines={2} style={{ fontSize: 14, fontWeight: 700, lineHeight: 1.3 }}>{c.title}</Lines>
                   <div style={{ marginTop: 3, fontSize: 11.5, color: p.textSecondary }}>{w.doneOf(pr.done, pr.total)}</div>
                 </div>
                 <Ring percent={pr.percent} p={p} />
@@ -677,7 +677,7 @@ function MyCourses({ ctx }: { ctx: Ctx }) {
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                 <Picture url={c.imageUrl} seed={i} p={p} radius={12} style={{ width: 64, height: 64 }} />
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.4, ...clamp(2) }}>{c.title}</div>
+                  <Lines as="div" lines={2} style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.4 }}>{c.title}</Lines>
                   <div style={{ marginTop: 4, fontSize: 12, color: p.textSecondary, ...one }}>{w.next(w.sampleLessons[i % w.sampleLessons.length]!)}</div>
                 </div>
               </div>
@@ -1010,7 +1010,7 @@ function Course({ ctx, page, premium }: { ctx: Ctx; page: CoursePageLook; premiu
                 {shows("certificate") ? <span style={{ padding: "4px 9px", borderRadius: 9, background: "rgba(255,255,255,.18)", fontSize: 11, fontWeight: 800 }}>{w.certifiedCertificate}</span> : null}
               </div>
             ) : null}
-            <div style={{ fontSize: 26, fontWeight: 800, lineHeight: 1.25, ...clamp(3) }}>{title}</div>
+            <Lines as="div" lines={3} style={{ fontSize: 26, fontWeight: 800, lineHeight: 1.25 }}>{title}</Lines>
             <div style={{ marginTop: 10, display: "flex", alignItems: "center", gap: 4, fontSize: 13, fontWeight: 600, color: "rgba(255,255,255,.92)", ...one }}>
               <I name="star" size={15} color="#F5C451" fill />
               <span>{premium ? "4.9 (418)" : "4.9"}</span>

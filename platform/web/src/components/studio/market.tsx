@@ -5,6 +5,7 @@ import type { PageColours } from "@/lib/studio/page-colours";
 import { appPalette } from "./app-screens";
 import { inkOn, luminance } from "./inks";
 import { Lines } from "./lines";
+import { leadingFor } from "./leading";
 
 /**
  * A `market` element on the editor's canvas: the marketplace section the
@@ -185,7 +186,7 @@ function Hero({ node, data, color, title, text, c }: { node: StudioNode; data: M
               <span style={{ position: "absolute", top: -2, insetInlineEnd: -2, minWidth: 18, height: 18, boxSizing: "border-box", padding: "0 5px", borderRadius: 9, background: p.accent, border: "1.5px solid #FFFFFF", color: inkOn(p.accent), fontSize: 10.5, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>2</span>
             </span>
           </div>
-          {title ? <div style={{ paddingTop: 18, fontSize: 25, lineHeight: 1.12, fontWeight: 800, letterSpacing: -0.6, color: "#FFFFFF" }}>{title}</div> : null}
+          {title ? <div style={{ paddingTop: 18, fontSize: 25, lineHeight: leadingFor(1.12, title), fontWeight: 800, letterSpacing: -0.6, color: "#FFFFFF" }}>{title}</div> : null}
           <div style={{ marginTop: 16, height: 52, boxSizing: "border-box", background: p.surface, borderRadius: 18, boxShadow: "0 6px 24px rgba(0,0,0,0.08)", paddingInlineStart: 16, paddingInlineEnd: 6, display: "flex", alignItems: "center", gap: 10 }}>
             <Icon name="search" size={22} color={p.primary} />
             <span style={{ ...oneLine, flex: "1 1 auto", fontSize: 14.5, fontWeight: 500, color: p.textTertiary }}>{text || w.searchHint}</span>
@@ -327,7 +328,7 @@ function OfferCard({ offer, c }: { offer: MarketCanvasOffer; c: Ctx }) {
         </span>
       </span>
       <div style={{ position: "relative", height: "100%", boxSizing: "border-box", paddingBlock: 14, paddingInlineStart: 18, paddingInlineEnd: 112, display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
-        <Lines as="div" lines={2} style={{ fontSize: 22, lineHeight: 1.05, fontWeight: 900, letterSpacing: -0.6, color: "#FFFFFF" }}>{offer.title}</Lines>
+        <Lines as="div" lines={2} style={{ fontSize: 22, lineHeight: leadingFor(1.05, offer.title, 1.35), fontWeight: 900, letterSpacing: -0.6, color: "#FFFFFF" }}>{offer.title}</Lines>
         <Lines as="div" lines={2} style={{ marginTop: 6, fontSize: 12.5, lineHeight: 1.3, fontWeight: 600, color: "rgba(255,255,255,0.88)" }}>{offer.text}</Lines>
         <span style={{ marginTop: "auto" }}>
           {offer.code ? (
@@ -397,7 +398,7 @@ function Club({ node, title, text, c }: { node: StudioNode; title: string; text:
         <Icon name="two_wheeler" size={66} color="rgba(255,255,255,0.9)" filled style={{ position: "absolute", insetInlineEnd: 18, bottom: 14, transform: `rotate(${-180 / 14}deg)` }} />
         <div style={{ position: "relative", paddingBlock: 16, paddingInlineStart: 18, paddingInlineEnd: 100, display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
           <Pill text={w.club.toLocaleUpperCase(c.lang)} background={p.accent} color={inkOn(p.accent)} icon="workspace_premium" />
-          <div style={{ marginTop: 10, fontSize: 19, lineHeight: 1.15, fontWeight: 800, letterSpacing: -0.3, color: "#FFFFFF" }}>{title}</div>
+          <div style={{ marginTop: 10, fontSize: 19, lineHeight: leadingFor(1.15, title), fontWeight: 800, letterSpacing: -0.3, color: "#FFFFFF" }}>{title}</div>
           {text ? <div style={{ marginTop: 4, fontSize: 12.5, lineHeight: 1.35, color: "rgba(255,255,255,0.75)" }}>{text}</div> : null}
           <span style={{ marginTop: 12, background: "#FFFFFF", borderRadius: 12, padding: "8px 16px", fontSize: 13.5, fontWeight: 800, color: background }}>{w.joinClub}</span>
         </div>

@@ -13,6 +13,7 @@ import '../../../core/api/models/models.dart';
 import '../../../core/auth/auth_controller.dart';
 import '../../../core/format/bidi.dart';
 import '../../../core/format/dates.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/gate/app_gate.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
@@ -1664,10 +1665,10 @@ class StudioNodeView extends ConsumerWidget {
       fontWeight: _weight(font?.weight),
       fontStyle: font?.italic == true ? FontStyle.italic : null,
       decoration: _decoration(font),
-      // 163 Never tighter than its script's letters need.
-      height: studioLineHeight(font?.lineHeight, _ownText()),
+      height: font?.lineHeight,
       letterSpacing: font?.letterSpacing,
-    );
+      // 163 Never tighter than its script's letters need.
+    ).roomFor(_ownText());
   }
 
   /// The text shown: the entry's for an element bound to it in a card; in
@@ -2666,25 +2667,6 @@ String? studioOwnText(StudioNode node, StudioScope scope) {
   }
   return node.text;
 }
-
-/// 163 The line height [text] is drawn with: the one designed, but never
-/// under 1.5 for Arabic. The app's Arabic face (Readex Pro) gives its line
-/// 1.25 of its size, yet its letters reach 0.51 under the baseline (ي ج ح
-/// ع م) and 1.13 over it: a heading's 1.04, made for a Latin display face,
-/// let them draw over what follows (Leqaa's "رحلة زهورك إليهم" over the top
-/// of the journey's card, more so at a Samsung's larger text). Latin text
-/// keeps its height.
-double? studioLineHeight(double? designed, String? text) {
-  if (designed == null || designed >= _arabicLineHeight || text == null) {
-    return designed;
-  }
-  return _arabicLetters.hasMatch(text) ? _arabicLineHeight : designed;
-}
-
-const _arabicLineHeight = 1.5;
-final _arabicLetters = RegExp(
-  '[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]',
-);
 
 /// 128.10 The one text in a row that gives way to what follows it: the
 /// row's only text cut to its lines without a width of its own, when

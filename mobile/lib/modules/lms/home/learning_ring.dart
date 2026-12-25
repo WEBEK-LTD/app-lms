@@ -5,6 +5,7 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../core/api/models/models.dart';
 import '../../../core/format/dates.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/palette.dart';
 import '../../../core/widgets/common.dart';
@@ -262,7 +263,7 @@ class RingContinueCard extends StatelessWidget {
                 fontWeight: FontWeight.w700,
                 letterSpacing: -0.6,
                 color: ink,
-              ),
+              ).roomFor(course.course.title),
             ),
             const SizedBox(height: 8),
             Text(

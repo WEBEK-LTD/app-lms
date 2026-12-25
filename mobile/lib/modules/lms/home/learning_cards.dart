@@ -7,6 +7,7 @@ import '../../../core/api/models/models.dart';
 import '../../../core/api/yallapp_api.dart' show MyCoursesStatus;
 import '../../../core/auth/auth_controller.dart';
 import '../../../core/format/dates.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/gate/app_gate.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/routing/paths.dart';
@@ -825,7 +826,7 @@ class PhotoContinueCard extends StatelessWidget {
                         height: 1.1,
                         fontWeight: FontWeight.w800,
                         color: ink,
-                      ),
+                      ).roomFor(course.course.title, least: 1.35),
                     ),
                     const SizedBox(height: 12),
                     Row(

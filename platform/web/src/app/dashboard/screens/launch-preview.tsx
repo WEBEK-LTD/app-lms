@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
+import { leadingFor } from "@/components/studio/leading";
 import { fillCss, launchColors, mix, withAlpha, type LaunchColors, type LaunchFill } from "@/lib/studio/launch";
 import type { LaunchLoader, LaunchLook } from "@/lib/studio/screens";
 import "./launch.css";
@@ -137,7 +138,7 @@ function Loader({ kind, c, width, line = false, dot }: { kind: LaunchLoader; c: 
 function Words({ p, size, weight, gap = 8, spacing, sub = 14, center = true }: { p: LookProps; size: number; weight: number; gap?: number; spacing: number; sub?: number; center?: boolean }) {
   return (
     <>
-      <div style={{ position: "relative", fontSize: size, fontWeight: weight, color: p.c.text, letterSpacing: p.rtl ? 0 : spacing, lineHeight: 1.1, textAlign: center ? "center" : "start", maxWidth: 334 }}>{p.title}</div>
+      <div style={{ position: "relative", fontSize: size, fontWeight: weight, color: p.c.text, letterSpacing: p.rtl ? 0 : spacing, lineHeight: leadingFor(1.1, p.title), textAlign: center ? "center" : "start", maxWidth: 334 }}>{p.title}</div>
       {p.subtitle ? <div style={{ position: "relative", marginTop: gap, fontSize: sub, color: p.c.muted, textAlign: center ? "center" : "start", maxWidth: 334 }}>{p.subtitle}</div> : null}
     </>
   );
@@ -186,7 +187,7 @@ function Cinema(p: LookProps) {
       ) : null}
       <div style={{ ...abs, left: 28, right: 28, bottom: 84, display: "flex", flexDirection: "column", gap: 14 }}>
         <Tile p={p} size={64 * k} radius={20 * k} background={tile.background} shadow={tile.shadow} letters={32 * k} />
-        <div style={{ fontSize: 38, lineHeight: 1.1, fontWeight: 800, color: c.text, letterSpacing: p.rtl ? 0 : -0.8 }}>{p.title}</div>
+        <div style={{ fontSize: 38, lineHeight: leadingFor(1.1, p.title), fontWeight: 800, color: c.text, letterSpacing: p.rtl ? 0 : -0.8 }}>{p.title}</div>
         {p.subtitle ? <div style={{ fontSize: 15, color: c.muted }}>{p.subtitle}</div> : null}
         {p.launch.loader === "none" ? null : (
           <div style={{ marginTop: 10 }}>
@@ -242,7 +243,7 @@ function Editorial(p: LookProps) {
       </div>
       <div className="yl-rise" style={{ ...abs, insetInlineStart: 36, insetInlineEnd: 36, top: 552, display: "flex", flexDirection: "column", gap: 10 }}>
         <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: p.rtl ? 0 : 2.4, color: c.accent }}>{p.rtl ? p.welcome : p.welcome.toLocaleUpperCase()}</div>
-        <div style={{ fontSize: 40, lineHeight: 1.05, fontWeight: 800, color: c.text, letterSpacing: p.rtl ? 0 : -1 }}>{p.title}</div>
+        <div style={{ fontSize: 40, lineHeight: leadingFor(1.05, p.title), fontWeight: 800, color: c.text, letterSpacing: p.rtl ? 0 : -1 }}>{p.title}</div>
         {p.subtitle ? <div style={{ fontSize: 15, color: c.muted }}>{p.subtitle}</div> : null}
       </div>
       <div style={{ ...abs, insetInlineStart: 36, bottom: 64 }}>
@@ -278,7 +279,7 @@ function Crest(p: LookProps) {
       </svg>
       <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center" }}>
         <Tile p={p} size={112 * k} radius={28 * k} letters={56 * k} />
-        <div style={{ marginTop: 28, fontSize: 22, fontWeight: 800, lineHeight: 1, letterSpacing: p.rtl ? 0 : 10, color: c.text }}>{p.rtl ? p.brand.appName : p.brand.appName.toLocaleUpperCase()}</div>
+        <div style={{ marginTop: 28, fontSize: 22, fontWeight: 800, lineHeight: leadingFor(1, p.brand.appName), letterSpacing: p.rtl ? 0 : 10, color: c.text }}>{p.rtl ? p.brand.appName : p.brand.appName.toLocaleUpperCase()}</div>
         {p.subtitle ? <div style={{ marginTop: 10, fontSize: 13, fontWeight: 500, letterSpacing: p.rtl ? 0 : 0.4, color: c.muted }}>{p.subtitle}</div> : null}
         {p.launch.loader !== "none" ? (
           <div style={{ marginTop: 36, width: 120, height: 2, background: withAlpha(c.text, 0.12) }}>

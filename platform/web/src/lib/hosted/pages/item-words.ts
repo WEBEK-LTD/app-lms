@@ -75,7 +75,7 @@ const WORDS: Record<string, ItemWords> = {
     locale: "ar-u-nu-latn",
     free: "مجاني",
     sampleTag: "الجزء الثاني",
-    sampleLine: "حضوري · ٣ أسابيع",
+    sampleLine: "حضوري · 3 أسابيع",
     sale: "تخفيض",
     soldOut: "نفدت التذاكر",
     outOfStock: "نفد من المخزون",

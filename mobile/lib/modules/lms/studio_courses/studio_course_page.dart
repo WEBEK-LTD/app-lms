@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../core/api/models/models.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/routing/paths.dart';
 import '../../../core/services/share_links.dart';
@@ -212,7 +213,7 @@ class _Cinema extends StatelessWidget {
                       height: 1.15,
                       fontWeight: FontWeight.w800,
                       color: white,
-                    ),
+                    ).roomFor(course.title, least: 1.35),
                   ),
                 ),
                 if (hero.rated) ...[
@@ -369,7 +370,7 @@ class _Framed extends StatelessWidget {
                 height: 1.2,
                 fontWeight: FontWeight.w800,
                 color: p.text,
-              ),
+              ).roomFor(course.title),
             ),
           ),
           if (hero.rated) ...[
@@ -506,7 +507,7 @@ class _Split extends StatelessWidget {
                       fontWeight: FontWeight.w800,
                       letterSpacing: -0.4,
                       color: p.text,
-                    ),
+                    ).roomFor(course.title),
                   ),
                 ),
                 if (hero.rated) ...[

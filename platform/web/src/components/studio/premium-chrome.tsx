@@ -7,6 +7,8 @@ import { accountEntries, chromeDevices, chromeList, chromeNotes, settingsAlerts,
 import { appPalette } from "./app-screens";
 import { alpha, contrast, luminance, mix, visibleOn } from "./inks";
 import { canvasPage, type PageColours } from "@/lib/studio/page-colours";
+import { leadingFor } from "./leading";
+import { Lines } from "./lines";
 
 /**
  * 130.20–130.29 Premium chrome on Studio's canvas, as the app draws it
@@ -105,7 +107,7 @@ export function PremiumHeader(props: PremiumHeaderProps) {
   // 267 The title's own face (look C's serif), as the app draws it; Arabic titles keep the app's.
   const face: CSSProperties = header.font?.family && !rtl ? { fontFamily: `'${header.font.family}', serif`, ...(header.font.weight ? { fontWeight: header.font.weight } : {}) } : {};
   const big = (size: number) => (
-    <span role="heading" aria-level={1} style={{ fontWeight: 800, fontSize: size, lineHeight: 1.12, letterSpacing: "-0.02em", color: ink, ...face }}>
+    <span role="heading" aria-level={1} style={{ fontWeight: 800, fontSize: size, lineHeight: leadingFor(1.12, props.title), letterSpacing: "-0.02em", color: ink, ...face }}>
       {props.title}
     </span>
   );
@@ -165,10 +167,10 @@ export function PremiumHeader(props: PremiumHeaderProps) {
         {lead.length ? <div style={{ position: "absolute", insetInlineStart: 20, top: 34, display: "flex", gap: 8 }}>{lead.map(glass)}</div> : null}
         <div style={{ position: "absolute", insetInlineEnd: 20, top: 34, display: "flex", gap: 8 }}>{buttons.map(round)}</div>
         <div style={{ position: "absolute", insetInlineStart: 20, insetInlineEnd: 120, bottom: 18, display: "flex", flexDirection: "column", gap: 8 }}>
-          <span style={{ fontSize: rtl ? 12.5 : 11, fontWeight: rtl ? 700 : 800, letterSpacing: rtl ? 0 : 1.6, textTransform: "uppercase", color: dateInk }}>{/* 258 Today's date, as the app shows it (a sample day). */ rtl ? "الثلاثاء ٨ ديسمبر" : "Tuesday 8 December"}</span>
-          <span role="heading" aria-level={1} style={{ fontSize: 30, lineHeight: rtl ? 1.35 : 1.08, fontWeight: 700, letterSpacing: rtl ? 0 : -1, color: ink, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+          <span style={{ fontSize: rtl ? 12.5 : 11, fontWeight: rtl ? 700 : 800, letterSpacing: rtl ? 0 : 1.6, textTransform: "uppercase", color: dateInk }}>{/* 258 Today's date, as the app shows it (a sample day). */ rtl ? "الثلاثاء 8 ديسمبر" : "Tuesday 8 December"}</span>
+          <Lines lines={2} heading={1} style={{ fontSize: 30, lineHeight: rtl ? 1.35 : 1.08, fontWeight: 700, letterSpacing: rtl ? 0 : -1, color: ink }}>
             {props.title}
-          </span>
+          </Lines>
         </div>
       </div>
     );
@@ -622,7 +624,7 @@ export function SystemScreen(props: SystemScreenProps) {
   const largeTitle = !props.hidesTitle && !heroFirst && props.look === "band" ? (
     // 258 C The title band: the screen's title large over the pale band with a hairline.
     <div data-chrome-header="band" style={{ padding: "18px 20px 24px", background: p.dark ? "#08213A" : "#EBF0F5", borderBottom: `1px solid ${alpha(p.text, 0.1)}`, marginBottom: 12 }}>
-      <span role="heading" aria-level={1} style={{ fontWeight: 700, fontSize: 38, lineHeight: 1.05, letterSpacing: -1.5, color: p.text }}>
+      <span role="heading" aria-level={1} style={{ fontWeight: 700, fontSize: 38, lineHeight: leadingFor(1.05, title), letterSpacing: -1.5, color: p.text }}>
         {title}
       </span>
     </div>

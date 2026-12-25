@@ -7,6 +7,7 @@ import { entriesOf } from "@/lib/studio/list-entries";
 import type { PageColours } from "@/lib/studio/page-colours";
 import { appPalette } from "./app-screens";
 import { alpha, inkOn } from "./inks";
+import { leadingFor } from "./leading";
 import { SpecWords } from "./spec-words";
 
 /**
@@ -245,7 +246,7 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, pageColou
     case "product_title":
       return (
         <span {...mark} style={{ display: "flex", flexDirection: "column", gap: 6, opacity: quiet }}>
-          <span style={{ fontSize: font.size ?? 22, fontWeight: font.weight ?? 800, lineHeight: 1.3, color: p.ink }}>{product.title}</span>
+          <span style={{ fontSize: font.size ?? 22, fontWeight: font.weight ?? 800, lineHeight: leadingFor(font.line_height ?? 1.3, product.title), color: p.ink }}>{product.title}</span>
           {look === "rating" ? (
             <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, color: p.soft }}>
               <Stars rating={product.rating} size={16} color={own ?? p.star} />
@@ -428,7 +429,7 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, pageColou
         return (
           <span {...mark} style={{ display: "flex", flexDirection: "column", gap: 6, opacity: quiet }}>
             <span style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: 1.2, color: p.soft }}>{title || w.pSizeTitle}</span>
-            <span style={{ fontSize: font.size ?? 26, fontWeight: font.weight ?? 800, lineHeight: 1.2, color: p.ink }}>{product.page?.size ?? w.pSampleSize}</span>
+            <span style={{ fontSize: font.size ?? 26, fontWeight: font.weight ?? 800, lineHeight: leadingFor(1.2, product.page?.size ?? w.pSampleSize), color: p.ink }}>{product.page?.size ?? w.pSampleSize}</span>
             <span style={{ display: "flex", alignItems: "flex-end" }}>
               {tick}
               <span style={{ flex: 1, height: 1.5, background: accent }} />

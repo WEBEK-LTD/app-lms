@@ -9,7 +9,7 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
  * letters, "ي" and "ج" losing theirs in nearly every Arabic title. Only the
  * browser knows whether a text fits, so it is cut until it has looked.
  */
-export function Lines({ lines, as = "span", style, children }: { lines: number; as?: "span" | "b" | "div"; style?: CSSProperties; children: ReactNode }) {
+export function Lines({ lines, as = "span", heading, style, children }: { lines: number; as?: "span" | "b" | "div"; /** The heading's level, for a page's title. */ heading?: number; style?: CSSProperties; children: ReactNode }) {
   const Tag = as as "span";
   const text = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -28,7 +28,7 @@ export function Lines({ lines, as = "span", style, children }: { lines: number; 
     if (text.current) look(text.current);
   });
   return (
-    <Tag ref={text} style={{ ...style, display: "-webkit-box", WebkitBoxOrient: "vertical", whiteSpace: "pre-wrap", WebkitLineClamp: lines, overflow: "hidden" }}>
+    <Tag ref={text} role={heading ? "heading" : undefined} aria-level={heading} style={{ ...style, display: "-webkit-box", WebkitBoxOrient: "vertical", whiteSpace: "pre-wrap", WebkitLineClamp: lines, overflow: "hidden" }}>
       {children}
     </Tag>
   );

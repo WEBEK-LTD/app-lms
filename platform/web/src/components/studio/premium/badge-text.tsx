@@ -2,6 +2,7 @@ import { brandGradient } from "@/lib/studio/premium-content";
 import { own } from "./own";
 import { alpha, inkOn, luminance, mix } from "../inks";
 import { Icon, tones, type PremiumProps } from "./shared";
+import { ARABIC_SCRIPT, leadingFor } from "../leading";
 
 /**
  * 129.19 A premium badge as the app draws it: a filled pill, an outline, the
@@ -19,9 +20,10 @@ export function BadgeText(p: PremiumProps) {
   const tone = p.color ?? brand;
   if (style === "text")
     return (
-      <span data-studio-badge="text" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: node.font?.size ?? 28, fontWeight: node.font?.weight ?? 900, lineHeight: 1.15 }}>
+      <span data-studio-badge="text" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: node.font?.size ?? 28, fontWeight: node.font?.weight ?? 900, lineHeight: leadingFor(1.15, text) }}>
         {node.icon ? <Icon name={node.icon} size={(node.font?.size ?? 28) * 0.9} fill color={g.from} rtl={rtl} /> : null}
-        <span style={{ backgroundImage: `linear-gradient(${g.angle}deg, ${g.from}, ${g.to})`, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>{text}</span>
+        {/* 295.16 The gradient paints inside the words' own box only: the tails of Arabic letters (ي) need their room in it, without moving the lines. */}
+        <span style={{ backgroundImage: `linear-gradient(${g.angle}deg, ${g.from}, ${g.to})`, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", paddingBlock: ARABIC_SCRIPT.test(text) ? "0.05em 0.28em" : undefined }}>{text}</span>
       </span>
     );
   const look =

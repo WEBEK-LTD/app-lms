@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/models/models.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
 import '../../../core/routing/app_router.dart' show openLocation;
@@ -317,7 +318,7 @@ class _Card extends StatelessWidget {
                           fontSize: arrow ? 17 : 13,
                           fontWeight: FontWeight.w800,
                           height: 1.2,
-                        ),
+                        ).roomFor(title, least: 1.35),
                       ),
                       if (line != null || arrow)
                         Padding(

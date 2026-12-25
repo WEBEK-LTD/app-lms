@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/api/models/models.dart';
 import '../../../core/auth/auth_controller.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
 import '../../../core/routing/paths.dart';
@@ -534,6 +535,8 @@ class StudioGreetingView extends ConsumerWidget {
     final auth = ref.watch(authControllerProvider);
     final name = auth is SignedIn ? _first(auth.user?.name ?? '') : '';
     final morning = now.hour < 12;
+    // 295.16 The element's own style, tall enough for an Arabic greeting.
+    final style = DefaultTextStyle.of(context).style;
     final own = node?.text;
     if (own != null && own.trim().isNotEmpty) {
       final alone = node?.title;
@@ -547,19 +550,22 @@ class StudioGreetingView extends ConsumerWidget {
         key: const ValueKey('studio-greeting-own'),
         maxLines: 3,
         overflow: TextOverflow.ellipsis,
+        style: style.roomFor(words),
       );
     }
+    final hello = name.isEmpty
+        ? (morning
+              ? l10n.studioGreetingMorningAlone
+              : l10n.studioGreetingEveningAlone)
+        : (morning
+              ? l10n.studioGreetingMorning(name)
+              : l10n.studioGreetingEvening(name));
     return Text(
-      name.isEmpty
-          ? (morning
-                ? l10n.studioGreetingMorningAlone
-                : l10n.studioGreetingEveningAlone)
-          : (morning
-                ? l10n.studioGreetingMorning(name)
-                : l10n.studioGreetingEvening(name)),
+      hello,
       key: const ValueKey('studio-greeting-element'),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
+      style: style.roomFor(hello),
     );
   }
 }

@@ -5151,7 +5151,7 @@ export const APP_STRING_NOTES: Record<string, { en?: string; ar: string; tr: str
   },
   "258 B The contact sheet catalog: the lead course's kicker when it is one of the academy's three with the most students.": {
     en: "On the contact sheet catalog: the small line over the first course when it's one of the academy's three most chosen.",
-    ar: "في كتالوج الورقة المصوّرة: السطر الصغير فوق أول دورة لما تكون من أكتر ٣ دورات اختيارًا.",
+    ar: "في كتالوج الورقة المصوّرة: السطر الصغير فوق أول دورة لما تكون من أكتر 3 دورات اختيارًا.",
     tr: "Temas sayfası kataloğunda: ilk kurs akademinin en çok seçilen üç kursundan biriyse üstündeki küçük satır.",
   },
   "258 The course on its plate: the next lesson.": {

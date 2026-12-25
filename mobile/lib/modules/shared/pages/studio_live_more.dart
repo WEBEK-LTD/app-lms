@@ -332,7 +332,7 @@ class _TripTicket extends StatelessWidget {
               fontWeight: FontWeight.w800,
               letterSpacing: -1.2,
               color: ink,
-            ),
+            ).roomFor(facts.city),
           ),
           if (facts.hotel.isNotEmpty) ...[
             const SizedBox(height: 8),
@@ -653,6 +653,7 @@ class _NearbyMore extends ConsumerWidget {
     final ink = style.color ?? p.text;
     if (headline) {
       final size = style.fontSize ?? 44;
+      final around = l.studioTaxisFreeAround(taxis.length);
       return Text.rich(
         TextSpan(
           children: [
@@ -671,10 +672,11 @@ class _NearbyMore extends ConsumerWidget {
                 ),
               ),
             ),
-            TextSpan(text: l.studioTaxisFreeAround(taxis.length)),
+            TextSpan(text: around),
           ],
         ),
         key: const ValueKey('studio-tracking-nearby-headline'),
+        style: style.roomFor(around),
       );
     }
     double? nearest;

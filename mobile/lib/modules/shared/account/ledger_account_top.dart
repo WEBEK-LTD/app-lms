@@ -4,6 +4,7 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../core/api/models/models.dart';
 import '../../../core/api/yallapp_api.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/gate/app_gate.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/palette.dart';
@@ -116,7 +117,7 @@ class LedgerAccountTop extends ConsumerWidget {
                       fontWeight: FontWeight.w700,
                       letterSpacing: arabic ? 0 : -0.6,
                       color: ink,
-                    ),
+                    ).roomFor(name),
                   ),
                 ),
                 if ((user?.email ?? '').isNotEmpty) ...[

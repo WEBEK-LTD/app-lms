@@ -11,6 +11,7 @@ import '../../../core/api/api_exception.dart';
 import '../../../core/api/models/models.dart';
 import '../../../core/auth/auth_controller.dart';
 import '../../../core/format/bidi.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/gate/app_gate.dart';
 import '../../../core/preview/preview_widgets.dart';
 import '../../../core/providers.dart';
@@ -1286,7 +1287,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                                   height: 1.15,
                                   fontWeight: FontWeight.w900,
                                   color: white,
-                                ),
+                                ).roomFor(title),
                               ),
                             ),
                             if (subtitle != null && subtitle.isNotEmpty) ...[

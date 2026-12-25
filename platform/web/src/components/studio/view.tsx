@@ -42,6 +42,7 @@ import { Cover } from "./covers";
 import { GreetingText, TrackingCard } from "./tracking";
 // 128 The icons that point along the reading direction, mirrored in Arabic.
 import { mirrored } from "./mirrored";
+import { ARABIC_SCRIPT, leadingFor } from "./leading";
 import { drawnIcon } from "./drawn-icon";
 // 130 The live cards' premium looks.
 import { LiveLookCard, liveLookOf } from "./live-looks";
@@ -205,9 +206,6 @@ const JUSTIFY: Record<string, CSSProperties["justifyContent"]> = { start: "flex-
 const ITEMS: Record<string, CSSProperties["alignItems"]> = { start: "flex-start", center: "center", end: "flex-end", stretch: "stretch" };
 
 /** The text in the language being edited (the default one's when not translated). */
-/** 174 Arabic script, whose letters join (Arabic, Persian, Urdu and their supplements). */
-const ARABIC_SCRIPT = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
-
 export function textIn(node: { text?: string | null; translations?: Record<string, Record<string, unknown>> }, lang: string, def: string): string {
   if (lang !== def) {
     const t = node.translations?.[lang]?.text;
@@ -805,7 +803,8 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
     fontFamily: node.font?.family ? `'${node.font.family}', '${look.font}', sans-serif` : undefined,
     fontWeight: node.font?.weight,
     fontSize: node.font?.size,
-    lineHeight: node.font?.line_height,
+    // 295.16 Never tighter than its script's letters need, as in the app.
+    lineHeight: leadingFor(node.font?.line_height, textIn(node, lang, defaultLang)),
     // 174 Arabic letters are joined: spacing them (a Latin display style's tracking) breaks them apart on the canvas, and the app keeps them joined.
     letterSpacing: node.font?.letter_spacing && !ARABIC_SCRIPT.test(textIn(node, lang, defaultLang)) ? node.font.letter_spacing : undefined,
     fontStyle: node.font?.italic ? "italic" : undefined,
@@ -1008,7 +1007,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         return <TrackingCard node={n} lang={lang} dark={dark} brand={look.brand} second={look.accent} color={color} />;
       case "greeting":
         // 130.11 Its own words, when it has them.
-        return <GreetingText lang={lang} sample={p.greeting?.hello} own={textIn(n, lang, defaultLang) || null} />;
+        return <GreetingText lang={lang} sample={p.greeting?.hello} own={textIn(n, lang, defaultLang) || null} leading={n.font?.line_height} />;
       // 129 Premium motion & media.
       case "stories":
         // 181 Each ring picked on its own in the editor (a locked element's are left alone).

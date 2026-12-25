@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../core/api/models/models.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/l10n/l10n.dart';
 import '../data/travel_providers.dart';
 import 'travel_ui.dart';
@@ -103,7 +104,7 @@ class _PlaceSheetState extends ConsumerState<_PlaceSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(widget.title, style: t.serif(22)),
+            Text(widget.title, style: t.serif(22).roomFor(widget.title)),
             const SizedBox(height: 12),
             TextField(
               autofocus: false,

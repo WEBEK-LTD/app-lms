@@ -7,6 +7,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
 import '../api/models/screens_models.dart';
+import '../format/leading.dart';
 import '../l10n/l10n.dart';
 import '../theme/app_icons.dart';
 import '../theme/palette.dart';
@@ -558,12 +559,21 @@ class ChromeHeaderBar extends StatelessWidget {
   static const petalEdge = 20.0;
   static const petalEdgeFolded = 10.0;
 
+  /// The large title's size and line, on the large, photo and search styles.
+  double get _titleSize => style == ChromeHeaderStyle.search ? 27 : 31;
+  static const _titleLine = 1.15;
+
   /// How tall the header is, open.
   double openHeight() {
     final line = subtitle == null || subtitle!.isEmpty ? 0.0 : 22.0;
+    // 295.16 An Arabic title's line is taller: it grows down from the
+    // buttons, not up into them.
+    final room = hasArabicLetters(title)
+        ? _titleSize * (arabicLeading - _titleLine)
+        : 0.0;
     return switch (style) {
-      ChromeHeaderStyle.large => top + bar + 50 + line,
-      ChromeHeaderStyle.search => top + bar + 44 + 60,
+      ChromeHeaderStyle.large => top + bar + 50 + room + line,
+      ChromeHeaderStyle.search => top + bar + 44 + room + 60,
       ChromeHeaderStyle.photo => top + 196 + line,
       ChromeHeaderStyle.brand => top + bar + 12 + line,
       ChromeHeaderStyle.glass => top + bar,
@@ -762,14 +772,12 @@ class ChromeHeaderBar extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: style == ChromeHeaderStyle.search
-                                    ? 27
-                                    : 31,
-                                height: 1.15,
+                                fontSize: _titleSize,
+                                height: _titleLine,
                                 fontWeight: FontWeight.w800,
                                 letterSpacing: -0.6,
                                 color: ink,
-                              ).merge(titleFont),
+                              ).merge(titleFont).roomFor(title),
                             ),
                             if (style == ChromeHeaderStyle.large && hasLine)
                               Text(

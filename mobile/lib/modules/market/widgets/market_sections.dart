@@ -7,6 +7,7 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../core/api/api_exception.dart';
 import '../../../core/api/models/models.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
 import '../../../core/routing/app_router.dart' show openLocation;
@@ -236,7 +237,7 @@ class _Hero extends StatelessWidget {
                             fontWeight: FontWeight.w800,
                             letterSpacing: -0.6,
                             color: Colors.white,
-                          ),
+                          ).roomFor(title),
                         ),
                       ),
                     const SizedBox(height: 16),
@@ -728,7 +729,7 @@ class _OfferCard extends StatelessWidget {
                       fontWeight: FontWeight.w900,
                       letterSpacing: -0.6,
                       color: Colors.white,
-                    ),
+                    ).roomFor(offer.title, least: 1.35),
                   ),
                   const SizedBox(height: 6),
                   Flexible(
@@ -922,7 +923,7 @@ class _Club extends StatelessWidget {
                         fontWeight: FontWeight.w800,
                         letterSpacing: -0.3,
                         color: Colors.white,
-                      ),
+                      ).roomFor(node.title),
                     ),
                     if (node.text case final text? when text.isNotEmpty) ...[
                       const SizedBox(height: 4),

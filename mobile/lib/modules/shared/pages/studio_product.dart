@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/api/models/models.dart';
 import '../../../core/format/bidi.dart';
+import '../../../core/format/leading.dart';
 import '../../../core/format/money.dart';
 import '../../../core/format/text_case.dart';
 import '../../../core/gate/app_gate.dart' show appConfigProvider;
@@ -633,7 +634,7 @@ class _Title extends ConsumerWidget {
               fontWeight: FontWeight.w800,
               height: 1.3,
               color: inks.ink,
-            ).merge(style),
+            ).merge(style).roomFor(controller.product.name),
           ),
         ),
         // 289 The boutique it is from, opening the boutique.
@@ -1392,7 +1393,7 @@ class _Dimensions extends StatelessWidget {
             fontWeight: FontWeight.w800,
             height: 1.2,
             color: inks.ink,
-          ).merge(style),
+          ).merge(style).roomFor(size),
         ),
         const SizedBox(height: 8),
         ExcludeSemantics(

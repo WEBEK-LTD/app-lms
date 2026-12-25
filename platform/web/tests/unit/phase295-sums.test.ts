@@ -86,4 +86,12 @@ describe("295.15 a sum inside an Arabic sentence keeps its own order", () => {
     expect(eastern).toEqual([]);
     expect(new Intl.DateTimeFormat("ar-EG-u-nu-latn", { year: "numeric" }).format(new Date("2026-12-25T10:00:00Z"))).toBe("2026");
   });
+
+  it("295.16 and no ٣ typed into a sentence next to them: only what reads people's typing knows those", () => {
+    const src = join(__dirname, "../../src");
+    const readers = ["lib/arabic-shape.ts", "lib/bot/normalize.ts", "lib/catalog/money.ts", "lib/download-page/slug.ts", "lib/refunds/service.ts", "lib/studio-market/discounts.ts"];
+    const files = (readdirSync(src, { recursive: true }) as string[]).filter((file) => /\.(?:tsx?|json)$/.test(file) && !readers.includes(file));
+    expect(files.length).toBeGreaterThan(1500);
+    expect(files.filter((file) => /[٠-٩۰-۹]/.test(readFileSync(join(src, file), "utf8")))).toEqual([]);
+  });
 });
