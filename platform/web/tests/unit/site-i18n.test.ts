@@ -18,7 +18,7 @@ import { DEFAULT_REGULAR_PLANS, PLAN_INFO } from "@/lib/plans";
 import { DEMO_GUIDES } from "@/lib/demo/content";
 import { siteMetadata } from "@/lib/seo";
 import { PRIVATE_PATHS, siteSitemap, sitemapEntries } from "@/lib/sitemap";
-import { siteNavFor } from "@/lib/site-nav";
+import { siteNavFor, wideListAt } from "@/lib/site-nav";
 import { planLimitLinesFor, planStoresLineFor } from "@/components/plan-cards";
 
 const BASE = "https://yallapp.test";
@@ -151,7 +151,10 @@ describe("55 addresses in each language", () => {
     const nav = siteNavFor("tr", messagesFor("tr").nav);
     const studio = nav.find((e) => e.id === "studio");
     expect(studio?.kind === "group" && studio.items[0]).toMatchObject({ id: "studio", href: "/tr/yallapp-studio", label: "Yallapp Studio", description: "Uygulamanızı özgürce tasarlayın" });
-    expect(studio?.kind === "group" && studio.items[1]).toMatchObject({ id: "story-school", href: "/tr/yallapp-studio/school", label: "Okul uygulaması", heading: "Studio'da yapılan uygulamalar" });
+    // 299.5 Studio Market and the demo beside it, then the apps under their heading: a wide list.
+    expect(studio?.kind === "group" && studio.items.slice(1, 4).map((i) => i.href)).toEqual(["/tr/templates", "/tr/demo/studio", "/tr/compare/regular-vs-studio"]);
+    expect(studio?.kind === "group" && studio.items[4]).toMatchObject({ id: "story-school", href: "/tr/yallapp-studio/school", label: "Okul uygulaması", heading: "Studio'da yapılan uygulamalar" });
+    expect(nav.map((e) => (e.kind === "group" ? [e.id, wideListAt(e.items)] : null)).filter(Boolean)).toEqual([["product", null], ["studio", 4], ["resources", null]]);
   });
 
   it("build the menu in each language with its links", () => {
@@ -159,8 +162,8 @@ describe("55 addresses in each language", () => {
     expect(nav.map((e) => e.label)).toEqual(["الرئيسية", "المنتج", "Studio", "ماركت Studio", "الأسعار", "تجربة", "المصادر", "تواصل معنا"]);
     const studio = nav.find((e) => e.id === "studio");
     expect(studio?.kind === "group" && studio.badge).toBe("جديد");
-    expect(studio?.kind === "group" && studio.items.map((i) => i.label)).toEqual(["Yallapp Studio", "تطبيق المدرسة", "تطبيق توصيل الركاب", "تطبيق التوصيل والشحن", "تطبيق متعدد المتاجر", "تطبيق الأكاديمية", "تطبيق محل الزهور", "تطبيق متجر الملابس", "تطبيق متجر التجميل", "تطبيق متجر ملابس الأطفال", "تطبيق متجر الألعاب", "تطبيق متجر الديكور", "تطبيق متجر الكروشيه", "تطبيق متجر الأثاث", "تطبيق متجر الإلكترونيات", "تطبيق متجر الهواتف", "تطبيق متجر الكمبيوتر", "تطبيق معرض سيارات", "تطبيق سوق أزياء", "عرض Studio", "ماركت Studio"]);
-    expect(studio?.kind === "group" && studio.items[4]?.href).toBe("/ar/yallapp-studio/multi-vendor");
+    expect(studio?.kind === "group" && studio.items.map((i) => i.label)).toEqual(["Yallapp Studio", "ماركت Studio", "عرض Studio", "تطبيق عادي أم Studio؟", "تطبيق المدرسة", "تطبيق توصيل الركاب", "تطبيق التوصيل والشحن", "تطبيق متعدد المتاجر", "تطبيق الأكاديمية", "تطبيق محل الزهور", "تطبيق متجر الملابس", "تطبيق متجر التجميل", "تطبيق متجر ملابس الأطفال", "تطبيق متجر الألعاب", "تطبيق متجر الديكور", "تطبيق متجر الكروشيه", "تطبيق متجر الأثاث", "تطبيق متجر الإلكترونيات", "تطبيق متجر الهواتف", "تطبيق متجر الكمبيوتر", "تطبيق معرض سيارات", "تطبيق سوق أزياء"]);
+    expect(studio?.kind === "group" && studio.items[7]?.href).toBe("/ar/yallapp-studio/multi-vendor");
     expect(nav.flatMap((e) => (e.kind === "group" ? e.items.map((i) => i.href) : [e.href]))).toContain("/ar/how-it-works");
   });
 

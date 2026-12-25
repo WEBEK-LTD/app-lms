@@ -273,9 +273,11 @@ html {
     animation: none;
   }
 }
-/* The pricing page's 1200 px column (site/pricing.css `.pr-wrap`). */
-.site-head-night > div {
-  max-width: 1248px;
+/* The pricing page's 1200 px column (site/pricing.css `.pr-wrap`); 299.3 from 1400 px the header has its own, wider one. */
+@media (max-width: 1399px) {
+  .site-head-night > div {
+    max-width: 1248px;
+  }
 }
 .site-head-night .theme-light-only {
   display: none;

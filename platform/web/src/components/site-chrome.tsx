@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Icon } from "./icon";
 import { getContact } from "@/lib/contact";
 import { whatsappList } from "@/lib/contact-lines";
@@ -60,7 +61,7 @@ export function SiteHeader({
     // 154 `night`: the header in the dark of a night hero below it (the pricing page), its words and buttons as in dark mode (globals.css `.site-head-night`).
     <header data-site-theme="" className={`relative z-30 border-b ${white ? "border-line bg-white" : "border-line-soft"} ${night ? "site-head-night" : ""}`}>
       {/* 299.3 Wider than the page's column on laptops: the menu and its buttons ran out of it, and at 1536 px the Turkish "Hemen başla" was cut by the screen's edge. */}
-      <div className="mx-auto flex max-w-[1160px] items-center gap-4 px-4 py-3.5 sm:px-6 xl:max-w-[1240px] xl:gap-6 min-[1400px]:max-w-[1360px]">
+      <div className="mx-auto flex max-w-[1240px] items-center gap-4 px-4 py-3.5 sm:px-6 xl:gap-6 min-[1400px]:max-w-[1360px]">
         <LogoLink href={localePath(lang, "/")} adaptive alt={m.logoHome} quiet={quietLogo} />
         {/* 281 The menu and buttons published in the site editor (Admin › Site editor › Header), else the ones in code; the logo is drawn first, as before. */}
         <HeaderNav current={current} lang={lang} doc={doc} />
@@ -93,6 +94,19 @@ function FooterHeading({ children }: { children: string }) {
 }
 
 const footerLink = "text-ivory no-underline hover:text-white hover:underline";
+
+/** 299.6 A footer column with more links than this stands under the others, its links side by side: as one column, Studio's 18 apps made the footer half as tall again. */
+const FOOTER_COLUMN_MAX = 12;
+
+/** 299.6 A long list of the footer's links, across its whole width. */
+function FooterWide({ name, heading, children, ...marks }: { name: string; heading: string; children: ReactNode; "data-se-id"?: string; "data-se-type"?: string }) {
+  return (
+    <nav aria-label={name} className="flex flex-col gap-4 border-t border-night-line pt-8 text-[15px]" {...marks}>
+      <FooterHeading>{heading}</FooterHeading>
+      <div className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 lg:grid-cols-6">{children}</div>
+    </nav>
+  );
+}
 
 /** The footer's Product links in a language. */
 function productLinks(lang: Lang, m: Messages): { id: string; href: string; label: string }[] {
@@ -171,14 +185,6 @@ export async function SiteFooter({ full = false, lang = DEFAULT_LANG, doc }: { f
               </Link>
             ))}
           </nav>
-          <nav aria-label={m.nav.studioApps} className="flex flex-[1_1_140px] flex-col gap-3 text-[15px]">
-            <FooterHeading>{f.studioApps}</FooterHeading>
-            {storyLinksFor(lang, m.nav).map((page) => (
-              <Link key={page.id} href={page.href} className={footerLink}>
-                {page.label}
-              </Link>
-            ))}
-          </nav>
           <nav aria-label={m.nav.resources} className="flex flex-[1_1_140px] flex-col gap-3 text-[15px]">
             <FooterHeading>{f.resources}</FooterHeading>
             <Link href={lp("/docs")} className={footerLink}>{f.documentation}</Link>
@@ -190,6 +196,8 @@ export async function SiteFooter({ full = false, lang = DEFAULT_LANG, doc }: { f
             <Link href={lp("/developers")} className={footerLink}>{m.nav.developers}</Link>
             <Link href={lp("/faq")} className={footerLink}>{m.nav.faq}</Link>
             <Link href={lp("/compare")} className={footerLink}>{COMPARE_TEXT[lang].nav}</Link>
+            {/* 299.5 Which of the two kinds of app to pick: the page was in no menu. */}
+            <Link href={lp("/compare/regular-vs-studio")} className={footerLink}>{m.nav.duo}</Link>
           </nav>
           <nav aria-label={lang === "en" ? "Account" : f.account} className="flex flex-[1_1_140px] flex-col gap-3 text-[15px]">
             <FooterHeading>{f.account}</FooterHeading>
@@ -229,6 +237,13 @@ export async function SiteFooter({ full = false, lang = DEFAULT_LANG, doc }: { f
             </div>
           ) : null}
         </div>
+        <FooterWide name={m.nav.studioApps} heading={f.studioApps}>
+          {storyLinksFor(lang, m.nav).map((page) => (
+            <Link key={page.id} href={page.href} className={footerLink}>
+              {page.label}
+            </Link>
+          ))}
+        </FooterWide>
         {/* 55 The same page in English, Arabic and Turkish. */}
         <LanguageList lang={lang} labels={languageLabels(lang)} tone="dark" className="text-[15px]" />
         <div className="flex flex-wrap justify-between gap-3 border-t border-night-line pt-6 text-sm">
@@ -296,6 +311,7 @@ async function FooterFromDoc({ doc, full, lang, editing }: { doc: SiteDocument; 
   const brand = doc.sections.find((s) => s.type === "footerBrand");
   const text = (field: string, fallback: string) => (brand ? partText(brand.content, lang, field) : fallback);
   const lines = doc.sections.filter((s) => s.type === "footerLine");
+  const isWide = (section: SiteSection) => section.type === "footerColumn" && section.items.length > FOOTER_COLUMN_MAX;
   const column = (section: SiteSection) => {
     const c = section.content;
     const t = (field: string) => partText(c, lang, field);
@@ -389,7 +405,14 @@ async function FooterFromDoc({ doc, full, lang, editing }: { doc: SiteDocument; 
     <>
     <footer className="on-dark bg-midnight text-night-text">
       <div className={`mx-auto flex max-w-[1160px] flex-col px-4 sm:px-6 ${full ? "gap-12 pt-16 pb-8" : "gap-10 pt-14 pb-8"}`}>
-        <div className="flex flex-wrap gap-x-16 gap-y-10">{doc.sections.map(column)}</div>
+        <div className="flex flex-wrap gap-x-16 gap-y-10">{doc.sections.filter((section) => !isWide(section)).map(column)}</div>
+        {doc.sections.filter(isWide).map((section) => (
+          <FooterWide key={section.id} name={partText(section.content, lang, "name") || partText(section.content, lang, "heading")} heading={partText(section.content, lang, "heading")} {...marks(section)}>
+            {section.items.map((item) => (
+              <FooterLink key={item.id} lang={lang} link={partValue(item.content, lang, "link")} label={partText(item.content, lang, "label")} signedIn={f.yourDashboard} />
+            ))}
+          </FooterWide>
+        ))}
         {lines.length ? (
           <div className="flex flex-col gap-2 text-[15px]">
             {lines.map((line) => {

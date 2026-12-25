@@ -3,11 +3,10 @@
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { AccountLink } from "./account-link";
-import { activeEntry, SITE_NAV, type SiteGroup, type SiteLink, type SiteNavEntry, type SitePage } from "@/lib/site-nav";
+import { activeEntry, SITE_NAV, wideListAt, type SiteGroup, type SiteLink, type SiteNavEntry, type SitePage } from "@/lib/site-nav";
 import { DEFAULT_LANG, type Lang } from "@/i18n/config";
 import { localePath } from "@/i18n/paths";
 import { LogoLink } from "./brand";
-import { brandCaps } from "./brand-caps";
 import { Icon } from "./icon";
 import { LanguageList, LanguageMenu, type LanguageLabels } from "./language-switcher";
 import { ThemeSwitch } from "./theme-switch";
@@ -61,6 +60,9 @@ export interface AccountButtons {
 /**
  * 32 The public website's header: the menu with its Product, Studio and
  * Resources lists from lg up, a menu button with a full-screen panel below it.
+ * 299.5 Studio's list, 21 links and 1,650 px tall in one column, is a wide
+ * panel that fits any laptop's screen; on a phone each list is folded, so the
+ * whole menu shows at once.
  */
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -92,20 +94,49 @@ function Marked({ on, children }: { on: boolean; children: React.ReactNode }) {
   return <span className={`border-b-2 py-1 ${on ? "border-ember" : "border-transparent"}`}>{children}</span>;
 }
 
-/** A small heading inside a list, above the links it names (Studio's "Apps made in Studio"). */
-function MenuHeading({ children, wide }: { children: string; wide?: boolean }) {
-  return <li className={`mt-1 border-t border-line-soft px-3 pt-3 pb-1 text-xs font-bold tracking-[0.5px] text-muted ${wide ? "sm:col-span-2" : ""}`}>{children}</li>;
+/** A small heading inside a list, above the links it names. */
+function MenuHeading({ children }: { children: string }) {
+  return <li className="mt-1 border-t border-line-soft px-3 pt-3 pb-1 text-xs font-bold tracking-[0.5px] text-muted">{children}</li>;
 }
 
 function NewBadge({ children }: { children: string }) {
   return <span className="rounded-full bg-ember px-1.5 py-px text-[11px] leading-4 font-bold text-midnight">{children}</span>;
 }
 
-function MenuItems({ items, current, onPick, wide }: { items: SiteLink[]; current?: SitePage; onPick: () => void; wide?: boolean }) {
+function MenuItems({ items, current, onPick }: { items: SiteLink[]; current?: SitePage; onPick: () => void }) {
   return items.map((item) => [
-    item.heading ? <MenuHeading key={`${item.id}-heading`} wide={wide}>{item.heading}</MenuHeading> : null,
+    item.heading ? <MenuHeading key={`${item.id}-heading`}>{item.heading}</MenuHeading> : null,
     <MenuItem key={item.id} item={item} current={current} onPick={onPick} />,
   ]);
+}
+
+/** 299.5 The links under a list's heading, in columns: their icon and name only (Studio's 18 apps). */
+function MenuApps({ items, current, onPick, className }: { items: SiteLink[]; current?: SitePage; onPick: () => void; className: string }) {
+  const id = useId();
+  return (
+    <div className="rounded-xl bg-ivory p-2 pt-3">
+      <p id={id} className="m-0 px-2.5 pb-1.5 text-xs font-bold tracking-[0.5px] text-muted">
+        {items[0]?.heading}
+      </p>
+      <ul aria-labelledby={id} className={`m-0 grid list-none gap-x-1 gap-y-0.5 p-0 ${className}`}>
+        {items.map((item) => (
+          <li key={item.id}>
+            <Link
+              href={item.href}
+              onClick={onPick}
+              aria-current={item.id === current ? "page" : undefined}
+              className={`flex min-h-10 items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[14.5px] leading-tight text-midnight no-underline hover:bg-white focus-visible:bg-white ${
+                item.id === current ? "bg-white font-extrabold" : "font-semibold"
+              }`}
+            >
+              {item.icon ? <Icon name={item.icon} size={20} className="flex-none text-ink-4" /> : null}
+              <span className="min-w-0">{item.label}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
 function MenuItem({ item, current, onPick }: { item: SiteLink; current?: SitePage; onPick: () => void }) {
@@ -149,6 +180,8 @@ function Dropdown({
   const wrapper = useRef<HTMLLIElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
+  const wideAt = wideListAt(group.items);
+  const pick = () => setOpen(false);
 
   // A click or tap anywhere else closes the list.
   useEffect(() => {
@@ -180,7 +213,8 @@ function Dropdown({
   return (
     <li
       ref={wrapper}
-      className="relative"
+      // 299.5 A wide panel stands under the whole header, a short list under its button.
+      className={wideAt === null ? "relative" : undefined}
       data-se-id={group.seId}
       data-se-type={group.seType}
       onKeyDown={onKeyDown}
@@ -207,11 +241,23 @@ function Dropdown({
         ref={panel}
         id={id}
         hidden={!open}
-        className="absolute start-0 top-full z-40 mt-2 w-[380px] rounded-2xl border border-line bg-white p-2 shadow-[0_16px_40px_rgba(14,13,36,0.14)]"
+        data-wide-list={wideAt === null ? undefined : ""}
+        className={`absolute top-full z-40 rounded-2xl border border-line bg-white p-2 shadow-[0_16px_40px_rgba(14,13,36,0.14)] ${
+          wideAt === null ? "start-0 mt-2 w-[380px]" : "inset-x-4 mx-auto -mt-1.5 max-w-[1080px]"
+        }`}
       >
-        <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
-          <MenuItems items={group.items} current={current} onPick={() => setOpen(false)} />
-        </ul>
+        {wideAt === null ? (
+          <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
+            <MenuItems items={group.items} current={current} onPick={pick} />
+          </ul>
+        ) : (
+          <div className="grid grid-cols-[minmax(0,290px)_minmax(0,1fr)] gap-2">
+            <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
+              <MenuItems items={group.items.slice(0, wideAt)} current={current} onPick={pick} />
+            </ul>
+            <MenuApps items={group.items.slice(wideAt)} current={current} onPick={pick} className="grid-cols-3" />
+          </div>
+        )}
       </div>
     </li>
   );
@@ -249,6 +295,40 @@ function DesktopNav({ current, nav, labels }: NavProps) {
         )}
       </ul>
     </nav>
+  );
+}
+
+/** 299.5 One of the phone menu's lists, folded under its name; the one with the page the visitor is on starts open. */
+function MobileGroup({ group, current, marked, onPick }: { group: SiteGroup; current?: SitePage; marked: boolean; onPick: () => void }) {
+  const id = useId();
+  const [shown, setShown] = useState(marked);
+  const wideAt = wideListAt(group.items);
+  return (
+    <li>
+      <button
+        type="button"
+        aria-expanded={shown}
+        aria-controls={id}
+        onClick={() => setShown(!shown)}
+        className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border-0 bg-transparent px-3 py-2.5 text-start text-[17px] text-midnight hover:bg-ivory ${marked ? "font-extrabold" : "font-bold"}`}
+      >
+        <span className="flex items-center gap-2">
+          <Marked on={marked}>{group.label}</Marked>
+          {group.badge ? <NewBadge>{group.badge}</NewBadge> : null}
+        </span>
+        <Icon name="expand_more" size={22} className={`text-muted transition-transform ${shown ? "rotate-180" : ""}`} />
+      </button>
+      <div id={id} hidden={!shown} className="pb-3">
+        <ul className="m-0 grid list-none gap-0.5 p-0 sm:grid-cols-2">
+          <MenuItems items={wideAt === null ? group.items : group.items.slice(0, wideAt)} current={current} onPick={onPick} />
+        </ul>
+        {wideAt === null ? null : (
+          <div className="pt-2">
+            <MenuApps items={group.items.slice(wideAt)} current={current} onPick={onPick} className="grid-cols-2 sm:grid-cols-3" />
+          </div>
+        )}
+      </div>
+    </li>
   );
 }
 
@@ -343,18 +423,7 @@ function MobileMenu({ current, lang, nav, labels, languages, account }: NavProps
             <ul className="m-0 flex list-none flex-col gap-1 p-0">
               {nav.filter((entry) => !(entry.kind === "link" && entry.desktopOnly)).map((entry) =>
                 entry.kind === "group" ? (
-                  <li key={entry.id} className="flex flex-col gap-1 pt-2 pb-3">
-                    <span
-                      id={`site-menu-${entry.id}`}
-                      className={`flex items-center gap-2 px-3 text-xs font-bold tracking-[1px] uppercase ${marked === entry.id ? "text-accent" : "text-muted"}`}
-                    >
-                      <span>{brandCaps(lang, entry.label)}</span>
-                      {entry.badge ? <NewBadge>{entry.badge}</NewBadge> : null}
-                    </span>
-                    <ul aria-labelledby={`site-menu-${entry.id}`} className="m-0 grid list-none gap-0.5 p-0 sm:grid-cols-2">
-                      <MenuItems items={entry.items} current={current} onPick={() => setOpen(false)} wide />
-                    </ul>
-                  </li>
+                  <MobileGroup key={entry.id} group={entry} current={current} marked={marked === entry.id} onPick={() => setOpen(false)} />
                 ) : (
                   <li key={entry.id}>
                     <Link

@@ -103,6 +103,7 @@ export function builtInFooter(): SiteDocument {
     { id: "developers", href: "/developers", label: (lang) => nav(lang).developers },
     { id: "faq", href: "/faq", label: (lang) => nav(lang).faq },
     { id: "compare", href: "/compare", label: (lang) => COMPARE_TEXT[lang].nav },
+    { id: "duo", href: "/compare/regular-vs-studio", label: (lang) => nav(lang).duo },
   ]);
   const account = column("account", (lang) => f(lang).account, (lang) => (lang === "en" ? "Account" : f(lang).account), [
     { id: "sign-in", href: "/sign-in", label: (lang) => nav(lang).signIn },
@@ -118,7 +119,8 @@ export function builtInFooter(): SiteDocument {
     { id: "delete-account", href: "/delete-account", label: (lang) => f(lang).deleteAccount },
   ]);
   const contact = part("footerContact", "contact", perLang((lang) => ({ heading: f(lang).contact })));
-  return { version: 1, sections: [brand, product, stories, resources, account, legal, contact] };
+  // 299.6 Studio's 18 apps last, where the footer draws them.
+  return { version: 1, sections: [brand, product, resources, account, legal, contact, stories] };
 }
 
 /** The header or the footer as it is in code. */

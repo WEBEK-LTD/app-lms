@@ -48,9 +48,12 @@ describe("32 the website's menu", () => {
     expect(SITE_NAV.find((e) => e.id === "templates")).toMatchObject({ kind: "link", href: "/templates" });
     const hrefs = (id: string) => SITE_NAV.flatMap((e) => (e.kind === "group" && e.id === id ? e.items.map((i) => i.href) : []));
     expect(hrefs("product")).toEqual(["/solutions", "/features", "/integrations", "/how-it-works"]);
-    // Studio's list: its page, the apps made in it (their story pages, under a heading) and its demo.
+    // Studio's list: its page, 106.13 Studio Market and the demo, then the apps made in it (their story pages) under a heading.
     expect(hrefs("studio")).toEqual([
       "/yallapp-studio",
+      "/templates",
+      "/demo/studio",
+      "/compare/regular-vs-studio",
       "/yallapp-studio/school",
       "/yallapp-studio/rides",
       "/yallapp-studio/delivery",
@@ -71,13 +74,11 @@ describe("32 the website's menu", () => {
       // 266 The car showroom's story.
       "/yallapp-studio/car-showroom",
       "/yallapp-studio/fashion-boutiques",
-      "/demo/studio",
-      // 106.13 Studio Market's public page.
-      "/templates",
     ]);
     const studio = SITE_NAV.find((e) => e.id === "studio");
     expect(studio?.kind === "group" && studio.items.filter((i) => i.heading).map((i) => i.id)).toEqual(["story-school"]);
-    expect(hrefs("resources")).toEqual(["/docs", "/faq", "/developers"]);
+    // 299.5 The comparisons and the Community were in the footer only.
+    expect(hrefs("resources")).toEqual(["/docs", "/faq", "/compare", "/yallapp-community", "/developers"]);
   });
 
   it("marks the page's own link, or the list it's in", () => {
@@ -91,6 +92,9 @@ describe("32 the website's menu", () => {
     expect(activeEntry("features")).toBe("product");
     expect(activeEntry("how")).toBe("product");
     expect(activeEntry("developers")).toBe("resources");
+    expect(activeEntry("compare")).toBe("resources");
+    expect(activeEntry("duo")).toBe("studio");
+    expect(activeEntry("community")).toBe("resources");
     expect(activeEntry("home")).toBe("home");
     expect(activeEntry(undefined)).toBeNull();
   });

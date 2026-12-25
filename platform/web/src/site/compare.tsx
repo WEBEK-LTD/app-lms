@@ -63,7 +63,7 @@ export async function CompareOnePage({ lang, name }: { lang: Lang; name: string 
   const list = wins(c);
   return (
     <MarketingPage
-      current="pricing"
+      current="compare"
       trail={[
         { name: m.nav, path: "/compare" },
         { name: fill(lang, m.vsTitle, { name: c.name }), path: `/compare/${c.id}` },
@@ -117,7 +117,7 @@ function DuoPage({ lang }: { lang: Lang }) {
   const d = DUO_TEXT[lang];
   return (
     <MarketingPage
-      current="studio"
+      current="duo"
       trail={[
         { name: m.nav, path: "/compare" },
         { name: d.metaTitle, path: `/compare/${DUO_SLUG}` },

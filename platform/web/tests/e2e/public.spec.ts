@@ -532,6 +532,29 @@ test("103R pricing keeps the regular plans and Studio's own plans apart, with th
   await expect(apps.getByRole("link")).toHaveCount(18);
 });
 
+test("299.3, 299.5 the header stays inside the page at every laptop width, and Studio's list fits the screen, in three languages", async ({ page }) => {
+  for (const lang of ["", "/ar", "/tr"]) {
+    for (const width of [1024, 1280, 1400, 1536]) {
+      await page.setViewportSize({ width, height: 700 });
+      await page.goto(`${lang}/features`);
+      const at = `${lang || "/en"} ${width}`;
+      const bar = page.locator("header[data-site-theme] > div");
+      // What the bar holds is no wider than the bar, and the page doesn't scroll sideways.
+      expect(await bar.evaluate((el) => el.scrollWidth - el.clientWidth), at).toBeLessThanOrEqual(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), at).toBeLessThanOrEqual(0);
+      await bar.getByRole("button", { name: /^Studio/ }).click();
+      const list = page.locator("[data-wide-list]");
+      await expect(list.getByRole("link")).toHaveCount(22);
+      const box = (await list.boundingBox())!;
+      expect(box.x, at).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width, at).toBeLessThanOrEqual(width);
+      expect(box.y + box.height, at).toBeLessThanOrEqual(700);
+      await page.keyboard.press("Escape");
+      await expect(list).toBeHidden();
+    }
+  }
+});
+
 test("the menu's lists open with the keyboard and close on Escape or a click outside", async ({ page }) => {
   await page.goto("/pricing");
   const nav = page.getByRole("navigation", { name: "Main" });
@@ -572,8 +595,12 @@ test("on a phone the menu opens full screen, keeps focus and closes", async ({ p
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
   await expect(menu.getByRole("button", { name: "Close menu" })).toBeFocused();
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe("hidden");
-  // The groups and the page the visitor is on.
+  // The list with the page the visitor is on starts open; 299.5 the others are folded, so the whole menu shows at once.
   await expect(menu.getByRole("link", { name: /^Features/ })).toHaveAttribute("aria-current", "page");
+  await expect(menu.getByRole("link", { name: /^API reference/ })).toBeHidden();
+  const resources = menu.getByRole("button", { name: "Resources" });
+  await expect(resources).toHaveAttribute("aria-expanded", "false");
+  await resources.click();
   await expect(menu.getByRole("link", { name: /^API reference/ })).toBeVisible();
   await expect(menu.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/sign-in");
   await expect(menu.getByRole("link", { name: "Get started" })).toHaveAttribute("href", "/sign-up");

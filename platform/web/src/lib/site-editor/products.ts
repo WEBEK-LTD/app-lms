@@ -52,12 +52,12 @@ export interface ProductFrame {
 export const PRODUCT_FRAMES: Record<ProductPage, ProductFrame> = {
   "yallapp-studio": { current: "studio" },
   "yallapp-courier": { current: undefined, night: true },
-  "yallapp-community": { current: undefined, night: true },
+  "yallapp-community": { current: "community", night: true },
   demo: { current: "demo" },
-  "demo-studio": { current: "demo" },
+  "demo-studio": { current: "studio-demo" },
   designers: { current: "templates" },
   developers: { current: "developers" },
-  compare: { current: "pricing" },
+  compare: { current: "compare" },
 };
 
 const line = (name: string, label: string, max = 120, hint?: string): WidgetField => ({ name, label, kind: "line", max, ...(hint ? { hint } : {}) });

@@ -6,9 +6,10 @@ import { STORY_IDS, storyPath, type StoryId } from "@/site/story/types";
 
 /**
  * 32 The public website's main menu: Product, Studio and Resources open a
- * short list, the others are links. Studio's list has Yallapp Studio, the
- * apps made in it (their story pages) and its demo. Every page says which one it is (`SitePage`), so the
- * header can mark the page and the section it's in.
+ * list, the others are links. Studio's list has Yallapp Studio, Studio Market
+ * and its demo, then the apps made in it (their story pages). Every page says
+ * which one it is (`SitePage`), so the header can mark the page and the
+ * section it's in.
  */
 
 export type SitePage =
@@ -23,6 +24,10 @@ export type SitePage =
   | "docs"
   | "faq"
   | "developers"
+  // 299.5 The comparisons and the Community's page, in the Resources list; the regular apps beside Studio, in Studio's.
+  | "compare"
+  | "community"
+  | "duo"
   | "contact"
   | "studio-demo"
   // 106.13 Studio Market's public page and its templates.
@@ -106,18 +111,20 @@ const STORY_LABELS: Record<StoryId, [string, string]> = {
 /** The Studio story pages, for the Studio menu and the footer. */
 export const STORY_LINKS: SiteLink[] = STORY_IDS.map((id) => ({ id: `story-${id}` as const, href: storyPath(id), label: STORY_LABELS[id][0], description: STORY_LABELS[id][1], icon: STORY_ICONS[id] }));
 
-/** Studio's list: its page, the apps made in it, its demo. */
+/** Studio's list: its page, 106.13 Studio Market (whole app designs), its demo and 299.5 the regular apps beside it, then the apps made in it under their heading. */
 export const STUDIO_LINKS: SiteLink[] = [
   PRODUCT_LINKS[0]!,
-  ...STORY_LINKS.map((link, i) => (i === 0 ? { ...link, heading: "Apps made in Studio" } : link)),
-  { id: "studio-demo", href: "/demo/studio", label: "Studio demo", description: "Try Studio's apps on your phone", icon: "play_circle" },
-  // 106.13 Studio Market: whole app designs by designers.
   { id: "templates", href: "/templates", label: "Studio Market", description: "Ready app designs by designers", icon: "storefront" },
+  { id: "studio-demo", href: "/demo/studio", label: "Studio demo", description: "Try Studio's apps on your phone", icon: "play_circle" },
+  { id: "duo", href: "/compare/regular-vs-studio", label: "Regular or Studio?", description: "Which one suits you", icon: "compare" },
+  ...STORY_LINKS.map((link, i) => (i === 0 ? { ...link, heading: "Apps made in Studio" } : link)),
 ];
 
 export const RESOURCE_LINKS: SiteLink[] = [
   { id: "docs", href: "/docs", label: "Docs", description: "Step-by-step guides", icon: "menu_book" },
   { id: "faq", href: "/faq", label: "FAQ", description: "Questions, answered", icon: "help" },
+  { id: "compare", href: "/compare", label: "Compare", description: "Yallapp beside other app builders", icon: "compare_arrows" },
+  { id: "community", href: "/yallapp-community", label: "Community", description: "Ask, answer and share ideas", icon: "forum" },
   { id: "developers", href: "/developers", label: "API reference", description: "For developers", icon: "code" },
 ];
 
@@ -133,6 +140,16 @@ export const SITE_NAV: SiteNavEntry[] = [
   { kind: "group", id: "resources", label: "Resources", items: RESOURCE_LINKS },
   { kind: "link", id: "contact", href: "/contact", label: "Contact", wideOnly: true },
 ];
+
+/**
+ * 299.5 A list with many links under a heading (Studio's 18 apps) opens as a
+ * wide panel: the links before the heading on one side, the others in
+ * columns. Where the heading's links start; null: a short list, one column.
+ */
+export function wideListAt(items: readonly SiteLink[]): number | null {
+  const at = items.findIndex((item) => item.heading);
+  return at > 0 && items.length - at > 6 ? at : null;
+}
 
 /** The menu entry to mark for a page: a link's own id, or the group the page is in. */
 export function activeEntry(current: SitePage | undefined, nav: readonly SiteNavEntry[] = SITE_NAV): string | null {
@@ -180,6 +197,9 @@ export function siteNavFor(lang: Lang, m: Messages["nav"]): SiteNavEntry[] {
     how: [m.how, m.howText],
     docs: [m.docs, m.docsText],
     faq: [m.faq, m.faqText],
+    compare: [m.compare, m.compareText],
+    duo: [m.duo, m.duoText],
+    community: [m.community, m.communityText],
     developers: [m.developers, m.developersText],
   };
   const link = (item: SiteLink): SiteLink => ({
