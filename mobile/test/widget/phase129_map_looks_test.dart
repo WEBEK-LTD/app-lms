@@ -227,10 +227,18 @@ void main() {
     );
     expect(tester.takeException(), isNull);
     expect(find.byKey(const ValueKey('studio-map-lens')), findsOneWidget);
-    for (final n in [1, 3, 5]) {
-      expect(find.text('$n min'), findsOneWidget);
-    }
     final lens = tester.getRect(find.byKey(const ValueKey('studio-map-lens')));
+    for (final n in [1, 3, 5]) {
+      final words = find.text('$n min');
+      expect(words, findsOneWidget);
+      // 299.16 A small label on its ring, as wide as its words.
+      final label = tester.getRect(
+        find.byKey(ValueKey('studio-map-minutes-$n')),
+      );
+      expect(label.width, closeTo(tester.getSize(words).width + 16, 0.5));
+      expect(label.height, 18);
+      expect(label.center.dx, closeTo(lens.center.dx, 0.5));
+    }
     final marker = tester.getRect(
       find.byKey(const ValueKey('studio-map-marker-0')),
     );

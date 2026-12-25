@@ -470,7 +470,12 @@ class _OrderCard extends ConsumerWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              Flexible(child: OrderStatusChip(order: order)),
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: OrderStatusChip(order: order),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 8),

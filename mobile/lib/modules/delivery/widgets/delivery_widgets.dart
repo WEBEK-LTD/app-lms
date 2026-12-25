@@ -253,18 +253,21 @@ class ShipmentTile extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(
-                child: Text(
-                  shipment.reference,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
-                    color: p.text,
-                  ),
+              Text(
+                shipment.reference,
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                  color: p.text,
                 ),
               ),
               const SizedBox(width: 8),
-              Flexible(child: ShipmentStatusChip(status: shipment.status)),
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: ShipmentStatusChip(status: shipment.status),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 6),
@@ -316,18 +319,21 @@ class JobTile extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(
-                child: Text(
-                  job.reference,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
-                    color: p.text,
-                  ),
+              Text(
+                job.reference,
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                  color: p.text,
                 ),
               ),
               const SizedBox(width: 8),
-              Flexible(child: ShipmentStatusChip(status: job.status)),
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: ShipmentStatusChip(status: job.status),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 6),
