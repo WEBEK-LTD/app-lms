@@ -981,7 +981,7 @@ export const tr: Messages = {
     playRemoved: "Kaldırıldı. Yeni derlemeler artık Google Play'e kendiliğinden gitmez.",
     playKeyFirst: "Önce .json anahtarını yükleyin.",
     donationsReviewNote:
-      "Bağışlar: bu uygulama iPhone uygulamasında bağış almaz. “Web sitemizden bağış yap” düğmesi, derneğin bağış sayfasını Safari'de açar (App Store yönergesi 3.2.2(iv)); ödeme orada, derneğin kendi ödeme hesabına yapılır. Uygulamada uygulama içi satın alma yoktur.",
+      "Bağışlar: bu uygulama iPhone uygulamasında bağış almaz. “Web sitemizde bağış yapın” düğmesi, derneğin bağış sayfasını Safari'de açar (App Store yönergesi 3.2.2(iv)); ödeme orada, derneğin kendi ödeme hesabına yapılır. Uygulamada uygulama içi satın alma yoktur.",
     gymReviewNote:
       "Üyelikler spor salonumuzdaki, yüz yüze katılınan dersler içindir; bu yüzden iPhone'da da web ödeme sayfamızda ödenir (App Store İnceleme Yönergesi 3.1.3(e)). Uygulamada dijital bir şey satılmaz.",
     playAccount: "Google Play geliştirici hesabınızı açın",

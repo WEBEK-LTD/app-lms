@@ -89,6 +89,16 @@
   details summary::-webkit-details-marker {
     display: none;
   }
+  /*
+   * 295.17 A name, a code or a sum reads in its own direction and stands on
+   * its row's side: a Latin name in an Arabic list stood at the far end of
+   * its row, away from its picture. A message or a review (a paragraph)
+   * keeps the side it is read from. Chrome knows the word by its older name.
+   */
+  :is(span, b, strong, bdi, a, h1, h2, h3, h4):is([dir="auto"], [dir="ltr"], bdi) {
+    text-align: -webkit-match-parent;
+    text-align: match-parent;
+  }
 }
 
 /*

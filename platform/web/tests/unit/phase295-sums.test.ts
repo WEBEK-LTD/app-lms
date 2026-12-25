@@ -2,12 +2,13 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { getDashT } from "@/i18n/dashboard";
-import { formatMessage } from "@/i18n/format";
+import { formatMessage, formatNumber } from "@/i18n/format";
 import { bidiRuns, visualLine } from "@/lib/arabic-shape";
 import { groupPriceLabel } from "@/lib/catalog/group-words";
 import { renderTemplate } from "@/lib/email/templates";
 import { serverMessage } from "@/lib/i18n/builtin";
-import { arabicLines, dots, fillIn, keepSum, sumFor } from "@/lib/i18n/sums";
+import { arabicLines, dots, fillIn, keepSum, signLast, sumFor } from "@/lib/i18n/sums";
+import { formatCents } from "@/lib/catalog/money";
 import { fromPrice } from "@/lib/money/clean";
 
 /** What nobody sees: a left-to-right mark. */
@@ -63,6 +64,26 @@ describe("295.15 a sum inside an Arabic sentence keeps its own order", () => {
       .filter((file) => /[pP]hone\b[^\n]*\]\s*\.filter\(Boolean\)\s*\.join\(" · "\)/.test(readFileSync(join(dashboard, file), "utf8")));
     // The one left marks its phone itself.
     expect(joined).toEqual(["showroom/sell-requests/page.tsx"]);
+  });
+
+  it("295.16 a currency's sign after the number keeps its two halves in their places: E£, not £E", () => {
+    // What the eye sees on an Arabic line, from the left.
+    const seen = (text: string) => visualLine(text);
+    const sum = formatCents(24_150_00, "EGP", "ar");
+    expect(sum).toBe(`${R}24,150\u00a0${M}E£${M}${R}`);
+    expect(seen(sum)).toBe("E£\u00a024,150");
+    expect(seen(formatCents(40_50, "USD", "ar"))).toBe("US$\u00a040.50");
+    expect(seen(formatNumber("ar", 9, { style: "currency", currency: "CAD" }))).toBe("CA$\u00a09.00");
+    // What comes next stays after it, a number too; two sums stay two.
+    expect(seen(`${sum} · 3`)).toBe("3 · E£\u00a024,150");
+    expect(seen(`${sum} · ${formatCents(300_00, "USD", "ar")}`)).toBe("US$\u00a0300 · E£\u00a024,150");
+    expect(arabicLines(`Studio: ${sum} · ${M}+20 104`)).toBe(`Studio: ${sum} · ${M}+20 104`);
+    // Arab currencies, signs alone and the other languages as they were.
+    expect(formatCents(5_00, "SAR", "ar")).toBe(`${R}5\u00a0ر.س.${R}`);
+    expect(formatCents(5_00, "TRY", "ar")).toBe(`${R}5\u00a0₺`);
+    expect(formatCents(5_00, "EGP", "en")).toBe("E£5");
+    expect(formatCents(5_00, "EGP", "tr")).toBe("E£5");
+    expect([signLast("$LR"), signLast("KWD"), signLast("₺")]).toEqual([`${M}$LR${M}${R}`, "KWD", "₺"]);
   });
 
   it("in the dashboard and on the site, in Arabic only", () => {

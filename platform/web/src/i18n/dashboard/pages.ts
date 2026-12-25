@@ -1061,7 +1061,7 @@ export const ar: Messages = {
   figmaNone: "استورد ملف Figma أدناه أولًا.",
   figmaCurrent: "مظهر Figma، من {file} ({date})",
   figmaPictureCount: "{count, plural, zero {لا صور} one {صورة واحدة} two {صورتان} few {{count} صور} many {{count} صورة} other {{count} صورة}}",
-  figmaPicturesHint: "صوره متاحة من «اختر من الوسائط» في كتل الصور.",
+  figmaPicturesHint: "صوره متاحة من «اختيار من الوسائط» في كتل الصور.",
   figmaRemove: "إزالة مظهر Figma",
   figmaImport: "استيراد من ملفات Figma",
   figmaImportIntro: "صدّر من Figma رموز التصميم ملفَ JSON (تصدير المتغيرات في Figma أو Tokens Studio أو Style Dictionary)، وشعارك وصورك بصيغة PNG أو JPEG أو WebP. لا يتغير شيء في تطبيقك حتى تحفظ المظهر وتنشر.",

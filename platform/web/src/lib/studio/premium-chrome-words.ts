@@ -101,7 +101,7 @@ const AR: ChromeWords = {
   cards: { language: "اللغة", appearance: "المظهر", notifications: "الإشعارات", light: "فاتح", dark: "داكن", auto: "تلقائي", version: "الإصدار 1.0.0", newer: "جديد", earlier: "سابقًا", english: "English", arabic: "العربية", alerts: { new_lessons: "دروس جديدة", announcements: "الإعلانات", daily_reminder: "التذكير اليومي" } },
   today: "اليوم",
   earlier: "سابقًا",
-  emptyTitle: "لا شيء هنا بعد",
+  emptyTitle: "لا يوجد شيء هنا بعد",
   emptyText: "ما تضيفه يظهر هنا.",
 };
 
@@ -133,7 +133,7 @@ const TR: ChromeWords = {
   cards: { language: "Dil", appearance: "Görünüm", notifications: "Bildirimler", light: "Açık", dark: "Koyu", auto: "Otomatik", version: "Sürüm 1.0.0", newer: "Yeni", earlier: "Daha önce", english: "English", arabic: "العربية", alerts: { new_lessons: "Yeni dersler", announcements: "Duyurular", daily_reminder: "Günlük hatırlatma" } },
   today: "Bugün",
   earlier: "Daha önce",
-  emptyTitle: "Henüz bir şey yok",
+  emptyTitle: "Burada henüz bir şey yok",
   emptyText: "Eklediğiniz her şey burada görünür.",
 };
 

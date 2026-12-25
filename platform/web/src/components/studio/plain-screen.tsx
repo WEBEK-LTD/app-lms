@@ -24,7 +24,7 @@ const SCREEN_ROWS: readonly PlainRows[] = ["dishes", "rooms", "flights", "teache
 const WORDS = {
   en: { own: "The app fills this page with the person's own information.", chat: ["Hello! How can we help you?", "Hello, I have a question.", "Of course, go ahead."], write: "Write a message" },
   ar: { own: "يملأ التطبيق هذه الصفحة بمعلومات الشخص نفسه.", chat: ["مرحبًا! كيف يمكننا مساعدتك؟", "مرحبًا، لديّ سؤال.", "بالطبع، تفضّل."], write: "اكتب رسالة" },
-  tr: { own: "Uygulama bu sayfayı kişinin kendi bilgileriyle doldurur.", chat: ["Merhaba! Nasıl yardımcı olabiliriz?", "Merhaba, bir sorum var.", "Tabii, buyurun."], write: "Mesaj yazın" },
+  tr: { own: "Uygulama bu sayfayı kişinin kendi bilgileriyle doldurur.", chat: ["Merhaba! Nasıl yardımcı olabiliriz?", "Merhaba, bir sorum var.", "Tabii, buyurun."], write: "Bir mesaj yazın" },
 } as const;
 
 export function plainScreenWords(lang: string): (typeof WORDS)[keyof typeof WORDS] {

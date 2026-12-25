@@ -175,7 +175,7 @@ type Messages = Strings<typeof en>;
 
 export const ar: Messages = {
   campaigns: "الحملات",
-  campaignsNotHere: "الحملات لتطبيقات الأعمال الخيرية والتبرعات. اختر «الأعمال الخيرية والتبرعات» في <link>نوع التطبيق</link>، ثم «الحملات المُدارة في Yallapp» في خطوة الموقع الإلكتروني.",
+  campaignsNotHere: "الحملات لتطبيقات الأعمال الخيرية والتبرعات. اختر «جمعية خيرية وتبرعات» في <link>نوع التطبيق</link>، ثم «حملات تُدار في Yallapp» في خطوة الموقع الإلكتروني.",
   campaignsIntro: "ما تجمع المال من أجله. تظهر الحملات المفتوحة في التطبيق مع تقدّمها؛ ولا تُحتسب في الإجماليات إلا التبرعات المؤكدة.",
   addCampaign: "إضافة حملة",
   saved: "حُفظت “{title}”.",
@@ -231,7 +231,7 @@ export const ar: Messages = {
   currencyHint: "الأهداف والتبرعات بهذه العملة.",
   onIphone: "على iPhone",
   iosBrowser: "التبرع على موقعك الإلكتروني",
-  iosBrowserHint: "يحمل الزر عبارة «Donate on our website» ويفتح صفحة التبرع في Safari. تسمح Apple بذلك لأي جهة خيرية.",
+  iosBrowserHint: "يحمل الزر عبارة «تبرّع عبر موقعنا» ويفتح صفحة التبرع في Safari. تسمح Apple بذلك لأي جهة خيرية.",
   iosOff: "لا تبرعات في تطبيق iPhone",
   iosOffHint: "يرى مستخدمو iPhone حملاتك دون زر تبرع.",
   updateTitlePlaceholder: "بلغنا هدفنا!",
@@ -397,7 +397,7 @@ export const tr: Messages = {
   currencyHint: "Hedefler ve bağışlar bu para birimindedir.",
   onIphone: "iPhone'da",
   iosBrowser: "Web sitenizde bağış",
-  iosBrowserHint: "Düğmede “Donate on our website” yazar ve bağış sayfanızı Safari'de açar. Apple buna her hayır kuruluşu için izin verir.",
+  iosBrowserHint: "Düğmede “Web sitemizde bağış yapın” yazar ve bağış sayfanızı Safari'de açar. Apple buna her hayır kuruluşu için izin verir.",
   iosOff: "iPhone uygulamasında bağış yok",
   iosOffHint: "iPhone kullanıcıları kampanyalarınızı bağış düğmesi olmadan görür.",
   updateTitlePlaceholder: "Hedefimize ulaştık!",

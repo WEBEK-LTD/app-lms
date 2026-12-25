@@ -57,7 +57,9 @@ export function Delta({ now, before, days, lang }: { now: number; before: number
 export function KpiTiles({ report, compare = true, lang = "en" }: { report: AnalyticsReport; compare?: boolean; lang?: Lang }) {
   const t = getDashT(lang);
   return (
-    <ul className="m-0 grid list-none gap-3 p-0 [grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr))]" aria-label={t("analytics.summary")}>
+    <div className="@container">
+    {/* 295.16 Six tiles in whole rows: the last one stood alone under five. */}
+    <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 @[352px]:grid-cols-2 @[600px]:grid-cols-3 @[1080px]:grid-cols-6" aria-label={t("analytics.summary")}>
       {KPI_TILES.map((tile) => (
         <li key={tile.key} className="flex min-w-0 flex-col gap-1 rounded-2xl border border-line bg-white px-4 py-3.5" data-kpi={tile.key}>
           <span className="text-sm font-semibold text-ink-4">{t(tile.label)}</span>
@@ -69,6 +71,7 @@ export function KpiTiles({ report, compare = true, lang = "en" }: { report: Anal
         </li>
       ))}
     </ul>
+    </div>
   );
 }
 
@@ -88,7 +91,7 @@ export function BarList({ items, label, valueText, lang = "en" }: { items: Share
               {valueText ? valueText(item) : `${compactIn(lang, item.value)} · ${percent(item.share, 0, lang)}`}
             </span>
           </span>
-          <span aria-hidden="true" className="block h-2 rounded-e-[4px] bg-[#c2410c]" style={{ width: `${Math.max(1, (item.value / max) * 100)}%` }} />
+          <span aria-hidden="true" className="block h-2 rounded-e-[4px] bg-(--chart-now)" style={{ width: `${Math.max(1, (item.value / max) * 100)}%` }} />
         </li>
       ))}
     </ul>
@@ -114,7 +117,7 @@ export function RetentionTiles({ report, lang = "en" }: { report: AnalyticsRepor
             aria-valuemax={100}
             aria-valuenow={point.rate === null ? 0 : Math.round(point.rate * 100)}
           >
-            <div className="h-full rounded-full bg-[#c2410c]" style={{ width: `${(point.rate ?? 0) * 100}%` }} />
+            <div className="h-full rounded-full bg-(--chart-now)" style={{ width: `${(point.rate ?? 0) * 100}%` }} />
           </div>
           <span className="text-xs text-muted">
             {point.cohort === 0

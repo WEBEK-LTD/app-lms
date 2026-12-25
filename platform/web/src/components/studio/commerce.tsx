@@ -301,7 +301,7 @@ function CouponLook({ look, code, offer, accent, p, words, faded }: { look: stri
   const codeText = <span style={{ fontWeight: 800, fontSize: 16, letterSpacing: 2, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", color: codeInk, opacity: faded ? 0.55 : undefined }}>{code}</span>;
   if (look === "ticket") {
     return (
-      <span dir="ltr" data-studio-coupon="ticket" style={{ position: "relative", display: "flex", alignItems: "stretch", borderRadius: "inherit", background: paper, border: `1px solid ${accent}33`, overflow: "hidden" }}>
+      <span dir="ltr" data-studio-coupon="ticket" style={{ textAlign: "left", position: "relative", display: "flex", alignItems: "stretch", borderRadius: "inherit", background: paper, border: `1px solid ${accent}33`, overflow: "hidden" }}>
         <span style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: "10px 14px", background: accent, color: inkOn(accent), fontWeight: 800, fontSize: 14, minWidth: 64 }}>{offer ?? "%"}</span>
         <span style={{ borderInlineStart: `2px dashed ${accent}55`, margin: "6px 0" }} />
         <span style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 10px", flex: "1 1 auto", justifyContent: "space-between" }}>
@@ -315,7 +315,7 @@ function CouponLook({ look, code, offer, accent, p, words, faded }: { look: stri
   }
   if (look === "glass") {
     return (
-      <span dir="ltr" data-studio-coupon="glass" style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 10px 10px 14px", borderRadius: "inherit", background: dark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.55)", backdropFilter: "blur(14px)", border: "1px solid rgba(255,255,255,0.45)", boxShadow: "0 8px 24px rgba(20,20,40,0.12)" }}>
+      <span dir="ltr" data-studio-coupon="glass" style={{ textAlign: "left", display: "flex", alignItems: "center", gap: 8, padding: "10px 10px 10px 14px", borderRadius: "inherit", background: dark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.55)", backdropFilter: "blur(14px)", border: "1px solid rgba(255,255,255,0.45)", boxShadow: "0 8px 24px rgba(20,20,40,0.12)" }}>
         <span style={{ display: "flex", flexDirection: "column", flex: "1 1 auto", minWidth: 0 }}>
           {codeText}
           {offer ? <span style={{ fontSize: 12, color: p.textSecondary }}>{offer}</span> : null}
@@ -325,7 +325,7 @@ function CouponLook({ look, code, offer, accent, p, words, faded }: { look: stri
     );
   }
   return (
-    <span dir="ltr" data-studio-coupon="" style={{ display: "flex", alignItems: "center", gap: 8, border: `1.5px dashed ${accent}`, borderRadius: "inherit", padding: "6px 6px 6px 14px", background: dark ? "rgba(255,255,255,0.06)" : "#FFFFFF" }}>
+    <span dir="ltr" data-studio-coupon="" style={{ textAlign: "left", display: "flex", alignItems: "center", gap: 8, border: `1.5px dashed ${accent}`, borderRadius: "inherit", padding: "6px 6px 6px 14px", background: dark ? "rgba(255,255,255,0.06)" : "#FFFFFF" }}>
       <span style={{ flex: "1 1 auto" }}>{codeText}</span>
       {copy}
     </span>

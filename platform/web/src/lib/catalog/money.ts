@@ -1,4 +1,5 @@
 import type { CatalogCurrency } from "../data/types";
+import { signLast } from "../i18n/sums";
 import { currencyDigits, ISO_CURRENCIES } from "../money/currencies";
 
 /**
@@ -30,7 +31,8 @@ export interface MoneyFormat {
  * 229.4 a whole amount without its zeros ("₺450", "KWD 5") unless `exact`.
  * 175 In the viewer's language (`lang`): Arabic writes "1,234.50 د.م." with
  * the dashboard's Latin digits (LANG_INFO's `ar-EG-u-nu-latn`), Turkish
- * "MAD 1.234,50"; English, the default, as before.
+ * "MAD 1.234,50"; English, the default, as before. 295.16 A sign with Latin
+ * letters ("E£", "US$") reads as it is written on an Arabic page.
  */
 export function formatCents(cents: number, currency: CatalogCurrency, lang?: string | null, format: MoneyFormat = {}): string {
   const locale = lang === "ar" ? "ar-EG-u-nu-latn" : lang === "tr" ? "tr-TR" : "en-US";
@@ -41,7 +43,7 @@ export function formatCents(cents: number, currency: CatalogCurrency, lang?: str
   if (!write) {
     try {
       const formatter = new Intl.NumberFormat(locale, { style: "currency", currency, currencyDisplay: "narrowSymbol", minimumFractionDigits: digits, maximumFractionDigits: digits });
-      write = (amount) => formatter.format(amount);
+      write = lang === "ar" ? (amount) => signLast(formatter.format(amount)) : (amount) => formatter.format(amount);
     } catch {
       // A code this server's Intl doesn't know: the code and the number.
       const plain = new Intl.NumberFormat(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits });

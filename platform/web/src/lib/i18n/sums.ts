@@ -20,7 +20,9 @@ const SUM_FIRST = /^(?:<[^>]*>|[^\p{L}<\u200e\u200f])*\u200e/u;
  * ("safar: $103 / شهر"): read from the left as one piece, "/ شهر" stood
  * beside the name. Tags and what a mail escapes ("&amp;") are left alone.
  */
-const NAME_FIRST = /([A-Za-z\u00c0-\u024f][^\p{L}<>&;\u200e\u200f]*?)([^\p{L}\p{N}<>&;\u200e\u200f]+)\u200e/gu;
+const NAME_FIRST = /([A-Za-z\u00c0-\u024f][^\p{L}<>&;\u200e\u200f]*?)([^\p{L}\p{N}<>&;\u200e\u200f]*[^\p{L}\p{N}\p{Sc}.<>&;\u200e\u200f])\u200e/gu;
+/** A currency's sign with Latin letters in it, at the end of a sum or alone: "E£", "US$", "$LR", "Cg.". */
+const LETTERED_SIGN = /([A-Za-z]+[\p{Sc}.]|\p{Sc}[A-Za-z]+)$/u;
 
 /** A value of an Arabic sentence: a sum in its own order, anything else as it is. */
 export function keepSum(value: string): string {
@@ -59,6 +61,15 @@ export function dots(lang: string, pieces: readonly (string | null | undefined |
   const said = pieces.filter((piece): piece is string => Boolean(piece));
   if (lang === "ar") return arabicLines(said.map(keepSum).join(" · "));
   return said.map((piece) => (ARABIC.test(piece) ? `\u2068${piece}\u2069` : piece)).join(" · ");
+}
+
+/**
+ * 295.16 A sum as Arabic writes it, its currency last ("24,150 E£", "40 US$"),
+ * or the sign alone: the sign's own two halves changed places ("£E", "$US").
+ * It keeps the order it is written in, and what comes after it stays after it.
+ */
+export function signLast(text: string): string {
+  return text.replace(LETTERED_SIGN, `${LTR_MARK}$1${LTR_MARK}${RTL_MARK}`);
 }
 
 /** A sum that stands alone on a page, or that code puts after a word ("−$12", "+5"): only where the page reads right to left. */

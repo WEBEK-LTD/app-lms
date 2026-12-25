@@ -75,9 +75,9 @@ export function SalesTiles({ sales, days, text }: { sales: SalesReport; days: nu
       {tiles.map((tile) => (
         <li key={tile.key} className="flex min-w-0 flex-col gap-1 rounded-2xl border border-line bg-white px-4 py-3.5" data-sales={tile.key}>
           <span className="text-sm font-semibold text-ink-4">{tile.label}</span>
-          <bdi className="text-[24px] leading-tight font-bold break-words text-midnight" data-value>
+          <span className="text-[24px] leading-tight font-bold break-words text-midnight" data-value>
             {tile.value}
-          </bdi>
+          </span>
           <span className="text-xs text-muted">{tile.hint}</span>
           {tile.compare ? <Delta now={tile.compare.now} before={tile.compare.before} days={days} lang={lang} /> : null}
         </li>

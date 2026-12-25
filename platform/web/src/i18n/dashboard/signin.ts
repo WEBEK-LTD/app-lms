@@ -883,7 +883,7 @@ export const tr: Messages = {
   recoveryEmail: "E-posta adresleri",
   recoveryPhone: "Telefon numaraları",
   passwordsNote:
-    "Daha önce kodla kaydolanlar ilk seferde “Şifremi unuttum” ile şifre belirler. Mağaza inceleme numarası (veya e-posta adresi) inceleme kodunu şifre olarak kullanır. Şifreler Argon2 ile saklanır: Yallapp dahil kimse okuyamaz.",
+    "Daha önce kodla kaydolanlar ilk seferde “Şifrenizi mi unuttunuz?” ile şifre belirler. Mağaza inceleme numarası (veya e-posta adresi) inceleme kodunu şifre olarak kullanır. Şifreler Argon2 ile saklanır: Yallapp dahil kimse okuyamaz.",
   known: {
     chooseOneWay: "Giriş için en az bir yol seçin.",
     clashPhone: "Bir telefon numarası ya her seferinde bir kodla ya da şifreyle giriş yapar, ikisiyle birden değil. “Telefon numarası ve kod” seçeneğini veya telefon numarasını kullanan şifreyi kapatın.",

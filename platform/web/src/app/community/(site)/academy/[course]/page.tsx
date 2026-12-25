@@ -14,6 +14,7 @@ import { SitePage } from "@/components/community/site/page";
 import { fill } from "@/components/community/site/words";
 import { ACADEMY_WORDS } from "@/components/community/site/academy-words";
 import { CM_WORDS2 } from "@/components/community/site/words2";
+import { formatNumber } from "@/i18n/format";
 
 type Props = { params: Promise<{ course: string }>; searchParams: Promise<{ checkout?: string; error?: string }> };
 
@@ -34,7 +35,7 @@ export default async function CoursePage({ params, searchParams }: Props) {
   const open = c.access === "open";
   // The price, on the website only (never in the API the app reads): read here, as the checkout does.
   const price = open ? null : await coursePriceForCheckout((await getCommunityStore(YALLAPP_TENANT)).qa.academy, YALLAPP_TENANT, c.id).catch(() => null);
-  const priceLabel = price ? new Intl.NumberFormat(lang === "ar" ? "ar-EG-u-nu-latn" : lang, { style: "currency", currency: price.currency }).format(price.priceMinor / 100) : null;
+  const priceLabel = price ? formatNumber(lang, price.priceMinor / 100, { style: "currency", currency: price.currency }) : null;
   const pending = (sp.checkout === "done" || sp.checkout === "pending") && !open;
   const back = cmLinks.course(c.slug);
   const first = c.lessons.find((l) => !l.done) ?? c.lessons[0];

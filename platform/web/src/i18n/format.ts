@@ -1,5 +1,5 @@
 import { parseIcu, type IcuNode } from "@/lib/i18n/icu";
-import { arabicLines, keepSum } from "@/lib/i18n/sums";
+import { arabicLines, keepSum, signLast } from "@/lib/i18n/sums";
 import { LANG_INFO, type Lang } from "./config";
 
 /**
@@ -63,7 +63,8 @@ export function lookup(messages: object, key: string): string {
  * the same in every language).
  */
 export function formatNumber(lang: Lang, value: number, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(LANG_INFO[lang].intl, options).format(value);
+  const text = new Intl.NumberFormat(LANG_INFO[lang].intl, options).format(value);
+  return lang === "ar" && options?.style === "currency" ? signLast(text) : text;
 }
 
 /** A date in a language: "19 October 2026", "19 أكتوبر 2026", "19 Ekim 2026". */
