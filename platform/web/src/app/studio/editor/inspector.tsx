@@ -65,7 +65,7 @@ import { isRtl } from "@/lib/i18n/locales";
 import { TextInApp } from "./text-in-app";
 import { holdsChildren, placeOf } from "@/lib/studio/edit";
 import { elementInfo, newNodeId } from "@/lib/studio/elements";
-import { nameIn } from "@/lib/studio/layer-names";
+import { nodeNameIn } from "@/lib/studio/layer-names";
 import { followStyle } from "@/lib/studio/text-styles";
 import { SCRIM_DEFAULT } from "@/lib/studio/scrim";
 import { automaticSize, sizedByHand } from "@/lib/studio/auto-size";
@@ -175,7 +175,7 @@ export function Inspector(props: Props) {
   const source = node?.source ?? null;
   const dashLang = useDashLang();
   // 249 #31 A name Studio wrote (a design's group) in the dashboard's language.
-  const title = props.tabsSelected ? t("studio.tabBar") : props.headerSelected ? t("studio.header") : node ? (node.name ? nameIn(dashLang, node.name, props.appName) : elementLabel(t, node.type, source)) : t("studio.pageBackground");
+  const title = props.tabsSelected ? t("studio.tabBar") : props.headerSelected ? t("studio.header") : node ? (node.name ? nodeNameIn(dashLang, node, props.appName) : elementLabel(t, node.type, source)) : t("studio.pageBackground");
   // 249 #26 The element's own icon, as its layer has it (a Text's, a List's), not a button's for all.
   const icon = props.tabsSelected ? "tab" : props.headerSelected ? "web_asset" : node ? elementInfo(node.type).icon : "description";
   return (
