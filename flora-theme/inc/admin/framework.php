@@ -56,6 +56,7 @@ function yf_admin_view( $id = null, $args = null ) {
 				'tabs'  => array(),
 				'cap'   => 'manage_options',
 				'head'  => true,
+				'menu'  => true, // false: no line in the menu; a view's id: a screen that belongs to that line.
 			)
 		);
 	}
@@ -301,7 +302,7 @@ function yf_admin_page() {
 			$groups = yf_admin_groups();
 			$by     = array();
 			foreach ( yf_admin_view() as $id => $v ) {
-				if ( current_user_can( $v['cap'] ) ) {
+				if ( true === $v['menu'] && current_user_can( $v['cap'] ) ) {
 					$by[ isset( $groups[ $v['group'] ] ) ? $v['group'] : 'site' ][ $id ] = $v;
 				}
 			}
@@ -314,7 +315,7 @@ function yf_admin_page() {
 					<h6><?php echo esc_html( $gname ); ?></h6>
 				<?php endif; ?>
 				<?php foreach ( $by[ $gk ] as $id => $v ) : ?>
-					<a href="<?php echo esc_url( yf_admin_url( $id ) ); ?>" class="<?php echo $id === $view ? 'on' : ''; ?>"<?php echo $id === $view ? ' aria-current="page"' : ''; ?>><?php yf_ui_e_icon( $v['icon'], 17 ); ?><?php echo esc_html( $v['title'] ); ?></a>
+					<a href="<?php echo esc_url( yf_admin_url( $id ) ); ?>" class="<?php echo $id === $view || $id === ( $def['menu'] ?? '' ) ? 'on' : ''; ?>"<?php echo $id === $view ? ' aria-current="page"' : ''; ?>><?php yf_ui_e_icon( $v['icon'], 17 ); ?><?php echo esc_html( $v['title'] ); ?></a>
 				<?php endforeach; ?>
 			<?php endforeach; ?>
 			<h6><?php esc_html_e( 'WordPress', 'yalla-flora' ); ?></h6>

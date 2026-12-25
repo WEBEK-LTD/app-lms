@@ -54,47 +54,45 @@ function yf_mail_unsub_url( $email ) {
 	return add_query_arg(
 		array(
 			'yf-unsub' => rawurlencode( $email ),
-			'k'        => substr( hash_hmac( 'sha256', 'unsub|' . $email, wp_salt( 'auth' ) ), 0, 20 ),
+			'k'        => yf_mail_unsub_key( $email ),
 		),
 		home_url( '/' )
 	);
 }
 
 /**
- * Handles unsubscribe links.
+ * Takes an address off the shop's marketing emails (campaigns, reminders and
+ * review requests). The page people see is in
+ * inc/modules/campaigns/unsubscribe.php.
+ *
+ * @param string $email Email.
+ * @param string $token Token of the campaign's email they left from, when known.
  */
-function yf_mail_unsub_handle() {
-	if ( empty( $_GET['yf-unsub'] ) || empty( $_GET['k'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		return;
-	}
-	$email = strtolower( sanitize_email( rawurldecode( wp_unslash( $_GET['yf-unsub'] ) ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-	$key   = sanitize_text_field( wp_unslash( $_GET['k'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	$good  = substr( hash_hmac( 'sha256', 'unsub|' . $email, wp_salt( 'auth' ) ), 0, 20 );
-	if ( ! is_email( $email ) || ! hash_equals( $good, $key ) ) {
-		wp_die( esc_html__( 'This unsubscribe link is not valid. Reply to any of our emails and we will remove you by hand.', 'yalla-flora' ), esc_html__( 'Unsubscribe', 'yalla-flora' ), array( 'response' => 400 ) );
-	}
-	$list                              = (array) yf_data( 'mail_unsub', array() );
+function yf_mail_unsubscribe( $email, $token = '' ) {
+	global $wpdb;
+	$email                                = strtolower( trim( (string) $email ) );
+	$list                                 = (array) yf_data( 'mail_unsub', array() );
 	$list[ yf_mail_email_hash( $email ) ] = time();
 	yf_set_data( 'mail_unsub', $list );
-	global $wpdb;
 	$wpdb->update( yf_mail_carts_table(), array( 'status' => 'unsub' ), array( 'email' => $email, 'status' => 'open' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	/**
 	 * After someone unsubscribed from the shop's marketing emails.
 	 *
 	 * @param string $email Email.
+	 * @param string $token Campaign token, or ''.
 	 */
-	do_action( 'yf_mail_unsubscribed', $email );
-	wp_die(
-		esc_html__( 'You are unsubscribed. We will not send you reminders or review requests again; order and delivery emails still reach you.', 'yalla-flora' ),
-		esc_html__( 'Unsubscribed', 'yalla-flora' ),
-		array(
-			'response'  => 200,
-			'link_url'  => esc_url( home_url( '/' ) ),
-			'link_text' => esc_html__( 'Back to the shop', 'yalla-flora' ),
-		)
-	);
+	do_action( 'yf_mail_unsubscribed', $email, $token );
 }
-add_action( 'template_redirect', 'yf_mail_unsub_handle', 1 );
+
+/**
+ * The proof in an unsubscribe link.
+ *
+ * @param string $email Email.
+ * @return string
+ */
+function yf_mail_unsub_key( $email ) {
+	return substr( hash_hmac( 'sha256', 'unsub|' . strtolower( trim( (string) $email ) ), wp_salt( 'auth' ) ), 0, 20 );
+}
 
 /* ------------------------------------------------------------------- capture */
 

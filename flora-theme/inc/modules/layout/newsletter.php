@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const YF_LAYOUT_DB_VERSION = '1';
+const YF_LAYOUT_DB_VERSION = '2';
 
 /**
  * The subscribers table name.
@@ -34,6 +34,8 @@ function yf_layout_nl_install() {
 		"CREATE TABLE {$table} (
 			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 			email varchar(190) NOT NULL,
+			first_name varchar(100) NOT NULL DEFAULT '',
+			last_name varchar(100) NOT NULL DEFAULT '',
 			status varchar(20) NOT NULL DEFAULT 'pending',
 			lang varchar(10) NOT NULL DEFAULT '',
 			source varchar(40) NOT NULL DEFAULT '',
@@ -378,6 +380,10 @@ function yf_layout_nl_links() {
 				}
 				$code = 'confirmed';
 			} else {
+				if ( function_exists( 'yf_mail_unsub_url' ) ) { // The page that asks first: mail scanners open every link.
+					wp_safe_redirect( yf_url( yf_mail_unsub_url( $row->email ), $row->lang ) );
+					exit;
+				}
 				$wpdb->update( $table, array( 'status' => 'unsubscribed', 'updated_at' => $now ), array( 'id' => (int) $row->id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 				/**
 				 * A subscriber left the list.
@@ -457,6 +463,7 @@ function yf_layout_nl_export_data( $email ) {
 			'item_id'     => 'yf-newsletter-' . (int) $row->id,
 			'data'        => array(
 				array( 'name' => __( 'Email', 'yalla-flora' ), 'value' => $row->email ),
+				array( 'name' => __( 'Name', 'yalla-flora' ), 'value' => trim( $row->first_name . ' ' . $row->last_name ) ),
 				array( 'name' => __( 'Status', 'yalla-flora' ), 'value' => $row->status ),
 				array( 'name' => __( 'Language', 'yalla-flora' ), 'value' => $row->lang ),
 				array( 'name' => __( 'Consent', 'yalla-flora' ), 'value' => (string) $row->consent_text ),

@@ -73,6 +73,9 @@ function yf_mail_log_from_context( array $mail, $status, $error = '' ) {
 	if ( ! $ctx && ! yf_on( 'mail.log_all' ) ) {
 		return;
 	}
+	if ( $ctx && isset( $ctx['log'] ) && ! $ctx['log'] ) {
+		return; // The sender keeps its own record (campaigns).
+	}
 	yf_mail_log_write(
 		array(
 			'to'        => isset( $mail['to'] ) ? $mail['to'] : '',
@@ -135,6 +138,9 @@ function yf_mail_log_label( $template ) {
 	}
 	if ( 'smtp_test' === $template ) {
 		return __( 'Sending test', 'yalla-flora' );
+	}
+	if ( 'campaign' === $template ) {
+		return __( 'Campaign (test)', 'yalla-flora' );
 	}
 	if ( 0 === strpos( $template, 'wc:' ) ) {
 		$id = substr( $template, 3 );

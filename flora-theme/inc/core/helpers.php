@@ -26,6 +26,7 @@ function yf_module_order() {
 		'seo',       // Meta, schema, sitemaps, robots, redirects.
 		'auth',      // Sign-in with WhatsApp (Waabek) or email.
 		'mail',      // SMTP, email templates, log.
+		'campaigns', // Email marketing: audiences, lists, the email editor, scheduled sending, results.
 		'demo',      // Demo content import (pages, products, zones) in three languages.
 		'herbier',   // The Herbier template: its renderers, Spectrum colours, living clock, demo.
 		'reviews',   // Reviews: WooCommerce product reviews and the shop's own (Flora Admin › Reviews), the Google rating.
