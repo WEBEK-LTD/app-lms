@@ -192,6 +192,7 @@ function yf_cmp_report( $id ) {
 	foreach ( $c['links'] as $i => $url ) {
 		$links[] = array(
 			'url'  => $url,
+			'name' => yf_cmp_link_name( $url ),
 			'n'    => $hits[ $i ][0] ?? 0,
 			'hits' => $hits[ $i ][1] ?? 0,
 		);
@@ -218,6 +219,73 @@ function yf_cmp_report( $id ) {
 		'opens'  => yf_on( 'cmp.opens' ) || $c['opened'] > 0,
 		'clicks' => yf_on( 'cmp.clicks' ) || $c['clicked'] > 0,
 	);
+}
+
+/**
+ * What a link of an email leads to, in words.
+ *
+ * @param string $url As it stands in the email.
+ * @return string Empty when the address says it best.
+ */
+function yf_cmp_link_name( $url ) {
+	$args = array();
+	parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $args );
+	if ( ! empty( $args['yf_coupon'] ) && is_string( $args['yf_coupon'] ) ) {
+		/* translators: %s: coupon code */
+		return sprintf( __( 'The code %s', 'yalla-flora' ), strtoupper( sanitize_text_field( $args['yf_coupon'] ) ) );
+	}
+	$host  = preg_replace( '/^(?:www|m)\./', '', strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) ) );
+	$known = array(
+		'apps.apple.com'        => 'App Store',
+		'play.google.com'       => 'Google Play',
+		'appgallery.huawei.com' => 'AppGallery',
+		'wa.me'                 => 'WhatsApp',
+		'api.whatsapp.com'      => 'WhatsApp',
+		'instagram.com'         => 'Instagram',
+		'facebook.com'          => 'Facebook',
+		'tiktok.com'            => 'TikTok',
+		'pinterest.com'         => 'Pinterest',
+		'youtube.com'           => 'YouTube',
+		'x.com'                 => 'X',
+		'twitter.com'           => 'X',
+		'snapchat.com'          => 'Snapchat',
+		'linkedin.com'          => 'LinkedIn',
+	);
+	if ( isset( $known[ $host ] ) ) {
+		return $known[ $host ];
+	}
+	if ( strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) ) !== yf_i18n_home_host() ) {
+		return '';
+	}
+	// Back to the address of the main language, where WordPress can look it up.
+	$map  = yf_i18n_slug_map( yf_i18n_lang_of_url( $url ) );
+	$bare = yf_i18n_strip( strtok( $url, '?#' ) );
+	$bare = implode(
+		'/',
+		array_map(
+			function ( $s ) use ( $map ) {
+				return $map[ strtolower( rawurlencode( rawurldecode( $s ) ) ) ] ?? $s;
+			},
+			explode( '/', $bare )
+		)
+	);
+	if ( trailingslashit( $bare ) === trailingslashit( yf_app_url( yf_default_lang() ) ) ) {
+		return __( 'The app', 'yalla-flora' );
+	}
+	$lang = yf_cmp_admin_lang();
+	$id   = url_to_postid( $bare );
+	if ( ! $id && yf_wc() && trailingslashit( $bare ) === trailingslashit( yf_i18n_strip( (string) get_permalink( wc_get_page_id( 'shop' ) ) ) ) ) {
+		$id = wc_get_page_id( 'shop' );
+	}
+	if ( $id ) {
+		return wp_strip_all_tags( html_entity_decode( (string) yf_tr_post( $id, 'title', $lang ), ENT_QUOTES, 'UTF-8' ) );
+	}
+	$last = basename( (string) wp_parse_url( $bare, PHP_URL_PATH ) );
+	$term = '' !== $last && taxonomy_exists( 'product_cat' ) ? get_term_by( 'slug', $last, 'product_cat' ) : false;
+	if ( $term && trailingslashit( $bare ) === trailingslashit( yf_i18n_strip( (string) get_term_link( $term ) ) ) ) {
+		return wp_strip_all_tags( html_entity_decode( (string) yf_tr_term( $term->term_id, 'name', $lang ), ENT_QUOTES, 'UTF-8' ) );
+	}
+	return '';
 }
 
 /**

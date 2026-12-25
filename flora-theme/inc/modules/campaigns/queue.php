@@ -519,7 +519,12 @@ function yf_cmp_run( $id, $room, $end ) {
 	$sent = 0;
 	$bad  = 0;
 	$row  = 0; // Server failures in a row.
+	$told = array( 0, 0 );
 	while ( $room > 0 && microtime( true ) < $end ) {
+		if ( $sent + $bad > $told[0] + $told[1] ) { // Its screens follow along; the exact count comes at the end.
+			$wpdb->query( $wpdb->prepare( 'UPDATE ' . yf_cmp_table( 'campaigns' ) . ' SET sent = sent + %d, failed = failed + %d WHERE id = %d', $sent - $told[0], $bad - $told[1], $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL
+			$told = array( $sent, $bad );
+		}
 		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$t} WHERE campaign_id = %d AND status = 'queued' AND ( next_at IS NULL OR next_at <= %s ) ORDER BY id LIMIT 10", $id, yf_cmp_now() ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		if ( ! $rows ) {
 			break;

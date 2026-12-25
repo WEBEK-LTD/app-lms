@@ -65,38 +65,20 @@ function yf_cmp_bad_contacts() {
  * The contacts, filtered and page by page.
  *
  * @param array $a show (all | active | pending | left | bad), list, from (form | popup | manual | import), q, page, per.
- * @return array rows[], n (in all), counts{}, lists[].
+ * @return array rows[], n (in all), counts{} (of the same list, origin and search), everyone, lists[].
  */
 function yf_cmp_contacts( array $a ) {
 	global $wpdb;
 	$t     = yf_layout_nl_table();
 	$per   = max( 1, min( 1000, (int) ( $a['per'] ?? 50 ) ) );
-	$bad   = yf_cmp_bad_contacts();
+	$bad   = array_slice( array_keys( yf_cmp_bad_contacts() ), 0, 20000 );
 	$join  = '';
 	$where = array( '1=1' );
 	$vals  = array();
 	$list  = (int) ( $a['list'] ?? 0 );
 	if ( $list ) {
-		$join    = 'INNER JOIN ' . yf_cmp_table( 'listed' ) . ' l ON l.email = s.email AND l.list_id = %d';
-		$vals[]  = $list;
-	}
-	$is = array(
-		'active'  => "s.status = 'active'",
-		'pending' => "s.status = 'pending'",
-		'left'    => "s.status = 'unsubscribed'",
-	);
-	$show = (string) ( $a['show'] ?? '' );
-	if ( isset( $is[ $show ] ) ) {
-		$where[] = $is[ $show ];
-	}
-	if ( 'bad' === $show || ( 'active' === $show && $bad ) ) {
-		if ( ! $bad ) {
-			$where[] = '1=0';
-		} else {
-			$some    = array_slice( array_keys( $bad ), 0, 2000 );
-			$where[] = 's.email ' . ( 'bad' === $show ? 'IN' : 'NOT IN' ) . ' (' . implode( ',', array_fill( 0, count( $some ), '%s' ) ) . ')';
-			$vals    = array_merge( $vals, $some );
-		}
+		$join   = 'INNER JOIN ' . yf_cmp_table( 'listed' ) . ' l ON l.email = s.email AND l.list_id = %d';
+		$vals[] = $list;
 	}
 	$from = (string) ( $a['from'] ?? '' );
 	if ( in_array( $from, array( 'import', 'manual', 'popup' ), true ) ) {
@@ -111,11 +93,26 @@ function yf_cmp_contacts( array $a ) {
 		$where[] = '(s.email LIKE %s OR s.first_name LIKE %s OR s.last_name LIKE %s)';
 		array_push( $vals, $like, $like, $like );
 	}
-	$sql  = "FROM {$t} s {$join} WHERE " . implode( ' AND ', $where );
-	$n    = (int) $wpdb->get_var( $vals ? $wpdb->prepare( "SELECT COUNT(*) {$sql}", $vals ) : "SELECT COUNT(*) {$sql}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL
+	// phpcs:disable WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL,WordPress.DB.PreparedSQLPlaceholders
+	$among  = "FROM {$t} s {$join} WHERE " . implode( ' AND ', $where );
+	$among  = $vals ? $wpdb->prepare( $among, $vals ) : $among;
+	$is_bad = $bad ? $wpdb->prepare( 's.email IN (' . implode( ',', array_fill( 0, count( $bad ), '%s' ) ) . ')', $bad ) : '1=0';
+	$is     = "CASE WHEN s.status = 'unsubscribed' THEN 'left' WHEN {$is_bad} THEN 'bad' WHEN s.status = 'pending' THEN 'pending' ELSE 'active' END";
+	$counts = array_fill_keys( array( 'active', 'pending', 'left', 'bad' ), 0 );
+	foreach ( (array) $wpdb->get_results( "SELECT {$is} AS how, COUNT(*) AS n {$among} GROUP BY how" ) as $r ) {
+		$counts[ $r->how ] = (int) $r->n;
+	}
+	$show = (string) ( $a['show'] ?? '' );
+	$show = isset( $counts[ $show ] ) ? $show : 'all';
+
+	$counts['all'] = array_sum( $counts );
+
+	$n    = $counts[ $show ];
 	$page = max( 1, min( (int) ( $a['page'] ?? 1 ), max( 1, (int) ceil( $n / $per ) + ( $per >= 1000 ? 1 : 0 ) ) ) );
-	array_push( $vals, $per, ( $page - 1 ) * $per );
-	$rows = (array) $wpdb->get_results( $wpdb->prepare( "SELECT s.* {$sql} ORDER BY s.id DESC LIMIT %d OFFSET %d", $vals ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL
+	$one  = 'all' === $show ? '' : " AND {$is} = '{$show}'";
+	$rows = (array) $wpdb->get_results( "SELECT s.* {$among}{$one} ORDER BY s.id DESC" . sprintf( ' LIMIT %d OFFSET %d', $per, ( $page - 1 ) * $per ) );
+	$all  = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$t}" );
+	// phpcs:enable WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL,WordPress.DB.PreparedSQLPlaceholders
 	$on   = array();
 	if ( $rows ) {
 		$emails = wp_list_pluck( $rows, 'email' );
@@ -123,6 +120,7 @@ function yf_cmp_contacts( array $a ) {
 			$on[ $r->email ][ (int) $r->id ] = $r->name;
 		}
 	}
+	$bad    = array_flip( $bad );
 	$states = yf_cmp_contact_states();
 	$out    = array();
 	foreach ( $rows as $r ) {
@@ -143,36 +141,14 @@ function yf_cmp_contacts( array $a ) {
 		);
 	}
 	return array(
-		'rows'   => $out,
-		'n'      => $n,
-		'page'   => $page,
-		'per'    => $per,
-		'counts' => yf_cmp_contact_counts(),
-		'lists'  => array_values( yf_cmp_lists() ),
+		'rows'     => $out,
+		'n'        => $n,
+		'page'     => $page,
+		'per'      => $per,
+		'counts'   => $counts,
+		'everyone' => $all,
+		'lists'    => array_values( yf_cmp_lists() ),
 	);
-}
-
-/**
- * How many contacts are in each state.
- *
- * @return array<string,int>
- */
-function yf_cmp_contact_counts() {
-	global $wpdb;
-	$bad = count( yf_cmp_bad_contacts() );
-	$n   = array(
-		'active'  => 0,
-		'pending' => 0,
-		'left'    => 0,
-	);
-	foreach ( (array) $wpdb->get_results( 'SELECT status, COUNT(*) AS n FROM ' . yf_layout_nl_table() . ' GROUP BY status' ) as $r ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL
-		$k       = 'unsubscribed' === $r->status ? 'left' : ( 'pending' === $r->status ? 'pending' : 'active' );
-		$n[ $k ] = $n[ $k ] + (int) $r->n;
-	}
-	$n['all']    = array_sum( $n );
-	$n['bad']    = $bad;
-	$n['active'] = max( 0, $n['active'] - $bad );
-	return $n;
 }
 
 /**

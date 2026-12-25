@@ -30,7 +30,7 @@
 	}
 
 	function deviceSeg(now, go) {
-		return K.seg({ label: t('screen'), value: now, go: go, list: [['wide', t('computer'), 'layout-dashboard'], ['phone', t('phone'), 'smartphone']] });
+		return K.seg({ label: t('screen'), value: now, go: go, list: [['wide', t('computer'), 'laptop'], ['phone', t('phone'), 'smartphone']] });
 	}
 
 	/** The designs behind some cards, asked for a few at a time. */
@@ -109,10 +109,12 @@
 	function doings(c, o) {
 		function act(what, extra) {
 			return K.post('act', Object.assign({ id: c.id, act: what }, extra || {})).then(function (r) {
-				if (r.url) {
+				if (r.url && !(what === 'copy' && o.copied)) {
 					K.go(r.url);
 				} else if (r.gone) {
 					o.gone(c);
+				} else if (what === 'copy') {
+					o.copied(r.card, r.url);
 				} else if (r.card) {
 					o.change(r.card, what);
 				}
@@ -186,29 +188,54 @@
 
 	/** Keeps sending while a screen is open, and says how far it is. */
 	function runner(get, change) {
-		var id = null, off = false;
+		var id = null, eye = null, off = false, leaving = 0, fresh = true;
 		function next(ms) {
 			clearTimeout(id);
 			id = setTimeout(step, ms);
 		}
+		function ids(list) {
+			return list.map(function (c) {
+				return c.id;
+			});
+		}
+		/** While a batch leaves, the numbers follow it. */
+		function watch(list) {
+			var mine = leaving;
+			clearTimeout(eye);
+			eye = setTimeout(function () {
+				if (off || document.hidden || mine !== leaving) {
+					return;
+				}
+				K.post('state', { ids: ids(list) }).then(function (r) {
+					if (mine === leaving) {
+						r.cards.forEach(change);
+						watch(list);
+					}
+				}, function () { /* The batch itself tells. */ });
+			}, 1100);
+		}
 		function step() {
 			var list = get(), going = list.filter(function (c) {
 				return c.status === 'sending';
-			}), soon = list.filter(function (c) {
-				return c.status === 'scheduled';
+			}), rest = list.filter(function (c) {
+				return c.status === 'scheduled' || c.status === 'paused'; // Another screen, or the clock, may move them.
 			});
-			if (off || document.hidden || (!going.length && !soon.length)) {
+			if (off || document.hidden || (!going.length && !rest.length)) {
 				return;
 			}
-			K.post(going.length ? 'tick' : 'state', { ids: going.concat(soon).map(function (c) {
-				return c.id;
-			}) }).then(function (r) {
+			leaving++;
+			if (going.length) {
+				watch(going);
+			}
+			K.post(going.length ? 'tick' : 'state', { ids: ids(going.concat(rest)) }).then(function (r) {
 				var held = true;
+				leaving++;
 				r.cards.forEach(function (c) {
 					held = held && (c.status !== 'sending' || c.wait !== '');
 					change(c);
 				});
-				next(!going.length || held ? 20000 : (r.busy ? 4000 : 700));
+				next(!going.length || held ? (fresh ? 2500 : 20000) : (r.busy ? 1300 : 700));
+				fresh = false;
 			}, function () {
 				next(30000);
 			});
@@ -219,6 +246,7 @@
 			}
 		});
 		return { wake: function () {
+			fresh = true;
 			next(400);
 		}, stop: function () {
 			off = true;
@@ -228,7 +256,7 @@
 	/* ------------------------------------------------------------ the list */
 
 	function list(d) {
-		var cards = {}, grid = h('div', { cls: 'yc-grid' }), foot = h('div', { cls: 'yc-more' }), state = { status: '', q: '' }, seq = 0, tabs, run, tools;
+		var cards = {}, grid = h('div', { cls: 'yc-grid' }), foot = h('div', { cls: 'yc-more' }), state = { status: '', q: '' }, seq = 0, tally = d.list.counts, tabs, run, tools;
 
 		function counts(n) {
 			return {
@@ -239,6 +267,17 @@
 			};
 		}
 
+		/** One more here, one less there: the numbers on the filters follow. */
+		function moved(from, to) {
+			if (from !== to) {
+				tally[from] = Math.max(0, tally[from] - 1);
+				if (to) {
+					tally[to]++;
+				}
+				tabs.count(counts(tally));
+			}
+		}
+
 		function change(c) {
 			var x = cards[c.id], was;
 			if (!x) {
@@ -246,6 +285,7 @@
 			}
 			was = x.c.status;
 			x.set(c);
+			moved(was, c.status);
 			if (was === 'sending' && c.status === 'sent') {
 				K.burst(x.box, 34);
 				K.say(t('sent_all', c.name, num(c.sent)), 'ok');
@@ -259,15 +299,23 @@
 			var me = { c: c }, tag = h('div', { cls: 'yc-tags' }), name = h('a', { cls: 'yc-name' }), who = h('p', { cls: 'yc-who' }), body = h('div', { cls: 'yc-body' }), more, handlers;
 			handlers = {
 				results: true,
-				change: function (n, what) {
-					if (what === 'copy') {
-						K.say(t('copied'), 'ok');
-						load(true);
-					} else {
-						change(n);
+				change: change,
+				copied: function (n, url) {
+					var e;
+					tally.draft++;
+					tabs.count(counts(tally));
+					if ((state.status === '' || state.status === 'draft') && !state.q) {
+						e = card(n);
+						e.classList.add('is-new');
+						grid.insertBefore(e, grid.firstChild);
+						e.scrollIntoView({ block: 'nearest', behavior: K.calm ? 'auto' : 'smooth' });
 					}
+					K.say(t('copied'), 'ok', { text: t('open'), go: function () {
+						K.go(url);
+					} });
 				},
 				gone: function () {
+					moved(me.c.status, '');
 					me.box.classList.add('is-gone');
 					setTimeout(function () {
 						me.box.remove();
@@ -341,7 +389,8 @@
 		}
 
 		function draw(r, fresh) {
-			var n = counts(r.counts), base;
+			var base;
+			tally = r.counts;
 			grid.classList.remove('is-busy');
 			if (fresh) {
 				cards = {};
@@ -366,9 +415,7 @@
 					load(false);
 				} }));
 			}
-			if (tabs) {
-				tabs.count(n);
-			}
+			tabs.count(counts(tally));
 			if (base === 0 || fresh) {
 				run.wake();
 			}
@@ -757,7 +804,7 @@
 			dots = [];
 			if (quiet) {
 				plot.appendChild(s);
-				plot.appendChild(h('p', { cls: 'yc-quiet' }, [K.bloom(6), h('span', { text: t('nobody_yet') })]));
+				plot.appendChild(h('p', { cls: 'yc-quiet' }, [K.bloom(6), h('span', { text: t('no_opens_yet') })]));
 				return;
 			}
 			sets.forEach(function (one) {
@@ -811,7 +858,7 @@
 			});
 		}
 		tip = h('div', { cls: 'yc-tip is-chart' });
-		plot = h('div', { cls: 'yc-chart', dir: 'ltr', tabindex: '0', role: 'img', 'aria-label': quiet ? t('nobody_yet') : t('chart_says', x.at[best(sets[0][2])], sets[0][1], num(sets[0][2][best(sets[0][2])])), onpointermove: function (e) {
+		plot = h('div', { cls: 'yc-chart', dir: 'ltr', tabindex: '0', role: 'img', 'aria-label': quiet ? t('no_opens_yet') : t('chart_says', x.at[best(sets[0][2])], sets[0][1], num(sets[0][2][best(sets[0][2])])), onpointermove: function (e) {
 			var r = plot.getBoundingClientRect();
 			show(Math.round((e.clientX - r.left - L) / Math.max(1, W - L - R) * (n - 1)));
 		}, onpointerleave: hide, onblur: hide, onfocus: function () {
@@ -911,7 +958,7 @@
 					light(i, true);
 				}, onpointerleave: function () {
 					light(i, false);
-				} }, [h('a', { href: K.safeUrl(x.url), target: '_blank', rel: 'noopener', text: short(x.url) }), h('span', { cls: 'num', text: tn('clicks', x.n) }), bar(x.n, most)]);
+				} }, [h('a', { href: K.safeUrl(x.url), target: '_blank', rel: 'noopener', title: short(x.url), text: x.name || short(x.url) }), h('span', { cls: 'num', text: tn('clicks', x.n) }), bar(x.n, most)]);
 				side.appendChild(rows[i]);
 			});
 		}
@@ -1199,7 +1246,7 @@
 		grid = h('div', { cls: 'yc-designs' }, [
 			h('button', { type: 'button', cls: 'yc-blank', vars: { '--n': 0 }, onclick: function (e) {
 				make('blank', lookNow, e.currentTarget);
-			} }, [K.bloom(8), h('b', { text: t('start_empty') }), h('span', { text: t('start_empty_text') })])
+			} }, [K.bloom(8), h('div', {}, [h('b', { text: t('start_empty') }), h('span', { text: t('start_empty_text') })]), h('i', { cls: 'yc-bricks', 'aria-hidden': 'true' }, [h('i'), h('i'), h('i'), h('i'), h('i')]), icon('arrow-right', 20)])
 		].concat(d.starters.map(function (x, i) {
 			return card(x, i + 1, { kind: 'starter' });
 		})));
@@ -1300,7 +1347,7 @@
 				body.appendChild(tr);
 			});
 			if (!r.rows.length) {
-				body.appendChild(h('tr', {}, [h('td', { colspan: '6', cls: 'yc-nobody' }, [state.q ? t('none_found', state.q) : (r.counts.all ? t('nobody_here') : t('nobody_yet_text'))])]));
+				body.appendChild(h('tr', {}, [h('td', { colspan: '6', cls: 'yc-nobody' }, [state.q ? t('none_found', state.q) : (r.everyone ? t('nobody_here') : t('nobody_yet_text'))])]));
 			}
 			title.textContent = state.list ? (lists.filter(function (l) {
 				return l.id === state.list;
@@ -1387,7 +1434,7 @@
 			K.empty(side);
 			K.add(side, [h('header', {}, [h('h2', { cls: 'yl-h2', text: t('lists') }), h('button', { type: 'button', cls: 'ym-x', 'aria-label': t('new_list'), title: t('new_list'), onclick: function () {
 				newList();
-			} }, [icon('folder-plus', 19)])]), one({ id: 0, name: t('everyone'), n: now.counts.all })].concat(lists.map(one)));
+			} }, [icon('folder-plus', 19)])]), one({ id: 0, name: t('everyone'), n: now.everyone })].concat(lists.map(one)));
 			if (!lists.length) {
 				side.appendChild(h('p', { cls: 'yl-mut', text: t('lists_text') }));
 			}

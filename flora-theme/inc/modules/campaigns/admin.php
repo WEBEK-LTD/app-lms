@@ -695,7 +695,7 @@ function yf_cmp_screen_words() {
 		'no_reason'          => __( 'The mail server gave no reason.', 'yalla-flora' ),
 		'estimate'           => __( 'Opens are an estimate: some mailboxes, such as Apple Mail, open every email by themselves, and others hide its pictures. Clicks and orders are exact. An order counts when it follows a click on this email within seven days.', 'yalla-flora' ),
 		'when_opened'        => __( 'When they opened it', 'yalla-flora' ),
-		'nobody_yet'         => __( 'Nobody has opened it yet. They show here as they do.', 'yalla-flora' ),
+		'no_opens_yet'       => __( 'Nobody has opened it yet. They show here as they do.', 'yalla-flora' ),
 		'as_table'           => __( 'As a table', 'yalla-flora' ),
 		'as_chart'           => __( 'As a chart', 'yalla-flora' ),
 		/* translators: 1: percentage, 2: how many clicks */

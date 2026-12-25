@@ -36,6 +36,9 @@
 .yc-bar.is-run>i{position:relative;overflow:hidden}
 .yc-bar.is-run>i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:yc-shine 1.4s linear infinite}
 @keyframes yc-shine{to{transform:translateX(100%)}}
+.yc-card.is-new{position:relative}
+.yc-card.is-new::after{content:"";position:absolute;inset:0;border:2px solid var(--brand);border-radius:inherit;pointer-events:none;animation:yc-new 2.4s .4s ease-out both}
+@keyframes yc-new{0%,55%{opacity:1}to{opacity:0}}
 .is-gone{opacity:0!important;transform:scale(.94)!important;transition:opacity .3s,transform .3s!important}
 
 /* ------------------------------------------------------------- the emails */
@@ -235,7 +238,7 @@ button.yc-person{cursor:pointer}button.yc-person:hover b,.yc-person a:hover b{te
 .yl-root .yc-door p{margin:0;color:var(--mut);font-size:14px}
 .yc-cols{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:start}
 .yc-cols>aside{position:sticky;inset-block-start:0;padding:18px 14px}
-.yc-lists{display:grid;gap:2px}
+.yc-lists{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
 .yc-lists header{display:flex;align-items:center;justify-content:space-between;padding:0 4px 8px 10px}
 [dir=rtl] .yc-lists header{padding:0 10px 8px 4px}
 .yc-list{display:flex;align-items:center;border-radius:11px;transition:background .16s}
@@ -278,12 +281,25 @@ button.yc-person{cursor:pointer}button.yc-person:hover b,.yc-person a:hover b{te
 .yl-root .yc-design h3{margin:0;font-size:15.5px;font-weight:700;line-height:1.35;letter-spacing:-.01em}
 [dir=rtl] .yc-design h3{letter-spacing:0}
 .yl-root .yc-design p{margin:3px 0 0;color:var(--mut);font-size:13.5px;line-height:1.45}
-.yc-blank{display:grid;justify-items:center;align-content:center;gap:6px;aspect-ratio:4/5.3;align-self:start;padding:24px;border:2px dashed var(--line);border-radius:20px;background:none;color:var(--ink);font:500 14px/1.45 var(--font);cursor:pointer;text-align:center;transition:border-color .25s,background .25s;animation:yc-in .6s var(--ease) both}
-[dir=rtl] .yc-blank{font-family:var(--font-ar)}
-.yc-blank .ym-bloom{--open:.42;inline-size:86px;block-size:86px;margin-block-end:16px}
+.yc-blank{grid-column:1/-1;display:flex;align-items:center;gap:20px;min-block-size:112px;padding:16px 26px 16px 20px;border:2px dashed var(--line);border-radius:20px;background:none;color:var(--ink);font:500 14px/1.45 var(--font);cursor:pointer;text-align:start;transition:border-color .25s,background .25s;animation:yc-in .6s var(--ease) both}
+[dir=rtl] .yc-blank{padding:16px 20px 16px 26px;font-family:var(--font-ar)}
+.yc-blank .ym-bloom{--open:.42;flex:none;inline-size:72px;block-size:72px}
 .yc-blank:hover,.yc-blank:focus-visible{border-color:var(--brand);background:var(--brand-soft)}
 .yc-blank:hover .ym-bloom,.yc-blank:focus-visible .ym-bloom{--open:1}
-.yc-blank b{font-size:16.5px;line-height:1.35}.yc-blank span{color:var(--mut)}
+.yc-blank b{display:block;font-size:17px;line-height:1.35}.yc-blank span{color:var(--mut)}
+.yc-blank>.yl-ic{color:var(--mut);transition:transform .35s var(--spring),color .2s}
+.yc-blank:hover>.yl-ic,.yc-blank:focus-visible>.yl-ic{color:var(--brand);transform:translateX(5px)}
+[dir=rtl] .yc-blank>.yl-ic{transform:scaleX(-1)}
+[dir=rtl] .yc-blank:hover>.yl-ic,[dir=rtl] .yc-blank:focus-visible>.yl-ic{transform:translateX(-5px) scaleX(-1)}
+.yc-bricks{display:grid;grid-template-columns:44px 44px 62px 30px;grid-template-rows:18px 26px;gap:7px;margin-inline-start:auto;margin-inline-end:14px}
+.yc-bricks i{border-radius:7px;background:var(--chip);transition:transform .55s var(--spring),background .3s,opacity .3s}
+.yc-bricks i:nth-child(1){grid-column:span 2;transform:translate(-14px,7px) rotate(-7deg)}
+.yc-bricks i:nth-child(2){transform:translate(6px,-9px) rotate(5deg)}
+.yc-bricks i:nth-child(3){transform:translate(13px,6px) rotate(12deg)}
+.yc-bricks i:nth-child(4){transform:translate(-8px,11px) rotate(6deg)}
+.yc-bricks i:nth-child(5){grid-column:span 3;transform:translate(8px,3px) rotate(-3deg)}
+.yc-blank:hover .yc-bricks i,.yc-blank:focus-visible .yc-bricks i{background:color-mix(in srgb,var(--brand) 30%,transparent);transform:none}
+.yc-blank:hover .yc-bricks i:nth-child(3n+1),.yc-blank:focus-visible .yc-bricks i:nth-child(3n+1){background:var(--brand)}
 .yc-sec{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-block-start:18px}
 .yc-note{display:flex;align-items:center;gap:16px;padding:20px 24px;color:var(--mut)}
 .yl-root .yc-note p{flex:1;margin:0;font-size:14.5px}
@@ -299,7 +315,7 @@ button.yc-person{cursor:pointer}button.yc-person:hover b,.yc-person a:hover b{te
 .yl-root .yc-about>p{margin:0;line-height:1.55}
 .yl-root .yc-about h3{margin:6px 0 -4px;font-size:13px;font-weight:600;color:var(--mut)}
 .yc-looks.is-side{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.yc-looks.is-side button{justify-content:flex-start}
+.yc-looks.is-side button{justify-content:flex-start;gap:8px;padding-inline-end:6px;font-size:13px;text-align:start;white-space:nowrap}
 
 /* ------------------------------------------------------------ the settings */
 
@@ -350,7 +366,7 @@ button.yc-person{cursor:pointer}button.yc-person:hover b,.yc-person a:hover b{te
  .yc-looks button{flex:none}
  .yc-designs{grid-template-columns:1fr 1fr;gap:22px 14px}
  .yc-designs.is-small{grid-template-columns:1fr 1fr}
- .yc-blank{padding:14px}.yc-blank .ym-bloom{inline-size:60px;block-size:60px}
+ .yc-blank{gap:14px;min-block-size:96px;padding:12px 16px}.yc-blank .ym-bloom{inline-size:56px;block-size:56px}.yc-bricks{display:none}.yc-blank>.yl-ic{margin-inline-start:auto}
  .yc-note{flex-wrap:wrap}
  .yc-stack,.yc-stack tbody{display:block}
  .yc-stack thead{display:none}

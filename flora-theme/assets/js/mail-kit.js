@@ -667,7 +667,7 @@
 		box.style.left = Math.max(8, Math.min(left, window.innerWidth - w.width - 8)) + 'px';
 		box.style.top = top + 'px';
 		at.setAttribute('aria-expanded', 'true');
-		openMenu = { box: box, at: at };
+		openMenu = { box: box, at: at, x: r.left, y: r.top };
 		first = box.querySelector('button:not([disabled])');
 		if (first) {
 			first.focus({ preventScroll: true });
@@ -702,8 +702,12 @@
 	}, true);
 	window.addEventListener('resize', closeMenu);
 	document.addEventListener('scroll', function (e) {
+		var r;
 		if (openMenu && !openMenu.box.contains(e.target)) {
-			closeMenu();
+			r = openMenu.at.getBoundingClientRect();
+			if (Math.abs(r.left - openMenu.x) + Math.abs(r.top - openMenu.y) > 6) { // Not for a scroll that moved something else.
+				closeMenu();
+			}
 		}
 	}, true);
 
