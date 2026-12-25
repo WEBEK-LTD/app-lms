@@ -59,7 +59,8 @@ export function SiteHeader({
   return (
     // 154 `night`: the header in the dark of a night hero below it (the pricing page), its words and buttons as in dark mode (globals.css `.site-head-night`).
     <header data-site-theme="" className={`relative z-30 border-b ${white ? "border-line bg-white" : "border-line-soft"} ${night ? "site-head-night" : ""}`}>
-      <div className="mx-auto flex max-w-[1160px] items-center gap-4 px-4 py-3.5 sm:px-6 lg:gap-6">
+      {/* 299.3 Wider than the page's column on laptops: the menu and its buttons ran out of it, and at 1536 px the Turkish "Hemen başla" was cut by the screen's edge. */}
+      <div className="mx-auto flex max-w-[1160px] items-center gap-4 px-4 py-3.5 sm:px-6 xl:max-w-[1240px] xl:gap-6 min-[1400px]:max-w-[1360px]">
         <LogoLink href={localePath(lang, "/")} adaptive alt={m.logoHome} quiet={quietLogo} />
         {/* 281 The menu and buttons published in the site editor (Admin › Site editor › Header), else the ones in code; the logo is drawn first, as before. */}
         <HeaderNav current={current} lang={lang} doc={doc} />

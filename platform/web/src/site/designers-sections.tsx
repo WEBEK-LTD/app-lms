@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { cache } from "react";
 import Link from "next/link";
+import { brandCaps } from "@/components/brand-caps";
 import { DashboardI18n } from "@/components/dashboard-i18n";
 import { Icon } from "@/components/icon";
 import { DesignerAvatar, RatingLine, TemplateCardView } from "@/components/studio-market/parts";
@@ -115,7 +116,7 @@ export async function DesignerHero({ lang, w, v, params, editing }: PageSectionP
             )}
           </div>
           <div className="flex min-w-0 flex-col gap-4">
-            <span className="mk-eyebrow">{w("eyebrow")}</span>
+            <span className="mk-eyebrow">{brandCaps(lang, w("eyebrow"))}</span>
             <h1 id="h-designer" dir="auto" className="mk-display mk-gradtext m-0 text-[40px] break-words md:text-[64px]">
               {designer.name}
             </h1>

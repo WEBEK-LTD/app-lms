@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { brandCaps } from "@/components/brand-caps";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
 import { Section } from "@/components/marketing";
@@ -222,7 +223,7 @@ export function TableSection({ lang, table, competitors, words }: { lang: Lang; 
         <div className="flex flex-col gap-2">
           <span className="flex items-center gap-1.5 text-xs font-bold tracking-[0.8px] text-accent uppercase">
             <Icon name={table === "studio" ? "dashboard_customize" : "smartphone"} size={16} />
-            {t.eyebrow}
+            {brandCaps(lang, t.eyebrow)}
           </span>
           <h2 className="m-0 text-[28px] font-extrabold tracking-[-0.6px] sm:text-[34px]">{t.title}</h2>
           <p className="m-0 max-w-[720px] text-[17px] text-ink-4">{t.text}</p>

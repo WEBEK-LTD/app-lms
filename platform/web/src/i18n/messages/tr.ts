@@ -30,7 +30,7 @@ export const tr: Messages = {
     developers: "API referansı",
     developersText: "Geliştiriciler için",
     studio: "Yallapp Studio",
-    studioText: "Uygulamanı özgürce tasarla",
+    studioText: "Uygulamanızı özgürce tasarlayın",
     studioShort: "Studio",
     newBadge: "Yeni",
     // The Studio menu: Yallapp Studio, the apps made in it (their story pages) and its demo.
@@ -74,7 +74,7 @@ export const tr: Messages = {
     storyFashionBoutiques: "Moda pazaryeri uygulaması",
     storyFashionBoutiquesText: "Birçok butik, tek sepet ve her butiğe bir panel",
     studioDemo: "Studio demosu",
-    studioDemoText: "Studio uygulamalarını telefonunda dene",
+    studioDemoText: "Studio uygulamalarını telefonunuzda deneyin",
     // 106.13 Studio Market's public page, in the Studio menu and the footer.
     market: "Studio Market",
     community: "Topluluk",

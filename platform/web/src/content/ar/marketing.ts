@@ -308,6 +308,17 @@ export const AR_MARKETING: MarketingTranslation = {
     "Academy with many teachers": "أكاديمية بمدرّسين كثيرين",
     "Premium academy": "الأكاديمية المميزة",
     "Flower shop": "متجر الزهور",
+    // 299.2 The shop types' demos on /demo/studio, as the Studio menu names their apps (i18n/messages nav.story*).
+    "Clothes shop": "متجر الملابس",
+    "Kids' clothes shop": "متجر ملابس الأطفال",
+    "Cosmetics shop": "متجر التجميل",
+    "Toy shop": "متجر الألعاب",
+    "Home decor shop": "متجر الديكور",
+    "Crochet shop": "متجر الكروشيه",
+    "Furniture shop": "متجر الأثاث",
+    "Electronics shop": "متجر الإلكترونيات",
+    "Phone shop": "متجر الهواتف",
+    "Computers shop": "متجر الكمبيوتر",
     // 154 The travel kind, as Studio names it (i18n/dashboard/studio.ts kindTravel).
     "Travel: hotels and flights": "سفر: فنادق وطيران",
     Community: "مجتمع",

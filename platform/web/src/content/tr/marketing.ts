@@ -308,6 +308,17 @@ export const TR_MARKETING: MarketingTranslation = {
     "Academy with many teachers": "Çok eğitmenli akademi",
     "Premium academy": "Premium akademi",
     "Flower shop": "Çiçekçi",
+    // 299.2 The shop types' demos on /demo/studio, as the Studio menu names their apps (i18n/messages nav.story*).
+    "Clothes shop": "Giyim mağazası",
+    "Kids' clothes shop": "Çocuk giyim mağazası",
+    "Cosmetics shop": "Kozmetik mağazası",
+    "Toy shop": "Oyuncak mağazası",
+    "Home decor shop": "Ev dekorasyonu mağazası",
+    "Crochet shop": "Tığ işi mağazası",
+    "Furniture shop": "Mobilya mağazası",
+    "Electronics shop": "Elektronik mağazası",
+    "Phone shop": "Telefon mağazası",
+    "Computers shop": "Bilgisayar mağazası",
     // 154 The travel kind, as Studio names it (i18n/dashboard/studio.ts kindTravel).
     "Travel: hotels and flights": "Seyahat: oteller ve uçuşlar",
     Community: "Topluluk",

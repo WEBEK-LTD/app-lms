@@ -150,7 +150,7 @@ describe("55 addresses in each language", () => {
     expect(localePath("ar", "/studio")).toBe("/studio");
     const nav = siteNavFor("tr", messagesFor("tr").nav);
     const studio = nav.find((e) => e.id === "studio");
-    expect(studio?.kind === "group" && studio.items[0]).toMatchObject({ id: "studio", href: "/tr/yallapp-studio", label: "Yallapp Studio", description: "Uygulamanı özgürce tasarla" });
+    expect(studio?.kind === "group" && studio.items[0]).toMatchObject({ id: "studio", href: "/tr/yallapp-studio", label: "Yallapp Studio", description: "Uygulamanızı özgürce tasarlayın" });
     expect(studio?.kind === "group" && studio.items[1]).toMatchObject({ id: "story-school", href: "/tr/yallapp-studio/school", label: "Okul uygulaması", heading: "Studio'da yapılan uygulamalar" });
   });
 

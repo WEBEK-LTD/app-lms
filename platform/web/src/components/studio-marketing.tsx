@@ -1,4 +1,5 @@
 import { AccountLink } from "./account-link";
+import { brandCaps } from "./brand-caps";
 import { StoreMarks, WhatsAppMark } from "./brand-marks";
 import { Icon } from "./icon";
 import type { IconName } from "./icon-names";
@@ -245,7 +246,7 @@ export function StudioPlanBasics({ lang, headingLevel = 3 }: { lang: Lang; headi
         <div className="flex min-w-0 flex-col gap-5 lg:pe-10">
           <span className="flex items-center gap-2 self-start rounded-full bg-ember px-3 py-1 text-[12px] font-bold tracking-[0.5px] text-white uppercase">
             <Icon name="verified" size={16} />
-            {m.studio}
+            {brandCaps(lang, m.studio)}
           </span>
           <Heading className="m-0 text-[22px] leading-tight font-extrabold tracking-[-0.3px] sm:text-[26px]">{m.everyPlan}</Heading>
           <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">

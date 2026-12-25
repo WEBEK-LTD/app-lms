@@ -7,6 +7,7 @@ import { activeEntry, SITE_NAV, type SiteGroup, type SiteLink, type SiteNavEntry
 import { DEFAULT_LANG, type Lang } from "@/i18n/config";
 import { localePath } from "@/i18n/paths";
 import { LogoLink } from "./brand";
+import { brandCaps } from "./brand-caps";
 import { Icon } from "./icon";
 import { LanguageList, LanguageMenu, type LanguageLabels } from "./language-switcher";
 import { ThemeSwitch } from "./theme-switch";
@@ -84,7 +85,7 @@ function moveFocus(event: ReactKeyboardEvent, root: HTMLElement | null) {
   links[next]!.focus();
 }
 
-const topLink = "flex h-10 items-center gap-1 rounded-lg px-2 text-[15px] font-semibold whitespace-nowrap no-underline min-[1400px]:px-3";
+const topLink = "flex h-10 items-center gap-1 rounded-lg px-1.5 text-[15px] font-semibold whitespace-nowrap no-underline xl:px-2";
 
 /** The ember line under the page or section the visitor is on. */
 function Marked({ on, children }: { on: boolean; children: React.ReactNode }) {
@@ -347,7 +348,7 @@ function MobileMenu({ current, lang, nav, labels, languages, account }: NavProps
                       id={`site-menu-${entry.id}`}
                       className={`flex items-center gap-2 px-3 text-xs font-bold tracking-[1px] uppercase ${marked === entry.id ? "text-accent" : "text-muted"}`}
                     >
-                      {entry.label}
+                      <span>{brandCaps(lang, entry.label)}</span>
                       {entry.badge ? <NewBadge>{entry.badge}</NewBadge> : null}
                     </span>
                     <ul aria-labelledby={`site-menu-${entry.id}`} className="m-0 grid list-none gap-0.5 p-0 sm:grid-cols-2">

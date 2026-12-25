@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import "./app-builder.css";
+import { brandCaps } from "@/components/brand-caps";
 import { BrandChip, StoreMark, StoreMarks } from "@/components/brand-marks";
 import { PhoneFrame } from "@/components/device-frame";
 import { Icon } from "@/components/icon";
@@ -453,7 +454,7 @@ export async function LifetimePage({ lang }: { lang: Lang }) {
           <div className="flex flex-col gap-10" data-lifetime-prices="">
             {groups.map((g) => (
               <div key={g.product} className="ab-rise flex flex-col gap-4" data-lifetime-product={g.product}>
-                <h3 className="m-0 text-xs font-bold tracking-[0.8px] text-muted uppercase">{g.name}</h3>
+                <h3 className="m-0 text-xs font-bold tracking-[0.8px] text-muted uppercase">{brandCaps(lang, g.name)}</h3>
                 <ul className="m-0 grid list-none gap-4 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))]">
                   {g.plans.map((p) => (
                     <li key={p.id} className={`flex flex-col gap-5 rounded-[24px] p-6 transition-transform hover:-translate-y-1 ${g.product === "studio" ? "ab-night" : "border border-line bg-white"}`} data-lifetime-plan={p.id}>

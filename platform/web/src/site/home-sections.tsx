@@ -5,6 +5,7 @@ import { plansForSale } from "@/lib/plans";
 import { StudioPlansBand } from "./studio-plans-band";
 import { BrowserFrame, DASHBOARD_PATHS, DeviceFrame } from "@/components/device-frame";
 import { Icon } from "@/components/icon";
+import { brandCaps } from "@/components/brand-caps";
 import { StoreMarks, WhatsAppMark, WorksWithStrip } from "@/components/brand-marks";
 import { Chip, Comparison, ContactBand, FeatureIcon, MoreLink, Section, SectionTitle } from "@/components/marketing";
 import { CurrencyNote, PlanCards } from "@/components/plan-cards";
@@ -275,7 +276,7 @@ export function HomeSolutions(props: HomeSectionProps) {
           >
             <span className="flex items-center gap-2 self-start rounded-full bg-ember px-2.5 py-0.5 text-[11px] font-bold tracking-[0.5px] text-midnight uppercase">
               <Icon name="dashboard_customize" size={14} />
-              Studio
+              {brandCaps(lang, "Studio")}
             </span>
             <span className="flex flex-col gap-1.5">
               <span className="text-xl font-bold">{k.name}</span>
@@ -300,7 +301,7 @@ export function HomeSolutions(props: HomeSectionProps) {
           >
             <span className="flex items-center gap-2 self-start rounded-full bg-ember px-2.5 py-0.5 text-[11px] font-bold tracking-[0.5px] text-midnight uppercase">
               <Icon name="dashboard_customize" size={14} />
-              Studio
+              {brandCaps(lang, "Studio")}
             </span>
             <span className="flex flex-col gap-1.5">
               <span className="text-xl font-bold">{k.name}</span>
@@ -343,7 +344,7 @@ export function HomeStudio({ lang, w }: HomeSectionProps) {
         <div className="flex min-w-0 flex-[1_1_400px] flex-col gap-5">
           <span className="flex items-center gap-2 self-start rounded-full bg-ember px-3 py-1 text-[12px] font-bold tracking-[0.5px] text-white uppercase">
             <Icon name="dashboard_customize" size={16} />
-            {w("badge")}
+            {brandCaps(lang, w("badge"))}
           </span>
           <h2 id="studio-title" className="m-0 text-[30px] leading-[1.1] font-extrabold tracking-[-0.8px] text-balance sm:text-[40px] sm:tracking-[-1px]">
             {w("title")}

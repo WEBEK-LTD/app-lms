@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cache, type ReactNode } from "react";
 import { AccountLink } from "@/components/account-link";
+import { brandCaps } from "@/components/brand-caps";
 import { DashboardI18n } from "@/components/dashboard-i18n";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
@@ -190,7 +191,7 @@ export async function TemplatesHero(props: PageSectionProps) {
       </div>
       <div className="mk-in relative z-[3] grid items-center gap-10 lg:grid-cols-[1fr_460px]">
         <div className="flex flex-col gap-6">
-          <span className="mk-eyebrow">{w("eyebrow")}</span>
+          <span className="mk-eyebrow">{brandCaps(lang, w("eyebrow"))}</span>
           <h1 id="h-templates" className="mk-display mk-gradtext m-0 text-[44px] md:text-[76px]">
             {filtering ? w("eyebrow") : w("title")}
           </h1>
