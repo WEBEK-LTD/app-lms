@@ -7,9 +7,9 @@ import { CheckList, Comparison, MoreLink, Section, SectionTitle } from "@/compon
 import { getSiteContent } from "@/lib/content/get";
 import { capitalise } from "@/lib/seo-bot/text";
 import { STUDIO_SOLUTIONS } from "@/lib/marketing";
-import { allSolutionsFor, comparisonFor, screenAltFor, solutionFor, solutionsFor } from "@/lib/marketing-lang";
+import { allSolutionsFor, comparisonFor, screenAltFor, solutionFor, solutionsFor, studioOnlyText } from "@/lib/marketing-lang";
 import { fillItem } from "@/lib/site-editor/templates";
-import { messagesFor, type Lang } from "@/i18n";
+import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { storyCopyFor } from "@/content/stories";
 import { storyOfSolution } from "@/site/story/links";
@@ -68,13 +68,10 @@ export function SolutionsKinds({ lang, w, v }: PageSectionProps) {
   ));
 }
 
-/** 266 Yallapp Studio's kinds, each with its own page (the car showroom's newest), after the app editor's. */
+/** 266 Yallapp Studio's kinds, each with its own page, after the app editor's; 299.7 and Studio's own page. */
 export function SolutionsStudio({ lang, w }: PageSectionProps) {
-  // 266 Studio's kinds, the car showroom first.
   const classic = new Set(solutionsFor(lang).map((s) => s.id));
-  const studioKinds = allSolutionsFor(lang)
-    .filter((s) => !classic.has(s.id))
-    .sort((a, b) => Number(b.id === "car-showroom") - Number(a.id === "car-showroom"));
+  const studioKinds = allSolutionsFor(lang).filter((s) => !classic.has(s.id));
   return (
     <Section id="studio-kinds">
       <SectionTitle title={w("title")} text={w("text")} />
@@ -83,7 +80,7 @@ export function SolutionsStudio({ lang, w }: PageSectionProps) {
           <li key={s.id}>
             <Link
               href={localePath(lang, `/solutions/${s.id}`)}
-              className={`flex h-12 items-center gap-2.5 rounded-xl border px-4 text-[15px] font-bold no-underline ${s.id === "car-showroom" ? "border-midnight bg-midnight text-white hover:bg-ink-3 hover:text-white" : "border-line bg-white text-midnight hover:border-midnight hover:text-midnight"}`}
+              className="flex h-12 items-center gap-2.5 rounded-xl border border-line bg-white px-4 text-[15px] font-bold text-midnight no-underline hover:border-midnight hover:text-midnight"
             >
               <Icon name={s.icon} size={20} />
               {s.name}
@@ -91,6 +88,7 @@ export function SolutionsStudio({ lang, w }: PageSectionProps) {
           </li>
         ))}
       </ul>
+      <MoreLink href={localePath(lang, "/yallapp-studio")}>{messagesFor(lang).solutions.studioButton}</MoreLink>
     </Section>
   );
 }
@@ -468,7 +466,7 @@ export async function solutionsWords(lang: Lang): Promise<Record<string, Record<
   return {
     solutionsTitle: titleWords(text),
     solutionsKinds: { contentFrom: m.solutions.contentFrom, more: m.common.moreAbout },
-    solutionsStudio: { title: m.solutions.studioKindsTitle, text: m.solutions.studioKindsText },
+    solutionsStudio: { title: m.solutions.studioKindsTitle, text: formatMessage(lang, m.solutions.studioKindsText, { kinds: studioOnlyText(lang) }) },
     solutionsEvery: { title: m.solutions.everyTitle, text: m.solutions.everyText },
   };
 }

@@ -145,7 +145,7 @@ test("the landing page has the plans, the steps and the full footer", async ({ p
   await expect(strip).not.toContainText(/partner/i);
   await expect(strip).toContainText("are trademarks of their owners and don't mean they endorse Yallapp");
   const stores = strip.getByRole("list", { name: "App stores, payments and messaging" });
-  for (const name of [...storeNames, "WhatsApp", "Firebase", "iyzico", "Kashier", "Fawaterk"]) await expect(stores.getByRole("img", { name, exact: true })).toHaveCount(1);
+  for (const name of [...storeNames, "WhatsApp", "Firebase", "iyzico", "Kashier", "Fawaterk", "Stripe", "PayPal"]) await expect(stores.getByRole("img", { name, exact: true })).toHaveCount(1);
   await expect(stores.getByRole("img", { name: "Xiaomi GetApps" })).toHaveCount(1);
   const platforms = strip.getByRole("list", { name: "Websites and platforms" });
   for (const name of ["WordPress", "WooCommerce", "Shopify", "Wix", "Salla", "Zid", "Tutor LMS", "SimplyBook.me"]) await expect(platforms.getByRole("img", { name, exact: true })).toHaveCount(1);

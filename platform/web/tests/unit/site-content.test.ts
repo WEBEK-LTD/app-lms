@@ -225,8 +225,12 @@ describe("website content pages", () => {
       errors: { title: "Enter the title.", body: "HTML isn't allowed. Use Markdown for bold text and links." },
     });
     expect(readContentForm(privacy, { title: "T", updated: "x", body: "Hello {{name}}" })).toMatchObject({ ok: false, errors: { body: "{{name}} isn't a value this page can show." } });
-    // Contact values are for the legal pages only.
+    // Contact values are for the legal pages and (299.7) the FAQ's answers only.
     expect(readContentForm(contentPage("home")!, { ...contentPage("home")!.defaults, title: "{{contact_email}}" })).toMatchObject({ ok: false });
+    const faq = (fields: Record<string, string>) => readContentForm(contentPage("faq")!, { ...contentPage("faq")!.defaults, ...fields });
+    expect(faq({ entries: "## Help\n\n### How?\n\n[{{contact_whatsapp}}]({{contact_whatsapp_url}})" }).ok).toBe(true);
+    expect(faq({ entries: "## Help\n\n### How?\n\nHello {{name}}" })).toMatchObject({ ok: false, errors: { entries: "{{name}} isn't a value this page can show." } });
+    expect(faq({ intro: "Write to {{contact_email}}" })).toMatchObject({ ok: false, errors: { intro: "{{contact_email}} isn't a value this page can show." } });
     expect(readContentForm(contentPage("faq")!, { ...contentPage("faq")!.defaults, entries: "Just text" })).toMatchObject({
       ok: false,
       errors: { entries: "Add at least one ## group with a ### question." },

@@ -375,7 +375,7 @@ export const tr: Messages = {
     everyText: "Ne oluşturursanız oluşturun, bunlar da birlikte gelir.",
     // 266 The /solutions page's Studio kinds.
     studioKindsTitle: "Yallapp Studio'da yapılanlar",
-    studioKindsText: "Bu uygulama türleri Yallapp Studio projeleridir, her birinin kendi sayfası var. Otomobil galerisi yeni: satılık araçlar, uygulamada ödenen kiralama ve test sürüşleri.",
+    studioKindsText: "Bu uygulama türlerini yalnızca Yallapp Studio yapar: {kinds}. Daha fazlası aşağıdaki sayfalarda.",
     great: "Harika bir {app} nasıl olur",
     inTheApp: "Uygulamada",
     forYou: "Sizin için",
@@ -440,7 +440,8 @@ export const tr: Messages = {
     eyebrow: "Ödemeden önce deneyin",
     title: "Telefonunuzda gerçek bir uygulama deneyin",
     intro:
-      "Yaptığımız her uygulama türü için bir tane olmak üzere on demo uygulama: bir akademi, bir mağaza, bir kafe, bir randevu uygulaması, bir klinik, bir spor salonu, bir emlak uygulaması, bir haber uygulaması, bir etkinlik uygulaması ve bir yardım kuruluşu. Örnek içerikli gerçek uygulamalardır ve sizin uygulamanız nasıl çalışacaksa öyle çalışırlar.",
+      "Örnek içerikli gerçek uygulamalar; sizin uygulamanız nasıl çalışacaksa öyle çalışırlar. Android telefonunuza birini buradan kurun. iPhone için WhatsApp'tan bizden isteyin, TestFlight üzerinden gelir. Yallapp Studio'da {studio} demo uygulama daha var.",
+    studioLink: "Studio'nun demo uygulamalarını görün",
     unavailable: "Bu indirme henüz hazır değil. Lütfen kısa süre sonra tekrar deneyin ya da WhatsApp'tan bize yazın.",
     signInTitle: "Nasıl giriş yapılır",
     signInText: "Demo uygulamalar telefonunuza kod göndermez. Uygulama numaranızı istediğinde aşağıdaki demo numarasını ve kodu kullanın. Ülke kodu zaten girilidir.",
@@ -846,7 +847,7 @@ export const tr: Messages = {
     studioText: "Yallapp Courier ile teslimat şirketleri, yemek teslimatı, yolcu taşıma ve taksi, çok öğretmenli akademiler, okullar ve üniversiteler için uygulamalar.",
     featuresAlt: "Yallapp özellikleri",
     featuresTitle: "Uygulamanızın ihtiyacı olan her şey.",
-    featuresText: "Markanız ve sayfalarınız, üç dil, kodla giriş, bildirimler, kartla ödeme, kurye ve sürücüler için canlı harita ve okullar için araçlar.",
+    featuresText: "Markanız ve sayfalarınız, müşterilerinizin dilleri, kodla giriş, bildirimler, kartla ödeme, kurye ve sürücüler için canlı harita ve okullar için araçlar.",
     faqAlt: "Yallapp SSS",
     faqTitle: "Sorular ve yanıtlar.",
     faqText: "Başlarken, içerik kaynakları, beş uygulama mağazası, bildirimler, ödemeler, diller, paketler, Yallapp Studio ve Yallapp Courier.",
@@ -941,7 +942,7 @@ export const tr: Messages = {
     solutionsTitle: "Her işletme türü için uygulama çözümleri",
     solutionsDescription: "Yallapp uygulama oluşturucu: akademi, mağaza, restoran, klinik, spor salonu, emlak, haber, etkinlik ve yardım kuruluşları için markalı uygulamalar.",
     featuresTitle: "Uygulama oluşturucu özellikleri: sayfalar, ödeme, bildirim",
-    featuresDescription: "Yallapp mobil uygulama oluşturucu özellikleri: markanız, sayfa düzenleyici, üç dil, kodla giriş, bildirimler, kartla ödeme ve canlı harita.",
+    featuresDescription: "Yallapp mobil uygulama oluşturucu özellikleri: markanız, sayfa düzenleyici, 80'den fazla dil, kodla giriş, bildirimler, kartla ödeme ve canlı harita.",
     integrationsTitle: "Entegrasyonlar: WordPress, Shopify, Wix ve dahası",
     integrationsDescription:
       "Tutor LMS, LearnPress, LifterLMS, MasterStudy, Sensei, Masteriyo, LearnDash, WooCommerce, Amelia, BookingPress ve LatePoint ile WordPress; Shopify, ikas, Ticimax, IdeaSoft, Wix, Salla, Zid, Teachable, Thinkific, SimplyBook.me; kendi API'niz; ya da web sitesi olmadan.",

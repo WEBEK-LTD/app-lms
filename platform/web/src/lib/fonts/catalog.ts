@@ -35,6 +35,8 @@ const BY_NAME = new Map(FAMILIES.map((f) => [f.family.toLowerCase(), f]));
 const BY_DIR = new Map(FAMILIES.map((f) => [f.dir, f]));
 
 export const FREE_FONT_COUNT = FAMILIES.length;
+/** 299.7 Those that draw Arabic. */
+export const ARABIC_FONT_COUNT = FAMILIES.filter((f) => f.arabic).length;
 
 /** The family by its exact name, any case. */
 export function freeFont(family: string | null | undefined): FreeFont | null {

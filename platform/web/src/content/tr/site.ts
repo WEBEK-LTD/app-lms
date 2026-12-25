@@ -136,7 +136,7 @@ export const TR_SITE: SiteContentTranslation = {
   features: {
     eyebrow: "Özellikler",
     title: "Uygulamanızın ihtiyacı olan her şey, hazır",
-    intro: "Markanız ve sayfalarınız, üç dil, kodla giriş, anlık bildirimler, ödemeler ve yayın. Android ve iOS için tek uygulama; yeni sürüm olmadan panelinizden değişir.",
+    intro: "Markanız ve sayfalarınız, müşterilerinizin dilleri, kodla giriş, anlık bildirimler, ödemeler ve yayın. Android ve iOS için tek uygulama; yeni sürüm olmadan panelinizden değişir.",
   },
   integrations: {
     eyebrow: "Entegrasyonlar",

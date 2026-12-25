@@ -1,9 +1,11 @@
 import type { IconName } from "@/components/icon-names";
 import { demoSlugOfKind, KINDS, kindById, publicKindName } from "./app/kinds";
+import { LEGAL_COMPANY } from "./company";
 import { ALL_STORES_TEXT, MORE_ANDROID_STORES_TEXT, PUBLISHED_STORES_TEXT } from "./stores";
+import { STUDIO_ONLY_KINDS } from "./studio/section";
 
 /** "a, b and c" (or "a, b or c"). */
-function listText(items: string[], last = "and"): string {
+export function listText(items: string[], last = "and"): string {
   return items.length > 1 ? `${items.slice(0, -1).join(", ")} ${last} ${items[items.length - 1]}` : (items[0] ?? "");
 }
 
@@ -734,7 +736,7 @@ const SOLUTION_COPY: SolutionCopy[] = [
       {
         icon: "payments",
         title: "Selling courses the right way",
-        text: "Free courses: one tap to enroll on Android and iOS. Paid courses are bought on Android; the iOS app shows no purchase buttons, as Apple's rules require.",
+        text: "Free courses: one tap to enroll on Android and iOS. Turn on in-app purchases (Growth and up) and people buy your paid courses through Google Play and the App Store. Without them, paid courses are bought on Android and the iOS app shows no purchase buttons, as Apple's rules require.",
       },
     ],
     inTheApp: [
@@ -1962,7 +1964,7 @@ export const INTEGRATION_GROUPS: IntegrationGroup[] = [
       {
         name: "WooCommerce",
         types: ["Store", "Academy"],
-        text: "Products, categories, reviews, cart pricing and checkout, with delivery dates and gift messages. Also the checkout for paid courses. With plugin 0.4.44, same-day delivery times, the gift checkout, a flash sale and gift add-ons.",
+        text: "Products, categories, reviews, cart pricing and checkout, with delivery dates, same-day delivery times, a gift checkout with messages and add-ons, and a flash sale. Also the checkout for paid courses.",
         docs: "/docs/wordpress-plugin",
       },
       { name: "Amelia", types: ["Bookings"], text: "Services, staff, free times and appointments.", docs: "/docs/wordpress-plugin" },
@@ -2053,10 +2055,12 @@ export const INTEGRATION_GROUPS: IntegrationGroup[] = [
       { name: "Samsung Galaxy Store", types: ["Academy", "Store", "Bookings", "Real estate", "News & blog", "Events & tickets", "Charity & donations"], text: "Your Android app on every Samsung Galaxy phone, under your own seller account.", docs: "/docs/galaxy-store" },
       { name: "Huawei AppGallery", types: ["Academy", "Store", "Bookings", "Real estate", "News & blog", "Events & tickets", "Charity & donations"], text: "Your Android app for Huawei phones, with push notifications through Huawei Push Kit.", docs: "/docs/huawei-appgallery" },
       { name: "Xiaomi GetApps", types: ["Academy", "Store", "Bookings", "Real estate", "News & blog", "Events & tickets", "Charity & donations"], text: "Your Android app on Xiaomi, Redmi and POCO phones, under your own developer account.", docs: "/docs/xiaomi-getapps" },
-      { name: "Firebase", types: ["Academy", "Store", "Bookings", "Real estate", "News & blog", "Events & tickets", "Charity & donations"], text: "Push notifications through your own Firebase project. Free for this use.", docs: "/docs/push-notifications" },
+      { name: "Firebase", types: ["Academy", "Store", "Bookings", "Real estate", "News & blog", "Events & tickets", "Charity & donations"], text: "Push notifications through your own Firebase project, free for this use. Or let Yallapp set them up, with no project to create. Apps on your own API need their own project.", docs: "/docs/push-notifications" },
       { name: "iyzico", types: ["Store", "Academy", "Events & tickets", "Charity & donations"], text: "Card payments in apps without a website, into your own iyzico merchant account.", docs: "/docs/card-payments" },
       { name: "Kashier", types: ["Store", "Academy", "Events & tickets", "Charity & donations"], text: "Card payments in Egyptian pounds in apps without a website, into your own Kashier account.", docs: "/docs/card-payments" },
       { name: "Fawaterk", types: ["Store", "Academy", "Events & tickets", "Charity & donations"], text: "Card payments in Egyptian pounds in apps without a website, into your own Fawaterk account.", docs: "/docs/card-payments" },
+      { name: "Stripe", types: ["Store", "Academy", "Events & tickets", "Charity & donations"], text: "Card payments, Apple Pay and Google Pay in apps without a website, into your own Stripe account.", docs: "/docs/card-payments" },
+      { name: "PayPal", types: ["Store", "Academy", "Events & tickets", "Charity & donations"], text: "Payments with PayPal in apps without a website, into your own PayPal account.", docs: "/docs/card-payments" },
     ],
   },
 ];
@@ -2103,7 +2107,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         text: "Classic, Bold and Minimal, each with its own layout and default font.",
         details: [
           "Your app icon, logo, primary color and splash screen color",
-          "Six fonts to choose from",
+          "{fonts} free fonts, {arabicFonts} of them with Arabic letters, or your own font",
           "Sharp, soft or round corners, and flat, outlined or elevated cards",
           "A secondary color for highlights and progress",
         ],
@@ -2137,7 +2141,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         title: "Drag-and-drop pages",
         text: "Stack blocks, drag them into order and see a live preview.",
         details: [
-          "11 blocks: banner, text, image, video, button, list, categories, search box, continue learning, web page and space",
+          "{blocks} blocks: banners, lists, sliders, cards, gallery, video, map, opening hours, team, reviews, questions, countdown, form, continue learning for academies and more",
           "Lists filled with your own courses, products, services, posts or listings",
           "Show a block to everyone, or only to signed-in or signed-out people",
           "Your bottom tabs: labels, icons and what each one opens",
@@ -2153,16 +2157,16 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
   },
   {
     id: "languages",
-    title: "Three languages, including right to left",
-    text: "Every app speaks English. Turn on Arabic and Turkish, and translate your own texts for each.",
+    title: "{languages} languages, including right to left",
+    text: "English, Arabic and Turkish come translated. Add others, such as French or Urdu, and translate them yourself. Your plan sets how many your app can have.",
     screens: ["academy-home-ar", "realestate-search-ar", "academy-home-dark"],
     features: [
       {
         icon: "language",
-        title: "English, Arabic and Turkish",
-        text: "People pick their language in the app's settings. Arabic shows right to left.",
+        title: "In your customers' language",
+        text: "People pick their language in the app's settings. Arabic, Persian, Hebrew and Urdu show right to left.",
         details: [
-          "The app's own buttons and messages in all three languages",
+          "Buttons and messages ready in English, Arabic and Turkish; any other language starts in English until you translate it",
           "Your page texts translated per language, falling back to your default",
           "Choose the default language and which ones people can pick",
         ],
@@ -2171,15 +2175,16 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
   },
   {
     id: "sign-in",
-    title: "Sign-in with a code, not a password",
-    text: "People sign in with their phone number and a one-time code. Nothing to remember, nothing to reset.",
+    title: "Sign-in, notifications and chat",
+    text: "People sign in with their phone number or email address and a one-time code. Nothing to remember, nothing to reset.",
     screens: [],
     features: [
       {
         icon: "lock",
         title: "One-time codes",
-        text: "We send the code on WhatsApp through waabek.com, with your app's name, also for WordPress sites. No SMS gateway or extra plugin to set up; a WordPress site can use Digits instead.",
+        text: "We send the code on WhatsApp through waabek.com, or by email, with your app's name, also for WordPress sites. No SMS gateway or extra plugin to set up; a WordPress site can use Digits instead.",
         details: [
+          "Phone, email or both, as you choose (apps connected to a shop or booking platform sign in by phone)",
           "Sign-up from the app, with the details you ask for",
           "A limit on devices per person, set by you",
           "A review phone number and fixed code for Apple and Google reviewers",
@@ -2189,7 +2194,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         icon: "notifications",
         title: "Push notifications",
-        text: "Reach people's phones through your own Firebase project, and keep every message in the app's inbox.",
+        text: "Reach people's phones, and keep every message in the app's inbox. Yallapp sets them up for you, or you use your own Firebase project.",
         details: [
           "Send to everyone from the dashboard (apps connected to a platform, or without a website)",
           "Automatic messages from WordPress for new lessons, announcements and answers",
@@ -2197,20 +2202,45 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
           "People choose which notifications they get",
         ],
       },
+      {
+        icon: "chat",
+        title: "Chat with your customers",
+        text: "On the Pro and Business plans and every Studio plan, people write to you in the app and you answer from the dashboard or from Yallapp Business.",
+        details: [
+          "One conversation with your business for each person",
+          "A group for each course in academies, if you turn it on",
+          "Text, photos, videos, voice messages and documents",
+          "Reports, and stopping someone from sending",
+        ],
+      },
+      {
+        icon: "download_for_offline",
+        title: "Works offline",
+        text: "From the Growth plan up, the app shows what people last saw, even without a connection.",
+        details: ["Lesson videos from your Media library, downloaded to watch offline", "On by itself with the plan; lesson downloads can be turned off"],
+      },
+      {
+        icon: "monitoring",
+        title: "Statistics",
+        text: "On every plan, see how people use your app: installs, active users, what they open and what they buy.",
+        details: ["Each number beside the period before", "A CSV file for your spreadsheet", "A weekly summary by email", "No other company's analytics tools in your app"],
+      },
     ],
   },
   {
     id: "commerce",
     title: "Selling that follows the store rules",
-    text: "Sell on your own checkout, or by card without a website. Purchase buttons follow Apple's and Google's rules automatically.",
+    text: "Sell on your own checkout, or without a website by card, bank transfer or your own method. Purchase buttons follow Apple's and Google's rules automatically.",
     screens: ["store-cart", "store-product"],
     features: [
       {
         icon: "payments",
         title: "Card payments with iyzico, Kashier, Fawaterk, Stripe or PayPal",
-        text: "Shops and academies without a website take card payments on a secure iyzico, Kashier, Fawaterk, Stripe or PayPal page, into their own merchant account.",
+        text: "From the Growth plan up, shops and academies without a website take card payments on a secure iyzico, Kashier, Fawaterk, Stripe or PayPal page, into their own merchant account.",
         details: [
           "Your own iyzico, Kashier, Fawaterk, Stripe or PayPal keys, with test keys for trying it out",
+          "Apple Pay and Google Pay with your own Stripe account",
+          "Bank transfer, or your own method like cash on delivery",
           "Customers pay straight into your own payment account",
           "Orders in the dashboard, with an email for each paid order",
           "A shareable web page for every product",
@@ -2219,9 +2249,9 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         icon: "phone_iphone",
         title: "iOS rules built in",
-        text: "The iPhone app never shows purchase buttons for paid courses or digital products, so App Store review goes smoothly.",
+        text: "Sell courses and memberships on iPhone through Apple's in-app purchase (Growth and up). Without it, the iPhone app shows no purchase buttons for digital content, as Apple asks.",
         details: [
-          "Paid courses are bought on Android",
+          "Without in-app purchases, paid courses are bought on Android",
           "Physical products sell on Android and iOS",
           "Free courses: enroll in one tap on both",
         ],
@@ -2237,12 +2267,18 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
           "Gift add-ons offered as “Add a little more”, and codes shown in the app",
         ],
       },
+      {
+        icon: "redeem",
+        title: "Loyalty points",
+        text: "From the Growth plan up, customers of a shop without a website earn points on their orders and use them on the next ones.",
+        details: ["You set how much to spend for a point, and what a point is worth", "Each customer sees their points in the app"],
+      },
     ],
   },
   {
     id: "builds",
     title: "Builds, signing and publishing",
-    text: `We build, sign and package your apps for ${ALL_STORES_TEXT}. Download them and follow our guides, or let us publish them for you.`,
+    text: `We build, sign and package your apps for ${ALL_STORES_TEXT}. Download them and follow our guides, or let us publish them for you on ${PUBLISHED_STORES_TEXT}.`,
     screens: ["dashboard-builds"],
     features: [
       {
@@ -2383,13 +2419,13 @@ export const COMPARISON: { icon: IconName; topic: string; typical: string; yalla
     icon: "lock",
     topic: "Sign-in",
     typical: "Email and password",
-    yallapp: "Phone number and a one-time code, with device limits and a review number for the stores",
+    yallapp: "Phone number or email and a one-time code, with device limits and a review number for the stores",
   },
   {
     icon: "shield",
     topic: "Store rules",
     typical: "Left to you to get right",
-    yallapp: "No purchase buttons for digital content on iOS, account deletion in the app, review access built in",
+    yallapp: "No purchase buttons for digital content on iOS unless you turn on in-app purchases, account deletion in the app, review access built in",
   },
   {
     icon: "payments",
@@ -2414,10 +2450,10 @@ export interface Step {
 export const STEPS: Step[] = [
   {
     title: "Create your account",
-    short: "Sign up in a minute and pick a plan.",
+    short: "Sign up in a minute; choose a plan when you're ready.",
     icon: "account_circle",
-    text: "Sign up in a minute. Pay your plan by card or arrange it with our team on WhatsApp, and we activate your account.",
-    details: ["Sign up on yallapp.com.tr, with or without a website", "Choose Starter, Growth, Pro or Business for each app", "Pay by card, or talk to us on WhatsApp"],
+    text: "Sign up in a minute: your account opens at once. Design and try your app first, and choose a plan when you're ready to build it.",
+    details: ["Sign up on yallapp.com.tr, with or without a website", "A plan for each app: Starter, Growth, Pro or Business, or a Studio plan for a Studio project", "Pay by card, or talk to us on WhatsApp"],
   },
   {
     title: "Connect your content",
@@ -2435,22 +2471,22 @@ export const STEPS: Step[] = [
     short: "Your logo, colors, pages and languages.",
     icon: "palette",
     text: "Upload your icon and logo, pick your colors and template, then build your pages and turn on languages.",
-    details: ["App name, icon, logo and colors", "Pages, tabs and look in the editor", "English, Arabic and Turkish"],
+    details: ["App name, icon, logo and colors", "Pages, tabs and look in the editor", "English, Arabic, Turkish and other languages you translate"],
   },
   {
     title: "Add your store details",
     short: "Store texts, screenshots and notifications.",
     icon: "storefront",
-    text: "Package name, bundle ID, store texts and screenshots. Add Firebase for push notifications whenever you're ready.",
-    details: ["Store title and descriptions", "Phone and iPhone screenshots", "Firebase files for push notifications"],
+    text: "Package name, bundle ID, store texts and screenshots. Then push notifications: let Yallapp set them up, or use your own Firebase project.",
+    details: ["Store title and descriptions", "Phone and iPhone screenshots", "Push notifications, set up by Yallapp or with your own Firebase project"],
   },
   {
     title: "Build and publish",
     short: "Download your apps, or we publish them for you.",
     icon: "publish",
-    text: "Your apps build as soon as the setup is complete. Download them and publish with our guides, or let us publish them for you.",
+    text: "Your apps are built once the app has its plan and the setup is complete. Download them and publish with our guides, or let us publish them for you.",
     details: [
-      `Every plan: we publish every new version on ${PUBLISHED_STORES_TEXT} for you`,
+      "Every plan: we publish every new version for you, on Google Play and, with an iOS app, on the App Store",
       `${MORE_ANDROID_STORES_TEXT}: connect your account once and every new version goes there by itself, or download your files and follow the step-by-step guides`,
     ],
   },
@@ -2461,7 +2497,7 @@ export const REQUIREMENTS = [
   "A Google Play developer account (one-time fee to Google)",
   "An Apple Developer Program membership for iOS (yearly fee to Apple)",
   `Seller accounts on ${MORE_ANDROID_STORES_TEXT}, if you want your app there too (free)`,
-  "A free Firebase project, for push notifications",
+  "A free Firebase project for push notifications, unless Yallapp sets them up for you",
   "An iyzico, Kashier, Fawaterk, Stripe or PayPal merchant account, to take card payments without a website (optional)",
 ];
 
@@ -2475,6 +2511,8 @@ export interface FaqGroup {
 
 /** Studio's kinds with their own solutions page (beyond the app editor's), named in the FAQ. */
 const STUDIO_KIND_NAMES = ALL_SOLUTIONS.filter((s) => !SOLUTIONS.some((t) => t.id === s.id)).map((s) => s.name);
+/** 299.7 Every kind only Studio makes, those without a page of their own too. */
+export const STUDIO_ONLY_NAMES = KINDS.filter((kind) => STUDIO_ONLY_KINDS.has(kind.id)).map(publicKindName);
 
 export const FAQ: FaqGroup[] = [
   {
@@ -2482,7 +2520,7 @@ export const FAQ: FaqGroup[] = [
     items: [
       {
         q: "What does Yallapp do?",
-        a: `Yallapp builds branded Android and iOS apps for academies, shops, restaurants, clinics, gyms, real estate offices, news sites, events, charities and more. Your app gets its content from your website, an online platform you already use, your own API, or from the Yallapp dashboard if you have no website. We build the apps, and you publish them under your own name on ${ALL_STORES_TEXT}, or we publish them for you.`,
+        a: `Yallapp builds branded Android and iOS apps for academies, shops, restaurants, clinics, gyms, real estate offices, news sites, events, charities and more. Your app gets its content from your website, an online platform you already use, your own API, or from the Yallapp dashboard if you have no website. We build the apps and publish them for you on ${PUBLISHED_STORES_TEXT}, under your own name; you can put them on ${MORE_ANDROID_STORES_TEXT} too.`,
       },
       {
         q: "Do I need a website?",
@@ -2495,7 +2533,7 @@ export const FAQ: FaqGroup[] = [
       },
       {
         q: "How long until my apps are ready?",
-        a: "Your apps start building as soon as you finish the setup steps in your dashboard. Google's and Apple's reviews usually take a few days after you submit.",
+        a: "Your apps are built once the app has its plan and you've finished the setup steps in your dashboard. Google's and Apple's reviews usually take a few days after you submit.",
       },
       {
         q: "Do I need to know how to code?",
@@ -2517,19 +2555,20 @@ export const FAQ: FaqGroup[] = [
       },
       {
         q: "How are Studio plans different from the regular plans?",
-        a: "They're separate. A Studio project is paid on one of Studio's own plans, and a regular app on a regular plan (Starter, Growth, Pro or Business). Every Studio plan has the Studio editor, push notifications, card payments, chat and loyalty points; the iOS app, publishing for you, delivery and couriers, motion, templates and the number of Studio pages are chosen plan by plan. See [Pricing](/pricing).",
+        a: "They're separate. A Studio project is paid on one of Studio's own plans, and a regular app on a regular plan (Starter, Growth, Pro or Business). Every Studio plan has the Studio editor, push notifications, card payments, chat and loyalty points, and we publish every new version for you. The iOS app, delivery and couriers, motion, templates and the number of Studio pages depend on the plan. See [Pricing](/pricing).",
       },
       {
         q: "Do I still need Studio for a regular app?",
-        a: "No. Regular apps keep their page editor and ready-made designs, and stay in your dashboard. Your Studio projects are kept apart, in Studio, each with its own dashboard.",
+        a: "No. Regular apps keep their page editor and ready-made designs, and stay in your dashboard. Your Studio projects are kept apart, in Studio, each with its own dashboard. See [Regular or Studio?](/compare/regular-vs-studio).",
       },
       {
         q: "Can I see a Studio project before I start?",
-        a: "Yes. The [Studio demo](/demo/studio) shows screens from real Studio projects, drawn by the app itself: a café's home page designed in the editor, in light and dark mode, a delivery company's customer and courier screens, and the editor. The demo apps of regular apps are on the [Demo](/demo) page.",
+        a: "Yes. The [Studio demo](/demo/studio) shows screens from real Studio projects, drawn by the app itself: a café's home page designed in the editor, in light and dark mode, a delivery company's customer and courier screens, and the editor. It also has demo apps to install on an Android phone; the regular apps' are on the [Demo](/demo) page.",
       },
       {
         q: "Which kinds of projects does Studio make?",
-        a: "Every kind of app Yallapp makes, and the project types only Studio offers: delivery companies with their couriers, food delivery from many restaurants, rides and live taxis, academies with many teachers, schools for students, parents and teachers, and universities; a school's or academy's teachers and staff get a staff app of their own in the same bundle. See [Yallapp Studio](/yallapp-studio).",
+        // 299.7 Named from the kinds registry.
+        a: `Every kind of app Yallapp makes, and the kinds only Studio offers: ${listText(STUDIO_ONLY_NAMES)}. A school project can be a university's too, and a school's or academy's teachers and staff get a staff app of their own in the same bundle. See [Yallapp Studio](/yallapp-studio).`,
       },
       {
         q: "What is Yallapp Courier?",
@@ -2576,7 +2615,7 @@ export const FAQ: FaqGroup[] = [
       },
       {
         q: "Can people sign in with their email address?",
-        a: "Yes. On your dashboard's **App sign-in** page, choose phone, email or both. Without a website, we send a code by email in your app's name; on WordPress, people use the email and password of their account on your website. Apps connected to another platform sign in by phone. See [App users and sign-in](/docs/app-users).",
+        a: "Yes. On your dashboard's **App sign-in** page, choose phone, email or both. Without a website, or on Teachable and Thinkific, we send a code by email in your app's name. On WordPress, you choose: a code by email, or the email and password of their account on your website. Apps connected to a shop platform or SimplyBook.me sign in by phone. See [App users and sign-in](/docs/app-users).",
       },
       {
         q: "Can the codes come from my own WhatsApp number?",
@@ -2613,11 +2652,11 @@ export const FAQ: FaqGroup[] = [
       },
       {
         q: "Who publishes the apps?",
-        a: `On every plan we publish your app and every new version on ${PUBLISHED_STORES_TEXT} for you, under your own developer accounts. On ${MORE_ANDROID_STORES_TEXT} you publish yourself: connect your account once and every new version goes there by itself, or download the files and follow our step-by-step guides.`,
+        a: `On every plan we publish your app and every new version for you, under your own developer accounts: on Google Play and, when your plan has the iOS app, on the App Store. On ${MORE_ANDROID_STORES_TEXT} you publish yourself: connect your account once and every new version goes there by itself, or download the files and follow our step-by-step guides.`,
       },
       {
         q: "Will Apple accept my app?",
-        a: "Apps that show real content and follow the rules usually pass. Yallapp handles the common problems for you: no purchase buttons for digital content on iOS, account deletion in the app, and a review phone number with a fixed code so reviewers can sign in. See [If the store rejects your app](/docs/store-rejections).",
+        a: "Apps that show real content and follow the rules usually pass. Yallapp handles the common problems for you: no purchase buttons for digital content on iOS unless you turn on in-app purchases, account deletion in the app, and a review phone number with a fixed code so reviewers can sign in. See [If the store rejects your app](/docs/store-rejections).",
       },
       {
         q: "Do I need a new version for every change?",
@@ -2625,7 +2664,7 @@ export const FAQ: FaqGroup[] = [
       },
       {
         q: "Can I sell paid courses in the iPhone app?",
-        a: "No. Apple's rules don't allow it without Apple's own in-app purchases, so the iOS app shows no purchase buttons for paid courses or digital products. Students buy on Android or on your website and learn on both. Physical products sell on both.",
+        a: "Yes, on every plan but Starter. Turn on [In-app purchases](/docs/in-app-purchases) and people buy your courses and memberships through the App Store and Google Play, which pay you directly and keep their fee (15% to 30%). Without it, the iPhone app shows no buy buttons for paid courses, as Apple's rules require. Physical products sell on both.",
       },
     ],
   },
@@ -2634,11 +2673,11 @@ export const FAQ: FaqGroup[] = [
     items: [
       {
         q: "Are push notifications included?",
-        a: "Yes, on every plan. They're sent through your own Firebase project, which is free for this use.",
+        a: "Yes, on every plan. Choose “Yallapp sets up notifications” on the Publishing step and you need no Firebase project; on WordPress, this needs an up-to-date Yallapp plugin. You can also use your own Firebase project, which is free for this use; apps on your own API need one.",
       },
       {
         q: "What do I need from Firebase?",
-        a: "A Firebase project with an Android app and an iOS app, their two files (google-services.json and GoogleService-Info.plist), a service account key to send messages, and an APNs key from Apple for iPhones. [Push notifications with Firebase](/docs/push-notifications) shows each step.",
+        a: "Nothing, when Yallapp sets up notifications: for iPhones, you only add an APNs key from Apple in your dashboard. With your own Firebase project, you need an Android app and an iOS app in it, their two files (google-services.json and GoogleService-Info.plist), a service account key to send messages, and the APNs key. [Push notifications with Firebase](/docs/push-notifications) shows each step.",
       },
       {
         q: "How do I send a notification?",
@@ -2646,7 +2685,7 @@ export const FAQ: FaqGroup[] = [
       },
       {
         q: "Why don't notifications reach iPhones?",
-        a: "Usually the APNs key is missing from your Firebase project's Cloud Messaging settings. Upload it there and try again.",
+        a: "Usually the APNs key from Apple is missing. When Yallapp sets up notifications, add it in your dashboard; with your own Firebase project, upload it in the project's Cloud Messaging settings. Then try again.",
       },
     ],
   },
@@ -2655,11 +2694,11 @@ export const FAQ: FaqGroup[] = [
     items: [
       {
         q: "How do customers pay?",
-        a: "On your own checkout when your shop runs on WooCommerce, Shopify, ikas, Ticimax, IdeaSoft, Wix, Salla or Zid. Without a website, they pay by card on a secure iyzico, Kashier, Fawaterk, Stripe or PayPal page, into your own merchant account.",
+        a: "On your own checkout when your shop runs on WooCommerce, Shopify, ikas, Ticimax, IdeaSoft, Wix, Salla or Zid. Without a website, they pay by card on a secure iyzico, Kashier, Fawaterk, Stripe or PayPal page, into your own merchant account, or by bank transfer or your own method, like cash on delivery.",
       },
       {
         q: "I don't have a payment account. Can I still sell?",
-        a: "You need one: customers always pay into your own account, never Yallapp's. Open one with iyzico (Türkiye), Kashier or Fawaterk (Egypt), Stripe or PayPal and paste its keys on your Products page. Until then, customers can see your products in the app but can't pay.",
+        a: "Yes, on every plan but Starter. Take bank transfers or your own method, like cash on delivery or a mobile wallet: write your details on your dashboard's Payments page and mark each order as paid when the money arrives. For card payments, open an account with iyzico (Türkiye), Kashier or Fawaterk (Egypt), Stripe or PayPal and paste its keys there.",
       },
       {
         q: "Does Yallapp take a cut of my sales?",
@@ -2676,11 +2715,11 @@ export const FAQ: FaqGroup[] = [
     items: [
       {
         q: "Which languages do the apps support?",
-        a: "English, Arabic and Turkish. English is always on; you turn on the others and choose the default.",
+        a: "More than 80 languages. Yallapp translates the app into English, Arabic and Turkish for you; you add others, such as French or Urdu, and translate them yourself. How many your app can have depends on your plan: see [Pricing](/pricing).",
       },
       {
         q: "Does Arabic show right to left?",
-        a: "Yes. The whole app switches to right to left when someone picks Arabic.",
+        a: "Yes. The whole app switches to right to left when someone picks Arabic. Persian, Hebrew and Urdu do the same.",
       },
       {
         q: "Can I translate my own texts?",
@@ -2693,11 +2732,27 @@ export const FAQ: FaqGroup[] = [
     items: [
       {
         q: "What's the difference between the plans?",
-        a: "Starter is the Android app with ready-made pages for up to 1,000 app users. Growth adds the iOS app, the full page editor, three languages, card payments, offline mode and up to 10,000 app users. Pro adds unlimited app users and we publish for you. Business adds a dedicated account manager. See the [pricing page](/pricing) for the full comparison.",
+        a: "Starter is the Android app. Growth adds the iOS app, card payments, in-app purchases, offline mode, loyalty points, and more app users and languages. Pro adds unlimited app users, every app language, chat with your customers and priority support. Business adds a dedicated account manager. We publish your app for you on every plan. See the [pricing page](/pricing) for the full comparison.",
+      },
+      {
+        q: "Do I get an iPhone app?",
+        a: "Yes, from the Growth plan up. Starter is the Android app only. For a Studio project, the [pricing page](/pricing) says which plans include it.",
       },
       {
         q: "How do I pay?",
-        a: "When a price is shown, in your dashboard: by card through Stripe or with PayPal, in US dollars. You can also arrange payment with our team on WhatsApp. We activate your account as soon as the payment is confirmed.",
+        a: "When a price is shown, in your dashboard: by card through Stripe or with PayPal, in US dollars. You can also arrange payment with our team on WhatsApp. Your plan starts as soon as the payment is confirmed; your account is open from the day you sign up.",
+      },
+      {
+        q: "Who do I pay?",
+        a: `${LEGAL_COMPANY.name}, registered in England and Wales, which runs Yallapp.`,
+      },
+      {
+        q: "Can I pay once?",
+        a: "Yes, for the plans that have a lifetime price: one payment and nothing to renew. See [Lifetime app builder](/lifetime-app-builder).",
+      },
+      {
+        q: "What do I pay besides the plan?",
+        a: "Google's one-time US$25 and Apple's US$99 a year for your developer accounts, your payment provider's fee on card payments, and the stores' 15% to 30% if you turn on in-app purchases. Samsung, Huawei and Xiaomi accounts are free, and Yallapp takes no cut of your sales.",
       },
       {
         q: "Which currency are the prices in?",
@@ -2709,11 +2764,15 @@ export const FAQ: FaqGroup[] = [
       },
       {
         q: "What happens when my plan ends?",
-        a: "A plan paid by card, or monthly or yearly with PayPal, renews on its own each period until you cancel it in your dashboard; once cancelled, it runs to the end of what you paid for. Any other plan you renew from your dashboard: a payment adds its period to the end of your current plan, so no days are lost. If the plan isn't renewed, the license becomes inactive and new builds stop.",
+        a: "A plan paid by card, or monthly or yearly with PayPal, renews on its own each period until you cancel it in your dashboard; once cancelled, it runs to the end of what you paid for. Any other plan you renew from your dashboard: a payment adds its period to the end of your current plan, so no days are lost. If the plan isn't renewed, your app is paused: people who open it see that it's paused and how to reach you, and new builds stop. It comes back when you renew.",
+      },
+      {
+        q: "Can I leave Yallapp and keep my app?",
+        a: "You can stop using Yallapp at any time. Your app is published under your own store accounts, and you keep the files and signing keys already delivered. But without an active plan your app is paused, and the plugin connection and new builds stop. See our [Terms](/terms).",
       },
       {
         q: "Can I upload my own videos and pictures?",
-        a: "Yes. Each plan includes storage for videos, pictures and PDFs on our servers: 2 GB on Starter, 20 GB on Growth, 100 GB on Pro and 500 GB on Business. Your lesson videos then play in your app's own player, with nothing showing where they're hosted, and only for the people who may watch them. Need more room? Buy a storage pack from your dashboard's Media page; it renews with your plan. If a pack ends while your files take more than your storage, nothing is deleted: new uploads wait until you make room or add storage.",
+        a: "Yes. Each plan includes storage for videos, pictures and PDFs on our servers; the [pricing page](/pricing) says how much. Your lesson videos then play in your app's own player, with nothing showing where they're hosted, and only for the people who may watch them. Need more room? Buy a storage pack from your dashboard's Media page. It runs until your plan's current period ends; then renew it with your plan or buy it again. If a pack ends while your files take more than your storage, nothing is deleted: new uploads wait until you make room or add storage.",
       },
       {
         q: "Can I cancel?",
@@ -2751,7 +2810,7 @@ export const FAQ: FaqGroup[] = [
       },
       {
         q: "How are sign-in codes sent?",
-        a: "On WhatsApp through waabek.com, with your app's name: for WordPress sites, apps connected to a platform and apps without a website. A WordPress site can choose Digits and its own gateway instead. With your own API, your own system sends them. Codes are short-lived and limited in attempts.",
+        a: "On WhatsApp through waabek.com, or by email when you choose email sign-in, with your app's name: for WordPress sites, apps connected to a platform and apps without a website. A WordPress site can choose Digits and its own gateway instead. With your own API, your own system sends them. Codes are short-lived and limited in attempts.",
       },
       {
         q: "Can people delete their account?",
@@ -2764,7 +2823,7 @@ export const FAQ: FaqGroup[] = [
     items: [
       {
         q: "How do I get help?",
-        a: "Message us on WhatsApp or email us. Our [documentation](/docs) answers most questions step by step.",
+        a: "Message us on WhatsApp: [{{contact_whatsapp}}]({{contact_whatsapp_url}}) (international), [{{contact_whatsapp_turkiye}}]({{contact_whatsapp_turkiye_url}}) (in Türkiye) or [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (in Egypt). Or email us at [{{contact_email}}](mailto:{{contact_email}}). Our [documentation](/docs) answers most questions step by step.",
       },
       {
         q: "Can you set up WordPress for me?",

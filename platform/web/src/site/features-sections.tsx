@@ -5,8 +5,10 @@ import { Icon } from "@/components/icon";
 import { CheckList, Chip, Comparison, FeatureIcon, MoreLink, Section, SectionTitle } from "@/components/marketing";
 import { integrationMark, TRADEMARK_NOTE } from "@/lib/brands";
 import { getSiteContent } from "@/lib/content/get";
-import { DASHBOARD_SCREENS, type AppScreen, type DashboardScreen } from "@/lib/marketing";
+import { LOCALES } from "@/lib/i18n/locales";
+import { DASHBOARD_SCREENS, type AppScreen, type DashboardScreen, type FeatureGroup } from "@/lib/marketing";
 import { comparisonFor, featureGroupsFor, integrationGroupsFor, requirementsFor, screenAltFor, stepsFor } from "@/lib/marketing-lang";
+import { BLOCK_TYPES } from "@/lib/pages/types";
 import { APP_STORES } from "@/lib/stores";
 import { FEATURE_GROUP_WIDGETS, INTEGRATION_GROUP_WIDGETS } from "@/lib/site-editor/marketing";
 import { formatList, formatMessage, messagesFor, type Lang } from "@/i18n";
@@ -26,6 +28,15 @@ const isDashboard = (screen: AppScreen | DashboardScreen): screen is DashboardSc
 
 /* ===== Features ===== */
 
+/** 299.7 What the groups' texts count. */
+const COUNTS = { blocks: BLOCK_TYPES.length, languages: LOCALES.length };
+
+/** A group with its fonts counted too: a large list, and every page reaches this file, so only a group's own section loads it. */
+async function countedGroup(lang: Lang, id: string): Promise<FeatureGroup | undefined> {
+  const { ARABIC_FONT_COUNT, FREE_FONT_COUNT } = await import("@/lib/fonts/catalog");
+  return featureGroupsFor(lang, { ...COUNTS, fonts: FREE_FONT_COUNT, arabicFonts: ARABIC_FONT_COUNT }).find((g) => g.id === id);
+}
+
 export function FeaturesTitle({ lang, w, v }: PageSectionProps) {
   const alt = screenAltFor(lang);
   return <PageTitleBand w={w} v={v} aside={<DeviceFrame screen="store-product" size="md" alt={alt["store-product"]} priority />} />;
@@ -34,7 +45,7 @@ export function FeaturesTitle({ lang, w, v }: PageSectionProps) {
 /** The feature groups at a glance, each a link to its section. */
 export function FeaturesNav({ lang }: PageSectionProps) {
   const m = messagesFor(lang).features;
-  const groups = featureGroupsFor(lang);
+  const groups = featureGroupsFor(lang, COUNTS);
   return (
     <section aria-label={m.atGlance} className="bg-white">
       <div className="mx-auto max-w-[1160px] px-4 pt-12 sm:px-6">
@@ -67,10 +78,10 @@ export function FeaturesWorksWith({ lang, w }: PageSectionProps) {
 
 /** A feature group's section (lib/marketing.ts FEATURE_GROUPS): its title and text from the editor, its features and screens from the list. */
 function featureGroup(id: string, index: number): PageSection {
-  function FeatureGroupSection(props: PageSectionProps) {
+  async function FeatureGroupSection(props: PageSectionProps) {
     const { lang, w } = props;
     const alt = screenAltFor(lang);
-    const group = featureGroupsFor(lang).find((g) => g.id === id);
+    const group = await countedGroup(lang, id);
     if (!group) return null;
     return (
       <Section id={group.id} tinted={index % 2 === 0}>
@@ -282,7 +293,7 @@ export const FEATURES_SECTION_COMPONENTS: Record<string, PageSection> = {
 export async function featuresWords(lang: Lang): Promise<Record<string, Record<string, string>>> {
   const text = await getSiteContent("features", lang);
   const m = messagesFor(lang);
-  const groups = featureGroupsFor(lang);
+  const groups = featureGroupsFor(lang, COUNTS);
   return {
     featuresTitle: titleWords(text),
     featuresWorksWith: { eyebrow: m.worksWith.eyebrow, title: m.worksWith.title },

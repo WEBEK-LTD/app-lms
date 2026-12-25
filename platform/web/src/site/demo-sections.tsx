@@ -260,8 +260,16 @@ export function DemoAppSection({ type, lang, ready, tinted, secondReady = false,
 /* ===== /demo ===== */
 
 export function DemoTitle({ lang, w, v }: PageSectionProps) {
+  const m = messagesFor(lang).demo;
   const alt = screenAltFor(lang);
-  return <PageTitleBand w={w} v={v} aside={<DeviceFrame screen="academy-home" size="md" alt={alt["academy-home"]} priority />} />;
+  // 299.7 Near the top: what a visitor with an iPhone does, and Studio's demos.
+  const links = (
+    <>
+      <MoreLink href="#iphone">{m.iphoneTitle}</MoreLink>
+      <MoreLink href={localePath(lang, "/demo/studio")}>{m.studioLink}</MoreLink>
+    </>
+  );
+  return <PageTitleBand w={w} v={v} links={links} aside={<DeviceFrame screen="academy-home" size="md" alt={alt["academy-home"]} priority />} />;
 }
 
 /** The note after a download that isn't there (`?download=unavailable`), and how to sign in. */
@@ -282,10 +290,11 @@ export const DemoSignInSection = signIn;
 
 const appWords = (w: PageSectionProps["w"]): DemoAppWords => ({ whatToTry: w("whatToTry"), download: w("download"), scan: w("scan"), install: w("install"), comingSoon: w("comingSoon"), onItsWay: w("onItsWay") });
 
-/** The regular apps' demos, each with its download (Admin › Demo apps). */
+/** The regular apps' demos, each with its download (Admin › Demo apps); 299.7 those that can be downloaded first. */
 export async function DemoApps({ lang, w }: PageSectionProps) {
   const ready = await downloads();
-  return DEMO_TYPES.map((type, index) => <DemoAppSection key={type} type={type} lang={lang} ready={ready[type] ?? false} tinted={index % 2 === 0} words={appWords(w)} />);
+  const types = [...DEMO_TYPES].sort((a, b) => Number(ready[b] ?? false) - Number(ready[a] ?? false));
+  return types.map((type, index) => <DemoAppSection key={type} type={type} lang={lang} ready={ready[type] ?? false} tinted={index % 2 === 0} words={appWords(w)} />);
 }
 
 /** What a visitor with an iPhone does (299.11 also on /demo/studio, where each app's part leads to it). */
@@ -425,7 +434,7 @@ function iphoneWords(lang: Lang) {
 export async function demoWords(lang: Lang): Promise<Record<string, Record<string, string>>> {
   const m = messagesFor(lang).demo;
   return {
-    demoTitle: { eyebrow: m.eyebrow, title: m.title, intro: m.intro },
+    demoTitle: { eyebrow: m.eyebrow, title: m.title, intro: formatMessage(lang, m.intro, { studio: STUDIO_DEMO_TYPES.length }) },
     demoSignIn: signInWords(lang),
     demoApps: demoAppWords(lang),
     demoIphone: iphoneWords(lang),
