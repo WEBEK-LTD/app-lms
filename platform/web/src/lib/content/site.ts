@@ -316,7 +316,7 @@ export const CONTENT_PAGES: ContentPage[] = [
     eyebrow: "Features",
     title: "Everything your app needs, built in",
     intro:
-      "Your brand and pages, three languages, sign-in with a code, push notifications, payments and publishing. One app for Android and iOS, changed from your dashboard without a new release.",
+      "Your brand and pages, your customers' languages, sign-in with a code, push notifications, payments and publishing. One app for Android and iOS, changed from your dashboard without a new release.",
   }),
   headerPage("integrations", "Integrations", "/integrations", {
     eyebrow: "Integrations",
@@ -340,7 +340,7 @@ export const CONTENT_PAGES: ContentPage[] = [
     title: "FAQ",
     path: "/faq",
     revalidate: { path: "/faq" },
-    fields: [...PAGE_HEADER, { name: "entries", label: "Questions and answers", kind: "markdown", max: 30_000, hint: FAQ_HINT }],
+    fields: [...PAGE_HEADER, { name: "entries", label: "Questions and answers", kind: "markdown", max: 30_000, hint: `${FAQ_HINT} ${CONTACT_HINT}` }],
     defaults: {
       eyebrow: "FAQ",
       title: "Questions, answered",
@@ -512,7 +512,9 @@ export function readContentForm(
     // Tags in `code` and in code blocks are shown as they are.
     else if (/<\/?[a-z][^>]*>/i.test(withoutCode(value))) errors[field.name] = "HTML isn't allowed. Use Markdown for bold text and links.";
     else {
-      const unknown = [...value.matchAll(PLACEHOLDER_IN_TEXT)].map((m) => m[1]!).find((name) => !CONTACT_VALUES.includes(name) || page.group !== "Legal pages");
+      // The pages that fill them in: the legal pages, and 299.7 the FAQ's answers.
+      const filled = page.group === "Legal pages" || (page.key === "faq" && field.name === "entries");
+      const unknown = [...value.matchAll(PLACEHOLDER_IN_TEXT)].map((m) => m[1]!).find((name) => !filled || !CONTACT_VALUES.includes(name));
       if (unknown !== undefined) errors[field.name] = `{{${unknown}}} isn't a value this page can show.`;
     }
     fields[field.name] = value;

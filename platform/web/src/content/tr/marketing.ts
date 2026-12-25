@@ -4,6 +4,7 @@ import type { MarketingTranslation } from "../translation-types";
 
 const STORES = "Google Play, App Store, Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps";
 const MORE_ANDROID = "Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps";
+const PUBLISHED = "Google Play ve App Store";
 
 export const TR_MARKETING: MarketingTranslation = {
   screenAlt: {
@@ -710,7 +711,7 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           title: "Kursları doğru şekilde satmak",
-          text: "Ücretsiz kurslar: Android ve iOS'ta tek dokunuşla kayıt. Ücretli kurslar Android'de satın alınır; iOS uygulaması, Apple kurallarının gerektirdiği gibi satın alma düğmesi göstermez.",
+          text: "Ücretsiz kurslar: Android ve iOS'ta tek dokunuşla kayıt. Uygulama içi satın almayı açın (Growth ve üzeri); insanlar ücretli kurslarınızı Google Play ve App Store üzerinden satın alır. Açmazsanız ücretli kurslar Android'de satın alınır ve iOS uygulaması, Apple kurallarının gerektirdiği gibi satın alma düğmesi göstermez.",
         },
       ],
       inTheApp: [
@@ -1216,7 +1217,7 @@ export const TR_MARKETING: MarketingTranslation = {
         "Sensei LMS": { text: "Kurslar, dersler, sınavlar ve ilerleme." },
         Masteriyo: { text: "Kurslar, dersler, sınavlar ve ilerleme." },
         LearnDash: { text: "Kurslar, dersler, sınavlar ve ilerleme." },
-        WooCommerce: { text: "Ürünler, kategoriler, değerlendirmeler, sepet fiyatlandırması ve ödeme; teslimat tarihleri ve hediye notlarıyla. Ücretli kursların ödemesi de buradan. Eklenti 0.4.44 ile aynı gün teslimat saatleri, hediye ödemesi, bir flaş indirim ve hediye ekleri." },
+        WooCommerce: { text: "Ürünler, kategoriler, değerlendirmeler, sepet fiyatlandırması ve ödeme; teslimat tarihleri, aynı gün teslimat saatleri, notları ve ekleriyle hediye ödemesi ve bir flaş indirimle. Ücretli kursların ödemesi de buradan." },
         Amelia: { text: "Hizmetler, çalışanlar, boş saatler ve randevular." },
         BookingPress: { text: "Hizmetler, boş saatler ve randevular." },
         LatePoint: { text: "Hizmetler, çalışanlar, boş saatler ve randevular." },
@@ -1263,10 +1264,12 @@ export const TR_MARKETING: MarketingTranslation = {
         "Samsung Galaxy Store": { text: "Kendi satıcı hesabınızla her Samsung Galaxy telefonda Android uygulamanız." },
         "Huawei AppGallery": { text: "Huawei Push Kit üzerinden anlık bildirimlerle Huawei telefonlar için Android uygulamanız." },
         "Xiaomi GetApps": { text: "Kendi geliştirici hesabınızla Xiaomi, Redmi ve POCO telefonlarda Android uygulamanız." },
-        Firebase: { text: "Kendi Firebase projeniz üzerinden anlık bildirimler. Bu kullanım için ücretsiz." },
+        Firebase: { text: "Kendi Firebase projeniz üzerinden anlık bildirimler, bu kullanım için ücretsiz. Ya da bildirimleri Yallapp kursun, proje oluşturmanız gerekmez. Kendi API'nizdeki uygulamalar için kendi projeniz gerekir." },
         iyzico: { text: "Web sitesi olmayan uygulamalarda, kendi iyzico üye işyeri hesabınıza kartla ödeme." },
         Kashier: { text: "Web sitesi olmayan uygulamalarda, kendi Kashier hesabınıza Mısır lirasıyla kartla ödeme." },
         Fawaterk: { text: "Web sitesi olmayan uygulamalarda, kendi Fawaterk hesabınıza Mısır lirasıyla kartla ödeme." },
+        Stripe: { text: "Web sitesi olmayan uygulamalarda, kendi Stripe hesabınıza kartla, Apple Pay ve Google Pay ile ödeme." },
+        PayPal: { text: "Web sitesi olmayan uygulamalarda, kendi PayPal hesabınıza PayPal ile ödeme." },
       },
     },
   },
@@ -1280,7 +1283,7 @@ export const TR_MARKETING: MarketingTranslation = {
           text: "Klasik, Cesur ve Sade; her birinin kendi düzeni ve varsayılan yazı tipi vardır.",
           details: [
             "Uygulama simgeniz, logonuz, ana renginiz ve açılış ekranı renginiz",
-            "Seçebileceğiniz altı yazı tipi",
+            "{fonts} ücretsiz yazı tipi, {arabicFonts} tanesi Arapça harfli, ya da kendi yazı tipiniz",
             "Keskin, yumuşak veya yuvarlak köşeler; düz, çerçeveli veya gölgeli kartlar",
             "Vurgular ve ilerleme için ikincil bir renk",
           ],
@@ -1305,7 +1308,7 @@ export const TR_MARKETING: MarketingTranslation = {
           title: "Sürükle-bırak sayfalar",
           text: "Blokları üst üste ekleyin, sıraya sürükleyin ve canlı önizlemeyi görün.",
           details: [
-            "11 blok: banner, metin, görsel, video, düğme, liste, kategoriler, arama kutusu, öğrenmeye devam, web sayfası ve boşluk",
+            "{blocks} blok: banner, liste, kaydırıcı, kartlar, galeri, video, harita, çalışma saatleri, ekip, yorumlar, sorular, geri sayım, form, akademiler için öğrenmeye devam ve daha fazlası",
             "Kendi kurslarınız, ürünleriniz, hizmetleriniz, yazılarınız veya ilanlarınızla dolan listeler",
             "Bir bloğu herkese ya da yalnızca giriş yapmış veya yapmamış kişilere gösterin",
             "Alt sekmeleriniz: etiketler, simgeler ve her birinin ne açtığı",
@@ -1319,14 +1322,14 @@ export const TR_MARKETING: MarketingTranslation = {
       ],
     },
     languages: {
-      title: "Sağdan sola dahil üç dil",
-      text: "Her uygulama İngilizce konuşur. Arapça ve Türkçeyi açın ve kendi metinlerinizi her biri için çevirin.",
+      title: "Sağdan sola dahil {languages} dil",
+      text: "İngilizce, Arapça ve Türkçe çevrilmiş gelir. Fransızca veya Urduca gibi başka dilleri ekleyip kendiniz çevirin. Uygulamanızda kaç dil olabileceğini paketiniz belirler.",
       features: [
         {
-          title: "İngilizce, Arapça ve Türkçe",
-          text: "İnsanlar dillerini uygulama ayarlarından seçer. Arapça sağdan sola gösterilir.",
+          title: "Müşterilerinizin dilinde",
+          text: "İnsanlar dillerini uygulama ayarlarından seçer. Arapça, Farsça, İbranice ve Urduca sağdan sola gösterilir.",
           details: [
-            "Uygulamanın kendi düğmeleri ve mesajları üç dilde",
+            "Düğmeler ve mesajlar İngilizce, Arapça ve Türkçe hazır; diğer diller siz çevirene kadar İngilizce görünür",
             "Sayfa metinleriniz her dil için çevrilir, çeviri yoksa varsayılan dilinize döner",
             "Varsayılan dili ve insanların seçebileceği dilleri belirleyin",
           ],
@@ -1334,13 +1337,14 @@ export const TR_MARKETING: MarketingTranslation = {
       ],
     },
     "sign-in": {
-      title: "Şifreyle değil, kodla giriş",
-      text: "İnsanlar telefon numaraları ve tek kullanımlık bir kodla giriş yapar. Hatırlanacak, sıfırlanacak bir şey yok.",
+      title: "Giriş, bildirimler ve sohbet",
+      text: "İnsanlar telefon numaraları ya da e-posta adresleri ve tek kullanımlık bir kodla giriş yapar. Hatırlanacak, sıfırlanacak bir şey yok.",
       features: [
         {
           title: "Tek kullanımlık kodlar",
-          text: "Kodu WordPress siteleri dahil uygulamanızın adıyla waabek.com üzerinden WhatsApp'tan göndeririz. Kurulacak SMS altyapısı veya ek eklenti yok; bir WordPress sitesi bunun yerine Digits kullanabilir.",
+          text: "Kodu WordPress siteleri dahil uygulamanızın adıyla, waabek.com üzerinden WhatsApp'tan ya da e-postayla göndeririz. Kurulacak SMS altyapısı veya ek eklenti yok; bir WordPress sitesi bunun yerine Digits kullanabilir.",
           details: [
+            "Telefon, e-posta ya da ikisi, nasıl isterseniz (bir mağaza veya randevu platformuna bağlı uygulamalarda giriş telefonla yapılır)",
             "İstediğiniz bilgilerle uygulamadan kayıt",
             "Kişi başına cihaz sınırı, sizin belirlediğiniz",
             "Apple ve Google inceleyicileri için bir inceleme numarası ve sabit kod",
@@ -1349,7 +1353,7 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           title: "Anlık bildirimler",
-          text: "Kendi Firebase projeniz üzerinden insanların telefonlarına ulaşın ve her mesajı uygulamanın bildirim kutusunda saklayın.",
+          text: "İnsanların telefonlarına ulaşın ve her mesajı uygulamanın bildirim kutusunda saklayın. Bildirimleri Yallapp sizin için kurar ya da kendi Firebase projenizi kullanırsınız.",
           details: [
             "Panelden herkese gönderin (bir platforma bağlı ya da web sitesi olmayan uygulamalar)",
             "Yeni dersler, duyurular ve yanıtlar için WordPress'ten otomatik mesajlar",
@@ -1357,17 +1361,39 @@ export const TR_MARKETING: MarketingTranslation = {
             "İnsanlar hangi bildirimleri alacaklarını seçer",
           ],
         },
+        {
+          title: "Müşterilerinizle sohbet",
+          text: "Pro ve Business paketlerinde ve her Studio paketinde insanlar size uygulamadan yazar, siz panelden ya da Yallapp Business'tan yanıtlarsınız.",
+          details: [
+            "Her kişi için işletmenizle tek bir sohbet",
+            "Açarsanız akademilerde her kurs için bir grup",
+            "Metin, fotoğraf, video, sesli mesaj ve belgeler",
+            "Şikâyetler ve birinin mesaj göndermesini durdurma",
+          ],
+        },
+        {
+          title: "Çevrimdışı çalışır",
+          text: "Growth ve üzeri paketlerde uygulama, bağlantı yokken de insanların en son gördüklerini gösterir.",
+          details: ["Medya kitaplığınızdaki ders videoları, çevrimdışı izlemek için indirilir", "Paketle birlikte kendiliğinden çalışır; ders indirmeyi kapatabilirsiniz"],
+        },
+        {
+          title: "İstatistikler",
+          text: "Her pakette insanların uygulamanızı nasıl kullandığını görün: kurulumlar, etkin kullanıcılar, neleri açtıkları ve satın aldıkları.",
+          details: ["Her sayı önceki dönemle yan yana", "Tablolarınız için bir CSV dosyası", "E-postayla haftalık özet", "Uygulamanızda başka şirketlerin analiz araçları yok"],
+        },
       ],
     },
     commerce: {
       title: "Mağaza kurallarına uyan satış",
-      text: "Kendi ödeme sayfanızda ya da web sitesi olmadan kartla satın. Satın alma düğmeleri Apple ve Google kurallarına otomatik olarak uyar.",
+      text: "Kendi ödeme sayfanızda ya da web sitesi olmadan kartla, banka havalesiyle veya kendi yönteminizle satış yapın. Satın alma düğmeleri Apple ve Google kurallarına otomatik olarak uyar.",
       features: [
         {
           title: "iyzico, Kashier, Fawaterk, Stripe veya PayPal ile kartla ödeme",
-          text: "Web sitesi olmayan mağazalar ve akademiler, kendi üye işyeri hesaplarına güvenli bir iyzico, Kashier, Fawaterk, Stripe veya PayPal sayfasında kartla ödeme alır.",
+          text: "Growth ve üzeri paketlerde web sitesi olmayan mağazalar ve akademiler, kendi üye işyeri hesaplarına güvenli bir iyzico, Kashier, Fawaterk, Stripe veya PayPal sayfasında kartla ödeme alır.",
           details: [
             "Denemek için test anahtarlarıyla kendi iyzico, Kashier, Fawaterk, Stripe veya PayPal anahtarlarınız",
+            "Kendi Stripe hesabınızla Apple Pay ve Google Pay",
+            "Banka havalesi ya da kapıda ödeme gibi kendi yönteminiz",
             "Müşteriler doğrudan kendi ödeme hesabınıza öder",
             "Paneldeki siparişler ve her ödenen sipariş için bir e-posta",
             "Her ürün için paylaşılabilir bir web sayfası",
@@ -1375,8 +1401,8 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           title: "iOS kuralları yerleşik",
-          text: "iPhone uygulaması ücretli kurslar veya dijital ürünler için asla satın alma düğmesi göstermez; böylece App Store incelemesi sorunsuz geçer.",
-          details: ["Ücretli kurslar Android'de satın alınır", "Fiziksel ürünler Android ve iOS'ta satılır", "Ücretsiz kurslar: ikisinde de tek dokunuşla kayıt"],
+          text: "iPhone'da Apple'ın uygulama içi satın almasıyla kurs ve üyelik satışı yapın (Growth ve üzeri). Bunu açmazsanız iPhone uygulaması, Apple'ın istediği gibi dijital içerik için satın alma düğmesi göstermez.",
+          details: ["Uygulama içi satın alma kapalıysa ücretli kurslar Android'de satın alınır", "Fiziksel ürünler Android ve iOS'ta satılır", "Ücretsiz kurslar: ikisinde de tek dokunuşla kayıt"],
         },
         {
           title: "Teslimat günleri, hediyeler ve flaş indirimler",
@@ -1388,11 +1414,16 @@ export const TR_MARKETING: MarketingTranslation = {
             "“Biraz daha ekleyin” olarak sunulan hediye ekleri ve uygulamada gösterilen kodlar",
           ],
         },
+        {
+          title: "Sadakat puanları",
+          text: "Growth ve üzeri paketlerde web sitesi olmayan bir mağazanın müşterileri siparişlerinden puan kazanır ve sonraki siparişlerinde kullanır.",
+          details: ["Bir puan için ne kadar harcanacağını ve puanın değerini siz belirlersiniz", "Her müşteri puanlarını uygulamada görür"],
+        },
       ],
     },
     builds: {
       title: "Derleme, imzalama ve yayımlama",
-      text: `Uygulamalarınızı ${STORES} için derler, imzalar ve paketleriz. İndirip rehberlerimizi izleyin ya da sizin için biz yayımlayalım.`,
+      text: `Uygulamalarınızı ${STORES} için derler, imzalar ve paketleriz. İndirip rehberlerimizi izleyin ya da ${PUBLISHED}'da sizin için biz yayımlayalım.`,
       features: [
         {
           title: "İhtiyacınız olan her dosya",
@@ -1509,12 +1540,12 @@ export const TR_MARKETING: MarketingTranslation = {
     {
       topic: "Giriş",
       typical: "E-posta ve şifre",
-      yallapp: "Telefon numarası ve tek kullanımlık kod; cihaz sınırları ve mağazalar için bir inceleme numarasıyla",
+      yallapp: "Telefon numarası ya da e-posta ve tek kullanımlık kod; cihaz sınırları ve mağazalar için bir inceleme numarasıyla",
     },
     {
       topic: "Mağaza kuralları",
       typical: "Doğru yapmak size kalır",
-      yallapp: "iOS'ta dijital içerik için satın alma düğmesi yok, uygulamada hesap silme, inceleme erişimi yerleşik",
+      yallapp: "Uygulama içi satın almayı açmadıkça iOS'ta dijital içerik için satın alma düğmesi yok, uygulamada hesap silme, inceleme erişimi yerleşik",
     },
     {
       topic: "Ödemeler",
@@ -1525,16 +1556,17 @@ export const TR_MARKETING: MarketingTranslation = {
   steps: [
     {
       title: "Hesabınızı oluşturun",
-      short: "Bir dakikada kaydolun ve bir paket seçin.",
-      text: "Bir dakikada kaydolun. Paketinizi kartla ödeyin ya da WhatsApp'tan ekibimizle ayarlayın; hesabınızı biz etkinleştiririz.",
-      details: ["Web siteniz olsun ya da olmasın yallapp.com.tr'de kaydolun", "Her uygulama için Starter, Growth, Pro veya Business seçin", "Kartla ödeyin ya da WhatsApp'tan bize yazın"],
+      short: "Bir dakikada kaydolun, paketinizi hazır olduğunuzda seçin.",
+      text: "Bir dakikada kaydolun, hesabınız hemen açılır. Önce uygulamanızı tasarlayıp deneyin, derlemeye hazır olduğunuzda paketinizi seçin.",
+      details: ["Web siteniz olsun ya da olmasın yallapp.com.tr'de kaydolun", "Her uygulamaya bir paket: Starter, Growth, Pro veya Business; Studio projesine bir Studio paketi", "Kartla ödeyin ya da WhatsApp'tan bize yazın"],
     },
     {
       title: "İçeriğinizi bağlayın",
       short: "Web siteniz, kullandığınız bir platform ya da hiç web sitesi olmadan.",
       text: "Uygulama türünüzü ve içeriğinin nereden geleceğini seçin: web siteniz, bir çevrimiçi platform, kendi API'niz ya da hiçbiri.",
       details: [
-        "Akademi, Mağaza, Restoran ve kafe, Randevu, Klinik, Spor salonu ve fitness, Emlak, Haber ve blog, Etkinlik ve bilet ya da Yardım ve bağış",
+        // 299.7 Every kind in the registry, named by the code (lib/marketing-lang.ts).
+        "{kinds}",
         "WordPress eklentisi, Shopify, ikas, Ticimax, IdeaSoft, Wix, Salla, Zid, Teachable, Thinkific veya SimplyBook.me",
         "Web siteniz yok mu? Ürünleri, kursları, hizmetleri veya ilanları panelden ekleyin",
       ],
@@ -1543,19 +1575,19 @@ export const TR_MARKETING: MarketingTranslation = {
       title: "Markalayın ve sayfalarınızı kurun",
       short: "Logonuz, renkleriniz, sayfalarınız ve dilleriniz.",
       text: "Simgenizi ve logonuzu yükleyin, renklerinizi ve şablonunuzu seçin, ardından sayfalarınızı kurup dilleri açın.",
-      details: ["Uygulama adı, simgesi, logosu ve renkleri", "Düzenleyicide sayfalar, sekmeler ve görünüm", "İngilizce, Arapça ve Türkçe"],
+      details: ["Uygulama adı, simgesi, logosu ve renkleri", "Düzenleyicide sayfalar, sekmeler ve görünüm", "İngilizce, Arapça, Türkçe ve kendiniz çevirdiğiniz diğer diller"],
     },
     {
       title: "Mağaza bilgilerinizi ekleyin",
       short: "Mağaza metinleri, ekran görüntüleri ve bildirimler.",
-      text: "Paket adı, bundle ID, mağaza metinleri ve ekran görüntüleri. Anlık bildirimler için Firebase'i hazır olduğunuzda ekleyin.",
-      details: ["Mağaza başlığı ve açıklamalar", "Telefon ve iPhone ekran görüntüleri", "Anlık bildirimler için Firebase dosyaları"],
+      text: "Paket adı, bundle ID, mağaza metinleri ve ekran görüntüleri. Ardından anlık bildirimler: Yallapp kursun ya da kendi Firebase projenizi kullanın.",
+      details: ["Mağaza başlığı ve açıklamalar", "Telefon ve iPhone ekran görüntüleri", "Anlık bildirimler: Yallapp kurar ya da kendi Firebase projenizle"],
     },
     {
       title: "Derleyin ve yayımlayın",
       short: "Uygulamalarınızı indirin ya da sizin için biz yayımlayalım.",
-      text: "Kurulum tamamlanır tamamlanmaz uygulamalarınız derlenir. İndirip rehberlerimizle yayımlayın ya da sizin için biz yayımlayalım.",
-      details: ["Her pakette: her yeni sürümü Google Play ve App Store'da sizin için biz yayımlarız", "Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps: hesabınızı bir kez bağlayın, her yeni sürüm oraya kendiliğinden gitsin; ya da dosyalarınızı indirip adım adım rehberleri izleyin"],
+      text: "Uygulamanın paketi seçilip kurulum tamamlanınca uygulamalarınız derlenir. İndirip rehberlerimizle yayımlayın ya da sizin için biz yayımlayalım.",
+      details: ["Her pakette: her yeni sürümü Google Play'de, iOS uygulamanız varsa App Store'da da sizin için biz yayımlarız", "Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps: hesabınızı bir kez bağlayın, her yeni sürüm oraya kendiliğinden gitsin; ya da dosyalarınızı indirip adım adım rehberleri izleyin"],
     },
   ],
   requirements: [
@@ -1563,7 +1595,7 @@ export const TR_MARKETING: MarketingTranslation = {
     "Bir Google Play geliştirici hesabı (Google'a tek seferlik ücret)",
     "iOS için Apple Developer Program üyeliği (Apple'a yıllık ücret)",
     `Uygulamanızın orada da olmasını istiyorsanız ${MORE_ANDROID} satıcı hesapları (ücretsiz)`,
-    "Anlık bildirimler için ücretsiz bir Firebase projesi",
+    "Anlık bildirimler için ücretsiz bir Firebase projesi (bildirimleri Yallapp kurarsa gerekmez)",
     "Web sitesi olmadan kartla ödeme almak için iyzico, Kashier, Fawaterk, Stripe veya PayPal üye işyeri hesabı (isteğe bağlı)",
   ],
   faq: [
@@ -1572,7 +1604,7 @@ export const TR_MARKETING: MarketingTranslation = {
       items: [
         {
           q: "Yallapp ne yapar?",
-          a: `Yallapp; akademiler, mağazalar, restoranlar, klinikler, spor salonları, emlak ofisleri, haber siteleri, etkinlikler, yardım kuruluşları ve daha fazlası için markanızı taşıyan Android ve iOS uygulamaları oluşturur. Uygulamanız içeriğini web sitenizden, zaten kullandığınız bir çevrimiçi platformdan, kendi API'nizden ya da web siteniz yoksa Yallapp panelinden alır. Uygulamaları biz derleriz; siz de onları ${STORES} üzerinde kendi adınızla yayımlarsınız ya da sizin için biz yayımlarız.`,
+          a: `Yallapp; akademiler, mağazalar, restoranlar, klinikler, spor salonları, emlak ofisleri, haber siteleri, etkinlikler, yardım kuruluşları ve daha fazlası için markanızı taşıyan Android ve iOS uygulamaları oluşturur. Uygulamanız içeriğini web sitenizden, zaten kullandığınız bir çevrimiçi platformdan, kendi API'nizden ya da web siteniz yoksa Yallapp panelinden alır. Uygulamaları biz derler ve ${PUBLISHED}'da kendi adınızla sizin için yayımlarız; isterseniz onları ${MORE_ANDROID} mağazalarına da koyabilirsiniz.`,
         },
         {
           q: "Web siteme ihtiyacım var mı?",
@@ -1580,11 +1612,12 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           q: "Hangi tür uygulamalar oluşturabilirim?",
-          a: "Her birinin kendi ekranları olan on bir tür: Akademi, Mağaza, Restoran ve kafe, Randevu, Klinik, Spor salonu ve fitness, Hizmetler ve şirketler, Emlak, Haber ve blog, Etkinlik ve bilet ile Yardım ve bağış. Yallapp Studio’da yedi tür daha var: Teslimat, Yemek teslimatı, Çok satıcılı uygulamalar, Yolculuk ve taksi, Okullar, Üniversiteler ve Çok öğretmenli akademiler; ayrıca türe göre mağazalar (giyim, kozmetik, mobilya, elektronik ve daha fazlası). Her birinin ne yaptığı için [Çözümler](/solutions) sayfasına bakın.",
+          // 299.7 Counted and named by the code (lib/marketing-lang.ts), as in English.
+          a: "Her birinin kendi ekranları olan {kindCount} tür: {kinds}. Yallapp Studio'da {studioKindCount} tür daha var: {studioKinds}; ayrıca türe göre mağazalar (giyim, kozmetik, mobilya, elektronik ve daha fazlası). Her birinin ne yaptığı için [Çözümler](/solutions) sayfasına bakın.",
         },
         {
           q: "Uygulamalarım ne zaman hazır olur?",
-          a: "Panelinizdeki kurulum adımlarını bitirir bitirmez uygulamalarınız derlenmeye başlar. Google ve Apple incelemeleri, gönderdikten sonra genellikle birkaç gün sürer.",
+          a: "Uygulamanın paketi seçilip panelinizdeki kurulum adımları tamamlanınca uygulamalarınız derlenir. Google ve Apple incelemeleri, gönderdikten sonra genellikle birkaç gün sürer.",
         },
         {
           q: "Kod yazmayı bilmem gerekiyor mu?",
@@ -1602,23 +1635,23 @@ export const TR_MARKETING: MarketingTranslation = {
       items: [
         {
           q: "Yallapp Studio nedir?",
-          a: "Yallapp hesabında, görsel bir düzenleyicide özgürce tasarladığın projeler için ayrı bir alan: satırlar, sütunlar, katmanlar, resimler, düğmeler ve tasarladığın kartlarda listeler; açık ve karanlık mod renkleri ve hareketle, Android ve iOS uygulamanda yerel olarak çizilir. Studio, kuryeleriyle bir teslimat şirketinin uygulaması gibi yalnızca kendisinin sunduğu proje türlerini de yapar. Bkz. [Yallapp Studio](/yallapp-studio).",
+          a: "Yallapp hesabınızda, görsel bir düzenleyicide özgürce tasarladığınız projeler için ayrı bir alan: satırlar, sütunlar, katmanlar, resimler, düğmeler ve tasarladığınız kartlarda listeler; açık ve karanlık mod renkleri ve hareketle, Android ve iOS uygulamanızda yerel olarak çizilir. Studio, kuryeleriyle bir teslimat şirketinin uygulaması gibi yalnızca kendisinin sunduğu proje türlerini de yapar. [Yallapp Studio](/yallapp-studio) sayfasına bakın.",
         },
         {
-          q: "Studio planları normal planlardan nasıl farklı?",
-          a: "Ayrıdırlar. Bir Studio projesi Studio'nun kendi planlarından biriyle, normal bir uygulama ise normal bir planla (Starter, Growth, Pro ya da Business) ödenir. Her Studio planında Studio düzenleyicisi, anlık bildirimler, kartla ödeme, sohbet ve sadakat puanları vardır; iOS uygulaması, senin için yayınlama, teslimat ve kuryeler, hareket, şablonlar ve Studio sayfası sayısı plan plan seçilir. Bkz. [Fiyatlar](/pricing).",
+          q: "Studio paketleri normal paketlerden nasıl farklı?",
+          a: "Ayrıdırlar. Bir Studio projesi Studio'nun kendi paketlerinden biriyle, normal bir uygulama ise normal bir paketle (Starter, Growth, Pro ya da Business) ödenir. Her Studio paketinde Studio düzenleyicisi, anlık bildirimler, kartla ödeme, sohbet ve sadakat puanları vardır ve her yeni sürümü sizin için biz yayımlarız. iOS uygulaması, teslimat ve kuryeler, hareket, şablonlar ve Studio sayfası sayısı pakete göre değişir. [Fiyatlar](/pricing) sayfasına bakın.",
         },
         {
           q: "Normal bir uygulama için Studio gerekli mi?",
-          a: "Hayır. Normal uygulamalar sayfa düzenleyicilerini ve hazır tasarımlarını korur ve panelinde kalır. Studio projelerin ise Studio'da, her biri kendi paneliyle ayrı tutulur.",
+          a: "Hayır. Normal uygulamalar sayfa düzenleyicilerini ve hazır tasarımlarını korur ve panelinizde kalır. Studio projeleriniz ise Studio'da, her biri kendi paneliyle ayrı tutulur. [Normal mi, Studio mu?](/compare/regular-vs-studio) sayfasına bakın.",
         },
         {
           q: "Başlamadan önce bir Studio projesi görebilir miyim?",
-          a: "Evet. [Studio demosu](/demo/studio), uygulamanın kendisinin çizdiği gerçek Studio projelerinden ekranlar gösterir: düzenleyicide tasarlanmış bir kafenin ana sayfası, açık ve karanlık modda, bir teslimat şirketinin müşteri ve kurye ekranları ve düzenleyici. Normal uygulamaların demo uygulamaları [Demo](/demo) sayfasında.",
+          a: "Evet. [Studio demosu](/demo/studio), uygulamanın kendisinin çizdiği gerçek Studio projelerinden ekranlar gösterir: düzenleyicide tasarlanmış bir kafenin ana sayfası, açık ve karanlık modda, bir teslimat şirketinin müşteri ve kurye ekranları ve düzenleyici. Orada Android telefona kurabileceğiniz demo uygulamalar da var; normal uygulamaların demoları ise [Demo](/demo) sayfasında.",
         },
         {
           q: "Studio hangi proje türlerini yapar?",
-          a: "Yallapp'ın yaptığı her uygulama türünü ve yalnızca Studio'nun sunduğu proje türlerini: kuryeleriyle teslimat şirketleri, birçok restorandan yemek teslimatı, yolcu taşıma ve canlı taksiler, çok öğretmenli akademiler, öğrenciler, veliler ve öğretmenler için okullar ve üniversiteler; okulun veya akademinin öğretmenleri ve personeli aynı pakette kendi personel uygulamasına sahip olur. [Yallapp Studio](/yallapp-studio) sayfasına bakın.",
+          a: "Yallapp'ın yaptığı her uygulama türünü ve yalnızca Studio'nun sunduğu türleri: {studioOnly}. Okul projesi bir üniversite için de olabilir; okulun veya akademinin öğretmenleri ve personeli aynı pakette kendi personel uygulamasına sahip olur. [Yallapp Studio](/yallapp-studio) sayfasına bakın.",
         },
         {
           q: "Yallapp Courier nedir?",
@@ -1665,7 +1698,7 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           q: "İnsanlar e-posta adresleriyle giriş yapabilir mi?",
-          a: "Evet. Panelinizin **Uygulamaya giriş** sayfasında telefon, e-posta veya ikisini seçin. Web sitesi yoksa uygulamanızın adıyla e-postayla kod göndeririz; WordPress'te insanlar web sitenizdeki hesaplarının e-posta ve şifresini kullanır. Başka bir platforma bağlı uygulamalarda giriş telefonla yapılır. [Uygulama kullanıcıları ve giriş](/docs/app-users) rehberine bakın.",
+          a: "Evet. Panelinizin **Uygulamaya giriş** sayfasında telefon, e-posta veya ikisini seçin. Web sitesi yoksa ya da Teachable ve Thinkific'te, uygulamanızın adıyla e-postayla kod göndeririz. WordPress'te siz seçersiniz: e-postayla kod ya da web sitenizdeki hesaplarının e-posta ve şifresi. Bir mağaza platformuna veya SimplyBook.me'ye bağlı uygulamalarda giriş telefonla yapılır. [Uygulama kullanıcıları ve giriş](/docs/app-users) rehberine bakın.",
         },
         {
           q: "Kodlar kendi WhatsApp numaramdan gelebilir mi?",
@@ -1702,11 +1735,11 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           q: "Uygulamaları kim yayımlar?",
-          a: "Her pakette uygulamanızı ve her yeni sürümünü kendi geliştirici hesaplarınız altında Google Play ve App Store'da sizin için biz yayımlarız. Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps'te kendiniz yayımlarsınız: hesabınızı bir kez bağlayın, her yeni sürüm oraya kendiliğinden gitsin; ya da dosyaları indirip adım adım rehberlerimizi izleyin.",
+          a: "Her pakette uygulamanızı ve her yeni sürümünü kendi geliştirici hesaplarınız altında sizin için biz yayımlarız: Google Play'de ve paketinizde iOS uygulaması varsa App Store'da. Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps'te kendiniz yayımlarsınız: hesabınızı bir kez bağlayın, her yeni sürüm oraya kendiliğinden gitsin; ya da dosyaları indirip adım adım rehberlerimizi izleyin.",
         },
         {
           q: "Apple uygulamamı kabul eder mi?",
-          a: "Gerçek içerik gösteren ve kurallara uyan uygulamalar genellikle geçer. Yallapp sık görülen sorunları sizin için çözer: iOS'ta dijital içerik için satın alma düğmesi yok, uygulamada hesap silme ve inceleyicilerin giriş yapabilmesi için sabit kodlu bir inceleme telefon numarası. [Mağaza uygulamanızı reddederse](/docs/store-rejections) rehberine bakın.",
+          a: "Gerçek içerik gösteren ve kurallara uyan uygulamalar genellikle geçer. Yallapp sık görülen sorunları sizin için çözer: uygulama içi satın almayı açmadıkça iOS'ta dijital içerik için satın alma düğmesi yok, uygulamada hesap silme ve inceleyicilerin giriş yapabilmesi için sabit kodlu bir inceleme telefon numarası. [Mağaza uygulamanızı reddederse](/docs/store-rejections) rehberine bakın.",
         },
         {
           q: "Her değişiklik için yeni bir sürüm gerekir mi?",
@@ -1714,7 +1747,7 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           q: "iPhone uygulamasında ücretli kurs satabilir miyim?",
-          a: "Hayır. Apple'ın kuralları kendi uygulama içi satın alma sistemi olmadan buna izin vermez; bu yüzden iOS uygulaması ücretli kurslar veya dijital ürünler için satın alma düğmesi göstermez. Öğrenciler Android'de ya da web sitenizden satın alır ve ikisinde de öğrenir. Fiziksel ürünler ikisinde de satılır.",
+          a: "Evet, Starter dışındaki her pakette. [Uygulama içi satın almayı](/docs/in-app-purchases) açın; insanlar kurslarınızı ve üyeliklerinizi App Store ve Google Play üzerinden satın alır, mağazalar kendi paylarını (%15-30) kesip size doğrudan öder. Açmazsanız iPhone uygulaması, Apple'ın kurallarının gerektirdiği gibi ücretli kurslar için satın alma düğmesi göstermez. Fiziksel ürünler ikisinde de satılır.",
         },
       ],
     },
@@ -1723,11 +1756,11 @@ export const TR_MARKETING: MarketingTranslation = {
       items: [
         {
           q: "Anlık bildirimler dahil mi?",
-          a: "Evet, her pakette. Bu kullanım için ücretsiz olan kendi Firebase projeniz üzerinden gönderilir.",
+          a: "Evet, her pakette. Yayınlama adımında “Bildirimleri Yallapp kursun” seçeneğini seçin, Firebase projesine gerek kalmaz; WordPress'te bunun için güncel bir Yallapp eklentisi gerekir. Kendi Firebase projenizi de kullanabilirsiniz, bu kullanım için ücretsizdir; kendi API'nizdeki uygulamalar onu kullanır.",
         },
         {
           q: "Firebase'den neye ihtiyacım var?",
-          a: "Bir Android ve bir iOS uygulaması olan bir Firebase projesi, iki dosyası (google-services.json ve GoogleService-Info.plist), mesaj göndermek için bir hizmet hesabı anahtarı ve iPhone'lar için Apple'dan bir APNs anahtarı. [Firebase ile anlık bildirimler](/docs/push-notifications) rehberi her adımı gösterir.",
+          a: "Bildirimleri Yallapp kurarsa hiçbir şeye: iPhone'lar için yalnızca Apple'dan aldığınız APNs anahtarını panelinize eklersiniz. Kendi Firebase projenizle ise içinde bir Android ve bir iOS uygulaması, iki dosyası (google-services.json ve GoogleService-Info.plist), mesaj göndermek için bir hizmet hesabı anahtarı ve APNs anahtarı gerekir. [Firebase ile anlık bildirimler](/docs/push-notifications) rehberi her adımı gösterir.",
         },
         {
           q: "Nasıl bildirim gönderirim?",
@@ -1735,7 +1768,7 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           q: "Bildirimler neden iPhone'lara ulaşmıyor?",
-          a: "Genellikle APNs anahtarı Firebase projenizin Cloud Messaging ayarlarında eksiktir. Oraya yükleyip yeniden deneyin.",
+          a: "Genellikle Apple'dan alınan APNs anahtarı eksiktir. Bildirimleri Yallapp kuruyorsa anahtarı panelinize ekleyin; kendi Firebase projenizde ise projenin Cloud Messaging ayarlarına yükleyin. Sonra yeniden deneyin.",
         },
       ],
     },
@@ -1744,11 +1777,11 @@ export const TR_MARKETING: MarketingTranslation = {
       items: [
         {
           q: "Müşteriler nasıl öder?",
-          a: "Mağazanız WooCommerce, Shopify, ikas, Ticimax, IdeaSoft, Wix, Salla veya Zid üzerindeyse kendi ödeme sayfanızda. Web sitesi yoksa güvenli bir iyzico, Kashier, Fawaterk, Stripe veya PayPal sayfasında, kendi üye işyeri hesabınıza kartla öderler.",
+          a: "Mağazanız WooCommerce, Shopify, ikas, Ticimax, IdeaSoft, Wix, Salla veya Zid üzerindeyse kendi ödeme sayfanızda. Web sitesi yoksa güvenli bir iyzico, Kashier, Fawaterk, Stripe veya PayPal sayfasında, kendi üye işyeri hesabınıza kartla ya da banka havalesiyle veya kapıda ödeme gibi kendi yönteminizle öderler.",
         },
         {
           q: "Ödeme hesabım yok. Yine de satabilir miyim?",
-          a: "Bir hesaba ihtiyacınız var: müşteriler her zaman kendi hesabınıza öder, asla Yallapp'inkine değil. iyzico (Türkiye), Kashier, Fawaterk (Mısır), Stripe veya PayPal'da bir hesap açın ve anahtarlarını Ürünler sayfanıza yapıştırın. O zamana kadar müşteriler ürünlerinizi uygulamada görür ama ödeme yapamaz.",
+          a: "Evet, Starter dışındaki her pakette. Banka havalesi ya da kapıda ödeme, mobil cüzdan gibi kendi yönteminizle ödeme alın: bilgilerinizi panelinizin Ödemeler sayfasına yazın, para gelince her siparişi ödendi olarak işaretleyin. Kartla ödeme için iyzico (Türkiye), Kashier veya Fawaterk (Mısır), Stripe ya da PayPal'da bir hesap açıp anahtarlarını aynı sayfaya yapıştırın.",
         },
         {
           q: "Yallapp satışlarımdan pay alır mı?",
@@ -1765,11 +1798,11 @@ export const TR_MARKETING: MarketingTranslation = {
       items: [
         {
           q: "Uygulamalar hangi dilleri destekler?",
-          a: "İngilizce, Arapça ve Türkçe. İngilizce her zaman açıktır; diğerlerini siz açar ve varsayılanı seçersiniz.",
+          a: "80'den fazla dili. Yallapp uygulamayı sizin için İngilizce, Arapça ve Türkçeye çevirir; Fransızca veya Urduca gibi başka dilleri ekleyip kendiniz çevirirsiniz. Uygulamanızda kaç dil olabileceği paketinize bağlıdır: [Fiyatlar](/pricing) sayfasına bakın.",
         },
         {
           q: "Arapça sağdan sola mı gösterilir?",
-          a: "Evet. Biri Arapçayı seçtiğinde tüm uygulama sağdan sola geçer.",
+          a: "Evet. Biri Arapçayı seçtiğinde tüm uygulama sağdan sola geçer. Farsça, İbranice ve Urducada da böyledir.",
         },
         {
           q: "Kendi metinlerimi çevirebilir miyim?",
@@ -1782,11 +1815,27 @@ export const TR_MARKETING: MarketingTranslation = {
       items: [
         {
           q: "Paketler arasındaki fark nedir?",
-          a: "Starter, 1.000 uygulama kullanıcısına kadar hazır sayfalı Android uygulamasıdır. Growth; iOS uygulaması, tam sayfa düzenleyici, üç dil, kartla ödeme, çevrimdışı mod ve 10.000 uygulama kullanıcısına kadar ekler. Pro sınırsız uygulama kullanıcısı ekler ve yayını sizin için biz yaparız. Business size özel bir hesap yöneticisi ekler. Tam karşılaştırma için [fiyatlar sayfasına](/pricing) bakın.",
+          a: "Starter, Android uygulamasıdır. Growth; iOS uygulaması, kartla ödeme, uygulama içi satın alma, çevrimdışı mod, sadakat puanları ile daha fazla uygulama kullanıcısı ve dil ekler. Pro; sınırsız uygulama kullanıcısı, tüm uygulama dilleri, müşterilerinizle sohbet ve öncelikli destek ekler. Business size özel bir hesap yöneticisi ekler. Uygulamanızı her pakette sizin için biz yayımlarız. Tam karşılaştırma için [fiyatlar sayfasına](/pricing) bakın.",
+        },
+        {
+          q: "iPhone uygulaması da alır mıyım?",
+          a: "Evet, Growth ve üzeri paketlerde. Starter yalnızca Android uygulamasıdır. Studio projelerinde hangi paketlerin içerdiğini [fiyatlar sayfası](/pricing) gösterir.",
         },
         {
           q: "Nasıl öderim?",
-          a: "Fiyat gösterildiğinde panelinizden: ABD doları olarak Stripe üzerinden kartla veya PayPal ile. Ödemeyi WhatsApp'tan ekibimizle de ayarlayabilirsiniz. Ödeme onaylanır onaylanmaz hesabınızı etkinleştiririz.",
+          a: "Fiyat gösterildiğinde panelinizden: ABD doları olarak Stripe üzerinden kartla veya PayPal ile. Ödemeyi WhatsApp'tan ekibimizle de ayarlayabilirsiniz. Paketiniz, ödeme onaylanır onaylanmaz başlar; hesabınız ise kaydolduğunuz günden beri açıktır.",
+        },
+        {
+          q: "Kime öderim?",
+          a: "Yallapp'i işleten, İngiltere ve Galler'de kayıtlı YALLAPP LTD'ye.",
+        },
+        {
+          q: "Bir kez ödeyebilir miyim?",
+          a: "Evet, ömür boyu fiyatı olan paketlerde: tek ödeme, yenilenecek bir şey yok. [Ömür boyu uygulama oluşturucu](/lifetime-app-builder) sayfasına bakın.",
+        },
+        {
+          q: "Paket dışında ne öderim?",
+          a: "Geliştirici hesaplarınız için Google'a bir kez 25 ABD doları, Apple'a yılda 99 ABD doları; kartla ödemelerde ödeme sağlayıcınızın ücreti; uygulama içi satın almayı açarsanız mağazaların %15-30 payı. Samsung, Huawei ve Xiaomi hesapları ücretsizdir; Yallapp satışlarınızdan pay almaz.",
         },
         {
           q: "Fiyatlar hangi para biriminde?",
@@ -1794,15 +1843,19 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           q: "Kuponlarınız var mı?",
-          a: "Bazen. Kodu panelinizde planların altına girin; fiyatları ödemeden önce güncellenir.",
+          a: "Bazen. Kodu panelinizde paketlerin altına girin; fiyatları ödemeden önce güncellenir.",
         },
         {
           q: "Paketim bittiğinde ne olur?",
-          a: "Kartla ya da PayPal ile aylık veya yıllık ödenen bir paket, siz panelinizden aboneliği iptal edene kadar her dönem kendiliğinden yenilenir; iptal ettiğinizde ödediğiniz sürenin sonuna kadar devam eder. Diğer paketleri panelinizden yenileyin: her ödeme süresini mevcut paketinizin sonuna ekler; böylece hiçbir gün kaybolmaz. Paket yenilenmezse lisans pasif olur ve yeni derlemeler durur.",
+          a: "Kartla ya da PayPal ile aylık veya yıllık ödenen bir paket, siz panelinizden aboneliği iptal edene kadar her dönem kendiliğinden yenilenir; iptal ettiğinizde ödediğiniz sürenin sonuna kadar devam eder. Diğer paketleri panelinizden yenileyin: her ödeme süresini mevcut paketinizin sonuna ekler; böylece hiçbir gün kaybolmaz. Paket yenilenmezse uygulamanız duraklatılır: açanlar uygulamanın duraklatıldığını ve size nasıl ulaşacaklarını görür, yeni derlemeler de durur. Yenilediğinizde geri gelir.",
+        },
+        {
+          q: "Yallapp'ten ayrılırsam uygulamam bende kalır mı?",
+          a: "Yallapp'i kullanmayı istediğiniz zaman bırakabilirsiniz. Uygulamanız mağazalarda kendi hesaplarınızla yayımlanır; size teslim edilen dosyalar ve imzalama anahtarları sizde kalır. Ama etkin bir paket olmadan uygulamanız duraklatılır, eklenti bağlantısı ve yeni derlemeler durur. [Şartlarımıza](/terms) bakın.",
         },
         {
           q: "Kendi videolarımı ve görsellerimi yükleyebilir miyim?",
-          a: "Evet. Her paket sunucularımızda videolar, görseller ve PDF'ler için depolama içerir: Starter'da 2 GB, Growth'ta 20 GB, Pro'da 100 GB ve Business'ta 500 GB. Ders videolarınız uygulamanızın kendi oynatıcısında, nerede barındırıldığı görünmeden ve yalnızca izleme hakkı olanlar için oynatılır. Daha fazla alan mı lazım? Panelinizin Medya sayfasından bir depolama paketi alın; paketinizle birlikte yenilenir. Bir paket sona erdiğinde dosyalarınız depolamanızdan fazla yer kaplıyorsa hiçbir şey silinmez: yeni yüklemeler siz yer açana veya depolama ekleyene kadar bekler.",
+          a: "Evet. Her paket sunucularımızda videolar, görseller ve PDF'ler için depolama içerir; ne kadar olduğunu [fiyatlar sayfası](/pricing) gösterir. Ders videolarınız uygulamanızın kendi oynatıcısında, nerede barındırıldığı görünmeden ve yalnızca izleme hakkı olanlar için oynatılır. Daha fazla alan mı lazım? Panelinizin Medya sayfasından bir depolama paketi alın. Depolama paketi, paketinizin mevcut süresi bitene kadar geçerlidir; sonra paketinizle birlikte yenilersiniz ya da yeniden alırsınız. Bir depolama paketi sona erdiğinde dosyalarınız depolamanızdan fazla yer kaplıyorsa hiçbir şey silinmez: yeni yüklemeler siz yer açana veya depolama ekleyene kadar bekler.",
         },
         {
           q: "İptal edebilir miyim?",
@@ -1840,7 +1893,7 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           q: "Giriş kodları nasıl gönderilir?",
-          a: "Uygulamanızın adıyla waabek.com üzerinden WhatsApp'tan: WordPress siteleri, bir platforma bağlı uygulamalar ve web sitesi olmayan uygulamalar için. Bir WordPress sitesi bunun yerine Digits'i ve kendi altyapısını seçebilir. Kendi API'nizle kodları kendi sisteminiz gönderir. Kodlar kısa ömürlüdür ve deneme sayısı sınırlıdır.",
+          a: "Uygulamanızın adıyla waabek.com üzerinden WhatsApp'tan ya da e-postayla girişi seçerseniz e-postayla: WordPress siteleri, bir platforma bağlı uygulamalar ve web sitesi olmayan uygulamalar için. Bir WordPress sitesi bunun yerine Digits'i ve kendi altyapısını seçebilir. Kendi API'nizle kodları kendi sisteminiz gönderir. Kodlar kısa ömürlüdür ve deneme sayısı sınırlıdır.",
         },
         {
           q: "İnsanlar hesaplarını silebilir mi?",
@@ -1853,7 +1906,7 @@ export const TR_MARKETING: MarketingTranslation = {
       items: [
         {
           q: "Nasıl yardım alırım?",
-          a: "WhatsApp'tan ya da e-postayla bize yazın. [Belgelerimiz](/docs) çoğu soruyu adım adım yanıtlar.",
+          a: "WhatsApp'tan bize yazın: [{{contact_whatsapp_turkiye}}]({{contact_whatsapp_turkiye_url}}) (Türkiye'de), [{{contact_whatsapp_egypt}}]({{contact_whatsapp_egypt_url}}) (Mısır'da) ya da [{{contact_whatsapp}}]({{contact_whatsapp_url}}) (diğer ülkeler). Ya da [{{contact_email}}](mailto:{{contact_email}}) adresine e-posta gönderin. [Belgelerimiz](/docs) çoğu soruyu adım adım yanıtlar.",
         },
         {
           q: "WordPress'i benim için kurabilir misiniz?",

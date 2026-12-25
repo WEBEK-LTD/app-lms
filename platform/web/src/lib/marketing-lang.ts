@@ -2,20 +2,24 @@ import "server-only";
 import { LOCALIZED } from "@/content/localized";
 import type { MarketingTranslation } from "@/content/translation-types";
 import type { Lang } from "@/i18n/config";
+import { formatList, formatMessage, formatNumber } from "@/i18n/format";
 import { KINDS, publicKindName } from "./app/kinds";
 import { DEMO_GUIDES, type DemoGuide } from "./demo/content";
 import type { DemoId } from "./demo/constants";
+import { fillIn } from "./i18n/sums";
 import {
   COMPARISON,
   FAQ,
   FEATURE_GROUPS,
   INTEGRATION_GROUPS,
+  listText,
   numberWord,
   REQUIREMENTS,
   SCREEN_ALT,
   SOLUTIONS,
   ALL_SOLUTIONS,
   STEPS,
+  STUDIO_ONLY_NAMES,
   type AppScreen,
   type DashboardScreen,
   type FaqGroup,
@@ -97,6 +101,17 @@ export function kindNameFor(lang: Lang, english: string): string {
   return translation(lang)?.kindNames[name] ?? name;
 }
 
+/** 299.7 Names in a sentence, some with an "and" of their own: "a, b and c", "أ، وب، وج", "a, b ile c". */
+function namesText(lang: Lang, names: string[]): string {
+  if (lang === "ar") return names.join("، و");
+  return lang === "en" || names.length < 2 ? listText(names) : `${names.slice(0, -1).join(", ")} ile ${names.at(-1)}`;
+}
+
+/** 299.7 The kinds only Studio makes, named in a sentence (the FAQ, the Solutions page). */
+export function studioOnlyText(lang: Lang): string {
+  return namesText(lang, STUDIO_ONLY_NAMES.map((name) => kindNameFor(lang, name)));
+}
+
 export interface LocalizedIntegration extends Integration {
   /** The name to show; `name` stays the brand's (or English) name for its mark. */
   label: string;
@@ -118,12 +133,25 @@ export function integrationGroupsFor(lang: Lang): (Omit<IntegrationGroup, "items
   });
 }
 
-export function featureGroupsFor(lang: Lang): FeatureGroup[] {
+/** 299.7 `counts` fill the {blocks}, {languages}, {fonts} and {arabicFonts} of the texts (src/site/features-sections.tsx); the features the home page shows count nothing. */
+export function featureGroupsFor(lang: Lang, counts: Record<string, number> = {}): FeatureGroup[] {
   const t = translation(lang);
+  const say = (text: string) =>
+    fillIn(text, (name, all) => {
+      const n = counts[name];
+      return n === undefined ? all : formatNumber(lang, n);
+    });
   return FEATURE_GROUPS.map((g) => {
     const x = t?.features[g.id];
-    if (!x) return g;
-    return { ...g, title: x.title, text: x.text, features: g.features.map((f, i) => ({ ...f, ...x.features[i] })) };
+    return {
+      ...g,
+      title: say(x?.title ?? g.title),
+      text: say(x?.text ?? g.text),
+      features: g.features.map((f, i) => {
+        const own = { ...f, ...x?.features[i] };
+        return { ...own, title: say(own.title), text: say(own.text), details: own.details.map(say) };
+      }),
+    };
   });
 }
 
@@ -134,7 +162,13 @@ export function comparisonFor(lang: Lang): typeof COMPARISON {
 
 export function stepsFor(lang: Lang): Step[] {
   const t = translation(lang);
-  return STEPS.map((step, i) => ({ ...step, ...t?.steps[i] }));
+  if (!t) return STEPS;
+  // 299.7 Step 2 names every kind of the registry, as in English.
+  const kinds = formatList(lang, KINDS.map((kind) => kindNameFor(lang, kind.name)), "disjunction");
+  return STEPS.map((step, i) => {
+    const own = { ...step, ...t.steps[i] };
+    return { ...own, details: own.details.map((line) => fillIn(line, (name, all) => (name === "kinds" ? kinds : all))) };
+  });
 }
 
 export function requirementsFor(lang: Lang): string[] {
@@ -142,7 +176,20 @@ export function requirementsFor(lang: Lang): string[] {
 }
 
 export function faqFor(lang: Lang): FaqGroup[] {
-  return translation(lang)?.faq ?? FAQ;
+  const t = translation(lang);
+  if (!t) return FAQ;
+  // 299.7 The kinds counted and named from the registry, as in English.
+  const own = solutionsFor(lang);
+  const studio = allSolutionsFor(lang).filter((s) => !own.some((x) => x.id === s.id));
+  const count = (n: number) => (lang === "ar" ? formatMessage(lang, "{n, plural, few{{n} أنواع} other{{n} نوعًا}}", { n }) : numberWordFor(lang, n));
+  const values: Record<string, string> = {
+    kindCount: count(own.length),
+    kinds: namesText(lang, own.map((s) => s.name)),
+    studioKindCount: count(studio.length),
+    studioKinds: namesText(lang, studio.map((s) => s.name)),
+    studioOnly: studioOnlyText(lang),
+  };
+  return t.faq.map((g) => ({ ...g, items: g.items.map((item) => ({ ...item, a: fillIn(item.a, (name, all) => values[name] ?? all) })) }));
 }
 
 export function screenAltFor(lang: Lang): Record<AppScreen | DashboardScreen, string> {

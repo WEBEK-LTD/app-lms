@@ -374,7 +374,7 @@ export const en = {
     everyText: "Whatever you build, these come with it.",
     // 266 The /solutions page's Studio kinds.
     studioKindsTitle: "Made in Yallapp Studio",
-    studioKindsText: "These kinds of apps are Yallapp Studio projects, each with its own page. The car showroom is new: cars for sale, rentals paid in the app and test drives.",
+    studioKindsText: "Only Yallapp Studio makes these kinds of apps: {kinds}. The pages below say more.",
     great: "What makes a great {app}",
     inTheApp: "In the app",
     forYou: "For you",
@@ -440,7 +440,9 @@ export const en = {
     eyebrow: "Try before you pay",
     title: "Try a real app on your phone",
     intro:
-      "Ten demo apps, one for each kind of app we make: an academy, a shop, a café, a bookings app, a clinic, a gym, a real estate app, a news app, an events app and a charity. They're real apps with sample content, running the same way your app would.",
+      "Real apps with sample content, running the same way your app would. On an Android phone, install one from here. On an iPhone, ask us for one on WhatsApp: it comes through TestFlight. Yallapp Studio has {studio} more demo apps.",
+    // 299.7 To /demo/studio, under the introduction.
+    studioLink: "See Studio's demo apps",
     unavailable: "That download isn't ready yet. Please try again soon, or message us on WhatsApp.",
     signInTitle: "How to sign in",
     signInText:
@@ -852,7 +854,7 @@ export const en = {
     studioText: "Apps for delivery companies with Yallapp Courier, food delivery, rides and taxis, academies with many teachers, schools and universities.",
     featuresAlt: "Yallapp features",
     featuresTitle: "Everything your app needs.",
-    featuresText: "Your brand and pages, three languages, sign-in with a code, notifications, card payments, live maps for couriers and drivers, and tools for schools.",
+    featuresText: "Your brand and pages, your customers' languages, sign-in with a code, notifications, card payments, live maps for couriers and drivers, and tools for schools.",
     faqAlt: "Yallapp FAQ",
     faqTitle: "Questions and answers.",
     faqText: "Getting started, content sources, the five app stores, notifications, payments, languages, plans, Yallapp Studio and Yallapp Courier.",
@@ -948,7 +950,7 @@ export const en = {
     solutionsTitle: "App builder solutions for every kind of business",
     solutionsDescription: "Yallapp app builder for academies, shops, restaurants, clinics, gyms, real estate, news, events and charities, with or without a website.",
     featuresTitle: "App builder features: pages, payments and push",
-    featuresDescription: "Yallapp app builder features: your brand, a page editor, English, Arabic and Turkish, code sign-in, push, card payments and live maps for couriers.",
+    featuresDescription: "Yallapp app builder features: your brand, a page editor, more than 80 languages, code sign-in, push, card payments and live maps for couriers.",
     integrationsTitle: "Integrations: WordPress, Shopify, Wix and more",
     integrationsDescription:
       "WordPress with Tutor LMS, LearnPress, LifterLMS, MasterStudy, Sensei, Masteriyo, LearnDash, WooCommerce, Amelia, BookingPress and LatePoint; Shopify, ikas, Ticimax, IdeaSoft, Wix, Salla, Zid, Teachable, Thinkific, SimplyBook.me; your own API; or no website.",
