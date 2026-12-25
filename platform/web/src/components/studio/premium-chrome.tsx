@@ -7,7 +7,7 @@ import { accountEntries, chromeDevices, chromeList, chromeNotes, settingsAlerts,
 import { appPalette } from "./app-screens";
 import { alpha, contrast, luminance, mix, visibleOn } from "./inks";
 import { canvasPage, type PageColours } from "@/lib/studio/page-colours";
-import { leadingFor } from "./leading";
+import { leadingFor, ONE_LINE } from "./leading";
 import { Lines } from "./lines";
 
 /**
@@ -134,7 +134,7 @@ export function PremiumHeader(props: PremiumHeaderProps) {
   } else if (style === "glass") {
     body = (
       <div style={{ position: "sticky", top: 0, zIndex: 3, padding: "34px 12px 10px", background: own ? alpha(own, 0.72) : dark ? "rgba(20,18,31,0.66)" : "rgba(251,248,242,0.70)", backdropFilter: "blur(20px) saturate(1.5)", WebkitBackdropFilter: "blur(20px) saturate(1.5)", borderBottom: `1px solid ${dark ? "rgba(255,255,255,0.08)" : "rgba(14,13,36,0.06)"}` }}>
-        {row(<span style={{ flex: 1, minWidth: 0, fontWeight: 800, fontSize: 17, color: ink, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", paddingInline: 4 }}>{props.title}</span>)}
+        {row(<span style={{ ...ONE_LINE, paddingTop: "0.2em", marginTop: "-0.2em", flex: 1, fontWeight: 800, fontSize: 17, color: ink, paddingInline: 4 }}>{props.title}</span>)}
       </div>
     );
   } else if (style === "photo") {
@@ -214,7 +214,7 @@ export function PremiumHeader(props: PremiumHeaderProps) {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={props.logoUrl} alt="" style={{ height: 30, maxWidth: 150, objectFit: "contain" }} />
               ) : (
-                <span role="heading" aria-level={1} style={{ fontWeight: 600, fontSize: 27, letterSpacing: "0.01em", color: pInk, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                <span role="heading" aria-level={1} style={{ ...ONE_LINE, fontWeight: 600, fontSize: 27, letterSpacing: "0.01em", color: pInk }}>
                   {props.title}
                 </span>
               )}
@@ -297,7 +297,7 @@ function Row({ t, icon, i, title, value, danger, end }: { t: Tone; icon: string;
       <span style={{ width: 34, height: 34, borderRadius: t.look === "petal" ? "13px 13px 13px 4px" : 11, flex: "none", display: "flex", alignItems: "center", justifyContent: "center", background: alpha(c, t.p.dark ? 0.22 : 0.13) }}>
         <Icon name={icon} size={19} color={c} fill />
       </span>
-      <span style={{ flex: 1, minWidth: 0, fontSize: 15, fontWeight: danger ? 650 : 550, color: danger ? t.p.danger : t.p.text, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{title}</span>
+      <span style={{ ...ONE_LINE, flex: 1, fontSize: 15, fontWeight: danger ? 650 : 550, color: danger ? t.p.danger : t.p.text }}>{title}</span>
       {value ? <span style={{ fontSize: 13.5, color: t.p.textSecondary }}>{value}</span> : null}
       {end ?? (danger ? null : <Icon name="chevron_right" size={19} color={t.p.textTertiary} flip={t.rtl} />)}
     </div>
@@ -344,7 +344,7 @@ function ProfileHero({ t, image, quick }: { t: Tone; image: string | null; quick
             <Icon name={e.icon} size={20} color={c} fill />
           </span>
         )}
-        <span style={{ maxWidth: "100%", paddingInline: 4, boxSizing: "border-box", fontSize: 12.5, color: p.textSecondary, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{e.label}</span>
+        <span style={{ ...ONE_LINE, maxWidth: "100%", paddingInline: 4, boxSizing: "border-box", fontSize: 12.5, color: p.textSecondary }}>{e.label}</span>
       </span>
     );
   };

@@ -41,7 +41,7 @@ const errors = (children: unknown[]) => {
 
 /** One of each premium element, as the hosted API serves it ("129 premium elements on the hosted API"). */
 const PREMIUM_PAGE: unknown[] = [
-  { id: "st", type: "stories", slides: [{ image_url: "https://cdn.example.com/a.jpg", heading: "New", translations: { ar: { heading: "جديد" } } }] },
+  { id: "st", type: "stories", slides: [{ image_url: "https://cdn.example.com/a.jpg", heading: "New", translations: { ar: { heading: "جديد" } } }, { heading: "Salma Nasser", label: "SN", translations: { ar: { heading: "سلمى ناصر", label: "س ن" } } }] },
   { id: "vid", type: "video_hero", video_url: "https://cdn.example.com/loop.mp4", image_url: "https://cdn.example.com/poster.jpg", autoplay: true, glass: true, height: 400, scrim: { color: "#000000", from: 0.2, to: 0.8 }, children: [{ id: "vt", type: "text", text: "In motion", translations: { ar: { text: "بالحركة" } } }] },
   { id: "par", type: "parallax_banner", image_url: "https://cdn.example.com/photo.jpg", parallax: { speed: 0.3 }, children: [{ id: "pt", type: "text", text: "Crafted" }] },
   { id: "gal", type: "gallery", gallery: { layout: "bento", captions: true }, images: [{ image_url: "https://cdn.example.com/1.jpg", caption: "Garden", translations: { ar: { caption: "الحديقة" } } }] },
@@ -375,7 +375,8 @@ describe("129 the options the Signature homes need", () => {
     expect(t).not.toHaveProperty("ken_burns");
     expect(errors([{ id: "s", type: "slider", indicator_look: { count: "roman" }, children: [] }])).toContain("choose how the slides are counted.");
     const html = draw([{ id: "s", type: "slider", indicator: "progress", indicator_look: { at: "top", inset: 40, color: "#F5C451", count: "padded" }, children: [make("text"), make("text"), make("text")] }, { id: "h", type: "photo_hero", ken_burns: true, children: [] }]);
-    expect(html).toMatch(/data-studio-slide-count[^>]*>01(<!-- -->)?\/(<!-- -->)?03</);
+    // 295.16 At the page's own end; only the figures read from the left.
+    expect(html).toMatch(/data-studio-slide-count[^>]*inset-inline-end:16px[^>]*><bdi dir="ltr">01(<!-- -->)?\/(<!-- -->)?03</);
     expect(html).toMatch(/data-studio-indicator="progress"[^>]*top:40px/);
     expect(html).toMatch(/data-studio-node="h"[^>]*data-studio-ken-burns/);
   });
@@ -387,6 +388,11 @@ describe("129 the options the Signature homes need", () => {
       { heading: "All 6", icon: "apps", ring: "dashed", action: { type: "screen", screen: "courses" } },
     ]);
     expect(errors([{ id: "st", type: "stories", slides: [{ heading: "x", ring: "neon" }] }])).toContain("choose how the story's ring looks.");
+    // 295.16 Its letters in each language: drawn in the one being read, three at most in each.
+    const letters = ok([{ id: "st", type: "stories", slides: [{ heading: "Salma", label: "SN", color: "#9C1C4A", translations: { ar: { heading: "سلمى", label: "س ن" } } }] }]) as StudioNode[];
+    expect(draw(letters)).toContain(">SN<");
+    expect(draw(letters, { lang: "ar" })).toContain(">س ن<");
+    expect(errors([{ id: "st", type: "stories", slides: [{ heading: "Salma", label: "SN", translations: { ar: { label: "سلمى" } } }] }])).toContain("label can have at most 3");
     const html = draw([st!]);
     expect(html).toContain('data-studio-story-ring="highlight"');
     expect(html).toContain('data-studio-story-ring="dashed"');
@@ -447,6 +453,9 @@ describe("129 premium elements on the hosted API", () => {
     expect(stories(en).slides![0]).toEqual({ image_url: "https://cdn.example.com/a.jpg", heading: "New" });
     expect(stories(ar).slides![0]!.heading).toBe("جديد");
     expect(stories(ar).slides![0]).not.toHaveProperty("translations");
+    // 295.16 A teacher's letters in the reader's language, as the name under them.
+    expect(stories(en).slides![1]).toMatchObject({ heading: "Salma Nasser", label: "SN" });
+    expect(stories(ar).slides![1]).toMatchObject({ heading: "سلمى ناصر", label: "س ن" });
     servedChecks(en, ar);
   });
 });

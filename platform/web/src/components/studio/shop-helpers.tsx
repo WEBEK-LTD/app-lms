@@ -118,8 +118,9 @@ export function SwatchesCanvas({ node, lang, def, title, button, ...look }: Look
       {title ? <span style={{ fontWeight: 800, fontSize: 17 }}>{title}</span> : null}
       <span style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 2 }}>
         {entries.map((e, i) => (
-          <span key={i} role="button" onClick={() => setAt(i)} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4, cursor: "pointer", flex: "0 0 auto" }}>
-            <span style={{ width: size, height: size, borderRadius: square ? 10 : size, background: e.color ?? "#CCCCCC", boxShadow: i === at ? `0 0 0 2px ${k.surface}, 0 0 0 4px ${k.ink}` : `inset 0 0 0 1px rgba(0,0,0,0.08)` }} />
+          // 295.16 With the room its ring needs (the row, which slides, cut it at its edges), and the app's own ring.
+          <span key={i} role="button" onClick={() => setAt(i)} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 5, padding: 3, cursor: "pointer", flex: "0 0 auto" }}>
+            <span style={{ width: size, height: size, borderRadius: square ? 10 : size, background: e.color ?? "#CCCCCC", boxShadow: i === at ? `0 0 0 2.5px ${k.ink}` : "0 0 0 1px rgba(0,0,0,0.08)" }} />
             <span style={{ fontSize: 11, fontWeight: i === at ? 800 : 500, color: i === at ? k.ink : k.muted }}>{entryText(e, "subtitle", lang, def) || entryText(e, "title", lang, def)}</span>
           </span>
         ))}

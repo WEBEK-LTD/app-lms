@@ -5,7 +5,7 @@ import type { PageColours } from "@/lib/studio/page-colours";
 import { appPalette } from "./app-screens";
 import { inkOn, luminance } from "./inks";
 import { Lines } from "./lines";
-import { leadingFor } from "./leading";
+import { leadingFor, ONE_LINE } from "./leading";
 
 /**
  * A `market` element on the editor's canvas: the marketplace section the
@@ -56,7 +56,7 @@ interface Ctx {
   card: { radius: number | null; shows: (fact: "offer" | "rating" | "time" | "fee" | "min_order") => boolean };
 }
 
-const oneLine: CSSProperties = { whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", minWidth: 0 };
+const oneLine: CSSProperties = ONE_LINE;
 const scrollRow = (height: number, gap: number): CSSProperties => ({ display: "flex", gap, height, overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", paddingInline: 16, boxSizing: "border-box" });
 
 function Icon({ name, size, color, filled, flip, style }: { name: string; size: number; color: string; filled?: boolean; flip?: boolean; style?: CSSProperties }) {
@@ -395,7 +395,10 @@ function Club({ node, title, text, c }: { node: StudioNode; title: string; text:
     <div style={{ padding: "0 16px" }}>
       <div data-market-club="" style={{ position: "relative", overflow: "hidden", borderRadius: 26, background }}>
         <span aria-hidden="true" style={{ position: "absolute", insetInlineEnd: -30, top: -40, width: 190, height: 190, borderRadius: "50%", background: `radial-gradient(closest-side, ${rgba(p.accent, 0.45)}, ${rgba(p.accent, 0)})` }} />
-        <Icon name="two_wheeler" size={66} color="rgba(255,255,255,0.9)" filled style={{ position: "absolute", insetInlineEnd: 18, bottom: 14, transform: `rotate(${-180 / 14}deg)` }} />
+        {/* 295.16 Placed by the card, at its end: by the icon itself, whose sides are left to right, it stood on the button in Arabic. */}
+        <span aria-hidden="true" style={{ position: "absolute", insetInlineEnd: 18, bottom: 14, display: "flex", transform: `rotate(${-180 / 14}deg)` }}>
+          <Icon name="two_wheeler" size={66} color="rgba(255,255,255,0.9)" filled />
+        </span>
         <div style={{ position: "relative", paddingBlock: 16, paddingInlineStart: 18, paddingInlineEnd: 100, display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
           <Pill text={w.club.toLocaleUpperCase(c.lang)} background={p.accent} color={inkOn(p.accent)} icon="workspace_premium" />
           <div style={{ marginTop: 10, fontSize: 19, lineHeight: leadingFor(1.15, title), fontWeight: 800, letterSpacing: -0.3, color: "#FFFFFF" }}>{title}</div>

@@ -444,7 +444,7 @@ export function StoriesControls({ node, onChange, lang, defaultLang, link, shop,
           </div>
           {!story.image_url ? (
             <div className="flex items-center gap-2">
-              <input aria-label={t("studio.pmStoryLabel")} placeholder={t("studio.pmStoryLabel")} maxLength={3} value={story.label ?? ""} onChange={(e) => set(stories.map((s, j) => (j === i ? { ...s, label: e.target.value || undefined } : s)))} className="h-8 w-20 rounded-md px-2" style={box} />
+              <input aria-label={t("studio.pmStoryLabel")} placeholder={t("studio.pmStoryLabel")} maxLength={3} value={textOf(story, "label", lang, defaultLang)} onChange={(e) => set(stories.map((s, j) => (j === i ? withText(s, "label", e.target.value, lang, defaultLang) : s)))} className="h-8 w-20 rounded-md px-2" style={box} />
               <IconPicker id={`story-icon-${node.id}-${i}`} label={t("studio.pmStoryIcon")} value={story.icon ?? null} optional onChange={(icon) => set(stories.map((s, j) => (j === i ? { ...s, icon: icon ?? undefined } : s)))} />
             </div>
           ) : null}

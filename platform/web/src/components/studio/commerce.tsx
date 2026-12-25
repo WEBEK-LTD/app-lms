@@ -6,6 +6,7 @@ import type { StudioNode } from "@/lib/pages/types";
 import type { PageColours } from "@/lib/studio/page-colours";
 import { appPalette } from "./app-screens";
 import { besideInk, contrast, inkOn, luminance, mix, readableOn, visibleOn } from "./inks";
+import { ONE_LINE } from "./leading";
 
 /**
  * 131 Studio's canvas draws the commerce elements as the app does: the
@@ -154,7 +155,12 @@ function priceColour(accent: string, card: string): string {
 
 /** A product on sale as the app's card: `single`, the sale's only one, its photo beside its name and prices. */
 function ProductCard({ e, accent, p, width, single = false }: { e: SaleEntry; accent: string; p: ReturnType<typeof appPalette>; width?: number; single?: boolean }) {
-  const chip = <bdi dir="ltr" style={{ background: accent, color: inkOn(accent), fontSize: 11, fontWeight: 800, padding: "3px 8px", borderRadius: 999, ...(single ? { alignSelf: "flex-start" } : { position: "absolute", top: 6, insetInlineStart: 6 }) }}>−{e.percentOff}%</bdi>;
+  // 295.16 The chip at the page's own start; only the figure reads from the left.
+  const chip = (
+    <span style={{ background: accent, color: inkOn(accent), fontSize: 11, fontWeight: 800, padding: "3px 8px", borderRadius: 999, ...(single ? { alignSelf: "flex-start" } : { position: "absolute", top: 6, insetInlineStart: 6 }) }}>
+      <bdi dir="ltr">−{e.percentOff}%</bdi>
+    </span>
+  );
   const photo = (
     <span style={{ position: "relative", display: "block", flex: "none", borderRadius: 12, overflow: "hidden", background: p.placeholders[0], ...(single ? { width: 116, height: 136 } : { aspectRatio: "1 / 1" }) }}>
       {e.imageUrl ? (
@@ -187,7 +193,7 @@ function ProductCard({ e, accent, p, width, single = false }: { e: SaleEntry; ac
   return (
     <span data-studio-flash-entry={e.id} style={{ ...card, flexDirection: "column", gap: 2, padding: 6, ...(width ? { flex: "none", width } : {}) }}>
       {photo}
-      <span style={{ marginTop: 4, fontSize: 13, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{e.title}</span>
+      <span style={{ ...ONE_LINE, marginTop: 4, fontSize: 13, fontWeight: 700 }}>{e.title}</span>
       {prices}
     </span>
   );

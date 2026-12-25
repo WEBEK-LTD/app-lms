@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import type { StudioNode } from "@/lib/pages/types";
 import { mix } from "./inks";
-import { leadingFor } from "./leading";
+import { ARABIC_SCRIPT, leadingFor } from "./leading";
 
 /**
  * 128 A `school` element in the editor's phone, as the app draws it for a
@@ -41,9 +41,10 @@ export const SCHOOL_WORDS_EN: SchoolWords = {
 const DAY = { surface: "#FFFFFF", line: "#DFE5EC", ink: "#0E0D24", ink2: "#56657A", soft: "#E3ECF6", ok: "#1F7A4D", okBg: "#E3F2E9", warn: "#8A5300", warnBg: "#FBEBD0", gold: "#F2B544" };
 const NIGHT = { surface: "#122033", line: "#22334A", ink: "#F4EFE6", ink2: "#A6B3C3", soft: "#1B2D45", ok: "#74D6A0", okBg: "#12392A", warn: "#F4B860", warnBg: "#3E2D0F", gold: "#F2B544" };
 
+/** The two letters of the demo's children (Lina and Adam Haddad), in the script of their name. */
 function initials(label: string): string {
   const name = label.split("·")[0]!.trim();
-  return name.slice(0, 1).toUpperCase() + "H";
+  return name.slice(0, 1).toUpperCase() + (ARABIC_SCRIPT.test(name) ? "ح" : "H");
 }
 
 export function SchoolCard({ node, dark, brand, color, words, title }: { node: StudioNode; dark: boolean; brand: string; color: string | null; words: SchoolWords; title: string | null }) {

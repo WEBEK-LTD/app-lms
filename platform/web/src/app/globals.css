@@ -1883,6 +1883,12 @@ details[open] > .kit-fold-body,
 .material-symbols-rounded.filled {
   font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
 }
+/* 295.16 An icon given a side of its own ("me-1", "start-3") takes the page's:
+ * left to right, as its name reads, a search field's icon stood at the far end
+ * of the field on an Arabic page, and a button's icon touched its word. */
+.material-symbols-rounded:is([class*=" ms-"], [class*=" me-"], [class*=" start-"], [class*=" end-"]):dir(rtl) {
+  direction: rtl;
+}
 
 /* Form inputs from the designs. */
 @layer components {

@@ -7,7 +7,7 @@ import { entriesOf } from "@/lib/studio/list-entries";
 import type { PageColours } from "@/lib/studio/page-colours";
 import { appPalette } from "./app-screens";
 import { alpha, inkOn } from "./inks";
-import { leadingFor } from "./leading";
+import { leadingFor, ONE_LINE } from "./leading";
 import { SpecWords } from "./spec-words";
 
 /**
@@ -495,7 +495,7 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, pageColou
       const card = (r: (typeof items)[number], i: number, width?: number) => (
         <span key={i} style={{ display: "flex", flexDirection: "column", gap: 6, width, flex: width ? "none" : undefined }}>
           <Photo url={r.imageUrl} dark={dark} radius={14} style={{ aspectRatio: "3 / 4" }} />
-          <span style={{ fontSize: 13, fontWeight: 600, color: p.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.title}</span>
+          <span style={{ ...ONE_LINE, fontSize: 13, fontWeight: 600, color: p.ink }}>{r.title}</span>
           <span style={{ fontSize: 13, fontWeight: 800, color: own ?? p.ink }}>{r.price}</span>
         </span>
       );

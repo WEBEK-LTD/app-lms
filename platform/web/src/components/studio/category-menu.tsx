@@ -4,7 +4,7 @@ import type { StudioNode } from "@/lib/pages/types";
 import { APP_WORDS, type AppWordsLang } from "@/lib/studio/app-words";
 import { CLOTHES_SIZE_CHART } from "@/lib/demo/clothes";
 import { inkOn } from "./inks";
-import { leadingFor } from "./leading";
+import { leadingFor, ONE_LINE } from "./leading";
 
 /**
  * 208 Studio's canvas for the clothes type's two new elements, drawn as the
@@ -62,7 +62,7 @@ export function CategoryMenuCanvas({ node, pickable, dark, lang, color, brand, a
                 look === "lead" ? (
                   <span key={s.id} style={{ display: "flex", flexDirection: "column", gap: 6, flex: "0 0 auto", width: 104 }}>
                     <span style={{ width: 104, height: 134, borderRadius: radius - 4, ...photo(s, i + 1) }} />
-                    <span style={{ fontSize: 12.5, fontWeight: 600, color: ink, textAlign: "center", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{s.name}</span>
+                    <span style={{ ...ONE_LINE, fontSize: 12.5, fontWeight: 600, color: ink, textAlign: "center" }}>{s.name}</span>
                   </span>
                 ) : (
                   <span key={s.id} style={{ position: "relative", flex: "0 0 auto", width: 118, height: 118, borderRadius: radius, overflow: "hidden", ...photo(s, i + 1) }}>

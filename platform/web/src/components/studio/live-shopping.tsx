@@ -1,5 +1,6 @@
 import { Icon } from "@/components/icon";
 import { APP_WORDS, type AppWordsLang } from "@/lib/studio/app-words";
+import { ONE_LINE } from "./leading";
 
 /**
  * 289.17 Studio's canvas for the `live_shopping` element, drawn as the app
@@ -30,7 +31,7 @@ export function LiveShoppingCanvas({ dark, lang, title, color }: { dark: boolean
           <span style={{ width: 7, height: 7, borderRadius: 999, background: LIVE_RED }} />
           {w.lvsNow}
         </span>
-        <span style={{ fontWeight: 800, fontSize: 16, lineHeight: 1.25, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{title || w.lvsTitle}</span>
+        <span style={{ ...ONE_LINE, fontWeight: 800, fontSize: 16, lineHeight: 1.25 }}>{title || w.lvsTitle}</span>
         <span style={{ fontSize: 12.5, opacity: 0.7, lineHeight: 1.35 }}>{w.lvsText}</span>
       </span>
       <span style={{ flexShrink: 0, borderRadius: 999, padding: "8px 16px", fontSize: 13, fontWeight: 700, background: ink, color: paper }}>{w.lvsWatch}</span>

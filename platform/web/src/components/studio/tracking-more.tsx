@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { StudioNode } from "@/lib/pages/types";
-import { leadingFor } from "./leading";
+import { leadingFor, ONE_LINE } from "./leading";
 
 /**
  * 130.11 The live element's more looks in the editor's phone, as the app
@@ -222,7 +222,7 @@ export function TripCard({ node, lang, dark, accent }: { node: StudioNode; lang:
               <Icon name={leg.icon} size={15} color={accent} />
               {leg.day}
             </span>
-            <span style={{ fontFamily: MONO, fontSize: 10, opacity: 0.75, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{leg.note}</span>
+            <span style={{ ...ONE_LINE, fontFamily: MONO, fontSize: 10, opacity: 0.75 }}>{leg.note}</span>
           </span>
         ))}
       </span>

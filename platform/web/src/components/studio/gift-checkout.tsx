@@ -10,6 +10,7 @@ import type { ShopSample } from "@/lib/studio/shop-sample-types";
 import type { PageColours } from "@/lib/studio/page-colours";
 import { appPalette } from "./app-screens";
 import { alpha, contrast, mix, readableOn } from "./inks";
+import { ONE_LINE } from "./leading";
 import { useShopSample } from "./shop-sample";
 
 /**
@@ -110,7 +111,7 @@ export function GiftCheckout(props: GiftCheckoutProps) {
       <Icon name={icon} size={19} color={tone} />
       <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column" }}>
         <span style={{ fontSize: 11, fontWeight: 700, color: muted }}>{label}</span>
-        <span dir={ltr ? "ltr" : undefined} style={{ fontSize: 14.5, fontWeight: 600, color: ink, textAlign: rtl ? "right" : "left", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+        <span dir={ltr ? "ltr" : undefined} style={{ ...ONE_LINE, fontSize: 14.5, fontWeight: 600, color: ink, textAlign: rtl ? "right" : "left" }}>
           {value}
         </span>
       </span>
@@ -141,7 +142,9 @@ export function GiftCheckout(props: GiftCheckoutProps) {
     <div data-gift-stepper="" style={{ display: "flex", alignItems: "flex-start", gap: 0, padding: "6px 14px 2px" }}>
       {w.steps.map((s, i) => (
         <div key={s} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 5, position: "relative" }}>
-          {i > 0 ? <span style={{ position: "absolute", top: 12, insetInlineEnd: "50%", width: "100%", height: 2, background: i <= 2 ? tone : line }} /> : null}
+          {/* 295.16 Each step its own half of the line on each side, from its circle's edge: drawn from the circle before, it crossed that one. */}
+          {i > 0 ? <span style={{ position: "absolute", top: 12, insetInlineStart: 0, insetInlineEnd: "calc(50% + 13px)", height: 2, background: i <= 2 ? tone : line }} /> : null}
+          {i < w.steps.length - 1 ? <span style={{ position: "absolute", top: 12, insetInlineStart: "calc(50% + 13px)", insetInlineEnd: 0, height: 2, background: i < 2 ? tone : line }} /> : null}
           <span style={{ position: "relative", width: 26, height: 26, borderRadius: 13, display: "flex", alignItems: "center", justifyContent: "center", background: i < 2 ? tone : i === 2 ? surface : surface, border: `2px solid ${i <= 2 ? tone : line}`, boxShadow: i === 2 ? `0 0 0 4px ${soft}` : undefined }}>
             {i < 2 ? <Icon name="check" size={15} color={onTone} /> : <span style={{ width: 7, height: 7, borderRadius: 4, background: i === 2 ? tone : line }} />}
           </span>

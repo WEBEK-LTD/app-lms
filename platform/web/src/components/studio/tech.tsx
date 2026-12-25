@@ -7,6 +7,7 @@ import { isSpecKey, specLabel, type SpecKey } from "@/lib/selling/specs";
 import type { PageColours } from "@/lib/studio/page-colours";
 import { appPalette } from "./app-screens";
 import { besideInk, inkOn, readableOn } from "./inks";
+import { ONE_LINE } from "./leading";
 import { SpecWords } from "./spec-words";
 import { Lines } from "./lines";
 
@@ -278,7 +279,7 @@ export function PcBuilderCanvas(props: TechProps) {
               <span style={{ width: 36, height: 36, borderRadius: 18, display: "grid", placeItems: "center", background: i ? p.fill : accent }}>
                 <Icon name={PART_ICONS[part]!} size={18} color={i ? p.ink : inkOn(accent)} />
               </span>
-              <span style={{ maxWidth: 58, fontSize: 10.5, color: p.muted, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{w[PART_WORDS[part]]}</span>
+              <span style={{ ...ONE_LINE, maxWidth: 58, fontSize: 10.5, color: p.muted }}>{w[PART_WORDS[part]]}</span>
             </span>
           </span>
         ))}

@@ -5,6 +5,7 @@ import type { ScreenDrawing } from "@/lib/studio/screen-drawing";
 import type { AccountMenuEntry, CourseCardLook, CoursePageLook, StudioScreens } from "@/lib/studio/screens";
 import { screenWords, type ScreenWords } from "@/lib/studio/screen-words";
 import { alpha, inkOn, luminance, mix, readableOn, visibleOn } from "./inks";
+import { ONE_LINE } from "./leading";
 import { Lines } from "./lines";
 
 /**
@@ -219,7 +220,7 @@ function card(p: Palette, radius = 16): CSSProperties {
   return { background: p.surface, border: `1px solid ${p.dark ? p.border : p.border}`, borderRadius: radius };
 }
 
-const one: CSSProperties = { whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" };
+const one: CSSProperties = ONE_LINE;
 
 /** A price without its zero cents ("₺1,450.00" → "₺1,450"); null without one. */
 export function plainPrice(price: string | null | undefined): string | null {

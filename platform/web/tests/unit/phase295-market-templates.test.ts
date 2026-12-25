@@ -101,12 +101,12 @@ const digest = (value: unknown) => createHash("sha256").update(JSON.stringify(va
  */
 const LOOKS: Record<string, string> = {
   delivery: "84ab8258fcb12baa",
-  food: "481c5e59d2fb6f6b",
+  food: "a3e9a7b0561ab290",
   marketplace: "7dfc82b71bdae365",
   rides: "aae8b4faa8812418",
   taxi: "f6d240278aae23bc",
   school: "48bb4e47bf7c3079",
-  instructors: "57baa547e16d9ebe",
+  instructors: "22fbeca3125cc172",
   travel: "2a7fa6f742cf96f3",
   premium_academy: "24ba0f8b26b3a613",
   flowers: "c84d519599a766de",

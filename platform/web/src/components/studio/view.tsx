@@ -42,7 +42,7 @@ import { Cover } from "./covers";
 import { GreetingText, TrackingCard } from "./tracking";
 // 128 The icons that point along the reading direction, mirrored in Arabic.
 import { mirrored } from "./mirrored";
-import { ARABIC_SCRIPT, leadingFor } from "./leading";
+import { ARABIC_SCRIPT, leadingFor, ONE_LINE } from "./leading";
 import { drawnIcon } from "./drawn-icon";
 // 130 The live cards' premium looks.
 import { LiveLookCard, liveLookOf } from "./live-looks";
@@ -445,7 +445,7 @@ function Header(props: ViewProps & { header: StudioHeader; under?: { scrolled: b
       ) : header.type === "title" ? (
         <>
           {buttons.includes("menu") ? icon("menu") : null}
-          <span style={{ flex: 1, fontWeight: 800, fontSize: 18, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{title}</span>
+          <span style={{ ...ONE_LINE, flex: 1, fontWeight: 800, fontSize: 18 }}>{title}</span>
           {buttons.filter((b) => b !== "menu").map(icon)}
         </>
       ) : header.type === "title_search" ? (
@@ -543,6 +543,8 @@ function Tabs({ look, dark, lang, defaultLang, editing }: ViewProps) {
         alignSelf: dock ? "center" : undefined,
         gap: dock ? 6 : undefined,
         padding: design === "segment" ? "5px" : design === "folder" ? "14px 6px 8px" : design === "float" ? "11px 6px" : dock ? "8px" : petal ? "9px 6px 8px" : "8px 6px",
+        minHeight: petal ? 70 : undefined,
+        boxSizing: petal ? "border-box" : undefined,
         borderRadius: margin || design === "island" ? radius : radius || 18,
         // 131.22 The petal: a soft wash of the open tab's colour toward the bar's foot, a hairline of light at its top.
         background: notched ? undefined : petal ? `linear-gradient(180deg, ${background}, ${mixHex(background.startsWith("#") ? background : "#FFFFFF", activeColour, dark ? 0.1 : 0.07)})` : background,
@@ -583,12 +585,13 @@ function Tabs({ look, dark, lang, defaultLang, editing }: ViewProps) {
         // 131.22 The petal's raised bloom: a petal-shaped button in the open colour's gradient, ringed in the page's colour, its name under it.
         if (i === center && petal) {
           return (
-            <div key={tab?.id ?? "more"} data-studio-tab-center="" data-studio-tab-design="petal" title={label} style={{ display: "flex", flex: 1.1, flexDirection: "column", alignItems: "center", gap: 3 }}>
-              <span style={{ position: "relative", marginTop: -34, width: 56, height: 56, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <span aria-hidden="true" style={{ position: "absolute", inset: 0, borderRadius: "50% 50% 50% 16%", transform: "rotate(-45deg)", background: `linear-gradient(135deg, ${mixHex(activeColour, "#FFFFFF", 0.18)}, ${activeColour} 55%, ${mixHex(activeColour, "#000000", 0.25)})`, boxShadow: `0 0 0 4px ${page}, 0 10px 22px ${dark ? "rgba(0,0,0,0.5)" : "rgba(42,18,28,0.28)"}` }} />
+            // 295.16 In the app's own measures: its tip, ring and all, ends over its name (it covered half of it).
+            <div key={tab?.id ?? "more"} data-studio-tab-center="" data-studio-tab-design="petal" title={label} style={{ position: "relative", flex: 1.1, alignSelf: "stretch", minWidth: 0 }}>
+              <span style={{ position: "absolute", top: -28, left: "50%", marginLeft: -29, width: 58, height: 58, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <span aria-hidden="true" style={{ position: "absolute", inset: 7, borderRadius: "22px 22px 22px 5px", transform: "rotate(-45deg)", background: `linear-gradient(135deg, ${mixHex(activeColour, "#FFFFFF", 0.18)}, ${activeColour} 55%, ${mixHex(activeColour, "#000000", 0.25)})`, boxShadow: `0 0 0 4px ${page}, 0 10px 22px ${dark ? "rgba(0,0,0,0.5)" : "rgba(42,18,28,0.28)"}` }} />
                 <span style={{ position: "relative", color: onFill(activeColour), display: "flex" }}>{glyph}</span>
               </span>
-              {labels !== "never" ? <span data-studio-tab-name="" style={{ fontWeight: 700, color: activeColour, whiteSpace: "nowrap" }}>{label}</span> : null}
+              {labels !== "never" ? <span data-studio-tab-name="" style={{ position: "absolute", insetInline: 0, bottom: 0, textAlign: "center", fontSize: 11.5, lineHeight: 1.25, fontWeight: 700, color: activeColour, whiteSpace: "nowrap" }}>{label}</span> : null}
             </div>
           );
         }
@@ -608,7 +611,7 @@ function Tabs({ look, dark, lang, defaultLang, editing }: ViewProps) {
           );
         }
         const showLabel = labels === "always" || (labels === "active" && active);
-        const name = <span data-studio-tab-name="" style={{ maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{label}</span>;
+        const name = <span data-studio-tab-name="" style={{ ...ONE_LINE, maxWidth: "100%" }}>{label}</span>;
         const key = tab?.id ?? "more";
         const tabKey = tab ? tab.id : "more";
         // 119 The open tab with its name beside its icon: a filled pill (lit on the island), a soft bubble or a raised segment; the others icons only.
@@ -1171,7 +1174,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
               {names.map((name, i) => (
                 <span key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, flex: "0 0 auto", width: 68 }}>
                   <span style={{ position: "relative", overflow: "hidden", width: 64, height: 64, borderRadius: "50%", background: shades[i % shades.length] }}>{photo(i)}</span>
-                  <span style={{ fontSize: 11, fontWeight: 600, textAlign: "center", maxWidth: 68, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{name}</span>
+                  <span style={{ ...ONE_LINE, fontSize: 11, fontWeight: 600, textAlign: "center", maxWidth: 68 }}>{name}</span>
                 </span>
               ))}
             </span>
@@ -1412,14 +1415,14 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
                 ) : null}
               </span>
               <span style={{ display: "block", minWidth: 0 }}>
-                <span style={{ display: "block", fontSize: 12, fontWeight: 700, marginTop: layout === "list" ? 0 : 6, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{entry.title}</span>
+                <span style={{ ...ONE_LINE, display: "block", fontSize: 12, fontWeight: 700, marginTop: layout === "list" ? 0 : 6 }}>{entry.title}</span>
                 {entry.sale ? (
                   <span style={{ display: "flex", gap: 5, alignItems: "baseline", fontSize: 11 }}>
                     <span style={{ fontWeight: 800, color: n.sale_badge?.color ? readableOn(n.sale_badge.color, app.surface) : undefined }}>{entry.sale.now}</span>
                     <span style={{ textDecoration: "line-through", opacity: 0.55 }}>{entry.sale.was}</span>
                   </span>
                 ) : entry.price || entry.subtitle ? (
-                  <span style={{ display: "block", fontSize: 11, opacity: 0.7, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{entry.price || entry.subtitle}</span>
+                  <span style={{ ...ONE_LINE, display: "block", fontSize: 11, opacity: 0.7 }}>{entry.price || entry.subtitle}</span>
                 ) : null}
                 {quickAdd ? addButton : null}
               </span>
@@ -1619,7 +1622,7 @@ function ScreenPart(props: ViewProps & { background: string }) {
               <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: 16 }}>
                 apps
               </span>
-              <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{part.name}</span>
+              <span style={ONE_LINE}>{part.name}</span>
               {link(true)}
             </span>
           </span>
@@ -1645,8 +1648,8 @@ function ScreenPart(props: ViewProps & { background: string }) {
               <span style={{ width: 44, height: 44, borderRadius: 12, background: line, flex: "none", opacity: 0.6 + (i % 3) * 0.1 }} />
             )}
             <span style={{ display: "flex", flexDirection: "column", gap: 2, flex: 1, minWidth: 0 }}>
-              <b style={{ fontSize: 13.5, fontWeight: 700, color: ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{e.title}</b>
-              {e.subtitle || e.price ? <span style={{ fontSize: 12, color: soft, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{[e.subtitle, e.price].filter(Boolean).join(" · ")}</span> : null}
+              <b style={{ ...ONE_LINE, fontSize: 13.5, fontWeight: 700, color: ink }}>{e.title}</b>
+              {e.subtitle || e.price ? <span style={{ ...ONE_LINE, fontSize: 12, color: soft }}>{[e.subtitle, e.price].filter(Boolean).join(" · ")}</span> : null}
             </span>
           </span>
         ))}

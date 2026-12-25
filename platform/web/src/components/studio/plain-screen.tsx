@@ -4,6 +4,7 @@ import { isRtl } from "@/lib/i18n/locales";
 import type { ItemSource } from "@/lib/pages/types";
 import { listEntries } from "@/lib/studio/list-entries";
 import { rowsIcon, type PlainRows, type PlainScreen } from "@/lib/studio/plain-screens";
+import { ONE_LINE } from "./leading";
 import { mirrored } from "./mirrored";
 import { ScreenSampleDrawing } from "./screen-sample";
 
@@ -42,7 +43,7 @@ function isDark(colour: string): boolean | null {
   return 0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255) < 140;
 }
 
-const oneLine: CSSProperties = { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" };
+const oneLine: CSSProperties = ONE_LINE;
 
 export function PlainScreenDrawing({ screen, title, pickable, dark, background, lang, brand, search, top }: { screen: PlainScreen; title?: string | null; pickable: Pickable; dark: boolean; background: string; lang: string; brand: string; search: string; top: number }) {
   const night = isDark(background) ?? dark;

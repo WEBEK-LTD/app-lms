@@ -2483,7 +2483,7 @@ export const ar: Record<AppWord, string> = {
   raCourses: "الدورات",
   // 130.1–130.6 Sofra Eats's, Zad's and Sahm Express's Signature looks.
   sofTonight1: "الليلة على الشواية",
-  sofDish1: "مشويات\nمشكّلة.",
+  sofDish1: "مشاوي.",
   sofDish1Line: "كفتة وشيش طاووق وريش ضاني",
   sofTonight2: "من فرن الحجر الليلة",
   sofDish2: "مارجريتا.",

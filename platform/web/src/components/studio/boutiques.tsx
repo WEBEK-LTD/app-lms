@@ -1,6 +1,7 @@
 import type { Pickable } from "@/lib/hosted/pages/pickable";
 import { STUDIO_BOUTIQUE_COUNT, type StudioNode } from "@/lib/pages/types";
 import { APP_WORDS, type AppWordsLang } from "@/lib/studio/app-words";
+import { ONE_LINE } from "./leading";
 
 /**
  * 289 Studio's canvas for the `boutiques` element, drawn as the app draws it
@@ -41,7 +42,7 @@ export function BoutiquesCanvas({ node, pickable, dark, lang, title, color }: { 
       <span style={{ display: "flex", alignItems: "center", gap: 8, padding: 10 }}>
         {logo(b, i, 34)}
         <span style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
-          <span style={{ fontWeight: 700, fontSize: 13.5, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{b.name}</span>
+          <span style={{ ...ONE_LINE, fontWeight: 700, fontSize: 13.5 }}>{b.name}</span>
           {b.area || b.rating ? <span style={{ fontSize: 11.5, opacity: 0.65 }}>{[b.rating ? `★ ${b.rating}` : null, b.area].filter(Boolean).join(" · ")}</span> : null}
         </span>
       </span>
@@ -58,7 +59,7 @@ export function BoutiquesCanvas({ node, pickable, dark, lang, title, color }: { 
           {shown.map((b, i) => (
             <span key={b.id} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, width: 68, flexShrink: 0 }}>
               {logo(b, i, 60)}
-              <span style={{ fontSize: 11.5, maxWidth: 68, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{b.name}</span>
+              <span style={{ ...ONE_LINE, fontSize: 11.5, maxWidth: 68 }}>{b.name}</span>
             </span>
           ))}
         </span>

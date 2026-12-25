@@ -15,3 +15,11 @@ export function leadingFor(designed: number | null | undefined, text: unknown, l
   if (designed == null) return undefined;
   return designed < least && typeof text === "string" && ARABIC_SCRIPT.test(text) ? least : designed;
 }
+
+/**
+ * 295.16 A text on one line, the rest of it as "…". The box that cuts it at
+ * its side cut the feet of its letters too ("حسابي" lost the dots of its ي):
+ * it has room for them under it, taken back by its margin, so nothing beside
+ * it moves. With a margin of its own over it, or a padding, write those after.
+ */
+export const ONE_LINE = { minWidth: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", paddingBottom: "0.3em", marginBottom: "-0.3em" } as const;

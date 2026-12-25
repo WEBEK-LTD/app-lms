@@ -1,4 +1,5 @@
 import type { StudioNode } from "@/lib/pages/types";
+import { ONE_LINE } from "./leading";
 
 /**
  * 128 A `live_status` card in the editor's phone, as the app draws it
@@ -31,7 +32,7 @@ export function LiveStatusCard({ node, color, words }: { node: StudioNode; color
         </span>
       </span>
       <span style={{ flex: "1 1 auto", minWidth: 0 }}>
-        <span style={{ display: "block", fontSize: 14, fontWeight: 800, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{words.title}</span>
+        <span style={{ ...ONE_LINE, display: "block", fontSize: 14, fontWeight: 800 }}>{words.title}</span>
         <span style={{ display: "block", height: 4, borderRadius: 2, background: "rgba(255,255,255,0.3)", marginTop: 7 }}>
           <span style={{ display: "block", width: "70%", height: 4, borderRadius: 2, background: ink }} />
         </span>

@@ -121,6 +121,20 @@ describe("295.10 every page of our templates", () => {
     expect([...tight]).toEqual([]);
   });
 
+  it("295.16 places no icon and no figure by a side that its own direction turns round", () => {
+    // An icon's name and a sum are left to right on an Arabic page too: a side of the page set on the
+    // element itself is then the other one (the club card's motorbike stood on its button).
+    const wrong: string[] = [];
+    let seen = 0;
+    for (const p of pages)
+      for (const [tag] of p.html.matchAll(/<(?:span|bdi|b|i)\b[^>]*(?:material-symbols-rounded|dir="ltr")[^>]*>/g)) {
+        seen++;
+        if (/position:absolute/.test(tag) && /inset-inline-(?:start|end):/.test(tag)) wrong.push(`${p.at}: ${tag.slice(0, 160)}`);
+      }
+    expect(seen).toBeGreaterThan(5_000);
+    expect(wrong).toEqual([]);
+  });
+
   it("draws only icons the site's font has", () => {
     const known = new Set<string>(ICON_NAMES);
     const missing = new Set<string>();

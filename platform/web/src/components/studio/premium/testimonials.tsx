@@ -29,7 +29,10 @@ export function Testimonials(p: PremiumProps) {
           const stars = Math.round(e.value ?? 5);
           return (
             <span key={i} style={{ flex: stacked ? "none" : "0 0 84%", scrollSnapAlign: "start", display: "flex", flexDirection: "column", gap: 12, padding: 18, borderRadius: radius, background: t.card, border: `1px solid ${t.edge}`, boxShadow: dark ? undefined : CARD_SHADOW, color: t.ink, position: "relative" }}>
-              <Icon name="format_quote" size={40} fill color={brand} style={{ position: "absolute", top: 10, insetInlineEnd: 14, opacity: 0.16 }} />
+              {/* 295.16 Placed by the card: an icon's own sides are left to right on an Arabic page too. */}
+              <span aria-hidden="true" style={{ position: "absolute", top: 10, insetInlineEnd: 14, display: "flex", opacity: 0.16 }}>
+                <Icon name="format_quote" size={40} fill color={brand} />
+              </span>
               <span role="img" aria-label={`${stars} / 5`} style={{ display: "flex", gap: 2 }}>
                 {[0, 1, 2, 3, 4].map((s) => (
                   <Icon key={s} name="star" size={18} fill color={s < stars ? t.gold : t.track} />

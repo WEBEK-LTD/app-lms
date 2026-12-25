@@ -7,7 +7,7 @@ import { screenWords } from "@/lib/studio/screen-words";
 import { appPalette, plainPrice } from "./app-screens";
 import { alpha, contrast, inkOn, luminance, mix, readableOn } from "./inks";
 import { Lines } from "./lines";
-import { leadingFor } from "./leading";
+import { leadingFor, ONE_LINE } from "./leading";
 
 /**
  * 130.52 Studio's course screens drawn as the app draws them
@@ -175,7 +175,7 @@ const glass = (radius: number, dark = true): CSSProperties => ({
   WebkitBackdropFilter: "blur(16px)",
 });
 
-const one: CSSProperties = { whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" };
+const one: CSSProperties = ONE_LINE;
 const RATIO = { wide: "16 / 9", tall: "4 / 3", square: "1 / 1" } as const;
 
 function Avatar({ name, size, k }: { name: string; size: number; k: Kit }) {
