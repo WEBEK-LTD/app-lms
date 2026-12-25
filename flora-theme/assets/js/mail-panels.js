@@ -301,7 +301,7 @@
 				});
 				e.addEventListener('blur', function () {
 					setTimeout(function () {
-						if (S.pen() && S.pen().el === e && !(document.activeElement && document.activeElement.closest('.ys-float')) && !K.busyWindow() && document.hasFocus() && document.activeElement !== e) {
+						if (S.pen() && S.pen().el === e && !S.aside() && !K.busyWindow() && document.hasFocus() && document.activeElement !== e) {
 							S.drop();
 							sync();
 						}
@@ -1032,6 +1032,21 @@
 		})), h('p', { cls: 'ys-hint', text: t('blocks_hint') })])]));
 	}
 
+	/** What an empty email offers to begin with. */
+	function hello(e) {
+		if (!S.design.rows.length) {
+			faces();
+		}
+		K.add(e, [K.bloom(8), h('h2', { text: t('hello') }), h('p', { text: t('hello_text') }), h('div', {}, ['scene', 'heading', 'image', 'products'].map(function (x) {
+			var b = h('button', { type: 'button', onclick: function () {
+				add(x, b);
+			} }, [mini(MINI[x]), h('span', { text: S.blocks[x].name })]);
+			return b;
+		})), h('button', { type: 'button', cls: 'ys-hello-go', onclick: function () {
+			openPanel('sections', true);
+		} }, [icon('sections', 19), h('span', { text: t('hello_ready') })])]);
+	}
+
 	var sections = null; // Asked for once, the first time the panel opens.
 
 	function panelSections() {
@@ -1470,6 +1485,7 @@
 		page.stage.insertBefore(inbox(), page.paper);
 		root = h('div', { cls: 'ys-shop', 'data-sheet': '' }, [side, page.stage, set]);
 		paint(root);
+		hello(page.hello);
 		first = K.keep('panel');
 		if (S.small()) {
 			S.device = 'phone';

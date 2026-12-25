@@ -905,6 +905,9 @@
 				o.go(a.toJSON());
 			}
 		});
+		f.on('open', function () {
+			f.content.mode('browse'); // The pictures of the shop first; another can be added from there.
+		});
 		f.open();
 	}
 

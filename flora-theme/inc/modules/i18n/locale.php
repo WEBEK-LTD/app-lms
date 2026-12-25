@@ -263,7 +263,7 @@ function yf_restore_lang() {
 	yf_set_lang( $top['prev'] );
 	if ( $top['reload'] ) {
 		yf_i18n_reload_domains();
-		yf_i18n_direction( get_locale() );
+		yf_i18n_direction( determine_locale() ); // In the admin that is the user's own language, not the site's.
 	}
 	return true;
 }

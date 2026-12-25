@@ -1033,11 +1033,21 @@
 		if (!e) {
 			return;
 		}
+		empty();
 		high = Math.max(Math.ceil(e.getBoundingClientRect().bottom), Math.floor((stage.clientHeight - paper.offsetTop) / k) - 2, 300);
 		if (high !== was) {
 			frame.style.height = high + 'px';
 			paper.style.setProperty('--h', high * k + 'px');
 		}
+	}
+
+	/** An email with nothing in it yet: the invitation lies over the top of the page, and the page makes room for it. */
+	function empty() {
+		var on = !S.design.rows.length && !S.locked && !!hello.firstChild;
+		if (hello.hidden === on) {
+			hello.hidden = !on;
+		}
+		sheet('ye-room', on ? 'body{padding-top:' + Math.ceil(hello.offsetHeight / k) + 'px!important}' : '');
 	}
 
 	function resize() {
@@ -1092,7 +1102,7 @@
 
 	/* ---------------------------------------------------- what lies over it */
 
-	var hov, sel, ring, bar, line, plus, grips = [], overId = null, dragging = null;
+	var hov, sel, ring, bar, line, plus, hello, grips = [], overId = null, dragging = null;
 
 	function put(e, b, pad) {
 		pad = pad || 0;
@@ -1116,6 +1126,7 @@
 		put(ring, f && f.block && !dragging ? box(node(f.row.id)) : null, 0);
 		if (b && !dragging && bar.firstChild) {
 			bar.hidden = false;
+			fold();
 			w = bar.offsetWidth;
 			x = Math.max(6, Math.min(b.x + b.w / 2 - w / 2, paper.clientWidth - w - 6));
 			top = stage.scrollTop - paper.offsetTop + 8;
@@ -1203,12 +1214,8 @@
 				S.nudge(S.at, e.key === 'ArrowUp' ? -1 : 1);
 			}
 		});
-		K.add(bar, [grip]);
-		if (text) {
-			K.add(bar, [h('i', { cls: 'ys-gap' })].concat(S.formats()));
-		}
-		K.add(bar, [
-			h('i', { cls: 'ys-gap' }),
+		K.add(bar, [h('span', { cls: 'ys-bar-a' }, [
+			grip,
 			f.block ? tool({ icon: 'select-parent', label: t('pick_row'), go: function () {
 				S.pick(f.row.id);
 			} }) : null,
@@ -1224,8 +1231,19 @@
 			tool({ icon: 'trash-2', label: t('delete'), cls: ' is-bad', go: function () {
 				S.remove(S.at);
 			} })
-		]);
+		]), text ? h('span', { cls: 'ys-bar-z' }, S.formats(f.block.t === 'text' ? null : ['b', 'e', 'u', 's', 'a', 'k', 'tag'])) : null]);
+		bar.yeFor = '';
 		marks();
+	}
+
+	/** The bar in one line where there is room for it, else its two halves one above the other. */
+	function fold() {
+		var now = S.at + '/' + paper.clientWidth;
+		if (bar.yeFor !== now) {
+			bar.yeFor = now;
+			bar.classList.remove('is-two');
+			bar.classList.toggle('is-two', bar.scrollWidth > paper.clientWidth - 14);
+		}
 	}
 
 	/** Which marks the chosen words carry. */
@@ -1423,7 +1441,7 @@
 	function aim(x, y, rows, whole) {
 		var i, r, edge, cell, n, list, q, prev;
 		if (!rows.length) {
-			return { at: 0, line: { x: 0, y: Math.min(80, high * k / 3), w: paper.clientWidth, h: 0 } };
+			return { at: 0, line: { x: 0, y: hello.offsetHeight / 2 || Math.min(80, high * k / 3), w: paper.clientWidth, h: 0 } };
 		}
 		for (i = 0; i < rows.length - 1 && y > rows[i].q.y + rows[i].q.h; i++) { /* the row at that height */ }
 		r = rows[i];
@@ -1689,10 +1707,11 @@
 		}
 	}
 
-	/** Whether a small window of the editor has the keyboard now (an address, a colour). */
+	/** Whether a small window of the editor has the keyboard now (an address, a colour, a menu). */
 	function aside() {
-		return !!(document.activeElement && document.activeElement.closest && document.activeElement.closest('.ys-float'));
+		return !!(document.activeElement && document.activeElement.closest && document.activeElement.closest('.ys-float,.ym-menu'));
 	}
+	S.aside = aside;
 
 	/** Keeps the words of the pen. */
 	function keep(x, step) {
@@ -1894,15 +1913,19 @@
 	function askTag(at) {
 		K.menu(at, [['hello', 'tag_hello'], ['first_name', 'tag_first'], ['last_name', 'tag_last'], ['email', 'tag_email']].map(function (x) {
 			return { text: t(x[1]), key: '{' + x[0] + '}', go: function () {
-				S.insert('{' + x[0] + '}');
+				S.insert('{' + x[0] + '}', true);
 			} };
 		}));
 	}
 
-	/** Puts words where the pen is. */
-	S.insert = function (s) {
+	/** Puts words where the pen is. word: with a space on each side that has a word of its own. */
+	S.insert = function (s, word) {
 		act(function (y, a, b) {
-			var n = R.put(y, a, b, R.plain(s, y.m[a - 1] && y.c[a - 1] !== '\n' ? y.m[a - 1] : {}));
+			var n;
+			if (word) {
+				s = (a > 0 && /[^\s('’«“"\/-]/.test(y.c[a - 1]) ? ' ' : '') + s + (b < y.c.length && /[^\s,.;:!?…)»”"،؛؟-]/.test(y.c[b]) ? ' ' : '');
+			}
+			n = R.put(y, a, b, R.plain(s, y.m[a - 1] && y.c[a - 1] !== '\n' ? y.m[a - 1] : {}));
 			return [n, n];
 		});
 	};
@@ -2357,7 +2380,8 @@
 		plus = h('button', { type: 'button', cls: 'ys-plus', hidden: true, 'aria-label': t('add_here'), title: t('add_here'), onclick: function () {
 			addRow(plus, plus.at);
 		} }, [icon('plus', 18)]);
-		over = h('div', { cls: 'ys-over', dir: 'ltr' }, [ring, hov, sel, line, plus, bar]);
+		hello = h('div', { cls: 'ys-hello', hidden: true, dir: K.rtl ? 'rtl' : 'ltr' });
+		over = h('div', { cls: 'ys-over', dir: 'ltr' }, [hello, ring, hov, sel, line, plus, bar]);
 		frame = h('iframe', { cls: 'ys-frame', title: t('the_email'), scrolling: 'no' });
 		paper = h('div', { cls: 'ys-paper', dir: 'ltr' }, [frame, h('div', { cls: 'ys-wait', 'aria-hidden': 'true' }, [K.bloom(8)]), over]);
 		stage = h('div', { cls: 'ys-stage' }, [paper]);
@@ -2367,7 +2391,7 @@
 				S.pick(null);
 			}
 		});
-		return { stage: stage, paper: paper };
+		return { stage: stage, paper: paper, hello: hello };
 	};
 
 	S.start = function () {

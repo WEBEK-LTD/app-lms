@@ -480,7 +480,10 @@ function yf_cmp_studio_days() {
 function yf_cmp_studio_start( array $days ) {
 	$langs = array_keys( yf_all_langs() );
 	$out   = array(
-		'button' => array( 'text' => yf_cmp_say( 'See the bouquets', 'Voir les bouquets', 'مشاهدة الباقات' ) ),
+		'button' => array(
+			'text' => yf_cmp_say( 'See the bouquets', 'Voir les bouquets', 'مشاهدة الباقات' ),
+			'mb'   => 20,
+		),
 		'coupon' => array( 'button' => yf_cmp_say( 'Use my code', 'Utiliser mon code', 'استعمال الرمز' ) ),
 		'count'  => array( 'until' => wp_date( 'Y-m-d', time() + 3 * DAY_IN_SECONDS ) . 'T18:00' ),
 		'date'   => array( 'day' => $days ? $days[0][0] : wp_date( 'Y-m-d', time() + 14 * DAY_IN_SECONDS ) ),
@@ -752,6 +755,9 @@ function yf_cmp_studio_words() {
 		'columns'             => __( 'Columns', 'yalla-flora' ),
 		'foot'                => __( 'The end of the email', 'yalla-flora' ),
 		'add_here'            => __( 'Add a row here', 'yalla-flora' ),
+		'hello'               => __( 'What comes first?', 'yalla-flora' ),
+		'hello_text'          => __( 'Drag anything onto the page, or begin with one of these.', 'yalla-flora' ),
+		'hello_ready'         => __( 'Choose a ready section', 'yalla-flora' ),
 		'drag'                => __( 'Drag to move it', 'yalla-flora' ),
 		/* translators: %s: name of the block */
 		'drag_x'              => __( 'Move “%s”: drag it, or use the arrow keys', 'yalla-flora' ),

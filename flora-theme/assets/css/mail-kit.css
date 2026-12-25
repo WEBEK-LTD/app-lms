@@ -224,3 +224,7 @@
  .ym-veil,.ym-win,.ym-menu,.ym-toast,.ym-bloom path,.ym-opt[data-n]::after,.ym-wait::before,.ym-wait::after,.yl-btn.is-busy::after{animation:none!important}
  .ym-frame{transition:none}
 }
+
+/* a name in another direction stays on the side of its column */
+.yl-root[dir=ltr] :is(b,small,span,dd,td)[dir=auto]{text-align:left}
+.yl-root[dir=rtl] :is(b,small,span,dd,td)[dir=auto]{text-align:right}

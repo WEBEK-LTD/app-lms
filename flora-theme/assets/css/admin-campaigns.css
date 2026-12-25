@@ -91,7 +91,7 @@
 .yc-lineat{position:absolute;inset-inline:40px 0;inset-block-end:calc(38px + (100% - 88px)*var(--y));border-block-start:1px solid var(--line-2)}
 .yc-lineat i{position:absolute;inset-inline-end:calc(100% + 8px);inset-block-start:-8px;font-style:normal;font-size:11.5px;line-height:16px;color:var(--faint);font-variant-numeric:tabular-nums}
 .yc-flower{position:relative;flex:1 1 0;min-inline-size:0;block-size:100%;border-radius:12px;outline-offset:-2px}
-.yc-plant{position:absolute;inset-block-end:38px;left:50%;inline-size:0;block-size:calc((100% - 88px)*var(--h));transform-origin:50% 100%;animation:yc-sway calc(6s + var(--n)*.37s) calc(var(--n)*-1.3s) ease-in-out infinite alternate}
+.yc-plant{position:absolute;inset-block-end:38px;left:50%;inline-size:0;block-size:max(24px*var(--s),(100% - 88px)*var(--h));transform-origin:50% 100%;animation:yc-sway calc(6s + var(--n)*.37s) calc(var(--n)*-1.3s) ease-in-out infinite alternate}
 @keyframes yc-sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
 .yc-stem{position:absolute;inset-block:0;left:-1px;inline-size:2px;border-radius:2px;background:linear-gradient(var(--leaf),var(--stem));transform-origin:50% 100%;transition:transform 1s calc(var(--n)*70ms) var(--ease)}
 .yc-leaf{position:absolute;inset-block-end:26%;left:0;inline-size:20px;block-size:10px;border-radius:0 100% 0 100%;background:var(--leaf);transform-origin:0 100%;transform:rotate(-24deg);transition:transform .7s calc(var(--n)*70ms + .6s) var(--spring)}
@@ -101,6 +101,7 @@
 .yc-flower.k2{--p1:#a58bf0;--p2:#cdbdfa;--p3:#ffe08f}
 .yl-root[data-yl-theme="light"] .yc-flower.k1{--p1:#eb9a1d;--p2:#f8c56a;--p3:#fff0c4}
 .yl-root[data-yl-theme="light"] .yc-flower.k2{--p1:#7f5fe0;--p2:#b5a0f3;--p3:#ffd666}
+.yc-flower.is-bud .yc-leaf{display:none}
 .yc-garden:not(.is-up) .yc-stem{transform:scaleY(0)}
 .yc-garden:not(.is-up) .yc-leaf{transform:rotate(-80deg) scale(0)}
 .yc-garden:not(.is-up) .ym-bloom path{animation:none;transform:rotate(var(--a)) scale(0)}
@@ -165,6 +166,9 @@
 .yc-chart svg{position:absolute;inset:0;display:block;overflow:visible}
 .yc-chart text{fill:var(--mut);font:500 11.5px/1 var(--font);font-variant-numeric:tabular-nums}
 .yc-chart .g{stroke:var(--line-2)}
+.yl-root .yc-quiet{position:absolute;inset:0 0 28px 40px;display:grid;place-content:center;justify-items:center;gap:10px;margin:0;color:var(--mut);font-size:14px;text-align:center}
+.yc-chart .yc-quiet .ym-bloom{position:static;inline-size:44px;block-size:44px;opacity:.9;animation:yc-turn 18s linear infinite}
+[dir=rtl] .yc-quiet{direction:rtl}
 .yc-chart .l{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;animation:yc-draw 1.3s var(--ease) both}
 @keyframes yc-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .yc-chart .opens.l{stroke:var(--opens)}.yc-chart .clicks.l{stroke:var(--clicks)}

@@ -256,6 +256,7 @@ function yf_cmp_report_time( array $c ) {
 	$time = (string) get_option( 'time_format', 'H:i' );
 	$out  = array(
 		'step' => $step,
+		'now'  => max( 0, min( $n - 1, intdiv( time() - $from, $step ) ) ), // The hours after it have not come yet.
 		'at'   => array(),
 		'ax'   => array(),
 		'day'  => array(),

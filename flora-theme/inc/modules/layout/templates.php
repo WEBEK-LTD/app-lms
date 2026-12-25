@@ -376,12 +376,16 @@ function yf_layout_is_wc_page() {
 }
 
 /**
- * The <html> direction follows the visitor's language.
+ * The <html> direction follows the visitor's language. The admin keeps its
+ * own: it is written in the language of the person signed in.
  *
  * @param string $output Attributes.
  * @return string
  */
 function yf_layout_language_attributes( $output ) {
+	if ( is_admin() ) {
+		return $output;
+	}
 	$output = (string) preg_replace( '/\s*dir="[^"]*"/', '', $output );
 	return $output . ' dir="' . ( yf_rtl() ? 'rtl' : 'ltr' ) . '"';
 }

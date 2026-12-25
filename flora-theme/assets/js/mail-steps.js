@@ -289,6 +289,7 @@
 				var on = langs.indexOf(b.yeLang) > -1;
 				b.classList.toggle('on', on);
 				b.setAttribute('aria-pressed', on ? 'true' : 'false');
+				b.replaceChild(icon(on ? 'check' : 'plus', 16), b.firstChild);
 			});
 		}
 		mark();
@@ -325,11 +326,15 @@
 
 	/** A sunflower whose seeds are the people: one for each of the first sixty, then more slowly. */
 	function sunflower() {
-		var g = svg('g', { 'class': 'ys-seeds' }), petals = svg('g', { 'class': 'ys-rays' }), e, i, shown = [], old = 0;
-		for (i = 0; i < 21; i++) {
-			petals.appendChild(svg('path', { d: 'M0-62C13-76 12-100 0-112C-12-100-13-76 0-62Z', vars: { '--a': i * 360 / 21 + 'deg', '--i': i } }));
+		var g = svg('g', { 'class': 'ys-seeds' }), petals = svg('g', { 'class': 'ys-rays' }), buds = svg('g', { 'class': 'ys-buds' }), e, i, shown = [], old = 0;
+		function petal(n) {
+			return svg('path', { d: 'M0-62C13-76 12-100 0-112C-12-100-13-76 0-62Z', vars: { '--a': n * 360 / 21 + 'deg', '--i': n } });
 		}
-		e = svg('svg', { viewBox: '-120 -120 240 240', 'class': 'ys-sun', 'aria-hidden': 'true' }, [petals, svg('circle', { r: 63, 'class': 'ys-disc' }), g]);
+		for (i = 0; i < 21; i++) {
+			petals.appendChild(petal(i));
+			buds.appendChild(petal(i));
+		}
+		e = svg('svg', { viewBox: '-120 -120 240 240', 'class': 'ys-sun', 'aria-hidden': 'true' }, [buds, petals, svg('circle', { r: 63, 'class': 'ys-disc' }), g]);
 		e.grow = function (n, langs) {
 			var want = n < 1 ? 0 : (n <= 60 ? n : Math.min(320, Math.round(60 + 42 * Math.log2(n / 60)))), all = 0, keys = Object.keys(langs), cut = [], sum = 0, x, a, r, c;
 			keys.forEach(function (l) {

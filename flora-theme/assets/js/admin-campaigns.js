@@ -511,7 +511,7 @@
 			function hide() {
 				tip.classList.remove('is-on');
 			}
-			a = h('a', { cls: 'yc-flower k' + (i % 3), href: K.safeUrl(c.open), 'aria-label': t('flower', c.name, K.percent(c.opened, c.sent), num(c.sent)), vars: { '--h': (rate / max).toFixed(3), '--s': (0.62 + 0.62 * Math.sqrt(c.sent / big)).toFixed(2), '--n': i }, onpointerenter: show, onfocus: show, onpointerleave: hide, onblur: hide }, [
+			a = h('a', { cls: 'yc-flower k' + (i % 3) + (rate / max < 0.15 ? ' is-bud' : ''), href: K.safeUrl(c.open), 'aria-label': t('flower', c.name, K.percent(c.opened, c.sent), num(c.sent)), vars: { '--h': (rate / max).toFixed(3), '--s': (0.62 + 0.62 * Math.sqrt(c.sent / big)).toFixed(2), '--n': i }, onpointerenter: show, onfocus: show, onpointerleave: hide, onblur: hide }, [
 				h('span', { cls: 'yc-plant' }, [h('i', { cls: 'yc-stem' }), h('i', { cls: 'yc-leaf' }), h('i', { cls: 'yc-leaf is-r' }), K.bloom(8)]),
 				h('span', { cls: 'yc-label', text: c.name })
 			]);
@@ -706,7 +706,7 @@
 
 	/** Opens and clicks, step by step: two lines on one scale. */
 	function overTime(d) {
-		var x = d.time, n = x.at.length, sets = [], box, plot, tip, cur = -1, W = 0, H = 230, L = 40, R = 14, T = 16, B = 28, max = 1, dots = [], cross, table;
+		var x = d.time, n = x.at.length, last = Math.min(n - 1, x.now), quiet, sets = [], box, plot, tip, cur = -1, W = 0, H = 230, L = 40, R = 14, T = 16, B = 28, max = 1, dots = [], cross, table;
 		if (d.opens) {
 			sets.push(['opens', t('opened'), x.opens]);
 		}
@@ -715,6 +715,10 @@
 		}
 		sets.forEach(function (s) {
 			max = Math.max(max, Math.max.apply(null, s[2]));
+			s[2] = s[2].slice(0, last + 1);
+		});
+		quiet = sets.every(function (s) {
+			return Math.max.apply(null, s[2]) === 0;
 		});
 		max = nice(max);
 		function nice(v) {
@@ -751,17 +755,22 @@
 				s.appendChild(text(px(ticks[i]), H - 8, x.ax[ticks[i]], ticks[i] === 0 ? 'start' : (px(ticks[i]) > W - 40 ? 'end' : 'middle')));
 			}
 			dots = [];
+			if (quiet) {
+				plot.appendChild(s);
+				plot.appendChild(h('p', { cls: 'yc-quiet' }, [K.bloom(6), h('span', { text: t('nobody_yet') })]));
+				return;
+			}
 			sets.forEach(function (one) {
 				var line = one[2].map(function (v, k) {
 					return (k ? 'L' : 'M') + px(k).toFixed(1) + ' ' + py(v).toFixed(1);
 				}).join('');
-				s.appendChild(svg('path', { d: line + 'L' + px(n - 1) + ' ' + py(0) + 'L' + px(0) + ' ' + py(0) + 'Z', 'class': 'a ' + one[0] }));
+				s.appendChild(svg('path', { d: line + 'L' + px(last) + ' ' + py(0) + 'L' + px(0) + ' ' + py(0) + 'Z', 'class': 'a ' + one[0] }));
 				s.appendChild(svg('path', { d: line, 'class': 'l ' + one[0], pathLength: 1 }));
 			});
 			cross = svg('line', { y1: T, y2: H - B, 'class': 'x' });
 			s.appendChild(cross);
 			sets.forEach(function (one) {
-				var c = svg('circle', { r: 5, 'class': 'd ' + one[0], cx: px(n - 1), cy: py(one[2][n - 1]) });
+				var c = svg('circle', { r: 5, 'class': 'd ' + one[0], cx: px(last), cy: py(one[2][last]) });
 				dots.push(c);
 				s.appendChild(c);
 			});
@@ -776,7 +785,10 @@
 		}
 		function show(i) {
 			var left;
-			cur = Math.max(0, Math.min(n - 1, i));
+			if (quiet) {
+				return;
+			}
+			cur = Math.max(0, Math.min(last, i));
 			plot.classList.add('is-on');
 			cross.setAttribute('x1', px(cur));
 			cross.setAttribute('x2', px(cur));
@@ -793,17 +805,17 @@
 		function hide() {
 			plot.classList.remove('is-on');
 			tip.classList.remove('is-on');
-			sets.forEach(function (one, k) {
-				dots[k].setAttribute('cx', px(n - 1));
-				dots[k].setAttribute('cy', py(one[2][n - 1]));
+			dots.forEach(function (c, k) {
+				c.setAttribute('cx', px(last));
+				c.setAttribute('cy', py(sets[k][2][last]));
 			});
 		}
 		tip = h('div', { cls: 'yc-tip is-chart' });
-		plot = h('div', { cls: 'yc-chart', dir: 'ltr', tabindex: '0', role: 'img', 'aria-label': t('chart_says', x.at[best(sets[0][2])], sets[0][1], num(sets[0][2][best(sets[0][2])])), onpointermove: function (e) {
+		plot = h('div', { cls: 'yc-chart', dir: 'ltr', tabindex: '0', role: 'img', 'aria-label': quiet ? t('nobody_yet') : t('chart_says', x.at[best(sets[0][2])], sets[0][1], num(sets[0][2][best(sets[0][2])])), onpointermove: function (e) {
 			var r = plot.getBoundingClientRect();
 			show(Math.round((e.clientX - r.left - L) / Math.max(1, W - L - R) * (n - 1)));
 		}, onpointerleave: hide, onblur: hide, onfocus: function () {
-			show(n - 1);
+			show(last);
 		}, onkeydown: function (e) {
 			var step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
 			if (step) {
@@ -818,7 +830,7 @@
 			h('thead', {}, [h('tr', {}, [h('th', { text: t('when') })].concat(sets.map(function (s) {
 				return h('th', { cls: 'r', text: s[1] });
 			})))]),
-			h('tbody', {}, x.at.map(function (a, i) {
+			h('tbody', {}, x.at.slice(0, last + 1).map(function (a, i) {
 				return h('tr', {}, [h('td', { text: a })].concat(sets.map(function (s) {
 					return h('td', { cls: 'r num', text: num(s[2][i]) });
 				})));
