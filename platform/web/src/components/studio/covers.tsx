@@ -68,10 +68,12 @@ function Me({ accent }: { accent: string }) {
 /**
  * The cover and what it holds: `front` laid out over it (the element's own
  * padding, gap and alignment, down the cover), `last` under it, pulled up
- * by `overlap` so it hangs over the cover's foot.
+ * by `overlap` so it hangs over the cover's foot. 295.21 `bar`: first on a
+ * page without a header it reaches under the status bar, that much taller,
+ * what it holds below the bar (the app's `topInset`).
  */
-export function Cover({ node, dark, rtl, front, last, lang = "en" }: { node: StudioNode; dark: boolean; rtl: boolean; front: ReactNode; last: ReactNode | null; lang?: string }) {
-  const height = typeof node.height === "number" ? node.height : node.type === "map_header" ? 320 : 180;
+export function Cover({ node, dark, rtl, front, last, lang = "en", bar = 0 }: { node: StudioNode; dark: boolean; rtl: boolean; front: ReactNode; last: ReactNode | null; lang?: string; bar?: number }) {
+  const height = (typeof node.height === "number" ? node.height : node.type === "map_header" ? 320 : 180) + bar;
   const radius: CSSProperties = node.corners
     ? { borderStartStartRadius: node.corners.top_start ?? 0, borderStartEndRadius: node.corners.top_end ?? 0, borderEndEndRadius: node.corners.bottom_end ?? 0, borderEndStartRadius: node.corners.bottom_start ?? 0 }
     : { borderRadius: node.radius };
@@ -111,7 +113,7 @@ export function Cover({ node, dark, rtl, front, last, lang = "en" }: { node: Stu
             position: "absolute",
             inset: 0,
             boxSizing: "border-box",
-            paddingTop: pad.top ?? 0,
+            paddingTop: (pad.top ?? 0) + bar,
             paddingInlineEnd: pad.end ?? 0,
             paddingBottom: pad.bottom ?? 0,
             paddingInlineStart: pad.start ?? 0,
