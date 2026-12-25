@@ -131,6 +131,14 @@ export const PRODUCT_WIDGETS: readonly WidgetInfo[] = [
   section("yallapp-courier", "courierShots", "The courier's screens", "smartphone", [line("eyebrow", "Label above the title", 60), line("title", "Title"), line("text", "Text", 200)], "The screens are real screens of the app."),
   section(
     "yallapp-courier",
+    "courierCompany",
+    "For delivery companies",
+    "apartment",
+    [line("eyebrow", "Label above the title", 60), line("title", "Title"), line("app", "Button", 60), line("plans", "Link beside it", 80)],
+    "The three steps come from the page's own list. The button opens the delivery app's page, the link Studio's plans.",
+  ),
+  section(
+    "yallapp-courier",
     "courierHelp",
     "Whose app it is",
     "verified",
@@ -229,7 +237,7 @@ export const PRODUCT_WIDGETS: readonly WidgetInfo[] = [
 /** Each page as it is in code, top to bottom; most close with the home page's contact band. */
 export const PRODUCT_SECTIONS: Record<ProductPage, readonly string[]> = {
   "yallapp-studio": ["studioTitle", "studioEditor", "studioApps", "studioKinds", "studioStories", "studioDifferences", "studioPlans", "homeContact"],
-  "yallapp-courier": ["courierHero", "courierJourney", "courierFeatures", "courierShots", "courierHelp", "homeContact"],
+  "yallapp-courier": ["courierHero", "courierJourney", "courierFeatures", "courierShots", "courierCompany", "courierHelp", "homeContact"],
   "yallapp-community": ["communityHero", "communityInside", "communityLooks", "homeContact"],
   demo: ["demoTitle", "demoSignIn", "demoApps", "demoIphone", "homeContact"],
   "demo-studio": ["demoStudioTitle", "demoStudioList", "demoStudioSignIn", "demoIphone", "demoStudioApps", "demoStudioEditor", "demoStudioTry", "homeContact"],

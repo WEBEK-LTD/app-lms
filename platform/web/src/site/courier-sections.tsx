@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element -- the delivery demo's own courier screenshots and the app's icon, already sized. */
+/* eslint-disable @next/next/no-img-element -- the app's own screenshots (mobile/tool/courier_screenshots.sh) and its icon, already sized. */
 import Link from "next/link";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
@@ -17,6 +17,8 @@ import type { PageSection, PageSectionProps } from "./marketing-frame";
  * ivory and cream, Ember for the numbers) with its type and components. Its
  * store buttons come from Admin › Settings › Yallapp Courier (`courierHub`):
  * a store with no link yet has no button, never a link that doesn't work.
+ * 299.15 Its screens are the app's own in the page's language, and a company
+ * reads how its couriers start with it.
  *
  * 281 Its sections, each on its own: the page in code shows them in their
  * order with their built-in texts (src/site/courier-page.tsx), and the site
@@ -24,6 +26,11 @@ import type { PageSection, PageSectionProps } from "./marketing-frame";
  * team changed them (lib/site-editor/products.ts). The steps, the features
  * and the screens stay the page's own lists.
  */
+
+/** 299.15 The app's screens (mobile/test/screenshots/courier_screenshots_test.dart), each in the page's language. */
+type CourierShot = "companies" | "jobs" | "waiting" | "take" | "job";
+const HERO_SHOTS: readonly CourierShot[] = ["take", "jobs"];
+const SHOTS: readonly CourierShot[] = ["companies", "waiting", "take", "job"];
 
 export type Words = {
   title: string;
@@ -40,7 +47,13 @@ export type Words = {
   features: { icon: IconName; name: string; text: string }[];
   shotsTitle: string;
   shotsText: string;
-  shots: { file: string; alt: string }[];
+  /** What each of the app's screens shows, by its picture (public/screens/courier-*.webp). */
+  shots: Record<CourierShot, string>;
+  companyEyebrow: string;
+  companyTitle: string;
+  company: { name: string; text: string }[];
+  companyApp: string;
+  companyPlans: string;
   trust: string;
   trustText: string;
   guide: string;
@@ -76,13 +89,23 @@ export const WORDS: Record<Lang, Words> = {
       { icon: "translate", name: "English, Arabic and Turkish", text: "The app follows the courier's language, right to left in Arabic." },
     ],
     shotsTitle: "The courier's screens",
-    shotsText: "From Yallapp's delivery demo, Sahm Express.",
-    shots: [
-      { file: "sahm-courier", alt: "A job in Yallapp Courier: the pickup and drop-off on a map, the cash to collect and Take this job" },
-      { file: "sahm-courier-on-the-way", alt: "A job on the way in Yallapp Courier: the drop-off on the map, the cash to collect and Delivered" },
-      { file: "sahm-courier-done", alt: "The courier's Done list in Yallapp Courier, with the delivered job" },
-      { file: "delivery-courier", alt: "The courier's jobs in Yallapp Courier, on duty" },
+    shotsText: "Screens of the app itself, with sample companies and jobs.",
+    shots: {
+      companies: "The companies a courier delivers for in Yallapp Courier, each with its jobs waiting",
+      jobs: "A courier's own jobs in Yallapp Courier, on duty: the addresses, the distance and the cash to collect",
+      waiting: "A company's jobs waiting for a courier in Yallapp Courier",
+      take: "A waiting job in Yallapp Courier: the cash to collect, the way on the map and Take this job",
+      job: "A job the courier picked up in Yallapp Courier, with On my way, Delivered and Couldn't deliver",
+    },
+    companyEyebrow: "For delivery companies",
+    companyTitle: "How to start with your couriers",
+    company: [
+      { name: "Make your delivery app", text: "Your customers' app and your dispatch, made in Yallapp Studio on a plan with delivery apps." },
+      { name: "Choose Yallapp Courier", text: "In your delivery settings, say that your couriers work in it. You build and publish nothing for them." },
+      { name: "Add your couriers", text: "Each with a name, a mobile number or email, and a vehicle. They sign in, choose your company and see its jobs under your name and logo." },
     ],
+    companyApp: "See the delivery app",
+    companyPlans: "Studio plans and prices",
     trust: "Made and published by Yallapp.",
     trustText: "Yallapp Courier is Yallapp's own app, for the couriers of the delivery companies that run their apps on Yallapp. On the App Store it is published by Yallapp's developer account, ABDELRAHMAN MAHMOUD, the owner of Yallapp and of yallapp.com.tr.",
     guide: "The Yallapp Courier guide",
@@ -116,13 +139,23 @@ export const WORDS: Record<Lang, Words> = {
       { icon: "translate", name: "العربية والإنجليزية والتركية", text: "يتبع التطبيق لغة المندوب، ومن اليمين إلى اليسار بالعربية." },
     ],
     shotsTitle: "شاشات المندوب",
-    shotsText: "من تطبيق التوصيل التجريبي في Yallapp، سهم إكسبريس.",
-    shots: [
-      { file: "sahm-courier", alt: "مهمة في Yallapp Courier: الاستلام والتسليم على الخريطة، والمبلغ المطلوب تحصيله، وزر قبول المهمة" },
-      { file: "sahm-courier-on-the-way", alt: "مهمة في الطريق في Yallapp Courier: مكان التسليم على الخريطة، والمبلغ المطلوب تحصيله، وزر تم التسليم" },
-      { file: "sahm-courier-done", alt: "قائمة المهام المنتهية للمندوب في Yallapp Courier، وفيها المهمة المسلَّمة" },
-      { file: "delivery-courier", alt: "مهام المندوب في Yallapp Courier أثناء الدوام" },
+    shotsText: "شاشات من التطبيق نفسه، بشركات ومهام نموذجية.",
+    shots: {
+      companies: "الشركات التي يوصّل لها المندوب في Yallapp Courier، ومع كل شركة مهامها المنتظرة",
+      jobs: "مهام المندوب في Yallapp Courier وهو في الخدمة: العناوين والمسافة والمبلغ المطلوب تحصيله",
+      waiting: "مهام الشركة التي تنتظر مندوبًا في Yallapp Courier",
+      take: "مهمة منتظرة في Yallapp Courier: المبلغ المطلوب تحصيله، والطريق على الخريطة، وزر «خذ هذه المهمة»",
+      job: "مهمة استلمها المندوب في Yallapp Courier، بأزرار «في الطريق» و«تم التسليم» و«تعذّر التسليم»",
+    },
+    companyEyebrow: "لشركات التوصيل",
+    companyTitle: "كيف تبدأ مع مناديبك",
+    company: [
+      { name: "أنشئ تطبيق التوصيل", text: "تطبيق عملائك ولوحة تشغيل التوصيل، في Yallapp Studio على باقة تتضمن تطبيقات التوصيل." },
+      { name: "اختر Yallapp Courier", text: "في إعدادات التوصيل، اختر أن يعمل مناديبك فيه. ولا تبني لهم شيئًا ولا تنشره." },
+      { name: "أضف مناديبك", text: "لكل مندوب اسمه، ورقم هاتفه أو بريده الإلكتروني، ومركبته. يسجّل الدخول ويختار شركتك، فيرى مهامها باسمك وشعارك." },
     ],
+    companyApp: "شاهد تطبيق التوصيل",
+    companyPlans: "باقات Studio وأسعارها",
     trust: "من تطوير Yallapp ونشرها.",
     trustText: "Yallapp Courier هو تطبيق Yallapp الخاص بمناديب شركات التوصيل التي تشغّل تطبيقاتها على Yallapp. وينشره على App Store حساب المطوّر الخاص بـ Yallapp باسم ABDELRAHMAN MAHMOUD، مالك Yallapp ونطاق yallapp.com.tr.",
     guide: "دليل Yallapp Courier",
@@ -132,10 +165,10 @@ export const WORDS: Record<Lang, Words> = {
   },
   tr: {
     title: "Yallapp Courier",
-    description: "Yallapp Courier, Yallapp kullanan teslimat şirketlerinin kuryeleri için Yallapp’ın kendi uygulamasıdır: mesaiye başlama ve bitirme, işler ve adımları, teslimat sırasında canlı konum, kodla giriş ve birden çok şirket için tek uygulama.",
-    eyebrow: "Yallapp’ın bir uygulaması",
+    description: "Yallapp Courier, Yallapp kullanan teslimat şirketlerinin kuryeleri için Yallapp'ın kendi uygulamasıdır: mesaiye başlama ve bitirme, işler ve adımları, teslimat sırasında canlı konum, kodla giriş ve birden çok şirket için tek uygulama.",
+    eyebrow: "Yallapp'ın bir uygulaması",
     headline: "Her teslimat, kuryenizin cebinde.",
-    sub: "Yallapp’taki teslimat şirketlerinin kuryeleri için Yallapp’ın kendi uygulaması: işleri, her adımı ve yolu, çalıştıkları her şirket için.",
+    sub: "Yallapp'taki teslimat şirketlerinin kuryeleri için Yallapp'ın kendi uygulaması: işleri, her adımı ve yolu, çalıştıkları her şirket için.",
     journeyEyebrow: "Adım adım teslimat",
     featuresEyebrow: "Uygulama",
     shotsEyebrow: "Uygulamadan",
@@ -149,22 +182,32 @@ export const WORDS: Record<Lang, Words> = {
     featuresTitle: "İçinde neler var",
     features: [
       { icon: "login", name: "Kodla giriş", text: "Kuryenin cep telefonuna ya da e-postasına bir kod. Şifre yok." },
-      { icon: "apartment", name: "Birden çok şirket için tek uygulama", text: "Yallapp’ta birden fazla şirkete çalışan kurye aralarında geçiş yapar." },
+      { icon: "apartment", name: "Birden çok şirket için tek uygulama", text: "Yallapp'ta birden fazla şirkete çalışan kurye aralarında geçiş yapar." },
       { icon: "schedule", name: "Mesaide ve mesai dışında", text: "Kuryeler başlarken mesaiye girer; işler yalnızca mesaidekilere gelir." },
       { icon: "payments", name: "Tahsilatlı işler", text: "Her iş nereden alınacağını, nereye bırakılacağını ve ne tahsil edileceğini söyler." },
       { icon: "my_location", name: "Yalnızca teslimatta canlı konum", text: "Konum paket yoldayken gider, sonra durur." },
       { icon: "translate", name: "Türkçe, İngilizce ve Arapça", text: "Uygulama kuryenin dilini izler; Arapçada sağdan sola." },
     ],
     shotsTitle: "Kuryenin ekranları",
-    shotsText: "Yallapp’ın teslimat demosu Sahm Express’ten.",
-    shots: [
-      { file: "sahm-courier", alt: "Yallapp Courier’da bir iş: haritada alış ve teslim noktaları, tahsil edilecek nakit ve İşi al" },
-      { file: "sahm-courier-on-the-way", alt: "Yallapp Courier’da yoldaki bir iş: haritada teslim noktası, tahsil edilecek nakit ve Teslim edildi" },
-      { file: "sahm-courier-done", alt: "Yallapp Courier’da kuryenin Biten listesi, teslim edilen işle" },
-      { file: "delivery-courier", alt: "Yallapp Courier’da mesaideki kuryenin işleri" },
+    shotsText: "Uygulamanın kendi ekranları, örnek şirketler ve işlerle.",
+    shots: {
+      companies: "Yallapp Courier'da kuryenin teslimat yaptığı şirketler, her biri bekleyen işleriyle",
+      jobs: "Yallapp Courier'da görevdeki kuryenin işleri: adresler, mesafe ve tahsil edilecek nakit",
+      waiting: "Yallapp Courier'da şirketin kurye bekleyen işleri",
+      take: "Yallapp Courier'da bekleyen bir iş: tahsil edilecek nakit, haritada yol ve Bu işi al düğmesi",
+      job: "Yallapp Courier'da alınmış bir iş; Yoldayım, Teslim edildi ve Teslim edemedim düğmeleriyle",
+    },
+    companyEyebrow: "Teslimat şirketleri için",
+    companyTitle: "Kuryelerinizle nasıl başlarsınız",
+    company: [
+      { name: "Teslimat uygulamanızı yapın", text: "Müşterilerinizin uygulaması ve sevk paneliniz, Yallapp Studio'da, teslimat uygulamalarını içeren bir pakette." },
+      { name: "Yallapp Courier'ı seçin", text: "Teslimat ayarlarınızda kuryelerinizin onda çalışacağını seçin. Onlar için hiçbir şey derlemez, hiçbir şey yayınlamazsınız." },
+      { name: "Kuryelerinizi ekleyin", text: "Her birini adı, cep telefonu ya da e-postası ve aracıyla. Giriş yapar, şirketinizi seçer ve işlerinizi adınız ve logonuzla görürler." },
     ],
-    trust: "Yallapp tarafından yapıldı ve yayımlandı.",
-    trustText: "Yallapp Courier, uygulamalarını Yallapp’ta çalıştıran teslimat şirketlerinin kuryeleri için Yallapp’ın kendi uygulamasıdır. App Store’da Yallapp’ın ve yallapp.com.tr’nin sahibi ABDELRAHMAN MAHMOUD’un geliştirici hesabıyla yayımlanır.",
+    companyApp: "Teslimat uygulamasını görün",
+    companyPlans: "Studio paketleri ve fiyatları",
+    trust: "Yallapp tarafından yapıldı ve yayınlandı.",
+    trustText: "Yallapp Courier, uygulamalarını Yallapp'ta çalıştıran teslimat şirketlerinin kuryeleri için Yallapp'ın kendi uygulamasıdır. App Store'da Yallapp'ın ve yallapp.com.tr'nin sahibi ABDELRAHMAN MAHMOUD'un geliştirici hesabıyla yayınlanır.",
     guide: "Yallapp Courier rehberi",
     privacy: "Paylaştıkları: gizlilik politikası, bölüm 3",
     contact: "Bize ulaşın",
@@ -180,11 +223,18 @@ async function storeLinks(): Promise<Links> {
   return { appStore: setting.appStoreUrl || null, googlePlay: setting.playUrl || null };
 }
 
-/** A real screen of the app in the site's own phone frame (components/device-frame.tsx). */
-function Phone({ file, alt, className = "", eager = false }: { file: string; alt: string; className?: string; eager?: boolean }) {
+/** A real screen of the app, in the page's language, in the site's own phone frame (components/device-frame.tsx). */
+function Phone({ shot, lang, className = "", eager = false }: { shot: CourierShot; lang: Lang; className?: string; eager?: boolean }) {
   return (
     <PhoneFrame className={className}>
-      <img src={`/screens/${file}.png`} alt={alt} width={1080} height={2340} loading={eager ? "eager" : "lazy"} className="absolute inset-0 h-full w-full object-cover" />
+      <img
+        src={`/screens/courier-${shot}${lang === "en" ? "" : `-${lang}`}.webp`}
+        alt={WORDS[lang].shots[shot]}
+        width={720}
+        height={1560}
+        loading={eager ? "eager" : "lazy"}
+        className="absolute inset-0 h-full w-full object-cover"
+      />
     </PhoneFrame>
   );
 }
@@ -231,7 +281,6 @@ export async function CourierHero({ lang, w }: PageSectionProps) {
   const words = WORDS[lang];
   const links = await storeLinks();
   const ar = lang === "ar";
-  const [first, second] = words.shots;
   return (
     <section aria-labelledby="courier-title" className="on-dark relative overflow-clip bg-[#0e0d24] text-white" data-courier-hero="">
       <div className="mx-auto grid max-w-[1200px] items-start gap-x-10 gap-y-6 px-4 pt-14 sm:px-6 sm:pt-[88px] min-[900px]:grid-cols-[1.1fr_1fr]">
@@ -251,16 +300,12 @@ export async function CourierHero({ lang, w }: PageSectionProps) {
         </div>
         {/* Two phones, tilted and overlapping; the band's bottom edge cuts them. */}
         <div className="relative h-[400px] sm:h-[560px] min-[900px]:h-auto min-[900px]:min-h-[620px] min-[900px]:self-stretch">
-          {second ? (
-            <div className="absolute start-0 top-20 w-[54%] max-w-[340px] -rotate-6 rtl:rotate-6 min-[900px]:top-36">
-              <Phone file={second.file} alt={second.alt} eager className="w-full" />
-            </div>
-          ) : null}
-          {first ? (
-            <div className="absolute end-0 top-0 w-[58%] max-w-[360px] rotate-[5deg] rtl:-rotate-[5deg] min-[900px]:top-12">
-              <Phone file={first.file} alt={first.alt} eager className="w-full" />
-            </div>
-          ) : null}
+          <div className="absolute start-0 top-20 w-[54%] max-w-[340px] -rotate-6 rtl:rotate-6 min-[900px]:top-36">
+            <Phone shot={HERO_SHOTS[1]!} lang={lang} eager className="w-full" />
+          </div>
+          <div className="absolute end-0 top-0 w-[58%] max-w-[360px] rotate-[5deg] rtl:-rotate-[5deg] min-[900px]:top-12">
+            <Phone shot={HERO_SHOTS[0]!} lang={lang} eager className="w-full" />
+          </div>
         </div>
       </div>
     </section>
@@ -318,15 +363,46 @@ export function CourierFeatures({ lang, w, v }: PageSectionProps) {
 
 /** The courier's screens: four tall phones, staggered, on ivory. */
 export function CourierShots({ lang, w, v }: PageSectionProps) {
-  const words = WORDS[lang];
   return (
     <section aria-label={v("title")} className="bg-ivory" data-courier-shots="">
       <div className="mx-auto flex max-w-[1160px] flex-col gap-12 px-4 py-16 sm:px-6 sm:py-24">
         <SectionTitle eyebrow={v("eyebrow")} title={w("title")} text={v("text") ? w("text") : undefined} />
         <div className="grid grid-cols-2 items-start justify-items-center gap-x-5 gap-y-8 lg:grid-cols-4 lg:gap-x-8">
-          {words.shots.map((s, i) => (
-            <Phone key={s.file} file={s.file} alt={s.alt} className={`w-full max-w-[250px] ${i % 2 ? "mt-12 lg:mt-24" : ""}`} />
+          {SHOTS.map((shot, i) => (
+            <Phone key={shot} shot={shot} lang={lang} className={`w-full max-w-[250px] ${i % 2 ? "mt-12 lg:mt-24" : ""}`} />
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** 299.15 A company's three steps to its couriers working in it, on cream, with the delivery app and Studio's plans to go on to. */
+export function CourierCompany({ lang, w, v }: PageSectionProps) {
+  const lp = (path: string) => localePath(lang, path);
+  return (
+    <section aria-label={v("title")} className="bg-cream" data-courier-company="">
+      <div className="mx-auto flex max-w-[1160px] flex-col gap-12 px-4 py-16 sm:px-6 sm:py-24">
+        <SectionTitle eyebrow={v("eyebrow")} title={w("title")} />
+        <ol className="m-0 grid list-none gap-x-8 gap-y-10 p-0 md:grid-cols-3">
+          {WORDS[lang].company.map((step, i) => (
+            <li key={step.name} className="flex flex-col gap-2.5 border-t border-line-strong pt-6">
+              <span aria-hidden="true" className="text-[13px] font-bold tracking-[1px] text-accent" dir="ltr">
+                {number(i)}
+              </span>
+              <h3 className="m-0 text-xl font-bold">{step.name}</h3>
+              <p className="m-0 text-[15px] leading-relaxed text-ink-4">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+          <Link href={lp("/yallapp-studio/delivery")} className="flex h-[50px] items-center gap-2 rounded-xl bg-midnight px-[22px] text-base font-bold text-white no-underline hover:bg-ink-3 hover:text-white">
+            {w("app")}
+            <Icon name="arrow_forward" size={20} />
+          </Link>
+          <Link href={`${lp("/pricing")}#studio`} className="text-base font-semibold text-ink underline underline-offset-4 hover:text-accent">
+            {w("plans")}
+          </Link>
         </div>
       </div>
     </section>
@@ -378,6 +454,7 @@ export const COURIER_SECTION_COMPONENTS: Record<string, PageSection> = {
   courierJourney: CourierJourney,
   courierFeatures: CourierFeatures,
   courierShots: CourierShots,
+  courierCompany: CourierCompany,
   courierHelp: CourierHelp,
 };
 
@@ -389,6 +466,7 @@ export async function courierWords(lang: Lang): Promise<Record<string, Record<st
     courierJourney: { eyebrow: w.journeyEyebrow, title: w.journeyTitle },
     courierFeatures: { eyebrow: w.featuresEyebrow, title: w.featuresTitle },
     courierShots: { eyebrow: w.shotsEyebrow, title: w.shotsTitle, text: w.shotsText },
+    courierCompany: { eyebrow: w.companyEyebrow, title: w.companyTitle, app: w.companyApp, plans: w.companyPlans },
     courierHelp: { badge: w.eyebrow, title: w.trust, text: w.trustText, guide: w.guide, privacy: w.privacy, contact: w.contact },
   };
 }
