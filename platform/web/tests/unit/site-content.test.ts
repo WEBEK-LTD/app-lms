@@ -6,6 +6,7 @@ import { PRIVACY } from "@/content/legal";
 import { fillValues, headingId, inlineText, markdownToHtml, parseInline, parseMarkdown, safeHref } from "@/lib/content/markdown";
 import { CONTENT_PAGES, contentPage, contentWith, faqMarkdown, parseFaq, parseGuide, readContentForm, titleWithWords } from "@/lib/content/site";
 import { LOCALIZED } from "@/content/localized";
+import { compareParams } from "@/lib/compare";
 import { MemoryStore } from "@/lib/data/memory";
 import { APP_SCREENS, COMPARISON, DASHBOARD_SCREENS, FAQ, FEATURE_GROUPS, INTEGRATION_GROUPS, screenSrc, SOLUTIONS, WEBP_SCREENS } from "@/lib/marketing";
 import { NOW } from "./helpers";
@@ -173,6 +174,7 @@ describe("website content pages", () => {
       if (pathname === "/developers/openapi.yaml") return true;
       if (pathname!.startsWith("/docs/")) return Boolean(docBySlug(pathname!.slice(6)));
       if (pathname!.startsWith("/solutions/")) return SOLUTIONS.some((s) => `/solutions/${s.id}` === pathname);
+      if (pathname!.startsWith("/compare/")) return compareParams().some((p) => `/compare/${p.name}` === pathname);
       return routes.has(pathname!) || pathname!.startsWith("/dashboard");
     };
     const links = (source: string) => [...source.matchAll(/\]\((\/[^)\s]*)\)/g)].map((m) => m[1]!);

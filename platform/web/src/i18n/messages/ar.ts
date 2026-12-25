@@ -610,7 +610,7 @@ export const ar: Messages = {
     previous: "السابق: ",
     next: "التالي: {title}",
     apiReference: "مرجع API",
-    apiReferenceText: "كل نقطة اتصال وحقل ورمز خطأ",
+    apiReferenceText: "كل نقاط الاتصال، وملف بالحقول ورموز الأخطاء",
     ogTitle: "دليل Yallapp",
     sectionGettingStarted: "البداية",
     sectionContent: "محتواك",

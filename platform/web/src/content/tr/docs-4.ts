@@ -19,7 +19,7 @@ D-U-N-S numarası, Dun & Bradstreet'in şirketlere verdiği ücretsiz 9 haneli b
 
 ## Bir Google Play geliştirici hesabı açın
 
-Bir Google hesabıyla **Google Play Console**'a kaydolun, kişisel veya kurum hesabı seçin, tek seferlik kayıt ücretini ödeyin ve kimliğinizi doğrulayın. Yeni kişisel hesaplar üretime yayımlamadan önce test kullanıcılarıyla kapalı bir test yürütmelidir ([Google Play'de yayınlayın](/docs/google-play) rehberine bakın).
+Bir Google hesabıyla **Google Play Console**'a kaydolun, kişisel veya kurum hesabı seçin, tek seferlik kayıt ücretini ödeyin ve kimliğinizi doğrulayın. 13 Kasım 2023'ten sonra açılmış kişisel bir hesapta Google önce en az 12 kişiyle, kesintisiz 14 gün süren kapalı bir test ister; şirket hesabında bu gerekmez ([Google Play'de yayınlayın](/docs/google-play) rehberine bakın).
 
 ## Apple Developer Program'a katılın
 
@@ -27,7 +27,7 @@ Bir Google hesabıyla **Google Play Console**'a kaydolun, kişisel veya kurum he
 
 ## Her pakette bize erişim verin
 
-Her pakette uygulamanızı Google Play ve App Store'da sizin için biz yayımlarız: yayın e-postamızı Play Console'a ve App Store Connect'e admin olarak davet edin (**Yayın** sayfası e-postayı ve adımları gösterir) ya da Google Play hizmet hesabı anahtarını ve App Store Connect API anahtarını **Yayın** adımına ekleyin: [Kurulum adımları](/docs/setup-steps) rehberine bakın. Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps'te kendiniz yayımlarsınız: onları **Yayın › Diğer Android mağazaları**'nda bağlayın, her yeni sürüm oraya kendiliğinden gitsin.
+Her pakette uygulamanızı Google Play'de, paketiniz iPhone uygulamasını içeriyorsa App Store'da da sizin için biz yayımlarız: yayın e-postamızı Play Console'a ve App Store Connect'e admin olarak davet edin (**Yayın** sayfası e-postayı ve adımları gösterir) ya da Google Play hizmet hesabı anahtarını ve App Store Connect API anahtarını **Yayın** adımına ekleyin: [Kurulum adımları](/docs/setup-steps) rehberine bakın. Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps'te kendiniz yayımlarsınız: onları **Yayın › Diğer Android mağazaları**'nda bağlayın, her yeni sürüm oraya kendiliğinden gitsin.
 
 ## Samsung, Huawei ve Xiaomi
 
@@ -68,7 +68,7 @@ Veri güvenliği, kullanıcıların hesaplarını nasıl sildiğini de sorar. Bu
 
 ## Kapalı bir test yürütün
 
-Bir kapalı test sürümü oluşturun ve .aab dosyanızı yükleyin. Yeni kişisel geliştirici hesapları üretime yayımlamadan önce gereken süre boyunca yeterli test kullanıcısıyla kapalı bir test yürütmelidir. Güncel gereksinimi Play Console'da kontrol edin.
+Google Play hesabınız 13 Kasım 2023'ten sonra açılmış kişisel bir hesapsa Google, üretime yayımlamadan önce kapalı bir test ister: en az 12 kişi, kesintisiz 14 gün boyunca testte kalmalıdır. Şirket hesabında bu gerekmez. Bir kapalı test sürümü oluşturun, .aab dosyanızı yükleyin ve test kullanıcılarınızı davet edin. Güncel gereksinimi Play Console gösterir.
 
 ## Üretime yayımlayın
 
@@ -94,7 +94,7 @@ Bundan sonra her derleme, **Derlemeler ve indirmeler**'de bir ilk pay ya da dahi
   "app-store": {
     title: "App Store'da yayınlayın",
     description: "iOS uygulamanızı kendi Apple Developer hesabınızla yayımlayın.",
-    body: `iOS uygulamanızı kendi Apple Developer hesabınızla yayımlayın. iOS uygulaması Growth ve üzeri paketlerle gelir; her pakette her derlemeyi sizin için TestFlight'a yükler ve App Review'a göndeririz.
+    body: `iOS uygulamanızı kendi Apple Developer hesabınızla yayımlayın. iOS uygulaması Growth ve üzeri paketlerle gelir; her derlemeyi sizin için TestFlight'a yükler ve App Review'a göndeririz.
 
 ## Başlamadan önce
 
@@ -119,13 +119,15 @@ Mağaza görsellerinizden alt başlığı, açıklamayı, anahtar kelimeleri, de
 
 App Privacy sorularını yanıtlayın (uygulamanız giriş için telefon numarası ve istediğiniz diğer her şeyi toplar) ve gizlilik politikası bağlantınızı ekleyin.
 
+App Store Connect ayrıca AB hukukuna göre satıcı (trader) olup olmadığınızı sorar. Satıcının adresi, telefon numarası ve e-postası AB'de uygulamanın App Store sayfasında gösterilir.
+
 Uygulamanız Yallapp'e kullanım istatistikleri de gönderir ([Analiz](/docs/analytics) rehberine bakın). App Privacy'de **Usage Data › Product Interaction** ve **Search History**'yi, rastgele kurulum kimliği için de **Identifiers › Device ID**'yi ekleyin. Her biri için amaç olarak **Analytics**'i seçin, "linked to the user's identity" sorusuna **No**, "used for tracking" sorusuna **No** yanıtı verin. Uygulama takip izni istemez ve App Tracking Transparency penceresine ihtiyaç duymaz: reklam kimliği kullanmaz ve veri simsarlarıyla hiçbir şey paylaşmaz.
 
 > İnceleyicilerin giriş yapabilmesi için **App Review Information** altına inceleme telefon numaranızı ve sabit kodunuzu ekleyin: panelin **Uygulamaya giriş** sayfasından ya da WordPress veya kendi API'si olan uygulamalarda **Yayınlama** sayfasındaki **Mağaza inceleme hesabı**ndan (derlemeden önce zorunlu).
 
 ## İncelemeye gönderin
 
-App Store Connect anahtarınızla bunu her pakette sizin için biz yaparız: Apple derlemeyi işledikten sonra sürümü kendiliğinden App Review'a gider ve onaylanınca yayınlanır (**Derlemeler ve indirmeler**'de Apple'ın aşamalı yayınını seçtiyseniz yedi gün boyunca). **Derlemeler ve indirmeler** ne zaman gönderildiğini ya da App Store Connect'in hâlâ neye ihtiyaç duyduğunu söyler; örneğin uygulamanın ilk sürümünün App Privacy yanıtları, Apple'ın API'si bunları dolduramaz. Kendiniz yayımladığınızda derlemeyi seçin, **Add for Review**'u seçin ve gönderin. iOS uygulamanız, Apple'ın kurallarının gerektirdiği gibi ücretli kurslar veya dijital ürünler için satın alma düğmesi göstermez; bu yüzden iOS açıklamasında fiyatlardan ya da bunları satın almaktan söz etmeyin.
+App Store Connect anahtarınızla bunu sizin için biz yaparız: Apple derlemeyi işledikten sonra sürümü kendiliğinden App Review'a gider ve onaylanınca yayınlanır (**Derlemeler ve indirmeler**'de Apple'ın aşamalı yayınını seçtiyseniz yedi gün boyunca). **Derlemeler ve indirmeler** ne zaman gönderildiğini ya da App Store Connect'in hâlâ neye ihtiyaç duyduğunu söyler; örneğin uygulamanın ilk sürümünün App Privacy yanıtları, Apple'ın API'si bunları dolduramaz. Kendiniz yayımladığınızda derlemeyi seçin, **Add for Review**'u seçin ve gönderin. iOS uygulamanız, Apple'ın kurallarının gerektirdiği gibi dijital ürünler için, [uygulama içi satın almayı](/docs/in-app-purchases) açmadığınız sürece ücretli kurslar için de satın alma düğmesi göstermez; bu yüzden iOS açıklamasında fiyatlardan ya da bunları satın almaktan söz etmeyin.
 
 ## İncelemedeyken
 
@@ -146,7 +148,7 @@ Uygulamanızı ekibimiz yayımladığında **Yayın** sayfası App Store'un ince
 
 ## Satıcı hesabınızı oluşturun
 
-Samsung hesabınızla Galaxy Store Seller Portal'a (seller.samsungapps.com) giriş yapın ve profilinizi tamamlayın. Samsung kayıt ücreti almaz. Bir şirket, Seller Portal'da şirket belgeleriyle ticari satıcı statüsüne başvurur; ücretli uygulama satabilmeniz için Samsung bunları kontrol eder.
+Samsung hesabınızla Galaxy Store Seller Portal'a (seller.samsungapps.com) giriş yapın ve profilinizi tamamlayın. Samsung kayıt ücreti almaz; ancak ücretsiz bir uygulama için bile şirket olarak ticari satıcı statüsü gerekir: Seller Portal'da D-U-N-S numaranızla, numaranız yoksa şirket belgelerinizle başvurun. Yalnızca numaranın kontrolü 10 iş gününe kadar sürebilir; bu yüzden erken başvurun.
 
 ## Uygulamanızı ekleyin ve ilk sürümü yükleyin
 
@@ -280,7 +282,7 @@ Otomatik derlemeli paketlerde, uygulamanın kendisini (adını, simgesini, renkl
 
 - **APK**: denemek için doğrudan bir Android telefona kurun.
 - **App Bundle (.aab)**: Google Play'e yüklediğiniz dosya.
-- **iOS derlemesi (.ipa)**: App Store Connect'e yüklediğiniz dosya. Her pakette sizin için TestFlight'a yüklenir ve App Review'a gönderilir. Growth ve üzeri paketlerle gelir ve Yayın adımında App Store Connect API anahtarı gerektirir.
+- **iOS derlemesi (.ipa)**: App Store Connect'e yüklediğiniz dosya. Growth ve üzeri paketlerle gelir ve Yayın adımında App Store Connect API anahtarı gerektirir. Onu sizin için TestFlight'a yükler ve App Review'a göndeririz.
 - **Android yükleme anahtarı**: anahtar deposu ve şifreleri. Google Play'deki gelecekteki her güncelleme bu aynı anahtara ihtiyaç duyar: bir kopyasını güvenli bir yerde saklayın.
 - **Mağaza görselleri**: mağaza simgeleri, öne çıkan görsel, ekran görüntüleriniz ve sayfa metniniz.
 - WordPress sitelerinde **WordPress eklentisi** (.zip).
@@ -307,7 +309,7 @@ APK'yı bir Android telefona kurun (telefon sorduğunda tarayıcınızdan veya d
 
 ## Yeni sürümü yayımlayın
 
-Kendiniz yayımladığınızda yeni .aab'yi (ve .ipa'yı) indirin, ardından Google Play Console'da yeni bir sürüm (ve App Store Connect'te yeni bir versiyon) oluşturun. Her pakette yeni sürümü sizin için Google Play'de üretime ve App Review'a biz yükleriz ve her adımı Derlemeler ve indirmeler sayfasında izleyebilirsiniz. Yallapp'in kendi uygulaması iyileştiğinde uygulamanız da kendiliğinden yeni bir derleme alır. Growth ve üzerinde uygulamanızın ayarlarını değiştirdiğinizde yeni bir derleme kendiliğinden başlar.
+Kendiniz yayımladığınızda yeni .aab'yi (ve .ipa'yı) indirin, ardından Google Play Console'da yeni bir sürüm (ve App Store Connect'te yeni bir versiyon) oluşturun. Her pakette yeni sürümü sizin için Google Play'de üretime, iPhone uygulaması için de App Review'a biz yükleriz ve her adımı Derlemeler ve indirmeler sayfasında izleyebilirsiniz. Yallapp'in kendi uygulaması iyileştiğinde uygulamanız da kendiliğinden yeni bir derleme alır. Growth ve üzerinde uygulamanızın ayarlarını değiştirdiğinizde yeni bir derleme kendiliğinden başlar.
 
 > Her zaman aynı Android imzalama anahtarını kullanın. Google Play farklı bir anahtarla imzalanmış güncellemeleri reddeder.
 
@@ -335,7 +337,7 @@ Bir gizlilik politikası sayfası ekleyin, iki mağazada ve Mağaza sayfası ad�
 
 ## iOS'ta satın almalar
 
-iOS uygulamanız ücretli kurslar veya dijital ürünler satmaz. Fiyatları ve bunları satın alma bağlantılarını App Store açıklamanızdan ve ekran görüntülerinizden kaldırın.
+iOS uygulamanız dijital ürün satmaz; ücretli kursları da yalnızca App Store üzerinden, [uygulama içi satın almayla](/docs/in-app-purchases) satar. Fiyatları ve bunları başka yerden satın alma bağlantılarını App Store açıklamanızdan ve ekran görüntülerinizden kaldırın.
 
 ## Hesap silme
 

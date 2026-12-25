@@ -627,7 +627,7 @@ export const en = {
     previous: "Previous: ",
     next: "Next: {title}",
     apiReference: "API reference",
-    apiReferenceText: "Every endpoint, field and error code",
+    apiReferenceText: "Every endpoint, and a file with the fields and error codes",
     ogTitle: "Yallapp documentation",
     sectionGettingStarted: "Getting started",
     sectionContent: "Your content",

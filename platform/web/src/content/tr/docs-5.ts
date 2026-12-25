@@ -120,11 +120,11 @@ WooCommerce ile satış yapan restoranlar menü ifadelerini kullanır ve ürün 
   "card-payments": {
     title: "iyzico, Kashier, Fawaterk, Stripe veya PayPal ile kartla ödemeler",
     description: "Web sitesi olmayan uygulamalarda kendi iyzico, Kashier, Fawaterk, Stripe veya PayPal hesabınıza kartla ödeme alın.",
-    body: `Web sitesi olmayan uygulamalar kartla ödemeleri **iyzico** (Türkiye), **Kashier** veya **Fawaterk** (Mısır), **Stripe** ya da **PayPal** üzerinden alır: mağazalar siparişleri için, restoranlar ve kafeler, etkinlik düzenleyiciler biletler için, spor salonları üyelikler için, akademiler ücretli kurslar için ve hayır kurumları bağışlar için. Müşteriler kartlarını sağlayıcının güvenli sayfasına girer; Yallapp kartı asla görmez. Bir sipariş, ancak sağlayıcı ödemeyi tam o tutar ve para birimiyle onayladıktan sonra ödendi olarak işaretlenir: sağlayıcıya kendimiz sorarız, bu yüzden bir bağlantı açılarak ödeme taklit edilemez.
+    body: `Web sitesi olmayan uygulamalar kartla ödemeleri **iyzico** (Türkiye), **Kashier** veya **Fawaterk** (Mısır), **Stripe** ya da **PayPal** üzerinden alır: mağazalar siparişleri için, restoranlar ve kafeler, etkinlik düzenleyiciler biletler için, spor salonları üyelikler için, akademiler ücretli kurslar için ve hayır kurumları bağışlar için. Kartla ödeme, Starter dışındaki her pakette vardır. Müşteriler kartlarını sağlayıcının güvenli sayfasına girer; Yallapp kartı asla görmez. Bir sipariş, ancak sağlayıcı ödemeyi tam o tutar ve para birimiyle onayladıktan sonra ödendi olarak işaretlenir: sağlayıcıya kendimiz sorarız, bu yüzden bir bağlantı açılarak ödeme taklit edilemez.
 
 ## Kendi ödeme hesabınızı kullanın
 
-**Ürünler** sayfasında (ya da fiyatlarınızı belirlediğiniz sayfada: **Kurslar**, **Menü**, **Etkinlikler**, **Üyelik planları**, **Kampanyalar**) **Kartla ödemeler** altında **Kendi ödeme hesabınızı kullanın**'ı açın, sağlayıcınızı seçin ve anahtarlarınızı yapıştırın. Ödemeler doğrudan hesabınıza geçer.
+**Ürünler** sayfasında (ya da fiyatlarınızı belirlediğiniz sayfada: **Kurslar**, **Menü**, **Etkinlikler**, **Üyelik paketleri**, **Kampanyalar**) **Kartla ödemeler** altında **Kendi ödeme hesabınızı kullanın**'ı açın, sağlayıcınızı seçin ve anahtarlarınızı yapıştırın. Ödemeler doğrudan hesabınıza geçer.
 
 - **iyzico**: iyzico üye işyeri panelinde Settings altındaki **API key** ve **Secret key**. Fiyatlar TRY, USD veya EUR.
 - **Kashier**: Kashier panelinde Integrate now altındaki **Merchant ID** (MID-…), **Payment API key** ve **Secret key**. Fiyatlar EGP, USD veya EUR.
@@ -142,7 +142,7 @@ Her işletme müşterilerinin ödemelerini kendi ödeme sağlayıcısı hesabın
 
 ## Banka havalesi ve kendi yönteminiz
 
-Müşteriler size uygulamanın dışında doğrudan da ödeyebilir: **banka havalesiyle** ya da kapıda ödeme veya bir mobil cüzdan gibi kendi yönteminizle. Aynı sayfada, **Banka havalesi ve kendi yönteminiz** altında **Banka bilgileri**ni (banka, hesap sahibi ve IBAN, müşterilerin görmesi gerektiği gibi), isterseniz **Kendi yönteminizin adı**nı ve **Müşterinin yapacağı**nı, bir de **Ödeme süresi**ni (varsayılan 3 gün) yazın. Bir kutuyu boş bırakmak o yöntemi kapatır. Bir işletme bunları kartla ödemeyle birlikte ya da onun yerine sunabilir.
+Müşteriler size uygulamanın dışında doğrudan da ödeyebilir: **banka havalesiyle** ya da kapıda ödeme veya bir mobil cüzdan gibi kendi yönteminizle. Aynı sayfada, **Banka havalesi ve kendi yönteminiz** altında **Banka bilgileri**ni (banka, hesap sahibi ve IBAN, müşterilerin görmesi gerektiği gibi), isterseniz **Kendi yönteminizin adı**nı ve **Müşterinin yapacağı**nı, bir de **Ödeme süresi**ni (varsayılan 3 gün) yazın. Bir kutuyu boş bırakmak o yöntemi kapatır. Bir işletme bunları aynı paketlerde kartla ödemeyle birlikte ya da onun yerine sunabilir.
 
 - Ödeme sayfasında müşteri nasıl ödeyeceğini seçer. Banka havalesi veya kendi yönteminizle bilgilerinizi görür, siparişi verir ve bunları toplam tutar ve son ödeme günüyle birlikte e-postayla da alır. Ödemesiyle birlikte sipariş numarasını belirtir.
 - Sipariş, **Siparişler** sayfasında **Ödeme bekleniyor** altında bekler (size e-posta gelir). Para ulaştığında **Ödendi olarak işaretle**'yi seçin: sipariş kartla ödenmiş gibi devam eder (kurs açılır, biletler düzenlenir, üyelik başlar, restoranın siparişi mutfağa düşer) ve müşteri makbuzunu alır. Ödemezse **Siparişi iptal et**'i seçin: bilet siparişinin yerleri yeniden satışa çıkar. Bilet yerleri ödeme süresi boyunca ayrılır.
@@ -164,7 +164,7 @@ Bir sipariş ödendiğinde (kartla ya da banka havalesi veya kendi yönteminizde
 
 ## Ücretli kurslar
 
-Web sitesi olmayan akademi uygulamaları ücretli kursları aynı şekilde, yalnızca Android'de satar: öğrenci ödeme sayfasında öder ve ödeme onaylandığında kursa kaydedilir. Apple'ın kuralları gereği iPhone uygulaması ücretli kurslar için satın alma düğmesi göstermez.
+Web sitesi olmayan akademi uygulamaları ücretli kursları aynı şekilde, yalnızca Android'de satar: öğrenci ödeme sayfasında öder ve ödeme onaylandığında kursa kaydedilir. Apple'ın kuralları gereği iPhone uygulaması, [uygulama içi satın almayı](/docs/in-app-purchases) açmadığınız sürece ücretli kurslar için satın alma düğmesi göstermez; açtığınızda kurslar iki telefonda da Google Play ve App Store üzerinden satın alınır.
 
 ## Bağışlar
 
@@ -243,8 +243,8 @@ Amelia, BookingPress veya LatePoint ile randevu alan klinikler doktor, hasta ve 
   },
   fitness: {
     title: "Spor salonları ve stüdyolar: ders programı, dersler ve üyelikler",
-    description: "Web siteniz olmadan bir Spor salonu ve fitness uygulaması çalıştırın: haftalık dersleriniz, her dersteki yerler, üyelik planları ve üyeleriniz.",
-    body: `Spor salonu ve fitness uygulaması, grup dersleri ve üyelikleri olan bir Randevu uygulamasıdır. **Uygulama kurulumu**'nun ilk sayfasında **Spor salonu ve fitness**'ı, ardından Web sitesi adımında **Web sitem yok**'u seçin. Panelinizin menüsü bu durumda **Dersler ve eğitmenler**, **Ders programı**, **Üyelik planları**, **Üyeler**, **Özel dersler** ve **Siparişler**'i gösterir.
+    description: "Web siteniz olmadan bir Spor salonu ve fitness uygulaması çalıştırın: haftalık dersleriniz, her dersteki yerler, üyelik paketleri ve üyeleriniz.",
+    body: `Spor salonu ve fitness uygulaması, grup dersleri ve üyelikleri olan bir Randevu uygulamasıdır. **Uygulama kurulumu**'nun ilk sayfasında **Spor salonu ve fitness**'ı, ardından Web sitesi adımında **Web sitem yok**'u seçin. Panelinizin menüsü bu durumda **Dersler ve eğitmenler**, **Ders programı**, **Üyelik paketleri**, **Üyeler**, **Özel dersler** ve **Siparişler**'i gösterir.
 
 ## Dersler ve eğitmenler
 
@@ -262,13 +262,13 @@ Bir kaydı değiştirmek yaklaşan derslerini değiştirir; birinin zaten yer ay
 
 Üyeler bir gün seçer, her dersi eğitmeni ve kalan yerleriyle görür ve tek dokunuşla yer ayırtır. Pek çok üye aynı anda yer ayırtsa bile, yalnızca boş yer kaldığı sürece yer ayrılır. Üyeler, **Dersler ve eğitmenler**'deki randevu kurallarınızda **En geç şu kadar saat önce iptal** altında belirlenen süreye kadar yerlerini bırakabilir.
 
-## Üyelik planları
+## Üyelik paketleri
 
-**Üyelik planları**'nda her planı fiyatı ve süresiyle ekleyin: **Aylık**, **3 ayda bir**, **Yıllık** ya da bitiş tarihi olmayan bir **Ders paketi**. Belirli sayıda ders içeren bir plan için **Dahil dersler**'i doldurun ya da sınırsız ders için boş bırakın (ders paketinin her zaman bir sayısı vardır). Bir planın satışını durdurmak için **Uygulamada satışta**'yı kapatın; satın alınmış üyelikler devam eder.
+**Üyelik paketleri**'nde her paketi fiyatı ve süresiyle ekleyin: **Aylık**, **3 ayda bir**, **Yıllık** ya da bitiş tarihi olmayan bir **Ders paketi**. Belirli sayıda ders içeren bir paket için **Dahil dersler**'i doldurun ya da sınırsız ders için boş bırakın (ders paketinin her zaman bir sayısı vardır). Bir paketin satışını durdurmak için **Uygulamada satışta**'yı kapatın; satın alınmış üyelikler devam eder.
 
-Derslere yalnızca üyelerin yer ayırtabilmesi için **Dersler üyelik gerektirir**'i açın. Bu durumda her rezervasyon ders sayılı bir planın bir dersini kullanır ve zamanında iptal etmek onu geri verir. Kapalıyken, giriş yapmış herkes ders ayırtabilir ve ödemeyi işletmenizde yapar.
+Derslere yalnızca üyelerin yer ayırtabilmesi için **Dersler üyelik gerektirir**'i açın. Bu durumda her rezervasyon ders sayılı bir paketin bir dersini kullanır ve zamanında iptal etmek onu geri verir. Kapalıyken, giriş yapmış herkes ders ayırtabilir ve ödemeyi işletmenizde yapar.
 
-Üyeler uygulamada bir plan satın alır ve ödeme sayfanızda kartla öder; üyelik hemen başlar. Kartla ödemeleri **Üyelik planları**'nın altında ayarlayın: [Kartla ödemeler](/docs/card-payments) sayfasına bakın. Ödenen üyelikler **Siparişler**'de de görünür.
+Üyeler uygulamada bir paket satın alır ve ödeme sayfanızda kartla öder; üyelik hemen başlar. Kartla ödemeleri **Üyelik paketleri**'nin altında ayarlayın: [Kartla ödemeler](/docs/card-payments) sayfasına bakın. Ödenen üyelikler **Siparişler**'de de görünür.
 
 ## Üyeler
 
@@ -302,17 +302,17 @@ Büyük videolar parça parça yüklenir. Bağlantı koparsa yükleme kendiliği
 
 Bir görselin bağlantısı herkes için çalışır. Bir videonun veya PDF'in bağlantısı ise **Bağlantıyı paylaş**'ı seçmediğiniz sürece yalnızca derslerde açılır. Her dosya yeniden adlandırılabilir; silmek alanını hemen boşaltır ve onu kullanan dersler videosunu kaybeder.
 
-Planınızda çevrimdışı mod varsa, çevrimdışı izleme için indirmeler Medya'daki videolarla çalışır.
+Paketinizde çevrimdışı mod varsa, çevrimdışı izleme için indirmeler Medya'daki videolarla çalışır.
 
 ## Depolama
 
-Her plan depolama alanı içerir: Starter'da **2 GB**, Growth'ta **20 GB**, Pro'da **100 GB** ve Business'ta **500 GB**. **Medya**'nın üstü dosyalarınızın ne kadar yer kapladığını gösterir. Bir dosya, yüklemesi başlar başlamaz sayılır.
+Her paket depolama alanı içerir; ne kadar olduğu [fiyatlar sayfasında](/pricing) yazar. **Medya**'nın üstü dosyalarınızın ne kadar yer kapladığını gösterir. Bir dosya, yüklemesi başlar başlamaz sayılır.
 
 ## Daha fazla depolama
 
-Medya'da **Daha fazla depolama satın al**'ı seçin ve **+25 GB** veya **+100 GB** gibi bir paket seçin. Plan döneminizde kalan her ay için bir aylık fiyatı kartla ödersiniz ve paket, plan döneminiz bitene kadar geçerlidir. Planınızı kartla yenilediğinizde, ödeme sayfası paketlerinizi de birlikte yenilemeyi önerir; kendiliğinden yenilenen bir plan da bu paketleri her dönem kendisiyle birlikte yeniler. Planınız kendiliğinden yenilenirken satın aldığınız bir paket bu yenilemeye dahil değildir: mevcut dönemle biter, o zaman yeniden satın alırsınız. Başka bir yolla mı ödüyorsunuz? Bize WhatsApp'tan yazın, paketi biz ekleriz.
+Medya'da **Daha fazla depolama satın al**'ı seçin ve bir depolama paketi seçin: her birinin boyutu ve fiyatı üzerinde yazar. Paketinizin döneminde kalan her ay için bir aylık fiyatı kartla ödersiniz ve depolama paketi, paketinizin dönemi bitene kadar geçerlidir. Paketinizi kartla yenilediğinizde, ödeme sayfası depolama paketlerinizi de birlikte yenilemeyi önerir; kendiliğinden yenilenen bir paket de bu depolama paketlerini her dönem kendisiyle birlikte yeniler. Paketiniz kendiliğinden yenilenirken satın aldığınız bir depolama paketi bu yenilemeye dahil değildir: mevcut dönemle biter, o zaman yeniden satın alırsınız. Başka bir yolla mı ödüyorsunuz? Bize WhatsApp'tan yazın, depolama paketini biz ekleriz.
 
-Dosyalarınız depolama alanınızdan fazla yer kaplarken bir paket sona ererse hiçbir şey silinmez ve her şey oynatılmaya devam eder, ancak yeni yüklemeler siz dosya silene veya alan ekleyene kadar bekler. Bunu size e-postayla ve panelinizde bildiririz.
+Dosyalarınız depolama alanınızdan fazla yer kaplarken bir depolama paketi sona ererse hiçbir şey silinmez ve her şey oynatılmaya devam eder, ancak yeni yüklemeler siz dosya silene veya alan ekleyene kadar bekler. Bunu size e-postayla ve panelinizde bildiririz.
 `,
   },
 };

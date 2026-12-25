@@ -31,7 +31,7 @@ Uygulamanızın şablondan önceki tasarımı saklanır: istediğiniz zaman **Ş
 
 ## Tasarımcı olmak
 
-Studio tasarımcılar için ücretsizdir ve şablon tasarlamak için kendi uygulamanız veya planınız olması gerekmez (kendi uygulamanızı yayımlamak yine bir plan gerektirir). [Studio Market](/templates) sayfasında veya panelinizde **Tasarımcı ol** seçin: alıcıların gördüğü adınız, adresiniz, ödeme aldığınız ülke ve Yallapp'ın %25 payı dahil Studio Market tasarımcı koşulları.
+Studio tasarımcılar için ücretsizdir ve şablon tasarlamak için kendi uygulamanız veya paketiniz olması gerekmez (kendi uygulamanızı yayımlamak yine bir paket gerektirir). [Studio Market](/templates) sayfasında veya panelinizde **Tasarımcı ol** seçin: alıcıların gördüğü adınız, adresiniz, ödeme aldığınız ülke ve Yallapp'ın %25 payı dahil Studio Market tasarımcı koşulları.
 
 ## Yayımlamak ve inceleme
 

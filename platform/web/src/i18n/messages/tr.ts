@@ -610,7 +610,7 @@ export const tr: Messages = {
     previous: "Önceki: ",
     next: "Sonraki: {title}",
     apiReference: "API referansı",
-    apiReferenceText: "Her uç nokta, alan ve hata kodu",
+    apiReferenceText: "Tüm uç noktalar, bir de alanları ve hata kodlarını içeren dosya",
     ogTitle: "Yallapp belgeleri",
     sectionGettingStarted: "Başlarken",
     sectionContent: "İçeriğiniz",

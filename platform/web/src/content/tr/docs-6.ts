@@ -18,7 +18,7 @@ Bölüm ve bölümlerin içine ders eklemek için bir kursu açın. Bir dersin *
 ## Ücretsiz ve ücretli kurslar
 
 - **Ücretsiz kurslar**: öğrenciler Android'de ve iOS'ta uygulamadan kaydolur.
-- **Ücretli kurslar**: Android'de kartla ödeme sayfası üzerinden satın alınır ([Kartla ödemeler](/docs/card-payments) sayfasına bakın). Apple'ın kuralları gereği iPhone uygulaması satın alma düğmesi göstermez; başka bir yerden satın alan öğrenciler iPhone'da da öğrenir.
+- **Ücretli kurslar**: Android'de kartla ödeme sayfası üzerinden satın alınır ([Kartla ödemeler](/docs/card-payments) sayfasına bakın). Apple'ın kuralları gereği iPhone uygulaması satın alma düğmesi göstermez; başka bir yerden satın alan öğrenciler iPhone'da da öğrenir. Starter dışındaki her pakette bulunan [uygulama içi satın almayla](/docs/in-app-purchases) kurslar iki telefonda da Google Play ve App Store üzerinden satın alınır.
 
 Ödenen siparişler **Siparişler** sayfasında görünür.
 
@@ -107,7 +107,7 @@ Biri size bir ilan hakkında mesaj gönderdiğinde mesaj **Talepler** sayfasınd
 
 Yallapp eklentisini kurun ([WordPress eklentisini kurun](/docs/wordpress-plugin) sayfasına bakın). Uygulama, **yayınlanmış yazılarınızı** öne çıkan görselleri, kategorileri ve yazarlarıyla gösterir. Özel ve şifre korumalı yazılar asla görünmez. Sabit yazılar manşetlerdir. Makaleler sitenizdeki gibi görünür: görseller, YouTube ve Vimeo videoları ve gömülü içerikler telefona göre boyutlandırılır.
 
-Okurlara yeni yazılardan haber vermek için eklentinin ayarlarında (**Yallapp › Settings › Notifications**) **Notify app users about new posts**'u açın. Böylece her yeni yazı, yazının **In the app** kutusunda **Don't notify app users about this post**'u işaretlemediğiniz sürece uygulamaya giriş yapmış kişilere anlık bildirim olarak gönderilir. Anlık bildirimler için Firebase projeniz gerekir ([Firebase ile anlık bildirimler](/docs/push-notifications) sayfasına bakın).
+Okurlara yeni yazılardan haber vermek için eklentinin ayarlarında (**Yallapp › Settings › Notifications**) **Notify app users about new posts**'u açın. Böylece her yeni yazı, yazının **In the app** kutusunda **Don't notify app users about this post**'u işaretlemediğiniz sürece uygulamaya giriş yapmış kişilere anlık bildirim olarak gönderilir. Anlık bildirimler, kurulduktan sonra çalışır ([Firebase ile anlık bildirimler](/docs/push-notifications) sayfasına bakın).
 
 ## Sitenizin RSS akışından
 
@@ -217,7 +217,7 @@ Bir bağış onaylandığında bağışçı, uygulamanızın adıyla tutarı, ta
 
 ## Bağışçılara güncellemeler
 
-Bir kampanyanın sayfasında **Bağışçılara güncelleme gönder**, uygulamaya giriş yapmışken bu kampanyaya bağış yapan herkese kısa bir mesaj gönderir. Mesaj bildirim kutularına düşer ve kampanyayı açar; telefonlarına anlık bildirim olarak ise yalnızca uygulamanın ayarlarında **Kampanya güncellemeleri**'ni açtılarsa gider. Anlık bildirimler için Firebase projeniz gerekir ([Firebase ile anlık bildirimler](/docs/push-notifications) sayfasına bakın).
+Bir kampanyanın sayfasında **Bağışçılara güncelleme gönder**, uygulamaya giriş yapmışken bu kampanyaya bağış yapan herkese kısa bir mesaj gönderir. Mesaj bildirim kutularına düşer ve kampanyayı açar; telefonlarına anlık bildirim olarak ise yalnızca uygulamanın ayarlarında **Kampanya güncellemeleri**'ni açtılarsa gider. Anlık bildirimler, kurulduktan sonra çalışır ([Firebase ile anlık bildirimler](/docs/push-notifications) sayfasına bakın).
 
 ## Aylık bağışlar
 
@@ -225,56 +225,56 @@ Uygulama tek seferlik bağış alır. Aylık bağışlar için abonelikte kayıt
 `,
   },
   "plans-and-billing": {
-    title: "Planlar, faturalandırma ve kuponlar",
-    description: "Starter, Growth, Pro ve Business planları, plan değiştirme, kartla veya PayPal ile ödeme, kuponlar, yenilemeler ve iadeler.",
-    body: `Her uygulamanın kendi planı vardır. Her plan Android uygulamanızı, anlık bildirimleri, kendi markanızı ve dokümantasyonu içerir.
+    title: "Paketler, faturalandırma ve kuponlar",
+    description: "Starter, Growth, Pro ve Business paketleri, paket değiştirme, kartla veya PayPal ile ödeme, kuponlar, yenilemeler ve iadeler.",
+    body: `Her uygulamanın kendi paketi vardır. Her paket Android uygulamanızı, anlık bildirimleri, kendi markanızı ve dokümantasyonu içerir.
 
 Uygulamanızın **Paket** sayfasındaki **Neye ödüyorsunuz** bölümü, uygulamanın paketini ve fiyatını, bu uygulamanın paket sınırlarından ne kadarını kullandığını (uygulama kullanıcıları, diller, medya alanı), analitiğin ne kadar saklandığını, paketin neleri içerdiğini ve geri kalanının hangi pakette olduğunu gösterir. Birden fazla uygulamanız varsa her birini paketi, fiyatı ve bitiş tarihiyle listeler.
 
-## Dört plan
+## Dört paket
 
-- **Starter**: Google Play, Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps için Android uygulaması, bir içerik kaynağı, basit bir sayfa düzenleyici, bir dil ve en fazla 1.000 uygulama kullanıcısı. Uygulamayı Google Play'de sizin için biz yayınlarız.
-- **Growth**: App Store için iOS uygulaması, tam sayfa düzenleyici, üç dil, uygulamada kartla ödemeler, çevrimdışı mod, otomatik yeniden derlemeler ve en fazla 10.000 uygulama kullanıcısı ekler.
+- **Starter**: Google Play, Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps için Android uygulaması, bir içerik kaynağı, bir dil ve en fazla 1.000 uygulama kullanıcısı.
+- **Growth**: App Store için iOS uygulaması, üç dil, uygulamada kartla ödemeler, çevrimdışı mod, otomatik yeniden derlemeler ve en fazla 10.000 uygulama kullanıcısı ekler.
 - **Pro**: sınırsız uygulama kullanıcısı, tüm diller ve sohbet ekler; öncelikli destekle.
-
-"Sizin için yayınlıyoruz" her pakette var: uygulamanızı ve her güncellemeyi Google Play ve App Store'da biz yayınlarız. Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps, hesabınızı orada bağladığınızda her güncellemeyi kendiliğinden alır.
 - **Business**: Pro'daki her şey, size özel bir hesap yöneticisi ve istek üzerine özel özelliklerle.
+
+"Sizin için yayınlıyoruz" her pakette var: uygulamanızı ve her güncellemeyi Google Play'de, Growth'tan itibaren App Store'da da biz yayınlarız. Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps, hesabınızı orada bağladığınızda her güncellemeyi kendiliğinden alır.
 
 Uygulama kullanıcısı sınırları, bizim barındırdığımız uygulamalara giriş yapan kişileri sayar. WordPress sitenizdeki uygulamalar kullanıcılarını sitenizde, sınırsız olarak tutar. Güncel fiyatlar ve tam karşılaştırma için [fiyatlandırma sayfasına](/pricing) bakın.
 
-## Yallapp Studio planları
+## Yallapp Studio paketleri
 
-Bu dört plan normal uygulamalar içindir. Yallapp Studio'da yapılan projeler bunlardan ayrı, Studio'nun kendi planlarıyla ödenir: bir Studio projesi Starter, Growth, Pro ya da Business'ta olamaz, normal bir uygulama da bir Studio planında olamaz. Bkz. [Yallapp Studio](/docs/yallapp-studio).
+Bu dört paket normal uygulamalar içindir. Yallapp Studio'da yapılan projeler bunlardan ayrı, Studio'nun kendi paketleriyle ödenir: bir Studio projesi Starter, Growth, Pro ya da Business'ta olamaz, normal bir uygulama da bir Studio paketinde olamaz. Bkz. [Yallapp Studio](/docs/yallapp-studio).
 
-## Plan değiştirme
+## Paket değiştirme
 
-**Lisans ve eklenti**'de (WordPress sitesi olmayan uygulamalarda adı **Paket**'tir) mevcut uygulama için başka bir plan seçin. Daha yüksek bir plan hemen başlar, kartla ödenir ve mevcut planınızda kalan günler hesabınıza yansıtılır. Daha düşük bir plan ödenmiş döneminiz bittiğinde başlar; onu ödemediğiniz sürece mevcut planınızı koruyabilirsiniz. Ödendikten sonra gününde başlar: mevcut planınızda daha uzun kalmak için o planı yeniden ödeyin, daha düşük plan ondan sonra tüm süresiyle başlar. Mevcut planınız kendiliğinden yenileniyorsa daha düşük bir plan seçmek bu yenilemeyi durdurur: daha düşük planı en geç başlayacağı gün ödeyin, yoksa uygulama siz ödeyene kadar duraklatılır.
+**Lisans ve eklenti**'de (WordPress sitesi olmayan uygulamalarda adı **Paket**'tir) mevcut uygulama için başka bir paket seçin. Daha yüksek bir paket hemen başlar, kartla ödenir ve mevcut paketinizde kalan günler hesabınıza yansıtılır. Daha düşük bir paket ödenmiş döneminiz bittiğinde başlar; onu ödemediğiniz sürece mevcut paketinizi koruyabilirsiniz. Ödendikten sonra gününde başlar: mevcut paketinizde daha uzun kalmak için o paketi yeniden ödeyin, daha düşük paket ondan sonra tüm süresiyle başlar. Mevcut paketiniz kendiliğinden yenileniyorsa daha düşük bir paket seçmek bu yenilemeyi durdurur: daha düşük paketi en geç başlayacağı gün ödeyin, yoksa uygulama siz ödeyene kadar duraklatılır.
 
 ## Hatırlatmalar
 
-Bir uygulamanın planı bitmeden 7 gün ve 1 gün önce ve bittiği gün, kartla yenileme bağlantısıyla birlikte size e-posta göndeririz ve panelinizde bir uyarı gösteririz. Bir uygulama, uygulama kullanıcısı sınırına yaklaştığında veya ulaştığında da sizi bilgilendiririz.
+Bir uygulamanın paketi bitmeden 7 gün ve 1 gün önce ve bittiği gün, kartla yenileme bağlantısıyla birlikte size e-posta göndeririz ve panelinizde bir uyarı gösteririz. Bir uygulama, uygulama kullanıcısı sınırına yaklaştığında veya ulaştığında da sizi bilgilendiririz.
 
 ## Kartla veya PayPal ile ödeme
 
-Fiyatlar gösterildiğinde, hesabınız etkinleşmeden önce bekleme sayfasında, yenilemek için de **Lisans ve eklenti**'de (veya **Paket**'te) ödersiniz. Dönemi ve ödeme yönteminizi seçin: ABD doları olarak Stripe üzerinden kartla veya PayPal ile. Ardından planınıza basın: düğmesi, ödeyeceğiniz sağlayıcının güvenli sayfasını açar. Ödeme onaylandığında bir e-posta alırsınız; her ödemenin makbuzu aynı sayfada **Ödemeler** altında yer alır. Ödemenizi WhatsApp'tan ekibimizle de ayarlayabilirsiniz.
+İlk dönem için de yenilemek için de uygulamanızın **Lisans ve eklenti** (veya **Paket**) sayfasında ödersiniz. Dönemi ve ödeme yönteminizi seçin: ABD doları olarak Stripe üzerinden kartla veya PayPal ile. Ardından paketinize basın: düğmesi, ödeyeceğiniz sağlayıcının güvenli sayfasını açar. Ödeme onaylandığında bir e-posta alırsınız; her ödemenin makbuzu aynı sayfada **Ödemeler** altında yer alır. Ödemenizi WhatsApp'tan ekibimizle de ayarlayabilirsiniz.
 
 Fiyatlar ABD dolarıdır. Günün kuruyla başka bir para biriminde yaklaşık fiyatı görmek için onu fiyatlar sayfasında veya panelinizde seçin: tahsilat yine ABD doları olarak yapılır ve Stripe ödeme sırasında tutarı kendi para biriminizde gösterebilir. Makbuz tahsil edilen tutarı gösterir.
 
 ## Kuponlar
 
-Bir kupon kodunuz mu var? Planların altındaki **Kupon kodunuz var mı?** bölümünü açın, kodu girin ve **Uygula**'yı seçin. Planlar siz ödemeden önce yeni fiyatlarını gösterir. Bir kupon bazı planlarla, tarihlerle veya ilk ödemeyle sınırlı olabilir. Kupon ilk ödemeyi düşürür. Plan kendiliğinden yenileniyorsa tam fiyatıyla yenilenir: plan, bu fiyatı ve gününü siz ödemeden önce gösterir.
+Bir kupon kodunuz mu var? Paketlerin altındaki **Kupon kodunuz var mı?** bölümünü açın, kodu girin ve **Uygula**'yı seçin. Paketler siz ödemeden önce yeni fiyatlarını gösterir. Bir kupon bazı paketlerle, tarihlerle veya ilk ödemeyle sınırlı olabilir. Kupon ilk ödemeyi düşürür. Paket kendiliğinden yenileniyorsa tam fiyatıyla yenilenir: paket, bu fiyatı ve gününü siz ödemeden önce gösterir.
 
 ## Yenilemeler
 
-Kartla ödenen bir plan, siz iptal edene kadar her dönemin sonunda (1, 6, 12, 24 veya 36 ay) kendiliğinden yenilenir. PayPal'da aylık ve yıllık planlar kendiliğinden yenilenir; diğer dönemler bir kez ödenir. Ömür boyu plan bir kez ödenir ve yenilenmez. **Lisans ve eklenti**'nin (veya **Paket**'in) en üstünde planınızın ne zaman ve hangi tutarla yenileneceğini, **Aboneliği iptal et** ve kartla ödenenlerde **Kartı değiştir** ile birlikte görürsünüz. Yenilenen eklentiler aynı sayfada aşağıda, **Kendiliğinden yenilenenler** altındadır. 12, 24 veya 36 aylık bir plan ya da eklenti yenilenmeden 7 gün önce size e-posta göndeririz. Kupondan sonra tam fiyatla yapılacak ilk yenilemeden önce de aynısını yaparız. Bir yenileme gerçekleşmezse ödemeniz için bir bağlantıyla size e-posta göndeririz.
+Kartla ödenen bir paket, siz iptal edene kadar her dönemin sonunda (1, 6, 12, 24 veya 36 ay) kendiliğinden yenilenir. PayPal'da aylık ve yıllık paketler kendiliğinden yenilenir; diğer dönemler bir kez ödenir. Ömür boyu paket bir kez ödenir ve yenilenmez. **Lisans ve eklenti**'nin (veya **Paket**'in) en üstünde paketinizin ne zaman ve hangi tutarla yenileneceğini, **Aboneliği iptal et** ve kartla ödenenlerde **Kartı değiştir** ile birlikte görürsünüz. Yenilenen eklentiler aynı sayfada aşağıda, **Kendiliğinden yenilenenler** altındadır. 12, 24 veya 36 aylık bir paket ya da eklenti yenilenmeden 7 gün önce size e-posta göndeririz. Kupondan sonra tam fiyatla yapılacak ilk yenilemeden önce de aynısını yaparız. Bir yenileme gerçekleşmezse ödemeniz için bir bağlantıyla size e-posta göndeririz.
 
 ## Aboneliği iptal etme
 
-**Lisans ve eklenti**'nin (veya **Paket**'in) en üstünde **Aboneliği iptal et**'e basın. Başka bir ücret alınmaz ve plan ödediğiniz sürenin sonuna kadar devam eder. O günden önce fikrinizi değiştirirseniz **Aboneliği geri getir**'e basın: o anda ücret alınmaz ve plan eskisi gibi yenilenir. PayPal iptal edilen bir aboneliği yeniden açmaz: bunun yerine **Yeniden abone ol**'a basın; yeni dönem mevcut dönem bitince başlar.
+**Lisans ve eklenti**'nin (veya **Paket**'in) en üstünde **Aboneliği iptal et**'e basın. Başka bir ücret alınmaz ve paket ödediğiniz sürenin sonuna kadar devam eder. O günden önce fikrinizi değiştirirseniz **Aboneliği geri getir**'e basın: o anda ücret alınmaz ve paket eskisi gibi yenilenir. PayPal iptal edilen bir aboneliği yeniden açmaz: bunun yerine **Yeniden abone ol**'a basın; yeni dönem mevcut dönem bitince başlar.
 
 ## Erken ödeme
 
-Bir ödeme, süresini mevcut planınızın sonuna ekler; böylece erken yenilediğinizde hiçbir gün kaybolmaz. O plan kendiliğinden yenileniyorsa ödemeniz yenilemesinin yerini alır ve hiçbir şey iki kez tahsil edilmez. Bir sonraki tahsilat, planınızda hâlâ süre olsa bile, ödeme yaptığınız günden bir dönem sonra gelir: plan, gününü ve tutarını siz ödemeden önce gösterir. Plan yenilenmezse lisansınız etkin olmaktan çıkar ve yeni derlemeler durur.
+Bir ödeme, süresini mevcut paketinizin sonuna ekler; böylece erken yenilediğinizde hiçbir gün kaybolmaz. O paket kendiliğinden yenileniyorsa ödemeniz yenilemesinin yerini alır ve hiçbir şey iki kez tahsil edilmez. Bir sonraki tahsilat, paketinizde hâlâ süre olsa bile, ödeme yaptığınız günden bir dönem sonra gelir: paket, gününü ve tutarını siz ödemeden önce gösterir. Paket yenilenmezse uygulamanız duraklatılır: açanlar uygulamanın duraklatıldığını ve size nasıl ulaşacaklarını görür, yeni derlemeler de durur. Yenilediğinizde geri gelir.
 
 ## İadeler
 
@@ -285,20 +285,20 @@ Hesabınız etkinleştirildikten sonraki 3 gün içinde iptal ederek tam iade al
   },
   "several-apps": {
     title: "Tek hesapta birden fazla uygulama",
-    description: "Aynı hesaptan, her birinin kendi planı ve fiyatı olan birden fazla uygulama çalıştırın.",
+    description: "Aynı hesaptan, her birinin kendi paketi ve fiyatı olan birden fazla uygulama çalıştırın.",
     body: `Bir Yallapp hesabı birden fazla uygulama barındırabilir; örneğin bir akademi ve bir mağaza ya da her markanız için bir uygulama. Hepsini aynı panelden yönetirsiniz.
 
 ## Her uygulama ayrıdır
 
 Her uygulamanın kendi uygulama türü, içerik kaynağı, markası, sayfaları, mağaza sayfası, derlemeleri ve ayarları vardır. Müşterileri, siparişleri ve bildirimleri kendisine aittir.
 
-## Her uygulamanın kendi planı vardır
+## Her uygulamanın kendi paketi vardır
 
-Her uygulamanın kendi planı ve fiyatı vardır ve ayrı yenilenir. Bir uygulamanız Starter'da, diğeri Pro'da olabilir.
+Her uygulamanın kendi paketi ve fiyatı vardır ve ayrı yenilenir. Bir uygulamanız Starter'da, diğeri Pro'da olabilir.
 
 ## Uygulama ekleme
 
-Panelinizin üstündeki uygulama menüsünü açın (mevcut uygulamanızı gösterir) ve **Uygulama ekle**'yi seçin. Uygulama türünü seçin; yeni uygulama aynı [kurulum adımlarından](/docs/setup-steps) geçer. Planı **Lisans** sayfasında kartla ödendiğinde ya da ekibimiz tarafından etkinleştirildiğinde başlar. Bir hesap en fazla 20 uygulama barındırabilir.
+Panelinizin üstündeki uygulama menüsünü açın (mevcut uygulamanızı gösterir) ve **Uygulama ekle**'yi seçin. Uygulama türünü seçin; yeni uygulama aynı [kurulum adımlarından](/docs/setup-steps) geçer. Paketi **Lisans** sayfasında kartla ödendiğinde ya da ekibimiz tarafından etkinleştirildiğinde başlar. Bir hesap en fazla 20 uygulama barındırabilir.
 
 ## Uygulamalar arasında geçiş
 
@@ -390,7 +390,7 @@ Yüklenen videolar geçici bağlantılardan oynatılır. Bir ders uzun süre aç
   chat: {
     title: "Uygulamanızda sohbet",
     description: "Uygulamanızı kullananlar size yazar, bir akademinin öğrencileri her kursun grubunda konuşur: yanıtlar, dosyalar, şikâyetler, birini engellemek ve mesajların ne kadar saklandığı.",
-    body: `**Pro** ve **Business** planlarında uygulamanızda bir **Sohbet** sekmesi olur. Uygulamanızı kullananlar size oradan yazar; siz de paneldeki **Sohbet** sayfasından ya da Yallapp Business'taki **Sohbet** sekmesinden yanıt verirsiniz. İnsanlar birbirlerine asla özelden yazmaz: herkesin sizinle tek bir sohbeti vardır, akademilerde ise her kursun bir grubu olabilir.
+    body: `**Pro** ve **Business** paketlerinde ve her Yallapp Studio paketinde uygulamanızda bir **Sohbet** sekmesi olur. Uygulamanızı kullananlar size oradan yazar; siz de paneldeki **Sohbet** sayfasından ya da Yallapp Business'taki **Sohbet** sekmesinden yanıt verirsiniz. İnsanlar birbirlerine asla özelden yazmaz: herkesin sizinle tek bir sohbeti vardır, akademilerde ise her kursun bir grubu olabilir.
 
 ## Kimler sohbet edebilir
 

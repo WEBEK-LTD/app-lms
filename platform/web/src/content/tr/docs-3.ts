@@ -14,7 +14,7 @@ export const TR_DOCS_3: Record<string, DocTranslation> = {
 
 ## Uygulama türü
 
-**Akademi**, **Mağaza**, **Randevu** veya **Emlak**'ı seçin. [Uygulama türünüzü seçin](/docs/app-types) rehberine bakın.
+**Akademi**, **Mağaza**, **Randevu**, **Emlak** ya da başka bir tür seçin. [Uygulama türünüzü seçin](/docs/app-types) rehberine bakın.
 
 ## Web sitesi
 
@@ -44,7 +44,7 @@ Canlı önizleme seçimlerinizi anında gösterir. Sayfalarınız, ikincil renk,
 ## Yayın
 
 - **App Store Connect API anahtarı**: **App Store Connect › Users and Access › Integrations › App Store Connect API** bölümündeki Issuer ID, Key ID ve özel anahtar (.p8), App Manager rolüyle. iOS uygulamanızı imzalamak için gerekir; o olmadan yalnızca Android uygulamasını alırsınız.
-- **Anlık bildirimler** (isteğe bağlı): Firebase'den google-services.json ve GoogleService-Info.plist dosyalarınız. [Firebase ile anlık bildirimler](/docs/push-notifications) rehberine bakın.
+- **Anlık bildirimler** (isteğe bağlı): **Bildirimleri Yallapp kursun (önerilen)** seçeneğini seçin ya da kendi Firebase'inizin google-services.json ve GoogleService-Info.plist dosyalarını yükleyin. [Firebase ile anlık bildirimler](/docs/push-notifications) rehberine bakın.
 - **Her paket**: uygulamanın yayınını ekibimizden istemediyseniz (**Yayın** sayfası), sizin için Google Play'e yükleyebilmemiz için bir **Google Play hizmet hesabı anahtarı** (JSON) da gerekir. [Google Play'de yayınlayın](/docs/google-play) rehberine bakın.
 
 Anahtarlar şifrelenir, bir daha gösterilmez ve yalnızca başlattığınız derlemeler için kullanılır. Onları istediğiniz zaman kaldırabilirsiniz.
@@ -219,9 +219,11 @@ Arapça, Farsça, İbranice, Urduca, Peştuca ve Uygurca sağdan sola yazılır:
   "push-notifications": {
     title: "Firebase ile anlık bildirimler",
     description: "Bir Firebase projesi oluşturun, uygulamalarınızı ekleyin, Apple anlık bildirimlerini bağlayın ve ilk bildiriminizi gönderin.",
-    body: `Anlık bildirimler kendi Firebase projeniz üzerinden gönderilir; böylece müşterilerinizin cihazları bizim değil sizin hesabınız altında kaydedilir. Firebase bu kullanım için ücretsizdir. Bir kez kurun; yaklaşık 20 dakika sürer.
+    body: `Anlık bildirimler Firebase üzerinden gider; bu, Google'ın bu kullanım için ücretsiz olan bir hizmetidir. Onları sizin için Yallapp kurabilir ya da kendi Firebase projenizi kullanırsınız.
 
-Yallapp'in barındırılan API'sindeki uygulamalar (içeriği Yallapp'te yönetilen ya da bağlı bir mağazası olan) bunların hiçbirine gerek duymaz: **Yayınlama** adımında **Bildirimleri Yallapp kursun (önerilen)** seçeneğini seçin; Yallapp uygulamalarınızı kendi Firebase'ine ekler ve dosyalarını derlemelerinize koyar. Aşağıdaki adımlar **Kendi Firebase'imi kullan** içindir.
+**Yallapp kurduğunda**: Yallapp'in barındırılan API'sindeki uygulamalar (içeriği Yallapp'te yönetilen ya da bağlı bir mağazası olan) ve Yallapp eklentisi 0.4.49 veya sonrası olan WordPress uygulamaları içindir. **Yayınlama** adımında **Bildirimleri Yallapp kursun (önerilen)** seçeneğini seçin; Yallapp uygulamalarınızı kendi Firebase'ine ekler ve dosyalarını derlemelerinize koyar. iPhone'lar için Apple'dan aldığınız APNs anahtarınızı da **iPhone bildirimleri** altına ekleyin; anahtarı oluşturmak, [Apple anlık bildirimlerini bağlayın](#connect-apple-push-notifications) bölümünün 1. adımıdır.
+
+**Kendi Firebase'inizle** müşterilerinizin cihazları bizim değil sizin hesabınız altında kaydedilir. Aynı adımda **Kendi Firebase'imi kullan** seçeneğini seçin ve aşağıdaki adımları bir kez uygulayın; yaklaşık 20 dakika sürer. Kendi API'nizdeki uygulamalar her zaman kendi Firebase'inizi kullanır.
 
 ## Başlamadan önce
 
@@ -241,7 +243,7 @@ Projede **Add app › Android**'i seçin. **Android paket adınızı** Mağaza s
 
 **Add app › Apple (iOS)**'u seçin. **iOS bundle ID'nizi** Mağaza sayfası adımındakiyle birebir aynı girin, uygulamayı kaydedin ve **GoogleService-Info.plist**'i indirin.
 
-## Apple anlık bildirimlerini bağlayın
+## Apple anlık bildirimlerini bağlayın {#connect-apple-push-notifications}
 
 iPhone'lar bildirimleri yalnızca Apple üzerinden alır; bu yüzden Firebase'in Apple'dan bir anahtara ihtiyacı vardır:
 
@@ -404,7 +406,7 @@ Sayılar geldiğinde ülkeyi bağlantıdan çıkarırız ve IP adresini asla sak
 
 ## Ne kadar saklanır
 
-Uygulamanın gönderdikleri (her açılış, ekran veya arama) her planda 90 gün saklanır. Bunlardan hesaplanan günlük toplamlar planınızın belirlediği süre boyunca saklanır: Starter'da 3 ay, Growth'ta 1 yıl, Pro'da 2 yıl ve Business'ta 3 yıl (süreyi **Lisans ve eklenti** sayfasındaki plan ayrıntılarınız ve [fiyatlar sayfası](/pricing) gösterir) ve Analiz sayfası daha geriye gitmez. Uygulamanız silindiğinde her şey silinir. Uygulamanızın gizlilik politikası birinci taraf kullanım istatistikleri kullandığınızı belirtmelidir: [Google Play'de yayınlayın](/docs/google-play) ve [App Store'da yayınlayın](/docs/app-store) rehberlerindeki mağaza yanıtlarına bakın.
+Uygulamanın gönderdikleri (her açılış, ekran veya arama) her pakette 90 gün saklanır. Bunlardan hesaplanan günlük toplamlar paketinizin belirlediği süre boyunca saklanır: Starter'da 3 ay, Growth'ta 1 yıl, Pro'da 2 yıl ve Business'ta 3 yıl (süreyi **Lisans ve eklenti** sayfasındaki paket ayrıntılarınız ve [fiyatlar sayfası](/pricing) gösterir) ve Analiz sayfası daha geriye gitmez. Uygulamanız silindiğinde her şey silinir. Uygulamanızın gizlilik politikası birinci taraf kullanım istatistikleri kullandığınızı belirtmelidir: [Google Play'de yayınlayın](/docs/google-play) ve [App Store'da yayınlayın](/docs/app-store) rehberlerindeki mağaza yanıtlarına bakın.
 
 ---
 
