@@ -227,7 +227,7 @@ describe("60 team members", () => {
       ["order.status", "Order 1042: Completed", "Leyla Kaya"],
     ]);
     expect(knownTranslator("tr")("Order 1042: Completed")).toBe("Sipariş 1042: Tamamlandı");
-    expect(knownTranslator("ar")("Refund of ₺120.00 for order 1042")).toBe("استرداد ₺120.00 من الطلب 1042");
+    expect(knownTranslator("ar")("Refund of ₺120.00 for order 1042")).toBe("استرداد \u200e₺120.00 من الطلب 1042");
     expect(knownTranslator("tr")("Invited kerem@cafe.test as Staff")).toBe("kerem@cafe.test Personel olarak davet edildi");
   });
 

@@ -7,6 +7,7 @@ import { requireClient } from "@/lib/auth/session";
 import { formatCents } from "@/lib/catalog/money";
 import { courseSetup } from "@/lib/courses/setup";
 import { dashboardText } from "@/lib/dashboard-lang";
+import { sumFor } from "@/lib/i18n/sums";
 import { getStore } from "@/lib/data";
 import { dayRange, EARNINGS_PERIODS, paidOrders, periodDays, statements, type EarningsPeriod } from "@/lib/teachers/earnings";
 import { sharePercent } from "@/lib/teachers/service";
@@ -49,7 +50,7 @@ export default async function StatementPage({ searchParams }: { searchParams: Pr
       {/* The page kit: the header, the period's totals, then the statement in a flush Section with its periods. */}
       <PageHead title={t("teachers.statement")} intro={t("teachers.statementIntro")} />
       <StatRow label={t("teachers.statement")}>
-        <Stat icon="payments" label={t("teachers.salesAmount")} value={money(totals.sales)} hint={totals.refunds ? `${t("teachers.refunds")}: ${money(totals.refunds)}` : undefined} />
+        <Stat icon="payments" label={t("teachers.salesAmount")} value={money(totals.sales)} hint={totals.refunds ? `${t("teachers.refunds")}: ${sumFor(lang, money(totals.refunds))}` : undefined} />
         <Stat icon="groups" tone="accent" label={t("teachers.owed")} value={money(totals.owed)} />
         <Stat icon="school" tone="success" label={t("teachers.academy")} value={money(totals.academy)} />
       </StatRow>

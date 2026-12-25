@@ -11,6 +11,7 @@ import { isLifetimeEnd } from "@/lib/billing/periods";
 import { formatAmount } from "@/lib/billing/prices";
 import { getStore } from "@/lib/data";
 import { dashboardText } from "@/lib/dashboard-lang";
+import { sumFor } from "@/lib/i18n/sums";
 import { effectivePlans } from "@/lib/entitlements";
 import { encryptionKey } from "@/lib/env";
 import { supportContact } from "@/lib/agencies/current";
@@ -466,7 +467,7 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
                 href={`/dashboard/license/receipts/${p.id}`}
                 media={<KitThumb icon="receipt_long" />}
                 title={paymentWhat(p, "")}
-                meta={`${formatDate(p.paidAt ?? p.createdAt, lang)} · ${formatAmount(p.amountCents, p.currency)}`}
+                meta={`${formatDate(p.paidAt ?? p.createdAt, lang)} · ${sumFor(lang, formatAmount(p.amountCents, p.currency))}`}
               />
             ))}
           </KitList>

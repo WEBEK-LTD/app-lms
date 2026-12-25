@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "./icon";
 import type { IconName } from "./icon-names";
+import { sumFor } from "@/lib/i18n/sums";
 import { fill, type PanelLang, type PanelWords } from "@/lib/market/panel-words";
 
 /**
@@ -147,7 +148,7 @@ function minutesSince(iso: string, now: number): number {
 }
 
 function timeOf(iso: string, lang: PanelLang): string {
-  return new Intl.DateTimeFormat(lang === "ar" ? "ar-EG" : lang, { hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+  return new Intl.DateTimeFormat(lang === "ar" ? "ar-EG-u-nu-latn" : lang, { hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
 }
 
 /** A short chime made in the browser: no file to load. */
@@ -539,7 +540,7 @@ export function VendorBoard({ initial, words: w, lang, endpoint, signOutAction, 
               {d.role === "picker" ? null : delay ? (
                 <span className="inline-flex flex-wrap items-center gap-2 rounded-xl bg-white/10 px-3 py-1.5 text-sm font-bold text-[#ffcf9e] ring-1 ring-[#ffcf9e]/40">
                   <Icon name="schedule" size={18} />
-                  {`+${fill(w.minutes, { n: delay.minutes })} · ${delay.reason === "other" ? (delay.note ?? "") : w[`delay_${delay.reason}`]}`}
+                  {`${sumFor(lang, `+${fill(w.minutes, { n: delay.minutes })}`)} · ${delay.reason === "other" ? (delay.note ?? "") : w[`delay_${delay.reason}`]}`}
                   {delay.until ? <span className="font-semibold text-night-text">{fill(w.delayUntil, { time: timeOf(delay.until, lang) })}</span> : null}
                   <button disabled={busy} onClick={() => void act(null, "desk", { delay: null })} className="rounded-lg bg-white/10 px-2.5 py-1 text-[13px] font-bold text-white ring-1 ring-white/20">
                     {w.delayEnd}

@@ -1,5 +1,6 @@
 import type { CatalogOrder } from "../data/types";
 import { serverMessage } from "../i18n/builtin";
+import { sumIn } from "../i18n/sums";
 
 /**
  * 168 The payment page an app opens at checkout (`/pay/<token>`), in the
@@ -19,7 +20,7 @@ export function payLangOf(order: Pick<CatalogOrder, "lang"> | null | undefined):
 
 /** `{name}` in `text` with `values[name]`. */
 export function fill(text: string, values: Record<string, string | number>): string {
-  return text.replace(/\{([a-z]+)\}/g, (all, name: string) => (name in values ? String(values[name]) : all));
+  return text.replace(/\{([a-z]+)\}/g, (all, name: string) => (name in values ? sumIn(text, String(values[name])) : all));
 }
 
 const EN = {

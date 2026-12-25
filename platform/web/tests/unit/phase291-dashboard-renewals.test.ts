@@ -956,7 +956,7 @@ describe("291.12 the Add-ons page's rows", () => {
 describe("291.12 the words", () => {
   it("are Egyptian in Arabic, with the gateways' names in Latin letters, and formal in Turkish", () => {
     const ar = getDashT("ar");
-    expect(ar("license.renewsOn", { date: "1 نوفمبر 2026", amount: "$40", provider: "PayPal" })).toBe("هتتجدد يوم 1 نوفمبر 2026 ($40)، عن طريق PayPal");
+    expect(ar("license.renewsOn", { date: "1 نوفمبر 2026", amount: "$40", provider: "PayPal" })).toBe("هتتجدد يوم 1 نوفمبر 2026 (\u200e$40)، عن طريق PayPal");
     expect(ar("license.stopping", { provider: "Stripe" })).toContain("مستنيين Stripe يأكد");
     expect(getDashT("tr")("license.pastDueHere")).toBe("Son yenileme gerçekleşmedi. Devam etmesi için şimdi ödeyin.");
     // A lower plan already paid.

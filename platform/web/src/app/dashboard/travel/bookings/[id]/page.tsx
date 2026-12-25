@@ -9,6 +9,7 @@ import type { DashKey, DashT } from "@/i18n/dashboard";
 import { requireClient } from "@/lib/auth/session";
 import { formatCents } from "@/lib/catalog/money";
 import { dashboardText } from "@/lib/dashboard-lang";
+import { sumFor } from "@/lib/i18n/sums";
 import { getStore } from "@/lib/data";
 import type { TravelLine } from "@/lib/data/types";
 import { dueCents } from "@/lib/travel/pricing";
@@ -110,7 +111,7 @@ export default async function TravelBookingPage({ params }: { params: Promise<{ 
               />
             </Section>
             <Section titleId="h-price" title={t("travel.lines")}>
-              <Facts rows={[...b.lines.map((l) => [lineLabel(t, l), l.cents < 0 ? `−${money(-l.cents)}` : money(l.cents)] as [string, string]), [t("travel.total"), money(b.totalCents)]]} />
+              <Facts rows={[...b.lines.map((l) => [lineLabel(t, l), l.cents < 0 ? sumFor(lang, `−${money(-l.cents)}`) : money(l.cents)] as [string, string]), [t("travel.total"), money(b.totalCents)]]} />
             </Section>
             {b.changes.length ? (
               <Section titleId="h-history" title={t("travel.history")}>

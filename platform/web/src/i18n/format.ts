@@ -1,4 +1,5 @@
 import { parseIcu, type IcuNode } from "@/lib/i18n/icu";
+import { keepSum } from "@/lib/i18n/sums";
 import { LANG_INFO, type Lang } from "./config";
 
 /**
@@ -25,7 +26,7 @@ function render(lang: Lang, nodes: IcuNode[], values: MessageValues): string {
     if (typeof node === "string") out += node;
     else if (node.kind === "arg") {
       const value = values[node.name];
-      out += value === undefined ? `{${node.name}}` : typeof value === "number" ? formatNumber(lang, value) : value;
+      out += value === undefined ? `{${node.name}}` : typeof value === "number" ? formatNumber(lang, value) : lang === "ar" ? keepSum(value) : value;
     } else {
       const value = values[node.name];
       let option: IcuNode[] | undefined;
@@ -39,7 +40,7 @@ function render(lang: Lang, nodes: IcuNode[], values: MessageValues): string {
   return out;
 }
 
-/** A message with its placeholders filled in; numbers are written the language's way. */
+/** A message with its placeholders filled in; numbers are written the language's way, and 295.15 a sum keeps its own order in Arabic. */
 export function formatMessage(lang: Lang, message: string, values: MessageValues = {}): string {
   if (!message.includes("{")) return message;
   let nodes = parsed.get(message);

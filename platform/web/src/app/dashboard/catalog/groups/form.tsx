@@ -9,6 +9,7 @@ import { Icon } from "@/components/icon";
 import { FormActions } from "@/components/page-kit";
 import { formatCents, parsePrice } from "@/lib/catalog/money";
 import type { CatalogCurrency } from "@/lib/data/types";
+import { sumFor } from "@/lib/i18n/sums";
 import { initialFormState } from "@/lib/forms";
 import { keepChoice } from "@/lib/keep-choice";
 
@@ -60,7 +61,7 @@ export function GroupDealForm({ deal, choices, currency }: { deal?: { id: number
             <option value="">{t("groups.productChoose")}</option>
             {choices.map((c) => (
               <option key={c.value} value={c.value}>
-                {c.label} · {formatCents(c.priceCents, currency, lang)}
+                {c.label} · {sumFor(lang, formatCents(c.priceCents, currency, lang))}
               </option>
             ))}
           </select>

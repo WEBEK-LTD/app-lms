@@ -369,7 +369,7 @@ test("the designer, in Arabic, sees it paid out and its receipt: the page, the P
   // Another account can't open it.
   expect((await own.request.get(`${new URL(dz.url()).pathname}/pdf`)).status()).toBe(404);
 
-  await expect.poll(async () => (await mailsTo(designer.email)).map((m) => m.subject)).toContain("دفعتك من ماركت Studio: $300.00");
+  await expect.poll(async () => (await mailsTo(designer.email)).map((m) => m.subject)).toContain("دفعتك من ماركت Studio: \u200e$300.00");
   const mail = (await mailsTo(designer.email)).find((m) => m.subject.startsWith("دفعتك"))!;
   expect(mail.text).toContain(`مرجع البنك: SWIFT-${suffix}`);
   expect(mail.text).toContain("TR33 •••• 1326");

@@ -1,0 +1,70 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { getDashT } from "@/i18n/dashboard";
+import { formatMessage } from "@/i18n/format";
+import { bidiRuns, visualLine } from "@/lib/arabic-shape";
+import { groupPriceLabel } from "@/lib/catalog/group-words";
+import { renderTemplate } from "@/lib/email/templates";
+import { serverMessage } from "@/lib/i18n/builtin";
+import { keepSum, sumFor, sumIn } from "@/lib/i18n/sums";
+import { fromPrice } from "@/lib/money/clean";
+
+/** What nobody sees: a left-to-right mark. */
+const M = "\u200e";
+
+describe("295.15 a sum inside an Arabic sentence keeps its own order", () => {
+  it("marks what begins with a sign, and nothing else", () => {
+    for (const sum of ["$40", "₺4,800", "€12.50", "£9", "−$12", "+₺350", "-15", "+20 104 256 0010"]) expect(keepSum(sum), sum).toBe(M + sum);
+    // Letters keep their order by themselves, and so does a plain number; a percentage is written the Arabic way.
+    for (const text of ["EGP 1,500", "E£350", "SAR 4,899", "1,500", "20%", "10:00 – 12:00", "Stripe", "–", "", `${M}$40`, "\u2066$6\u2069"]) expect(keepSum(text), text).toBe(text);
+    expect(sumIn("بسعر {price}", "$40")).toBe(`${M}$40`);
+    expect(sumIn("At {price}", "$40")).toBe("$40");
+    expect(["ar", "en", "tr"].map((lang) => sumFor(lang, "−$12"))).toEqual([`${M}−$12`, "−$12", "−$12"]);
+  });
+
+  it("in the dashboard and on the site, in Arabic only", () => {
+    const values = { date: "25 ديسمبر 2027", amount: "$400", provider: "Stripe" };
+    expect(getDashT("ar")("license.renewsOn", values)).toBe(`هتتجدد يوم 25 ديسمبر 2027 (${M}$400)، عن طريق Stripe`);
+    expect(getDashT("en")("license.renewsOn", values)).toBe("Renews on 25 ديسمبر 2027 ($400), through Stripe");
+    expect(getDashT("tr")("license.renewsOn", values)).not.toContain(M);
+    expect(formatMessage("ar", "{n} من {total}", { n: 3, total: 1200 })).toBe("3 من 1,200");
+  });
+
+  it("in the emails, the notifications and the app's price lines", () => {
+    const text = { subject: "طلب جديد: {{total}}", body: "سيدفع العميل {{total}} عبر {{method}}." };
+    const mail = renderTemplate(text, { total: "$40", method: "Stripe" }, "ar");
+    expect(mail.subject).toBe(`طلب جديد: ${M}$40`);
+    expect(mail.text).toBe(`سيدفع العميل ${M}$40 عبر Stripe.`);
+    expect(mail.html).toContain(`سيدفع العميل ${M}$40 عبر Stripe.`);
+    expect(renderTemplate({ subject: "New order: {{total}}", body: "{{total}}" }, { total: "$40" }).subject).toBe("New order: $40");
+    expect(fromPrice("$40", "ar")).toBe(`من ${M}$40`);
+    expect(fromPrice("SAR 40", "ar")).toBe("من SAR 40");
+    expect(fromPrice("$40", "en")).toBe("From $40");
+    expect(groupPriceLabel("₺350", "ar")).toBe(`سعر المجموعة ${M}₺350`);
+    expect(groupPriceLabel("₺350", "tr")).toBe("Grup fiyatı ₺350");
+    // The API's own messages, translated with what they carry.
+    expect(serverMessage("nothing like this", "ar")).toBeNull();
+  });
+
+  it("on a receipt and a contract: the sign before the number, and the mark never drawn", () => {
+    const line = `المبلغ ${M}$40 شهريًا`;
+    const runs = bidiRuns(line, "rtl");
+    expect(runs.map((run) => run.text).join("")).not.toContain(M);
+    expect(runs.find((run) => run.text.includes("40"))).toEqual({ text: "$40", rtl: false });
+    // Without it the sign stands on its own, on the other side.
+    expect(bidiRuns("المبلغ $40 شهريًا", "rtl").find((run) => run.text.includes("40"))!.text).toBe("40");
+    expect(visualLine(line)).toContain("$40");
+    expect(visualLine(line)).not.toContain(M);
+    expect(visualLine(`${M}$40`)).toBe("$40");
+  });
+
+  it("numbers and dates in the usual digits in Arabic, wherever a page writes them", () => {
+    const src = join(__dirname, "../../src");
+    const files = (readdirSync(src, { recursive: true }) as string[]).filter((file) => /\.tsx?$/.test(file));
+    // "ar-EG" alone writes ٢٠٢٦: with "-u-nu-latn" it is 2026.
+    const eastern = files.filter((file) => /(?:Intl\.\w+|toLocale\w*String)\([^)\n]*"ar-EG"|const locale = [^\n]*"ar-EG"/.test(readFileSync(join(src, file), "utf8")));
+    expect(eastern).toEqual([]);
+    expect(new Intl.DateTimeFormat("ar-EG-u-nu-latn", { year: "numeric" }).format(new Date("2026-12-25T10:00:00Z"))).toBe("2026");
+  });
+});

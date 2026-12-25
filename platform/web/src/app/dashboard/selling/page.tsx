@@ -119,7 +119,7 @@ export default async function SellingPage({ searchParams }: { searchParams: Prom
         maxStems: bq.maxStems !== null ? String(bq.maxStems) : "",
       }
     : {};
-  const weekdays = Array.from({ length: 7 }, (_, d) => new Intl.DateTimeFormat(lang === "ar" ? "ar-EG" : lang, { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 10, 15 + d))));
+  const weekdays = Array.from({ length: 7 }, (_, d) => new Intl.DateTimeFormat(lang === "ar" ? "ar-EG-u-nu-latn" : lang, { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 10, 15 + d))));
   // 168 What the customers get: the gift checkout (the owner's choice or the look's, as Leqaa's) always asks a day
   // and a time (lib/selling/delivery.ts deliveryOf), so the page shows that, not the saved switches left off.
   const delivery = (mode === "gift" ? deliveryOf(app, true) : null) ?? settings.delivery ?? DEFAULT_DELIVERY;

@@ -1,5 +1,6 @@
 import type { Lang } from "@/i18n/config";
 import type { MarketAfterEnd, MarketPlanPeriod } from "../data/types";
+import { sumIn } from "../i18n/sums";
 
 /**
  * 106.2 The lines of Studio Market's buyer emails (the receipt, the
@@ -101,7 +102,7 @@ const LINES: Record<Lang, Lines> = {
   },
 };
 
-const fill = (text: string, values: Record<string, string>) => text.replace(/\{(\w+)\}/g, (m, k: string) => values[k] ?? m);
+const fill = (text: string, values: Record<string, string>) => text.replace(/\{(\w+)\}/g, (m, k: string) => (values[k] === undefined ? m : sumIn(text, values[k])));
 
 export function marketMailLines(lang: Lang) {
   const l = LINES[lang] ?? LINES.en;

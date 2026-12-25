@@ -23,7 +23,7 @@ import { PageTitleBand, type PageSection, type PageSectionProps } from "./market
 export const fill = (lang: Lang, text: string, values: Record<string, string | number>) => formatMessage(lang, text, values);
 
 function checkedDate(lang: Lang): string {
-  return new Intl.DateTimeFormat(lang === "ar" ? "ar-EG" : lang, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${CHECKED_ON}T00:00:00Z`));
+  return new Intl.DateTimeFormat(lang === "ar" ? "ar-EG-u-nu-latn" : lang, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${CHECKED_ON}T00:00:00Z`));
 }
 
 const MARK_LOOK: Record<Cell["mark"], { icon: IconName; tone: string }> = {
