@@ -27,9 +27,14 @@ export interface PhonesShown {
   langs?: readonly string[];
 }
 
-async function contentOf(key: string, lang: string, now: Date): Promise<PhoneContent | null> {
+async function contentOf(key: string, lang: string, pages: readonly PhonePage[], now: Date): Promise<PhoneContent | null> {
   const known = lang === "ar" || lang === "tr" ? lang : "en";
-  return key === SHARED_CONTENT ? sharedSamples(known, now) : demoContent(key, known);
+  const content = await (key === SHARED_CONTENT ? sharedSamples(known, now) : demoContent(key, known));
+  if (!content) return null;
+  // 295.13 Loaded for a page that shows one alone: the app's words come with them (lib/i18n/app-strings.json).
+  const own = pages.flatMap(({ plain }) => (plain?.look === "own" && plain.id ? [plain.id] : []));
+  const screens = own.length ? (await import("./screen-samples")).screenSamples(own, key, known, now) : undefined;
+  return { ...contentFor(content, pages), ...(screens ? { screens } : {}) };
 }
 
 export async function phonesFor(shown: readonly PhonesShown[], now: Date): Promise<PhonesData> {
@@ -47,8 +52,8 @@ export async function phonesFor(shown: readonly PhonesShown[], now: Date): Promi
   for (const [lang, byContent] of pages) {
     out.words[lang] = phoneWords(lang, [...byContent.values()].flat().map((p) => p.page));
     for (const [key, drawn] of byContent) {
-      const content = await contentOf(key, lang, now);
-      if (content) (out.contents[key] ??= {})[lang] = contentFor(content, drawn);
+      const content = await contentOf(key, lang, drawn, now);
+      if (content) (out.contents[key] ??= {})[lang] = content;
     }
   }
   return out;

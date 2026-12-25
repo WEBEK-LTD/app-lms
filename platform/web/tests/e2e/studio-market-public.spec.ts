@@ -389,6 +389,36 @@ test("295.9 a template's phones show the demo it is made from: its products with
   expect(problems).toEqual([]);
 });
 
+test("295.13 the pages of a person's own screens show a sample of them, in the phone's language, and none only that the app fills it", async ({ browser }) => {
+  const nobodys = /The app fills this page|يملأ التطبيق هذه الصفحة|Uygulama bu sayfayı kişinin/;
+  const v = await page(browser);
+  const demo = v.getByRole("dialog");
+  /** Every page of the demo, one after the other: the samples it shows. */
+  const samples = async () => {
+    const seen: string[] = [];
+    for (const name of await demo.getByRole("navigation").getByRole("button").all()) {
+      await name.click();
+      await expect(demo.locator("[data-studio-node], [data-studio-screen]").first()).toBeVisible();
+      expect(await demo.innerText()).not.toMatch(nobodys);
+      for (const el of await demo.locator("[data-studio-screen-sample]").all()) seen.push((await el.getAttribute("data-studio-screen-sample"))!);
+    }
+    return seen;
+  };
+  await v.goto("/templates/nakhla-school-morning-edition");
+  await v.getByRole("button", { name: "Try the demo" }).first().click();
+  const school = await samples();
+  expect(new Set(school).size).toBe(25);
+  expect(school).toContain("school_homework");
+  await v.keyboard.press("Escape");
+
+  // In Turkish, a boarding pass under a bar with its name: its page has no header of its own.
+  await v.goto("/tr/templates/safra-cover-story");
+  await v.getByRole("button", { name: "Demoyu dene" }).first().click();
+  const travel = await samples();
+  expect(new Set(travel)).toEqual(new Set(["messages", "flight_fares", "price_calendar", "seat_map", "flight_extras", "boarding_pass", "manage_booking"]));
+  expect(problems).toEqual([]);
+});
+
 test("295.10 a title that fits is drawn whole, its letters' feet too; only a text with more lines than it may show is cut", async ({ browser }) => {
   const v = await page(browser);
   await v.goto("/ar/templates/leqaa-rose-hour");

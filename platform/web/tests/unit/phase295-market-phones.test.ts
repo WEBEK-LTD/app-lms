@@ -1,6 +1,7 @@
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { gzipSync } from "node:zlib";
 import { createElement, type ComponentProps } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -136,7 +137,9 @@ describe("295.9 the 67 templates' phones", () => {
     for (const v of houseVersions()) {
       const key = houseContent(v);
       const lang = "ar";
-      const whole: PhonesData = { ...phonesOf.get(v.id)!, contents: { [key]: { [lang]: (await demoContent(key, lang))! } } };
+      // (295.13 The samples of a person's own screens come beside the content.)
+      const { screens } = phonesOf.get(v.id)!.contents[key]![lang]!;
+      const whole: PhonesData = { ...phonesOf.get(v.id)!, contents: { [key]: { [lang]: { ...(await demoContent(key, lang))!, screens } } } };
       for (const { slug, view } of pagesOf.get(v.id)![lang]) expect(draw(whole, view, lang) === draw(phonesOf.get(v.id)!, view, lang), `${v.id} ${slug}`).toBe(true);
     }
   }, 120_000);
@@ -199,8 +202,13 @@ describe("295.9 what a page of phones carries", () => {
     }
   }, 60_000);
 
-  it("a template's page: its own content in the three languages, under 32 KB", () => {
-    for (const v of houseVersions()) expect(bytes(phonesOf.get(v.id)!), v.id).toBeLessThan(32_000);
+  it("a template's page: its own content in the three languages, under 32 KB, and its screens' samples, at most 13 KB as it is sent", () => {
+    for (const v of houseVersions()) {
+      const phones = phonesOf.get(v.id)!;
+      const contents = Object.fromEntries(Object.entries(phones.contents).map(([key, by]) => [key, Object.fromEntries(Object.entries(by!).map(([lang, content]) => [lang, { ...content, screens: undefined }]))]));
+      expect(bytes({ ...phones, contents }), v.id).toBeLessThan(32_000);
+      expect(gzipSync(JSON.stringify(phones)).length, v.id).toBeLessThan(13_000);
+    }
   });
 
   it("295.11 a card's page: without the other languages, the night and the editor's names, and drawn the same", async () => {

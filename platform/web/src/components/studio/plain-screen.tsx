@@ -5,14 +5,16 @@ import type { ItemSource } from "@/lib/pages/types";
 import { listEntries } from "@/lib/studio/list-entries";
 import { rowsIcon, type PlainRows, type PlainScreen } from "@/lib/studio/plain-screens";
 import { mirrored } from "./mirrored";
+import { ScreenSampleDrawing } from "./screen-sample";
 
 /**
  * 295.9 One of the app's screens under a page's elements, outside the
  * editor, where the canvas has no drawing of it (lib/studio/plain-screens.ts):
  * what the screen lists, from the content the phone shows, in the look the
  * canvas gives any list; a conversation with example messages; and for a
- * screen that holds only the person's own, its name and that the app fills
- * it. Only a drawing: the phones it is in take no clicks.
+ * screen that holds only the person's own, the content's sample of it
+ * (295.13), else its name and that the app fills it. Only a drawing: the
+ * phones it is in take no clicks.
  */
 
 const SCREEN_ROWS: readonly PlainRows[] = ["dishes", "rooms", "flights", "teachers", "parts"] satisfies ScreenRows[];
@@ -124,6 +126,13 @@ export function PlainScreenDrawing({ screen, title, pickable, dark, background, 
       <span style={{ fontSize: 13, lineHeight: 1.5, color: soft, maxWidth: 250 }}>{words.own}</span>
     </span>
   );
+
+  const sample = screen.look === "own" && screen.id ? pickable.screens?.[screen.id] : undefined;
+  if (screen.look === "own" && sample) {
+    const { from } = screen;
+    const about = from ? rowsOf(pickable, from, lang).slice(0, 1) : [];
+    return <ScreenSampleDrawing id={screen.id!} sample={sample} title={top ? (title ?? null) : null} about={from ? about.map((e) => row(e, from)) : null} night={night} background={background} brand={brand} lang={lang} top={top} />;
+  }
 
   const drawn: ReactNode[] = [];
   let entries = 0;

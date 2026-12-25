@@ -118,6 +118,8 @@ export interface Pickable {
   commerce?: PickableCommerce;
   /** 295.10 The product the product page's elements open on, as the app's own page of it says; missing, the first product, with a sample for the rest. */
   productPage?: ProductPage;
+  /** 295.13 A sample of the app's screens that hold only the person's own, by screen: the market's phones alone (lib/studio-market/screen-samples/). */
+  screens?: Partial<Record<string, import("../../studio/screen-sample").ScreenSample>>;
   /** 157 The shop's categories a template's lists of them show (lib/studio/shop-categories.ts), as the app gets them. */
   shopCategories?: ShopCategories;
   /** 178 The company's vehicle types and currency a template's car classes show (lib/studio/ride-classes.ts), as the app gets them. */

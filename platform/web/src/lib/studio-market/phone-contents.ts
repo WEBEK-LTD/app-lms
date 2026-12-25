@@ -31,6 +31,8 @@ export interface PhoneContent extends Pick<PickableCommerce, OfShop> {
   coupons?: Pick<PickableCommerce["coupons"][number], "code" | "percentOff" | "amountOff">[];
   /** 295.10 The product its product pages open on, as the app's own page of it says. */
   productPage?: ProductPage;
+  /** 295.13 A sample of each of its pages' screens that hold only the person's own (screen-samples/). */
+  screens?: Pickable["screens"];
 }
 
 /** A page a phone draws; around one of the app's screens, what it shows of it: the canvas's drawing of it, or `plain`. */
@@ -206,6 +208,7 @@ export function phonePickable(content: PhoneContent, now: Date): Pickable {
     ...(content.lists ? { lists: content.lists } : {}),
     ...(content.rows ? { rows: each(content.rows) as Pickable["rows"] } : {}),
     ...(content.productPage ? { productPage: content.productPage } : {}),
+    ...(content.screens ? { screens: content.screens } : {}),
     commerce: {
       flashSales: (content.sales ?? []).map((s) => ({ ...s, startsAt: now.toISOString(), endsAt: phoneSaleEnd(now).toISOString() })),
       coupons: (content.coupons ?? []).map((c) => ({ ...c, minOrder: null, endsAt: null })),
@@ -243,6 +246,7 @@ export function withOwnContent(shown: Pickable, own: Pickable): Pickable {
     items,
     categories,
     lists,
+    ...(shown.screens ? { screens: shown.screens } : {}),
     // A restaurant's dishes and a hotel's rooms are the content's: not under the app's own.
     ...(shown.rows ? { rows: sources.length ? { parts: shown.rows.parts } : shown.rows } : {}),
     commerce: {
