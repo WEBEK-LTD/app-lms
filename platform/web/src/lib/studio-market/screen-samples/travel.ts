@@ -89,12 +89,12 @@ export const TRAVEL: Samples = {
 
   flight_extras: ({ w }) => [
     { kind: "about" },
-    { kind: "heading", text: w("travelBagsMeals"), sub: w("travelBagsMealsText") },
+    { kind: "text", text: w("travelBagsMealsText") },
     {
       kind: "rows",
       rows: [
-        { icon: "luggage", title: w("travelExtraBags"), sub: "23 kg · $35", count: 1 },
-        { icon: "restaurant", title: w("travelMeals"), sub: "$12", count: 2 },
+        { icon: "luggage", title: w("travelExtraBags"), sub: `${w("travelExtraBagsText", { legs: 1 })} · $35`, count: 1 },
+        { icon: "restaurant", title: w("travelMeals"), sub: `${w("travelMealsText", { legs: 1 })} · $12`, count: 2 },
       ],
     },
     { kind: "rows", rows: [{ title: w("travelTotal"), end: "$59" }] },

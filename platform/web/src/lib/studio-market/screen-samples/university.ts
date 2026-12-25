@@ -53,7 +53,7 @@ export const UNIVERSITY: Samples = {
     const lecture = (from: string, to: string, title: string, who: string, room: string): SampleRow => ({ hour: [from, to], title, sub: `${who} · ${w("schoolRoom", { room })}` });
     return [
       { kind: "tabs", items: schoolWeek(), look: "chips" },
-      { kind: "rows", rows: [lecture("09:00", "10:30", of.structures, salma, "B 204"), lecture("11:00", "12:30", of.algebra, omar, "A 110"), lecture("14:00", "15:00", of.writing, t("Hannah Clarke", "هانا كلارك", "Hannah Clarke"), "C 07"), lecture("15:30", "17:00", of.databases, salma, "Lab 2")] },
+      { kind: "rows", rows: [lecture("09:00", "10:30", of.structures, salma, "B 204"), lecture("11:00", "12:30", of.algebra, omar, "A 110"), lecture("14:00", "15:00", of.writing, t("Hannah Clarke", "هانا كلارك", "Hannah Clarke"), "C 07"), lecture("15:30", "17:00", of.databases, salma, "B 118")] },
     ];
   },
 

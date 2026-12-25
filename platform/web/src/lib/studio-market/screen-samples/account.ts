@@ -44,7 +44,7 @@ export const ACCOUNT: Samples = {
       kind: "rows",
       rows: [
         { icon: "language", title: w("language"), end: t("English", "العربية", "Türkçe") },
-        { icon: "dark_mode", title: w("appearance"), end: t("Light", "فاتح", "Açık") },
+        { icon: "dark_mode", title: w("appearance"), end: w("themeLight"), night: w("themeDark") },
         { icon: "notifications", title: w("notifications") },
         { icon: "lock", title: w("changePassword") },
         { icon: "devices", title: w("registeredDevices") },
@@ -89,10 +89,10 @@ export const ACCOUNT: Samples = {
       {
         kind: "rows",
         rows: [
-          order(1042, -1, w("shipmentOnTheWay"), "good"),
-          order(1038, -9, w("shipmentDelivered"), "brand"),
-          order(1031, -23, w("shipmentDelivered"), "brand"),
-          order(1024, -40, w("shipmentDelivered"), "brand"),
+          order(1042, -1, w("shipmentOnTheWay"), "brand"),
+          order(1038, -9, w("shipmentDelivered"), "good"),
+          order(1031, -23, w("shipmentDelivered"), "good"),
+          order(1024, -40, w("shipmentDelivered"), "good"),
         ],
       },
       { kind: "text", icon: "info", text: t("Open an order to follow it or buy it again.", "افتح الطلب لتتبعه أو لشرائه مرة أخرى.", "Takip etmek ya da yeniden almak için siparişi açın.") },
@@ -102,7 +102,7 @@ export const ACCOUNT: Samples = {
   food_orders: (say) => {
     const { w, t, date } = say;
     return [
-      { kind: "rows", rows: [line("restaurant", grill(say), "F-1042 · E£285", w("marketStatusOnTheWay"), "good")] },
+      { kind: "rows", rows: [line("restaurant", grill(say), "F-1042 · E£285", w("marketStatusOnTheWay"), "brand")] },
       { kind: "title", text: w("past") },
       {
         kind: "rows",
@@ -117,7 +117,7 @@ export const ACCOUNT: Samples = {
   market_orders: (say) => {
     const { w, t, date } = say;
     return [
-      { kind: "rows", rows: [line("restaurant", grill(say), "M-1042 · E£285", w("marketStatusAccepted"), "warn")] },
+      { kind: "rows", rows: [line("restaurant", grill(say), "M-1042 · E£285", w("marketStatusAccepted"), "brand")] },
       { kind: "title", text: w("past") },
       {
         kind: "rows",
@@ -132,7 +132,7 @@ export const ACCOUNT: Samples = {
   shipments: (say) => {
     const { w, date } = say;
     const parcel = (reference: string, sub: string, end: string, tone: SampleTone) => line("package_2", w("shipmentHeading", { reference }), sub, end, tone);
-    return [{ kind: "rows", rows: [parcel("S-1042", place(say), w("shipmentOnTheWay"), "good"), parcel("S-1038", date(-5), w("shipmentDelivered"), "brand"), parcel("S-1027", date(-18), w("shipmentDelivered"), "brand")] }];
+    return [{ kind: "rows", rows: [parcel("S-1042", place(say), w("shipmentOnTheWay"), "brand"), parcel("S-1038", date(-5), w("shipmentDelivered"), "good"), parcel("S-1027", date(-18), w("shipmentDelivered"), "good")] }];
   },
 
   my_rides: (say) => {
@@ -157,8 +157,8 @@ export const ACCOUNT: Samples = {
     return [
       { kind: "rows", rows: [{ icon: "delivery_dining", title: w("courierOnDuty"), sub: w("courierDeliveredToday", { count: 6 }) }] },
       { kind: "tabs", items: [w("courierMyJobs"), w("courierWaiting"), w("courierDone")] },
-      { kind: "card", title: w("shipmentHeading", { reference: "S-1042" }), sub: place(say), label: [w("shipmentOnTheWay"), "good"], facts: [["payments", "E£60"]] },
-      { kind: "rows", rows: [line("package_2", w("shipmentHeading", { reference: "S-1043" }), date(0), w("shipmentAssigned"), "warn")] },
+      { kind: "card", title: w("shipmentHeading", { reference: "S-1042" }), sub: place(say), label: [w("shipmentOnTheWay"), "brand"], facts: [["payments", "E£60"]] },
+      { kind: "rows", rows: [line("package_2", w("shipmentHeading", { reference: "S-1043" }), date(0), w("shipmentAssigned"), "brand")] },
     ];
   },
 

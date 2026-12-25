@@ -7,7 +7,7 @@ const nour = ({ t }: Say) => t("Nour Adel", "نور عادل", "Nour Adel");
 export const OTHERS: Samples = {
   appointments: ({ w, t, date }) => [
     { kind: "tabs", items: [w("upcoming"), w("past")] },
-    { kind: "card", title: t("Home deep cleaning", "تنظيف عميق للمنزل", "Detaylı Ev Temizliği"), sub: w("withStaffLower", { name: t("Ahmet Çelik", "أحمد سالم", "Ahmet Çelik") }), label: [w("appointmentStatusApproved"), "good"], facts: [["event", `${date(2)} · 10:00 – 13:00`]], buttons: [w("cancelAppointment")] },
+    { kind: "card", title: t("Home deep cleaning", "تنظيف عميق للمنزل", "Detaylı Ev Temizliği"), sub: w("withStaffLower", { name: t("Ahmet Çelik", "أحمد سالم", "Ahmet Çelik") }), label: [w("appointmentStatusApproved"), "good"], facts: [["event", `${date(2)} · 10:00 – 13:00`]], buttons: [w("cancelAppointment")], quiet: true },
     { kind: "card", title: t("Plumbing repair", "إصلاح السباكة", "Tesisat Tamiri"), sub: w("withStaffLower", { name: t("Murat Doğan", "مراد حسين", "Murat Doğan") }), label: [w("appointmentStatusPending"), "warn"], facts: [["event", `${date(6)} · 16:00 – 17:00`]] },
   ],
 
@@ -39,14 +39,14 @@ export const OTHERS: Samples = {
         ],
       },
       { kind: "scan", text: w("ticketShowAtDoor"), code: "JAZZ-4826" },
-      { kind: "rows", rows: [{ icon: "confirmation_number", title: t("Ceramics for beginners", "الخزف للمبتدئين", "Yeni Başlayanlar için Seramik"), sub: date(-13), end: w("ticketStatusUsed"), tone: "brand" }] },
+      { kind: "rows", rows: [{ icon: "confirmation_number", title: t("Ceramics for beginners", "الخزف للمبتدئين", "Yeni Başlayanlar için Seramik"), sub: date(-13), end: w("ticketStatusUsed"), tone: "quiet" }] },
     ];
   },
 
   my_donations: (say) => {
     const { w, t, date } = say;
     return [
-      { kind: "card", title: t("Winter food parcels", "طرود غذائية للشتاء", "Kış Gıda Kolileri"), end: "TRY 250", sub: date(-4), label: [w("donateMonthly"), "brand"], buttons: [w("donationReceipt")] },
+      { kind: "card", title: t("Winter food parcels", "طرود غذائية للشتاء", "Kış Gıda Kolileri"), end: "TRY 250", sub: date(-4), label: [w("donateMonthly"), "brand"], buttons: [w("donationReceipt")], quiet: true },
       {
         kind: "rows",
         rows: [

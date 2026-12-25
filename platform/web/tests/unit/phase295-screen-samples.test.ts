@@ -5,6 +5,7 @@ import { ICON_NAMES } from "@/components/icon-names";
 import { AppPage } from "@/components/studio-market/app-page";
 import { MarketPhones } from "@/components/studio-market/phone";
 import { plainScreenWords } from "@/components/studio/plain-screen";
+import { ScreenSampleDrawing } from "@/components/studio/screen-sample";
 import { KINDS } from "@/lib/app/kinds";
 import { registerClient } from "@/lib/auth/accounts";
 import { MemoryStore } from "@/lib/data/memory";
@@ -27,7 +28,7 @@ import type { SampleBlock, ScreenSample } from "@/lib/studio/screen-sample";
  * 295.13 The screens of an app that hold only the person's own (their
  * homework, a quiz, a boarding pass, a wallet) in the market's phones: a
  * sample of each, in the app's own words and the template's colours, where
- * 158 pages of Yallapp's templates said only that the app fills them.
+ * 159 pages of Yallapp's templates said only that the app fills them.
  */
 
 const NOW = new Date("2026-12-24T10:00:00Z");
@@ -218,11 +219,13 @@ describe("295.13 the samples", () => {
   it("follow the day: a school's days are Sunday to Thursday, and the month is this one", () => {
     // 24 December 2026 is a Thursday: the next school day is Sunday the 27th, the one before, Wednesday.
     const say = sayIn("en", NOW);
-    expect(say.schoolDate(0)).toContain("24 Dec");
-    expect(say.schoolDate(1)).toContain("27 Dec");
-    expect(say.schoolDate(-1)).toContain("23 Dec");
+    expect(say.schoolDate(0)).toContain("24\u00a0Dec");
+    expect(say.schoolDate(1)).toContain("27\u00a0Dec");
+    expect(say.schoolDate(-1)).toContain("23\u00a0Dec");
     // On a Friday, "today" is the next day the school is open.
-    expect(sayIn("en", new Date("2026-12-25T10:00:00Z")).schoolDate(0)).toContain("27 Dec");
+    expect(sayIn("en", new Date("2026-12-25T10:00:00Z")).schoolDate(0)).toContain("27\u00a0Dec");
+    // A day stays on one line.
+    expect(say.date(0)).toBe("Thu\u00a024\u00a0Dec");
     expect(say.schoolWeek()).toEqual(["Sun", "Mon", "Tue", "Wed", "Thu"]);
     expect(sayIn("ar", NOW).schoolDay(1)).toEqual(["27", "الأحد"]);
     const month = say.month();
@@ -238,5 +241,51 @@ describe("295.13 the samples", () => {
       expect(prices).toHaveLength(31);
       expect(prices[block.best! - 1]).toBe(Math.min(...prices));
     }
+  });
+});
+
+describe("295.13 how a sample is drawn", () => {
+  const drawing = (sample: ScreenSample, lang: string, more: { night?: boolean } = {}) => renderToStaticMarkup(createElement(ScreenSampleDrawing, { id: "x", sample, title: null, about: null, night: more.night ?? false, background: more.night ? "#14121F" : "#FFFFFF", brand: "#2F6F5E", lang, top: 0 }));
+
+  it("an Arabic line keeps a code, a number and a sum where they belong", () => {
+    const html = drawing(
+      [
+        { kind: "rows", rows: [{ title: "تراكيب البيانات", sub: "CS 201 · 4 ساعات", end: "−E£40" }] },
+        { kind: "card", title: "Classic", facts: [["edit", "التغيير مقابل $40"], ["percent", "خصم 20% حتى الأحد"]] },
+        { kind: "text", text: "تُمنح المقاعد عند تسجيل الوصول." },
+      ],
+      "ar",
+    );
+    expect(html).toContain('<bdi dir="ltr">CS 201</bdi> · <bdi dir="rtl">4 ساعات</bdi>');
+    expect(html).toContain('<bdi dir="ltr">−E£40</bdi>');
+    expect(html).toContain('التغيير مقابل <bdi dir="ltr">$40</bdi>');
+    expect(html).toContain('خصم <bdi dir="ltr">20%</bdi> حتى الأحد');
+    // Words alone need nothing, and neither does a language read from the left.
+    expect(html).toContain("<span>تُمنح المقاعد عند تسجيل الوصول.</span>");
+    expect(drawing([{ kind: "text", text: "Changes for $40 · CS 201" }], "en")).toContain("<span>Changes for $40 · CS 201</span>");
+  });
+
+  it("no Arabic sample leaves a sum's sign to go to its other side", () => {
+    let sums = 0;
+    for (const [screen, sample] of [...Object.entries(SAMPLES), ...Object.values(OWN_SAMPLES).flatMap((of) => Object.entries(of!))]) {
+      // A price under a day of the month stands alone.
+      const html = drawing(sample(sayIn("ar", NOW)).filter((b) => b.kind !== "month"), "ar");
+      sums += html.match(/[$€£₺]\s?\d/g)?.length ?? 0;
+      expect(html.replace(/<bdi dir="ltr">[^<]*<\/bdi>/g, ""), screen).not.toMatch(/[$€£₺]\s?\d|[−+]\d|\d\s?%(?![^<]*")/);
+    }
+    expect(sums).toBeGreaterThan(20);
+  });
+
+  it("the live class's frame is seen on the page behind it by night too", () => {
+    const stage: ScreenSample = [{ kind: "stage" }];
+    expect(drawing(stage, "en")).toContain("background:#14121F");
+    expect(drawing(stage, "en", { night: true })).not.toContain("background:#14121F");
+  });
+
+  it("the settings say the theme the phone is in", () => {
+    const settings = SAMPLES.settings!(sayIn("en", NOW));
+    expect(drawing(settings, "en")).toContain("Light");
+    expect(drawing(settings, "en", { night: true })).toContain("Dark");
+    expect(drawing(settings, "en", { night: true })).not.toContain("Light");
   });
 });

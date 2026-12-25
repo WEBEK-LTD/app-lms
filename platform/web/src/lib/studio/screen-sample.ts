@@ -10,8 +10,8 @@ import type { IconName } from "@/components/icon-names";
  */
 export type ScreenSample = SampleBlock[];
 
-/** What a label says of what it is on: well, to do, wrong, or in the app's colour. */
-export type SampleTone = "good" | "warn" | "bad" | "brand";
+/** What a label says of what it is on: well, to do, wrong, in the app's colour, or only that it is over. */
+export type SampleTone = "good" | "warn" | "bad" | "brand" | "quiet";
 export type SampleLabel = [text: string, tone: SampleTone];
 export type SampleFact = [icon: IconName, text: string];
 
@@ -27,6 +27,8 @@ export interface SampleRow {
   place?: number;
   /** At its end: a mark, a price, an hour; with `tone`, as a label. */
   end?: string;
+  /** What it says there in a phone by night ("Dark"). */
+  night?: string;
   tone?: SampleTone;
   /** One of the answers to choose from: the one chosen, or not. */
   choice?: boolean;
@@ -54,8 +56,8 @@ export type SampleBlock =
   | { kind: "text"; text: string; icon?: IconName }
   | { kind: "bar"; value: number }
   | { kind: "rows"; rows: SampleRow[] }
-  /** A slip to answer, a fare, a question with its answer; `chosen`: the one taken; `person`: whoever `title` names wrote it. */
-  | { kind: "card"; title: string; end?: string; sub?: string; label?: SampleLabel; text?: string; facts?: SampleFact[]; buttons?: string[]; chosen?: true; person?: true }
+  /** A slip to answer, a fare, a question with its answer; `quiet`: its buttons aren't what the page is for; `chosen`: the one taken; `person`: whoever `title` names wrote it. */
+  | { kind: "card"; title: string; end?: string; sub?: string; label?: SampleLabel; text?: string; facts?: SampleFact[]; buttons?: string[]; quiet?: true; chosen?: true; person?: true }
   | { kind: "book"; title: string; sub: string; facts: string[]; cover: number }
   | { kind: "field"; label: string; value: string; icon?: IconName; tall?: true; hint?: true }
   /** A month: its days, the weekday its first falls on (0: the first column), today, the days with something on them, and a price under each. */

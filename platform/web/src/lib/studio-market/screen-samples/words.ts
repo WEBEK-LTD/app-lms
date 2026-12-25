@@ -16,7 +16,7 @@ export interface Say {
   w: (key: string, about?: Record<string, string | number>) => string;
   /** The sample's own. */
   t: (en: string, ar: string, tr: string) => string;
-  /** "Sun 28 Dec", that many days from today. */
+  /** "Sun 28 Dec", that many days from today; it stays on one line. */
   date: (days: number) => string;
   /** The same, of a school's days: Sunday to Thursday. */
   schoolDate: (days: number) => string;
@@ -72,7 +72,8 @@ export function sayIn(lang: SampleLang, now: Date): Say {
     }
     return d;
   };
-  const full = format({ weekday: "short", day: "numeric", month: "short" });
+  const parts = format({ weekday: "short", day: "numeric", month: "short" });
+  const full = (d: Date) => parts(d).replaceAll(" ", "\u00a0");
   const weekday = format({ weekday: "short" });
   const letter = format({ weekday: lang === "ar" ? "short" : "narrow" });
   // 4 January 1970 was a Sunday.

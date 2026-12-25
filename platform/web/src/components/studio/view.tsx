@@ -614,10 +614,11 @@ function Tabs({ look, dark, lang, defaultLang, editing }: ViewProps) {
         const key = tab?.id ?? "more";
         const tabKey = tab ? tab.id : "more";
         // 119 The open tab with its name beside its icon: a filled pill (lit on the island), a soft bubble or a raised segment; the others icons only.
+        // 295.13 It is as wide as its name, never cut while the icons beside it have their room (the app gives it two tabs' room and fits the name in it).
         if (design === "pill" || design === "bubble" || design === "island" || design === "segment" || design === "float") {
           if (!active) {
             return (
-              <div key={key} data-studio-tab={tabKey} title={label} style={{ display: "flex", flex: 1, justifyContent: "center", minWidth: 0 }}>
+              <div key={key} data-studio-tab={tabKey} title={label} style={{ display: "flex", flex: "1 1 0", justifyContent: "center", minWidth: 24 }}>
                 {glyph}
               </div>
             );
@@ -625,7 +626,7 @@ function Tabs({ look, dark, lang, defaultLang, editing }: ViewProps) {
           const fill = design === "bubble" ? tint(activeColour, dark ? 0.22 : 0.14) : design === "segment" ? (dark ? "#2E3734" : "#FFFFFF") : activeColour;
           const ink = design === "bubble" || design === "segment" ? activeColour : onFill(activeColour);
           return (
-            <div key={key} data-studio-tab={tabKey} data-studio-tab-design={design} title={label} style={{ display: "flex", flex: 1.6, justifyContent: "center", minWidth: 0 }}>
+            <div key={key} data-studio-tab={tabKey} data-studio-tab-design={design} title={label} style={{ display: "flex", flex: "0 1 auto", justifyContent: "center", minWidth: 0 }}>
               <span style={{ display: "flex", alignItems: "center", gap: 4, padding: design === "float" ? "8px 14px" : "5px 10px", borderRadius: design === "segment" ? 12 : design === "float" ? 20 : 16, minWidth: 0, background: fill, color: ink, fontWeight: 700, boxShadow: design === "segment" ? "0 2px 6px rgba(14,13,36,0.15)" : undefined }}>
                 {glyph}
                 {labels !== "never" ? name : null}

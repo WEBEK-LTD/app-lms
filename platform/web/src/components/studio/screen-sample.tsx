@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { isRtl } from "@/lib/i18n/locales";
 import type { SampleBlock, SampleLabel, SampleRow, SampleTone, ScreenSample } from "@/lib/studio/screen-sample";
 import { alpha, contrast, inkOn, mix, readableOn, visibleOn } from "./inks";
@@ -51,7 +51,7 @@ function paintOf({ night, background, brand, rtl }: { night: boolean; background
     fill,
     onFill: inkOn(fill),
     word: readableOn(fill, card),
-    tone: { good: read(night ? "#5CCB94" : "#1C7C4A"), warn: read(night ? "#F4B860" : "#8A5300"), bad: read(night ? "#F2B8B5" : "#B3261E"), brand: read(fill) },
+    tone: { quiet: read(night ? "#B8B3C8" : "#5E5B70"), good: read(night ? "#5CCB94" : "#1C7C4A"), warn: read(night ? "#F4B860" : "#8A5300"), bad: read(night ? "#F2B8B5" : "#B3261E"), brand: read(fill) },
   };
 }
 
@@ -84,8 +84,28 @@ function codePath(code: string): string {
   return path;
 }
 
-/** A sum, a mark or an hour stays as it is written in Arabic too: "−E£40", never "E£40−". */
-const written = (text: string) => (/[\u0590-\u08FF]/.test(text) ? undefined : "ltr");
+const ARABIC = /[\u0590-\u08FF]/;
+/** A sum or a share with its sign: "$40", "−E£40", "20%". */
+const SUM = /([−+-]?(?:[A-Z]{0,3}[$€£₺]\s?\d(?:[\d,.]*\d)?|\d+(?:[.,]\d+)?\s?%))/;
+
+/**
+ * A line in its own direction, as the app keeps it in Arabic (mobile/lib/
+ * core/format/bidi.dart): each value of "CS 201 · 4 ساعة" whole, a sum with
+ * its sign where it belongs inside a sentence ("التغيير مقابل $40"), and what
+ * has no Arabic in it from the left ("−E£40", "12A, 12B").
+ */
+function line(p: Paint, text: string): ReactNode {
+  if (!p.rtl) return text;
+  if (!ARABIC.test(text)) return <bdi dir="ltr">{text}</bdi>;
+  const values = text.split(" · ");
+  if (values.length === 1 && !SUM.test(text)) return text;
+  return values.map((value, i) => (
+    <Fragment key={i}>
+      {i ? " · " : null}
+      <bdi dir={ARABIC.test(value) ? "rtl" : "ltr"}>{ARABIC.test(value) ? value.split(SUM).map((part, j) => (j % 2 ? <bdi key={j} dir="ltr">{part}</bdi> : part)) : value}</bdi>
+    </Fragment>
+  ));
+}
 
 function Glyph({ name, size, color, rtl }: { name: string; size: number; color: string; rtl: boolean }) {
   return (
@@ -97,7 +117,7 @@ function Glyph({ name, size, color, rtl }: { name: string; size: number; color: 
 
 function Label({ p, label: [text, tone] }: { p: Paint; label: SampleLabel }) {
   const colour = p.tone[tone];
-  return <span style={{ alignSelf: "flex-start", padding: "3px 9px", borderRadius: 999, background: alpha(colour, 0.14), color: colour, fontSize: 11.5, lineHeight: 1.45, fontWeight: 700 }}><span dir={written(text)}>{text}</span></span>;
+  return <span style={{ alignSelf: "flex-start", padding: "3px 9px", borderRadius: 999, background: alpha(colour, 0.14), color: colour, fontSize: 11.5, lineHeight: 1.45, fontWeight: 700, textAlign: "center" }}>{line(p, text)}</span>;
 }
 
 function Bar({ p, value }: { p: Paint; value: number }) {
@@ -113,7 +133,7 @@ function Button({ p, text, icon, quiet, bad }: { p: Paint; text: string; icon?: 
   return (
     <span style={{ flex: "1 1 0", minWidth: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 7, minHeight: 46, padding: "8px 12px", borderRadius: 14, background: quiet ? p.quiet : p.fill, color: colour, fontSize: 13.5, lineHeight: 1.3, fontWeight: 700, textAlign: "center" }}>
       {icon ? <Glyph name={icon} size={19} color={colour} rtl={p.rtl} /> : null}
-      {text}
+      <span>{line(p, text)}</span>
     </span>
   );
 }
@@ -163,13 +183,14 @@ function Cover({ p, n, width, title }: { p: Paint; n: number; width: number; tit
 }
 
 function Row({ p, row, last }: { p: Paint; row: SampleRow; last: boolean }) {
+  const end = (p.night && row.night) || row.end;
   return (
     <span style={{ display: "flex", flexDirection: "column", gap: 8, padding: "11px 14px", borderBottom: last ? undefined : `1px solid ${p.line}`, background: row.mine || row.choice ? alpha(p.word, 0.1) : undefined }}>
       <span style={{ display: "flex", alignItems: "center", gap: 12 }}>
         <Lead p={p} row={row} />
         <span style={{ flex: "1 1 0", minWidth: 0, display: "flex", flexDirection: "column", gap: 2 }}>
-          <b style={{ fontSize: 13.5, lineHeight: 1.35, fontWeight: 700, color: p.ink }}>{row.title}</b>
-          {row.sub ? <span style={{ fontSize: 12, lineHeight: 1.4, color: p.soft }}>{row.sub}</span> : null}
+          <b style={{ fontSize: 13.5, lineHeight: 1.35, fontWeight: 700, color: p.ink }}>{line(p, row.title)}</b>
+          {row.sub ? <span style={{ fontSize: 12, lineHeight: 1.4, color: p.soft }}>{line(p, row.sub)}</span> : null}
         </span>
         {row.count !== undefined ? (
           <span dir="ltr" style={{ flex: "none", display: "flex", alignItems: "center", gap: 11, padding: "5px 11px", borderRadius: 999, background: p.quiet, color: p.ink, fontSize: 14, fontWeight: 700 }}>
@@ -178,9 +199,9 @@ function Row({ p, row, last }: { p: Paint; row: SampleRow; last: boolean }) {
             <span>+</span>
           </span>
         ) : null}
-        {row.end || row.unread ? (
-          <span style={{ flex: "none", maxWidth: 112, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 4, textAlign: "end" }}>
-            {row.end && row.tone ? <Label p={p} label={[row.end, row.tone]} /> : row.end ? <span dir={written(row.end)} style={{ fontSize: row.unread || /^\d\d:\d\d$/.test(row.end) ? 11.5 : 13.5, fontWeight: 700, color: row.unread ? p.soft : p.ink }}>{row.end}</span> : null}
+        {end || row.unread ? (
+          <span style={{ flex: "none", maxWidth: 150, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 4, textAlign: "end" }}>
+            {end && row.tone ? <Label p={p} label={[end, row.tone]} /> : end ? <span style={{ fontSize: row.unread || /^\d\d:\d\d$/.test(end) ? 11.5 : 13.5, fontWeight: 700, color: row.unread ? p.soft : p.ink }}>{line(p, end)}</span> : null}
             {row.unread ? <span style={{ minWidth: 20, height: 20, boxSizing: "border-box", padding: "0 6px", borderRadius: 999, display: "flex", alignItems: "center", justifyContent: "center", background: p.fill, color: p.onFill, fontSize: 11, fontWeight: 800 }}>{row.unread}</span> : null}
           </span>
         ) : null}
@@ -281,7 +302,7 @@ function Seats({ p, block }: { p: Paint; block: Extract<SampleBlock, { kind: "se
         {([["f", false, free], ["f", true, extra], ["t", false, taken]] as const).map(([state, more, text]) => (
           <span key={text} style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11.5, color: p.soft }}>
             <span style={seat(state, more, 15)} />
-            {text}
+            <span>{line(p, text)}</span>
           </span>
         ))}
       </span>
@@ -324,8 +345,8 @@ function Pass({ p, block }: { p: Paint; block: Extract<SampleBlock, { kind: "pas
       <span style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "12px 14px", padding: "4px 18px 20px" }}>
         {block.facts.map(([label, value]) => (
           <span key={label} style={{ display: "flex", flexDirection: "column", gap: 1 }}>
-            <span style={{ fontSize: 11, color: p.soft }}>{label}</span>
-            <b style={{ fontSize: 14.5, fontWeight: 800, color: p.ink }}>{value}</b>
+            <span style={{ fontSize: 11, color: p.soft }}>{line(p, label)}</span>
+            <b style={{ fontSize: 14.5, fontWeight: 800, color: p.ink }}>{line(p, value)}</b>
           </span>
         ))}
       </span>
@@ -372,9 +393,9 @@ function Block({ p, block, about }: { p: Paint; block: SampleBlock; about: React
     case "figure":
       return (
         <span style={{ ...card(p), gap: 6, padding: "18px 18px" }}>
-          <span style={{ fontSize: 12.5, color: p.soft }}>{block.label}</span>
-          <b style={{ fontSize: 34, lineHeight: 1.1, fontWeight: 800, letterSpacing: "-0.02em", color: p.ink }}><span dir={written(block.value)}>{block.value}</span></b>
-          {block.sub ? <span style={{ fontSize: 12.5, lineHeight: 1.5, color: p.soft }}>{block.sub}</span> : null}
+          <span style={{ fontSize: 12.5, color: p.soft }}>{line(p, block.label)}</span>
+          <b style={{ fontSize: 34, lineHeight: ARABIC.test(block.value) ? 1.45 : 1.1, fontWeight: 800, letterSpacing: ARABIC.test(block.value) ? undefined : "-0.02em", color: p.ink }}>{line(p, block.value)}</b>
+          {block.sub ? <span style={{ fontSize: 12.5, lineHeight: 1.5, color: p.soft }}>{line(p, block.sub)}</span> : null}
           {block.bar !== undefined ? <span style={{ paddingTop: 6 }}><Bar p={p} value={block.bar} /></span> : null}
           {block.button ? <span style={{ display: "flex", paddingTop: 8 }}><Button p={p} text={block.button} /></span> : null}
         </span>
@@ -384,8 +405,8 @@ function Block({ p, block, about }: { p: Paint; block: SampleBlock; about: React
         <span style={{ display: "grid", gridTemplateColumns: `repeat(${block.items.length}, minmax(0, 1fr))`, gap: 8 }}>
           {block.items.map((i) => (
             <span key={i.label} style={{ ...card(p), alignItems: "center", gap: 3, padding: "13px 6px", borderRadius: 16, textAlign: "center" }}>
-              <b style={{ fontSize: 22, lineHeight: 1.1, fontWeight: 800, color: i.tone ? p.tone[i.tone] : p.ink }}>{i.value}</b>
-              <span style={{ fontSize: 11, lineHeight: 1.3, color: p.soft }}>{i.label}</span>
+              <b style={{ fontSize: 22, lineHeight: 1.1, fontWeight: 800, color: i.tone ? p.tone[i.tone] : p.ink }}>{line(p, i.value)}</b>
+              <span style={{ fontSize: 11, lineHeight: 1.3, color: p.soft }}>{line(p, i.label)}</span>
             </span>
           ))}
         </span>
@@ -405,7 +426,7 @@ function Block({ p, block, about }: { p: Paint; block: SampleBlock; about: React
                 fontWeight: 700,
               }}
             >
-              {text}
+              {line(p, text)}
             </span>
           ))}
         </span>
@@ -415,28 +436,28 @@ function Block({ p, block, about }: { p: Paint; block: SampleBlock; about: React
       return (
         <span style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 44, borderRadius: 14, background: p.card, padding: "0 14px", fontSize: 13.5, color: p.soft }}>
           <Glyph name="search" size={20} color={p.soft} rtl={p.rtl} />
-          {block.text}
+          <span>{line(p, block.text)}</span>
         </span>
       );
     case "heading":
       return (
         <span style={{ display: "flex", flexDirection: "column", gap: 4, padding: "4px 2px" }}>
-          <b style={{ fontSize: 20, lineHeight: 1.3, fontWeight: 800, color: p.ink }}>{block.text}</b>
-          {block.sub ? <span style={{ fontSize: 12.5, lineHeight: 1.5, color: p.soft }}>{block.sub}</span> : null}
+          <b style={{ fontSize: 20, lineHeight: 1.3, fontWeight: 800, color: p.ink }}>{line(p, block.text)}</b>
+          {block.sub ? <span style={{ fontSize: 12.5, lineHeight: 1.5, color: p.soft }}>{line(p, block.sub)}</span> : null}
         </span>
       );
     case "title":
       return (
         <span style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 10, padding: "6px 2px 0" }}>
-          <b style={{ fontSize: 14.5, lineHeight: 1.35, fontWeight: 800, color: p.ink }}>{block.text}</b>
-          {block.end ? <span dir={written(block.end)} style={{ flex: "none", fontSize: 12.5, fontWeight: 700, color: p.soft }}>{block.end}</span> : null}
+          <b style={{ fontSize: 14.5, lineHeight: 1.35, fontWeight: 800, color: p.ink }}>{line(p, block.text)}</b>
+          {block.end ? <span style={{ flex: "none", fontSize: 12.5, fontWeight: 700, color: p.soft }}>{line(p, block.end)}</span> : null}
         </span>
       );
     case "text":
       return (
         <span style={{ display: "flex", gap: 7, padding: "2px 2px", fontSize: 13, lineHeight: 1.55, color: p.soft }}>
           {block.icon ? <span style={{ paddingTop: 1 }}><Glyph name={block.icon} size={17} color={p.soft} rtl={p.rtl} /></span> : null}
-          <span>{block.text}</span>
+          <span>{line(p, block.text)}</span>
         </span>
       );
     case "bar":
@@ -455,24 +476,24 @@ function Block({ p, block, about }: { p: Paint; block: SampleBlock; about: React
           <span style={{ display: "flex", alignItems: "center", gap: 11 }}>
             {block.person ? <Lead p={p} row={{ title: block.title, person: true }} /> : null}
             <span style={{ flex: "1 1 0", minWidth: 0, display: "flex", flexDirection: "column", gap: 2 }}>
-              <b style={{ fontSize: 15, lineHeight: 1.35, fontWeight: 800, color: p.ink }}>{block.title}</b>
-              {block.sub ? <span style={{ fontSize: 12, lineHeight: 1.45, color: p.soft }}>{block.sub}</span> : null}
+              <b style={{ fontSize: 15, lineHeight: 1.35, fontWeight: 800, color: p.ink }}>{line(p, block.title)}</b>
+              {block.sub ? <span style={{ fontSize: 12, lineHeight: 1.45, color: p.soft }}>{line(p, block.sub)}</span> : null}
             </span>
-            {block.end ? <b dir={written(block.end)} style={{ flex: "none", fontSize: 14.5, fontWeight: 800, color: p.ink }}>{block.end}</b> : null}
+            {block.end ? <b style={{ flex: "none", fontSize: 14.5, fontWeight: 800, color: p.ink }}>{line(p, block.end)}</b> : null}
             {block.person && block.label ? <Label p={p} label={block.label} /> : null}
           </span>
           {block.label && !block.person ? <Label p={p} label={block.label} /> : null}
-          {block.text ? <span style={{ fontSize: 13, lineHeight: 1.55, color: block.person ? p.ink : p.soft }}>{block.text}</span> : null}
+          {block.text ? <span style={{ fontSize: 13, lineHeight: 1.55, color: block.person ? p.ink : p.soft }}>{line(p, block.text)}</span> : null}
           {block.facts?.map(([icon, text]) => (
             <span key={text} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12.5, lineHeight: 1.4, color: p.ink }}>
               <Glyph name={icon} size={18} color={p.soft} rtl={p.rtl} />
-              {text}
+              <span>{line(p, text)}</span>
             </span>
           ))}
           {block.buttons ? (
             <span style={{ display: "flex", gap: 8, paddingTop: 2 }}>
               {block.buttons.map((text, i) => (
-                <Button key={text} p={p} text={text} quiet={i > 0} />
+                <Button key={text} p={p} text={text} quiet={block.quiet || i > 0} />
               ))}
             </span>
           ) : null}
@@ -483,8 +504,8 @@ function Block({ p, block, about }: { p: Paint; block: SampleBlock; about: React
         <span style={{ ...card(p), flexDirection: "row", alignItems: "center", gap: 16, padding: 16 }}>
           <Cover p={p} n={block.cover} width={104} title={block.title} />
           <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 5 }}>
-            <b style={{ fontSize: 18, lineHeight: 1.3, fontWeight: 800, color: p.ink }}>{block.title}</b>
-            <span style={{ fontSize: 12.5, lineHeight: 1.4, color: p.soft }}>{block.sub}</span>
+            <b style={{ fontSize: 18, lineHeight: 1.3, fontWeight: 800, color: p.ink }}>{line(p, block.title)}</b>
+            <span style={{ fontSize: 12.5, lineHeight: 1.4, color: p.soft }}>{line(p, block.sub)}</span>
             {block.facts.map((f, i) => (
               <Label key={f} p={p} label={[f, i ? "good" : "brand"]} />
             ))}
@@ -494,9 +515,9 @@ function Block({ p, block, about }: { p: Paint; block: SampleBlock; about: React
     case "field":
       return (
         <span style={{ display: "flex", flexDirection: "column", gap: 5 }}>
-          {block.label ? <span style={{ fontSize: 12, fontWeight: 700, color: p.soft }}>{block.label}</span> : null}
+          {block.label ? <span style={{ fontSize: 12, fontWeight: 700, color: p.soft }}>{line(p, block.label)}</span> : null}
           <span style={{ display: "flex", alignItems: block.tall ? "flex-start" : "center", gap: 10, minHeight: block.tall ? 74 : 46, boxSizing: "border-box", padding: "11px 14px", borderRadius: 14, background: p.card, border: `1px solid ${p.line}`, fontSize: 13.5, lineHeight: 1.5, color: block.hint ? p.soft : p.ink }}>
-            <span style={{ flex: 1 }}>{block.value}</span>
+            <span style={{ flex: 1 }}>{line(p, block.value)}</span>
             {block.icon ? <Glyph name={block.icon} size={20} color={p.soft} rtl={p.rtl} /> : null}
           </span>
         </span>
@@ -510,18 +531,18 @@ function Block({ p, block, about }: { p: Paint; block: SampleBlock; about: React
     case "code":
       return (
         <span style={{ ...card(p), alignItems: "center", gap: 5, padding: "14px 16px", textAlign: "center" }}>
-          <span style={{ fontSize: 12.5, color: p.soft }}>{block.label}</span>
+          <span style={{ fontSize: 12.5, color: p.soft }}>{line(p, block.label)}</span>
           <b dir="ltr" style={{ fontSize: 32, lineHeight: 1.1, fontWeight: 800, letterSpacing: "0.22em", marginInlineEnd: "-0.22em", color: p.word }}>
             {block.value}
           </b>
-          {block.sub ? <span style={{ fontSize: 12, lineHeight: 1.45, color: p.soft }}>{block.sub}</span> : null}
+          {block.sub ? <span style={{ fontSize: 12, lineHeight: 1.45, color: p.soft }}>{line(p, block.sub)}</span> : null}
         </span>
       );
     case "scan":
       return (
         <span style={{ ...card(p), alignItems: "center", gap: 10, padding: "18px 16px 16px", textAlign: "center" }}>
           <Code code={block.code} size={138} />
-          <span style={{ fontSize: 12.5, lineHeight: 1.45, color: p.soft }}>{block.text}</span>
+          <span style={{ fontSize: 12.5, lineHeight: 1.45, color: p.soft }}>{line(p, block.text)}</span>
         </span>
       );
     case "map":
@@ -538,8 +559,8 @@ function Block({ p, block, about }: { p: Paint; block: SampleBlock; about: React
                 {i < block.steps.length - 1 ? <span style={{ flex: 1, width: 2, background: s.state === "done" ? p.fill : p.line }} /> : null}
               </span>
               <span style={{ display: "flex", flexDirection: "column", gap: 1, paddingBottom: 12 }}>
-                <b style={{ fontSize: 13.5, lineHeight: 1.35, fontWeight: s.state === "now" ? 800 : 700, color: s.state ? p.ink : p.soft }}>{s.title}</b>
-                {s.sub ? <span style={{ fontSize: 12, color: p.soft }}>{s.sub}</span> : null}
+                <b style={{ fontSize: 13.5, lineHeight: 1.35, fontWeight: s.state === "now" ? 800 : 700, color: s.state ? p.ink : p.soft }}>{line(p, s.title)}</b>
+                {s.sub ? <span style={{ fontSize: 12, color: p.soft }}>{line(p, s.sub)}</span> : null}
               </span>
             </span>
           ))}
@@ -551,7 +572,7 @@ function Block({ p, block, about }: { p: Paint; block: SampleBlock; about: React
           {block.lines.map((l, i) => (
             <span key={i} style={{ alignSelf: l.mine ? "flex-end" : "flex-start", maxWidth: "82%", display: "flex", flexDirection: "column", gap: 3 }}>
               <span style={{ fontSize: 11, color: p.soft, textAlign: l.mine ? "end" : "start", padding: "0 6px" }}>{l.who}</span>
-              <span style={{ padding: "10px 14px", borderRadius: 18, [l.mine ? "borderEndEndRadius" : "borderEndStartRadius"]: 6, background: l.mine ? p.fill : p.card, color: l.mine ? p.onFill : p.ink, fontSize: 13.5, lineHeight: 1.5 }}>{l.text}</span>
+              <span style={{ padding: "10px 14px", borderRadius: 18, [l.mine ? "borderEndEndRadius" : "borderEndStartRadius"]: 6, background: l.mine ? p.fill : p.card, color: l.mine ? p.onFill : p.ink, fontSize: 13.5, lineHeight: 1.5 }}>{line(p, l.text)}</span>
             </span>
           ))}
           <span style={{ marginTop: "auto", display: "flex", alignItems: "center", gap: 10, minHeight: 46, borderRadius: 999, background: p.card, padding: "0 12px 0 16px", fontSize: 13, color: p.soft }}>
@@ -568,8 +589,8 @@ function Block({ p, block, about }: { p: Paint; block: SampleBlock; about: React
               <span style={{ width: 46, height: 46, borderRadius: 999, display: "flex", alignItems: "center", justifyContent: "center", background: b.sub ? p.quiet : p.fill }}>
                 <Glyph name={b.sub ? "lock" : b.icon} size={22} color={b.sub ? p.soft : p.onFill} rtl={p.rtl} />
               </span>
-              <span style={{ fontSize: 11, lineHeight: 1.3, fontWeight: 700, color: b.sub ? p.soft : p.ink }}>{b.title}</span>
-              {b.sub ? <span style={{ fontSize: 10.5, lineHeight: 1.2, color: p.soft }}>{b.sub}</span> : null}
+              <span style={{ fontSize: 11, lineHeight: 1.3, fontWeight: 700, color: b.sub ? p.soft : p.ink }}>{line(p, b.title)}</span>
+              {b.sub ? <span style={{ fontSize: 10.5, lineHeight: 1.2, color: p.soft }}>{line(p, b.sub)}</span> : null}
             </span>
           ))}
         </span>
@@ -579,17 +600,17 @@ function Block({ p, block, about }: { p: Paint; block: SampleBlock; about: React
         <span style={{ ...card(p), padding: 10 }}>
           <span style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 7, padding: "20px 14px 18px", borderRadius: 11, border: `1.5px solid ${p.word}`, textAlign: "center" }}>
             <Glyph name="workspace_premium" size={38} color={p.word} rtl={false} />
-            <span style={{ fontSize: 12, fontWeight: 700, color: p.soft }}>{block.title}</span>
-            <b style={{ fontSize: 23, lineHeight: 1.25, fontWeight: 800, color: p.ink }}>{block.name}</b>
+            <span style={{ fontSize: 12, fontWeight: 700, color: p.soft }}>{line(p, block.title)}</span>
+            <b style={{ fontSize: 23, lineHeight: 1.25, fontWeight: 800, color: p.ink }}>{line(p, block.name)}</b>
             <span style={{ width: 54, borderTop: `2px solid ${p.word}`, margin: "3px 0" }} />
-            <b style={{ fontSize: 14, lineHeight: 1.4, fontWeight: 700, color: p.ink }}>{block.of}</b>
-            <span style={{ fontSize: 11.5, color: p.soft }}>{block.sub}</span>
+            <b style={{ fontSize: 14, lineHeight: 1.4, fontWeight: 700, color: p.ink }}>{line(p, block.of)}</b>
+            <span style={{ fontSize: 11.5, color: p.soft }}>{line(p, block.sub)}</span>
           </span>
         </span>
       );
     case "stage":
       return (
-        <span style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "center", aspectRatio: "16 / 10", borderRadius: 18, overflow: "hidden", background: "#14121F" }}>
+        <span style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "center", aspectRatio: "16 / 10", borderRadius: 18, overflow: "hidden", background: p.night ? mix(p.page, "#FFFFFF", 0.1) : "#14121F" }}>
           <span style={{ width: 62, height: 62, borderRadius: 999, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(255,255,255,0.16)" }}>
             <Glyph name="videocam" size={32} color="#FFFFFF" rtl={false} />
           </span>
