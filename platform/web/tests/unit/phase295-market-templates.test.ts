@@ -98,29 +98,31 @@ const digest = (value: unknown) => createHash("sha256").update(JSON.stringify(va
  * have them go by these ids. A demo whose design or words change on purpose
  * makes a new version (an update for the apps that have it): put its new
  * line here. The ids and addresses themselves never change.
+ * 299.11 Taken again on 25 December 2026: their short line says "the whole
+ * design, free", their only change (the versions are the same).
  */
 const LOOKS: Record<string, string> = {
-  delivery: "84ab8258fcb12baa",
-  food: "a3e9a7b0561ab290",
-  marketplace: "7dfc82b71bdae365",
-  rides: "aae8b4faa8812418",
-  taxi: "f6d240278aae23bc",
-  school: "48bb4e47bf7c3079",
-  instructors: "22fbeca3125cc172",
-  travel: "2a7fa6f742cf96f3",
-  premium_academy: "24ba0f8b26b3a613",
-  // 299.8 flowers, crochet, furniture and computers: a Turkish line of each now says "siz"; their versions are as they were.
-  flowers: "33c5e5ea5bb69885",
-  clothes: "592a0445ad986499",
-  beauty: "1126c2dbbf7915e0",
-  kids: "8af03e3eddb1e982",
-  toys: "96ae4513ee59063c",
-  decor: "ad7de05df416d5ba",
-  crochet: "7c5203432a46e840",
-  furniture: "7e560f5dea83de35",
-  electronics: "8414302dfe5e520d",
-  mobiles: "45ff29e9dd4fff7f",
-  computers: "4146a4c8a33f1b4f",
+  delivery: "4fc502943c08c373",
+  food: "b7340f9b545f29d9",
+  marketplace: "17eaaa14a6ec0a15",
+  rides: "d95957b663030cca",
+  taxi: "d64609ace1e3d51b",
+  school: "f1f785acae51254f",
+  instructors: "a546a07856d91d4c",
+  travel: "3b17a60937ad4ba0",
+  premium_academy: "4c8c5dc73fd819c5",
+  // 299.8 flowers, crochet, furniture and computers: a Turkish line of each says "siz" as well; their versions are as they were.
+  flowers: "794812df7a666e17",
+  clothes: "8923091b75b080e1",
+  beauty: "e3e08fd791e75b43",
+  kids: "a55db9f80b032589",
+  toys: "227a7f8113c89171",
+  decor: "6c1162eed24ab299",
+  crochet: "7c3443d9e9f34672",
+  furniture: "c867d6c3482ef5b6",
+  electronics: "e62a16c5022d95dd",
+  mobiles: "e8ee79e091dda5d0",
+  computers: "6acc6314d63cec48",
 };
 /** Their ids alone, in the market's order. */
 const LOOKS_ORDER = "2f79c2dc59a2f0bb";
@@ -168,8 +170,8 @@ describe("295.7 the templates of their own", () => {
 
   it("say what they are: the demo itself (Majd), or a template by its own name", () => {
     expect(own.filter(isDemoItself).map((t) => t.id)).toEqual(["showroom_majd"]);
-    expect(houseTexts(template("showroom_majd"))!.en!.short).toBe("The Majd Motors demo itself: the whole app, free.");
-    expect(houseTexts(template("showroom_raya"))!.en).toMatchObject({ title: "Raya Auto · The bold day", short: "The Raya Auto template: the whole app, free." });
+    expect(houseTexts(template("showroom_majd"))!.en!.short).toBe("The Majd Motors demo itself: the whole design, free.");
+    expect(houseTexts(template("showroom_raya"))!.en).toMatchObject({ title: "Raya Auto · The bold day", short: "The Raya Auto template: the whole design, free." });
     expect(houseTexts(template("showroom_raya"))!.en!.description).toContain("what a new project from this template starts with");
     expect(houseTexts(template("clothes_maarad"))!.tr!.title).toBe("Maarad · Çok butik, tek mağaza");
   });

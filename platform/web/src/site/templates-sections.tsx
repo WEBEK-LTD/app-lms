@@ -17,15 +17,16 @@ import { formatDate, formatList, formatMessage, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { getBlobStore } from "@/lib/blobs";
 import { getStore } from "@/lib/data";
-import { kindNameFor } from "@/lib/marketing-lang";
+import { effectivePlans } from "@/lib/entitlements";
+import { kindNameFor, planFor } from "@/lib/marketing-lang";
 import { breadcrumbLd, siteUrl } from "@/lib/seo";
 import { fillItem } from "@/lib/site-editor/templates";
-import { automaticDiscounts, coverView, designerChip, filterCards, flashStrip, marketCatalog, pageViews, readMarketQuery, type MarketQuery, type TemplateCard } from "@/lib/studio-market/catalog";
+import { automaticDiscounts, coverView, designerChip, featuredTemplate, filterCards, flashStrip, marketCatalog, newestTemplates, pageViews, readMarketQuery, type MarketQuery, type TemplateCard } from "@/lib/studio-market/catalog";
 import { designerPath, designersBase, publicProfile } from "@/lib/studio-market/designer-page";
 import { templateRatings } from "@/lib/studio-market/designer-public";
 import { marketPrice } from "@/lib/studio-market/discounts";
 import { templateKinds } from "@/lib/studio-market/kinds";
-import { knowLines, planChoices, planPrices, priceWords, soonestFlashEnd } from "@/lib/studio-market/listing";
+import { knowLines, planChoices, planPrices, priceWords, publishingPlan, soonestFlashEnd } from "@/lib/studio-market/listing";
 import { phonesFor } from "@/lib/studio-market/phones";
 import { safePhotoUrl } from "@/lib/studio-market/photo-url";
 import { continueHref, MARKET_PATH, marketItemListLd, marketNextPath, publicTemplate, templatePath, templateProductLd } from "@/lib/studio-market/public";
@@ -33,6 +34,7 @@ import { versionDesign } from "@/lib/studio-market/snapshot";
 import { templateText } from "@/lib/studio-market/templates";
 import { titleDir } from "@/lib/studio-market/title-dir";
 import { ratingWords } from "./designers";
+import { CARDS_LIST } from "./designers-sections";
 import { designersText } from "./designers-text";
 import type { PageSection, PageSectionProps } from "./marketing-frame";
 import { FramePart, type FrameProps } from "./frame-parts";
@@ -122,9 +124,7 @@ async function market({ lang, params = {}, now = new Date() }: Pick<PageSectionP
     const text = out.toString();
     return `${lp(MARKET_PATH)}${text ? `?${text}` : ""}`;
   };
-  // The featured template: the most applied lately, else the newest.
-  const byRecent = [...cards].sort((a, b) => b.recent - a.recent || b.applies - a.applies || Date.parse(b.publishedAt ?? "") - Date.parse(a.publishedAt ?? ""));
-  return { x, t, lp, now, catalog, cards, query, designerSlug, filtering, href, cardBase: lp(MARKET_PATH), featured: byRecent[0] ?? null, params };
+  return { x, t, lp, now, catalog, cards, query, designerSlug, filtering, href, cardBase: lp(MARKET_PATH), params };
 }
 
 /** The market's lists' sections: shown when the market has templates and no search or filter is on. */
@@ -133,7 +133,7 @@ async function listing(props: PageSectionProps) {
   return m.cards.length && !m.filtering ? m : null;
 }
 
-const head = (eyebrow: ReactNode, title: ReactNode, sub: ReactNode, id: string) => (
+const head = (eyebrow: ReactNode, title: ReactNode, sub: ReactNode, id: string, more?: ReactNode) => (
   <div className="mb-[22px] flex items-end justify-between gap-6 md:mb-[34px]">
     <div className="flex max-w-[680px] flex-col gap-3">
       {eyebrow ? <span className="mk-eyebrow">{eyebrow}</span> : null}
@@ -142,6 +142,7 @@ const head = (eyebrow: ReactNode, title: ReactNode, sub: ReactNode, id: string) 
       </h2>
       {sub ? <p className="mk-lead m-0 md:text-[17px]">{sub}</p> : null}
     </div>
+    {more}
   </div>
 );
 
@@ -200,8 +201,13 @@ export async function TemplatesHero(props: PageSectionProps) {
           <p className="mk-small m-0 flex flex-wrap items-center gap-x-3 gap-y-1">
             <span>{fmt(lang, x.statsTemplates, { count: cards.length })}</span>
             <span className="opacity-40">·</span>
-            <span>{fmt(lang, x.statsDesigners, { count: catalog.designers.length })}</span>
-            <span className="opacity-40">·</span>
+            {/* 299.11 Counted once there is more than Yallapp to count. */}
+            {catalog.designers.length > 1 ? (
+              <>
+                <span>{fmt(lang, x.statsDesigners, { count: catalog.designers.length })}</span>
+                <span className="opacity-40">·</span>
+              </>
+            ) : null}
             <span>{w("reviewed")}</span>
           </p>
         </div>
@@ -235,6 +241,8 @@ export async function TemplatesFilters(props: PageSectionProps) {
   const kindCounts = new Map<string, { name: string; icon: string; count: number }>();
   for (const card of cards) for (const kind of card.kinds) kindCounts.set(kind.id, { name: kind.name, icon: kind.icon, count: (kindCounts.get(kind.id)?.count ?? 0) + 1 });
   const kinds = [...kindCounts.entries()].sort((a, b) => b[1].count - a[1].count);
+  // 299.11 Free or paid: once there are both, or to take the choice in the address off again.
+  const prices = query.price !== "all" || new Set(cards.map((card) => card.free)).size > 1;
   return (
     <section className="mk-sec pt-7 md:pt-10" aria-label={x.kindsLabel}>
       <div className="mk-in flex flex-col gap-4">
@@ -253,14 +261,16 @@ export async function TemplatesFilters(props: PageSectionProps) {
           ))}
         </nav>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <nav aria-label={x.priceLabel} className="mk-seg">
-            {(["all", "free", "paid"] as const).map((price) => (
-              <Link key={price} href={href({ price })} aria-current={query.price === price ? "page" : undefined}>
-                {price === "all" ? x.priceAll : price === "free" ? x.priceFree : x.pricePaid}
-              </Link>
-            ))}
-          </nav>
-          <details className="relative flex-none">
+          {prices ? (
+            <nav aria-label={x.priceLabel} className="mk-seg">
+              {(["all", "free", "paid"] as const).map((price) => (
+                <Link key={price} href={href({ price })} aria-current={query.price === price ? "page" : undefined}>
+                  {price === "all" ? x.priceAll : price === "free" ? x.priceFree : x.pricePaid}
+                </Link>
+              ))}
+            </nav>
+          ) : null}
+          <details className="relative ms-auto flex-none">
             <summary className="mk-chip cursor-pointer list-none [&::-webkit-details-marker]:hidden">
               <Icon name="tune" size={19} />
               {fmt(props.lang, x.sortShown, { sort: sortName[query.sort] })}
@@ -324,7 +334,7 @@ export async function TemplatesResults(props: PageSectionProps) {
           </Link>
         </div>
         {shown.length ? (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className={CARDS_LIST}>
             {shown.map((card) => (
               <TemplateCardView key={card.id} card={card} base={cardBase} designerBase={designersBase(lang)} />
             ))}
@@ -343,14 +353,16 @@ export async function TemplatesResults(props: PageSectionProps) {
 
 export async function TemplatesFeatured(props: PageSectionProps) {
   const m = await listing(props);
-  if (!m?.featured) return null;
+  const pick = m && featuredTemplate(m.cards);
+  if (!pick) return null;
   const { lang, w } = props;
-  const { t, lp, featured } = m;
+  const { t, lp } = m;
+  const { card: featured, why } = pick;
   const featuredWords = priceWords(featured.price, featured.wasCents, t, lang);
   return (
     <section aria-labelledby="h-featured" className="mk-sec pt-10 md:pt-14" data-featured={featured.slug}>
       <div className="mk-in">
-        <div className="mk-panel grid items-center gap-6 overflow-hidden rounded-[28px] px-5 py-6 md:grid-cols-[minmax(0,1fr)_300px] md:gap-12 md:px-12 md:py-10">
+        <div className="mk-panel grid items-center gap-6 rounded-[28px] px-5 py-6 md:grid-cols-[minmax(0,1fr)_300px] md:gap-12 md:px-12 md:py-10">
           <div className="flex flex-col gap-4">
             <span className="mk-eyebrow">{w("eyebrow")}</span>
             <h2 id="h-featured" dir={titleDir(featured.title, lang)} className="mk-h2">
@@ -371,7 +383,9 @@ export async function TemplatesFeatured(props: PageSectionProps) {
                 <b dir="auto">{featured.designer.name}</b>
               )}
               <span className="opacity-40">·</span>
-              <span className="mk-muted">{w("hint")}</span>
+              <span className="mk-muted" data-featured-why={why}>
+                {w(why === "recent" ? "hint" : why === "applies" ? "hintMost" : "hintNew")}
+              </span>
             </span>
             <span className="flex flex-wrap items-center gap-4">
               <Link href={lp(templatePath(featured.slug))} className="mk-btn mk-btn-ember">
@@ -382,7 +396,8 @@ export async function TemplatesFeatured(props: PageSectionProps) {
               {featuredWords.was ? <WasPrice text={featuredWords.was} /> : null}
             </span>
           </div>
-          <div className="flex justify-center" aria-hidden="true">
+          {/* 299.11 The phone's shadow is cut here, squarely: cut by the panel's own round corners, the phone loses its. */}
+          <div className="-mb-6 flex justify-center overflow-hidden pb-6 md:-my-10 md:py-10" aria-hidden="true">
             <TemplatePhone view={featured.cover} width={220} className="mk-reflect" />
           </div>
         </div>
@@ -430,16 +445,17 @@ export async function TemplatesNew(props: PageSectionProps) {
 
 export async function TemplatesPopular(props: PageSectionProps) {
   const m = await listing(props);
-  const popular = m ? m.cards.filter((c) => c.applies > 0).sort((a, b) => b.recent - a.recent || b.applies - a.applies) : [];
+  const popular = m ? m.cards.filter((c) => c.applies > 0).sort((a, b) => b.recent - a.recent || b.applies - a.applies).slice(0, 6) : [];
   if (!m || !popular.length) return null;
   const { w } = props;
   const { lp } = m;
   return sec(
     "popular",
     <>
-      {head(w("eyebrow"), w("title"), undefined, "h-popular")}
+      {/* 299.11 "The last 30 days" over a list of those days only. */}
+      {head(popular.every((c) => c.recent > 0) ? w("eyebrow") : null, w("title"), undefined, "h-popular")}
       <ol className="m-0 grid list-none grid-cols-1 gap-x-14 p-0 md:grid-cols-2" data-most-applied>
-        {popular.slice(0, 6).map((card, i) => (
+        {popular.map((card, i) => (
           <li key={card.id} className="relative flex items-center gap-4 border-t border-[var(--mk-hair)] py-[18px]">
             <span className="mk-rank">{String(i + 1).padStart(2, "0")}</span>
             <span className="h-[62px] w-[46px] flex-none overflow-hidden rounded-[10px] shadow-[0_10px_20px_-12px_rgba(14,13,36,0.5)]">{card.cover ? <PageThumb view={card.cover} width={46} height={62} /> : null}</span>
@@ -462,7 +478,8 @@ export async function TemplatesPopular(props: PageSectionProps) {
 
 export async function TemplatesDesigners(props: PageSectionProps) {
   const m = await listing(props);
-  if (!m?.catalog.designers.length) return null;
+  // 299.11 The first among several: none while Yallapp is the only one.
+  if (!m || m.catalog.designers.length < 2) return null;
   const { lang, w } = props;
   const { x, lp, catalog } = m;
   return sec(
@@ -492,7 +509,14 @@ export async function TemplatesDesigners(props: PageSectionProps) {
 export async function TemplatesEvery(props: PageSectionProps) {
   const m = await listing(props);
   if (!m) return null;
-  return sec("every", <>{head(null, props.w("title"), undefined, "h-every")}{grid(props.lang, m.cardBase, filterCards(m.cards, m.query))}</>, "h-every");
+  // 299.11 On a phone they are a row that is swiped: the link opens them as a list.
+  const list = (
+    <Link href={m.href({ sort: m.query.sort })} className="mk-link flex-none md:hidden" data-see-all="">
+      {fmt(props.lang, m.x.seeAll, { count: m.cards.length })}
+      <Icon name="arrow_forward" size={18} />
+    </Link>
+  );
+  return sec("every", <>{head(null, props.w("title"), undefined, "h-every", list)}{grid(props.lang, m.cardBase, filterCards(m.cards, m.query))}</>, "h-every");
 }
 
 export function TemplatesOwners({ lang, w }: PageSectionProps) {
@@ -573,7 +597,11 @@ export const templateData = cache(async (lang: Lang, slug: string, at: number) =
   const counts = await store.countTemplateLicences();
   const used = counts[template.id] ?? 0;
   const chip = designerChip(designer);
-  const designerTemplates = (await store.listMarketTemplates({ designerId: designer.id, statuses: ["published"] })).filter((o) => o.currentVersionId);
+  const published = (await store.listMarketTemplates({ statuses: ["published"] })).filter((o) => o.currentVersionId);
+  const designerTemplates = published.filter((o) => o.designerId === designer.id);
+  // 299.11 One of the market's newest; and the Yallapp plan to publish an app with all its pages.
+  const isNew = newestTemplates(published, now).has(template.id);
+  const publishing = publishingPlan(await effectivePlans(store), template, version.pages);
   // 106.14 The designer's photo and line once the team approved them; the buyers' ratings with the designer's answers.
   const profile = publicProfile(designer);
   const { ratings, stats } = await templateRatings(store, template, text.title);
@@ -586,7 +614,7 @@ export const templateData = cache(async (lang: Lang, slug: string, at: number) =
     const ov = nextVersions.find((one) => one.id === o.currentVersionId);
     return { template: o, cover: ov ? coverView(o, ov, lang) : null };
   });
-  return { template, designer, version, file, text, kinds, paid, words, rows, flashEnd, used, chip, designerTemplates, profile, ratings, stats, pages, languages, others };
+  return { template, designer, version, file, text, kinds, paid, words, rows, flashEnd, used, isNew, publishing, chip, designerTemplates, profile, ratings, stats, pages, languages, others };
 });
 
 async function templateOf({ lang, item, now = new Date() }: Pick<PageSectionProps, "lang" | "item" | "now">) {
@@ -600,7 +628,7 @@ export async function TemplateHero(props: PageSectionProps) {
   const { lang, v } = props;
   const x = templatesText(lang);
   const lp = (path: string) => localePath(lang, path);
-  const { designer, version, text, kinds, used, chip, stats } = data;
+  const { designer, version, text, kinds, used, isNew, chip, stats } = data;
   const designerHref = chip.page ? lp(designerPath(designer.slug)) : `${lp(MARKET_PATH)}?designer=${designer.slug}`;
 
   const crumbs = (
@@ -631,8 +659,12 @@ export async function TemplateHero(props: PageSectionProps) {
         <Link href={designerHref} dir="auto" data-designer-link={designer.slug} className="font-bold text-[var(--mk-ink)] hover:text-[var(--mk-ink)]">
           {designer.name}
         </Link>
-        <span className="opacity-40">·</span>
-        <span className="mk-muted">{fmt(lang, x.usedBy, { count: used })}</span>
+        {used || isNew ? (
+          <>
+            <span className="opacity-40">·</span>
+            <span className="mk-muted">{used ? fmt(lang, x.usedBy, { count: used }) : x.newOnMarket}</span>
+          </>
+        ) : null}
       </div>
       <RatingLine rating={stats} size={18} className="text-[14px]" />
       {text.short ? (
@@ -670,7 +702,7 @@ export async function TemplateDetails(props: PageSectionProps) {
   const x = templatesText(lang);
   const t = marketT(lang);
   const lp = (path: string) => localePath(lang, path);
-  const { template, designer, version, text, kinds, paid, words, rows, flashEnd, chip, designerTemplates, profile, ratings, stats, languages, others } = data;
+  const { template, designer, version, text, kinds, paid, words, rows, flashEnd, publishing, chip, designerTemplates, profile, ratings, stats, languages, others } = data;
   const designerHref = chip.page ? lp(designerPath(designer.slug)) : `${lp(MARKET_PATH)}?designer=${designer.slug}`;
   const names = languages.map((l) => x.languageNames[l]);
 
@@ -721,6 +753,11 @@ export async function TemplateDetails(props: PageSectionProps) {
             {t("marketDiscounts.flashPill")}
             <Countdown endsAt={flashEnd} />
           </span>
+        ) : null}
+        {publishing ? (
+          <p className="mk-muted m-0 mt-2 text-[13px] leading-normal" data-publishing-plan={publishing.id}>
+            {fillItem(v(paid.length ? "publishPaid" : "publishFree"), { count: String(version.pages), plan: planFor(lang, publishing).name })}
+          </p>
         ) : null}
       </div>
       {paid.length ? null : (
@@ -933,7 +970,7 @@ export async function templatesWords(lang: Lang): Promise<Record<string, Record<
     templatesHero: { eyebrow: x.eyebrow, title: x.title, lead: x.lead, search: x.searchPlaceholder, button: x.searchButton, reviewed: x.statsReviewed },
     templatesEmpty: { title: x.emptyTitle, text: x.emptyText },
     templatesResults: { clear: x.clear, none: x.noResults, noneText: x.noResultsText },
-    templatesFeatured: { eyebrow: x.featuredEyebrow, hint: x.featuredHint, button: x.viewFeatured },
+    templatesFeatured: { eyebrow: x.featuredEyebrow, hint: x.featuredHint, hintMost: x.featuredOnMost, hintNew: x.featuredNew, button: x.viewFeatured },
     templatesFlash: { eyebrow: x.flashEyebrow, title: x.flashTitle, hint: x.flashHint },
     templatesNew: { eyebrow: x.justIn, title: x.newWeek, hint: x.newWeekHint },
     templatesPopular: { eyebrow: x.lastDays, title: x.popular },
@@ -958,6 +995,8 @@ export async function templateWords(lang: Lang): Promise<Record<string, Record<s
   return {
     templateHero: { updated: x.updatedOn },
     templateDetails: {
+      publishFree: x.publishFree,
+      publishPaid: x.publishPaid,
       freeHint: x.freePlanHint,
       account: x.haveAccount,
       visitorNote: x.visitorNote,

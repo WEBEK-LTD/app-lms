@@ -468,6 +468,8 @@ export const en = {
     // 112.3 A Studio demo's couriers' or drivers' app.
     downloadSecond: "Download {app} for Android",
     scan: "Scan the code with your phone's camera, or open this page on your phone. Your phone may ask you to allow installing apps from your browser.",
+    // 299.11 The same on a phone, which shows no code.
+    install: "Your phone may ask you to allow installing apps from your browser.",
     comingSoon: "Coming soon",
     onItsWay: "The Android download is on its way.",
     about: "About {apps}",
@@ -584,7 +586,11 @@ export const en = {
     homeLink: "Discover Yallapp Studio",
     demoEyebrow: "Yallapp Studio demo",
     demoTitle: "See what a Studio project looks like",
-    demoIntro: "Install the Studio demo apps (a parcel company, food delivery, a multi-vendor app, rides, a live taxi app, a school, academies and a travel company) and try them with the demo number: as a customer, a student or a parent, then as the company's courier, restaurant, driver or teacher. Each one comes in two looks or more, in light and dark mode. The demo apps of regular apps are on the Demo page.",
+    demoIntro: "Install any of the {count} Studio demo apps and try it with the demo number: as a customer, a student or a parent, then as the company's courier, restaurant, driver or teacher. There are delivery and food delivery, a multi-vendor app, rides and taxis, a school, academies, travel, a car showroom and {shops} kinds of shops. Most of them come in two looks or more, in light and dark mode. The demo apps of regular apps are on the Demo page.",
+    // 299.11 The list of the apps, and the button over each one's other looks.
+    demoListTitle: "{count} apps to try",
+    demoListText: "Choose one to go straight to it.",
+    demoLooks: "More looks ({count})",
     looksTitle: "Looks to start from",
     looksText: "Each look is a whole app of its own, in light and dark mode. A project can start from any of them.",
     lookA: "Look A",
@@ -874,9 +880,9 @@ export const en = {
   // 190 Yallapp's own Studio demos on Studio Market, free (lib/studio-market/house.ts): each look's title, short line and description, on /templates and in the dashboard's market. 295.7 `own`: the templates that aren't a demo's look, each by its id in Studio's registry with the app it is shown as; a new one is listed once its words are here in the three languages.
   marketHouse: {
     title: "{app} · {look}",
-    shortA: "The {app} demo itself: the whole app, free.",
-    shortB: "Another look of the {app} demo: the whole app, free.",
-    shortOwn: "The {app} template: the whole app, free.",
+    shortA: "The {app} demo itself: the whole design, free.",
+    shortB: "Another look of the {app} demo: the whole design, free.",
+    shortOwn: "The {app} template: the whole design, free.",
     about:
       "Made by Yallapp. Applying it gives your project what a new project from this demo starts with: every page, the tabs and their bar, the colours, the fonts and the sign-in and account screens. Your own content stays yours, and you can go back to your previous design at any time.",
     aboutOwn:

@@ -453,6 +453,7 @@ export const tr: Messages = {
     download: "Android için indirin",
     downloadSecond: "{app} uygulamasını Android için indirin",
     scan: "Kodu telefonunuzun kamerasıyla tarayın ya da bu sayfayı telefonunuzda açın. Telefonunuz, tarayıcınızdan uygulama yüklenmesine izin vermenizi isteyebilir.",
+    install: "Telefonunuz, tarayıcınızdan uygulama yüklenmesine izin vermenizi isteyebilir.",
     comingSoon: "Çok yakında",
     onItsWay: "Android sürümü yolda.",
     about: "{apps} hakkında",
@@ -566,7 +567,10 @@ export const tr: Messages = {
     homeLink: "Yallapp Studio'yu keşfedin",
     demoEyebrow: "Yallapp Studio demosu",
     demoTitle: "Bir Studio projesinin nasıl göründüğünü görün",
-    demoIntro: "Studio demo uygulamalarını (bir kargo şirketi, yemek siparişi, çok satıcılı bir uygulama, yolculuk, haritada canlı taksi, bir okul, akademiler ve bir seyahat şirketi) yükleyin ve demo numarasıyla deneyin: önce müşteri, öğrenci veya veli olarak, sonra şirketin kuryesi, restoranı, sürücüsü veya eğitmeni olarak. Her biri açık ve karanlık modda iki ya da daha fazla görünümle gelir. Normal uygulamaların demo uygulamaları Demo sayfasında.",
+    demoIntro: "{count} Studio demo uygulamasından istediğinizi yükleyin ve demo numarasıyla deneyin: önce müşteri, öğrenci veya veli olarak, sonra şirketin kuryesi, restoranı, sürücüsü veya eğitmeni olarak. Aralarında teslimat ve yemek siparişi, çok satıcılı bir uygulama, yolculuk ve taksi, bir okul, akademiler, seyahat, bir otomobil galerisi ve {shops} tür mağaza var. Çoğu, açık ve karanlık modda iki ya da daha fazla görünümle gelir. Normal uygulamaların demo uygulamaları Demo sayfasında.",
+    demoListTitle: "Deneyebileceğiniz {count} uygulama",
+    demoListText: "Birini seçin, doğrudan ona gidin.",
+    demoLooks: "Diğer görünümler ({count})",
     looksTitle: "Başlayabileceğiniz görünümler",
     looksText: "Her görünüm, açık ve karanlık modda başlı başına eksiksiz bir uygulamadır. Bir proje herhangi biriyle başlayabilir.",
     lookA: "Görünüm A",
@@ -849,9 +853,9 @@ export const tr: Messages = {
   },
   marketHouse: {
     title: "{app} · {look}",
-    shortA: "{app} demosunun kendisi: uygulamanın tamamı, ücretsiz.",
-    shortB: "{app} demosunun başka bir görünümü: uygulamanın tamamı, ücretsiz.",
-    shortOwn: "{app} şablonu: uygulamanın tamamı, ücretsiz.",
+    shortA: "{app} demosunun kendisi: tasarımın tamamı, ücretsiz.",
+    shortB: "{app} demosunun başka bir görünümü: tasarımın tamamı, ücretsiz.",
+    shortOwn: "{app} şablonu: tasarımın tamamı, ücretsiz.",
     about:
       "Yallapp'in tasarımı. Uyguladığınızda projeniz, bu demodan başlayan yeni bir projenin aldığı her şeyi alır: tüm sayfalar, sekmeler ve çubukları, renkler, yazı tipleri, giriş ve hesap ekranları. İçeriğiniz sizde kalır; önceki tasarımınıza istediğiniz zaman dönebilirsiniz.",
     aboutOwn:

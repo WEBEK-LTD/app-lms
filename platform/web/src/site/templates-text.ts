@@ -40,7 +40,10 @@ export interface TemplatesText {
   emptyTitle: string;
   emptyText: string;
   featuredEyebrow: string;
+  /** 299.11 Beside the featured template's designer, why it is there (catalog.ts `featuredTemplate`). */
   featuredHint: string;
+  featuredOnMost: string;
+  featuredNew: string;
   viewFeatured: string;
   flashEyebrow: string;
   flashTitle: string;
@@ -53,6 +56,7 @@ export interface TemplatesText {
   topDesigners: string;
   topDesignersHint: string;
   everyTemplate: string;
+  seeAll: string;
   designersEyebrow: string;
   designersTitle: string;
   designersText: string;
@@ -64,6 +68,7 @@ export interface TemplatesText {
   demoLink: string;
   // A template's page
   usedBy: string;
+  newOnMarket: string;
   updatedOn: string;
   included: string;
   includedTitle: string;
@@ -84,6 +89,9 @@ export interface TemplatesText {
   fromLabel: string;
   planLabel: string;
   freePlanHint: string;
+  /** 299.11 Under the price: the Yallapp plan that publishes an app with every page of it; a free template's and a paid one's. */
+  publishFree: string;
+  publishPaid: string;
   getFree: string;
   haveAccount: string;
   visitorNote: string;
@@ -92,17 +100,17 @@ export interface TemplatesText {
 
 const EN: TemplatesText = {
   metaTitle: "Studio Market: ready app designs",
-  metaDescription: "Whole app designs by independent designers, reviewed by Yallapp's team. Try each one in the demo, then apply it to your Studio app, free or for a month, a year or for good.",
-  ogText: "Whole app designs by independent designers, reviewed by our team.",
+  metaDescription: "Whole app designs, made or reviewed by Yallapp's team. Try each one in the demo, then apply it to your Studio app. Yallapp's own designs are free.",
+  ogText: "Whole app designs, made or reviewed by our team.",
   eyebrow: "Studio Market",
   title: "Ready designs for your whole app.",
-  lead: "Whole app designs by independent designers, reviewed by our team. Try one in the demo, then apply it to your Studio app.",
+  lead: "Whole app designs, made or reviewed by our team. Try one in the demo, then apply it to your Studio app. Yallapp's own designs are free.",
   searchLabel: "Search the templates",
-  searchPlaceholder: "Search templates, designers or kinds of app",
+  searchPlaceholder: "Template or kind of app",
   searchButton: "Search",
   statsTemplates: "{count, plural, one {{count} template} other {{count} templates}}",
   statsDesigners: "{count, plural, one {{count} designer} other {{count} designers}}",
-  statsReviewed: "reviewed by our team",
+  statsReviewed: "made or reviewed by our team",
   kindsLabel: "Kinds of app",
   kindAll: "All",
   priceLabel: "Price",
@@ -121,7 +129,9 @@ const EN: TemplatesText = {
   emptyTitle: "The first templates are on their way",
   emptyText: "Designers are making them in Yallapp Studio, and our team reviews each one before it's published.",
   featuredEyebrow: "Featured",
-  featuredHint: "The template applied most lately.",
+  featuredHint: "The template applied most in the last 30 days.",
+  featuredOnMost: "The template on the most apps.",
+  featuredNew: "One of the newest templates.",
   viewFeatured: "See the template",
   flashEyebrow: "On now",
   flashTitle: "Flash sales",
@@ -134,6 +144,7 @@ const EN: TemplatesText = {
   topDesigners: "Top designers",
   topDesignersHint: "The designers whose templates are on the most apps.",
   everyTemplate: "Every template",
+  seeAll: "See all {count}",
   designersEyebrow: "For designers",
   designersTitle: "Design in Studio? Sell your templates here.",
   designersText: "Studio is free for designers, and you don't need an app of your own. Yallapp takes 25% of each sale and you always get exactly 75%, paid on the 1st of every month once your balance is USD 250 or more.",
@@ -142,7 +153,8 @@ const EN: TemplatesText = {
   ownersText: "Applying, renewing, moving a template to another app and what happens when a plan ends, step by step.",
   ownersButton: "Read the guide",
   demoLink: "Ready designs on Studio Market",
-  usedBy: "{count, plural, =0 {New on Studio Market} one {{count} app uses it} other {{count} apps use it}}",
+  usedBy: "{count, plural, one {{count} app uses it} other {{count} apps use it}}",
+  newOnMarket: "New on Studio Market",
   updatedOn: "Updated {date}",
   included: "What's included",
   includedTitle: "The whole app, designed.",
@@ -163,6 +175,8 @@ const EN: TemplatesText = {
   fromLabel: "Price",
   planLabel: "Plan",
   freePlanHint: "Never ends · every update",
+  publishFree: "The design is free. To publish your app with all its pages ({count}), choose the {plan} plan.",
+  publishPaid: "This price is for the design. To publish your app with all its pages ({count}), choose the {plan} plan.",
   getFree: "Apply it to my app, free",
   haveAccount: "I have an account: sign in",
   visitorNote: "You'll make a free Yallapp account first, then come back here to finish.",
@@ -171,17 +185,17 @@ const EN: TemplatesText = {
 
 const AR: TemplatesText = {
   metaTitle: "ماركت Studio: تصاميم تطبيقات جاهزة لتطبيقك",
-  metaDescription: "تصاميم تطبيقات كاملة من مصممين مستقلين، يراجعها فريق Yallapp. جرّب كل تصميم في العرض التجريبي، ثم طبّقه على تطبيقك في Studio مجانًا أو لمدة شهر أو سنة أو مدى الحياة.",
-  ogText: "تصاميم تطبيقات كاملة من مصممين مستقلين، يراجعها فريقنا.",
+  metaDescription: "تصاميم تطبيقات كاملة صممها فريق Yallapp أو راجعها. جرّب كل تصميم في العرض التجريبي، ثم طبّقه على تطبيقك في Studio. وتصاميم Yallapp نفسها مجانية.",
+  ogText: "تصاميم تطبيقات كاملة صممها فريقنا أو راجعها.",
   eyebrow: "ماركت Studio",
   title: "تصاميم جاهزة لتطبيقك كله.",
-  lead: "تصاميم تطبيقات كاملة من مصممين مستقلين، يراجعها فريقنا. جرّب أيًّا منها في العرض التجريبي، ثم طبّقه على تطبيقك في Studio.",
+  lead: "تصاميم تطبيقات كاملة صممها فريقنا أو راجعها. جرّب أيًّا منها في العرض التجريبي، ثم طبّقه على تطبيقك في Studio. وتصاميم Yallapp نفسها مجانية.",
   searchLabel: "ابحث في القوالب",
-  searchPlaceholder: "ابحث عن قالب أو مصمم أو نوع تطبيق",
+  searchPlaceholder: "قالب أو نوع تطبيق",
   searchButton: "بحث",
   statsTemplates: "{count, plural, =0 {لا قوالب} one {قالب واحد} two {قالبان} few {{count} قوالب} other {{count} قالبًا}}",
   statsDesigners: "{count, plural, =0 {لا مصممين} one {مصمم واحد} two {مصممان} few {{count} مصممين} other {{count} مصممًا}}",
-  statsReviewed: "يراجعها فريقنا",
+  statsReviewed: "صممها فريقنا أو راجعها",
   kindsLabel: "أنواع التطبيقات",
   kindAll: "الكل",
   priceLabel: "السعر",
@@ -200,7 +214,9 @@ const AR: TemplatesText = {
   emptyTitle: "القوالب الأولى في الطريق",
   emptyText: "يصممها المصممون في Yallapp Studio، ويراجع فريقنا كل قالب قبل نشره.",
   featuredEyebrow: "مختار",
-  featuredHint: "القالب الأكثر تطبيقًا مؤخرًا.",
+  featuredHint: "القالب الأكثر تطبيقًا في آخر 30 يومًا.",
+  featuredOnMost: "القالب الذي يستخدمه أكبر عدد من التطبيقات.",
+  featuredNew: "من أحدث القوالب.",
   viewFeatured: "عرض القالب",
   flashEyebrow: "الآن",
   flashTitle: "العروض الخاطفة",
@@ -213,6 +229,7 @@ const AR: TemplatesText = {
   topDesigners: "أبرز المصممين",
   topDesignersHint: "المصممون الذين تعمل قوالبهم على أكبر عدد من التطبيقات.",
   everyTemplate: "كل القوالب",
+  seeAll: "عرض الكل ({count})",
   designersEyebrow: "للمصممين",
   designersTitle: "تصمم في Studio؟ بع قوالبك هنا.",
   designersText: "Studio مجاني للمصممين، ولا تحتاج إلى تطبيق خاص بك. تأخذ Yallapp نسبة 25% من كل عملية بيع وتحصل أنت دائمًا على 75% بالضبط، تُحوَّل إليك في اليوم الأول من كل شهر متى بلغ رصيدك 250 دولارًا أمريكيًا أو أكثر.",
@@ -221,7 +238,8 @@ const AR: TemplatesText = {
   ownersText: "التطبيق والتجديد ونقل القالب إلى تطبيق آخر وما يحدث عند انتهاء الخطة، خطوة بخطوة.",
   ownersButton: "اقرأ الدليل",
   demoLink: "تصاميم جاهزة في ماركت Studio",
-  usedBy: "{count, plural, =0 {جديد في ماركت Studio} one {يستخدمه تطبيق واحد} two {يستخدمه تطبيقان} few {يستخدمه {count} تطبيقات} other {يستخدمه {count} تطبيقًا}}",
+  usedBy: "{count, plural, one {يستخدمه تطبيق واحد} two {يستخدمه تطبيقان} few {يستخدمه {count} تطبيقات} other {يستخدمه {count} تطبيقًا}}",
+  newOnMarket: "جديد في ماركت Studio",
   updatedOn: "حُدّث في {date}",
   included: "ما يتضمنه",
   includedTitle: "التطبيق كله، مصممًا.",
@@ -242,6 +260,8 @@ const AR: TemplatesText = {
   fromLabel: "السعر",
   planLabel: "الخطة",
   freePlanHint: "لا تنتهي · كل التحديثات",
+  publishFree: "التصميم مجاني. ولنشر تطبيقك بكل صفحاته ({count})، اختر باقة {plan}.",
+  publishPaid: "هذا سعر التصميم. ولنشر تطبيقك بكل صفحاته ({count})، اختر باقة {plan}.",
   getFree: "طبّقه على تطبيقي مجانًا",
   haveAccount: "لديّ حساب: تسجيل الدخول",
   visitorNote: "ستنشئ أولًا حسابًا مجانيًا في Yallapp، ثم تعود إلى هنا لإكمال الخطوات.",
@@ -250,17 +270,17 @@ const AR: TemplatesText = {
 
 const TR: TemplatesText = {
   metaTitle: "Studio Market: hazır uygulama tasarımları",
-  metaDescription: "Bağımsız tasarımcıların bütün uygulama tasarımları, Yallapp ekibince incelenir. Her birini demoda deneyin, sonra Studio uygulamanıza ücretsiz ya da bir ay, bir yıl veya ömür boyu uygulayın.",
-  ogText: "Bağımsız tasarımcıların bütün uygulama tasarımları, ekibimizce incelenir.",
+  metaDescription: "Yallapp ekibinin hazırladığı ya da incelediği eksiksiz uygulama tasarımları. Her birini demoda deneyin, sonra Studio uygulamanıza uygulayın. Yallapp'in kendi tasarımları ücretsizdir.",
+  ogText: "Ekibimizin hazırladığı ya da incelediği eksiksiz uygulama tasarımları.",
   eyebrow: "Studio Market",
   title: "Bütün uygulamanız için hazır tasarımlar.",
-  lead: "Bağımsız tasarımcıların bütün uygulama tasarımları, ekibimizce incelenir. Birini demoda deneyin, sonra Studio uygulamanıza uygulayın.",
+  lead: "Ekibimizin hazırladığı ya da incelediği eksiksiz uygulama tasarımları. Birini demoda deneyin, sonra Studio uygulamanıza uygulayın. Yallapp'in kendi tasarımları ücretsizdir.",
   searchLabel: "Şablonlarda ara",
-  searchPlaceholder: "Şablon, tasarımcı veya uygulama türü arayın",
+  searchPlaceholder: "Şablon veya uygulama türü",
   searchButton: "Ara",
   statsTemplates: "{count, plural, other {{count} şablon}}",
   statsDesigners: "{count, plural, other {{count} tasarımcı}}",
-  statsReviewed: "ekibimizce incelenir",
+  statsReviewed: "ekibimiz hazırladı ya da inceledi",
   kindsLabel: "Uygulama türleri",
   kindAll: "Tümü",
   priceLabel: "Fiyat",
@@ -279,7 +299,9 @@ const TR: TemplatesText = {
   emptyTitle: "İlk şablonlar yolda",
   emptyText: "Tasarımcılar onları Yallapp Studio'da hazırlıyor; ekibimiz her birini yayımlanmadan önce inceliyor.",
   featuredEyebrow: "Öne çıkan",
-  featuredHint: "Son zamanlarda en çok uygulanan şablon.",
+  featuredHint: "Son 30 günde en çok uygulanan şablon.",
+  featuredOnMost: "En çok uygulamada kullanılan şablon.",
+  featuredNew: "En yeni şablonlardan biri.",
   viewFeatured: "Şablonu incele",
   flashEyebrow: "Şimdi",
   flashTitle: "Flaş indirimler",
@@ -292,6 +314,7 @@ const TR: TemplatesText = {
   topDesigners: "Öne çıkan tasarımcılar",
   topDesignersHint: "Şablonları en çok uygulamada olan tasarımcılar.",
   everyTemplate: "Tüm şablonlar",
+  seeAll: "Tümünü gör ({count})",
   designersEyebrow: "Tasarımcılar için",
   designersTitle: "Studio'da mı tasarlıyorsunuz? Şablonlarınızı burada satın.",
   designersText: "Studio tasarımcılar için ücretsizdir ve kendi uygulamanız olması gerekmez. Yallapp her satışın %25'ini alır, siz her zaman tam %75'ini alırsınız; bakiyeniz 250 ABD doları veya üzerindeyken her ayın 1'inde ödenir.",
@@ -300,7 +323,8 @@ const TR: TemplatesText = {
   ownersText: "Uygulama, yenileme, şablonu başka bir uygulamaya taşıma ve plan bittiğinde ne olacağı, adım adım.",
   ownersButton: "Rehberi okuyun",
   demoLink: "Studio Market'te hazır tasarımlar",
-  usedBy: "{count, plural, =0 {Studio Market'te yeni} other {{count} uygulama kullanıyor}}",
+  usedBy: "{count, plural, other {{count} uygulama kullanıyor}}",
+  newOnMarket: "Studio Market'te yeni",
   updatedOn: "{date} tarihinde güncellendi",
   included: "Neler dahil",
   includedTitle: "Bütün uygulama, tasarlanmış.",
@@ -321,6 +345,8 @@ const TR: TemplatesText = {
   fromLabel: "Fiyat",
   planLabel: "Plan",
   freePlanHint: "Hiç bitmez · her güncelleme",
+  publishFree: "Tasarım ücretsizdir. Uygulamanızı tüm sayfalarıyla ({count}) yayınlamak için {plan} paketini seçin.",
+  publishPaid: "Bu fiyat tasarım içindir. Uygulamanızı tüm sayfalarıyla ({count}) yayınlamak için {plan} paketini seçin.",
   getFree: "Uygulamama ücretsiz uygula",
   haveAccount: "Hesabım var: giriş yap",
   visitorNote: "Önce ücretsiz bir Yallapp hesabı açacak, sonra bitirmek için buraya döneceksiniz.",

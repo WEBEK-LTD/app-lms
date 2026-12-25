@@ -1,6 +1,7 @@
 import type { IconName } from "@/components/icon-names";
 import type { DashKey, DashT } from "@/i18n/dashboard";
 import type { MarketDiscount, MarketPlanPeriod, MarketPlanPrice, MarketTemplate } from "../data/types";
+import { hasFeature, lowestPlanWith, STUDIO_PLAN_CHOICES, type Plan, type PlanFeature, type PlanInfo } from "../plans";
 import { bestAutomatic } from "./discounts";
 import { formatUsd, ltr, offeredPlans, perMonthCents, type PriceTag } from "./plans";
 
@@ -68,8 +69,8 @@ export function priceWords(price: PriceTag, wasCents: number | null, t: DashT, l
   return { tag: once, short: once, was };
 }
 
-/** 106.2 What to know before taking it: a paid template's end (the designer's choice), no automatic renewal, moving, no refunds; a free one's. */
-export function knowLines(template: Pick<MarketTemplate, "afterEnd">, paid: boolean): [IconName, DashKey][] {
+/** 106.2 What to know before taking it: a paid template's end (the designer's choice), no automatic renewal, moving, no refunds; a free one's: 299.11 reviewed before it was published, or Yallapp's own, which has no such day. */
+export function knowLines(template: Pick<MarketTemplate, "afterEnd" | "publishedAt">, paid: boolean): [IconName, DashKey][] {
   return paid
     ? [
         [template.afterEnd === "restore" ? "undo" : "history", template.afterEnd === "restore" ? "studioMarket.knowEndRestore" : "studioMarket.knowEndKeep"],
@@ -81,6 +82,20 @@ export function knowLines(template: Pick<MarketTemplate, "afterEnd">, paid: bool
         ["new_releases", "studioMarket.knowFree"],
         ["history", "studioMarket.knowKeep"],
         ["compare", "studioMarket.knowMove"],
-        ["verified", "studioMarket.knowReview"],
+        ["verified", template.publishedAt ? "studioMarket.knowReview" : "studioMarket.knowMade"],
       ];
+}
+
+/** 299.11 What the kinds of app a template fits need from a plan: a delivery company's, a school's and the like, each its own feature. */
+function kindFeatures(kinds: readonly string[]): PlanFeature[] {
+  return kinds.map((kind) => (kind === "marketplace" ? "market" : kind) as PlanFeature).filter((feature) => STUDIO_PLAN_CHOICES.includes(feature));
+}
+
+/**
+ * 299.11 The lowest Studio plan on offer an app made from the template is published on with every page of it: the plan
+ * has its kinds of app, and its page limit (lib/pages/plan.ts `planLayoutErrors`) holds them all; null when none does.
+ */
+export function publishingPlan(plans: Record<Plan, PlanInfo>, template: Pick<MarketTemplate, "kinds">, pages: number): PlanInfo | null {
+  const needs = kindFeatures(template.kinds);
+  return lowestPlanWith(plans, (plan) => pages <= (plan.limits.studioPages ?? Infinity) && needs.every((feature) => hasFeature(plan, feature)), null, "studio");
 }
