@@ -215,7 +215,7 @@ Teachable okul yönetiminizde **Settings › API**'yi açın ve **Create API Key
 
 Yallapp panelinizde **Uygulama kurulumu › Web sitesi**'ni açın ve **Teachable veya Thinkific okulum**'u, ardından **Teachable**'ı seçin. **Okul adresi**'ni (örneğin your-school.teachable.com ya da okulunuzun kendi alan adı) girin ve **API anahtarı**'nı yapıştırın. **Kaydet ve devam et**'i seçin. Anahtarı kaydetmeden önce Teachable ile kontrol ederiz.
 
-> Öğrenciler uygulamaya, kullandıkları telefon numarasına WhatsApp'tan gönderdiğimiz bir kodla giriş yapar. Apple'ın kurallarının gerektirdiği gibi ücretli kurslar iPhone uygulamasında satılmaz.
+> Öğrenciler uygulamaya, kullandıkları telefon numarasına WhatsApp'tan gönderdiğimiz bir kodla giriş yapar. Ücretli kurslar okulunuzun web sitesinden satın alınır; onları uygulamada satmak için [uygulama içi satın almayı](/docs/in-app-purchases) açın.
 `,
   },
   thinkific: {
@@ -279,7 +279,7 @@ Yallapp panelinizde **Uygulama kurulumu › Web sitesi**'ni açın ve **SimplyBo
 - **Mağaza**: **Ürünler** sayfasında ürünler, kategoriler, stok ve kargo; **Siparişler** sayfasında siparişler. Müşteriler iyzico, Kashier, Fawaterk, Stripe veya PayPal üzerinden kartla öder. [Ürünler, siparişler ve kargo](/docs/store-orders) ve [Kartla ödeme](/docs/card-payments) rehberlerine bakın.
 - **Restoran ve kafe**: **Menü** sayfasında yemekler, seçenekleri, çalışma saatleri, gel-al ve teslimat; **Mutfak** sayfasında siparişler. [Restoranlar ve kafeler](/docs/restaurants) rehberine bakın.
 - **Akademi**: **Kurslar** sayfasında kurslar, bölümler ve dersler; ücretli kursların siparişleri. [Web sitesi olmadan kurslar](/docs/courses) rehberine bakın.
-- **Randevu**: **Hizmetler ve ekip** sayfasında hizmetler, ekibiniz, çalışma saatleri ve randevu kuralları; **Randevular** sayfasında randevular. [Hizmetler, ekip ve randevular](/docs/bookings) rehberine bakın.
+- **Randevu** ve **Hizmetler ve şirketler**: **Hizmetler ve ekip** sayfasında hizmetler, ekibiniz, çalışma saatleri ve randevu kuralları; **Randevular** sayfasında randevular. [Hizmetler, ekip ve randevular](/docs/bookings) rehberine bakın.
 - **Klinik**: **Doktorlar ve hizmetler** sayfasında hizmetler, doktorlarınız ve ön bilgi formunuz; **Muayeneler** sayfasında muayeneler. [Klinikler: doktorlar, muayeneler ve ön bilgi formu](/docs/clinics) rehberine bakın.
 - **Spor salonu ve fitness**: **Dersler ve koçlar** sayfasında dersler ve koçlar, **Program**'da haftalık dersleriniz, **Üyelik paketleri**'nde paketler ve **Üyeler**'de kimin üyeliği olduğu. [Spor salonları ve stüdyolar: program, dersler ve üyelikler](/docs/fitness) rehberine bakın.
 - **Emlak**: **İlanlar** sayfasında mülkler, **Talepler** sayfasında mesajlar. [İlanlar ve talepler](/docs/real-estate) rehberine bakın.

@@ -5,14 +5,14 @@ export const TR_DOCS_1: Record<string, DocTranslation> = {
   "getting-started": {
     title: "Yallapp'e hoş geldiniz",
     description: "Yallapp'in ne yaptığı, neye ihtiyacınız olduğu ve kayıttan uygulamalarınızın mağazalara çıkmasına kadar izlenecek yol.",
-    body: `Yallapp, markanızı taşıyan kendi Android ve iOS uygulamalarınızı oluşturur. Uygulamanız bir **akademi**, bir **mağaza**, bir **randevu** uygulaması ya da bir **emlak** uygulaması olabilir; içeriğini zaten işlettiğiniz web sitesinden, kullandığınız bir çevrimiçi platformdan, kendi API'nizden ya da web siteniz yoksa Yallapp panelinden alır. Bu belgeler sizi her adımda sade bir dille yönlendirir.
+    body: `Yallapp, markanızı taşıyan kendi Android ve iOS uygulamalarınızı oluşturur. Uygulamanız bir **akademi**, bir **mağaza**, bir **randevu** uygulaması, bir **emlak** uygulaması ya da [başka bir tür](/docs/app-types) olabilir; içeriğini zaten işlettiğiniz web sitesinden, kullandığınız bir çevrimiçi platformdan, kendi API'nizden ya da web siteniz yoksa Yallapp panelinden alır. Bu belgeler sizi her adımda sade bir dille yönlendirir.
 
 ## Yallapp nasıl çalışır
 
 - **Uygulamanızı panelde kurarsınız**: türü, içeriğinin nereden geldiği, adı, simgesi, renkleri ve sayfaları.
 - **İçeriğiniz olduğu yerde kalır.** Bir web sitesi veya çevrimiçi platformla uygulama içeriği canlı okur. Bunlar yoksa ürünlerinizi, kurslarınızı, hizmetlerinizi veya ilanlarınızı panelden eklersiniz.
 - **Uygulamalarınızı biz derleriz.** Google Play, App Store, Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps için dosyaları, imzalama anahtarınızı ve mağaza görsellerinizi alırsınız.
-- **Onları kendi adınızla sizin için biz yayımlarız**: her pakette Google Play ve App Store'da. Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps'te rehberlerimizle kendiniz yayımlarsınız ya da hesabınızı bir kez bağlarsınız, her yeni sürüm oraya kendiliğinden gider.
+- **Onları kendi adınızla sizin için biz yayımlarız**, her pakette: Google Play'de, paketiniz iPhone uygulamasını içeriyorsa App Store'da da. Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps'te rehberlerimizle kendiniz yayımlarsınız ya da hesabınızı bir kez bağlarsınız, her yeni sürüm oraya kendiliğinden gider.
 - **Uygulamanızı yeni sürüm olmadan değiştirirsiniz.** Sayfalar, görünüm, diller ve içerik panelden değişir ve uygulama bir sonraki açılışta bunları gösterir.
 
 ## Neye ihtiyacınız var
@@ -20,16 +20,16 @@ export const TR_DOCS_1: Record<string, DocTranslation> = {
 - İçeriğiniz: [desteklenen bir platformda](/integrations) bir web sitesi, kendi API'niz ya da hiçbiri
 - Bir Google Play geliştirici hesabı ve iPhone'lar için Apple Developer Program üyeliği ([Geliştirici hesapları](/docs/developer-accounts) rehberine bakın); uygulamanızın Samsung, Huawei ve Xiaomi mağazalarında da olmasını istiyorsanız ücretsiz hesapları
 - Uygulama simgeniz (1024 × 1024 piksel, kare bir PNG) ve logonuz
-- Anlık bildirimler istiyorsanız ücretsiz bir Firebase projesi ([Firebase ile anlık bildirimler](/docs/push-notifications) rehberine bakın)
+- Ücretsiz bir Firebase projesi, yalnızca anlık bildirimleri kendi projeniz üzerinden göndermek isterseniz: bunun yerine onları sizin için Yallapp kurabilir ([Firebase ile anlık bildirimler](/docs/push-notifications) rehberine bakın)
 
 ## Mağazalara giden yolunuz
 
-1. [Hesabınızı oluşturun](/docs/create-account) ve etkinleştirilmesini sağlayın.
+1. [Hesabınızı oluşturun](/docs/create-account). Hemen etkindir.
 2. Ne yapacağınızı seçin: bir [Yallapp Studio](/docs/yallapp-studio) projesi ya da **Diğer uygulama türleri** altındaki [bir uygulama türü](/docs/app-types).
 3. [İçeriğinizin nereden geleceğini seçin](/docs/content-sources) ve bağlayın.
 4. [Kurulum adımlarını](/docs/setup-steps) tamamlayın: marka, mağaza sayfası ve yayın.
 5. [Sayfalarınızı ve görünümünüzü](/docs/pages-and-look) oluşturun ve [dilleri](/docs/languages) açın.
-6. Uygulamalarınızı [Derlemeler ve indirmeler](/docs/builds) sayfasından indirip [Google Play](/docs/google-play) ve [App Store](/docs/app-store) üzerinde, isterseniz [Samsung Galaxy Store](/docs/galaxy-store), [Huawei AppGallery](/docs/huawei-appgallery) ve Xiaomi GetApps üzerinde de yayımlayın.
+6. Uygulamalarınızı [Derlemeler ve indirmeler](/docs/builds) sayfasında derleyin. Onları [Google Play](/docs/google-play) ve [App Store](/docs/app-store) üzerinde sizin için biz yayımlarız ya da rehberlerimizle kendiniz yayımlarsınız. İsterseniz [Samsung Galaxy Store](/docs/galaxy-store), [Huawei AppGallery](/docs/huawei-appgallery) ve [Xiaomi GetApps](/docs/xiaomi-getapps)'i de ekleyin.
 
 ## Yardım almak
 
@@ -56,7 +56,7 @@ Beklenecek bir şey yok: **Hesap oluştur**'un hemen ardından **İşletmeniz ne
 
 ## Her uygulama için bir paket seçin
 
-Her uygulamanın kendi paketi vardır; derlenmesi ve çalışması için gerekir. Uygulamanın **Paket** sayfasında kartla ödeyin (WordPress sitesindeki uygulamalar için **Lisans ve eklenti**) ya da ekibimizle ayarlamak için WhatsApp'tan bize yazın. Bkz. [Paketler, faturalama ve kuponlar](/docs/plans-and-billing).
+Her uygulamanın kendi paketi vardır; derlenmesi ve çalışması için gerekir. Uygulamanın **Paket** sayfasında kartla ödeyin (WordPress sitesindeki uygulamalar için **Lisans ve eklenti**) ya da ekibimizle ayarlamak için WhatsApp'tan bize yazın. Bkz. [Paketler, faturalandırma ve kuponlar](/docs/plans-and-billing).
 
 ## Panelinize giriş yapın
 
@@ -66,7 +66,7 @@ E-postanız ve şifrenizle [giriş yapın](/sign-in). Henüz bir uygulamanız yo
   "app-types": {
     title: "Uygulama türünüzü seçin",
     description:
-      "Akademi, Mağaza, Restoran ve kafe, Randevu, Klinik, Spor salonu ve fitness, Emlak, Haber ve blog, Etkinlik ve bilet ya da Yardım ve bağış: her uygulama türünün ne yaptığı ve içeriğinin nereden gelebileceği.",
+      "Akademi, Mağaza, Restoran ve kafe, Randevu, Klinik, Spor salonu ve fitness, Hizmetler ve şirketler, Emlak, Haber ve blog, Etkinlik ve bilet ya da Yardım ve bağış: her uygulama türünün ne yaptığı ve içeriğinin nereden gelebileceği.",
     body: `Uygulama türü, uygulamanızın ekranlarını ve alt sekmelerini belirler. Onu bir kez, **Uygulama kurulumu**'nun ilk sayfasında seçersiniz ve daha sonra değiştirebilirsiniz. Yeni bir hesabın ilk sayfasında önce Yallapp Studio'nun uygulama türleri gelir; bu türler onların altında, **Diğer uygulama türleri** bölümündedir.
 
 ## Akademi
@@ -75,7 +75,7 @@ Kurslar, dersler, sınavlar, ilerleme ve sertifikalar. Öğrenciler kursları ge
 
 ## Mağaza
 
-Ürünler, sepet, ödeme ve siparişler; çiçek ve hediye mağazaları için teslimat tarihleri ve hediye notlarıyla. İçerik WooCommerce, Shopify, ikas, Ticimax, IdeaSoft, kendi API'niz ya da panelden eklediğiniz ürünlerden gelir. [Mağaza çözümüne](/solutions/store) bakın.
+Ürünler, sepet, ödeme ve siparişler; çiçek ve hediye mağazaları için teslimat tarihleri ve hediye notlarıyla. İçerik WooCommerce, Shopify, ikas, Ticimax, IdeaSoft, Wix, Salla, Zid, kendi API'niz ya da panelden eklediğiniz ürünlerden gelir. [Mağaza çözümüne](/solutions/store) bakın.
 
 Her mağaza uygulamasında aynı gün teslimat ve teslimat saatleri, hediye ödemesi, vesileye göre kart mesajları, flaş indirimler ve hediye ekleri de olabilir: bkz. [Teslimat günleri, hediyeler ve flaş indirimler](/docs/delivery-and-offers).
 
@@ -94,6 +94,10 @@ Doktorlar, diş hekimleri, terapistler ve diğer klinikler için, hastaların be
 ## Spor salonu ve fitness
 
 Spor salonları, stüdyolar ve koçlar için ders programları, yer ayırtma ve üyelikler. Üyeler haftanın derslerini kalan yerlerle görür, yer ayırtır ve kartla üyelik veya ders paketi satın alır. Dersler ve üyelikler şimdilik web sitesi olmayan salonlar içindir; özel seanslar Amelia, BookingPress veya LatePoint'ten de gelebilir. [Spor salonları ve stüdyolar: program, dersler ve üyelikler](/docs/fitness) rehberine ve [Spor salonu ve fitness çözümüne](/solutions/fitness) bakın.
+
+## Hizmetler ve şirketler
+
+Temizlik ve tamir şirketleri, ev ve güzellik hizmetleri, danışmanlıklar ve ajanslar için randevular: hizmetleriniz, ekibiniz ve kampanyalarınız, uygulamadan randevuyla. Hazır tasarımlar bir Hakkımızda ve bir Kampanyalar sayfasıyla gelir. İçerik WordPress'te Amelia, BookingPress veya LatePoint'ten, SimplyBook.me'den, kendi API'nizden ya da panelden eklediğiniz hizmetlerden gelir. Ödeme işletmenizde yapılır. [Hizmetler, ekip ve randevular](/docs/bookings) rehberine ve [Hizmetler ve şirketler çözümüne](/solutions/services) bakın.
 
 ## Emlak
 
@@ -227,7 +231,7 @@ Uygulama, web sitenizin erişim verdiği üyelikleri izler:
 - **Paid Memberships Pro**: **Require membership** olarak ayarlanmış bir kursun hangi planlarla açıldığını uygulama söyler. Bunlardan birine sahip olmayan öğrenciler kursa uygulamadan katılamaz; üyeler tek dokunuşla katılır ve üyelikleri sona erdiğinde dersler, web sitenizde olduğu gibi kapanır. Bu kursları LMS'nizde ücretsiz olarak ayarlayın.
 - **WooCommerce Subscriptions** ve **LearnDash grupları**: LMS'niz erişimi web sitenizde verdiği gibi verir.
 
-Öğrenciler üyeliklerini, aboneliklerini ve gruplarını ne zaman yenileneceği veya sona ereceğiyle birlikte **Hesap › Üyeliklerim** altında görür. Bunlar yalnızca web sitenizde satılır ve yönetilir: Android'de kurs sayfası web sitenizin üyeliklerini açabilir; iPhone uygulaması ise Apple'ın kuralları gereği onlara hiçbir zaman bağlantı vermez.
+Öğrenciler üyeliklerini, aboneliklerini ve gruplarını ne zaman yenileneceği veya sona ereceğiyle birlikte **Hesap › Üyeliklerim** altında görür. Uygulamada [uygulama içi satın almayla](/docs/in-app-purchases) satmadığınız sürece bunlar web sitenizde satılır ve yönetilir: Android'de kurs sayfası web sitenizin üyeliklerini açabilir; iPhone uygulaması ise Apple'ın kuralları gereği onlara hiçbir zaman bağlantı vermez.
 
 ## Mağaza siparişleri
 
@@ -251,7 +255,7 @@ Müşteriler sipariş güncellemelerini uygulamanın ayarlarından kapatabilir. 
 
 ## Lisans anahtarınızı kopyalayın
 
-Panelinizde [Lisans ve eklenti](/dashboard/license) sayfasını açın ve anahtarınızı kopyalayın. Şöyle görünür: **YALL-XXXX-XXXX-XXXX**. Hesabınız etkinleştirildiğinde size e-postayla da göndermiştik.
+Panelinizde [Lisans ve eklenti](/dashboard/license) sayfasını açın ve anahtarınızı kopyalayın. Şöyle görünür: **YALL-XXXX-XXXX-XXXX**. Uygulamanızın paketi başladığında size e-postayla da göndermiştik.
 
 ## Eklentiye yapıştırın
 

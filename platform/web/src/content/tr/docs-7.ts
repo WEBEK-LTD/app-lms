@@ -497,7 +497,7 @@ Her hata, uygulamanın buna göre davranabileceği sabit bir \`code\` ve insanla
 3. **Kontrolü çalıştır**'ı seçin. API'nizi uygulamanın çağırdığı gibi çağırırız: \`/config\`, içindeki uygulama türü ayarlarınız ve giriş ayarlarınız (\`auth.methods\` ve \`auth.email_sign_in\`), ana sayfa uç noktanız ve sunduğunuz giriş uç noktalarının (\`POST /auth/otp/request\`, \`POST /auth/email/request\` veya \`POST /auth/password\`) boş gövdeyle hata biçimi. Panelin **Uygulamaya giriş** sayfası ardından API'nizin insanları nasıl giriş yaptırdığını gösterir. Girişi Yallapp yaptığında kontrol girişi atlar ve bunun yerine API'nizin belirteçli ve belirteçsiz yanıtlarını kontrol eder.
 4. Kontrolün listelediği her şeyi düzeltin, yeniden çalıştırın, ardından **Kaydet ve devam et**'i seçin.
 
-> Kontrol hızlı bir başlangıçtır, tam bir test değildir. [API başvurusu](/developers), uygulamanın okuduğu her alanı listeler.
+> Kontrol hızlı bir başlangıçtır, tam bir test değildir. [OpenAPI dosyası](/developers/openapi.yaml), uygulamanın okuduğu her alanı listeler.
 
 ## Uygulama önizlemesinin API'nize ulaşmasını sağlayın {#let-the-app-preview-reach-your-api}
 
@@ -532,7 +532,7 @@ Vary: Origin
 
 ---
 
-Her uç nokta, alan ve hata koduyla tam başvuru [API başvurusu](/developers) sayfasındadır; bunu bir [OpenAPI dosyası](/developers/openapi.yaml) olarak da indirebilirsiniz. Bir sonraki derlemeniz API'nizle konuşur; adresi daha sonra değiştirirseniz bir sonraki derleme yenisini kullanır.
+Her uç nokta [API başvurusu](/developers) sayfasındadır; [OpenAPI dosyasında](/developers/openapi.yaml) her alan ve hata kodu da vardır. Bir sonraki derlemeniz API'nizle konuşur; adresi daha sonra değiştirirseniz bir sonraki derleme yenisini kullanır.
 `,
   },
 };

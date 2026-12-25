@@ -86,14 +86,14 @@ export const DOCS: DocDefault[] = [
     title: "Welcome to Yallapp",
     description: "What Yallapp does, what you need, and the path from sign-up to your apps in the stores.",
     steps: false,
-    body: `Yallapp builds your own branded Android and iOS apps. Your app can be an **academy**, a **store**, a **bookings** app or a **real estate** app, and it gets its content from the website you already run, from an online platform you use, from your own API, or from the Yallapp dashboard if you have no website. This documentation takes you through every step, in plain words.
+    body: `Yallapp builds your own branded Android and iOS apps. Your app can be an **academy**, a **store**, a **bookings** app, a **real estate** app or [another kind](/docs/app-types), and it gets its content from the website you already run, from an online platform you use, from your own API, or from the Yallapp dashboard if you have no website. This documentation takes you through every step, in plain words.
 
 ## How Yallapp works
 
 - **You set up your app in the dashboard**: its type, where its content comes from, its name, icon, colors and pages.
 - **Your content stays where it is.** With a website or an online platform, the app reads it live. Without one, you add your products, courses, services or listings in the dashboard.
 - **We build your apps.** You get the files for Google Play, the App Store, Samsung Galaxy Store, Huawei AppGallery and Xiaomi GetApps, your signing key and your store assets.
-- **We publish them for you under your own name** on Google Play and the App Store, on every plan. On Samsung Galaxy Store, Huawei AppGallery and Xiaomi GetApps you publish yourself with our guides, or connect your account once and every new version goes there by itself.
+- **We publish them for you under your own name**, on every plan: on Google Play, and on the App Store when your plan includes the iPhone app. On Samsung Galaxy Store, Huawei AppGallery and Xiaomi GetApps you publish yourself with our guides, or connect your account once and every new version goes there by itself.
 - **You change your app without a new version.** Pages, look, languages and content change from the dashboard and show the next time the app opens.
 
 ## What you need
@@ -101,16 +101,16 @@ export const DOCS: DocDefault[] = [
 - Your content: a website on a [supported platform](/integrations), your own API, or nothing at all
 - A Google Play developer account, and an Apple Developer Program membership for iPhones (see [Developer accounts](/docs/developer-accounts)); free Samsung, Huawei and Xiaomi accounts if you want your app in their stores too
 - Your app icon (a square PNG, 1024 × 1024 pixels) and your logo
-- A free Firebase project, if you want push notifications (see [Push notifications with Firebase](/docs/push-notifications))
+- A free Firebase project, only if you want to send push notifications through your own: Yallapp can set them up for you instead (see [Push notifications with Firebase](/docs/push-notifications))
 
 ## Your path to the stores
 
-1. [Create your account](/docs/create-account) and get it activated.
+1. [Create your account](/docs/create-account). It's active at once.
 2. Choose what to make: a [Yallapp Studio](/docs/yallapp-studio) project, or [an app type](/docs/app-types) under **Other app types**.
 3. [Choose where your content comes from](/docs/content-sources) and connect it.
 4. Complete [the setup steps](/docs/setup-steps): branding, store listing and publishing.
 5. Build your [pages and look](/docs/pages-and-look) and turn on [languages](/docs/languages).
-6. Download your apps from [Builds & downloads](/docs/builds) and publish them on [Google Play](/docs/google-play) and the [App Store](/docs/app-store), and if you like on [Samsung Galaxy Store](/docs/galaxy-store), [Huawei AppGallery](/docs/huawei-appgallery) and Xiaomi GetApps.
+6. Build your apps on [Builds & downloads](/docs/builds). We publish them for you on [Google Play](/docs/google-play) and the [App Store](/docs/app-store), or you do it yourself with our guides. If you like, add [Samsung Galaxy Store](/docs/galaxy-store), [Huawei AppGallery](/docs/huawei-appgallery) and [Xiaomi GetApps](/docs/xiaomi-getapps).
 
 ## Getting help
 
@@ -151,7 +151,7 @@ Each app has its own plan, which it needs to be built and to run. Pay it by card
     slug: "app-types",
     section: "Getting started",
     title: "Choose your app type",
-    description: "Academy, Store, Restaurant & café, Bookings, Clinic, Gym & fitness, Real estate, News & blog, Events & tickets or Charity & donations: what each app type does and where its content can come from.",
+    description: "Academy, Store, Restaurant & café, Bookings, Clinic, Gym & fitness, Services & companies, Real estate, News & blog, Events & tickets or Charity & donations: what each app type does and where its content can come from.",
     steps: false,
     body: `The app type decides your app's screens and its bottom tabs. You choose it once, on the first page of **App setup**, and you can change it later. On a new account's first page, Yallapp Studio's kinds of apps come first, and these types are under **Other app types** below them.
 
@@ -161,7 +161,7 @@ Courses, lessons, quizzes, progress and certificates. Students browse courses, c
 
 ## Store
 
-Products, a cart, checkout and orders, with delivery dates and gift messages for flower and gift shops. Content from WooCommerce, Shopify, ikas, Ticimax, IdeaSoft, your own API, or products you add in the dashboard. See [the Store solution](/solutions/store).
+Products, a cart, checkout and orders, with delivery dates and gift messages for flower and gift shops. Content from WooCommerce, Shopify, ikas, Ticimax, IdeaSoft, Wix, Salla, Zid, your own API, or products you add in the dashboard. See [the Store solution](/solutions/store).
 
 Every store app can also have same-day delivery and delivery times, a gift checkout, card messages by occasion, flash sales and gift add-ons: see [Delivery days, gifts and flash sales](/docs/delivery-and-offers).
 
@@ -180,6 +180,10 @@ Bookings for doctors, dentists, therapists and other clinics, in the words patie
 ## Gym & fitness
 
 Class timetables, booking a spot, and memberships for gyms, studios and coaches. Members see the week's classes with the spots left, book a spot and buy a membership or a class pack by card. Classes and memberships are for gyms without a website for now; personal sessions can also come from Amelia, BookingPress or LatePoint. See [Gyms and studios: timetable, classes and memberships](/docs/fitness) and [the Gym & fitness solution](/solutions/fitness).
+
+## Services & companies
+
+Bookings for cleaning and repair companies, home and beauty services, consultancies and agencies: your services, your team and your offers, booked in the app. The ready-made designs come with an About us page and an Offers page. Content from Amelia, BookingPress or LatePoint on WordPress, SimplyBook.me, your own API, or services you add in the dashboard. Payment happens at your business. See [Services, team and appointments](/docs/bookings) and [the Services & companies solution](/solutions/services).
 
 ## Real estate
 
@@ -224,7 +228,7 @@ Open it from **Yallapp Studio** in your dashboard's menu. Its first page, **Your
 - **Plans**: they're separate. A regular app is paid on a regular plan (Starter, Growth, Pro or Business), and a Studio project on one of Studio's own plans.
 - **In your account**: your regular apps stay in the dashboard; your Studio projects are in Studio, each with its own dashboard.
 
-Building, the setup steps and publishing on the app stores work the same way for both.
+Building, the setup steps and publishing on the app stores work the same way for both. Not sure which one to pick? See [Yallapp regular apps or Yallapp Studio](/compare/regular-vs-studio).
 
 ## Making a project
 
@@ -279,7 +283,7 @@ A travel company's app sells its hotels, its flights with fixed seats, or both a
 
 ## Studio's plans
 
-Every Studio plan has the Studio editor, push notifications, card payments through your own payment account, offline downloads, automatic rebuilds, chat, loyalty points, and courses and memberships sold through the app stores. The iOS app, publishing for you, delivery and couriers, a second app for couriers, travel, motion, templates and the number of Studio pages in a project are chosen plan by plan.
+Every Studio plan has the Studio editor, push notifications, card payments through your own payment account, offline downloads, automatic rebuilds, chat, loyalty points, and courses and memberships sold through the app stores. On every Studio plan we publish your app for you. The iOS app, the project types only Studio offers (such as delivery, rides, schools, travel and car showrooms), a second app for couriers, motion, templates and the number of Studio pages in a project are chosen plan by plan.
 
 See Studio's plans on the [pricing page](/pricing) and on [Yallapp Studio](/yallapp-studio). When they say **On request**, message us on WhatsApp and we'll suggest the plan that fits your project.
 
@@ -404,7 +408,7 @@ The app follows the memberships your website gives access with:
 - **Paid Memberships Pro**: a course set to **Require membership** says in the app which plans open it. Students without one can't join it from the app; members join it in one tap, and its lessons close when their membership ends, as on your website. Set such courses as free in your LMS.
 - **WooCommerce Subscriptions** and **LearnDash groups**: your LMS gives access as it does on your website.
 
-Students see their memberships, subscriptions and groups under **Account › My memberships**, with when they renew or end. They're sold and managed on your website only: on Android the course page can open your website's memberships, and the iPhone app never links to them, as Apple's rules require.
+Students see their memberships, subscriptions and groups under **Account › My memberships**, with when they renew or end. They're sold and managed on your website, unless you sell them in the app with [In-app purchases](/docs/in-app-purchases): on Android the course page can open your website's memberships, and the iPhone app never links to them, as Apple's rules require.
 
 ## Shop orders
 
@@ -432,7 +436,7 @@ Customers can turn order updates off in the app's settings. Yallapp plugin 0.4.1
 
 ## Copy your license key
 
-Open [License & plugin](/dashboard/license) in your dashboard and copy your key. It looks like **YALL-XXXX-XXXX-XXXX**. We also sent it to you by email when your account was activated.
+Open [License & plugin](/dashboard/license) in your dashboard and copy your key. It looks like **YALL-XXXX-XXXX-XXXX**. We also sent it to you by email when your app's plan started.
 
 ## Paste it in the plugin
 
@@ -682,7 +686,7 @@ In your Teachable school admin, open **Settings › API** and select **Create AP
 
 In your Yallapp dashboard, open **App setup › Website** and choose **My Teachable or Thinkific school**, then **Teachable**. Enter your **School address** (for example your-school.teachable.com, or your school's own domain) and paste the **API key**. Select **Save & continue**. We check the key with Teachable before saving.
 
-> Students sign in to the app with a code we send on WhatsApp, to the phone number they use. Paid courses aren't sold in the iPhone app, as Apple's rules require.
+> Students sign in to the app with a code we send on WhatsApp, to the phone number they use. Paid courses are bought on your school's website; to sell them in the app, turn on [In-app purchases](/docs/in-app-purchases).
 `,
   }),
   doc({
@@ -755,7 +759,7 @@ Select **Save & continue**. We check them with SimplyBook.me before saving.
 - **Store**: products, categories, stock and shipping on the **Products** page, and orders on the **Orders** page. Customers pay by card through iyzico, Kashier, Fawaterk, Stripe or PayPal. See [Products, orders and shipping](/docs/store-orders) and [Card payments](/docs/card-payments).
 - **Restaurant & café**: dishes, their options, opening hours, pickup and delivery on the **Menu** page, and orders on the **Kitchen** page. See [Restaurants and cafés](/docs/restaurants).
 - **Academy**: courses, sections and lessons on the **Courses** page, and orders for paid courses. See [Courses without a website](/docs/courses).
-- **Bookings**: services, your team, working hours and booking rules on the **Services & team** page, and appointments on the **Appointments** page. See [Services, team and appointments](/docs/bookings).
+- **Bookings** and **Services & companies**: services, your team, working hours and booking rules on the **Services & team** page, and appointments on the **Appointments** page. See [Services, team and appointments](/docs/bookings).
 - **Clinic**: services, your doctors and your intake form on the **Doctors & services** page, and visits on the **Visits** page. See [Clinics: doctors, visits and the intake form](/docs/clinics).
 - **Gym & fitness**: classes and coaches on the **Classes & coaches** page, your weekly classes on **Timetable**, plans on **Membership plans** and who has one on **Members**. See [Gyms and studios: timetable, classes and memberships](/docs/fitness).
 - **Real estate**: properties on the **Listings** page and messages on the **Inquiries** page. See [Listings and inquiries](/docs/real-estate).
@@ -792,7 +796,7 @@ On the **Overview**, **Your first app** lists every step from here to the stores
 
 ## App type
 
-Choose **Academy**, **Store**, **Bookings** or **Real estate**. See [Choose your app type](/docs/app-types).
+Choose **Academy**, **Store**, **Bookings**, **Real estate** or another kind. See [Choose your app type](/docs/app-types).
 
 ## Website
 
@@ -822,7 +826,7 @@ The live preview shows your choices as you go. Your pages, the secondary color, 
 ## Publishing
 
 - **App Store Connect API key**: the Issuer ID, Key ID and private key (.p8) from **App Store Connect › Users and Access › Integrations › App Store Connect API**, with the App Manager role. It's needed to sign your iOS app; without it you get the Android app only.
-- **Push notifications** (optional): your google-services.json and GoogleService-Info.plist files from Firebase. See [Push notifications with Firebase](/docs/push-notifications).
+- **Push notifications** (optional): choose **Yallapp sets up notifications (recommended)**, or upload the google-services.json and GoogleService-Info.plist files of your own Firebase. See [Push notifications with Firebase](/docs/push-notifications).
 - **Every plan**: also a **Google Play service account key** (JSON), so we can upload to Google Play for you, unless you asked our team to publish the app (**Publishing** page). See [Publish on Google Play](/docs/google-play).
 
 Keys are encrypted, never shown again, and used only for the builds you start. You can remove them at any time.
@@ -1482,9 +1486,11 @@ Arabic, Persian, Hebrew, Urdu, Pashto and Uyghur are written right to left: when
     title: "Push notifications with Firebase",
     description: "Create a Firebase project, add your apps, connect Apple push notifications and send your first notification.",
     steps: true,
-    body: `Push notifications are sent through your own Firebase project, so your customers' devices are registered under your account, not ours. Firebase is free for this use. Set it up once; it takes about 20 minutes.
+    body: `Push notifications go out through Firebase, a Google service that is free for this use. Yallapp can set them up for you, or you use a Firebase project of your own.
 
-Apps on Yallapp's hosted API (content managed in Yallapp, or a connected store) can skip all of this: on the **Publishing** step, choose **Yallapp sets up notifications (recommended)**, and Yallapp adds your apps to its own Firebase and puts their files in your builds. The steps below are for **Use my own Firebase**.
+**Set up by Yallapp**, for apps on Yallapp's hosted API (content managed in Yallapp, or a connected store) and on WordPress with plugin 0.4.49 or later: on the **Publishing** step, choose **Yallapp sets up notifications (recommended)**, and Yallapp adds your apps to its own Firebase and puts their files in your builds. For iPhones, also add your APNs key from Apple under **iPhone notifications**; making one is step 1 of [Connect Apple push notifications](#connect-apple-push-notifications).
+
+**With your own Firebase**, your customers' devices are registered under your account, not ours. Choose **Use my own Firebase** on the same step and follow the steps below, once; it takes about 20 minutes. Apps on your own API always use your own Firebase.
 
 ## Before you start
 
@@ -1634,7 +1640,7 @@ People can delete their account from the app's settings, as Apple and Google req
     title: "Chat in your app",
     description: "The people using your app write to you, and an academy's students talk in each course's group: answering, files, reports, stopping someone, and how long messages are kept.",
     steps: false,
-    body: `On the **Pro** and **Business** plans your app has a **Chat** tab. The people using your app write to you there, and you answer from **Chat** on the dashboard or from the **Chat** tab in Yallapp Business. People never write to each other in private: each person has one conversation with you, and in academies each course can have a group.
+    body: `On the **Pro** and **Business** plans, and on every Yallapp Studio plan, your app has a **Chat** tab. The people using your app write to you there, and you answer from **Chat** on the dashboard or from the **Chat** tab in Yallapp Business. People never write to each other in private: each person has one conversation with you, and in academies each course can have a group.
 
 ## Who can chat
 
@@ -1727,16 +1733,16 @@ Analytics comes with every plan. It counts from your first build made after it a
 The connections are grouped like this. You only see the ones your app uses.
 
 - **Website and content**: **Website or platform** is your WordPress site and its Yallapp plugin, your Shopify shop or other platform, or your own API. If your app has no website, it says your content is managed in the dashboard and there is nothing to connect.
-- **Card payments**: **Payment provider**, for apps that take card payments. It shows whether payments go through Yallapp or through your own iyzico, Kashier, Fawaterk, Stripe or PayPal account, and whether your keys are live or test keys. See [Card payments](/docs/card-payments).
+- **Card payments**: **Payment provider**, for apps that take card payments. It shows which account of yours it's connected to (iyzico, Kashier, Fawaterk, Stripe or PayPal), and whether your keys are live or test keys. See [Card payments](/docs/card-payments).
 - **Sign-in codes**: **WhatsApp codes** and **Email codes**, when Yallapp sends your app's sign-in codes. They show whether codes go out from Yallapp's number and email address, or from your own WhatsApp number and email server. See [App users and sign-in](/docs/app-users).
-- **Notifications**: **Firebase notifications**, your Firebase key (see [Push notifications with Firebase](/docs/push-notifications)), and **Huawei notifications** once you've added Huawei Push Kit.
+- **Notifications**: **Firebase notifications**, set up by Yallapp or with your own Firebase key (see [Push notifications with Firebase](/docs/push-notifications)), and **Huawei notifications** once you've added Huawei Push Kit.
 - **Stores**: **Google Play** and **App Store**, and **Samsung Galaxy Store**, **Huawei AppGallery** and **Xiaomi GetApps** once you've saved their keys.
 
 ## What each state means
 
 - **Connected**: it's set up, and its last test, if it had one, worked. The card says what it's connected to, for example when the Yallapp plugin on your site last checked in.
 - **Needs attention**: its last test failed, or your own WhatsApp number or email server couldn't send a code. When your own number or server fails, Yallapp sends the codes instead, and the card says when it happened.
-- **Not set up**: nothing is saved yet. Without payment keys your app shows prices without a Pay button. Without a Firebase key your app's users get no notifications. Without a store key you upload the app yourself, or we do it for you.
+- **Not set up**: nothing is saved yet. Without payment keys, or a bank transfer or a method of your own, your app shows prices without a Pay button. Without your own Firebase key, or notifications set up by Yallapp, your app's users get no notifications. Without a store key you upload the app yourself, or we do it for you.
 - **Waiting**: our team is still setting up WordPress for you, or your site is saved but the Yallapp plugin isn't active there yet.
 
 ## Test a connection
@@ -2045,7 +2051,7 @@ A D-U-N-S number is a free 9-digit ID for companies, issued by Dun & Bradstreet.
 
 ## Open a Google Play developer account
 
-Sign up in **Google Play Console** with a Google account, choose a personal or organisation account, pay the one-time registration fee and verify your identity. New personal accounts must run a closed test with testers before publishing to production (see [Publish on Google Play](/docs/google-play)).
+Sign up in **Google Play Console** with a Google account, choose a personal or organisation account, pay the one-time registration fee and verify your identity. On a personal account made after 13 November 2023, Google first asks for a closed test with at least 12 people, for 14 days in a row; a company account doesn't need it (see [Publish on Google Play](/docs/google-play)).
 
 ## Join the Apple Developer Program
 
@@ -2053,7 +2059,7 @@ Enroll at developer.apple.com with an Apple Account that has two-factor authenti
 
 ## Give us access, on every plan
 
-On every plan we publish your app on Google Play and the App Store for you: invite our publishing email as admin to Play Console and App Store Connect (the **Publishing** page shows the email and the steps), or add the Google Play service account key and the App Store Connect API key on the **Publishing** step: see [The setup steps](/docs/setup-steps). Samsung Galaxy Store, Huawei AppGallery and Xiaomi GetApps are yours to publish on: connect them on **Publishing › More Android stores** and every new version goes there by itself.
+On every plan we publish your app for you on Google Play, and on the App Store when your plan includes the iPhone app: invite our publishing email as admin to Play Console and App Store Connect (the **Publishing** page shows the email and the steps), or add the Google Play service account key and the App Store Connect API key on the **Publishing** step: see [The setup steps](/docs/setup-steps). Samsung Galaxy Store, Huawei AppGallery and Xiaomi GetApps are yours to publish on: connect them on **Publishing › More Android stores** and every new version goes there by itself.
 
 ## Samsung, Huawei and Xiaomi
 
@@ -2098,7 +2104,7 @@ Data safety also asks how people delete their account. They do it in the app (**
 
 ## Run a closed test
 
-Create a closed testing release and upload your .aab file. New personal developer accounts must run a closed test with enough testers for the required period before they can publish to production. Check the current requirement in Play Console.
+If your Google Play account is a personal one made after 13 November 2023, Google asks for a closed test before you can publish to production: at least 12 people who stay in the test for 14 days in a row. A company account doesn't need it. Create a closed testing release, upload your .aab file and invite your testers. Play Console shows the current requirement.
 
 ## Release to production
 
@@ -2128,7 +2134,7 @@ Each build then goes to production for everyone, unless you choose a first share
     title: "Publish on the App Store",
     description: "Publish your iOS app under your own Apple Developer account.",
     steps: true,
-    body: `Publish your iOS app under your own Apple Developer account. The iOS app comes with the Growth plan and up; on every plan we upload each build to TestFlight and send it to App Review for you.
+    body: `Publish your iOS app under your own Apple Developer account. The iOS app comes with the Growth plan and up, and we upload each build to TestFlight and send it to App Review for you.
 
 ## Before you start
 
@@ -2153,13 +2159,15 @@ Add the subtitle, description, keywords, support URL and iPhone screenshots from
 
 Answer the App Privacy questions (your app collects phone numbers for sign-in, plus anything else you ask for) and add your privacy policy link.
 
+App Store Connect also asks whether you are a trader under EU law. A trader's address, phone number and email are shown on the app's App Store page in the EU.
+
 Your app also sends usage statistics to Yallapp (see [Analytics](/docs/analytics)). In App Privacy, add **Usage Data › Product Interaction** and **Search History**, and **Identifiers › Device ID** for the random install ID. For each choose the purpose **Analytics**, answer **No** to "linked to the user's identity" and **No** to "used for tracking". The app doesn't ask for tracking permission and needs no App Tracking Transparency prompt: it uses no advertising ID and shares nothing with data brokers.
 
 > Under **App Review Information**, add your review phone number and fixed code, so reviewers can sign in: from the dashboard's **App sign-in** page, or, for apps on WordPress or their own API, the **Store review account** on **Publishing** (required before a build).
 
 ## Submit for review
 
-With your App Store Connect key we do this for you, on every plan: once Apple has processed the build, its version goes to App Review by itself and is released once approved (over seven days, if you chose Apple's phased release on **Builds & downloads**). **Builds & downloads** says when it was sent, or what App Store Connect still needs, such as the App Privacy answers of the app's first version, which Apple's API can't fill in. When you publish yourself, choose the build, select **Add for Review** and submit. Your iOS app shows no purchase buttons for paid courses or digital products, as Apple's rules require, so don't mention prices or buying them in the iOS description.
+With your App Store Connect key we do this for you: once Apple has processed the build, its version goes to App Review by itself and is released once approved (over seven days, if you chose Apple's phased release on **Builds & downloads**). **Builds & downloads** says when it was sent, or what App Store Connect still needs, such as the App Privacy answers of the app's first version, which Apple's API can't fill in. When you publish yourself, choose the build, select **Add for Review** and submit. Your iOS app shows no purchase buttons for digital products, nor for paid courses unless you turn on [In-app purchases](/docs/in-app-purchases), as Apple's rules require, so don't mention prices or buying them in the iOS description.
 
 ## While it's in review
 
@@ -2184,7 +2192,7 @@ When our team publishes for you, the **Publishing** page reads the App Store's r
 
 ## Create your seller account
 
-Sign in to Galaxy Store Seller Portal (seller.samsungapps.com) with your Samsung account and complete your profile. Samsung charges no registration fee. A company applies for commercial seller status in Seller Portal with its company documents; Samsung checks them before you can sell paid apps.
+Sign in to Galaxy Store Seller Portal (seller.samsungapps.com) with your Samsung account and complete your profile. Samsung charges no registration fee, but even a free app needs commercial seller status, as a company: apply for it in Seller Portal with your D-U-N-S number, or with your company documents if you have none. Checking the number alone can take up to 10 business days, so apply early.
 
 ## Add your app and upload the first version
 
@@ -2329,7 +2337,7 @@ On plans with automatic builds, a save that changes the app itself (its name, ic
 
 - **APK**: install it directly on an Android phone to test.
 - **App Bundle (.aab)**: the file you upload to Google Play.
-- **iOS build (.ipa)**: the file you upload to App Store Connect. On every plan it's uploaded to TestFlight and sent to App Review for you. It comes with the Growth plan and up, and needs the App Store Connect API key on the Publishing step.
+- **iOS build (.ipa)**: the file you upload to App Store Connect. It comes with the Growth plan and up, and needs the App Store Connect API key on the Publishing step. We upload it to TestFlight and send it to App Review for you.
 - **Android upload key**: the keystore and its passwords. Every future update on Google Play needs this same key: keep a copy somewhere safe.
 - **Store assets**: store icons, the feature graphic, your screenshots and your listing text.
 - **WordPress plugin** (.zip), on WordPress sites.
@@ -2360,7 +2368,7 @@ Open [Builds & downloads](/dashboard/builds), choose **Start new build** and ent
 
 ## Publish the new version
 
-When you publish yourself, download the new .aab (and .ipa), then create a new release in Google Play Console (and a new version in App Store Connect). On every plan we upload the new version for you, to Google Play's production and to App Review, and you can follow each step on the Builds & downloads page. When Yallapp's own app gets better, your app gets a new build by itself too. From Growth up, a new build starts by itself when you change your app's settings.
+When you publish yourself, download the new .aab (and .ipa), then create a new release in Google Play Console (and a new version in App Store Connect). On every plan we upload the new version for you, to Google Play's production and, for the iPhone app, to App Review, and you can follow each step on the Builds & downloads page. When Yallapp's own app gets better, your app gets a new build by itself too. From Growth up, a new build starts by itself when you change your app's settings.
 
 > Always use the same Android signing key. Google Play rejects updates signed with a different key.
 
@@ -2392,7 +2400,7 @@ Make sure the review account can see real content: courses with lessons, product
 
 ## Purchases on iOS
 
-Your iOS app doesn't sell paid courses or digital products. Remove prices and links to buy them from your App Store description and screenshots.
+Your iOS app doesn't sell digital products, and it sells paid courses only through the App Store, with [In-app purchases](/docs/in-app-purchases). Remove prices and links to buy them elsewhere from your App Store description and screenshots.
 
 ## Account deletion
 
@@ -2448,7 +2456,7 @@ This item is always **Ready**. People delete their account in the app, under **A
 
 ## No prices on iPhone
 
-This item shows when your plan includes the iPhone app, and it's always **Ready**: the iPhone app is made to follow Apple's rule for your kind of app. In an academy, the iPhone app never shows buy buttons for paid courses; free enrolment works on both phones, and your Android app opens your checkout as usual. Shops, events and donations follow their own rule, which the item spells out. Keep prices and buy links out of your App Store description and screenshots too.
+This item shows when your plan includes the iPhone app, and it's always **Ready**: the iPhone app is made to follow Apple's rule for your kind of app. In an academy, the iPhone app sells paid courses only with [In-app purchases](/docs/in-app-purchases); without them it shows no buy buttons, and your Android app opens your checkout as usual. Free enrolment works on both phones. Shops, events and donations follow their own rule, which the item spells out. Keep prices and buy links out of your App Store description and screenshots too.
 
 ## Store listing
 
@@ -2798,7 +2806,7 @@ Restaurants that sell with WooCommerce get the menu wording, and their product v
     title: "Card payments with iyzico, Kashier, Fawaterk, Stripe or PayPal",
     description: "Take card payments in apps without a website, into your own iyzico, Kashier, Fawaterk, Stripe or PayPal account.",
     steps: false,
-    body: `Apps without a website take card payments through **iyzico** (Türkiye), **Kashier** or **Fawaterk** (Egypt), **Stripe** or **PayPal**: shops for their orders, restaurants and cafés, event organisers for tickets, gyms for memberships, academies for paid courses, and charities for donations. Customers enter their card on the provider's secure page; Yallapp never sees it. An order is marked paid only after the provider confirms the payment for that exact amount and currency: we ask the provider ourselves, so a payment can't be faked by opening a link.
+    body: `Apps without a website take card payments through **iyzico** (Türkiye), **Kashier** or **Fawaterk** (Egypt), **Stripe** or **PayPal**: shops for their orders, restaurants and cafés, event organisers for tickets, gyms for memberships, academies for paid courses, and charities for donations. Card payments come with every plan but Starter. Customers enter their card on the provider's secure page; Yallapp never sees it. An order is marked paid only after the provider confirms the payment for that exact amount and currency: we ask the provider ourselves, so a payment can't be faked by opening a link.
 
 ## Use your own payment account
 
@@ -2820,7 +2828,7 @@ Every business takes its customers' payments in its own payment provider account
 
 ## Bank transfer and your own method
 
-Customers can also pay you directly, outside the app: by **bank transfer**, or your own way, like cash on delivery or a mobile wallet. On the same page, under **Bank transfer and your own method**, write your **Bank details** (the bank, the account holder and the IBAN, as customers should see them), and if you like **Your own method's name** with **What the customer does**, and the **Days to pay** (3 by default). Leave a box empty to turn its method off. A business can offer these with card payments or instead of them.
+Customers can also pay you directly, outside the app: by **bank transfer**, or your own way, like cash on delivery or a mobile wallet. On the same page, under **Bank transfer and your own method**, write your **Bank details** (the bank, the account holder and the IBAN, as customers should see them), and if you like **Your own method's name** with **What the customer does**, and the **Days to pay** (3 by default). Leave a box empty to turn its method off. A business can offer these with card payments or instead of them, on the same plans.
 
 - On the payment page, the customer chooses how to pay. With a bank transfer or your own method, they see your details, place the order and get them by email too, with the total and the day to pay by. They give the order number with their payment.
 - The order waits under **Waiting for payment** on the **Orders** page (you get an email). When the money arrives, select **Mark as paid**: the order then goes ahead like a card payment (a course opens, tickets are issued, a membership starts, a restaurant's order reaches the kitchen) and the customer gets their receipt. If they don't pay, select **Cancel order**: a ticket order's places go back on sale. Ticket places are held for the days to pay.
@@ -2842,7 +2850,7 @@ When an order is paid (by card, or marked paid after a bank transfer or your own
 
 ## Paid courses
 
-Academy apps without a website sell paid courses the same way, on Android only: the student pays on the payment page and is enrolled when the payment is confirmed. The iPhone app shows no purchase buttons for paid courses, as Apple's rules require.
+Academy apps without a website sell paid courses the same way, on Android only: the student pays on the payment page and is enrolled when the payment is confirmed. The iPhone app shows no purchase buttons for paid courses, as Apple's rules require, unless you turn on [In-app purchases](/docs/in-app-purchases): courses are then bought through Google Play and the App Store on both phones.
 
 ## Donations
 
@@ -3081,11 +3089,11 @@ Downloads for offline viewing work with videos from Media when your plan has off
 
 ## Storage
 
-Each plan includes storage: **2 GB** on Starter, **20 GB** on Growth, **100 GB** on Pro and **500 GB** on Business. The top of **Media** shows how much your files take. A file counts as soon as its upload starts.
+Each plan includes storage; the [pricing page](/pricing) says how much. The top of **Media** shows how much your files take. A file counts as soon as its upload starts.
 
 ## More storage
 
-Select **Buy more storage** on Media and choose a pack, such as **+25 GB** or **+100 GB**. You pay by card a month's price for each month left in your plan's period, and the pack runs until the plan's period ends. When you renew your plan by card, the payment page offers to renew your packs with it, and a plan that renews on its own then renews those packs with it each period. A pack bought while your plan renews on its own isn't part of that renewal: it ends with the current period, and you buy it again then. Paying another way? Message us on WhatsApp and we add the pack.
+Select **Buy more storage** on Media and choose a pack: each one shows its size and price. You pay by card a month's price for each month left in your plan's period, and the pack runs until the plan's period ends. When you renew your plan by card, the payment page offers to renew your packs with it, and a plan that renews on its own then renews those packs with it each period. A pack bought while your plan renews on its own isn't part of that renewal: it ends with the current period, and you buy it again then. Paying another way? Message us on WhatsApp and we add the pack.
 
 If a pack ends while your files take more than your storage, nothing is deleted and everything keeps playing, but new uploads wait until you delete files or add storage. We tell you by email and on your dashboard.
 `,
@@ -3169,7 +3177,7 @@ Open a course to add sections, and lessons inside them. A lesson has a **video a
 ## Free and paid courses
 
 - **Free courses**: students enroll from the app on Android and iOS.
-- **Paid courses**: bought on Android through the card payment page (see [Card payments](/docs/card-payments)). The iPhone app shows no purchase buttons, as Apple's rules require; students who bought elsewhere learn on iPhone too.
+- **Paid courses**: bought on Android through the card payment page (see [Card payments](/docs/card-payments)). The iPhone app shows no purchase buttons, as Apple's rules require; students who bought elsewhere learn on iPhone too. With [In-app purchases](/docs/in-app-purchases), which come with every plan but Starter, courses are bought through Google Play and the App Store on both phones.
 
 Paid orders appear on the **Orders** page.
 
@@ -3265,7 +3273,7 @@ When someone messages you about a listing, it appears on the **Inquiries** page 
 
 Install the Yallapp plugin (see [Install the WordPress plugin](/docs/wordpress-plugin)). The app shows your **published posts** with their featured image, categories and author. Private and password-protected posts never show. Sticky posts are the top stories. Articles look like they do on your site: pictures, YouTube and Vimeo videos and embeds are sized for the phone.
 
-To tell readers about new posts, turn on **Notify app users about new posts** in the plugin's settings (**Yallapp › Settings › Notifications**). Each new post is then pushed to people signed in to the app, unless you tick **Don't notify app users about this post** in the post's **In the app** box. Push needs your Firebase project (see [Push notifications with Firebase](/docs/push-notifications)).
+To tell readers about new posts, turn on **Notify app users about new posts** in the plugin's settings (**Yallapp › Settings › Notifications**). Each new post is then pushed to people signed in to the app, unless you tick **Don't notify app users about this post** in the post's **In the app** box. Push works once notifications are set up (see [Push notifications with Firebase](/docs/push-notifications)).
 
 ## From your site's RSS feed
 
@@ -3383,7 +3391,7 @@ The **Donations** page lists every paid donation, newest first, by campaign. **E
 
 ## Updates to donors
 
-On a campaign's page, **Send an update to donors** sends a short message to everyone who gave to it while signed in to the app. It lands in their notifications inbox and opens the campaign; it's pushed to their phone only if they turned on **Campaign updates** in the app's settings. Push needs your Firebase project (see [Push notifications with Firebase](/docs/push-notifications)).
+On a campaign's page, **Send an update to donors** sends a short message to everyone who gave to it while signed in to the app. It lands in their notifications inbox and opens the campaign; it's pushed to their phone only if they turned on **Campaign updates** in the app's settings. Push works once notifications are set up (see [Push notifications with Firebase](/docs/push-notifications)).
 
 ## Monthly donations
 
@@ -3404,12 +3412,12 @@ The app takes one-off donations. Monthly donations need a card saved for a subsc
 
 ## The four plans
 
-- **Starter**: the Android app for Google Play, Samsung Galaxy Store, Huawei AppGallery and Xiaomi GetApps, one content source, a simple page editor, one language and up to 1,000 app users. We publish it for you on Google Play.
-- **Growth**: adds the iOS app for the App Store, the full page editor, three languages, card payments in the app, offline mode, automatic rebuilds and up to 10,000 app users.
+- **Starter**: the Android app for Google Play, Samsung Galaxy Store, Huawei AppGallery and Xiaomi GetApps, one content source, one language and up to 1,000 app users.
+- **Growth**: adds the iOS app for the App Store, three languages, card payments in the app, offline mode, automatic rebuilds and up to 10,000 app users.
 - **Pro**: adds unlimited app users, every language and chat, with priority support.
-
-"We publish for you" is in every plan: we publish your app and every update on Google Play and the App Store. Samsung Galaxy Store, Huawei AppGallery and Xiaomi GetApps take every update by themselves once you connect your account there.
 - **Business**: everything in Pro, with a dedicated account manager and custom features on request.
+
+"We publish for you" is in every plan: we publish your app and every update on Google Play, and on the App Store from Growth up. Samsung Galaxy Store, Huawei AppGallery and Xiaomi GetApps take every update by themselves once you connect your account there.
 
 App users limits count the people signed in to apps on our hosting. Apps on your WordPress site keep their users on your site, with no limit. See the [pricing page](/pricing) for the current prices and the full comparison.
 
@@ -3427,7 +3435,7 @@ We email you, and show a notice on your dashboard, 7 days and 1 day before an ap
 
 ## Paying by card or PayPal
 
-When prices are shown, you pay on the waiting page before your account is active, and on **License & plugin** (or **Plan**) to renew. Choose the period and how to pay: by card through Stripe or with PayPal, in US dollars. Then press your plan: its button opens the provider's secure page, where you pay. You get an email when the payment is confirmed, and a receipt for each payment under **Payments** on the same page. You can also arrange your payment with our team on WhatsApp.
+You pay on your app's **License & plugin** page (or **Plan**), for its first period and to renew. Choose the period and how to pay: by card through Stripe or with PayPal, in US dollars. Then press your plan: its button opens the provider's secure page, where you pay. You get an email when the payment is confirmed, and a receipt for each payment under **Payments** on the same page. You can also arrange your payment with our team on WhatsApp.
 
 Prices are in US dollars. To see an approximate price in another currency at today's rate, choose it on the pricing page or in your dashboard: the charge is still in US dollars, and Stripe can show the amount in your currency at checkout. The receipt shows the amount charged.
 
@@ -3445,7 +3453,7 @@ Press **Cancel subscription** at the top of **License & plugin** (or **Plan**). 
 
 ## Paying early
 
-A payment adds its period to the end of your current plan, so no days are lost when you renew early. If that plan renews on its own, your payment takes the place of its renewal, so nothing is charged twice. The next charge comes one period after the day you pay, even if the plan still had time left: the plan shows you its day and amount before you pay. If the plan isn't renewed, your license becomes inactive and new builds stop.
+A payment adds its period to the end of your current plan, so no days are lost when you renew early. If that plan renews on its own, your payment takes the place of its renewal, so nothing is charged twice. The next charge comes one period after the day you pay, even if the plan still had time left: the plan shows you its day and amount before you pay. If the plan isn't renewed, your app is paused: people who open it see that it's paused and how to reach you, and new builds stop. It comes back when you renew.
 
 ## Refunds
 

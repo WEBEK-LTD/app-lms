@@ -30,7 +30,7 @@ export const QUESTIONS_BUSINESS: StarterQuestion[] = [
 3. Under **Who bears it**, choose **You** or **The place**.
 
 **The places' own coupons**
-In **Marketplace settings**, **Let places create their own coupons** lets each place's owner and managers make coupons in their panel, for their own items only and always paid by the place. You can set the largest percentage they may give, and **Pause** any of their coupons in **Offers & club**; the place can't undo it.
+In the project's settings, **Let places create their own coupons** lets each place's owner and managers make coupons in their panel, for their own items only and always paid by the place. You can set the largest percentage they may give, and **Pause** any of their coupons in **Offers & club**; the place can't undo it.
 
 **Complaints**
 Customers can complain about an order from the moment it's placed until 48 hours after it arrives, with the reason, the items and photos.
@@ -50,7 +50,7 @@ Guide: [Multi-vendor apps](/docs/multi-vendor).`,
 3. ضمن **من يتحمله** اختر **أنت** أو **المحل**.
 
 **قسائم الأماكن الخاصة**
-في **إعدادات السوق**، يتيح خيار **السماح للمتاجر بإنشاء قسائمها الخاصة** لمالك كل مكان ومديريه إنشاء قسائم من لوحتهم، لأصنافهم فقط، ويتحمّلها المكان دائمًا. ويمكنك تحديد أعلى نسبة يُسمح لهم بها، و**إيقاف** أي قسيمة من قسائمهم في **العروض والنادي**؛ ولا يستطيع المكان التراجع عن ذلك.
+في إعدادات المشروع، يتيح خيار **السماح للمتاجر بإنشاء قسائمها الخاصة** لمالك كل مكان ومديريه إنشاء قسائم من لوحتهم، لأصنافهم فقط، ويتحمّلها المكان دائمًا. ويمكنك تحديد أعلى نسبة يُسمح لهم بها، و**إيقاف** أي قسيمة من قسائمهم في **العروض والنادي**؛ ولا يستطيع المكان التراجع عن ذلك.
 
 **الشكاوى**
 يمكن للعملاء تقديم شكوى على الطلب منذ لحظة إرساله حتى 48 ساعة بعد وصوله، مع السبب والأصناف والصور.
@@ -70,7 +70,7 @@ Guide: [Multi-vendor apps](/docs/multi-vendor).`,
 3. **Kim karşılar** altında **Siz** ya da **İşletme**'yi seçin.
 
 **İşletmelerin kendi kuponları**
-**Pazaryeri ayarları**'nda **Yerlerin kendi kuponlarını oluşturmasına izin ver**, her işletmenin sahibinin ve yöneticilerinin panellerinde, yalnızca kendi ürünleri için ve her zaman işletmenin karşıladığı kuponlar oluşturmasını sağlar. Verebilecekleri en yüksek yüzdeyi belirleyebilir, **Kampanyalar ve kulüp**'te kuponlarından herhangi birini **Duraklat** ile durdurabilirsiniz; işletme bunu geri alamaz.
+Projenin ayarlarında **Yerlerin kendi kuponlarını oluşturmasına izin ver**, her işletmenin sahibinin ve yöneticilerinin panellerinde, yalnızca kendi ürünleri için ve her zaman işletmenin karşıladığı kuponlar oluşturmasını sağlar. Verebilecekleri en yüksek yüzdeyi belirleyebilir, **Kampanyalar ve kulüp**'te kuponlarından herhangi birini **Duraklat** ile durdurabilirsiniz; işletme bunu geri alamaz.
 
 **Şikâyetler**
 Müşteriler bir sipariş için, verildiği andan ulaştıktan 48 saat sonrasına kadar, nedeni, ürünleri ve fotoğraflarıyla şikâyette bulunabilir.
@@ -348,7 +348,7 @@ Guides: [In-app purchases: courses and memberships through Google Play and the A
 - لا يبيع تطبيق iPhone المنتجات الرقمية للمتجر، مثل بطاقة الهدية.
 - مع WordPress تُباع العضويات على موقعك فقط، ولا يربط تطبيق iPhone بها أبدًا.
 
-الأدلة: [الشراء داخل التطبيق: الكورسات والعضويات عبر Google Play وApp Store](/docs/in-app-purchases) و[الدورات دون موقع إلكتروني](/docs/courses).`,
+الأدلة: [الشراء داخل التطبيق: الدورات والعضويات عبر Google Play وApp Store](/docs/in-app-purchases) و[الدورات دون موقع إلكتروني](/docs/courses).`,
       tr: `Apple'ın kuralları, iPhone uygulamalarının kurslar gibi dijital içeriği App Store'un kendi ödemesiyle satmasını ister. Bu yüzden iPhone uygulaması, **Uygulama içi satın alma**'yı açana kadar kurslar için satın alma düğmesi göstermez.
 
 **Uygulama içi satın alma olmadan**
@@ -356,7 +356,7 @@ Guides: [In-app purchases: courses and memberships through Google Play and the A
 - **Ücretli kurslar**: Android'de kartla ödeme sayfanızdan, kendi ödeme hesabınıza satın alınır. iPhone'da satın alma düğmesi yoktur; başka yerden satın alan öğrenciler orada da öğrenir. Ödenen siparişler **Siparişler**'de görünür.
 - Bir kurstaki **Telefonla öğrenci ekle**, başka bir yolla sattığınız kişiyi, uygulamaya bir kez giriş yapmışsa kaydeder.
 
-**Uygulama içi satın almayla** (Starter dışındaki her planda ve her Studio planında)
+**Uygulama içi satın almayla** (Starter dışındaki her pakette ve her Studio paketinde)
 1. **Uygulama içi satın alma**'yı açın.
 2. **Uygulamada satış** altında **Kurslarımı ve üyeliklerimi uygulamada sat**'ı seçin ve **Kaydet**'e basın.
 3. **Mağaza hesaplarınız** altında **Kontrol et**'i seçin. Yallapp, yayın için kaydettiğiniz anahtarları kullanır.
@@ -442,12 +442,12 @@ https üzerinde WordPress 6.0 veya üzeri ve PHP 7.4 veya üzeri, ayrıca destek
 WordPress yönetim panelinde **Plugins › Add New Plugin › Upload Plugin** bölümüne gidin, dosyayı seçin, ardından **Install Now** ve **Activate**'i seçin.
 
 **3. Lisansınızı etkinleştirin**
-Anahtarınızı (YALL-XXXX-XXXX-XXXX gibi görünür) **Lisans ve eklenti**'den kopyalayın: uygulamanın planı etkin olduğunda oradadır. WordPress yönetim panelinde **Yallapp**'ı açın, anahtarı yapıştırın ve **Activate**'i seçin. Eklenti planınızla birlikte **Active** gösterir; **Compatibility status** kartı da bulduğu kurs, mağaza ve randevu eklentilerini gösterir.
+Anahtarınızı (YALL-XXXX-XXXX-XXXX gibi görünür) **Lisans ve eklenti**'den kopyalayın: uygulamanın paketi etkin olduğunda oradadır. WordPress yönetim panelinde **Yallapp**'ı açın, anahtarı yapıştırın ve **Activate**'i seçin. Eklenti paketinizle birlikte **Active** gösterir; **Compatibility status** kartı da bulduğu kurs, mağaza ve randevu eklentilerini gösterir.
 
 **4. Uygulamanızı bağlayın**
 **Uygulama kurulumu › Web sitesi**'nde **WordPress sitem**'i seçin, sitenizin https adresini girin ve **Kaydet ve devam et**'i seçin. Adım, eklentinin bağlı olup olmadığını gösterir.
 
-Eklentinin ayarları (giriş, satın almalar, video koruması, mağaza uygulaması ve diğerleri) uygulama bir sonraki açılışında, yeni bir derleme olmadan uygulanır. Giriş kodlarını varsayılan olarak Yallapp WhatsApp'tan gönderir. Eklenti, planınız etkin olduğu sürece Yallapp'ten güncellenir.
+Eklentinin ayarları (giriş, satın almalar, video koruması, mağaza uygulaması ve diğerleri) uygulama bir sonraki açılışında, yeni bir derleme olmadan uygulanır. Giriş kodlarını varsayılan olarak Yallapp WhatsApp'tan gönderir. Eklenti, paketiniz etkin olduğu sürece Yallapp'ten güncellenir.
 
 **Yeni bir alan adına mı taşınıyorsunuz?** Bir lisans aynı anda tek bir web sitesinde çalışır. Eski sitedeki eklentide devre dışı bırakın ya da **Lisans ve eklenti**'den serbest bırakın, ardından yeni sitede etkinleştirin.
 
@@ -666,7 +666,7 @@ Guides: [Yallapp Business, the app for you](/docs/yallapp-business) and [Your ac
 **Bu telefonun bildirimlerini seçin**
 Giriş yaptıktan sonra Yallapp Business size bildirim göndermek için izin ister. **Diğer › Bildirimler** altında her türü açın ya da kapatın: **Yeni siparişler**, **Yeni randevular**, **Yeni mesajlar**, **Sohbet mesajları**, **Yeni değerlendirmeler**, **Ödemeler**, **Derlemeler**, **Yallapp'ten haberler** ve **Hesap bildirimleri**. Studio'da yapılan uygulamalar **Yeni yemek siparişleri**, **Kuryesiz gönderiler**, şikâyetler, **Akıllı uyarılar** ve **Sabah özeti**'ni ekler. Bir bildirime dokunarak ekranını açın.
 
-Hesap bildirimleri planınızın bitmek üzere olduğunu, depolama alanınızı, uygulama kullanıcılarınızın plan sınırına yaklaştığını ve web sitenizin, ödeme anahtarlarınızın ya da bildirim anahtarlarınızın günlük kontrolden geçemediğini bildirir.
+Hesap bildirimleri paketinizin bitmek üzere olduğunu, depolama alanınızı, uygulama kullanıcılarınızın paketinizin sınırına yaklaştığını ve web sitenizin, ödeme anahtarlarınızın ya da bildirim anahtarlarınızın günlük kontrolden geçemediğini bildirir.
 
 Ekibinizdeki kişiler kendi alanlarının uyarılarını alır: yeni bir sipariş siparişlerle çalışanlara, bir sohbet mesajı sohbetle çalışanlara.
 
@@ -811,7 +811,7 @@ Guide: [Studio Market: buying, applying and selling templates](/docs/studio-mark
 تحصل دائمًا على 75% بالضبط من كل عملية بيع: فحصة Yallapp البالغة 25% تشمل الضرائب ورسوم الدفع بالبطاقة ورسوم التحويل. وتُصرف الأرباح في اليوم الأول من كل شهر عن المبيعات المدفوعة حتى نهاية الشهر السابق، متى بلغ رصيدك 250 دولارًا أمريكيًا أو أكثر واكتملت مراجعة بياناتك؛ وإلا يُرحَّل الرصيد. وقبل أول صرف تطلب صفحة **أرباحك** اسمك كما في هويتك، وبلدك، وهويتك، وبياناتك المصرفية. ويمكنك النشر قبل ذلك.
 
 الدليل: [ماركت Studio: شراء القوالب وتطبيقها وبيعها](/docs/studio-market).`,
-      tr: `Evet. Studio tasarımcılar için ücretsizdir ve şablon tasarlamak için kendinize ait bir uygulamaya ya da plana ihtiyacınız yoktur.
+      tr: `Evet. Studio tasarımcılar için ücretsizdir ve şablon tasarlamak için kendinize ait bir uygulamaya ya da pakete ihtiyacınız yoktur.
 
 **1. Tasarımcı olun**
 Studio Market'te **Tasarımcı ol**'u seçin: alıcıların göreceği adınız, adresiniz, ödeme aldığınız ülke ve Yallapp'in %25 payını da içeren Studio Market tasarımcı koşulları.
@@ -837,7 +837,7 @@ Rehber: [Studio Market: şablon satın almak, uygulamak ve satmak](/docs/studio-
     title: {
       en: "Does each app need its own plan, and what can I do before I pay?",
       ar: "هل يحتاج كل تطبيق إلى باقة خاصة به، وما الذي أستطيع فعله قبل الدفع؟",
-      tr: "Her uygulamanın kendi planı mı gerekir ve ödemeden önce neler yapabilirim?",
+      tr: "Her uygulamanın kendi paketi mi gerekir ve ödemeden önce neler yapabilirim?",
     },
     body: {
       en: "I signed up and I'm building two apps, a store and a delivery project in Yallapp Studio. Do I pay once for my account or for each app, and when do I actually need to pay?",
@@ -891,29 +891,29 @@ Guides: [Plans, billing and coupons](/docs/plans-and-billing) and [Several apps 
 اختر **إضافة تطبيق** من القائمة نفسها. ويمكن أن يضم الحساب حتى 20 تطبيقًا.
 
 الأدلة: [الباقات والفوترة والقسائم](/docs/plans-and-billing) و[عدة تطبيقات في حساب واحد](/docs/several-apps).`,
-      tr: `Hesabınız kaydolduğunuz andan itibaren etkindir. Her uygulamanın kendi planı ve fiyatı vardır ve kendi başına yenilenir.
+      tr: `Hesabınız kaydolduğunuz andan itibaren etkindir. Her uygulamanın kendi paketi ve fiyatı vardır ve kendi başına yenilenir.
 
 **Ödemeden önce**
-Uygulamanızı kurabilir, tasarlayabilir, içeriğini ekleyebilir ve **Uygulamanızı önizleyin**'de deneyebilirsiniz. Onu derlemek, dosyalarını indirmek ve bizim yayınlamamız için uygulamanın kendi ücretli planı gerekir: bir **Benim için yayınlayın** talebi, uygulamanın planı ödendiğinde ekibimize ulaşır.
+Uygulamanızı kurabilir, tasarlayabilir, içeriğini ekleyebilir ve **Uygulamanızı önizleyin**'de deneyebilirsiniz. Onu derlemek, dosyalarını indirmek ve bizim yayınlamamız için uygulamanın kendi ücretli paketi gerekir: bir **Benim için yayınlayın** talebi, uygulamanın paketi ödendiğinde ekibimize ulaşır.
 
-**Hangi planlar**
-- Normal uygulamalar normal planlardadır: Starter, Growth, Pro veya Business.
-- Yallapp Studio'da yapılan projeler Studio'nun kendi planlarındadır.
+**Hangi paketler**
+- Normal uygulamalar normal paketlerdedir: Starter, Growth, Pro veya Business.
+- Yallapp Studio'da yapılan projeler Studio'nun kendi paketlerindedir.
 
-Bir Studio projesi normal bir planda, normal bir uygulama da bir Studio planında olamaz. [Fiyatlandırma sayfası](/pricing) güncel fiyatları ve her planın neleri içerdiğini gösterir.
+Bir Studio projesi normal bir pakette, normal bir uygulama da bir Studio paketinde olamaz. [Fiyatlandırma sayfası](/pricing) güncel fiyatları ve her paketin neleri içerdiğini gösterir.
 
 **Bir uygulama için ödeyin**
 1. Panelinizin üstündeki uygulama menüsünden uygulamayı seçin.
 2. **Paket**'i açın (WordPress sitesindeki uygulamalar için **Lisans ve eklenti**).
-3. **Neye ödüyorsunuz**, uygulamanın planını ve ondan ne kullandığını gösterir. Bir plan seçin, varsa **Kupon kodu** girip **Uygula**'yı seçin, ardından ödeme sağlayıcısının güvenli sayfasında kartla ödeyin. Her makbuz aynı sayfada **Ödemeler** altındadır. Ödemenizi WhatsApp'ta ekibimizle de ayarlayabilirsiniz.
+3. **Neye ödüyorsunuz**, uygulamanın paketini ve ondan ne kullandığını gösterir. Bir paket seçin, varsa **Kupon kodu** girip **Uygula**'yı seçin, ardından ödeme sağlayıcısının güvenli sayfasında kartla ödeyin. Her makbuz aynı sayfada **Ödemeler** altındadır. Ödemenizi WhatsApp'ta ekibimizle de ayarlayabilirsiniz.
 
 **Yenilemeler ve değişiklikler**
-Bir ödeme, süresini mevcut planın sonuna ekler; erken yenilemek gün kaybettirmez. Bir uygulamanın planı bitmeden 7 gün ve 1 gün önce ve bittiği gün size hatırlatırız; ardından uygulama, plan yenilenene kadar duraklar. Daha yüksek bir plan, mevcut planınızda kalan günler hesaba katılarak hemen başlar; daha düşük bir plan ödenmiş süre bittiğinde başlar.
+Bir ödeme, süresini mevcut paketin sonuna ekler; erken yenilemek gün kaybettirmez. Bir uygulamanın paketi bitmeden 7 gün ve 1 gün önce ve bittiği gün size hatırlatırız; ardından uygulama, paket yenilenene kadar duraklar. Daha yüksek bir paket, mevcut paketinizde kalan günler hesaba katılarak hemen başlar; daha düşük bir paket ödenmiş süre bittiğinde başlar.
 
 **Başka uygulamalar**
 Aynı menüden **Uygulama ekle**'yi seçin. Bir hesapta en fazla 20 uygulama olabilir.
 
-Rehberler: [Planlar, faturalandırma ve kuponlar](/docs/plans-and-billing) ve [Tek hesapta birden fazla uygulama](/docs/several-apps).`,
+Rehberler: [Paketler, faturalandırma ve kuponlar](/docs/plans-and-billing) ve [Tek hesapta birden fazla uygulama](/docs/several-apps).`,
     },
   },
   {

@@ -10,6 +10,7 @@ import { ALL_SOLUTIONS, INTEGRATION_COUNTS } from "@/lib/marketing";
 import { formatMessage, formatNumber, LANGS, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
 import { PageTitleBand, type PageSection, type PageSectionProps } from "./marketing-frame";
+import { SwipeBox } from "./swipe-box";
 
 /**
  * The comparison pages' parts (src/site/compare.tsx: /compare,
@@ -41,13 +42,14 @@ function markWord(lang: Lang, mark: Cell["mark"]): string {
 }
 
 export function Mark({ cell, lang, strong = false }: { cell: Cell; lang: Lang; strong?: boolean }) {
+  if (cell.says && cell.note) return <span className={`block text-[14px] leading-snug break-words ${strong ? "font-semibold text-midnight" : "text-ink-2"}`}>{cell.note[lang]}</span>;
   const look = MARK_LOOK[cell.mark];
   return (
     <span className="flex items-start gap-2">
       <span className={`mt-px flex h-6 w-6 flex-none items-center justify-center rounded-full ${look.tone}`} aria-hidden="true">
         <Icon name={look.icon} size={16} />
       </span>
-      <span className="flex flex-col">
+      <span className="flex min-w-0 flex-col break-words">
         <span className={`text-[14px] ${strong ? "font-bold text-midnight" : cell.mark === "notListed" ? "text-muted" : "font-semibold text-ink-2"}`}>{markWord(lang, cell.mark)}</span>
         {cell.note ? <span className="text-[13px] leading-snug text-ink-4">{cell.note[lang]}</span> : null}
       </span>
@@ -55,49 +57,129 @@ export function Mark({ cell, lang, strong = false }: { cell: Cell; lang: Lang; s
   );
 }
 
+/** A column of a two-column comparison: its name, and whether it's the marked one. */
+export interface PairColumn {
+  id: string;
+  name: string;
+  marked?: boolean;
+}
+
+/**
+ * Two answers to each feature, side by side. 299.9 On a phone the feature is a
+ * line of its own with the two answers under it, each with its column's name:
+ * nothing to scroll to the side. The roles keep it a table for screen readers,
+ * which a grid isn't.
+ */
+export function PairTable({ lang, title, columns, rows }: { lang: Lang; title: string; columns: [PairColumn, PairColumn]; rows: { id: string; label: string; cells: [Cell, Cell] }[] }) {
+  return (
+    <table role="table" className="w-full border-separate border-spacing-0 text-start max-sm:block">
+      <caption className="sr-only">{title}</caption>
+      <thead role="rowgroup" className="max-sm:sr-only">
+        <tr role="row">
+          <th role="columnheader" scope="col" className="w-[34%] border-b border-line-soft pb-3 text-start text-xs font-bold tracking-[0.6px] text-muted uppercase">
+            {COMPARE_TEXT[lang].feature}
+          </th>
+          {columns.map((c) => (
+            <th
+              key={c.id}
+              role="columnheader"
+              scope="col"
+              className={`w-[33%] border-b border-line-soft px-3 pb-3 text-start text-[15px] font-extrabold ${c.marked ? "rounded-t-2xl bg-midnight pt-3 text-white" : "text-midnight"}`}
+            >
+              {c.name}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody role="rowgroup" className="max-sm:block">
+        {rows.map((row) => (
+          <tr
+            key={row.id}
+            role="row"
+            data-compare-row={row.id}
+            className="max-sm:grid max-sm:grid-cols-2 max-sm:gap-2 max-sm:border-b max-sm:border-line-soft max-sm:py-4 max-sm:first:pt-0 max-sm:last:border-b-0 max-sm:last:pb-0"
+          >
+            <th role="rowheader" scope="row" className="text-start align-top text-[15px] font-semibold text-ink-2 max-sm:col-span-2 sm:border-b sm:border-line-soft sm:py-3.5 sm:pe-3">
+              {row.label}
+            </th>
+            {columns.map((c, i) => (
+              <td
+                key={c.id}
+                role="cell"
+                data-compare-answer={c.id}
+                className={`min-w-0 align-top max-sm:rounded-2xl max-sm:border max-sm:border-line max-sm:p-2.5 sm:border-b sm:border-line-soft sm:px-3 sm:py-3.5 ${c.marked ? "bg-ivory" : ""}`}
+              >
+                <span aria-hidden="true" className="mb-1.5 block text-xs font-bold text-muted sm:hidden">
+                  {c.name}
+                </span>
+                <Mark cell={row.cells[i]!} lang={lang} strong={c.marked} />
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+/** 299.9 The features' column stays in view while the others scroll under it. */
+const FEATURE_COLUMN = "text-start md:w-[34%] max-md:sticky max-md:start-0 max-md:z-10 max-md:w-[140px] max-md:max-w-[140px] max-md:min-w-[140px] max-md:border-e max-md:bg-white max-md:break-words max-sm:ps-4";
+const OTHER_COLUMN = "border-b border-line-soft px-3 text-start max-md:min-w-[132px]";
+
 /** One category as a table: the feature, Yallapp's column (marked), then each competitor's. */
 function CategoryTable({ lang, category, columns }: { lang: Lang; category: Category; columns: Competitor[] }) {
   const m = COMPARE_TEXT[lang];
+  const title = category.title[lang];
+  const [only] = columns;
   return (
     <div className="flex flex-col gap-4 rounded-[24px] border border-line bg-white p-4 sm:p-6" data-compare-category={category.id}>
-      <h3 className="m-0 text-[20px] font-extrabold tracking-[-0.3px]">{category.title[lang]}</h3>
-      <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-        <table className="w-full min-w-[640px] border-separate border-spacing-0 text-start">
-          <caption className="sr-only">{category.title[lang]}</caption>
-          <thead>
-            <tr>
-              <th scope="col" className="w-[34%] border-b border-line-soft pb-3 text-start text-xs font-bold tracking-[0.6px] text-muted uppercase">
-                {m.feature}
-              </th>
-              <th scope="col" className="rounded-t-2xl border-b border-line-soft bg-midnight px-3 pt-3 pb-3 text-start text-[15px] font-extrabold text-white">
-                Yallapp
-              </th>
-              {columns.map((c) => (
-                <th key={c.id} scope="col" className="border-b border-line-soft px-3 pb-3 text-start text-[15px] font-bold text-ink-2">
-                  {c.name}
+      <h3 className="m-0 text-[20px] font-extrabold tracking-[-0.3px]">{title}</h3>
+      {columns.length === 1 && only ? (
+        <PairTable
+          lang={lang}
+          title={title}
+          columns={[{ id: "yallapp", name: "Yallapp", marked: true }, { id: only.id, name: only.name }]}
+          rows={category.rows.map((row) => ({ id: row.id, label: row.label[lang], cells: [row.yallapp, cellOf(row, only.id)] }))}
+        />
+      ) : (
+        <SwipeBox hint={m.swipe} label={title}>
+          <table className="w-full min-w-[640px] border-separate border-spacing-0 text-start">
+            <caption className="sr-only">{title}</caption>
+            <thead>
+              <tr>
+                <th scope="col" className={`${FEATURE_COLUMN} border-b border-line-soft pb-3 text-xs font-bold tracking-[0.6px] text-muted uppercase`}>
+                  {m.feature}
                 </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {category.rows.map((row) => (
-              <tr key={row.id} data-compare-row={row.id}>
-                <th scope="row" className="border-b border-line-soft py-3.5 pe-3 text-start align-top text-[15px] font-semibold text-ink-2">
-                  {row.label[lang]}
+                <th scope="col" className={`${OTHER_COLUMN} rounded-t-2xl bg-midnight pt-3 pb-3 text-[15px] font-extrabold text-white`}>
+                  Yallapp
                 </th>
-                <td className="border-b border-line-soft bg-ivory px-3 py-3.5 align-top">
-                  <Mark cell={row.yallapp} lang={lang} strong />
-                </td>
                 {columns.map((c) => (
-                  <td key={c.id} className="border-b border-line-soft px-3 py-3.5 align-top" data-competitor={c.id}>
-                    <Mark cell={cellOf(row, c.id)} lang={lang} />
-                  </td>
+                  <th key={c.id} scope="col" className={`${OTHER_COLUMN} pb-3 text-[15px] font-bold text-ink-2`}>
+                    {c.name}
+                  </th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {category.rows.map((row) => (
+                <tr key={row.id} data-compare-row={row.id}>
+                  <th scope="row" className={`${FEATURE_COLUMN} border-b border-line-soft py-3.5 pe-3 align-top text-[14px] font-semibold text-ink-2 sm:text-[15px]`}>
+                    {row.label[lang]}
+                  </th>
+                  <td className={`${OTHER_COLUMN} bg-ivory py-3.5 align-top`}>
+                    <Mark cell={row.yallapp} lang={lang} strong />
+                  </td>
+                  {columns.map((c) => (
+                    <td key={c.id} className={`${OTHER_COLUMN} py-3.5 align-top`} data-competitor={c.id}>
+                      <Mark cell={cellOf(row, c.id)} lang={lang} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </SwipeBox>
+      )}
     </div>
   );
 }

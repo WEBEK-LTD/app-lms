@@ -3,63 +3,63 @@ import type { DocTranslation } from "../translation-types";
 /** 103R The documentation in Turkish, part 9: Yallapp Studio. */
 export const TR_DOCS_9: Record<string, DocTranslation> = {
   "yallapp-studio": {
-    title: "Yallapp Studio: uygulamanı özgürce tasarla",
-    description: "Yallapp Studio nedir, projeleri normal uygulamalardan nasıl ayrılır, proje oluşturma ya da bir demoyla başlama, Studio düzenleyicisi, teslimat şirketleri, yolcu taşıma ve taksiler, çok öğretmenli akademiler, okullar ve üniversiteler, seyahat şirketleri ve Studio'nun kendi planları.",
-    body: `Yallapp Studio, hesabında öğe öğe tasarladığın projeler için ayrı bir alandır: satırlar, sütunlar, katmanlar, resimler, düğmeler ve tasarladığın kartlarda listeler; açık ve karanlık mod renkleri ve hareketle. Tasarladığın şey Android ve iOS uygulamanda web sayfası olarak değil, yerel olarak çizilir. Studio, kuryeleriyle bir teslimat şirketinin uygulaması gibi yalnızca kendisinin sunduğu proje türlerini de yapar.
+    title: "Yallapp Studio: uygulamanızı özgürce tasarlayın",
+    description: "Yallapp Studio nedir, projeleri normal uygulamalardan nasıl ayrılır, proje oluşturma ya da bir demoyla başlama, Studio düzenleyicisi, teslimat şirketleri, yolcu taşıma ve taksiler, çok öğretmenli akademiler, okullar ve üniversiteler, seyahat şirketleri ve Studio'nun kendi paketleri.",
+    body: `Yallapp Studio, hesabınızda öğe öğe tasarladığınız projeler için ayrı bir alandır: satırlar, sütunlar, katmanlar, resimler, düğmeler ve tasarladığınız kartlarda listeler; açık ve karanlık mod renkleri ve hareketle. Tasarladığınız şey Android ve iOS uygulamanızda web sayfası olarak değil, yerel olarak çizilir. Studio, kuryeleriyle bir teslimat şirketinin uygulaması gibi yalnızca kendisinin sunduğu proje türlerini de yapar.
 
-Panelinin menüsündeki **Yallapp Studio** ile aç. İlk sayfası **Studio'daki projeleriniz**, Studio projelerini normal uygulamalarından ayrı olarak listeler.
+Panelinizin menüsündeki **Yallapp Studio** ile açın. İlk sayfası **Studio'daki projeleriniz**, Studio projelerinizi normal uygulamalarınızdan ayrı olarak listeler.
 
 ## Normal uygulamalar ve Studio projeleri
 
 - **Sayfalar**: normal uygulamalar blokları ve hazır tasarımlarıyla sayfa düzenleyicisini kullanır. Studio projeleri, her öğenin her yere konabildiği Studio düzenleyicisini kullanır.
-- **Uygulama türleri**: Studio, Yallapp'ın yaptığı her uygulama türünü ve teslimat şirketleri gibi yalnızca Studio'nun sunduğu proje türlerini yapar. Mağaza türleri giyim, çocuk giyim, kozmetik, oyuncak, ev dekorasyonu, örgü ve el yapımı, mobilya, elektronik, cep telefonu ya da bilgisayar ve oyun mağazası yapar; her birinin dört görünümü vardır ([Studio'nun demoları](/docs/studio-templates) sayfasına bakın).
-- **Planlar**: ayrıdırlar. Normal bir uygulama normal bir planla (Starter, Growth, Pro ya da Business), bir Studio projesi ise Studio'nun kendi planlarından biriyle ödenir.
-- **Hesabında**: normal uygulamaların panelde kalır; Studio projelerin Studio'dadır, her birinin kendi paneliyle.
+- **Uygulama türleri**: Studio, Yallapp'in yaptığı her uygulama türünü ve teslimat şirketleri gibi yalnızca Studio'nun sunduğu proje türlerini yapar. Mağaza türleri giyim, çocuk giyim, kozmetik, oyuncak, ev dekorasyonu, örgü ve el yapımı, mobilya, elektronik, cep telefonu ya da bilgisayar ve oyun mağazası yapar; her birinin dört görünümü vardır ([Studio'nun demoları](/docs/studio-templates) sayfasına bakın).
+- **Paketler**: ayrıdır. Normal bir uygulama normal bir paketle (Starter, Growth, Pro ya da Business), bir Studio projesi ise Studio'nun kendi paketlerinden biriyle ödenir.
+- **Hesabınızda**: normal uygulamalarınız panelde kalır; Studio projeleriniz Studio'dadır, her birinin kendi paneliyle.
 
-Derleme, kurulum adımları ve uygulama mağazalarında yayınlama ikisinde de aynı şekilde işler.
+Derleme, kurulum adımları ve uygulama mağazalarında yayınlama ikisinde de aynı şekilde işler. Hangisini seçeceğinizden emin değil misiniz? [Yallapp normal uygulama mı, Yallapp Studio mu?](/compare/regular-vs-studio) sayfasına bakın.
 
 ## Proje oluşturma
 
-**Yeni proje**'yi seç. Üç adımdır:
+**Yeni proje**'yi seçin. Üç adımdır:
 
-1. **Proje türü**: projenin ne olduğu. Önce **Yalnızca Studio projeleri**, ardından her uygulama türü gelir.
+1. **Proje türü**: projenizin ne olduğu. Önce **Yalnızca Studio projeleri**, ardından her uygulama türü gelir.
 2. **İçerik kaynağı**: içeriğin nereden geldiği, aynı türdeki normal bir uygulamada olduğu gibi. Teslimat şirketlerinin web sitesi yoktur: gönderileri, kuryeleri ve fiyatları projenin panelinden ayarlanır.
-3. **Başlangıç**: proje türün için yapılmış bir şablon, örneğin demosunun iki Signature görünümü, ya da boş bir sayfa ve projenin adı.
+3. **Başlangıç**: proje türünüz için yapılmış bir şablon, örneğin demosunun iki Signature görünümü, ya da boş bir sayfa ve projenizin adı.
 
-Projenin paneli, kendi türündeki normal bir uygulamayla aynı sayfalarla açılır. Bir plan seçmeden önce tasarlayıp deneyebilirsin. Yayınlamak için Studio planlarından biri gerekir.
+Projenin paneli, kendi türündeki normal bir uygulamayla aynı sayfalarla açılır. Bir paket seçmeden önce tasarlayıp deneyebilirsiniz. Yayınlamak için Studio paketlerinden biri gerekir.
 
-Tüm sayfaları, fotoğrafları ve kayıtlarıyla Studio'nun hazır uygulama şablonlarından herhangi biriyle de başlayabilir, Studio'nun 21 demosunu önce canlı deneyebilirsin: [Hazır bölümler, şablonlar ve Studio'nun demoları](/docs/studio-templates) sayfasına bak.
+Tüm sayfaları, fotoğrafları ve kayıtlarıyla Studio'nun hazır uygulama şablonlarından herhangi biriyle de başlayabilir, Studio'nun 21 demosunu önce canlı deneyebilirsiniz: [Hazır bölümler, şablonlar ve Studio'nun demoları](/docs/studio-templates) sayfasına bakın.
 
-Bir mağaza, Studio'nun çiçekçisi Leqaa'dan da başlayabilir; hediye ödemesi, teslimat günleri ve saatleri, kart mesajları ve flaş indirimleriyle. Bunları her mağaza uygulaması kullanabilir: [Teslimat günleri, hediyeler ve flaş indirimler](/docs/delivery-and-offers) sayfasına bak. Hikâyesi, **Çiçekçi uygulaması**, [Yallapp Studio](/yallapp-studio) sayfasındaki hikâyeler arasında.
+Bir mağaza, Studio'nun çiçekçisi Leqaa'dan da başlayabilir; hediye ödemesi, teslimat günleri ve saatleri, kart mesajları ve flaş indirimleriyle. Bunları her mağaza uygulaması kullanabilir: [Teslimat günleri, hediyeler ve flaş indirimler](/docs/delivery-and-offers) sayfasına bakın. Hikâyesi, **Çiçekçi uygulaması**, [Yallapp Studio](/yallapp-studio) sayfasındaki hikâyeler arasındadır.
 
 ## Studio düzenleyicisi
 
-**Düzenleyiciyi açın**'ı seç. Sayfa ortadaki telefonun içindedir; bir yanda **Öğeler**, **Hazır bölümler**, **Şablonlar** ve **Sayfa katmanları**, öbür yanda seçilen öğenin ayarları vardır.
+**Düzenleyiciyi açın**'ı seçin. Sayfa ortadaki telefonun içindedir; bir yanda **Öğeler**, **Hazır bölümler**, **Şablonlar** ve **Sayfa katmanları**, öbür yanda seçilen öğenin ayarları vardır.
 
-- **Öğeler**: sayfayı düzenlemek için Satır, Sütun, Katmanlar, Izgara, Kaydırıcı ve Boşluk; Metin, Resim, Düğme, Simge ve Ayırıcı; ürünlerin, kursların, hizmetlerin ya da diğer kayıtların için, tasarladığın bir kartta Liste; Kategoriler, Video, Form, Harita, Puanlar ve Arama; ve **Premium** grubu: kaydırıcılar, hikâyeler, kayan şeritler, video ve derinlikli vitrinler, galeriler, yorumlar, planlar, rakamlar, ilerleme, zaman çizelgeleri, bento ızgaralar, cam kartlar ve çizilmiş haritaların görünümleri. Herhangi bir öğeyi sürükle ve istediğin yere bırak.
+- **Öğeler**: sayfayı düzenlemek için Satır, Sütun, Katmanlar, Izgara, Kaydırıcı ve Boşluk; Metin, Resim, Düğme, Simge ve Ayırıcı; ürünleriniz, kurslarınız, hizmetleriniz ya da diğer kayıtlarınız için, tasarladığınız bir kartta Liste; Kategoriler, Video, Form, Harita, Puanlar ve Arama; ve **Premium** grubu: kaydırıcılar, hikâyeler, kayan şeritler, video ve derinlikli vitrinler, galeriler, yorumlar, planlar, rakamlar, ilerleme, zaman çizelgeleri, bento ızgaralar, cam kartlar ve çizilmiş haritaların görünümleri. Herhangi bir öğeyi sürükleyin ve istediğiniz yere bırakın.
 - **Boyut ve yer**: her öğe alanı doldurabilir (**Fill**), içeriğine göre olabilir (**İçeriğe göre**) ya da **Sabit** bir boyut alabilir; iç boşluk, dış boşluk ve aradaki boşlukla.
 - **Renkler**: bir arka plan, bir geçiş ya da arkasında bir resim ve bir metin rengi; her birinin **Koyu modda** kendi rengiyle. Yazı tipleri, köşeler, gölgeler ve kenarlıklar da.
 - **Hareket**: **Göründüğünde** (belirme, kayma ya da büyüme; kişi sayfayı kaydırıp öğeye ulaştığında), **Dokunulurken** (küçülme ya da sekme) ve **Sürekli** (nabız, süzülme ya da sallanma) ne olacağı. Hareketi azaltmaya ayarlı telefonlar onu sabit gösterir.
-- **Müşteri dokununca**: uygulamanın bir ekranını, bir sayfayı, bir web adresini ya da tek bir kaydı aç.
+- **Müşteri dokununca**: uygulamanın bir ekranını, bir sayfayı, bir web adresini ya da tek bir kaydı açın.
 - **Göründüğü yer**: Android, iOS ya da ikisi; **Kim görür**: herkes, giriş yapanlar ya da giriş yapmayanlar.
 
-Sayfayı küçük bir telefonda, büyük bir telefonda ve bir tablette, açık ve karanlık modda kontrol et. **Geri al** ve **Yinele** geri ve ileri gider, sayfa sen çalışırken kaydedilir. **Telefonda önizle** onu telefonunda denemeni sağlar; **Yayınla** onu uygulamana gönderir, uygulama bir sonraki açılışta gösterir. **Sayfayı kendi şablonum olarak kaydet** onu diğer sayfaların için **Şablonlarım**'da tutar.
+Sayfayı küçük bir telefonda, büyük bir telefonda ve bir tablette, açık ve karanlık modda kontrol edin. **Geri al** ve **Yinele** geri ve ileri gider, sayfa siz çalışırken kaydedilir. **Telefonda önizle** onu telefonunuzda denemenizi sağlar; **Yayınla** onu uygulamanıza gönderir, uygulama bir sonraki açılışta gösterir. **Sayfayı kendi şablonum olarak kaydet** onu diğer sayfalarınız için **Şablonlarım**'da tutar.
 
 Her öğe ve ayarları [Studio düzenleyicisi: tüm öğeler](/docs/studio-elements) sayfasında, Studio demolarının yapıldığı premium öğeler, premium üst bilgiler ve premium görünümlü uygulama ekranlarıyla birlikte [Studio'nun premium öğeleri](/docs/studio-premium-elements) sayfasındadır. Akademinin kurs ekranlarının (kurs kartı, kurs sayfası, ders ve Kurslarım) premium görünümleri de aynı sayfadadır.
 
 ## Teslimat şirketleri
 
-Bir teslimat şirketinin projesi yalnızca Studio'da yapılır. Müşteriler alış ve teslim yeriyle bir paket gönderir, yazarken fiyatı görür, nakit ya da kendi ödeme hesabın üzerinden kartla öder ve paketi aşama aşama ya da canlı haritada takip eder. Kuryelerin, işleriyle birlikte adına yapılmış kendi uygulamalarında ya da Yallapp'ın kurye uygulaması Yallapp Courier'da çalışır: bunu **Teslimat ayarları**'nda, **Kuryeleriniz nerede çalışır** altında seçersin. Müşteri uygulaman kurye ekranlarını hiç göstermez. Yolculuk ve taksi şirketlerinin sürücüleri için de aynısı geçerli. Kuryelerin kendi uygulamasıyla **Derlemeler ve indirmeler** ve kurulum iki uygulamayı da gösterir; her birinin kendi derlemeleri, mağaza sayfası ve inceleyiciler için notları vardır. [Kuryeleriniz için Yallapp Courier](/docs/yallapp-courier) sayfasına bak.
+Bir teslimat şirketinin projesi yalnızca Studio'da yapılır. Müşteriler alış ve teslim yeriyle bir paket gönderir, yazarken fiyatı görür, nakit ya da kendi ödeme hesabınız üzerinden kartla öder ve paketi aşama aşama ya da canlı haritada takip eder. Kuryeleriniz, işleriyle birlikte sizin adınıza yapılmış kendi uygulamalarında ya da Yallapp'in kurye uygulaması Yallapp Courier'da çalışır: bunu **Teslimat ayarları**'nda, **Kuryeleriniz nerede çalışır** altında seçersiniz. Müşteri uygulamanız kurye ekranlarını hiç göstermez. Yolculuk ve taksi şirketlerinin sürücüleri için de aynısı geçerlidir. Kuryelerin kendi uygulamasıyla **Derlemeler ve indirmeler** ve kurulum iki uygulamayı da gösterir; her birinin kendi derlemeleri, mağaza sayfası ve inceleyiciler için notları vardır. [Kuryeleriniz için Yallapp Courier](/docs/yallapp-courier) sayfasına bakın.
 
-Projenin panelinde fiyatlarını ve müşterilerin nasıl ödeyeceğini **Teslimat ayarları**'nda belirle, kuryelerini **Kuryeler**'e ekle ve her gönderiyi **Gönderiler**'de takip et.
+Projenin panelinde fiyatlarınızı ve müşterilerin nasıl ödeyeceğini **Teslimat ayarları**'nda belirleyin, kuryelerinizi **Kuryeler**'e ekleyin ve her gönderiyi **Gönderiler**'de takip edin.
 
 ## Yolcu taşıma ve taksiler
 
-Yolcular gidecekleri yeri konumlarından, bir harita bağlantısından ya da haritadan, şimdi ya da daha sonrası için seçer, ücretiyle bir araç türü seçer ve araç ve bir kodla kendilerine gelen sürücüyü takip eder; yolculuğu paylaşabilir ve bir acil durum düğmesi kullanabilirler. Canlı taksi projesi çevredeki taksileri tam ekran haritada gösterir. Sürücüler adına yapılmış kendi uygulamalarında çevrimiçi olur, her seferinde bir teklif alır, her yolculuğun aşamalarını izler, nakdi tahsil eder ve kazançlarını görür. Panelde araç türlerini, ücretleri ve bölgeleri belirle, sürücüleri ve belgelerini onayla, yolculukları ve hesap dökümlerini takip et.
+Yolcular gidecekleri yeri konumlarından, bir harita bağlantısından ya da haritadan, şimdi ya da daha sonrası için seçer, ücretiyle bir araç türü seçer ve araç ve bir kodla kendilerine gelen sürücüyü takip eder; yolculuğu paylaşabilir ve bir acil durum düğmesi kullanabilirler. Canlı taksi projesi çevredeki taksileri tam ekran haritada gösterir. Sürücüler, sizin adınıza yapılmış kendi uygulamalarında çevrimiçi olur, her seferinde bir teklif alır, her yolculuğun aşamalarını izler, nakdi tahsil eder ve kazançlarını görür. Panelde araç türlerini, ücretleri ve bölgeleri belirleyin, sürücüleri ve belgelerini onaylayın, yolculukları ve hesap dökümlerini takip edin.
 
 ## Çok öğretmenli akademiler
 
-Kursları birkaç öğretmenden gelen bir akademi. Öğretmenlerin uygulamada profilleri, kursları ve dersleri için kendi sekmeleri vardır; gönderdikleri bir kurs sen inceledikten sonra yayımlanır ya da notunla geri gönderilir. Öğrenciler öğretmenleri bulur, takip eder, puanlar ve öğretmenlik için başvurabilir. Her öğretmenin payını sen belirlersin ve istediğin dönem için hesap dökümlerini görürsün. Birkaç kurs birlikte bir paket olarak satılabilir.
+Kursları birkaç öğretmenden gelen bir akademi. Öğretmenlerin uygulamada profilleri, kursları ve dersleri için kendi sekmeleri vardır; gönderdikleri bir kurs siz inceledikten sonra yayımlanır ya da notunuzla geri gönderilir. Öğrenciler öğretmenleri bulur, takip eder, puanlar ve öğretmenlik için başvurabilir. Her öğretmenin payını siz belirlersiniz ve istediğiniz dönem için hesap dökümlerini görürsünüz. Birkaç kurs birlikte bir paket olarak satılabilir.
 
 ## Okullar ve üniversiteler
 
@@ -67,13 +67,13 @@ Kursları birkaç öğretmenden gelen bir akademi. Öğretmenlerin uygulamada pr
 
 ## Seyahat şirketleri
 
-Bir seyahat şirketinin uygulaması otellerini, sabit koltuklu uçuşlarını ya da ikisini tek bir seyahat olarak satar. Otelleri odaları, fiyat seçenekleri ve fiyatlarıyla, uçuşları da paketleri ve koltuk haritalarıyla eklersin; yolcular rezervasyon yapar, kendi ödeme sayfanda ya da otelde öder ve seyahatlerini ve biniş kartlarını uygulamada tutar. [Seyahat: oteller ve uçuşlar](/docs/travel) sayfasına bak.
+Bir seyahat şirketinin uygulaması otellerini, sabit koltuklu uçuşlarını ya da ikisini tek bir seyahat olarak satar. Otelleri odaları, fiyat seçenekleri ve fiyatlarıyla, uçuşları da paketleri ve koltuk haritalarıyla eklersiniz; yolcular rezervasyon yapar, kendi ödeme sayfanızda ya da otelde öder ve seyahatlerini ve biniş kartlarını uygulamada tutar. [Seyahat: oteller ve uçuşlar](/docs/travel) sayfasına bakın.
 
-## Studio planları
+## Studio paketleri
 
-Her Studio planında Studio düzenleyicisi, anlık bildirimler, kendi ödeme hesabın üzerinden kartla ödeme, çevrimdışı indirme, otomatik yeniden derleme, sohbet, sadakat puanları ve uygulama mağazaları üzerinden satılan kurslar ve üyelikler vardır. iOS uygulaması, senin için yayınlama, teslimat ve kuryeler, kuryeler için ikinci bir uygulama, seyahat, hareket, şablonlar ve bir projedeki Studio sayfası sayısı plan plan seçilir.
+Her Studio paketinde Studio düzenleyicisi, anlık bildirimler, kendi ödeme hesabınız üzerinden kartla ödeme, çevrimdışı indirme, otomatik yeniden derleme, sohbet, sadakat puanları ve uygulama mağazaları üzerinden satılan kurslar ve üyelikler vardır. Her Studio paketinde uygulamanızı sizin için biz yayımlarız. iOS uygulaması, yalnızca Studio'nun sunduğu proje türleri (teslimat, yolcu taşıma, okul, seyahat ve otomobil galerisi gibi), kuryeler için ikinci bir uygulama, hareket, şablonlar ve bir projedeki Studio sayfası sayısı paketten pakete değişir.
 
-Studio planlarını [fiyatlar sayfasında](/pricing) ve [Yallapp Studio](/yallapp-studio)'da gör. **Talep üzerine** yazıyorsa WhatsApp'tan bize yaz, projene uyan planı önerelim.
+Studio paketlerini [fiyatlar sayfasında](/pricing) ve [Yallapp Studio](/yallapp-studio) sayfasında görün. **Talep üzerine** yazıyorsa bize WhatsApp'tan yazın, projenize uyan paketi önerelim.
 
 > [Studio demosu](/demo/studio), uygulamanın kendisinin çizdiği gerçek Studio projelerinden ekranlar gösterir.
 `,
@@ -110,7 +110,7 @@ Kurye, Yallapp Courier hesabını uygulamada **Hesap**'tan siler. Kurye listeniz
   "multi-vendor": {
     title: "Çok satıcılı uygulamanızı yönetin",
     description: "Birçok restoran, süpermarket ve dükkân için tek bir teslimat uygulaması kurun: katılım, her işletmenin paneli, teslimat, ödemeler, kampanyalar, şikâyetler ve dökümler.",
-    body: `Çok satıcılı bir uygulama, birçok restoranı, süpermarketi ve dükkânı sizin adınızla tek bir teslimat uygulamasında toplar. Müşteriler her işletmeden sipariş verir, her işletme siparişlerini kendi panelinde alır ve bunları sizin kuryeleriniz ya da işletmenin kendi kuryeleri teslim eder. Bu bir [Yallapp Studio](/docs/yallapp-studio) projesidir ve Studio'nun kendi planlarındadır.
+    body: `Çok satıcılı bir uygulama, birçok restoranı, süpermarketi ve dükkânı sizin adınızla tek bir teslimat uygulamasında toplar. Müşteriler her işletmeden sipariş verir, her işletme siparişlerini kendi panelinde alır ve bunları sizin kuryeleriniz ya da işletmenin kendi kuryeleri teslim eder. Bu bir [Yallapp Studio](/docs/yallapp-studio) projesidir ve Studio'nun kendi paketlerindedir.
 
 ## Projeyi oluşturma
 

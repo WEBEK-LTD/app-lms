@@ -12,16 +12,16 @@ export const TR_DOCS_8: Record<string, DocTranslation> = {
 Bağlantılar şöyle gruplanır. Yalnızca uygulamanızın kullandıklarını görürsünüz.
 
 - **Web sitesi ve içerik**: **Web sitesi veya platform**, WordPress sitenizdir ve üzerindeki Yallapp eklentisi, Shopify mağazanız veya başka bir platform ya da kendi API'nizdir. Uygulamanızın web sitesi yoksa, içeriğinizin panelde yönetildiğini ve bağlanacak bir şey olmadığını söyler.
-- **Kartla ödeme**: **Ödeme sağlayıcısı**, kartla ödeme alan uygulamalar için. Ödemelerin Yallapp üzerinden mi yoksa kendi iyzico, Kashier, Fawaterk, Stripe veya PayPal hesabınız üzerinden mi geçtiğini ve anahtarlarınızın canlı mı test anahtarı mı olduğunu gösterir. Bkz. [Kartla ödemeler](/docs/card-payments).
+- **Kartla ödeme**: **Ödeme sağlayıcısı**, kartla ödeme alan uygulamalar için. Hangi hesabınızın bağlı olduğunu (iyzico, Kashier, Fawaterk, Stripe veya PayPal) ve anahtarlarınızın canlı mı test anahtarı mı olduğunu gösterir. Bkz. [Kartla ödemeler](/docs/card-payments).
 - **Giriş kodları**: **WhatsApp kodları** ve **E-posta kodları**, uygulamanızın giriş kodlarını Yallapp gönderiyorsa. Kodların Yallapp'in numarasından ve e-posta adresinden mi, yoksa kendi WhatsApp numaranızdan ve e-posta sunucunuzdan mı gittiğini gösterir. Bkz. [Uygulama kullanıcıları ve giriş](/docs/app-users).
-- **Bildirimler**: **Firebase bildirimleri**, yani Firebase anahtarınız (bkz. [Firebase ile anlık bildirimler](/docs/push-notifications)) ve Huawei Push Kit'i eklediyseniz **Huawei bildirimleri**.
+- **Bildirimler**: **Firebase bildirimleri**, Yallapp'in kurduğu ya da kendi Firebase anahtarınızla çalışan (bkz. [Firebase ile anlık bildirimler](/docs/push-notifications)) ve Huawei Push Kit'i eklediyseniz **Huawei bildirimleri**.
 - **Mağazalar**: **Google Play** ve **App Store**; anahtarlarını kaydettiyseniz **Samsung Galaxy Store**, **Huawei AppGallery** ve **Xiaomi GetApps**.
 
 ## Her durum ne anlama gelir
 
 - **Bağlı**: kurulmuş ve test edildiyse son testi çalışmış. Kart neye bağlı olduğunu söyler; örneğin sitenizdeki Yallapp eklentisinin en son ne zaman bağlandığını.
 - **İlgilenmeniz gerekiyor**: son testi başarısız oldu ya da kendi WhatsApp numaranız veya e-posta sunucunuz bir kod gönderemedi. Kendi numaranız ya da sunucunuz hata verdiğinde kodları onun yerine Yallapp gönderir ve kart bunun ne zaman olduğunu söyler.
-- **Kurulmadı**: henüz bir şey kaydedilmedi. Ödeme anahtarları olmadan uygulamanız fiyatları Öde düğmesi olmadan gösterir. Firebase anahtarı olmadan uygulamanızın kullanıcılarına bildirim gitmez. Mağaza anahtarı olmadan uygulamayı kendiniz yüklersiniz ya da biz sizin için yükleriz.
+- **Kurulmadı**: henüz bir şey kaydedilmedi. Ödeme anahtarları, banka havalesi ya da kendi yönteminiz olmadan uygulamanız fiyatları Öde düğmesi olmadan gösterir. Kendi Firebase anahtarınız ya da Yallapp'in kurduğu bildirimler olmadan uygulamanızın kullanıcılarına bildirim gitmez. Mağaza anahtarı olmadan uygulamayı kendiniz yüklersiniz ya da biz sizin için yükleriz.
 - **Bekleniyor**: ekibimiz WordPress'i sizin için hâlâ kuruyor ya da siteniz kayıtlı ama Yallapp eklentisi orada henüz etkin değil.
 
 ## Bir bağlantıyı test edin
@@ -154,7 +154,7 @@ Bu madde her zaman **Hazır**'dır. Kullanıcılar hesaplarını uygulamada, **H
 
 ## iPhone'da fiyat yok
 
-Bu madde, paketiniz iPhone uygulamasını içerdiğinde görünür ve her zaman **Hazır**'dır: iPhone uygulaması, uygulama türünüz için Apple'ın kuralına uyacak şekilde yapılmıştır. Bir akademide iPhone uygulaması ücretli kurslar için hiçbir zaman satın alma düğmesi göstermez; ücretsiz kayıt iki telefonda da çalışır ve Android uygulamanız ödeme sayfanızı her zamanki gibi açar. Mağazalar, etkinlikler ve bağışlar kendi kurallarına uyar; madde bunu açıkça yazar. Fiyatları ve satın alma bağlantılarını App Store açıklamanızdan ve ekran görüntülerinizden de uzak tutun.
+Bu madde, paketiniz iPhone uygulamasını içerdiğinde görünür ve her zaman **Hazır**'dır: iPhone uygulaması, uygulama türünüz için Apple'ın kuralına uyacak şekilde yapılmıştır. Bir akademide iPhone uygulaması ücretli kursları yalnızca [uygulama içi satın almayla](/docs/in-app-purchases) satar; o olmadan satın alma düğmesi göstermez, Android uygulamanız ise ödeme sayfanızı her zamanki gibi açar. Ücretsiz kayıt iki telefonda da çalışır. Mağazalar, etkinlikler ve bağışlar kendi kurallarına uyar; madde bunu açıkça yazar. Fiyatları ve satın alma bağlantılarını App Store açıklamanızdan ve ekran görüntülerinizden de uzak tutun.
 
 ## Mağaza sayfası
 
@@ -390,7 +390,7 @@ Her ekran yalnızca uygulamanızda varsa ve rolünüz izin veriyorsa görünür.
 
 ## Prime
 
-**Prime**, Studio planlarından birindeki her uygulamayla gelir: satın alınacak ya da açılacak bir şey yoktur. Normal bir plandaki uygulama Prime'ın ne olduğunu web sitesine bir bağlantıyla görür.
+**Prime**, Studio paketlerinden birindeki her uygulamayla gelir: satın alınacak ya da açılacak bir şey yoktur. Normal bir paketteki uygulama Prime'ın ne olduğunu web sitesine bir bağlantıyla görür.
 
 - **Bugün** günün şu ana kadarını geçen haftanın aynı günüyle karşılaştırır.
 - **Analizler**: bu hafta ya da bu ay, bir öncekine karşı: satışlar, siparişler, her gün, haftanın günlerine göre yoğun saatler, geri gelen müşteriler, ortalama sipariş ve en çok satan beş ürün.
@@ -400,7 +400,7 @@ Her ekran yalnızca uygulamanızda varsa ve rolünüz izin veriyorsa görünür.
 
 ## VIP: hesap yöneticiniz
 
-Uygulamalarınızdan birinin planı bir hesap yöneticisiyle geliyorsa (Business planı ve içerdiğinde Studio'nun Business planı), Yallapp Business Yallapp'teki **hesap yöneticinizi** gösterir: fotoğrafı, WhatsApp'ı, telefonu ve görüşme kabul ettiği gün ve saatler; mesajlarınız önce yanıtlanır. **Görüşme ayarla** önümüzdeki beş iş günündeki boş zamanlarını yarım saatlik aralıklarla sunar. Hesap yöneticiniz görüşmeyi onaylar ve gerekirse saatini değiştirebilir.
+Uygulamalarınızdan birinin paketi bir hesap yöneticisiyle geliyorsa (Business paketi ve içerdiğinde Studio'nun Business paketi), Yallapp Business Yallapp'teki **hesap yöneticinizi** gösterir: fotoğrafı, WhatsApp'ı, telefonu ve görüşme kabul ettiği gün ve saatler; mesajlarınız önce yanıtlanır. **Görüşme ayarla** önümüzdeki beş iş günündeki boş zamanlarını yarım saatlik aralıklarla sunar. Hesap yöneticiniz görüşmeyi onaylar ve gerekirse saatini değiştirebilir.
 
 ## Telefonunuzdaki bildirimler
 

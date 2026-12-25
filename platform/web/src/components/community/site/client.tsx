@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } fro
 import { useSiteDark } from "@/components/theme-switch";
 import { THEME_KEY } from "@/components/theme-script";
 import { setDocumentLang } from "@/components/html-shell";
-import { CM_LANG_COOKIE, CM_LANG_INFO, CM_LANGS, type CmLang } from "./words";
+import { CM_LANG_COOKIE, CM_LANG_INFO, CM_LANGS, linkLang, type CmLang } from "./words";
 
 /** The page's <html lang/dir> follows the Community's language while it is open. */
 export function CmDocumentLang({ lang }: { lang: CmLang }) {
@@ -13,6 +13,11 @@ export function CmDocumentLang({ lang }: { lang: CmLang }) {
     setDocumentLang(lang);
     return () => setDocumentLang(null);
   }, [lang]);
+  // 299.9 The language of the link they came by stays for the visit (a session cookie), unless they picked one before.
+  useEffect(() => {
+    const linked = linkLang(window.location.search);
+    if (linked && !document.cookie.split("; ").some((c) => c.startsWith(`${CM_LANG_COOKIE}=`))) document.cookie = `${CM_LANG_COOKIE}=${linked}; path=/; samesite=lax`;
+  }, []);
   return null;
 }
 

@@ -22,6 +22,12 @@ export function isCmLang(value: unknown): value is CmLang {
   return typeof value === "string" && (CM_LANGS as readonly string[]).includes(value);
 }
 
+/** 299.9 The language the link followed asks for (`?lang=ar`: yallapp.com.tr's pages send their own), or null. */
+export function linkLang(address: string | null): CmLang | null {
+  const asked = new URLSearchParams(address?.split("?")[1]).get("lang");
+  return isCmLang(asked) ? asked : null;
+}
+
 const en = {
   tagline: "The app makers' community",
   searchPlaceholder: "Search questions, tutorials or members…",
