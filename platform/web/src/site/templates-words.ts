@@ -15,6 +15,7 @@ import type { Lang } from "@/i18n";
 const KEYS = {
   studioMarket: [
     "free",
+    "newTag",
     "rank",
     "viewTemplate",
     "applies",
@@ -51,6 +52,7 @@ const KEYS = {
     "knowRefund",
     "knowFree",
     "knowKeep",
+    "knowMade",
     "knowReview",
   ],
   marketDiscounts: ["flashPill", "salePill", "wasPrice", "endsIn", "endsInDays", "saleEnded"],
@@ -76,9 +78,10 @@ void keysExist;
 const AR: MarketWords = {
   studioMarket: {
     free: "مجاني",
+    newTag: "جديد",
     rank: "#{rank}",
     viewTemplate: "عرض القالب",
-    applies: "{count, plural, =0 {جديد} one {تطبيق واحد} two {تطبيقان} few {{count} تطبيقات} other {{count} تطبيقًا}}",
+    applies: "{count, plural, one {تطبيق واحد} two {تطبيقان} few {{count} تطبيقات} other {{count} تطبيقًا}}",
     fromPrice: "ابتداءً من {price} شهريًا",
     oncePrice: "{price} مرة واحدة",
     perMonth: "{price} شهريًا",
@@ -112,6 +115,7 @@ const AR: MarketWords = {
     knowRefund: "لا تُسترد المبالغ المدفوعة: فهو محتوى رقمي يُطبَّق فورًا.",
     knowFree: "مجاني: لا ينتهي، وتصلك كل تحديثات المصمم.",
     knowKeep: "يُحفظ تصميم تطبيقك الحالي: يمكنك العودة إليه في أي وقت من صفحة قوالبك في لوحة التحكم.",
+    knowMade: "صممه فريقنا.",
     knowReview: "راجعه فريقنا قبل نشره.",
   },
   marketDiscounts: {

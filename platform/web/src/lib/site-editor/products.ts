@@ -76,7 +76,14 @@ const DEMOS = "The demo apps, what to try in each, their screens and whether the
 const DESIGNER = "Each designer's page shows their own profile, templates and ratings (Studio Market, Admin › Designers); the editor shows the first designer with a published template.";
 
 /** The fields of a section with the demo apps (src/site/demo.tsx `DemoAppSection`). */
-const DEMO_APP_FIELDS = [line("whatToTry", "Above what to try", 80), line("download", "Download button", 60), line("scan", "Under the download", 200), line("comingSoon", "When it can't be downloaded yet", 60), line("onItsWay", "Beside it", 160)];
+const DEMO_APP_FIELDS = [
+  line("whatToTry", "Above what to try", 80),
+  line("download", "Download button", 60),
+  line("scan", "Under the download, beside the QR code", 200),
+  line("install", "Under the download on a phone (no QR code there)", 200),
+  line("comingSoon", "When it can't be downloaded yet", 60),
+  line("onItsWay", "Beside it", 160),
+];
 const SIGN_IN_FIELDS = [line("title", "Title"), text("text", "Text"), text("shared", "About the shared demo", 300)];
 
 export const PRODUCT_WIDGETS: readonly WidgetInfo[] = [
@@ -147,12 +154,21 @@ export const PRODUCT_WIDGETS: readonly WidgetInfo[] = [
   titleBand("demo", "demoTitle", "The phone beside the title is a real screen of a demo app."),
   section("demo", "demoSignIn", "Signing in", "login", SIGN_IN_FIELDS, "The demo number and code come from the site; after a download that isn't there, a note shows above them."),
   section("demo", "demoApps", "Demo apps", "smartphone", DEMO_APP_FIELDS, DEMOS),
-  section("demo", "demoIphone", "On an iPhone", "phone_iphone", [line("title", "Title"), text("text", "Text"), line("button", "Button", 60)], "The WhatsApp number comes from Admin › Settings."),
+  // 299.11 On both demo pages.
+  section("demo", "demoIphone", "On an iPhone", "phone_iphone", [line("title", "Title"), text("text", "Text"), line("button", "Button", 60)], "The WhatsApp number comes from Admin › Settings.", { pages: ["demo", "demo-studio"] }),
 
   // Studio demo (src/site/demo-sections.tsx).
   titleBand("demo-studio", "demoStudioTitle", "The phone beside the title is a real screen of a Studio demo."),
+  section("demo-studio", "demoStudioList", "List of the apps", "apps", [line("title", "Title"), line("text", "Text", 200)], "Studio's demo apps, each leading to its own part of the page."),
   section("demo-studio", "demoStudioSignIn", "Signing in", "login", SIGN_IN_FIELDS, "The demo number and code come from the site; after a download that isn't there, a note shows above them."),
-  section("demo-studio", "demoStudioApps", "Studio's demo apps", "smartphone", DEMO_APP_FIELDS, `${DEMOS} Each Studio demo shows its two looks, by day and by night.`),
+  section(
+    "demo-studio",
+    "demoStudioApps",
+    "Studio's demo apps",
+    "smartphone",
+    [...DEMO_APP_FIELDS, line("looks", "Button that opens an app's other looks", 60, "{count} is how many pictures it opens."), line("story", "Link to an app's story", 60)],
+    `${DEMOS} The looks are each demo's own, by day and by night; the link to a story shows on the apps that have one, and the one for an iPhone when the page has “On an iPhone”.`,
+  ),
   section("demo-studio", "demoStudioEditor", "The editor", "dashboard_customize", [line("title", "Title"), text("text", "Text")], "The pictures are real screens of Studio."),
   section(
     "demo-studio",
@@ -216,7 +232,7 @@ export const PRODUCT_SECTIONS: Record<ProductPage, readonly string[]> = {
   "yallapp-courier": ["courierHero", "courierJourney", "courierFeatures", "courierShots", "courierHelp", "homeContact"],
   "yallapp-community": ["communityHero", "communityInside", "communityLooks", "homeContact"],
   demo: ["demoTitle", "demoSignIn", "demoApps", "demoIphone", "homeContact"],
-  "demo-studio": ["demoStudioTitle", "demoStudioSignIn", "demoStudioApps", "demoStudioEditor", "demoStudioTry", "homeContact"],
+  "demo-studio": ["demoStudioTitle", "demoStudioList", "demoStudioSignIn", "demoIphone", "demoStudioApps", "demoStudioEditor", "demoStudioTry", "homeContact"],
   designers: ["designerHero", "designerTemplates", "designerRatings", "homeContact"],
   developers: ["developersIntro", "developersReference"],
   compare: ["compareTitle", "compareStats", "compareOthers", "compareRegular", "compareStudio", "compareSources", "homeContact"],

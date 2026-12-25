@@ -81,6 +81,7 @@ const named = (name: string, label: string, words: string, max = 160) => line(na
 
 const SOLUTION = "Its words, screens and lists are each solution's own (the site's solutions list), shown on every solution's page.";
 const TEMPLATE = "Its words, pictures, prices and ratings are each template's own (Studio Market), shown on every template's page.";
+const PUBLISHING = "{count} is how many pages it has, {plan} the lowest Studio plan that publishes them all.";
 const STORY = "Its words, photos and screens are each story's own, shown on every story's page.";
 const ARTICLE = "Its words are each article's own (Admin › Website content › the article), shown on every article's page.";
 const OCCASION = (which = "") => `${which ? `${which} ` : ""}Its words, dates, code and prices are the occasion's own (Admin › Occasions and the occasion's page in code).`;
@@ -139,11 +140,24 @@ export const TEMPLATE_WIDGETS: readonly WidgetInfo[] = [
   section("templates", "templatesFilters", "Kinds and filters", "tune", [], "The app kinds come from the published templates."),
   section("templates", "templatesEmpty", "No templates yet", "storefront", [line("title", "Title"), text("text", "Text", 300)], "Only while no template is published."),
   section("templates", "templatesResults", "Search results", "search", [line("clear", "Link to clear the search", 60), line("none", "With nothing found: title"), line("noneText", "With nothing found: text", 200)], "Only while a visitor searches or filters: the templates found."),
-  section("templates", "templatesFeatured", "Featured template", "star", [line("eyebrow", "Label above the title", 60), line("hint", "Beside the designer", 80), line("button", "Button", 60)], "The template most applied lately, else the newest."),
+  section(
+    "templates",
+    "templatesFeatured",
+    "Featured template",
+    "star",
+    [
+      line("eyebrow", "Label above the title", 60),
+      line("hint", "Beside the designer: the most applied in the last 30 days", 80),
+      line("hintMost", "Beside the designer: none applied then, the one on the most apps", 80),
+      line("hintNew", "Beside the designer: none applied yet, one of the newest", 80),
+      line("button", "Button", 60),
+    ],
+    "The template most applied in the last 30 days, else the one on the most apps, else one of the newest.",
+  ),
   section("templates", "templatesFlash", "Flash sales", "bolt", [line("eyebrow", "Label above the title", 60), line("title", "Title"), text("hint", "Text", 300)], "Only while templates are on a flash sale."),
   section("templates", "templatesNew", "New this week", "new_releases", [line("eyebrow", "Label above the title", 60), line("title", "Title"), text("hint", "Text", 300)], "Only while templates were published in the last 7 days."),
   section("templates", "templatesPopular", "Most applied", "trending_up", [line("eyebrow", "Label above the title", 60), line("title", "Title")], "Only once templates have been applied."),
-  section("templates", "templatesDesigners", "Top designers", "groups", [line("title", "Title"), text("hint", "Text", 300)], "The designers come from Studio Market."),
+  section("templates", "templatesDesigners", "Top designers", "groups", [line("title", "Title"), text("hint", "Text", 300)], "The designers come from Studio Market. Only once there are two or more."),
   section("templates", "templatesEvery", "Every template", "grid_view", [line("title", "Title")], "Every published template."),
   section(
     "templates",
@@ -169,6 +183,8 @@ export const TEMPLATE_WIDGETS: readonly WidgetInfo[] = [
     "This template's plans and details",
     "sell",
     [
+      named("publishFree", "Under a free template's price: the Yallapp plan to publish with", PUBLISHING, 200),
+      named("publishPaid", "Under a paid template's price: the Yallapp plan to publish with", PUBLISHING, 200),
       line("freeHint", "Free plan's note", 120),
       line("account", "Link for those with an account", 80),
       line("visitorNote", "Note for visitors", 200),
@@ -181,7 +197,7 @@ export const TEMPLATE_WIDGETS: readonly WidgetInfo[] = [
       line("noRatings", "Ratings: with none yet", 200),
       line("ratingsNote", "Ratings: note", 200),
     ],
-    `${TEMPLATE} Its plans and prices are the designer's.`,
+    `${TEMPLATE} Its plans and prices are the designer's; the plan to publish with is the lowest Studio plan on offer (Admin › Plans) with its kind of app and room for its pages.`,
   ),
 
   // ——— A Yallapp Studio story's page (src/site/story-sections.tsx) ———

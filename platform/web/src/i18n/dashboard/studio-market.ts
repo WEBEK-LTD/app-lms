@@ -19,7 +19,7 @@ export const en = {
   // Cards
   free: "Free",
   view: "View",
-  applies: "{count, plural, =0 {New} one {{count} app} other {{count} apps}}",
+  applies: "{count, plural, one {{count} app} other {{count} apps}}",
   rank: "#{rank}",
   screens: "{count, plural, one {{count} screen} other {{count} screens}}",
   lightDark: "Light & dark",
@@ -31,7 +31,7 @@ export const en = {
 
   // The market
   homeTitle: "Whole app designs, ready to apply",
-  homeIntro: "Templates made in Studio by independent designers. Try one on your app first, then keep it for a month, a year or for good.",
+  homeIntro: "Studio templates, made or reviewed by our team. Try one on your app first, then apply it.",
   searchLabel: "Search templates",
   searchPlaceholder: "Search templates, designers or screens",
   searchButton: "Search",
@@ -103,7 +103,7 @@ export const en = {
   newProject: "New Studio project",
   onApp: "On {app} now",
   onAppText: "Switch it to another app or go back to the previous design from My templates.",
-  usedBy: "{count, plural, =0 {New on Studio Market} one {{count} app uses it} other {{count} apps use it}}",
+  usedBy: "{count, plural, =0 {No app uses it yet} one {{count} app uses it} other {{count} apps use it}}",
   designerSince: "{country} · Designer since {year}",
   seeDesigner: "{count, plural, one {See the template} other {See all {count} templates}}",
   demoTitle: "{name}: the demo",
@@ -114,10 +114,10 @@ export const en = {
   // The market's art direction (round 2)
   heroTitleA: "Designs worth opening.",
   heroTitleB: "Designs that light up your app.",
-  heroLead: "Whole app designs by independent designers, reviewed by our team. Try one on your app, then keep it for a month, a year or for good.",
+  heroLead: "Whole app designs, made or reviewed by our team. Try one on your app first, then apply it.",
   statsTemplates: "{count, plural, one {{count} template} other {{count} templates}}",
   statsDesigners: "{count, plural, one {{count} designer} other {{count} designers}}",
-  statsReviewed: "reviewed by our team",
+  statsReviewed: "made or reviewed by our team",
   heroPill: "Studio Market · {count, plural, one {{count} template} other {{count} templates}}",
   collectionEyebrow: "Collection {n}",
   collectionHint: "Made for this kind of app, every screen designed.",
@@ -136,6 +136,7 @@ export const en = {
   knowFree: "Free: it never ends, and you get every update the designer sends.",
   knowMove: "Move it to another app of the same kind, once every 30 days.",
   knowKeep: "Your app's design now is kept: go back to it any time from My templates.",
+  knowMade: "Made by our team.",
   knowReview: "Reviewed by our team before it was published.",
 
   // A buyer's templates
@@ -534,7 +535,7 @@ export const ar: Messages = {
 
   free: "ببلاش",
   view: "شوف",
-  applies: "{count, plural, =0 {جديد} one {تطبيق واحد} two {تطبيقين} few {{count} تطبيقات} other {{count} تطبيق}}",
+  applies: "{count, plural, one {تطبيق واحد} two {تطبيقين} few {{count} تطبيقات} other {{count} تطبيق}}",
   rank: "#{rank}",
   screens: "{count, plural, one {شاشة واحدة} two {شاشتين} few {{count} شاشات} other {{count} شاشة}}",
   lightDark: "فاتح وغامق",
@@ -545,7 +546,7 @@ export const ar: Messages = {
   appsWord: "تطبيق",
 
   homeTitle: "تصميمات كاملة لتطبيقك، جاهزة تتطبّق",
-  homeIntro: "تمبلتات معمولة في Studio من مصممين مستقلين. جرّب أي واحد على تطبيقك الأول، وبعدين خليه معاك شهر أو سنة أو على طول.",
+  homeIntro: "تمبلتات Studio، فريقنا عملها أو راجعها. جرّب أي واحد على تطبيقك الأول، وبعدين طبّقه.",
   searchLabel: "دوّر على تمبلت",
   searchPlaceholder: "دوّر على تمبلت أو مصمم أو شاشة",
   searchButton: "دوّر",
@@ -616,7 +617,7 @@ export const ar: Messages = {
   newProject: "مشروع Studio جديد",
   onApp: "متطبّق على {app} دلوقتي",
   onAppText: "تقدر تنقله لتطبيق تاني أو ترجع للتصميم القديم من «تمبلتاتي».",
-  usedBy: "{count, plural, =0 {جديد على ماركت Studio} one {تطبيق واحد بيستخدمه} two {تطبيقين بيستخدموه} few {{count} تطبيقات بتستخدمه} other {{count} تطبيق بيستخدموه}}",
+  usedBy: "{count, plural, =0 {لسه مفيش تطبيق بيستخدمه} one {تطبيق واحد بيستخدمه} two {تطبيقين بيستخدموه} few {{count} تطبيقات بتستخدمه} other {{count} تطبيق بيستخدموه}}",
   designerSince: "{country} · مصمم من {year}",
   seeDesigner: "{count, plural, one {شوف التمبلت} two {شوف التمبلتين} few {شوف الـ {count} تمبلتات} other {شوف الـ {count} تمبلت}}",
   demoTitle: "{name}: الديمو",
@@ -626,10 +627,10 @@ export const ar: Messages = {
 
   heroTitleA: "تصميمات تستاهل تتفتح.",
   heroTitleB: "تصميمات تنوّر تطبيقك.",
-  heroLead: "تصميمات كاملة لتطبيقك من مصممين مستقلين، وفريقنا راجعها. جرّب أي واحد على تطبيقك، وبعدين خليه معاك شهر أو سنة أو على طول.",
+  heroLead: "تصميمات كاملة لتطبيقك، فريقنا عملها أو راجعها. جرّب أي واحد على تطبيقك الأول، وبعدين طبّقه.",
   statsTemplates: "{count, plural, one {تمبلت واحد} two {تمبلتين} few {{count} تمبلتات} other {{count} تمبلت}}",
   statsDesigners: "{count, plural, one {مصمم واحد} two {مصممين اتنين} few {{count} مصممين} other {{count} مصمم}}",
-  statsReviewed: "فريقنا راجعها",
+  statsReviewed: "فريقنا عملها أو راجعها",
   heroPill: "ماركت Studio · {count, plural, one {تمبلت واحد} two {تمبلتين} few {{count} تمبلتات} other {{count} تمبلت}}",
   collectionEyebrow: "كوليكشن {n}",
   collectionHint: "معمولة للنوع ده من التطبيقات، وكل شاشة متصممة.",
@@ -648,6 +649,7 @@ export const ar: Messages = {
   knowFree: "ببلاش: مبيخلصش، وبيوصلك كل تحديث المصمم يبعته.",
   knowMove: "تقدر تنقله لتطبيق تاني من نفس النوع، مرة كل 30 يوم.",
   knowKeep: "تصميم تطبيقك الحالي بيتحفظ: ترجعله في أي وقت من «تمبلتاتي».",
+  knowMade: "فريقنا هو اللي عمله.",
   knowReview: "فريقنا راجعه قبل ما يتنشر.",
 
   mineTitle: "تمبلتاتي",
@@ -1038,7 +1040,7 @@ export const tr: Messages = {
 
   free: "Ücretsiz",
   view: "İncele",
-  applies: "{count, plural, =0 {Yeni} other {{count} uygulama}}",
+  applies: "{count, plural, other {{count} uygulama}}",
   rank: "#{rank}",
   screens: "{count, plural, other {{count} ekran}}",
   lightDark: "Açık ve koyu",
@@ -1049,7 +1051,7 @@ export const tr: Messages = {
   appsWord: "uygulama",
 
   homeTitle: "Uygulamanız için hazır, eksiksiz tasarımlar",
-  homeIntro: "Bağımsız tasarımcıların Studio’da hazırladığı şablonlar. Önce uygulamanızda deneyin, sonra bir ay, bir yıl ya da süresiz kullanın.",
+  homeIntro: "Ekibimizin hazırladığı ya da incelediği Studio şablonları. Önce uygulamanızda deneyin, sonra uygulayın.",
   searchLabel: "Şablon arayın",
   searchPlaceholder: "Şablon, tasarımcı veya ekran arayın",
   searchButton: "Ara",
@@ -1120,7 +1122,7 @@ export const tr: Messages = {
   newProject: "Yeni Studio projesi",
   onApp: "Şu an {app} üzerinde",
   onAppText: "Şablonlarım sayfasından başka bir uygulamaya taşıyabilir ya da önceki tasarıma dönebilirsiniz.",
-  usedBy: "{count, plural, =0 {Studio Market’te yeni} other {{count} uygulama kullanıyor}}",
+  usedBy: "{count, plural, =0 {Henüz kullanan uygulama yok} other {{count} uygulama kullanıyor}}",
   designerSince: "{country} · {year} yılından beri tasarımcı",
   seeDesigner: "{count, plural, one {Şablonu gör} other {{count} şablonun hepsini gör}}",
   demoTitle: "{name}: demo",
@@ -1130,10 +1132,10 @@ export const tr: Messages = {
 
   heroTitleA: "Açmaya değer tasarımlar.",
   heroTitleB: "Uygulamanızı aydınlatan tasarımlar.",
-  heroLead: "Bağımsız tasarımcılardan, ekibimizin incelediği eksiksiz uygulama tasarımları. Önce uygulamanızda deneyin, sonra bir ay, bir yıl ya da süresiz kullanın.",
+  heroLead: "Ekibimizin hazırladığı ya da incelediği eksiksiz uygulama tasarımları. Önce uygulamanızda deneyin, sonra uygulayın.",
   statsTemplates: "{count, plural, other {{count} şablon}}",
   statsDesigners: "{count, plural, other {{count} tasarımcı}}",
-  statsReviewed: "ekibimiz inceledi",
+  statsReviewed: "ekibimiz hazırladı ya da inceledi",
   heroPill: "Studio Market · {count, plural, other {{count} şablon}}",
   collectionEyebrow: "Koleksiyon {n}",
   collectionHint: "Bu tür uygulamalar için yapıldı, her ekranı tasarlandı.",
@@ -1152,6 +1154,7 @@ export const tr: Messages = {
   knowFree: "Ücretsiz: hiç bitmez ve tasarımcının gönderdiği her güncelleme size gelir.",
   knowMove: "Aynı türdeki başka bir uygulamaya 30 günde bir taşıyabilirsiniz.",
   knowKeep: "Uygulamanızın şimdiki tasarımı saklanır: Şablonlarım’dan istediğiniz zaman ona dönün.",
+  knowMade: "Ekibimiz hazırladı.",
   knowReview: "Yayınlanmadan önce ekibimiz inceledi.",
 
   mineTitle: "Şablonlarım",

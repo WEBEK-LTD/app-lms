@@ -174,8 +174,8 @@ test("a visitor browses and filters the market, opens the template and signs up 
   await expect(v).toHaveURL(/\/templates\?q=/);
   await expect(v.locator("[data-results]")).toHaveAttribute("data-results", "1");
   await expect(v.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-  await v.getByRole("navigation", { name: "Price" }).getByRole("link", { name: "Free" }).click();
-  await expect(v).toHaveURL(/price=free/);
+  // 299.11 The price filter shows once the market has both free and paid ones (this may be its only template yet), or with a price in the address.
+  await v.goto("/templates?price=free");
   await expect(v.locator(`[data-template-card="${slug}"]`)).toHaveCount(0);
   await v.getByRole("navigation", { name: "Price" }).getByRole("link", { name: "Paid" }).click();
   await expect(v.locator(`[data-template-card="${slug}"]`)).toBeVisible();
@@ -231,6 +231,7 @@ test("in Arabic: right to left, filtered, the template, and signing in back to i
   await expect(v.getByRole("heading", { level: 1, name: "تصاميم جاهزة لتطبيقك كله." })).toBeVisible();
   await expect(v.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/ar\/templates$/);
   await expect(v.locator(`[data-template-card="${slug}"] [data-price]`).first()).toContainText("ابتداءً من");
+  await v.goto("/ar/templates?price=free");
   await v.getByRole("navigation", { name: "السعر" }).getByRole("link", { name: "مدفوع" }).click();
   await expect(v).toHaveURL(/\/ar\/templates\?price=paid/);
   await expect(v.locator(`[data-template-card="${slug}"]`)).toBeVisible();
@@ -375,7 +376,11 @@ test("295.9 a template's phones show the demo it is made from: its products with
   // Safra's hotels, and every template of Yallapp's in Arabic.
   await v.goto("/tr/templates/safra-cover-story");
   await expect(v.locator("[data-stage]").getByText("Safra Bay Resort", { exact: true }).first()).toBeVisible();
+  // 299.11 Its designer's page has the first dozen and a link to them all on the market.
   await v.goto("/ar/designers/yallapp");
+  await expect(v.locator("[data-designer-templates] [data-template-card]")).toHaveCount(12);
+  await v.locator("[data-see-all]").click();
+  await expect(v).toHaveURL(/\/ar\/templates\?designer=yallapp$/);
   await expect(v.locator("[data-template-card] [data-studio-node]").first()).toBeVisible();
   // 295.11 A phone is drawn once it's near the screen, its photos at the size it shows them.
   const cards = v.locator("[data-template-card]");

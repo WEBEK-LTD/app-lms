@@ -211,6 +211,9 @@ export interface TemplateCard {
   recent: number;
   publishedAt: string | null;
   updatedAt: string;
+  /** 299.11 When it came to the market: published, or for Yallapp's own, which nobody reviews or publishes, added. */
+  since: string;
+  /** 299.11 One of the few newest (`newestTemplates`): it wears the "New" mark. */
   isNew: boolean;
   tags: string[];
   /** 106.14 Its buyers' visible ratings: the average (one decimal) and how many. */
@@ -224,7 +227,26 @@ function kindsOf(template: Pick<MarketTemplate, "kinds">): TemplateCard["kinds"]
   });
 }
 
-/** A template's card; `discounts`: its automatic discounts (106.12), for the prices now. */
+/** 299.11 "New" is for the templates of the last days, and only while they are a handful. */
+export const NEW_DAYS = 30;
+export const NEW_MOST = 6;
+
+/** 299.11 When a template came to the market (`TemplateCard.since`). */
+export function marketSince(template: Pick<MarketTemplate, "publishedAt" | "createdAt">): Date {
+  return template.publishedAt ?? template.createdAt;
+}
+
+/**
+ * 299.11 The ids of the templates that are new: at most six, of the last 30 days. Those that came together are new
+ * together or not at all, so a whole shelf filled at once has no new ones.
+ */
+export function newestTemplates(templates: readonly Pick<MarketTemplate, "id" | "publishedAt" | "createdAt">[], now: Date): Set<string> {
+  const seventh = templates.map((t) => marketSince(t).getTime()).sort((a, b) => b - a)[NEW_MOST] ?? 0;
+  const after = Math.max(seventh, now.getTime() - NEW_DAYS * DAY);
+  return new Set(templates.filter((t) => marketSince(t).getTime() > after).map((t) => t.id));
+}
+
+/** A template's card; `discounts`: its automatic discounts (106.12), for the prices now; `isNew`: 299.11 one of the market's newest. */
 export function templateCard(
   template: MarketTemplate,
   designer: TemplateDesigner,
@@ -234,6 +256,7 @@ export function templateCard(
   now: Date,
   discounts: readonly MarketDiscount[] = [],
   rating: RatingStats = { average: null, count: 0 },
+  isNew = false,
 ): TemplateCard {
   const text = templateText(template, lang);
   const { tag: price, wasCents, flashEndsAt } = marketPrice(template, discounts, now);
@@ -253,7 +276,8 @@ export function templateCard(
     recent: counts.recent,
     publishedAt: template.publishedAt?.toISOString() ?? null,
     updatedAt: template.updatedAt.toISOString(),
-    isNew: Boolean(template.publishedAt && now.getTime() - template.publishedAt.getTime() < 7 * DAY),
+    since: marketSince(template).toISOString(),
+    isNew,
     tags: template.tags,
     rating,
   };
@@ -291,9 +315,10 @@ export async function marketCatalog(store: DataStore, lang: string, now: Date, b
   ]);
   const designerOf = new Map(designers.filter((d) => d.status === "active").map((d) => [d.id, d]));
   const versionOf = new Map(versions.map((v) => [v.id, v]));
+  const fresh = newestTemplates(templates.filter((t) => designerOf.has(t.designerId)), now);
   const cards = templates.flatMap((t) => {
     const designer = designerOf.get(t.designerId);
-    return designer ? [templateCard(t, designer, versionOf.get(t.currentVersionId!) ?? null, lang, { all: all[t.id] ?? 0, recent: recent[t.id] ?? 0 }, now, discounts.get(t.id) ?? [], ratingStats(ratings, [t.id]))] : [];
+    return designer ? [templateCard(t, designer, versionOf.get(t.currentVersionId!) ?? null, lang, { all: all[t.id] ?? 0, recent: recent[t.id] ?? 0 }, now, discounts.get(t.id) ?? [], ratingStats(ratings, [t.id]), fresh.has(t.id))] : [];
   });
   const byDesigner = new Map<string, TemplateCard[]>();
   for (const card of cards) byDesigner.set(card.designer.id, [...(byDesigner.get(card.designer.id) ?? []), card]);
@@ -354,8 +379,16 @@ export function filterCards(cards: readonly TemplateCard[], query: MarketQuery):
       (query.price === "all" || (query.price === "free") === c.free) &&
       (!q || [c.title, c.short, c.designer.name, ...c.tags, ...c.kinds.map((k) => k.name)].some((text) => text.toLowerCase().includes(q))),
   );
-  const newest = (c: TemplateCard) => (c.publishedAt ? Date.parse(c.publishedAt) : 0);
+  const newest = (c: TemplateCard) => Date.parse(c.since);
   return shown.sort((a, b) => (query.sort === "newest" ? newest(b) - newest(a) : query.sort === "name" ? a.title.localeCompare(b.title) : b.applies - a.applies || newest(b) - newest(a)));
+}
+
+/** 299.11 Why a template is the featured one: applied the most in the last 30 days; nobody applied any then, on the most apps; on none, one of the newest. */
+export type FeaturedReason = "recent" | "applies" | "newest";
+
+export function featuredTemplate(cards: readonly TemplateCard[]): { card: TemplateCard; why: FeaturedReason } | null {
+  const [card] = [...cards].sort((a, b) => b.recent - a.recent || b.applies - a.applies || Date.parse(b.since) - Date.parse(a.since));
+  return card ? { card, why: card.recent ? "recent" : card.applies ? "applies" : "newest" } : null;
 }
 
 // ——— A buyer's templates ———

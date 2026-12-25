@@ -402,6 +402,13 @@ test("103R the Studio demo has its own page; the regular demo stays as it is", a
   // 131.20 And Leqaa, the flower shop: ten; 208 and Lujain, the clothes shop: eleven; 209 210 211 and the nine other shop types: twenty.
   // 278 Majd Motors has no looks of its own (its template Majd): still twenty.
   await expect(page.locator("[data-studio-looks]")).toHaveCount(20);
+  // 299.11 The apps listed at the top, each leading to its own part, and each one's other looks folded under one button.
+  await expect(page.locator("[data-demo-list] a")).toHaveCount(21);
+  await page.locator("[data-demo-list]").getByRole("link", { name: "Lamha Taxi" }).click();
+  await expect(page).toHaveURL(/\/demo\/studio#taxi$/);
+  await expect(page.locator("#h-taxi")).toBeInViewport();
+  await expect(page.getByRole("heading", { level: 3, name: "Looks to start from" }).first()).toBeHidden();
+  for (const button of await page.locator("[data-more-looks] summary").all()) await button.click();
   await expect(page.getByRole("heading", { level: 3, name: "Looks to start from" }).first()).toBeVisible();
   await expect(page.locator('[data-studio-looks="food-delivery"] figcaption')).toHaveText(["Look A · Dark", "Look B · Light", "Look B · Dark"]);
   // Studio's own project types as demo apps, signed in to with the shared demo number.
