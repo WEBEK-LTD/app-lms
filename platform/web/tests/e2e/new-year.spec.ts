@@ -151,10 +151,16 @@ test("the page shows only the yearly choice until lifetime is priced, then both,
   await expect(page.locator("[data-occasion-state]")).toHaveAttribute("data-occasion-state", "live");
   await expect(page.locator("[data-choices]")).toHaveAttribute("data-choices", "12");
   await expect(page.locator('[data-choice="lifetime"]')).toHaveCount(0);
+  // 299.8 One choice on the page, so one in its words.
+  await expect(page.locator(".ny-hero .ny-cta-row a")).toHaveText(/See the offer/);
+  await expect(page.locator("#ny-choices")).toHaveText("A year at 20% off");
+  await expect(page.locator("main")).not.toContainText("NEWYEAR40");
 
   await priceBusiness(true);
   await page.reload();
   await expect(page.locator("[data-choices]")).toHaveAttribute("data-choices", "12 lifetime");
+  await expect(page.locator(".ny-hero .ny-cta-row a")).toHaveText(/See the two choices/);
+  await expect(page.locator("#ny-choices")).toHaveText("A year, or for life");
   const yearly = page.locator('[data-choice="12"]');
   const lifetime = page.locator('[data-choice="lifetime"]');
   // 291.2 In dollars, Egypt included (the checkout on Kashier charges the pounds).
@@ -215,9 +221,9 @@ for (const width of [360, 1280]) {
     const page = await visitor(browser);
     await page.setViewportSize({ width, height: 900 });
     for (const [url, lang, dir, title] of [
-      ["/new-year", "en", "ltr", /Yallapp's Christmas gift: 6 exclusive services, one subscription, zero extra fees/],
-      ["/ar/new-year", "ar", "rtl", /هدية الكريسماس من يلا\s?آب: 6 خدمات حصرية، اشتراك واحد، وصفر رسوم\s?إضافية/],
-      ["/tr/new-year", "tr", "ltr", /Yallapp'tan Noel hediyesi: 6 özel hizmet/],
+      ["/new-year", "en", "ltr", /Yallapp's New Year gift: 6 exclusive services, one subscription, zero extra fees/],
+      ["/ar/new-year", "ar", "rtl", /هدية رأس السنة من Yallapp: 6 خدمات حصرية، اشتراك واحد، وصفر رسوم\s?إضافية/],
+      ["/tr/new-year", "tr", "ltr", /Yallapp'ten Yılbaşı hediyesi: 6 özel hizmet/],
     ] as const) {
       const response = await page.goto(url);
       expect(response?.status()).toBe(200);
