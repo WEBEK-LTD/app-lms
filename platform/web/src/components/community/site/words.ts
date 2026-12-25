@@ -1,4 +1,4 @@
-import { sumIn } from "@/lib/i18n/sums";
+import { fillIn } from "@/lib/i18n/sums";
 
 /**
  * 231 The Community website's own words: English first (the default and the
@@ -1298,7 +1298,7 @@ export const CM_WORDS: Record<CmLang, CmWords> = { en, ar, tr };
 
 /** A word with its {placeholders} filled. */
 export function fill(text: string, values: Record<string, string | number>): string {
-  return text.replace(/\{(\w+)\}/g, (_, key: string) => sumIn(text, String(values[key] ?? `{${key}}`)));
+  return fillIn(text, (name, all) => String(values[name] ?? all));
 }
 
 /** "5 min ago", "3h ago"… in the member's language. */

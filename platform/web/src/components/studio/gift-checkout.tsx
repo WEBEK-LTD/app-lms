@@ -3,7 +3,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { CheckoutLook } from "@/lib/studio/checkout-look";
 import { formatCents } from "@/lib/catalog/money";
-import { sumFor } from "@/lib/i18n/sums";
+import { fillIn, sumFor } from "@/lib/i18n/sums";
 import { convertPrice } from "@/lib/catalog/price-convert";
 import { CHECKOUT_SAMPLE_AMOUNTS as AMOUNTS, CHECKOUT_SAMPLE_CENTS as CENTS, checkoutWords } from "@/lib/studio/checkout-words";
 import type { ShopSample } from "@/lib/studio/shop-sample-types";
@@ -78,8 +78,8 @@ function shopView(shop: ShopSample | null, lang: string, w: ReturnType<typeof ch
       const extra = CENTS.slotExtra[i];
       return extra ? sumFor(key, `+${fmt(at(extra))}`) : null;
     },
-    freeOver: w.freeOverAmount.replace("{amount}", sumFor(key, fmt(at(CENTS.freeOver)))),
-    pay: w.payAmount.replace("{amount}", sumFor(key, fmt(subtotal + fee))),
+    freeOver: fillIn(w.freeOverAmount, () => fmt(at(CENTS.freeOver))),
+    pay: fillIn(w.payAmount, () => fmt(subtotal + fee)),
     country: shop.country?.[key] ?? w.sample.country,
     city: shop.city?.[key] ?? w.sample.city,
     tomorrow: `${w.tomorrow}${key === "ar" ? "، " : ", "}${day}`,

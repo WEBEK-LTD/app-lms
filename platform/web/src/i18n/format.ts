@@ -1,5 +1,5 @@
 import { parseIcu, type IcuNode } from "@/lib/i18n/icu";
-import { keepSum } from "@/lib/i18n/sums";
+import { arabicLines, keepSum } from "@/lib/i18n/sums";
 import { LANG_INFO, type Lang } from "./config";
 
 /**
@@ -45,7 +45,8 @@ export function formatMessage(lang: Lang, message: string, values: MessageValues
   if (!message.includes("{")) return message;
   let nodes = parsed.get(message);
   if (!nodes) parsed.set(message, (nodes = parseIcu(message)));
-  return render(lang, nodes, values);
+  const out = render(lang, nodes, values);
+  return lang === "ar" ? arabicLines(out) : out;
 }
 
 /** A message by its dotted key, in a catalog. */

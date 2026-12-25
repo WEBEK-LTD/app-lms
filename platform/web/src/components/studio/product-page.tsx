@@ -1,6 +1,6 @@
 import type { Pickable, PickableEntry } from "@/lib/hosted/pages/pickable";
 import type { ProductPage } from "@/lib/hosted/pages/product-page";
-import { sumIn } from "@/lib/i18n/sums";
+import { fillIn } from "@/lib/i18n/sums";
 import { STUDIO_PRODUCT_LOOKS, type StudioNode, type StudioPage, type StudioProductType } from "@/lib/pages/types";
 import { APP_WORDS, type AppWordsLang } from "@/lib/studio/app-words";
 import { entriesOf } from "@/lib/studio/list-entries";
@@ -256,7 +256,7 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, pageColou
       );
     case "product_price": {
       const size = font.size ?? 20;
-      const price = look === "from" && product.from ? w.pFrom.replace("{price}", sumIn(w.pFrom, product.from)) : product.price;
+      const price = look === "from" && product.from ? fillIn(w.pFrom, () => product.from!) : product.price;
       return (
         <span {...mark} style={{ display: "flex", alignItems: "baseline", flexWrap: "wrap", gap: 10, opacity: quiet }}>
           <span style={{ fontSize: size, fontWeight: font.weight ?? 800, color: own ?? p.ink }}>{price}</span>

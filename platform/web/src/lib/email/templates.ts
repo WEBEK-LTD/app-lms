@@ -1,6 +1,6 @@
 import { companyLine, ltrSpans } from "../company";
 import { escapeHtml } from "../content/markdown";
-import { keepSum } from "../i18n/sums";
+import { arabicLines, keepSum } from "../i18n/sums";
 import { LANG_INFO, type Lang } from "@/i18n/config";
 
 /**
@@ -1420,8 +1420,9 @@ export function renderTemplate(text: TemplateText, values: Record<string, Templa
   // 295.15 In Arabic a sum keeps its own order.
   const kept = (value: string) => (lang === "ar" ? keepSum(value) : value);
   const plain = (v: TemplateValue | undefined) => (v === undefined ? "" : kept(typeof v === "string" ? v : v.text));
-  const subject = text.subject.replace(PLACEHOLDER, (_, name: string) => plain(values[name]).replace(/\s+/g, " ")).trim();
-  const bodyText = text.body.replace(PLACEHOLDER, (_, name: string) => plain(values[name]));
+  const read = (filled: string) => (lang === "ar" ? arabicLines(filled) : filled);
+  const subject = read(text.subject.replace(PLACEHOLDER, (_, name: string) => plain(values[name]).replace(/\s+/g, " ")).trim());
+  const bodyText = read(text.body.replace(PLACEHOLDER, (_, name: string) => plain(values[name])));
   let html = "";
   let last = 0;
   for (const match of text.body.matchAll(PLACEHOLDER)) {

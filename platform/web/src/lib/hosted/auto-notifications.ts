@@ -200,7 +200,7 @@ export const AUTO_TEXT: Record<AutoKind, Record<Lang, Text>> = {
             : v.status === "refunded"
               ? "تم استرداد قيمة طلبك."
               : v.status === "refund_sent"
-                ? `أعدنا إليك ${keepSum(v.amount)}. قد يستغرق وصول المبلغ بضعة أيام.`
+                ? `أعدنا إليك ${keepSum(v.amount ?? "")}. قد يستغرق وصول المبلغ بضعة أيام.`
               : v.status === "delivered"
                 ? "تم توصيل طلبك. شكرًا لك!"
                 : v.status === "postponed"

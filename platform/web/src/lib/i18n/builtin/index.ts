@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { PAGE_TEXTS_AR, SERVER_MESSAGES_AR } from "./ar";
 import { PAGE_TEXTS_TR, SERVER_MESSAGES_TR } from "./tr";
-import { keepSum } from "../sums";
+import { arabicLines, keepSum } from "../sums";
 
 /**
  * 43 Yallapp's own translations of the texts it writes in English, in the
@@ -74,7 +74,7 @@ function lookup(dictionaries: Record<string, Dictionary>, text: string, lang: st
       if (name === "app" && value === "our app") value = dictionary.exact.get("our app") ?? value;
       out = out.replaceAll(`{${name}}`, lang === "ar" ? keepSum(value) : value);
     });
-    return out;
+    return lang === "ar" ? arabicLines(out) : out;
   }
   return null;
 }

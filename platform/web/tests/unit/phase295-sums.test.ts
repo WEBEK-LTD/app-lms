@@ -7,20 +7,36 @@ import { bidiRuns, visualLine } from "@/lib/arabic-shape";
 import { groupPriceLabel } from "@/lib/catalog/group-words";
 import { renderTemplate } from "@/lib/email/templates";
 import { serverMessage } from "@/lib/i18n/builtin";
-import { keepSum, sumFor, sumIn } from "@/lib/i18n/sums";
+import { arabicLines, fillIn, keepSum, sumFor } from "@/lib/i18n/sums";
 import { fromPrice } from "@/lib/money/clean";
 
 /** What nobody sees: a left-to-right mark. */
 const M = "\u200e";
+/** Its other side: a right-to-left one. */
+const R = "\u200f";
 
 describe("295.15 a sum inside an Arabic sentence keeps its own order", () => {
   it("marks what begins with a sign, and nothing else", () => {
     for (const sum of ["$40", "₺4,800", "€12.50", "£9", "−$12", "+₺350", "-15", "+20 104 256 0010"]) expect(keepSum(sum), sum).toBe(M + sum);
     // Letters keep their order by themselves, and so does a plain number; a percentage is written the Arabic way.
     for (const text of ["EGP 1,500", "E£350", "SAR 4,899", "1,500", "20%", "10:00 – 12:00", "Stripe", "–", "", `${M}$40`, "\u2066$6\u2069"]) expect(keepSum(text), text).toBe(text);
-    expect(sumIn("بسعر {price}", "$40")).toBe(`${M}$40`);
-    expect(sumIn("At {price}", "$40")).toBe("$40");
+    expect(fillIn("بسعر {price} من {shop}", (name) => ({ price: "$40", shop: "Nile" })[name]!)).toBe(`بسعر ${M}$40 من Nile`);
+    expect(fillIn("At {price}", () => "$40")).toBe("At $40");
     expect(["ar", "en", "tr"].map((lang) => sumFor(lang, "−$12"))).toEqual([`${M}−$12`, "−$12", "−$12"]);
+  });
+
+  it("a line that opens with a sum still reads from the right", () => {
+    // `<bdi>`, `dir="auto"` and mail apps take a line's side from its first letter or mark.
+    expect(getDashT("ar")("license.perPeriod", { price: "$103", period: "شهر" })).toBe(`${R}${M}$103 / شهر`);
+    expect(getDashT("en")("license.perPeriod", { price: "$103", period: "month" })).toBe("$103 / month");
+    expect(fillIn("{price} في اليوم", () => "€12")).toBe(`${R}${M}€12 في اليوم`);
+    expect(fillIn("{price} في اليوم", () => "EGP 12")).toBe("EGP 12 في اليوم");
+    expect(sumFor("ar", "+5 دقائق")).toBe(`${R}${M}+5 دقائق`);
+    // Behind a tag or a sign too, line by line; a sum alone, or after a word, needs nothing more.
+    expect(arabicLines(`<b>${M}$40</b> رجعت للعميل\nالمجموع ${M}$40\n(2) ${M}$5 خصم\n${M}$7`)).toBe(`${R}<b>${M}$40</b> رجعت للعميل\nالمجموع ${M}$40\n${R}(2) ${M}$5 خصم\n${M}$7`);
+    expect(arabicLines(`Stripe ${M}$40 شهريًا`)).toBe(`Stripe ${M}$40 شهريًا`);
+    const mail = renderTemplate({ subject: "{{total}} في الطريق", body: "أهلًا\n{{total}} في الطريق" }, { total: "$40" }, "ar");
+    expect([mail.subject, mail.text]).toEqual([`${R}${M}$40 في الطريق`, `أهلًا\n${R}${M}$40 في الطريق`]);
   });
 
   it("in the dashboard and on the site, in Arabic only", () => {
@@ -57,6 +73,9 @@ describe("295.15 a sum inside an Arabic sentence keeps its own order", () => {
     expect(visualLine(line)).toContain("$40");
     expect(visualLine(line)).not.toContain(M);
     expect(visualLine(`${M}$40`)).toBe("$40");
+    const opens = `${R}${M}$40 شهريًا`;
+    expect(bidiRuns(opens, "rtl").map((run) => run.text).join("")).not.toMatch(/[\u200e\u200f]/);
+    expect(visualLine(opens)).toBe(visualLine("$40 شهريًا"));
   });
 
   it("numbers and dates in the usual digits in Arabic, wherever a page writes them", () => {
