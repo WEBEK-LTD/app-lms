@@ -6,7 +6,9 @@ import { formatCents } from "@/lib/catalog/money";
 import { convertPrice } from "@/lib/catalog/price-convert";
 import { CHECKOUT_SAMPLE_AMOUNTS as AMOUNTS, CHECKOUT_SAMPLE_CENTS as CENTS, checkoutWords } from "@/lib/studio/checkout-words";
 import type { ShopSample } from "@/lib/studio/shop-sample-types";
-import { alpha, mix } from "./app-screens";
+import type { PageColours } from "@/lib/studio/page-colours";
+import { appPalette } from "./app-screens";
+import { alpha, contrast, mix, readableOn } from "./inks";
 import { useShopSample } from "./shop-sample";
 
 /**
@@ -32,6 +34,8 @@ export interface GiftCheckoutProps {
   dark: boolean;
   lang: string;
   brand: string;
+  /** The template's own page and card colours; without them the app's. */
+  pageColours?: PageColours;
   /** The bouquet's photo (the sample order's); null, a soft tile. */
   photo: string | null;
   top: number;
@@ -87,12 +91,17 @@ export function GiftCheckout(props: GiftCheckoutProps) {
   const shop = shopView(useShopSample(), props.lang, w);
   const rtl = props.lang === "ar";
   const tone = (dark ? (props.look.dark_accent ?? props.look.accent) : props.look.accent) ?? props.brand;
-  const page = dark ? mix(tone, "#0A0709", 0.88) : mix(tone, "#FFFFFF", 0.95);
-  const surface = dark ? mix(tone, "#120C10", 0.82) : "#FFFFFF";
-  const ink = dark ? "#F8EEF1" : "#24121A";
-  const muted = dark ? alpha("#F8EEF1", 0.66) : alpha("#24121A", 0.6);
+  // 295.10 The look's colours as the app makes them (`_Tones` in gift_checkout_look.dart): from its palette and the look's own colour.
+  const p = appPalette(dark, props.brand, null, props.pageColours);
+  const page = mix(p.background, tone, dark ? 0.1 : 0.05);
+  const surface = p.surface;
+  const ink = p.text;
+  const muted = p.textSecondary;
   const line = dark ? alpha("#FFFFFF", 0.1) : alpha(tone, 0.14);
-  const onTone = dark ? "#1A0D13" : "#FFFFFF";
+  const onTone = contrast("#FFFFFF", tone) >= 2.6 ? "#FFFFFF" : "#1A0D13";
+  // The gift card's paper is light by night too, its words in the look's colour as it reads there.
+  const paper = dark ? mix(tone, "#FFF6F2", 0.86) : "#FFFBF8";
+  const label = readableOn(tone, paper);
   const soft = alpha(tone, dark ? 0.22 : 0.1);
   const card: CSSProperties = { background: surface, borderRadius: 24, border: `1px solid ${line}`, boxShadow: dark ? "0 10px 26px rgba(0,0,0,0.35)" : `0 12px 28px ${alpha(tone, 0.1)}`, padding: 16, display: "flex", flexDirection: "column", gap: 12 };
   const field = (icon: string, label: string, value: string, end?: ReactNode, ltr?: boolean) => (
@@ -143,9 +152,9 @@ export function GiftCheckout(props: GiftCheckoutProps) {
   const preview = (
     <div data-gift-preview="" style={{ position: "relative", margin: "4px 16px 0", borderRadius: 26, overflow: "hidden", background: `linear-gradient(135deg, ${mix(tone, "#FFFFFF", dark ? 0.12 : 0.82)}, ${mix(tone, "#FFFFFF", dark ? 0.02 : 0.68)})`, boxShadow: `0 16px 34px ${alpha(tone, dark ? 0.4 : 0.22)}`, display: "flex", minHeight: 168 }}>
       <span style={{ width: 118, flex: "none", background: props.photo ? `url("${props.photo}") center / cover no-repeat` : soft }} />
-      <div style={{ flex: 1, padding: "14px 16px", display: "flex", flexDirection: "column", gap: 6, color: dark ? "#2A121C" : "#2A121C", background: dark ? mix(tone, "#FFF6F2", 0.86) : "#FFFBF8", position: "relative" }}>
-        <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 10.5, fontWeight: 800, letterSpacing: "0.14em", textTransform: "uppercase", color: tone }}>
-          <Icon name="cake" size={14} color={tone} fill />
+      <div style={{ flex: 1, padding: "14px 16px", display: "flex", flexDirection: "column", gap: 6, color: "#2A121C", background: paper, position: "relative" }}>
+        <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 10.5, fontWeight: 800, letterSpacing: "0.14em", textTransform: "uppercase", color: label }}>
+          <Icon name="cake" size={14} color={label} fill />
           {w.preview}
         </span>
         <span style={{ fontSize: 12, color: alpha("#2A121C", 0.6) }}>

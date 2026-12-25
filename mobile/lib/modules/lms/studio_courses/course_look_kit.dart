@@ -51,6 +51,14 @@ class CourseLookColors {
   Color get onAccent =>
       accent.computeLuminance() > 0.42 ? const Color(0xFF17120A) : Colors.white;
 
+  /// 295.10 The accent as words on the page and its cards: as it is where
+  /// it reads there (4.5:1), else darker by day and lighter by night (a
+  /// yellow price on cream went unread).
+  late final Color accentInk = readableOn(
+    accent,
+    dark ? palette.surface : palette.background,
+  );
+
   /// The accent softly, behind its icons.
   Color get accentSoft => accent.withValues(alpha: dark ? 0.18 : 0.13);
 

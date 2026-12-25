@@ -1,4 +1,5 @@
 import { entryText } from "@/lib/studio/premium-content";
+import { inkOn } from "../inks";
 import { CARD_SHADOW, Icon, tones, type PremiumProps } from "./shared";
 
 /**
@@ -9,7 +10,7 @@ import { CARD_SHADOW, Icon, tones, type PremiumProps } from "./shared";
  */
 export function Testimonials(p: PremiumProps) {
   const { node, dark, brand, lang, defaultLang } = p;
-  const t = tones(dark);
+  const t = tones(p);
   const stacked = node.testimonials?.style === "stacked";
   const entries = node.entries ?? [];
   const radius = node.radius ?? 22;
@@ -39,7 +40,7 @@ export function Testimonials(p: PremiumProps) {
                   // eslint-disable-next-line @next/next/no-img-element -- the owner's photo, drawn as the app draws it
                   <img src={e.image_url} alt="" style={{ width: 42, height: 42, borderRadius: 21, objectFit: "cover" }} />
                 ) : (
-                  <span aria-hidden="true" style={{ width: 42, height: 42, borderRadius: 21, background: brand, color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800 }}>
+                  <span aria-hidden="true" style={{ width: 42, height: 42, borderRadius: 21, background: brand, color: inkOn(brand), display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800 }}>
                     {name.trim().charAt(0).toUpperCase() || "·"}
                   </span>
                 )}

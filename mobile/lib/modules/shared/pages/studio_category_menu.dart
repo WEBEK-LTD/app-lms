@@ -242,13 +242,24 @@ class _Card extends StatelessWidget {
               fit: StackFit.expand,
               children: [
                 _Photo(category: category),
-                const DecoratedBox(
+                DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: [Color(0x00000000), Color(0xA6000000)],
-                      stops: [0.35, 1],
+                      // 295.10 A light shade behind its number too: on a
+                      // pale photo white went unread.
+                      colors: number == null
+                          ? const [Color(0x00000000), Color(0xA6000000)]
+                          : const [
+                              Color(0x66000000),
+                              Color(0x00000000),
+                              Color(0x00000000),
+                              Color(0xA6000000),
+                            ],
+                      stops: number == null
+                          ? const [0.35, 1]
+                          : const [0, 0.3, 0.35, 1],
                     ),
                   ),
                 ),
@@ -281,8 +292,8 @@ class _Card extends StatelessWidget {
                         ),
                         child: Text(
                           badge!.toUpperCase(),
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: inkOn(badgeColor ?? BrandColors.ember),
                             fontSize: 10,
                             fontWeight: FontWeight.w800,
                           ),

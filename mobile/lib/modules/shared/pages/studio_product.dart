@@ -385,11 +385,6 @@ Widget _heading(String text, Color ink) => Semantics(
   ),
 );
 
-/// The words over a fill: white, near black where white wouldn't read.
-Color _on(Color background) => contrastRatio(Colors.white, background) >= 2.6
-    ? Colors.white
-    : const Color(0xFF111111);
-
 class _Gallery extends StatelessWidget {
   const _Gallery({
     required this.node,
@@ -904,7 +899,7 @@ class _Cell extends StatelessWidget {
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
-                color: selected ? _on(accent) : ink,
+                color: selected ? inkOn(accent) : ink,
                 decoration: soldOut ? TextDecoration.lineThrough : null,
               ),
             ),
@@ -1016,7 +1011,7 @@ class _Buy extends ConsumerWidget {
       Key? key,
     }) {
       final fill = outlined ? Colors.transparent : accent;
-      final fore = outlined ? inks.ink : _on(accent);
+      final fore = outlined ? inks.ink : inkOn(accent);
       return Expanded(
         child: SizedBox(
           height: 52,

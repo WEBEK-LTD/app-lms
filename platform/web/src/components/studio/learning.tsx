@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { StudioNode } from "@/lib/pages/types";
 import { phonePicture } from "@/lib/studio-market/phone-pictures";
+import { inkOn } from "./inks";
 
 /**
  * 123 A `learning` card in the editor's phone, as the app draws it for a
@@ -243,7 +244,7 @@ function PanelCard({ node, section, dark, color, words, title, accent }: { node:
             </span>
             <span style={{ fontSize: 12, opacity: 0.72 }}>{words.ringChip ?? LEARNING_WORDS_EN.ringChip}</span>
           </div>
-          <div style={{ marginTop: 16, height: 56, borderRadius: 14, background: accent, color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", gap: 10, fontSize: 15.5, fontWeight: 700 }}>
+          <div style={{ marginTop: 16, height: 56, borderRadius: 14, background: accent, color: inkOn(accent), display: "flex", alignItems: "center", justifyContent: "center", gap: 10, fontSize: 15.5, fontWeight: 700 }}>
             {node.text || (words.ringResume ?? LEARNING_WORDS_EN.ringResume)}
             {icon("play_arrow", { fontSize: 20 })}
           </div>

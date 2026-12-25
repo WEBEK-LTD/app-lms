@@ -161,9 +161,9 @@ class _Tones {
       field = p.isDark
           ? Colors.white.withValues(alpha: 0.05)
           : Color.alphaBlend(tone.withValues(alpha: 0.035), Colors.white),
-      onTone = tone.computeLuminance() > 0.5
-          ? const Color(0xFF1A0D13)
-          : Colors.white;
+      onTone = contrastRatio(Colors.white, tone) >= 2.6
+          ? Colors.white
+          : const Color(0xFF1A0D13);
 
   final AppPalette p;
   final Color tone;
@@ -393,6 +393,9 @@ class _CardPreview extends StatelessWidget {
     final paper = t.p.isDark
         ? Color.lerp(t.tone, const Color(0xFFFFF6F2), 0.86)!
         : const Color(0xFFFFFBF8);
+    // 295.10 The paper is light by night too: the look's colour as it reads
+    // there (the night's pink went unread).
+    final label = readableOn(t.tone, paper);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Semantics(
@@ -458,7 +461,7 @@ class _CardPreview extends StatelessWidget {
                               AppIcon(
                                 icon ?? AppIcons.florist,
                                 size: 14,
-                                color: t.tone,
+                                color: label,
                                 filled: true,
                               ),
                               const SizedBox(width: 6),
@@ -468,7 +471,7 @@ class _CardPreview extends StatelessWidget {
                                   fontSize: 10.5,
                                   fontWeight: FontWeight.w800,
                                   letterSpacing: 1.4,
-                                  color: t.tone,
+                                  color: label,
                                 ),
                               ),
                             ],

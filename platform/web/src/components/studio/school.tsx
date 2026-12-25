@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import type { StudioNode } from "@/lib/pages/types";
-import { mix } from "./app-screens";
+import { mix } from "./inks";
 
 /**
  * 128 A `school` element in the editor's phone, as the app draws it for a

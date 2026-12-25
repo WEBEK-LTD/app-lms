@@ -339,10 +339,10 @@ class _HeroButton extends StatelessWidget {
               alignment: Alignment.center,
               child: Text(
                 badge!,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 10.5,
                   fontWeight: FontWeight.w800,
-                  color: Colors.white,
+                  color: inkOn(p.accent),
                 ),
               ),
             ),
@@ -521,7 +521,7 @@ class _KindTile extends StatelessWidget {
                       child: MarketPill(
                         text: kind.badge!,
                         background: p.accent,
-                        color: Colors.white,
+                        color: inkOn(p.accent),
                       ),
                     ),
                   Padding(
@@ -910,7 +910,7 @@ class _Club extends StatelessWidget {
                     MarketPill(
                       text: l10n.marketClub.toUpperCaseIn(context),
                       background: p.accent,
-                      color: Colors.white,
+                      color: inkOn(p.accent),
                       icon: Symbols.workspace_premium_rounded,
                     ),
                     const SizedBox(height: 10),
@@ -1150,8 +1150,10 @@ class MarketVendorCard extends ConsumerWidget {
                                     ? l10n.marketClosedOpens(vendor.opensAt!)
                                     : l10n.marketClosed)
                               : l10n.marketBusy,
+                          // White by day and by night, so its words are the
+                          // day's.
                           background: Colors.white,
-                          color: p.text,
+                          color: BrandColors.midnight,
                           icon: closed
                               ? Symbols.lock_clock_rounded
                               : Symbols.hourglass_top_rounded,
@@ -1169,7 +1171,7 @@ class MarketVendorCard extends ConsumerWidget {
                       child: MarketPill(
                         text: promo,
                         background: p.accent,
-                        color: Colors.white,
+                        color: inkOn(p.accent),
                         icon: Symbols.local_offer_rounded,
                       ),
                     ),
@@ -1373,7 +1375,7 @@ class _VendorTile extends StatelessWidget {
                       child: MarketPill(
                         text: l10n.marketFreeDelivery,
                         background: p.success,
-                        color: Colors.white,
+                        color: inkOn(p.success),
                       ),
                     ),
                   PositionedDirectional(

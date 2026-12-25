@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { STUDIO_TRACKING_DEFAULTS, type StudioNode } from "@/lib/pages/types";
+import { inkOn, luminance, mix, readableOn } from "./inks";
 import { NearbyMore, ownGreeting, RideHeadline, TripCard } from "./tracking-more";
 
 /**
@@ -68,14 +69,6 @@ export function liveWords(lang: string): LiveWords {
   return SAMPLES[(lang in SAMPLES ? lang : "en") as keyof typeof SAMPLES];
 }
 
-/** Two #RRGGBB colours mixed. */
-function mix(a: string, b: string, t: number): string {
-  const x = parseInt(a.slice(1), 16);
-  const y = parseInt(b.slice(1), 16);
-  const ch = (s: number) => Math.round(((x >> s) & 255) * (1 - t) + ((y >> s) & 255) * t);
-  return `#${[16, 8, 0].map((s) => ch(s).toString(16).padStart(2, "0")).join("")}`;
-}
-
 const ICON: CSSProperties = { fontVariationSettings: "'FILL' 1", lineHeight: 1 };
 
 /**
@@ -109,7 +102,8 @@ export function TrackingCard({ node, lang, dark, brand, second, color }: { node:
     );
   }
   if (style === "driver") {
-    const soft = mix(accent, "#FFFFFF", 0.6);
+    // 295.10 Lighter than the accent on a dark card, whose words are light; on a light one the accent itself, dark enough to read.
+    const soft = luminance(ink ?? (dark ? "#F4EFE6" : "#0E0D24")) > 0.5 ? mix(accent, "#FFFFFF", 0.6) : readableOn(accent, "#FFFFFF");
     return (
       <span data-studio-tracking="driver" style={{ display: "flex", alignItems: "center", gap: 12 }}>
         {node.image_url ? (
@@ -127,7 +121,7 @@ export function TrackingCard({ node, lang, dark, brand, second, color }: { node:
             {w.driverFacts}
           </span>
         </span>
-        <span style={{ width: 42, height: 42, borderRadius: 21, background: accent, color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}>
+        <span style={{ width: 42, height: 42, borderRadius: 21, background: accent, color: inkOn(accent), display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}>
           <span className="material-symbols-rounded" aria-hidden="true" style={{ ...ICON, fontSize: 22 }}>
             call
           </span>
@@ -146,7 +140,7 @@ export function TrackingCard({ node, lang, dark, brand, second, color }: { node:
           <span style={{ fontSize: 14, fontWeight: 800 }}>{w.shipmentTitle}</span>
           <span style={{ fontSize: 12, opacity: 0.72 }}>{w.shipmentLine}</span>
         </span>
-        <span style={{ height: 30, padding: "0 12px", borderRadius: 15, background: accent, color: "#FFFFFF", fontSize: 12, fontWeight: 800, display: "flex", alignItems: "center" }}>{w.track}</span>
+        <span style={{ height: 30, padding: "0 12px", borderRadius: 15, background: accent, color: inkOn(accent), fontSize: 12, fontWeight: 800, display: "flex", alignItems: "center" }}>{w.track}</span>
       </span>
       <span aria-hidden="true" style={{ display: "flex", gap: 4 }}>
         {[0, 1, 2, 3].map((i) => (

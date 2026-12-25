@@ -4,6 +4,7 @@ import type { PageColours } from "@/lib/studio/page-colours";
 import type { ScreenDrawing } from "@/lib/studio/screen-drawing";
 import type { AccountMenuEntry, CourseCardLook, CoursePageLook, StudioScreens } from "@/lib/studio/screens";
 import { screenWords, type ScreenWords } from "@/lib/studio/screen-words";
+import { alpha, inkOn, luminance, mix, readableOn, visibleOn } from "./inks";
 
 /**
  * 124.8 The app's own screens in Studio's canvas, as the app draws them
@@ -61,39 +62,6 @@ interface Palette {
   /** A quieter fill than the cards', and the colour of long texts. */
   muted: string;
   body: string;
-}
-
-function hex(c: string): [number, number, number] {
-  const m = /^#?([0-9a-f]{6})$/i.exec(c.trim());
-  const n = m ? parseInt(m[1]!, 16) : 0;
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-}
-/** `a` towards `b` by `t` (Color.lerp). */
-export function mix(a: string, b: string, t: number): string {
-  const x = hex(a);
-  const y = hex(b);
-  return `#${x.map((v, i) => Math.round(v + (y[i]! - v) * t).toString(16).padStart(2, "0")).join("")}`;
-}
-export function alpha(c: string, a: number): string {
-  const [r, g, b] = hex(c);
-  return `rgba(${r},${g},${b},${a})`;
-}
-export function luminance(c: string): number {
-  const ch = hex(c).map((v) => {
-    const s = v / 255;
-    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * ch[0]! + 0.7152 * ch[1]! + 0.0722 * ch[2]!;
-}
-export function contrast(a: string, b: string): number {
-  const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p);
-  return (x! + 0.05) / (y! + 0.05);
-}
-/** 110 In the dark the brand colour stays when it stands out (3:1), else it is lightened. */
-function visibleOn(colour: string, on: string): string {
-  let c = colour;
-  for (let i = 0; i < 10 && contrast(c, on) < 3; i++) c = mix(c, "#FFFFFF", 0.2);
-  return c;
 }
 
 /** The app's colours by day or by night; 295.10 on the look's own page and cards where it sets them, as the app mixes the rest from those (`_withNight`, `_withDay` there). */
@@ -405,10 +373,10 @@ function Sheet({ ctx }: { ctx: Ctx }) {
       <div key={c.id} data-sheet-postcard="" style={{ display: "flex", flexDirection: "column", marginBottom: 24 }}>
         <div style={{ position: "relative" }}>
           {photo(c.imageUrl, i % 3 === 0 ? 180 : 150, 14)}
-          {tag ? <span data-sheet-tag="" style={{ position: "absolute", top: 10, insetInlineStart: 10, padding: "5px 9px", borderRadius: 9, background: onMain ? p.primary : "#FFFFFF", color: onMain ? "#FFFFFF" : p.primary, ...kicker }}>{caps(tag)}</span> : null}
+          {tag ? <span data-sheet-tag="" style={{ position: "absolute", top: 10, insetInlineStart: 10, padding: "5px 9px", borderRadius: 9, background: onMain ? p.primary : "#FFFFFF", color: onMain ? p.onPrimary : readableOn(p.primary, "#FFFFFF"), ...kicker }}>{caps(tag)}</span> : null}
           {i === 0 ? (
             <span data-sheet-enrolled="" style={{ position: "absolute", top: 10, insetInlineEnd: 10, width: 26, height: 26, borderRadius: 13, background: p.accent, display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <I name="check" size={16} color="#FFFFFF" />
+              <I name="check" size={16} color={inkOn(p.accent)} />
             </span>
           ) : null}
         </div>
@@ -425,7 +393,7 @@ function Sheet({ ctx }: { ctx: Ctx }) {
       </div>
       <div style={{ marginTop: 16, height: 48, padding: 4, borderRadius: 14, background: p.dark ? "#14243A" : "#EAEFF4", display: "flex" }}>
         {[w.all, ...tags].map((name, i) => (
-          <span key={name} style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 10, fontSize: 14, fontWeight: 700, background: i === 0 ? p.primary : "transparent", color: i === 0 ? "#FFFFFF" : p.textSecondary }}>
+          <span key={name} style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 10, fontSize: 14, fontWeight: 700, background: i === 0 ? p.primary : "transparent", color: i === 0 ? p.onPrimary : p.textSecondary }}>
             {name}
           </span>
         ))}

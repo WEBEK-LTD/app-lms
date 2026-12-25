@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
 import { journeyEntryIndex, orderJourneyStep, SAMPLE_JOURNEY_ORDER } from "@/lib/studio/order-journey";
 import { entryText } from "@/lib/studio/premium-content";
-import { alpha, CARD_SHADOW, Icon, tones, type PremiumProps } from "./shared";
+import { alpha, inkOn } from "../inks";
+import { CARD_SHADOW, Icon, tones, type PremiumProps } from "./shared";
 
 const MONO = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
 
@@ -33,7 +34,7 @@ export function Timeline(p: PremiumProps) {
 function Steps(p: PremiumProps) {
   const { node, dark, brand, lang, defaultLang } = p;
   const rtl = lang === "ar";
-  const t = tones(dark);
+  const t = tones(p);
   const entries = node.entries ?? [];
   const active = node.timeline?.source === "latest_order" ? journeyEntryIndex(orderJourneyStep(SAMPLE_JOURNEY_ORDER), entries.length) : entries.findIndex((e) => e.highlight);
   const done = (i: number) => active >= 0 && i <= active;
@@ -54,7 +55,7 @@ function Steps(p: PremiumProps) {
         background: done(i) ? brand : t.card,
         border: done(i) ? undefined : `2px solid ${t.track}`,
         boxShadow: i === active ? `0 0 0 6px ${alpha(brand, 0.18)}` : undefined,
-        color: "#FFFFFF",
+        color: inkOn(brand),
         zIndex: 1,
       }}
     >

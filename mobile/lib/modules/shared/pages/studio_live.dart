@@ -301,7 +301,11 @@ class _Live extends ConsumerWidget {
         );
       case StudioTrackingStyle.driver:
         final picture = live.photo ?? photo;
-        final soft = Color.lerp(accent, Colors.white, 0.6)!;
+        // 295.10 Lighter than the accent on a dark card, whose words are
+        // light; on a light one the accent itself, dark enough to read.
+        final soft = ink.computeLuminance() > 0.5
+            ? Color.lerp(accent, Colors.white, 0.6)!
+            : readableOn(accent, Colors.white);
         return InkWell(
           key: const ValueKey('studio-tracking-driver'),
           onTap: open,
@@ -377,7 +381,7 @@ class _Live extends ConsumerWidget {
                       child: Icon(
                         symbolByName('call'),
                         size: 22,
-                        color: Colors.white,
+                        color: inkOn(accent),
                       ),
                     ),
                   ),
@@ -444,7 +448,7 @@ class _Live extends ConsumerWidget {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w800,
-                        color: p.onPrimary,
+                        color: inkOn(accent),
                       ),
                     ),
                   ),

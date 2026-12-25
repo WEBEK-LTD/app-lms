@@ -81,7 +81,7 @@ class _StudioDeliverySlotsViewState
     final p = context.palette;
     final ink = widget.color ?? p.text;
     final lit = widget.accent ?? ink;
-    final onLit = lit.computeLuminance() > 0.5 ? Colors.black : Colors.white;
+    final onLit = inkOn(lit);
     final days = _days(rules);
     if (days.isEmpty) {
       return Text(

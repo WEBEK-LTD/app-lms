@@ -1,5 +1,6 @@
 import { entryText, statNumber } from "@/lib/studio/premium-content";
-import { alpha, CARD_SHADOW, Icon, tones, type PremiumProps } from "./shared";
+import { alpha } from "../inks";
+import { CARD_SHADOW, Icon, tones, type PremiumProps } from "./shared";
 
 /**
  * 129.13 Big numbers with their labels as the app draws them (where they
@@ -10,7 +11,7 @@ import { alpha, CARD_SHADOW, Icon, tones, type PremiumProps } from "./shared";
  */
 export function Stats(p: PremiumProps) {
   const { node, dark, brand, accent, lang, defaultLang } = p;
-  const t = tones(dark);
+  const t = tones(p);
   const cards = node.stats?.style === "cards";
   const entries = node.entries ?? [];
   const size = node.font?.size ?? 28;

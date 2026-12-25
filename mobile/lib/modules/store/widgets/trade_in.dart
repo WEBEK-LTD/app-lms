@@ -98,7 +98,7 @@ class TradeInCard extends ConsumerWidget {
                   style: FilledButton.styleFrom(
                     minimumSize: const Size(0, 44),
                     backgroundColor: tint,
-                    foregroundColor: _onColor(tint),
+                    foregroundColor: inkOn(tint),
                     shape: const StadiumBorder(),
                   ),
                   onPressed: () => context.push(Paths.tradeIn),
@@ -113,10 +113,6 @@ class TradeInCard extends ConsumerWidget {
     );
   }
 }
-
-/// White or near-black, whichever reads on [c].
-Color _onColor(Color c) =>
-    c.computeLuminance() > 0.45 ? const Color(0xFF111111) : Colors.white;
 
 /// The estimator: the device, its storage and its grade, then what it is
 /// worth, and "Start trade-in" (the customer's name and phone, sent).
@@ -177,7 +173,7 @@ class _TradeInEstimatorState extends ConsumerState<TradeInEstimator> {
       selectedColor: tint,
       labelStyle: TextStyle(
         fontWeight: FontWeight.w700,
-        color: on ? _onColor(tint) : box.ink,
+        color: on ? inkOn(tint) : box.ink,
       ),
       side: BorderSide(color: on ? tint : box.line),
       backgroundColor: widget.boxed ? Colors.transparent : p.surface,
@@ -330,7 +326,7 @@ class _TradeInEstimatorState extends ConsumerState<TradeInEstimator> {
                 style: FilledButton.styleFrom(
                   minimumSize: const Size(0, 44),
                   backgroundColor: tint,
-                  foregroundColor: _onColor(tint),
+                  foregroundColor: inkOn(tint),
                   shape: const StadiumBorder(),
                   padding: const EdgeInsets.symmetric(
                     horizontal: 18,

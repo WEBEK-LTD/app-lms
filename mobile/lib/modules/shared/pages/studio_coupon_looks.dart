@@ -45,6 +45,8 @@ class StudioCouponLook extends StatelessWidget {
     final p = context.palette;
     final offerText = _offerText(context);
     final minOrder = offer?.minOrder;
+    // 295.10 The words over the coupon's own colour, a yellow one too.
+    final onColor = inkOn(color);
     final copy = DecoratedBox(
       decoration: BoxDecoration(
         color: color,
@@ -55,12 +57,12 @@ class StudioCouponLook extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            AppIcon(AppIcons.copy, size: 16, color: p.onPrimary),
+            AppIcon(AppIcons.copy, size: 16, color: onColor),
             const SizedBox(width: 4),
             Text(
               l10n.copy,
               style: TextStyle(
-                color: p.onPrimary,
+                color: onColor,
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
               ),
@@ -121,12 +123,12 @@ class StudioCouponLook extends StatelessWidget {
                           offerText,
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            color: p.onPrimary,
+                            color: onColor,
                             fontSize: 14,
                             fontWeight: FontWeight.w800,
                           ),
                         )
-                      : AppIcon(AppIcons.gift, color: p.onPrimary, size: 26),
+                      : AppIcon(AppIcons.gift, color: onColor, size: 26),
                 ),
                 Expanded(
                   child: Padding(

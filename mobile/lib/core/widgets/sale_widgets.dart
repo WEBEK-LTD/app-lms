@@ -99,7 +99,7 @@ class _SaleCountdownState extends State<SaleCountdown> {
           style: TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.w700,
-            color: color,
+            color: readableOn(color, p.surface),
             fontFeatures: const [FontFeature.tabularFigures()],
           ),
         ),
@@ -133,11 +133,11 @@ class _SaleCountdownState extends State<SaleCountdown> {
                 ),
                 child: Text(
                   '${two(value)} $unit',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w800,
-                    color: Colors.white,
-                    fontFeatures: [FontFeature.tabularFigures()],
+                    color: widget.onDark ? Colors.white : inkOn(color),
+                    fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
               ),
@@ -158,8 +158,7 @@ class SaleChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final p = context.palette;
-    final bg = color ?? p.accent;
+    final bg = color ?? context.palette.accent;
     return DecoratedBox(
       decoration: BoxDecoration(
         color: bg,
@@ -174,7 +173,7 @@ class SaleChip extends StatelessWidget {
           style: TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.w800,
-            color: contrastRatio(Colors.white, bg) >= 3 ? Colors.white : p.text,
+            color: inkOn(bg),
           ),
         ),
       ),
@@ -209,7 +208,11 @@ class SalePrice extends StatelessWidget {
           style: TextStyle(
             fontSize: size,
             fontWeight: FontWeight.w800,
-            color: onDark ? Colors.white : (color ?? p.text),
+            color: onDark
+                ? Colors.white
+                : color == null
+                ? p.text
+                : readableOn(color!, p.surface),
           ),
         ),
         Text(
@@ -276,7 +279,10 @@ class SaleStockBar extends StatelessWidget {
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w700,
-              color: c,
+              // 295.10 The bar in the sale's colour, its words where they read.
+              color: onDark
+                  ? c
+                  : readableOn(c, p.isDark ? p.surface : p.background),
             ),
           ),
         ],
@@ -347,10 +353,10 @@ class SaleCorner extends StatelessWidget {
                       alignment: Alignment.center,
                       child: Text(
                         percentText(context.l10n.saleOff(sale.percentOff)),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.w800,
-                          color: Colors.white,
+                          color: inkOn(color),
                         ),
                       ),
                     ),

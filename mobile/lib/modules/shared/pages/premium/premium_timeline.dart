@@ -4,6 +4,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../../../../core/api/models/models.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/app_theme.dart' show codeFontFamily;
+import '../../../../core/theme/palette.dart';
 import '../../../../core/theme/symbol_names.dart';
 import 'premium_shared.dart';
 
@@ -67,7 +68,7 @@ class PremiumTimeline extends StatelessWidget {
                         : symbolByName(icon))
                   : Symbols.check_rounded,
               size: 16,
-              color: Colors.white,
+              color: inkOn(tones.brand),
             )
           : icon == null
           ? null

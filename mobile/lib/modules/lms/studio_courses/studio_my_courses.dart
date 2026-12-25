@@ -516,7 +516,7 @@ class _Finished extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w800,
-                      color: colors.accent,
+                      color: colors.accentInk,
                     ),
                   ),
                 )
@@ -525,7 +525,7 @@ class _Finished extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w800,
-                    color: colors.accent,
+                    color: colors.accentInk,
                   ),
                 ),
         ),
@@ -669,7 +669,7 @@ class _ListItem extends StatelessWidget {
                     fontSize: faculty ? 10.5 : 12,
                     letterSpacing: faculty ? 1.2 : 0,
                     fontWeight: FontWeight.w700,
-                    color: faculty ? colors.accent : p.textSecondary,
+                    color: faculty ? colors.accentInk : p.textSecondary,
                   ),
                 ),
               const SizedBox(height: 3),

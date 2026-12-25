@@ -116,10 +116,10 @@ class PremiumProfileCard extends ConsumerWidget {
                               ? AppNetworkImage(url: photo, seed: name.hashCode)
                               : Center(
                                   child: name.trim().isEmpty
-                                      ? const Icon(
+                                      ? Icon(
                                           Symbols.person_rounded,
                                           size: 40,
-                                          color: Colors.white,
+                                          color: inkOn(tones.brand),
                                         )
                                       : Text(
                                           name
@@ -127,10 +127,10 @@ class PremiumProfileCard extends ConsumerWidget {
                                               .characters
                                               .first
                                               .toUpperCaseIn(context),
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 32,
                                             fontWeight: FontWeight.w800,
-                                            color: Colors.white,
+                                            color: inkOn(tones.brand),
                                           ),
                                         ),
                                 ),

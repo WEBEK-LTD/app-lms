@@ -4,6 +4,9 @@ import { useState } from "react";
 import type { Pickable } from "@/lib/hosted/pages/pickable";
 import type { StudioNode } from "@/lib/pages/types";
 import { Icon } from "@/components/icon";
+import type { PageColours } from "@/lib/studio/page-colours";
+import { appPalette } from "./app-screens";
+import { alpha, inkOn } from "./inks";
 import { entryText } from "./premium-motion";
 
 /**
@@ -28,20 +31,35 @@ const SAMPLE_CHART = {
   unit: "cm" as const,
 };
 
+interface Look {
+  dark: boolean;
+  brand: string;
+  accent?: string | null;
+  /** The template's own page and card colours; without them the app's. */
+  pageColours?: PageColours;
+  color?: string;
+}
+
 interface Ink {
   ink: string;
+  /** Quieter words on the page: the element's colour, softer, else the app's quiet ink. */
   muted: string;
   line: string;
+  edge: string;
   fill: string;
   onFill: string;
   surface: string;
   /** What is written on [surface]: the page's own ink there, whatever the element's colour, as in the app. */
   onSurface: string;
+  onSurfaceMuted: string;
 }
 
-function inkOf(dark: boolean, brand: string, color?: string): Ink {
-  const onSurface = dark ? "#F3F0EA" : "#1E1B18";
-  return { ink: color ?? onSurface, onSurface, muted: dark ? "rgba(243,240,234,0.7)" : "rgba(30,27,24,0.64)", line: dark ? "#34312C" : "#E4DFD6", fill: brand, onFill: "#FFFFFF", surface: dark ? "#1E1D1A" : "#FFFFFF" };
+/** The element's colours as the app has them (studio_shop_helpers.dart): its own for its words, button and lines, else the app's palette. */
+function inkOf(props: Look): Ink {
+  const { dark, color } = props;
+  const p = appPalette(dark, props.brand, props.accent ?? null, props.pageColours);
+  const fill = color ?? p.accent;
+  return { ink: color ?? p.text, onSurface: p.text, onSurfaceMuted: p.textSecondary, muted: color ? alpha(color, 0.72) : p.textSecondary, line: color ? alpha(color, 0.22) : p.border, edge: p.border, fill, onFill: inkOn(fill), surface: p.surface };
 }
 
 function Button({ label, k }: { label: string; k: Ink }) {
@@ -53,11 +71,11 @@ function Button({ label, k }: { label: string; k: Ink }) {
   );
 }
 
-export function SizeFinderCanvas({ node, pickable, dark, brand, color, title, button }: { node: StudioNode; pickable: Pickable; dark: boolean; brand: string; color?: string; title: string; button: string }) {
+export function SizeFinderCanvas({ node, pickable, title, button, ...look }: Look & { node: StudioNode; pickable: Pickable; title: string; button: string }) {
   const own = pickable.commerce?.sizeChart ?? null;
   const chart = own ?? SAMPLE_CHART;
   const [at, setAt] = useState(Math.min(2, chart.rows.length - 1));
-  const k = inkOf(dark, brand, color);
+  const k = inkOf(look);
   const row = chart.rows[at] ?? chart.rows[0]!;
   void node;
   return (
@@ -88,10 +106,10 @@ export function SizeFinderCanvas({ node, pickable, dark, brand, color, title, bu
   );
 }
 
-export function SwatchesCanvas({ node, lang, def, dark, brand, color, title, button }: { node: StudioNode; lang: string; def: string; dark: boolean; brand: string; color?: string; title: string; button: string }) {
+export function SwatchesCanvas({ node, lang, def, title, button, ...look }: Look & { node: StudioNode; lang: string; def: string; title: string; button: string }) {
   const entries = node.entries ?? [];
   const [at, setAt] = useState(Math.max(0, entries.findIndex((e) => e.highlight)));
-  const k = inkOf(dark, brand, color);
+  const k = inkOf(look);
   const size = node.swatches?.size ?? 36;
   const square = node.swatches?.shape === "square";
   const chosen = entries[at] ?? entries[0];
@@ -101,7 +119,7 @@ export function SwatchesCanvas({ node, lang, def, dark, brand, color, title, but
       <span style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 2 }}>
         {entries.map((e, i) => (
           <span key={i} role="button" onClick={() => setAt(i)} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4, cursor: "pointer", flex: "0 0 auto" }}>
-            <span style={{ width: size, height: size, borderRadius: square ? 10 : size, background: e.color ?? "#CCCCCC", boxShadow: i === at ? `0 0 0 2px ${dark ? "#1E1D1A" : "#FFFFFF"}, 0 0 0 4px ${k.ink}` : `inset 0 0 0 1px rgba(0,0,0,0.08)` }} />
+            <span style={{ width: size, height: size, borderRadius: square ? 10 : size, background: e.color ?? "#CCCCCC", boxShadow: i === at ? `0 0 0 2px ${k.surface}, 0 0 0 4px ${k.ink}` : `inset 0 0 0 1px rgba(0,0,0,0.08)` }} />
             <span style={{ fontSize: 11, fontWeight: i === at ? 800 : 500, color: i === at ? k.ink : k.muted }}>{entryText(e, "subtitle", lang, def) || entryText(e, "title", lang, def)}</span>
           </span>
         ))}
@@ -111,7 +129,7 @@ export function SwatchesCanvas({ node, lang, def, dark, brand, color, title, but
           <span style={{ width: 28, height: 28, borderRadius: 28, background: chosen.color ?? "#CCCCCC", flex: "0 0 auto" }} />
           <span style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
             <span style={{ fontWeight: 700, fontSize: 13.5 }}>{entryText(chosen, "title", lang, def)}</span>
-            {entryText(chosen, "text", lang, def) ? <span style={{ fontSize: 12, color: k.muted }}>{entryText(chosen, "text", lang, def)}</span> : null}
+            {entryText(chosen, "text", lang, def) ? <span style={{ fontSize: 12, color: k.onSurfaceMuted }}>{entryText(chosen, "text", lang, def)}</span> : null}
           </span>
         </span>
       ) : null}
@@ -120,12 +138,12 @@ export function SwatchesCanvas({ node, lang, def, dark, brand, color, title, but
   );
 }
 
-export function QuizCanvas({ node, lang, def, dark, brand, color, title, button }: { node: StudioNode; lang: string; def: string; dark: boolean; brand: string; color?: string; title: string; button: string }) {
+export function QuizCanvas({ node, lang, def, title, button, ...look }: Look & { node: StudioNode; lang: string; def: string; title: string; button: string }) {
   const questions = node.quiz?.questions ?? [];
   const results = node.entries ?? [];
   const [step, setStep] = useState(0);
   const [votes, setVotes] = useState<number[]>([]);
-  const k = inkOf(dark, brand, color);
+  const k = inkOf(look);
   const done = step >= questions.length && questions.length > 0;
   const winner = (() => {
     const counts = results.map((_, i) => votes.filter((v) => v % Math.max(1, results.length) === i).length);

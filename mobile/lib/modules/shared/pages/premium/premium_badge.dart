@@ -36,11 +36,9 @@ class PremiumBadge extends StatelessWidget {
     final tones = PremiumTones.of(context, dark: dark);
     final style = node.premium?.badge ?? StudioBadgeStyle.pill;
     final g = node.gradient;
-    final gradient = premiumGradient(
-      parseHexColor(g?.from) ?? tones.brand,
-      parseHexColor(g?.to) ?? tones.accent,
-      g == null ? 90 : g.angle,
-    );
+    final from = parseHexColor(g?.from) ?? tones.brand;
+    final to = parseHexColor(g?.to) ?? tones.accent;
+    final gradient = premiumGradient(from, to, g == null ? 90 : g.angle);
     final own = parseHexColor(
       dark ? (node.darkColor ?? node.color) : node.color,
     );
@@ -80,7 +78,7 @@ class PremiumBadge extends StatelessWidget {
     }
     final size = node.font?.size ?? 12;
     final ink = switch (style) {
-      StudioBadgeStyle.gradient => Colors.white,
+      StudioBadgeStyle.gradient => inkOn(Color.lerp(from, to, 0.5)!),
       StudioBadgeStyle.glass => own ?? tones.ink,
       _ => tone,
     };
@@ -106,9 +104,7 @@ class PremiumBadge extends StatelessWidget {
         boxShadow: style == StudioBadgeStyle.gradient
             ? [
                 BoxShadow(
-                  color: (parseHexColor(g?.from) ?? tones.brand).withValues(
-                    alpha: 0.3,
-                  ),
+                  color: from.withValues(alpha: 0.3),
                   blurRadius: 16,
                   offset: const Offset(0, 6),
                 ),

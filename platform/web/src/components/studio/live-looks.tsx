@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { StudioLiveLook, StudioNode } from "@/lib/pages/types";
+import { inkOn } from "./inks";
 
 /**
  * 130 The live cards' premium looks in the editor's phone (`live_status`
@@ -192,7 +193,7 @@ export function LiveLookCard({ node, lang, dark, brand, color }: { node: StudioN
       </span>
       {minutes}
       {look === "hero" && node.icon ? (
-        <span aria-hidden="true" style={{ width: 44, height: 44, borderRadius: 22, background: accent, color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}>
+        <span aria-hidden="true" style={{ width: 44, height: 44, borderRadius: 22, background: accent, color: inkOn(accent), display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}>
           <span className="material-symbols-rounded" style={{ ...ICON, fontSize: 22 }}>{node.icon}</span>
         </span>
       ) : null}

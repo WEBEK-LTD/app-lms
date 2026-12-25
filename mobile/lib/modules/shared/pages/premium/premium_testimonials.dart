@@ -5,6 +5,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../../../../core/api/models/models.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/providers.dart';
+import '../../../../core/theme/palette.dart';
 import '../../../../core/widgets/common.dart';
 import 'premium_shared.dart';
 import '../../../../core/format/text_case.dart';
@@ -190,8 +191,8 @@ class _QuoteCard extends StatelessWidget {
                                             .characters
                                             .first
                                             .toUpperCaseIn(context),
-                                  style: const TextStyle(
-                                    color: Colors.white,
+                                  style: TextStyle(
+                                    color: inkOn(tones.brand),
                                     fontWeight: FontWeight.w800,
                                     fontSize: 16,
                                   ),

@@ -12,7 +12,7 @@ import { Icon, tones, type PremiumProps } from "./shared";
  */
 export function Progress(p: PremiumProps) {
   const { node, dark, brand, accent, lang, defaultLang } = p;
-  const t = tones(dark);
+  const t = tones(p);
   const style = node.progress?.style ?? "bars";
   const entries = node.entries ?? [];
   const rtl = lang === "ar";

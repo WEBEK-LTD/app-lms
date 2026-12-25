@@ -1,5 +1,8 @@
 import type { CSSProperties } from "react";
 import type { LanguageCode, StudioNode, StudioSurface } from "@/lib/pages/types";
+import type { PageColours } from "@/lib/studio/page-colours";
+import { appPalette } from "../app-screens";
+import { alpha } from "../inks";
 import { mirrored } from "../mirrored";
 
 /**
@@ -41,6 +44,8 @@ export interface PremiumProps {
   dark: boolean;
   brand: string;
   accent: string | null | undefined;
+  /** The template's own page and card colours; without them the app's. */
+  pageColours?: PageColours;
   /** The element's own text colour, by day or night. */
   color: string | undefined;
   words: PremiumWords;
@@ -48,17 +53,11 @@ export interface PremiumProps {
   editing: boolean;
 }
 
-/** A #RRGGBB colour at a strength. */
-export function alpha(hex: string, opacity: number): string {
-  const n = parseInt(hex.slice(1), 16);
-  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${Math.max(0, Math.min(1, opacity))})`;
-}
-
-/** The premium cards' colours: their surface, edge, words and quieter words. */
-export function tones(dark: boolean) {
-  return dark
-    ? { card: "#1D1B2C", edge: "rgba(255,255,255,0.09)", ink: "#F4EFE6", muted: "#B7B3C9", track: "rgba(255,255,255,0.12)", gold: "#F0C063" }
-    : { card: "#FFFFFF", edge: "rgba(14,13,36,0.08)", ink: "#0E0D24", muted: "#5E5B70", track: "rgba(14,13,36,0.08)", gold: "#E8B04B" };
+/** The premium cards' colours as the app has them (`PremiumTones`): from its palette, by night the template's own cards' too. */
+export function tones(props: Pick<PremiumProps, "dark" | "brand" | "accent" | "pageColours">) {
+  const { dark } = props;
+  const p = appPalette(dark, props.brand, props.accent ?? null, props.pageColours);
+  return { card: p.surface, edge: p.border, ink: p.text, muted: p.textSecondary, track: dark ? "rgba(255,255,255,0.12)" : "rgba(14,13,36,0.08)", gold: p.star, accent: p.accent };
 }
 
 /** A soft, wide shadow for the premium cards. */

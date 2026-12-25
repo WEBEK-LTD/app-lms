@@ -179,6 +179,16 @@ Widget? appBarBack(BuildContext context) {
   return const AppBarBackButton();
 }
 
+/// The words over a gold button's gradient ([gold] and a lighter shade of
+/// it): the premium academy's dark ink, white where [gold] is dark.
+Color _onGold(Color gold) {
+  const dark = Color(0xFF2A1D05);
+  final middle = Color.lerp(gold, Colors.white, 0.22)!;
+  return contrastRatio(dark, middle) >= contrastRatio(Colors.white, middle)
+      ? dark
+      : Colors.white;
+}
+
 /// The full-width primary button (Midnight with white text by default).
 class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
@@ -208,12 +218,13 @@ class PrimaryButton extends StatelessWidget {
     final flat = gold != null && GoldButtons.flatOf(context);
     // 258 The band sign-in's: white on its colour, even before it can go.
     final ledger = gold == null ? LedgerButtons.of(context) : null;
-    // On gold, the dark ink the premium academy writes on it.
+    // On gold, the dark ink the premium academy writes on it; 295.10 white
+    // on a dark colour in its place, and near black on a light flat one.
     final ink = ledger != null || flat
-        ? Colors.white
+        ? inkOn(ledger ?? gold!)
         : gold == null
         ? p.onPrimary
-        : const Color(0xFF2A1D05);
+        : _onGold(gold);
     final fg = onPressed == null && !loading && ledger == null
         ? p.textTertiary
         : ink;
@@ -253,14 +264,14 @@ class PrimaryButton extends StatelessWidget {
               ],
             ],
           );
-    // 258 B Flat: the colour, solid, its words white.
+    // 258 B Flat: the colour, solid, its words over it.
     if (gold != null && flat) {
       return FilledButton(
         key: const ValueKey('flat-button'),
         onPressed: loading ? null : onPressed,
         style: FilledButton.styleFrom(
           backgroundColor: gold,
-          foregroundColor: Colors.white,
+          foregroundColor: ink,
           disabledBackgroundColor: loading ? gold : p.segment,
           disabledForegroundColor: p.textTertiary,
           minimumSize: Size.fromHeight(height),
@@ -315,12 +326,12 @@ class PrimaryButton extends StatelessWidget {
         onPressed: loading ? null : onPressed,
         style: FilledButton.styleFrom(
           backgroundColor: ledger,
-          foregroundColor: Colors.white,
+          foregroundColor: ink,
           // Its full colour while it works; paler when it can't be pressed.
           disabledBackgroundColor: loading
               ? ledger
               : ledger.withValues(alpha: 0.45),
-          disabledForegroundColor: Colors.white,
+          disabledForegroundColor: ink,
           minimumSize: Size.fromHeight(height),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),

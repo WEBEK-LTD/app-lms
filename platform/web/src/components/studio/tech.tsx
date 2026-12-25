@@ -4,6 +4,7 @@ import type { StudioNode } from "@/lib/pages/types";
 import { APP_WORDS, type AppWordsLang } from "@/lib/studio/app-words";
 import { specCounts } from "@/lib/studio/list-entries";
 import { isSpecKey, specLabel, type SpecKey } from "@/lib/selling/specs";
+import { inkOn } from "./inks";
 import { SpecWords } from "./spec-words";
 
 /**
@@ -65,15 +66,6 @@ const palette = (dark: boolean, color?: string) => ({
 
 const surface = (dark: boolean) => (dark ? "#15171B" : "#FFFFFF");
 
-/** The words over a fill of the accent (`_onColor` in the app). */
-function onAccent(hex: string): string {
-  const [r, g, b] = [1, 3, 5].map((at) => {
-    const v = parseInt(hex.slice(at, at + 2), 16) / 255;
-    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-  }) as [number, number, number];
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.45 ? "#111111" : "#FFFFFF";
-}
-
 /** 295.10 Whether the element is a box already: the trade-in and Build your PC draw their own card only where it isn't (mobile studio_tech.dart `_boxed`). */
 function boxed(node: StudioNode, dark: boolean): boolean {
   return Boolean((dark ? (node.dark_background ?? node.background) : node.background) || node.gradient || node.image_background_url || (node.border_color && node.border_width));
@@ -99,7 +91,7 @@ const Icon = ({ name, size, color }: { name: string; size: number; color?: strin
 const Heading = ({ children, ink }: { children: string; ink: string }) => <span style={{ fontWeight: 800, fontSize: 17, color: ink, paddingBottom: 10 }}>{children}</span>;
 
 const Button = ({ icon, accent, children, wide = false }: { icon: string; accent: string; children: ReactNode; wide?: boolean }) => (
-  <span style={{ minHeight: 44, padding: "0 20px", borderRadius: 22, background: accent, color: onAccent(accent), display: "inline-flex", alignItems: "center", justifyContent: "center", alignSelf: wide ? "stretch" : "flex-start", gap: 8, fontSize: 14, fontWeight: 700 }}>
+  <span style={{ minHeight: 44, padding: "0 20px", borderRadius: 22, background: accent, color: inkOn(accent), display: "inline-flex", alignItems: "center", justifyContent: "center", alignSelf: wide ? "stretch" : "flex-start", gap: 8, fontSize: 14, fontWeight: 700 }}>
     <Icon name={icon} size={18} />
     {children}
   </span>
@@ -219,7 +211,7 @@ export function TradeInCanvas(props: TechProps) {
   const chips = (of: string[]) => (
     <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
       {of.map((text, i) => (
-        <span key={text} style={{ height: 34, padding: "0 14px", borderRadius: 17, display: "inline-flex", alignItems: "center", fontSize: 13.5, fontWeight: 700, background: i ? "transparent" : accent, color: i ? p.ink : onAccent(accent), border: `1px solid ${i ? p.line : accent}` }}>
+        <span key={text} style={{ height: 34, padding: "0 14px", borderRadius: 17, display: "inline-flex", alignItems: "center", fontSize: 13.5, fontWeight: 700, background: i ? "transparent" : accent, color: i ? p.ink : inkOn(accent), border: `1px solid ${i ? p.line : accent}` }}>
           <bdi>{text}</bdi>
         </span>
       ))}
@@ -274,7 +266,7 @@ export function PcBuilderCanvas(props: TechProps) {
             {i ? <span style={{ width: 14, height: 2, marginTop: 17, background: p.line }} /> : null}
             <span style={{ width: 58, display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
               <span style={{ width: 36, height: 36, borderRadius: 18, display: "grid", placeItems: "center", background: i ? p.fill : accent }}>
-                <Icon name={PART_ICONS[part]!} size={18} color={i ? p.ink : onAccent(accent)} />
+                <Icon name={PART_ICONS[part]!} size={18} color={i ? p.ink : inkOn(accent)} />
               </span>
               <span style={{ maxWidth: 58, fontSize: 10.5, color: p.muted, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{w[PART_WORDS[part]]}</span>
             </span>

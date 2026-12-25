@@ -4,7 +4,8 @@ import { STUDIO_PRODUCT_LOOKS, type StudioNode, type StudioPage, type StudioProd
 import { APP_WORDS, type AppWordsLang } from "@/lib/studio/app-words";
 import { entriesOf } from "@/lib/studio/list-entries";
 import type { PageColours } from "@/lib/studio/page-colours";
-import { alpha, appPalette, contrast } from "./app-screens";
+import { appPalette } from "./app-screens";
+import { alpha, inkOn } from "./inks";
 import { SpecWords } from "./spec-words";
 
 /**
@@ -149,8 +150,6 @@ function inks(dark: boolean, brand: string, color?: string, colours?: PageColour
 
 const PHOTO = { day: "#ECE7E0", night: "#2A2622" };
 
-/** The words over a fill: white, near black where white wouldn't read (`_on` in the app). */
-const onAccent = (hex: string): string => (contrast("#FFFFFF", hex) >= 2.6 ? "#FFFFFF" : "#111111");
 
 function Photo({ url, dark, radius = 0, style }: { url: string | null; dark: boolean; radius?: number; style?: React.CSSProperties }) {
   return <span style={{ display: "block", borderRadius: radius, background: url ? `center / cover no-repeat url("${url}")` : dark ? PHOTO.night : PHOTO.day, ...style }} />;
@@ -273,12 +272,12 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, pageColou
       const line = `1.5px solid ${p.line}`;
       const gone = { opacity: 0.4, textDecoration: "line-through" } as const;
       const chip = (label: string, on: boolean, out = false) => (
-        <span key={label} style={{ padding: "8px 14px", borderRadius: 999, fontSize: 13, fontWeight: 700, border: on ? `1.5px solid ${accent}` : line, background: on ? accent : "transparent", color: on ? onAccent(accent) : p.ink, ...(out ? gone : {}) }}>
+        <span key={label} style={{ padding: "8px 14px", borderRadius: 999, fontSize: 13, fontWeight: 700, border: on ? `1.5px solid ${accent}` : line, background: on ? accent : "transparent", color: on ? inkOn(accent) : p.ink, ...(out ? gone : {}) }}>
           <bdi>{label}</bdi>
         </span>
       );
       const cell = (label: string, on: boolean, out = false) => (
-        <span key={label} style={{ minHeight: 44, padding: "4px 2px", display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", lineHeight: 1.2, borderRadius: 10, fontSize: 13, fontWeight: 700, border: on ? `1.5px solid ${accent}` : line, background: on ? accent : "transparent", color: on ? onAccent(accent) : p.ink, ...(out ? gone : {}) }}>
+        <span key={label} style={{ minHeight: 44, padding: "4px 2px", display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", lineHeight: 1.2, borderRadius: 10, fontSize: 13, fontWeight: 700, border: on ? `1.5px solid ${accent}` : line, background: on ? accent : "transparent", color: on ? inkOn(accent) : p.ink, ...(out ? gone : {}) }}>
           <bdi>{label}</bdi>
         </span>
       );
@@ -374,7 +373,7 @@ export function ProductPartCanvas({ node, pickable, dark, lang, brand, pageColou
     }
     case "product_buy": {
       const radius = node.radius ?? 14;
-      const filled = { flex: "1 1 0", height: 52, borderRadius: radius, background: accent, color: onAccent(accent), display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontWeight: 800, fontSize: 15 } as const;
+      const filled = { flex: "1 1 0", height: 52, borderRadius: radius, background: accent, color: inkOn(accent), display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontWeight: 800, fontSize: 15 } as const;
       return (
         <span {...mark} style={{ display: "flex", alignItems: "center", gap: 10 }}>
           {look === "price" ? (

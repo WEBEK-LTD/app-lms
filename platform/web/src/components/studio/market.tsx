@@ -1,6 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { StudioMarket, StudioNode } from "@/lib/pages/types";
 import { canvasData, dartHash, fill, ltrRun, marketCount, marketSamples, marketWords, pickVendors, type MarketCanvas, type MarketCanvasKind, type MarketCanvasOffer, type MarketCanvasReorder, type MarketCanvasVendor, type MarketWords } from "@/lib/studio/market-canvas";
+import type { PageColours } from "@/lib/studio/page-colours";
+import { appPalette } from "./app-screens";
+import { inkOn, luminance } from "./inks";
 
 /**
  * A `market` element on the editor's canvas: the marketplace section the
@@ -11,20 +14,7 @@ import { canvasData, dartHash, fill, ltrRun, marketCount, marketSamples, marketW
  * resizing it; nothing in here takes a tap.
  */
 
-interface Palette {
-  dark: boolean;
-  primary: string;
-  accent: string;
-  surface: string;
-  text: string;
-  textSecondary: string;
-  textTertiary: string;
-  border: string;
-  success: string;
-  danger: string;
-  star: string;
-  placeholders: readonly string[];
-}
+type Palette = ReturnType<typeof appPalette>;
 
 type Rgb = [number, number, number];
 
@@ -49,77 +39,6 @@ function blend(color: string, alpha: number, under: string): string {
 function rgba(color: string, alpha: number): string {
   const c = rgbOf(color);
   return c ? `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${alpha})` : color;
-}
-
-function luminance(color: string): number {
-  const c = rgbOf(color) ?? [0, 0, 0];
-  const [r, g, b] = c.map((v) => {
-    const s = v / 255;
-    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-  }) as Rgb;
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-
-function contrast(a: string, b: string): number {
-  const la = luminance(a);
-  const lb = luminance(b);
-  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
-}
-
-/** The brand colour as the app's dark theme shows it: lighter, the same hue, until it stands out (`visibleOn`). */
-function visibleOn(color: string, background: string): string {
-  if (!rgbOf(color) || contrast(color, background) >= 3) return color;
-  const [r, g, b] = rgbOf(color)!.map((v) => v / 255) as Rgb;
-  const max = Math.max(r, g, b);
-  const min = Math.min(r, g, b);
-  const d = max - min;
-  const h = d === 0 ? 0 : max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
-  const s = d === 0 ? 0 : d / (1 - Math.abs(max + min - 1));
-  for (let l = (max + min) / 2; l <= 1; l += 0.02) {
-    const c = (1 - Math.abs(2 * l - 1)) * s;
-    const x = c * (1 - Math.abs((h % 2) - 1));
-    const m = l - c / 2;
-    const [r1, g1, b1] = h < 1 ? [c, x, 0] : h < 2 ? [x, c, 0] : h < 3 ? [0, c, x] : h < 4 ? [0, x, c] : h < 5 ? [x, 0, c] : [c, 0, x];
-    const lighter = hexOf([(r1 + m) * 255, (g1 + m) * 255, (b1 + m) * 255]);
-    if (contrast(lighter, background) >= 3) return lighter;
-  }
-  return "#F4EFE6";
-}
-
-const DARK_SURFACE = "#17162E";
-
-/** The app's palette (mobile/lib/core/theme/palette.dart) around the project's colours, light or dark. */
-export function marketPalette(brand: string, accent: string | null | undefined, dark: boolean): Palette {
-  const ember = "#FF5A1F";
-  if (dark)
-    return {
-      dark,
-      primary: visibleOn(brand, DARK_SURFACE),
-      accent: accent || ember,
-      surface: DARK_SURFACE,
-      text: "#F4EFE6",
-      textSecondary: "#B9B5CA",
-      textTertiary: "#8C889A",
-      border: "#2C2A47",
-      success: "#5CCB94",
-      danger: "#F2B8B5",
-      star: "#E6A23C",
-      placeholders: ["#3A3020", "#1E3A2E", "#2A2840", "#3A2434"],
-    };
-  return {
-    dark,
-    primary: brand,
-    accent: accent || ember,
-    surface: "#FFFFFF",
-    text: "#0E0D24",
-    textSecondary: "#5E5B70",
-    textTertiary: "#6F6B80",
-    border: "#E4DDD0",
-    success: "#1C7C4A",
-    danger: "#B3261E",
-    star: "#C77A12",
-    placeholders: ["#F2E3C9", "#D7EBE2", "#E6E3EF", "#EEDDE8"],
-  };
 }
 
 /** The brand colour over the card colour, lightly (`marketTint`). */
@@ -263,7 +182,7 @@ function Hero({ node, data, color, title, text, c }: { node: StudioNode; data: M
             </span>
             <span style={{ ...round(40), marginInlineStart: 8, position: "relative" }}>
               <Icon name="shopping_bag" size={21} color="#FFFFFF" />
-              <span style={{ position: "absolute", top: -2, insetInlineEnd: -2, minWidth: 18, height: 18, boxSizing: "border-box", padding: "0 5px", borderRadius: 9, background: p.accent, border: "1.5px solid #FFFFFF", color: "#FFFFFF", fontSize: 10.5, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>2</span>
+              <span style={{ position: "absolute", top: -2, insetInlineEnd: -2, minWidth: 18, height: 18, boxSizing: "border-box", padding: "0 5px", borderRadius: 9, background: p.accent, border: "1.5px solid #FFFFFF", color: inkOn(p.accent), fontSize: 10.5, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>2</span>
             </span>
           </div>
           {title ? <div style={{ paddingTop: 18, fontSize: 25, lineHeight: 1.12, fontWeight: 800, letterSpacing: -0.6, color: "#FFFFFF" }}>{title}</div> : null}
@@ -352,7 +271,7 @@ function KindTile({ kind, large, index, c }: { kind: MarketCanvasKind; large: bo
           <span style={{ position: "absolute", insetInlineEnd: -14, bottom: -14, width: 116, height: 88, transform: "rotate(-0.08rad)" }}>{picture}</span>
           {kind.badge ? (
             <span style={{ position: "absolute", top: 12, insetInlineEnd: 12 }}>
-              <Pill text={kind.badge} background={p.accent} color="#FFFFFF" />
+              <Pill text={kind.badge} background={p.accent} color={inkOn(p.accent)} />
             </span>
           ) : null}
           <div style={{ position: "relative", height: "100%", boxSizing: "border-box", padding: 14, display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
@@ -477,7 +396,7 @@ function Club({ node, title, text, c }: { node: StudioNode; title: string; text:
         <span aria-hidden="true" style={{ position: "absolute", insetInlineEnd: -30, top: -40, width: 190, height: 190, borderRadius: "50%", background: `radial-gradient(closest-side, ${rgba(p.accent, 0.45)}, ${rgba(p.accent, 0)})` }} />
         <Icon name="two_wheeler" size={66} color="rgba(255,255,255,0.9)" filled style={{ position: "absolute", insetInlineEnd: 18, bottom: 14, transform: `rotate(${-180 / 14}deg)` }} />
         <div style={{ position: "relative", paddingBlock: 16, paddingInlineStart: 18, paddingInlineEnd: 100, display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
-          <Pill text={w.club.toLocaleUpperCase(c.lang)} background={p.accent} color="#FFFFFF" icon="workspace_premium" />
+          <Pill text={w.club.toLocaleUpperCase(c.lang)} background={p.accent} color={inkOn(p.accent)} icon="workspace_premium" />
           <div style={{ marginTop: 10, fontSize: 19, lineHeight: 1.15, fontWeight: 800, letterSpacing: -0.3, color: "#FFFFFF" }}>{title}</div>
           {text ? <div style={{ marginTop: 4, fontSize: 12.5, lineHeight: 1.35, color: "rgba(255,255,255,0.75)" }}>{text}</div> : null}
           <span style={{ marginTop: 12, background: "#FFFFFF", borderRadius: 12, padding: "8px 16px", fontSize: 13.5, fontWeight: 800, color: background }}>{w.joinClub}</span>
@@ -545,12 +464,12 @@ function VendorCard({ vendor, c, tall }: { vendor: MarketCanvasVendor; c: Ctx; t
         </span>
         {closed || vendor.state === "busy" ? (
           <span style={{ position: "absolute", inset: 0, borderRadius: radius, background: "rgba(0,0,0,0.42)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <Pill text={stateText(vendor, w)} background="#FFFFFF" color={p.text} icon={closed ? "lock" : "hourglass_top"} />
+            <Pill text={stateText(vendor, w)} background="#FFFFFF" color="#0E0D24" icon={closed ? "lock" : "hourglass_top"} />
           </span>
         ) : null}
         {promo ? (
           <span style={{ position: "absolute", top: 10, insetInlineStart: 10, insetInlineEnd: 56, display: "flex" }}>
-            <Pill text={promo} background={p.accent} color="#FFFFFF" icon="local_offer" />
+            <Pill text={promo} background={p.accent} color={inkOn(p.accent)} icon="local_offer" />
           </span>
         ) : null}
         <span style={{ position: "absolute", top: 8, insetInlineEnd: 8, width: 36, height: 36, borderRadius: "50%", background: rgba(p.surface, 0.94), display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -597,7 +516,7 @@ function VendorTile({ vendor, c }: { vendor: MarketCanvasVendor; c: Ctx }) {
         </span>
         {vendor.freeDelivery ? (
           <span style={{ position: "absolute", top: 8, insetInlineStart: 8, insetInlineEnd: 8, display: "flex" }}>
-            <Pill text={w.freeDelivery} background={p.success} color="#FFFFFF" />
+            <Pill text={w.freeDelivery} background={p.success} color={inkOn(p.success)} />
           </span>
         ) : null}
         <span style={{ position: "absolute", insetInlineEnd: 8, bottom: -14 }}>
@@ -811,6 +730,7 @@ export function MarketSection({
   dark,
   brand,
   accent,
+  pageColours,
   color,
   data,
 }: {
@@ -820,13 +740,15 @@ export function MarketSection({
   dark: boolean;
   brand: string;
   accent?: string | null;
+  /** The template's own page and card colours; without them the app's. */
+  pageColours?: PageColours;
   /** The element's own colour, for its accents; else the brand's. */
   color?: string;
   /** The project's marketplace; missing, the app's samples. */
   data?: MarketCanvas | null;
 }) {
   const market: StudioMarket = node.market ?? { section: "vendors" };
-  const p = marketPalette(brand, accent, dark);
+  const p = appPalette(dark, brand, accent || null, pageColours);
   const hide = market.card?.hide ?? [];
   const c: Ctx = { p, w: marketWords(lang), lang, rtl: lang === "ar", card: { radius: market.card?.radius ?? null, shows: (fact) => !hide.includes(fact) } };
   const shown = canvasData(data, lang);

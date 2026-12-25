@@ -1,7 +1,8 @@
 import { createElement, type ComponentProps } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { alpha, appPalette, contrast } from "@/components/studio/app-screens";
+import { appPalette } from "@/components/studio/app-screens";
+import { alpha, contrast } from "@/components/studio/inks";
 import { COMMERCE_WORDS_EN, FlashSaleCanvas } from "@/components/studio/commerce";
 import { ProductPartCanvas } from "@/components/studio/product-page";
 import { SpecWords } from "@/components/studio/spec-words";

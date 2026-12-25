@@ -491,7 +491,7 @@ class _Split extends StatelessWidget {
                       fontSize: 12,
                       letterSpacing: 2,
                       fontWeight: FontWeight.w800,
-                      color: colors.accent,
+                      color: colors.accentInk,
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -643,14 +643,14 @@ class _Sheet extends StatelessWidget {
                             fontSize: 12.5,
                             height: 1.3,
                             fontWeight: FontWeight.w700,
-                            color: colors.accent,
+                            color: colors.accentInk,
                           )
                         : TextStyle(
                             fontSize: 11,
                             height: 1.2,
                             fontWeight: FontWeight.w800,
                             letterSpacing: 1.6,
-                            color: colors.accent,
+                            color: colors.accentInk,
                           ),
                   ),
                   const SizedBox(height: 10),
@@ -884,7 +884,7 @@ class _TeacherProfile extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w600,
-                            color: colors.accent,
+                            color: colors.accentInk,
                           ),
                         ),
                       ],
@@ -959,7 +959,7 @@ class _Learn extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w800,
-                          color: colors.accent,
+                          color: colors.accentInk,
                         ),
                       )
                     : Icon(
@@ -1025,7 +1025,7 @@ class StudioCurriculum extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w800,
-                  color: colors.accent,
+                  color: colors.accentInk,
                 ),
               ),
               const SizedBox(width: 10),
@@ -1217,7 +1217,7 @@ class _Node extends StatelessWidget {
                                   style: TextStyle(
                                     fontSize: 11,
                                     fontWeight: FontWeight.w800,
-                                    color: colors.accent,
+                                    color: colors.accentInk,
                                   ),
                                 ),
                               Text(
@@ -1238,7 +1238,7 @@ class _Node extends StatelessWidget {
                           CourseTag(
                             l10n.freePreview,
                             background: colors.accentSoft,
-                            color: colors.accent,
+                            color: colors.accentInk,
                           )
                         else if (detail != null)
                           Text(
@@ -1307,7 +1307,7 @@ class _Reviews extends ConsumerWidget {
               l10n.courseLookAllReviews,
               style: TextStyle(
                 fontWeight: FontWeight.w800,
-                color: colors.accent,
+                color: colors.accentInk,
               ),
             ),
           ),

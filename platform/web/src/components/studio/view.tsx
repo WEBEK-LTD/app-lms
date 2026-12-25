@@ -32,7 +32,8 @@ import type { ScreenDrawing } from "@/lib/studio/screen-drawing";
 // 295.9 What a list shows, and a page around one of the app's screens outside the editor.
 import { listCount, listEntries } from "@/lib/studio/list-entries";
 import { plainScreen, type PlainScreen } from "@/lib/studio/plain-screens";
-import { AppScreen } from "./app-screens";
+import { AppScreen, appPalette } from "./app-screens";
+import { contrast, inkOn, luminance, readableOn } from "./inks";
 import { PlainScreenDrawing } from "./plain-screen";
 import { CourseScreenDrawing } from "./course-screens";
 // 128 The cover layouts and the live elements.
@@ -292,8 +293,11 @@ export function StudioView(givenProps: ViewProps) {
   // 180.11 Only what a signed-in or a signed-out person sees, when the canvas is told which.
   const visible = listed.signedIn === undefined ? listed.page.body : shownWhen(listed.page.body, listed.signedIn);
   const body = autoSized(listed.tablet ? (mapTree(visible, forTablet) ?? visible) : visible);
-  const props = body === listed.page.body ? listed : { ...listed, page: { ...listed.page, body } };
-  const { page, dark, look } = props;
+  // 295.10 By night the app lifts a dark main colour until it shows on its cards (palette.dart `visibleOn`): every part of the page is given that one.
+  const day = listed.look;
+  const look = listed.dark ? { ...day, brand: appPalette(true, day.brand, day.accent ?? null, day.pageColours).primary } : day;
+  const props = { ...listed, look, page: body === listed.page.body ? listed.page : { ...listed.page, body } };
+  const { page, dark } = props;
   const bg = (dark ? (page.dark_background ?? page.background) : page.background) ?? canvasPage(dark, look.pageColours);
   const rtl = isRtl(props.lang);
   const showTabs = page.show_tabs !== false && look.tabs.length > 0;
@@ -478,6 +482,9 @@ function Header(props: ViewProps & { header: StudioHeader; under?: { scrolled: b
  * names under every tab, the open one's or none, and a tab in the middle
  * as a raised round button. In the editor a tap selects the bar.
  */
+/** 119 The notch in the bar's top, about as the app cuts it (`_NotchPainter`: 30 deep, wide at the top). */
+const NOTCH = "radial-gradient(ellipse 42px 30px at 50% 0, transparent 97%, #000)";
+
 function Tabs({ look, dark, lang, defaultLang, editing }: ViewProps) {
   const style = look.tabBar ?? {};
   const { shown, more } = splitTabs(look.tabs);
@@ -521,6 +528,7 @@ function Tabs({ look, dark, lang, defaultLang, editing }: ViewProps) {
   const margin = style.margin ?? (floatsItself ? 12 : 0);
   const radius = design === "island" || dock ? 999 : (style.radius ?? (design === "glass" ? 26 : design === "segment" ? 18 : design === "float" ? 22 : petal ? 30 : 0));
   const selected = editing?.selectedId === "tabs";
+  const notched = design === "notch" && center >= 0;
   const onBar = design === "folder" ? "rgba(255,255,255,0.78)" : design === "island" ? "#8F9A95" : inactiveColour;
   const colours = ["#1F6F5C", "#B26A00", "#2F4FB5", "#7A2E8E"].map((c) => (dark ? readableOnDark(c) : c));
   return (
@@ -537,14 +545,12 @@ function Tabs({ look, dark, lang, defaultLang, editing }: ViewProps) {
         padding: design === "segment" ? "5px" : design === "folder" ? "14px 6px 8px" : design === "float" ? "11px 6px" : dock ? "8px" : petal ? "9px 6px 8px" : "8px 6px",
         borderRadius: margin || design === "island" ? radius : radius || 18,
         // 131.22 The petal: a soft wash of the open tab's colour toward the bar's foot, a hairline of light at its top.
-        background: petal ? `linear-gradient(180deg, ${background}, ${mixHex(background.startsWith("#") ? background : "#FFFFFF", activeColour, dark ? 0.1 : 0.07)})` : background,
+        background: notched ? undefined : petal ? `linear-gradient(180deg, ${background}, ${mixHex(background.startsWith("#") ? background : "#FFFFFF", activeColour, dark ? 0.1 : 0.07)})` : background,
+        isolation: notched ? "isolate" : undefined,
         borderTop: petal ? `1px solid ${dark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.9)"}` : undefined,
         backdropFilter: design === "glass" ? "blur(18px)" : undefined,
         border: design === "glass" ? `1px solid ${dark ? "rgba(255,255,255,0.14)" : "rgba(255,255,255,0.5)"}` : undefined,
         boxShadow: design === "notch" ? undefined : design === "float" || dock ? "0 10px 30px rgba(0,0,0,0.18)" : petal ? `0 14px 34px ${dark ? "rgba(0,0,0,0.45)" : "rgba(42,18,28,0.16)"}` : "0 -2px 10px rgba(14,13,36,0.08)",
-        // 119 The notch: a curved cut in the bar's top for the middle button.
-        WebkitMaskImage: design === "notch" && center >= 0 ? "radial-gradient(circle 30px at 50% -6px, transparent 29px, #000 30px)" : undefined,
-        maskImage: design === "notch" && center >= 0 ? "radial-gradient(circle 30px at 50% -6px, transparent 29px, #000 30px)" : undefined,
         display: "flex",
         justifyContent: "space-around",
         alignItems: "center",
@@ -556,6 +562,8 @@ function Tabs({ look, dark, lang, defaultLang, editing }: ViewProps) {
         cursor: editing ? "pointer" : undefined,
       }}
     >
+      {/* 119 The notch: a curved cut in the bar's top for the middle button; 295.10 cut on the bar's own layer, so the button over it stays whole. */}
+      {notched ? <span aria-hidden="true" data-studio-tab-notch="" style={{ position: "absolute", inset: 0, zIndex: -1, borderRadius: "inherit", background, WebkitMaskImage: NOTCH, maskImage: NOTCH }} /> : null}
       {tabs.map((tab, i) => {
         const label = tab ? ((lang !== defaultLang ? (tab.translations?.[lang]?.label as string | undefined) : undefined) ?? tab.label) : (look.moreLabel ?? "More");
         const active = tab ? tab.id === look.activeTab : false;
@@ -587,7 +595,7 @@ function Tabs({ look, dark, lang, defaultLang, editing }: ViewProps) {
         if (i === center) {
           return (
             <div key={tab?.id ?? "more"} data-studio-tab-center="" title={label} style={{ display: "flex", flex: 1, justifyContent: "center" }}>
-              <span style={{ marginTop: design === "notch" ? -38 : -26, width: 50, height: 50, borderRadius: "50%", background: activeColour, color: onFill(activeColour), display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 12px rgba(14,13,36,0.25)" }}>{glyph}</span>
+              <span style={{ marginTop: design === "notch" ? -44 : -26, width: 50, height: 50, borderRadius: "50%", background: activeColour, color: onFill(activeColour), display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 12px rgba(14,13,36,0.25)" }}>{glyph}</span>
             </div>
           );
         }
@@ -664,7 +672,8 @@ function Tabs({ look, dark, lang, defaultLang, editing }: ViewProps) {
           ) : design === "square" ? (
             <span style={{ display: "flex", padding: "3px 7px", borderRadius: 9, background: active ? activeColour : "transparent", color: active ? onFill(activeColour) : undefined }}>{glyph}</span>
           ) : design === "glass" ? (
-            <span style={{ display: "flex", padding: "1px 10px", borderRadius: 12, background: active ? (dark ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.85)") : "transparent" }}>{glyph}</span>
+            // 123 The open tab on a pill of the owner's colour for it, else on a brighter patch of the glass.
+            <span style={{ display: "flex", padding: "1px 10px", borderRadius: 12, background: active ? (style.active || (dark && style.dark_active) ? activeColour : dark ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.85)") : "transparent", color: active && (style.active || (dark && style.dark_active)) ? onFill(activeColour) : undefined }}>{glyph}</span>
           ) : design === "glow" ? (
             <span style={{ display: "flex", filter: active ? `drop-shadow(0 0 6px ${activeColour})` : undefined }}>{glyph}</span>
           ) : design === "colours" ? (
@@ -710,9 +719,7 @@ function Tabs({ look, dark, lang, defaultLang, editing }: ViewProps) {
 
 /** 119 Dark text on a light fill, white on a dark one (as the app does). */
 function onFill(hex: string): string {
-  const n = parseInt(hex.slice(1), 16);
-  const lum = (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
-  return lum > 0.6 ? "#14121F" : "#FFFFFF";
+  return contrast("#FFFFFF", hex) >= 2.6 ? "#FFFFFF" : "#14121F";
 }
 
 /** 119 Two #RRGGBB colours mixed. */
@@ -732,12 +739,7 @@ type Dir = "row" | "scroll" | "column" | "stack" | "grid" | "slider" | null;
 
 /** 119 A colour lightened when it would be hard to see on a dark bar (as the app does). */
 function readableOnDark(hex: string): string {
-  const n = parseInt(hex.slice(1), 16);
-  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-  const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-  if (lum >= 0.45) return hex;
-  const mix = (c: number) => Math.round(c + (255 - c) * 0.5);
-  return `#${[r, g, b].map((c) => mix(c).toString(16).padStart(2, "0")).join("")}`.toUpperCase();
+  return luminance(hex) >= 0.2 ? hex : mixHex(hex, "#FFFFFF", 0.5);
 }
 
 /** 107.2 A colour with its strength, for CSS. */
@@ -920,11 +922,11 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         return <SizeChartCanvas node={n} pickable={p.pickable} dark={dark} title={text || null} color={color} />;
       // 209 The size finder, the swatches and the quiz, to tap through as people will.
       case "size_finder":
-        return <SizeFinderCanvas node={n} pickable={p.pickable} dark={dark} brand={look.brand} color={color} title={text} button={titleIn(n, lang, defaultLang)} />;
+        return <SizeFinderCanvas node={n} pickable={p.pickable} dark={dark} brand={look.brand} accent={look.accent} pageColours={look.pageColours} color={color} title={text} button={titleIn(n, lang, defaultLang)} />;
       case "swatches":
-        return <SwatchesCanvas node={n} lang={lang} def={defaultLang} dark={dark} brand={look.brand} color={color} title={text} button={titleIn(n, lang, defaultLang)} />;
+        return <SwatchesCanvas node={n} lang={lang} def={defaultLang} dark={dark} brand={look.brand} accent={look.accent} pageColours={look.pageColours} color={color} title={text} button={titleIn(n, lang, defaultLang)} />;
       case "quiz":
-        return <QuizCanvas node={n} lang={lang} def={defaultLang} dark={dark} brand={look.brand} color={color} title={text} button={titleIn(n, lang, defaultLang)} />;
+        return <QuizCanvas node={n} lang={lang} def={defaultLang} dark={dark} brand={look.brand} accent={look.accent} pageColours={look.pageColours} color={color} title={text} button={titleIn(n, lang, defaultLang)} />;
       case "delivery_slots":
         // 210 The shop's next delivery days and times, kept for the checkout.
         return <DeliverySlotsCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} color={color} />;
@@ -980,7 +982,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         return <SchoolCard node={n} dark={dark} brand={look.brand} color={color ?? null} words={{ ...(p.schoolWords ?? SCHOOL_WORDS_EN), ...(p.greeting ? { date: p.greeting.date } : {}) }} title={text || null} />;
       case "market":
         // 115.14 The section as the app draws it, from the project's marketplace (the app's samples where it has none).
-        return <MarketSection node={n} lang={lang} defaultLang={defaultLang} dark={dark} brand={look.brand} accent={look.accent} color={color} data={p.market} />;
+        return <MarketSection node={n} lang={lang} defaultLang={defaultLang} dark={dark} brand={look.brand} accent={look.accent} pageColours={look.pageColours} color={color} data={p.market} />;
       case "spacer":
         return null;
       // 128 A photo with a scrim or a drawn map, what it holds over it, its last element hanging over its foot.
@@ -1033,6 +1035,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
             dark={dark}
             brand={look.brand}
             accent={look.accent}
+            pageColours={look.pageColours}
             color={color}
             words={p.premiumWords ?? PREMIUM_WORDS_EN}
             editing={!!editing}
@@ -1132,7 +1135,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         );
       case "categories": {
         // 208 The category menu: every main category a row of cards.
-        if (n.style === "rows") return <CategoryMenuCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} color={color} />;
+        if (n.style === "rows") return <CategoryMenuCanvas node={n} pickable={p.pickable} dark={dark} lang={lang} color={color} brand={look.brand} accent={look.accent} />;
         // 208 The main categories only, as the app draws them (the menu's rows hold the sub-categories).
         const cats = ((n.source ? p.pickable.categories[n.source] : undefined) ?? []).filter((c) => !c.parent_id).slice(0, 6);
         const names = cats.length ? cats.map((c) => c.name) : ["[1]", "[2]", "[3]"];
@@ -1169,7 +1172,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         return (
           <span style={{ display: "flex", gap: 6, fontSize: 12, overflow: "hidden" }}>
             {names.map((name, i) => (
-              <span key={i} style={{ background: i === 0 ? look.brand : dark ? "#2A2742" : "#EFE8D8", color: i === 0 ? "#FFFFFF" : undefined, padding: "5px 12px", borderRadius: 999, fontWeight: i === 0 ? 700 : 400, whiteSpace: "nowrap" }}>
+              <span key={i} style={{ background: i === 0 ? look.brand : dark ? "#2A2742" : "#EFE8D8", color: i === 0 ? inkOn(look.brand) : undefined, padding: "5px 12px", borderRadius: 999, fontWeight: i === 0 ? 700 : 400, whiteSpace: "nowrap" }}>
                 {name}
               </span>
             ))}
@@ -1187,7 +1190,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
                 <span style={{ height: 34, borderRadius: 10, border: "1px solid rgba(94,91,112,0.35)", background: dark ? "#22203A" : "#FFFFFF" }} />
               </span>
             ))}
-            <span style={{ height: 40, borderRadius: 12, background: look.brand, color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 14 }}>{n.form?.submit_label ?? p.words.send}</span>
+            <span style={{ height: 40, borderRadius: 12, background: look.brand, color: inkOn(look.brand), display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 14 }}>{n.form?.submit_label ?? p.words.send}</span>
           </span>
         );
     }
@@ -1211,7 +1214,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
             <span
               key={child.id}
               onClick={editing ? (e) => (e.stopPropagation(), editing.onSelect(child.id)) : undefined}
-              style={{ padding: "6px 14px", borderRadius: 999, whiteSpace: "nowrap", fontSize: 13, fontWeight: i === shownTab ? 700 : 400, background: i === shownTab ? look.brand : "rgba(127,127,127,0.14)", color: i === shownTab ? "#FFFFFF" : undefined }}
+              style={{ padding: "6px 14px", borderRadius: 999, whiteSpace: "nowrap", fontSize: 13, fontWeight: i === shownTab ? 700 : 400, background: i === shownTab ? look.brand : "rgba(127,127,127,0.14)", color: i === shownTab ? inkOn(look.brand) : undefined }}
             >
               {titleIn(child, lang, defaultLang) || String(i + 1)}
             </span>
@@ -1358,10 +1361,12 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
           ? { display: "flex", gap: n.gap ?? 10, overflow: "hidden" }
           : { display: "flex", flexDirection: "column", gap: n.gap ?? 10 };
     const shades = dark ? ["#3A3020", "#1E3A2E", "#2A2840", "#3A2434"] : ["#F2E3C9", "#D7EBE2", "#E6E3EF", "#EEDDE8"];
+    // 131 A sale's chip in the owner's colour for it, else the app's second colour, as the app draws it.
+    const saleColour = n.sale_badge?.color ?? look.accent ?? "#FF5A1F";
     // 193 Add to cart under each product's card, as the app draws it on Leqaa's looks.
     const quickAdd = Boolean(p.quickAdd) && n.source === "products";
     const addButton = (
-      <span data-studio-quick-add="" style={{ marginTop: 8, height: 34, borderRadius: 12, background: look.brand, color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontSize: 12, fontWeight: 700, whiteSpace: "nowrap", overflow: "hidden" }}>
+      <span data-studio-quick-add="" style={{ marginTop: 8, height: 34, borderRadius: 12, background: look.brand, color: inkOn(look.brand), display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontSize: 12, fontWeight: 700, whiteSpace: "nowrap", overflow: "hidden" }}>
         <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: 16 }}>
           add_shopping_cart
         </span>
@@ -1387,10 +1392,10 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
                     image
                   </span>
                 ) : null}
-                {entry.badge && layout !== "list" && !entry.sale ? <span style={{ position: "absolute", top: 6, insetInlineStart: 6, maxWidth: "calc(100% - 12px)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", background: look.brand, color: "#FFFFFF", fontSize: 10, fontWeight: 700, padding: "2px 7px", borderRadius: 999 }}>{entry.badge}</span> : null}
+                {entry.badge && layout !== "list" && !entry.sale ? <span style={{ position: "absolute", top: 6, insetInlineStart: 6, maxWidth: "calc(100% - 12px)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", background: look.brand, color: inkOn(look.brand), fontSize: 10, fontWeight: 700, padding: "2px 7px", borderRadius: 999 }}>{entry.badge}</span> : null}
                 {/* 131 The sale on the card, as the products element's `sale_badge` says (a chip by default). */}
                 {entry.sale && layout !== "list" && n.sale_badge?.style !== "price" ? (
-                  <span data-studio-sale-badge={n.sale_badge?.style ?? "chip"} style={n.sale_badge?.style === "ribbon" ? { position: "absolute", top: 10, insetInlineEnd: -22, transform: "rotate(45deg)", background: n.sale_badge.color ?? look.brand, color: "#FFFFFF", fontSize: 10, fontWeight: 800, padding: "2px 26px" } : { position: "absolute", top: 6, insetInlineStart: 6, background: n.sale_badge?.color ?? look.brand, color: "#FFFFFF", fontSize: 10, fontWeight: 800, padding: "2px 7px", borderRadius: 999 }}>
+                  <span data-studio-sale-badge={n.sale_badge?.style ?? "chip"} style={n.sale_badge?.style === "ribbon" ? { position: "absolute", top: 10, insetInlineEnd: -22, transform: "rotate(45deg)", background: saleColour, color: inkOn(saleColour), fontSize: 10, fontWeight: 800, padding: "2px 26px" } : { position: "absolute", top: 6, insetInlineStart: 6, background: saleColour, color: inkOn(saleColour), fontSize: 10, fontWeight: 800, padding: "2px 7px", borderRadius: 999 }}>
                     −{entry.sale.percentOff}%
                   </span>
                 ) : null}
@@ -1399,7 +1404,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
                 <span style={{ display: "block", fontSize: 12, fontWeight: 700, marginTop: layout === "list" ? 0 : 6, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{entry.title}</span>
                 {entry.sale ? (
                   <span style={{ display: "flex", gap: 5, alignItems: "baseline", fontSize: 11 }}>
-                    <span style={{ fontWeight: 800, color: n.sale_badge?.color ?? look.brand }}>{entry.sale.now}</span>
+                    <span style={{ fontWeight: 800, color: n.sale_badge?.color ? readableOn(n.sale_badge.color, dark ? "#22203A" : "#FFFFFF") : undefined }}>{entry.sale.now}</span>
                     <span style={{ textDecoration: "line-through", opacity: 0.55 }}>{entry.sale.was}</span>
                   </span>
                 ) : entry.price || entry.subtitle ? (
@@ -1564,7 +1569,7 @@ function ScreenPart(props: ViewProps & { background: string }) {
           />
         ) : part.drawing.screen === "checkout" ? (
           // 131.25 The store's checkout in the gift look (gift-checkout.tsx), drawn with a sample order.
-          <GiftCheckout look={part.drawing.look} dark={dark} lang={lang} brand={look.brand} photo="/flower-photos/blush-bouquet.jpg" top={page.header || page.body.children?.length || props.editing ? 0 : 30} />
+          <GiftCheckout look={part.drawing.look} dark={dark} lang={lang} brand={look.brand} pageColours={look.pageColours} photo="/flower-photos/blush-bouquet.jpg" top={page.header || page.body.children?.length || props.editing ? 0 : 30} />
         ) : part.drawing.screen === "courses" ? (
           // 130.52 A course screen in Studio's course screens' look.
           <CourseScreenDrawing

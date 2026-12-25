@@ -1,6 +1,7 @@
 import { brandGradient } from "@/lib/studio/premium-content";
 import { own } from "./own";
-import { alpha, Icon, tones, type PremiumProps } from "./shared";
+import { alpha, inkOn, mix } from "../inks";
+import { Icon, tones, type PremiumProps } from "./shared";
 
 /**
  * 129.19 A premium badge as the app draws it: a filled pill, an outline, the
@@ -11,7 +12,7 @@ import { alpha, Icon, tones, type PremiumProps } from "./shared";
 export function BadgeText(p: PremiumProps) {
   const { node, dark, brand, accent } = p;
   const rtl = p.lang === "ar";
-  const t = tones(dark);
+  const t = tones(p);
   const style = node.badge?.style ?? "pill";
   const g = brandGradient(node, brand, accent);
   const text = own(p, "text");
@@ -27,7 +28,7 @@ export function BadgeText(p: PremiumProps) {
     style === "outline"
       ? { border: `1.5px solid ${tone}`, color: tone }
       : style === "gradient"
-        ? { backgroundImage: `linear-gradient(${g.angle}deg, ${g.from}, ${g.to})`, color: "#FFFFFF", boxShadow: `0 6px 16px ${alpha(g.from, 0.3)}` }
+        ? { backgroundImage: `linear-gradient(${g.angle}deg, ${g.from}, ${g.to})`, color: inkOn(mix(g.from, g.to, 0.5)), boxShadow: `0 6px 16px ${alpha(g.from, 0.3)}` }
         : style === "glass"
           ? { background: dark ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.55)", backdropFilter: "blur(12px)", border: "1px solid rgba(255,255,255,0.45)", color: p.color ?? t.ink }
           : { background: alpha(tone, 0.14), color: tone };

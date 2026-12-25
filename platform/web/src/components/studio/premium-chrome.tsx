@@ -4,7 +4,8 @@ import type { SystemLook, SystemScreenKey } from "@/lib/studio/premium-chrome";
 import type { SettingsLook } from "@/lib/studio/screens";
 import { chromeWords, type ChromeWords } from "@/lib/studio/premium-chrome-words";
 import { accountEntries, chromeDevices, chromeList, chromeNotes, settingsAlerts, type ChromeEntry } from "@/lib/studio/premium-chrome-samples";
-import { alpha, appPalette, contrast, luminance, mix } from "./app-screens";
+import { appPalette } from "./app-screens";
+import { alpha, contrast, luminance, mix, visibleOn } from "./inks";
 import { canvasPage, type PageColours } from "@/lib/studio/page-colours";
 
 /**

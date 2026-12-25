@@ -3421,7 +3421,7 @@ class _StudioCoupon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final p = context.palette;
+    final onColor = inkOn(color);
     return Semantics(
       button: true,
       label: '${l10n.copyCode}, $code',
@@ -3471,12 +3471,12 @@ class _StudioCoupon extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          AppIcon(AppIcons.copy, size: 16, color: p.onPrimary),
+                          AppIcon(AppIcons.copy, size: 16, color: onColor),
                           const SizedBox(width: 4),
                           Text(
                             l10n.copy,
                             style: TextStyle(
-                              color: p.onPrimary,
+                              color: onColor,
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
                             ),

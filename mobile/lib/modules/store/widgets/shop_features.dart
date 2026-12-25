@@ -211,9 +211,7 @@ class _BackInStockButtonState extends ConsumerState<BackInStockButton> {
     final l10n = context.l10n;
     final accent = widget.accent;
     if (accent != null && !_waiting) {
-      final on = accent.computeLuminance() > 0.5
-          ? const Color(0xFF111111)
-          : Colors.white;
+      final on = inkOn(accent);
       return SizedBox(
         width: double.infinity,
         height: 52,

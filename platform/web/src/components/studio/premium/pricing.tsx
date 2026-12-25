@@ -1,5 +1,6 @@
 import { entryText, planPrice } from "@/lib/studio/premium-content";
-import { alpha, CARD_SHADOW, Icon, Placeholder, tones, type PremiumProps } from "./shared";
+import { alpha, inkOn, mix, readableOn } from "../inks";
+import { CARD_SHADOW, Icon, Placeholder, tones, type PremiumProps } from "./shared";
 
 /**
  * 129.12 Plan cards as the app draws them: the name, the price in the
@@ -10,7 +11,7 @@ import { alpha, CARD_SHADOW, Icon, Placeholder, tones, type PremiumProps } from 
  */
 export function Pricing(p: PremiumProps) {
   const { node, dark, brand, accent, lang, defaultLang, words } = p;
-  const t = tones(dark);
+  const t = tones(p);
   const radius = node.radius ?? 22;
   return (
     <span data-studio-pricing="" style={{ display: "flex", flexDirection: "column", gap: node.gap ?? 12 }}>
@@ -22,7 +23,7 @@ export function Pricing(p: PremiumProps) {
       ) : null}
       {(node.entries ?? []).map((e, i) => {
         const hot = e.highlight === true;
-        const ink = hot ? "#FFFFFF" : (p.color ?? t.ink);
+        const ink = hot ? inkOn(mix(brand, t.accent, 0.5)) : (p.color ?? t.ink);
         const price = planPrice(e.price, node.pricing);
         const features = entryText(e, "text", lang, defaultLang)
           .split("\n")
@@ -38,7 +39,7 @@ export function Pricing(p: PremiumProps) {
               padding: 18,
               borderRadius: radius,
               color: ink,
-              background: hot ? `linear-gradient(135deg, ${brand}, ${accent ?? brand})` : t.card,
+              background: hot ? `linear-gradient(135deg, ${brand}, ${t.accent})` : t.card,
               border: hot ? undefined : `1px solid ${t.edge}`,
               boxShadow: hot ? `0 16px 36px ${alpha(brand, 0.32)}` : dark ? undefined : CARD_SHADOW,
             }}
@@ -54,19 +55,19 @@ export function Pricing(p: PremiumProps) {
                   <span style={{ fontSize: 13, opacity: 0.75 }}>{words.perMonth}</span>
                 </>
               ) : p.editing ? (
-                <Placeholder text={words.setPrice} color={hot ? "#FFFFFF" : brand} />
+                <Placeholder text={words.setPrice} color={hot ? ink : brand} />
               ) : null}
             </span>
             <span style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               {features.map((f, j) => (
                 <span key={j} style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: 14 }}>
-                  <Icon name="check_circle" size={18} fill color={hot ? "#FFFFFF" : brand} />
+                  <Icon name="check_circle" size={18} fill color={hot ? ink : brand} />
                   <span>{f}</span>
                 </span>
               ))}
             </span>
             {entryText(e, "label", lang, defaultLang) ? (
-              <span style={{ height: 44, borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 14, background: hot ? "#FFFFFF" : brand, color: hot ? brand : "#FFFFFF" }}>{entryText(e, "label", lang, defaultLang)}</span>
+              <span style={{ height: 44, borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 14, background: hot ? "#FFFFFF" : brand, color: hot ? readableOn(brand, "#FFFFFF") : inkOn(brand) }}>{entryText(e, "label", lang, defaultLang)}</span>
             ) : null}
           </span>
         );
