@@ -10,7 +10,7 @@ import { contextCan, requireClient } from "@/lib/auth/session";
 import { getBlobStore } from "@/lib/blobs";
 import { getStore } from "@/lib/data";
 import { dashboardText } from "@/lib/dashboard-lang";
-import { filterCards, flashStrip, marketCatalog, pageViews, readMarketQuery, type CoverView, type MarketQuery, type TemplateCard } from "@/lib/studio-market/catalog";
+import { featuredTemplate, filterCards, flashStrip, marketCatalog, pageViews, readMarketQuery, type CoverView, type MarketQuery, type TemplateCard } from "@/lib/studio-market/catalog";
 import { phonesFor } from "@/lib/studio-market/phones";
 import { versionDesign } from "@/lib/studio-market/snapshot";
 import { designersBase } from "@/lib/studio-market/designer-page";
@@ -33,7 +33,9 @@ const DAY = 24 * 60 * 60 * 1000;
  * (the templates on a flash sale now, each with its countdown, the soonest
  * to end first); the collections by app kind, the week's new ones, a
  * designer, the most applied; selling your own designs. Cards show their
- * prices after the automatic discounts, the old ones struck through.
+ * prices after the automatic discounts, the old ones struck through. 299.11
+ * As on the website, free or paid is offered once there are both, and the
+ * designers are counted, the first of them shown, once there are several.
  */
 export default async function StudioMarketPage({ searchParams }: PageProps<"/studio/market">) {
   const context = await requireClient("settings");
@@ -72,8 +74,7 @@ export default async function StudioMarketPage({ searchParams }: PageProps<"/stu
   const kinds = [...kindCounts.entries()].sort((a, b) => b[1].count - a[1].count);
 
   // The featured template: the most applied lately, else the newest; its first pages for the heroes.
-  const byRecent = [...catalog.cards].sort((a, b) => b.recent - a.recent || b.applies - a.applies || Date.parse(b.publishedAt ?? "") - Date.parse(a.publishedAt ?? ""));
-  const featured = byRecent[0] ?? null;
+  const featured = featuredTemplate(catalog.cards)?.card ?? null;
   let featuredPages: CoverView[] = [];
   let featuredScreens = 0;
   if (featured) {
@@ -110,8 +111,12 @@ export default async function StudioMarketPage({ searchParams }: PageProps<"/stu
     <p className="mk-small m-0 flex flex-wrap items-center gap-x-3 gap-y-1">
       <span>{t("studioMarket.statsTemplates", { count: catalog.cards.length })}</span>
       <span className="opacity-40">·</span>
-      <span>{t("studioMarket.statsDesigners", { count: catalog.designers.length })}</span>
-      <span className="opacity-40">·</span>
+      {catalog.designers.length > 1 ? (
+        <>
+          <span>{t("studioMarket.statsDesigners", { count: catalog.designers.length })}</span>
+          <span className="opacity-40">·</span>
+        </>
+      ) : null}
       <span>{t("studioMarket.statsReviewed")}</span>
     </p>
   );
@@ -222,6 +227,7 @@ export default async function StudioMarketPage({ searchParams }: PageProps<"/stu
     </section>
   );
 
+  const prices = query.price !== "all" || new Set(catalog.cards.map((card) => card.free)).size > 1;
   const filters = (
     <section className="mk-sec pt-7 md:pt-10">
       <div className="mk-in flex flex-col gap-4">
@@ -240,14 +246,16 @@ export default async function StudioMarketPage({ searchParams }: PageProps<"/stu
           ))}
         </nav>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <nav aria-label={t("studioMarket.priceLabel")} className="mk-seg">
-            {(["all", "free", "paid"] as const).map((price) => (
-              <Link key={price} href={href({ price })} aria-current={query.price === price ? "page" : undefined}>
-                {t(price === "all" ? "studioMarket.priceAll" : price === "free" ? "studioMarket.priceFree" : "studioMarket.pricePaid")}
-              </Link>
-            ))}
-          </nav>
-          <details className="relative flex-none">
+          {prices ? (
+            <nav aria-label={t("studioMarket.priceLabel")} className="mk-seg">
+              {(["all", "free", "paid"] as const).map((price) => (
+                <Link key={price} href={href({ price })} aria-current={query.price === price ? "page" : undefined}>
+                  {t(price === "all" ? "studioMarket.priceAll" : price === "free" ? "studioMarket.priceFree" : "studioMarket.pricePaid")}
+                </Link>
+              ))}
+            </nav>
+          ) : null}
+          <details className="relative ms-auto flex-none">
             <summary className="mk-chip cursor-pointer list-none [&::-webkit-details-marker]:hidden">
               <Icon name="tune" size={19} />
               {t("studioMarket.sortShown", { sort: sortName[query.sort] })}
@@ -341,7 +349,7 @@ export default async function StudioMarketPage({ searchParams }: PageProps<"/stu
     const newest = catalog.cards.filter((c) => c.publishedAt && now.getTime() - Date.parse(c.publishedAt) < 7 * DAY).sort((a, b) => Date.parse(b.publishedAt!) - Date.parse(a.publishedAt!));
     const popular = catalog.cards.filter((c) => c.applies > 0).sort((a, b) => b.recent - a.recent || b.applies - a.applies);
     const collections = kinds.filter(([, kind]) => kind.count >= 2).slice(0, 2);
-    const top = catalog.designers[0] ?? null;
+    const top = catalog.designers.length > 1 ? catalog.designers[0]! : null;
     const topDesigner = top ? await store.getTemplateDesigner(top.id) : null;
     const shownAbove = new Set([...collections.flatMap(([id]) => catalog.cards.filter((c) => c.kinds.some((x) => x.id === id)).slice(0, 4).map((c) => c.id)), ...newest.slice(0, 4).map((c) => c.id)]);
     const rest = filterCards(catalog.cards, query).filter((c) => !shownAbove.has(c.id));
@@ -428,22 +436,20 @@ export default async function StudioMarketPage({ searchParams }: PageProps<"/stu
                     </div>
                   </div>
                 </div>
-                {catalog.designers.length > 1 ? (
-                  <div className="-mx-5 mt-7 flex items-center gap-3 overflow-x-auto px-5 md:mx-0 md:mt-10 md:px-0">
-                    <span className="mk-small me-2 hidden md:inline">{t("studioMarket.moreDesigners")}</span>
-                    {catalog.designers.slice(1, 5).map((d) => (
-                      <Link key={d.id} href={`/studio/market?designer=${d.slug}`} className="mk-panel flex flex-none items-center gap-2.5 rounded-full py-2.5 ps-2.5 pe-4 text-midnight no-underline hover:text-midnight">
-                        <DesignerAvatar designer={d} size="sm" />
-                        <span className="flex flex-col">
-                          <b dir="auto" className="text-sm">
-                            {d.name}
-                          </b>
-                          <span className="mk-muted text-xs">{t("studioMarket.statsTemplates", { count: d.templates })}</span>
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                ) : null}
+                <div className="-mx-5 mt-7 flex items-center gap-3 overflow-x-auto px-5 md:mx-0 md:mt-10 md:px-0">
+                  <span className="mk-small me-2 hidden md:inline">{t("studioMarket.moreDesigners")}</span>
+                  {catalog.designers.slice(1, 5).map((d) => (
+                    <Link key={d.id} href={`/studio/market?designer=${d.slug}`} className="mk-panel flex flex-none items-center gap-2.5 rounded-full py-2.5 ps-2.5 pe-4 text-midnight no-underline hover:text-midnight">
+                      <DesignerAvatar designer={d} size="sm" />
+                      <span className="flex flex-col">
+                        <b dir="auto" className="text-sm">
+                          {d.name}
+                        </b>
+                        <span className="mk-muted text-xs">{t("studioMarket.statsTemplates", { count: d.templates })}</span>
+                      </span>
+                    </Link>
+                  ))}
+                </div>
               </>,
               t("studioMarket.topDesigner"),
             )

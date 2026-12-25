@@ -1586,13 +1586,13 @@ export const TR_MARKETING: MarketingTranslation = {
     {
       title: "Derleyin ve yayınlayın",
       short: "Uygulamalarınızı indirin ya da sizin için biz yayınlayalım.",
-      text: "Uygulamanın paketi seçilip kurulum tamamlanınca uygulamalarınız derlenir. İndirip rehberlerimizle yayınlayın ya da sizin için biz yayınlayalım.",
+      text: "Uygulamanın paketi seçilip kurulum tamamlanınca uygulamalarınız derlenir; bu genellikle 15–45 dakika sürer. İndirip rehberlerimizle yayınlayın ya da sizin için biz yayınlayalım.",
       details: ["Her pakette: her yeni sürümü Google Play'de, iOS uygulamanız varsa App Store'da da sizin için biz yayınlarız", "Samsung Galaxy Store, Huawei AppGallery ve Xiaomi GetApps: hesabınızı bir kez bağlayın, her yeni sürüm oraya kendiliğinden gitsin; ya da dosyalarınızı indirip adım adım rehberleri izleyin"],
     },
   ],
   requirements: [
     "İçeriğiniz: desteklenen bir platformda web sitesi, kendi API'niz ya da hiçbiri",
-    "Bir Google Play geliştirici hesabı (Google'a tek seferlik ücret)",
+    "Bir Google Play geliştirici hesabı (Google'a tek seferlik ücret). Yeni kişisel hesaplar önce en az 12 kişiyle 14 günlük kapalı test yapmalıdır",
     "iOS için Apple Developer Program üyeliği (Apple'a yıllık ücret)",
     `Uygulamanızın orada da olmasını istiyorsanız ${MORE_ANDROID} satıcı hesapları (ücretsiz)`,
     "Anlık bildirimler için ücretsiz bir Firebase projesi (bildirimleri Yallapp kurarsa gerekmez)",
@@ -1617,7 +1617,7 @@ export const TR_MARKETING: MarketingTranslation = {
         },
         {
           q: "Uygulamalarım ne zaman hazır olur?",
-          a: "Uygulamanın paketi seçilip panelinizdeki kurulum adımları tamamlanınca uygulamalarınız derlenir. Google ve Apple incelemeleri, gönderdikten sonra genellikle birkaç gün sürer.",
+          a: "Uygulamanın paketi seçilip panelinizdeki kurulum adımları tamamlanınca uygulamalarınız derlenir; bir derleme genellikle 15–45 dakika sürer. Google ve Apple geliştirici hesaplarınızı erkenden açın, çünkü kontrolleri günler sürebilir. 13 Kasım 2023'ten sonra açılmış kişisel bir Google Play hesabında Google önce en az 12 kişiyle, kesintisiz 14 günlük kapalı test ister; şirket hesabında gerekmez. Google ve Apple incelemeleri, gönderdikten sonra genellikle birkaç gün sürer.",
         },
         {
           q: "Kod yazmayı bilmem gerekiyor mu?",

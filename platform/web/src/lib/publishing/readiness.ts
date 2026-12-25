@@ -1,8 +1,9 @@
-import { wordsOf } from "../app/kinds";
 import type { App, PublishingListing } from "../data/types";
 import { reviewCodeWho, reviewSignInKind } from "./review-account";
 import { listingMissing } from "./steps";
 import { listingScreenshotIds } from "../app/auto-screenshots";
+import type { PlanInfo } from "../plans";
+import { iphoneRuleOf } from "../store-billing/access";
 
 /**
  * 88.1 Ready to submit: one look at what Google Play and the App Store ask
@@ -41,6 +42,8 @@ export interface ReadyInput {
   listing: PublishingListing | null;
   /** Whether the iPhone app goes to the App Store (the plan has it). */
   ios: boolean;
+  /** 299.9 The plan now: with its in-app purchases on, an academy sells on iPhone too. */
+  plan?: PlanInfo | null;
   /** Yallapp's team publishes it (and takes the screenshots when there are none). */
   managed: boolean;
   /** The platform's address, for the app's account deletion page. */
@@ -52,7 +55,7 @@ export function accountDeletionUrl(platformUrl: string, appId: string): string {
   return `${platformUrl.replace(/\/+$/, "")}/a/${appId}/delete-account`;
 }
 
-export function readiness({ app, listing, ios, managed, platformUrl }: ReadyInput): ReadyItem[] {
+export function readiness({ app, listing, ios, plan = null, managed, platformUrl }: ReadyInput): ReadyItem[] {
   const out: ReadyItem[] = [];
   // 102 Reviewers sign in without a code sent to them: the fixed review number or email of App sign-in, or the account the owner made for them.
   if (reviewSignInKind(app) === "code") {
@@ -79,9 +82,9 @@ export function readiness({ app, listing, ios, managed, platformUrl }: ReadyInpu
   // Deleting an account: in the app (Account screen) and on a page without it.
   out.push({ key: "deletion", state: "ok", text: "deletionOk", values: { url: accountDeletionUrl(platformUrl, app.id) } });
 
-  // No prices on iPhone: the app follows Apple's rule for its kind.
+  // Buying on iPhone: the app follows Apple's rule for its kind.
   if (ios) {
-    const rule = wordsOf(app).iphone;
+    const rule = iphoneRuleOf(app, plan);
     out.push({ key: "ios", state: "ok", text: rule ? "iosRule" : "iosOk", ...(rule ? { values: { rule } } : {}) });
   }
 

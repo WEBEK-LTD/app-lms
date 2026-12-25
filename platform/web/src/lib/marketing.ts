@@ -2484,7 +2484,7 @@ export const STEPS: Step[] = [
     title: "Build and publish",
     short: "Download your apps, or we publish them for you.",
     icon: "publish",
-    text: "Your apps are built once the app has its plan and the setup is complete. Download them and publish with our guides, or let us publish them for you.",
+    text: "Your apps are built once the app has its plan and the setup is complete, usually in 15 to 45 minutes. Download them and publish with our guides, or let us publish them for you.",
     details: [
       "Every plan: we publish every new version for you, on Google Play and, with an iOS app, on the App Store",
       `${MORE_ANDROID_STORES_TEXT}: connect your account once and every new version goes there by itself, or download your files and follow the step-by-step guides`,
@@ -2494,7 +2494,7 @@ export const STEPS: Step[] = [
 
 export const REQUIREMENTS = [
   "Your content: a website on a supported platform, your own API, or nothing at all",
-  "A Google Play developer account (one-time fee to Google)",
+  "A Google Play developer account (one-time fee to Google). A new personal account must first run a closed test, with at least 12 people for 14 days",
   "An Apple Developer Program membership for iOS (yearly fee to Apple)",
   `Seller accounts on ${MORE_ANDROID_STORES_TEXT}, if you want your app there too (free)`,
   "A free Firebase project for push notifications, unless Yallapp sets them up for you",
@@ -2533,7 +2533,7 @@ export const FAQ: FaqGroup[] = [
       },
       {
         q: "How long until my apps are ready?",
-        a: "Your apps are built once the app has its plan and you've finished the setup steps in your dashboard. Google's and Apple's reviews usually take a few days after you submit.",
+        a: "Your apps are built once the app has its plan and you've finished the setup steps in your dashboard; a build usually takes 15 to 45 minutes. Open your Google and Apple developer accounts early, as their checks can take days. A personal Google Play account made after 13 November 2023 must first run a closed test, with at least 12 people for 14 days in a row; a company account doesn't need it. Google's and Apple's reviews usually take a few days after you submit.",
       },
       {
         q: "Do I need to know how to code?",

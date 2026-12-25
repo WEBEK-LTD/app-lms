@@ -332,7 +332,7 @@ export default async function OverviewPage({ searchParams }: PageProps<"/dashboa
     building,
     built: lastReady !== null,
     ready: app.publishingMode
-      ? readiness({ app, listing: publishing?.listing ?? null, ios: hasFeature(current, "ios"), managed: app.publishingMode === "managed", platformUrl: appUrl() })
+      ? readiness({ app, listing: publishing?.listing ?? null, ios: hasFeature(current, "ios"), plan: current, managed: app.publishingMode === "managed", platformUrl: appUrl() })
       : null,
     publishingMode: app.publishingMode,
     live: request !== null && isLiveSomewhere(request),

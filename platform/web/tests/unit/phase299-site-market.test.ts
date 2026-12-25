@@ -1,13 +1,16 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { createElement } from "react";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { DashboardI18n } from "@/components/dashboard-i18n";
 import { formatMessage, messagesFor } from "@/i18n";
 import { getDashT } from "@/i18n/dashboard";
 import { registerClient } from "@/lib/auth/accounts";
 import { getBlobStore } from "@/lib/blobs";
 import { MemoryStore } from "@/lib/data/memory";
 import { DEMO_SLUGS, STORE_TEMPLATE_DEMOS, STUDIO_DEMO_TYPES, type StudioDemoId } from "@/lib/demo/constants";
+import { browserWords } from "@/lib/dashboard-words";
 import { DEMO_BRANDS } from "@/lib/demo/content";
 import { PLAN_INFO, planSettingOf, plansWith, type PlanFeature, type PlanSetting, type StudioPlan } from "@/lib/plans";
 import { clearPlatformSettingsCache } from "@/lib/settings/platform";
@@ -16,6 +19,7 @@ import { featuredTemplate, filterCards, marketCatalog, newestTemplates, readMark
 import { ensureHouseTemplates, houseTemplates } from "@/lib/studio-market/house";
 import { publishingPlan } from "@/lib/studio-market/listing";
 import { publicTemplate } from "@/lib/studio-market/public";
+import { OWNER_ACCESS } from "@/lib/team/permissions";
 import { html, publishedTemplate } from "./phase281-template-harness";
 
 /**
@@ -28,8 +32,10 @@ import { html, publishedTemplate } from "./phase281-template-harness";
 const BLOBS = mkdtempSync(join(tmpdir(), "phase299-market-"));
 process.env.YALLAPP_BLOBS_DIR = BLOBS;
 
-const state: { store: MemoryStore } = { store: new MemoryStore() };
+const state: { store: MemoryStore; signedIn: unknown } = { store: new MemoryStore(), signedIn: null };
 vi.mock("@/lib/data", () => ({ getStore: async () => state.store }));
+/** Nobody signed in, but for the dashboard's own market. */
+vi.mock("@/lib/auth/session", async (original) => ({ ...(await original<object>()), requireClient: async () => state.signedIn, getClientContext: async () => state.signedIn }));
 vi.mock("next/headers", () => ({
   cookies: async () => ({ get: () => undefined, set: () => undefined, delete: () => undefined, has: () => false, getAll: () => [] }),
   headers: async () => new Headers({ "x-country": "TR" }),
@@ -193,6 +199,33 @@ describe("299.11 /templates counts what it has", () => {
       expect(out, lang).toContain("data-top-designers");
       expect(out, lang).toContain(priceFilter(lang));
       expect(marked(lang, out), lang).toEqual(["peony-house"]);
+    }
+  }, 60_000);
+
+  it("so does the market inside the dashboard: the designers and the prices once there are several", async () => {
+    const { default: StudioMarketPage } = await import("@/app/studio/(account)/market/page");
+    const t = getDashT("en");
+    /** The page as an owner without an app sees it. */
+    const inside = async (store: MemoryStore, params: Record<string, string> = {}) => {
+      use(store);
+      const { client, user } = await registerClient(new MemoryStore(), { name: "Cairo Café", email: "cafe@phase299.test", whatsapp: "+201001234567", siteUrl: "", password: null }, NOW);
+      state.signedIn = { user, client, app: null, apps: [], access: OWNER_ACCESS };
+      const page = await StudioMarketPage({ params: Promise.resolve({}), searchParams: Promise.resolve(params) } as never);
+      return html(createElement(DashboardI18n, { ...browserWords({ lang: "en", brand: null }), children: page }));
+    };
+    const prices = `<nav aria-label="${t("studioMarket.priceLabel")}"`;
+    const designers = (n: number) => `<span>${t("studioMarket.statsDesigners", { count: n })}</span>`;
+    try {
+      const ours = await inside(alone);
+      expect(ours).toContain(`<span>${t("studioMarket.statsTemplates", { count: HOUSE })}</span>`);
+      expect(ours).not.toContain(designers(1));
+      expect(ours).not.toContain(prices);
+      expect(ours).not.toContain(t("studioMarket.topDesigner"));
+      expect(await inside(alone, { price: "paid" })).toContain(prices);
+      const several = await inside(shared);
+      for (const part of [designers(2), prices, t("studioMarket.topDesigner"), t("studioMarket.moreDesigners")]) expect(several).toContain(part);
+    } finally {
+      state.signedIn = null;
     }
   }, 60_000);
 

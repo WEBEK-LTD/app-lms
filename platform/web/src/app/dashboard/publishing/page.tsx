@@ -256,7 +256,7 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
         </KitHero>
         {playAuto}
         <ReviewSection app={app} text={text} managed={false} delivery={deliveryNotes} />
-        <ReadySection items={readiness({ app, listing: null, ios: hasFeature(current, "ios"), managed: false, platformUrl: appUrl() })} text={text} />
+        <ReadySection items={readiness({ app, listing: null, ios: hasFeature(current, "ios"), plan: current, managed: false, platformUrl: appUrl() })} text={text} />
         <form action={choosePublishingModeAction}>
           <input type="hidden" name="mode" value="managed" />
           <KitCallout
@@ -290,7 +290,7 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
     doneAt: request.checklist[step.id] ? formatDateTime(new Date(request.checklist[step.id]!), lang) : null,
   }));
   const stores = requestStores(request);
-  const ready = readiness({ app, listing: request.listing, ios: hasFeature(current, "ios"), managed: true, platformUrl: appUrl() });
+  const ready = readiness({ app, listing: request.listing, ios: hasFeature(current, "ios"), plan: current, managed: true, platformUrl: appUrl() });
   const stopping = ready.filter((item) => item.state === "missing").length;
   const live = stores.filter((which) => trackOf(request, which).status === "live").length;
   const rejected = stores.find((which) => trackOf(request, which).status === "rejected" && trackOf(request, which).rejection) ?? null;

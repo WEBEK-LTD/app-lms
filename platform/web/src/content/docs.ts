@@ -2454,7 +2454,7 @@ Both stores ask for a privacy policy on a public web page. Add its address on th
 
 This item is always **Ready**. People delete their account in the app, under **Account › Settings › Delete account**. Google Play's Data safety form also asks for a web page where people can ask to delete their account without the app. Yallapp gives your app one: its address is under this item and ends in /delete-account. Copy it into the Data safety form.
 
-## No prices on iPhone
+## Buying on iPhone
 
 This item shows when your plan includes the iPhone app, and it's always **Ready**: the iPhone app is made to follow Apple's rule for your kind of app. In an academy, the iPhone app sells paid courses only with [In-app purchases](/docs/in-app-purchases); without them it shows no buy buttons, and your Android app opens your checkout as usual. Free enrolment works on both phones. Shops, events and donations follow their own rule, which the item spells out. Keep prices and buy links out of your App Store description and screenshots too.
 

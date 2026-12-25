@@ -59,12 +59,15 @@ export function MarketingPage({
   trail,
   hero,
   closing = "band",
+  closingWords,
   lang = DEFAULT_LANG,
 }: {
   /** 154 The page's own opening in place of the title band (it then has the page's h1), under a header in the night's colours. */
   hero?: ReactNode;
   /** 154 The closing band's look: the usual one, or centred in the night with a glow (`ContactBand` `look`). */
   closing?: "band" | "glow";
+  /** 299.8 The closing band's own words, for a page that speaks to someone else than a business that wants its app. */
+  closingWords?: { title: string; text: string };
   /** The page's place below the home page for search results; by default the one step from `current`, false for none. */
   trail?: { name: string; path: string }[] | false;
   /** 55 The page's language: its header, closing band and footer follow it. */
@@ -98,7 +101,7 @@ export function MarketingPage({
         </section>
         )}
         {children}
-        <ContactBand lang={lang} look={closing} />
+        <ContactBand lang={lang} look={closing} words={closingWords} />
       </main>
       <SiteFooter full lang={lang} />
     </div>

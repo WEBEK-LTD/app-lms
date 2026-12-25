@@ -67,7 +67,7 @@ export default async function JoinFormPage({ params, searchParams }: { params: P
   return (
     <div className="flex flex-col gap-6">
       <Link href="/dashboard/market/joining" className="inline-flex items-center gap-1 text-sm font-semibold text-ink-3 no-underline">
-        <Icon name="arrow_back" size={18} className="rtl:rotate-180" />
+        <Icon name="arrow_back" size={18} />
         {t("market.joining")}
       </Link>
       <PageHeader title={form.title} description={t("market.joinFormIntro")} actions={<Badge tone={form.open ? "success" : "neutral"}>{t(form.open ? "market.formOpen" : "market.formClosed")}</Badge>} />
