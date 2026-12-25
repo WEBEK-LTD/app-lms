@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 import { GUIDE_REDIRECTS } from "./src/content/docs";
-import { CACHED_PAGES, cachedPageHeaders } from "./src/lib/geo-vary";
+import { CACHE_SECONDS, CACHED_PAGES, KEPT_PAGES, cachedPageHeaders, keptPageHeaders } from "./src/lib/geo-vary";
 import { PAGE_CSP, PAY_PERMISSIONS_POLICY, PERMISSIONS_POLICY, PREVIEW_PERMISSIONS_POLICY } from "./src/lib/csp";
 import { deployRobotsHeaders } from "./src/lib/indexing";
 
@@ -17,6 +17,12 @@ const nextConfig: NextConfig = {
   // Action"). Netlify sets DEPLOY_ID for each build; local builds have none.
   deploymentId: process.env.DEPLOY_ID || undefined,
   reactStrictMode: true,
+  // 270.6 A page made ahead of time (`revalidate`) that is older than this is made again before it's
+  // answered, never served stale: Netlify's cache keeps nothing of a stale answer, so the pages few
+  // people open waited for the server at nearly every visit (src/lib/geo-vary.ts, `KEPT_PAGES`).
+  // A second more than `revalidate`: when the two are equal, Netlify's runtime reads it as "never"
+  // for the pages of the build, and it hands those over as already five minutes old.
+  expireTime: CACHE_SECONDS + 1,
   // 277 The type check is CI's own step (npm run typecheck, before the build), and only green
   // changes reach main. Running it again inside next build took over 4 GB, more than the build's
   // heap on GitHub and Netlify, so the build stopped with "heap out of memory".
@@ -97,6 +103,8 @@ const nextConfig: NextConfig = {
       },
       // 268 Netlify's cache keeps the public pages made per request for a few minutes, 294.8 one copy for every country (src/lib/geo-vary.ts).
       ...CACHED_PAGES.map((source) => ({ source, headers: cachedPageHeaders() })),
+      // 270.6 And the pages made ahead of time, from their first visit on.
+      ...KEPT_PAGES.map((source) => ({ source, headers: keptPageHeaders() })),
       // 67 Deploy previews and branch deploys stay out of search engines; production never gets this.
       ...deployRobotsHeaders(),
     ];

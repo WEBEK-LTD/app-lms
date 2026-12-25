@@ -1180,6 +1180,14 @@ app owners sell to their own customers keeps each app's own currency.
   be added: Next.js replaces it on app pages with its own. Static or ISR pages must never show
   a price: a page that needs one reads `priceView` (which makes it dynamic)
   or shows prices from the client side.
+  Netlify's cache keeps the pages made ahead of time too (`revalidate = 300`:
+  the documentation, the solutions, the comparisons, contact and the like;
+  `KEPT_PAGES` in the same file, `CDN-Cache-Control`, 270.6). Its Next.js
+  runtime keeps nothing of an answer Next.js marks stale, so `expireTime` in
+  `next.config.ts` has a page older than five minutes made again before it is
+  answered. The header also reaches a page made per request, so only pages
+  that are the same for everyone go in that list
+  (`phase270-kept-pages.test.ts` holds it against the app's routes).
 - **Payments.** `payPlanAction` works out the offer on the server (never from
   the browser), checks a coupon against the charge, and starts the payment
   with the charge; the payment keeps `shown_cents` and `shown_currency` when

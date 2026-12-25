@@ -60,3 +60,47 @@ export function pageVaryHeaders(): { key: string; value: string }[] {
 export function cachedPageHeaders(): { key: string; value: string }[] {
   return [...pageVaryHeaders(), { key: "Netlify-CDN-Cache-Control", value: `public, durable, s-maxage=${CACHE_SECONDS}, stale-while-revalidate=86400` }];
 }
+
+/**
+ * 270.6 The public pages Next.js makes ahead of time and again every five
+ * minutes (`export const revalidate = 300`: the documentation, the solutions,
+ * the comparisons and the pages about Yallapp), in every language. Netlify's
+ * runtime tells its cache to keep nothing of a page Next.js answers as stale,
+ * and that is what the first visit after five quiet minutes got: each of
+ * those waited for the server, four to seven seconds when it had to start.
+ * With next.config.ts's `expireTime` such a visit gets the page made anew,
+ * never a stale one, and this header keeps it: served at once from then on,
+ * made again in the background once it's `CACHE_SECONDS` old.
+ *
+ * Only pages that are the same for everyone may be here: the header also
+ * reaches a page made per request, whose copy would then go to other people.
+ * The documentation's search is one (`/docs/search`), so its address is left
+ * out. `phase270-kept-pages.test.ts` holds the list against the app's routes.
+ */
+const KEPT_PATHS = [
+  "/app-builder",
+  "/compare",
+  "/compare/:name",
+  "/contact",
+  "/developers",
+  "/docs",
+  "/docs/:slug((?!search(?:/|$))[^/]+)",
+  "/faq",
+  "/features",
+  "/how-it-works",
+  "/integrations",
+  "/resellers",
+  "/solutions",
+  "/solutions/:id",
+  "/yallapp-community",
+] as const;
+
+export const KEPT_PAGES: string[] = ["", "/ar", "/tr"].flatMap((lang) => KEPT_PATHS.map((path) => `${lang}${path}`));
+
+/** A week: these pages can go days without a visit, and every deploy empties the cache anyway. */
+const KEPT_STALE_SECONDS = 7 * 86_400;
+
+/** 270.6 What Netlify's cache is told about those pages (its Next.js runtime reads this header in place of Next.js's own). */
+export function keptPageHeaders(): { key: string; value: string }[] {
+  return [{ key: "CDN-Cache-Control", value: `public, s-maxage=${CACHE_SECONDS}, stale-while-revalidate=${KEPT_STALE_SECONDS}` }];
+}
