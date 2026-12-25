@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { StudioView, startsWithCover, textGivingWay } from "@/components/studio/view";
+import { StudioView, coverUnderBar, startsWithCover, textGivingWay } from "@/components/studio/view";
 import { MAP_COLORS } from "@/components/studio/covers";
 import { newApp } from "@/lib/app/setup";
 import { courseItem } from "@/lib/hosted/pages/index";
@@ -80,7 +80,8 @@ describe("128.10 existing Studio pages keep their look", () => {
 
   it("keeps a cover whole under an element shorter than how far it hangs", () => {
     const html = draw(page([{ ...hero(), overlap: 80, children: [text("on"), text("short")] }]));
-    expect(html).toMatch(/data-studio-cover="photo_hero" style="display:flex;flex-direction:column;min-height:200px"/);
+    // 295.21 Its 200 and the status bar's 30: the page has no header.
+    expect(html).toMatch(/data-studio-cover="photo_hero" style="display:flex;flex-direction:column;min-height:230px"/);
   });
 });
 
@@ -123,5 +124,46 @@ describe("128.10 the marketplace's address bar by night", () => {
     const field = (html: string) => /<div data-market-bar-search="" style="([^"]*)"/.exec(html)?.[1] ?? "";
     expect(field(draw(page([bar])))).toContain("background:#FFFFFF");
     expect(field(draw(page([bar]), true))).not.toContain("background:#FFFFFF");
+  });
+});
+
+describe("295.21 a page without a header leaves the phone's status bar its room, as the app does", () => {
+  /** How far the page's body starts from its top. */
+  const topOf = (html: string) => /<div style="([^"]*)"( data-studio-below-bar="")?><div style="[^"]*" data-studio-node="root"/.exec(html)?.[1] ?? "";
+
+  it("starts below the bar, and an empty page or a card in a list as before", () => {
+    const html = draw(page([text("first"), text("next")]));
+    expect(html).toContain("data-studio-below-bar");
+    expect(topOf(html)).toContain("padding-top:30px");
+    expect(draw(page([]))).not.toContain("data-studio-below-bar");
+    // With a header the header holds the bar.
+    expect(draw(page([text("first")], { type: "title", title: "News" } as never))).not.toContain("data-studio-below-bar");
+  });
+
+  it("lets the photo, the map or the product's photos it starts with reach under the bar, that much taller, their words below it", () => {
+    const over = draw(page([hero(), text("next")]));
+    expect(over).not.toContain("data-studio-below-bar");
+    expect(over).toMatch(/data-studio-cover="photo_hero" style="display:flex;flex-direction:column;min-height:230px"/);
+    expect(over).toContain("padding-top:30px");
+    // The second photo of a page keeps its own height.
+    const second = draw(page([text("first"), hero()]));
+    expect(second).toContain("data-studio-below-bar");
+    expect(second).toMatch(/data-studio-cover="photo_hero" style="display:flex;flex-direction:column;min-height:200px"/);
+  });
+
+  it("keeps a photo with a margin of its own below the bar", () => {
+    const html = draw(page([{ ...hero(), margin: { top: 0, right: 16, bottom: 0, left: 16 } }]));
+    expect(html).toContain("data-studio-below-bar");
+    expect(html).toMatch(/min-height:200px/);
+    expect(coverUnderBar(page([{ ...hero(), margin: { top: 0, right: 0, bottom: 0, left: 0 } }]).body)?.id).toBe("hero");
+  });
+
+  it("looks past what is pinned, and takes only what the app takes", () => {
+    expect(coverUnderBar(page([{ ...text("bar"), pin: "top" }, hero()]).body)?.id).toBe("hero");
+    expect(coverUnderBar(page([{ id: "map", type: "map_header", children: [] } as StudioNode]).body)?.id).toBe("map");
+    expect(coverUnderBar(page([{ id: "photos", type: "product_gallery" } as StudioNode]).body)?.id).toBe("photos");
+    for (const look of ["grid", "thumbs"]) expect(coverUnderBar(page([{ id: "photos", type: "product_gallery", product_part: { look } } as unknown as StudioNode]).body), look).toBeNull();
+    for (const type of ["video_hero", "parallax_banner", "stack"] as const) expect(coverUnderBar(page([{ id: type, type, children: [] } as StudioNode]).body), type).toBeNull();
+    expect(coverUnderBar(page([]).body)).toBeNull();
   });
 });
