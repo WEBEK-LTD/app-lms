@@ -110,7 +110,7 @@ const footerTop = {
   columns: "grid flex-1 grid-cols-2 content-start gap-x-6 gap-y-10 sm:grid-cols-4",
   column: "flex min-w-0 flex-col gap-3 text-[15px]",
   contacts: "col-span-full flex flex-col gap-3 text-[15px]",
-  contactList: "grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-[repeat(4,auto)] lg:grid-cols-4",
+  contactList: "grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-[repeat(4,auto)] xl:grid-cols-4",
 } as const;
 
 /** 299.6 A long list of the footer's links, across its whole width. */

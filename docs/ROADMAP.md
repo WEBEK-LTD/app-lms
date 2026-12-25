@@ -6129,3 +6129,4 @@ The owner (25 Dec 2026): look at the pages and the menus in the header and the f
 | [ ] | 299.10 The Studio page and the 18 stories | |
 | [ ] | 299.11 The Studio demo, Studio Market and the designers' pages | |
 | [x] | 299.12 Admin › Plans says when a plan's prices can't be right: a longer period that costs less than a shorter one, or more a month than it, which is what a yearly price saved as a monthly one leaves behind | `phase299-odd-prices.test.ts` |
+| [x] | 299.13 An icon keeps its own width while its font is on the way: until then its name ("arrow_forward") was as wide as its letters, and the page moved when the font came. With the fonts a second late, the home page's shift (CLS) went from 0.17 to 0.00 on a laptop and the sign-in page's from 0.20 to 0.00 on a phone | `public.spec.ts` |

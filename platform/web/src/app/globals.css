@@ -1902,6 +1902,14 @@ details[open] > .kit-fold-body,
 .material-symbols-rounded.filled {
   font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
 }
+/* 299.13 An icon keeps its own width from the start: until the icons' font
+ * arrives its name is as wide as its letters ("arrow_forward"), and the whole
+ * page moved when the font came. In the base layer, so a class can widen it. */
+@layer base {
+  .material-symbols-rounded.flex-none {
+    width: 1em;
+  }
+}
 /* 295.16 An icon given a side of its own ("me-1", "start-3") takes the page's:
  * left to right, as its name reads, a search field's icon stood at the far end
  * of the field on an Arabic page, and a button's icon touched its word. */

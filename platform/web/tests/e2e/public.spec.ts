@@ -459,8 +459,13 @@ test("103R the Studio demo has its own page; the regular demo stays as it is", a
   for (const screen of ["studio-cafe-home", "studio-cafe-home-dark", "food-restaurants", "food-menu", "food-order", "rides-where", "rides-ride", "rides-driver", "taxi-map", "taxi-ride", "taxi-driver", "school-today", "school-homework", "school-classroom", "teachers-list", "teachers-teacher", "teachers-desk", "sahm-send", "sahm-shipment", "sahm-courier"]) {
     await expect(page.locator(`main img[src*="${screen}.png"]`)).toHaveCount(0);
   }
-  // The Demo menu entry is marked, and the regular demo apps are a link away.
-  await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Demo", exact: true })).toHaveAttribute("aria-current", "page");
+  // 299.5 It is in Studio's list, which is marked (Demo is the regular apps' page), and the regular demo apps are a link away.
+  const main = page.getByRole("navigation", { name: "Main" });
+  await expect(main.getByRole("link", { name: "Demo", exact: true })).not.toHaveAttribute("aria-current");
+  await expect(main.getByRole("button", { name: /^Studio/ })).toHaveAttribute("aria-current", "true");
+  await main.getByRole("button", { name: /^Studio/ }).click();
+  await expect(main.getByRole("link", { name: /^Studio demo/ })).toHaveAttribute("aria-current", "page");
+  await page.keyboard.press("Escape");
   await page.getByRole("link", { name: "Demo apps of regular apps" }).click();
   await expect(page).toHaveURL(/\/demo$/);
   await expect(page.getByRole("heading", { level: 1, name: "Try a real app on your phone" })).toBeVisible();
@@ -537,6 +542,7 @@ test("299.3, 299.5 the header stays inside the page at every laptop width, and S
     for (const width of [1024, 1280, 1400, 1536]) {
       await page.setViewportSize({ width, height: 700 });
       await page.goto(`${lang}/features`);
+      await page.evaluate(() => document.fonts.ready);
       const at = `${lang || "/en"} ${width}`;
       const bar = page.locator("header[data-site-theme] > div");
       // What the bar holds is no wider than the bar, and the page doesn't scroll sideways.
@@ -552,6 +558,18 @@ test("299.3, 299.5 the header stays inside the page at every laptop width, and S
       await page.keyboard.press("Escape");
       await expect(list).toBeHidden();
     }
+  }
+});
+
+test("299.13 an icon keeps its place while its font is on the way", async ({ page }) => {
+  // Without the fonts an icon is its name in letters: "arrow_forward" pushed what stands beside it, and the page moved when the font came.
+  await page.route(/\.woff2(\?|$)/, (route) => route.abort());
+  for (const path of ["/", "/pricing", "/ar/pricing"]) {
+    await page.goto(path);
+    const wide = await page.locator(".material-symbols-rounded.flex-none:visible").evaluateAll((icons) =>
+      icons.filter((icon) => (icon as HTMLElement).offsetWidth > parseFloat(getComputedStyle(icon).fontSize) + 1).map((icon) => icon.textContent),
+    );
+    expect(wide, path).toEqual([]);
   }
 });
 
@@ -605,6 +623,7 @@ test("on a phone the menu opens full screen, keeps focus and closes", async ({ p
   await expect(menu.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/sign-in");
   await expect(menu.getByRole("link", { name: "Get started" })).toHaveAttribute("href", "/sign-up");
   // Focus stays in the menu: back past the logo to the last link, and on to the first.
+  await menu.getByRole("button", { name: "Close menu" }).focus();
   await page.keyboard.press("Shift+Tab");
   await expect(menu.getByRole("link", { name: "Yallapp home" })).toBeFocused();
   await page.keyboard.press("Shift+Tab");
