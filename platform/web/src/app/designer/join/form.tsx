@@ -8,6 +8,7 @@ import { FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
 import { btn } from "@/components/ui";
+import type { Lang } from "@/i18n/config";
 import { initialFormState } from "@/lib/forms";
 import { keepChoice } from "@/lib/keep-choice";
 
@@ -36,7 +37,20 @@ const slugOf = (name: string) =>
     .slice(0, 40)
     .replace(/-+$/g, "");
 
-export function JoinForm({ profile, countries, joined, host }: { profile: JoinProfile | null; countries: { code: string; name: string }[]; joined: boolean; host: string }) {
+export function JoinForm({
+  profile,
+  countries,
+  joined,
+  host,
+  linkLang,
+}: {
+  profile: JoinProfile | null;
+  countries: { code: string; name: string }[];
+  joined: boolean;
+  host: string;
+  /** 299.8 The language the page was opened in by its link, to come back to it in. */
+  linkLang: Lang | null;
+}) {
   const t = useDashT();
   const member = profile !== null;
   const [state, action] = useActionState(joinDesignerAction, initialFormState);
@@ -126,6 +140,7 @@ export function JoinForm({ profile, countries, joined, host }: { profile: JoinPr
 
       <form action={action} noValidate className="flex flex-col">
         <input type="hidden" name="slug" value={shownSlug} />
+        {linkLang ? <input type="hidden" name="lang" value={linkLang} /> : null}
         {/* 1 Profile */}
         {step === 1 ? (
           <div className="flex flex-col gap-4 border-b border-line-soft py-5">

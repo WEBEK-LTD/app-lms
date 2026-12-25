@@ -27,7 +27,9 @@ import {
 import { DESIGNER_JOIN_COOKIE } from "@/lib/studio-market/join";
 import { pictureCopying } from "@/lib/studio-market/media-read";
 import { MARKET_PERIODS, readPlans } from "@/lib/studio-market/plans";
+import { isLang, langOf } from "@/i18n/config";
 import { en } from "@/i18n/dashboard/studio-market";
+import { localePath } from "@/i18n/paths";
 
 /**
  * 106.1 A designer's actions: joining Studio Market (any account, no app or
@@ -71,13 +73,14 @@ export async function joinDesignerAction(_: FormState, formData: FormData): Prom
   (await cookies()).delete(DESIGNER_JOIN_COOKIE);
   revalidatePath("/designer", "layout");
   if (existing) return { ok: true, message: en.known.saved, values };
-  redirect("/designer/join?joined=1");
+  const lang = formData.get("lang");
+  redirect(`/designer/join?joined=1${isLang(lang) ? `&lang=${lang}` : ""}`);
 }
 
-/** Signed out: where "Become a designer" leads after signing up or in. */
+/** Signed out: where "Become a designer" leads after signing up or in. 299.8 In the page's language, which the account then takes too. */
 export async function designerSignUpAction(formData: FormData): Promise<void> {
   if (!(await getCurrentUser())) (await cookies()).set(DESIGNER_JOIN_COOKIE, "1", { path: "/", maxAge: 60 * 60, sameSite: "lax", httpOnly: true });
-  redirect(formData.get("to") === "sign-in" ? "/sign-in" : "/sign-up");
+  redirect(localePath(langOf(formData.get("lang")), formData.get("to") === "sign-in" ? "/sign-in" : "/sign-up"));
 }
 
 /** Step 1 of a new template: its Studio project; the draft is made from it. */
