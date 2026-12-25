@@ -136,7 +136,7 @@ export function ResellersForm({
       <div className="flex flex-col gap-4 pt-1">
         <SubmitButton variant="main" className="h-12 self-start px-6" pendingText={w.sending}>
           {w.submit}
-          <Icon name="arrow_forward" size={20} className="rtl:-scale-x-100" />
+          <Icon name="arrow_forward" size={20} />
         </SubmitButton>
         <p className="m-0 text-[13px] leading-relaxed text-muted">
           {w.privacy}{" "}

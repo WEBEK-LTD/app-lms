@@ -104,7 +104,7 @@ export function SignUpForm({ lang = DEFAULT_LANG, m }: FormText) {
           name="whatsapp"
           type="tel"
           autoComplete="tel"
-          placeholder="+90 5XX XXX XX XX"
+          hint={m.whatsappHint}
           required
           defaultValue={v.whatsapp}
           error={state.errors?.whatsapp}

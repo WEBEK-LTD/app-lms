@@ -140,6 +140,17 @@ describe("auth form rules", () => {
     }
   });
 
+  it("299.8 takes the WhatsApp number as people type it: 00 for +, Arabic digits, the marks around it", () => {
+    const whatsapp = (typed: string) => signUpSchema.safeParse({ ...valid, whatsapp: typed }).data?.whatsapp;
+    expect(whatsapp("0020 100 123 4567")).toBe("+201001234567");
+    expect(whatsapp("\u200e+٢٠ ١٠٠ ١٢٣ ٤٥٦٧")).toBe("+201001234567");
+    expect(whatsapp("٠٠٩٠ (٥٣٢) ١٢٣-٤٥-٦٧")).toBe("+905321234567");
+    expect(whatsapp("۰۰۹۸ ۹۱۲ ۱۲۳ ۴۵۶۷")).toBe("+989121234567");
+    // Without a country code there is none to make up: the account's country is read from the "+" (lib/account/country.ts).
+    expect(whatsapp("90 532 123 45 67")).toBe("905321234567");
+    for (const wrong of ["0100 123 4567", "00", "call me"]) expect(whatsapp(wrong), wrong).toBeUndefined();
+  });
+
   it("lets clients sign up without a website, and new apps then start without one", async () => {
     for (const siteUrl of ["", "   ", undefined]) {
       const parsed = signUpSchema.safeParse({ ...valid, siteUrl });

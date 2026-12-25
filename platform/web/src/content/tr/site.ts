@@ -11,11 +11,11 @@ export const TR_SITE: SiteContentTranslation = {
     title: "İşletmeniz, kendi mobil uygulamanız olarak.",
     titleWords: "mağazanız, okulunuz, restoranınız, taksi şirketiniz, teslimatlarınız, akademiniz",
     intro:
-      "Yallapp, zaten işlettiğiniz web sitesinden, Shopify ve diğer platformlardan ya da hiç web sitesi olmadan markanızı taşıyan Android ve iOS uygulamaları oluşturur. Adınız, renkleriniz, sayfalarınız; kendi mağaza hesaplarınızla yayımlanır.",
+      "Yallapp, zaten işlettiğiniz web sitesinden, Shopify ve diğer platformlardan ya da hiç web sitesi olmadan markanızı taşıyan Android ve iOS uygulamaları oluşturur. Adınız, renkleriniz, sayfalarınız; kendi mağaza hesaplarınızla yayınlanır.",
     primaryCta: "WhatsApp'tan başlayın",
     secondaryCta: "Nasıl çalıştığını görün",
     solutionsTitle: "Tek platform, {studioKinds} Studio uygulama türü",
-    solutionsText: "Yallapp Studio’da yapıldı: mağazalar, teslimat, yolculuklar, okullar ve daha fazlası; her biri açık ve koyu modda kendi premium ekranlarıyla.",
+    solutionsText: "Yallapp Studio'da yapıldı: mağazalar, teslimat, yolculuklar, okullar ve daha fazlası; her biri açık ve koyu modda kendi premium ekranlarıyla.",
     featuresTitle: "Uygulamanızın ihtiyacı olan her şey",
     featuresText: "Markanız, sayfalarınız ve dilleriniz; mağaza kurallarına uyan giriş, bildirimler ve ödemelerle.",
     integrationsTitle: "Zaten kullandıklarınızla çalışır",
@@ -24,9 +24,9 @@ export const TR_SITE: SiteContentTranslation = {
     dashboardText: "Uygulamanızı adım adım kurun, sayfalarını sürükle-bırakla oluşturun ve her derlemeyi indirin. Kod yok, her değişiklik için yeni mağaza sürümü yok.",
     compareTitle: "Sıradan bir uygulama oluşturucu ve Yallapp",
     compareText: "Başka yerlerde genellikle sunulanlar ile her Yallapp uygulamasının yaptıkları yan yana.",
-    stepsTitle: "{steps} adımda kayıttan uygulama mağazalarına",
+    stepsTitle: "Kayıttan uygulama mağazalarına {steps} adımda",
     plansTitle: "Her uygulama için bir paket",
-    plansText: "Android ile başlayın, hazır olduğunuzda iOS ekleyin; kendiniz uğraşmak istemezseniz uygulamalarınızı sizin için biz yayımlayalım.",
+    plansText: "Android ile başlayın, hazır olduğunuzda iOS ekleyin; kendiniz uğraşmak istemezseniz uygulamalarınızı sizin için biz yayınlayalım.",
   },
   "contact-band": {
     title: "İşletmenizi müşterilerinizin cebine taşımaya hazır mısınız?",
@@ -126,7 +126,7 @@ export const TR_SITE: SiteContentTranslation = {
   "solution-events": {
     eyebrow: "Etkinlik ve bilet uygulamaları",
     title: "Etkinlikleriniz ve biletleri her cepte",
-    intro: "Programınızı kendi uygulamanızda yayımlayın. İnsanlar ücretsiz bilet alır ya da ücretli bilet satın alır, biletlerini QR koduyla telefonlarında saklar; siz de kapıda kontrol edersiniz.",
+    intro: "Programınızı kendi uygulamanızda yayınlayın. İnsanlar ücretsiz bilet alır ya da ücretli bilet satın alır, biletlerini QR koduyla telefonlarında saklar; siz de kapıda kontrol edersiniz.",
   },
   "solution-charity": {
     eyebrow: "Yardım ve bağış uygulamaları",
@@ -145,7 +145,7 @@ export const TR_SITE: SiteContentTranslation = {
   },
   "how-it-works": {
     eyebrow: "Nasıl çalışır",
-    title: "{steps} adımda kayıttan uygulama mağazalarına",
+    title: "Kayıttan uygulama mağazalarına {steps} adımda",
     intro: "İşletmenizi bugün nasıl yönetiyorsanız öyle yönetmeye devam edersiniz. Yallapp onu kendi Android ve iOS uygulamalarınıza dönüştürür.",
   },
   pricing: {
@@ -166,7 +166,7 @@ export const TR_SITE: SiteContentTranslation = {
   docs: {
     eyebrow: "Belgeler",
     title: "Yallapp belgeleri",
-    intro: "Uygulamanızı kurmak, yayımlamak ve yönetmek için ihtiyacınız olan her şey; adım adım ve sade bir dille.",
+    intro: "Uygulamanızı kurmak, yayınlamak ve yönetmek için ihtiyacınız olan her şey; adım adım ve sade bir dille.",
   },
   developers: {
     eyebrow: "Geliştiriciler için",

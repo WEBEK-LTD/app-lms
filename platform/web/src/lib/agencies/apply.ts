@@ -63,11 +63,15 @@ const raw = (form: Record<string, unknown>, name: string) => (typeof form[name] 
 /** One line: spaces and line breaks as one space. */
 const line = (value: string) => value.replace(/\s+/g, " ").trim();
 
+/** 299.8 A typed number's digits and its "+", if it has one: Latin digits, nothing between them, "00" as "+" (the account's number too, lib/validation.ts). */
+export function phoneDigits(value: string): string {
+  return latinDigits(value).replace(/[\s().\-\u200e\u200f]/g, "").replace(/^00/, "+");
+}
+
 /** A phone or WhatsApp number as "+" and digits; null when it isn't one. */
 export function readPhone(value: string): string | null {
-  let digits = latinDigits(value).trim().replace(/[\s().\-\u200e\u200f]/g, "");
-  if (digits.startsWith("00")) digits = `+${digits.slice(2)}`;
-  if (!digits.startsWith("+")) digits = `+${digits}`;
+  const typed = phoneDigits(value);
+  const digits = typed.startsWith("+") ? typed : `+${typed}`;
   return PHONE.test(digits) ? digits : null;
 }
 

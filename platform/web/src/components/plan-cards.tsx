@@ -237,7 +237,8 @@ export function PlanCards({
               {planLimitLinesFor(lang, plan).map((line) => (
                 <li key={line.icon} className="flex items-center gap-2.5">
                   <Icon name={line.icon} size={20} className="text-ink-4" />
-                  {counted(line.text)}
+                  {/* 299.8 One element: on its own in the row, the marked number would stand apart from its words. */}
+                  <span className="min-w-0">{counted(line.text)}</span>
                 </li>
               ))}
             </ul>

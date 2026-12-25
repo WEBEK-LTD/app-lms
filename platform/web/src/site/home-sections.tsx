@@ -24,7 +24,6 @@ import { DEMO_SLUGS } from "@/lib/demo/constants";
 import { HOME_STUDIO_KINDS, HOME_STUDIO_PAGES } from "@/lib/studio/home-kinds";
 import { storyCopyFor } from "@/content/stories";
 import { lookScreen } from "./look-shots";
-import { ar as startAr, en as startEn, tr as startTr } from "@/i18n/dashboard/start";
 import type { AppScreen } from "@/lib/marketing";
 import { allSolutionsFor, comparisonFor, featureGroupsFor, integrationGroupsFor, planFor, screenAltFor, solutionFor, solutionsFor, stepsFor } from "@/lib/marketing-lang";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
@@ -81,8 +80,6 @@ function heroNotices(lang: Lang): HeroNotice[] {
     { app: rawaq.appName, text: n.academy, color: "var(--color-peach)", ink: "var(--color-accent)", mark: rawaq.appName.charAt(0) },
   ];
 }
-
-const START_WORDS = { en: startEn, ar: startAr, tr: startTr } as const;
 
 /** What the home page's sections read: the contact details, and the plans with their prices in the visitor's currency (52). Once per render. */
 export const homeData = cache(async (lang: Lang) => {
@@ -247,8 +244,8 @@ export function HomeSolutions(props: HomeSectionProps) {
   const lp = (path: string) => localePath(lang, path);
   const alt = screenAltFor(lang);
   const solutions = solutionsFor(lang);
-  // The home's Studio kinds (lib/studio/home-kinds.ts) in the start picker's words, each with its main look's pictures.
-  const cards = START_WORDS[lang].cards as Record<string, { name: string; line: string }>;
+  // The home's Studio kinds (lib/studio/home-kinds.ts), each with its main look's pictures.
+  const cards: Partial<Record<string, { name: string; line: string }>> = m.home.studioCards;
   const studioKinds = HOME_STUDIO_KINDS.flatMap(({ id, look }) => {
     const light = lookScreen(id, look);
     const words = cards[id];
@@ -317,6 +314,17 @@ export function HomeSolutions(props: HomeSectionProps) {
             </span>
           </Link>
         ))}
+        {/* 299.8 The grid's twelfth place, so its last row is full: Studio's own page. */}
+        <Link
+          href={lp("/yallapp-studio")}
+          data-studio-all=""
+          className="group flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-line bg-white p-6 text-center text-midnight no-underline transition-[border-color,box-shadow,translate] duration-200 hover:-translate-y-0.5 hover:border-midnight hover:text-midnight hover:shadow-[0_24px_40px_-28px_rgba(14,13,36,0.4)]"
+        >
+          <span className="flex items-center gap-1.5 text-xl font-bold group-hover:underline">
+            {m.home.seeAllStudio}
+            <Icon name="arrow_forward" size={24} />
+          </span>
+        </Link>
       </div>
       {/* The app editor's kinds: one quiet line. */}
       <p className="m-0 text-[15px] leading-relaxed text-ink-4" data-classic-kinds="">

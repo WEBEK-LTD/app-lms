@@ -155,7 +155,7 @@ export default async function AgencyPage({ searchParams }: PageProps<"/agency">)
         actions={
           <Link href="/agency/clients" className={kit.quiet}>
             {t("agency.allClients")}
-            <Icon name="arrow_forward" size={17} className="rtl:-scale-x-100" />
+            <Icon name="arrow_forward" size={17} />
           </Link>
         }
       >
