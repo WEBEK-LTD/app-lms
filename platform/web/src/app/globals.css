@@ -1908,6 +1908,8 @@ details[open] > .kit-fold-body,
 @layer base {
   .material-symbols-rounded.flex-none {
     width: 1em;
+    /* The letters past it don't make the page scroll sideways either (`clip` leaves the icon on its line, `hidden` wouldn't). */
+    overflow: clip;
   }
 }
 /* 295.16 An icon given a side of its own ("me-1", "start-3") takes the page's:

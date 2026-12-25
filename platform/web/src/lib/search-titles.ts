@@ -13,7 +13,7 @@ export const SEARCH_TITLES: Readonly<Record<string, Partial<Record<Lang, string>
   "/compare/adalo": { en: "Yallapp vs Adalo: which app builder fits you", ar: "Yallapp مقابل Adalo: أي منصة تناسبك؟", tr: "Yallapp ve Adalo: hangisi size uygun?" },
   "/compare/appypie": { en: "Yallapp vs Appy Pie: which app builder fits you", tr: "Yallapp ve Appy Pie: hangisi size uygun?" },
   "/compare/mobiloud": { en: "Yallapp vs MobiLoud: which app builder fits you", tr: "Yallapp ve MobiLoud: hangisi size uygun?" },
-  "/demo/studio": { en: "Yallapp Studio demo: screens from real apps", ar: "عرض Yallapp Studio: شاشات من تطبيقات حقيقية" },
+  "/demo/studio": { en: "Yallapp Studio demo: screens from real apps", ar: "تجربة Yallapp Studio: شاشات من تطبيقات حقيقية" },
   "/developers": { ar: "مرجع API للمطورين: كل نقاط الاتصال" },
   "/docs": { en: "Documentation: set up and publish your app", ar: "الدليل: إعداد تطبيقك ونشره خطوة بخطوة", tr: "Belgeler: uygulamanızı kurun ve yayımlayın" },
   "/docs/account-and-support": { ar: "حسابك والدعم: تسجيل الدخول والمساعدة", tr: "Hesabınız ve destek: giriş, şifre ve yardım" },

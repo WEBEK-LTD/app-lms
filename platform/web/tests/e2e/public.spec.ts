@@ -571,12 +571,24 @@ test("299.3, 299.5 the header stays inside the page at every laptop width, and S
 test("299.13 an icon keeps its place while its font is on the way", async ({ page }) => {
   // Without the fonts an icon is its name in letters: "arrow_forward" pushed what stands beside it, and the page moved when the font came.
   await page.route(/\.woff2(\?|$)/, (route) => route.abort());
-  for (const path of ["/", "/pricing", "/ar/pricing"]) {
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const path of ["/", "/pricing", "/ar/pricing", "/features"]) {
     await page.goto(path);
+    // As wide with its letters as without them.
     const wide = await page.locator(".material-symbols-rounded.flex-none:visible").evaluateAll((icons) =>
-      icons.filter((icon) => (icon as HTMLElement).offsetWidth > parseFloat(getComputedStyle(icon).fontSize) + 1).map((icon) => icon.textContent),
+      icons
+        .filter((icon) => {
+          const name = icon.textContent;
+          const before = (icon as HTMLElement).offsetWidth;
+          icon.textContent = "";
+          const own = (icon as HTMLElement).offsetWidth;
+          icon.textContent = name;
+          return before !== own;
+        })
+        .map((icon) => icon.textContent),
     );
     expect(wide, path).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${path} sideways`).toBeLessThanOrEqual(0);
   }
 });
 

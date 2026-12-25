@@ -113,6 +113,21 @@ const footerTop = {
   contactList: "grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-[repeat(4,auto)] xl:grid-cols-4",
 } as const;
 
+/** The email beside the numbers. 299.13 On the narrowest phones it goes on under its "@", not past the page's edge. */
+function FooterEmail({ email }: { email: string }) {
+  const at = email.indexOf("@") + 1;
+  return (
+    <a href={`mailto:${email}`} className={`${footerLink} flex items-start gap-2`}>
+      <Icon name="mail" size={18} className="mt-0.5" />
+      <bdi dir="ltr" className="min-w-0">
+        {email.slice(0, at)}
+        <wbr />
+        {email.slice(at)}
+      </bdi>
+    </a>
+  );
+}
+
 /** 299.6 A long list of the footer's links, across its whole width. */
 function FooterWide({ name, heading, children, ...marks }: { name: string; heading: string; children: ReactNode; "data-se-id"?: string; "data-se-type"?: string }) {
   return (
@@ -249,10 +264,7 @@ export async function SiteFooter({ full = false, lang = DEFAULT_LANG, doc }: { f
                       </span>
                     </a>
                   ))}
-                  <a href={`mailto:${contact.email}`} className={`${footerLink} flex items-center gap-2`}>
-                    <Icon name="mail" size={18} />
-                    {contact.email}
-                  </a>
+                  <FooterEmail email={contact.email} />
                 </div>
               </div>
             ) : null}
@@ -397,10 +409,7 @@ async function FooterFromDoc({ doc, full, lang, editing }: { doc: SiteDocument; 
                   </span>
                 </a>
               ))}
-              <a href={`mailto:${contact.email}`} className={`${footerLink} flex items-center gap-2`}>
-                <Icon name="mail" size={18} />
-                {contact.email}
-              </a>
+              <FooterEmail email={contact.email} />
             </div>
           </div>
         ) : null;

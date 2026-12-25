@@ -75,7 +75,7 @@ export const AR_DOCS_9: Record<string, DocTranslation> = {
 
 اطّلع على باقات Studio في [صفحة الأسعار](/pricing) وفي [Yallapp Studio](/yallapp-studio). وحين تظهر **عند الطلب**، راسلنا عبر WhatsApp وسنقترح عليك الباقة المناسبة لمشروعك.
 
-> يعرض [عرض Studio](/demo/studio) شاشات من مشاريع Studio حقيقية يرسمها التطبيق نفسه.
+> تعرض [تجربة Studio](/demo/studio) شاشات من مشاريع Studio حقيقية يرسمها التطبيق نفسه.
 `,
   },
   // 104.8 Yallapp Courier.
