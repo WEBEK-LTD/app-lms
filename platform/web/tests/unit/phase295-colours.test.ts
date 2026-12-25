@@ -2,9 +2,10 @@ import { createElement, type ComponentProps } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { appPalette } from "@/components/studio/app-screens";
-import { alpha, contrast } from "@/components/studio/inks";
+import { alpha, contrast, mix } from "@/components/studio/inks";
 import { COMMERCE_WORDS_EN, FlashSaleCanvas } from "@/components/studio/commerce";
 import { PREMIUM_WORDS_EN, PremiumElement } from "@/components/studio/premium";
+import { PremiumHeader } from "@/components/studio/premium-chrome";
 import { ProductPartCanvas } from "@/components/studio/product-page";
 import { PlainScreenDrawing } from "@/components/studio/plain-screen";
 import { SpecWords } from "@/components/studio/spec-words";
@@ -266,5 +267,25 @@ describe("295.10 the cart's drawing", () => {
     expect(drawn("cart")).toContain(">SAR 4,899<");
     expect(drawn("cart")).not.toContain("6,399");
     expect(drawn("favorites")).toContain("SAR 4,899 – SAR 6,399");
+  });
+});
+
+describe("295.13 a premium header by night", () => {
+  const header = (night: string | undefined, style: "search" | "large" = "search", dark = true) =>
+    renderToStaticMarkup(createElement(PremiumHeader, { header: { type: "title", style, background: "#F3E9D8", ...(night ? { dark_background: night } : { background: undefined }), buttons: ["notifications"] }, title: "Your club", subtitle: null, logoUrl: null, dark, rtl: false, brand: "#2F6F5E", accent: null, back: true, searchWord: "Search" } as unknown as ComponentProps<typeof PremiumHeader>));
+
+  it("has its round buttons and its search field in its own colour, a step lighter, as the app has them", () => {
+    // The app's: mobile/test/widget/phase130_premium_chrome_test.dart.
+    const field = mix("#0F3D2E", "#FFFFFF", 0.11);
+    const html = header("#0F3D2E");
+    expect(html).toContain(`background:${field};`);
+    expect(html).toContain(`background:${alpha(field, 0.66)}`);
+    expect(html).not.toContain(appPalette(true, "#2F6F5E", null).segment);
+    expect(header("#0F3D2E", "large")).toContain(`background:${alpha(field, 0.66)}`);
+    // Without a colour of its own, or on a light one: the app's darker card; by day, white.
+    const { segment } = appPalette(true, "#2F6F5E", null);
+    expect(header(undefined)).toContain(`background:${segment};`);
+    expect(header("#F3E9D8")).toContain(`background:${segment};`);
+    expect(header("#0F3D2E", "search", false)).toContain("background:#FFFFFF;");
   });
 });

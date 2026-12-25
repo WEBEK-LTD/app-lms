@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/api/api_exception.dart';
 import '../../../core/api/models/models.dart';
 import '../../../core/auth/auth_controller.dart';
+import '../../../core/format/bidi.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
@@ -599,12 +600,12 @@ class _RideScreenState extends ConsumerState<RideScreen> {
           ),
         if (estimate.discountFormatted != null)
           Text(
-            l10n.rideDiscount(estimate.discountFormatted!),
+            l10n.rideDiscount(isolate(estimate.discountFormatted!)),
             style: TextStyle(fontSize: 13, color: p.success),
           ),
         if (estimate.previousFeeFormatted != null)
           Text(
-            l10n.ridePreviousFee(estimate.previousFeeFormatted!),
+            l10n.ridePreviousFee(isolate(estimate.previousFeeFormatted!)),
             key: const ValueKey('ride-previous-fee'),
             style: TextStyle(fontSize: 13, color: p.textSecondary),
           ),

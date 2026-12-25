@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/api/api_exception.dart';
 import '../../../core/api/models/models.dart';
+import '../../../core/format/bidi.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
@@ -663,7 +664,7 @@ class _RideView extends ConsumerWidget {
                   ? l10n.rideCancelledByYou
                   : l10n.rideCancelledByCompany,
               if (r.cancellation!.feeFormatted != null)
-                l10n.rideFeeCharged(r.cancellation!.feeFormatted!),
+                l10n.rideFeeCharged(isolate(r.cancellation!.feeFormatted!)),
             ].join(' · '),
             key: const ValueKey('ride-cancellation'),
             style: TextStyle(fontSize: 14, color: p.danger),

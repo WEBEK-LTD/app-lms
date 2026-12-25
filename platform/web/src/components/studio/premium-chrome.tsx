@@ -92,7 +92,9 @@ export function PremiumHeader(props: PremiumHeaderProps) {
   const muted = onColour ? "rgba(255,255,255,0.82)" : alpha(ink, 0.62);
   const buttons = (header.buttons ?? []).filter((b) => b !== "menu");
   const lead: string[] = [...(props.back ? ["back"] : []), ...((header.buttons ?? []).includes("menu") ? ["menu"] : [])];
-  const glass = (name: string) => <GlassButton key={name} name={name} onColour={onColour} dark={dark} accent={accent} dot={name === "notifications"} rtl={rtl} segment={p.segment} />;
+  // 295.13 By night its round buttons and its search field a step lighter than the colour the owner gave it (green on a green one), as in the app (chromeField in premium_chrome.dart).
+  const field = own && /^#[0-9a-f]{6}$/i.test(own) && luminance(own) < 0.4 ? mix(own, "#FFFFFF", 0.11) : p.segment;
+  const glass = (name: string) => <GlassButton key={name} name={name} onColour={onColour} dark={dark} accent={accent} dot={name === "notifications"} rtl={rtl} segment={field} />;
   const row = (middle: ReactNode = <span style={{ flex: 1 }} />) => (
     <div style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 40 }}>
       {lead.map(glass)}
@@ -199,7 +201,7 @@ export function PremiumHeader(props: PremiumHeaderProps) {
       ? `linear-gradient(180deg, rgba(0,0,0,0.30), rgba(0,0,0,0.46)), url("${header.image_url}") center / cover no-repeat`
       : `radial-gradient(130% 95% at 50% -10%, ${alpha(p.primary, dark ? 0.36 : 0.2)}, transparent 62%), radial-gradient(70% 60% at 100% 0%, ${alpha(accent, dark ? 0.26 : 0.2)}, transparent 70%), ${base}`;
     const hair = <span style={{ flex: 1, height: 1, background: onPhoto ? "rgba(255,255,255,0.45)" : alpha(pInk, 0.16) }} />;
-    const petalGlass = (name: string) => <GlassButton key={name} name={name} onColour={onPhoto} dark={dark} accent={accent} dot={name === "notifications"} rtl={rtl} segment={p.segment} />;
+    const petalGlass = (name: string) => <GlassButton key={name} name={name} onColour={onPhoto} dark={dark} accent={accent} dot={name === "notifications"} rtl={rtl} segment={field} />;
     body = (
       <div style={{ position: "relative", paddingBottom: 22 }}>
         <div style={{ position: "relative", padding: "34px 14px 14px", background: wash, display: "flex", flexDirection: "column", alignItems: "stretch", gap: 6, overflow: "hidden" }}>
@@ -246,8 +248,8 @@ export function PremiumHeader(props: PremiumHeaderProps) {
             {big(26)}
           </span>,
         )}
-        <span style={{ display: "flex", alignItems: "center", gap: 8, height: 46, borderRadius: 23, padding: "0 16px", background: dark ? p.segment : "#FFFFFF", border: `1px solid ${dark ? "rgba(255,255,255,0.08)" : "rgba(14,13,36,0.08)"}`, boxShadow: dark ? "none" : "0 6px 18px rgba(14,13,36,0.06)", color: alpha(ink, 0.55), fontSize: 14.5 }}>
-          <Icon name="search" size={20} color={p.primary} />
+        <span style={{ display: "flex", alignItems: "center", gap: 8, height: 46, borderRadius: 23, padding: "0 16px", background: dark ? field : "#FFFFFF", border: `1px solid ${dark ? "rgba(255,255,255,0.08)" : "rgba(14,13,36,0.08)"}`, boxShadow: dark ? "none" : "0 6px 18px rgba(14,13,36,0.06)", color: alpha(ink, 0.55), fontSize: 14.5 }}>
+          <Icon name="search" size={20} color={visibleOn(p.primary, dark ? field : "#FFFFFF")} />
           {props.searchWord}
         </span>
       </div>

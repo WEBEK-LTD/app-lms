@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_exception.dart';
 import '../../../core/api/models/models.dart';
+import '../../../core/format/bidi.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
@@ -85,7 +86,7 @@ class _DriverRideScreenState extends ConsumerState<DriverRideScreen> {
         showMessage(
           context,
           ride.collectFormatted != null
-              ? l10n.driverCollect(ride.collectFormatted!)
+              ? l10n.driverCollect(isolate(ride.collectFormatted!))
               : l10n.driverCardRide,
         );
       }
@@ -374,7 +375,7 @@ class _DriverRideView extends ConsumerWidget {
         if (r.status == RideStatus.completed)
           Text(
             r.collectFormatted != null
-                ? l10n.driverCollect(r.collectFormatted!)
+                ? l10n.driverCollect(isolate(r.collectFormatted!))
                 : l10n.driverCardRide,
             key: const ValueKey('driver-ride-collect'),
             style: TextStyle(

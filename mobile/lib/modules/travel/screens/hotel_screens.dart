@@ -8,6 +8,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../../../core/api/api_exception.dart';
 import '../../../core/api/models/models.dart';
 import '../../../core/auth/auth_controller.dart';
+import '../../../core/format/bidi.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/routing/paths.dart';
@@ -226,7 +227,9 @@ class HotelCard extends ConsumerWidget {
                             )
                           else if (hotel.fromNightlyFormatted != null)
                             Text(
-                              l.travelPerNight(hotel.fromNightlyFormatted!),
+                              l.travelPerNight(
+                                isolate(hotel.fromNightlyFormatted!),
+                              ),
                               style: t.serif(18),
                             ),
                           if (price != null)
@@ -649,7 +652,7 @@ class _HotelMapScreenState extends ConsumerState<HotelMapScreen> {
                               child: Text(
                                 h == chosen && h.price != null
                                     ? l.travelPinNights(
-                                        h.price!.totalFormatted,
+                                        isolate(h.price!.totalFormatted),
                                         h.price!.nights,
                                       )
                                     : (h.price?.totalFormatted ??

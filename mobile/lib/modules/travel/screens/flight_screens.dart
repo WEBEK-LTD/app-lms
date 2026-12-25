@@ -8,6 +8,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../../../core/api/api_exception.dart';
 import '../../../core/api/models/models.dart';
 import '../../../core/auth/auth_controller.dart';
+import '../../../core/format/bidi.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/routing/paths.dart';
@@ -448,7 +449,7 @@ class _PriceCalendarScreenState extends ConsumerState<PriceCalendarScreen> {
                 child: d.priceFormatted == null
                     ? const SizedBox()
                     : Tooltip(
-                        message: '${d.date} · ${d.priceFormatted}',
+                        message: specLine('${d.date} · ${d.priceFormatted}'),
                         child: InkWell(
                           onTap: () => _pick(d.date, search),
                           child: Container(
@@ -1223,7 +1224,9 @@ class _FareCard extends StatelessWidget {
                   fare.changeAllowed
                       ? (fare.changeFeeFormatted == null
                             ? l.travelFreeChanges
-                            : l.travelChangeFor(fare.changeFeeFormatted!))
+                            : l.travelChangeFor(
+                                isolate(fare.changeFeeFormatted!),
+                              ))
                       : l.travelNoChanges,
                 ),
                 line(
@@ -1580,7 +1583,9 @@ class _SeatMapScreenState extends ConsumerState<SeatMapScreen> {
                             t,
                             t.goldSoft,
                             t.gold,
-                            l.travelExtraLegroom(m.extraPriceFormatted!),
+                            l.travelExtraLegroom(
+                              isolate(m.extraPriceFormatted!),
+                            ),
                           ),
                         _legend(
                           t,
@@ -1595,7 +1600,7 @@ class _SeatMapScreenState extends ConsumerState<SeatMapScreen> {
                       Padding(
                         padding: const EdgeInsets.only(top: 8),
                         child: Text(
-                          l.travelSeatFee(m.seatPriceFormatted!),
+                          l.travelSeatFee(isolate(m.seatPriceFormatted!)),
                           textAlign: TextAlign.center,
                           style: t.ui(12, color: t.muted),
                         ),

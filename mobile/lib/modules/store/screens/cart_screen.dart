@@ -157,7 +157,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
       }
       final min = centsOf(config.minOrder);
       if (quote != null && min > 0 && centsOf(quote.subtotalAmount) < min) {
-        return l10n.deliveryMinimum(config.minOrderFormatted ?? '');
+        return l10n.deliveryMinimum(isolate(config.minOrderFormatted ?? ''));
       }
     }
     if (_laterChosen(config, times)) {

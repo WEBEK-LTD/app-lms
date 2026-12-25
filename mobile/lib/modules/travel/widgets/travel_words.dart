@@ -87,7 +87,7 @@ String lineLabel(BuildContext context, TravelLine line) {
     'nights' =>
       line.unitFormatted == null
           ? l.travelNights(line.count)
-          : l.travelLineNights(line.count, line.unitFormatted!),
+          : l.travelLineNights(line.count, isolate(line.unitFormatted!)),
     'fare' => l.travelLineFare(line.count),
     'seats' => l.travelLineSeats,
     'bags' => l.travelLineBags(line.count),

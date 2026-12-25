@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/api/api_exception.dart';
 import '../../../core/api/models/models.dart';
 import '../../../core/auth/auth_controller.dart';
+import '../../../core/format/bidi.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
 import '../../../core/routing/paths.dart';
@@ -386,7 +387,7 @@ class _SendParcelScreenState extends ConsumerState<SendParcelScreen> {
               for (final z in config.zones)
                 DropdownMenuItem(
                   value: z.id,
-                  child: Text('${z.name} · ${z.priceFormatted}'),
+                  child: Text(specLine('${z.name} · ${z.priceFormatted}')),
                 ),
             ],
             onChanged: (value) {

@@ -7,6 +7,7 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../core/api/api_exception.dart';
 import '../../../core/api/models/models.dart';
+import '../../../core/format/bidi.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
@@ -237,7 +238,7 @@ class _VendorDeskScreenState extends ConsumerState<VendorDeskScreen> {
                             Text(
                               l10n.deskToday(
                                 d.todayOrders,
-                                d.todaySales.formatted,
+                                isolate(d.todaySales.formatted),
                               ),
                               style: TextStyle(
                                 fontSize: 13,

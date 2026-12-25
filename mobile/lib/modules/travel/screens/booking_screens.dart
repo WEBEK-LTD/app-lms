@@ -12,6 +12,7 @@ import '../../../core/api/models/json.dart';
 import '../../../core/api/models/models.dart';
 import '../../../core/auth/auth_controller.dart';
 import '../../../core/config/build_config.dart';
+import '../../../core/format/bidi.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
@@ -328,7 +329,7 @@ class _BundleScreenState extends ConsumerState<BundleScreen> {
                             borderRadius: BorderRadius.circular(999),
                           ),
                           child: Text(
-                            l.travelSave(_quote!.savingFormatted!),
+                            l.travelSave(isolate(_quote!.savingFormatted!)),
                             style: t.ui(
                               12,
                               weight: FontWeight.w800,
@@ -535,7 +536,7 @@ class _BundleScreenState extends ConsumerState<BundleScreen> {
                         ),
                       ),
                       Text(
-                        '+${config.transfer!.priceFormatted}',
+                        ltrRun('+${config.transfer!.priceFormatted}'),
                         style: t.ui(14, weight: FontWeight.w800),
                       ),
                       const SizedBox(width: 10),
@@ -1102,7 +1103,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                 icon: Symbols.lock_rounded,
                 label: _atHotel
                     ? l.travelConfirmAtHotel
-                    : l.travelConfirmAndPay(_quote!.totalFormatted),
+                    : l.travelConfirmAndPay(isolate(_quote!.totalFormatted)),
                 onPressed: _book,
               ),
             ),
@@ -1718,7 +1719,7 @@ class TripView extends ConsumerWidget {
                         child: TravelButton(
                           t: t,
                           gold: true,
-                          label: l.travelPayDue(b.dueFormatted!),
+                          label: l.travelPayDue(isolate(b.dueFormatted!)),
                           onPressed: () => payBooking(context, ref, b.id),
                         ),
                       ),
@@ -2422,12 +2423,12 @@ class _ManageBookingScreenState extends ConsumerState<ManageBookingScreen> {
                     ),
                     if (b.paidFormatted != null)
                       Text(
-                        l.travelPaid(b.paidFormatted!),
+                        l.travelPaid(isolate(b.paidFormatted!)),
                         style: t.ui(12.5, color: t.ok, weight: FontWeight.w800),
                       ),
                     if (b.dueFormatted != null)
                       Text(
-                        l.travelDue(b.dueFormatted!),
+                        l.travelDue(isolate(b.dueFormatted!)),
                         style: t.ui(
                           12.5,
                           color: t.danger,
@@ -2436,7 +2437,7 @@ class _ManageBookingScreenState extends ConsumerState<ManageBookingScreen> {
                       ),
                     if (b.refundFormatted != null)
                       Text(
-                        l.travelRefund(b.refundFormatted!),
+                        l.travelRefund(isolate(b.refundFormatted!)),
                         style: t.ui(
                           12.5,
                           color: t.goldText,
@@ -2450,7 +2451,7 @@ class _ManageBookingScreenState extends ConsumerState<ManageBookingScreen> {
               if (b.dueFormatted != null) ...[
                 TravelButton(
                   t: t,
-                  label: l.travelPayDue(b.dueFormatted!),
+                  label: l.travelPayDue(isolate(b.dueFormatted!)),
                   onPressed: () => payBooking(context, ref, b.id),
                 ),
                 const SizedBox(height: 10),
@@ -2560,7 +2561,7 @@ class _ManageBookingScreenState extends ConsumerState<ManageBookingScreen> {
                             message: b.cancelRefundFormatted == null
                                 ? l.travelCancelNoRefund
                                 : l.travelCancelRefund(
-                                    b.cancelRefundFormatted!,
+                                    isolate(b.cancelRefundFormatted!),
                                   ),
                             confirmLabel: l.travelCancelBooking,
                             destructive: true,
@@ -2579,7 +2580,7 @@ class _ManageBookingScreenState extends ConsumerState<ManageBookingScreen> {
                 Text(
                   b.refundFormatted == null
                       ? l.travelCancelled
-                      : l.travelCancelledRefund(b.refundFormatted!),
+                      : l.travelCancelledRefund(isolate(b.refundFormatted!)),
                   style: t.ui(14, weight: FontWeight.w800, color: t.muted),
                 ),
             ],

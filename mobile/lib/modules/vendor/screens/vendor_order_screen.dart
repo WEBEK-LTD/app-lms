@@ -6,6 +6,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../../../core/api/api_exception.dart';
 import '../../../core/api/models/models.dart';
 import '../../../core/api/yallapp_api.dart';
+import '../../../core/format/bidi.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
@@ -417,7 +418,7 @@ class _OrderView extends StatelessWidget {
               ),
               if (o.collect case final cash?)
                 Text(
-                  l10n.vendorCollect(cash.formatted),
+                  l10n.vendorCollect(isolate(cash.formatted)),
                   key: const ValueKey('vendor-collect'),
                   style: TextStyle(
                     fontWeight: FontWeight.w800,

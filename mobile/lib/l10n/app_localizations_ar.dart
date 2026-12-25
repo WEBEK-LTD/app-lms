@@ -8458,7 +8458,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String uniCredits(String credits) {
-    return '$credits ساعة';
+    return 'الساعات: $credits';
   }
 
   @override
@@ -8501,7 +8501,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String uniCreditsRange(String taken, String min, String max) {
-    return '$taken ساعة · من $min إلى $max في الفصل';
+    return 'الساعات: $taken · من $min إلى $max في الفصل';
   }
 
   @override

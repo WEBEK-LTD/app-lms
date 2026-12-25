@@ -241,6 +241,14 @@ abstract final class ChromeTones {
 
 // ----------------------------------------------------------------- Buttons
 
+/// 295.13 What a header's round buttons and its search field are made of by
+/// night: a step lighter than the colour the owner gave that header (green
+/// on a green one), else the app's darker card.
+Color chromeField(AppPalette p, Color? header) =>
+    header == null || header.a < 1 || header.computeLuminance() >= 0.4
+    ? p.segment
+    : Color.lerp(header, Colors.white, 0.11)!;
+
 /// 130.20 A round glass button: frosted in the page's colours, or white
 /// glass over a photo or the brand; the bell with a dot while something is
 /// unread.
@@ -252,6 +260,7 @@ class ChromeGlassButton extends StatelessWidget {
     required this.onPressed,
     this.onColour = false,
     this.dot = false,
+    this.header,
     this.child,
   });
 
@@ -261,6 +270,9 @@ class ChromeGlassButton extends StatelessWidget {
 
   /// Over a photo or the brand's colour.
   final bool onColour;
+
+  /// The colour the owner gave the header it is on.
+  final Color? header;
 
   /// The dot of something unread.
   final bool dot;
@@ -289,7 +301,7 @@ class ChromeGlassButton extends StatelessWidget {
                   color: onColour
                       ? Colors.white.withValues(alpha: 0.20)
                       : p.isDark
-                      ? p.segment.withValues(alpha: 0.66)
+                      ? chromeField(p, header).withValues(alpha: 0.66)
                       : Colors.white.withValues(alpha: 0.78),
                   shape: CircleBorder(
                     side: BorderSide(
@@ -324,6 +336,8 @@ class ChromeGlassButton extends StatelessWidget {
                     border: Border.all(
                       color: onColour
                           ? Colors.black.withValues(alpha: 0.25)
+                          : p.isDark && header != null
+                          ? chromeField(p, header)
                           : p.surface,
                       width: 2,
                     ),
@@ -339,9 +353,15 @@ class ChromeGlassButton extends StatelessWidget {
 
 /// 130.20 The round glass back button.
 class ChromeBackButton extends StatelessWidget {
-  const ChromeBackButton({super.key, this.onColour = false, this.onPressed});
+  const ChromeBackButton({
+    super.key,
+    this.onColour = false,
+    this.header,
+    this.onPressed,
+  });
 
   final bool onColour;
+  final Color? header;
   final VoidCallback? onPressed;
 
   @override
@@ -350,6 +370,7 @@ class ChromeBackButton extends StatelessWidget {
     icon: AppIcons.back,
     label: MaterialLocalizations.of(context).backButtonTooltip,
     onColour: onColour,
+    header: header,
     onPressed: onPressed ?? () => Navigator.of(context).maybePop(),
   );
 }
@@ -1343,13 +1364,17 @@ class ChromeFloralLine extends StatelessWidget {
 
 /// 130.20 The search style's pill: a round field that opens the search.
 class ChromeSearchPill extends StatelessWidget {
-  const ChromeSearchPill({super.key, required this.onTap});
+  const ChromeSearchPill({super.key, required this.onTap, this.header});
 
   final VoidCallback? onTap;
+
+  /// The colour the owner gave the header it is in.
+  final Color? header;
 
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final field = p.isDark ? chromeField(p, header) : Colors.white;
     final label = context.l10n.headerSearch;
     return Semantics(
       button: true,
@@ -1357,7 +1382,7 @@ class ChromeSearchPill extends StatelessWidget {
       excludeSemantics: true,
       child: Material(
         key: const ValueKey('chrome-search'),
-        color: p.isDark ? p.segment : Colors.white,
+        color: field,
         shape: StadiumBorder(
           side: BorderSide(
             color: p.isDark
@@ -1374,7 +1399,11 @@ class ChromeSearchPill extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Row(
               children: [
-                AppIcon(AppIcons.search, size: 21, color: p.primary),
+                AppIcon(
+                  AppIcons.search,
+                  size: 21,
+                  color: visibleOn(p.primary, field),
+                ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(

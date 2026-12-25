@@ -5,6 +5,7 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../core/api/models/models.dart';
 import '../../../core/auth/auth_controller.dart';
+import '../../../core/format/bidi.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/l10n/currency.dart';
 import '../../../core/l10n/l10n.dart';
@@ -296,9 +297,9 @@ class _DestinationCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final line = d.tripFromFormatted != null
-        ? l.travelTripFrom(d.tripFromFormatted!)
+        ? l.travelTripFrom(isolate(d.tripFromFormatted!))
         : (d.stayFromFormatted != null
-              ? l.travelNightFrom(d.stayFromFormatted!)
+              ? l.travelNightFrom(isolate(d.stayFromFormatted!))
               : l.travelHotelsCount(d.hotels));
     return Semantics(
       button: true,
@@ -880,7 +881,9 @@ class FeaturedHotelCard extends ConsumerWidget {
                         const Spacer(),
                         if (hotel.fromNightlyFormatted != null)
                           Text(
-                            l.travelPerNight(hotel.fromNightlyFormatted!),
+                            l.travelPerNight(
+                              isolate(hotel.fromNightlyFormatted!),
+                            ),
                             style: t.ui(
                               14,
                               weight: FontWeight.w800,
@@ -1367,7 +1370,7 @@ class FlightsHomeScreen extends ConsumerWidget {
                                   ),
                                   Text(
                                     l.travelAlertNow(
-                                      alert.priceFormatted ?? '',
+                                      isolate(alert.priceFormatted ?? ''),
                                     ),
                                     style: t.ui(
                                       12,

@@ -190,7 +190,7 @@ class _CourierJobScreenState extends ConsumerState<CourierJobScreen> {
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
-                          l10n.jobCollectBanner(j.collectFormatted!),
+                          l10n.jobCollectBanner(isolate(j.collectFormatted!)),
                           key: const ValueKey('job-collect'),
                           style: TextStyle(
                             fontSize: 15,

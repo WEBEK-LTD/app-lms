@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/api/api_exception.dart';
 import '../../../core/api/models/models.dart';
+import '../../../core/format/bidi.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
@@ -252,7 +253,9 @@ class UniversityOverview extends ConsumerWidget {
                 key: const ValueKey('school-fees'),
                 icon: AppIcons.cash,
                 title: l10n.schoolFees,
-                subtitle: fees == null ? null : l10n.feesDue(fees.dueFormatted),
+                subtitle: fees == null
+                    ? null
+                    : l10n.feesDue(isolate(fees.dueFormatted)),
                 onTap: () => open('fees'),
               ),
               // 113.8 The calendar.

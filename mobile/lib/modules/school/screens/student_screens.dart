@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/api/api_exception.dart';
 import '../../../core/api/models/models.dart';
+import '../../../core/format/bidi.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
@@ -965,7 +966,7 @@ class _FeesState extends ConsumerState<_Fees> {
                       const SizedBox(height: 10),
                       PrimaryButton(
                         key: ValueKey('fee-pay-${fee.id}'),
-                        label: l10n.feePay(fee.amountFormatted),
+                        label: l10n.feePay(isolate(fee.amountFormatted)),
                         loading: _paying == fee.id,
                         height: 46,
                         onPressed: _paying == null ? () => _pay(fee) : null,

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../core/api/models/models.dart';
+import '../../../core/format/bidi.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_icons.dart';
@@ -216,7 +217,9 @@ class _StatementView extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    l10n.vendorStatementDueEach(o.dueToVendor.formatted),
+                    l10n.vendorStatementDueEach(
+                      isolate(o.dueToVendor.formatted),
+                    ),
                     style: TextStyle(fontSize: 12, color: p.textSecondary),
                   ),
                 ],

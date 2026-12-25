@@ -6,6 +6,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../../../core/api/api_exception.dart';
 import '../../../core/api/models/models.dart';
 import '../../../core/auth/auth_controller.dart';
+import '../../../core/format/bidi.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/widgets/common.dart';
@@ -109,7 +110,7 @@ class PriceAlertsScreen extends ConsumerWidget {
 String alertTitle(BuildContext context, TravelAlert a) {
   final l = context.l10n;
   return switch (a.kind) {
-    'anywhere' => l.travelAnywhereUnder(a.maxPriceFormatted ?? ''),
+    'anywhere' => l.travelAnywhereUnder(isolate(a.maxPriceFormatted ?? '')),
     'trip' => l.travelStayAndFlightTo(a.to?.city ?? ''),
     _ =>
       a.roundTrip
@@ -250,7 +251,7 @@ class _Lead extends ConsumerWidget {
                       borderRadius: BorderRadius.circular(999),
                     ),
                     child: Text(
-                      l.travelChangeSince(a.changeFormatted!),
+                      l.travelChangeSince(isolate(a.changeFormatted!)),
                       style: t.ui(
                         11.5,
                         weight: FontWeight.w800,

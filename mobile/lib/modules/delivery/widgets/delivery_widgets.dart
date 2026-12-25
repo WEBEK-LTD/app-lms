@@ -282,11 +282,13 @@ class ShipmentTile extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            [
-              shortDate(shipment.createdAt),
-              shipment.priceFormatted,
-              shipment.recipientName,
-            ].join(' · '),
+            specLine(
+              [
+                shortDate(shipment.createdAt),
+                shipment.priceFormatted,
+                shipment.recipientName,
+              ].join(' · '),
+            ),
             style: TextStyle(fontSize: 13, color: p.textSecondary),
           ),
         ],
@@ -348,7 +350,7 @@ class JobTile extends StatelessWidget {
                 l10n.distanceKm(job.distanceKm!.toStringAsFixed(1)),
               packageSizeLabel(l10n, job.size),
               if (job.collectFormatted != null)
-                l10n.jobCollect(job.collectFormatted!),
+                l10n.jobCollect(isolate(job.collectFormatted!)),
             ].join(' · '),
             style: TextStyle(fontSize: 13, color: p.textSecondary),
           ),
