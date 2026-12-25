@@ -2582,7 +2582,7 @@ export const FAQ: FaqGroup[] = [
     items: [
       {
         q: "What is Studio Market?",
-        a: "Whole app designs that independent designers made in Yallapp Studio, reviewed by our team before they're first published. Try each one in its demo on [Studio Market](/templates), then apply it to your Studio app, free or for a time.",
+        a: "Whole app designs for Yallapp Studio, made or reviewed by our team. Try each one in its demo on [Studio Market](/templates), then apply it to your Studio app, free or for a time. Yallapp's own designs are free.",
       },
       {
         q: "Does a template renew by itself?",
